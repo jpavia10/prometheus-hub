@@ -3,7 +3,7 @@
    Pictures, fonts, sounds and models (2026-11-25, c9, the phone pass): from their own cache at once, refreshed behind for next time.
    That cache outlives builds (its name does not start "prometheus-hub-"), so a new build no longer re-downloads every painting, and on a
    phone a page no longer waits on the network for its font and its painting (the late font was reflowing the text). */
-var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-sharedworld1-swguard1-r9finder1-aether1-return-clock1";
+var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-sharedworld1-swguard1-r9finder1-aether1-return-clock1-living1";
 var MEDIA = "prometheus-media-v1", MEDIA_RE = /\.(webp|png|jpe?g|gif|svg|woff2?|webm|m4a|mp3|glb)$/i;
 /* D5 precache safety. CRITICAL is the smallest shell that can boot the city
    and the classic deck offline; every entry is also in SHELL below and the
@@ -33,6 +33,13 @@ var PILLAR_IDS = [
   "observatory", "kin", "sylade", "aether", "polis", "mythos", "continuity", "atlas", "aegis", "quartermaster"
 ];
 var SHELL = [
+  "./lab/integration/host.mjs", "./lab/integration/city-host.mjs",
+  "./lab/integration/city-scene.mjs", "./lab/integration/presentation.mjs",
+  "./city-atlas/interiors/registry.mjs",
+  "./city-atlas/interiors/", "./city-atlas/interiors/index.html", "./city-atlas/interiors/room.css",
+  "./city-atlas/interiors/room.mjs", "./city-atlas/interiors/navigation.mjs",
+  "./lab/transitions/adapter/interior-lifecycle.mjs",
+
   "./deck/core/boot-resources.js",
   "./pillars/aether/world-status.mjs",
   /* Offline closure for opt-in living-world lighting; verified by shared-experience-offline.test.mjs. */

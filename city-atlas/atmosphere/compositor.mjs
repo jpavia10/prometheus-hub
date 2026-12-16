@@ -36,6 +36,52 @@ export const ACTOR_CAP_LOW = 4;
 
 const pathCache = new WeakMap();
 
+function waterPath(mask, includeWet) {
+  const paths = (mask.waterZones || []).filter(z => z.path && (includeWet || !z.wetOnly));
+  return paths.length ? new Path2D(paths.map(z => z.path).join(" ")) : null;
+}
+
+// Ripples and pointer rings use the same coastline, in plate coordinates.
+export function clipWater(ctx, mask, rainy) {
+  const paths = compileMaskPaths(mask);
+  const path = rainy ? paths?.wet : paths?.water;
+  if (!path) return false;
+  ctx.clip(path);
+  return true;
+}
+
+// Only explicitly measured wicks receive a flame. The base stays fixed on the
+// painted fuel as the narrower, hotter tongues fold and lean into the wind.
+export function paintWick(c, wick, t, wind, power) {
+  const [x, y, width, height] = wick;
+  c.save();
+  c.translate(x, y);
+  const lean = Math.max(-0.27, Math.min(0.27, wind * 0.13));
+  const count = width < 18 ? 1 : 5;
+  const fire = c.createLinearGradient(0, 0, 0, -height);
+  fire.addColorStop(0, "#ffbd43b0");
+  fire.addColorStop(.24, "#fff3b6fa");
+  fire.addColorStop(.64, "#ff84169c");
+  fire.addColorStop(1, "#ff551000");
+  c.fillStyle = fire;
+  for (let i=0; i<count; i++) {
+    const q = count === 1 ? 0 : i/(count-1)-.5;
+    const a = t * (5.4 + i * .61) + 2.4*i;
+    const b = q*width, w = width/(count+1);
+    const h = height*(1-.76*Math.abs(q))*(.80+.13*Math.sin(a)+.07*Math.cos(a*2.3));
+    const tip = b+h*(lean+.11*Math.sin(a*.62));
+    c.globalAlpha = Math.min(.76, power*(.48+.14*Math.sin(a)));
+    c.beginPath();
+    c.moveTo(b-w,0);
+    c.quadraticCurveTo(b-1.25*w,-h*.35,b,-h*.6);
+    c.quadraticCurveTo(b+w*.5,-h*.75,tip,-h);
+    c.quadraticCurveTo(b+1.6*w,-h*.37,b+w,0);
+    c.closePath();
+    c.fill();
+  }
+  c.restore();
+}
+
 function compileMaskPaths(mask) {
   if (!mask || typeof Path2D === "undefined") return null;
   let cached = pathCache.get(mask);
@@ -45,6 +91,9 @@ function compileMaskPaths(mask) {
     panes: (mask.panes || []).map((p) => new Path2D(p)),
     windows: (mask.windows || []).map((p) => new Path2D(p)),
     spill: mask.spill?.[0] ? new Path2D(mask.spill[0]) : null,
+    // Compile both variants once. Wet paving never shimmers in fair weather.
+    water: waterPath(mask, false),
+    wet: waterPath(mask, true),
     frost: mask.frost ? new Path2D(mask.frost) : null,
   };
   pathCache.set(mask, cached);
@@ -572,6 +621,7 @@ export function paintSignsOfLife(c, profile, mask, grade, snapshot, timeMs, para
         [0.72, `${tint}28`],
         [1, `${tint}00`],
       ]);
+      if (actor.wick) paintWick(c, actor.wick, t, windX, power);
       renderedActors++;
     } else if (actor.kind === "ember-drift") {
       // Cooling Foundry micro-embers climbing and curving gently with wind
@@ -795,7 +845,8 @@ export function paintLivingLayers(c, profile, mask, grade, snapshot, timeMs, den
   if (effects.has("water") && ((mask.ripples || []).length || (mask.waterZones || []).length)) {
     const isRain = snapshot.variant === "rain" || (atmo.wetness ?? 0) > 0.35;
     const hasPermanentWater = (mask.waterZones || []).some((z) => !z.wetOnly);
-    if (isRain || hasPermanentWater) {
+    c.save();
+    if ((isRain || hasPermanentWater) && clipWater(c, mask, isRain)) {
       const role = LIGHTING_ROLES[mask.role || grade.defaultRole] || LIGHTING_ROLES["harbor-beacon"];
       const bars = Math.max(10, Math.round((snapshot.tier === "high" ? 24 : 14) * densityScale));
       const reflectionGain = Math.min(1, power * Math.max(0.28, grade.warmth + (isRain ? 0.22 : 0)));
@@ -818,6 +869,31 @@ export function paintLivingLayers(c, profile, mask, grade, snapshot, timeMs, den
         }
       }
     }
+    c.restore();
+  }
+
+  // A narrow stream has its own center line, distinct from the receiving
+  // basin. Highlights accelerate down the line and cannot cross either end.
+  if (effects.has("water") && motion && mask.flows?.length) {
+    c.save();
+    c.globalCompositeOperation = "screen";
+    c.strokeStyle = "#e3f7ff";
+    for (const [x1,y1,x2,y2,width] of mask.flows) {
+      const point = u => [x1+(x2-x1)*u, y1+(y2-y1)*u*u];
+      const threads = Math.min(8, Math.ceil(width * densityScale));
+      for (let j=0; j<threads; j++) {
+        const u = (t * (1.24 + .07*j) + .618*j) % 1;
+        const offset = width*((j+.5)/threads-.5);
+        const [a,b]=point(u), [x,y]=point(Math.min(u+.092,1));
+        c.globalAlpha = power*.58*Math.sin(u*Math.PI);
+        c.lineWidth = .65 + u*1.45;
+        c.beginPath();
+        c.moveTo(a+offset,b);
+        c.lineTo(x+offset,y);
+        c.stroke();
+      }
+    }
+    c.restore();
   }
 
   // 5. Subtle seasonal foliage canopy tint & wind shimmer
@@ -967,7 +1043,8 @@ export async function mountScene(container, context) {
   const { glass, layer, weather, readView, locateHome, onGovernorTier } = assets;
   const ctxA = layer?.getContext?.("2d") || null;
   const ctxB = weather?.getContext?.("2d") || null;
-  const mask = getSceneMask(profile);
+  const mask = profile.kind === "interior" && profile.privacy === "decor-public"
+    ? assets.interiorMask || null : getSceneMask(profile);
   const governor = createPerformanceGovernor({ tier: "high" });
 
   const mediaQuery =
@@ -1259,6 +1336,11 @@ export async function mountScene(container, context) {
               ctxA.fill();
             }
           } else if (it.type === "ripple") {
+            ctxA.save();
+            if (!clipWater(ctxA, mask, snap.variant === "rain" || snap.atmosphere?.wetness > .35)) {
+              ctxA.restore();
+              continue;
+            }
             const rx = 14 + p * 74;
             const ry = 5 + p * 24;
             ctxA.globalAlpha = fade * 0.34 * power;
@@ -1267,6 +1349,7 @@ export async function mountScene(container, context) {
             ctxA.beginPath();
             ctxA.ellipse?.(it.x, it.y, rx, ry, 0, 0, Math.PI * 2);
             ctxA.stroke();
+            ctxA.restore();
           } else if (it.type === "beacon") {
             const rx = 28 + p * 110;
             ctxA.globalAlpha = fade * 0.36 * power;

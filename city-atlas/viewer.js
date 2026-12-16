@@ -59,7 +59,21 @@ function makePins(){
  }
 }
 let lantern,restoration;
-const sharedPreview=document.documentElement.hasAttribute("data-ptx-candidate");
+const params=new URLSearchParams(location.search);
+const labCandidate=document.documentElement.hasAttribute("data-ptx-candidate");
+const livingTrial=!labCandidate&&params.get("living")==="preview"&&!params.has("hearth-light");
+const sharedPreview=labCandidate||livingTrial;
+let living=null,roomList=null;
+function roomLink(p){
+ if(!livingTrial||!roomList?.includes(p.id))return;
+ const link=document.createElement('a'),url=new URL('city-atlas/interiors/',document.baseURI);
+ url.searchParams.set('room',p.id);
+ const light=new URLSearchParams(location.search).get('light');
+ if(['dawn','day','dusk','night','rain','snow'].includes(light))url.searchParams.set('light',light);
+ link.href=url.href;link.className='action';link.dataset.room=p.id;
+ link.textContent='Step inside';
+ info.querySelector('.actions')?.prepend(link);
+}
 function position(){
  lantern?.project();
  if(sharedPreview)window.__ptxSceneProject?.();
@@ -97,8 +111,8 @@ function update(){
  info.classList.toggle('right',P[active].exterior.focus[0]<=887);
  let p=P[active],link=p.route?'<a class="action" href="'+p.route+'">Open '+p.name+' '+icon('arrow')+'</a>':p.placeholderRoute?'<a class="action" href="'+p.placeholderRoute+'">Open placeholder '+icon('arrow')+'</a><span class="muted">Planned · application not built</span>':'<span class="muted">Planned interior · No app link yet</span>';
  info.innerHTML='<div class="eyebrow">'+d.name+' &nbsp; / &nbsp; '+p.exterior.title+'</div><div class="title">'+icon(p)+p.name+'</div><p>'+p.description+'</p><div class="actions">'+link+'<button id="out">Return to entrance</button></div>';
- $('out').onclick=closeEntry;
- if(finderPreview){const launchLink=info.querySelector('a.action');if(launchLink&&finder.route(p).href===launchLink.getAttribute('href'))launchLink.addEventListener('click',()=>rememberLaunch(p.id));}
+ $('out').onclick=closeEntry;roomLink(p);
+ if(finderPreview){const launchLink=info.querySelector('a.action:not([data-room])');if(launchLink&&finder.route(p).href===launchLink.getAttribute('href'))launchLink.addEventListener('click',()=>rememberLaunch(p.id));}
  }
  makePins();position();draw(frame,view);restoration?.consider();$('backdrop').style.backgroundImage='url("'+bgUrl(active||place)+'")';
 }
@@ -249,7 +263,31 @@ function drawRows(){
  if(drawerMode==='settings'){
  toggle('Show names when space allows',zoomLabels,v=>{zoomLabels=v;position()});
  toggle('Slight camera rotation',rotation,v=>rotation=v);
- toggle('Reduce motion',motion,v=>{motion=v;lantern?.project()});
+ toggle('Reduce motion',motion,v=>{motion=v;lantern?.project();living?.project()});
+ if(!labCandidate&&!params.has('hearth-light')){
+   add(livingTrial?'Return to original lighting':'Living city · preview','adjust',livingTrial?'Off':'Explore',()=>{
+     const url=new URL(location.href);
+     url.searchParams.delete('light');
+     if(livingTrial)url.searchParams.delete('living');else url.searchParams.set('living','preview');
+     location.assign(url);
+   });
+   if(living){
+     const c=living.controls,snap=c.snapshot();
+     const summary=document.createElement('p');summary.className='copy';
+     summary.textContent='Light · '+snap.variant+' · '+(snap.timeMode==='preview'?'artistic preview':snap.source);
+     rows.append(summary);
+     add(c.isAudible()?'Mute city sounds':'Listen to the city','layers','',()=>{
+       const wasOn=c.isAudible(),on=c.toggleSound();drawer.close();living.project();
+       message(on?'City sounds on':wasOn?'Sound off':'Sound unavailable here');
+     });
+     for(const [value,label] of [['','Local clock'],['dawn','Dawn'],['day','Day'],['dusk','Dusk'],['night','Night'],['rain','Rain'],['snow','Snow']]){
+       add(label,'adjust',value?'Preview':'',()=>{
+         c.choose(value);drawer.close();living.project();
+         if(active){info.querySelector('[data-room]')?.remove();roomLink(P[active])}
+       });
+     }
+   }
+ }
  add('Fit screen · pan to explore','layers','',async()=>{drawer.close();if(entryMode)await closeEntry();await glide(active?hero(active):reset(place))});
  const msg=document.createElement('p');msg.className='copy';msg.textContent='Drag to pan. Pinch or scroll to zoom. Select a district, then a landmark, then the emblem at the entrance. Escape takes you back. D opens the directory. L toggles emblems. The arrow keys move the view.';rows.append(msg);
  add('Browse the city','list','9 districts',()=>openDirectory('menu'));return;
@@ -404,10 +442,19 @@ if(artVariant!==null){
   status.hearthLight='ready';
  }).catch(()=>{status.hearthLight='failed';/* The original map, directory and pins remain usable. */});
 }
-// Lab-only read seam. No production runtime mount or second camera.
+// Single read-only camera seam for the lab and explicit, reversible live trial.
 if(sharedPreview){
  window.__ptxAtlasView=Object.freeze({root:world,readView:()=>({id:active||place,plate:plates.querySelector('[data-restored]')||frame,view:{...view},w:W,h:H,reduced:motion,show:!world.classList.contains('depart')&&!$('atlas-shell').inert&&!window.FirstFire?.active})});
  window.dispatchEvent(new CustomEvent('ptx:atlas-ready'));
+ if(livingTrial){
+   import('../lab/integration/city-host.mjs').then(({bootAtlas})=>{
+     living=bootAtlas();
+   }).catch(()=>{world.dataset.sharedAtmosphere='unavailable';message('Original lighting · preview unavailable')});
+   import('./interiors/registry.mjs').then(({ROOM_IDS})=>{
+     roomList=ROOM_IDS;
+     if(active&&!info.querySelector('[data-room]'))roomLink(P[active]);
+   }).catch(()=>{ /* The original entrance and direct app stay in place. */ });
+ }
 }
 const welcome=()=>{position();if(sharedPreview)window.__ptxSceneProject?.();if(mobile()&&place==='city')message('Swipe sideways to explore · Tap a district')};
 if(place!=='city'||!window.FirstFire?.play({city:frame,camera:()=>view,reduced:motion,onExit:welcome}))welcome();

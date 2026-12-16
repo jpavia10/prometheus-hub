@@ -1,5 +1,5 @@
-/* Isolated integration host: one director, one audio-focus coordinator.
-   No writes to personal records, no provider calls, no production entrypoint edits. */
+/* Shared integration host: one director, one audio-focus coordinator.
+   No writes to personal records, no provider calls, presentation preferences are session-only. */
 import {createWorldDirector} from "../../kit/world-director.mjs";
 import {createEnvironmentalInteractionEngine} from "../../city-atlas/atmosphere/interactions.mjs";
 import {getSharedAudioFocus} from "../../kit/audio-focus.mjs";
@@ -36,6 +36,16 @@ export function createIntegrationHost({target,storage=null,doc=null,now=()=>Date
   let host;
   try{host=installPrometheusRuntime({reader:director.reader,target,interactions,audioFocus:focus});}
   catch(e){unsubscribe();interactions.dispose();director.dispose();throw e;}
+  // Controller stays in the shell. Neither the public runtime nor room scripts
+  // receive the preference writer or the original storage object.
+  const setPresentation=patch=>{
+    if(disposed||!canRead())return false;
+    const {intensity, muted, zone}=patch;
+    const result=director.controller.setPreferences(Object.fromEntries(Object.entries({intensity, muted, zone}).filter(([,v])=>v!==undefined)),director.controller.getPreferences().rev);
+    syncMute(director.reader.snapshot());
+    return result.ok;
+  };
+  const preview=variant=>disposed||!canRead()?null:director.controller.setPreview(variant?{variant}:null);
   const setAccessibility=patch=>{if(disposed)return null;const s=director.controller.setAccessibility({...patch,locked:!canRead()||patch?.locked===true});syncMute(s);return s;};
   const setSceneProfile=profile=>{if(disposed)return null;const s=director.controller.setSceneContext({pillarId:profile?.id||null,profile:profile||null});syncMute(s);return s;};
   const setGovernorTier=tier=>{if(disposed)return null;return director.controller.setGovernorTier(tier);};
@@ -47,5 +57,5 @@ export function createIntegrationHost({target,storage=null,doc=null,now=()=>Date
   target.addEventListener?.("pk:lock",onLock);target.addEventListener?.("storage",onStorage);target.addEventListener?.("pagehide",onHide);target.addEventListener?.("pageshow",onShow);
   doc?.addEventListener?.("visibilitychange",onVisible);
   function dispose(){if(disposed)return;disposed=true;focus.setMuted?.(true);target.removeEventListener?.("pk:lock",onLock);target.removeEventListener?.("storage",onStorage);target.removeEventListener?.("pagehide",onHide);target.removeEventListener?.("pageshow",onShow);doc?.removeEventListener?.("visibilitychange",onVisible);unsubscribe();host.uninstall();interactions.dispose();director.dispose();}
-  return Object.freeze({runtime:host.runtime,refresh,setAccessibility,setSceneProfile,setGovernorTier,dispose});
+  return Object.freeze({runtime:host.runtime,refresh,setAccessibility,setSceneProfile,setGovernorTier,setPresentation,preview,dispose});
 }

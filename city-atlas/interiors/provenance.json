@@ -1,0 +1,1028 @@
+{
+  "schema": "prometheus.interiors.art/1",
+  "generator": "OpenAI image generation, one landscape PNG per destination. No private reference images.",
+  "transforms": {
+    "original": "Unmodified native PNG, retained separately.",
+    "archivalEnlargement": "ImageMagick RGB linear-light Lanczos resize to 8192 x 4096, sRGB PNG24, strip metadata, depth 8, compression level 3. Interpolated detail.",
+    "runtime": "Native raster converted to WebP quality 86, method 5. Low version resized directly from native to 896 x 448, quality 78, method 5. Metadata stripped."
+  },
+  "tool": "Version: ImageMagick 7.1.1-43 Q16 x86_64 22550 https://imagemagick.org",
+  "storage": "Private owner archive, Prometheus Interiors V4.1, by district. Match by destination, filename and SHA-256.",
+  "geometry": "Coordinates in registry.mjs use the 1774 by 887 original. Authored masks and key points, no inferred physical depth.",
+  "plates": [
+    {
+      "id": "academia",
+      "district": "acropolis",
+      "title": "The bridge lesson",
+      "original": {
+        "name": "academia-original.png",
+        "size": 3166047,
+        "sha256": "3cd49fafde97494e8ca67cf4703da60376536bf737d61213b19035b8013522c0",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "academia-8192.png",
+        "size": 34623480,
+        "sha256": "fc26c888d0a0a37e6f0c76207e9c8f5f2e914ee67c04ccb48b253a3952ff9a3c",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "academia.webp",
+          "size": 401352,
+          "sha256": "40e334f3368519a085ebf73765f537536850ca669bad02b1cab677d410328038",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "academia-low.webp",
+          "size": 90992,
+          "sha256": "fea01ec5713f247d1779ba9d1d8f60295d2ec5e2c7f9196b04457b8118983451",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "aegis",
+      "district": "civic-forum",
+      "title": "The sun seal",
+      "original": {
+        "name": "aegis-original.png",
+        "size": 3354959,
+        "sha256": "a89ef16ed3f58868aeed516b3847613dbf4f9afbbcef77d4459542cd0bb0d2e0",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "aegis-8192.png",
+        "size": 36078816,
+        "sha256": "2dafc941cea875c1a2bd34f7c46c126cf34081f4d53da0e44a0e2bc9f8f0947e",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "aegis.webp",
+          "size": 435774,
+          "sha256": "9b5f8c1d2138eb59c7d79ab06ff7cdd26d360a31406c031bdb3d5b7f5ca55eaa",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "aegis-low.webp",
+          "size": 93556,
+          "sha256": "ba76e7e8b880a059db15fe460e382d8eb7519352cf7406c40afc40ba88480974",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "aesthetica",
+      "district": "acropolis",
+      "title": "The tessera workshop",
+      "original": {
+        "name": "aesthetica-original.png",
+        "size": 3430385,
+        "sha256": "541e2b2ba3b7f38255ff77fa8adddc23b1c26c06cc8a2d5586512e642bf38215",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "aesthetica-8192.png",
+        "size": 38209487,
+        "sha256": "27949c161daa691812d76b2fed0583a70dbfdd2943a39c9afb5eec09f50c7c54",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "aesthetica.webp",
+          "size": 483312,
+          "sha256": "443ed1c4511628a501eb75d2b58dd9bed955feea500e91015c9422c9d0f5efe4",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "aesthetica-low.webp",
+          "size": 111112,
+          "sha256": "784d83a28286c61b2eee19c82081610763d034fd056b0a10cd6d75688b4eec2b",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "aether",
+      "district": "sanctum",
+      "title": "The wind chamber",
+      "original": {
+        "name": "aether-original.png",
+        "size": 3337317,
+        "sha256": "3254b5d2f34b1b74fe47a05c7fb65d124285e64bb08087852a0bdb28ffe2c1be",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "aether-8192.png",
+        "size": 36768766,
+        "sha256": "9da8cd43a3b65a53f69fd2f71edee884e08d0eb8eefb11e1b70a7345b55f4e4a",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "aether.webp",
+          "size": 445860,
+          "sha256": "d5a0cc3ee29c2e3f3d566cf48268c4e02749022090e1ef45e4a9288cd03ed74e",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "aether-low.webp",
+          "size": 102666,
+          "sha256": "a57aa16df800e02fe541b66d502292908d7d6e56c7619bfdaef635b969eaa1f5",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "ambrosia",
+      "district": "hearth-district",
+      "title": "The bread oven",
+      "original": {
+        "name": "ambrosia-original.png",
+        "size": 3133565,
+        "sha256": "aa78e4884c9e79ab12db7308d6e6ca95fade8307b445012149415b274699340c",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "ambrosia-8192.png",
+        "size": 35123000,
+        "sha256": "4d4e95f30e4b0d744c2ee61c758083d5cef8e79c63ceea810e32450cee1618a0",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "ambrosia.webp",
+          "size": 409996,
+          "sha256": "e64e081abc0bb9ee46c24504663c9735116c224754f74db25752b3d064d69537",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "ambrosia-low.webp",
+          "size": 96164,
+          "sha256": "7ed3a7647d380c92f9bc63d014fd43b331a85a7d9686988555dc080f9a84767a",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "apollo",
+      "district": "old-town",
+      "title": "The thermal court",
+      "original": {
+        "name": "apollo-original.png",
+        "size": 3021603,
+        "sha256": "bb7c35b4db8ed6f055a27d1f5b45e4b0f2a9c3928f819798642ed2bb17e8fbf1",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "apollo-8192.png",
+        "size": 33096411,
+        "sha256": "ef5f40a0cc385980dca598d583b72b74bacfe1c1b297173bebc1324ac7aeda50",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "apollo.webp",
+          "size": 347746,
+          "sha256": "a291457db62c535a33d5b91b101d9d1cc5eea6275dfc73d744edc27d05adfe9d",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "apollo-low.webp",
+          "size": 82008,
+          "sha256": "dcf63e00bcc20d98d1e780cc1e0d4df0e24b45b08ee15e5185d55f687218d94c",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "archimedes",
+      "district": "acropolis",
+      "title": "The lifting mill",
+      "original": {
+        "name": "archimedes-original.png",
+        "size": 3289038,
+        "sha256": "5852f93ed62baebb3b3fe131e19368521aba0ce3cb4e35bba20b0518ca8fd186",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "archimedes-8192.png",
+        "size": 36319330,
+        "sha256": "dbf1c9aefa939af78c4f9f4442c647e0be93ab9b2883cc83a3d7de0127510f4b",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "archimedes.webp",
+          "size": 446876,
+          "sha256": "973c35fb474420b42dd81b88db2868e17cb107c407f8d6165b039a610ae25115",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "archimedes-low.webp",
+          "size": 100542,
+          "sha256": "179002ea0ebec50366b23f645f548594997e04b43a73753d90ca987741081097",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "argus",
+      "district": "old-town",
+      "title": "The portrait arcade",
+      "original": {
+        "name": "argus-original.png",
+        "size": 3134978,
+        "sha256": "390fa1c264eae4742c133697552275da86d030db4ea813741ab63edfbc7b5f13",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "argus-8192.png",
+        "size": 36013997,
+        "sha256": "38f986ad0bbaf767f8dbd0140abb96b2b02f459f3963d1f649d417cfdbfcdbc7",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "argus.webp",
+          "size": 427628,
+          "sha256": "8932006d0046cb6c960ffefdb011c4c93461a901280c2a60bea6818ca77b3c6c",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "argus-low.webp",
+          "size": 99938,
+          "sha256": "b2cc3f9c557c77cdc33f712c113c15dec8156ea00e5710f549299252a60c22ee",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "artemis",
+      "district": "hearth-district",
+      "title": "The stable courtyard",
+      "original": {
+        "name": "artemis-original.png",
+        "size": 3187564,
+        "sha256": "bae8a31bfb9c645f35cc62a4013c12a8c3cd0b68316d19c9170b54f066ee9e50",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "artemis-8192.png",
+        "size": 35921683,
+        "sha256": "27826027bd9fb821a2b2a2b4a0ec31b6f571f75c4c7dbae785fb87d126785690",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "artemis.webp",
+          "size": 421124,
+          "sha256": "6b07cf524ca9020036f20ffa919476877a8cace3fde1658404f99782e948ea59",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "artemis-low.webp",
+          "size": 94226,
+          "sha256": "5dfedd61380eada00fc4aa8f6fb339a03d3c7b9580c97551ab8193656cd2fd86",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "athenaeum",
+      "district": "acropolis",
+      "title": "The question desk",
+      "original": {
+        "name": "athenaeum-original.png",
+        "size": 3141248,
+        "sha256": "e0f660ea729843ed32882ab5e5b2a00b2bd2257c2f734f14d231aa2f3acedfbd",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "athenaeum-8192.png",
+        "size": 35719751,
+        "sha256": "7237dd1a8890390a98a167ac0b105e8257424aba5f0dd78ea27eecb0a968d1a5",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "athenaeum.webp",
+          "size": 424950,
+          "sha256": "aa82a69c8d54c179a618921ed2af705d4000ab7072d1de4a3462031eb1f2e563",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "athenaeum-low.webp",
+          "size": 98166,
+          "sha256": "fd691dff4ff3a533b6c410d1cabf1cf56669d87b9661db4a62406e0c13ac0112",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "bastion",
+      "district": "hearth-district",
+      "title": "The watch house",
+      "original": {
+        "name": "bastion-original.png",
+        "size": 3040076,
+        "sha256": "d89bfbeda08ffd61943755cd6c3e596a541595d1a858b41c4cba9e0b1b7b0113",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "bastion-8192.png",
+        "size": 33924921,
+        "sha256": "c1d91ab51c9d95d90c4dd3ca51117c0e34150f217a7195c755d400f401c4fc96",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "bastion.webp",
+          "size": 383360,
+          "sha256": "6d2e396b88451c127e6285d8fce3d22b85af9dba1f77e557d74fd5c86044f610",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "bastion-low.webp",
+          "size": 76830,
+          "sha256": "4e184a9a7c8f3653a55bc817032bd0ecabfe4d8bc3fc6e5a733ebb367e7645a5",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "chronicle",
+      "district": "old-town",
+      "title": "The stair of hours",
+      "original": {
+        "name": "chronicle-original.png",
+        "size": 3247404,
+        "sha256": "bf23423a5b83d15327151ceb6a0bb1d0686e808e7bf566b970ad962a196661d6",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "chronicle-8192.png",
+        "size": 37783464,
+        "sha256": "808db671f631ce9a157fba2d80bd459d1b8ef34110075962c6d2629646c57bf8",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "chronicle.webp",
+          "size": 463698,
+          "sha256": "24c8537cd84556bfddea877cebf2a1e1b57b4aaaa1c53bc13aaeb4f6b02c9046",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "chronicle-low.webp",
+          "size": 107440,
+          "sha256": "321c34024fdf675374bf9b123da298d338d2d998efac72cc76a84e1da53e529b",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "continuity",
+      "district": "civic-forum",
+      "title": "The bell chamber",
+      "original": {
+        "name": "continuity-original.png",
+        "size": 2970577,
+        "sha256": "ba59affecee621a5d8d0ad1ac6ef9004c8d965c6483bdee2d5e9fc5ab637469f",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "continuity-8192.png",
+        "size": 32496929,
+        "sha256": "71f2120f1d664db027747394de9bc6b2c0f927c6dc58914ee9a3615623ef6e5e",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "continuity.webp",
+          "size": 339112,
+          "sha256": "5440e4a7379e82fa9673049f4239ff5fb289c3897b1aba7b11f1d776c82732d2",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "continuity-low.webp",
+          "size": 68602,
+          "sha256": "da134cbf5a137e74113668b9738a5071f1423c5f1cc1d378d9ba74c2fa3f4fec",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "demeter",
+      "district": "hearth-district",
+      "title": "The hillside nursery",
+      "original": {
+        "name": "demeter-original.png",
+        "size": 3581301,
+        "sha256": "b8fdd6c4ae3a8ba82217f0548ed2fec8f0fadd60fa2fcdf8855c04417d3afab1",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "demeter-8192.png",
+        "size": 39256046,
+        "sha256": "e507f33d6fe14b1d42e02b3414f61a4423d0454af00ae0af72d5c355ec13a783",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "demeter.webp",
+          "size": 505818,
+          "sha256": "5f1b18e956c0668a06559a8a23afa84ac7cd370a436b3d5f2a3e680230ec6311",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "demeter-low.webp",
+          "size": 117568,
+          "sha256": "014aee8dcdb08312615628dcd621f7ae736605a2776baeca1c6117f675c10c0f",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "elysium",
+      "district": "sanctum",
+      "title": "The still garden",
+      "original": {
+        "name": "elysium-original.png",
+        "size": 3175398,
+        "sha256": "8dad7cd737e0d5c6e72aa082f2a58932ad3ad80c5d87d073e284d6d3fda1d456",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "elysium-8192.png",
+        "size": 34607993,
+        "sha256": "9a6627b561357310018b477822efc3bf425f68e99d83e802b2817982f5978c77",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "elysium.webp",
+          "size": 389058,
+          "sha256": "00b4aa2c12367fc1b8a2c3160aff839ef30beb16018af66a84ba6677823ab1ef",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "elysium-low.webp",
+          "size": 87604,
+          "sha256": "29724cf3717c209357f2913dcf61f3ce29af2f1bdea5d821c9ec66cbcc853355",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "garage",
+      "district": "hearth-district",
+      "title": "The wheelwright",
+      "original": {
+        "name": "garage-original.png",
+        "size": 3202811,
+        "sha256": "450425023d88a504614209f10a7d71841fc9f34ea0ca3ab503ab64eca6adb459",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "garage-8192.png",
+        "size": 36335588,
+        "sha256": "51a97a2d324de721ddac6599d2488b552c59c846f132f41e778ac1e1dfe58d29",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "garage.webp",
+          "size": 444766,
+          "sha256": "29bc87b35265fcab66c39d08f5182fc50ba8c34942dc6464c34823c5317c0752",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "garage-low.webp",
+          "size": 104126,
+          "sha256": "503364b938b3aeeff61adae61ea14ab2c3774e388e1e2f896cca8ba7ee1cfdea",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "hearth",
+      "district": "hearth-district",
+      "title": "The miniature house",
+      "original": {
+        "name": "hearth-original.png",
+        "size": 3126763,
+        "sha256": "9350f87fc216a3e00a0c3e89cfb3d0799cb171f5cf20f3a924b6fc676625287e",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "hearth-8192.png",
+        "size": 34758301,
+        "sha256": "849202eb8d80696967284dbde2f37c9fbf6444d76dc8f9b42084dbbb87c59bcc",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "hearth.webp",
+          "size": 398168,
+          "sha256": "f786c7a4f725061ec3d3c0c8af55a85896bd4174b1bdd9e615ec41a3e0269f92",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "hearth-low.webp",
+          "size": 84698,
+          "sha256": "73a9492cb26bb695742e48f980b262937c5b5fbbcc85ba63ace61f0704d1e299",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "hermes",
+      "district": "agora",
+      "title": "The dispatch house",
+      "original": {
+        "name": "hermes-original.png",
+        "size": 3229342,
+        "sha256": "12097ac4bd9edf68d8ed7344d55205d8f71e10da15e5745e44b3e7c8f1d62cac",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "hermes-8192.png",
+        "size": 36847267,
+        "sha256": "623e50ef26c658cd0ab2d91ca0563074326a636c7e0316cc695221acbd0b0cf0",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "hermes.webp",
+          "size": 447524,
+          "sha256": "b3c4f61f6e507099f167622212a44105f45aeda72d8404754098b1cbbf8e0a36",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "hermes-low.webp",
+          "size": 103972,
+          "sha256": "59ffef560919b2e61251d5dd0becfe6a5d56123b0079019776a45f5348efdb4e",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "kairos",
+      "district": "agora",
+      "title": "The hour keeper",
+      "original": {
+        "name": "kairos-original.png",
+        "size": 2916526,
+        "sha256": "300ee1dcd1aa8998cdf251a7f662b9d4bdf21f5595eb7ef06539d139c1b412e9",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "kairos-8192.png",
+        "size": 33738008,
+        "sha256": "c1c6ee84c7f4ee9ceca7ec11be3a82d295ebd6dc2804e0ebcd982fdd70c15a94",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "kairos.webp",
+          "size": 351592,
+          "sha256": "0e2e5114cab296c91f005fd1177c066c6c37553ae269e2ee175f31816ebad1bf",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "kairos-low.webp",
+          "size": 82822,
+          "sha256": "df795e77b50dd17cea8b4f0cd2353329adbf7d923f20405ea8d62a28424a6ed0",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "kin",
+      "district": "old-town",
+      "title": "The jacaranda court",
+      "original": {
+        "name": "kin-original.png",
+        "size": 3469508,
+        "sha256": "2099719a1f35b27436578039d633bcd0a9bba9aeaf9256fb882cd2733bd50d43",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "kin-8192.png",
+        "size": 38631397,
+        "sha256": "2e1bc00ef17756fb2f9f33e24fa9b55c338e42f502623607f100047d6ec1361f",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "kin.webp",
+          "size": 503340,
+          "sha256": "cc4056f533a7ad13c5e223e0899d6a5e1b64aa210fed8eca21a46a6c2c501325",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "kin-low.webp",
+          "size": 111318,
+          "sha256": "570a2301a554ad0a77abca296639a37fd8810139d1eb5a443450a4481cfba409",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "observatory",
+      "district": "sanctum",
+      "title": "The meridian dome",
+      "original": {
+        "name": "observatory-original.png",
+        "size": 2759002,
+        "sha256": "691374f7ce6e3a44503fd2ecbfba7095f9bb843a437add53de3909468ab2fa99",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "observatory-8192.png",
+        "size": 31275459,
+        "sha256": "c535a1360f3f3fd9b03799662706a6d3b016d3e55850c9166833cb24a57bf869",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "observatory.webp",
+          "size": 295684,
+          "sha256": "3fe432f373d87581234956d220d7d8de46d788595dd20b27c5d60206e281f6b5",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "observatory-low.webp",
+          "size": 64334,
+          "sha256": "bc3b7a0d141c54b1d2fd5f6ed9ad402d5baa173dcc85a7cbacb4369b9355375a",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "polis",
+      "district": "civic-forum",
+      "title": "The council floor",
+      "original": {
+        "name": "polis-original.png",
+        "size": 3112344,
+        "sha256": "ad6fb651193164cf5ee566156144d8259548c4250c04543e259c4b7ad742d20d",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "polis-8192.png",
+        "size": 34229216,
+        "sha256": "c776b5249001a954299aa9c90fd3c9ebcdd82632722eb2d64fd143afd66b46b3",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "polis.webp",
+          "size": 384732,
+          "sha256": "83a424631011db5c9aeeeca49f5b32ef4272926a0df7e221a7b02bf278fe4574",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "polis-low.webp",
+          "size": 86936,
+          "sha256": "10f9ee496273d122ef6e8491a8cfcb5f9fd3925fcbf0bf491d57f51704f7a274",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "presence",
+      "district": "agora",
+      "title": "The public voice",
+      "original": {
+        "name": "presence-original.png",
+        "size": 3065738,
+        "sha256": "6376caf944ada3e84b43b8c990e244dfc53738bab50aa2a3e30d32de7e372e90",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "presence-8192.png",
+        "size": 33794277,
+        "sha256": "957ee77bdde27ec371f49928dd8eed45a1afaf5fdfbcb5c4100eb2786bc72545",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "presence.webp",
+          "size": 381928,
+          "sha256": "72b724cb2134a6279558bd67fe6f41950f34ab45af775c713aedb4c7977f3555",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "presence-low.webp",
+          "size": 89674,
+          "sha256": "6202d17944d3dd0cabb8cfd7d60866afb55b267afafb7c5c200c5a4543b06b9b",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "district": "civic-forum",
+      "title": "The blue gate",
+      "original": {
+        "name": "privacy-original.png",
+        "size": 3439070,
+        "sha256": "bbe8a80903e78a17fb29ee6490fbdfaff37ea61fabdd42bcb8d34db872305df4",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "privacy-8192.png",
+        "size": 38694784,
+        "sha256": "21b8aff3b5052e0d57b513b0adf37339069c699c2eb00bbabab85ee92a54232f",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "privacy.webp",
+          "size": 500380,
+          "sha256": "b432f7f99a2ca5e9654d2e6c2f5733dc73c573c50e92bbdccb339639c0df4025",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "privacy-low.webp",
+          "size": 114386,
+          "sha256": "9fae92b218131c09821ba0464930c5d6d9a8543ea81c5ac7c9f5bea754a2c4b5",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "records",
+      "district": "civic-forum",
+      "title": "The registry arcade",
+      "original": {
+        "name": "records-original.png",
+        "size": 3174372,
+        "sha256": "e5d432d7bd5c0b12fd32b991438bdc83ab2c7a62a0619de08e50bea778059768",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "records-8192.png",
+        "size": 36027231,
+        "sha256": "ffb638b28e2a2c2c76230676558d2f5c85353209b6147082791a08dedbcad7d4",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "records.webp",
+          "size": 433492,
+          "sha256": "80dc1dae9a2c61ab9e011c3636155f303896da8adf03abd427d9042cc497ba71",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "records-low.webp",
+          "size": 97794,
+          "sha256": "27a91746da84311fb783d49e03b895f93c15a65ce5350c52b29d182cf8d52bbd",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "district": "agora",
+      "title": "The merchant’s stall",
+      "original": {
+        "name": "selling-original.png",
+        "size": 3207133,
+        "sha256": "3319d0c3c8b15bec853e4361109571ac49bfae9cec3f60426cb373eb2ccd9ffc",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "selling-8192.png",
+        "size": 36576267,
+        "sha256": "c11881eedc07865d49f24527e951a5b026447de7a5e4d640a2cbf3002c4e8a99",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "selling.webp",
+          "size": 443962,
+          "sha256": "d725e515f97bfa4f041023e98bb8a77255488c00c9497a757c28590dedb8fab3",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "selling-low.webp",
+          "size": 99360,
+          "sha256": "6304c8218f8d49a7b662264b31f877c72ca1ee5e2ea216cb3ab8b1b9927b3434",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    }
+  ]
+}
