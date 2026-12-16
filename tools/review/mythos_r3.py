@@ -31,6 +31,11 @@ Plays the invented example world "The Glass Drift" through the storyteller, only
     forms; the storyteller offers "Buy Rope for 2 Coin" and its tap previews the trade; a promise previews and then shows
     on the Promises strip with its turns left; Buy on the market panel previews the trade with nothing changed, and on
     confirm the price is paid and the stock drops; arriving at the Quay keeps the promise ("Promise kept").
+  - laws and the world's own environment, in two fresh shrine worlds built through the sheet's forms (a cycle "Time of
+    day", Day then Night, and the Keepers' "Shrine Law" forbidding "taking from Old Shrine", seen only when "Time of day
+    is not Night", broken "Keepers Wrath +2"): the stage shows the track's state and the law; by day taking the Silver
+    Bell tells a "Law broken" beat and Wrath becomes 2; with the track set to Night by hand, the same deed tells an
+    "Unseen" beat and Wrath stays 0. The page never asks for the player's location (navigator.geolocation is never called).
 It also checks that no control is clipped or covered, the page never scrolls sideways, nothing leaves the browser,
 every localStorage key outside Mythos's own two is byte-identical afterwards, and there are no script errors.
 
@@ -66,6 +71,17 @@ FAKE_MODEL = """(() => { let mode = 'hang'; const __food = """ + FOOD_JS + """;
     if (mode === 'malformed') res('I think {"narration": "The tide turns", "effects": ["Hull -1"');
     if (mode === 'good') res(JSON.stringify({ narration: "The reef hums under the keel.", effects: [__food()], cues: [{ cue: "weather", params: { kind: "rain" } }] }));
   }) }) }; })()"""
+
+# Installed before any page script runs: the table must never ask where the player is (a world's day and night are its
+# own track, never the real clock, place or weather). Each call is counted on window and also reported to the proof,
+# so a call before a reload is not lost when the page's own counter starts again.
+NO_GEO = """(() => { window.__geoCalls = 0;
+  const seen = function () { window.__geoCalls = (window.__geoCalls || 0) + 1; try { if (window.__mythosGeoSeen) window.__mythosGeoSeen(); } catch (e) {} return 0; };
+  const g = navigator.geolocation; if (!g) return;
+  for (const k of ['getCurrentPosition', 'watchPosition']) {
+    try { Object.defineProperty(Object.getPrototypeOf(g), k, { value: seen, configurable: true, writable: true }); } catch (e) {}
+    try { g[k] = seen; } catch (e) {}
+  } })()"""
 
 
 GNEXT_DIAG = """() => { const s = document.querySelector('.lt-genesis'), b = s && s.querySelector('.lt-g-next'), c = s && s.querySelector('.lt-g-card');
@@ -107,6 +123,9 @@ def run(base, out):
                     if host != origin or req.resource_type in ("fetch", "xhr", "websocket", "eventsource", "ping"):
                         during.append(f"{req.resource_type} {req.url[:90]}")
             ctx.on("request", on_req)
+            geo_seen = []
+            ctx.expose_function("__mythosGeoSeen", lambda: geo_seen.append(1))
+            ctx.add_init_script(NO_GEO)
             ctx.route("**/*", lambda route, req: route.abort() if urlparse(req.url).netloc != origin else route.continue_())
             p = ctx.new_page()
             p.on("dialog", lambda d: d.accept())
@@ -666,6 +685,116 @@ def run(base, out):
                 and len(kp["strip"]) == 1 and "Kept" in kp["strip"][0] and "Quay" in kp["strip"][0] and kp["market"] == 0 and kp["facts"] == ["The quay keeper nods"] and S()["history"] == []
             p.locator(".lt-scene .lt-vows").evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
             p.screenshot(path=f"{out}/{name}-24-promise-kept.png")
+
+            # R26/R27 laws and the world's own environment on the table, in two fresh worlds of their own (the worlds above
+            # are left as they are), each the shape of the unit fixture's shrine(): a cycle "Time of day" (Day, then Night)
+            # and the Keepers' Shrine Law forbidding "taking from Old Shrine", seen only when "Time of day is not Night".
+            # Built through the world sheet's forms and its hand edits, as an author does. By day taking the bell breaks
+            # the law (Wrath 2); in a world set to Night by hand the same deed is unseen (Wrath 0). Night is the world's own
+            # track, never the real clock or weather, and the page never asks where the player is.
+            p.evaluate("""(() => { window.__lawdef = (kind, vals) => { const f = document.querySelector('form.lt-defform[data-kind=' + kind + ']'); const d = f.closest('details'); if (d) { d.hidden = false; d.open = true; }
+                for (const [n, v] of Object.entries(vals)) { const i = f.querySelector('[name=' + n + ']'); i.value = v; i.dispatchEvent(new Event(i.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); }
+                f.requestSubmit(); };
+              /* a hand edit from the world sheet: the row's own Edit button opens its editor, a value is picked and saved */
+              window.__handedit = (sel, v) => { const li = document.querySelector(sel), b = li.querySelector('button[aria-label^="Edit "]'); b.click();
+                const f = li.querySelector('form.lt-edit'), c = f.querySelector('[name=v]'); c.value = v; c.dispatchEvent(new Event('change', { bubbles: true })); f.requestSubmit(); }; })()""")
+
+            def ldef(kind, vals, until):
+                p.evaluate("([k, v]) => window.__lawdef(k, v)", [kind, vals])
+                try:
+                    p.wait_for_function(until, timeout=10000)
+                except Exception:
+                    print(f"{kind} form refused: " + p.evaluate("(k) => (document.querySelector('form.lt-defform[data-kind=' + k + '] .lt-err') || {}).textContent || ''", kind), file=sys.stderr, flush=True)
+                    raise
+                p.wait_for_timeout(250)
+
+            def handedit(sel, v, until):
+                p.evaluate("([s, v]) => window.__handedit(s, v)", [sel, v])
+                try:
+                    p.wait_for_function(until, timeout=10000)
+                except Exception:
+                    print(f"hand edit {sel} refused: " + p.evaluate("(s) => (document.querySelector(s + ' .lt-edit .lt-err') || {}).textContent || ''", sel), file=sys.stderr, flush=True)
+                    raise
+                p.wait_for_timeout(250)
+
+            W = "window.MYTHOS_TABLE.world"
+            ENV_JS = """(() => { const w = window.MYTHOS_TABLE.world, E = window.MYTHOS_WORLD, env = document.querySelector('.lt-scene .lt-env'), laws = document.querySelector('.lt-scene .lt-laws');
+              const t = (w.tracks || [])[0], l = (w.laws || [])[0], tli = env && t ? env.querySelector('.lt-env-t[data-track="' + t.id + '"]') : null, lli = laws && l ? laws.querySelector('.lt-law[data-law="' + l.id + '"]') : null;
+              return { env: env ? { head: env.querySelector('small').textContent, name: tli ? tli.querySelector('.lt-env-n').textContent : null, now: tli ? tli.querySelector('b').textContent : null } : null,
+                law: lli ? { name: lli.querySelector('b').textContent, text: lli.textContent, forbids: lli.classList.contains('lt-law-forbids') } : null,
+                sheet: !document.querySelector('.lt-sec-env').hidden && !document.querySelector('.lt-sec-laws').hidden,
+                engineNow: t && E.environmentOf ? (E.environmentOf(w)[0] || {}).now : null,
+                wrath: ((w.entities || [])[0] || { values: {} }).values.wrath, at: (w.places || []).find((x) => x.id === (w.marks || {}).at) ? 'Old Shrine' : null,
+                bell: ((w.items || [])[0] || {}).holder || '' }; })()"""
+
+            def shrine(world_name, time):
+                p.evaluate("document.querySelector('[data-act=new]').click()"); p.wait_for_selector(".lt-newworld", timeout=5000)
+                nw = p.locator(".lt-newworld")
+                nw.locator("[name=name]").fill(world_name)
+                mk = nw.locator("button[type=submit]")
+                mk.evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150); mk.click()
+                p.wait_for_function(f"{W} && {W}.name === {json.dumps(world_name)}", timeout=10000); p.wait_for_timeout(300)
+                ldef("Place", {"name": "Old Shrine", "text": "A bell niche, and keepers who watch who takes what.", "links": ""}, f"({W}.places || []).length === 1")
+                ldef("Item", {"name": "Silver Bell", "qty": "1", "holder": "Old Shrine", "text": ""}, f"({W}.items || []).length === 1")
+                ldef("Kind", {"label": "Order", "text": ""}, f"({W}.kinds || []).length === 1")
+                p.evaluate("window.__lawdef('Trait', { kind: window.MYTHOS_TABLE.world.kinds[0].id, label: 'Wrath', type: 'int', default: '0', min: '0', max: '9' })")
+                p.wait_for_function(f"(({W}.kinds[0] || {{}}).fields || []).length === 1", timeout=10000); p.wait_for_timeout(250)
+                p.evaluate("window.__lawdef('Entity', { kind: window.MYTHOS_TABLE.world.kinds[0].id, name: 'Keepers', place: 'Old Shrine' })")
+                p.wait_for_function(f"({W}.entities || []).length === 1", timeout=10000); p.wait_for_timeout(250)
+                ldef("Track", {"name": "Time of day", "kind": "cycle", "states": "Day\nNight", "every": "9"}, f"({W}.tracks || []).length === 1")
+                ldef("Law", {"name": "Shrine Law", "who": "Keepers", "rule": "forbids", "deeds": "taking from Old Shrine",
+                             "witness": "Time of day is not Night", "broken": "Keepers Wrath +2"}, f"({W}.laws || []).length === 1")
+                handedit(".lt-places .lt-at", "Old Shrine", f"({W}.marks || {{}}).at === {W}.places[0].id")
+                if time != "Day":  # a cycle starts at its first state; any other is set by hand, as a recorded edit
+                    handedit(".lt-tracks li[data-id]", time, f"window.MYTHOS_WORLD.environmentOf({W})[0].now === {json.dumps(time)}")
+                return p.evaluate(ENV_JS)
+
+            def take_bell():
+                s_b = S()
+                p.fill("#lt-action", "get the Silver Bell"); p.click(".lt-go"); p.wait_for_selector(".lt-confirm", timeout=5000)
+                prev = {"beats": p.evaluate(BEATS_JS, ".lt-proposal"), "rev": S()["rev"], "wrath": p.evaluate(f"{W}.entities[0].values.wrath")}
+                p.click(".lt-confirm"); settle(s_b["rev"]); p.wait_for_timeout(300)
+                return {"preview": prev, "beats": p.evaluate(BEATS_JS, LAST), "after": p.evaluate(ENV_JS), "rev": s_b["rev"], "history": S()["history"]}
+
+            def law_ok(e, now):
+                return bool(e["env"]) and e["env"]["head"] == "The world around" and e["env"]["name"] == "Time of day" and e["env"]["now"] == now \
+                    and e["engineNow"] == now and bool(e["law"]) and e["law"]["name"] == "Shrine Law" and e["law"]["forbids"] \
+                    and "forbids taking from Old Shrine" in e["law"]["text"] and "seen only when Time of day is not Night" in e["law"]["text"] and e["sheet"]
+
+            # by day: the law is seen, so taking the bell breaks it, the beat names it and only its consequence follows
+            day0 = shrine("Shrine by Day", "Day")
+            p.locator(".lt-scene").evaluate("(e) => e.scrollIntoView({ block: 'start' })"); p.wait_for_timeout(150)
+            r["laws_clipped"] = p.evaluate(CLIP_JS, ".lt-scene")
+            p.screenshot(path=f"{out}/{name}-25-law-by-day.png")
+            day = take_bell()
+            r["laws_day"] = {"before": day0, "turn": day}
+            r["laws_day_breach_ok"] = law_ok(day0, "Day") and day0["at"] == "Old Shrine" and day0["wrath"] == 0 and day0["bell"] != "" \
+                and day["preview"]["rev"] == day["rev"] and day["preview"]["wrath"] == 0 and any(b[0] == "Law broken" for b in day["preview"]["beats"]) \
+                and any(b[0] == "Law broken" and "lt-b-breach" in b[1] for b in day["beats"]) and not any(b[0] == "Unseen" for b in day["beats"]) \
+                and day["after"]["wrath"] == 2 and day["after"]["env"] and day["after"]["env"]["now"] == "Day" \
+                and bool(day["after"]["law"]) and "broken this turn" in day["after"]["law"]["text"] and day["history"] == []
+            p.locator(".lt-scene .lt-laws").evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
+            p.screenshot(path=f"{out}/{name}-26-law-broken.png")
+
+            # by night (set by hand on the world's own track): the same deed is unseen and breaks nothing
+            night0 = shrine("Shrine by Night", "Night")
+            p.locator(".lt-scene").evaluate("(e) => e.scrollIntoView({ block: 'start' })"); p.wait_for_timeout(150)
+            p.screenshot(path=f"{out}/{name}-27-shrine-by-night.png")
+            night = take_bell()
+            r["laws_night"] = {"before": night0, "turn": night}
+            r["laws_night_unseen_ok"] = law_ok(night0, "Night") and night0["at"] == "Old Shrine" and night0["wrath"] == 0 \
+                and night["preview"]["rev"] == night["rev"] and any(b[0] == "Unseen" for b in night["preview"]["beats"]) \
+                and any(b[0] == "Unseen" and "lt-b-unseen" in b[1] for b in night["beats"]) and not any(b[0] == "Law broken" for b in night["beats"]) \
+                and night["after"]["wrath"] == 0 and night["after"]["env"] and night["after"]["env"]["now"] == "Night" \
+                and bool(night["after"]["law"]) and "broken" not in night["after"]["law"]["text"] and night["history"] == []
+            p.locator(".lt-scene .lt-env").evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
+            p.screenshot(path=f"{out}/{name}-28-unseen-by-night.png")
+            # the stage shows each world's own state, read back to back in the same minute: Day in one, Night in the
+            # other, so neither came from the real clock
+            r["env_shown_ok"] = law_ok(day0, "Day") and law_ok(night0, "Night") and law_ok(day["after"], "Day") and law_ok(night["after"], "Night")
+            geo = p.evaluate("window.__geoCalls")
+            r["geolocation"] = {"page": geo, "context": len(geo_seen)}
+            r["no_geolocation_ok"] = geo == 0 and not geo_seen
             playing["on"] = False
             post = snap()
             changed = sorted(k for k in set(pre) | set(post) if k not in OWN and pre.get(k) != post.get(k))
@@ -675,8 +804,9 @@ def run(base, out):
                       "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "memory_ok", "omen_ok", "deeds_ok", "recap_ok", "genesis_ok", "genesis_told", "road_ok", "codex_ok", "meanwhile_ok",
                       "stage_ok", "hand_ok", "felt_ok", "malformed_kept_ok",
                       "ripples_blank_ok", "ripples_secret_hidden_ok", "rest_only_declared_ok", "rest_preview_ok", "rest_beat_ok", "standing_ok", "knows_ok", "ripples_still_ok",
-                      "trade_blank_ok", "trade_defined_ok", "trade_offered_ok", "trade_offer_preview_ok", "promise_ok", "trade_preview_ok", "trade_paid_ok", "promise_kept_ok"]
-            CLIPS = ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped", "ripples_clipped", "trade_clipped")
+                      "trade_blank_ok", "trade_defined_ok", "trade_offered_ok", "trade_offer_preview_ok", "promise_ok", "trade_preview_ok", "trade_paid_ok", "promise_kept_ok",
+                      "laws_day_breach_ok", "laws_night_unseen_ok", "env_shown_ok", "no_geolocation_ok"]
+            CLIPS = ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped", "ripples_clipped", "trade_clipped", "laws_clipped")
             clip = [x for k in CLIPS for x in r[k]["bad"]]
             side = any(r[k].get("sideways") for k in CLIPS)
             failed = [k for k in checks if not r.get(k)] + (["clipped: " + "; ".join(clip[:6])] if clip else []) + (["sideways scroll"] if side else []) \
