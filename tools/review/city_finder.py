@@ -28,8 +28,12 @@ with sync_playwright() as p:
         page.wait_for_function("document.getElementById('drawer').open",timeout=3000)
         page.locator('#query').fill('SECRET-CANARY')
         assert page.locator('#rows .finder-row').count()==0
+        # 17 Dec 2026: all 13 placeholders were promoted (Calliope to Chronicle); Academia now opens as an application and no
+        # destination may still be labelled a placeholder
         page.locator('#query').fill('Learning')
-        assert 'Placeholder' in page.locator('[data-destination=academia]').inner_text()
+        assert 'Open application' in page.locator('[data-destination=academia]').inner_text()
+        page.locator('#query').fill('')
+        assert not page.locator('#rows .finder-row', has_text='Placeholder').count()
         page.locator('#query').fill('Titan')
         assert 'Protected' in page.locator('[data-destination=titan]').inner_text()
         page.locator('#query').fill('Kairos')
@@ -39,6 +43,6 @@ with sync_playwright() as p:
         page.wait_for_url('**/pillars/kairos/')
         assert page.evaluate("JSON.parse(localStorage.getItem('prometheus.city.finder.v1')).recents[0].destinationId==='kairos'")
         assert page.evaluate("JSON.parse(localStorage.getItem('prometheus.kairos.events'))[0].title==='SECRET-CANARY'")
-        print(f'PASS {w}x{h}: 42 routes, keyboard, focus/camera, pin, protected and placeholder labels, exact launch, no private search')
+        print(f'PASS {w}x{h}: 42 routes, keyboard, focus/camera, pin, protected and application labels (no placeholder left), exact launch, no private search')
         c.close()
     b.close()
