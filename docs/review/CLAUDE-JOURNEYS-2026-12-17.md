@@ -297,7 +297,8 @@ are kept apart: nothing here is owner-accepted yet.
   cancels a live run still testing an older one (`.github/workflows/proofs.yml`, concurrency group). A slow step in the Athenaeum proofs
   ended one live run outright (25 proofs never ran); that block now reports its unfinished proofs as failures and the run goes on. MENU-2
   read the crest mid-fade on two slow live runs (its 0.6 s fade starts when the painting lands); it now waits for the fade, up to
-  6 s, and still fails if the crest never steps back.
+  6 s, and still fails if the crest never steps back. TOWN-4 read the waterfall before its panner existed on one CI run
+  (pan 0 instead of -0.9); it now waits for the panner as well, with the same check.
 - **Not done yet:** each group's deeper action with synthetic data (a forecast interval, a draft, a service entry, a reserve
   scenario, an order, a stock history; protected operations in Privacy, Aegis and Continuity by synthetic negative tests).
 

@@ -217,7 +217,9 @@ with sync_playwright() as p:
         p7.goto(f"{URL}?now=2026-07-04T21:30&sky=night&wx=clear&home=orbit&nosweep=1#/", wait_until="load"); p7.evaluate("localStorage.setItem('prom.deck.townSound', '1')")
         p7.goto(f"{URL}?now=2026-07-04T21:30&sky=night&wx=clear&home=orbit&nosweep=1#/", wait_until="load"); p7.wait_for_selector(".realm .rl-core", timeout=20000); p7.wait_for_timeout(1500)
         p7.mouse.click(200, 640)
-        try: p7.wait_for_function("(() => { const s = document.querySelector('.realm').sound.state(); return s.running && s.placed.waterfall && s.placed.river && s.room === 'forest'; })()", timeout=20000)
+        # 2026-12-17: also wait for the waterfall's panner: state() reports pan 0 until it exists, and on a slow CI runner the first
+        # reading was taken before it did (w0 pan 0 instead of -0.9, so "comes in from the side" could not be read). The check is unchanged.
+        try: p7.wait_for_function("(() => { const s = document.querySelector('.realm').sound.state(); return s.running && s.placed.waterfall && s.placed.river && s.room === 'forest' && Math.abs(s.placed.waterfall.pan) > 0.05; })()", timeout=20000)
         except Exception: pass
         t0 = p7.evaluate("() => { const r = document.querySelector('.realm'); return { s: r.sound.state(), v: r.view() }; }")
         p7.mouse.move(120, 420); p7.mouse.down(); p7.mouse.move(260, 420, steps=8); p7.mouse.move(330, 420, steps=6); p7.mouse.up(); p7.wait_for_timeout(2600)
