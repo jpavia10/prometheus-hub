@@ -295,7 +295,9 @@ are kept apart: nothing here is owner-accepted yet.
 - **Live proofs:** four `proofs-live` runs failed today on "37 levels expected, 39 drawn": each checked out one commit while the
   next push deployed under it. The live run now reads the registry the site serves (`proofs/run.py`), and a newer deployment
   cancels a live run still testing an older one (`.github/workflows/proofs.yml`, concurrency group). A slow step in the Athenaeum proofs
-  ended one live run outright (25 proofs never ran); that block now reports its unfinished proofs as failures and the run goes on.
+  ended one live run outright (25 proofs never ran); that block now reports its unfinished proofs as failures and the run goes on. MENU-2
+  read the crest mid-fade on two slow live runs (its 0.6 s fade starts when the painting lands); it now waits for the fade, up to
+  6 s, and still fails if the crest never steps back.
 - **Not done yet:** each group's deeper action with synthetic data (a forecast interval, a draft, a service entry, a reserve
   scenario, an order, a stock history; protected operations in Privacy, Aegis and Continuity by synthetic negative tests).
 

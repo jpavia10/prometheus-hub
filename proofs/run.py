@@ -287,6 +287,10 @@ with sync_playwright() as p:
           const ids = [...document.querySelectorAll('.mn-lvl')].map((b) => b.dataset.pillar); const painted = ids.filter((id) => idx.worlds.includes(id));
           return { worlds: idx.worlds.length, home: idx.worlds.includes('home'), miss, levels: ids.length, painted: painted.length, first: ids[0] }; }""")
         pw.evaluate("document.querySelectorAll('.mn-lvl')[1].click()"); pw.wait_for_timeout(900)   # the second level: a tap on the open one would enter it
+        # 2026-12-17: the crest's 0.6 s fade starts only when the level's painting has landed; on a slow runner that can be near the
+        # 0.9 s mark (two live runs read opacity 1 mid-fade). Wait for the fade itself, up to 6 s; the check below is unchanged.
+        try: pw.wait_for_function("() => document.querySelector('.menu').classList.contains('art') && +getComputedStyle(document.querySelector('.mn-emblem')).opacity < 0.05", timeout=6000)
+        except Exception: pass
         s0 = pw.evaluate("() => ({ art: document.querySelector('.menu').classList.contains('art'), crest: getComputedStyle(document.querySelector('.mn-emblem')).opacity, title: document.querySelector('.mn-title').textContent })")
         boot = pw.evaluate("() => { const d = document.createElement('div'); d.id = 'boot'; document.body.append(d); const bg = getComputedStyle(d, '::before').backgroundImage; d.remove(); return bg; }")
         ok = w["worlds"] >= 28 and w["home"] and not w["miss"] and w["painted"] == w["levels"] and s0["art"] and float(s0["crest"]) < 0.05 and "world_home.webp" in boot and not bw
