@@ -71,7 +71,23 @@ def proof(url, pack):
                    for _, q, w, kind in report[0])
         print('PASS 102/102 verified network decodes. Retained', report[1], flush=True)
         def home():
-            pg.locator('.hl-shortcut:visible, .hl-home:visible').first.click()
+            pg.wait_for_selector('#atlas-shell:not([inert])')
+            pg.wait_for_function("['ready','failed'].includes(document.documentElement.dataset.hearthLight)")
+            state = pg.evaluate("document.documentElement.dataset.hearthLight")
+            assert state == 'ready', ('Hearth preview module failed', state)
+            try:
+                pg.locator('.hl-shortcut:visible, .hl-home:visible').first.click()
+            except Exception as exc:
+                diagnostic = pg.evaluate("""() => ({
+                  state: document.documentElement.dataset.hearthLight,
+                  place: history.state?.place,
+                  controller: !!navigator.serviceWorker?.controller,
+                  stripHidden: document.querySelector('.hl-strip')?.hidden,
+                  shortcutHidden: document.querySelector('.hl-shortcut')?.hidden,
+                  markerHidden: document.querySelector('.hl-home')?.hidden,
+                  arrival: !!document.querySelector('#first-fire')
+                })""")
+                raise AssertionError(('Hearth controls unavailable', diagnostic, errors)) from exc
             pg.wait_for_selector('[data-entry=hearth]', state='attached')
         def restored(quality, source):
             pg.wait_for_function('v=>document.documentElement.dataset.restoration===v',

@@ -190,6 +190,16 @@
   }
   app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
+  // Instrument links carry a public view name only. Unknown fragments are inert.
+  function instrumentLink() {
+    const dest = location.hash.slice(1);
+    if (["pass", "solar", "psps"].includes(dest)) switchTab(dest);
+  }
+  if (typeof location !== "undefined") {
+    instrumentLink();
+    window.addEventListener("hashchange", instrumentLink);
+  }
+
   function emitStore() {
     window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar: "aether", k: "solar" } }));
   }

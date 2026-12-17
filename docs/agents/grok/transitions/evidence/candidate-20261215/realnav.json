@@ -1,0 +1,260 @@
+{
+ "emulated": true,
+ "base": "local static copy of the hub",
+ "runs": [
+  {
+   "via": "directory->exterior->Enter link",
+   "q": "Athenaeum",
+   "wallMs": 4148,
+   "url": "/prometheus-hub/pillars/athenaeum/",
+   "arrival": true,
+   "id": "athenaeum",
+   "descriptor": "tx.city~athenaeum.portico-constellation.v1",
+   "clickToScriptMs": 1482,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1442.3999999985099
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Athenaeum"
+  },
+  {
+   "via": "directory->exterior->Enter link",
+   "q": "Foundry",
+   "wallMs": 4392,
+   "url": "/prometheus-hub/pillars/foundry/",
+   "arrival": true,
+   "id": "foundry",
+   "descriptor": "tx.city~foundry.molten-mechanism.v1",
+   "clickToScriptMs": 263,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1968.800000000745
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Foundry"
+  },
+  {
+   "via": "directory->exterior->Enter link",
+   "q": "Hearth",
+   "wallMs": 11931,
+   "url": "/prometheus-hub/pillars/hearth/",
+   "arrival": true,
+   "id": "hearth",
+   "descriptor": "tx.city~hearth.lit-window.v1",
+   "clickToScriptMs": 1330,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1387.699999999255
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Hephaestus Hearth"
+  },
+  {
+   "via": "directory->exterior->Enter link",
+   "q": "Mythos",
+   "wallMs": 2615,
+   "url": "/prometheus-hub/pillars/mythos/",
+   "arrival": true,
+   "id": "mythos",
+   "descriptor": "tx.city~mythos.ink-and-page.v1",
+   "clickToScriptMs": 292,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1325.5
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Mythos · Creative & Lore Studio"
+  },
+  {
+   "via": "directory->exterior->Enter link",
+   "q": "Kairos",
+   "wallMs": 2744,
+   "url": "/prometheus-hub/pillars/kairos/",
+   "arrival": true,
+   "id": "kairos",
+   "descriptor": "tx.city~kairos.clock-courier.v1",
+   "clickToScriptMs": 483,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1188.2999999970198
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Kairos Meridian"
+  },
+  {
+   "via": "directory->exterior->Enter link",
+   "q": "Athenaeum",
+   "wallMs": 2597,
+   "url": "/prometheus-hub/pillars/athenaeum/",
+   "arrival": true,
+   "id": "athenaeum",
+   "descriptor": "tx.city~athenaeum.portico-constellation.v1",
+   "clickToScriptMs": 359,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1477
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Athenaeum"
+  },
+  {
+   "via": "directory->exterior->Enter link",
+   "q": "Foundry",
+   "wallMs": 3052,
+   "url": "/prometheus-hub/pillars/foundry/",
+   "arrival": true,
+   "id": "foundry",
+   "descriptor": "tx.city~foundry.molten-mechanism.v1",
+   "clickToScriptMs": 344,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1572.300000000745
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Foundry"
+  },
+  {
+   "via": "city-finder-preview(location.assign)",
+   "q": "Athenaeum",
+   "wallMs": 372,
+   "url": "/prometheus-hub/pillars/athenaeum/",
+   "arrival": true,
+   "id": "athenaeum",
+   "descriptor": "tx.city~athenaeum.portico-constellation.v1",
+   "clickToScriptMs": 238,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1464.8999999985099
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Athenaeum"
+  },
+  {
+   "via": "city-finder-preview(location.assign)",
+   "q": "Foundry",
+   "wallMs": 335,
+   "url": "/prometheus-hub/pillars/foundry/",
+   "arrival": true,
+   "id": "foundry",
+   "descriptor": "tx.city~foundry.molten-mechanism.v1",
+   "clickToScriptMs": 275,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1519.5999999977648
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Foundry"
+  }
+ ],
+ "checks": {
+  "finder": {
+   "pass": true,
+   "pageErrors": 0,
+   "errs": []
+  },
+  "interrupt": {
+   "overlayBefore": true,
+   "skipMs": 11,
+   "result": {
+    "ended": "key",
+    "plan": "layered",
+    "playedMs": 17.899999998509884
+   },
+   "focusInOverlay": 0,
+   "pass": true,
+   "pageErrors": 0
+  },
+  "gateways": {
+   "Titan": {
+    "landed": true,
+    "requestsToGateway": [
+     "document:nav"
+    ],
+    "note": null,
+    "overlay": false
+   },
+   "Midas": {
+    "landed": true,
+    "requestsToGateway": [
+     "document:nav"
+    ],
+    "note": null,
+    "overlay": false
+   },
+   "pass": true,
+   "pageErrors": 0
+  },
+  "assetsOffline": {
+   "url": "/prometheus-hub/pillars/foundry/",
+   "arrival": true,
+   "id": "foundry",
+   "descriptor": "tx.*~foundry.ember-iris.v1",
+   "clickToScriptMs": 344,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1470.3999999985099
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Foundry",
+   "wallMs": 2941,
+   "pass": true,
+   "pageErrors": 0
+  },
+  "reducedMotion": {
+   "url": "/prometheus-hub/pillars/athenaeum/",
+   "arrival": true,
+   "id": "athenaeum",
+   "descriptor": "tx.city~athenaeum.portico-constellation.v1",
+   "clickToScriptMs": 231,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "poster",
+    "playedMs": 275.70000000298023
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Athenaeum",
+   "mediaRequests": 0,
+   "pass": true,
+   "pageErrors": 0
+  },
+  "disabledByDefault": {
+   "hook": false,
+   "arrival": false,
+   "overlay": false,
+   "pass": true
+  }
+ }
+}

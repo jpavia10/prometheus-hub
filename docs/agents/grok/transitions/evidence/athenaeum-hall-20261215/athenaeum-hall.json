@@ -1,0 +1,244 @@
+{
+ "emulated": true,
+ "browser": "157.0.8103.78",
+ "started": "2026-12-15T04:28:48.283Z",
+ "viewports": {
+  "390x844": {
+   "skipThenOffer": {
+    "syncGone": true,
+    "syncMs": 1,
+    "overlayGone": true,
+    "nextFrameMs": 1267,
+    "note": "nextFrameMs includes the app's own software-GL sky frame under emulation",
+    "usable": true,
+    "pillVisible": true,
+    "overlays": 0,
+    "hall": false,
+    "errs": 0,
+    "fails": [
+     "404 /prometheus-hub/kit/audio-focus.mjs"
+    ],
+    "pass": true
+   },
+   "open": {
+    "openMs": 21,
+    "drawn": true,
+    "links": [
+     "#",
+     "#chronicle",
+     "#index",
+     "#library",
+     "#shelf"
+    ],
+    "tint": "rgba(255, 122, 64, 0.118)",
+    "placeholderLabel": true,
+    "focusInHall": true,
+    "appInert": true,
+    "linksOk": true,
+    "pass": true
+   },
+   "discover": {
+    "found": true,
+    "say": "You found a loose page: a hidden room.",
+    "shown": true,
+    "link": "#new",
+    "placeholder": true,
+    "pass": true
+   },
+   "tourAndEscape": {
+    "tour": [
+     "The Sky: Follow the stars.",
+     "The Chronicle: Walk it in order.",
+     "The Index: Browse by name.",
+     "The Library: Walk the stacks.",
+     "The Shelf: What you keep close.",
+     "That is every room. Pick one, or go to the app."
+    ],
+    "hallGone": true,
+    "inert": 0,
+    "focusOnPill": true,
+    "pass": true
+   },
+   "linkToApp": {
+    "hash": "#library",
+    "hallGone": true,
+    "inert": 0,
+    "pillBack": true,
+    "pass": true
+   },
+   "tabAndRotate": {
+    "rafPausedWhileHidden": true,
+    "running": false,
+    "rot": {
+     "canvasW": 1688,
+     "cssW": 844,
+     "links": 5
+    },
+    "pass": true
+   },
+   "rapid": {
+    "overlays": 0,
+    "halls": 0,
+    "pills": 1,
+    "inert": 0,
+    "pass": true
+   },
+   "errors": [],
+   "errorsPass": true,
+   "reducedMotion": {
+    "plan": "poster",
+    "hallDrawsWhileOpen": 0,
+    "found": true,
+    "drawn": true,
+    "mediaRequestsAfterOpen": 0,
+    "errs": 0,
+    "fails": [
+     "404 /prometheus-hub/kit/audio-focus.mjs"
+    ],
+    "rafWhileOpenIsHallDraws": true,
+    "pass": true
+   },
+   "offline": {
+    "links": 5,
+    "drawn": true,
+    "uncaught": 0,
+    "pass": true
+   },
+   "hallModuleUnavailable": {
+    "pill": false,
+    "overlays": 0,
+    "appUsable": true,
+    "pass": true
+   },
+   "preference": {
+    "shim": {
+     "tintStyle": "background: rgba(18, 34, 84, 0.184);",
+     "src": "shim"
+    },
+    "pill": false,
+    "pref": "off",
+    "pass": true
+   }
+  },
+  "1440x900": {
+   "skipThenOffer": {
+    "syncGone": true,
+    "syncMs": 1,
+    "overlayGone": true,
+    "nextFrameMs": 158,
+    "note": "nextFrameMs includes the app's own software-GL sky frame under emulation",
+    "usable": true,
+    "pillVisible": true,
+    "overlays": 0,
+    "hall": false,
+    "errs": 0,
+    "fails": [
+     "404 /prometheus-hub/kit/audio-focus.mjs"
+    ],
+    "pass": true
+   },
+   "open": {
+    "openMs": 28,
+    "drawn": true,
+    "links": [
+     "#",
+     "#chronicle",
+     "#index",
+     "#library",
+     "#shelf"
+    ],
+    "tint": "rgba(255, 122, 64, 0.118)",
+    "placeholderLabel": true,
+    "focusInHall": true,
+    "appInert": true,
+    "linksOk": true,
+    "pass": true
+   },
+   "discover": {
+    "found": true,
+    "say": "You found a loose page: a hidden room.",
+    "shown": true,
+    "link": "#new",
+    "placeholder": true,
+    "pass": true
+   },
+   "tourAndEscape": {
+    "tour": [
+     "The Sky: Follow the stars.",
+     "The Chronicle: Walk it in order.",
+     "The Index: Browse by name.",
+     "The Library: Walk the stacks.",
+     "The Shelf: What you keep close.",
+     "That is every room. Pick one, or go to the app."
+    ],
+    "hallGone": true,
+    "inert": 0,
+    "focusOnPill": true,
+    "pass": true
+   },
+   "linkToApp": {
+    "hash": "#library",
+    "hallGone": true,
+    "inert": 0,
+    "pillBack": true,
+    "pass": true
+   },
+   "tabAndRotate": {
+    "rafPausedWhileHidden": true,
+    "running": false,
+    "rot": {
+     "canvasW": 900,
+     "cssW": 900,
+     "links": 5
+    },
+    "pass": true
+   },
+   "rapid": {
+    "overlays": 0,
+    "halls": 0,
+    "pills": 1,
+    "inert": 0,
+    "pass": true
+   },
+   "errors": [],
+   "errorsPass": true,
+   "reducedMotion": {
+    "plan": "poster",
+    "hallDrawsWhileOpen": 0,
+    "found": true,
+    "drawn": true,
+    "mediaRequestsAfterOpen": 0,
+    "errs": 0,
+    "fails": [
+     "404 /prometheus-hub/kit/audio-focus.mjs"
+    ],
+    "rafWhileOpenIsHallDraws": true,
+    "pass": true
+   },
+   "offline": {
+    "links": 5,
+    "drawn": true,
+    "uncaught": 0,
+    "pass": true
+   },
+   "hallModuleUnavailable": {
+    "pill": false,
+    "overlays": 0,
+    "appUsable": true,
+    "pass": true
+   },
+   "preference": {
+    "shim": {
+     "tintStyle": "background: rgba(18, 34, 84, 0.184);",
+     "src": "shim"
+    },
+    "pill": false,
+    "pref": "off",
+    "pass": true
+   }
+  }
+ },
+ "unexpectedFailedRequests": [],
+ "finished": "2026-12-15T04:29:24.019Z",
+ "pass": true
+}

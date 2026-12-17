@@ -506,6 +506,34 @@
   }
 
   /* Back and Forward step through the sections a person opened (Muse, 12 Dec 2026); the section open at load is the page's own entry */
+  // Only explicit room destinations can open an automatically generated panel.
+  // No clicks, record identifiers, form submissions, or extra history entries.
+  var arrivalIds = {
+    observatory: ["o-chart", "o-subjects", "o-filter"], records: ["r-form"],
+    privacy: ["v-acct-form"], aegis: ["g-pol", "g-war"], garage: ["g-log"],
+    bastion: ["b-scen"], selling: ["s-form"], games: ["g-re-form"],
+    piano: ["p-log"], foundry: ["y-form"], forge: ["f-form"], atlas: ["a-date"],
+    odyssey: ["o-atlas", "o-form"]
+  };
+  var requested = location.hash.slice(1);
+  var available = arrivalIds[body.dataset.pillar];
+  var arrival = Array.isArray(available) && available.indexOf(requested) >= 0 ? requested : null;
+  function selectArrival() {
+    if (!arrival || !made) return;
+    var target = document.getElementById(arrival);
+    if (!target || !made.grid.contains(target)) return;
+    var top = target;
+    while (top.parentElement && top.parentElement !== made.grid) top = top.parentElement;
+    var idx = -1;
+    while (top && idx < 0) { idx = made.panels.indexOf(top); top = top.previousElementSibling; }
+    if (idx < 0) return;
+    arrival = null;
+    startSec = idx;
+    show(idx, false);
+    requestAnimationFrame(function () {
+      if (target.isConnected && active === idx) target.scrollIntoView({ block: "center" });
+    });
+  }
   var startSec = active;
   window.addEventListener("popstate", function (e) {
     if (!made) return;
@@ -555,6 +583,7 @@
   function sync() {
     queued = false;
     sections();
+    selectArrival();
     Array.prototype.forEach.call(main.querySelectorAll(".tabs"), function (tb) {
       ensureCockpitBtn(tb);
       ink(tb);

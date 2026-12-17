@@ -22,36 +22,7 @@
     return String(text || "").split(/"([^"]*)"/g).map((part, i) => (i % 2 ? h("span.q", null, '"' + part + '"') : part)).filter((x) => x !== "");
   }
 
-  /* Real canon seed (Sebastian, 2026-11-14): the pillar originally seeded INVENTED lore
-     (my-1/my-2, mb-1/mb-2). canonSeedV2 removes exactly those invented ids wherever they
-     sit and merges in Joseph's real creative canon (canon-data.js) by id — user-added
-     entries, beats and edits are never touched, and deletions stick. */
-  if (!S.get("canonSeedV2", false)) {
-    const INVENTED_E = ["my-1", "my-2"], INVENTED_B = ["mb-1", "mb-2"];
-    const CANON = window.MYTHOS_CANON || { entries: [], beats: [] };
-    const es = S.list("entries").filter((e) => !INVENTED_E.includes(e.id));
-    for (const c of CANON.entries) if (!es.some((e) => e.id === c.id)) es.push({ ...c });
-    S.set("entries", es);
-    const bs = S.list("beats").filter((b) => !INVENTED_B.includes(b.id));
-    for (const c of CANON.beats) if (!bs.some((b) => b.id === c.id)) bs.push({ ...c });
-    S.set("beats", bs);
-    S.set("seededV1", true);
-    S.set("canonSeedV2", true);
-  }
-
-  /* canonSeedV3 (Sebastian, 2026-11-14, at Joseph's direction: "Delete xien"): removes the
-     myth-xien entry and the myth-b1 beat wherever V2 seeded them, and refreshes the shipped
-     myth-shattermind entry — its body named her — to the current shipped text. */
-  if (!S.get("canonSeedV3", false)) {
-    const es3 = S.list("entries").filter((e) => e.id !== "myth-xien");
-    const sm3 = ((window.MYTHOS_CANON || {}).entries || []).find((c) => c.id === "myth-shattermind");
-    const ix3 = es3.findIndex((e) => e.id === "myth-shattermind");
-    if (sm3 && ix3 >= 0) es3[ix3] = { ...sm3 };
-    S.set("entries", es3);
-    S.set("beats", S.list("beats").filter((b) => b.id !== "myth-b1"));
-    S.set("canonSeedV3", true);
-  }
-
+  // No automatic seeding, deletion or replacement. Old flags and records stay intact.
   const readAthenaeum = () => {
     try { return JSON.parse(localStorage.getItem("prometheus.athenaeum.ideas") || "[]").filter((x) => !x.archived); } catch (e) { return []; }
   };
@@ -200,7 +171,8 @@
         h("span", { style: "display:flex;gap:8px;flex-wrap:wrap" }, sel, h("button.btn.quiet.small", { type: "button", onclick: () => {
           const hit = ideas.find((i) => i.id === sel.value);
           if (!hit) return;
-          S.add("entries", { kind: "Essay / Draft", title: hit.title, body: hit.body || "", tag: "from-athenaeum", updated: day() });
+          if (S.list("entries").some(e => e.sourceIdea === hit.id || (e.tag === "from-athenaeum" && e.title === hit.title && e.body === (hit.body || "")))) return toast("Already in Mythos");
+          S.add("entries", { kind: "Essay / Draft", title: hit.title, body: hit.body || "", tag: "from-athenaeum", sourceIdea: hit.id, updated: day() });
           toast("Imported into Mythos draft");
           paint();
           emitStore();
@@ -353,7 +325,7 @@
 
     function renderStudio() {
       const all = [...S.list("scenes"), ...S.list("chars"), ...S.list("motifs")];
-      const backlinks = {};
+      const backlinks = Object.create(null);
       const re = /\[\[([^\]]+)\]\]/g;
       all.forEach((e) => {
         const body = String(e.text || e.note || e.role || "");
@@ -364,6 +336,7 @@
           if (k) { backlinks[k] = backlinks[k] || []; if (!backlinks[k].includes(src)) backlinks[k].push(src); }
         }
       });
+      const escapeText = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
       const bkEntries = Object.entries(backlinks);
       sec.innerHTML = `<div class="row-actions" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <h2 style="margin:0">6-String Songwriter Fretboard &amp; [[Canon Wiki]] Backlinks</h2>
@@ -373,7 +346,7 @@
         <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">
           ${Object.entries(SHAPES).map(([ch, fr]) => `<button type="button" class="btn quiet small" data-strum="${ch}">♪ ${ch} (${fr.map((x) => x < 0 ? "x" : x).join("")})</button>`).join("")}
         </div>
-        <div class="stat-s">${bkEntries.length ? bkEntries.map(([k, srcs]) => `<div class="kv"><span><b>[[${k}]]</b></span><span>Referenced in: ${srcs.join(", ")}</span></div>`).join("") : "No [[Wiki Links]] yet — wrap any name in [[double brackets]] inside a scene or motif note to auto-build canon backlinks."}</div>`;
+        <div class="stat-s">${bkEntries.length ? bkEntries.map(([k, srcs]) => `<div class="kv"><span><b>[[${escapeText(k)}]]</b></span><span>Referenced in: ${srcs.map(escapeText).join(", ")}</span></div>`).join("") : "No [[Wiki Links]] yet — wrap any name in [[double brackets]] inside a scene or motif note to auto-build canon backlinks."}</div>`;
       sec.querySelectorAll("[data-strum]").forEach((b) => { b.onclick = () => strum(b.dataset.strum); });
       sec.querySelector("#my-zenith").onclick = () => {
         zenith = !zenith;

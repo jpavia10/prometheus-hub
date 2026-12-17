@@ -84,6 +84,7 @@ export function createTransitionPlayer(opts = {}) {
     // Defer to the host's living-world runtime when it is provided (Carbon's WorldDirector reader): scene-free, still tier,
     // work mode and mute all win over the transition's own wishes. Absent hooks = the transition decides alone.
     let snap = null; try { snap = o.hooks && o.hooks.world && o.hooks.world.snapshot(); } catch {}
+    if (!snap || typeof snap !== "object" || snap.version !== 1) snap = null; // malformed WorldSnapshot: ignore it, decide alone
     const hostReduced = !!(snap && (snap.tier === "still" || (snap.accessibility && snap.accessibility.reducedMotion)));
     let lvl = level;
     if (snap && snap.mode === "work" && lvl === "immersive") lvl = "expressive";
@@ -111,7 +112,7 @@ export function createTransitionPlayer(opts = {}) {
     const hint = document.createElement("button");
     hint.type = "button"; hint.className = "ptx-skip"; hint.textContent = "Skip";
     hint.setAttribute("aria-label", "Skip transition"); hint.tabIndex = -1; // any key already skips, so focus never needs to enter (or be trapped in) the overlay
-    hint.style.cssText = "position:absolute;z-index:5;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));font:500 14px/1 Outfit,system-ui,sans-serif;letter-spacing:.08em;color:#e8ecf4;background:rgba(10,16,30,.55);border:1px solid rgba(232,236,244,.35);border-radius:999px;padding:12px 18px;min-width:44px;min-height:44px;backdrop-filter:blur(6px)";
+    hint.style.cssText = "position:absolute;z-index:5;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));font:500 14px/1 Outfit,system-ui,sans-serif;letter-spacing:.08em;color:#e8ecf4;background:rgba(10,16,30,.82);border:1px solid rgba(232,236,244,.35);border-radius:999px;padding:12px 18px;min-width:44px;min-height:44px"; // no backdrop-filter: a blur pass over the overlay costs the first paint on large screens
     ov.append(hint);
     o.root.append(ov, live);
 
@@ -126,12 +127,14 @@ export function createTransitionPlayer(opts = {}) {
     const onPtr = (e) => { e.preventDefault(); e.stopPropagation(); end("tap"); };
     ov.addEventListener("pointerdown", onPtr, { capture: true });
     addEventListener("keydown", onKey, { capture: true });
-    addEventListener("pagehide", () => end("pagehide"), { once: true });
+    const onHide = () => end("pagehide");
+    addEventListener("pagehide", onHide, { once: true });
 
     function end(reason) {
       if (ended) return; ended = true;
       cancelAnimationFrame(raf); clearTimeout(cap);
       removeEventListener("keydown", onKey, { capture: true });
+      removeEventListener("pagehide", onHide); // without this every finished journey stayed reachable from window (found by the integration leak test)
       ov.removeEventListener("pointerdown", onPtr, { capture: true });
       ov.style.pointerEvents = "none";
       // Skips vanish at once and the heavy teardown waits one task, so the uncovered destination paints first.
@@ -182,7 +185,9 @@ export function createTransitionPlayer(opts = {}) {
         canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;z-index:2";
         ov.prepend(canvas);
         // Resolution budget: at most ~1.6 MP of canvas to start; the frame governor below lowers it further if frames run long.
-        let dpr = Math.min(devicePixelRatio || 1, plan.level === "immersive" ? 1.5 : 1.25, Math.sqrt(1.6e6 / (innerWidth * innerHeight)));
+        // Ultrawide gets a smaller pixel budget (1.0 MP): at 3440x1440 the overlay is ~5 MP of compositing, and the canvas is upscaled smoothly anyway.
+        const budget = plan.aspect === "ultrawide" ? 1.0e6 : 1.6e6;
+        let dpr = Math.min(devicePixelRatio || 1, plan.level === "immersive" ? 1.5 : 1.25, Math.sqrt(budget / (innerWidth * innerHeight)));
         const sizeCanvas = () => { canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr); layerEnv && (layerEnv.dpr = dpr); };
         let layerEnv = null;
         sizeCanvas();
@@ -209,15 +214,23 @@ export function createTransitionPlayer(opts = {}) {
           }).catch((e) => { stats.video = "fallback:" + e.message; log("asset-fail", { layer: "video", message: e.message }); if (video) { try { video.pause(); video.removeAttribute("src"); video.load(); } catch {} video.remove(); video = null; } });
         }
         if (plan.sound) {
-          import("./audio.mjs").then((m) => {
+          // Sound only under an ACTIVE shared audio-focus lease (Carbon's coordinator, class "cinematic"). No coordinator,
+          // a throwing one, no lease, or a muted / suspended directive = silent; the visual transition carries on regardless.
+          const af = o.hooks && o.hooks.audioFocus;
+          if (af && typeof af.acquire === "function") import("./audio.mjs").then((m) => {
             if (ended) return;
+            let dir = null;
+            try { lease = af.acquire({ ownerId: "grok-transition", focusClass: "cinematic", gestureMs: Date.now(), onUpdate: (x) => { dir = x; if (!audio) return; if (!x || x.status === "muted" || x.status === "suspended") audio.setGain(0); else if (Number.isFinite(x.gainMultiplier)) audio.setGain(x.gainMultiplier); } }); } catch { lease = null; }
+            if (!lease) return;
+            try { dir = (lease.getDirective && lease.getDirective()) || dir; } catch {}
+            if (ended || !dir || (dir.status !== "active" && dir.status !== "ducked")) { try { lease.release(); } catch {} lease = null; return; }
             audio = m.play(plan.sound, plan.durationMs);
-            // Carbon's audio focus lease (class "cinematic"): ducking and mute are obeyed; released at the end.
-            const af = o.hooks && o.hooks.audioFocus;
-            if (af && af.acquire) { try { lease = af.acquire({ ownerId: "grok-transition", focusClass: "cinematic", gestureMs: Date.now(), onUpdate: (dir) => { if (!audio) return; if (dir && (dir.status === "muted" || dir.status === "suspended")) audio.setGain(0); else if (dir && Number.isFinite(dir.gainMultiplier)) audio.setGain(dir.gainMultiplier); } }); } catch { lease = null; } }
+            if (Number.isFinite(dir.gainMultiplier)) audio.setGain(dir.gainMultiplier);
           }).catch(() => {});
         }
+        const m0 = performance.now();
         mounted = mod.mount(layerEnv);
+        stats.mountMs = +(performance.now() - m0).toFixed(1); // pilot setup (shader compile, textures) runs once, outside frame()
         const T = plan.durationMs;
         let skipNext = false, halfRate = o.hooks && o.hooks.tier && o.hooks.tier() === "low", slow = 0;
         const frame = (now) => {
@@ -228,6 +241,8 @@ export function createTransitionPlayer(opts = {}) {
           // Frame governor: a draw over 10 ms shrinks the canvas, then halves the frame rate, so no frame becomes a long task
           // that delays a tap, a key or the next navigation. Defers to the host's governor tier when one is provided.
           if (skipNext) { skipNext = false; raf = requestAnimationFrame(frame); return; }
+          // Yield on input: if a tap, key or click is waiting, skip drawing this frame so the input (usually a skip) is handled first.
+          try { const sch = navigator.scheduling; if (sch && sch.isInputPending && sch.isInputPending({ includeContinuous: false })) { raf = requestAnimationFrame(frame); return; } } catch {}
           const f0 = performance.now();
           try { mounted.frame(Math.min(1, t / T), t); } catch (e) { log("pilot-error", { message: String(e) }); return end("error"); }
           const cost = performance.now() - f0;

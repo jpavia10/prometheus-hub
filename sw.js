@@ -3,7 +3,7 @@
    Pictures, fonts, sounds and models (2026-11-25, c9, the phone pass): from their own cache at once, refreshed behind for next time.
    That cache outlives builds (its name does not start "prometheus-hub-"), so a new build no longer re-downloads every painting, and on a
    phone a page no longer waits on the network for its font and its painting (the late font was reflowing the text). */
-var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-swguard1-r9finder1-mythos-table1";
+var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-sharedworld1-swguard1-r9finder1-aether1-return-clock1-living5-v42a-table33";
 var MEDIA = "prometheus-media-v1", MEDIA_RE = /\.(webp|png|jpe?g|gif|svg|woff2?|webm|m4a|mp3|glb)$/i;
 /* D5 precache safety. CRITICAL is the smallest shell that can boot the city
    and the classic deck offline; every entry is also in SHELL below and the
@@ -33,7 +33,33 @@ var PILLAR_IDS = [
   "observatory", "kin", "sylade", "aether", "polis", "mythos", "continuity", "atlas", "aegis", "quartermaster"
 ];
 var SHELL = [
+  "./lab/integration/host.mjs", "./kit/mythos-room.mjs", "./lab/integration/city-host.mjs",
+  "./lab/integration/city-scene.mjs", "./lab/integration/presentation.mjs",
+  "./city-atlas/interiors/registry.mjs", "./city-atlas/interiors/media.mjs",
+  "./city-atlas/interiors/", "./city-atlas/interiors/index.html", "./city-atlas/interiors/room.css",
+  "./city-atlas/interiors/room.mjs", "./city-atlas/interiors/navigation.mjs",
+  "./lab/transitions/adapter/interior-lifecycle.mjs",
+
   "./deck/core/boot-resources.js",
+  "./pillars/aether/world-status.mjs",
+  /* Offline closure for opt-in living-world lighting; verified by shared-experience-offline.test.mjs. */
+  "./kit/world-director.mjs",
+  "./kit/audio-focus.mjs",
+  "./kit/prometheus-runtime.mjs",
+  "./kit/atmosphere-capabilities.mjs",
+  "./kit/world-transition-bridge.mjs",
+  "./kit/city-signals.mjs",
+  "./city-atlas/atmosphere/ambience.mjs",
+  "./city-atlas/atmosphere/pilot-masks.mjs",
+  "./city-atlas/atmosphere/catalog.mjs",
+  "./city-atlas/atmosphere/grades.mjs",
+  "./city-atlas/atmosphere/compositor.mjs",
+  "./city-atlas/atmosphere/aether-bridge.mjs",
+  "./city-atlas/atmosphere/scene-masks-51.mjs",
+  "./city-atlas/atmosphere/personalities.mjs",
+  "./city-atlas/atmosphere/interactions.mjs",
+  "./city-atlas/atmosphere/continuity.mjs",
+  "./pillars/aether/world-adapter.mjs",
   "./city-atlas/restoration.mjs", "./kit/media/manifest.json", "./kit/media/media.mjs", "./city-atlas/lantern/light.mjs", "./city-atlas/lantern/masks.mjs", "./city-atlas/lantern/preview.mjs",
   "./kit/placeholder.css", "./pillars/dionysia/", "./pillars/dionysia/index.html", "./pillars/dionysia/pillar.json", "./pillars/orpheus/", "./pillars/orpheus/index.html", "./pillars/orpheus/pillar.json", "./pillars/daedalus/", "./pillars/daedalus/index.html", "./pillars/daedalus/pillar.json", "./pillars/chronicle/", "./pillars/chronicle/index.html", "./pillars/chronicle/pillar.json", "./pillars/demeter/", "./pillars/demeter/index.html", "./pillars/demeter/pillar.json", "./pillars/ambrosia/", "./pillars/ambrosia/index.html", "./pillars/ambrosia/pillar.json", "./pillars/academia/", "./pillars/academia/index.html", "./pillars/academia/pillar.json", "./pillars/artemis/", "./pillars/artemis/index.html", "./pillars/artemis/pillar.json", "./pillars/archimedes/", "./pillars/archimedes/index.html", "./pillars/archimedes/pillar.json", "./pillars/aesthetica/", "./pillars/aesthetica/index.html", "./pillars/aesthetica/pillar.json", "./pillars/elysium/", "./pillars/elysium/index.html", "./pillars/elysium/pillar.json", "./pillars/calliope/", "./pillars/calliope/index.html", "./pillars/calliope/pillar.json", "./pillars/iris/", "./pillars/iris/index.html", "./pillars/iris/pillar.json",
   "./city-atlas/first-fire/scene.js", "./city-atlas/first-fire/arrival.js", "./city-atlas/first-fire/arrival.css",
@@ -43,7 +69,7 @@ var SHELL = [
   "./", "./index.html", "./legacy.html", "./city-atlas/route.js", "./city-atlas/camera.js", "./city-atlas/viewer.js", "./city-atlas/deep-link.mjs", "./city-atlas/finder.js", "./city-atlas/atlas.json", "./city-atlas/seals.json", "./city-atlas/scenes/city.jpg", "./manifest.webmanifest", "./pillars.json",
   "./pillars/kairos/methods.js", "./pillars/kairos/fixed-dates.js", "./deck/core/deadlines.js",
   "./deck/deck.css", "./deck/lock.js", "./deck/app.js", "./deck/caps.js", "./deck/pillars.js",
-  "./deck/core/legacy.js", "./deck/core/fx.js", "./deck/core/reach.js", "./deck/core/graph.js", "./kit/record-graph.mjs", "./deck/core/intel.js", "./deck/core/town-plates.js", "./deck/data/titan-bridge.json",
+  "./deck/core/legacy.js", "./deck/core/fx.js", "./deck/core/voice.js", "./deck/core/reach.js", "./deck/core/graph.js", "./kit/record-graph.mjs", "./deck/core/intel.js", "./deck/core/town-plates.js", "./deck/data/titan-bridge.json",
   "./deck/core/store.js", "./deck/core/dates.js", "./deck/core/ui.js", "./deck/core/feeds.js", "./deck/core/atmo.js", "./deck/core/weather.js", "./deck/core/ics.js", "./deck/core/now.js", "./deck/core/session.js",
   "./deck/models/time.js", "./deck/models/money.js", "./deck/models/profile.js",
   "./deck/views/picture.js", "./deck/views/realm.js", "./deck/views/townsound.js", "./deck/core/season.js", "./deck/views/wxchip.js", "./deck/views/menu.js", "./art/worlds/index.json", "./art/worlds/world_home.webp", "./art/worlds/strip.webp", "./art/worlds/strip.json", "./deck/views/parts.js", "./deck/views/orrery.js", "./deck/splash.js", "./deck/splash-shader.js", "./deck/views/time.js", "./deck/views/money.js", "./deck/views/system.js",
@@ -60,6 +86,7 @@ var SHELL = [
   "./pillars/aegis/research-r11.js", "./pillars/aether/research-r11.js", "./pillars/apollo/research-r11.js", "./pillars/argus/research-r11.js", "./pillars/atlas/research-r11.js", "./pillars/bastion/research-r11.js", "./pillars/continuity/research-r11.js", "./pillars/foundry/research-r11.js", "./pillars/games/research-r11.js", "./pillars/garage/research-r11.js", "./pillars/hearth/research-r11.js", "./pillars/hermes/research-r11.js", "./pillars/icarus/research-r11.js", "./pillars/kairos/research-r11.js", "./pillars/kin/research-r11.js", "./pillars/mythos/research-r11.js", "./pillars/observatory/research-r11.js", "./pillars/odyssey/research-r11.js", "./pillars/piano/research-r11.js", "./pillars/polis/research-r11.js", "./pillars/privacy/research-r11.js", "./pillars/quartermaster/research-r11.js", "./pillars/records/research-r11.js", "./pillars/selling/research-r11.js", "./pillars/hearth/research-r10.js", "./pillars/records/research-r10.js", "./pillars/selling/research-r10.js", "./pillars/garage/research-r10.js", "./pillars/bastion/research-r10.js", "./pillars/kairos/research-r10.js", "./pillars/aegis/research-r9.js", "./pillars/aether/research-r9.js", "./pillars/atlas/research-r9.js", "./pillars/garage/research-r9.js", "./pillars/hearth/research-r9.js", "./pillars/icarus/research-r9.js", "./pillars/odyssey/research-r9.js", "./pillars/piano/research-r9.js", "./pillars/polis/research-r9.js", "./pillars/selling/research-r9.js", "./pillars/kin/research-r9.js",
   "./pillars/kin/lineage/album-blog.js", "./pillars/atlas/pay.js", "./pillars/aegis/cover.js", "./pillars/quartermaster/calc.js", "./pillars/garage/lights-ref.js", "./pillars/hearth/deck-ref.js", "./pillars/bastion/evac-ref.js", "./pillars/bastion/routes.js", "./pillars/privacy/s24-ref.js", "./pillars/athenaeum/vault.js", "./pillars/athenaeum/ideas-seed.js", "./pillars/athenaeum/history-seed.js",
   "./pillars/odyssey/odyssey-data.js", "./pillars/odyssey/basemap.js", "./pillars/odyssey/photos.js", "./pillars/odyssey/us-photo-places.js", "./pillars/odyssey/odyssey-extra.js", "./pillars/odyssey/globe.js", "./pillars/polis/kern-rules.js", "./pillars/continuity/legacy-policies.js", "./pillars/hearth/permits.js", "./pillars/hearth/house3d.js", "./pillars/hearth/js/three-global.js", "./pillars/hearth/js/config.js", "./pillars/hearth/js/materials.js", "./pillars/hearth/js/geometry-exterior.js", "./pillars/hearth/js/geometry-interior.js", "./pillars/hearth/js/overlays.js", "./pillars/hearth/js/camera.js", "./pillars/hearth/js/viewer3d.js", "./pillars/hearth/data/house-config.json", "./pillars/argus/corpus-data.js", "./pillars/observatory/subjects-seed.js",
+  "./pillars/athenaeum/question-desk.css", "./pillars/athenaeum/js/question-desk.mjs", "./pillars/athenaeum/js/editor.mjs", "./pillars/athenaeum/lab/astra/paths.mjs", "./pillars/athenaeum/lab/astra/weave.mjs",
   "./pillars/athenaeum/js/app.js", "./pillars/athenaeum/js/sky.js", "./pillars/athenaeum/js/model.js", "./pillars/athenaeum/js/library.js", "./pillars/athenaeum/js/knowledge-api.mjs", "./pillars/athenaeum/js/knowledge.mjs", "./pillars/athenaeum/js/knowledge-inquiries.mjs", "./pillars/athenaeum/data/inquiries-v1.mjs", "./pillars/athenaeum/data/inquiries-v2.mjs", "./pillars/athenaeum/data/inquiries-v3.mjs", "./kit/knowledge-context.mjs", "./pillars/athenaeum/data/ideas-curated.js", "./pillars/athenaeum/data/ideas-realworld.js", "./pillars/athenaeum/data/cause-event-consequence.json",
   "./pillars/kin/lineage/data.js", "./pillars/kin/lineage/album.js", "./pillars/kin/lineage/stories.js", "./pillars/kin/lineage/kinship.js", "./pillars/kin/lineage/lineage.js", "./pillars/kin/kin-observatory.js",
   "./pillars/kin/album/", "./pillars/kin/album/index.html", "./pillars/kin/album/album.css", "./pillars/kin/album/app.js", "./pillars/kin/album/catalog.js", "./kit/history.js", "./pillars/athenaeum/data/world-history.js", "./pillars/kin/lineage/lineage.css", "./kit/vendor/three/build/three.module.min.js",
@@ -142,8 +169,7 @@ var SHELL = [
   "./pillars/kin/research-r7.js",
   "./pillars/kin/research-r8.js",
   "./pillars/kin/school-calendars.js",
-  "./pillars/mythos/canon-data.js",
-  "./pillars/mythos/table-engine.js", "./pillars/mythos/table.js", "./pillars/mythos/table.css", "./pillars/mythos/table-stage.js", "./pillars/mythos/capabilities.js", "./pillars/mythos/table-teller.js", "./pillars/mythos/table-genesis.js",   // Mythos Living Table, candidate only.
+  "./pillars/mythos/table-engine.js", "./pillars/mythos/table.js", "./pillars/mythos/table.css", "./pillars/mythos/table-stage.js", "./pillars/mythos/capabilities.js", "./pillars/mythos/table-teller.js", "./pillars/mythos/table-genesis.js",   // Mythos Living Table R33.
   "./pillars/mythos/research-r6.js",
   "./pillars/mythos/research-r7.js",
   "./pillars/observatory/research-r6.js",

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Noticing: a secret passage found by reading the room (Grok interaction lab)</title>
+<meta name="description" content="Isolated demo of the secret-passage and environmental-discovery primitives. Self-contained SVG and JS, fictional content only, with a full text equivalent.">
+<style>
+@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:local("Outfit"),url("../../../../../kit/fonts/outfit-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url("../../../../../kit/fonts/outfit-latin-500-normal.woff2") format("woff2")}
+:root{--ink:#10161C;--deep:#0A0F14;--slate:#19232A;--pearl:#EAE5D9;--mute:#B4C0C6;--accent:#BF9964;font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(130% 90% at 50% 25%,#18222B 0%,var(--ink) 55%,var(--deep) 100%);color:var(--pearl)}
+body{min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-x:hidden}
+header{padding:12px 16px 4px;max-width:1900px;width:100%;margin:0 auto}
+h1{font-size:clamp(18px,2.2vw,28px);font-weight:500;margin:0 0 2px}
+.sub{margin:0;color:var(--mute);font-size:14px;line-height:1.45;max-width:74ch}
+main{flex:1;display:grid;gap:12px;padding:8px 16px 16px;max-width:1900px;width:100%;margin:0 auto;grid-template-columns:minmax(0,1fr);align-content:start}
+.stage{position:relative;display:grid;place-items:center;touch-action:manipulation;overflow:hidden;border-radius:14px}
+svg{display:block;width:min(100%,calc((100dvh - 230px)*1.2),1500px);height:auto;overflow:visible;user-select:none;-webkit-user-select:none}
+.panel{background:linear-gradient(180deg,#19232Acc,#141c22cc);border:1px solid #ffffff14;border-radius:14px;padding:14px 16px;display:grid;gap:10px;align-content:start;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:48px;min-width:48px;padding:0 16px;border-radius:12px;border:1px solid #ffffff22;background:var(--slate);color:var(--pearl);font:inherit;font-size:15px;cursor:pointer;text-align:left}
+button:hover{background:#22303a}
+button:focus-visible,[role=button]:focus-visible,summary:focus-visible{outline:2px solid var(--pearl);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.hot{fill:transparent;cursor:pointer}
+.hot:focus{outline:none}
+.hot:focus-visible{stroke:#EAE5D9;stroke-width:4;fill:#EAE5D914}
+.say{min-height:4.5em;font-size:15px;line-height:1.5;border-left:2px solid var(--accent);padding:2px 0 2px 12px}
+.note{font-size:14px;line-height:1.5;color:var(--mute);margin:0}
+details{font-size:15px;line-height:1.5}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center}
+ul.room{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tag{display:inline-block;font-size:12px;color:var(--mute);border:1px solid #ffffff22;border-radius:99px;padding:2px 10px;margin:0 4px 4px 0}
+.flame{transform-origin:600px 640px;animation:flick 1.4s ease-in-out infinite alternate}
+@keyframes flick{from{transform:rotate(15deg) scale(1,.96)}to{transform:rotate(19deg) scale(1.03,1.05)}}
+.rm .flame{animation:none;transform:rotate(17deg)}
+.rm *{transition:none!important}
+@media (min-width:1000px) and (min-aspect-ratio:3/2){
+  main{grid-template-columns:minmax(0,1fr) minmax(320px,430px);align-items:center}
+  svg{width:min(100%,calc((100dvh - 120px)*1.2),1700px)}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .sub{display:none}header{padding-top:6px}
+  main{grid-template-columns:minmax(0,1fr) minmax(270px,360px);padding-top:2px;align-items:center}
+  svg{width:min(100%,calc((100dvh - 56px)*1.2))}
+  .panel{max-height:calc(100dvh - 56px);overflow:auto;padding:8px 12px;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){.flame{animation:none;transform:rotate(17deg)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Noticing: a secret passage found by reading the room</h1>
+  <p class="sub">A night study. Nothing is highlighted. Look at how the room behaves, then touch what seems wrong. Everything here is invented for the demo; there is no timer, count or reward beyond the passage itself.</p>
+</header>
+<main>
+  <div class="stage" id="stage">
+    <svg id="svg" viewBox="0 0 1200 1000" role="group" aria-label="A night study: shelves left and right, a shut window with moonlight, a desk with a candle and a globe. The room is described in the list beside the picture.">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16212a"/><stop offset="1" stop-color="#0d141a"/></linearGradient>
+        <linearGradient id="floorg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b252d"/><stop offset="1" stop-color="#0a0f14"/></linearGradient>
+        <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#EAD9B4" stop-opacity=".55"/><stop offset=".5" stop-color="#BF9964" stop-opacity=".16"/><stop offset="1" stop-color="#BF9964" stop-opacity="0"/></radialGradient>
+        <linearGradient id="moon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd8e0" stop-opacity=".30"/><stop offset="1" stop-color="#cfd8e0" stop-opacity="0"/></linearGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfd8e0" stop-opacity=".16"/><stop offset="1" stop-color="#cfd8e0" stop-opacity="0"/></linearGradient>
+        <radialGradient id="far" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#EAE5D9" stop-opacity=".95"/><stop offset="1" stop-color="#BF9964" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="-1400" y="-200" width="4000" height="1000" fill="url(#wall)"/>
+      <g id="decor" opacity=".7"></g>
+      <rect x="-1400" y="760" width="4000" height="400" fill="url(#floorg)"/>
+      <g stroke="#EAE5D9" stroke-opacity=".05" stroke-width="2"><path d="M-1400,820H2600M-1400,880H2600M-1400,950H2600"/></g>
+      <!-- window with moonlight -->
+      <g id="window"><rect x="470" y="150" width="260" height="400" rx="130" ry="130" fill="#0b1219" stroke="#6f7f8c" stroke-width="8"/>
+        <circle cx="620" cy="300" r="46" fill="#dfe6ea" opacity=".85"/><circle cx="636" cy="290" r="40" fill="#0b1219"/>
+        <path d="M600,150V550M470,350H730" stroke="#6f7f8c" stroke-width="6"/>
+        <polygon points="470,550 730,550 900,860 330,860" fill="url(#beam)"/></g>
+      <!-- west shelf -->
+      <g id="west"><rect x="50" y="130" width="340" height="640" fill="#101a21" stroke="#3a4a55" stroke-width="6"/></g>
+      <!-- passage behind the east shelf -->
+      <g id="passage" opacity="0">
+        <rect x="830" y="130" width="320" height="640" fill="#04070a"/>
+        <polygon points="830,130 1150,130 1040,370 940,370" fill="#0b1318"/>
+        <polygon points="830,770 1150,770 1040,520 940,520" fill="#162029"/>
+        <polygon points="830,130 940,370 940,520 830,770" fill="#0a1117"/>
+        <polygon points="1150,130 1040,370 1040,520 1150,770" fill="#0d151b"/>
+        <rect x="940" y="370" width="100" height="150" fill="#0a1015"/>
+        <g stroke="#EAE5D9" stroke-opacity=".12" stroke-width="3"><path d="M830,640H1150M846,590H1134M868,545H1112M898,508H1082M926,478H1054M950,454H1030"/></g>
+        <ellipse cx="990" cy="445" rx="62" ry="86" fill="url(#far)" opacity=".85"/>
+        <circle cx="866" cy="370" r="46" fill="url(#lamp)"/><circle cx="866" cy="370" r="8" fill="#EAD9B4"/>
+        <circle cx="1114" cy="370" r="40" fill="url(#lamp)" opacity=".7"/><circle cx="1114" cy="370" r="6" fill="#EAD9B4"/>
+      </g>
+      <!-- east shelf (the door) -->
+      <g id="east" style="transform-origin:1150px 450px"><rect x="830" y="130" width="320" height="640" fill="#101a21" stroke="#3a4a55" stroke-width="6"/></g>
+      <rect id="sliver" x="838" y="764" width="304" height="4" fill="#EAD9B4" opacity=".55"/>
+      <!-- desk -->
+      <g id="desk"><rect x="380" y="690" width="440" height="40" fill="#25313a" stroke="#4b5c68" stroke-width="3"/><rect x="400" y="730" width="22" height="130" fill="#1a242b"/><rect x="780" y="730" width="22" height="130" fill="#1a242b"/>
+        <path d="M430,690 L520,672 L560,690Z" fill="#cdbf9f" opacity=".5"/>
+        <g id="globe"><circle cx="476" cy="636" r="44" fill="#22333c" stroke="#9c8a69" stroke-width="4"/><path d="M432,636H520M476,592Q440,636 476,680M476,592Q512,636 476,680" stroke="#9c8a69" stroke-opacity=".6" stroke-width="3" fill="none"/><rect x="470" y="680" width="12" height="14" fill="#9c8a69"/></g>
+        <circle cx="600" cy="620" r="170" fill="url(#lamp)"/>
+        <rect x="590" y="652" width="20" height="38" fill="#cdbf9f"/><rect x="578" y="686" width="44" height="8" fill="#8a6c45"/>
+        <g class="flame"><path d="M600,642 C588,626 594,606 600,590 C606,606 612,626 600,642Z" fill="#EAD9B4"/><path d="M600,640 C595,630 598,618 600,610 C602,618 605,630 600,640Z" fill="#fff6dc"/></g>
+      </g>
+      <g id="dust" fill="#EAE5D9"></g>
+      <!-- hotspots: transparent, generous, labelled -->
+      <g id="hot">
+        <circle class="hot" id="hCandle" cx="600" cy="630" r="70" tabindex="0" role="button" aria-label="Candle on the desk"/>
+        <circle class="hot" id="hGlobe" cx="476" cy="640" r="62" tabindex="0" role="button" aria-label="Globe on the desk"/>
+        <rect class="hot" id="hWindow" x="470" y="150" width="260" height="400" tabindex="0" role="button" aria-label="Window"/>
+        <rect class="hot" id="hWest" x="50" y="130" width="340" height="640" tabindex="0" role="button" aria-label="West bookshelf, look closer"/>
+        <rect class="hot" id="hEast" x="830" y="130" width="320" height="640" tabindex="0" role="button" aria-label="East bookshelf, look closer"/>
+        <g id="hBooks"></g>
+      </g>
+    </svg>
+  </div>
+  <section class="panel" aria-label="What you notice and text equivalent">
+    <div class="say" id="say" role="status" aria-live="polite">You are standing in a quiet study at night. Touch anything that interests you.</div>
+    <div class="btns">
+      <button id="back" type="button" hidden>Step back from the shelf</button>
+      <button id="hint" type="button">Look closer (a nudge)</button>
+      <button id="reset" type="button">Reset the room</button>
+      <button id="rm" type="button" aria-pressed="false">Reduce motion</button>
+    </div>
+    <details id="list">
+      <summary>The room as a list (text equivalent)</summary>
+      <ul class="room" id="roomList"></ul>
+    </details>
+    <p class="note"><span class="tag">demo</span><span class="tag">interactive geometry, not prerecorded</span><span class="tag">no external assets</span><span class="tag">fictional room</span></p>
+  </section>
+</main>
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg", $=function(i){return document.getElementById(i);};
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, opened=false, zoomed=null, hintStep=0;
+var lat=window.__lat=[]; function probe(e){var t0=e.timeStamp;requestAnimationFrame(function(){var mc=new MessageChannel();mc.port1.onmessage=function(){lat.push({type:e.type,ms:performance.now()-t0});if(lat.length>600)lat.shift();};mc.port2.postMessage(0);});}
+["pointerdown","keydown","click"].forEach(function(t){document.addEventListener(t,probe,{capture:true,passive:true});});
+function rnd(i){var x=Math.sin(i*91.7+13.3)*43758.5453;return x-Math.floor(x);}
+var PAL=["#2a3a46","#33424d","#3b3a35","#4a3b33","#2d3f3a","#40424d","#5a4a38","#2f3547","#503b3b"];
+function books(g,x0,w,rows,seed,proud){
+  var y=140;for(var r=0;r<rows;r++){var rowTop=y+r*118,base=rowTop+108;el("rect",{x:x0-6,y:base,width:w+12,height:8,fill:"#2a3640"},g);
+    var x=x0+6,i=0;while(x<x0+w-30){var bw=16+Math.floor(rnd(seed+r*40+i)*16),bh=66+Math.floor(rnd(seed+r*40+i+500)*34),c=PAL[Math.floor(rnd(seed+r*40+i+900)*PAL.length)];
+      if(proud&&r===2&&Math.abs(x-980)<14&&!proud.done){proud.done=1;proud.x=x;proud.w=bw;proud.h=bh;proud.base=base;proud.c=c;x+=bw+4;i++;continue;}
+      el("rect",{x:x,y:base-bh,width:bw,height:bh,fill:c,stroke:"#0b1014","stroke-width":1.5,rx:2},g);el("rect",{x:x+2,y:base-bh+10,width:bw-4,height:3,fill:"#BF9964","fill-opacity":.35},g);x+=bw+4;i++;}
+  }
+}
+var P={};books($("west"),64,320,5,3,null);books($("east"),844,296,5,17,P);
+// the proud book: a little taller, tilted, pulled forward, a dark gap beside it
+var bk=el("g",{id:"latch"},$("east"));
+el("rect",{x:P.x-3,y:P.base-P.h-2,width:P.w+3,height:P.h+2,fill:"#05080b",opacity:.9},bk);
+var bkb=el("g",{id:"proudbook",style:"transform-origin:"+(P.x+P.w/2)+"px "+P.base+"px;transform:rotate(3.5deg) translateY(4px)"},bk);
+el("rect",{x:P.x+2,y:P.base-P.h-9,width:P.w+3,height:P.h+9,fill:P.c,stroke:"#0b1014","stroke-width":1.5,rx:2},bkb);el("rect",{x:P.x+4,y:P.base-P.h+3,width:P.w-1,height:3,fill:"#BF9964","fill-opacity":.35},bkb);
+// decorative extension of the room for ultrawide screens
+var dec=$("decor");[-1180,-860,1380,1700].forEach(function(x,i){el("rect",{x:x,y:130,width:240,height:640,fill:"#101a21",stroke:"#2f3d48","stroke-width":6},dec);books(dec,x+14,212,5,40+i*7,null);});
+// hotspots for the books in zoom (the target is padded, never visually marked)
+var hb=$("hBooks"),bks=[];
+function addBook(x,w,idx,isLatch){var r=el("rect",{"class":"hot",x:x-(isLatch?20:0),y:P.base-P.h-18,width:w+(isLatch?40:0),height:P.h+26,tabindex:-1,role:"button","aria-label":isLatch?"East shelf, third row, sixth book":"A book on the east shelf, third row, number "+idx,"data-latch":isLatch?1:0},hb);bks.push(r);r.style.display="none";return r;}
+(function(){var x=850,i=0,idx=0;while(x<844+296-30){var bw=16+Math.floor(rnd(17+2*40+i)*16);idx++;if(Math.abs(x-P.x)<1){addBook(P.x,P.w,idx,true);}else if(Math.abs(x-980)>=14||true){if(Math.abs(x-P.x)>=1)addBook(x,bw,idx,false);}x+=bw+4;i++;}})();
+// the room list, a full text equivalent
+var ROOM=[
+ {id:"hCandle",t:"Candle on the desk",s:"A brass candlestick. Its flame leans steadily toward the east shelf, even though the room is still."},
+ {id:"hWindow",t:"Window",s:"Shut tight, moonlit. The curtain hangs motionless, so the draught is not coming from here."},
+ {id:"hGlobe",t:"Globe",s:"A globe of an invented world, its oceans drawn in a pale ink. It tells you nothing about the flame."},
+ {id:"hWest",t:"West bookshelf",s:"Five tidy rows of books with invented titles. Everything sits in line."},
+ {id:"hEast",t:"East bookshelf",s:"Five rows. Dust motes in the candle glow drift toward its base, and a hairline of warm light shows under the lowest row. In the third row one book sits slightly proud of the rest."},
+ {id:"book",t:"East shelf, third row, sixth book",s:"Pulled forward a finger-width and leaning. It does not look like the others."}
+];
+var SAY=$("say");function say(t){SAY.textContent=t;}
+function pullBook(){if(opened)return;opened=true;
+  say("The book tips back with a soft click. The whole east shelf swings away on a hidden hinge.");
+  $("proudbook").style.transition=reduce?"none":"transform .35s";$("proudbook").style.transform="rotate(0deg) translateY(0)";
+  var t=reduce?0:260;setTimeout(function(){
+    var e=$("east"),p=$("passage");p.style.transition=reduce?"opacity .15s":"opacity .6s";p.setAttribute("opacity",1);p.style.opacity=1;
+    e.style.transition=reduce?"opacity .15s":"transform 1.4s cubic-bezier(.6,.05,.3,1),opacity 1.4s";
+    if(reduce){e.style.opacity=0;}else{e.style.transform="scaleX(.12) skewY(-4deg)";e.style.opacity=.9;}
+    $("sliver").style.opacity=0;
+    setTimeout(function(){zoomTo(null);say("Behind the shelf: a narrow stair going down, lit far below by something warm. This is the Cartographer's Stair, an invented place for this demo. The passage continues beyond it, but this demo ends here, and nothing was saved.");$("reset").focus({preventScroll:true});},reduce?200:1000);
+  },t);
+}
+// camera
+var VB={x:0,y:0,w:1200,h:1000},svg=$("svg");
+function setVB(v){svg.setAttribute("viewBox",v.x+" "+v.y+" "+v.w+" "+v.h);}
+function zoomTo(k){var target=k==="east"?{x:810,y:290,w:380,h:316.7}:k==="west"?{x:50,y:290,w:380,h:316.7}:{x:0,y:0,w:1200,h:1000};
+  zoomed=k;$("back").hidden=!k;
+  var from={x:VB.x,y:VB.y,w:VB.w,h:VB.h};
+  bks.forEach(function(b){b.style.display=(k==="east"&&!opened)?"":"none";b.setAttribute("tabindex",(k==="east"&&!opened)?0:-1);});
+  ["hCandle","hGlobe","hWindow","hWest","hEast"].forEach(function(id){$(id).style.pointerEvents=k?"none":"";$(id).setAttribute("tabindex",k?-1:0);});
+  if(reduce){VB=target;setVB(VB);return;}
+  var t0=performance.now();(function f(){var t=Math.min(1,(performance.now()-t0)/700),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;VB={x:from.x+(target.x-from.x)*e,y:from.y+(target.y-from.y)*e,w:from.w+(target.w-from.w)*e,h:from.h+(target.h-from.h)*e};setVB(VB);if(t<1)requestAnimationFrame(f);})();
+}
+function fitHot(){var sc=svg.getBoundingClientRect().width/VB.w;var r=Math.max(70,25/sc);var c=$("hCandle"),g=$("hGlobe");c.setAttribute("cx",610);c.setAttribute("cy",620);c.setAttribute("r",r);g.setAttribute("cx",462);g.setAttribute("cy",640);g.setAttribute("r",Math.max(62,25/sc));}
+addEventListener("resize",fitHot);fitHot();
+$("hCandle").addEventListener("click",function(){say(ROOM[0].s);});
+$("hWindow").addEventListener("click",function(){say(ROOM[1].s);});
+$("hGlobe").addEventListener("click",function(){say(ROOM[2].s);});
+function openShelf(k){zoomTo(k);say(k==="east"?"You step up to the east shelf. Rows of invented titles; take your time.":"You step up to the west shelf. Five tidy rows; all of it in line.");var b=$("back");b.hidden=false;}
+$("hWest").addEventListener("click",function(){openShelf("west");});
+$("hEast").addEventListener("click",function(){openShelf("east");});
+bks.forEach(function(b){b.addEventListener("click",function(){
+  if(b.getAttribute("data-latch")==="1"){pullBook();bks.forEach(function(x){x.style.display="none";});$("back").hidden=true;}
+  else{say("That one is seated firmly. It does not move.");}});});
+function keyAct(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();e.currentTarget.dispatchEvent(new Event("click"));}}
+["hCandle","hGlobe","hWindow","hWest","hEast"].forEach(function(id){$(id).addEventListener("keydown",keyAct);});
+bks.forEach(function(b){b.addEventListener("keydown",keyAct);});
+$("back").addEventListener("click",function(){zoomTo(null);say("You step back and the whole room is in view again.");});
+// text equivalent
+var ul=$("roomList");ROOM.forEach(function(r){var li=document.createElement("li"),b=document.createElement("button");b.type="button";b.innerHTML="<strong>"+r.t+".</strong> "+r.s;
+  b.style.width="100%";b.addEventListener("click",function(){say(r.s);if(r.id==="book"){pullBook();}else if(r.id==="hEast"&&!opened){} });li.appendChild(b);ul.appendChild(li);});
+// hints
+var HINTS=["Watch what the room does on its own: the flame, the dust, the base of the shelves.","The flame and the motes agree with each other. They both lean east.","The east bookshelf. Third row. One book is not in line with the others."];
+$("hint").addEventListener("click",function(){say(HINTS[Math.min(hintStep,HINTS.length-1)]);hintStep++;});
+$("reset").addEventListener("click",function(){
+  opened=false;hintStep=0;var e=$("east");e.style.transition="none";e.style.transform="scaleX(1)";e.style.opacity=1;var p=$("passage");p.style.transition="none";p.style.opacity=0;p.setAttribute("opacity",0);$("sliver").style.opacity=1;
+  $("proudbook").style.transition="none";$("proudbook").style.transform="rotate(3.5deg) translateY(4px)";zoomTo(null);say("The room is as it was. Touch anything that interests you.");});
+$("rm").addEventListener("click",function(){reduce=!reduce;document.documentElement.classList.toggle("rm",reduce);this.setAttribute("aria-pressed",String(reduce));initDust();});
+// dust: drifts east, bending toward the shelf base
+var dust=$("dust"),motes=[],dRaf=0;
+function initDust(){cancelAnimationFrame(dRaf);dust.innerHTML="";motes=[];for(var i=0;i<48;i++){var m={x:420+rnd(i)*620,y:420+rnd(i+70)*340,v:.18+rnd(i+300)*.34,r:1.2+rnd(i+90)*2.2,o:.18+rnd(i+55)*.4};m.c=el("circle",{cx:m.x,cy:m.y,r:m.r,opacity:m.o},dust);motes.push(m);}
+  if(reduce)return;(function f(){for(var i=0;i<motes.length;i++){var m=motes[i];m.x+=m.v;var pull=Math.max(0,(m.x-700)/400);m.y+=pull*0.12;if(m.x>1020||m.y>760){m.x=380+rnd(i+performance.now()%7)*60;m.y=450+rnd(i+11)*260;}m.c.setAttribute("cx",m.x);m.c.setAttribute("cy",m.y);}dRaf=requestAnimationFrame(f);})();}
+if(reduce){document.documentElement.classList.add("rm");$("rm").setAttribute("aria-pressed","true");}
+initDust();
+window.__demo={name:"secret-passage",ready:true,get opened(){return opened;},get zoomed(){return zoomed;}};
+})();
+</script>
+</body>
+</html>

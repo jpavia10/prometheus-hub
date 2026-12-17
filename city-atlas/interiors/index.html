@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111821"><title>Prometheus · Interiors</title>
+<link rel="stylesheet" href="room.css"><link rel="icon" href="../../icons/favicon-32.png">
+<script src="../../deck/lock.js?v=d141"></script><script type="module" src="room.mjs"></script>
+</head>
+<body>
+<aside id="locked" hidden>Access unavailable. <a href="../../">Return to Prometheus</a></aside>
+<main id="room" inert>
+  <div id="view" tabindex="0" role="region" aria-label="Pan the room with arrow keys. Plus and minus zoom.">
+    <div id="plane"><img id="art" alt=""><div id="effects" aria-hidden="true"><div id="shade"><div></div><div></div></div><canvas id="light"></canvas><div id="apertures"><canvas id="clouds" hidden width="1" height="1"></canvas><canvas id="weather"></canvas></div></div></div>
+    <div id="marks"></div>
+  </div>
+  <header>
+    <a id="exit" href="../../" aria-label="Return to the entrance"><span aria-hidden="true">←</span> Entrance</a>
+    <div class="brand"><small id="district">Prometheus</small><h1 id="title">Interiors</h1></div>
+    <button id="options" aria-haspopup="dialog">Gallery</button>
+  </header>
+  <div id="compare" hidden><img alt="" id="outside"><div id="divide"></div>
+    <label>Exterior <input type="range" id="split" min="0" max="100" value="50" aria-label="Exterior share of view"> Interior</label>
+    <button id="done">Return inside</button>
+  </div>
+  <div id="notice" role="status"></div>
+  <footer>
+    <div id="instruments">
+      <button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Restore room view">◎</button><button id="plus" aria-label="Zoom in">+</button>
+      <button id="quiet" aria-pressed="false">Hide controls</button>
+    </div>
+    <div id="objects" role="group" aria-label="Explore objects"></div>
+    <div class="caption">
+      <div id="copy" aria-live="polite"><h2 id="subject"></h2><p id="line"></p></div>
+      <a id="open" hidden></a>
+    </div>
+  </footer>
+  <button id="show" hidden>Show controls</button>
+</main>
+<dialog id="gallery" aria-labelledby="heading">
+  <form method="dialog"><h2 id="heading">Explore Prometheus</h2><button>Close</button></form>
+  <div id="settings">
+    <label>Lighting<select id="variant"><option value="">Local clock</option><option value="dawn">Dawn</option><option value="day">Day</option><option value="dusk">Dusk</option><option value="night">Night</option><option value="rain">Rain</option><option value="snow">Snow</option></select></label>
+    <label hidden>Story sky<select id="story"><option value="">Follow the selected object</option></select></label>
+    <button id="audio" aria-pressed="false">Sound off</button>
+    <button id="still" aria-pressed="false">Pause motion</button>
+    <button id="pair">Compare exterior</button>
+  </div>
+  <p id="source">Panoramic illustrations · artistic lighting</p>
+  <nav id="list" aria-label="Rooms"></nav>
+</dialog>
+<noscript><a href="../../">Return to Prometheus</a></noscript>
+</body></html>

@@ -38,7 +38,7 @@ export async function load(place, { force = false } = {}) {
     const days = (fx.daily.time || []).map((t, i) => ({ date: t, hi: fx.daily.temperature_2m_max[i], lo: fx.daily.temperature_2m_min[i], rain: fx.daily.precipitation_sum[i], snow: fx.daily.snowfall_sum[i], gust: fx.daily.wind_gusts_10m_max[i], code: fx.daily.weather_code[i], sunrise: fx.daily.sunrise[i], sunset: fx.daily.sunset[i] }));
     const alerts = (al.features || []).map((f) => f.properties || {}).map((p) => ({ event: p.event, severity: p.severity, headline: p.headline, onset: p.onset, ends: p.ends || p.expires, instruction: p.instruction || "", area: p.areaDesc || "" }))
       .sort((a, b) => rank(b) - rank(a));
-    const out = { at: now, lat: place.lat, lon: place.lon, now: { temp: c.temperature_2m, feels: c.apparent_temperature, code: c.weather_code, wind: c.wind_speed_10m, gust: c.wind_gusts_10m, cloud: c.cloud_cover, rain: c.precipitation, snow: c.snowfall, isDay: c.is_day !== 0, humidity: c.relative_humidity_2m, snowDepth: depthCm(c.snow_depth, (fx.current_units || {}).snow_depth) },
+    const out = { at: now, sampleTime: typeof c.time === "string" ? c.time : null, utcOffsetSeconds: Number.isInteger(fx.utc_offset_seconds) ? fx.utc_offset_seconds : null, lat: place.lat, lon: place.lon, now: { temp: c.temperature_2m, feels: c.apparent_temperature, code: c.weather_code, wind: c.wind_speed_10m, gust: c.wind_gusts_10m, cloud: c.cloud_cover, rain: c.precipitation, snow: c.snowfall, isDay: c.is_day !== 0, humidity: c.relative_humidity_2m, snowDepth: depthCm(c.snow_depth, (fx.current_units || {}).snow_depth) },
       hours, days, alerts, alertsFailed: !!al.failed, tz: fx.timezone };
     write(out); return out;
   } catch (e) { return old ? { ...old, stale: true } : null; }

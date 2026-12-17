@@ -1,0 +1,42 @@
+name: Aether world adapter proof
+on:
+  pull_request:
+    paths:
+      - 'pillars/aether/**'
+      - 'deck/core/weather.js'
+      - 'proofs/unit/aether-world-adapter.test.mjs'
+      - 'tools/review/aether_world*'
+      - '.github/workflows/aether-world.yml'
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test proofs/unit/aether-world-adapter.test.mjs
+      - name: Verify exact pinned Carbon compatibility
+        run: |
+          git fetch --no-tags --depth=1 origin 486e37dde417424b76ce487724668295ced95407
+          git show 486e37dde417424b76ce487724668295ced95407:kit/world-director.mjs > "$RUNNER_TEMP/world-director.mjs"
+          test "$(git hash-object "$RUNNER_TEMP/world-director.mjs")" = 517f2042eb2b29f724fa574c22b921efb207af9c
+          node tools/review/aether_world_contract.mjs "$RUNNER_TEMP/world-director.mjs"
+      - run: pip install --quiet playwright && python -m playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8389 --bind 127.0.0.1 >/tmp/aether-world.log 2>&1 &
+          for i in $(seq 1 50); do curl -fsS http://127.0.0.1:8389/ >/dev/null && break; sleep 0.2; done
+          python3 tools/review/aether_world.py http://127.0.0.1:8389/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aether-world-four-viewports
+          path: aether-world-proof/
+          if-no-files-found: ignore
+          retention-days: 7

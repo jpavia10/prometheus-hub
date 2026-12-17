@@ -35,7 +35,13 @@
       "seed": 9662,
       "scene": "forge",
       "name": "Forge",
-      "interior": "planned"
+      "interior": "planned",
+      "journey": [
+        "threshold",
+        "passage",
+        "interior-preview",
+        "open"
+      ]
     },
     "interaction": "strike (pointer or tilt steers pilots/scenes.mjs#forge; never required; tap/key skips)"
   },
@@ -54,7 +60,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 3400,
+      "durationMs": 6000,
       "layers": [
         "plate",
         "procedural:district.forge-workbench"
@@ -106,7 +112,7 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 4900,
+    "hardCapMs": 7500,
     "offline": "procedural"
   },
   "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
