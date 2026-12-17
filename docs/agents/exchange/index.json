@@ -202,9 +202,9 @@
       "authority": "Owner V4.2 commission, 16 December 2026. Public implementation and visual inspection only. See docs/architecture/DELIVERY.md.",
       "qualityFloor": 80,
       "createdAt": "2026-12-17T04:43:21Z",
-      "updatedAt": "2026-12-17T04:43:21Z",
-      "revision": 0,
-      "state": "offered",
+      "updatedAt": "2026-12-17T05:01:54Z",
+      "revision": 1,
+      "state": "accepted",
       "brief": {
         "title": "Ship a complete Mythos archive-to-branch journey, then replace the Calliope placeholder",
         "why": "The app backlog remains open after PR integration. Give the owner usable work and direct entry points.",
@@ -232,7 +232,15 @@
       "pending": null,
       "delivery": null,
       "review": null,
-      "events": []
+      "events": [
+        {
+          "seq": 1,
+          "actor": "claude",
+          "type": "accept",
+          "at": "2026-12-17T05:01:54Z",
+          "reason": "Accepted under the owner's V4.2 authorization of 17 Dec 2026 to implement, integrate and release ordinary reversible improvements. Order: Mythos archive-to-branch journey, then Calliope replacing its placeholder, then Athenaeum and Kin per DELIVERY.md. Synthetic fixtures only; increments published to main with exact commits and browser evidence."
+        }
+      ]
     },
     {
       "id": "FX-20261216-WORLD-INVENTORY",

@@ -34,6 +34,14 @@
       }
     ]
   },
-  "events": [],
+  "events": [
+    {
+      "seq": 1,
+      "actor": "claude",
+      "type": "accept",
+      "at": "2026-12-17T05:01:54Z",
+      "reason": "Accepted under the owner's V4.2 authorization of 17 Dec 2026 to implement, integrate and release ordinary reversible improvements. Order: Mythos archive-to-branch journey, then Calliope replacing its placeholder, then Athenaeum and Kin per DELIVERY.md. Synthetic fixtures only; increments published to main with exact commits and browser evidence."
+    }
+  ],
   "class": "E"
 }
