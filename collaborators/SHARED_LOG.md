@@ -1,3 +1,7 @@
+## [2026-12-17] Claude — V4.2 journeys: Orpheus replaces its placeholder (a listening queue of your own music, back at the selected track)
+
+- `pillars/orpheus/`: audio opened from this device stays in this browser; ID3 titles; a queue with "Next", repeat, previous/next; the selected track and its moment come back after a reload; Media Session controls; shared media focus. Unit `orpheus-queue.test.mjs` (5), walk `tools/review/orpheus_journey.mjs` (synthetic ffmpeg tones), 0 errors. Handoff section 9.
+
 ## [2026-12-17] Claude — V4.2 journeys: Dionysia replaces its placeholder (a program of your own videos, resumed where you left each)
 
 - `pillars/dionysia/`: videos opened from this device stay in this browser (IndexedDB, by fingerprint); a program with order and notes; every clip resumes at its playhead after a reload or a visit; the end of a clip plays the next. Unit `dionysia-program.test.mjs` (5), walk `tools/review/dionysia_journey.mjs` (synthetic ffmpeg clips), 0 errors. Handoff section 8.

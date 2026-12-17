@@ -155,6 +155,23 @@ are kept apart: nothing here is owner-accepted yet.
 - **Fixed while walking:** a new clip was put in the order twice.
 - **Not done:** subtitles, chapters, trimming a clip; sharing a program between people.
 
+## 9 · Orpheus: the music room (seventh placeholder promoted)
+
+- **Route:** `pillars/orpheus/`. Open MP3, M4A, AAC, OGG, Opus, WAV or FLAC from this device; each stays in this browser
+  (IndexedDB, by fingerprint), never uploaded; title and artist from ID3 tags, else from "Artist - Title" in the name. The
+  queue: order (↑ ↓), "Next" after the playing track, remove with undo. Listening: play and pause, previous and next, seek,
+  repeat (off, the queue, this track), up next; the selected track and its moment come back after a reload or a visit; Media
+  Session lock-screen controls; plays under the shared "media" focus so Elysium's ambience ducks. Export `orpheus-queue/1`
+  never carries audio. Room: the harp `#play`, the lute `#open`, the river `#queue`.
+- **Exercised** (`tools/review/orpheus_journey.mjs`, three synthetic tones made with ffmpeg: an MP3 with ID3 title and
+  artist, an OGG named "Low Bell - Evening Tone", an M4A; 390×844 with touch and reduced motion, 1366×900): the lute →
+  `#open` (Add focused) → three files ("Test Choir · Morning Tone", "Low Bell · Evening Tone", "night-tone") → move, choose
+  Morning Tone (plays; media focus taken), Evening Tone next → seek 14.2 s, pause at 15.3 s → reload: Morning Tone at 15.3 s,
+  "Back at 0:15" → the town → the harp → the same track and moment, Play focused → next, previous, the end plays the next →
+  repeat this track replays it → remove and undo → export (942 bytes, no audio) → offline reload. 0 page errors.
+- **Not done:** reading tags other than ID3 (M4A, FLAC, OGG names come from the file name); gapless playback; a library view
+  by artist or album.
+
 ## Next
 
-The next reserved destinations in DELIVERY order: orpheus, aesthetica, daedalus, ambrosia, demeter, artemis, chronicle, one working first workflow each.
+The next reserved destinations in DELIVERY order: aesthetica, daedalus, ambrosia, demeter, artemis, chronicle, one working first workflow each.

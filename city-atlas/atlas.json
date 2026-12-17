@@ -2649,8 +2649,8 @@
       "district": "theatre",
       "formerDistrict": "Riverside Theatre Quarter",
       "description": "Discover music and curate listening experiences.",
-      "route": null,
-      "routeSource": "unassigned",
+      "route": "pillars/orpheus/",
+      "routeSource": "V4.2 promotion (FX-20261216-CLAUDE-JOURNEYS)",
       "emblem": "Emblems/pillar-orpheus.svg",
       "path": "M8 17V6l12-3v11M8 10l12-3M8 17a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0Zm12-3a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0Z",
       "landmark": "Harp terrace",
@@ -2715,12 +2715,11 @@
       "interior": {
         "id": "interior/orpheus",
         "image": null,
-        "firstAction": "Select a recording from the music stand.",
+        "firstAction": "Open music from this device and press play.",
         "review": {
           "status": "pending"
         }
-      },
-      "placeholderRoute": "pillars/orpheus/"
+      }
     },
     "calliope": {
       "id": "calliope",

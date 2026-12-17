@@ -1,12 +1,12 @@
 {
- "built": "2026-12-17T09:57:30Z",
- "checked": "2026-12-17T09:57:30Z",
+ "built": "2026-12-17T09:58:50Z",
+ "checked": "2026-12-17T09:58:50Z",
  "version": 2,
  "today": "2026-12-17",
  "sources": {
   "queues": {
-   "read": 34,
-   "of": 34
+   "read": 35,
+   "of": 35
   },
   "titan_loop": {
    "read": 5,
@@ -567,6 +567,11 @@
    "todo": 0,
    "delivered": 0,
    "by": {}
+  },
+  "Orpheus": {
+   "todo": 0,
+   "delivered": 0,
+   "by": {}
   }
  },
  "minimum": {},
@@ -603,7 +608,8 @@
   "Academia",
   "Archimedes",
   "Elysium",
-  "Dionysia"
+  "Dionysia",
+  "Orpheus"
  ],
  "tasks": [
   {

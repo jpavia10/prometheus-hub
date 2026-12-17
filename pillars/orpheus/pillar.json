@@ -1,17 +1,72 @@
 {
   "manifest": 1,
   "id": "orpheus",
-  "name": "Orpheus Music Hall",
-  "state": "proposed",
-  "implementationStatus": "placeholder",
+  "name": "Orpheus · Music room",
+  "state": "live",
   "route": "pillars/orpheus/",
-  "mission": "Discover music and curate listening experiences.",
-  "signature": "Reserved: The listening room",
-  "owns": [],
+  "group": "mind",
+  "hue": 259,
+  "mission": "Your own music, in your order: open audio from this device (kept in this browser, never uploaded), arrange the listening queue, choose what plays next and listen; the track you chose and the moment in it come back after a reload or a visit. Lock-screen controls; plays as the hub's media so ambience ducks under it. Export carries the queue, never the audio.",
+  "signature": "The harp: a string for each track in the queue, longer for a longer track; the selected one is lit and trembles while it plays.",
+  "owns": [
+    "prometheus.orpheus.tracks",
+    "prometheus.orpheus.order",
+    "prometheus.orpheus.positions",
+    "prometheus.orpheus.selected",
+    "prometheus.orpheus.repeat"
+  ],
   "reads": [],
   "publishes": [],
   "search": [],
-  "commands": [],
-  "records": [],
-  "events": []
+  "commands": [
+    {
+      "id": "listen",
+      "label": "Listen",
+      "open": "#play",
+      "words": [
+        "music",
+        "listen",
+        "play",
+        "song",
+        "resume"
+      ]
+    },
+    {
+      "id": "add-music",
+      "label": "Add music",
+      "open": "#open",
+      "words": [
+        "audio",
+        "mp3",
+        "track",
+        "add",
+        "file"
+      ]
+    },
+    {
+      "id": "the-queue",
+      "label": "The listening queue",
+      "open": "#queue",
+      "words": [
+        "queue",
+        "playlist",
+        "order",
+        "next",
+        "tracks"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "collection": "track",
+      "key": "prometheus.orpheus.tracks",
+      "kind": "track in the queue",
+      "title": "title"
+    }
+  ],
+  "events": [],
+  "storage": {
+    "indexedDB": "prometheus-orpheus",
+    "holds": "the audio files the owner opened, by fingerprint"
+  }
 }

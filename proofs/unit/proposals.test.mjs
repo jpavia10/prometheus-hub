@@ -27,15 +27,15 @@ test("accepted proposals and the town contract agree with the live registry", ()
   const prop = read(PROPOSED_REL).pillars;
   const town = read(TOWN_REL);
   const live = registry.pillars.filter((p) => p.state === "live" && p.hostingType !== "desk");
-  assert.equal(town.places.length, live.length + prop.length);   // every destination placed once: 35 live + 7 proposed (Calliope, Iris, Academia, Archimedes, Elysium and Dionysia promoted 17 Dec)
+  assert.equal(town.places.length, live.length + prop.length);   // every destination placed once: 36 live + 6 proposed (Calliope, Iris, Academia, Archimedes, Elysium, Dionysia and Orpheus promoted 17 Dec)
   assert.ok(prop.some((p) => p.id === "chronicle"));
   assert.ok(!prop.some((p) => p.id === "iris") && registry.pillars.some((p) => p.id === "iris" && p.state === "live"));   // promoted 17 Dec
   assert.equal(Object.keys(town.districts).length, 7);
 });
 
-test("a proposal whose light is within 6 degrees of another place is refused (ChatGPT's Orpheus 300 vs Mythos 304)", () => {
-  const errs = withDocs((prop) => { prop.pillars.find((p) => p.id === "orpheus").visualIdentity.hue = 300; });
-  assert.ok(errs.some((e) => e.includes("orpheus") && e.includes("'mythos'")), errs.join("\n"));
+test("a proposal whose light is within 6 degrees of another place is refused (first seen as ChatGPT's Orpheus 300 vs Mythos 304; Orpheus is live since 17 Dec, so Chronicle stands in)", () => {
+  const errs = withDocs((prop) => { prop.pillars.find((p) => p.id === "chronicle").visualIdentity.hue = 300; });
+  assert.ok(errs.some((e) => e.includes("chronicle") && e.includes("'mythos'")), errs.join("\n"));
 });
 
 test("a protection, a route clash, or a non-proposed state is refused", () => {

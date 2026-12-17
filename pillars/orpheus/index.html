@@ -1,7 +1,50 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="color-scheme" content="dark"><title>Orpheus Music Hall · planned pillar | Prometheus</title><link rel="stylesheet" href="../../kit/placeholder.css"></head>
-<body data-placeholder="orpheus" style="--hue:259">
-<header><a href="../../?arrival=skip">← Prometheus</a><span>Renaissance · Theatre District</span></header>
-<main><section class="arrival" aria-labelledby="name"><div class="emblem" aria-hidden="true"><span>M</span></div><p class="eyebrow">Reserved destination / Theatre District</p><p class="status">PLANNED · PLACEHOLDER</p><h1 id="name">Orpheus Music Hall</h1><p class="lede">Music discovery and curated listening journeys.</p></section>
-<section class="workbench" aria-labelledby="future"><p class="eyebrow">Future signature experience</p><h2 id="future">The listening room</h2><p>Select a recording from the music stand. This describes a planned interaction, not an available feature.</p><hr><p class="notice"><strong>Not built yet.</strong> This landing page reserves the pillar's permanent address. No application, interactive interior, data collection, AI service or storage is active here.</p><nav aria-label="Continue"><a class="action" href="../../?arrival=skip">Return to city</a><a class="action secondary" href="../forge/">Visit Forge · development work</a></nav></section></main>
-<footer>Prometheus · V4.1 foundation / orpheus · Full application requires explicit promotion.</footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <style>html,body{background:#05070e}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Orpheus · Music room</title>
+  <meta name="description" content="Orpheus, a pillar of Prometheus Hub: arrange a listening queue of your own music, play it here and come back to the same track and moment.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#05070e">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="preload" href="../../deck/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../kit/prometheus.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body data-pillar="orpheus">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="bar">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="name">Orpheus · Music room</span>
+      <span class="spacer"></span>
+      <a class="back" href="../../">Prometheus</a>
+    </header>
+    <section class="hero">
+      <p class="kicker">Orpheus · the harp terrace · Theatre</p>
+      <h1>Your music in your order, <em>and the track you chose is waiting.</em></h1>
+      <p class="lede">Open music from this device, arrange the queue, choose what plays next, and listen. The track you were on and the moment in it come back after a reload or a visit. The files stay in this browser and are never uploaded.</p>
+    </section>
+    <section class="pk-stage" data-stage-slot aria-hidden="true"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <main id="app"></main>
+    <footer class="foot">
+      <span>Music stays in this browser. Export saves the queue and the track you were on, never the audio.</span>
+      <button class="btn quiet small" id="or-export" type="button">Export</button>
+      <button class="btn quiet small" id="or-import" type="button">Import</button>
+      <a href="https://github.com/jpavia10/prometheus-hub/tree/main/pillars/orpheus">Code</a>
+    </footer>
+  </div>
+  <script src="../../kit/kit.js"></script>
+  <script src="../../kit/bus.js"></script>
+  <script src="queue.js"></script>
+  <script src="app.js"></script>
+  <script src="../../kit/stage.js"></script>
+  <script src="stage.js"></script>
+</body>
+</html>
