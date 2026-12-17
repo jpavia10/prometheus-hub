@@ -203,6 +203,10 @@ export async function fullFrame(key,parent){
   const timeout=setTimeout(abort,18000);
   try{
     parent?.throwIfAborted();
+    /* 2026-12-17: a phone on Save-Data, a metered link or 2G/3G never downloads an 8192 px frame (2-3 MB each); every caller
+       falls back to its own smaller verified picture. The interior proof (living_media "save") found the full frame requested. */
+    const link=globalThis.navigator?.connection;
+    if(link&&(link.saveData||link.metered||/2g|3g/.test(link.effectiveType||"")))throw Error("Full frame withheld on a constrained connection");
     parent?.addEventListener("abort",abort,{once:true});
     if(!fullIndex){
       const response=await fetch(new URL("../kit/media/manifest.json",import.meta.url),

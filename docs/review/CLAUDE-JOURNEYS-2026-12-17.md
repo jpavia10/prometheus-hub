@@ -299,6 +299,25 @@ are kept apart: nothing here is owner-accepted yet.
 - **Not done yet:** each group's deeper action with synthetic data (a forecast interval, a draft, a service entry, a reserve
   scenario, an order, a stock history; protected operations in Privacy, Aegis and Continuity by synthetic negative tests).
 
+## 17 · Astra's feature proofs, re-run on the merged code
+
+Astra's 23 feature workflows run only on pull requests, so none had run on main after the 16 Dec merges and today's changes.
+All 30 of their browser scripts were run against current main (and two workflows can now be started on main by hand):
+- **26 passed unchanged:** Aether, Apollo, Argus, Bastion, Continuity, Foundry, Games, Hermes, Kairos, Kin, Polis, the protected
+  gateway, Quartermaster (workshop and inbox), Records, Marketplace orders, Mythos R2 and R3, the three interior lifecycle
+  scripts, the theatre masks and the live startup diagnostic.
+- **City Finder and the Question Desk** asserted the world before today: a placeholder Academia, and a desk that starts fresh
+  after a reload. Both now assert the V4.2 truth (no placeholder left; the investigation resumes, Back to paths reaches the
+  routes, the lock still clears the page) and pass at every size they test.
+- **The world proofs found one real defect from the 16 Dec 8K change** (0fefd877): with Save-Data on, a room still downloaded its
+  8192 px frame (2.4 MB) before its low-quality picture. `fullFrame` now withholds full frames on Save-Data, metered and 2G/3G
+  links, so every caller (rooms, the comparison, the city) uses its smaller verified picture (`city-atlas/restoration.mjs`).
+- **The world proofs themselves predated the 8K artwork:** the workflow pinned a media commit without the full frames, and
+  living_media and living_city_offline expected 1280/1774 px pictures and no media on the city. They now pin e6bf462 (the 94
+  full frames) and assert the 8K design: every room on its 8192 px frame, a refused frame falls back size by size, full frames
+  in their own cache capped at eight, a corrupt cached frame deleted and replaced by the verified high size, and the city
+  fetching exactly its own full frame. With that fixture living_media, living_city_offline, theatre_masks and mythos_table pass.
+
 ## Next
 
 Every reserved destination has its first workflow (sections 3-15) and every older app's room objects reach their action and

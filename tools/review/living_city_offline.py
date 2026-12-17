@@ -12,7 +12,12 @@ def check(browser,url):
     q.wait_for_function("!!navigator.serviceWorker.controller",timeout=120000)
     print("worker acquired",q.evaluate("navigator.serviceWorker.controller.scriptURL"))
     print("shell",q.evaluate("async()=>Promise.all((await caches.keys()).map(async k=>[k,(await(await caches.open(k)).keys()).length]))"))
-    assert q.evaluate("performance.getEntriesByType('resource').filter(e=>e.name.includes('/prometheus-media-worlds/a/')).length")==0
+    # Since the 8192 x 4096 Worlds artwork (16 Dec 2026) the city fetches exactly one media file: its own verified full frame
+    # (the manifest's worlds/full-city@1), and nothing else from the media site
+    import json as _json
+    city=next(a for a in _json.loads((ROOT/'kit/media/manifest.json').read_text())['assets'] if a['id']=='worlds/full-city@1')['variants'][0]['sha256']
+    media=q.evaluate("performance.getEntriesByType('resource').filter(e=>e.name.includes('/prometheus-media-worlds/a/')).map(e=>e.name.split('/').pop())")
+    assert media==[city+'.webp'],media
     q.goto(url+"?living=preview&arrival=skip&place=hearth-district&pillar=hearth&entry=1&light=dusk")
     q.wait_for_selector('[data-room="hearth"]')
     capture(q,'entry')
@@ -40,7 +45,7 @@ def check(browser,url):
     c.set_offline(True)
     q.reload()
     q.wait_for_selector('#room[data-world="active"]')
-    assert q.evaluate('document.querySelector("#art").naturalWidth')==1280
+    assert q.evaluate('document.querySelector("#art").naturalWidth')==8192     # the full frame, from the cache, offline
     assert q.locator('#art').get_attribute('data-source')=='cache'
     q.locator('#exit').click()
     q.wait_for_selector('[data-room="hearth"]')

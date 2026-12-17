@@ -21,7 +21,8 @@ def check(browser,url):
     visits=[]
     q.on('request',lambda r:visits.append(r.url) if '/prometheus-media-worlds/a/' in r.url else None)
     q.goto(url+'review/interiors/?room=archimedes')
-    q.wait_for_function("document.querySelector('#art').naturalWidth===1280")
+    # Since 16 Dec 2026 every room opens on its verified 8192 x 4096 frame (worlds/full-inside-*), on phones and desktops alike
+    q.wait_for_function("document.querySelector('#art').naturalWidth===8192")
     q.wait_for_selector("#effects:not([hidden])")
     q.locator("#lighting").select_option("rain")
     q.locator("#pair").click()
@@ -34,7 +35,7 @@ def check(browser,url):
     q.set_viewport_size({'width':1720,'height':720})
     for k in ROOMS:
         q.locator("#choice").select_option(k)
-        q.wait_for_function("document.querySelector('#art').naturalWidth===1774")
+        q.wait_for_function("document.querySelector('#art').naturalWidth===8192")
         if k in NEUTRAL:
             assert q.locator("#effects").is_hidden() and q.locator("#lighting").is_disabled()
         else:
@@ -42,12 +43,12 @@ def check(browser,url):
         if k in ('mythos','hearth','elysium','argus','archimedes'):capture(q,'exhibit-'+k)
     q.evaluate("""()=>{const c=document.querySelector('#choice');for(const id of ['mythos','forge','aether','titan','observatory']){
         c.value=id;c.dispatchEvent(new Event('change'));}}""")
-    q.wait_for_function("document.querySelector('#art').naturalWidth===1774")
+    q.wait_for_function("document.querySelector('#art').naturalWidth===8192")
     q.wait_for_selector("#effects:not([hidden])")
     assert q.locator("#choice").input_value()=="observatory"
-    sizes=q.evaluate("""async()=>Promise.all(['plates','cues'].map(async part=>
-      (await (await caches.open('prometheus-interior-'+part+'-v1')).keys()).length))""")
-    assert sizes==[8,1],sizes
+    sizes=q.evaluate("""async()=>Promise.all(['prometheus-interior-plates-v1','prometheus-interior-cues-v1','prometheus-8k-v1'].map(async name=>
+      (await (await caches.open(name)).keys()).length))""")
+    assert sizes==[0,1,8],sizes                       # full frames live in their own cache, capped at eight
     assert all(v.startswith(url+'prometheus-media-worlds/a/') for v in visits)
     print("Gallery",len(ROOMS),"rooms, resize, compare, rapid switching, cache",sizes)
     c.close()
@@ -77,21 +78,23 @@ def check(browser,url):
         q.wait_for_selector("#open")
         if case in ['bad-plate','bad-manifest','wrong-type','redirect']:
             q.wait_for_function("document.querySelector('#art').hidden")
-            assert len(seen)==(0 if case=='bad-manifest' else 2),seen
+            # a refused full frame falls back to the room's own sizes, each refused in turn: 8K, then high, then low
+            assert len(seen)==(0 if case=='bad-manifest' else 3),seen
             assert not q.evaluate("!!window.PrometheusRuntime")
         elif case=='bad-cue':
-            q.wait_for_function("document.querySelector('#art').naturalWidth===1774")
+            q.wait_for_function("document.querySelector('#art').naturalWidth===8192")
             q.wait_for_selector("#notice:not(:empty)")
             assert not q.evaluate("!!window.PrometheusRuntime")
         else:
             q.wait_for_selector('#room[data-world="active"]')
             if case=='cached-corrupt':
-                q.evaluate("""async()=>{const cache=await caches.open('prometheus-interior-plates-v1'),
+                q.evaluate("""async()=>{const cache=await caches.open('prometheus-8k-v1'),
                     [key]=await cache.keys(),r=await cache.match(key),data=new Uint8Array(await r.arrayBuffer());
                     data[300]^=1;await cache.put(key,new Response(data,{headers:{'content-type':'image/webp'}}))}""")
                 q.reload()
                 q.wait_for_selector('#room[data-world="active"]')
-                assert q.locator('#art').get_attribute('data-tier')=='low'
+                # a corrupted cached full frame is deleted, never shown; the room falls back to its verified high size
+                assert q.locator('#art').get_attribute('data-tier')=='high' and q.locator('#art').get_attribute('data-source')=='network'
             if case=='save':
                 assert q.locator("#art").get_attribute('data-tier')=="low"
                 assert len(seen)==2

@@ -1,3 +1,7 @@
+## [2026-12-17] Claude — Astra's 23 feature proofs re-run on main: one real defect fixed, three proofs brought up to date
+
+- All 30 browser scripts behind Astra's workflows ran against current main. 26 passed unchanged. City Finder and the Question Desk asserted the pre-V4.2 world (a placeholder Academia; a desk that resets on reload) and now assert the V4.2 behaviour. The world proofs found Save-Data rooms still downloading 8K frames (fixed in `fullFrame`), and their own expectations predated the 8K artwork (fixture pinned to e6bf462, living_media and living_city_offline assert the 8K design). worlds-restoration and city-finder can now run on main by hand. Handoff section 17.
+
 ## [2026-12-17] Claude — V4.2 task-level probe of the 29 older apps: every room object reaches its action and returns
 
 - `tools/review/existing_apps_probe.mjs` walks all 57 action objects. First failures fixed, re-probed 57 of 57: Quartermaster showed `null` for an uncounted mailer gap; no older app had a way back to its room (kit now adds one named after the room); a picked section was lost on reload in 17 apps (kit sections drop the arrival hash on a hand pick; Aether, Polis and Continuity keep their tab in the address; Foundry keeps the drawing on the table). Live proofs read the served registry and cancel superseded runs (four runs today failed on a deploy race). Handoff section 16.

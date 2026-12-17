@@ -54,7 +54,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: jpavia10/prometheus-media-worlds
-          ref: 9c418a20616433ba864a7837ef7a817b307d7d5b
+          # 2026-12-17: the commit that published the 94 full-size 8192 x 4096 frames the Hub now opens (was 9c418a2, which has none)
+          ref: e6bf46298ab5b38ee1b175cef8d01e39dbdf21ee
           path: .worlds-fixture
           persist-credentials: false
       - uses: actions/setup-node@v4
