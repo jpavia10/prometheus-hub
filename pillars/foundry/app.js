@@ -89,6 +89,7 @@
     return h("div", { "data-project-id": p.id, style: "padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)" },
       h("div.kv", null, h("span", null, h("b", null, p.title), h("br"), h("span.stat-s", null, `${STAGES[p.stage]} · started ${p.started}${p.ideaId ? " · from Athenaeum" : ""}`)), h("span", null, step(-1), " ", step(1))),
       renderLinkBadges(p),
+      h("a.btn.quiet.small", {href:"design/?project="+encodeURIComponent(p.id)}, "Open design journal"),
       h("div.bar-mini", null, h("i", { style: `width:${(p.stage / (STAGES.length - 1)) * 100}%` })),
       h("form.form", { style: "margin-top:8px", onsubmit: (e) => { e.preventDefault(); S.update("projects", p.id, { next: next.value.trim(), log: log(p, "Next: " + next.value.trim()) }); toast("Next step saved"); paint(); } }, h("label.f.wide", null, "Next step", next), h("button.btn.quiet.small", { type: "submit" }, "Save")),
       h("div", { style: "margin-top:6px" }, ...parts.map((x, k) => h("div.kv", null, h("label", null, h("input", { type: "checkbox", ...(x.have ? { checked: "" } : {}), onchange: (e) => { const l = [...parts]; l[k] = { ...x, have: e.target.checked }; S.update("projects", p.id, { parts: l }); paint(); } }), " ", x.name), h("span", null, h("span.stat-s", null, x.cost ? usd(+x.cost) + " " : ""),

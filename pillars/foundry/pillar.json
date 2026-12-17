@@ -7,7 +7,8 @@
   "mission": "Turn inventions into builds, one stage and one next step at a time.",
   "signature": "The drafting table: each invention drawn line by line as its own concept sketch, with the build line under it.",
   "owns": [
-    "prometheus.foundry.projects"
+    "prometheus.foundry.projects",
+    "prometheus.foundry.designs"
   ],
   "reads": [
     "prometheus.athenaeum.ideas"

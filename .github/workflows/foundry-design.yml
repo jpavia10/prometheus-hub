@@ -1,0 +1,35 @@
+name: Foundry design journal proof
+on:
+  pull_request:
+    paths:
+      - 'pillars/foundry/**'
+      - 'proofs/unit/foundry-design.test.mjs'
+      - 'tools/review/foundry_design.py'
+      - '.github/workflows/foundry-design.yml'
+permissions:
+  contents: read
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test proofs/unit/foundry-design.test.mjs
+      - run: pip install --quiet playwright && python -m playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8386 --bind 127.0.0.1 >/tmp/foundry-design.log 2>&1 &
+          for i in $(seq 1 50); do curl -fsS http://127.0.0.1:8386/ >/dev/null && break; sleep 0.2; done
+          python3 tools/review/foundry_design.py http://127.0.0.1:8386/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foundry-design-four-viewports
+          path: foundry-design-proof/
+          if-no-files-found: ignore
+          retention-days: 7
