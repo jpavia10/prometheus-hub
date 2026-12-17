@@ -573,6 +573,7 @@
   // Only explicit room destinations can open an automatically generated panel.
   // No clicks, record identifiers, form submissions, or extra history entries.
   var arrivalIds = {
+    kin: ["ln-tree","ln-stories","ln-sources","kin-household"],
     observatory: ["o-chart", "o-subjects", "o-filter"], records: ["r-form"],
     privacy: ["v-acct-form"], aegis: ["g-pol", "g-war"], garage: ["g-log"],
     bastion: ["b-scen"], selling: ["s-form"], games: ["g-re-form"],

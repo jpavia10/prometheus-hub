@@ -49,7 +49,9 @@
     <section id="my-pane-lore" class="grid">
       <div class="glass lit span-12">
         <h2>The Canon Wall</h2>
-        <p class="sub">His creative canon on one timeline — chapters in the order they were written, every quoted line his own words, traced to the dated thread named on its card.</p>
+        <p class="sub">Search lore, prompts and saved drafts on this device. Copy a passage to reuse it at the Living Table.</p>
+        <div class="my-find"><input type="search" id="my-search" aria-label="Search lore" placeholder="Find a title, tag or passage…" autocomplete="off"><button type="button" class="btn quiet" id="my-files">Open private archive</button></div>
+        <p id="my-count" aria-live="polite"></p>
         <div class="my-legend">${KINDS.map((k) => `<span class="pill ${kindClass(k)}">${k}</span>`).join("")}</div>
         <div id="my-ath-row" style="margin-top:10px"></div>
         <div id="my-entries" class="my-wall"></div>
@@ -182,10 +184,13 @@
       $("#my-ath-row").replaceChildren();
     }
 
-    const wall = [...D.entries].map((e, i) => ({ e, i, d: parseDay(e.updated) }))
+    const term=$("#my-search").value.trim().toLocaleLowerCase();
+    const matches=D.entries.filter(e=>[e.title,e.tag,e.body,e.kind].some(v=>String(v??"").toLocaleLowerCase().includes(term)));
+    $("#my-count").textContent=matches.length+" of "+D.entries.length+" entries";
+    const wall = matches.map((e, i) => ({ e, i, d: parseDay(e.updated) }))
       .sort((a, b) => (a.d && b.d ? a.d - b.d : a.d ? -1 : b.d ? 1 : a.i - b.i));
     const wallKids = [];
-    if (!wall.length) wallKids.push(h("p.empty", null, "No lore or drafts yet."));
+    if (!wall.length) wallKids.push(h("p.empty", null, term?"No matching passages. Try a different name or tag.":"No lore or drafts yet."));
     let lastYear = null, chNum = 0;
     for (const { e, d } of wall) {
       const yr = d ? String(d.getFullYear()) : "Undated";
@@ -202,6 +207,10 @@
           h("p.my-body", null, ...rich(e.body)),
           h("div.my-actions", null,
             h("button.btn.quiet.small", { type: "button", onclick: () => download(`${e.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.md`, `# ${e.title}\n_${e.kind} · ${e.updated || day()}_\n\n${e.body}\n`) }, ".md"),
+            h("button.btn.quiet.small",{type:"button",onclick:async()=>{
+              try{await navigator.clipboard.writeText(e.body);toast("Copied to clipboard");}
+              catch{toast("Select the passage to copy it manually.");}
+            }},"Copy text"),
             h("button.btn.quiet.small", { type: "button", onclick: () => gone("entries", e, `“${e.title}” deleted`) }, "Delete")))));
     }
     $("#my-entries").replaceChildren(...wallKids);
@@ -285,6 +294,8 @@
   });
 
   $("#export").onclick = () => download(`mythos_${day()}.json`, S.dump());
+  $("#my-files").onclick=()=>$("#import").click();
+  $("#my-search").addEventListener("input",paint);
   window.addEventListener("mythos:archive", paint);
 
   paint();

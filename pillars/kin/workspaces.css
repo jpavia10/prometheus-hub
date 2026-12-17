@@ -11,3 +11,13 @@ body[data-kin-mode="other"] .pk-tabs [data-kin-group]:not([data-kin-group="other
 #kin-workspaces button[hidden]{display:none!important}
 #kin-workspaces button:focus-visible{outline:3px solid #d5c49d;outline-offset:3px}
 #kin-workspaces p{margin:10px 0 0;line-height:1.5}
+
+.kin-today,body[data-kin-mode="household"] .kin-origin{display:none}
+body[data-kin-mode="household"] .kin-today{display:inline}
+#ln-tree .ln-explore{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;scroll-margin-top:80px}
+#ln-tree .ln-explore button{min-height:44px;flex:1 1 145px;background:#142725;color:var(--parch);border:1px solid #ad91577d;border-radius:8px;font:inherit;padding:8px 12px;cursor:pointer}
+#ln-tree .ln-explore button:is(:hover,[aria-pressed="true"]){background:#ecd29b;color:#15221e}
+#ln-tree .ln-stage{background:radial-gradient(ellipse at 50% 65%,#203d3a80,transparent 70%),linear-gradient(134deg,#172a28,#0d171b 52%,#181f24);border-color:#ceaa625e}
+#ln-tree.ln-wide :is(.ln-svg,.ln-fan){height:max(360px,calc(100svh - 180px));max-height:none}
+#ln-tree :is(#ln-time,#ln-relate,#ln-complete){scroll-margin-top:80px}
+#ln-tree :is(.ln-stem,.ln-wed).lit{stroke:#f3ca80;stroke-width:3}

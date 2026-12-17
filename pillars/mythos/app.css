@@ -81,3 +81,9 @@ textarea.ta{width:100%;min-height:84px;background:rgba(10,16,28,.55);border:1px 
   .my-body{font-size:15px}
 }
 @media (max-width:560px){.my-acts{grid-template-columns:1fr}}
+
+.my-find{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0 8px}
+.my-find input{flex:1 1 280px;min-width:0;width:100%;border:1px solid #b68b5e8c;border-radius:8px;padding:12px 16px;font:inherit;background:#10141cd9;color:#f5e7d2}
+.my-find input::placeholder{color:#bdb6aa}
+.my-find :is(input,button),.my-actions button{min-height:44px}
+#my-count{font-size:14px;opacity:.85}

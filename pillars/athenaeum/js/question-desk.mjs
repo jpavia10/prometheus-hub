@@ -95,6 +95,32 @@ export function createDesk({root,h,knowledge,go,permitted}) {
     if(next)choose(next,false);
     else{selected=null;screen("paths");reader.replaceChildren(title("A blank page"),button("Write an idea",()=>go("new")));}
   }
+  const slips=[];
+  function notebook(){
+    const shelf=h("section.qd-scraps",{"aria-label":"Reading notes"});
+    if(!slips.length)return shelf;
+    const downloadNotes=()=>{
+      const text=slips.map(s=>[s.title,s.meta,s.locator,"",s.quote,"","My notes",s.note].join("\n")).join("\n\n————————\n\n");
+      const link=document.createElement("a");
+      link.href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+      link.download="Athenaeum-reading-notes.txt";link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    };
+    shelf.append(h("h3",null,"Reading notes"),h("div.qd-clipbar",null,
+      button("Save notes to file",downloadNotes,".qd-accent.qd-save"),
+      caption("Kept in this page until you lock, leave or reload. Save a copy to keep them.")));
+    for(const slip of slips){
+      const note=h("textarea",{"aria-label":"Note on "+slip.title,placeholder:"What connects this passage to your question?"});
+      note.value=slip.note;
+      note.oninput=()=>{if(permitted())slip.note=note.value;};
+      shelf.append(h("section.qd-slip",null,caption(slip.title),h("blockquote",null,slip.quote),
+        h("p",null,slip.meta),caption(slip.locator),note,button("Remove clipping",()=>{
+          if(slip.note&&!confirm("Remove this clipping and its note from this page?"))return;
+          slips.splice(slips.indexOf(slip),1);shelf.replaceWith(notebook());
+        })));
+    }
+    return shelf;
+  }
   function page({node,moment,versions,index},slot){
     const select=h("select",{"aria-label":slot==="held"?"Pinned version":"Reading version"},
       ...versions.map((v,i)=>h("option",{value:String(i)},versionName(v,i)+(v.date?" · "+v.date:""))));
@@ -117,6 +143,31 @@ export function createDesk({root,h,knowledge,go,permitted}) {
       if(relation.type!=="prior-art"||relation.status==="rejected")continue;
       const source=K.get(other);if(!source)continue;
       evidence.append(h("h3",null,source.title),h("p",null,plain(source.record.priorArt,relation.reason)),caption("Prior art · "+relation.status));
+    }
+    if(!moment.example&&plain(moment.text)){
+      const body=paper.querySelector(".qd-body"),status=caption("Select text for an excerpt, or clip the whole passage.");
+      let excerpt="";
+      const selectPassage=()=>{
+        const selection=getSelection();
+        if(selection?.rangeCount&&body.contains(selection.anchorNode)&&body.contains(selection.focusNode))
+          excerpt=selection.toString();
+      };
+      body.addEventListener("pointerup",selectPassage);
+      const clip=button("Clip passage",()=>{
+        selectPassage();
+        const quote=excerpt.trim()&&moment.text.includes(excerpt)?excerpt:moment.text;
+        const locator=moment.locator;
+        if(!slips.some(s=>s.locator===locator&&s.quote===quote))
+          slips.push({title:node.title,meta:meta.join(" · "),locator,quote,note:""});
+        const shelf=notebook();
+        reader.querySelector(".qd-scraps").replaceWith(shelf);
+        const i=slips.findIndex(s=>s.locator===locator&&s.quote===quote);
+        const target=shelf.querySelectorAll("textarea")[i];
+        target.focus({preventScroll:true});target.scrollIntoView({block:"center"});
+        excerpt="";
+      },".qd-clip");
+      clip.addEventListener("pointerdown",selectPassage);
+      paper.append(h("div.qd-clipbar",null,clip,status));
     }
     paper.append(evidence);
     return paper;
@@ -161,7 +212,7 @@ export function createDesk({root,h,knowledge,go,permitted}) {
     const reason=h("aside.qd-why",null,caption([selected.status,selected.type,selected.provenance?.actor].filter(Boolean).join(" · ")),
       h("h3",null,state.term.trim()?"Why it surfaced":"Why this path matters"),h("p",null,plain(selected.reason,"No explanation recorded.")));
     if(pin&&!state.paired)bar.append(h("span.qd-label",null,"Pinned · "+pin.node.title+" · "+versionName(pin.moment,pin.index)));
-    reader.replaceChildren(bar,pages,state.paired?relationship(pin.node.id,active.node.id):reason);
+    reader.replaceChildren(bar,pages,state.paired?relationship(pin.node.id,active.node.id):reason,notebook());
     reader.scrollTop=0;
   }
   function show(){
@@ -201,7 +252,7 @@ export function createDesk({root,h,knowledge,go,permitted}) {
   }
   function hide(clear=false){
     clearTimeout(timer);observe.disconnect();root.hidden=true;root.replaceChildren();
-    if(clear)state=init();
+    if(clear){state=init();slips.length=0;}
     K=questions=rows=selected=list=reader=hint=pager=input=subject=heading=null;
   }
   return {show,hide,escape:()=>{if(state.paired||state.screen==="reading")back();else go("library");}};

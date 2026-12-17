@@ -899,7 +899,10 @@
     const grid = document.querySelector("#app section.grid"); if (!grid) return;
     const panel = (id, title, sub, inner) => { const d = h("div", { class: "glass span-12 ln-panel", id }); d.innerHTML = `<h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}${inner}`; return d; };
     const tree = panel("ln-tree", "The family tree", "Your line, generation by generation, from the records. Drag to move, pinch or scroll to zoom, tap a person for everything known about them and how it is known.",
-      `<div class="ln-stage"><svg class="ln-svg" role="group" aria-label="Family tree"><g class="ln-world"></g></svg>
+      `<div class="ln-explore"><button type="button" data-hall="expand" aria-pressed="false">Expand tree</button>
+      <button type="button" data-hall="ln-time">Generations</button><button type="button" data-hall="ln-relate">Trace a relationship</button>
+      <button type="button" data-hall="ln-complete">Research gaps</button></div>
+      <div class="ln-stage"><svg class="ln-svg" role="group" aria-label="Family tree"><g class="ln-world"></g></svg>
         <svg class="ln-fan" role="group" aria-label="Fan chart: every ancestor's place for seven generations" hidden></svg>
         <div class="ln-view-sw" role="group" aria-label="View"><button type="button" class="segb on" data-v="tree" aria-pressed="true">Tree</button><button type="button" class="segb" data-v="fan" aria-pressed="false">Fan</button></div>
         <div class="ln-tools"><button type="button" class="btn quiet small" data-z="in" aria-label="Zoom in">+</button><button type="button" class="btn quiet small" data-z="out" aria-label="Zoom out">−</button><button type="button" class="btn quiet small" data-z="fit">Whole tree</button><button type="button" class="btn quiet small" data-z="me">You</button></div>
@@ -1021,6 +1024,21 @@
     try { const v = localStorage.getItem("kin.lineage.view"); if (v === "fan") tree.querySelector('.ln-view-sw [data-v="fan"]').click(); } catch (_) {}   /* the tree opens on the family; the fan (direct ancestors only) is one tap away. Until 26 Nov 2026 a big tree opened on the fan, which hid everyone but the ancestors (owner: "heavily biased to Joseph Termens") */
     tree.querySelector(".ln-tools").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const svg = root.querySelector("svg.ln-svg").getBoundingClientRect();
       if (b.dataset.z === "in") { zoomAt(root, 1.25, svg.width / 2, svg.height / 2); } if (b.dataset.z === "out") zoomAt(root, 0.8, svg.width / 2, svg.height / 2); if (b.dataset.z === "fit") fit(root); if (b.dataset.z === "me") { ui.vroot = null; pick(L.root, false); first(root); } });
+    tree.querySelector(".ln-explore").addEventListener("click",e=>{
+      const button=e.target.closest("button"),id=button?.dataset.hall;
+      if(!id)return;
+      if(id==="expand"){
+        const wide=tree.classList.toggle("ln-wide");
+        button.textContent=wide?"Compact tree":"Expand tree";
+        button.setAttribute("aria-pressed",String(wide));
+        requestAnimationFrame(()=>{if(!tree.classList.contains("fan-on"))first(root);button.parentElement.scrollIntoView({block:"start"});});
+        return;
+      }
+      const target=tree.querySelector("#"+id);
+      if(!target)return;
+      if(target.tagName==="DETAILS")target.open=true;
+      target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:"start"});
+    });
     const appClick = (e) => {
       /* a name anywhere opens that person in a sheet over the page, where you are: the page never jumps (owner, 26 Nov 2026: "everytime
          I click someone's name it scrolls to the top ... its so annoying to use"); "Show in the tree" is the one way to the tree */
