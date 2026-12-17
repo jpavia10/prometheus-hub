@@ -126,6 +126,34 @@
   if (location.hash === "#table") { switchTab("table"); requestAnimationFrame(() => { const t = $(".tabs"); if (t) t.scrollIntoView({ block: "start" }); }); }
   window.addEventListener("hashchange", () => { if (location.hash === "#table" && tab !== "table") switchTab("table"); });
 
+  /* V4.2: a lore entry becomes the Living Table's draft (draft.js); the entry itself is not changed. */
+  async function draftFrom(e) {
+    const DR = window.MythosDraft;
+    if (!DR) return toast("The draft reader isn't loaded.");
+    const m = await DR.make(e, { origin: "lore", collection: "entries" });
+    if (m.error) return toast(m.error);
+    const cur = DR.read(localStorage);
+    if (cur.draft && cur.draft.id !== m.draft.id && !confirm(`Replace the draft from “${cur.draft.title}” with this one?`)) return;
+    const w = DR.write(localStorage, m.draft, cur.damaged ? undefined : (cur.raw ?? null));
+    if (!w.ok) return toast(w.error);
+    switchTab("table");
+    window.dispatchEvent(new Event("mythos:draft"));
+    toast(`“${e.title}” is in the table's composer as a draft.`);
+  }
+  /* The path back from a turn: show this entry on the Lore wall. False when it is no longer there. */
+  window.MYTHOS_SHOW_ENTRY = (id) => {
+    if (!S.list("entries").some((x) => x.id === id)) return false;
+    switchTab("lore");
+    const q = $("#my-search");
+    if (q && q.value) { q.value = ""; q.dispatchEvent(new Event("input")); }
+    const card = [...document.querySelectorAll("[data-entry]")].find((n) => n.dataset.entry === id);
+    if (!card) return false;
+    card.classList.add("my-found");
+    card.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    card.focus({ preventScroll: true });
+    setTimeout(() => card.classList.remove("my-found"), 2400);
+    return true;
+  };
   function emitStore() {
     window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar: "mythos", k: "entries" } }));
   }
@@ -196,7 +224,7 @@
       const yr = d ? String(d.getFullYear()) : "Undated";
       if (yr !== lastYear) { wallKids.push(h("div.my-year", null, h("span", null, yr))); lastYear = yr; }
       chNum += 1;
-      wallKids.push(h("article.my-card " + kindClass(e.kind), null,
+      wallKids.push(h("article.my-card " + kindClass(e.kind), { "data-entry": e.id, tabindex: "-1" },
         h("div.my-rail", null,
           h("span.my-md", null, d ? MONTHS[d.getMonth()] + " " + d.getDate() : "No date"),
           h("span.my-ch", null, "Chapter " + (ROMAN_TXT[chNum - 1] || chNum)),
@@ -211,6 +239,7 @@
               try{await navigator.clipboard.writeText(e.body);toast("Copied to clipboard");}
               catch{toast("Select the passage to copy it manually.");}
             }},"Copy text"),
+            h("button.btn.quiet.small", { type: "button", onclick: () => draftFrom(e) }, "Use in the table"),
             h("button.btn.quiet.small", { type: "button", onclick: () => gone("entries", e, `“${e.title}” deleted`) }, "Delete")))));
     }
     $("#my-entries").replaceChildren(...wallKids);

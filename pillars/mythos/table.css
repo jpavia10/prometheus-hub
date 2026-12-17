@@ -1044,3 +1044,15 @@ details.lt-mem ul { margin: 2px 0 0; padding-left: 14px; display: grid; gap: 2px
 .lt-b-unseen { opacity: .75; border-style: dashed; } .lt-b-unseen span { color: var(--muted); }
 .lt-card[data-kind=law] .lt-chg-l::before { content: "⊘ "; color: var(--lt-ember); }
 @media (prefers-reduced-motion: reduce) { .lt-law-fresh { animation: none !important; } }
+
+/* V4.2: a draft carried from a private prompt, transcript or lore entry, and the source a turn names */
+.lt-draft { padding: 10px 14px; margin-bottom: 8px; border-radius: 14px; border: 1px dashed rgba(240, 201, 138, .55); background: rgba(14, 18, 32, .82); }
+.lt-draft .lt-tk { color: var(--lt-amber, #f0c98a); margin: 0 0 4px; }
+.lt-draft .lt-tk b { color: #f6efe2; font-weight: 600; }
+.lt-draft .lt-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.lt-src { margin: 2px 0 6px; }
+.lt-src-btn { display: inline-flex; gap: 6px; align-items: baseline; max-width: 100%; min-height: 32px; text-align: left; }
+.lt-src-btn span { opacity: .75; font-size: .85em; }
+.lt-src-btn b { font-weight: 600; overflow-wrap: anywhere; }
+.lt-rev-src { color: var(--lt-amber, #f0c98a); }
+@media (pointer: coarse) { .lt-src-btn { min-height: 44px; } }

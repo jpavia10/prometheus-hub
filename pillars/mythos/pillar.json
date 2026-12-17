@@ -15,7 +15,8 @@
     "prometheus.mythos.canonSeedV2",
     "prometheus.mythos.canonSeedV3",
     "prometheus.mythos.worlds",
-    "prometheus.mythos.activeWorld"
+    "prometheus.mythos.activeWorld",
+    "prometheus.mythos.draft"
   ],
   "reads": [
     "prometheus.athenaeum.ideas"

@@ -35,6 +35,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-17] Claude: Mythos, from the archive to the table (FX-20261216-CLAUDE-JOURNEYS, CHECK-1)
+- A Lore entry or any record in a private archive file (prompt, transcript) becomes the Living Table's draft without importing anything; the confirmed turn names its source (origin, id, title, file, SHA-256) and its chip leads back to the Lore entry or re-checks the archive record's fingerprint. Engine: optional, validated `source` on turns (record hash covers it; older worlds unchanged).
+- Proofs: `mythos-archive-draft.test.mjs` 8/8, unit suite 987/987; browser walk at 390x844 and 1440x900 (lore and archive drafts, path back, reload, branch, undo; original byte-identical, 0 page errors). Cache `-archive1`.
+
 ### [2026-12-13] Claude: deck d194: a failed read never saves over a stored record (correction to DUET-3)
 - Correction: d188 did not fully fix DUET-3. ChatGPT's independent review found that when localStorage's read throws, load() left raw null, so the slice was not kept and a later working write put empty data over the real record; an empty-string record also counted as absent.
 - deck/core/store.js now keeps such a slice, retries the read before saving, resumes only once storage confirms no record (otherwise asks for a reload), treats "" as damage, guards pristine() and import; the deck shows a refused save once per reason. proofs/unit/hub-store-failed-read.test.mjs: 7 proofs, 5 fail on d193 and pass here; unit suite 342/0.

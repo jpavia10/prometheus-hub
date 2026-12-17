@@ -2836,7 +2836,7 @@
   const prim = (v) => typeof v === "string" || typeof v === "boolean" || (typeof v === "number" && Number.isFinite(v));
   const ENTRY_KEYS = {
     define: ["rev", "kind", "at", "note", "digestBefore", "digestAfter", "prior", "hash"],
-    turn: ["rev", "kind", "at", "proposalId", "action", "narration", "changes", "factsAdded", "rolls", "story", "digestBefore", "digestAfter", "turn", "hash"],
+    turn: ["rev", "kind", "at", "proposalId", "action", "narration", "changes", "factsAdded", "rolls", "story", "digestBefore", "digestAfter", "turn", "source", "hash"],
     edit: ["rev", "kind", "at", "proposalId", "action", "narration", "changes", "factsAdded", "rolls", "story", "digestBefore", "digestAfter", "hash"],
     undo: ["rev", "kind", "at", "undoes", "action", "changes", "factsRemoved", "digestBefore", "digestAfter", "hash"],
   };
@@ -2887,6 +2887,7 @@
       if (e.kind === "turn" && (!Number.isSafeInteger(e.turn) || e.turn < 1)) errs.push(`${where}: bad turn number.`);
       if (e.kind === "edit" && e.rolls && e.rolls.length) errs.push(`${where}: an edit can't roll dice.`);
       if (has(e, "story") && !checkStory(e.story)) errs.push(`${where}: damaged story.`);
+      if (has(e, "source") && sourceError(e.source)) errs.push(`${where}: damaged source.`);
     }
     return errs;
   }
@@ -3679,6 +3680,27 @@
   }
 
   /** commit(world, expectedRev, proposal, opts) -> { ok, world } | { ok:false, error }. Never mutates its inputs. */
+  /* V4.2: a turn drafted from a private prompt, transcript or lore entry names where it came from, so the chronicle can
+     lead back to it. Only a pointer and a fingerprint are kept: origin "lore" (an entry on Mythos's Lore wall) or
+     "archive" (a record in a private archive file the player opened), the record's id and title, the file's name and
+     the SHA-256 of the record's text. Nothing else is accepted, and a bad source refuses the whole turn. */
+  const SOURCE_KEYS = ["origin", "id", "title", "file", "sha"];
+  function sourceError(src) {
+    if (!plain(src)) return "A source must be a record.";
+    for (const k of Object.keys(src)) if (!SOURCE_KEYS.includes(k)) return `A source can't carry ${k}.`;
+    if (!["lore", "archive"].includes(src.origin)) return "A source comes from the Lore wall or a private archive.";
+    if (!okText(src.id, 128) || !src.id.trim()) return "A source needs its record id.";
+    if (!okText(src.title, 160) || !src.title.trim()) return "A source needs a title of up to 160 characters.";
+    if (has(src, "file") && (!okText(src.file, 160) || !src.file.trim())) return "A source file name is up to 160 characters.";
+    if (has(src, "sha") && (typeof src.sha !== "string" || !HEX64.test(src.sha))) return "A source fingerprint is a SHA-256.";
+    return null;
+  }
+  function cleanSource(src) {
+    const out = { origin: src.origin, id: src.id.trim(), title: src.title.trim() };
+    if (has(src, "file")) out.file = src.file.trim();
+    if (has(src, "sha")) out.sha = src.sha;
+    return out;
+  }
   function commit(world, expectedRev, proposal, opts = {}) {
     const v = validateWorld(world);
     if (!v.ok) return { ok: false, error: "This world can't take changes until it's repaired." };
@@ -3687,6 +3709,7 @@
     if (proposal.worldId !== world.id) return { ok: false, code: "world", error: "That change belongs to another world." };
     if (expectedRev !== world.rev || proposal.baseRev !== world.rev) return { ok: false, code: "stale", error: `The world moved on (now revision ${world.rev}). Preview the action again.` };
     if (!proposal.ok) return { ok: false, code: "invalid", error: proposal.errors[0] || "That change isn't valid." };
+    if (opts.source !== undefined && (proposal.kind !== "turn" || sourceError(opts.source))) return { ok: false, code: "source", error: proposal.kind !== "turn" ? "Only a turn can name a source." : sourceError(opts.source) };
     /* recompute from the world itself: a stored or edited proposal can't smuggle in values */
     const again = proposal.kind === "turn" ? step(world, proposal.action, opts.seed) : proposeEdit(world, proposal.changes[0] && proposal.changes[0].field, proposal.changes[0] && proposal.changes[0].to);
     if (!again.ok || again.id !== proposal.id || again.digestAfter !== proposal.digestAfter) return { ok: false, code: "mismatch", error: "That preview no longer matches the world. Preview it again." };
@@ -3698,6 +3721,7 @@
       changes: again.changes, factsAdded: again.factsAdded, rolls: again.rolls, digestBefore: again.digestBefore, digestAfter: again.digestAfter };
     if (again.story.length) entry.story = again.story;
     if (again.kind === "turn") entry.turn = next.turns;
+    if (opts.source !== undefined) entry.source = cleanSource(opts.source);
     next = bump(next, entry, at);
     if (digest(next) !== entry.digestAfter) return { ok: false, code: "digest", error: "The result didn't check out, so nothing changed." };
     return { ok: true, world: vouch(next), entry: next.log[next.log.length - 1] };
@@ -4294,7 +4318,7 @@
     for (const e of world.log) if (e.kind === "define" && !e.prior && !(e.digestBefore !== undefined && e.digestBefore === e.digestAfter)) barrier = e.rev;
     return world.log.map((e) => ({ rev: e.rev, kind: e.kind, at: e.at, turn: e.turn, action: e.action || e.note || "", narration: e.narration || "",
       changes: (e.changes || []).length, facts: (e.factsAdded || e.factsRemoved || []).length, rolls: (e.rolls || []).map((r) => r.total),
-      story: (e.story || []).map((b) => b.kind), undoneBy: undone.get(e.rev), undoes: e.undoes, reachable: e.rev >= barrier }));
+      story: (e.story || []).map((b) => b.kind), undoneBy: undone.get(e.rev), undoes: e.undoes, reachable: e.rev >= barrier, source: e.source ? { ...e.source } : undefined }));
   }
 
   /* ---------- presentation: cues chosen only from a machine-readable capability registry ----------
@@ -4880,7 +4904,7 @@
   }
   function exportWorld(w) { return { format: "prometheus.mythos.world", exported: nowIso(), world: w }; }
 
-  return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
+  return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, sourceError, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
     replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL, SETTLE,
     stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, questState, manifest, isJourney, journeyCost, isRest, restCost, SANDBOX,
     readDeed, readHappening, deedLines, readDeedLines, readPromise, promisesOf, readVow,

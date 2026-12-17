@@ -608,3 +608,21 @@ R18 engine's own record hashes, the eight migration fixtures and the unchanged c
 - **Not done.** A teller named in "turns since" ("turns since Orrin told …"). The party telling the party, or a person telling the party what isn't marked tellable. A codex entry walking to the party to tell it. `offers()` offering a character to ask themselves (each character's offers ask others only). The "isn't something whose time this world keeps" error text still doesn't list telling. A rule's own text line still prints when its every change was held at a limit (left as is: it is the author's line).
 - **Behaviour changes in existing worlds.** None in a world with nothing tellable (the fixture below). In any world with knowledge, `turns since telling <person> about …` is now a readable happening (it was refused before, so no saved world used it). Worlds whose rules or events "use" an item with none left no longer show that item line.
 - Proof: `proofs/unit/mythos-tell-party.test.mjs` (10 tests). Its first test plays a world with knowledge, minds, a standing and a journey rule, nothing tellable, through "ask Orrin about …", a refused telling of the party and an R30 telling, against the digest, record hashes, manifest and brief taken from the 3c6602c9 engine; the other 9 fail on that engine. The R30, R31 and R18 fixtures still match; `CAMPAIGN.md` is unchanged. Full suite 756/756; SW precache audit clean.
+
+### V4.2 From the archive to the table (FX-20261216-CLAUDE-JOURNEYS, CHECK-1)
+
+- A record with an id and words, on the Lore wall or in a private archive file (an entry, a prompt, a transcript in any
+  collection), becomes the Living Table's draft with **Use in the table** / **Use as a draft**. Only the draft is written
+  (`prometheus.mythos.draft`, `draft.js`); nothing is imported, and the Lore wall and the file stay as they are. A
+  repeated id in a file is listed but can't be drafted.
+- The composer shows the draft, its origin and how much of it fits (1000 characters, whole words). The turn confirmed
+  from it names its source: `{ origin, id, title, file?, sha? }` on the turn's log entry, the SHA-256 over the record's
+  full text. The engine accepts no other keys and refuses the whole turn on a bad source; the record hash covers it.
+  Worlds without sources verify exactly as before (all eight historic engines' saves).
+- The chip on the turn (and the timeline row) leads back: the Lore wall scrolls to the entry, or the archive file is
+  asked for again and the record's fingerprint is compared ("exactly the ones the turn was drafted from" or "changed
+  since"). Branch, reload and undo work as before; the original world stays byte-identical.
+- The draft is cleared only after the turn is saved, and only if it is still the same draft; a damaged draft is shown
+  and left until the player discards it.
+- Proofs: `proofs/unit/mythos-archive-draft.test.mjs` (8); browser walk `tools/review/mythos_archive_journey.mjs`.
+

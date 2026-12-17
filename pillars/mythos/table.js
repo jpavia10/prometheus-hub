@@ -97,6 +97,7 @@
           <div class="lt-tellbar" role="group" aria-label="Storyteller"><span class="lt-tellname">Storyteller</span></div>
           <div class="lt-tellwork" hidden></div>
         </div>
+        <div class="lt-draft" role="group" aria-label="Draft from a source" hidden></div>
         <form class="lt-form" novalidate>
           <label class="lt-sr" for="lt-action">What happens next?</label>
           <textarea id="lt-action" class="lt-input" rows="1" maxlength="1000" placeholder="What happens next?" autocomplete="off" enterkeyhint="go"></textarea>
@@ -653,6 +654,7 @@
         const by = undone.get(e.rev);
         append(el("li", { class: "lt-turn" + (by ? " lt-undone" : "") + ((e.story || []).some((b) => b.kind === "event") ? " lt-has-event" : ""), "data-rev": e.rev },
           el("p", { class: "lt-tk" }, el("span", { text: "Turn " + e.turn }), by ? el("em", { text: "undone" }) : null),
+          e.source ? sourceChip(e) : null,
           ...turnBody(e),
           !e.narration && !(e.changes || []).length && !(e.rolls || []).length && !(e.factsAdded || []).length && !(e.story || []).length ? el("p", { class: "lt-prose", text: e.action }) : null));
       } else if (e.kind === "edit") {
@@ -1708,7 +1710,8 @@
       revs.append(el("li", null, el("button", { class: "lt-rev" + (x.rev === (pastRev || world.rev) ? " on" : "") + (x.undoneBy ? " lt-undone" : ""), type: "button", "data-rev": String(x.rev),
         disabled: x.reachable ? null : true, title: x.reachable ? null : "Before the world's definition last changed, so it can't be rebuilt", "aria-current": x.rev === (pastRev || world.rev) ? "true" : null },
       el("span", { class: "lt-rev-n", text: `${x.rev}` }), el("b", { text: what }), el("span", { class: "lt-rev-a", text: (x.narration || x.action || "").slice(0, 90) }),
-      x.story.length ? el("span", { class: "lt-rev-k", text: x.story.map((k) => BEAT[k] || k).join(" · ") }) : null)));
+      x.story.length ? el("span", { class: "lt-rev-k", text: x.story.map((k) => BEAT[k] || k).join(" · ") }) : null,
+      x.source ? el("span", { class: "lt-rev-k lt-rev-src", text: "From " + x.source.title }) : null)));
     }
   }
   function inspectRev(rev) {
@@ -1788,6 +1791,82 @@
     } }, c.trim().replace(/ then$/, " then …").replace(/^fact:$/, "fact: …").replace(/^go to$/, "go to …").replace(/=$/, "= …")));
   }
 
+  /* ---------- a draft from a private prompt, transcript or lore entry (V4.2) ----------
+     draft.js keeps one draft under prometheus.mythos.draft. The composer offers it; the turn that uses it names its
+     source, and the chip on that turn leads back: to the entry on the Lore wall, or to the record in the archive file,
+     whose fingerprint is checked again. The draft is removed only after the turn is saved, and only if it is still the
+     same draft (another tab may have written a newer one). */
+  const DR = window.MythosDraft || null;
+  let draftOff = false, draftRaw = null;
+  function readDraft() { try { return DR ? DR.read(window.localStorage) : { draft: null }; } catch (_) { return { draft: null, unreadable: true }; } }
+  /* the draft this turn names: only while it is attached and the composer still holds words drafted from it */
+  function draftFor(text) {
+    if (!DR || draftOff) return null;
+    const r = readDraft();
+    if (!r.draft || !String(text || "").trim()) return null;
+    return r;
+  }
+  function finishDraft(r) {
+    const c = DR.clear(window.localStorage, r.raw);
+    draftOff = false; draftRaw = null;
+    if (!c.ok) alertMsg(c.error);
+    renderDraft();
+  }
+  function renderDraft() {
+    const box = $(".lt-draft");
+    if (!box) return;
+    const r = readDraft();
+    box.replaceChildren();
+    if (!world || creating || (!r.draft && !r.damaged)) { box.hidden = true; return; }
+    box.hidden = false;
+    if (r.damaged) {
+      box.append(el("p", { class: "lt-fine", text: "A saved draft can't be read. It has been left exactly as it is." }),
+        el("div", { class: "lt-acts" }, el("button", { class: "btn quiet small", type: "button", "data-act": "draft-discard", "data-force": "1" }, "Discard the damaged draft")));
+      return;
+    }
+    const d = r.draft;
+    if (draftRaw !== r.raw) { draftRaw = r.raw; draftOff = false; if (!input.value.trim()) { input.value = d.text; grow(); } }
+    const where = d.origin === "lore" ? "your Lore wall" : `the private archive${d.file ? " " + d.file : ""}`;
+    box.append(el("p", { class: "lt-tk" }, el("span", { text: "Draft" }), " ", el("b", { text: d.title })),
+      el("p", { class: "lt-fine", text: `From ${where}.` + (d.full > d.text.length ? ` The composer holds the first ${d.text.length} of ${d.full} characters; edit it into a turn.` : " Edit it into a turn.")
+        + (draftOff ? " This turn won't name it." : " The turn you confirm will name this source and lead back to it.") }),
+      el("div", { class: "lt-acts" },
+        input.value.trim() !== d.text ? el("button", { class: "btn quiet small", type: "button", "data-act": "draft-use" }, "Put the draft in the composer") : null,
+        el("button", { class: "btn quiet small", type: "button", "data-act": "draft-source" }, "Open the source"),
+        el("button", { class: "btn quiet small", type: "button", "data-act": draftOff ? "draft-attach" : "draft-detach" }, draftOff ? "Name the source" : "Don't name it"),
+        el("button", { class: "btn quiet small", type: "button", "data-act": "draft-discard" }, "Discard draft")));
+  }
+  function useDraft() {
+    const r = readDraft();
+    if (!r.draft) { renderDraft(); return; }
+    if (input.value.trim() && input.value.trim() !== r.draft.text && !window.confirm("Replace what's in the composer with the draft?")) return;
+    input.value = r.draft.text; grow(); draftOff = false; renderDraft(); input.focus();
+  }
+  function discardDraft(force) {
+    const r = readDraft();
+    const c = DR ? DR.clear(window.localStorage, r.raw, force) : { ok: true };
+    if (!c.ok) { alertMsg(c.error); renderDraft(); return; }
+    if (r.draft && input.value.trim() === r.draft.text) { input.value = ""; grow(); }
+    draftOff = false; draftRaw = null; renderDraft(); say("Draft discarded. The source itself is unchanged.");
+  }
+  function sourceChip(e) {
+    const s = e.source;
+    return el("p", { class: "lt-src" }, el("button", { class: "lt-pill lt-src-btn", type: "button", "data-act": "source", "data-rev": String(e.rev),
+      "aria-label": `Open the source of turn ${e.turn}: ${s.title}` }, el("span", { text: s.origin === "lore" ? "From the Lore wall" : "From a private archive" }), " ", el("b", { text: s.title })));
+  }
+  /* The path back: the Lore wall shows the entry; an archive source asks for its file again and checks the fingerprint. */
+  function openSource(s) {
+    if (s.origin === "lore") {
+      const shown = typeof window.MYTHOS_SHOW_ENTRY === "function" && window.MYTHOS_SHOW_ENTRY(s.id);
+      if (!shown) say(`“${s.title}” is no longer on the Lore wall. The turn keeps the words it was given.`);
+      return;
+    }
+    if (window.MythosArchive && window.MythosArchive.reopen) window.MythosArchive.reopen(s);
+    else say("The archive reader isn't loaded on this page.");
+  }
+  window.addEventListener("mythos:draft", () => { draftRaw = null; if (world) renderDraft(); });
+  window.addEventListener("storage", (e) => { if (DR && e.key === DR.KEY && world) { draftRaw = null; renderDraft(); } });
+
   /* ---------- preview, confirm, undo ---------- */
   function renderProposal() {
     prop.replaceChildren();
@@ -1841,9 +1920,9 @@
     return Promise.resolve().then(task).catch(() => ({ ok: false, code: "uncertain", error: "Something went wrong while saving. Reload before playing on." }))
       .finally(() => { busy = false; root.removeAttribute("aria-busy"); });
   }
-  function apply(p) {
+  function apply(p, opts) {
     if (busy) return Promise.resolve(null);
-    const r = E.commit(world, world.rev, p);
+    const r = E.commit(world, world.rev, p, opts || {});
     if (!r.ok) {
       if (r.code === "stale" || r.code === "duplicate") reloadWorld("This world changed somewhere else. It has been reloaded; preview the turn again.");
       failed = { error: r.error }; alertMsg(r.error); return Promise.resolve(null);
@@ -1874,9 +1953,11 @@
   function confirmTurn() {
     if (!proposal || !proposal.ok || busy) return;
     const n = world.turns + 1;
+    const src = draftFor(input.value);
     feel();
-    apply(proposal).then((r) => {
+    apply(proposal, src ? { source: DR.source(src.draft) } : null).then((r) => {
       if (!r) { felt = null; return; }
+      if (src) finishDraft(src);
       const told = tale;
       proposal = null; tale = null; input.value = ""; grow();
       render();
@@ -1884,7 +1965,7 @@
       if (last) { last.classList.add("lt-fresh"); last.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" }); }
       stage(r.entry, last, told ? told.cues : null);
       const waits = world.marks && world.marks.pending ? eventOf(world.marks.pending) : null;
-      say(`Turn ${n} saved.` + (waits ? ` ${waits.title}: choose an answer.` : ""));
+      say(`Turn ${n} saved.` + (src ? ` It names its source, ${src.draft.title}.` : "") + (waits ? ` ${waits.title}: choose an answer.` : ""));
       const first = waits && evBox.querySelector(".lt-choice");
       if (first) { first.focus({ preventScroll: true }); evBox.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" }); }
       else input.focus({ preventScroll: true });
@@ -2075,7 +2156,7 @@
     renderRecap(mode);
     if (mode === "create") renderCreate();
     renderHead(); renderScene(); renderHud(mode); renderChronicle(); renderInspector(); renderWorlds(); renderEvent(); renderChips(); renderTeller(); renderProposal();
-    renderMap(); renderTimeline(); inspectRev(pastRev);
+    renderMap(); renderTimeline(); inspectRev(pastRev); renderDraft();
     felt = null;   // felt once, by this render
     root.classList.toggle("lt-has-world", !!world);
     fitDock();
@@ -2210,6 +2291,12 @@
     else if (act === "close") closeSheet();
     else if (act === "now") inspectRev(null);
     else if (act === "branch") branchHere();
+    else if (act === "draft-use") useDraft();
+    else if (act === "draft-detach") { draftOff = true; renderDraft(); say("The draft stays saved. This turn won't name it."); }
+    else if (act === "draft-attach") { draftOff = false; renderDraft(); }
+    else if (act === "draft-discard") discardDraft(b.dataset.force === "1");
+    else if (act === "draft-source") { const d = DR && DR.read(localStorage).draft; if (d) openSource(DR.source(d)); }
+    else if (act === "source") { const e2 = world && world.log.find((x) => x.rev === Number(b.dataset.rev)); if (e2 && e2.source) openSource(e2.source); }
     else if (act === "sound" && ST) { ST.toggleSound(); renderHead(); say(ST.soundOn ? "Sound is on for this visit." : "Sound is off."); }
     else if (act === "example") {
       let w;

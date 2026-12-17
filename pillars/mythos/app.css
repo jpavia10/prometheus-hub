@@ -87,3 +87,6 @@ textarea.ta{width:100%;min-height:84px;background:rgba(10,16,28,.55);border:1px 
 .my-find input::placeholder{color:#bdb6aa}
 .my-find :is(input,button),.my-actions button{min-height:44px}
 #my-count{font-size:14px;opacity:.85}
+/* V4.2: the entry a turn leads back to */
+.my-card.my-found .my-main{outline:2px solid #d4a25a;outline-offset:6px;border-radius:12px;transition:outline-color .6s}
+@media (prefers-reduced-motion:reduce){.my-card.my-found .my-main{transition:none}}
