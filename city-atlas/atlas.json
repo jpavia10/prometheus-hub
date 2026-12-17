@@ -907,8 +907,8 @@
       "district": "acropolis",
       "formerDistrict": "Acropolis",
       "description": "Experiment with interactive scientific and mathematical models.",
-      "route": null,
-      "routeSource": "unassigned",
+      "route": "pillars/archimedes/",
+      "routeSource": "V4.2 promotion (FX-20261216-CLAUDE-JOURNEYS)",
       "emblem": "Emblems/pillar-archimedes.svg",
       "path": "M6 18a9 9 0 1 1 12 0M12 3v4M9 5h6M3 22l9-15 9 15M6 18q6 3 12 0",
       "landmark": "Hydraulic rotunda",
@@ -973,12 +973,11 @@
       "interior": {
         "id": "interior/archimedes",
         "image": null,
-        "firstAction": "Choose a physical model on the experiment table.",
+        "firstAction": "Change the screw's angle and watch its flow; record the trial.",
         "review": {
           "status": "pending"
         }
-      },
-      "placeholderRoute": "pillars/archimedes/"
+      }
     },
     "aesthetica": {
       "id": "aesthetica",

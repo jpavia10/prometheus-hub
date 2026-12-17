@@ -201,34 +201,6 @@
       "implementationStatus": "placeholder"
     },
     {
-      "id": "archimedes",
-      "name": "Archimedes Experimentarium",
-      "shortName": "Science",
-      "what": "Experiment with interactive scientific and mathematical models.",
-      "repo": "",
-      "home": "pillars/archimedes",
-      "route": "pillars/archimedes/",
-      "live": "",
-      "category": "mind",
-      "state": "proposed",
-      "look": "prometheus",
-      "hostingType": "local",
-      "dataOwner": "archimedes",
-      "manifestPath": "pillars/archimedes/pillar.json",
-      "visualIdentity": {
-        "hue": 143,
-        "icon": "flask",
-        "look": "prometheus"
-      },
-      "signatureComponent": "pillars/archimedes/stage.js",
-      "searchEnabled": false,
-      "eventPublishingEnabled": false,
-      "protectionLevel": "standard",
-      "dependencies": [],
-      "placeholderRoute": "pillars/archimedes/",
-      "implementationStatus": "placeholder"
-    },
-    {
       "id": "aesthetica",
       "name": "Aesthetica Gallery",
       "shortName": "Design",
@@ -309,6 +281,14 @@
       "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
       "to": "pillars.json + deck/pillars.js",
       "firstWorkflow": "Turn a cited passage into a practice exercise, attempt it and resume missed items."
+    },
+    {
+      "id": "archimedes",
+      "date": "2026-12-17",
+      "by": "claude",
+      "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
+      "to": "pillars.json + deck/pillars.js",
+      "firstWorkflow": "Adjust a physical model, measure its response, compare two trials and reset."
     }
   ]
 }

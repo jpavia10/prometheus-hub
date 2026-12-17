@@ -102,6 +102,22 @@ are kept apart: nothing here is owner-accepted yet.
   export `academia-practice/1` → Calliope and Athenaeum keys byte-identical → offline reload. 0 page errors.
 - **Not done:** spaced scheduling (what is due when), other exercise kinds (question and answer, order the steps).
 
+## 6 · Archimedes: the workshop (fourth placeholder promoted)
+
+- **Route:** `pillars/archimedes/`. Two working models. The screw: an ideal Archimedes screw whose bucket volume is
+  integrated from its helix geometry (after Rorres 2000); flow, lift, power to lift and the flow at every inclination from 10°
+  to 60°; no bucket once pitch × tan(angle) reaches 2π × shaft radius. The balance: a 2 m beam on a movable pivot with a load,
+  an effort and its own mass; torque, which way it tips, the effort that would balance it, a spring-scale reading and the tilt
+  for 3 s after release; the load, effort and pivot can be dragged on the beam. Record trials, compare two (curves overlaid,
+  each trial marked on its curve, the settings that changed, the differences), set a model back to a trial, reset with undo.
+  Room: the screw `#screw`, the outflow `#trials`, the balance `#balance`. Every number is the model's.
+- **Exercised** (`tools/review/archimedes_journey.mjs`, 390×844 with touch and reduced motion, 1366×900): the screw → flow
+  2,146.6 L/min at 30° → record → inclination raised to 40° with arrow keys → 1,361.5 L/min → record → reload (40° and the
+  pair kept) → the outflow → compared (only "Inclination · changed", flow −785.1) → reset 30, undo 40, reset → the balance →
+  pivot dragged 0.8 → 0.6 m: left side down → right side down, torque −1.96 → 15.7 N·m → record two, compare → set the
+  screw back to "Forty degrees" → remove and undo → export `archimedes-trials/1` → offline reload. 0 page errors.
+- **Not done:** a third model; measuring a real machine (the models are ideal: no leakage, no friction).
+
 ## Next
 
-The next reserved destinations in DELIVERY order (Archimedes, Elysium, ...), one working first workflow each.
+The next reserved destinations in DELIVERY order (Elysium, then dionysia, orpheus, ...), one working first workflow each.

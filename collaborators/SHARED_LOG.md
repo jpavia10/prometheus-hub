@@ -1,3 +1,7 @@
+## [2026-12-17] Claude — V4.2 journeys: Archimedes replaces its placeholder (the screw and the balance, trials compared)
+
+- `pillars/archimedes/`: an ideal Archimedes screw (bucket integrated from the helix geometry) and a balance beam (torque, effort to balance, tilt after release); record trials, compare two, reset with undo. Unit `archimedes-models.test.mjs` (6), walk `tools/review/archimedes_journey.mjs` on phone and desktop, 0 errors. Handoff section 6.
+
 ## [2026-12-17] Claude — V4.2 journeys: Academia replaces its placeholder (practice from a cited passage)
 
 - `pillars/academia/`: a passage marked in Calliope, clipped at Athenaeum's question desk or pasted with its source becomes a recall exercise; attempts and the session are saved after every check, so practice resumes; missed words come back until answered right. Sources are read, never written. Unit `academia-practice.test.mjs` (6), walk `tools/review/academia_journey.mjs` on phone and desktop, 0 errors. Handoff: `docs/review/CLAUDE-JOURNEYS-2026-12-17.md` section 5.

@@ -1,17 +1,65 @@
 {
   "manifest": 1,
   "id": "archimedes",
-  "name": "Archimedes Experimentarium",
-  "state": "proposed",
-  "implementationStatus": "placeholder",
+  "name": "Archimedes · Workshop",
+  "state": "live",
   "route": "pillars/archimedes/",
-  "mission": "Experiment with interactive scientific and mathematical models.",
-  "signature": "Reserved: The experiment table",
-  "owns": [],
+  "group": "mind",
+  "hue": 143,
+  "mission": "Working physical models: an Archimedes screw (bucket volume integrated from its geometry, flow, lift and power) and a balance beam (torque, the effort that balances it, its tilt after release). Adjust a model, read what it does, record trials, compare two side by side and reset. Every number is the model's, not a measurement of a real machine.",
+  "signature": "The lifting mill: a screw climbing from the pool, its pockets as full as your latest screw trial, and a balance resting as your latest balance trial left it.",
+  "owns": [
+    "prometheus.archimedes.trials",
+    "prometheus.archimedes.bench"
+  ],
   "reads": [],
   "publishes": [],
   "search": [],
-  "commands": [],
-  "records": [],
+  "commands": [
+    {
+      "id": "the-screw",
+      "label": "The Archimedes screw",
+      "open": "#screw",
+      "words": [
+        "screw",
+        "water",
+        "pump",
+        "flow",
+        "lift"
+      ]
+    },
+    {
+      "id": "the-balance",
+      "label": "The balance",
+      "open": "#balance",
+      "words": [
+        "lever",
+        "balance",
+        "torque",
+        "pivot",
+        "fulcrum"
+      ]
+    },
+    {
+      "id": "compare-trials",
+      "label": "Compare two trials",
+      "open": "#trials",
+      "words": [
+        "experiment",
+        "trial",
+        "trials",
+        "compare",
+        "physics"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "collection": "trial",
+      "key": "prometheus.archimedes.trials",
+      "kind": "model trial",
+      "title": "label"
+    }
+  ],
   "events": []
 }
