@@ -343,6 +343,23 @@
   const bar = document.querySelector("header.bar");
   const parts = location.pathname.split("/").filter(Boolean);
   const at = parts.indexOf("pillars");
+  /* 2026-12-17 (V4.2, return to the same object): opened from a room in the City Atlas, the page offers the way back to that room
+     with the same object still chosen (an installed app on a phone has no Back button). The pillars built on 17 Dec name their own
+     link; every other pillar gets it here, named after its room. Only the room id and object number are read from the referrer. */
+  if (bar && at >= 0 && !embedded) {
+    let from = null;
+    try { from = document.referrer ? new URL(document.referrer) : null; } catch (_) { from = null; }
+    const room = from && from.origin === location.origin && /\/city-atlas\/interiors\/(index\.html)?$/.test(from.pathname) ? new URLSearchParams(from.search).get("room") : null;
+    if (room && /^[a-z][a-z0-9-]*$/.test(room)) {
+      const add = (title) => {
+        if (bar.querySelector('a[href*="city-atlas/interiors/"]')) return;
+        bar.insertBefore(h("a.back.pk-room", { href: from.href, title: "Back to the room, the same object chosen" }, title), bar.querySelector("a.back"));
+      };
+      const named = () => import(new URL("../../city-atlas/interiors/registry.mjs", location.href).href)
+        .then((m) => add((m.ROOMS && m.ROOMS[room] && m.ROOMS[room].title) || "The room"), () => add("The room"));
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", named, { once: true }); else setTimeout(named, 0);
+    }
+  }
   if (bar && at >= 0 && parts[at + 1] && !embedded && !bar.querySelector(".compass")) {
     const here = parts[at + 1];
     const seats = [["kairos", "Kairos"], ["apollo", "Apollo"], ["piano", "Piano"], ["hermes", "Hermes"], ["argus", "Argus"], ["selling", "Marketplace"], ["icarus", "Icarus"], ["garage", "Garage"], ["odyssey", "Odyssey"], ["bastion", "Bastion"], ["records", "Records"], ["athenaeum", "Athenaeum"], ["privacy", "Privacy"], ["hearth", "Hearth"], ["games", "Games"], ["forge", "Forge"], ["foundry", "Foundry"], ["observatory", "Observatory"], ["kin", "Kin"], ["sylade", "Sylade"], ["aether", "Aether"], ["polis", "Polis"], ["mythos", "Mythos"], ["continuity", "Continuity"], ["atlas", "Atlas"], ["aegis", "Aegis"], ["quartermaster", "Quartermaster"]];
@@ -499,6 +516,13 @@
   var key = "prometheus.section." + location.pathname, made = null, active = 0, lastIdx = {};
   try { active = parseInt(sessionStorage.getItem(key) || "0", 10) || 0; } catch (e) { active = 0; }
   function label(h2) { var t = (h2.textContent || "").split(/ — | – | - |: |\. /)[0].replace(/^(The|Your|A|An) /i, "").trim(); t = t.charAt(0).toUpperCase() + t.slice(1); return t.length > 22 ? t.slice(0, 21).trim() + "…" : t; }
+  /* A section picked by hand drops the room's arrival hash from the address (2026-12-17, the task-level probe: in 13 pillars a reload
+     went back to the room's section instead of the one picked, because the arrival hash won over the remembered section). Back
+     still returns to the arrival entry, which keeps its hash. */
+  function handUrl() {
+    var av = arrivalIds && arrivalIds[body.dataset.pillar], k = location.hash.slice(1);
+    return av && k && av.indexOf(k) >= 0 ? location.pathname + location.search : undefined;
+  }
   function sections() {
     if (main.querySelector(":scope > .tabs:not(.pk-tabs)")) return;                 // the pillar has its own tabs
     var grid = main.querySelector(":scope > section.grid"), panels = grid ? Array.prototype.filter.call(grid.children, function (c) { return c.classList.contains("glass") && c.querySelector(":scope > h2"); }) : [];
@@ -508,7 +532,7 @@
     if (!old || old.dataset.sig !== sig) {
       if (old) old.remove(); old = el("div", "tabs pk-tabs"); old.dataset.sig = sig;
       var list = el("div", "pk-tablist"); list.setAttribute("role", "tablist"); list.dataset.sig = sig;
-      names.forEach(function (n, i) { var b = el("button", "tab", n); b.type = "button"; b.setAttribute("role", "tab"); b.id = "pk-tab-" + i; b.addEventListener("click", function () { var was = active; show(i, true); if (was !== i) { try { history.pushState({ pkSec: i }, ""); } catch (e) { /* fine */ } } }); list.appendChild(b); });
+      names.forEach(function (n, i) { var b = el("button", "tab", n); b.type = "button"; b.setAttribute("role", "tab"); b.id = "pk-tab-" + i; b.addEventListener("click", function () { var was = active; show(i, true); if (was !== i) { try { history.pushState({ pkSec: i }, "", handUrl()); } catch (e) { /* fine */ } } }); list.appendChild(b); });
       /* The WAI-ARIA tabs pattern (2026-11-20, Gemini trial 4 #14): arrow keys, Home and End move between tabs; only the open tab
          is in the Tab order; each tab names its panel and each panel its tab. */
       list.addEventListener("keydown", function (e) {

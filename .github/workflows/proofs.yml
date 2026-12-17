@@ -7,6 +7,11 @@ on:
   deployment_status:
 permissions:
   contents: write
+# 2026-12-17: one live run at a time. A newer deployment cancels the run still testing an older one (that build is no longer
+# live), instead of both racing against a site that changes under them.
+concurrency:
+  group: proofs-live
+  cancel-in-progress: true
 jobs:
   proofs:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.deployment_status.state == 'success' }}

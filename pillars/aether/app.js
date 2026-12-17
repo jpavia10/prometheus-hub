@@ -188,7 +188,12 @@
     app.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === next)));
     ["solar", "pass", "psps"].forEach((k) => { $("#ae-pane-" + k).hidden = k !== next; });
   }
-  app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  /* 2026-12-17 (task-level probe): a tab picked by hand is a place in the address, so a reload keeps it and Back steps back to it */
+  app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+    const was = tab; switchTab(b.dataset.tab);
+    if (was !== b.dataset.tab) try { history.pushState({ aeTab: b.dataset.tab }, "", "#" + b.dataset.tab); } catch (_) { /* fine */ }
+  }));
+  window.addEventListener("popstate", (e) => { const k = e.state && e.state.aeTab; switchTab(["pass", "solar", "psps"].includes(k) ? k : ["pass", "solar", "psps"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "solar"); });
 
   // Instrument links carry a public view name only. Unknown fragments are inert.
   function instrumentLink() {

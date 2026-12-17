@@ -273,6 +273,31 @@ are kept apart: nothing here is owner-accepted yet.
   → no other storage holds the text and the sources stay references → export after the prompt → offline. 0 page errors.
 - **Not done:** photographs inside a memory (Argus records can be attached as sources); a printed life-story book.
 
+## 16 · Existing applications: the first task-level pass (every room object of the 29 older apps)
+
+- **Probe** (`tools/review/existing_apps_probe.mjs`, 390×844 with touch and reduced motion, empty storage): for each of the 57 room
+  objects that name an action in the five DELIVERY groups, open the room, take the object, record where it lands, whether the
+  action is on the page, visible and in view (or its tab chosen), stray `null`/`NaN`, sideways scroll and page errors; choose
+  another section and reload; go back and check the room still has the same object chosen. The 6 look-only objects (no action:
+  Polis' rostrum, Records' book press and others) are listed, not opened.
+- **First failures, all fixed and re-probed (57 of 57 pass):**
+  1. *Missing data shown as `null`:* Quartermaster's "Agora Mailer Gap" on a device with no counted mailers. It now reads
+     "Not counted" with how to count them (`pillars/quartermaster/app.js`).
+  2. *No way back to the room from the page:* none of the 29 older apps offered one (the 13 new ones did); an installed app on a
+     phone has no Back button. The kit now adds the room's own name (for example "The hour keeper") to the top bar when a page
+     is opened from its room, linking back with the same object chosen; pages that name their own keep theirs (`kit/kit.js`).
+  3. *A picked section lost on reload (17 of 29 apps):* in the 13 pillars on the kit's generated sections the room's arrival
+     hash won over the section picked by hand; a hand pick now drops that hash from the address (Back still returns to the
+     arrival). Aether, Polis and Continuity did not remember their own tabs at all: a picked tab is now an entry in the address
+     (`#pass`, `#rules`, `#checklist`), so reload keeps it and Back steps back to it. Foundry put drawing 01 back on the table
+     after a reload: the drawing on the table is now kept by its idea's id.
+- **Live proofs:** four `proofs-live` runs failed today on "37 levels expected, 39 drawn": each checked out one commit while the
+  next push deployed under it. The live run now reads the registry the site serves (`proofs/run.py`), and a newer deployment
+  cancels a live run still testing an older one (`.github/workflows/proofs.yml`, concurrency group).
+- **Not done yet:** each group's deeper action with synthetic data (a forecast interval, a draft, a service entry, a reserve
+  scenario, an order, a stock history; protected operations in Privacy, Aegis and Continuity by synthetic negative tests).
+
 ## Next
 
-Every reserved destination now has its first workflow (sections 3-15). Next in DELIVERY order: task-level proof for the existing apps.
+Every reserved destination has its first workflow (sections 3-15) and every older app's room objects reach their action and
+return (section 16). Next: the groups' deeper actions with synthetic data, one group at a time, in DELIVERY order.

@@ -9,7 +9,18 @@ URL = sys.argv[1].rstrip("/") + "/"; MOCK = "--mock-weather" in sys.argv
 OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else None
 NOW = "2026-11-20T09:00"
 # The core draws every live destination in the registry. The hub desk is the centre, and paused fleet is not drawn.
+# 2026-12-17: the registry is the one the site under test serves. A live run checks out one commit, and when the next push deploys
+# while it runs, the site moves ahead of that checkout (four runs that day "failed" on 37 expected vs 39 drawn); the served copy
+# keeps every count about the same build. The checkout's copy stands in only when the site does not answer.
 _registry = json.loads((pathlib.Path(__file__).resolve().parents[1] / "pillars.json").read_text())
+try:
+    import urllib.request
+    with urllib.request.urlopen(URL + "pillars.json", timeout=20) as _r:
+        _served = json.loads(_r.read().decode("utf-8"))
+    if isinstance(_served.get("pillars"), list) and _served["pillars"]: _registry = _served
+    print("registry: served by the site under test (" + str(sum(1 for p in _registry["pillars"] if p.get("state") == "live")) + " live)")
+except Exception as _e:
+    print("registry: the checkout's copy (the site did not serve pillars.json: " + str(_e)[:80] + ")")
 CORE_IDS = [p["id"] for p in _registry["pillars"] if p.get("state") == "live" and p.get("hostingType") != "desk"]
 results = []
 def third_party_limit(m):

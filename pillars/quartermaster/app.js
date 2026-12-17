@@ -305,7 +305,7 @@
       <div class="qm-kpi"><span class="stat-k">Open Pickup Stops</span><b class="num">${openStops.length}</b></div>
       <div class="qm-kpi"><span class="stat-k">Below-Par Stock</span><b class="num">${deficits.length}</b></div>
       <div class="qm-kpi"><span class="stat-k">Bundled Run Savings</span><b class="num">${money(bakEval.bundleSavings)}</b></div>
-      <div class="qm-kpi"><span class="stat-k">Agora Mailer Gap</span><b class="num">${xs.pkg.shortfall}</b></div>
+      <div class="qm-kpi"><span class="stat-k">Agora Mailer Gap</span><b class="num"${xs.pkg.coverageKnown ? "" : ' title="Count the mailers and boxes in Par-Level Stock to see the gap"'}>${xs.pkg.coverageKnown ? xs.pkg.shortfall : "Not counted"}</b></div>
     `;
 
     // Corridors

@@ -229,7 +229,16 @@
     app.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === next)));
     ["vault", "checklist", "accounts"].forEach((k) => { $("#co-pane-" + k).hidden = k !== next; });
   }
-  app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  /* 2026-12-17 (task-level probe): a tab picked by hand is a place in the address (only its public name), so a reload keeps it
+     and Back steps back to it */
+  const TABS = ["vault", "checklist", "accounts"];
+  const fromHash = () => { const k = location.hash.slice(1); switchTab(TABS.includes(k) ? k : "vault"); };
+  app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+    const was = tab; switchTab(b.dataset.tab);
+    if (was !== b.dataset.tab) try { history.pushState({ coTab: b.dataset.tab }, "", "#" + b.dataset.tab); } catch (_) { /* fine */ }
+  }));
+  window.addEventListener("popstate", fromHash);
+  if (TABS.includes(location.hash.slice(1))) fromHash();
 
   function emitStore() {
     window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar: "continuity", k: "vault" } }));

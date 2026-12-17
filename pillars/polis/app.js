@@ -98,9 +98,16 @@
     app.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === next)));
     ["watches", "rules", "ballot", "dir"].forEach((k) => { $("#po-pane-" + k).hidden = k !== next; });
   }
-  app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-
-  if (location.hash === "#po-nform") switchTab("ballot");
+  /* 2026-12-17 (task-level probe): a tab picked by hand is a place in the address, so a reload keeps it and Back steps back to it;
+     the room's #po-nform still opens the hearing notebook */
+  const TABS = ["watches", "rules", "ballot", "dir"];
+  const fromHash = () => { const k = location.hash.slice(1); switchTab(TABS.includes(k) ? k : k === "po-nform" ? "ballot" : "watches"); };
+  app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+    const was = tab; switchTab(b.dataset.tab);
+    if (was !== b.dataset.tab) try { history.pushState({ poTab: b.dataset.tab }, "", "#" + b.dataset.tab); } catch (_) { /* fine */ }
+  }));
+  window.addEventListener("popstate", fromHash);
+  if (location.hash) fromHash();
 
   function emitStore() {
     window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar: "polis", k: "watches" } }));

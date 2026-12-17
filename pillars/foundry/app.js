@@ -16,7 +16,10 @@
   /* the drafting table (2026-11-24 revamp): builds first, then the drawing board in its own order; one of them is on the table */
   let focusIx = 0, focusAt = Date.now();
   const table = () => { const D = window.FOUNDRY.data(); return [...D.projects.slice().sort((a, b) => b.stage - a.stage).map((p) => ({ t: p.title, s: p.stage, next: p.next, project: p })), ...D.board.map((i) => ({ t: i.title, s: 0, idea: i }))]; };
-  const focus = (i, user) => { if (i == null) return focusIx; const n = table().length || 1; focusIx = ((i % n) + n) % n; focusAt = Date.now(); if (user) paintTable(); if (typeof Event === "function" && typeof dispatchEvent === "function") dispatchEvent(new Event("pk:store")); return focusIx; };
+  /* 2026-12-17 (task-level probe): the drawing a person put on the table stays there after a reload, kept by its idea's id */
+  let restored = false;
+  const restore = () => { if (restored) return; restored = true; const want = S.get("onTable", null); if (!want) return; const k = table().findIndex((x) => x.idea && x.idea.id === want); if (k >= 0) focusIx = k; };
+  const focus = (i, user) => { if (i == null) { restore(); return focusIx; } restore(); const n = table().length || 1; focusIx = ((i % n) + n) % n; focusAt = Date.now(); if (user) { const it = table()[focusIx]; S.set("onTable", it && it.idea ? it.idea.id : null); paintTable(); } if (typeof Event === "function" && typeof dispatchEvent === "function") dispatchEvent(new Event("pk:store")); return focusIx; };
   window.FOUNDRY = { STAGES, table, focus, since: () => focusAt, data: () => { const P = projects(), started = new Set(P.map((p) => p.ideaId).filter(Boolean)); return { STAGES, projects: P, board: ideas().filter((i) => !started.has(i.id)).map((i) => { const st = stateFor(i); return { ...i, buildState: st ? st.state : "concept", buildEvidence: st ? st.evidence : "" }; }), ideas: ideas(), cost: P.reduce((s, p) => s + cost(p), 0) }; } };
   app.innerHTML = `
     <section class="table-wrap"><div class="glass table-panel"><div id="y-table"></div></div></section>
@@ -130,7 +133,7 @@
   }
   /* the panel under the table: every drawing as a chip, and the one on the table in full */
   function paintTable() {
-    const box = $("#y-table"); if (!box) return; const T = table(), ix = Math.min(focusIx, Math.max(0, T.length - 1)), it = T[ix];
+    const box = $("#y-table"); if (!box) return; restore(); const T = table(), ix = Math.min(focusIx, Math.max(0, T.length - 1)), it = T[ix];
     if (!it) { box.replaceChildren(h("h2", null, "On the drafting table"), h("p.empty", null, "No ideas tagged invention in Athenaeum yet.")); return; }
     const kind = window.FOUNDRY_DWG ? FOUNDRY_DWG.forTitle(it.t) : null, n = ix + 1;
     const chips = h("div.dwg-strip", { role: "tablist", "aria-label": "Drawings" }, ...T.map((x, j) => h("button.dwg-chip" + (j === ix ? ".on" : "") + (x.project ? ".built" : ""), { type: "button", role: "tab", "aria-selected": String(j === ix), title: x.t, onclick: () => focus(j, true) }, String(j + 1).padStart(2, "0"))));

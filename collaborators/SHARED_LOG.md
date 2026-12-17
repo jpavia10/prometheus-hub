@@ -1,3 +1,7 @@
+## [2026-12-17] Claude — V4.2 task-level probe of the 29 older apps: every room object reaches its action and returns
+
+- `tools/review/existing_apps_probe.mjs` walks all 57 action objects. First failures fixed, re-probed 57 of 57: Quartermaster showed `null` for an uncounted mailer gap; no older app had a way back to its room (kit now adds one named after the room); a picked section was lost on reload in 17 apps (kit sections drop the arrival hash on a hand pick; Aether, Polis and Continuity keep their tab in the address; Foundry keeps the drawing on the table). Live proofs read the served registry and cancel superseded runs (four runs today failed on a deploy race). Handoff section 16.
+
 ## [2026-12-17] Claude — V4.2 journeys: Chronicle replaces the last placeholder (private dated memories on your own records, found by period)
 
 - `pillars/chronicle/`: memories with a "when" that may be a day, month, year, about a year, decade or span; an autosaved draft; sources attached as record references from any pillar and resolved when shown; find by decade, year and word. All 42 destinations are live; `docs/pillars/proposed.json` is empty, and the proposal tests now prove their rules on Chronicle as it stood before promotion. Unit `chronicle-memories.test.mjs` (7), walk `tools/review/chronicle_journey.mjs`, 0 errors. Handoff section 15.
