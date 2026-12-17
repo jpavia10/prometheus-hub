@@ -2,21 +2,27 @@ import {createIntegrationHost} from "./host.mjs";
 import {attachCityScene,presentationView} from "./city-scene.mjs";
 import {bindPresentation} from "./presentation.mjs";
 
-export function bootAtlas(){
+import {createSkyClock} from "../../city-atlas/atmosphere/sky-clock.mjs";
+export function bootAtlas(displayPlate){
   let storage=null;try{storage=window.localStorage;}catch{}
   const mayRead=()=>{
     try{return !!storage && !document.getElementById("pk-lock") && (!storage.getItem("prometheus.lock.hash")||sessionStorage.getItem("prometheus.lock.open")==="1");}
     catch{return false;}
   };
-  let host;
+  let host,clock,zoneKey;
+  const notify=({zone,hemisphere})=>{
+    if(zoneKey!==zone+hemisphere&&host.setPresentation({zone,hemisphere}))zoneKey=zone+hemisphere;
+    host.refresh();
+  };
   try{
     const motion=matchMedia("(prefers-reduced-motion: reduce)"),connection=navigator.connection;
-    host=createIntegrationHost({target:window,doc:document,storage,mayRead,reducedMotion:motion.matches,saveData:!!connection?.saveData});
+    clock=createSkyClock({mayRead,notify,displayPlate});
+    host=createIntegrationHost({readWeather:clock?.qualified,solarBands:clock?.solarBands,target:window,doc:document,storage,mayRead,reducedMotion:motion.matches,saveData:!!connection?.saveData});
     const sync=()=>host.setAccessibility({reducedMotion:motion.matches,saveData:!!connection?.saveData});
     const controls=bindPresentation(host,mayRead);
     let scene=null,plateObserver=null,wasUnlocked=mayRead();
     const syncLock=()=>{
-      const next=mayRead();if(next!==wasUnlocked){wasUnlocked=next;host.refresh();}
+      const next=mayRead();if(next!==wasUnlocked){wasUnlocked=next;clock?.tick();host.refresh();}
       project();
     };
     const project=()=>{
@@ -41,10 +47,10 @@ export function bootAtlas(){
     window.addEventListener("storage",onLockStorage);
     window.addEventListener("ptx:atlas-ready",attach);window.addEventListener("pk:lock",syncLock);
     document.addEventListener("visibilitychange",syncLock);window.addEventListener("pageshow",syncLock);
-    attach();
+    attach();clock?.start();
     motion.addEventListener?.("change",sync);connection?.addEventListener?.("change",sync);
-    const cleanup=e=>{if(!e.persisted){controls.dispose();observer.disconnect();plateObserver?.disconnect();scene?.dispose();document.removeEventListener("visibilitychange",syncLock);window.removeEventListener("pageshow",syncLock);delete window.__ptxSceneProject;window.removeEventListener("ptx:atlas-ready",attach);window.removeEventListener("pk:lock",syncLock);window.removeEventListener("storage",onLockStorage);motion.removeEventListener?.("change",sync);connection?.removeEventListener?.("change",sync);window.removeEventListener("pagehide",cleanup);}};
+    const cleanup=e=>{if(!e.persisted){clock?.dispose();controls.dispose();observer.disconnect();plateObserver?.disconnect();scene?.dispose();document.removeEventListener("visibilitychange",syncLock);window.removeEventListener("pageshow",syncLock);delete window.__ptxSceneProject;window.removeEventListener("ptx:atlas-ready",attach);window.removeEventListener("pk:lock",syncLock);window.removeEventListener("storage",onLockStorage);motion.removeEventListener?.("change",sync);connection?.removeEventListener?.("change",sync);window.removeEventListener("pagehide",cleanup);}};
     window.addEventListener("pagehide",cleanup);
     return Object.freeze({controls,project});
-  }catch(e){host?.dispose();throw e;}
+  }catch(e){clock?.dispose();host?.dispose();throw e;}
 }

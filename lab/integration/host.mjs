@@ -14,11 +14,11 @@ export function readScopedPlace(storage){
     return Number.isFinite(lat)&&Math.abs(lat)<=90&&Number.isFinite(lon)&&Math.abs(lon)<=180?{lat,lon}:null;
   } catch {return null;}
 }
-export function createIntegrationHost({target,storyRoom=false,storage=null,doc=null,now=()=>Date.now(),reducedMotion=false,saveData=false,audioFocus,mayRead=()=>true}={}){
+export function createIntegrationHost({target,readWeather=null,solarBands=null,storyRoom=false,storage=null,doc=null,now=()=>Date.now(),reducedMotion=false,saveData=false,audioFocus,mayRead=()=>true}={}){
   if(!target)throw new TypeError("target required");
   if(target.PrometheusRuntime)throw new Error("A host runtime already exists");
   const canRead=()=>{try{return mayRead()===true;}catch{return false;}};
-  const director=createWorldDirector({storage:null,now,reducedMotion,saveData,locked:!canRead()});
+  const director=createWorldDirector({storage:null,now,solarBands,reducedMotion,saveData,locked:!canRead()});
   let disposed=false;
   const table=createTableProjection({
     permitted:()=>!disposed&&canRead(),
@@ -29,7 +29,7 @@ export function createIntegrationHost({target,storyRoom=false,storage=null,doc=n
   const refresh=()=>{if(disposed)return null;const allowed=canRead();
     // Lock and silence synchronously, even if director notification is coalesced.
     if(!allowed){table.leave();syncMute(director.controller.setAccessibility({locked:true}));}
-    const q=allowed?readQualifiedWeather(storage,readScopedPlace(storage),now()):readQualifiedWeather(null,null,now());
+    const q=allowed?(readWeather?readWeather(now()):readQualifiedWeather(storage,readScopedPlace(storage),now())):readQualifiedWeather(null,null,now());
     applyWeather(director.controller,q);
     syncMute(director.controller.setAccessibility({locked:!allowed}));return q;};
   refresh();
@@ -45,8 +45,8 @@ export function createIntegrationHost({target,storyRoom=false,storage=null,doc=n
   // receive the preference writer or the original storage object.
   const setPresentation=patch=>{
     if(disposed||!canRead())return false;
-    const {intensity, muted, zone}=patch;
-    const result=director.controller.setPreferences(Object.fromEntries(Object.entries({intensity, muted, zone}).filter(([,v])=>v!==undefined)),director.controller.getPreferences().rev);
+    const {intensity, muted, zone, hemisphere}=patch;
+    const result=director.controller.setPreferences(Object.fromEntries(Object.entries({intensity, muted, zone, hemisphere}).filter(([,v])=>v!==undefined)),director.controller.getPreferences().rev);
     syncMute(director.reader.snapshot());
     return result.ok;
   };

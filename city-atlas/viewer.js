@@ -363,7 +363,7 @@ world.addEventListener('pointerup',release);world.addEventListener('pointercance
 world.addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('[data-go]');if(b)action(b.dataset.go)}});
 world.addEventListener('wheel',e=>{e.preventDefault();if(busy)return;refocus(e.clientX,e.clientY,view.s*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)))},{passive:false});
 document.addEventListener('keydown',e=>{
- if(e.defaultPrevented||drawer.open||busy||routing||window.FirstFire?.active||$('atlas-shell').inert||document.getElementById('pk-lock')||e.target?.matches?.('input,textarea,select,[contenteditable=true]'))return;
+ if(e.defaultPrevented||drawer.open||$('sky-settings')?.open||busy||routing||window.FirstFire?.active||$('atlas-shell').inert||document.getElementById('pk-lock')||e.target?.matches?.('input,textarea,select,[contenteditable=true]'))return;
  let k=e.key.toLowerCase();
  if(finderPreview&&(e.ctrlKey||e.metaKey)&&!e.altKey&&k==='k'){e.preventDefault();openDirectory('finder');return;}
  if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -448,7 +448,32 @@ if(sharedPreview){
  window.dispatchEvent(new CustomEvent('ptx:atlas-ready'));
  if(livingEnabled){
    import('../lab/integration/city-host.mjs').then(({bootAtlas})=>{
-     living=bootAtlas();
+     const original=art.city;
+     let wanted,loading;
+     // Decode off-screen, retain the fixed logical camera and never change
+     // plates in the middle of an arrival, transition or restoration preview.
+     living=bootAtlas(async url=>{
+       wanted=url;
+       if(!original||place!=='city'||busy||routing||window.FirstFire?.active||restoration||
+          (url?frame.getAttribute('src')===url:frame===original)||loading===url)return;
+       const fresh=url?original.cloneNode(false):original;
+       if(url)fresh.src=url;
+       loading=url;
+       try{
+         await fresh.decode();
+         if(wanted!==url||place!=='city'||busy||routing||window.FirstFire?.active||restoration||
+            fresh.naturalWidth!==2*fresh.naturalHeight||document.hidden||$('pk-lock'))return;
+         const previous=frame;
+         fresh.style.cssText=previous.style.cssText;
+         art.city=frame=fresh;
+         plates.replaceChildren(previous,fresh);
+         if(!motion&&fresh.animate){
+           const fade=fresh.animate([{opacity:0},{opacity:1}],{duration:1200,easing:'ease-in-out'});
+           await fade.finished.catch(()=>{});
+         }
+         if(frame===fresh&&!busy&&place==='city')plates.replaceChildren(fresh);
+       }catch{}finally{if(loading===url)loading=undefined;}
+     });
    }).catch(()=>{world.dataset.sharedAtmosphere='unavailable';message('Original lighting · effects unavailable')});
    import('./interiors/registry.mjs').then(({ROOM_IDS})=>{
      roomList=ROOM_IDS;
