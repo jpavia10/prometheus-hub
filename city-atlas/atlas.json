@@ -669,8 +669,8 @@
       "district": "sanctum",
       "formerDistrict": "Riverside Theatre Quarter",
       "description": "Enjoy beautiful environments without obligations or scores.",
-      "route": null,
-      "routeSource": "unassigned",
+      "route": "pillars/elysium/",
+      "routeSource": "V4.2 promotion (FX-20261216-CLAUDE-JOURNEYS)",
       "emblem": "Emblems/pillar-elysium.svg",
       "path": "M12 17C6 13 10 5 12 3c2 2 6 10 0 14ZM10 17C5 17 2 13 2 8q4 0 6 3m6 6c5 0 8-4 8-9q-4 0-6 3M5 20h14",
       "landmark": "Retreat portico",
@@ -735,12 +735,11 @@
       "interior": {
         "id": "interior/elysium",
         "image": null,
-        "firstAction": "Choose a quiet view from the colonnade.",
+        "firstAction": "Choose a view, let the sound in, then press Just the view.",
         "review": {
           "status": "pending"
         }
-      },
-      "placeholderRoute": "pillars/elysium/"
+      }
     },
     "athenaeum": {
       "id": "athenaeum",

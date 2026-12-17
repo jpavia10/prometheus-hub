@@ -1,17 +1,65 @@
 {
   "manifest": 1,
   "id": "elysium",
-  "name": "Elysium Retreat",
-  "state": "proposed",
-  "implementationStatus": "placeholder",
+  "name": "Elysium · Retreat",
+  "state": "live",
   "route": "pillars/elysium/",
-  "mission": "Enjoy beautiful environments without obligations or scores.",
-  "signature": "Reserved: A quiet colonnade",
-  "owns": [],
+  "group": "mind",
+  "hue": 276,
+  "mission": "Somewhere to be, not something to do: choose a quiet painted view, set how much it moves and what you hear (field recordings of water, birds, wind and rain), then hide everything else until a tap or a key. Keep a view with its motion and sound under a name to come back to. Nothing is scored, timed or counted.",
+  "signature": "The reflecting basin: still water under the lemon trees, a ring opening for each sound you chose.",
+  "owns": [
+    "prometheus.elysium.prefs",
+    "prometheus.elysium.places"
+  ],
   "reads": [],
   "publishes": [],
   "search": [],
-  "commands": [],
-  "records": [],
+  "commands": [
+    {
+      "id": "quiet-view",
+      "label": "Just the view",
+      "open": "#rest",
+      "words": [
+        "rest",
+        "relax",
+        "calm",
+        "quiet",
+        "break"
+      ]
+    },
+    {
+      "id": "ambient-sound",
+      "label": "Calm sounds",
+      "open": "#sound",
+      "words": [
+        "sound",
+        "ambience",
+        "rain",
+        "water",
+        "birds"
+      ]
+    },
+    {
+      "id": "choose-view",
+      "label": "Choose a quiet view",
+      "open": "#views",
+      "words": [
+        "view",
+        "garden",
+        "scenery",
+        "retreat",
+        "peaceful"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "collection": "place",
+      "key": "prometheus.elysium.places",
+      "kind": "kept quiet place",
+      "title": "name"
+    }
+  ],
   "events": []
 }

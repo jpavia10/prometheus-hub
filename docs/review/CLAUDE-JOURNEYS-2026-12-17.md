@@ -118,6 +118,25 @@ are kept apart: nothing here is owner-accepted yet.
   screw back to "Forty degrees" → remove and undo → export `archimedes-trials/1` → offline reload. 0 page errors.
 - **Not done:** a third model; measuring a real machine (the models are ideal: no leakage, no friction).
 
+## 7 · Elysium: the retreat (fifth placeholder promoted)
+
+- **Route:** `pillars/elysium/`. Twelve quiet painted places drawn live (`view.js`, WebGL: drift and breath, depth parallax by
+  pointer or tilt, glowing lamps, mist; Still / Gentle / Drifting, each effect can be switched off; reduced motion starts
+  Still). Twelve field-recording loops (`audio/town`, CC0 / Pixabay) in four mixes or your own; sound only from a tap or a key,
+  under the hub's shared ambience focus, fading when the tab hides. "Just the view" hides everything (full screen on a phone);
+  a tap or any key brings it back, and if the sound was on, the first tap lets it in. Kept places: a view with its motion and
+  mix under a name. No score, timer, streak or count anywhere. Room: the lamp `#rest`, the water `#sound`, the garden `#views`.
+- **Exercised** (`tools/review/elysium_journey.mjs`, 390×844 with touch and reduced motion, 1366×900): the garden → `#views`
+  (phone starts Still) → "Dawn over the valley", Drifting, mist off (painting drawn: mean 86-92, detail 53-58) → the water →
+  `#sound` → "By the water" (river, lapping, birds loaded; audio running) → river raised by keys ("your own mix") → keep
+  "Morning water" → Just the view (canvas fills the screen at both corners) → Esc (controls back, focus on the button, sound
+  still on) → the lamp → `#rest` arrives quiet with "Tap to let the sound in" → reload stays quiet → first tap: sound, still
+  quiet → second tap: controls → another view and mix → the kept place restores both → forget and undo → sound off → offline
+  reload draws the painting. 0 page errors.
+- **Fixed while walking:** moving the pointer while the view sat in a hidden tab divided by zero and froze the painting into
+  one flat colour; the walk now measures the painting's detail.
+- **Not done:** new recordings (it uses the town's twelve loops); a sleep timer was left out on purpose (no timing).
+
 ## Next
 
-The next reserved destinations in DELIVERY order (Elysium, then dionysia, orpheus, ...), one working first workflow each.
+The next reserved destinations in DELIVERY order: dionysia, orpheus, aesthetica, daedalus, ambrosia, demeter, artemis, chronicle, one working first workflow each.

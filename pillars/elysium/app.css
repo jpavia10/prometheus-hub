@@ -1,0 +1,50 @@
+/* Elysium · Retreat: the view first; in "just the view" the frame fills the screen and everything else is gone. */
+#app { scroll-margin-top: 84px; }
+.el-pane { display: grid; gap: 14px; margin-top: 14px; }
+.el-h { font-size: 1rem; margin: 0 0 8px; }
+.el-framebox { padding: 10px; }
+.el-frame { position: relative; aspect-ratio: 16 / 10; max-height: 74vh; width: 100%; border-radius: 14px; overflow: hidden; background: #05070e; }
+@media (max-width: 720px) { .el-frame { aspect-ratio: 4 / 5; } }
+.el-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.el-caption { position: absolute; left: 14px; bottom: 12px; margin: 0; padding: 4px 10px; border-radius: 999px; background: rgba(6, 8, 14, .62); font-size: .86rem; pointer-events: none; }
+.el-quietbtn { position: absolute; right: 12px; bottom: 10px; min-height: 44px; }
+.el-hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; padding: 10px 16px; max-width: min(86vw, 520px); text-align: center; border-radius: 14px; background: rgba(6, 8, 14, .55); color: #f3eee4; font-size: .95rem; opacity: 0; pointer-events: none; transition: opacity 1.2s ease; }
+body.el-quiet .el-hint:not(.gone):not(:empty) { opacity: 1; transition: opacity .4s ease; }
+.el-hint.gone { opacity: 0; }
+.el-controls { padding: 14px 16px; display: grid; gap: 10px; }
+.el-seg { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.el-seg [aria-checked="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.el-toggles { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.el-check { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; font-size: .92rem; }
+.el-check input { width: 20px; height: 20px; accent-color: var(--accent); }
+.el-views { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.el-view { display: grid; grid-template-rows: auto auto 1fr; text-align: left; gap: 2px; padding: 0 0 10px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .04); color: inherit; font: inherit; cursor: pointer; }
+.el-view img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 45%; display: block; }
+.el-view .el-vname { padding: 6px 10px 0; font-weight: 600; font-size: .9rem; }
+.el-view .el-vnote { padding: 0 10px; font-size: .78rem; opacity: .72; }
+.el-view.on { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent); }
+.el-view:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.el-soundhead, .el-mixes, .el-group { padding: 14px 16px; }
+.el-soundhead { display: grid; gap: 10px; grid-template-columns: auto 1fr; align-items: center; }
+.el-snote { grid-column: 1 / -1; margin: 0; }
+.el-play { min-height: 44px; }
+.el-master, .el-layer { display: grid; gap: 4px; }
+.el-master input, .el-layer input { width: 100%; accent-color: var(--accent); min-height: 30px; }
+.el-groups { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.el-group { display: grid; gap: 8px; align-content: start; }
+.el-own { font-size: .85rem; opacity: .8; }
+.el-room { margin-right: 8px; }
+.el-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.el-chip { display: inline-flex; align-items: center; gap: 2px; border-radius: 999px; background: rgba(255, 255, 255, .05); padding-right: 4px; }
+.el-x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 1.1rem; cursor: pointer; opacity: .7; }
+.el-x:hover, .el-x:focus-visible { opacity: 1; background: rgba(255, 255, 255, .08); }
+.el-keep { display: flex; gap: 8px; flex-wrap: wrap; }
+.el-name { flex: 1 1 160px; min-width: 0; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .06); color: inherit; font: inherit; }
+.el-undo { position: fixed; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: rgba(12, 14, 24, .96); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
+/* just the view */
+body.el-quiet { overflow: hidden; }
+body.el-quiet .el-frame { position: fixed; inset: 0; z-index: 2147483000; max-height: none; aspect-ratio: auto; border-radius: 0; }
+body.el-quiet .el-caption, body.el-quiet .el-quietbtn { display: none; }
+body.el-quiet.el-idle, body.el-quiet.el-idle * { cursor: none; }
+@media (pointer: coarse) { .el-seg .btn, .el-view { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .el-hint { transition: none; } }

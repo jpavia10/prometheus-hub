@@ -1,3 +1,8 @@
+## [2026-12-17] Claude — V4.2 journeys: Elysium replaces its placeholder (a quiet view, sound and motion, no score); Forge reads every promoted pillar
+
+- `pillars/elysium/`: twelve painted views drawn live, twelve field-recording loops under the shared ambience focus, Just the view (a tap or key restores), kept places; nothing timed or counted. Unit `elysium-retreat.test.mjs` (5), walk `tools/review/elysium_journey.mjs`, 0 errors. Handoff section 7.
+- Live proofs FORGE-1 failed on every deploy since Calliope (the Forge read 28 of 31 queues): each promoted pillar now has an empty homework list (DESIGN-FIRST) and `promote.py` writes it.
+
 ## [2026-12-17] Claude — V4.2 journeys: Archimedes replaces its placeholder (the screw and the balance, trials compared)
 
 - `pillars/archimedes/`: an ideal Archimedes screw (bucket integrated from the helix geometry) and a balance beam (torque, effort to balance, tilt after release); record trials, compare two, reset with undo. Unit `archimedes-models.test.mjs` (6), walk `tools/review/archimedes_journey.mjs` on phone and desktop, 0 errors. Handoff section 6.

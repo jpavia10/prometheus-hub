@@ -227,34 +227,6 @@
       "dependencies": [],
       "placeholderRoute": "pillars/aesthetica/",
       "implementationStatus": "placeholder"
-    },
-    {
-      "id": "elysium",
-      "name": "Elysium Retreat",
-      "shortName": "Retreat",
-      "what": "Enjoy beautiful environments without obligations or scores.",
-      "repo": "",
-      "home": "pillars/elysium",
-      "route": "pillars/elysium/",
-      "live": "",
-      "category": "mind",
-      "state": "proposed",
-      "look": "prometheus",
-      "hostingType": "local",
-      "dataOwner": "elysium",
-      "manifestPath": "pillars/elysium/pillar.json",
-      "visualIdentity": {
-        "hue": 276,
-        "icon": "lotus",
-        "look": "prometheus"
-      },
-      "signatureComponent": "pillars/elysium/stage.js",
-      "searchEnabled": false,
-      "eventPublishingEnabled": false,
-      "protectionLevel": "standard",
-      "dependencies": [],
-      "placeholderRoute": "pillars/elysium/",
-      "implementationStatus": "placeholder"
     }
   ],
   "promoted": [
@@ -289,6 +261,14 @@
       "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
       "to": "pillars.json + deck/pillars.js",
       "firstWorkflow": "Adjust a physical model, measure its response, compare two trials and reset."
+    },
+    {
+      "id": "elysium",
+      "date": "2026-12-17",
+      "by": "claude",
+      "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
+      "to": "pillars.json + deck/pillars.js",
+      "firstWorkflow": "Choose a quiet view, control sound and motion, hide UI and restore it without a score."
     }
   ]
 }
