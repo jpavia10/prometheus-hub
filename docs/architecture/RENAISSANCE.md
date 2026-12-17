@@ -1,5 +1,7 @@
 # Prometheus V4.2 • production map
 
+> **V4.2 • 16 December 2026** — [Open delivery backlog and agent assignments](DELIVERY.md). Claude starts with FX-20261216-CLAUDE-JOURNEYS. The separate world inventory can proceed independently. This and the production map supersede older counts and conflicting release instructions.
+
 Owner reset, 16 December 2026. Use the V4.1 manual for architecture. V4.2 supersedes release holds for reversible changes and gives priority to a working city, Kin, Athenaeum and Mythos. Check current main, the exact PR head and the deployed response. Never infer deployment from a branch, visual acceptance from tests or private device contents from source.
 
 | Work | Authoritative entry | Boundary |

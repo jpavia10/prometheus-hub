@@ -21,3 +21,11 @@ body[data-kin-mode="household"] .kin-today{display:inline}
 #ln-tree.ln-wide :is(.ln-svg,.ln-fan){height:max(360px,calc(100svh - 180px));max-height:none}
 #ln-tree :is(#ln-time,#ln-relate,#ln-complete){scroll-margin-top:80px}
 #ln-tree :is(.ln-stem,.ln-wed).lit{stroke:#f3ca80;stroke-width:3}
+
+/* Reserve the tab area until the initial selection is known. Avoid showing a
+   transient household panel before lineage. Keep the shell's fail-open behavior. */
+body[data-pillar="kin"]:not([data-kin-mode]) :is(#app,.foot){
+  visibility:hidden;
+  animation:pk-undressed 0s linear 2.5s forwards;
+}
+#kin-workspaces [data-mode-description]{min-block-size:3em}

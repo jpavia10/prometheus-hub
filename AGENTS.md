@@ -1,5 +1,7 @@
 # Prometheus Hub — Antigravity Operating Rules (Argon + Hydrogen)
 
+> **V4.2 • 16 December 2026** — [Open delivery backlog and agent assignments](docs/architecture/DELIVERY.md). Claude starts with FX-20261216-CLAUDE-JOURNEYS. The separate world inventory can proceed independently. This and the production map supersede older counts and conflicting release instructions.
+
 > **16 Dec 2026** — Start with the [V4.2 production map](docs/architecture/RENAISSANCE.md). Its routing, assignments and release priorities supersede conflicting historical instructions below.
 
 

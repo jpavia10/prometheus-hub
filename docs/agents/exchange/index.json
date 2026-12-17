@@ -190,6 +190,92 @@
           ]
         }
       ]
+    },
+    {
+      "id": "FX-20261216-CLAUDE-JOURNEYS",
+      "sender": "astra",
+      "recipient": "claude",
+      "reviewer": "astra",
+      "pillar": "hub",
+      "packageIds": [],
+      "class": "E",
+      "authority": "Owner V4.2 commission, 16 December 2026. Public implementation and visual inspection only. See docs/architecture/DELIVERY.md.",
+      "qualityFloor": 80,
+      "createdAt": "2026-12-17T04:43:21Z",
+      "updatedAt": "2026-12-17T04:43:21Z",
+      "revision": 0,
+      "state": "offered",
+      "brief": {
+        "title": "Ship a complete Mythos archive-to-branch journey, then replace the Calliope placeholder",
+        "why": "The app backlog remains open after PR integration. Give the owner usable work and direct entry points.",
+        "scope": [
+          "Read docs/architecture/DELIVERY.md first. Extend existing Mythos and Calliope with their registry, room actions and tests. Leave visual inventory to its own offer. No protected systems or live owner records."
+        ],
+        "deliverables": [
+          "Publish useful increments independently with exact commits, working links and focused browser evidence. Continue with Athenaeum and Kin per the backlog."
+        ],
+        "acceptance": [
+          {
+            "id": "CHECK-1",
+            "check": "Exercise archive selection, draft, commit, branch, reload, undo and recovery using synthetic fixtures. Retain unknown fields and reject conflicts safely."
+          },
+          {
+            "id": "CHECK-2",
+            "check": "In Calliope read a local text, bookmark and resume after reload. Verify actual room and direct entry, return, keyboard, mobile and offline use."
+          },
+          {
+            "id": "CHECK-3",
+            "check": "Show deployed behavior or identify the exact unpublished change and blocker. No private material or paid services."
+          }
+        ]
+      },
+      "pending": null,
+      "delivery": null,
+      "review": null,
+      "events": []
+    },
+    {
+      "id": "FX-20261216-WORLD-INVENTORY",
+      "sender": "astra",
+      "recipient": "gemini",
+      "reviewer": "astra",
+      "pillar": "hub",
+      "packageIds": [],
+      "class": "E",
+      "authority": "Owner V4.2 commission, 16 December 2026. Public implementation and visual inspection only. See docs/architecture/DELIVERY.md.",
+      "qualityFloor": 80,
+      "createdAt": "2026-12-17T04:43:21Z",
+      "updatedAt": "2026-12-17T04:43:21Z",
+      "revision": 0,
+      "state": "offered",
+      "brief": {
+        "title": "Independently inventory physical motion and occlusion across all 94 public scenes",
+        "why": "Find missing and misplaced effects throughout the world before scaling any one technique.",
+        "scope": [
+          "Read docs/architecture/DELIVERY.md and use tools/review/world-inventory.mjs. Public art and review evidence only. No runtime changes, protected app access or new art."
+        ],
+        "deliverables": [
+          "One resumable set of observations keyed by asset and hash with evidence, priority, source, exclusions, receiver and stationary control."
+        ],
+        "acceptance": [
+          {
+            "id": "CHECK-1",
+            "check": "Inspect originals independently of cue lists. Cover the city, nine districts, 42 exteriors and 42 rooms, preserving neutral boundaries."
+          },
+          {
+            "id": "CHECK-2",
+            "check": "Compare live motion across camera positions, conditions and first paint. Identify missing effects and leaks. Distinguish uninspected scenes from intentional stillness."
+          },
+          {
+            "id": "CHECK-3",
+            "check": "Group proposed fixes across scenes by physical behavior and identify representative proof cases for each family."
+          }
+        ]
+      },
+      "pending": null,
+      "delivery": null,
+      "review": null,
+      "events": []
     }
   ]
 }

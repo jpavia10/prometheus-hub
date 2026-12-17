@@ -45,8 +45,16 @@ app.addEventListener("keydown",e=>{
  e.preventDefault();e.stopImmediatePropagation();list[i].click();list[i].focus();sync();
 },true);
 const observer=new MutationObserver(queue);
-function start(){observer.observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-selected","aria-controls"]});sync();}
+function start(){
+ // The lineage module mounts the album on DOMContentLoaded. Keep the switch
+ // above it, even when the household scripts finish first on a slow connection.
+ const wall=document.querySelector(".shell > .kin-wall");
+ if(wall && nav.nextElementSibling!==wall)nav.after(wall);
+ observer.observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-selected","aria-controls"]});
+ queue();
+}
 window.addEventListener("pagehide",()=>observer.disconnect());
 window.addEventListener("pageshow",start);
-start();
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});
+else start();
 })(globalThis);

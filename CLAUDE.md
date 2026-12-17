@@ -1,7 +1,8 @@
 <!-- doc-status: current; normative: yes -->
 # Prometheus Hub: integrator & orchestration notes (`AGENTS.md` + `CLAUDE.md`)
 
-> **Antigravity Operating Sync (2026-11-13, Build d16):** Current operating rules are in `AGENTS.md`, `.agents/workflows/prometheus-delivery.md`, and `docs/antigravity/WORKBOARD.md` (Orchestrator **Argon** + Executor **Hydrogen**). Current ecosystem: **`27` active Hub destinations** (`25` local pillars under `pillars/<id>/`, each with its own `pillar.json` manifest and signature stage/sky, plus protected external `titan` and `midas`), with `fleet` paused. Registry & manifest parity is enforced by `node tools/registry/validate.mjs`; unified backup covers `localStorage` + Argus IndexedDB photo blobs. Historical `d7`–`d12` notes below are preserved for provenance.
+> **V4.2 • 16 December 2026** — [Open delivery backlog and agent assignments](docs/architecture/DELIVERY.md). Claude starts with FX-20261216-CLAUDE-JOURNEYS. The separate world inventory can proceed independently. This and the production map supersede older counts and conflicting release instructions.
+
 
 > **DESIGN FIRST (Joseph, 12 Dec 2026), read before anything else:** `docs/strategy/DESIGN-FIRST.md` is the authority on what gets built. No homework floors, no refilling to a number; suspend low-value work, never delete it; effort goes 45% visual design and immersion, 30% interaction, 15% cohesion, 10% essential engineering, 0% research without purpose; visual work needs real screenshots, before/after, phone and desktop (review page `/review/`). Where anything below disagrees, DESIGN-FIRST.md wins.
 

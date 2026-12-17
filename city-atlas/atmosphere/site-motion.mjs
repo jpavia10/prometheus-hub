@@ -246,3 +246,8 @@ export function mountScene(container,{profile,world,signal,assets}){
   project();
   return {project,dispose,pause(){paused=true;stop();},resume(){if(paused){paused=false;project();}}};
 }
+
+// Review tooling reads a copy. Registration alone says nothing about visible quality.
+export function registeredMotion(id) {
+  return Object.hasOwn(sites,id) ? structuredClone(sites[id]) : null;
+}
