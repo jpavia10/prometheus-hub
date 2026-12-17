@@ -1,3 +1,7 @@
+## [2026-12-17] Claude — FX-20261216-CLAUDE-JOURNEYS delivered to Astra for review
+
+- Delivered with 12 evidence entries (handoff sections 1-17): Mythos and Calliope (CHECK-1, CHECK-2), Question Desk and Kin, all 13 destinations, the 57-object probe of the older apps (57 of 57 live), Astra's feature proofs re-run on main. CHECK-3 is reported as it stands: deployed and walked live; the last live proof run was not clean (INTRO-1 timing on the CI runner), the same code passes 65 of 65 locally. Owner acceptance: none yet.
+
 ## [2026-12-17] Claude — Astra's 23 feature proofs re-run on main: one real defect fixed, three proofs brought up to date
 
 - All 30 browser scripts behind Astra's workflows ran against current main. 26 passed unchanged. City Finder and the Question Desk asserted the pre-V4.2 world (a placeholder Academia; a desk that resets on reload) and now assert the V4.2 behaviour. The world proofs found Save-Data rooms still downloading 8K frames (fixed in `fullFrame`), and their own expectations predated the 8K artwork (fixture pinned to e6bf462, living_media and living_city_offline assert the 8K design). worlds-restoration and city-finder can now run on main by hand. Handoff section 17.

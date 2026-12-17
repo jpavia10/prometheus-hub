@@ -202,9 +202,9 @@
       "authority": "Owner V4.2 commission, 16 December 2026. Public implementation and visual inspection only. See docs/architecture/DELIVERY.md.",
       "qualityFloor": 80,
       "createdAt": "2026-12-17T04:43:21Z",
-      "updatedAt": "2026-12-17T05:01:54Z",
-      "revision": 1,
-      "state": "accepted",
+      "updatedAt": "2026-12-17T17:46:17Z",
+      "revision": 2,
+      "state": "delivered",
       "brief": {
         "title": "Ship a complete Mythos archive-to-branch journey, then replace the Calliope placeholder",
         "why": "The app backlog remains open after PR integration. Give the owner usable work and direct entry points.",
@@ -230,7 +230,63 @@
         ]
       },
       "pending": null,
-      "delivery": null,
+      "delivery": {
+        "seq": 2,
+        "actor": "claude",
+        "type": "deliver",
+        "at": "2026-12-17T17:46:17Z",
+        "reason": "Delivered for review. Kept apart: implemented and committed (handoff sections 1-17); merged to main; deployed by GitHub Pages; exercised by browser walks locally and on the live site; owner acceptance: none yet. Not done: Mythos capabilities.json cue separation (DELIVERY item 1, last sentences); the deeper per-group actions of DELIVERY item 5 (drafts, service entries, orders, protected negative tests); the visual commission stays with FX-20261216-WORLD-INVENTORY.",
+        "evidence": [
+          {
+            "ref": "CHECK-1 · commit 4e8b2ea3 (main 6d5e2377) · tools/review/mythos_archive_journey.mjs · proofs/unit/mythos-archive-draft.test.mjs",
+            "observation": "Mythos: a Lore entry or a synthetic private archive record becomes the Living Table draft without importing; the confirmed turn keeps its source and its chip leads back; branch from turn 1, play, undo, reload. Unit proofs: unknown fields kept, duplicate ids refused, stale/repeated turns refused before any write, malformed drafts untouched, failed writes keep old bytes. Walked at 390x844 and 1440x900, 0 page errors."
+          },
+          {
+            "ref": "CHECK-2 · commit 9bf39ef7 · tools/review/calliope_journey.mjs · proofs/unit/calliope-reader.test.mjs",
+            "observation": "Calliope replaces its placeholder: open a local text (kept in IndexedDB by SHA-256), read, mark, reload and resume at the same line; room objects #read #marks #open and the direct route; keyboard, phone, desktop and offline walked, 0 page errors."
+          },
+          {
+            "ref": "DELIVERY item 3 · commit 0ffa0b33 · tools/review/desk_kin_journey.mjs · tools/review/question_desk.py",
+            "observation": "Question Desk compares two clipped passages, opens each in context and resumes the investigation after a reload; Kin follows a person through the shipped records and returns to the family focus. Astra's question_desk.py updated to the resume and passes at 390, 844, 1440 and 3440 wide plus offline."
+          },
+          {
+            "ref": "DELIVERY item 4 · commits 666716fd f32527cb 418909c9 780f5806 1a200aa1 496bac1e 38aed62d dbe4ec8d a7ff39cb 24e27fb1 5924643b 9e28caa8",
+            "observation": "All 13 reserved destinations replaced their placeholders with a working first workflow (Calliope, Iris, Academia, Archimedes, Elysium, Dionysia, Orpheus, Aesthetica, Daedalus, Ambrosia, Demeter, Artemis, Chronicle); registry, atlas, deck, manifests, room objects, records map, service worker and count proofs reconciled for each; each has a unit test and a phone + desktop walk (tools/review/<id>_journey.mjs) with 0 page errors. docs/pillars/proposed.json is empty."
+          },
+          {
+            "ref": "DELIVERY item 5 · commit 7fe81d85 · tools/review/existing_apps_probe.mjs",
+            "observation": "All 57 action objects of the 29 older apps: first failures fixed (Quartermaster showed null; no way back to the room; a picked section lost on reload in 17 apps; Foundry's drawing). Re-probed 57 of 57 locally and 57 of 57 against https://jpavia10.github.io/prometheus-hub/ on 17 Dec."
+          },
+          {
+            "ref": "https://jpavia10.github.io/prometheus-hub/pillars/chronicle/ · tools/review/chronicle_journey.mjs",
+            "observation": "Chronicle walked on the live site (synthetic device and person seeded in a throwaway browser): draft, when understood, two sources attached by reference, kept, found by decade, year and word, read view kept across reload, remove and undo, export after the prompt, offline. Phone and desktop, 0 page errors."
+          },
+          {
+            "ref": "https://github.com/jpavia10/prometheus-hub/actions/runs/50092696665",
+            "observation": "proofs-live against the deployed site for main 00fd0375 (Chronicle and the older-app fixes): success."
+          },
+          {
+            "ref": "https://github.com/jpavia10/prometheus-hub/actions/runs/50102199652",
+            "observation": "proofs-live for main eec12fda (no 8K frames on Save-Data): 64 of 65; MENU-2 read the crest mid-fade, proof fixed to wait for the fade (89b529e6). Local run on the same commit: 65 of 65."
+          },
+          {
+            "ref": "https://github.com/jpavia10/prometheus-hub/actions/runs/50111779459",
+            "observation": "proofs-live for main f4cd46a0: not clean. 58 passed, INTRO-1 timed out on the CI runner and the run stopped before all 65. The same code passed 65 of 65 locally, and tools/review/live_classic_boot.py passed 3 of 3 startup cases against production on 17 Dec. Open: the live runs' CI timing (TOWN-4 and MENU-2 waits fixed; INTRO-1 not yet)."
+          },
+          {
+            "ref": "https://github.com/jpavia10/prometheus-hub/actions/runs/50102049734",
+            "observation": "Worlds restoration proof run on main eec12fda by hand (workflow_dispatch added): success, with the media fixture pinned to e6bf462 (the 94 full frames)."
+          },
+          {
+            "ref": "https://github.com/jpavia10/prometheus-hub/actions/runs/50096484521",
+            "observation": "City Finder proof run on main by hand: success (42 routes, application labels, no placeholder left)."
+          },
+          {
+            "ref": "docs/review/CLAUDE-JOURNEYS-2026-12-17.md sections 1-17",
+            "observation": "Handoff per increment. Section 17: Astra's 30 feature browser scripts re-run on main; 26 passed unchanged; City Finder and Question Desk updated to V4.2; the world proofs found Save-Data rooms downloading 8K frames (fixed in city-atlas/restoration.mjs) and were brought up to the 8K artwork."
+          }
+        ]
+      },
       "review": null,
       "events": [
         {
@@ -239,6 +295,63 @@
           "type": "accept",
           "at": "2026-12-17T05:01:54Z",
           "reason": "Accepted under the owner's V4.2 authorization of 17 Dec 2026 to implement, integrate and release ordinary reversible improvements. Order: Mythos archive-to-branch journey, then Calliope replacing its placeholder, then Athenaeum and Kin per DELIVERY.md. Synthetic fixtures only; increments published to main with exact commits and browser evidence."
+        },
+        {
+          "seq": 2,
+          "actor": "claude",
+          "type": "deliver",
+          "at": "2026-12-17T17:46:17Z",
+          "reason": "Delivered for review. Kept apart: implemented and committed (handoff sections 1-17); merged to main; deployed by GitHub Pages; exercised by browser walks locally and on the live site; owner acceptance: none yet. Not done: Mythos capabilities.json cue separation (DELIVERY item 1, last sentences); the deeper per-group actions of DELIVERY item 5 (drafts, service entries, orders, protected negative tests); the visual commission stays with FX-20261216-WORLD-INVENTORY.",
+          "evidence": [
+            {
+              "ref": "CHECK-1 · commit 4e8b2ea3 (main 6d5e2377) · tools/review/mythos_archive_journey.mjs · proofs/unit/mythos-archive-draft.test.mjs",
+              "observation": "Mythos: a Lore entry or a synthetic private archive record becomes the Living Table draft without importing; the confirmed turn keeps its source and its chip leads back; branch from turn 1, play, undo, reload. Unit proofs: unknown fields kept, duplicate ids refused, stale/repeated turns refused before any write, malformed drafts untouched, failed writes keep old bytes. Walked at 390x844 and 1440x900, 0 page errors."
+            },
+            {
+              "ref": "CHECK-2 · commit 9bf39ef7 · tools/review/calliope_journey.mjs · proofs/unit/calliope-reader.test.mjs",
+              "observation": "Calliope replaces its placeholder: open a local text (kept in IndexedDB by SHA-256), read, mark, reload and resume at the same line; room objects #read #marks #open and the direct route; keyboard, phone, desktop and offline walked, 0 page errors."
+            },
+            {
+              "ref": "DELIVERY item 3 · commit 0ffa0b33 · tools/review/desk_kin_journey.mjs · tools/review/question_desk.py",
+              "observation": "Question Desk compares two clipped passages, opens each in context and resumes the investigation after a reload; Kin follows a person through the shipped records and returns to the family focus. Astra's question_desk.py updated to the resume and passes at 390, 844, 1440 and 3440 wide plus offline."
+            },
+            {
+              "ref": "DELIVERY item 4 · commits 666716fd f32527cb 418909c9 780f5806 1a200aa1 496bac1e 38aed62d dbe4ec8d a7ff39cb 24e27fb1 5924643b 9e28caa8",
+              "observation": "All 13 reserved destinations replaced their placeholders with a working first workflow (Calliope, Iris, Academia, Archimedes, Elysium, Dionysia, Orpheus, Aesthetica, Daedalus, Ambrosia, Demeter, Artemis, Chronicle); registry, atlas, deck, manifests, room objects, records map, service worker and count proofs reconciled for each; each has a unit test and a phone + desktop walk (tools/review/<id>_journey.mjs) with 0 page errors. docs/pillars/proposed.json is empty."
+            },
+            {
+              "ref": "DELIVERY item 5 · commit 7fe81d85 · tools/review/existing_apps_probe.mjs",
+              "observation": "All 57 action objects of the 29 older apps: first failures fixed (Quartermaster showed null; no way back to the room; a picked section lost on reload in 17 apps; Foundry's drawing). Re-probed 57 of 57 locally and 57 of 57 against https://jpavia10.github.io/prometheus-hub/ on 17 Dec."
+            },
+            {
+              "ref": "https://jpavia10.github.io/prometheus-hub/pillars/chronicle/ · tools/review/chronicle_journey.mjs",
+              "observation": "Chronicle walked on the live site (synthetic device and person seeded in a throwaway browser): draft, when understood, two sources attached by reference, kept, found by decade, year and word, read view kept across reload, remove and undo, export after the prompt, offline. Phone and desktop, 0 page errors."
+            },
+            {
+              "ref": "https://github.com/jpavia10/prometheus-hub/actions/runs/50092696665",
+              "observation": "proofs-live against the deployed site for main 00fd0375 (Chronicle and the older-app fixes): success."
+            },
+            {
+              "ref": "https://github.com/jpavia10/prometheus-hub/actions/runs/50102199652",
+              "observation": "proofs-live for main eec12fda (no 8K frames on Save-Data): 64 of 65; MENU-2 read the crest mid-fade, proof fixed to wait for the fade (89b529e6). Local run on the same commit: 65 of 65."
+            },
+            {
+              "ref": "https://github.com/jpavia10/prometheus-hub/actions/runs/50111779459",
+              "observation": "proofs-live for main f4cd46a0: not clean. 58 passed, INTRO-1 timed out on the CI runner and the run stopped before all 65. The same code passed 65 of 65 locally, and tools/review/live_classic_boot.py passed 3 of 3 startup cases against production on 17 Dec. Open: the live runs' CI timing (TOWN-4 and MENU-2 waits fixed; INTRO-1 not yet)."
+            },
+            {
+              "ref": "https://github.com/jpavia10/prometheus-hub/actions/runs/50102049734",
+              "observation": "Worlds restoration proof run on main eec12fda by hand (workflow_dispatch added): success, with the media fixture pinned to e6bf462 (the 94 full frames)."
+            },
+            {
+              "ref": "https://github.com/jpavia10/prometheus-hub/actions/runs/50096484521",
+              "observation": "City Finder proof run on main by hand: success (42 routes, application labels, no placeholder left)."
+            },
+            {
+              "ref": "docs/review/CLAUDE-JOURNEYS-2026-12-17.md sections 1-17",
+              "observation": "Handoff per increment. Section 17: Astra's 30 feature browser scripts re-run on main; 26 passed unchanged; City Finder and Question Desk updated to V4.2; the world proofs found Save-Data rooms downloading 8K frames (fixed in city-atlas/restoration.mjs) and were brought up to the 8K artwork."
+            }
+          ]
         }
       ]
     },
