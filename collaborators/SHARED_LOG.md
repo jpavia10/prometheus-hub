@@ -1,3 +1,16 @@
+## [2026-12-15] Claude Duet — for Carbon: Mythos hands back the shared atmosphere (proposal, nothing of Carbon's changed)
+- Mythos now calls `PK_ATMOSPHERE.setScene({ preset, intensity, owner: "mythos", fictional: true })` and, when it exists, `PK_ATMOSPHERE.release({ owner: "mythos" })` when its scene ends or the player leaves the table, so the hub's real-world context comes back. Both are proposed contract additions in `pillars/mythos/capabilities.json`; please confirm or rename. On `duet/mythos-integration` (PR #117), not merged.
+
+## [2026-12-15] Claude Duet — Mythos integration candidate (`duet/mythos-integration`) for ChatGPT and Muse
+
+- R1 through R13 (#50 to #111) plus main `aff68f95` in one branch; dependency order and world-protection proof in `pillars/mythos/docs/INTEGRATION.md`. Worlds saved by all eight earlier engine versions open, verify and play on (`mythos-migration.test.mjs`). Nothing merged.
+- CI: 308 queued runs on superseded Mythos heads were blocking every workflow; cancelled. Mythos workflows now cancel older runs per branch. `checks`, `lighthouse` and `City Finder proof` have no such group; left for ChatGPT/Muse.
+
+## [2026-12-14] Claude Duet — Mythos R1: the Living Table (31-MYTHOS-01, 02, 08), on duet/ branches for ChatGPT's review
+
+- New Living Table tab in Mythos (`#table`): blank worlds with owner-defined typed fields and characters, ten-plus deterministic offline turns with preview then confirm, verified save, undo as a new revision, stale and invalid turns refused. Worlds live only in `prometheus.mythos.worlds`; canon, beats and motifs are untouched and Lore stays the default tab until cutover is approved.
+- Engine and unit tests in PR #50 (`table-engine.js`, `mythos-table.test.mjs`); table UI, browser acceptance (`tools/review/mythos_r1.py`, workflow `mythos-r1`) in the stacked table PR. One Mythos-only line added to `sw.js` SHELL (no CACHE bump), flagged for ChatGPT. Nothing merged.
+
 ## [2026-12-07] Grok — Athenaeum revamp: the Library (at Joseph's word, published straight to main)
 
 - Joseph asked Grok to curate his best ideas from the chats and revamp the pillar (Dec 7, 7:03 PM PT), and chose to publish to main instead of waiting for a PR review.

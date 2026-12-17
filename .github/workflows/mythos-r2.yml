@@ -1,0 +1,50 @@
+name: mythos-r2
+# Mythos flagship browser journey (R2 on V4.1 31-MYTHOS-01, 02, 08): the example world played place to place through its
+# event cards, the map, timeline inspection, branching and undo, at 390x844 and 3440x1440, with no clipped controls, no
+# network and no writes outside Mythos. Screenshots and the JSON result are uploaded as the artifact "mythos-r2".
+# Runs only when Mythos or this test changes; touches nothing else.
+on:
+  push:
+    branches: ["duet/mythos-**"]
+    paths: ["pillars/mythos/**", "tools/review/mythos_r2.py", "tools/review/mythos_r1.py", ".github/workflows/mythos-r2.yml"]
+  pull_request:
+    paths: ["pillars/mythos/**", "tools/review/mythos_r2.py"]
+  workflow_dispatch:
+# One run per branch: a push and its pull request share a group, and a newer push cancels the older run, so superseded
+# heads never queue behind each other (308 such runs once blocked every other workflow in the repository).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+permissions:
+  contents: write   # only to force-push the screenshots to the branch review-mythos-r2 (never main; a token push starts no other workflow)
+jobs:
+  journey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Browser
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+      - name: Example journey at phone and ultrawide sizes
+        run: |
+          set -euo pipefail
+          (python3 -m http.server 8390 --bind 127.0.0.1 >/tmp/srv.log 2>&1 &)
+          for _ in $(seq 1 50); do curl -sf -o /dev/null http://127.0.0.1:8390/ && break; sleep 0.2; done
+          python3 tools/review/mythos_r2.py http://127.0.0.1:8390/ --out review-mythos-r2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: mythos-r2, path: review-mythos-r2, retention-days: 30 }
+      - name: Publish the screenshots to the branch review-mythos-r2
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          [ -d review-mythos-r2 ] || exit 0
+          mkdir pub && cp -r review-mythos-r2/. pub/ && cd pub
+          printf 'Mythos R2 browser journey for %s at %s (run %s). Overwritten on every run.\n' "${GITHUB_REF_NAME}" "${GITHUB_SHA}" "${GITHUB_RUN_ID}" > README.md
+          git init -q -b review-mythos-r2 && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Mythos R2 journey shots for ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" review-mythos-r2

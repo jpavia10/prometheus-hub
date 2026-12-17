@@ -13,7 +13,9 @@
     "prometheus.mythos.beats",
     "prometheus.mythos.motifs",
     "prometheus.mythos.canonSeedV2",
-    "prometheus.mythos.canonSeedV3"
+    "prometheus.mythos.canonSeedV3",
+    "prometheus.mythos.worlds",
+    "prometheus.mythos.activeWorld"
   ],
   "reads": [
     "prometheus.athenaeum.ideas"

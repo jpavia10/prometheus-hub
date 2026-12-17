@@ -1,0 +1,342 @@
+{
+ "note": "Written by the R1 engine (duet/mythos-r1-engine 9a34cd7). R2 must read it unchanged.",
+ "world": {
+  "id": "w-fixture",
+  "schemaVersion": 1,
+  "rev": 13,
+  "createdAt": "2026-12-14T09:00:00.000Z",
+  "updatedAt": "2026-12-14T09:12:00.000Z",
+  "visibility": "private-local",
+  "name": "The Drowned Bell",
+  "premise": "",
+  "seed": 20261214,
+  "fields": [
+   {
+    "id": "torches",
+    "label": "Torches",
+    "type": "int",
+    "min": 0,
+    "max": 9,
+    "default": 3
+   },
+   {
+    "id": "place",
+    "label": "Place",
+    "type": "string",
+    "default": "The Salt Stair"
+   },
+   {
+    "id": "weather",
+    "label": "Weather",
+    "type": "enum",
+    "options": [
+     "Clear",
+     "Fog",
+     "Storm"
+    ],
+    "default": "Clear"
+   },
+   {
+    "id": "bell_rung",
+    "label": "Bell rung",
+    "type": "boolean",
+    "default": false
+   }
+  ],
+  "values": {
+   "torches": 0,
+   "place": "the Drowned Chapel",
+   "weather": "Fog",
+   "bell_rung": true
+  },
+  "facts": [
+   "The tide answers lies",
+   "The bell remembers"
+  ],
+  "characters": [
+   {
+    "id": "c-ione",
+    "name": "Ione",
+    "facts": [
+     "Keeps the ferry"
+    ]
+   }
+  ],
+  "turns": 11,
+  "log": [
+   {
+    "rev": 1,
+    "kind": "define",
+    "at": "2026-12-14T09:00:00.000Z",
+    "note": "World created",
+    "digestAfter": "d6816ce5295dd52706ad8728dc4107bae92637ca57a0b8c2318b57858bfa08ef",
+    "hash": "d1ca03d0f5bda7a04405b031294daf3d0b62806f2e4dce4cf08738878bada168"
+   },
+   {
+    "rev": 2,
+    "kind": "turn",
+    "at": "2026-12-14T09:01:00.000Z",
+    "proposalId": "p-6a90730380d203fa67fec90e",
+    "action": "I cross the causeway at low water; Torches -1",
+    "narration": "I cross the causeway at low water",
+    "changes": [
+     {
+      "field": "torches",
+      "label": "Torches",
+      "from": 3,
+      "to": 2
+     }
+    ],
+    "factsAdded": [],
+    "rolls": [],
+    "digestBefore": "d6816ce5295dd52706ad8728dc4107bae92637ca57a0b8c2318b57858bfa08ef",
+    "digestAfter": "563b79685e0df6b2974997ae9ddc0d2ffa8d693d3eeec64f7ac66379bca027cd",
+    "turn": 1,
+    "hash": "0b12888951f86a427f092a189dad77b87c18dfd37be7991f088aa89b36b0fc4c"
+   },
+   {
+    "rev": 3,
+    "kind": "turn",
+    "at": "2026-12-14T09:02:00.000Z",
+    "proposalId": "p-82da86513035594464ca9aca",
+    "action": "go to the Drowned Chapel",
+    "narration": "",
+    "changes": [
+     {
+      "field": "place",
+      "label": "Place",
+      "from": "The Salt Stair",
+      "to": "the Drowned Chapel"
+     }
+    ],
+    "factsAdded": [],
+    "rolls": [],
+    "digestBefore": "563b79685e0df6b2974997ae9ddc0d2ffa8d693d3eeec64f7ac66379bca027cd",
+    "digestAfter": "8153b510ba5a17305a13a1358ac9cc51606447d41e65eceb4c356b7590f97974",
+    "turn": 2,
+    "hash": "2a5696daac295c19b4621145348c335c964d102886b9b8e85d7caa0553e742e7"
+   },
+   {
+    "rev": 4,
+    "kind": "turn",
+    "at": "2026-12-14T09:03:00.000Z",
+    "proposalId": "p-65738fa2886f62fcebeab789",
+    "action": "fact: The tide answers lies",
+    "narration": "",
+    "changes": [],
+    "factsAdded": [
+     "The tide answers lies"
+    ],
+    "rolls": [],
+    "digestBefore": "8153b510ba5a17305a13a1358ac9cc51606447d41e65eceb4c356b7590f97974",
+    "digestAfter": "87f2b2bd8a22b88df84343829de7a47fa0fc881a1a6b066776829db7ed75387c",
+    "turn": 3,
+    "hash": "2d3b5380718a932fe9700abf1c2ef673c56e1ce223c9c18437f2432b3c56b94d"
+   },
+   {
+    "rev": 5,
+    "kind": "turn",
+    "at": "2026-12-14T09:04:00.000Z",
+    "proposalId": "p-5e916a40869340a4edd3c990",
+    "action": "roll d20 vs 12 then Torches +2 else Weather = Storm",
+    "narration": "",
+    "changes": [
+     {
+      "field": "weather",
+      "label": "Weather",
+      "from": "Clear",
+      "to": "Storm"
+     }
+    ],
+    "factsAdded": [],
+    "rolls": [
+     {
+      "expr": "1d20",
+      "dice": [
+       5
+      ],
+      "mod": 0,
+      "total": 5,
+      "vs": 12,
+      "outcome": "failure"
+     }
+    ],
+    "digestBefore": "87f2b2bd8a22b88df84343829de7a47fa0fc881a1a6b066776829db7ed75387c",
+    "digestAfter": "db6355070a80feae5666c0fdfbd9121f396fed4ba64b4574c692b611c21edf06",
+    "turn": 4,
+    "hash": "02cbc5455eeb4911d07e2ee9997cef9308fdc459ee5de1ec9cf6fe8484c59967"
+   },
+   {
+    "rev": 6,
+    "kind": "turn",
+    "at": "2026-12-14T09:05:00.000Z",
+    "proposalId": "p-f14c41f8fc2cd367b8e57c0f",
+    "action": "Ione unties the boat; Torches -1",
+    "narration": "Ione unties the boat",
+    "changes": [
+     {
+      "field": "torches",
+      "label": "Torches",
+      "from": 2,
+      "to": 1
+     }
+    ],
+    "factsAdded": [],
+    "rolls": [],
+    "digestBefore": "db6355070a80feae5666c0fdfbd9121f396fed4ba64b4574c692b611c21edf06",
+    "digestAfter": "4d2ff7490fd60216ba9e888ffac146fe091a91ff58108b3f4ddc2cdcb32f2b27",
+    "turn": 5,
+    "hash": "8694e3c6bd3c09abb23c09d92ed7eac5e0601720677d237904e49840822f084c"
+   },
+   {
+    "rev": 7,
+    "kind": "turn",
+    "at": "2026-12-14T09:06:00.000Z",
+    "proposalId": "p-c135e36b1590f9b48d6a25ef",
+    "action": "toggle Bell rung",
+    "narration": "",
+    "changes": [
+     {
+      "field": "bell_rung",
+      "label": "Bell rung",
+      "from": false,
+      "to": true
+     }
+    ],
+    "factsAdded": [],
+    "rolls": [],
+    "digestBefore": "4d2ff7490fd60216ba9e888ffac146fe091a91ff58108b3f4ddc2cdcb32f2b27",
+    "digestAfter": "7542bd40497bc502e1aeba5ef892b4304de12c9623b44d3c7b0b1390d59bd46a",
+    "turn": 6,
+    "hash": "2753510647cc615fc94fe400e5447ff23cd8b541396111324c18db5d1930ed94"
+   },
+   {
+    "rev": 8,
+    "kind": "turn",
+    "at": "2026-12-14T09:07:00.000Z",
+    "proposalId": "p-63b8606f0f91bacb684a40fc",
+    "action": "Weather becomes Fog",
+    "narration": "",
+    "changes": [
+     {
+      "field": "weather",
+      "label": "Weather",
+      "from": "Storm",
+      "to": "Fog"
+     }
+    ],
+    "factsAdded": [],
+    "rolls": [],
+    "digestBefore": "7542bd40497bc502e1aeba5ef892b4304de12c9623b44d3c7b0b1390d59bd46a",
+    "digestAfter": "0c3532cc796aae19e8e267a9e40b8822cd80cbf3c202ce43a3a393d807cbe08a",
+    "turn": 7,
+    "hash": "9940b0f58d6ab772464709b85201110f4b5718e3eb1f6685e499b034d92f3062"
+   },
+   {
+    "rev": 9,
+    "kind": "turn",
+    "at": "2026-12-14T09:08:00.000Z",
+    "proposalId": "p-8138f7d66ef89816f8ce15af",
+    "action": "roll 2d6+1",
+    "narration": "",
+    "changes": [],
+    "factsAdded": [],
+    "rolls": [
+     {
+      "expr": "2d6+1",
+      "dice": [
+       1,
+       1
+      ],
+      "mod": 1,
+      "total": 3
+     }
+    ],
+    "digestBefore": "0c3532cc796aae19e8e267a9e40b8822cd80cbf3c202ce43a3a393d807cbe08a",
+    "digestAfter": "0c3532cc796aae19e8e267a9e40b8822cd80cbf3c202ce43a3a393d807cbe08a",
+    "turn": 8,
+    "hash": "4d31b7ccb00879ea2318c42a88c35a5af70ff290e2c25a69011f784e1958a39b"
+   },
+   {
+    "rev": 10,
+    "kind": "turn",
+    "at": "2026-12-14T09:09:00.000Z",
+    "proposalId": "p-b57e424b0a2bd94ba7099cae",
+    "action": "spend 1 Torches; the dark comes back",
+    "narration": "the dark comes back",
+    "changes": [
+     {
+      "field": "torches",
+      "label": "Torches",
+      "from": 1,
+      "to": 0
+     }
+    ],
+    "factsAdded": [],
+    "rolls": [],
+    "digestBefore": "0c3532cc796aae19e8e267a9e40b8822cd80cbf3c202ce43a3a393d807cbe08a",
+    "digestAfter": "1715b5234423a2509983a709d512ccb4a7e2911ca50859b1a28034153da97bc0",
+    "turn": 9,
+    "hash": "8d88cc0f6ea8661572f69e41b9b1e7c41be0e6fdab1ea0b7a6c694145b096c51"
+   },
+   {
+    "rev": 11,
+    "kind": "turn",
+    "at": "2026-12-14T09:10:00.000Z",
+    "proposalId": "p-819acf7eab65de6018c489e9",
+    "action": "return to The Salt Stair",
+    "narration": "",
+    "changes": [
+     {
+      "field": "place",
+      "label": "Place",
+      "from": "the Drowned Chapel",
+      "to": "The Salt Stair"
+     }
+    ],
+    "factsAdded": [],
+    "rolls": [],
+    "digestBefore": "1715b5234423a2509983a709d512ccb4a7e2911ca50859b1a28034153da97bc0",
+    "digestAfter": "c0b18e3d588d21c316ad9f974b63a457aec658e0993a33b5bc26f6aa8af1bda3",
+    "turn": 10,
+    "hash": "4788e804a4e628451c769aa5ca62cb7a2bd45bac4775e5dd0a521db4b697acb2"
+   },
+   {
+    "rev": 12,
+    "kind": "undo",
+    "at": "2026-12-14T09:11:00.000Z",
+    "undoes": 11,
+    "action": "return to The Salt Stair",
+    "changes": [
+     {
+      "field": "place",
+      "label": "Place",
+      "from": "The Salt Stair",
+      "to": "the Drowned Chapel"
+     }
+    ],
+    "factsRemoved": [],
+    "digestBefore": "c0b18e3d588d21c316ad9f974b63a457aec658e0993a33b5bc26f6aa8af1bda3",
+    "digestAfter": "1715b5234423a2509983a709d512ccb4a7e2911ca50859b1a28034153da97bc0",
+    "hash": "cf27c6c97381224915b6fbc0bfa6c323856896750ad6ce77f9722aba03f7c3fd"
+   },
+   {
+    "rev": 13,
+    "kind": "turn",
+    "at": "2026-12-14T09:12:00.000Z",
+    "proposalId": "p-2675321b6abde659a4ff5841",
+    "action": "fact: The bell remembers",
+    "narration": "",
+    "changes": [],
+    "factsAdded": [
+     "The bell remembers"
+    ],
+    "rolls": [],
+    "digestBefore": "1715b5234423a2509983a709d512ccb4a7e2911ca50859b1a28034153da97bc0",
+    "digestAfter": "0de6aecf60d44d61bd41e105cd222fce9b20c362c1fe6cfee33dbefc39385b25",
+    "turn": 11,
+    "hash": "059b538a3c251a33829e081d239423f112615fa802fd12044548b8705c60f6c0"
+   }
+  ]
+ }
+}
