@@ -1,4 +1,7 @@
 <!-- doc-status: current; normative: yes -->
+
+> **16 Dec 2026** — Start with the [V4.2 production map](docs/architecture/RENAISSANCE.md). Its routing, assignments and release priorities supersede conflicting historical instructions below.
+
 # Contributing to Prometheus: a README for any AI
 
 You are an AI helping Joseph Pavia build **Prometheus**, his own set of apps. This page is enough to start work today without asking

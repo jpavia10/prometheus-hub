@@ -1,4 +1,7 @@
 <!-- doc-status: current; normative: yes -->
+
+> **16 Dec 2026** — Start with the [V4.2 production map](architecture/RENAISSANCE.md). Its routing, assignments and release priorities supersede conflicting historical instructions below.
+
 # The Prometheus layout (Claude, 2026-11-05)
 
 Owner, 2026-11-05: "make the file structure of the prometheus project and another file structure for each of the pillars so it mimics the titans ai collab layout ... Predictable homework assignments. I can ask do you have homework and it checks each folder for each pillar ... Separate the ais and make sure theres a readme and all necessary instruction files. Compartmentalization will create file redundancy but its better for long term development."

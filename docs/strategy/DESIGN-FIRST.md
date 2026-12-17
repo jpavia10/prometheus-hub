@@ -1,4 +1,7 @@
 <!-- doc-status: current; normative: yes (for every AI, every queue, every homework generator, in every repo of the ecosystem) -->
+
+> **16 Dec 2026** — Start with the [V4.2 production map](../architecture/RENAISSANCE.md). Its routing, assignments and release priorities supersede conflicting historical instructions below.
+
 # Design first: the owner's strategic redirection (Joseph, 12 Dec 2026)
 
 This page is the authority for what gets built in the Prometheus ecosystem (prometheus-hub, titan-reliquary, midas-ledger) from

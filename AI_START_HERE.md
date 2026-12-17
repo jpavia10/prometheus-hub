@@ -1,4 +1,7 @@
 <!-- doc-status: current; normative: yes -->
+
+> **16 Dec 2026** — Start with the [V4.2 production map](docs/architecture/RENAISSANCE.md). Its routing, assignments and release priorities supersede conflicting historical instructions below.
+
 # Prometheus: start here (any AI, every pillar)
 
 > **DESIGN FIRST (Joseph, 12 Dec 2026):** read `docs/strategy/DESIGN-FIRST.md` before any homework. Quality over quantity, depth over breadth, experience over statistics, working implementations over promises. Homework is now a few substantial creative commissions, not a quota: no AI is kept loaded to a number, low-value tasks are suspended (not deleted, and work you already delivered keeps its credit). Visual work counts only with real browser screenshots, before and after, on phone and desktop, and a preview he can open (push to a `lab/`, `astra/`, `carbon/`, `neon/` or `duet/` branch and the screenshots are taken for you; they show on https://jpavia10.github.io/prometheus-hub/review/).
