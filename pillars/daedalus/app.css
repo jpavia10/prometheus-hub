@@ -1,0 +1,46 @@
+/* Daedalus · Workshop: device cards, a dossier with its facts, and a timeline of services. */
+#app { scroll-margin-top: 84px; }
+.da-pane { display: grid; gap: 14px; margin-top: 14px; }
+.da-h { font-size: 1.05rem; margin: 0 0 8px; }
+.da-bar { padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+.da-bar p { margin: 0; }
+.da-list, .da-found { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.da-card { width: 100%; display: grid; gap: 4px; text-align: left; padding: 14px 16px; color: inherit; font: inherit; cursor: pointer; border: 1px solid rgba(255, 255, 255, .1); }
+.da-card:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.da-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.da-card b { font-size: 1.02rem; overflow-wrap: anywhere; }
+.da-card .fine { margin: 0; overflow-wrap: anywhere; }
+.da-kind { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.da-pill { justify-self: start; display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: .75rem; background: rgba(255, 176, 168, .16); color: #ffd2cc; vertical-align: middle; }
+.da-card .da-pill { margin-left: 0; }
+.da-pill.ok { background: rgba(140, 230, 160, .16); color: #c8f5d3; }
+.da-form { padding: 14px 16px; display: grid; gap: 10px; }
+.da-fields { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.da-fields .wide { grid-column: 1 / -1; }
+.da-fields [hidden] { display: none; }
+.da-nocred { margin: 0; }
+.da-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.da-dossier { display: grid; gap: 14px; }
+.da-dhead { padding: 14px 16px; display: grid; gap: 10px; }
+.da-dhead #da-back { justify-self: start; }
+.da-name { margin: 0; font-size: 1.3rem; overflow-wrap: anywhere; }
+.da-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: .92rem; }
+.da-facts dt { opacity: .7; }
+.da-facts dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .da-facts { grid-template-columns: 1fr; } .da-facts dd { margin-bottom: 6px; } }
+.da-notes { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.da-timeline { padding: 14px 16px; }
+.da-events { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); display: grid; gap: 12px; }
+.da-ev { position: relative; display: grid; grid-template-columns: 7.5em 7em 1fr auto; gap: 10px; align-items: start; }
+.da-ev::before { content: ""; position: absolute; left: -21px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+@media (max-width: 560px) { .da-ev { grid-template-columns: 1fr auto; } .da-ev .da-date, .da-ev .da-type { grid-column: 1; } .da-evmain { grid-column: 1; } }
+.da-date { font-variant-numeric: tabular-nums; opacity: .8; font-size: .88rem; }
+.da-type { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.da-type.repair, .da-type.warranty { color: #ffd2cc; } .da-type.update { color: #cfeeff; } .da-type.retired { color: #c9c3b6; }
+.da-evmain { display: grid; gap: 2px; min-width: 0; }
+.da-evmain p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.da-searchlab { flex-basis: 100%; font-weight: 600; }
+.da-search { flex: 1 1 260px; font: inherit; color: inherit; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); border-radius: 10px; padding: 10px 12px; }
+.da-room { margin-right: 8px; }
+.da-undo { position: fixed; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: rgba(12, 14, 24, .96); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
+@media (pointer: coarse) { .da-acts .btn, .da-ev .btn { min-height: 44px; min-width: 44px; } }

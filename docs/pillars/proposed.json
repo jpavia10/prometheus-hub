@@ -5,34 +5,6 @@
   "source": "hub_chatgpt_C1-preflight_20261212-1758 (sha256 fac13698...), corrected by Claude",
   "pillars": [
     {
-      "id": "daedalus",
-      "name": "Daedalus Workshop",
-      "shortName": "Technology",
-      "what": "Maintain and explore personal computing and electronics.",
-      "repo": "",
-      "home": "pillars/daedalus",
-      "route": "pillars/daedalus/",
-      "live": "",
-      "category": "homestead",
-      "state": "proposed",
-      "look": "prometheus",
-      "hostingType": "local",
-      "dataOwner": "daedalus",
-      "manifestPath": "pillars/daedalus/pillar.json",
-      "visualIdentity": {
-        "hue": 62,
-        "icon": "chip",
-        "look": "prometheus"
-      },
-      "signatureComponent": "pillars/daedalus/stage.js",
-      "searchEnabled": false,
-      "eventPublishingEnabled": false,
-      "protectionLevel": "private_local",
-      "dependencies": [],
-      "placeholderRoute": "pillars/daedalus/",
-      "implementationStatus": "placeholder"
-    },
-    {
       "id": "chronicle",
       "name": "Chronicle · Life Story",
       "shortName": "Life story",
@@ -209,6 +181,14 @@
       "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
       "to": "pillars.json + deck/pillars.js",
       "firstWorkflow": "Sequence a local exhibition, walk it full-screen and reopen the saved order."
+    },
+    {
+      "id": "daedalus",
+      "date": "2026-12-17",
+      "by": "claude",
+      "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
+      "to": "pillars.json + deck/pillars.js",
+      "firstWorkflow": "Inspect a device, associate a service event and recover its history without credentials."
     }
   ]
 }

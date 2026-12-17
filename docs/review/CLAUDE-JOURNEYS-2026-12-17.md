@@ -191,6 +191,25 @@ are kept apart: nothing here is owner-accepted yet.
   in Archimedes' comparison (live) and Orpheus' empty queue and fixed in `e8ec56d3`; every walk now checks for it.
 - **Not done:** rooms with more than one work on a wall; zoom inside the walk.
 
+## 11 · Daedalus: the workshop (ninth placeholder promoted)
+
+- **Route:** `pillars/daedalus/`. Devices with make, model, serial, place, purchase and warranty; a dossier that adds up
+  the age, warranty state, the version it runs and the last service, with its history newest first; services (set up,
+  update with its version, repair, battery, reset, warranty claim, check, note) logged against a device; retire (history kept,
+  "Retired" logged) and bring back ("Back in use" logged); find any device by every word of a search across name, make, model,
+  serial and place, retired ones too. No credentials: any field naming a password, PIN, Wi-Fi key, API key, token or recovery
+  code with a value, a private key, an access key or a long unbroken token is refused with the reason; imports pass the
+  same check. Export `daedalus-ledger/1`. Room: the mechanical bird `#devices`, the mill gearing `#service`, the parts tray
+  `#history`.
+- **Exercised** (`tools/review/daedalus_journey.mjs`, 390×844 with touch and reduced motion, 1366×900): the mechanical bird
+  → add "Hall router" with a note holding "wifi password: hunter22" → refused with the reason → saved without it (the
+  password is nowhere in storage) → the mill gearing → an update without its version refused → update 1.1.4 and a repair →
+  dossier: runs 1.1.4, last service the update, age and warranty ended → retire → the device list empties → the parts tray
+  lists it as retired → "2231 77" finds it → brought back with its 3 events → reload on its dossier → remove and undo an
+  event → export (no password) → offline reload. 0 page errors.
+- **Fixed while walking:** retiring counted as the last service.
+- **Not done:** attaching a receipt or manual (Records holds documents); reminders for checks.
+
 ## Next
 
-The next reserved destinations in DELIVERY order: daedalus, ambrosia, demeter, artemis, chronicle, one working first workflow each.
+The next reserved destinations in DELIVERY order: ambrosia, demeter, artemis, chronicle, one working first workflow each.

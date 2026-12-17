@@ -1,3 +1,7 @@
+## [2026-12-17] Claude — V4.2 journeys: Daedalus replaces its placeholder (devices and their service histories, never a credential)
+
+- `pillars/daedalus/`: devices with a dossier (age, warranty, version, last service), services logged against them, retire and bring back with history, find by any part of a serial; anything that looks like a password, PIN, key or token is refused, imports too. Unit `daedalus-devices.test.mjs` (6), walk `tools/review/daedalus_journey.mjs`, 0 errors. Handoff section 11.
+
 ## [2026-12-17] Claude — V4.2 journeys: Aesthetica replaces its placeholder (your pictures as exhibitions, walked full screen)
 
 - `pillars/aesthetica/`: pictures from this device stay in this browser; wall labels; titled exhibitions in your order; a full-screen walk that reopens where it stopped. Unit `aesthetica-exhibit.test.mjs` (4), walk `tools/review/aesthetica_journey.mjs`, 0 errors. Handoff section 10. Also fixed: Archimedes' comparison printed "null" (live), Orpheus' empty queue likewise; every walk now checks.

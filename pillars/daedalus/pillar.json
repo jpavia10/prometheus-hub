@@ -1,17 +1,71 @@
 {
   "manifest": 1,
   "id": "daedalus",
-  "name": "Daedalus Workshop",
-  "state": "proposed",
-  "implementationStatus": "placeholder",
+  "name": "Daedalus · Workshop",
+  "state": "live",
   "route": "pillars/daedalus/",
-  "mission": "Maintain and explore personal computing and electronics.",
-  "signature": "Reserved: The workbench",
-  "owns": [],
+  "group": "homestead",
+  "hue": 62,
+  "mission": "The devices in the house and everything done to them: inspect a device (make, model, serial, where it is, age, warranty, the version it runs), log each update, repair, battery or reset against it, and find a device's whole history again by any part of its name or serial, retired ones included. No credential is ever kept: text that looks like a password, PIN, key or token is refused.",
+  "signature": "The gear train: a cog for each device in use, larger for a longer history, lit brass when serviced this month; retired cogs rest at the side.",
+  "owns": [
+    "prometheus.daedalus.devices",
+    "prometheus.daedalus.events"
+  ],
   "reads": [],
   "publishes": [],
   "search": [],
-  "commands": [],
-  "records": [],
+  "commands": [
+    {
+      "id": "devices",
+      "label": "Devices in the house",
+      "open": "#devices",
+      "words": [
+        "device",
+        "devices",
+        "router",
+        "laptop",
+        "gadget"
+      ]
+    },
+    {
+      "id": "log-service",
+      "label": "Log a device service",
+      "open": "#service",
+      "words": [
+        "service",
+        "repair",
+        "update",
+        "firmware",
+        "battery"
+      ]
+    },
+    {
+      "id": "device-history",
+      "label": "Find a device's history",
+      "open": "#history",
+      "words": [
+        "serial",
+        "warranty",
+        "history",
+        "retired",
+        "find"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "collection": "device",
+      "key": "prometheus.daedalus.devices",
+      "kind": "device",
+      "title": "name"
+    },
+    {
+      "collection": "service",
+      "key": "prometheus.daedalus.events",
+      "kind": "device service",
+      "title": "what"
+    }
+  ],
   "events": []
 }

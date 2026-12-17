@@ -3201,8 +3201,8 @@
       "district": "foundry-quarter",
       "formerDistrict": "Foundry Works",
       "description": "Maintain and explore personal computing and electronics.",
-      "route": null,
-      "routeSource": "unassigned",
+      "route": "pillars/daedalus/",
+      "routeSource": "V4.2 promotion (FX-20261216-CLAUDE-JOURNEYS)",
       "emblem": "Emblems/pillar-daedalus.svg",
       "path": "M10 2h4l1 4 4-1 2 3-3 4 3 4-2 3-4-1-1 4h-4l-1-4-4 1-2-3 3-4-3-4 2-3 4 1Zm6 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z",
       "landmark": "Mechanism workshop",
@@ -3267,12 +3267,11 @@
       "interior": {
         "id": "interior/daedalus",
         "image": null,
-        "firstAction": "Choose a device or system from the bench.",
+        "firstAction": "Add a device and log its first service.",
         "review": {
           "status": "pending"
         }
-      },
-      "placeholderRoute": "pillars/daedalus/"
+      }
     },
     "atlas": {
       "id": "atlas",
