@@ -1,0 +1,190 @@
+// Anchors in the original painting's coordinate system. Uncharted surfaces stay dry.
+// Water is sampled from the current plate. All fire, spray and sparks are procedural.
+const sites = {
+  city: {
+    fires:[[96,1123,110,100],[726,915,7,12],[788,902,6,11],[867,914,7,12]],
+    lamps:[[256,1073,5],[640,1216,7],[2761,851,5],[1513,969,3],[1801,990,3]],
+    water:[
+      [1056,1302,1080,60,'M1056 1302H2136V1362H1056Z'],
+      [1090,1387,1050,61,'M1100 1394H1390L1416 1432H1480L1495 1394H2130L2123 1448H1150Z'],
+      [895,1070,408,220,'M895 1225L963 1182L980 1162L1034 1171L1044 1213L1089 1220L1117 1164L1151 1146L1249 1150L1292 1205L1282 1270L1121 1290L994 1264Z'],
+      [2580,414,316,155,'M2580 416H2800L2784 453L2814 470H2896V548L2770 533L2750 485L2650 470Z'],
+      [1840,957,760,328,'M1840 1160L1910 1140L1970 1210L1995 1270L1860 1278Z M2374 993L2447 985L2470 1070L2395 1118Z M2500 980L2590 965L2550 1015H2500Z']
+    ],
+    smoke:[[1381,785,126,-85],[1425,769,163,-100],[1470,763,190,-112]]
+  },
+  "civic-forum":{
+    lamps:[[270,396,3],[376,394,2.5],[416,394,2],[789,339,3],[1153,422,3],[1202,412,3],[1231,423,3],[1444,680,4],[1380,725,4],[1220,849,6]],
+    jets:[[699,549,687,592,2.6],[758,551,772,588,2.7],[670,552,659,584,1.8]],
+    water:[
+      [620,577,200,19,'M620 585Q632 580 666 580L666 590Q708 598 760 590L760 580Q804 575 816 584Q798 597 696 595Q628 594 620 585Z'],
+      [1542,227,232,117,'M1544 230H1774V339L1732 337L1738 319L1750 304L1727 270L1699 301L1706 316L1710 337L1638 335L1600 307L1546 292L1542 261L1583 256L1568 243L1544 241Z',1634]
+    ]
+  },
+  theatre:{fires:[[610,445,11,17],[648,426,15,23],[785,412,16,26],[881,464,14,20],[934,431,15,23]],
+    water:[[1270,390,450,220,'M1272 526L1449 439L1497 466L1530 422L1585 394L1690 407L1620 479L1550 501L1470 550L1378 552L1350 595Z']]},
+  "foundry-quarter":{fires:[[535,525,34,24],[631,535,6,8]],lamps:[[473,470,4],[580,431,3]],
+    smoke:[[458,94,95,-92],[512,85,146,-78],[605,89,135,-92]],
+    water:[[700,717,1074,170,'M711 789L928 750L941 769L1050 784L1066 846L1129 834L1144 787L1200 790L1222 867L1265 862L1330 739L1530 763L1774 758V887H700Z']]},
+  acropolis:{flows:[[1612,335,1627,411,12],[1623,412,1667,464,26],[1665,464,1744,505,15]],lamps:[[722,261,3],[792,266,3],[1111,265,3]]},
+  "old-town":{jets:[[1731,598,1719,643,4]],water:[[1450,625,324,64,'M1450 654L1535 641L1540 655L1575 666L1593 637L1679 628L1774 648L1740 663L1654 679L1543 666Z']]},
+  harbor:{water:[[860,362,914,525,'M891 533L1050 513L1155 493L1212 522L1247 559L1523 542L1600 483L1583 412L1774 367V887H1260L1246 814L1099 760L1014 739L981 652L895 625Z',1657]]},
+  "hearth-district":{fires:[[1161,684,21,16]],smoke:[[306,137,75,-126],[653,147,122,-110]]}
+};
+const {sin,cos,PI,min,max,floor}=Math;
+const fract=x=>x-floor(x);
+const random=i=>fract(sin(i*164.43+72.2)*8742.36);
+function glow(c,x,y,r,color,alpha){
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);g.addColorStop(1,'rgba(255,111,16,0)');
+  c.globalAlpha=min(1,max(0,alpha));c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);
+}
+// A small scalar field travels upward. Cooler eddies cut channels between hot plumes.
+function flameTexture(){
+  const tile=document.createElement("canvas"), w=tile.width=68,h=tile.height=80;
+  const ctx=tile.getContext("2d"),pixels=ctx.createImageData(w,h);
+  const grid=Float32Array.from({length:4096},(_,i)=>random(i)-0.5);
+  const at=(x,y)=>grid[(x&63)+((y&63)<<6)];
+  function noise(x,y){
+    let i=floor(x),j=floor(y),a=x-i,b=y-j;
+    a*=a*(3-2*a);b*=b*(3-2*b);
+    return (1-b)*((1-a)*at(i,j)+a*at(i+1,j))+b*((1-a)*at(i,j+1)+a*at(i+1,j+1));
+  }
+  return t=>{
+    const d=pixels.data;
+    for(let y=0,k=0;y<h;y++){
+      const z=1-y/h, v=y*.061+t*6.4, drift=z*(.19*sin(t*4-z*6)+.18);
+      for(let x=0;x<w;x++,k+=4){
+        const u=x*.114, warp=noise(u,v);
+        const a=(x/w-.5)*2-drift+warp*.56;
+        const heat=1.06-z*1.2-a*a*1.36+warp*.49+.52*noise(u*1.7+warp,v*1.5)+.21*noise(u*3,v*3.1);
+        d[k]=255; d[k+1]=62+heat*298; d[k+2]=max(0,(heat-.38)*370);
+        d[k+3]=min(230,max(0,(heat-.03)*665))*min(1,y/9,(h-y)/12,x/6,(w-x)/6);
+      }
+    }
+    ctx.putImageData(pixels,0,0);return tile;
+  };
+}
+function fire(c,t,texture,[x,y,w,h]){
+  const p=x+t*8,f=.78+.15*sin(p)+.09*sin(p*2.37)+.06*cos(p*3.45);
+  glow(c,x,y-h*.3,w*1.55,'#ff9e32',.41*f);
+  c.globalAlpha=.9;c.drawImage(texture,x-w*.58,y-h*(1.18+.14*sin(p)),w*1.16,h*(1.28+.14*sin(p)));
+  c.globalCompositeOperation='lighter';
+  for(let i=0;i<(w>40?17:5);i++){
+    const a=fract(t*(.55+random(i)) + random(x+i)),r=(.32+random(i+9))*min(1.45,w*.07);
+    c.fillStyle=i%3?'#ff8419':'#ffdda1';c.globalAlpha=.88*sin(PI*a);
+    c.fillRect(x+w*((random(i+2)-.5)*.88+a*(.19+.12*sin(7*a+i))),y-h*(.23+a*1.34),r,r*(1+a));
+  }
+  c.globalCompositeOperation='source-over';
+}
+function stream(c,t,[x,y,X,Y,w],cascade=false){
+  const dx=X-x,dy=Y-y;
+  for(let i=0;i<(cascade?22:9);i++){
+    const r=random(i+x),offset=(r-.5)*w;
+    c.beginPath();
+    for(let j=0;j<=16;j++){
+      const a=j/16;
+      c.lineTo(x+offset+dx*a+sin(t*11-a*5+i)*a*w*.10,y+dy*(cascade?.42*a+.58*a*a:a*a));
+    }
+    c.strokeStyle=i%3?'#fff7dc':'#84b6d6';c.globalAlpha=.15+.15*r;c.lineWidth=cascade?1.45:.65;c.stroke();
+    const q=fract(t*(1.5+r)+i*.64),u=q*q;
+    c.fillStyle='#fff';c.globalAlpha=.65*sin(q*PI);
+    c.fillRect(x+dx*q+offset,y+dy*(cascade?.42*q+.58*u:u),.9,1.7+3.3*q);
+    const b=fract(t*2.4+r);
+    c.globalAlpha=(1-b)*.76;c.fillRect(X+(r-.5)*w*(1+b*4),Y-4*b*(1-b)*(2+i%5),1.15,1.3);
+  }
+  for(let i=0;i<3;i++){
+    const a=fract(t*.97+i/3);
+    c.beginPath();c.ellipse(X,Y,1+12*a,1+1.7*a,0,0,2*PI);c.globalAlpha=.7*(1-a);c.strokeStyle='#fff5d7';c.lineWidth=.83;c.stroke();
+  }
+}
+function surface(c,t,plate,sx,sy,[x,y,w,h,path,sun]){
+  c.save();c.clip(path);
+  // Cross waves move the reflected detail without dragging the shore or hulls.
+  const step=h>200?3:1;
+  c.globalAlpha=.83;
+  for(let i=0;i<h;i+=step){
+    const k=i+y, a=sin(.35*k+3*t)+.6*cos(.21*k-2*t);
+    const dy=sin(.18*k+2.4*t)*min(1.75,h/24);
+    c.drawImage(plate,(x+a*1.8)*sx,(y+i+dy)*sy,w*sx,step*sy,x,y+i,w,step+.25);
+  }
+  const n=min(680,Math.ceil(w*h/132));
+  for(let i=0;i<n;i++){
+    const a=random(i),b=random(900+i),phase=t*(1.3+a*2)+i*91;
+    const px=x+w*b+sin(phase*.33)*4,py=y+h*a+sin(phase)*.8;
+    const lit=sun&&Math.abs(px-sun)<10+36*a;
+    c.fillStyle=lit?'#fff4b3':i%4?'#ffedc5':'#91daff';
+    c.globalAlpha=(lit?.84:.43)*max(0,cos(phase))**4;
+    c.fillRect(px,py,1+random(i+34)*(lit?16:8),.5+a*.8);
+  }
+  c.restore();
+}
+function smoke(c,t,[x,y,dx,dy]){
+  for(let i=0;i<18;i++){
+    const a=fract(t*.17+i/18), r=7+a*33;
+    const u=x+dx*a**1.44+sin(8*a+t)*r*.29,v=y+dy*a;
+    const g=c.createRadialGradient(u,v,0,u,v,r);g.addColorStop(0,'#dae1eb');g.addColorStop(1,'#cbd2e000');
+    c.fillStyle=g;c.globalAlpha=.115*(1-a);c.fillRect(u-r,v-r,r*2,r*2);
+  }
+}
+export function mountScene(container,{profile,world,signal,assets}){
+  const c=assets.layer.getContext('2d'),canvas=assets.layer;
+  if(!c)throw Error('Canvas unavailable');
+  const site=sites[profile.id]||{}, [W,H]=profile.logicalSize;
+  const water=(site.water||[]).map(([x,y,w,h,path,sun])=>[x,y,w,h,new Path2D(path),sun]);
+  const makeFire=site.fires?.length?flameTexture():null;
+  let raf=0,paused=false,dead=false,last=-100,epoch=null;
+  const stop=()=>{cancelAnimationFrame(raf);raf=0;};
+  function draw(now){
+    raf=0;
+    if(dead||paused||document.hidden)return;
+    const info=assets.readView(),s=world.snapshot();
+    if(!info||!info.show||!s)return;
+    const {view:v,w,h,plate,reduced}=info;
+    const ratio=min(devicePixelRatio||1,2,Math.sqrt(2300000/(w*h)));
+    const cw=Math.round(w*ratio),ch=Math.round(h*ratio);
+    if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
+    c.resetTransform();c.clearRect(0,0,cw,ch);
+    const moving=!reduced&&s.motionAllowed&&s.mode!=='work'&&s.ambience!=='off'&&!navigator.connection?.saveData;
+    container.dataset.motion=moving?'on':'off';container.dataset.variant=s.variant;
+    if(!moving||!plate?.naturalWidth){epoch=null;return;}
+    if(epoch===null)epoch=now;
+    const t=now/1000;
+    c.save();c.scale(cw/w,ch/h);c.translate(w/2-v.x*v.s,h/2-v.y*v.s);c.scale(v.s,v.s);
+    const visible=(x,y,r)=>Math.abs(x-v.x)<w/(2*v.s)+r&&Math.abs(y-v.y)<h/(2*v.s)+r;
+    for(const zone of water)if(visible(zone[0]+zone[2]/2,zone[1]+zone[3]/2,max(zone[2],zone[3])/2))
+      surface(c,t,plate,plate.naturalWidth/W,plate.naturalHeight/H,zone);
+    for(const jet of site.jets||[])stream(c,t,jet);
+    for(const flow of site.flows||[])stream(c,t,flow,true);
+    for(const plume of site.smoke||[])smoke(c,t,plume);
+    for(const [x,y,r] of site.lamps||[]){
+      const f=.72+.19*sin(x+8*t)+.12*cos(17*t+y)+.06*sin(37*t+x);
+      glow(c,x,y,r*5.6,'#ff9c33',f*(s.variant==='night'?.61:.34));
+      glow(c,x,y,r,'#fffbd7',f);
+    }
+    if(makeFire){
+      const flames=site.fires.filter(([x,y,w,h])=>visible(x,y,max(w,h)*2));
+      if(flames.length){const tile=makeFire(t);for(const f of flames)fire(c,t,tile,f);}
+    }
+    c.restore();
+    const snow=s.variant==='snow', rain=s.variant==='rain';
+    if(snow||rain){
+      c.fillStyle=snow?'#fff':'#cbe2f7';c.globalAlpha=snow?.52:.35;
+      for(let i=0;i<min(900,cw*ch/2100);i++){
+        const r=random(i+81),y=fract(t*(snow?.044:.81)*(r+.65)+random(i+43))*ch;
+        const x=fract(random(i+5)+.04*y/ch+sin(i+t)*.004)*cw;
+        c.fillRect(x,y,1+r,snow?1+r:6+10*r);
+      }
+      c.globalAlpha=1;
+    }
+    canvas.style.opacity=String(min(1,(now-epoch)/450));
+    if(water.length||site.fires||site.jets||site.flows||site.lamps||site.smoke||rain||snow)raf=requestAnimationFrame(tick);
+  }
+  function tick(now){if(now-last>=32){last=now;draw(now);}else raf=requestAnimationFrame(tick);}
+  function project(){stop();draw(performance.now());}
+  const off=world.subscribe(project);
+  function dispose(){if(dead)return;dead=true;stop();off();canvas.width=canvas.height=1;}
+  signal.addEventListener('abort',dispose,{once:true});
+  project();
+  return {project,dispose,pause(){paused=true;stop();},resume(){if(paused){paused=false;project();}}};
+}

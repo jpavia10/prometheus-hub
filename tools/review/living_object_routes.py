@@ -36,6 +36,7 @@ def run(browser, url, width, height):
                     if frag=="#new":page.wait_for_selector("input:visible")
                     elif frag=="#questions":page.wait_for_selector("#questions .qd-route")
                     else:page.locator('.ath-modes [aria-selected="true"]').filter(has_text=frag[1:].title()).wait_for()
+                elif key=="mythos" and frag=="#table":page.wait_for_selector("#my-pane-table .lt")
                 elif frag:page.wait_for_selector(frag)
                 else:page.wait_for_function("document.body.innerText.length>40")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),"horizontal overflow"

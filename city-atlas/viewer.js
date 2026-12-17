@@ -265,7 +265,7 @@ function drawRows(){
  toggle('Slight camera rotation',rotation,v=>rotation=v);
  toggle('Reduce motion',motion,v=>{motion=v;lantern?.project();living?.project()});
  if(!labCandidate&&!params.has('hearth-light')){
-   add(livingEnabled?'Return to original lighting':'Living city','adjust',livingEnabled?'Off':'Explore',()=>{
+   add(livingEnabled?'Turn off city motion and sound':'Living city','adjust',livingEnabled?'Off':'Explore',()=>{
      const url=new URL(location.href);
      url.searchParams.delete('light');
      if(livingEnabled)url.searchParams.set('living','off');else url.searchParams.delete('living');

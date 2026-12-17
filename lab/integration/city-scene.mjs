@@ -1,7 +1,7 @@
 /* Carbon compositor on the real candidate camera, not a second viewer.
    Public decorative layers only. Mount one scene at a time; no private thresholds. */
 import {getSceneProfile} from "../../city-atlas/atmosphere/catalog.mjs";
-import {mountScene} from "../../city-atlas/atmosphere/compositor.mjs";
+import {mountScene} from "../../city-atlas/atmosphere/site-motion.mjs";
 export function scenePolicy(id,allowed=true){
  const p=getSceneProfile(id);
  if(!allowed||!p||p.status==="planned"||p.privacy==="neutral-private-threshold")return {profile:p||null,mount:false};
@@ -46,7 +46,7 @@ export function attachCityScene({host,root,readView,mayRead=()=>true,mount=mount
   style(n,{position:"absolute",inset:"0",overflow:"hidden",pointerEvents:"none"});
   const glass=d.createElement("div"),layer=d.createElement("canvas"),weather=d.createElement("canvas");
   for(const el of [glass,layer,weather])style(el,{position:"absolute",inset:"0",width:"100%",height:"100%",pointerEvents:"none"});
-  style(glass,{mixBlendMode:"multiply"});style(layer,{mixBlendMode:"screen"});style(weather,{mixBlendMode:"screen",height:"200%"});
+  style(glass,{display:"none"});style(weather,{display:"none"});
   for(let i=0;i<2;i++){const shade=d.createElement("div");style(shade,{position:"absolute",inset:"0"});glass.append(shade);}
   n.append(glass,layer,weather);root.insertBefore(n,root.querySelector("#glass")||root.querySelector("#pins")||null);
   host.runtime.interactions.engine.activateScene(profile);root.dataset.sharedAtmosphere="pending";
