@@ -2570,8 +2570,8 @@
       "district": "theatre",
       "formerDistrict": "Riverside Theatre Quarter",
       "description": "Watch, discover and curate moving-image entertainment.",
-      "route": null,
-      "routeSource": "unassigned",
+      "route": "pillars/dionysia/",
+      "routeSource": "V4.2 promotion (FX-20261216-CLAUDE-JOURNEYS)",
       "emblem": "Emblems/pillar-dionysia.svg",
       "path": "M3 4h18v16H3ZM3 8h18M3 16h18M8 4v4m8-4v4M8 16v4m8-4v4M11 10l3 2-3 2Z",
       "landmark": "Red-bannered stage",
@@ -2636,12 +2636,11 @@
       "interior": {
         "id": "interior/dionysia",
         "image": null,
-        "firstAction": "Choose a screening from the theatre program.",
+        "firstAction": "Open a video from this device and press play.",
         "review": {
           "status": "pending"
         }
-      },
-      "placeholderRoute": "pillars/dionysia/"
+      }
     },
     "orpheus": {
       "id": "orpheus",

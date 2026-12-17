@@ -1,12 +1,12 @@
 {
- "built": "2026-12-17T09:38:08Z",
- "checked": "2026-12-17T09:38:08Z",
+ "built": "2026-12-17T09:51:43Z",
+ "checked": "2026-12-17T09:51:43Z",
  "version": 2,
  "today": "2026-12-17",
  "sources": {
   "queues": {
-   "read": 33,
-   "of": 33
+   "read": 34,
+   "of": 34
   },
   "titan_loop": {
    "read": 5,
@@ -562,6 +562,11 @@
    "todo": 0,
    "delivered": 0,
    "by": {}
+  },
+  "Dionysia": {
+   "todo": 0,
+   "delivered": 0,
+   "by": {}
   }
  },
  "minimum": {},
@@ -597,7 +602,8 @@
   "Iris",
   "Academia",
   "Archimedes",
-  "Elysium"
+  "Elysium",
+  "Dionysia"
  ],
  "tasks": [
   {

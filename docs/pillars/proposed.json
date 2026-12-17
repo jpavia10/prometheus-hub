@@ -5,34 +5,6 @@
   "source": "hub_chatgpt_C1-preflight_20261212-1758 (sha256 fac13698...), corrected by Claude",
   "pillars": [
     {
-      "id": "dionysia",
-      "name": "Dionysia Cinema",
-      "shortName": "Cinema",
-      "what": "Watch, discover and curate moving-image entertainment.",
-      "repo": "",
-      "home": "pillars/dionysia",
-      "route": "pillars/dionysia/",
-      "live": "",
-      "category": "mind",
-      "state": "proposed",
-      "look": "prometheus",
-      "hostingType": "local",
-      "dataOwner": "dionysia",
-      "manifestPath": "pillars/dionysia/pillar.json",
-      "visualIdentity": {
-        "hue": 284,
-        "icon": "film",
-        "look": "prometheus"
-      },
-      "signatureComponent": "pillars/dionysia/stage.js",
-      "searchEnabled": false,
-      "eventPublishingEnabled": false,
-      "protectionLevel": "private_local",
-      "dependencies": [],
-      "placeholderRoute": "pillars/dionysia/",
-      "implementationStatus": "placeholder"
-    },
-    {
       "id": "orpheus",
       "name": "Orpheus Music Hall",
       "shortName": "Music",
@@ -269,6 +241,14 @@
       "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
       "to": "pillars.json + deck/pillars.js",
       "firstWorkflow": "Choose a quiet view, control sound and motion, hide UI and restore it without a score."
+    },
+    {
+      "id": "dionysia",
+      "date": "2026-12-17",
+      "by": "claude",
+      "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
+      "to": "pillars.json + deck/pillars.js",
+      "firstWorkflow": "Curate a program, play an owner-selected local clip and recover the playhead."
     }
   ]
 }

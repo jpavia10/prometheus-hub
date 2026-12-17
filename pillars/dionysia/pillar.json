@@ -1,17 +1,71 @@
 {
   "manifest": 1,
   "id": "dionysia",
-  "name": "Dionysia Cinema",
-  "state": "proposed",
-  "implementationStatus": "placeholder",
+  "name": "Dionysia · Theatre",
+  "state": "live",
   "route": "pillars/dionysia/",
-  "mission": "Watch, discover and curate moving-image entertainment.",
-  "signature": "Reserved: The screening room",
-  "owns": [],
+  "group": "mind",
+  "hue": 284,
+  "mission": "A private screening room for your own videos: open clips from this device (kept in this browser, never uploaded), put them in a program with a note for each, play them here and come back to the exact moment you left each one. Export carries the program, never the videos.",
+  "signature": "The velvet circle: curtains around the screen and the program as a filmstrip beneath it, each frame filled as far as you have watched.",
+  "owns": [
+    "prometheus.dionysia.clips",
+    "prometheus.dionysia.order",
+    "prometheus.dionysia.playheads",
+    "prometheus.dionysia.last"
+  ],
   "reads": [],
   "publishes": [],
   "search": [],
-  "commands": [],
-  "records": [],
-  "events": []
+  "commands": [
+    {
+      "id": "resume-program",
+      "label": "Continue the program",
+      "open": "#screen",
+      "words": [
+        "watch",
+        "video",
+        "film",
+        "movie",
+        "resume"
+      ]
+    },
+    {
+      "id": "add-clip",
+      "label": "Add a video",
+      "open": "#open",
+      "words": [
+        "clip",
+        "open",
+        "add",
+        "upload",
+        "file"
+      ]
+    },
+    {
+      "id": "the-program",
+      "label": "The program",
+      "open": "#program",
+      "words": [
+        "program",
+        "playlist",
+        "order",
+        "curate",
+        "cinema"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "collection": "clip",
+      "key": "prometheus.dionysia.clips",
+      "kind": "clip in the program",
+      "title": "title"
+    }
+  ],
+  "events": [],
+  "storage": {
+    "indexedDB": "prometheus-dionysia",
+    "holds": "the video files the owner opened, by fingerprint"
+  }
 }

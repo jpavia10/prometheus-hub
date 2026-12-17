@@ -1,0 +1,36 @@
+/* Dionysia · Theatre: the screen is dark and wide; the program is a list of frames with their place marked. */
+#app { scroll-margin-top: 84px; }
+.dy-pane { display: grid; gap: 14px; margin-top: 14px; }
+.dy-stagebox { padding: 10px; }
+.dy-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 72vh; border-radius: 12px; overflow: hidden; background: #000; display: grid; place-items: center; }
+.dy-video { width: 100%; height: 100%; background: #000; display: block; }
+.dy-video[hidden] { display: none; }
+.dy-empty { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; padding: 20px; text-align: center; }
+.dy-empty[hidden] { display: none; }
+.dy-empty .btn { justify-self: center; }
+.dy-info { padding: 14px 16px; display: grid; gap: 6px; }
+.dy-title { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+.dy-note { margin: 0; overflow-wrap: anywhere; opacity: .9; }
+.dy-meta, .dy-next { margin: 0; }
+.dy-resume { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.dy-resume:empty { display: none; }
+.dy-phead, .dy-empty2 { padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+.dy-phead p, .dy-empty2 p { margin: 0; }
+.dy-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.dy-item { display: grid; grid-template-columns: 168px 1fr; gap: 14px; padding: 12px 14px; }
+@media (max-width: 560px) { .dy-item { grid-template-columns: 1fr; } }
+.dy-item.now { box-shadow: inset 0 0 0 1px var(--accent); }
+.dy-item.missing .dy-thumb { opacity: .4; }
+.dy-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; background: #11151f center / cover no-repeat; border: 1px solid rgba(255, 255, 255, .1); }
+.dy-n { position: absolute; left: 6px; top: 6px; min-width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; background: rgba(0, 0, 0, .65); font-size: .8rem; font-weight: 700; }
+.dy-imain { display: grid; gap: 6px; min-width: 0; }
+.dy-imain .fine { margin: 0; }
+.dy-titleinput { font: inherit; font-weight: 600; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 4px 6px; margin-left: -6px; min-width: 0; }
+.dy-titleinput:hover, .dy-titleinput:focus { border-color: rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .05); outline: none; }
+.dy-noteinput { min-height: 2.6em; }
+.dy-bar { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.dy-bar span { display: block; height: 100%; background: var(--accent); }
+.dy-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.dy-room { margin-right: 8px; }
+.dy-undo { position: fixed; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: rgba(12, 14, 24, .96); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
+@media (pointer: coarse) { .dy-acts .btn, .dy-resume .btn { min-height: 44px; min-width: 44px; } }

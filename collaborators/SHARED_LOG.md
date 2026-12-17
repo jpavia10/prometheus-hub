@@ -1,3 +1,7 @@
+## [2026-12-17] Claude — V4.2 journeys: Dionysia replaces its placeholder (a program of your own videos, resumed where you left each)
+
+- `pillars/dionysia/`: videos opened from this device stay in this browser (IndexedDB, by fingerprint); a program with order and notes; every clip resumes at its playhead after a reload or a visit; the end of a clip plays the next. Unit `dionysia-program.test.mjs` (5), walk `tools/review/dionysia_journey.mjs` (synthetic ffmpeg clips), 0 errors. Handoff section 8.
+
 ## [2026-12-17] Claude — V4.2 journeys: Elysium replaces its placeholder (a quiet view, sound and motion, no score); Forge reads every promoted pillar
 
 - `pillars/elysium/`: twelve painted views drawn live, twelve field-recording loops under the shared ambience focus, Just the view (a tap or key restores), kept places; nothing timed or counted. Unit `elysium-retreat.test.mjs` (5), walk `tools/review/elysium_journey.mjs`, 0 errors. Handoff section 7.

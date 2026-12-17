@@ -35,6 +35,7 @@ export const PILLARS = [
   P("academia", "Academia · Practice", "Academia", "Turn a cited passage into a recall exercise, practise it and come back to the words you missed.", "pillars/academia/", 236, "cap"),
   P("archimedes", "Archimedes · Workshop", "Archimedes", "Adjust a working model (an Archimedes screw or a balance), measure what it does, record trials and compare two.", "pillars/archimedes/", 143, "flask"),
   P("elysium", "Elysium · Retreat", "Elysium", "Choose a quiet painted view, set its sound and motion, and hide everything else. Nothing is scored, timed or counted.", "pillars/elysium/", 276, "lotus"),
+  P("dionysia", "Dionysia · Theatre", "Dionysia", "A program of your own videos from this device, played here and resumed at the moment you left each one.", "pillars/dionysia/", 284, "film"),
   P("quartermaster", "Quartermaster · Supply & Valley Runs", "Quartermaster", "Mountain supply logistics, par-level stock, shipping supplies, and valley-run vs delivery math.", "pillars/quartermaster/", 162, "crate"),
 ];
 export const pillar = (id) => PILLARS.find((p) => p.id === id);

@@ -1,5 +1,5 @@
 {
- "about": "Where each pillar stands in the realm painting (art/realm/realm_6k.webp), as fractions of its width and height; placed by Claude by eye on 2026-11-22. 'core' is the pearl spire (the command button). Atlas (the mill hall by Titan) and Aegis (the stone bridge) added 2026-11-25. Calliope (the tall chapel with the green waterfall, lower left of the spire) added 2026-12-17. Iris (the harbour pier by Odyssey's boat) added 2026-12-17. Academia (the curved terrace below Athenaeum's dome) added 2026-12-17. Archimedes (the stone steps down to the river below Hermes's tower) added 2026-12-17. Elysium (the quiet bank by the lake, under the lamp) added 2026-12-17.",
+ "about": "Where each pillar stands in the realm painting (art/realm/realm_6k.webp), as fractions of its width and height; placed by Claude by eye on 2026-11-22. 'core' is the pearl spire (the command button). Atlas (the mill hall by Titan) and Aegis (the stone bridge) added 2026-11-25. Calliope (the tall chapel with the green waterfall, lower left of the spire) added 2026-12-17. Iris (the harbour pier by Odyssey's boat) added 2026-12-17. Academia (the curved terrace below Athenaeum's dome) added 2026-12-17. Archimedes (the stone steps down to the river below Hermes's tower) added 2026-12-17. Elysium (the quiet bank by the lake, under the lamp) added 2026-12-17. Dionysia (the lamp-lit bank by the rowboat, between the pond and the harbour) added 2026-12-17.",
  "core": [
   0.5,
   0.4381
@@ -140,6 +140,10 @@
   "elysium": [
    0.425,
    0.815
+  ],
+  "dionysia": [
+   0.8,
+   0.765
   ]
  }
 }

@@ -137,6 +137,24 @@ are kept apart: nothing here is owner-accepted yet.
   one flat colour; the walk now measures the painting's detail.
 - **Not done:** new recordings (it uses the town's twelve loops); a sleep timer was left out on purpose (no timing).
 
+## 8 · Dionysia: the theatre (sixth placeholder promoted)
+
+- **Route:** `pillars/dionysia/`. Open MP4, WebM or MOV files from this device; each stays in this browser (IndexedDB, by a
+  fingerprint of its first and last megabyte and its size) and is never uploaded. The program: your order (↑ ↓), editable titles,
+  a note per clip, how far each has been watched, remove with undo (the video is deleted only after the undo passes). The
+  screen resumes the clip you last watched at the moment you left it (saved every second while playing, on pause, seek and
+  page hide); the end of a clip starts the next. Export `dionysia-program/1` carries titles, notes, order and places, never a
+  video; imported clips wait for their files and come back when the same file is opened. Room: the silver screen `#screen`,
+  the projector `#open`, the theatre masks `#program`.
+- **Exercised** (`tools/review/dionysia_journey.mjs`, two synthetic test clips made with ffmpeg, `testsrc2` 40 s and
+  `smptebars` 25 s, VP9/Opus; 390×844 with touch and reduced motion, 1366×900): the projector → `#open` (Add focused) → two
+  files (posters and durations read) → test card moved first, a note on the reel → play the reel, seek to 21 s, pause (22.2 s)
+  → reload: the reel at 22.2 s, "Resumed at 0:22" → the town → the silver screen → the reel at 22.2 s → Start from the
+  beginning (0) → the end of the reel starts the test card, the reel marked watched → remove and undo (both videos still
+  stored) → export (834 bytes, no video) → offline reload resumes at 9 s. 0 page errors.
+- **Fixed while walking:** a new clip was put in the order twice.
+- **Not done:** subtitles, chapters, trimming a clip; sharing a program between people.
+
 ## Next
 
-The next reserved destinations in DELIVERY order: dionysia, orpheus, aesthetica, daedalus, ambrosia, demeter, artemis, chronicle, one working first workflow each.
+The next reserved destinations in DELIVERY order: orpheus, aesthetica, daedalus, ambrosia, demeter, artemis, chronicle, one working first workflow each.
