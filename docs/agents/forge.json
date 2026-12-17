@@ -1,12 +1,12 @@
 {
- "built": "2026-12-16T19:31:13Z",
- "checked": "2026-12-17T04:22:23Z",
+ "built": "2026-12-17T05:37:16Z",
+ "checked": "2026-12-17T05:37:16Z",
  "version": 2,
  "today": "2026-12-16",
  "sources": {
   "queues": {
    "read": 28,
-   "of": 28
+   "of": 29
   },
   "titan_loop": {
    "read": 5,
@@ -537,6 +537,11 @@
    "todo": 0,
    "delivered": 0,
    "by": {}
+  },
+  "Calliope": {
+   "todo": 0,
+   "delivered": 0,
+   "by": {}
   }
  },
  "minimum": {},
@@ -567,7 +572,8 @@
   "Continuity",
   "Atlas",
   "Aegis",
-  "Quartermaster"
+  "Quartermaster",
+  "Calliope"
  ],
  "tasks": [
   {
@@ -66965,5 +66971,7 @@
    }
   }
  },
- "warnings": []
+ "warnings": [
+  "Calliope: queue pillars/calliope/docs/agents/queues.json unreadable"
+ ]
 }
