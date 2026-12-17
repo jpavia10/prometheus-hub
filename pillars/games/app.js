@@ -8,6 +8,12 @@
   const { $, h, toast, store, download, pickFile, field, G } = PK;
   const S = store("games");
   const app = $("#app");
+  const N=window.LudusNotes;
+  let backlogWriter;try{backlogWriter=N.writer(localStorage,navigator.locks);}catch(_){}
+  const backlogState=()=>backlogWriter?backlogWriter.read():{ok:false,rows:[],error:"Backlog unavailable."};
+  let backlogBusy=false;
+  async function updateBacklog(snapshot,command){if(backlogBusy||!snapshot.ok||!backlogWriter)return false;backlogBusy=true;try{const r=await backlogWriter.apply(snapshot.raw,command);if(!r.ok){toast(r.error);return false;}paintNext();toast("Backlog saved and verified.");return true;}finally{backlogBusy=false;}}
+  const freshId=()=>typeof crypto.randomUUID==="function"?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
   const D = window.GAMES_DATA || { games: [], takes: [], now: {} };
   field({ count: 500, at: [0.8, 0.3], scale: 0.2, glyph: (n) => [...G.ring(Math.round(n * 0.5), 1), ...G.line(Math.round(n * 0.5), -0.7, 0.7, 0.7, -0.7)] });
   const ST = { playing: "Playing", preloaded: "Preloaded", finished: "Finished", dropped: "Dropped", wishlist: "Wishlist", unknown: "In the mix" };
@@ -47,7 +53,8 @@
       h("div.g-nowbody", null,
         h("b", null, g.title),
         h("span.g-nowmeta", null, `${ST[g.status]}${g.coopDad ? " · with Dad" : ""}${(g.platforms || []).length ? " · " + g.platforms.join(", ") : ""}`),
-        extra || null));
+        extra || null,
+        N?.refFor(g.title)?h("button.btn.quiet.small",{type:"button",onclick:()=>LudusTitleDesk.open(N.refFor(g.title))},"Title journal"):null));
   app.append(
     h("section.g-count", null,
       h("span.cd-ghost", { "aria-hidden": "true" }, ghostTxt),
@@ -98,7 +105,8 @@
             h("span.chip.st-" + g.status, null, ST[g.status] || g.status),
             ...(g.platforms || []).map((p) => h("span.chip", null, p)),
             g.coopDad ? h("span.chip.dad", null, "with Dad") : null,
-            g.genre ? h("span.chip", null, g.genre) : null)))));
+            g.genre ? h("span.chip", null, g.genre) : null),
+          N?.refFor(g.title)?h("button.btn.quiet.small",{type:"button",onclick:()=>LudusTitleDesk.open(N.refFor(g.title))},"Title journal"):null))));
     if (!list.length) grid.append(h("p.empty", null, "Nothing matches — loosen the filters."));
   }
   paint();
@@ -118,25 +126,30 @@
   /* ---- next up + personal backlog ---- */
   app.append(h("h2", null, "Next up"));
   const nextList = h("ul.g-backlog", null);
-  const paintNext = () => {
-    const mine = S.get("backlog") || [];
-    nextList.replaceChildren(
-      ...(D.now.nextUp || []).map((n) => h("li", null, h("b", null, n.title), n.note ? ` — ${n.note}` : "")),
-      ...mine.map((n) => h("li", null, h("b", null, n.title), n.note ? ` — ${n.note}` : " ", h("button.btn.quiet.small", { type: "button", onclick: () => { S.set("backlog", (S.get("backlog") || []).filter((x) => x.id !== n.id)); paintNext(); } }, "Done"))));
+  const paintNext=()=>{
+    const snapshot=backlogState();const mine=snapshot.rows||[];
+    nextList.replaceChildren(...(D.now.nextUp||[]).map(n=>h("li",null,h("b",null,n.title),n.note?" — "+n.note:"")));
+    if(!snapshot.ok){nextList.append(h("li",null,snapshot.error));return;}
+    for(const n of mine.filter(x=>!x.archived))nextList.append(h("li",null,h("b",null,n.title),n.note?" — "+n.note:"",n.progress?h("span.g-meta",null," · "+n.progress):null,
+      N.validRef(n.gameRef)?h("button.btn.quiet.small",{type:"button",onclick:()=>LudusTitleDesk.open(n.gameRef)},"Journal"):null,
+      h("button.btn.quiet.small",{type:"button",disabled:!navigator.locks,onclick:()=>updateBacklog(snapshot,{kind:"archive",id:n.id,expectedRow:JSON.stringify(n)})},"Archive")));
+    const archived=mine.filter(x=>x.archived);
+    if(archived.length)nextList.append(h("li",null,h("details",null,h("summary",null,archived.length+" archived notes"),...archived.map(n=>h("div",null,n.title," ",h("button.btn.quiet.small",{type:"button",onclick:()=>updateBacklog(snapshot,{kind:"restore",id:n.id,expectedRow:JSON.stringify(n)})},"Restore"))))));
   };
-  paintNext();
-  app.append(nextList);
-  const tIn = h("input", { type: "text", placeholder: "Add a game to your queue…", maxlength: "120", "aria-label": "Add a game to your queue" });
-  const nIn = h("input", { type: "text", placeholder: "Note (optional)", maxlength: "200", "aria-label": "Note (optional)" });
-  app.append(h("form.g-add", { onsubmit: (e) => { e.preventDefault(); const t = tIn.value.trim(); if (!t) return; const l = S.get("backlog") || []; l.push({ id: Date.now().toString(36), title: t, note: nIn.value.trim() }); S.set("backlog", l); tIn.value = ""; nIn.value = ""; paintNext(); toast("Added to your queue."); } }, tIn, nIn, h("button.btn.small", { type: "submit" }, "Add")));
+  paintNext();app.append(nextList);
+  const tIn=h("input",{type:"text",placeholder:"Add a game to your queue…",maxlength:"120","aria-label":"Add a game to your queue"});
+  const nIn=h("input",{type:"text",placeholder:"Note (optional)",maxlength:"200","aria-label":"Note (optional)"});
+  app.append(h("form.g-add",{onsubmit:async e=>{e.preventDefault();const title=tIn.value.trim();if(!title)return;const snapshot=backlogState();if(!snapshot.ok)return toast(snapshot.error);if(await updateBacklog(snapshot,{kind:"add",id:freshId(),title,note:nIn.value.trim(),at:new Date().toISOString(),gameRef:null})){tIn.value="";nIn.value="";}}},tIn,nIn,h("button.btn.small",{type:"submit",disabled:!navigator.locks},"Add")));
+  if(!navigator.locks)app.append(h("p.g-meta",null,"This browser cannot serialize backlog writes; notes remain read-only."));
+  window.LudusTitleDesk?.connect(paintNext,backlogWriter);
 
   /* ---- provenance ---- */
   if (D.meta) app.append(h("p.g-meta", null, `Dataset built ${D.meta.built} — ${D.meta.source}`));
 
-  $("#export").onclick = () => download("ludus-backlog.json", { backlog: S.get("backlog") || [] });
-  $("#import").onclick = async () => {
-    try { const f = await pickFile(); if (!f) return; const obj = JSON.parse(await f.text()); if (Array.isArray(obj.backlog)) { S.set("backlog", obj.backlog); paintNext(); toast("Backlog imported."); } }
-    catch (e) { toast("That file didn't parse."); }
+  $("#export").onclick=()=>{const s=backlogState();if(!s.ok)return toast(s.error);download("ludus-backlog.json",{backlog:s.rows});};
+  $("#import").onclick=async()=>{
+    try{const f=await pickFile();if(!f)return;const obj=JSON.parse(await f.text());if(!Array.isArray(obj.backlog))throw Error("Expected a backlog list.");const s=backlogState();if(!s.ok)return toast(s.error);if(!confirm("Review import: "+obj.backlog.length+" notes. New identities will be added; conflicting existing notes are refused."))return;await updateBacklog(s,{kind:"import",id:"import",rows:obj.backlog});}
+    catch(e){toast(e.message);}
   };
 
   /* "Where Was I?" Re-Entry Notes + Playable Vector Micro-Game (Orbital Drift) + Live Gamepad Stick-Drift Tester */
