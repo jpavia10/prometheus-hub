@@ -31,6 +31,7 @@ export const PILLARS = [
   P("atlas", "Atlas · Work & Pay", "Atlas", "Work and pay: every payday, the stubs, time off banked and the dates work sets.", "pillars/atlas/", 38, "globe"),
   P("aegis", "Aegis · Insurance & Cover", "Aegis", "Insurance: every policy, what it costs and when it renews, claims, warranties, and whether the cover is enough.", "pillars/aegis/", 172, "aegis"),
   P("calliope", "Calliope · Reading Room", "Calliope", "Reading your own texts: open, read in your type and light, mark passages and return to the exact line.", "pillars/calliope/", 2, "book"),
+  P("iris", "Iris · Atelier", "Iris", "Compare two versions of a picture at the same zoom with a wipe, keep where each came from and record which one is kept and why.", "pillars/iris/", 120, "prism"),
   P("quartermaster", "Quartermaster · Supply & Valley Runs", "Quartermaster", "Mountain supply logistics, par-level stock, shipping supplies, and valley-run vs delivery math.", "pillars/quartermaster/", 162, "crate"),
 ];
 export const pillar = (id) => PILLARS.find((p) => p.id === id);

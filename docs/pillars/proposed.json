@@ -311,34 +311,6 @@
       "dependencies": [],
       "placeholderRoute": "pillars/elysium/",
       "implementationStatus": "placeholder"
-    },
-    {
-      "id": "iris",
-      "name": "Iris Atelier",
-      "shortName": "Atelier",
-      "what": "Make, compare and approve generated images, video and sound, with where each one came from.",
-      "repo": "",
-      "home": "pillars/iris",
-      "route": "pillars/iris/",
-      "live": "",
-      "category": "mind",
-      "state": "proposed",
-      "look": "prometheus",
-      "hostingType": "local",
-      "dataOwner": "iris",
-      "manifestPath": "pillars/iris/pillar.json",
-      "visualIdentity": {
-        "hue": 120,
-        "icon": "prism",
-        "look": "prometheus"
-      },
-      "signatureComponent": "pillars/iris/stage.js",
-      "searchEnabled": false,
-      "eventPublishingEnabled": false,
-      "protectionLevel": "private_local",
-      "dependencies": [],
-      "placeholderRoute": "pillars/iris/",
-      "implementationStatus": "placeholder"
     }
   ],
   "promoted": [
@@ -349,6 +321,14 @@
       "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
       "to": "pillars.json + deck/pillars.js",
       "firstWorkflow": "Open a local text, adjust type, bookmark a passage, close and resume at the same location."
+    },
+    {
+      "id": "iris",
+      "date": "2026-12-17",
+      "by": "claude",
+      "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
+      "to": "pillars.json + deck/pillars.js",
+      "firstWorkflow": "Compare two local asset versions at matched zoom with a wipe, record provenance and export a decision."
     }
   ]
 }

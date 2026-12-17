@@ -3366,8 +3366,8 @@
       "district": "foundry-quarter",
       "formerDistrict": "Riverside Theatre Quarter",
       "description": "Compare art, video and audio versions and track their origins.",
-      "route": null,
-      "routeSource": "unassigned",
+      "route": "pillars/iris/",
+      "routeSource": "V4.2 promotion (FX-20261216-CLAUDE-JOURNEYS)",
       "emblem": "Emblems/pillar-iris.svg",
       "path": "M12 2C5 2 2 8 2 12c0 8 9 12 12 8s-5-6 4-6c7 0 4-12-6-12ZM7 10v1m4-5v1m5 0v1M7 15v1",
       "landmark": "Painter’s loft",
@@ -3432,12 +3432,11 @@
       "interior": {
         "id": "interior/iris",
         "image": null,
-        "firstAction": "Select an asset on the easel to compare versions and provenance.",
+        "firstAction": "Set two versions on the easel and wipe between them at the same zoom.",
         "review": {
           "status": "pending"
         }
-      },
-      "placeholderRoute": "pillars/iris/"
+      }
     },
     "titan": {
       "id": "titan",

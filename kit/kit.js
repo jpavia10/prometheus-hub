@@ -429,7 +429,7 @@
   var body = document.body, pillar = body && body.dataset.pillar, shell = document.querySelector(".shell"), main = document.getElementById("app");
   if (!pillar || !shell || !main) return;
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var ICON = { calliope: "M6 2h14v19H6a2 2 0 0 1 0-4h14M4 19V4a2 2 0 0 1 2-2m5 0v10l3-2 3 2V2", kairos: "M7 3.5h10M7 20.5h10M8 3.5c0 4 4 5.5 4 8.5s-4 4.5-4 8.5M16 3.5c0 4-4 5.5-4 8.5s4 4.5 4 8.5", apollo: "M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4",
+  var ICON = { iris: "M12 2C5 2 2 8 2 12c0 8 9 12 12 8s-5-6 4-6c7 0 4-12-6-12ZM7 10v1m4-5v1m5 0v1M7 15v1", calliope: "M6 2h14v19H6a2 2 0 0 1 0-4h14M4 19V4a2 2 0 0 1 2-2m5 0v10l3-2 3 2V2", kairos: "M7 3.5h10M7 20.5h10M8 3.5c0 4 4 5.5 4 8.5s-4 4.5-4 8.5M16 3.5c0 4-4 5.5-4 8.5s4 4.5 4 8.5", apollo: "M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4",
     piano: "M4 5h16v14H4zM8 5v8M12 5v8M16 5v8M8 13v6M12 13v6M16 13v6", hermes: "M4 6h16v12H4zM4 7l8 6l8-6", argus: "M2.5 12s3.5-6.5 9.5-6.5s9.5 6.5 9.5 6.5s-3.5 6.5-9.5 6.5S2.5 12 2.5 12M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6",
     money: "M4 17a8 8 0 0 1 16 0M12 17V9M12 9l-3 3M12 9l3 3M4 20h16", selling: "M4 4h7l9 9-7 7-9-9zM8 8h.01", icarus: "M3 17c5 0 9-2 12-6c2-2.7 4-4 6-4c-1 5-4 9-9 10.5c-3 1-6 .7-9-.5M9 14.5c2-.5 4-2 5.5-4",
     garage: "M5 16l1.5-5a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 16M4 16h16v3H4zM7 19v1.5M17 19v1.5M7.5 13.5h.01M16.5 13.5h.01", odyssey: "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M15.5 8.5l-2 5l-5 2l2-5z",
@@ -845,7 +845,7 @@
     /* 2026-11-23 (owner chose "living painted header"): these pillars run their painting live (kit/world.js); arriving from the
        menu's dive (sessionStorage pk:dive) it starts pushed in and settles back. The rest keep the still backdrop below. */
     var LIVING = { kairos: 1, garage: 1, odyssey: 1, hearth: 1, apollo: 1, money: 1, selling: 1, records: 1, icarus: 1, hermes: 1, piano: 1,
-      bastion: 1, privacy: 1, argus: 1, games: 1, forge: 1, foundry: 1, observatory: 1, kin: 1, presence: 1, aether: 1, polis: 1, mythos: 1, continuity: 1, atlas: 1, aegis: 1, quartermaster: 1, calliope: 1 };
+      bastion: 1, privacy: 1, argus: 1, games: 1, forge: 1, foundry: 1, observatory: 1, kin: 1, presence: 1, aether: 1, polis: 1, mythos: 1, continuity: 1, atlas: 1, aegis: 1, quartermaster: 1, calliope: 1, iris: 1 };
     /* Full-bleed Living World Room Peek ("✦ World") in the pillar top bar (every living pillar except sylade/presence per Charter §16) */
     if (LIVING[slug] && slug !== "presence" && !document.documentElement.classList.contains("is-embed")) {
       var barEl = shell.querySelector(".bar");
@@ -937,6 +937,7 @@
     { name: "Atlas · Work & Pay", sub: "Paydays, pay stubs, time off & work dates", href: "../atlas/", k: "work pay payday paycheck stub salary pto vacation" },
     { name: "Aegis · Insurance & Cover", sub: "Policies, premiums, renewals, claims & warranties", href: "../aegis/", k: "insurance policy premium deductible claim warranty cover" },
     { name: "Calliope · Reading Room", sub: "Your own texts, marked passages and the line you left", href: "../calliope/", k: "calliope reading read book books text bookmark passage library" },
+    { name: "Iris · Atelier", sub: "Compare versions with a wipe, provenance and decisions", href: "../iris/", k: "iris atelier compare version versions image render wipe provenance decision approve" },
     { name: "Quartermaster · Supply & Runs", sub: "Household consumables runway, valley shopping runs & packs", href: "../quartermaster/", k: "quartermaster supply pantry water filter propane run pack" },
     { name: "Privacy · CA DROP", sub: "Data broker opt-out & digital footprint audit", href: "../privacy/", k: "privacy delete broker security" },
     { name: "Odyssey · Trips & Away", sub: "Pack lists, itineraries & Away mode", href: "../odyssey/", k: "travel trips away mode" },

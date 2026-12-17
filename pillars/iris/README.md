@@ -1,9 +1,17 @@
-# Iris Atelier
+# Iris · Atelier
 
-**Planned placeholder — not a live app.** Permanent address: `pillars/iris/`.
+**Live since 17 Dec 2026 (V4.2).** Route `pillars/iris/`, promoted from its placeholder at the same address.
 
-Make, compare and approve generated images, video and sound, with where each one came from.
+- The bench: open version A and version B (PNG, JPEG, WebP, GIF or AVIF; SVG is refused because it can carry script).
+  Both sit in one frame at the same zoom and pan; Wipe (drag the line or ←/→), Flip (tap or Space) and Difference.
+  Wheel, pinch, +/− and 0 zoom; F, D, W switch the view.
+- Provenance read from each file: name, type, size, pixel size, SHA-256 and date; and what you add: tool or model, prompt
+  or source, author, note.
+- The decision: keep A, B, both or neither, and why (required for A or B). Recorded on this device with both versions'
+  provenance and fingerprints and a small thumbnail; exported as `iris-decision/1`. The pictures are never stored.
+  "Check the files" opens two files later and says whether they are the ones a decision names.
+- The city: in the harbor painter's loft the landscape opens `#compare`, the oil studies `#decisions`, the projection
+  lantern `#open`.
 
-Future first action: Select an asset on the easel to compare versions and provenance.
-
-This directory is intentionally storage-free. Consult the V4.1 pillar brief, its privacy class and package nomination before creating any app code. Keep this route when promoting the pillar; replace the placeholder only after the approved implementation, manifest, registry, finder, offline and review gates pass. Do not add fake records, counters or disabled controls. Existing proposal protection metadata must be reconciled with V4.1 before promotion.
+Code: `bench.js` (pure model, `proofs/unit/iris-bench.test.mjs`), `app.js`, `app.css`, `stage.js`. No network, no account.
+Not yet: video and sound versions (C1 names them for Iris), publishing an approved asset to the media library.

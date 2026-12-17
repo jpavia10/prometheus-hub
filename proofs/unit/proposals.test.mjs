@@ -27,8 +27,9 @@ test("accepted proposals and the town contract agree with the live registry", ()
   const prop = read(PROPOSED_REL).pillars;
   const town = read(TOWN_REL);
   const live = registry.pillars.filter((p) => p.state === "live" && p.hostingType !== "desk");
-  assert.equal(town.places.length, live.length + prop.length);   // every destination placed once: 30 live + 12 proposed (Calliope promoted 17 Dec)
-  assert.ok(prop.some((p) => p.id === "iris"));
+  assert.equal(town.places.length, live.length + prop.length);   // every destination placed once: 31 live + 11 proposed (Calliope and Iris promoted 17 Dec)
+  assert.ok(prop.some((p) => p.id === "dionysia"));
+  assert.ok(!prop.some((p) => p.id === "iris") && registry.pillars.some((p) => p.id === "iris" && p.state === "live"));   // promoted 17 Dec
   assert.equal(Object.keys(town.districts).length, 7);
 });
 

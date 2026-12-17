@@ -61,7 +61,31 @@ are kept apart: nothing here is owner-accepted yet.
 - **Not done:** EPUB, audiobooks and narrated stories (C1 places them in Calliope; each needs its own first workflow);
   physical-device check; owner acceptance.
 
+## 3 · Athenaeum's Question Desk and Kin (DELIVERY item 3)
+
+- **Commit:** `0ffa0b33` (merged as `b24f7105`). Browser proofs 65/65 on that commit (frozen worktree, local server).
+- **Question Desk:** the investigation (question, reading, pin, clippings and notes) is saved on this device while
+  Prometheus is unlocked and reopens where it was (flushed on page hide); two clippings compare side by side with their
+  citations and the path between their ideas; each opens in its source with the words highlighted; a changed or missing
+  source is labelled, never rewritten. Fixed: the pages' Clip passage button was dark on dark.
+- **Kin:** "Follow <name> through the records": one evidenced event at a time with date, place then and now, conclusion,
+  every citation with its classification and the conflict it belongs to; the journey map lights the step's place; ←/→.
+  From the tree, "Back to the family of …" returns to the branch you started from, also after a reload (tab memory only).
+- **Exercised** (`tools/review/desk_kin_journey.mjs`, 390×844 and 1440×900): two clippings with a note → compare →
+  open in context → reload → same reading, both clippings and the note back; family F-pavia → Francis Joseph → follow
+  (4 records, 1 source on step 2, map dot lit) → in the tree → back to the family → reload → same family. 0 page errors.
+
+## 4 · Iris: the comparison bench (second placeholder promoted)
+
+- **Route:** `pillars/iris/`. Wipe, flip and difference at one shared zoom; provenance from the file and from the owner;
+  a decision with a reason, recorded by fingerprint and exported; "Check the files" later. Promoted with
+  `tools/registry/promote.py`.
+- **Exercised** (`tools/review/iris_journey.mjs`, two synthetic pictures, 390×844 and 1440×900): the loft's landscape →
+  `#compare` → open A and B → provenance typed → wipe by drag (50→30%) and keys (→42%) → zoom 2.25× on both layers →
+  flip → difference → a reason is required → record and export (no picture in the file) → Decisions → Check the files
+  opened the other way round ("These are the two files, opened the other way round") → reload. 0 page errors.
+- **Not done:** video and sound versions; publishing an approved asset to the media library.
+
 ## Next
 
-Athenaeum's Question Desk comparison and the Kin branch journey (DELIVERY item 3), then the next reserved destination
-in order (Iris).
+The next reserved destinations in DELIVERY order (Academia, Archimedes, Elysium, ...), one working first workflow each.

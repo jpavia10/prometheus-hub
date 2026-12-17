@@ -1,0 +1,58 @@
+/* Iris · Atelier: the bench in the shared theme; the frame is its own dark easel. */
+.ir-pane { display: grid; gap: 14px; margin-top: 14px; }
+.ir-h { font-size: 1.05rem; margin: 0 0 6px; overflow-wrap: anywhere; }
+.ir-slots { padding: 14px 16px; display: grid; gap: 12px; }
+.ir-pair { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 720px) { .ir-pair { grid-template-columns: 1fr; } }
+.ir-slot { border: 1px solid rgba(255, 255, 255, .1); border-radius: 14px; padding: 10px 12px; display: grid; gap: 6px; min-width: 0; }
+.ir-slothead { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.ir-tag { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(140, 230, 160, .16); border: 1px solid rgba(140, 230, 160, .6); font-weight: 700; }
+.ir-thumb { width: 52px; height: 36px; border-radius: 6px; background: rgba(255, 255, 255, .06) center / cover no-repeat; border: 1px solid rgba(255, 255, 255, .12); }
+.ir-facts { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.ir-prov summary { cursor: pointer; min-height: 32px; }
+.ir-prov label { margin-top: 8px; }
+.ir-tools { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+.ir-modes, .ir-zoom { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.ir-modes [aria-checked="true"] { border-color: #8ce6a0; box-shadow: inset 0 0 0 1px #8ce6a0; }
+.ir-zval { min-width: 3.5ch; text-align: center; font-variant-numeric: tabular-nums; }
+.ir-stage { position: relative; aspect-ratio: 3 / 2; max-height: 72vh; width: 100%; overflow: hidden; border-radius: 16px; touch-action: none; user-select: none; outline: none;
+  background: repeating-conic-gradient(#14181f 0 25%, #10131a 0 50%) 0 0 / 24px 24px; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 20px 50px -24px rgba(0, 0, 0, .8); }
+.ir-stage:focus-visible { box-shadow: 0 0 0 3px #8ce6a0; }
+@media (max-width: 720px) { .ir-stage { aspect-ratio: 4 / 5; } }
+.ir-layer { position: absolute; inset: 0; overflow: hidden; }
+.ir-layer[hidden] { display: none; }
+.ir-plane { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+.ir-plane img { position: absolute; max-width: none; image-rendering: auto; pointer-events: none; }
+.ir-handle { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid #f6efe2; box-shadow: 0 0 12px rgba(0, 0, 0, .6); pointer-events: none; }
+.ir-handle[hidden] { display: none; }
+.ir-handle span { position: absolute; top: 50%; left: -17px; width: 32px; height: 32px; margin-top: -16px; border-radius: 50%; background: #f6efe2; box-shadow: 0 2px 10px rgba(0, 0, 0, .5); }
+.ir-handle span::before, .ir-handle span::after { content: ""; position: absolute; top: 11px; border: 5px solid transparent; }
+.ir-handle span::before { left: 3px; border-right-color: #1c2230; }
+.ir-handle span::after { right: 3px; border-left-color: #1c2230; }
+.ir-badge { position: absolute; left: 12px; bottom: 10px; margin: 0; padding: 4px 10px; border-radius: 999px; background: rgba(8, 10, 16, .78); font-size: .82rem; pointer-events: none; }
+.ir-badge:empty { display: none; }
+.ir-empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 20px; text-align: center; opacity: .8; }
+.ir-empty[hidden] { display: none; }
+.ir-about { margin: -4px 0 0; overflow-wrap: anywhere; }
+.ir-decide { padding: 14px 16px; display: grid; gap: 10px; }
+.ir-decide fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.ir-decide legend { font-weight: 600; margin-bottom: 6px; }
+.ir-choice { display: inline-flex; gap: 6px; align-items: center; min-height: 36px; }
+.ir-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.ir-err { color: #ffb0a8; margin: 0; min-height: 1em; }
+.ir-emptybox { padding: 16px 18px; }
+.ir-dlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ir-d { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding: 14px 16px; }
+@media (max-width: 520px) { .ir-d { grid-template-columns: 1fr; } }
+.ir-dthumbs { display: flex; gap: 6px; }
+.ir-dth { width: 72px; height: 54px; border-radius: 8px; background: rgba(255, 255, 255, .06) center / cover no-repeat; border: 1px solid rgba(255, 255, 255, .14); display: grid; align-items: end; justify-items: start; padding: 3px 6px; font-size: .75rem; font-weight: 700; text-shadow: 0 1px 3px #000; }
+.ir-dth.kept { border-color: #8ce6a0; box-shadow: 0 0 0 2px rgba(140, 230, 160, .45); }
+.ir-dmain { min-width: 0; }
+.ir-dmain .kicker { margin: 0 0 2px; }
+.ir-why { margin: 4px 0 8px; overflow-wrap: anywhere; }
+.ir-pl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 8px 0; font-size: .86rem; }
+.ir-pl dt { opacity: .7; }
+.ir-pl dd { margin: 0; overflow-wrap: anywhere; }
+.ir-check:empty { display: none; }
+.ir-undo { position: fixed; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: rgba(12, 14, 24, .96); border: 1px solid rgba(140, 230, 160, .45); }
+@media (pointer: coarse) { .ir-tools .btn, .ir-acts .btn, .ir-slothead .btn { min-height: 44px; } }

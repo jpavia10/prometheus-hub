@@ -1,7 +1,50 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="color-scheme" content="dark"><title>Iris Atelier · planned pillar | Prometheus</title><link rel="stylesheet" href="../../kit/placeholder.css"></head>
-<body data-placeholder="iris" style="--hue:120">
-<header><a href="../../?arrival=skip">← Prometheus</a><span>Renaissance · Foundry Quarter</span></header>
-<main><section class="arrival" aria-labelledby="name"><div class="emblem" aria-hidden="true"><span>A</span></div><p class="eyebrow">Reserved destination / Foundry Quarter</p><p class="status">PLANNED · PLACEHOLDER</p><h1 id="name">Iris Atelier</h1><p class="lede">Asset comparison, creative decisions and provenance.</p></section>
-<section class="workbench" aria-labelledby="future"><p class="eyebrow">Future signature experience</p><h2 id="future">The comparison easel</h2><p>Select an asset on the easel to compare versions and provenance. This describes a planned interaction, not an available feature.</p><hr><p class="notice"><strong>Not built yet.</strong> This landing page reserves the pillar's permanent address. No application, interactive interior, data collection, AI service or storage is active here.</p><nav aria-label="Continue"><a class="action" href="../../?arrival=skip">Return to city</a><a class="action secondary" href="../forge/">Visit Forge · development work</a></nav></section></main>
-<footer>Prometheus · V4.1 foundation / iris · Full application requires explicit promotion.</footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <style>html,body{background:#05070e}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Iris · Atelier</title>
+  <meta name="description" content="Iris, a pillar of Prometheus Hub: compare two versions of a picture at the same zoom with a wipe, keep where each came from, and record which one you keep and why.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#05070e">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="preload" href="../../deck/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../kit/prometheus.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body data-pillar="iris">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="bar">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="name">Iris · Atelier</span>
+      <span class="spacer"></span>
+      <a class="back" href="../../">Prometheus</a>
+    </header>
+    <section class="hero">
+      <p class="kicker">Iris · the harbor painter's loft · Foundry Quarter</p>
+      <h1>Two versions, one frame, <em>and the reason you kept one.</em></h1>
+      <p class="lede">Open two versions of a picture from this device. They sit at the same zoom; wipe, flip or difference them to see what changed. Iris keeps where each came from and the choice you make, by fingerprint. The pictures never leave this browser.</p>
+    </section>
+    <section class="pk-stage" data-stage-slot aria-hidden="true"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <main id="app"></main>
+    <footer class="foot">
+      <span>Decisions stay in this browser, with each version's fingerprint; the pictures themselves are never stored.</span>
+      <button class="btn quiet small" id="ir-export" type="button">Export decisions</button>
+      <button class="btn quiet small" id="ir-import" type="button">Import</button>
+      <a href="https://github.com/jpavia10/prometheus-hub/tree/main/pillars/iris">Code</a>
+    </footer>
+  </div>
+  <script src="../../kit/kit.js"></script>
+  <script src="../../kit/bus.js"></script>
+  <script src="bench.js"></script>
+  <script src="app.js"></script>
+  <script src="../../kit/stage.js"></script>
+  <script src="stage.js"></script>
+</body>
+</html>

@@ -13,7 +13,7 @@ export const MANIFESTS = [
   "pillars/observatory/pillar.json", "pillars/kin/pillar.json", "pillars/sylade/pillar.json",
   "pillars/aether/pillar.json", "pillars/polis/pillar.json", "pillars/mythos/pillar.json",
   "pillars/continuity/pillar.json", "pillars/atlas/pillar.json", "pillars/aegis/pillar.json",
-  "pillars/quartermaster/pillar.json", "pillars/calliope/pillar.json",
+  "pillars/quartermaster/pillar.json", "pillars/calliope/pillar.json", "pillars/iris/pillar.json",
 ];
 let loaded = [], manifestEpoch=0;
 export function loadManifests() {

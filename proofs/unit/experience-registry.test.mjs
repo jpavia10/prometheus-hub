@@ -52,7 +52,7 @@ test("private experiences stay inside their owner", () => {
 test("bad catalogs are refused: wrong owner, proposed owner approving, missing or cyclic dependency, retired without a successor", () => {
   const errs = validateCatalog([
     { ...pub("hub/a"), owner: "garage" },
-    pub("iris/reel"),                                                   // iris is only proposed
+    pub("dionysia/reel"),                                               // dionysia is only proposed (Iris was promoted 17 Dec)
     pub("hub/b", { dependencies: ["hub/c"] }), pub("hub/c", { dependencies: ["hub/b"] }),
     pub("hub/d", { dependencies: ["hub/missing"] }),
     pub("hub/e", { lifecycle: "retired" }),
@@ -63,8 +63,8 @@ test("bad catalogs are refused: wrong owner, proposed owner approving, missing o
   for (const want of ["does not match its id", "only proposed", "cycle", "missing 'hub/missing'", "replacedBy", "not a live or proposed", "relative .js path", "does not exist"]) {
     assert.ok(errs.some((e) => e.includes(want)), `${want}\n${errs.join("\n")}`);
   }
-  const lab = [pub("iris/reel", { lifecycle: "draft" })];
+  const lab = [pub("dionysia/reel", { lifecycle: "draft" })];
   assert.deepEqual(validateCatalog(lab, { owners, exists }), []);
-  assert.throws(() => resolve(lab, "iris/reel", { pillar: "hub" }), /draft/);
-  assert.equal(resolve(lab, "iris/reel", { pillar: "hub", lab: true }).id, "iris/reel");
+  assert.throws(() => resolve(lab, "dionysia/reel", { pillar: "hub" }), /draft/);
+  assert.equal(resolve(lab, "dionysia/reel", { pillar: "hub", lab: true }).id, "dionysia/reel");
 });
