@@ -226,6 +226,20 @@ are kept apart: nothing here is owner-accepted yet.
   finish (cooking cleared) → remove and undo → export → offline. 0 page errors.
 - **Not done:** unit conversion (cups to grams needs each ingredient's density); a shopping list (Quartermaster holds lists).
 
+## 13 · Demeter: the garden (eleventh placeholder promoted)
+
+- **Route:** `pillars/demeter/`. Beds (where, light, soil, size); plantings (plant, variety, how, date, how many, days to
+  harvest; later harvested or cleared, with undo); care (watered, fed, mulched, pruned, weeded, pest, harvested, note) for a
+  bed or one planting. A bed's page: what is growing with "ready about" dates, last watered and fed, and the history in date
+  order; "Watered today" in one tap. Export `demeter-garden/1`. Room: the herb bed `#bed`, the water course `#care`, the potting
+  bench `#plant`.
+- **Exercised** (`tools/review/demeter_journey.mjs`, 390×844 with touch and reduced motion, 1366×900): the herb bed → add
+  "Herb bed" → the potting bench → Basil (Genovese), 6 seedlings ten days ago, 60 days to harvest → the water course → fed the
+  basil three days ago (1 can), watered the bed two days ago → the bed: last watered 2 days ago, fed, Basil ready in 50 days,
+  history in date order → watered today → harvested and undone → remove an entry and undo → reload on the bed → export →
+  offline. 0 page errors.
+- **Not done:** a calendar of sowing times; photos of the bed (Argus holds photographs).
+
 ## Next
 
-The next reserved destinations in DELIVERY order: demeter, artemis, chronicle, one working first workflow each.
+The next reserved destinations in DELIVERY order: artemis, chronicle, one working first workflow each.

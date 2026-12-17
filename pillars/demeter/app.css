@@ -1,0 +1,59 @@
+/* Demeter · Garden: bed cards, a bed page with what grows and its dated history. */
+#app { scroll-margin-top: 84px; }
+.de-pane { display: grid; gap: 14px; margin-top: 14px; }
+.de-h { font-size: 1.05rem; margin: 0 0 8px; }
+.de-bar { padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+.de-bar p { margin: 0; }
+.de-list, .de-found { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.de-card { width: 100%; display: grid; gap: 4px; text-align: left; padding: 14px 16px; color: inherit; font: inherit; cursor: pointer; border: 1px solid rgba(255, 255, 255, .1); }
+.de-card:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.de-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.de-card b { font-size: 1.02rem; overflow-wrap: anywhere; }
+.de-card .fine { margin: 0; overflow-wrap: anywhere; }
+.de-kind { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.de-pill { justify-self: start; display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: .75rem; background: rgba(255, 176, 168, .16); color: #ffd2cc; vertical-align: middle; }
+.de-card .de-pill { margin-left: 0; }
+.de-pill.ok { background: rgba(140, 230, 160, .16); color: #c8f5d3; }
+.de-form { padding: 14px 16px; display: grid; gap: 10px; }
+.de-fields { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.de-fields .wide { grid-column: 1 / -1; }
+.de-fields [hidden] { display: none; }
+.de-nocred { margin: 0; }
+.de-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.de-dossier { display: grid; gap: 14px; }
+.de-dhead { padding: 14px 16px; display: grid; gap: 10px; }
+.de-dhead #da-back { justify-self: start; }
+.de-name { margin: 0; font-size: 1.3rem; overflow-wrap: anywhere; }
+.de-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: .92rem; }
+.de-facts dt { opacity: .7; }
+.de-facts dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .de-facts { grid-template-columns: 1fr; } .de-facts dd { margin-bottom: 6px; } }
+.de-notes { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.de-timeline { padding: 14px 16px; }
+.de-events { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); display: grid; gap: 12px; }
+.de-ev { position: relative; display: grid; grid-template-columns: 7.5em 7em 1fr auto; gap: 10px; align-items: start; }
+.de-ev::before { content: ""; position: absolute; left: -21px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+@media (max-width: 560px) { .de-ev { grid-template-columns: 1fr auto; } .de-ev .de-date, .de-ev .de-type { grid-column: 1; } .de-evmain { grid-column: 1; } }
+.de-date { font-variant-numeric: tabular-nums; opacity: .8; font-size: .88rem; }
+.de-type { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.de-type.repair, .de-type.warranty { color: #ffd2cc; } .de-type.update { color: #cfeeff; } .de-type.retired { color: #c9c3b6; }
+.de-evmain { display: grid; gap: 2px; min-width: 0; }
+.de-evmain p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.de-searchlab { flex-basis: 100%; font-weight: 600; }
+.de-search { flex: 1 1 260px; font: inherit; color: inherit; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); border-radius: 10px; padding: 10px 12px; }
+.de-room { margin-right: 8px; }
+.de-undo { position: fixed; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: rgba(12, 14, 24, .96); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
+@media (pointer: coarse) { .de-acts .btn, .de-ev .btn { min-height: 44px; min-width: 44px; } }
+.de-bed { display: grid; gap: 14px; }
+.de-bhead { padding: 14px 16px; display: grid; gap: 10px; }
+.de-bhead #de-back { justify-self: start; }
+.de-growing, .de-history { padding: 14px 16px; }
+.de-plist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.de-pl { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .04); }
+.de-pl > div:first-child { display: grid; gap: 2px; min-width: 0; }
+.de-ready { font-size: .85rem; color: #c8f5d3; }
+.de-ready.now { color: #ffe2b3; }
+.de-ev { grid-template-columns: 7.5em 1fr auto; }
+@media (max-width: 560px) { .de-ev { grid-template-columns: 1fr auto; } .de-ev .de-date, .de-ev .de-evmain { grid-column: 1; } }
+.de-ev.water::before { background: #7fd1ff; } .de-ev.feed::before { background: #d9b46a; } .de-ev.planted::before { background: #8ce6a0; } .de-ev.harvest::before, .de-ev.ended::before { background: #ffb36b; } .de-ev.pest::before { background: #ffb0a8; }
+.de-card span:not(.fine) { font-size: .92rem; overflow-wrap: anywhere; }

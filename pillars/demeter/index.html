@@ -1,7 +1,50 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="color-scheme" content="dark"><title>Demeter Conservatory · planned pillar | Prometheus</title><link rel="stylesheet" href="../../kit/placeholder.css"></head>
-<body data-placeholder="demeter" style="--hue:112">
-<header><a href="../../?arrival=skip">← Prometheus</a><span>Renaissance · Hearth District</span></header>
-<main><section class="arrival" aria-labelledby="name"><div class="emblem" aria-hidden="true"><span>G</span></div><p class="eyebrow">Reserved destination / Hearth District</p><p class="status">PLANNED · PLACEHOLDER</p><h1 id="name">Demeter Conservatory</h1><p class="lede">A future garden planner and living landscape journal.</p></section>
-<section class="workbench" aria-labelledby="future"><p class="eyebrow">Future signature experience</p><h2 id="future">The planted beds</h2><p>Choose a planted bed to inspect its history and care. This describes a planned interaction, not an available feature.</p><hr><p class="notice"><strong>Not built yet.</strong> This landing page reserves the pillar's permanent address. No application, interactive interior, data collection, AI service or storage is active here.</p><nav aria-label="Continue"><a class="action" href="../../?arrival=skip">Return to city</a><a class="action secondary" href="../forge/">Visit Forge · development work</a></nav></section></main>
-<footer>Prometheus · V4.1 foundation / demeter · Full application requires explicit promotion.</footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <style>html,body{background:#05070e}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Demeter · Garden</title>
+  <meta name="description" content="Demeter, a pillar of Prometheus Hub: your garden beds, what you planted in them and every watering, feed and harvest, in date order.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#05070e">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="preload" href="../../deck/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../kit/prometheus.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body data-pillar="demeter">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="bar">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="name">Demeter · Garden</span>
+      <span class="spacer"></span>
+      <a class="back" href="../../">Prometheus</a>
+    </header>
+    <section class="hero">
+      <p class="kicker">Demeter · the hillside nursery · Hearth district</p>
+      <h1>Each bed, what grows in it, <em>and every day you tended it.</em></h1>
+      <p class="lede">Open a bed, record what you sow or plant and when, and log the watering, feeding, weeding and harvests. Each bed's page is its history in date order, with what is growing, when it was last watered and when each planting should be ready.</p>
+    </section>
+    <section class="pk-stage" data-stage-slot aria-hidden="true"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <main id="app"></main>
+    <footer class="foot">
+      <span>The garden ledger stays in this browser.</span>
+      <button class="btn quiet small" id="de-export" type="button">Export</button>
+      <button class="btn quiet small" id="de-import" type="button">Import</button>
+      <a href="https://github.com/jpavia10/prometheus-hub/tree/main/pillars/demeter">Code</a>
+    </footer>
+  </div>
+  <script src="../../kit/kit.js"></script>
+  <script src="../../kit/bus.js"></script>
+  <script src="garden.js"></script>
+  <script src="app.js"></script>
+  <script src="../../kit/stage.js"></script>
+  <script src="stage.js"></script>
+</body>
+</html>

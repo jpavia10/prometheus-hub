@@ -1,17 +1,78 @@
 {
   "manifest": 1,
   "id": "demeter",
-  "name": "Demeter Conservatory",
-  "state": "proposed",
-  "implementationStatus": "placeholder",
+  "name": "Demeter · Garden",
+  "state": "live",
   "route": "pillars/demeter/",
-  "mission": "Plan and enjoy the living landscape.",
-  "signature": "Reserved: The planted beds",
-  "owns": [],
+  "group": "homestead",
+  "hue": 112,
+  "mission": "The garden, bed by bed: open a bed, record what is sown or planted in it and when (with days to harvest if known), log watering, feeding, mulching, pruning, weeding, pests and harvests, and see each bed's dated history with what is growing, when it was last watered and fed, and when each planting should be ready.",
+  "signature": "The raised bed: a row of soil for each bed, a stem for each planting growing, taller as it nears harvest; watered beds glisten.",
+  "owns": [
+    "prometheus.demeter.beds",
+    "prometheus.demeter.plantings",
+    "prometheus.demeter.care"
+  ],
   "reads": [],
   "publishes": [],
   "search": [],
-  "commands": [],
-  "records": [],
+  "commands": [
+    {
+      "id": "beds",
+      "label": "Garden beds",
+      "open": "#bed",
+      "words": [
+        "garden",
+        "bed",
+        "beds",
+        "plants",
+        "vegetables"
+      ]
+    },
+    {
+      "id": "record-planting",
+      "label": "Record a planting",
+      "open": "#plant",
+      "words": [
+        "plant",
+        "sow",
+        "seed",
+        "seedling",
+        "planting"
+      ]
+    },
+    {
+      "id": "garden-care",
+      "label": "Log garden care",
+      "open": "#care",
+      "words": [
+        "water",
+        "watering",
+        "feed",
+        "weed",
+        "harvest"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "collection": "bed",
+      "key": "prometheus.demeter.beds",
+      "kind": "garden bed",
+      "title": "name"
+    },
+    {
+      "collection": "planting",
+      "key": "prometheus.demeter.plantings",
+      "kind": "planting",
+      "title": "plant"
+    },
+    {
+      "collection": "care",
+      "key": "prometheus.demeter.care",
+      "kind": "garden care",
+      "title": "type"
+    }
+  ],
   "events": []
 }

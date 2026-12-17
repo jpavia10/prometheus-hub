@@ -33,34 +33,6 @@
       "implementationStatus": "placeholder"
     },
     {
-      "id": "demeter",
-      "name": "Demeter Conservatory",
-      "shortName": "Garden",
-      "what": "Plan and enjoy the living landscape.",
-      "repo": "",
-      "home": "pillars/demeter",
-      "route": "pillars/demeter/",
-      "live": "",
-      "category": "homestead",
-      "state": "proposed",
-      "look": "prometheus",
-      "hostingType": "local",
-      "dataOwner": "demeter",
-      "manifestPath": "pillars/demeter/pillar.json",
-      "visualIdentity": {
-        "hue": 112,
-        "icon": "leaf",
-        "look": "prometheus"
-      },
-      "signatureComponent": "pillars/demeter/stage.js",
-      "searchEnabled": false,
-      "eventPublishingEnabled": false,
-      "protectionLevel": "private_local",
-      "dependencies": [],
-      "placeholderRoute": "pillars/demeter/",
-      "implementationStatus": "placeholder"
-    },
-    {
       "id": "artemis",
       "name": "Artemis Sanctuary",
       "shortName": "Animals",
@@ -169,6 +141,14 @@
       "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
       "to": "pillars.json + deck/pillars.js",
       "firstWorkflow": "Keep original recipe quantities, scale a copy and follow the steps in cooking mode."
+    },
+    {
+      "id": "demeter",
+      "date": "2026-12-17",
+      "by": "claude",
+      "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
+      "to": "pillars.json + deck/pillars.js",
+      "firstWorkflow": "Open a bed, record a planting and view its dated care history."
     }
   ]
 }

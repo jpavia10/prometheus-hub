@@ -1,3 +1,7 @@
+## [2026-12-17] Claude — V4.2 journeys: Demeter replaces its placeholder (beds, plantings and their dated care)
+
+- `pillars/demeter/`: beds, plantings with ready dates, care for a bed or a planting, each bed's dated history with last watered and fed. Unit `demeter-garden.test.mjs` (4), walk `tools/review/demeter_journey.mjs`, 0 errors. Handoff section 13.
+
 ## [2026-12-17] Claude — V4.2 journeys: Ambrosia replaces its placeholder (original quantities kept, a scaled copy, cooking mode that keeps your place)
 
 - `pillars/ambrosia/`: recipes as written; a scaled copy by servings or factor with a side-by-side preview (the original never changes); cooking mode with timers from the steps, ticks and wake lock, resumed after a reload. Unit `ambrosia-recipes.test.mjs` (6), walk `tools/review/ambrosia_journey.mjs`, 0 errors. Handoff section 12.

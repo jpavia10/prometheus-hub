@@ -1,9 +1,19 @@
-# Demeter Conservatory
+# Demeter · Garden
 
-**Planned placeholder — not a live app.** Permanent address: `pillars/demeter/`.
+Live since 17 Dec 2026 (V4.2, FX-20261216-CLAUDE-JOURNEYS). Permanent address: `pillars/demeter/`.
 
-Plan and enjoy the living landscape.
+**First workflow:** open a bed, record a planting and view its dated care history.
 
-Future first action: Choose a planted bed to inspect its history and care.
+- **Beds** (`#bed`, `#bed=<id>`): name, where, light, soil, size, notes. A bed's page shows what is growing (with "ready about"
+  dates when days to harvest are known), when it was last watered and fed, and its history in date order: plantings, care,
+  harvests and clearings. "Watered today" in one tap.
+- **Record a planting** (`#plant`): the bed, the plant and variety, how (seed, seedlings, cuttings, bulbs, division), the date,
+  how many, days to harvest, a note. Later: harvested or cleared (with undo).
+- **Log care** (`#care`): watered, fed, mulched, pruned, weeded, a pest or disease, harvested, a note; for the whole bed or one
+  planting; how much; the date. Remove an entry with undo.
+- Export and import: `demeter-garden/1`, adds by id, never replaces; an entry for a bed the file doesn't have is refused.
 
-This directory is intentionally storage-free. Consult the V4.1 pillar brief, its privacy class and package nomination before creating any app code. Keep this route when promoting the pillar; replace the placeholder only after the approved implementation, manifest, registry, finder, offline and review gates pass. Do not add fake records, counters or disabled controls. Existing proposal protection metadata must be reconciled with V4.1 before promotion.
+Room (the hillside nursery): the herb bed `#bed`, the water course `#care`, the potting bench `#plant`.
+
+Files: `garden.js` (pure, `proofs/unit/demeter-garden.test.mjs`), `app.js`, `app.css`, `stage.js` (signature: the raised bed),
+`pillar.json`. Journey walk: `tools/review/demeter_journey.mjs`.

@@ -1,12 +1,12 @@
 {
- "built": "2026-12-17T10:23:50Z",
- "checked": "2026-12-17T10:23:50Z",
+ "built": "2026-12-17T10:30:09Z",
+ "checked": "2026-12-17T10:30:09Z",
  "version": 2,
  "today": "2026-12-17",
  "sources": {
   "queues": {
-   "read": 38,
-   "of": 38
+   "read": 39,
+   "of": 39
   },
   "titan_loop": {
    "read": 5,
@@ -587,6 +587,11 @@
    "todo": 0,
    "delivered": 0,
    "by": {}
+  },
+  "Demeter": {
+   "todo": 0,
+   "delivered": 0,
+   "by": {}
   }
  },
  "minimum": {},
@@ -627,7 +632,8 @@
   "Orpheus",
   "Aesthetica",
   "Daedalus",
-  "Ambrosia"
+  "Ambrosia",
+  "Demeter"
  ],
  "tasks": [
   {
