@@ -86,6 +86,22 @@ are kept apart: nothing here is owner-accepted yet.
   opened the other way round ("These are the two files, opened the other way round") → reload. 0 page errors.
 - **Not done:** video and sound versions; publishing an approved asset to the media library.
 
+## 5 · Academia: practice from a cited passage (third placeholder promoted)
+
+- **Route:** `pillars/academia/`. Choose a passage you marked in Calliope, a clipping from Athenaeum's question desk, or one
+  you paste with its source; tap the words to recall (or "Suggest words"); practise with blanks (Enter moves on and checks at
+  the last; case, accents and punctuation are forgiven); every check is saved as an attempt and the session after every
+  check, so a reload resumes on the same exercise. A word stays missed until a later attempt gets it right; "Practise the
+  missed ones" asks only those. Each exercise keeps its citation and opens its source. Calliope's and Athenaeum's storage is
+  read, never written. Room: the span `#practise`, the sketch `#make`, the fresco `#missed`. Signature: an arch whose stones
+  are the words learned; missed ones wait on the centring.
+- **Exercised** (`tools/review/academia_journey.mjs`, synthetic passages, 390×844 with touch and reduced motion, 1366×900):
+  the sketch → `#make` → the Calliope mark (citation: title, chapter, paragraph) → words adjusted by tap → save → keyboard
+  practice, one wrong → a typed exercise with its source → "Practise everything" → reload at 2 of 2 → resumed at 2 of 2 →
+  the fresco → `#missed` (focused, in view) → both missed words cleared → list: open source, remove, undo (attempts back) →
+  export `academia-practice/1` → Calliope and Athenaeum keys byte-identical → offline reload. 0 page errors.
+- **Not done:** spaced scheduling (what is due when), other exercise kinds (question and answer, order the steps).
+
 ## Next
 
-The next reserved destinations in DELIVERY order (Academia, Archimedes, Elysium, ...), one working first workflow each.
+The next reserved destinations in DELIVERY order (Archimedes, Elysium, ...), one working first workflow each.

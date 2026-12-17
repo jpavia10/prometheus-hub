@@ -828,8 +828,8 @@
       "district": "acropolis",
       "formerDistrict": "Acropolis",
       "description": "Learn and practice structured skills.",
-      "route": null,
-      "routeSource": "unassigned",
+      "route": "pillars/academia/",
+      "routeSource": "V4.2 promotion (FX-20261216-CLAUDE-JOURNEYS)",
       "emblem": "Emblems/pillar-academia.svg",
       "path": "M1 9 12 3l11 6-11 6ZM5 12v5q7 6 14 0v-5m3-2v8",
       "landmark": "Lecture steps",
@@ -894,12 +894,11 @@
       "interior": {
         "id": "interior/academia",
         "image": null,
-        "firstAction": "Open a lesson on the teaching desk.",
+        "firstAction": "Choose a passage you kept and tap the words to recall.",
         "review": {
           "status": "pending"
         }
-      },
-      "placeholderRoute": "pillars/academia/"
+      }
     },
     "archimedes": {
       "id": "archimedes",

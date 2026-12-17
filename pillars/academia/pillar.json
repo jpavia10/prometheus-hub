@@ -1,17 +1,69 @@
 {
   "manifest": 1,
   "id": "academia",
-  "name": "Academia Academy",
-  "state": "proposed",
-  "implementationStatus": "placeholder",
+  "name": "Academia · Practice",
+  "state": "live",
   "route": "pillars/academia/",
-  "mission": "Learn and practice structured skills.",
-  "signature": "Reserved: The learning desk",
-  "owns": [],
-  "reads": [],
+  "group": "mind",
+  "hue": 236,
+  "mission": "Practice from what you read: turn a cited passage (a mark in Calliope, a clipping from Athenaeum's question desk, or one you paste with its source) into a recall exercise, attempt it, and come back to the words you missed. Reads those passages without changing them; keeps its own exercises and attempts.",
+  "signature": "The bridge lesson: an arch whose stones are the words you have learned; the ones still missed wait on the centring until you answer them right.",
+  "owns": [
+    "prometheus.academia.exercises",
+    "prometheus.academia.attempts",
+    "prometheus.academia.session"
+  ],
+  "reads": [
+    "prometheus.calliope.marks",
+    "prometheus.calliope.shelf",
+    "prometheus.athenaeum.desk"
+  ],
   "publishes": [],
   "search": [],
-  "commands": [],
-  "records": [],
+  "commands": [
+    {
+      "id": "practise",
+      "label": "Practise",
+      "open": "#practise",
+      "words": [
+        "practise",
+        "practice",
+        "study",
+        "recall",
+        "quiz"
+      ]
+    },
+    {
+      "id": "make-exercise",
+      "label": "Make a practice exercise",
+      "open": "#make",
+      "words": [
+        "exercise",
+        "lesson",
+        "flashcard",
+        "learn",
+        "memorise"
+      ]
+    },
+    {
+      "id": "missed-words",
+      "label": "Practise the missed words",
+      "open": "#missed",
+      "words": [
+        "missed",
+        "mistakes",
+        "review",
+        "again"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "collection": "exercise",
+      "key": "prometheus.academia.exercises",
+      "kind": "practice exercise",
+      "title": "title"
+    }
+  ],
   "events": []
 }

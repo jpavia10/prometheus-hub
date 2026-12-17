@@ -173,34 +173,6 @@
       "implementationStatus": "placeholder"
     },
     {
-      "id": "academia",
-      "name": "Academia Academy",
-      "shortName": "Learning",
-      "what": "Learn and practice structured skills.",
-      "repo": "",
-      "home": "pillars/academia",
-      "route": "pillars/academia/",
-      "live": "",
-      "category": "mind",
-      "state": "proposed",
-      "look": "prometheus",
-      "hostingType": "local",
-      "dataOwner": "academia",
-      "manifestPath": "pillars/academia/pillar.json",
-      "visualIdentity": {
-        "hue": 236,
-        "icon": "cap",
-        "look": "prometheus"
-      },
-      "signatureComponent": "pillars/academia/stage.js",
-      "searchEnabled": false,
-      "eventPublishingEnabled": false,
-      "protectionLevel": "private_local",
-      "dependencies": [],
-      "placeholderRoute": "pillars/academia/",
-      "implementationStatus": "placeholder"
-    },
-    {
       "id": "artemis",
       "name": "Artemis Sanctuary",
       "shortName": "Animals",
@@ -329,6 +301,14 @@
       "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
       "to": "pillars.json + deck/pillars.js",
       "firstWorkflow": "Compare two local asset versions at matched zoom with a wipe, record provenance and export a decision."
+    },
+    {
+      "id": "academia",
+      "date": "2026-12-17",
+      "by": "claude",
+      "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
+      "to": "pillars.json + deck/pillars.js",
+      "firstWorkflow": "Turn a cited passage into a practice exercise, attempt it and resume missed items."
     }
   ]
 }

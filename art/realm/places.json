@@ -1,5 +1,5 @@
 {
- "about": "Where each pillar stands in the realm painting (art/realm/realm_6k.webp), as fractions of its width and height; placed by Claude by eye on 2026-11-22. 'core' is the pearl spire (the command button). Atlas (the mill hall by Titan) and Aegis (the stone bridge) added 2026-11-25. Calliope (the tall chapel with the green waterfall, lower left of the spire) added 2026-12-17. Iris (the harbour pier by Odyssey's boat) added 2026-12-17.",
+ "about": "Where each pillar stands in the realm painting (art/realm/realm_6k.webp), as fractions of its width and height; placed by Claude by eye on 2026-11-22. 'core' is the pearl spire (the command button). Atlas (the mill hall by Titan) and Aegis (the stone bridge) added 2026-11-25. Calliope (the tall chapel with the green waterfall, lower left of the spire) added 2026-12-17. Iris (the harbour pier by Odyssey's boat) added 2026-12-17. Academia (the curved terrace below Athenaeum's dome) added 2026-12-17.",
  "core": [
   0.5,
   0.4381
@@ -128,6 +128,10 @@
   "iris": [
    0.873,
    0.886
+  ],
+  "academia": [
+   0.362,
+   0.338
   ]
  }
 }

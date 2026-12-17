@@ -1,0 +1,32 @@
+/* Academia · Practice: the passage in the shared theme; the blanks are the only bright things on the page. */
+#app { scroll-margin-top: 84px; }
+.ac-pane { display: grid; gap: 14px; margin-top: 14px; }
+.ac-h { font-size: 1.05rem; margin: 0 0 6px; overflow-wrap: anywhere; }
+.ac-head { display: grid; gap: 8px; }
+.ac-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.ac-seg [aria-checked="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.ac-typed, .ac-draft, .ac-home, .ac-card, .ac-empty { padding: 14px 16px; display: grid; gap: 10px; }
+.ac-typed .ta { min-height: 8em; }
+.ac-src, .ac-exlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ac-srcrow, .ac-ex { padding: 14px 16px; display: grid; gap: 6px; min-width: 0; }
+.ac-srcrow blockquote { margin: 0; padding-left: 12px; border-left: 2px solid var(--accent); font-family: Georgia, "Iowan Old Style", serif; line-height: 1.55; overflow-wrap: anywhere; }
+.ac-srcrow .btn { justify-self: start; }
+.ac-srcrow .fine, .ac-ex .fine, .ac-cite { margin: 0; overflow-wrap: anywhere; }
+.ac-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ac-words { margin: 0; font-family: Georgia, "Iowan Old Style", serif; font-size: 1.08rem; line-height: 2.05; overflow-wrap: anywhere; }
+.ac-w { font: inherit; color: inherit; background: none; border: 0; border-radius: 6px; padding: 1px 2px; margin: 0; cursor: pointer; border-bottom: 1px dotted rgba(255, 255, 255, .28); }
+.ac-w:hover { background: rgba(255, 255, 255, .07); }
+.ac-w:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ac-w.on { background: color-mix(in srgb, var(--accent) 26%, transparent); border-bottom: 2px solid var(--accent); color: #fff; }
+.ac-passage { margin: 4px 0; font-family: Georgia, "Iowan Old Style", serif; font-size: 1.12rem; line-height: 2.1; overflow-wrap: anywhere; }
+.ac-blank { font: inherit; font-size: .98em; width: calc(var(--n) * .72em + 24px); max-width: 100%; padding: 1px 6px; margin: 0 1px; border: 0; border-bottom: 2px solid var(--accent); border-radius: 6px 6px 0 0; background: rgba(255, 255, 255, .08); color: #fff; text-align: center; }
+.ac-blank:focus { outline: none; background: rgba(255, 255, 255, .14); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 60%, transparent); }
+.ac-blank.ok { border-bottom-color: #8ce6a0; background: rgba(140, 230, 160, .14); }
+.ac-blank.no { border-bottom-color: #ffb0a8; background: rgba(255, 176, 168, .12); text-decoration: line-through; text-decoration-color: rgba(255, 176, 168, .7); }
+.ac-fix { display: inline-block; margin: 0 4px 0 2px; padding: 0 6px; border-radius: 6px; background: rgba(140, 230, 160, .16); color: #c8f5d3; font-size: .9em; line-height: 1.6; }
+.ac-result:empty { display: none; }
+.ac-result { display: grid; gap: 8px; }
+.ac-result p { margin: 0; }
+.ac-undo { position: fixed; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: rgba(12, 14, 24, .96); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
+@media (pointer: coarse) { .ac-acts .btn, .ac-seg .btn, .ac-srcrow .btn { min-height: 44px; } .ac-w { padding: 4px 3px; } }
+@media (prefers-reduced-motion: reduce) { .ac-w, .ac-blank { transition: none; } }

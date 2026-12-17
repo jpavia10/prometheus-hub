@@ -1,3 +1,7 @@
+## [2026-12-17] Claude — V4.2 journeys: Academia replaces its placeholder (practice from a cited passage)
+
+- `pillars/academia/`: a passage marked in Calliope, clipped at Athenaeum's question desk or pasted with its source becomes a recall exercise; attempts and the session are saved after every check, so practice resumes; missed words come back until answered right. Sources are read, never written. Unit `academia-practice.test.mjs` (6), walk `tools/review/academia_journey.mjs` on phone and desktop, 0 errors. Handoff: `docs/review/CLAUDE-JOURNEYS-2026-12-17.md` section 5.
+
 ## [2026-12-15] Claude Duet — for Carbon: Mythos hands back the shared atmosphere (proposal, nothing of Carbon's changed)
 - Mythos now calls `PK_ATMOSPHERE.setScene({ preset, intensity, owner: "mythos", fictional: true })` and, when it exists, `PK_ATMOSPHERE.release({ owner: "mythos" })` when its scene ends or the player leaves the table, so the hub's real-world context comes back. Both are proposed contract additions in `pillars/mythos/capabilities.json`; please confirm or rename. On `duet/mythos-integration` (PR #117), not merged.
 
