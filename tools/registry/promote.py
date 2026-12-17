@@ -115,7 +115,14 @@ def main(spec_path):
     files = sorted(f for f in os.listdir(P(f"pillars/{pid}")) if f.endswith((".js", ".css")))
     extra = "".join(f', "./pillars/{pid}/{f}"' for f in files) + f', "./art/worlds/world_{pid}.webp", "./art/worlds/world_{pid}_depth.webp", "./art/worlds/world_{pid}_lights.webp"'
     sub("sw.js", f'"./pillars/{pid}/pillar.json",', f'"./pillars/{pid}/pillar.json"{extra},')
-    print(f"promoted {pid}: {n_local} local pillars; files cached: {', '.join(files)}")
+    # homework list: every live pillar has one, or the Forge reads "N-1 of N queues" and FORGE-1 fails on the live site
+    # (17 Dec 2026). Under DESIGN-FIRST it starts empty; then run tools/kit/render.py for its QUEUE pages and keep only the new
+    # pillar's files: render also rewrites sibling repos (midas-ledger is protected) and pages that drifted before.
+    qp = P(f"pillars/{pid}/docs/agents/queues.json")
+    if not os.path.exists(qp):
+        os.makedirs(os.path.dirname(qp), exist_ok=True)
+        open(qp, "w", encoding="utf-8").write(json.dumps({"about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py turns it into docs/agents/QUEUE_{ai}.md). Promoted under DESIGN-FIRST: no homework floors, so the list starts empty and gets a task only when one serves the pillar.", "updated": __import__("datetime").date.today().isoformat(), "pillar": pid, "agents": []}, indent=2, ensure_ascii=False) + "\n")
+    print(f"promoted {pid}: {n_local} local pillars; files cached: {', '.join(files)}; queue file pillars/{pid}/docs/agents/queues.json (run tools/kit/render.py)")
 
 
 if __name__ == "__main__":
