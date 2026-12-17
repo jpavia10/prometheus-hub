@@ -485,6 +485,9 @@
     const p = E.step(world, intent);
     if (!p.ok) return { error: (p.errors || [])[0] || "That can't be told here." };
     const by = tl.by ? tl.byName : "The party";
+    if (tl.party) /* R33: told to the party */
+      return { narration: tl.asked ? `The party puts the question to ${tl.byName}.` : `${tl.byName} gathers the party close and speaks quietly.`, effects: [intent], facts: [], cues: [],
+        why: [`A telling needs no luck: ${tl.byName} knows ${tl.name}, it is something that can be told, the party doesn't know it yet, and ${tl.byName} is here. The party comes to know it.`], source: "loom" };
     return { narration: `${by} draws ${tl.toName} aside and speaks quietly.`, effects: [intent], facts: [], cues: [],
       why: [`A telling needs no luck: ${tl.by ? tl.byName : "the party"} knows ${tl.name}, ${tl.toName} doesn't yet, and both are here. Only ${tl.toName} comes to know it.`], source: "loom" };
   }
@@ -569,6 +572,24 @@
     return out;
   }
 
+  /* R33: "Ask Old Bren about The toll rate": someone here who knows something that can be told, which the party doesn't
+     know yet. Only in a world that marks something tellable, and only what the engine would take now (previewed first). */
+  function askOffers(world, me, max) {
+    if (!E.readTell || !E.mindsOf || !E.canTell || !(world.knowledge || []).some((k) => k.tellable === true)) return [];
+    const out = [];
+    for (const x of E.mindsOf(world)) {
+      if (x.id === me.id || plainName(x.who) !== x.who) continue;
+      for (const name of E.canTell(world, x).canTell || []) {
+        if (out.length >= max) return out;
+        if (plainName(name) !== name) continue;
+        const intent = `ask ${x.who} about ${name}`, tl = E.readTell(world, intent);
+        if (!tl || tl.error || !previews(world, intent)) continue;
+        out.push({ label: `Ask ${x.who} about ${name}`, intent, kind: "ask", why: `${x.who} knows ${name} and is here; the party doesn't know it yet.` });
+      }
+    }
+    return out;
+  }
+
   /* ---------- what a person in the scene could do: a few told intents built from the world as it stands ----------
      offers(world, charId) -> [{ label, intent, kind, why }]. Each intent goes to the storyteller like typed words, so
      nothing here changes the world; it only reads the scene: where they are, who they're bound to, what they remember. */
@@ -613,9 +634,9 @@
     if (!here && has("mind")) add("Look around", `${a} looks around`, "mind", "");
     /* R24/R25: trades and promises, only where the world has them and the engine would take them now. One of each is
        kept within the limit (after the person's own first offers), the rest follow if there is room. */
-    const extra = [...tradeOffers(world), ...promiseOffers(world, me, a, 2), ...tellOffers(world, me, a, 2)].filter((o) => !out.some((x) => x.intent === o.intent));
+    const extra = [...tradeOffers(world), ...promiseOffers(world, me, a, 2), ...tellOffers(world, me, a, 2), ...askOffers(world, me, 2)].filter((o) => !out.some((x) => x.intent === o.intent));
     if (!extra.length) return out.slice(0, max);
-    const keep = [extra.find((o) => o.kind === "buy") || extra.find((o) => o.kind === "sell"), extra.find((o) => o.kind === "promise"), extra.find((o) => o.kind === "tell")].filter(Boolean).slice(0, max);
+    const keep = [extra.find((o) => o.kind === "buy") || extra.find((o) => o.kind === "sell"), extra.find((o) => o.kind === "promise"), extra.find((o) => o.kind === "tell") || extra.find((o) => o.kind === "ask")].filter(Boolean).slice(0, max);
     return [...out.slice(0, max - keep.length), ...keep, ...extra.filter((o) => !keep.includes(o))].slice(0, max);
   }
 
@@ -645,6 +666,7 @@
       brief.promises ? "- This world keeps promises (\"promises\" in the brief). One can be proposed as an effect, \"<Name> promises <Who> to <what> by turn N\" (or \"that <condition>\", \"within N turns\"), only to someone the brief names and only of something the world can check. The world alone keeps or breaks it, and only its own consequences follow; a promise broken to someone is a wrong they hold, which a later apology is weighed against." : null,
       brief.trade ? "- This world has markets (\"trade\" in the brief). A trade can be proposed as an effect, \"buy [N] <Good> [at <Market>]\", \"sell [N] <Good> [at <Market>]\" or \"trade N <Thing> for <Good> [at <Market>]\" (the forms under \"grammar\"), only with a market marked \"here\" and only for what it sells or buys, at its own price, if the party can pay. Prices, stock and what a market deals in are its own; a trade is never told in narration, foretold or left to a roll." : null,
       brief.minds && brief.minds.length ? "- People here know things of their own (\"minds\" in the brief). Someone can pass on what they know only as an effect, \"<Name> tells <Name> about <something>\", when both are present; it is never told in narration, and no one comes to know anything by an effect that says they learn it." : null,
+      brief.minds && brief.minds.some((x) => x.canTell) ? "- Someone here can tell the party what they know (\"canTell\" in \"minds\"), only as an effect, \"<Name> tells the party about <something>\" (or the party's \"ask <Name> about <something>\"), and only for what is listed there; it is never told in narration." : null, /* R33 */
       brief.motives && brief.motives.length ? "- People here want or fear things (\"motives\" in the brief). Let them colour how people speak and act in the narration, but never give anyone a motive, change one or end one, in narration or as an effect: a motive is the author's, it ends only when what it names comes about in the world, and people act on one only as the world draws it." : null,
       brief.laws ? "- This world has laws and customs (\"laws\" in the brief). Never declare one broken or honoured, in narration or as an effect: the world judges the party's deeds against them where they hold and names what follows. A character may warn of one or tempt the party to break it." : null,
       brief.waiting ? `- An event is waiting: "${brief.waiting.event}". The only allowed effect is "choose N" for one of its choices.` : null,

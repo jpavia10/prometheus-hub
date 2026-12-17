@@ -607,6 +607,7 @@ textarea.lt-g-in { resize: vertical; }
 .lt-deed.lt-k-mind { border-color: rgba(120, 200, 230, .4); background: rgba(120, 200, 230, .07); }
 .lt-deed.lt-k-rest { border-color: rgba(150, 210, 160, .42); background: rgba(150, 210, 160, .07); }
 .lt-deed.lt-k-tell { border-color: rgba(240, 201, 138, .55); background: rgba(240, 201, 138, .1); } /* R30 */
+.lt-deed.lt-k-ask { border-color: rgba(240, 201, 138, .55); background: rgba(240, 201, 138, .1); } /* R33 */
 .lt-deed:disabled { opacity: .45; cursor: default; }
 @media (pointer: coarse) { .lt-deed { min-height: 44px; } }
 

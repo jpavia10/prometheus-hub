@@ -1212,7 +1212,7 @@
     /* R19 ripples: what can be learned (and whether it is), the standings with the deeds that move them, and how long ago
        each happening the world watches last took place. The author may correct a standing or what is known by hand, as
        a recorded edit; play can't. */
-    items(".lt-knowledge", "knowledge", "Knowledge", (k) => [el("b", { text: k.name + ((marks.known || []).includes(k.id) ? " · known" : " · not yet") }),
+    items(".lt-knowledge", "knowledge", "Knowledge", (k) => [el("b", { text: k.name + ((marks.known || []).includes(k.id) ? " · known" : " · not yet") + (k.tellable ? " · can be told" : "") }),
       el("small", { text: k.learned ? "Learned when " + k.learned : "Learned through a rule, an event or a choice that says “learn " + k.name + "”" }), k.text ? el("span", { text: k.text }) : null,
       knownBy(k)],
     null, (k, li) => editBtn(li, { path: "known." + k.id, label: `${k.name} (known)`, type: "boolean", def: { label: k.name }, value: (marks.known || []).includes(k.id) }));
@@ -1350,10 +1350,11 @@
       { k: "when", label: "When they act (optional)", max: 200, ph: "every 2 turns" },
       { k: "weight", label: "Weight (1 to 9)", ph: "1", num: true },
       { k: "text", label: "What the story says (optional)", area: true, max: 500, wide: true, ph: "Orrin leans in and lowers their voice" }] },
-    { kind: "Knowledge", title: "Add something to learn", note: "Something the party can come to know: a secret, a name, a way through. It is learned only through the world itself: a rule, an event or a choice whose Then says “learn The Tide's Hour”, or the first turn “Learned when” is true (a discovery). A turn that just says so is refused. Conditions can then ask “knows …”, “doesn't know …” and “turns since learning … >= 3”. A person can know it too: a Then that says “Sefa learns The Tide's Hour”, or a turn where someone who knows it tells them (“Mara tells Sefa about The Tide's Hour”); ask “Sefa knows …”.", fields: [
+    { kind: "Knowledge", title: "Add something to learn", note: "Something the party can come to know: a secret, a name, a way through. It is learned only through the world itself: a rule, an event or a choice whose Then says “learn The Tide's Hour”, or the first turn “Learned when” is true (a discovery). A turn that just says so is refused. Conditions can then ask “knows …”, “doesn't know …” and “turns since learning … >= 3”. A person can know it too: a Then that says “Sefa learns The Tide's Hour”, or a turn where someone who knows it tells them (“Mara tells Sefa about The Tide's Hour”); ask “Sefa knows …”. Ticked “Can be told to the party”, someone who knows it can tell the party too, where the party is (“Mara tells the party about The Tide's Hour”, or the turn “ask Mara about The Tide's Hour”), and “turns since telling the party about … >= 2” counts from then.", fields: [
       { k: "name", label: "Name", max: 80, ph: "The Tide's Hour" },
       { k: "learned", label: "Learned when (optional, a discovery)", max: 200, wide: true, ph: "Old Shrine remembers prayed" },
-      { k: "text", label: "What the party learns (optional)", area: true, max: 1000, wide: true, ph: "The causeway opens at the slack." }] },
+      { k: "text", label: "What the party learns (optional)", area: true, max: 1000, wide: true, ph: "The causeway opens at the slack." },
+      { k: "tellable", label: "Can be told to the party", check: true }] },
     { kind: "Standing", title: "Add a standing", note: "How a place or a codex entry regards the party. It moves only by the deeds you name, one per line with how far, read from what each turn records: taking from <place>, <place or name> remembers <words>, choosing <choice>, completing <quest>, losing <quest>, arriving at <place>, leaving <place>, resting or resting at <place>, learning <something>, or an event's title. What the story says can follow a dash. Rules, events and quests can ask “Old Shrine standing >= 2”; a turn can't move it by saying so.", fields: [
       { k: "who", label: "Held by", standers: true },
       { k: "label", label: "Called (optional)", max: 40, ph: "standing" },
@@ -1533,7 +1534,7 @@
     if (kind === "Motive") { set("who", it.who); set("aim", it.aim); set("what", it.what); set("unless", it.unless); set("does", it.does); set("when", it.when); set("weight", it.weight); set("text", it.text); } /* R31 */
     if (kind === "Agenda") { set("who", it.who); set("goal", it.goal); set("when", it.when); set("then", it.then); set("until", it.until); set("text", it.text); }
     if (kind === "Entity") { set("kind", it.kind); set("name", it.name); set("place", it.place ? placeName(it.place) : ""); set("text", it.text); for (const s of f.form.querySelectorAll("select[data-kinds]")) s.disabled = true; }
-    if (kind === "Knowledge") { set("name", it.name); set("learned", it.learned); set("text", it.text); }
+    if (kind === "Knowledge") { set("name", it.name); set("learned", it.learned); set("text", it.text); set("tellable", it.tellable); }
     if (kind === "PromiseKind") { set("name", it.name); set("kept", it.kept); set("broken", it.broken); set("text", it.text); }
     if (kind === "Law") { set("name", it.name); set("who", it.who ? standerName(it.who) : ""); set("rule", it.expects ? "expects" : "forbids"); set("deeds", (it.forbids || it.expects || []).join("\n"));
       set("at", (it.at || []).map((x) => placeName(x)).join(", ")); set("witness", it.witness); set("broken", it.broken); set("honoured", it.honoured); set("text", it.text); }
