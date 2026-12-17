@@ -1,12 +1,12 @@
 {
- "built": "2026-12-17T05:59:12Z",
- "checked": "2026-12-17T05:59:12Z",
+ "built": "2026-12-17T06:10:36Z",
+ "checked": "2026-12-17T06:10:36Z",
  "version": 2,
  "today": "2026-12-16",
  "sources": {
   "queues": {
    "read": 28,
-   "of": 30
+   "of": 31
   },
   "titan_loop": {
    "read": 5,
@@ -547,6 +547,11 @@
    "todo": 0,
    "delivered": 0,
    "by": {}
+  },
+  "Academia": {
+   "todo": 0,
+   "delivered": 0,
+   "by": {}
   }
  },
  "minimum": {},
@@ -579,7 +584,8 @@
   "Aegis",
   "Quartermaster",
   "Calliope",
-  "Iris"
+  "Iris",
+  "Academia"
  ],
  "tasks": [
   {
@@ -66978,6 +66984,7 @@
   }
  },
  "warnings": [
+  "Academia: queue pillars/academia/docs/agents/queues.json unreadable",
   "Calliope: queue pillars/calliope/docs/agents/queues.json unreadable",
   "Iris: queue pillars/iris/docs/agents/queues.json unreadable"
  ]
