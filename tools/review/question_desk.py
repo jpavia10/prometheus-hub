@@ -95,8 +95,13 @@ def verify(browser,url,w,h):
     assert q.locator(".current select option:checked").inner_text().startswith("Changed position")
     assert q.locator(".held code").text_content().split("#")[0]==q.locator(".current code").text_content().split("#")[0]
     q.reload()
+    # V4.2 (DELIVERY item 3, 17 Dec 2026): the investigation resumes after a reload: the same question, the reading at the
+    # refinement and the pin; "Back to paths" returns to the routes (on a phone the reading fills the screen)
+    q.wait_for_selector(".qd-release")
+    assert field.input_value()==item['title']
+    assert q.locator(".current .qd-body").inner_text()=="Track the light at the equinox."
+    if not q.locator(".qd-route").first.is_visible(): q.get_by_role("button",name="Back to paths").click()
     q.wait_for_selector(".qd-route")
-    assert q.locator(".qd-release").count()==0 and field.input_value()==""
     revised=q.evaluate(snapshot)
     assert [r for r in revised if r["id"]!=item["id"]]==original
     found=next(r for r in revised if r["id"]==item["id"])
@@ -106,9 +111,11 @@ def verify(browser,url,w,h):
     q.wait_for_function("!document.querySelector('.qd-list')")
     assert item["title"] not in q.locator('#questions').text_content()
     q.evaluate("document.getElementById('pk-lock').remove()")
+    q.wait_for_selector('.qd-layout')                     # unlocked: the desk returns with the investigation resumed
+    if not q.locator('.qd-route').first.is_visible(): q.get_by_role("button",name="Back to paths").click()
     q.wait_for_selector('.qd-route')
     assert not errors,errors
-    print('PASS',w,h,'three paths, focus and scroll, compare, proposal filter, native capture, exact search, append, reload, lock')
+    print('PASS',w,h,'three paths, focus and scroll, compare, proposal filter, native capture, exact search, append, reload resumes, lock')
     ctx.close()
 
 def offline(browser,url):
