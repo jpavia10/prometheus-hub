@@ -1776,8 +1776,8 @@
       "district": "hearth-district",
       "formerDistrict": "Hearth Hills",
       "description": "Cook, discover and preserve recipes.",
-      "route": null,
-      "routeSource": "unassigned",
+      "route": "pillars/ambrosia/",
+      "routeSource": "V4.2 promotion (FX-20261216-CLAUDE-JOURNEYS)",
       "emblem": "Emblems/pillar-ambrosia.svg",
       "path": "M2 11h20q0 8-10 9-10-1-10-9ZM8 22h8M7 8q-3-2 0-5m5 5q-3-3 0-6m5 6q-3-2 0-5",
       "landmark": "Bread oven",
@@ -1842,12 +1842,11 @@
       "interior": {
         "id": "interior/ambrosia",
         "image": null,
-        "firstAction": "Open the recipe book to the current collection.",
+        "firstAction": "Write a recipe, scale a copy and cook from it.",
         "review": {
           "status": "pending"
         }
-      },
-      "placeholderRoute": "pillars/ambrosia/"
+      }
     },
     "artemis": {
       "id": "artemis",

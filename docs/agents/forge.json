@@ -1,12 +1,12 @@
 {
- "built": "2026-12-17T10:17:07Z",
- "checked": "2026-12-17T10:17:07Z",
+ "built": "2026-12-17T10:23:50Z",
+ "checked": "2026-12-17T10:23:50Z",
  "version": 2,
  "today": "2026-12-17",
  "sources": {
   "queues": {
-   "read": 37,
-   "of": 37
+   "read": 38,
+   "of": 38
   },
   "titan_loop": {
    "read": 5,
@@ -582,6 +582,11 @@
    "todo": 0,
    "delivered": 0,
    "by": {}
+  },
+  "Ambrosia": {
+   "todo": 0,
+   "delivered": 0,
+   "by": {}
   }
  },
  "minimum": {},
@@ -621,7 +626,8 @@
   "Dionysia",
   "Orpheus",
   "Aesthetica",
-  "Daedalus"
+  "Daedalus",
+  "Ambrosia"
  ],
  "tasks": [
   {

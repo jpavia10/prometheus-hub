@@ -210,6 +210,22 @@ are kept apart: nothing here is owner-accepted yet.
 - **Fixed while walking:** retiring counted as the last service.
 - **Not done:** attaching a receipt or manual (Records holds documents); reminders for checks.
 
+## 12 · Ambrosia: the kitchen (tenth placeholder promoted)
+
+- **Route:** `pillars/ambrosia/`. Recipes kept exactly as written (title, serves, ingredients and steps one per line, source,
+  notes). Scale a copy by servings or a factor: each line is read into quantity (whole, decimal, 1 1/2, ½, ranges), unit and
+  the rest, shown beside its original, in kitchen fractions for cups and spoons and rounded weights; "Keep this copy" saves a
+  new recipe naming its original and factor; the original is untouched. Cooking mode: one step at a time in large type, ← →
+  or swipe, timers offered for each time a step names (lower end of a range), still running across steps and chiming when
+  done, the ingredients to tick, the screen kept awake; step, ticks and timers survive a reload or a visit. Room: the cookbook
+  `#recipes`, the oven `#cook`, the bread board `#scale`.
+- **Exercised** (`tools/review/ambrosia_journey.mjs`, 390×844 with touch and reduced motion, 1366×900): the cookbook → write
+  "Soda bread" for 4 → the bread board → serves 6 → preview 3¾ cups flour, 1½ tsp soda, 2¼ cups buttermilk, 300 g butter, a
+  pinch of salt unchanged → keep the copy → the original's lines identical → cook the copy → to step 3 by swipe or keys →
+  tick the flour → start the 25-minute timer → reload → the town → the oven → step 3, flour ticked, timer still counting →
+  finish (cooking cleared) → remove and undo → export → offline. 0 page errors.
+- **Not done:** unit conversion (cups to grams needs each ingredient's density); a shopping list (Quartermaster holds lists).
+
 ## Next
 
-The next reserved destinations in DELIVERY order: ambrosia, demeter, artemis, chronicle, one working first workflow each.
+The next reserved destinations in DELIVERY order: demeter, artemis, chronicle, one working first workflow each.

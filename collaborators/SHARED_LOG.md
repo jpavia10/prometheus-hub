@@ -1,3 +1,7 @@
+## [2026-12-17] Claude — V4.2 journeys: Ambrosia replaces its placeholder (original quantities kept, a scaled copy, cooking mode that keeps your place)
+
+- `pillars/ambrosia/`: recipes as written; a scaled copy by servings or factor with a side-by-side preview (the original never changes); cooking mode with timers from the steps, ticks and wake lock, resumed after a reload. Unit `ambrosia-recipes.test.mjs` (6), walk `tools/review/ambrosia_journey.mjs`, 0 errors. Handoff section 12.
+
 ## [2026-12-17] Claude — V4.2 journeys: Daedalus replaces its placeholder (devices and their service histories, never a credential)
 
 - `pillars/daedalus/`: devices with a dossier (age, warranty, version, last service), services logged against them, retire and bring back with history, find by any part of a serial; anything that looks like a password, PIN, key or token is refused, imports too. Unit `daedalus-devices.test.mjs` (6), walk `tools/review/daedalus_journey.mjs`, 0 errors. Handoff section 11.

@@ -61,34 +61,6 @@
       "implementationStatus": "placeholder"
     },
     {
-      "id": "ambrosia",
-      "name": "Ambrosia Kitchen",
-      "shortName": "Kitchen",
-      "what": "Cook, discover and preserve recipes.",
-      "repo": "",
-      "home": "pillars/ambrosia",
-      "route": "pillars/ambrosia/",
-      "live": "",
-      "category": "homestead",
-      "state": "proposed",
-      "look": "prometheus",
-      "hostingType": "local",
-      "dataOwner": "ambrosia",
-      "manifestPath": "pillars/ambrosia/pillar.json",
-      "visualIdentity": {
-        "hue": 72,
-        "icon": "pot",
-        "look": "prometheus"
-      },
-      "signatureComponent": "pillars/ambrosia/stage.js",
-      "searchEnabled": false,
-      "eventPublishingEnabled": false,
-      "protectionLevel": "private_local",
-      "dependencies": [],
-      "placeholderRoute": "pillars/ambrosia/",
-      "implementationStatus": "placeholder"
-    },
-    {
       "id": "artemis",
       "name": "Artemis Sanctuary",
       "shortName": "Animals",
@@ -189,6 +161,14 @@
       "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
       "to": "pillars.json + deck/pillars.js",
       "firstWorkflow": "Inspect a device, associate a service event and recover its history without credentials."
+    },
+    {
+      "id": "ambrosia",
+      "date": "2026-12-17",
+      "by": "claude",
+      "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
+      "to": "pillars.json + deck/pillars.js",
+      "firstWorkflow": "Keep original recipe quantities, scale a copy and follow the steps in cooking mode."
     }
   ]
 }

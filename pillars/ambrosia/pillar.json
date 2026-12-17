@@ -1,17 +1,65 @@
 {
   "manifest": 1,
   "id": "ambrosia",
-  "name": "Ambrosia Kitchen",
-  "state": "proposed",
-  "implementationStatus": "placeholder",
+  "name": "Ambrosia · Kitchen",
+  "state": "live",
   "route": "pillars/ambrosia/",
-  "mission": "Cook, discover and preserve recipes.",
-  "signature": "Reserved: The recipe book",
-  "owns": [],
+  "group": "homestead",
+  "hue": 72,
+  "mission": "Your recipes with their quantities exactly as written; scale a copy for more or fewer people (the original never changes, the copy says what it came from); then cook from it one step at a time in large type, with timers read from the steps, ingredients to tick, the screen kept awake, and your place kept through a reload or a visit.",
+  "signature": "The bread oven: a loaf for each recipe, scaled copies beside their originals; the oven glows while you cook and marks the step on its door.",
+  "owns": [
+    "prometheus.ambrosia.recipes",
+    "prometheus.ambrosia.cooking"
+  ],
   "reads": [],
   "publishes": [],
   "search": [],
-  "commands": [],
-  "records": [],
+  "commands": [
+    {
+      "id": "recipes",
+      "label": "Recipes",
+      "open": "#recipes",
+      "words": [
+        "recipe",
+        "recipes",
+        "cookbook",
+        "dish",
+        "bake"
+      ]
+    },
+    {
+      "id": "cook",
+      "label": "Cooking mode",
+      "open": "#cook",
+      "words": [
+        "cook",
+        "cooking",
+        "steps",
+        "timer",
+        "kitchen"
+      ]
+    },
+    {
+      "id": "scale-recipe",
+      "label": "Scale a recipe",
+      "open": "#scale",
+      "words": [
+        "scale",
+        "servings",
+        "double",
+        "halve",
+        "portions"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "collection": "recipe",
+      "key": "prometheus.ambrosia.recipes",
+      "kind": "recipe",
+      "title": "title"
+    }
+  ],
   "events": []
 }

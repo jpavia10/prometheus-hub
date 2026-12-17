@@ -39,6 +39,7 @@ export const PILLARS = [
   P("orpheus", "Orpheus · Music room", "Orpheus", "Your own music in your order: arrange the queue, listen, and come back to the track you chose.", "pillars/orpheus/", 259, "music"),
   P("aesthetica", "Aesthetica · Gallery", "Aesthetica", "Hang your own pictures as exhibitions with wall labels, set their order and walk them full screen.", "pillars/aesthetica/", 311, "palette"),
   P("daedalus", "Daedalus · Workshop", "Daedalus", "The devices in the house, each with its service history; found again by serial, never a password kept.", "pillars/daedalus/", 62, "chip"),
+  P("ambrosia", "Ambrosia · Kitchen", "Ambrosia", "Recipes with their original quantities, a scaled copy when you need one, and a cooking mode that keeps your place.", "pillars/ambrosia/", 72, "pot"),
   P("quartermaster", "Quartermaster · Supply & Valley Runs", "Quartermaster", "Mountain supply logistics, par-level stock, shipping supplies, and valley-run vs delivery math.", "pillars/quartermaster/", 162, "crate"),
 ];
 export const pillar = (id) => PILLARS.find((p) => p.id === id);
