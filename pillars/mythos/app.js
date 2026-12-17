@@ -285,7 +285,7 @@
   });
 
   $("#export").onclick = () => download(`mythos_${day()}.json`, S.dump());
-  $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); emitStore(); } catch (e) { toast(e.message); } };
+  window.addEventListener("mythos:archive", paint);
 
   paint();
 

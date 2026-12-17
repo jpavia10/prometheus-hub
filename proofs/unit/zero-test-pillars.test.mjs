@@ -53,11 +53,22 @@ test("polis/kern-rules.js loads sourced Kern County ordinances with code section
   }
 });
 
-test("mythos/canon-data.js loads dated creative canon entries with zero duplicate IDs", () => {
-  const { MYTHOS_CANON } = evalBrowserScript("pillars/mythos/canon-data.js");
-  assert.ok(Array.isArray(MYTHOS_CANON.entries) && MYTHOS_CANON.entries.length >= 8);
-  const ids = MYTHOS_CANON.entries.map((e) => e.id);
-  assert.equal(new Set(ids).size, ids.length);
+test("Mythos keeps private seeds off Pages and merges dated archive records once by id", () => {
+  const { MythosArchive: A } = evalBrowserScript("pillars/mythos/archive.js");
+  assert.throws(() => readFileSync(resolve(ROOT, "pillars/mythos/canon-data.js")), {code:"ENOENT"});
+  for (const path of ["sw.js","pillars/mythos/index.html","pillars/mythos/app.js"])
+    assert.doesNotMatch(readFileSync(resolve(ROOT,path),"utf8"), /canon-data[.]js|MYTHOS_CANON/);
+  const entries = Array.from({length:8}, (_,i)=>({id:"fixture"+i,title:"Story "+i,updated:"2024-01-01",future:{i}}));
+  const data = A.inspect({schema:"mythos-private-archive/1",entries});
+  const local = {...entries[0],title:"Local edit"};
+  const {merged} = A.plan("entries",JSON.stringify([local]),data.entries);
+  assert.equal(merged.length,8);
+  assert.equal(merged[0].title,local.title);
+  assert.equal(merged[7].future.i,7);
+  assert.equal(A.plan("entries",JSON.stringify(merged),entries).extra.length,0);
+  assert.throws(()=>A.plan("entries","broken",entries));
+  assert.throws(()=>A.plan("entries",null,[local,local]));
+  assert.throws(()=>A.plan("worlds",null,[]));
 });
 
 test("sylade (presence) pillar.json manifest is valid and keeps zero private leakage contract", () => {

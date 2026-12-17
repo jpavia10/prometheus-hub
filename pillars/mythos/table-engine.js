@@ -4829,7 +4829,7 @@
     }
     /** save(world, expectedRev): expectedRev is the revision this world had when it was read (0 for a new world). */
     /* The next document: every write moves seq on by one and carries a fresh tag (see idbLedger). */
-    const stamp = (r, g, worlds) => JSON.stringify({ schemaVersion: SCHEMA, seq: g ? g.next.seq : (r.doc.seq || 0) + 1, tag: g ? g.next.tag : newId("save"), worlds });
+    const stamp = (r, g, worlds) => JSON.stringify({ ...r.doc, schemaVersion: SCHEMA, seq: g ? g.next.seq : (r.doc.seq || 0) + 1, tag: g ? g.next.tag : newId("save"), worlds });
     function save(world, expectedRev, g) {
       lastError = null;
       const fail = (error, code) => { lastError = error; return { ok: false, error, code }; };

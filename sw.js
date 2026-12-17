@@ -169,6 +169,7 @@ var SHELL = [
   "./pillars/kin/research-r7.js",
   "./pillars/kin/research-r8.js",
   "./pillars/kin/school-calendars.js",
+  "./pillars/mythos/archive.js",
   "./pillars/mythos/table-engine.js", "./pillars/mythos/table.js", "./pillars/mythos/table.css", "./pillars/mythos/table-stage.js", "./pillars/mythos/capabilities.js", "./pillars/mythos/table-teller.js", "./pillars/mythos/table-genesis.js",   // Mythos Living Table R33.
   "./pillars/mythos/research-r6.js",
   "./pillars/mythos/research-r7.js",
