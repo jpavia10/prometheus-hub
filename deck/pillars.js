@@ -42,6 +42,7 @@ export const PILLARS = [
   P("ambrosia", "Ambrosia · Kitchen", "Ambrosia", "Recipes with their original quantities, a scaled copy when you need one, and a cooking mode that keeps your place.", "pillars/ambrosia/", 72, "pot"),
   P("demeter", "Demeter · Garden", "Demeter", "Garden beds, what was planted in them, and every watering, feed and harvest in date order.", "pillars/demeter/", 112, "leaf"),
   P("artemis", "Artemis · Sanctuary", "Artemis", "The animals you care for and a private timeline of their walks, meals, vet visits, vaccines and weight.", "pillars/artemis/", 127, "paw"),
+  P("chronicle", "Chronicle · Life story", "Chronicle", "Private, dated memories of your own life, resting on records you already keep, found again by decade and year.", "pillars/chronicle/", 350, "scroll"),
   P("quartermaster", "Quartermaster · Supply & Valley Runs", "Quartermaster", "Mountain supply logistics, par-level stock, shipping supplies, and valley-run vs delivery math.", "pillars/quartermaster/", 162, "crate"),
 ];
 export const pillar = (id) => PILLARS.find((p) => p.id === id);

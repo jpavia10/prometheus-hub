@@ -50,21 +50,22 @@ test("private experiences stay inside their owner", () => {
 });
 
 test("bad catalogs are refused: wrong owner, proposed owner approving, missing or cyclic dependency, retired without a successor", () => {
+  const withProposed = new Map([...owners, ["loom", "proposed"]]);
   const errs = validateCatalog([
     { ...pub("hub/a"), owner: "garage" },
-    pub("chronicle/reel"),                                              // chronicle is only proposed (Iris and Dionysia were promoted 17 Dec)
+    pub("loom/reel"),                                                   // a synthetic proposed owner (every 17 Dec proposal is live now)
     pub("hub/b", { dependencies: ["hub/c"] }), pub("hub/c", { dependencies: ["hub/b"] }),
     pub("hub/d", { dependencies: ["hub/missing"] }),
     pub("hub/e", { lifecycle: "retired" }),
     pub("nobody/x"),
     pub("hub/f", { entry: { module: "../outside.js" } }),
     pub("hub/g", { entry: { module: "deck/not-there.js" } }),
-  ], { owners, exists });
+  ], { owners: withProposed, exists });
   for (const want of ["does not match its id", "only proposed", "cycle", "missing 'hub/missing'", "replacedBy", "not a live or proposed", "relative .js path", "does not exist"]) {
     assert.ok(errs.some((e) => e.includes(want)), `${want}\n${errs.join("\n")}`);
   }
-  const lab = [pub("chronicle/reel", { lifecycle: "draft" })];
-  assert.deepEqual(validateCatalog(lab, { owners, exists }), []);
-  assert.throws(() => resolve(lab, "chronicle/reel", { pillar: "hub" }), /draft/);
-  assert.equal(resolve(lab, "chronicle/reel", { pillar: "hub", lab: true }).id, "chronicle/reel");
+  const lab = [pub("loom/reel", { lifecycle: "draft" })];
+  assert.deepEqual(validateCatalog(lab, { owners: withProposed, exists }), []);
+  assert.throws(() => resolve(lab, "loom/reel", { pillar: "hub" }), /draft/);
+  assert.equal(resolve(lab, "loom/reel", { pillar: "hub", lab: true }).id, "loom/reel");
 });

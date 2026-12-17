@@ -3,36 +3,7 @@
   "schema": 1,
   "accepted": "2026-12-12",
   "source": "hub_chatgpt_C1-preflight_20261212-1758 (sha256 fac13698...), corrected by Claude",
-  "pillars": [
-    {
-      "id": "chronicle",
-      "name": "Chronicle · Life Story",
-      "shortName": "Life story",
-      "what": "Curate a private autobiographical record and aspirations.",
-      "repo": "",
-      "home": "pillars/chronicle",
-      "route": "pillars/chronicle/",
-      "live": "",
-      "category": "core",
-      "state": "proposed",
-      "look": "prometheus",
-      "hostingType": "local",
-      "dataOwner": "chronicle",
-      "manifestPath": "pillars/chronicle/pillar.json",
-      "visualIdentity": {
-        "hue": 350,
-        "icon": "scroll",
-        "look": "prometheus"
-      },
-      "signatureComponent": "pillars/chronicle/stage.js",
-      "searchEnabled": false,
-      "eventPublishingEnabled": false,
-      "protectionLevel": "private_local",
-      "dependencies": [],
-      "placeholderRoute": "pillars/chronicle/",
-      "implementationStatus": "placeholder"
-    }
-  ],
+  "pillars": [],
   "promoted": [
     {
       "id": "calliope",
@@ -129,6 +100,14 @@
       "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
       "to": "pillars.json + deck/pillars.js",
       "firstWorkflow": "Choose a companion, record a care event and revisit its private timeline."
+    },
+    {
+      "id": "chronicle",
+      "date": "2026-12-17",
+      "by": "claude",
+      "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
+      "to": "pillars.json + deck/pillars.js",
+      "firstWorkflow": "Draft a private dated memory, attach an existing source and find it by period."
     }
   ]
 }

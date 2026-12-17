@@ -1,0 +1,41 @@
+/* Chronicle · Life story: a writing desk, a source picker, and decades and years to find a memory again. */
+#app { scroll-margin-top: 84px; }
+.ch-pane { display: grid; gap: 14px; margin-top: 14px; }
+.ch-h { font-size: 1.02rem; margin: 0 0 8px; }
+.ch-form, .ch-find, .ch-drafts, .ch-read { padding: 14px 16px; display: grid; gap: 10px; }
+.ch-form .kicker { margin: 0; }
+.ch-fields { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.ch-fields .wide { grid-column: 1 / -1; }
+.ch-text { font-family: Georgia, "Iowan Old Style", serif; font-size: 1.05rem; line-height: 1.6; min-height: 12em; }
+.ch-when { margin: -2px 0 0; font-size: .88rem; opacity: .85; }
+.ch-when.bad { color: #ffd2cc; opacity: 1; }
+.ch-sources { display: grid; gap: 8px; }
+.ch-sources > .btn { justify-self: start; }
+.ch-srclist, .ch-pick { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ch-src { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, .05); }
+.ch-src a { color: inherit; overflow-wrap: anywhere; }
+.ch-src.gone { opacity: .65; }
+.ch-srcp { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.ch-src .btn { margin-left: auto; }
+.ch-picker { display: grid; gap: 8px; padding: 10px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .12); }
+.ch-search { font: inherit; color: inherit; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); border-radius: 10px; padding: 9px 12px; }
+.ch-pick { max-height: 320px; overflow: auto; }
+.ch-cand { width: 100%; display: grid; gap: 2px; text-align: left; padding: 8px 10px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, .04); color: inherit; font: inherit; cursor: pointer; min-height: 44px; }
+.ch-cand:hover:not(:disabled) { background: rgba(255, 255, 255, .08); }
+.ch-cand:disabled { opacity: .45; cursor: default; }
+.ch-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.ch-drafts ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ch-decades, .ch-years { display: flex; flex-wrap: wrap; gap: 6px; }
+.ch-decades [aria-pressed="true"], .ch-years [aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.ch-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ch-card { width: 100%; display: grid; gap: 3px; text-align: left; padding: 12px 16px; color: inherit; font: inherit; cursor: pointer; border: 1px solid rgba(255, 255, 255, .1); }
+.ch-card b { font-size: 1.05rem; overflow-wrap: anywhere; }
+.ch-card .fine { margin: 0; }
+.ch-whenl { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.ch-read #ch-back { justify-self: start; }
+.ch-title { margin: 0; font-size: 1.4rem; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; overflow-wrap: anywhere; }
+.ch-private { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25); opacity: .85; }
+.ch-body p { margin: 0 0 .9em; font-family: Georgia, "Iowan Old Style", serif; font-size: 1.08rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ch-room { margin-right: 8px; }
+.ch-undo { position: fixed; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: rgba(12, 14, 24, .96); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
+@media (pointer: coarse) { .ch-acts .btn, .ch-decades .btn, .ch-years .btn { min-height: 44px; } }

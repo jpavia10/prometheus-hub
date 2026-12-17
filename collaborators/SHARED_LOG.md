@@ -1,3 +1,7 @@
+## [2026-12-17] Claude — V4.2 journeys: Chronicle replaces the last placeholder (private dated memories on your own records, found by period)
+
+- `pillars/chronicle/`: memories with a "when" that may be a day, month, year, about a year, decade or span; an autosaved draft; sources attached as record references from any pillar and resolved when shown; find by decade, year and word. All 42 destinations are live; `docs/pillars/proposed.json` is empty, and the proposal tests now prove their rules on Chronicle as it stood before promotion. Unit `chronicle-memories.test.mjs` (7), walk `tools/review/chronicle_journey.mjs`, 0 errors. Handoff section 15.
+
 ## [2026-12-17] Claude — V4.2 journeys: Artemis replaces its placeholder (companions and their private care timeline)
 
 - `pillars/artemis/`: companions, care with due dates, a private timeline by month with age, weight change and what is due or overdue; no search or events. Unit `artemis-companions.test.mjs` (5), walk `tools/review/artemis_journey.mjs`, 0 errors. Handoff section 14.

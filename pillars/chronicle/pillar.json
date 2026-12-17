@@ -1,17 +1,66 @@
 {
   "manifest": 1,
   "id": "chronicle",
-  "name": "Chronicle · Life Story",
-  "state": "proposed",
-  "implementationStatus": "placeholder",
+  "name": "Chronicle · Life story",
+  "state": "live",
   "route": "pillars/chronicle/",
-  "mission": "Curate a private autobiographical record and aspirations.",
-  "signature": "Reserved: The archive",
-  "owns": [],
+  "group": "core",
+  "hue": 350,
+  "mission": "Your own story, privately: draft a memory with when it happened as exactly as you know it (a day, a month, a year, about a year, a decade, a span), where and who was there; attach the records it rests on from the rest of Prometheus (resolved where they live, never copied); and find it again by decade and year or by its words. Drafts save as you write. Never searched or published by the hub.",
+  "signature": "The stair of hours: a step for each decade your memories touch, lit by how many it holds; drafts wait as candles at the foot.",
+  "owns": [
+    "prometheus.chronicle.memories",
+    "prometheus.chronicle.editing"
+  ],
   "reads": [],
   "publishes": [],
   "search": [],
-  "commands": [],
-  "records": [],
+  "commands": [
+    {
+      "id": "write-memory",
+      "label": "Write a memory",
+      "open": "#write",
+      "words": [
+        "memory",
+        "memoir",
+        "story",
+        "life",
+        "write"
+      ]
+    },
+    {
+      "id": "attach-source",
+      "label": "Attach a source to a memory",
+      "open": "#attach",
+      "words": [
+        "source",
+        "evidence",
+        "attach",
+        "keepsake",
+        "cite"
+      ]
+    },
+    {
+      "id": "find-by-period",
+      "label": "Find a memory by period",
+      "open": "#periods",
+      "words": [
+        "decade",
+        "year",
+        "period",
+        "remember",
+        "when"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "collection": "memory",
+      "key": "prometheus.chronicle.memories",
+      "kind": "memory",
+      "title": "title",
+      "visibility": "private"
+    }
+  ],
   "events": []
 }

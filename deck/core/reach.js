@@ -13,7 +13,7 @@ export const MANIFESTS = [
   "pillars/observatory/pillar.json", "pillars/kin/pillar.json", "pillars/sylade/pillar.json",
   "pillars/aether/pillar.json", "pillars/polis/pillar.json", "pillars/mythos/pillar.json",
   "pillars/continuity/pillar.json", "pillars/atlas/pillar.json", "pillars/aegis/pillar.json",
-  "pillars/quartermaster/pillar.json", "pillars/calliope/pillar.json", "pillars/iris/pillar.json", "pillars/academia/pillar.json", "pillars/archimedes/pillar.json", "pillars/elysium/pillar.json", "pillars/dionysia/pillar.json", "pillars/orpheus/pillar.json", "pillars/aesthetica/pillar.json", "pillars/daedalus/pillar.json", "pillars/ambrosia/pillar.json", "pillars/demeter/pillar.json", "pillars/artemis/pillar.json",
+  "pillars/quartermaster/pillar.json", "pillars/calliope/pillar.json", "pillars/iris/pillar.json", "pillars/academia/pillar.json", "pillars/archimedes/pillar.json", "pillars/elysium/pillar.json", "pillars/dionysia/pillar.json", "pillars/orpheus/pillar.json", "pillars/aesthetica/pillar.json", "pillars/daedalus/pillar.json", "pillars/ambrosia/pillar.json", "pillars/demeter/pillar.json", "pillars/artemis/pillar.json", "pillars/chronicle/pillar.json",
 ];
 let loaded = [], manifestEpoch=0;
 export function loadManifests() {

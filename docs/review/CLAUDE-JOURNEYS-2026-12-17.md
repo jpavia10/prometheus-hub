@@ -254,6 +254,25 @@ are kept apart: nothing here is owner-accepted yet.
   export after the prompt → offline. 0 page errors.
 - **Not done:** reminders (no notifications without the owner's say); photographs (Argus).
 
+## 15 · Chronicle: the life story (thirteenth and last placeholder promoted)
+
+- **Route:** `pillars/chronicle/`. A memory: title, when, where, who was there, what you remember, and sources. "When" may be a
+  day, a month ("June 1998"), a year, about a year (two years either side), a decade or a span, and becomes a range of days so a
+  memory is found by any period it overlaps. The memory being written autosaves as a draft (an untouched draft is not kept);
+  keeping it needs a title, a when the page understands and the text. A source is a record reference into any other pillar
+  (`kit/records.js`): the picker lists the records already on the device, the memory stores only the reference, and the read view
+  resolves it to the record's title and pillar when shown ("No longer on this device" if it is gone). Find by period: decades,
+  then years, and words. Private: no search, no events, nothing published; export asks first. Room: the story book `#write`, the
+  keepsake chest `#attach`, the three skies `#periods`.
+- **Exercised** (`tools/review/chronicle_journey.mjs`, 390×844 with touch and reduced motion, 1366×900), with a synthetic device in
+  Daedalus and a synthetic person in Kin on the device: the story book → "june 1998" read as June 1998 (1998-06-01 to 06-30) →
+  reload keeps the draft → the keepsake chest → both records offered and attached as `daedalus/device/d-walk` and
+  `kin/person/p-walk` → kept → read view links both to their pillars → "last summer" refused with the formats to try, then
+  "about 1994" and "2003" kept → the three skies → 1990s · 2 and 2000s · 1 → 1990s by keyboard → years 1992-1996 and 1998 →
+  1998 shows only the bike, 1995 only the bread → the word "saddle" finds the bike → reload keeps the read view → remove and undo
+  → no other storage holds the text and the sources stay references → export after the prompt → offline. 0 page errors.
+- **Not done:** photographs inside a memory (Argus records can be attached as sources); a printed life-story book.
+
 ## Next
 
-The last reserved destination in DELIVERY order: chronicle, one working first workflow each.
+Every reserved destination now has its first workflow (sections 3-15). Next in DELIVERY order: task-level proof for the existing apps.

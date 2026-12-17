@@ -8,8 +8,19 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
 const registry = read("pillars.json");
 
+// Every proposal on the 17 Dec list is live now, so the refusals below are proven on Chronicle as it stood before its promotion:
+// a copy of the registry without it, and Chronicle back on the proposed list (its town place stays where it is)
+const unpromoted = { ...registry, pillars: registry.pillars.filter((p) => p.id !== "chronicle") };
+function addSample(prop) {
+  const c = registry.pillars.find((p) => p.id === "chronicle");
+  const p = { id: c.id, name: c.name, shortName: c.shortName, what: c.what, route: c.route, state: "proposed", hostingType: "local",
+    dataOwner: c.dataOwner, protectionLevel: c.protectionLevel, visualIdentity: { ...c.visualIdentity } };
+  prop.pillars.push(p);
+  return p;
+}
+
 // validateProposals reads files from rootDir; give it an in-memory root by writing a scratch copy
-function withDocs(mutate) {
+function withDocs(mutate, reg = registry) {
   const dir = fs.mkdtempSync(path.join(ROOT, ".tmp-proposals-"));
   try {
     const prop = read(PROPOSED_REL), town = read(TOWN_REL);
@@ -18,7 +29,7 @@ function withDocs(mutate) {
       fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
       fs.writeFileSync(path.join(dir, rel), JSON.stringify(v));
     }
-    return validateProposals({ rootDir: dir, registry });
+    return validateProposals({ rootDir: dir, registry: reg });
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
@@ -27,22 +38,28 @@ test("accepted proposals and the town contract agree with the live registry", ()
   const prop = read(PROPOSED_REL).pillars;
   const town = read(TOWN_REL);
   const live = registry.pillars.filter((p) => p.state === "live" && p.hostingType !== "desk");
-  assert.equal(town.places.length, live.length + prop.length);   // every destination placed once: 41 live + 1 proposed (twelve promoted 17 Dec: Calliope to Artemis)
-  assert.ok(prop.some((p) => p.id === "chronicle"));
+  assert.equal(town.places.length, live.length + prop.length);   // every destination placed once: 42 live + 0 proposed (thirteen promoted 17 Dec: Calliope to Chronicle)
+  assert.ok(!prop.some((p) => p.id === "chronicle") && registry.pillars.some((p) => p.id === "chronicle" && p.state === "live"));   // promoted 17 Dec
   assert.ok(!prop.some((p) => p.id === "iris") && registry.pillars.some((p) => p.id === "iris" && p.state === "live"));   // promoted 17 Dec
   assert.equal(Object.keys(town.districts).length, 7);
 });
 
-test("a proposal whose light is within 6 degrees of another place is refused (first seen as ChatGPT's Orpheus 300 vs Mythos 304; Orpheus is live since 17 Dec, so Chronicle stands in)", () => {
-  const errs = withDocs((prop) => { prop.pillars.find((p) => p.id === "chronicle").visualIdentity.hue = 300; });
+test("a well-formed proposal with its own place and light passes; it must be placed in the town", () => {
+  assert.deepEqual(withDocs((prop) => { addSample(prop); }, unpromoted), []);
+  const errs = withDocs((prop, town) => { addSample(prop); town.places = town.places.filter((p) => p.id !== "chronicle"); }, unpromoted);
+  assert.ok(errs.some((e) => e.includes("'chronicle' has no place")), errs.join("\n"));
+});
+
+test("a proposal whose light is within 6 degrees of another place is refused (first seen as ChatGPT's Orpheus 300 vs Mythos 304; every proposal is live since 17 Dec, so Chronicle as it was stands in)", () => {
+  const errs = withDocs((prop) => { addSample(prop).visualIdentity.hue = 300; }, unpromoted);
   assert.ok(errs.some((e) => e.includes("chronicle") && e.includes("'mythos'")), errs.join("\n"));
 });
 
 test("a protection, a route clash, or a non-proposed state is refused", () => {
   const errs = withDocs((prop) => {
-    const p = prop.pillars.find((x) => x.id === "chronicle");
+    const p = addSample(prop);
     p.protectionLevel = "public"; p.route = "pillars/kin/"; p.state = "live";
-  });
+  }, unpromoted);
   assert.ok(errs.some((e) => e.includes("unknown protectionLevel")));
   assert.ok(errs.some((e) => e.includes("already taken")));
   assert.ok(errs.some((e) => e.includes("state must be 'proposed'")));

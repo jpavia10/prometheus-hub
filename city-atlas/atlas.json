@@ -2328,8 +2328,8 @@
       "district": "old-town",
       "formerDistrict": "Old Town",
       "description": "Curate a private autobiographical record and aspirations.",
-      "route": null,
-      "routeSource": "unassigned",
+      "route": "pillars/chronicle/",
+      "routeSource": "V4.2 promotion (FX-20261216-CLAUDE-JOURNEYS)",
       "emblem": "Emblems/pillar-chronicle.svg",
       "path": "M3 21 17 7M6 18C2 9 13 1 22 2c0 3-1 7-3 9l-5 1 2 1q-3 5-10 5ZM12 21h10",
       "landmark": "House of stories",
@@ -2394,12 +2394,11 @@
       "interior": {
         "id": "interior/chronicle",
         "image": null,
-        "firstAction": "Choose a volume by period or event.",
+        "firstAction": "Write a memory and attach a record it rests on.",
         "review": {
           "status": "pending"
         }
-      },
-      "placeholderRoute": "pillars/chronicle/"
+      }
     },
     "apollo": {
       "id": "apollo",
