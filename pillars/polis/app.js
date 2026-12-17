@@ -153,6 +153,7 @@
       h("span", null, h("b", null, w.title), " ", h("span." + (PILL[w.status] || "pill"), null, w.status), h("br"),
         h("span.stat-s", null, `${w.jurisdiction}${w.due ? " · due " + w.due : ""}${w.rule ? " · " + w.rule : ""}`)),
       h("span", { style: "display:flex;gap:6px;flex-wrap:wrap" },
+        h("a.btn.quiet.small", {href:"chronology/?watch="+encodeURIComponent(w.id)}, "Chronology"),
         h("button.btn.quiet.small", { type: "button", onclick: () => { S.update("watches", w.id, { status: NEXT_STATUS[w.status] || "watching" }); paint(); emitStore(); } }, "Cycle State"),
         w.due ? h("button.btn.quiet.small", { type: "button", onclick: () => { if (window.PB) PB.deadlines.publish({ title: `Polis: ${w.title}`, date: w.due, source: "polis", kind: "civic", ref: w.id }); toast("Published to shared calendar"); } }, "Calendar") : null,
         h("button.btn.quiet.small", { type: "button", onclick: () => { S.remove("watches", w.id); if (window.PB) PB.deadlines.unpublish("polis", w.id); paint(); emitStore(); } }, "Remove"))

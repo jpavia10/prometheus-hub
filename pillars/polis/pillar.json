@@ -10,7 +10,8 @@
   "signature": "Jurisdiction ring radar showing local, county, and state watch status.",
   "owns": [
     "prometheus.polis.watches",
-    "prometheus.polis.notes"
+    "prometheus.polis.notes",
+    "prometheus.polis.chronology"
   ],
   "reads": [],
   "publishes": [
