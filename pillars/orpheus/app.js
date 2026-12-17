@@ -178,7 +178,7 @@
     upNext.replaceChildren(...(rest.length ? rest.slice(0, 6).map((id, k) => row(id, o.indexOf(id), o, false)) : [h("li.or-none", null, o.length ? "Nothing after this track." : "Nothing yet.")]));
     const total = o.reduce((s, id) => s + ((byId(id) || {}).duration || 0), 0);
     box.replaceChildren(h("div.glass.or-qhead", null, h("p", null, o.length ? `${o.length} track${o.length === 1 ? "" : "s"} · ${Q.fmt(total)}` : "The queue is empty."), h("button.btn", { type: "button", id: "or-add", onclick: openPicker }, "Add music from this device")),
-      o.length ? h("ol.glass.or-list", null, ...o.map((id, k) => row(id, k, o, true))) : null);
+      ...(o.length ? [h("ol.glass.or-list", null, ...o.map((id, k) => row(id, k, o, true)))] : []));
   }
   function removeTrack(id) {
     const c = byId(id), o = order(), at = o.indexOf(id), p0 = pos()[id];

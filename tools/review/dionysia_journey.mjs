@@ -88,7 +88,7 @@ async function run(vp, tag) {
   await page.waitForFunction(() => window.DIONYSIA && window.DIONYSIA.now && window.DIONYSIA.video.readyState >= 1, null, { timeout: 10000 }).catch(() => {});
   step(tag + ": offline", { title: await page.locator(".dy-title").innerText().catch(() => ""), at: await vt(page).catch(() => null) });
   await ctx.setOffline(false);
-  step(tag + ": width", await page.evaluate(() => ({ sideways: document.documentElement.scrollWidth > innerWidth })));
+  step(tag + ": width", await page.evaluate(() => ({ sideways: document.documentElement.scrollWidth > innerWidth, strayNull: /\b(null|undefined|NaN)\b/.test(document.body.innerText) })));
   step(tag + ": errors", errors);
   await browser.close();
 }

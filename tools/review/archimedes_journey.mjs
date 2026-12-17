@@ -109,7 +109,7 @@ async function run(vp, tag) {
   await page.reload({ waitUntil: "load" }).catch((e) => step(tag + ": offline reload error", String(e)));
   step(tag + ": offline", { tabs: await page.locator(".tab").count(), trials: await page.locator(".ar-trial").count() });
   await ctx.setOffline(false);
-  step(tag + ": width", await page.evaluate(() => ({ sideways: document.documentElement.scrollWidth > innerWidth })));
+  step(tag + ": width", await page.evaluate(() => ({ sideways: document.documentElement.scrollWidth > innerWidth, strayNull: /\b(null|undefined|NaN)\b/.test(document.body.innerText) })));
   step(tag + ": errors", errors);
   await browser.close();
 }

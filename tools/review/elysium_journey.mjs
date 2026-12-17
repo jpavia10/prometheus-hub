@@ -91,7 +91,7 @@ async function run(vp, tag) {
   await page.click('.tab[data-tab="views"]'); await page.locator(".el-framebox").scrollIntoViewIfNeeded(); await page.waitForTimeout(1500);
   step(tag + ": offline", { tabs: await page.locator(".tab").count(), view: await page.evaluate(() => window.ELYSIUM && window.ELYSIUM.prefs.view), brightness: await lit(page) });
   await ctx.setOffline(false);
-  step(tag + ": width", await page.evaluate(() => ({ sideways: document.documentElement.scrollWidth > innerWidth })));
+  step(tag + ": width", await page.evaluate(() => ({ sideways: document.documentElement.scrollWidth > innerWidth, strayNull: /\b(null|undefined|NaN)\b/.test(document.body.innerText) })));
   step(tag + ": errors", errors);
   await browser.close();
 }

@@ -119,7 +119,7 @@ async function run(vp, tag) {
   step(tag + ": offline", { tabs: await page.locator(".tab").count(), home: await page.locator(".ac-home .sub").innerText().catch(() => "missing") });
   await ctx.setOffline(false);
   // the stage signature and the page fits
-  step(tag + ": stage + width", await page.evaluate(() => ({ reads: [...document.querySelectorAll(".pk-stage-reads *")].map((x) => x.textContent).filter(Boolean).slice(0, 6), sideways: document.documentElement.scrollWidth > innerWidth })));
+  step(tag + ": stage + width", await page.evaluate(() => ({ reads: [...document.querySelectorAll(".pk-stage-reads *")].map((x) => x.textContent).filter(Boolean).slice(0, 6), sideways: document.documentElement.scrollWidth > innerWidth, strayNull: /\b(null|undefined|NaN)\b/.test(document.body.innerText) })));
   step(tag + ": errors", errors);
   await browser.close();
 }

@@ -240,14 +240,14 @@
       const c = M.compare(A, B);
       if (c.error) cmp.append(h("p", null, c.error));
       else {
-        cmp.append(h("h2.ar-h", null, `Comparing ${A.label} and ${B.label}`),
+        cmp.append(...[h("h2.ar-h", null, `Comparing ${A.label} and ${B.label}`),
           h("p.fine", null, h("span.ar-key.a", null, "A"), ` ${A.label} · `, h("span.ar-key.b", null, "B"), ` ${B.label}`),
           responseChart(c.model, [{ values: A.response, color: A_COL, key: "a", angle: c.model === "screw" ? A.settings.angle : null }, { values: B.response, color: B_COL, key: "b", angle: c.model === "screw" ? B.settings.angle : null }]),
           c.model === "screw" && c.settings.filter((r) => r.changed).every((r) => r.k === "angle") ? h("p.fine", null, "Only the inclination differs, so both trials lie on one curve; the dots show where each sits.") : null,
           h("table.ar-table", null, h("caption", null, "Settings"), h("thead", null, h("tr", null, h("th", { scope: "col" }, ""), h("th", { scope: "col" }, "A"), h("th", { scope: "col" }, "B"))),
             h("tbody", null, ...c.settings.map((r) => h("tr" + (r.changed ? ".changed" : ""), null, h("th", { scope: "row" }, r.label + (r.changed ? " · changed" : "")), h("td", null, fmt(r.a)), h("td", null, fmt(r.b)))))),
           h("table.ar-table", null, h("caption", null, "What the model did"), h("thead", null, h("tr", null, h("th", { scope: "col" }, ""), h("th", { scope: "col" }, "A"), h("th", { scope: "col" }, "B"), h("th", { scope: "col" }, "B − A"))),
-            h("tbody", null, ...c.measures.map((r) => h("tr", null, h("th", { scope: "row" }, r.label + (r.unit ? ` (${r.unit})` : "")), h("td", null, fmt(r.a)), h("td", null, fmt(r.b)), h("td", null, r.delta == null ? "—" : (r.delta > 0 ? "+" : "") + fmt(r.delta)))))));
+            h("tbody", null, ...c.measures.map((r) => h("tr", null, h("th", { scope: "row" }, r.label + (r.unit ? ` (${r.unit})` : "")), h("td", null, fmt(r.a)), h("td", null, fmt(r.b)), h("td", null, r.delta == null ? "—" : (r.delta > 0 ? "+" : "") + fmt(r.delta))))))].filter(Boolean));   /* append() writes a null as the word "null" */
       }
     } else cmp.append(h("p", null, picks.length ? "Pick one more trial of the same model to compare." : "Pick two trials of the same model to compare them."));
     box.replaceChildren(cmp, h("ul.ar-tlist", null, ...list.map((t) => {
