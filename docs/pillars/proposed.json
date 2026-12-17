@@ -31,34 +31,6 @@
       "dependencies": [],
       "placeholderRoute": "pillars/chronicle/",
       "implementationStatus": "placeholder"
-    },
-    {
-      "id": "artemis",
-      "name": "Artemis Sanctuary",
-      "shortName": "Animals",
-      "what": "Care for and remember animal companions.",
-      "repo": "",
-      "home": "pillars/artemis",
-      "route": "pillars/artemis/",
-      "live": "",
-      "category": "homestead",
-      "state": "proposed",
-      "look": "prometheus",
-      "hostingType": "local",
-      "dataOwner": "artemis",
-      "manifestPath": "pillars/artemis/pillar.json",
-      "visualIdentity": {
-        "hue": 127,
-        "icon": "paw",
-        "look": "prometheus"
-      },
-      "signatureComponent": "pillars/artemis/stage.js",
-      "searchEnabled": false,
-      "eventPublishingEnabled": false,
-      "protectionLevel": "private_local",
-      "dependencies": [],
-      "placeholderRoute": "pillars/artemis/",
-      "implementationStatus": "placeholder"
     }
   ],
   "promoted": [
@@ -149,6 +121,14 @@
       "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
       "to": "pillars.json + deck/pillars.js",
       "firstWorkflow": "Open a bed, record a planting and view its dated care history."
+    },
+    {
+      "id": "artemis",
+      "date": "2026-12-17",
+      "by": "claude",
+      "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
+      "to": "pillars.json + deck/pillars.js",
+      "firstWorkflow": "Choose a companion, record a care event and revisit its private timeline."
     }
   ]
 }

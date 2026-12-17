@@ -1,5 +1,5 @@
 {
- "about": "Where each pillar stands in the realm painting (art/realm/realm_6k.webp), as fractions of its width and height; placed by Claude by eye on 2026-11-22. 'core' is the pearl spire (the command button). Atlas (the mill hall by Titan) and Aegis (the stone bridge) added 2026-11-25. Calliope (the tall chapel with the green waterfall, lower left of the spire) added 2026-12-17. Iris (the harbour pier by Odyssey's boat) added 2026-12-17. Academia (the curved terrace below Athenaeum's dome) added 2026-12-17. Archimedes (the stone steps down to the river below Hermes's tower) added 2026-12-17. Elysium (the quiet bank by the lake, under the lamp) added 2026-12-17. Dionysia (the lamp-lit bank by the rowboat, between the pond and the harbour) added 2026-12-17. Orpheus (the lamp-lit path by the pond) added 2026-12-17. Aesthetica (the lamp-lit garden walk below Titan's hall) added 2026-12-17. Daedalus (the chimneyed workshop beside the Foundry) added 2026-12-17. Ambrosia (the end of the lodge's porch) added 2026-12-17. Demeter (the pine terrace behind Midas's temple) added 2026-12-17.",
+ "about": "Where each pillar stands in the realm painting (art/realm/realm_6k.webp), as fractions of its width and height; placed by Claude by eye on 2026-11-22. 'core' is the pearl spire (the command button). Atlas (the mill hall by Titan) and Aegis (the stone bridge) added 2026-11-25. Calliope (the tall chapel with the green waterfall, lower left of the spire) added 2026-12-17. Iris (the harbour pier by Odyssey's boat) added 2026-12-17. Academia (the curved terrace below Athenaeum's dome) added 2026-12-17. Archimedes (the stone steps down to the river below Hermes's tower) added 2026-12-17. Elysium (the quiet bank by the lake, under the lamp) added 2026-12-17. Dionysia (the lamp-lit bank by the rowboat, between the pond and the harbour) added 2026-12-17. Orpheus (the lamp-lit path by the pond) added 2026-12-17. Aesthetica (the lamp-lit garden walk below Titan's hall) added 2026-12-17. Daedalus (the chimneyed workshop beside the Foundry) added 2026-12-17. Ambrosia (the end of the lodge's porch) added 2026-12-17. Demeter (the pine terrace behind Midas's temple) added 2026-12-17. Artemis (the yard beside Kin's cabin) added 2026-12-17.",
  "core": [
   0.5,
   0.4381
@@ -164,6 +164,10 @@
   "demeter": [
    0.16,
    0.425
+  ],
+  "artemis": [
+   0.868,
+   0.545
   ]
  }
 }

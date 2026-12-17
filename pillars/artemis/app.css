@@ -1,0 +1,62 @@
+/* Artemis · Sanctuary: companion cards, a head with facts and dues, and a private timeline by month. */
+#app { scroll-margin-top: 84px; }
+.at-pane { display: grid; gap: 14px; margin-top: 14px; }
+.at-h { font-size: 1.05rem; margin: 0 0 8px; }
+.at-bar { padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+.at-bar p { margin: 0; }
+.at-list, .at-found { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.at-card { width: 100%; display: grid; gap: 4px; text-align: left; padding: 14px 16px; color: inherit; font: inherit; cursor: pointer; border: 1px solid rgba(255, 255, 255, .1); }
+.at-card:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.at-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.at-card b { font-size: 1.02rem; overflow-wrap: anywhere; }
+.at-card .fine { margin: 0; overflow-wrap: anywhere; }
+.at-kind { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.at-pill { justify-self: start; display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: .75rem; background: rgba(255, 176, 168, .16); color: #ffd2cc; vertical-align: middle; }
+.at-card .at-pill { margin-left: 0; }
+.at-pill.ok { background: rgba(140, 230, 160, .16); color: #c8f5d3; }
+.at-form { padding: 14px 16px; display: grid; gap: 10px; }
+.at-fields { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.at-fields .wide { grid-column: 1 / -1; }
+.at-fields [hidden] { display: none; }
+.at-nocred { margin: 0; }
+.at-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.at-dossier { display: grid; gap: 14px; }
+.at-dhead { padding: 14px 16px; display: grid; gap: 10px; }
+.at-dhead #da-back { justify-self: start; }
+.at-name { margin: 0; font-size: 1.3rem; overflow-wrap: anywhere; }
+.at-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: .92rem; }
+.at-facts dt { opacity: .7; }
+.at-facts dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .at-facts { grid-template-columns: 1fr; } .at-facts dd { margin-bottom: 6px; } }
+.at-notes { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.at-timeline { padding: 14px 16px; }
+.at-events { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); display: grid; gap: 12px; }
+.at-ev { position: relative; display: grid; grid-template-columns: 7.5em 7em 1fr auto; gap: 10px; align-items: start; }
+.at-ev::before { content: ""; position: absolute; left: -21px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+@media (max-width: 560px) { .at-ev { grid-template-columns: 1fr auto; } .at-ev .at-date, .at-ev .at-type { grid-column: 1; } .at-evmain { grid-column: 1; } }
+.at-date { font-variant-numeric: tabular-nums; opacity: .8; font-size: .88rem; }
+.at-type { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.at-type.repair, .at-type.warranty { color: #ffd2cc; } .at-type.update { color: #cfeeff; } .at-type.retired { color: #c9c3b6; }
+.at-evmain { display: grid; gap: 2px; min-width: 0; }
+.at-evmain p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.at-searchlab { flex-basis: 100%; font-weight: 600; }
+.at-search { flex: 1 1 260px; font: inherit; color: inherit; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); border-radius: 10px; padding: 10px 12px; }
+.at-room { margin-right: 8px; }
+.at-undo { position: fixed; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: rgba(12, 14, 24, .96); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
+@media (pointer: coarse) { .at-acts .btn, .at-ev .btn { min-height: 44px; min-width: 44px; } }
+.at-card.on { box-shadow: inset 0 0 0 1px var(--accent); }
+.at-pill.late { background: rgba(255, 176, 168, .2); color: #ffd2cc; }
+.at-head { padding: 14px 16px; display: grid; gap: 10px; }
+.at-switch { display: flex; gap: 8px; align-items: center; font-size: .9rem; }
+.at-switch select { font: inherit; color: inherit; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); border-radius: 10px; padding: 6px 8px; }
+.at-name { margin: 0; font-size: 1.35rem; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; overflow-wrap: anywhere; }
+.at-private { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25); opacity: .85; }
+.at-dues { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.at-dues li { padding: 4px 10px; border-radius: 999px; background: rgba(140, 230, 160, .14); color: #c8f5d3; font-size: .88rem; }
+.at-dues li.late { background: rgba(255, 176, 168, .2); color: #ffd2cc; }
+.at-tl { padding: 14px 16px; }
+.at-months { display: grid; gap: 14px; }
+.at-month h4 { margin: 0 0 8px; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.at-ev { grid-template-columns: 7.5em 1fr auto; }
+@media (max-width: 560px) { .at-ev { grid-template-columns: 1fr auto; } .at-ev .at-date, .at-ev .at-evmain { grid-column: 1; } }
+.at-ev.vet::before, .at-ev.vaccine::before, .at-ev.medicine::before { background: #ffb0a8; } .at-ev.walk::before, .at-ev.play::before { background: #8ce6a0; } .at-ev.weight::before { background: #d9b46a; }

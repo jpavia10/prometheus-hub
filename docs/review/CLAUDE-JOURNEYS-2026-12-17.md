@@ -240,6 +240,20 @@ are kept apart: nothing here is owner-accepted yet.
   offline. 0 page errors.
 - **Not done:** a calendar of sowing times; photos of the bed (Argus holds photographs).
 
+## 14 · Artemis: the sanctuary (twelfth placeholder promoted)
+
+- **Route:** `pillars/artemis/`. Companions (name, kind, breed, born as a date, month or year, microchip, vet); care (walk,
+  meal, vet visit, vaccine, medicine, grooming, weighing, play, note; next due date for vet, vaccine and medicine). The chosen
+  companion is remembered; its timeline is newest first by month with its age, latest weight and change, and what is due or
+  overdue (a later one of the same kind clears it). Private: no search, no events, nothing published; export asks first.
+  Room: the courtyard dog `#companions`, the stable door `#timeline`, the grooming station `#care`.
+- **Exercised** (`tools/review/artemis_journey.mjs`, 390×844 with touch and reduced motion, 1366×900): the courtyard dog →
+  add Fern (dog, 2021) and Moss (cat, 2018) → choose Fern → the grooming station → weighed 17.2 kg two months ago, rabies
+  vaccine with its next date, weighed 18.4 kg, a walk → timeline: three months, age 5 years, +1.2 kg, vaccine due → the stable
+  door → Fern → switch to Moss → reload keeps Moss → back to Fern → remove and undo → no other storage holds Fern's name →
+  export after the prompt → offline. 0 page errors.
+- **Not done:** reminders (no notifications without the owner's say); photographs (Argus).
+
 ## Next
 
-The next reserved destinations in DELIVERY order: artemis, chronicle, one working first workflow each.
+The last reserved destination in DELIVERY order: chronicle, one working first workflow each.

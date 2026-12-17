@@ -1,0 +1,6 @@
+{
+  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py turns it into docs/agents/QUEUE_{ai}.md). Promoted under DESIGN-FIRST: no homework floors, so the list starts empty and gets a task only when one serves the pillar.",
+  "updated": "2026-12-17",
+  "pillar": "artemis",
+  "agents": []
+}

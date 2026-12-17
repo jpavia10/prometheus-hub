@@ -1,3 +1,7 @@
+## [2026-12-17] Claude — V4.2 journeys: Artemis replaces its placeholder (companions and their private care timeline)
+
+- `pillars/artemis/`: companions, care with due dates, a private timeline by month with age, weight change and what is due or overdue; no search or events. Unit `artemis-companions.test.mjs` (5), walk `tools/review/artemis_journey.mjs`, 0 errors. Handoff section 14.
+
 ## [2026-12-17] Claude — V4.2 journeys: Demeter replaces its placeholder (beds, plantings and their dated care)
 
 - `pillars/demeter/`: beds, plantings with ready dates, care for a bed or a planting, each bed's dated history with last watered and fed. Unit `demeter-garden.test.mjs` (4), walk `tools/review/demeter_journey.mjs`, 0 errors. Handoff section 13.

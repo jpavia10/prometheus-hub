@@ -1,17 +1,72 @@
 {
   "manifest": 1,
   "id": "artemis",
-  "name": "Artemis Sanctuary",
-  "state": "proposed",
-  "implementationStatus": "placeholder",
+  "name": "Artemis · Sanctuary",
+  "state": "live",
   "route": "pillars/artemis/",
-  "mission": "Care for and remember animal companions.",
-  "signature": "Reserved: The sanctuary",
-  "owns": [],
+  "group": "homestead",
+  "hue": 127,
+  "mission": "The animals in the household and their care: choose a companion, record its walks, meals, vet visits, vaccines, medicines, grooming and weighings (with when the next one is due), and come back to its private timeline, month by month, with its age, weight and what is due or overdue. Private to this browser: never searched or published by the hub.",
+  "signature": "Paw prints: a trail for each companion, a print for each day of the last month it was cared for, rose when something is overdue.",
+  "owns": [
+    "prometheus.artemis.companions",
+    "prometheus.artemis.care",
+    "prometheus.artemis.current"
+  ],
   "reads": [],
   "publishes": [],
   "search": [],
-  "commands": [],
-  "records": [],
+  "commands": [
+    {
+      "id": "companions",
+      "label": "Companions",
+      "open": "#companions",
+      "words": [
+        "pet",
+        "pets",
+        "dog",
+        "cat",
+        "animal"
+      ]
+    },
+    {
+      "id": "record-care",
+      "label": "Record pet care",
+      "open": "#care",
+      "words": [
+        "walk",
+        "vet",
+        "vaccine",
+        "medicine",
+        "groom"
+      ]
+    },
+    {
+      "id": "pet-timeline",
+      "label": "A companion's timeline",
+      "open": "#timeline",
+      "words": [
+        "timeline",
+        "weight",
+        "history",
+        "due",
+        "care"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "collection": "companion",
+      "key": "prometheus.artemis.companions",
+      "kind": "companion",
+      "title": "name"
+    },
+    {
+      "collection": "care",
+      "key": "prometheus.artemis.care",
+      "kind": "companion care",
+      "title": "type"
+    }
+  ],
   "events": []
 }
