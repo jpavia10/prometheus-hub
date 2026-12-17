@@ -68,27 +68,24 @@
     };
   }
 
+  const observedCount = v => typeof v === "number" && Number.isFinite(v) && v >= 0;
   function parDeficits(stockList) {
     return (Array.isArray(stockList) ? stockList : [])
-      .filter((s) => s && Number(s.par) > Number(s.onHand || 0))
-      .map((s) => ({
-        ...s,
-        deficit: Number(s.par) - Number(s.onHand || 0),
-      }));
+      .filter(s => s && !s.archived && observedCount(s.par) && observedCount(s.onHand) && s.par > s.onHand)
+      .map(s => ({...s,deficit:s.par-s.onHand}));
   }
 
   function agoraPackagingCheck(sellingItems, stockList) {
     const activeListings = (Array.isArray(sellingItems) ? sellingItems : []).filter(
-      (it) => it && !it.soldAt && it.status !== "sold" && it.state !== "sold"
+      it => it && !it.soldAt && it.status !== "sold" && it.state !== "sold"
     ).length;
-    const mailers = (Array.isArray(stockList) ? stockList : [])
-      .filter((s) => s && /mailer|box|shipping/i.test(String(s.category || "") + " " + String(s.name || "")))
-      .reduce((sum, s) => sum + Math.max(0, Number(s.onHand || 0)), 0);
-    return {
-      activeListings,
-      shippingUnitsOnHand: mailers,
-      shortfall: Math.max(0, activeListings - mailers),
-    };
+    // Shipping category includes tape and other items; only candidate parcel
+    // containers count here. This is an estimate, not a reviewed stock mapping.
+    const packaging=(Array.isArray(stockList)?stockList:[]).filter(s=>s&&!s.archived&&/mailer|\bbox(?:es)?\b/i.test(String(s.name||"")));
+    const known=packaging.filter(s=>observedCount(s.onHand));
+    const mailers=known.reduce((sum,s)=>sum+s.onHand,0);
+    const complete=packaging.length>0&&known.length===packaging.length;
+    return {activeListings,shippingUnitsOnHand:mailers,shortfall:complete?Math.max(0,activeListings-mailers):null,coverageKnown:complete,unknownPackagingCount:packaging.length-known.length};
   }
 
   /** 2025 Kia Sorento Hybrid lumber cabin-fit & payload check (max payload ~1,140 lb including occupants). */

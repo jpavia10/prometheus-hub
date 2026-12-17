@@ -1,0 +1,7 @@
+# Continuity held reconciliation — 2026-12-15
+
+Preserves #116 and #123 as exact ancestors via the previous #99 candidate. Reconciles the bounded startup resource loader and startup diagnostics from merged #118. The old VAULT-3 fixture assumed an automatic rollback over ambiguous live bytes and then tried sealing over an unauthenticated corrupted envelope. The new synthetic proof checks quota refusal, unchanged editor text, recovery copy equality, refusal to reseal until authenticated recovery, and a successful seal after recovery. No production security policy was relaxed. No owner vault or data accessed; binder seed response is stubbed in this proof. Security-owner acceptance, C06 classification, dedicated seal/recovery CAS and independent threat review remain HOLD. CI results are not asserted here.
+
+## Rebase after the released offline/Finder safeguard
+
+Current main a3e0f1815df71fddb537675f7261a3d75b4eb89c includes #115. Prior candidate 16333bfd5e70ce82397aab5a6cccada1a4ab3f4f passed checks run 49694091309; the security acceptance remains HOLD. Reused the exact released viewer and two unit-test blobs; rebuilt the worker from the released version plus the one Continuity vault-storage dependency and a matching combined cache/stamp suffix. No changes to vault behavior or security policy in this reconciliation. Independent security review and fresh exact-head CI are mandatory; no production release or acceptance claimed.

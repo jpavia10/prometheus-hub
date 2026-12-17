@@ -6,29 +6,7 @@
   const S = store("continuity"), app = $("#app");
   const KDF_ITERATIONS = 250000;
 
-  /* The binder (Sebastian, 2026-11-14): rebuilt from Joseph's real records — see binder-seed.js.
-     The previously shipped template asserted "ready" for things no record backs (a fireproof
-     pouch, a safe deposit box); those rows were fiction. Migration, run once (binderSeedV1):
-     rows that exactly match the old template are dropped, user-added or user-edited rows are
-     kept untouched, and real binder sections not already present are appended. */
-  const OLD_TEMPLATE = [
-    { id: "cs-1", name: "Vital Contacts & Kin Handoff", status: "partial", locator: "Printed card in red emergency binder + Kin pillar" },
-    { id: "cs-2", name: "Medical Directives, Allergies and Rx", status: "ready", locator: "Fireproof pouch · hallway closet" },
-    { id: "cs-3", name: "Property Deeds, Title & Hearth Keys", status: "partial", locator: "Safe deposit box + Kern County Recorder copy" },
-    { id: "cs-4", name: "Tax Returns, CPA & Policy Locators", status: "missing", locator: "Records pillar + physical CPA folder" },
-    { id: "cs-5", name: "Hardware Security Keys & Digital Estate", status: "partial", locator: "Offline YubiKey backup location (inside encrypted vault only)" },
-    { id: "cs-6", name: "Mountain Evacuation & Pet Go-Bag Plan", status: "ready", locator: "Garage bin + Bastion pillar checklist" },
-  ];
-
-  if (!S.get("binderSeedV1", false)) {
-    const isTpl = (s) => OLD_TEMPLATE.some((d) => d.id === s.id && d.name === s.name && d.status === s.status && d.locator === s.locator);
-    const kept = S.list("sections").filter((s) => !isTpl(s));
-    const have = new Set(kept.map((s) => s.id));
-    const binder = (window.CONTINUITY_BINDER || []).filter((s) => !have.has(s.id));
-    S.set("sections", [...kept, ...binder]);
-    S.set("binderSeedV1", true);
-  }
-
+  // Existing sections are owner records. Startup must not seed, rewrite or filter them.
   const te = new TextEncoder(), td = new TextDecoder();
   const toB64 = (buf) => {
     const bytes = new Uint8Array(buf);
@@ -78,11 +56,53 @@
   /* A version 1 vault exactly as encryptText writes it (2026-12-10, SEC-01: a load used to take any file with a salt, an IV and a
      ciphertext, and decrypt trusted the file's iteration count). Returns what is wrong, or null. */
   const b64len = (x) => typeof x === "string" && x.length % 4 === 0 && /^[A-Za-z0-9+/]*={0,2}$/.test(x) ? x.length / 4 * 3 - (x.endsWith("==") ? 2 : x.endsWith("=") ? 1 : 0) : -1;
+  const ENVELOPE_KEYS = ["v", "kdf", "iter", "cipher", "salt", "iv", "ct", "updatedAt"];
   function envelopeProblem(v) {
     if (!v || typeof v !== "object" || Array.isArray(v)) return "Not a Continuity vault file";
+    /* C02 (2026-12-14, V4.1 round 8): exact key allowlist. Extra fields were accepted and persisted
+       inside the stored envelope, so plaintext could ride into localStorage in an unknown field.
+       Reject extras outright rather than normalizing them away silently. */
+    const keys = Object.keys(v);
+    if (keys.length !== ENVELOPE_KEYS.length || !ENVELOPE_KEYS.every((k) => Object.prototype.hasOwnProperty.call(v, k)))
+      return "Not a version 1 Continuity vault (unexpected or missing envelope fields)";
     if (v.v !== 1 || v.kdf !== "PBKDF2-SHA256" || v.cipher !== "AES-256-GCM") return "Not a version 1 Continuity vault (AES-256-GCM, PBKDF2-SHA256)";
     if (!Number.isInteger(v.iter) || v.iter < 100000 || v.iter > 2000000) return "The vault's key-stretching count is out of range";
     if (b64len(v.salt) !== 16 || b64len(v.iv) !== 12 || b64len(v.ct) < 16) return "The vault's salt, IV or ciphertext is malformed";
+    if (typeof v.updatedAt !== "string" || !/^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/.test(v.updatedAt))
+      return "The vault's updated date is malformed";
+    return null;
+  }
+
+  /* C02 import allowlist: only the keys this pillar declares, each type-checked, before anything is
+     written. vaultPrev is stripped (never imported) for compatibility with older exports; every other
+     unknown key rejects the whole import. Returns an error string, or null when data is importable. */
+  const IMPORT_KEYS = ["vault", "sections", "legacySetup", "binderSeedV1"];
+  const SECTION_KEYS = ["id", "name", "status", "locator", "at"];
+  function importDataProblem(data) {
+    if (!data || typeof data !== "object" || Array.isArray(data)) return "This file carries no Continuity data";
+    for (const k of Object.keys(data)) {
+      if (k === "vaultPrev") continue;
+      if (!IMPORT_KEYS.includes(k)) return `This file carries an unknown Continuity key (${k}): nothing was imported`;
+    }
+    if (data.vault != null) { const bad = envelopeProblem(data.vault); if (bad) return `The file's vault is not usable (${bad}): nothing was imported`; }
+    if (data.sections != null) {
+      if (!Array.isArray(data.sections)) return "The file's binder sections are malformed: nothing was imported";
+      for (const sec of data.sections) {
+        if (!sec || typeof sec !== "object" || Array.isArray(sec)) return "The file's binder sections are malformed: nothing was imported";
+        if (!Object.keys(sec).every((k) => SECTION_KEYS.includes(k))) return "A binder section carries unknown fields: nothing was imported";
+        if (typeof sec.name !== "string" || !sec.name || sec.name.length > 200) return "A binder section name is malformed: nothing was imported";
+        if (typeof sec.locator !== "string" || sec.locator.length > 500) return "A binder section locator is malformed: nothing was imported";
+        if (!["ready", "partial", "missing"].includes(sec.status)) return "A binder section status is malformed: nothing was imported";
+        if (sec.id != null && typeof sec.id !== "string") return "A binder section id is malformed: nothing was imported";
+        if (sec.at != null && typeof sec.at !== "string") return "A binder section date is malformed: nothing was imported";
+      }
+    }
+    if (data.legacySetup != null) {
+      if (typeof data.legacySetup !== "object" || Array.isArray(data.legacySetup)) return "The file's legacy setup marks are malformed: nothing was imported";
+      if (!Object.entries(data.legacySetup).every(([k, v]) => k.length <= 100 && typeof v === "string" && v.length <= 100))
+        return "The file's legacy setup marks are malformed: nothing was imported";
+    }
+    if (data.binderSeedV1 != null && typeof data.binderSeedV1 !== "boolean") return "The file's binder seed flag is malformed: nothing was imported";
     return null;
   }
 
@@ -103,7 +123,8 @@
     }
   }
 
-  let unlockedText = null;
+  let unlockedText = null, unlockedEnvelope = null;
+  let editorDirty = false;
   /* Bumped by every lock, seal, load and import (2026-12-10, SEC-01): an unlock still deriving its key when one of them happens is
      dropped, so locking can no longer be undone by a slow unlock finishing afterwards. */
   let vaultOp = 0;
@@ -112,14 +133,20 @@
     encryptText,
     decryptVault,
     data: () => {
-      const sections = S.list("sections"), vault = S.get("vault", null);
+      /* C06 (2026-12-14, V4.1 round 8): while locked, same-origin callers (stage readouts included)
+         get no section names/locators, no readiness, and no vault parameters — only that a sealed
+         vault exists. The checklist's own locked visibility is an owner classification decision
+         and is deliberately not changed here. */
+      const vault = S.get("vault", null);
+      if (unlockedText === null) return { sections: [], pct: null, vault: vault ? { sealed: true } : null, unlocked: false };
+      const sections = S.list("sections");
       const ready = sections.filter((s) => s.status === "ready").length;
       const pct = sections.length ? Math.round((ready / sections.length) * 100) : 0;
       return {
         sections,
         pct,
         vault: vault ? { v: vault.v, kdf: vault.kdf, iter: vault.iter, cipher: vault.cipher, updatedAt: vault.updatedAt } : null,
-        unlocked: unlockedText !== null,
+        unlocked: true,
       };
     },
   };
@@ -133,12 +160,12 @@
     </div>
     <section id="co-pane-vault" class="grid">
       <div class="glass span-7">
-        <h2>Zero-Knowledge WebCrypto Vault</h2>
+        <h2>Encrypted Vault (this browser)</h2>
         <div class="vault-banner" id="co-vstate">Checking vault status...</div>
         <form class="form" id="co-unlock-form" autocomplete="off">
           <label class="f wide">Passphrase (min 8 chars · never saved)<input name="pass" id="co-pass" type="password" minlength="8" required autocomplete="new-password" placeholder="Enter master passphrase to unlock or seal"></label>
           <button class="btn" id="co-btn-unlock" type="submit">Unlock Vault</button>
-          <button class="btn quiet" id="co-btn-lock" type="button" hidden>Lock &amp; Wipe Memory</button>
+          <button class="btn quiet" id="co-btn-lock" type="button" hidden>Lock &amp; Clear Editor</button>
         </form>
         <div id="co-editor" style="margin-top:12px">
           <label class="f wide" for="co-plain">Runbook / Legacy Instructions (encrypted only when you click Encrypt &amp; Seal)</label>
@@ -155,7 +182,7 @@
       <div class="glass lit span-5">
         <h2>Entropy Meter &amp; Recovery Sheet</h2>
         <p class="sub">Evaluates passphrase strength live in RAM + compiles a printable non-secret recovery sheet.</p>
-        <div id="co-meter" class="kv"><span>Passphrase entropy</span><b>0 bits (Type above to check)</b></div>
+        <div id="co-meter" class="kv"><span>Passphrase check</span><b>Type above to check length and common patterns</b></div>
         <div id="co-readiness" style="margin-top:8px"></div>
         <div class="row-actions" style="margin-top:12px">
           <button class="btn quiet small" id="co-print" type="button">Export Recovery Sheet (.txt)</button>
@@ -255,14 +282,15 @@
   if ($("#co-aq")) { $("#co-aq").addEventListener("input", paintAccounts); paintAccounts(); }
 
   function paint() {
-    const vault = S.get("vault", null), D = window.CONTINUITY.data();
+    const vault = S.get("vault", null), D = { sections: S.list("sections") };
     const banner = $("#co-vstate");
     if (unlockedText !== null) {
       banner.textContent = `UNLOCKED IN RAM · Edit above and click "Encrypt & Seal Vault" to re-encrypt before locking.`;
-      $("#co-plain").value = unlockedText;
+      /* C08: a repaint (checklist action, store event) must not discard unsaved edits. */
+      if (!editorDirty) $("#co-plain").value = unlockedText;
       $("#co-btn-lock").hidden = false;
     } else if (vault) {
-      banner.textContent = `SEALED ON DISK · ${vault.cipher} · ${vault.kdf} (${vault.iter.toLocaleString()} iterations) · Updated ${vault.updatedAt || "today"}`;
+      banner.textContent = `SEALED IN THIS BROWSER · Enter the passphrase to unlock.`;
       $("#co-btn-lock").hidden = true;
     } else {
       banner.textContent = `NO VAULT YET · Compose legacy runbook notes below, enter a passphrase (min 8 chars), and click "Encrypt & Seal Vault".`;
@@ -275,8 +303,8 @@
     if (prev && prev.vault) $("#co-btn-prev").title = `Kept ${String(prev.savedAt || "").slice(0, 10)} when the vault was last replaced (still encrypted)`;
 
     $("#co-envelope").replaceChildren(vault
-      ? h("div.mono-box", null, `Authenticated Envelope v${vault.v} · Salt(${vault.salt.slice(0, 12)}…) · IV(${vault.iv.slice(0, 10)}…) · Ciphertext(${vault.ct.length} b64 chars)`)
-      : h("p.stat-s", null, "Nothing encrypted yet. Zero plaintext secrets exist in localStorage."));
+      ? h("div.mono-box", null, "A sealed vault is stored in this browser. Its contents open only with the passphrase.")
+      : h("p.stat-s", null, "Nothing encrypted yet."));
 
     const secNo = (i) => "§ " + String(i + 1).padStart(2, "0");
 
@@ -333,21 +361,31 @@
     const rdBox = document.getElementById("co-readiness");
     if (rdBox) {
       rdBox.innerHTML = `<div class="kv"><span>Binder readiness</span><b>${ready} / ${D.sections.length} (${Math.round(ready / tot * 100)}%)</b></div>`
-        + `<div class="kv"><span>Cipher &amp; KDF</span><b>AES-256-GCM / PBKDF2 ${Math.round(((S.get("vault", null) || {}).iter || KDF_ITERATIONS) / 1000)}k</b></div>`
+        + `<div class="kv"><span>Encryption</span><b>AES-256-GCM, key stretched with PBKDF2</b></div>`
         + `<div class="kv"><span>Open items on the docket</span><b>${D.sections.length - ready} of ${D.sections.length} chapters</b></div>`;
     }
   }
 
+  const plainIn = document.getElementById("co-plain");
+  if (plainIn) plainIn.addEventListener("input", () => { editorDirty = unlockedText !== null && plainIn.value !== unlockedText; });
   const passIn = document.getElementById("co-pass");
   if (passIn) {
     passIn.addEventListener("input", () => {
+      /* C07: a character-pool bit count rated "Password123!" near-strong. Report only what can be
+         honestly checked here — length, character classes, and common/guessable patterns — with
+         no entropy-bit or time-to-crack promise. */
       const p = passIn.value || "";
-      let pool = 0;
-      if (/[a-z]/.test(p)) pool += 26; if (/[A-Z]/.test(p)) pool += 26;
-      if (/\d/.test(p)) pool += 10; if (/[^A-Za-z0-9]/.test(p)) pool += 32;
-      const bits = p.length && pool ? Math.round(p.length * Math.log2(pool)) : 0;
-      const tier = bits >= 80 ? "Strong (centuries+)" : bits >= 56 ? "Moderate (use longer phrase)" : "Weak";
-      $("#co-meter").innerHTML = `<span>Passphrase entropy (RAM only)</span><b>${bits} bits · ${tier}</b>`;
+      const classes = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((r) => r.test(p)).length;
+      const lower = p.toLowerCase();
+      const common = /(password|passw0rd|qwerty|letmein|welcome|admin|iloveyou|monkey|dragon|football|sunshine|master|shadow|superman|trustno1|123456|12345|1234|abcd|1111|0000)/.test(lower);
+      const repeated = /(.)\1\1/.test(p);
+      let score = p.length + classes * 2 - (common ? 14 : 0) - (repeated ? 4 : 0);
+      const tier = !p ? "Type above to check length and common patterns"
+        : common ? "Weak — contains a common, guessable pattern; use a longer unique phrase"
+        : score >= 24 ? "Longer and varied — still keep it unique to this vault"
+        : score >= 16 ? "Moderate — a longer phrase is better"
+        : "Weak — use a longer phrase";
+      $("#co-meter").innerHTML = `<span>Passphrase check (this page only)</span><b>${p.length} characters · ${classes} character class${classes === 1 ? "" : "es"} · ${tier}</b>`;
     });
   }
   const printBtn = document.getElementById("co-print");
@@ -356,26 +394,27 @@
       const vault = S.get("vault", null), secs = S.list("sections");
       const sheet = [
         `SOVEREIGN CONTINUITY RECOVERY SHEET — ${day()}`,
-        `IMPORTANT: This sheet holds ZERO secrets or passphrases.`,
+        `IMPORTANT: No passphrase or vault contents are on this sheet, but it lists where things are kept — store it like a sensitive document.`,
         ``,
-        `1. VAULT ENVELOPE METADATA`,
-        vault ? `Cipher: ${vault.cipher} | KDF: ${vault.kdf} (${vault.iter} iterations) | Salt: ${vault.salt} | Updated: ${vault.updatedAt}` : `Status: No vault sealed yet.`,
+        `1. VAULT`,
+        vault ? `A sealed vault exists in the browser where it was created (AES-256-GCM, PBKDF2 key stretching). It opens only with its passphrase; this sheet cannot open it.` : `Status: No vault sealed yet.`,
         ``,
-        `2. NON-SECRET PHYSICAL & DIGITAL LOCATORS`,
+        `2. PHYSICAL & DIGITAL LOCATORS`,
         ...secs.map((s, i) => `${i + 1}. [${s.status.toUpperCase()}] ${s.name} -> ${s.locator}`),
         ``,
         `3. DECRYPTION INSTRUCTIONS`,
         `Open Prometheus Hub -> Continuity Sovereign Vault, load .vault.json (or local browser storage), enter master passphrase.`
       ].join("\n");
       download(`continuity_recovery_sheet_${day()}.txt`, sheet);
-      toast("Downloaded non-secret recovery sheet");
+      toast("Downloaded recovery sheet — it lists locators, store it carefully");
     };
   }
 
   /* Locking clears the decrypted text from memory and the page; also used by the idle and hidden-page auto-lock below. */
   function lockVault(message) {
     vaultOp++;
-    unlockedText = null;
+    unlockedText = null; unlockedEnvelope = null;
+    editorDirty = false;
     $("#co-plain").value = "";
     $("#co-unlock-form").pass.value = "";
     if (message) toast(message);
@@ -384,8 +423,46 @@
   }
   /* Before the sealed vault is replaced (a new seal, a loaded file, an import), the one it replaces is kept, still encrypted, as
      vaultPrev, so a mistyped passphrase or a wrong file can be undone with "Put back the previous vault". */
-  const keepPrevious = (cur) => !cur || S.set("vaultPrev", { savedAt: new Date().toISOString(), vault: cur });
+  const recovery = cur => ({savedAt:new Date().toISOString(),vault:cur});
+  function snapshotVault(){
+    const transaction=ContinuityImportStorage.create(localStorage);
+    const before=transaction.capture();
+    // Never treat malformed or inaccessible existing ciphertext as an empty slot.
+    const current=before.vault===null?null:JSON.parse(before.vault);
+    if(current!==null&&envelopeProblem(current))throw Error("Current vault requires recovery review. Nothing changed.");
+    return {transaction,before,current};
+  }
+  async function exclusive(epoch,run){
+    if(!navigator.locks?.request)throw Error("A secure browser with exclusive storage locks is required. Nothing changed.");
+    return navigator.locks.request("prometheus:continuity:vault:v1",{mode:"exclusive"},()=>{
+      if(epoch!==vaultOp||document.hidden||document.getElementById("pk-lock"))throw Error("Operation cancelled. Reopen the vault.");
+      return run();
+    });
+  }
+  async function replaceVault(snapshot,candidate,epoch){
+    const {transaction,before,current}=snapshot;
+    const change={vault:candidate};
+    if(current)change.vaultPrev=recovery(current);
+    const result=await exclusive(epoch,()=>transaction.commit(before,change));
+    if(!result.ok)throw Error(result.rollbackComplete?"The vault changed or could not be saved. Reload before retrying.":"Save status uncertain. Stop and check the encrypted recovery copies.");
+  }
   const sameVault = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  /* C04 (2026-12-14, V4.1 round 8): compare-and-swap guard. Every vault operation captures the live
+     envelope it started from and re-checks it immediately before committing; if another tab (or any
+     writer) changed the vault meanwhile, the stale operation refuses instead of overwriting the
+     newer vault, and the user's text stays in the editor. */
+  const vaultUnchangedSince = (expected) => sameVault(S.get("vault", null), expected ?? null);
+  /* C01 (2026-12-14, V4.1 round 8): no path replaces the live vault on shape + confirm() alone. A candidate
+     envelope (loaded file, imported vault, previous vault) must first decrypt in memory with the passphrase
+     currently entered above; a wrong/tampered candidate leaves the live bytes and vaultPrev untouched.
+     Returns true only when the candidate authenticated. The plaintext is discarded, never displayed. */
+  async function authenticateCandidate(candidate, what) {
+    const pass = $("#co-unlock-form").pass.value;
+    if (String(pass).length < 8) { need($("#co-pass"), `Enter the passphrase that opens ${what} above first — a vault is never replaced unauthenticated`); return false; }
+    const my = vaultOp;
+    try { await decryptVault(candidate, pass); return my === vaultOp; }
+    catch (_) { toast(`That passphrase does not open ${what}: nothing was changed`); return false; }
+  }
 
   $("#co-unlock-form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -395,7 +472,9 @@
     try {
       const text = await decryptVault(vault, pass);
       if (my !== vaultOp) return;
-      unlockedText = text;
+      if (!vaultUnchangedSince(vault)) { toast("The vault changed in another tab while unlocking: unlock again to see the current vault"); paint(); return; }
+      unlockedText = text; unlockedEnvelope = vault;
+      editorDirty = false;
       e.target.pass.value = "";
       toast("Vault decrypted into memory");
       paint();
@@ -410,18 +489,43 @@
     const text = $("#co-plain").value;
     if (!text.trim()) return need($("#co-plain"), "Write the runbook notes to seal first");
     if (String(pass).length < 8) return need($("#co-pass"), "The passphrase needs at least 8 characters");
-    vaultOp++;
+    const my = ++vaultOp;
     try {
+      const snapshot=snapshotVault(),existing=snapshot.current;
+      if(unlockedText!==null&&!sameVault(existing,unlockedEnvelope))throw Error("The vault changed after unlock. Keep your edits and reopen the current vault.");
+      /* C01: sealing over an existing vault while locked requires the entered passphrase to open the
+         current vault first. To change passphrase, unlock first, then seal with the new one. */
+      if (existing && unlockedText === null) {
+        try { await decryptVault(existing, pass); }
+        catch (_) { if (my === vaultOp) toast("That passphrase does not open the current vault, so it was not replaced. Unlock first to change passphrase."); return; }
+      }
+      /* C03: a hide/pagehide/lock during any await bumps vaultOp; a superseded seal aborts silently
+         and never writes. */
+      if (my !== vaultOp) return;
       const env = await encryptText(text, pass);
-      const cur = S.get("vault", null);
-      if (!keepPrevious(cur)) { toast("Could not keep a copy of the current vault, so nothing was sealed. Download it first."); return; }
-      /* The text is cleared only once the sealed vault is saved, reads back the same, and that saved copy decrypts with this passphrase to
-         exactly this text (2026-12-10: a failed save used to clear it anyway). If any check fails, the vault before this seal is put back. */
-      const putBack = () => { if (cur) S.set("vault", cur); else S.set("vault", null); };
-      if (!S.set("vault", env) || !sameVault(S.get("vault", null), env)) { putBack(); toast("This device would not save the vault: your text is still here, not sealed."); return; }
-      let back = null;
-      try { back = await decryptVault(S.get("vault", null), pass); } catch (_) { back = null; }
-      if (back !== text) { putBack(); toast("The saved vault did not read back correctly: your text is still here, not sealed."); return; }
+      if (my !== vaultOp) return;
+      const cur = existing;
+      if (!vaultUnchangedSince(cur)) { toast("The vault changed in another tab while sealing: nothing was overwritten and your text is still here. Unlock the current vault before sealing again."); paint(); return; }
+      if(await decryptVault(env,pass)!==text)throw Error("Could not verify the new encryption. Nothing changed.");
+      if(my!==vaultOp)return;
+      await exclusive(my,async()=>{
+        if($("#co-plain").value!==text)throw Error("The editor changed while sealing. Review and seal again.");
+        const change={vault:env};
+        if(cur)change.vaultPrev=recovery(cur);
+        const outcome=snapshot.transaction.commit(snapshot.before,change);
+        if(!outcome.ok)throw Error(outcome.rollbackComplete?"Vault save refused. Your text is still here.":"Save status uncertain. Stop and check recovery copies.");
+        const putBack = () => { if (sameVault(S.get("vault", null), env)) {
+          const written=snapshot.transaction.capture();
+          if(written.vault!==JSON.stringify(env)||written.vaultPrev!==(cur?JSON.stringify(change.vaultPrev):snapshot.before.vaultPrev))return false;
+          return snapshot.transaction.commit(written,{vault:cur}).ok;
+        } };
+        let back=null;
+        try{back=await decryptVault(S.get("vault",null),pass);}catch{}
+        if(!sameVault(S.get("vault",null),env))throw Error("The vault changed in another tab while sealing: your text is still here, not sealed into the current vault.");
+        if(back!==text)throw Error(putBack()?"Verification failed. Prior vault restored.":"Verification failed. Stop and check recovery copies.");
+      });
+      if(my!==vaultOp)return;
+      if($("#co-plain").value!==text){toast("Earlier text sealed. Newer edits are still in the editor.");unlockedEnvelope=env;return;}
       if (window.PB && PB.events) PB.events.publish({ type: "continuity.sealed", pillar: "continuity", title: "Sovereign vault sealed" });
       lockVault("Encrypted with AES-256-GCM & locked");
     } catch (err) {
@@ -429,7 +533,7 @@
     }
   });
 
-  $("#co-btn-lock").addEventListener("click", () => lockVault("Vault locked — plaintext wiped from DOM & memory"));
+  $("#co-btn-lock").addEventListener("click", () => lockVault("Vault locked — editor and passphrase fields cleared"));
 
   $("#co-btn-dl").addEventListener("click", () => {
     const vault = S.get("vault", null);
@@ -438,30 +542,43 @@
   });
 
   $("#co-btn-load").addEventListener("click", async () => {
-    const f = await pickFile();
-    if (!f) return;
+    const epoch=++vaultOp;
     try {
+      const snapshot=snapshotVault();
+      const f=await pickFile();
+      if(!f||epoch!==vaultOp)return;
       const v = JSON.parse(await f.text());
+      if(epoch!==vaultOp)return;
       const bad = envelopeProblem(v);
       if (bad) throw new Error(bad + ": nothing was changed");
-      const cur = S.get("vault", null);
+      const cur = snapshot.current;
       if (cur && sameVault(cur, v)) { toast("That file is the vault already on this device"); return; }
+      if (!(await authenticateCandidate(v, "the vault file"))) return;
+      if (!vaultUnchangedSince(cur)) { toast("The vault changed in another tab: the file was not loaded"); paint(); return; }
       if (cur && !window.confirm("Replace the sealed vault on this device with this file? The current one is kept, still encrypted, and \"Put back the previous vault\" restores it.")) return;
-      if (!keepPrevious(cur)) throw new Error("Could not keep a copy of the current vault, so it was not replaced");
-      if (!S.set("vault", v)) throw new Error("This device would not save the vault file");
+      await replaceVault(snapshot,v,epoch);
+      if(epoch!==vaultOp)return;
       lockVault("Encrypted .vault.json loaded — enter passphrase to unlock");
     } catch (err) {
       toast(err.message);
     }
   });
 
-  $("#co-btn-prev").addEventListener("click", () => {
-    const prev = S.get("vaultPrev", null), cur = S.get("vault", null);
+  $("#co-btn-prev").addEventListener("click", async () => {
+    const epoch=++vaultOp;
+    try {
+    const snapshot=snapshotVault(),cur=snapshot.current;
+    const prev=JSON.parse(snapshot.before.vaultPrev);
     if (!prev || !prev.vault) return;
+    const badPrev = envelopeProblem(prev.vault);
+    if (badPrev) { toast(`The previous vault is not usable (${badPrev}): nothing was changed`); return; }
+    if (!(await authenticateCandidate(prev.vault, "the previous vault"))) return;
+    if (!vaultUnchangedSince(cur) || !sameVault((S.get("vaultPrev", null) || {}).vault ?? null, prev.vault)) { toast("The vault changed in another tab: nothing was put back"); paint(); return; }
     if (!window.confirm(`Put back the vault kept ${String(prev.savedAt || "").slice(0, 10)}? The one sealed now becomes the previous vault, so this can be undone.`)) return;
-    if (!S.set("vault", prev.vault)) { toast("This device would not save"); return; }
-    S.set("vaultPrev", cur ? { savedAt: new Date().toISOString(), vault: cur } : null);
+    await replaceVault(snapshot,prev.vault,epoch);
+    if(epoch!==vaultOp)return;
     lockVault("Previous vault put back — enter its passphrase to unlock");
+    }catch(error){toast(error.message);}
   });
 
   $("#co-sform").addEventListener("submit", (e) => {
@@ -484,23 +601,50 @@
     }
   });
 
-  $("#export").onclick = () => download(`continuity_meta_${day()}.json`, S.dump());
-  $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try {
+  /* C02/C06: the export is scoped to declared keys only — S.dump() carried vaultPrev and any unknown
+     planted key under a "meta" filename. The vault ciphertext is included, and the name says so. */
+  $("#export").onclick = () => {
+    const data = {};
+    for (const k of IMPORT_KEYS) { const v = S.get(k, null); if (v != null) data[k] = v; }
+    download(`continuity_export_with_vault_${day()}.json`, { pillar: "continuity", exported: new Date().toISOString(), data });
+  };
+  $("#import").onclick = async () => { const epoch=++vaultOp; try {
+    const {transaction,before}=snapshotVault();
+    const f=await pickFile();if(!f||epoch!==vaultOp)return;
     const obj = JSON.parse(await f.text());
-    /* an export carries the vault: a malformed one is refused, and the vault it replaces is kept as the previous vault (2026-12-10) */
-    if (obj && obj.data && typeof obj.data === "object") {
-      delete obj.data.vaultPrev;
-      if (obj.data.vault != null) {
-        const bad = envelopeProblem(obj.data.vault);
-        if (bad) throw new Error(`The file's vault is not usable (${bad}): nothing was imported`);
-        const cur = S.get("vault", null);
-        if (cur && !sameVault(cur, obj.data.vault)) {
-          if (!window.confirm("This file holds a different sealed vault. Import it and replace the one on this device? The current one is kept, still encrypted, and \"Put back the previous vault\" restores it.")) { toast("Nothing was imported"); return; }
-          if (!keepPrevious(cur)) throw new Error("Could not keep a copy of the current vault: nothing was imported");
+    if(epoch!==vaultOp)return;
+    if (!obj || obj.pillar !== "continuity" || !obj.data || typeof obj.data !== "object" || Array.isArray(obj.data))
+      throw new Error("This file is not a continuity export.");
+    /* C02: allowlist + typed validation of every key before any write; vaultPrev is stripped, never imported. */
+    const problem = importDataProblem(obj.data);
+    if (problem) throw new Error(problem);
+    const data = {};
+    for (const k of IMPORT_KEYS) if (obj.data[k] != null) data[k] = obj.data[k];
+    // Capture exact local bytes before awaiting authentication. Refuse stale or
+    // unreadable storage; the generic store loader cannot write a vault.
+
+    const importExpected=before.vault===null?null:JSON.parse(before.vault);
+    if(data.vault!=null){
+      const cur=importExpected;
+      if(cur&&sameVault(cur,data.vault)){delete data.vault;}
+      else{
+        if(cur&&envelopeProblem(cur))throw new Error("Current vault format requires recovery review; nothing was imported");
+        if(!(await authenticateCandidate(data.vault,"the vault in this file"))){toast("Nothing was imported");return;}
+        if(cur){
+          if(!window.confirm("This file holds a different sealed vault. Import it and replace the one on this device? The current one is kept, still encrypted, and \"Put back the previous vault\" restores it.")){toast("Nothing was imported");return;}
+          data.vaultPrev={savedAt:new Date().toISOString(),vault:cur};
         }
       }
     }
-    S.load(obj); toast("Imported"); lockVault(); } catch (e) { toast(e.message); } };
+    if (Object.keys(data).some(k=>k!=="vault"&&k!=="vaultPrev"&&before[k]!==null&&before[k]!==JSON.stringify(data[k])) &&
+        !window.confirm("Replace existing binder metadata with the selected file? Cancel to keep the current records.")) return;
+    if(data.vault!=null&&!vaultUnchangedSince(importExpected))throw new Error("The vault changed in another tab: nothing was imported");
+    const outcome=await exclusive(epoch,()=>transaction.commit(before,data));
+    if(!outcome.ok){
+      if(!outcome.rollbackComplete)throw new Error("This device would not save the import and could not verify rollback. Stop and use the encrypted recovery copy; newer or uncertain bytes were not overwritten.");
+      throw new Error("This device would not save the import, or another writer changed it. No verified import was applied.");
+    }
+    toast("Imported"); lockVault(); } catch (e) { toast(e.message); } };
 
   paint();
 
@@ -509,14 +653,12 @@
     const host = $("#app");
     let idleTimer = 0;
     function scrubPlaintextRam() {
-      /* 2026-12-10: the auto-lock used to clear the fields but keep the decrypted text in memory, and the next repaint put it back */
-      if (unlockedText !== null) { lockVault("Continuity auto-locked: cleared the decrypted vault from memory."); return; }
-      document.querySelectorAll("textarea, input[type='password']").forEach((el) => {
-        if (el.id && /plain|secret|pass/i.test(el.id) && el.value) {
-          el.value = "";
-          toast("Continuity auto-locked: cleared decrypted RAM fields after inactivity.");
-        }
-      });
+      /* C03 (2026-12-14, V4.1 round 8): always lock, even while locked-with-a-pending-operation.
+         lockVault bumps vaultOp, which is what invalidates a pending unlock/seal/authentication;
+         the old scrub only locked when already unlocked, so a pending unlock completed into the
+         hidden page and a pending seal replaced the vault after the user hid it. */
+      const wasOpen = unlockedText !== null;
+      lockVault(wasOpen ? "Continuity auto-locked: cleared the decrypted vault from memory." : undefined);
     }
     function armIdleZeroizer() {
       clearTimeout(idleTimer);
@@ -524,6 +666,10 @@
     }
     ["pointerdown", "keydown", "input"].forEach((ev) => document.addEventListener(ev, armIdleZeroizer, { passive: true }));
     document.addEventListener("visibilitychange", () => { if (document.hidden) scrubPlaintextRam(); });
+    /* C03: pagehide (including bfcache entry) and a persisted pageshow restore both lock, so plaintext
+       neither sits in a frozen page nor resurrects when the browser restores it. */
+    window.addEventListener("pagehide", scrubPlaintextRam);
+    window.addEventListener("pageshow", (e) => { if (e.persisted) scrubPlaintextRam(); });
     armIdleZeroizer();
 
     if (!host || typeof host.appendChild !== "function" || $("#co-ice-v2")) return;

@@ -26,7 +26,8 @@ ICS_JS = """async () => { const m = await import(new URL('deck/core/ics.js', doc
   return { bytes: text.length, events: a.events.length, back: b.events.length, problems: a.problems.length, bad }; }"""
 
 with sync_playwright() as p:
-    b = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+    args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+    b = p.chromium.launch(args=args)
     ctx = b.new_context(viewport={"width": 384, "height": 832}, timezone_id="America/Los_Angeles", locale="en-US")
     pg = ctx.new_page(); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text + " @ " + ((m.location or {}).get("url") or "?")) if m.type == "error" and "ERR_" not in m.text and not third_party_limit(m) else None)
@@ -990,6 +991,7 @@ with sync_playwright() as p:
     import tempfile, subprocess, hashlib, base64, os as _os
     tmpv = tempfile.mkdtemp(prefix="proofs-vault-"); VK = "prometheus.continuity.vault"
     cv = b.new_context(viewport={"width": 384, "height": 832}); pv = cv.new_page(); badv = []; dlg = {"accept": False, "seen": []}
+    cv.route("**/binder-seed.js", lambda route: route.fulfill(status=200, content_type="application/javascript", body="window.CONTINUITY_BINDER=[];"))
     pv.on("pageerror", lambda e: badv.append(str(e)[:120]))
     pv.on("dialog", lambda d: (dlg["seen"].append(d.message[:40]), d.accept() if dlg["accept"] else d.dismiss()))
     # WebCrypto (crypto.subtle) needs a secure origin: https, localhost or 127.0.0.1. CI serves http://prometheus.test, which is not one,
@@ -1009,12 +1011,19 @@ with sync_playwright() as p:
     vseal("first vault text", "proof-pass-1"); pv.wait_for_function("document.querySelector('#co-vstate').dataset.state === 'sealed' && !document.querySelector('#co-plain').value", timeout=15000)
     v1 = getv(); env2 = pv.evaluate("CONTINUITY.encryptText('second vault text', 'proof-pass-2')")
     vfile({"v": 999, "salt": "x", "iv": "y", "ct": "z"}, "#co-btn-load", True); after_bad = getv()
+    pv.fill("#co-pass", "proof-pass-2")
     vfile(env2, "#co-btn-load", False); after_cancel = getv()
+    pv.fill("#co-pass", "proof-pass-2")
     vfile(env2, "#co-btn-load", True); after_ok = getv(); prev = pv.evaluate("JSON.parse(localStorage.getItem('prometheus.continuity.vaultPrev') || 'null')")
     prev_btn = pv.evaluate("!document.querySelector('#co-btn-prev').hidden")
-    dlg["accept"] = True; pv.click("#co-btn-prev"); pv.wait_for_timeout(500); after_putback = getv()
+    pv.fill("#co-pass", "proof-pass-1")
+    dlg["accept"] = True
+    if prev_btn:
+        pv.click("#co-btn-prev"); pv.wait_for_timeout(900)
+    after_putback = getv()
+    pv.fill("#co-pass", "proof-pass-2")
     vfile({"pillar": "continuity", "data": {"vault": env2}}, "#import", False); after_import_cancel = getv()
-    proof("VAULT-1", "Continuity: a malformed vault file is refused, a different vault replaces the sealed one only after you say yes, the old one is kept and goes back with one button, and Import asks too",
+    proof("VAULT-1", "Continuity: a malformed vault file is refused, a different vault replaces the sealed one only after authentication and confirmation, the previous vault authenticates before recovery, and Import asks too",
           after_bad == v1 and after_cancel == v1 and json.loads(after_ok) == env2 and prev and json.dumps(prev["vault"], sort_keys=True) == json.dumps(json.loads(v1), sort_keys=True) and prev_btn and after_putback == v1 and after_import_cancel == v1 and not badv,
           f"malformed refused: {after_bad == v1}; cancel kept it: {after_cancel == v1}; yes replaced it: {json.loads(after_ok) == env2}; previous kept: {bool(prev)}, button shown: {prev_btn}; put back: {after_putback == v1}; import cancel kept it: {after_import_cancel == v1}; dialogs {dlg['seen']}; errors {badv or 'none'}")
 
@@ -1034,11 +1043,23 @@ with sync_playwright() as p:
     pv.evaluate("""(k) => { const o = window.__realSet; let once = true; Storage.prototype.setItem = function (key, v) { if (key === k && once) { once = false; const e = JSON.parse(v); e.ct = (e.ct[0] === 'A' ? 'B' : 'A') + e.ct.slice(1); v = JSON.stringify(e); } return o.call(this, key, v); }; }""", VK)
     vseal("text that came back changed", "proof-pass-1"); pv.wait_for_timeout(3500); s_bent = vstate(); v_after_bent = getv()
     pv.evaluate("() => { Storage.prototype.setItem = window.__realSet; }")
+    # A read-back mismatch is ambiguous: preserve the live bytes and the independently
+    # authenticated recovery copy, rather than blindly restoring over a possible other writer.
+    previous_after_bent = pv.evaluate("JSON.parse(localStorage.getItem('prometheus.continuity.vaultPrev') || 'null')")
+    prev_matches = bool(previous_after_bent and previous_after_bent.get("vault") == json.loads(v1))
+    vseal("third vault text", "proof-pass-1"); pv.wait_for_timeout(2500)
+    reseal_refused = getv() == v_after_bent and vstate()["plain"] == "third vault text"
+    # Recover through the authenticated UI, not direct storage mutation.
+    pv.fill("#co-pass", "proof-pass-1"); dlg["accept"] = True
+    if pv.evaluate("!document.querySelector('#co-btn-prev').hidden"):
+        pv.click("#co-btn-prev")
+        pv.wait_for_function("(expected) => JSON.parse(localStorage.getItem('prometheus.continuity.vault') || 'null')?.ct === expected.ct", arg=json.loads(v1), timeout=15000)
+    recovered = getv() == v1
     vseal("third vault text", "proof-pass-1"); pv.wait_for_function("document.querySelector('#co-vstate').dataset.state === 'sealed' && !document.querySelector('#co-plain').value", timeout=15000)
     back = pv.evaluate("CONTINUITY.decryptVault(JSON.parse(localStorage.getItem('prometheus.continuity.vault')), 'proof-pass-1')")
-    proof("VAULT-3", "Continuity: sealing keeps your text until the saved vault reads back and decrypts to it; a failed or bent save leaves the text and the old vault as they were",
-          s_fail["plain"] == "text the device would not keep" and v_after_fail == v1 and s_bent["plain"] == "text that came back changed" and v_after_bent == v1 and back == "third vault text" and not badv,
-          f"write refused: text kept {s_fail['plain'] == 'text the device would not keep'}, vault unchanged {v_after_fail == v1}; read-back changed: text kept {s_bent['plain'] == 'text that came back changed'}, vault unchanged {v_after_bent == v1}; normal seal decrypts: {back == 'third vault text'}; errors {badv or 'none'}")
+    proof("VAULT-3", "Continuity: quota refusal preserves the vault; ambiguous readback preserves the recovery copy and refuses reseal until authenticated recovery; normal seal succeeds",
+          s_fail["plain"] == "text the device would not keep" and v_after_fail == v1 and s_bent["plain"] == "text that came back changed" and v_after_bent != v1 and prev_matches and reseal_refused and recovered and back == "third vault text" and not badv,
+          f"quota kept text/vault: {s_fail['plain'] == 'text the device would not keep' and v_after_fail == v1}; ambiguous bytes retained: {v_after_bent != v1}; prior copy matches: {prev_matches}; reseal refused: {reseal_refused}; authenticated recovery: {recovered}; normal seal decrypts: {back == 'third vault text'}; errors {badv or 'none'}")
     cv.close()
 
     PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==")
@@ -1084,14 +1105,23 @@ with sync_playwright() as p:
     MARKS_JS = """(() => { const M = window.__marks = []; new MutationObserver((ms) => { for (const m of ms) { const n = m.target;
       if (n.classList && n.classList.contains('pk-hit') && n.dataset && n.dataset.rec && !M.includes(n.dataset.rec)) M.push(n.dataset.rec); } })
       .observe(document, { attributes: true, attributeFilter: ['class'], subtree: true }); })()"""
+    # Use a genuine loopback origin for the three mutation-proof contexts.
+    # The previous CI run reported missing secure APIs despite the alias flag.
+    # Keep fresh-code local fixtures free of service workers; live URLs unchanged.
+    local_secure_fixture = URL == "http://prometheus.test:8377/"
+    WORKFLOW_URL = "http://127.0.0.1:8377/" if local_secure_fixture else URL
+    workflow_context = {"service_workers": "block"} if local_secure_fixture else {}
+    def require_secure_writer(page):
+        features = page.evaluate("()=>({secure:isSecureContext,locks:typeof navigator.locks?.request==='function',uuid:typeof crypto.randomUUID==='function'})")
+        assert all(features.values()), f"Quartermaster mutation proof needs secure writer APIs: {features}"
     # WORKFLOW-C (2026-12-10; evolution commission Phase 2, docs/architecture/RECORDS.md): vehicle maintenance end to end. Garage's
     # oil change falls due with what the owner's manual says it takes; the hub and Kairos open that exact item; renaming the interval
     # keeps its history; Quartermaster queues the documented supplies linked to it; logging the service moves the obligation on and
     # reopens it; the receipt is filed in Records from the logged service and the two link each other.
     wr = {}
-    cw7 = b.new_context(viewport={"width": 390, "height": 844}); pw7 = cw7.new_page(); errs7 = []
+    cw7 = b.new_context(viewport={"width": 390, "height": 844}, **workflow_context); pw7 = cw7.new_page(); errs7 = []
     pw7.on("pageerror", lambda e: errs7.append(str(e)[:120]) if not vt_dropped(e) else None)
-    pw7.goto(URL + "pillars/garage/", wait_until="load"); pw7.wait_for_timeout(800)
+    pw7.goto(WORKFLOW_URL + "pillars/garage/", wait_until="load"); require_secure_writer(pw7); pw7.wait_for_timeout(800)
     # an oil change logged before 10 Dec (name only), six months ago, 4,000 mi back: due soon
     oil = pw7.evaluate("""() => { const s = JSON.parse(localStorage.getItem('prometheus.garage.services')); const o = s.find((x) => /^Engine oil/.test(x.name));
         localStorage.setItem('prometheus.garage.odometer', '41000');
@@ -1114,13 +1144,13 @@ with sync_playwright() as p:
     wr["hub_go"] = pw7.evaluate("""async () => { const f = await import(new URL('../../deck/core/feeds.js', location.href).href);
         const a = new Date(), z = new Date(); a.setDate(a.getDate() - 30); z.setDate(z.getDate() + 90);
         const r = f.rows(a.toISOString().slice(0, 10), z.toISOString().slice(0, 10)).find((x) => /Engine oil/.test(x.title)); return r ? r.go : null; }""")
-    pw7.goto(URL + "pillars/kairos/", wait_until="load"); pw7.wait_for_timeout(900)
+    pw7.goto(WORKFLOW_URL + "pillars/kairos/", wait_until="load"); pw7.wait_for_timeout(900)
     wr["kairos_link"] = pw7.evaluate("""() => { const a = [...document.querySelectorAll('a.trail-src')].find((x) => /garage/.test(x.getAttribute('href'))); return a ? a.getAttribute('href') : null; }""")
     wr["kairos_needs"] = pw7.evaluate("""() => [...document.querySelectorAll('.trail-src')].some((x) => /0W-20/.test(x.textContent))""")
 
     # opened from a link while the other vehicle is showing: Garage switches to the Sorento and shows the row
     pw7.evaluate("localStorage.setItem('prometheus.garage.activeVehicle', JSON.stringify('mt07'))")
-    pw7.add_init_script(MARKS_JS); pw7.goto(URL + "pillars/garage/#rec=" + ref.replace("/", "%2F"), wait_until="load")
+    pw7.add_init_script(MARKS_JS); pw7.goto(WORKFLOW_URL + "pillars/garage/#rec=" + ref.replace("/", "%2F"), wait_until="load")
     try: pw7.wait_for_function("(ref) => (window.__marks || []).includes(ref)", arg=ref, timeout=8000)
     except Exception: pass                                                    # reported below as hit False
     wr["deep"] = pw7.evaluate("""(ref) => { const n = [...document.querySelectorAll('[data-rec]')].find((x) => x.dataset.rec === ref); if (!n) return null;
@@ -1129,18 +1159,22 @@ with sync_playwright() as p:
                  panelOff: !!(panel && panel.classList.contains('pk-off')) }; }""", ref)
 
     # Quartermaster: the documented supplies go onto the valley run, linked to the Garage item
-    pw7.goto(URL + "pillars/quartermaster/", wait_until="load"); pw7.wait_for_timeout(900)
+    pw7.goto(WORKFLOW_URL + "pillars/quartermaster/", wait_until="load"); pw7.wait_for_timeout(900)
     card = pw7.evaluate("""(ref) => { const row = document.querySelector('#qm-garage-due [data-due="' + ref + '"]'); return row ? row.textContent : null; }""", ref)
     wr["qm_row"] = card
     pw7.evaluate("""(ref) => { const row = document.querySelector('#qm-garage-due [data-due="' + ref + '"]'); row.querySelector('button').click(); }""", ref)
-    pw7.wait_for_timeout(300)
+    # Queue is asynchronous (exclusive Web Lock + verified write/link).
+    # Wait for the original success predicate; still fail if it never holds.
+    try: pw7.wait_for_function("""ref => JSON.parse(localStorage.getItem('prometheus.bus.links') || '[]').some(x=>x.kind==='supplies-for' && [x.toPillar,x.toCollection,x.toId].join('/')===ref)""",arg=ref,timeout=8000)
+    except Exception: pass
+    wr["qm_diag"] = pw7.evaluate("""()=>({secure:isSecureContext,locks:!!navigator.locks,uuid:typeof crypto.randomUUID,toast:[...document.querySelectorAll('.toast')].map(t=>t.textContent).slice(-3)})""")
     wr["qm"] = pw7.evaluate("""(ref) => { const st = JSON.parse(localStorage.getItem('prometheus.quartermaster.stops') || '[]').filter((x) => x.source === 'garage');
         const l = JSON.parse(localStorage.getItem('prometheus.bus.links') || '[]').find((x) => x.kind === 'supplies-for');
         const btn = document.querySelector('#qm-garage-due [data-due="' + ref + '"] button');
         return { stops: st.map((x) => x.item), link: l ? { to: l.toPillar + '/' + l.toCollection + '/' + l.toId, basis: l.basis, review: l.review, source: l.source } : null, button: btn ? btn.textContent + (btn.disabled ? ' (disabled)' : '') : null }; }""", ref)
 
     # the service is done: logged by the form (by id), the obligation moves on and reopens
-    pw7.goto(URL + "pillars/garage/", wait_until="load"); pw7.wait_for_timeout(700)
+    pw7.goto(WORKFLOW_URL + "pillars/garage/", wait_until="load"); pw7.wait_for_timeout(700)
     pw7.evaluate("""(id) => { const f = document.getElementById('g-log'); f.service.value = id; f.date.value = new Date().toISOString().slice(0, 10); f.odometer.value = '41050'; f.cost.value = '89'; f.notes.value = 'proof';
         f.requestSubmit(); }""", oil["id"]); pw7.wait_for_timeout(500)
     wr["logged"] = pw7.evaluate("""(ref) => { const h = JSON.parse(localStorage.getItem('prometheus.garage.history')); const n = h.find((x) => x.notes === 'proof');
@@ -1155,7 +1189,7 @@ with sync_playwright() as p:
         const row = [...document.querySelectorAll('[data-rec]')].find((n) => n.dataset.rec === 'records/doc/' + d.id);
         return { doc: d.title, link: l && { from: l.fromPillar + '/' + l.fromCollection + '/' + l.fromId, to: l.toPillar + '/' + l.toCollection + '/' + l.toId, basis: l.basis, review: l.review },
                  rowFor: row ? [...row.querySelectorAll('a')].map((a) => a.textContent + ' -> ' + a.getAttribute('href')) : null, expectFrom: 'garage/service/' + sid }; }""", sid)
-    pw7.goto(URL + "pillars/garage/", wait_until="load"); pw7.wait_for_timeout(700)
+    pw7.goto(WORKFLOW_URL + "pillars/garage/", wait_until="load"); pw7.wait_for_timeout(700)
     wr["garage_receipt"] = pw7.evaluate("() => { const a = document.querySelector('.svc-receipt'); return a ? a.textContent + ' -> ' + a.getAttribute('href') : null; }")
     # a factory schedule loaded again: every item gets a new id; the logged service is tied again by name, and the old item's obligation goes
     pw7.evaluate("""() => { const s = JSON.parse(localStorage.getItem('prometheus.garage.services')).map((x) => ({ ...x, id: 'k' + x.id })); localStorage.setItem('prometheus.garage.services', JSON.stringify(s)); }""")
@@ -1176,7 +1210,7 @@ with sync_playwright() as p:
       and not wr["errors"])
     proof("WORKFLOW-C", "Vehicle maintenance end to end: due date with the manual's supplies, opened from the hub and Kairos at the exact item, kept through a rename, supplies queued in Quartermaster, logged, receipt filed in Records and linked both ways",
           wok, f"due {wr['due']['dl'] and wr['due']['dl']['date']} needs {bool(wr['due']['dl'] and wr['due']['dl'].get('needs'))}; bare refs {wr['due']['bare']}; rename keeps last {wr['renamed_keeps_last']}; hub {wr['hub_go']}; kairos {wr['kairos_link']}; "
-          f"opened at the row {wr['deep']}; quartermaster {wr['qm']['link'] and wr['qm']['link']['basis']} {wr['qm']['button']}; logged next {wr['logged']['next']} done {wr['logged']['done']}; "
+          f"opened at the row {wr['deep']}; quartermaster {wr['qm']['link'] and wr['qm']['link']['basis']} {wr['qm']['button']} diagnostic {wr.get('qm_diag')}; logged next {wr['logged']['next']} done {wr['logged']['done']}; "
           f"receipt link {wr['receipt']['link']}; garage shows {bool(wr['garage_receipt'])}; factory schedule reloaded {wr['reloaded']}; errors {wr['errors'] or 'none'}")
 
     # WORKFLOW-B (2026-12-10; evolution commission Phase 2, docs/architecture/RECORDS.md section 6): a renovation from decision to
@@ -1189,26 +1223,28 @@ with sync_playwright() as p:
         ch = lambda t, d: _struct.pack(">I", len(d)) + t + d + _struct.pack(">I", _zlib.crc32(t + d) & 0xffffffff)
         return b"\x89PNG\r\n\x1a\n" + ch(b"IHDR", _struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + ch(b"IDAT", _zlib.compress(raw)) + ch(b"IEND", b"")
     wb = {}
-    cw8 = b.new_context(viewport={"width": 390, "height": 844}); pw8 = cw8.new_page(); errs8 = []; answers = []
+    cw8 = b.new_context(viewport={"width": 390, "height": 844}, **workflow_context); pw8 = cw8.new_page(); errs8 = []; answers = []
     pw8.on("pageerror", lambda e: errs8.append(str(e)[:160]) if not vt_dropped(e) else None)
     pw8.on("dialog", lambda d: d.accept(answers.pop(0) if answers else ""))
-    pw8.goto(URL + "pillars/hearth/", wait_until="load"); pw8.wait_for_timeout(900)
+    pw8.goto(WORKFLOW_URL + "pillars/hearth/", wait_until="load"); require_secure_writer(pw8); pw8.wait_for_timeout(900)
     # the garage-front renovation is finished; a home policy is on file in Aegis
     pw8.evaluate("""() => { const ph = JSON.parse(localStorage.getItem('prometheus.hearth.phases')); ph.find((x) => x.id === 2).status = 'completed'; localStorage.setItem('prometheus.hearth.phases', JSON.stringify(ph));
         localStorage.setItem('prometheus.aegis.policies', JSON.stringify([{ id: 'pol1', kind: 'home', carrier: 'Test Mutual', premium: 100, every: 'year', renews: '2027-05-01' }])); localStorage.removeItem('prometheus.bus.links'); }""")
-    pw8.goto("about:blank"); pw8.goto(URL + "pillars/hearth/", wait_until="load"); pw8.wait_for_timeout(900)
+    pw8.goto("about:blank"); pw8.goto(WORKFLOW_URL + "pillars/hearth/", wait_until="load"); pw8.wait_for_timeout(900)
     P2 = "hearth/phase/2"
 
     # 1. materials: Quartermaster queues one for the deck (phase 1, in progress), and Hearth's row shows it
-    pw8.goto(URL + "pillars/quartermaster/", wait_until="load"); pw8.wait_for_timeout(900)
+    pw8.goto(WORKFLOW_URL + "pillars/quartermaster/", wait_until="load"); pw8.wait_for_timeout(900)
     mat = pw8.evaluate("() => { const r = document.querySelector('#qm-hearth-mats [data-mat]'); if (!r) return null; const id = r.dataset.mat; r.querySelector('button').click(); return id; }")
-    pw8.wait_for_timeout(300)
+    try: pw8.wait_for_function("""id => JSON.parse(localStorage.getItem('prometheus.bus.links') || '[]').some(x=>x.kind==='supplies-for' && x.toPillar==='hearth' && x.toId===id)""",arg=mat,timeout=8000)
+    except Exception: pass
+    wb["qm_diag"] = pw8.evaluate("""()=>({secure:isSecureContext,locks:!!navigator.locks,uuid:typeof crypto.randomUUID,toast:[...document.querySelectorAll('.toast')].map(t=>t.textContent).slice(-3)})""")
     wb["qm"] = pw8.evaluate("""(id) => { const l = JSON.parse(localStorage.getItem('prometheus.bus.links') || '[]').find((x) => x.kind === 'supplies-for' && x.toId === id);
         const st = JSON.parse(localStorage.getItem('prometheus.quartermaster.stops') || '[]').find((x) => x.source === 'hearth');
         const btn = document.querySelector('#qm-hearth-mats [data-mat="' + id + '"] button'); return { mat: id, link: l && (l.fromCollection + '->' + l.toCollection + ' ' + l.basis), stop: st && st.item, button: btn && btn.textContent }; }""", mat)
 
     # 2. after photos: Argus opens filled in, the photo is linked to the renovation, and the way back works
-    pw8.goto(URL + "pillars/hearth/", wait_until="load"); pw8.wait_for_timeout(800)
+    pw8.goto(WORKFLOW_URL + "pillars/hearth/", wait_until="load"); pw8.wait_for_timeout(800)
     wb["mat_trail"] = pw8.evaluate("(id) => { const r = [...document.querySelectorAll('[data-rec]')].find((n) => n.dataset.rec === 'hearth/material/' + id); const t = r && r.querySelector('.h-trail'); return t ? t.textContent : null; }", mat)
     pw8.evaluate("(ref) => [...document.querySelectorAll('[data-rec]')].find((n) => n.dataset.rec === ref).querySelector('[data-action=\"add-photos\"]').click()", P2)
     pw8.wait_for_url("**/pillars/argus/**"); pw8.wait_for_timeout(900)
@@ -1256,7 +1292,7 @@ with sync_playwright() as p:
         return { trail: r && (r.querySelector('.h-trail') || {}).textContent, upkeep: r && (r.querySelector('.h-upkeep') || {}).textContent, deadline: d ? d.title + ' ' + d.date + ' ' + d.kind : null }; }""", AREF)
     wb["hub_go"] = pw8.evaluate("""async () => { const f = await import(new URL('../../deck/core/feeds.js', location.href).href); const a = new Date(), z = new Date(); a.setDate(a.getDate() - 400); z.setDate(z.getDate() + 800);
         const r = f.rows(a.toISOString().slice(0, 10), z.toISOString().slice(0, 10)).find((x) => /Repaint trim/.test(x.title)); return r ? r.go : null; }""")
-    pw8.goto("about:blank"); pw8.add_init_script(MARKS_JS); pw8.goto(URL + "pillars/hearth/#rec=" + AREF.replace("/", "%2F"), wait_until="load")
+    pw8.goto("about:blank"); pw8.add_init_script(MARKS_JS); pw8.goto(WORKFLOW_URL + "pillars/hearth/#rec=" + AREF.replace("/", "%2F"), wait_until="load")
     try: pw8.wait_for_function("(ref) => (window.__marks || []).includes(ref)", arg=AREF, timeout=8000)
     except Exception: pass
     wb["deep"] = pw8.evaluate("(ref) => { const n = [...document.querySelectorAll('[data-rec]')].find((x) => x.dataset.rec === ref); if (!n) return null; const r = n.getBoundingClientRect(); return { hit: (window.__marks || []).includes(ref), visible: r.top >= 0 && r.bottom <= innerHeight && r.height > 0 }; }", AREF)
@@ -1273,7 +1309,7 @@ with sync_playwright() as p:
           and wb["asset_final"]["deadline"] and "maintenance" in wb["asset_final"]["deadline"]
           and wb["hub_go"] and "pillars/hearth/#rec=hearth%2Fasset%2F" in wb["hub_go"] and wb["deep"] and wb["deep"]["hit"] and wb["deep"]["visible"] and not wb["errors"])
     proof("WORKFLOW-B", "Renovation to documented asset: materials on the valley run, after photos in Argus, the installed item linked to its project, its document in Records, its cover in Aegis, its upkeep in Kairos and the hub, each hand-off back again",
-          bok, f"quartermaster {wb['qm']['link']} {wb['qm']['button']}; argus {wb['argus_link']}; phase shows {wb['phase_photos']}; installed {wb['installed']['link']}; records note {bool(wb['records_form']['note'])}; "
+          bok, f"quartermaster {wb['qm']['link']} {wb['qm']['button']} diagnostic {wb.get('qm_diag')}; argus {wb['argus_link']}; phase shows {wb['phase_photos']}; installed {wb['installed']['link']}; records note {bool(wb['records_form']['note'])}; "
           f"aegis {wb['aegis_policy']}; item {wb['asset_final']['trail']}; upkeep {wb['asset_final']['deadline']}; hub {wb['hub_go']}; opened {wb['deep']}; errors {wb['errors'] or 'none'}")
 
     # ATH-KNOW-1 (2026-12-10; Knowledge Foundation v6 reviewed and integrated, docs/architecture/ATHENAEUM-KNOWLEDGE.md): the library's
@@ -1371,13 +1407,13 @@ with sync_playwright() as p:
     # Quartermaster says Hearth was never opened, lists every open material and counts a done valley stop as bought; F7 a Kairos overdue
     # row opens its record; F8 a long item name wraps inside its card; F9 small buttons and tabs are 44px; F10 the installed-item hand-off
     # starts at category "other"; F11 an empty Kin answer says what is missing; F12 back from a pillar puts the Time view where it was.
-    cm = b.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True); pm = cm.new_page(); errsm = []; mw = {}
+    cm = b.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True, **workflow_context); pm = cm.new_page(); errsm = []; mw = {}
     pm.on("pageerror", lambda e: errsm.append(str(e)[:200]) if not vt_dropped(e) else None)
     dialogs = []
     pm.on("dialog", lambda d: (dialogs.append(d.message[:90]), d.dismiss()))
     try:
-        P = URL + "pillars/"
-        pm.goto(P + "quartermaster/?still=1", wait_until="load"); pm.wait_for_timeout(900)
+        P = WORKFLOW_URL + "pillars/"
+        pm.goto(P + "quartermaster/?still=1", wait_until="load"); require_secure_writer(pm); pm.wait_for_timeout(900)
         mw["qm_unopened"] = pm.evaluate("() => /not been opened/.test((document.querySelector('#qm-hearth-mats') || {}).textContent || '')")
         pm.goto(P + "hearth/?still=1", wait_until="load"); pm.wait_for_timeout(900)
         pm.evaluate("""() => { const ph = JSON.parse(localStorage.getItem('prometheus.hearth.phases') || '[]'); if (ph[0]) ph[0].status = 'in-progress'; localStorage.setItem('prometheus.hearth.phases', JSON.stringify(ph));
@@ -1389,7 +1425,10 @@ with sync_playwright() as p:
         mw["tap"] = pm.evaluate("() => { const b = document.querySelector('.btn.small'); return b ? parseFloat(getComputedStyle(b).minHeight) : 0; }")
         pm.goto(P + "quartermaster/?still=1", wait_until="load"); pm.wait_for_timeout(900)
         mw["qm_all"] = pm.evaluate("() => { const n = JSON.parse(localStorage.getItem('prometheus.hearth.materials') || '[]').filter((m) => !/purchased|installed|on-site/.test(m.status || '')).length; return [n, document.querySelectorAll('#qm-hearth-mats [data-mat]').length]; }")
-        pm.evaluate("() => document.querySelector('#qm-hearth-mats [data-mat] button').click()"); pm.wait_for_timeout(300)
+        queued_mat = pm.evaluate("() => { const row=document.querySelector('#qm-hearth-mats [data-mat]'); row.querySelector('button').click(); return row.dataset.mat; }")
+        try: pm.wait_for_function("""id=>JSON.parse(localStorage.getItem('prometheus.bus.links')||'[]').some(x=>x.kind==='supplies-for'&&x.toPillar==='hearth'&&x.toId===id)""",arg=queued_mat,timeout=8000)
+        except Exception: pass
+        mw["qm_diag"] = pm.evaluate("""()=>({secure:isSecureContext,locks:!!navigator.locks,uuid:typeof crypto.randomUUID,toast:[...document.querySelectorAll('.toast')].map(t=>t.textContent).slice(-3)})""")
         pm.evaluate("() => { const k = 'prometheus.quartermaster.stops'; const a = JSON.parse(localStorage.getItem(k) || '[]'); a.forEach((x) => { if (x.ref || x.from || /hearth/i.test(JSON.stringify(x))) x.done = true; }); localStorage.setItem(k, JSON.stringify(a)); }")
         pm.reload(wait_until="load"); pm.wait_for_timeout(900)
         mw["qm_bought"] = pm.evaluate("() => (document.querySelector('#qm-hearth-mats .pill') || {}).textContent || ''")
@@ -1403,7 +1442,7 @@ with sync_playwright() as p:
         pm.goto(P + "garage/?still=1", wait_until="load"); pm.wait_for_timeout(900)
         mw["garage"] = pm.evaluate("""() => { const f = document.querySelector('#g-log'); if (!f) return 'no form'; const t = new Date(); t.setDate(t.getDate() + 30);
           f.date.value = t.toISOString().slice(0, 10); f.odometer.value = '1234'; f.requestSubmit(); return JSON.parse(localStorage.getItem('prometheus.garage.history') || '[]').length; }""")
-        pm.goto(URL + "#/time", wait_until="load"); pm.wait_for_timeout(2000)
+        pm.goto(WORKFLOW_URL + "#/time", wait_until="load"); pm.wait_for_timeout(2000)
         pm.evaluate("() => { document.getElementById('view').scrollTop = 600; }"); pm.wait_for_timeout(200)
         top0 = pm.evaluate("() => document.getElementById('view').scrollTop")
         pm.goto(P + "garage/?still=1", wait_until="load"); pm.wait_for_timeout(500); pm.go_back(wait_until="load"); pm.wait_for_timeout(2000)

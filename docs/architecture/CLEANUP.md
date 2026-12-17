@@ -11,3 +11,5 @@ All paths below are relative to `docs/agents/grok/transitions/evidence/destinati
 | flag_sweep-immersive-flagships-phone_uw.json | sweep-immersive-flagships-phone_uw-r1.json | 2894 |
 
 The former public Mythos seed (5,153 bytes at `2cac3420`, `pillars/mythos/canon-data.js`) was removed for privacy. Its complete source and parsed records are backed up privately. App boot, worker, HTML and regression checks now use the private archive flow. Historical public copies remain outside this cleanup. No owner store or artwork was deleted.
+
+The public Continuity binder seed was replaced by an empty compatibility script. Preserved the 3,470-byte original privately with matching digest. Confirmed shell, worker and proof references. Source revision e3fa0c75. Browser sections are not migrated or erased.

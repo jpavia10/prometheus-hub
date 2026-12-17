@@ -12,7 +12,7 @@ Owner reset, 16 December 2026. Use the V4.1 manual for architecture. V4.2 supers
 | Lineage | `pillars/kin/lineage/` and `workspaces.js` | Household and ancestry stay separate. Preserve uncertain relationships, citations and source images. |
 | Knowledge | [Athenaeum API](ATHENAEUM-KNOWLEDGE.md), `pillars/athenaeum/js/question-desk.mjs` | Read via openKnowledge. The original editor owns changes. |
 | World Forge | `pillars/mythos/#table`, `table-engine.js`, `capabilities.json`, `table-stage.js`, `archive.js` | Engine state is authoritative. Private imports preview locally. Existing IDs win. No automatic seed or paid inference. |
-| Boundaries | [Records](RECORDS.md), [gateways](V41-PROTECTED-GATEWAY-BASELINE.md), `kit/bus.js` | Titan and Midas are links only. Fleet paused. Keep Continuity security and inventory mutations isolated until proven. |
+| Boundaries | [Records](RECORDS.md), [gateways](V41-PROTECTED-GATEWAY-BASELINE.md), `kit/bus.js` | Titan and Midas are links only. Fleet paused. Continuity vault writes use browser locks, authenticated envelopes and verified storage. Stock adjustments require an exclusive lock. The receipt workshop stays synthetic and isolated from live counts. |
 | Release | `sw.js`, `DEPLOY_STAMP.txt`, `.github/workflows/`, `proofs/unit/`, `tools/review/` | Check cold and warm loads. Browser fixtures use synthetic data. |
 
 ## City artwork decisions
