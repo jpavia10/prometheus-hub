@@ -16,10 +16,13 @@
   /* the drafting table (2026-11-24 revamp): builds first, then the drawing board in its own order; one of them is on the table */
   let focusIx = 0, focusAt = Date.now();
   const table = () => { const D = window.FOUNDRY.data(); return [...D.projects.slice().sort((a, b) => b.stage - a.stage).map((p) => ({ t: p.title, s: p.stage, next: p.next, project: p })), ...D.board.map((i) => ({ t: i.title, s: 0, idea: i }))]; };
-  /* 2026-12-17 (task-level probe): the drawing a person put on the table stays there after a reload, kept by its idea's id */
+  /* 2026-12-17 (task-level probe): the drawing a person put on the table stays there after a reload, kept by its idea's id for this
+     tab's session only: looking writes nothing to the device (FOUNDRY-2) */
+  const TABLE_KEY = "prometheus.foundry.onTable";
+  const seen = { get: () => { try { return sessionStorage.getItem(TABLE_KEY); } catch (_) { return null; } }, set: (v) => { try { if (v) sessionStorage.setItem(TABLE_KEY, v); else sessionStorage.removeItem(TABLE_KEY); } catch (_) { /* private mode */ } } };
   let restored = false;
-  const restore = () => { if (restored) return; restored = true; const want = S.get("onTable", null); if (!want) return; const k = table().findIndex((x) => x.idea && x.idea.id === want); if (k >= 0) focusIx = k; };
-  const focus = (i, user) => { if (i == null) { restore(); return focusIx; } restore(); const n = table().length || 1; focusIx = ((i % n) + n) % n; focusAt = Date.now(); if (user) { const it = table()[focusIx]; S.set("onTable", it && it.idea ? it.idea.id : null); paintTable(); } if (typeof Event === "function" && typeof dispatchEvent === "function") dispatchEvent(new Event("pk:store")); return focusIx; };
+  const restore = () => { if (restored) return; restored = true; const want = seen.get(); if (!want) return; const k = table().findIndex((x) => x.idea && x.idea.id === want); if (k >= 0) focusIx = k; };
+  const focus = (i, user) => { if (i == null) { restore(); return focusIx; } restore(); const n = table().length || 1; focusIx = ((i % n) + n) % n; focusAt = Date.now(); if (user) { const it = table()[focusIx]; seen.set(it && it.idea ? it.idea.id : null); paintTable(); } if (typeof Event === "function" && typeof dispatchEvent === "function") dispatchEvent(new Event("pk:store")); return focusIx; };
   window.FOUNDRY = { STAGES, table, focus, since: () => focusAt, data: () => { const P = projects(), started = new Set(P.map((p) => p.ideaId).filter(Boolean)); return { STAGES, projects: P, board: ideas().filter((i) => !started.has(i.id)).map((i) => { const st = stateFor(i); return { ...i, buildState: st ? st.state : "concept", buildEvidence: st ? st.evidence : "" }; }), ideas: ideas(), cost: P.reduce((s, p) => s + cost(p), 0) }; } };
   app.innerHTML = `
     <section class="table-wrap"><div class="glass table-panel"><div id="y-table"></div></div></section>

@@ -290,10 +290,12 @@ are kept apart: nothing here is owner-accepted yet.
      hash won over the section picked by hand; a hand pick now drops that hash from the address (Back still returns to the
      arrival). Aether, Polis and Continuity did not remember their own tabs at all: a picked tab is now an entry in the address
      (`#pass`, `#rules`, `#checklist`), so reload keeps it and Back steps back to it. Foundry put drawing 01 back on the table
-     after a reload: the drawing on the table is now kept by its idea's id.
+     after a reload: the drawing on the table is now kept by its idea's id for the tab's session (session storage: looking still writes nothing to
+     the device, FOUNDRY-2).
 - **Live proofs:** four `proofs-live` runs failed today on "37 levels expected, 39 drawn": each checked out one commit while the
   next push deployed under it. The live run now reads the registry the site serves (`proofs/run.py`), and a newer deployment
-  cancels a live run still testing an older one (`.github/workflows/proofs.yml`, concurrency group).
+  cancels a live run still testing an older one (`.github/workflows/proofs.yml`, concurrency group). A slow step in the Athenaeum proofs
+  ended one live run outright (25 proofs never ran); that block now reports its unfinished proofs as failures and the run goes on.
 - **Not done yet:** each group's deeper action with synthetic data (a forecast interval, a draft, a service entry, a reserve
   scenario, an order, a stock history; protected operations in Privacy, Aegis and Continuity by synthetic negative tests).
 
