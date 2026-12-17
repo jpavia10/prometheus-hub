@@ -40,24 +40,25 @@ const device=()=>({width:innerWidth,height:innerHeight,touch:matchMedia('(pointe
 // A direct room request can use the low tier on a constrained connection.
 // Exterior upgrades and background downloads stay disabled in that case.
 export async function readAsset(row,v,signal,{cachedOnly=false}={}){
+  const full=/^worlds\/full-[a-z0-9-]+@1$/.test(row.id)&&row.mime==="image/webp"&&v.width===8192&&v.height===4096;
   const cues=row.id==='worlds/interior-cues@2' && row.mime==='application/json';
   const room=/^worlds\/interior-[a-z0-9-]+@1$/.test(row.id) && row.mime==='image/webp';
   if(!cues && !['image/webp','image/jpeg'].includes(row.mime))throw Error('Unsupported media type');
   if(cues && v.bytes>32768)throw Error('Cue map too large');
   const extension=cues?'.json':row.mime==='image/webp'?'.webp':'.jpg';
   const relative='a/'+v.sha256+extension;
-  if(v.url!==base+relative||v.bytes>3*1024*1024)throw Error('Unapproved media address');
+  if(v.url!==base+relative||v.bytes>(full?8:3)*1024*1024)throw Error('Unapproved media address');
   const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   if(!local&&location.origin!==origin)throw Error('Unsupported preview host');
   const key=assetKey({...v,access:'public'});
   // Reverify warm data with the same bounded byte reader as network data.
   // This namespace never touches legacy media, user data or pinned downloads.
   let cache,stored,bytes;
-  try{cache=await caches.open(cues?'prometheus-interior-cues-v1':room?'prometheus-interior-plates-v1':name);stored=await cache.match(key);}catch{/* Volatile preview only. */}
+  try{cache=await caches.open(full?'prometheus-8k-v1':cues?'prometheus-interior-cues-v1':room?'prometheus-interior-plates-v1':name);stored=await cache.match(key);}catch{/* Volatile preview only. */}
   const read=async (url,options)=>{
     if(url!==v.url)throw Error('Unexpected URL');
     const constrained=navigator.connection?.saveData||navigator.connection?.metered;
-    const lightRequest=cues || (room && v.quality==='low' && v.bytes<=180000);
+    const lightRequest=full||cues || (room && v.quality==='low' && v.bytes<=180000);
     if(!stored&&(cachedOnly||navigator.onLine===false||(constrained&&!lightRequest)))
       throw Error('Offline or constrained');
     const response=stored||await fetch(local?'/prometheus-media-worlds/'+relative:url,
@@ -86,7 +87,7 @@ export async function readAsset(row,v,signal,{cachedOnly=false}={}){
       signal.throwIfAborted();
       // Exterior upgrades keep their already decoded fallback on quota failure.
       // A room has no underlying drawing, so keep the verified volatile frame.
-      if(!room&&!cues)throw error;
+      if(!room&&!cues&&!full)throw error;
     }
   }
   return {bytes,remember,stored};
@@ -184,4 +185,36 @@ export function attach({current,present}){
     timer=setTimeout(upgrade,150);
   }
   return {consider,stop,release};
+}
+
+// Default V4.2 catalogue. An explicit visit requests one 8K frame at any
+// viewport size. The earlier media tiers remain available for recovery.
+export async function fullRows(manifest){
+  if(validateManifest(manifest).length)throw Error("Invalid manifest");
+  const rows=manifest.assets.filter(row=>row.id.startsWith("worlds/full-"));
+  const hash=hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(rows))));
+  if(rows.length!==94||hash!=="aa41aed60cd231c8b95be2fb76f4719c65c9d67cce2f35cbd5a1b5a68ebe9bf2")throw Error("Full-size catalogue mismatch");
+  return new Map(rows.map(r=>[r.id,r]));
+}
+let fullIndex;
+export async function fullFrame(key,parent){
+  const controller=new AbortController(),signal=controller.signal;
+  const abort=()=>controller.abort();
+  const timeout=setTimeout(abort,18000);
+  try{
+    parent?.throwIfAborted();
+    parent?.addEventListener("abort",abort,{once:true});
+    if(!fullIndex){
+      const response=await fetch(new URL("../kit/media/manifest.json",import.meta.url),
+        {signal,mode:"same-origin",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"});
+      if(!response.ok)throw Error("Catalogue unavailable");
+      fullIndex=await fullRows(await response.json());
+    }
+    const row=fullIndex.get("worlds/full-"+key+"@1"),variant=row?.variants[0];
+    if(variant?.width!==8192||variant.height!==4096)throw Error("Full frame unavailable");
+    const frame=await acquire(row,variant,signal);
+    return {...frame,quality:"ultra"};
+  }finally{
+    clearTimeout(timeout);parent?.removeEventListener("abort",abort);
+  }
 }

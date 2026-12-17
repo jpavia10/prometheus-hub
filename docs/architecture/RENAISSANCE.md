@@ -17,7 +17,7 @@ Owner reset, 16 December 2026. Use the V4.1 manual for architecture. V4.2 supers
 
 ## City artwork decisions
 
-Start with a single registered main city. Retain 8192 × 4096 source files before producing smaller web derivatives. The archived labelled master and the current text-free underlay have different pixels. Reject shifted buildings, camera, coastline, ships, UI or labels. Preserve original stills where registered art is unavailable.
+V4.2 uses one 8192 × 4096 WebP per requested scene on every screen. The 94 full-size records in Worlds and the Hub manifest are pinned by fullRows in city-atlas/restoration.mjs. Retain smaller offline recovery files. The 42 interior masters are archival enlargements of 1774 × 887 originals. The archived labelled master and the current text-free underlay have different pixels. Reject shifted buildings, camera, coastline, ships, UI or labels. Preserve original stills where registered art is unavailable.
 
 Eight light studies include predawn, sunrise, morning, noon, afternoon, sunset (original), twilight and night. Six weather choices are clear, overcast, fog, rain, snow and thunderstorm. Separate base, autumn and winter ground cover. These are design targets. Prefer authored relighting and seasonal plates, with local fire, moving reflections, depth-aware precipitation and adjustable intensity. Keep the sky, ground and foreground distinct. Do not multiply every combination by default. Weather previews must never write a real observation.
 

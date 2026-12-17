@@ -20,11 +20,52 @@ let W=innerWidth,H=innerHeight,mobile=()=>W/H<1.35,busy=false,place='city',activ
 const camera=window.AtlasCamera;
 const size=k=>k==='city'?[2896,1448]:[1774,887],base=k=>camera.cover(...size(k),W,H),maxZoom=k=>Math.max(base(k)*4,2.5);
 let art={},bgUrl=k=>images[k];
-function load(k){if(!art[k]){const im=new Image();im.className='plane';im.alt=k==='city'?'Prometheus · City of the First Fire':(D[k]||P[k]).name;im.width=size(k)[0];im.height=size(k)[1];im.style.width=im.width+'px';im.style.height=im.height+'px';im.src=bgUrl(k);art[k]=im}return art[k]}
+let original=null;
+const handles=new Map();
+function drop(k){
+ handles.get(k)?.release();handles.delete(k);delete art[k];
+ if(k==='city')original=null;
+}
+async function load(k){
+ if(art[k])return art[k];
+ let im;
+ if(livingEnabled&&params.get('worlds')!=='preview'){
+   try{
+     const {fullFrame}=await import('./restoration.mjs');
+     const picture=await fullFrame(k==='city'?'city':'outside-'+k);
+     handles.set(k,picture);im=picture.image;im.dataset.tier='ultra';
+     if(k==='city')im.dataset.lettered='true';
+   }catch{/* The verified local shell is the offline and decoder fallback. */}
+ }
+ if(!im){im=new Image();im.src=bgUrl(k);im.dataset.tier='recovery';}
+ im.className='plane';im.alt=k==='city'?'Prometheus · City of the First Fire':(D[k]||P[k]).name;
+ [im.width,im.height]=size(k);im.style.width=im.width+'px';im.style.height=im.height+'px';
+ if(k==='city')original=im;
+ return art[k]=im;
+}
+window.addEventListener("pagehide",e=>{if(!e.persisted)for(const key of handles.keys())drop(key);});
+// The full city already carries its emblems. When the user hides them, cover
+// only their footprints with the matching clean underlay in logical coordinates.
+let patches;
+function clearLettering(){
+ const show=place==='city'&&!visible&&frame.dataset.lettered;
+ if(!show){patches?.remove();patches=null;return;}
+ if(!patches){
+   patches=document.createElement('div');patches.className='plane';
+   patches.style.cssText='width:2896px;height:1448px;pointer-events:none';
+   for(const d of atlas.districts){
+     const [x,y]=d.labelCenter,part=document.createElement('div');
+     part.style.cssText='position:absolute;left:'+(x-148)+'px;top:'+(y-108)+'px;width:296px;height:154px;background:url("'+images.city+'") '+(148-x)+'px '+(108-y)+'px/2896px 1448px no-repeat;mask-image:radial-gradient(ellipse,#000 58%,transparent 74%)';
+     patches.append(part);
+   }
+ }
+ patches.style.transform=frame.style.transform;plates.append(patches);
+}
 function constrain(v,k=place){return camera.constrain(v,...size(k),W,H,0,maxZoom(k))}
 function reset(k){let [w,h]=size(k);return constrain({s:base(k),x:(k!=='city'&&mobile()?D[k].match.district[0]:w/2),y:h/2},k)}
 const screen=(v,x,y)=>[W/2+(x-v.x)*v.s,H/2+(y-v.y)*v.s];
 function draw(im,v,angle=0){const p=camera.constrain(v,im.width,im.height,W,H,angle);im.style.transform='translate('+W/2+'px,'+H/2+'px) rotate('+angle+'deg) scale('+p.s+') translate('+(-p.x)+'px,'+(-p.y)+'px)';
+ if(im===frame&&patches)patches.style.transform=im.style.transform;
  if(restoration&&im===frame&&im.nextElementSibling?.dataset.restored)
    im.nextElementSibling.style.transform=im.style.transform;
 }
@@ -114,7 +155,7 @@ function update(){
  $('out').onclick=closeEntry;roomLink(p);
  if(finderPreview){const launchLink=info.querySelector('a.action:not([data-room])');if(launchLink&&finder.route(p).href===launchLink.getAttribute('href'))launchLink.addEventListener('click',()=>rememberLaunch(p.id));}
  }
- makePins();position();draw(frame,view);restoration?.consider();$('backdrop').style.backgroundImage='url("'+bgUrl(active||place)+'")';
+ makePins();position();draw(frame,view);clearLettering();restoration?.consider();$('backdrop').style.backgroundImage='url("'+frame.src+'")';
 }
 function tween(duration,step){return new Promise(resolve=>{
  let last=null,elapsed=0;
@@ -133,7 +174,7 @@ async function travel(next){
  restoration?.stop();
  busy=true;let entering=next!=='city',district=entering?next:place,d=D[district],m=d.match,from=place;
  if(entering)cityView={...view};const c=entering?view:constrain(cityView||reset('city'),'city'),dst=entering?reset(next):view;
- let ci=load('city'),di=load(district);try{await di.decode()}catch(e){if(!di.naturalWidth){delete art[district];busy=false;message('Scene unavailable · try again');return}}
+ let ci=await load('city'),di=await load(district);try{await Promise.all([ci.decode(),di.decode()])}catch(e){if(!di.naturalWidth){drop(district);busy=false;message('Scene unavailable · try again');return}}
  world.classList.add('depart');head.hidden=true;rail.hidden=true;info.hidden=true;$('hint').classList.remove('on');
  const [ux,uy]=screen(dst,...m.district),sx=clamp(ux,W*.18,W*.82),sy=clamp(uy,H*.18,H*.82),ratio=m.districtSpan/m.citySpan;
  const q0=dst.s*ratio;
@@ -152,7 +193,7 @@ async function travel(next){
  };
  render(0);await tween(1140,render);
  place=next;active=null;prior=null;view=constrain(entering?dst:c);frame=entering?di:ci;plates.replaceChildren(frame);frame.style.opacity=1;frame.style.filter='';ci.style.filter='';world.classList.remove('depart');visible=true;update();busy=false;
- if(!entering)delete art[district];
+ if(!entering)drop(district);else drop('city');
  if(entering&&mobile()&&firstVisit){message('Pan to explore · Tap an emblem or a name');firstVisit=false}
 }
 async function glide(to,duration=650){
@@ -170,10 +211,10 @@ async function landing(id,leaving=false){
  restoration?.stop();
  busy=true;
  const p=P[id],d=D[place],start=leaving?(prior||reset(place)):{...view},end=leaving?{...view}:hero(id);
- let old=load(place),fresh=load(id);
+ let old=await load(place),fresh=await load(id);
  if(!leaving){prior={...start};entryMode=false;under=null}
  try{await fresh.decode()}catch(e){
- if(!fresh.naturalWidth){delete art[id];busy=false;message('Entrance unavailable · try again online');return}
+ if(!fresh.naturalWidth){drop(id);busy=false;message('Entrance unavailable · try again online');return}
  }
  world.classList.add('depart');info.hidden=true;rail.hidden=true;head.hidden=true;$('hint').classList.remove('on');
  const [ax,ay]=p.focus,[bx,by]=p.exterior.match,[ex,ey]=screen(end,bx,by),sx=clamp(ex,W*.18,W*.82),sy=clamp(ey,H*.19,H*.8);
@@ -193,7 +234,7 @@ async function landing(id,leaving=false){
  paintLanding(0);await tween(1040,paintLanding);
  active=leaving?null:id;view=constrain(leaving?start:end);frame=leaving?old:fresh;frame.style.opacity=1;
  plates.replaceChildren(frame);old.style.filter='';fresh.style.filter='';world.classList.remove('depart');
- if(leaving){prior=null;delete art[id]}
+ if(leaving){prior=null;drop(id)}
  entryMode=false;under=null;visible=true;update();busy=false;
 }
 async function focusPillar(id){if(busy||!P[id]||P[id].district!==place)return;if(active===id)return openEntry();if(active)await leavePillar();await landing(id);recordHistory()}
@@ -400,7 +441,7 @@ async function restoreHistory(s){
    else await go(next,pid,!!route?.entry);
  }finally{restoring=false;rememberRoute();history.replaceState(historyState(),'',historyUrl())}
 }
-frame=load(place);plates.append(frame);view=reset(place);update();await frame.decode();
+frame=await load(place);plates.append(frame);view=reset(place);update();await frame.decode();
 const urlRoute=deepLink?deepLink.parseSearch(location.search,atlas):null;
 const stateRoute=deepLink?deepLink.fromState(saved,atlas):null;
 let mirrorRoute=null;
@@ -448,7 +489,7 @@ if(sharedPreview){
  window.dispatchEvent(new CustomEvent('ptx:atlas-ready'));
  if(livingEnabled){
    import('../lab/integration/city-host.mjs').then(({bootAtlas})=>{
-     const original=art.city;
+
      let wanted,loading;
      // Decode off-screen, retain the fixed logical camera and never change
      // plates in the middle of an arrival, transition or restoration preview.
@@ -457,7 +498,7 @@ if(sharedPreview){
        if(!original||place!=='city'||busy||routing||window.FirstFire?.active||restoration||
           (url?frame.getAttribute('src')===url:frame===original)||loading===url)return;
        const fresh=url?original.cloneNode(false):original;
-       if(url)fresh.src=url;
+       if(url){fresh.src=url;delete fresh.dataset.lettered;}
        loading=url;
        try{
          await fresh.decode();

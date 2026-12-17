@@ -5321,6 +5321,1698 @@
      "url": "https://jpavia10.github.io/prometheus-media-worlds/a/cba4da94cb4a21d13def8056504cb1265fc5b23dc57d48c219f121c1d02cfe5a.json"
     }
    ]
+  },
+  {
+   "id": "worlds/full-outside-acropolis@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "fb84c97a42418a6c4caffc11ba681297ca2e0172a249071d05a1167768a3e72c",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "4e9725322424e0269dac8e5124925725dfd461372873fe0bf6bf80728cecc488",
+     "bytes": 6783422,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/4e9725322424e0269dac8e5124925725dfd461372873fe0bf6bf80728cecc488.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-athenaeum@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "33723dbe1509c48f3c9d7353df715891ef993778a5507342d9f7491ab9d180fd",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "3f12389f0be7606712e6c1eb64aaf68cb94418dacc1ea202b21399e454276e74",
+     "bytes": 5709012,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/3f12389f0be7606712e6c1eb64aaf68cb94418dacc1ea202b21399e454276e74.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-academia@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "ca8410d9b029dd8d1a1e2f71bf552e1dad03324dd3a68406a4c754d43cca13f6",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "56336a376cbc96c1d0a755774fa4014a28ae291654585d73f35b6cf0fc04e055",
+     "bytes": 5813384,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/56336a376cbc96c1d0a755774fa4014a28ae291654585d73f35b6cf0fc04e055.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-archimedes@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "062054385c3edfae1dba3bcc981471eca5c67b7a615206cf2cdcdba2b64a244b",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "ff7f6b907559dd7c9133f540a04d6bba68509f221cf2f47ee884ddb4360d6776",
+     "bytes": 5380636,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ff7f6b907559dd7c9133f540a04d6bba68509f221cf2f47ee884ddb4360d6776.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-aesthetica@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "6e425fb4164b107a499ffcc22dbb8b0c0029f5cae552e5f4187e4438d866b669",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "cb49af78aac7d649af4a5bdda2f06d37e9c08da1ef540e14281cf8ce51903bee",
+     "bytes": 6754548,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/cb49af78aac7d649af4a5bdda2f06d37e9c08da1ef540e14281cf8ce51903bee.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-civic-forum@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "5bf5c306f034614fba1495976dab8f470081a95315f697fdc665f49673339a50",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "a41b6125a9e7366a4b58a10b75161b77a81fc5f47dcd34fc26330afe5488c859",
+     "bytes": 5566456,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/a41b6125a9e7366a4b58a10b75161b77a81fc5f47dcd34fc26330afe5488c859.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-polis@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "a326545aa7cfac3817c6f0cfe6bfdf1681c5f1d36c760068850d75f34f1351a4",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "e57aede8d1129bbeed7dd3b14a3bf9c8e6f4732b017b29897af7287fa2945888",
+     "bytes": 6382296,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/e57aede8d1129bbeed7dd3b14a3bf9c8e6f4732b017b29897af7287fa2945888.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-records@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "918331c09a9d4e924557d19ec3475b6c98a3298fe6cafbc7c6cfbb68bca61b3f",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "edf80fdc67bdc528b74749d5918aa0ffe8d38bec862d29c6f1f8dc8b24296060",
+     "bytes": 5773594,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/edf80fdc67bdc528b74749d5918aa0ffe8d38bec862d29c6f1f8dc8b24296060.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-privacy@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "1594bb489215ed03eb94043534767d6184b9f2ff58e6f368b8cae37e8286e9f9",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "39763b630177c06497ef1972f04a20f3b93c3e0bfb53970398288e8ba967ae95",
+     "bytes": 5423582,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/39763b630177c06497ef1972f04a20f3b93c3e0bfb53970398288e8ba967ae95.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-continuity@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "d8c5aa13187cba1e6d25f9e41016250242d096f344d24edb696fa150a89fc462",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "a46e7c7b633a1da215ab221ca7773313e7d898a9c2e6eefb2dd75a56b6dc3acc",
+     "bytes": 5377760,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/a46e7c7b633a1da215ab221ca7773313e7d898a9c2e6eefb2dd75a56b6dc3acc.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-aegis@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "3e769aeb8dc11ead89ac4bdef48d674993fe524c19e438cd4ce2756175127ca6",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "673af47b587b67b750b909f7651ec8020e00387cba1422486f78a06605a7e75d",
+     "bytes": 6231212,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/673af47b587b67b750b909f7651ec8020e00387cba1422486f78a06605a7e75d.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-hearth-district@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "690953a4ee9da90cff0dad76ee49421d3ff00f5e3975426fc5806a05fe35eea6",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "ce6e297705f71c240e4928b1928e50ae4c47f78c419be4d849a97884a696b3f3",
+     "bytes": 6656748,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ce6e297705f71c240e4928b1928e50ae4c47f78c419be4d849a97884a696b3f3.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-hearth@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "5b73dbca1e70e2a2963f0a8a6b97af6932d5fd6416921d08a4735d94455b81dc",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "cc63c178b8ff557894b94b38551442accdee18e7bec68aa51cd3c3d4c0151afc",
+     "bytes": 6044446,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/cc63c178b8ff557894b94b38551442accdee18e7bec68aa51cd3c3d4c0151afc.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-garage@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "04b05ec8338ac56c7910c5978704b514f49a45ffcad114093ab8374c12e98538",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "d3fd9e9868acd0be69e83c0fe8b703ce86111fcd0bc8ed686188208da725dbc7",
+     "bytes": 6029248,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d3fd9e9868acd0be69e83c0fe8b703ce86111fcd0bc8ed686188208da725dbc7.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-bastion@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "1541852bb504486477c34eec6935c77a822e47cc8aff55c555c5a433fb52b021",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "741a4512e73ee4071b9589d672aba130bdcc4c21bcb84bc102b8174bdde3915a",
+     "bytes": 6087938,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/741a4512e73ee4071b9589d672aba130bdcc4c21bcb84bc102b8174bdde3915a.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-demeter@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "229cd485845a07df0602ae8a8c6c692feb516e865f1ff868760d5ae5f85b736b",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "ee7567379507209803c8886dd0560b99eb1bcdd9576175f416f4576d9529b31b",
+     "bytes": 6708884,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ee7567379507209803c8886dd0560b99eb1bcdd9576175f416f4576d9529b31b.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-ambrosia@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "796c725ce81e4d7a794ad28989f26b34385d67ab38b3b4bcd8c2cea0c70357b1",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "8329a2a7bcbc36e48d41899e7a2c80fb434a2821b3b47ca65cc96310b9c00e6e",
+     "bytes": 5296070,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/8329a2a7bcbc36e48d41899e7a2c80fb434a2821b3b47ca65cc96310b9c00e6e.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-artemis@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "af6d3416fd30207d1822975c48d786d34e9e5fdd50fd817673c09c14f4f58584",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "8ee42122e3dea8c7dff663a699f93629a667a3f6767b0134a35e0749c8eec3d2",
+     "bytes": 6286134,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/8ee42122e3dea8c7dff663a699f93629a667a3f6767b0134a35e0749c8eec3d2.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-agora@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "a6edaa0b2c9e7e086396534eab701da53bec3d1b18da8a369679d7eb0f654adc",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "f5e8b52a53349b4403ae0f63841292a61fc494012cc35effcab140a9797facb1",
+     "bytes": 6411144,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/f5e8b52a53349b4403ae0f63841292a61fc494012cc35effcab140a9797facb1.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-kairos@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "470d1f8989fb93ab4b3e5d14dd58707da1c8448a4bbc1a6970e321d9ab937b5a",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "bc70ee5e59826fb1d3caffa2f4dbeb9fafa522d56649a83b21c098fba9fb2199",
+     "bytes": 6112802,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/bc70ee5e59826fb1d3caffa2f4dbeb9fafa522d56649a83b21c098fba9fb2199.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-hermes@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "363034a699434a769ad333bb3bbb9dc69b38a9c3b69b1b6d3002230214c9e726",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "a9bdd133c10ae4dd9304c57aab2b5d91ce862544f5d6b875f224baefeedf9212",
+     "bytes": 5720580,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/a9bdd133c10ae4dd9304c57aab2b5d91ce862544f5d6b875f224baefeedf9212.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-presence@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "ab9213b7911055f42df894a3116e2a03b66a3eb923aec71c4be702c390b93bbd",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "b3e2d55850577e8e44c61872952af6e8287cd2c0231dc2f2c45d4a73caffa70c",
+     "bytes": 5552154,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/b3e2d55850577e8e44c61872952af6e8287cd2c0231dc2f2c45d4a73caffa70c.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-selling@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "94ddb961017f6b91b85ca6c3f38d5dae2a9a81d2301878046d90cbaead0d8fb8",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "6b4092cd30c9ca38254e7ff2aee0ffc22854af3d1f5fb10dab592af0f3f5a55f",
+     "bytes": 5253640,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/6b4092cd30c9ca38254e7ff2aee0ffc22854af3d1f5fb10dab592af0f3f5a55f.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-old-town@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "b8c8962eb2e6279d487cd9fecb1c1ba7abac60196b471a506f08b20a5abc304c",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "fad5600b97a285956a9d8b22a7fcb06dac3b6d3643005ce29cb29a81344d0885",
+     "bytes": 6822936,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/fad5600b97a285956a9d8b22a7fcb06dac3b6d3643005ce29cb29a81344d0885.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-kin@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "245d1b7ef71cab29cf54779cb3bbf8af4f2be3bcd8d26a74349b54bc20357ba4",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "2674b517620c0c44b5a18c351c097ec95db6a4c8256a7292a24538241a357105",
+     "bytes": 6635850,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/2674b517620c0c44b5a18c351c097ec95db6a4c8256a7292a24538241a357105.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-chronicle@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "036a9376d9c71fd57b329228df92b30160cd525a60426a911f45e519e81b5cf4",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "ae248aec369fdfc3489e543960651e85ef6dee4c014ed439e9daa5efb2543e99",
+     "bytes": 6036722,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ae248aec369fdfc3489e543960651e85ef6dee4c014ed439e9daa5efb2543e99.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-apollo@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "19a16f13e58b7bc69399b155aec6d7f102d3fbd1c3cf7f87b65f754faca0c04e",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "0d8beb387cd7cdac96905bc3b01c55c463fe456a383e67b3736eb73acc582aab",
+     "bytes": 6175726,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/0d8beb387cd7cdac96905bc3b01c55c463fe456a383e67b3736eb73acc582aab.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-argus@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "5d93f2937a78f9a0a9bf282052384b769944f51dd7e4bf70c0537e464bafd637",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "2f2ed3ba06962aa9b7206415f0629b784fb79800a85bd1939874a297552f0fbe",
+     "bytes": 6183108,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/2f2ed3ba06962aa9b7206415f0629b784fb79800a85bd1939874a297552f0fbe.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-theatre@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "905e15ada487fa88a8c40393d26e9c9c768dcba5b3b04e2f6aa2deb75e8944f1",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "9da1ac00dfdcf5e715fecdc9cf7f5822c498b80d1258b480e2c5428e782ec055",
+     "bytes": 6529098,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/9da1ac00dfdcf5e715fecdc9cf7f5822c498b80d1258b480e2c5428e782ec055.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-dionysia@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "e828356fc00bb92ddc0455b3dfd7027b8de2862ef8ebaf27331db28dfe734c33",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "fad92d86ddd9583d29d58beee3ad722e5daa1682fe9cef560f4fa2f639f3c6bf",
+     "bytes": 6607706,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/fad92d86ddd9583d29d58beee3ad722e5daa1682fe9cef560f4fa2f639f3c6bf.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-orpheus@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "52e273b74b140b926c3df924c3f18405201625bb3d0e6a55b1897efcb4eadf1a",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "8b977e8f46e3773cc743e77da58d06b975279aa76c46505d28a1b1a1887def81",
+     "bytes": 5487170,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/8b977e8f46e3773cc743e77da58d06b975279aa76c46505d28a1b1a1887def81.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-calliope@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "8005b72e8b27663023be6afc28005695dbaaa90324fb385f05a6408aabcf7fcb",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "2b8d7c83f2eb739389d4e4ddd51329c59771cdfeca372f6350476304ce2da911",
+     "bytes": 5684106,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/2b8d7c83f2eb739389d4e4ddd51329c59771cdfeca372f6350476304ce2da911.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-games@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "bed18972d2366cb102f6ed975ea30141ea6bb171446a148fbbb5fbd6ee5f7f5a",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "40bebd1320bac99246516dbfebfe3402adef39ff9e428c20ca171f688ea42396",
+     "bytes": 5442562,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/40bebd1320bac99246516dbfebfe3402adef39ff9e428c20ca171f688ea42396.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-mythos@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "e0f55a59ab2dce86b8e606e7a9b1ef8102a45c46054dd1fe578740c7d91e49fb",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "6b51d7c090b8533b4acdd91cf8809bcb9d46ab88ed99b5189df7a03537a9c3dc",
+     "bytes": 4929940,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/6b51d7c090b8533b4acdd91cf8809bcb9d46ab88ed99b5189df7a03537a9c3dc.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-piano@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "3de2572dba853a73a01eb9454d1b9bd3797c54daa2f6a9707c0bcc51e7998263",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "e0f976a574e04ce18b8044d673741692dc4d4f5fc65e9506aec38a73984a40b2",
+     "bytes": 4884564,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/e0f976a574e04ce18b8044d673741692dc4d4f5fc65e9506aec38a73984a40b2.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-foundry-quarter@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "5d5ce7b16b3580e1ddf0bd4d17c216dccb7021be0b169027a35d2b6f60a33256",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "fe6204b11f8cdfafdc49aa1ec399d34a27c054a507d650488578ccf7c2f7d26f",
+     "bytes": 5978778,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/fe6204b11f8cdfafdc49aa1ec399d34a27c054a507d650488578ccf7c2f7d26f.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-foundry@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "e22e4418d78fbb70c1e87380d270bf8c596e097ec91be0e04c6bb3b1c7e43c86",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "7615efa27e7ba272706722b72f449f0c8cb75d51472057aac3ea2faf0a831c0e",
+     "bytes": 5754008,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/7615efa27e7ba272706722b72f449f0c8cb75d51472057aac3ea2faf0a831c0e.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-forge@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "ab81f0ef84ee2fbf9da1c17b11e0ca1e74608ef09c9380b4ed2ae34928f4bdbe",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "e405c11e42ba81d36f59eb4e635ed0b32be9703812430d8b4a9af1e100473d3c",
+     "bytes": 5270032,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/e405c11e42ba81d36f59eb4e635ed0b32be9703812430d8b4a9af1e100473d3c.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-daedalus@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "ca6933b38a224a351c65fb6cf0010e67aff10d2407f4c6b0c4db331e4577d507",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "c4b00c6a06c8bdefd5031a58794c6ce4c4976da219d9d3c2461d5f28a91211a9",
+     "bytes": 5235710,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/c4b00c6a06c8bdefd5031a58794c6ce4c4976da219d9d3c2461d5f28a91211a9.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-atlas@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "6b9f4483c3625c1fefaf137f6b41323d7b065edd3e3490b8965008a6fc9479a0",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "53db81fe7e1c2ce1c053373f3b781bd277ddef900414723b17dec21f4685a833",
+     "bytes": 5563602,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/53db81fe7e1c2ce1c053373f3b781bd277ddef900414723b17dec21f4685a833.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-iris@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "adef29ddb51cb2304c9aa6bca22b9b3ac0cd16a42a06fbed15246ad63b026fab",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "415920dffab3faca99b334cc6b987d562f36221ab331d86438f7746a0b8cee0c",
+     "bytes": 5890468,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/415920dffab3faca99b334cc6b987d562f36221ab331d86438f7746a0b8cee0c.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-harbor@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "e895af967dd3f53526f4e56850d84b80ce12f3350124a70e8752d052b4e74edb",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "15b9cd76cacddd77a210de6c60416685dbb51ebea214f5e813f70917b8f89fe3",
+     "bytes": 6157086,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/15b9cd76cacddd77a210de6c60416685dbb51ebea214f5e813f70917b8f89fe3.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-titan@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "42b0a870200a53ca3f1f1ed1a088d510b744534c1f613f9613eea96f94be39f8",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "9479497971824427b970847e140e23978bdfcaf5cb837ce640b4af1827f7160d",
+     "bytes": 5996174,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/9479497971824427b970847e140e23978bdfcaf5cb837ce640b4af1827f7160d.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-midas@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "f36312a5187a1870f02b1bdefe616c4a8603c411b462c8691cbf9457ab9b8f06",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "09073cf90bb79bc96845cdf6c01efcf617d866a7f7288965238b9ec3befc3ea3",
+     "bytes": 6835294,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/09073cf90bb79bc96845cdf6c01efcf617d866a7f7288965238b9ec3befc3ea3.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-icarus@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "9cc51f34d8fe378a1ee6d87241a02c1ccf1ffd6e984335ba9c1e295e3e28aaf1",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "c04ca224f177169e6a3f1df795d6eefc1544354515f4e36e03158b2ad02ca519",
+     "bytes": 4729138,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/c04ca224f177169e6a3f1df795d6eefc1544354515f4e36e03158b2ad02ca519.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-odyssey@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "a3814944a7dc8ad9bcf8f43ccf3ea3a1b36cb0c0618116f08e7d28310bb51d5f",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "013fd7a6a222658a4116c2490f96bab7100449153ae232f2b19b3fcfd15beca5",
+     "bytes": 6024192,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/013fd7a6a222658a4116c2490f96bab7100449153ae232f2b19b3fcfd15beca5.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-quartermaster@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "5d1512291364cee3a79a25c0d2c89f6fab5aae31f5330d85f03ebd725adc3657",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "ac225f10846d2e4611b9b070711d5bef6d27f0ff807edb4d68839d7dfdec8822",
+     "bytes": 5402560,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ac225f10846d2e4611b9b070711d5bef6d27f0ff807edb4d68839d7dfdec8822.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-sanctum@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "9700d476bf4461dd239e74f08e8a99eed7bdc3fee6313e0528e2017a85c9391b",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "38b6aa3da42458fea3e9d14194507a5d905e95961f28c7dda981c131e6a16a89",
+     "bytes": 6364236,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/38b6aa3da42458fea3e9d14194507a5d905e95961f28c7dda981c131e6a16a89.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-observatory@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "f99f0e02bc43293b66c30e56238fdc0181764bcc7d241991f9201e2e86b55dcb",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "382f7829b731e93d7f5342ce3a56e26d51e57f391060a0a84a56db8d7f181920",
+     "bytes": 6189706,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/382f7829b731e93d7f5342ce3a56e26d51e57f391060a0a84a56db8d7f181920.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-aether@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "e80ef7acec1eb5e62e8999e077b94f2928d7b3635e01959c406397c57299f3d3",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "4e4e91347f23526f38b7d89f36a0c1416148038b8b26334faf29ad644f980f8a",
+     "bytes": 6269724,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/4e4e91347f23526f38b7d89f36a0c1416148038b8b26334faf29ad644f980f8a.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-outside-elysium@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 remaster. WebP delivery without resizing.",
+   "masterSha256": "a668b8f0d6fc53fd48d7e1b17e39776bdb512296d5f6a9e1a66970bbe370d581",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "31d1c7dacac00a6b694473a238030be970b750895d50b87ea2538c57723efacb",
+     "bytes": 6006358,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/31d1c7dacac00a6b694473a238030be970b750895d50b87ea2538c57723efacb.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-academia@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "fc26c888d0a0a37e6f0c76207e9c8f5f2e914ee67c04ccb48b253a3952ff9a3c",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "335542cc398b662be9cfad09d0ebf8c764fac9b757371695bb68e034cf1ea691",
+     "bytes": 2275292,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/335542cc398b662be9cfad09d0ebf8c764fac9b757371695bb68e034cf1ea691.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-aegis@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "2dafc941cea875c1a2bd34f7c46c126cf34081f4d53da0e44a0e2bc9f8f0947e",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "cc3ff3c31c338b7d9c9201fd4dbf9c8e8ebe247d379cffff536459e6bc508a37",
+     "bytes": 2880316,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/cc3ff3c31c338b7d9c9201fd4dbf9c8e8ebe247d379cffff536459e6bc508a37.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-aesthetica@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "27949c161daa691812d76b2fed0583a70dbfdd2943a39c9afb5eec09f50c7c54",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "0d1b24a6bd94ed8a72f475cf676cdd6ec57b26c5832b2a8310296aff698a07fa",
+     "bytes": 3218048,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/0d1b24a6bd94ed8a72f475cf676cdd6ec57b26c5832b2a8310296aff698a07fa.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-aether@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "9da8cd43a3b65a53f69fd2f71edee884e08d0eb8eefb11e1b70a7345b55f4e4a",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "5bd08a625e1c95e9360a841bb5f956b75d396721aa0c2dfcd538904dcce8511a",
+     "bytes": 2921756,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/5bd08a625e1c95e9360a841bb5f956b75d396721aa0c2dfcd538904dcce8511a.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-ambrosia@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "4d4e95f30e4b0d744c2ee61c758083d5cef8e79c63ceea810e32450cee1618a0",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "e81121cdf450f1e8b5cb6d95e50966cfede0a2d6227bd82ac41f110ea57cf64f",
+     "bytes": 2357832,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/e81121cdf450f1e8b5cb6d95e50966cfede0a2d6227bd82ac41f110ea57cf64f.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-apollo@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "ef5f40a0cc385980dca598d583b72b74bacfe1c1b297173bebc1324ac7aeda50",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "e9ca7e485a305fe5e089a74c2e3b0eb19c62059dbed6f42e32164893f8f3d90d",
+     "bytes": 1999744,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/e9ca7e485a305fe5e089a74c2e3b0eb19c62059dbed6f42e32164893f8f3d90d.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-archimedes@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "dbf1c9aefa939af78c4f9f4442c647e0be93ab9b2883cc83a3d7de0127510f4b",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "44899eb982d41e4a85a56382c999c364378ba23e4f574a315bc9cc94db8abe5a",
+     "bytes": 2925024,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/44899eb982d41e4a85a56382c999c364378ba23e4f574a315bc9cc94db8abe5a.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-argus@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "38f986ad0bbaf767f8dbd0140abb96b2b02f459f3963d1f649d417cfdbfcdbc7",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "3e2d25e010a1e91a4efd48edf05e0dd53636f6206f3d24534a9039adc1449d5b",
+     "bytes": 2798876,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/3e2d25e010a1e91a4efd48edf05e0dd53636f6206f3d24534a9039adc1449d5b.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-artemis@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "27826027bd9fb821a2b2a2b4a0ec31b6f571f75c4c7dbae785fb87d126785690",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "9dfe7eb8749a0e4936049a4383cae574d6fb795ff69fd166e2529611dc52bdf3",
+     "bytes": 2823394,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/9dfe7eb8749a0e4936049a4383cae574d6fb795ff69fd166e2529611dc52bdf3.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-athenaeum@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "7237dd1a8890390a98a167ac0b105e8257424aba5f0dd78ea27eecb0a968d1a5",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "367f3bead8b3514c04e43f391413c3d660069d31433063e8326e6969fd8115e3",
+     "bytes": 2430778,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/367f3bead8b3514c04e43f391413c3d660069d31433063e8326e6969fd8115e3.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-atlas@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "4485ebeb209525d1a44006f5cb688ad2964a059989b2e50e90d0d54d01595588",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "2cf7c93bed47236fed2e384fab009edb0470fa46df7ee29e96c352406b4ad345",
+     "bytes": 2465178,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/2cf7c93bed47236fed2e384fab009edb0470fa46df7ee29e96c352406b4ad345.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-bastion@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "c1d91ab51c9d95d90c4dd3ca51117c0e34150f217a7195c755d400f401c4fc96",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "d2ead2e623624500fd268f6ddf5f2ed971714d22f5a21c096ac322259d0b6454",
+     "bytes": 2223632,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d2ead2e623624500fd268f6ddf5f2ed971714d22f5a21c096ac322259d0b6454.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-calliope@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "e832c05205d970a4454d4483023d98e1cbaf7b72ae823e0f728be9dd7cb7626e",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "ffc820d9c76549fbf7671a2e4805622ba36836614bc037f0694b2363b825c808",
+     "bytes": 3016134,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ffc820d9c76549fbf7671a2e4805622ba36836614bc037f0694b2363b825c808.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-chronicle@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "808db671f631ce9a157fba2d80bd459d1b8ef34110075962c6d2629646c57bf8",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "bb1b29beb7c0c12aac5d9864650a3873d2753bfb4bf82839a30711aa552a197a",
+     "bytes": 3142892,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/bb1b29beb7c0c12aac5d9864650a3873d2753bfb4bf82839a30711aa552a197a.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-continuity@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "71f2120f1d664db027747394de9bc6b2c0f927c6dc58914ee9a3615623ef6e5e",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "cbe5bc7956517e7b4c149330b96503f2eee7cba32a02c63f9616a3b7a0972862",
+     "bytes": 1964576,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/cbe5bc7956517e7b4c149330b96503f2eee7cba32a02c63f9616a3b7a0972862.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-daedalus@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "34888476075a899c763ceb09a1d371589f1f5cba372035eb7cc67e877a1ea534",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "77b613fadf4a6870354179bd50915f563ee5a531cf08a7fe39da0b16518ddc9f",
+     "bytes": 2317434,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/77b613fadf4a6870354179bd50915f563ee5a531cf08a7fe39da0b16518ddc9f.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-demeter@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "e507f33d6fe14b1d42e02b3414f61a4423d0454af00ae0af72d5c355ec13a783",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "29ceede2f7f67122ccb14fb60ebd537beca5f8234d53f06c71bf1e0283123c25",
+     "bytes": 3385654,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/29ceede2f7f67122ccb14fb60ebd537beca5f8234d53f06c71bf1e0283123c25.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-dionysia@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "5463f0cd9ef9febafc6759390decea79af6812f4c9baf1d461055a253f07d4f5",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "c7eb9e7b212bf40339b5562c7721c9203c108ec5c1fcd574be6b13022fce10dc",
+     "bytes": 2491944,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/c7eb9e7b212bf40339b5562c7721c9203c108ec5c1fcd574be6b13022fce10dc.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-elysium@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "9a6627b561357310018b477822efc3bf425f68e99d83e802b2817982f5978c77",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "2a5e2621361dd4720eaf49369eafaa8f517713fd9527441e95ea1fe5a2b7f13f",
+     "bytes": 2167096,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/2a5e2621361dd4720eaf49369eafaa8f517713fd9527441e95ea1fe5a2b7f13f.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-forge@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "dd3ca72d0f87469daec35e4968347794dd90a5606b1f37b2926f94ac17d3a86b",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "7a1ffcbb518b7990b0f8522b95209b6f4b3f82024bf6cac9f743c4d3b469f241",
+     "bytes": 2186882,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/7a1ffcbb518b7990b0f8522b95209b6f4b3f82024bf6cac9f743c4d3b469f241.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-foundry@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "32949d9ebbec3208714d7e945bc8bb41e8ce0480ba73242ecfd25a713599452a",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "ace7905bc7ab2c34f81abe040269eb32a97b7843f0bb7de702999650718751f2",
+     "bytes": 2461474,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ace7905bc7ab2c34f81abe040269eb32a97b7843f0bb7de702999650718751f2.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-games@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "4ba0acb8bd173be7bf01d0fcb7593fff91c7622004c7e331436d06a70f7917b2",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "3e2d5f49b533a9de09fa9b91405411be8b9bab60cf3b36a6d014eb9c09c1376e",
+     "bytes": 2304118,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/3e2d5f49b533a9de09fa9b91405411be8b9bab60cf3b36a6d014eb9c09c1376e.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-garage@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "51a97a2d324de721ddac6599d2488b552c59c846f132f41e778ac1e1dfe58d29",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "940fa622b2e8f4b9f091a7999b4bd0a8227558fbda351cca35c2f126233d2433",
+     "bytes": 3010396,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/940fa622b2e8f4b9f091a7999b4bd0a8227558fbda351cca35c2f126233d2433.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-hearth@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "849202eb8d80696967284dbde2f37c9fbf6444d76dc8f9b42084dbbb87c59bcc",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "323119a4149996e7294e561168716fefe9672748c956589a20a0fbdbcf35b371",
+     "bytes": 2660534,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/323119a4149996e7294e561168716fefe9672748c956589a20a0fbdbcf35b371.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-hermes@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "623e50ef26c658cd0ab2d91ca0563074326a636c7e0316cc695221acbd0b0cf0",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "0400475efa857e68febb3acd6045b3b871594bf42e2e108e2febe3fffb8407f7",
+     "bytes": 3018708,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/0400475efa857e68febb3acd6045b3b871594bf42e2e108e2febe3fffb8407f7.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-icarus@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "9bb485f640ded81382baaaa7581f7c970ddc10b0d1bf49035d7bd3552ffad84b",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "2bc23e6e67ccb77b077665e5b1dfa8a7a55ba755feaf79d7979c9287db9af3f4",
+     "bytes": 2192440,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/2bc23e6e67ccb77b077665e5b1dfa8a7a55ba755feaf79d7979c9287db9af3f4.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-iris@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "9d6d48e1044d0e7036bd97e4ae05e4af4227fdc28f9cb9ff01b754d716651d9c",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "fd2499b967f00002c99c0d0d175a7bfa45ee10239b984916a31bfade972e6f8c",
+     "bytes": 2744126,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/fd2499b967f00002c99c0d0d175a7bfa45ee10239b984916a31bfade972e6f8c.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-kairos@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "c1c6ee84c7f4ee9ceca7ec11be3a82d295ebd6dc2804e0ebcd982fdd70c15a94",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "5e10f26732f104fb8ecacee84bbd783fa75b7e852b900f50955fd88d0ee4d239",
+     "bytes": 2121436,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/5e10f26732f104fb8ecacee84bbd783fa75b7e852b900f50955fd88d0ee4d239.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-kin@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "2e1bc00ef17756fb2f9f33e24fa9b55c338e42f502623607f100047d6ec1361f",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "5c8f9c4eb61e00b7c375e7552c76edd13ac7755941bdb8b712fc93f88076ad20",
+     "bytes": 3294238,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/5c8f9c4eb61e00b7c375e7552c76edd13ac7755941bdb8b712fc93f88076ad20.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-midas@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "4219ac3605e9992c5dcbcdaf95fb1d82e72c5bbd25356b42f9f13bb885cd0574",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "857a4c194de4360a32bf4f4a45bbf5e660d285692230b84508822f1e1a58fbae",
+     "bytes": 1865158,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/857a4c194de4360a32bf4f4a45bbf5e660d285692230b84508822f1e1a58fbae.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-mythos@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "9a8ce8b8a579edcaaccb68d768fa227f37edcedd971eb7f220e550784f06db8d",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "f61b19af454c2f8c5dda8121ecc24791344b00555530cdf531512f2a755caeae",
+     "bytes": 2145598,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/f61b19af454c2f8c5dda8121ecc24791344b00555530cdf531512f2a755caeae.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-observatory@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "c535a1360f3f3fd9b03799662706a6d3b016d3e55850c9166833cb24a57bf869",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "26f7f45e4fb12377801edf5943d058d585ba375131fe0367bc28ee9e2f09a771",
+     "bytes": 1798378,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/26f7f45e4fb12377801edf5943d058d585ba375131fe0367bc28ee9e2f09a771.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-odyssey@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "ecfb3100b7595db86be4f653fda714319a3c48d34bfba6ff0beab5d9d97cd8be",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "0ec45d34081336d48ebca03d1cedc29ecbbb9715cf6b94779992f97d515d475a",
+     "bytes": 2574796,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/0ec45d34081336d48ebca03d1cedc29ecbbb9715cf6b94779992f97d515d475a.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-orpheus@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "73fdbf844b2ac2d717252643df43713514d338f932611d57f2aab581107c7379",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "9a08a6693f4cf5f8b6f96ef8a0a7b24356c65a91bb38c2b9bd32b16cbef070fa",
+     "bytes": 2872386,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/9a08a6693f4cf5f8b6f96ef8a0a7b24356c65a91bb38c2b9bd32b16cbef070fa.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-piano@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "ed51e6e0ecfe4e5c6ab35392fdda770ca453a916321887d89d3e4b14e11a0bbc",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "ab316724fdef7e536b51d95c9127b4998e08791e171c2aeea6754570ac25787e",
+     "bytes": 2069794,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ab316724fdef7e536b51d95c9127b4998e08791e171c2aeea6754570ac25787e.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-polis@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "c776b5249001a954299aa9c90fd3c9ebcdd82632722eb2d64fd143afd66b46b3",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "0bb42b6b8151ab258b24f5b6e644bbffe7b85ba828065f99c07cf97975e9558f",
+     "bytes": 2572742,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/0bb42b6b8151ab258b24f5b6e644bbffe7b85ba828065f99c07cf97975e9558f.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-presence@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "957ee77bdde27ec371f49928dd8eed45a1afaf5fdfbcb5c4100eb2786bc72545",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "e2d9fde15c31d2cddecba1f2fcbf070b15e3b6283d12e92236b9244bba623a94",
+     "bytes": 2523480,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/e2d9fde15c31d2cddecba1f2fcbf070b15e3b6283d12e92236b9244bba623a94.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-privacy@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "21b8aff3b5052e0d57b513b0adf37339069c699c2eb00bbabab85ee92a54232f",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "73716c1be0b9413d8841e178e80722d38b38c531d122ee93b46349581ea31e68",
+     "bytes": 3254660,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/73716c1be0b9413d8841e178e80722d38b38c531d122ee93b46349581ea31e68.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-quartermaster@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "69e4a0021c18a2c1d4c81ff3239c20c917ad051eeebd53901d017cef619cc2e1",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "8c03d6805881739683a4f679e278d8cc592e548358b3c46c6514ae1c5c600de2",
+     "bytes": 2938036,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/8c03d6805881739683a4f679e278d8cc592e548358b3c46c6514ae1c5c600de2.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-records@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "ffb638b28e2a2c2c76230676558d2f5c85353209b6147082791a08dedbcad7d4",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "b3f6ea0b7fac7f37cffbd6406a28b6f9be6eeef0b2ca71c96ff130ab0ec66e32",
+     "bytes": 2895860,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/b3f6ea0b7fac7f37cffbd6406a28b6f9be6eeef0b2ca71c96ff130ab0ec66e32.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-selling@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "c11881eedc07865d49f24527e951a5b026447de7a5e4d640a2cbf3002c4e8a99",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "39dab3b47d01ae612c4dd38ac53d08eff90c7f85f3561d248bb36f9a3aa31fb5",
+     "bytes": 2990388,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/39dab3b47d01ae612c4dd38ac53d08eff90c7f85f3561d248bb36f9a3aa31fb5.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-inside-titan@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 interpolated interior enlargement from 1774 x 887. WebP delivery without resizing.",
+   "masterSha256": "464335573929dba3c844710f7008321d309109c9aa108974ce4a2f4fdfc8a1bb",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "0af3e4a0cc273cca45753773ef8e4b75f453ce695333c4e851b0fa5160993a8c",
+     "bytes": 2146568,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/0af3e4a0cc273cca45753773ef8e4b75f453ce695333c4e851b0fa5160993a8c.webp"
+    }
+   ]
+  },
+  {
+   "id": "worlds/full-city@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner-provided Prometheus artwork for public delivery",
+   "source": "Prometheus public landscape artwork. Archived 8192 x 4096 labelled city. WebP delivery without resizing.",
+   "masterSha256": "adba5207e40045fad7b9d7cce9b3d43f1a2e9ae721a9537b285a1d199dfeacda",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "ad67812e225251a9323c891ec896955e184dd0d03c614a89c5f61ee7574aee5f",
+     "bytes": 4366218,
+     "width": 8192,
+     "height": 4096,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ad67812e225251a9323c891ec896955e184dd0d03c614a89c5f61ee7574aee5f.webp"
+    }
+   ]
   }
  ],
  "transitions": [],

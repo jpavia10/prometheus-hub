@@ -1,3 +1,4 @@
+import {fullFrame} from "../restoration.mjs";
 import {openArtwork} from "./media.mjs";
 import {ROOM_IDS,roomFor,describeRoom} from "./registry.mjs";
 import {entrance,actionHref,roomCamera} from "./navigation.mjs";
@@ -81,12 +82,22 @@ function quietMode(value){
   $("show").hidden=!value||!$("compare").hidden;
   if(!value)frame();
 }
+let comparison,comparisonLoad;
+function stopComparison(){
+  comparisonLoad?.abort();comparisonLoad=null;
+  $("outside").removeAttribute("src");comparison?.release();comparison=null;
+}
 function compare(on){
+  stopComparison();
   if(on){
     gallery.close();
     $("outside").alt=place.name+" exterior";
     $("outside").onerror=()=>{compare(false);$("notice").textContent="Exterior unavailable offline";};
-    $("outside").src="../../"+place.exterior.image;
+    const ticket=comparisonLoad=new AbortController();
+    fullFrame("outside-"+id,ticket.signal).then(next=>{
+      if(ticket!==comparisonLoad||!permitted()){next.release();return;}
+      comparison=next;$("outside").src=next.url;
+    }).catch(()=>{if(ticket===comparisonLoad&&permitted())$("outside").src="../../"+place.exterior.image;});
   }
   $("compare").hidden=!on;view.inert=on;quietMode(on);
   if(on)$("split").focus();else $("options").focus();
@@ -265,6 +276,7 @@ async function start(){
   if(permitted()&&!stopped)showPicture();
 }
 function releasePicture(){
+  stopComparison();
   request?.abort();request=null;
   picture?.release();picture=null;loaded=false;
   art.removeAttribute("src");art.hidden=true;
@@ -274,7 +286,7 @@ function releasePicture(){
 }
 async function showPicture(){
   const ticket=request=new AbortController();
-  const deadline=setTimeout(()=>ticket.abort(),8000);
+  const deadline=setTimeout(()=>ticket.abort(),30000);
   $("notice").textContent="";
   try{
     const next=await openArtwork(id,ticket.signal);

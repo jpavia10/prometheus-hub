@@ -1,4 +1,4 @@
-import {acquire,readAsset} from "../restoration.mjs";
+import {acquire,readAsset,fullFrame} from "../restoration.mjs";
 import {validateManifest} from "../../kit/media/media.mjs";
 import {ROOM_IDS,roomFor} from "./registry.mjs";
 
@@ -53,7 +53,8 @@ export async function openArtwork(id,signal){
   const offline=navigator.onLine===false;
   if(offline)for(const q of ["standard","high"])if(!choices.includes(q))choices.push(q);
   let frame;
-  for(const q of choices){
+  try{frame=await fullFrame("inside-"+id,signal);}catch{signal.throwIfAborted();}
+  if(!frame)for(const q of choices){
     try{
       const variant=row.variants.find(v=>v.quality===q);
       frame=await acquire(row,variant,signal,{cachedOnly:offline});
