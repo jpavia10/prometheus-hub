@@ -61,11 +61,11 @@ function makePins(){
 let lantern,restoration;
 const params=new URLSearchParams(location.search);
 const labCandidate=document.documentElement.hasAttribute("data-ptx-candidate");
-const livingTrial=!labCandidate&&params.get("living")==="preview"&&!params.has("hearth-light");
-const sharedPreview=labCandidate||livingTrial;
+const livingEnabled=!labCandidate&&params.get("living")!=="off"&&!params.has("hearth-light");
+const sharedPreview=labCandidate||livingEnabled;
 let living=null,roomList=null;
 function roomLink(p){
- if(!livingTrial||!roomList?.includes(p.id))return;
+ if(!livingEnabled||!roomList?.includes(p.id))return;
  const link=document.createElement('a'),url=new URL('city-atlas/interiors/',document.baseURI);
  url.searchParams.set('room',p.id);
  const light=new URLSearchParams(location.search).get('light');
@@ -265,10 +265,10 @@ function drawRows(){
  toggle('Slight camera rotation',rotation,v=>rotation=v);
  toggle('Reduce motion',motion,v=>{motion=v;lantern?.project();living?.project()});
  if(!labCandidate&&!params.has('hearth-light')){
-   add(livingTrial?'Return to original lighting':'Living city · preview','adjust',livingTrial?'Off':'Explore',()=>{
+   add(livingEnabled?'Return to original lighting':'Living city','adjust',livingEnabled?'Off':'Explore',()=>{
      const url=new URL(location.href);
      url.searchParams.delete('light');
-     if(livingTrial)url.searchParams.delete('living');else url.searchParams.set('living','preview');
+     if(livingEnabled)url.searchParams.set('living','off');else url.searchParams.delete('living');
      location.assign(url);
    });
    if(living){
@@ -442,14 +442,14 @@ if(artVariant!==null){
   status.hearthLight='ready';
  }).catch(()=>{status.hearthLight='failed';/* The original map, directory and pins remain usable. */});
 }
-// Single read-only camera seam for the lab and explicit, reversible live trial.
+// Single read-only camera seam for the lab and default living city.
 if(sharedPreview){
  window.__ptxAtlasView=Object.freeze({root:world,readView:()=>({id:active||place,plate:plates.querySelector('[data-restored]')||frame,view:{...view},w:W,h:H,reduced:motion,show:!world.classList.contains('depart')&&!$('atlas-shell').inert&&!window.FirstFire?.active})});
  window.dispatchEvent(new CustomEvent('ptx:atlas-ready'));
- if(livingTrial){
+ if(livingEnabled){
    import('../lab/integration/city-host.mjs').then(({bootAtlas})=>{
      living=bootAtlas();
-   }).catch(()=>{world.dataset.sharedAtmosphere='unavailable';message('Original lighting · preview unavailable')});
+   }).catch(()=>{world.dataset.sharedAtmosphere='unavailable';message('Original lighting · effects unavailable')});
    import('./interiors/registry.mjs').then(({ROOM_IDS})=>{
      roomList=ROOM_IDS;
      if(active&&!info.querySelector('[data-room]'))roomLink(P[active]);
