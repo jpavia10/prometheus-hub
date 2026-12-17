@@ -12,7 +12,8 @@
     "prometheus.athenaeum.ideasSeedV1",
     "prometheus.athenaeum.ideasSeedV3",
     "prometheus.athenaeum.histSeedV1",
-    "prometheus.athenaeum.reviews"
+    "prometheus.athenaeum.reviews",
+    "prometheus.athenaeum.desk"
   ],
   "publishes": [
     "idea.captured",

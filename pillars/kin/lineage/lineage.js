@@ -441,10 +441,47 @@
       }
     });
     const dots = cl.map((c) => { const t = c.n.join(" · "), w = Math.max(30, 13 + t.length * 8.4);
-      return `<g class="jr-dot" style="--i:${c.n[0] - 1}" transform="translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})"><rect x="${-w / 2}" y="-13" width="${w}" height="26" rx="13"/><text y="5">${t}</text></g>`; }).join("");
+      return `<g class="jr-dot" data-n="${c.n.join(" ")}" style="--i:${c.n[0] - 1}" transform="translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})"><rect x="${-w / 2}" y="-13" width="${w}" height="26" rx="13"/><text y="5">${t}</text></g>`; }).join("");
     const title = sd === 0 ? "Europe" : "America";
     const yrs = mine.map((q) => (q.e.date.sort || "").slice(0, 4)).filter(Boolean), span = yrs.length ? (yrs[0] === yrs[yrs.length - 1] ? yrs[0] : `${yrs[0]}–${yrs[yrs.length - 1]}`) : "";
     return `<p class="jr-cap">${title}<span>${span}</span></p><svg viewBox="0 0 ${Wm} ${Hm}" role="img" aria-label="${title}: where his life happened, in order"><defs><marker id="jr-head-${sd}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e7c27a"/></marker></defs><g class="jr-land">${land}</g>${arcs}${cross}${dots}</svg>`;
+  }
+
+  /* ------------------------------------------------------------------ follow a person through the records (V4.2, DELIVERY item 3)
+     One evidenced event at a time, in date order: when and where, what the records conclude and how sure, every citation behind
+     it with its classification, and the conflict it belongs to. The journey map lights the place of the step. Read only: nothing
+     here adds a person, a date or a source; an event without a place says so. */
+  function followHtml(pid, k) {
+    const M = ui.M, ev = L.events.filter((e) => e.who.includes(pid)).sort((a, b) => a.date.sort.localeCompare(b.date.sort));
+    if (!ev.length) return "";
+    const i = Math.max(0, Math.min(ev.length - 1, k | 0)), e = ev[i], pl = e.place && M.PL[e.place];
+    /* the journey map numbers each run of events at one place once (journey() below); find this event's number the same way */
+    let n = 0; { let last = null, count = 0; for (const x of ev) { const q = x.place && M.PL[x.place]; if (q && q !== last) { count++; last = q; } if (x === e) { n = q ? count : 0; break; } } }
+    const con = e.conflict ? L.conflicts.find((c) => c.id === e.conflict) : null;
+    return `<section class="ln-follow" data-follow="${esc(pid)}" data-k="${i}" data-n="${n || ""}" tabindex="-1" aria-label="Following ${esc(firstName(M.P[pid]))} through the records">
+      <div class="ln-fbar"><button type="button" class="btn quiet small" data-fstep="-1" ${i ? "" : "disabled"} aria-label="Earlier record">‹ Earlier</button>
+        <p class="ln-fpos"><b>${i + 1}</b> of ${ev.length}</p>
+        <button type="button" class="btn quiet small" data-fstep="1" ${i < ev.length - 1 ? "" : "disabled"} aria-label="Later record">Later ›</button>
+        <button type="button" class="btn quiet small" data-fstep="close">Done</button></div>
+      <div class="ln-fcard c-${e.confidence}"><p class="ln-kick"><time>${esc(e.date.text)}</time> · ${esc(TYPE[e.type] || e.type)} · <span class="ln-conf">${esc(CONF[e.confidence] || e.confidence)}</span></p>
+        <p class="ln-fwhere">${pl ? `${esc(pl.hist || pl.name)}${pl.name && pl.hist && pl.name !== pl.hist ? ` <small>(today ${esc(pl.name)})</small>` : ""}${e.placeNote ? ` <em>${esc(e.placeNote)}</em>` : ""}` : "No place is recorded for this event."}</p>
+        <p class="ln-evc">${esc(e.conclusion)}</p>
+        <h5>The evidence · ${e.assert.length} source${e.assert.length === 1 ? "" : "s"}</h5>
+        <ul class="ln-fsrc">${e.assert.map((a) => `<li><button type="button" class="ln-link" data-src="${a.src}">${esc((M.SRC[a.src] || {}).short || a.src)}</button><q>${esc(a.value)}</q><span class="ln-chips">${chips(a)}</span>${a.note ? `<em>${esc(a.note)}</em>` : ""}${(M.SRC[a.src] || {}).cite ? `<small class="ln-cite">${esc(M.SRC[a.src].cite)}</small>` : ""}</li>`).join("")}</ul>
+        ${con ? `<h5>The conflict this record is part of</h5>${conflictHtml(con).replace("<details ", "<details open ")}` : ""}</div></section>`;
+  }
+  function lightJourney(scope, n) {
+    scope.querySelectorAll(".jr-dot").forEach((g) => g.classList.toggle("jr-on", !!n && (g.dataset.n || "").split(" ").includes(String(n))));
+  }
+  /* the family you came from, kept for this tab, so the tree and the page can take you back to it (and after a reload) */
+  const FOCUS = "prometheus.kin.focus";
+  function keepFocus(x) { try { sessionStorage.setItem(FOCUS, JSON.stringify(x)); } catch (_) { /* presentation only */ } }
+  function readFocus() { try { const x = JSON.parse(sessionStorage.getItem(FOCUS) || "null"); return x && typeof x === "object" ? x : null; } catch (_) { return null; } }
+  function backFamHtml(pid) {
+    const fid = ui.fam, f = fid && ui.M.F[fid];
+    if (!f || !(f.partners.includes(pid) || f.children.includes(pid))) return "";
+    const who = f.partners.map((q) => ui.M.P[q] ? (ui.M.P[q].ghost && ui.M.P[q].status === "inferred" ? ui.M.P[q].placeholder : firstName(ui.M.P[q])) : q).join(" & ");
+    return `<p class="ln-backfam"><button type="button" class="btn quiet small" data-backfam="${esc(fid)}">‹ Back to the family of ${esc(who)}</button></p>`;
   }
 
   /* ------------------------------------------------------------------ the dossier */
@@ -464,7 +501,7 @@
     /* one birth name that only repeats the heading says nothing: the chips show when there is more than one name, or a note */
     const nl = (p.names || []).filter((n) => n.given || n.surname), plain = nl.length === 1 && !nl[0].note && (nl[0].type || "birth") === "birth";
     const names = (plain ? [] : nl).map((n) => `<span class="ln-name-chip" title="${esc(n.note || "")}">${esc(`${n.given} ${n.surname}`.trim())}<small>${esc(n.type)}</small></span>`).join("");
-    el.innerHTML = `
+    el.innerHTML = `${el.classList.contains("ln-sheet-body") ? "" : backFamHtml(pid)}
       <header class="ln-dhead${FACE[pid] ? " has-face" : ""}">${FACE[pid] ? `<img class="ln-dface" src="${DOCS}${FACE[pid]}.webp" alt="" decoding="async">` : ""}<div><p class="ln-kick">${toYou ? `${esc(toYou)} · ` : ""}${esc(CONF[p.status] || p.status)}${p.local ? " · added on this device" : ""}</p>
         <h3>${esc(p.status === "placeholder" ? p.placeholder : nm(p))}</h3><p class="ln-dlife">${esc(life(M, p))}${p.born_est ? ` · born ${esc(p.born_est.text)}` : ""}</p></div>
         ${names ? `<div class="ln-names">${names}</div>` : ""}</header>
@@ -474,7 +511,7 @@
       ${p.infer && p.infer.length ? `<h4>What can be inferred</h4><ul class="ln-infer">${p.infer.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       ${rel(fam.parents, "Parents")}${rel(sibs, "Brothers and sisters")}${rel(fam.spouses, "Spouse")}${rel(fam.kids, "Children")}
       ${namer(p)}
-      ${ev.length ? `<h4>Life in the records</h4><ol class="ln-tl">${ev.map((e) => `
+      ${ev.length ? `<h4>Life in the records</h4><p class="ln-fgo"><button type="button" class="btn small" data-fstep="open" data-pid="${esc(pid)}">Follow ${esc(firstName(p))} through the records</button></p><ol class="ln-tl">${ev.map((e) => `
         <li class="ln-ev c-${e.confidence}"><div class="ln-evh"><time>${esc(e.date.text)}</time><b>${esc(TYPE[e.type] || e.type)}</b><span class="ln-conf">${esc(CONF[e.confidence] || e.confidence)}</span></div>
           <p class="ln-evc">${esc(e.conclusion)}</p>${e.place && M.PL[e.place] ? `<p class="ln-pl">${esc(M.PL[e.place].hist)}${e.placeNote ? ` <em>(${esc(e.placeNote)})</em>` : ""}</p>` : ""}
           <details class="ln-evd"><summary>Evidence · ${e.assert.length} source${e.assert.length === 1 ? "" : "s"}${e.conflict ? ` · conflict ${e.conflict}` : ""}</summary>
@@ -967,7 +1004,11 @@
     sheetIn.addEventListener("scroll", () => sheet.classList.toggle("ln-scrolled", sheetIn.scrollTop > 70), { passive: true });
     closeSheet = () => { if (sheet.hidden) return; sheet.hidden = true; document.body.classList.remove("ln-sheet-on"); if (sheetBack && sheetBack.focus) sheetBack.focus({ preventScroll: true }); };
     sheet.addEventListener("click", (e) => { if (e.target === sheet) closeSheet(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) closeSheet(); });
+    document.addEventListener("keydown", (e) => {
+      const fw = e.target.closest && e.target.closest(".ln-follow");
+      if (fw && (e.key === "ArrowLeft" || e.key === "ArrowRight") && !e.target.matches("input, textarea, select")) { const b = fw.querySelector(`[data-fstep="${e.key === "ArrowLeft" ? -1 : 1}"]:not([disabled])`); if (b) { e.preventDefault(); b.click(); } return; }
+      if (e.key === "Escape" && !sheet.hidden) closeSheet();
+    });
     const pick = (pid, center) => { ui.sel = pid; drawTree(root); dossier(dos, pid); if (center) focus(root, pid); };
     /* a tap on the tree opens a small card over it (the tree stays where it is); "Full story" goes to the dossier below */
     const pk = tree.querySelector(".ln-peek");
@@ -978,11 +1019,13 @@
     const onTree = (el) => {
       if (el.dataset.up) { ui.vroot = el.dataset.up; drawTree(root); legend(tree); pk.hidden = true; first(root); toast(`${nm(ui.M.P[el.dataset.up])} and the generations above. "You" comes back.`); return; }
       if (el.dataset.x) { ui.expand.add(el.dataset.x); drawTree(root); legend(tree); toast(`${nm(ui.M.P[el.dataset.x])}'s mother and father, not yet known: tap one to name them.`); return; }
-      if (el.dataset.fam) { const f = ui.M.F[el.dataset.fam]; famDossier(dos, el.dataset.fam); const k = f.children.filter((c) => ui.M.P[c]).length;
+      if (el.dataset.fam) { const f = ui.M.F[el.dataset.fam]; ui.fam = el.dataset.fam; keepFocus({ fam: ui.fam }); famDossier(dos, el.dataset.fam); const k = f.children.filter((c) => ui.M.P[c]).length;
         peek("A family", f.partners.map((q) => { const P = ui.M.P[q]; return P ? (P.ghost && P.status === "inferred" ? P.placeholder : firstName(P)) : q; }).join(" & "), `${k} ${k === 1 ? "child" : "children"} known; how many more is not known yet`); return; }
       pick(el.dataset.id, false); peekPerson(el.dataset.id);
     };
-    drawTree(root); dossier(dos, ui.sel); legend(tree); relatePanel(relp.querySelector("#ln-relx")); askPanel(askp); storiesPanel(storp);
+    drawTree(root);
+    { const kept = readFocus(); if (kept && kept.fam && ui.M && ui.M.F[kept.fam]) ui.fam = kept.fam; }
+    if (ui.fam && ui.M && ui.M.F[ui.fam]) famDossier(dos, ui.fam); else dossier(dos, ui.sel); legend(tree); relatePanel(relp.querySelector("#ln-relx")); askPanel(askp); storiesPanel(storp);
     /* a link to a story from anywhere (the tree in three dimensions, a person's page): ?story=termenas[&ch=3] */
     const showPanel = (id) => { const tb = document.querySelector(`.pk-tabs [aria-controls="${id}"]`); if (tb) tb.click(); };
     try { const u = new URLSearchParams(location.search), sid = u.get("story"); if (sid && ui.openStory) setTimeout(() => { showPanel("ln-stories"); ui.openStory(sid, u.get("ch") != null ? +u.get("ch") : null); }, 60); } catch (_) {} src.querySelector("#ln-srcs").innerHTML = sourcesHtml(); plan.querySelector("#ln-planx").innerHTML = planHtml();
@@ -1042,6 +1085,18 @@
     const appClick = (e) => {
       /* a name anywhere opens that person in a sheet over the page, where you are: the page never jumps (owner, 26 Nov 2026: "everytime
          I click someone's name it scrolls to the top ... its so annoying to use"); "Show in the tree" is the one way to the tree */
+      const fs = e.target.closest("[data-fstep]");
+      if (fs) {
+        const box = fs.closest(".ln-follow"), scope = fs.closest(".ln-dossier") || document;
+        if (fs.dataset.fstep === "open") { const html = followHtml(fs.dataset.pid, 0); const old = scope.querySelector(".ln-follow"); if (old) old.remove(); fs.closest(".ln-fgo").insertAdjacentHTML("afterend", html); const nb = scope.querySelector(".ln-follow"); lightJourney(scope, +nb.dataset.n); nb.focus({ preventScroll: true }); nb.scrollIntoView({ block: "nearest" }); return; }
+        if (!box) return;
+        if (fs.dataset.fstep === "close") { box.remove(); lightJourney(scope, 0); const g = scope.querySelector("[data-fstep=open]"); if (g) g.focus({ preventScroll: true }); return; }
+        const next = followHtml(box.dataset.follow, +box.dataset.k + (+fs.dataset.fstep)); box.outerHTML = next;
+        const nb = scope.querySelector(".ln-follow"); lightJourney(scope, +nb.dataset.n);
+        const same = nb.querySelector(`[data-fstep="${fs.dataset.fstep}"]:not([disabled])`) || nb; same.focus({ preventScroll: true }); return;
+      }
+      const bf = e.target.closest("[data-backfam]");
+      if (bf && ui.M.F[bf.dataset.backfam]) { const fid = bf.dataset.backfam, f = ui.M.F[fid]; ui.fam = fid; keepFocus({ fam: fid }); famDossier(dos, fid); const anchor = f.partners.find((q) => ui.M.P[q]) || f.children.find((q) => ui.M.P[q]); if (anchor) { ui.sel = anchor; drawTree(root); focus(root, anchor); } dos.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return; }
       const go = e.target.closest("[data-go]"); if (go) { openSheet(go.dataset.go, go); return; }
       const st = e.target.closest("[data-sheet]"); if (st) { if (st.dataset.sheet === "tree") { const pid = ui.sheetPid; closeSheet(); const tb = document.querySelector('.pk-tabs [aria-controls="ln-tree"]'); if (tb) tb.click(); pick(pid, true); root.scrollIntoView({ behavior: "smooth", block: "start" }); } else closeSheet(); return; }
       const so = e.target.closest("[data-story-open]"); if (so && ui.openStory) { const tb = document.querySelector('.pk-tabs [aria-controls="ln-stories"]'); if (tb) tb.click(); ui.openStory(so.dataset.storyOpen, so.dataset.ch != null ? +so.dataset.ch : null); return; }

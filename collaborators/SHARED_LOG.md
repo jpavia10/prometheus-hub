@@ -35,6 +35,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-17] Claude: Athenaeum's Question Desk resumes and compares passages; Kin follows a person through the records (DELIVERY item 3)
+- Question Desk: the investigation (question, reading, pin, clippings and notes) is saved on this device while Prometheus is unlocked and reopens where it was; any two clippings compare side by side with their citations and the path between their ideas; each opens in its source with the words highlighted; a clipping whose source changed or went away is labelled, never rewritten. Fixed the pages' dark-on-dark Clip passage button.
+- Kin: "Follow <name> through the records" walks one evidenced event at a time (date, place then and now, conclusion, every citation with its classification, the conflict it belongs to) and lights its dot on the journey map; ←/→ step. From the tree, "Back to the family of …" returns to the branch you started from, also after a reload (tab-only memory). Nothing added to the records. Unit 997/997; walk `tools/review/desk_kin_journey.mjs` phone and desktop.
+
 ### [2026-12-17] Claude: Calliope is the first reserved destination promoted to a working room (FX-20261216-CLAUDE-JOURNEYS, CHECK-2)
 - `pillars/calliope/`: open a local text (txt, Markdown, HTML, or paste), read it with your type, spacing, width and Night/Lamplight/Paper, mark passages with notes, take one to Athenaeum's capture form, close and resume at the same line; originals kept byte for byte in IndexedDB; Athenaeum's shelf read, never changed; export and an import that never replaces. The loggia's lectern book opens `#read`, the Muse `#marks`, the boat `#open`.
 - Promotion reconciled in one change: registry, deck, reach, kit finder/icon/living painting, records map, atlas route, room actions, town place, menu painting (crop of the published 8K interior, SHA-256 checked), proposal moved, worker; count proofs updated (30 routes, 28 apps, 12 placeholders). Unit 995/995, browser proofs 65/65, journey walk on phone and desktop incl. offline. Evidence: `docs/review/CLAUDE-JOURNEYS-2026-12-17.md`.

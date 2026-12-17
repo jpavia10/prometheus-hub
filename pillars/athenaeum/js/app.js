@@ -376,7 +376,7 @@ function paintLib() { paintLibrary(pageLib, { knowledge, reviewRoute, h, fill, f
 function closeRecord() { if (st.pushed) { st.pushed = false; history.back(); return; } go(st.mode === "sky" ? "" : st.mode, true); }
 function go(hash, replace) { const url = location.pathname + location.search + (hash ? "#" + hash : ""); if (replace) history.replaceState(history.state, "", url); else { history.pushState({ ath: 1 }, "", url); st.pushed = true; } route(); }
 // The desk borrows this app's knowledge snapshot and its existing editors.
-// Named selections, searches and pins are kept in memory only.
+// The investigation (question, reading, pin, clippings and notes) is saved on this device while Prometheus is unlocked (V4.2).
 const deskRoot=$("#questions"), shell=document.querySelector(".shell");
 let desk, openingDesk=0;
 const permitted=()=>{

@@ -80,3 +80,12 @@
 #questions .qd-slip blockquote{margin:8px 0 14px;font:19px/1.55 var(--serif);white-space:pre-wrap;user-select:text}
 #questions .qd-slip textarea{resize:vertical;display:block;width:100%;padding:14px;margin:14px 0;font:16px/1.5 var(--sans);min-height:85px;background:#0a191e;color:#fff2ce;border:1px solid #a895725e;border-radius:6px}
 #questions .qd-body{user-select:text;-webkit-user-select:text}
+#questions .qd-slip .qd-clipbar{margin-top:6px}
+#questions .qd-pick[aria-pressed=true]{background:#eed39b2b;border-color:var(--qd-gold)}
+#questions .qd-warn{color:#ffcf8a;font-size:14px}
+#questions .qd-passage blockquote{margin:18px 0;border-left:3px solid #b9934f;padding-left:16px}
+#questions .qd-note{font-style:italic;color:#4f3d27;border-top:1px solid #73552854;padding-top:12px}
+#questions mark.qd-here{background:#f3cf7a;color:#1d150a;border-radius:3px;box-shadow:0 0 0 3px #f3cf7a;outline:none}
+#questions .qd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#questions .qd-page :is(.qd-ctx,.qd-clip){background:#efe3cd;color:#272015;border-color:#8e7e67}
+#questions .qd-page :is(.qd-ctx,.qd-clip):hover{background:#f7ecd8;border-color:#6e4c20}

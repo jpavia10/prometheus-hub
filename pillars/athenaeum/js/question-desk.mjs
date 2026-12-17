@@ -20,13 +20,67 @@ export function compare(K,a,b,proposals=true) {
   return routesBetween(K,a,b,{proposals});
 }
 const plain=(x,fallback="")=>typeof x==="string"&&x.trim()?x:fallback;
+/* V4.2 (FX-20261216-CLAUDE-JOURNEYS, DELIVERY item 3): an investigation resumes. The question, the reading, the pin and
+   the clippings with their notes are saved on this device under DESK_KEY, only while Prometheus is unlocked, and read
+   back only then. A saved clipping keeps its source's locator and its exact words; restore() says when the source is
+   gone or its words no longer contain the clipping, and never rewrites either. */
+export const DESK_KEY="prometheus.athenaeum.desk";
+const SAVED=["question","term","route","locator","pin","proposals","screen"];
+export function snapshot(state,slips){
+  const out={v:1,savedAt:new Date().toISOString()};
+  for(const k of SAVED)if(state[k]!==undefined&&state[k]!==null)out[k]=state[k];
+  out.slips=slips.map(({id,ref,title,meta,locator,quote,note,at})=>({id,ref,title,meta,locator,quote,note,at}));
+  if(Array.isArray(state.pair)&&state.pair.length===2)out.pair=state.pair.slice();
+  return out;
+}
+/* restore(raw, K) -> { state, slips } from a saved string, or null when it can't be read. Unknown keys are ignored. */
+export function restore(raw,K){
+  let d;try{d=JSON.parse(raw);}catch{return null;}
+  if(!d||d.v!==1||typeof d!=="object")return null;
+  const str=(x,max=400)=>typeof x==="string"&&x.length<=max?x:null;
+  const state={};
+  for(const k of ["question","term","route","locator","screen"]){const v=str(d[k],2000);if(v!==null)state[k]=v;}
+  if(typeof d.proposals==="boolean")state.proposals=d.proposals;
+  if(d.pin&&str(d.pin.ref)&&str(d.pin.locator)&&K.moment(d.pin.locator))state.pin={ref:d.pin.ref,locator:d.pin.locator};
+  if(state.locator&&!K.moment(state.locator))delete state.locator;
+  if(!["paths","reading"].includes(state.screen))delete state.screen;
+  const slips=[];
+  for(const x of Array.isArray(d.slips)?d.slips.slice(0,200):[]){
+    if(!x||!str(x.id,80)||!str(x.locator,600)||!str(x.quote,20000)||!str(x.title,600))continue;
+    if(slips.some(s=>s.id===x.id))continue;
+    const m=K.moment(x.locator),text=m&&plain(m.text);
+    slips.push({id:x.id,ref:str(x.ref,400)||(m&&x.locator.split("#")[0])||"",title:x.title,meta:str(x.meta,600)||"",locator:x.locator,quote:x.quote,
+      note:str(x.note,20000)||"",at:str(x.at,40)||"",state:!m?"gone":text&&text.includes(x.quote)?"ok":"changed"});
+  }
+  const pair=Array.isArray(d.pair)?d.pair.filter(id=>slips.some(s=>s.id===id)):[];
+  state.pair=pair.length===2?pair:[];
+  return {state,slips};
+}
+/* the words of a clipping inside its source, for highlighting in context: [before, quote, after] or null */
+export function inContext(K,slip){
+  const m=K.moment(slip.locator),text=m&&plain(m.text);
+  if(!text)return null;
+  const i=text.indexOf(slip.quote);
+  return i<0?null:[text.slice(0,i),slip.quote,text.slice(i+slip.quote.length)];
+}
 const versionName=(v,i)=>i===0?"Original":(v.type==="position-change"?"Changed position ":"Refinement ")+i;
 const focus=el=>el?.focus({preventScroll:true});
 const init=()=>({question:null,term:"",cursor:null,route:null,locator:null,pin:null,paired:false,
-  proposals:true,scroll:0,screen:"paths"});
+  proposals:true,scroll:0,screen:"paths",pair:[],passages:false,context:null});
 
-export function createDesk({root,h,knowledge,go,permitted}) {
-  let state=init(),K,questions,rows,selected,input,heading,list,reader,hint,pager,subject,timer;
+export function createDesk({root,h,knowledge,go,permitted,storage=globalThis.localStorage}) {
+  let state=init(),K,questions,rows,selected,input,heading,list,reader,hint,pager,subject,timer,saveTimer,loaded=false;
+  /* saved only while unlocked, and a failed write never stops reading */
+  const save=(now)=>{
+    clearTimeout(saveTimer);
+    const run=()=>{saveTimer=0;if(!permitted()||!storage)return;try{storage.setItem(DESK_KEY,JSON.stringify(snapshot(state,slips)));}catch{/* reading goes on */}};
+    if(now)run();else saveTimer=setTimeout(run,250);
+  };
+  /* leaving or reloading the page keeps the last change */
+  if(typeof addEventListener==="function"){
+    addEventListener("pagehide",()=>{if(saveTimer&&!root.hidden){clearTimeout(saveTimer);saveTimer=0;save(true);}});
+    addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&saveTimer&&!root.hidden){clearTimeout(saveTimer);saveTimer=0;save(true);}});
+  }
   const wide=matchMedia("(min-width:950px)");
   const button=(label,run,cls="")=>h("button"+cls,{type:"button",onclick:()=>{if(permitted())run();}},label);
   const caption=label=>h("small",null,label);
@@ -44,15 +98,17 @@ export function createDesk({root,h,knowledge,go,permitted}) {
   }
   const observe=new ResizeObserver(mark);
   function back(){
+    if(state.passages){state.passages=false;paint();focus(reader.querySelector(".qd-pairbtn")||reader.querySelector("h2"));save();return;}
     if(state.paired){
       state.paired=false;paint();focus(reader.querySelector(".qd-compare"));return;
     }
     screen("paths");list.scrollTop=state.scroll;
     focus(list.querySelector('[aria-current="true"]')||input);
+    save();
   }
   function choose(row,manual=true){
     if(!row)return;
-    if(state.route!==row.key){state.locator=null;state.paired=false;}
+    if(state.route!==row.key){state.locator=null;state.paired=false;state.context=null;}
     if(manual){
       state.scroll=list.scrollTop;state.paired=false;
       screen("reading");
@@ -96,9 +152,11 @@ export function createDesk({root,h,knowledge,go,permitted}) {
     else{selected=null;screen("paths");reader.replaceChildren(title("A blank page"),button("Write an idea",()=>go("new")));}
   }
   const slips=[];
+  const slipId=()=>"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
   function notebook(){
     const shelf=h("section.qd-scraps",{"aria-label":"Reading notes"});
     if(!slips.length)return shelf;
+    state.pair=state.pair.filter(id=>slips.some(s=>s.id===id));
     const downloadNotes=()=>{
       const text=slips.map(s=>[s.title,s.meta,s.locator,"",s.quote,"","My notes",s.note].join("\n")).join("\n\n————————\n\n");
       const link=document.createElement("a");
@@ -106,18 +164,30 @@ export function createDesk({root,h,knowledge,go,permitted}) {
       link.download="Athenaeum-reading-notes.txt";link.click();
       setTimeout(()=>URL.revokeObjectURL(link.href),30000);
     };
+    const two=state.pair.length===2;
     shelf.append(h("h3",null,"Reading notes"),h("div.qd-clipbar",null,
       button("Save notes to file",downloadNotes,".qd-accent.qd-save"),
-      caption("Kept in this page until you lock, leave or reload. Save a copy to keep them.")));
+      two?button("Compare the two passages",()=>{state.passages=true;paint();focus(reader.querySelector("h2"));save();},".qd-accent.qd-pairbtn"):null,
+      caption(two?"Two passages chosen.":slips.length>1?"Choose two clippings to compare them side by side.":"Kept on this device with this investigation while Prometheus is unlocked; it reopens where you left it.")));
     for(const slip of slips){
       const note=h("textarea",{"aria-label":"Note on "+slip.title,placeholder:"What connects this passage to your question?"});
       note.value=slip.note;
-      note.oninput=()=>{if(permitted())slip.note=note.value;};
-      shelf.append(h("section.qd-slip",null,caption(slip.title),h("blockquote",null,slip.quote),
-        h("p",null,slip.meta),caption(slip.locator),note,button("Remove clipping",()=>{
-          if(slip.note&&!confirm("Remove this clipping and its note from this page?"))return;
-          slips.splice(slips.indexOf(slip),1);shelf.replaceWith(notebook());
-        })));
+      note.oninput=()=>{if(permitted()){slip.note=note.value;save();}};
+      const chosen=state.pair.includes(slip.id);
+      const pick=button(chosen?"Chosen to compare":"Compare",()=>{
+        state.pair=chosen?state.pair.filter(id=>id!==slip.id):state.pair.concat(slip.id).slice(-2);
+        const next=notebook();reader.querySelector(".qd-scraps").replaceWith(next);
+        focus(next.querySelector(`[data-slip="${slip.id}"] .qd-pick`));save();
+      },".qd-pick");
+      pick.setAttribute("aria-pressed",String(chosen));
+      shelf.append(h("section.qd-slip",{"data-slip":slip.id},caption(slip.title),h("blockquote",null,slip.quote),
+        slip.state&&slip.state!=="ok"?h("p.qd-warn",null,slip.state==="gone"?"Its source is no longer in your collection. The clipping keeps its words.":"Its source's words have changed since this was clipped. The clipping keeps the words it had."):null,
+        h("p",null,slip.meta),caption(slip.locator),note,h("div.qd-clipbar",null,
+          slip.state!=="gone"?button("Open in context",()=>openInContext(slip),".qd-ctx"):null,pick,
+          button("Remove clipping",()=>{
+            if(slip.note&&!confirm("Remove this clipping and its note?"))return;
+            slips.splice(slips.indexOf(slip),1);state.pair=state.pair.filter(id=>id!==slip.id);shelf.replaceWith(notebook());save();
+          }))));
     }
     return shelf;
   }
@@ -135,7 +205,7 @@ export function createDesk({root,h,knowledge,go,permitted}) {
     const tag=slot==="held"?"Pinned reading":node.collection==="idea"?"From your vault":"Curated reading";
     const paper=h("article.qd-page."+slot,null,caption(tag),title(node.title),
       versions.length>1?select:caption("Original"),
-      h("p.qd-body",null,moment.example?"This version has only a sample index entry.":plain(moment.text,"No text was recorded for this version.")),
+      contextBody(moment,slot),
       h("p.qd-credit",null,meta.join(" · ")),moment.supersedes?h("p",null,"Supersedes "+moment.supersedes):null);
     const evidence=h("details",null,h("summary",null,"Source and reference"),h("code",null,moment.locator),
       h("p",null,plain(moment.source,"No source was recorded for this version.")));
@@ -158,7 +228,8 @@ export function createDesk({root,h,knowledge,go,permitted}) {
         const quote=excerpt.trim()&&moment.text.includes(excerpt)?excerpt:moment.text;
         const locator=moment.locator;
         if(!slips.some(s=>s.locator===locator&&s.quote===quote))
-          slips.push({title:node.title,meta:meta.join(" · "),locator,quote,note:""});
+          slips.push({id:slipId(),ref:node.id,title:node.title,meta:meta.join(" · "),locator,quote,note:"",at:new Date().toISOString(),state:"ok"});
+        save();
         const shelf=notebook();
         reader.querySelector(".qd-scraps").replaceWith(shelf);
         const i=slips.findIndex(s=>s.locator===locator&&s.quote===quote);
@@ -171,6 +242,41 @@ export function createDesk({root,h,knowledge,go,permitted}) {
     }
     paper.append(evidence);
     return paper;
+  }
+  /* the page's words, with the clipping that opened it marked where it stands */
+  function contextBody(moment,slot){
+    if(moment.example)return h("p.qd-body",null,"This version has only a sample index entry.");
+    const c=slot==="current"&&state.context&&state.context.locator===moment.locator?inContext(K,state.context):null;
+    if(!c)return h("p.qd-body",null,plain(moment.text,"No text was recorded for this version."));
+    return h("p.qd-body",null,c[0],h("mark.qd-here",{tabindex:"-1"},c[1]),c[2]);
+  }
+  function openInContext(slip){
+    if(!K.moment(slip.locator)){paint();return;}
+    const node=K.get(slip.ref)||K.get(slip.locator.split("#")[0]);
+    if(!node)return;
+    state.passages=false;state.paired=false;state.context={locator:slip.locator,quote:slip.quote};
+    const row=(rows||[]).find(r=>r.id===node.id);
+    selected=row||{id:node.id,key:node.id,title:node.title,status:node.collection==="idea"?"Vault":"Curated",reason:"Opened from your reading notes."};
+    state.route=selected.key;state.locator=slip.locator;
+    if(list)Array.from(list.children).forEach((b,i)=>b.setAttribute("aria-current",String(!!rows[i]&&rows[i].key===selected.key)));
+    screen("reading");paint();save();
+    const here=reader.querySelector(".qd-here");
+    if(here){here.scrollIntoView({block:"center"});focus(here);}
+  }
+  /* two clipped passages side by side, each with its citation and the way into its source */
+  function passages(){
+    const pair=state.pair.map(id=>slips.find(s=>s.id===id)).filter(Boolean);
+    if(pair.length!==2){state.passages=false;return null;}
+    const side=(s,i)=>h("article.qd-page.qd-passage",{"data-slip":s.id},caption((i?"Second":"First")+" passage · "+s.title),
+      h("blockquote.qd-body",null,s.quote),
+      s.state!=="ok"?h("p.qd-warn",null,s.state==="gone"?"Its source is no longer in your collection.":"Its source has changed since it was clipped."):null,
+      h("p.qd-credit",null,s.meta),h("details",null,h("summary",null,"Source and reference"),h("code",null,s.locator)),
+      s.note?h("p.qd-note",null,s.note):null,
+      s.state!=="gone"?button("Open in context",()=>openInContext(s),".qd-ctx"):null);
+    const rel=pair[0].ref&&pair[1].ref&&K.get(pair[0].ref)&&K.get(pair[1].ref)?relationship(pair[0].ref,pair[1].ref):h("aside.qd-why",null,h("p",null,"One of these sources is no longer in your collection, so no path between them can be drawn."));
+    return [h("nav.qd-actions",{"aria-label":"Comparison tools"},button("Return to reading",back,".qd-back"),
+      button("Swap sides",()=>{state.pair.reverse();paint();save();})),h("h2",{tabindex:"-1",class:"qd-sr"},"Two passages compared"),
+      h("div.qd-pages",null,...pair.map(side)),rel];
   }
   function relationship(a,b){
     const result=compare(K,a,b,state.proposals);
@@ -191,7 +297,9 @@ export function createDesk({root,h,knowledge,go,permitted}) {
     return edges;
   }
   function paint(){
-    if(!selected||!permitted())return;
+    if(!permitted())return;
+    if(state.passages){const p=passages();if(p){reader.replaceChildren(...p,notebook());reader.scrollTop=0;save();return;}}
+    if(!selected)return;
     const active=reading(K,selected.id,state.locator);
     if(!active){reader.replaceChildren(title("Reading unavailable"),button("Back to paths",back));return;}
     state.locator=active.moment.locator;
@@ -214,11 +322,19 @@ export function createDesk({root,h,knowledge,go,permitted}) {
     if(pin&&!state.paired)bar.append(h("span.qd-label",null,"Pinned · "+pin.node.title+" · "+versionName(pin.moment,pin.index)));
     reader.replaceChildren(bar,pages,state.paired?relationship(pin.node.id,active.node.id):reason,notebook());
     reader.scrollTop=0;
+    save();
   }
   function show(){
     if(!permitted())return;
     K=knowledge();if(!K)throw Error("Knowledge catalog unavailable");
     questions=K.questions().filter(q=>q.routes.some(r=>r.status!=="rejected"));
+    if(!loaded){
+      loaded=true;
+      let raw=null;try{raw=storage&&storage.getItem(DESK_KEY);}catch{raw=null;}
+      const r=raw?restore(raw,K):null;
+      if(r){Object.assign(state,r.state);slips.splice(0,slips.length,...r.slips);
+        if(state.question&&!questions.some(q=>q.id===state.question))state.question=null;}
+    }
     if(!questions.some(q=>q.id===state.question)){
       // Prefer a useful first reading without changing canonical route order.
       const first=questions.find(q=>{
@@ -251,8 +367,8 @@ export function createDesk({root,h,knowledge,go,permitted}) {
     focus(state.screen==="reading"?reader.querySelector("h2"):subject);
   }
   function hide(clear=false){
-    clearTimeout(timer);observe.disconnect();root.hidden=true;root.replaceChildren();
-    if(clear){state=init();slips.length=0;}
+    clearTimeout(timer);save(true);clearTimeout(saveTimer);observe.disconnect();root.hidden=true;root.replaceChildren();
+    if(clear){state=init();slips.length=0;loaded=false;}   /* locking clears this page; the saved investigation stays for the next unlock */
     K=questions=rows=selected=list=reader=hint=pager=input=subject=heading=null;
   }
   return {show,hide,escape:()=>{if(state.paired||state.screen==="reading")back();else go("library");}};

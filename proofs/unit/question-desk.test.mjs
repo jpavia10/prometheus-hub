@@ -72,3 +72,44 @@ test("a stale editor never overwrites an incoming edit and preserves changes to 
   assert.deepEqual(store.get(),[next,another]);
   assert.throws(()=>appendIdea(testStore([a,a]),K,a,"Duplicate",false,"2026-12-16"),/changed elsewhere/);
 });
+
+/* V4.2 (FX-20261216-CLAUDE-JOURNEYS, DELIVERY item 3): an investigation resumes, two clipped passages compare, each opens in context. */
+import {snapshot,restore,inContext,DESK_KEY} from "../../pillars/athenaeum/js/question-desk.mjs";
+test("an investigation is saved and resumed: question, reading, pin and clippings with notes; nothing else is kept",()=>{
+  const vault=[{id:"a",title:"Tide",body:"The tide answers those who wait at the harbour wall.",chain:[{text:"A later thought about tides.",by:"owner",date:"2021-01-01"}]},
+    {id:"b",title:"Lantern",body:"A lantern is a promise kept in the dark.",chain:[]}];
+  const K=openKnowledge({vault}),a="athenaeum/idea/a",b="athenaeum/idea/b";
+  const state={question:"q1",term:"",route:a,locator:a+"#origin",pin:{ref:b,locator:b+"#origin"},proposals:false,screen:"reading",pair:["s1","s2"],secret:"never saved"};
+  const slips=[{id:"s1",ref:a,title:"Tide",meta:"Owner",locator:a+"#origin",quote:"answers those who wait",note:"why it matters",at:"2026-12-17T06:00:00Z",state:"ok"},
+    {id:"s2",ref:b,title:"Lantern",meta:"Owner",locator:b+"#origin",quote:"a promise kept",note:"",at:"2026-12-17T06:01:00Z",state:"ok"}];
+  const snap=snapshot(state,slips);
+  assert.equal(DESK_KEY,"prometheus.athenaeum.desk");
+  assert.equal(snap.secret,undefined);
+  assert.deepEqual(snap.pair,["s1","s2"]);
+  const r=restore(JSON.stringify(snap),K);
+  assert.equal(r.state.locator,a+"#origin");
+  assert.deepEqual(r.state.pin,{ref:b,locator:b+"#origin"});
+  assert.equal(r.state.proposals,false);
+  assert.deepEqual(r.state.pair,["s1","s2"]);
+  assert.deepEqual(r.slips.map(s=>[s.id,s.state,s.note]),[["s1","ok","why it matters"],["s2","ok",""]]);
+  assert.deepEqual(inContext(K,r.slips[0]),["The tide ","answers those who wait"," at the harbour wall."]);
+});
+test("a clipping whose source changed or went away is kept and labelled, never rewritten; damaged saves are ignored",()=>{
+  const K1=openKnowledge({vault:[{id:"a",title:"Tide",body:"The tide answers those who wait.",chain:[]}]});
+  const a="athenaeum/idea/a";
+  const saved=JSON.stringify(snapshot({locator:a+"#origin",pair:["x","y"]},[
+    {id:"x",ref:a,title:"Tide",meta:"",locator:a+"#origin",quote:"answers those who wait",note:"n"},
+    {id:"y",ref:"athenaeum/idea/gone",title:"Gone",meta:"",locator:"athenaeum/idea/gone#origin",quote:"vanished words",note:""},
+    {id:"x",ref:a,title:"Duplicate id",meta:"",locator:a+"#origin",quote:"The tide",note:""}]));
+  const K2=openKnowledge({vault:[{id:"a",title:"Tide",body:"The tide comes back at dawn.",chain:[]}]});
+  const r=restore(saved,K2);
+  assert.deepEqual(r.slips.map(s=>[s.id,s.state,s.quote]),[["x","changed","answers those who wait"],["y","gone","vanished words"]]);
+  assert.equal(inContext(K2,r.slips[0]),null);
+  assert.deepEqual(r.state.pair,["x","y"]);
+  assert.ok(restore(saved,K1).slips[0].state==="ok");
+  for(const bad of ["{not json","null","[]",JSON.stringify({v:2}),JSON.stringify({v:1,slips:"x"})]){
+    const out=restore(bad,K1);
+    assert.ok(out===null||(Array.isArray(out.slips)&&out.slips.length===0),bad);
+  }
+  assert.equal(restore(JSON.stringify({v:1,locator:"athenaeum/idea/a#chain[9]",pin:{ref:a,locator:a+"#nope"}}),K1).state.locator,undefined);
+});

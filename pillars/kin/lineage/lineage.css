@@ -395,3 +395,19 @@ body.ln-sheet-on { overflow: hidden; }
 .ln-answer .wide, .ln-search .wide { grid-column: 1 / -1; }
 .ln-answer .ln-err { grid-column: 1 / -1; margin: 0; color: var(--danger, #ff8a8a); font-size: 13px; } .ln-answer [aria-invalid="true"] { border-color: var(--danger, #ff8a8a); }
 .ln-log li.ln-mine b { color: var(--ok); }
+/* V4.2: following a person through the records, and the way back to the family */
+.ln-fgo { margin: 6px 0 10px; }
+.ln-follow { margin: 8px 0 16px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--gold, #d4a25a); background: rgba(10, 16, 30, .82); outline: none; }
+.ln-fbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.ln-fpos { margin: 0 auto; font-variant-numeric: tabular-nums; }
+.ln-fcard .ln-kick { margin: 0 0 6px; }
+.ln-fwhere { margin: 0 0 8px; font-weight: 600; }
+.ln-fwhere small { font-weight: 400; opacity: .8; }
+.ln-fcard h5 { margin: 12px 0 6px; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+.ln-fsrc { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ln-fsrc li { display: grid; gap: 4px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, .04); }
+.ln-cite { opacity: .75; overflow-wrap: anywhere; }
+.ln-backfam { margin: 0 0 8px; }
+.jr-dot.jr-on rect { fill: var(--gold, #d4a25a); }
+.jr-dot.jr-on text { fill: #10131f; }
+@media (pointer: coarse) { .ln-fbar .btn, .ln-backfam .btn, .ln-fgo .btn { min-height: 44px; } }
