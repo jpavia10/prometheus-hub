@@ -1,0 +1,2772 @@
+{
+ "emulated": true,
+ "browser": "157.0.8103.78",
+ "base": "local static copy of the hub (lab/transitions/test/server.mjs)",
+ "started": "2026-12-15T04:04:41.193Z",
+ "viewports": {
+  "390x844": {
+   "runs": [
+    {
+     "id": "athenaeum",
+     "district": "acropolis",
+     "flagship": true,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "city",
+       "pillar": null,
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "acropolis",
+       "pillar": "athenaeum",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 2,
+      "tapToResponseStartMs": 9,
+      "tapToDomInteractiveMs": 88
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 2,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 8.08,
+      "nodes": 3455,
+      "listeners": 428,
+      "documents": 12
+     },
+     "shot": "390x844-arrive-athenaeum.jpg",
+     "played": true,
+     "overlayGoneMs": 368,
+     "descriptor": "tx.city~athenaeum.portico-constellation.v1",
+     "how": "link",
+     "tapToScriptMs": 732,
+     "tapToNavStartMs": 2,
+     "descriptorMs": 3,
+     "result": {
+      "ended": "complete",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 2328.400000002235,
+      "firstFrameMs": 550.3000000007451,
+      "maxFrameMs": 1.0999999977648258,
+      "mountMs": 8.1,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": false,
+     "instr": {
+      "skip": null,
+      "frameP95": 1266.6,
+      "frames": 10,
+      "longFrames": 5,
+      "loaf": 6,
+      "loafMax": 1279,
+      "loafPtxScriptMax": 9,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 6.98,
+      "nodes": 2112,
+      "listeners": 292,
+      "documents": 10
+     },
+     "return": {
+      "via": "back-link",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~athenaeum.portico-constellation-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": null
+     }
+    },
+    {
+     "id": "foundry",
+     "district": "foundry-quarter",
+     "flagship": true,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "acropolis",
+       "pillar": "athenaeum",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "foundry-quarter",
+       "pillar": "foundry",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 2,
+      "tapToResponseStartMs": 9,
+      "tapToDomInteractiveMs": 644
+     },
+     "peak": {
+      "canvases": 2,
+      "canvasMB": 2.1,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 8.63,
+      "nodes": 4172,
+      "listeners": 168,
+      "documents": 19
+     },
+     "shot": "390x844-arrive-foundry.jpg",
+     "played": true,
+     "overlayGoneMs": 2,
+     "descriptor": "tx.city~foundry.molten-mechanism.v1",
+     "how": "link",
+     "tapToScriptMs": 1632,
+     "tapToNavStartMs": 2,
+     "descriptorMs": 4,
+     "result": {
+      "ended": "complete",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 2304.699999999255,
+      "firstFrameMs": 88.5,
+      "maxFrameMs": 0.9000000022351742,
+      "mountMs": 0.5,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": false,
+     "instr": {
+      "skip": null,
+      "frameP95": 1283.2,
+      "frames": 7,
+      "longFrames": 6,
+      "loaf": 8,
+      "loafMax": 529,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 9.36,
+      "nodes": 4180,
+      "listeners": 171,
+      "documents": 19
+     },
+     "return": {
+      "via": "browser-back",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~foundry.molten-mechanism-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": {
+       "prometheusAtlas": 2,
+       "place": "foundry-quarter",
+       "pillar": "foundry",
+       "entry": false
+      },
+      "shot": "390x844-return-foundry.jpg"
+     }
+    },
+    {
+     "id": "hearth",
+     "district": "hearth-district",
+     "flagship": true,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "foundry-quarter",
+       "pillar": "foundry",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "hearth-district",
+       "pillar": "hearth",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 2,
+      "tapToResponseStartMs": 13,
+      "tapToDomInteractiveMs": 445
+     },
+     "played": false,
+     "why": "late: page scripts ran 7373 ms after navigation start; the page is already usable",
+     "adapterEvents": [
+      {
+       "type": "load",
+       "t": 7373,
+       "page": "pillar:hearth",
+       "navType": "navigate",
+       "decision": "none",
+       "why": "late: page scripts ran 7373 ms after navigation start; the page is already usable"
+      }
+     ],
+     "skipped": false,
+     "instr": {
+      "skip": null,
+      "frameP95": null,
+      "frames": 0,
+      "longFrames": 0,
+      "loaf": 6,
+      "loafMax": 6229,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 26.16,
+      "nodes": 14734,
+      "listeners": 511,
+      "documents": 1
+     },
+     "return": {
+      "via": "back-link",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~hearth.lit-window-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": null
+     }
+    },
+    {
+     "id": "mythos",
+     "district": "theatre",
+     "flagship": true,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "hearth-district",
+       "pillar": "hearth",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "theatre",
+       "pillar": "mythos",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 2,
+      "tapToResponseStartMs": 9,
+      "tapToDomInteractiveMs": 108
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 2,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 20.89,
+      "nodes": 17899,
+      "listeners": 141,
+      "documents": 21
+     },
+     "shot": "390x844-arrive-mythos.jpg",
+     "played": true,
+     "overlayGoneMs": 156,
+     "descriptor": "tx.city~mythos.ink-and-page.v1",
+     "how": "link",
+     "tapToScriptMs": 316,
+     "tapToNavStartMs": 2,
+     "descriptorMs": 9,
+     "result": {
+      "ended": "complete",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 1457.699999999255,
+      "firstFrameMs": 45.29999999701977,
+      "maxFrameMs": 1.5,
+      "mountMs": 0.4,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": false,
+     "instr": {
+      "skip": null,
+      "frameP95": 550,
+      "frames": 14,
+      "longFrames": 7,
+      "loaf": 6,
+      "loafMax": 134,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 21.81,
+      "nodes": 17908,
+      "listeners": 144,
+      "documents": 21
+     },
+     "return": {
+      "via": "browser-back",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~mythos.ink-and-page-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": {
+       "prometheusAtlas": 2,
+       "place": "theatre",
+       "pillar": "mythos",
+       "entry": false
+      }
+     }
+    },
+    {
+     "id": "observatory",
+     "district": "sanctum",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "theatre",
+       "pillar": "mythos",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "sanctum",
+       "pillar": "observatory",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 1,
+      "tapToResponseStartMs": 17,
+      "tapToDomInteractiveMs": 348
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 2,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 17.93,
+      "nodes": 5302,
+      "listeners": 149,
+      "documents": 11
+     },
+     "shot": "390x844-arrive-observatory.jpg",
+     "played": true,
+     "overlayGoneMs": 2,
+     "descriptor": "tx.city~observatory.celestial-lens.v1",
+     "how": "link",
+     "tapToScriptMs": 568,
+     "tapToNavStartMs": 1,
+     "descriptorMs": 4,
+     "result": {
+      "ended": "complete",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 1112.699999999255,
+      "firstFrameMs": 204.09999999776483,
+      "maxFrameMs": 1.5,
+      "mountMs": 0.5,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": true,
+     "instr": {
+      "skip": null,
+      "frameP95": 350,
+      "frames": 10,
+      "longFrames": 7,
+      "loaf": 7,
+      "loafMax": 230,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 17.57,
+      "nodes": 5310,
+      "listeners": 154,
+      "documents": 11
+     },
+     "return": {
+      "via": "back-link",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~observatory.celestial-lens-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": null
+     }
+    },
+    {
+     "id": "polis",
+     "district": "civic-forum",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "sanctum",
+       "pillar": "observatory",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "civic-forum",
+       "pillar": "polis",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 1,
+      "tapToResponseStartMs": 12,
+      "tapToDomInteractiveMs": 192
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 2,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 19.74,
+      "nodes": 2904,
+      "listeners": 152,
+      "documents": 11
+     },
+     "played": true,
+     "overlayGoneMs": 2,
+     "descriptor": "tx.city~polis.council-threshold.v1",
+     "how": "link",
+     "tapToScriptMs": 368,
+     "tapToNavStartMs": 1,
+     "descriptorMs": 10,
+     "result": {
+      "ended": "tap",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 345.80000000074506,
+      "firstFrameMs": 43.30000000074506,
+      "maxFrameMs": 0.29999999701976776,
+      "mountMs": 0.2,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": true,
+     "instr": {
+      "skip": {
+       "removedMs": 2.2,
+       "nextFrameMs": 16.3
+      },
+      "frameP95": 100,
+      "frames": 6,
+      "longFrames": 2,
+      "loaf": 3,
+      "loafMax": 126,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 19.82,
+      "nodes": 2905,
+      "listeners": 155,
+      "documents": 11
+     },
+     "return": {
+      "via": "browser-back",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~polis.council-threshold-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": {
+       "prometheusAtlas": 2,
+       "place": "civic-forum",
+       "pillar": "polis",
+       "entry": false
+      }
+     }
+    },
+    {
+     "id": "garage",
+     "district": "hearth-district",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "civic-forum",
+       "pillar": "polis",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "hearth-district",
+       "pillar": "garage",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 2,
+      "tapToResponseStartMs": 11,
+      "tapToDomInteractiveMs": 187
+     },
+     "played": false,
+     "why": "late: page scripts ran 2551 ms after navigation start; the page is already usable",
+     "adapterEvents": [
+      {
+       "type": "load",
+       "t": 2551,
+       "page": "pillar:garage",
+       "navType": "navigate",
+       "decision": "none",
+       "why": "late: page scripts ran 2551 ms after navigation start; the page is already usable"
+      }
+     ],
+     "skipped": false,
+     "instr": {
+      "skip": null,
+      "frameP95": null,
+      "frames": 0,
+      "longFrames": 0,
+      "loaf": 55,
+      "loafMax": 1346,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 25.54,
+      "nodes": 6781,
+      "listeners": 298,
+      "documents": 1
+     },
+     "return": {
+      "via": "back-link",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~garage.warm-house-light-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": null
+     }
+    },
+    {
+     "id": "kairos",
+     "district": "agora",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "hearth-district",
+       "pillar": "garage",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "agora",
+       "pillar": "kairos",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 3,
+      "tapToResponseStartMs": 10,
+      "tapToDomInteractiveMs": 209
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 2,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 30.06,
+      "nodes": 5009,
+      "listeners": 157,
+      "documents": 12
+     },
+     "played": true,
+     "overlayGoneMs": 2,
+     "descriptor": "tx.city~kairos.clock-courier.v1",
+     "how": "link",
+     "tapToScriptMs": 450,
+     "tapToNavStartMs": 2,
+     "descriptorMs": 9,
+     "result": {
+      "ended": "tap",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 360.5,
+      "firstFrameMs": 172.19999999925494,
+      "maxFrameMs": 0.5,
+      "mountMs": 0.3,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": true,
+     "instr": {
+      "skip": {
+       "removedMs": 1.5,
+       "nextFrameMs": 13
+      },
+      "frameP95": 149.9,
+      "frames": 4,
+      "longFrames": 2,
+      "loaf": 4,
+      "loafMax": 187,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 30.61,
+      "nodes": 5010,
+      "listeners": 160,
+      "documents": 12
+     },
+     "return": {
+      "via": "browser-back",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~kairos.clock-courier-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": {
+       "prometheusAtlas": 2,
+       "place": "agora",
+       "pillar": "kairos",
+       "entry": false
+      }
+     }
+    },
+    {
+     "id": "apollo",
+     "district": "old-town",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "agora",
+       "pillar": "kairos",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "old-town",
+       "pillar": "apollo",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 2,
+      "tapToResponseStartMs": 13,
+      "tapToDomInteractiveMs": 187
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 2,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 29.26,
+      "nodes": 8307,
+      "listeners": 220,
+      "documents": 11
+     },
+     "shot": "390x844-arrive-apollo.jpg",
+     "played": true,
+     "overlayGoneMs": 165,
+     "descriptor": "tx.city~apollo.stone-arch.v1",
+     "how": "link",
+     "tapToScriptMs": 392,
+     "tapToNavStartMs": 2,
+     "descriptorMs": 13,
+     "result": {
+      "ended": "complete",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 1112,
+      "firstFrameMs": 53,
+      "maxFrameMs": 0.6999999992549419,
+      "mountMs": 0.3,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": true,
+     "instr": {
+      "skip": {
+       "removedMs": 81.4,
+       "nextFrameMs": 168.6
+      },
+      "frameP95": 333.3,
+      "frames": 14,
+      "longFrames": 7,
+      "loaf": 9,
+      "loafMax": 466,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 29.81,
+      "nodes": 8317,
+      "listeners": 225,
+      "documents": 11
+     },
+     "return": {
+      "via": "back-link",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~apollo.stone-arch-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": null
+     }
+    },
+    {
+     "id": "games",
+     "district": "theatre",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "old-town",
+       "pillar": "apollo",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "theatre",
+       "pillar": "games",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 1,
+      "tapToResponseStartMs": 7,
+      "tapToDomInteractiveMs": 215
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 2,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 30.06,
+      "nodes": 3332,
+      "listeners": 146,
+      "documents": 20
+     },
+     "played": true,
+     "overlayGoneMs": 4,
+     "descriptor": "tx.city~games.curtain-stage.v1",
+     "how": "link",
+     "tapToScriptMs": 420,
+     "tapToNavStartMs": 1,
+     "descriptorMs": 6,
+     "result": {
+      "ended": "tap",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 372.4000000022352,
+      "firstFrameMs": 100.10000000149012,
+      "maxFrameMs": 0.3999999985098839,
+      "mountMs": 0.2,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": true,
+     "instr": {
+      "skip": {
+       "removedMs": 27.4,
+       "nextFrameMs": 29.8
+      },
+      "frameP95": 100,
+      "frames": 5,
+      "longFrames": 3,
+      "loaf": 4,
+      "loafMax": 138,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 30.52,
+      "nodes": 3334,
+      "listeners": 151,
+      "documents": 20
+     },
+     "return": {
+      "via": "browser-back",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~games.curtain-stage-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": {
+       "prometheusAtlas": 2,
+       "place": "theatre",
+       "pillar": "games",
+       "entry": false
+      }
+     }
+    },
+    {
+     "id": "forge",
+     "district": "foundry-quarter",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "theatre",
+       "pillar": "games",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "foundry-quarter",
+       "pillar": "forge",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 4,
+      "tapToResponseStartMs": 18,
+      "tapToDomInteractiveMs": 200
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 2,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 35.88,
+      "nodes": 5444,
+      "listeners": 348,
+      "documents": 23
+     },
+     "played": true,
+     "overlayGoneMs": 12,
+     "descriptor": "tx.city~forge.forge-workbench.v1",
+     "how": "link",
+     "tapToScriptMs": 496,
+     "tapToNavStartMs": 2,
+     "descriptorMs": 12,
+     "result": {
+      "ended": "tap",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 398.0999999977648,
+      "firstFrameMs": 95.09999999776483,
+      "maxFrameMs": 0.6000000014901161,
+      "mountMs": 0.2,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": true,
+     "instr": {
+      "skip": {
+       "removedMs": 40.4,
+       "nextFrameMs": 45.5
+      },
+      "frameP95": 166.7,
+      "frames": 2,
+      "longFrames": 2,
+      "loaf": 4,
+      "loafMax": 192,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 33.11,
+      "nodes": 4521,
+      "listeners": 249,
+      "documents": 10
+     },
+     "return": {
+      "via": "back-link",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~forge.forge-workbench-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": null
+     }
+    },
+    {
+     "id": "odyssey",
+     "district": "harbor",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "foundry-quarter",
+       "pillar": "forge",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "harbor",
+       "pillar": "odyssey",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 2,
+      "tapToResponseStartMs": 9,
+      "tapToDomInteractiveMs": 237
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 2,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 38.77,
+      "nodes": 13133,
+      "listeners": 477,
+      "documents": 11
+     },
+     "played": true,
+     "overlayGoneMs": 2,
+     "descriptor": "tx.city~odyssey.water-gangway.v1",
+     "how": "link",
+     "tapToScriptMs": 764,
+     "tapToNavStartMs": 2,
+     "descriptorMs": 14,
+     "result": {
+      "ended": "tap",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 885.6999999992549,
+      "firstFrameMs": 149.30000000074506,
+      "maxFrameMs": 0.6999999992549419,
+      "mountMs": 0.2,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": true,
+     "instr": {
+      "skip": null,
+      "frameP95": 283.2,
+      "frames": 3,
+      "longFrames": 1,
+      "loaf": 3,
+      "loafMax": 456,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 38.84,
+      "nodes": 13133,
+      "listeners": 480,
+      "documents": 11
+     },
+     "return": {
+      "via": "browser-back",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~odyssey.water-gangway-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": {
+       "prometheusAtlas": 2,
+       "place": "harbor",
+       "pillar": "odyssey",
+       "entry": false
+      }
+     }
+    },
+    {
+     "id": "presence",
+     "district": "agora",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "harbor",
+       "pillar": "odyssey",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "agora",
+       "pillar": "presence",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 2,
+      "tapToResponseStartMs": 8,
+      "tapToDomInteractiveMs": 55
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 2,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 38.98,
+      "nodes": 2182,
+      "listeners": 223,
+      "documents": 24
+     },
+     "shot": "390x844-arrive-presence.jpg",
+     "played": true,
+     "overlayGoneMs": 2,
+     "descriptor": "tx.city~presence.clock-courier.v1",
+     "how": "link",
+     "tapToScriptMs": 401,
+     "tapToNavStartMs": 2,
+     "descriptorMs": 7,
+     "result": {
+      "ended": "complete",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 1590,
+      "firstFrameMs": 131.19999999925494,
+      "maxFrameMs": 0.5999999977648258,
+      "mountMs": 0.4,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": true,
+     "instr": {
+      "skip": null,
+      "frameP95": 983.3,
+      "frames": 9,
+      "longFrames": 7,
+      "loaf": 8,
+      "loafMax": 961,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 35.29,
+      "nodes": 686,
+      "listeners": 77,
+      "documents": 10
+     },
+     "return": {
+      "via": "back-link",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~presence.clock-courier-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": null
+     }
+    }
+   ],
+   "checks": {
+    "forward": {
+     "pass": true,
+     "arrived": 13,
+     "of": 13,
+     "pageErrors": 13,
+     "errs": [
+      "Transition was aborted because of invalid state. ViewTransition opt-in disabled",
+      "Transition was aborted because of invalid state. ViewTransition opt-in disabled",
+      "Transition was aborted because of invalid state. ViewTransition opt-in disabled",
+      "Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+     ]
+    },
+    "returnJourneys": {
+     "pass": true,
+     "played": 13
+    },
+    "baselineNoAdapter": {
+     "taps": [
+      {
+       "tapToNavStartMs": 1,
+       "tapToResponseStartMs": 9,
+       "tapToDomInteractiveMs": 74
+      },
+      {
+       "tapToNavStartMs": 1,
+       "tapToResponseStartMs": 9,
+       "tapToDomInteractiveMs": 170
+      },
+      {
+       "tapToNavStartMs": 2,
+       "tapToResponseStartMs": 10,
+       "tapToDomInteractiveMs": 176
+      }
+     ],
+     "pageErrors": 0,
+     "errs": [],
+     "pass": true,
+     "note": "reference only"
+    },
+    "backForward": {
+     "arrival": true,
+     "back1": true,
+     "viewerState": {
+      "prometheusAtlas": 2,
+      "place": "agora",
+      "pillar": "kairos",
+      "entry": false
+     },
+     "forward": {
+      "url": "/prometheus-hub/pillars/kairos/",
+      "overlay": false,
+      "decision": [
+       "back_forward:none"
+      ]
+     },
+     "back2": true,
+     "pass": true,
+     "pageErrors": 2
+    },
+    "rapid": {
+     "finalUrl": "/prometheus-hub/pillars/foundry/",
+     "journeyFor": "foundry",
+     "ended": "tap",
+     "tapsMs": 28,
+     "overlaysAfter": 0,
+     "skips": [
+      {
+       "removedMs": 2.8,
+       "nextFrameMs": 40.9
+      }
+     ],
+     "pass": true,
+     "pageErrors": 0
+    },
+    "cleanup": {
+     "before": {
+      "heapMB": 1.73,
+      "nodes": 517,
+      "listeners": 42,
+      "documents": 10
+     },
+     "after": {
+      "heapMB": 2.65,
+      "nodes": 517,
+      "listeners": 42,
+      "documents": 10
+     },
+     "dNodes": 0,
+     "dListeners": 0,
+     "dHeapMB": 0.92,
+     "overlays": 0,
+     "videos": 0,
+     "canvasesInBody": 0,
+     "audioCreated": 0,
+     "audioOpen": 0,
+     "gl": 0,
+     "leases": "n/a (shim)",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "mediaRequestsAfterFinalSkip": 0,
+     "pass": true,
+     "pageErrors": 0
+    },
+    "loadFailure": {
+     "veilDuringAttempt": 1,
+     "after204": {
+      "url": "/prometheus-hub/",
+      "veils": 0,
+      "overlays": 0,
+      "usable": true,
+      "events": [
+       "load",
+       "depart",
+       "veil-timeout"
+      ]
+     },
+     "after503": {
+      "url": "/prometheus-hub/pillars/polis/",
+      "title": "503"
+     },
+     "pass": false,
+     "pageErrors": 0
+    },
+    "missingAssets": {
+     "descriptor": "tx.*~foundry.ember-iris.v1",
+     "ended": "complete",
+     "playedMs": 1469.3999999985099,
+     "overlaysAfter": 0,
+     "pass": true,
+     "pageErrors": 0
+    },
+    "offline": {
+     "url": "/prometheus-hub/pillars/athenaeum/",
+     "page": {
+      "title": "Athenaeum",
+      "sw": true
+     },
+     "arrival": false,
+     "note": "pass = no stuck overlay and the navigation was attempted; whether the app page itself is available offline is the service worker's job",
+     "pass": true,
+     "pageErrors": 0
+    },
+    "reducedMotion": {
+     "plan": "poster",
+     "playedMs": 258.30000000074506,
+     "mediaRequests": 0,
+     "pass": true,
+     "pageErrors": 0
+    },
+    "protected": {
+     "Titan": {
+      "landed": true,
+      "gatewayRequests": [
+       "document:nav"
+      ],
+      "descriptorReads": 0,
+      "note": null,
+      "overlay": false
+     },
+     "Midas": {
+      "landed": true,
+      "gatewayRequests": [
+       "document:nav"
+      ],
+      "descriptorReads": 0,
+      "note": null,
+      "overlay": false
+     },
+     "pass": true,
+     "pageErrors": 0
+    },
+    "directAndDeep": {
+     "appDirect": {
+      "overlay": false,
+      "decision": {
+       "type": "load",
+       "t": 432,
+       "page": "pillar:kairos",
+       "navType": "navigate",
+       "decision": "none",
+       "why": "direct URL or no fresh note"
+      }
+     },
+     "legacyDeepLinkRedirect": "/prometheus-hub/legacy.html",
+     "stateBeforeReload": {
+      "prometheusAtlas": 2,
+      "place": "agora",
+      "pillar": null,
+      "entry": false
+     },
+     "afterReload": {
+      "state": {
+       "prometheusAtlas": 2,
+       "place": "agora",
+       "pillar": null,
+       "entry": false
+      },
+      "overlay": false,
+      "decision": {
+       "type": "load",
+       "t": 93,
+       "page": "hub",
+       "navType": "reload",
+       "decision": "none",
+       "why": "direct URL or no fresh note"
+      }
+     },
+     "pass": true,
+     "pageErrors": 0
+    }
+   },
+   "summary": {
+    "tapToNavStartP50": 2,
+    "tapToNavStartP95": 4,
+    "tapToDomInteractiveP95": 644,
+    "skipToNextFrameP95": 168.6,
+    "skipSamples": 5,
+    "frameIntervalP95": 1283.2,
+    "longFramesTotal": 49,
+    "maxPilotFrameMs": "1.5",
+    "maxPilotMountMs": 8.1,
+    "loafMaxMs": 6229,
+    "loafTransitionScriptMaxMs": 9,
+    "skipRemovedP95": 81.4,
+    "late": [
+     "hearth",
+     "garage"
+    ],
+    "peakCanvasMB": 2.1,
+    "peakImageMB": 0,
+    "peakVideoFrameMB": 0,
+    "peakHeapMB": 38.98
+   }
+  },
+  "1440x900": {
+   "runs": [
+    {
+     "id": "athenaeum",
+     "district": "acropolis",
+     "flagship": true,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "city",
+       "pillar": null,
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "acropolis",
+       "pillar": "athenaeum",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 2,
+      "tapToResponseStartMs": 10,
+      "tapToDomInteractiveMs": 89
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 4.9,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 8.9,
+      "nodes": 3534,
+      "listeners": 433,
+      "documents": 24
+     },
+     "shot": "1440x900-arrive-athenaeum.jpg",
+     "played": true,
+     "overlayGoneMs": 414,
+     "descriptor": "tx.city~athenaeum.portico-constellation.v1",
+     "how": "link",
+     "tapToScriptMs": 359,
+     "tapToNavStartMs": 2,
+     "descriptorMs": 4,
+     "result": {
+      "ended": "complete",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 1446.8999999985099,
+      "firstFrameMs": 197.69999999925494,
+      "maxFrameMs": 1.0999999977648258,
+      "mountMs": 60,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": false,
+     "instr": {
+      "skip": null,
+      "frameP95": 350.1,
+      "frames": 14,
+      "longFrames": 9,
+      "loaf": 9,
+      "loafMax": 555,
+      "loafPtxScriptMax": 60,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 8.04,
+      "nodes": 3664,
+      "listeners": 436,
+      "documents": 24
+     },
+     "return": {
+      "via": "back-link",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~athenaeum.portico-constellation-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": null
+     }
+    },
+    {
+     "id": "foundry",
+     "district": "foundry-quarter",
+     "flagship": true,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "acropolis",
+       "pillar": "athenaeum",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "foundry-quarter",
+       "pillar": "foundry",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 2,
+      "tapToResponseStartMs": 10,
+      "tapToDomInteractiveMs": 289
+     },
+     "peak": {
+      "canvases": 2,
+      "canvasMB": 5.1,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 8.51,
+      "nodes": 3358,
+      "listeners": 154,
+      "documents": 1
+     },
+     "shot": "1440x900-arrive-foundry.jpg",
+     "played": true,
+     "overlayGoneMs": 278,
+     "descriptor": "tx.city~foundry.molten-mechanism.v1",
+     "how": "link",
+     "tapToScriptMs": 569,
+     "tapToNavStartMs": 1,
+     "descriptorMs": 7,
+     "result": {
+      "ended": "complete",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 1631.800000000745,
+      "firstFrameMs": 72.5,
+      "maxFrameMs": 1,
+      "mountMs": 0.4,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": false,
+     "instr": {
+      "skip": null,
+      "frameP95": 416.7,
+      "frames": 10,
+      "longFrames": 7,
+      "loaf": 6,
+      "loafMax": 569,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 8.03,
+      "nodes": 3368,
+      "listeners": 157,
+      "documents": 1
+     },
+     "return": {
+      "via": "browser-back",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~foundry.molten-mechanism-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": {
+       "prometheusAtlas": 2,
+       "place": "foundry-quarter",
+       "pillar": "foundry",
+       "entry": false
+      },
+      "shot": "1440x900-return-foundry.jpg"
+     }
+    },
+    {
+     "id": "hearth",
+     "district": "hearth-district",
+     "flagship": true,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "foundry-quarter",
+       "pillar": "foundry",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "hearth-district",
+       "pillar": "hearth",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 1,
+      "tapToResponseStartMs": 11,
+      "tapToDomInteractiveMs": 310
+     },
+     "played": false,
+     "why": "late: page scripts ran 10974 ms after navigation start; the page is already usable",
+     "adapterEvents": [
+      {
+       "type": "load",
+       "t": 10974,
+       "page": "pillar:hearth",
+       "navType": "navigate",
+       "decision": "none",
+       "why": "late: page scripts ran 10974 ms after navigation start; the page is already usable"
+      }
+     ],
+     "skipped": false,
+     "instr": {
+      "skip": null,
+      "frameP95": null,
+      "frames": 0,
+      "longFrames": 0,
+      "loaf": 109,
+      "loafMax": 9499,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 22.82,
+      "nodes": 14424,
+      "listeners": 494,
+      "documents": 1
+     },
+     "return": {
+      "via": "back-link",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~hearth.lit-window-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": null
+     }
+    },
+    {
+     "id": "mythos",
+     "district": "theatre",
+     "flagship": true,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "hearth-district",
+       "pillar": "hearth",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "theatre",
+       "pillar": "mythos",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 3,
+      "tapToResponseStartMs": 16,
+      "tapToDomInteractiveMs": 185
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 4.9,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 16.16,
+      "nodes": 3254,
+      "listeners": 139,
+      "documents": 11
+     },
+     "shot": "1440x900-arrive-mythos.jpg",
+     "played": true,
+     "overlayGoneMs": 300,
+     "descriptor": "tx.city~mythos.ink-and-page.v1",
+     "how": "link",
+     "tapToScriptMs": 508,
+     "tapToNavStartMs": 1,
+     "descriptorMs": 10,
+     "result": {
+      "ended": "complete",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 1310.5999999977648,
+      "firstFrameMs": 111.89999999850988,
+      "maxFrameMs": 1.1000000014901161,
+      "mountMs": 0.4,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": false,
+     "instr": {
+      "skip": null,
+      "frameP95": 400,
+      "frames": 14,
+      "longFrames": 8,
+      "loaf": 7,
+      "loafMax": 573,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 16.83,
+      "nodes": 3267,
+      "listeners": 142,
+      "documents": 11
+     },
+     "return": {
+      "via": "browser-back",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~mythos.ink-and-page-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": {
+       "prometheusAtlas": 2,
+       "place": "theatre",
+       "pillar": "mythos",
+       "entry": false
+      }
+     }
+    },
+    {
+     "id": "observatory",
+     "district": "sanctum",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "theatre",
+       "pillar": "mythos",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "sanctum",
+       "pillar": "observatory",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 2,
+      "tapToResponseStartMs": 16,
+      "tapToDomInteractiveMs": 348
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 4.9,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 18.63,
+      "nodes": 5460,
+      "listeners": 144,
+      "documents": 12
+     },
+     "shot": "1440x900-arrive-observatory.jpg",
+     "played": true,
+     "overlayGoneMs": 331,
+     "descriptor": "tx.city~observatory.celestial-lens.v1",
+     "how": "link",
+     "tapToScriptMs": 733,
+     "tapToNavStartMs": 2,
+     "descriptorMs": 5,
+     "result": {
+      "ended": "complete",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 1194.5,
+      "firstFrameMs": 75.89999999850988,
+      "maxFrameMs": 2.699999999254942,
+      "mountMs": 2.7,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": true,
+     "instr": {
+      "skip": {
+       "removedMs": 260.8,
+       "nextFrameMs": 337.5
+      },
+      "frameP95": 366.6,
+      "frames": 12,
+      "longFrames": 8,
+      "loaf": 7,
+      "loafMax": 573,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 18.61,
+      "nodes": 5469,
+      "listeners": 149,
+      "documents": 12
+     },
+     "return": {
+      "via": "back-link",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~observatory.celestial-lens-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": null
+     }
+    },
+    {
+     "id": "polis",
+     "district": "civic-forum",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "sanctum",
+       "pillar": "observatory",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "civic-forum",
+       "pillar": "polis",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 2,
+      "tapToResponseStartMs": 14,
+      "tapToDomInteractiveMs": 262
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 4.9,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 19.74,
+      "nodes": 2901,
+      "listeners": 152,
+      "documents": 11
+     },
+     "played": true,
+     "overlayGoneMs": 2,
+     "descriptor": "tx.city~polis.council-threshold.v1",
+     "how": "link",
+     "tapToScriptMs": 569,
+     "tapToNavStartMs": 1,
+     "descriptorMs": 8,
+     "result": {
+      "ended": "tap",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 350,
+      "firstFrameMs": 75.5,
+      "maxFrameMs": 0.5,
+      "mountMs": 0.5,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": true,
+     "instr": {
+      "skip": {
+       "removedMs": 3.6,
+       "nextFrameMs": 50.8
+      },
+      "frameP95": 166.6,
+      "frames": 4,
+      "longFrames": 3,
+      "loaf": 3,
+      "loafMax": 225,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 19.88,
+      "nodes": 2904,
+      "listeners": 157,
+      "documents": 11
+     },
+     "return": {
+      "via": "browser-back",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~polis.council-threshold-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": {
+       "prometheusAtlas": 2,
+       "place": "civic-forum",
+       "pillar": "polis",
+       "entry": false
+      }
+     }
+    },
+    {
+     "id": "garage",
+     "district": "hearth-district",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "civic-forum",
+       "pillar": "polis",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "hearth-district",
+       "pillar": "garage",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 2,
+      "tapToResponseStartMs": 17,
+      "tapToDomInteractiveMs": 522
+     },
+     "played": false,
+     "why": "late: page scripts ran 4515 ms after navigation start; the page is already usable",
+     "adapterEvents": [
+      {
+       "type": "load",
+       "t": 4515,
+       "page": "pillar:garage",
+       "navType": "navigate",
+       "decision": "none",
+       "why": "late: page scripts ran 4515 ms after navigation start; the page is already usable"
+      }
+     ],
+     "skipped": false,
+     "instr": {
+      "skip": null,
+      "frameP95": null,
+      "frames": 0,
+      "longFrames": 0,
+      "loaf": 100,
+      "loafMax": 2405,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 25.99,
+      "nodes": 6670,
+      "listeners": 298,
+      "documents": 2
+     },
+     "return": {
+      "via": "back-link",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~garage.warm-house-light-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": null
+     }
+    },
+    {
+     "id": "kairos",
+     "district": "agora",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "hearth-district",
+       "pillar": "garage",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "agora",
+       "pillar": "kairos",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 4,
+      "tapToResponseStartMs": 25,
+      "tapToDomInteractiveMs": 363
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 4.9,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 27.23,
+      "nodes": 5029,
+      "listeners": 155,
+      "documents": 12
+     },
+     "played": true,
+     "overlayGoneMs": 3,
+     "descriptor": "tx.city~kairos.clock-courier.v1",
+     "how": "link",
+     "tapToScriptMs": 695,
+     "tapToNavStartMs": 3,
+     "descriptorMs": 6,
+     "result": {
+      "ended": "tap",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 724.8000000007451,
+      "firstFrameMs": 125.90000000223517,
+      "maxFrameMs": 0.6999999992549419,
+      "mountMs": 0.3,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": true,
+     "instr": {
+      "skip": null,
+      "frameP95": 199.9,
+      "frames": 3,
+      "longFrames": 3,
+      "loaf": 5,
+      "loafMax": 210,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 27.29,
+      "nodes": 5029,
+      "listeners": 158,
+      "documents": 12
+     },
+     "return": {
+      "via": "browser-back",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~kairos.clock-courier-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": {
+       "prometheusAtlas": 2,
+       "place": "agora",
+       "pillar": "kairos",
+       "entry": false
+      }
+     }
+    },
+    {
+     "id": "apollo",
+     "district": "old-town",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "agora",
+       "pillar": "kairos",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "old-town",
+       "pillar": "apollo",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 5,
+      "tapToResponseStartMs": 26,
+      "tapToDomInteractiveMs": 643
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 4.9,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 27.88,
+      "nodes": 8181,
+      "listeners": 208,
+      "documents": 11
+     },
+     "shot": "1440x900-arrive-apollo.jpg",
+     "played": true,
+     "overlayGoneMs": 332,
+     "descriptor": "tx.city~apollo.stone-arch.v1",
+     "how": "link",
+     "tapToScriptMs": 1026,
+     "tapToNavStartMs": 3,
+     "descriptorMs": 8,
+     "result": {
+      "ended": "complete",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 1164.5999999977648,
+      "firstFrameMs": 470.3999999985099,
+      "maxFrameMs": 0.7999999970197678,
+      "mountMs": 0.3,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": true,
+     "instr": {
+      "skip": {
+       "removedMs": 237.8,
+       "nextFrameMs": 336.4
+      },
+      "frameP95": 400,
+      "frames": 10,
+      "longFrames": 7,
+      "loaf": 8,
+      "loafMax": 448,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 27.75,
+      "nodes": 8188,
+      "listeners": 213,
+      "documents": 11
+     },
+     "return": {
+      "via": "back-link",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~apollo.stone-arch-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": null
+     }
+    },
+    {
+     "id": "games",
+     "district": "theatre",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "old-town",
+       "pillar": "apollo",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "theatre",
+       "pillar": "games",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 1,
+      "tapToResponseStartMs": 16,
+      "tapToDomInteractiveMs": 237
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 4.9,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 30.06,
+      "nodes": 2930,
+      "listeners": 146,
+      "documents": 11
+     },
+     "played": true,
+     "overlayGoneMs": 2,
+     "descriptor": "tx.city~games.curtain-stage.v1",
+     "how": "link",
+     "tapToScriptMs": 540,
+     "tapToNavStartMs": 1,
+     "descriptorMs": 7,
+     "result": {
+      "ended": "tap",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 339.69999999925494,
+      "firstFrameMs": 91.79999999701977,
+      "maxFrameMs": 0.5,
+      "mountMs": 0.2,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": true,
+     "instr": {
+      "skip": null,
+      "frameP95": 150.1,
+      "frames": 2,
+      "longFrames": 2,
+      "loaf": 2,
+      "loafMax": 193,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 30.12,
+      "nodes": 2930,
+      "listeners": 149,
+      "documents": 11
+     },
+     "return": {
+      "via": "browser-back",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~games.curtain-stage-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": {
+       "prometheusAtlas": 2,
+       "place": "theatre",
+       "pillar": "games",
+       "entry": false
+      }
+     }
+    },
+    {
+     "id": "forge",
+     "district": "foundry-quarter",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "theatre",
+       "pillar": "games",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "foundry-quarter",
+       "pillar": "forge",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 2,
+      "tapToResponseStartMs": 18,
+      "tapToDomInteractiveMs": 333
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 4.9,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 35.83,
+      "nodes": 4195,
+      "listeners": 258,
+      "documents": 2
+     },
+     "played": true,
+     "overlayGoneMs": 1,
+     "descriptor": "tx.city~forge.forge-workbench.v1",
+     "how": "link",
+     "tapToScriptMs": 739,
+     "tapToNavStartMs": 2,
+     "descriptorMs": 16,
+     "result": {
+      "ended": "tap",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 1534.800000000745,
+      "firstFrameMs": 89.19999999925494,
+      "maxFrameMs": 0.5999999977648258,
+      "mountMs": 0.3,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": true,
+     "instr": {
+      "skip": {
+       "removedMs": 1.2,
+       "nextFrameMs": 27.8
+      },
+      "frameP95": 300,
+      "frames": 3,
+      "longFrames": 2,
+      "loaf": 3,
+      "loafMax": 241,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 36.19,
+      "nodes": 4197,
+      "listeners": 263,
+      "documents": 2
+     },
+     "return": {
+      "via": "back-link",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~forge.forge-workbench-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": null
+     }
+    },
+    {
+     "id": "odyssey",
+     "district": "harbor",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "foundry-quarter",
+       "pillar": "forge",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "harbor",
+       "pillar": "odyssey",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 3,
+      "tapToResponseStartMs": 17,
+      "tapToDomInteractiveMs": 487
+     },
+     "peak": {
+      "canvases": 0,
+      "canvasMB": 0,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 37.59,
+      "nodes": 13734,
+      "listeners": 486,
+      "documents": 22
+     },
+     "played": true,
+     "overlayGoneMs": 1,
+     "descriptor": "tx.city~odyssey.water-gangway.v1",
+     "how": "link",
+     "tapToScriptMs": 947,
+     "tapToNavStartMs": 2,
+     "descriptorMs": 7,
+     "result": {
+      "ended": "tap",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 727.5999999977648,
+      "firstFrameMs": null,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": true,
+     "instr": {
+      "skip": null,
+      "frameP95": null,
+      "frames": 0,
+      "longFrames": 0,
+      "loaf": 3,
+      "loafMax": 374,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 37.66,
+      "nodes": 13734,
+      "listeners": 489,
+      "documents": 22
+     },
+     "return": {
+      "via": "browser-back",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~odyssey.water-gangway-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": {
+       "prometheusAtlas": 2,
+       "place": "harbor",
+       "pillar": "odyssey",
+       "entry": false
+      }
+     }
+    },
+    {
+     "id": "presence",
+     "district": "agora",
+     "flagship": false,
+     "via": "directory->exterior->entrance->Enter",
+     "atlas": [
+      {
+       "prometheusAtlas": 2,
+       "place": "harbor",
+       "pillar": "odyssey",
+       "entry": false
+      },
+      {
+       "prometheusAtlas": 2,
+       "place": "agora",
+       "pillar": "presence",
+       "entry": false
+      }
+     ],
+     "tap": {
+      "tapToNavStartMs": 2,
+      "tapToResponseStartMs": 22,
+      "tapToDomInteractiveMs": 334
+     },
+     "peak": {
+      "canvases": 1,
+      "canvasMB": 4.9,
+      "imageDecodedMB": 0,
+      "videos": 0,
+      "videoDecodedFrameMB": 0,
+      "gl": 1,
+      "uasm": false,
+      "heapMB": 39.97,
+      "nodes": 1595,
+      "listeners": 163,
+      "documents": 24
+     },
+     "shot": "1440x900-arrive-presence.jpg",
+     "played": true,
+     "overlayGoneMs": 1,
+     "descriptor": "tx.city~presence.clock-courier.v1",
+     "how": "link",
+     "tapToScriptMs": 599,
+     "tapToNavStartMs": 2,
+     "descriptorMs": 9,
+     "result": {
+      "ended": "tap",
+      "plan": "layered",
+      "level": "expressive",
+      "playedMs": 804.3000000007451,
+      "firstFrameMs": 305.5,
+      "maxFrameMs": 1.300000000745058,
+      "mountMs": 0.3,
+      "governor": null
+     },
+     "overlaysAfter": 0,
+     "videosAfter": 0,
+     "audioOpen": 0,
+     "atmosphere": "night",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "skipped": true,
+     "instr": {
+      "skip": null,
+      "frameP95": 233.4,
+      "frames": 5,
+      "longFrames": 4,
+      "loaf": 5,
+      "loafMax": 293,
+      "loafPtxScriptMax": 0,
+      "eventMax": 0
+     },
+     "after": {
+      "heapMB": 36.85,
+      "nodes": 1122,
+      "listeners": 85,
+      "documents": 23
+     },
+     "return": {
+      "via": "back-link",
+      "played": true,
+      "ended": "complete",
+      "descriptor": "tx.city~presence.clock-courier-return.v1",
+      "overlaysAfter": 0,
+      "atlasState": null
+     }
+    }
+   ],
+   "checks": {
+    "forward": {
+     "pass": true,
+     "arrived": 13,
+     "of": 13,
+     "pageErrors": 13,
+     "errs": [
+      "Transition was aborted because of invalid state. ViewTransition opt-in disabled",
+      "Transition was aborted because of invalid state. ViewTransition opt-in disabled",
+      "Transition was aborted because of invalid state. ViewTransition opt-in disabled",
+      "Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+     ]
+    },
+    "returnJourneys": {
+     "pass": true,
+     "played": 13
+    },
+    "baselineNoAdapter": {
+     "taps": [
+      {
+       "tapToNavStartMs": 1,
+       "tapToResponseStartMs": 15,
+       "tapToDomInteractiveMs": 93
+      },
+      {
+       "tapToNavStartMs": 3,
+       "tapToResponseStartMs": 18,
+       "tapToDomInteractiveMs": 293
+      },
+      {
+       "tapToNavStartMs": 1,
+       "tapToResponseStartMs": 16,
+       "tapToDomInteractiveMs": 359
+      }
+     ],
+     "pageErrors": 0,
+     "errs": [],
+     "pass": true,
+     "note": "reference only"
+    },
+    "backForward": {
+     "arrival": true,
+     "back1": true,
+     "viewerState": {
+      "prometheusAtlas": 2,
+      "place": "agora",
+      "pillar": "kairos",
+      "entry": false
+     },
+     "forward": {
+      "url": "/prometheus-hub/pillars/kairos/",
+      "overlay": false,
+      "decision": [
+       "back_forward:none"
+      ]
+     },
+     "back2": true,
+     "pass": true,
+     "pageErrors": 2
+    },
+    "rapid": {
+     "finalUrl": "/prometheus-hub/pillars/foundry/",
+     "journeyFor": "foundry",
+     "ended": "tap",
+     "tapsMs": 26,
+     "overlaysAfter": 0,
+     "skips": [
+      {
+       "removedMs": 7.2,
+       "nextFrameMs": 14.3
+      }
+     ],
+     "pass": true,
+     "pageErrors": 0
+    },
+    "cleanup": {
+     "before": {
+      "heapMB": 1.75,
+      "nodes": 516,
+      "listeners": 42,
+      "documents": 10
+     },
+     "after": {
+      "heapMB": 2.58,
+      "nodes": 516,
+      "listeners": 42,
+      "documents": 10
+     },
+     "dNodes": 0,
+     "dListeners": 0,
+     "dHeapMB": 0.83,
+     "overlays": 0,
+     "videos": 0,
+     "canvasesInBody": 0,
+     "audioCreated": 0,
+     "audioOpen": 0,
+     "gl": 0,
+     "leases": "n/a (shim)",
+     "runtime": {
+      "world": "shim",
+      "audio": "shim"
+     },
+     "mediaRequestsAfterFinalSkip": 0,
+     "pass": true,
+     "pageErrors": 0
+    },
+    "loadFailure": {
+     "veilDuringAttempt": 1,
+     "after204": {
+      "url": "/prometheus-hub/",
+      "veils": 0,
+      "overlays": 0,
+      "usable": true,
+      "events": [
+       "load",
+       "depart",
+       "veil-timeout"
+      ]
+     },
+     "after503": {
+      "url": "/prometheus-hub/pillars/polis/",
+      "title": "503"
+     },
+     "pass": false,
+     "pageErrors": 0
+    },
+    "missingAssets": {
+     "descriptor": "tx.*~foundry.ember-iris.v1",
+     "ended": "complete",
+     "playedMs": 1629.300000000745,
+     "overlaysAfter": 0,
+     "pass": true,
+     "pageErrors": 0
+    },
+    "offline": {
+     "url": "/prometheus-hub/pillars/athenaeum/",
+     "page": {
+      "title": "Athenaeum",
+      "sw": true
+     },
+     "arrival": false,
+     "note": "pass = no stuck overlay and the navigation was attempted; whether the app page itself is available offline is the service worker's job",
+     "pass": true,
+     "pageErrors": 0
+    },
+    "reducedMotion": {
+     "plan": "poster",
+     "playedMs": 270.6000000014901,
+     "mediaRequests": 0,
+     "pass": true,
+     "pageErrors": 0
+    },
+    "protected": {
+     "Titan": {
+      "landed": true,
+      "gatewayRequests": [
+       "document:nav"
+      ],
+      "descriptorReads": 0,
+      "note": null,
+      "overlay": false
+     },
+     "Midas": {
+      "landed": true,
+      "gatewayRequests": [
+       "document:nav"
+      ],
+      "descriptorReads": 0,
+      "note": null,
+      "overlay": false
+     },
+     "pass": true,
+     "pageErrors": 0
+    },
+    "directAndDeep": {
+     "appDirect": {
+      "overlay": false,
+      "decision": {
+       "type": "load",
+       "t": 865,
+       "page": "pillar:kairos",
+       "navType": "navigate",
+       "decision": "none",
+       "why": "direct URL or no fresh note"
+      }
+     },
+     "legacyDeepLinkRedirect": "/prometheus-hub/legacy.html",
+     "stateBeforeReload": {
+      "prometheusAtlas": 2,
+      "place": "agora",
+      "pillar": null,
+      "entry": false
+     },
+     "afterReload": {
+      "state": {
+       "prometheusAtlas": 2,
+       "place": "agora",
+       "pillar": null,
+       "entry": false
+      },
+      "overlay": false,
+      "decision": {
+       "type": "load",
+       "t": 236,
+       "page": "hub",
+       "navType": "reload",
+       "decision": "none",
+       "why": "direct URL or no fresh note"
+      }
+     },
+     "pass": true,
+     "pageErrors": 0
+    }
+   },
+   "summary": {
+    "tapToNavStartP50": 2,
+    "tapToNavStartP95": 5,
+    "tapToDomInteractiveP95": 643,
+    "skipToNextFrameP95": 337.5,
+    "skipSamples": 4,
+    "frameIntervalP95": 416.7,
+    "longFramesTotal": 53,
+    "maxPilotFrameMs": "2.7",
+    "maxPilotMountMs": 60,
+    "loafMaxMs": 9499,
+    "loafTransitionScriptMaxMs": 60,
+    "skipRemovedP95": 260.8,
+    "late": [
+     "hearth",
+     "garage"
+    ],
+    "peakCanvasMB": 5.1,
+    "peakImageMB": 0,
+    "peakVideoFrameMB": 0,
+    "peakHeapMB": 39.97
+   }
+  }
+ },
+ "finished": "2026-12-15T04:15:20.015Z"
+}

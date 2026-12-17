@@ -36,7 +36,13 @@
       "seed": 8794,
       "scene": "quartermaster",
       "name": "Quartermaster",
-      "interior": "planned"
+      "interior": "planned",
+      "journey": [
+        "threshold",
+        "passage",
+        "interior-preview",
+        "open"
+      ]
     },
     "interaction": "haul (pointer or tilt steers pilots/scenes.mjs#quartermaster; never required; tap/key skips)"
   },
@@ -55,7 +61,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 3400,
+      "durationMs": 6000,
       "layers": [
         "plate",
         "procedural:district.water-gangway"
@@ -107,7 +113,7 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 4900,
+    "hardCapMs": 7500,
     "offline": "procedural"
   },
   "provenance": "lab/transitions/PROVENANCE.md#district-pilot",

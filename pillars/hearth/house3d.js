@@ -29,27 +29,51 @@
     return cfg;
   }
 
-  const three = new Promise((done) => {
-    if (window.THREE) return done();
-    addEventListener("hearth:three", () => done(), { once: true });
-    setTimeout(done, 8000);   // no Three.js after 8 s: the viewer draws its 2D plan instead
-  });
-  const config = fetch("./data/house-config.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  // One promise serves scroll, keyboard activation and explicit room focus.
+  let observer, ready = null, focused = 0;
+  function ensureHouse() {
+    if (ready) return ready;
+    observer?.disconnect();
+    say("Opening the house…");
+    const three = new Promise((done) => {
+      if (window.THREE) return done();
+      addEventListener("hearth:three", () => done(), { once: true });
+      setTimeout(done, 8000);   // no Three.js after 8 s: the viewer draws its 2D plan instead
+    });
+    const config = fetch("./data/house-config.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
-  Promise.all([three, config]).then(([, cfg]) => {
-    if (!cfg || !Array.isArray(cfg.rooms)) { say("The house plan (data/house-config.json) did not load. The rooms below still work."); return; }
-    try {
-      baseCfg = cfg; sig = roomsSig();
-      const start = merged();
-      api = window.HearthViewer3D.mount(host, start, {
-        onSelectRoom: (id) => { if (window.HEARTH && HEARTH.inspectRoom) HEARTH.inspectRoom(id, { from3D: true }); },
-      });
-      rooms = window.HearthConfig.validateConfig(start).rooms;
-    } catch (e) {
-      say("The 3D house hit an error (" + (e && e.message ? e.message : e) + "). The rooms below still work.");
-      api = null;
-    }
-  });
+    ready = Promise.all([three, config]).then(([, cfg]) => {
+      if (!cfg || !Array.isArray(cfg.rooms)) { say("The house plan (data/house-config.json) did not load. The rooms below still work."); return; }
+      try {
+        baseCfg = cfg; sig = roomsSig();
+        const start = merged();
+        api = window.HearthViewer3D.mount(host, start, {
+          onSelectRoom: (id) => { if (window.HEARTH && HEARTH.inspectRoom) HEARTH.inspectRoom(id, { from3D: true }); },
+        });
+        rooms = window.HearthConfig.validateConfig(start).rooms;
+      } catch (e) {
+        say("The 3D house hit an error (" + (e && e.message ? e.message : e) + "). The rooms below still work.");
+        api = null;
+      }
+    });
+
+    return ready;
+  }
+  const load = document.createElement("button");
+  load.type = "button";
+  load.className = "btn quiet";
+  load.textContent = "Open 3D house";
+  load.addEventListener("click", ensureHouse, { once: true });
+  host.replaceChildren(load);
+  // A still or metered visit should never start the model on scroll.
+  const manual = matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    navigator.connection?.saveData || navigator.connection?.metered;
+  if (!manual && "IntersectionObserver" in window) {
+    observer = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting) && !host.closest("[hidden]")) ensureHouse();
+    }, { rootMargin: "96px 0px" });
+    observer.observe(host);
+  } else if (!manual) ensureHouse();
 
   let pending = 0;
   addEventListener("pk:store", () => {   // a room measured or added in Hearth: rebuild once things settle
@@ -61,8 +85,10 @@
       try { api.rebuild(next); rooms = window.HearthConfig.validateConfig(next).rooms; } catch (_) { /* the model stays as it was */ }
     }, 250);
   });
-  const focus = (id, mode) => {
-    if (!api) return;
+  const focus = async (id, mode) => {
+    const request = ++focused;
+    if (!api) await ensureHouse();
+    if (!api || request !== focused) return;
     const r = rooms.find((x) => x.id === id);
     if (!r) return;
     const m = MODE[mode];

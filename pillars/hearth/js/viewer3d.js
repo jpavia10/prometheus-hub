@@ -317,8 +317,10 @@
     const hudSel = hostEl.querySelector("#v3-hud-sel");
     const hudMode = hostEl.querySelector("#v3-hud-mode");
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const compact = still.matches || navigator.connection?.saveData || navigator.connection?.metered;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !compact, powerPreference: compact ? "low-power" : "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1 : 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.localClippingEnabled = true;
@@ -555,15 +557,16 @@
       if (onScreen && !rafId) { tPrev = performance.now(); rafId = requestAnimationFrame(tick); }
     }) : null; if (io) io.observe(stage);
 
-    let rafId = 0, tPrev = performance.now(), framesRendered = 0;
+    let rafId = 0, tPrev = performance.now(), framesRendered = 0, disposed = false;
     const pv = new THREE.Vector3();
     function tick(now) {
-      if (!onScreen) { rafId = 0; return; }
+      if (disposed || !onScreen) { rafId = 0; return; }
       rafId = requestAnimationFrame(tick);
+      if (document.hidden || (framesRendered && now - tPrev < (compact ? 1000 / 24 : 1000 / 45))) return;
       const dt = Math.min(0.05, (now - tPrev) / 1000); tPrev = now;
-      camCtrl.step(dt);
+      camCtrl.step(dt, still.matches);
       const tSec = now * 0.001;                  // the fire flickers (Gemini v19)
-      pointLights.forEach((pl) => { if (pl.def.flicker) pl.light.intensity = pl.def.intensity * (0.94 + Math.sin(tSec * 7.3) * 0.09 + Math.sin(tSec * 13.7) * 0.06); });
+      pointLights.forEach((pl) => { if (pl.def.flicker) pl.light.intensity = still.matches ? pl.def.intensity : pl.def.intensity * (0.94 + Math.sin(tSec * 7.3) * 0.09 + Math.sin(tSec * 13.7) * 0.06); });
       renderer.render(scene, camera);
       framesRendered++;
       const showLbls = cam.mode === "dollhouse" || cam.mode === "plan";
@@ -577,7 +580,7 @@
         rm.lbl.style.top = (-pv.y * 0.5 + 0.5) * h + "px";
       });
     }
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
     onStatus("3D Digital Twin ready");
     return {
       selectRoom, updateRoomMeta, highlightDeckPart, setFloor, setMode,
@@ -585,7 +588,7 @@
       _debug: () => ({ shadowMapW: sun.shadow.mapSize.width, shadowMapH: sun.shadow.mapSize.height, framesRendered, canWalkTo: camCtrl.canWalkTo, roomsCount: Object.keys(roomMeshes).length,
         drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, furniture: furnGroup ? furnGroup.children.length : 0, merged: mergedCount }),
       dispose: () => {
-        cancelAnimationFrame(rafId); window.removeEventListener("resize", resize); window.removeEventListener("keydown", onShortcut);
+        disposed = true; cancelAnimationFrame(rafId); window.removeEventListener("resize", resize); window.removeEventListener("keydown", onShortcut);
         if (ro) ro.disconnect(); if (io) io.disconnect();
         if (envRT) envRT.dispose(); skyDome.dispose(); camCtrl.dispose(); renderer.dispose();
       }

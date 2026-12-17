@@ -1,0 +1,59 @@
+{
+ "emulated": true,
+ "browser": "157.0.8103.78",
+ "base": "local static copy of the hub (lab/transitions/test/server.mjs)",
+ "started": "2026-12-15T04:19:20.014Z",
+ "viewports": {
+  "390x844": {
+   "runs": [],
+   "checks": {
+    "loadFailure": {
+     "veilDuringAttempt": 1,
+     "after204": {
+      "url": "/prometheus-hub/",
+      "veils": 0,
+      "overlays": 0,
+      "usable": true,
+      "events": [
+       "load",
+       "depart",
+       "veil-timeout"
+      ]
+     },
+     "after503": {
+      "url": "/prometheus-hub/pillars/polis/",
+      "title": "503"
+     },
+     "pass": true,
+     "pageErrors": 0
+    }
+   }
+  },
+  "1440x900": {
+   "runs": [],
+   "checks": {
+    "loadFailure": {
+     "veilDuringAttempt": 1,
+     "after204": {
+      "url": "/prometheus-hub/",
+      "veils": 0,
+      "overlays": 0,
+      "usable": true,
+      "events": [
+       "load",
+       "depart",
+       "veil-timeout"
+      ]
+     },
+     "after503": {
+      "url": "/prometheus-hub/pillars/polis/",
+      "title": "503"
+     },
+     "pass": true,
+     "pageErrors": 0
+    }
+   }
+  }
+ },
+ "finished": "2026-12-15T04:19:52.644Z"
+}

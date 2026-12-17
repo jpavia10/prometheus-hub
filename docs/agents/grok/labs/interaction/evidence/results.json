@@ -1,0 +1,1056 @@
+{
+  "generated": "2026-12-14 09:55 PST",
+  "method": "emulated (headless Chrome via Playwright; CDP CPU throttle on mobile profiles); not physical-device evidence",
+  "budget_ms": 250,
+  "results": [
+    {
+      "demo": "artifact",
+      "profile": "portrait-390x844",
+      "cpu_throttle": 4,
+      "reduced_motion": false,
+      "offline": false,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "found_by_keyboard_or_drag": true,
+      "wall_s": 13.4,
+      "events": 204,
+      "latency_ms": {
+        "p50": 73.6,
+        "p95": 78.2,
+        "p99": 87.4,
+        "max": 124.7
+      },
+      "latency_by_type": {
+        "pointerdown": {
+          "n": 9,
+          "p95": 124.7
+        },
+        "pointermove": {
+          "n": 162,
+          "p95": 77.8
+        },
+        "keydown": {
+          "n": 30,
+          "p95": 87.4
+        },
+        "click": {
+          "n": 3,
+          "p95": 71.7
+        }
+      },
+      "event_timing": {
+        "n": 284,
+        "p95": 80,
+        "max": 128,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "artifact",
+      "profile": "landscape-844x390",
+      "cpu_throttle": 4,
+      "reduced_motion": false,
+      "offline": false,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "found_by_keyboard_or_drag": true,
+      "wall_s": 13.2,
+      "events": 204,
+      "latency_ms": {
+        "p50": 73.3,
+        "p95": 78.7,
+        "p99": 91.7,
+        "max": 133.3
+      },
+      "latency_by_type": {
+        "pointerdown": {
+          "n": 9,
+          "p95": 133.3
+        },
+        "pointermove": {
+          "n": 162,
+          "p95": 79
+        },
+        "keydown": {
+          "n": 30,
+          "p95": 47.7
+        },
+        "click": {
+          "n": 3,
+          "p95": 68.8
+        }
+      },
+      "event_timing": {
+        "n": 284,
+        "p95": 72,
+        "max": 136,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "artifact",
+      "profile": "ultrawide-3440x1440",
+      "cpu_throttle": 1,
+      "reduced_motion": false,
+      "offline": false,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "found_by_keyboard_or_drag": true,
+      "wall_s": 10.2,
+      "events": 219,
+      "latency_ms": {
+        "p50": 15,
+        "p95": 26.2,
+        "p99": 28,
+        "max": 35.7
+      },
+      "latency_by_type": {
+        "pointermove": {
+          "n": 171,
+          "p95": 17.5
+        },
+        "pointerdown": {
+          "n": 9,
+          "p95": 28
+        },
+        "click": {
+          "n": 9,
+          "p95": 27.9
+        },
+        "keydown": {
+          "n": 30,
+          "p95": 26.6
+        }
+      },
+      "event_timing": {
+        "n": 200,
+        "p95": 64,
+        "max": 64,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "artifact",
+      "profile": "portrait-390x844",
+      "cpu_throttle": 4,
+      "reduced_motion": true,
+      "offline": false,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "found_by_keyboard_or_drag": true,
+      "wall_s": 13.0,
+      "events": 204,
+      "latency_ms": {
+        "p50": 73.3,
+        "p95": 76.9,
+        "p99": 79.2,
+        "max": 80.4
+      },
+      "latency_by_type": {
+        "pointerdown": {
+          "n": 9,
+          "p95": 78.7
+        },
+        "pointermove": {
+          "n": 162,
+          "p95": 76.9
+        },
+        "keydown": {
+          "n": 30,
+          "p95": 47.6
+        },
+        "click": {
+          "n": 3,
+          "p95": 78.6
+        }
+      },
+      "event_timing": {
+        "n": 284,
+        "p95": 88,
+        "max": 88,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "running_animations": 0,
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "artifact",
+      "profile": "ultrawide-3440x1440",
+      "cpu_throttle": 1,
+      "reduced_motion": false,
+      "offline": true,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "found_by_keyboard_or_drag": true,
+      "wall_s": 10.3,
+      "events": 219,
+      "latency_ms": {
+        "p50": 14.9,
+        "p95": 26.7,
+        "p99": 40.2,
+        "max": 41.9
+      },
+      "latency_by_type": {
+        "pointermove": {
+          "n": 171,
+          "p95": 20.7
+        },
+        "pointerdown": {
+          "n": 9,
+          "p95": 40.2
+        },
+        "click": {
+          "n": 9,
+          "p95": 40.2
+        },
+        "keydown": {
+          "n": 30,
+          "p95": 26.7
+        }
+      },
+      "event_timing": {
+        "n": 168,
+        "p95": 64,
+        "max": 64,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "door",
+      "profile": "portrait-390x844",
+      "cpu_throttle": 4,
+      "reduced_motion": false,
+      "offline": false,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "ring_band_min_px": 44.9,
+      "opened_by_keyboard": true,
+      "opened_by_skip": true,
+      "wall_s": 12.7,
+      "events": 148,
+      "latency_ms": {
+        "p50": 35.6,
+        "p95": 37.8,
+        "p99": 42.9,
+        "max": 43
+      },
+      "latency_by_type": {
+        "pointerdown": {
+          "n": 8,
+          "p95": 43
+        },
+        "pointermove": {
+          "n": 108,
+          "p95": 37.8
+        },
+        "keydown": {
+          "n": 30,
+          "p95": 19.8
+        },
+        "click": {
+          "n": 2,
+          "p95": 42.9
+        }
+      },
+      "event_timing": {
+        "n": 265,
+        "p95": 64,
+        "max": 64,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "door",
+      "profile": "landscape-844x390",
+      "cpu_throttle": 4,
+      "reduced_motion": false,
+      "offline": false,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "ring_band_min_px": 44.5,
+      "opened_by_keyboard": true,
+      "opened_by_skip": true,
+      "wall_s": 12.5,
+      "events": 148,
+      "latency_ms": {
+        "p50": 35.6,
+        "p95": 37,
+        "p99": 41.3,
+        "max": 42.9
+      },
+      "latency_by_type": {
+        "pointerdown": {
+          "n": 8,
+          "p95": 31.6
+        },
+        "pointermove": {
+          "n": 108,
+          "p95": 37.2
+        },
+        "keydown": {
+          "n": 30,
+          "p95": 18.8
+        },
+        "click": {
+          "n": 2,
+          "p95": 31.5
+        }
+      },
+      "event_timing": {
+        "n": 256,
+        "p95": 40,
+        "max": 40,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "door",
+      "profile": "ultrawide-3440x1440",
+      "cpu_throttle": 1,
+      "reduced_motion": false,
+      "offline": false,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "ring_band_min_px": 120,
+      "opened_by_keyboard": true,
+      "opened_by_skip": true,
+      "wall_s": 12.3,
+      "events": 162,
+      "latency_ms": {
+        "p50": 12.9,
+        "p95": 17.6,
+        "p99": 21.2,
+        "max": 22.3
+      },
+      "latency_by_type": {
+        "pointermove": {
+          "n": 116,
+          "p95": 15.8
+        },
+        "pointerdown": {
+          "n": 8,
+          "p95": 15.8
+        },
+        "click": {
+          "n": 8,
+          "p95": 22.3
+        },
+        "keydown": {
+          "n": 30,
+          "p95": 17.6
+        }
+      },
+      "event_timing": {
+        "n": 286,
+        "p95": 56,
+        "max": 112,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "door",
+      "profile": "portrait-390x844",
+      "cpu_throttle": 4,
+      "reduced_motion": true,
+      "offline": false,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "ring_band_min_px": 44.9,
+      "opened_by_keyboard": true,
+      "opened_by_skip": true,
+      "wall_s": 12.6,
+      "events": 148,
+      "latency_ms": {
+        "p50": 36.5,
+        "p95": 39.2,
+        "p99": 41.3,
+        "max": 42.4
+      },
+      "latency_by_type": {
+        "pointerdown": {
+          "n": 8,
+          "p95": 32.8
+        },
+        "pointermove": {
+          "n": 108,
+          "p95": 39.3
+        },
+        "keydown": {
+          "n": 30,
+          "p95": 20.6
+        },
+        "click": {
+          "n": 2,
+          "p95": 32.8
+        }
+      },
+      "event_timing": {
+        "n": 264,
+        "p95": 40,
+        "max": 40,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "running_animations": 0,
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "door",
+      "profile": "ultrawide-3440x1440",
+      "cpu_throttle": 1,
+      "reduced_motion": false,
+      "offline": true,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "ring_band_min_px": 120,
+      "opened_by_keyboard": true,
+      "opened_by_skip": true,
+      "wall_s": 12.3,
+      "events": 162,
+      "latency_ms": {
+        "p50": 14.2,
+        "p95": 16.2,
+        "p99": 19.5,
+        "max": 21.2
+      },
+      "latency_by_type": {
+        "pointermove": {
+          "n": 116,
+          "p95": 16
+        },
+        "pointerdown": {
+          "n": 8,
+          "p95": 16.2
+        },
+        "click": {
+          "n": 8,
+          "p95": 21.2
+        },
+        "keydown": {
+          "n": 30,
+          "p95": 16.9
+        }
+      },
+      "event_timing": {
+        "n": 284,
+        "p95": 56,
+        "max": 88,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "passage",
+      "profile": "portrait-390x844",
+      "cpu_throttle": 4,
+      "reduced_motion": false,
+      "offline": false,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "opened_by_pointer": [
+        true,
+        true,
+        true
+      ],
+      "opened_by_keyboard": true,
+      "opened_by_text_list": true,
+      "wall_s": 21.2,
+      "events": 64,
+      "latency_ms": {
+        "p50": 32.2,
+        "p95": 52,
+        "p99": 54.1,
+        "max": 54.1
+      },
+      "latency_by_type": {
+        "pointerdown": {
+          "n": 30,
+          "p95": 52
+        },
+        "click": {
+          "n": 32,
+          "p95": 52.1
+        },
+        "keydown": {
+          "n": 2,
+          "p95": 18.7
+        }
+      },
+      "event_timing": {
+        "n": 868,
+        "p95": 64,
+        "max": 96,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "passage",
+      "profile": "landscape-844x390",
+      "cpu_throttle": 4,
+      "reduced_motion": false,
+      "offline": false,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "opened_by_pointer": [
+        true,
+        true,
+        true
+      ],
+      "opened_by_keyboard": true,
+      "opened_by_text_list": true,
+      "wall_s": 21.1,
+      "events": 64,
+      "latency_ms": {
+        "p50": 32.2,
+        "p95": 50.6,
+        "p99": 54.1,
+        "max": 54.1
+      },
+      "latency_by_type": {
+        "pointerdown": {
+          "n": 30,
+          "p95": 50.6
+        },
+        "click": {
+          "n": 32,
+          "p95": 50.7
+        },
+        "keydown": {
+          "n": 2,
+          "p95": 33.3
+        }
+      },
+      "event_timing": {
+        "n": 860,
+        "p95": 64,
+        "max": 104,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "passage",
+      "profile": "ultrawide-3440x1440",
+      "cpu_throttle": 1,
+      "reduced_motion": false,
+      "offline": false,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "opened_by_pointer": [
+        true,
+        true,
+        true
+      ],
+      "opened_by_keyboard": true,
+      "opened_by_text_list": true,
+      "wall_s": 20.8,
+      "events": 64,
+      "latency_ms": {
+        "p50": 12.5,
+        "p95": 17.9,
+        "p99": 21.5,
+        "max": 21.5
+      },
+      "latency_by_type": {
+        "pointerdown": {
+          "n": 30,
+          "p95": 18
+        },
+        "click": {
+          "n": 32,
+          "p95": 17.9
+        },
+        "keydown": {
+          "n": 2,
+          "p95": 8.4
+        }
+      },
+      "event_timing": {
+        "n": 893,
+        "p95": 72,
+        "max": 120,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "passage",
+      "profile": "portrait-390x844",
+      "cpu_throttle": 4,
+      "reduced_motion": true,
+      "offline": false,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "opened_by_pointer": [
+        true,
+        true,
+        true
+      ],
+      "opened_by_keyboard": true,
+      "opened_by_text_list": true,
+      "wall_s": 21.2,
+      "events": 64,
+      "latency_ms": {
+        "p50": 30.2,
+        "p95": 41.5,
+        "p99": 43.4,
+        "max": 43.4
+      },
+      "latency_by_type": {
+        "pointerdown": {
+          "n": 30,
+          "p95": 41.5
+        },
+        "click": {
+          "n": 32,
+          "p95": 41.5
+        },
+        "keydown": {
+          "n": 2,
+          "p95": 18
+        }
+      },
+      "event_timing": {
+        "n": 854,
+        "p95": 40,
+        "max": 48,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "running_animations": 0,
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "passage",
+      "profile": "ultrawide-3440x1440",
+      "cpu_throttle": 1,
+      "reduced_motion": false,
+      "offline": true,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "opened_by_pointer": [
+        true,
+        true,
+        true
+      ],
+      "opened_by_keyboard": true,
+      "opened_by_text_list": true,
+      "wall_s": 20.8,
+      "events": 64,
+      "latency_ms": {
+        "p50": 14.8,
+        "p95": 18.9,
+        "p99": 25.3,
+        "max": 25.3
+      },
+      "latency_by_type": {
+        "pointerdown": {
+          "n": 30,
+          "p95": 18.8
+        },
+        "click": {
+          "n": 32,
+          "p95": 18.9
+        },
+        "keydown": {
+          "n": 2,
+          "p95": 25.3
+        }
+      },
+      "event_timing": {
+        "n": 869,
+        "p95": 72,
+        "max": 120,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "poi",
+      "profile": "portrait-390x844",
+      "cpu_throttle": 4,
+      "reduced_motion": false,
+      "offline": false,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "threads_drawn": 7,
+      "keyboard_select": "chair",
+      "wall_s": 11.8,
+      "events": 142,
+      "latency_ms": {
+        "p50": 38.3,
+        "p95": 71.7,
+        "p99": 89.7,
+        "max": 125.6
+      },
+      "latency_by_type": {
+        "pointerdown": {
+          "n": 24,
+          "p95": 71.7
+        },
+        "pointermove": {
+          "n": 91,
+          "p95": 63.3
+        },
+        "click": {
+          "n": 18,
+          "p95": 75.3
+        },
+        "keydown": {
+          "n": 9,
+          "p95": 38.3
+        }
+      },
+      "event_timing": {
+        "n": 862,
+        "p95": 64,
+        "max": 64,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "poi",
+      "profile": "landscape-844x390",
+      "cpu_throttle": 4,
+      "reduced_motion": false,
+      "offline": false,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "threads_drawn": 7,
+      "keyboard_select": "chair",
+      "wall_s": 12.2,
+      "events": 142,
+      "latency_ms": {
+        "p50": 37.7,
+        "p95": 68,
+        "p99": 123.3,
+        "max": 153.2
+      },
+      "latency_by_type": {
+        "pointerdown": {
+          "n": 24,
+          "p95": 71.9
+        },
+        "pointermove": {
+          "n": 91,
+          "p95": 66.6
+        },
+        "click": {
+          "n": 18,
+          "p95": 153.2
+        },
+        "keydown": {
+          "n": 9,
+          "p95": 32.1
+        }
+      },
+      "event_timing": {
+        "n": 869,
+        "p95": 64,
+        "max": 80,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "poi",
+      "profile": "ultrawide-3440x1440",
+      "cpu_throttle": 1,
+      "reduced_motion": false,
+      "offline": false,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "threads_drawn": 7,
+      "keyboard_select": "chair",
+      "wall_s": 10.4,
+      "events": 171,
+      "latency_ms": {
+        "p50": 13.1,
+        "p95": 26,
+        "p99": 43.4,
+        "max": 43.5
+      },
+      "latency_by_type": {
+        "pointermove": {
+          "n": 114,
+          "p95": 20.3
+        },
+        "pointerdown": {
+          "n": 24,
+          "p95": 38.7
+        },
+        "click": {
+          "n": 24,
+          "p95": 38.6
+        },
+        "keydown": {
+          "n": 9,
+          "p95": 35.8
+        }
+      },
+      "event_timing": {
+        "n": 498,
+        "p95": 88,
+        "max": 96,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "poi",
+      "profile": "portrait-390x844",
+      "cpu_throttle": 4,
+      "reduced_motion": true,
+      "offline": false,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "threads_drawn": 7,
+      "keyboard_select": "chair",
+      "wall_s": 11.1,
+      "events": 142,
+      "latency_ms": {
+        "p50": 37,
+        "p95": 45.6,
+        "p99": 53.8,
+        "max": 53.8
+      },
+      "latency_by_type": {
+        "pointerdown": {
+          "n": 24,
+          "p95": 45.5
+        },
+        "pointermove": {
+          "n": 91,
+          "p95": 45.2
+        },
+        "click": {
+          "n": 18,
+          "p95": 53.8
+        },
+        "keydown": {
+          "n": 9,
+          "p95": 20
+        }
+      },
+      "event_timing": {
+        "n": 816,
+        "p95": 48,
+        "max": 56,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "running_animations": 0,
+      "console_errors": [],
+      "failed_requests": []
+    },
+    {
+      "demo": "poi",
+      "profile": "ultrawide-3440x1440",
+      "cpu_throttle": 1,
+      "reduced_motion": false,
+      "offline": true,
+      "audit_load": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "threads_drawn": 7,
+      "keyboard_select": "chair",
+      "wall_s": 10.5,
+      "events": 171,
+      "latency_ms": {
+        "p50": 13,
+        "p95": 27.1,
+        "p99": 33.4,
+        "max": 33.8
+      },
+      "latency_by_type": {
+        "pointermove": {
+          "n": 114,
+          "p95": 20.6
+        },
+        "pointerdown": {
+          "n": 24,
+          "p95": 27.4
+        },
+        "click": {
+          "n": 24,
+          "p95": 25.4
+        },
+        "keydown": {
+          "n": 9,
+          "p95": 33.8
+        }
+      },
+      "event_timing": {
+        "n": 519,
+        "p95": 72,
+        "max": 72,
+        "note": "slow interactions only (>=16 ms), 8 ms granularity"
+      },
+      "pass_250ms_p95": true,
+      "audit_end": {
+        "tooSmall": [],
+        "overflowX": false
+      },
+      "console_errors": [],
+      "failed_requests": []
+    }
+  ]
+}

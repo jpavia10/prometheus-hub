@@ -85,8 +85,21 @@ test('real atlas: every district and pillar ID is deep-linkable', async () => {
 test('viewer wiring: URL is written on navigation and read before first paint restore', async () => {
   const viewer = await readFile(new URL('../../city-atlas/viewer.js', import.meta.url), 'utf8');
   assert.match(viewer, /import\('\.\/deep-link\.mjs'\)/);
-  assert.match(viewer, /pushState\(n,'',url\)/);
+  assert.match(viewer, /pushState\(n,'',historyUrl\(url\)\)/);
+  assert.match(viewer, /replaceState\(historyState\(\),'',historyUrl\(\)\)/);
   assert.match(viewer, /parseSearch\(location\.search,atlas\)/);
   const sw = await readFile(new URL('../../sw.js', import.meta.url), 'utf8');
   assert.ok(sw.includes('"./city-atlas/deep-link.mjs"'), 'deep-link module is precached for offline refresh');
+});
+
+import {historyUrl} from "../../city-atlas/deep-link.mjs";
+test("history retains the actual lab or production document despite base href",()=>{
+ const base="https://example.test/prometheus-hub/";
+ for(const path of ["/prometheus-hub/","/prometheus-hub/index.html","/prometheus-hub/lab/integration/"]){
+  const query="?arrival=skip&place=acropolis&pillar=athenaeum&entry=1";
+  assert.equal(new URL(historyUrl(path,query),base).pathname,path);
+  assert.equal(new URL(historyUrl(path,""),base).pathname,path);
+ }
+ assert.throws(()=>historyUrl("//elsewhere.example/",""));
+ assert.throws(()=>historyUrl("/safe/","https://elsewhere.example"));
 });

@@ -102,7 +102,7 @@
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
 
-    function step(dt) {
+    function step(dt, still = false) {
       if (cam.mode === "walk") {
         const sp = 10 * dt;
         const fw = new THREE.Vector3(-Math.sin(cam.yaw), 0, -Math.cos(cam.yaw));
@@ -118,7 +118,7 @@
         camera.position.copy(cam.walkPos);
         camera.lookAt(cam.walkPos.x - Math.sin(cam.yaw) * Math.cos(cam.pitch), cam.walkPos.y + Math.sin(cam.pitch), cam.walkPos.z - Math.cos(cam.yaw) * Math.cos(cam.pitch));
       } else {
-        const alpha = 1 - Math.exp(-8.5 * Math.max(0.008, dt));     // the same glide at any frame rate (Gemini v19)
+        const alpha = still ? 1 : 1 - Math.exp(-8.5 * Math.max(0.008, dt));     // the same glide at any frame rate (Gemini v19)
         cam.target.lerp(cam.dTarget, alpha);
         cam.sph.radius += (cam.dSph.radius - cam.sph.radius) * alpha;
         cam.sph.phi += (cam.dSph.phi - cam.sph.phi) * alpha;

@@ -100,6 +100,8 @@
   }
   app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
+  if (location.hash === "#po-nform") switchTab("ballot");
+
   function emitStore() {
     window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar: "polis", k: "watches" } }));
   }

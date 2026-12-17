@@ -1,0 +1,2162 @@
+{
+  "schema": "prometheus.interiors.art/1",
+  "generator": "OpenAI image generation, one landscape PNG per destination. No private reference images.",
+  "transforms": {
+    "original": "Unmodified native PNG, retained separately.",
+    "archivalEnlargement": "ImageMagick RGB linear-light Lanczos resize to 8192 x 4096, sRGB PNG24, strip metadata, depth 8, compression level 3. Interpolated detail.",
+    "runtime": "Native raster converted to WebP quality 86, method 5. Low version resized directly from native to 896 x 448, quality 78, method 5. Metadata stripped. Phone version resized from the native PNG to 1280 x 640 with ImageMagick, WebP quality 83, method 5, metadata stripped."
+  },
+  "tool": "Version: ImageMagick 7.1.1-43 Q16 x86_64 22550 https://imagemagick.org",
+  "storage": "Private owner archive, Prometheus Interiors V4.1, by district. Match by destination, filename and SHA-256.",
+  "geometry": "Logical 1774 by 887. Object positions in the room registry. Visual cues in the Worlds mask asset. Authored by eye, no inferred physical depth.",
+  "plates": [
+    {
+      "id": "academia",
+      "district": "acropolis",
+      "title": "The bridge lesson",
+      "original": {
+        "name": "academia-original.png",
+        "size": 3166047,
+        "sha256": "3cd49fafde97494e8ca67cf4703da60376536bf737d61213b19035b8013522c0",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "academia-8192.png",
+        "size": 34623480,
+        "sha256": "fc26c888d0a0a37e6f0c76207e9c8f5f2e914ee67c04ccb48b253a3952ff9a3c",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "fea01ec5713f247d1779ba9d1d8f60295d2ec5e2c7f9196b04457b8118983451.webp",
+          "quality": "low",
+          "size": 90992,
+          "sha256": "fea01ec5713f247d1779ba9d1d8f60295d2ec5e2c7f9196b04457b8118983451",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "695d3eacbf86be6005e20c0bcb752e69b992587da39d824977bfe1040f5004c7.webp",
+          "quality": "standard",
+          "size": 203160,
+          "sha256": "695d3eacbf86be6005e20c0bcb752e69b992587da39d824977bfe1040f5004c7",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "40e334f3368519a085ebf73765f537536850ca669bad02b1cab677d410328038.webp",
+          "quality": "high",
+          "size": 401352,
+          "sha256": "40e334f3368519a085ebf73765f537536850ca669bad02b1cab677d410328038",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-academia@1"
+    },
+    {
+      "id": "aegis",
+      "district": "civic-forum",
+      "title": "The sun seal",
+      "original": {
+        "name": "aegis-original.png",
+        "size": 3354959,
+        "sha256": "a89ef16ed3f58868aeed516b3847613dbf4f9afbbcef77d4459542cd0bb0d2e0",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "aegis-8192.png",
+        "size": 36078816,
+        "sha256": "2dafc941cea875c1a2bd34f7c46c126cf34081f4d53da0e44a0e2bc9f8f0947e",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "ba76e7e8b880a059db15fe460e382d8eb7519352cf7406c40afc40ba88480974.webp",
+          "quality": "low",
+          "size": 93556,
+          "sha256": "ba76e7e8b880a059db15fe460e382d8eb7519352cf7406c40afc40ba88480974",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "9564719cbcc4f0f936905314337bd7caaf33e48670d48992b8540d608864840a.webp",
+          "quality": "standard",
+          "size": 220552,
+          "sha256": "9564719cbcc4f0f936905314337bd7caaf33e48670d48992b8540d608864840a",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "9b5f8c1d2138eb59c7d79ab06ff7cdd26d360a31406c031bdb3d5b7f5ca55eaa.webp",
+          "quality": "high",
+          "size": 435774,
+          "sha256": "9b5f8c1d2138eb59c7d79ab06ff7cdd26d360a31406c031bdb3d5b7f5ca55eaa",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-aegis@1"
+    },
+    {
+      "id": "aesthetica",
+      "district": "acropolis",
+      "title": "The tessera workshop",
+      "original": {
+        "name": "aesthetica-original.png",
+        "size": 3430385,
+        "sha256": "541e2b2ba3b7f38255ff77fa8adddc23b1c26c06cc8a2d5586512e642bf38215",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "aesthetica-8192.png",
+        "size": 38209487,
+        "sha256": "27949c161daa691812d76b2fed0583a70dbfdd2943a39c9afb5eec09f50c7c54",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "784d83a28286c61b2eee19c82081610763d034fd056b0a10cd6d75688b4eec2b.webp",
+          "quality": "low",
+          "size": 111112,
+          "sha256": "784d83a28286c61b2eee19c82081610763d034fd056b0a10cd6d75688b4eec2b",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "e623f28fd1ed5e5ccfd4aea414cf8d92b8af25cd6edfc67d1a2a82775040d036.webp",
+          "quality": "standard",
+          "size": 251618,
+          "sha256": "e623f28fd1ed5e5ccfd4aea414cf8d92b8af25cd6edfc67d1a2a82775040d036",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "443ed1c4511628a501eb75d2b58dd9bed955feea500e91015c9422c9d0f5efe4.webp",
+          "quality": "high",
+          "size": 483312,
+          "sha256": "443ed1c4511628a501eb75d2b58dd9bed955feea500e91015c9422c9d0f5efe4",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-aesthetica@1"
+    },
+    {
+      "id": "aether",
+      "district": "sanctum",
+      "title": "The wind chamber",
+      "original": {
+        "name": "aether-original.png",
+        "size": 3337317,
+        "sha256": "3254b5d2f34b1b74fe47a05c7fb65d124285e64bb08087852a0bdb28ffe2c1be",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "aether-8192.png",
+        "size": 36768766,
+        "sha256": "9da8cd43a3b65a53f69fd2f71edee884e08d0eb8eefb11e1b70a7345b55f4e4a",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "a57aa16df800e02fe541b66d502292908d7d6e56c7619bfdaef635b969eaa1f5.webp",
+          "quality": "low",
+          "size": 102666,
+          "sha256": "a57aa16df800e02fe541b66d502292908d7d6e56c7619bfdaef635b969eaa1f5",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "a65df19ed6cf1f300e5ea57d219a9b3762985acc5892fbc3c762ae474683e8de.webp",
+          "quality": "standard",
+          "size": 232284,
+          "sha256": "a65df19ed6cf1f300e5ea57d219a9b3762985acc5892fbc3c762ae474683e8de",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "d5a0cc3ee29c2e3f3d566cf48268c4e02749022090e1ef45e4a9288cd03ed74e.webp",
+          "quality": "high",
+          "size": 445860,
+          "sha256": "d5a0cc3ee29c2e3f3d566cf48268c4e02749022090e1ef45e4a9288cd03ed74e",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-aether@1"
+    },
+    {
+      "id": "ambrosia",
+      "district": "hearth-district",
+      "title": "The bread oven",
+      "original": {
+        "name": "ambrosia-original.png",
+        "size": 3133565,
+        "sha256": "aa78e4884c9e79ab12db7308d6e6ca95fade8307b445012149415b274699340c",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "ambrosia-8192.png",
+        "size": 35123000,
+        "sha256": "4d4e95f30e4b0d744c2ee61c758083d5cef8e79c63ceea810e32450cee1618a0",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "7ed3a7647d380c92f9bc63d014fd43b331a85a7d9686988555dc080f9a84767a.webp",
+          "quality": "low",
+          "size": 96164,
+          "sha256": "7ed3a7647d380c92f9bc63d014fd43b331a85a7d9686988555dc080f9a84767a",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "c76466aaadae5213c07a940092d758efc3654a5620fe99ad551763e68fa55239.webp",
+          "quality": "standard",
+          "size": 215684,
+          "sha256": "c76466aaadae5213c07a940092d758efc3654a5620fe99ad551763e68fa55239",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "e64e081abc0bb9ee46c24504663c9735116c224754f74db25752b3d064d69537.webp",
+          "quality": "high",
+          "size": 409996,
+          "sha256": "e64e081abc0bb9ee46c24504663c9735116c224754f74db25752b3d064d69537",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-ambrosia@1"
+    },
+    {
+      "id": "apollo",
+      "district": "old-town",
+      "title": "The thermal court",
+      "original": {
+        "name": "apollo-original.png",
+        "size": 3021603,
+        "sha256": "bb7c35b4db8ed6f055a27d1f5b45e4b0f2a9c3928f819798642ed2bb17e8fbf1",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "apollo-8192.png",
+        "size": 33096411,
+        "sha256": "ef5f40a0cc385980dca598d583b72b74bacfe1c1b297173bebc1324ac7aeda50",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "dcf63e00bcc20d98d1e780cc1e0d4df0e24b45b08ee15e5185d55f687218d94c.webp",
+          "quality": "low",
+          "size": 82008,
+          "sha256": "dcf63e00bcc20d98d1e780cc1e0d4df0e24b45b08ee15e5185d55f687218d94c",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "c91a90ceb873c6aa3f65ee605ac2240b75c72e605c2af8e460b04ab458e5f7eb.webp",
+          "quality": "standard",
+          "size": 184968,
+          "sha256": "c91a90ceb873c6aa3f65ee605ac2240b75c72e605c2af8e460b04ab458e5f7eb",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "a291457db62c535a33d5b91b101d9d1cc5eea6275dfc73d744edc27d05adfe9d.webp",
+          "quality": "high",
+          "size": 347746,
+          "sha256": "a291457db62c535a33d5b91b101d9d1cc5eea6275dfc73d744edc27d05adfe9d",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-apollo@1"
+    },
+    {
+      "id": "archimedes",
+      "district": "acropolis",
+      "title": "The lifting mill",
+      "original": {
+        "name": "archimedes-original.png",
+        "size": 3289038,
+        "sha256": "5852f93ed62baebb3b3fe131e19368521aba0ce3cb4e35bba20b0518ca8fd186",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "archimedes-8192.png",
+        "size": 36319330,
+        "sha256": "dbf1c9aefa939af78c4f9f4442c647e0be93ab9b2883cc83a3d7de0127510f4b",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "179002ea0ebec50366b23f645f548594997e04b43a73753d90ca987741081097.webp",
+          "quality": "low",
+          "size": 100542,
+          "sha256": "179002ea0ebec50366b23f645f548594997e04b43a73753d90ca987741081097",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "52ac863090328945ec323f78e9155107b73f6a5ba8cb51d6803d1b3071b2718b.webp",
+          "quality": "standard",
+          "size": 226760,
+          "sha256": "52ac863090328945ec323f78e9155107b73f6a5ba8cb51d6803d1b3071b2718b",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "973c35fb474420b42dd81b88db2868e17cb107c407f8d6165b039a610ae25115.webp",
+          "quality": "high",
+          "size": 446876,
+          "sha256": "973c35fb474420b42dd81b88db2868e17cb107c407f8d6165b039a610ae25115",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-archimedes@1"
+    },
+    {
+      "id": "argus",
+      "district": "old-town",
+      "title": "The portrait arcade",
+      "original": {
+        "name": "argus-original.png",
+        "size": 3134978,
+        "sha256": "390fa1c264eae4742c133697552275da86d030db4ea813741ab63edfbc7b5f13",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "argus-8192.png",
+        "size": 36013997,
+        "sha256": "38f986ad0bbaf767f8dbd0140abb96b2b02f459f3963d1f649d417cfdbfcdbc7",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "b2cc3f9c557c77cdc33f712c113c15dec8156ea00e5710f549299252a60c22ee.webp",
+          "quality": "low",
+          "size": 99938,
+          "sha256": "b2cc3f9c557c77cdc33f712c113c15dec8156ea00e5710f549299252a60c22ee",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "c0b2b26cd142aaec70053ead5e665b9a1bd71f5fe4f4d7ac42d2b16a63ff67e1.webp",
+          "quality": "standard",
+          "size": 223862,
+          "sha256": "c0b2b26cd142aaec70053ead5e665b9a1bd71f5fe4f4d7ac42d2b16a63ff67e1",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "8932006d0046cb6c960ffefdb011c4c93461a901280c2a60bea6818ca77b3c6c.webp",
+          "quality": "high",
+          "size": 427628,
+          "sha256": "8932006d0046cb6c960ffefdb011c4c93461a901280c2a60bea6818ca77b3c6c",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-argus@1"
+    },
+    {
+      "id": "artemis",
+      "district": "hearth-district",
+      "title": "The stable courtyard",
+      "original": {
+        "name": "artemis-original.png",
+        "size": 3187564,
+        "sha256": "bae8a31bfb9c645f35cc62a4013c12a8c3cd0b68316d19c9170b54f066ee9e50",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "artemis-8192.png",
+        "size": 35921683,
+        "sha256": "27826027bd9fb821a2b2a2b4a0ec31b6f571f75c4c7dbae785fb87d126785690",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "5dfedd61380eada00fc4aa8f6fb339a03d3c7b9580c97551ab8193656cd2fd86.webp",
+          "quality": "low",
+          "size": 94226,
+          "sha256": "5dfedd61380eada00fc4aa8f6fb339a03d3c7b9580c97551ab8193656cd2fd86",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "12a6b1d4cbe8e8c0727cd4644c03b6de5ba06579c075642a38358dd5488ea740.webp",
+          "quality": "standard",
+          "size": 217152,
+          "sha256": "12a6b1d4cbe8e8c0727cd4644c03b6de5ba06579c075642a38358dd5488ea740",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "6b07cf524ca9020036f20ffa919476877a8cace3fde1658404f99782e948ea59.webp",
+          "quality": "high",
+          "size": 421124,
+          "sha256": "6b07cf524ca9020036f20ffa919476877a8cace3fde1658404f99782e948ea59",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-artemis@1"
+    },
+    {
+      "id": "athenaeum",
+      "district": "acropolis",
+      "title": "The question desk",
+      "original": {
+        "name": "athenaeum-original.png",
+        "size": 3141248,
+        "sha256": "e0f660ea729843ed32882ab5e5b2a00b2bd2257c2f734f14d231aa2f3acedfbd",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "athenaeum-8192.png",
+        "size": 35719751,
+        "sha256": "7237dd1a8890390a98a167ac0b105e8257424aba5f0dd78ea27eecb0a968d1a5",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "fd691dff4ff3a533b6c410d1cabf1cf56669d87b9661db4a62406e0c13ac0112.webp",
+          "quality": "low",
+          "size": 98166,
+          "sha256": "fd691dff4ff3a533b6c410d1cabf1cf56669d87b9661db4a62406e0c13ac0112",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "30ef45ea1d12de8e93826d1ce7d389d1b2329c4383600880bf38a4c694743eb8.webp",
+          "quality": "standard",
+          "size": 221628,
+          "sha256": "30ef45ea1d12de8e93826d1ce7d389d1b2329c4383600880bf38a4c694743eb8",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "aa82a69c8d54c179a618921ed2af705d4000ab7072d1de4a3462031eb1f2e563.webp",
+          "quality": "high",
+          "size": 424950,
+          "sha256": "aa82a69c8d54c179a618921ed2af705d4000ab7072d1de4a3462031eb1f2e563",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-athenaeum@1"
+    },
+    {
+      "id": "atlas",
+      "district": "foundry-quarter",
+      "title": "The paymaster’s counter",
+      "original": {
+        "name": "atlas-original.png",
+        "size": 3107226,
+        "sha256": "3286486e840746e89b5f29778715ec14fc315523b8b1f1b50ffcdcda47f3e30d",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "atlas-8192.png",
+        "size": 35623730,
+        "sha256": "4485ebeb209525d1a44006f5cb688ad2964a059989b2e50e90d0d54d01595588",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "53ba21ea44eb05920b2e1c23e78e6ab70ef5a4cfb5b846e90dc22b150467ee41.webp",
+          "quality": "low",
+          "size": 100378,
+          "sha256": "53ba21ea44eb05920b2e1c23e78e6ab70ef5a4cfb5b846e90dc22b150467ee41",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "716d6c7dced9013ddf7cd14b972dbd18c7f54fdcc4a86f24c3fc1eb48bb3f826.webp",
+          "quality": "standard",
+          "size": 224070,
+          "sha256": "716d6c7dced9013ddf7cd14b972dbd18c7f54fdcc4a86f24c3fc1eb48bb3f826",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "89c530f162484391fcc2c321044b7bd50884bf090c86f7b6a8667f4e3a4b6519.webp",
+          "quality": "high",
+          "size": 425074,
+          "sha256": "89c530f162484391fcc2c321044b7bd50884bf090c86f7b6a8667f4e3a4b6519",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-atlas@1"
+    },
+    {
+      "id": "bastion",
+      "district": "hearth-district",
+      "title": "The watch house",
+      "original": {
+        "name": "bastion-original.png",
+        "size": 3040076,
+        "sha256": "d89bfbeda08ffd61943755cd6c3e596a541595d1a858b41c4cba9e0b1b7b0113",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "bastion-8192.png",
+        "size": 33924921,
+        "sha256": "c1d91ab51c9d95d90c4dd3ca51117c0e34150f217a7195c755d400f401c4fc96",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "4e184a9a7c8f3653a55bc817032bd0ecabfe4d8bc3fc6e5a733ebb367e7645a5.webp",
+          "quality": "low",
+          "size": 76830,
+          "sha256": "4e184a9a7c8f3653a55bc817032bd0ecabfe4d8bc3fc6e5a733ebb367e7645a5",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "6e4110de5c1cd88416b577c2adc3e1666d7404896a1bc918994149940b747282.webp",
+          "quality": "standard",
+          "size": 186924,
+          "sha256": "6e4110de5c1cd88416b577c2adc3e1666d7404896a1bc918994149940b747282",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "6d2e396b88451c127e6285d8fce3d22b85af9dba1f77e557d74fd5c86044f610.webp",
+          "quality": "high",
+          "size": 383360,
+          "sha256": "6d2e396b88451c127e6285d8fce3d22b85af9dba1f77e557d74fd5c86044f610",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-bastion@1"
+    },
+    {
+      "id": "calliope",
+      "district": "theatre",
+      "title": "The poet’s loggia",
+      "original": {
+        "name": "calliope-original.png",
+        "size": 3228666,
+        "sha256": "e6808e396447d8730cd0b21784ec86b2de85f1ebb5733840814e27ed2d8bc22f",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "calliope-8192.png",
+        "size": 36943213,
+        "sha256": "e832c05205d970a4454d4483023d98e1cbaf7b72ae823e0f728be9dd7cb7626e",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "9a5baa73912c1af2cc04574836a09acd0687594ac47aff82ea0fb684d4eb61b6.webp",
+          "quality": "low",
+          "size": 100222,
+          "sha256": "9a5baa73912c1af2cc04574836a09acd0687594ac47aff82ea0fb684d4eb61b6",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "9812fb83aa2c5645daa146f1adb3ebe19843a421820804e49a1730a83443c8b3.webp",
+          "quality": "standard",
+          "size": 228454,
+          "sha256": "9812fb83aa2c5645daa146f1adb3ebe19843a421820804e49a1730a83443c8b3",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "789313e4075c6f1782eda6be998cd6b09265b9286ce4c41be808426605e79dfd.webp",
+          "quality": "high",
+          "size": 449206,
+          "sha256": "789313e4075c6f1782eda6be998cd6b09265b9286ce4c41be808426605e79dfd",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-calliope@1"
+    },
+    {
+      "id": "chronicle",
+      "district": "old-town",
+      "title": "The stair of hours",
+      "original": {
+        "name": "chronicle-original.png",
+        "size": 3247404,
+        "sha256": "bf23423a5b83d15327151ceb6a0bb1d0686e808e7bf566b970ad962a196661d6",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "chronicle-8192.png",
+        "size": 37783464,
+        "sha256": "808db671f631ce9a157fba2d80bd459d1b8ef34110075962c6d2629646c57bf8",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "321c34024fdf675374bf9b123da298d338d2d998efac72cc76a84e1da53e529b.webp",
+          "quality": "low",
+          "size": 107440,
+          "sha256": "321c34024fdf675374bf9b123da298d338d2d998efac72cc76a84e1da53e529b",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "125b992bab0a90a0b4561d02aca027058470bbf7337e5c333ea4f3484c9c5a42.webp",
+          "quality": "standard",
+          "size": 246842,
+          "sha256": "125b992bab0a90a0b4561d02aca027058470bbf7337e5c333ea4f3484c9c5a42",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "24c8537cd84556bfddea877cebf2a1e1b57b4aaaa1c53bc13aaeb4f6b02c9046.webp",
+          "quality": "high",
+          "size": 463698,
+          "sha256": "24c8537cd84556bfddea877cebf2a1e1b57b4aaaa1c53bc13aaeb4f6b02c9046",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-chronicle@1"
+    },
+    {
+      "id": "continuity",
+      "district": "civic-forum",
+      "title": "The bell chamber",
+      "original": {
+        "name": "continuity-original.png",
+        "size": 2970577,
+        "sha256": "ba59affecee621a5d8d0ad1ac6ef9004c8d965c6483bdee2d5e9fc5ab637469f",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "continuity-8192.png",
+        "size": 32496929,
+        "sha256": "71f2120f1d664db027747394de9bc6b2c0f927c6dc58914ee9a3615623ef6e5e",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "da134cbf5a137e74113668b9738a5071f1423c5f1cc1d378d9ba74c2fa3f4fec.webp",
+          "quality": "low",
+          "size": 68602,
+          "sha256": "da134cbf5a137e74113668b9738a5071f1423c5f1cc1d378d9ba74c2fa3f4fec",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "93a5a3aba92f1a84750a5ac1858d3b177bcf71bbdad930f3f1f51b9e7369ec0d.webp",
+          "quality": "standard",
+          "size": 166932,
+          "sha256": "93a5a3aba92f1a84750a5ac1858d3b177bcf71bbdad930f3f1f51b9e7369ec0d",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "5440e4a7379e82fa9673049f4239ff5fb289c3897b1aba7b11f1d776c82732d2.webp",
+          "quality": "high",
+          "size": 339112,
+          "sha256": "5440e4a7379e82fa9673049f4239ff5fb289c3897b1aba7b11f1d776c82732d2",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-continuity@1"
+    },
+    {
+      "id": "daedalus",
+      "district": "foundry-quarter",
+      "title": "The inventor’s mill",
+      "original": {
+        "name": "daedalus-original.png",
+        "size": 3089381,
+        "sha256": "b1242796afe9a4557b01e9e7a6923101d41702f14891271a735882715784ac71",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "daedalus-8192.png",
+        "size": 34661236,
+        "sha256": "34888476075a899c763ceb09a1d371589f1f5cba372035eb7cc67e877a1ea534",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "e40113944fa41f2a3ec207630af9071fcd6fc256a5c708fba5a537902de49214.webp",
+          "quality": "low",
+          "size": 92928,
+          "sha256": "e40113944fa41f2a3ec207630af9071fcd6fc256a5c708fba5a537902de49214",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "7c7967757b808867a9ad81f89a031e693d055f13a763035864375720e61dbf92.webp",
+          "quality": "standard",
+          "size": 207356,
+          "sha256": "7c7967757b808867a9ad81f89a031e693d055f13a763035864375720e61dbf92",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "901f325dc87626f22ba34881efb7a2775941fa33b491ba85e7c206123b2ae5dd.webp",
+          "quality": "high",
+          "size": 408252,
+          "sha256": "901f325dc87626f22ba34881efb7a2775941fa33b491ba85e7c206123b2ae5dd",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-daedalus@1"
+    },
+    {
+      "id": "demeter",
+      "district": "hearth-district",
+      "title": "The hillside nursery",
+      "original": {
+        "name": "demeter-original.png",
+        "size": 3581301,
+        "sha256": "b8fdd6c4ae3a8ba82217f0548ed2fec8f0fadd60fa2fcdf8855c04417d3afab1",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "demeter-8192.png",
+        "size": 39256046,
+        "sha256": "e507f33d6fe14b1d42e02b3414f61a4423d0454af00ae0af72d5c355ec13a783",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "014aee8dcdb08312615628dcd621f7ae736605a2776baeca1c6117f675c10c0f.webp",
+          "quality": "low",
+          "size": 117568,
+          "sha256": "014aee8dcdb08312615628dcd621f7ae736605a2776baeca1c6117f675c10c0f",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "1c04ac253ceca98d4451e7bb388bc8b2a3190ad5805ec3d0d3529371c95dd5d6.webp",
+          "quality": "standard",
+          "size": 266216,
+          "sha256": "1c04ac253ceca98d4451e7bb388bc8b2a3190ad5805ec3d0d3529371c95dd5d6",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "5f1b18e956c0668a06559a8a23afa84ac7cd370a436b3d5f2a3e680230ec6311.webp",
+          "quality": "high",
+          "size": 505818,
+          "sha256": "5f1b18e956c0668a06559a8a23afa84ac7cd370a436b3d5f2a3e680230ec6311",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-demeter@1"
+    },
+    {
+      "id": "dionysia",
+      "district": "theatre",
+      "title": "The velvet circle",
+      "original": {
+        "name": "dionysia-original.png",
+        "size": 3174542,
+        "sha256": "625c8603cd03b83fba4058130c46fe51d136913175f156345846c0adca3472d3",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "dionysia-8192.png",
+        "size": 36151889,
+        "sha256": "5463f0cd9ef9febafc6759390decea79af6812f4c9baf1d461055a253f07d4f5",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "91509aa98410137dc576681ff2012ca3c3eb3d99ee1763fb9b719fc07fe08e6d.webp",
+          "quality": "low",
+          "size": 94468,
+          "sha256": "91509aa98410137dc576681ff2012ca3c3eb3d99ee1763fb9b719fc07fe08e6d",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "ea0d14f39f3640736421802672c0fdff30f14a66dad0a61c782e50a7d003ed61.webp",
+          "quality": "standard",
+          "size": 217720,
+          "sha256": "ea0d14f39f3640736421802672c0fdff30f14a66dad0a61c782e50a7d003ed61",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "6bbc5aa0ba3f7ba32614963c58ad09cde8f8f69a10b2d99477865870f7b8e880.webp",
+          "quality": "high",
+          "size": 422380,
+          "sha256": "6bbc5aa0ba3f7ba32614963c58ad09cde8f8f69a10b2d99477865870f7b8e880",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-dionysia@1"
+    },
+    {
+      "id": "elysium",
+      "district": "sanctum",
+      "title": "The still garden",
+      "original": {
+        "name": "elysium-original.png",
+        "size": 3175398,
+        "sha256": "8dad7cd737e0d5c6e72aa082f2a58932ad3ad80c5d87d073e284d6d3fda1d456",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "elysium-8192.png",
+        "size": 34607993,
+        "sha256": "9a6627b561357310018b477822efc3bf425f68e99d83e802b2817982f5978c77",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "29724cf3717c209357f2913dcf61f3ce29af2f1bdea5d821c9ec66cbcc853355.webp",
+          "quality": "low",
+          "size": 87604,
+          "sha256": "29724cf3717c209357f2913dcf61f3ce29af2f1bdea5d821c9ec66cbcc853355",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "3b720c8f18feb44a8f0b60ae57ea506d342e0498979eacac71b91c585ae8d0b3.webp",
+          "quality": "standard",
+          "size": 197068,
+          "sha256": "3b720c8f18feb44a8f0b60ae57ea506d342e0498979eacac71b91c585ae8d0b3",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "00b4aa2c12367fc1b8a2c3160aff839ef30beb16018af66a84ba6677823ab1ef.webp",
+          "quality": "high",
+          "size": 389058,
+          "sha256": "00b4aa2c12367fc1b8a2c3160aff839ef30beb16018af66a84ba6677823ab1ef",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-elysium@1"
+    },
+    {
+      "id": "forge",
+      "district": "foundry-quarter",
+      "title": "The iron vine",
+      "original": {
+        "name": "forge-original.png",
+        "size": 3008291,
+        "sha256": "4fee8ed429303916e483ce0b28b707f62a68d12ea02f97d2f51cb6fe31db4b0d",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "forge-8192.png",
+        "size": 33919029,
+        "sha256": "dd3ca72d0f87469daec35e4968347794dd90a5606b1f37b2926f94ac17d3a86b",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "5e5139f40f5d1a1ccad60482d238ce90c61251b998d9caa433660c2d237acf71.webp",
+          "quality": "low",
+          "size": 87188,
+          "sha256": "5e5139f40f5d1a1ccad60482d238ce90c61251b998d9caa433660c2d237acf71",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "d7d92ad4a6e89804d6726f57dcd3b4292d29eab6f78a2138446200e0516a72f3.webp",
+          "quality": "standard",
+          "size": 197792,
+          "sha256": "d7d92ad4a6e89804d6726f57dcd3b4292d29eab6f78a2138446200e0516a72f3",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "616ed2ba0c552e436ca60ab2e67926fb5dc93acce66762f28b0c4b5d2be01981.webp",
+          "quality": "high",
+          "size": 381178,
+          "sha256": "616ed2ba0c552e436ca60ab2e67926fb5dc93acce66762f28b0c4b5d2be01981",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-forge@1"
+    },
+    {
+      "id": "foundry",
+      "district": "foundry-quarter",
+      "title": "The shipwright’s loft",
+      "original": {
+        "name": "foundry-original.png",
+        "size": 3161773,
+        "sha256": "527feae1063be3b7098f5acc6b98971d920d43c34b54d1fdeea2056abd4fcfcb",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "foundry-8192.png",
+        "size": 35596286,
+        "sha256": "32949d9ebbec3208714d7e945bc8bb41e8ce0480ba73242ecfd25a713599452a",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "8fd33bc85e63b260a39432778d12432dd3d6ac600d9191bc5f8ff64b91ada3be.webp",
+          "quality": "low",
+          "size": 100934,
+          "sha256": "8fd33bc85e63b260a39432778d12432dd3d6ac600d9191bc5f8ff64b91ada3be",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "8f15a4b1469d42327a3f3fe28088f28a485bd3d5a31cca345b85a9eb99518571.webp",
+          "quality": "standard",
+          "size": 224700,
+          "sha256": "8f15a4b1469d42327a3f3fe28088f28a485bd3d5a31cca345b85a9eb99518571",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "fe00faa786e7a6b532c013ead542bfe40754ff764854f85ec46bea5927f15607.webp",
+          "quality": "high",
+          "size": 430110,
+          "sha256": "fe00faa786e7a6b532c013ead542bfe40754ff764854f85ec46bea5927f15607",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-foundry@1"
+    },
+    {
+      "id": "games",
+      "district": "theatre",
+      "title": "The games loggia",
+      "original": {
+        "name": "games-original.png",
+        "size": 3067624,
+        "sha256": "8fb4d10f51bc43cc0549fd282d09217f951c101ad4c69a07a19db52483d41f11",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "games-8192.png",
+        "size": 34855662,
+        "sha256": "4ba0acb8bd173be7bf01d0fcb7593fff91c7622004c7e331436d06a70f7917b2",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "f0c9ac78503a07cae7f9b8135d24094cb3eba0cfe5dd0d7ad92d9d12e826e461.webp",
+          "quality": "low",
+          "size": 95152,
+          "sha256": "f0c9ac78503a07cae7f9b8135d24094cb3eba0cfe5dd0d7ad92d9d12e826e461",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "3f675300dd0500f01f3ed4bd7189bce4d11336239620c4b81d74420a43ac1335.webp",
+          "quality": "standard",
+          "size": 209442,
+          "sha256": "3f675300dd0500f01f3ed4bd7189bce4d11336239620c4b81d74420a43ac1335",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "fc98d82311d68f4ea27ef832d287b7322e43f633d62cdf51c55f44b783a37906.webp",
+          "quality": "high",
+          "size": 400188,
+          "sha256": "fc98d82311d68f4ea27ef832d287b7322e43f633d62cdf51c55f44b783a37906",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-games@1"
+    },
+    {
+      "id": "garage",
+      "district": "hearth-district",
+      "title": "The wheelwright",
+      "original": {
+        "name": "garage-original.png",
+        "size": 3202811,
+        "sha256": "450425023d88a504614209f10a7d71841fc9f34ea0ca3ab503ab64eca6adb459",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "garage-8192.png",
+        "size": 36335588,
+        "sha256": "51a97a2d324de721ddac6599d2488b552c59c846f132f41e778ac1e1dfe58d29",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "503364b938b3aeeff61adae61ea14ab2c3774e388e1e2f896cca8ba7ee1cfdea.webp",
+          "quality": "low",
+          "size": 104126,
+          "sha256": "503364b938b3aeeff61adae61ea14ab2c3774e388e1e2f896cca8ba7ee1cfdea",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "59751d9a33aba38df85b8b3197d85b9139768006a0852e030b49cc7394775097.webp",
+          "quality": "standard",
+          "size": 232518,
+          "sha256": "59751d9a33aba38df85b8b3197d85b9139768006a0852e030b49cc7394775097",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "29bc87b35265fcab66c39d08f5182fc50ba8c34942dc6464c34823c5317c0752.webp",
+          "quality": "high",
+          "size": 444766,
+          "sha256": "29bc87b35265fcab66c39d08f5182fc50ba8c34942dc6464c34823c5317c0752",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-garage@1"
+    },
+    {
+      "id": "hearth",
+      "district": "hearth-district",
+      "title": "The miniature house",
+      "original": {
+        "name": "hearth-original.png",
+        "size": 3126763,
+        "sha256": "9350f87fc216a3e00a0c3e89cfb3d0799cb171f5cf20f3a924b6fc676625287e",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "hearth-8192.png",
+        "size": 34758301,
+        "sha256": "849202eb8d80696967284dbde2f37c9fbf6444d76dc8f9b42084dbbb87c59bcc",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "73a9492cb26bb695742e48f980b262937c5b5fbbcc85ba63ace61f0704d1e299.webp",
+          "quality": "low",
+          "size": 84698,
+          "sha256": "73a9492cb26bb695742e48f980b262937c5b5fbbcc85ba63ace61f0704d1e299",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "30c1bc55943e63c6b081e234429c7625d356a5bf2623e4daedeeff0bb9a9be3a.webp",
+          "quality": "standard",
+          "size": 197264,
+          "sha256": "30c1bc55943e63c6b081e234429c7625d356a5bf2623e4daedeeff0bb9a9be3a",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "f786c7a4f725061ec3d3c0c8af55a85896bd4174b1bdd9e615ec41a3e0269f92.webp",
+          "quality": "high",
+          "size": 398168,
+          "sha256": "f786c7a4f725061ec3d3c0c8af55a85896bd4174b1bdd9e615ec41a3e0269f92",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-hearth@1"
+    },
+    {
+      "id": "hermes",
+      "district": "agora",
+      "title": "The dispatch house",
+      "original": {
+        "name": "hermes-original.png",
+        "size": 3229342,
+        "sha256": "12097ac4bd9edf68d8ed7344d55205d8f71e10da15e5745e44b3e7c8f1d62cac",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "hermes-8192.png",
+        "size": 36847267,
+        "sha256": "623e50ef26c658cd0ab2d91ca0563074326a636c7e0316cc695221acbd0b0cf0",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "59ffef560919b2e61251d5dd0becfe6a5d56123b0079019776a45f5348efdb4e.webp",
+          "quality": "low",
+          "size": 103972,
+          "sha256": "59ffef560919b2e61251d5dd0becfe6a5d56123b0079019776a45f5348efdb4e",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "01da4d39287d625e1d5b595810c8e89125f4df9b421481c8c47b5c80470e3ad9.webp",
+          "quality": "standard",
+          "size": 229872,
+          "sha256": "01da4d39287d625e1d5b595810c8e89125f4df9b421481c8c47b5c80470e3ad9",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "b3c4f61f6e507099f167622212a44105f45aeda72d8404754098b1cbbf8e0a36.webp",
+          "quality": "high",
+          "size": 447524,
+          "sha256": "b3c4f61f6e507099f167622212a44105f45aeda72d8404754098b1cbbf8e0a36",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-hermes@1"
+    },
+    {
+      "id": "icarus",
+      "district": "harbor",
+      "title": "The signal tower",
+      "original": {
+        "name": "icarus-original.png",
+        "size": 3044011,
+        "sha256": "6082e72a9ce915e10a11dee3b2a8782a6e45e16ecdd70e95fa06742f1491d277",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "icarus-8192.png",
+        "size": 34126811,
+        "sha256": "9bb485f640ded81382baaaa7581f7c970ddc10b0d1bf49035d7bd3552ffad84b",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "c784e75d505fa41755694ee789b1a15cdf184f8df804e8b30a0061310af2e666.webp",
+          "quality": "low",
+          "size": 82942,
+          "sha256": "c784e75d505fa41755694ee789b1a15cdf184f8df804e8b30a0061310af2e666",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "4f1887553d68e3ff8caabeed51e8386d14e4a3862af0df6562840f3971de48e7.webp",
+          "quality": "standard",
+          "size": 191126,
+          "sha256": "4f1887553d68e3ff8caabeed51e8386d14e4a3862af0df6562840f3971de48e7",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "d2aaf43c0ebf3cc0d334902b1726f8c70473fac6b51044aca90f6e4ccc2123ff.webp",
+          "quality": "high",
+          "size": 367896,
+          "sha256": "d2aaf43c0ebf3cc0d334902b1726f8c70473fac6b51044aca90f6e4ccc2123ff",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-icarus@1"
+    },
+    {
+      "id": "iris",
+      "district": "foundry-quarter",
+      "title": "The harbor painter",
+      "original": {
+        "name": "iris-original.png",
+        "size": 3137735,
+        "sha256": "b92ddca986b4d4339dcb592b44be4444697f6c6f599300794ba5474df99b82a7",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "iris-8192.png",
+        "size": 35402794,
+        "sha256": "9d6d48e1044d0e7036bd97e4ae05e4af4227fdc28f9cb9ff01b754d716651d9c",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "ebed558e4eeb48a8fff3830252acce86f24a39f44ad0ed2420ac183abf31ced0.webp",
+          "quality": "low",
+          "size": 101032,
+          "sha256": "ebed558e4eeb48a8fff3830252acce86f24a39f44ad0ed2420ac183abf31ced0",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "69e6b40e079e98d410ffcade6eb568e0d968c1459529f7b26e8f1385d275ddd3.webp",
+          "quality": "standard",
+          "size": 224036,
+          "sha256": "69e6b40e079e98d410ffcade6eb568e0d968c1459529f7b26e8f1385d275ddd3",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "ddb02c930edb83db3156fc125469ce88d5b4c66862005f2f5de0a26f916f85dc.webp",
+          "quality": "high",
+          "size": 428250,
+          "sha256": "ddb02c930edb83db3156fc125469ce88d5b4c66862005f2f5de0a26f916f85dc",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-iris@1"
+    },
+    {
+      "id": "kairos",
+      "district": "agora",
+      "title": "The hour keeper",
+      "original": {
+        "name": "kairos-original.png",
+        "size": 2916526,
+        "sha256": "300ee1dcd1aa8998cdf251a7f662b9d4bdf21f5595eb7ef06539d139c1b412e9",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "kairos-8192.png",
+        "size": 33738008,
+        "sha256": "c1c6ee84c7f4ee9ceca7ec11be3a82d295ebd6dc2804e0ebcd982fdd70c15a94",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "df795e77b50dd17cea8b4f0cd2353329adbf7d923f20405ea8d62a28424a6ed0.webp",
+          "quality": "low",
+          "size": 82822,
+          "sha256": "df795e77b50dd17cea8b4f0cd2353329adbf7d923f20405ea8d62a28424a6ed0",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "57beaa4cb8fad82021ea7e49e872674c1987e11c3b8e9e5b611de26656d69145.webp",
+          "quality": "standard",
+          "size": 187740,
+          "sha256": "57beaa4cb8fad82021ea7e49e872674c1987e11c3b8e9e5b611de26656d69145",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "0e2e5114cab296c91f005fd1177c066c6c37553ae269e2ee175f31816ebad1bf.webp",
+          "quality": "high",
+          "size": 351592,
+          "sha256": "0e2e5114cab296c91f005fd1177c066c6c37553ae269e2ee175f31816ebad1bf",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-kairos@1"
+    },
+    {
+      "id": "kin",
+      "district": "old-town",
+      "title": "The jacaranda court",
+      "original": {
+        "name": "kin-original.png",
+        "size": 3469508,
+        "sha256": "2099719a1f35b27436578039d633bcd0a9bba9aeaf9256fb882cd2733bd50d43",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "kin-8192.png",
+        "size": 38631397,
+        "sha256": "2e1bc00ef17756fb2f9f33e24fa9b55c338e42f502623607f100047d6ec1361f",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "570a2301a554ad0a77abca296639a37fd8810139d1eb5a443450a4481cfba409.webp",
+          "quality": "low",
+          "size": 111318,
+          "sha256": "570a2301a554ad0a77abca296639a37fd8810139d1eb5a443450a4481cfba409",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "d3c5aac9c951c26d5b27ddbf7b8b9f9d451fdcfde9c63f08f1886bed1a893deb.webp",
+          "quality": "standard",
+          "size": 257232,
+          "sha256": "d3c5aac9c951c26d5b27ddbf7b8b9f9d451fdcfde9c63f08f1886bed1a893deb",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "cc4056f533a7ad13c5e223e0899d6a5e1b64aa210fed8eca21a46a6c2c501325.webp",
+          "quality": "high",
+          "size": 503340,
+          "sha256": "cc4056f533a7ad13c5e223e0899d6a5e1b64aa210fed8eca21a46a6c2c501325",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-kin@1"
+    },
+    {
+      "id": "midas",
+      "district": "harbor",
+      "title": "The laurel doors",
+      "original": {
+        "name": "midas-original.png",
+        "size": 2894829,
+        "sha256": "61cbfff66690285f611a0cce68c0da293acbbb1b1a9b8f4460076d67a42b6207",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "midas-8192.png",
+        "size": 31751877,
+        "sha256": "4219ac3605e9992c5dcbcdaf95fb1d82e72c5bbd25356b42f9f13bb885cd0574",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "ea39fc66e0902f5f8da272f6bd54073a478e046b523d262ba356c7b4ab81a2c0.webp",
+          "quality": "low",
+          "size": 69394,
+          "sha256": "ea39fc66e0902f5f8da272f6bd54073a478e046b523d262ba356c7b4ab81a2c0",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "ccd0147f43311d155179dfcea9445ddcf37755e400880abd74284a6df98ad43e.webp",
+          "quality": "standard",
+          "size": 164972,
+          "sha256": "ccd0147f43311d155179dfcea9445ddcf37755e400880abd74284a6df98ad43e",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "d6c6bd97e809f591b3409cb0d79431e182cc625a85f429dc33ab774c60f4aa19.webp",
+          "quality": "high",
+          "size": 323648,
+          "sha256": "d6c6bd97e809f591b3409cb0d79431e182cc625a85f429dc33ab774c60f4aa19",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-midas@1"
+    },
+    {
+      "id": "mythos",
+      "district": "theatre",
+      "title": "The world in miniature",
+      "original": {
+        "name": "mythos-original.png",
+        "size": 2935522,
+        "sha256": "ddd8b77f8f01babfb2eb53a59dbaa31c4e9bf59eb184fabbf54fc3520f5b0539",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "mythos-8192.png",
+        "size": 33620814,
+        "sha256": "9a8ce8b8a579edcaaccb68d768fa227f37edcedd971eb7f220e550784f06db8d",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "93202deabf1fa777253c627b2d75cea97ab0ed32d9070b81285e6998806a8b22.webp",
+          "quality": "low",
+          "size": 77022,
+          "sha256": "93202deabf1fa777253c627b2d75cea97ab0ed32d9070b81285e6998806a8b22",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "7b4c6558bc20bfe5cadb69a66ebfa8d5c96e71950b5acdfa9d205a43a499ce84.webp",
+          "quality": "standard",
+          "size": 187192,
+          "sha256": "7b4c6558bc20bfe5cadb69a66ebfa8d5c96e71950b5acdfa9d205a43a499ce84",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "86d4afc47fa70f6b969d66448a77ee1148442eb6d46b6d2e53bdec3a7f5f9909.webp",
+          "quality": "high",
+          "size": 364456,
+          "sha256": "86d4afc47fa70f6b969d66448a77ee1148442eb6d46b6d2e53bdec3a7f5f9909",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-mythos@1"
+    },
+    {
+      "id": "observatory",
+      "district": "sanctum",
+      "title": "The meridian dome",
+      "original": {
+        "name": "observatory-original.png",
+        "size": 2759002,
+        "sha256": "691374f7ce6e3a44503fd2ecbfba7095f9bb843a437add53de3909468ab2fa99",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "observatory-8192.png",
+        "size": 31275459,
+        "sha256": "c535a1360f3f3fd9b03799662706a6d3b016d3e55850c9166833cb24a57bf869",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "bc3b7a0d141c54b1d2fd5f6ed9ad402d5baa173dcc85a7cbacb4369b9355375a.webp",
+          "quality": "low",
+          "size": 64334,
+          "sha256": "bc3b7a0d141c54b1d2fd5f6ed9ad402d5baa173dcc85a7cbacb4369b9355375a",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "ca6f188adb28938e53dd64ced262ee26829fd1b07259ba1ec33d10b0653c0e53.webp",
+          "quality": "standard",
+          "size": 153936,
+          "sha256": "ca6f188adb28938e53dd64ced262ee26829fd1b07259ba1ec33d10b0653c0e53",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "3fe432f373d87581234956d220d7d8de46d788595dd20b27c5d60206e281f6b5.webp",
+          "quality": "high",
+          "size": 295684,
+          "sha256": "3fe432f373d87581234956d220d7d8de46d788595dd20b27c5d60206e281f6b5",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-observatory@1"
+    },
+    {
+      "id": "odyssey",
+      "district": "harbor",
+      "title": "The navigator’s cabin",
+      "original": {
+        "name": "odyssey-original.png",
+        "size": 3152233,
+        "sha256": "e27c2b8e4eb48a6c6c41ca49ecc35458c1dd8b268b3e44c6ba69b5bc5d76592b",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "odyssey-8192.png",
+        "size": 36272146,
+        "sha256": "ecfb3100b7595db86be4f653fda714319a3c48d34bfba6ff0beab5d9d97cd8be",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "1c297e6b687eee75f0014216154a092adffdf4dfb9653bca3f13fb4521ddab5b.webp",
+          "quality": "low",
+          "size": 97290,
+          "sha256": "1c297e6b687eee75f0014216154a092adffdf4dfb9653bca3f13fb4521ddab5b",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "180d006eff3e52ea865ebba17a2668e35d3322db36af272188447d5437a22d65.webp",
+          "quality": "standard",
+          "size": 221554,
+          "sha256": "180d006eff3e52ea865ebba17a2668e35d3322db36af272188447d5437a22d65",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "656b647e31f5d9d211b035ce29a712ea158ac6d564bc7bdc8f1dc41db013de8b.webp",
+          "quality": "high",
+          "size": 432876,
+          "sha256": "656b647e31f5d9d211b035ce29a712ea158ac6d564bc7bdc8f1dc41db013de8b",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-odyssey@1"
+    },
+    {
+      "id": "orpheus",
+      "district": "theatre",
+      "title": "The harp terrace",
+      "original": {
+        "name": "orpheus-original.png",
+        "size": 3096589,
+        "sha256": "fe9d176b58c05fb3b50a94fe27c8834f4485ca0dfc8972cda91c717c6fb73afd",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "orpheus-8192.png",
+        "size": 35930465,
+        "sha256": "73fdbf844b2ac2d717252643df43713514d338f932611d57f2aab581107c7379",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "d55a6b3c2c8f11bcb84f95c73e7bff7f8601151f9788c234fd50521984a08faa.webp",
+          "quality": "low",
+          "size": 98556,
+          "sha256": "d55a6b3c2c8f11bcb84f95c73e7bff7f8601151f9788c234fd50521984a08faa",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "35eec3bba138610b3897ff7a78d07626f20b5a871c49d0d189151f3aab09686e.webp",
+          "quality": "standard",
+          "size": 221180,
+          "sha256": "35eec3bba138610b3897ff7a78d07626f20b5a871c49d0d189151f3aab09686e",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "b0ad3c813ced317953de479f31091eb1181324b6005bc3bcdfa2de050a3ab37d.webp",
+          "quality": "high",
+          "size": 419452,
+          "sha256": "b0ad3c813ced317953de479f31091eb1181324b6005bc3bcdfa2de050a3ab37d",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-orpheus@1"
+    },
+    {
+      "id": "piano",
+      "district": "theatre",
+      "title": "The painted keyboard",
+      "original": {
+        "name": "piano-original.png",
+        "size": 2895839,
+        "sha256": "0f5ae6d9b45f9a094cd3a1638859ed5a39a2013529af6d875b73322df50b9099",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "piano-8192.png",
+        "size": 33048972,
+        "sha256": "ed51e6e0ecfe4e5c6ab35392fdda770ca453a916321887d89d3e4b14e11a0bbc",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "89931b553b632d246b0f7499c5ef312845bdda2a31e548b03ab0d7963eb40c50.webp",
+          "quality": "low",
+          "size": 79762,
+          "sha256": "89931b553b632d246b0f7499c5ef312845bdda2a31e548b03ab0d7963eb40c50",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "db59280d1a1a64a979e3fa511dce78e790dcc35e25998bc05306a173d48ecf16.webp",
+          "quality": "standard",
+          "size": 177300,
+          "sha256": "db59280d1a1a64a979e3fa511dce78e790dcc35e25998bc05306a173d48ecf16",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "1a03c2a6384c0f0b241ddf0ee2cac36a22b92bda2083f19684259283fb4fc65d.webp",
+          "quality": "high",
+          "size": 346430,
+          "sha256": "1a03c2a6384c0f0b241ddf0ee2cac36a22b92bda2083f19684259283fb4fc65d",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-piano@1"
+    },
+    {
+      "id": "polis",
+      "district": "civic-forum",
+      "title": "The council floor",
+      "original": {
+        "name": "polis-original.png",
+        "size": 3112344,
+        "sha256": "ad6fb651193164cf5ee566156144d8259548c4250c04543e259c4b7ad742d20d",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "polis-8192.png",
+        "size": 34229216,
+        "sha256": "c776b5249001a954299aa9c90fd3c9ebcdd82632722eb2d64fd143afd66b46b3",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "10f9ee496273d122ef6e8491a8cfcb5f9fd3925fcbf0bf491d57f51704f7a274.webp",
+          "quality": "low",
+          "size": 86936,
+          "sha256": "10f9ee496273d122ef6e8491a8cfcb5f9fd3925fcbf0bf491d57f51704f7a274",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "29c042a884f645265227764e4db2d3cbe061b73b3612bcfc03beb81805e5266a.webp",
+          "quality": "standard",
+          "size": 202450,
+          "sha256": "29c042a884f645265227764e4db2d3cbe061b73b3612bcfc03beb81805e5266a",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "83a424631011db5c9aeeeca49f5b32ef4272926a0df7e221a7b02bf278fe4574.webp",
+          "quality": "high",
+          "size": 384732,
+          "sha256": "83a424631011db5c9aeeeca49f5b32ef4272926a0df7e221a7b02bf278fe4574",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-polis@1"
+    },
+    {
+      "id": "presence",
+      "district": "agora",
+      "title": "The public voice",
+      "original": {
+        "name": "presence-original.png",
+        "size": 3065738,
+        "sha256": "6376caf944ada3e84b43b8c990e244dfc53738bab50aa2a3e30d32de7e372e90",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "presence-8192.png",
+        "size": 33794277,
+        "sha256": "957ee77bdde27ec371f49928dd8eed45a1afaf5fdfbcb5c4100eb2786bc72545",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "6202d17944d3dd0cabb8cfd7d60866afb55b267afafb7c5c200c5a4543b06b9b.webp",
+          "quality": "low",
+          "size": 89674,
+          "sha256": "6202d17944d3dd0cabb8cfd7d60866afb55b267afafb7c5c200c5a4543b06b9b",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "963f38097b94a65d84c26ee0b1d795bf4c8428972c1587823771b0db814eb0f7.webp",
+          "quality": "standard",
+          "size": 200258,
+          "sha256": "963f38097b94a65d84c26ee0b1d795bf4c8428972c1587823771b0db814eb0f7",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "72b724cb2134a6279558bd67fe6f41950f34ab45af775c713aedb4c7977f3555.webp",
+          "quality": "high",
+          "size": 381928,
+          "sha256": "72b724cb2134a6279558bd67fe6f41950f34ab45af775c713aedb4c7977f3555",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-presence@1"
+    },
+    {
+      "id": "privacy",
+      "district": "civic-forum",
+      "title": "The blue gate",
+      "original": {
+        "name": "privacy-original.png",
+        "size": 3439070,
+        "sha256": "bbe8a80903e78a17fb29ee6490fbdfaff37ea61fabdd42bcb8d34db872305df4",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "privacy-8192.png",
+        "size": 38694784,
+        "sha256": "21b8aff3b5052e0d57b513b0adf37339069c699c2eb00bbabab85ee92a54232f",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "9fae92b218131c09821ba0464930c5d6d9a8543ea81c5ac7c9f5bea754a2c4b5.webp",
+          "quality": "low",
+          "size": 114386,
+          "sha256": "9fae92b218131c09821ba0464930c5d6d9a8543ea81c5ac7c9f5bea754a2c4b5",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "ed51ae545531ac1930a0bf66cf65b33903f0854d7c70cb16f67b9fe588af8a80.webp",
+          "quality": "standard",
+          "size": 255884,
+          "sha256": "ed51ae545531ac1930a0bf66cf65b33903f0854d7c70cb16f67b9fe588af8a80",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "b432f7f99a2ca5e9654d2e6c2f5733dc73c573c50e92bbdccb339639c0df4025.webp",
+          "quality": "high",
+          "size": 500380,
+          "sha256": "b432f7f99a2ca5e9654d2e6c2f5733dc73c573c50e92bbdccb339639c0df4025",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-privacy@1"
+    },
+    {
+      "id": "quartermaster",
+      "district": "harbor",
+      "title": "The receiving hall",
+      "original": {
+        "name": "quartermaster-original.png",
+        "size": 3268752,
+        "sha256": "e4391bc21c486c182fb7931c51a60a4b4cdecbc9425104b81ba43a1162d878fc",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "quartermaster-8192.png",
+        "size": 36489501,
+        "sha256": "69e4a0021c18a2c1d4c81ff3239c20c917ad051eeebd53901d017cef619cc2e1",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "4de5f2c595fa9b09bb9f00af9e706f0c7129614cea5009a28a1d5175fe1d2be1.webp",
+          "quality": "low",
+          "size": 101378,
+          "sha256": "4de5f2c595fa9b09bb9f00af9e706f0c7129614cea5009a28a1d5175fe1d2be1",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "a98197bceb51e42a7492436a28f15c4e198b89c829f6560484d3d4820d591753.webp",
+          "quality": "standard",
+          "size": 229220,
+          "sha256": "a98197bceb51e42a7492436a28f15c4e198b89c829f6560484d3d4820d591753",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "88cfd2b1a16f03dddd509208b061827ba0212834e0f10499856e7a2e39d090f7.webp",
+          "quality": "high",
+          "size": 446494,
+          "sha256": "88cfd2b1a16f03dddd509208b061827ba0212834e0f10499856e7a2e39d090f7",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-quartermaster@1"
+    },
+    {
+      "id": "records",
+      "district": "civic-forum",
+      "title": "The registry arcade",
+      "original": {
+        "name": "records-original.png",
+        "size": 3174372,
+        "sha256": "e5d432d7bd5c0b12fd32b991438bdc83ab2c7a62a0619de08e50bea778059768",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "records-8192.png",
+        "size": 36027231,
+        "sha256": "ffb638b28e2a2c2c76230676558d2f5c85353209b6147082791a08dedbcad7d4",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "27a91746da84311fb783d49e03b895f93c15a65ce5350c52b29d182cf8d52bbd.webp",
+          "quality": "low",
+          "size": 97794,
+          "sha256": "27a91746da84311fb783d49e03b895f93c15a65ce5350c52b29d182cf8d52bbd",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "964d902e3c18a2a776135d39de6991e30b3e78fd1bcba4ad5bd1a5e606ac95aa.webp",
+          "quality": "standard",
+          "size": 223152,
+          "sha256": "964d902e3c18a2a776135d39de6991e30b3e78fd1bcba4ad5bd1a5e606ac95aa",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "80dc1dae9a2c61ab9e011c3636155f303896da8adf03abd427d9042cc497ba71.webp",
+          "quality": "high",
+          "size": 433492,
+          "sha256": "80dc1dae9a2c61ab9e011c3636155f303896da8adf03abd427d9042cc497ba71",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-records@1"
+    },
+    {
+      "id": "selling",
+      "district": "agora",
+      "title": "The merchant’s stall",
+      "original": {
+        "name": "selling-original.png",
+        "size": 3207133,
+        "sha256": "3319d0c3c8b15bec853e4361109571ac49bfae9cec3f60426cb373eb2ccd9ffc",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "selling-8192.png",
+        "size": 36576267,
+        "sha256": "c11881eedc07865d49f24527e951a5b026447de7a5e4d640a2cbf3002c4e8a99",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "6304c8218f8d49a7b662264b31f877c72ca1ee5e2ea216cb3ab8b1b9927b3434.webp",
+          "quality": "low",
+          "size": 99360,
+          "sha256": "6304c8218f8d49a7b662264b31f877c72ca1ee5e2ea216cb3ab8b1b9927b3434",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "e9716577e1182cf000b2470a10d0a77123a4c17c0f0f85a35297695069a5805f.webp",
+          "quality": "standard",
+          "size": 228086,
+          "sha256": "e9716577e1182cf000b2470a10d0a77123a4c17c0f0f85a35297695069a5805f",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "d725e515f97bfa4f041023e98bb8a77255488c00c9497a757c28590dedb8fab3.webp",
+          "quality": "high",
+          "size": 443962,
+          "sha256": "d725e515f97bfa4f041023e98bb8a77255488c00c9497a757c28590dedb8fab3",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-selling@1"
+    },
+    {
+      "id": "titan",
+      "district": "harbor",
+      "title": "The bronze treasury",
+      "original": {
+        "name": "titan-original.png",
+        "size": 3053371,
+        "sha256": "68dac65e62d6f9e84b112010f7f7c5bce88630803e4686bf0cd5da4bbd938b74",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "titan-8192.png",
+        "size": 33424400,
+        "sha256": "464335573929dba3c844710f7008321d309109c9aa108974ce4a2f4fdfc8a1bb",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "9bcb64bc2d8ca1842ccbd78c59b8b463ded43120aec219a87ac07cc48163c9a3.webp",
+          "quality": "low",
+          "size": 75434,
+          "sha256": "9bcb64bc2d8ca1842ccbd78c59b8b463ded43120aec219a87ac07cc48163c9a3",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        },
+        {
+          "name": "9ee2fe3151643193c5f1f67faeb2bcfc73822d7e29412034a292c9b0ecaa94a3.webp",
+          "quality": "standard",
+          "size": 178898,
+          "sha256": "9ee2fe3151643193c5f1f67faeb2bcfc73822d7e29412034a292c9b0ecaa94a3",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 640
+        },
+        {
+          "name": "a60ae204c93c3a89865f991c924162995ed4c84f3f78d9c57d944bcb39d08deb.webp",
+          "quality": "high",
+          "size": 358496,
+          "sha256": "a60ae204c93c3a89865f991c924162995ed4c84f3f78d9c57d944bcb39d08deb",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "asset": "worlds/interior-titan@1"
+    }
+  ],
+  "cues": {
+    "quality": "standard",
+    "sha256": "cba4da94cb4a21d13def8056504cb1265fc5b23dc57d48c219f121c1d02cfe5a",
+    "bytes": 14120,
+    "url": "https://jpavia10.github.io/prometheus-media-worlds/a/cba4da94cb4a21d13def8056504cb1265fc5b23dc57d48c219f121c1d02cfe5a.json"
+  }
+}

@@ -28,3 +28,16 @@ Tracks concrete engineering assignments across Sprints 0–9. Historical queues 
 | `AGY-018` | Sprint 10 | Homework renderer in the pre-merge checks | Hydrogen | READY | — | `python3 tools/kit/render.py --check` passes in a hub-only checkout (it fails today: 8 generated files stale since 2026-11-10, Argon and Hydrogen pages never committed). The renderer never writes into Titan or Midas; pillars whose repo is not checked out keep their last rendered pages. Add the check to `checks.yml`; regenerate and commit only hub files | `docs/agents/drive/*.txt`, `HOMEWORK.md`, `data/board.json`, `data/deadlines.json` |
 | `AGY-019` | Sprint 10 | Phone performance budget for the core | Argon / Hydrogen | READY | — | Measured at 390x844 with Chrome 4x CPU throttle, before and after, numbers in `STATUS.md`: first orrery frame ≤ 2.5 s, no long task over 200 ms after it, idle orbit ≤ 8 ms a frame, page weight on first load stated. Nothing removed from the core to get there (owner: never hide or drop a pillar or feature) | — |
 | `AGY-020` | Sprint 10 | Phone-width proof: no page wider than the screen, nothing under the dock at rest | Hydrogen | READY | — | New browser proof at 360, 390 and 430 px on the core and all 25 local pillars: `scrollWidth` equals the screen width (tab strips may scroll inside themselves) and no button sits under the fixed dock on first paint. Must fail on the 2026-11-15 build (passcode chip over the dock) and pass today | Claude fixed the chip, the top bar and the orbit edge on 2026-11-16 |
+
+
+### 16 December 2026 · Astra · shared preview under review
+
+Hub #120 now pairs the opt-in root atlas with Worlds #3 at `0aab4b8c2a7828d3be75302c11cd0ad2a1b99b0c`. All 42 panoramas are in the preview. Local Chromium opened 62 actions across 26 applications in two layouts. The remaining gateways and proposed places keep their status. See `docs/architecture/V41-LIVING-CITY-REVIEW.md` for the media handoff and outstanding gates. Production, independent acceptance and physical testing remain open.
+
+### 16 December 2026 · Astra · Athenaeum question desk
+
+Under review in #120. Repeat tools/review/question_desk.py in a clean profile. Local runs passed the installed-worker offline round trip and the online reading and revision workflow at 390, 844, 1440 and 3440 px. Physical and independent review remain open.
+
+### 16 December 2026 · Astra · Theatre and fictional sky
+
+Open for integration and independent art review. See docs/architecture/V41-LIVING-CITY-REVIEW.md for the pinned R33 fixture and Theatre pixel checks. The local suite passed 586 unit tests. Verify the exact submitted revision and live media before release.
