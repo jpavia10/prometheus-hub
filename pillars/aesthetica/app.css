@@ -1,0 +1,54 @@
+/* Aesthetica · Gallery: the sequence and the collection in the shared theme; the walk is a dark wall with one lit work. */
+#app { scroll-margin-top: 84px; }
+.ae-head { padding: 14px 16px; display: grid; gap: 10px; margin-bottom: 12px; }
+.ae-head p { margin: 0; }
+.ae-hrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ae-select, .ae-title { font: inherit; color: inherit; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); border-radius: 10px; padding: 8px 10px; }
+.ae-title { font-size: 1.15rem; font-weight: 600; min-width: 0; }
+.ae-walkbtn { min-height: 46px; }
+.ae-pane { display: grid; gap: 14px; margin-top: 14px; }
+.ae-empty, .ae-chead { padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+.ae-empty p, .ae-chead p { margin: 0; }
+.ae-seq, .ae-coll { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ae-item, .ae-work { display: grid; grid-template-columns: 132px 1fr; gap: 14px; padding: 12px 14px; }
+@media (max-width: 520px) { .ae-item, .ae-work { grid-template-columns: 96px 1fr; gap: 10px; } }
+.ae-item.here { box-shadow: inset 0 0 0 1px var(--accent); }
+.ae-thumb { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #11151f; display: grid; place-items: center; text-align: center; }
+.ae-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ae-thumb img.gone { display: none; }
+.ae-n { position: absolute; left: 6px; top: 6px; min-width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; background: rgba(0, 0, 0, .65); font-size: .8rem; font-weight: 700; }
+.ae-imain { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.ae-imain b { overflow-wrap: anywhere; }
+.ae-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.ae-from { padding: 12px 14px; }
+.ae-from summary { cursor: pointer; min-height: 32px; }
+.ae-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+.ae-tile { display: grid; gap: 4px; padding: 0 0 6px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, .04); color: inherit; font: inherit; font-size: .8rem; cursor: pointer; text-align: left; }
+.ae-tile img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.ae-tile span { padding: 0 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ae-labelbox summary { cursor: pointer; min-height: 32px; font-size: .9rem; }
+.ae-label { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
+.ae-label .wide, .ae-label .ae-acts { grid-column: 1 / -1; }
+.ae-room { margin-right: 8px; }
+.ae-undo { position: fixed; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: rgba(12, 14, 24, .96); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
+/* the walk */
+body.ae-walking { overflow: hidden; }
+.ae-wall { position: fixed; inset: 0; z-index: 2147483000; background: #0d0b0a; display: grid; place-items: center; outline: none; touch-action: pan-y; }
+.ae-wall[hidden] { display: none; }
+.ae-spot { position: absolute; inset: 0; background: radial-gradient(60% 55% at 50% 42%, rgba(255, 236, 200, .13), rgba(0, 0, 0, 0) 70%); pointer-events: none; }
+.ae-pic { max-width: min(88vw, 1600px); max-height: calc(100vh - 210px); object-fit: contain; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .9), 0 0 0 10px #1b1714, 0 0 0 11px rgba(255, 255, 255, .06); transition: opacity .45s ease; }
+.ae-wall.no-label .ae-pic { max-height: calc(100vh - 110px); }
+.ae-wall.fade .ae-pic { opacity: 0; transition: none; }
+.ae-plaque { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); width: min(560px, calc(100vw - 40px)); padding: 10px 14px; border-radius: 6px; background: rgba(240, 232, 216, .94); color: #1c1712; display: grid; gap: 2px; font-size: .9rem; }
+.ae-plaque p { margin: 4px 0 0; max-height: 6.5em; overflow: auto; }
+.ae-plaque .fine { opacity: .75; }
+.ae-wall.no-label .ae-plaque { display: none; }
+.ae-wtools { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; padding: 0 12px; color: #e9e2d6; }
+.ae-count { margin: 0 8px 0 0; font-size: .85rem; opacity: .85; }
+.ae-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 72px; border: 0; border-radius: 12px; background: rgba(0, 0, 0, .35); color: #f2ece2; font-size: 2rem; cursor: pointer; }
+.ae-nav:disabled { opacity: .2; cursor: default; }
+.ae-nav.prev { left: 10px; } .ae-nav.next { right: 10px; }
+.ae-nav:focus-visible, .ae-wall .btn:focus-visible { outline: 2px solid #f2ece2; outline-offset: 2px; }
+@media (max-width: 560px) { .ae-pic { max-width: 100vw; max-height: calc(100vh - 230px); box-shadow: 0 20px 60px -20px rgba(0, 0, 0, .9); } .ae-nav { width: 40px; height: 56px; font-size: 1.6rem; background: rgba(0, 0, 0, .25); } .ae-plaque { bottom: 60px; } }
+@media (prefers-reduced-motion: reduce) { .ae-pic { transition: none; } }
+@media (pointer: coarse) { .ae-acts .btn { min-height: 44px; } }

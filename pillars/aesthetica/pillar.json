@@ -1,17 +1,76 @@
 {
   "manifest": 1,
   "id": "aesthetica",
-  "name": "Aesthetica Gallery",
-  "state": "proposed",
-  "implementationStatus": "placeholder",
+  "name": "Aesthetica · Gallery",
+  "state": "live",
   "route": "pillars/aesthetica/",
-  "mission": "Explore and curate aesthetic ideas and exhibitions.",
-  "signature": "Reserved: The gallery",
-  "owns": [],
+  "group": "mind",
+  "hue": 311,
+  "mission": "Your own exhibitions: open pictures from this device (kept in this browser, never uploaded), give each a wall label, sequence them into titled exhibitions with a statement, and walk them full screen one work at a time; the order and where each walk stopped are kept. Export carries the exhibitions and labels, never the pictures.",
+  "signature": "The mosaic wall: the current exhibition laid in tesserae, one for each work in its order, the walk's place lit.",
+  "owns": [
+    "prometheus.aesthetica.works",
+    "prometheus.aesthetica.rooms",
+    "prometheus.aesthetica.current"
+  ],
   "reads": [],
   "publishes": [],
   "search": [],
-  "commands": [],
-  "records": [],
-  "events": []
+  "commands": [
+    {
+      "id": "walk-exhibition",
+      "label": "Walk the exhibition",
+      "open": "#walk",
+      "words": [
+        "exhibition",
+        "gallery",
+        "walk",
+        "slideshow",
+        "art"
+      ]
+    },
+    {
+      "id": "add-pictures",
+      "label": "Add pictures to the gallery",
+      "open": "#open",
+      "words": [
+        "picture",
+        "pictures",
+        "photo",
+        "image",
+        "collection"
+      ]
+    },
+    {
+      "id": "sequence",
+      "label": "Sequence an exhibition",
+      "open": "#sequence",
+      "words": [
+        "sequence",
+        "order",
+        "curate",
+        "hang",
+        "label"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "collection": "work",
+      "key": "prometheus.aesthetica.works",
+      "kind": "work in the collection",
+      "title": "title"
+    },
+    {
+      "collection": "exhibition",
+      "key": "prometheus.aesthetica.rooms",
+      "kind": "exhibition",
+      "title": "title"
+    }
+  ],
+  "events": [],
+  "storage": {
+    "indexedDB": "prometheus-aesthetica",
+    "holds": "the pictures the owner opened and a small thumbnail of each, by fingerprint"
+  }
 }

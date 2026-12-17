@@ -1,12 +1,12 @@
 {
- "built": "2026-12-17T09:58:50Z",
- "checked": "2026-12-17T09:58:50Z",
+ "built": "2026-12-17T10:06:56Z",
+ "checked": "2026-12-17T10:06:56Z",
  "version": 2,
  "today": "2026-12-17",
  "sources": {
   "queues": {
-   "read": 35,
-   "of": 35
+   "read": 36,
+   "of": 36
   },
   "titan_loop": {
    "read": 5,
@@ -572,6 +572,11 @@
    "todo": 0,
    "delivered": 0,
    "by": {}
+  },
+  "Aesthetica": {
+   "todo": 0,
+   "delivered": 0,
+   "by": {}
   }
  },
  "minimum": {},
@@ -609,7 +614,8 @@
   "Archimedes",
   "Elysium",
   "Dionysia",
-  "Orpheus"
+  "Orpheus",
+  "Aesthetica"
  ],
  "tasks": [
   {

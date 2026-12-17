@@ -985,8 +985,8 @@
       "district": "acropolis",
       "formerDistrict": "Riverside Theatre Quarter",
       "description": "Explore and curate aesthetic ideas and exhibitions.",
-      "route": null,
-      "routeSource": "unassigned",
+      "route": "pillars/aesthetica/",
+      "routeSource": "V4.2 promotion (FX-20261216-CLAUDE-JOURNEYS)",
       "emblem": "Emblems/pillar-aesthetica.svg",
       "path": "M12 2 22 9l-10 13L2 9ZM2 9h20M12 2 8 9l4 13 4-13-4-7Z",
       "landmark": "Mosaic gallery",
@@ -1051,12 +1051,11 @@
       "interior": {
         "id": "interior/aesthetica",
         "image": null,
-        "firstAction": "Select a panel to enter a design collection.",
+        "firstAction": "Hang a few pictures from this device and walk them.",
         "review": {
           "status": "pending"
         }
-      },
-      "placeholderRoute": "pillars/aesthetica/"
+      }
     },
     "polis": {
       "id": "polis",

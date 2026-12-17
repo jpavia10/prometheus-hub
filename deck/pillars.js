@@ -37,6 +37,7 @@ export const PILLARS = [
   P("elysium", "Elysium · Retreat", "Elysium", "Choose a quiet painted view, set its sound and motion, and hide everything else. Nothing is scored, timed or counted.", "pillars/elysium/", 276, "lotus"),
   P("dionysia", "Dionysia · Theatre", "Dionysia", "A program of your own videos from this device, played here and resumed at the moment you left each one.", "pillars/dionysia/", 284, "film"),
   P("orpheus", "Orpheus · Music room", "Orpheus", "Your own music in your order: arrange the queue, listen, and come back to the track you chose.", "pillars/orpheus/", 259, "music"),
+  P("aesthetica", "Aesthetica · Gallery", "Aesthetica", "Hang your own pictures as exhibitions with wall labels, set their order and walk them full screen.", "pillars/aesthetica/", 311, "palette"),
   P("quartermaster", "Quartermaster · Supply & Valley Runs", "Quartermaster", "Mountain supply logistics, par-level stock, shipping supplies, and valley-run vs delivery math.", "pillars/quartermaster/", 162, "crate"),
 ];
 export const pillar = (id) => PILLARS.find((p) => p.id === id);

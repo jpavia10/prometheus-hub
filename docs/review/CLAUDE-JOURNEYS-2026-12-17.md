@@ -172,6 +172,25 @@ are kept apart: nothing here is owner-accepted yet.
 - **Not done:** reading tags other than ID3 (M4A, FLAC, OGG names come from the file name); gapless playback; a library view
   by artist or album.
 
+## 10 · Aesthetica: the gallery (eighth placeholder promoted)
+
+- **Route:** `pillars/aesthetica/`. Pictures (JPEG, PNG, WebP, GIF, AVIF; SVG refused) opened from this device stay in this
+  browser with a thumbnail (IndexedDB, by fingerprint), never uploaded; each has a wall label (title, maker, year, medium,
+  caption). Exhibitions: titled, with a statement, works hung from this device or the collection, ordered (↑ ↓), taken down
+  with undo. The walk: one work at a time on a dark wall with its label (I hides it), ← → or swipe, Home/End, Esc; full screen
+  on a phone; where it stopped is kept per exhibition ("Continue the walk at …"). Export `aesthetica-exhibitions/1` carries
+  exhibitions and labels, never pictures. Room: the peacock `#walk`, the pigment study `#open`, the loom `#sequence`.
+- **Exercised** (`tools/review/aesthetica_journey.mjs`, four synthetic pictures from ffmpeg and an SVG with a script;
+  390×844 with touch and reduced motion, 1366×900): the pigment study → `#open` (Add focused) → four added, the SVG refused →
+  a wall label saved → exhibition named "Water and Pattern", three hung, one moved → the walk from 1 of 3, next by swipe or
+  key, label hidden and shown, Esc → reload: same order, "Continue the walk at “shell-study” (2 of 3)" → the town → the
+  peacock → the walk reopens at 2 of 3 → End → a second exhibition → back → take down and undo → export (1,651 bytes, no
+  pictures) → offline: the walk opens with its picture. 0 page errors, no stray "null".
+- **Fixed while walking:** "Hang from the collection" folded shut after each picture; an exhibition not yet walked started
+  its first walk mid-way after a reorder; the label plaque showed "null" for missing fields. The same null mistake was found
+  in Archimedes' comparison (live) and Orpheus' empty queue and fixed in `e8ec56d3`; every walk now checks for it.
+- **Not done:** rooms with more than one work on a wall; zoom inside the walk.
+
 ## Next
 
-The next reserved destinations in DELIVERY order: aesthetica, daedalus, ambrosia, demeter, artemis, chronicle, one working first workflow each.
+The next reserved destinations in DELIVERY order: daedalus, ambrosia, demeter, artemis, chronicle, one working first workflow each.

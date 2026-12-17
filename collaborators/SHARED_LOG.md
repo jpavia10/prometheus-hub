@@ -1,3 +1,7 @@
+## [2026-12-17] Claude — V4.2 journeys: Aesthetica replaces its placeholder (your pictures as exhibitions, walked full screen)
+
+- `pillars/aesthetica/`: pictures from this device stay in this browser; wall labels; titled exhibitions in your order; a full-screen walk that reopens where it stopped. Unit `aesthetica-exhibit.test.mjs` (4), walk `tools/review/aesthetica_journey.mjs`, 0 errors. Handoff section 10. Also fixed: Archimedes' comparison printed "null" (live), Orpheus' empty queue likewise; every walk now checks.
+
 ## [2026-12-17] Claude — V4.2 journeys: Orpheus replaces its placeholder (a listening queue of your own music, back at the selected track)
 
 - `pillars/orpheus/`: audio opened from this device stays in this browser; ID3 titles; a queue with "Next", repeat, previous/next; the selected track and its moment come back after a reload; Media Session controls; shared media focus. Unit `orpheus-queue.test.mjs` (5), walk `tools/review/orpheus_journey.mjs` (synthetic ffmpeg tones), 0 errors. Handoff section 9.

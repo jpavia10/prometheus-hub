@@ -143,34 +143,6 @@
       "dependencies": [],
       "placeholderRoute": "pillars/artemis/",
       "implementationStatus": "placeholder"
-    },
-    {
-      "id": "aesthetica",
-      "name": "Aesthetica Gallery",
-      "shortName": "Design",
-      "what": "Explore and curate aesthetic ideas and exhibitions.",
-      "repo": "",
-      "home": "pillars/aesthetica",
-      "route": "pillars/aesthetica/",
-      "live": "",
-      "category": "mind",
-      "state": "proposed",
-      "look": "prometheus",
-      "hostingType": "local",
-      "dataOwner": "aesthetica",
-      "manifestPath": "pillars/aesthetica/pillar.json",
-      "visualIdentity": {
-        "hue": 311,
-        "icon": "palette",
-        "look": "prometheus"
-      },
-      "signatureComponent": "pillars/aesthetica/stage.js",
-      "searchEnabled": false,
-      "eventPublishingEnabled": false,
-      "protectionLevel": "private_local",
-      "dependencies": [],
-      "placeholderRoute": "pillars/aesthetica/",
-      "implementationStatus": "placeholder"
     }
   ],
   "promoted": [
@@ -229,6 +201,14 @@
       "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
       "to": "pillars.json + deck/pillars.js",
       "firstWorkflow": "Arrange a listening queue, play local audio and return to the selected track."
+    },
+    {
+      "id": "aesthetica",
+      "date": "2026-12-17",
+      "by": "claude",
+      "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
+      "to": "pillars.json + deck/pillars.js",
+      "firstWorkflow": "Sequence a local exhibition, walk it full-screen and reopen the saved order."
     }
   ]
 }
