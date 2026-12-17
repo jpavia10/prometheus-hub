@@ -1,0 +1,35 @@
+name: Hermes reply desk proof
+on:
+  pull_request:
+    paths:
+      - 'pillars/hermes/**'
+      - 'proofs/unit/hermes-reply-desk.test.mjs'
+      - 'tools/review/hermes_reply_desk.py'
+      - '.github/workflows/hermes-reply-desk.yml'
+permissions:
+  contents: read
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test proofs/unit/hermes-reply-desk.test.mjs
+      - run: pip install --quiet playwright && python -m playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8380 --bind 127.0.0.1 >/tmp/hermes-reply.log 2>&1 &
+          for i in $(seq 1 50); do curl -fsS http://127.0.0.1:8380/ >/dev/null && break; sleep 0.2; done
+          python3 tools/review/hermes_reply_desk.py http://127.0.0.1:8380/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hermes-reply-browser-proof
+          path: hermes-reply-proof/
+          if-no-files-found: ignore
+          retention-days: 7

@@ -1,0 +1,32 @@
+name: Kin workspace synthetic proof
+on:
+  pull_request:
+    paths:
+      - 'pillars/kin/workspaces.*'
+      - 'pillars/kin/index.html'
+      - 'pillars/kin/app.js'
+      - 'tools/review/kin_workspaces.py'
+      - '.github/workflows/kin-workspaces.yml'
+permissions:
+  contents: read
+jobs:
+  modes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet playwright && python -m playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8392 --bind 127.0.0.1 >/tmp/kin-workspaces.log 2>&1 &
+          for i in $(seq 1 50); do curl -fsS http://127.0.0.1:8392/ >/dev/null && break; sleep 0.2; done
+          python3 tools/review/kin_workspaces.py http://127.0.0.1:8392/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kin-workspace-synthetic-four-viewports
+          path: kin-workspace-proof/
+          if-no-files-found: ignore
+          retention-days: 7

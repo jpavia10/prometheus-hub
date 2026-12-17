@@ -211,14 +211,14 @@
       const cur = JSON.parse(localStorage.getItem(k) || "[]");
       cur.unshift({ id: "hm-" + Date.now().toString(36), sender: m.from, box: m.box, note: m.about, addedAt: day() });
       localStorage.setItem(k, JSON.stringify(cur.slice(0, 100)));
-      if (window.PB && PB.events) PB.events.publish({ type: "privacy.unsubscribe", pillar: "hermes", title: "Opt-out queued: " + m.from });
+      if (window.PB && PB.events) PB.events.publish({ type: "privacy.unsubscribe", pillar: "hermes", title: "Hermes opt-out queued", ref: m.id });
       toast(`Sent "${m.from}" to Privacy queue`);
     } catch (_) { toast("Could not queue to Privacy."); }
   }
 
   function sendPaidToBus(m) {
     if (window.PB && m.amount) {
-      PB.money.add({ kind: "bill", amount: -Math.abs(+m.amount), date: day(), source: "hermes", label: `${m.from} · ${m.about}` });
+      PB.money.add({ kind: "bill", amount: -Math.abs(+m.amount), date: day(), source: "hermes", label: "Hermes bill payment" });
     }
     S.update("mail", m.id, { done: day(), paidLogged: true });
     toast("Marked done & logged to money bus");
@@ -273,6 +273,7 @@
           m.due ? `by ${m.due} (${when(n)})` : "")
       ),
       h("span.acts", null,
+        h("button.btn.quiet.small", {type:"button",onclick:()=>{if(!window.HermesReplyDesk)return toast("Reply desk unavailable.");HermesReplyDesk.open(m.id,()=>HermesReplyCore.readRows(localStorage));}}, "Prepare reply"),
         m.kind === "pay" && m.amount > 0 ? h("button.btn.quiet.small", { type: "button", title: "Mark done & record payment on bus", onclick: () => sendPaidToBus(m) }, "Pay") : null,
         h("button.btn.quiet.small", { type: "button", title: "Queue sender into Privacy opt-outs", onclick: () => queuePrivacyOptOut(m) }, "Opt-out"),
         h("button.btn.quiet.small", { type: "button", onclick: () => { S.update("mail", m.id, { done: day() }); paint(); } }, "Done"),
@@ -285,7 +286,7 @@
     if (!window.PB) return;
     for (const m of S.list("mail")) {
       if (m.done || !m.due) PB.deadlines.unpublish("hermes", m.id);
-      else PB.deadlines.publish({ title: (KINDS[m.kind] || "Mail") + " · " + m.from, date: m.due, source: "hermes", kind: m.kind, ref: m.id });
+      else PB.deadlines.publish({ title: "Hermes mail follow-up", date: m.due, source: "hermes", kind: m.kind, ref: m.id });
     }
   }
 
@@ -339,7 +340,7 @@
     const done = all.filter((m) => m.done).sort((a, b) => String(b.done).localeCompare(String(a.done)));
     const dl = $("#l-done"); dl.innerHTML = "";
     if (!done.length) dl.append(h("li.empty", null, "Nothing archived yet."));
-    done.slice(0, 100).forEach((m) => dl.append(h("li", null, stampEl(m.done), h("span.dmain", null, `${m.from} · ${m.about}`), h("span.meta", null, `done ${m.done}`))));
+    done.slice(0, 100).forEach((m) => dl.append(h("li", null, stampEl(m.done), h("span.dmain", null, `${m.from} · ${m.about}`), h("span.meta", null, `done ${m.done}`),h("button.btn.quiet.small",{type:"button",onclick:()=>{if(window.HermesReplyDesk)HermesReplyDesk.open(m.id,()=>HermesReplyCore.readRows(localStorage));}},"Prepare reply"))));
   }
 
   $("#m-form").addEventListener("submit", (e) => {

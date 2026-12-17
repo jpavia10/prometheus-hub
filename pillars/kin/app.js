@@ -32,7 +32,7 @@
   window.KIN = { PATTERNS, whoHas, data: () => { const today = new URLSearchParams(location.search).get("today") || day(); return { schoolCal: (window.SCHOOL_CALENDARS || {})[S.get("schoolCal", "")] || null, today, sch: S.get("schedule", null), people: S.list("people"), items: S.list("items"), school: other("docs", "records").filter((d) => d.category === "school"), trips: other("trips", "odyssey").filter((t) => t.kids) }; } };
   app.innerHTML = `
     <section class="grid">
-      <div class="glass lit span-12">
+      <div id="kin-household" class="glass lit span-12">
         <h2>Household &amp; fortnight</h2>
         <p class="sub">Your next dated connection, the 14-day custody &amp; school horizon, transition bag readiness, and repeating pattern settings in one workspace.</p>
         <div class="k-bento">
@@ -58,7 +58,7 @@
           </div>
         </div>
       </div>
-      <div class="glass span-12">
+      <div id="kin-circle" class="glass span-12">
         <h2>Family circle &amp; linked pillars</h2>
         <p class="sub">Living household roster, upcoming birthdays, school shields from Records, and family journeys from Odyssey.</p>
         <div id="k-people"></div>

@@ -31,3 +31,14 @@ test("the stage adopts the slot instead of inserting a section, and the CSS hold
   assert.match(css, /\.pk-stage-reads:empty \{ min-height: var\(--stage-reads, 82px\)/);
   assert.match(css, /html\.is-embed \.pk-stage\[data-stage-slot\] \{ display: none; \}/);
 });
+
+
+test("Kin's mixed instrument is intentionally suspended, not mounted offscreen",()=>{
+ const page=fs.readFileSync(path.join(ROOT,"pillars/kin/index.html"),"utf8");
+ assert.doesNotMatch(page,/<script[^>]+src="(?:\.\.\/\.\.\/kit\/)?stage\.js"/);
+ assert.doesNotMatch(page,/<section class="pk-stage"/);
+ assert.match(page,/<nav id="kin-workspaces" aria-label="Kin workspaces"/);
+ assert.ok(page.indexOf('<nav id="kin-workspaces"')>page.indexOf('<section class="hero">'));
+ assert.ok(page.indexOf('<nav id="kin-workspaces"')<page.indexOf('<main id="app"'));
+ assert.ok(fs.existsSync(path.join(ROOT,"pillars/kin/stage.js")),"suspended original source is retained");
+});

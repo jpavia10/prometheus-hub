@@ -692,18 +692,37 @@ with sync_playwright() as p:
         p4.close()
     proof("PILLAR-2", "Every pillar page runs without a script error, in every section", not dirty and len(local) >= 14, f"{len(local)} pages opened, {taps} sections tapped" + ("; errors: " + " | ".join(dirty) if dirty else ", no errors")); c4.close()
 
-    # STAGE-1: every kit pillar opens on its own signature picture (drawn from its data), with readouts, and no script errors
+    # STAGE-1: all 19 active signature instruments must render. Kin's mixed instrument is explicitly suspended on its workspace candidate;\n    # its actual replacement navigation is tested independently below.
     c7 = b.new_context(viewport={"width": 384, "height": 832}); bare = []; shown = []
-    for pid in "kairos garage piano apollo hermes argus selling icarus odyssey bastion privacy records forge foundry observatory kin hearth sylade atlas aegis".split():
+    for pid in "kairos garage piano apollo hermes argus selling icarus odyssey bastion privacy records forge foundry observatory hearth sylade atlas aegis".split():
         p7 = c7.new_page(); mine = []; p7.on("pageerror", lambda e, mine=mine: mine.append(str(e)[:100]))
         if MOCK: p7.route("https://jpavia10.github.io/**", lambda route, request: route.abort()); p7.route("https://api.weather.gov/**", lambda route, request: route.abort())
         p7.goto(f"{URL}pillars/{pid}/?still=1&today=2026-11-13", wait_until="load"); p7.wait_for_timeout(500)
         st = p7.evaluate("""() => { const s = document.querySelector('.pk-stage'); if (!s) return null; const cv = s.querySelector('canvas'), g = cv.getContext('2d'), d = g.getImageData(0, 0, cv.width, cv.height).data; let lit = 0;
           for (let i = 3; i < d.length; i += 4 * 53) if (d[i] > 40 && (d[i - 3] + d[i - 2] + d[i - 1]) > 120) lit++; const hero = document.querySelector('.hero'); return { lit, reads: s.querySelectorAll('.pk-read').length, h: Math.round(cv.getBoundingClientRect().height), after: !!hero && hero.nextElementSibling === s }; }""")
-        if not st or st["lit"] < 40 or st["reads"] < 3 or not st["after"] or mine: bare.append(f"{pid}: {st} {mine[:1]}")
+        if not st or st["lit"] < 40 or st["reads"] < 3 or st["h"] <= 0 or not st["after"] or mine: bare.append(f"{pid}: {st} {mine[:1]}")
         else: shown.append(pid)
         p7.close()
-    proof("STAGE-1", "Every pillar opens on its own signature picture drawn from its data, with live readouts, and no script errors", not bare and len(shown) == 20, f"{len(shown)} of 20 drawn: {', '.join(shown)}" + ("; missing: " + " | ".join(bare) if bare else "")); c7.close()
+    proof("STAGE-1", "All active signature instruments render with live readouts; Kin mixed instrument intentionally suspended", not bare and len(shown) == 19, f"{len(shown)} of 19 active drawn: {', '.join(shown)}; Kin suspended, not visually accepted" + ("; missing: " + " | ".join(bare) if bare else ""))
+    # The suspension is not a free pass: use the real application's navigation,
+    # require no mixed stage load or hidden canvas, and check both workspaces.
+    pk = c7.new_page(); ke=[]; mixed=[]
+    pk.on("pageerror",lambda e:ke.append(type(e).__name__))
+    pk.on("request",lambda req:mixed.append("mixed stage requested") if req.url.split("?")[0].endswith("/pillars/kin/stage.js") else None)
+    try:
+        pk.goto(f"{URL}pillars/kin/?still=1",wait_until="load")
+        pk.wait_for_function("document.querySelector('#kin-workspaces [aria-pressed=true]')")
+        for mode in ("household","lineage"):
+            pk.locator(f"#kin-workspaces [data-mode={mode}]").click()
+            pk.wait_for_function("(mode)=>document.body.dataset.kinMode===mode",arg=mode)
+            assert pk.evaluate("""mode=>{const tabs=[...document.querySelectorAll('#app .pk-tabs [role=tab][aria-controls]')];return tabs.some(t=>t.dataset.kinGroup===mode&&t.getAttribute('aria-selected')==='true'&&t.getClientRects().length>0)&&tabs.every(t=>t.dataset.kinGroup===mode||t.getClientRects().length===0);}""",mode)
+            assert pk.locator(".pk-stage").count()==0
+        assert not mixed and not ke
+        proof("STAGE-KIN","Kin replacement workspace navigation stays separate; mixed instrument not initialized",True,"Both actual workspaces selected; inactive tabs hidden; no mixed canvas or request; no script errors. No visual acceptance.")
+    except Exception as e:
+        proof("STAGE-KIN","Kin replacement workspace navigation stays separate; mixed instrument not initialized",False,type(e).__name__+"; mixed requests "+str(len(mixed))+"; script errors "+str(len(ke)))
+    finally:
+        pk.close(); c7.close()
 
     # ATLAS-1 / AEGIS-1 (2026-11-25, owner: "Are there any additional pillars you recommend to add? If yes just do it"): the two new pillars
     # share what the others need. Atlas: a two-week payday that falls on New Year's Day 2027 is paid Dec 31, and that next pay is what it

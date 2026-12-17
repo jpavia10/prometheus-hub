@@ -1,0 +1,24 @@
+/* Private writing surface, separate from global board styling. */
+.hrd{--paper:#171f27;--edge:#45545c;--ink:#edf0ec;--gold:#e3c68f;color-scheme:dark;width:min(1100px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 24px);padding:0;color:var(--ink);background:radial-gradient(ellipse at top right,#36413e 0,transparent 50%),#111a22;border:1px solid var(--edge);border-radius:18px;box-shadow:0 30px 100px #000c;overflow:auto}
+.hrd::backdrop{background:#04080ccc;backdrop-filter:blur(6px)}
+.hrd *{box-sizing:border-box;min-width:0}
+.hrd-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:clamp(18px,4vw,32px);border-bottom:1px solid var(--edge)}
+.hrd-head h2{margin:5px 0 8px;font:400 clamp(30px,4vw,52px) Georgia,serif;letter-spacing:-.04em;color:var(--gold)}
+.hrd-head p,.hrd-note{color:#aab8bc;font-size:.9rem;line-height:1.55;margin:0 0 12px}
+.hrd-kicker{font-size:.73rem;color:#c4ac83;letter-spacing:.13em;text-transform:uppercase}
+.hrd-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:0}
+.hrd-grid section{padding:clamp(18px,3vw,30px);min-width:0}
+.hrd-context{border-right:1px solid var(--edge);background:#10182080}
+.hrd-grid h3{font:400 22px Georgia,serif;margin:0 0 12px;color:var(--gold)}
+.hrd-context h3:not(:first-child){margin-top:24px}
+.hrd-record{border:1px solid #3b4a52;background:#1b262e;border-radius:10px;padding:13px;margin:0 0 9px;overflow-wrap:anywhere}
+.hrd-record p{margin:6px 0;line-height:1.5;color:#d7dfe0}.hrd-record small{display:block;color:#a7b5bb;line-height:1.5}
+.hrd label{display:grid;gap:6px;color:#c4ced0;font-size:.85rem;margin:14px 0 8px}
+.hrd textarea,.hrd select{font:inherit;font-size:1rem;line-height:1.6;border:1px solid #57676e;background:#10191f;color:var(--ink);border-radius:8px;padding:12px;width:100%;resize:vertical;min-height:44px}
+.hrd textarea:focus-visible,.hrd select:focus-visible,.hrd button:focus-visible,.hrd input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hrd fieldset{margin:18px 0;padding:10px 14px;border:1px solid var(--edge);border-radius:10px}.hrd legend{padding:0 6px;color:var(--gold)}
+.hrd .hrd-check{display:flex;align-items:center;gap:9px;margin:8px 0;line-height:1.5}.hrd-check input{width:19px;height:19px;flex:none;accent-color:var(--gold)}
+.hrd-templates,.hrd-actions{display:flex;flex-wrap:wrap;gap:8px}.hrd button{min-height:42px;white-space:normal}.hrd-actions .btn:first-child{background:#dfc38e;color:#152027;border-color:#dfc38e}
+#hrd-status{min-height:2.5em;color:var(--gold);margin:14px 0 4px;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:720px){.hrd-grid{grid-template-columns:1fr}.hrd-context{border-right:none;border-bottom:1px solid var(--edge)}.hrd-head{flex-direction:column}.hrd-head>button{align-self:flex-start}.hrd textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.hrd *{animation:none!important;transition:none!important}}
