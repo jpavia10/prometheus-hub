@@ -13,9 +13,9 @@
       "authority": "Joseph authorized Prometheus V4.1 work 2026-12-14; Muse Track E masters inventory (shared locations searched, masters absent). Public technical homework only; deposit location details via owner/integrator, no private links in this task.",
       "qualityFloor": 80,
       "createdAt": "2026-12-14T17:24:38Z",
-      "updatedAt": "2026-12-14T17:24:38Z",
-      "revision": 0,
-      "state": "offered",
+      "updatedAt": "2026-12-16T06:27:32Z",
+      "revision": 2,
+      "state": "delivered",
       "brief": {
         "title": "Deposit the nine Prometheus 8K district master archives into shared archival storage",
         "why": "51 remasters / 102 derivatives are published and merged (hub main 5df2921, PR #48), but the 8192x4096 master PNGs exist only in Astra private retention. If that storage is lost, masters are unrecoverable without regeneration, which is forbidden as a substitute.",
@@ -46,9 +46,42 @@
         ]
       },
       "pending": null,
-      "delivery": null,
+      "delivery": {
+        "seq": 2,
+        "actor": "astra",
+        "type": "deliver",
+        "at": "2026-12-16T06:27:32Z",
+        "reason": "51 original PNGs recovered. 9 original archives retained separately. Drive holds losslessly rejoinable records and members, not standalone ZIP containers. Review of storage form and independent account access remains open.",
+        "evidence": [
+          {
+            "ref": "SHA-256 8406cc6dae677e2866456f53c5db4038d5703ff1d496455d1be5e97b0200a53d",
+            "observation": "All 51 PNGs fully decoded at 8192 × 4096 and matched the published master hashes. Rejoining Drive members and ZIP framing reproduced 9 of 9 original byte streams exactly, 2689088337 bytes total. Owner account readback only."
+          }
+        ]
+      },
       "review": null,
-      "events": []
+      "events": [
+        {
+          "seq": 1,
+          "actor": "astra",
+          "type": "accept",
+          "at": "2026-12-16T06:27:31Z",
+          "reason": "Recover and verify original master bytes, report storage form and leave independent review open."
+        },
+        {
+          "seq": 2,
+          "actor": "astra",
+          "type": "deliver",
+          "at": "2026-12-16T06:27:32Z",
+          "reason": "51 original PNGs recovered. 9 original archives retained separately. Drive holds losslessly rejoinable records and members, not standalone ZIP containers. Review of storage form and independent account access remains open.",
+          "evidence": [
+            {
+              "ref": "SHA-256 8406cc6dae677e2866456f53c5db4038d5703ff1d496455d1be5e97b0200a53d",
+              "observation": "All 51 PNGs fully decoded at 8192 × 4096 and matched the published master hashes. Rejoining Drive members and ZIP framing reproduced 9 of 9 original byte streams exactly, 2689088337 bytes total. Owner account readback only."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "FX-20261214-PLACEHOLDER-PROOF",
