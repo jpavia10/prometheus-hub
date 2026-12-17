@@ -2733,8 +2733,8 @@
       "district": "theatre",
       "formerDistrict": "Riverside Theatre Quarter",
       "description": "Experience books, audiobooks and narrated stories.",
-      "route": null,
-      "routeSource": "unassigned",
+      "route": "pillars/calliope/",
+      "routeSource": "V4.2 promotion (FX-20261216-CLAUDE-JOURNEYS)",
       "emblem": "Emblems/pillar-calliope.svg",
       "path": "M6 2h14v19H6a2 2 0 0 1 0-4h14M4 19V4a2 2 0 0 1 2-2m5 0v10l3-2 3 2V2",
       "landmark": "Reading loggia",
@@ -2799,12 +2799,11 @@
       "interior": {
         "id": "interior/calliope",
         "image": null,
-        "firstAction": "Choose a book or narrated story from the lectern.",
+        "firstAction": "Open the book on the lectern and read on from the line you left.",
         "review": {
           "status": "pending"
         }
-      },
-      "placeholderRoute": "pillars/calliope/"
+      }
     },
     "games": {
       "id": "games",

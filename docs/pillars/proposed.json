@@ -313,34 +313,6 @@
       "implementationStatus": "placeholder"
     },
     {
-      "id": "calliope",
-      "name": "Calliope Reading Room",
-      "shortName": "Reading",
-      "what": "Experience books, audiobooks and narrated stories.",
-      "repo": "",
-      "home": "pillars/calliope",
-      "route": "pillars/calliope/",
-      "live": "",
-      "category": "mind",
-      "state": "proposed",
-      "look": "prometheus",
-      "hostingType": "local",
-      "dataOwner": "calliope",
-      "manifestPath": "pillars/calliope/pillar.json",
-      "visualIdentity": {
-        "hue": 2,
-        "icon": "book",
-        "look": "prometheus"
-      },
-      "signatureComponent": "pillars/calliope/stage.js",
-      "searchEnabled": false,
-      "eventPublishingEnabled": false,
-      "protectionLevel": "private_local",
-      "dependencies": [],
-      "placeholderRoute": "pillars/calliope/",
-      "implementationStatus": "placeholder"
-    },
-    {
       "id": "iris",
       "name": "Iris Atelier",
       "shortName": "Atelier",
@@ -367,6 +339,16 @@
       "dependencies": [],
       "placeholderRoute": "pillars/iris/",
       "implementationStatus": "placeholder"
+    }
+  ],
+  "promoted": [
+    {
+      "id": "calliope",
+      "date": "2026-12-17",
+      "by": "claude",
+      "authority": "Owner V4.2 commission (FX-20261216-CLAUDE-JOURNEYS)",
+      "to": "pillars.json + deck/pillars.js",
+      "firstWorkflow": "Open a local text, adjust type, bookmark a passage, close and resume at the same location."
     }
   ]
 }

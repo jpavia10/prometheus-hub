@@ -35,6 +35,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-17] Claude: Calliope is the first reserved destination promoted to a working room (FX-20261216-CLAUDE-JOURNEYS, CHECK-2)
+- `pillars/calliope/`: open a local text (txt, Markdown, HTML, or paste), read it with your type, spacing, width and Night/Lamplight/Paper, mark passages with notes, take one to Athenaeum's capture form, close and resume at the same line; originals kept byte for byte in IndexedDB; Athenaeum's shelf read, never changed; export and an import that never replaces. The loggia's lectern book opens `#read`, the Muse `#marks`, the boat `#open`.
+- Promotion reconciled in one change: registry, deck, reach, kit finder/icon/living painting, records map, atlas route, room actions, town place, menu painting (crop of the published 8K interior, SHA-256 checked), proposal moved, worker; count proofs updated (30 routes, 28 apps, 12 placeholders). Unit 995/995, browser proofs 65/65, journey walk on phone and desktop incl. offline. Evidence: `docs/review/CLAUDE-JOURNEYS-2026-12-17.md`.
+
 ### [2026-12-17] Claude: Mythos, from the archive to the table (FX-20261216-CLAUDE-JOURNEYS, CHECK-1)
 - A Lore entry or any record in a private archive file (prompt, transcript) becomes the Living Table's draft without importing anything; the confirmed turn names its source (origin, id, title, file, SHA-256) and its chip leads back to the Lore entry or re-checks the archive record's fingerprint. Engine: optional, validated `source` on turns (record hash covers it; older worlds unchanged).
 - Proofs: `mythos-archive-draft.test.mjs` 8/8, unit suite 987/987; browser walk at 390x844 and 1440x900 (lore and archive drafts, path back, reload, branch, undo; original byte-identical, 0 page errors). Cache `-archive1`.

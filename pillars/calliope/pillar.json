@@ -1,17 +1,78 @@
 {
   "manifest": 1,
   "id": "calliope",
-  "name": "Calliope Reading Room",
-  "state": "proposed",
-  "implementationStatus": "placeholder",
+  "name": "Calliope · Reading Room",
+  "state": "live",
   "route": "pillars/calliope/",
-  "mission": "Experience books, audiobooks and narrated stories.",
-  "signature": "Reserved: The reading desk",
-  "owns": [],
-  "reads": [],
+  "group": "mind",
+  "hue": 2,
+  "mission": "Reading your own texts: open a plain-text, Markdown or HTML file from this device, read it in the type and light you choose, mark passages with notes, and come back to the exact line. Reads Athenaeum's shelf without copying it; a passage goes to Athenaeum only through its own capture form.",
+  "signature": "The lectern: the text in its own lit column over the poet's loggia, a mark in the margin for every passage kept.",
+  "owns": [
+    "prometheus.calliope.shelf",
+    "prometheus.calliope.marks",
+    "prometheus.calliope.prefs",
+    "prometheus.calliope.last"
+  ],
+  "reads": [
+    "prometheus.athenaeum.shelf"
+  ],
   "publishes": [],
   "search": [],
-  "commands": [],
-  "records": [],
-  "events": []
+  "commands": [
+    {
+      "id": "resume-reading",
+      "label": "Resume reading",
+      "open": "#read",
+      "words": [
+        "read",
+        "reading",
+        "book",
+        "resume",
+        "continue"
+      ]
+    },
+    {
+      "id": "marked-passages",
+      "label": "Marked passages",
+      "open": "#marks",
+      "words": [
+        "passage",
+        "passages",
+        "bookmark",
+        "bookmarks",
+        "marks"
+      ]
+    },
+    {
+      "id": "open-text",
+      "label": "Open a text to read",
+      "open": "#open",
+      "words": [
+        "text",
+        "file",
+        "open",
+        "library"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "collection": "text",
+      "key": "prometheus.calliope.shelf",
+      "kind": "text on the desk",
+      "title": "title"
+    },
+    {
+      "collection": "mark",
+      "key": "prometheus.calliope.marks",
+      "kind": "marked passage",
+      "title": "quote"
+    }
+  ],
+  "events": [],
+  "storage": {
+    "indexedDB": "prometheus-calliope",
+    "holds": "the original bytes of each opened text, by SHA-256"
+  }
 }

@@ -1,5 +1,5 @@
 {
- "about": "Where each pillar stands in the realm painting (art/realm/realm_6k.webp), as fractions of its width and height; placed by Claude by eye on 2026-11-22. 'core' is the pearl spire (the command button). Atlas (the mill hall by Titan) and Aegis (the stone bridge) added 2026-11-25.",
+ "about": "Where each pillar stands in the realm painting (art/realm/realm_6k.webp), as fractions of its width and height; placed by Claude by eye on 2026-11-22. 'core' is the pearl spire (the command button). Atlas (the mill hall by Titan) and Aegis (the stone bridge) added 2026-11-25. Calliope (the tall chapel with the green waterfall, lower left of the spire) added 2026-12-17.",
  "core": [
   0.5,
   0.4381
@@ -120,6 +120,10 @@
   "quartermaster": [
    0.785,
    0.562
+  ],
+  "calliope": [
+   0.3357,
+   0.707
   ]
  }
 }
