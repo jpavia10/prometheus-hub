@@ -1,0 +1,774 @@
+{
+ "generated": "2026-12-18",
+ "note": "Mask candles are static glows from the scene masks. Many sit on people or stone and are not animated until checked by eye.",
+ "scenes": [
+  {
+   "id": "city",
+   "kind": "city",
+   "status": "checked",
+   "animated": 9,
+   "maskCandles": 16,
+   "lights": [
+    {
+     "x": 256,
+     "y": 1073,
+     "r": 5,
+     "kind": "lantern"
+    },
+    {
+     "x": 640,
+     "y": 1216,
+     "r": 7,
+     "kind": "lantern"
+    },
+    {
+     "x": 2761,
+     "y": 851,
+     "r": 5,
+     "kind": "lantern"
+    },
+    {
+     "x": 1513,
+     "y": 969,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1801,
+     "y": 990,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 96,
+     "y": 1123,
+     "w": 110,
+     "h": 100,
+     "kind": "flame"
+    },
+    {
+     "x": 726,
+     "y": 915,
+     "w": 7,
+     "h": 12,
+     "kind": "flame"
+    },
+    {
+     "x": 788,
+     "y": 902,
+     "w": 6,
+     "h": 11,
+     "kind": "flame"
+    },
+    {
+     "x": 867,
+     "y": 914,
+     "w": 7,
+     "h": 12,
+     "kind": "flame"
+    }
+   ]
+  },
+  {
+   "id": "sanctum",
+   "kind": "district",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 5,
+   "lights": []
+  },
+  {
+   "id": "observatory",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 6,
+   "lights": []
+  },
+  {
+   "id": "aether",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "elysium",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "acropolis",
+   "kind": "district",
+   "status": "checked",
+   "animated": 3,
+   "maskCandles": 6,
+   "lights": [
+    {
+     "x": 722,
+     "y": 261,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 792,
+     "y": 266,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1111,
+     "y": 265,
+     "r": 3,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "athenaeum",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 7,
+   "lights": []
+  },
+  {
+   "id": "academia",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "archimedes",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 2,
+   "lights": []
+  },
+  {
+   "id": "aesthetica",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 2,
+   "lights": []
+  },
+  {
+   "id": "civic-forum",
+   "kind": "district",
+   "status": "checked",
+   "animated": 10,
+   "maskCandles": 9,
+   "lights": [
+    {
+     "x": 270,
+     "y": 396,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 376,
+     "y": 394,
+     "r": 2.5,
+     "kind": "twinkle"
+    },
+    {
+     "x": 416,
+     "y": 394,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 789,
+     "y": 339,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1153,
+     "y": 422,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1202,
+     "y": 412,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1231,
+     "y": 423,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1444,
+     "y": 680,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1380,
+     "y": 725,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1220,
+     "y": 849,
+     "r": 6,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "polis",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 4,
+   "lights": []
+  },
+  {
+   "id": "records",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "privacy",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 1,
+   "lights": []
+  },
+  {
+   "id": "continuity",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "aegis",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "hearth-district",
+   "kind": "district",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 10,
+   "lights": [
+    {
+     "x": 1161,
+     "y": 684,
+     "w": 21,
+     "h": 16,
+     "kind": "flame"
+    }
+   ]
+  },
+  {
+   "id": "hearth",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 6,
+   "lights": []
+  },
+  {
+   "id": "garage",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "bastion",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "demeter",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 1,
+   "lights": []
+  },
+  {
+   "id": "ambrosia",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "artemis",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "agora",
+   "kind": "district",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 7,
+   "lights": [
+    {
+     "x": 1741,
+     "y": 558,
+     "r": 4,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "kairos",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 7,
+   "lights": []
+  },
+  {
+   "id": "hermes",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "presence",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 1,
+   "lights": []
+  },
+  {
+   "id": "selling",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 2,
+   "lights": []
+  },
+  {
+   "id": "old-town",
+   "kind": "district",
+   "status": "checked",
+   "animated": 2,
+   "maskCandles": 8,
+   "lights": [
+    {
+     "x": 428,
+     "y": 555,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 709,
+     "y": 707,
+     "r": 4,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "kin",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "chronicle",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "apollo",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "argus",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 2,
+   "lights": []
+  },
+  {
+   "id": "theatre",
+   "kind": "district",
+   "status": "checked",
+   "animated": 8,
+   "maskCandles": 8,
+   "lights": [
+    {
+     "x": 1061,
+     "y": 605,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1078,
+     "y": 550,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1356,
+     "y": 508,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 610,
+     "y": 445,
+     "w": 11,
+     "h": 17,
+     "kind": "flame"
+    },
+    {
+     "x": 648,
+     "y": 426,
+     "w": 15,
+     "h": 23,
+     "kind": "flame"
+    },
+    {
+     "x": 785,
+     "y": 412,
+     "w": 16,
+     "h": 26,
+     "kind": "flame"
+    },
+    {
+     "x": 881,
+     "y": 464,
+     "w": 14,
+     "h": 20,
+     "kind": "flame"
+    },
+    {
+     "x": 934,
+     "y": 431,
+     "w": 15,
+     "h": 23,
+     "kind": "flame"
+    }
+   ]
+  },
+  {
+   "id": "dionysia",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 4,
+   "lights": []
+  },
+  {
+   "id": "orpheus",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 2,
+   "lights": []
+  },
+  {
+   "id": "calliope",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "games",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "mythos",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 6,
+   "lights": []
+  },
+  {
+   "id": "piano",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "foundry-quarter",
+   "kind": "district",
+   "status": "checked",
+   "animated": 11,
+   "maskCandles": 7,
+   "lights": [
+    {
+     "x": 473,
+     "y": 470,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 580,
+     "y": 429,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 858,
+     "y": 342,
+     "r": 3.5,
+     "kind": "lantern"
+    },
+    {
+     "x": 941,
+     "y": 351,
+     "r": 3.5,
+     "kind": "lantern"
+    },
+    {
+     "x": 774,
+     "y": 464,
+     "r": 3.5,
+     "kind": "lantern"
+    },
+    {
+     "x": 1157,
+     "y": 444,
+     "r": 3.5,
+     "kind": "lantern"
+    },
+    {
+     "x": 1327,
+     "y": 372,
+     "r": 3.5,
+     "kind": "lantern"
+    },
+    {
+     "x": 71,
+     "y": 506,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 126,
+     "y": 496,
+     "r": 3,
+     "kind": "lamp"
+    },
+    {
+     "x": 535,
+     "y": 525,
+     "w": 34,
+     "h": 24,
+     "kind": "flame"
+    },
+    {
+     "x": 631,
+     "y": 535,
+     "w": 6,
+     "h": 8,
+     "kind": "flame"
+    }
+   ]
+  },
+  {
+   "id": "foundry",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 5,
+   "maskCandles": 5,
+   "lights": [
+    {
+     "x": 188,
+     "y": 214,
+     "r": 7,
+     "kind": "lantern"
+    },
+    {
+     "x": 17,
+     "y": 319,
+     "r": 5,
+     "kind": "lantern"
+    },
+    {
+     "x": 73,
+     "y": 424,
+     "r": 4,
+     "kind": "lamp"
+    },
+    {
+     "x": 1258,
+     "y": 274,
+     "r": 5,
+     "kind": "lantern"
+    },
+    {
+     "x": 1336,
+     "y": 375,
+     "r": 4.5,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "forge",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "daedalus",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "atlas",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "iris",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "harbor",
+   "kind": "district",
+   "status": "checked",
+   "animated": 5,
+   "maskCandles": 8,
+   "lights": [
+    {
+     "x": 1717,
+     "y": 164,
+     "r": 4,
+     "kind": "lamp"
+    },
+    {
+     "x": 1087,
+     "y": 316,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 310,
+     "y": 572,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 283,
+     "y": 273,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 142,
+     "y": 640,
+     "r": 4,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "titan",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "midas",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "icarus",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "odyssey",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 8,
+   "lights": []
+  },
+  {
+   "id": "quartermaster",
+   "kind": "exterior",
+   "status": "not checked yet",
+   "animated": 0,
+   "maskCandles": 4,
+   "lights": []
+  }
+ ]
+}

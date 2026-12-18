@@ -1,3 +1,7 @@
+## [2026-12-18] Claude — Living lights: every lantern and flame checked by eye now animates on its own pace
+
+- 55 lights animate across the city, 9 districts and the Foundry exterior (was 32): 23 lanterns placed by eye, including nine in Foundry Quarter and five on the Foundry exterior. Lanterns flicker, lamps breathe, far lights twinkle, each seeded by position. Lights draw from two cached sprites; the flame field refreshes 15 times a second. Foundry mask candle moved into its lantern glass (it crossed the frame). 41 exteriors not checked yet: `docs/review/living-lights/`. Branch claude/living-lights, not merged.
+
 ## [2026-12-18] Claude — V4.2 finished for Claude's part: Mythos cue roles, and every older app's real task proved from its room
 
 - Mythos `capabilities.json` v3: every cue parameter is presentation, story or reference; the engine drops a cue naming a place the world doesn't hold; 4 new proofs (unsupported cues change nothing; inference optional). Task walks `tools/review/tasks_group1-5.mjs`: 29 apps × phone and desktop pass. Fixed on the way: Observatory filter lost on reload and Drop without undo; Aether's sizing form unsubmittable with its default battery size. Known, not fixed: Chromium reports an abandoned page transition on the way back from an app to its room (desktop only, no visible effect; needs one site-wide opt-in decision). Handoff sections 18-19.
