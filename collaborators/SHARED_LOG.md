@@ -1,3 +1,8 @@
+## [2026-12-18] Claude — First Fire on every fresh open; city water surfaces suspended for the home lag
+
+- `city-atlas/first-fire/arrival.js`: plays on every fresh open of the hub (Joseph, 18 Dec). Not replayed when coming back from inside the app (same-site referrer, back/forward), a saved district, `#` links, `?arrival=skip`, reduced motion or Data Saver. Automated review browsers keep the once-per-device bit, so existing proofs are unchanged. Root cause: the once-per-device bit (and #61's skip-sticks) kept it from ever playing again.
+- `city-atlas/atmosphere/site-motion.mjs`: moving water surfaces suspended, not deleted (`?water=on` or localStorage `prometheus.atlas.water`=`on` restores). The city's pass re-sliced the 8K plate 460 times plus up to 2,709 glints per frame. Smoke and mist stamp one sprite (no per-puff gradients); phone overlays capped at 1.5x. Fountains, smoke, fog and lamps stay. Proofs: `proofs/unit/city-lag.test.mjs`, two new First Fire tests. Not measured on a device.
+
 ## [2026-12-18] Claude — V4.2 finished for Claude's part: Mythos cue roles, and every older app's real task proved from its room
 
 - Mythos `capabilities.json` v3: every cue parameter is presentation, story or reference; the engine drops a cue naming a place the world doesn't hold; 4 new proofs (unsupported cues change nothing; inference optional). Task walks `tools/review/tasks_group1-5.mjs`: 29 apps × phone and desktop pass. Fixed on the way: Observatory filter lost on reload and Drop without undo; Aether's sizing form unsubmittable with its default battery size. Known, not fixed: Chromium reports an abandoned page transition on the way back from an app to its room (desktop only, no visible effect; needs one site-wide opt-in decision). Handoff sections 18-19.

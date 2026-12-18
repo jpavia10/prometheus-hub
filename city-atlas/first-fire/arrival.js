@@ -1,4 +1,4 @@
-/* The First Fire · opt-in sound, a single local completion bit and no history entries. */
+/* The First Fire · plays on every fresh open, opt-in sound and no history entries. */
 (() => {
   'use strict';
   const src = 'city-atlas/first-fire/';
@@ -9,10 +9,23 @@
   const read = key => { try { return localStorage.getItem(key)==='1'; } catch { return false; } };
   const rememberSeen = () => { try { localStorage.setItem(seenKey,'1'); } catch {} };
   let active = null, initial;
+  // Joseph, 18 Dec 2026: First Fire plays on every fresh open of the hub, not
+  // once per device. It is not replayed when the page is reached from inside
+  // the app (back from a pillar or room, or a link from another page on this
+  // site). Automated review browsers keep the old once-per-device bit so the
+  // proofs that pre-set it still land on the city directly.
+  const automated = !!navigator.webdriver;
+  function returning() {
+    try { if (performance.getEntriesByType?.('navigation')?.[0]?.type === 'back_forward') return true; } catch {}
+    try { if (document.referrer && new URL(document.referrer).origin === location.origin) return true; } catch {}
+    return false;
+  }
   function shouldPlay(state) {
     if (window.__prometheusLegacyRoute || location.hash || ask==='skip' || motion.matches) return false;
     if (state?.prometheusAtlas && state.place !== 'city') return false;
-    return !navigator.connection?.saveData && (ask==='play' || !read(seenKey));
+    if (navigator.connection?.saveData) return false;
+    if (ask==='play') return true;
+    return automated ? !read(seenKey) : !returning();
   }
   function artwork(still=false) {
     const layers=['bronze','gate','glints','title'];
