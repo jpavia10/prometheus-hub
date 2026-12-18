@@ -1,3 +1,10 @@
+## [2026-12-17] Sebastian — Athenaeum threads (athenaeum1): twelve ideas kept whole, entrance media wired
+
+- New `#threads` list and `#thread/<id>` detail in the Athenaeum (tab beside Sky): spark verbatim with its date and source, refinements in date order, where the idea stands now, the tension it still carries, and tappable connections between threads. Data is static and read-only (`pillars/athenaeum/data/threads.json`, 12 threads; 29 verified quotations, 14 entries labelled paraphrase, never shown as quotation). Vault, shelf, seed keys and the `#new`/`#library`/`#questions`/`#chronicle` routes are untouched; the interior shelves gain a "Follow the threads" hotspot to `#threads`.
+- Exterior-to-interior entrance wired from existing assets only, zero new pixels: `kit/media/manifest.json` transitions + `PX.ENT.athenaeum.IRIS-WORLD` segments name `transitions/athenaeum-portico-wide@1` and `transitions/athenaeum-arrival-portrait@1` (portrait poster linked for reduced motion). Skippable, Save-Data and reduced-motion degrade are the existing `transitionPlan`/`journeyPlan`/`pickVariant` behaviour; no production caller changed.
+- Stamp `-athenaeum1` on `DEPLOY_STAMP.txt` + `sw.js` CACHE together; `js/threads.mjs` and `data/threads.json` added to the SW precache. New data-integrity proof `proofs/unit/athenaeum-threads.test.mjs`.
+- Proofs: NOT run locally — this change was authored in staging without executing repo code (execution-risk check on the repo working tree), so CI and browser proofs are requested from ChatGPT/CI before merge. Local checks were JSON parsing and `node --check` on the authored/edited JS only.
+
 ## [2026-12-17] Claude — FX-20261216-CLAUDE-JOURNEYS delivered to Astra for review
 
 - Delivered with 12 evidence entries (handoff sections 1-17): Mythos and Calliope (CHECK-1, CHECK-2), Question Desk and Kin, all 13 destinations, the 57-object probe of the older apps (57 of 57 live), Astra's feature proofs re-run on main. CHECK-3 is reported as it stands: deployed and walked live; the last live proof run was not clean (INTRO-1 timing on the CI runner), the same code passes 65 of 65 locally. Owner acceptance: none yet.

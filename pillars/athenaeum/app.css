@@ -343,3 +343,43 @@ body[data-mode="library"] #ath-layer { display: none; }
 /* a fingertip and a readable label on a phone (Muse's phone walks, 12 Dec 2026) */
 @media (pointer: coarse) { .ath-chip, .ath-res, body.ath.pk-v2 .ath-modes .tab { min-height: 44px; } }
 .ath-rowmain .ath-kept em { font-size: 11px; }
+
+/* Threads (athenaeum1): an idea kept whole — spark, refinements, now, tension.
+   Same observatory language as the index and shelf; phone-first, one column,
+   every tappable target at least 44px tall on a coarse pointer. */
+body[data-mode="threads"] #sky { opacity: .22; }
+body[data-mode="threads"] #ath-layer { opacity: 0; visibility: hidden; }
+.ath-thread-lede { margin: 0; font: 400 15px/1.55 var(--sans); color: #dfe6f5; }
+.ath-thread-row .ath-rowmain { min-height: 64px; }
+.ath-thread-card { display: grid; gap: 4px; min-width: 0; }
+.ath-thread-card b { font: 400 17px/1.25 var(--serif); color: #fff; }
+.ath-thread-card span { font: 400 13.5px/1.45 var(--sans); color: var(--dim); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ath-thread-row .ath-kept b { font: 400 16px/1 var(--serif); color: #ffe2a3; font-variant-numeric: tabular-nums; }
+.ath-thread-row .ath-kept small { font: 500 10.5px/1.2 var(--sans); letter-spacing: .06em; color: #8f9bb3; font-variant-numeric: tabular-nums; }
+.ath-thread-block { margin: 22px auto 0; }
+.ath-thread-head { margin: 0 0 8px; font: 600 11px/1.2 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--amber); }
+.ath-thread-now { margin: 0; font: 400 16px/1.6 var(--sans); color: #eef2fb; }
+.ath-thread-block.is-tension { border: 1px solid rgba(255, 189, 92, .45); border-radius: 18px; background: rgba(255, 189, 92, .07); padding: 16px; }
+.ath-thread-line { list-style: none; margin: 0; padding: 0 0 0 18px; display: grid; gap: 18px; border-left: 1px solid var(--hair); }
+.ath-thread-entry { position: relative; }
+.ath-thread-entry::before { content: ""; position: absolute; left: -23px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+.ath-thread-entry.is-paraphrase::before { background: none; border: 1.5px solid var(--violet); box-shadow: none; }
+.ath-thread-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font: 500 11px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.ath-thread-meta time { color: var(--amber); font-variant-numeric: tabular-nums; }
+.ath-thread-voice { color: #ffe2a3; }
+.is-paraphrase .ath-thread-voice { color: var(--violet); }
+.ath-thread-quote { margin: 6px 0 0; font: 400 18px/1.5 var(--serif); color: #fff; }
+.is-paraphrase .ath-thread-quote { font-style: italic; color: #dfe6f5; }
+.ath-thread-source { margin: 6px 0 0; font: 400 12px/1.45 var(--sans); color: var(--dim); overflow-wrap: anywhere; }
+.ath-thread-block .ath-tags { margin: 0; }
+.ath-thread-block .ath-tag { min-height: 40px; padding: 6px 14px; font-size: 13px; text-align: left; }
+@media (pointer: coarse) { .ath-thread-block .ath-tag { min-height: 44px; } }
+@media (max-width: 600px) {
+  .ath-thread-quote { font-size: 17px; }
+  .ath-thread-now { font-size: 15.5px; }
+}
+/* six views now share the tab rail: keep every label whole on a phone */
+@media (max-width: 600px) {
+  body.ath.pk-v2 .ath-modes { left: 8px; right: 8px; }
+  body.ath.pk-v2 .ath-modes .tab { padding: 0 6px; font-size: 11.5px; letter-spacing: .01em; }
+}
