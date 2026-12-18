@@ -4346,7 +4346,20 @@
     }
     return out;
   }
-  /** resolveCues(requests, registry, opts) -> { cues, dropped }. opts.providers lists providers the page detected. */
+  /* V4.2: a cue's parameters each have a role in the registry. presentation and story values are held to their limits above;
+     a reference must name something the world already holds (refers: "place"), so no cue can bring a place into the story.
+     With no world to check against (an older caller), a reference is kept and the stage ignores a name it can't find. */
+  function unheldReference(cap, params, world) {
+    if (!plain(world)) return null;
+    for (const [k, spec] of Object.entries(plain(cap.params) ? cap.params : {})) {
+      if (!plain(spec) || spec.role !== "reference" || !has(params, k)) continue;
+      const v = String(params[k]).toLowerCase();
+      if (spec.refers === "place" && !(world.places || []).some((p) => plain(p) && typeof p.name === "string" && p.name.toLowerCase() === v)) return `"${params[k]}" isn't a place in this world`;
+    }
+    return null;
+  }
+  /** resolveCues(requests, registry, opts) -> { cues, dropped }. opts.providers lists providers the page detected; opts.world, when
+      given, is the world references are checked against. Resolving never changes the world. */
   function resolveCues(requests, registry, opts = {}) {
     const map = checkRegistry(registry), providers = new Set(opts.providers || []), cues = [], dropped = [];
     if (!map) return { cues, dropped: requests.map((r) => ({ id: r && r.cue, why: "no registry" })) };
@@ -4360,7 +4373,9 @@
         via = id; cap = fb;
       }
       if (cues.some((c) => c.id === cap.id)) continue;
-      const cue = { id: cap.id, provider: cap.provider, kind: cap.kind, params: cueParams(cap, r.params) };
+      const params = cueParams(cap, r.params), unheld = unheldReference(cap, params, opts.world);
+      if (unheld) { dropped.push({ id, why: unheld }); continue; }
+      const cue = { id: cap.id, provider: cap.provider, kind: cap.kind, params };
       if (cap.lifetime) cue.lifetime = cap.lifetime;
       if (cap.motion) cue.motion = cap.motion;
       if (via) cue.standsInFor = via;
@@ -4400,7 +4415,7 @@
       if (!cond.error && cond.test(world)) req.push({ cue: c.cue, params: c.params, source: "world" });
     }
     for (const c of opts.extra || []) req.push({ ...c, source: c.source || "storyteller" });
-    return resolveCues(req, registry, opts);
+    return resolveCues(req, registry, { ...opts, world });
   }
 
   /* ---------- the storyteller interface ----------
@@ -4613,7 +4628,7 @@
     const action = [narration, ...effects, ...facts.map((f) => "fact: " + f)].filter(Boolean).join("; ");
     if (!action) return { ok: false, errors: ["The storyteller didn't suggest anything."] };
     const proposal = step(world, action, opts.seed);
-    const shown = resolveCues((Array.isArray(sug.cues) ? sug.cues : []).slice(0, 8).filter(plain).map((c) => ({ cue: c.cue, params: c.params })), registry, opts);
+    const shown = resolveCues((Array.isArray(sug.cues) ? sug.cues : []).slice(0, 8).filter(plain).map((c) => ({ cue: c.cue, params: c.params })), registry, { ...opts, world });
     return { ok: proposal.ok, action, proposal, errors: proposal.errors, cues: shown.cues, dropped: shown.dropped, source: "storyteller" };
   }
 

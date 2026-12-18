@@ -321,7 +321,53 @@ All 30 of their browser scripts were run against current main (and two workflows
   in their own cache capped at eight, a corrupt cached frame deleted and replaced by the verified high size, and the city
   fetching exactly its own full frame. With that fixture living_media, living_city_offline, theatre_masks and mythos_table pass.
 
+## 18 · Mythos: fictional facts kept apart from presentation cues (DELIVERY item 1, last sentences)
+
+- `pillars/mythos/capabilities.json` version 3 (and its page mirror `capabilities.js`): every cue parameter names its role:
+  presentation, story (banner text, offered moves: shown, never facts) or reference (`map.focus.place`, must name a place the
+  world holds). `table-engine.js` `resolveCues` checks references against the world `present()` and `fromSuggestion()` now pass
+  in: a storyteller's invented place is dropped with a reason. Notes in `pillars/mythos/docs/INTEGRATION.md`.
+- **Proofs:** `proofs/unit/mythos-cue-separation.test.mjs` (4): the roles; unsupported cues (unknown, unplayable, an unheld place)
+  dropped with a reason and the world byte-identical; a storyteller's answer whose banner and invented place never enter the
+  world on commit; a turn previewed, committed and presented with no storyteller and no provider (inference optional). The
+  registry test now requires a role for every parameter. All 316 Mythos unit proofs and the R2 and R3 browser journeys pass.
+
+## 19 · Existing applications: each group's real task, from the room, with synthetic data (DELIVERY item 5)
+
+Walks `tools/review/tasks_group1.mjs` to `tasks_group5.mjs` (shared helpers `tasks_common.mjs`), phone 390×844 with touch and
+reduced motion and desktop 1366×900, every third-party host blocked. Each app is entered from its room object, does its task,
+cancels where it offers to, reloads, and returns by the page's own room link with the same object chosen.
+
+- **Group 1** (Observatory, Aether, Kairos, Hermes, Polis, Records): a subject charted, a filtered signal view, a failed forecast
+  fetch, a day's commitment (draft cancelled, then kept), a message on the board, a hearing note, a registered document.
+  First failures, fixed: Observatory lost its signal filter on reload (kept for the tab now) and dropped a subject with no undo
+  (Undo in the toast now); Aether's sizing form could never be submitted with its defaults (the battery field's 2048 Wh was not
+  a valid step of 64 from 200, so nothing was saved; any whole Wh now). Aether says "Set a location" with no place and, when the
+  fetch fails, "local baseline preserved" with the stored reading untouched.
+- **Group 2** (Hearth, Garage, Bastion, Apollo, Argus): a room inspected, a service logged (a future date asks first; cancelling
+  logs nothing), a scenario item reviewed and kept, a meal drafted, cleared, then confirmed, a photo ingested. Argus stores a
+  synthetic photo carrying camera and GPS metadata without either, and nothing leaves the device.
+- **Group 3** (Sylade, Marketplace, Games, Piano, Foundry, Forge): Sylade is profile only (no forms, no private keys written,
+  nothing off the device, direct route works); an order staged, listed and sold with each confirmation cancelled first; a
+  title's direct link opens its detail; a practice session; a build with its way to the design; an assignment handed out and
+  found again.
+- **Group 4** (Atlas, Icarus, Odyssey, Quartermaster): a dated entry; a journal entry (no control on the page can trade and nothing
+  leaves the device); an itinerary; a stock recount cancelled, then kept with its before, after and reason in the history. The
+  receipt workshop stays a simulation: `tools/review/quartermaster_workshop.py` passes (preview and discard, partial receipt,
+  replay, cancel, item isolation, no storage writes).
+- **Group 5** (Privacy, Aegis, Continuity), synthetic negative tests only: no secret field in the account inventory; a stale second
+  tab never overwrites a policy; the vault is sealed (its words never stored in the clear), a wrong passphrase and a damaged file
+  are refused with nothing changed, and its stale-write guard holds. No synthetic secret appears in any console line.
+- **Result:** 29 apps × 2 devices, all passing. Every room link returns to the same object.
+- **Page-to-page transition:** returning from an app to its room raised "Transition was aborted" because the room did not opt into
+  the transitions the apps opt into; the room now does (with motion off for reduced motion) and catches its own. Chromium still
+  reports an abandoned transition when a link is taken a moment after a page appears (0-4 of 6 desktop cases per run in the walks,
+  none on the phone); it comes from the browser's navigation code, has no visible effect and is counted apart in the walks.
+- **Cleanup ledger** (`docs/architecture/CLEANUP.md`): no file was deleted in this work, so it needed no new row.
+- **Not taken:** the independent visual commission is Gemini's open offer FX-20261216-WORLD-INVENTORY. Its generator
+  (`tools/review/world-inventory.mjs`) runs on current main against Worlds e6bf462 and lists all 94 scenes, uninspected.
+
 ## Next
 
-Every reserved destination has its first workflow (sections 3-15) and every older app's room objects reach their action and
-return (section 16). Next: the groups' deeper actions with synthetic data, one group at a time, in DELIVERY order.
+Every item of DELIVERY addressed to Claude is done: items 1-4 (sections 1-15 and 18) and item 5 (sections 16, 17 and 19).
+The visual commission waits for Gemini (or for the owner to reassign it). Nothing here is owner-accepted.

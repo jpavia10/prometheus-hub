@@ -1,3 +1,7 @@
+## [2026-12-18] Claude — V4.2 finished for Claude's part: Mythos cue roles, and every older app's real task proved from its room
+
+- Mythos `capabilities.json` v3: every cue parameter is presentation, story or reference; the engine drops a cue naming a place the world doesn't hold; 4 new proofs (unsupported cues change nothing; inference optional). Task walks `tools/review/tasks_group1-5.mjs`: 29 apps × phone and desktop pass. Fixed on the way: Observatory filter lost on reload and Drop without undo; Aether's sizing form unsubmittable with its default battery size; the room page now joins the page transition. Handoff sections 18-19.
+
 ## [2026-12-17] Claude — FX-20261216-CLAUDE-JOURNEYS delivered to Astra for review
 
 - Delivered with 12 evidence entries (handoff sections 1-17): Mythos and Calliope (CHECK-1, CHECK-2), Question Desk and Kin, all 13 destinations, the 57-object probe of the older apps (57 of 57 live), Astra's feature proofs re-run on main. CHECK-3 is reported as it stands: deployed and walked live; the last live proof run was not clean (INTRO-1 timing on the CI runner), the same code passes 65 of 65 locally. Owner acceptance: none yet.
