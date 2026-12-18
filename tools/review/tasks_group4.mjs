@@ -22,6 +22,9 @@ const APPS = {
   },
   async icarus(page) {
     const at = await fromRoom(page, BASE, "icarus", 2);
+    /* only what the journal itself asks for: the room's public artwork (the media site) is fetched before the journal opens */
+    const sent = []; const watch = (r) => { if (!r.url().startsWith(BASE) && !/^(blob|data):/.test(r.url())) sent.push(r.url().slice(0, 100)); };
+    page.on("request", watch);
     await page.waitForSelector("#i-form", { state: "attached" }); await reveal(page, "#i-form");
     const n0 = await count(page, "prometheus.icarus.trades");
     for (const [k, v] of [["date", day(-1)], ["sym", "SYNTH"], ["qty", "1"], ["entry", "10"], ["exit", "11"], ["why", "Fixture journal entry"]]) { const f = page.locator(`#i-form [name="${k}"]`); if (await f.count()) await f.fill(v); }
@@ -31,7 +34,9 @@ const APPS = {
     need(!orderButtons.length, `the journal offers to trade: ${orderButtons.join(", ")}`);
     await page.reload({ waitUntil: "load" }); await page.waitForTimeout(500);
     need(await page.evaluate(() => document.body.textContent.includes("SYNTH")), "the journal entry is not rendered after reload");
-    return { at };
+    page.off("request", watch);
+    need(!sent.length, `the journal sent requests off the device: ${sent.join(", ")}`);
+    return { at, sentOffDevice: 0 };
   },
   async odyssey(page) {
     const at = await fromRoom(page, BASE, "odyssey", 3);
@@ -80,7 +85,7 @@ for (const tag of ["phone", "desktop"]) {
       const info = await fn(page);
       const health = await pageHealth(page);
       const back = await backToRoom(page, ROOMOBJ[app]);
-      const ok = back.same && !health.sideways && !health.strayNull && !page.errors.length && (app !== "icarus" || left === 0);
+      const ok = back.same && !health.sideways && !health.strayNull && !page.errors.length;
       record({ app, tag, pass: ok, detail: JSON.stringify({ ...info, health, back, offDevice: left, errors: page.errors.slice(0, 2), transitionAborts: page.transitionAborts }) });
     } catch (e) { record({ app, tag, pass: false, detail: String(e.message || e).split("\n")[0].slice(0, 240) + (page.errors.length ? " | errors " + page.errors.slice(0, 2).join(" ; ") : "") }); }
     await ctx.close();

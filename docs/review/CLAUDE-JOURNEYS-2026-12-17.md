@@ -358,7 +358,8 @@ cancels where it offers to, reloads, and returns by the page's own room link wit
 - **Group 5** (Privacy, Aegis, Continuity), synthetic negative tests only: no secret field in the account inventory; a stale second
   tab never overwrites a policy; the vault is sealed (its words never stored in the clear), a wrong passphrase and a damaged file
   are refused with nothing changed, and its stale-write guard holds. No synthetic secret appears in any console line.
-- **Result:** 29 apps × 2 devices, all passing. Every room link returns to the same object.
+- **Result:** 29 apps × 2 devices, all passing, locally and against the live site at 1c0bb7bc (18 Dec, 48 of 48 walk results;
+  the Icarus walk counts only what the journal itself sends, not the room's public artwork). Every room link returns to the same object.
 - **Known, not fixed: an abandoned page-to-page transition.** On desktop, going back from an app to its room makes Chromium report
   "Transition was aborted ... ViewTransition opt-in disabled" as a page error: the apps opt into cross-document transitions
   (`kit/prometheus.css`), the room does not, and the browser abandons the transition. Nothing visible happens and no script of
