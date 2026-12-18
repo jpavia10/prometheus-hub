@@ -1,13 +1,24 @@
 /* One-line include target for the transition integration candidate (Grok, 14 Dec 2026).
    Hub shell:     <script type="module" src="lab/transitions/adapter/boot.mjs"><\/script>
    App pages:     <script type="module" src="../../lab/transitions/adapter/boot.mjs"><\/script>
-   NOT included by any production page. It runs when the page opts in: the isolated candidate page
+   Included by the Hub shell, Dionysia (Cinema) and Athenaeum, and inert there unless the device opts in: the isolated candidate page
    (lab/integration/, <html data-ptx-candidate>) or localStorage "prometheus.ptx" === "1".
    Settings (localStorage): prometheus.ptx.level = direct|expressive|immersive, prometheus.ptx.media = media origin override,
    prometheus.ptx.sound = "1" to allow synthesized transition sound (audio focus still decides). */
 import { createInteriorCoordinator, interiorUnlocked, previewAppId } from "./interior-lifecycle.mjs";
 const HERE = new URL("../", import.meta.url);   // .../lab/transitions/
 const ROOT = new URL("../../", HERE);           // Hub root
+/** Device switch for trying the journeys: ?transitions=on turns them on for this device, ?transitions=off turns them off.
+    Read from the address the page was opened with, because the atlas may tidy the visible URL before modules run. */
+export function readSwitch(href, store) {
+  let q = null; try { q = new URL(href).searchParams.get("transitions"); } catch {}
+  try { if (q === "on") store.setItem("prometheus.ptx", "1"); else if (q === "off") store.removeItem("prometheus.ptx"); } catch {}
+  return q === "on" || q === "off" ? q : null;
+}
+if (typeof window !== "undefined") {
+  let opened = location.href; try { opened = performance.getEntriesByType("navigation")[0]?.name || opened; } catch {}
+  try { readSwitch(opened, localStorage); } catch {}
+}
 function get(k, d) { try { const v = localStorage.getItem("prometheus.ptx" + (k ? "." + k : "")); return v == null ? d : v; } catch { return d; } }
 const isolated = () => document.documentElement.hasAttribute("data-ptx-candidate") ||
   (document.documentElement.hasAttribute("data-ptx-app-preview") && !!previewAppId(location.pathname, ROOT.pathname));

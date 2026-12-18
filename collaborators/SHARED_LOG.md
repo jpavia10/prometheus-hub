@@ -1,3 +1,7 @@
+## [2026-12-18] Claude — Grok's journeys wired into the Hub behind a device switch, Theatre first
+
+- `boot.mjs` is included by the Hub, Dionysia (Cinema) and Athenaeum; off unless the device opts in with `?transitions=on` (`?transitions=off` undoes it). Expressive level is procedural only, so the 48 transition media files still on grok/recovery-audit-20261214 are not needed. Navigation goes first, any tap skips, reduced motion gets a short fade, sound stays off, Titan/Midas/money stay neutral, no @view-transition. Branch claude/wire-transitions, not merged.
+
 ## [2026-12-18] Claude — V4.2 finished for Claude's part: Mythos cue roles, and every older app's real task proved from its room
 
 - Mythos `capabilities.json` v3: every cue parameter is presentation, story or reference; the engine drops a cue naming a place the world doesn't hold; 4 new proofs (unsupported cues change nothing; inference optional). Task walks `tools/review/tasks_group1-5.mjs`: 29 apps × phone and desktop pass. Fixed on the way: Observatory filter lost on reload and Drop without undo; Aether's sizing form unsubmittable with its default battery size. Known, not fixed: Chromium reports an abandoned page transition on the way back from an app to its room (desktop only, no visible effect; needs one site-wide opt-in decision). Handoff sections 18-19.
