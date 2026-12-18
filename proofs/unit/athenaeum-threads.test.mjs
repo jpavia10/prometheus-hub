@@ -22,6 +22,8 @@ test("threads data: twelve whole threads, unique slug ids, every field the view 
       assert.match(r.date, /^\d{4}-\d{2}-\d{2}$/, t.id);
       assert.ok(r.quote_or_paraphrase, t.id);
       assert.equal(typeof r.verified, "boolean", t.id);
+      assert.ok(r.source, t.id + " refinement source locator");
+      if (r.excerpt) assert.equal(r.verified, true, t.id + " excerpt is verified words");
     }
     assert.ok(t.now && t.now.summary && t.now.summary.length > 40, t.id);
     assert.ok(t.tension && t.tension.length > 40, t.id);
@@ -31,7 +33,7 @@ test("threads data: twelve whole threads, unique slug ids, every field the view 
 test("threads honesty: verified words and paraphrase are counted, never blurred", () => {
   /* Pinned on purpose: flipping a verified flag is a content decision, and
      this count is where that decision shows up in review. */
-  assert.deepEqual(verifiedCount(threads), { verified: 29, paraphrase: 14 });
+  assert.deepEqual(verifiedCount(threads), { verified: 27, paraphrase: 16 });
   for (const t of threads) {
     const [first, last] = threadYears(t);
     assert.ok(first <= last, t.id);
@@ -47,6 +49,10 @@ test("threads connections resolve, never point at themselves, never repeat", () 
     for (const id of t.connections) {
       assert.ok(ids.has(id), t.id + " -> " + id);
       assert.notEqual(id, t.id);
+    }
+    for (const [id, note] of Object.entries(t.connection_notes || {})) {
+      assert.ok(t.connections.includes(id), t.id + " note for unconnected " + id);
+      assert.ok(note && note.length > 40, t.id + " -> " + id + " note carries its evidence");
     }
   }
 });

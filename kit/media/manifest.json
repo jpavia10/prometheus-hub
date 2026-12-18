@@ -7040,7 +7040,7 @@
   {
    "id": "PX.ENT.athenaeum.IRIS-WORLD.portrait.any.painted.v1",
    "asset": "transitions/athenaeum-arrival-portrait@1",
-   "durationMs": 7600,
+   "durationMs": 6042,
    "expressMs": 1400
   }
  ]

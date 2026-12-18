@@ -34,7 +34,7 @@ function entry(h, fmt, r, kind) {
     h("div.ath-thread-meta", null,
       h("time", { datetime: r.date || "" }, fmt(r.date)),
       h("span.ath-thread-kind", null, kind),
-      h("span.ath-thread-voice", null, verified ? "In his words" : "Paraphrase — not a quotation")),
+      h("span.ath-thread-voice", null, verified ? (r.excerpt ? "In his words (excerpt)" : "In his words") : "Paraphrase — not a quotation")),
     h("blockquote.ath-thread-quote", null, r.quote || r.quote_or_paraphrase || ""),
     r.source ? h("p.ath-thread-source", null, r.source) : null);
 }
@@ -63,7 +63,9 @@ function detail(h, fmt, go, threads, thread) {
           h("div.ath-tags", null, ...thread.connections.map((id) => {
             const other = byId.get(id);
             return other ? h("button.ath-tag.go", { type: "button", onclick: () => go("thread/" + encodeURIComponent(id), false) }, other.title + " →") : null;
-          })))
+          })),
+          ...thread.connections.filter((id) => thread.connection_notes && thread.connection_notes[id])
+            .map((id) => h("p.ath-thread-source", null, (byId.get(id) ? byId.get(id).title + ": " : "") + thread.connection_notes[id])))
       : null,
   ];
 }
@@ -73,7 +75,7 @@ function list(h, fmt, go, threads) {
   return [
     h("div.ath-pagehead", null,
       h("h2", null, "Threads"),
-      h("p.ath-thread-lede", null, "Twelve ideas kept whole: the spark, everything it became, and the tension it still carries. Words are shown as quotation only where the record verifies them; the rest is labelled paraphrase."),
+      h("p.ath-thread-lede", null, "Twelve ideas kept whole: the spark, everything it became, and the tension it still carries. Words are shown as quotation only where the record verifies them; the rest is labelled paraphrase. Dates are Pacific; excerpts are marked; the December 2026 voice quotations are single-transcription grade."),
       h("p.ath-folio", null,
         h("span", null, h("b", null, String(threads.length)), " threads"),
         h("span", null, h("b", null, String(counts.verified)), " verified quotations"),

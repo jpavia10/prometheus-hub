@@ -12,7 +12,7 @@
   "scene": "exterior:athenaeum",
   "route": "../../pillars/athenaeum/",
   "routeKind": "hub-page",
-  "note": "Establishes the transition language only; the Athenaeum interior is not built or approved here."
+  "note": "Establishes the transition language only. The Athenaeum interior room is built and live (city-atlas/interiors/?room=athenaeum); owner review/acceptance is still pending, so interior.status stays planned until that review closes."
  },
  "style": {
   "signature": "portico-constellation",
@@ -116,6 +116,6 @@
  "interior": {
   "status": "planned",
   "preview": "procedural-placeholder",
-  "note": "V4.1 P3 names the Athenaeum library as the first interior pilot; not built or approved (G3). The transition shows a labelled preview only."
+  "note": "V4.1 P3 named the Athenaeum library as the first interior pilot. The room is now built and live with functional hotspots; atlas review is still pending, so status remains planned (schema: completed only when a reviewed interior exists). The transition itself still shows a labelled preview only."
  }
 }
