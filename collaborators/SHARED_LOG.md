@@ -96,6 +96,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### 18 December 2026 · Claude · Splash on every open, town surface FX suspended
+
+The intro splash was gated by `sessionStorage` (`prom.deck.boot`), which a home-screen app keeps for days, and `boot()` also skipped itself under reduced motion; it now plays on every fresh load (skipped only when returning from a pillar page or back button, when the clock is pinned, or `?boot=0` / `prom.deck.noboot`), and the town greeting rises with it. No dedicated water renderer exists on `main`; I suspended the town shader's valley mist and light shafts behind `TOWN_FX_SURFACE = false` (realm.js), capped the town's render scale at 1.5, and started pillar paintings (kit/world.js, the Theatre page) with shafts and motes off (`?fx=1` restores them). Unit tests 1066 pass; no device or screenshot check was possible.
+
 ### [2026-12-17] Claude: Iris is promoted: compare two versions with a wipe, keep provenance, record the decision
 - `pillars/iris/`: two local pictures at the same zoom and pan with Wipe (drag or ←/→), Flip (tap or Space) and Difference; provenance from the file (type, size, pixels, SHA-256, date) plus tool, prompt or source, author and note; keep A, B, both or neither with a reason, recorded by fingerprint (never the picture) and exported as `iris-decision/1`; "Check the files" confirms later that two files are the ones a decision names. SVG refused (script). The harbor painter's loft: landscape `#compare`, oil studies `#decisions`, lantern `#open`.
 - Promotion by the new `tools/registry/promote.py` (registry, deck, reach, kit, town place on the pier, atlas, room actions, worker; menu painting cropped from the published 8K interior, SHA-256 checked). Count proofs 31 routes, 29 apps, 11 placeholders; proposed-owner fixtures moved from Iris to Dionysia. Unit 1002/1002; walk `tools/review/iris_journey.mjs` phone and desktop.

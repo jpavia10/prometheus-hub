@@ -22,6 +22,11 @@ const LABEL = Object.fromEntries(PILLAR_DOMAINS.filter((d) => d.quad).map((d) =>
 function hueRgb(hue, s = 0.9, l = 0.62) { const k = (n) => (n + hue / 30) % 12, a = s * Math.min(l, 1 - l); const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return [f(0), f(8), f(4)]; }
 
 const VS = "attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }";
+/* 2026-12-18 (owner: the home is "super laggy ... I'm almost positive it's the water rendering ... the water effects are awful anyway ... strip that for now"):
+   the town's animated surface layers are SUSPENDED, not deleted: TOWN_FX_SURFACE (the drifting valley-floor mist and the light shafts, the shimmering
+   layers over the painted water) is false. Flip it to true to bring them back. The painted water itself is in the painting; the water
+   SOUND (townsound.js) is untouched. */
+const TOWN_FX_SURFACE = false;
 const FS = `precision highp float;
 uniform vec2 R; uniform float T; uniform sampler2D IMG; uniform sampler2D DEP; uniform sampler2D LIT; uniform vec2 IR; uniform vec3 VIEW;
 uniform vec2 PAR; uniform float Q; uniform vec2 SP; uniform vec3 SC; uniform float SEL; uniform float DIVE; uniform float HAS;
@@ -74,10 +79,12 @@ void main(){
     vec3 fogC = mix(vec3(.16, .18, .24), vec3(.72, .76, .82), day);
     col = mix(col, fogC, FOG * (.35 + .5 * (1. - dep)));
     col += vec3(.85, .9, 1.) * FLASH * (.45 + .3 * skyM);
-    if (Q > .5) { vec2 st = vec2(0., -.006); float ray = texture2D(LIT, u + st).r * .6 + texture2D(LIT, u + st * 2.).r * .4 + texture2D(LIT, u + st * 3.).r * .25; col += vec3(.82, .88, 1.) * ray * .05; }
+    ${TOWN_FX_SURFACE ? `    if (Q > .5) { vec2 st = vec2(0., -.006); float ray = texture2D(LIT, u + st).r * .6 + texture2D(LIT, u + st * 2.).r * .4 + texture2D(LIT, u + st * 3.).r * .25; col += vec3(.82, .88, 1.) * ray * .05; }` : ""}
+    ${TOWN_FX_SURFACE ? `
     /* mist drifting along the valley floor, thicker far away */
     float mist = n2(vec2(u.x * 9. + T * .03, u.y * 22.)) * n2(vec2(u.x * 23. - T * .05, u.y * 40.));
     col += vec3(.55, .62, .82) * mist * .08 * smoothstep(.25, .55, u.y) * (1. - dep);
+    ` : ""}
     /* the chosen place burns (the others glow by their labels' halos, which cost the GPU nothing per pixel) */
     if (SEL > -.5) { vec2 d = (u - SP.xy) * IR * VIEW.z / R.y; float r2 = dot(d, d); col += SC * (exp(-r2 * 900.) * .34 + exp(-r2 * 90.) * .09) * (.85 + .15 * sin(T * 2.)); }
   }
@@ -269,7 +276,7 @@ export function realm(ctx) {
         setTimeout(up, 4000); }
       if (gl && !im) el.classList.add("rl-flat");   /* flat only when the painting never came (d80 tied this to the 6k test by mistake) */
       V.cx = V.tcx = coreXY[0]; V.cy = V.tcy = 0.5; clampV(); V.cx = V.tcx; V.cy = V.tcy; V.z = V.tz; size();
-      let first = false; try { first = !sessionStorage.getItem("prom.deck.opened"); sessionStorage.setItem("prom.deck.opened", "1"); } catch (e) { /* every time */ }
+      let first = true; try { if (sessionStorage.getItem("prom.deck.noboot")) first = false; } catch (e) { /* every time */ }   /* 2026-12-18: the greeting rises on every open, with the splash (it was once a session) */
       if (first && !calm && !qs.get("now")) {
         const w = ctx.weather(), d = w && w.now ? wx.describe(w.now.code, w.now.isDay) : null, hr = clock.now().getHours(), name = (ctx.store.get("profile").name || "").split(" ")[0];
         const greet = hr < 5 ? "Good night" : hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : hr < 22 ? "Good evening" : "Good night";
@@ -319,7 +326,7 @@ export function realm(ctx) {
   }
   readSky(); Object.assign(SK, SKT); const skyTimer = setInterval(() => { readSky(); readSeason(); readPlate(); wake(); }, 2e4);
   ready.then(() => { if (!dead) { readSeason(); readPlate(); } });
-  const dprMax = Math.min(2, devicePixelRatio || 1); let dpr = dprMax, fxDpr = Math.min(1.5, devicePixelRatio || 1);
+  const dprMax = Math.min(1.5, devicePixelRatio || 1);   /* 2026-12-18: was 2 (lag on a 3x phone) */ let dpr = dprMax, fxDpr = Math.min(1.5, devicePixelRatio || 1);
   const motes = Array.from({ length: 30 }, (_, i) => ({ x: ((i * 0.618034) % 1), y: 0.42 + ((i * 0.3719) % 0.48), z: 0.5 + (i % 4) * 0.35, s: 1.1 + (i % 3) * 0.7, ph: i * 1.3, hue: i % 3 === 0 ? 196 : i % 3 === 1 ? 262 : 168 }));
   let meteor = null;
   const byIdIdx = Object.fromEntries(places.map((pl, i) => [pl.p.id, i]));

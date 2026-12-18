@@ -24,7 +24,7 @@ DEFAULT_ROUTES = [
     {"id": "mythos", "path": "pillars/mythos/", "wait": "body", "settle": 2500, "title": "Mythos"},
 ]
 DEVICES = {"desktop": {"viewport": {"width": 1440, "height": 900}}, "phone": {"viewport": {"width": 390, "height": 844}, "has_touch": True, "is_mobile": True, "device_scale_factor": 2}}
-SKIP_INTRO = "try { sessionStorage.setItem('prom.deck.boot','1'); sessionStorage.setItem('prometheus.splash.seen.v1','1'); sessionStorage.setItem('prom.deck.opened','1'); } catch (e) {}"
+SKIP_INTRO = "try { sessionStorage.setItem('prom.deck.noboot','1'); sessionStorage.setItem('prometheus.splash.seen.v1','1'); sessionStorage.setItem('prom.deck.opened','1'); } catch (e) {}"
 
 
 def serve(root):

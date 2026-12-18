@@ -361,15 +361,29 @@ export function titanTile(d) {
     h("span.coins", (d.newest || []).map((c) => h("img", { src: c.img, alt: "", loading: "lazy", decoding: "async", width: 96, height: 96 }))), h("small.quiet", "newest arrivals"));
 }
 
-/** The boot: once a session (d85, owner: "Gemini made a new intro splash i dont see that yet"; 2026-12-07 rebuilt as a film, "3 out of 100 ...
-    make it way better"). deck/splash.js plays the intro film (9:16 on an upright phone, 16:9 elsewhere; Gemini's shader if the film cannot play),
-    PROMETHEUS ignites over the calm ending; tap, Escape, Space or Enter skips it. While it plays
-    the body carries "booting"; when it is gone "prom:booted" fires and the town's own opening (realm.js) rises. Skipped when the clock is
-    pinned (the proofs) or motion is reduced, unless ?boot=1 forces it. */
+/** The boot: the splash plays EVERY time the app is opened (2026-12-18, owner: "Every time I open the app, it should do the splash. ... it never
+    does that"). Cause: it was gated by sessionStorage ("prom.deck.boot"), and a phone app / home-screen page keeps its session for days, so
+    after the first run it was skipped for good. Now it plays on every fresh load of the hub; it is skipped only when you come back to the
+    hub from inside the app (a pillar page's link or the back button, which reload this page), when the router re-renders the home within
+    one page load, when the clock is pinned (the proofs) or motion is reduced (unless ?boot=1 forces it), or on ?boot=0 / sessionStorage
+    "prom.deck.noboot" (the screenshot tools). deck/splash.js plays the intro film (9:16 on an upright phone, 16:9 elsewhere; Gemini's shader if
+    the film cannot play), PROMETHEUS ignites over the calm ending; tap, Escape, Space or Enter skips it. While it plays the body carries
+    "booting"; when it is gone "prom:booted" fires and the town's own opening (realm.js) rises. */
+let bootedThisLoad = false;
+function cameFromInsideApp() {
+  try {
+    const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (nav && nav.type === "back_forward") return true;
+    return !!document.referrer && new URL(document.referrer).origin === location.origin;
+  } catch (e) { return false; }
+}
 export function boot(force) {
-  let seen = false; try { seen = !!sessionStorage.getItem("prom.deck.boot"); sessionStorage.setItem("prom.deck.boot", "1");
+  let off = new URLSearchParams(location.search).get("boot") === "0";
+  try { if (sessionStorage.getItem("prom.deck.noboot")) off = true;
     if (sessionStorage.getItem("prom.deck.replay")) { sessionStorage.removeItem("prom.deck.replay"); force = true; } } catch (e) { /* play it */ }
-  if ((seen && !force) || (still() && !force) || (clock.pinned && clock.pinned() && !force)) return;
+  if (bootedThisLoad && !force) return; bootedThisLoad = true;
+  if (off && !force) return;
+  if ((cameFromInsideApp() && !force) || (clock.pinned && clock.pinned() && !force)) return;
   document.body.classList.add("booting"); bootSound(); let over = false;
   const end = () => { if (over) return; over = true; document.body.classList.remove("booting"); dispatchEvent(new Event("prom:booted")); };
   import("../splash.js").then((m) => m.mountPrometheusSplash({ subtitle: PILLARS.length + " pillars · one fire", pillars: PILLARS.map((p) => p.short || p.name), onComplete: end }))

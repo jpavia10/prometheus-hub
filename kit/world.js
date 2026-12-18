@@ -112,9 +112,9 @@
       gl.uniform1f(U.FY, FOCUS[o.id] || (acc && acc.fy != null ? acc.fy : 0.46)); gl.uniform1f(U.BAND, 0.19);
 
       var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var st = { px: 0, py: 0, tx: 0, ty: 0, z: o.dive ? 1.6 : 1.06, fl: o.dive ? 1 : 0, q: 1, slow: 0 }, z0 = st.z, fl0 = st.fl, tArr = o.since || 0;   /* since: the arrival clock already started (the held painting, kit.js) */
+      var st = { px: 0, py: 0, tx: 0, ty: 0, z: o.dive ? 1.6 : 1.06, fl: o.dive ? 1 : 0, q: new URLSearchParams(location.search).get("fx") === "1" ? 1 : 0, slow: 0 }, z0 = st.z, fl0 = st.fl, tArr = o.since || 0;   /* since: the arrival clock already started (the held painting, kit.js) */
       if (still) { st.z = 1; st.fl = 0; z0 = 1; fl0 = 0; }
-      var scale = 0.8;
+      var scale = 0.7;
       function size() { var d = Math.min(1, devicePixelRatio || 1) * scale; cv.width = Math.round(innerWidth * d); cv.height = Math.round(innerHeight * d); gl.viewport(0, 0, cv.width, cv.height); }
       size(); addEventListener("resize", function () { size(); wake(); }, { passive: true });
       var t0 = performance.now(), last = t0, raf = 0, lastDraw = 0, vis = true, bandCur = 0.19;
