@@ -34,3 +34,9 @@ test('the withdrawn page-transition opt-in stays withdrawn',()=>{
   for(const p of ['index.html','pillars/dionysia/index.html','pillars/athenaeum/index.html'])
     assert.doesNotMatch(read(p),/@view-transition/,p);
 });
+
+test('a page marked for the review seam lets app-bootstrap start the adapter after its host exists',()=>{
+  const boot=read('lab/transitions/adapter/boot.mjs'),seam=read('lab/integration/app-bootstrap.mjs');
+  assert.match(boot,/hasAttribute\("data-ptx-app-preview"\) && !window\.PrometheusRuntime\)\) await startAdapter\(\)/);
+  assert.match(seam,/await boot\.startAdapter\(\)/);
+});

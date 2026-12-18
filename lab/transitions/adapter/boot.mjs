@@ -24,7 +24,11 @@ const isolated = () => document.documentElement.hasAttribute("data-ptx-candidate
   (document.documentElement.hasAttribute("data-ptx-app-preview") && !!previewAppId(location.pathname, ROOT.pathname));
 const enabled = () => isolated() || get("", "0") === "1";
 
-if (typeof window !== "undefined" && enabled() && !window.__ptxAdapter) {
+let starting = false;
+/** Installs the adapter once. The review seam (lab/integration/app-bootstrap.mjs) builds its shared host first and then calls this. */
+export async function startAdapter() {
+  if (typeof window === "undefined" || starting || window.__ptxAdapter || !enabled()) return;
+  starting = true;
   window.__ptxHook = window.__ptxHook || { version: 1, superseded: "adapter" }; // the older hook.mjs stays inert if also present
   const t0 = performance.now();
   const [{ installAdapter }, { createTransitionPlayer }, rt] = await Promise.all([import("./adapter.mjs"), import("../player.mjs"), import("./runtime.mjs").catch(() => null)]);
@@ -66,3 +70,5 @@ if (typeof window !== "undefined" && enabled() && !window.__ptxAdapter) {
   handle.start();
   if (handle.page.kind === "pillar") (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => rooms.warm(handle.page.id));
 }
+// A page marked for the review seam waits for app-bootstrap, so the adapter connects to that host and not to a shim.
+if (typeof window !== "undefined" && !(document.documentElement.hasAttribute("data-ptx-app-preview") && !window.PrometheusRuntime)) await startAdapter();
