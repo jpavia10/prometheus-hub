@@ -1,3 +1,7 @@
+## [2026-12-17] Sebastian — Privacy freeze honesty: unrecorded bureaus no longer claim FROZEN
+
+- `pillars/privacy/s24-ref.js` defaulted Equifax/Experian/TransUnion to `{state:"frozen"}` with no record, and one click persisted the other bureaus' invented defaults. Absence now reads “not recorded”; FROZEN renders only from a state the user explicitly recorded under the unchanged `prometheus.privacy.freezesV1` key. Users can record frozen/not-frozen, record a thaw (48-hour refreeze reminder unchanged), or clear a record back to unknown. Rendering writes nothing; stored records are preserved. Static proof: `proofs/unit/privacy-freeze-honesty.test.mjs`. Stamp `-privacyhonesty1`.
+
 ## [2026-12-18] Claude — V4.2 finished for Claude's part: Mythos cue roles, and every older app's real task proved from its room
 
 - Mythos `capabilities.json` v3: every cue parameter is presentation, story or reference; the engine drops a cue naming a place the world doesn't hold; 4 new proofs (unsupported cues change nothing; inference optional). Task walks `tools/review/tasks_group1-5.mjs`: 29 apps × phone and desktop pass. Fixed on the way: Observatory filter lost on reload and Drop without undo; Aether's sizing form unsubmittable with its default battery size. Known, not fixed: Chromium reports an abandoned page transition on the way back from an app to its room (desktop only, no visible effect; needs one site-wide opt-in decision). Handoff sections 18-19.
