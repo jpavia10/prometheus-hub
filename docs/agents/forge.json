@@ -1,8 +1,8 @@
 {
- "built": "2026-12-18T01:44:36Z",
- "checked": "2026-12-18T07:20:10Z",
+ "built": "2026-12-18T08:40:40Z",
+ "checked": "2026-12-18T08:40:40Z",
  "version": 2,
- "today": "2026-12-17",
+ "today": "2026-12-18",
  "sources": {
   "queues": {
    "read": 41,
@@ -24,7 +24,7 @@
  },
  "totals": {
   "todo": 42,
-  "late": 4,
+  "late": 5,
   "due7": 32,
   "delivered": 3,
   "queued": 17,
@@ -38,7 +38,7 @@
    "due7": 14,
    "delivered": 0,
    "queued": 9,
-   "done7": 21,
+   "done7": 2,
    "withdrawn": 67,
    "suspended": 86,
    "items": 85,
@@ -71,10 +71,10 @@
   "Grok": {
    "todo": 4,
    "late": 2,
-   "due7": 1,
+   "due7": 2,
    "delivered": 0,
    "queued": 0,
-   "done7": 88,
+   "done7": 1,
    "withdrawn": 61,
    "suspended": 54,
    "items": 5,
@@ -106,8 +106,8 @@
   },
   "Muse": {
    "todo": 6,
-   "late": 0,
-   "due7": 6,
+   "late": 1,
+   "due7": 5,
    "delivered": 3,
    "queued": 2,
    "done7": 1,
@@ -2220,7 +2220,7 @@
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_muse.md"
    },
-   "late": false
+   "late": true
   },
   {
    "ai": "Muse",
