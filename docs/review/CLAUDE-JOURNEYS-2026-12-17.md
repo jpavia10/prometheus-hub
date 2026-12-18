@@ -359,10 +359,13 @@ cancels where it offers to, reloads, and returns by the page's own room link wit
   tab never overwrites a policy; the vault is sealed (its words never stored in the clear), a wrong passphrase and a damaged file
   are refused with nothing changed, and its stale-write guard holds. No synthetic secret appears in any console line.
 - **Result:** 29 apps × 2 devices, all passing. Every room link returns to the same object.
-- **Page-to-page transition:** returning from an app to its room raised "Transition was aborted" because the room did not opt into
-  the transitions the apps opt into; the room now does (with motion off for reduced motion) and catches its own. Chromium still
-  reports an abandoned transition when a link is taken a moment after a page appears (0-4 of 6 desktop cases per run in the walks,
-  none on the phone); it comes from the browser's navigation code, has no visible effect and is counted apart in the walks.
+- **Known, not fixed: an abandoned page-to-page transition.** On desktop, going back from an app to its room makes Chromium report
+  "Transition was aborted ... ViewTransition opt-in disabled" as a page error: the apps opt into cross-document transitions
+  (`kit/prometheus.css`), the room does not, and the browser abandons the transition. Nothing visible happens and no script of
+  ours raises it, so a script cannot catch it; the walks count it apart (one per desktop return; none on a phone with reduced
+  motion). Opting the room in moved the same report to the room's way back to the city and broke the living-city offline proof,
+  so that change was withdrawn. A real fix needs one decision for the whole site: either every page that links to another opts
+  in, or none does.
 - **Cleanup ledger** (`docs/architecture/CLEANUP.md`): no file was deleted in this work, so it needed no new row.
 - **Not taken:** the independent visual commission is Gemini's open offer FX-20261216-WORLD-INVENTORY. Its generator
   (`tools/review/world-inventory.mjs`) runs on current main against Worlds e6bf462 and lists all 94 scenes, uninspected.

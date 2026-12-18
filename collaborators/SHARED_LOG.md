@@ -1,6 +1,6 @@
 ## [2026-12-18] Claude — V4.2 finished for Claude's part: Mythos cue roles, and every older app's real task proved from its room
 
-- Mythos `capabilities.json` v3: every cue parameter is presentation, story or reference; the engine drops a cue naming a place the world doesn't hold; 4 new proofs (unsupported cues change nothing; inference optional). Task walks `tools/review/tasks_group1-5.mjs`: 29 apps × phone and desktop pass. Fixed on the way: Observatory filter lost on reload and Drop without undo; Aether's sizing form unsubmittable with its default battery size; the room page now joins the page transition. Handoff sections 18-19.
+- Mythos `capabilities.json` v3: every cue parameter is presentation, story or reference; the engine drops a cue naming a place the world doesn't hold; 4 new proofs (unsupported cues change nothing; inference optional). Task walks `tools/review/tasks_group1-5.mjs`: 29 apps × phone and desktop pass. Fixed on the way: Observatory filter lost on reload and Drop without undo; Aether's sizing form unsubmittable with its default battery size. Known, not fixed: Chromium reports an abandoned page transition on the way back from an app to its room (desktop only, no visible effect; needs one site-wide opt-in decision). Handoff sections 18-19.
 
 ## [2026-12-17] Claude — FX-20261216-CLAUDE-JOURNEYS delivered to Astra for review
 

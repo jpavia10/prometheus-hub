@@ -96,6 +96,3 @@ dialog form,#list a{display:flex;justify-content:space-between;align-items:cente
  #plane{animation:enter .55s ease-out both}
  @keyframes enter{from{opacity:.25}to{opacity:1}}
 }
-/* 18 Dec 2026: the room takes part in the page-to-page transition the pillars opt into (kit/prometheus.css); without it the browser
-   abandoned the transition on the way back and raised a page error. Reduced motion keeps a plain change of page. */
-@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
