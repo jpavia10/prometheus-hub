@@ -1,0 +1,8 @@
+repo	branch	sha	holds	recommendation	lane
+prometheus-media-transitions	grok/recovery-audit-20261214	828183e1	68 asset files + pack.json listing 53 assets (~415 MB); the hub manifest kit/media/manifest.json already lists all 53 but media main publishes 5	INTEGRATE FIRST: without it the transitions have no media on the live site	Grok / Claude (needs push access to the media repo)
+prometheus-media-transitions	grok/destination-keyframes-20261214	e8564c46	stacked evidence screenshots (emulated)	DROP after recovery-audit assets are merged (evidence only)	Grok
+prometheus-media-transitions	grok/integration-evidence-20261214	1b891236	stacked evidence screenshots (emulated)	DROP after merge	Grok
+prometheus-media-transitions	grok/destination-journeys-20261214	ee98db8a	373 evidence files for the all-42 sweep (emulated)	DROP after merge, or keep as the evidence branch	Grok
+prometheus-media-worlds	astra/aether-courtyard-v41	d0c03588	optional Aether courtyard study (ahead 1)	KEEP (DELIVERY.md keeps it separate from the 8K release)	Astra
+prometheus-media-worlds	astra/v41-atlas-remasters	e88258cf	ahead 0	SAFE DELETE (merged as PR #2)	Astra / Claude
+prometheus-media-worlds	astra/v41-interior-media	9c418a20	ahead 0	SAFE DELETE (merged)	Astra / Claude
