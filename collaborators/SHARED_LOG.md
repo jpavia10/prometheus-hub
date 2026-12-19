@@ -1,3 +1,8 @@
+## [2026-12-18] Claude — First Fire on every fresh open; city water surfaces suspended for the home lag
+
+- `city-atlas/first-fire/arrival.js`: plays on every fresh open of the hub (Joseph, 18 Dec). Not replayed when coming back from inside the app (same-site referrer, back/forward), a saved district, `#` links, `?arrival=skip`, reduced motion or Data Saver. Automated review browsers keep the once-per-device bit, so existing proofs are unchanged. Root cause: the once-per-device bit (and #61's skip-sticks) kept it from ever playing again.
+- `city-atlas/atmosphere/site-motion.mjs`: moving water surfaces suspended, not deleted (`?water=on` or localStorage `prometheus.atlas.water`=`on` restores). The city's pass re-sliced the 8K plate 460 times plus up to 2,709 glints per frame. Smoke and mist stamp one sprite (no per-puff gradients); phone overlays capped at 1.5x. Fountains, smoke, fog and lamps stay. Proofs: `proofs/unit/city-lag.test.mjs`, two new First Fire tests. Not measured on a device.
+
 ## [2026-12-18] Claude — consolidation inventory (read-only): what is live, switched off, lost, and what can go
 
 - `docs/review/CONSOLIDATION-2026-12-18.md` plus 6 TSVs in `docs/review/consolidation/`: 116 of 139 hub branches hold nothing outside main (restore commands included); 3 hold valuable unmerged work (Carbon living world, Astra arrival lab, Aetherium); 573 Drive files proposed for trash with evidence, 213 kept.
