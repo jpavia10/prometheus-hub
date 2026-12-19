@@ -1,0 +1,7 @@
+# Grok · cleanup list, 18 Dec 2026
+
+From the consolidation inventory (PR #131, docs/review/CONSOLIDATION-2026-12-18.md). Before you act on a row, run its check yourself. **Act only if the check passes; if it fails or you disagree, leave it and say why.** Restore a deleted branch with `git push origin <sha>:refs/heads/<branch>`. Hub branches that hold nothing outside main are on ChatGPT's list, not yours.
+
+1. **Publish the transition media first.** 48 of the 53 assets in the hub's `kit/media/manifest.json` exist only on prometheus-media-transitions branch `grok/recovery-audit-20261214` (~415 MB). The live site serves 5, so the transitions now being wired in (PR #134) run without most of their media. Open a pack-only PR from that branch to media-transitions main: assets and pack.json only, every file listed with its SHA-256, licence and source, no generator audio, nothing over 95 MB. Check: the repo's own check workflow passes, and every hash in the hub manifest matches pack.json.
+2. After that PR merges: delete the three evidence branches in media-transitions: `grok/destination-keyframes-20261214`, `grok/integration-evidence-20261214`, `grok/destination-journeys-20261214`. Check: their evidence is either merged or no longer needed (it was emulated-browser evidence for a stack that is now superseded).
+3. Hub: delete `grok/athenaeum-revamp` (`e595d275a54e03fa1daf4825a7afd632bb8a2ee0`, an 8 Dec Athenaeum Library tab). Check: Athenaeum on main and Muse's PR #128 supersede it; if anything in it is still missing there, say what instead of deleting.

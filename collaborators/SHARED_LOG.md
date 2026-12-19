@@ -1,3 +1,8 @@
+## [2026-12-18] Claude — consolidation inventory (read-only): what is live, switched off, lost, and what can go
+
+- `docs/review/CONSOLIDATION-2026-12-18.md` plus 6 TSVs in `docs/review/consolidation/`: 116 of 139 hub branches hold nothing outside main (restore commands included); 3 hold valuable unmerged work (Carbon living world, Astra arrival lab, Aetherium); 573 Drive files proposed for trash with evidence, 213 kept.
+- Biggest loss: 48 of the 53 transition media files the hub lists exist only on media-transitions `grok/recovery-audit-20261214`. First Fire's skip-on-return (#61 via #79) is the likely cause of the missing splash. Nothing deleted or trashed.
+
 ## [2026-12-17] Sebastian — Privacy freeze honesty: unrecorded bureaus no longer claim FROZEN
 
 - `pillars/privacy/s24-ref.js` defaulted Equifax/Experian/TransUnion to `{state:"frozen"}` with no record, and one click persisted the other bureaus' invented defaults. Absence now reads “not recorded”; FROZEN renders only from a state the user explicitly recorded under the unchanged `prometheus.privacy.freezesV1` key. Users can record frozen/not-frozen, record a thaw (48-hour refreeze reminder unchanged), or clear a record back to unknown. Rendering writes nothing; stored records are preserved. Static proof: `proofs/unit/privacy-freeze-honesty.test.mjs`. Stamp `-privacyhonesty1`.
