@@ -1,3 +1,4 @@
+import {EXTERIOR_LIGHTS} from './exterior-lights.mjs';
 // Anchors in the original painting's coordinate system. Uncharted surfaces stay dry.
 // Water is sampled from the current plate. All fire, spray and sparks are procedural.
 const sites = {
@@ -21,23 +22,39 @@ const sites = {
       [1542,227,232,117,'M1544 230H1774V339L1732 337L1738 319L1750 304L1727 270L1699 301L1706 316L1710 337L1638 335L1600 307L1546 292L1542 261L1583 256L1568 243L1544 241Z',1634]
     ]
   },
-  theatre:{fires:[[610,445,11,17],[648,426,15,23],[785,412,16,26],[881,464,14,20],[934,431,15,23]],
+  theatre:{fires:[[610,445,11,17],[648,426,15,23],[785,412,16,26],[881,464,14,20],[934,431,15,23]],lamps:[[1061,605,4],[1078,550,3],[1356,508,3]],
     water:[[1270,390,450,220,'M1272 526L1449 439L1497 466L1530 422L1585 394L1690 407L1620 479L1550 501L1470 550L1378 552L1350 595Z']]},
-  "foundry-quarter":{fires:[[535,525,34,24],[631,535,6,8]],lamps:[[473,470,4],[580,431,3]],
+  "foundry-quarter":{fires:[[535,525,34,24],[631,535,6,8]],lamps:[[473,470,4],[580,429,3],[858,342,3.5],[941,351,3.5],[774,464,3.5],[1157,444,3.5],[1327,372,3.5],[71,506,4],[126,496,3,"lamp"]],
     smoke:[[458,94,95,-92],[512,85,146,-78],[605,89,135,-92]],
     water:[[700,717,1074,170,'M711 789L928 750L941 769L1050 784L1066 846L1129 834L1144 787L1200 790L1222 867L1265 862L1330 739L1530 763L1774 758V887H700Z']]},
   acropolis:{flows:[[1612,335,1627,411,12],[1623,412,1667,464,26],[1665,464,1744,505,15]],lamps:[[722,261,3],[792,266,3],[1111,265,3]]},
-  "old-town":{jets:[[1731,598,1719,643,4]],water:[[1450,625,324,64,'M1450 654L1535 641L1540 655L1575 666L1593 637L1679 628L1774 648L1740 663L1654 679L1543 666Z']]},
-  harbor:{water:[[860,362,914,525,'M891 533L1050 513L1155 493L1212 522L1247 559L1523 542L1600 483L1583 412L1774 367V887H1260L1246 814L1099 760L1014 739L981 652L895 625Z',1657]]},
+  "old-town":{lamps:[[428,555,4],[709,707,4]],jets:[[1731,598,1719,643,4]],water:[[1450,625,324,64,'M1450 654L1535 641L1540 655L1575 666L1593 637L1679 628L1774 648L1740 663L1654 679L1543 666Z']]},
+  harbor:{lamps:[[1717,164,4,"lamp"],[1087,316,3],[310,572,4],[283,273,3],[142,640,4]],water:[[860,362,914,525,'M891 533L1050 513L1155 493L1212 522L1247 559L1523 542L1600 483L1583 412L1774 367V887H1260L1246 814L1099 760L1014 739L981 652L895 625Z',1657]]},
+  agora:{lamps:[[1741,558,4]]},
+  foundry:{lamps:[[188,214,7],[17,319,5],[73,424,4,"lamp"],[1258,274,5],[1336,375,4.5]]},
   "hearth-district":{fires:[[1161,684,21,16]],smoke:[[306,137,75,-126],[653,147,122,-110]]}
 };
 const {sin,cos,PI,min,max,floor}=Math;
 const fract=x=>x-floor(x);
 const random=i=>fract(sin(i*164.43+72.2)*8742.36);
-function glow(c,x,y,r,color,alpha){
-  const g=c.createRadialGradient(x,y,0,x,y,r);
+// Lights are painted once into sprites; each one then costs a drawImage, not a fresh gradient.
+function haloSprite(color){
+  const tile=document.createElement('canvas');tile.width=tile.height=64;
+  const x=tile.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
   g.addColorStop(0,color);g.addColorStop(1,'rgba(255,111,16,0)');
-  c.globalAlpha=min(1,max(0,alpha));c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);
+  x.fillStyle=g;x.fillRect(0,0,64,64);return tile;
+}
+function glow(c,sprite,x,y,r,alpha){
+  c.globalAlpha=min(1,max(0,alpha));c.drawImage(sprite,x-r,y-r,2*r,2*r);
+}
+// Each light keeps its own pace, seeded by where it hangs, so neighbours never pulse together.
+// A lantern is a flame behind glass and flickers; a lamp breathes slowly; a tiny far light twinkles.
+export function lightKind([,,r,kind]){return kind||(r<=2.5?'twinkle':'lantern');}
+export function lightLevel(kind,t,x,y){
+  const s=random(x*.37+y*1.91),p=s*40,k=.8+.45*s;
+  if(kind==='lamp')return .82+.1*sin(p+1.3*k*t)+.05*sin(p*1.3+3.1*k*t);
+  if(kind==='twinkle')return .62+.22*sin(p+2.1*k*t)+.13*sin(p*1.7+5.3*k*t);
+  return .74+.14*sin(p+7.3*k*t)+.09*sin(p*1.7+17.1*k*t)+.05*sin(p*2.3+31.7*k*t);
 }
 // A small scalar field travels upward. Cooler eddies cut channels between hot plumes.
 function flameTexture(){
@@ -65,9 +82,9 @@ function flameTexture(){
     ctx.putImageData(pixels,0,0);return tile;
   };
 }
-function fire(c,t,texture,[x,y,w,h]){
+function fire(c,t,texture,halo,[x,y,w,h]){
   const p=x+t*8,f=.78+.15*sin(p)+.09*sin(p*2.37)+.06*cos(p*3.45);
-  glow(c,x,y-h*.3,w*1.55,'#ff9e32',.41*f);
+  glow(c,halo,x,y-h*.3,w*1.55,.41*f);
   c.globalAlpha=.9;c.drawImage(texture,x-w*.58,y-h*(1.18+.14*sin(p)),w*1.16,h*(1.28+.14*sin(p)));
   c.globalCompositeOperation='lighter';
   for(let i=0;i<(w>40?17:5);i++){
@@ -213,10 +230,14 @@ export function overlayRatio(w,h,dpr=1){
 export function mountScene(container,{profile,world,signal,assets}){
   const c=assets.layer.getContext('2d'),canvas=assets.layer;
   if(!c)throw Error('Canvas unavailable');
-  const site=sites[profile.id]||{}, [W,H]=profile.logicalSize;
+  const site=siteFor(profile.id)||{}, [W,H]=profile.logicalSize;
   const water=(waterSurfacesEnabled()?site.water||[]:[]).map(([x,y,w,h,path,sun])=>[x,y,w,h,new Path2D(path),sun]);
   const makeFire=site.fires?.length?flameTexture():null;
+  const halo=site.fires?.length||site.lamps?.length?haloSprite('#ff9c33'):null;
+  const core=site.lamps?.length?haloSprite('#fffbd7'):null;
   const puff=site.smoke?.length||profile.id==='city'?puffSprite():null;
+  // The flame field is the costliest step; fifteen fresh frames a second still read as live fire.
+  let flameTile=null,flameAt=-1;
   let raf=0,paused=false,dead=false,last=-100,epoch=null;
   const stop=()=>{cancelAnimationFrame(raf);raf=0;};
   function draw(now){
@@ -247,14 +268,21 @@ export function mountScene(container,{profile,world,signal,assets}){
     for(const jet of site.jets||[])stream(c,t,jet);
     for(const flow of site.flows||[])stream(c,t,flow,true);
     for(const plume of site.smoke||[])smoke(c,t,plume,puff);
-    for(const [x,y,r] of site.lamps||[]){
-      const f=.72+.19*sin(x+8*t)+.12*cos(17*t+y)+.06*sin(37*t+x);
-      glow(c,x,y,r*5.6,'#ff9c33',f*(night?.61:.34));
-      glow(c,x,y,r,'#fffbd7',f);
+    for(const lamp of site.lamps||[]){
+      const [x,y,r]=lamp;if(!visible(x,y,r*6))continue;
+      // Squared level and added light: the flame brightens and dims visibly instead of a faint wash.
+      const f=lightLevel(lightKind(lamp),t,x,y),g=f*f;
+      c.globalCompositeOperation='lighter';
+      glow(c,halo,x,y,r*5.6,g*(night?.5:.3));
+      glow(c,core,x,y,r*1.2,.15+.5*g);
+      c.globalCompositeOperation='source-over';
     }
     if(makeFire){
       const flames=site.fires.filter(([x,y,w,h])=>visible(x,y,max(w,h)*2));
-      if(flames.length){const tile=makeFire(t);for(const f of flames)fire(c,t,tile,f);}
+      if(flames.length){
+        if(!flameTile||t-flameAt>=1/15||t<flameAt){flameTile=makeFire(t);flameAt=t;}
+        for(const f of flames)fire(c,t,flameTile,halo,f);
+      }
     }
     if(mist)valleyMist(c,t,puff);
     if(leaves)fallingLeaves(c,t);
@@ -275,5 +303,11 @@ export function mountScene(container,{profile,world,signal,assets}){
 
 // Review tooling reads a copy. Registration alone says nothing about visible quality.
 export function registeredMotion(id) {
-  return Object.hasOwn(sites,id) ? structuredClone(sites[id]) : null;
+  const site=siteFor(id);
+  return site ? structuredClone(site) : null;
+}
+// District motion first; an exterior with only lights takes them from exterior-lights.mjs.
+function siteFor(id){
+  if(Object.hasOwn(sites,id))return sites[id];
+  return Object.hasOwn(EXTERIOR_LIGHTS,id)?EXTERIOR_LIGHTS[id]:null;
 }

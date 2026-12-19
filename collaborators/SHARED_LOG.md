@@ -1,3 +1,11 @@
+## [2026-12-18] Claude — Living lights on every exterior and in the rooms (PR #133, second round)
+- 129 lights placed by eye on 33 exteriors (`city-atlas/atmosphere/exterior-lights.mjs`), each snapped to its flame and checked on crops; ten painted fires carry a live flame sized to the painting. Lamps now add light with a squared level, so the flicker reads on bright flames.
+- Rooms: the cue map's lamp wicks no longer flicker in step (seeded by position) and draw from a cached sprite; five lights added (`city-atlas/interiors/lights.mjs`). Titan, Midas and Continuity untouched. Evidence: `tools/review/living-lights/` (emulated).
+
+## [2026-12-18] Claude — Living lights: every lantern and flame checked by eye now animates on its own pace
+
+- 55 lights animate across the city, 9 districts and the Foundry exterior (was 32): 23 lanterns placed by eye, including nine in Foundry Quarter and five on the Foundry exterior. Lanterns flicker, lamps breathe, far lights twinkle, each seeded by position. Lights draw from two cached sprites; the flame field refreshes 15 times a second. Foundry mask candle moved into its lantern glass (it crossed the frame). 41 exteriors not checked yet: `docs/review/living-lights/`. Branch claude/living-lights, not merged.
+
 ## [2026-12-18] Claude — First Fire on every fresh open; city water surfaces suspended for the home lag
 
 - `city-atlas/first-fire/arrival.js`: plays on every fresh open of the hub (Joseph, 18 Dec). Not replayed when coming back from inside the app (same-site referrer, back/forward), a saved district, `#` links, `?arrival=skip`, reduced motion or Data Saver. Automated review browsers keep the once-per-device bit, so existing proofs are unchanged. Root cause: the once-per-device bit (and #61's skip-sticks) kept it from ever playing again.

@@ -23,6 +23,7 @@ import { resolveContinuousSceneGrade, LIGHTING_ROLES } from "./grades.mjs";
 import { deriveContinuityScale } from "./catalog.mjs";
 import { getSceneMask } from "./pilot-masks.mjs";
 import { getDistrictPersonality, evaluatePersonalityModulation } from "./personalities.mjs";
+import { lightLevel } from "./site-motion.mjs";
 
 const freeze = Object.freeze;
 
@@ -57,6 +58,9 @@ export function clipWater(ctx, mask, rainy) {
 // painted fuel as the narrower, hotter tongues fold and lean into the wind.
 export function paintWick(c, wick, t, wind, power) {
   const [x, y, width, height] = wick;
+  // Each wick keeps its own phase and pace, so a row of lamps never flickers in step.
+  const seed = Math.abs(Math.sin(x * 12.9898 + y * 78.233)) * 43758.5453 % 1;
+  t = t * (0.82 + 0.36 * seed) + seed * 40;
   c.save();
   c.translate(x, y);
   const lean = Math.max(-0.27, Math.min(0.27, wind * 0.13));
@@ -245,6 +249,33 @@ function seededPrng(seed) {
     s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
     return s / 4294967296;
   };
+}
+
+const flickerSprites = new Map();
+function flickerStops(tint) {
+  return [
+    [0, "#fff8d6e8"],
+    [0.32, `${tint}99`],
+    [0.72, `${tint}28`],
+    [1, `${tint}00`],
+  ];
+}
+function flickerSprite(tint) {
+  if (flickerSprites.has(tint)) return flickerSprites.get(tint);
+  let tile = null;
+  if (typeof document !== "undefined" && document.createElement) {
+    tile = document.createElement("canvas");
+    tile.width = tile.height = 64;
+    const x = tile.getContext("2d");
+    if (x) {
+      const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+      for (const [at, color] of flickerStops(tint)) g.addColorStop(at, color);
+      x.fillStyle = g;
+      x.fillRect(0, 0, 64, 64);
+    } else tile = null;
+  }
+  flickerSprites.set(tint, tile);
+  return tile;
 }
 
 function halo(ctx, x, y, rx, ry, stops) {
@@ -609,22 +640,26 @@ export function paintSignsOfLife(c, profile, mask, grade, snapshot, timeMs, para
 
     if (actor.kind === "fire-flicker") {
       // Locked strictly to real fireplace/forge/brazier cavity (1.000x, zero parallax drift)
-      const flicker =
-        0.5 +
-        0.28 * Math.sin(t * 5.1 + idx * 2.1) +
-        0.14 * Math.sin(t * 11.7 + idx * 4.3) +
-        0.08 * Math.cos(t * 17.3 + idx);
+      // A named light (lantern, lamp, twinkle) keeps the city's rhythm for its kind; a cue-map wick
+      // flickers as a flame. Both are seeded by position, so no two lights pulse together.
+      const seed = Math.abs(Math.sin(actor.x * 12.9898 + actor.y * 78.233)) * 43758.5453 % 1;
+      const k = 0.8 + 0.45 * seed, p = seed * 40;
+      const flicker = actor.light
+        ? Math.max(0, Math.min(1, (lightLevel(actor.light, t, actor.x, actor.y) - 0.45) / 0.55))
+        : 0.5 +
+          0.28 * Math.sin(t * 5.1 * k + p) +
+          0.14 * Math.sin(t * 11.7 * k + p * 1.7) +
+          0.08 * Math.cos(t * 17.3 * k + p * 2.3);
       const gain = Math.max(0.18, grade.warmth) * power * (0.35 + 0.65 * flicker);
       const rad = actor.radius * (0.86 + 0.24 * flicker);
       const tint = actor.tint || "#ffae54";
       c.globalCompositeOperation = "screen";
       c.globalAlpha = Math.min(0.62, gain * 0.56);
-      halo(c, actor.x, actor.y - flicker * 3, rad, rad * 1.12, [
-        [0, "#fff8d6e8"],
-        [0.32, `${tint}99`],
-        [0.72, `${tint}28`],
-        [1, `${tint}00`],
-      ]);
+      // One cached sprite per tint: a drawImage per light, not a fresh gradient every frame.
+      const sprite = flickerSprite(tint);
+      const ry = rad * 1.12, cy = actor.y - (actor.light ? 0 : flicker * 3);
+      if (sprite) c.drawImage(sprite, actor.x - rad, cy - ry, rad * 2, ry * 2);
+      else halo(c, actor.x, cy, rad, ry, flickerStops(tint));
       if (actor.wick) paintWick(c, actor.wick, t, windX, power);
       renderedActors++;
     } else if (actor.kind === "ember-drift") {

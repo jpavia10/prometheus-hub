@@ -373,7 +373,8 @@ export const PILOT_MASKS = deepFreeze({
     skyPolygon: "M0 0 H1 V1 H0 Z",
     panes: ["M164 176H206V254H164Z", "M1240 248H1282V312H1240Z"],
     windows: ["M46 392H106V476H46Z", "M1336 395H1396V476H1336Z"],
-    candles: [[184, 216, 12], [1260, 278, 9.5], [76, 434, 8.5], [1366, 435, 5.5]],
+    // Hand-checked against the painting (Dec 18): the old first candle crossed the lantern frame; 1366,435 lit nothing.
+    candles: [[188, 214, 7], [17, 319, 5], [73, 424, 5], [1258, 274, 6], [1336, 375, 5]],
     spill: ["M115 245H285V455H115Z", 195, 335, 105, 115],
     ripples: [[290, 805, 275, 70], [1425, 815, 265, 65]],
     waterZones: [
@@ -384,7 +385,7 @@ export const PILOT_MASKS = deepFreeze({
     fogBands: [[880, 195, 420, 125, 0.22]],
     smokeVents: [[76, 410, 14, 115, "#e6cbb0"]],
     signsOfLife: [
-      { kind: "fire-flicker", x: 184, y: 216, radius: 68, tint: "#ff9242" },
+      { kind: "fire-flicker", x: 188, y: 214, radius: 68, tint: "#ff9242" },
       { kind: "ember-drift", x: 76, y: 425, spread: 58, rise: 120, count: 5 },
     ],
     frost: "M665 655L1095 655 M20 755L615 758 M1185 768L1750 772",
