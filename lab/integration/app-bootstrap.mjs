@@ -36,5 +36,6 @@ if (id && !window.__ptxAdapter) {
       project();
     }
   }catch{console.warn("Isolated application host unavailable; room/transition fallback stays silent.");}
-  await import("../transitions/adapter/boot.mjs");
+  const boot = await import("../transitions/adapter/boot.mjs");
+  await boot.startAdapter();
 }

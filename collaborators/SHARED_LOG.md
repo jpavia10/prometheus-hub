@@ -1,3 +1,7 @@
+## [2026-12-18] Claude — Grok's journeys wired into the Hub behind a device switch, Theatre first
+
+- `boot.mjs` is included by the Hub, Dionysia (Cinema) and Athenaeum; off unless the device opts in with `?transitions=on` (`?transitions=off` undoes it). Expressive level is procedural only, so the 48 transition media files still on grok/recovery-audit-20261214 are not needed. Navigation goes first, any tap skips, reduced motion gets a short fade, sound stays off, Titan/Midas/money stay neutral, no @view-transition. Branch claude/wire-transitions, not merged.
+
 ## [2026-12-18] Claude — Living lights on every exterior and in the rooms (PR #133, second round)
 - 129 lights placed by eye on 33 exteriors (`city-atlas/atmosphere/exterior-lights.mjs`), each snapped to its flame and checked on crops; ten painted fires carry a live flame sized to the painting. Lamps now add light with a squared level, so the flicker reads on bright flames.
 - Rooms: the cue map's lamp wicks no longer flicker in step (seeded by position) and draw from a cached sprite; five lights added (`city-atlas/interiors/lights.mjs`). Titan, Midas and Continuity untouched. Evidence: `tools/review/living-lights/` (emulated).
@@ -1180,7 +1184,6 @@ Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entr
 
 ##### [2026-11-05] Claude: the Prometheus layout
 - This pillar got the standard files (AI_START_HERE, CLAUDE, homework in docs/agents/, this log, the scorecard) and its Drive folder `Prometheus Hub/Pillars/Kairos Meridian/`. Homework for every AI is in docs/agents/QUEUE_*.md.
-
 
 
 ### 16 December 2026 · Astra · shared preview under review
