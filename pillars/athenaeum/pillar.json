@@ -47,6 +47,18 @@
         "thought"
       ],
       "takesText": true
+    },
+    {
+      "id": "threads",
+      "label": "Follow an idea thread",
+      "open": "#threads",
+      "words": [
+        "thread",
+        "threads",
+        "spark",
+        "tension"
+      ],
+      "takesText": false
     }
   ],
   "records": [
@@ -89,6 +101,13 @@
       "title": "relation",
       "status": "status",
       "visibility": "private"
+    },
+    {
+      "collection": "thread",
+      "key": "static:pillars/athenaeum/data/threads.json",
+      "kind": "idea thread",
+      "title": "title",
+      "storage": "static"
     }
   ],
   "events": [

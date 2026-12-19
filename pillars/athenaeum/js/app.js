@@ -6,6 +6,7 @@ import { createSky } from "./sky.js";
 import { relate, skeleton, clusters, layout, span, tOf, dateAt, provenance, refinementBy, author, mentions, arm, stats } from "./model.js";
 import { PILLARS } from "../../../deck/pillars.js";
 import { paintLibrary } from "./library.js";
+import { paintThreads } from "./threads.mjs";
 import { captureIdea, appendIdea } from "./editor.mjs";
 import { openKnowledge } from "./knowledge-api.mjs";
 import { tick, blip, soundOn, setSound } from "../../../deck/core/fx.js";
@@ -43,7 +44,7 @@ const st = { mode: "sky", sel: null, snap: "half", cluster: -1, q: "", sort: "ne
 let all = [], live = [], shelf = [], edges = [], drawn = [], groups = { list: [], of: [] }, nodes = [], sp = span([], TODAY), chron = [], pack = null, routed = null;
 
 /* ---- the frame of the place ---- */
-const modes = h("div.tabs.ath-modes", { role: "tablist", "aria-label": "Views" }, ...[["sky", "Sky"], ["library", "Library"], ["chronicle", "Chronicle"], ["index", "Index"], ["shelf", "Shelf"]].map(([m, n]) => h("button.tab", { type: "button", role: "tab", "data-mode": m, "aria-selected": m === "sky" ? "true" : "false", onclick: () => go(m === "sky" ? "" : m, true) }, n)));
+const modes = h("div.tabs.ath-modes", { role: "tablist", "aria-label": "Views" }, ...[["sky", "Sky"], ["threads", "Threads"], ["library", "Library"], ["chronicle", "Chronicle"], ["index", "Index"], ["shelf", "Shelf"]].map(([m, n]) => h("button.tab", { type: "button", role: "tab", "data-mode": m, "aria-selected": m === "sky" ? "true" : "false", onclick: () => go(m === "sky" ? "" : m, true) }, n)));
 const legend = h("div.ath-legend", { role: "group", "aria-label": "Constellations" });
 const resBtn = h("button.ath-res", { type: "button", hidden: true, onclick: () => { const r = VAULT.pickResurface(all, TODAY); if (!r.length) return; const pick = r[st.resAt++ % r.length]; go("idea/" + encodeURIComponent(pick.id), !!st.sel); } });
 const hint = h("p.ath-hint", { "aria-hidden": "true" }, "Drag to turn · pinch to zoom · tap a star");
@@ -54,12 +55,12 @@ const ticks = h("div.ath-ticks", { "aria-hidden": "true" }), readout = h("output
 const timebar = h("div.ath-time", null, playBtn, h("div.ath-track", null, ticks, range), readout);
 const rail = h("div.ath-rail", { hidden: true, role: "list", "aria-label": "The chronicle, oldest first" });
 const spark = h("button.ath-spark", { type: "button", "aria-label": "Capture a spark", onclick: () => go("new", !!st.sel) }, icon("M12 5v14M5 12h14", 22));
-const pageIndex = h("section.ath-page", { id: "ath-index", hidden: true, "aria-label": "Index of ideas" }), pageShelf = h("section.ath-page", { id: "ath-shelf", hidden: true, "aria-label": "Reading and history shelf" }), pageLib = h("section.ath-page.lib", { id: "ath-library", hidden: true, "aria-label": "The Library: every idea" });
+const pageIndex = h("section.ath-page", { id: "ath-index", hidden: true, "aria-label": "Index of ideas" }), pageShelf = h("section.ath-page", { id: "ath-shelf", hidden: true, "aria-label": "Reading and history shelf" }), pageLib = h("section.ath-page.lib", { id: "ath-library", hidden: true, "aria-label": "The Library: every idea" }), pageThreads = h("section.ath-page", { id: "ath-threads", hidden: true, "aria-label": "Threads: ideas kept whole, spark to tension" });
 const sheetBody = h("div.ath-body"), grab = h("button.ath-grab", { type: "button", "aria-label": "Make this panel taller or shorter" }, h("i"));
 const sheetEl = h("div.ath-sheet", { hidden: true, role: "dialog", "aria-label": "Record" }, grab, h("button.ath-x", { type: "button", "aria-label": "Close", onclick: () => closeRecord() }, icon("M6 6l12 12M18 6L6 18", 18)), sheetBody);
 const findIn = h("input", { type: "search", placeholder: "Search ideas, refinements, the chronicle…", "aria-label": "Search", autocomplete: "off" }), findOut = h("div.ath-found");
 const finder = h("div.ath-find", { hidden: true, role: "dialog", "aria-label": "Search" }, h("div.ath-findbar", null, findIn, h("button.ath-ic", { type: "button", "aria-label": "Close search", onclick: () => closeFind() }, icon("M6 6l12 12M18 6L6 18", 18))), findOut);
-app.append(modes, hud, timebar, rail, spark, pageIndex, pageShelf, pageLib, sheetEl, finder);
+app.append(modes, hud, timebar, rail, spark, pageIndex, pageShelf, pageLib, pageThreads, sheetEl, finder);
 
 const sky = createSky($("#sky"), $("#ath-layer"), { still: STILL, onPick: (kind, i) => {
   hint.classList.add("gone");
@@ -346,10 +347,10 @@ $("#ath-find").addEventListener("click", () => openFind("")); $("#ath-more").add
 function setMode(m, quiet) {
   if (!sky.ok && (m === "sky")) m = "index";
   const changed = st.mode !== m; st.mode = m; document.body.dataset.mode = m; modes.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.mode === m)));
-  pageIndex.hidden = m !== "index"; pageShelf.hidden = m !== "shelf"; pageLib.hidden = m !== "library"; rail.hidden = m !== "chronicle"; timebar.hidden = m !== "sky"; hud.hidden = m !== "sky"; spark.hidden = m === "shelf" || m === "chronicle" || m === "questions";
-  sky.pause(m === "questions" || m === "index" || m === "shelf" || m === "library"); sky.setArm(m === "chronicle");
+  pageIndex.hidden = m !== "index"; pageShelf.hidden = m !== "shelf"; pageLib.hidden = m !== "library"; pageThreads.hidden = m !== "threads"; rail.hidden = m !== "chronicle"; timebar.hidden = m !== "sky"; hud.hidden = m !== "sky"; spark.hidden = m === "shelf" || m === "chronicle" || m === "questions" || m === "threads";
+  sky.pause(m === "questions" || m === "index" || m === "shelf" || m === "library" || m === "threads"); sky.setArm(m === "chronicle");
   if (changed || !quiet) { if (m === "sky") { sky.flyHome("sky"); } if (m === "chronicle") { stop(); setT(1); rideTo(Math.max(0, railAt)); } }
-  if (m === "index") paintIndex(); if (m === "shelf") paintShelf(); if (m === "library") paintLib();
+  if (m === "index") paintIndex(); if (m === "shelf") paintShelf(); if (m === "library") paintLib(); if (m === "threads") paintThreads(pageThreads, { h, fill, fmt, go: (x, r) => go(x, r), threadId: st.threadId || null });
 }
 /* The knowledge layer (js/knowledge-api.mjs, docs/architecture/ATHENAEUM-KNOWLEDGE.md): the vault, the curated library, world history,
    the research packs, the question catalog and the owner's route decisions, opened on demand and rebuilt when any of them changes.
@@ -431,8 +432,9 @@ function route(force) {
   if (a === "event" && b) { const k = chron.findIndex((e) => e.id === b); if (k >= 0) { setMode("chronicle", true); return showEvent(k, true); } if (!chron.length) return; }
   if (a === "new") { if (st.mode !== "index") setMode("sky", true); st.sel = { kind: "new" }; sky.focus(null); openSheet("new", capture(), "full"); setTimeout(() => { const t = sheetBody.querySelector("input"); if (t) t.focus(); }, CALM ? 0 : 350); return; }
   if (a === "library") { st.lib = st.lib || {}; if (b) { st.libFocus = decodeURIComponent(b); st.lib.q = ""; st.lib.theme = st.lib.status = st.lib.kind = st.lib.month = st.lib.tag = ""; } st.sel = null; hideSheet(); if (st.mode !== "library") setMode("library", true); else paintLib(); return; }
+  if (a === "threads" || a === "thread") { st.threadId = a === "thread" && b ? decodeURIComponent(b) : null; st.sel = null; hideSheet(); if (st.mode !== "threads") setMode("threads", true); else paintThreads(pageThreads, { h, fill, fmt, go: (x, r) => go(x, r), threadId: st.threadId }); return; }
   if (a === "menu") { st.sel = { kind: "menu" }; return openSheet("menu", menu(), "half"); }
-  const had = st.sel; st.sel = null; hideSheet(); const m = ["chronicle", "index", "shelf", "library"].includes(a) ? a : "sky";
+  const had = st.sel; st.sel = null; hideSheet(); const m = ["chronicle", "index", "shelf", "library", "threads"].includes(a) ? a : "sky";
   if (m !== st.mode) setMode(m); else if (had) { if (m === "sky") sky.flyHome("sky"); else if (m === "chronicle") rideTo(Math.max(0, railAt)); }
 }
 window.addEventListener("popstate", () => { st.pushed = !!(history.state && history.state.ath); route(); }); window.addEventListener("hashchange", () => route());

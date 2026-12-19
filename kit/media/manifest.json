@@ -98,7 +98,8 @@
      "bytes": 5076628,
      "url": "https://jpavia10.github.io/prometheus-media-transitions/a/3918ecaf1964432e925b25fcbd6c82dd22bc338b743533cd216d86a7440b43ea.mp4"
     }
-   ]
+   ],
+   "poster": "transitions/athenaeum-arrival-portrait-poster-last@1"
   },
   {
    "id": "transitions/titan-coin-dive-poster-first@1",
@@ -7015,6 +7016,32 @@
    ]
   }
  ],
- "transitions": [],
- "segments": []
+ "transitions": [
+  {
+   "from": "city",
+   "to": "athenaeum",
+   "asset": "transitions/athenaeum-portico-wide@1",
+   "durationMs": 1800
+  },
+  {
+   "from": "*",
+   "to": "athenaeum",
+   "asset": "transitions/athenaeum-arrival-portrait@1",
+   "durationMs": 1800
+  }
+ ],
+ "segments": [
+  {
+   "id": "PX.ENT.athenaeum.IRIS-WORLD.base.any.painted.v1",
+   "asset": "transitions/athenaeum-portico-wide@1",
+   "durationMs": 6000,
+   "expressMs": 1400
+  },
+  {
+   "id": "PX.ENT.athenaeum.IRIS-WORLD.portrait.any.painted.v1",
+   "asset": "transitions/athenaeum-arrival-portrait@1",
+   "durationMs": 6042,
+   "expressMs": 1400
+  }
+ ]
 }
