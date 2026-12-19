@@ -15,7 +15,7 @@ The full table with shas and checks is section 1 of `chatgpt.md` (same folder). 
 | `neon/review-20261212` | `91cffcc69236599117506a7a43cbc9c208223167` | Gemini's 12 Dec submissions for screenshot review; holds only what the note says |
 | `review/prometheus-review-20261212` | `d462a1d7f1604bed764db7256e58d849304daa0a` | Intake copy of the 12 Dec Prometheus Review (Assignments.csv, Intake.md, patch); holds only what the note says |
 | `grok/transition-clips` | `9eb73f96561533398b245730a121af7867ef564e` | Manifest of Grok transition clips; holds only what the note says |
-| `claude/splash-every-open-no-water` | `9fff45435c505be5046f74223ef23e56c87541a6` | head of open PR #130; holds only what the note says |
+| `claude/splash-every-open-no-water` | `9fff45435c505be5046f74223ef23e56c87541a6` | head of closed PR #130 (Sonnet, old deck screen), superseded by #132; the PR ref keeps its commit |
 | `astra/fx-8k-recovery` | `aae76e64c60aaf057b42e40199b155c4899954b8` | Forge acceptance of the 8K master recovery; holds only what the note says |
 | `astra/flagship-r1` | `a7a4737f0091c7d4fe30a80ad93a8da47d555740` | Intake copy of Astra flagship r1 lab text files (binaries listed in a manifest); only text intake copies; the originals are on Drive |
 | `astra/meridian` | `63ec3e3c6f09c391e316f500fc95ea9f893b0ddf` | Intake copy of Astra Meridian lab text files; only text intake copies; the originals are on Drive |
