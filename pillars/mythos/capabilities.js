@@ -2,8 +2,14 @@
    checks the two are identical). Loaded as a script so the table never fetches anything while it plays. */
 (function (root) { root.MYTHOS_CAPABILITIES = {
  "format": "prometheus.mythos.capabilities",
- "version": 2,
+ "version": 3,
  "note": "What the Mythos table can show or play, for authors and for any storyteller (the offline loom, a model on the device, or an answer pasted from another AI). present() and the storyteller choose cues only from this list; an id that isn't here is dropped with a reason, and parameters are held to the limits given here. status available means the table implements it now; planned means another provider owns it, and the table uses the named fallback (or drops the cue) until that provider is detected on the page. lifetime scene means the cue describes how the scene stands while its condition holds; once means it plays for the entry just kept; turn means it stays until the next turn. motion says what happens for a reader who asked for reduced motion: same, still (one still frame) or skip. Cues never change the world.",
+ "roles": {
+  "note": "V4.2 (17 Dec 2026): fictional facts and presentation are kept apart. Facts live only in the world (its places, stats, facts and log) and change only through a turn the engine reads and the player confirms. Every cue parameter names its role, and the engine holds each role to its rule.",
+  "presentation": "How the table looks or sounds (a tone, a strength, a palette, a provider's preset). Never read as a fact.",
+  "story": "Words shown as the storyteller's or the world's own text (a banner, an offered move). Shown, never written into the chronicle and never a fact; an offered move only fills in an ordinary turn to preview.",
+  "reference": "Must name something this world already holds (refers: place). A name the world doesn't hold drops the cue with a reason, so a cue can never invent a place."
+ },
  "capabilities": [
   {
    "id": "light.mood",
@@ -22,7 +28,8 @@
       "dark",
       "ember"
      ],
-     "default": "warm"
+     "default": "warm",
+     "role": "presentation"
     }
    },
    "lifetime": "scene",
@@ -39,7 +46,8 @@
      "type": "number",
      "min": 0,
      "max": 1,
-     "default": 0.6
+     "default": 0.6,
+     "role": "presentation"
     }
    },
    "lifetime": "scene",
@@ -63,13 +71,15 @@
       "stars",
       "ash"
      ],
-     "default": "mist"
+     "default": "mist",
+     "role": "presentation"
     },
     "strength": {
      "type": "number",
      "min": 0,
      "max": 1,
-     "default": 0.5
+     "default": 0.5,
+     "role": "presentation"
     }
    },
    "lifetime": "scene",
@@ -122,7 +132,8 @@
      "type": "number",
      "min": 0,
      "max": 2000,
-     "default": 600
+     "default": 600,
+     "role": "presentation"
     }
    },
    "lifetime": "once",
@@ -153,7 +164,8 @@
       "low",
       "wind"
      ],
-     "default": "chime"
+     "default": "chime",
+     "role": "presentation"
     }
    },
    "lifetime": "once",
@@ -176,7 +188,8 @@
       "dream",
       "cut"
      ],
-     "default": "voyage"
+     "default": "voyage",
+     "role": "presentation"
     }
    },
    "lifetime": "once",
@@ -192,13 +205,15 @@
    "describe": "Carbon's shared ambient atmosphere engine (sound and environment) for the current scene.",
    "params": {
     "preset": {
-     "type": "string"
+     "type": "string",
+     "role": "presentation"
     },
     "intensity": {
      "type": "number",
      "min": 0,
      "max": 1,
-     "default": 0.5
+     "default": 0.5,
+     "role": "presentation"
     }
    },
    "lifetime": "scene",
@@ -227,13 +242,15 @@
       "void",
       "gold-hall"
      ],
-     "default": "dusk"
+     "default": "dusk",
+     "role": "presentation"
     },
     "glow": {
      "type": "number",
      "min": 0,
      "max": 1,
-     "default": 0.5
+     "default": 0.5,
+     "role": "presentation"
     }
    }
   },
@@ -248,7 +265,9 @@
    "params": {
     "place": {
      "type": "string",
-     "max": 80
+     "max": 80,
+     "role": "reference",
+     "refers": "place"
     }
    }
   },
@@ -263,7 +282,8 @@
    "params": {
     "text": {
      "type": "string",
-     "max": 60
+     "max": 60,
+     "role": "story"
     },
     "tone": {
      "type": "enum",
@@ -273,7 +293,8 @@
       "triumph",
       "quiet"
      ],
-     "default": "chapter"
+     "default": "chapter",
+     "role": "presentation"
     }
    }
   },
@@ -288,15 +309,18 @@
    "params": {
     "first": {
      "type": "string",
-     "max": 80
+     "max": 80,
+     "role": "story"
     },
     "second": {
      "type": "string",
-     "max": 80
+     "max": 80,
+     "role": "story"
     },
     "third": {
      "type": "string",
-     "max": 80
+     "max": 80,
+     "role": "story"
     }
    }
   },
@@ -317,7 +341,8 @@
       "violet",
       "ember"
      ],
-     "default": "gold"
+     "default": "gold",
+     "role": "presentation"
     }
    }
   },
@@ -334,7 +359,8 @@
      "type": "number",
      "min": 0,
      "max": 1,
-     "default": 0.4
+     "default": 0.4,
+     "role": "presentation"
     }
    }
   },
@@ -357,7 +383,8 @@
       "dawn",
       "shatter"
      ],
-     "default": "curtain"
+     "default": "curtain",
+     "role": "presentation"
     }
    }
   },
@@ -382,13 +409,15 @@
       "city",
       "silence"
      ],
-     "default": "wind"
+     "default": "wind",
+     "role": "presentation"
     },
     "level": {
      "type": "number",
      "min": 0,
      "max": 1,
-     "default": 0.4
+     "default": 0.4,
+     "role": "presentation"
     }
    }
   }

@@ -2,6 +2,8 @@
 
 Grok, 14 Dec 2026. Priority A of the V4.1 continuation commission (t118u). **Draft; ChatGPT holds production integration authority. Nothing here is included by `index.html`, `sw.js`, `city-atlas/viewer.js` or any app page.**
 
+**Update 18 Dec 2026 (Claude, branch claude/wire-transitions):** `boot.mjs` is now included by `index.html`, `pillars/dionysia/` (Cinema) and `pillars/athenaeum/`, and stays inert unless the device opts in. Open any of them with `?transitions=on` to opt this device in, `?transitions=off` to opt out. Default level is expressive: procedural layers only, no media download. Titan, Midas and money pages carry no include.
+
 ## What it is
 A small, explicit bridge (`adapter.mjs`, ~200 lines) between the real Hub navigation and the transition player (`../player.mjs`). It does not replace or patch the viewer:
 

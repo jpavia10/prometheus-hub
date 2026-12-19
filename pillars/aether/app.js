@@ -122,7 +122,7 @@
         <form class="form ae-plate" id="ae-cfg">
           <label class="f">Season<select name="season">${Object.entries(SEASONS).map(([k, s]) => `<option value="${k}">${s.label} · ${s.peakSunH}h</option>`).join("")}</select></label>
           <label class="f">Solar Array (W)<input name="arrayW" type="number" min="0" max="20000" step="50" value="400"></label>
-          <label class="f">Battery Bank (Wh)<input name="bankWh" type="number" min="200" max="50000" step="64" value="2048"></label>
+          <label class="f">Battery Bank (Wh)<input name="bankWh" type="number" min="200" max="50000" step="1" value="2048"></label>
           <label class="f">Panel Derate<input name="derate" type="number" min="0.4" max="0.95" step="0.02" value="0.78"></label>
           <button class="btn" type="submit">Update Sizing</button>
         </form>

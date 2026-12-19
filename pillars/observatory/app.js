@@ -31,7 +31,9 @@
 
   let st = "idle";
   let lastError = "";
-  let filterMode = "all";
+  /* the chosen filter is view state: kept for this tab across a reload (V4.2 task walk, 18 Dec 2026), never written as a record */
+  const FILTER_KEY = "prometheus.observatory.filter";
+  let filterMode = (() => { try { return normalizeFilter(sessionStorage.getItem(FILTER_KEY)); } catch (_) { return "all"; } })();
 
   function classifySignal(item) {
     if (!item || typeof item !== "object") return "unverified-signal";
@@ -64,6 +66,7 @@
   function filterView(mode) {
     if (mode !== undefined) {
       filterMode = normalizeFilter(mode);
+      try { sessionStorage.setItem(FILTER_KEY, filterMode); } catch (_) { /* private mode: the filter lasts this page only */ }
       paint();
     }
     return getFiltered();
@@ -259,7 +262,7 @@
           h("span.o-quote-k", null, "Strongest thread"),
           h("span.o-quote-text", null, `\u201C${s.quote}\u201D`),
           h("span.stat-s.o-quote-attr", null, `— ${s.top || "strongest thread"}${s.quoteDate ? ` · ${s.quoteDate}` : ""}`))] : [])),
-        h("button.btn.quiet.small", { type: "button", onclick: () => { S.set("subjects", subs.filter((x) => x.id !== s.id)); paint(); } }, "Drop"));
+        h("button.btn.quiet.small", { type: "button", onclick: () => { const before = subjects(); S.set("subjects", subs.filter((x) => x.id !== s.id)); paint(); toast(`Dropped ${s.name}.`, 9000, () => { S.set("subjects", before); paint(); }); } }, "Drop"));
     }));
     const sel = $("#o-note").subject; sel.replaceChildren(...subs.map((s) => h("option", { value: s.id }, s.name)));
     const noteEls = view.notes.length

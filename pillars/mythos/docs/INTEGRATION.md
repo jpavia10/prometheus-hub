@@ -626,3 +626,19 @@ R18 engine's own record hashes, the eight migration fixtures and the unchanged c
   and left until the player discards it.
 - Proofs: `proofs/unit/mythos-archive-draft.test.mjs` (8); browser walk `tools/review/mythos_archive_journey.mjs`.
 
+## Fiction and presentation kept apart (V4.2, 18 Dec 2026)
+
+`capabilities.json` is now version 3. Every cue parameter names its role (`roles` explains them):
+
+- **presentation**: how the table looks or sounds (a tone, a strength, a palette, a provider preset). Never read as a fact.
+- **story**: words shown as the storyteller's or the world's own text (`ui.banner.text`, `ui.offers.*`). Shown, never written
+  into the chronicle and never a fact; an offered move only fills in an ordinary turn to preview.
+- **reference**: must name something the world already holds (`map.focus.place`, `refers: "place"`). `resolveCues` checks it
+  against the world `present()` and `fromSuggestion()` pass in; a name the world doesn't hold drops the cue with a reason, so no
+  cue can bring a place into the story.
+
+Facts live only in the world and change only through a turn the engine reads and the player confirms. Unsupported cues (unknown,
+a planned provider that isn't on the page with no fallback, an unheld reference) are dropped with a reason and change nothing;
+`proofs/unit/mythos-cue-separation.test.mjs` proves it, and that the table previews, commits and presents a turn with no storyteller
+and no provider at all (inference stays optional).
+

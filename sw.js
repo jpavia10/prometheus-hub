@@ -3,7 +3,7 @@
    Pictures, fonts, sounds and models (2026-11-25, c9, the phone pass): from their own cache at once, refreshed behind for next time.
    That cache outlives builds (its name does not start "prometheus-hub-"), so a new build no longer re-downloads every painting, and on a
    phone a page no longer waits on the network for its font and its painting (the late font was reflowing the text). */
-var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-sharedworld1-swguard1-r9finder1-aether1-return-clock1-living5-v42a-table33-motion1-workspaces1-sky1-vaultstock1-full8k1-journeys1-kinload1-archive1-calliope1-desk1-iris1-academia1-archimedes1-elysium1-dionysia1-orpheus1-aesthetica1-daedalus1-ambrosia1-demeter1-artemis1-chronicle1-roomback1-savedata1-tasks1-athenaeum2";
+var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-sharedworld1-swguard1-r9finder1-aether1-return-clock1-living5-v42a-table33-motion1-workspaces1-sky1-vaultstock1-full8k1-journeys1-kinload1-archive1-calliope1-desk1-iris1-academia1-archimedes1-elysium1-dionysia1-orpheus1-aesthetica1-daedalus1-ambrosia1-demeter1-artemis1-chronicle1-roomback1-savedata1-tasks1-privacyhonesty1-splash2-lag1-lights2-ptx1-athenaeum2";
 var MEDIA = "prometheus-media-v1", MEDIA_RE = /\.(webp|png|jpe?g|gif|svg|woff2?|webm|m4a|mp3|glb)$/i;
 /* D5 precache safety. CRITICAL is the smallest shell that can boot the city
    and the classic deck offline; every entry is also in SHELL below and the
@@ -45,9 +45,10 @@ var SHELL = [
   "./pillars/kin/workspaces.js",
   "./lab/integration/host.mjs", "./kit/mythos-room.mjs", "./lab/integration/city-host.mjs",
   "./lab/integration/city-scene.mjs", "./lab/integration/presentation.mjs",
-  "./city-atlas/interiors/registry.mjs", "./city-atlas/interiors/media.mjs",
+  "./city-atlas/interiors/registry.mjs", "./city-atlas/interiors/lights.mjs", "./city-atlas/interiors/media.mjs",
   "./city-atlas/interiors/", "./city-atlas/interiors/index.html", "./city-atlas/interiors/room.css",
   "./city-atlas/interiors/room.mjs", "./city-atlas/interiors/navigation.mjs",
+  "./lab/transitions/adapter/boot.mjs",
   "./lab/transitions/adapter/interior-lifecycle.mjs",
 
   "./deck/core/boot-resources.js",
@@ -65,7 +66,7 @@ var SHELL = [
   "./city-atlas/atmosphere/grades.mjs",
   "./city-atlas/atmosphere/compositor.mjs",
   "./pillars/continuity/vault-storage.js",
-  "./city-atlas/atmosphere/site-motion.mjs",
+  "./city-atlas/atmosphere/site-motion.mjs", "./city-atlas/atmosphere/exterior-lights.mjs",
   "./city-atlas/atmosphere/sky-clock.mjs",
   "./city-atlas/atmosphere/aether-bridge.mjs",
   "./city-atlas/atmosphere/scene-masks-51.mjs",

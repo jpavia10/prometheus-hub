@@ -43,9 +43,10 @@ const turn = (w, action) => {
 };
 const by = (out, id) => out.cues.find((c) => c.id === id);
 
-test("registry v2 is well-formed: every capability says what it is, how long it lasts and what reduced motion does", () => {
+test("registry v3 is well-formed: every capability says what it is, how long it lasts and what reduced motion does, and every parameter its role", () => {
   assert.equal(REG.format, "prometheus.mythos.capabilities");
-  assert.equal(REG.version, 2);
+  assert.equal(REG.version, 3);
+  assert.deepEqual(Object.keys(REG.roles).filter((k) => k !== "note").sort(), ["presentation", "reference", "story"]);
   const ids = new Set();
   for (const c of REG.capabilities) {
     assert.ok(!ids.has(c.id), `${c.id} is listed once`); ids.add(c.id);
@@ -56,6 +57,9 @@ test("registry v2 is well-formed: every capability says what it is, how long it 
     assert.ok(["same", "still", "skip"].includes(c.motion), `${c.id} motion`);
     for (const [k, s] of Object.entries(c.params || {})) {
       assert.match(k, /^[a-z][a-zA-Z0-9]{0,23}$/);
+      assert.ok(["presentation", "story", "reference"].includes(s.role), `${c.id}.${k} names its role`);
+      if (s.role === "reference") assert.equal(s.refers, "place", `${c.id}.${k} says what it refers to`);
+      if (s.role !== "presentation") assert.equal(s.type, "string", `${c.id}.${k}: only words carry story or references`);
       if (s.type === "enum") assert.ok(Array.isArray(s.options) && s.options.length && (s.default === undefined || s.options.includes(s.default)), `${c.id}.${k}`);
       else if (s.type === "number") assert.ok(s.min < s.max && (s.default === undefined || (s.default >= s.min && s.default <= s.max)), `${c.id}.${k}`);
       else if (s.type === "string") assert.ok(s.max === undefined || (s.max > 0 && s.max <= 80), `${c.id}.${k}`);

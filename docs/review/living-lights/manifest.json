@@ -1,0 +1,2184 @@
+{
+ "generated": "2026-12-18",
+ "note": "Every scene was checked by eye. Mask candles are static glows from the scene masks; many sit on people or stone and are not used as lights. Room wicks come from the shared cue map; room lights are hub additions.",
+ "scenes": [
+  {
+   "id": "city",
+   "kind": "city",
+   "status": "checked",
+   "animated": 9,
+   "maskCandles": 16,
+   "lights": [
+    {
+     "x": 256,
+     "y": 1073,
+     "r": 5,
+     "kind": "lantern"
+    },
+    {
+     "x": 640,
+     "y": 1216,
+     "r": 7,
+     "kind": "lantern"
+    },
+    {
+     "x": 2761,
+     "y": 851,
+     "r": 5,
+     "kind": "lantern"
+    },
+    {
+     "x": 1513,
+     "y": 969,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1801,
+     "y": 990,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 96,
+     "y": 1123,
+     "w": 110,
+     "h": 100,
+     "kind": "flame"
+    },
+    {
+     "x": 726,
+     "y": 915,
+     "w": 7,
+     "h": 12,
+     "kind": "flame"
+    },
+    {
+     "x": 788,
+     "y": 902,
+     "w": 6,
+     "h": 11,
+     "kind": "flame"
+    },
+    {
+     "x": 867,
+     "y": 914,
+     "w": 7,
+     "h": 12,
+     "kind": "flame"
+    }
+   ]
+  },
+  {
+   "id": "sanctum",
+   "kind": "district",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 5,
+   "lights": []
+  },
+  {
+   "id": "observatory",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 6,
+   "lights": [
+    {
+     "x": 711,
+     "y": 701,
+     "r": 3,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:observatory",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 3,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 560,
+     "y": 646,
+     "w": 11,
+     "h": 53,
+     "kind": "wick"
+    },
+    {
+     "x": 1030,
+     "y": 531,
+     "r": 2.5,
+     "kind": "twinkle"
+    },
+    {
+     "x": 1137,
+     "y": 531,
+     "r": 2.5,
+     "kind": "twinkle"
+    }
+   ]
+  },
+  {
+   "id": "aether",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "interior:aether",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "elysium",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 1077,
+     "y": 496,
+     "r": 3,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:elysium",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 873,
+     "y": 572,
+     "w": 7,
+     "h": 37,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "acropolis",
+   "kind": "district",
+   "status": "checked",
+   "animated": 3,
+   "maskCandles": 6,
+   "lights": [
+    {
+     "x": 722,
+     "y": 261,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 792,
+     "y": 266,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1111,
+     "y": 265,
+     "r": 3,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "athenaeum",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 3,
+   "maskCandles": 7,
+   "lights": [
+    {
+     "x": 582,
+     "y": 420,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1044,
+     "y": 359,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1006,
+     "y": 506,
+     "r": 3,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:athenaeum",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 1134,
+     "y": 566,
+     "w": 10,
+     "h": 38,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "academia",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 4,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 1079,
+     "y": 196,
+     "r": 6,
+     "kind": "lantern"
+    },
+    {
+     "x": 873,
+     "y": 198,
+     "r": 5.7,
+     "kind": "lantern"
+    },
+    {
+     "x": 1257,
+     "y": 181,
+     "r": 2,
+     "kind": "lantern"
+    },
+    {
+     "x": 651,
+     "y": 180,
+     "r": 2,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:academia",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "archimedes",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 2,
+   "lights": [
+    {
+     "x": 480,
+     "y": 264,
+     "r": 4,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:archimedes",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "aesthetica",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 2,
+   "lights": []
+  },
+  {
+   "id": "interior:aesthetica",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "civic-forum",
+   "kind": "district",
+   "status": "checked",
+   "animated": 10,
+   "maskCandles": 9,
+   "lights": [
+    {
+     "x": 270,
+     "y": 396,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 376,
+     "y": 394,
+     "r": 2.5,
+     "kind": "twinkle"
+    },
+    {
+     "x": 416,
+     "y": 394,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 789,
+     "y": 339,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1153,
+     "y": 422,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1202,
+     "y": 412,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1231,
+     "y": 423,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1444,
+     "y": 680,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1380,
+     "y": 725,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1220,
+     "y": 849,
+     "r": 6,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "polis",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 4,
+   "maskCandles": 4,
+   "lights": [
+    {
+     "x": 752,
+     "y": 359,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1221,
+     "y": 362,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1030,
+     "y": 361,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1008,
+     "y": 407,
+     "r": 3,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:polis",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 555,
+     "y": 639,
+     "w": 13,
+     "h": 69,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "records",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 7,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 915,
+     "y": 247,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1386,
+     "y": 284,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 478,
+     "y": 284,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1289,
+     "y": 374,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 541,
+     "y": 375,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 917,
+     "y": 354,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1277,
+     "y": 439,
+     "r": 2.5,
+     "kind": "twinkle"
+    }
+   ]
+  },
+  {
+   "id": "interior:records",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 682,
+     "y": 315,
+     "w": 9,
+     "h": 29,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "privacy",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 1,
+   "lights": [
+    {
+     "x": 258,
+     "y": 367,
+     "r": 4,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:privacy",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "continuity",
+   "kind": "exterior",
+   "status": "protected",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "interior:continuity",
+   "kind": "interior",
+   "status": "protected",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "aegis",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 4,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 531,
+     "y": 243,
+     "r": 5,
+     "kind": "lantern"
+    },
+    {
+     "x": 1331,
+     "y": 327,
+     "r": 4.9,
+     "kind": "lantern"
+    },
+    {
+     "x": 1417,
+     "y": 349,
+     "r": 5,
+     "kind": "lantern"
+    },
+    {
+     "x": 1498,
+     "y": 348,
+     "r": 6,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:aegis",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "hearth-district",
+   "kind": "district",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 10,
+   "lights": [
+    {
+     "x": 1161,
+     "y": 684,
+     "w": 21,
+     "h": 16,
+     "kind": "flame"
+    }
+   ]
+  },
+  {
+   "id": "hearth",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 5,
+   "maskCandles": 6,
+   "lights": [
+    {
+     "x": 1138,
+     "y": 474,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 639,
+     "y": 510,
+     "r": 2.6,
+     "kind": "lantern"
+    },
+    {
+     "x": 941,
+     "y": 550,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 138,
+     "y": 232,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 890,
+     "y": 588,
+     "w": 13,
+     "h": 16,
+     "kind": "flame"
+    }
+   ]
+  },
+  {
+   "id": "interior:hearth",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 3,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 244,
+     "y": 516,
+     "w": 111,
+     "h": 147,
+     "kind": "wick"
+    },
+    {
+     "x": 273,
+     "y": 193,
+     "r": 3.5,
+     "kind": "lantern"
+    },
+    {
+     "x": 986,
+     "y": 354,
+     "r": 2.2,
+     "kind": "lamp"
+    }
+   ]
+  },
+  {
+   "id": "garage",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 4,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 782,
+     "y": 201,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 885,
+     "y": 336,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 986,
+     "y": 301,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1745,
+     "y": 263,
+     "r": 2,
+     "kind": "twinkle"
+    }
+   ]
+  },
+  {
+   "id": "interior:garage",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 1717,
+     "y": 581,
+     "w": 7,
+     "h": 22,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "bastion",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 865,
+     "y": 376,
+     "r": 4,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:bastion",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 2,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 1436,
+     "y": 224,
+     "w": 8,
+     "h": 32,
+     "kind": "wick"
+    },
+    {
+     "x": 1109,
+     "y": 633,
+     "w": 9,
+     "h": 26,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "demeter",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 1,
+   "lights": [
+    {
+     "x": 1472,
+     "y": 297,
+     "r": 4,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:demeter",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "ambrosia",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 4,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 463,
+     "y": 130,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 838,
+     "y": 244,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1353,
+     "y": 369,
+     "w": 12,
+     "h": 23,
+     "kind": "flame"
+    },
+    {
+     "x": 1331,
+     "y": 377,
+     "w": 10,
+     "h": 16,
+     "kind": "flame"
+    }
+   ]
+  },
+  {
+   "id": "interior:ambrosia",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 1659,
+     "y": 449,
+     "w": 171,
+     "h": 148,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "artemis",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 2,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 919,
+     "y": 251,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1417,
+     "y": 181,
+     "r": 4,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:artemis",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "agora",
+   "kind": "district",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 7,
+   "lights": [
+    {
+     "x": 1741,
+     "y": 558,
+     "r": 4,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "kairos",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 3,
+   "maskCandles": 7,
+   "lights": [
+    {
+     "x": 1297,
+     "y": 429,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 124,
+     "y": 413,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 230,
+     "y": 414,
+     "r": 2,
+     "kind": "twinkle"
+    }
+   ]
+  },
+  {
+   "id": "interior:kairos",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "hermes",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 5,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 379,
+     "y": 379,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1150,
+     "y": 355,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1548,
+     "y": 241,
+     "r": 2.5,
+     "kind": "twinkle"
+    },
+    {
+     "x": 1756,
+     "y": 400,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 1673,
+     "y": 400,
+     "r": 2,
+     "kind": "twinkle"
+    }
+   ]
+  },
+  {
+   "id": "interior:hermes",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 1352,
+     "y": 669,
+     "w": 19,
+     "h": 62,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "presence",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 1,
+   "lights": []
+  },
+  {
+   "id": "interior:presence",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "selling",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 2,
+   "lights": [
+    {
+     "x": 1542,
+     "y": 187,
+     "r": 4,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:selling",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 1434,
+     "y": 306,
+     "w": 10,
+     "h": 16,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "old-town",
+   "kind": "district",
+   "status": "checked",
+   "animated": 2,
+   "maskCandles": 8,
+   "lights": [
+    {
+     "x": 428,
+     "y": 555,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 709,
+     "y": 707,
+     "r": 4,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "kin",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 3,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 301,
+     "y": 232,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 745,
+     "y": 399,
+     "r": 2.6,
+     "kind": "lantern"
+    },
+    {
+     "x": 732,
+     "y": 405,
+     "r": 2.6,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:kin",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 161,
+     "y": 421,
+     "w": 11,
+     "h": 39,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "chronicle",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 3,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 642,
+     "y": 418,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1167,
+     "y": 425,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1046,
+     "y": 131,
+     "r": 3,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:chronicle",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "apollo",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "interior:apollo",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "argus",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 4,
+   "maskCandles": 2,
+   "lights": [
+    {
+     "x": 817,
+     "y": 193,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 879,
+     "y": 284,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 903,
+     "y": 424,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 881,
+     "y": 445,
+     "r": 3,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:argus",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "theatre",
+   "kind": "district",
+   "status": "checked",
+   "animated": 8,
+   "maskCandles": 8,
+   "lights": [
+    {
+     "x": 1061,
+     "y": 605,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1078,
+     "y": 550,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1356,
+     "y": 508,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 610,
+     "y": 445,
+     "w": 11,
+     "h": 17,
+     "kind": "flame"
+    },
+    {
+     "x": 648,
+     "y": 426,
+     "w": 15,
+     "h": 23,
+     "kind": "flame"
+    },
+    {
+     "x": 785,
+     "y": 412,
+     "w": 16,
+     "h": 26,
+     "kind": "flame"
+    },
+    {
+     "x": 881,
+     "y": 464,
+     "w": 14,
+     "h": 20,
+     "kind": "flame"
+    },
+    {
+     "x": 934,
+     "y": 431,
+     "w": 15,
+     "h": 23,
+     "kind": "flame"
+    }
+   ]
+  },
+  {
+   "id": "dionysia",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 8,
+   "maskCandles": 4,
+   "lights": [
+    {
+     "x": 921,
+     "y": 484,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 329,
+     "y": 187,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1482,
+     "y": 408,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1603,
+     "y": 414,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1690,
+     "y": 514,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 1727,
+     "y": 559,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 377,
+     "y": 561,
+     "w": 48,
+     "h": 59,
+     "kind": "flame"
+    },
+    {
+     "x": 1329,
+     "y": 560,
+     "w": 39,
+     "h": 57,
+     "kind": "flame"
+    }
+   ]
+  },
+  {
+   "id": "interior:dionysia",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 6,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 789,
+     "y": 288,
+     "w": 6,
+     "h": 15,
+     "kind": "wick"
+    },
+    {
+     "x": 789,
+     "y": 358,
+     "w": 6,
+     "h": 14,
+     "kind": "wick"
+    },
+    {
+     "x": 789,
+     "y": 427,
+     "w": 6,
+     "h": 14,
+     "kind": "wick"
+    },
+    {
+     "x": 1382,
+     "y": 277,
+     "w": 6,
+     "h": 17,
+     "kind": "wick"
+    },
+    {
+     "x": 1382,
+     "y": 360,
+     "w": 6,
+     "h": 15,
+     "kind": "wick"
+    },
+    {
+     "x": 1382,
+     "y": 442,
+     "w": 6,
+     "h": 15,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "orpheus",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 7,
+   "maskCandles": 2,
+   "lights": [
+    {
+     "x": 952,
+     "y": 204,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 734,
+     "y": 360,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1586,
+     "y": 409,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 185,
+     "y": 661,
+     "r": 5,
+     "kind": "lamp"
+    },
+    {
+     "x": 1689,
+     "y": 98,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 1767,
+     "y": 235,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 329,
+     "y": 192,
+     "r": 3,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:orpheus",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 91,
+     "y": 424,
+     "w": 6,
+     "h": 19,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "calliope",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 3,
+   "lights": []
+  },
+  {
+   "id": "interior:calliope",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 410,
+     "y": 318,
+     "r": 9,
+     "kind": "lamp"
+    }
+   ]
+  },
+  {
+   "id": "games",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 9,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 722,
+     "y": 162,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 820,
+     "y": 122,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 805,
+     "y": 199,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 899,
+     "y": 242,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 649,
+     "y": 106,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1192,
+     "y": 92,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 1128,
+     "y": 86,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 994,
+     "y": 236,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 220,
+     "y": 196,
+     "w": 31,
+     "h": 40,
+     "kind": "flame"
+    }
+   ]
+  },
+  {
+   "id": "interior:games",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 105,
+     "y": 162,
+     "w": 11,
+     "h": 50,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "mythos",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 5,
+   "maskCandles": 6,
+   "lights": [
+    {
+     "x": 245,
+     "y": 230,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 819,
+     "y": 470,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1078,
+     "y": 200,
+     "r": 2.5,
+     "kind": "twinkle"
+    },
+    {
+     "x": 1066,
+     "y": 203,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 1642,
+     "y": 623,
+     "w": 30,
+     "h": 27,
+     "kind": "flame"
+    }
+   ]
+  },
+  {
+   "id": "interior:mythos",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 466,
+     "y": 517,
+     "w": 10,
+     "h": 48,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "piano",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 5,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 1468,
+     "y": 218,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 1592,
+     "y": 206,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 1685,
+     "y": 209,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 1737,
+     "y": 217,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 400,
+     "y": 159,
+     "w": 10,
+     "h": 11,
+     "kind": "flame"
+    }
+   ]
+  },
+  {
+   "id": "interior:piano",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 118,
+     "y": 421,
+     "w": 7,
+     "h": 35,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "foundry-quarter",
+   "kind": "district",
+   "status": "checked",
+   "animated": 11,
+   "maskCandles": 7,
+   "lights": [
+    {
+     "x": 473,
+     "y": 470,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 580,
+     "y": 429,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 858,
+     "y": 342,
+     "r": 3.5,
+     "kind": "lantern"
+    },
+    {
+     "x": 941,
+     "y": 351,
+     "r": 3.5,
+     "kind": "lantern"
+    },
+    {
+     "x": 774,
+     "y": 464,
+     "r": 3.5,
+     "kind": "lantern"
+    },
+    {
+     "x": 1157,
+     "y": 444,
+     "r": 3.5,
+     "kind": "lantern"
+    },
+    {
+     "x": 1327,
+     "y": 372,
+     "r": 3.5,
+     "kind": "lantern"
+    },
+    {
+     "x": 71,
+     "y": 506,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 126,
+     "y": 496,
+     "r": 3,
+     "kind": "lamp"
+    },
+    {
+     "x": 535,
+     "y": 525,
+     "w": 34,
+     "h": 24,
+     "kind": "flame"
+    },
+    {
+     "x": 631,
+     "y": 535,
+     "w": 6,
+     "h": 8,
+     "kind": "flame"
+    }
+   ]
+  },
+  {
+   "id": "foundry",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 5,
+   "maskCandles": 5,
+   "lights": [
+    {
+     "x": 188,
+     "y": 214,
+     "r": 7,
+     "kind": "lantern"
+    },
+    {
+     "x": 17,
+     "y": 319,
+     "r": 5,
+     "kind": "lantern"
+    },
+    {
+     "x": 73,
+     "y": 424,
+     "r": 4,
+     "kind": "lamp"
+    },
+    {
+     "x": 1258,
+     "y": 274,
+     "r": 5,
+     "kind": "lantern"
+    },
+    {
+     "x": 1336,
+     "y": 375,
+     "r": 4.5,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:foundry",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 914,
+     "y": 424,
+     "w": 24,
+     "h": 41,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "forge",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 4,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 301,
+     "y": 152,
+     "r": 5,
+     "kind": "lantern"
+    },
+    {
+     "x": 1743,
+     "y": 186,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 859,
+     "y": 232,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 573,
+     "y": 426,
+     "w": 60,
+     "h": 32,
+     "kind": "flame"
+    }
+   ]
+  },
+  {
+   "id": "interior:forge",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 316,
+     "y": 454,
+     "w": 159,
+     "h": 165,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "daedalus",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 3,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 185,
+     "y": 234,
+     "r": 5,
+     "kind": "lantern"
+    },
+    {
+     "x": 1398,
+     "y": 205,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1185,
+     "y": 258,
+     "r": 3,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:daedalus",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 1412,
+     "y": 596,
+     "w": 8,
+     "h": 29,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "atlas",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 7,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 353,
+     "y": 177,
+     "r": 5,
+     "kind": "lantern"
+    },
+    {
+     "x": 725,
+     "y": 259,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1662,
+     "y": 189,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1531,
+     "y": 234,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1723,
+     "y": 360,
+     "r": 2.5,
+     "kind": "twinkle"
+    },
+    {
+     "x": 1196,
+     "y": 202,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 1615,
+     "y": 339,
+     "w": 40,
+     "h": 27,
+     "kind": "flame"
+    }
+   ]
+  },
+  {
+   "id": "interior:atlas",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 519,
+     "y": 372,
+     "w": 9,
+     "h": 32,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "iris",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 555,
+     "y": 217,
+     "r": 4,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:iris",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "harbor",
+   "kind": "district",
+   "status": "checked",
+   "animated": 5,
+   "maskCandles": 8,
+   "lights": [
+    {
+     "x": 1717,
+     "y": 164,
+     "r": 4,
+     "kind": "lamp"
+    },
+    {
+     "x": 1087,
+     "y": 316,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 310,
+     "y": 572,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 283,
+     "y": 273,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 142,
+     "y": 640,
+     "r": 4,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "titan",
+   "kind": "exterior",
+   "status": "protected",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "interior:titan",
+   "kind": "interior",
+   "status": "protected",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "midas",
+   "kind": "exterior",
+   "status": "protected",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "interior:midas",
+   "kind": "interior",
+   "status": "protected",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  },
+  {
+   "id": "icarus",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 5,
+   "maskCandles": 3,
+   "lights": [
+    {
+     "x": 300,
+     "y": 409,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 718,
+     "y": 504,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 250,
+     "y": 475,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 347,
+     "y": 547,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 488,
+     "y": 500,
+     "r": 3,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:icarus",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 1666,
+     "y": 210,
+     "w": 12,
+     "h": 36,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "odyssey",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 5,
+   "maskCandles": 8,
+   "lights": [
+    {
+     "x": 1546,
+     "y": 252,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1721,
+     "y": 264,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 1262,
+     "y": 281,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 1278,
+     "y": 281,
+     "r": 2.5,
+     "kind": "twinkle"
+    },
+    {
+     "x": 1680,
+     "y": 431,
+     "r": 2.5,
+     "kind": "twinkle"
+    }
+   ]
+  },
+  {
+   "id": "interior:odyssey",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 1,
+   "maskCandles": 0,
+   "lights": [
+    {
+     "x": 342,
+     "y": 179,
+     "w": 12,
+     "h": 36,
+     "kind": "wick"
+    }
+   ]
+  },
+  {
+   "id": "quartermaster",
+   "kind": "exterior",
+   "status": "checked",
+   "animated": 8,
+   "maskCandles": 4,
+   "lights": [
+    {
+     "x": 565,
+     "y": 351,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 672,
+     "y": 290,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 75,
+     "y": 230,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 514,
+     "y": 479,
+     "r": 3,
+     "kind": "lantern"
+    },
+    {
+     "x": 765,
+     "y": 325,
+     "r": 4,
+     "kind": "lantern"
+    },
+    {
+     "x": 720,
+     "y": 405,
+     "r": 2.5,
+     "kind": "twinkle"
+    },
+    {
+     "x": 1600,
+     "y": 318,
+     "r": 2,
+     "kind": "twinkle"
+    },
+    {
+     "x": 698,
+     "y": 414,
+     "r": 3,
+     "kind": "lantern"
+    }
+   ]
+  },
+  {
+   "id": "interior:quartermaster",
+   "kind": "interior",
+   "status": "checked",
+   "animated": 0,
+   "maskCandles": 0,
+   "lights": []
+  }
+ ]
+}
