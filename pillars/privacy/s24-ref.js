@@ -581,17 +581,38 @@
 
     function render() {
       var doneMap = rd(S24_KEY, {});
-      var freezes = rd(FRZ_KEY, { Equifax: { state: "frozen" }, Experian: { state: "frozen" }, TransUnion: { state: "frozen" } });
+      /* Honesty rule: absence is "not recorded", never an invented freeze.
+         Only a state the user explicitly recorded under FRZ_KEY may render as
+         FROZEN/THAWED; anything missing or unrecognised reads as unknown.
+         Rendering writes nothing, so stored records are preserved as-is. */
+      var freezes = rd(FRZ_KEY, {});
+      if (!freezes || typeof freezes !== "object" || Array.isArray(freezes)) freezes = {};
+      function stateOf(b) {
+        var s = freezes[b] && freezes[b].state;
+        return (s === "frozen" || s === "thawed" || s === "unfrozen") ? s : "unknown";
+      }
       var doneCount = ROWS.filter(function (r) { return !!doneMap[r.n]; }).length;
       var pct = Math.round((doneCount / ROWS.length) * 100);
       sec.innerHTML = '<h2>Tri-Bureau Credit Freeze &amp; S24 Ultra Hardening Score</h2>' +
-        '<p class="stat-s">Keep Equifax, Experian, and TransUnion frozen by default; when temporarily thawed for an application, a 48-hour refreeze reminder publishes automatically.</p>' +
+        '<p class="stat-s">Freeze status is shown only as you record it here — this page cannot see your bureau files, so an unrecorded bureau reads “not recorded”, never frozen. When you record a temporary thaw, a 48-hour refreeze reminder publishes automatically.</p>' +
         '<div style="display:grid;gap:6px;margin:8px 0 12px">' +
         ["Equifax", "Experian", "TransUnion"].map(function (b) {
-          var st = freezes[b] || { state: "frozen" };
-          var frozen = st.state !== "thawed";
-          return '<div class="kv"><span><b>' + b + '</b> · ' + (frozen ? "Security Freeze Active" : "Temporarily Thawed (refreeze by " + (st.due || "48h") + ")") + '</span>' +
-            '<button type="button" class="btn quiet small" data-frz="' + b + '"><span class="' + (frozen ? "pill" : "pill over") + '">' + (frozen ? "FROZEN" : "THAWED — CLICK TO REFREEZE") + '</span></button></div>';
+          var st = freezes[b] || {};
+          var state = stateOf(b);
+          var label = state === "frozen" ? "Security Freeze Active (as recorded here)"
+            : state === "thawed" ? "Temporarily Thawed (refreeze by " + (st.due || "48h") + ")"
+            : state === "unfrozen" ? "Recorded not frozen"
+            : "Freeze status not recorded";
+          var pill = state === "frozen" ? '<span class="pill">FROZEN</span>'
+            : state === "thawed" ? '<span class="pill over">THAWED — CLICK TO REFREEZE</span>'
+            : state === "unfrozen" ? '<span class="pill st-open">NOT FROZEN — TAP TO RECORD FROZEN</span>'
+            : '<span class="pill st-sent">NOT RECORDED — TAP TO RECORD FROZEN</span>';
+          var extra = state === "unknown"
+            ? '<button type="button" class="btn quiet small" data-frz-unfrozen="' + b + '"><span class="pill st-open">RECORD NOT FROZEN</span></button>'
+            : '<button type="button" class="btn quiet small" data-frz-clear="' + b + '"><span class="pill st-sent">CLEAR RECORD</span></button>';
+          return '<div class="kv"><span><b>' + b + '</b> · ' + label + '</span>' +
+            '<span style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">' +
+            '<button type="button" class="btn quiet small" data-frz="' + b + '">' + pill + '</button>' + extra + '</span></div>';
         }).join("") +
         '</div>' +
         '<details><summary><b>S24 Ultra Hardening Checklist Progress: ' + pct + '% (' + doneCount + ' / ' + ROWS.length + ')</b></summary>' +
@@ -601,21 +622,36 @@
           }).join("") +
           '</div></details>';
 
+      function record(b, next) {
+        /* Explicit user recording only. Other bureaus and any extra stored
+           fields on this bureau are carried through untouched. */
+        var entry = Object.assign({}, (freezes[b] && typeof freezes[b] === "object") ? freezes[b] : {}, { state: next });
+        if (next === "thawed") {
+          entry.due = new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10);
+          if (window.PB && PB.deadlines) PB.deadlines.publish({ title: "Privacy: Refreeze " + b + " credit file", date: entry.due, source: "privacy", kind: "security", ref: "frz-" + b });
+        } else {
+          delete entry.due;
+          if (window.PB && PB.deadlines) PB.deadlines.unpublish("privacy", "frz-" + b);
+        }
+        freezes[b] = entry;
+        wr(FRZ_KEY, freezes);
+        render();
+      }
       sec.querySelectorAll("[data-frz]").forEach(function (btn) {
         btn.onclick = function () {
           var b = btn.getAttribute("data-frz");
-          var cur = (freezes[b] && freezes[b].state) || "frozen";
-          if (cur === "frozen") {
-            var d = new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10);
-            freezes[b] = { state: "thawed", due: d };
-            if (window.PB && PB.deadlines) PB.deadlines.publish({ title: "Privacy: Refreeze " + b + " credit file", date: d, source: "privacy", kind: "security", ref: "frz-" + b });
-          } else {
-            freezes[b] = { state: "frozen" };
-            if (window.PB && PB.deadlines) PB.deadlines.unpublish("privacy", "frz-" + b);
-          }
-          wr(FRZ_KEY, freezes);
-          render();
+          /* unknown/unfrozen -> record frozen; frozen -> record thaw;
+             thawed -> record refreeze. No transition invents a prior state. */
+          record(b, stateOf(b) === "frozen" ? "thawed" : "frozen");
         };
+      });
+      sec.querySelectorAll("[data-frz-unfrozen]").forEach(function (btn) {
+        btn.onclick = function () { record(btn.getAttribute("data-frz-unfrozen"), "unfrozen"); };
+      });
+      sec.querySelectorAll("[data-frz-clear]").forEach(function (btn) {
+        /* Back to honest absence — e.g. a "frozen" value the old default
+           persisted on an unrelated click. Stored as explicit unknown. */
+        btn.onclick = function () { record(btn.getAttribute("data-frz-clear"), "unknown"); };
       });
       sec.querySelectorAll("[data-s24]").forEach(function (cb) {
         cb.onchange = function () {

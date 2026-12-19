@@ -144,12 +144,21 @@ function surface(c,t,plate,sx,sy,[x,y,w,h,path,sun],rain,light){
   }
   c.restore();
 }
-function smoke(c,t,[x,y,dx,dy]){
+// One soft puff, drawn once per mount. Smoke and mist stamp it instead of
+// building a fresh radial gradient for every puff on every frame (18 Dec lag).
+function puffSprite(){
+  const n=document.createElement('canvas');n.width=n.height=64;
+  const x=n.getContext('2d');if(!x)return null;
+  const g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'#dce2ea');g.addColorStop(1,'rgba(203,210,224,0)');
+  x.fillStyle=g;x.fillRect(0,0,64,64);return n;
+}
+function smoke(c,t,[x,y,dx,dy],puff){
+  if(!puff)return;
   for(let i=0;i<18;i++){
     const a=fract(t*.17+i/18), r=7+a*33;
     const u=x+dx*a**1.44+sin(8*a+t)*r*.29,v=y+dy*a;
-    const g=c.createRadialGradient(u,v,0,u,v,r);g.addColorStop(0,'#dae1eb');g.addColorStop(1,'#cbd2e000');
-    c.fillStyle=g;c.globalAlpha=.115*(1-a);c.fillRect(u-r,v-r,r*2,r*2);
+    c.globalAlpha=.115*(1-a);c.drawImage(puff,u-r,v-r,r*2,r*2);
   }
 }
 // Depth changes fall speed, drift, size and opacity together. Wind bends
@@ -175,16 +184,15 @@ function precipitation(c,t,w,h,snow,wind,storm){
   }
   c.restore();
 }
-function valleyMist(c,t){
+function valleyMist(c,t,puff){
+  if(!puff)return;
   c.save();
   for(const [x,y,w,h] of [[980,300,400,68],[2080,370,350,75],[2720,440,280,63],[972,644,111,30]]){
     for(let i=0;i<8;i++){
       const a=fract(i/8+t*.013);
       c.save();c.translate(x+w*(a-.5),y+sin(8*a+i)*h*.22);
       c.scale(w*.58,h*(.44+random(i)*.6));
-      const g=c.createRadialGradient(0,0,0,0,0,1);
-      g.addColorStop(0,'#dce3e6');g.addColorStop(1,'#dce3e600');
-      c.fillStyle=g;c.globalAlpha=.28*sin(PI*a);c.fillRect(-1,-1,2,2);
+      c.globalAlpha=.28*sin(PI*a);c.drawImage(puff,-1,-1,2,2);
       c.restore();
     }
   }
@@ -202,14 +210,32 @@ function fallingLeaves(c,t){
   }
   c.restore();
 }
+// Moving water surfaces are suspended (Joseph, 18 Dec 2026: the home view
+// lagged; the surface pass re-slices the 8K plate every frame). Nothing is
+// deleted: ?water=on, or localStorage "prometheus.atlas.water" = "on",
+// brings them back for review. Fountain jets and the cascade stay on.
+export function waterSurfacesEnabled(search=globalThis.location?.search||'',store=globalThis.localStorage){
+  try{
+    const asked=new URLSearchParams(search).get('water');
+    if(asked==='on')return true;
+    if(asked==='off')return false;
+    return store?.getItem('prometheus.atlas.water')==='on';
+  }catch{return false;}
+}
+// Overlay effects are soft; a phone does not need a 2x backing store for them.
+export function overlayRatio(w,h,dpr=1){
+  const cap=w<760?1.5:2;
+  return min(dpr||1,cap,Math.sqrt(2300000/(w*h)));
+}
 export function mountScene(container,{profile,world,signal,assets}){
   const c=assets.layer.getContext('2d'),canvas=assets.layer;
   if(!c)throw Error('Canvas unavailable');
   const site=siteFor(profile.id)||{}, [W,H]=profile.logicalSize;
-  const water=(site.water||[]).map(([x,y,w,h,path,sun])=>[x,y,w,h,new Path2D(path),sun]);
+  const water=(waterSurfacesEnabled()?site.water||[]:[]).map(([x,y,w,h,path,sun])=>[x,y,w,h,new Path2D(path),sun]);
   const makeFire=site.fires?.length?flameTexture():null;
   const halo=site.fires?.length||site.lamps?.length?haloSprite('#ff9c33'):null;
   const core=site.lamps?.length?haloSprite('#fffbd7'):null;
+  const puff=site.smoke?.length||profile.id==='city'?puffSprite():null;
   // The flame field is the costliest step; fifteen fresh frames a second still read as live fire.
   let flameTile=null,flameAt=-1;
   let raf=0,paused=false,dead=false,last=-100,epoch=null;
@@ -220,7 +246,7 @@ export function mountScene(container,{profile,world,signal,assets}){
     const info=assets.readView(),s=world.snapshot();
     if(!info||!info.show||!s)return;
     const {view:v,w,h,plate,reduced}=info;
-    const ratio=min(devicePixelRatio||1,2,Math.sqrt(2300000/(w*h)));
+    const ratio=overlayRatio(w,h,devicePixelRatio);
     const cw=Math.round(w*ratio),ch=Math.round(h*ratio);
     if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
     c.resetTransform();c.clearRect(0,0,cw,ch);
@@ -241,7 +267,7 @@ export function mountScene(container,{profile,world,signal,assets}){
       surface(c,t,plate,plate.naturalWidth/W,plate.naturalHeight/H,zone,rain,light);
     for(const jet of site.jets||[])stream(c,t,jet);
     for(const flow of site.flows||[])stream(c,t,flow,true);
-    for(const plume of site.smoke||[])smoke(c,t,plume);
+    for(const plume of site.smoke||[])smoke(c,t,plume,puff);
     for(const lamp of site.lamps||[]){
       const [x,y,r]=lamp;if(!visible(x,y,r*6))continue;
       // Squared level and added light: the flame brightens and dims visibly instead of a faint wash.
@@ -258,7 +284,7 @@ export function mountScene(container,{profile,world,signal,assets}){
         for(const f of flames)fire(c,t,flameTile,halo,f);
       }
     }
-    if(mist)valleyMist(c,t);
+    if(mist)valleyMist(c,t,puff);
     if(leaves)fallingLeaves(c,t);
     c.restore();
     if(snow||rain)precipitation(c,t,cw,ch,snow,s.atmosphere?.windSpeedKph||0,

@@ -10,7 +10,7 @@ const dir = 'city-atlas/first-fire/';
 const key = 'prometheus.atlas.firstFire.v2';
 const arrival = read(dir+'arrival.js');
 
-function harness({reduce=false,seen=false,fail=false,deny=false,save=false,search='',legacy=false}={}) {
+function harness({reduce=false,seen=false,fail=false,deny=false,save=false,search='',legacy=false,automated=true,referrer='',navType='navigate'}={}) {
   const storage = new Map(), frames = [], timers = new Map(), calls = [], state={};
   let id = 0, count = 0;
   if(seen) storage.set(key,'1');
@@ -28,6 +28,7 @@ function harness({reduce=false,seen=false,fail=false,deny=false,save=false,searc
   }
   const media=new Target(), world=new Target(),document=new Target();
   media.matches=reduce;
+  document.referrer=referrer;
   document.body={append(d){state.modal=d;}};
   document.createElement=()=>new Target();
   document.getElementById=()=>world;
@@ -38,8 +39,8 @@ function harness({reduce=false,seen=false,fail=false,deny=false,save=false,searc
     return {paint(t,v){calls.push([t,c.width,c.height,v.x]);return .7;},dispose(){calls.push('dispose');}};
   }};
   const context = {
-    URLSearchParams,AbortController,window,document,navigator:{connection:{saveData:save}},
-    matchMedia:()=>media,location:{search,hash:''},history:{state:null},performance:{now:()=>0},
+    URLSearchParams,AbortController,window,document,navigator:{connection:{saveData:save},webdriver:automated},URL,
+    matchMedia:()=>media,location:{search,hash:'',origin:'https://jpavia10.github.io'},history:{state:null},performance:{now:()=>0,getEntriesByType:()=>[{type:navType}]},
     innerWidth:390,innerHeight:844,devicePixelRatio:3,localStorage:{
       getItem(k){if(deny)throw Error();return storage.get(k);},
       setItem(k,v){if(deny)throw Error();storage.set(k,v);}
@@ -216,4 +217,31 @@ test('popstate, pagehide and tab-hide exits remember; asset failure does not (D2
   }
   const failed=harness({fail:true});assert.ok(failed.play());await flush();
   assert.equal(failed.storage.has(key),false);
+});
+
+test('a real person sees First Fire on every fresh open, even after it played before (18 Dec)',async()=>{
+  const again=harness({automated:false,seen:true});
+  again.api.prepare(null);assert.ok(again.play());await flush();
+  again.state.modal.querySelector('.ff-leave').fire('click');assert.equal(again.api.active,false);
+  const reload=harness({automated:false,seen:true,navType:'reload'});
+  assert.ok(reload.play());await flush();reload.state.modal.querySelector('.ff-leave').fire('click');
+  const outside=harness({automated:false,seen:true,referrer:'https://www.google.com/'});
+  assert.ok(outside.play());await flush();outside.state.modal.querySelector('.ff-leave').fire('click');
+});
+
+test('coming back from inside the app does not replay it (18 Dec)',()=>{
+  for (const opts of [
+    {referrer:'https://jpavia10.github.io/prometheus-hub/pillars/kin/'},
+    {referrer:'https://jpavia10.github.io/prometheus-hub/city-atlas/interiors/?room=athenaeum'},
+    {navType:'back_forward'},
+    {search:'?arrival=skip'},
+    {reduce:true},{save:true}
+  ]) {
+    const h=harness({automated:false,...opts});h.api.prepare(null);
+    assert.equal(h.play(),false,JSON.stringify(opts));assert.equal(h.count(),0);
+  }
+  const d=harness({automated:false});d.context.history.state={prometheusAtlas:2,place:'harbor'};
+  d.api.prepare(d.context.history.state);assert.equal(d.play(),false);
+  const explicit=harness({automated:false,navType:'back_forward',search:'?arrival=play'});
+  assert.ok(explicit.play());
 });

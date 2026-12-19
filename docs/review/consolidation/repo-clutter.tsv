@@ -1,0 +1,15 @@
+path	size	files	referenced_by	proposal	who
+artifacts/screenshots/	14.7 MB	18	AGENTS-era docs only (.agents/workflows/prometheus-delivery.md, STATUS.md)	Remove from main (old d16-d19 hub screenshots); keep in git history; drop the doc references	Claude
+tools/review/aether-world-proof/	1.1 MB	4	nothing	Move to the review-shots evidence branch	Claude
+docs/agents/grok/transitions/evidence/	2.7 MB	47	3 docs (handoff, CLEANUP.md, adapter README)	Move to the review-shots evidence branch; leave a one-line pointer	Grok / Claude
+evidence-like images across main	21.2 MB	37	mostly docs	Same rule: evidence lives on review-shots, not main	Claude
+docs/agents/forge.json	2.8 MB	1	Forge board (generated every run by the snapshot job)	Keep generating it, but mark it do-not-read for AIs (dormant homework system)	Joseph decides
+homework apparatus: docs/agents/* and pillars/*/docs/agents/*	4.1 MB text	≈320	Forge, render.py, unit tests	Joseph keeps the system dormant (Fleet brief, 17 Dec). Proposal: list it in a short "do not read unless asked" reading map at the top of CLAUDE.md/AGENTS.md	Joseph decides
+collaborators/SHARED_LOG.md	249 KB	1	every agent appends	Roll entries before 1 Dec into collaborators/archive/SHARED_LOG-2026-11.md	Claude
+collaborators/CONTRIBUTOR_SCORES.md	210 KB	1	scoring	Roll rows before 1 Dec into an archive file	Claude
+STATUS.md	65 KB	1	proofs, docs	Trim to current state; move history to docs/archive/	Claude
+CLAUDE.md (= AGENTS.md notes)	33 KB	1	every Claude session	Rewrite to a 1-page current brief; move the d5-d93 build history to docs/archive/HISTORY-2026-11.md (saves tokens on every session)	Claude, with Joseph's yes
+docs/architecture V41-* and other unreferenced docs	≈150 KB	36	nothing (no entry doc or file links them)	Move to docs/archive/v41/	Claude
+deck/ (old hub)	0.9 MB	~60	legacy.html, pillar pages (shared lock.js, fonts, deck.css), workflows	NOT clutter: the old hub still lives at legacy.html and pillars use its shared files. Keep. Note PR #130 changed this old hub, not the city front page	—
+art/intro/*.mp4	17.1 MB	6	deck/splash.js (old hub intro), sw.js	Keep while legacy.html exists; remove with the old hub if it is retired	Joseph decides
+sylade.html	0.6 KB	1	SHARED_LOG only	Check whether pillars/sylade/ replaced it; remove if so	Claude
