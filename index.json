@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-painted-thresholds-20261219-2247",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/50549815744",
+   "before": {
+    "ref": "main",
+    "commit": "370bf407c4fdb8017325d636d492b12593e5f795"
+   },
+   "after": {
+    "ref": "astra/painted-thresholds",
+    "commit": "222b20634fdc78c54dda475ceb5e13191d4498e8"
+   },
+   "taken": "2026-12-19T22:51:47Z"
+  },
+  {
    "label": "duet-mythos-integration-20261217-0331",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49967854106",
