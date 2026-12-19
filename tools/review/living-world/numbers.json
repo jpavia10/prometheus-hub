@@ -1,0 +1,56 @@
+{
+ "before": {
+  "day": {
+   "frames_in_5s": 299,
+   "raf_ms_mean": 0.29,
+   "raf_ms_p95": 0.7,
+   "pixels_changed_pct_per_250ms": 0.0,
+   "state": {
+    "atmo": "active",
+    "motion": "on"
+   },
+   "errors": []
+  },
+  "night": {
+   "frames_in_5s": 299,
+   "raf_ms_mean": 0.39,
+   "raf_ms_p95": 0.8,
+   "pixels_changed_pct_per_250ms": 0.0,
+   "state": {
+    "atmo": "active",
+    "motion": "on"
+   },
+   "errors": []
+  }
+ },
+ "after": {
+  "day": {
+   "frames_in_5s": 299,
+   "raf_ms_mean": 0.42,
+   "raf_ms_p95": 0.9,
+   "pixels_changed_pct_per_250ms": 0.05,
+   "state": {
+    "atmo": "active",
+    "motion": "on"
+   },
+   "errors": []
+  },
+  "night": {
+   "frames_in_5s": 300,
+   "raf_ms_mean": 0.42,
+   "raf_ms_p95": 1.1,
+   "pixels_changed_pct_per_250ms": 0.01,
+   "state": {
+    "atmo": "active",
+    "motion": "on"
+   },
+   "errors": []
+  }
+ },
+ "pixels_changed_pct_over_2_75s": {
+  "before-day": 0.67,
+  "before-night": 0.67,
+  "after-day": 9.65,
+  "after-night": 3.44
+ }
+}
