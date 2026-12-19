@@ -26,7 +26,7 @@ if (typeof window !== "undefined") {
 function get(k, d) { try { const v = localStorage.getItem("prometheus.ptx" + (k ? "." + k : "")); return v == null ? d : v; } catch { return d; } }
 const isolated = () => document.documentElement.hasAttribute("data-ptx-candidate") ||
   (document.documentElement.hasAttribute("data-ptx-app-preview") && !!previewAppId(location.pathname, ROOT.pathname));
-const enabled = () => { if (isolated()) return true; try { return journeysOn(localStorage); } catch { return true; } };
+const enabled = () => { if (isolated() || window.__ptxPaint) return true; try { return journeysOn(localStorage); } catch { return true; } };
 
 let starting = false;
 /** Installs the adapter once. The review seam (lab/integration/app-bootstrap.mjs) builds its shared host first and then calls this. */
@@ -81,6 +81,7 @@ async function install() {
   window.__ptxAdapter = handle;
   addEventListener("pagehide", (e) => { rooms.cancel(); if (!e.persisted) { rooms.dispose(); runtime.dispose(); } });
   Promise.resolve(handle.start()).catch(() => null).then(lift);
+  if (handle.events.at(-1)?.decision === "none") window.__ptxPaint?.move?.stop("direct");
   if (handle.page.kind === "pillar" && !handle.page.room) (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => rooms.warm(handle.page.id));
 }
 // A page marked for the review seam waits for app-bootstrap, so the adapter connects to that host and not to a shim.

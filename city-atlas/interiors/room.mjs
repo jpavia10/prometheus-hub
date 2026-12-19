@@ -38,6 +38,7 @@ function frame(){
 // values or storage keys enter the URL, including on a non-bfcache return.
 function rememberSelection(){
   const q=new URLSearchParams({room:id});
+  if(window.__ptxPaint?.supports(id))q.set("transitions","astra");
   if(selected)q.set("object",String(selected+1));
   if(light())q.set("light",light());
   try{history.replaceState(history.state,"","?"+q);}catch{/* History unavailable. */}
@@ -61,7 +62,7 @@ function choose(i,focus=false){
   frame();
 }
 function navigate(){
-  $("exit").href=entrance(place,light());
+  $("exit").href=entrance(place,light())+(window.__ptxPaint?.supports(id)?"&transitions=astra":"");
   let nodes=[];
   for(const d of atlas.districts){
     const ids=d.pillars.filter(k=>ROOM_IDS.includes(k));
@@ -279,7 +280,7 @@ function releasePicture(){
   stopComparison();
   request?.abort();request=null;
   picture?.release();picture=null;loaded=false;
-  art.removeAttribute("src");art.hidden=true;
+  art.removeAttribute("src");art.hidden=true;plane.style.backgroundImage="";
   $("effects").hidden=true;
   delete $("room").dataset.world;
   for(const k of ["variant","audio","still"])$(k).disabled=true;
@@ -289,6 +290,18 @@ async function showPicture(){
   const deadline=setTimeout(()=>ticket.abort(),30000);
   $("notice").textContent="";
   try{
+    const bridge=window.__ptxPaint;
+    if(bridge?.move?.other){
+      // The same artwork remains beneath the interactive room on slow links.
+      // The upgrade never covers or disables room controls.
+      const preview=bridge.move.other;
+      if(/^data:image\/(webp|jpeg);base64,[a-zA-Z0-9+/=]+$/.test(preview)){
+        plane.style.background='center / 100% 100% no-repeat url("'+preview+'")';
+        await new Promise(resolve=>bridge.whenClear(resolve));
+        ticket.signal.throwIfAborted();
+        if(ticket!==request||!permitted()||stopped)return;
+      }
+    }
     const next=await openArtwork(id,ticket.signal);
     if(ticket!==request||!permitted()||stopped){next.release();return;}
     picture=next;
@@ -296,11 +309,13 @@ async function showPicture(){
     await art.decode();
     if(ticket!==request)return;
     ticket.signal.throwIfAborted();
-    art.hidden=false;loaded=true;$("pair").disabled=false;
+    plane.style.backgroundImage="";art.hidden=false;loaded=true;$("pair").disabled=false;
     art.dataset.tier=picture.quality;
     art.dataset.source=picture.source;
     if(!room.neutral&&!picture.cues)$("notice").textContent="Still artwork · lighting unavailable";
-    frame();startEffects();
+    frame();window.__ptxPaint?.prepare(id,art);
+    if(window.__ptxPaint)window.__ptxPaint.whenClear(()=>{if(permitted()&&loaded&&!stopped&&!session)startEffects();});
+    else startEffects();
   }catch{
     if(ticket!==request)return;
     picture?.release();picture=null;

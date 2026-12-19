@@ -1,3 +1,7 @@
+## [2026-12-19] Astra — Cinema and Athenaeum review
+
+The [opt-in painted journeys](../tools/review/painted/README.md) follow the adapter in PR 136. Only these two doors have signature scenes. The 384 × 832 runs showed occasional missed frames. Joseph’s hardware review and Claude’s integration remain pending.
+
 ## [2026-12-19] Claude — journeys on the path Joseph taps (ptxroom1): on by default, into the city's rooms and back
 
 - Why he saw none: the journeys were opt-in (`?transitions=on`) and only wired hub -> `pillars/<id>/`, but his path is city -> district -> destination -> its door -> **Step inside**, which opens `city-atlas/interiors/?room=<id>`, a page that never loaded `boot.mjs`. Now `classify()` counts that room as arriving at `<id>` (`room: true`, so Grok's lab halls stay off the real room), the room page loads `boot.mjs`, and the room starts dark (`html.ptx-arriving`, lifts itself at 1.6 s, never blocks a tap) so it never flashes before its journey. Journeys are on by default; `?transitions=off` stores "0" as the device opt-out.

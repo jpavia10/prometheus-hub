@@ -109,6 +109,7 @@ function roomLink(p){
  if(!livingEnabled||!roomList?.includes(p.id))return;
  const link=document.createElement('a'),url=new URL('city-atlas/interiors/',document.baseURI);
  url.searchParams.set('room',p.id);
+ if(window.__ptxPaint?.supports(p.id))url.searchParams.set('transitions','astra');
  const light=new URLSearchParams(location.search).get('light');
  if(['dawn','day','dusk','night','rain','snow'].includes(light))url.searchParams.set('light',light);
  link.href=url.href;link.className='action';link.dataset.room=p.id;
@@ -157,18 +158,40 @@ function update(){
  }
  makePins();position();draw(frame,view);clearLettering();restoration?.consider();$('backdrop').style.backgroundImage='url("'+frame.src+'")';
 }
-function tween(duration,step){return new Promise(resolve=>{
+function tween(duration,step,signal){return new Promise(resolve=>{
  let last=null,elapsed=0;
  function run(t){
    if(last!==null)elapsed+=Math.min(Math.max(0,t-last),120);
    last=t;
-   const s=motion||document.hidden?1:Math.min(1,elapsed/duration);
+   const s=motion||signal?.aborted||document.hidden?1:Math.min(1,elapsed/duration);
    step(s);
    if(s<1)requestAnimationFrame(run);else resolve()
  }
  requestAnimationFrame(run)
 })}
 const mixView=(a,b,t)=>({x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),s:Math.exp(lerp(Math.log(a.s),Math.log(b.s),t))});
+// Use the atlas's own registered camera pairs, without animated blur.
+// The pilot uses only these two districts. The viewer still commits history.
+async function matchedMove(old,fresh,from,through,incoming,to,reverse){
+ const bridge=window.__ptxPaint, calm=motion||bridge.still()||bridge.light();
+ const transform=(im,v)=>{draw(im,v);return im.style.transform};
+ const a=transform(old,from),b=transform(fresh,to);
+ const target=calm?a:transform(old,through),source=calm?b:transform(fresh,incoming);
+ const options={duration:calm?340:1230,fill:'both',direction:reverse?'reverse':'normal'};
+ const run=[
+   old.animate([{transform:a,easing:'cubic-bezier(.38,.02,.68,1)'},{offset:.7,transform:target},{transform:target}],options),
+   fresh.animate([{opacity:0,transform:source},{offset:.4,opacity:0,transform:source,easing:'ease-out'},
+     {offset:.72,opacity:1,transform:b},{opacity:1,transform:b}],options)
+ ];
+ const ctrl=new AbortController();
+ const finish=e=>{
+   if(e.type==='keydown'&&e.key!=='Escape')return;
+   e.stopImmediatePropagation();e.preventDefault();run.forEach(a=>a.finish());
+ };
+ for(const type of ['pointerdown','keydown'])window.addEventListener(type,finish,{capture:true,signal:ctrl.signal});
+ try{await Promise.allSettled(run.map(a=>a.finished))}
+ finally{ctrl.abort();run.forEach(a=>a.cancel());draw(old,from);draw(fresh,to)}
+}
 async function travel(next){
  if(busy||next===place)return;
  restoration?.stop();
@@ -191,13 +214,26 @@ async function travel(next){
  draw(ci,camera,a);draw(di,mixView(incoming,dst,smooth((phase-.67)/.33)),a);di.style.opacity=fade;ci.style.opacity=1;
  const blur=2.7*Math.sin(Math.PI*fade);ci.style.filter=blur>.03?'blur('+Math.min(3,blur/camera.s)+'px)':'';
  };
- render(0);await tween(1140,render);
+ if(window.__ptxPaint&&['theatre','acropolis'].includes(district))await matchedMove(ci,di,c,match,incoming,dst,!entering);
+ else {render(0);await tween(1140,render);}
  place=next;active=null;prior=null;view=constrain(entering?dst:c);frame=entering?di:ci;plates.replaceChildren(frame);frame.style.opacity=1;frame.style.filter='';ci.style.filter='';world.classList.remove('depart');visible=true;update();busy=false;
  if(!entering)drop(district);else drop('city');
  if(entering&&mobile()&&firstVisit){message('Pan to explore · Tap an emblem or a name');firstVisit=false}
 }
 async function glide(to,duration=650){
  busy=true;let start=view;to=constrain(to);
+ if(window.__ptxPaint?.supports(active)){
+   const bridge=window.__ptxPaint,ctrl=new AbortController();
+   const finish=e=>{
+     if(e.type==='keydown'&&e.key!=='Escape')return;
+     if(!e.target.closest?.('a')){e.stopImmediatePropagation();e.preventDefault()}
+     ctrl.abort()
+   };
+   for(const type of ['pointerdown','keydown'])addEventListener(type,finish,{capture:true,signal:ctrl.signal});
+   if(!motion&&!bridge.still()&&!bridge.light())
+     await tween(duration,t=>{view=mixView(start,to,smooth(t));draw(frame,view);position()},ctrl.signal);
+   ctrl.abort();view=to;draw(frame,view);busy=false;position();return
+ }
  await tween(duration,t=>{view=mixView(start,to,smooth(t));draw(frame,view);position()});view=to;busy=false;position()
 }
 
@@ -205,6 +241,13 @@ let entryMode=false,under=null;
 function hero(id){
  const t=reset(place),p=P[id],dest=p.exterior.focus;
  return constrain({s:t.s,x:mobile()?dest[0]:887,y:443.5});
+}
+function readyDoor(id){
+ const bridge=window.__ptxPaint;
+ if(!bridge?.supports(id))return;
+ bridge.prepare(id,frame);
+ if(!bridge.light()&&navigator.onLine!==false&&!bridge.hasRoom(id))
+   import('./interiors/media.mjs').then(m=>m.warmThreshold(id)).then(blob=>bridge.warm(id,blob)).catch(()=>{});
 }
 async function landing(id,leaving=false){
  if(busy)return;
@@ -231,10 +274,12 @@ async function landing(id,leaving=false){
  draw(old,zoomed,a);draw(fresh,mixView(closeAt,end,adjust),a);fresh.style.opacity=fade;old.style.opacity=1;
  let blur=Math.sin(Math.PI*fade);old.style.filter=blur>.05?'blur('+Math.min(3,blur*3/zoomed.s)+'px)':'';
  }
- paintLanding(0);await tween(1040,paintLanding);
+ if(window.__ptxPaint?.supports(id))await matchedMove(old,fresh,start,through,closeAt,end,leaving);
+ else {paintLanding(0);await tween(1040,paintLanding);}
  active=leaving?null:id;view=constrain(leaving?start:end);frame=leaving?old:fresh;frame.style.opacity=1;
  plates.replaceChildren(frame);old.style.filter='';fresh.style.filter='';world.classList.remove('depart');
  if(leaving){prior=null;drop(id)}
+ else readyDoor(id);
  entryMode=false;under=null;visible=true;update();busy=false;
 }
 async function focusPillar(id){if(busy||!P[id]||P[id].district!==place)return;if(active===id)return openEntry();if(active)await leavePillar();await landing(id);recordHistory()}
@@ -441,13 +486,49 @@ async function restoreHistory(s){
    else await go(next,pid,!!route?.entry);
  }finally{restoring=false;rememberRoute();history.replaceState(historyState(),'',historyUrl())}
 }
-frame=await load(place);plates.append(frame);view=reset(place);update();await frame.decode();
+
 const urlRoute=deepLink?deepLink.parseSearch(location.search,atlas):null;
 const stateRoute=deepLink?deepLink.fromState(saved,atlas):null;
 let mirrorRoute=null;
 if(deepLink&&new URLSearchParams(location.search).get('arrival')!=='play'){try{mirrorRoute=deepLink.fromStored(sessionStorage.getItem(deepLink.STORAGE_KEY),atlas)}catch(e){}}
 const initialRoute=urlRoute||stateRoute||mirrorRoute;
-if(initialRoute&&(initialRoute.place!=='city'||urlRoute))await restoreHistory({prometheusAtlas:2,...initialRoute});
+// Return directly to the actual door. Do not replay three unseen journeys
+// under the room, or fetch the city and district just to throw them away.
+if(initialRoute?.entry&&window.__ptxPaint?.supports(initialRoute.pillar)){
+ place=initialRoute.place;active=initialRoute.pillar;entryMode=true;
+ prior=reset(place);under=hero(active);view=under;view=pillarView(P[active]);
+ const door=window.__ptxPaint.move?.door;
+ if(door){const s=door[2]/1774;view=constrain({s,x:(W/2-door[0])/s,y:(H/2-door[1])/s})}
+ const preview=window.__ptxPaint.move?.other;
+ if(preview){
+   const k=active,im=new Image();
+   im.src=preview;im.alt=P[k].name;im.className='plane';im.dataset.tier='preview';
+   im.style.width='1774px';im.style.height='887px';im.width=1774;im.height=887;
+   try{
+     await im.decode();art[k]=im;
+     window.__ptxPaint.whenClear(async()=>{
+       if(frame!==im||busy||$('pk-lock')||window.__ptxPaint.light())return;
+       try{
+         const {fullFrame}=await import('./restoration.mjs');
+         const next=await fullFrame('outside-'+k);
+         if(frame!==im||art[k]!==im||busy||$('pk-lock')){next.release();return}
+         handles.set(k,next);
+         const full=next.image;
+         full.className='plane';full.alt=im.alt;full.width=1774;full.height=887;
+         full.style.cssText=im.style.cssText;full.dataset.tier='ultra';
+         frame=art[k]=full;im.replaceWith(full);draw(full,view);
+         $('backdrop').style.backgroundImage='url("'+full.src+'")';
+         position();
+       }catch{/* The public preview remains usable offline. */}
+     });
+   }catch{/* Corrupt preview: use the verified normal path. */}
+ }
+ frame=await load(active);await frame.decode();plates.append(frame);update();
+ readyDoor(active);
+}else{
+ frame=await load(place);plates.append(frame);view=reset(place);update();await frame.decode();
+ if(initialRoute&&(initialRoute.place!=='city'||urlRoute))await restoreHistory({prometheusAtlas:2,...initialRoute});
+}
 history.replaceState(historyState(),'',historyUrl());rememberRoute();
 window.addEventListener('popstate',e=>restoreHistory(deepLink?(deepLink.fromState(e.state,atlas)||deepLink.parseSearch(location.search,atlas)||{place:'city'}):e.state));
 setInterval(()=>{if(pendingHistory!==null&&!busy&&!routing){const s=pendingHistory;pendingHistory=null;restoreHistory(s)}},100);

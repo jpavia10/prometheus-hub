@@ -42,6 +42,17 @@ export function tiers({width,height,touch,connection}){
   return (touch?Math.min(width,height):width)<1000?["standard","low"]:["high","low"];
 }
 
+// Small, verified public derivative for the painted aperture. Never await
+// this on a link. The room itself retains the normal 8K selection and fallback.
+export async function warmThreshold(id){
+  const signal=AbortSignal.timeout(4500);
+  const row=(await catalog(signal)).get("worlds/interior-"+id+"@1");
+  const variant=row.variants.find(v=>v.quality==="standard");
+  const asset=await readAsset(row,variant,signal);
+  await asset.remember();
+  return asset.bytes;
+}
+
 // One selected room. A warm offline visit can reuse another size after rotation.
 export async function openArtwork(id,signal){
   const room=roomFor(id);

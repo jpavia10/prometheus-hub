@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 19 Dec 2026 · Branch review only. [Cinema and Athenaeum painted transitions](tools/review/painted/README.md) are awaiting Joseph’s phone decision. Production is unchanged.
+
 What is on the live deck and what is not. A capability is on the deck only when its proof passes in a real browser
 (`python3 proofs/run.py <url>`; unit proofs `node --test proofs/unit/*.test.mjs`).
 
