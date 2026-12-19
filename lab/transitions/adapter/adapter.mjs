@@ -1,4 +1,5 @@
-/* Prometheus transition integration adapter (Grok, 14 Dec 2026) - integration CANDIDATE, not wired into production.
+/* Prometheus transition integration adapter (Grok, 14 Dec 2026). Wired into the Hub on 18-19 Dec 2026 (on by default from 19 Dec;
+   the city's rooms, city-atlas/interiors/?room=<id>, count as arriving at <id>).
    A small, explicit bridge between the real Hub navigation and the transition player. It REPLACES NOTHING:
    - The city viewer (city-atlas/viewer.js) keeps sole ownership of the camera, the City Finder, history.pushState/popstate,
      deep links and the First Fire arrival. The adapter never patches history, never calls preventDefault on a link, never
@@ -46,6 +47,15 @@ export function classify(url, rootHref, base) {
   if (u.origin !== root.origin || !u.pathname.startsWith(root.pathname)) return { kind: "other" };
   const rest = u.pathname.slice(root.pathname.length);
   if (rest === "" || rest === "index.html" || /^lab\/integration\/(index\.html)?$/.test(rest)) return { kind: "hub" };
+  // A destination's room in the city (19 Dec 2026): "Step inside" opens city-atlas/interiors/?room=<id>. That is the
+  // arrival Joseph actually makes, so it counts as arriving at <id>; `room: true` keeps the lab halls off the real room.
+  if (/^city-atlas\/interiors\/(?:index\.html)?$/.test(rest)) {
+    const r = u.searchParams.get("room");
+    if (!r || !ID_RE.test(r)) return { kind: "other" };
+    const id = ROUTE_ALIAS[r] || r;
+    if (PROTECTED.includes(id)) return { kind: "protected", id };
+    return PILLARS.includes(id) ? { kind: "pillar", id, room: true } : { kind: "other" };
+  }
   const m = rest.match(/^pillars\/([a-z0-9-]+)\/(?:index\.html)?$/);
   if (!m) return { kind: "other" };
   const id = ROUTE_ALIAS[m[1]] || m[1];
