@@ -2,6 +2,7 @@
 // Planes are authored occlusion hints, never measured depth or 3-D geometry.
 // Each target has a logical anchor, a reader label and either an existing app
 // fragment or a local exhibit. The atlas remains authoritative for app status.
+import {ROOM_LIGHTS} from "./lights.mjs";
 const deepFreeze = x => {
   if (x && typeof x === "object") { Object.values(x).forEach(deepFreeze); Object.freeze(x); }
   return x;
@@ -57,8 +58,9 @@ export function describeRoom(id, base, cues){
   if(!room||!cues)return null;
   const r={...cues,...room};
   if(r.neutral||base?.id!=="interior:"+id||base.privacy!=="decor-public")return null;
+  const extra=Object.hasOwn(ROOM_LIGHTS,id)?ROOM_LIGHTS[id]:[];
   const allowedEffects=["window",...(r.openings?["precipitation","stars"]:[]),
-    ...(r.mistBanks?.length?["fog"]:[]),...(r.pools.length?["water"]:[]),...(r.lamps.length?["signs-of-life"]:[]),
+    ...(r.mistBanks?.length?["fog"]:[]),...(r.pools.length?["water"]:[]),...(r.lamps.length||extra.length?["signs-of-life"]:[]),
     ...(r.foliage.length?["foliage"]:[])];
   const profile={...base,status:"art-preview",logicalSize:[1774,887],assetRef:"worlds/interior-"+id+"@1",
     staticFallback:"room-shell",maxIntensity:.55,allowedEffects,
@@ -66,8 +68,9 @@ export function describeRoom(id, base, cues){
   const mask={role:base.districtId==="sanctum"?"astronomical-brass":"scholarly-gold",
     audioAnchor:r.audio||r.entry,skyPolygon:r.openings,rainColumns:r.rainColumns,islands:r.islands,
     panes:[],windows:[],fogBands:(r.mistBanks||[]).map(p=>[...p,1.8]),clipFogToSky:true,smokeVents:[],
-    candles:r.lamps.map(([x,y])=>[x,y-5,5]),foliageZones:r.foliage,ripples:r.glints,
+    candles:[...r.lamps.map(([x,y])=>[x,y-5,5]),...extra.map(([x,y,s])=>[x,y,s*.6])],foliageZones:r.foliage,ripples:r.glints,
     waterZones:r.pools.map(path=>({path})),flows:r.flows,
-    signsOfLife:r.lamps.map(([x,y,w,h])=>({kind:"fire-flicker",x,y:y-h*.45,radius:h*1.4,wick:[x,y,w,h]}))};
+    signsOfLife:[...r.lamps.map(([x,y,w,h])=>({kind:"fire-flicker",x,y:y-h*.45,radius:h*1.4,wick:[x,y,w,h]})),
+      ...extra.map(([x,y,s,light])=>({kind:"fire-flicker",x,y,radius:s*4.2,light}))]};
   return deepFreeze({profile,mask});
 }

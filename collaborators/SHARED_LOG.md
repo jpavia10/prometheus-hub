@@ -100,6 +100,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-18] Claude: living lights on every exterior and in the rooms (PR #133, second round)
+- 129 lights placed by eye on 33 exteriors (`city-atlas/atmosphere/exterior-lights.mjs`), each snapped to its flame and checked on crops; ten painted fires carry a live flame sized to the painting. Lamps now add light with a squared level, so the flicker reads on bright flames.
+- Rooms: the cue map's lamp wicks no longer flicker in step (seeded by position) and draw from a cached sprite; five lights added (`city-atlas/interiors/lights.mjs`). Titan, Midas and Continuity untouched. Evidence: `tools/review/living-lights/` (emulated).
+
 ### [2026-12-17] Claude: Iris is promoted: compare two versions with a wipe, keep provenance, record the decision
 - `pillars/iris/`: two local pictures at the same zoom and pan with Wipe (drag or ←/→), Flip (tap or Space) and Difference; provenance from the file (type, size, pixels, SHA-256, date) plus tool, prompt or source, author and note; keep A, B, both or neither with a reason, recorded by fingerprint (never the picture) and exported as `iris-decision/1`; "Check the files" confirms later that two files are the ones a decision names. SVG refused (script). The harbor painter's loft: landscape `#compare`, oil studies `#decisions`, lantern `#open`.
 - Promotion by the new `tools/registry/promote.py` (registry, deck, reach, kit, town place on the pier, atlas, room actions, worker; menu painting cropped from the published 8K interior, SHA-256 checked). Count proofs 31 routes, 29 apps, 11 placeholders; proposed-owner fixtures moved from Iris to Dionysia. Unit 1002/1002; walk `tools/review/iris_journey.mjs` phone and desktop.

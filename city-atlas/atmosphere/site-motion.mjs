@@ -1,3 +1,4 @@
+import {EXTERIOR_LIGHTS} from './exterior-lights.mjs';
 // Anchors in the original painting's coordinate system. Uncharted surfaces stay dry.
 // Water is sampled from the current plate. All fire, spray and sparks are procedural.
 const sites = {
@@ -204,7 +205,7 @@ function fallingLeaves(c,t){
 export function mountScene(container,{profile,world,signal,assets}){
   const c=assets.layer.getContext('2d'),canvas=assets.layer;
   if(!c)throw Error('Canvas unavailable');
-  const site=sites[profile.id]||{}, [W,H]=profile.logicalSize;
+  const site=siteFor(profile.id)||{}, [W,H]=profile.logicalSize;
   const water=(site.water||[]).map(([x,y,w,h,path,sun])=>[x,y,w,h,new Path2D(path),sun]);
   const makeFire=site.fires?.length?flameTexture():null;
   const halo=site.fires?.length||site.lamps?.length?haloSprite('#ff9c33'):null;
@@ -243,9 +244,12 @@ export function mountScene(container,{profile,world,signal,assets}){
     for(const plume of site.smoke||[])smoke(c,t,plume);
     for(const lamp of site.lamps||[]){
       const [x,y,r]=lamp;if(!visible(x,y,r*6))continue;
-      const f=lightLevel(lightKind(lamp),t,x,y);
-      glow(c,halo,x,y,r*5.6,f*(night?.61:.34));
-      glow(c,core,x,y,r,f);
+      // Squared level and added light: the flame brightens and dims visibly instead of a faint wash.
+      const f=lightLevel(lightKind(lamp),t,x,y),g=f*f;
+      c.globalCompositeOperation='lighter';
+      glow(c,halo,x,y,r*5.6,g*(night?.5:.3));
+      glow(c,core,x,y,r*1.2,.15+.5*g);
+      c.globalCompositeOperation='source-over';
     }
     if(makeFire){
       const flames=site.fires.filter(([x,y,w,h])=>visible(x,y,max(w,h)*2));
@@ -273,5 +277,11 @@ export function mountScene(container,{profile,world,signal,assets}){
 
 // Review tooling reads a copy. Registration alone says nothing about visible quality.
 export function registeredMotion(id) {
-  return Object.hasOwn(sites,id) ? structuredClone(sites[id]) : null;
+  const site=siteFor(id);
+  return site ? structuredClone(site) : null;
+}
+// District motion first; an exterior with only lights takes them from exterior-lights.mjs.
+function siteFor(id){
+  if(Object.hasOwn(sites,id))return sites[id];
+  return Object.hasOwn(EXTERIOR_LIGHTS,id)?EXTERIOR_LIGHTS[id]:null;
 }

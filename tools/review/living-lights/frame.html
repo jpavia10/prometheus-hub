@@ -1,0 +1,21 @@
+<!-- Review harness: one frame of the real scene motion over an exterior painting. tools/review/living-lights/shoot.py drives it. -->
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#000">
+<script type=module>
+const q=new URLSearchParams(location.search),id=q.get('id');
+const {mountScene}=await import('/city-atlas/atmosphere/site-motion.mjs');
+const img=new Image();img.src='/city-atlas/exteriors/'+id+'.webp';await img.decode();
+const layer=document.createElement('canvas'),box=document.createElement('div');document.body.append(box);
+const snap={motionAllowed:true,mode:'live',ambience:'on',variant:'clear',phase:'dusk',source:'actual',timeMode:'live',weather:'clear',season:'winter',atmosphere:{windSpeedKph:6}};
+const ctrl=new AbortController();
+const m=mountScene(box,{profile:{id,logicalSize:[1774,887]},world:{snapshot:()=>snap,subscribe:()=>()=>{}},signal:ctrl.signal,
+  assets:{layer,readView:()=>({view:{x:887,y:443.5,s:1},w:1774,h:887,plate:img,reduced:false,show:true})}});
+m.pause();
+const out=document.createElement('canvas');out.width=1774;out.height=887;const o=out.getContext('2d');
+window.shot=async(at)=>{ // draw one frame at a chosen clock
+  const real=performance.now;performance.now=()=>at;m.resume();m.pause();performance.now=real;
+  o.globalAlpha=1;o.drawImage(img,0,0);o.drawImage(layer,0,0,1774,887);return out.toDataURL('image/png');
+};
+window.cost=()=>{const t0=performance.now();for(let i=0;i<120;i++){m.resume();m.pause();}return (performance.now()-t0)/120;};
+window.plain=()=>{o.drawImage(img,0,0);return out.toDataURL('image/png');};
+window.ready=true;
+</script>
