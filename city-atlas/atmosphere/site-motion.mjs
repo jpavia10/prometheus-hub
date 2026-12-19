@@ -4,7 +4,7 @@ import {EXTERIOR_LIGHTS} from './exterior-lights.mjs';
 const sites = {
   city: {
     fires:[[96,1123,110,100],[726,915,7,12],[788,902,6,11],[867,914,7,12]],
-    lamps:[[256,1073,5],[640,1216,7],[2761,851,5],[1513,969,3],[1801,990,3]],
+    lamps:[[256,1073,5],[640,1216,7],[2761,851,5],[1513,969,3],[1801,990,3],[1221,1001,4],[1714,940,3.5],[1607,310,5,'lamp']],
     water:[
       [1056,1302,1080,60,'M1056 1302H2136V1362H1056Z'],
       [1090,1387,1050,61,'M1100 1394H1390L1416 1432H1480L1495 1394H2130L2123 1448H1150Z'],
@@ -156,9 +156,9 @@ function puffSprite(){
 function smoke(c,t,[x,y,dx,dy],puff){
   if(!puff)return;
   for(let i=0;i<18;i++){
-    const a=fract(t*.17+i/18), r=7+a*33;
+    const a=fract(t*.17+i/18), r=8+a*40;
     const u=x+dx*a**1.44+sin(8*a+t)*r*.29,v=y+dy*a;
-    c.globalAlpha=.115*(1-a);c.drawImage(puff,u-r,v-r,r*2,r*2);
+    c.globalAlpha=.16*(1-a);c.drawImage(puff,u-r,v-r,r*2,r*2);
   }
 }
 // Depth changes fall speed, drift, size and opacity together. Wind bends
@@ -210,6 +210,124 @@ function fallingLeaves(c,t){
   }
   c.restore();
 }
+// ---- The living world (19 Dec 2026, Joseph: "I still see no ... live world") ----
+// The home city's sky and ridges move: wisps of cloud drift with the wind over the painted clouds,
+// mist breathes along the mountain ridge, birds cross by day and a star falls at night. Each district
+// also has one rare event. Everything is stamped from sprites painted once per mount, so a frame costs
+// a few dozen drawImage calls, never per-pixel work.
+const CITY_SKY={
+  // [x0, y, w, h, speed, sprite] in the city painting's 2896x1448 coordinates; the sky band is y 0-190.
+  clouds:[[300,40,420,110,1,0],[900,110,360,90,.8,1],[1350,30,480,120,1.15,2],[1700,140,300,80,.9,0],
+    [2150,70,440,115,1.05,1],[2600,130,340,85,.85,2],[3000,50,400,105,1,0],[1150,165,260,60,.7,1],
+    [1950,15,380,90,1.2,2],[2450,175,280,60,.75,0]],
+  // The gold title is painted into the sky here; clouds thin as they cross it and stars stay below it.
+  title:[1150,0,1755,174],
+  // [x0, y, w, h] along the ridge where the painting already holds mist (y 260-345).
+  ridge:[[380,300,420,60],[760,285,460,70],[1120,318,380,52],[1420,292,420,66],[1760,330,360,50],
+    [2050,300,440,62],[2380,322,380,54],[2700,296,360,58],[980,338,300,40],[1600,344,320,40]]
+};
+const TINTS={day:['255,255,255','118,126,142'],dusk:['255,212,184','112,88,108'],night:['88,100,128','26,32,48'],overcast:['206,210,218','92,98,112']};
+function cloudSprite(seed,[top,shade]){
+  const n=document.createElement('canvas');n.width=320;n.height=140;
+  const x=n.getContext('2d');if(!x)return null;
+  for(let i=0;i<24;i++){
+    const a=random(seed*31+i),b=random(seed*57+i*3),r=26+40*random(seed*13+i*7);
+    const cx=40+240*a,cy=78+(b-.5)*44*(1-Math.abs(a-.5)*1.2)-(1-Math.abs(a-.5)*2)*10;
+    const g=x.createRadialGradient(cx,cy,0,cx,cy,r);
+    g.addColorStop(0,`rgba(${top},.5)`);g.addColorStop(1,`rgba(${top},0)`);
+    x.fillStyle=g;x.fillRect(cx-r,cy-r,r*2,r*2);
+  }
+  x.globalCompositeOperation='source-atop';
+  const s=x.createLinearGradient(0,30,0,130);s.addColorStop(0,`rgba(${shade},0)`);s.addColorStop(1,`rgba(${shade},.55)`);
+  x.fillStyle=s;x.fillRect(0,0,320,140);return n;
+}
+export function tintFor(s){
+  if(s.phase==='night')return 'night';
+  if(s.phase==='dusk'||s.phase==='dawn')return 'dusk';
+  return s.variant==='rain'||s.variant==='snow'||s.weather==='fog'||s.weather==='cloudy'?'overcast':'day';
+}
+// Weather never snaps: cloud and mist strength ease toward the reading over a few seconds.
+export function easeToward(v,target,dt,seconds=4){return v+(target-v)*(1-Math.exp(-max(0,dt)/seconds));}
+export function weatherTargets(s){
+  const a=s.atmosphere||{},cover=Number.isFinite(a.cloudCover)?a.cloudCover:.2,fog=Number.isFinite(a.fogDensity)?a.fogDensity:.08;
+  return {cloud:min(1.45,.55+.9*cover),mist:min(2.4,.7+2.2*fog),wind:min(2,max(.6,.6+(a.windSpeedKph||10)/25)),
+    dir:Number.isFinite(a.windDirectionDeg)&&a.windDirectionDeg<180?-1:1};
+}
+export function titleOverlap(x,y,w,h){
+  const [l,t,r,b]=CITY_SKY.title,ox=max(0,min(x+w,r)-max(x,l)),oy=max(0,min(y+h,b)-max(y,t));
+  return w>0&&h>0?ox*oy/(w*h):0;
+}
+function wrap(x,lo,hi){const span=hi-lo;return lo+((x-lo)%span+span)%span;}
+function livingSky(c,t,s,amb,sprites,puff,visible,W){
+  const night=s.phase==='night',k=t*9*amb.wind*amb.dir;
+  // clouds: the current tint and, while the light changes, the previous one fading out
+  for(const [key,weight] of amb.tints){
+    const set=sprites(key);if(!set)continue;
+    for(const [x0,y,w,h,v,i] of CITY_SKY.clouds){
+      const x=wrap(x0+k*v,-500,W+500),breathe=1+.04*sin(t*.21+x0);
+      if(!visible(x,y,w))continue;
+      const over=titleOverlap(x-w/2,y-h/2,w,h);
+      c.globalAlpha=min(.66,(night?.42:.38)*amb.cloud*weight*(.85+.15*sin(t*.17+v*9)))*(1-.7*over);
+      c.drawImage(set[i],x-w*breathe/2,y-h/2,w*breathe,h);
+    }
+  }
+  // ridge mist: slow drift, breathing
+  if(puff)for(const [x0,y,w,h] of CITY_SKY.ridge){
+    const x=wrap(x0+t*3.2*amb.dir,200,W-100);if(!visible(x,y,w))continue;
+    c.globalAlpha=min(.5,(night?.1:.16)*amb.mist*(.75+.25*sin(t*.31+x0*.01)));
+    c.drawImage(puff,x-w/2,y-h/2+sin(t*.23+x0)*6,w,h);
+  }
+  if(night){shootingStar(c,t,visible);return;}
+  if(s.variant!=='rain'&&s.variant!=='snow')birds(c,t,s.phase==='dusk',visible);
+}
+// A flock crosses the slice of sky a phone sees about every 43 s; each pass flies its own height.
+function birds(c,t,dusk,visible){
+  const cycle=floor(t/43),p=(t%43)/16;if(p>1)return;
+  const lift=random(cycle+5)*70,x0=950+p*1150,y0=270-lift-60*p+12*sin(p*6);
+  if(!visible(x0,y0,160))return;
+  c.strokeStyle=dusk?'#2b2020':'#22262e';c.lineWidth=1.7;c.lineCap='round';
+  c.globalAlpha=(dusk?.8:.72)*min(1,p*8,(1-p)*8);
+  for(let i=0;i<7;i++){
+    const side=i%2?1:-1,row=Math.ceil(i/2),bx=x0-row*20+random(i+cycle)*6,by=y0+side*row*10+sin(t*1.3+i)*3;
+    const sz=6+random(i*3+cycle)*3,a=.55*sin(t*9+i*1.7);
+    c.beginPath();c.moveTo(bx-sz,by-sz*a);c.quadraticCurveTo(bx-sz*.4,by-sz*.15,bx,by);
+    c.quadraticCurveTo(bx+sz*.4,by-sz*.15,bx+sz,by-sz*a);c.stroke();
+  }
+}
+function shootingStar(c,t,visible){
+  const cycle=floor(t/23),p=(t%23)/.9;if(p>1)return;
+  // in the strip of sky between the painted title and the snow peaks
+  const x=1180+random(cycle+11)*560-p*110,y=176+random(cycle+3)*10+p*18;
+  if(!visible(x,y,120))return;
+  const g=c.createLinearGradient(x,y,x+90,y-14);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');
+  c.globalAlpha=sin(PI*p);c.strokeStyle=g;c.lineWidth=1.6;c.beginPath();c.moveTo(x,y);c.lineTo(x+90,y-14);c.stroke();
+}
+// Rare district events, one per place, short and flash-safe (under one pulse a second).
+const FIREFLIES={'hearth-district':[[600,380,110,60],[1280,300,220,70],[1640,700,110,90],[420,820,140,40],[1580,250,110,60]],
+  'old-town':[[600,170,170,90],[110,640,100,220],[1560,470,170,80],[1180,470,110,60]]};
+export function districtEvent(id,s,t){
+  if(id==='harbor'&&s.variant==='rain'&&(s.phase==='night'||s.phase==='dusk')){const l=(t+7.4)%19;return l<.38?{kind:'lightning',k:sin(l/.38*PI)}:null;}
+  if(id==='foundry-quarter'){const l=(t+4.1)%16;return l<2.4?{kind:'surge',k:sin(l/2.4*PI)}:null;}
+  if(id==='acropolis'&&(s.phase==='day'||s.phase==='dawn')&&s.variant!=='rain'){const l=(t+12)%50;return l<14?{kind:'rainbow',k:sin(l/14*PI)}:null;}
+  if(FIREFLIES[id]&&(s.phase==='dusk'||s.phase==='night')&&(s.season==='spring'||s.season==='summer'))return {kind:'fireflies',k:1};
+  return null;
+}
+function paintEvent(c,e,t,id,[W,H],sprite){
+  if(!e)return;
+  c.globalCompositeOperation='lighter';
+  if(e.kind==='lightning'){c.globalAlpha=.18*e.k;c.drawImage(sprite.flash,W*.72-W*.45,H*.24-H*.22,W*.9,H*.44);}
+  else if(e.kind==='surge'){c.globalAlpha=.46*e.k;c.drawImage(sprite.warm,900-420,800-90,840,180);}
+  else if(e.kind==='rainbow'){
+    c.globalCompositeOperation='screen';c.lineWidth=3.2;
+    for(const [dr,col] of [[0,'#ffd2a6'],[5,'#c8f0d8'],[10,'#b8d4ff']]){c.globalAlpha=.11*e.k;c.strokeStyle=col;c.beginPath();c.arc(1690,488,46+dr,PI*1.15,PI*1.85);c.stroke();}
+  }else if(e.kind==='fireflies'){
+    let n=0;for(const [x,y,rx,ry] of FIREFLIES[id])for(let i=0;i<2&&n<10;i++,n++){
+      const g=max(0,sin(t*(1.35+i*.45+n*.1)+n*2.4));if(g<.15)continue;
+      c.globalAlpha=.7*g;c.drawImage(sprite.fly,x+sin(t*.6+n*3.1)*rx*.55-8,y+cos(t*.5+n*1.9)*ry*.45-8,16,16);
+    }
+  }
+  c.globalCompositeOperation='source-over';
+}
 // Moving water surfaces are suspended (Joseph, 18 Dec 2026: the home view
 // lagged; the surface pass re-slices the 8K plate every frame). Nothing is
 // deleted: ?water=on, or localStorage "prometheus.atlas.water" = "on",
@@ -236,6 +354,11 @@ export function mountScene(container,{profile,world,signal,assets}){
   const halo=site.fires?.length||site.lamps?.length?haloSprite('#ff9c33'):null;
   const core=site.lamps?.length?haloSprite('#fffbd7'):null;
   const puff=site.smoke?.length||profile.id==='city'?puffSprite():null;
+  const isCity=profile.id==='city',cloudSets={};
+  const skySprites=key=>{if(!(key in cloudSets)){const set=[1,2,3].map(i=>cloudSprite(i,TINTS[key]));cloudSets[key]=set.every(Boolean)?set:null;}return cloudSets[key];};
+  const hasEvents=['harbor','foundry-quarter','acropolis'].includes(profile.id)||Object.hasOwn(FIREFLIES,profile.id);
+  const eventSprites=hasEvents?{flash:haloSprite('#cfe2ff'),warm:haloSprite('#ffaa48'),fly:haloSprite('#fff4b8')}:null;
+  let amb=null,ambAt=0;
   // The flame field is the costliest step; fifteen fresh frames a second still read as live fire.
   let flameTile=null,flameAt=-1;
   let raf=0,paused=false,dead=false,last=-100,epoch=null;
@@ -263,6 +386,16 @@ export function mountScene(container,{profile,world,signal,assets}){
     const light=night?.43:rain||snow||mist?.58:1;
     c.save();c.scale(cw/w,ch/h);c.translate(w/2-v.x*v.s,h/2-v.y*v.s);c.scale(v.s,v.s);
     const visible=(x,y,r)=>Math.abs(x-v.x)<w/(2*v.s)+r&&Math.abs(y-v.y)<h/(2*v.s)+r;
+    if(isCity){
+      const goal=weatherTargets(s),key=tintFor(s);
+      if(!amb)amb={...goal,tint:key,prev:null,since:t,tints:[[key,1]]};
+      else{
+        const dt=t-ambAt;for(const f of ['cloud','mist','wind'])amb[f]=easeToward(amb[f],goal[f],dt);amb.dir=goal.dir;
+        if(key!==amb.tint){amb.prev=amb.tint;amb.tint=key;amb.since=t;}
+        const m=min(1,(t-amb.since)/4);amb.tints=amb.prev&&m<1?[[amb.prev,1-m],[amb.tint,m]]:[[amb.tint,1]];
+      }
+      ambAt=t;livingSky(c,t,s,amb,skySprites,puff,visible,W);c.globalAlpha=1;
+    }
     for(const zone of water)if(visible(zone[0]+zone[2]/2,zone[1]+zone[3]/2,max(zone[2],zone[3])/2))
       surface(c,t,plate,plate.naturalWidth/W,plate.naturalHeight/H,zone,rain,light);
     for(const jet of site.jets||[])stream(c,t,jet);
@@ -273,8 +406,8 @@ export function mountScene(container,{profile,world,signal,assets}){
       // Squared level and added light: the flame brightens and dims visibly instead of a faint wash.
       const f=lightLevel(lightKind(lamp),t,x,y),g=f*f;
       c.globalCompositeOperation='lighter';
-      glow(c,halo,x,y,r*5.6,g*(night?.5:.3));
-      glow(c,core,x,y,r*1.2,.15+.5*g);
+      glow(c,halo,x,y,r*5.6,g*(night?.5:.42));
+      glow(c,core,x,y,r*1.5,.22+.55*g);
       c.globalCompositeOperation='source-over';
     }
     if(makeFire){
@@ -284,13 +417,14 @@ export function mountScene(container,{profile,world,signal,assets}){
         for(const f of flames)fire(c,t,flameTile,halo,f);
       }
     }
+    if(eventSprites)paintEvent(c,districtEvent(profile.id,s,t),t,profile.id,profile.logicalSize,eventSprites);
     if(mist)valleyMist(c,t,puff);
     if(leaves)fallingLeaves(c,t);
     c.restore();
     if(snow||rain)precipitation(c,t,cw,ch,snow,s.atmosphere?.windSpeedKph||0,
       s.timeMode!=='preview'&&document.getElementById('city-clock')?.dataset.condition==='storm');
     canvas.style.opacity=String(min(1,(now-epoch)/450));
-    if(water.length||site.fires||site.jets||site.flows||site.lamps||site.smoke||rain||snow)raf=requestAnimationFrame(tick);
+    if(isCity||eventSprites||water.length||site.fires||site.jets||site.flows||site.lamps||site.smoke||rain||snow)raf=requestAnimationFrame(tick);
   }
   function tick(now){if(now-last>=32){last=now;draw(now);}else raf=requestAnimationFrame(tick);}
   function project(){stop();draw(performance.now());}
