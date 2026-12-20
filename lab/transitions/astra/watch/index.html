@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1014">
+<title>Prometheus · The passage</title>
+<style>
+*{box-sizing:border-box}html,body,main,#stage{width:100%;height:100%;margin:0;overflow:hidden}body{background:#101216;color:#ffedca;font:14px system-ui,sans-serif}main,header,footer,#stage{position:absolute;inset:0}#stage{touch-action:manipulation}header,footer{z-index:7;pointer-events:none;text-align:center;text-shadow:0 2px 9px #110805}header{bottom:auto;padding:calc(19px + env(safe-area-inset-top)) 10px 56px;background:linear-gradient(#100e0cde,transparent)}small{font-size:10px;font-weight:600;letter-spacing:.28em}h1{font:normal clamp(24px,4vh,42px) Georgia,serif;margin:5px 0}footer{top:auto;background:linear-gradient(transparent,#07090bec 66%);padding:62px 6px calc(11px + env(safe-area-inset-bottom))}nav{display:flex;gap:7px;justify-content:center;align-items:center}button,a{font:500 14px system-ui,sans-serif;pointer-events:auto;text-decoration:none;line-height:22px;min-height:44px;color:inherit;padding:10px 15px;border:1px solid #ffe3af69;border-radius:30px;background:#141619e6;cursor:pointer}button:disabled{opacity:.58}#play{background:#f9ddb0;color:#23170f;min-width:90px}#hub{display:inline-block;background:none;padding:12px 8px 6px;font-size:12px;border:0}#track{display:flex;justify-content:center;gap:4px;margin:10px auto 17px}#track i{width:min(8vw,44px);height:2px;border-radius:4px;background:#ffffff47}#track .lit{background:#ffdc96;box-shadow:0 0 8px #ff990080}#frame{width:100%;height:100%;object-fit:cover}#status{margin:0}#status:empty{display:none}body.running footer{opacity:.62}footer{transition:opacity .2s}
+@media(max-width:360px){button,a{padding-inline:10px;font-size:13px}}@media(max-height:490px){header{padding-top:8px}h1{font-size:20px}footer{padding-bottom:0}#track{margin:4px auto}#hub{padding:5px}}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Tap to skip a move"><img id="frame" alt=""></main>
+<header><small>PROMETHEUS　 /　 ASTRA II</small><h1 id="title">First Fire</h1></header>
+<footer>
+<p id="status" role="status">Preparing the paintings…</p>
+<div id="track" aria-hidden="true"></div>
+<nav><button id="prev" disabled>Back</button><button id="play" disabled>Play</button><button id="next" disabled>Next</button><a id="other" href="?to=athenaeum">Library</a></nav>
+<a id="hub" href="../../../../?transitions=astra&amp;arrival=skip&amp;place=city">Explore the city yourself ↗</a>
+</footer>
+<script type="module" src="./watch.mjs"></script>
+</body></html>

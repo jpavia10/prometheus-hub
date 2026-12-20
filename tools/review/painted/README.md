@@ -1,4 +1,31 @@
-# Cinema and Athenaeum · owner review, 19 December 2026
+# Astra II · 20 December 2026
+
+Two unmerged pilot routes on #136. Private owner previews of [Cinema](https://prometheus-painted-doors-jp19.sylade.chatgpt.site/cinema/) and [Athenaeum](https://prometheus-painted-doors-jp19.sylade.chatgpt.site/athenaeum/) preload the paintings and play all eight movements in one document. Select **Explore the city yourself** for the full navigation path, including page loads. In a checkout serve the repository root and open `lab/transitions/astra/watch/?to=cinema` or `?to=athenaeum`. Public Pages remains unchanged. Keep the rest of the map on its existing path pending Joseph’s phone decision.
+
+**Cinema** follows the theatre across the water. Warm light catches the banners and traces the entrance. The stone and curtain folds move past at different speeds until the projector takes over. Return gathers the red fabric back into the doorway and pulls out past the district to the waterfront.
+
+**Athenaeum** follows the uphill line to the Acropolis. A cooler glint picks out the columns and runs along the bronze doors. The open book catches the light as the doors swing away. The reverse retraces that line down the hill.
+
+## Evidence for this revision
+
+[Phone pairs](v2-pairs.jpg) show the repository click paths 0.8 seconds after each action. Read across, four in then four out per place. Grok #136 is on the left in each pair. Full comparisons delivered separately align both sides at each click and hold the earlier finish. They include page waits. Artwork and modules were served from a local fixture with a daytime clock and service workers blocked.
+
+[Review player intervals](v2-tour.json) are milliseconds between animation callbacks during each move with recording off, pooled within a trip. Chromium used software rendering at DPR 1. One run per condition. These figures do not establish physical device performance.
+
+| View | Route | Median | p95 | Worst |
+| --- | --- | ---: | ---: | ---: |
+| 384 × 832 | Cinema | 16.7 | 16.8 | 83.4 |
+| 384 × 832 | Athenaeum | 16.7 | 16.8 | 150.0 |
+| 1440 × 900 | Cinema | 16.7 | 50.0 | 366.6 |
+| 1440 × 900 | Athenaeum | 33.3 | 66.7 | 266.6 |
+
+[Separate threshold trials](v2-timings.jsonl) cover both directions with full, reduced, Save-Data and skip paths. Full threshold animation time ranged from 1.516 to 1.791 seconds excluding navigation. The full click path can take longer. Investigate long frames before expanding this pilot. No S24 hardware or signed-in hosted playback test. The repository player passed pause, replay, next, back, tap and Escape checks at both sizes. All 1,094 unit tests passed, along with the service worker audit and registry validation.
+
+---
+
+## Archive of the first submission
+
+### Cinema and Athenaeum · owner review, 19 December 2026
 
 This is a two-place pilot on top of [PR 136](https://github.com/jpavia10/prometheus-hub/pull/136) at `674f1582166a12b2782efdd2994e238b2125b2b9`. Joseph reviews on his phone. Claude handles integration after acceptance. No production rollout.
 

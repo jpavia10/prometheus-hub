@@ -1,3 +1,4 @@
+import {wake} from "./flight.mjs";
 // A door in two paintings. All masks are stationary in the painting's own
 // 1100 x 550 reference frame. Only transforms and opacity run on the clock.
 const cinema = {
@@ -104,8 +105,8 @@ function stage(move,animate,base){
   animate(stone,[[0,1,start],[.26,1,through(ax,ay,s*1.28)],
     [.43,1,through(ax,ay,s*1.99)],[.55,1,through(ax,ay,Math.max(s*2.55,finish*.74))],
     [.68,0,through(ax,ay,finish*1.18)],[1,0,through(ax,ay,finish*1.18)]]);
-  // Sparse glints accelerating past the lens, seeded so both directions match.
-  for(let i=0;i<22;i++){
+  wake(base,animate,W/2,H/2,bronze,"inside");
+  for(let i=0;i<9;i++){
     const angle=i*2.4, x=Math.cos(angle)*W*.65,y=Math.sin(angle)*H*.65;
     const dot=light(base,W/2,H/2,3+i%5,3+i%5);
     const at=.25+(i%7)*.045;
@@ -119,7 +120,7 @@ export function playThreshold(bridge,plan,reduced,t0){
   const {root,img,back,signal,stop}=move;
   if(signal.aborted)return Promise.resolve({plan,ended:'instant',playedMs:0});
   const still=reduced||bridge.still(), simple=still||bridge.light()||!move.other||!move.door;
-  const duration=still?430:simple?680:back?1420:1580;
+  const duration=still?430:simple?680:back?1490:1610;
   const first=performance.now();
   let last,raf,firstFrameMs,maxFrameMs=0;
   const done=new Promise(resolve=>{

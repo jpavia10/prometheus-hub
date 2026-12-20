@@ -44,10 +44,10 @@ export function tiers({width,height,touch,connection}){
 
 // Small, verified public derivative for the painted aperture. Never await
 // this on a link. The room itself retains the normal 8K selection and fallback.
-export async function warmThreshold(id){
+export async function warmThreshold(id,quality='standard'){
   const signal=AbortSignal.timeout(4500);
   const row=(await catalog(signal)).get("worlds/interior-"+id+"@1");
-  const variant=row.variants.find(v=>v.quality==="standard");
+  const variant=row.variants.find(v=>v.quality===quality);
   const asset=await readAsset(row,variant,signal);
   await asset.remember();
   return asset.bytes;
