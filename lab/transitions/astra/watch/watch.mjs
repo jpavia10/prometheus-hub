@@ -1,5 +1,7 @@
 // One-tap review of the actual player modules, warmed before playback.
 // No private records, stored preferences, synthetic clicks or navigation notes.
+import {prime} from '../optics.mjs';
+import {acquire,indexRows} from '../../../../city-atlas/restoration.mjs';
 import {fly} from '../flight.mjs';
 import {playThreshold} from '../threshold.mjs';
 import {warmThreshold} from '../../../../city-atlas/interiors/media.mjs';
@@ -38,6 +40,7 @@ function place(img,[x,y,w]){
 function update(){
  const n=map[i];
  frame.src=images[n].src;place(frame,crop(n));
+ if(!busy&&!auto)detail(n);
  frame.alt=names[n];$('title').textContent=names[n];
  $('play').textContent=auto?'Pause':i===8?'Replay':'Play';
  $('prev').disabled=busy||!i;$('next').disabled=busy||i===8;
@@ -58,10 +61,32 @@ function inside(back,signal){
  frame.src=images[back?3:4].src;place(frame,crop(back?3:4));
  return playThreshold(bridge,{},still(),performance.now()).finally(()=>root.remove());
 }
+// Sample playback only. Never send, persist or average in the rests.
+let responseTimes=[];
+function beginSample(){
+ let last,raf;
+ const tick=t=>{
+   if(last!==undefined)responseTimes.push(t-last);
+   last=t;
+   raf=requestAnimationFrame(tick);
+ };
+ raf=requestAnimationFrame(tick);
+ return ()=>cancelAnimationFrame(raf);
+}
+function showSample(){
+ if(!responseTimes.length||i!==8||busy)return;
+ const ms=responseTimes.slice().sort((a,b)=>a-b);
+ const at=p=>ms[Math.ceil(ms.length*p)-1].toFixed(1);
+ $('gaps').textContent='Median '+at(.5)+' ms · p95 '+at(.95)+' ms · Max '+at(1)+' ms';
+ $('times').hidden=false;
+}
 async function step(dir){
  const j=i+dir;
  if(busy||!images||j<0||j>8)return;
- clearTimeout(timer);busy=true;controller=new AbortController();
+ if(!i)responseTimes=[];
+ $('times').open=false;$('times').hidden=true;
+ const stopSample=beginSample();
+ refining?.abort();clearTimeout(timer);busy=true;controller=new AbortController();
  const n=map[i],m=map[j],s=Math.min(n,m),reverse=m<n,signal=controller.signal;
  document.body.classList.add('running');update();$('title').textContent=names[m];
  try{
@@ -70,15 +95,15 @@ async function step(dir){
      id:s===0?district:id,door:s===2,reverse,calm:still(),signal});
    i=j;
  }catch{auto=false;$('status').textContent='Playback interrupted. Use Next to retry.'}
- finally{controller=null;busy=false;document.body.classList.remove('running')}
- if(i===8)auto=false;
+ finally{stopSample();controller=null;busy=false;document.body.classList.remove('running')}
+ if(i===8){auto=false;showSample()}
  update();schedule();
 }
 function manual(dir){if(!busy){auto=false;clearTimeout(timer);step(dir)}}
 $('prev').onclick=()=>manual(-1);$('next').onclick=()=>manual(1);
 $('play').onclick=()=>{
  if(!images)return;
- if(i===8){i=0;auto=true}else auto=!auto;
+ if(i===8){i=0;auto=true;$('times').hidden=true;$('times').open=false}else auto=!auto;
  if(!auto)controller?.abort();
  if(!busy)update();schedule();
 };
@@ -93,13 +118,36 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeo
 async function photo(src){
  const im=new Image();im.src=new URL(src,base).href;await im.decode();return im;
 }
+// The motion track uses the installed art at every zoom. A pause or a
+// manual step can request one sharper exterior, never on the camera clock.
+let sharp,refining;
+async function detail(n){
+ const key=n===1?district:n===2||n===3?id:null;
+ const active=()=>!busy&&!auto&&map[i]===n&&!document.hidden;
+ if(!key||still()||navigator.onLine===false||navigator.deviceMemory<4)return;
+ if(sharp?.key===key){frame.src=sharp.image.src;return}
+ refining?.abort();
+ const ctrl=refining=new AbortController();
+ const signal=ctrl.signal,timer=setTimeout(()=>ctrl.abort(),9000);
+ try{
+   const manifest=await fetch(new URL('kit/media/manifest.json',base),{signal});
+   const rows=await indexRows(await manifest.json());
+   if(!active())return;
+   const row=rows.get(key);
+   const next=await acquire(row,row.variants.find(v=>v.quality==='high'),signal);
+   if(!active()){next.release();return}
+   sharp?.release();sharp={key,...next};frame.src=next.image.src;
+ }catch{/* The installed, decoded picture remains visible. */}
+ finally{clearTimeout(timer)}
+}
 async function start(){
  try{
+   prime(lib);
    const city=photo('city-atlas/scenes/city.jpg').then(im=>{frame.src=im.src;return im});
    atlas=await (await fetch(new URL('city-atlas/atlas.json',base))).json();
    const d=atlas.districts.find(d=>d.id===district);
    const [a,b,c,e]=await Promise.all([city,photo(d.image),photo(atlas.pillars[id].exterior.image),
-     warmThreshold(id,light?'low':'standard').then(blob=>photo(URL.createObjectURL(blob)))]);
+     warmThreshold(id,light?'low':'high').catch(err=>light?Promise.reject(err):warmThreshold(id,'standard')).then(blob=>photo(URL.createObjectURL(blob)))]);
    images=[a,b,c,c,e];
    $('play').disabled=false;
    $('status').textContent=still()?'Calm motion':'';

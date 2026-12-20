@@ -1,3 +1,7 @@
+## [2026-12-20] Astra III · Draft #137
+
+Updated the two [painted pilot journeys](../tools/review/painted/README.md) with depth-separated particles, moving light and a private on-device frame report. No public rollout. Phone acceptance and the sustained 60 fps goal remain open. The review notes include the unrelated cockpit exceptions reproduced on both revisions.
+
 ## [2026-12-19] Astra — Cinema and Athenaeum review
 
 The [opt-in painted journeys](../tools/review/painted/README.md) follow the adapter in PR 136. Only these two doors have signature scenes. The 384 × 832 runs showed occasional missed frames. Joseph’s hardware review and Claude’s integration remain pending.

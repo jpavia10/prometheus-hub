@@ -1,4 +1,43 @@
-# Astra II · 20 December 2026
+# Astra III · Cinema and Athenaeum · 20 December 2026
+
+**Private phone trials** · [Cinema](https://prometheus-painted-doors-jp19.sylade.chatgpt.site/cinema/) · [Athenaeum](https://prometheus-painted-doors-jp19.sylade.chatgpt.site/athenaeum/)
+
+Each trip plays four moves in, then four out. Tap the picture or press Escape to skip a move. At the end, **Frame times on this device** reports local animation callback intervals during playback. Measurements stay in the page. **Explore the city yourself** opens the atlas with `?arrival=skip&transitions=astra&place=city` for real navigation. The guided player keeps everything on one page and preloads a single route. No extra destinations, no sound changes, no ambient city changes. This stays a draft on top of #136 until Joseph reviews it on his phone. Claude handles integration.
+
+**Cinema** should feel like passing through the heat of the braziers. Sparks bank over the theatre and part around the doorway. The narrow curtain glow opens into the much wider fan of the projector, with dust caught inside the beam. On the way out, the lens fades and the red folds close around the same opening.
+
+**Athenaeum** should feel like following a glint from the hilltop to the page. Cool silver and gold sweep past the columns, warm reflections travel up the door studs and the sun picks out three turning leaves. The return folds the pages back toward their binding and draws the view down the hill.
+
+## Compare
+
+[Phone pairs](v3-Phone.jpg) · [Desktop pairs](v3-Desktop.jpg) · [Tour intervals](v3-tour.json) · [Room-page trials](v3-timings.jsonl)
+
+Astra II is on the left and III on the right of each pair. Frames come from Chromium captures of the review players at matched offsets after each move starts. Separate MP4s and the 100 ms sequences are delivered to Joseph. The clips compare against the preceding pilot at `33b20458`. The earlier Grok comparison remains below.
+
+## Cost and limits
+
+The new light textures come from a deterministic authoring script, `tools/art/passage-light.cjs` (Node and @napi-rs/canvas 0.1.100). Only the selected palette loads. Hundreds of points share transform and opacity animations. The closest flakes tumble independently. Texture failures leave the painted camera move available. The high room derivative is 1774 × 887, with a standard fallback. The guided player can request the existing verified 4096 × 2048 exterior on pause or manual inspection. An early build that used those images throughout playback stalled during repeated decoding. The live atlas keeps its own 8K refinement path.
+
+Unrecorded review player runs, Chromium 131, DPR 1, software rendering, local file fixture with the service worker blocked. All values below are milliseconds between animation callbacks during the eight movements. Separate instrumentation sampled once per callback. These measurements exclude rests and page loads. The recordings use separate runs.
+
+| View | Trip | Median | p95 | Max |
+| --- | --- | ---: | ---: | ---: |
+| 384 × 832 | Cinema | 16.7 | 33.4 | 216.7 |
+| 384 × 832 | Athenaeum | 16.7 | 33.4 | 166.6 |
+| 1440 × 900 | Cinema | 41.7 | 100.1 | 166.7 |
+| 1440 × 900 | Athenaeum | 50.0 | 83.4 | 133.3 |
+
+Full adapter threshold playback was 1.54–1.76 seconds. All 20 checks in the room-page trials passed across full motion, reduced motion, Save-Data, tap and Escape. A separate cloud-browser review of Cinema showed 66.6 ms median and a 1066.4 ms worst gap. **60 fps is unproven on the S24 Ultra.** Software rendering missed that target. Test hardware performance before considering any expansion.
+
+## Regression checks
+
+Both 384 × 832 previews advanced at 2.75× pixel density, loaded a sharp exterior when paused, advanced without optional light assets, and made no particle requests under reduced motion or Save-Data. [High-density samples](../../../artifacts/screenshots/astra3/close.jpg) are captures of the review player at 775 ms into the first move. The 1,094 node tests, registry and service worker audits passed.
+
+The wider 390 × 844 smoke run was **not clean**. Across 40 local apps and five atlas and tour views, the same 24 unrelated apps reported invalid attribute names before and after. The affected scripts are studio-cockpit.js, homestead-cockpit.js, sovereign-cockpit.js and journey-craft-cockpit.js. For example, kit/studio-cockpit.js line 686 passes a label where the helper assumes an attributes object. Garage also reported WebGL unavailable in the software-only runner. Neither pilot is among those failures. No shared cockpit files changed here.
+
+---
+
+## Archived Astra II · 20 December 2026
 
 Two unmerged pilot routes on #136. Private owner previews of [Cinema](https://prometheus-painted-doors-jp19.sylade.chatgpt.site/cinema/) and [Athenaeum](https://prometheus-painted-doors-jp19.sylade.chatgpt.site/athenaeum/) preload the paintings and play all eight movements in one document. Select **Explore the city yourself** for the full navigation path, including page loads. In a checkout serve the repository root and open `lab/transitions/astra/watch/?to=cinema` or `?to=athenaeum`. Public Pages remains unchanged. Keep the rest of the map on its existing path pending Joseph’s phone decision.
 

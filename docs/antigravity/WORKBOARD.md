@@ -41,3 +41,7 @@ Under review in #120. Repeat tools/review/question_desk.py in a clean profile. L
 ### 16 December 2026 · Astra · Theatre and fictional sky
 
 Open for integration and independent art review. See docs/architecture/V41-LIVING-CITY-REVIEW.md for the pinned R33 fixture and Theatre pixel checks. The local suite passed 586 unit tests. Verify the exact submitted revision and live media before release.
+
+### 20 December 2026 · Branch cross-reference
+
+[Astra III pilot evidence](../../tools/review/painted/README.md) belongs to draft #137. This historical board assigns no new work.

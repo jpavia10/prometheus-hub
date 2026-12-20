@@ -265,7 +265,7 @@ function warmRoom(id){
  const bridge=window.__ptxPaint;
  if(!bridge?.supports(id)||bridge.light()||navigator.onLine===false||bridge.hasRoom(id)||warming.has(id))return;
  warming.add(id);
- import('./interiors/media.mjs').then(m=>m.warmThreshold(id)).then(blob=>bridge.warm(id,blob)).catch(()=>{}).finally(()=>warming.delete(id));
+ import('./interiors/media.mjs').then(m=>m.warmThreshold(id,'high').catch(()=>m.warmThreshold(id))).then(blob=>bridge.warm(id,blob)).catch(()=>{}).finally(()=>warming.delete(id));
 }
 function readyDoor(id){
  const bridge=window.__ptxPaint;

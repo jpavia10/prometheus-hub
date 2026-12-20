@@ -1,4 +1,4 @@
-import {wake} from "./flight.mjs";
+import {wake,prime,star,shaft,veil,bloom} from "./optics.mjs";
 // A door in two paintings. All masks are stationary in the painting's own
 // 1100 x 550 reference frame. Only transforms and opacity run on the clock.
 const cinema = {
@@ -40,27 +40,41 @@ function light(parent,x,y,w,h,color='#ffcb78'){
 }
 function projector(room,animate){
   // The visible lens is at 891,244. Its light lands inside the painted screen.
-  const beam=layer(room,'left:532px;top:121px;width:362px;height:185px;transform-origin:100% 66%;'+
-    'clip-path:polygon(0 0,100% 63%,100% 69%,0 100%);background:linear-gradient(90deg,#fff0ba11,#fff2c977 82%,#fffad8)');
-  animate(beam,[[.48,0,'scale(.1,.05)'],[.62,.74,'scale(1,.8)'],[.81,.35,'scale(1,1)'],[.96,0]]);
-  const screen=light(room,677,221,326,239,'#ffdb96');
-  animate(screen,[[.48,0,'scale(.12)'],[.63,.96,'scale(.88)'],[.72,.72,'scale(1.1)'],[.94,0,'scale(1.22)']]);
-  const glint=light(room,892,244,99,82);
-  animate(glint,[[.48,0],[.59,1],[.85,0]]);
+  shaft(room,animate,892,244,385,206,5,.375,.64,.986,1);
+  const gate=layer(room,'left:518px;top:106px;width:374px;height:212px;overflow:hidden;clip-path:polygon(0 0,100% 62%,100% 69%,0 100%)');
+  const dust=veil(gate,'pollen',189,110,404,258);
+  animate(dust,[[.39,0,xy(32,15)],[.57,.95,xy(11,3)],[.79,.84,xy(-9,-5)],[.975,0,xy(-38,-13)]]);
+  const screen=bloom(room,677,221,342,228,'#ffd68c');
+  animate(screen,[[.44,0,'scale(.12)'],[.635,.73,'scale(.86)'],[.72,.49,'scale(1.06)'],[.97,0,'scale(1.22)']]);
+  star(room,animate,892,244,138,.65,.29,false);
+  // The screen occupies the phone crop, with the projector off the right edge.
+  for(const side of [-1,1])for(let i=0;i<3;i++){
+    star(room,animate,side<0?486:859,273-46*i,43,.56+.092*i,.15,false);
+  }
 }
 function folio(room,animate,inside){
-  // Trace the actual recto. The spine stays pinned as the sheet lifts,
-  // catches the loggia sun along its fore-edge and settles on the verso.
-  const sun=layer(room,'left:352px;width:473px;height:390px;transform-origin:87% 0;clip-path:polygon(75% 0,100% 0,56% 100%,0 100%);background:linear-gradient(150deg,#fffacfaa,#ffe29855 60%,transparent)');
-  animate(sun,[[.35,0,'skewX(9deg)'],[.59,.72,'skewX(0deg)'],[.91,0,'skewX(-7deg)']]);
-  const page=plate(room,inside,'transform-origin:523px 376px;clip-path:polygon(523px 331px,535px 327px,552px 326px,613px 332px,642px 377px,541px 375px,523px 383px)');
-  animate(page,[[.52,0,'perspective(400px) rotateY(0deg)'],[.56,1,'perspective(400px) rotateY(0deg)'],
-    [.71,1,'perspective(400px) rotateY(-88deg) skewY(-23deg)'],
-    [.85,1,'perspective(400px) rotateY(-173deg) skewY(-1deg)'],[.92,0,'perspective(400px) rotateY(-180deg)']]);
-  const glint=light(room,522,354,133,71,'#ffc049');
-  animate(glint,[[.52,0,xy(60,0)],[.71,.82,xy(0,-24)],[.91,0,xy(-70,0)]]);
-  const wick=light(room,704,344,83,72);
-  animate(wick,[[.51,0],[.71,.84],[.94,0]]);
+  shaft(room,animate,705,-11,563,218,-56,.29,.62,.98,1);
+  const sun=veil(room,'pollen',516,225,411,392);
+  animate(sun,[[.3,0,xy(34,-18)],[.57,.93,xy(4,-3)],[.82,.77,xy(-16,5)],[.98,0,xy(-36,12)]]);
+  // A three-leaf turn. Shared binding, offset crests, and a bright leading
+  // edge that crosses the spine before the last sheet lands.
+  const pageShape='polygon(523px 331px,535px 327px,552px 326px,613px 332px,642px 377px,541px 375px,523px 383px)';
+  for(let i=0;i<3;i++){
+    const t=.446+i*.055;
+    const sheet=layer(room,'transform-origin:523px 376px;clip-path:'+pageShape);
+    plate(sheet,inside);
+    const fold=layer(sheet,'left:512px;top:320px;width:138px;height:68px;background:linear-gradient(93deg,#5b2c11a3,transparent 21%,#fff8bdae 54%,#e8ab4563 76%,#fff6be)');
+    animate(fold,[[t,0],[t+.145,.96],[t+.26,.19],[t+.334,0]]);
+    const lift=(a,b,y)=>'perspective(400px) translateY('+y+'px) rotateY('+a+'deg) skewY('+b+'deg)';
+    animate(sheet,[[t,0,lift(0,0,0)],[t+.027,1,lift(-3,-2,0)],
+      [t+.112,1,lift(-56,-15,-2)],[t+.161,1,lift(-89,-21,-3)],
+      [t+.21,1,lift(-127,-11,-1)],[t+.284,1,lift(-174,-1,0)],[t+.34,0,lift(-180,0,0)]]);
+  }
+  const letters=veil(room,'pollen',520,319,192,132);
+  animate(letters,[[.45,0,'scale(.2)'],[.61,1,xy(5,-7)+' scale(.88)'],
+     [.766,.91,xy(-12,-44)+' scale(1.25)'],[.975,0,xy(-22,-92)+' scale(1.55)']]);
+  star(room,animate,524,350,101,.674,.23,false);
+  star(room,animate,704,343,63,.755,.2,false);
 }
 function stage(move,animate,base){
   const {k,back,img,other,bounds,door}=move;
@@ -81,6 +95,7 @@ function stage(move,animate,base){
   animate(room,[[0,1,through(fx,275,near*startSize)],[.29,1,through(fx,275,near*(startSize+.02))],
     [.47,1,mid],[.65,1,through(fx,275,near*1.09)],[.96,1,roomEnd],[1,1,roomEnd]]);
   const bronze=k==='athenaeum';
+  prime(bronze);
   if(bronze)folio(room,animate,inside);else projector(room,animate);
   room.style.background='#3c2116';
   const stone=layer(base,'width:1100px;height:550px');
@@ -106,12 +121,11 @@ function stage(move,animate,base){
     [.43,1,through(ax,ay,s*1.99)],[.55,1,through(ax,ay,Math.max(s*2.55,finish*.74))],
     [.68,0,through(ax,ay,finish*1.18)],[1,0,through(ax,ay,finish*1.18)]]);
   wake(base,animate,W/2,H/2,bronze,"inside");
-  for(let i=0;i<9;i++){
-    const angle=i*2.4, x=Math.cos(angle)*W*.65,y=Math.sin(angle)*H*.65;
-    const dot=light(base,W/2,H/2,3+i%5,3+i%5);
-    const at=.25+(i%7)*.045;
-    animate(dot,[[at,0,xy(x*.05,y*.05)],[at+.13,.88,xy(x*.29,y*.29)],
-      [at+.36,0,xy(x,y)+' scale(1.6)']]);
+  for(const side of [-1,1]){
+    const trim=bronze?ax+side*18:ax+side*12;
+    const edge=bloom(stone,trim,ay,bronze?18:7,bronze?320:139,bronze?'#ffcd62':'#ff7919');
+    animate(edge,[[.045,0],[.21,.82,xy(side*3,0)],[.37,.61,xy(side*(bronze?29:10),0)],
+      [.54,0,xy(side*(bronze?81:25),0)]]);
   }
 }
 export function playThreshold(bridge,plan,reduced,t0){
