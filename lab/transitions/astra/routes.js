@@ -8,6 +8,7 @@
     "agora": {aim:[412, 175], land:[458, 112], zoom:2.96, outer:["brass",76,72,110]},
     "hearth-district": {aim:[135, 181], land:[393, 184], zoom:3.32, outer:["petal",190,111,146]},
     "old-town": {aim:[667, 227], land:[304, 142], zoom:3.32, outer:["petal",150,70,124]},
+    "foundry-quarter": {aim:[530, 293], land:[481, 216], zoom:2.42, outer:["fire",137,132,115]},
   };
   const rooms = {
     observatory: {
@@ -183,6 +184,12 @@
       gate:[154,123,251,168,"open"], focus:[533, 347],
       outer:["brass",208,142,122], inner:["brass",218,142,109], gesture:"strings",
       mask:"128 140,300 140,309 149,120 149", beat:"The reflection on the painted lid falls down the keyboard in a silent run."
+    },
+    foundry: {
+      district:"foundry-quarter", title:"Foundry", aim:[477, 214], land:[450, 346], zoom:2.45,
+      gate:[165,144,286,214,"open"], focus:[548, 332],
+      outer:["sun",224,161,143], inner:["paper",231,135,148], gesture:"beam",
+      mask:"164 114,199 122,254 122,278 111,268 143,178 146", beat:"The slipway leads to a miniature hull, each rib catching the harbor light."
     },
   };
   globalThis.AstraRoutes = Object.freeze({
