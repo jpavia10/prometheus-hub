@@ -169,23 +169,30 @@
     sec.innerHTML = `<h2>PTO Accrual Cap Warning &amp; Holiday-Bridge Planner</h2>
       <p class="stat-s">Forecasts how many pay periods remain before hitting your maximum PTO accrual ceiling so zero earned hours are forfeited.</p>
       <div class="form" style="margin-top:8px">
-        <label class="f">Current PTO (hrs)<input id="atc-cur" type="number" step="0.5" value="112"></label>
-        <label class="f">Accrual / Period (hrs)<input id="atc-acc" type="number" step="0.05" value="6.15"></label>
-        <label class="f">Employer Cap (hrs)<input id="atc-cap" type="number" step="1" value="160"></label>
+        <label class="f">Current PTO (hrs)<input id="atc-cur" type="number" min="0" step="0.5" placeholder="hours"></label>
+        <label class="f">Accrual / Period (hrs)<input id="atc-acc" type="number" min="0.05" step="0.05" placeholder="hrs / period"></label>
+        <label class="f">Employer Cap (hrs)<input id="atc-cap" type="number" min="1" step="1" placeholder="hours"></label>
       </div>
       <div id="atc-out" class="stat-s" style="margin-top:8px"></div>`;
     host.appendChild(sec);
     function upd() {
-      const pto = S.get("pto", null);
-      const cur = +$("#atc-cur").value || (pto && +pto.hours) || 0;
-      const acc = Math.max(0.1, +$("#atc-acc").value || 6.15);
-      const cap = Math.max(cur, +$("#atc-cap").value || 160);
-      const head = +(cap - cur).toFixed(1);
-      const per = Math.ceil(head / acc);
-      $("#atc-out").innerHTML = `<span class="pill${per <= 4 ? " soon" : ""}">${per} pay period(s) to cap</span> · <b>${head} hrs</b> headroom remaining before ${cap} hr ceiling. Tip: bridging Thu–Fri after Thanksgiving or Dec 24–31 converts 16–24 PTO hrs into a 9-day break.`;
+      const cur = num($("#atc-cur").value);
+      const acc = num($("#atc-acc").value);
+      const cap = num($("#atc-cap").value);
+      if (cur == null || acc == null || acc <= 0 || cap == null || cap <= 0) {
+        $("#atc-out").textContent = "Enter your banked PTO hours, accrual per payday, and employer cap above (or save them in Time off) to forecast cap headroom.";
+        return;
+      }
+      const head = Math.max(0, +(cap - cur).toFixed(1));
+      const per = head === 0 ? 0 : Math.ceil(head / acc);
+      $("#atc-out").innerHTML = `<span class="pill${per <= 4 ? " soon" : ""}">${per} pay period(s) to cap</span> · <b>${head} hrs</b> headroom remaining before ${cap} hr ceiling.`;
     }
     const pto0 = S.get("pto", null);
-    if (pto0 && pto0.hours != null) $("#atc-cur").value = pto0.hours;
+    if (pto0) {
+      if (pto0.hours != null) $("#atc-cur").value = pto0.hours;
+      if (pto0.accrue != null) $("#atc-acc").value = pto0.accrue;
+      if (pto0.cap != null) $("#atc-cap").value = pto0.cap;
+    }
     ["atc-cur", "atc-acc", "atc-cap"].forEach((id) => $("#" + id).addEventListener("input", upd));
     upd();
   })();

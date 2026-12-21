@@ -1,6 +1,9 @@
-## [2026-12-21] Claude · First Fire film slot (draft)
+## [2026-12-21] Claude · First Fire film slot (live behind ?splash=film)
 
-Joseph wants a 15 to 20 s generated film as the Hub's opening, inspired by a light-burst reel he liked, made by Gemini. `?splash=film` swaps the painted arrival for one streamed `<video>` (AV1, H.264 fallback, poster, muted until a tap, Skip, city fades in at the end); reduced motion, Data Saver and slow links keep the classic arrival. The film in `art/intro/` is a labelled test clip until Gemini's lands; `tools/media/first-fire-film.sh` stitches and encodes it. Not on by default; no merge until Joseph tries it on his phone.
+Joseph wants a 15 to 20 s generated film as the Hub's opening, inspired by a light-burst reel he liked, made by Gemini. `?splash=film` swaps the painted arrival for one streamed `<video>` (AV1, H.264 fallback, poster, muted until a tap, Skip, city fades in at the end); reduced motion, Data Saver and slow links keep the classic arrival. The film in `art/intro/` is a labelled test clip until Gemini's lands; `tools/media/first-fire-film.sh` stitches and encodes it. Not on by default; Joseph asked for it live behind the flag (Dec 20, 10:36 PM PT) so he can try it on his phone.
+
+## [2026-12-21] Claude · Gemini's honest-content fixes built
+Built eight of the nine fixes the hourly Gemini loop approved on 19-20 Dec (gemini-packet-b320781.patch + selling-fee-path-followup-b320781.patch, Drive desk): invented figures, presets and sample seeds removed from Selling, Aegis, Atlas, Apollo, Records and the cockpits; WORLD-1 proof timing. Held for Joseph: the shorter phone header band (kit/prometheus.css), because it hides most of each pillar's painting on a phone; it stays on branch keep/gemini-header-band. Unit proofs 1106/0; before/after shots in review-shots.
 
 ## [2026-12-20] Astra IV · Public routes
 
@@ -1238,7 +1241,6 @@ Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entr
 
 ##### [2026-11-05] Claude: the Prometheus layout
 - This pillar got the standard files (AI_START_HERE, CLAUDE, homework in docs/agents/, this log, the scorecard) and its Drive folder `Prometheus Hub/Pillars/Kairos Meridian/`. Homework for every AI is in docs/agents/QUEUE_*.md.
-
 
 ### 16 December 2026 · Astra · shared preview under review
 
