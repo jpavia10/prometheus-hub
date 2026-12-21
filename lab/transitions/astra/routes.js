@@ -117,6 +117,12 @@
       outer:["leaf",282,105,147], inner:["leaf",213,128,126], gesture:"fan",
       mask:"138 141,156 117,194 122,228 111,249 83,271 107,286 92,297 138,252 144", beat:"The garden gate parts and sunlight combs the rows of lavender."
     },
+    ambrosia: {
+      district:"hearth-district", title:"Kitchen", aim:[587, 344], land:[377, 302], zoom:3.2,
+      gate:[137,22,270,169,"arch"], focus:[475, 345],
+      outer:["fire",224,77,104], inner:["paper",192,139,115], gesture:"lift",
+      mask:"197 125,208 122,236 124,247 163,198 160", beat:"A warm kitchen draft lifts the right leaf of the cookbook."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
