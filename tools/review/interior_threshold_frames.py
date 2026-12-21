@@ -75,7 +75,6 @@ def realtime(ctx, site, room, district, out, label):
     cdp.send("Page.startScreencast", {"format": "jpeg", "quality": 85, "everyNthFrame": 1})
     p.click(f'[data-room="{room}"]')
     p.wait_for_url("**/interiors/**")
-    cdp.send("Page.startScreencast", {"format": "jpeg", "quality": 85, "everyNthFrame": 1})
     p.wait_for_timeout(4200)
     cdp.send("Page.stopScreencast")
     import base64
