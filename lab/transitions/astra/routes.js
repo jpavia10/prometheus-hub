@@ -99,6 +99,12 @@
       outer:["fire",226,152,83], inner:["fire",235,130,104], gesture:"windows",
       mask:"219 152,219 104,232 98,233 85,269 84,273 99,287 106,288 154", beat:"A fire behind the half-open door catches the windows of the model house."
     },
+    garage: {
+      district:"hearth-district", title:"Garage", aim:[125, 300], land:[465, 227], zoom:3.7,
+      gate:[111,14,316,171,"arch"], focus:[512, 272],
+      outer:["fire",198,52,89], inner:["brass",210,116,150], gesture:"orbit",
+      mask:"142 103,154 65,177 44,208 38,231 44,245 65,252 108,243 156,223 178,193 186,162 169,144 141", beat:"Lantern light chases the spokes around the wheelwright’s bench."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
