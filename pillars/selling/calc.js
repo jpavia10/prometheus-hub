@@ -29,12 +29,19 @@
     if (rule.minFee != null) fee = Math.max(rule.minFee, fee);
     return cents(fee);
   }
+  function parseFeePct(v) {
+    if (v === "" || v == null) return null;
+    const n = Number(v);
+    return Number.isFinite(n) && n >= 0 ? n : null;
+  }
   function net(o) {
+    const pct = o.fee != null || o.rule || (o.feeRule && FEES[o.feeRule]) ? null : parseFeePct(o.feePct);
     const fee = o.fee != null ? o.fee
       : o.rule ? feeFor(o.rule, o.price || 0)
       : o.feeRule && FEES[o.feeRule] ? feeFor(FEES[o.feeRule], o.price || 0)
-      : cents((o.price || 0) * (o.feePct != null ? o.feePct : 10) / 100);
-    return { fee, net: cents((o.price || 0) - fee - (o.shipping || 0) - (o.packaging || 0)) };
+      : pct != null ? cents((o.price || 0) * pct / 100)
+      : null;
+    return { fee, net: fee != null ? cents((o.price || 0) - fee - (o.shipping || 0) - (o.packaging || 0)) : null };
   }
   const STAGES = ["staged", "listed", "sold", "shipped", "closed"];
   function summarize(items) {
@@ -42,8 +49,14 @@
     for (const s of STAGES) out.counts[s] = 0;
     for (const it of items) {
       out.counts[it.stage] = (out.counts[it.stage] || 0) + 1;
-      if (it.stage === "listed" || it.stage === "sold") out.predictedNet = cents(out.predictedNet + net({ price: it.price, feePct: it.feePct, feeRule: it.feeRule, shipping: it.shipEst, packaging: it.packaging }).net);
-      if (it.stage === "shipped" || it.stage === "closed") out.realizedNet = cents(out.realizedNet + net({ price: it.soldPrice != null ? it.soldPrice : it.price, fee: it.feeActual, shipping: it.shipActual, packaging: it.packagingActual ?? it.packaging }).net);
+      if (it.stage === "listed" || it.stage === "sold") {
+        const n = net({ price: it.price, feePct: it.feePct, feeRule: it.feeRule, shipping: it.shipEst, packaging: it.packaging }).net;
+        if (n != null) out.predictedNet = cents(out.predictedNet + n);
+      }
+      if (it.stage === "shipped" || it.stage === "closed") {
+        const n = net({ price: it.soldPrice != null ? it.soldPrice : it.price, fee: it.feeActual, shipping: it.shipActual, packaging: it.packagingActual ?? it.packaging }).net;
+        if (n != null) out.realizedNet = cents(out.realizedNet + n);
+      }
     }
     return out;
   }
@@ -74,7 +87,7 @@ function payoutPlan(item,bus){
  if(matches.length>1||matches.some(x=>x.id!==id||x.source!=="selling"||x.ref!==ref||x.kind!=="sale"||x.amount!==amount))return fail("Existing receipt conflicts; no additional payout was posted.");
  return {ok:true,amount,ref,id,existing:matches.length===1};
 }
-  const SELLING = { net, summarize, STAGES, cents, FEES, feeFor, minor, validDate, nextStage, orderTransition, payoutPlan };
+  const SELLING = { net, summarize, STAGES, cents, FEES, feeFor, parseFeePct, minor, validDate, nextStage, orderTransition, payoutPlan };
   if (typeof window !== "undefined") window.SELLING = SELLING;
   if (typeof globalThis !== "undefined") globalThis.SELLING = SELLING;
 })();

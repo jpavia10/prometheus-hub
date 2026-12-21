@@ -1,3 +1,10 @@
+## [2026-12-21] Claude · Sharp doorways on phones
+
+Joseph saw blocky frames stepping into rooms on his S24. At DPR 3 the push through each doorway magnified the stored 1774 px exterior copy 4 to 12 times past its pixels while still opaque (desktop tests ran at DPR 1, about 1.5 to 5). The bridge now also keeps a denser cut of the doorway from the 8K plate and the threshold lays it over the stone and door leaves: 1.1 to 2.7 on the phone. Frames: `tools/review/interior_threshold_frames.py`, before/after stills kept in the project's review folder.
+
+## [2026-12-21] Claude · Gemini's honest-content fixes built
+Built eight of the nine fixes the hourly Gemini loop approved on 19-20 Dec (gemini-packet-b320781.patch + selling-fee-path-followup-b320781.patch, Drive desk): invented figures, presets and sample seeds removed from Selling, Aegis, Atlas, Apollo, Records and the cockpits; WORLD-1 proof timing. Held for Joseph: the shorter phone header band (kit/prometheus.css), because it hides most of each pillar's painting on a phone; it stays on branch keep/gemini-header-band. Unit proofs 1106/0; before/after shots in review-shots.
+
 ## [2026-12-20] Astra IV · Public routes
 
 Joseph requested main after approving the reference pair. Each of 37 further rooms shipped separately after phone and desktop route checks. The [review](../tools/review/painted/README.md) lists the 39 journeys, measurements, neutral exceptions, camera fix and separate legacy app issue. No living sky, personal records or protected app changes.

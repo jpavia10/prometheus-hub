@@ -1,0 +1,142 @@
+[
+ {
+  "id": "selling-form",
+  "path": "pillars/selling/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "selling-form",
+  "steps": [
+   {
+    "click": "[name=feePct]",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "selling-copy",
+  "path": "pillars/selling/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "selling-copy",
+  "steps": [
+   {
+    "click": "#s-copy-box",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "aegis-form",
+  "path": "pillars/aegis/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "aegis-form",
+  "steps": [
+   {
+    "click": "#agf-need",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "apollo-log",
+  "path": "pillars/apollo/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "apollo-log",
+  "steps": [
+   {
+    "click": "#aq-copy",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "apollo-hydration",
+  "path": "pillars/apollo/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "apollo-hydration",
+  "steps": [
+   {
+    "click": "#apa-wt",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "atlas-pto",
+  "path": "pillars/atlas/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "atlas-pto",
+  "steps": [
+   {
+    "click": "#atc-cap",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "records-templates",
+  "path": "pillars/records/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "records-templates",
+  "steps": [
+   {
+    "click": ".tpl-panel h2",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "quartermaster-cockpit",
+  "path": "pillars/quartermaster/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "quartermaster-cockpit",
+  "steps": [
+   {
+    "click": "canvas.pk-cp-cv",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "privacy-cockpit",
+  "path": "pillars/privacy/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "privacy-cockpit",
+  "steps": [
+   {
+    "click": "canvas.pk-cp-cv",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "selling-cockpit",
+  "path": "pillars/selling/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "selling-cockpit",
+  "steps": [
+   {
+    "click": "canvas.pk-cp-cv",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ }
+]

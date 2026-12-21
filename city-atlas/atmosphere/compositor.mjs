@@ -300,9 +300,30 @@ export function locateLogical(profile, view, width, height, uv = profile.homeUV)
   ];
 }
 
+/* 21 Dec 2026 (Claude): the light map below multiplies against the painting at no more than ~1450 px wide, but it was
+   drawn straight from the 8192 x 4096 plate. A canvas decodes that whole picture on the main thread the first time it is
+   drawn: about 1.3 s at a 4x phone slowdown, which froze every room just as its full picture appeared after Step inside
+   (and the city and exteriors when their 8K plate arrived). A large plate is now first scaled down off the main thread
+   from its own bytes; the window lights join a moment later instead of stopping the page. */
+const LITE_MIN = 2600;
+const lite = new WeakMap();
+function lightSource(image, size, ready) {
+  if (!image?.naturalWidth || image.naturalWidth < LITE_MIN) return image;
+  const held = lite.get(image);
+  if (held) return held === "pending" ? null : held;
+  const src = image.currentSrc || image.src || "";
+  if (!/^blob:/.test(src) || typeof createImageBitmap !== "function") return image;
+  lite.set(image, "pending");
+  fetch(src).then((r) => r.blob())
+    .then((b) => createImageBitmap(b, { resizeWidth: size[0], resizeHeight: size[1], resizeQuality: "high" }))
+    .then((bitmap) => { lite.set(image, bitmap); ready(); })
+    .catch(() => { lite.set(image, image); ready(); });
+  return null;
+}
+
 /** Paint static texture-modulated architectural light map into an offscreen logical-space canvas. */
 function buildEmissivePlate(profile, mask, grade, image, limited) {
-  if (!mask || !image?.naturalWidth || !image.complete) return null;
+  if (!mask || !image || !(image.naturalWidth || image.width) || image.complete === false) return null;
   if (!mask.panes?.length && !mask.windows?.length && !mask.candles?.length && !(grade.frostAlpha > 0 && mask.frost)) {
     return null;
   }
@@ -1297,8 +1318,14 @@ export async function mountScene(container, context) {
     const plateKey = [plate?.src, plate?.naturalWidth, effectiveLimited, effects.has("window"), grade.frostAlpha > 0 ? "frost" : "clear", profile.id].join("/");
     if (plateKey !== prevPlateKey) {
       if (emissivePlate) emissivePlate.width = emissivePlate.height = 1;
-      emissivePlate = effects.has("window") && mask ? buildEmissivePlate(profile, mask, grade, plate, effectiveLimited) : null;
-      prevPlateKey = plateKey;
+      const wanted = effects.has("window") && mask;
+      const source = wanted ? lightSource(plate, profile.logicalSize, () => {
+        prevPlateKey = null;
+        if (!dead) queueMicrotask(() => { if (!dead) renderFrame(performance.now(), true); });
+      }) : null;
+      emissivePlate = wanted && source ? buildEmissivePlate(profile, mask, grade, source, effectiveLimited) : null;
+      // Still scaling down off the main thread: build on a later frame instead of decoding 8K here.
+      prevPlateKey = wanted && !source ? null : plateKey;
     }
 
     // 3. Paint screen-blended sky glow + three-plane depth + locked architectural lights + living layers

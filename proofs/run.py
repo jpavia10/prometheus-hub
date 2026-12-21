@@ -613,7 +613,21 @@ with sync_playwright() as p:
             seen[pid] = po.evaluate("""() => ({ living: !!document.querySelector('canvas.pk-living'), still: !!document.querySelector('div.pk-world'),
               acc: getComputedStyle(document.body).getPropertyValue('--world-accent').trim(), wide: document.documentElement.scrollWidth })""")
         po.evaluate("sessionStorage.setItem('pk:dive', JSON.stringify({ id: 'garage', t: Date.now() }))")
-        po.goto(f"{URL}pillars/garage/", wait_until="load"); held = po.evaluate("!!document.querySelector('.pk-world.pk-held')")
+        # Record held-painting presence at first paint before window.load: on a slow runner, a cached Garage
+        # painting can finish PKWorld.start and remove .pk-world.pk-held (1150 ms timer in kit/kit.js) before load fires.
+        po.add_init_script("""(() => {
+          window.__pkHeldAtFirstPaint = false;
+          const check = () => {
+            if (document.querySelector('.pk-world.pk-held') && !document.querySelector('canvas.pk-living.on')) {
+              window.__pkHeldAtFirstPaint = true;
+            }
+          };
+          const mo = new MutationObserver(() => { check(); if (window.__pkHeldAtFirstPaint) mo.disconnect(); });
+          document.addEventListener('DOMContentLoaded', check, { once: true });
+          mo.observe(document, { childList: true, subtree: true });
+        })();""")
+        po.goto(f"{URL}pillars/garage/", wait_until="load")
+        held = po.evaluate("Boolean(window.__pkHeldAtFirstPaint || document.querySelector('.pk-world.pk-held'))")
         po.wait_for_selector("canvas.pk-living.arrive", state="attached", timeout=15000)
         # 2026-11-23: the zoom of the first frame actually drawn (world.js zFirst), not a reading some time later: on a software renderer
         # each frame blocks the page, so "250 ms after the canvas appears" could land after the whole settle (proofs-live run 45214067939)
