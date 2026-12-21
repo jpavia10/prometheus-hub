@@ -80,6 +80,12 @@
       outer:["paper",226,126,113], inner:["paper",215,179,107], gesture:"lift",
       mask:"175 187,179 167,245 168,253 188", beat:"Air from the courier gate catches the corner of a sealed envelope."
     },
+    presence: {
+      district:"agora", title:"Sylade", aim:[471, 142], land:[377, 168], zoom:3.5,
+      gate:[157,14,212,142,"ajar"], focus:[548, 295],
+      outer:["sun",185,95,99], inner:["brass",224,125,122], gesture:"climb",
+      mask:"196 135,254 133,241 143,240 202,204 203,204 146", beat:"A cut of afternoon sun climbs the carved laurel on the rostrum."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
