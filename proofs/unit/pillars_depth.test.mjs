@@ -755,9 +755,10 @@ test("records: preserves required DOM IDs and exportShieldSummary() returns over
     },
   });
 
-  for (const id of ["r-seed-demo", "r-alerts", "r-form", "r-list", "r-q"]) {
+  for (const id of ["r-export-shield", "r-alerts", "r-form", "r-list", "r-q"]) {
     assert.ok(doc.getElementById(id), `Expected #${id} to exist`);
   }
+  assert.equal(doc.getElementById("r-seed-demo"), null, "Synthetic seed button should not exist");
   assert.equal(typeof env.RECORDS_APP.data, "function");
   assert.equal(typeof env.RECORDS_APP.exportShieldSummary, "function");
 
@@ -776,10 +777,4 @@ test("records: preserves required DOM IDs and exportShieldSummary() returns over
   assert.match(sh.summary, /TK Immunization Packet/);
   assert.match(sh.summary, /Homeowners Insurance Renewal/);
 
-  // Seed demo button works and updates counts cleanly
-  doc.getElementById("r-seed-demo").click();
-  const afterSeed = env.RECORDS_APP.exportShieldSummary();
-  assert.equal(afterSeed.total, 7);
-  assert.equal(afterSeed.urgentSchool, 2);
-  assert.equal(afterSeed.renewals30, 2);
 });
