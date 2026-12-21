@@ -1,0 +1,4235 @@
+[
+ {
+  "live": {
+   "frames": 93,
+   "files": [
+    "000-00000ms.jpg",
+    "001-00004ms.jpg",
+    "002-00021ms.jpg",
+    "003-00104ms.jpg",
+    "004-00121ms.jpg",
+    "005-00154ms.jpg",
+    "006-00204ms.jpg",
+    "007-00238ms.jpg",
+    "008-00288ms.jpg",
+    "009-00304ms.jpg",
+    "010-00521ms.jpg",
+    "011-00554ms.jpg",
+    "012-00571ms.jpg",
+    "013-00588ms.jpg",
+    "014-00621ms.jpg",
+    "015-00638ms.jpg",
+    "016-00671ms.jpg",
+    "017-00704ms.jpg",
+    "018-00738ms.jpg",
+    "019-00754ms.jpg",
+    "020-00788ms.jpg",
+    "021-00821ms.jpg",
+    "022-00854ms.jpg",
+    "023-00888ms.jpg",
+    "024-00938ms.jpg",
+    "025-00954ms.jpg",
+    "026-00988ms.jpg",
+    "027-01021ms.jpg",
+    "028-01054ms.jpg",
+    "029-01088ms.jpg",
+    "030-01121ms.jpg",
+    "031-01154ms.jpg",
+    "032-01171ms.jpg",
+    "033-01221ms.jpg",
+    "034-01254ms.jpg",
+    "035-01287ms.jpg",
+    "036-01321ms.jpg",
+    "037-01354ms.jpg",
+    "038-01387ms.jpg",
+    "039-01421ms.jpg",
+    "040-01454ms.jpg",
+    "041-01487ms.jpg",
+    "042-01571ms.jpg",
+    "043-01604ms.jpg",
+    "044-01621ms.jpg",
+    "045-01654ms.jpg",
+    "046-01687ms.jpg",
+    "047-01721ms.jpg",
+    "048-01754ms.jpg",
+    "049-01787ms.jpg",
+    "050-01821ms.jpg",
+    "051-01854ms.jpg",
+    "052-01871ms.jpg",
+    "053-01904ms.jpg",
+    "054-01937ms.jpg",
+    "055-01971ms.jpg",
+    "056-02004ms.jpg",
+    "057-02037ms.jpg",
+    "058-02071ms.jpg",
+    "059-02104ms.jpg",
+    "060-02137ms.jpg",
+    "061-02171ms.jpg",
+    "062-03621ms.jpg",
+    "063-03637ms.jpg",
+    "064-03654ms.jpg",
+    "065-03671ms.jpg",
+    "066-03721ms.jpg",
+    "067-03737ms.jpg",
+    "068-03787ms.jpg",
+    "069-03804ms.jpg",
+    "070-03837ms.jpg",
+    "071-03854ms.jpg",
+    "072-03887ms.jpg",
+    "073-03921ms.jpg",
+    "074-03954ms.jpg",
+    "075-03987ms.jpg",
+    "076-04021ms.jpg",
+    "077-04037ms.jpg",
+    "078-04071ms.jpg",
+    "079-04121ms.jpg",
+    "080-04137ms.jpg",
+    "081-04171ms.jpg",
+    "082-04187ms.jpg",
+    "083-04221ms.jpg",
+    "084-04271ms.jpg",
+    "085-04287ms.jpg",
+    "086-04321ms.jpg",
+    "087-04354ms.jpg",
+    "088-04387ms.jpg",
+    "089-04437ms.jpg",
+    "090-04471ms.jpg",
+    "091-04504ms.jpg",
+    "092-04537ms.jpg"
+   ]
+  },
+  "size": "phone",
+  "room": "athenaeum",
+  "plates": {
+   "out": [
+    1774,
+    887,
+    624059
+   ],
+   "in": [
+    1774,
+    887,
+    566623
+   ],
+   "near": [
+    568.7,
+    111.1,
+    136.5,
+    295.9
+   ],
+   "frame": 8192,
+   "tier": "ultra"
+  },
+  "durationMs": 1610,
+  "frames": [
+   {
+    "at": 0,
+    "file": "phone-athenaeum-01-t00.jpg",
+    "layers": [
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.1,
+    "file": "phone-athenaeum-02-t10.jpg",
+    "layers": [
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.18,
+    "file": "phone-athenaeum-03-t18.jpg",
+    "layers": [
+     {
+      "w": 1682,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.84,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2608,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.41,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 324,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.24,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2695,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.56,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 343,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.31,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3098,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 5.24,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 345,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.32,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2608,
+      "natural": 1774,
+      "opacity": 0.7,
+      "devicePerSource": 4.41,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 324,
+      "natural": 784,
+      "opacity": 0.7,
+      "devicePerSource": 1.24,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.26,
+    "file": "phone-athenaeum-04-t26.jpg",
+    "layers": [
+     {
+      "w": 1693,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.86,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3046,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 5.15,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 378,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3437,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 5.81,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 407,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.56,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 4950,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 8.37,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 413,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.58,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3046,
+      "natural": 1774,
+      "opacity": 0.3,
+      "devicePerSource": 5.15,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 378,
+      "natural": 784,
+      "opacity": 0.3,
+      "devicePerSource": 1.45,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.34,
+    "file": "phone-athenaeum-05-t34.jpg",
+    "layers": [
+     {
+      "w": 1697,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.87,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3841,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 6.5,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 477,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.82,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 5229,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 8.84,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 481,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.84,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 14381,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 24.32,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 493,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.88,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.4,
+    "file": "phone-athenaeum-06-t40.jpg",
+    "layers": [
+     {
+      "w": 1697,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.87,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 4437,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 7.5,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 551,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 2.11,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 8672,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 14.67,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 449,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.72,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 463,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.77,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.46,
+    "file": "phone-athenaeum-07-t46.jpg",
+    "layers": [
+     {
+      "w": 1697,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.87,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1705,
+      "natural": 1774,
+      "opacity": 0.52,
+      "devicePerSource": 2.88,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 5068,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 8.57,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 629,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 2.41,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 23300,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 39.4,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 310,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.19,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 322,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.23,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.52,
+    "file": "phone-athenaeum-08-t52.jpg",
+    "layers": [
+     {
+      "w": 1730,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.92,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3757,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 6.35,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1742,
+      "natural": 1774,
+      "opacity": 0.7,
+      "devicePerSource": 2.95,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 5735,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 9.7,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 712,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 2.72,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.58,
+    "file": "phone-athenaeum-09-t57.jpg",
+    "layers": [
+     {
+      "w": 1768,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.99,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 717,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.21,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 5002,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 8.46,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1785,
+      "natural": 1774,
+      "opacity": 0.89,
+      "devicePerSource": 3.02,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 6287,
+      "natural": 1774,
+      "opacity": 0.77,
+      "devicePerSource": 10.63,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 780,
+      "natural": 784,
+      "opacity": 0.77,
+      "devicePerSource": 2.99,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.64,
+    "file": "phone-athenaeum-10-t64.jpg",
+    "layers": [
+     {
+      "w": 1807,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.06,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1102,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.86,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 562,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 0.95,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 7697,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 13.02,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 6727,
+      "natural": 1774,
+      "opacity": 0.31,
+      "devicePerSource": 11.38,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 835,
+      "natural": 784,
+      "opacity": 0.31,
+      "devicePerSource": 3.19,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.7,
+    "file": "phone-athenaeum-11-t70.jpg",
+    "layers": [
+     {
+      "w": 1790,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2681,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.53,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 415,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 0.7,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.8,
+    "file": "phone-athenaeum-12-t80.jpg",
+    "layers": [
+     {
+      "w": 1741,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.94,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1774,
+      "natural": 1774,
+      "opacity": 0.73,
+      "devicePerSource": 3,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3560,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 6.02,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.9,
+    "file": "phone-athenaeum-13-t90.jpg",
+    "layers": [
+     {
+      "w": 1693,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.86,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.97,
+    "file": "phone-athenaeum-14-t97.jpg",
+    "layers": [
+     {
+      "w": 1664,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.81,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   }
+  ],
+  "handoff": [
+   {
+    "ms": 0,
+    "file": "phone-athenaeum-90-after0ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 250,
+    "file": "phone-athenaeum-90-after250ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 700,
+    "file": "phone-athenaeum-90-after700ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 1500,
+    "file": "phone-athenaeum-90-after1500ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 4000,
+    "file": "phone-athenaeum-90-after4000ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   }
+  ],
+  "errors": []
+ },
+ {
+  "live": {
+   "frames": 101,
+   "files": [
+    "000-00000ms.jpg",
+    "001-00007ms.jpg",
+    "002-00041ms.jpg",
+    "003-00074ms.jpg",
+    "004-00107ms.jpg",
+    "005-00141ms.jpg",
+    "006-00174ms.jpg",
+    "007-00207ms.jpg",
+    "008-00241ms.jpg",
+    "009-00274ms.jpg",
+    "010-00307ms.jpg",
+    "011-00341ms.jpg",
+    "012-00374ms.jpg",
+    "013-00407ms.jpg",
+    "014-00441ms.jpg",
+    "015-00474ms.jpg",
+    "016-00507ms.jpg",
+    "017-00541ms.jpg",
+    "018-00574ms.jpg",
+    "019-00607ms.jpg",
+    "020-00624ms.jpg",
+    "021-00807ms.jpg",
+    "022-00857ms.jpg",
+    "023-00907ms.jpg",
+    "024-00974ms.jpg",
+    "025-01007ms.jpg",
+    "026-01024ms.jpg",
+    "027-01057ms.jpg",
+    "028-01074ms.jpg",
+    "029-01091ms.jpg",
+    "030-01124ms.jpg",
+    "031-01157ms.jpg",
+    "032-01191ms.jpg",
+    "033-01207ms.jpg",
+    "034-01224ms.jpg",
+    "035-01257ms.jpg",
+    "036-01291ms.jpg",
+    "037-01324ms.jpg",
+    "038-01341ms.jpg",
+    "039-01374ms.jpg",
+    "040-01407ms.jpg",
+    "041-01441ms.jpg",
+    "042-01524ms.jpg",
+    "043-01541ms.jpg",
+    "044-01574ms.jpg",
+    "045-01607ms.jpg",
+    "046-01691ms.jpg",
+    "047-01707ms.jpg",
+    "048-01741ms.jpg",
+    "049-01774ms.jpg",
+    "050-01807ms.jpg",
+    "051-01840ms.jpg",
+    "052-01890ms.jpg",
+    "053-01924ms.jpg",
+    "054-01957ms.jpg",
+    "055-02040ms.jpg",
+    "056-02057ms.jpg",
+    "057-02090ms.jpg",
+    "058-02174ms.jpg",
+    "059-02190ms.jpg",
+    "060-02224ms.jpg",
+    "061-02257ms.jpg",
+    "062-02290ms.jpg",
+    "063-02324ms.jpg",
+    "064-02357ms.jpg",
+    "065-02407ms.jpg",
+    "066-02440ms.jpg",
+    "067-02474ms.jpg",
+    "068-02507ms.jpg",
+    "069-03840ms.jpg",
+    "070-03857ms.jpg",
+    "071-03874ms.jpg",
+    "072-03890ms.jpg",
+    "073-03907ms.jpg",
+    "074-03940ms.jpg",
+    "075-03974ms.jpg",
+    "076-04007ms.jpg",
+    "077-04040ms.jpg",
+    "078-04074ms.jpg",
+    "079-04107ms.jpg",
+    "080-04140ms.jpg",
+    "081-04174ms.jpg",
+    "082-04207ms.jpg",
+    "083-04240ms.jpg",
+    "084-04274ms.jpg",
+    "085-04307ms.jpg",
+    "086-04340ms.jpg",
+    "087-04374ms.jpg",
+    "088-04390ms.jpg",
+    "089-04440ms.jpg",
+    "090-04474ms.jpg",
+    "091-04507ms.jpg",
+    "092-04540ms.jpg",
+    "093-04590ms.jpg",
+    "094-04624ms.jpg",
+    "095-04657ms.jpg",
+    "096-04690ms.jpg",
+    "097-04724ms.jpg",
+    "098-04757ms.jpg",
+    "099-04790ms.jpg",
+    "100-04857ms.jpg"
+   ]
+  },
+  "size": "phone",
+  "room": "mythos",
+  "plates": {
+   "out": [
+    1774,
+    887,
+    644219
+   ],
+   "in": [
+    1774,
+    887,
+    485967
+   ],
+   "near": [
+    346.1,
+    107.5,
+    136.5,
+    295.9
+   ],
+   "frame": 8192,
+   "tier": "ultra"
+  },
+  "durationMs": 1610,
+  "frames": [
+   {
+    "at": 0,
+    "file": "phone-mythos-01-t00.jpg",
+    "layers": [
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.1,
+    "file": "phone-mythos-02-t10.jpg",
+    "layers": [
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.18,
+    "file": "phone-mythos-03-t18.jpg",
+    "layers": [
+     {
+      "w": 1682,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.84,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2608,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.41,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 324,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.24,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2425,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.1,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 301,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.15,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2608,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.41,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 324,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.24,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.26,
+    "file": "phone-mythos-04-t26.jpg",
+    "layers": [
+     {
+      "w": 1693,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.86,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3046,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 5.15,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 378,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2548,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.31,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 316,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.21,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3046,
+      "natural": 1774,
+      "opacity": 0.57,
+      "devicePerSource": 5.15,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 378,
+      "natural": 784,
+      "opacity": 0.57,
+      "devicePerSource": 1.45,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.34,
+    "file": "phone-mythos-05-t34.jpg",
+    "layers": [
+     {
+      "w": 1697,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.87,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3841,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 6.5,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 477,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.82,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2855,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.83,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 354,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.36,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3841,
+      "natural": 1774,
+      "opacity": 0.14,
+      "devicePerSource": 6.5,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 477,
+      "natural": 784,
+      "opacity": 0.14,
+      "devicePerSource": 1.82,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.4,
+    "file": "phone-mythos-06-t40.jpg",
+    "layers": [
+     {
+      "w": 1697,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.87,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1697,
+      "natural": 1774,
+      "opacity": 0.4,
+      "devicePerSource": 2.87,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 4437,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 7.5,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 551,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 2.11,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2718,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.6,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 337,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.29,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.46,
+    "file": "phone-mythos-07-t46.jpg",
+    "layers": [
+     {
+      "w": 1697,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.87,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1697,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.87,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 5068,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 8.57,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 629,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 2.41,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2289,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.87,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 284,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.09,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.52,
+    "file": "phone-mythos-08-t52.jpg",
+    "layers": [
+     {
+      "w": 1730,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.92,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1730,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.92,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 5735,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 9.7,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 712,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 2.72,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1666,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.82,
+      "src": "data:image/jpeg;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.58,
+    "file": "phone-mythos-09-t57.jpg",
+    "layers": [
+     {
+      "w": 1768,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.99,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1768,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.99,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 6385,
+      "natural": 1774,
+      "opacity": 0.77,
+      "devicePerSource": 10.8,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 792,
+      "natural": 784,
+      "opacity": 0.77,
+      "devicePerSource": 3.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1175,
+      "natural": 1774,
+      "opacity": 0.62,
+      "devicePerSource": 1.99,
+      "src": "data:image/jpeg;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.64,
+    "file": "phone-mythos-10-t64.jpg",
+    "layers": [
+     {
+      "w": 1807,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.06,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1807,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.06,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 7018,
+      "natural": 1774,
+      "opacity": 0.31,
+      "devicePerSource": 11.87,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 871,
+      "natural": 784,
+      "opacity": 0.31,
+      "devicePerSource": 3.33,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 926,
+      "natural": 1774,
+      "opacity": 0.12,
+      "devicePerSource": 1.57,
+      "src": "data:image/jpeg;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.7,
+    "file": "phone-mythos-11-t70.jpg",
+    "layers": [
+     {
+      "w": 1790,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1790,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.03,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.8,
+    "file": "phone-mythos-12-t80.jpg",
+    "layers": [
+     {
+      "w": 1741,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.94,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1741,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.94,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.9,
+    "file": "phone-mythos-13-t90.jpg",
+    "layers": [
+     {
+      "w": 1693,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.86,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1693,
+      "natural": 1774,
+      "opacity": 0.25,
+      "devicePerSource": 2.86,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.97,
+    "file": "phone-mythos-14-t97.jpg",
+    "layers": [
+     {
+      "w": 1664,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.81,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   }
+  ],
+  "handoff": [
+   {
+    "ms": 0,
+    "file": "phone-mythos-90-after0ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 250,
+    "file": "phone-mythos-90-after250ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 700,
+    "file": "phone-mythos-90-after700ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 1500,
+    "file": "phone-mythos-90-after1500ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 4000,
+    "file": "phone-mythos-90-after4000ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   }
+  ],
+  "errors": []
+ },
+ {
+  "live": {
+   "frames": 112,
+   "files": [
+    "000-00000ms.jpg",
+    "001-00008ms.jpg",
+    "002-00041ms.jpg",
+    "003-00075ms.jpg",
+    "004-00141ms.jpg",
+    "005-00191ms.jpg",
+    "006-00208ms.jpg",
+    "007-00241ms.jpg",
+    "008-00275ms.jpg",
+    "009-00308ms.jpg",
+    "010-00341ms.jpg",
+    "011-00358ms.jpg",
+    "012-00375ms.jpg",
+    "013-00408ms.jpg",
+    "014-00441ms.jpg",
+    "015-00475ms.jpg",
+    "016-00691ms.jpg",
+    "017-00708ms.jpg",
+    "018-00725ms.jpg",
+    "019-00758ms.jpg",
+    "020-00791ms.jpg",
+    "021-00808ms.jpg",
+    "022-00841ms.jpg",
+    "023-00858ms.jpg",
+    "024-00875ms.jpg",
+    "025-00908ms.jpg",
+    "026-00925ms.jpg",
+    "027-00958ms.jpg",
+    "028-00975ms.jpg",
+    "029-00991ms.jpg",
+    "030-01008ms.jpg",
+    "031-01025ms.jpg",
+    "032-01041ms.jpg",
+    "033-01058ms.jpg",
+    "034-01091ms.jpg",
+    "035-01108ms.jpg",
+    "036-01125ms.jpg",
+    "037-01158ms.jpg",
+    "038-01191ms.jpg",
+    "039-01225ms.jpg",
+    "040-01241ms.jpg",
+    "041-01291ms.jpg",
+    "042-01325ms.jpg",
+    "043-01358ms.jpg",
+    "044-01391ms.jpg",
+    "045-01425ms.jpg",
+    "046-01458ms.jpg",
+    "047-01491ms.jpg",
+    "048-01525ms.jpg",
+    "049-01558ms.jpg",
+    "050-01591ms.jpg",
+    "051-01608ms.jpg",
+    "052-01658ms.jpg",
+    "053-01691ms.jpg",
+    "054-01725ms.jpg",
+    "055-01758ms.jpg",
+    "056-01791ms.jpg",
+    "057-01825ms.jpg",
+    "058-01858ms.jpg",
+    "059-01891ms.jpg",
+    "060-01925ms.jpg",
+    "061-01958ms.jpg",
+    "062-01991ms.jpg",
+    "063-02025ms.jpg",
+    "064-02058ms.jpg",
+    "065-02091ms.jpg",
+    "066-02125ms.jpg",
+    "067-02175ms.jpg",
+    "068-02208ms.jpg",
+    "069-02225ms.jpg",
+    "070-02258ms.jpg",
+    "071-02291ms.jpg",
+    "072-02325ms.jpg",
+    "073-03741ms.jpg",
+    "074-03758ms.jpg",
+    "075-03791ms.jpg",
+    "076-03808ms.jpg",
+    "077-03841ms.jpg",
+    "078-03858ms.jpg",
+    "079-03891ms.jpg",
+    "080-03908ms.jpg",
+    "081-03925ms.jpg",
+    "082-03941ms.jpg",
+    "083-03958ms.jpg",
+    "084-03975ms.jpg",
+    "085-04008ms.jpg",
+    "086-04041ms.jpg",
+    "087-04075ms.jpg",
+    "088-04108ms.jpg",
+    "089-04141ms.jpg",
+    "090-04175ms.jpg",
+    "091-04208ms.jpg",
+    "092-04241ms.jpg",
+    "093-04258ms.jpg",
+    "094-04275ms.jpg",
+    "095-04308ms.jpg",
+    "096-04341ms.jpg",
+    "097-04375ms.jpg",
+    "098-04408ms.jpg",
+    "099-04425ms.jpg",
+    "100-04458ms.jpg",
+    "101-04475ms.jpg",
+    "102-04508ms.jpg",
+    "103-04541ms.jpg",
+    "104-04558ms.jpg",
+    "105-04575ms.jpg",
+    "106-04608ms.jpg",
+    "107-04625ms.jpg",
+    "108-04641ms.jpg",
+    "109-04675ms.jpg",
+    "110-04708ms.jpg",
+    "111-04725ms.jpg"
+   ]
+  },
+  "size": "phone",
+  "room": "hearth",
+  "plates": {
+   "out": [
+    1774,
+    887,
+    702559
+   ],
+   "in": [
+    1774,
+    887,
+    530915
+   ],
+   "near": [
+    513.5,
+    213.8,
+    136.5,
+    295.9
+   ],
+   "frame": 8192,
+   "tier": "ultra"
+  },
+  "durationMs": 1610,
+  "frames": [
+   {
+    "at": 0,
+    "file": "phone-hearth-01-t00.jpg",
+    "layers": [
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.1,
+    "file": "phone-hearth-02-t10.jpg",
+    "layers": [
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 295,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.13,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.18,
+    "file": "phone-hearth-03-t18.jpg",
+    "layers": [
+     {
+      "w": 1682,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.84,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2608,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.41,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 324,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.24,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2846,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.81,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 332,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.27,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2608,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.41,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 324,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.24,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.26,
+    "file": "phone-hearth-04-t26.jpg",
+    "layers": [
+     {
+      "w": 1693,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.86,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3046,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 5.15,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 378,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3939,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 6.66,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 379,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3046,
+      "natural": 1774,
+      "opacity": 0.57,
+      "devicePerSource": 5.15,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 378,
+      "natural": 784,
+      "opacity": 0.57,
+      "devicePerSource": 1.45,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.34,
+    "file": "phone-hearth-05-t34.jpg",
+    "layers": [
+     {
+      "w": 1697,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.87,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3841,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 6.5,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 477,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.82,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 7183,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 12.15,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 429,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.64,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3841,
+      "natural": 1774,
+      "opacity": 0.14,
+      "devicePerSource": 6.5,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 477,
+      "natural": 784,
+      "opacity": 0.14,
+      "devicePerSource": 1.82,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.4,
+    "file": "phone-hearth-06-t40.jpg",
+    "layers": [
+     {
+      "w": 1697,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.87,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1697,
+      "natural": 1774,
+      "opacity": 0.4,
+      "devicePerSource": 2.87,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 4437,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 7.5,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 551,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 2.11,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 26428,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 44.69,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 384,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 1.47,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.46,
+    "file": "phone-hearth-07-t46.jpg",
+    "layers": [
+     {
+      "w": 1697,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.87,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1697,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.87,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 5068,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 8.57,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 629,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 2.41,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 258,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 0.99,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.52,
+    "file": "phone-hearth-08-t52.jpg",
+    "layers": [
+     {
+      "w": 1730,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.92,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1730,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.92,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 5735,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 9.7,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 712,
+      "natural": 784,
+      "opacity": 1,
+      "devicePerSource": 2.72,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 138,
+      "natural": 784,
+      "opacity": 0.77,
+      "devicePerSource": 0.53,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.58,
+    "file": "phone-hearth-09-t57.jpg",
+    "layers": [
+     {
+      "w": 1768,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.99,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1768,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.99,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 6385,
+      "natural": 1774,
+      "opacity": 0.77,
+      "devicePerSource": 10.8,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 792,
+      "natural": 784,
+      "opacity": 0.77,
+      "devicePerSource": 3.03,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.64,
+    "file": "phone-hearth-10-t64.jpg",
+    "layers": [
+     {
+      "w": 1807,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.06,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1807,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.06,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 7018,
+      "natural": 1774,
+      "opacity": 0.31,
+      "devicePerSource": 11.87,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 871,
+      "natural": 784,
+      "opacity": 0.31,
+      "devicePerSource": 3.33,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.7,
+    "file": "phone-hearth-11-t70.jpg",
+    "layers": [
+     {
+      "w": 1790,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1790,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.03,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.8,
+    "file": "phone-hearth-12-t80.jpg",
+    "layers": [
+     {
+      "w": 1741,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.94,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1741,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.94,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.9,
+    "file": "phone-hearth-13-t90.jpg",
+    "layers": [
+     {
+      "w": 1693,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.86,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1693,
+      "natural": 1774,
+      "opacity": 0.25,
+      "devicePerSource": 2.86,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.97,
+    "file": "phone-hearth-14-t97.jpg",
+    "layers": [
+     {
+      "w": 1664,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.81,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   }
+  ],
+  "handoff": [
+   {
+    "ms": 0,
+    "file": "phone-hearth-90-after0ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 250,
+    "file": "phone-hearth-90-after250ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 700,
+    "file": "phone-hearth-90-after700ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 1500,
+    "file": "phone-hearth-90-after1500ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 4000,
+    "file": "phone-hearth-90-after4000ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   }
+  ],
+  "errors": []
+ },
+ {
+  "live": null,
+  "size": "desktop",
+  "room": "athenaeum",
+  "plates": {
+   "out": [
+    1774,
+    887,
+    624059
+   ],
+   "in": [
+    1774,
+    887,
+    566623
+   ],
+   "near": [
+    400.3,
+    111.1,
+    473.4,
+    295.9
+   ],
+   "frame": 8192,
+   "tier": "ultra"
+  },
+  "durationMs": 1390,
+  "frames": [
+   {
+    "at": 0,
+    "file": "desktop-athenaeum-01-t00.jpg",
+    "layers": [
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.1,
+    "file": "desktop-athenaeum-02-t10.jpg",
+    "layers": [
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.18,
+    "file": "desktop-athenaeum-03-t18.jpg",
+    "layers": [
+     {
+      "w": 1819,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2821,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.59,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1214,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.71,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2915,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.64,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1295,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.76,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3351,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.89,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1303,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.77,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2821,
+      "natural": 1774,
+      "opacity": 0.7,
+      "devicePerSource": 1.59,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1214,
+      "natural": 1700,
+      "opacity": 0.7,
+      "devicePerSource": 0.71,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.26,
+    "file": "desktop-athenaeum-04-t26.jpg",
+    "layers": [
+     {
+      "w": 1831,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3295,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.86,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1418,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.83,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3718,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.1,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1578,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.93,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 5354,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.02,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1602,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.94,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3295,
+      "natural": 1774,
+      "opacity": 0.3,
+      "devicePerSource": 1.86,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1418,
+      "natural": 1700,
+      "opacity": 0.3,
+      "devicePerSource": 0.83,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.34,
+    "file": "desktop-athenaeum-05-t34.jpg",
+    "layers": [
+     {
+      "w": 1836,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 4155,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.34,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1788,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 1.05,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 5657,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.19,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1974,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 1.16,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 15557,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 8.77,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 2025,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 1.19,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.4,
+    "file": "desktop-athenaeum-06-t40.jpg",
+    "layers": [
+     {
+      "w": 1836,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 4800,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.71,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 2066,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 1.22,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 9381,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 5.29,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1998,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 1.18,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2075,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 1.22,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.46,
+    "file": "desktop-athenaeum-07-t46.jpg",
+    "layers": [
+     {
+      "w": 1836,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1845,
+      "natural": 1774,
+      "opacity": 0.52,
+      "devicePerSource": 1.04,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 5483,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.09,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 2359,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 1.39,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 25204,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 14.21,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1498,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.88,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1574,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.93,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.52,
+    "file": "desktop-athenaeum-08-t52.jpg",
+    "layers": [
+     {
+      "w": 1871,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.05,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 4064,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.29,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1884,
+      "natural": 1774,
+      "opacity": 0.7,
+      "devicePerSource": 1.06,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 6203,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.5,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 2670,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 1.57,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 835,
+      "natural": 1700,
+      "opacity": 0.77,
+      "devicePerSource": 0.49,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 881,
+      "natural": 1700,
+      "opacity": 0.77,
+      "devicePerSource": 0.52,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.58,
+    "file": "desktop-athenaeum-09-t57.jpg",
+    "layers": [
+     {
+      "w": 1913,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.08,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 776,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 0.44,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 5411,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.05,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1931,
+      "natural": 1774,
+      "opacity": 0.89,
+      "devicePerSource": 1.09,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 7319,
+      "natural": 1774,
+      "opacity": 0.77,
+      "devicePerSource": 4.13,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 3150,
+      "natural": 1700,
+      "opacity": 0.77,
+      "devicePerSource": 1.85,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 469,
+      "natural": 1700,
+      "opacity": 0.24,
+      "devicePerSource": 0.28,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 496,
+      "natural": 1700,
+      "opacity": 0.24,
+      "devicePerSource": 0.29,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.64,
+    "file": "desktop-athenaeum-10-t64.jpg",
+    "layers": [
+     {
+      "w": 1955,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.1,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1193,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 0.67,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 608,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 0.34,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 8326,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.69,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 8830,
+      "natural": 1774,
+      "opacity": 0.31,
+      "devicePerSource": 4.98,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 3800,
+      "natural": 1700,
+      "opacity": 0.31,
+      "devicePerSource": 2.24,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.7,
+    "file": "desktop-athenaeum-11-t70.jpg",
+    "layers": [
+     {
+      "w": 1936,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.09,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2901,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.64,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1602,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 0.9,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 449,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 0.25,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.8,
+    "file": "desktop-athenaeum-12-t80.jpg",
+    "layers": [
+     {
+      "w": 1884,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.06,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1919,
+      "natural": 1774,
+      "opacity": 0.73,
+      "devicePerSource": 1.08,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3851,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.17,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.9,
+    "file": "desktop-athenaeum-13-t90.jpg",
+    "layers": [
+     {
+      "w": 1831,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.97,
+    "file": "desktop-athenaeum-14-t97.jpg",
+    "layers": [
+     {
+      "w": 1800,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.01,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   }
+  ],
+  "handoff": [
+   {
+    "ms": 0,
+    "file": "desktop-athenaeum-90-after0ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 250,
+    "file": "desktop-athenaeum-90-after250ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 700,
+    "file": "desktop-athenaeum-90-after700ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 1500,
+    "file": "desktop-athenaeum-90-after1500ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 4000,
+    "file": "desktop-athenaeum-90-after4000ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   }
+  ],
+  "errors": []
+ },
+ {
+  "live": null,
+  "size": "desktop",
+  "room": "mythos",
+  "plates": {
+   "out": [
+    1774,
+    887,
+    644219
+   ],
+   "in": [
+    1774,
+    887,
+    485967
+   ],
+   "near": [
+    177.6,
+    107.5,
+    473.4,
+    295.9
+   ],
+   "frame": 8192,
+   "tier": "ultra"
+  },
+  "durationMs": 1390,
+  "frames": [
+   {
+    "at": 0,
+    "file": "desktop-mythos-01-t00.jpg",
+    "layers": [
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.1,
+    "file": "desktop-mythos-02-t10.jpg",
+    "layers": [
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.18,
+    "file": "desktop-mythos-03-t18.jpg",
+    "layers": [
+     {
+      "w": 1819,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2821,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.59,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1214,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.71,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2624,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.48,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1129,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.66,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2821,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.59,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1214,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.71,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.26,
+    "file": "desktop-mythos-04-t26.jpg",
+    "layers": [
+     {
+      "w": 1831,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3295,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.86,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1418,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.83,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2757,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.55,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1186,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.7,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3295,
+      "natural": 1774,
+      "opacity": 0.57,
+      "devicePerSource": 1.86,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1418,
+      "natural": 1700,
+      "opacity": 0.57,
+      "devicePerSource": 0.83,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.34,
+    "file": "desktop-mythos-05-t34.jpg",
+    "layers": [
+     {
+      "w": 1836,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 4155,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.34,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1788,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 1.05,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3088,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.74,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1329,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.78,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 4155,
+      "natural": 1774,
+      "opacity": 0.14,
+      "devicePerSource": 2.34,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1788,
+      "natural": 1700,
+      "opacity": 0.14,
+      "devicePerSource": 1.05,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.4,
+    "file": "desktop-mythos-06-t40.jpg",
+    "layers": [
+     {
+      "w": 1836,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1836,
+      "natural": 1774,
+      "opacity": 0.4,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 4800,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.71,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 2066,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 1.22,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2940,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.66,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1265,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.74,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.46,
+    "file": "desktop-mythos-07-t46.jpg",
+    "layers": [
+     {
+      "w": 1836,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1836,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 5591,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.15,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 2406,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 1.42,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2525,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.42,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1086,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.64,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.52,
+    "file": "desktop-mythos-08-t52.jpg",
+    "layers": [
+     {
+      "w": 1871,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.05,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1871,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.05,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 6527,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.68,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 2809,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 1.65,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1896,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.07,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 816,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.48,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.58,
+    "file": "desktop-mythos-09-t57.jpg",
+    "layers": [
+     {
+      "w": 1913,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.08,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1913,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.08,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 7955,
+      "natural": 1774,
+      "opacity": 0.77,
+      "devicePerSource": 4.48,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 3424,
+      "natural": 1700,
+      "opacity": 0.77,
+      "devicePerSource": 2.01,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1464,
+      "natural": 1774,
+      "opacity": 0.62,
+      "devicePerSource": 0.83,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 630,
+      "natural": 1700,
+      "opacity": 0.62,
+      "devicePerSource": 0.37,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.64,
+    "file": "desktop-mythos-10-t64.jpg",
+    "layers": [
+     {
+      "w": 1955,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.1,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1955,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.1,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 9875,
+      "natural": 1774,
+      "opacity": 0.31,
+      "devicePerSource": 5.57,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 4250,
+      "natural": 1700,
+      "opacity": 0.31,
+      "devicePerSource": 2.5,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1303,
+      "natural": 1774,
+      "opacity": 0.12,
+      "devicePerSource": 0.73,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 561,
+      "natural": 1700,
+      "opacity": 0.12,
+      "devicePerSource": 0.33,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.7,
+    "file": "desktop-mythos-11-t70.jpg",
+    "layers": [
+     {
+      "w": 1936,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.09,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1936,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.09,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.8,
+    "file": "desktop-mythos-12-t80.jpg",
+    "layers": [
+     {
+      "w": 1884,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.06,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1884,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.06,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.9,
+    "file": "desktop-mythos-13-t90.jpg",
+    "layers": [
+     {
+      "w": 1831,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1831,
+      "natural": 1774,
+      "opacity": 0.25,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.97,
+    "file": "desktop-mythos-14-t97.jpg",
+    "layers": [
+     {
+      "w": 1800,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.01,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   }
+  ],
+  "handoff": [
+   {
+    "ms": 0,
+    "file": "desktop-mythos-90-after0ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 250,
+    "file": "desktop-mythos-90-after250ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 700,
+    "file": "desktop-mythos-90-after700ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 1500,
+    "file": "desktop-mythos-90-after1500ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 4000,
+    "file": "desktop-mythos-90-after4000ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   }
+  ],
+  "errors": []
+ },
+ {
+  "live": null,
+  "size": "desktop",
+  "room": "hearth",
+  "plates": {
+   "out": [
+    1774,
+    887,
+    702559
+   ],
+   "in": [
+    1774,
+    887,
+    530915
+   ],
+   "near": [
+    345.1,
+    213.8,
+    473.4,
+    295.9
+   ],
+   "frame": 8192,
+   "tier": "ultra"
+  },
+  "durationMs": 1390,
+  "frames": [
+   {
+    "at": 0,
+    "file": "desktop-hearth-01-t00.jpg",
+    "layers": [
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.1,
+    "file": "desktop-hearth-02-t10.jpg",
+    "layers": [
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1108,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.65,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.18,
+    "file": "desktop-hearth-03-t18.jpg",
+    "layers": [
+     {
+      "w": 1819,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2821,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.59,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1214,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.71,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3078,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.74,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1252,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.74,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 2821,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.59,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1214,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.71,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.26,
+    "file": "desktop-hearth-04-t26.jpg",
+    "layers": [
+     {
+      "w": 1831,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3295,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.86,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1418,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.83,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 4260,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.4,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1465,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.86,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 3295,
+      "natural": 1774,
+      "opacity": 0.57,
+      "devicePerSource": 1.86,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1418,
+      "natural": 1700,
+      "opacity": 0.57,
+      "devicePerSource": 0.83,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.34,
+    "file": "desktop-hearth-05-t34.jpg",
+    "layers": [
+     {
+      "w": 1836,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 4155,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.34,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1788,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 1.05,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 7770,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.38,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1741,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 1.02,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 4155,
+      "natural": 1774,
+      "opacity": 0.14,
+      "devicePerSource": 2.34,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1788,
+      "natural": 1700,
+      "opacity": 0.14,
+      "devicePerSource": 1.05,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.4,
+    "file": "desktop-hearth-06-t40.jpg",
+    "layers": [
+     {
+      "w": 1836,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1836,
+      "natural": 1774,
+      "opacity": 0.4,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 4800,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 2.71,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 2066,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 1.22,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 28588,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 16.11,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 1665,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.98,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.46,
+    "file": "desktop-hearth-07-t46.jpg",
+    "layers": [
+     {
+      "w": 1836,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1836,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 6366,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 3.59,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 2739,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 1.61,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1380,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 0.81,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.52,
+    "file": "desktop-hearth-08-t52.jpg",
+    "layers": [
+     {
+      "w": 1871,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.05,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1871,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.05,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 8852,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.99,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 3809,
+      "natural": 1700,
+      "opacity": 1,
+      "devicePerSource": 2.24,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 927,
+      "natural": 1700,
+      "opacity": 0.77,
+      "devicePerSource": 0.55,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.58,
+    "file": "desktop-hearth-09-t57.jpg",
+    "layers": [
+     {
+      "w": 1913,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.08,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1913,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.08,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 11480,
+      "natural": 1774,
+      "opacity": 0.77,
+      "devicePerSource": 6.47,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 4941,
+      "natural": 1700,
+      "opacity": 0.77,
+      "devicePerSource": 2.91,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 570,
+      "natural": 1700,
+      "opacity": 0.24,
+      "devicePerSource": 0.34,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.64,
+    "file": "desktop-hearth-10-t64.jpg",
+    "layers": [
+     {
+      "w": 1955,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.1,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1955,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.1,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 14251,
+      "natural": 1774,
+      "opacity": 0.31,
+      "devicePerSource": 8.03,
+      "src": "data:image/jpeg;base64"
+     },
+     {
+      "w": 6133,
+      "natural": 1700,
+      "opacity": 0.31,
+      "devicePerSource": 3.61,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.7,
+    "file": "desktop-hearth-11-t70.jpg",
+    "layers": [
+     {
+      "w": 1936,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.09,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1936,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.09,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.8,
+    "file": "desktop-hearth-12-t80.jpg",
+    "layers": [
+     {
+      "w": 1884,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.06,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1884,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.06,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.9,
+    "file": "desktop-hearth-13-t90.jpg",
+    "layers": [
+     {
+      "w": 1831,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     },
+     {
+      "w": 1831,
+      "natural": 1774,
+      "opacity": 0.25,
+      "devicePerSource": 1.03,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.97,
+    "file": "desktop-hearth-14-t97.jpg",
+    "layers": [
+     {
+      "w": 1800,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.01,
+      "src": "data:image/webp;base64"
+     }
+    ]
+   }
+  ],
+  "handoff": [
+   {
+    "ms": 0,
+    "file": "desktop-hearth-90-after0ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 250,
+    "file": "desktop-hearth-90-after250ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 700,
+    "file": "desktop-hearth-90-after700ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 1500,
+    "file": "desktop-hearth-90-after1500ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 4000,
+    "file": "desktop-hearth-90-after4000ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   }
+  ],
+  "errors": []
+ }
+]

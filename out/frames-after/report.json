@@ -1,0 +1,1118 @@
+[
+ {
+  "live": {
+   "frames": 86,
+   "files": [
+    "000-00000ms.jpg",
+    "001-00029ms.jpg",
+    "002-00062ms.jpg",
+    "003-00095ms.jpg",
+    "004-00129ms.jpg",
+    "005-00212ms.jpg",
+    "006-00229ms.jpg",
+    "007-00245ms.jpg",
+    "008-00329ms.jpg",
+    "009-00345ms.jpg",
+    "010-00362ms.jpg",
+    "011-00576ms.jpg",
+    "012-00579ms.jpg",
+    "013-00612ms.jpg",
+    "014-00629ms.jpg",
+    "015-00679ms.jpg",
+    "016-00695ms.jpg",
+    "017-00729ms.jpg",
+    "018-00779ms.jpg",
+    "019-00812ms.jpg",
+    "020-00845ms.jpg",
+    "021-00879ms.jpg",
+    "022-00895ms.jpg",
+    "023-00929ms.jpg",
+    "024-00962ms.jpg",
+    "025-00995ms.jpg",
+    "026-01029ms.jpg",
+    "027-01045ms.jpg",
+    "028-01079ms.jpg",
+    "029-01162ms.jpg",
+    "030-01179ms.jpg",
+    "031-01212ms.jpg",
+    "032-01262ms.jpg",
+    "033-01345ms.jpg",
+    "034-01362ms.jpg",
+    "035-01395ms.jpg",
+    "036-01445ms.jpg",
+    "037-01479ms.jpg",
+    "038-01529ms.jpg",
+    "039-01562ms.jpg",
+    "040-01595ms.jpg",
+    "041-01629ms.jpg",
+    "042-01679ms.jpg",
+    "043-01729ms.jpg",
+    "044-01762ms.jpg",
+    "045-01812ms.jpg",
+    "046-01862ms.jpg",
+    "047-01895ms.jpg",
+    "048-01945ms.jpg",
+    "049-01979ms.jpg",
+    "050-02012ms.jpg",
+    "051-02045ms.jpg",
+    "052-02079ms.jpg",
+    "053-02112ms.jpg",
+    "054-02195ms.jpg",
+    "055-02212ms.jpg",
+    "056-02245ms.jpg",
+    "057-02279ms.jpg",
+    "058-02312ms.jpg",
+    "059-03728ms.jpg",
+    "060-03745ms.jpg",
+    "061-03812ms.jpg",
+    "062-03845ms.jpg",
+    "063-03862ms.jpg",
+    "064-03895ms.jpg",
+    "065-03912ms.jpg",
+    "066-03945ms.jpg",
+    "067-03978ms.jpg",
+    "068-04012ms.jpg",
+    "069-04045ms.jpg",
+    "070-04078ms.jpg",
+    "071-04112ms.jpg",
+    "072-04145ms.jpg",
+    "073-04178ms.jpg",
+    "074-04212ms.jpg",
+    "075-04245ms.jpg",
+    "076-04278ms.jpg",
+    "077-04312ms.jpg",
+    "078-04345ms.jpg",
+    "079-04378ms.jpg",
+    "080-04412ms.jpg",
+    "081-04445ms.jpg",
+    "082-04478ms.jpg",
+    "083-04512ms.jpg",
+    "084-04545ms.jpg",
+    "085-04578ms.jpg"
+   ]
+  },
+  "size": "phone",
+  "room": "athenaeum",
+  "plates": {
+   "out": [
+    1774,
+    887,
+    624059
+   ],
+   "in": [
+    1774,
+    887,
+    566623
+   ],
+   "near": [
+    568.7,
+    111.1,
+    136.5,
+    295.9
+   ],
+   "frame": 8192,
+   "tier": "ultra"
+  },
+  "durationMs": 1610,
+  "frames": [
+   {
+    "at": 0,
+    "file": "phone-athenaeum-01-t00.jpg",
+    "layers": [
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.1,
+    "file": "phone-athenaeum-02-t10.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.18,
+    "file": "phone-athenaeum-03-t18.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.26,
+    "file": "phone-athenaeum-04-t26.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.34,
+    "file": "phone-athenaeum-05-t34.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.4,
+    "file": "phone-athenaeum-06-t40.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.46,
+    "file": "phone-athenaeum-07-t46.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.52,
+    "file": "phone-athenaeum-08-t52.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.58,
+    "file": "phone-athenaeum-09-t57.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.64,
+    "file": "phone-athenaeum-10-t64.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.7,
+    "file": "phone-athenaeum-11-t70.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.8,
+    "file": "phone-athenaeum-12-t80.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.9,
+    "file": "phone-athenaeum-13-t90.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.97,
+    "file": "phone-athenaeum-14-t97.jpg",
+    "layers": []
+   }
+  ],
+  "handoff": [
+   {
+    "ms": 0,
+    "file": "phone-athenaeum-90-after0ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 250,
+    "file": "phone-athenaeum-90-after250ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 700,
+    "file": "phone-athenaeum-90-after700ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 1500,
+    "file": "phone-athenaeum-90-after1500ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 4000,
+    "file": "phone-athenaeum-90-after4000ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   }
+  ],
+  "errors": []
+ },
+ {
+  "live": {
+   "frames": 83,
+   "files": [
+    "000-00000ms.jpg",
+    "001-00006ms.jpg",
+    "002-00040ms.jpg",
+    "003-00073ms.jpg",
+    "004-00106ms.jpg",
+    "005-00140ms.jpg",
+    "006-00173ms.jpg",
+    "007-00206ms.jpg",
+    "008-00290ms.jpg",
+    "009-00306ms.jpg",
+    "010-00340ms.jpg",
+    "011-00373ms.jpg",
+    "012-00423ms.jpg",
+    "013-00440ms.jpg",
+    "014-00456ms.jpg",
+    "015-00648ms.jpg",
+    "016-00670ms.jpg",
+    "017-00690ms.jpg",
+    "018-00706ms.jpg",
+    "019-00723ms.jpg",
+    "020-00756ms.jpg",
+    "021-00773ms.jpg",
+    "022-00806ms.jpg",
+    "023-00823ms.jpg",
+    "024-00856ms.jpg",
+    "025-00906ms.jpg",
+    "026-00956ms.jpg",
+    "027-00990ms.jpg",
+    "028-01023ms.jpg",
+    "029-01073ms.jpg",
+    "030-01106ms.jpg",
+    "031-01156ms.jpg",
+    "032-01206ms.jpg",
+    "033-01256ms.jpg",
+    "034-01356ms.jpg",
+    "035-01373ms.jpg",
+    "036-01440ms.jpg",
+    "037-01490ms.jpg",
+    "038-01540ms.jpg",
+    "039-01606ms.jpg",
+    "040-01673ms.jpg",
+    "041-01706ms.jpg",
+    "042-01756ms.jpg",
+    "043-01806ms.jpg",
+    "044-01856ms.jpg",
+    "045-01940ms.jpg",
+    "046-01990ms.jpg",
+    "047-02023ms.jpg",
+    "048-02090ms.jpg",
+    "049-02106ms.jpg",
+    "050-02156ms.jpg",
+    "051-02240ms.jpg",
+    "052-02256ms.jpg",
+    "053-02306ms.jpg",
+    "054-02340ms.jpg",
+    "055-02390ms.jpg",
+    "056-02423ms.jpg",
+    "057-02506ms.jpg",
+    "058-03823ms.jpg",
+    "059-03840ms.jpg",
+    "060-03873ms.jpg",
+    "061-03890ms.jpg",
+    "062-03923ms.jpg",
+    "063-03956ms.jpg",
+    "064-04006ms.jpg",
+    "065-04023ms.jpg",
+    "066-04040ms.jpg",
+    "067-04090ms.jpg",
+    "068-04123ms.jpg",
+    "069-04173ms.jpg",
+    "070-04206ms.jpg",
+    "071-04256ms.jpg",
+    "072-04290ms.jpg",
+    "073-04323ms.jpg",
+    "074-04356ms.jpg",
+    "075-04390ms.jpg",
+    "076-04423ms.jpg",
+    "077-04456ms.jpg",
+    "078-04506ms.jpg",
+    "079-04539ms.jpg",
+    "080-04573ms.jpg",
+    "081-04606ms.jpg",
+    "082-04639ms.jpg"
+   ]
+  },
+  "size": "phone",
+  "room": "mythos",
+  "plates": {
+   "out": [
+    1774,
+    887,
+    644219
+   ],
+   "in": [
+    1774,
+    887,
+    485967
+   ],
+   "near": [
+    346.1,
+    107.5,
+    136.5,
+    295.9
+   ],
+   "frame": 8192,
+   "tier": "ultra"
+  },
+  "durationMs": 1610,
+  "frames": [
+   {
+    "at": 0,
+    "file": "phone-mythos-01-t00.jpg",
+    "layers": [
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.1,
+    "file": "phone-mythos-02-t10.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.18,
+    "file": "phone-mythos-03-t18.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.26,
+    "file": "phone-mythos-04-t26.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.34,
+    "file": "phone-mythos-05-t34.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.4,
+    "file": "phone-mythos-06-t40.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.46,
+    "file": "phone-mythos-07-t46.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.52,
+    "file": "phone-mythos-08-t52.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.58,
+    "file": "phone-mythos-09-t57.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.64,
+    "file": "phone-mythos-10-t64.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.7,
+    "file": "phone-mythos-11-t70.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.8,
+    "file": "phone-mythos-12-t80.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.9,
+    "file": "phone-mythos-13-t90.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.97,
+    "file": "phone-mythos-14-t97.jpg",
+    "layers": []
+   }
+  ],
+  "handoff": [
+   {
+    "ms": 0,
+    "file": "phone-mythos-90-after0ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 250,
+    "file": "phone-mythos-90-after250ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 700,
+    "file": "phone-mythos-90-after700ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 1500,
+    "file": "phone-mythos-90-after1500ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 4000,
+    "file": "phone-mythos-90-after4000ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   }
+  ],
+  "errors": []
+ },
+ {
+  "live": {
+   "frames": 101,
+   "files": [
+    "000-00000ms.jpg",
+    "001-00005ms.jpg",
+    "002-00038ms.jpg",
+    "003-00072ms.jpg",
+    "004-00105ms.jpg",
+    "005-00138ms.jpg",
+    "006-00172ms.jpg",
+    "007-00205ms.jpg",
+    "008-00238ms.jpg",
+    "009-00272ms.jpg",
+    "010-00305ms.jpg",
+    "011-00338ms.jpg",
+    "012-00372ms.jpg",
+    "013-00422ms.jpg",
+    "014-00588ms.jpg",
+    "015-00605ms.jpg",
+    "016-00622ms.jpg",
+    "017-00638ms.jpg",
+    "018-00672ms.jpg",
+    "019-00688ms.jpg",
+    "020-00705ms.jpg",
+    "021-00722ms.jpg",
+    "022-00738ms.jpg",
+    "023-00755ms.jpg",
+    "024-00788ms.jpg",
+    "025-00805ms.jpg",
+    "026-00838ms.jpg",
+    "027-00855ms.jpg",
+    "028-00872ms.jpg",
+    "029-00922ms.jpg",
+    "030-00955ms.jpg",
+    "031-01005ms.jpg",
+    "032-01088ms.jpg",
+    "033-01105ms.jpg",
+    "034-01138ms.jpg",
+    "035-01188ms.jpg",
+    "036-01222ms.jpg",
+    "037-01272ms.jpg",
+    "038-01322ms.jpg",
+    "039-01372ms.jpg",
+    "040-01422ms.jpg",
+    "041-01472ms.jpg",
+    "042-01522ms.jpg",
+    "043-01572ms.jpg",
+    "044-01622ms.jpg",
+    "045-01655ms.jpg",
+    "046-01705ms.jpg",
+    "047-01738ms.jpg",
+    "048-01772ms.jpg",
+    "049-01822ms.jpg",
+    "050-01872ms.jpg",
+    "051-01905ms.jpg",
+    "052-01955ms.jpg",
+    "053-02005ms.jpg",
+    "054-02038ms.jpg",
+    "055-02088ms.jpg",
+    "056-02122ms.jpg",
+    "057-02155ms.jpg",
+    "058-02172ms.jpg",
+    "059-02205ms.jpg",
+    "060-02255ms.jpg",
+    "061-02272ms.jpg",
+    "062-02322ms.jpg",
+    "063-02355ms.jpg",
+    "064-02405ms.jpg",
+    "065-02422ms.jpg",
+    "066-02455ms.jpg",
+    "067-02488ms.jpg",
+    "068-03822ms.jpg",
+    "069-03838ms.jpg",
+    "070-03872ms.jpg",
+    "071-03888ms.jpg",
+    "072-03922ms.jpg",
+    "073-03955ms.jpg",
+    "074-03988ms.jpg",
+    "075-04022ms.jpg",
+    "076-04038ms.jpg",
+    "077-04055ms.jpg",
+    "078-04088ms.jpg",
+    "079-04138ms.jpg",
+    "080-04155ms.jpg",
+    "081-04172ms.jpg",
+    "082-04205ms.jpg",
+    "083-04238ms.jpg",
+    "084-04272ms.jpg",
+    "085-04288ms.jpg",
+    "086-04305ms.jpg",
+    "087-04338ms.jpg",
+    "088-04372ms.jpg",
+    "089-04405ms.jpg",
+    "090-04422ms.jpg",
+    "091-04438ms.jpg",
+    "092-04472ms.jpg",
+    "093-04488ms.jpg",
+    "094-04522ms.jpg",
+    "095-04538ms.jpg",
+    "096-04572ms.jpg",
+    "097-04605ms.jpg",
+    "098-04622ms.jpg",
+    "099-04638ms.jpg",
+    "100-04672ms.jpg"
+   ]
+  },
+  "size": "phone",
+  "room": "hearth",
+  "plates": {
+   "out": [
+    1774,
+    887,
+    702559
+   ],
+   "in": [
+    1774,
+    887,
+    530915
+   ],
+   "near": [
+    513.5,
+    213.8,
+    136.5,
+    295.9
+   ],
+   "frame": 8192,
+   "tier": "ultra"
+  },
+  "durationMs": 1610,
+  "frames": [
+   {
+    "at": 0,
+    "file": "phone-hearth-01-t00.jpg",
+    "layers": [
+     {
+      "w": 2380,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 4.02,
+      "src": "data:image/jpeg;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.1,
+    "file": "phone-hearth-02-t10.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.18,
+    "file": "phone-hearth-03-t18.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.26,
+    "file": "phone-hearth-04-t26.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.34,
+    "file": "phone-hearth-05-t34.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.4,
+    "file": "phone-hearth-06-t40.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.46,
+    "file": "phone-hearth-07-t46.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.52,
+    "file": "phone-hearth-08-t52.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.58,
+    "file": "phone-hearth-09-t57.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.64,
+    "file": "phone-hearth-10-t64.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.7,
+    "file": "phone-hearth-11-t70.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.8,
+    "file": "phone-hearth-12-t80.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.9,
+    "file": "phone-hearth-13-t90.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.97,
+    "file": "phone-hearth-14-t97.jpg",
+    "layers": []
+   }
+  ],
+  "handoff": [
+   {
+    "ms": 0,
+    "file": "phone-hearth-90-after0ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 250,
+    "file": "phone-hearth-90-after250ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 700,
+    "file": "phone-hearth-90-after700ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 1500,
+    "file": "phone-hearth-90-after1500ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 4000,
+    "file": "phone-hearth-90-after4000ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   }
+  ],
+  "errors": []
+ },
+ {
+  "live": null,
+  "size": "desktop",
+  "room": "athenaeum",
+  "plates": {
+   "out": [
+    1774,
+    887,
+    624059
+   ],
+   "in": [
+    1774,
+    887,
+    566623
+   ],
+   "near": [
+    400.3,
+    111.1,
+    473.4,
+    295.9
+   ],
+   "frame": 8192,
+   "tier": "ultra"
+  },
+  "durationMs": 1390,
+  "frames": [
+   {
+    "at": 0,
+    "file": "desktop-athenaeum-01-t00.jpg",
+    "layers": [
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.1,
+    "file": "desktop-athenaeum-02-t10.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.18,
+    "file": "desktop-athenaeum-03-t18.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.26,
+    "file": "desktop-athenaeum-04-t26.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.34,
+    "file": "desktop-athenaeum-05-t34.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.4,
+    "file": "desktop-athenaeum-06-t40.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.46,
+    "file": "desktop-athenaeum-07-t46.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.52,
+    "file": "desktop-athenaeum-08-t52.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.58,
+    "file": "desktop-athenaeum-09-t57.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.64,
+    "file": "desktop-athenaeum-10-t64.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.7,
+    "file": "desktop-athenaeum-11-t70.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.8,
+    "file": "desktop-athenaeum-12-t80.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.9,
+    "file": "desktop-athenaeum-13-t90.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.97,
+    "file": "desktop-athenaeum-14-t97.jpg",
+    "layers": []
+   }
+  ],
+  "handoff": [
+   {
+    "ms": 0,
+    "file": "desktop-athenaeum-90-after0ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 250,
+    "file": "desktop-athenaeum-90-after250ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 700,
+    "file": "desktop-athenaeum-90-after700ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 1500,
+    "file": "desktop-athenaeum-90-after1500ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 4000,
+    "file": "desktop-athenaeum-90-after4000ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   }
+  ],
+  "errors": []
+ },
+ {
+  "live": null,
+  "size": "desktop",
+  "room": "mythos",
+  "plates": {
+   "out": [
+    1774,
+    887,
+    644219
+   ],
+   "in": [
+    1774,
+    887,
+    485967
+   ],
+   "near": [
+    177.6,
+    107.5,
+    473.4,
+    295.9
+   ],
+   "frame": 8192,
+   "tier": "ultra"
+  },
+  "durationMs": 1390,
+  "frames": [
+   {
+    "at": 0,
+    "file": "desktop-mythos-01-t00.jpg",
+    "layers": [
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.1,
+    "file": "desktop-mythos-02-t10.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.18,
+    "file": "desktop-mythos-03-t18.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.26,
+    "file": "desktop-mythos-04-t26.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.34,
+    "file": "desktop-mythos-05-t34.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.4,
+    "file": "desktop-mythos-06-t40.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.46,
+    "file": "desktop-mythos-07-t46.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.52,
+    "file": "desktop-mythos-08-t52.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.58,
+    "file": "desktop-mythos-09-t57.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.64,
+    "file": "desktop-mythos-10-t64.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.7,
+    "file": "desktop-mythos-11-t70.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.8,
+    "file": "desktop-mythos-12-t80.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.9,
+    "file": "desktop-mythos-13-t90.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.97,
+    "file": "desktop-mythos-14-t97.jpg",
+    "layers": []
+   }
+  ],
+  "handoff": [
+   {
+    "ms": 0,
+    "file": "desktop-mythos-90-after0ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 250,
+    "file": "desktop-mythos-90-after250ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 700,
+    "file": "desktop-mythos-90-after700ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 1500,
+    "file": "desktop-mythos-90-after1500ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 4000,
+    "file": "desktop-mythos-90-after4000ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   }
+  ],
+  "errors": []
+ },
+ {
+  "live": null,
+  "size": "desktop",
+  "room": "hearth",
+  "plates": {
+   "out": [
+    1774,
+    887,
+    702559
+   ],
+   "in": [
+    1774,
+    887,
+    530915
+   ],
+   "near": [
+    345.1,
+    213.8,
+    473.4,
+    295.9
+   ],
+   "frame": 8192,
+   "tier": "ultra"
+  },
+  "durationMs": 1390,
+  "frames": [
+   {
+    "at": 0,
+    "file": "desktop-hearth-01-t00.jpg",
+    "layers": [
+     {
+      "w": 2574,
+      "natural": 1774,
+      "opacity": 1,
+      "devicePerSource": 1.45,
+      "src": "data:image/jpeg;base64"
+     }
+    ]
+   },
+   {
+    "at": 0.1,
+    "file": "desktop-hearth-02-t10.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.18,
+    "file": "desktop-hearth-03-t18.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.26,
+    "file": "desktop-hearth-04-t26.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.34,
+    "file": "desktop-hearth-05-t34.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.4,
+    "file": "desktop-hearth-06-t40.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.46,
+    "file": "desktop-hearth-07-t46.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.52,
+    "file": "desktop-hearth-08-t52.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.58,
+    "file": "desktop-hearth-09-t57.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.64,
+    "file": "desktop-hearth-10-t64.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.7,
+    "file": "desktop-hearth-11-t70.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.8,
+    "file": "desktop-hearth-12-t80.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.9,
+    "file": "desktop-hearth-13-t90.jpg",
+    "layers": []
+   },
+   {
+    "at": 0.97,
+    "file": "desktop-hearth-14-t97.jpg",
+    "layers": []
+   }
+  ],
+  "handoff": [
+   {
+    "ms": 0,
+    "file": "desktop-hearth-90-after0ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 250,
+    "file": "desktop-hearth-90-after250ms.jpg",
+    "tier": null,
+    "natural": 0
+   },
+   {
+    "ms": 700,
+    "file": "desktop-hearth-90-after700ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 1500,
+    "file": "desktop-hearth-90-after1500ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   },
+   {
+    "ms": 4000,
+    "file": "desktop-hearth-90-after4000ms.jpg",
+    "tier": "ultra",
+    "natural": 8192
+   }
+  ],
+  "errors": []
+ }
+]
