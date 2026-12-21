@@ -74,6 +74,12 @@
       outer:["brass",225,40,99], inner:["brass",261,121,120], gesture:"swing",
       mask:"233 3,237 3,237 94,246 99,250 111,245 124,233 129,221 121,218 108,223 98,233 94", beat:"The sundial gives way to a single arc of the clock pendulum."
     },
+    hermes: {
+      district:"agora", title:"Hermes", aim:[307, 244], land:[460, 272], zoom:3.4,
+      gate:[205,62,269,157,"arch"], focus:[520, 439],
+      outer:["paper",226,126,113], inner:["paper",215,179,107], gesture:"lift",
+      mask:"175 187,179 167,245 168,253 188", beat:"Air from the courier gate catches the corner of a sealed envelope."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
