@@ -30,6 +30,12 @@
       outer:["leaf",240,52,160], inner:["leaf",222,131,133], gesture:"beam",
       mask:"163 130,185 120,219 114,247 119,287 128,283 152,264 151,260 138,245 126,215 124,194 129,182 139,178 152,163 151", beat:"A falling leaf leads the eye onto the span of the model bridge."
     },
+    archimedes: {
+      district:"acropolis", title:"Science", aim:[782, 168], land:[219, 216], zoom:3.7,
+      gate:[70,48,137,151,"ajar"], focus:[539, 262],
+      outer:["sea",318,126,157], inner:["sea",276,119,160], gesture:"climb",
+      mask:"133 138,262 78,285 75,302 98,169 163,149 161", beat:"A glint climbs the brass screw against the fall of the water."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
