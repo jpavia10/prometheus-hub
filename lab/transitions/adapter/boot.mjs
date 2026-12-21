@@ -1,20 +1,24 @@
 /* One-line include target for the transition integration candidate (Grok, 14 Dec 2026).
    Hub shell:     <script type="module" src="lab/transitions/adapter/boot.mjs"><\/script>
    App pages:     <script type="module" src="../../lab/transitions/adapter/boot.mjs"><\/script>
-   Included by the Hub shell, Dionysia (Cinema) and Athenaeum, and inert there unless the device opts in: the isolated candidate page
-   (lab/integration/, <html data-ptx-candidate>) or localStorage "prometheus.ptx" === "1".
+   Included by the Hub shell, the city's rooms (city-atlas/interiors/), Dionysia (Cinema) and Athenaeum.
+   On by default from 19 Dec 2026 (Joseph: he wants the journeys; with them opt-in he never saw one). A device opts out with
+   ?transitions=off (stored as localStorage "prometheus.ptx" = "0") and back in with ?transitions=on. Every journey is skippable
+   (tap, any key, the Skip button); reduced motion gets a short still crossfade; Save-Data never gets the immersive level.
    Settings (localStorage): prometheus.ptx.level = direct|expressive|immersive, prometheus.ptx.media = media origin override,
-   prometheus.ptx.sound = "1" to allow synthesized transition sound (audio focus still decides). */
+   prometheus.ptx.sound = "1" to allow synthesized transition sound (audio focus still decides; off by default). */
 import { createInteriorCoordinator, interiorUnlocked, previewAppId } from "./interior-lifecycle.mjs";
 const HERE = new URL("../", import.meta.url);   // .../lab/transitions/
 const ROOT = new URL("../../", HERE);           // Hub root
-/** Device switch for trying the journeys: ?transitions=on turns them on for this device, ?transitions=off turns them off.
+/** Device switch: ?transitions=off turns the journeys off for this device, ?transitions=on turns them back on.
     Read from the address the page was opened with, because the atlas may tidy the visible URL before modules run. */
 export function readSwitch(href, store) {
   let q = null; try { q = new URL(href).searchParams.get("transitions"); } catch {}
-  try { if (q === "on") store.setItem("prometheus.ptx", "1"); else if (q === "off") store.removeItem("prometheus.ptx"); } catch {}
+  try { if (q === "on") store.setItem("prometheus.ptx", "1"); else if (q === "off") store.setItem("prometheus.ptx", "0"); } catch {}
   return q === "on" || q === "off" ? q : null;
 }
+/** On unless this device chose off. Anything other than "0" (unset, "1", a stale value) means on. */
+export function journeysOn(store) { try { return store.getItem("prometheus.ptx") !== "0"; } catch { return true; } }
 if (typeof window !== "undefined") {
   let opened = location.href; try { opened = performance.getEntriesByType("navigation")[0]?.name || opened; } catch {}
   try { readSwitch(opened, localStorage); } catch {}
@@ -22,13 +26,21 @@ if (typeof window !== "undefined") {
 function get(k, d) { try { const v = localStorage.getItem("prometheus.ptx" + (k ? "." + k : "")); return v == null ? d : v; } catch { return d; } }
 const isolated = () => document.documentElement.hasAttribute("data-ptx-candidate") ||
   (document.documentElement.hasAttribute("data-ptx-app-preview") && !!previewAppId(location.pathname, ROOT.pathname));
-const enabled = () => isolated() || get("", "0") === "1";
+const enabled = () => { if (isolated() || window.__ptxPaint) return true; try { return journeysOn(localStorage); } catch { return true; } };
 
 let starting = false;
 /** Installs the adapter once. The review seam (lab/integration/app-bootstrap.mjs) builds its shared host first and then calls this. */
 export async function startAdapter() {
   if (typeof window === "undefined" || starting || window.__ptxAdapter || !enabled()) return;
   starting = true;
+  // Never let the journeys break the page they decorate: offline with an empty cache (or any failed import), the page simply
+  // navigates without a journey, and nothing is reported as a page error.
+  try { await install(); } catch (e) { window.__ptxBootError = String(e && e.message || e).slice(0, 160); lift(); }
+}
+/** The room page starts dark when a journey is due (html.ptx-arriving, city-atlas/interiors/index.html); lift it once the
+    journey overlay is up, or at once when no journey plays. */
+function lift() { try { requestAnimationFrame(() => document.documentElement.classList.remove("ptx-arriving")); } catch {} }
+async function install() {
   window.__ptxHook = window.__ptxHook || { version: 1, superseded: "adapter" }; // the older hook.mjs stays inert if also present
   const t0 = performance.now();
   const [{ installAdapter }, { createTransitionPlayer }, rt] = await Promise.all([import("./adapter.mjs"), import("../player.mjs"), import("./runtime.mjs").catch(() => null)]);
@@ -50,7 +62,8 @@ export async function startAdapter() {
   const imports = new Map();
   let handle;
   const rooms = createInteriorCoordinator({
-    allowed: id => handle?.page.kind === "pillar" && handle.page.id === id && interiorUnlocked(window, document),
+    // Never on a real city room (page.room): that page IS the interior, so a lab hall on top would be a second room.
+    allowed: id => handle?.page.kind === "pillar" && !handle.page.room && handle.page.id === id && interiorUnlocked(window, document),
     preference: id => get(ROOMS[id].pref, "offer") !== "off",
     loadRoom: async id => {
       const spec = ROOMS[id];
@@ -67,8 +80,9 @@ export async function startAdapter() {
   handle.bootMs = Math.round(performance.now() - t0);
   window.__ptxAdapter = handle;
   addEventListener("pagehide", (e) => { rooms.cancel(); if (!e.persisted) { rooms.dispose(); runtime.dispose(); } });
-  handle.start();
-  if (handle.page.kind === "pillar") (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => rooms.warm(handle.page.id));
+  Promise.resolve(handle.start()).catch(() => null).then(lift);
+  if (handle.events.at(-1)?.decision === "none") window.__ptxPaint?.move?.stop("direct");
+  if (handle.page.kind === "pillar" && !handle.page.room) (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => rooms.warm(handle.page.id));
 }
 // A page marked for the review seam waits for app-bootstrap, so the adapter connects to that host and not to a shim.
 if (typeof window !== "undefined" && !(document.documentElement.hasAttribute("data-ptx-app-preview") && !window.PrometheusRuntime)) await startAdapter();

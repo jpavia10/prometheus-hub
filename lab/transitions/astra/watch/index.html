@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100f11">
+<title>Prometheus · Astra IV</title>
+<style>
+@font-face{font-family:Outfit;font-display:swap;src:url(../../../../kit/fonts/outfit-latin-400-normal.woff2)}
+:root{--accent:#ffda9e;--ink:#fff9ef;--edge:clamp(20px,4.2vw,78px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body,main,#stage{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:#100f11;color:var(--ink);font:14px Outfit,system-ui,sans-serif}
+main,header,footer{position:absolute;inset:0}
+#stage{touch-action:manipulation}#frame{height:100%;width:100%;object-fit:cover}
+header,footer{z-index:7;pointer-events:none;text-shadow:0 1px 8px #120e09;padding-inline:var(--edge);transition:opacity .36s}
+header{display:flex;align-items:center;justify-content:space-between;bottom:auto;padding-top:calc(11px + env(safe-area-inset-top));padding-bottom:56px;background:linear-gradient(#0c0b10ce,#0d0b0e60 47%,transparent)}
+footer{top:auto;padding-top:100px;padding-bottom:calc(9px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0b0a0ec9 56%,#0d0c11f2)}
+button,a,summary{font:inherit;color:inherit;text-decoration:none;background:none;border:0;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;pointer-events:auto;padding:0;cursor:pointer}
+button:disabled{opacity:.38;cursor:default}button:active,a:active{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#hub{display:flex;text-align:left;font-size:11px;letter-spacing:.22em}
+#hub svg{width:23px;height:33px;color:var(--accent);stroke-width:1.25}
+#other{font-size:14px}
+#other svg{width:15px}
+#status,#times,small{font-size:11px;letter-spacing:.2em;color:var(--accent);margin:0;text-transform:uppercase}
+#status:empty{display:none}
+#status{letter-spacing:.04em;line-height:2;text-transform:none;font-size:14px}
+h1{font:normal clamp(32px,4.5vw,58px)/1.07 Georgia,serif;letter-spacing:-.028em;margin:6px 0 19px}
+#track{display:flex;gap:4px;margin-bottom:6px}
+#track i{flex:1;height:2px;background:#ffffff47}
+#track .lit{background:var(--accent)}
+#track .now{background:linear-gradient(90deg,var(--accent),#fff8da)}
+nav{display:flex;align-items:center;gap:2px;margin-left:-11px}
+#play{width:58px;position:relative;font-size:0}
+#play svg{width:24px;height:24px}
+#play svg:not(#replay){stroke-width:0;fill:currentColor}
+#play:not([aria-label=Pause]) #pause,#play:not([aria-label=Play]) #start,#play:not([aria-label=Replay]) #replay{display:none}
+#hold{margin-left:auto;gap:9px}
+#hold svg{color:var(--accent)}
+#times{position:absolute;right:var(--edge);bottom:calc(76px + env(safe-area-inset-bottom));text-transform:none;font-size:13px;letter-spacing:0;pointer-events:auto;text-align:right}
+#times[open]{background:#121015f7;padding:0 16px 16px;max-width:calc(100% - 2 * var(--edge));color:var(--ink);border-top:1px solid var(--accent);border-radius:2px}
+#times output,#times span{display:block;font-variant-numeric:tabular-nums}
+#times span{color:#dfcfb9;font-size:12px;margin-top:5px}
+summary:before{content:"";width:11px;height:11px;background:linear-gradient(to top,#ffdeab 33%,transparent 33%) left bottom/2px 100% no-repeat,linear-gradient(to top,#ffdeab 66%,transparent 66%) center bottom/2px 100% no-repeat,linear-gradient(#ffdeab,#ffdeab) right bottom/2px 100% no-repeat}
+.running header{opacity:.4}.running footer{opacity:.32}
+.running header:focus-within,.running footer:focus-within{opacity:1}
+@media(min-width:760px){header{padding-top:24px}footer{padding-bottom:21px}#track{margin-bottom:12px}#hub{font-size:13px}#other,#hold{font-size:16px}h1{margin-bottom:28px}#times{bottom:106px}}
+@media(max-height:490px){header{padding-top:4px}footer{padding-bottom:0;padding-top:40px}h1{margin:0 0 7px;font-size:25px}#track{margin-bottom:0}#times{bottom:56px}}
+@media(prefers-reduced-motion:reduce){header,footer{transition:none}}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Tap to skip a move"><img id="frame" alt=""></main>
+<header>
+<a id="hub" aria-label="Explore the city yourself" href="../../../../?transitions=astra&amp;arrival=skip&amp;place=city">
+<svg viewBox="0 0 24 32" aria-hidden="true"><path d="M3 28V15a9 9 0 0 1 18 0v13M1 28h22M9 24c-6-5 3-9 2-14 3 3 3 5 3 8l2-3c2 3 2 7-1 9m-5 0 2-4 1 4"/></svg>PROMETHEUS</a>
+<a id="other" href="?to=athenaeum"><span>Athenaeum</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></a>
+</header>
+<footer>
+<p id="status" role="status">Preparing the paintings…</p>
+<small>ASTRA IV &nbsp; / &nbsp; <span id="route"></span></small>
+<h1 id="title">First Fire</h1>
+<details id="times" hidden><summary>Frame times</summary><output id="gaps"></output><span>Animation callbacks on this device</span></details>
+<div id="track" aria-hidden="true"></div>
+<nav aria-label="Journey controls">
+<button id="prev" disabled aria-label="Previous view"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5 9 12l9 7Z"/></svg></button>
+<button id="play" disabled aria-label="Play">
+<svg id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+<svg id="start" viewBox="0 0 24 24"><path d="m6 3 15 9-15 9Z"/></svg>
+<svg id="replay" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 0 7m0-13v6h6"/></svg></button>
+<button id="next" disabled aria-label="Next view"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7Z"/></svg></button>
+<button id="hold" disabled><svg viewBox="0 0 24 24"><path d="M4 21V11a8 8 0 1 1 16 0v10M8 21V11a4 4 0 0 1 8 0v10M2 21h20"/></svg><span>Stay inside</span></button>
+</nav>
+</footer>
+<script type="module" src="./watch.mjs"></script>
+</body></html>

@@ -3,9 +3,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111821"><title>Prometheus · Interiors</title>
 <link rel="stylesheet" href="room.css"><link rel="icon" href="../../icons/favicon-32.png">
-<script src="../../deck/lock.js?v=d141"></script><script type="module" src="room.mjs"></script>
+<style>html.ptx-arriving body::before{content:"";position:fixed;inset:0;z-index:2147482998;pointer-events:none;background:#060a14}</style>
+<script>/* journeys (19 Dec 2026): when a fresh "Step inside" note for this room is waiting, start dark so the room never flashes
+   before its arrival journey covers it (the journey starts on the same colour). boot.mjs lifts this; it also lifts itself after
+   1.6 s whatever happens, and it never blocks a tap. */
+(function(){try{var d=document.documentElement,r=new URLSearchParams(location.search).get("room"),n=JSON.parse(sessionStorage.getItem("prometheus.ptx.pending")||"null");
+if(localStorage.getItem("prometheus.ptx")==="0"||!n||n.id!==r||!(Date.now()-n.t<8000))return;
+if(["dionysia","athenaeum","titan","midas","continuity"].includes(r))return;
+d.classList.add("ptx-arriving");setTimeout(function(){d.classList.remove("ptx-arriving")},1600);}catch(e){}})();</script>
+<script src="../../deck/lock.js?v=d141"></script><script type="module" src="room.mjs"></script><script type="module" src="../../lab/transitions/adapter/boot.mjs"></script>
 </head>
 <body>
+<script src="../../lab/transitions/astra/bridge.js"></script>
 <aside id="locked" hidden>Access unavailable. <a href="../../">Return to Prometheus</a></aside>
 <main id="room" inert>
   <div id="view" tabindex="0" role="region" aria-label="Pan the room with arrow keys. Plus and minus zoom.">

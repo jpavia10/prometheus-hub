@@ -1,3 +1,25 @@
+## [2026-12-20] Astra IV · Approved for the first two paths
+
+Joseph approved Cinema and Athenaeum at 7/10 and requested rollout through the public city. The new sky and neutral destinations are preserved.
+
+## [2026-12-20] Astra IV · Draft #137
+
+Cinema now carries heat from the braziers into a softly lit projection. Sunlight picks out the bronze doors and moving pages in Athenaeum. Both [pilot rooms](../tools/review/painted/README.md) keep their light and air when the camera stops. The private trial supports staying in the room. The public experience remains unchanged. Await Joseph’s phone review before integration by Claude. Physical S24 Ultra frame pacing remains unverified.
+
+## [2026-12-20] Astra III · Draft #137
+
+Updated the two [painted pilot journeys](../tools/review/painted/README.md) with depth-separated particles, moving light and a private on-device frame report. No public rollout. Phone acceptance and the sustained 60 fps goal remain open. The review notes include the unrelated cockpit exceptions reproduced on both revisions.
+
+## [2026-12-19] Astra — Cinema and Athenaeum review
+
+The [opt-in painted journeys](../tools/review/painted/README.md) follow the adapter in PR 136. Only these two doors have signature scenes. The 384 × 832 runs showed occasional missed frames. Joseph’s hardware review and Claude’s integration remain pending.
+
+## [2026-12-19] Claude — journeys on the path Joseph taps (ptxroom1): on by default, into the city's rooms and back
+
+- Why he saw none: the journeys were opt-in (`?transitions=on`) and only wired hub -> `pillars/<id>/`, but his path is city -> district -> destination -> its door -> **Step inside**, which opens `city-atlas/interiors/?room=<id>`, a page that never loaded `boot.mjs`. Now `classify()` counts that room as arriving at `<id>` (`room: true`, so Grok's lab halls stay off the real room), the room page loads `boot.mjs`, and the room starts dark (`html.ptx-arriving`, lifts itself at 1.6 s, never blocks a tap) so it never flashes before its journey. Journeys are on by default; `?transitions=off` stores "0" as the device opt-out.
+- A failed start (offline with an empty cache, any import) is caught and the page navigates plainly; the journey core (adapter, runtime, player, plan, generic and district pilots) is precached. Reduced motion: still poster crossfade in (about 0.4 s), plain fade home (about 0.2 s), no movement. Save-Data never gets immersive; sound stays off by default.
+- Evidence (emulated, headless Chrome at 384x832 touch): Cinema curtain-stage arrival 1.1 s and return 0.66 s, Athenaeum portico-constellation 1.4 s and 0.66 s, contact sheets in `tools/review/transitions-real-path/`. Unit 1,094/1,094; living_city_offline, interior_lifecycle, interior_app_journey, interior_atmosphere, living_media, theatre_masks and question_desk PASS locally. Stamp `-ptxroom1` on `DEPLOY_STAMP.txt` and `sw.js` together. Not tested on a phone.
+
 ## [2026-12-19] Claude — the living sky (sky1): the home city breathes, within a frame budget
 
 - Joseph: "I still see no transitions or live world." The phone's slice of the city (logical x 1114-1782) had one lamp and three faint smoke plumes; 0.7% of the picture changed over 3 s. Now, in `city-atlas/atmosphere/site-motion.mjs`: ten cloud wisps drift with the real wind over the painted sky (tinted day/dusk/night/overcast, cross-faded over 4 s when the light changes, thinned over the painted gold title), ten mist banks breathe along the mountain ridge, a flock crosses about every 43 s by day and a star falls in the strip under the title about every 23 s at night; cloud, mist and wind ease toward each new weather reading instead of snapping. Three more city lamps placed by eye on crops (bridge lantern, right arch lantern, the Acropolis temple's lit interior); lamps read better by day (halo .3→.42, core 1.2r→1.5r); smoke a little stronger. Rare district events, one each: Harbour sheet lightning (rain at dusk/night, 0.38 s every 19 s), Foundry furnace surge on the canal (every 16 s), Acropolis waterfall rainbow (day, 14 s in 50), Hearth District and Old Town fireflies (dusk/night, spring and summer). Water stays off (his call).

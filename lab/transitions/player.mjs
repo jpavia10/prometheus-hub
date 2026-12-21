@@ -71,7 +71,7 @@ export function createTransitionPlayer(opts = {}) {
   /** Warm a destination on hover/focus: imports its pilot code only (no media), so the first frame is ready. */
   function prefetch(d) { const k = pilotKey(d); PILOTS[k]().catch(() => {}); }
 
-  function skip(reason = "skip") { if (current) current.end(reason); }
+  function skip(reason = "skip") { if (typeof window !== "undefined") window.__ptxPaint?.move?.stop(reason); if (current) current.end(reason); }
 
   /** Navigate now; then play the cinematic over the destination if the plan allows. Resolves with timing stats. */
   function go(d, { navigate, event = null, level = o.level, sound = o.sound, reducedMotion = null, offline = false } = {}) {
@@ -96,6 +96,13 @@ export function createTransitionPlayer(opts = {}) {
     const tNav = performance.now();
     log("navigate", { id: d && d.id, ms: tNav - t0, plan: plan.mode, level: plan.level });
     if (navError) log("navigate-error", { message: String(navError) });
+    if (d.style?.paint && typeof window !== "undefined") {
+      const bridge = window.__ptxPaint;
+      const direct = () => { bridge?.move?.stop("instant"); return { plan, ended:"instant", playedMs:0 }; };
+      if (!bridge?.move || plan.mode === "instant" || !o.root) return Promise.resolve(direct());
+      return import("./astra/threshold.mjs").then(({playThreshold}) =>
+        playThreshold(bridge, plan, rm || hostReduced, t0)).catch(direct);
+    }
     if (plan.mode === "instant" || !o.root) return Promise.resolve({ plan, navMs: tNav - t0, ended: "instant" });
     return play(d, plan, t0, tNav);
   }
@@ -259,7 +266,7 @@ export function createTransitionPlayer(opts = {}) {
     return done;
   }
 
-  return { go, skip, prefetch, get active() { return !!current; }, set level(l) { o.level = l; }, get level() { return o.level; }, set sound(s) { o.sound = !!s; }, get sound() { return o.sound; } };
+  return { go, skip, prefetch, get active() { return !!current || (typeof window !== "undefined" && !!window.__ptxPaint?.move); }, set level(l) { o.level = l; }, get level() { return o.level; }, set sound(s) { o.sound = !!s; }, get sound() { return o.sound; } };
 }
 
 function focal(v) { const f = v.focal || { x: 0.5, y: 0.5 }; return (f.x * 100).toFixed(1) + "% " + (f.y * 100).toFixed(1) + "%"; }

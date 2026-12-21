@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 20 Dec 2026 · Joseph approved [Astra IV](tools/review/painted/README.md) for Cinema and Athenaeum. The device switch still works.
+
 What is on the live deck and what is not. A capability is on the deck only when its proof passes in a real browser
 (`python3 proofs/run.py <url>`; unit proofs `node --test proofs/unit/*.test.mjs`).
 

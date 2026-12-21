@@ -1,4 +1,5 @@
-/* Prometheus transition integration adapter (Grok, 14 Dec 2026) - integration CANDIDATE, not wired into production.
+/* Prometheus transition integration adapter (Grok, 14 Dec 2026). Wired into the Hub on 18-19 Dec 2026 (on by default from 19 Dec;
+   the city's rooms, city-atlas/interiors/?room=<id>, count as arriving at <id>).
    A small, explicit bridge between the real Hub navigation and the transition player. It REPLACES NOTHING:
    - The city viewer (city-atlas/viewer.js) keeps sole ownership of the camera, the City Finder, history.pushState/popstate,
      deep links and the First Fire arrival. The adapter never patches history, never calls preventDefault on a link, never
@@ -46,6 +47,15 @@ export function classify(url, rootHref, base) {
   if (u.origin !== root.origin || !u.pathname.startsWith(root.pathname)) return { kind: "other" };
   const rest = u.pathname.slice(root.pathname.length);
   if (rest === "" || rest === "index.html" || /^lab\/integration\/(index\.html)?$/.test(rest)) return { kind: "hub" };
+  // A destination's room in the city (19 Dec 2026): "Step inside" opens city-atlas/interiors/?room=<id>. That is the
+  // arrival Joseph actually makes, so it counts as arriving at <id>; `room: true` keeps the lab halls off the real room.
+  if (/^city-atlas\/interiors\/(?:index\.html)?$/.test(rest)) {
+    const r = u.searchParams.get("room");
+    if (!r || !ID_RE.test(r)) return { kind: "other" };
+    const id = ROUTE_ALIAS[r] || r;
+    if (PROTECTED.includes(id)) return { kind: "protected", id };
+    return PILLARS.includes(id) ? { kind: "pillar", id, room: true } : { kind: "other" };
+  }
   const m = rest.match(/^pillars\/([a-z0-9-]+)\/(?:index\.html)?$/);
   if (!m) return { kind: "other" };
   const id = ROUTE_ALIAS[m[1]] || m[1];
@@ -161,11 +171,11 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
       invalidate("departure");
       let st = null; try { st = sanitizeAtlasState(win.history.state); } catch {}
       putNote(ss, KEYS.pending, { id: c.id, from: page.kind === "pillar" ? "app:" + page.id : "city", atlas: st, how });
-      showVeil(c.id);
+      if (!c.room || !win.__ptxPaint?.depart(c.id, false)) showVeil(c.id);
       log("depart", { id: c.id, how, tapToNoteMs: ts != null ? Math.round(win.performance.now() - ts) : null });
       return;
     }
-    if (c.kind === "hub" && page.kind === "pillar" && isJourneyId(page.id)) { invalidate("departure"); putNote(ss, KEYS.ret, { from: page.id, how }); log("depart-home", { from: page.id, how }); }
+    if (c.kind === "hub" && page.kind === "pillar" && isJourneyId(page.id)) { invalidate("departure"); if (page.room) win.__ptxPaint?.depart(page.id, true); putNote(ss, KEYS.ret, { from: page.id, how }); log("depart-home", { from: page.id, how }); }
   }
   on(doc, "click", (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -210,7 +220,9 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
     win.addEventListener("keydown", cancel, { capture: true }); win.addEventListener("pointerdown", cancel, { capture: true });
     const t0 = win.performance.now();
     let d = null;
-    try { d = await loadDescriptor(id); } catch { d = null; } finally { win.removeEventListener("keydown", cancel, { capture: true }); win.removeEventListener("pointerdown", cancel, { capture: true }); }
+    const paint = win.__ptxPaint;
+    const selected = paint?.supports(id) && (page.room || kind === "return" && paint.move?.k === id);
+    try { d = selected ? genericDescriptor(id, doc.title) : await loadDescriptor(id); } catch { d = null; } finally { win.removeEventListener("keydown", cancel, { capture: true }); win.removeEventListener("pointerdown", cancel, { capture: true }); }
     if (my !== epoch || ac.signal.aborted || disposed) { log("superseded", { id, kind }); return null; } // stale request: never mounts, never requests audio
     pendingAc = null;
     if (blocked()) { neutralize("protected"); return null; }
@@ -218,6 +230,10 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
     if (!d) { log("descriptor-missing", { id }); d = genericDescriptor(id, kind === "return" ? "" : doc.title); }
     const atm = atmosphere();
     const dd = decorate(d, { direction: kind === "return" ? "return" : "forward", atmosphere: atm, rootRoute: new URL(".", rootHref).href });
+    if (selected) {
+      dd.style.paint = true;
+      dd.id = 'tx.city~' + id + (kind === 'return' ? '.paint-return.v1' : '.paint.v1');
+    }
     const st = { kind, id, descriptor: dd.id, descriptorMs, atmosphere: atm, startedAt: t0, ...extra, offerEpoch: my };
     journey = st;
     log(kind, { id, descriptor: dd.id, descriptorMs });
@@ -247,6 +263,9 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
     const dec = decideOnLoad({ page, navType: type, pending, ret, last, locked: locked(), firstFire: firstFire(), sinceNavStartMs: win.performance.now(), lateMs });
     log("load", { page: page.kind + (page.id ? ":" + page.id : ""), navType: type, decision: dec.play || "none", why: dec.why || null, pending: !!pending, returnNote: !!ret, lastNote: !!last, sinceNavStartMs: Math.round(win.performance.now()) });
     if (dec.play === "arrival") return play("arrival", dec.id, { from: dec.from, how: pending && pending.how, tapToScriptMs: pending ? now - pending.t : null, tapToNavStartMs: pending ? Math.round(win.performance.timeOrigin - pending.t) : null });
+    // A browser traversal without a fresh painting is already a complete native
+    // restoration. Do not cover it with a different pilot.
+    if (dec.play === "return" && win.__ptxPaint?.supports(dec.id) && !win.__ptxPaint.move) return null;
     if (dec.play === "return") return play("return", dec.id, { via: dec.via });
     if (page.kind === "protected") clearNotes();
     return null;
