@@ -36,6 +36,12 @@
       outer:["sea",318,126,157], inner:["sea",276,119,160], gesture:"climb",
       mask:"133 138,262 78,285 75,302 98,169 163,149 161", beat:"A glint climbs the brass screw against the fall of the water."
     },
+    aesthetica: {
+      district:"acropolis", title:"Design", aim:[652, 338], land:[598, 353], zoom:2.9,
+      gate:[229,161,380,211,"oval"], focus:[597, 395],
+      outer:["glass",303,179,164], inner:["glass",243,164,135], gesture:"fan",
+      mask:"117 188,247 166,264 154,270 141,275 136,283 142,272 145,291 157,291 168,282 176,269 186,302 207,146 195", beat:"The floor rose opens onto a fan of blue and gold peacock tiles."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
