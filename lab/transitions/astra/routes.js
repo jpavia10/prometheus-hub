@@ -7,6 +7,7 @@
     "civic-forum": {aim:[694, 147], land:[426, 129], zoom:2.71, outer:["sun",218,76,125]},
     "agora": {aim:[412, 175], land:[458, 112], zoom:2.96, outer:["brass",76,72,110]},
     "hearth-district": {aim:[135, 181], land:[393, 184], zoom:3.32, outer:["petal",190,111,146]},
+    "old-town": {aim:[667, 227], land:[304, 142], zoom:3.32, outer:["petal",150,70,124]},
   };
   const rooms = {
     observatory: {
@@ -128,6 +129,12 @@
       gate:[188,112,282,191,"left"], focus:[566, 357],
       outer:["leaf",237,123,114], inner:["sun",227,127,163], gesture:"beam",
       mask:"175 165,213 157,326 162,339 219,165 220,104 198", beat:"The stable gate opens and a path of light crosses the courtyard floor."
+    },
+    kin: {
+      district:"old-town", title:"Kin", aim:[273, 183], land:[163, 246], zoom:2.9,
+      gate:[51,24,112,200,"arch"], focus:[554, 314],
+      outer:["petal",82,108,103], inner:["petal",227,132,180], gesture:"lift",
+      mask:"232 172,262 166,332 168,356 211,243 214", beat:"Jacaranda petals fall from the arch as the album opens under the tree."
     },
   };
   globalThis.AstraRoutes = Object.freeze({
