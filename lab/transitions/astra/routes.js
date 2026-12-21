@@ -160,6 +160,12 @@
       outer:["brass",179,97,117], inner:["brass",224,110,159], gesture:"strings",
       mask:"196 34,214 37,238 63,267 71,200 157", beat:"A velvet fold draws back and sunlight brushes the harp strings in sequence."
     },
+    calliope: {
+      district:"theatre", title:"Reading", aim:[601, 196], land:[484, 229], zoom:3.2,
+      gate:[188,23,268,152,"arch"], focus:[554, 284],
+      outer:["paper",240,111,117], inner:["paper",227,116,122], gesture:"lift",
+      mask:"221 98,239 90,277 94,269 136,216 132", beat:"The river breeze lifts the illustrated page on the lectern."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
