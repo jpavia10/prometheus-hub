@@ -1,3 +1,7 @@
+## [2026-12-21] Claude · First Fire film slot (live behind ?splash=film)
+
+Joseph wants a 15 to 20 s generated film as the Hub's opening, inspired by a light-burst reel he liked, made by Gemini. `?splash=film` swaps the painted arrival for one streamed `<video>` (AV1, H.264 fallback, poster, muted until a tap, Skip, city fades in at the end); reduced motion, Data Saver and slow links keep the classic arrival. The film in `art/intro/` is a labelled test clip until Gemini's lands; `tools/media/first-fire-film.sh` stitches and encodes it. Not on by default; Joseph asked for it live behind the flag (Dec 20, 10:36 PM PT) so he can try it on his phone.
+
 ## [2026-12-21] Claude · Sharp doorways on phones
 
 Joseph saw blocky frames stepping into rooms on his S24. At DPR 3 the push through each doorway magnified the stored 1774 px exterior copy 4 to 12 times past its pixels while still opaque (desktop tests ran at DPR 1, about 1.5 to 5). The bridge now also keeps a denser cut of the doorway from the 8K plate and the threshold lays it over the stone and door leaves: 1.1 to 2.7 on the phone. Frames: `tools/review/interior_threshold_frames.py`, before/after stills kept in the project's review folder.
@@ -1241,7 +1245,6 @@ Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entr
 
 ##### [2026-11-05] Claude: the Prometheus layout
 - This pillar got the standard files (AI_START_HERE, CLAUDE, homework in docs/agents/, this log, the scorecard) and its Drive folder `Prometheus Hub/Pillars/Kairos Meridian/`. Homework for every AI is in docs/agents/QUEUE_*.md.
-
 
 ### 16 December 2026 · Astra · shared preview under review
 

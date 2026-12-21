@@ -1,4 +1,59 @@
 /* The First Fire · plays on every fresh open, opt-in sound and no history entries. */
+/* film:start · The First Fire film. An opt-in generated film in place of the painted
+   arrival (Joseph, 20 Dec 2026: "something I could either sit through, get a
+   ridiculous amount of dopamine, say 15 to 20 seconds ... There's just a skip
+   option anyway"). Inspired by a light-burst reel he liked, not a copy of it.
+
+   Try it: open the Hub with ?splash=film once. The choice is remembered on
+   that device, so every fresh open plays the film. ?splash=classic goes back.
+   The player below keeps every existing rule: skip, Escape, back/forward, reduced
+   motion and Data Saver (both get the classic still), no replay from inside
+   the app. Slow connections (2G/3G) get the classic arrival.
+
+   Files live in art/intro/, which the service worker never caches (the browser
+   streams them with range requests). Build them with
+   tools/media/first-fire-film.sh. `placeholder` is true until the real
+   generated film replaces the test clip. */
+(() => {
+  'use strict';
+  const key = 'prometheus.atlas.splash';
+  const ask = new URLSearchParams(location.search).get('splash');
+  try {
+    if (ask === 'film' || ask === 'video') localStorage.setItem(key, 'film');
+    else if (ask === 'classic') localStorage.removeItem(key);
+  } catch {}
+  let chosen = ask === 'film' || ask === 'video';
+  if (!chosen && ask !== 'classic') { try { chosen = localStorage.getItem(key) === 'film'; } catch {} }
+  const base = 'art/intro/first-fire-film-';
+  const cut = tag => ({
+    av1: base + tag + '.av1.webm',
+    h264: base + tag + '.mp4',
+    poster: base + tag + '.jpg',
+  });
+  window.FirstFireFilm = {
+    version: 'placeholder-1',
+    placeholder: true,
+    chosen,
+    // Seconds. The film ends on near-black; the city fades in under it.
+    duration: 22.8,
+    fade: 0.9,
+    cuts: { tall: cut('9x16'), wide: null },
+    // Wide screens use the 16:9 cut when there is one, otherwise the tall
+    // cut shown whole on a dark stage (arrival.js sets data-fit=contain).
+    pick(w, h) {
+      const tall = h >= w;
+      return (!tall && this.cuts.wide) || this.cuts.tall;
+    },
+    // A slow link would stall a 20 s film; those get the classic arrival.
+    usable() {
+      const c = navigator.connection;
+      if (c?.saveData) return false;
+      if (c && /^(slow-2g|2g|3g)$/.test(c.effectiveType || '')) return false;
+      return true;
+    },
+  };
+})();
+/* film:end */
 (() => {
   'use strict';
   const src = 'city-atlas/first-fire/';
@@ -38,12 +93,34 @@
       return [name,image];
     })).then(Object.fromEntries).catch(()=>null);
   }
+  // The opt-in film (the block above, ?splash=film). Reduced motion, Data Saver and
+  // slow links keep the classic arrival, so the still path never downloads it.
+  const Film = window.FirstFireFilm;
+  const soundKey = 'prometheus.atlas.splash.sound';
+  let early = null;
+  function filmWanted(reduced=false) {
+    return !!(Film?.chosen && Film.usable() && !reduced && !motion.matches &&
+      typeof HTMLVideoElement!=='undefined');
+  }
+  function filmVideo() {
+    const cut = Film.pick(innerWidth, innerHeight);
+    const v = document.createElement('video');
+    v.className = 'ff-film';
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'auto';
+    for (const a of ['muted','playsinline','webkit-playsinline','disablepictureinpicture','disableremoteplayback']) v.setAttribute(a,'');
+    v.setAttribute('aria-hidden','true');
+    v.poster = cut.poster;
+    v.src = cut.av1 && v.canPlayType('video/webm; codecs="av01.0.08M.08, opus"') ? cut.av1 : cut.h264;
+    return v;
+  }
   // Called only by the existing atlas unlock path. Start transfers alongside the city.
   function prepare(state) {
     // An explicit skip is a completed choice: remember it so returning from
     // an app (plain URL) does not replay the ceremony (D2).
     if (ask==='skip') rememberSeen();
-    if (shouldPlay(state) && window.FirstFireScene) initial = artwork();
+    if (!shouldPlay(state)) return;
+    if (filmWanted()) { early = filmVideo(); return; }
+    if (window.FirstFireScene) initial = artwork();
   }
   const svg = paths => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
   function play({city,camera,manual=false,reduced=false,onExit=()=>{}}) {
@@ -52,6 +129,7 @@
       initial=null;
       return false;
     }
+    if (filmWanted(reduced)) return playFilm({onExit});
     const dialog=document.createElement('dialog');
     if (!dialog.showModal) return false;
     const still = reduced || motion.matches || !!navigator.connection?.saveData;
@@ -196,6 +274,117 @@
         }
         raf=requestAnimationFrame(tick);
       }).catch(()=>finish(false));
+      return true;
+    } catch {finish(false);return false;}
+  }
+  // The film: one <video> over the live city, muted until a tap (browsers
+  // block sound before the first touch), then the city fades in beneath it.
+  function playFilm({onExit}) {
+    const dialog=document.createElement('dialog');
+    if (!dialog.showModal) return false;
+    const video=early || filmVideo(); early=null; initial=null;
+    dialog.id='first-fire';
+    dialog.dataset.mode='film';
+    // A wide screen with only the tall cut shows it whole on a dark stage, not blown up.
+    if(innerWidth>innerHeight&&!Film.cuts.wide) dialog.dataset.fit='contain';
+    dialog.setAttribute('aria-label','Prometheus · The First Fire');
+    dialog.innerHTML='<button type="button" autofocus class="ff-leave">Skip'+svg('<path d="M3 12h17m-6-6 6 6-6 6"/>')+'</button>'+
+      '<button type="button" class="ff-audio" aria-pressed="false" aria-label="Film sound" title="Film sound">'+
+      svg('<path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="wave-mark" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="muted-mark" d="m16 10 5 5m0-5-5 5"/>')+'</button>'+
+      '<span class="ff-hint" aria-hidden="true">Tap for sound</span>';
+    dialog.prepend(video);
+    const leave=dialog.querySelector('.ff-leave'), voice=dialog.querySelector('.ff-audio');
+    const life=new AbortController();
+    const watch=(node,type,fn,capture=false)=>node.addEventListener(type,fn,{capture,signal:life.signal});
+    let raf, done=false, began=performance.now(), started=false, fading=null, stall=0, ramp=null;
+    const timing={asked:began,firstFrame:null,frames:[]};
+    window.__firstFireFilm=timing;
+    function finish(remember=true) {
+      if(done) return;
+      done=true; active=null;
+      cancelAnimationFrame(raf); life.abort();
+      try{video.pause();video.removeAttribute('src');video.load();}catch{}
+      if(dialog.open) dialog.close();
+      dialog.remove();
+      if(remember) rememberSeen();
+      document.getElementById('world')?.focus({preventScroll:true});
+      onExit();
+    }
+    function leaveFilm() {
+      if(fading==null&&!done){fading=performance.now();dialog.dataset.phase='leaving';}
+    }
+    function sound(on) {
+      video.muted=!on;
+      voice.setAttribute('aria-pressed',String(on));
+      dialog.dataset.sound=on?'on':'off';
+      try{localStorage.setItem(soundKey,on?'on':'off');}catch{}
+      if(on){
+        try{video.volume=0;}catch{}
+        ramp=performance.now();
+        if(video.paused&&!video.ended)video.play().catch(()=>{});
+      }
+    }
+    function tick(now) {
+      if(done) return;
+      timing.frames.push(now);
+      if(timing.frames.length>2400) timing.frames.shift();
+      if(ramp!=null){
+        const k=Math.min(1,(now-ramp)/600);
+        try{video.volume=k*(fading==null?1:1-Math.min(1,(now-fading)/(Film.fade*1000)));}catch{}
+        if(k>=1&&fading==null)ramp=null;
+      }
+      if(fading!=null){
+        const k=Math.min(1,(now-fading)/(Film.fade*1000));
+        dialog.style.opacity=String(1-k*k*(3-2*k));
+        if(!video.muted){try{video.volume=Math.max(0,1-k);}catch{}}
+        if(k>=1) return finish();
+      } else if(!started) {
+        // Nothing on screen after 6 s: go straight to the city.
+        if(now-began>6000) leaveFilm();
+      } else {
+        const end=(video.duration||Film.duration)-Film.fade;
+        if(video.ended||video.currentTime>=end) leaveFilm();
+        // A stall longer than 4 s mid-film also hands over to the city.
+        if(video.readyState<3&&!video.paused){stall=stall||now;if(now-stall>4000)leaveFilm();}
+        else stall=0;
+      }
+      raf=requestAnimationFrame(tick);
+    }
+    active=finish;
+    try {
+      document.body.append(dialog);
+      dialog.showModal();
+      watch(leave,'click',()=>finish());
+      watch(voice,'click',e=>{e.stopPropagation();sound(video.muted);});
+      watch(video,'click',()=>sound(video.muted));
+      watch(dialog,'cancel',e=>{e.preventDefault();finish();});
+      watch(document,'keydown',e=>{
+        if(e.ctrlKey||e.metaKey||e.altKey)return;
+        e.stopImmediatePropagation();
+        if(e.key==='Escape' || (e.key===' ' && e.target!==voice)){e.preventDefault();finish();}
+      },true);
+      watch(window,'popstate',()=>finish());
+      watch(window,'pagehide',()=>finish());
+      watch(document,'visibilitychange',()=>{if(document.hidden)finish();});
+      watch(motion,'change',e=>{if(e.matches)finish();});
+      watch(video,'playing',()=>{
+        if(!started){started=true;timing.firstFrame=performance.now();}
+        dialog.dataset.phase='playing';
+      });
+      watch(video,'error',()=>leaveFilm());
+      // Sound comes back on only if it was on last time and the browser allows
+      // it; otherwise the film starts muted with "Tap for sound".
+      let wantSound=false;
+      try{wantSound=localStorage.getItem(soundKey)==='on';}catch{}
+      const go=()=>video.play().catch(e=>{
+        if(e?.name==='AbortError')return;
+        if(!video.muted){video.muted=true;voice.setAttribute('aria-pressed','false');dialog.dataset.sound='off';return go();}
+        leaveFilm();
+      });
+      if(wantSound){video.muted=false;voice.setAttribute('aria-pressed','true');dialog.dataset.sound='on';}
+      else dialog.dataset.sound='off';
+      go();
+      raf=requestAnimationFrame(tick);
       return true;
     } catch {finish(false);return false;}
   }
