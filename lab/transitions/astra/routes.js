@@ -222,6 +222,12 @@
       outer:["fire",181,132,72], inner:["glass",216,80,141], gesture:"climb",
       mask:"174 72,179 67,243 82,248 92,243 98,174 81", beat:"Light off the water runs along the barrel of the tower telescope."
     },
+    odyssey: {
+      district:"harbor", title:"Odyssey", aim:[707, 178], land:[458, 191], zoom:2.7,
+      gate:[204,56,253,116,"open"], focus:[554, 354],
+      outer:["sea",231,109,139], inner:["sea",227,145,143], gesture:"orbit",
+      mask:"136 153,162 111,277 112,320 152", beat:"The gangway leads to the chart table and a reflection turns around the compass rose."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
