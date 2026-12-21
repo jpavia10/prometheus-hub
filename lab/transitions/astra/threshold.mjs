@@ -29,20 +29,51 @@ function layer(parent, css='', tag='div'){
   parent.append(el);
   return el;
 }
-function plate(parent, src, css=''){
-  const im=layer(parent,css,'img');
-  im.src=src;
-  return im;
+// 21 Dec 2026 (Claude): Joseph's S24 recording showed flat dark and brown rectangles for a few frames going in and a
+// dark screen coming out: compositor tiles the phone had not drawn yet. An <img> inside a moving, scaling layer is
+// re-drawn into tiles at every new scale, which a phone cannot finish in time at DPR 3. Each painting is now
+// decoded before the journey starts (preload) and copied once into a canvas: the GPU then only moves and scales
+// a finished texture, so there is nothing left to draw tile by tile. A picture that failed to decode keeps the
+// old <img> path. region (in the 1100 x 550 frame) copies only the part a cut-out needs.
+const decoded=new Map();
+export function preload(sources,ms=420){
+  const wait=[...new Set(sources.filter(Boolean))].filter(src=>!decoded.has(src)).map(src=>{
+    const im=new Image();im.decoding='async';im.src=src;
+    return im.decode().then(()=>{decoded.set(src,im)}).catch(()=>{});
+  });
+  return Promise.race([Promise.all(wait),new Promise(r=>setTimeout(r,ms))]);
 }
-// Keep the raster bounds of each turning object local to its silhouette.
-// The source bitmap is identical and shared. Only the crop is composited.
+export function forget(){decoded.clear()}
+function plate(parent, src, css='', region=null){
+  const im=decoded.get(src);
+  if(!im){
+    const old=layer(parent,css,'img');
+    old.src=src;
+    return old;
+  }
+  const c=layer(parent,css,'canvas');
+  const k=im.naturalWidth/1100, [x,y,w,h]=region||[0,0,1100,im.naturalHeight/k];
+  c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+  try{c.getContext('2d').drawImage(im,x*k,y*k,w*k,h*k,0,0,c.width,c.height)}catch{/* blank canvas: transparent */}
+  return c;
+}
+// The doorway cut has its own frame: its whole picture fills its box.
+function platePicture(parent,src){
+  const im=decoded.get(src);
+  if(!im){const old=layer(parent,'','img');old.src=src;return old}
+  const c=layer(parent,'','canvas');
+  c.width=im.naturalWidth;c.height=im.naturalHeight;
+  try{c.getContext('2d').drawImage(im,0,0)}catch{}
+  return c;
+}
 function cutout(parent,src,box,mask,origin,pic=null){
   const [x,y,w,h]=box;
   const shift=pair=>pair.split(' ').map((n,i)=>px(Number.parseFloat(n)-box[i])).join(' ');
   const path=mask.split(',').map(shift).join(',');
   const node=layer(parent,'left:'+px(x)+';top:'+px(y)+';width:'+px(w)+';height:'+px(h)+
     ';overflow:hidden;clip-path:polygon('+path+');transform-origin:'+shift(origin));
-  plate(node,src,'left:'+px(-x)+';top:'+px(-y)+';width:1100px;height:550px');
+  if(decoded.has(src))plate(node,src,'',box);
+  else plate(node,src,'left:'+px(-x)+';top:'+px(-y)+';width:1100px;height:550px');
   // Where a leaf crosses the doorway cut, that part is lifted from the denser picture.
   if(pic&&overlap(pic.box,box))sharp(node,pic,null,[x,y]);
   return node;
@@ -61,7 +92,7 @@ function sharp(parent,near,hole,[ox,oy]=[0,0]){
   const feather='mask-image:'+edge('90deg',x>1,x+w<1099)+','+edge('180deg',y>1,y+h<549)+
     ';-webkit-mask-composite:source-in;mask-composite:intersect;';
   const node=layer(parent,'left:'+px(x-ox)+';top:'+px(y-oy)+';width:'+px(w)+';height:'+px(h)+';overflow:hidden;'+local+feather);
-  plate(node,near.src);
+  platePicture(node,near.src);
   return node;
 }
 function folio(room,animate,inside){
@@ -178,8 +209,9 @@ function stage(move,animate,base){
   const mid=through(fx,275,near*1.02);
   // New compositor tiles can arrive in a different order. The room must
   // stay transparent behind the closed stone until the source guard lifts.
-  room.style.opacity='0';
-  animate(room,[[0,0,through(fx,275,near*startSize)],[.109,0,through(fx,275,near*startSize)],
+  // Not 0: a layer at opacity 0 is never drawn, so the room arrived with missing tiles (brown blocks on the phone).
+  room.style.opacity='.004';
+  animate(room,[[0,.004,through(fx,275,near*startSize)],[.109,.004,through(fx,275,near*startSize)],
     [.174,1,through(fx,275,near*(startSize+.01))],[.29,1,through(fx,275,near*(startSize+.02))],
     [.47,1,mid],[.65,1,through(fx,275,near*1.09)],[.96,1,roomEnd],[1,1,roomEnd]]);
   const bronze=k==='athenaeum';
@@ -260,13 +292,6 @@ export function playThreshold(bridge,plan,reduced,t0){
     if(frames.at(-1).offset<1)frames.push({...frames.at(-1),offset:1});
     return el.animate(frames,{duration,fill:'both',direction:back?'reverse':'normal'});
   }
-  const base=layer(root,'overflow:hidden');
-  base.setAttribute('aria-hidden','true');
-  if(!simple){
-    stage(move,animate,base);
-    img.style.zIndex='1';
-    img.animate([{opacity:1},{opacity:0}],{delay:42,duration:95,fill:'both'});
-  }
   if(!bridge.guided){
     const skip=layer(root,'pointer-events:auto;left:auto;top:auto;bottom:max(18px,env(safe-area-inset-bottom));right:16px;z-index:2;width:72px;height:44px;min-height:44px;display:grid;place-items:center;padding:0;border-radius:24px;border:1px solid #ffe5ba80;background:#160e0acf;color:#fff4df;font:14px system-ui','button');
     skip.textContent='Skip';skip.setAttribute('aria-label','Skip transition');
@@ -275,7 +300,22 @@ export function playThreshold(bridge,plan,reduced,t0){
   root.style.pointerEvents='auto';
   root.setAttribute('role','status');
   root.setAttribute('aria-label',back?'Returning to the entrance':'Stepping inside');
-  const out=root.animate([{opacity:1},{opacity:1,offset:simple?.32:.82},{opacity:bridge.guided&&!simple?1:0}],{duration,fill:'both'});
-  out.onfinish=()=>stop('complete');
+  // The departing picture stays up while the paintings decode (bounded), then the whole journey starts at once.
+  const begin=()=>{
+    if(signal.aborted)return;
+    const base=layer(root,'overflow:hidden');
+    base.setAttribute('aria-hidden','true');
+    root.prepend(base);
+    if(!simple){
+      stage(move,animate,base);
+      forget();
+      img.style.zIndex='1';
+      img.animate([{opacity:1},{opacity:0}],{delay:42,duration:95,fill:'both'});
+    }
+    const out=root.animate([{opacity:1},{opacity:1,offset:simple?.32:.82},{opacity:bridge.guided&&!simple?1:0}],{duration,fill:'both'});
+    out.onfinish=()=>stop('complete');
+  };
+  if(simple)begin();
+  else preload([img.src,move.other,move.near?.src]).then(begin);
   return done;
 }
