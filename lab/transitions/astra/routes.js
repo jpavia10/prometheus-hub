@@ -166,6 +166,12 @@
       outer:["paper",240,111,117], inner:["paper",227,116,122], gesture:"lift",
       mask:"221 98,239 90,277 94,269 136,216 132", beat:"The river breeze lifts the illustrated page on the lectern."
     },
+    games: {
+      district:"theatre", title:"Games", aim:[717, 376], land:[503, 348], zoom:2.9,
+      gate:[131,119,363,192,"oval"], focus:[549, 313],
+      outer:["petal",251,163,164], inner:["sun",229,133,145], gesture:"beam",
+      mask:"137 146,164 111,293 111,326 148", beat:"A reflection slides along the ranks from the ivory pieces to the ebony knight."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
