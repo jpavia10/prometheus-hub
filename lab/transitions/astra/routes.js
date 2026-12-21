@@ -5,6 +5,7 @@
   const districts = {
     "sanctum": {aim:[142, 77], land:[201, 117], zoom:3.32, outer:["stars",92,75,120]},
     "civic-forum": {aim:[694, 147], land:[426, 129], zoom:2.71, outer:["sun",218,76,125]},
+    "agora": {aim:[412, 175], land:[458, 112], zoom:2.96, outer:["brass",76,72,110]},
   };
   const rooms = {
     observatory: {
@@ -66,6 +67,12 @@
       gate:[182,66,251,173,"pair"], focus:[575, 261],
       outer:["brass",217,100,97], inner:["sun",235,107,153], gesture:"fan",
       mask:"191 98,202 74,223 62,250 65,270 81,282 107,273 132,250 149,221 149,198 130", beat:"A small solar emblem becomes a bronze sun with a traveling rim of light."
+    },
+    kairos: {
+      district:"agora", title:"Kairos", aim:[155, 143], land:[450, 292], zoom:2.8,
+      gate:[199,101,252,188,"pair"], focus:[614, 396],
+      outer:["brass",225,40,99], inner:["brass",261,121,120], gesture:"swing",
+      mask:"233 3,237 3,237 94,246 99,250 111,245 124,233 129,221 121,218 108,223 98,233 94", beat:"The sundial gives way to a single arc of the clock pendulum."
     },
   };
   globalThis.AstraRoutes = Object.freeze({
