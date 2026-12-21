@@ -47,5 +47,6 @@
   pointer-events: none; animation: ff-hint 4.6s ease-in-out both;
 }
 #first-fire[data-sound="on"] .ff-hint { display: none }
+#first-fire[data-fit="contain"] .ff-film { object-fit: contain }
 @keyframes ff-hint { 0%,12% {opacity:0} 22%,78% {opacity:1} 100% {opacity:0} }
 @media (min-width:761px), (orientation:landscape) { #first-fire .ff-hint { bottom: 28px } }

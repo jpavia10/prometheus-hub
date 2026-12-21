@@ -230,6 +230,8 @@
     const video=early || filmVideo(); early=null; initial=null;
     dialog.id='first-fire';
     dialog.dataset.mode='film';
+    // A wide screen with only the tall cut shows it whole on a dark stage, not blown up.
+    if(innerWidth>innerHeight&&!Film.cuts.wide) dialog.dataset.fit='contain';
     dialog.setAttribute('aria-label','Prometheus · The First Fire');
     dialog.innerHTML='<button type="button" autofocus class="ff-leave">Skip'+svg('<path d="M3 12h17m-6-6 6 6-6 6"/>')+'</button>'+
       '<button type="button" class="ff-audio" aria-pressed="false" aria-label="Film sound" title="Film sound">'+

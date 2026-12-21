@@ -38,7 +38,7 @@
     fade: 0.9,
     cuts: { tall: cut('9x16'), wide: null },
     // Wide screens use the 16:9 cut when there is one, otherwise the tall
-    // cut cropped to cover (the action stays in the centre of the frame).
+    // cut shown whole on a dark stage (arrival.js sets data-fit=contain).
     pick(w, h) {
       const tall = h >= w;
       return (!tall && this.cuts.wide) || this.cuts.tall;
