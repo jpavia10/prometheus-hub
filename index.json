@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "gemini-honest-sections-20261221-0604",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/50740055028",
+   "before": {
+    "ref": "main",
+    "commit": "85be2f96356b3a1954d049a7ed963e614afb890c"
+   },
+   "after": {
+    "ref": "claude/gemini-honest-content",
+    "commit": "1d1c248db52028beff7b77b27c04118eddb006b4"
+   },
+   "taken": "2026-12-21T06:10:00Z"
+  },
+  {
    "label": "gemini-honest-20261221-0551",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/50738395100",

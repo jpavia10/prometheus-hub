@@ -1,0 +1,204 @@
+{
+ "label": "main",
+ "commit": "85be2f96356b3a1954d049a7ed963e614afb890c",
+ "taken": "2026-12-21T06:07:52Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "route": "selling-form",
+   "title": "selling-form",
+   "path": "pillars/selling/",
+   "device": "desktop",
+   "file": "selling-form-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "selling-copy",
+   "title": "selling-copy",
+   "path": "pillars/selling/",
+   "device": "desktop",
+   "file": "selling-copy-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aegis-form",
+   "title": "aegis-form",
+   "path": "pillars/aegis/",
+   "device": "desktop",
+   "file": "aegis-form-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "apollo-log",
+   "title": "apollo-log",
+   "path": "pillars/apollo/",
+   "device": "desktop",
+   "file": "apollo-log-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "apollo-hydration",
+   "title": "apollo-hydration",
+   "path": "pillars/apollo/",
+   "device": "desktop",
+   "file": "apollo-hydration-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "atlas-pto",
+   "title": "atlas-pto",
+   "path": "pillars/atlas/",
+   "device": "desktop",
+   "file": "atlas-pto-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "records-templates",
+   "title": "records-templates",
+   "path": "pillars/records/",
+   "device": "desktop",
+   "file": "records-templates-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "quartermaster-cockpit",
+   "title": "quartermaster-cockpit",
+   "path": "pillars/quartermaster/",
+   "device": "desktop",
+   "file": "quartermaster-cockpit-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "privacy-cockpit",
+   "title": "privacy-cockpit",
+   "path": "pillars/privacy/",
+   "device": "desktop",
+   "file": "privacy-cockpit-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "selling-cockpit",
+   "title": "selling-cockpit",
+   "path": "pillars/selling/",
+   "device": "desktop",
+   "file": "selling-cockpit-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "selling-form",
+   "title": "selling-form",
+   "path": "pillars/selling/",
+   "device": "phone",
+   "file": "selling-form-phone.png",
+   "ready": false,
+   "errors": [
+    "step failed {\"click\": \"[name=feePct]\", \"wait\": 900, \"timeout\": 8000}: Page.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"[name=feePct]\")\n    - locator resolved to <input"
+   ]
+  },
+  {
+   "route": "selling-copy",
+   "title": "selling-copy",
+   "path": "pillars/selling/",
+   "device": "phone",
+   "file": "selling-copy-phone.png",
+   "ready": false,
+   "errors": [
+    "step failed {\"click\": \"#s-copy-box\", \"wait\": 900, \"timeout\": 8000}: Page.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"#s-copy-box\")\n    - locator resolved to <textare"
+   ]
+  },
+  {
+   "route": "aegis-form",
+   "title": "aegis-form",
+   "path": "pillars/aegis/",
+   "device": "phone",
+   "file": "aegis-form-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "apollo-log",
+   "title": "apollo-log",
+   "path": "pillars/apollo/",
+   "device": "phone",
+   "file": "apollo-log-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "apollo-hydration",
+   "title": "apollo-hydration",
+   "path": "pillars/apollo/",
+   "device": "phone",
+   "file": "apollo-hydration-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "atlas-pto",
+   "title": "atlas-pto",
+   "path": "pillars/atlas/",
+   "device": "phone",
+   "file": "atlas-pto-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "records-templates",
+   "title": "records-templates",
+   "path": "pillars/records/",
+   "device": "phone",
+   "file": "records-templates-phone.png",
+   "ready": false,
+   "errors": [
+    "step failed {\"click\": \".tpl-panel h2\", \"wait\": 900, \"timeout\": 8000}: Page.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\".tpl-panel h2\")\n    - locator resolved to <h2>20"
+   ]
+  },
+  {
+   "route": "quartermaster-cockpit",
+   "title": "quartermaster-cockpit",
+   "path": "pillars/quartermaster/",
+   "device": "phone",
+   "file": "quartermaster-cockpit-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "privacy-cockpit",
+   "title": "privacy-cockpit",
+   "path": "pillars/privacy/",
+   "device": "phone",
+   "file": "privacy-cockpit-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "selling-cockpit",
+   "title": "selling-cockpit",
+   "path": "pillars/selling/",
+   "device": "phone",
+   "file": "selling-cockpit-phone.png",
+   "ready": true,
+   "errors": []
+  }
+ ]
+}
