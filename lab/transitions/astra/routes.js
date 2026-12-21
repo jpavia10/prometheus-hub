@@ -105,6 +105,12 @@
       outer:["fire",198,52,89], inner:["brass",210,116,150], gesture:"orbit",
       mask:"142 103,154 65,177 44,208 38,231 44,245 65,252 108,243 156,223 178,193 186,162 169,144 141", beat:"Lantern light chases the spokes around the wheelwright’s bench."
     },
+    bastion: {
+      district:"hearth-district", title:"Bastion", aim:[169, 109], land:[493, 214], zoom:3.75,
+      gate:[235,68,266,146,"round"], focus:[540, 410],
+      outer:["fire",217,98,76], inner:["rain",214,72,175], gesture:"beam",
+      mask:"144 147,153 138,282 136,301 151,305 166,147 168", beat:"Storm light moves across the lookout and catches the rim of the open chest."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
