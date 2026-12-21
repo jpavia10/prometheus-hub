@@ -2,6 +2,10 @@
 
 Joseph wants a 15 to 20 s generated film as the Hub's opening, inspired by a light-burst reel he liked, made by Gemini. `?splash=film` swaps the painted arrival for one streamed `<video>` (AV1, H.264 fallback, poster, muted until a tap, Skip, city fades in at the end); reduced motion, Data Saver and slow links keep the classic arrival. The film in `art/intro/` is a labelled test clip until Gemini's lands; `tools/media/first-fire-film.sh` stitches and encodes it. Not on by default; Joseph asked for it live behind the flag (Dec 20, 10:36 PM PT) so he can try it on his phone.
 
+## [2026-12-21] Claude · Sharp doorways on phones
+
+Joseph saw blocky frames stepping into rooms on his S24. At DPR 3 the push through each doorway magnified the stored 1774 px exterior copy 4 to 12 times past its pixels while still opaque (desktop tests ran at DPR 1, about 1.5 to 5). The bridge now also keeps a denser cut of the doorway from the 8K plate and the threshold lays it over the stone and door leaves: 1.1 to 2.7 on the phone. Frames: `tools/review/interior_threshold_frames.py`, before/after stills kept in the project's review folder.
+
 ## [2026-12-21] Claude · Gemini's honest-content fixes built
 Built eight of the nine fixes the hourly Gemini loop approved on 19-20 Dec (gemini-packet-b320781.patch + selling-fee-path-followup-b320781.patch, Drive desk): invented figures, presets and sample seeds removed from Selling, Aegis, Atlas, Apollo, Records and the cockpits; WORLD-1 proof timing. Held for Joseph: the shorter phone header band (kit/prometheus.css), because it hides most of each pillar's painting on a phone; it stays on branch keep/gemini-header-band. Unit proofs 1106/0; before/after shots in review-shots.
 

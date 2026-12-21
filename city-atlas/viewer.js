@@ -51,6 +51,7 @@ function refineStill(k,base){
      if(k==='city'){original=im;im.dataset.lettered='true'}
      handles.set(k,next);next=null;frame=art[k]=im;
      base.replaceWith(im);draw(im,view);clearLettering();position();
+     if(k===active)window.__ptxPaint?.prepare(k,im); // a denser doorway cut for Step inside (bridge.js)
      $('backdrop').style.backgroundImage='url("'+im.src+'")';
    }catch{/* Retain the interactive shell. */}
    finally{next?.release()}
@@ -588,7 +589,7 @@ if(initialRoute?.entry&&window.__ptxPaint?.supports(initialRoute.pillar)){
          const full=next.image;
          full.className='plane';full.alt=im.alt;full.width=1774;full.height=887;
          full.style.cssText=im.style.cssText;full.dataset.tier='ultra';full.motionPlate=im;
-         frame=art[k]=full;im.replaceWith(full);draw(full,view);
+         frame=art[k]=full;im.replaceWith(full);draw(full,view);window.__ptxPaint.prepare(k,full);
          $('backdrop').style.backgroundImage='url("'+full.src+'")';
          position();
        }catch{/* The public preview remains usable offline. */}
