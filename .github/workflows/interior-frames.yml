@@ -24,16 +24,12 @@ jobs:
           python -m playwright install --with-deps chromium
       - uses: actions/checkout@v4
         with: { ref: main, path: base }
-      - name: Blank tiles on main
+      - name: Frames on main
         continue-on-error: true
-        run: |
-          python3 tools/review/blank_tile_probe.py --root base --out out/tiles-before-x3 --slow 3
-          python3 tools/review/blank_tile_probe.py --root base --out out/tiles-before-x6 --slow 6
-      - name: Blank tiles on this branch
+        run: python3 tools/review/interior_threshold_frames.py --root base --out out/frames-before --rooms athenaeum,mythos,hearth
+      - name: Frames on this branch
         continue-on-error: true
-        run: |
-          python3 tools/review/blank_tile_probe.py --root . --out out/tiles-after-x3 --slow 3
-          python3 tools/review/blank_tile_probe.py --root . --out out/tiles-after-x6 --slow 6
+        run: python3 tools/review/interior_threshold_frames.py --root . --out out/frames-after --rooms athenaeum,mythos,hearth
       - name: Publish
         if: always()
         run: |
