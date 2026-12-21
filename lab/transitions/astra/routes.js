@@ -203,6 +203,12 @@
       outer:["brass",367,104,106], inner:["brass",220,124,157], gesture:"wings",
       mask:"104 110,143 105,176 110,217 125,244 119,266 112,293 114,310 121,260 139,232 139,213 132,173 140", beat:"The armillary gleams and both silk wings of the mechanical bird lift."
     },
+    atlas: {
+      district:"foundry-quarter", title:"Atlas", aim:[66, 279], land:[351, 254], zoom:3.6,
+      gate:[124,55,225,133,"open"], focus:[544, 280],
+      outer:["fire",186,66,79], inner:["brass",224,115,108], gesture:"strings",
+      mask:"191 88,257 88,257 145,191 145", beat:"Sunlight moves over the blue and gold beads in the counting frame."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
