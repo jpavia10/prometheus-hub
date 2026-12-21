@@ -12,6 +12,12 @@
       outer:["stars",178,157,90], inner:["stars",229,163,166], gesture:"orbit",
       mask:"149 172,164 161,207 151,247 152,282 158,307 172,292 183,245 186,193 185,157 180", beat:"Starlight travels around the brass meridian and across the star disk."
     },
+    aether: {
+      district:"sanctum", title:"Aether", aim:[324, 265], land:[391, 355], zoom:3,
+      gate:[177,156,212,199,"right"], focus:[548, 330],
+      outer:["brass",177,55,138], inner:["rain",224,89,135], gesture:"swing",
+      mask:"223 1,226 1,227 119,237 125,242 135,238 145,225 155,211 148,207 133,211 125,222 119", beat:"Wind crosses the armillary and sets the suspended brass weight swinging."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
