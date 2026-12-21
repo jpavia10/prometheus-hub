@@ -121,10 +121,9 @@
     <section class="grid">
       <div class="glass lit span-12 docket-panel"><h2>Action Docket — Urgent Shield &amp; 30-Day Renewal Radar</h2><div id="r-plate"></div><div id="r-alerts"></div></div>
       <div class="glass span-6 tpl-panel">
-        <h2>2026 Templates &amp; 1-Tap Test Seed</h2>
+        <h2>2026 Templates &amp; Shield Export</h2>
         <div class="row-actions" id="r-tpls" style="flex-wrap:wrap;gap:6px;margin-top:8px"></div>
         <div class="row-actions" style="margin-top:10px">
-          <button class="btn small" id="r-seed-demo" type="button">Seed Sample Warranty + 5-Day TK Alert</button>
           <button class="btn quiet small" id="r-export-shield" type="button">Export Shield Summary</button>
         </div>
       </div>
@@ -159,13 +158,6 @@
       }
     }, "+ " + tpl.title.split("(")[0].trim()));
   });
-
-  $("#r-seed-demo").onclick = () => {
-    const t = day();
-    S.add("docs", { title: "Sample Appliance Extended Warranty (Synthetic)", category: "warranty", issuer: "Sample Mfg", serial: "SN-SAMPLE-2026", date: t, due: addDays(t, 22), where: "Receipt Binder #1", notes: "Covers compressor & labor" });
-    S.add("docs", { title: "TK Immunization & Physical Form (Sample Alert)", category: "school", issuer: "Sample District", serial: "TK-SAMPLE-01", date: t, due: addDays(t, 5), where: "Kitchen Folder", notes: "Inside 7-day School Shield" });
-    toast("Seeded Warranty + 5-day TK alert!"); paint();
-  };
 
   $("#r-export-shield").onclick = () => {
     const res = exportShieldSummary();
