@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-painted-thresholds-20261221-0413",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/50726496145",
+   "before": {
+    "ref": "main",
+    "commit": "5166158da160843eb95164becaa56cebf1b164a3"
+   },
+   "after": {
+    "ref": "astra/painted-thresholds",
+    "commit": "a84ddf84ef2d86afdde03135f315eef0dd6d4c9d"
+   },
+   "taken": "2026-12-21T04:17:38Z"
+  },
+  {
    "label": "astra-painted-thresholds-20261220-2342",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/50696211554",
