@@ -184,8 +184,8 @@
     root.className = 'ptx-paint';
     root.style.cssText = 'position:fixed;inset:0;overflow:hidden;contain:strict;z-index:2147483000;pointer-events:none';
     const [x,y,w] = n.bounds;
-    img.alt = ''; img.src = source;
-    img.style.cssText = 'position:absolute;max-width:none;left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+w/2+'px';
+    img.alt = ''; img.decoding = 'sync'; img.src = source;
+    img.style.cssText = 'position:absolute;max-width:none;will-change:transform;left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+w/2+'px';
     root.append(img);
     document.body.append(root);
     const ctrl = new AbortController();
@@ -210,7 +210,7 @@
     listen('storage', () => { if (locked()) stop('lock'); });
     listen('pk:lock', () => { if (locked()) stop('lock'); });
     img.onerror=()=>stop('decode');
-    const cap = setTimeout(() => stop('hard-cap'), 2150);
+    const cap = setTimeout(() => stop('hard-cap'), 2600); // 2150 before the paint hold (21 Dec)
     ctrl.signal.onabort = () => clearTimeout(cap);
     bridge.move = {...n, door:camera(door) ? door : null, other:valid(other) ? other : null, near:cut(get('near.'+id)),
       root, img, stop, signal:ctrl.signal};

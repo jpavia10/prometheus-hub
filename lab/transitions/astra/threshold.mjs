@@ -29,8 +29,13 @@ function layer(parent, css='', tag='div'){
   parent.append(el);
   return el;
 }
+// 21 Dec 2026 (Claude): Joseph's S24 recording showed flat dark and brown rectangles for a few frames going in and a
+// dark screen coming out: compositor tiles the phone had not drawn yet. Each painting is now its own layer drawn
+// once at its own size (the zoom only scales it, so it is never redrawn), and the journey waits for the paintings
+// before it lets the first picture go (see ready() in playThreshold).
 function plate(parent, src, css=''){
-  const im=layer(parent,css,'img');
+  const im=layer(parent,'will-change:transform;'+css,'img');
+  im.decoding='sync';
   im.src=src;
   return im;
 }
@@ -178,8 +183,9 @@ function stage(move,animate,base){
   const mid=through(fx,275,near*1.02);
   // New compositor tiles can arrive in a different order. The room must
   // stay transparent behind the closed stone until the source guard lifts.
-  room.style.opacity='0';
-  animate(room,[[0,0,through(fx,275,near*startSize)],[.109,0,through(fx,275,near*startSize)],
+  // Not 0: a layer at opacity 0 is never drawn, so the room arrived with missing tiles (brown blocks on the phone).
+  room.style.opacity='.004';
+  animate(room,[[0,.004,through(fx,275,near*startSize)],[.109,.004,through(fx,275,near*startSize)],
     [.174,1,through(fx,275,near*(startSize+.01))],[.29,1,through(fx,275,near*(startSize+.02))],
     [.47,1,mid],[.65,1,through(fx,275,near*1.09)],[.96,1,roomEnd],[1,1,roomEnd]]);
   const bronze=k==='athenaeum';
@@ -277,5 +283,16 @@ export function playThreshold(bridge,plan,reduced,t0){
   root.setAttribute('aria-label',back?'Returning to the entrance':'Stepping inside');
   const out=root.animate([{opacity:1},{opacity:1,offset:simple?.32:.82},{opacity:bridge.guided&&!simple?1:0}],{duration,fill:'both'});
   out.onfinish=()=>stop('complete');
+  // Hold every timed part on its first frame, with the departing picture still covering, until the paintings are
+  // decoded and the phone has had two frames to draw them. Bounded, so a slow decode only costs a short pause.
+  const timed=root.getAnimations({subtree:true}).filter(a=>a.effect?.getTiming().iterations===1);
+  if(!simple){
+    timed.forEach(a=>a.pause());
+    const pictures=[...base.querySelectorAll('img')].map(im=>im.decode().catch(()=>{}));
+    const frame=()=>new Promise(r=>requestAnimationFrame(()=>r()));
+    Promise.race([Promise.all(pictures),new Promise(r=>setTimeout(r,320))])
+      .then(frame).then(frame)
+      .then(()=>{if(!signal.aborted)timed.forEach(a=>a.play());});
+  }
   return done;
 }
