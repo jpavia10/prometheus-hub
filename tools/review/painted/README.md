@@ -1,3 +1,52 @@
+# Astra IV · Cinema and Athenaeum · 20 December 2026
+
+**Private journeys** · [Cinema](https://prometheus-painted-doors-jp19.sylade.chatgpt.site/cinema/) · [Athenaeum](https://prometheus-painted-doors-jp19.sylade.chatgpt.site/athenaeum/)
+
+**Start inside** · [The velvet circle](https://prometheus-painted-doors-jp19.sylade.chatgpt.site/cinema/?stay=1) · [The question desk](https://prometheus-painted-doors-jp19.sylade.chatgpt.site/athenaeum/?stay=1)
+
+Use **Stay inside** while travelling to stop at the room with the light still moving. **Return to city** plays the way out. Tap the scene or press Escape to skip. **Frame times** reports animation callback intervals from this device after a round trip. Nothing is sent. The Prometheus wordmark opens [interactive navigation](https://prometheus-painted-doors-jp19.sylade.chatgpt.site/?arrival=skip&transitions=astra&place=city). The guided trip preloads one route. The interactive path uses real links, which can take longer on a cold connection.
+
+**Cinema.** Follow a line of fires past the Theatre steps. Tiny incandescent fragments rise faster than the curling smoke. The dark red folds open toward a much paler light. Dust moves across the lens beam and falls out of focus close to the camera. The beam keeps playing on the painted screen until you turn back through the same curtain.
+
+**Athenaeum.** Follow a patch of sun up the Acropolis. Flecks drift across the bronze doors and turn edge-on as the doors swing away. Light from the high arches reaches the desk. Three pages lift, then the fine fibers above the binding move on their own in the light. The return folds the leaves back into the book.
+
+## Recordings and timing
+
+[Astra III and IV at 384 × 832](v4-Phone.jpg) · [1440 × 900](v4-Desktop.jpg) · [Compositor fallback at 390 × 844](../../../artifacts/screenshots/astra4/compositor.jpg) · [Guided intervals](v4-tour.json) · [Interactive trials](v4-timings.jsonl)
+
+Each pair compares the previous draft at `5978a205` on the left with IV on the right. Separate recordings and 100 ms samples accompany the review. The starts of individual moves are aligned. A shorter move or rest holds its last frame. These captures show the actual players without generated intermediate frames. Earlier comparisons with Grok are archived below.
+
+Unrecorded Chromium 131 runs on a software renderer, DPR 1, SwiftShader WebGL 2 with software compositing. Public media came from a local mirror and the test browser blocked service workers. Callback intervals below exclude rests and document loading. They measure the browser's animation clock and do not establish hardware presentation speed.
+
+| View | Guided trip | Median | p95 | Worst |
+| --- | --- | ---: | ---: | ---: |
+| 384 × 832 | Cinema | 16.7 ms | 50.0 ms | 250.0 ms |
+| 384 × 832 | Athenaeum | 16.7 ms | 50.0 ms | 166.6 ms |
+| 1440 × 900 | Cinema | 50.0 ms | 100.0 ms | 266.7 ms |
+| 1440 × 900 | Athenaeum | 66.6 ms | 116.7 ms | 266.7 ms |
+
+The 60 fps target remains open. Full motion is authored for 1.32–1.70 seconds. The longest observed guided moves took 1.82 seconds at phone size and 2.11 seconds on desktop. An earlier cold desktop trial with the entire browser renderer forced through SwiftShader reached the navigation safety cap. The cap stayed in place. GPU setup now waits for a cold page change to finish. The interactive desktop threshold uses a shorter camera move. S24 Ultra playback and Joseph's visual acceptance are pending.
+
+## Integration
+
+The two pilot IDs and the existing adapter stay behind `?transitions=astra`. No public rollout. Claude integrates after Joseph reviews. There are no changes to Titan, Midas, Continuity, the painted masters or the sound controls. The ordinary city and other destinations keep their existing atmosphere.
+
+- The compositor animates transforms and opacity over existing art. The source remains in place while the masked door is prepared. The destination stays transparent until the opening starts. A cold arrival needs no GPU initialization for the door itself.
+- The five supporting textures come from `tools/art/passage-light.cjs` with @napi-rs/canvas 0.1.100. No painting goes into the generator. They replace the previous seven pilot effect textures.
+- The optional WebGL 2 layer uses one canvas per document, one static vertex buffer and a single point draw per frame. Its target covers the emitter bounds at up to 680,000 pixels independent of the master resolution. Particles use age, drift, illumination and defocus in the painting's coordinates. If the context is unavailable the light and textured dust can still move. With reduced motion or Save-Data the pilot omits the atmosphere and uses a short fade.
+- The media and camera paths are unchanged. Cold navigation without a prepared image pair can fall back to the ordinary link. Offline playback depends on art already available on the device.
+
+## Verification
+
+- 20/20 interactive adapter checks passed on the final build. Both routes passed full, reduced, Save-Data, tap and Escape checks. Full room moves took 1.42–1.69 seconds. At 384 × 832 the four full moves each measured 16.7 ms median and 33.4 ms p95. The worst individual gap reached 300 ms.
+- Eight additional guided checks passed. Both rooms rendered at 2.75× density, released their effects when motion was disabled, reattached them on resume and loaded the sharper exterior on pause. Both remained navigable with optional effects blocked after loading the art. Reduced motion and Save-Data requested no pilot textures or particle module.
+- All 1,094 unit tests passed with no skips. Registry, service worker, JavaScript syntax and JSON checks passed.
+- Wider smoke testing at 390 × 844 still found the same invalid attribute errors in 24 unrelated local apps documented under III. The five targeted paths had no uncaught script exceptions. The isolated harness blocked outside requests. No local 404 or horizontal overflow appeared in the 45 views. The broader app checks remain open.
+
+This stays a draft on top of #136. Joseph reviews on his phone before any expansion or integration.
+
+---
+
 # Astra III · Cinema and Athenaeum · 20 December 2026
 
 **Private phone trials** · [Cinema](https://prometheus-painted-doors-jp19.sylade.chatgpt.site/cinema/) · [Athenaeum](https://prometheus-painted-doors-jp19.sylade.chatgpt.site/athenaeum/)

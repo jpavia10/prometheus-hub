@@ -44,4 +44,4 @@ Open for integration and independent art review. See docs/architecture/V41-LIVIN
 
 ### 20 December 2026 · Branch cross-reference
 
-[Astra III pilot evidence](../../tools/review/painted/README.md) belongs to draft #137. This historical board assigns no new work.
+[Astra IV pilot evidence](../../tools/review/painted/README.md) belongs to draft #137. This historical board assigns no new work.

@@ -1,3 +1,7 @@
+## [2026-12-20] Astra IV · Draft #137
+
+Cinema now carries heat from the braziers into a softly lit projection. Sunlight picks out the bronze doors and moving pages in Athenaeum. Both [pilot rooms](../tools/review/painted/README.md) keep their light and air when the camera stops. The private trial supports staying in the room. The public experience remains unchanged. Await Joseph’s phone review before integration by Claude. Physical S24 Ultra frame pacing remains unverified.
+
 ## [2026-12-20] Astra III · Draft #137
 
 Updated the two [painted pilot journeys](../tools/review/painted/README.md) with depth-separated particles, moving light and a private on-device frame report. No public rollout. Phone acceptance and the sustained 60 fps goal remain open. The review notes include the unrelated cockpit exceptions reproduced on both revisions.
