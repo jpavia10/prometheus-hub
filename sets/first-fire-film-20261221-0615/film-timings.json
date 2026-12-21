@@ -1,0 +1,50 @@
+{
+ "phone": {
+  "src": "first-fire-film-9x16.av1.webm",
+  "firstFrame_ms": 393,
+  "dialog_ms": 379,
+  "muted": true,
+  "duration": 22.813,
+  "w": 540,
+  "h": 960,
+  "skipVisible": true,
+  "soundAfterTap": "on",
+  "playback": {
+   "frames": 1372,
+   "median_ms": 16.7,
+   "p95_ms": 16.7,
+   "worst_ms": 49.9,
+   "over_50ms": 0
+  },
+  "seenRecorded": true,
+  "errors": [
+   "404 a-worlds/a/ad67812e225251a9323c891ec896955e184dd0d03c614a89c5f61ee7574aee5f.webp"
+  ],
+  "skipWorks": true,
+  "reducedMotionFilm": false
+ },
+ "desktop": {
+  "src": "first-fire-film-9x16.av1.webm",
+  "firstFrame_ms": 250,
+  "dialog_ms": 238,
+  "muted": true,
+  "duration": 22.813,
+  "w": 540,
+  "h": 960,
+  "skipVisible": true,
+  "soundAfterTap": "on",
+  "playback": {
+   "frames": 1364,
+   "median_ms": 16.7,
+   "p95_ms": 16.7,
+   "worst_ms": 83.4,
+   "over_50ms": 1
+  },
+  "seenRecorded": true,
+  "errors": [
+   "404 a-worlds/a/ad67812e225251a9323c891ec896955e184dd0d03c614a89c5f61ee7574aee5f.webp"
+  ],
+  "skipWorks": true,
+  "reducedMotionFilm": false
+ }
+}
