@@ -148,6 +148,12 @@
       outer:["sea",270,158,169], inner:["sea",223,162,157], gesture:"ripple",
       mask:"150 181,227 138,325 127,450 137,450 225,156 225", beat:"Reflected light drifts from the temple pool onto the thermal steps."
     },
+    argus: {
+      district:"old-town", title:"Argus", aim:[202, 344], land:[392, 249], zoom:3,
+      gate:[164,44,227,176,"arch"], focus:[541, 398],
+      outer:["sun",195,119,117], inner:["glass",246,165,104], gesture:"orbit",
+      mask:"251 167,251 160,264 157,276 161,274 169,267 172,258 171", beat:"A narrow glint turns on the magnifying lens over the album."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
