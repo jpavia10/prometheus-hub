@@ -1,0 +1,72 @@
+{
+ "label": "claude/gemini-coldopen-quartermaster",
+ "commit": "42ff0b2cf068efb25d13238e6f0ab98782f40ffe",
+ "taken": "2026-12-21T12:09:36Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "route": "desk",
+   "title": "Hub home (splash skipped)",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "desk-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "quartermaster-top",
+   "title": "Quartermaster",
+   "path": "pillars/quartermaster/",
+   "device": "desktop",
+   "file": "quartermaster-top-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "quartermaster-cockpit",
+   "title": "Quartermaster cockpit",
+   "path": "pillars/quartermaster/",
+   "device": "desktop",
+   "file": "quartermaster-cockpit-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "desk",
+   "title": "Hub home (splash skipped)",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "desk-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "quartermaster-top",
+   "title": "Quartermaster",
+   "path": "pillars/quartermaster/",
+   "device": "phone",
+   "file": "quartermaster-top-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "quartermaster-cockpit",
+   "title": "Quartermaster cockpit",
+   "path": "pillars/quartermaster/",
+   "device": "phone",
+   "file": "quartermaster-cockpit-phone.png",
+   "ready": true,
+   "errors": []
+  }
+ ]
+}

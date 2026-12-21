@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "gemini-qm-coldopen-20261221-1207",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/50797074666",
+   "before": {
+    "ref": "main",
+    "commit": "ee77f3b1bfdacd9d283392a2a3ec5d2ca910e17d"
+   },
+   "after": {
+    "ref": "claude/gemini-coldopen-quartermaster",
+    "commit": "42ff0b2cf068efb25d13238e6f0ab98782f40ffe"
+   },
+   "taken": "2026-12-21T12:09:36Z"
+  },
+  {
    "label": "gemini-honest-sections-20261221-0604",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/50740055028",
