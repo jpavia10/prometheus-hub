@@ -606,7 +606,6 @@ history.replaceState(historyState(),'',historyUrl());rememberRoute();
 window.addEventListener('popstate',e=>restoreHistory(deepLink?(deepLink.fromState(e.state,atlas)||deepLink.parseSearch(location.search,atlas)||{place:'city'}):e.state));
 setInterval(()=>{if(pendingHistory!==null&&!busy&&!routing){const s=pendingHistory;pendingHistory=null;restoreHistory(s)}},100);
 $('atlas-shell').inert=false;$('atlas-boot').hidden=true;
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(new URLSearchParams(location.search).get('worlds')==='preview'){
  import('./restoration.mjs').then(({attach})=>{
   restoration=attach({
@@ -676,7 +675,7 @@ if(sharedPreview){
    }).catch(()=>{ /* The original entrance and direct app stay in place. */ });
  }
 }
-const welcome=()=>{position();if(place==='city')refineStill('city',frame);if(sharedPreview)window.__ptxSceneProject?.();if(mobile()&&place==='city'&&!window.__ptxPaint)message('Swipe sideways to explore · Tap a district')};
+const welcome=()=>{position();if(place==='city')refineStill('city',frame);if(sharedPreview)window.__ptxSceneProject?.();if(mobile()&&place==='city'&&!window.__ptxPaint)message('Swipe sideways to explore · Tap a district');if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})};
 if(place!=='city'||!window.FirstFire?.play({city:frame,camera:()=>view,reduced:motion,onExit:welcome}))welcome();
 
 }catch(e){document.getElementById('atlas-status').textContent='City unavailable. Use the classic deck.';console.error('Atlas startup',e)}};
