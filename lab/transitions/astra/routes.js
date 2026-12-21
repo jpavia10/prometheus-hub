@@ -209,6 +209,12 @@
       outer:["fire",186,66,79], inner:["brass",224,115,108], gesture:"strings",
       mask:"191 88,257 88,257 145,191 145", beat:"Sunlight moves over the blue and gold beads in the counting frame."
     },
+    iris: {
+      district:"foundry-quarter", title:"Atelier", aim:[784, 67], land:[455, 243], zoom:3.1,
+      gate:[186,35,266,149,"open"], focus:[541, 235],
+      outer:["glass",226,118,134], inner:["glass",222,96,162], gesture:"beam",
+      mask:"151 41,299 41,299 138,151 138", beat:"A slant of window light reveals the harbor reflected in the painted canvas."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
