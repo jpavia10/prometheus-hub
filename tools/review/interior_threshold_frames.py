@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 ATLAS = None
 ROOMS = ["mythos", "odyssey", "kin", "athenaeum", "dionysia", "hearth"]
 SIZES = [("phone", 384, 832, 3), ("desktop", 1440, 900, 1)]
-POINTS = [0, .1, .18, .26, .34, .43, .5, .55, .6, .65, .7, .8, .9]
+POINTS = [0, .1, .18, .26, .34, .4, .46, .52, .58, .64, .7, .8, .9, .97]
 ANDROID = ("Mozilla/5.0 (Linux; Android 15; SM-S928U) AppleWebKit/537.36 (KHTML, like Gecko) "
            "Chrome/143.0.0.0 Mobile Safari/537.36")
 
@@ -58,6 +58,37 @@ def media(route):
     route.fulfill(response=route.fetch(url="https://jpavia10.github.io/prometheus-media-worlds/" + tail))
 
 
+def realtime(ctx, site, room, district, out, label):
+    # Unfrozen: the compositor's own frames while the journey plays, as the phone would show them.
+    p = ctx.new_page()
+    p.goto(site + f"?arrival=skip&light=day&place={district}&pillar={room}&entry=1&transitions=astra")
+    p.wait_for_selector(f'[data-room="{room}"]')
+    p.wait_for_function("k=>window.__ptxPaint.hasRoom(k)", arg=room)
+    p.wait_for_timeout(2500)
+    shots = []
+    cdp = ctx.new_cdp_session(p)
+    def frame(e):
+        shots.append((e["metadata"]["timestamp"], e["data"]))
+        try: cdp.send("Page.screencastFrameAck", {"sessionId": e["sessionId"]})
+        except Exception: pass
+    cdp.on("Page.screencastFrame", frame)
+    cdp.send("Page.startScreencast", {"format": "jpeg", "quality": 85, "everyNthFrame": 1})
+    p.click(f'[data-room="{room}"]')
+    p.wait_for_url("**/interiors/**")
+    cdp.send("Page.startScreencast", {"format": "jpeg", "quality": 85, "everyNthFrame": 1})
+    p.wait_for_timeout(4200)
+    cdp.send("Page.stopScreencast")
+    import base64
+    d = out / f"{label}-{room}-live"; d.mkdir(exist_ok=True)
+    t0 = shots[0][0] if shots else 0
+    names = []
+    for i, (t, data) in enumerate(shots):
+        n = f"{i:03d}-{int((t-t0)*1000):05d}ms.jpg"
+        (d / n).write_bytes(base64.b64decode(data)); names.append(n)
+    p.close()
+    return dict(frames=len(names), files=names)
+
+
 def run(browser, site, out, local):
     report = []
     for label, w, h, dpr in SIZES:
@@ -88,7 +119,7 @@ def run(browser, site, out, local):
             p.wait_for_url("**/interiors/**")
             p.wait_for_function("()=>document.querySelector('.ptx-paint')&&document.getAnimations().length>12")
             p.wait_for_timeout(60)
-            duration = p.evaluate("()=>Math.max(...document.getAnimations().filter(a=>a.effect?.target?.closest?.('.ptx-paint')&&isFinite(a.effect.getTiming().duration)).map(a=>a.effect.getTiming().duration))")
+            duration = p.evaluate("()=>Math.max(...document.getAnimations().filter(a=>a.effect?.target?.closest?.('.ptx-paint')&&a.effect.getTiming().iterations===1).map(a=>a.effect.getTiming().duration))")
             p.evaluate("()=>document.getAnimations().forEach(a=>a.pause())")
             frames = []
             for i, f in enumerate(POINTS):
@@ -98,7 +129,7 @@ def run(browser, site, out, local):
                 name = f"{label}-{room}-{i+1:02d}-t{int(f*100):02d}.jpg"
                 p.screenshot(path=str(out / name), quality=82, type="jpeg")
                 frames.append(dict(at=f, file=name, layers=p.evaluate(MEASURE)))
-            p.evaluate("()=>{document.getAnimations().forEach(a=>a.play());(window.__held||[]).forEach(f=>setTimeout(f,2150))}")
+            p.evaluate("()=>{document.getAnimations().forEach(a=>a.play())}")
             p.wait_for_function("()=>!document.querySelector('.ptx-paint')", timeout=8000)
             hand = []
             for ms in (0, 250, 700, 1500, 4000):
@@ -107,7 +138,8 @@ def run(browser, site, out, local):
                 p.screenshot(path=str(out / name), quality=82, type="jpeg")
                 hand.append(dict(ms=ms, file=name, tier=p.evaluate("()=>document.getElementById('art')?.dataset.tier||null"),
                                  natural=p.evaluate("()=>document.getElementById('art')?.naturalWidth||0")))
-            row = dict(size=label, room=room, plates=plates, durationMs=duration, frames=frames, handoff=hand, errors=errors)
+            live = realtime(ctx, site, room, district, out, label) if label == "phone" else None
+            row = dict(live=live, size=label, room=room, plates=plates, durationMs=duration, frames=frames, handoff=hand, errors=errors)
             report.append(row)
             worst = max((l["devicePerSource"] for fr in frames for l in (fr["layers"] or [])), default=None)
             print(label, room, "plates", plates, "worst device px per source px", worst, flush=True)
