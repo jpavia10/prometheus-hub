@@ -22,9 +22,11 @@ jobs:
         run: |
           pip install --quiet playwright pillow
           python -m playwright install --with-deps chromium
-      - name: Handoff on the live site
+      - uses: actions/checkout@v4
+        with: { ref: main, path: base }
+      - name: Handoff on main, served the same way
         continue-on-error: true
-        run: python3 tools/review/interior_handoff_probe.py --site https://jpavia10.github.io/prometheus-hub/ --out out/handoff --quick --rooms mythos,hearth,kin
+        run: python3 tools/review/interior_handoff_probe.py --root base --out out/handoff-before --quick --rooms mythos,hearth,kin,odyssey,forge
       - name: Handoff on this branch
         continue-on-error: true
         run: python3 tools/review/interior_handoff_probe.py --root . --out out/handoff-after --quick --rooms mythos,hearth,kin,odyssey,forge
