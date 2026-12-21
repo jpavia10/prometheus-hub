@@ -1,0 +1,44 @@
+name: first-fire-film
+# The opt-in First Fire film (?splash=film): real Chromium screenshots at phone (384x832) and desktop size, frame
+# timings, Skip and reduced-motion checks, and the painted arrival at the same moments for before/after.
+# Shots go to the review-shots branch under sets/first-fire-film-<time>/ (never main, so no redeploy).
+on:
+  push:
+    branches: ["claude/first-fire-film"]
+    paths: ["city-atlas/first-fire/**", "art/intro/first-fire-film-*", "tools/review/first_fire_film.py", ".github/workflows/first-fire-film.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: visual-review-publish
+  cancel-in-progress: false
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Browser
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+      - name: Shoot the film and the painted arrival
+        run: python3 tools/review/first_fire_film.py --site . --out out --classic
+      - uses: actions/upload-artifact@v4
+        with: { name: "first-fire-film", path: out }
+      - name: Publish to review-shots
+        run: |
+          set -e
+          L="first-fire-film-$(date -u +%Y%m%d-%H%M)"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            rm -rf pub; git clone -q --depth 1 --branch review-shots "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pub
+            mkdir -p "pub/sets/$L"; cp -r out/* "pub/sets/$L/"; echo "${{ github.sha }}" > "pub/sets/$L/commit.txt"
+            cd pub; git add -A; git commit -q -m "first fire film shots: $L ($(echo ${{ github.sha }} | cut -c1-7))"
+            if git push -q origin HEAD:review-shots; then exit 0; fi
+            cd ..; sleep $((i * 5))
+          done
+          exit 1
