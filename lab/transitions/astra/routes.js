@@ -61,6 +61,12 @@
       outer:["petal",221,99,143], inner:["glass",224,117,105], gesture:"orbit",
       mask:"213 124,214 108,221 100,230 101,234 115,233 127,224 134", beat:"The blue garden gate swings inward and light circles the inner knocker."
     },
+    aegis: {
+      district:"civic-forum", title:"Aegis", aim:[117, 315], land:[437, 199], zoom:3.5,
+      gate:[182,66,251,173,"pair"], focus:[575, 261],
+      outer:["brass",217,100,97], inner:["sun",235,107,153], gesture:"fan",
+      mask:"191 98,202 74,223 62,250 65,270 81,282 107,273 132,250 149,221 149,198 130", beat:"A small solar emblem becomes a bronze sun with a traveling rim of light."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
