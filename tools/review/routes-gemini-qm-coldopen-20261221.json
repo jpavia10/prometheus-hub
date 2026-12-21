@@ -1,0 +1,30 @@
+[
+ {
+  "id": "desk",
+  "path": "index.html?arrival=skip",
+  "wait": "body",
+  "settle": 5000,
+  "title": "Hub home (splash skipped)"
+ },
+ {
+  "id": "quartermaster-top",
+  "path": "pillars/quartermaster/",
+  "wait": "body",
+  "settle": 3500,
+  "title": "Quartermaster"
+ },
+ {
+  "id": "quartermaster-cockpit",
+  "path": "pillars/quartermaster/",
+  "wait": "body",
+  "settle": 3500,
+  "title": "Quartermaster cockpit",
+  "steps": [
+   {
+    "click": "canvas.pk-cp-cv",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ }
+]

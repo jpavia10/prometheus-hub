@@ -1,3 +1,6 @@
+## [2026-12-21] Claude · Two more Gemini fixes built
+Built the two fixes the hourly Gemini loop adopted overnight (Drive desk): the hub's service worker now registers after First Fire hands over (cold-open-sw-defer-a701b94.patch), and Quartermaster's cockpit shows only real queued stops instead of an invented four-stop run and "+$54.97" verdict (quartermaster-cockpit-honesty-2a9af73.patch, empty-state line shortened for a phone). Unit proofs 1116/0.
+
 ## [2026-12-21] Claude · First Fire film slot (live behind ?splash=film)
 
 Joseph wants a 15 to 20 s generated film as the Hub's opening, inspired by a light-burst reel he liked, made by Gemini. `?splash=film` swaps the painted arrival for one streamed `<video>` (AV1, H.264 fallback, poster, muted until a tap, Skip, city fades in at the end); reduced motion, Data Saver and slow links keep the classic arrival. The film in `art/intro/` is a labelled test clip until Gemini's lands; `tools/media/first-fire-film.sh` stitches and encodes it. Not on by default; Joseph asked for it live behind the flag (Dec 20, 10:36 PM PT) so he can try it on his phone.
