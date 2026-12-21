@@ -86,6 +86,12 @@
       outer:["sun",185,95,99], inner:["brass",224,125,122], gesture:"climb",
       mask:"196 135,254 133,241 143,240 202,204 203,204 146", beat:"A cut of afternoon sun climbs the carved laurel on the rostrum."
     },
+    selling: {
+      district:"agora", title:"Marketplace", aim:[694, 311], land:[478, 254], zoom:2.4,
+      gate:[174,75,299,152,"oval"], focus:[549, 265],
+      outer:["brass",239,119,112], inner:["brass",224,106,124], gesture:"balance",
+      mask:"155 140,175 95,217 89,224 76,234 89,272 94,294 142,281 151,266 152,249 144,266 99,181 99,204 143,187 152,168 153", beat:"The market scales settle under the awning with one last tilt."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
