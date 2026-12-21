@@ -49,6 +49,12 @@
       outer:["fire",260,88,92], inner:["brass",255,153,167], gesture:"orbit",
       mask:"151 158,176 145,240 132,291 135,350 145,376 157,372 170,293 181,210 178,158 169", beat:"Torchlight along the bronze door rolls over the ridges of the relief map."
     },
+    records: {
+      district:"civic-forum", title:"Records", aim:[172, 215], land:[468, 240], zoom:2.9,
+      gate:[175,41,285,183,"arch"], focus:[539, 317],
+      outer:["fire",232,66,81], inner:["paper",219,132,110], gesture:"lift",
+      mask:"188 122,212 116,236 116,247 128,226 135,201 136", beat:"A draft down the arcade lifts the top sheet in the open drawer."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
