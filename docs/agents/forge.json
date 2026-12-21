@@ -1,8 +1,8 @@
 {
- "built": "2026-12-20T13:47:53Z",
- "checked": "2026-12-21T04:41:07Z",
+ "built": "2026-12-21T12:06:32Z",
+ "checked": "2026-12-21T12:06:32Z",
  "version": 2,
- "today": "2026-12-20",
+ "today": "2026-12-21",
  "sources": {
   "queues": {
    "read": 41,
@@ -24,8 +24,8 @@
  },
  "totals": {
   "todo": 41,
-  "late": 14,
-  "due7": 21,
+  "late": 16,
+  "due7": 20,
   "delivered": 3,
   "queued": 17,
   "withdrawn": 174,
@@ -35,7 +35,7 @@
   "Gemini": {
    "todo": 15,
    "late": 4,
-   "due7": 10,
+   "due7": 11,
    "delivered": 0,
    "queued": 9,
    "done7": 2,
@@ -142,8 +142,8 @@
   },
   "ChatGPT": {
    "todo": 7,
-   "late": 4,
-   "due7": 3,
+   "late": 5,
+   "due7": 2,
    "delivered": 0,
    "queued": 2,
    "done7": 0,
@@ -178,8 +178,8 @@
   },
   "Carbon": {
    "todo": 3,
-   "late": 0,
-   "due7": 2,
+   "late": 1,
+   "due7": 1,
    "delivered": 0,
    "queued": 0,
    "done7": 0,
@@ -21214,7 +21214,7 @@
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/docs/agents/QUEUE_chatgpt.md"
    },
-   "late": false
+   "late": true
   },
   {
    "ai": "Astra",
@@ -30099,7 +30099,7 @@
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/foundry/docs/agents/QUEUE_carbon.md"
    },
-   "late": false
+   "late": true
   },
   {
    "ai": "Gemini",
