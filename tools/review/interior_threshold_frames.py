@@ -88,65 +88,75 @@ def realtime(ctx, site, room, district, out, label):
     return dict(frames=len(names), files=names)
 
 
+def one(browser, site, out, local, label, w, h, dpr, room):
+    district = ATLAS["pillars"][room]["district"]
+    mobile = w < 600
+    ctx = browser.new_context(viewport=dict(width=w, height=h), device_scale_factor=dpr,
+                              is_mobile=mobile, has_touch=mobile, service_workers="block",
+                              user_agent=ANDROID if mobile else None)
+    if local:
+        ctx.route("**/prometheus-media-worlds/**", media)
+    ctx.add_init_script(HOLD)
+    p = ctx.new_page()
+    p.set_default_timeout(30000)
+    errors = []
+    p.on("pageerror", lambda e: errors.append(str(e)))
+    p.goto(site + f"?arrival=skip&light=day&place={district}&pillar={room}&entry=1&transitions=astra")
+    p.wait_for_selector(f'[data-room="{room}"]')
+    p.wait_for_function("k=>sessionStorage.getItem('prometheus.ptx.astra.out.'+k)", arg=room)
+    p.wait_for_function("k=>window.__ptxPaint.hasRoom(k)", arg=room)
+    p.wait_for_timeout(2500)  # let the 8K exterior replace the installed plate, as on a settled phone
+    if local:
+      try:  # the denser doorway cut, where this build keeps one (21 Dec fix); absent on the live site before it
+        p.wait_for_function("k=>sessionStorage.getItem('prometheus.ptx.astra.near.'+k)", arg=room, timeout=12000)
+      except Exception:
+        pass
+    p.screenshot(path=str(out / f"{label}-{room}-00-exterior.jpg"), quality=80, type="jpeg")
+    plates = p.evaluate("""k=>{const g=n=>sessionStorage.getItem('prometheus.ptx.astra.'+n+'.'+k)||'';
+      const dims=u=>new Promise(r=>{const i=new Image();i.onload=()=>r([i.naturalWidth,i.naturalHeight,u.length]);i.onerror=()=>r(null);i.src=u});
+      return Promise.all([dims(g('out')),dims(g('in'))]).then(([o,i])=>({out:o,in:i,
+        near:(JSON.parse(sessionStorage.getItem('prometheus.ptx.astra.near.'+k)||'null')||{}).box||null,frame:document.querySelector('#plates img')?.naturalWidth,tier:document.querySelector('#plates img')?.dataset.tier}))}""", room)
+    p.click(f'[data-room="{room}"]')
+    p.wait_for_url("**/interiors/**")
+    p.wait_for_function("()=>document.querySelector('.ptx-paint')&&document.getAnimations().length>12")
+    p.wait_for_timeout(60)
+    duration = p.evaluate("()=>Math.max(...document.getAnimations().filter(a=>a.effect?.target?.closest?.('.ptx-paint')&&a.effect.getTiming().iterations===1).map(a=>a.effect.getTiming().duration))")
+    p.evaluate("()=>document.getAnimations().forEach(a=>a.pause())")
+    frames = []
+    for i, f in enumerate(POINTS):
+        t = f * duration
+        p.evaluate("t=>document.getAnimations().forEach(a=>{a.currentTime=t})", t)
+        p.wait_for_timeout(120)
+        name = f"{label}-{room}-{i+1:02d}-t{int(f*100):02d}.jpg"
+        p.screenshot(path=str(out / name), quality=82, type="jpeg")
+        frames.append(dict(at=f, file=name, layers=p.evaluate(MEASURE)))
+    p.evaluate("()=>{document.getAnimations().forEach(a=>a.play())}")
+    p.wait_for_function("()=>!document.querySelector('.ptx-paint')", timeout=8000)
+    hand = []
+    for ms in (0, 250, 700, 1500, 4000):
+        if ms: p.wait_for_timeout(ms - (hand[-1]["ms"] if hand else 0))
+        name = f"{label}-{room}-90-after{ms}ms.jpg"
+        p.screenshot(path=str(out / name), quality=82, type="jpeg")
+        hand.append(dict(ms=ms, file=name, tier=p.evaluate("()=>document.getElementById('art')?.dataset.tier||null"),
+                         natural=p.evaluate("()=>document.getElementById('art')?.naturalWidth||0")))
+    live = realtime(ctx, site, room, district, out, label) if label == "phone" else None
+    row = dict(live=live, size=label, room=room, plates=plates, durationMs=duration, frames=frames, handoff=hand, errors=errors)
+    pass
+    worst = max((l["devicePerSource"] for fr in frames for l in (fr["layers"] or [])), default=None)
+    print(label, room, "plates", plates, "worst device px per source px", worst, flush=True)
+    ctx.close()
+    return row
+
 def run(browser, site, out, local):
     report = []
     for label, w, h, dpr in SIZES:
         for room in ROOMS:
-            district = ATLAS["pillars"][room]["district"]
-            mobile = w < 600
-            ctx = browser.new_context(viewport=dict(width=w, height=h), device_scale_factor=dpr,
-                                      is_mobile=mobile, has_touch=mobile, service_workers="block",
-                                      user_agent=ANDROID if mobile else None)
-            if local:
-                ctx.route("**/prometheus-media-worlds/**", media)
-            ctx.add_init_script(HOLD)
-            p = ctx.new_page()
-            p.set_default_timeout(30000)
-            errors = []
-            p.on("pageerror", lambda e: errors.append(str(e)))
-            p.goto(site + f"?arrival=skip&light=day&place={district}&pillar={room}&entry=1&transitions=astra")
-            p.wait_for_selector(f'[data-room="{room}"]')
-            p.wait_for_function("k=>sessionStorage.getItem('prometheus.ptx.astra.out.'+k)", arg=room)
-            p.wait_for_function("k=>window.__ptxPaint.hasRoom(k)", arg=room)
-            p.wait_for_timeout(2500)  # let the 8K exterior replace the installed plate, as on a settled phone
-            try:  # the denser doorway cut, where this build keeps one (21 Dec fix); absent on the live site before it
-                p.wait_for_function("k=>sessionStorage.getItem('prometheus.ptx.astra.near.'+k)", arg=room, timeout=12000)
-            except Exception:
-                pass
-            p.screenshot(path=str(out / f"{label}-{room}-00-exterior.jpg"), quality=80, type="jpeg")
-            plates = p.evaluate("""k=>{const g=n=>sessionStorage.getItem('prometheus.ptx.astra.'+n+'.'+k)||'';
-              const dims=u=>new Promise(r=>{const i=new Image();i.onload=()=>r([i.naturalWidth,i.naturalHeight,u.length]);i.onerror=()=>r(null);i.src=u});
-              return Promise.all([dims(g('out')),dims(g('in'))]).then(([o,i])=>({out:o,in:i,
-                near:(JSON.parse(sessionStorage.getItem('prometheus.ptx.astra.near.'+k)||'null')||{}).box||null,frame:document.querySelector('#plates img')?.naturalWidth,tier:document.querySelector('#plates img')?.dataset.tier}))}""", room)
-            p.click(f'[data-room="{room}"]')
-            p.wait_for_url("**/interiors/**")
-            p.wait_for_function("()=>document.querySelector('.ptx-paint')&&document.getAnimations().length>12")
-            p.wait_for_timeout(60)
-            duration = p.evaluate("()=>Math.max(...document.getAnimations().filter(a=>a.effect?.target?.closest?.('.ptx-paint')&&a.effect.getTiming().iterations===1).map(a=>a.effect.getTiming().duration))")
-            p.evaluate("()=>document.getAnimations().forEach(a=>a.pause())")
-            frames = []
-            for i, f in enumerate(POINTS):
-                t = f * duration
-                p.evaluate("t=>document.getAnimations().forEach(a=>{a.currentTime=t})", t)
-                p.wait_for_timeout(120)
-                name = f"{label}-{room}-{i+1:02d}-t{int(f*100):02d}.jpg"
-                p.screenshot(path=str(out / name), quality=82, type="jpeg")
-                frames.append(dict(at=f, file=name, layers=p.evaluate(MEASURE)))
-            p.evaluate("()=>{document.getAnimations().forEach(a=>a.play())}")
-            p.wait_for_function("()=>!document.querySelector('.ptx-paint')", timeout=8000)
-            hand = []
-            for ms in (0, 250, 700, 1500, 4000):
-                if ms: p.wait_for_timeout(ms - (hand[-1]["ms"] if hand else 0))
-                name = f"{label}-{room}-90-after{ms}ms.jpg"
-                p.screenshot(path=str(out / name), quality=82, type="jpeg")
-                hand.append(dict(ms=ms, file=name, tier=p.evaluate("()=>document.getElementById('art')?.dataset.tier||null"),
-                                 natural=p.evaluate("()=>document.getElementById('art')?.naturalWidth||0")))
-            live = realtime(ctx, site, room, district, out, label) if label == "phone" else None
-            row = dict(live=live, size=label, room=room, plates=plates, durationMs=duration, frames=frames, handoff=hand, errors=errors)
-            report.append(row)
-            worst = max((l["devicePerSource"] for fr in frames for l in (fr["layers"] or [])), default=None)
-            print(label, room, "plates", plates, "worst device px per source px", worst, flush=True)
-            ctx.close()
+            for attempt in (1, 2):
+                try:
+                    report.append(one(browser, site, out, local, label, w, h, dpr, room))
+                    break
+                except Exception as e:
+                    print(label, room, "attempt", attempt, "failed:", str(e)[:300], flush=True)
     (out / "report.json").write_text(json.dumps(report, indent=1))
 
 

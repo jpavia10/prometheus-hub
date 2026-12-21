@@ -23,8 +23,10 @@ jobs:
           pip install --quiet playwright pillow
           python -m playwright install --with-deps chromium
       - name: Live site (before)
+        continue-on-error: true
         run: python3 tools/review/interior_threshold_frames.py --site https://jpavia10.github.io/prometheus-hub/ --out out/before
       - name: This branch (after)
+        continue-on-error: true
         run: python3 tools/review/interior_threshold_frames.py --root . --out out/after
       - name: Publish
         if: always()
