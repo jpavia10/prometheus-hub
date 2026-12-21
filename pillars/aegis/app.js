@@ -169,21 +169,32 @@
     sec.innerHTML = `<h2>California FAIR Plan + DIC Wildfire Split-Policy Modeler</h2>
       <p class="stat-s">Models mountain WUI split coverage: CA FAIR Plan (fire, lightning, smoke) paired with a Difference-in-Conditions (DIC) wraparound policy (water damage, personal liability, theft).</p>
       <div class="form" style="margin-top:8px">
-        <label class="f">Rebuild Target (USD)<input id="agf-need" type="number" step="5000" value="550000"></label>
-        <label class="f">FAIR Dwelling Limit<input id="agf-fair" type="number" step="5000" value="500000"></label>
-        <label class="f">DIC Liability Limit<input id="agf-dic" type="number" step="25000" value="300000"></label>
-        <label class="f">Wildfire Deductible (pct)<input id="agf-ded" type="number" step="0.5" value="2"></label>
+        <label class="f">Rebuild Target (USD)<input id="agf-need" type="number" min="0" step="5000" placeholder="Enter rebuild estimate"></label>
+        <label class="f">FAIR Dwelling Limit<input id="agf-fair" type="number" min="0" step="5000" placeholder="From FAIR declarations"></label>
+        <label class="f">DIC Liability Limit<input id="agf-dic" type="number" min="0" step="25000" placeholder="Optional DIC limit"></label>
+        <label class="f">Wildfire Deductible (pct)<input id="agf-ded" type="number" min="0" step="0.5" placeholder="Optional %"></label>
       </div>
       <div id="agf-out" class="stat-s" style="margin-top:8px"></div>`;
     host.appendChild(sec);
     function upd() {
-      const need = Math.max(0, +$("#agf-need").value || 0);
-      const fair = Math.max(0, +$("#agf-fair").value || 0);
-      const dic = Math.max(0, +$("#agf-dic").value || 0);
-      const pct = Math.max(0, +$("#agf-ded").value || 0);
+      const needRaw = $("#agf-need").value.trim();
+      const fairRaw = $("#agf-fair").value.trim();
+      if (!needRaw || !fairRaw) {
+        $("#agf-out").innerHTML = `<span class="pill">No coverage recorded yet</span> · Enter your rebuild target and FAIR dwelling limit above to model a gap.`;
+        return;
+      }
+      const need = Math.max(0, +needRaw || 0);
+      const fair = Math.max(0, +fairRaw || 0);
+      const dicRaw = $("#agf-dic").value.trim();
+      const pctRaw = $("#agf-ded").value.trim();
       const gap = Math.max(0, need - fair);
-      const dedAmt = Math.round(fair * (pct / 100));
-      $("#agf-out").innerHTML = `<span class="pill${gap > 0 ? " soon" : ""}">${gap > 0 ? "Rebuild Gap: " + PK.money(gap) : "Rebuild Fully Covered"}</span> · Out-of-pocket wildfire deductible: <b>${PK.money(dedAmt)}</b> (${pct} pct of FAIR dwelling) · DIC wrap liability: <b>${PK.money(dic)}</b>.`;
+      const parts = [`<span class="pill${gap > 0 ? " soon" : ""}">${gap > 0 ? "Rebuild Gap: " + PK.money(gap) : "Rebuild Fully Covered"}</span>`];
+      if (pctRaw) {
+        const pct = Math.max(0, +pctRaw || 0);
+        parts.push(`Out-of-pocket wildfire deductible: <b>${PK.money(Math.round(fair * (pct / 100)))}</b> (${pct} pct of FAIR dwelling)`);
+      }
+      if (dicRaw) parts.push(`DIC wrap liability: <b>${PK.money(Math.max(0, +dicRaw || 0))}</b>`);
+      $("#agf-out").innerHTML = parts.join(" · ") + ".";
     }
     ["agf-need", "agf-fair", "agf-dic", "agf-ded"].forEach((id) => $("#" + id).addEventListener("input", upd));
     upd();

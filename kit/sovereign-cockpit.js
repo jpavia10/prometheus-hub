@@ -177,7 +177,6 @@
 
   /* 3. ATLAS: PTO Accrual vs Cap Ceiling Curve */
   function buildAtlas() {
-    var pto = readJson("prometheus.atlas.pto", null) || { hours: 48, accrue: 4.62, cap: 160 };
     var vacDays = 3;
     var cv = h("canvas.pk-cp-cv", { style: "height:158px", "aria-label": "Atlas 26-pay-period PTO accrual curve against cap ceiling" });
     var note = h("p.pk-cp-readout");
@@ -192,7 +191,23 @@
       var m = prepCanvas(cv, 158); if (!m.g) return;
       var g = m.g, W = m.w, H = m.h;
       g.clearRect(0, 0, W, H);
-      var cap = Number(pto.cap || 160), startH = Number(pto.hours || 48), acc = Number(pto.accrue || 4.62);
+      var pto = readJson("prometheus.atlas.pto", null);
+      var startH = pto && pto.hours !== null && pto.hours !== "" ? Number(pto.hours) : NaN;
+      var acc = pto && pto.accrue !== null && pto.accrue !== "" ? Number(pto.accrue) : NaN;
+      var cap = pto && pto.cap !== null && pto.cap !== "" ? Number(pto.cap) : NaN;
+      var hasPto = Number.isFinite(startH) && Number.isFinite(acc) && acc > 0 && Number.isFinite(cap) && cap > 0;
+      vRange.disabled = !hasPto;
+      if (!hasPto) {
+        g.strokeStyle = "rgba(255,255,255,0.14)"; g.setLineDash([4, 4]);
+        g.beginPath(); g.roundRect(16, 26, W - 32, H - 52, 8); g.stroke(); g.setLineDash([]);
+        g.font = "600 12px Outfit, sans-serif"; g.fillStyle = "#e8f2ff"; g.textAlign = "center";
+        g.fillText("No PTO balance saved yet", W / 2, H / 2 - 6);
+        g.font = "400 10.5px Outfit, sans-serif"; g.fillStyle = "rgba(218, 230, 248, 0.72)";
+        g.fillText("Save hours, accrual & cap in Time off", W / 2, H / 2 + 14);
+        g.textAlign = "left";
+        note.textContent = "Enter your banked PTO hours, accrual per payday, and employer cap in the Time off form below to plot your 26-cycle forecast.";
+        return;
+      }
       var padL = 16, padR = 16, pw = W - padL - padR, topY = 24, ph = 114;
       /* Cap ceiling line */
       g.strokeStyle = "#f2a7a7"; g.setLineDash([4, 4]);
@@ -243,12 +258,24 @@
       g.clearRect(0, 0, W, H);
       var hearth = readJson("prometheus.hearth.summary", null) || {};
       var aegis = readJson("prometheus.aegis.summary", null) || {};
-      var contents = Number(hearth.contentsValue || 42000) * (1 + surge / 100);
-      var cover = Number(aegis.contentsCoverage || 50000);
+      var baseContents = Number(hearth.contentsValue || aegis.contentsWorth || 0);
+      var cover = Number(aegis.contentsCoverage || 0);
+      var bx = 16, bw = W - 32;
+      if (!(baseContents > 0 && cover > 0)) {
+        g.font = "600 11px Outfit, sans-serif"; g.fillStyle = "rgba(232,239,252,0.85)";
+        g.fillText("NO COVERAGE RECORDED YET", bx, 46, bw);
+        g.fillStyle = "rgba(255,255,255,0.08)"; g.beginPath(); g.roundRect(bx, 58, bw, 18, 9); g.fill();
+        g.font = "500 11px Outfit, sans-serif"; g.fillStyle = "rgba(232,239,252,0.68)";
+        var missing = !cover && !baseContents ? "Add a home policy limit in Aegis and contents in Hearth."
+          : (!cover ? "Add Coverage C (personal-property limit) to your home policy in Aegis."
+          : "Record your household contents total in Hearth.");
+        g.fillText(missing, bx, 104, bw);
+        note.textContent = "No coverage recorded yet on this device. " + missing;
+        return;
+      }
+      var contents = baseContents * (1 + surge / 100);
       var ratio = Math.min(1.25, contents / Math.max(1, cover));
       var ok = contents <= cover;
-
-      var bx = 16, bw = W - 32;
       g.font = "600 11px Outfit, sans-serif"; g.fillStyle = "rgba(232,239,252,0.85)";
       g.fillText("STRESS-TESTED CONTENTS (" + surge + "% SURGE): $" + Math.round(contents).toLocaleString() + " vs $" + Math.round(cover).toLocaleString() + " LIMIT", bx, 34);
       g.fillStyle = "rgba(255,255,255,0.08)"; g.beginPath(); g.roundRect(bx, 46, bw, 18, 9); g.fill();
@@ -319,34 +346,49 @@
     return sec;
   }
 
-  /* 6. PRIVACY: 4-Layer Sovereign Footprint Shield */
+  /* 6. PRIVACY: Sovereign Footprint Shield (S24 Hardening & CA DROP) */
   function buildPrivacy() {
-    var cv = h("canvas.pk-cp-cv", { style: "height:164px", "aria-label": "4-layer sovereign privacy shield" });
-    var note = h("p.pk-cp-readout", "Concentric defense layers read directly from your local broker ledger, S24 checklist, and bureau freeze state.");
+    var cv = h("canvas.pk-cp-cv", { style: "height:164px", "aria-label": "Sovereign privacy shield" });
+    var note = h("p.pk-cp-readout", "Concentric defense layers read directly from your local S24 checklist and CA DROP status.");
     function draw() {
       var m = prepCanvas(cv, 164); if (!m.g) return;
       var g = m.g, W = m.w, H = m.h;
       g.clearRect(0, 0, W, H);
-      var s24 = Object.keys(readJson("prometheus.privacy.s24Checks", {}) || {}).length;
-      var freezes = Object.values(readJson("prometheus.privacy.creditFreeze", {}) || {}).filter(Boolean).length;
+      var s24Map = readJson("prometheus.privacy.s24", {}) || {};
+      var s24 = Object.values(s24Map).filter(Boolean).length;
+      var drop = readJson("prometheus.privacy.drop", null);
+      var dropStatus = drop && drop.status ? String(drop.status) : "not submitted";
+      var hasPrivacy = s24 > 0 || dropStatus !== "not submitted";
+      if (!hasPrivacy) {
+        g.strokeStyle = "rgba(255,255,255,0.14)"; g.setLineDash([4, 4]);
+        g.beginPath(); g.roundRect(16, 26, W - 32, H - 52, 8); g.stroke(); g.setLineDash([]);
+        g.font = "600 12px Outfit, sans-serif"; g.fillStyle = "#e8f2ff"; g.textAlign = "center";
+        g.fillText("No privacy checks saved yet", W / 2, H / 2 - 6);
+        g.font = "400 10.5px Outfit, sans-serif"; g.fillStyle = "rgba(218, 230, 248, 0.72)";
+        g.fillText("Log CA DROP or S24 checks below", W / 2, H / 2 + 14);
+        g.textAlign = "left";
+        note.textContent = "Update your CA DROP status or Galaxy S24 hardening checklist below to populate the defense rings.";
+        return;
+      }
       var layers = [
-        { lbl: "Credit Bureaus Frozen", pct: freezes ? freezes / 3 : 0.67, val: (freezes || 2) + "/3", col: "#9fe6c2" },
-        { lbl: "Galaxy S24 Hardening", pct: Math.min(1, (s24 || 18) / 50), val: (s24 || 18) + "/50", col: "#9fd4e6" },
-        { lbl: "CA DROP + Broker Removals", pct: 0.74, val: "Active", col: "#c9b8ea" }
+        { lbl: "Galaxy S24 Hardening", pct: Math.min(1, s24 / 50), val: s24 + "/50", col: "#9fd4e6" },
+        { lbl: "CA DROP Status", pct: dropStatus === "complete" ? 1 : (dropStatus === "submitted" || dropStatus === "processing" ? 0.5 : 0), val: dropStatus, col: "#c9b8ea" }
       ];
       var cx = 80, cy = H / 2;
       layers.forEach(function (ly, i) {
-        var r = 62 - i * 17;
+        var r = 56 - i * 20;
         g.strokeStyle = "rgba(255,255,255,0.08)"; g.lineWidth = 10; g.lineCap = "round";
         g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
-        g.strokeStyle = ly.col;
-        g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.1, ly.pct)); g.stroke();
+        if (ly.pct > 0) {
+          g.strokeStyle = ly.col;
+          g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.06, ly.pct)); g.stroke();
+        }
         g.font = "600 11px Outfit, sans-serif"; g.fillStyle = ly.col;
-        g.fillText("● " + ly.lbl + ": " + ly.val, 164, 46 + i * 38);
+        g.fillText("● " + ly.lbl + ": " + ly.val, 164, 66 + i * 40);
       });
     }
     var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Privacy Sovereign Defense Shield" },
-      h("div.pk-cp-head", h("span.pk-cp-kicker", "Footprint Shield · Credit Freeze, S24 & Broker Armor"), h("span.pk-cp-live", "CA DROP Ready")),
+      h("div.pk-cp-head", h("span.pk-cp-kicker", "Footprint Shield · S24 & CA DROP Armor"), h("span.pk-cp-live", "CA DROP Ready")),
       cv, note
     );
     window.addEventListener("resize", draw, { passive: true });

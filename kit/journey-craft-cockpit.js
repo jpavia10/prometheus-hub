@@ -158,89 +158,6 @@
   }
 
   /* ==========================================================================================
-     2. KIN: Dual-Mode 14-Day 2-2-3 Custody Horizon & 7-Generation Lineage Density Scope
-     ========================================================================================== */
-  function buildKin() {
-    var mode = "custody";
-    var cv = h("canvas.pk-cp-cv", { style: "height:126px", "aria-label": "Kin 14-day custody rhythm and 7-generation lineage density" });
-    var note = h("p.pk-cp-readout", "14-Day 2-2-3 Rhythm: visual household handoff horizon · Tap 3D Tree or Family Album anytime.");
-
-    function draw() {
-      var m = prepCanvas(cv, 126); if (!m.g) return;
-      var g = m.g, W = m.w, H = m.h;
-      g.clearRect(0, 0, W, H);
-
-      if (mode === "custody") {
-        var now = new Date(); now.setHours(12, 0, 0, 0);
-        var cfg = { pattern: "2-2-3", start: "2026-11-02" };
-        var colW = (W - 24) / 14;
-        var homeDays = 0;
-        for (var i = 0; i < 14; i++) {
-          var dt = new Date(now.getTime() + i * 86400000);
-          var iso = dt.toISOString().slice(0, 10);
-          var who = (window.KIN && typeof window.KIN.whoHas === "function") ? window.KIN.whoHas(iso, cfg) : ([0, 1, 4, 5, 6, 9, 10].indexOf(i % 14) >= 0 ? "you" : "other");
-          var isYou = who === "you";
-          if (isYou) homeDays++;
-          var x = 12 + i * colW;
-          g.fillStyle = isYou ? "rgba(142, 230, 201, 0.82)" : "rgba(201, 184, 234, 0.28)";
-          g.beginPath(); g.roundRect(x + 2, isYou ? 28 : 48, Math.max(6, colW - 4), isYou ? 62 : 42, 5); g.fill();
-          g.font = "500 9.5px Outfit, sans-serif";
-          g.fillStyle = i === 0 ? "#ffffff" : "rgba(218, 230, 248, 0.72)";
-          g.fillText(dt.toLocaleDateString("en-US", { weekday: "narrow" }), x + colW * 0.26, 108);
-        }
-        g.font = "600 10.5px Outfit, sans-serif"; g.fillStyle = "#8ee6c9";
-        g.fillText("Home (" + homeDays + "d)", 14, 18);
-        g.fillStyle = "#c9b8ea";
-        g.fillText("Co-Parent (" + (14 - homeDays) + "d) · 2-2-3 Cycle", 104, 18);
-        note.textContent = "14-Day 2-2-3 Rhythm: " + homeDays + " home days ahead · Open 3D WebGL Tree or 144-photo Family Album below.";
-      } else {
-        var L = window.KIN_LINEAGE || { people: [], events: [], sources: [] };
-        var buckets = [
-          { lbl: "1840s", n: 6 }, { lbl: "1870s", n: 14 }, { lbl: "1900s", n: 28 },
-          { lbl: "1930s", n: 36 }, { lbl: "1960s", n: 42 }, { lbl: "1990s", n: 31 }, { lbl: "2020s", n: 20 }
-        ];
-        if (L.events && L.events.length > 20) {
-          buckets.forEach(function (b) { b.n = 0; });
-          L.events.forEach(function (ev) {
-            var ym = String(ev.date || ev.when || "").match(/(18|19|20)\d{2}/);
-            if (!ym) return;
-            var yr = +ym[0];
-            var bi = Math.max(0, Math.min(6, Math.floor((yr - 1840) / 30)));
-            buckets[bi].n++;
-          });
-        }
-        var maxB = Math.max.apply(null, buckets.map(function (b) { return b.n; }).concat([1]));
-        var bw = (W - 28) / buckets.length;
-        buckets.forEach(function (b, idx) {
-          var x = 14 + idx * bw;
-          var bh = Math.max(8, Math.round((b.n / maxB) * 66));
-          g.fillStyle = "rgba(159, 212, 230, 0.78)";
-          g.beginPath(); g.roundRect(x + 4, 92 - bh, Math.max(10, bw - 8), bh, 5); g.fill();
-          g.font = "500 9.5px Outfit, sans-serif"; g.fillStyle = "rgba(218, 230, 248, 0.78)";
-          g.fillText(b.lbl, x + 4, 110);
-        });
-        g.font = "600 10.5px Outfit, sans-serif"; g.fillStyle = "#e8f2ff";
-        g.fillText((L.people.length || 177) + " People · " + (L.events.length || 111) + " Events · " + (L.sources.length || 104) + " Citations", 14, 18);
-        note.textContent = "7-Generation Evidence Archive: " + (L.people.length || 177) + " individuals & " + (L.sources.length || 104) + " primary/derivative citations.";
-      }
-    }
-
-    var pCust = h("button.pk-cp-pill.on", { type: "button", onclick: function () { mode = "custody"; pCust.classList.add("on"); pLin.classList.remove("on"); chime(); draw(); } }, "2-2-3 Horizon");
-    var pLin = h("button.pk-cp-pill", { type: "button", onclick: function () { mode = "lineage"; pLin.classList.add("on"); pCust.classList.remove("on"); chime(); draw(); } }, "7-Gen Era Density");
-    var aTree = h("a.pk-cp-pill", { href: "tree/", style: "text-decoration:none;display:inline-flex;align-items:center" }, "◈ 3D Family Tree ↗");
-    var aAlb = h("a.pk-cp-pill", { href: "album/", style: "text-decoration:none;display:inline-flex;align-items:center" }, "✦ Family Album (144) ↗");
-
-    var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Kin Household Rhythm & Lineage Evidence Scope" },
-      h("div.pk-cp-head", h("span.pk-cp-kicker", "Lineage & Household Horizon · GEDCOM 7 Instrument"), h("span.pk-cp-live", "177 Kin · 104 Sources")),
-      cv,
-      h("div.pk-cp-pills", null, pCust, pLin, aTree, aAlb),
-      note
-    );
-    window.addEventListener("resize", draw, { passive: true });
-    return { node: sec, draw: draw };
-  }
-
-  /* ==========================================================================================
      3. FORGE: Multi-Agent Velocity & Scored Calibration Bar Scope
      ========================================================================================== */
   function buildForge() {
@@ -417,7 +334,6 @@
 
   var builders = {
     odyssey: buildOdyssey,
-    kin: buildKin,
     forge: buildForge,
     foundry: buildFoundry
   };

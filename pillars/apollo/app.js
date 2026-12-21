@@ -35,10 +35,8 @@
       <div class="glass span-4"><h2>This Week vs Targets</h2><div id="a-goalbars"></div></div>
 
       <div class="glass span-12">
-        <h2>Log a Day — 1-Tap Quick-Fill</h2>
+        <h2>Log a Day — Quick Actions</h2>
         <div class="row-actions" style="flex-wrap:wrap;gap:8px;margin:8px 0 12px">
-          <button class="btn small" id="aq-peak" type="button">Peak Day (8h · 10k · 45m · 165g P)</button>
-          <button class="btn quiet small" id="aq-recov" type="button">Recovery Day (8.5h · 6k · 150g P)</button>
           <button class="btn quiet small" id="aq-copy" type="button">Carry Forward Yesterday</button>
           <button class="btn quiet small" id="aq-water" type="button">+2 Cups Water</button>
           <button class="btn quiet small" id="aq-steps" type="button">+2,000 Steps</button>
@@ -242,20 +240,6 @@
   }
   F.addEventListener("submit", (e) => { e.preventDefault(); saveForm(); });
 
-  $("#aq-peak").onclick = () => {
-    const lastW = lastN(days(), "weight", 30).slice(-1)[0]?.y;
-    if (lastW && !F.weight.value) F.weight.value = lastW;
-    F.sleep.value = 8; F.steps.value = 10000; F.train.value = 45; F.calories.value = 2250; F.protein.value = 165; F.water.value = 10; F.mood.value = 5;
-    F.what.value = F.what.value || "Peak training + clean nutrition";
-    saveForm("Peak Day saved");
-  };
-  $("#aq-recov").onclick = () => {
-    const lastW = lastN(days(), "weight", 30).slice(-1)[0]?.y;
-    if (lastW && !F.weight.value) F.weight.value = lastW;
-    F.sleep.value = 8.5; F.steps.value = 6000; F.train.value = 20; F.protein.value = 150; F.water.value = 8; F.mood.value = 4;
-    F.what.value = F.what.value || "Mobility & active recovery";
-    saveForm("Recovery Day saved");
-  };
   $("#aq-copy").onclick = () => {
     const d = days(), prev = Object.keys(d).filter((k) => k < F.date.value).sort().reverse()[0];
     if (!prev) { toast("No earlier day to copy"); return; }
@@ -310,19 +294,37 @@
     sec.innerHTML = `<h2>High-Elevation Hydration &amp; Zone-2 Aerobic Target</h2>
       <p class="stat-s">Dry air above 4,000 ft increases respiratory water loss (~16 oz/day baseline); pair hydration with Karvonen/Maffetone Zone-2 aerobic pacing.</p>
       <div class="form" style="margin-top:8px">
-        <label class="f">Body Weight (lb)<input id="apa-wt" type="number" min="80" max="400" value="180"></label>
-        <label class="f">Training (min)<input id="apa-min" type="number" min="0" max="300" value="45"></label>
-        <label class="f">Age (yrs)<input id="apa-age" type="number" min="15" max="95" value="36"></label>
+        <label class="f">Body Weight (lb)<input id="apa-wt" type="number" min="80" max="400" placeholder="lb"></label>
+        <label class="f">Training (min)<input id="apa-min" type="number" min="0" max="300" placeholder="min"></label>
+        <label class="f">Age (yrs)<input id="apa-age" type="number" min="15" max="95" placeholder="yrs"></label>
       </div>
       <div id="apa-out" class="stat-s" style="margin-top:8px"></div>`;
     host.appendChild(sec);
+    const d0 = days();
+    const dates = Object.keys(d0).sort().reverse();
+    const lastWt = dates.map((k) => d0[k]?.weight).find((v) => v != null && Number.isFinite(+v));
+    const lastTrain = dates.map((k) => d0[k]?.train).find((v) => v != null && Number.isFinite(+v));
+    if (lastWt != null) $("#apa-wt").value = lastWt;
+    if (lastTrain != null) $("#apa-min").value = lastTrain;
     function upd() {
-      const wt = Math.max(80, +$("#apa-wt").value || 180);
-      const mins = Math.max(0, +$("#apa-min").value || 0);
-      const age = Math.max(15, +$("#apa-age").value || 36);
-      const oz = Math.round(wt * 0.5) + Math.round((mins / 30) * 12) + 16;
-      const z2Hi = 180 - age, z2Lo = z2Hi - 10;
-      $("#apa-out").innerHTML = `<span class="pill">Hydration: ${oz} oz / day (${(oz * 0.0296).toFixed(1)} L)</span> incl. +16 oz mountain altitude buffer · <span class="pill">Zone-2 Aerobic Band: ${z2Lo}–${z2Hi} bpm</span>`;
+      const wtRaw = $("#apa-wt").value.trim(), minRaw = $("#apa-min").value.trim(), ageRaw = $("#apa-age").value.trim();
+      const wt = wtRaw !== "" && Number.isFinite(+wtRaw) && +wtRaw >= 80 ? +wtRaw : null;
+      const mins = minRaw !== "" && Number.isFinite(+minRaw) && +minRaw >= 0 ? +minRaw : 0;
+      const age = ageRaw !== "" && Number.isFinite(+ageRaw) && +ageRaw >= 15 && +ageRaw <= 95 ? +ageRaw : null;
+      const parts = [];
+      if (wt != null) {
+        const oz = Math.round(wt * 0.5) + Math.round((mins / 30) * 12) + 16;
+        parts.push(`<span class="pill">Hydration: ${oz} oz / day (${(oz * 0.0296).toFixed(1)} L)</span> incl. +16 oz mountain altitude buffer`);
+      }
+      if (age != null) {
+        const z2Hi = 180 - age, z2Lo = z2Hi - 10;
+        parts.push(`<span class="pill">Zone-2 Aerobic Band: ${z2Lo}–${z2Hi} bpm</span>`);
+      }
+      if (!parts.length) {
+        $("#apa-out").textContent = "Enter your body weight and age above (or log a day in Apollo) to calculate altitude hydration and Zone-2 heart-rate targets.";
+        return;
+      }
+      $("#apa-out").innerHTML = parts.join(" · ");
     }
     ["apa-wt", "apa-min", "apa-age"].forEach((id) => $("#" + id).addEventListener("input", upd));
     upd();

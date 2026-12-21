@@ -49,7 +49,7 @@
           <label class="f wide">Title<input name="title" required maxlength="120" placeholder="Sony A6000 Kit, Garmin Watch…"></label>
           <label class="f">Batch<input name="batch" maxlength="30" placeholder="MLT-004"></label>
           <label class="f">List price $<input name="price" type="number" step="0.01" min="0" required></label>
-          <label class="f">Fee %<input name="feePct" type="number" step="0.05" min="0" value="10"></label>
+          <label class="f">Fee %<input name="feePct" type="number" step="0.05" min="0" placeholder="%" required></label>
           <label class="f">Per-order fee $<input name="feeFixed" type="number" step="0.01" min="0" value="0"></label>
           <label class="f wide">Platform preset (Nov 2026)<select id="s-fee-preset"></select></label>
           <label class="f">Est. shipping $<input name="shipEst" type="number" step="0.01" min="0" value="0"></label>
@@ -62,7 +62,7 @@
 
       <div class="glass span-6"><h2>FB Marketplace "Shipping-Only" Copy Generator</h2>
         <p class="sub">Click "FB Copy" on any item below or preview here to copy clean buyer-ready text.</p>
-        <textarea id="s-copy-box" rows="6" readonly aria-label="Listing text for Facebook Marketplace" style="width:100%;margin-bottom:8px"></textarea>
+        <textarea id="s-copy-box" rows="6" readonly aria-label="Listing text for Facebook Marketplace" placeholder="Tap &quot;FB Copy&quot; on any item below to generate shipping-only listing text." style="width:100%;margin-bottom:8px"></textarea>
         <div class="row-actions"><button class="btn small" id="s-copy-btn" type="button">Copy Listing Text</button></div>
       </div>
 
@@ -70,8 +70,8 @@
       <div class="glass span-6"><h2>Shipping Supplies Low-Stock Watch</h2>
         <form class="form" id="s-sup-form">
           <label class="f">Supply item<input name="name" required maxlength="50" placeholder="Bubble mailers #2, 12x9 boxes"></label>
-          <label class="f">On hand<input name="qty" type="number" min="0" value="12" required></label>
-          <label class="f">Reorder min<input name="min" type="number" min="1" value="5" required></label>
+          <label class="f">On hand<input name="qty" type="number" min="0" placeholder="qty" required></label>
+          <label class="f">Reorder min<input name="min" type="number" min="1" placeholder="qty" required></label>
           <button class="btn small" type="submit">Save supply</button>
         </form>
         <div id="s-sup-list" style="margin-top:8px"></div>
@@ -83,9 +83,10 @@
   function buildFbCopy(title, price) {
     return `${title} — $${Number(price || 0).toFixed(2)}\n\n• Clean, tested & ready to ship in protective packaging\n• SHIPPING ONLY (Tracked USPS/UPS within 1 business day — no local meetup)\n• Checkout directly via Buy Now / Platform Pay for buyer protection\n• Smoke-free mountain home · bundle offers welcome`;
   }
-  $("#s-copy-box").value = buildFbCopy("Featured Item", 75);
   $("#s-copy-btn").onclick = async () => {
-    try { await navigator.clipboard.writeText($("#s-copy-box").value); toast("Copied shipping-only listing copy!"); }
+    const text = $("#s-copy-box").value;
+    if (!text.trim()) { toast('Tap "FB Copy" on an item first'); return; }
+    try { await navigator.clipboard.writeText(text); toast("Copied shipping-only listing copy!"); }
     catch (_) { $("#s-copy-box").select(); document.execCommand("copy"); toast("Copied text!"); }
   };
 
@@ -93,16 +94,23 @@
     $("#s-fee-preset").innerHTML = `<option value="">Custom fee</option>` + presets.map((p, i) => `<option value="${i}">${esc(p.label)}</option>`).join("");
   }
   function updatePreview() {
-    const f = $("#s-form"), price = +f.price.value || 0, feePct = +f.feePct.value || 0, feeFixed = +f.feeFixed.value || 0, ship = +f.shipEst.value || 0, pack = +f.packaging.value || 0;
+    const f = $("#s-form"), price = +f.price.value || 0, feePct = SELLING.parseFeePct(f.feePct.value), feeFixed = +f.feeFixed.value || 0, ship = +f.shipEst.value || 0, pack = +f.packaging.value || 0;
     const ruleKey = f.dataset.rule || "";
-    const estFee = ruleKey && SELLING.FEES[ruleKey] ? SELLING.feeFor(SELLING.FEES[ruleKey], price) : Math.round(((price + ship) * (feePct / 100) + feeFixed) * 100) / 100;
-    const net = Math.round((price - estFee - ship - pack) * 100) / 100;
+    const hasRule = Boolean(ruleKey && SELLING.FEES[ruleKey]);
     if (!(price > 0)) { $("#s-preview").innerHTML = ""; return; }
     const rows = Object.entries(SELLING.FEES).map(([k, r]) => {
       const fee = SELLING.feeFor(r, price), n = Math.round((price - fee - ship - pack) * 100) / 100;
       return `<tr${k === ruleKey ? " class=\"sel\"" : ""}><td><a href="${r.url}" target="_blank" rel="noopener">${esc(r.label)}</a></td><td>${money(fee)}</td><td class="${n >= 0 ? "up" : "down"}">${money(n)}</td></tr>`;
     }).join("");
-    $("#s-preview").innerHTML = `Projected fee: <b>${money(estFee)}</b> · Projected net: <b class="${net >= 0 ? "up" : "down"}">${money(net)}</b>
+    let headline;
+    if (hasRule || feePct !== null) {
+      const estFee = hasRule ? SELLING.feeFor(SELLING.FEES[ruleKey], price) : Math.round(((price + ship) * (feePct / 100) + feeFixed) * 100) / 100;
+      const net = Math.round((price - estFee - ship - pack) * 100) / 100;
+      headline = `Projected fee: <b>${money(estFee)}</b> · Projected net: <b class="${net >= 0 ? "up" : "down"}">${money(net)}</b>`;
+    } else {
+      headline = `Projected fee: <b>—</b> · Enter a Fee % or pick a platform preset to estimate net.`;
+    }
+    $("#s-preview").innerHTML = `${headline}
       <table class="fee-cmp"><thead><tr><th>Platform (Nov 2026 schedule)</th><th>Fee</th><th>Net</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
@@ -148,11 +156,12 @@
     const completed = list.filter((it) => it.soldPrice != null);
     let predSum = 0, realSum = 0;
     const dRows = completed.slice(0, 6).map((it) => {
-      const p = it.feeRule ? SELLING.net({ price: it.price, feeRule: it.feeRule, shipping: it.shipEst, packaging: it.packaging }).net : SELLING.net({ price: it.price, feePct: it.feePct, shipping: it.shipEst, packaging: it.packaging }).net - (+it.feeFixed || 0);
+      const pRaw = it.feeRule ? SELLING.net({ price: it.price, feeRule: it.feeRule, shipping: it.shipEst, packaging: it.packaging }).net : SELLING.net({ price: it.price, feePct: it.feePct, shipping: it.shipEst, packaging: it.packaging }).net;
+      const p = pRaw != null ? (it.feeRule ? pRaw : pRaw - (+it.feeFixed || 0)) : null;
       const r = SELLING.net({ price: it.soldPrice, fee: it.feeActual, shipping: it.shipActual, packaging: it.packagingActual ?? it.packaging }).net;
-      predSum += p; realSum += r;
-      const diff = r - p;
-      return `<div class="kv"><span>${esc(it.title)}</span><b>${money(r)} <small class="${diff >= 0 ? "up" : "down"}">(${diff >= 0 ? "+" : ""}${money(diff)})</small></b></div>`;
+      if (p != null && r != null) { predSum += p; realSum += r; }
+      const diff = p != null && r != null ? r - p : null;
+      return `<div class="kv"><span>${esc(it.title)}</span><b>${r != null ? money(r) : "—"}${diff != null ? ` <small class="${diff >= 0 ? "up" : "down"}">(${diff >= 0 ? "+" : ""}${money(diff)})</small>` : ""}</b></div>`;
     });
     $("#s-drift").innerHTML = completed.length
       ? dRows.join("") + `<div class="kv"><span>Net estimation accuracy (${completed.length} closed)</span><b class="${realSum - predSum >= 0 ? "up" : "down"}">${realSum - predSum >= 0 ? "+" : ""}${money(realSum - predSum)}</b></div>`
@@ -171,7 +180,7 @@
     const sups = S.list("supplies"), supEl = $("#s-sup-list"); supEl.innerHTML = "";
     if (!sups.length) supEl.innerHTML = `<p class="empty">No shipping supplies tracked yet.</p>`;
     else sups.forEach((sp) => {
-      const low = (+sp.qty || 0) <= (+sp.min || 5);
+      const low = Number.isFinite(+sp.min) && +sp.min >= 1 && sp.qty != null && sp.qty !== "" && Number.isFinite(+sp.qty) && +sp.qty <= +sp.min;
       supEl.append(h("div.kv", null,
         h("span", null, h("b", { className: low ? "down" : "" }, sp.name), low ? " [LOW STOCK]" : ""),
         h("span.row-actions", null,
@@ -189,7 +198,7 @@
       const k = (it.batch || "Unbatched").trim() || "Unbatched";
       if (!byBatch[k]) byBatch[k] = { count: 0, gross: 0, net: 0 };
       const r = it.soldPrice != null ? SELLING.net({ price: it.soldPrice, fee: it.feeActual, shipping: it.shipActual, packaging: it.packagingActual ?? it.packaging }) : SELLING.net({ price: it.price, feePct: it.feePct, feeRule: it.feeRule, shipping: it.shipEst, packaging: it.packaging });
-      byBatch[k].count++; byBatch[k].gross += +(it.soldPrice != null ? it.soldPrice : it.price) || 0; byBatch[k].net += r.net - (+it.feeFixed || 0);
+      byBatch[k].count++; byBatch[k].gross += +(it.soldPrice != null ? it.soldPrice : it.price) || 0; if (r.net != null) byBatch[k].net += r.net - (+it.feeFixed || 0);
     }
     const batchRows = Object.entries(byBatch).map(([k, v]) => `<div class="kv"><span><b>${esc(k)}</b> (${v.count} items · ${money(v.gross)})</span><b>${money(v.net)} net</b></div>`);
     const bTotals = Object.values(byBatch).reduce((a, v) => ({ count: a.count + v.count, gross: a.gross + v.gross, net: a.net + v.net }), { count: 0, gross: 0, net: 0 });
@@ -200,11 +209,12 @@
     const el = $("#s-list"); if (!list.length) { el.innerHTML = `<p class="empty">Nothing staged yet.</p>`; return; }
     el.innerHTML = "";
     for (const it of list) {
-      const pred = it.feeRule ? SELLING.net({ price: it.price, feeRule: it.feeRule, shipping: it.shipEst, packaging: it.packaging }).net : SELLING.net({ price: it.price, feePct: it.feePct, shipping: it.shipEst, packaging: it.packaging }).net - (+it.feeFixed || 0);
+      const predRaw = it.feeRule ? SELLING.net({ price: it.price, feeRule: it.feeRule, shipping: it.shipEst, packaging: it.packaging }).net : SELLING.net({ price: it.price, feePct: it.feePct, shipping: it.shipEst, packaging: it.packaging }).net;
+      const pred = predRaw != null ? (it.feeRule ? predRaw : predRaw - (+it.feeFixed || 0)) : null;
       const real = it.soldPrice != null ? SELLING.net({ price: it.soldPrice, fee: it.feeActual, shipping: it.shipActual, packaging: it.packagingActual ?? it.packaging }) : null;
       el.append(h("div.item", null,
         h("h3", null, h("span.t", null, it.title), h("span.stage st-" + it.stage, null, it.stage)),
-        h("div.stat-s", null, `${it.batch ? it.batch + " · " : ""}list ${money(it.price)} · est net ${money(pred)}${real ? ` · actual ${money(real.net)}` : ""}${it.tracking ? ` · ${it.tracking}` : ""}${it.busRecorded ? " · on bus" : ""}`),
+        h("div.stat-s", null, `${it.batch ? it.batch + " · " : ""}list ${money(it.price)} · est net ${pred != null ? money(pred) : "—"}${real && real.net != null ? ` · actual ${money(real.net)}` : ""}${it.tracking ? ` · ${it.tracking}` : ""}${it.busRecorded ? " · on bus" : ""}`),
         h("div.row-actions", { style: "margin-top:6px" },
           h("button.btn.quiet.small", { type: "button", onclick: () => { $("#s-copy-box").value = buildFbCopy(it.title, it.price); toast("Generated FB copy above"); } }, "FB Copy"),
           SELLING.nextStage(it.stage) ? h("button.btn.quiet.small", { type: "button", onclick: () => advance(it, SELLING.nextStage(it.stage)) }, `→ ${SELLING.nextStage(it.stage)}`) : null,
@@ -262,16 +272,21 @@
     }));
   }
 
-  $("#s-fee-preset").addEventListener("change", (e) => { const p = presets[+e.target.value]; const f = $("#s-form"); if (!p) { delete f.dataset.rule; updatePreview(); return; } f.feePct.value = p.pct; f.feeFixed.value = p.fixed; if (p.rule) f.dataset.rule = p.rule; else delete f.dataset.rule; updatePreview(); });
+  $("#s-fee-preset").addEventListener("change", (e) => { const raw = e.target.value; const p = raw === "" ? null : presets[Number(raw)]; const f = $("#s-form"); if (!p) { delete f.dataset.rule; updatePreview(); return; } f.feePct.value = p.pct; f.feeFixed.value = p.fixed; if (p.rule) f.dataset.rule = p.rule; else delete f.dataset.rule; updatePreview(); });
   ["price", "feePct", "feeFixed", "shipEst", "packaging"].forEach((k) => $("#s-form")[k].addEventListener("input", updatePreview));
   $("#s-form").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
-    S.add("items", { date: day(), title: f.title.value.trim(), batch: f.batch.value.trim(), price: +f.price.value || 0, feePct: +f.feePct.value || 0, feeFixed: +f.feeFixed.value || 0, feeRule: f.dataset.rule || undefined, shipEst: +f.shipEst.value || 0, packaging: +f.packaging.value || 0, stage: "staged" });
-    f.reset(); f.feePct.value = 10; f.feeFixed.value = 0; delete f.dataset.rule; updatePreview(); toast("Staged"); paint();
+    const ruleKey = f.dataset.rule && SELLING.FEES[f.dataset.rule] ? f.dataset.rule : undefined;
+    const feePct = SELLING.parseFeePct(f.feePct.value);
+    if (!ruleKey && feePct === null) { toast("Enter a Fee % or pick a platform preset"); return; }
+    S.add("items", { date: day(), title: f.title.value.trim(), batch: f.batch.value.trim(), price: +f.price.value || 0, feePct: feePct !== null ? feePct : SELLING.FEES[ruleKey].pct, feeFixed: +f.feeFixed.value || 0, feeRule: ruleKey, shipEst: +f.shipEst.value || 0, packaging: +f.packaging.value || 0, stage: "staged" });
+    f.reset(); delete f.dataset.rule; updatePreview(); toast("Staged"); paint();
   });
   $("#s-sup-form").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
-    S.add("supplies", { name: f.name.value.trim(), qty: +f.qty.value || 0, min: +f.min.value || 5 });
+    const qty = f.qty.valueAsNumber, min = f.min.valueAsNumber;
+    if (!f.name.value.trim() || !Number.isInteger(qty) || qty < 0 || !Number.isInteger(min) || min < 1) return;
+    S.add("supplies", { name: f.name.value.trim(), qty, min });
     f.reset(); toast("Supply added"); paint();
   });
 
@@ -298,26 +313,41 @@
     sec.innerHTML = `<h2>4-Platform Fee Comparator &amp; Dimensional Weight Check</h2>
       <p class="stat-s">Compare net proceeds across eBay, Mercari, Poshmark, and Local Pickup, and check whether parcel box dimensions trigger USPS/UPS 166-divisor dimensional billing.</p>
       <div class="form" style="margin-top:8px">
-        <label class="f">Ask Price<input id="sc-p" type="number" step="1" value="85"></label>
-        <label class="f">Ship Cost<input id="sc-sh" type="number" step="0.5" value="8.5"></label>
-        <label class="f">Box L×W×H (in)<input id="sc-dim" type="text" value="14x10x6"></label>
-        <label class="f">Scale Wt (lb)<input id="sc-lb" type="number" step="0.25" value="2.5"></label>
+        <label class="f">Ask Price<input id="sc-p" type="number" min="0" step="1" placeholder="$"></label>
+        <label class="f">Ship Cost<input id="sc-sh" type="number" min="0" step="0.5" placeholder="$"></label>
+        <label class="f">Box L×W×H (in)<input id="sc-dim" type="text" placeholder="L×W×H in"></label>
+        <label class="f">Scale Wt (lb)<input id="sc-lb" type="number" min="0.25" step="0.25" placeholder="lb"></label>
       </div>
       <div id="sc-out" style="margin-top:10px"></div>`;
     host.appendChild(sec);
     function upd() {
-      const p = Math.max(0, +$("#sc-p").value || 0), sh = Math.max(0, +$("#sc-sh").value || 0);
-      const dims = String($("#sc-dim").value || "12x10x6").split(/[x×* ]+/i).map((x) => Math.max(1, +x || 1));
-      const dimLb = Math.ceil(((dims[0] || 12) * (dims[1] || 10) * (dims[2] || 6)) / 166);
-      const actLb = Math.max(0.25, +$("#sc-lb").value || 1);
-      const billLb = Math.max(Math.ceil(actLb), dimLb);
+      const pRaw = $("#sc-p").value.trim(), shRaw = $("#sc-sh").value.trim();
+      const p = pRaw !== "" && Number.isFinite(+pRaw) && +pRaw > 0 ? +pRaw : null;
+      const sh = shRaw !== "" && Number.isFinite(+shRaw) && +shRaw >= 0 ? +shRaw : 0;
+      if (p == null) {
+        $("#sc-out").innerHTML = `<p class="stat-s">Enter an ask price above to compare net proceeds across Local Pickup, Mercari, eBay, and Poshmark (add box dimensions and scale weight to check dimensional billing).</p>`;
+        return;
+      }
+      const dims = String($("#sc-dim").value || "").trim().split(/[x×* ]+/i).map(Number).filter((n) => Number.isFinite(n) && n > 0);
+      const dimLb = dims.length === 3 ? Math.ceil((dims[0] * dims[1] * dims[2]) / 166) : null;
+      const lbRaw = $("#sc-lb").value.trim();
+      const actLb = lbRaw !== "" && Number.isFinite(+lbRaw) && +lbRaw > 0 ? +lbRaw : null;
+      let wtLine = "";
+      if (dimLb != null && actLb != null) {
+        const billLb = Math.max(Math.ceil(actLb), dimLb);
+        wtLine = `<div class="stat-s" style="margin-bottom:6px"><span class="pill${dimLb > Math.ceil(actLb) ? " soon" : ""}">Billable Wt: ${billLb} lb</span> (Scale ${actLb} lb vs Dim ${dimLb} lb)</div>`;
+      } else if (dimLb != null) {
+        wtLine = `<div class="stat-s" style="margin-bottom:6px"><span class="pill">Dim Wt: ${dimLb} lb</span> (enter scale weight to compare)</div>`;
+      } else if (actLb != null) {
+        wtLine = `<div class="stat-s" style="margin-bottom:6px"><span class="pill">Scale Wt: ${actLb} lb</span> (enter L×W×H to check dim weight)</div>`;
+      }
       const rows = [
         ["Local Pickup (Cash)", 0, p],
         ["Mercari", +(p * 0.10).toFixed(2), +(p * 0.90 - sh).toFixed(2)],
         ["eBay Standard", +(p * 0.136 + (p > 10 ? 0.4 : 0.3)).toFixed(2), +(p - (p * 0.136 + (p > 10 ? 0.4 : 0.3)) - sh).toFixed(2)],
         ["Poshmark", +(p < 15 ? 2.95 : p * 0.20).toFixed(2), +(p - (p < 15 ? 2.95 : p * 0.20) - sh).toFixed(2)]
       ].sort((a, b) => b[2] - a[2]);
-      $("#sc-out").innerHTML = `<div class="stat-s" style="margin-bottom:6px"><span class="pill${dimLb > Math.ceil(actLb) ? " soon" : ""}">Billable Wt: ${billLb} lb</span> (Scale ${actLb} lb vs Dim ${dimLb} lb)</div>` +
+      $("#sc-out").innerHTML = wtLine +
         rows.map(([n, fee, net], i) => `<div class="kv"><span>${i === 0 ? "<b>" + n + " (Best Net)</b>" : n} · fee ${money(fee)}</span><b>${money(net)} net</b></div>`).join("");
     }
     ["sc-p", "sc-sh", "sc-dim", "sc-lb"].forEach((id) => $("#" + id).addEventListener("input", upd));

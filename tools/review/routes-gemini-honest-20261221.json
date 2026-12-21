@@ -1,0 +1,86 @@
+[
+ {
+  "id": "selling",
+  "path": "pillars/selling/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "Selling"
+ },
+ {
+  "id": "aegis",
+  "path": "pillars/aegis/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "Aegis"
+ },
+ {
+  "id": "apollo",
+  "path": "pillars/apollo/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "Apollo"
+ },
+ {
+  "id": "atlas",
+  "path": "pillars/atlas/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "Atlas"
+ },
+ {
+  "id": "records",
+  "path": "pillars/records/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "Records"
+ },
+ {
+  "id": "hearth",
+  "path": "pillars/hearth/",
+  "wait": "body",
+  "settle": 4000,
+  "title": "Hearth"
+ },
+ {
+  "id": "quartermaster",
+  "path": "pillars/quartermaster/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "Quartermaster"
+ },
+ {
+  "id": "garage",
+  "path": "pillars/garage/",
+  "wait": "body",
+  "settle": 4000,
+  "title": "Garage"
+ },
+ {
+  "id": "hermes",
+  "path": "pillars/hermes/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "Hermes"
+ },
+ {
+  "id": "observatory",
+  "path": "pillars/observatory/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "Observatory"
+ },
+ {
+  "id": "odyssey",
+  "path": "pillars/odyssey/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "Odyssey"
+ },
+ {
+  "id": "kin",
+  "path": "pillars/kin/",
+  "wait": "body",
+  "settle": 3000,
+  "title": "Kin"
+ }
+]
