@@ -88,4 +88,45 @@ test('visiting every door keeps one tab-local pair and preserves unrelated stora
   const before=[...storage];
   for(const k of neutral)assert.equal(paint.hasRoom(k),false);
   assert.deepEqual([...storage],before);
+});test('a doorway cut travels with the threshold only when it is well formed',()=>{
+  const prefix='prometheus.ptx.astra.', id='mythos';
+  const src='data:image/webp;base64,AAAA';
+  const bounds=[-200,0,1664];
+  const note=JSON.stringify({k:id,back:false,bounds,t:Date.now()});
+  const room=(near)=>{
+    const storage=new Map([[prefix+'move',note],[prefix+'out.'+id,'data:image/jpeg;base64,AAAA']]);
+    if(near!==undefined)storage.set(prefix+'near.'+id,near);
+    const window={AstraRoutes:routes,innerWidth:384,innerHeight:832};
+    const element={style:{},append(){},animate(){},set src(v){},set alt(v){}};
+    const dom={
+      window, location:{pathname:'/city-atlas/interiors/',search:'?room='+id}, URLSearchParams,
+      innerWidth:384, innerHeight:832, Date, JSON, Number, Array, Math,
+      document:{documentElement:{hasAttribute:()=>false},getElementById:()=>null,
+        createElement:()=>({...element,style:{}}),body:{append(){}}},
+      Image:function(){return {style:{}}}, addEventListener(){}, setTimeout:()=>0, clearTimeout(){},
+      AbortController, matchMedia:()=>({matches:false}),
+      localStorage:{getItem:()=>null},
+      sessionStorage:{get length(){return storage.size},key:i=>[...storage.keys()][i],
+        setItem:(k,v)=>storage.set(k,v),getItem:k=>storage.has(k)?storage.get(k):null,removeItem:k=>storage.delete(k)},
+      performance:{getEntriesByType:()=>[]}
+    };
+    runInNewContext(bridge,dom);
+    return window.__ptxPaint.move;
+  };
+  const good=JSON.stringify({box:[310,0,159,344],source:8192,src});
+  assert.deepEqual(room(good).near.box,[310,0,159,344]);
+  assert.equal(room(undefined).near,null);
+  for(const bad of ['{',JSON.stringify({box:[900,0,300,344],source:8192,src}),
+    JSON.stringify({box:[310,0,159,344],source:8192,src:'https://example.com/x.webp'}),
+    JSON.stringify({box:[310,0,159],source:8192,src})])assert.equal(room(bad).near,null,bad);
+});
+test('the doorway cut leaves with the rest of the pair when another door becomes active',()=>{
+  const prefix='prometheus.ptx.astra.';
+  const storage=new Map();
+  const paint=load('/','',storage);
+  paint.hasRoom('mythos');
+  storage.set(prefix+'near.mythos','cut');storage.set(prefix+'out.mythos','plate');
+  paint.hasRoom('odyssey');
+  assert.ok(!storage.has(prefix+'near.mythos')&&!storage.has(prefix+'out.mythos'));
+  assert.equal(storage.get(prefix+'active'),'odyssey');
 });
