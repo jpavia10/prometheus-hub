@@ -9,10 +9,12 @@
    1.6 s whatever happens, and it never blocks a tap. */
 (function(){try{var d=document.documentElement,r=new URLSearchParams(location.search).get("room"),n=JSON.parse(sessionStorage.getItem("prometheus.ptx.pending")||"null");
 if(localStorage.getItem("prometheus.ptx")==="0"||!n||n.id!==r||!(Date.now()-n.t<8000))return;
+if(new URLSearchParams(location.search).get("transitions")==="astra"&&["dionysia","athenaeum"].includes(r))return;
 d.classList.add("ptx-arriving");setTimeout(function(){d.classList.remove("ptx-arriving")},1600);}catch(e){}})();</script>
 <script src="../../deck/lock.js?v=d141"></script><script type="module" src="room.mjs"></script><script type="module" src="../../lab/transitions/adapter/boot.mjs"></script>
 </head>
 <body>
+<script src="../../lab/transitions/astra/bridge.js"></script>
 <aside id="locked" hidden>Access unavailable. <a href="../../">Return to Prometheus</a></aside>
 <main id="room" inert>
   <div id="view" tabindex="0" role="region" aria-label="Pan the room with arrow keys. Plus and minus zoom.">
