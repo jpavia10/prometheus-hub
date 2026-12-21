@@ -15,7 +15,7 @@ import argparse, base64, io, json, threading
 from playwright.sync_api import sync_playwright
 from PIL import Image, ImageStat
 
-ROOMS = ["athenaeum", "mythos", "hearth", "odyssey"]
+ROOMS = ["athenaeum", "mythos", "hearth"]
 ANDROID = ("Mozilla/5.0 (Linux; Android 15; SM-S928U) AppleWebKit/537.36 (KHTML, like Gecko) "
            "Chrome/143.0.0.0 Mobile Safari/537.36")
 

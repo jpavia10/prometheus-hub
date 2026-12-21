@@ -26,10 +26,14 @@ jobs:
         with: { ref: main, path: base }
       - name: Blank tiles on main
         continue-on-error: true
-        run: python3 tools/review/blank_tile_probe.py --root base --out out/tiles-before
+        run: |
+          python3 tools/review/blank_tile_probe.py --root base --out out/tiles-before-x3 --slow 3
+          python3 tools/review/blank_tile_probe.py --root base --out out/tiles-before-x6 --slow 6
       - name: Blank tiles on this branch
         continue-on-error: true
-        run: python3 tools/review/blank_tile_probe.py --root . --out out/tiles-after
+        run: |
+          python3 tools/review/blank_tile_probe.py --root . --out out/tiles-after-x3 --slow 3
+          python3 tools/review/blank_tile_probe.py --root . --out out/tiles-after-x6 --slow 6
       - name: Publish
         if: always()
         run: |
