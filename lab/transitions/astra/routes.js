@@ -178,6 +178,12 @@
       outer:["stars",165,83,124], inner:["stars",226,117,179], gesture:"ripple",
       mask:"109 131,148 112,195 82,237 97,282 91,345 128,317 148,196 144", beat:"Stars follow the curtain into the mountain sky and a tide crosses the island model."
     },
+    piano: {
+      district:"theatre", title:"Piano", aim:[129, 369], land:[410, 300], zoom:3.1,
+      gate:[154,123,251,168,"open"], focus:[533, 347],
+      outer:["brass",208,142,122], inner:["brass",218,142,109], gesture:"strings",
+      mask:"128 140,300 140,309 149,120 149", beat:"The reflection on the painted lid falls down the keyboard in a silent run."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
