@@ -25,6 +25,9 @@ jobs:
       - name: Handoff on the live site
         continue-on-error: true
         run: python3 tools/review/interior_handoff_probe.py --site https://jpavia10.github.io/prometheus-hub/ --out out/handoff --quick --rooms mythos,hearth,kin
+      - name: Handoff on this branch
+        continue-on-error: true
+        run: python3 tools/review/interior_handoff_probe.py --root . --out out/handoff-after --quick --rooms mythos,hearth,kin,odyssey,forge
       - name: Publish
         if: always()
         run: |

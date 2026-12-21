@@ -57,6 +57,9 @@ def one(browser, site, out, room, flags_label):
     district = atlas["pillars"][room]["district"]
     ctx = browser.new_context(viewport=dict(width=384, height=832), device_scale_factor=3, is_mobile=True,
                               has_touch=True, user_agent=ANDROID, service_workers="allow")
+    if "127.0.0.1" in site:
+        ctx.route("**/prometheus-media-worlds/**", lambda r: r.fulfill(response=r.fetch(
+            url="https://jpavia10.github.io/prometheus-media-worlds/" + r.request.url.split("/prometheus-media-worlds/", 1)[1])))
     ctx.add_init_script(WATCH)
     p = ctx.new_page()
     p.set_default_timeout(45000)
@@ -103,13 +106,24 @@ def one(browser, site, out, room, flags_label):
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
-    a.add_argument("--site", required=True)
+    a.add_argument("--site")
+    a.add_argument("--root")
     a.add_argument("--out", required=True)
     a.add_argument("--rooms")
     a.add_argument("--quick", action="store_true")
     args = a.parse_args()
     rooms = args.rooms.split(",") if args.rooms else ROOMS
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
+    srv = None
+    if args.root:
+        from functools import partial
+        from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+        import threading
+        class H(SimpleHTTPRequestHandler):
+            def log_message(self, *a): pass
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(H, directory=str(Path(args.root).resolve())))
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        args.site = "http://127.0.0.1:%d/" % srv.server_port
     runs = [("default", [])] if args.quick else [("default", []), ("android-raster", ["--enable-checker-imaging", "--enable-gpu-rasterization",
             "--force-gpu-mem-available-mb=256", "--ignore-gpu-blocklist"])]
     report = []
