@@ -613,26 +613,10 @@
      5. QUARTERMASTER: Visual 30-Day Supply Depletion Horizon & Valley Run Route Bundler
      ========================================================================================== */
   function buildQuartermaster() {
-    var stops = [
-      { id: "hd", name: "Home Depot / Lumber", savedShip: 39, milesExtra: 4, on: true },
-      { id: "costco", name: "Costco Bulk Pantry", savedShip: 28, milesExtra: 9, on: true },
-      { id: "usps", name: "USPS / Agora Drop", savedShip: 12, milesExtra: 1, on: true },
-      { id: "pet", name: "Feed & Pet Supply", savedShip: 18, milesExtra: 3, on: false }
-    ];
+    var selectedCorridor = null;
     var cv = h("canvas.pk-cp-cv", { style: "height:186px", "aria-label": "30-day supply runway bars and valley run vs shipping comparison" });
     var note = h("p.pk-cp-readout");
-
-    var stopBtns = h("div.pk-cp-pills", stops.map(function (st) {
-      var b = h("button.pk-cp-pill" + (st.on ? ".on" : ""), {
-        type: "button",
-        onclick: function () {
-          st.on = !st.on; sfx(st.on ? "chime" : "tap");
-          b.classList.toggle("on", st.on);
-          draw();
-        }
-      }, st.name);
-      return b;
-    }));
+    var stopBtns = h("div.pk-cp-pills");
 
     function draw() {
       var m = prepCanvas(cv, 186); if (!m.g) return;
@@ -689,34 +673,100 @@
         });
       }
 
-      /* Bottom Valley Run vs Delivery Verdict */
-      var activeStops = stops.filter(function (s) { return s.on; });
-      var miles = 74 + activeStops.reduce(function (s, x) { return s + x.milesExtra; }, 0);
-      var shipSaved = activeStops.reduce(function (s, x) { return s + x.savedShip; }, 0);
-      /* the vehicle's own MPG, the same figure the pillar's header shows (Muse, 12 Dec 2026: this line said 34 while the header said 36) */
-      var mpgNow = 36; try { var qd = window.QUARTERMASTER && window.QUARTERMASTER.data && window.QUARTERMASTER.data(); if (qd && qd.mpg) mpgNow = +qd.mpg; } catch (e) { /* the pillar's default */ }
-      var driveCost = +(miles * (4.79 / mpgNow + 0.14)).toFixed(2);
-      var net = +(shipSaved - driveCost).toFixed(2);
+      /* Bottom Valley Run Summary (real saved stops only; honest empty state when none queued) */
+      var savedStops = readJson("prometheus.quartermaster.stops", null);
+      var openStops = Array.isArray(savedStops) ? savedStops.filter(function (s) { return s && !s.done; }) : [];
+      var byCorridor = {};
+      openStops.forEach(function (s) {
+        var cid = String(s.corridor || "bakersfield");
+        byCorridor[cid] = (byCorridor[cid] || 0) + 1;
+      });
+      var cids = Object.keys(byCorridor).sort(function (a, b) { return byCorridor[b] - byCorridor[a]; });
+      if (!selectedCorridor || !byCorridor[selectedCorridor]) {
+        selectedCorridor = cids.find(function (c) { return c !== "ship"; }) || cids[0] || null;
+      }
+
+      stopBtns.replaceChildren();
+      if (!cids.length) {
+        stopBtns.appendChild(h("span.pk-cp-lbl", "None queued"));
+      } else {
+        cids.forEach(function (cid) {
+          var corMeta = window.QM_CALC && window.QM_CALC.CORRIDORS && window.QM_CALC.CORRIDORS.find(function (c) { return c.id === cid; });
+          var label = (corMeta ? corMeta.name.split("(")[0].trim() : cid) + " (" + byCorridor[cid] + ")";
+          var b = h("button.pk-cp-pill" + (cid === selectedCorridor ? ".on" : ""), {
+            type: "button",
+            onclick: function () { selectedCorridor = cid; sfx("tap"); draw(); }
+          }, label);
+          stopBtns.appendChild(b);
+        });
+      }
 
       g.fillStyle = "rgba(10, 15, 28, 0.78)";
-      g.strokeStyle = net >= 0 ? "rgba(159, 230, 194, 0.42)" : "rgba(201, 184, 234, 0.42)";
-      g.beginPath(); g.roundRect(12, 136, W - 24, 40, 10); g.fill(); g.stroke();
-      g.font = "600 11.5px Outfit, sans-serif";
-      g.fillStyle = net >= 0 ? "#9fe6c2" : "#c9b8ea";
-      var verdict = net >= 0
-        ? ("✓ BUNDLED VALLEY RUN WINS (+$" + net.toFixed(2) + " net vs delivery · " + miles + " mi round trip)")
-        : ("↗ SHIP INSTEAD (Driving " + miles + " mi costs $" + driveCost.toFixed(2) + " vs $" + shipSaved.toFixed(2) + " shipping)");
-      g.fillText(verdict.slice(0, 74), 22, 160);
-      note.textContent = activeStops.length + " valley stops bundled (" + miles + " mi @ " + (Math.round(mpgNow * 10) / 10) + " MPG Sorento Hybrid = $" + driveCost.toFixed(2) + " fuel+wear vs $" + shipSaved + " delivery fees).";
+      if (!openStops.length) {
+        g.strokeStyle = "rgba(255,255,255,0.16)";
+        g.beginPath(); g.roundRect(12, 136, W - 24, 40, 10); g.fill(); g.stroke();
+        g.font = "600 11.5px Outfit, sans-serif";
+        g.fillStyle = "rgba(218, 230, 248, 0.78)";
+        g.fillText("No valley stops queued yet", 22, 160);
+        note.textContent = "No valley stops queued. Add errands below to calculate round-trip drive cost and bundle savings.";
+        return;
+      }
+
+      var count = byCorridor[selectedCorridor] || openStops.length;
+      var mpgNow = 36;
+      try {
+        var qd = window.QUARTERMASTER && window.QUARTERMASTER.data && window.QUARTERMASTER.data();
+        if (qd && qd.mpg) mpgNow = +qd.mpg;
+        var mpgIn = document.getElementById("qc-mpg");
+        if (mpgIn && +mpgIn.value > 0) mpgNow = +mpgIn.value;
+      } catch (e) { /* use QM_CALC default */ }
+      var gasIn = null, wearIn = null;
+      try {
+        var gi = document.getElementById("qc-gas"); if (gi && +gi.value > 0) gasIn = +gi.value;
+        var wi = document.getElementById("qc-wear"); if (wi && wi.value !== "" && +wi.value >= 0) wearIn = +wi.value;
+      } catch (e) {}
+
+      var ev = window.QM_CALC && window.QM_CALC.evaluateRun
+        ? window.QM_CALC.evaluateRun({
+            corridorId: selectedCorridor,
+            mpg: mpgNow,
+            gasPrice: gasIn || undefined,
+            wearPerMile: wearIn !== null ? wearIn : undefined,
+            stopCount: count
+          })
+        : null;
+      var corName = ev ? ev.corridor.name.split("(")[0].trim() : selectedCorridor;
+      var stopWord = count === 1 ? "stop" : "stops";
+
+      if (ev && ev.miles > 0) {
+        var bundled = count > 1 && ev.bundleSavings > 0;
+        g.strokeStyle = bundled ? "rgba(159, 230, 194, 0.42)" : "rgba(201, 184, 234, 0.42)";
+        g.beginPath(); g.roundRect(12, 136, W - 24, 40, 10); g.fill(); g.stroke();
+        g.font = "600 11.5px Outfit, sans-serif";
+        g.fillStyle = bundled ? "#9fe6c2" : "#c9b8ea";
+        var verdict = bundled
+          ? ("✓ " + count + " STOPS ON " + corName.toUpperCase() + " (" + ev.miles + " mi · $" + ev.tripCost.toFixed(2) + " est. trip · $" + ev.bundleSavings.toFixed(2) + " saved)")
+          : (count + " STOP ON " + corName.toUpperCase() + " (" + ev.miles + " mi · $" + ev.tripCost.toFixed(2) + " est. drive)");
+        g.fillText(verdict.slice(0, 74), 22, 160);
+        note.textContent = count + " open " + stopWord + " on " + corName + " (" + ev.miles + " mi @ " + (Math.round(ev.mpg * 10) / 10) + " MPG = $" + ev.tripCost.toFixed(2) + " est. drive" + (bundled ? "; bundling saves $" + ev.bundleSavings.toFixed(2) + " vs separate runs" : "") + ").";
+      } else {
+        g.strokeStyle = "rgba(201, 184, 234, 0.42)";
+        g.beginPath(); g.roundRect(12, 136, W - 24, 40, 10); g.fill(); g.stroke();
+        g.font = "600 11.5px Outfit, sans-serif";
+        g.fillStyle = "#c9b8ea";
+        g.fillText(("↗ " + count + " SHIP-TO-DOOR " + stopWord.toUpperCase() + " QUEUED (0 drive mi)").slice(0, 74), 22, 160);
+        note.textContent = count + " open ship-to-door " + stopWord + " queued (no valley drive required).";
+      }
     }
 
     var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Quartermaster Runway & Valley Run Optimizer" },
       h("div.pk-cp-head", h("span.pk-cp-kicker", "Logistics Horizon · 30-Day Par Runway & Valley Route Bundler"), h("span.pk-cp-live", "4,632 ft → Valley")),
       cv,
       note,
-      h("div.pk-cp-row", h("span.pk-cp-lbl", "Bundle Stops:"), stopBtns)
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Queued Corridors:"), stopBtns)
     );
     window.addEventListener("resize", draw, { passive: true });
+    try { if (window.QUARTERMASTER && window.QUARTERMASTER.onChange) window.QUARTERMASTER.onChange(draw); } catch (e) {}
     setTimeout(draw, 0);
     return sec;
   }
