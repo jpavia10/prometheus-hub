@@ -1,0 +1,234 @@
+{
+ "label": "main",
+ "commit": "85be2f96356b3a1954d049a7ed963e614afb890c",
+ "taken": "2026-12-21T05:54:03Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "route": "selling",
+   "title": "Selling",
+   "path": "pillars/selling/",
+   "device": "desktop",
+   "file": "selling-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aegis",
+   "title": "Aegis",
+   "path": "pillars/aegis/",
+   "device": "desktop",
+   "file": "aegis-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "apollo",
+   "title": "Apollo",
+   "path": "pillars/apollo/",
+   "device": "desktop",
+   "file": "apollo-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "atlas",
+   "title": "Atlas",
+   "path": "pillars/atlas/",
+   "device": "desktop",
+   "file": "atlas-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "records",
+   "title": "Records",
+   "path": "pillars/records/",
+   "device": "desktop",
+   "file": "records-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "hearth",
+   "title": "Hearth",
+   "path": "pillars/hearth/",
+   "device": "desktop",
+   "file": "hearth-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "quartermaster",
+   "title": "Quartermaster",
+   "path": "pillars/quartermaster/",
+   "device": "desktop",
+   "file": "quartermaster-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "garage",
+   "title": "Garage",
+   "path": "pillars/garage/",
+   "device": "desktop",
+   "file": "garage-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "hermes",
+   "title": "Hermes",
+   "path": "pillars/hermes/",
+   "device": "desktop",
+   "file": "hermes-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "observatory",
+   "title": "Observatory",
+   "path": "pillars/observatory/",
+   "device": "desktop",
+   "file": "observatory-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "odyssey",
+   "title": "Odyssey",
+   "path": "pillars/odyssey/",
+   "device": "desktop",
+   "file": "odyssey-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "kin",
+   "title": "Kin",
+   "path": "pillars/kin/",
+   "device": "desktop",
+   "file": "kin-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "selling",
+   "title": "Selling",
+   "path": "pillars/selling/",
+   "device": "phone",
+   "file": "selling-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aegis",
+   "title": "Aegis",
+   "path": "pillars/aegis/",
+   "device": "phone",
+   "file": "aegis-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "apollo",
+   "title": "Apollo",
+   "path": "pillars/apollo/",
+   "device": "phone",
+   "file": "apollo-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "atlas",
+   "title": "Atlas",
+   "path": "pillars/atlas/",
+   "device": "phone",
+   "file": "atlas-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "records",
+   "title": "Records",
+   "path": "pillars/records/",
+   "device": "phone",
+   "file": "records-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "hearth",
+   "title": "Hearth",
+   "path": "pillars/hearth/",
+   "device": "phone",
+   "file": "hearth-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "quartermaster",
+   "title": "Quartermaster",
+   "path": "pillars/quartermaster/",
+   "device": "phone",
+   "file": "quartermaster-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "garage",
+   "title": "Garage",
+   "path": "pillars/garage/",
+   "device": "phone",
+   "file": "garage-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "hermes",
+   "title": "Hermes",
+   "path": "pillars/hermes/",
+   "device": "phone",
+   "file": "hermes-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "observatory",
+   "title": "Observatory",
+   "path": "pillars/observatory/",
+   "device": "phone",
+   "file": "observatory-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "odyssey",
+   "title": "Odyssey",
+   "path": "pillars/odyssey/",
+   "device": "phone",
+   "file": "odyssey-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "kin",
+   "title": "Kin",
+   "path": "pillars/kin/",
+   "device": "phone",
+   "file": "kin-phone.png",
+   "ready": true,
+   "errors": []
+  }
+ ]
+}
