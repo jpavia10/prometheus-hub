@@ -154,6 +154,12 @@
       outer:["sun",195,119,117], inner:["glass",246,165,104], gesture:"orbit",
       mask:"251 167,251 160,264 157,276 161,274 169,267 172,258 171", beat:"A narrow glint turns on the magnifying lens over the album."
     },
+    orpheus: {
+      district:"theatre", title:"Music", aim:[124, 111], land:[381, 199], zoom:3.7,
+      gate:[154,19,204,158,"drape"], focus:[546, 281],
+      outer:["brass",179,97,117], inner:["brass",224,110,159], gesture:"strings",
+      mask:"196 34,214 37,238 63,267 71,200 157", beat:"A velvet fold draws back and sunlight brushes the harp strings in sequence."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
