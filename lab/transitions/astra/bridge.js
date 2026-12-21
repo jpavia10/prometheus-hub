@@ -60,7 +60,7 @@
   // 21 Dec 2026 (Claude): the push through a doorway magnifies the stored plate up to 11x past
   // its own pixels on a DPR 3 phone, so its JPEG blocks show. A second, denser cut of the doorway
   // alone is taken from the best plate on the page (the 8K once it has replaced the installed one).
-  // The box is the window the threshold camera shows at 1.6x the door's on-screen size, in the
+  // The box is the window the threshold camera shows at 1.3x the door's on-screen size, in the
   // threshold's 1100 x 550 frame; every closer frame of the push stays inside it.
   const aims = {dionysia:[542,290], athenaeum:[637,259]};
   const doorway = (k, image) => {
@@ -68,7 +68,7 @@
     const aim = g ? [(g[0]+g[2])/2*1100/450, (g[1]+g[3])/2*1100/450] : aims[k];
     const shown = image.getBoundingClientRect?.().width || Math.max(innerWidth, innerHeight*2);
     if (!aim || !(shown > 0)) return null;
-    const s = 1.6*shown/1100, w = Math.min(1100, innerWidth/s), h = Math.min(550, innerHeight/s);
+    const s = 1.3*shown/1100, w = Math.min(1100, innerWidth/s), h = Math.min(550, innerHeight/s);
     const fit = (v, room) => Math.max(0, Math.min(room, v));
     return [fit(aim[0]-w/2, 1100-w), fit(aim[1]-h/2, 550-h), w, h].map(n => Math.round(n*10)/10);
   };
@@ -88,7 +88,7 @@
     if (room || light() || (cut(get('near.' + k))?.source || 0) >= image.naturalWidth) return;
     const f = image.naturalWidth / 1100, box = doorway(k, image);
     if (!box) return;
-    const [x, y, w, h] = box, scale = Math.min(1, 1600 / (Math.max(w, h) * f));
+    const [x, y, w, h] = box, scale = Math.min(1, 1700 / (Math.max(w, h) * f));
     if (f * scale < 1774/1100*1.25) return;   // no denser than the plate already kept
     const width = Math.round(w*f*scale), height = Math.round(h*f*scale);
     const store = blob => {
