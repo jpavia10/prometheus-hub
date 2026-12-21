@@ -1,3 +1,7 @@
+## [2026-12-21] Claude · First Fire film slot (draft)
+
+Joseph wants a 15 to 20 s generated film as the Hub's opening, inspired by a light-burst reel he liked, made by Gemini. `?splash=film` swaps the painted arrival for one streamed `<video>` (AV1, H.264 fallback, poster, muted until a tap, Skip, city fades in at the end); reduced motion, Data Saver and slow links keep the classic arrival. The film in `art/intro/` is a labelled test clip until Gemini's lands; `tools/media/first-fire-film.sh` stitches and encodes it. Not on by default; no merge until Joseph tries it on his phone.
+
 ## [2026-12-20] Astra IV · Public routes
 
 Joseph requested main after approving the reference pair. Each of 37 further rooms shipped separately after phone and desktop route checks. The [review](../tools/review/painted/README.md) lists the 39 journeys, measurements, neutral exceptions, camera fix and separate legacy app issue. No living sky, personal records or protected app changes.
