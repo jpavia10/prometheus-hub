@@ -16,7 +16,7 @@ import argparse, json, threading
 from playwright.sync_api import sync_playwright
 
 ATLAS = None
-ROOMS = ["mythos", "odyssey", "kin", "athenaeum", "dionysia", "hearth"]
+ROOMS = ["observatory", "mythos", "odyssey", "kin", "athenaeum", "dionysia", "hearth"]
 SIZES = [("phone", 384, 832, 3), ("desktop", 1440, 900, 1)]
 POINTS = [0, .1, .18, .26, .34, .4, .46, .52, .58, .64, .7, .8, .9, .97]
 ANDROID = ("Mozilla/5.0 (Linux; Android 15; SM-S928U) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -24,19 +24,20 @@ ANDROID = ("Mozilla/5.0 (Linux; Android 15; SM-S928U) AppleWebKit/537.36 (KHTML,
 
 # Hold the threshold's hard cap so a frozen frame cannot be torn down mid-sample.
 HOLD = """(()=>{const st=window.setTimeout;window.__held=[];
-window.setTimeout=function(fn,ms,...a){if(ms===2150&&location.pathname.includes('/interiors/')){window.__held.push(fn);return -1}return st.call(window,fn,ms,...a)};})()"""
+window.setTimeout=function(fn,ms,...a){if((ms===2150||ms===2600)&&location.pathname.includes('/interiors/')){window.__held.push(fn);return -1}return st.call(window,fn,ms,...a)};})()"""
 
 MEASURE = """()=>{
   const root=document.querySelector('.ptx-paint');if(!root)return null;
   const dpr=devicePixelRatio,W=innerWidth,H=innerHeight,out=[];
-  for(const im of root.querySelectorAll('img')){
-    if(!im.naturalWidth)continue;
+  for(const im of root.querySelectorAll('img,canvas')){
+    const natural=im.tagName==='CANVAS'?im.width:im.naturalWidth;
+    if(!natural)continue;
     let node=im,o=1;while(node&&node!==root){o*=+getComputedStyle(node).opacity;node=node.parentElement}
     const r=im.getBoundingClientRect();
     const visible=r.right>0&&r.left<W&&r.bottom>0&&r.top<H&&o>0.02;
     if(!visible)continue;
-    out.push({w:Math.round(r.width),natural:im.naturalWidth,opacity:+o.toFixed(2),
-      devicePerSource:+(r.width*dpr/im.naturalWidth).toFixed(2),src:im.src.slice(0,22)});
+    out.push({w:Math.round(r.width),natural,opacity:+o.toFixed(2),
+      devicePerSource:+(r.width*dpr/natural).toFixed(2),src:im.src?.slice(0,22)||'canvas'});
   }
   return out;
 }"""

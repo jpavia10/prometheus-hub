@@ -63,10 +63,10 @@
   // The box is the window the threshold camera shows at 1.3x the door's on-screen size, in the
   // threshold's 1100 x 550 frame; every closer frame of the push stays inside it.
   const aims = {dionysia:[542,290], athenaeum:[637,259]};
-  const doorway = (k, image) => {
+  const doorway = (k, image, doorWidth) => {
     const r = window.AstraRoutes?.room(k), g = r?.gate;
     const aim = g ? [(g[0]+g[2])/2*1100/450, (g[1]+g[3])/2*1100/450] : aims[k];
-    const shown = image.getBoundingClientRect?.().width || Math.max(innerWidth, innerHeight*2);
+    const shown = doorWidth || image.getBoundingClientRect?.().width || Math.max(innerWidth, innerHeight*2);
     if (!aim || !(shown > 0)) return null;
     const s = 1.3*shown/1100, w = Math.min(1100, innerWidth/s), h = Math.min(550, innerHeight/s);
     const fit = (v, room) => Math.max(0, Math.min(room, v));
@@ -84,9 +84,9 @@
   const encode = (canvas, done) => canvas.toBlob(blob => {
     if (blob?.type === 'image/webp') done(blob); else canvas.toBlob(done, 'image/jpeg', .9);
   }, 'image/webp', .86);
-  const sharpen = (k, image) => {
-    if (room || light() || (cut(get('near.' + k))?.source || 0) >= image.naturalWidth) return;
-    const f = image.naturalWidth / 1100, box = doorway(k, image);
+  const sharpen = (k, image, doorWidth) => {
+    if (room || light() || still() || (cut(get('near.' + k))?.source || 0) >= image.naturalWidth) return;
+    const f = image.naturalWidth / 1100, box = doorway(k, image, doorWidth);
     if (!box) return;
     const [x, y, w, h] = box, scale = Math.min(1, 1700 / (Math.max(w, h) * f));
     if (f * scale < 1774/1100*1.25) return;   // no denser than the plate already kept
@@ -101,7 +101,9 @@
       reader.readAsDataURL(blob);
     };
     const run = async () => {
-      if (!image.isConnected || !image.naturalWidth || locked() || get('active') !== k) return;
+      // The decoded 8K plate may be waiting for the approach to finish
+      // before replacing the live image. Its final door width is known.
+      if ((!image.isConnected && !doorWidth) || !image.naturalWidth || locked() || get('active') !== k) return;
       try {
         const c = document.createElement('canvas');
         c.width = width; c.height = height;
@@ -116,7 +118,7 @@
         encode(c, store);
       } catch { /* the full plate still carries the journey */ }
     };
-    if (window.requestIdleCallback) requestIdleCallback(run, {timeout:1500}); else setTimeout(run, 120);
+    if (window.requestIdleCallback) requestIdleCallback(run, {timeout:300}); else setTimeout(run, 120);
   };
   const bridge = window.__ptxPaint = {
     // Defer ambient canvases until after the composited move. Links, artwork,
@@ -129,11 +131,11 @@
     supports, district, light, still,
     // Before the door opens, prepare a bounded copy of public art, never a screenshot
     // or UI content. No canvas work, encoding or storage of pixels on the tap path.
-    prepare(k, image) {
+    prepare(k, image, doorWidth) {
       if (!supports(k) || locked() || !image?.naturalWidth) return;
       retain(k);
       const key = (room ? 'in.' : 'out.') + k;
-      sharpen(k, image);
+      sharpen(k, image, doorWidth);
       if (valid(get(key))) return;
       setTimeout(() => {
         if (!image.naturalWidth || locked()) return;
@@ -150,6 +152,7 @@
     warm(k, blob) { if (supports(k) && !light() && !locked()) file('in.' + k, blob); },
     depart(k, back) {
       if (!supports(k) || locked()) return false;
+      if (back && bridge.arrival?.pending) return false;
       retain(k);
       const scene = window.__ptxAtlasView?.readView();
       const plate = back ? document.getElementById('plane') : scene?.id === k && scene.plate;
@@ -176,21 +179,38 @@
     sessionStorage.removeItem(prefix + 'move');
     if (!n || n.k !== id || n.back !== !room || !camera(n.bounds) ||
         !(Date.now() - n.t >= 0 && Date.now() - n.t < 8000)) return;
-    const source = get((room ? 'out.' : 'in.') + id);
-    if (!valid(source)) return;
+    // A fast tap can beat canvas encoding. Only this registered exterior
+    // may substitute for the tab copy. Never accept a URL from storage.
+    const exterior = (room ? '../exteriors/' : 'city-atlas/exteriors/') + id + '.webp';
+    const stored = get((room ? 'out.' : 'in.') + id);
+    const source = valid(stored) ? stored : room ? exterior : null;
+    if (!source) return;
     const door = JSON.parse(get('door.'+id));
-    const other = get((room ? 'in.' : 'out.')+id);
+    const plate = get((room ? 'in.' : 'out.')+id);
+    const other = valid(plate) ? plate : room ? null : exterior;
     const root = document.createElement('div'), img = new Image();
     root.className = 'ptx-paint';
     root.style.cssText = 'position:fixed;inset:0;overflow:hidden;contain:strict;z-index:2147483000;pointer-events:none';
     const [x,y,w] = n.bounds;
     img.alt = ''; img.decoding = 'sync'; img.src = source;
     img.style.cssText = 'position:absolute;max-width:none;will-change:transform;left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+w/2+'px';
+    // The room owns this non-interactive copy independently of the skippable
+    // animation. Skipping before its module loads must not lose the painting.
+    if (room) {
+      const cover = new Image();
+      cover.alt = ''; cover.src = source;
+      cover.style.cssText = img.style.cssText + ';pointer-events:none';
+      const preview = other ? new Image() : null;
+      if (preview) { preview.decoding='async'; preview.src=other; }
+      bridge.arrival = {cover, preview, pending:true};
+      document.getElementById('view')?.prepend(cover);
+    }
     root.append(img);
     document.body.append(root);
     const ctrl = new AbortController();
     const stop = reason => {
       if (ctrl.signal.aborted) return;
+      if (bridge.move) bridge.move.ended=reason;
       root.remove(); bridge.end?.(reason); ctrl.abort();
       // Drop the decoded pictures and their animations even in the back/forward cache.
       root.replaceChildren(); img.removeAttribute('src');
@@ -202,7 +222,12 @@
       e.preventDefault(); e.stopImmediatePropagation(); stop('key');
     });
     listen('pointerdown', e => {
-      if (e.target.closest?.('a,button') && !root.contains(e.target)) { stop('navigation'); return; }
+      // A real button finishes on click, including keyboard activation.
+      // Removing it on pointerdown retargets pointerup at the page beneath.
+      if (e.target.closest?.('a,button')) {
+        if (!root.contains(e.target)) stop('navigation');
+        return;
+      }
       e.preventDefault(); e.stopImmediatePropagation(); stop('tap');
     });
     listen('pagehide', () => stop('pagehide'));
@@ -212,7 +237,8 @@
     img.onerror=()=>stop('decode');
     const cap = setTimeout(() => stop('hard-cap'), 2600); // 2150 before the paint hold (21 Dec)
     ctrl.signal.onabort = () => clearTimeout(cap);
-    bridge.move = {...n, door:camera(door) ? door : null, other:valid(other) ? other : null, near:cut(get('near.'+id)),
+    bridge.move = {...n, door:camera(door) ? door : null, other, near:cut(get('near.'+id)),
+      deadline:(performance.now?.()||0)+1800,
       root, img, stop, signal:ctrl.signal};
   } catch { /* denied storage or malformed note */ }
 })();

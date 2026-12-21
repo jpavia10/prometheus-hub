@@ -88,13 +88,31 @@ test('visiting every door keeps one tab-local pair and preserves unrelated stora
   const before=[...storage];
   for(const k of neutral)assert.equal(paint.hasRoom(k),false);
   assert.deepEqual([...storage],before);
-});test('a doorway cut travels with the threshold only when it is well formed',()=>{
+});
+test('cold taps can recover only the paired public exterior, and door panels remain in the registered gate',()=>{
+  for(const k of ROOM_IDS.filter(id=>!neutral.includes(id))){
+    assert.equal(atlas.pillars[k].exterior.image,'city-atlas/exteriors/'+k+'.webp');
+    const shot=routes.room(k);
+    if(!shot?.panels)continue;
+    const [l,t,r,b]=shot.gate;
+    assert.equal(shot.panels.length,2);
+    for(const panel of shot.panels){
+      for(const [x,y] of panel)assert.ok(x>=l-1&&x<=r+1&&y>=t-1&&y<=b+1,k);
+    }
+    assert.ok(Math.max(...shot.panels[0].map(p=>p[0])) < Math.min(...shot.panels[1].map(p=>p[0])));
+  }
+  const {gate,panels}=routes.room('observatory');
+  assert.equal(gate[1],132,'the fixed star fan must not swing with the doors');
+  assert.equal(panels.length,2);
+  assert.equal(routes.room('aether').gate[4],'left');
+});
+test('a doorway cut travels with the threshold only when it is well formed',()=>{
   const prefix='prometheus.ptx.astra.', id='mythos';
   const src='data:image/webp;base64,AAAA';
   const bounds=[-200,0,1664];
   const note=JSON.stringify({k:id,back:false,bounds,t:Date.now()});
-  const room=(near)=>{
-    const storage=new Map([[prefix+'move',note],[prefix+'out.'+id,'data:image/jpeg;base64,AAAA']]);
+  const room=(near,plate='data:image/jpeg;base64,AAAA')=>{
+    const storage=new Map([[prefix+'move',note],[prefix+'out.'+id,plate]]);
     if(near!==undefined)storage.set(prefix+'near.'+id,near);
     const window={AstraRoutes:routes,innerWidth:384,innerHeight:832};
     const element={style:{},append(){},animate(){},set src(v){},set alt(v){}};
@@ -116,6 +134,11 @@ test('visiting every door keeps one tab-local pair and preserves unrelated stora
   const good=JSON.stringify({box:[310,0,159,344],source:8192,src});
   assert.deepEqual(room(good).near.box,[310,0,159,344]);
   assert.equal(room(undefined).near,null);
+  for(const plate of [null,'https://example.com/other.webp','data:text/html;base64,AAAA']){
+    const move=room(undefined,plate);
+    assert.equal(move.img.src,'../exteriors/mythos.webp');
+    assert.equal(move.other,null);
+  }
   for(const bad of ['{',JSON.stringify({box:[900,0,300,344],source:8192,src}),
     JSON.stringify({box:[310,0,159,344],source:8192,src:'https://example.com/x.webp'}),
     JSON.stringify({box:[310,0,159],source:8192,src})])assert.equal(room(bad).near,null,bad);

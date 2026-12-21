@@ -1,3 +1,7 @@
+## [2026-12-21] Astra · Room entries on a fast tap
+
+Reproduced a dark room behind working controls when Step inside beat the exterior's preload. The room now retains the departure picture across skip, uses a verified preview before the atlas and 8K finish, and preserves Claude's decoded textures from #142. The Observatory star fan stays fixed as the two bronze leaves open. Non-hinged views have a soft reveal. See [the browser notes](../tools/review/painted/README.md) and [the entry and return check](../tools/review/interior_handoff.py). Public paintings only. Titan, Midas and Continuity retain neutral navigation.
+
 ## [2026-12-21] Claude · Two more Gemini fixes built
 Built the two fixes the hourly Gemini loop adopted overnight (Drive desk): the hub's service worker now registers after First Fire hands over (cold-open-sw-defer-a701b94.patch), and Quartermaster's cockpit shows only real queued stops instead of an invented four-stop run and "+$54.97" verdict (quartermaster-cockpit-honesty-2a9af73.patch, empty-state line shortened for a phone). Unit proofs 1116/0.
 

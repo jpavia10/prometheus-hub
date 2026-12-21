@@ -26,24 +26,37 @@ function drop(k){
  handles.get(k)?.release();handles.delete(k);delete art[k];
  if(k==='city')original=null;
 }
-// Painted routes start on the installed plate. Refine after a pause and
-// leave the lighter image decoded for the next camera movement.
+// Keep the district pause, but let a selected entrance start its one
+// high-resolution request before the camera approaches the door.
 const paintedPlate=k=>!!window.__ptxPaint&&(k==='city'||window.__ptxPaint.district?.(k)||window.__ptxPaint.supports(k));
 let refinement;
 function refineStill(k,base){
- if(!paintedPlate(k)||base.dataset.tier!=='recovery'||window.__ptxPaint.light()||
+ if(!paintedPlate(k)||!['recovery','preview'].includes(base.dataset.tier)||window.__ptxPaint.light()||
    !livingEnabled||params.get('worlds')==='preview')return;
+ if(window.__ptxPaint.move&&!window.__ptxPaint.move.signal.aborted){
+   window.__ptxPaint.whenClear(()=>{if(frame===base&&!busy)refineStill(k,base)});
+   return;
+ }
+ if(refinement?.target===base&&!refinement.signal.aborted)return;
  refinement?.abort();
  const ctrl=refinement=new AbortController();
+ ctrl.target=base;
  // First Fire is still drawing from the actual DOM image. Keep that
  // same image mounted until the final camera-aligned handoff.
- const valid=()=>!ctrl.signal.aborted&&frame===base&&!busy&&!window.FirstFire?.active&&!$('pk-lock')&&!document.hidden;
+ const valid=()=>!ctrl.signal.aborted&&frame===base&&!window.FirstFire?.active&&!$('pk-lock')&&!document.hidden;
+ // A direct entrance link has no approach flight. Give its small
+ // interior priority over a full exterior the visitor may never see.
+ const delay=k===active?(entryMode?1350:0):1900;
  setTimeout(async()=>{
-   if(!valid())return;
    let next;
    try{
+     if(!valid()||busy&&k!==active)return;
      const {fullFrame}=await import('./restoration.mjs');
      next=await fullFrame(k==='city'?'city':'outside-'+k,ctrl.signal);
+     if(valid()&&k===active)window.__ptxPaint?.prepare(k,next.image,pillarView(P[k]).s*1774);
+     // The moving frame belongs to the flight until it lands.
+     while(valid()&&busy&&k===active)await new Promise(resolve=>setTimeout(resolve,48));
+     if(busy)return;
      if(!valid())return;
      const im=next.image;
      im.className='plane';im.alt=base.alt;im.width=base.width;im.height=base.height;
@@ -51,11 +64,10 @@ function refineStill(k,base){
      if(k==='city'){original=im;im.dataset.lettered='true'}
      handles.set(k,next);next=null;frame=art[k]=im;
      base.replaceWith(im);draw(im,view);clearLettering();position();
-     if(k===active)window.__ptxPaint?.prepare(k,im); // a denser doorway cut for Step inside (bridge.js)
      $('backdrop').style.backgroundImage='url("'+im.src+'")';
    }catch{/* Retain the interactive shell. */}
-   finally{next?.release()}
- },1900);
+   finally{next?.release();if(refinement===ctrl)refinement=null}
+ },delay);
 }
 async function load(k){
  if(art[k])return art[k];
@@ -74,7 +86,10 @@ async function load(k){
  if(k==='city')original=im;
  return art[k]=im;
 }
-window.addEventListener("pagehide",e=>{if(!e.persisted)for(const key of handles.keys())drop(key);});
+window.addEventListener("pagehide",e=>{
+ refinement?.abort();
+ if(!e.persisted)for(const key of handles.keys())drop(key);
+});
 // The full city already carries its emblems. When the user hides them, cover
 // only their footprints with the matching clean underlay in logical coordinates.
 let patches;
@@ -348,7 +363,7 @@ function pillarView(p){
  return constrain({s,x:x-(side?(x>887?1:-1)*W*.19/s:0),y:y+(H*.128)/s})
 }
 async function approachDoor(reverse){
- busy=true;refinement?.abort();
+ busy=true;
  const k=active,start=reverse?(under||hero(k)):{...view},end=reverse?{...view}:pillarView(P[k]);
  if(!reverse)under=start;
  const im=departing(frame);
@@ -579,21 +594,6 @@ if(initialRoute?.entry&&window.__ptxPaint?.supports(initialRoute.pillar)){
    im.style.width='1774px';im.style.height='887px';im.width=1774;im.height=887;
    try{
      await im.decode();art[k]=im;
-     window.__ptxPaint.whenClear(async()=>{
-       if(frame!==im||busy||$('pk-lock')||window.__ptxPaint.light())return;
-       try{
-         const {fullFrame}=await import('./restoration.mjs');
-         const next=await fullFrame('outside-'+k);
-         if(frame!==im||art[k]!==im||busy||$('pk-lock')){next.release();return}
-         handles.set(k,next);
-         const full=next.image;
-         full.className='plane';full.alt=im.alt;full.width=1774;full.height=887;
-         full.style.cssText=im.style.cssText;full.dataset.tier='ultra';full.motionPlate=im;
-         frame=art[k]=full;im.replaceWith(full);draw(full,view);window.__ptxPaint.prepare(k,full);
-         $('backdrop').style.backgroundImage='url("'+full.src+'")';
-         position();
-       }catch{/* The public preview remains usable offline. */}
-     });
    }catch{/* Corrupt preview: use the verified normal path. */}
  }
  frame=await load(active);await frame.decode();plates.append(frame);update();

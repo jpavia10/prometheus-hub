@@ -2,6 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Prometheus · City of the First Fire</title>
+<!-- The shell immediately follows the painted bridge. Do not present
+     a bare body while its parser script is still on the wire. -->
+<link rel="preload" href="lab/transitions/astra/bridge.js" as="script">
+<link rel="expect" href="#atlas-shell" blocking="render">
 <style>
 :root{color-scheme:dark;--metal:#f7d697;--ink:#0a1119;--paper:#fff0ce;--edge:#cba56577}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:#081019;color:var(--paper);font:15px/1.5 Georgia,serif;cursor:default}button,a,input{font:inherit;color:inherit}button,a{cursor:pointer;text-decoration:none}button{background:transparent;border:0;padding:0}svg{display:block;flex-shrink:0}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ffdf98;outline-offset:3px}button:hover,a:hover{color:#fff8e4}button:active{color:white}[hidden]{display:none!important}
@@ -67,8 +71,8 @@ body.approach.clear #glass{opacity:0}
 #world:has(#plates [data-lettered]) .seal img{visibility:hidden}
 #world:has(#plates [data-lettered]) .seal:is(:hover,:focus-visible){box-shadow:0 0 22px #ffd5807a;border-radius:50%}
 </style><meta name="theme-color" content="#081019"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="city-atlas/first-fire/arrival.css">
-<script src="city-atlas/route.js"></script><script src="deck/lock.js?v=d141"></script><script defer src="city-atlas/camera.js"></script><script defer src="city-atlas/first-fire/scene.js"></script><script defer src="city-atlas/first-fire/arrival.js"></script><script defer src="city-atlas/finder.js"></script><script defer src="city-atlas/viewer.js?v=44"></script><script type="module" src="lab/transitions/adapter/boot.mjs"></script></head><body>
 <script src="lab/transitions/astra/routes.js"></script>
+<script src="city-atlas/route.js"></script><script src="deck/lock.js?v=d141"></script><script defer src="city-atlas/camera.js"></script><script defer src="city-atlas/first-fire/scene.js"></script><script defer src="city-atlas/first-fire/arrival.js"></script><script defer src="city-atlas/finder.js"></script><script defer src="city-atlas/viewer.js?v=44"></script><script type="module" src="lab/transitions/adapter/boot.mjs"></script></head><body>
 <script src="lab/transitions/astra/bridge.js"></script><div id="atlas-shell" inert>
 <main id="world" aria-label="Explore Prometheus" tabindex="-1"><div id="backdrop"></div><div id="plates"></div><div id="glass"></div><div id="pins"></div></main>
 <nav id="head" hidden aria-label="Navigation"><button id="back" title="Back"></button><div id="tourname"></div><div class="tools"><button id="labels" title="Toggle emblems" aria-label="Toggle emblems"></button><button id="catalog" title="Directory" aria-label="Directory"></button></div></nav>

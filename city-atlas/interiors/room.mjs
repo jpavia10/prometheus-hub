@@ -1,5 +1,5 @@
 import {fullFrame} from "../restoration.mjs";
-import {openArtwork} from "./media.mjs";
+import {openArtwork,previewArtwork} from "./media.mjs";
 import {ROOM_IDS,roomFor,describeRoom} from "./registry.mjs";
 import {entrance,actionHref,roomCamera} from "./navigation.mjs";
 import {interiorUnlocked} from "../../lab/transitions/adapter/interior-lifecycle.mjs";
@@ -22,9 +22,11 @@ const isStill=()=>still||motion.matches||navigator.connection?.saveData===true;
 const marks=[],buttons=[];
 
 function frame(){
-  if(!room||!place)return;
+  if(!room)return;
   cam=roomCamera(innerWidth,innerHeight,target,zoom);
   plane.style.transform="translate("+cam.tx+"px,"+cam.ty+"px) scale("+cam.s+")";
+  if(bridge?.move)bridge.move.landing=[cam.tx,cam.ty,1774*cam.s];
+  if(!place)return;
   const top=document.querySelector("header").getBoundingClientRect().bottom-42;
   const bottom=document.querySelector("footer").getBoundingClientRect().top+32;
   marks.forEach((el,i)=>{
@@ -260,15 +262,75 @@ function guard(){
   else session?.camera();
 }
 function unavailable(){
+  clearEntry();
   $("notice").textContent="Room unavailable. Return to the city.";
   $("room").inert=false;
   $("options").hidden=true;document.querySelector("footer").hidden=true;
+}
+// The rendered room, its controls and the skippable move have independent
+// lifetimes. Keep a real painting in the view even if Escape wins the race
+// with the atlas, the transition module, the network or the image decoder.
+const bridge=window.__ptxPaint;
+let preview,previewTicket;
+function clearEntry(){
+  previewTicket?.abort();previewTicket=null;
+  preview?.image.remove();preview?.release();preview=null;
+  if(bridge?.arrival){
+    bridge.arrival.cover.remove();
+    bridge.arrival=null;
+  }
+}
+function reveal(image){
+  const entry=bridge?.arrival;
+  if(!entry?.pending)return;
+  entry.pending=false;
+  const remove=()=>{
+    entry.cover.remove();
+    if(bridge.arrival===entry&&!preview)bridge.arrival=null;
+  };
+  if(bridge.move?.other&&!bridge.move.dissolve&&!bridge.light()&&!isStill()){remove();return;}
+  const fade=image.animate?.([{opacity:0},{opacity:1}],{duration:isStill()?260:340});
+  if(fade)fade.finished.then(remove,remove);else remove();
+}
+async function startPreview(entry){
+  frame();
+  const ticket=previewTicket=new AbortController();
+  const timer=setTimeout(()=>ticket.abort(),2200);
+  let next;
+  try{
+    if(entry.preview){
+      const image=entry.preview;
+      await image.decode();
+      if(image.naturalWidth!==image.naturalHeight*2)throw Error("Invalid plate");
+      next={image,release(){}};
+    }else{
+      if(bridge.light()||navigator.onLine===false)return;
+      next=await previewArtwork(id,ticket.signal);
+    }
+    if(ticket.signal.aborted||ticket!==previewTicket||stopped||loaded||!permitted())return;
+    const {image}=next;
+    preview=next;next=null;
+    image.alt="";image.id="preview";plane.prepend(image);
+    if(bridge.move){
+      bridge.move.other=image.src;
+      bridge.move.incoming=image;
+    }
+    reveal(image);
+    if(!entry.preview)bridge.prepare(id,image);
+  }catch{
+    if(bridge.move)bridge.move.other=null;
+  }finally{clearTimeout(timer);next?.release();}
 }
 let opening=false;
 async function start(){
   if(opening)return;
   opening=true;
   if(!room)return unavailable();
+  if(bridge?.arrival&&!room.neutral){
+    if(bridge.move)bridge.move.other=null; // eligible once the picture decodes
+    bridge.arrival.ready=startPreview(bridge.arrival);
+    if(bridge.move)bridge.move.ready=bridge.arrival.ready;
+  }
   const response=await fetch("../atlas.json");
   if(!response.ok)return unavailable();
   atlas=await response.json();place=atlas.pillars[id];
@@ -288,6 +350,7 @@ async function start(){
   if(permitted()&&!stopped)showPicture();
 }
 function releasePicture(){
+  clearEntry();
   stopComparison();
   request?.abort();request=null;
   picture?.release();picture=null;loaded=false;
@@ -301,17 +364,12 @@ async function showPicture(){
   const deadline=setTimeout(()=>ticket.abort(),30000);
   $("notice").textContent="";
   try{
-    const bridge=window.__ptxPaint;
-    if(bridge?.move?.other){
-      // The same artwork remains beneath the interactive room on slow links.
-      // The upgrade never covers or disables room controls.
-      const preview=bridge.move.other;
-      if(/^data:image\/(webp|jpeg);base64,[a-zA-Z0-9+/=]+$/.test(preview)){
-        plane.style.background='center / 100% 100% no-repeat url("'+preview+'")';
-        await new Promise(resolve=>bridge.whenClear(resolve));
-        ticket.signal.throwIfAborted();
-        if(ticket!==request||!permitted()||stopped)return;
-      }
+    if(bridge?.arrival){
+      await Promise.race([bridge.arrival.ready,new Promise(resolve=>setTimeout(resolve,390))]);
+      // Avoid starting a second 8K decode while the phone is still
+      // unpacking the stored preview and the moving doorway.
+      if(preview||bridge.arrival?.preview)await new Promise(resolve=>bridge.whenClear(resolve));
+      if(ticket!==request||!permitted()||stopped)return;
     }
     const next=await openArtwork(id,ticket.signal);
     if(ticket!==request||!permitted()||stopped){next.release();return;}
@@ -320,7 +378,14 @@ async function showPicture(){
     await art.decode();
     if(ticket!==request)return;
     ticket.signal.throwIfAborted();
-    plane.style.backgroundImage="";art.hidden=false;loaded=true;$("pair").disabled=false;
+    art.hidden=false;loaded=true;$("pair").disabled=false;
+    reveal(art);
+    if(preview){
+      const old=preview;
+      const fade=art.animate?.([{opacity:0},{opacity:1}],{duration:230});
+      const drop=()=>{if(preview===old)clearEntry();};
+      if(fade)fade.finished.then(drop,drop);else drop();
+    }
     art.dataset.tier=picture.quality;
     art.dataset.source=picture.source;
     if(!room.neutral&&!picture.cues)$("notice").textContent="Still artwork · lighting unavailable";
@@ -330,7 +395,9 @@ async function showPicture(){
   }catch{
     if(ticket!==request)return;
     picture?.release();picture=null;
-    $("notice").textContent="Artwork unavailable · object links still work";art.hidden=true;
+    $("notice").textContent=preview?"Still artwork · full size unavailable":
+      bridge?.arrival?.pending?"Room unavailable · showing the entrance":"Artwork unavailable · object links still work";
+    art.hidden=true;
     $("pair").disabled=true;
   }finally{clearTimeout(deadline);}
 }

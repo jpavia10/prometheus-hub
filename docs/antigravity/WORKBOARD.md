@@ -1,6 +1,8 @@
 <!-- doc-status: historical; normative: no (superseded 12 Dec 2026 by docs/strategy/DESIGN-FIRST.md and docs/agents/queues.json; kept as a record) -->
 # Prometheus Hub — Antigravity Workboard (Argon + Hydrogen)
 
+> 21 Dec 2026 · [Room entry regression checks](../../tools/review/interior_handoff.py) accompany the painted atlas. This board remains historical.
+
 > 20 Dec 2026 · Historical cross-reference to the [painted atlas rollout](../../tools/review/painted/README.md). Current assignments remain in the queues.
 
 > **Historical (12 Dec 2026).** This board no longer assigns work. Current work: `docs/agents/queues.json` (rendered as each AI's QUEUE and HOMEWORK pages) under `docs/strategy/DESIGN-FIRST.md`.

@@ -53,6 +53,13 @@ export async function warmThreshold(id,quality='standard'){
   return asset.bytes;
 }
 
+// On a cold navigation the exterior's warm-up may have been cancelled.
+// Read a modest, verified derivative while the gallery itself is starting.
+export async function previewArtwork(id,signal){
+  const row=(await catalog(signal)).get("worlds/interior-"+id+"@1");
+  return acquire(row,row.variants.find(v=>v.quality==="standard"),signal);
+}
+
 // One selected room. A warm offline visit can reuse another size after rotation.
 export async function openArtwork(id,signal){
   const room=roomFor(id);

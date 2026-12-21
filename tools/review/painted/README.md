@@ -1,5 +1,27 @@
 # Painted atlas · 20 December 2026
 
+## Entering a room on a fast tap · 21 December
+
+[Try the Observatory entrance](https://jpavia10.github.io/prometheus-hub/?arrival=skip&place=sanctum&pillar=observatory&entry=1). Tap **Step inside** immediately. The bronze panels swing under the fixed star fan. The telescope comes into view as the stone passes, then the camera settles on the brass meridian. After exploring, **Entrance** starts from the current view. Open scenes such as Piano and Odyssey dissolve through a feathered opening.
+
+On a slow connection the doorway stays visible until a verified room preview or the full picture is ready. A late decode gets a dissolve. Tapping or pressing Escape removes the motion independently of the picture. If there is no usable interior at all, the entrance stays visible with a notice and the available links.
+
+### Browser checks
+
+In Chromium with a local copy of the published Worlds assets, the cold test blocked the exterior preload on all 39 public routes at 384 × 832 and DPR 3. All reached the room and returned, with 37 painted entries and two fallback dissolves. No sample lost both the source and destination pictures after the first image appeared. This checks decoded images in the document. A separate compositor check looks for blank rectangles in captured frames.
+
+The first desktop sweep fell back to a dissolve on 22 warm routes under load. After separating the 8K upgrade from the entry decode, all 22 played both ways at 1440 × 900 on repeat. With 8K unavailable, all 39 phone routes also reached a standard picture and returned in accelerated functional checks. The three neutral routes did not start a painted move.
+
+Slowed rasterization exposed a single blank frame on the return from Hearth. After bringing the bridge forward in page startup the repeat showed no such frame across Observatory, Hearth, Athenaeum, Cinema, Odyssey, Mythos and Piano. The flat-area detector flagged Cinema's bright screen and dark controls, which were checked visually. These are emulator checks. Frame rate and acceptance on a physical Galaxy remain unverified.
+
+Run from the Hub checkout with Playwright and Chromium. For a local Worlds mirror, add `--media /path/to/prometheus-media-worlds/a` to the first two commands.
+
+```sh
+python tools/review/interior_handoff.py --cold
+python tools/review/interior_handoff.py --desktop
+python tools/review/blank_tile_probe.py --root . --out out/tiles --slow 6
+```
+
 [Explore the city](https://jpavia10.github.io/prometheus-hub/?arrival=skip) · [Choose a journey](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=observatory) · [Timing samples and route checks](public-tour.json) · [Phone](../../../artifacts/screenshots/atlas-release/phone.jpg) · [Desktop](../../../artifacts/screenshots/atlas-release/desktop.jpg)
 
 Joseph approved the two reference journeys at 7/10 and requested the public rollout. Each trip follows the city, district, exterior, entrance and room, with each move reversed on the way home. The 9 district approaches, 39 exterior approaches, 39 entrance moves and 39 room crossings share a camera. Titan, Midas and Continuity retain neutral links. No world state, app data, live indicators or new paintings are generated. The broader living-world revision remains separate.

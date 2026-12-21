@@ -14,13 +14,19 @@
   const rooms = {
     observatory: {
       district:"sanctum", title:"Observatory", aim:[175, 216], land:[356, 322], zoom:3.3,
-      gate:[151,111,205,206,"vault"], focus:[561, 398],
+      gate:[151,132,205,206,"vault"], focus:[561, 398],
+      // The star fan stays in the stone. The bronze leaves are already
+      // ajar and the seam falls to the right of the frame's centre.
+      panels:[
+        [[151.6,139.4],[157.3,136.2],[163.6,133.9],[170.3,132.6],[179,131.8],[178.5,206],[150,206]],
+        [[184,132],[191,133.3],[197,135.1],[203.9,139.1],[205,206],[183.4,206]]
+      ],
       outer:["stars",178,157,90], inner:["stars",229,163,166], gesture:"orbit",
       mask:"149 172,164 161,207 151,247 152,282 158,307 172,292 183,245 186,193 185,157 180", beat:"Starlight travels around the brass meridian and across the star disk."
     },
     aether: {
       district:"sanctum", title:"Aether", aim:[324, 265], land:[391, 355], zoom:3,
-      gate:[177,156,212,199,"right"], focus:[548, 330],
+      gate:[177,156,212,199,"left"], focus:[548, 330],
       outer:["brass",177,55,138], inner:["rain",224,89,135], gesture:"swing",
       mask:"223 1,226 1,227 119,237 125,242 135,238 145,225 155,211 148,207 133,211 125,222 119", beat:"Wind crosses the armillary and sets the suspended brass weight swinging."
     },
@@ -158,7 +164,7 @@
     },
     orpheus: {
       district:"theatre", title:"Music", aim:[124, 111], land:[381, 199], zoom:3.7,
-      gate:[154,19,204,158,"drape"], focus:[546, 281],
+      gate:[154,19,204,158,"open"], focus:[546, 281],
       outer:["brass",179,97,117], inner:["brass",224,110,159], gesture:"strings",
       mask:"196 34,214 37,238 63,267 71,200 157", beat:"A velvet fold draws back and sunlight brushes the harp strings in sequence."
     },

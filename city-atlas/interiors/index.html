@@ -2,6 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111821"><title>Prometheus · Interiors</title>
+<link rel="preload" href="../../lab/transitions/astra/bridge.js" as="script">
+<link rel="expect" href="#plane" blocking="render">
 <link rel="stylesheet" href="room.css"><link rel="icon" href="../../icons/favicon-32.png">
 <style>html.ptx-arriving body::before{content:"";position:fixed;inset:0;z-index:2147482998;pointer-events:none;background:#060a14}</style>
 <script src="../../lab/transitions/astra/routes.js"></script>
@@ -15,11 +17,11 @@ d.classList.add("ptx-arriving");setTimeout(function(){d.classList.remove("ptx-ar
 <script src="../../deck/lock.js?v=d141"></script><script type="module" src="room.mjs"></script><script type="module" src="../../lab/transitions/adapter/boot.mjs"></script>
 </head>
 <body>
-<script src="../../lab/transitions/astra/bridge.js"></script>
 <aside id="locked" hidden>Access unavailable. <a href="../../">Return to Prometheus</a></aside>
 <main id="room" inert>
   <div id="view" tabindex="0" role="region" aria-label="Pan the room with arrow keys. Plus and minus zoom.">
-    <div id="plane"><img id="art" alt=""><div id="effects" aria-hidden="true"><div id="shade"><div></div><div></div></div><canvas id="light"></canvas><div id="apertures"><canvas id="clouds" hidden width="1" height="1"></canvas><canvas id="weather"></canvas></div></div></div>
+    <script src="../../lab/transitions/astra/bridge.js"></script>
+    <div id="plane"><img id="art" alt="" hidden><div id="effects" aria-hidden="true"><div id="shade"><div></div><div></div></div><canvas id="light"></canvas><div id="apertures"><canvas id="clouds" hidden width="1" height="1"></canvas><canvas id="weather"></canvas></div></div></div>
     <div id="marks"></div>
   </div>
   <header>
