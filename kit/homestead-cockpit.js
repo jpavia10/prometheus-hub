@@ -640,39 +640,54 @@
       g.clearRect(0, 0, W, H);
 
       var stock = readJson("prometheus.quartermaster.stock", null);
-      var rows = Array.isArray(stock) && stock.length ? stock.slice(0, 4).map(function (it) {
-        var qty = Number(it.onHand || it.qty || 4), burn = Math.max(0.05, Number(it.burnPerWeek || 1) / 7);
-        return { name: String(it.name || "Supply").slice(0, 20), days: Math.min(45, Math.round(qty / burn)) };
-      }) : [
-        { name: "Wolfgang + 4 Cats Food", days: 19 },
-        { name: "RO / Fridge Water Filters", days: 34 },
-        { name: "Agora Poly Mailers & Tape", days: 11 },
-        { name: "Propane / Hearth Fuel", days: 26 }
-      ];
+      var activeStock = Array.isArray(stock) ? stock.filter(function (it) { return it && !it.archived; }) : [];
+      if (!activeStock.length) {
+        g.strokeStyle = "rgba(255,255,255,0.14)"; g.setLineDash([4, 4]);
+        g.beginPath(); g.roundRect(12, 14, W - 24, 110, 8); g.stroke(); g.setLineDash([]);
+        g.font = "600 12px Outfit, sans-serif"; g.fillStyle = "#e8f2ff"; g.textAlign = "center";
+        g.fillText("No stock items logged yet", W / 2, 62);
+        g.font = "400 10.5px Outfit, sans-serif"; g.fillStyle = "rgba(218, 230, 248, 0.72)";
+        g.fillText("Add supplies below for storm runway", W / 2, 82);
+        g.textAlign = "left";
+      } else {
+        var rows = activeStock.slice(0, 4).map(function (it) {
+          var qty = typeof it.onHand === "number" && Number.isFinite(it.onHand) ? it.onHand
+            : (typeof it.qty === "number" && Number.isFinite(it.qty) ? it.qty : null);
+          var burnW = Number(it.burnPerWeek);
+          var days = (qty !== null && Number.isFinite(burnW) && burnW > 0)
+            ? Math.min(45, Math.round(qty / (burnW / 7))) : null;
+          return { name: String(it.name || "Supply").slice(0, 20), days: days };
+        });
 
-      /* 14-day mountain storm buffer line */
-      var barX = 152, barW = Math.max(90, W - barX - 54);
-      var bufX = barX + (14 / 45) * barW;
-      g.strokeStyle = "rgba(201, 184, 234, 0.55)";
-      g.setLineDash([4, 3]);
-      g.beginPath(); g.moveTo(bufX, 12); g.lineTo(bufX, 128); g.stroke();
-      g.setLineDash([]);
-      g.font = "500 9px Outfit, sans-serif"; g.fillStyle = "#c9b8ea";
-      g.fillText("14d Storm Floor", bufX - 28, 10);
+        /* 14-day mountain storm buffer line */
+        var barX = 152, barW = Math.max(90, W - barX - 54);
+        var bufX = barX + (14 / 45) * barW;
+        g.strokeStyle = "rgba(201, 184, 234, 0.55)";
+        g.setLineDash([4, 3]);
+        g.beginPath(); g.moveTo(bufX, 12); g.lineTo(bufX, 128); g.stroke();
+        g.setLineDash([]);
+        g.font = "500 9px Outfit, sans-serif"; g.fillStyle = "#c9b8ea";
+        g.fillText("14d Storm Floor", bufX - 28, 10);
 
-      rows.forEach(function (r, idx) {
-        var y = 22 + idx * 27;
-        g.font = "500 11px Outfit, sans-serif";
-        g.fillStyle = "rgba(232, 239, 252, 0.88)";
-        g.fillText(r.name, 12, y + 10);
-        g.fillStyle = "rgba(255,255,255,0.07)";
-        g.beginPath(); g.roundRect(barX, y + 1, barW, 11, 5); g.fill();
-        var ok = r.days >= 14;
-        g.fillStyle = ok ? "#9fe6c2" : "#f2a7a7";
-        g.beginPath(); g.roundRect(barX, y + 1, Math.max(6, (r.days / 45) * barW), 11, 5); g.fill();
-        g.font = "600 10.5px Outfit, sans-serif";
-        g.fillText(r.days + "d", barX + barW + 8, y + 10);
-      });
+        rows.forEach(function (r, idx) {
+          var y = 22 + idx * 27;
+          g.font = "500 11px Outfit, sans-serif";
+          g.fillStyle = "rgba(232, 239, 252, 0.88)";
+          g.fillText(r.name, 12, y + 10);
+          g.fillStyle = "rgba(255,255,255,0.07)";
+          g.beginPath(); g.roundRect(barX, y + 1, barW, 11, 5); g.fill();
+          if (r.days === null) {
+            g.font = "500 10px Outfit, sans-serif"; g.fillStyle = "rgba(218, 230, 248, 0.6)";
+            g.fillText("—", barX + barW + 8, y + 10);
+            return;
+          }
+          var ok = r.days >= 14;
+          g.fillStyle = ok ? "#9fe6c2" : "#f2a7a7";
+          g.beginPath(); g.roundRect(barX, y + 1, Math.max(6, (r.days / 45) * barW), 11, 5); g.fill();
+          g.font = "600 10.5px Outfit, sans-serif";
+          g.fillText(r.days + "d", barX + barW + 8, y + 10);
+        });
+      }
 
       /* Bottom Valley Run vs Delivery Verdict */
       var activeStops = stops.filter(function (s) { return s.on; });
