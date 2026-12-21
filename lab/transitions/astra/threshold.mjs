@@ -1,4 +1,4 @@
-import {prime,atmosphere,pass,pool} from "./optics.mjs";
+import {prime,atmosphere,pass,pool,tint} from "./optics.mjs";
 // A door in two paintings. All masks are stationary in the painting's own
 // 1100 x 550 reference frame. Only transforms and opacity run on the clock.
 const cinema = {
@@ -62,9 +62,88 @@ function folio(room,animate,inside){
   const pageLight=pool(room,521,349,234,85,'#ffd081');
   animate(pageLight,[[.41,0,xy(66,1)],[.633,.57,xy(0,-2)],[.93,0,xy(-76,0)]]);
 }
+const unit=1100/450;
+const pathOf=coords=>coords.map(p=>p.map(n=>Math.round(n*unit)).join(' ')).join(',');
+const parse=path=>path.split(',').map(pair=>pair.split(' ').map(Number));
+function crop(mask){
+  const p=parse(mask), xs=p.map(a=>a[0]), ys=p.map(a=>a[1]);
+  const x=Math.min(...xs),y=Math.min(...ys);
+  return [x,y,Math.max(...xs)-x,Math.max(...ys)-y];
+}
+// An opening follows the architecture. Only hinged doors have solid leaves.
+// An open loggia, table or gangway can never grow an invented door.
+function aperture({gate:[l,t,r,b,kind],focus}){
+  const cx=(l+r)/2,cy=(t+b)/2,rx=(r-l)/2,ry=(b-t)/2;
+  const arch=['arch','round','vault','half'].includes(kind);
+  const cap=Math.min(rx,ry*.78);
+  const arc=(a,z,h,y)=>Array.from({length:17},(_,i)=>{
+    const angle=a+(z-a)*i/16;
+    return [cx+rx*Math.cos(angle),y+h*Math.sin(angle)];
+  });
+  const quad=(a,c)=>[[a,t],[c,t],[c,b],[a,b]];
+  const contour=kind==='oval'?arc(0,2*Math.PI,ry,cy):
+    arch?[[l,b],...arc(Math.PI,2*Math.PI,cap,t+cap),[r,b]]:quad(l,r);
+  const leaves=[];
+  function leaf(coords,edge,side){
+    leaves.push([pathOf(coords),pathOf([[edge,cy]]),side]);
+  }
+  if(kind==='vault'){
+    leaf([[l,b],...arc(Math.PI,1.5*Math.PI,cap,t+cap),[cx,b]],l,-1);
+    leaf([[cx,b],...arc(1.5*Math.PI,2*Math.PI,cap,t+cap),[r,b]],r,1);
+  }
+  if(kind==='pair'){leaf(quad(l,cx),l,-1);leaf(quad(cx,r),r,1)}
+  if(kind==='left'||kind==='round')leaf(contour,l,-1);
+  if(kind==='right')leaf(contour,r,1);
+  if(kind==='half')leaf([[cx,t+cap],[r,t+cap*.72],[r,b],[cx,b-ry*.17]],r,1);
+  if(kind==='ajar')leaf([[l,t],[l+rx*.74,t+ry*.2],[l+rx*.74,b-ry*.21],[l,b]],l,-1);
+  if(kind==='drape'){
+    leaf([[l,t],[cx,t],[l+rx*.43,cy],[l+rx*.17,cy+ry*.15],[l+rx*.42,b],[l,b]],l,-1);
+  }
+  return {opening:pathOf(contour),aim:[cx*unit,cy*unit],focus,leaves,
+    width:rx*2*unit,height:ry*2*unit,sill:b*unit,kind};
+}
+// A single beat at the far end of the move. The surface is a local cut
+// from the arriving room, sampled at exactly the same scale as the plate.
+function accent(room,src,{mask,gesture,inner},animate){
+  const shape=pathOf(parse(mask)),box=crop(shape),[x,y,w,h]=box,color=tint(inner[0]);
+  const origin=(x+w/2)+' '+y;
+  const piece=cutout(room,src,box,shape,origin);
+  const pose=(a,b=0)=>'perspective(620px) rotate('+a+'deg) rotateX('+b+'deg)';
+  const turn=gesture==='swing'?7:gesture==='balance'?3:0;
+  if(turn){
+    animate(piece,[[.38,0,pose(0)],[.46,.96,pose(-turn*.7)],[.565,1,pose(-turn)],[.753,1,pose(turn*.57)],[.94,0,pose(0)]]);
+  }else if(gesture==='lift'){
+    piece.style.transformOrigin='10% 88%';
+    animate(piece,[[.41,0,pose(0)],[.47,1,pose(-1,5)],[.63,1,pose(-6,38)],[.76,1,pose(-4,26)],[.9,0,pose(0)]]);
+  }else if(gesture==='wings'){
+    piece.style.transformOrigin='50% 70%';
+    animate(piece,[[.37,0,pose(0)],[.46,1,pose(-1,12)],[.61,1,pose(0,46)],[.84,1,pose(0,-5)],[.93,0,pose(0)]]);
+  }else animate(piece,[[.36,0],[.46,1],[.81,1],[.93,0]]);
+  if(gesture==='orbit'||gesture==='fan'){
+    const ring=layer(piece,'inset:-60%;width:220%;height:220%;transform-origin:center;'+
+      'background:conic-gradient(from 0deg,transparent 51%,'+color+'00 66%,'+color+'77 83%,#fff9cae8 88%,transparent 91%)');
+    animate(ring,[[.36,0,'rotate(-130deg)'],[.58,.83,'rotate(-14deg)'],[.8,.58,'rotate(116deg)'],[.94,0,'rotate(162deg)']]);
+  }else if(gesture==='strings'||gesture==='windows'){
+    const n=gesture==='strings'?9:3;
+    for(let i=0;i<n;i++){
+      const t=.38+i*.32/n,lit=pool(piece,(i+.5)*w/n,h*.53,w*1.56/n,h*1.72,color);
+      animate(lit,[[t,0],[t+.085,.76],[t+.216,0]]);
+    }
+  }else{
+    const rise=gesture==='climb',water=gesture==='ripple';
+    const sheen=layer(piece,'width:100%;height:100%;background:'+(water?
+      'repeating-linear-gradient(-6deg,transparent 0 9%,#d5f7ff80 11%,transparent 14% 17%)':
+      'linear-gradient(112deg,transparent 15%,'+color+'60 41%,#fff9dbde 51%,'+color+'38 58%,transparent 78%)'));
+    animate(sheen,[[.35,0,xy(-w,rise?h*.4:0)],[.585,water?.57:.79,xy(-w*.09,0)],
+      [.79,.64,xy(w*.46,rise?-h*.19:0)],[.93,0,xy(w,0)]]);
+  }
+}
 function stage(move,animate,base){
   const {k,back,img,other,bounds,door}=move;
-  const {opening,aim:[ax,ay],focus:[fx,fy],leaves}=spec[k];
+  const route=globalThis.AstraRoutes?.room(k);
+  const shape=route?aperture(route):spec[k];
+  const {opening,aim:[ax,ay],focus:[fx,fy],leaves}=shape;
+  const color=route?tint(route.inner[0]):'#ffb346';
   const W=innerWidth,H=innerHeight;
   const outside=back?other:img.src, inside=back?img.src:other;
   const room=layer(base,'width:1100px;height:550px');
@@ -72,8 +151,8 @@ function stage(move,animate,base){
   const normal=Math.max(W/1100,H/550);
   const target=[Math.max(W-normal*1100,Math.min(0,W/2-fx*normal)),(H-normal*550)/2,1100*normal];
   const near=normal;
-  const startSize=k==='athenaeum'?1:.86;
-  const through=(x,y,s)=>xy(Math.min(0,Math.max(W-1100*s,W/2-x*s)),H/2-y*s)+' scale('+s+')';
+  const startSize=route?1:k==='athenaeum'?1:.86;
+  const through=(x,y,s)=>xy(Math.min(0,Math.max(W-1100*s,W/2-x*s)),route?Math.min(0,Math.max(H-550*s,H/2-y*s)):H/2-y*s)+' scale('+s+')';
   const roomEnd=fit(back?bounds:target);
   // Small, deep stage at first sight. The interior travels more slowly than
   // the stone surround. By the time the surround passes, the room covers.
@@ -85,35 +164,43 @@ function stage(move,animate,base){
     [.174,1,through(fx,275,near*(startSize+.01))],[.29,1,through(fx,275,near*(startSize+.02))],
     [.47,1,mid],[.65,1,through(fx,275,near*1.09)],[.96,1,roomEnd],[1,1,roomEnd]]);
   const bronze=k==='athenaeum';
-  prime(bronze);
+  prime(route?route.inner[0]!=='fire':bronze);
+  if(route)accent(room,inside,route,animate);
   if(bronze)folio(room,animate,inside);
-  atmosphere(room,bronze?'folio':'projector',{animate,phase:'inside'});
+  atmosphere(room,route?'inside-'+k:bronze?'folio':'projector',{animate,phase:'inside'});
   room.style.background='#3c2116';
   const stone=layer(base,'width:1100px;height:550px');
   const hole='polygon(evenodd,0 0,1100px 0,1100px 550px,0 550px,0 0,'+points(opening)+','+points(opening.split(',')[0])+')';
   plate(stone,outside,'clip-path:'+hole);
-  const spill=pool(stone,ax,ay,bronze?287:172,bronze?389:220);
+  const spill=pool(stone,ax,ay,route?shape.width*1.5:bronze?287:172,route?shape.height*1.23:bronze?389:220,color);
   animate(spill,[[.08,0,'scale(.15)'],[.31,.46,'scale(.78)'],[.47,.25,'scale(1.15)'],[.6,0,'scale(1.45)']]);
-  const floor=layer(stone,'left:'+px(ax-121)+';top:'+px(bronze?435:376)+';width:242px;height:155px;clip-path:polygon(36% 0,66% 0,100% 100%,0 100%);background:linear-gradient(#ffdb8dbb,transparent);transform-origin:50% 0');
-  animate(floor,[[.11,0,'scale(.25,.1)'],[.38,.72,'scale(1)'],[.54,0,'scale(1.5)']]);
+  const floor=layer(stone,'left:'+px(ax-121)+';top:'+px(route?shape.sill:bronze?435:376)+';width:242px;height:155px;clip-path:polygon(36% 0,66% 0,100% 100%,0 100%);background:linear-gradient(#ffdb8dbb,transparent);transform-origin:50% 0');
+  if(route)floor.style.background='linear-gradient('+color+'a6,transparent)';
+  if(shape.kind==='oval')floor.remove();
+  else animate(floor,[[.11,0,'scale(.25,.1)'],[.38,.72,'scale(1)'],[.54,0,'scale(1.5)']]);
   for(const [mask,origin,side] of leaves){
-    const box=bronze?[side<0?528:652,23,104,420]:[side<0?497:555,215,42,167];
+    const box=route?crop(mask):bronze?[side<0?528:652,23,104,420]:[side<0?497:555,215,42,167];
     const wing=cutout(stone,outside,box,mask,origin);
-    if(bronze){
+    if(bronze||route&&shape.kind!=='drape'){
       const swing=deg=>'perspective(560px) rotateY('+(side*deg)+'deg)';
       animate(wing,[[.11,1,swing(0)],[.32,1,swing(34)],[.49,1,swing(79)],[.62,0,swing(89)]]);
     }else animate(wing,[[.12,1,'scaleX(1)'],[.36,1,'scaleX(.72)'],[.55,1,'scaleX(.21)'],[.7,0,'scaleX(.08)']]);
   }
   const shut=plate(stone,outside);
-  animate(shut,[[0,1],[.12,1],[.32,0]]);
+  animate(shut,[[0,1],[route?.18:.12,1],[route?.365:.32,0]]);
   const start=fit(back?door:bounds);
   stone.style.transform=start;
   const s=(back?door:bounds)[2]/1100;
-  const finish=Math.max(s*2.5,Math.min(s*4.6,W/(bronze?190:73)),H/(bronze?350:138));
+  const finish=route?Math.max(s*2.65,Math.min(s*5.3,Math.max(W/shape.width,H/shape.height)*1.24)):Math.max(s*2.5,Math.min(s*4.6,W/(bronze?190:73)),H/(bronze?350:138));
   animate(stone,[[0,1,start],[.108,1,start],[.18,1,through(ax,ay,s*1.096)],[.26,1,through(ax,ay,s*1.28)],
     [.43,1,through(ax,ay,s*1.99)],[.55,1,through(ax,ay,Math.max(s*2.55,finish*.74))],
     [.68,0,through(ax,ay,finish*1.18)],[1,0,through(ax,ay,finish*1.18)]]);
-  pass(base,animate,W/2,H/2,bronze);
+  pass(base,animate,W/2,H/2,route?route.inner[0]!=='fire':bronze);
+  if(route){
+    const gleam=pool(stone,ax,ay,Math.max(8,shape.width*.07),shape.height*.94,color);
+    animate(gleam,[[.07,0],[.24,.81,'scaleX(1)'],[.43,.28,'scaleX(4)'],[.58,0,'scaleX(6)']]);
+    return;
+  }
   for(const side of [-1,1]){
     const trim=bronze?ax+side*18:ax+side*12;
     const edge=pool(stone,trim,ay,bronze?18:7,bronze?320:139,bronze?'#ffcd62':'#ff7919');

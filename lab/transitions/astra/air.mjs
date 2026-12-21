@@ -64,13 +64,34 @@ void main(){
     squash=.08+.43*abs(sin(turn*1.4));
     hue=mix(vec3(.88,.44,.08),vec3(1.,.93,.63),abs(cos(turn)));
     heat=.83*abs(sin(turn*1.4));
-  }else{
+  }else if(kind<4.5){
     // A draft lifts loose fibres from the desk or the threshold.
     p=region.xy+region.zw*vec2(span*(.12+.42*age)+breeze*age*.16-.41*age,-age*scale*.73);
     theta=turn+span*2.;
     squash=.24+seed.x*.38;
     heat=.63+.64*abs(cos(turn*1.4));
     hue=vec3(1.,.84,.55);
+  }else if(kind<5.5){
+    // Starlight on an instrument. Keep points in their own circular orbits.
+    float a=angle+t*(.08+.14*depth);
+    p=region.xy+region.zw*vec2(cos(a),sin(a))*sqrt(seed.y);
+    heat=.28+.99*pow(.5+.5*sin(turn*1.8),3.);
+    hue=mix(vec3(.39,.71,1.),vec3(1.,.92,.67),seed.w);
+  }else if(kind<6.5){
+    // The flat silver reflection breaks and reforms as a wave travels.
+    p=region.xy+region.zw*vec2(seed.x+.03*age,seed.y+.017*sin(t*2.+angle));
+    theta=.05*sin(turn);squash=.12;radius*=2.9;
+    heat=.15+.95*pow(.5+.5*sin(seed.y*45.+angle*1.4-t*3.),3.);
+    hue=vec3(.67,.94,1.);
+  }else if(kind<7.5){
+    p=region.xy+region.zw*vec2(seed.x-.13*age,age);
+    theta=1.69;squash=.11;radius*=1.96;
+    heat=.28+.25*seed.x;hue=vec3(.68,.81,1.);
+  }else{
+    p=region.xy+region.zw*vec2(seed.x+.13*breeze-age*.29,age+.033*sin(turn));
+    radius*=1.6;theta=turn;
+    squash=.13+abs(cos(turn))*.64;heat=.47+.48*abs(cos(turn));
+    hue=mix(vec3(.83,.44,.91),vec3(1.,.81,.69),seed.y);
   }
   float flare=1.+focal*1.95;
   float width=clamp(radius*2.45*pitch*flare,3.,54.);
@@ -114,6 +135,25 @@ const boxes={
   acropolis:[135,0,703,353],athenaeum:[160,0,666,450],
   projector:[450,88,466,331],folio:[183,0,792,464]
 };
+// Reuse these small point clouds. The parent places them on each actual
+// object, so adding destinations never allocates another emission buffer.
+const shaft=[695,1,148,4,275,294,.1], lift=[235,4,242,235,119,171,.25];
+const fields={
+  fire:[[437,0,230,160,118,164,.51],[194,4,235,174,211,141,.29]],
+  sun:[shaft,lift],
+  paper:[shaft,[311,4,243,165,161,154,.29]],
+  leaf:[shaft,[45,3,128,8,300,268,.21]],
+  petal:[shaft,[72,8,113,8,313,274,.15]],
+  brass:[shaft,[260,5,230,160,100,78,.36]],
+  stars:[[677,5,230,157,168,99,.23],[131,5,233,159,111,29,.34]],
+  glass:[[421,5,230,157,168,99,.23],shaft],
+  sea:[[568,6,60,124,330,66,.72],[123,4,254,180,168,112,.17]],
+  rain:[[732,7,128,12,278,263,.78],[177,6,91,259,276,22,.73]]
+};
+for(const [k,emitters] of Object.entries(fields)){
+  sources[k]=emitters;
+  boxes[k]=[0,0,460,320];
+}
 export function createAir(){
   const canvas=document.createElement('canvas');
   canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';

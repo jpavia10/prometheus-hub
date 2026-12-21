@@ -191,7 +191,7 @@ async function environment(){
     if(volume&&(!visible()||isStill()||window.__ptxPaint?.light())){volume.remove();volume=null;}
     if(!visible()){mount?.pause();controls?.project(null);return;}
     if(atmosphere&&!volume&&!isStill()&&!window.__ptxPaint?.light()){
-      volume=atmosphere(plane,id==="dionysia"?"projector":"folio");
+      volume=atmosphere(plane,id==="dionysia"?"projector":id==="athenaeum"?"folio":"inside-"+id);
       if(volume)volume.style.transform="scale("+1774/1100+")";
     }
     mount?.resume();

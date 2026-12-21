@@ -21,9 +21,10 @@ const mix=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 
 export async function fly({host,old,fresh,from,to,id,reverse,calm,door,signal}){
- const shot=shots[id];if(!shot||!old||!fresh)return;
- const W=innerWidth,H=innerHeight,cool=id==='acropolis'||id==='athenaeum';
- const district=id==='theatre'||id==='acropolis';
+ const route=globalThis.AstraRoutes, area=route?.district(id);
+ const shot=shots[id]||area||route?.room(id);if(!shot||!old||!fresh)return;
+ const W=innerWidth,H=innerHeight,cool=id==='acropolis'||id==='athenaeum'||!!shot.outer&&shot.outer[0]!=='fire';
+ const district=id==='theatre'||id==='acropolis'||!!area;
  const duration=calm?390:door?1380:district?1700:1580;
  const root=el(host,'inset:0;overflow:hidden;z-index:3;isolation:isolate');
  root.setAttribute('aria-hidden','true');root.dataset.flight=id;

@@ -10,7 +10,8 @@
     if (choice !== 'on' && localStorage.getItem('prometheus.ptx') === '0') return;
     if (localStorage.getItem('prometheus.ptx.level') === 'direct') return;
   } catch { return; }
-  const supports = id => id === 'dionysia' || id === 'athenaeum';
+  const supports = id => id === 'dionysia' || id === 'athenaeum' || !!window.AstraRoutes?.room(id);
+  const district = id => id === 'theatre' || id === 'acropolis' || !!window.AstraRoutes?.district(id);
   const prefix = 'prometheus.ptx.astra.';
   const get = key => { try { return sessionStorage.getItem(prefix + key); } catch { return null; } };
   const set = (key, value) => {
@@ -28,10 +29,24 @@
   const light = () => navigator.connection?.saveData || navigator.connection?.metered ||
     /2g|3g/.test(navigator.connection?.effectiveType);
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // One pair of public plates per tab. A late warm-up from a place we
+  // already left cannot evict the next door, even after BFCache restore.
+  const retain = k => {
+    if (get('active') === k) return;
+    try {
+      for (let i=sessionStorage.length-1; i>=0; i--) {
+        const name=sessionStorage.key(i);
+        if (!name?.startsWith(prefix)) continue;
+        const match=/^(?:in|out|door)\.([a-z-]+)$/.exec(name.slice(prefix.length));
+        if (match && match[1] !== k && supports(match[1])) sessionStorage.removeItem(name);
+      }
+      set('active',k);
+    } catch { /* storage unavailable */ }
+  };
   const file = (key, blob) => {
     if (!blob || blob.size > 950000) return;
     const reader = new FileReader();
-    reader.onload = () => { if (!locked()) set(key, reader.result); };
+    reader.onload = () => { if (!locked() && key.split('.')[1] === get('active')) set(key, reader.result); };
     reader.readAsDataURL(blob);
   };
   const valid = url => typeof url === 'string' && url.length < 1300000 &&
@@ -50,11 +65,12 @@
       if (!signal || signal.aborted) fn();
       else signal.addEventListener('abort',fn,{once:true});
     },
-    supports, light, still,
+    supports, district, light, still,
     // Before the door opens, prepare a bounded copy of public art, never a screenshot
     // or UI content. No canvas work, encoding or storage of pixels on the tap path.
     prepare(k, image) {
       if (!supports(k) || locked() || !image?.naturalWidth) return;
+      retain(k);
       const key = (room ? 'in.' : 'out.') + k;
       if (valid(get(key))) return;
       setTimeout(() => {
@@ -68,10 +84,11 @@
         } catch { /* no readable art: normal link */ }
       });
     },
-    hasRoom(k) { return valid(get('in.' + k)); },
+    hasRoom(k) { if (!supports(k)) return false; retain(k); return valid(get('in.' + k)); },
     warm(k, blob) { if (supports(k) && !light() && !locked()) file('in.' + k, blob); },
     depart(k, back) {
       if (!supports(k) || locked()) return false;
+      retain(k);
       const scene = window.__ptxAtlasView?.readView();
       const plate = back ? document.getElementById('plane') : scene?.id === k && scene.plate;
       if (!plate || plate.hidden || (!back && !plate.naturalWidth)) return false;

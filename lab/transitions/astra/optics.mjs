@@ -87,17 +87,59 @@ const centres={
   acropolis:[516,143,344,287],athenaeum:[518,209,261,370],
   projector:[684,224,322,173],folio:[521,272,305,272]
 };
+const palette={
+  fire:'#ff741b',sun:'#ffcb70',paper:'#ffdb9a',leaf:'#e2c354',petal:'#ee91af',
+  stars:'#70aaff',brass:'#ffad43',glass:'#59d8d5',sea:'#77dbff',rain:'#99beee'
+};
+export const tint=kind=>palette[kind];
+function sceneFor(key){
+  const inside=key.startsWith('inside-');
+  const registry=globalThis.AstraRoutes;
+  const shot=inside?registry?.room(key.slice(7)):registry?.room(key)||registry?.district(key);
+  const field=inside?shot?.inner:shot?.outer;
+  if(!field)return;
+  const [kind,x,y,w]=field,s=inside?1100/450:2;
+  return {inside,kind,cx:x*s,cy:y*s,w:w*s,h:w*s*.87};
+}
+// A bounded plane centred on the actual instrument, tree, lamp or pool.
+// The same registration is used in flight, after landing and on return.
+function localAir(host,{kind,cx:x,cy:y,w,h}){
+  const color=tint(kind);
+  if(kind==='fire')flame(host,x,y,w/232,197);
+  else if(['stars','sea','rain'].includes(kind)){
+    const mist=patch(host,'drift',x,y,w*1.32,h*.75);
+    breathe(mist,6100,[[.27,tr(-41,14,1.15)],[.54,tr(34,-8,1)]],2520);
+  }else sunlight(host,x,y-h*.26,w*1.28,h*1.14,.53);
+  const reflection=kind==='sea';
+  const source=pool(host,x,y,w*.64,reflection?h*.14:h*.67,color);
+  breathe(source,3100,[[.12,'scale(.82)'],[.34,'scale(1.14)'],[.19,'scale(.94)']],760);
+  if(reflection||kind==='stars'||kind==='glass'){
+    for(let j=0;j<3;j++){
+      const bar=pool(host,x+(j-1)*w*.09,y+(j-1)*h*.045,w*(.27+.19*j),3+j,color);
+      breathe(bar,1350+431*j,[[0,tr(-19,0,.6)],[.61,tr(0,0,1.05)],[0,tr(14,0,.87)]],1120*j);
+    }
+  }
+  // Softly feather the extent of the small GPU field. No full-screen mask.
+  return layer(host,'inset:auto;left:'+x+'px;top:'+y+'px;width:460px;height:320px;'+
+    'transform:translate(-50%,-50%) scale('+w/344+');mask-image:radial-gradient(ellipse closest-side,black 62%,transparent)');
+}
 export function atmosphere(parent,key,{animate,phase='rest'}={}){
-  if(!centres[key]||quiet())return;
-  const lib=key==='athenaeum'||key==='acropolis'||key==='folio';
+  if(quiet())return;
+  const scene=sceneFor(key);
+  if(!centres[key]&&!scene)return;
+  const lib=scene?scene.kind!=='fire':key==='athenaeum'||key==='acropolis'||key==='folio';
   prime(lib);
-  const inside=key==='projector'||key==='folio',width=inside?1100:900;
+  const inside=scene?.inside||key==='projector'||key==='folio',width=inside?1100:900;
   const host=layer(parent,'contain:layout paint;width:'+width+'px;height:'+width/2+'px;transform-origin:0 0;overflow:hidden');
   host.dataset.air=key;host.setAttribute('aria-hidden','true');
-  const [x,y,w,h]=centres[key];
+  const [x,y,w,h]=centres[key]||[scene.cx,scene.cy,scene.w,scene.h];
   // A cool penumbra gives the eye room to adjust before a warm reveal.
   const dark=lib?'#081f28':'#200d12';
-  layer(host,'background:radial-gradient(ellipse '+w*.89+'px '+h*.88+'px at '+x+'px '+y+'px,transparent 21%,'+dark+'33 66%,'+dark+'6e 114%),linear-gradient(0deg,#0b0e1b44,transparent 48%)');
+  const emitter=scene?localAir(host,scene):host;
+  if(scene){
+    // Leave a generous amount of open sky on narrow crops.
+    layer(host,'background:radial-gradient(ellipse '+Math.max(310,w)+'px '+Math.max(255,h)+'px at '+x+'px '+y+'px,transparent 25%,'+dark+'18 72%,'+dark+'43 115%)');
+  }else layer(host,'background:radial-gradient(ellipse '+w*.89+'px '+h*.88+'px at '+x+'px '+y+'px,transparent 21%,'+dark+'33 66%,'+dark+'6e 114%),linear-gradient(0deg,#0b0e1b44,transparent 48%)');
   switch(key){
     case 'theatre':
       [[324,214,.48],[475,220,.58],[398,210,.34],[445,233,.5]].forEach((a,i)=>flame(host,...a,178*i));
@@ -141,15 +183,22 @@ export function atmosphere(parent,key,{animate,phase='rest'}={}){
     // Local bloom and rolling smoke at the source, never a white-out.
     const volume=patch(host,'drift',x,y,w*1.5,h);
     animate(volume,[[start,0,tr(44,28,.63)],[peak,.95,tr(0,0)],[1,0,tr(-58,-52,1.28)]]);
-    const hotspot=pool(host,x,key==='folio'?348:y,w*.99,h*.89,lib?'#ffca64':'#ff7819');
+    const hotspot=pool(host,x,key==='folio'?348:y,w*.99,h*.89,scene?tint(scene.kind):lib?'#ffca64':'#ff7819');
     animate(hotspot,[[start,0,'scale(.25)'],[peak-.06,lib?.48:.57,'scale(.77)'],[.905,0,'scale(1.42)']]);
   }
-  air?.then(paint=>{if(host.isConnected&&!quiet())paint?.(host,key)}).catch(()=>{});
+  air?.then(paint=>{if(host.isConnected&&!quiet())paint?.(emitter,scene?.kind||key)}).catch(()=>{});
   return host;
 }
 // The very first light is in the city painting. Each basket keeps its own
 // register as the camera passes the bridge. The hill catches the sunset.
 export function approach(parent,id,animate){
+  const shot=globalThis.AstraRoutes?.room(id)||globalThis.AstraRoutes?.district(id);
+  if(shot){
+    const [x,y]=shot.aim, span=shot.district?124:78;
+    const glint=pool(parent,x,y,span,span*.76,tint(shot.outer[0]));
+    animate(glint,[[0,0,'scale(.64)'],[.22,.54,'scale(1.06)'],[.51,0,'scale(1.42)']]);
+    return;
+  }
   const hill=id==='acropolis'||id==='athenaeum';
   const far=id==='theatre'||id==='acropolis';
   const from=far?0:.83;

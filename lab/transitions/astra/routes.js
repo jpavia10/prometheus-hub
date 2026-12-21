@@ -1,0 +1,20 @@
+// Registration in the public atlas. Camera pairs use 900 x 450, aperture,
+// local light and silhouette use 450 x 225. No player or images on this path.
+// The parser and the module player must agree before a room can take over.
+(() => {
+  const districts = {
+    "sanctum": {aim:[142, 77], land:[201, 117], zoom:3.32, outer:["stars",92,75,120]},
+  };
+  const rooms = {
+    observatory: {
+      district:"sanctum", title:"Observatory", aim:[175, 216], land:[356, 322], zoom:3.3,
+      gate:[151,111,205,206,"vault"], focus:[561, 398],
+      outer:["stars",178,157,90], inner:["stars",229,163,166], gesture:"orbit",
+      mask:"149 172,164 161,207 151,247 152,282 158,307 172,292 183,245 186,193 185,157 180", beat:"Starlight travels around the brass meridian and across the star disk."
+    },
+  };
+  globalThis.AstraRoutes = Object.freeze({
+    room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
+    district: id => Object.hasOwn(districts,id) ? districts[id] : undefined
+  });
+})();

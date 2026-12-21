@@ -26,12 +26,12 @@ function drop(k){
  handles.get(k)?.release();handles.delete(k);delete art[k];
  if(k==='city')original=null;
 }
-// Pilot only. Start on the installed plate. Refine after a pause and
+// Painted routes start on the installed plate. Refine after a pause and
 // leave the lighter image decoded for the next camera movement.
-const pilotPlate=k=>!!window.__ptxPaint&&(k==='city'||k==='theatre'||k==='acropolis'||window.__ptxPaint.supports(k));
+const paintedPlate=k=>!!window.__ptxPaint&&(k==='city'||window.__ptxPaint.district(k)||window.__ptxPaint.supports(k));
 let refinement;
 function refineStill(k,base){
- if(!pilotPlate(k)||base.dataset.tier!=='recovery'||window.__ptxPaint.light()||
+ if(!paintedPlate(k)||base.dataset.tier!=='recovery'||window.__ptxPaint.light()||
    !livingEnabled||params.get('worlds')==='preview')return;
  refinement?.abort();
  const ctrl=refinement=new AbortController();
@@ -57,7 +57,7 @@ function refineStill(k,base){
 async function load(k){
  if(art[k])return art[k];
  let im;
- if(livingEnabled&&!pilotPlate(k)&&params.get('worlds')!=='preview'){
+ if(livingEnabled&&!paintedPlate(k)&&params.get('worlds')!=='preview'){
    try{
      const {fullFrame}=await import('./restoration.mjs');
      const picture=await fullFrame(k==='city'?'city':'outside-'+k);
@@ -162,7 +162,7 @@ function position(){
  if(finderButton)finderButton.hidden=!(finderPreview&&city&&!window.FirstFire?.active); 
  if(!city&&active&&entryMode){const node=pins.querySelector('.on');if(node){let r=node.getBoundingClientRect(),f=info.getBoundingClientRect();if(r.bottom>f.top&&r.left<f.right&&r.right>f.left)node.hidden=true}}
 }
-// Ambient pilot planes are siblings of the painting, below pins and controls.
+// Ambient light planes are siblings of the painting, below pins and controls.
 // Keep the same plane through pan, zoom and the deferred 8K replacement.
 let atmosphere,volume;
 function projectAir(){
@@ -170,7 +170,7 @@ function projectAir(){
  const key=active||place;
  const show=atmosphere&&frame&&bridge&&!bridge.move&&!motion&&!bridge.still()&&!bridge.light()&&
    !document.hidden&&!$('pk-lock')&&!world.classList.contains('depart')&&
-   (bridge.supports(key)||key==='theatre'||key==='acropolis');
+   (bridge.supports(key)||bridge.district(key));
  if(volume&&(!show||!volume.isConnected||volume.dataset.air!==key)){volume.remove();volume=null}
  if(show&&!volume){
    volume=atmosphere(plates,key);
@@ -253,19 +253,19 @@ async function travel(next){
  const incoming={s:q/ratio,x:m.district[0]-(sx-W/2)*ratio/q,y:m.district[1]-(sy-H/2)*ratio/q};
  const match={s:q,x:m.city[0]-(sx-W/2)/q,y:m.city[1]-(sy-H/2)/q};
  if(!entering)di=departing(di);
- const pilot=window.__ptxPaint&&['theatre','acropolis'].includes(district);
- if(!pilot)plates.replaceChildren(ci,di);
+ const painted=window.__ptxPaint?.district(district);
+ if(!painted)plates.replaceChildren(ci,di);
  const render=t=>{
  const phase=entering?t:1-t,move=smooth(phase/.6),fade=smooth((phase-.51)/.24);
  let camera=mixView(c,match,move),a=(rotation&&!motion?m.rollDegrees:0)*Math.pow(Math.sin(Math.PI*phase),2);
  draw(ci,camera,a);draw(di,mixView(incoming,dst,smooth((phase-.67)/.33)),a);di.style.opacity=fade;ci.style.opacity=1;
  const blur=2.7*Math.sin(Math.PI*fade);ci.style.filter=blur>.03?'blur('+Math.min(3,blur/camera.s)+'px)':'';
  };
- if(pilot)await matchedMove(ci,di,c,dst,!entering,district);
+ if(painted)await matchedMove(ci,di,c,dst,!entering,district);
  else {render(0);await tween(1140,render);}
  place=next;active=null;prior=null;view=constrain(entering?dst:c);frame=entering?di:ci;plates.replaceChildren(frame);frame.style.opacity=1;frame.style.filter='';ci.style.filter='';world.classList.remove('depart');visible=true;update();busy=false;
  if(!entering)drop(district);else drop('city');
- if(entering&&mobile()&&firstVisit&&!pilot){message('Pan to explore · Tap an emblem or a name');firstVisit=false}
+ if(entering&&mobile()&&firstVisit&&!painted){message('Pan to explore · Tap an emblem or a name');firstVisit=false}
 }
 async function glide(to,duration=650){
  busy=true;let start=view;to=constrain(to);

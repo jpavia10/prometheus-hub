@@ -1,5 +1,6 @@
 // One-tap review of the actual player modules, warmed before playback.
 // No private records, stored preferences, synthetic clicks or navigation notes.
+import '../routes.js';
 import {prime,atmosphere} from '../optics.mjs';
 import {acquire,indexRows} from '../../../../city-atlas/restoration.mjs';
 import {fly} from '../flight.mjs';
@@ -10,10 +11,12 @@ import {roomFor} from '../../../../city-atlas/interiors/registry.mjs';
 const $=id=>document.getElementById(id),stage=$('stage'),frame=$('frame');
 const base=new URL('../../../../',import.meta.url);
 const lib=location.pathname.endsWith('/athenaeum/')||new URLSearchParams(location.search).get('to')==='athenaeum';
-const id=lib?'athenaeum':'dionysia',district=lib?'acropolis':'theatre';
-const title=lib?'Athenaeum':'Cinema';
+const requested=new URLSearchParams(location.search).get('to');
+const route=!lib&&globalThis.AstraRoutes.room(requested);
+const id=route?requested:lib?'athenaeum':'dionysia',district=route?route.district:lib?'acropolis':'theatre';
+const title=route?route.title:lib?'Athenaeum':'Cinema';
 const names=['First Fire',lib?'Acropolis':'Theatre district',lib?'The colonnade':'The braziers',lib?'Bronze doors':'The curtain',roomFor(id).title];
-const scenes=[null,district,id,id,lib?'folio':'projector'];
+const scenes=[null,district,id,id,route?'inside-'+id:lib?'folio':'projector'];
 const map=[0,1,2,3,4,3,2,1,0];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const light=()=>!!(navigator.connection?.saveData||navigator.connection?.metered||/2g|3g/.test(navigator.connection?.effectiveType));
@@ -182,10 +185,11 @@ async function detail(n){
 }
 async function start(){
  try{
-   prime(lib);
+   prime(route?route.outer[0]!=='fire':lib);
    const city=photo('city-atlas/scenes/city.jpg').then(im=>{frame.src=im.src;return im});
    atlas=await (await fetch(new URL('city-atlas/atlas.json',base))).json();
    const d=atlas.districts.find(d=>d.id===district);
+   if(route)names.splice(1,3,d.name,route.title,atlas.pillars[id].exterior.title);
    const [a,b,c,e]=await Promise.all([city,photo(d.image),photo(atlas.pillars[id].exterior.image),
      warmThreshold(id,light()?'low':'high').catch(err=>light()?Promise.reject(err):warmThreshold(id,'standard')).then(blob=>photo(URL.createObjectURL(blob)))]);
    images=[a,b,c,c,e];
