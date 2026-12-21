@@ -109,11 +109,15 @@ def run(browser, site, out, local):
             p.wait_for_function("k=>sessionStorage.getItem('prometheus.ptx.astra.out.'+k)", arg=room)
             p.wait_for_function("k=>window.__ptxPaint.hasRoom(k)", arg=room)
             p.wait_for_timeout(2500)  # let the 8K exterior replace the installed plate, as on a settled phone
+            try:  # the denser doorway cut, where this build keeps one (21 Dec fix); absent on the live site before it
+                p.wait_for_function("k=>sessionStorage.getItem('prometheus.ptx.astra.near.'+k)", arg=room, timeout=12000)
+            except Exception:
+                pass
             p.screenshot(path=str(out / f"{label}-{room}-00-exterior.jpg"), quality=80, type="jpeg")
             plates = p.evaluate("""k=>{const g=n=>sessionStorage.getItem('prometheus.ptx.astra.'+n+'.'+k)||'';
               const dims=u=>new Promise(r=>{const i=new Image();i.onload=()=>r([i.naturalWidth,i.naturalHeight,u.length]);i.onerror=()=>r(null);i.src=u});
               return Promise.all([dims(g('out')),dims(g('in'))]).then(([o,i])=>({out:o,in:i,
-                frame:document.querySelector('#plates img')?.naturalWidth,tier:document.querySelector('#plates img')?.dataset.tier}))}""", room)
+                near:(JSON.parse(sessionStorage.getItem('prometheus.ptx.astra.near.'+k)||'null')||{}).box||null,frame:document.querySelector('#plates img')?.naturalWidth,tier:document.querySelector('#plates img')?.dataset.tier}))}""", room)
             p.click(f'[data-room="{room}"]')
             p.wait_for_url("**/interiors/**")
             p.wait_for_function("()=>document.querySelector('.ptx-paint')&&document.getAnimations().length>12")
