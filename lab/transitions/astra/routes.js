@@ -142,6 +142,12 @@
       outer:["sun",229,120,103], inner:["glass",228,110,140], gesture:"windows",
       mask:"173 107,174 42,191 9,206 41,215 102,219 29,240 1,261 31,264 104,277 27,290 6,302 28,303 105", beat:"Three stained-glass skies kindle in succession above the book."
     },
+    apollo: {
+      district:"old-town", title:"Apollo", aim:[770, 279], land:[541, 211], zoom:2.9,
+      gate:[250,73,285,141,"open"], focus:[494, 352],
+      outer:["sea",270,158,169], inner:["sea",223,162,157], gesture:"ripple",
+      mask:"150 181,227 138,325 127,450 137,450 225,156 225", beat:"Reflected light drifts from the temple pool onto the thermal steps."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
