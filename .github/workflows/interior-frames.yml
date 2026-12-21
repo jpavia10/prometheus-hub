@@ -22,12 +22,9 @@ jobs:
         run: |
           pip install --quiet playwright pillow
           python -m playwright install --with-deps chromium
-      - name: Live site (before)
+      - name: Handoff on the live site
         continue-on-error: true
-        run: python3 tools/review/interior_threshold_frames.py --site https://jpavia10.github.io/prometheus-hub/ --out out/before
-      - name: This branch (after)
-        continue-on-error: true
-        run: python3 tools/review/interior_threshold_frames.py --root . --out out/after
+        run: python3 tools/review/interior_handoff_probe.py --site https://jpavia10.github.io/prometheus-hub/ --out out/handoff
       - name: Publish
         if: always()
         run: |
@@ -37,4 +34,4 @@ jobs:
           rm -rf pub && mkdir pub && cp -r out pub/ && cd pub
           echo "${GITHUB_SHA}" > COMMIT
           git init -q && git checkout -q -b interior-frames-out && git add -A && git commit -q -m "frames for ${GITHUB_SHA}"
-          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:interior-frames-out
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:interior-frames-handoff-out
