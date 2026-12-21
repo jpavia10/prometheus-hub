@@ -55,6 +55,12 @@
       outer:["fire",232,66,81], inner:["paper",219,132,110], gesture:"lift",
       mask:"188 122,212 116,236 116,247 128,226 135,201 136", beat:"A draft down the arcade lifts the top sheet in the open drawer."
     },
+    privacy: {
+      district:"civic-forum", title:"Privacy", aim:[728, 235], land:[465, 226], zoom:3.75,
+      gate:[201,54,253,168,"round"], focus:[552, 290],
+      outer:["petal",221,99,143], inner:["glass",224,117,105], gesture:"orbit",
+      mask:"213 124,214 108,221 100,230 101,234 115,233 127,224 134", beat:"The blue garden gate swings inward and light circles the inner knocker."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
