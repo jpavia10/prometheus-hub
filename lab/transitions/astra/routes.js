@@ -18,6 +18,12 @@
       outer:["brass",177,55,138], inner:["rain",224,89,135], gesture:"swing",
       mask:"223 1,226 1,227 119,237 125,242 135,238 145,225 155,211 148,207 133,211 125,222 119", beat:"Wind crosses the armillary and sets the suspended brass weight swinging."
     },
+    elysium: {
+      district:"sanctum", title:"Retreat", aim:[621, 178], land:[544, 249], zoom:3.65,
+      gate:[251,86,293,151,"open"], focus:[539, 358],
+      outer:["sea",280,177,171], inner:["petal",219,142,135], gesture:"ripple",
+      mask:"229 118,278 118,420 149,450 145,450 206,383 206", beat:"The pool reflects the portico, then a ripple runs past the daybed."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
