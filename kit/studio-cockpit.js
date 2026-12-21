@@ -379,10 +379,18 @@
      3. APOLLO: Concentric Readiness / Strain / 4,632ft Hydration Rings & Breath Pacer
      ========================================================================================== */
   function buildApollo() {
-    var logs = readJson("prometheus.apollo.days", []);
-    var latest = Array.isArray(logs) && logs.length ? logs[logs.length - 1] : {};
-    var sleepHrs = Number(latest.sleep || 7.4);
-    var trainMin = Number(latest.train || 35);
+    function readLatestDay() {
+      var logs = readJson("prometheus.apollo.days", null);
+      if (Array.isArray(logs) && logs.length) return logs[logs.length - 1];
+      if (logs && typeof logs === "object") {
+        var keys = Object.keys(logs).sort();
+        if (keys.length) return logs[keys[keys.length - 1]];
+      }
+      return null;
+    }
+    var initDay = readLatestDay();
+    var trainMin = initDay && Number.isFinite(Number(initDay.train)) ? Number(initDay.train) : 0;
+    var trainManual = false;
     var pacerOn = false, pacerRaf = 0, pacerMode = "box";
 
     var cv = h("canvas.pk-cp-cv", { style: "height:184px", "aria-label": "Apollo concentric readiness, strain, and altitude hydration rings" });
@@ -402,7 +410,7 @@
     var trRange = h("input.pk-cp-range", {
       type: "range", min: "0", max: "120", step: "5", value: String(trainMin),
       "aria-label": "Daily training minutes at 4,632 ft",
-      oninput: function (e) { trainMin = Number(e.target.value); trVal.textContent = trainMin + " min"; draw(0); }
+      oninput: function (e) { trainManual = true; trainMin = Number(e.target.value); trVal.textContent = trainMin + " min"; draw(0); }
     });
 
     function tickPacer() {
@@ -416,10 +424,29 @@
       var g = m.g, W = m.w, H = m.h;
       g.clearRect(0, 0, W, H);
 
+      var latest = readLatestDay();
+      if (!trainManual) {
+        trainMin = latest && Number.isFinite(Number(latest.train)) ? Number(latest.train) : 0;
+        trRange.value = String(trainMin);
+        trVal.textContent = trainMin + " min";
+      }
+      if (!latest && !pacerOn) {
+        g.strokeStyle = "rgba(255,255,255,0.14)"; g.setLineDash([4, 4]);
+        g.beginPath(); g.roundRect(16, 26, W - 32, H - 52, 8); g.stroke(); g.setLineDash([]);
+        g.font = "600 12px Outfit, sans-serif"; g.fillStyle = "#e8f2ff"; g.textAlign = "center";
+        g.fillText("No Apollo day logged yet", W / 2, H / 2 - 6);
+        g.font = "400 10.5px Outfit, sans-serif"; g.fillStyle = "rgba(218, 230, 248, 0.72)";
+        g.fillText("Log sleep, training & water below", W / 2, H / 2 + 14);
+        g.textAlign = "left";
+        note.textContent = "Log a day in Apollo below to plot recovery, training strain, and altitude hydration rings (or start the Recovery Breath Pacer above).";
+        return;
+      }
+      var sleepHrs = latest && Number.isFinite(Number(latest.sleep)) ? Number(latest.sleep) : 0;
+      var waterVal = latest && Number.isFinite(Number(latest.water)) ? Number(latest.water) : 0;
       var recPct = Math.min(1, sleepHrs / 8);
       var strainPct = Math.min(1, trainMin / 60);
       var targetOz = Math.round(98 + trainMin * 0.45);
-      var hydPct = Math.min(1, Number(latest.water || 76) / targetOz);
+      var hydPct = Math.min(1, (waterVal * 8) / targetOz);
 
       var cx = Math.min(104, W * 0.28), cy = H / 2;
       var rings = [
