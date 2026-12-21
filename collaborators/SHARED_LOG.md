@@ -1,3 +1,7 @@
+## [2026-12-21] Astra · Keep the painting through pullback and Back
+
+Reproduced a loading frame on browser Back from Sylade and Foundry. The atlas stages the final camera under the moving painting and keeps the smaller art aligned under the 8K still. Native history can reuse the current tab’s public artwork while the destination initializes. Foundry’s readiness simulator now constructs its controls correctly. The [browser report](../tools/review/painted/README.md) distinguishes the camera checks from the remaining app panel failures and the physical phone test.
+
 ## [2026-12-21] Astra · Room entries on a fast tap
 
 Reproduced a dark room behind working controls when Step inside beat the exterior's preload. The room now retains the departure picture across skip, uses a verified preview before the atlas and 8K finish, and preserves Claude's decoded textures from #142. The Observatory star fan stays fixed as the two bronze leaves open. Non-hinged views have a soft reveal. See [the browser notes](../tools/review/painted/README.md) and [the entry and return check](../tools/review/interior_handoff.py). Public paintings only. Titan, Midas and Continuity retain neutral navigation.

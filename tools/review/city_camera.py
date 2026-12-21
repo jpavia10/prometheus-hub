@@ -39,13 +39,14 @@ MONITOR = """(() => {
       // The moving paintings now live above the stationary atlas. Check
       // both layers, including the extents of each transformed flight.
       const flight=world.querySelector('[data-flight]');
-      const moving=flight?[...flight.children].filter(node=>node.firstElementChild?.tagName==='IMG'&&
+      const moving=flight?[...flight.children].filter(node=>node.firstElementChild?.matches('img,canvas')&&
         Number(getComputedStyle(node).opacity)>.02):[];
       const plates=[...document.querySelectorAll('#plates .plane')].filter(el=>Number(getComputedStyle(el).opacity)>.02);
       if((flight?moving:plates).length===2)m.overlapFrames=(m.overlapFrames||0)+1;
       for(const plane of moving){
         const im=plane.firstElementChild, box=im.getBoundingClientRect();
-        if(!im.naturalWidth||box.left>rect.left+1.5||box.top>rect.top+1.5||
+        const ready=im.tagName==='CANVAS'?im.width&&im.height:im.naturalWidth;
+        if(!ready||box.left>rect.left+1.5||box.top>rect.top+1.5||
           box.right<rect.right-1.5||box.bottom<rect.bottom-1.5)
           add(m.errors,{scene:flight.dataset.flight,box:box.toJSON(),W,H});
       }

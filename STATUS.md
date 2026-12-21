@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 21 Dec 2026 · [Camera and Back checks](tools/review/painted/README.md) cover the exterior pullback, the switch to 8K and browser history. Foundry’s readiness simulator now mounts. The unrelated optional panel error remains on 23 other app pages. Physical Galaxy timing remains open.
+
 > 21 Dec 2026 · [Room entries and returns](tools/review/painted/README.md) keep the departure painting under the controls until the next painting decodes. The latest browser checks include fast taps on all 39 painted routes. Physical Galaxy testing remains with Joseph.
 
 > 20 Dec 2026 · [Painted atlas](tools/review/painted/README.md) covers all nine districts and 39 public rooms. The three neutral routes are preserved. Physical phone timing is open. See the separate cockpit issue in the report.

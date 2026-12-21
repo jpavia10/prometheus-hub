@@ -1,5 +1,30 @@
 # Painted atlas · 20 December 2026
 
+## Holding the picture through camera changes and Back · 21 December
+
+The phone recording exposed failures on different sides of the room boundary. During the Sylade pullback a large dark rectangle covered the painting. At the Foundry entrance light still moved while the painting disappeared. Chromium also reproduced a loading frame when Back reconstructed the atlas. The exact phone tile dropout has not been reproduced on the physical device here.
+
+Flights now reuse bounded textures and put the live camera in position under the move. The installed art stays aligned underneath the 8K still. A warm doorway starts its push while the transition code loads. On a native history traversal the same tab can show the matching public painting at the saved bounds until the live view takes over. There is no history interception. The operating system still controls its predictive Back animation.
+
+Try [Sylade](https://jpavia10.github.io/prometheus-hub/?arrival=skip&place=agora&pillar=presence&entry=1), [Foundry](https://jpavia10.github.io/prometheus-hub/?arrival=skip&place=foundry-quarter&pillar=foundry&entry=1) or [Observatory](https://jpavia10.github.io/prometheus-hub/?arrival=skip&place=sanctum&pillar=observatory&entry=1). Pull back with **Return to entrance**, approach again, then **Step inside**. Compare the **Entrance** link with browser Back. In Sylade and Foundry also open the app and use Back twice.
+
+The local Chromium runs used the published Worlds files. Results include a repeat of the Hearth district after a missed sampling window on the first run.
+
+- All nine districts and 39 public exterior and doorway pairs passed the mid-flight camera and final position checks. The three neutral destinations stay outside this player.
+- Observatory, Sylade and Foundry returned to the same camera within one CSS pixel at 384 × 832, DPR 3, and 1440 × 900. The test checks for a visible boot screen and a changed viewport during the return.
+- The geometry monitor found no uncovered viewport edges in 2,628 portrait, 424 landscape and 74 ultrawide flight frames. This checks bounds. A compositor can still drop pixels inside a correctly positioned image.
+- Cinema and Athenaeum passed both directions with full motion on phone and desktop, reduced motion, Save-Data and skip. These runs do not establish a sustained frame rate on a Galaxy.
+- Foundry’s simulator mounted, its slider changed the simulated level and its sheet button advanced the drawing. The wider 390 × 844 smoke run still found the optional panel error documented below on 23 of 40 local apps. The other panels were left alone.
+
+Run with a local Worlds checkout and a Playwright Chromium installation.
+
+```sh
+python tools/review/atlas_flights.py --media ../worlds/a
+python tools/review/atlas_flights.py --history --media ../worlds/a --rooms presence foundry observatory
+python tools/review/atlas_flights.py --history --desktop --media ../worlds/a --rooms presence foundry observatory
+python tools/review/painted_thresholds.py
+```
+
 ## Entering a room on a fast tap · 21 December
 
 [Try the Observatory entrance](https://jpavia10.github.io/prometheus-hub/?arrival=skip&place=sanctum&pillar=observatory&entry=1). Tap **Step inside** immediately. The bronze panels swing under the fixed star fan. The telescope comes into view as the stone passes, then the camera settles on the brass meridian. After exploring, **Entrance** starts from the current view. Open scenes such as Piano and Odyssey dissolve through a feathered opening.

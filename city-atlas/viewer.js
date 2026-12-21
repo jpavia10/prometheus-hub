@@ -63,8 +63,12 @@ function refineStill(k,base){
      im.dataset.tier='ultra';im.style.cssText=base.style.cssText;im.motionPlate=base;
      if(k==='city'){original=im;im.dataset.lettered='true'}
      handles.set(k,next);next=null;frame=art[k]=im;
-     base.replaceWith(im);draw(im,view);clearLettering();position();
-     $('backdrop').style.backgroundImage='url("'+im.src+'")';
+     // decode() does not mean the phone has rasterized the visible 8K tiles.
+     // Leave the installed picture in place as the lower, camera-locked plane.
+     base.dataset.underpaint=k;base.setAttribute('aria-hidden','true');
+     draw(im,view);base.after(im);
+     im.animate?.([{opacity:0},{opacity:1}],{duration:210});
+     clearLettering();position();
    }catch{/* Retain the interactive shell. */}
    finally{next?.release();if(refinement===ctrl)refinement=null}
  },delay);
@@ -111,10 +115,17 @@ function constrain(v,k=place){return camera.constrain(v,...size(k),W,H,0,maxZoom
 function reset(k){let [w,h]=size(k);return constrain({s:base(k),x:(k!=='city'&&mobile()?D[k].match.district[0]:w/2),y:h/2},k)}
 const screen=(v,x,y)=>[W/2+(x-v.x)*v.s,H/2+(y-v.y)*v.s];
 function draw(im,v,angle=0){const p=camera.constrain(v,im.width,im.height,W,H,angle);im.style.transform='translate('+W/2+'px,'+H/2+'px) rotate('+angle+'deg) scale('+p.s+') translate('+(-p.x)+'px,'+(-p.y)+'px)';
+ if(im.motionPlate)im.motionPlate.style.transform=im.style.transform;
  if(im===frame&&volume)volume.style.transform=im.style.transform+' scale('+1774/900+')';
  if(im===frame&&patches)patches.style.transform=im.style.transform;
  if(restoration&&im===frame&&im.nextElementSibling?.dataset.restored)
    im.nextElementSibling.style.transform=im.style.transform;
+}
+// Staging and committing a flight must not detach a plane already on screen.
+function mountPlate(im){
+ if(im.parentNode===plates&&plates.childElementCount===(im.motionPlate?2:1))return;
+ if(im.motionPlate)plates.replaceChildren(im.motionPlate,im);
+ else plates.replaceChildren(im);
 }
 // Keep the upgraded outgoing painting through the same camera move. The base
 // stays available in art[] for a later return even when the preview is offline.
@@ -230,7 +241,12 @@ function update(){
  $('out').onclick=closeEntry;roomLink(p);
  if(finderPreview){const launchLink=info.querySelector('a.action:not([data-room])');if(launchLink&&finder.route(p).href===launchLink.getAttribute('href'))launchLink.addEventListener('click',()=>rememberLaunch(p.id));}
  }
- makePins();position();draw(frame,view);clearLettering();refineStill(active||place,frame);restoration?.consider();$('backdrop').style.backgroundImage='url("'+frame.src+'")';
+ makePins();position();draw(frame,view);clearLettering();refineStill(active||place,frame);restoration?.consider();
+ const base=frame.motionPlate||frame;
+ $('backdrop').style.backgroundImage='url("'+base.src+'")';
+ if(paintedPlate(active||place)&&!motion&&!window.__ptxPaint.light()){
+   flight?.then(api=>api?.warmPlate(base));
+ }
 }
 function tween(duration,step,signal){return new Promise(resolve=>{
  let last=null,elapsed=0;
@@ -250,9 +266,15 @@ async function matchedMove(old,fresh,start,end,reverse,id,door=false){
  const bridge=window.__ptxPaint,api=await flight;
  const bounds=(im,v)=>[W/2-v.x*v.s,H/2-v.y*v.s,im.width*v.s];
  if(!api)return;
+ const target=reverse?old:fresh;
+ function stage(){
+   draw(target,reverse?start:end);
+   target.style.opacity=1;target.style.filter='';
+   mountPlate(target);
+ }
  try{
    await api.fly({host:world,old:old.motionPlate||old,fresh:fresh.motionPlate||fresh,
-     from:bounds(old,start),to:bounds(fresh,end),id,reverse,door,
+     from:bounds(old,start),to:bounds(fresh,end),id,reverse,door,stage,
      calm:motion||bridge.still()||bridge.light()});
  }catch{/* An optional effect never owns navigation. */}
 }
@@ -281,7 +303,7 @@ async function travel(next){
  };
  if(painted)await matchedMove(ci,di,c,dst,!entering,district);
  else {render(0);await tween(1140,render);}
- place=next;active=null;prior=null;view=constrain(entering?dst:c);frame=entering?di:ci;plates.replaceChildren(frame);frame.style.opacity=1;frame.style.filter='';ci.style.filter='';world.classList.remove('depart');visible=true;update();busy=false;
+ place=next;active=null;prior=null;view=constrain(entering?dst:c);frame=entering?di:ci;mountPlate(frame);frame.style.opacity=1;frame.style.filter='';ci.style.filter='';world.classList.remove('depart');visible=true;update();busy=false;
  if(!entering)drop(district);else drop('city');
  if(entering&&mobile()&&firstVisit&&!painted){message('Pan to explore · Tap an emblem or a name');firstVisit=false}
 }
@@ -349,7 +371,7 @@ async function landing(id,leaving=false){
  if(window.__ptxPaint?.supports(id))await matchedMove(old,fresh,start,end,leaving,id);
  else {paintLanding(0);await tween(1040,paintLanding);}
  active=leaving?null:id;view=constrain(leaving?start:end);frame=leaving?old:fresh;frame.style.opacity=1;
- plates.replaceChildren(frame);old.style.filter='';fresh.style.filter='';world.classList.remove('depart');
+ mountPlate(frame);old.style.filter='';fresh.style.filter='';world.classList.remove('depart');
  if(leaving){prior=null;drop(id)}
  else readyDoor(id);
  entryMode=false;under=null;visible=true;update();busy=false;
@@ -584,10 +606,11 @@ const initialRoute=urlRoute||stateRoute||mirrorRoute;
 if(initialRoute?.entry&&window.__ptxPaint?.supports(initialRoute.pillar)){
  place=initialRoute.place;active=initialRoute.pillar;entryMode=true;
  prior=reset(place);under=hero(active);view=under;view=pillarView(P[active]);
- const door=window.__ptxPaint.move?.door;
+ const arrival=window.__ptxPaint.move||window.__ptxPaint.restored;
+ const door=arrival?.door;
  if(door){const s=door[2]/1774;view=constrain({s,x:(W/2-door[0])/s,y:(H/2-door[1])/s})}
  warmRoom(active);
- const preview=window.__ptxPaint.move?.other;
+ const preview=arrival?.other;
  if(preview){
    const k=active,im=new Image();
    im.src=preview;im.alt=P[k].name;im.className='plane';im.dataset.tier='preview';
@@ -606,6 +629,8 @@ history.replaceState(historyState(),'',historyUrl());rememberRoute();
 window.addEventListener('popstate',e=>restoreHistory(deepLink?(deepLink.fromState(e.state,atlas)||deepLink.parseSearch(location.search,atlas)||{place:'city'}):e.state));
 setInterval(()=>{if(pendingHistory!==null&&!busy&&!routing){const s=pendingHistory;pendingHistory=null;restoreHistory(s)}},100);
 $('atlas-shell').inert=false;$('atlas-boot').hidden=true;
+const restored=window.__ptxPaint?.restored;
+if(restored)requestAnimationFrame(()=>requestAnimationFrame(restored.clear));
 if(new URLSearchParams(location.search).get('worlds')==='preview'){
  import('./restoration.mjs').then(({attach})=>{
   restoration=attach({
@@ -678,5 +703,5 @@ if(sharedPreview){
 const welcome=()=>{position();if(place==='city')refineStill('city',frame);if(sharedPreview)window.__ptxSceneProject?.();if(mobile()&&place==='city'&&!window.__ptxPaint)message('Swipe sideways to explore · Tap a district');if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})};
 if(place!=='city'||!window.FirstFire?.play({city:frame,camera:()=>view,reduced:motion,onExit:welcome}))welcome();
 
-}catch(e){document.getElementById('atlas-status').textContent='City unavailable. Use the classic deck.';console.error('Atlas startup',e)}};
+}catch(e){window.__ptxPaint?.restored?.clear();document.getElementById('atlas-status').textContent='City unavailable. Use the classic deck.';console.error('Atlas startup',e)}};
 window.addEventListener('pk:lock',start,{once:true});if(document.readyState==='complete'&&(!localStorage.getItem('prometheus.lock.hash')||sessionStorage.getItem('prometheus.lock.open')==='1'))start();})();

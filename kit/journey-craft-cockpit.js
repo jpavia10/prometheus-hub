@@ -272,7 +272,7 @@
     ];
     var trl = 4;
     var cv = h("canvas.pk-cp-cv", { style: "height:122px", "aria-label": "Foundry TRL 1 to 9 invention readiness ladder" });
-    var note = h("p.pk-cp-readout", GATES[trl - 1] + " — pure RAM inspection (leaves Athenaeum & localStorage untouched).");
+    var note = h("p.pk-cp-readout", null, GATES[trl - 1]);
 
     function draw() {
       var m = prepCanvas(cv, 122); if (!m.g) return;
@@ -300,7 +300,7 @@
       }
       g.font = "600 10.5px Outfit, sans-serif"; g.fillStyle = "#9fd4e6";
       g.fillText(curTitle, 14, 18);
-      note.textContent = GATES[trl - 1] + " — pure RAM simulation (Athenaeum & storage untouched).";
+      note.textContent = GATES[trl - 1] + " · Simulation only. Moving the slider does not change your build.";
     }
 
     var slider = h("input.pk-cp-range", {
@@ -323,9 +323,9 @@
     }, "Turn Drafting Sheet ▸");
 
     var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Foundry TRL 1-9 Readiness Ladder" },
-      h("div.pk-cp-head", h("span.pk-cp-kicker", "Engineering Gate · NASA TRL 1–9 Prototype Scope"), nextBtn),
+      h("div.pk-cp-head", null, h("span.pk-cp-kicker", null, "Prototype readiness simulator"), nextBtn),
       cv,
-      h("div.pk-cp-row", h("span.pk-cp-lbl", "Readiness Gate"), slider),
+      h("div.pk-cp-row", null, h("span.pk-cp-lbl", null, "Readiness level"), slider),
       note
     );
     window.addEventListener("resize", draw, { passive: true });

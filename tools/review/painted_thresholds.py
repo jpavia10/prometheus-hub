@@ -27,7 +27,9 @@ def check(browser, url, room, width, height, mode):
         p.click(selector)
         p.wait_for_function("()=>window.__ptxAdapter?.journey")
         if mode == "skip":
-            p.wait_for_selector(".ptx-paint")
+            # Exercise the playing animation, not the earlier parser cover.
+            # A skip during decode correctly reports zero playback time.
+            p.wait_for_selector('.ptx-paint button[aria-label="Skip transition"]')
             if direction == "in":
                 p.keyboard.press("Escape")
             else:

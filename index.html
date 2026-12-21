@@ -44,6 +44,9 @@ body.approach.clear #glass{opacity:0}
 #atlas-boot{background:radial-gradient(ellipse at 50% 46%,#18110d 0%,#07080a 50%,#040508 90%);align-content:center;justify-items:center}
 #atlas-boot::before{content:'';display:block;width:6px;height:9px;background:#ffdfa7;border-radius:55% 25% 55% 45%;box-shadow:0 0 16px 4px #ea89358a,0 0 60px 18px #cc5a1433;margin:0 0 18px}
 #atlas-boot span{font:500 12px/1.5 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase}
+.ptx-door-restore~#atlas-boot{visibility:hidden}
+#atlas-shell :is(button,a){-webkit-tap-highlight-color:transparent}
+#atlas-shell :is(button,a):active{filter:brightness(1.2)}
 #atlas-boot a{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:13px;color:#dbc298;font:13px/1.4 system-ui,sans-serif;text-decoration:none}
 /* Keep the painted wordmark, the center seal and the classic exit clear at arrival. */
 @media (max-width:680px), (orientation:portrait) {
@@ -72,7 +75,7 @@ body.approach.clear #glass{opacity:0}
 #world:has(#plates [data-lettered]) .seal:is(:hover,:focus-visible){box-shadow:0 0 22px #ffd5807a;border-radius:50%}
 </style><meta name="theme-color" content="#081019"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="city-atlas/first-fire/arrival.css">
 <script src="lab/transitions/astra/routes.js"></script>
-<script src="city-atlas/route.js"></script><script src="deck/lock.js?v=d141"></script><script defer src="city-atlas/camera.js"></script><script defer src="city-atlas/first-fire/scene.js"></script><script defer src="city-atlas/first-fire/arrival.js"></script><script defer src="city-atlas/finder.js"></script><script defer src="city-atlas/viewer.js?v=44"></script><script type="module" src="lab/transitions/adapter/boot.mjs"></script></head><body>
+<script src="city-atlas/route.js"></script><script src="deck/lock.js?v=d141"></script><script defer src="city-atlas/camera.js"></script><script defer src="city-atlas/first-fire/scene.js"></script><script defer src="city-atlas/first-fire/arrival.js"></script><script defer src="city-atlas/finder.js"></script><script defer src="city-atlas/viewer.js?v=45"></script><script type="module" src="lab/transitions/adapter/boot.mjs"></script></head><body>
 <script src="lab/transitions/astra/bridge.js"></script><div id="atlas-shell" inert>
 <main id="world" aria-label="Explore Prometheus" tabindex="-1"><div id="backdrop"></div><div id="plates"></div><div id="glass"></div><div id="pins"></div></main>
 <nav id="head" hidden aria-label="Navigation"><button id="back" title="Back"></button><div id="tourname"></div><div class="tools"><button id="labels" title="Toggle emblems" aria-label="Toggle emblems"></button><button id="catalog" title="Directory" aria-label="Directory"></button></div></nav>

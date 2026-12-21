@@ -37,7 +37,7 @@
       for (let i=sessionStorage.length-1; i>=0; i--) {
         const name=sessionStorage.key(i);
         if (!name?.startsWith(prefix)) continue;
-        const match=/^(?:in|out|door|near)\.([a-z-]+)$/.exec(name.slice(prefix.length));
+        const match=/^(?:in|out|door|view|near)\.([a-z-]+)$/.exec(name.slice(prefix.length));
         if (match && match[1] !== k && supports(match[1])) sessionStorage.removeItem(name);
       }
       set('active',k);
@@ -57,6 +57,14 @@
   };
   const camera = a => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite) &&
     a[2] >= innerWidth - 2 && a[2] < 60000;
+  const covers = a => camera(a) && a[0]<=1 && a[1]<=1 &&
+    a[0]+a[2]>=innerWidth-1 && a[1]+a[2]/2>=innerHeight-1;
+  function stillImage(src, [x,y,w]) {
+    const img = new Image();
+    img.alt = ''; img.decoding = 'sync'; img.src = src;
+    img.style.cssText = 'position:absolute;pointer-events:none;max-width:none;will-change:transform;left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+w/2+'px';
+    return img;
+  }
   // 21 Dec 2026 (Claude): the push through a doorway magnifies the stored plate up to 11x past
   // its own pixels on a DPR 3 phone, so its JPEG blocks show. A second, denser cut of the doorway
   // alone is taken from the best plate on the page (the 8K once it has replaced the installed one).
@@ -172,9 +180,61 @@
     }
   };
   if (!supports(id) || locked()) return;
+  // Keep only public painting bounds for Back from an app. No app content,
+  // location, input, or screenshot is read or stored.
+  if (room) window.addEventListener?.('pagehide', () => {
+    const plane = document.getElementById('plane');
+    if (!plane || locked() || get('active') !== id) return;
+    const bounds = rect(plane);
+    if (covers(bounds)) set('view.' + id, JSON.stringify(bounds));
+  });
   try {
     const nav = performance.getEntriesByType('navigation')[0];
     if (nav?.type === 'reload') return;
+    // Browser Back can reconstruct the atlas instead of resuming its document.
+    // Paint the exact last doorway underneath the shell while the atlas loads.
+    // Never intercept history, replay an entrance or keep a stale move armed.
+    if (nav?.type === 'back_forward') {
+      sessionStorage.removeItem(prefix + 'move');
+      if (get('active') !== id) return;
+      if (room) {
+        // Returning from an application. Start the normal room preview
+        // immediately, without re-playing the door or covering controls.
+        const source = get('in.' + id);
+        if (!valid(source)) return;
+        const bounds = JSON.parse(get('view.' + id));
+        const cover = covers(bounds) ? stillImage(source, bounds) : null;
+        if (cover) document.getElementById('view')?.prepend(cover);
+        const preview = new Image();
+        preview.decoding = 'sync'; preview.src = source;
+        bridge.arrival = {cover, preview, pending:!!cover};
+        return;
+      }
+      const state = history.state;
+      if (state?.prometheusAtlas !== 2 || !state.entry || state.pillar !== id ||
+          q.get('entry') !== '1' || q.get('place') !== state.place) return;
+      const door = JSON.parse(get('door.' + id));
+      if (!covers(door)) return;
+      const picture = get('out.' + id);
+      const img = stillImage(valid(picture) ? picture : 'city-atlas/exteriors/'+id+'.webp', door);
+      // This copy lives directly on body. Absolute overflow here can
+      // enlarge the mobile layout viewport before the camera is measured.
+      img.style.position = 'fixed';
+      img.className = 'ptx-door-restore';
+      const ctrl = new AbortController();
+      const clear = () => {
+        clearTimeout(cap); ctrl.abort(); img.remove(); bridge.restored = null;
+      };
+      const cap = setTimeout(clear, 2600);
+      img.onerror = clear;
+      bridge.restored = {door, other:img.src, clear};
+      const options = {signal:ctrl.signal}, width = innerWidth;
+      addEventListener('pagehide', clear, options);
+      addEventListener('resize', () => { if (innerWidth !== width) clear(); }, options);
+      for (const type of ['pk:lock','storage']) addEventListener(type, () => { if (locked()) clear(); }, options);
+      document.body.append(img);
+      return;
+    }
     const n = JSON.parse(get('move'));
     sessionStorage.removeItem(prefix + 'move');
     if (!n || n.k !== id || n.back !== !room || !camera(n.bounds) ||
@@ -188,18 +248,14 @@
     const door = JSON.parse(get('door.'+id));
     const plate = get((room ? 'in.' : 'out.')+id);
     const other = valid(plate) ? plate : room ? null : exterior;
-    const root = document.createElement('div'), img = new Image();
+    const root = document.createElement('div'), img = stillImage(source, n.bounds);
     root.className = 'ptx-paint';
     root.style.cssText = 'position:fixed;inset:0;overflow:hidden;contain:strict;z-index:2147483000;pointer-events:none';
-    const [x,y,w] = n.bounds;
-    img.alt = ''; img.decoding = 'sync'; img.src = source;
-    img.style.cssText = 'position:absolute;max-width:none;will-change:transform;left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+w/2+'px';
+    const [x,y] = n.bounds;
     // The room owns this non-interactive copy independently of the skippable
     // animation. Skipping before its module loads must not lose the painting.
     if (room) {
-      const cover = new Image();
-      cover.alt = ''; cover.src = source;
-      cover.style.cssText = img.style.cssText + ';pointer-events:none';
+      const cover = stillImage(source, n.bounds);
       const preview = other ? new Image() : null;
       if (preview) { preview.decoding='async'; preview.src=other; }
       bridge.arrival = {cover, preview, pending:true};
@@ -240,5 +296,22 @@
     bridge.move = {...n, door:camera(door) ? door : null, other, near:cut(get('near.'+id)),
       deadline:(performance.now?.()||0)+1800,
       root, img, stop, signal:ctrl.signal};
+    if (!light() && !still()) {
+      // Start the existing dynamic module chain in parallel on an actual
+      // painted navigation only. No wait, extra player or second clock.
+      for (const path of ['threshold.mjs','optics.mjs','../adapter/adapter.mjs',
+                          '../adapter/runtime.mjs','../player.mjs','../plan.mjs']) {
+        const hint = document.createElement('link');
+        hint.rel = 'modulepreload'; hint.href = new URL(path, document.currentScript.src);
+        document.head.append(hint);
+      }
+      // On a warm entrance carry the visible door forward immediately.
+      // The player samples this exact camera when its textures are ready.
+      if (room && other && img.animate) {
+        img.style.transformOrigin = (innerWidth/2-x)+'px '+(innerHeight/2-y)+'px';
+        bridge.move.lead = img.animate([{transform:'scale(1)'},{transform:'scale(1.055)'}],
+          {duration:1050, easing:'cubic-bezier(.3,0,.5,1)', fill:'forwards'});
+      }
+    }
   } catch { /* denied storage or malformed note */ }
 })();

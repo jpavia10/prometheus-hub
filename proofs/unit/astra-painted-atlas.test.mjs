@@ -149,7 +149,47 @@ test('the doorway cut leaves with the rest of the pair when another door becomes
   const paint=load('/','',storage);
   paint.hasRoom('mythos');
   storage.set(prefix+'near.mythos','cut');storage.set(prefix+'out.mythos','plate');
+  storage.set(prefix+'view.mythos','camera');
   paint.hasRoom('odyssey');
-  assert.ok(!storage.has(prefix+'near.mythos')&&!storage.has(prefix+'out.mythos'));
+  assert.ok(!storage.has(prefix+'near.mythos')&&!storage.has(prefix+'out.mythos')&&!storage.has(prefix+'view.mythos'));
   assert.equal(storage.get(prefix+'active'),'odyssey');
+});
+
+test('browser Back restores only the matching public picture and never replays the move',()=>{
+  const src='data:image/webp;base64,AAAA', bounds='[-550,-90,2100]';
+  function back({room=false, active='presence', saved='presence', door=bounds, source=src}={}){
+    const store={active,'door.presence':door,'view.presence':door,'out.presence':source,'in.presence':source};
+    const window={AstraRoutes:routes}, events={}, pictures=[];
+    const view={prepend:image=>pictures.push(image)};
+    let lock=false;
+    const dom={
+      window, URLSearchParams, innerWidth:384, innerHeight:832, AbortController,
+      location:room?{pathname:'/city-atlas/interiors/',search:'?room=presence'}:
+        {pathname:'/',search:'?place=agora&pillar=presence&entry=1'},
+      history:{state:{prometheusAtlas:2,place:'agora',pillar:saved,entry:true}},
+      performance:{getEntriesByType:()=>[{type:'back_forward'}]},
+      document:{documentElement:{hasAttribute:()=>false},body:{append:image=>pictures.push(image)},
+        getElementById:k=>k==='view'?view:k==='pk-lock'&&lock},
+      Image:function(){return {style:{},remove(){pictures.splice(pictures.indexOf(this),1)}}},
+      sessionStorage:{getItem:k=>store[k.slice('prometheus.ptx.astra.'.length)]??null,removeItem(){}},
+      localStorage:{getItem:()=>null},
+      setTimeout:()=>1, clearTimeout(){}, addEventListener:(k,f)=>{events[k]=f}
+    };
+    runInNewContext(bridge,dom);
+    assert.equal(window.__ptxPaint.move,undefined);
+    return {pictures, notify(value){lock=value;events['pk:lock']()}};
+  }
+  const atlas=back();
+  assert.equal(atlas.pictures[0].src,src);
+  assert.equal(atlas.pictures[0].style.position,'fixed');
+  atlas.notify(false);
+  assert.equal(atlas.pictures.length,1);
+  atlas.notify(true);
+  assert.equal(atlas.pictures.length,0);
+  assert.equal(back({room:true}).pictures[0].src,src);
+  assert.equal(back({source:'https://example.com/elsewhere'}).pictures[0].src,'city-atlas/exteriors/presence.webp');
+  for(const options of [{saved:'foundry'},{active:'foundry'},{door:'[10,0,2000]'},
+      {door:'[0,0,384]'},{room:true,source:'https://example.com/other'}]){
+    assert.equal(back(options).pictures.length,0);
+  }
 });

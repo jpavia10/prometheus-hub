@@ -276,7 +276,7 @@ function clearEntry(){
   previewTicket?.abort();previewTicket=null;
   preview?.image.remove();preview?.release();preview=null;
   if(bridge?.arrival){
-    bridge.arrival.cover.remove();
+    bridge.arrival.cover?.remove();
     bridge.arrival=null;
   }
 }

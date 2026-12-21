@@ -315,15 +315,19 @@ export async function playThreshold(bridge,plan,reduced,t0){
   const move=bridge.move;
   if(!move)return Promise.resolve({plan,ended:"instant",playedMs:0});
   const {root,img,back,signal,stop}=move;
+  const minimum=move.lead?960:1200;
   // The native link has already navigated. Leave the registered first
   // frame on screen for a bounded decode, and never delay a skip.
   if(!bridge.light()&&!reduced&&!bridge.still()&&move.door){
     // Decode once, in parallel with the room's independent preview. A
     // late painter can never extend the move or restart it after a skip.
-    const textures=preload([img.src,move.ready?null:move.other,move.near?.src]);
+    const spare=(move.deadline??Infinity)-performance.now()-minimum;
+    const wait=Math.max(0,Math.min(move.lead?780:500,spare-20));
+    if(img.complete&&img.naturalWidth)decoded.set(img.src,img);
+    const textures=preload([img.src,move.ready?null:move.other,move.near?.src],wait);
     await new Promise(resolve=>{
       const finish=()=>{clearTimeout(timer);signal.removeEventListener('abort',finish);resolve();};
-      const timer=setTimeout(finish,420);
+      const timer=setTimeout(finish,wait);
       signal.addEventListener('abort',finish,{once:true});
       Promise.all([textures,move.ready]).then(finish,finish);
     });
@@ -331,8 +335,15 @@ export async function playThreshold(bridge,plan,reduced,t0){
   }
   if(signal.aborted){forget();return {plan,ended:move.ended||'instant',playedMs:0}}
   const budget=move.deadline==null?Infinity:move.deadline-performance.now();
+  // A warm door already in motion has used part of the 1.8s budget. Keep
+  // its opening if there is time left for the swing and reveal together.
   const still=reduced||bridge.still(), simple=still||bridge.light()||!move.other||!move.door||
-    !decoded.has(img.src)||!decoded.has(move.other)||budget<1200;
+    !decoded.has(img.src)||!decoded.has(move.other)||budget<minimum;
+  if(move.lead&&!simple){
+    move.lead.pause();
+    const {left,top,width}=img.getBoundingClientRect();
+    move.bounds=[left,top,width];
+  }
   move.dissolve=simple;
   // Respect the existing adapter deadline, including cold document work.
   const wideCold=!bridge.guided&&innerWidth>=1000;
