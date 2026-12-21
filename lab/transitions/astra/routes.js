@@ -228,6 +228,12 @@
       outer:["sea",231,109,139], inner:["sea",227,145,143], gesture:"orbit",
       mask:"136 153,162 111,277 112,320 152", beat:"The gangway leads to the chart table and a reflection turns around the compass rose."
     },
+    quartermaster: {
+      district:"harbor", title:"Quartermaster", aim:[155, 313], land:[323, 257], zoom:3.5,
+      gate:[100,39,242,178,"arch"], focus:[550, 260],
+      outer:["fire",171,76,90], inner:["paper",228,104,126], gesture:"balance",
+      mask:"182 125,193 69,213 70,225 61,236 70,254 70,269 125,253 135,238 126,249 75,197 75,209 126,198 134", beat:"Dust crosses the receiving hall and the two pans settle into balance."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
