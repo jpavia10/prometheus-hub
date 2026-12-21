@@ -123,6 +123,12 @@
       outer:["fire",224,77,104], inner:["paper",192,139,115], gesture:"lift",
       mask:"197 125,208 122,236 124,247 163,198 160", beat:"A warm kitchen draft lifts the right leaf of the cookbook."
     },
+    artemis: {
+      district:"hearth-district", title:"Animals", aim:[783, 263], land:[488, 310], zoom:2.8,
+      gate:[188,112,282,191,"left"], focus:[566, 357],
+      outer:["leaf",237,123,114], inner:["sun",227,127,163], gesture:"beam",
+      mask:"175 165,213 157,326 162,339 219,165 220,104 198", beat:"The stable gate opens and a path of light crosses the courtyard floor."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
