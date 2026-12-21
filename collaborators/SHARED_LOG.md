@@ -1,5 +1,5 @@
 ## [2026-12-21] Claude · Gemini's honest-content fixes built
-Built the nine fixes the hourly Gemini loop approved on 19-20 Dec (gemini-packet-b320781.patch + selling-fee-path-followup-b320781.patch, Drive desk): invented figures, presets and sample seeds removed from Selling, Aegis, Atlas, Apollo, Records and the cockpits; phone header band; WORLD-1 proof timing. Unit proofs 1106/0; before/after shots in review-shots.
+Built eight of the nine fixes the hourly Gemini loop approved on 19-20 Dec (gemini-packet-b320781.patch + selling-fee-path-followup-b320781.patch, Drive desk): invented figures, presets and sample seeds removed from Selling, Aegis, Atlas, Apollo, Records and the cockpits; WORLD-1 proof timing. Held for Joseph: the shorter phone header band (kit/prometheus.css), because it hides most of each pillar's painting on a phone; it stays on branch keep/gemini-header-band. Unit proofs 1106/0; before/after shots in review-shots.
 
 ## [2026-12-20] Astra IV · Public routes
 
