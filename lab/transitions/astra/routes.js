@@ -24,6 +24,12 @@
       outer:["sea",280,177,171], inner:["petal",219,142,135], gesture:"ripple",
       mask:"229 118,278 118,420 149,450 145,450 206,383 206", beat:"The pool reflects the portico, then a ripple runs past the daybed."
     },
+    academia: {
+      district:"acropolis", title:"Learning", aim:[192, 193], land:[495, 127], zoom:3,
+      gate:[229,41,263,87,"open"], focus:[548, 315],
+      outer:["leaf",240,52,160], inner:["leaf",222,131,133], gesture:"beam",
+      mask:"163 130,185 120,219 114,247 119,287 128,283 152,264 151,260 138,245 126,215 124,194 129,182 139,178 152,163 151", beat:"A falling leaf leads the eye onto the span of the model bridge."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
