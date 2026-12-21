@@ -9,6 +9,7 @@
     "hearth-district": {aim:[135, 181], land:[393, 184], zoom:3.32, outer:["petal",190,111,146]},
     "old-town": {aim:[667, 227], land:[304, 142], zoom:3.32, outer:["petal",150,70,124]},
     "foundry-quarter": {aim:[530, 293], land:[481, 216], zoom:2.42, outer:["fire",137,132,115]},
+    "harbor": {aim:[684, 331], land:[714, 157], zoom:1.91, outer:["sea",341,126,185]},
   };
   const rooms = {
     observatory: {
@@ -214,6 +215,12 @@
       gate:[186,35,266,149,"open"], focus:[541, 235],
       outer:["glass",226,118,134], inner:["glass",222,96,162], gesture:"beam",
       mask:"151 41,299 41,299 138,151 138", beat:"A slant of window light reveals the harbor reflected in the painted canvas."
+    },
+    icarus: {
+      district:"harbor", title:"Icarus", aim:[551, 105], land:[379, 287], zoom:3.3,
+      gate:[173,112,204,180,"arch"], focus:[528, 197],
+      outer:["fire",181,132,72], inner:["glass",216,80,141], gesture:"climb",
+      mask:"174 72,179 67,243 82,248 92,243 98,174 81", beat:"Light off the water runs along the barrel of the tower telescope."
     },
   };
   globalThis.AstraRoutes = Object.freeze({
