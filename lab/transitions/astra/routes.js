@@ -172,6 +172,12 @@
       outer:["petal",251,163,164], inner:["sun",229,133,145], gesture:"beam",
       mask:"137 146,164 111,293 111,326 148", beat:"A reflection slides along the ranks from the ivory pieces to the ebony knight."
     },
+    mythos: {
+      district:"theatre", title:"Mythos", aim:[296, 66], land:[306, 227], zoom:3.75,
+      gate:[127,28,212,181,"drape"], focus:[553, 286],
+      outer:["stars",165,83,124], inner:["stars",226,117,179], gesture:"ripple",
+      mask:"109 131,148 112,195 82,237 97,282 91,345 128,317 148,196 144", beat:"Stars follow the curtain into the mountain sky and a tide crosses the island model."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
