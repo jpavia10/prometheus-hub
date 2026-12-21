@@ -111,6 +111,12 @@
       outer:["fire",217,98,76], inner:["rain",214,72,175], gesture:"beam",
       mask:"144 147,153 138,282 136,301 151,305 166,147 168", beat:"Storm light moves across the lookout and catches the rim of the open chest."
     },
+    demeter: {
+      district:"hearth-district", title:"Garden", aim:[657, 149], land:[565, 267], zoom:2.9,
+      gate:[245,30,343,205,"half"], focus:[526, 321],
+      outer:["leaf",282,105,147], inner:["leaf",213,128,126], gesture:"fan",
+      mask:"138 141,156 117,194 122,228 111,249 83,271 107,286 92,297 138,252 144", beat:"The garden gate parts and sunlight combs the rows of lavender."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
