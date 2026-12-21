@@ -13,7 +13,7 @@
 #   first-fire-film-9x16.jpg       the first frame, shown before the film starts
 #   first-fire-film-9x16.master.mp4 near-lossless H.264 master (keep it out of the repo)
 # A clip without sound gets silence. Copy the first three files to art/intro/
-# and set duration/version in city-atlas/first-fire/film.js.
+# and set duration/version in the film block of city-atlas/first-fire/arrival.js.
 set -euo pipefail
 wide=0; xf=0.6
 while [[ $# -gt 0 && $1 == --* ]]; do
