@@ -93,6 +93,7 @@ function constrain(v,k=place){return camera.constrain(v,...size(k),W,H,0,maxZoom
 function reset(k){let [w,h]=size(k);return constrain({s:base(k),x:(k!=='city'&&mobile()?D[k].match.district[0]:w/2),y:h/2},k)}
 const screen=(v,x,y)=>[W/2+(x-v.x)*v.s,H/2+(y-v.y)*v.s];
 function draw(im,v,angle=0){const p=camera.constrain(v,im.width,im.height,W,H,angle);im.style.transform='translate('+W/2+'px,'+H/2+'px) rotate('+angle+'deg) scale('+p.s+') translate('+(-p.x)+'px,'+(-p.y)+'px)';
+ if(im===frame&&volume)volume.style.transform=im.style.transform+' scale('+1774/900+')';
  if(im===frame&&patches)patches.style.transform=im.style.transform;
  if(restoration&&im===frame&&im.nextElementSibling?.dataset.restored)
    im.nextElementSibling.style.transform=im.style.transform;
@@ -161,7 +162,34 @@ function position(){
  if(finderButton)finderButton.hidden=!(finderPreview&&city&&!window.FirstFire?.active); 
  if(!city&&active&&entryMode){const node=pins.querySelector('.on');if(node){let r=node.getBoundingClientRect(),f=info.getBoundingClientRect();if(r.bottom>f.top&&r.left<f.right&&r.right>f.left)node.hidden=true}}
 }
+// Ambient pilot planes are siblings of the painting, below pins and controls.
+// Keep the same plane through pan, zoom and the deferred 8K replacement.
+let atmosphere,volume;
+function projectAir(){
+ const bridge=window.__ptxPaint;
+ const key=active||place;
+ const show=atmosphere&&frame&&bridge&&!bridge.move&&!motion&&!bridge.still()&&!bridge.light()&&
+   !document.hidden&&!$('pk-lock')&&!world.classList.contains('depart')&&
+   (bridge.supports(key)||key==='theatre'||key==='acropolis');
+ if(volume&&(!show||!volume.isConnected||volume.dataset.air!==key)){volume.remove();volume=null}
+ if(show&&!volume){
+   volume=atmosphere(plates,key);
+   if(volume)volume.style.transform=frame.style.transform+' scale('+1774/900+')';
+ }
+}
+if(window.__ptxPaint){
+ window.__ptxPaint.whenClear(()=>import('../lab/transitions/astra/optics.mjs').then(api=>{
+   atmosphere=api.atmosphere;projectAir();
+ }).catch(()=>{}));
+ document.addEventListener('visibilitychange',projectAir);
+ navigator.connection?.addEventListener('change',projectAir);
+ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',projectAir);
+ window.addEventListener('pagehide',()=>{volume?.remove();volume=null});
+ window.addEventListener('pageshow',projectAir);
+ window.addEventListener('pk:lock',projectAir);
+}
 function update(){
+ projectAir();
  document.body.classList.toggle('inside',place!=='city');document.body.classList.toggle('clear',!visible);
  document.body.classList.toggle('approach',!!active);let d=D[place];$('tourname').innerHTML=active?P[active].name+'<small>'+d.name+'</small>':d?d.name+'<small>'+d.pillars.length+' PILLARS</small>':'';
  $('back').innerHTML=icon(d?'back':'target')+'<span>'+(entryMode?'Entrance':active?d.name:d?'City':'Recenter')+'</span>';
@@ -200,6 +228,7 @@ function tween(duration,step,signal){return new Promise(resolve=>{
 const mixView=(a,b,t)=>({x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),s:Math.exp(lerp(Math.log(a.s),Math.log(b.s),t))});
 const flight=window.__ptxPaint?import('../lab/transitions/astra/flight.mjs').catch(()=>null):null;
 async function matchedMove(old,fresh,start,end,reverse,id,door=false){
+ projectAir();
  const bridge=window.__ptxPaint,api=await flight;
  const bounds=(im,v)=>[W/2-v.x*v.s,H/2-v.y*v.s,im.width*v.s];
  if(!api)return;
@@ -389,7 +418,7 @@ function drawRows(){
  if(drawerMode==='settings'){
  toggle('Show names when space allows',zoomLabels,v=>{zoomLabels=v;position()});
  toggle('Slight camera rotation',rotation,v=>rotation=v);
- toggle('Reduce motion',motion,v=>{motion=v;lantern?.project();living?.project()});
+ toggle('Reduce motion',motion,v=>{motion=v;projectAir();lantern?.project();living?.project()});
  if(!labCandidate&&!params.has('hearth-light')){
    add(livingEnabled?'Turn off city motion and sound':'Living city','adjust',livingEnabled?'Off':'Explore',()=>{
      const url=new URL(location.href);

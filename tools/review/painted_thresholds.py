@@ -49,8 +49,24 @@ def check(browser, url, room, width, height, mode):
             assert p.get_attribute("#art","data-tier")==("low" if mode=="save" else "ultra")
             assert p.get_attribute("#audio","aria-pressed")=="false"
             p.wait_for_timeout(500)
+            if mode == "full":
+                p.wait_for_selector("#plane [data-air]")
+                assert p.locator("#plane [data-air]").count() == 1
+                if mobile:
+                    # Exercise the existing room control, including its teardown.
+                    p.locator("#still").evaluate("(button)=>button.click()")
+                    assert not p.query_selector("[data-air]")
+                    p.locator("#still").evaluate("(button)=>button.click()")
+                    p.wait_for_selector("#plane [data-air]")
+            elif mode in ("save", "still"):
+                assert not p.query_selector("[data-air]")
         else:
             p.wait_for_selector("[data-room]")
+    if mode == "full":
+        p.wait_for_selector("#plates [data-air]")
+        assert p.locator("#plates [data-air]").count() == 1
+    if mode in ("save", "still"):
+        assert not p.query_selector("[data-air]")
     assert not errors,errors
     ctx.close()
 

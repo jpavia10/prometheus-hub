@@ -1,6 +1,6 @@
 // One-tap review of the actual player modules, warmed before playback.
 // No private records, stored preferences, synthetic clicks or navigation notes.
-import {prime} from '../optics.mjs';
+import {prime,atmosphere} from '../optics.mjs';
 import {acquire,indexRows} from '../../../../city-atlas/restoration.mjs';
 import {fly} from '../flight.mjs';
 import {playThreshold} from '../threshold.mjs';
@@ -12,13 +12,16 @@ const base=new URL('../../../../',import.meta.url);
 const lib=location.pathname.endsWith('/athenaeum/')||new URLSearchParams(location.search).get('to')==='athenaeum';
 const id=lib?'athenaeum':'dionysia',district=lib?'acropolis':'theatre';
 const title=lib?'Athenaeum':'Cinema';
-const names=['First Fire',lib?'Acropolis':'Theatre District',title,lib?'Library doors':'Stage door',roomFor(id).title];
+const names=['First Fire',lib?'Acropolis':'Theatre district',lib?'The colonnade':'The braziers',lib?'Bronze doors':'The curtain',roomFor(id).title];
+const scenes=[null,district,id,id,lib?'folio':'projector'];
 const map=[0,1,2,3,4,3,2,1,0];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const light=!!(navigator.connection?.saveData||navigator.connection?.metered||/2g|3g/.test(navigator.connection?.effectiveType));
-let i=0,auto=!reduced.matches&&!light,timer,busy=false,controller,images,atlas;
-const still=()=>reduced.matches||light;
-$('other').textContent=lib?'Cinema':'Library';
+const light=()=>!!(navigator.connection?.saveData||navigator.connection?.metered||/2g|3g/.test(navigator.connection?.effectiveType));
+let stay=new URLSearchParams(location.search).get('stay')==='1',volume;
+let i=stay?4:0,auto=!stay&&!reduced.matches&&!light(),timer,busy=false,controller,images,atlas;
+const still=()=>reduced.matches||light();
+$('route').textContent=title;
+$('other').firstChild.textContent=lib?'Cinema':'Athenaeum';
 $('other').href=new URL(lib?'?to=cinema':'?to=athenaeum',import.meta.url.replace(/watch\.mjs$/,'')).href;
 document.title='Prometheus · '+title;
 $('title').textContent=title;
@@ -42,24 +45,39 @@ function update(){
  frame.src=images[n].src;place(frame,crop(n));
  if(!busy&&!auto)detail(n);
  frame.alt=names[n];$('title').textContent=names[n];
- $('play').textContent=auto?'Pause':i===8?'Replay':'Play';
+ $('play').setAttribute('aria-label',auto?'Pause':i===8?'Replay':'Play');
+ $('play').title=$('play').getAttribute('aria-label');
+ $('hold').disabled=false;
+ $('hold').lastChild.textContent=i===4&&!auto?'Return to city':stay&&auto?'Staying inside':'Stay inside';
+ $('hold').setAttribute('aria-pressed',String(i===4&&!auto||stay&&auto));
+ if(volume&&(busy||still()||document.hidden||volume.dataset.air!==scenes[n])){volume.remove();volume=null}
+ if(!busy&&!still()&&!document.hidden&&scenes[n]){
+   volume??=atmosphere(stage,scenes[n]);
+   if(volume){
+     const [x,y,w]=crop(n);
+     volume.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+w/(n===4?1100:900)+')';
+   }
+ }
  $('prev').disabled=busy||!i;$('next').disabled=busy||i===8;
  [...$('track').children].forEach((el,k)=>el.classList.toggle('lit',k<i));
 }
 function schedule(){
  clearTimeout(timer);
- if(auto&&!busy&&!document.hidden)timer=setTimeout(()=>step(1),i===4?1200:i===0?680:410);
+ if(auto&&!busy&&!document.hidden)timer=setTimeout(()=>step(stay&&i>4?-1:1),i===4?3400:i===0?840:540);
 }
 function inside(back,signal){
  const root=document.createElement('div'),img=new Image();
  const door=crop(3),bounds=back?crop(4):door;
  root.style.cssText='position:absolute;inset:0;overflow:hidden;z-index:4';
  img.src=images[back?4:3].src;place(img,bounds);root.append(img);stage.append(root);
- const bridge={still,light:()=>light,move:{root,img,k:id,back,door,bounds,other:images[back?3:4].src,signal,
+ const bridge={guided:true,still,light,move:{root,img,k:id,back,door,bounds,other:images[back?3:4].src,signal,
    stop(reason){bridge.end?.(reason);root.remove()}}};
  signal.addEventListener('abort',()=>bridge.move.stop('skip'),{once:true});
- frame.src=images[back?3:4].src;place(frame,crop(back?3:4));
- return playThreshold(bridge,{},still(),performance.now()).finally(()=>root.remove());
+ // Keep the source visible until the composited scene has its own paint.
+ // Only a crossfade needs the next frame underneath from the start.
+ const calm=still();
+ if(calm){frame.src=images[back?3:4].src;place(frame,crop(back?3:4))}
+ return playThreshold(bridge,{},calm,performance.now()).finally(()=>root.remove());
 }
 // Sample playback only. Never send, persist or average in the rests.
 let responseTimes=[];
@@ -89,32 +107,54 @@ async function step(dir){
  refining?.abort();clearTimeout(timer);busy=true;controller=new AbortController();
  const n=map[i],m=map[j],s=Math.min(n,m),reverse=m<n,signal=controller.signal;
  document.body.classList.add('running');update();$('title').textContent=names[m];
+ $('track').children[Math.min(i,j)].classList.add('now');
  try{
    if(s===3)await inside(reverse,signal);
    else await fly({host:stage,old:images[s],fresh:images[s+1],from:crop(s),to:crop(s+1),
      id:s===0?district:id,door:s===2,reverse,calm:still(),signal});
    i=j;
  }catch{auto=false;$('status').textContent='Playback interrupted. Use Next to retry.'}
- finally{stopSample();controller=null;busy=false;document.body.classList.remove('running')}
- if(i===8){auto=false;showSample()}
+ finally{$('track').querySelector('.now')?.classList.remove('now');stopSample();controller=null;busy=false;document.body.classList.remove('running')}
+ if(stay&&i===4)auto=false;
+ if(i===8&&!stay){auto=false;showSample()}
  update();schedule();
 }
-function manual(dir){if(!busy){auto=false;clearTimeout(timer);step(dir)}}
+function manual(dir){if(!busy){stay=false;auto=false;clearTimeout(timer);step(dir)}}
 $('prev').onclick=()=>manual(-1);$('next').onclick=()=>manual(1);
+$('hold').onclick=()=>{
+ if(!images)return;
+ if(!busy&&i===4){
+   stay=auto;auto=!auto;update();schedule();return;
+ }
+ // Keep travelling through the intervening views. Don't teleport to a door.
+ stay=!(auto&&stay);auto=true;
+ if(!busy&&i===8){i=0;$('times').hidden=true;$('times').open=false}
+ if(busy){
+   $('hold').lastChild.textContent=stay?'Staying inside':'Stay inside';
+   $('hold').setAttribute('aria-pressed',String(stay));
+ }else{update();schedule()}
+};
 $('play').onclick=()=>{
  if(!images)return;
+ stay=false;
  if(i===8){i=0;auto=true;$('times').hidden=true;$('times').open=false}else auto=!auto;
  if(!auto)controller?.abort();
  if(!busy)update();schedule();
 };
 stage.onpointerdown=()=>controller?.abort();
 addEventListener('keydown',e=>{
- if(e.key==='Escape'){auto=false;clearTimeout(timer);controller?.abort();if(images&&!busy)update()}
+ if(e.key==='Escape'){stay=false;auto=false;clearTimeout(timer);controller?.abort();if(images&&!busy)update()}
  if(e.key==='ArrowRight')manual(1);
  if(e.key==='ArrowLeft')manual(-1);
 },true);
 addEventListener('resize',()=>{if(images&&!busy)update()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);controller?.abort()}else if(images)schedule()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);controller?.abort();volume?.remove();volume=null}else if(images&&!busy){update();schedule()}});
+function respectMotion(){
+ if(still()){auto=false;clearTimeout(timer);controller?.abort()}
+ if(images&&!busy){$('status').textContent=still()?'Calm motion':'';update()}
+}
+reduced.addEventListener('change',respectMotion);
+navigator.connection?.addEventListener('change',respectMotion);
 async function photo(src){
  const im=new Image();im.src=new URL(src,base).href;await im.decode();return im;
 }
@@ -147,14 +187,14 @@ async function start(){
    atlas=await (await fetch(new URL('city-atlas/atlas.json',base))).json();
    const d=atlas.districts.find(d=>d.id===district);
    const [a,b,c,e]=await Promise.all([city,photo(d.image),photo(atlas.pillars[id].exterior.image),
-     warmThreshold(id,light?'low':'high').catch(err=>light?Promise.reject(err):warmThreshold(id,'standard')).then(blob=>photo(URL.createObjectURL(blob)))]);
+     warmThreshold(id,light()?'low':'high').catch(err=>light()?Promise.reject(err):warmThreshold(id,'standard')).then(blob=>photo(URL.createObjectURL(blob)))]);
    images=[a,b,c,c,e];
    $('play').disabled=false;
    $('status').textContent=still()?'Calm motion':'';
    update();schedule();
  }catch{
    $('status').textContent='Could not load the paintings. Check your connection and retry.';
-   $('play').textContent='Retry';$('play').disabled=false;$('play').onclick=()=>location.reload();
+   $('play').setAttribute('aria-label','Play');$('play').title='Retry';$('play').disabled=false;$('play').onclick=()=>location.reload();
  }
 }
 start();

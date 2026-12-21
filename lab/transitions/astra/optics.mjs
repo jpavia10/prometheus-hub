@@ -1,137 +1,184 @@
-// Painted passages • optical planes, shared by the city and the threshold.
-// Each transparent texture is authored in tools/art/passage-light.cjs. Missing
-// textures are transparent. Neither readiness nor a failed asset gates a link.
-const src=name=>new URL('./light/'+name+'.webp',import.meta.url).href;
-const warm=new Map();
-export function prime(cool){
+// All positions are in the painting, including the particles. Only the
+// foreground rush moves in viewport space. Textures are transparent VFX.
+const cache=new Map();
+let air,ready;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function quiet(){
   const c=navigator.connection;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||c?.saveData||
-    c?.metered||/2g|3g/.test(c?.effectiveType)||navigator.onLine===false)return;
-  for(const name of ['pollen','glass','rays',cool?'quill':'silk',cool?'silver':'cinder']){
-    if(warm.has(name))continue;
-    // One same-origin source per plate per document. A blob URL
-    // also prevents a revalidation for every foreground instance.
-    const request=fetch(src(name),{mode:'same-origin',priority:'low',redirect:'error'})
-      .then(response=>{
-        if(!response.ok||response.headers.get('content-type')?.split(';')[0]!=='image/webp')throw Error('Unavailable');
-        return response.blob();
-      }).then(async bytes=>{
-        const img=new Image();
-        img.src=URL.createObjectURL(bytes);
-        await img.decode();
-        return img.src;
-      }).catch(()=>{warm.delete(name);return null});
-    warm.set(name,request);
+  return reduced.matches||c?.saveData||c?.metered||/2g|3g/.test(c?.effectiveType);
+}
+export function prime(library){
+  if(quiet())return;
+  for(const name of ['defocus','drift',...library?['clerestory']:['shutter','smoulder']]){
+    if(cache.has(name))continue;
+    const img=new Image();
+    img.fetchPriority='low';
+    img.src=new URL('./light/'+name+'.webp',import.meta.url).href;
+    cache.set(name,img.decode().then(()=>img.src).catch(()=>{cache.delete(name);return null}));
+  }
+  // A cold or unsupported GPU never holds the first paint or a link.
+  // On a new document the adapter is already racing the navigation cap.
+  // Composite the light and fine dust first. Start the GPU at rest there.
+  if(!air&&!window.__ptxPaint?.move&&navigator.onLine!==false&&typeof WebGL2RenderingContext!=='undefined'){
+    air=new Promise(resolve=>requestAnimationFrame(()=>{
+      const start=()=>{
+        if(quiet()||document.hidden){air=null;resolve();return}
+        import('./air.mjs').then(m=>m.createAir()).then(paint=>{ready=!!paint;resolve(paint)}).catch(()=>resolve());
+      };
+      if(window.requestIdleCallback)requestIdleCallback(start);else setTimeout(start,80);
+    }));
   }
 }
-function plane(host,x,y,w,h,style,item=document.createElement('div')){
-  item.style.cssText='position:absolute;pointer-events:none;transform-origin:50% 50%;'+
-    'left:'+(x-w/2)+'px;top:'+(y-h/2)+'px;width:'+w+'px;height:'+h+'px;'+style;
-  host.append(item);return item;
+function layer(parent,css=''){
+  const e=document.createElement('div');
+  e.style.cssText='position:absolute;pointer-events:none;inset:0;overflow:visible;'+css;
+  parent.append(e);return e;
 }
-export function veil(host,name,x,y,w,h=w){
-  // Reuse the predecoded source as a single composited image. A background
-  // would rasterize tiles up to the largest transformed size on some GPUs.
-  const img=new Image();
-  img.alt='';img.decoding='async';img.onerror=()=>img.remove();
-  warm.get(name)?.then(url=>{if(url&&img.isConnected)img.src=url});
-  return plane(host,x,y,w,h,'max-width:none;display:block',img);
+function patch(host,name,x,y,w,h,css=''){
+  const e=layer(host,'inset:auto;left:'+(x-w/2)+'px;top:'+(y-h/2)+'px;width:'+w+'px;height:'+h+'px;background-size:100% 100%;background-repeat:no-repeat;'+css);
+  cache.get(name)?.then(src=>{if(e.isConnected&&src)e.style.backgroundImage='url("'+src+'")'});
+  return e;
 }
-const pose=(x,y,a,s)=>'translate3d('+x+'px,'+y+'px,0) rotate('+a+'deg) scale('+s+')';
-export function bloom(host,x,y,w,h,hue){
-  return plane(host,x,y,w,h,'background:radial-gradient(ellipse closest-side,#fffcdf,'+hue+'b8 13%,'+hue+'49 39%,'+hue+'00)');
+const tr=(x,y,z=1,r=0)=>'translate3d('+x+'px,'+y+'px,0) rotate('+r+'deg) scale('+z+')';
+export function pool(host,x,y,w,h,color='#ffb346'){
+  return patch(host,null,x,y,w,h,'background:radial-gradient(ellipse closest-side,#fff7d9ed,'+color+'83 19%,'+color+'2a 53%,transparent 100%)');
 }
-export function star(host,animate,x,y,size,t,span,cool){
-  const col=cool?'#57d9ff':'#ff9a2c';
-  const spot=bloom(host,x,y,size,size,col);
-  const spike='linear-gradient(90deg,transparent,'+col+'ad 35%,#fffde4 50%,'+col+'ad 65%,transparent)';
-  plane(spot,size*.5,size*.5,size*1.35,size*.045,'background:'+spike);
-  plane(spot,size*.5,size*.5,size*.63,size*.041,'background:'+spike+';transform:rotate(90deg)');
-  animate(spot,[[t-span,0,'rotate(-52deg) scale(.05)'],[t,1,'rotate(-22deg) scale(1)'],
-    [t+span*.34,.62,'rotate(-11deg) scale(.48)'],[t+span,0,'rotate(9deg) scale(.08)']]);
+function breathe(node,ms,frames,offset=0){
+  node.animate(frames.map(([opacity,transform])=>({opacity,transform})),
+    {duration:ms,delay:-offset,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
 }
-// A glancing shaft. Pivot at the actual light source, with a soft falloff.
-export function shaft(host,animate,x,y,length,width,angle,start,peak,end,strength){
-  const light=veil(host,'rays',x-length/2,y,length,width);
-  light.style.transformOrigin='100% 50%';
-  const fan=(a,w)=>'rotate('+(angle+a)+'deg) scale(1,'+w+')';
-  animate(light,[[start,0,fan(7,.28)],[peak,strength,fan(0,.9)],
-    [(peak+end)/2,strength*.71,fan(-2,1)],[end,0,fan(-4,1.18)]]);
-}
-// Two twisting filaments peel away from the vanishing point. Their centres
-// travel separately so the openings never close into a circle over the art.
-function ribbons(host,animate,x,y,r,cool,district){
-  for(const side of [-1,1]){
-    const trail=veil(host,cool?'quill':'silk',x,y,r*.63,r*1.11);
-    trail.style.transformOrigin='50% 50%';
-    // The facade has a distinct upward sweep, with a crossing behind
-    // the lintel. The district flight has the wider, banking orbit.
-    if(!district){
-      const turn=(u,v,a,k)=>pose(side*u*r,v*r,side*a,k)+' scaleX('+(-side)+')';
-      const t=side===1?.044:0;
-      animate(trail,[[.14+t,0,turn(.24,.44,-47,.24)],[.28+t,.77,turn(.19,.24,-32,.57)],
-        [.42+t,1,turn(.25,.08,-8,.82)],[.53+t,.93,turn(.42,-.05,18,1.19)],
-        [.67+t,.68,turn(.62,-.24,49,1.47)],[.79+t,0,turn(.92,-.55,79,1.61)]]);
-      continue;
-    }
-    const d=side>0?.039:0, tilt=cool?1:-1;
-    const turn=(u,v,a,k)=>pose(side*u*r,v*r,tilt*a,k)+' scaleX('+side+')';
-    animate(trail,[
-      [.13+d,0,turn(-.04,.08,-72,.1)],
-      [.27+d,.82,turn(.07,.05,-54,.34)],
-      [.425+d,1,turn(.16,-.01,-26,.67)],
-      [.54+d,.94,turn(.255,-.065,1,1.07)],
-      [.645+d,.62,turn(.41,-.1,18,1.36)],
-      [.78+d,0,turn(.7,-.18,42,1.94)]]);
+function flame(host,x,y,s,phase){
+  const glow=pool(host,x,y-3,112*s,142*s,'#ff6713');
+  breathe(glow,950+phase,[[.54,'scale(.86)'],[.84,'scale(1.14)'],[.68,'scale(.94)'],
+    [.88,'scale(1)'],[.59,'scale(.91)'],[.76,'scale(1.05)']],phase);
+  if(!ready){
+    const ash=patch(host,'defocus',x,y-s*47,87*s,149*s);
+    breathe(ash,1970+phase,[[.36,tr(-6,36,.58)],[1,tr(0,0)],[.18,tr(22,-37,1.33,8)]],phase+940);
+  }
+  for(let j=0;j<2;j++){
+    const smoke=patch(host,'smoulder',x,y-71*s,107*s,(154+12*j)*s,'transform-origin:50% 94%');
+    const a=j?1:-1;
+    breathe(smoke,2400+j*630+phase,[[.37,tr(0,0,.82,a*11)],[.88,tr(0,-3,1.08,-a*5)],[.26,tr(0,-13,1.18,-a*16)]],j*1840+phase);
   }
 }
-// Leaf-shaped gold foil in the loggia, luminous flakes of carbon in the theatre.
-// Only the nearest pieces need independent tumbling and depth of field.
-function fragments(host,animate,x,y,r,cool,door){
-  for(let i=0;i<10;i++){
-    const side=i%2?1:-1, start=.09+(i*7%11)*.03;
-    const a=i*2.39996+.67, w=(cool?8:4)+i*11%7;
-    const flake=plane(host,x,y,w,w*(cool?.57:.32),
-      'border-radius:100% 0 100% 0;background:linear-gradient(160deg,'+
-      (cool?'#bf610c,#ffbf37 42%,#fff9ad 48%,#b46715 54%,#ffcb56':'#e23209,#ff8608,#fff6bb')+
-      ');box-shadow:0 0 8px '+(cool?'#ffe0769a':'#ff611b'));
-    const arrive=door?side*r*(.2+.19*Math.abs(Math.sin(i))):Math.cos(a)*r*.79;
-    const lift=door?-r*(.32+.68*Math.abs(Math.cos(i))):Math.sin(a)*r*.85;
-    const drift=t=>pose(arrive*t+side*.08*r*Math.sin(4*t),lift*t-r*.12*Math.sin(3*t),
-      a*50+t*side*240,.28+1.6*t)+' scaleY('+Math.cos(a+t*8)+')';
-    animate(flake,[[start,0,drift(.07)],[start+.12,.91,drift(.14)],[start+.31,1,drift(.36)],
-      [start+.47,.96,drift(.74)],[start+.61,0,drift(1.23)]]);
+function sunlight(host,x,y,w,h,k){
+  const sun=patch(host,'clerestory',x,y,w,h,'transform-origin:72% 0');
+  breathe(sun,5170,[[k*.6,'rotate(-1.6deg)'],[k,'rotate(.7deg)'],[k*.78,'rotate(-.2deg)']],1730);
+  const fog=patch(host,'drift',x-23,y+33,w*.84,h*.72);
+  breathe(fog,6510,[[.22,tr(-68,13,1.1)],[.65,tr(15,-8)],[.34,tr(53,-35,1.15)]],2870);
+}
+function beam(host){
+  // Keep the optical centre fixed, even at the edge of a portrait crop.
+  const node=patch(host,'shutter',695,244,394,230,'transform-origin:right center');
+  breathe(node,1730,[[.69,'rotate(5.4deg)'],[.93,'rotate(5deg)'],[.75,'rotate(5.2deg)'],[.85,'rotate(5.4deg)']],461);
+  // The fabric responds to the light, but the image remains the actual
+  // empty screen. Mask away the two hanging curtains and the footlights.
+  const fabric=layer(host,'clip-path:polygon(605px 120px,735px 116px,776px 208px,804px 243px,808px 327px,546px 316px,548px 249px,589px 193px);background:linear-gradient(120deg,#251c3200 42%,#211a3094 60%,#5d282170 100%)');
+  breathe(fabric,2330,[[.78,'none'],[.38,'none'],[.65,'none'],[.48,'none']]);
+  const lens=pool(host,892,244,130,103,'#ffba62');
+  breathe(lens,1300,[[.64,'scale(.86)'],[.93,'scale(1.07)'],[.74,'scale(.97)']]);
+  const glow=pool(host,670,216,340,244,'#ffcc8f');
+  breathe(glow,2660,[[.19,'scale(.93)'],[.46,'scale(1.02)'],[.28,'scale(1)']]);
+  const haze=patch(host,'drift',702,226,381,217);
+  breathe(haze,4300,[[.62,tr(33,16,.94)],[.83,tr(-47,-16,1.08)]],1700);
+}
+const centres={
+  theatre:[411,207,303,252],dionysia:[446,248,214,305],
+  acropolis:[516,143,344,287],athenaeum:[518,209,261,370],
+  projector:[684,224,322,173],folio:[521,272,305,272]
+};
+export function atmosphere(parent,key,{animate,phase='rest'}={}){
+  if(!centres[key]||quiet())return;
+  const lib=key==='athenaeum'||key==='acropolis'||key==='folio';
+  prime(lib);
+  const inside=key==='projector'||key==='folio',width=inside?1100:900;
+  const host=layer(parent,'contain:layout paint;width:'+width+'px;height:'+width/2+'px;transform-origin:0 0;overflow:hidden');
+  host.dataset.air=key;host.setAttribute('aria-hidden','true');
+  const [x,y,w,h]=centres[key];
+  // A cool penumbra gives the eye room to adjust before a warm reveal.
+  const dark=lib?'#081f28':'#200d12';
+  layer(host,'background:radial-gradient(ellipse '+w*.89+'px '+h*.88+'px at '+x+'px '+y+'px,transparent 21%,'+dark+'33 66%,'+dark+'6e 114%),linear-gradient(0deg,#0b0e1b44,transparent 48%)');
+  switch(key){
+    case 'theatre':
+      [[324,214,.48],[475,220,.58],[398,210,.34],[445,233,.5]].forEach((a,i)=>flame(host,...a,178*i));
+      break;
+    case 'acropolis':
+      sunlight(host,515,96,483,347,.96);
+      break;
+    case 'dionysia':
+      flame(host,188,278,1.11,716);flame(host,677,278,1.08,254);flame(host,466,245,.54,45);
+      flame(host,433,253,.28,450);
+      break;
+    case 'athenaeum':
+      sunlight(host,524,181,404,501,.72);
+      // The opening emits a line of warm light. It falls away outside
+      // the door and broadens in the implied reflection on the marble.
+      for(const [cx,cy,cw,ch] of [[520,192,28,344],[519,348,52,129],[511,377,124,25]]){
+        const seam=pool(host,cx,cy,cw,ch);
+        breathe(seam,2720,[[.27,'scale(.91)'],[.52,'scale(1.07)']]);
+      }
+      break;
+    case 'projector':
+      beam(host);
+      break;
+    case 'folio':
+      sunlight(host,550,183,486,487,.85);
+      flame(host,704,345,.41,121);
+      break;
+  }
+  const fall=patch(host,'defocus',x,y,w,h);
+  breathe(fall,6460,[[.71,tr(lib?32:-16,22,1.01,5)],[.93,tr(-8,-14,1.18,-4)],[.6,tr(-37,-44,1.34,-9)]],1870);
+  if(inside&&!ready){
+    const fine=patch(host,'defocus',x+14,y-12,w*.71,h*.87);
+    breathe(fine,3370,[[.91,tr(21,8,1,178)],[.67,tr(-22,-24,1.08,169)]],780);
+  }
+  if(phase==='rest'){
+    host.style.opacity='.83';
+  }else{
+    const start=phase==='door'?0:phase==='inside'?.24:.34;
+    const peak=phase==='door'?.41:.625;
+    animate(host,[[start,start?0:.83],[peak,1],[.86,.94],[1,.83]]);
+    // Local bloom and rolling smoke at the source, never a white-out.
+    const volume=patch(host,'drift',x,y,w*1.5,h);
+    animate(volume,[[start,0,tr(44,28,.63)],[peak,.95,tr(0,0)],[1,0,tr(-58,-52,1.28)]]);
+    const hotspot=pool(host,x,key==='folio'?348:y,w*.99,h*.89,lib?'#ffca64':'#ff7819');
+    animate(hotspot,[[start,0,'scale(.25)'],[peak-.06,lib?.48:.57,'scale(.77)'],[.905,0,'scale(1.42)']]);
+  }
+  air?.then(paint=>{if(host.isConnected&&!quiet())paint?.(host,key)}).catch(()=>{});
+  return host;
+}
+// The very first light is in the city painting. Each basket keeps its own
+// register as the camera passes the bridge. The hill catches the sunset.
+export function approach(parent,id,animate){
+  const hill=id==='acropolis'||id==='athenaeum';
+  const far=id==='theatre'||id==='acropolis';
+  const from=far?0:.83;
+  const air=layer(parent);
+  if(hill){
+    const shaft=patch(air,'clerestory',far?505:515,far?87:96,far?166:483,far?132:347,'transform-origin:70% 0');
+    animate(shaft,[[0,from,'rotate(-1deg)'],[.29,.86,'rotate(1.5deg)'],[.52,.27,'rotate(1deg)'],[.64,0]]);
+  }else{
+    const lamps=far?[[222,283],[247,278],[270,285]]:[[324,214],[398,210],[445,233],[475,220]];
+    const r=far?24:52;
+    lamps.forEach(([x,y],i)=>{
+      const glow=pool(air,x,y,r,r*1.28,'#ff7511');
+      animate(glow,[[0,from,'scale(.81)'],[.19+i*.042,.94,'scale(1.04)'],[.45,.52,'scale(1.26)'],[.58,0,'scale(1.37)']]);
+    });
   }
 }
-export function wake(host,animate,x,y,cool,phase){
-  const W=innerWidth,H=innerHeight;
-  const door=phase==='door',inside=phase==='inside',district=phase==='district';
-  const r=Math.min(980,Math.max(W*.68,Math.min(W*1.54,H*.8)));
-  const spin=cool?1:-1,hue=cool?'#48d6ff':'#ff6a15';
-  const iris=plane(host,W/2,H/2,W,H,'background:radial-gradient(ellipse at '+x+'px '+y+
-    'px,transparent 12%,#160f2019 52%,#08061897 100%)');
-  animate(iris,[[0,0],[.28,.56],[.49,.94],[.76,.4],[1,0]]);
-  // Keep a slow far field visible when the faster layers pass the lens.
-  const far=veil(host,'pollen',x,y,r*1.32);
-  animate(far,[[0,0,pose(0,r*.08,0,.71)],[.22,.65,pose(0,r*.06,spin*2,.81)],
-    [.56,.94,pose(0,0,spin*9,1)],[.81,.66,pose(0,-r*.06,spin*14,1.12)],
-    [.99,0,pose(0,-r*.09,spin*16,1.19)]]);
-  if(!door&&!inside)ribbons(host,animate,x,y,r,cool,district);
-  const flare=bloom(host,x,y,r*(door?.19:.82),r*(door?.76:.86),hue);
-  animate(flare,[[.17,0,'scale(.12)'],[.35,.42,'scale(.57)'],[.47,door?.59:.81,'scale(.82)'],
-    [.53,.31,'scale(1.18)'],[.69,0,'scale(1.48)']]);
-  // Two accelerating planes with different launch times and vanishing depth.
-  // Use a vertical plume close to the seam, instead of another radial flash.
-  for(const i of [0,1]){
-    const layer=veil(host,door?'pollen':cool?'silver':'cinder',x,y,r*(door?.56:1),r);
-    const t=i*.128, angle=spin*(i*127+9);
-    const fly=(k,h,twist)=>pose(0,r*(door?h:0),door?spin*twist:angle+spin*twist,k);
-    animate(layer,[[.12+t,0,fly(.14,.23,-6)],[.28+t,.88,fly(.39,.12,-4)],
-      [.433+t,1,fly(.76,-.03,0)],[.54+t,.98,fly(1.16,-.15,3)],
-      [.646+t,.76,fly(1.77,-.28,6)],[.765+t,0,fly(2.6,-.43,9)]]);
+// Soft, close particles crossing the entrance pupil. The camera overtakes
+// them while the sharply focused fragments stay on their own source plane.
+export function pass(root,animate,x,y,lib,door=false){
+  const side=lib?-1:1,w=Math.min(innerWidth*1.4,innerHeight*1.21);
+  const shade=layer(root,'background:radial-gradient(ellipse 66% 73% at '+x+'px '+y+'px,transparent 25%,#100e1d68 74%,#100a13b0)');
+  animate(shade,[[0,0],[.38,.89],[.61,.77],[1,0]]);
+  for(let j=0;j<2;j++){
+    const t=j*.086,sign=j?1:-1;
+    const dust=patch(root,'defocus',x+sign*w*.16,y,w*.96,w*.76);
+    animate(dust,[[.045+t,0,tr(0,29,.49)],[.32+t,.82,tr(0,9,.86)],
+      [.49+t,.97,tr(w*.073*sign,-8,1.37,4*side)],[.89+t,0,tr(w*.51*sign,-117,2.44,15*side)]]);
   }
-  const near=veil(host,'glass',x,y,r*1.13);
-  animate(near,[[.31,0,pose(0,25,19,.6)],[.54,.63,pose(0,-16,27,1.12)],
-    [.72,.43,pose(0,-58,37,1.53)],[.89,0,pose(0,-96,44,1.99)]]);
-  fragments(host,animate,x,y,r,cool,door);
+  if(door)return;
+  const haze=patch(root,'drift',x,y,w*1.5,w);
+  animate(haze,[[.15,0,tr(-side*w*.26,0,.62)],[.456,.84,tr(0,0,1)],[.75,0,tr(side*w*.52,-w*.2,1.86)]]);
 }

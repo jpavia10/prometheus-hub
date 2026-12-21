@@ -185,10 +185,15 @@ async function environment(){
   const profile=Object.freeze({...descriptor.profile,audioProfile:getSceneProfile(place.district).audioProfile});
   const ctrl=new AbortController();
   const host=createIntegrationHost({target:window,doc:document,storyRoom:!!room.fiction,storage:room.fiction?null:localStorage,mayRead:permitted,reducedMotion:isStill(),saveData:!!navigator.connection?.saveData});
-  let mount,controls,offStory;
+  let mount,controls,offStory,atmosphere,volume;
   const visible=()=>permitted()&&!document.hidden&&!stopped;
   const camera=()=>{
+    if(volume&&(!visible()||isStill()||window.__ptxPaint?.light())){volume.remove();volume=null;}
     if(!visible()){mount?.pause();controls?.project(null);return;}
+    if(atmosphere&&!volume&&!isStill()&&!window.__ptxPaint?.light()){
+      volume=atmosphere(plane,id==="dionysia"?"projector":"folio");
+      if(volume)volume.style.transform="scale("+1774/1100+")";
+    }
     mount?.resume();
     controls?.project({show:true,view:cam},profile,mask);
   };
@@ -197,7 +202,7 @@ async function environment(){
     mount?.project();camera();
   };
   const dispose=()=>{
-    offStory?.();$("story").parentElement.hidden=true;
+    volume?.remove();offStory?.();$("story").parentElement.hidden=true;
     ctrl.abort();mount?.dispose();controls?.dispose();host.dispose();$("effects").hidden=true;
     if(session?.dispose===dispose)session=null;
   };
@@ -206,6 +211,12 @@ async function environment(){
     const cue=i=>{if(room.fiction){host.setSceneProfile(profile,room.fiction[i]);mount?.project();}};
     host.setSceneProfile(profile,room.fiction?.[selected]);
     session={camera,sync,controls,dispose,cue};
+    if(window.__ptxPaint?.supports(id)){
+      import("../../lab/transitions/astra/optics.mjs").then(api=>{
+        if(ctrl.signal.aborted)return;
+        atmosphere=api.atmosphere;camera();
+      }).catch(()=>{});
+    }
     $("apertures").style.clipPath=mask.skyPolygon?'path("'+mask.skyPolygon+'")':"inset(100%)";
     mount=await mountScene($("effects"),{world:host.runtime.world,profile,signal:ctrl.signal,
       assets:{interiorMask:mask,glass:$("shade"),layer:$("light"),weather:$("weather"),clouds:$("clouds"),
