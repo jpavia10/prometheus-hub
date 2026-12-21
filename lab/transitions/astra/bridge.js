@@ -37,7 +37,7 @@
       for (let i=sessionStorage.length-1; i>=0; i--) {
         const name=sessionStorage.key(i);
         if (!name?.startsWith(prefix)) continue;
-        const match=/^(?:in|out|door)\.([a-z-]+)$/.exec(name.slice(prefix.length));
+        const match=/^(?:in|out|door|near)\.([a-z-]+)$/.exec(name.slice(prefix.length));
         if (match && match[1] !== k && supports(match[1])) sessionStorage.removeItem(name);
       }
       set('active',k);
@@ -57,6 +57,67 @@
   };
   const camera = a => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite) &&
     a[2] >= innerWidth - 2 && a[2] < 60000;
+  // 21 Dec 2026 (Claude): the push through a doorway magnifies the stored plate up to 11x past
+  // its own pixels on a DPR 3 phone, so its JPEG blocks show. A second, denser cut of the doorway
+  // alone is taken from the best plate on the page (the 8K once it has replaced the installed one).
+  // The box is the window the threshold camera shows at 1.6x the door's on-screen size, in the
+  // threshold's 1100 x 550 frame; every closer frame of the push stays inside it.
+  const aims = {dionysia:[542,290], athenaeum:[637,259]};
+  const doorway = (k, image) => {
+    const r = window.AstraRoutes?.room(k), g = r?.gate;
+    const aim = g ? [(g[0]+g[2])/2*1100/450, (g[1]+g[3])/2*1100/450] : aims[k];
+    const shown = image.getBoundingClientRect?.().width || Math.max(innerWidth, innerHeight*2);
+    if (!aim || !(shown > 0)) return null;
+    const s = 1.6*shown/1100, w = Math.min(1100, innerWidth/s), h = Math.min(550, innerHeight/s);
+    const fit = (v, room) => Math.max(0, Math.min(room, v));
+    return [fit(aim[0]-w/2, 1100-w), fit(aim[1]-h/2, 550-h), w, h].map(n => Math.round(n*10)/10);
+  };
+  const cut = text => {
+    try {
+      const n = JSON.parse(text);
+      const ok = n && valid(n.src) && Array.isArray(n.box) && n.box.length === 4 && n.box.every(Number.isFinite) &&
+        n.box[0] >= 0 && n.box[1] >= 0 && n.box[2] > 20 && n.box[3] > 20 && n.box[0]+n.box[2] <= 1100.5 &&
+        n.box[1]+n.box[3] <= 550.5 && Number.isFinite(n.source);
+      return ok ? n : null;
+    } catch { return null; }
+  };
+  const encode = (canvas, done) => canvas.toBlob(blob => {
+    if (blob?.type === 'image/webp') done(blob); else canvas.toBlob(done, 'image/jpeg', .9);
+  }, 'image/webp', .86);
+  const sharpen = (k, image) => {
+    if (room || light() || (cut(get('near.' + k))?.source || 0) >= image.naturalWidth) return;
+    const f = image.naturalWidth / 1100, box = doorway(k, image);
+    if (!box) return;
+    const [x, y, w, h] = box, scale = Math.min(1, 1600 / (Math.max(w, h) * f));
+    if (f * scale < 1774/1100*1.25) return;   // no denser than the plate already kept
+    const width = Math.round(w*f*scale), height = Math.round(h*f*scale);
+    const store = blob => {
+      if (!blob || blob.size > 700000) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (locked() || get('active') !== k || !valid(reader.result)) return;
+        set('near.' + k, JSON.stringify({box, source:image.naturalWidth, src:reader.result}));
+      };
+      reader.readAsDataURL(blob);
+    };
+    const run = async () => {
+      if (!image.isConnected || !image.naturalWidth || locked() || get('active') !== k) return;
+      try {
+        const c = document.createElement('canvas');
+        c.width = width; c.height = height;
+        // Decode only the doorway, off the main thread where the browser can.
+        let picture = image;
+        try {
+          picture = await createImageBitmap(image, x*f, y*f, w*f, h*f,
+            {resizeWidth:width, resizeHeight:height, resizeQuality:'high'});
+          c.getContext('2d').drawImage(picture, 0, 0);
+          picture.close();
+        } catch { c.getContext('2d').drawImage(image, x*f, y*f, w*f, h*f, 0, 0, width, height); }
+        encode(c, store);
+      } catch { /* the full plate still carries the journey */ }
+    };
+    if (window.requestIdleCallback) requestIdleCallback(run, {timeout:1500}); else setTimeout(run, 120);
+  };
   const bridge = window.__ptxPaint = {
     // Defer ambient canvases until after the composited move. Links, artwork,
     // controls, accessibility, and the actual page load never wait for it.
@@ -72,6 +133,7 @@
       if (!supports(k) || locked() || !image?.naturalWidth) return;
       retain(k);
       const key = (room ? 'in.' : 'out.') + k;
+      sharpen(k, image);
       if (valid(get(key))) return;
       setTimeout(() => {
         if (!image.naturalWidth || locked()) return;
@@ -150,7 +212,7 @@
     img.onerror=()=>stop('decode');
     const cap = setTimeout(() => stop('hard-cap'), 2150);
     ctrl.signal.onabort = () => clearTimeout(cap);
-    bridge.move = {...n, door:camera(door) ? door : null, other:valid(other) ? other : null,
+    bridge.move = {...n, door:camera(door) ? door : null, other:valid(other) ? other : null, near:cut(get('near.'+id)),
       root, img, stop, signal:ctrl.signal};
   } catch { /* denied storage or malformed note */ }
 })();
