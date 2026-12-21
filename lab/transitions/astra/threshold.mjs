@@ -36,13 +36,32 @@ function plate(parent, src, css=''){
 }
 // Keep the raster bounds of each turning object local to its silhouette.
 // The source bitmap is identical and shared. Only the crop is composited.
-function cutout(parent,src,box,mask,origin){
+function cutout(parent,src,box,mask,origin,pic=null){
   const [x,y,w,h]=box;
   const shift=pair=>pair.split(' ').map((n,i)=>px(Number.parseFloat(n)-box[i])).join(' ');
   const path=mask.split(',').map(shift).join(',');
   const node=layer(parent,'left:'+px(x)+';top:'+px(y)+';width:'+px(w)+';height:'+px(h)+
     ';overflow:hidden;clip-path:polygon('+path+');transform-origin:'+shift(origin));
-  plate(node,src,'left:'+px(-x)+';top:'+px(-y)+';width:1100px;height:550px');
+  // A leaf wholly inside the doorway cut is lifted from that denser picture.
+  const [px0,py0,pw,ph]=pic&&within(pic.box,box)?pic.box:[0,0,1100,550];
+  plate(node,pic&&within(pic.box,box)?pic.src:src,'left:'+px(px0-x)+';top:'+px(py0-y)+';width:'+px(pw)+';height:'+px(ph));
+  return node;
+}
+const within=([X,Y,W,H],[x,y,w,h])=>x>=X&&y>=Y&&x+w<=X+W&&y+h<=Y+H;
+// 21 Dec 2026 (Claude): the doorway cut kept by the bridge (bridge.js, sharpen). It sits exactly
+// over the same part of the full plate and in the same transformed layer, so it moves with the
+// stone and only adds detail. Its edges feather into the plate below, which has the same picture.
+function sharp(parent,near,hole){
+  const [x,y,w,h]=near.box;
+  const local=hole?'clip-path:polygon(evenodd,0 0,'+px(w)+' 0,'+px(w)+' '+px(h)+',0 '+px(h)+',0 0,'+
+    hole.split(',').map(pair=>pair.split(' ').map((n,i)=>px(Number.parseFloat(n)-[x,y][i])).join(' ')).join(',')+','+
+    hole.split(',')[0].split(' ').map((n,i)=>px(Number.parseFloat(n)-[x,y][i])).join(' ')+');':'';
+  // Only the cut's inner edges feather. An edge on the painting's border stays hard.
+  const edge=(a,lo,hi)=>'linear-gradient('+a+',transparent,#000 '+(lo?8:0)+'%,#000 '+(hi?92:100)+'%,transparent)';
+  const feather='mask-image:'+edge('90deg',x>1,x+w<1099)+','+edge('180deg',y>1,y+h<549)+
+    ';-webkit-mask-composite:source-in;mask-composite:intersect;';
+  const node=layer(parent,'left:'+px(x)+';top:'+px(y)+';width:'+px(w)+';height:'+px(h)+';overflow:hidden;'+local+feather);
+  plate(node,near.src);
   return node;
 }
 function folio(room,animate,inside){
@@ -139,7 +158,7 @@ function accent(room,src,{mask,gesture,inner},animate){
   }
 }
 function stage(move,animate,base){
-  const {k,back,img,other,bounds,door}=move;
+  const {k,back,img,other,bounds,door,near:doorway}=move;
   const route=globalThis.AstraRoutes?.room(k);
   const shape=route?aperture(route):spec[k];
   const {opening,aim:[ax,ay],focus:[fx,fy],leaves}=shape;
@@ -172,6 +191,7 @@ function stage(move,animate,base){
   const stone=layer(base,'width:1100px;height:550px');
   const hole='polygon(evenodd,0 0,1100px 0,1100px 550px,0 550px,0 0,'+points(opening)+','+points(opening.split(',')[0])+')';
   plate(stone,outside,'clip-path:'+hole);
+  if(doorway)sharp(stone,doorway,opening);
   const spill=pool(stone,ax,ay,route?shape.width*1.5:bronze?287:172,route?shape.height*1.23:bronze?389:220,color);
   animate(spill,[[.08,0,'scale(.15)'],[.31,.46,'scale(.78)'],[.47,.25,'scale(1.15)'],[.6,0,'scale(1.45)']]);
   const floor=layer(stone,'left:'+px(ax-121)+';top:'+px(route?shape.sill:bronze?435:376)+';width:242px;height:155px;clip-path:polygon(36% 0,66% 0,100% 100%,0 100%);background:linear-gradient(#ffdb8dbb,transparent);transform-origin:50% 0');
@@ -180,13 +200,15 @@ function stage(move,animate,base){
   else animate(floor,[[.11,0,'scale(.25,.1)'],[.38,.72,'scale(1)'],[.54,0,'scale(1.5)']]);
   for(const [mask,origin,side] of leaves){
     const box=route?crop(mask):bronze?[side<0?528:652,23,104,420]:[side<0?497:555,215,42,167];
-    const wing=cutout(stone,outside,box,mask,origin);
+    const wing=cutout(stone,outside,box,mask,origin,doorway);
     if(bronze||route&&shape.kind!=='drape'){
       const swing=deg=>'perspective(560px) rotateY('+(side*deg)+'deg)';
       animate(wing,[[.11,1,swing(0)],[.32,1,swing(34)],[.49,1,swing(79)],[.62,0,swing(89)]]);
     }else animate(wing,[[.12,1,'scaleX(1)'],[.36,1,'scaleX(.72)'],[.55,1,'scaleX(.21)'],[.7,0,'scaleX(.08)']]);
   }
-  const shut=plate(stone,outside);
+  const shut=layer(stone);
+  plate(shut,outside);
+  if(doorway)sharp(shut,doorway,null);
   animate(shut,[[0,1],[route?.18:.12,1],[route?.365:.32,0]]);
   const start=fit(back?door:bounds);
   stone.style.transform=start;
