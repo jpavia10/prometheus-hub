@@ -28,14 +28,16 @@ function drop(k){
 }
 // Painted routes start on the installed plate. Refine after a pause and
 // leave the lighter image decoded for the next camera movement.
-const paintedPlate=k=>!!window.__ptxPaint&&(k==='city'||window.__ptxPaint.district(k)||window.__ptxPaint.supports(k));
+const paintedPlate=k=>!!window.__ptxPaint&&(k==='city'||window.__ptxPaint.district?.(k)||window.__ptxPaint.supports(k));
 let refinement;
 function refineStill(k,base){
  if(!paintedPlate(k)||base.dataset.tier!=='recovery'||window.__ptxPaint.light()||
    !livingEnabled||params.get('worlds')==='preview')return;
  refinement?.abort();
  const ctrl=refinement=new AbortController();
- const valid=()=>!ctrl.signal.aborted&&frame===base&&!busy&&!$('pk-lock')&&!document.hidden;
+ // First Fire is still drawing from the actual DOM image. Keep that
+ // same image mounted until the final camera-aligned handoff.
+ const valid=()=>!ctrl.signal.aborted&&frame===base&&!busy&&!window.FirstFire?.active&&!$('pk-lock')&&!document.hidden;
  setTimeout(async()=>{
    if(!valid())return;
    let next;
@@ -170,7 +172,7 @@ function projectAir(){
  const key=active||place;
  const show=atmosphere&&frame&&bridge&&!bridge.move&&!motion&&!bridge.still()&&!bridge.light()&&
    !document.hidden&&!$('pk-lock')&&!world.classList.contains('depart')&&
-   (bridge.supports(key)||bridge.district(key));
+   (bridge.supports(key)||bridge.district?.(key));
  if(volume&&(!show||!volume.isConnected||volume.dataset.air!==key)){volume.remove();volume=null}
  if(show&&!volume){
    volume=atmosphere(plates,key);
@@ -253,7 +255,7 @@ async function travel(next){
  const incoming={s:q/ratio,x:m.district[0]-(sx-W/2)*ratio/q,y:m.district[1]-(sy-H/2)*ratio/q};
  const match={s:q,x:m.city[0]-(sx-W/2)/q,y:m.city[1]-(sy-H/2)/q};
  if(!entering)di=departing(di);
- const painted=window.__ptxPaint?.district(district);
+ const painted=window.__ptxPaint?.district?.(district);
  if(!painted)plates.replaceChildren(ci,di);
  const render=t=>{
  const phase=entering?t:1-t,move=smooth(phase/.6),fade=smooth((phase-.51)/.24);
@@ -673,7 +675,7 @@ if(sharedPreview){
    }).catch(()=>{ /* The original entrance and direct app stay in place. */ });
  }
 }
-const welcome=()=>{position();if(sharedPreview)window.__ptxSceneProject?.();if(mobile()&&place==='city'&&!window.__ptxPaint)message('Swipe sideways to explore · Tap a district')};
+const welcome=()=>{position();if(place==='city')refineStill('city',frame);if(sharedPreview)window.__ptxSceneProject?.();if(mobile()&&place==='city'&&!window.__ptxPaint)message('Swipe sideways to explore · Tap a district')};
 if(place!=='city'||!window.FirstFire?.play({city:frame,camera:()=>view,reduced:motion,onExit:welcome}))welcome();
 
 }catch(e){document.getElementById('atlas-status').textContent='City unavailable. Use the classic deck.';console.error('Atlas startup',e)}};

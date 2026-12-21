@@ -1,3 +1,105 @@
+# Painted atlas · 20 December 2026
+
+[Explore the city](https://jpavia10.github.io/prometheus-hub/?arrival=skip) · [Choose a journey](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=observatory) · [Timing samples and route checks](public-tour.json) · [Phone](../../../artifacts/screenshots/atlas-release/phone.jpg) · [Desktop](../../../artifacts/screenshots/atlas-release/desktop.jpg)
+
+Joseph approved the two reference journeys at 7/10 and requested the public rollout. Each trip follows the city, district, exterior, entrance and room, with each move reversed on the way home. The 9 district approaches, 39 exterior approaches, 39 entrance moves and 39 room crossings share a camera. Titan, Midas and Continuity retain neutral links. No world state, app data, live indicators or new paintings are generated. The broader living-world revision remains separate.
+
+The normal city path uses ordinary links. Tap or press Escape to skip. A device that previously turned journeys off can opt back in with [transitions on](https://jpavia10.github.io/prometheus-hub/?arrival=skip&transitions=on). The guided player uses the same motion modules and preloads a single trip. Choose a destination from Journeys. Stay inside pauses after entry. Frame times appears after the return. Reduced motion and Save-Data select the light path. Keep a previously visited room available offline through the existing verified art cache. A cold or missing picture may instead use a short fade or proceed directly.
+
+## What to look for
+
+### Sanctum
+
+- [Observatory](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=observatory) — Starlight travels around the brass meridian and across the star disk.
+- [Aether](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=aether) — Wind crosses the armillary and sets the suspended brass weight swinging.
+- [Retreat](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=elysium) — The pool reflects the portico, then a ripple runs past the daybed.
+
+### Acropolis
+
+- [Athenaeum](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=athenaeum) — Sunlight finds the bronze leaves and three pages lift from the desk.
+- [Learning](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=academia) — A falling leaf leads the eye onto the span of the model bridge.
+- [Science](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=archimedes) — A glint climbs the brass screw against the fall of the water.
+- [Design](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=aesthetica) — The floor rose opens onto a fan of blue and gold peacock tiles.
+
+### Civic Forum
+
+- [Polis](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=polis) — Torchlight along the bronze door rolls over the ridges of the relief map.
+- [Records](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=records) — A draft down the arcade lifts the top sheet in the open drawer.
+- [Privacy](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=privacy) — The blue garden gate swings inward and light circles the inner knocker.
+- [Aegis](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=aegis) — A small solar emblem becomes a bronze sun with a traveling rim of light.
+
+### Hearth District
+
+- [Hearth](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=hearth) — A fire behind the half-open door catches the windows of the model house.
+- [Garage](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=garage) — Lantern light chases the spokes around the wheelwright’s bench.
+- [Bastion](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=bastion) — Storm light moves across the lookout and catches the rim of the open chest.
+- [Garden](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=demeter) — The garden gate parts and sunlight combs the rows of lavender.
+- [Kitchen](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=ambrosia) — A warm kitchen draft lifts the right leaf of the cookbook.
+- [Animals](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=artemis) — The stable gate opens and a path of light crosses the courtyard floor.
+
+### Agora
+
+- [Kairos](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=kairos) — The sundial gives way to a single arc of the clock pendulum.
+- [Hermes](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=hermes) — Air from the courier gate catches the corner of a sealed envelope.
+- [Sylade](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=presence) — A cut of afternoon sun climbs the carved laurel on the rostrum.
+- [Marketplace](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=selling) — The market scales settle under the awning with one last tilt.
+
+### Old Town
+
+- [Kin](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=kin) — Jacaranda petals fall from the arch as the album opens under the tree.
+- [Life story](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=chronicle) — Three stained-glass skies kindle in succession above the book.
+- [Apollo](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=apollo) — Reflected light drifts from the temple pool onto the thermal steps.
+- [Argus](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=argus) — A narrow glint turns on the magnifying lens over the album.
+
+### Theatre District
+
+- [Cinema](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=dionysia) — Embers rise by the steps and the curtain parts into a dusty shaft of projector light.
+- [Music](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=orpheus) — A velvet fold draws back and sunlight brushes the harp strings in sequence.
+- [Reading](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=calliope) — The river breeze lifts the illustrated page on the lectern.
+- [Games](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=games) — A reflection slides along the ranks from the ivory pieces to the ebony knight.
+- [Mythos](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=mythos) — Stars follow the curtain into the mountain sky and a tide crosses the island model.
+- [Piano](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=piano) — The reflection on the painted lid falls down the keyboard in a silent run.
+
+### Foundry Quarter
+
+- [Foundry](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=foundry) — The slipway leads to a miniature hull, each rib catching the harbor light.
+- [Forge](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=forge) — Sparks rising from the furnace trace the curled iron vine.
+- [Technology](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=daedalus) — The armillary gleams and both silk wings of the mechanical bird lift.
+- [Atlas](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=atlas) — Sunlight moves over the blue and gold beads in the counting frame.
+- [Atelier](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=iris) — A slant of window light reveals the harbor reflected in the painted canvas.
+
+### Harbor
+
+- [Icarus](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=icarus) — Light off the water runs along the barrel of the tower telescope.
+- [Odyssey](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=odyssey) — The gangway leads to the chart table and a reflection turns around the compass rose.
+- [Quartermaster](https://jpavia10.github.io/prometheus-hub/lab/transitions/astra/watch/?to=quartermaster) — Dust crosses the receiving hall and the two pans settle into balance.
+
+## Verification
+
+Chromium exercised all 37 additional routes at 384 × 832 and 1440 × 900 on a local mirror. Each route used the three atlas moves, Step inside, Exit and three reverse moves. These checks assert direction, destination, both painted threshold results, muted audio and no page exceptions or internal 404s. Most functional runs used accelerated playback to test the sequence. They are excluded from timing. The original two routes have separate evidence below.
+
+The table uses unaccelerated interactive round trips, with requestAnimationFrame sampling while a flight or threshold was present, excluding pauses and document loading. Software compositing with SwiftShader, DPR 1. The timing measures callback cadence. Physical Galaxy S24 Ultra performance remains unverified.
+
+| Route | View | Intervals | Median | p95 | Worst |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Mythos | 384 × 832 | 465 | 16.7 ms | 50.1 ms | 133.4 ms |
+| Observatory | 384 × 832 | 529 | 16.7 ms | 33.4 ms | 166.6 ms |
+| Mythos | 1440 × 900 | 195 | 66.6 ms | 116.7 ms | 266.7 ms |
+| Observatory | 1440 × 900 | 201 | 66.5 ms | 116.6 ms | 283.3 ms |
+
+First Fire keeps its source mounted until the aligned handoff is complete. The camera proof sampled 21 aligned handoff frames. It reported zero coverage failures over the nine districts in portrait and the supplementary landscape and ultrawide paths. The service worker restored Aether from cache offline after a warm visit. Separate mobile tests covered Escape, tap, reduced motion, Save-Data, opt-out and all three neutral links. Nine successive entrances retained only the active pair of art previews in session storage.
+
+### Separate application issue
+
+The city, district, entrance, room and tour checked clean at 390 × 844 and 1440 × 900. Of the 40 local app pages, 24 also raised a pre-existing InvalidCharacterError in a cockpit helper. The same 24 failed in the earlier checkout, with the same script and line. Those helpers pass a child to the attributes argument of h(), causing setAttribute to receive a numeric key. This can prevent an optional app panel from mounting after leaving the room. The journeys do not change those panels. Any repair should review the panels before re-enabling them, including their data and protected boundaries.
+
+- studio-cockpit.js — kairos, apollo, piano, games, observatory, mythos
+- homestead-cockpit.js — hearth, garage, bastion, aether, quartermaster
+- sovereign-cockpit.js — selling, records, icarus, hermes, privacy, argus, polis, continuity, atlas, aegis
+- journey-craft-cockpit.js — odyssey, forge, foundry
+
+## Original approval material
+
 # Astra IV · Cinema and Athenaeum · 20 December 2026
 
 **Private journeys** · [Cinema](https://prometheus-painted-doors-jp19.sylade.chatgpt.site/cinema/) · [Athenaeum](https://prometheus-painted-doors-jp19.sylade.chatgpt.site/athenaeum/)

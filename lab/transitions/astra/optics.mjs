@@ -109,7 +109,20 @@ function localAir(host,{kind,cx:x,cy:y,w,h}){
   else if(['stars','sea','rain'].includes(kind)){
     const mist=patch(host,'drift',x,y,w*1.32,h*.75);
     breathe(mist,6100,[[.27,tr(-41,14,1.15)],[.54,tr(34,-8,1)]],2520);
-  }else sunlight(host,x,y-h*.26,w*1.28,h*1.14,.53);
+  }else if(kind==='sun'||kind==='leaf'){
+    sunlight(host,x,y-h*.27,w*1.2,h*1.11,kind==='sun'?.29:.18);
+  }else if(kind==='petal'){
+    // A canopy softens the light, leaving the foreground in open shade.
+    const air=patch(host,'drift',x,y-h*.12,w*1.12,h*.73);
+    breathe(air,5300,[[.12,tr(-46,14)],[.39,tr(21,-7)],[.22,tr(50,-18)]],1300);
+  }else if(kind==='paper'){
+    // Low reflected light, parallel to the page rather than a roof beam.
+    const edge=pool(host,x,y+h*.036,w*.72,h*.13,color);
+    breathe(edge,3400,[[.09,tr(-22,0,.82,-3)],[.29,tr(0,0,1,1)],[.14,tr(14,0)]],670);
+  }else if(kind==='brass'){
+    const rim=pool(host,x-w*.11,y-h*.03,w*.06,h*.39,color);
+    breathe(rim,3560,[[.09,tr(0,0,1,22)],[.52,tr(6,4,.93,16)],[.16,tr(8,7,1,13)]],410);
+  }
   const reflection=kind==='sea';
   const source=pool(host,x,y,w*.64,reflection?h*.14:h*.67,color);
   breathe(source,3100,[[.12,'scale(.82)'],[.34,'scale(1.14)'],[.19,'scale(.94)']],760);
@@ -168,11 +181,12 @@ export function atmosphere(parent,key,{animate,phase='rest'}={}){
       flame(host,704,345,.41,121);
       break;
   }
+  const grain=scene&&['glass','sea','rain','stars'].includes(scene.kind)?.38:1;
   const fall=patch(host,'defocus',x,y,w,h);
-  breathe(fall,6460,[[.71,tr(lib?32:-16,22,1.01,5)],[.93,tr(-8,-14,1.18,-4)],[.6,tr(-37,-44,1.34,-9)]],1870);
+  breathe(fall,6460,[[.71*grain,tr(lib?32:-16,22,1.01,5)],[.93*grain,tr(-8,-14,1.18,-4)],[.6*grain,tr(-37,-44,1.34,-9)]],1870);
   if(inside&&!ready){
     const fine=patch(host,'defocus',x+14,y-12,w*.71,h*.87);
-    breathe(fine,3370,[[.91,tr(21,8,1,178)],[.67,tr(-22,-24,1.08,169)]],780);
+    breathe(fine,3370,[[.91*grain,tr(21,8,1,178)],[.67*grain,tr(-22,-24,1.08,169)]],780);
   }
   if(phase==='rest'){
     host.style.opacity='.83';

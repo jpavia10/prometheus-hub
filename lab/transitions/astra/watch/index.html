@@ -22,7 +22,9 @@ button:disabled{opacity:.38;cursor:default}button:active,a:active{color:var(--ac
 svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
 #hub{display:flex;text-align:left;font-size:11px;letter-spacing:.22em}
 #hub svg{width:23px;height:33px;color:var(--accent);stroke-width:1.25}
-#other{font-size:14px}
+#other{font-size:14px;position:relative;display:inline-flex;align-items:center;min-height:44px;gap:6px;pointer-events:auto}
+#other:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+#destinations{position:absolute;inset:0;opacity:0;width:100%;height:100%;font:inherit;color-scheme:dark;cursor:pointer}
 #other svg{width:15px}
 #status,#times,small{font-size:11px;letter-spacing:.2em;color:var(--accent);margin:0;text-transform:uppercase}
 #status:empty{display:none}
@@ -56,7 +58,9 @@ summary:before{content:"";width:11px;height:11px;background:linear-gradient(to t
 <header>
 <a id="hub" aria-label="Explore the city yourself" href="../../../../?transitions=astra&amp;arrival=skip&amp;place=city">
 <svg viewBox="0 0 24 32" aria-hidden="true"><path d="M3 28V15a9 9 0 0 1 18 0v13M1 28h22M9 24c-6-5 3-9 2-14 3 3 3 5 3 8l2-3c2 3 2 7-1 9m-5 0 2-4 1 4"/></svg>PROMETHEUS</a>
-<a id="other" href="?to=athenaeum"><span>Athenaeum</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></a>
+<label id="other"><span>Journeys</span>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+<select id="destinations" aria-label="Choose a journey" disabled></select></label>
 </header>
 <footer>
 <p id="status" role="status">Preparing the paintings…</p>

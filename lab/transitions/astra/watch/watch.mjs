@@ -13,6 +13,7 @@ const base=new URL('../../../../',import.meta.url);
 const lib=location.pathname.endsWith('/athenaeum/')||new URLSearchParams(location.search).get('to')==='athenaeum';
 const requested=new URLSearchParams(location.search).get('to');
 const route=!lib&&globalThis.AstraRoutes.room(requested);
+const unknown=requested&&!lib&&!route&&!['cinema','dionysia'].includes(requested);
 const id=route?requested:lib?'athenaeum':'dionysia',district=route?route.district:lib?'acropolis':'theatre';
 const title=route?route.title:lib?'Athenaeum':'Cinema';
 const names=['First Fire',lib?'Acropolis':'Theatre district',lib?'The colonnade':'The braziers',lib?'Bronze doors':'The curtain',roomFor(id).title];
@@ -24,8 +25,28 @@ let stay=new URLSearchParams(location.search).get('stay')==='1',volume;
 let i=stay?4:0,auto=!stay&&!reduced.matches&&!light(),timer,busy=false,controller,images,atlas;
 const still=()=>reduced.matches||light();
 $('route').textContent=title;
-$('other').firstChild.textContent=lib?'Cinema':'Athenaeum';
-$('other').href=new URL(lib?'?to=cinema':'?to=athenaeum',import.meta.url.replace(/watch\.mjs$/,'')).href;
+// Native grouped picker, reachable while the tour is running. Only a
+// destination with a registered journey can appear or trigger a navigation.
+function choices(){
+ const select=$('destinations');
+ select.replaceChildren();
+ for(const area of atlas.districts){
+   const group=document.createElement('optgroup');
+   group.label=area.name;
+   for(const key of area.pillars){
+     if(!globalThis.AstraRoutes.room(key)&&!['dionysia','athenaeum'].includes(key))continue;
+     group.append(new Option(atlas.pillars[key].name,key,false,key===id));
+   }
+   if(group.childElementCount)select.append(group);
+ }
+ select.disabled=false;
+ select.onchange=()=>{
+   const next=new URL('./',import.meta.url);
+   next.searchParams.set('to',select.value);
+   if(stay)next.searchParams.set('stay','1');
+   location.assign(next);
+ };
+}
 document.title='Prometheus · '+title;
 $('title').textContent=title;
 for(let s=0;s<8;s++)$('track').append(document.createElement('i'));
@@ -146,6 +167,7 @@ $('play').onclick=()=>{
 };
 stage.onpointerdown=()=>controller?.abort();
 addEventListener('keydown',e=>{
+ if(e.target===$('destinations'))return;
  if(e.key==='Escape'){stay=false;auto=false;clearTimeout(timer);controller?.abort();if(images&&!busy)update()}
  if(e.key==='ArrowRight')manual(1);
  if(e.key==='ArrowLeft')manual(-1);
@@ -188,6 +210,16 @@ async function start(){
    prime(route?route.outer[0]!=='fire':lib);
    const city=photo('city-atlas/scenes/city.jpg').then(im=>{frame.src=im.src;return im});
    atlas=await (await fetch(new URL('city-atlas/atlas.json',base))).json();
+   choices();
+   if(unknown){
+     $('route').textContent='Prometheus';
+     $('title').textContent='Choose a journey';
+     $('status').textContent='This destination has no painted preview.';
+     $('destinations').selectedIndex=-1;
+     document.title='Prometheus · Journeys';
+     await city;
+     return;
+   }
    const d=atlas.districts.find(d=>d.id===district);
    if(route)names.splice(1,3,d.name,route.title,atlas.pillars[id].exterior.title);
    const [a,b,c,e]=await Promise.all([city,photo(d.image),photo(atlas.pillars[id].exterior.image),

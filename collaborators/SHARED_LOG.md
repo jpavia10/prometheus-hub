@@ -1,3 +1,7 @@
+## [2026-12-20] Astra IV · Public routes
+
+Joseph requested main after approving the reference pair. Each of 37 further rooms shipped separately after phone and desktop route checks. The [review](../tools/review/painted/README.md) lists the 39 journeys, measurements, neutral exceptions, camera fix and separate legacy app issue. No living sky, personal records or protected app changes.
+
 ## [2026-12-20] Astra IV · Approved for the first two paths
 
 Joseph approved Cinema and Athenaeum at 7/10 and requested rollout through the public city. The new sky and neutral destinations are preserved.
