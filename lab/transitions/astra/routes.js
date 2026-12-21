@@ -197,6 +197,12 @@
       outer:["fire",150,105,136], inner:["fire",221,128,118], gesture:"climb",
       mask:"188 127,202 110,223 111,229 120,251 120,256 116,259 122,243 134,192 133", beat:"Sparks rising from the furnace trace the curled iron vine."
     },
+    daedalus: {
+      district:"foundry-quarter", title:"Technology", aim:[638, 220], land:[694, 262], zoom:3.1,
+      gate:[328,76,407,144,"oval"], focus:[539, 312],
+      outer:["brass",367,104,106], inner:["brass",220,124,157], gesture:"wings",
+      mask:"104 110,143 105,176 110,217 125,244 119,266 112,293 114,310 121,260 139,232 139,213 132,173 140", beat:"The armillary gleams and both silk wings of the mechanical bird lift."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
