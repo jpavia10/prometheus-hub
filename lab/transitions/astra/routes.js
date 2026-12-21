@@ -6,6 +6,7 @@
     "sanctum": {aim:[142, 77], land:[201, 117], zoom:3.32, outer:["stars",92,75,120]},
     "civic-forum": {aim:[694, 147], land:[426, 129], zoom:2.71, outer:["sun",218,76,125]},
     "agora": {aim:[412, 175], land:[458, 112], zoom:2.96, outer:["brass",76,72,110]},
+    "hearth-district": {aim:[135, 181], land:[393, 184], zoom:3.32, outer:["petal",190,111,146]},
   };
   const rooms = {
     observatory: {
@@ -91,6 +92,12 @@
       gate:[174,75,299,152,"oval"], focus:[549, 265],
       outer:["brass",239,119,112], inner:["brass",224,106,124], gesture:"balance",
       mask:"155 140,175 95,217 89,224 76,234 89,272 94,294 142,281 151,266 152,249 144,266 99,181 99,204 143,187 152,168 153", beat:"The market scales settle under the awning with one last tilt."
+    },
+    hearth: {
+      district:"hearth-district", title:"Hearth", aim:[395, 233], land:[460, 287], zoom:3.1,
+      gate:[213,105,263,191,"half"], focus:[614, 281],
+      outer:["fire",226,152,83], inner:["fire",235,130,104], gesture:"windows",
+      mask:"219 152,219 104,232 98,233 85,269 84,273 99,287 106,288 154", beat:"A fire behind the half-open door catches the windows of the model house."
     },
   };
   globalThis.AstraRoutes = Object.freeze({
