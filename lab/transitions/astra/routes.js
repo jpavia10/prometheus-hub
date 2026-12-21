@@ -136,6 +136,12 @@
       outer:["petal",82,108,103], inner:["petal",227,132,180], gesture:"lift",
       mask:"232 172,262 166,332 168,356 211,243 214", beat:"Jacaranda petals fall from the arch as the album opens under the tree."
     },
+    chronicle: {
+      district:"old-town", title:"Life story", aim:[539, 166], land:[458, 260], zoom:3.75,
+      gate:[200,94,257,174,"pair"], focus:[551, 334],
+      outer:["sun",229,120,103], inner:["glass",228,110,140], gesture:"windows",
+      mask:"173 107,174 42,191 9,206 41,215 102,219 29,240 1,261 31,264 104,277 27,290 6,302 28,303 105", beat:"Three stained-glass skies kindle in succession above the book."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
