@@ -4,6 +4,7 @@
 (() => {
   const districts = {
     "sanctum": {aim:[142, 77], land:[201, 117], zoom:3.32, outer:["stars",92,75,120]},
+    "civic-forum": {aim:[694, 147], land:[426, 129], zoom:2.71, outer:["sun",218,76,125]},
   };
   const rooms = {
     observatory: {
@@ -41,6 +42,12 @@
       gate:[229,161,380,211,"oval"], focus:[597, 395],
       outer:["glass",303,179,164], inner:["glass",243,164,135], gesture:"fan",
       mask:"117 188,247 166,264 154,270 141,275 136,283 142,272 145,291 157,291 168,282 176,269 186,302 207,146 195", beat:"The floor rose opens onto a fan of blue and gold peacock tiles."
+    },
+    polis: {
+      district:"civic-forum", title:"Polis", aim:[424, 166], land:[516, 185], zoom:3.75,
+      gate:[201,34,297,149,"pair"], focus:[629, 375],
+      outer:["fire",260,88,92], inner:["brass",255,153,167], gesture:"orbit",
+      mask:"151 158,176 145,240 132,291 135,350 145,376 157,372 170,293 181,210 178,158 169", beat:"Torchlight along the bronze door rolls over the ridges of the relief map."
     },
   };
   globalThis.AstraRoutes = Object.freeze({
