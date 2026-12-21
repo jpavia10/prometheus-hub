@@ -191,6 +191,12 @@
       outer:["sun",224,161,143], inner:["paper",231,135,148], gesture:"beam",
       mask:"164 114,199 122,254 122,278 111,268 143,178 146", beat:"The slipway leads to a miniature hull, each rib catching the harbor light."
     },
+    forge: {
+      district:"foundry-quarter", title:"Forge", aim:[304, 259], land:[509, 231], zoom:3.4,
+      gate:[205,68,303,171,"open"], focus:[544, 311],
+      outer:["fire",150,105,136], inner:["fire",221,128,118], gesture:"climb",
+      mask:"188 127,202 110,223 111,229 120,251 120,256 116,259 122,243 134,192 133", beat:"Sparks rising from the furnace trace the curled iron vine."
+    },
   };
   globalThis.AstraRoutes = Object.freeze({
     room: id => Object.hasOwn(rooms,id) ? rooms[id] : undefined,
