@@ -1,0 +1,42 @@
+name: interior-frames
+# Claude, 21 Dec 2026: frame-by-frame capture of the painted "Step inside" journeys at 384x832 DPR 3 and 1440x900.
+# Before = the live site, after = this branch served locally. Pictures go to the branch interior-frames-out (never main).
+on:
+  push:
+    branches: ["claude/interior-frames**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: interior-frames
+  cancel-in-progress: true
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Browser
+        run: |
+          pip install --quiet playwright pillow
+          python -m playwright install --with-deps chromium
+      - uses: actions/checkout@v4
+        with: { ref: main, path: base }
+      - name: Blank tiles on main
+        continue-on-error: true
+        run: python3 tools/review/blank_tile_probe.py --root base --out out/tiles-before
+      - name: Blank tiles on this branch
+        continue-on-error: true
+        run: python3 tools/review/blank_tile_probe.py --root . --out out/tiles-after
+      - name: Publish
+        if: always()
+        run: |
+          set -e
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf pub && mkdir pub && cp -r out pub/ && cd pub
+          echo "${GITHUB_SHA}" > COMMIT
+          git init -q && git checkout -q -b interior-frames-out && git add -A && git commit -q -m "frames for ${GITHUB_SHA}"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:interior-frames-tiles-out
