@@ -42,16 +42,16 @@ function cutout(parent,src,box,mask,origin,pic=null){
   const path=mask.split(',').map(shift).join(',');
   const node=layer(parent,'left:'+px(x)+';top:'+px(y)+';width:'+px(w)+';height:'+px(h)+
     ';overflow:hidden;clip-path:polygon('+path+');transform-origin:'+shift(origin));
-  // A leaf wholly inside the doorway cut is lifted from that denser picture.
-  const [px0,py0,pw,ph]=pic&&within(pic.box,box)?pic.box:[0,0,1100,550];
-  plate(node,pic&&within(pic.box,box)?pic.src:src,'left:'+px(px0-x)+';top:'+px(py0-y)+';width:'+px(pw)+';height:'+px(ph));
+  plate(node,src,'left:'+px(-x)+';top:'+px(-y)+';width:1100px;height:550px');
+  // Where a leaf crosses the doorway cut, that part is lifted from the denser picture.
+  if(pic&&overlap(pic.box,box))sharp(node,pic,null,[x,y]);
   return node;
 }
-const within=([X,Y,W,H],[x,y,w,h])=>x>=X&&y>=Y&&x+w<=X+W&&y+h<=Y+H;
+const overlap=([X,Y,W,H],[x,y,w,h])=>x<X+W&&X<x+w&&y<Y+H&&Y<y+h;
 // 21 Dec 2026 (Claude): the doorway cut kept by the bridge (bridge.js, sharpen). It sits exactly
 // over the same part of the full plate and in the same transformed layer, so it moves with the
 // stone and only adds detail. Its edges feather into the plate below, which has the same picture.
-function sharp(parent,near,hole){
+function sharp(parent,near,hole,[ox,oy]=[0,0]){
   const [x,y,w,h]=near.box;
   const local=hole?'clip-path:polygon(evenodd,0 0,'+px(w)+' 0,'+px(w)+' '+px(h)+',0 '+px(h)+',0 0,'+
     hole.split(',').map(pair=>pair.split(' ').map((n,i)=>px(Number.parseFloat(n)-[x,y][i])).join(' ')).join(',')+','+
@@ -60,7 +60,7 @@ function sharp(parent,near,hole){
   const edge=(a,lo,hi)=>'linear-gradient('+a+',transparent,#000 '+(lo?8:0)+'%,#000 '+(hi?92:100)+'%,transparent)';
   const feather='mask-image:'+edge('90deg',x>1,x+w<1099)+','+edge('180deg',y>1,y+h<549)+
     ';-webkit-mask-composite:source-in;mask-composite:intersect;';
-  const node=layer(parent,'left:'+px(x)+';top:'+px(y)+';width:'+px(w)+';height:'+px(h)+';overflow:hidden;'+local+feather);
+  const node=layer(parent,'left:'+px(x-ox)+';top:'+px(y-oy)+';width:'+px(w)+';height:'+px(h)+';overflow:hidden;'+local+feather);
   plate(node,near.src);
   return node;
 }
