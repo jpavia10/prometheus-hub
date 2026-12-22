@@ -18,7 +18,7 @@
   const link = (s) => h("a", { href: s.url, target: "_blank", rel: "noopener" }, s.title), pic = (id, w) => { const c = ART.sheet(id, w * 2); c.className = "de-pic"; c.setAttribute("aria-hidden", "true"); return c; };
 
   /* ---------- a plant ---------- */
-  /* its year on one line: the cold part of the year in blue, its windows in colour, today */
+  /* its year on one line: the cold part of the year in blue, its windows in color, today */
   function year(p) {
     const y = +today().slice(0, 4), F = A.frost(y, own()), c = h("canvas.de-year", { role: "img", "aria-label": A.windows(p, F).map((w) => `${say(p, w)} ${d1(w.from)} to ${d1(w.to)}`).join("; ") }), W = 1000, H = 260; c.width = W; c.height = H; const g = c.getContext("2d"), n = A.gap(`${y}-01-01`, `${y}-12-31`), X = (s) => Math.max(0, Math.min(1, A.gap(`${y}-01-01`, s) / n)) * W;
     const cold = (a, b, k) => { g.fillStyle = `rgba(96,132,158,${k})`; g.fillRect(X(a), 40, X(b) - X(a), 176); }; cold(`${y}-01-01`, F.usual, 0.3); cold(F.usual, F.safe, 0.15); cold(F.early, F.first, 0.15); cold(F.first, `${y}-12-31`, 0.3); g.font = "500 25px Outfit, system-ui, sans-serif"; g.textAlign = "center"; g.fillStyle = "#4c4128";
