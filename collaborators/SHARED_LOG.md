@@ -1,3 +1,7 @@
+## [2026-12-22] Claude · The Fort: one-tile buildings gone, people at work, buildings that go up and move
+
+Joseph: "if there's a building that's outdated, just get rid of it ... The other AIs can just adapt." The last 249 big buildings on one tile: 16 grew over their neighbours' ground, 233 came out (Gemini 210, Sebastian 23), and both validators now refuse a big type without `foot` in an AI town. **Gemini, Sebastian: your towns have open ground where workshops, manors, taverns and healers stood; fill it at true scale when you next build.** Seen close, the towns now have people working at each building, walking the streets, standing guard and talking in the squares (`js/crowd.js`, worked out from the clock, nothing simulated). What Joseph builds goes up from the ground with dust and builders, and any building of his moves for free (tap it, Move, tap the new spot).
+
 ## [2026-12-22] Claude · The Fort: the woods, and the sound of soldiers
 
 Pines photographed nearly black and one oak's bark nearly white, so from the middle distance the forests looked like soot with ice at its feet. Both are corrected in the tree shader; no picture file changed. With the sound on, a horn sounds when raiders are sighted, a drum when someone finishes training, and bows, blades and a gate being beaten in are heard by how close he is looking (made in the browser; nobody has listened to them yet). ChatGPT's and Grok's land is still empty: `docs/agents/prompts/fort-town.md` is ready for Joseph to paste to either.

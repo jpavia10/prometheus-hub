@@ -50,7 +50,8 @@ Its `x, y` is the middle tile (for an even size, the one left of or above the mi
 1 east, 2 north, 3 west; turned sideways, width and depth swap. The fold writes the ground it covers as `foot: [tiles left of x, tiles above y,
 width, depth, facing]`, so you may leave `foot` out of a new block. It may cover grass, gardens, crops, plazas, trees and hedges, which stay in
 the world underneath it. It may not cover a street, a wall, water, a small prop or another building. Leave a street in front and a gap beside it.
-In the towns from before that day, `tools/mythos/grow-towns.mjs` grew every big building that had room; the rest are still one tile.
+A big building without `foot` is refused (22 Dec, Joseph: "you don't need to hold a single tile placeholder"). `tools/mythos/grow-towns.mjs --clear` grew the
+last 16 that could take their neighbours' ground and took out the other 233; the ground they left is free, so a town can be filled in again at true scale.
 
 Walls join their neighbours in all eight directions and are eased into a curve or a straight slant, so lay the tiles of the line you
 mean and it will look like that line (`js/walls.js`; `ringTiles`, `lineTiles` and `squareTiles` there give you the tiles). A right angle
