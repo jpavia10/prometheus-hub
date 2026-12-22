@@ -34,6 +34,7 @@ var PILLAR_IDS = [
 ];
 var SHELL = [
   "./pillars/hermes/reply-desk.js",
+  "./pillars/hermes/room.js",
   "./pillars/hermes/reply-desk.css",
   "./pillars/argus/gallery/",
   "./pillars/argus/gallery/index.html",

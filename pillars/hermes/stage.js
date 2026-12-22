@@ -3,7 +3,7 @@
 (function () {
   const S = PK.store("hermes"), I = PK.ink, KIND = { pay: "#ffc552", reply: "#5ee7ff", wait: "#b9a2ff", read: "#cfd8ea" };
   let blips = [];
-  PK.stage({
+  (window.HERMES_STAGE_MOUNT || PK.stage)({
     label: "Open messages by how soon they are due",
     data() { const today = I.today(), open = S.list("mail").filter((m) => !m.done).map((m) => ({ ...m, d: m.due ? I.days(today, m.due) : null }));
       return { open, soon: open.filter((m) => m.d != null && m.d <= 7).length, late: open.filter((m) => m.d != null && m.d < 0).length, billers: (window.BILLERS || []).length, ops: (window.HERMES_OPERATORS || []).length }; },

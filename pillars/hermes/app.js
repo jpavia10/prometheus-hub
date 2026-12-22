@@ -238,28 +238,20 @@
       : h("span.dstamp.none", null, "—");
   };
 
-  // Compute average historical bill per normalized sender
-  function billAverages(all) {
-    const map = {};
-    for (const m of all) {
-      if (m.kind !== "pay" || !(m.amount > 0)) continue;
-      const key = String(m.from || "").trim().toLowerCase();
-      if (!key) continue;
-      (map[key] = map[key] || []).push(+m.amount);
-    }
-    const avg = {};
-    for (const [k, vals] of Object.entries(map)) {
-      if (vals.length >= 2) avg[k] = vals.reduce((a, b) => a + b, 0) / vals.length;
-    }
-    return avg;
+  /* What a bill is measured against (22 Dec 2026): the average of the OTHER bills from the same sender. The average used to include the
+     bill itself, which pulled it toward the new amount: with one earlier bill of 100 a bill of 120 averaged to 110 and was not flagged,
+     though it is 20% up. A sender needs at least one other bill before anything is compared. */
+  function billBaseline(m, all) {
+    if (!m || m.kind !== "pay" || !(m.amount > 0)) return null;
+    const key = String(m.from || "").trim().toLowerCase(); if (!key) return null;
+    const others = all.filter((x) => x !== m && x.id !== m.id && x.kind === "pay" && x.amount > 0 && String(x.from || "").trim().toLowerCase() === key).map((x) => +x.amount);
+    return others.length ? others.reduce((a, b) => a + b, 0) / others.length : null;
   }
+  const jumpOf = (m, all) => { const avg = billBaseline(m, all); return avg != null && +m.amount >= avg * 1.15 ? { avg, pct: Math.round(((+m.amount - avg) / avg) * 100) } : null; };
 
-  function itemEl(m, avgMap) {
+  function itemEl(m, all) {
     const n = daysTo(m.due);
-    const key = String(m.from || "").trim().toLowerCase();
-    const avg = m.kind === "pay" && m.amount > 0 ? avgMap[key] : null;
-    const isJump = avg != null && +m.amount >= avg * 1.15;
-    const jumpPct = isJump ? Math.round(((+m.amount - avg) / avg) * 100) : 0;
+    const jump = jumpOf(m, all), isJump = !!jump, avg = jump ? jump.avg : null, jumpPct = jump ? jump.pct : 0;
     return h("li", null,
       stampEl(m.due),
       h("span.dmain", null,
@@ -294,11 +286,9 @@
     syncBus();
     const all = S.list("mail");
     const open = all.filter((m) => !m.done).sort((a, b) => (a.due || "9").localeCompare(b.due || "9"));
-    const avgMap = billAverages(all);
-
-    const jumps = open.filter((m) => m.kind === "pay" && m.amount > 0 && avgMap[String(m.from || "").trim().toLowerCase()] && +m.amount >= avgMap[String(m.from || "").trim().toLowerCase()] * 1.15);
+    const jumps = open.filter((m) => jumpOf(m, all));
     $("#m-alerts").innerHTML = jumps.length
-      ? `<div class="glass risk-med"><b>Bill Jump Alert (${jumps.length}):</b> ${jumps.map((j) => `${esc(j.from)} is ${money(j.amount)} (avg ${money(avgMap[String(j.from || "").trim().toLowerCase()])})`).join(" · ")}</div>`
+      ? `<div class="glass risk-med"><b>Bill Jump Alert (${jumps.length}):</b> ${jumps.map((j) => `${esc(j.from)} is ${money(j.amount)} (avg ${money(jumpOf(j, all).avg)})`).join(" · ")}</div>`
       : "";
 
     // Desk plate + dispatch board: display only, read from the same sorted open list, soonest first.
@@ -322,7 +312,7 @@
       const l = $("#l-" + k); l.innerHTML = "";
       const its = open.filter((m) => m.kind === k);
       if (!its.length) l.append(h("li.empty", null, "Nothing here."));
-      its.forEach((m) => l.append(itemEl(m, avgMap)));
+      its.forEach((m) => l.append(itemEl(m, all)));
     }
 
     const reply = open.filter((m) => m.kind === "reply"), late = reply.filter((m) => m.due && daysTo(m.due) < 0);
@@ -382,6 +372,13 @@
   $("#export").onclick = () => download(`hermes_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
 
+  /* for the painted post room (room.js, 22 Dec 2026): the open items, what each is, and the same actions as the board */
+  window.HERMES = {
+    open: () => S.list("mail").filter((m) => !m.done).sort((a, b) => (a.due || "9").localeCompare(b.due || "9")),
+    all: () => S.list("mail"), KINDS, daysTo, when, jumpOf: (m) => jumpOf(m, S.list("mail")), billBaseline,
+    done: (m) => { S.update("mail", m.id, { done: day() }); paint(); }, pay: sendPaidToBus,
+    reply: (m) => { if (!window.HermesReplyDesk) return toast("Reply desk unavailable."); HermesReplyDesk.open(m.id, () => HermesReplyCore.readRows(localStorage)); },
+  };
   tabs(app);
   paint();
 })();

@@ -90,3 +90,10 @@
   .damt, .dwhen { min-width: 0; }
 }
 .acts .btn.small { min-width: 44px; }   /* Muse, 12 Dec 2026: the delete × was 34 px wide beside Done */
+
+/* The room (22 Dec 2026, docs/architecture/PLACE.md): every label at 13 px or more in plain case; controls at least 44 px; the old
+   picture of the board sits on the board. */
+body[data-place] :is(.dstamp small, .desk-plate .dp-l, .desk-plate .dp-r, .dwhen, .bill-when, .dir-head, .dir-dom, .dir-n, .badge-jump, .stat-k, .meta) { font-size: 13px; letter-spacing: .03em; text-transform: none; }
+body[data-place] :is(.btn.small, .btn.quiet, #app .tab, #app select, #app textarea, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn) { min-height: 44px; }
+body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
+.h-stage-frame canvas { display: block; width: 100%; height: 260px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #16304a, #05080e 72%); }
