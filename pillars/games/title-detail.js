@@ -114,9 +114,14 @@ function open(next,fromHash=false){
   $("gd-new").value="";$("gd-new").defaultValue="";status("");render();}
  box.hidden=false;document.body.classList.add("ludus-in-journal");
  if(!fromHash||location.hash!==titleHash())history.replaceState(null,"",location.pathname+location.search+titleHash());
- requestAnimationFrame(()=>{try{box.scrollIntoView({block:"start"});}catch(_){box.scrollIntoView();}$("gd-title").focus({preventScroll:true});});
+ land();
  return true;
 }
+/* land with the game's name and the box to write in under the bar; the page above can still settle for a moment (the shelves' art,
+   the scene), so it is put right again until you touch, scroll or type */
+function land(){let moved=false;const stop=()=>{moved=true;};["pointerdown","wheel","touchstart","keydown"].forEach(t=>addEventListener(t,stop,{once:true,passive:true,capture:true}));
+ const go=()=>{if(moved||box.hidden)return;const bar=document.querySelector(".bar"),top=bar?Math.max(0,bar.getBoundingClientRect().bottom):56;const y=box.getBoundingClientRect().top+scrollY-top-10;if(Math.abs(y-scrollY)>2)scrollTo({top:y,behavior:"instant"});};
+ requestAnimationFrame(()=>{go();$("gd-title").focus({preventScroll:true});});[350,900,1800].forEach(ms=>setTimeout(go,ms));}
 function titleHash(){return "#game="+encodeURIComponent(ref);}
 function restoreHash(){if(ref)history.replaceState(null,"",location.pathname+location.search+titleHash());}
 function close(toRoom){

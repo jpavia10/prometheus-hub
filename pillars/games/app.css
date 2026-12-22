@@ -317,3 +317,8 @@ body[data-place] :is(#app > h2, .g-coop h2) { font-family: var(--p-serif); font-
   .g-body .g-note { display: none; }   /* the note is in the game's journal; the tile keeps its title, dates and your words */
   .g-now { gap: 10px; }
 }
+body[data-place] #app > h2, body[data-place] #app .g-queue > h2, body[data-place] #app .g-coop h2 { font: 400 25px/1.2 var(--p-serif, Georgia, serif); }
+@media (max-width: 600px) {
+  .g-now:not(.g-coop-grid) .g-nowart { display: none; }   /* the shelf above already shows each title card */
+  .g-take { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+}

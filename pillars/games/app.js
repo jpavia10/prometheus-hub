@@ -30,7 +30,7 @@
   const queueSec = h("section.g-queue", { id: "g-queue", "aria-labelledby": "g-queue-h" }, h("h2#g-queue-h", null, "Your queue"));
   app.append(queueSec);
   const fold = (title, sub, id) => h("details.place-more.g-fold", id ? { id } : null, h("summary", null, h("b", null, title), sub ? h("span", null, sub) : null));
-  const LIB_SHOW = 6, TAKES_SHOW = 4;
+  const LIB_SHOW = 4, TAKES_SHOW = 4;
 
   /* ---- countdown marquee ---- */
   const cd = D.now.countdown || { title: "GTA VI", date: "2026-11-18", detail: "" };
@@ -136,9 +136,9 @@
 
   /* ---- co-op with Dad ---- */
   const coop = D.games.filter((g) => g.coopDad);
-  if (coop.length) app.append(
+  if (coop.length) app.append(fold("Co-op with Dad", coop.map((g) => g.title).join(" and ") + ": your PC, Dad's PS5", "g-coop-fold"));
+  if (coop.length) app.querySelector("#g-coop-fold").append(
     h("section.g-coop", null,
-      h("h2", null, "Co-op with Dad"),
       h("p.g-coop-sub", null, "Cross-play: your PC, Dad's PS5, one shared world at a time."),
       h("div.g-now g-coop-grid", null, ...coop.map((g) => nowCard(g, g.note ? h("p.g-coop-note", null, g.note) : null)))));
 

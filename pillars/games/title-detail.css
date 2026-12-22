@@ -52,3 +52,8 @@
 body.ludus-in-journal #app > :not(#gd-journal), body.ludus-in-journal .place-desk { display: none !important; }
 @media (min-width: 900px) { .gd-journal { padding: 30px 34px 24px; } .gd-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gd-entries > p, .gd-entries > button, .gd-entries > .gd-away { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .gd-journal * { animation: none !important; transition: none !important; } }
+body[data-place] #app > .gd-journal { scroll-margin-top: calc(62px + env(safe-area-inset-top, 0px)); }
+/* the kit sets every #app heading to 19 px; the journal's name is the page's title */
+body[data-place] #app .gd-journal .gd-hero h2 { font: 400 clamp(30px, 8vw, 46px)/1.08 var(--p-serif, Georgia, serif); letter-spacing: -.01em; }
+body[data-place] #app .gd-journal :is(.gd-about, .gd-more-body) h3 { font: 400 21px/1.25 var(--p-serif, Georgia, serif); }
+body[data-place] #app .gd-journal .gd-more-body h3 { font-size: 18px; }
