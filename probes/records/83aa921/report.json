@@ -1,0 +1,303 @@
+{
+ "pillar": "records",
+ "taken": "2026-12-22T19:55:54Z",
+ "sets": {
+  "before": {
+   "commit": "e203de86bbeb1d22db1f372c732a0cfa4d7fcd9d",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.36,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 2889
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.23,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "button.chip.on",
+        37,
+        28,
+        "All"
+       ],
+       [
+        "button.chip",
+        71,
+        28,
+        "Due Feb"
+       ]
+      ],
+      "wide": 1440,
+      "high": 20959
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "83aa921b1dcabe8654b9779059a2f17907c1a351",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-02-form.png",
+      "phone-03-filed.png",
+      "phone-02-form.png",
+      "phone-04-overdue.png",
+      "phone-05-renewed.png"
+     ],
+     "errors": [],
+     "load_s": 0.18,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 2290
+     },
+     "empty": {
+      "kicker": "The archive",
+      "title": "File your first paper",
+      "sub": "What it is, which drawer, and the date that matters. The paper itself stays with you; only its details are kept here.",
+      "go": "File a paper",
+      "also": "Ready-made dates"
+     },
+     "form_shown": true,
+     "form_fields_open": 9,
+     "filed": {
+      "card": {
+       "kicker": "Filed in the vehicle drawer",
+       "title": "Walk check: car registration",
+       "sub": "175 days overdue (Jun 30, 2026) \u00b7 original: Glovebox",
+       "go": "File another",
+       "also": "Undo"
+      },
+      "sel": "vehicle",
+      "shown": "e6a590c8-3021-466b-9dea-07624293caca",
+      "n": 1
+     },
+     "undone": {
+      "n": 0,
+      "card": {
+       "kicker": "The archive",
+       "title": "File your first paper",
+       "sub": "What it is, which drawer, and the date that matters. The paper itself stays with you; only its details are kept here.",
+       "go": "File a paper",
+       "also": "Ready-made dates"
+      }
+     },
+     "reloaded": {
+      "card": {
+       "kicker": "Overdue \u00b7 vehicle",
+       "title": "Walk check: car registration",
+       "sub": "175 days overdue (Jun 30, 2026) \u00b7 original: Glovebox",
+       "go": "I renewed it",
+       "also": "Open it"
+      },
+      "n": 1
+     },
+     "renewed": {
+      "card": {
+       "kicker": "Renewed",
+       "title": "Walk check: car registration",
+       "sub": "Next due Jun 30, 2027 (due in 190 days), a year on. It was Jun 30, 2026.",
+       "go": "Change the date",
+       "also": "Undo"
+      },
+      "doc": {
+       "id": "c8686e91-ee7b-413a-9224-6ce783da063c",
+       "at": "2026-12-22T19:56:26.043Z",
+       "title": "Walk check: car registration",
+       "category": "vehicle",
+       "issuer": "",
+       "serial": "",
+       "date": "",
+       "due": "2027-06-30",
+       "where": "Glovebox",
+       "notes": "",
+       "visibility": "private-local",
+       "revision": 2,
+       "renewals": [
+        {
+         "was": "2026-06-30",
+         "now": "2027-06-30",
+         "at": "2026-12-22"
+        }
+       ]
+      }
+     },
+     "after_reload": {
+      "id": "c8686e91-ee7b-413a-9224-6ce783da063c",
+      "at": "2026-12-22T19:56:26.043Z",
+      "title": "Walk check: car registration",
+      "category": "vehicle",
+      "issuer": "",
+      "serial": "",
+      "date": "",
+      "due": "2027-06-30",
+      "where": "Glovebox",
+      "notes": "",
+      "visibility": "private-local",
+      "revision": 2,
+      "renewals": [
+       {
+        "was": "2026-06-30",
+        "now": "2027-06-30",
+        "at": "2026-12-22"
+       }
+      ]
+     },
+     "result": "filed with Undo, renewed in one tap, kept after reload"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-02-form.png",
+      "desktop-03-filed.png",
+      "desktop-02-form.png",
+      "desktop-04-overdue.png",
+      "desktop-05-renewed.png"
+     ],
+     "errors": [],
+     "load_s": 0.19,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "button.chip.on",
+        37,
+        28,
+        "All"
+       ],
+       [
+        "button.chip",
+        71,
+        28,
+        "Due Feb"
+       ]
+      ],
+      "wide": 1440,
+      "high": 7463
+     },
+     "empty": {
+      "kicker": "The archive",
+      "title": "File your first paper",
+      "sub": "What it is, which drawer, and the date that matters. The paper itself stays with you; only its details are kept here.",
+      "go": "File a paper",
+      "also": "Ready-made dates"
+     },
+     "form_shown": true,
+     "form_fields_open": 9,
+     "filed": {
+      "card": {
+       "kicker": "Filed in the vehicle drawer",
+       "title": "Walk check: car registration",
+       "sub": "175 days overdue (Jun 30, 2026) \u00b7 original: Glovebox",
+       "go": "File another",
+       "also": "Undo"
+      },
+      "sel": "vehicle",
+      "shown": "91ab031e-33d0-4281-b1e1-cd04b9a1d472",
+      "n": 1
+     },
+     "undone": {
+      "n": 0,
+      "card": {
+       "kicker": "The archive",
+       "title": "File your first paper",
+       "sub": "What it is, which drawer, and the date that matters. The paper itself stays with you; only its details are kept here.",
+       "go": "File a paper",
+       "also": "Ready-made dates"
+      }
+     },
+     "reloaded": {
+      "card": {
+       "kicker": "Overdue \u00b7 vehicle",
+       "title": "Walk check: car registration",
+       "sub": "175 days overdue (Jun 30, 2026) \u00b7 original: Glovebox",
+       "go": "I renewed it",
+       "also": "Open it"
+      },
+      "n": 1
+     },
+     "renewed": {
+      "card": {
+       "kicker": "Renewed",
+       "title": "Walk check: car registration",
+       "sub": "Next due Jun 30, 2027 (due in 190 days), a year on. It was Jun 30, 2026.",
+       "go": "Change the date",
+       "also": "Undo"
+      },
+      "doc": {
+       "id": "6fb2f7d2-a572-4904-80a1-cf49f7ef3d3e",
+       "at": "2026-12-22T19:56:47.679Z",
+       "title": "Walk check: car registration",
+       "category": "vehicle",
+       "issuer": "",
+       "serial": "",
+       "date": "",
+       "due": "2027-06-30",
+       "where": "Glovebox",
+       "notes": "",
+       "visibility": "private-local",
+       "revision": 2,
+       "renewals": [
+        {
+         "was": "2026-06-30",
+         "now": "2027-06-30",
+         "at": "2026-12-22"
+        }
+       ]
+      }
+     },
+     "after_reload": {
+      "id": "6fb2f7d2-a572-4904-80a1-cf49f7ef3d3e",
+      "at": "2026-12-22T19:56:47.679Z",
+      "title": "Walk check: car registration",
+      "category": "vehicle",
+      "issuer": "",
+      "serial": "",
+      "date": "",
+      "due": "2027-06-30",
+      "where": "Glovebox",
+      "notes": "",
+      "visibility": "private-local",
+      "revision": 2,
+      "renewals": [
+       {
+        "was": "2026-06-30",
+        "now": "2027-06-30",
+        "at": "2026-12-22"
+       }
+      ]
+     },
+     "result": "filed with Undo, renewed in one tap, kept after reload"
+    }
+   ]
+  }
+ }
+}
