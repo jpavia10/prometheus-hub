@@ -3,7 +3,7 @@
    Pictures, fonts, sounds and models (2026-11-25, c9, the phone pass): from their own cache at once, refreshed behind for next time.
    That cache outlives builds (its name does not start "prometheus-hub-"), so a new build no longer re-downloads every painting, and on a
    phone a page no longer waits on the network for its font and its painting (the late font was reflowing the text). */
-var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-sharedworld1-swguard1-r9finder1-aether1-return-clock1-living5-v42a-table33-motion1-workspaces1-sky1-vaultstock1-full8k1-journeys1-kinload1-archive1-calliope1-desk1-iris1-academia1-archimedes1-elysium1-dionysia1-orpheus1-aesthetica1-daedalus1-ambrosia1-demeter1-artemis1-chronicle1-roomback1-savedata1-tasks1-privacyhonesty1-splash2-lag1-lights2-ptx1-athenaeum2-sky1-ptxroom1-astra4live1-astra4public2-sharpdoor1-film2-roomlights1-tiles1-roomentry1-flightguard1-fort3-places4";
+var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-sharedworld1-swguard1-r9finder1-aether1-return-clock1-living5-v42a-table33-motion1-workspaces1-sky1-vaultstock1-full8k1-journeys1-kinload1-archive1-calliope1-desk1-iris1-academia1-archimedes1-elysium1-dionysia1-orpheus1-aesthetica1-daedalus1-ambrosia1-demeter1-artemis1-chronicle1-roomback1-savedata1-tasks1-privacyhonesty1-splash2-lag1-lights2-ptx1-athenaeum2-sky1-ptxroom1-astra4live1-astra4public2-sharpdoor1-film2-roomlights1-tiles1-roomentry1-flightguard1-fort3-places5";
 var MEDIA = "prometheus-media-v1", MEDIA_RE = /\.(webp|png|jpe?g|gif|svg|woff2?|webm|m4a|mp3|glb)$/i;
 /* D5 precache safety. CRITICAL is the smallest shell that can boot the city
    and the classic deck offline; every entry is also in SHELL below and the
@@ -300,6 +300,17 @@ var SHELL = [
   "./pillars/demeter/almanac.js",
   "./pillars/demeter/botany.js",
   "./pillars/demeter/shelf.js"
+]).concat([
+  /* Auto-synced by tools/audit/sw-precache-audit.mjs */
+  "./pillars/artemis/shelf.js",
+  "./pillars/artemis/wild.js",
+  "./pillars/artemis/wildink.js",
+  "./pillars/kin/family.js",
+  "./pillars/kin/pages.js",
+  "./pillars/kin/room.css",
+  "./pillars/kin/room.js",
+  "./pillars/kin/scene.js",
+  "./pillars/artemis/dog-body.webp", "./pillars/artemis/dog-ear.webp", "./pillars/artemis/dog-head.webp", "./pillars/artemis/dog-tail.webp", "./pillars/artemis/yard.webp", "./pillars/kin/scene/lamps.webp", "./pillars/kin/scene/outside.webp", "./pillars/kin/scene/plate.webp", "./pillars/kin/scene/v-ada-91.webp", "./pillars/kin/scene/v-ada-charlie-callie.webp", "./pillars/kin/scene/v-bill-mary.webp", "./pillars/kin/scene/v-bob.webp", "./pillars/kin/scene/v-boys.webp", "./pillars/kin/scene/v-charlie-elizabeth.webp", "./pillars/kin/scene/v-chester-ada.webp", "./pillars/kin/scene/v-claude-maude.webp", "./pillars/kin/scene/v-elizabeth.webp", "./pillars/kin/scene/v-etta.webp", "./pillars/kin/scene/v-glenda.webp", "./pillars/kin/scene/v-joe.webp", "./pillars/kin/scene/v-peter.webp"
 ]);
 
 self.addEventListener("install", function (event) {

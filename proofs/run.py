@@ -806,7 +806,7 @@ with sync_playwright() as p:
             pk.locator(f"#kin-workspaces [data-mode={mode}]").click()
             pk.wait_for_function("(mode)=>document.body.dataset.kinMode===mode",arg=mode)
             assert pk.evaluate("""mode=>{const tabs=[...document.querySelectorAll('#app .pk-tabs [role=tab][aria-controls]')];return tabs.some(t=>t.dataset.kinGroup===mode&&t.getAttribute('aria-selected')==='true'&&t.getClientRects().length>0)&&tabs.every(t=>t.dataset.kinGroup===mode||t.getClientRects().length===0);}""",mode)
-            assert pk.locator(".pk-stage").count()==0
+            assert pk.locator(".pk-stage").count()==1 and pk.locator(".pk-stage canvas").count()<=1   # the place's own window (21 Dec 2026), never the old mixed instrument beside it
         assert not mixed and not ke
         proof("STAGE-KIN","Kin replacement workspace navigation stays separate; mixed instrument not initialized",True,"Both actual workspaces selected; inactive tabs hidden; no mixed canvas or request; no script errors. No visual acceptance.")
     except Exception as e:

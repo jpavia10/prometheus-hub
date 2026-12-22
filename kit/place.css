@@ -115,3 +115,7 @@ body[data-place] :is(.pk-cp-kicker, .pk-cp-live, .pk-ref-tag) { font-size: 13px;
 body[data-place] .pk-cp-pill { flex: 0 0 auto; white-space: nowrap; min-height: 44px; padding: 8px 14px; border-radius: 12px; font-size: 14px; }
 body[data-place] .pk-cp-pill.on { background: var(--p-gold); border-color: var(--p-gold); color: #1b1206; }
 body[data-place] .pk-ref-btn { min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; }
+/* the numbers under a pillar's older picture (PK.inset) */
+.pk-inset-reads { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; padding: 10px 0 2px; }
+.pk-inset-reads:empty { display: none; }
+.pk-inset-reads .pk-read span { font-size: 13px; letter-spacing: 0; text-transform: none; }

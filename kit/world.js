@@ -164,7 +164,7 @@
           var c0 = performance.now(); draw(now); lastDraw = now; var cost = performance.now() - c0; if (st.zFirst == null) { st.firstAge = tArr ? Math.max(0, (now - tArr) / 1000) : 0; if (!tArr) tArr = performance.now(); st.zFirst = st.z; st.z0 = z0; cost = 0; }   /* firstAge: the age this frame's zoom was computed at (the frame's own clock) */   /* zFirst: the zoom of the first frame on screen (WORLD-1 reads it) */
           /* governor: a phone that cannot keep up drops the light shafts, then draws smaller */
           if (cost > 22 || dt > 0.06) st.slow += dt; else st.slow = Math.max(0, st.slow - dt * 0.5);
-          if (st.slow > 1.5 && st.q) { st.q = 0; st.slow = 0; } else if (st.slow > 1.5 && scale > 0.55) { scale = scale > 0.8 ? 0.7 : 0.55; size(); st.slow = 0; }
+          if (st.slow > 1.5 && st.q) { st.q = 0; st.slow = 0; } else if (st.slow > 1.5 && scale > 0.55) { scale = scale > 0.8 ? 0.7 : 0.55; size(); draw(now); st.slow = 0; }   /* resizing clears the canvas: draw it again at once, so no black frame shows */
         }
         if (!still && vis && scr() < 1.4) raf = requestAnimationFrame(frame);
       }

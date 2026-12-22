@@ -1,6 +1,10 @@
+## [2026-12-22] Claude · Kin and Animals open as places; the old pictures keep their numbers
+
+**Kin** opens on the painted window: wipe the frost and a real family photograph is behind the glass, a different one each day, with a full page for each life, stories, a picture viewer and the family's dates in this month's calendar (photographs untouched; two are cut out, none painted; people marked living show no birthday). **Animals** opens on the yard, its wild visitors and shelves. Kit: a pillar's older picture kept among its tools shows its numbers again (PK.inset had dropped them), and the painting no longer blinks when a slow phone draws it smaller. Two Kin checks that said its slot must be empty now say what belongs there.
+
 ## [2026-12-22] Claude · Duet's eighteen apps, Kitchen and Garden
 
-Claude Duet rebuilt the older apps on the shared layout (PRs #149 to #167), each with its first real failure fixed and a test for it. Joined and released together: the painted object is the way in, one gold button, stocked shelves, every old tool and address kept. **Kitchen**: a painted cookbook that turns, thirty-four dishes, cooking with timers that survive a reload, a shopping list, a cupboard finder. **Garden**: a painted bed that waters, sways and grows, fifty-two plants dated from a frost date you can change, the year's work. Recipes haven't been test-cooked; safe temperatures and planting dates are general guidance and say so. Still to come: Atlas, Icarus, Bastion and Aegis (Duet), Kin and Animals.
+Claude Duet rebuilt the older apps on the shared layout (PRs #149 to #167, with later fixes to the same branches), each with its first real failure fixed and a test for it. Joined and released together: the painted object is the way in, one gold button, stocked shelves, every old tool and address kept. **Kitchen**: a painted cookbook that turns, thirty-four dishes, cooking with timers that survive a reload, a shopping list, a cupboard finder. **Garden**: a painted bed that waters, sways and grows, fifty-two plants dated from a frost date you can change, the year's work. Recipes haven't been test-cooked; safe temperatures and planting dates are general guidance and say so. Still to come: Atlas, Icarus, Bastion and Aegis (Duet), Kin and Animals.
 
 ## [2026-12-21] Claude · Ten rooms open as places
 
