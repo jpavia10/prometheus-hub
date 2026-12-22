@@ -35,3 +35,10 @@ test("a box is always on the wall, and one tap never pays a bill", async () => {
   // every row a hash can give lands on the wall
   for (let k of [0, 1, 0x80000000, 0xffffffff, 0xdeadbeef]) { const r = 1 + ((k >>> 8) % 9); assert.ok(r >= 1 && r <= 9); }
 });
+
+test("a fresh device still has real things on the shelves: the dated scam advisories Hermes ships", async () => {
+  const { readFileSync } = await import("node:fs");
+  const room = readFileSync(new URL("../../pillars/hermes/room.js", import.meta.url), "utf8");
+  assert.match(room, /id: "lures", title: "Scams going round"/);
+  assert.match(room, /String\(b\.published \|\| ""\)\.localeCompare/);
+});
