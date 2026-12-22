@@ -164,6 +164,8 @@
     cv.addEventListener("click", (e) => { const r = cv.getBoundingClientRect(); if (o.tap) { o.tap(e.clientX - r.left, e.clientY - r.top, S); refresh(); } });
     new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }, { rootMargin: "80px" }).observe(cv);
     addEventListener("resize", () => { size(); frameOnce(); }); addEventListener("pk:store", refresh);
+    /* the globe can be mounted in a section that is not showing yet (1 x 1): size it when its section opens */
+    if (window.ResizeObserver) new ResizeObserver(() => { size(); frameOnce(); }).observe(cv);
     size(); if (o.init) o.init(S, PK.ink); refresh(); window.__odysseyGlobe = { S, section: globeBox, canvas: cv }; return { S, refresh };
   };
 
