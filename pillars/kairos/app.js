@@ -54,6 +54,9 @@ function parseCapture(raw,today){
  if(!title)problem=problem?problem+" Add a title.":"Add a title before saving.";
  return {title,date,time,kind,problem};
 }
+/* The day a focus block counts for is the day it ended, not the day the page next looked (22 Dec 2026): a block left running while
+   the phone slept past midnight, or the app was closed, was logged on whatever day it was reopened. */
+function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return "";const p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());}
   /* DAYBOOK_CONTRACT_END */
   const daybookPreview=new URLSearchParams(location.search).get("daybook")==="preview";
   if(daybookPreview)document.body.classList.add("k-daybook");
@@ -203,6 +206,13 @@ function parseCapture(raw,today){
     if (!fEnd) { $("#k-clock").textContent = `${String(m.work).padStart(2, "0")}:00`; $("#k-clock-s").textContent = m.name; const ring = $("#k-ring"); if (ring) ring.style.setProperty("--p", 1); }
   }
 
+  /* An event of his that never reached the shared deadline list (saved while it was unreadable, or after an import) has no row there
+     to mark, so Done did nothing but say "Marked done" (22 Dec 2026). It is published as done instead. */
+  function markDone(r) {
+    if (!window.PB || !r) return;
+    if (r.localOnly && r.source === "kairos") PB.deadlines.publish({ title: "Calendar event", date: r.date, time: r.time || null, source: "kairos", kind: "event", ref: r.ref || r.id, done: true });
+    else if (r.id) PB.deadlines.setDone(r.id, true);
+  }
   let selectedDay=day();
   function paint() {
     const t = day(), rows = allDeadlines();
@@ -244,7 +254,7 @@ function parseCapture(raw,today){
           r.needs ? h("small.trail-src", null, `Needs: ${r.needs}`) : null,
           r.penalty ? h("small.trail-pen", null, `Penalty: ${r.penalty} · `, h("a", { href: r.url, target: "_blank", rel: "noopener" }, r.agency || "agency source")) : null),
         r.fixed && r.repeats ? h("button.btn.quiet.small", { type: "button", onclick: () => completeCycle(r.ref) }, "Complete cycle")
-          : r.fixed ? h("span.stat-s", null, "ref") : r.source!=="kairos" ? (ownerHref(r,window.PRec)?h("a.btn.quiet.small",{href:ownerHref(r,window.PRec)},"Open owner"):h("span.stat-s",null,"Owner completes")) : h("button.btn.quiet.small", { type: "button", onclick: () => { if (window.PB && r.id) PB.deadlines.setDone(r.id, true); paint();
+          : r.fixed ? h("span.stat-s", null, "ref") : r.source!=="kairos" ? (ownerHref(r,window.PRec)?h("a.btn.quiet.small",{href:ownerHref(r,window.PRec)},"Open owner"):h("span.stat-s",null,"Owner completes")) : h("button.btn.quiet.small", { type: "button", onclick: () => { markDone(r); paint();
             toast("Marked done", 6000, () => { if (window.PB && r.id) PB.deadlines.setDone(r.id, false); paint(); }); } }, "Done")
       ));
     });
@@ -322,7 +332,7 @@ function parseCapture(raw,today){
     $("#k-clock").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     $("#k-clock-s").textContent = left ? "Focus block active" : "Block finished!";
     if (left === 0 && fEnd) {
-      fEnd = 0; S.set("focus_end", 0); S.add("focus", { minutes: fLen, date: day(), method: $("#k-method").value });
+      const ended = fEnd; fEnd = 0; S.set("focus_end", 0); S.add("focus", { minutes: fLen, date: focusDay(ended) || day(), method: $("#k-method").value });
       toast(`Focus block complete (+${fLen} min)`); paint();
     }
   }
@@ -372,6 +382,14 @@ function parseCapture(raw,today){
   $("#export").onclick = () => download(`kairos_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
 
+  /* for the painted clock (room.js, 22 Dec 2026): what is due, the focus block, and the same buttons the page has */
+  window.KAIROS = {
+    rows: allDeadlines, today: day, diffDays, owner: (r) => ownerHref(r, window.PRec), markDone: (r) => { markDone(r); paint(); },
+    overdue: () => (window.PB ? PB.deadlines.overdue(day()) : []).filter((o) => o.source !== "kairos-fixed" || !/(holiday|dst)/i.test(o.kind || "")),
+    focus: () => ({ end: fEnd, len: fLen, left: fEnd ? Math.max(0, Math.round((fEnd - Date.now()) / 1000)) : 0, method: (METHODS.find((x) => x.id === $("#k-method").value) || METHODS[0]) }),
+    startFocus: () => $("#k-start-method").click(), stopFocus: () => $("#f-stop").click(),
+    focusToday: () => S.list("focus").filter((f) => f.date === day()).reduce((s, f) => s + (+f.minutes || 0), 0),
+  };
   tabs(app, () => paint());
   if(daybookPreview&&!location.hash&&$("#t-now").getAttribute("aria-selected")!=="true")$("#t-now").click();
   paintMethodInfo(); paint(); focusTick();

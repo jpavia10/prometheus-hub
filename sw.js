@@ -192,6 +192,7 @@ var SHELL = [
   "./pillars/icarus/research-r7.js",
   "./pillars/icarus/rules.js",
   "./pillars/kairos/ics.js",
+  "./pillars/kairos/room.js",
   "./pillars/kairos/manifest.webmanifest",
   "./pillars/kin/people-seed.js",
   "./pillars/kin/research-r7.js",

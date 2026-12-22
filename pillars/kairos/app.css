@@ -113,3 +113,10 @@
 .k-empty{padding:25px 8px;color:#aeb9c3}
 #k-daybook button:focus-visible,#k-daybook a:focus-visible{outline:2px solid #f4d899;outline-offset:2px}
 @media(max-width:680px){.k-daybook-layout{grid-template-columns:minmax(0,1fr);gap:14px}.k-daybook-context{border-left:0;border-top:1px solid #ffffff1c;padding:14px 0 0}.k-date-rail{gap:3px}.k-date-rail button{min-height:70px}.k-date-rail small{font-size:8px}.k-agenda-row{grid-template-columns:56px minmax(0,1fr);gap:8px}.k-owner{grid-column:2;text-align:left}.k-daybook-top{margin-bottom:16px}}
+
+/* The room (22 Dec 2026, docs/architecture/PLACE.md): every label at 13 px or more in plain case; controls at least 44 px; the old
+   picture of the day sits with the day's tools. */
+body[data-place] :is(.chrono-eyebrow, .chrono-next-eyebrow, .chrono-iso, .chrono-next-meta, .trow .today-chip, .cycle-cap, .wc-dow, .wc-mon, .wc-i, .wc-more, .wc-none, .trail-dl, .trail-date, .trail-src, .k-kicker, .k-date-rail span, .stat-s) { font-size: 13px; letter-spacing: .03em; text-transform: none; }
+body[data-place] :is(.btn.small, .btn.quiet, #app .tab, #app select, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn) { min-height: 44px; }
+body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
+.k-stage-frame canvas { display: block; width: 100%; height: 280px; border-radius: 14px; background: radial-gradient(ellipse at 50% 50%, #241a44, #07060e 72%); }
