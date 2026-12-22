@@ -85,6 +85,7 @@ def visit(b, port, pillar, out, dev, opts, walk):
     t0 = time.time(); pg.goto(f"http://127.0.0.1:{port}/pillars/{pillar}/", wait_until="load", timeout=45000); log["load_s"] = round(time.time() - t0, 2)
     pg.wait_for_timeout(3500)
     log["shots"].append(shot(pg, out, f"{dev}-01-first"))
+    if not walk and dev == "phone": log["shots"].append(shot(pg, out, f"{dev}-00-whole", full=True))
     log["audit"] = pg.evaluate(AUDIT)
     for sel, n in (("[data-place-shelves]", "02-shelves"), ("#app", "03-tools")):
         try:
@@ -99,9 +100,20 @@ def visit(b, port, pillar, out, dev, opts, walk):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--pillar", required=True); ap.add_argument("--before"); ap.add_argument("--after", required=True); ap.add_argument("--out", required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument("--pillar"); ap.add_argument("--before"); ap.add_argument("--after"); ap.add_argument("--out", required=True)
+    ap.add_argument("--survey", help="a file of pillar ids, one a line: photograph and measure each on the --before checkout only")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     from playwright.sync_api import sync_playwright
+    if a.survey:
+        ids = [x.strip() for x in open(a.survey) if x.strip() and not x.startswith("#")]; rep = {"survey": ids, "pillars": {}}
+        with sync_playwright() as p:
+            b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"]); port = serve(os.path.abspath(a.before))
+            for pid in ids:
+                od = os.path.join(a.out, pid); os.makedirs(od, exist_ok=True)
+                try: rep["pillars"][pid] = [visit(b, port, pid, od, dev, opts, False) for dev, opts in DEVICES.items()]
+                except Exception as e: rep["pillars"][pid] = {"fail": str(e)[:300]}
+            b.close()
+        json.dump(rep, open(os.path.join(a.out, "report.json"), "w"), indent=1); return
     rep = {"pillar": a.pillar, "taken": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sets": {}}
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"])

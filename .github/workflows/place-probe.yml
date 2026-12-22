@@ -39,6 +39,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Probe
         run: |
+          if [ "${{ steps.s.outputs.pillar }}" = "survey" ] && [ -f after/tools/review/survey.txt ]; then python3 after/tools/review/place_probe.py --survey after/tools/review/survey.txt --before before --out out; exit 0; fi
           [ -d "after/pillars/${{ steps.s.outputs.pillar }}" ] || { echo "no pillar ${{ steps.s.outputs.pillar }}"; exit 0; }
           python3 after/tools/review/place_probe.py --pillar "${{ steps.s.outputs.pillar }}" --before before --after after --out out
       - uses: actions/upload-artifact@v4
