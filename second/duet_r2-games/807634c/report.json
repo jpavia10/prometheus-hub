@@ -1,0 +1,63 @@
+{
+ "taken": "2026-12-22T17:20:04Z",
+ "pillars": {
+  "games": {
+   "load_s": 0.6,
+   "first": {
+    "url": "/pillars/games/",
+    "y": 0,
+    "pageScreens": 11.1,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "On right now",
+     "In your own words",
+     "The whole library",
+     "The arcade"
+    ],
+    "tabs": [],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "Open its journal",
+   "goldTitle": "Anno 117 \u2014 the Albion campaign",
+   "land": {
+    "url": "/pillars/games/#game=anno117",
+    "y": 1568,
+    "pageScreens": 3.3,
+    "cover": 53,
+    "topEl": "canvas.place-art \"\"",
+    "fieldsInView": 1,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "On right now",
+     "In your own words",
+     "The whole library",
+     "The arcade"
+    ],
+    "tabs": [],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
