@@ -178,7 +178,8 @@ body[data-place] .f-sheet input:not([type=checkbox]):focus { border-bottom-color
 .f-parts li.have .f-part span { color: var(--p-soft); text-decoration: line-through; text-decoration-color: rgba(244, 212, 148, .55); }
 .f-cost { font-size: 14px; color: var(--p-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .f-x { width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: var(--p-soft); font-size: 22px; line-height: 1; cursor: pointer; }
-.f-part-form { display: grid; grid-template-columns: minmax(0, 1fr) 92px auto; gap: 8px; align-items: end; }
+.f-part-form { display: grid; grid-template-columns: minmax(0, 1fr) 110px auto; gap: 8px; align-items: end; }
+@media (max-width: 560px) { .f-part-form { grid-template-columns: minmax(0, 1fr) auto; } .f-part-form input[name=part] { grid-column: 1 / -1; } }
 .f-stage-go { display: block; width: calc(100% - 8px); margin: 18px 4px 0; border: 1px solid rgba(244, 212, 148, .55); color: var(--p-gold); background: rgba(244, 212, 148, .08); text-align: center; }
 .f-built { margin: 18px 4px 0; font: italic 16px/1.4 var(--p-serif); color: var(--p-gold); }
 

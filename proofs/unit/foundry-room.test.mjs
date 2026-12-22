@@ -41,7 +41,7 @@ test("the room draws the invention's own sketch onto the painted sheet and is wi
 test("starting a build keeps the drafting table on it", async () => {
   const { readFileSync } = await import("node:fs");
   const app = readFileSync(new URL("../../pillars/foundry/app.js", import.meta.url), "utf8");
-  assert.match(app, /startBuild\(i, next\); const ix = table\(\)\.findIndex\(\(x\) => x\.project && x\.project\.ideaId === id\); if \(ix >= 0\) focus\(ix, true\);/);
+  assert.match(app, /startBuild\(i, next, true\); const ix = table\(\)\.findIndex\(\(x\) => x\.project && x\.project\.ideaId === id\); if \(ix >= 0\) focus\(ix, true\);/);
 });
 
 test("the example set's placeholder notes are never shown as his words", async () => {

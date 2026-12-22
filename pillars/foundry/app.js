@@ -42,7 +42,7 @@
   const byId = (id) => projects().find((x) => x.id === id);
   window.FOUNDRY = { STAGES, table, focus, since: () => focusAt, said: () => said, cost, usd,
     shelve: (id) => { const p = byId(id); if (p) shelve(p); },
-    start: (id, next) => { const i = ideas().find((x) => x.id === id); if (!i) return null; const p = startBuild(i, next); const ix = table().findIndex((x) => x.project && x.project.ideaId === id); if (ix >= 0) focus(ix, true); return p; },
+    start: (id, next) => { const i = ideas().find((x) => x.id === id); if (!i) return null; const p = startBuild(i, next, true); const ix = table().findIndex((x) => x.project && x.project.ideaId === id); if (ix >= 0) focus(ix, true); return p; },
     step: (id, d) => { const p = byId(id); return p ? stepTo(p, d) : null; },
     setNext: (id, text) => { const p = byId(id), t = String(text || "").trim().slice(0, 160); if (!p || !t || t === p.next) return null; return edit(id, { next: t, log: log(p, "Next: " + t) }, `Next step: ${t}`); },
     doneNext: (id) => { const p = byId(id); if (!p || !p.next) return null; return edit(id, { next: "", log: log(p, "Done: " + p.next) }, `Done: ${p.next}. What's next?`); },
@@ -162,7 +162,7 @@
     const m = remember(`${p.title} is off the bench${p.ideaId ? " and back on the wall" : ""}`, () => { const l = S.list("projects"); if (!l.some((x) => x.id === keep.id)) { S.add("projects", keep); if (keep.ideaId) linkFromAthenaeum(keep.ideaId, keep.id, keep.title); } paint(); }, p.id);
     paint(); poke(); toast(`${p.title} is off the bench`, 6000, m.undo);
   };
-  const startBuild = (i, first) => { const nx = String(first || "").trim().slice(0, 160); const p = S.add("projects", { title: i.title, ideaId: i.id, stage: 1, next: nx, parts: [], started: day(), log: [{ date: day(), text: "Started from the idea kept " + (i.created || "") }] }); linkFromAthenaeum(i.id, p && p.id, i.title); if (window.PB && PB.events) PB.events.publish({ type: "build.started", pillar: "foundry", ref: p.id, title: p.title }); const m = remember(`Started: ${p.title} is on the bench, at ${STAGES[1]}${nx ? ". Next: " + nx : ""}`, () => shelve(p, false, true), p.id); paint(); poke(); toast("On the bench", 6000, m.undo); return p; };
+  const startBuild = (i, first, inRoom) => { const nx = String(first || "").trim().slice(0, 160); const p = S.add("projects", { title: i.title, ideaId: i.id, stage: 1, next: nx, parts: [], started: day(), log: [{ date: day(), text: "Started from the idea kept " + (i.created || "") }] }); linkFromAthenaeum(i.id, p && p.id, i.title); if (window.PB && PB.events) PB.events.publish({ type: "build.started", pillar: "foundry", ref: p.id, title: p.title }); const m = remember(`Started: ${p.title} is on the bench, at ${STAGES[1]}${nx ? ". Next: " + nx : ""}`, () => shelve(p, false, true), p.id); paint(); poke(); if (!inRoom) toast("On the bench", 6000, m.undo); return p; };   // started in the room: the build sheet and the gold card say it, with Undo
   /* one drawing in the wall's index: number, title, state, its themes; a tap puts it on the table */
   function wallRow(i, n) {
     const tags = (i.tags || []).filter((t) => !/invent/i.test(t)).slice(0, 3), at = () => { const ix = table().findIndex((x) => x.idea && x.idea.id === i.id); focus(ix < 0 ? 0 : ix, true); const st = document.querySelector(".pk-stage"); if (st) st.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };

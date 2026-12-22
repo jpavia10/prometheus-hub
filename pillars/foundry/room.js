@@ -152,10 +152,9 @@
   const SH = document.querySelector("[data-build-sheet]"), h = PK.h;
   let shSig = "", shKey = "";
   const keyOf = (it) => (it ? (it.project ? "p:" + it.project.id : "i:" + ((it.idea && it.idea.id) || it.t)) : "none");
-  const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
   function openSheet(sel, focusIt) {
     paintSheet(true); if (!SH) return;
-    requestAnimationFrame(() => { SH.scrollIntoView({ block: "start", behavior: smooth() }); if (sel && focusIt) { const f = SH.querySelector(sel); if (f) setTimeout(() => { try { f.focus({ preventScroll: true }); } catch (_) { f.focus(); } }, 380); } });
+    requestAnimationFrame(() => { SH.scrollIntoView({ block: "start" });   /* a jump: the repaint after a save would cut a smooth scroll short */ if (sel && focusIt) { const f = SH.querySelector(sel); if (f) setTimeout(() => { try { f.focus({ preventScroll: true }); } catch (_) { f.focus(); } }, 380); } });
   }
   const STAGE_WORD = ["Drawing board", "Research", "Design", "Prototype", "Test", "Built"];
   function said$() {
@@ -165,7 +164,7 @@
   const kf = (t) => h("span.f-k", null, t);
   function ideaSheet(X) {
     const i = X.it.idea, body = /^Example note\b/.test(String(i.body || "")) ? "" : String(i.body || "");
-    const next = h("input", { name: "next", maxlength: "160", autocomplete: "off", placeholder: "Optional: what you'd do first", "aria-label": "The first step" });
+    const next = h("input", { name: "next", maxlength: "160", autocomplete: "off", placeholder: "If you know it", "aria-label": "The first step" });
     return [
       body ? h("p.f-body", null, body) : null,
       h("form.f-row", { onsubmit: (e) => { e.preventDefault(); if (F.start(i.id, next.value)) openSheet("input[name=next]"); } },
@@ -186,14 +185,14 @@
   function buildSheet(X) {
     const p = X.it.project, parts = p.parts || [], have = parts.filter((x) => x.have).length, last = p.stage >= F.STAGES.length - 1, tot = F.cost(p);
     const stages = h("ol.f-stages", { "aria-label": `Stage ${p.stage + 1} of ${F.STAGES.length}: ${F.STAGES[p.stage]}` }, ...F.STAGES.map((st, k) => h("li" + (k < p.stage ? ".done" : k === p.stage ? ".on" : ""), { title: st }, h("i"))));
-    const nextIn = h("input", { name: "next", maxlength: "160", autocomplete: "off", value: "", placeholder: "The one thing that moves it forward", "aria-label": "The next step" });
+    const nextIn = h("input", { name: "next", maxlength: "160", autocomplete: "off", value: "", placeholder: "What moves it forward", "aria-label": "The next step" });
     const nextBox = p.next
       ? h("div.f-next", null, kf("Next step"), h("p.f-next-v", null, p.next),
           h("div.f-acts", null, h("button.f-go", { type: "button", onclick: () => { F.doneNext(p.id); openSheet("input[name=next]", true); } }, "Done"),
             h("button.f-ghost", { type: "button", onclick: (e) => { const box = e.target.closest(".f-next"); box.replaceWith(nextForm(p.next)); const f = SH.querySelector("input[name=next]"); if (f) f.focus(); } }, "Change it")))
       : nextForm("");
     function nextForm(v) { nextIn.value = v; return h("form.f-row.f-next", { onsubmit: (e) => { e.preventDefault(); if (!nextIn.value.trim()) return PK.need ? PK.need(nextIn, "Write the next step first") : nextIn.focus(); F.setNext(p.id, nextIn.value); } }, h("label.f-field", null, kf(p.next ? "Change the next step" : "The next step"), nextIn), h("button.f-go", { type: "submit" }, "Save")); }
-    const pn = h("input", { name: "part", maxlength: "80", autocomplete: "off", placeholder: "Add a part or material", "aria-label": "Part or material" });
+    const pn = h("input", { name: "part", maxlength: "80", autocomplete: "off", placeholder: "A part or material", "aria-label": "Part or material" });
     const pc = h("input", { name: "cost", type: "number", min: "0", step: "0.01", inputmode: "decimal", placeholder: "$", "aria-label": "What it costs, in dollars" });
     const partForm = h("form.f-part-form", { onsubmit: (e) => { e.preventDefault(); if (!pn.value.trim()) return PK.need ? PK.need(pn, "Name the part or material first") : pn.focus(); const c = pc.value === "" ? 0 : +pc.value; if (!Number.isFinite(c) || c < 0) return PK.need ? PK.need(pc, "A cost is $0 or more") : pc.focus(); if (c > 100000) return PK.need ? PK.need(pc, "Over 100,000 for one part: check the amount") : pc.focus(); F.addPart(p.id, pn.value, c); const f = SH.querySelector("input[name=part]"); if (f) f.focus({ preventScroll: true }); } },
       pn, pc, h("button.f-ghost", { type: "submit" }, "Add"));
