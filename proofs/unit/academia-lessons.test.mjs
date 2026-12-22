@@ -36,3 +36,6 @@ test("today: what has waited longest first, then something new, and never a pile
 test("typed answers forgive case, accents and a leading article, not a wrong word", () => {
   const c = { t: "type", a: ["a la izquierda"] }; assert.ok(R.right(c, " A la Izquierda. ".replace(".", ""))); assert.ok(!R.right(c, "a la derecha")); assert.ok(R.right({ t: "type", a: ["bowline"] }, "The Bowline")); assert.ok(!R.right({ t: "type", a: ["5"] }, "")); assert.deepEqual(R.shuffle([1, 2, 3, 4], "x"), R.shuffle([1, 2, 3, 4], "x"));
 });
+test("the lesson player never keeps the pictures from the moment it loads: they may arrive after it", () => {
+  const js = rd("learn.js"), top = js.slice(0, js.indexOf("const figure")); assert.ok(!/ACADEMIA_PICTURES\s*[,;]/.test(js) && !/=\s*window\.ACADEMIA_PICTURES/.test(js) && !/ACADEMIA_PICTURES\b(?!\.make)/.test(top), "looked up when drawn"); assert.match(js, /window\.ACADEMIA_PICTURES\.make\(pic\)/);
+});

@@ -7,7 +7,7 @@
   const lessonOf = (id) => id.split(":")[0], kid = (id) => !!(byId.get(lessonOf(id)) || {}).kids;
   /* ---------- lessons, one file each ---------- */
   const got = new Map(), wait = new Map(); window.ACADEMIA_LESSON = (id, L) => { const cards = L.cards.map((c) => R.card(id, c)); got.set(id, { ...L, cards, byId: Object.fromEntries(cards.map((c) => [c.id, c])) }); };
-  const script = (src) => { if (wait.has(src)) return wait.get(src); const p = new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = () => ok(); s.onerror = () => { wait.delete(src); s.remove(); no(Error(src)); }; document.head.append(s); }); wait.set(src, p); return p; };
+  const script = (src) => { if (wait.has(src)) return wait.get(src); const p = new Promise((ok, no) => { const s = document.createElement("script"); s.async = false; s.src = src; s.onload = () => ok(); s.onerror = () => { wait.delete(src); s.remove(); no(Error(src)); }; document.head.append(s); }); wait.set(src, p); return p; };
   A.lesson = (id) => (byId.has(id) ? script(`lessons/${id}.js`).then(() => got.get(id)) : Promise.reject(Error(id))); A.have = (id) => got.get(id);
   let PL = null, closed = false; A.refresh = () => PL && PL.refresh();
   const player = () => Promise.all([script("pictures.js"), script("learn.js")]).then(() => window.ACADEMIA_LEARN);

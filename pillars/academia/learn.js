@@ -4,10 +4,11 @@
    same question; what you know and when it comes back is prometheus.academia.review (review.js). */
 (function () {
   "use strict";
-  const { h } = PK, A = window.ACADEMIA, R = window.ACADEMIA_REVIEW, P = window.ACADEMIA_PICTURES, S = PK.store("academia"), $ = (s, r) => (r || document).querySelector(s), html = document.documentElement;
+  const { h } = PK, A = window.ACADEMIA, R = window.ACADEMIA_REVIEW, S = PK.store("academia"), $ = (s, r) => (r || document).querySelector(s), html = document.documentElement;
   let box = null, sit = null, seen = 0, from = null, band = null, y0 = 0;
+  /* pictures.js is fetched beside this file and may land after it, so it is looked up when a picture is drawn, never kept from here */
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const figure = (pic, live) => { const d = h("div.ac-pic"); d.innerHTML = `<svg viewBox="0 0 360 210" role="${live ? "group" : "img"}" aria-label="${live ? "A picture to tap" : "A picture"}">${P.make(pic)}</svg>`; if (/^(greek|staff|note|notes|rows|clock)(:|$)/.test(pic)) d.classList.add("on-slate"); if (!live) d.querySelectorAll(".hit").forEach((e) => e.remove()); return d; };
+  const figure = (pic, live) => { const d = h("div.ac-pic"); d.innerHTML = `<svg viewBox="0 0 360 210" role="${live ? "group" : "img"}" aria-label="${live ? "A picture to tap" : "A picture"}">${window.ACADEMIA_PICTURES.make(pic)}</svg>`; if (/^(greek|staff|note|notes|rows|clock)(:|$)/.test(pic)) d.classList.add("on-slate"); if (!live) d.querySelectorAll(".hit").forEach((e) => e.remove()); return d; };
 
   /* ---------- hearing it: a voice for the Spanish, a plucked string for the notes ---------- */
   let ac = null; const HZ = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.26, F5: 698.46, G5: 783.99 };
