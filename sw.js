@@ -123,6 +123,7 @@ var SHELL = [
   "./pillars/aether/research-r7.js",
   "./pillars/aether/stations-data.js",
   "./pillars/aether/sun.js",
+  "./pillars/aether/room.js",
   "./pillars/apollo/exercises.js",
   "./pillars/apollo/foods.js",
   "./pillars/apollo/lookup.js",
