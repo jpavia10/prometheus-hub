@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-athenaeum-20261222-0530",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/50980724495",
+   "before": {
+    "ref": "main",
+    "commit": "dfa58e1a61c9c8c96b78f328397fbb88d913a901"
+   },
+   "after": {
+    "ref": "duet/athenaeum",
+    "commit": "00912135c8a8c83cf6b075866ffd224f61efb982"
+   },
+   "taken": "2026-12-22T05:34:42Z"
+  },
+  {
    "label": "duet-survey-20261222-0522",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/50979975016",
