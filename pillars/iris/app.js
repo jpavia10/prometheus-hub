@@ -285,6 +285,6 @@
   }
   window.addEventListener("hashchange", route);
   window.addEventListener("storage", (e) => { if (e.key === "prometheus.iris.decisions" && tab === "decisions") paintDecisions(); });
-  window.IRIS = { slot, get view() { return view; }, get wipe() { return wipe; }, get mode() { return mode; }, load };
+  window.IRIS = { slot, get view() { return view; }, get wipe() { return wipe; }, get mode() { return mode; }, load, bench: () => { switchTab("bench"); $("#ir-bench").scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" }); } };
   route();
 })();
