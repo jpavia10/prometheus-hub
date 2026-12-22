@@ -110,7 +110,7 @@
       if (ang) { const q = S.at(...U(716.7, 815)), r = 37 * w; g.save(); g.translate(q[0], q[1]); g.rotate(ang); g.beginPath(); g.arc(0, 0, r, 0, 7); g.clip(); g.drawImage(paint, 716.7 - 37, 815 - 37, 74, 74, -r, -r, r * 2, r * 2); g.globalCompositeOperation = "screen"; g.fillStyle = "rgba(120,140,170,.07)"; g.fillRect(-r, -r, r * 2, r * 2); g.restore(); }
 
       /* the ring under it goes with the lock */
-      const low = sealed ? 0 : open ? 0.45 : 0.78; if (low) { const c = S.at(...U(540, 1106)); g.save(); g.globalCompositeOperation = "multiply"; g.translate(c[0], c[1]); g.scale(168 * w, 62 * w); const r = g.createRadialGradient(0, 0, 0, 0, 0, 1); r.addColorStop(0, `rgba(46,48,58,${low * S.fade})`); r.addColorStop(0.72, `rgba(58,60,70,${low * S.fade})`); r.addColorStop(1, "rgba(90,92,100,0)"); g.fillStyle = r; g.fillRect(-1, -1, 2, 2); g.restore(); }
+      const low = sealed ? 0 : open ? 0.45 : 0.78; if (low) { const c = S.at(...U(540, 1106)); g.save(); g.translate(c[0], c[1]); g.scale(168 * w, 62 * w); const r = g.createRadialGradient(0, 0, 0, 0, 0, 1); r.addColorStop(0, `rgba(18,21,28,${low * 0.86})`); r.addColorStop(0.72, `rgba(18,21,28,${low * 0.7})`); r.addColorStop(1, "rgba(18,21,28,0)"); g.fillStyle = r; g.fillRect(-1, -1, 2, 2); g.restore(); }
 
       /* the lid, risen: light standing up behind it, the lid itself, then the bright line where the two part. None of it falls on the canister's
          face, which looks away from it. */

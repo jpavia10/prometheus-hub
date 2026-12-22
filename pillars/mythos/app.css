@@ -14,7 +14,6 @@
 .my-fort-t i{font-style:normal;font-weight:600;background:#f0c987;color:#17120a;border-radius:14px;padding:13px 22px;min-height:48px}
 @media(max-width:620px){.my-fort img{aspect-ratio:1/1}.my-fort-t{padding:16px}}
 @media(prefers-reduced-motion:reduce){.my-fort img{transition:none}}
-.my-table .my-fort{display:none}
 
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .tab{background:rgba(12,18,32,.65);border:1px solid var(--line);border-radius:999px;color:var(--muted);padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
@@ -103,3 +102,23 @@ textarea.ta{width:100%;min-height:84px;background:rgba(10,16,28,.55);border:1px 
 /* V4.2: the entry a turn leads back to */
 .my-card.my-found .my-main{outline:2px solid #d4a25a;outline-offset:6px;border-radius:12px;transition:outline-color .6s}
 @media (prefers-reduced-motion:reduce){.my-card.my-found .my-main{transition:none}}
+
+/* ---------- the place (22 Dec 2026): the two games large under the painting; the desk in the same materials ---------- */
+.my-doors { display: grid; gap: 14px; margin: 0 0 30px; } .my-doors .my-fort { margin: 0; border-radius: 20px; border-color: var(--p-rim-2); background: #1a1530; box-shadow: 0 22px 44px -26px #000; }
+.my-doors .my-fort::after { background: linear-gradient(180deg, transparent 38%, rgba(7, 9, 20, .5) 64%, rgba(7, 9, 20, .92) 97%); }
+.my-doors .my-fort-t { padding: 14px 16px 16px; gap: 0 14px; } .my-doors .my-fort-t b { font: 400 29px/1.12 var(--p-serif); color: var(--p-cream); text-shadow: 0 2px 12px rgba(4, 6, 14, .8); }
+.my-doors .my-fort-t span { font-size: 14.5px; line-height: 1.4; color: #f0e6d2; } .my-doors .my-last { grid-column: 1 / -1; font: 500 14px var(--sans); font-style: normal; color: var(--p-gold); }
+.my-doors .my-fort-t i.place-go { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 14px; font: 600 16px var(--sans); color: #1d1405; background: linear-gradient(#f8dfab, #e6bd72); white-space: nowrap; align-self: end; }
+.my-doors .my-fort:active img { transform: scale(1.02); } .my-doors .my-fort:focus-visible { outline: 3px solid var(--p-gold); outline-offset: 3px; }
+@media (max-width: 859px) { .my-doors .my-fort img { aspect-ratio: 4 / 3; } }
+@media (min-width: 860px) { .my-doors { grid-template-columns: 1fr 1fr; gap: 22px; } .my-doors .my-fort img { aspect-ratio: 16 / 10; } .my-doors .my-fort-t { padding: 20px 22px; } .my-doors .my-fort-t b { font-size: 38px; } .my-doors .my-fort-t span { font-size: 16px; } }
+/* the painting stays alive while the table is open */
+body[data-place].my-table .shell > .pk-stage { display: block; }
+.my-ring { height: 300px; } .my-ring canvas { display: block; width: 100%; height: 300px; } .my-ring:has(.pk-inset-reads:not(:empty)) { height: auto; }
+body[data-place] #app :is(.pill, .my-ch, .my-tag, .my-act-name, .my-act-n, .my-node-t) { font-size: 13px; letter-spacing: 0; text-transform: none; } body[data-place] #app .pill { border-radius: 8px; padding: 3px 9px; }
+body[data-place] #app .my-title { font: 400 21px/1.3 var(--p-serif); color: var(--p-cream); } body[data-place] #app .my-year span { font: 400 26px var(--p-serif); letter-spacing: 0; color: var(--p-cream); } body[data-place] #app .my-md { font-size: 15.5px; font-weight: 500; }
+body[data-place] #my-pane-lore .btn, body[data-place] #my-pane-arcs .btn, body[data-place] #my-pane-motifs .btn { min-height: 44px; } body[data-place] #app .my-find input { min-height: 48px; border-color: var(--p-rim-2); border-radius: 14px; background: #08121a; color: var(--p-cream); }
+body[data-place] #app .my-acts { gap: 12px; } body[data-place] #app .my-act-empty { font-size: 14px; } body[data-place] #app .my-legend { gap: 6px; }
+/* once he has a town there, the door says when he was last in it instead of what it is */
+.my-doors .my-fort:has(.my-last) .my-fort-t > span { display: none; } .my-doors .my-fort:has(.my-last) .my-fort-t { grid-template-columns: 1fr auto; } .my-doors .my-fort:has(.my-last) .my-fort-t b { grid-column: 1; align-self: end; } .my-doors .my-fort:has(.my-last) .my-last { grid-column: 1; } .my-doors .my-fort:has(.my-last) .place-go { grid-column: 2; grid-row: 1 / span 2; }
+body[data-place] #app .my-actions, body[data-place] #app .my-beat-a { flex-wrap: wrap; gap: 8px; } body[data-place] #app :is(.my-actions, .my-beat-a) .btn { flex: 1 1 auto; padding: 0 12px; white-space: nowrap; font-size: 14px; } body[data-place] #app .sub { color: var(--p-soft); }
