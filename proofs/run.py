@@ -651,7 +651,7 @@ with sync_playwright() as p:
     p3.goto(f"{URL}pillars/piano/", wait_until="load"); p3.wait_for_selector(".pk-dock", timeout=15000); p3.wait_for_timeout(900)
     def shell(): return p3.evaluate("""() => { const panels = [...document.querySelectorAll('main > section.grid > .glass')]; return { crest: !!document.querySelector('.pk-hero .pk-crest svg'), tabs: document.querySelectorAll('main > .pk-tabs .tab').length,
       showing: panels.filter((x) => x.offsetParent !== null).map((x) => x.querySelector('h2').textContent.slice(0, 22)), core: (document.querySelector('.pk-dock .pk-core') || {}).href || '', steps: document.querySelectorAll('.pk-dock a.compass-step').length,
-      tall: document.documentElement.scrollHeight, wide: document.documentElement.scrollWidth }; }""")
+      tall: document.documentElement.scrollHeight - Math.round(document.querySelector('main').getBoundingClientRect().top + scrollY), wide: document.documentElement.scrollWidth }; }""")   # the sections under the painting and its shelves
     s1 = shell()
     p3.wait_for_function("document.querySelectorAll('main > .pk-tabs .tab').length >= 3")
     # The tab row is rebuilt when panel titles settle. A coordinate click can land on the button that was just replaced, so the handler never runs and a fixed sleep still sees the first section. Click the live third tab, then wait until that section is the one on screen.
@@ -659,7 +659,7 @@ with sync_playwright() as p:
     p3.wait_for_function("""(prev) => { const shown = [...document.querySelectorAll('main > section.grid > .glass')].filter((x) => x.offsetParent !== null); const title = shown[0] && shown[0].querySelector('h2') ? shown[0].querySelector('h2').textContent.slice(0, 22) : ''; return shown.length === 1 && title !== prev; }""", arg=s1["showing"][0], timeout=5000)
     s2 = shell()
     proof("PILLAR-1", "Every pillar's default shell: crest, sections from its own panels, a dock back to the core", s1["crest"] and s1["tabs"] >= 3 and len(s1["showing"]) == 1 and len(s2["showing"]) == 1 and s1["showing"] != s2["showing"] and s1["core"].endswith("/prometheus-hub/") | s1["core"].endswith(":8377/") and s1["steps"] >= 1 and s1["wide"] <= 384 and s1["tall"] < 2600,
-          f"Piano: {s1['tabs']} sections, showing {s1['showing']} then {s2['showing']}; page {s1['tall']} px tall at phone size (was 6,672); dock: core + {s1['steps']} neighbours"); c3.close()
+          f"Piano: {s1['tabs']} sections, showing {s1['showing']} then {s2['showing']}; sections {s1['tall']} px tall at phone size (was 6,672); crest {s1['crest']}; dock: core + {s1['steps']} neighbours"); c3.close()
 
     # PERF-1 (2026-11-20): a pillar at rest does no work it does not need. The kit's tab sync once re-triggered itself through its
     # own MutationObserver every frame (equal attribute and text writes still count as mutations), and the ambient field drew a
@@ -725,8 +725,10 @@ with sync_playwright() as p:
     proof("PILLAR-2", "Every pillar page runs without a script error, in every section", not dirty and len(local) >= 14, f"{len(local)} pages opened, {taps} sections tapped" + ("; errors: " + " | ".join(dirty) if dirty else ", no errors")); c4.close()
 
     # STAGE-1: all 19 active signature instruments must render. Kin's mixed instrument is explicitly suspended on its workspace candidate;\n    # its actual replacement navigation is tested independently below.
-    c7 = b.new_context(viewport={"width": 384, "height": 832}); bare = []; shown = []
+    c7 = b.new_context(viewport={"width": 384, "height": 832}); bare = []; shown = []; placed = []
     for pid in "kairos garage piano apollo hermes argus selling icarus odyssey bastion privacy records forge foundry observatory hearth sylade atlas aegis".split():
+        # a pillar laid out as a place (docs/architecture/PLACE.md) opens on its painting, not on this instrument: PLACE-1 proves it
+        if __import__("re").search(r"<body[^>]* data-place", (pathlib.Path(__file__).resolve().parents[1] / "pillars" / pid / "index.html").read_text(encoding="utf-8")): placed.append(pid); continue
         p7 = c7.new_page(); mine = []; p7.on("pageerror", lambda e, mine=mine: mine.append(str(e)[:100]))
         if MOCK: p7.route("https://jpavia10.github.io/**", lambda route, request: route.abort()); p7.route("https://api.weather.gov/**", lambda route, request: route.abort())
         p7.goto(f"{URL}pillars/{pid}/?still=1&today=2026-11-13", wait_until="load"); p7.wait_for_timeout(500)
@@ -735,7 +737,7 @@ with sync_playwright() as p:
         if not st or st["lit"] < 40 or st["reads"] < 3 or st["h"] <= 0 or not st["after"] or mine: bare.append(f"{pid}: {st} {mine[:1]}")
         else: shown.append(pid)
         p7.close()
-    proof("STAGE-1", "All active signature instruments render with live readouts; Kin mixed instrument intentionally suspended", not bare and len(shown) == 19, f"{len(shown)} of 19 active drawn: {', '.join(shown)}; Kin suspended, not visually accepted" + ("; missing: " + " | ".join(bare) if bare else ""))
+    proof("STAGE-1", "All active signature instruments render with live readouts; Kin mixed instrument intentionally suspended", not bare and len(shown) + len(placed) == 19, f"{len(shown)} of {19 - len(placed)} active drawn: {', '.join(shown)}; places, proven by PLACE-1: {', '.join(placed) or 'none'}; Kin suspended, not visually accepted" + ("; missing: " + " | ".join(bare) if bare else ""))
     # PLACE-1 (21 Dec 2026, docs/architecture/PLACE.md): every pillar laid out as a place opens on its painting with the painted object drawn
     # on it, one main button in reach on the first screen, stocked shelves on a clean device, nothing wider than the phone, no jump as it
     # loads. Then Calliope by touch: a page of the painted book turns to another book, the button opens it, and its place is kept.
