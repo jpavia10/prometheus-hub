@@ -1,0 +1,520 @@
+{
+ "pillar": "observatory",
+ "taken": "2026-12-22T09:54:18Z",
+ "sets": {
+  "before": {
+   "commit": "6a5dd7d987d9333838fc3d95bcb0ed6a388f6eab",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.31,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Observatory"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Observatory \u00b7 signals, with sources"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Subjects watched"
+       ],
+       [
+        "span.pk-cp-kicker",
+        11,
+        "Epistemic Radar \u00b7 Interactive Bayesian B"
+       ],
+       [
+        "span.pk-cp-live",
+        11,
+        "Example Calculator"
+       ],
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Example Prior %:"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "The Dome \u00b7 Canon"
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "Forecast Claim"
+       ],
+       [
+        "label.f",
+        10.5,
+        "Confidence (pct)"
+       ],
+       [
+        "button.btn.quiet",
+        12.5,
+        "Log Forecast"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Expor"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Foundry"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 2556
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.21,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Observatory"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Observatory \u00b7 signals, with sources"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Subjects watched"
+       ],
+       [
+        "span.pk-cp-kicker",
+        11,
+        "Epistemic Radar \u00b7 Interactive Bayesian B"
+       ],
+       [
+        "span.pk-cp-live",
+        11,
+        "Example Calculator"
+       ],
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Example Prior %:"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "The Dome \u00b7 Canon"
+       ],
+       [
+        "span.o-mag-k",
+        10,
+        "ideas"
+       ],
+       [
+        "span.o-quote-k",
+        10,
+        "Strongest thread"
+       ],
+       [
+        "button.btn.quiet",
+        12.5,
+        "Drop"
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "Add a subject"
+       ],
+       [
+        "span",
+        11,
+        "Live sky \u2014 external feed"
+       ],
+       [
+        "span.o-live-src",
+        11,
+        "hn.algolia.com"
+       ],
+       [
+        "button.btn.small",
+        12.5,
+        "All"
+       ],
+       [
+        "label.f",
+        10.5,
+        "SubjectAIinventionautomationpolicysociet"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Expor"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Foundry"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "input.pk-cp-range",
+        1017,
+        40,
+        "Prior probability percentage"
+       ],
+       [
+        "button#pk-tab-0.tab",
+        119,
+        40,
+        "Dome \u00b7 Canon"
+       ],
+       [
+        "button#pk-tab-1.tab",
+        180,
+        40,
+        "Subjects \u00b7 Canon read\u2026"
+       ],
+       [
+        "button#pk-tab-2.tab",
+        138,
+        40,
+        "Live Sky \u00b7 Signals"
+       ],
+       [
+        "button#pk-tab-3.tab",
+        118,
+        40,
+        "Observations"
+       ],
+       [
+        "button#pk-tab-4.tab",
+        169,
+        40,
+        "Five official account\u2026"
+       ],
+       [
+        "button#pk-tab-5.tab",
+        179,
+        40,
+        "Each subject's schedu\u2026"
+       ],
+       [
+        "button#pk-tab-6.tab",
+        182,
+        40,
+        "40 terms across the 8\u2026"
+       ],
+       [
+        "button#pk-tab-7.tab",
+        181,
+        40,
+        "15 developments of th\u2026"
+       ],
+       [
+        "button#pk-tab-8.tab",
+        146,
+        40,
+        "Each feed's terms"
+       ],
+       [
+        "button#pk-tab-9.tab",
+        170,
+        40,
+        "Official feeds for ev\u2026"
+       ],
+       [
+        "button#pk-tab-10.tab",
+        178,
+        40,
+        "Official data endpoin\u2026"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "button.btn.quiet",
+        56,
+        34,
+        "Drop"
+       ],
+       [
+        "button.btn.small",
+        43,
+        34,
+        "All"
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 18117
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "f77493117d576ce0cdc666894e200e8deef07c14",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-star.png",
+      "phone-05-scanned.png",
+      "phone-06-noted.png"
+     ],
+     "errors": [],
+     "load_s": 0.29,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3046
+     },
+     "star": {
+      "sel": "t-automation",
+      "card": {
+       "kicker": "8 subjects in the sky",
+       "title": "Scan the sky for headlines",
+       "go": "Scan now"
+      }
+     },
+     "scanning": {
+      "kicker": "automation \u00b7 6 headlines \u00b7 unverified",
+      "title": "Show HN: Ursa Agent \u2013 a free task scheduler for Windows",
+      "go": "Note it"
+     },
+     "scanned": {
+      "state": "idle",
+      "error": null,
+      "signals": 48,
+      "card": {
+       "kicker": "automation \u00b7 6 headlines \u00b7 unverified",
+       "title": "Show HN: Ursa Agent \u2013 a free task scheduler for Windows",
+       "go": "Note it"
+      }
+     },
+     "form": {
+      "text": "Show HN: Ursa Agent \u2013 a free task scheduler for Windows",
+      "url": "https://confound-it.com/ursa",
+      "kind": "opinion"
+     },
+     "notes": 1
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-star.png",
+      "desktop-05-scanned.png",
+      "desktop-06-noted.png"
+     ],
+     "errors": [],
+     "load_s": 0.4,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        896,
+        40,
+        "Prior probability percentage"
+       ]
+      ],
+      "wide": 1440,
+      "high": 19258
+     },
+     "star": {
+      "sel": "t-automation",
+      "card": {
+       "kicker": "8 subjects in the sky",
+       "title": "Scan the sky for headlines",
+       "go": "Scan now"
+      }
+     },
+     "scanning": {
+      "kicker": "automation \u00b7 6 headlines \u00b7 unverified",
+      "title": "Show HN: Ursa Agent \u2013 a free task scheduler for Windows",
+      "go": "Note it"
+     },
+     "scanned": {
+      "state": "idle",
+      "error": null,
+      "signals": 48,
+      "card": {
+       "kicker": "automation \u00b7 6 headlines \u00b7 unverified",
+       "title": "Show HN: Ursa Agent \u2013 a free task scheduler for Windows",
+       "go": "Note it"
+      }
+     },
+     "form": {
+      "text": "Show HN: Ursa Agent \u2013 a free task scheduler for Windows",
+      "url": "https://confound-it.com/ursa",
+      "kind": "opinion"
+     },
+     "notes": 1
+    }
+   ]
+  }
+ }
+}
