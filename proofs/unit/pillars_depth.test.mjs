@@ -663,7 +663,7 @@ test("garage: preserves DOM IDs & calc math, estimates trips (EPA + logged MPG),
   assert.equal(syncBtns.length, 3);
   const tireSyncBtn = syncBtns.find((b) => b.dataset.sync === "svc-tire");
   assert.ok(tireSyncBtn, "Sync to Kairos button exists on tire row");
-  assert.equal(tireSyncBtn.textContent, "Sync to Kairos");
+  assert.equal(tireSyncBtn.textContent, "Add to calendar");   // plain words, 22 Dec 2026 (second room)
   tireSyncBtn.click();
 
   // the deadline names its record (docs/architecture/RECORDS.md), so Kairos and the hub can open the exact schedule item

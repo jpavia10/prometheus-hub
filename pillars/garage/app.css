@@ -119,3 +119,47 @@ body[data-place] #g-dossier-preview { font-size: 13px !important; }
 body[data-place] :is(.btn.small, .btn.quiet, #app select, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn) { min-height: 44px; }
 body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
 .g-stage-frame canvas { display: block; width: 100%; height: 300px; border-radius: 14px; background: radial-gradient(ellipse at 50% 30%, #12303a, #05080b 72%); }
+
+/* ---- The second room (22 Dec 2026): the logbook is a card in the painting's night, the fewest fields first, the rest under More ---- */
+body[data-place] .g-book { padding: 20px 18px 18px; border: 1px solid var(--p-rim-2, rgba(219,190,131,.55)); border-radius: 18px; color: var(--p-cream, #fbf1dd);
+  background: radial-gradient(120% 70% at 85% 0%, rgba(110, 240, 230, .10), transparent 60%), var(--p-panel, rgba(13,25,34,.94));
+  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 236, 200, .08); }
+body[data-place] .g-book > h2 { font-size: 26px; margin-bottom: 12px; }
+body[data-place] .g-logform { grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+body[data-place] .g-logform label.f { font: 500 14px var(--sans); letter-spacing: 0; text-transform: none; color: var(--p-soft, #cfc6b4); }
+body[data-place] .g-logform :is(input, select) { width: 100%; box-sizing: border-box; min-height: 48px; font-size: 16px; }
+body[data-place] .g-logform input[type="date"] { min-width: 0; max-width: 100%; }
+body[data-place] .g-logform select { font-family: var(--p-serif, Georgia, serif); font-size: 17px; color: var(--p-cream, #fbf1dd); }
+.g-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 4px; border-radius: 14px; background: rgba(5, 7, 14, .45); border: 1px solid var(--p-rim, rgba(219,190,131,.3)); }
+.g-pick-b { min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--p-soft, #cfc6b4); font: 400 17px var(--p-serif, Georgia, serif); cursor: pointer; }
+.g-pick-b[aria-pressed="true"] { background: linear-gradient(#f8dfab, #e6bd72); color: #1d1405; font-weight: 600; }
+.g-pick-b:focus-visible { outline: 2px solid var(--p-gold, #f4d494); outline-offset: 2px; }
+body[data-place] .g-logform .g-save { grid-column: 1 / -1; min-height: 52px; border: 0; border-radius: 14px; font: 600 17px var(--sans); color: #1d1405;
+  background: linear-gradient(#f8dfab, #e6bd72); box-shadow: 0 10px 24px -14px rgba(244, 212, 148, .9), inset 0 1px 0 rgba(255, 255, 255, .6); }
+body[data-place] .g-more > summary { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font: 500 15px var(--sans); color: var(--p-gold, #f4d494); }
+body[data-place] .g-more > summary::-webkit-details-marker { display: none; }
+body[data-place] .g-more > summary::before { content: "›"; display: inline-block; width: 14px; font-size: 20px; line-height: 1; transition: transform .2s; }
+body[data-place] .g-more[open] > summary::before { transform: rotate(90deg); }
+.g-more-in { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; padding-top: 6px; }
+.g-more-in .wide { grid-column: 1 / -1; }
+.g-just { margin: 16px 0 0; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(244, 212, 148, .45); background: rgba(244, 212, 148, .09); display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.g-just[hidden] { display: none; }
+.g-just p { margin: 0; flex: 1 1 200px; font: italic 400 17px/1.4 var(--p-serif, Georgia, serif); color: var(--p-cream, #fbf1dd); }
+.g-just p b { font-style: normal; color: var(--p-gold, #f4d494); font-weight: 600; }
+.g-booktitle { margin: 22px 0 6px; font: 400 19px var(--p-serif, Georgia, serif); color: var(--p-cream, #fbf1dd); letter-spacing: 0; text-transform: none; }
+body[data-place] #g-history .kv { align-items: flex-start; padding: 10px 0; font-size: 14.5px; }
+.g-h-what { display: block; font: 400 17px/1.35 var(--p-serif, Georgia, serif); color: var(--p-cream, #fbf1dd); font-weight: 400; }
+
+/* What's due: one column on a phone, so a long name or the manual's line never sits in a narrow column beside the buttons */
+.svc-detail { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--p-soft, #cfc6b4); }
+body[data-place] .g-due-lede { margin: 0 0 12px; font-size: 14px; }
+body[data-place] #g-services .kv.svc .row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 700px) {
+  body[data-place] #g-services .kv.svc { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 14px 14px 16px; }
+  body[data-place] #g-services .kv.svc .svc-int { grid-column: 1; grid-row: auto; text-align: left; white-space: normal; }
+  body[data-place] #g-services .kv.svc .row-actions { grid-column: 1; grid-row: auto; }
+  body[data-place] #g-services .kv.svc .row-actions .btn { flex: 1 1 auto; }
+}
+body[data-place] .g-rest { margin-top: 4px; }
+body[data-place] .g-sched { margin-top: 14px; border-top: 1px solid var(--p-rim, rgba(219,190,131,.3)); padding-top: 4px; }
+body[data-place] .g-sched[open] > :not(summary) { margin-top: 10px; }

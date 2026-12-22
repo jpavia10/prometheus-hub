@@ -206,36 +206,32 @@
         <div class="stage-frame"><canvas id="g-3d" aria-label="Interactive 3D model of the active vehicle"></canvas></div>
         <p class="note" id="g-3d-cap" style="margin-top:8px"></p>
         <div id="g-plate"></div>
-        <p class="note">Each vehicle keeps its own odometer, service list, fuel log and paperwork on this device. The Sorento's records are exactly where they always were.</p>
+        <p class="note">Each one keeps its own miles, services, fuel and paperwork on this device.</p>
       </div>
-      <div class="glass span-6"><h2>Odometer &amp; economy</h2>
-        <div id="g-odo-plate"></div>
-        <form class="form" id="g-odo">
-          <label class="f">Name on this device<input name="vehicle" maxlength="40" placeholder="Vehicle"></label>
-          <label class="f">Current odometer (mi)<input name="odometer" type="number" min="0" step="1"></label>
-          <label class="f">As of<input name="date" type="date"></label>
-          <button class="btn" type="submit">Update</button>
+      <div class="glass span-6 g-book"><h2>Log a service</h2>
+        <form class="form g-logform" id="g-log">
+          <div class="g-pick wide" role="group" aria-label="Which one" id="g-log-veh"></div>
+          <label class="f wide">What you did<select name="service" id="g-log-sel"></select></label>
+          <label class="f">Date<input name="date" type="date" required></label>
+          <label class="f">Odometer (miles)<input name="odometer" type="number" inputmode="numeric" min="0" required placeholder="Miles on the clock"></label>
+          <details class="g-more wide"><summary>More: cost, shop, notes</summary>
+            <div class="g-more-in">
+              <label class="f">Cost $<input name="cost" type="number" inputmode="decimal" step="0.01" min="0"></label>
+              <label class="f">Shop<input name="shop" maxlength="60" placeholder="Who did it"></label>
+              <label class="f wide">Notes<input name="notes" maxlength="160"></label>
+            </div>
+          </details>
+          <button class="btn g-save" type="submit">Save to the logbook</button>
         </form>
-        <div id="g-fuel-sum" style="margin-top:10px"></div>
+        <div id="g-just" class="g-just" hidden aria-live="polite"></div>
+        <h3 class="g-booktitle">Your logbook</h3>
+        <div id="g-history"></div>
       </div>
 
-      <div class="glass lit span-6"><h2>Trip cost</h2>
-        <form class="form" id="g-trip">
-          <label class="f">Distance preset<select id="g-route">
-            <option value="84">Round trip · 84 mi</option>
-            <option value="116">Round trip · 116 mi</option>
-            <option value="28">Round trip · 28 mi</option>
-            <option value="custom">Custom round-trip miles</option>
-          </select></label>
-          <label class="f">Round-trip miles<input id="g-trip-mi" type="number" min="1" value="84"></label>
-          <label class="f">Gas price ($/gal, fallback)<input id="g-gas-price" type="number" step="0.01" min="1" value="4.65"></label>
-        </form>
-        <div id="g-trip-out" style="margin-top:8px"></div>
-      </div>
-
-      <div class="glass span-12 board-panel"><h2>Factory Recalls & Winter Pass</h2><div id="g-recalls"></div><div id="g-chain"></div></div>
-      <div class="glass span-12 board-panel"><h2 id="g-maint-title">Maintenance</h2><div id="g-services"></div>
-        <p class="note" id="g-maint-note"></p>
+      <div class="glass span-12 board-panel g-due"><h2 id="g-maint-title">What's due</h2>
+        <p class="note g-due-lede" id="g-maint-note"></p>
+        <div id="g-services"></div>
+        <details class="g-more g-sched"><summary>Change the schedule</summary>
         <div id="g-specs" style="margin-bottom:10px"></div>
         ${KIA ? `<div class="row-actions" id="g-kia-btns" style="margin-bottom:10px"><button class="btn quiet small" id="g-kia-severe" type="button">Load Kia severe schedule</button><button class="btn quiet small" id="g-kia-normal" type="button">Load Kia normal schedule</button></div>` : ""}
         <div class="row-actions" id="g-mt07-btns" style="margin-bottom:10px" hidden><button class="btn quiet small" id="g-mt07-load" type="button">Reload Yamaha factory schedule</button></div>
@@ -245,47 +241,63 @@
           <label class="f">Every (months)<input name="months" type="number" min="0"></label>
           <button class="btn" type="submit">Add</button>
         </form>
+        </details>
       </div>
 
-      <div class="glass span-6"><h2>Log a service</h2>
-        <form class="form" id="g-log">
-          <label class="f wide">Service<select name="service" id="g-log-sel"></select></label>
-          <label class="f">Date<input name="date" type="date" required></label>
-          <label class="f">Odometer<input name="odometer" type="number" min="0" required></label>
-          <label class="f">Cost $<input name="cost" type="number" step="0.01" min="0"></label>
-          <label class="f wide">Notes<input name="notes" maxlength="160"></label>
-          <button class="btn" type="submit">Log it</button>
+      <div class="glass span-6"><h2>Miles and MPG</h2>
+        <div id="g-odo-plate"></div>
+        <form class="form" id="g-odo">
+          <label class="f">Its name<input name="vehicle" maxlength="40" placeholder="Vehicle"></label>
+          <label class="f">Current odometer (mi)<input name="odometer" type="number" min="0" step="1"></label>
+          <label class="f">As of<input name="date" type="date"></label>
+          <button class="btn" type="submit">Update</button>
         </form>
-        <div id="g-history" style="margin-top:10px"></div>
+        <div id="g-fuel-sum" style="margin-top:10px"></div>
       </div>
 
-      <div class="glass span-6"><h2>Fuel Log (Optional Money Bus Sync)</h2>
+      <div class="glass lit span-6"><h2>Trip cost</h2>
+        <form class="form" id="g-trip">
+          <label class="f">Distance<select id="g-route">
+            <option value="84">Round trip · 84 mi</option>
+            <option value="116">Round trip · 116 mi</option>
+            <option value="28">Round trip · 28 mi</option>
+            <option value="custom">Custom round-trip miles</option>
+          </select></label>
+          <label class="f">Round-trip miles<input id="g-trip-mi" type="number" min="1" value="84"></label>
+          <label class="f">Gas price ($ a gallon)<input id="g-gas-price" type="number" step="0.01" min="1" value="4.65"></label>
+        </form>
+        <div id="g-trip-out" style="margin-top:8px"></div>
+      </div>
+
+      <div class="glass span-12 board-panel"><h2>Recalls and chains</h2><div id="g-recalls"></div><div id="g-chain"></div></div>
+
+      <div class="glass span-6"><h2>Fuel</h2>
         <form class="form" id="g-fuel">
           <label class="f">Date<input name="date" type="date" required></label>
           <label class="f">Odometer<input name="odometer" type="number" min="0" required></label>
           <label class="f">Gallons<input name="gallons" type="number" step="0.001" min="0" required></label>
           <label class="f">Total cost $<input name="cost" type="number" step="0.01" min="0" required></label>
-          <label class="f wide"><input type="checkbox" name="toBus" checked> Publish fuel cost to shared Money Bus</label>
+          <label class="f wide"><input type="checkbox" name="toBus" checked> Count the cost in your spending</label>
           <button class="btn" type="submit">Add fill</button>
         </form>
         <div id="g-fills" style="margin-top:10px"></div>
       </div>
 
-      <div class="glass lit span-6"><h2>CA DMV, Insurance &amp; Winter Paperwork Radar</h2>
-        <p class="sub">Track TX&rarr;CA DMV registration, smog, auto insurance renewal, and Big Bear winter tire/chain inspection. Auto-publishes due dates to Kairos.</p>
+      <div class="glass lit span-6"><h2>Paperwork</h2>
+        <p class="sub">Registration, smog, insurance renewal, chain checks: each due date goes on your calendar.</p>
         <form class="form" id="g-paper-form">
-          <label class="f wide">Compliance / Paperwork Item<input name="title" required maxlength="90" placeholder="CA DMV Registration, Auto Policy Renewal, Tire Chain Check"></label>
-          <label class="f">Due Date<input name="due" type="date" required></label>
+          <label class="f wide">What it is<input name="title" required maxlength="90" placeholder="Registration renewal"></label>
+          <label class="f">Due<input name="due" type="date" required></label>
           <label class="f">Type<select name="kind"><option value="dmv">CA DMV / Title</option><option value="insurance">Insurance</option><option value="winter">Mountain / Winter Prep</option><option value="warranty">Warranty</option></select></label>
-          <button class="btn small" type="submit">Track &amp; Sync</button>
+          <button class="btn small" type="submit">Track it</button>
         </form>
         <div id="g-paper-list" style="margin-top:10px"></div>
       </div>
 
-      <div class="glass span-6"><h2>Resale dossier</h2>
-        <p class="sub">Compile odometer, verified MPG &amp; cost-per-mile, completed service receipts, and open factory intervals into a clean buyer-ready dossier.</p>
+      <div class="glass span-6"><h2>For a buyer</h2>
+        <p class="sub">Your miles, measured MPG, every service you logged and the recalls, on one page you can hand to a buyer.</p>
         <div class="row-actions" style="margin-top:8px">
-          <button class="btn" id="g-dossier-btn" type="button">Export Resale Dossier (.txt)</button>
+          <button class="btn" id="g-dossier-btn" type="button">Save the buyer's summary</button>
         </div>
         <pre id="g-dossier-preview" style="margin-top:10px;padding:10px;border-radius:10px;background:rgba(5,8,16,0.65);border:1px solid rgba(255,255,255,0.08);font-size:11.5px;white-space:pre-wrap;max-height:175px;overflow:auto"></pre>
       </div>
@@ -326,30 +338,34 @@
     </div>`;
     $("#g-odo-plate").innerHTML = `<div class="odo-read"><span class="odo-v">${num(odo())}</span><span class="odo-u">mi on the clock</span></div><div class="odo-name">${esc(vehicleName())} · this device's record</div>`;
     const isBike = vNow.key === "mt07";
-    $("#g-maint-title").textContent = isBike ? "Maintenance (Yamaha Factory Schedule)" : "Maintenance (Severe Mountain Schedule)";
     $("#g-maint-note").textContent = isBike
-      ? "Intervals from the 2021 MT-07 owner's manual (BAT-28199-10) periodic charts — US chart. Logging a service resets both clocks and republishes the due date."
-      : "Intervals from the hybrid SUV maintenance table (severe mountain-road schedule, or the normal table). Logging a service resets both clocks and republishes the due date.";
+      ? "Soonest first, from Yamaha's chart in the 2021 MT-07 manual (BAT-28199-10). Whichever comes first, the date or the miles. Logging one starts both clocks again."
+      : "Soonest first, from Kia's schedule for the Sorento (the severe one for mountain roads, unless you changed it). Whichever comes first, the date or the miles. Logging one starts both clocks again."
     const kb = $("#g-kia-btns"); if (kb) kb.hidden = isBike;
     const mb = $("#g-mt07-btns"); if (mb) mb.hidden = !isBike;
     $("#g-specs").innerHTML = isBike && MT07 ? `<div class="spec-sheet">${MT07.specs.map((s) => { const i = s.indexOf(":"); const k = i > 0 ? s.slice(0, i) : "Spec"; const v = i > 0 ? s.slice(i + 1).trim() : s; return `<div class="spec-row"><span class="spec-k">${esc(k)}</span><span class="spec-v">${esc(v)}</span></div>`; }).join("")}</div>` : "";
     $("#g-odo").odometer.value = odo() || ""; $("#g-odo").date.value = day(); $("#g-odo").vehicle.value = S.get(K("vehicle"), null)?.name || "";
     const svcs = S.get(K("services"), []);
-    $("#g-services").innerHTML = svcs.map((it) => {
+    /* soonest first, so the rows that matter are on top; past the first six the rest fold away (a phone screen or two, not five) */
+    const order = new Map(nextDueServices(now).map((d, i) => [d.id, i])), sorted = svcs.slice().sort((x, y) => (order.get(x.id) ?? 1e9) - (order.get(y.id) ?? 1e9));
+    const WORD = { overdue: "overdue", "due soon": "due soon", ok: "on track", unknown: "no record yet", done: "done" };
+    const rowOf = (it) => {
       const st = g.dueStatus(it, lastFor(it), now);
       if (st.dueDate && st.state !== "unknown") publishDue(pb, it, st.dueDate);
       const nd = needsFor(it);
-      const nextDueDate = computeNextDueDate(it, st, now.date);
       const cls = st.state === "overdue" ? "over" : st.state === "due soon" ? "soon" : "";
+      const last = lastFor(it);
       const detail = st.state === "unknown"
-        ? (nextDueDate ? `no service logged yet · est. next ${nextDueDate}` : "no service logged yet")
-        : st.state === "done" ? "done once, does not repeat" : `due ${st.dueDate || ""}${st.dueMiles ? ` / ${num(st.dueMiles)} mi` : ""} · ${st.milesLeft != null ? num(st.milesLeft) + " mi left" : ""}${st.daysLeft != null ? ` · ${st.daysLeft} days` : ""}`;
-      const interval = g.isOnce && g.isOnce(it) ? "once" : (it.miles || it.months) ? `every ${it.miles ? num(it.miles) + " mi" : ""}${it.miles && it.months ? " / " : ""}${it.months ? it.months + " mo" : ""}` : "—";
-      return `<div class="kv svc ${cls}" data-rec="${esc(recRef("schedule", it.id))}"><span class="svc-main"><span class="svc-name">${esc(it.name)}</span> <span class="pill ${cls}">${st.state}</span><br><span class="stat-s">${detail}</span></span>
+        ? "No record of the last one yet. Log it and this says when the next is due."
+        : st.state === "done" ? `Done once${last ? " on " + last.date : ""}; it does not repeat.` : [st.dueDate ? `Due by ${st.dueDate}` : null, st.dueMiles ? `or at ${num(st.dueMiles)} mi` : null].filter(Boolean).join(" ") + "." + [st.milesLeft != null ? (st.milesLeft <= 0 ? ` ${num(-st.milesLeft)} mi over` : ` ${num(st.milesLeft)} mi to go`) : "", st.daysLeft != null ? (st.daysLeft <= 0 ? `, ${-st.daysLeft} days late` : `, ${st.daysLeft} days left`) : ""].join("") + (last ? ` Last done ${last.date} at ${num(last.odometer)} mi.` : "");
+      const interval = g.isOnce && g.isOnce(it) ? "Once" : (it.miles || it.months) ? `Every ${it.miles ? num(it.miles) + " mi" : ""}${it.miles && it.months ? " or " : ""}${it.months ? it.months + " months" : ""}` : "No interval set";
+      return `<div class="kv svc ${cls}" data-rec="${esc(recRef("schedule", it.id))}"><span class="svc-main"><span class="svc-name">${esc(it.name)}</span> <span class="pill ${cls}">${WORD[st.state] || st.state}</span><span class="svc-detail">${detail}</span></span>
         <span class="svc-int">${interval}</span>
-        <span class="row-actions"><button class="btn quiet small" data-sync="${esc(it.id)}" type="button">Sync to Kairos</button><button class="btn quiet small" data-edit="${esc(it.id)}" type="button">Edit interval</button></span>${nd ? `
+        <span class="row-actions"><button class="btn quiet small" data-logit="${esc(it.id)}" type="button">Log it</button><button class="btn quiet small" data-sync="${esc(it.id)}" type="button">Add to calendar</button><button class="btn quiet small" data-edit="${esc(it.id)}" type="button">Change how often</button></span>${nd ? `
         <span class="svc-needs"><b>Needs</b> ${esc(nd.text)} <i>${esc(nd.src)}</i></span>` : ""}</div>`;
-    }).join("") || `<p class="empty">No services defined.</p>`;
+    };
+    const SHOW = 6, head = sorted.slice(0, SHOW).map(rowOf).join(""), rest = sorted.slice(SHOW);
+    $("#g-services").innerHTML = (head + (rest.length ? `<details class="g-more g-rest"><summary>Show the other ${rest.length}</summary>${rest.map(rowOf).join("")}</details>` : "")) || `<p class="empty">No services on the schedule yet. Add one under Change the schedule.</p>`;
     // an item that left the schedule (a factory schedule was loaded, or it was removed) no longer has an obligation
     if (pb && pb.deadlines) { const live = new Set(svcs.map((it) => recRef("schedule", it.id))), pre = "garage/" + coll("schedule") + "/";
       for (const r of pb.deadlines.list()) if (r.source === "garage" && typeof r.ref === "string" && r.ref.startsWith(pre) && !live.has(r.ref)) pb.deadlines.unpublish("garage", r.ref); }
@@ -359,14 +375,14 @@
       const st = g.dueStatus(it, lastFor(it), now);
       const nextDueDate = computeNextDueDate(it, st, now.date);
       if (!nextDueDate) {
-        toast("No due date yet — log this service or set a month interval first");
+        toast("No due date yet: log the last one first, or give it a number of months");
         return;
       }
       const title = vehicleName() + ": " + it.name;
       const bus = getPB();
       publishDue(bus, it, nextDueDate);
       if (bus && bus.events) bus.events.publish({ type: "deadline:garage", pillar: "garage", title });
-      toast(`Synced "${it.name}" (${nextDueDate}) to Kairos`);
+      toast(`Synced to your calendar: ${it.name}, ${nextDueDate}`);
     }));
 
     $("#g-services").querySelectorAll("[data-edit]").forEach((b) => (b.onclick = () => {
@@ -376,14 +392,23 @@
       it.miles = mi ? +mi : null; it.months = mo ? +mo : null; S.set(K("services"), svcs); paint();
     }));
 
-    $("#g-log-sel").innerHTML = svcs.map((it) => `<option value="${esc(it.id)}">${esc(it.name)}</option>`).join("");
+    $("#g-services").querySelectorAll("[data-logit]").forEach((b) => (b.onclick = () => pickToLog(b.dataset.logit)));
+
+    /* the logbook form: which one (the same switch as the bay), what you did with what's due on top, the date, the miles */
+    $("#g-log-veh").innerHTML = VEHICLES.map((v) => `<button type="button" class="g-pick-b" data-pick="${v.key}" aria-pressed="${v.key === vNow.key}">${esc(v.key === "mt07" ? "MT-07" : "Sorento")}</button>`).join("");
+    $("#g-log-veh").querySelectorAll("[data-pick]").forEach((b) => (b.onclick = () => choose(b.dataset.pick)));
+    const sel = $("#g-log-sel"), was = sel.value, ranked = nextDueServices(now);
+    const GROUPS = [["Due now", (d) => d.state === "overdue" || d.state === "due soon"], ["Coming up", (d) => d.state === "ok"], ["No record yet", (d) => d.state === "unknown"], ["Done once", (d) => d.state === "done"]];
+    sel.innerHTML = GROUPS.map(([lab, f]) => { const L = ranked.filter(f); return L.length ? `<optgroup label="${lab}">${L.map((d) => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join("")}</optgroup>` : ""; }).join("");
+    if (was && svcs.some((x) => x.id === was)) sel.value = was;
+    const fo = $("#g-log").odometer; if (!fo.value || fo.dataset.auto === fo.value) { fo.value = odo() ? String(odo()) : ""; fo.dataset.auto = fo.value; }
     const hist = S.list(K("history")).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10);
     /* Each logged service shows the receipt filed for it in Records (a link, read live), or offers to file one there. */
     const receiptOf = (x) => (window.PLinks ? PLinks.forRecord("garage", x.id).filter((l) => l.kind === "receipt" && l.fromId === x.id && l.review !== "rejected").map((l) => PLinks.resolve(l)).filter((r) => r && r.to && r.to.found) : []);
     $("#g-history").innerHTML = hist.map((x) => { const rc = receiptOf(x);
-      return `<div class="kv svc-done" data-rec="${esc(recRef("service", x.id))}"><span>${x.date} · ${esc(x.service)} @ ${num(x.odometer)} mi${rc.length
+      return `<div class="kv svc-done" data-rec="${esc(recRef("service", x.id))}"><span><b class="g-h-what">${esc(x.service)}</b> ${x.date} · ${num(x.odometer)} mi${x.shop ? " · " + esc(x.shop) : ""}${rc.length
         ? `<br><a class="stat-s svc-receipt" href="../records/#rec=${encodeURIComponent(rc[0].to.ref)}">Receipt: ${esc(rc[0].to.title)} · Records</a>`
-        : window.PLinks ? `<br><button class="btn quiet small" type="button" data-receipt="${esc(x.id)}">File the receipt in Records</button>` : ""}</span><b>${x.cost ? money(x.cost) : ""}</b></div>`; }).join("") || `<p class="empty">No services logged yet.</p>`;
+        : window.PLinks ? `<br><button class="btn quiet small" type="button" data-receipt="${esc(x.id)}">File the receipt in Records</button>` : ""}</span><b>${x.cost ? money(x.cost) : ""}</b></div>`; }).join("") || `<p class="empty">Nothing logged on this one yet. What you save above lands here.</p>`;
     $("#g-history").querySelectorAll("[data-receipt]").forEach((b) => (b.onclick = () => {
       const x = S.list(K("history")).find((r) => r.id === b.dataset.receipt); if (!x) return;
       const from = recRef("service", x.id);
@@ -399,7 +424,7 @@
     $("#g-fills").innerHTML = fills.slice(0, 10).map((x) => `<div class="kv"><span>${x.date} · ${num(x.odometer)} mi · ${num(x.gallons, 2)} gal${x.busLogged ? " · on bus" : ""}</span><b>${money(x.cost)}</b></div>`).join("") || `<p class="empty">No fills logged yet.</p>`;
     paintTrip();
     // a record opened from a link stays marked through a repaint (the row is rebuilt each paint)
-    if (hit.ref && Date.now() < hit.until) { const n = [...document.querySelectorAll("[data-rec]")].find((x) => x.dataset.rec === hit.ref); if (n) n.classList.add("pk-hit"); }
+    if (hit.ref && Date.now() < hit.until) { const n = [...document.querySelectorAll("[data-rec]")].find((x) => x.dataset.rec === hit.ref); if (n) n.classList.add("pk-hit"); }    paintJust();
   }
 
   $("#g-route").addEventListener("change", (e) => { if (e.target.value !== "custom") { $("#g-trip-mi").value = e.target.value; paintTrip(); } });
@@ -415,6 +440,29 @@
   $("#g-addsvc").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target; const svcs = S.get(K("services"), []);
     svcs.push({ id: Math.random().toString(36).slice(2, 8), name: f.name.value.trim(), miles: f.miles.value ? +f.miles.value : null, months: f.months.value ? +f.months.value : null });
     S.set(K("services"), svcs); f.reset(); paint(); });
+  /* Log a service (22 Dec 2026, the second room): the row is saved, the odometer moves on, the cost goes to your spending; then the room
+     above shows it (the card names it, the vehicle's label says what is next) and one Undo puts back exactly what was there before. */
+  let just = null;
+  function pickToLog(id) { const f = $("#g-log"); if (id && [...f.service.options].some((o) => o.value === id)) f.service.value = id; if (PK.reveal) PK.reveal(f); else f.scrollIntoView({ block: "start" }); }
+  function undoLog() {
+    const j = just; if (!j) return false; just = null;
+    S.remove(j.pre + "history", j.id);
+    if ((+S.get(j.pre + "odometer", 0) || 0) === j.odometer) S.set(j.pre + "odometer", j.prevOdo);
+    const pb = getPB();
+    if (pb && j.moneyId && pb.money) pb.money.remove(j.moneyId);
+    if (pb && pb.deadlines && j.ref) { if (j.deadline) pb.deadlines.publish(j.deadline); else pb.deadlines.unpublish("garage", j.ref); }
+    paint(); paintPaperworkAndDossier(); toast("Taken out of the logbook");
+    try { window.dispatchEvent(new CustomEvent("garage:logged", { detail: null })); } catch (_) { /* fine */ }
+    return true;
+  }
+  function paintJust() {
+    const box = $("#g-just"); if (!box) return;
+    if (!just || just.key !== veh().key) { box.hidden = true; box.innerHTML = ""; return; }
+    const d = nextDueServices().find((x) => x.id === just.scheduleId) || null, nx = d && d.state !== "unknown" && d.state !== "done" ? [d.dueDate ? "by " + d.dueDate : null, d.dueMiles ? "at " + num(d.dueMiles) + " mi" : null].filter(Boolean).join(" or ") : "";
+    box.hidden = false;
+    box.innerHTML = `<p><b>Saved:</b> ${esc(just.service)}, ${esc(just.date)}, ${num(just.odometer)} mi.${nx ? ` Next one ${esc(nx)}.` : d && d.state === "done" ? " It does not repeat." : ""}</p><button class="btn quiet small" type="button" id="g-just-undo">Undo</button>`;
+    $("#g-just-undo").onclick = undoLog;
+  }
   $("#g-log").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target;
     const it = S.get(K("services"), []).find((x) => x.id === f.service.value) || { id: null, name: f.service.value };
     // Muse's phone walk (HUB-MUS, 11 Dec 2026): a future date moved the obligation silently, and an identical log was taken twice
@@ -422,10 +470,18 @@
     if (f.date.value && f.date.value > todayStr && !confirm(`${f.date.value} is in the future. Log it anyway? The next due date will count from it.`)) return;
     if (S.get(K("history"), []).some((h) => h.service === it.name && h.date === f.date.value && (+h.odometer || 0) === (+f.odometer.value || 0))
         && !confirm(`${it.name} on ${f.date.value} at ${(+f.odometer.value || 0).toLocaleString()} mi is already logged. Log another?`)) return;
-    S.add(K("history"), { service: it.name, ...(it.id ? { scheduleId: it.id } : {}), date: f.date.value, odometer: +f.odometer.value || 0, cost: +f.cost.value || 0, notes: f.notes.value.trim() });
+    const pb = getPB(), ref = it.id ? recRef("schedule", it.id) : null, prev = pb && pb.deadlines && ref ? pb.deadlines.list().find((r) => r.source === "garage" && r.ref === ref) || null : null;
+    const prevOdo = S.get(K("odometer"), 0), shop = f.shop ? f.shop.value.trim() : "";
+    const rec = S.add(K("history"), { service: it.name, ...(it.id ? { scheduleId: it.id } : {}), date: f.date.value, odometer: +f.odometer.value || 0, cost: +f.cost.value || 0, notes: f.notes.value.trim(), ...(shop ? { shop } : {}) });
     if (+f.odometer.value > odo()) S.set(K("odometer"), +f.odometer.value);
-    if (window.PB && +f.cost.value > 0) PB.money.add({ kind: "service", amount: -Math.abs(+f.cost.value), date: f.date.value, source: "garage", label: vehicleName() + ": " + it.name });
-    toast("Service logged"); paint(); });
+    let moneyId = null;
+    if (window.PB && +f.cost.value > 0) { const m = PB.money.add({ kind: "service", amount: -Math.abs(+f.cost.value), date: f.date.value, source: "garage", label: vehicleName() + ": " + it.name }); moneyId = m && m.id; }
+    just = { key: veh().key, pre: veh().prefix, id: rec && rec.id, scheduleId: it.id, service: it.name, date: f.date.value, odometer: +f.odometer.value || 0, prevOdo, moneyId, ref, deadline: prev ? { ...prev } : null };
+    f.cost.value = ""; f.notes.value = ""; if (f.shop) f.shop.value = ""; const mo = f.querySelector("details.g-more"); if (mo) mo.open = false;
+    paint(); paintPaperworkAndDossier();
+    toast(`Saved: ${it.name}`, 8000, undoLog);
+    try { window.dispatchEvent(new CustomEvent("garage:logged", { detail: { key: just.key, id: just.id } })); } catch (_) { /* an old browser */ }
+  });
   $("#g-fuel").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target;
     const cost = +f.cost.value || 0;
     const rec = { date: f.date.value, odometer: +f.odometer.value || 0, gallons: +f.gallons.value || 0, cost, busLogged: !!f.toBus.checked };
@@ -435,6 +491,7 @@
     f.reset(); f.date.value = day(); toast("Fill logged"); paint(); });
 
   $("#g-log").date.value = day(); $("#g-fuel").date.value = day();
+  GARAGE_API.justLogged = () => (just ? { ...just } : null); GARAGE_API.undoLog = undoLog; GARAGE_API.pickToLog = pickToLog;
   function paintPaperworkAndDossier() {
     const t = day();
     const docs = S.list(K("paperwork"));
@@ -505,7 +562,7 @@
       `Current Odometer: ${num(odo())} mi`,
       `Verified Fuel Span: ${fs.mpg ? `${num(fs.mpg, 1)} MPG (${money(fs.costPerMile, 3)}/mi over ${num(fs.miles)} mi)` : "Collecting baseline fills"}`,
       `Completed Services (${hist.length}):`,
-      ...(hist.length ? hist.map((x) => `  - ${x.date} @ ${num(x.odometer)} mi: ${x.service}${x.cost ? ` (${money(x.cost)})` : ""}${x.notes ? ` — ${x.notes}` : ""}`) : ["  - No logged services yet"]),
+      ...(hist.length ? hist.map((x) => `  - ${x.date} @ ${num(x.odometer)} mi: ${x.service}${x.shop ? ` at ${x.shop}` : ""}${x.cost ? ` (${money(x.cost)})` : ""}${x.notes ? ` — ${x.notes}` : ""}`) : ["  - No logged services yet"]),
       `Compliance & Paperwork (${docs.length}):`,
       ...(docs.length ? docs.map((d) => `  - [${d.kind}] ${d.title} (due ${d.due})`) : ["  - None active"]),
       `Factory Recalls:`,

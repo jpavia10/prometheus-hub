@@ -67,13 +67,21 @@
   };
 
   /* ---------- the next thing ---------- */
+  const logTo = (id) => { if (G.pickToLog) G.pickToLog(id); else reveal("#g-log"); };
   function now() {
     const key = G.active(), n = next(key), other = key === "sorento" ? "mt07" : "sorento";
+    /* just saved: the card says what went in the logbook and what is next for that service, with Undo (app.js keeps what to put back) */
+    const j = G.justLogged ? G.justLogged() : null;
+    if (j && j.key === key && n) {
+      const d = n.v.nextDue.find((x) => x.id === j.scheduleId), nx = d && d.state !== "unknown" && d.state !== "done" ? [d.dueDate ? "by " + d.dueDate : null, d.dueMiles ? "at " + num(d.dueMiles) + " mi" : null].filter(Boolean).join(" or ") : "";
+      const then = n.top && n.top.id !== j.scheduleId ? ` After that: ${n.top.name}, ${left(n.top) || n.top.state}.` : "";
+      return { kicker: `${n.v.label} · ${num(n.v.odometer)} mi · saved just now`, title: `${j.service} is in your logbook`, sub: (nx ? `Next one ${nx}.` : d && d.state === "done" ? "It does not repeat." : "") + then, action: "Log another", go: () => logTo(), also: { label: "Undo", go: () => { if (G.undoLog) G.undoLog(); if (PL) PL.refresh(); } } };
+    }
     const also = { label: key === "sorento" ? "The MT-07" : "The Sorento", go: () => { G.choose(other); if (PL) PL.refresh(); } };
     if (!n) return { kicker: "The garage", title: "Your vehicles", action: "Open the bay", go: () => reveal(".showroom") };
     if (n.top) { const d = n.top, word = d.state === "overdue" ? "is overdue" : d.state === "due soon" ? "is due soon" : "is next";
-      return { kicker: `${n.v.label} · ${num(n.v.odometer)} mi`, title: `${d.name} ${word}`, sub: [left(d), d.dueDate ? "by " + d.dueDate : null, d.dueMiles ? "at " + num(d.dueMiles) + " mi" : null].filter(Boolean).join(" · "), progress: d.milesLeft != null && n.top.miles ? clamp(1 - d.milesLeft / n.top.miles, 0, 1) : 0, action: "Log this service", go: () => { reveal("#g-log"); const sel = document.getElementById("g-log-sel"); if (sel && d.id) sel.value = d.id; }, also }; }
-    if (n.open) return { kicker: `${n.v.label} · ${n.v.odometer ? num(n.v.odometer) + " mi" : "odometer not set"}`, title: "Log the last service you did", sub: n.logged.length ? `${plural(n.logged.length, "service")} logged so far; ${plural(n.open, "service")} on the schedule still have no record, so none can say when it is due.` : `${plural(n.open, "service")} on the schedule, none logged yet, so none can say when it is due.`, action: "Log a service", go: () => reveal("#g-log"), also: n.v.odometer ? also : { label: "Set the odometer", go: () => reveal("#g-odo") } };
+      return { kicker: `${n.v.label} · ${num(n.v.odometer)} mi`, title: `${d.name} ${word}`, sub: [left(d), d.dueDate ? "by " + d.dueDate : null, d.dueMiles ? "at " + num(d.dueMiles) + " mi" : null].filter(Boolean).join(" · "), progress: d.milesLeft != null && n.top.miles ? clamp(1 - d.milesLeft / n.top.miles, 0, 1) : 0, action: "Log this service", go: () => logTo(d.id), also }; }
+    if (n.open) return { kicker: `${n.v.label} · ${n.v.odometer ? num(n.v.odometer) + " mi" : "odometer not set"}`, title: "Log the last service you did", sub: n.logged.length ? `${plural(n.logged.length, "service")} logged so far; ${plural(n.open, "service")} on the schedule still have no record, so none can say when it is due.` : `${plural(n.open, "service")} on the schedule, none logged yet, so none can say when it is due.`, action: "Log a service", go: () => logTo(), also: n.v.odometer ? also : { label: "Set the odometer", go: () => reveal("#g-odo") } };
     return { kicker: n.v.label, title: "Load the factory schedule", sub: "Then each service says when it is due.", action: "Open maintenance", go: () => reveal("#g-services"), also };
   }
 
@@ -89,14 +97,14 @@
     g.strokeStyle = "#9ff0e6"; g.lineWidth = 7; g.lineCap = "round"; g.lineJoin = "round"; g.save(); g.translate(w / 2, ht / 2); g.scale(w / 140, w / 140); g.stroke(new Path2D(d)); g.restore();
   }
   const TOOLS = [
-    ["bay", "The bay", "Each vehicle in 3D, with its plate", ".showroom", "M-40 14h80 M-30 14l8 -20h44l8 20 M-24 22a6 6 0 1 0 .1 0 M24 22a6 6 0 1 0 .1 0"],
-    ["svc", "Maintenance", "The factory schedule, by date or miles", "#g-services", "M-28 28l40 -40 M8 -24a14 14 0 1 0 16 16l-8 -8z"],
     ["log", "Log a service", "What was done, at what mileage", "#g-log", "M-26 -30h52v60h-52z M-14 -14h28 M-14 0h28 M-14 14h16"],
+    ["bay", "The bay", "Each vehicle in 3D, with its plate", ".showroom", "M-40 14h80 M-30 14l8 -20h44l8 20 M-24 22a6 6 0 1 0 .1 0 M24 22a6 6 0 1 0 .1 0"],
+    ["svc", "What's due", "Soonest first, by date or miles", "#g-services", "M-28 28l40 -40 M8 -24a14 14 0 1 0 16 16l-8 -8z"],
     ["odo", "Odometer and economy", "Miles now, MPG from your fills", "#g-odo", "M0 10m-32 0a32 32 0 0 1 64 0 M0 10l18 -18"],
     ["trip", "Trip cost", "What a drive costs in fuel", "#g-trip", "M-36 26c18 -10 18 -40 36 -40s18 30 36 20"],
     ["fuel", "Fuel log", "Every fill, gallons and cost", "#g-fuel", "M-20 -30h28v60h-28z M8 -14h10v30a6 6 0 0 0 12 0v-24l-8 -8"],
     ["paper", "Paperwork", "Registration, insurance, smog", "#g-paper-form", "M-24 -30h36l12 12v48h-48z M-12 -4h24 M-12 10h24"],
-    ["recall", "Recalls", "Open recalls and the winter pass", "#g-recalls", "M0 -30l30 52h-60z M0 -8v14 M0 14v2"],
+    ["recall", "Recalls and chains", "Open recalls and the winter pass", "#g-recalls", "M0 -30l30 52h-60z M0 -8v14 M0 14v2"],
   ];
   /* the sourced reference panels this pillar carries (kit/refs.js), each one tap away: real things to open on a fresh device */
   function refShelf() {
@@ -121,5 +129,12 @@
 
   PL = PK.place({ scene, now, shelves, desk: { title: "The garage's tools", note: "The bay, maintenance, the fuel log, trip cost, paperwork and recalls" } });
   addEventListener("pk:store", () => PL && PL.refresh());
+  /* a service saved (or taken back) below: the room repaints, the vehicle's lights come up, and the page rises to show it */
+  addEventListener("garage:logged", (e) => {
+    if (!PL) return; PL.refresh();
+    if (!e.detail) return;
+    if (PL.scene && PL.scene.S) flash = PL.scene.S.t;
+    setTimeout(() => { try { scrollTo({ top: 0, behavior: STILL ? "auto" : "smooth" }); } catch (_) { scrollTo(0, 0); } }, 450);
+  });
   window.__garageRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), suv: SUV, bike: BIKE, wall: WALL, road: ROAD, next };
 })();
