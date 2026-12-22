@@ -377,7 +377,7 @@ with sync_playwright() as p:
         lb = po.evaluate("document.querySelector('.jr-lb b').textContent"); po.keyboard.press('Escape'); po.wait_for_timeout(200)
         gone = po.evaluate("!document.querySelector('.jr-lb')")
         P2 = '.trip[data-trip="seed-philippines-2024-04"] '
-        po.click(P2 + '.trip-toggle'); po.wait_for_timeout(300)
+        po.evaluate("window.ODYSSEY_APP.openTrip('seed-philippines-2024-04')"); po.wait_for_timeout(300)   # 2026-12-22: a trip opens as its own room over the page; this one replaces the Eurotrip there
         po.click(P2 + '.jr-play'); po.wait_for_timeout(4700)
         played = po.evaluate("(P) => document.querySelector(P + '.jr-count').textContent", P2)
         wide = po.evaluate("document.documentElement.scrollWidth")

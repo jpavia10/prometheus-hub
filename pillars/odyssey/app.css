@@ -259,3 +259,66 @@ body[data-place] .jr-nav { min-width: 44px; min-height: 44px; }
 @media (min-width: 860px) { .o-globe-frame canvas { height: 440px; } }
 body[data-place] :is(.stat-k, .log-ix, .ix-m, .wp, .mk, .place-ix) { font-size: 13px; letter-spacing: .02em; }
 body[data-place] :is(.at-reg, .at-trips .chip) { min-height: 44px; }
+
+/* ---- a trip as its own room (22 Dec 2026): opened over the page from the gold button, the window, the shelves or the list.
+   Night navy, cream and gold, a serif name; the photos first, then the route, then getting ready; the rest under More. ---- */
+#o-list .trip { display: none; }   /* every trip opens in its room; the list above is the way in */
+body.oy-open { overflow: hidden; }
+.oy-room { position: fixed; inset: 0; z-index: 95; overflow-y: auto; overscroll-behavior: contain; outline: none; color: var(--p-cream);
+  background: radial-gradient(130% 55% at 50% 0%, #17304a 0%, rgba(9, 19, 27, 0) 70%), var(--p-ground); padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
+.oy-room[hidden] { display: none; }
+.oy-top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 12px; padding: calc(8px + env(safe-area-inset-top)) 14px 10px;
+  background: linear-gradient(var(--p-ground) 72%, rgba(9, 19, 27, 0)); }
+.oy-back { flex: none; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--p-rim-2); background: rgba(9, 19, 27, .85); color: var(--p-gold);
+  font: 500 15px/1 system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer; }
+.oy-back:focus-visible { outline: 2px solid var(--p-gold); outline-offset: 2px; }
+.oy-name { min-width: 0; font: 400 16px/1.2 var(--p-serif); color: var(--p-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .3s; }
+.oy-room.scrolled .oy-name { opacity: 1; }
+.oy-in { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+.oy-room .trip { display: block; border: 0; padding: 2px 0 0; }
+.oy-room .trip-body { display: block; }
+.oy-room .trip-toggle { display: none; }
+.oy-room .trip-head { gap: 8px; }
+.oy-room .trip-route { font-size: 14px; color: var(--p-soft); }
+.oy-room .trip-to { color: var(--p-gold); }
+.oy-room .trip h3 { font: 400 30px/1.15 var(--p-serif); color: var(--p-cream); margin: 8px 0 6px; text-wrap: balance; }
+.oy-room .trip > .stat-s { font-size: 14px; color: var(--p-soft); line-height: 1.5; }
+.oy-room .pill.soon { border-color: var(--p-rim-2); color: var(--p-gold); }
+.oy-room .jr { margin-top: 16px; }
+.oy-room .jr-stage { border: 1px solid var(--p-rim); }
+.oy-room .jr-play { border-color: var(--p-rim-2); color: var(--p-gold); background: rgba(9, 19, 27, .7); box-shadow: none; }
+.oy-room .jr-scrub { accent-color: var(--p-gold); }
+.oy-room .jr-th.on { box-shadow: 0 0 0 2px var(--p-gold); }
+.oy-part { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--p-rim); }
+.oy-h { margin: 0 0 10px; font: 400 21px/1.25 var(--p-serif); color: var(--p-cream); letter-spacing: 0; text-transform: none; }
+body[data-place] .oy-room .check-col h4.oy-h { font-size: 21px; }
+.oy-room .tmap-wrap, .oy-room .arc { margin: 0 0 8px; }
+.legs.folded > :nth-child(n+7) { display: none; }
+.oy-showall { margin-top: 8px; }
+.oy-mine { margin-top: 16px; }
+.oy-mine .oy-h { font-size: 17px; }
+.oy-stop { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--p-rim); font-size: 14px; }
+.oy-stop-b { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.oy-stop-b b { font-weight: 550; color: var(--p-cream); }
+.oy-room .trip-notes { color: var(--p-soft); font-size: 15px; margin-top: 18px; }
+.oy-room .checks { display: grid; gap: 18px; }
+@media (min-width: 720px) { .oy-room .checks { grid-template-columns: 1fr 1fr; } }
+.oy-house > summary, .oy-more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font: 400 19px/1.3 var(--p-serif); color: var(--p-cream); list-style-position: inside; }
+.oy-when { margin: 12px 0 2px; color: var(--p-gold); font-size: 13px; }
+.oy-acts { margin-top: 22px; gap: 8px; flex-wrap: wrap; }
+.oy-room .btn.small { min-height: 44px; font-size: 14px; }
+.oy-room .btn:not(.quiet) { background: var(--p-gold); color: #1b1408; border-color: var(--p-gold); box-shadow: none; }
+.oy-room .btn.quiet { border-color: var(--p-rim-2); color: var(--p-cream); }
+.oy-form { margin-top: 14px; padding: 14px; border: 1px solid var(--p-rim-2); border-radius: 14px; background: var(--p-panel); }
+.oy-form[hidden] { display: none; }
+.o-more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--p-gold, var(--accent)); font-size: 14px; }
+.o-more[open] { display: grid; gap: 10px; }
+.o-why { margin: 0; font-size: 13px; color: var(--muted); }
+.oy-more { margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--p-rim); }
+.oy-more[open] > summary { margin-bottom: 8px; }
+.oy-room .budget h4, .oy-room .plans summary { font-size: 14px; letter-spacing: 0; text-transform: none; }
+.oy-flash h3 { animation: oy-flash 2.2s ease; }
+@keyframes oy-flash { 0%, 40% { color: var(--p-gold); text-shadow: 0 0 18px rgba(244, 212, 148, .5); } 100% { color: var(--p-cream); text-shadow: none; } }
+body[data-place] :is(.jr-place, .jr-when, .jr-count) { font-size: 13px; letter-spacing: .04em; }
+@media (prefers-reduced-motion: reduce) { .oy-flash h3 { animation: none; } .oy-name { transition: none; } }
+body.oy-open .toast { z-index: 99; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }   /* Undo stays in reach over the trip */

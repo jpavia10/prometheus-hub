@@ -1,5 +1,6 @@
-"""Odyssey's main task, walked by tools/review/place_probe.py: look out of the window at a trip, turn to another, open its file at that
-photo, come back, then file a trip with its return before its departure (refused) and a real one (filed)."""
+"""Odyssey's main task, walked by tools/review/place_probe.py: look out of the window at a trip, turn to another, open it (the trip opens
+as its own room over the page), go back to the room, file a trip with its return before its departure (refused) and a real one (filed:
+it opens in its room), change its name and take that back with Undo, reload (the trip and its room come back), then back to the room."""
 
 
 def walk(pg, out, dev, log, shot):
@@ -10,17 +11,32 @@ def walk(pg, out, dev, log, shot):
     log["swiped"] = pg.evaluate("({ trip: window.__odyRoom.trip().name, photo: window.__odyRoom.photo().cap, kicker: document.querySelector('.place-kicker').textContent, title: document.querySelector('.place-title').textContent })")
     log["shots"].append(shot(pg, out, f"{dev}-04-window"))
     pg.mouse.click(g["x"], g["y"]); pg.wait_for_timeout(1600)
-    log["opened"] = pg.evaluate("() => { const c = document.querySelector('.trip.open'); return c ? { trip: c.querySelector('h3').textContent, photo: (c.querySelector('.jr-title') || {}).textContent, top: Math.round(c.getBoundingClientRect().top) } : null; }")
+    log["opened"] = pg.evaluate("() => { const r = document.querySelector('.oy-room'), c = r && !r.hidden ? r.querySelector('.trip') : null; return c ? { trip: c.querySelector('h3').textContent, photo: (c.querySelector('.jr-title') || {}).textContent, hash: location.hash, photoTop: Math.round((c.querySelector('.jr-stage') || c).getBoundingClientRect().top), roomScreens: +(r.scrollHeight / innerHeight).toFixed(1) } : null; }")
     log["shots"].append(shot(pg, out, f"{dev}-05-trip"))
+    pg.click(".oy-back"); pg.wait_for_timeout(900)
+    log["back"] = pg.evaluate("({ open: !document.querySelector('.oy-room').hidden, hash: location.hash, y: Math.round(scrollY) })")
     pg.evaluate("scrollTo(0, 0)"); pg.wait_for_timeout(600)
     pg.click(".place-also"); pg.wait_for_timeout(900)   # "File a trip" beside the gold button: on a phone it opens the section that holds the form
     log["form_seen"] = pg.evaluate("() => { const r = document.querySelector('#o-form').getBoundingClientRect(); return r.height > 0 && r.top < innerHeight && r.bottom > 0; }")
+    log["shots"].append(shot(pg, out, f"{dev}-06-form"))
     before = pg.evaluate("JSON.parse(localStorage.getItem('prometheus.odyssey.trips') || '[]').length")
-    pg.fill("#o-form input[name=name]", "Probe: coast weekend"); pg.fill("#o-form input[name=dest]", "Monterey")
+    pg.fill("#o-form input[name=name]", "Probe: coast weekend")
     pg.fill("#o-form input[name=start]", "2027-03-12"); pg.fill("#o-form input[name=end]", "2027-03-10"); pg.click("#o-form button[type=submit]"); pg.wait_for_timeout(600)
     log["backwards"] = pg.evaluate("(b) => JSON.parse(localStorage.getItem('prometheus.odyssey.trips') || '[]').length - b", before)
-    pg.fill("#o-form input[name=end]", "2027-03-14"); pg.click("#o-form button[type=submit]"); pg.wait_for_timeout(800)
+    pg.fill("#o-form input[name=end]", "2027-03-14"); pg.click("#o-form button[type=submit]"); pg.wait_for_timeout(1200)
     log["filed"] = pg.evaluate("(b) => JSON.parse(localStorage.getItem('prometheus.odyssey.trips') || '[]').length - b", before)
+    log["filed_room"] = pg.evaluate("() => { const r = document.querySelector('.oy-room'); return r.hidden ? null : { trip: r.querySelector('h3').textContent, packing: r.querySelectorAll('.check-col:first-child .check').length, toast: (document.querySelector('.toast') || {}).textContent || '' }; }")
+    log["shots"].append(shot(pg, out, f"{dev}-07-filed"))
+    # change its name, then take it back
+    pg.click(".oy-room .oy-acts button:has-text('Change name or dates')"); pg.wait_for_timeout(300)
+    pg.fill(".oy-room form[aria-label='Change this trip'] input[name=name]", "Probe: coast weekend, renamed"); pg.click(".oy-room form[aria-label='Change this trip'] button[type=submit]"); pg.wait_for_timeout(800)
+    log["renamed"] = pg.evaluate("document.querySelector('.oy-room h3').textContent")
+    pg.click(".toast button:has-text('Undo')"); pg.wait_for_timeout(800)
+    log["undone"] = pg.evaluate("document.querySelector('.oy-room h3').textContent")
+    pg.reload(wait_until="load"); pg.wait_for_timeout(2500)
+    log["reloaded"] = pg.evaluate("() => { const r = document.querySelector('.oy-room'); return { hash: location.hash, open: !!r && !r.hidden, trip: r && !r.hidden ? r.querySelector('h3').textContent : null, kept: JSON.parse(localStorage.getItem('prometheus.odyssey.trips') || '[]').some((t) => t.name === 'Probe: coast weekend') }; }")
+    if log["reloaded"]["open"]:
+        pg.click(".oy-back"); pg.wait_for_timeout(900)
     pg.evaluate("scrollTo(0, 0)"); pg.wait_for_timeout(900)
     log["now_after"] = pg.evaluate("({ kicker: document.querySelector('.place-kicker').textContent, title: document.querySelector('.place-title').textContent, go: document.querySelector('.place-go').textContent })")
-    log["shots"].append(shot(pg, out, f"{dev}-06-next-trip"))
+    log["shots"].append(shot(pg, out, f"{dev}-08-next-trip"))
