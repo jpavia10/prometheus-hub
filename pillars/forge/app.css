@@ -176,3 +176,4 @@ body[data-place] :is(.btn.small, .btn.quiet, .segb, .lrow, #app select, #app tex
 body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
 .f-stage-frame { margin: 4px 0 12px; }
 .f-stage-frame canvas { display: block; width: 100%; height: 260px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #22161a, #07050a 72%); }
+body[data-place] #app summary { font-size: 13px; min-height: 44px; display: flex; align-items: center; }
