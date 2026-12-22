@@ -10,7 +10,7 @@
       rows, group: (r) => (r.furnish_by ? "Due " + MON[+String(r.furnish_by).slice(5, 7) - 1] : "Other"),
       title: (r) => `${r.form} · due ${when(r.furnish_by)}`, value: (r) => r.sender, detail: (r) => `Form 1040: ${r.feeds_1040}\nCA Form 540: ${r.feeds_540}`,
       meta: (r) => [`instructions ${r.instructions_year}`], url: (r) => r.url, quote: (r) => r.quote,
-      note: "Gemini REC-GEM-06 (2026-11-19). Weekend and holiday rolls re-checked by Claude: Jan 31 2027 is a Sunday (Feb 1), Feb 15 is Presidents' Day (Feb 16), May 31 is Memorial Day (Jun 1).",
+      note: "Checked 19 Nov 2026. A due day on a weekend or holiday moves to the next working day: Jan 31 2027 is a Sunday (Feb 1), Feb 15 is Presidents' Day (Feb 16), May 31 is Memorial Day (Jun 1).",
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

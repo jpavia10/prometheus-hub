@@ -194,7 +194,7 @@
 
     /* The register plate: the office's own counts, read straight off the classifications above. */
     const cell = (n, k, cls) => `<div class="plate-cell ${cls || ""}"><span class="plate-v">${n}</span><span class="plate-k">${k}</span></div>`;
-    $("#r-plate").innerHTML =
+    $("#r-plate").innerHTML = !docs.length ? "" :
       cell(docs.length, "On file") +
       cell(tally.overdue, "Overdue", tally.overdue ? "is-bad" : "") +
       cell(tally.urgent, "School, this week", tally.urgent ? "is-bad" : "") +
@@ -365,7 +365,7 @@
     registering=true;let rec;try{
       const rows=durableDocs(),title=f.title.value.trim();if(!title)throw Error("Enter a title.");
       if(selectedAttachment&&rows.some(x=>RECORDS.sameAttachment(x.attachment,selectedAttachment.meta))&&!confirm("That same file is already filed. File it again as a separate paper?"))return;
-      rec={id:newDocumentId(rows),at:new Date().toISOString(),title,category:f.category.value,issuer:f.issuer.value.trim(),serial:f.serial.value.trim(),date:f.date.value,due:f.due.value,where:f.where.value.trim(),notes:f.notes.value.trim(),visibility:"private-local",revision:1,...(selectedAttachment?{attachment:selectedAttachment.meta}:{})};
+      rec={id:newDocumentId(rows),at:new Date().toISOString(),title,category:f.category.value||"other",issuer:f.issuer.value.trim(),serial:f.serial.value.trim(),date:f.date.value,due:f.due.value,where:f.where.value.trim(),notes:f.notes.value.trim(),visibility:"private-local",revision:1,...(selectedAttachment?{attachment:selectedAttachment.meta}:{})};
       saveDocs([...rows,rec]);if(selectedAttachment)filesThisPage.set(rec.id,selectedAttachment);
     }catch(err){toast(err.message);return;}finally{registering=false;}
     let linked = "", linkId = null;

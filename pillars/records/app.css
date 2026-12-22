@@ -168,3 +168,4 @@ body[data-place] .slip-panel { border-color: var(--p-rim, rgba(219, 190, 131, .3
 .tpl-panel #r-tpls { flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .r-reader-acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; }
 body[data-place] :is(.r-hint, .docket-where, .r-kinds legend) { font-size: 13.5px; }
+#r-plate:empty { display: none; }
