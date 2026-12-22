@@ -3,7 +3,8 @@ change from the gold button, and see the card turn to what is due next on it."""
 
 
 def walk(pg, out, dev, log, shot):
-    pg.wait_for_function("window.__garageRoom && window.GARAGE && window.GARAGE.of", timeout=20000)
+    log["ready"] = pg.evaluate("({ room: !!window.__garageRoom, garage: !!window.GARAGE, of: typeof (window.GARAGE || {}).of })")
+    pg.wait_for_function("!!(window.__garageRoom && window.GARAGE && typeof window.GARAGE.of === 'function')", timeout=20000, polling=400)
     c = "() => { const R = window.__garageRoom, q = [[0.66, 0.43], [0.8, 0.47]].map((v) => R.at(v[0], v[1])); return { x: (q[0][0] + q[1][0]) / 2, y: (q[0][1] + q[1][1]) / 2 }; }"
     log["before"] = pg.evaluate("({ active: GARAGE.active(), title: document.querySelector('.place-title').textContent, go: document.querySelector('.place-go').textContent })")
     a = pg.evaluate(c)
