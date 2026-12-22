@@ -41,15 +41,15 @@
     const title = String((doc && (doc.title || doc.document)) || "");
     const rule = matchRule(doc);
     if (NEVER_SHRED.test(title) || NEVER_SHRED.test(String((doc && doc.category) || "")) || (rule && rule.keep_years === "permanent")) {
-      return { canShred: false, keepUntilLabel: "Keep permanently — never shred (property-basis / vital / dissolution class)", rule };
+      return { canShred: false, keepUntilLabel: "Keep it for good, never shred it", rule };
     }
-    if (!rule) return { canShred: false, keepUntilLabel: "No retention rule matched — keep until classified", rule: null };
+    if (!rule) return { canShred: false, keepUntilLabel: "No keep-for rule matches this paper", rule: null };
     if (rule.keep_years == null) return { canShred: false, keepUntilLabel: `Keep: ${rule.keep}`, rule };
     const base = doc && (doc.date || doc.due);
-    if (!base) return { canShred: false, keepUntilLabel: `Keep ${rule.keep_years} years from ${rule.starts_from || "the document date"} (no date on file)`, rule };
+    if (!base) return { canShred: false, keepUntilLabel: `Keep ${rule.keep_years} years from ${rule.starts_from || "the document date"} (no date filed)`, rule };
     const until = new Date(base + "T12:00:00"); until.setFullYear(until.getFullYear() + Number(rule.keep_years));
     const untilIso = until.toISOString().slice(0, 10);
-    return { canShred: daysUntil(untilIso, today) < 0, keepUntilLabel: `Keep until ${untilIso} (${rule.keep_years} yrs from ${rule.starts_from || "document date"})`, rule };
+    return { canShred: daysUntil(untilIso, today) < 0, keepUntilLabel: `Keep until ${untilIso} (${rule.keep_years} years from ${rule.starts_from || "the date on the paper"})`, rule };
   }
 function rankDocs(docs,q,related=()=>[]){const query=String(q||"").trim().toLowerCase();if(!query)return [...docs];const terms=query.split(/\s+/);return docs.map((d,index)=>{const title=String(d.title||"").toLowerCase(),serial=String(d.serial||"").toLowerCase(),hay=[title,d.issuer,d.serial,d.where,d.category,d.date,d.due,...(Array.isArray(d.tags)?d.tags:[]),...related(d)].join(" ").toLowerCase();return {d,index,score:serial&&serial===query?0:title===query?0:title.startsWith(query)?1:title.includes(query)?2:terms.every(t=>hay.includes(t))?3:Infinity};}).filter(x=>Number.isFinite(x.score)).sort((a,b)=>a.score-b.score||a.index-b.index).map(x=>x.d);}
 function fileKind(mime,bytes){const head=bytes.subarray(0,16),starts=(arr)=>arr.every((x,i)=>head[i]===x);if(mime==="application/pdf"&&starts([37,80,68,70,45]))return "pdf";if(mime==="image/png"&&starts([137,80,78,71,13,10,26,10]))return "png";if(mime==="image/jpeg"&&starts([255,216,255]))return "jpeg";if(mime==="text/plain"&&!bytes.includes(0))return "text";return null;}
