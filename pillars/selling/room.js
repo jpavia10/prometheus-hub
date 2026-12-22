@@ -59,7 +59,15 @@
     g.save(); g.globalAlpha = S.fade;
     g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 6; g.fillStyle = on ? "#fffaf0" : "rgba(244,238,226,.92)"; g.fillRect(lx, ly, lw, lh); g.shadowBlur = 0;
     g.fillStyle = `rgb(${c.join(",")})`; g.fillRect(lx, ly, lw, Math.max(4, lh * 0.2));
-    const fs = clamp(lw / 7.5, 7, 14); g.fillStyle = "#1b1206"; g.textAlign = "left"; g.textBaseline = "top"; g.font = `600 ${fs}px ${SANS}`;
+    const fs = clamp(lw / 7.5, 7, 14);
+    if (fs < 11) {   /* a phone: the label is too small to read, so it is a blank shipping label in its state's colour, and the chosen box gets a readable tag */
+      if (on) { g.strokeStyle = `rgba(${TONE.gold.join(",")},.95)`; g.lineWidth = 2; g.strokeRect(lx - 3, ly - 3, lw + 6, lh + 6); }
+      g.restore();
+      if (on) { const txt = `${A.cleanTitle(it)} · ${st.word}`; g.save(); g.globalAlpha = S.fade; g.font = `600 13px ${SANS}`; const w = Math.min(S.w - 16, g.measureText(txt).width + 20), x = clamp(lx + lw / 2 - w / 2, 8, S.w - w - 8), y = ly - 34;
+        g.fillStyle = "rgba(10,8,6,.86)"; g.beginPath(); g.roundRect(x, y, w, 28, 14); g.fill(); g.strokeStyle = `rgba(${c.join(",")},.9)`; g.lineWidth = 1.5; g.stroke(); g.fillStyle = "#fbf1dd"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(txt, x + 10, y + 14.5, w - 20); g.restore(); }
+      return;
+    }
+    g.fillStyle = "#1b1206"; g.textAlign = "left"; g.textBaseline = "top"; g.font = `600 ${fs}px ${SANS}`;
     const words = A.cleanTitle(it).split(/\s+/), lines = []; let cur = "";
     for (const w of words) { const t = cur ? cur + " " + w : w; if (g.measureText(t).width > lw - 8 && cur) { lines.push(cur); cur = w; } else cur = t; }
     if (cur) lines.push(cur);
@@ -90,7 +98,8 @@
       const lm = S.at(LAMP[0], LAMP[1]), mr = S.per(0.05) * (1 + (S.still ? 0 : 0.06 * Math.sin(t * 1.3)));
       g.save(); g.globalCompositeOperation = "lighter"; const lg = g.createRadialGradient(lm[0], lm[1], 0, lm[0], lm[1], mr); lg.addColorStop(0, `rgba(255,214,150,${0.5 * S.fade})`); lg.addColorStop(1, "rgba(255,200,130,0)"); g.fillStyle = lg; g.fillRect(lm[0] - mr, lm[1] - mr, mr * 2, mr * 2); g.restore();
       /* the labels */
-      floor.slice(0, BOXES.length).forEach((it, i) => label(g, S, BOXES[i].face, it, it.id === sel));
+      const all = open(), shown = (sel && all.find((x) => x.id === sel)) || all.find((x) => !A.blockerOf(x)) || all[0];   /* the one the card is about */
+      floor.slice(0, BOXES.length).forEach((it, i) => label(g, S, BOXES[i].face, it, !!shown && it.id === shown.id));
       /* the van: lights on when something shipped is waiting on its payout */
       if (van.length) { g.save(); g.globalCompositeOperation = "lighter"; const k = S.still ? 0.8 : 0.6 + 0.4 * Math.sin(t * 2.2); for (const v of VLIGHTS) { const p = S.at(v[0], v[1]), r = S.per(0.045); const gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); gr.addColorStop(0, `rgba(255,170,90,${0.7 * k * S.fade})`); gr.addColorStop(1, "rgba(255,150,70,0)"); g.fillStyle = gr; g.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); } g.restore();
         pill(g, S, VAN, `${van.length} shipped · payout to confirm`); }
