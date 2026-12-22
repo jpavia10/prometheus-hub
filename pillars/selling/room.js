@@ -83,7 +83,7 @@
     hover(x, y, S) { S.canvas.style.cursor = hit(x, y, S) ? "pointer" : "default"; },
     tap(x, y, S) {
       const h = hit(x, y, S); if (!h) return;
-      if (h.item) { if (sel === h.item.id) return go(h.item); return choose(h.item.id, S); }
+      if (h.item) return choose(h.item.id, S);   /* a tap picks the box; marking it sold or shipped is the card's gold button, never a second tap */
       if (h.what === "van") return reveal(inVan().length ? "#s-list" : "#s-sum");
       if (h.what === "scale") return reveal("#s-comp-v2");
       if (h.what === "desk") return reveal("#s-form");
@@ -172,7 +172,6 @@
   const app = document.getElementById("app"); if (app) { const list = document.getElementById("s-list"); const at = list && list.closest(".glass"); if (at) at.before(box); else app.append(box); }
   window.AGORA_STAGE_MOUNT = (o) => PK.inset(box.querySelector(".s-stage-frame"), o);
 
-  function go(it) { const n = step(it); n.go(); }
   PL = PK.place({ scene, now, shelves, desk: { title: "The packing room's tools", note: "Staging, listing text, totals, the relist radar, fees, supplies and batches" } });
   /* an item just staged comes to the front: its box is chosen and the card gives its next step */
   let known = new Set(A.items().map((x) => x.id));
