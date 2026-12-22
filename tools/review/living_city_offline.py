@@ -16,6 +16,9 @@ def check(browser,url):
     # (the manifest's worlds/full-city@1), and nothing else from the media site
     import json as _json
     city=next(a for a in _json.loads((ROOT/'kit/media/manifest.json').read_text())['assets'] if a['id']=='worlds/full-city@1')['variants'][0]['sha256']
+    # The frame is asked for once the city is drawn and is several megabytes: on a slow machine it was still on its way when this line looked
+    # (the check read [] and failed on every branch). Wait for it, then require that it is the only one.
+    q.wait_for_function("performance.getEntriesByType('resource').some(e=>e.name.includes('/prometheus-media-worlds/a/'))",timeout=90000)
     media=q.evaluate("performance.getEntriesByType('resource').filter(e=>e.name.includes('/prometheus-media-worlds/a/')).map(e=>e.name.split('/').pop())")
     assert media==[city+'.webp'],media
     q.goto(url+"?living=preview&arrival=skip&place=hearth-district&pillar=hearth&entry=1&light=dusk")
