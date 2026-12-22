@@ -1,6 +1,6 @@
 # The kitchen without its lamps, pins and dates, for pillars/kin/scene.js (Claude, 21 Dec 2026). From the painting itself:
 #   plate.webp    x 100..800, y 100..770 of art/worlds/world_kin.webp: ceiling cords, lamps and the calendar's print taken out
-#   lamp.webp     the middle lamp cut out with its own edges (100 x 118), used for all three
+#   lamps.webp    the three lamps cut out along their edges, side by side (100 x 118 each, at 2x)
 #   outside.webp  what is beyond the glass (433 x 372 at 2x): firs and sky with no frost, no lamp, no mullion
 # python3 pillars/kin/scene/plate.py   (needs numpy, opencv, pillow)
 import os, numpy as np, cv2
@@ -57,16 +57,22 @@ for j in range(0, c.shape[0], 1):
         b = pad[j + w - 9:j + w + 10, i + w - 11:i + w + 12].reshape(-1, 3); l = b.mean(1); sat = b.max(1) - b.min(1); q = np.argsort(l); q = q[int(len(q) * .45):int(len(q) * .75)]; q = q[sat[q] <= np.percentile(sat[q], 60)]; out[j, i:i + 3] = b[q].mean(0)
 out = cv2.GaussianBlur(cv2.medianBlur(np.clip(out, 0, 255).astype(np.uint8), 5).astype(np.float32), (0, 0), 6) + rng.normal(0, 1.3, c.shape[:2] + (1,))
 f = np.zeros(c.shape[:2], np.float32); f[3:-3, 3:-3] = 1; f = cv2.GaussianBlur(f, (0, 0), 1.6)[..., None]; Q[y0:y1, x0:x1] = c * (1 - f) + out * f
+# the wire binding ran on behind the first lamp: the same loops, thirty along (6.25 px each), laid on the light that is there
+for y in range(534, 549):
+    row = P[y, 100:260].mean(1); base = np.convolve(np.pad(row, 6, mode="edge"), np.ones(13) / 13, "valid"); d = np.interp(np.arange(308, 380) - 187.5 - 100, np.arange(160), row - base)
+    k = np.clip((np.arange(308, 380) - 308) / 6, 0, 1); Q[y, 308:380] += (d * 1.5 * k)[:, None]
 plate = np.clip(Q[100:770, 100:800], 0, 255).astype(np.uint8); Image.fromarray(plate).save(O + "plate.webp", quality=88, method=6)
 
-# the lamp: the middle one, cut by its outline; the glass lets a little through
-cx, top = LX[1], 430; X, Y = np.meshgrid((np.arange(200) + .5) / 2 + 489.5 - cx, (np.arange(236) + .5) / 2 + top - .5); crop = cv2.resize(P[top:top + 118, 490:590], (200, 236), interpolation=cv2.INTER_CUBIC)
+# the lamps, each cut by the one outline they share; the glass lets a little through
 ss = lambda a, b, v: np.clip((v - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((v - a) / (b - a), 0, 1))
 def width(y):           # half width by height, measured on the 50 px grid
-    ky = [430, 437, 438, 442, 446, 455, 456, 462, 465, 467, 472, 480, 490, 500, 512, 524, 531, 536, 540, 541.5]; kw = [1.6, 1.8, 6, 9, 10.5, 11, 14, 18.5, 18.5, 17, 21, 25.5, 29.5, 32, 34, 35.4, 36, 33, 20, 0]
+    ky = [430, 437, 438, 442, 446, 455, 456, 462, 465, 467, 472, 480, 490, 500, 512, 524, 531]; kw = [1.6, 1.8, 6, 9, 10.5, 11, 14, 18.5, 18.5, 17, 21, 25.5, 29.5, 32, 34, 35.4, 36]
     return np.where(y > 531, 36 * np.sqrt(np.clip(1 - ((y - 531) / 9.5) ** 2, 0, 1)) - 4 * (y > 540.5), np.interp(y, ky, kw))
-a = ss(-0.9, 0.9, width(Y) - np.abs(X)); g = (Y > 466); rim = np.clip(np.abs(X) / np.maximum(width(Y), 1), 0, 1) ** 4; core = np.exp(-((X / 15) ** 2 + ((Y - 498) / 30) ** 2)); al = np.where(g, a * np.clip(0.80 + 0.2 * rim + 0.3 * core, 0, 1), a)
-Image.fromarray(np.dstack([crop, al * 255]).clip(0, 255).astype(np.uint8), "RGBA").save(O + "lamp.webp", quality=90, method=6)
+top, three = 430, []
+for cx in LX:
+    l = int(round(cx)) - 50; X, Y = np.meshgrid((np.arange(200) + .5) / 2 + l - .5 - cx, (np.arange(236) + .5) / 2 + top - .5); crop = cv2.resize(P[top:top + 118, l:l + 100], (200, 236), interpolation=cv2.INTER_CUBIC)
+    a = ss(-.9, .9, width(Y) - np.abs(X)); rim = np.clip(np.abs(X) / np.maximum(width(Y), 1), 0, 1) ** 4; core = np.exp(-((X / 15) ** 2 + ((Y - 498) / 30) ** 2)); three.append(np.dstack([crop, 255 * np.where(Y > 466, a * np.clip(.80 + .2 * rim + .3 * core, 0, 1), a)]))
+Image.fromarray(np.hstack(three).clip(0, 255).astype(np.uint8), "RGBA").save(O + "lamps.webp", quality=88, method=6); print([int(round(c)) - 50 - c for c in LX])
 
 # beyond the glass
 WX, WY, WW, WH = 553, 458, 433, 372; G = P[WY:WY + WH, WX:WX + WW].copy(); gx, gy = np.meshgrid(np.arange(WW), np.arange(WH)); hole = np.zeros((WH, WW), np.uint8)
@@ -83,4 +89,4 @@ G2 = np.clip(cv2.cvtColor(lab2.astype(np.float32), cv2.COLOR_LAB2RGB), 0, 1) * 2
 G2 = cv2.inpaint(G2.astype(np.uint8), hole * 255, 7, cv2.INPAINT_TELEA).astype(np.float32); hs = cv2.GaussianBlur(hole.astype(np.float32), (0, 0), 3)[..., None]; G2 = G2 * (1 - hs) + cv2.GaussianBlur(G2, (0, 0), 6) * hs
 big = cv2.resize(G2, (WW * 2, WH * 2), interpolation=cv2.INTER_CUBIC); big = cv2.GaussianBlur(big, (0, 0), 1.6)
 Image.fromarray(np.clip(big, 0, 255).astype(np.uint8)).save(O + "outside.webp", quality=72, method=6)
-for n in ("plate", "lamp", "outside"): print(n, os.path.getsize(O + n + ".webp"))
+for n in ("plate", "lamps", "outside"): print(n, os.path.getsize(O + n + ".webp"))
