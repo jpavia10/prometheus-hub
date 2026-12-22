@@ -143,3 +143,5 @@ body[data-place] .a-tablet .a-cell input { border: 0 !important; border-radius: 
 body[data-place] .a-tablet .a-cell input[type=date] { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-height: 44px; text-align: left; color-scheme: light; }
 body[data-place] .a-tablet .a-cell input::-webkit-date-and-time-value { text-align: left; }
 body[data-place] details.a-fold-in > summary { font-size: 17px; }
+body[data-place] .a-tablet .a-cell input:not([type=date]):not([type=text]) { border-bottom: 1.5px dashed rgba(122, 83, 32, .4) !important; }
+body[data-place] .a-tablet .a-cell:focus-within input { border-bottom-color: #7a5320 !important; }
