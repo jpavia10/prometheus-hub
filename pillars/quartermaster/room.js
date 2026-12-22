@@ -24,7 +24,8 @@
   const scr = (S, p) => S.at(p[0], p[1]);
   const inside = (x, y, Q2) => { let c = false; for (let i = 0, j = Q2.length - 1; i < Q2.length; j = i++) { const a = Q2[i], b = Q2[j]; if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
   const tab = (id, sel) => { const b = document.getElementById(id); if (b) b.click(); requestAnimationFrame(() => { const el = sel && document.querySelector(sel); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView({ block: "start" })); }); };
-  const short = (c) => c.name.split("(")[0].replace(/ Valley Run| Run$| \/ .*$/g, "").trim();
+  const SHORT = { bakersfield: "Bakersfield", valencia: "Valencia", local: "Local", la: "Greater LA", ship: "Shipped" };
+  const short = (c) => SHORT[c.id] || c.name.split("(")[0].replace(/ Valley Run| Run$| \/ .*$/g, "").trim();
   const today = () => PK.day();
   const days = (iso) => Math.round((new Date(iso + "T12:00:00") - new Date(today() + "T12:00:00")) / 864e5);
 
@@ -50,10 +51,10 @@
     tap(x, y, S) {
       const h = hit(x, y, S); if (!h) return; flash = S.t;
       if (h.cor) { tab("t-runs"); Q.selectCorridor(h.cor); PL.refresh(); requestAnimationFrame(() => { const el = document.getElementById("qm-corridors"); if (el && PK.reveal) PK.reveal(el); }); return; }
-      if (h.what === "road") return tab("t-runs", "#qm-plan-form");
+      if (h.what === "road") return openPlan();
       if (h.what === "shelves") return tab("t-stock", "#qm-stock-list");
       if (h.what === "scale") return tab("t-calc", "#qm-calc-out");
-      if (h.what === "cases") return tab("t-runs", "#qm-stop-form");
+      if (h.what === "cases") return openQueue();
     },
     draw(g, S) {
       const X = read(), t = S.t, k = S.per(1 / W);
@@ -111,14 +112,75 @@
   /* ---------- the next thing ---------- */
   function now() {
     const X = read(), cor = (id) => Q.corridors.find((c) => c.id === id);
-    if (X.due.length) { const r = X.due[0], c = cor(r.corridor), n = X.by[r.corridor].length; return { kicker: `Valley run · ${r.date === today() ? "today" : r.date}`, title: `Did the ${short(c)} run happen?`, sub: n ? `${n} stop${n === 1 ? "" : "s"} still open on it. Ran it marks them picked up and takes the run off the calendar.` : "Ran it takes the run off the calendar.", action: "Ran it", go: () => Q.ranIt(r.id), also: { label: "The queue", go: () => tab("t-runs", "#qm-corridors") } }; }
-    if (X.filter && X.filter !== "all") { const c = cor(X.filter), n = X.by[c.id].length, v = c.roundTripMiles > 0 && n ? Q.verdict(c.id, n) : null; return { kicker: `${short(c)} · ${c.roundTripMiles ? c.roundTripMiles + " mi round trip" : "delivered"}`, title: n ? `${n} stop${n === 1 ? "" : "s"} on this corridor` : "Nothing queued on this corridor", sub: v ? `Driving it costs about ${money(v.tripCost)} with your settings; delivery at the surcharge in the math tab is ${money(v.shippingFee)}, so ${v.recommendation === "ship" ? "shipping wins" : "the drive wins"}.` : c.hubs, action: n && c.roundTripMiles ? "Plan this run" : "Queue a stop", go: () => { if (n && c.roundTripMiles) { tab("t-runs", "#qm-plan-form"); const f = document.getElementById("qm-plan-form"); if (f) f.corridor.value = c.id; } else tab("t-runs", "#qm-stop-form"); }, also: { label: "All corridors", go: () => Q.selectCorridor(c.id) } }; }
-    if (X.next) { const c = cor(X.next.corridor), n = X.by[X.next.corridor].length, d = days(X.next.date); return { kicker: `Next valley run · ${d === 1 ? "tomorrow" : `in ${d} days`}`, title: `${short(c)} on ${X.next.date}`, sub: `${n} stop${n === 1 ? "" : "s"} queued for it${X.next.note ? ` · ${X.next.note}` : ""}.`, action: "Copy the run sheet", go: () => { const b = document.getElementById("qm-copy-aisle"); if (b) b.click(); }, also: { label: "Queue a stop", go: () => tab("t-runs", "#qm-stop-form") } }; }
-    if (X.stops.length && X.busiest && X.by[X.busiest.id].length) { const n = X.by[X.busiest.id].length, ship = X.v && X.v.recommendation === "ship", plan = () => { tab("t-runs", "#qm-plan-form"); const f = document.getElementById("qm-plan-form"); if (f) f.corridor.value = X.busiest.id; }, calc = () => tab("t-calc", "#qm-calc-out");
+    /* what was just done, with Undo, until the next step (or five minutes) */
+    if (last && Date.now() - last.at < 3e5) return { kicker: last.kicker, title: last.title, sub: last.sub, action: last.again.label, go: () => { const g = last.again.go; last = null; g(); }, also: { label: "Undo", go: () => { const u = last && last.undo; last = null; if (u) u(); PK.toast("Put back as it was."); PL.refresh(); } } };
+    last = null;
+    if (X.due.length) { const r = X.due[0], c = cor(r.corridor), n = X.by[r.corridor].length; return { kicker: `Valley run · ${r.date === today() ? "today" : r.date}`, title: `Did you make the ${short(c)} run?`, sub: n ? `${n} stop${n === 1 ? "" : "s"} on it. Done ticks them off as picked up and takes the run off your calendar.` : "Done takes the run off your calendar.", action: "Done the run", go: () => ranRun(r, c), also: { label: "Your errands", go: () => tab("t-runs", "#qm-corridors") } }; }
+    if (X.filter && X.filter !== "all") { const c = cor(X.filter), n = X.by[c.id].length, v = c.roundTripMiles > 0 && n ? Q.verdict(c.id, n) : null; return { kicker: `${short(c)} · ${c.roundTripMiles ? c.roundTripMiles + " miles there and back" : "delivered"}`, title: n ? `${n} stop${n === 1 ? "" : "s"} on this route` : "Nothing queued on this route", sub: v ? `Driving it costs about ${money(v.tripCost)}; delivery would be ${money(v.shippingFee)}, so ${v.recommendation === "ship" ? "shipping wins" : "the drive wins"}.` : c.hubs, action: n && c.roundTripMiles ? "Plan this run" : "Queue a stop", go: () => (n && c.roundTripMiles ? openPlan(c.id) : openQueue(c.id)), also: { label: "Every route", go: () => Q.selectCorridor(c.id) } }; }
+    if (X.next) { const c = cor(X.next.corridor), n = X.by[X.next.corridor].length, d = days(X.next.date); return { kicker: `Next valley run · ${d === 1 ? "tomorrow" : `in ${d} days`}`, title: `${short(c)} on ${X.next.date}`, sub: n ? `${n} stop${n === 1 ? "" : "s"} queued for it${X.next.note ? ` · ${X.next.note}` : ""}.` : `Nothing queued for it yet${X.next.note ? ` · ${X.next.note}` : ""}.`, action: n ? "Copy the run sheet" : "Queue a stop", go: n ? () => { const b = document.getElementById("qm-copy-aisle"); if (b) b.click(); } : () => openQueue(X.next.corridor), also: n ? { label: "Queue a stop", go: () => openQueue(X.next.corridor) } : { label: "Your errands", go: () => tab("t-runs", "#qm-queue") } }; }
+    if (X.stops.length && X.busiest && X.by[X.busiest.id].length) { const n = X.by[X.busiest.id].length, ship = X.v && X.v.recommendation === "ship", plan = () => openPlan(X.busiest.id), calc = () => tab("t-calc", "#qm-calc-out");
       /* when shipping wins, the gold button says so and opens the comparison; planning the drive anyway stays one tap away */
-      return { kicker: `${X.stops.length} stop${X.stops.length === 1 ? "" : "s"} queued`, title: `${n} on the ${short(X.busiest)} corridor`, sub: X.v ? (ship ? `With your settings the drive costs about ${money(X.v.tripCost)} and shipping is cheaper. Wait for more stops, or have it delivered.` : `With your settings the drive costs about ${money(X.v.tripCost)} and beats delivery. Pick a day and it goes on the calendar.`) : "Pick a day and it goes on the calendar.", action: ship ? "Compare shipping" : "Plan the run", go: ship ? calc : plan, also: ship ? { label: "Plan it anyway", go: plan } : { label: "Drive or ship", go: calc } }; }
-    if (X.low.length) return { kicker: "Below par", title: `${X.low[0].name} is under its par`, sub: `${X.low.length} consumable${X.low.length === 1 ? "" : "s"} below the level you set. Queue a restock and it rides the next run.`, action: "Open stock", go: () => tab("t-stock", "#qm-stock-list"), also: { label: "Queue a stop", go: () => tab("t-runs", "#qm-stop-form") } };
-    return { kicker: "The supply office", title: "Queue the next thing you need from the valley", sub: "Errands wait here until there are enough to make the drive down the pass worth it, or shipping wins.", action: "Queue a stop", go: () => tab("t-runs", "#qm-stop-form"), also: { label: "Count your stock", go: () => tab("t-stock", "#qm-stock-form") } };
+      return { kicker: `${X.stops.length} stop${X.stops.length === 1 ? "" : "s"} queued`, title: `${n} on the ${short(X.busiest)} route`, sub: X.v ? (ship ? `Driving down costs about ${money(X.v.tripCost)} and shipping is cheaper. Wait for more stops, or have it delivered.` : `Driving down costs about ${money(X.v.tripCost)} and beats delivery. Pick a day and it goes on your calendar.`) : "Pick a day and it goes on your calendar.", action: ship ? "Compare shipping" : "Plan the run", go: ship ? calc : plan, also: ship ? { label: "Plan it anyway", go: plan } : { label: "Queue a stop", go: () => openQueue(X.busiest.id) } }; }
+    if (X.low.length) return { kicker: "Below par", title: `${X.low[0].name} is running low`, sub: `${X.low.length} thing${X.low.length === 1 ? "" : "s"} below the least you want on the shelf. Queue a restock and it rides the next run.`, action: "Open stock", go: () => tab("t-stock", "#qm-stock-list"), also: { label: "Queue a stop", go: () => openQueue() } };
+    return { kicker: "The supply office", title: "What do you need from town?", sub: "Errands wait here until there are enough to make the drive down the pass worth it, or shipping wins.", action: "Queue a stop", go: () => openQueue(), also: { label: "Count your stock", go: () => tab("t-stock", "#qm-stock-form") } };
+  }
+
+  /* ---------- one step, in the room (22 Dec 2026, second room) ----------
+     The gold button does the step here, under the painting: the fewest fields (what, and where in town), the rest under More. After
+     saving, the map lights that route, the card says what changed, and Undo puts back exactly what was there. Writes go through
+     window.QUARTERMASTER, the same as the forms below. */
+  const h = PK.h, body = document.body;
+  const stepEl = h("section.qm-step", { "aria-label": "One step", hidden: true });
+  const nowEl = document.querySelector("[data-place-now]"); if (nowEl) nowEl.after(stepEl);
+  let last = null;   // { kicker, title, sub, undo, again: { label, go }, at }
+  const fieldOf = (label, input, hint) => h("label.qm-f", null, h("span", null, label), input, hint ? h("small", null, hint) : null);
+  const more = (label, ...kids) => h("details.qm-smore", null, h("summary", null, label), h("div.qm-smore-in", null, ...kids));
+  const chips = (name, list, on) => h("fieldset.qm-chips", null, h("legend", null, "Where in town"), ...list.map((c) => h("label.qm-chip", null, h("input", { type: "radio", name, value: c.id, checked: c.id === on ? true : null }), h("span", null, Q.name ? Q.name(c.id) : short(c)))));
+  const lastCor = () => { const s = Q.stops(); return s.length ? s[s.length - 1].corridor : "bakersfield"; };
+  function closeStep() { stepEl.hidden = true; stepEl.replaceChildren(); body.classList.remove("qm-stepping"); }
+  function showStep(kicker, title, nodes, saveLabel, save) {
+    last = null;
+    const msg = h("p.qm-msg", { role: "status" });
+    const ok = h("button.place-go", { type: "submit" }, saveLabel);
+    const no = h("button.place-also", { type: "button", onclick: () => { closeStep(); PL.refresh(); } }, "Cancel");
+    const form = h("form.place-card.qm-card", { novalidate: true }, h("p.place-kicker", null, kicker), h("h2.place-title", null, title), ...nodes, msg, h("div.place-acts", null, ok, no));
+    form.addEventListener("submit", (e) => { e.preventDefault(); msg.textContent = ""; try { save(form); } catch (err) { msg.textContent = (err && err.message) || "That didn't save. Nothing changed."; } });
+    stepEl.replaceChildren(form); stepEl.hidden = false; body.classList.add("qm-stepping");
+    requestAnimationFrame(() => { try { stepEl.scrollIntoView({ block: "start" }); } catch (_) { stepEl.scrollIntoView(); } });
+  }
+  function done(rec) {
+    closeStep(); last = { ...rec, at: Date.now() }; PL.refresh();
+    /* back to the painting: the route on the map lights with its new count, and the card above says what changed */
+    window.scrollTo({ top: 0, behavior: PL.scene && PL.scene.S && PL.scene.S.still ? "auto" : "smooth" });
+  }
+  function openQueue(corId) {
+    const item = h("input", { name: "item", required: true, autocomplete: "off", placeholder: "e.g. deck screws, a 5 lb box", enterkeyhint: "done" });
+    showStep("The supply office", "What do you need from town?", [
+      fieldOf("What you need", item),
+      chips("corridor", Q.corridors, corId || lastCor()),
+      more("More: store, how many", fieldOf("Store", h("input", { name: "store", autocomplete: "off", placeholder: "e.g. Home Depot" })), fieldOf("How many", h("input", { name: "qty", type: "number", inputmode: "numeric", min: "1", max: "999", value: "1" }))),
+    ], "Queue it", (f) => {
+      const st = Q.addStop({ item: f.item.value, corridor: (f.querySelector("[name=corridor]:checked") || {}).value, store: f.store.value, qty: f.qty.value });
+      const c = Q.corridors.find((x) => x.id === st.corridor), n = Q.stops().filter((x) => x.corridor === st.corridor).length;
+      done({ kicker: "Queued", title: st.item, sub: c.roundTripMiles ? `On the ${short(c)} run${n > 1 ? ` with ${n - 1} other stop${n === 2 ? "" : "s"}` : ""}. Its route on the map is lit.` : `To be ${c.id === "ship" ? "shipped to the door" : "picked up " + short(c).toLowerCase()}.`, undo: () => Q.removeStop(st.id, true), again: { label: "Queue another", go: () => openQueue(st.corridor) } });
+    });
+  }
+  function openPlan(corId) {
+    const drive = Q.corridors.filter((c) => c.roundTripMiles > 0);
+    const on = drive.some((c) => c.id === corId) ? corId : (drive.find((c) => Q.stops().some((s) => s.corridor === c.id)) || drive[0]).id;
+    showStep("Plan a run", "When are you going down?", [
+      fieldOf("Day", h("input", { name: "date", type: "date", required: true, min: today(), value: today() })),
+      chips("corridor", drive, on),
+      more("More: a note", fieldOf("Note", h("input", { name: "note", autocomplete: "off", placeholder: "e.g. Costco, then Home Depot" }))),
+    ], "Put it on the calendar", (f) => {
+      const r = Q.planRun({ corridor: (f.querySelector("[name=corridor]:checked") || {}).value, date: f.date.value, note: f.note.value });
+      const c = Q.corridors.find((x) => x.id === r.corridor), n = Q.stops().filter((x) => x.corridor === r.corridor).length;
+      done({ kicker: "On your calendar", title: `${short(c)} on ${r.date}`, sub: `${n ? `${n} stop${n === 1 ? "" : "s"} ride${n === 1 ? "s" : ""} on it` : "Nothing queued on it yet"}. Headlights come down the pass road in the window until then.`, undo: () => Q.unplanRun(r.id), again: { label: n ? "Copy the run sheet" : "Queue a stop", go: n ? () => { const b = document.getElementById("qm-copy-aisle"); if (b) b.click(); } : () => openQueue(r.corridor) } });
+    });
+  }
+  function ranRun(r, c) {
+    const res = Q.ranIt(r.id, true); if (!res) return;
+    done({ kicker: "Run done", title: res.closed ? `${res.closed} stop${res.closed === 1 ? "" : "s"} picked up` : `The ${short(c)} run is done`, sub: res.closed ? `${res.items.slice(0, 3).join(" · ")}${res.items.length > 3 ? ` and ${res.items.length - 3} more` : ""}. Off the list and off your calendar.` : "Off your calendar.", undo: res.undo, again: { label: "Queue a stop", go: () => openQueue() } });
   }
 
   /* ---------- the shelves ---------- */
@@ -127,29 +189,29 @@
     g.strokeStyle = col || "#9ff0e0"; g.lineWidth = 7; g.lineCap = "round"; g.lineJoin = "round"; g.save(); g.translate(w / 2, ht / 2); g.scale(w / 140, w / 140); g.stroke(new Path2D(d)); g.restore();
   }
   const TOOLS = [
-    ["stop", "Queue a stop", "An errand for the valley", "t-runs", "#qm-stop-form", "M-26 -16h52v40h-52z M-26 -4h52 M-8 -26h16v10"],
-    ["plan", "Plan a run", "On the shared calendar", "t-runs", "#qm-plan-form", "M-26 -24h52v50h-52z M-26 -10h52 M-14 -32v14 M14 -32v14"],
+    ["stop", "Queue a stop", "Something you need from town", "t-runs", "#qm-stop-form", "M-26 -16h52v40h-52z M-26 -4h52 M-8 -26h16v10"],
+    ["plan", "Plan a run", "A day on your calendar", "t-runs", "#qm-plan-form", "M-26 -24h52v50h-52z M-26 -10h52 M-14 -32v14 M14 -32v14"],
     ["calc", "Drive or ship", "What the trip really costs", "t-calc", "#qm-calc-out", "M-30 -6h60 M0 -30v54 M-30 -6l-8 18h16z M30 -6l-8 18h16z"],
-    ["stock", "Par-level stock", "What runs low before it runs out", "t-stock", "#qm-stock-list", "M-28 -28h56v56h-56z M-28 0h56 M-10 -14h20 M-10 14h20"],
-    ["intake", "From the other rooms", "Hearth, Bastion, Agora, Garage", "t-sync", "#qm-sync-out", "M-24 0h48 M10 -14l14 14l-14 14 M-24 -24v48"],
+    ["stock", "Stock", "What runs low before it runs out", "t-stock", "#qm-stock-list", "M-28 -28h56v56h-56z M-28 0h56 M-10 -14h20 M-10 14h20"],
+    ["intake", "From the other rooms", "The house, emergency kit, selling, the car", "t-sync", "#qm-sync-out", "M-24 0h48 M10 -14l14 14l-14 14 M-24 -24v48"],
   ];
   function shelves() {
     const X = read();
     const stopItems = X.stops.slice(0, 12).map((s) => { const c = Q.corridors.find((x) => x.id === s.corridor) || Q.corridors[0]; return { id: s.id, title: s.item, sub: [short(c), s.store || null].filter(Boolean).join(" · "), art: { sig: "s" + s.id + s.corridor, draw: (g, w, ht) => door(g, w, ht, "M-26 -16h52v40h-52z M-26 -4h52 M-8 -26h16v10", "#ffd27a") }, open: () => { tab("t-runs"); Q.selectCorridor(s.corridor); } }; });
     return [
-      stopItems.length ? { id: "queue", title: "The queue", note: "Open stops, by corridor", shape: "square", items: stopItems } : null,
-      { id: "corridors", title: "The corridors", note: "Where the errands go, and how far", shape: "square", items: Q.corridors.map((c) => ({ id: c.id, title: short(c), sub: c.roundTripMiles ? `${c.roundTripMiles} mi round trip · ${c.hubs}` : c.hubs, tag: X.by[c.id] && X.by[c.id].length ? String(X.by[c.id].length) : null, art: { sig: "c" + c.id + (X.by[c.id] || []).length, draw: (g, w, ht) => door(g, w, ht, c.roundTripMiles ? "M-30 22c18 -10 30 -34 60 -44 M-30 22a4 4 0 1 0 0.1 0 M30 -22a4 4 0 1 0 0.1 0" : "M-26 -16h52v40h-52z M-26 -4h52") }, open: () => { const f = document.getElementById("qm-stop-form"); tab("t-runs", "#qm-stop-form"); if (f && f.corridor) f.corridor.value = c.id; } })) },
-      { id: "tools", title: "The office", shape: "square", items: TOOLS.map(([id, t, sb, tb, q, d]) => ({ id, title: t, sub: sb, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => tab(tb, q) })) },
+      stopItems.length ? { id: "queue", title: "Your errands", note: "What you need from town, by route", shape: "square", items: stopItems } : null,
+      { id: "corridors", title: "The routes", note: "Where the errands go, and how far", shape: "square", items: Q.corridors.map((c) => ({ id: c.id, title: short(c), sub: c.roundTripMiles ? `${c.roundTripMiles} miles there and back · ${c.hubs}` : c.hubs, tag: X.by[c.id] && X.by[c.id].length ? String(X.by[c.id].length) : null, art: { sig: "c" + c.id + (X.by[c.id] || []).length, draw: (g, w, ht) => door(g, w, ht, c.roundTripMiles ? "M-30 22c18 -10 30 -34 60 -44 M-30 22a4 4 0 1 0 0.1 0 M30 -22a4 4 0 1 0 0.1 0" : "M-26 -16h52v40h-52z M-26 -4h52") }, open: () => openQueue(c.id) })) },
+      { id: "tools", title: "The office", shape: "square", items: TOOLS.map(([id, t, sb, tb, q, d]) => ({ id, title: t, sub: sb, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => (id === "stop" ? openQueue() : id === "plan" ? openPlan() : tab(tb, q)) })) },
     ];
   }
 
   /* the old picture (stage.js) sits with the queue now */
-  const holder = PK.h("div.glass.qm-stagebox", { id: "qm-stagebox", "aria-label": "Mountain to valley" }, PK.h("h2", null, "Mountain to valley"), PK.h("p.sub", null, "Each corridor by its queued stops."), PK.h("div.qm-stage-frame"));
-  const runs = document.getElementById("p-runs"); if (runs) runs.append(holder);
+  const holder = PK.h("div.glass.qm-stagebox", { id: "qm-stagebox", "aria-label": "Mountain to valley" }, PK.h("h2", null, "Mountain to valley"), PK.h("p.sub", null, "Each route by its stops."), PK.h("div.qm-stage-frame"));
+  const runs = document.getElementById("qm-more-in") || document.getElementById("p-runs"); if (runs) runs.append(holder);
   window.QM_STAGE_MOUNT = (o) => PK.inset(holder.querySelector(".qm-stage-frame"), o);
 
-  PL = PK.place({ scene, now, shelves, desk: { title: "The office's tools", note: "Stops, runs, the drive-or-ship math, stock and what the other rooms need" } });
+  PL = PK.place({ scene, now, shelves, desk: { title: "The office's tools", note: "Your errands, runs, drive or ship, stock and what the other rooms need" } });
   Q.onChange(() => PL && PL.refresh());
   addEventListener("pk:store", () => PL && PL.refresh());
-  window.__qmRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), ends: ENDS, W, HT };
+  window.__qmRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), ends: ENDS, W, HT, openQueue, openPlan, step: () => (stepEl.hidden ? null : stepEl.querySelector(".place-title").textContent), last: () => last && last.title };
 })();
