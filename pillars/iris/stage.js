@@ -69,11 +69,12 @@ void main() {
   let up = null, was = null, w = 0.5, wv = 0.5, vel = 0, oldW = 0.5, sweep = 1, hand = false, touched = false, want = null, dirty = true, press = -1, pt = 0, lastL = -9, wet = [0.9, 0.8, 0.6], dabs = null, lastX = 0;
   function put(id, by) {
     const p = D.pair(id); if (!p || !p.at && p.at !== 0) return; if (up && up.p.id === id && !want) return; want = id; start();
-    Promise.all([side(p, "a"), side(p, "b")]).then(([a, b]) => { if (want !== id) return; want = null; was = up; oldW = wv; up = { p, a, b }; sweep = 0; all = true; wet = HUES[id] || wet; w = 0.5; if (!touched && !by) wv = 0.5; dirty = true; const S = PL.scene && PL.scene.S; if (S && S.still) { sweep = 1; wv = 0.5; all = true; PL.scene.frame(); } }).catch(() => { if (want === id) { want = null; if (by) PK.toast(navigator.onLine ? "That pair didn't arrive. Try again." : "You're offline, and that pair hasn't been up here yet."); } });
+    Promise.all([side(p, "a"), side(p, "b")]).then(([a, b]) => { if (want !== id) return; want = null; was = up; oldW = wv; up = { p, a, b }; sweep = was || by ? 0 : 1; all = true; if (sweep) { rise = 0; oldW = wv = w = 0.5; room(); if (!failed) compose(); }          /* the first one is simply there, coming up out of the painting; it is brushed on when he asks for another */
+      wet = HUES[id] || wet; w = 0.5; if (!touched && !by) wv = 0.5; dirty = true; const S = PL.scene && PL.scene.S; if (S && S.still) { sweep = 1; wv = 0.5; all = true; PL.scene.frame(); } }).catch(() => { if (want === id) { want = null; if (by) PK.toast(navigator.onLine ? "That pair didn't arrive. Try again." : "You're offline, and that pair hasn't been up here yet."); } });
   }
   /* The composed picture is kept in "low" at a fixed working size; only what changed is painted again: the strip the wet edge crossed, or the
      strokes going on. The rest of the time the kept picture is only laid on the easel as it breathes. */
-  const lg = low.getContext("2d"); let ww = 0, hh = 0, shownW = -1, shownV = 0, all = true, sweptTo = 1;
+  const lg = low.getContext("2d"); let rise = 1, ww = 0, hh = 0, shownW = -1, shownV = 0, all = true, sweptTo = 1;
   function room() { const w = Math.min(1080, Math.round(Math.max(innerWidth, innerHeight * 1080 / 1935) * Math.min(1.5, window.devicePixelRatio || 1))), h = Math.round(w * CH / CW); if (w === ww) return; ww = w; hh = h; low.width = w; low.height = h; if (cv) { cv.width = w; cv.height = h; } all = true; }
   addEventListener("resize", room, { passive: true });
   function render(x, y, w, h, i0 = 0, i1 = 5, keep) {
@@ -120,7 +121,7 @@ void main() {
       if (up) {
         if (S.still) wv = w; else { if (!touched && sweep >= 1) { if (!since) since = S.t; const q = (S.t - since) % 20; w = q < 5 ? 0.5 + 0.24 * Math.sin(q / 5 * Math.PI * 2) : 0.5; } const v0 = wv; if (Math.abs(w - wv) < 0.0004) { wv = w; vel = 0; } else { wv += (w - wv) * Math.min(1, dt * (hand ? 20 : 7)); vel += ((wv - v0) / dt - vel) * 0.25; } if (sweep < 1) sweep = Math.min(1, sweep + dt / 1.9); }
         room(); if (failed) flatly(); else compose(); if (sweep >= 1 && sweptTo >= 1) was = null;
-        g.save(); g.transform((b[0] - a[0]) / ww, (b[1] - a[1]) / ww, (c[0] - a[0]) / hh, (c[1] - a[1]) / hh, a[0], a[1]); g.drawImage(low, 0, 0); g.restore();
+        g.save(); g.transform((b[0] - a[0]) / ww, (b[1] - a[1]) / ww, (c[0] - a[0]) / hh, (c[1] - a[1]) / hh, a[0], a[1]); if (rise < 1) { rise = S.still ? 1 : Math.min(1, rise + dt / 1.1); g.globalAlpha *= rise * rise * (3 - 2 * rise); } g.drawImage(low, 0, 0); g.restore();
       }
       ledge(g, S);
     }
