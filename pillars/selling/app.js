@@ -225,8 +225,9 @@
       const held = blockerOf(it), room = window.__agoraRoom && window.__agoraRoom.open, nx = SELLING.nextStage(it.stage);
       const NEXT = { listed: "Mark it listed", sold: "It sold", shipped: "Mark it shipped", closed: "Mark it done" };
       el.append(h("div.item", null,
-        h("h3", null, h("span.t", null, it.title), h("span.stage st-" + it.stage, null, held ? (held.state === "parked" ? "Parked" : "On hold") : STAGE_WORD[it.stage] || it.stage)),
+        h("h3", null, h("span.t", null, held ? cleanTitle(it) : it.title), h("span.stage st-" + it.stage, null, held ? (held.state === "parked" ? "Parked" : "On hold") : STAGE_WORD[it.stage] || it.stage)),
         h("div.stat-s", null, `${it.batch ? it.batch + " · " : ""}asking ${money(it.price)} · you'd keep about ${pred != null ? money(pred) : "—"}${real && real.net != null ? ` · you kept ${money(real.net)}` : ""}${it.tracking ? ` · ${it.tracking}` : ""}${it.busRecorded ? " · payout recorded" : ""}`),
+        held ? h("p.stat-s.s-held", null, held.text) : null,
         h("div.row-actions", { style: "margin-top:6px" },
           held && room ? h("button.btn.small", { type: "button", onclick: () => room(it.id) }, "Clear the hold")
             : h("button.btn.quiet.small", { type: "button", onclick: () => { const b = blockerOf(it); if (b) { toast("On hold: " + b.text); return; } if (room && it.stage === "staged") { room(it.id); return; } $("#s-copy-box").value = listingText(it); toast("The listing text is in Listing text"); } }, "Listing text"),

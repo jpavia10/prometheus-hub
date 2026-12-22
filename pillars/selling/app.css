@@ -92,7 +92,11 @@ body.ag-stepping .place-now { display: none; }
 .ag-checks { display: grid; gap: 2px; margin: 0; padding: 0; border: 0; min-width: 0; }
 .ag-checks legend { padding: 0; margin-bottom: 4px; font-size: 14px; color: var(--p-gold); }
 .ag-check { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 15.5px; line-height: 1.35; color: var(--p-cream); cursor: pointer; }
-body .ag-step .ag-check input { flex: none; width: 24px; height: 24px; min-height: 0; margin: 0; accent-color: var(--p-gold); }
+/* the tick is a full finger's size (44 px) though it draws a 24 px box */
+body .ag-step .ag-check input { flex: none; -webkit-appearance: none; appearance: none; width: 44px; height: 44px; min-height: 44px; margin: 0 -8px 0 -10px; padding: 0; border: 0; border-radius: 10px; cursor: pointer;
+  background: center / 24px 24px no-repeat url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="5" fill="rgba(4,8,12,.55)" stroke="%23dbbe83" stroke-opacity=".7" stroke-width="1.5"/></svg>'); }
+body .ag-step .ag-check input:checked { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="5" fill="%23f4d494"/><path d="M6 12.5l4 4 8-9" fill="none" stroke="%231d1405" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'); }
+body .ag-step .ag-check input:focus-visible { outline: 2px solid var(--p-gold); outline-offset: -8px; }
 .ag-f { display: grid; gap: 6px; min-width: 0; font-size: 14px; color: var(--p-soft); }
 body .ag-step .ag-f :is(input, textarea) { display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; min-height: 48px; margin: 0; padding: 10px 12px; border: 1px solid var(--p-rim); border-radius: 12px; background: rgba(4, 8, 12, .55); color: var(--p-cream); font: 16px/1.4 var(--sans); outline: none; box-shadow: none; }
 body .ag-step .ag-f :is(input, textarea):focus { border-color: var(--p-gold); }
@@ -111,3 +115,4 @@ body .ag-step .ag-f input[type=date] { -webkit-appearance: none; appearance: non
 .mlt-card.ready::before { background: var(--good); }
 .mlt-card.ready .mlt-state { border-color: var(--good); color: var(--good); background: color-mix(in srgb, var(--good) 10%, transparent); }
 .mlt-card.ready .mlt-blocker b { color: var(--good); }
+.s-held { margin: 4px 0 0; color: var(--p-soft, #cfc6b4); }
