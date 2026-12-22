@@ -1,0 +1,542 @@
+{
+ "pillar": "aether",
+ "taken": "2026-12-22T07:05:30Z",
+ "sets": {
+  "before": {
+   "commit": "dfa58e1a61c9c8c96b78f328397fbb88d913a901",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.42,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Aether \u00b7 Atmospheric & Field Lab"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Aether \u00b7 field lab"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "400W solar yield/d"
+       ],
+       [
+        "p.kicker",
+        12,
+        "Shared living world \u00b7 read-only input"
+       ],
+       [
+        "h2#ae-world-heading",
+        11,
+        "Atmospheric source"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        11.5,
+        "\u2197 Broadcast Telemetry to Hub"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "Light today"
+       ],
+       [
+        "button.btn.quiet",
+        12.5,
+        "Check against USNO"
+       ],
+       [
+        "span.ae-tick",
+        11,
+        "6:59 am"
+       ],
+       [
+        "label.f",
+        10.5,
+        "SeasonWinter (Dec\u2013Feb) \u00b7 4.2hSpring (Mar"
+       ],
+       [
+        "span.stat-s",
+        9,
+        "Solar Yield (5.5h peak sun)"
+       ],
+       [
+        "span.stat-s",
+        11.5,
+        "Daylight 11h 10m \u00b7 snow line ~7400 ft"
+       ],
+       [
+        "span.pill.warn",
+        10.5,
+        "Deficit"
+       ],
+       [
+        "span.ae-tag",
+        9,
+        "ESSENTIAL"
+       ],
+       [
+        "span.pill",
+        10.5,
+        "770 Wh"
+       ],
+       [
+        "th",
+        11,
+        "Month"
+       ],
+       [
+        "span",
+        12,
+        "Telemetry and energy budgets stay in thi"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "All pillars"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Sylade"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "input",
+        24,
+        24,
+        ""
+       ]
+      ],
+      "wide": 384,
+      "high": 6344
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.25,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Aether \u00b7 Atmospheric & Field Lab"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Aether \u00b7 field lab"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "400W solar yield/d"
+       ],
+       [
+        "p.kicker",
+        12,
+        "Shared living world \u00b7 read-only input"
+       ],
+       [
+        "h2#ae-world-heading",
+        11,
+        "Atmospheric source"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        11.5,
+        "\u2197 Broadcast Telemetry to Hub"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "Light today"
+       ],
+       [
+        "button.btn.quiet",
+        12.5,
+        "Check against USNO"
+       ],
+       [
+        "span.ae-tick",
+        11,
+        "6:59 am"
+       ],
+       [
+        "label.f",
+        10.5,
+        "SeasonWinter (Dec\u2013Feb) \u00b7 4.2hSpring (Mar"
+       ],
+       [
+        "span.stat-s",
+        10,
+        "Solar Yield (5.5h peak sun)"
+       ],
+       [
+        "span.stat-s",
+        12.5,
+        "Daylight 11h 10m \u00b7 snow line ~7400 ft"
+       ],
+       [
+        "span.pill.warn",
+        10.5,
+        "Deficit"
+       ],
+       [
+        "span.ae-tag",
+        9,
+        "ESSENTIAL"
+       ],
+       [
+        "span.pill",
+        10.5,
+        "770 Wh"
+       ],
+       [
+        "th",
+        11,
+        "Month"
+       ],
+       [
+        "span",
+        12,
+        "Telemetry and energy budgets stay in thi"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "All pillars"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Sylade"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        181,
+        30,
+        "\u2197 Broadcast Telemetry to Hub"
+       ],
+       [
+        "input.pk-cp-range",
+        1172,
+        40,
+        "Solar array rated Watts"
+       ],
+       [
+        "button.tab",
+        146,
+        40,
+        "Solar & Autonomy"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "button.btn.quiet",
+        145,
+        34,
+        "Check against USNO"
+       ],
+       [
+        "input",
+        24,
+        24,
+        ""
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 4427
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "10465c631e184d06f38c38e02aa3bd5cb50e879f",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-logged.png"
+     ],
+     "errors": [],
+     "load_s": 0.44,
+     "audit": {
+      "small": [
+       [
+        "p.kicker",
+        12,
+        "Shared living world \u00b7 read-only input"
+       ],
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Example Array:"
+       ],
+       [
+        "span.ae-tick",
+        11,
+        "6:59 am"
+       ]
+      ],
+      "tiny": [
+       [
+        "input",
+        24,
+        22,
+        ""
+       ]
+      ],
+      "wide": 384,
+      "high": 7070
+     },
+     "before": {
+      "card": {
+       "kicker": "The passes \u00b7 Last light 5:17 pm \u00b7 waxing gibbous",
+       "title": "Log the passes before you drive",
+       "go": "Log a pass"
+      },
+      "passes": [
+       "unlogged",
+       "unlogged",
+       "unlogged"
+      ]
+     },
+     "tap_via": "sign",
+     "form_on": "pmc",
+     "after": {
+      "card": {
+       "kicker": "Mil Potrero Hwy \u00b7 advisory \u00b7 Last light 5:17 pm \u00b7 waxing gibbous",
+       "title": "Gusts on the grade, shaded ice",
+       "go": "Log what you see now"
+      },
+      "passes": [
+       "tejon:unlogged",
+       "frazier:unlogged",
+       "pmc:advisory"
+      ]
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-99-where-it-stopped.png"
+     ],
+     "errors": [],
+     "load_s": 0.34,
+     "audit": {
+      "small": [
+       [
+        "p.kicker",
+        12,
+        "Shared living world \u00b7 read-only input"
+       ],
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Example Array:"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "span.ae-tick",
+        11,
+        "6:59 am"
+       ]
+      ],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        905,
+        40,
+        "Example solar array rated Watt"
+       ],
+       [
+        "input",
+        24,
+        22,
+        ""
+       ]
+      ],
+      "wide": 1440,
+      "high": 5505
+     },
+     "before": {
+      "card": {
+       "kicker": "The passes \u00b7 Last light 5:17 pm \u00b7 waxing gibbous",
+       "title": "Log the passes before you drive",
+       "go": "Log a pass"
+      },
+      "passes": [
+       "unlogged",
+       "unlogged",
+       "unlogged"
+      ]
+     },
+     "tap_via": "road",
+     "form_on": "tejon",
+     "fail": "walk did not finish: Locator.select_option: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#ae-alert-form\").locator(\"[name=status]\")\n    - locator resolved to <select name=\"status\">\u2026</select>\n  - attempting select option action\n    2 \u00d7 waiting for element to be visible and enabled\n      - element is not vi"
+    }
+   ]
+  }
+ }
+}
