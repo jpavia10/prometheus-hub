@@ -1,0 +1,12 @@
+/* Scanned surfaces: 32 real materials (Poly Haven, CC0) on two sheets of 8 by 4. Colour, and relief: slope x, slope y, height.
+   Each square becomes a layer of a texture array, so any wall, roof or street can use any of them without a seam. */
+import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js";
+export const PH = { BRICKS: 0, BLOCKS: 1, RUBBLE: 2, RED: 3, PLASTER: 4, FLAKED: 5, SIDING: 6, PLANKS: 7, TIMBER: 8, THATCH: 9, CLAY: 10, OLDTILE: 11, SHINGLE: 12, GREYTILE: 13, COBBLE: 14, SETTS: 15, MOSSY: 16, PAVING: 17, GRASS: 18, MEADOW: 19, WORN: 20, EARTH: 21, FOREST: 22, SAND: 23, CLIFF: 24, CRAG: 25, LEAVES: 26, SNOW: 27, CUT: 28, LIME: 29, SLABS: 30, MOSS: 31 };
+const pic = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("missing picture " + src)); i.src = src; });
+export function blank() { const t = new THREE.DataArrayTexture(new Uint8Array([128, 128, 128, 255]), 1, 1, 1); t.format = THREE.RGBAFormat; t.needsUpdate = true; return t; }
+export async function surfaces(base, S = 512, cols = 8, rows = 4) {
+  const src = await Promise.all([pic(base + "art/surfaces.webp"), pic(base + "art/relief.webp")]), n = cols * rows, c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d", { willReadFrequently: true }), out = [];
+  for (const im of src) { const w = im.width / cols, d = new Uint8Array(S * S * 4 * n); for (let l = 0; l < n; l++) { g.drawImage(im, (l % cols) * w, (l / cols | 0) * w, w, w, 0, 0, S, S); d.set(g.getImageData(0, 0, S, S).data, l * S * S * 4); if (l % 6 === 5) await new Promise((r) => setTimeout(r)); } const t = new THREE.DataArrayTexture(d, S, S, n); t.format = THREE.RGBAFormat; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; out.push(t); }
+  return out; }
+/* sixteen trees and shrubs, scanned (Poly Haven, CC0) and photographed once at the game's own angle: which way each leaf faces, and its colour */
+export async function trees(base) { return (await Promise.all([pic(base + "art/trees-n.webp"), pic(base + "art/trees-c.webp")])).map((i) => { const t = new THREE.Texture(i); t.colorSpace = THREE.NoColorSpace; t.premultiplyAlpha = true; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 4; t.needsUpdate = true; return t; }); }

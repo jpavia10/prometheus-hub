@@ -66,7 +66,7 @@ for (let j = 0, q = 0; j < HN; j++) {
     let d = (hiB[q] << 8) | loB[q];
     d = (d >>> 1) ^ -(d & 1);
     ph += d;
-    HG[q] = ph / 200;
+    HG[q] = (((ph + 8192) & 65535) - 8192) / 200;
   }
 }
 for (let j = 0, q = 0; j < HN; j++) for (let i = 0; i < HN; i++, q++) {
