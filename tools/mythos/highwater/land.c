@@ -46,7 +46,7 @@ static float ground(float x, float z, float *forest, float *rock) {
   float ledge = ss(5.5f, 2.5f, z - s + n2 * 2.f) * (1 - up) * 9.f * (.5f + .5f * gn(x * .09f, 9.1f, 45)); h += ledge; h = mixf(h, fmaxf(top, h), up);
   float side = ss(-150, -250, wx) * ss(60, -10, z); h += side * 34 * rid(x * .013f, z * .013f + 8, 6, 47);
   /* stacks and islets off the coast */
-  if (d < -8) { float k = 0; static const float I[6][4] = { { 134, 146, 5.5f, 13 }, { 146, 156, 3.4f, 9 }, { 122, 158, 2.6f, 7 }, { -118, 138, 13, 6.5f }, { -96, 150, 5, 3.5f }, { 40, 150, 4, 1.4f } }; for (int i = 0; i < 6; i++) { float r = hypotf(x - I[i][0], z - I[i][1]) / I[i][2] + n2 * .35f; k = fmaxf(k, ss(1.25f, .72f, r) * (I[i][3] - h) * (.86f + .3f * n2)); } h += k; }
+  if (d < -8) { float k = 0; static const float I[6][4] = { { 134, 146, 5.5f, 13 }, { 146, 156, 3.4f, 9 }, { 122, 158, 2.6f, 7 }, { -118, 138, 13, 6.5f }, { -96, 150, 5, 3.5f }, { 41, 151, 4.6f, 7 } }; for (int i = 0; i < 6; i++) { float r = hypotf(x - I[i][0], z - I[i][1]) / I[i][2] + n2 * .35f; k = fmaxf(k, ss(1.25f, .72f, r) * (I[i][3] - h) * (.86f + .3f * n2)); } h += k; }
   if (d > 12) h = fmaxf(h, 1.5f + .012f * d); *rock = fmaxf(up * back, er * er); float woods = fb(x * .024f + 3, z * .024f + 5, 4, 51), clump = fb(x * .06f, z * .06f, 3, 53);
   float f = nw * 1.25f + ss(40, 90, x) * ss(-20, -60, z) * .9f + ss(-104, -118, z) * 0 + .34f * ss(60, 100, -x) + ss(-60, -100, z) * .35f; f += woods * .9f + clump * .45f - .18f; f *= 1 - ss(.0f, .7f, mead) * .97f; f *= ss(9, 22, d); f = cl(f, 0, 1); f *= 1 - ss(46, 72, h); *forest = f; return h;
 }
