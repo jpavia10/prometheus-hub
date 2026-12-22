@@ -160,7 +160,7 @@
       h("p.po-case-kicker", null, resolved || just ? "Done" : "What to do"),
       h("h2.po-case-title", null, w.title),
       just ? saidEl : null,
-      h("p.po-case-when" + (n != null && n < 0 && !resolved ? ".late" : ""), null, resolved ? `Marked done${w.lastDone && w.lastDone.on ? " " + long(w.lastDone.on) : ""}` : (just ? "Next: " : "") + dueLine(w)),
+      h("p.po-case-when" + (n != null && n < 0 && !resolved ? ".late" : ""), null, resolved ? `Marked done${w.lastDone && w.lastDone.on ? " " + long(w.lastDone.on) : ""}` : (just && w.due ? `Next: ${long(w.due, true)} · ${when(days(w.due))}` : dueLine(w))),
       steps.length && !just ? h("ol.po-steps", null, ...steps.map((t) => h("li", null, t))) : null,
       !resolved && !just && g.audit ? h("button.po-case-link", { type: "button", onclick: () => { const el = document.getElementById("po-wui-v2"); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); } }, "Open your self-audit") : null,
       !resolved && g.links && g.links.length ? h("p.po-case-links", null, ...g.links.map(([t, u]) => h("a", { href: u, target: "_blank", rel: "noopener" }, t + " ↗"))) : null,
