@@ -1,0 +1,752 @@
+{
+ "pillar": "garage",
+ "taken": "2026-12-22T06:38:29Z",
+ "sets": {
+  "before": {
+   "commit": "dfa58e1a61c9c8c96b78f328397fbb88d913a901",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.64,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Garage"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Garage \u00b7 service, fuel, and paperwork"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Set the odometer"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        11.5,
+        "10ft Deck Boards"
+       ],
+       [
+        "button.pk-cp-pill",
+        11.5,
+        "8ft Dimensional Studs"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "The bay"
+       ],
+       [
+        "span.plate-bay",
+        10.5,
+        "Bay 01 \u00b7 in the bay"
+       ],
+       [
+        "span.plate-power",
+        12.5,
+        "1.6L turbo hybrid \u00b7 227 hp combined"
+       ],
+       [
+        "span.plate-k",
+        10.5,
+        "Length"
+       ],
+       [
+        "div.plate-src",
+        11.5,
+        "Kia factory dimensions \u00b7 severe mountain"
+       ],
+       [
+        "label.f",
+        10.5,
+        "Door-Jamb Spec (PSI)"
+       ],
+       [
+        "span.pill",
+        11,
+        "Above TPMS threshold"
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "Part # / Torque Spec"
+       ],
+       [
+        "button.btn.quiet",
+        12.5,
+        "Save Spec"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Nothi"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Icarus"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 3882
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.75,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Garage"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Garage \u00b7 service, fuel, and paperwork"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Set the odometer"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        11.5,
+        "10ft Deck Boards"
+       ],
+       [
+        "button.pk-cp-pill",
+        11.5,
+        "8ft Dimensional Studs"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "The bay"
+       ],
+       [
+        "span.plate-bay",
+        10.5,
+        "Bay 01 \u00b7 in the bay"
+       ],
+       [
+        "span.plate-power",
+        12.5,
+        "1.6L turbo hybrid \u00b7 227 hp combined"
+       ],
+       [
+        "span.plate-k",
+        10.5,
+        "Length"
+       ],
+       [
+        "div.plate-src",
+        11.5,
+        "Kia factory dimensions \u00b7 severe mountain"
+       ],
+       [
+        "span.odo-u",
+        11,
+        "mi on the clock"
+       ],
+       [
+        "label.f",
+        10.5,
+        "Name on this device"
+       ],
+       [
+        "span.stat-k",
+        10,
+        "Estimated fuel \u00b7 84 mi"
+       ],
+       [
+        "button.btn.quiet",
+        12.5,
+        "Mark completed"
+       ],
+       [
+        "h2#g-maint-title",
+        11,
+        "Maintenance (Severe Mountain Schedule)"
+       ],
+       [
+        "span.pill",
+        11,
+        "unknown"
+       ],
+       [
+        "span.svc-int",
+        12,
+        "every 5,000 mi / 6 mo"
+       ],
+       [
+        "i",
+        12,
+        "2025 Sorento Hybrid owner's manual p. 10"
+       ],
+       [
+        "button#g-kia-severe.btn.quiet",
+        12.5,
+        "Load Kia severe schedule"
+       ],
+       [
+        "button#g-kia-normal.btn.quiet",
+        12.5,
+        "Load Kia normal schedule"
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "New service"
+       ],
+       [
+        "button.btn.small",
+        12.5,
+        "Track & Sync"
+       ],
+       [
+        "pre#g-dossier-preview",
+        11.5,
+        "VEHICLE MAINTENANCE & COMPLIANCE DOSSIER"
+       ],
+       [
+        "button.pk-ref-btn",
+        12.5,
+        "quote"
+       ],
+       [
+        "a.pk-ref-btn",
+        12.5,
+        "source \u2197"
+       ],
+       [
+        "span.pk-ref-tag",
+        12,
+        "2025 Sorento Hybrid"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Nothi"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Icarus"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        114,
+        30,
+        "10ft Deck Boards"
+       ],
+       [
+        "button.pk-cp-pill",
+        135,
+        30,
+        "8ft Dimensional Studs"
+       ],
+       [
+        "input.pk-cp-range",
+        1172,
+        40,
+        "Morning mountain garage temper"
+       ],
+       [
+        "button#pk-tab-0.tab",
+        57,
+        40,
+        "Bay"
+       ],
+       [
+        "button#pk-tab-1.tab",
+        169,
+        40,
+        "Odometer & economy"
+       ],
+       [
+        "button#pk-tab-2.tab",
+        88,
+        40,
+        "Trip cost"
+       ],
+       [
+        "button#pk-tab-3.tab",
+        181,
+        40,
+        "Factory Recalls & Win\u2026"
+       ],
+       [
+        "button#pk-tab-4.tab",
+        191,
+        40,
+        "Maintenance (Severe M\u2026"
+       ],
+       [
+        "button#pk-tab-5.tab",
+        116,
+        40,
+        "Log a service"
+       ],
+       [
+        "button#pk-tab-6.tab",
+        180,
+        40,
+        "Fuel Log (Optional Mo\u2026"
+       ],
+       [
+        "button#pk-tab-7.tab",
+        195,
+        40,
+        "CA DMV, Insurance & W\u2026"
+       ],
+       [
+        "button#pk-tab-8.tab",
+        124,
+        40,
+        "Resale dossier"
+       ],
+       [
+        "button#pk-tab-9.tab",
+        170,
+        40,
+        "Tires and chains for\u2026"
+       ],
+       [
+        "button#pk-tab-10.tab",
+        95,
+        40,
+        "Car seats"
+       ],
+       [
+        "button#pk-tab-11.tab",
+        153,
+        40,
+        "Riding in California"
+       ],
+       [
+        "button#pk-tab-12.tab",
+        129,
+        40,
+        "Sorento Hybrid"
+       ],
+       [
+        "button#pk-tab-13.tab",
+        187,
+        40,
+        "Cold weather and wint\u2026"
+       ],
+       [
+        "button#pk-tab-14.tab",
+        166,
+        40,
+        "Fluids and capacities"
+       ],
+       [
+        "button#pk-tab-15.tab",
+        181,
+        40,
+        "Warning & Indicator L\u2026"
+       ],
+       [
+        "button#pk-tab-16.tab",
+        177,
+        40,
+        "Mileage baseline and\u2026"
+       ],
+       [
+        "button#pk-tab-17.tab",
+        190,
+        40,
+        "From the owner's manu\u2026"
+       ],
+       [
+        "button#pk-tab-18.tab",
+        136,
+        40,
+        "Service bulletins"
+       ],
+       [
+        "button#pk-tab-19.tab",
+        177,
+        40,
+        "Tires and chain contr\u2026"
+       ],
+       [
+        "button#pk-tab-20.tab",
+        185,
+        40,
+        "What California charg\u2026"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "a.stat-s",
+        61,
+        18,
+        "NHTSA \u2197"
+       ],
+       [
+        "button.btn.quiet",
+        120,
+        34,
+        "Mark completed"
+       ],
+       [
+        "input#g-chains-carried",
+        24,
+        24,
+        ""
+       ],
+       [
+        "summary",
+        1186,
+        24,
+        "Chain-control rules (10) & Tej"
+       ],
+       [
+        "button#g-kia-severe.btn.quiet",
+        168,
+        34,
+        "Load Kia severe schedule"
+       ],
+       [
+        "button#g-kia-normal.btn.quiet",
+        171,
+        34,
+        "Load Kia normal schedule"
+       ],
+       [
+        "input",
+        24,
+        24,
+        ""
+       ],
+       [
+        "button.btn.small",
+        182,
+        34,
+        "Track & Sync"
+       ],
+       [
+        "button.chip.on",
+        37,
+        28,
+        "All"
+       ],
+       [
+        "button.chip",
+        110,
+        28,
+        "Sorento Hybrid"
+       ],
+       [
+        "button.pk-ref-btn",
+        54,
+        27,
+        "quote"
+       ]
+      ],
+      "wide": 1440,
+      "high": 27654
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "870369d4ce48a450f2c472d4a919ac1b0a4751e5",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-the-bike.png",
+      "phone-05-logged.png"
+     ],
+     "errors": [],
+     "load_s": 0.51,
+     "audit": {
+      "small": [
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Example Temp:"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 4641
+     },
+     "ready": {
+      "room": true,
+      "garage": true,
+      "of": "function"
+     },
+     "before": {
+      "active": "sorento",
+      "title": "Log the last service you did",
+      "go": "Log a service"
+     },
+     "after_tap": {
+      "active": "mt07",
+      "kicker": "2021 Yamaha MT-07 \u00b7 odometer not set",
+      "title": "Log the last service you did",
+      "go": "Log a service"
+     },
+     "after_log": {
+      "active": "mt07",
+      "logged": 1,
+      "title": "Log the last service you did",
+      "sub": "34 services on the schedule, none logged yet, so none can say when it is due.",
+      "go": "Log a service"
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-the-bike.png",
+      "desktop-05-logged.png"
+     ],
+     "errors": [],
+     "load_s": 1.06,
+     "audit": {
+      "small": [
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Example Temp:"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "span.stat-k",
+        10,
+        "Estimated fuel \u00b7 84 mi"
+       ]
+      ],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        924,
+        40,
+        "Example morning garage tempera"
+       ],
+       [
+        "a.stat-s",
+        61,
+        18,
+        "NHTSA \u2197"
+       ],
+       [
+        "input#g-chains-carried",
+        24,
+        24,
+        ""
+       ],
+       [
+        "summary",
+        1082,
+        24,
+        "Chain-control rules (10) & Tej"
+       ],
+       [
+        "input",
+        24,
+        24,
+        ""
+       ],
+       [
+        "button.chip.on",
+        37,
+        28,
+        "All"
+       ],
+       [
+        "button.chip",
+        110,
+        28,
+        "Sorento Hybrid"
+       ]
+      ],
+      "wide": 1440,
+      "high": 29997
+     },
+     "ready": {
+      "room": true,
+      "garage": true,
+      "of": "function"
+     },
+     "before": {
+      "active": "sorento",
+      "title": "Log the last service you did",
+      "go": "Log a service"
+     },
+     "after_tap": {
+      "active": "mt07",
+      "kicker": "2021 Yamaha MT-07 \u00b7 odometer not set",
+      "title": "Log the last service you did",
+      "go": "Log a service"
+     },
+     "after_log": {
+      "active": "mt07",
+      "logged": 1,
+      "title": "Log the last service you did",
+      "sub": "34 services on the schedule, none logged yet, so none can say when it is due.",
+      "go": "Log a service"
+     }
+    }
+   ]
+  }
+ }
+}
