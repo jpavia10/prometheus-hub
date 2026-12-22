@@ -59,9 +59,15 @@
         const top = geo.l[1] - geo.rad, full = geo.f[1] - top, lvl = f == null ? 0 : f, y = geo.f[1] - full * lvl;
         g.globalCompositeOperation = "lighter";
         if (lvl > 0) {
-          const gr = g.createLinearGradient(0, y, 0, geo.f[1]); gr.addColorStop(0, `rgba(255,222,150,${(on ? 0.55 : 0.4) * S.fade})`); gr.addColorStop(1, `rgba(255,190,90,${(on ? 0.3 : 0.18) * S.fade})`);
-          g.fillStyle = gr; g.fillRect(geo.l[0], y, geo.r[0] - geo.l[0], geo.f[1] - y);
-          const sh = S.still ? 0.8 : 0.7 + 0.3 * Math.sin(t * 2 + a.x0); g.fillStyle = `rgba(255,246,220,${0.75 * sh * S.fade})`; g.fillRect(geo.l[0], y - 1.5, geo.r[0] - geo.l[0], 3);
+          /* light pooled from the floor up to today's level, soft at its top and at the sides, motes rising in it */
+          const wdt = geo.r[0] - geo.l[0], soft = Math.min(60, full * 0.12), k = on ? 1.25 : 1;
+          const gr = g.createLinearGradient(0, y - soft, 0, geo.f[1]); gr.addColorStop(0, "rgba(255,214,140,0)"); gr.addColorStop(Math.min(0.5, soft * 2 / (geo.f[1] - y + soft)), `rgba(255,214,140,${0.32 * k * S.fade})`); gr.addColorStop(1, `rgba(255,186,92,${0.22 * k * S.fade})`);
+          g.fillStyle = gr; g.fillRect(geo.l[0], y - soft, wdt, geo.f[1] - y + soft);
+          const side = g.createLinearGradient(geo.l[0], 0, geo.r[0], 0); side.addColorStop(0, "rgba(0,0,0,.55)"); side.addColorStop(0.2, "rgba(0,0,0,0)"); side.addColorStop(0.8, "rgba(0,0,0,0)"); side.addColorStop(1, "rgba(0,0,0,.55)");
+          g.globalCompositeOperation = "destination-out"; g.fillStyle = side; g.fillRect(geo.l[0], y - soft, wdt, geo.f[1] - y + soft); g.globalCompositeOperation = "lighter";
+          const sh = S.still ? 0.8 : 0.65 + 0.35 * Math.sin(t * 2 + a.x0), bl = g.createLinearGradient(geo.l[0], 0, geo.r[0], 0); bl.addColorStop(0, "rgba(255,246,220,0)"); bl.addColorStop(0.5, `rgba(255,246,220,${0.55 * sh * S.fade})`); bl.addColorStop(1, "rgba(255,246,220,0)");
+          g.fillStyle = bl; g.fillRect(geo.l[0], y - 1, wdt, 2);
+          if (!S.still) for (let m = 0; m < 9; m++) { const ph = ((t * 0.05 + m * 0.111 + a.x0 * 0.001) % 1), mx = geo.l[0] + wdt * (0.15 + 0.7 * ((m * 0.618 + a.x0) % 1)), my = geo.f[1] - (geo.f[1] - y) * ph; g.fillStyle = `rgba(255,236,190,${0.7 * Math.sin(ph * Math.PI) * S.fade})`; g.beginPath(); g.arc(mx, my, 1.3, 0, 7); g.fill(); }
         } else {
           const p = S.still ? 0.5 : 0.5 + 0.5 * Math.sin(t * 1.6 + a.x0); g.fillStyle = `rgba(255,214,140,${0.05 * p * S.fade})`; g.fill();
         }
@@ -69,7 +75,7 @@
         if (on) { g.save(); archPath(g, S, a); g.shadowColor = "rgba(255,206,130,.9)"; g.shadowBlur = 14; g.strokeStyle = `rgba(244,212,148,${0.9 * S.fade})`; g.lineWidth = 2; g.stroke(); g.restore(); }
         /* its name and how far today has come, at its foot */
         const t0 = (D.days[today()] || {})[a.k], goal = D.goals[a.k], l1 = a.name, l2 = t0 == null ? "not logged today" : `${fmt(a.k, t0)}${goal ? " of " + fmt(a.k, goal) : ""}${a.unit ? " " + a.unit : ""}`;
-        const cx = (geo.l[0] + geo.r[0]) / 2, w = Math.max(geo.r[0] - geo.l[0] - 8, 96); pill(g, cx, geo.f[1] - 58, w, l1, l2, on);
+        const cx = (geo.l[0] + geo.r[0]) / 2, w = Math.min(190, Math.max(geo.r[0] - geo.l[0] + 30, 130)); pill(g, clamp(cx, w / 2 + 6, S.w - w / 2 - 6), geo.f[1] - 58, w, l1, l2, on);
       }
       /* the last seven days on the pool */
       const P = scr(S, POOL), y0 = (P[0][1] + P[2][1]) / 2 - (P[2][1] - P[0][1]) * 0.15, xs = P[0][0] + (P[1][0] - P[0][0]) * 0.12, xe = P[1][0] - (P[1][0] - P[0][0]) * 0.12;
