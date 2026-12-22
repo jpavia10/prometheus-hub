@@ -152,7 +152,7 @@
 
   /* ---------- the globe (stage.js) lives with the tools now ---------- */
   const globeBox = h("section.glass.span-12.o-globe", { id: "o-globe", "aria-label": "Your travel world" }, h("h2", null, "Your travel world"), h("p.stat-s", null, "Every trip on a globe, in the order you took them. Tap it for the next trip."), h("div.o-globe-frame"));
-  const grid = document.querySelector("#app .grid"); if (grid) grid.insertBefore(globeBox, grid.children[1] || null);
+  const grid = document.querySelector("#app .grid"); if (grid) grid.append(globeBox);   /* last, so the trip files and the index keep their sections */
   window.ODYSSEY_GLOBE_MOUNT = function (o) {
     const frame = globeBox.querySelector(".o-globe-frame"), cv = h("canvas", { role: "img", "aria-label": o.label || "Your travel world" }); frame.append(cv);
     const g = cv.getContext("2d"), cs = getComputedStyle(document.body), S = { w: 1, h: 1, dpr: 1, t: 0, dt: 0.016, still: STILL, ptr: { x: -1, y: -1 }, canvas: cv, layer: frame, data: null, accent: cs.getPropertyValue("--accent").trim() || "#9fd4d0", accent2: cs.getPropertyValue("--accent-2").trim() || "#f4d494", tick: 0 };
@@ -164,7 +164,7 @@
     cv.addEventListener("click", (e) => { const r = cv.getBoundingClientRect(); if (o.tap) { o.tap(e.clientX - r.left, e.clientY - r.top, S); refresh(); } });
     new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }, { rootMargin: "80px" }).observe(cv);
     addEventListener("resize", () => { size(); frameOnce(); }); addEventListener("pk:store", refresh);
-    size(); if (o.init) o.init(S, PK.ink); refresh(); return { S, refresh };
+    size(); if (o.init) o.init(S, PK.ink); refresh(); window.__odysseyGlobe = { S, section: globeBox, canvas: cv }; return { S, refresh };
   };
 
   const PL = PK.place({ scene, now, shelves, desk: { title: "Your trips and the house", note: "Every trip file, the routes, the atlas and the checks before you go" } });
