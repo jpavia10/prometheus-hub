@@ -796,7 +796,7 @@
     if (b.dataset.reg) { at.reg = b.dataset.reg; at.trip = null; at.pl = null; }
     else if (b.dataset.trip != null && b.matches("[data-trip]")) { at.trip = b.dataset.trip || null; at.pl = null; }
     else if (b.dataset.pl) at.pl = at.pl === b.dataset.pl ? null : b.dataset.pl;
-    else if (b.dataset.open) { const id = b.dataset.open; toggle(id, true); const c = document.querySelector(`.trip[data-trip="${CSS.escape(id)}"]`); if (c) c.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); return; }
+    else if (b.dataset.open) { enter(b.dataset.open); return; }   /* a place's visit opens that trip in its room */
     paintAtlas();
   });
 

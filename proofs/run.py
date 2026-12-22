@@ -413,6 +413,7 @@ with sync_playwright() as p:
         po.click('.at-reg[data-reg="europe"]'); po.wait_for_timeout(200); po.evaluate("document.querySelector('.at-map .at-hit').dispatchEvent(new MouseEvent('click', { bubbles: true }))"); po.wait_for_timeout(200)
         po.click('.at-pick [data-open]'); po.wait_for_timeout(500)
         a4 = po.evaluate("[...document.querySelectorAll('.trip.open')].map((t) => t.dataset.trip)")
+        po.evaluate("window.ODYSSEY_APP.closeTrip && window.ODYSSEY_APP.closeTrip()"); po.wait_for_timeout(300)   # 2026-12-22: the trip opened in its room over the page; back to the page for the globe
         # 22 Dec 2026: Odyssey is a place (the painted harbour opens the page), so the globe lives with the tools, in its own frame
         g1 = po.evaluate("() => { const s = window.__odysseyGlobe || (window.__stage || [])[0]; return s && s.S.data && s.S.data.trips ? { trips: s.S.data.trips.length, places: s.S.data.places.length, label: s.section.getAttribute('aria-label') } : null; }")
         GL = "(window.__odysseyGlobe ? window.__odysseyGlobe.canvas : document.querySelector('.pk-stage canvas'))"
