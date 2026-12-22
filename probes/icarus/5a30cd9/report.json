@@ -1,0 +1,272 @@
+{
+ "pillar": "icarus",
+ "taken": "2026-12-22T20:50:27Z",
+ "sets": {
+  "before": {
+   "commit": "988763806e25bd309c90daf33ac3add2e32d0575",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.63,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 4314
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.25,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        855,
+        40,
+        "Historical journal win rate"
+       ]
+      ],
+      "wide": 1440,
+      "high": 3711
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "5a30cd9e73c8b655a0d2727841d901b1606c6b53",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-logbook.png",
+      "phone-05-saved.png",
+      "phone-06-broke.png",
+      "phone-07-reload.png"
+     ],
+     "errors": [],
+     "load_s": 0.48,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 4689
+     },
+     "start": {
+      "bank": 0,
+      "rules": null,
+      "card": {
+       "kicker": "Before the first trade",
+       "title": "Set the bankroll you trade from",
+       "sub": "Your 1% risk cap, the 2%, 6% and 25% checks and every percentage here are worked from it. Nothing is filled in for you.",
+       "go": "Set the bankroll",
+       "also": "Log a trade"
+      }
+     },
+     "landed": {
+      "bookTop": 287,
+      "field": "b",
+      "fieldBottom": 513,
+      "mode": "bank",
+      "vh": 832
+     },
+     "bank": {
+      "bank": 5000,
+      "said": "Bankroll set: $5,000. 1% of it is $50 a trade.",
+      "mode": "trade"
+     },
+     "read": "Made $15, 3.0R. Risk to your stop $5, 0.10% of your bankroll. 1 check would flag it: missing trade thesis note.",
+     "saved1": {
+      "y": 0,
+      "geo": [
+       {
+        "id": "mxz6i0k2yc1f6",
+        "x": 0.5370370370370371,
+        "y": 0.4636240310077519,
+        "tone": "flag"
+       }
+      ],
+      "card": {
+       "kicker": "Saved \u00b7 2026-12-22",
+       "title": "SPY long: +$15, 3.0R",
+       "sub": "Amber on the line: 1 check flagged it. Tap its point for the details.",
+       "go": "Log another trade",
+       "also": "Undo"
+      }
+     },
+     "saved2": {
+      "geo": [
+       {
+        "id": "mxz6i0k2yc1f6",
+        "x": 0.10185185185185185,
+        "y": 0.5374993408216,
+        "tone": "flag"
+       },
+       {
+        "id": "mxz6i4aip93e2",
+        "x": 0.9722222222222222,
+        "y": 0.5133686930504556,
+        "tone": "broke"
+       }
+      ],
+      "card": {
+       "kicker": "Saved \u00b7 2026-12-22",
+       "title": "QQQ long: -$30",
+       "sub": "Marked red on the line: a rule broken. Tap its point for the details.",
+       "go": "Log another trade",
+       "also": "Undo"
+      }
+     },
+     "undo": {
+      "n": 1,
+      "said": "Took QQQ long off again.",
+      "card": {
+       "kicker": "1 closed \u00b7 0 open",
+       "title": "+$15 so far, rules held",
+       "sub": "Average risk 0.10% of the bankroll a trade.",
+       "go": "Log a trade",
+       "also": "Risk of ruin"
+      }
+     },
+     "reload": {
+      "n": 1,
+      "bank": 5000,
+      "card": {
+       "kicker": "1 closed \u00b7 0 open",
+       "title": "+$15 so far, rules held",
+       "sub": "Average risk 0.10% of the bankroll a trade.",
+       "go": "Log a trade",
+       "also": "Risk of ruin"
+      }
+     },
+     "result": "bankroll, two trades on the line, Undo took the second off, the first survived a reload"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-logbook.png",
+      "desktop-05-saved.png",
+      "desktop-06-broke.png",
+      "desktop-07-reload.png"
+     ],
+     "errors": [],
+     "load_s": 0.23,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 4092
+     },
+     "start": {
+      "bank": 0,
+      "rules": null,
+      "card": {
+       "kicker": "Before the first trade",
+       "title": "Set the bankroll you trade from",
+       "sub": "Your 1% risk cap, the 2%, 6% and 25% checks and every percentage here are worked from it. Nothing is filled in for you.",
+       "go": "Set the bankroll",
+       "also": "Log a trade"
+      }
+     },
+     "landed": {
+      "bookTop": 339,
+      "field": "b",
+      "fieldBottom": 528,
+      "mode": "bank",
+      "vh": 900
+     },
+     "bank": {
+      "bank": 5000,
+      "said": "Bankroll set: $5,000. 1% of it is $50 a trade.",
+      "mode": "trade"
+     },
+     "read": "Made $15, 3.0R. Risk to your stop $5, 0.10% of your bankroll. 1 check would flag it: missing trade thesis note.",
+     "saved1": {
+      "y": 0,
+      "geo": [
+       {
+        "id": "mxz6il1meiqyz",
+        "x": 0.5370370370370371,
+        "y": 0.4636240310077519,
+        "tone": "flag"
+       }
+      ],
+      "card": {
+       "kicker": "Saved \u00b7 2026-12-22",
+       "title": "SPY long: +$15, 3.0R",
+       "sub": "Amber on the line: 1 check flagged it. Tap its point for the details.",
+       "go": "Log another trade",
+       "also": "Undo"
+      }
+     },
+     "saved2": {
+      "geo": [
+       {
+        "id": "mxz6il1meiqyz",
+        "x": 0.10185185185185185,
+        "y": 0.5374993408216,
+        "tone": "flag"
+       },
+       {
+        "id": "mxz6ip2qqrcb2",
+        "x": 0.9722222222222222,
+        "y": 0.5133686930504556,
+        "tone": "broke"
+       }
+      ],
+      "card": {
+       "kicker": "Saved \u00b7 2026-12-22",
+       "title": "QQQ long: -$30",
+       "sub": "Marked red on the line: a rule broken. Tap its point for the details.",
+       "go": "Log another trade",
+       "also": "Undo"
+      }
+     },
+     "undo": {
+      "n": 1,
+      "said": "Took QQQ long off again.",
+      "card": {
+       "kicker": "1 closed \u00b7 0 open",
+       "title": "+$15 so far, rules held",
+       "sub": "Average risk 0.10% of the bankroll a trade.",
+       "go": "Log a trade",
+       "also": "Risk of ruin"
+      }
+     },
+     "reload": {
+      "n": 1,
+      "bank": 5000,
+      "card": {
+       "kicker": "1 closed \u00b7 0 open",
+       "title": "+$15 so far, rules held",
+       "sub": "Average risk 0.10% of the bankroll a trade.",
+       "go": "Log a trade",
+       "also": "Risk of ruin"
+      }
+     },
+     "result": "bankroll, two trades on the line, Undo took the second off, the first survived a reload"
+    }
+   ]
+  }
+ }
+}
