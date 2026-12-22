@@ -86,7 +86,7 @@
   }
   function finish() {
     const miss = (sit.missed || []).length, next = A.after(sit); $(".ac-left", box).textContent = "";
-    show(h("div.ac-body", null, h("div.ac-words2", null, h("h2.ac-teach", null, "The bridge holds."), h("p.ac-say", null, miss ? `${miss === 1 ? "One of them" : miss + " of them"} took a second try, so ${miss === 1 ? "it comes" : "they come"} back tomorrow. The rest wait longer each time you get them right.` : "All of it right the first time. Each one comes back a little later than the last time, just before you'd forget it."), h("p.ac-say.soft", null, "Try rolling the stone ball across."))), h("div.ac-foot2", null, h("div.ac-row2", null, h("button.place-also", { type: "button", onclick: () => close() }, "That's enough"), next ? h("button.place-go", { type: "button", onclick: () => A.start(next.id) }, next.label) : null))));
+    show(h("div.ac-body", null, h("div.ac-words2", null, h("h2.ac-teach", null, "The bridge holds."), h("p.ac-say", null, miss ? `${miss === 1 ? "One of them" : miss + " of them"} took a second try, so ${miss === 1 ? "it comes" : "they come"} back tomorrow. The rest wait longer each time you get them right.` : "All of it right the first time. Each one comes back a little later than the last time, just before you'd forget it."), h("p.ac-say.soft", null, "Try rolling the stone ball across."))), h("div.ac-foot2", null, h("div.ac-row2", null, h("button.place-also", { type: "button", onclick: () => close() }, "That's enough"), next ? h("button.place-go", { type: "button", onclick: () => A.start(next.id) }, next.label) : null)));
   }
   window.ACADEMIA_LEARN = { open, close, get sit() { return sit; }, get on() { return !!box; } };
 })();
