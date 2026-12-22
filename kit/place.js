@@ -83,7 +83,9 @@
     /* ---------- the next thing ---------- */
     function paintNow() {
       if (!now || !o.now) return; const n = o.now(); if (!n) { now.hidden = true; return; } now.hidden = false;
-      const sig = JSON.stringify([n.kicker, n.title, n.sub, n.progress, n.action, n.also && n.also.label]); if (now.dataset.sig === sig) { now.__n = n; return; } now.dataset.sig = sig; now.__n = n;
+      const sig = JSON.stringify([n.kicker, n.title, n.sub, n.progress > 0, n.action, n.also && n.also.label]);
+      if (now.dataset.sig === sig) { now.__n = n; const b = $(".place-bar > span", now); if (b) { b.style.width = `${Math.round(n.progress * 1000) / 10}%`; b.parentNode.setAttribute("aria-valuenow", String(Math.round(n.progress * 100))); } return; }   // only the bar moved: the button under a finger stays the same button
+      now.dataset.sig = sig; now.__n = n;
       const had = now.contains(document.activeElement);
       now.replaceChildren(h("div.place-card", null,
         h("p.place-kicker", null, n.kicker || ""), h("h2.place-title", null, n.title), n.sub ? h("p.place-sub", null, n.sub) : null,

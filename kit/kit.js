@@ -912,6 +912,10 @@
         var f0 = document.getElementById("field"); body.insertBefore(held, f0 || body.firstChild); body.classList.add("has-world");
         requestAnimationFrame(function () { requestAnimationFrame(function () { held.classList.add("on"); }); });
       }
+      /* a place (kit/place.js) is its painting: the still one is up as soon as it has arrived, and the living one takes over in its place */
+      if (!dive && body.hasAttribute("data-place")) {
+        held = el("div", "pk-world pk-flat"); held.setAttribute("aria-hidden", "true"); held.style.backgroundImage = 'url("' + url + '")'; body.insertBefore(held, body.firstChild); body.classList.add("has-world");
+      }
       var keepHeld = function () { if (held) held.classList.add("on"); else still(); };
       var s = document.createElement("script"); s.src = new URL("world.js", src).href;
       s.onload = function () {

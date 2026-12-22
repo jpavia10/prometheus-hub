@@ -136,7 +136,7 @@
   seek.addEventListener("change", () => { seeking = false; const c = byId(cur), d = (c && c.duration) || audio.duration; if (d) audio.currentTime = (seek.value / 1000) * d; });
   window.addEventListener("pagehide", () => save(true));
   document.addEventListener("visibilitychange", () => { if (document.hidden) save(true); });
-  if ("mediaSession" in navigator) { try { navigator.mediaSession.setActionHandler("play", () => toggle()); navigator.mediaSession.setActionHandler("pause", () => audio.pause()); navigator.mediaSession.setActionHandler("previoustrack", () => skip(-1)); navigator.mediaSession.setActionHandler("nexttrack", () => skip(1)); } catch (_) {} }
+  if ("mediaSession" in navigator) { try { navigator.mediaSession.setActionHandler("play", () => (window.ORPHEUS_ROOM && window.ORPHEUS_ROOM.mode ? window.ORPHEUS_ROOM.toggle() : toggle())); navigator.mediaSession.setActionHandler("pause", () => (window.ORPHEUS_ROOM && window.ORPHEUS_ROOM.mode ? window.ORPHEUS_ROOM.toggle() : audio.pause())); navigator.mediaSession.setActionHandler("previoustrack", () => skip(-1)); navigator.mediaSession.setActionHandler("nexttrack", () => skip(1)); } catch (_) {} }
 
   /* ---------- tabs ---------- */
   app.innerHTML = `

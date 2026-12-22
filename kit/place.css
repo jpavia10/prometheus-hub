@@ -11,6 +11,7 @@ body[data-place] #field { display: none; }
 /* the painting, whole and clear */
 body[data-place] .pk-world, body[data-place] canvas.pk-living { background-position: center var(--place-bg-y, 0); background-size: cover; -webkit-mask-image: none; mask-image: none; background-color: var(--p-ground); }
 body[data-place] .pk-world.on, body[data-place] canvas.pk-living.on, body[data-place] canvas.pk-living.arrive, body[data-place] .pk-world.pk-held.on { opacity: 1; }
+body[data-place] .pk-world.pk-flat { opacity: 1; transition: opacity .5s ease .25s; } body[data-place] .pk-world.pk-flat.gone { opacity: 0; }
 body[data-place] .veil { background: linear-gradient(to bottom, rgba(6, 12, 18, .5) 0, rgba(6, 12, 18, 0) 110px); }
 
 /* one line over the painting */

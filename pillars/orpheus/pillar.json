@@ -6,19 +6,34 @@
   "route": "pillars/orpheus/",
   "group": "mind",
   "hue": 259,
-  "mission": "Your own music, in your order: open audio from this device (kept in this browser, never uploaded), arrange the listening queue, choose what plays next and listen; the track you chose and the moment in it come back after a reload or a visit. Lock-screen controls; plays as the hub's media so ambience ducks under it. Export carries the queue, never the audio.",
-  "signature": "The harp: a string for each track in the queue, longer for a longer track; the selected one is lit and trembles while it plays.",
+  "mission": "A harp you can play and that can play to you: thirteen tunes from before 1929, three kinds of music with no end for falling asleep, and any of them played by you with the next string lit. Your own music has its place too: open audio from this device (kept in this browser, never uploaded), arrange the queue, and come back to the track and the moment you left.",
+  "signature": "The painted harp is a real one: touch any of its thirty strings, draw a finger across them, or watch the strings move as it plays.",
   "owns": [
     "prometheus.orpheus.tracks",
     "prometheus.orpheus.order",
     "prometheus.orpheus.positions",
     "prometheus.orpheus.selected",
-    "prometheus.orpheus.repeat"
+    "prometheus.orpheus.repeat",
+    "prometheus.orpheus.harp"
   ],
   "reads": [],
   "publishes": [],
   "search": [],
   "commands": [
+    {
+      "id": "harp",
+      "label": "Play the harp",
+      "open": "",
+      "words": [
+        "harp",
+        "strings",
+        "bach",
+        "satie",
+        "lullaby",
+        "sleep",
+        "carol"
+      ]
+    },
     {
       "id": "listen",
       "label": "Listen",

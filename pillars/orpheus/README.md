@@ -2,7 +2,16 @@
 
 Live since 17 Dec 2026 (V4.2, FX-20261216-CLAUDE-JOURNEYS). Permanent address: `pillars/orpheus/`.
 
-**First workflow:** arrange a listening queue, play local audio and return to the selected track.
+**A place since 21 Dec 2026** ([the layout](../../docs/architecture/PLACE.md)). The painted harp is a real one (`stage.js`): its thirty
+painted strings, C2 to D6, answer a finger or a sweep, and move when the harp plays by itself.
+
+- **Play it**: thirteen tunes from before 1929 (`tunes.js`, tested bar by bar; accompaniments this harp's own, and named so), with pace,
+  what comes after, and a fade-out timer. It remembers where the music stopped.
+- **Play it yourself**: the next string is lit; touch it and the harp fills in the rest up to the one after.
+- **To fall asleep to**: three kinds of music with no end, made as it goes, fading out by itself after half an hour unless told otherwise.
+- The sound (`harp.js`) is worked out from each string's partials, no recordings; the room around it is `audio/ir/hall`.
+
+**His own music, as first shipped:** arrange a listening queue, play local audio and return to the selected track.
 
 - **Open music** (`#open`): MP3, M4A, AAC, OGG, Opus, WAV or FLAC from this device. Each file is kept in this browser
   (IndexedDB `prometheus-orpheus`) and never uploaded, known by a fingerprint (SHA-256 of its first and last megabyte with its

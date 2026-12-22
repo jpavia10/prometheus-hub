@@ -239,6 +239,11 @@ var SHELL = [
   "./kit/place.js",
   "./pillars/calliope/library/index.js",
   "./pillars/calliope/shelf.js"
+]).concat([
+  /* Auto-synced by tools/audit/sw-precache-audit.mjs */
+  "./pillars/orpheus/harp.js",
+  "./pillars/orpheus/room.js",
+  "./pillars/orpheus/tunes.js"
 ]);
 
 self.addEventListener("install", function (event) {
