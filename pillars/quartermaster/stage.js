@@ -5,7 +5,7 @@
   if (!window.PK || !PK.stage) return;
   let hitZones = [];
 
-  const stage = PK.stage({
+  const stage = (window.QM_STAGE_MOUNT || PK.stage)({
     height: [190, 240],
     label: "Mountain-to-valley supply dispatch profile: tap any corridor node to filter open pickup stops.",
     data() { return window.QUARTERMASTER ? window.QUARTERMASTER.data() : null; },
@@ -123,7 +123,7 @@
     },
   });
 
-  if (window.QUARTERMASTER && stage && stage.draw) {
-    window.QUARTERMASTER.onChange(() => stage.draw());
+  if (window.QUARTERMASTER && stage && (stage.draw || stage.refresh)) {
+    window.QUARTERMASTER.onChange(() => (stage.draw ? stage.draw() : stage.refresh()));
   }
 })();

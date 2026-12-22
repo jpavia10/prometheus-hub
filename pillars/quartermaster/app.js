@@ -343,10 +343,14 @@
 
     // Scheduled runs
     const runs = S.list("runs").slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    const today = day();
     $("#qm-runs-list").innerHTML = runs.map((r) => {
       const cor = C.CORRIDORS.find((c) => c.id === r.corridor) || C.CORRIDORS[0];
-      return `<div class="kv"><span><b>${esc(r.date)}</b> · ${esc(cor.name)}${r.note ? ` · ${esc(r.note)}` : ""}</span><button class="btn quiet small" type="button" data-rdel="${esc(r.id)}">Remove</button></div>`;
+      const state = r.ranAt ? `<span class="pill good">ran ${esc(r.ranAt)}${r.closed ? ` · ${r.closed} stop${r.closed === 1 ? "" : "s"} picked up` : ""}</span>` : r.date < today ? `<span class="pill soon">past</span>` : "";
+      const ran = !r.ranAt && r.date <= today ? `<button class="btn small" type="button" data-rran="${esc(r.id)}">Ran it</button>` : "";
+      return `<div class="kv"><span><b>${esc(r.date)}</b> · ${esc(cor.name)}${r.note ? ` · ${esc(r.note)}` : ""} ${state}</span><span class="row-actions">${ran}<button class="btn quiet small" type="button" data-rdel="${esc(r.id)}">Remove</button></span></div>`;
     }).join("") || `<p class="empty">No consolidated valley runs scheduled yet.</p>`;
+    $("#qm-runs-list").querySelectorAll("[data-rran]").forEach((b) => (b.onclick = () => ranIt(b.dataset.rran)));
     $("#qm-runs-list").querySelectorAll("[data-rdel]").forEach((b) => (b.onclick = () => {
       const id = b.dataset.rdel;
       S.remove("runs", id);
@@ -670,8 +674,33 @@
     }catch(err){toast(err.message);}
   };
 
+  /* A run that happened (22 Dec 2026). A scheduled run stayed on the shared calendar as open after its day, and the stops it picked up
+     stayed open until each was ticked one by one, so the queue never emptied after a trip. Ran it closes the run on the calendar and
+     marks that corridor's open stops picked up, with an undo. */
+  function ranIt(id) {
+    const r = S.list("runs").find((x) => x.id === id); if (!r || r.ranAt) return;
+    const open = S.list("stops").filter((x) => x && !x.done && x.corridor === r.corridor);
+    for (const st of open) S.update("stops", st.id, { done: true, doneAt: r.date, doneOnRun: r.id });
+    S.update("runs", r.id, { ranAt: r.date, closed: open.length });
+    const dl = window.PB && PB.deadlines ? PB.deadlines.list().find((d) => d.source === "quartermaster" && d.ref === r.id) : null;
+    if (dl) PB.deadlines.setDone(dl.id, true);
+    paint(); notify();
+    toast(`Run done: ${open.length} stop${open.length === 1 ? "" : "s"} picked up`, 6000, () => {
+      for (const st of open) S.update("stops", st.id, { done: false, doneAt: null, doneOnRun: null });
+      S.update("runs", r.id, { ranAt: null, closed: null });
+      if (dl) PB.deadlines.setDone(dl.id, false);
+      paint(); notify();
+    });
+  }
+
   window.QUARTERMASTER = {
     onChange(fn) { listeners.add(fn); },
+    ranIt,
+    runs: () => S.list("runs").slice().sort((a, b) => String(a.date).localeCompare(String(b.date))),
+    stops: () => S.list("stops").filter((x) => x && !x.done),
+    low: () => C.parDeficits(stockRows()),
+    corridors: C.CORRIDORS,
+    verdict: (id, n) => C.evaluateRun({ corridorId: id, mpg: garageMpg(), stopCount: Math.max(1, n || 1), gasPrice: +$("#qc-gas").value || 4.85, wearPerMile: +$("#qc-wear").value || 0.14, shippingFee: +$("#qc-ship").value || 0 }),
     selectCorridor(id) { activeCorridorFilter = activeCorridorFilter === id ? "all" : id; paint(); notify(); },
     data() {
       const stops = S.list("stops").filter((s) => s && !s.done);
