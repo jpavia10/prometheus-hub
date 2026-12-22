@@ -34,3 +34,9 @@ test("the room draws the invention's own sketch onto the painted sheet and is wi
   assert.match(html, /data-place\b/);
   assert.ok(html.indexOf("kit/place.js") < html.indexOf('src="room.js"') && html.indexOf('src="room.js"') < html.indexOf('src="stage.js"'));
 });
+
+test("starting a build keeps the drafting table on it", async () => {
+  const { readFileSync } = await import("node:fs");
+  const app = readFileSync(new URL("../../pillars/foundry/app.js", import.meta.url), "utf8");
+  assert.match(app, /startBuild\(i\); const ix = table\(\)\.findIndex\(\(x\) => x\.project && x\.project\.ideaId === id\); if \(ix >= 0\) focus\(ix, true\);/);
+});

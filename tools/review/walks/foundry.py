@@ -19,4 +19,4 @@ def walk(pg, out, dev, log, shot):
     undo = pg.locator(".toast button").last
     if undo.count(): undo.click(); pg.wait_for_timeout(600)
     log["undone"] = pg.evaluate("FOUNDRY.data().projects.length")
-    log["result"] = "started and taken back" if log["started"]["projects"] == before + 1 and log["undone"] == before else "check the log"
+    log["result"] = "started and taken back" if log["started"]["projects"] == before + 1 and log["undone"] == before and log["started"]["card"]["title"] == log["turned"]["card"]["title"] else "check the log"

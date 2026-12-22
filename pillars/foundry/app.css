@@ -91,7 +91,7 @@ body[data-pillar="foundry"] .pk-stage-frame { height: clamp(380px, 56vh, 460px);
   background-size: 28px 28px; animation: fdy-in .45s cubic-bezier(.22, .8, .2, 1); }
 @keyframes fdy-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .table-sheet .sheet-title { font-size: clamp(19px, 3.6vw, 24px); }
-.table-note { margin: 0; color: var(--ink); font-size: 14.5px; line-height: 1.5; } .table-note .dim { color: var(--faint); font-size: 12.5px; }
+.table-note { margin: 0; color: var(--ink); font-size: 14.5px; line-height: 1.5; } .table-note .dim { color: var(--faint); font-size: 13px; }
 .table-sheet .sheet-foot { gap: 8px; flex-wrap: wrap; }
 .wall-list { display: grid; gap: 8px; }
 .wall-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line)); background: color-mix(in srgb, var(--accent) 3%, transparent); }
