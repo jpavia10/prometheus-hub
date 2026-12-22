@@ -402,7 +402,9 @@
     const sel = $("#g-log-sel"), was = sel.value, ranked = nextDueServices(now);
     const GROUPS = [["Due now", (d) => d.state === "overdue" || d.state === "due soon"], ["Coming up", (d) => d.state === "ok"], ["No record yet", (d) => d.state === "unknown"], ["Done once", (d) => d.state === "done"]];
     sel.innerHTML = GROUPS.map(([lab, f]) => { const L = ranked.filter(f); return L.length ? `<optgroup label="${lab}">${L.map((d) => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join("")}</optgroup>` : ""; }).join("");
+    /* kept as it was; else what is due, else the oil (the one most often done), never a once-only item by accident */
     if (was && svcs.some((x) => x.id === was)) sel.value = was;
+    else { const due = ranked.find((d) => d.state === "overdue" || d.state === "due soon"), oil = ranked.find((d) => /^engine oil/i.test(d.name) && d.state !== "done"); if (due || oil) sel.value = (due || oil).id; }
     const fo = $("#g-log").odometer; if (!fo.value || fo.dataset.auto === fo.value) { fo.value = odo() ? String(odo()) : ""; fo.dataset.auto = fo.value; }
     const hist = S.list(K("history")).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10);
     /* Each logged service shows the receipt filed for it in Records (a link, read live), or offers to file one there. */

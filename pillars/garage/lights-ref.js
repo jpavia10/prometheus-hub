@@ -778,7 +778,13 @@
     sec.id = "g-ops-v2";
     sec.className = "glass";
     sec.style.marginTop = "14px";
-    app.appendChild(sec);
+    /* 22 Dec 2026 (the second room): it sat under every tab of the tools with example temperatures in it; now it waits, closed, at the
+       end of the tools, where a link to it still opens it */
+    var fold = document.createElement("details");
+    fold.className = "place-more g-ops-fold";
+    fold.innerHTML = '<summary><b>Cold mornings and your parts list</b><span>Tire pressure on a frosty morning; the parts, fluids and torques you keep</span></summary>';
+    fold.appendChild(sec);
+    app.appendChild(fold);
 
     function calcPsi() {
       var spec = +(sec.querySelector("#gp-spec").value) || 35;
@@ -796,15 +802,15 @@
 
     function render() {
       var parts = getParts();
-      sec.innerHTML = '<h2>Mountain Cold-Temp Tire PSI &amp; Bay Part/Torque Locker</h2>' +
-        '<p class="stat-s">Tires lose ~1 PSI per 10°F drop between Bakersfield/Valencia (~70°F) and 4,632–5,550 ft frosty mornings.</p>' +
+      sec.innerHTML = '<h2>Tire pressure on a cold morning</h2>' +
+        '<p class="stat-s">Tires lose about 1 PSI for every 10°F colder. Put in where you fill up and tomorrow morning\'s low.</p>' +
         '<div class="form" style="margin-top:8px">' +
-          '<label class="f">Door-Jamb Spec (PSI)<input id="gp-spec" type="number" step="1" value="35"></label>' +
-          '<label class="f">Fill Temp (°F)<input id="gp-warm" type="number" step="1" value="68"></label>' +
-          '<label class="f">Mountain Overnight (°F)<input id="gp-cold" type="number" step="1" value="24"></label>' +
+          '<label class="f">Door sticker (PSI)<input id="gp-spec" type="number" step="1" value="35"></label>' +
+          '<label class="f">Where you fill up (°F)<input id="gp-warm" type="number" step="1" value="68"></label>' +
+          '<label class="f">Overnight low (°F)<input id="gp-cold" type="number" step="1" value="24"></label>' +
         '</div>' +
         '<div id="gp-out" class="stat-s" style="margin:8px 0 12px"></div>' +
-        '<h3 class="subhead">Verified Part Numbers, Fluids &amp; Torque Specs</h3>' +
+        '<h3 class="subhead">Parts, fluids and torques</h3><p class="stat-s">Check a number against your manual before you use it. Add your own below.</p>' +
         '<div id="gp-list" style="display:grid;gap:6px">' +
           parts.map(function (p) {
             return '<div class="kv"><span><span class="pill">' + (p.v === "mt07" ? "MT-07" : "Sorento HEV") + '</span> <b>' + p.item + '</b><br><span class="stat-s">' + p.spec + '</span></span></div>';

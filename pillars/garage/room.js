@@ -57,7 +57,7 @@
       /* its name and what is next, over it */
       if (n) {
         const box = scr(S, key === "mt07" ? BIKE : SUV), xs = box.map((p) => p[0]), ys = box.map((p) => p[1]), cx = (Math.min(...xs) + Math.max(...xs)) / 2, top = Math.min(...ys);
-        const l1 = n.v.label, l2 = n.top ? `${n.top.name}: ${left(n.top) || n.top.state}` : n.unknown ? (n.logged.length ? `${plural(n.unknown, "service")} with no record yet` : "no service logged yet") : "nothing on the schedule";
+        const l1 = n.v.label, l2 = n.top ? `${n.top.name}: ${left(n.top) || n.top.state}` : n.unknown ? (n.logged ? `${plural(n.logged, "service")} logged so far` : "no service logged yet") : "nothing on the schedule";
         g.font = `600 15px ${SERIF}`; const w1 = g.measureText(l1).width; g.font = `500 13px ${SANS}`; const w2 = g.measureText(l2).width, bw = Math.min(S.w - 16, Math.max(w1, w2) + 26), x = clamp(cx - bw / 2, 8, S.w - bw - 8), y = Math.max(60, top - 58);
         g.fillStyle = "rgba(6,14,18,.78)"; g.beginPath(); g.roundRect(x, y, bw, 46, 12); g.fill(); g.strokeStyle = `rgba(${col.join(",")},.55)`; g.lineWidth = 1; g.stroke();
         g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = "#fbf1dd"; g.font = `600 15px ${SERIF}`; g.fillText(l1, x + 13, y + 15);
@@ -81,7 +81,7 @@
     if (!n) return { kicker: "The garage", title: "Your vehicles", action: "Open the bay", go: () => reveal(".showroom") };
     if (n.top) { const d = n.top, word = d.state === "overdue" ? "is overdue" : d.state === "due soon" ? "is due soon" : "is next";
       return { kicker: `${n.v.label} · ${num(n.v.odometer)} mi`, title: `${d.name} ${word}`, sub: [left(d), d.dueDate ? "by " + d.dueDate : null, d.dueMiles ? "at " + num(d.dueMiles) + " mi" : null].filter(Boolean).join(" · "), progress: d.milesLeft != null && n.top.miles ? clamp(1 - d.milesLeft / n.top.miles, 0, 1) : 0, action: "Log this service", go: () => logTo(d.id), also }; }
-    if (n.open) return { kicker: `${n.v.label} · ${n.v.odometer ? num(n.v.odometer) + " mi" : "odometer not set"}`, title: "Log the last service you did", sub: n.logged.length ? `${plural(n.logged.length, "service")} logged so far; ${plural(n.open, "service")} on the schedule still have no record, so none can say when it is due.` : `${plural(n.open, "service")} on the schedule, none logged yet, so none can say when it is due.`, action: "Log a service", go: () => logTo(), also: n.v.odometer ? also : { label: "Set the odometer", go: () => reveal("#g-odo") } };
+    if (n.open) return { kicker: `${n.v.label} · ${n.v.odometer ? num(n.v.odometer) + " mi" : "odometer not set"}`, title: "Log the last service you did", sub: n.logged ? `${plural(n.logged, "service")} logged so far; ${plural(n.open, "service")} on the schedule still have no record, so none can say when it is due.` : `${plural(n.open, "service")} on the schedule, none logged yet, so none can say when it is due.`, action: "Log a service", go: () => logTo(), also: n.v.odometer ? also : { label: "Set the odometer", go: () => reveal("#g-odo") } };
     return { kicker: n.v.label, title: "Load the factory schedule", sub: "Then each service says when it is due.", action: "Open maintenance", go: () => reveal("#g-services"), also };
   }
 

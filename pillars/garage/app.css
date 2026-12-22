@@ -163,3 +163,10 @@ body[data-place] #g-services .kv.svc .row-actions { display: flex; flex-wrap: wr
 body[data-place] .g-rest { margin-top: 4px; }
 body[data-place] .g-sched { margin-top: 14px; border-top: 1px solid var(--p-rim, rgba(219,190,131,.3)); padding-top: 4px; }
 body[data-place] .g-sched[open] > :not(summary) { margin-top: 10px; }
+/* small things a finger or an eye has to find, on every screen */
+body[data-place] .stat-k { font-size: 13px; }
+body[data-place] #g-recalls a.stat-s { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+body[data-place] #g-chain label.check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+body[data-place] #g-chain input[type="checkbox"] { width: 24px; height: 24px; }
+body[data-place] #g-chain details > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.g-ops-fold > .glass { margin-top: 8px; }
