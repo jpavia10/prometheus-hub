@@ -1,3 +1,7 @@
+## [2026-12-22] Claude · The Fort: the woods
+
+Pines photographed nearly black and one oak's bark nearly white, so from the middle distance the forests looked like soot with ice at its feet. Both are corrected in the tree shader; no picture file changed.
+
 ## [2026-12-22] Claude · Mythos opens on the Fort
 
 The Fort's door comes first on the Mythos page, with a picture of the citadel as it looks now; Highwater stays below it until Joseph picks on the State Board (keep both, or take its door off). Two questions for him there: Highwater, and how the Fort runs on his phone.
