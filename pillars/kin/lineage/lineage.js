@@ -963,12 +963,12 @@
     /* museum portal diptych: 3D family tree (tree/) + curated family album (album/) side by side on wide screens */
     const doorsWrap = h("div", { class: "ln-doors" });
     const door = h("a", { class: "ln-door", href: "tree/" });
-    door.innerHTML = `<img src="tree/poster.webp" alt="" loading="lazy" decoding="async"><span class="ln-door-in"><span class="kicker">The family tree</span><b>Walk through the family</b><span class="ln-door-p">${L.people.length} people across ${Math.max(...Object.values(gensFrom(model())))} generations, set in time: every life from birth to death, every record beside the person it proves, the journeys on a globe, and what is still open.</span><span class="btn">Open the tree</span></span>`;
+    door.innerHTML = `<img src="tree/poster.webp" alt="" loading="lazy" decoding="async"><span class="ln-door-in"><span class="kicker">The family tree</span><b>Walk through the family</b><span class="ln-door-p">One person at a time, with their parents above them and their children below. Tap anyone to go to them, or pinch out to see all ${L.people.length} at once, back to the 1600s.</span><span class="btn">Open the tree</span></span>`;
     doorsWrap.appendChild(door);
     if (L.album) {
       const al = L.album, cover = (al.items.find((x) => x.id === "M-bill-culberson-family-1902") || al.items.find((x) => x.id === "M-bill-mary-portrait") || al.items[0]).img;
       const adoor = h("a", { class: "ln-door ln-door-album", href: "album/" });
-      adoor.innerHTML = `<img src="${DOCS}${cover}.webp" alt="" loading="lazy" decoding="async"><span class="ln-door-in"><span class="kicker">The album</span><b>${al.items.length} pictures, and a show for the table</b><span class="ln-door-p">Bill and Mary Culberson, Ada and Chester Moss, Peter Culberson's cavalry company, the aunts and uncles, Joseph Termenas's convoy: every picture checked by hand and linked to the tree. ${al.items.filter((x) => x.who).length} await identification.</span><span class="btn">Open the album</span></span>`;
+      adoor.innerHTML = `<img src="${DOCS}${cover}.webp" alt="" loading="lazy" decoding="async"><span class="ln-door-in"><span class="kicker">The album</span><b>${al.items.length} pictures, and a show for the table</b><span class="ln-door-p">Bill and Mary Culberson, Ada and Chester Moss, Peter Culberson's cavalry company, the aunts and uncles, Joseph Termenas's convoy: every picture checked by hand and linked to the tree. ${al.items.filter((x) => x.who).length} still need a name.</span><span class="btn">Open the album</span></span>`;
       doorsWrap.appendChild(adoor);
     }
     tree.insertBefore(doorsWrap, tree.querySelector(".ln-stage"));
