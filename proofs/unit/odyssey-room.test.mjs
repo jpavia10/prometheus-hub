@@ -31,5 +31,7 @@ test("the room opens on the painted window and keeps every tool, the globe among
 test("the globe sizes itself when its section opens (it was 1 x 1 when mounted in a hidden section)", async () => {
   const { readFileSync } = await import("node:fs");
   const room = readFileSync(new URL("../../pillars/odyssey/room.js", import.meta.url), "utf8");
-  assert.match(room, /new ResizeObserver\(\(\) => \{ size\(\); frameOnce\(\); \}\)\.observe\(cv\)/);
+  const kit = readFileSync(new URL("../../kit/place.js", import.meta.url), "utf8");
+  assert.match(room, /ODYSSEY_GLOBE_MOUNT = function \(o\) \{ const a = PK\.inset\(/, "the globe has a frame of its own again");
+  assert.match(kit, /new ResizeObserver\(\(\) => \{ size\(\); frameOnce\(\); \}\)\.observe\(cv\)/);
 });

@@ -1,7 +1,9 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
-> 22 Dec 2026 · [Places](docs/architecture/PLACE.md): thirty-two apps now open on a working painting with something to do at once. All thirteen new rooms, eighteen older apps rebuilt by Claude Duet, and Kin. Proof PLACE-1 opens the new rooms on a clean phone and uses three by touch; every older app has a unit test for the failure it had. Not checked here: any of it on a physical phone, how the harp and the reading voice sound. Recipes were not test-cooked. Atlas, Icarus, Bastion and Aegis still have their earlier layout.
+> 22 Dec 2026 · [Highwater](pillars/mythos/highwater/README.md) is a second game in Mythos, beside the Fort: gather, build, train, lead soldiers one by one or together. Proof HIGHWATER-1 plays it by touch and finds the town again after the page is closed. Seen only with software graphics so far: speed, heat and sound on a physical phone are open.
+
+> 22 Dec 2026 · [Places](docs/architecture/PLACE.md): thirty-six apps now open on a working painting with something to do at once. All thirteen new rooms, twenty-two older apps rebuilt by Claude Duet, and Kin. Proof PLACE-1 opens the new rooms on a clean phone and uses three by touch; every older app has a unit test for the failure it had. Not checked here: any of it on a physical phone, how the harp and the reading voice sound. Recipes were not test-cooked. Continuity, Privacy and Mythos's front page still have their earlier layout.
 
 > 21 Dec 2026 · [The Fort](pillars/mythos/fort/README.md) opens from Mythos and from the Mythos room in the city. Walls join on the diagonal and bend; stairs climb from wall to wall. Proof FORT-1 builds by touch, closes the page and finds every piece again. Joseph's changes reach the shared world by a change file he sends; nothing syncs by itself. Joseph reports it runs well on his Galaxy; no frame rate is recorded.
 
