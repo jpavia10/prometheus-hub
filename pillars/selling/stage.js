@@ -3,7 +3,7 @@
 (function () {
   const S = PK.store("selling"), I = PK.ink, NAMES = { staged: "Staged", listed: "Listed", sold: "Sold", shipped: "Shipped", closed: "Closed" };
   const usd = (n) => { const v = Math.round(n * 100) / 100; return "$" + v.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }); };
-  PK.stage({
+  (window.AGORA_STAGE_MOUNT || PK.stage)({
     label: "Items for sale on the way from staged to closed",
     data() { const items = S.list("items"), sum = window.SELLING ? SELLING.summarize(items) : { counts: {}, predictedNet: 0, realizedNet: 0 }; return { items, sum, stages: (window.SELLING && SELLING.STAGES) || Object.keys(NAMES) }; },
     readouts(D) { const live = D.items.filter((x) => x.stage !== "closed").length; return [{ v: live, k: "In the pipeline" }, { v: usd(D.sum.predictedNet), k: "Expected, listed + sold" }, { v: usd(D.sum.realizedNet), k: "Banked, shipped + closed", tone: D.sum.realizedNet > 0 ? "good" : "" }]; },
