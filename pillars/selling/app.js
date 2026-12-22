@@ -61,8 +61,8 @@
       </div>
 
       <div class="glass span-6"><h2>FB Marketplace "Shipping-Only" Copy Generator</h2>
-        <p class="sub">Click "FB Copy" on any item below or preview here to copy clean buyer-ready text.</p>
-        <textarea id="s-copy-box" rows="6" readonly aria-label="Listing text for Facebook Marketplace" placeholder="Tap &quot;FB Copy&quot; on any item below to generate shipping-only listing text." style="width:100%;margin-bottom:8px"></textarea>
+        <p class="sub">Tap "Listing text" on an item below. Fill in what you have checked, then copy it.</p>
+        <textarea id="s-copy-box" rows="6" aria-label="Listing text for Facebook Marketplace" placeholder="Tap &quot;Listing text&quot; on an item below." style="width:100%;margin-bottom:8px"></textarea>
         <div class="row-actions"><button class="btn small" id="s-copy-btn" type="button">Copy Listing Text</button></div>
       </div>
 
@@ -80,12 +80,15 @@
       <div class="glass span-12"><h2>Inventory Pipeline</h2><div id="s-list"></div></div>
     </section>`;
 
+  /* Only what is recorded (22 Dec 2026, Joseph: Agora wrote "Clean, tested & ready to ship" for laptops on hold and untested). The title,
+     the asking price and the channel he set (shipping only) are his; what he has checked about the item is his to write in the gap. */
   function buildFbCopy(title, price) {
-    return `${title} — $${Number(price || 0).toFixed(2)}\n\n• Clean, tested & ready to ship in protective packaging\n• SHIPPING ONLY (Tracked USPS/UPS within 1 business day — no local meetup)\n• Checkout directly via Buy Now / Platform Pay for buyer protection\n• Smoke-free mountain home · bundle offers welcome`;
+    return `${title} — $${Number(price || 0).toFixed(2)}\n\n• [What you've checked: condition, what's included, any marks]\n• Shipping only, tracked. No local pickup.`;
   }
   $("#s-copy-btn").onclick = async () => {
     const text = $("#s-copy-box").value;
-    if (!text.trim()) { toast('Tap "FB Copy" on an item first'); return; }
+    if (!text.trim()) { toast('Tap "Listing text" on an item first'); return; }
+    const gap = text.indexOf("[What you've checked"); if (gap >= 0) { const box = $("#s-copy-box"); box.focus(); box.setSelectionRange(gap, text.indexOf("]", gap) + 1); toast("Fill in what you have checked first"); return; }
     try { await navigator.clipboard.writeText(text); toast("Copied shipping-only listing copy!"); }
     catch (_) { $("#s-copy-box").select(); document.execCommand("copy"); toast("Copied text!"); }
   };
@@ -212,7 +215,7 @@
         h("h3", null, h("span.t", null, it.title), h("span.stage st-" + it.stage, null, it.stage)),
         h("div.stat-s", null, `${it.batch ? it.batch + " · " : ""}list ${money(it.price)} · est net ${pred != null ? money(pred) : "—"}${real && real.net != null ? ` · actual ${money(real.net)}` : ""}${it.tracking ? ` · ${it.tracking}` : ""}${it.busRecorded ? " · on bus" : ""}`),
         h("div.row-actions", { style: "margin-top:6px" },
-          h("button.btn.quiet.small", { type: "button", onclick: () => { $("#s-copy-box").value = buildFbCopy(it.title, it.price); toast("Generated FB copy above"); } }, "FB Copy"),
+          h("button.btn.quiet.small", { type: "button", onclick: () => { const b = blockerOf(it); if (b) { toast("On hold: " + b.text); return; } $("#s-copy-box").value = buildFbCopy(cleanTitle(it), it.price); toast("Listing text is above"); } }, "Listing text"),
           SELLING.nextStage(it.stage) ? h("button.btn.quiet.small", { type: "button", onclick: () => advance(it, SELLING.nextStage(it.stage)) }, `→ ${SELLING.nextStage(it.stage)}`) : null,
           it.stage === "shipped" || it.stage === "closed" ? (it.busRecorded ? h("span.stat-s",null,"Payout confirmed") : it.orderVersion===1 ? h("button.btn.small", { type: "button", onclick: () => recordPayout(it) }, "Confirm payout") : h("span.stat-s",null,"Legacy payout · reconcile separately")) : null,
           ["staged","listed"].includes(it.stage) && !it.orderId && !it.busRecorded ? h("button.btn.quiet.small", { type: "button", onclick: () => { if (confirm("Remove " + it.title + "?")) { S.remove("items", it.id); paint(); } } }, "Remove") : null
@@ -295,7 +298,7 @@
   const listedFor = (it) => it.stage === "listed" ? daysBetween(it.listedDate || it.date || (it.at || day()).slice(0, 10), day()) : null;
   window.AGORA = {
     items, paint, advance, recordPayout, cleanTitle, blockerOf, listedFor,
-    copy(it) { $("#s-copy-box").value = buildFbCopy(cleanTitle(it), it.price); },
+    copy(it) { if (blockerOf(it)) return false; $("#s-copy-box").value = buildFbCopy(cleanTitle(it), it.price); return true; },
     relist(it) { S.update("items", it.id, { listedDate: day() }); toast("Relist timer reset"); paint(); },
   };
 
