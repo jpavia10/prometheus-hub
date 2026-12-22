@@ -2,7 +2,7 @@
    as you log; around them, the last 30 days as a crown of lights, brighter the more of the day was logged; the streak in the middle. */
 (function () {
   const S = PK.store("apollo"), I = PK.ink, RINGS = [["steps", "Steps", "#ffc552"], ["sleep", "Sleep", "#b9a2ff"], ["train", "Training", "#ff7a8c"], ["water", "Water", "#5ee7ff"], ["protein", "Protein", "#7dffc0"]];
-  PK.stage({
+  (window.APOLLO_RINGS_MOUNT || PK.stage)({
     label: "Today against your goals, and the last 30 days",
     data() { const days = S.get("days", {}), goals = S.get("goals", {}), today = I.today(), back = (n) => { const d = new Date(today + "T12:00:00"); d.setDate(d.getDate() - n); return PK.day(d); };
       let streak = 0; for (let n = days[today] ? 0 : 1; days[back(n)]; n++) streak++;

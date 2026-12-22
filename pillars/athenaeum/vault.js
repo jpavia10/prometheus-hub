@@ -8,9 +8,17 @@
     return ideas.filter((i) => !i.archived && (i.lastResurfaced == null || age(i.lastResurfaced) >= 30))
       .sort((a, b) => a.created.localeCompare(b.created)).slice(0, n);
   }
+  /* Search reads what a person can read (22 Dec 2026): an idea's title, its words, its tags and its refinements. The example set's
+     placeholder notes ("Example note. linked idea vault ...", never shown as notes) and the import's bookkeeping fields used to match
+     too, so "vault" found 10 ideas that say nothing about a vault. Anything that is not an idea (a shelf entry) is searched whole. */
+  const placeholder = (t) => /^Example note\b/.test(String(t || ""));
+  function readable(i) {
+    if (!i || typeof i !== "object" || !Array.isArray(i.chain)) return JSON.stringify(i);
+    return [i.title, placeholder(i.body) ? "" : i.body, i.why, ...(i.tags || []), ...i.chain.filter((c) => c && !placeholder(c.text)).map((c) => c.text)].filter(Boolean).join("\n");
+  }
   function search(items, q) {
     const s = String(q || "").toLowerCase(); if (!s) return items;
-    return items.filter((i) => JSON.stringify(i).toLowerCase().includes(s));
+    return items.filter((i) => readable(i).toLowerCase().includes(s));
   }
   const V = { pickResurface, search };
   if (typeof window !== "undefined") window.VAULT = V;
