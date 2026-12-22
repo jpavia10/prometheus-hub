@@ -198,3 +198,9 @@ body[data-place] .b-dialog h2 { margin: 0 0 4px; font: italic 400 22px/1.25 var(
 body[data-place] .b-dialog .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 body[data-place] .b-dialog .form .f { min-width: 0; } body[data-place] .b-dialog .form input { width: 100%; min-width: 0; box-sizing: border-box; }
 body[data-place] .b-dialog::backdrop { background: rgba(5, 7, 14, .7); }
+/* the kit gives every field a dark well; on the tag the words are written straight into the stitched box
+   (the kit's rule weighs six classes through its :not() list, so these carry !important) */
+body[data-place] .b-tag-card .b-cell :is(input, select) { border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; outline: 0; color: var(--p-cream, #fbf1dd); }
+body[data-place] .b-tag-card .b-cell input[type=date] { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-height: 44px; text-align: left; color-scheme: dark; }
+body[data-place] .b-tag-card .b-cell input::-webkit-date-and-time-value { text-align: left; }
+body[data-place] .b-tag-card .b-cell select { -webkit-appearance: none; appearance: none; background-image: linear-gradient(45deg, transparent 50%, #f4d494 50%), linear-gradient(135deg, #f4d494 50%, transparent 50%) !important; background-position: calc(100% - 12px) 55%, calc(100% - 7px) 55% !important; background-size: 5px 5px !important; background-repeat: no-repeat !important; padding-right: 22px !important; }

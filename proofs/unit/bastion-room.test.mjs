@@ -19,7 +19,7 @@ test("Restocked moves an item's date and count in place, refuses a past date, an
   assert.match(app, /S\.update\("items", it\.id, \{ expiry: exp\.value, qty: Math\.max\(1, \+qty\.value \|\| 1\)/);
   assert.match(app, /if \(exp\.value <= day\(\)\) \{ status\.textContent = "That date has already passed: check the year\."; return; \}/);
   assert.match(app, /toast\(`Restocked: \$\{it\.name\} to \$\{exp\.value\}`, 6000, \(\) => \{ S\.update\("items", it\.id, prev\);/);
-  assert.match(app, /it\.expiry \? h\("button\.btn\.quiet\.small", \{ type: "button", onclick: \(\) => restock\(it\) \}, "Restocked"\)/);
+  assert.match(app, /it\.expiry \? h\("button\.btn\.quiet\.small", \{ type: "button", onclick: \(\) => restock\(it\) \}, "Replaced"\)/);
 });
 
 test("the gear room reads the page's own items and is wired as a place", () => {

@@ -94,7 +94,7 @@
       const rail = !it.expiry ? "div.kv.plate" : it.expiry < day() ? "div.kv.plate.bad" : it.expiry <= PB_safe_add(day(), 90) ? "div.kv.plate.warn" : "div.kv.plate";
       $("#b-list").append(h(rail, { id: "b-it-" + it.id },
         h("span", null, `${it.name} `, h("span.qty", null, `×${it.qty || 1}`), " ", h("span.stat-s", null, [KIND[it.category] || it.category, WHERE_S[it.location || "bag"], it.weightOz ? BASTION.fmtWeight((it.weightOz || 0) * (it.qty || 1)) : ""].filter(Boolean).join(" · "))),
-        h("span.b-acts", null, h("span", { html: st }), " ", it.expiry ? h("button.btn.quiet.small", { type: "button", onclick: () => restock(it) }, "Restocked") : h("button.btn.quiet.small", { type: "button", onclick: () => restock(it) }, "Add its date"), " ", h("button.btn.quiet.small", {
+        h("span.b-acts", null, h("span", { html: st }), " ", it.expiry ? h("button.btn.quiet.small", { type: "button", onclick: () => restock(it) }, "Replaced") : h("button.btn.quiet.small", { type: "button", onclick: () => restock(it) }, "Add its date"), " ", h("button.btn.quiet.small", {
           type: "button",
           onclick: () => {
             const prev = S.list("items"); S.remove("items", it.id);
@@ -249,7 +249,7 @@
     const prevList = S.list("items"), text = $("#b-paste").value, made = [];
     for (const r of rows) made.push(S.add("items", { name: r.name, qty: r.qty, category: "other", location: "bag", weightOz: 0, expiry: null }).id);
     $("#b-paste").value = ""; paint();
-    say({ kind: "packed", loc: "bag", title: `${rows.length} item${rows.length === 1 ? "" : "s"} added to the go-bag`, sub: "Give each one its date when you can: Add its date, next to it in the list.", undo: () => { S.set("items", prevList); if (window.PB) made.forEach((id) => PB.deadlines.unpublish("bastion", id)); $("#b-paste").value = text; paint(); } });
+    say({ kind: "packed", loc: "bag", title: `${rows.length} item${rows.length === 1 ? "" : "s"} added to the go-bag`, sub: "Give each one its date when you can: tap Add its date next to it in the list.", undo: () => { S.set("items", prevList); if (window.PB) made.forEach((id) => PB.deadlines.unpublish("bastion", id)); $("#b-paste").value = text; paint(); } });
   };
   $("#export").onclick = () => download(`bastion_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
