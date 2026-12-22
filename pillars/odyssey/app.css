@@ -322,3 +322,4 @@ body[data-place] .oy-room .check-col h4.oy-h { font-size: 21px; }
 body[data-place] :is(.jr-place, .jr-when, .jr-count) { font-size: 13px; letter-spacing: .04em; }
 @media (prefers-reduced-motion: reduce) { .oy-flash h3 { animation: none; } .oy-name { transition: none; } }
 body.oy-open .toast { z-index: 99; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }   /* Undo stays in reach over the trip */
+.oy-fbtns { display: flex; flex-wrap: wrap; gap: 8px; }

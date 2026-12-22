@@ -417,7 +417,7 @@
       <details class="o-more wide"><summary>More: where, the weather, who's coming</summary>
         <label class="f wide">Destination<input name="dest" maxlength="100"></label>
         <div class="row-actions">${ctxHTML(t)}</div></details>
-      <div class="row-actions wide"><button class="btn small" type="submit">Save</button><button class="btn quiet small" type="button" data-x>Cancel</button></div>`;
+      <div class="oy-fbtns wide"><button class="btn small" type="submit">Save</button><button class="btn quiet small" type="button" data-x>Cancel</button></div>`;
     f.name.value = t.name || ""; f.start.value = t.start || ""; f.end.value = t.end || ""; f.dest.value = t.dest || "";
     f.querySelector("[data-x]").onclick = () => { f.reset(); f.name.value = t.name || ""; f.start.value = t.start || ""; f.end.value = t.end || ""; f.dest.value = t.dest || ""; f.hidden = true; };
     f.addEventListener("submit", (e) => {
@@ -436,7 +436,7 @@
     f.innerHTML = `<label class="f wide">Place<input name="name" required maxlength="80" placeholder="Tagaytay, Big Sur, a friend's house…"></label>
       <label class="f">Day<input name="at" type="date" min="${esc(t.start)}" max="${esc(t.end)}"></label>
       <details class="o-more wide"><summary>More: a note</summary><label class="f wide">Note<input name="note" maxlength="140" placeholder="Where you stayed, who you saw"></label></details>
-      <div class="row-actions wide"><button class="btn small" type="submit">Add this stop</button><button class="btn quiet small" type="button" data-x>Cancel</button></div>`;
+      <div class="oy-fbtns wide"><button class="btn small" type="submit">Add this stop</button><button class="btn quiet small" type="button" data-x>Cancel</button></div>`;
     f.querySelector("[data-x]").onclick = () => { f.reset(); f.hidden = true; };
     f.addEventListener("submit", (e) => {
       e.preventDefault();
