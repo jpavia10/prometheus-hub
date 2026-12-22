@@ -93,7 +93,7 @@ body[data-place] :is(.fine, .sub) { font-size: 14px; } body[data-place].pk-v2 .e
 body[data-place].pk-v2 :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]), select, textarea) { border: 1px solid var(--line-strong); border-radius: 12px; background: rgba(6, 13, 19, .7); }
 @media (max-width: 859px) { body[data-place] .pk-cockpit-btn { display: none; } }
 .place-about { margin: 34px 0 0; color: var(--p-soft); } .place-about summary { min-height: 44px; display: inline-flex; align-items: center; font: 500 15px var(--sans); color: var(--p-gold); cursor: pointer; list-style: none; } .place-about summary::-webkit-details-marker { display: none; } .place-about p { margin: 0; max-width: 44em; font-size: 15px; line-height: 1.6; }
-body[data-place].pk-v2 .foot { margin-top: 14px; font-size: 13px; color: var(--faint); } body[data-place] .foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
+body[data-place].pk-v2 .foot { margin-top: 14px; font-size: 13px; color: var(--faint); } body[data-place] .foot a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 6px; }
 
 /* the way between places */
 body[data-place] .pk-dock { padding: 4px; border-radius: 20px; border: 1px solid var(--p-rim); background: rgba(9, 19, 27, .93); box-shadow: 0 16px 34px -16px #000; } body[data-place] .pk-dock::before { display: none; }

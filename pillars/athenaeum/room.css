@@ -54,7 +54,7 @@ body.ath[data-place] :is(.ath-codex h3, .ath-found h3, .ath-eyebrow, .ath-sub, .
 body.ath[data-place] :is(.ath-era time, .ath-era small, .ath-folio, .ath-sorts .ath-chip, .ath-era-count, .ath-rowmain .ath-kept em, .ath-row.shelf .ath-rowmain em, .ath-meter b, .ath-pv, .ath-tag, .ath-codex small, .ath-thread, .ath-spine time, .ath-rel small, .ath-step b, .ath-form label > span, .ath-hit small,
   .lib-bar span, .lib-count, .lib-top, .lib-src, .lib-pill, .lib-era summary b, .lib-rel, .lib-rlink, .lib-otd-card small, .lib-otd-when, .lib-gh span, .lib-cell, .lib-perma, .lib-clear, .lib-rw > summary, .lib-feas, .lib-open, .lib-rw-list span, .lib-q-meta,
   .ath-thread-row .ath-kept small, .ath-thread-meta, .ath-thread-source) { font-size: 13px; letter-spacing: 0; }
-body.ath[data-place] :is(.ath-era time, .ath-pv, .ath-tag, .ath-step b, .lib-pill, .lib-src, .ath-folio, .ath-era-count) { text-transform: none; }
+body.ath[data-place] :is(.ath-era time, .ath-pv, .ath-tag, .ath-step b, .lib-pill, .lib-src, .ath-folio, .ath-era-count, .ath-thread, .ath-spine time, .ath-codex h3, .ath-eyebrow, .lib-eyebrow, .ath-thread-head) { text-transform: none; letter-spacing: 0; }
 body.ath[data-place] .ath-tag, body.ath[data-place] .ath-chip, body.ath[data-place] .ath-sorts .ath-chip { min-height: 44px; }
 body.ath[data-place] .ath-find { background: rgba(6, 12, 18, .82); }
 body.ath[data-place] .ath-find .ath-ic, body.ath-room .ath-find .ath-ic { width: 44px; height: 44px; }
