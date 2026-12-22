@@ -363,6 +363,10 @@
   if (bar && at >= 0 && parts[at + 1] && !embedded && !bar.querySelector(".compass")) {
     const here = parts[at + 1];
     const seats = [["kairos", "Kairos"], ["apollo", "Apollo"], ["piano", "Piano"], ["hermes", "Hermes"], ["argus", "Argus"], ["selling", "Marketplace"], ["icarus", "Icarus"], ["garage", "Garage"], ["odyssey", "Odyssey"], ["bastion", "Bastion"], ["records", "Records"], ["athenaeum", "Athenaeum"], ["privacy", "Privacy"], ["hearth", "Hearth"], ["games", "Games"], ["forge", "Forge"], ["foundry", "Foundry"], ["observatory", "Observatory"], ["kin", "Kin"], ["sylade", "Sylade"], ["aether", "Aether"], ["polis", "Polis"], ["mythos", "Mythos"], ["continuity", "Continuity"], ["atlas", "Atlas"], ["aegis", "Aegis"], ["quartermaster", "Quartermaster"]];
+    /* The thirteen places (21 Dec 2026) are their own round, by the plain name of what each is for: they were in no list, so both
+       neighbours said "Desk". */
+    const places = [["calliope", "Reading"], ["orpheus", "Music"], ["dionysia", "Cinema"], ["aesthetica", "Gallery"], ["iris", "Atelier"], ["academia", "Learning"], ["archimedes", "Science"], ["daedalus", "Technology"], ["ambrosia", "Kitchen"], ["demeter", "Garden"], ["artemis", "Animals"], ["chronicle", "Life story"], ["elysium", "Retreat"]];
+    const pi = places.findIndex(([id]) => id === here);
     const idx = seats.findIndex(([id]) => id === here);
     const link = (id, name, current) => h("a", Object.assign({ href: id ? "../" + id + "/" : "../../#/" }, current ? { "aria-current": "page" } : {}), name);
     const step = (seat, dir) => {
@@ -377,8 +381,8 @@
         "aria-keyshortcuts": keys
       }, h("span.compass-go", { "aria-hidden": "true" }, dir < 0 ? "‹" : "›"), h("span.compass-name", null, name));
     };
-    const prev = idx > 0 ? seats[idx - 1] : null;
-    const next = idx >= 0 && idx < seats.length - 1 ? seats[idx + 1] : null;
+    const prev = pi >= 0 ? places[(pi + places.length - 1) % places.length] : idx > 0 ? seats[idx - 1] : null;
+    const next = pi >= 0 ? places[(pi + 1) % places.length] : idx >= 0 && idx < seats.length - 1 ? seats[idx + 1] : null;
     const track = h("div.compass-track", null,
       link("", "Desk", false),
       ...seats.map(([id, name]) => link(id, name, id === here)));

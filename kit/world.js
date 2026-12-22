@@ -109,26 +109,46 @@
       var A = acc ? rgbOf(acc.hue, acc.sat / 100, 0.6) : [0.6, 0.7, 1];
       if (acc) { document.body.style.setProperty("--world-accent", acc.css); document.body.classList.add("has-living"); }
       gl.uniform3fv(U.A, A); gl.uniform2f(U.IR, ims[0].naturalWidth, ims[0].naturalHeight);
-      gl.uniform1f(U.FY, FOCUS[o.id] || (acc && acc.fy != null ? acc.fy : 0.46)); gl.uniform1f(U.BAND, 0.19);
+      /* A place (kit/place.js, 21 Dec 2026): the page opens on the whole painting, so its subject sits where the painter put it. body[data-focus]
+         is the subject's height in the painting, body[data-band] where that height goes on the screen (0.4 when not given). */
+      var bandWhole = 0.46, place = document.body.hasAttribute("data-place"), fy = FOCUS[o.id] || (acc && acc.fy != null ? acc.fy : 0.46), band = 0.19;
+      function frameIt() {
+        if (!place) return; var iw = ims[0].naturalWidth, ih = ims[0].naturalHeight, sc = Math.max(innerWidth / iw, innerHeight / ih), f = innerHeight / (ih * sc);
+        fy = parseFloat(document.body.dataset.focus) || 0.5; bandWhole = Math.max(1 - (1 - fy) / f, Math.min(fy / f, 0.5));
+        band = Math.min(fy / f, parseFloat(document.body.dataset.band) || 0.4); bandCur = band; gl.uniform1f(U.FY, fy);      /* its foot may run out: the page's own ground is over it. Alone on the screen (View), it sits whole. */
+      }
+      gl.uniform1f(U.FY, fy); gl.uniform1f(U.BAND, band);
 
       var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
       var st = { px: 0, py: 0, tx: 0, ty: 0, z: o.dive ? 1.6 : 1.06, fl: o.dive ? 1 : 0, q: 1, slow: 0 }, z0 = st.z, fl0 = st.fl, tArr = o.since || 0;   /* since: the arrival clock already started (the held painting, kit.js) */
       if (still) { st.z = 1; st.fl = 0; z0 = 1; fl0 = 0; }
-      var scale = 0.8;
-      function size() { var d = Math.min(1, devicePixelRatio || 1) * scale; cv.width = Math.round(innerWidth * d); cv.height = Math.round(innerHeight * d); gl.viewport(0, 0, cv.width, cv.height); }
+      var scale = place ? 1 : 0.8, bandCur = band;
+      function size() { var d = Math.min(place ? 1.75 : 1, devicePixelRatio || 1) * scale; frameIt(); cv.width = Math.round(innerWidth * d); cv.height = Math.round(innerHeight * d); gl.viewport(0, 0, cv.width, cv.height); }
       size(); addEventListener("resize", function () { size(); wake(); }, { passive: true });
-      var t0 = performance.now(), last = t0, raf = 0, lastDraw = 0, vis = true, bandCur = 0.19;
+      var t0 = performance.now(), last = t0, raf = 0, lastDraw = 0, vis = true;
       function peeking() { return document.body && document.body.classList.contains("pk-world-peek"); }
       function scr() { return peeking() ? 0 : Math.max(0, (window.scrollY || 0) / Math.max(1, innerHeight)); }
       function draw(now) {
-        var T = (now - t0) / 1000;
-        var wantBand = peeking() ? 0.46 : 0.19;
+        var T = (now - t0) / 1000; lastT = T;
+        var wantBand = place ? (peeking() ? bandWhole : band) : peeking() ? 0.46 : 0.19;
         bandCur += (wantBand - bandCur) * (still ? 1 : 0.14);
         gl.uniform1f(U.BAND, bandCur);
         gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.T, still ? 8 : T); gl.uniform2f(U.P, st.px, st.py);
         gl.uniform1f(U.SCR, scr()); gl.uniform1f(U.Z, st.z); gl.uniform1f(U.FL, st.fl); gl.uniform1f(U.Q, st.q);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
+      /* where a point of the painting (u, v from 0 to 1; dep from its depth map) is on the screen now, in CSS px: the shader's own
+         arithmetic run backwards, so a scene can draw exactly on a painted object while the picture breathes and leans */
+      var dc = document.createElement("canvas"); dc.width = 90; dc.height = 160; var dg = dc.getContext("2d", { willReadFrequently: true }), dd = null;
+      try { dg.drawImage(ims[1], 0, 0, 90, 160); dd = dg.getImageData(0, 0, 90, 160).data; } catch (e) { dd = null; }
+      var lastT = 0;
+      window.PKWorld.depth = function (u, v) { return dd ? dd[(Math.max(0, Math.min(159, Math.floor(v * 160))) * 90 + Math.max(0, Math.min(89, Math.floor(u * 90)))) * 4] / 255 : 0.5; };
+      window.PKWorld.project = function (u, v, dep) {
+        var iw = ims[0].naturalWidth, ih = ims[0].naturalHeight, sc = Math.max(innerWidth / iw, innerHeight / ih), sx = iw * sc, sy = ih * sc, T = still ? 8 : lastT;
+        var ox = st.px * (dep - 0.35) * 0.03 + Math.sin(T * 0.11) * 0.003 * dep, oy = st.py * (dep - 0.35) * 0.03 + Math.cos(T * 0.09) * 0.003 * dep + scr() * (0.16 + dep * 0.14);
+        var zz = st.z * (1 + (0.014 + 0.012 * Math.sin(T * 0.08)) * (0.3 + dep));
+        return [(0.5 + (u - ox - 0.5) * zz) * sx + (innerWidth - sx) / 2, ((v - oy - fy) * zz) * sy + bandCur * innerHeight, sx * zz];
+      };
       function frame(now) {
         raf = 0; if (document.hidden) return;
         var dt = Math.min(0.1, (now - last) / 1000); last = now;
@@ -143,7 +163,7 @@
           var c0 = performance.now(); draw(now); lastDraw = now; var cost = performance.now() - c0; if (st.zFirst == null) { st.firstAge = tArr ? Math.max(0, (now - tArr) / 1000) : 0; if (!tArr) tArr = performance.now(); st.zFirst = st.z; st.z0 = z0; cost = 0; }   /* firstAge: the age this frame's zoom was computed at (the frame's own clock) */   /* zFirst: the zoom of the first frame on screen (WORLD-1 reads it) */
           /* governor: a phone that cannot keep up drops the light shafts, then draws smaller */
           if (cost > 22 || dt > 0.06) st.slow += dt; else st.slow = Math.max(0, st.slow - dt * 0.5);
-          if (st.slow > 1.5 && st.q) { st.q = 0; st.slow = 0; } else if (st.slow > 1.5 && scale > 0.55) { scale = 0.55; size(); st.slow = 0; }
+          if (st.slow > 1.5 && st.q) { st.q = 0; st.slow = 0; } else if (st.slow > 1.5 && scale > 0.55) { scale = scale > 0.8 ? 0.7 : 0.55; size(); st.slow = 0; }
         }
         if (!still && vis && scr() < 1.4) raf = requestAnimationFrame(frame);
       }

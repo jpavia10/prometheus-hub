@@ -42,3 +42,18 @@ test("Kin's mixed instrument is intentionally suspended, not mounted offscreen",
  assert.ok(page.indexOf('<nav id="kin-workspaces"')<page.indexOf('<main id="app"'));
  assert.ok(fs.existsSync(path.join(ROOT,"pillars/kin/stage.js")),"suspended original source is retained");
 });
+
+/* A place (kit/place.js, 21 Dec 2026) holds every part's room from the first paint, in reading order, and says where its painted object is. */
+test("every place reserves its next thing and its shelves between the scene and the pillar's own tools", () => {
+  const bad = []; let n = 0;
+  for (const dir of fs.readdirSync(path.join(ROOT, "pillars"))) {
+    const f = path.join(ROOT, "pillars", dir, "index.html"); if (!fs.existsSync(f)) continue; const s = fs.readFileSync(f, "utf8"); if (!/<body[^>]* data-place/.test(s)) continue; n++;
+    const at = ["<section class=\"hero", "data-stage-slot", "data-place-now", "data-place-shelves", "<main id=\"app\""].map((k) => s.indexOf(k));
+    if (at.some((x, i) => x < 0 || (i && x < at[i - 1]))) bad.push(`${dir}: parts missing or out of order`);
+    const fo = /data-focus="([\d.]+)"/.exec(s); if (!fo || +fo[1] < 0.1 || +fo[1] > 0.9) bad.push(`${dir}: no focus`);
+    const js = ["kit/kit.js", "kit/stage.js", "kit/place.js"].map((k) => s.indexOf(k)); if (js.some((x, i) => x < 0 || (i && x < js[i - 1]))) bad.push(`${dir}: kit, stage, place must load in that order`);
+    if (s.indexOf("kit/prometheus.css") > s.indexOf("kit/place.css") || s.indexOf("kit/place.css") > s.indexOf('href="app.css"')) bad.push(`${dir}: styles out of order`);
+    if (/id="field"/.test(s)) bad.push(`${dir}: the drifting field covers the painting`);
+  }
+  assert.ok(n >= 1); assert.deepEqual(bad, []);
+});

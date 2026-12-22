@@ -113,6 +113,7 @@ async function run(vp, tag) {
   await page.goto(BASE + "pillars/calliope/", { waitUntil: "load" });
   await page.click("[data-resume]");
   await page.waitForSelector(".cal-reader:not([hidden]) .cal-p", { timeout: 15000 });
+  await page.waitForTimeout(500);
   step(tag + ": offline resume works", await page.evaluate(() => window.CALLIOPE.here().b));
   await ctx.setOffline(false);
   const wide = await page.evaluate(() => document.documentElement.scrollWidth);
