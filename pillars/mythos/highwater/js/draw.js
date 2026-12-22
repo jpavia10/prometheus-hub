@@ -79,7 +79,7 @@ export class View {
   /* ---- people and beasts: a body and whatever they hold, all moved by the same numbers ---- */
   crew(name) { const K = this.crews || (this.crews = new Map()); let b = K.get(name); if (!b) { const beast = !!BEASTS[name], g = this.geo((BEASTS[name] || FOLK[name] || GEAR[name])()); b = new Batch(this, g, beast ? this.horseMat : this.folkMat, beast ? this.horseDepth : this.folkDepth, 420, { iA: 4, iB: 4, iC: 4 }); b.mesh.renderOrder = 0; this.solid.add(b.mesh); this.shade.add(b.sh); K.set(name, b); } return b; }
   /* what sails: placed anew every frame */
-  fleet(list) { if (!this.fl) { if (!list.length) return; this.fl = new Batch(this, this.geo(make("ship")), this.objMat, this.objDepth, 4); this.solid.add(this.fl.mesh); this.shade.add(this.fl.sh); } this.fl.begin(); for (const o of list) this.fl.push(o, [1, .37, 1, 0]); this.fl.end(); }
+  fleet(name, list) { const K = this.fl || (this.fl = {}); let b = K[name]; if (!b) { if (!list.length) return; b = K[name] = new Batch(this, this.geo(make(name)), this.objMat, this.objDepth, 4); this.solid.add(b.mesh); this.shade.add(b.sh); } b.begin(); for (const o of list) b.push(o, [1, .37, 1, 0]); b.end(); }
   crewBegin() { if (this.crews) for (const b of this.crews.values()) b.begin(); } crewEnd() { if (this.crews) for (const b of this.crews.values()) b.end(); }
   setScale(s) { if (Math.abs(s - this.scale) > .01) { this.scale = s; this.resize(); } }
   /* how much is spent on a frame, for a phone that can't keep up: 0 everything, 1 softer edges, 2 plainer water and thinner grass, 3 no smoothing */
