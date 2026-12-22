@@ -33,9 +33,9 @@
       ["Kelly Fraction", (kelly * 100).toFixed(2) + "%"],
       ["Sharpe per trade", sharpe.toFixed(3)],
       ["Sortino per trade", sortino.toFixed(3)],
-      ["Max Drawdown ($ / %)", `$${maxDD.toFixed(2)} (${((maxDD / peak) * 100).toFixed(2)}%)`],
+      ["Max Drawdown ($ / %)", bk > 0 ? `$${maxDD.toFixed(2)} (${((maxDD / peak) * 100).toFixed(2)}%)` : `$${maxDD.toFixed(2)} (set a bankroll for the %)`],
       ["Fees Total", "$" + totalFees.toFixed(2)],
-      ["Return on Bankroll", ((net / bk) * 100).toFixed(2) + "%"],
+      ["Return on Bankroll", bk > 0 ? ((net / bk) * 100).toFixed(2) + "%" : "set a bankroll"],
     ];
     return `<div class="scroll-x"><table class="t"><thead><tr><th>Live Metric (${closed.length} trades)</th><th class="n">Computed Value</th></tr></thead><tbody>${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n"><b>${esc(v)}</b></td></tr>`).join("")}</tbody></table></div>`;
   }

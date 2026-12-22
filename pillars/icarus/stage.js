@@ -4,7 +4,7 @@
 (function () {
   const S = PK.store("icarus"), I = PK.ink;
   const pnl = (t) => (t.exit === "" || t.exit == null || t.entry == null) ? null : (+t.exit - +t.entry) * (+t.qty || 0) * (t.side === "short" ? -1 : 1);
-  PK.stage({
+  (window.ICARUS_STAGE_MOUNT || PK.stage)({
     label: "Your trades as one line from your starting bankroll",
     data() { const bank = +S.get("bankroll", 0) || 0, closed = S.list("trades").filter((t) => pnl(t) != null).sort((a, b) => String(a.date).localeCompare(String(b.date))), today = I.today();
       let eq = bank; const pts = [bank, ...closed.map((t) => (eq += pnl(t)))]; const wins = closed.filter((t) => pnl(t) > 0).length;

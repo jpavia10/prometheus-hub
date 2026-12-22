@@ -25,7 +25,13 @@
     "Write the reason before the entry.",
   ];
   if (!S.get("rules")) S.set("rules", DEFAULT_RULES.map((t, i) => ({ id: "r" + i, text: t })));
-  if (S.get("bankroll") == null) S.set("bankroll", 10000);
+  /* The bankroll is his to set (22 Dec 2026). The page used to file 10,000 as his bankroll on first open and every percentage and
+     bankroll rule was worked from that invented figure. An untouched 10,000 with no real trades is taken off; one he has traded
+     against is kept and marked as his. */
+  if (!S.get("bankrollSet")) {
+    if (+S.get("bankroll", 0) === 10000 && !S.list("trades").some((t) => !t.sample)) S.set("bankroll", 0);
+    else if (+S.get("bankroll", 0) > 0) S.set("bankrollSet", true);
+  }
 
   // Merge any orphaned entries from prometheus.icarus.journal into canonical S.list("trades")
   (function migrateLegacyJournal() {
@@ -89,8 +95,9 @@
   function envFor(t, hist) {
     const prev = hist[hist.length - 1] || null;
     const dayCount = hist.filter((x) => x.date === t.date).length + 1;
-    let cum = 0;
-    for (const x of hist) cum += pl(x) || 0;
+    let cum = 0;   /* this calendar month's closed result, for the 6% monthly stop (it used to add up every trade ever) */
+    const month = String(t.date || "").slice(0, 7);
+    for (const x of hist) if (String(x.date || "").slice(0, 7) === month) cum += pl(x) || 0;
     const sym = String(t.sym || t.symbol || "").toUpperCase();
     const sameSym = [...hist].reverse().find((x) => String(x.sym || x.symbol || "").toUpperCase() === sym);
     const rMult = (p) => { const r = riskOf(p); const v = pl(p); return r && r > 0 && v != null ? v / r : 0; };
@@ -120,11 +127,18 @@
       .replace(/100\.00/g, String(b * 0.01));
   }
 
+  /* Which checks can judge a trade (22 Dec 2026): an open trade has no exit yet, so a check that reads the exit is not run on it (the
+     form's pre-check used to flag every new open trade as a "scratch trade eaten by fees", reading the entry as the exit); a check
+     worked from the bankroll is not run until a bankroll is set. */
+  const OPEN = (t) => t.exit === "" || t.exit == null;
+  const usesExit = (r) => /\bexit\b/.test(r.formula);
+  const usesBank = (r) => /(2500|600|200|100)\.00/.test(r.formula);
+  function checksFor(t, bk) { return (window.RULE_CHECKS || []).filter((r) => !(OPEN(t) && usesExit(r)) && !(!(bk > 0) && usesBank(r))); }
   function evalTradeRules(t, hist, bk) {
     if (!window.RULE_EVAL || !window.RULE_CHECKS) return [];
     const env = envFor(t, hist);
     const hits = [];
-    for (const r of window.RULE_CHECKS) {
+    for (const r of checksFor(t, bk)) {
       try {
         if (window.RULE_EVAL.evaluate(scaleFormula(r.formula, bk), env)) hits.push(r);
       } catch (_) { /* ignore unparsable */ }
@@ -159,7 +173,9 @@
     riskOf,
     evalTradeRules,
     getTrades: () => S.list("trades").sort((a, b) => (String(a.date) + String(a.at)).localeCompare(String(b.date) + String(b.at))),
-    getBankroll: () => +S.get("bankroll", 0) || 10000,
+    getBankroll: () => +S.get("bankroll", 0) || 0,
+    checksFor, envFor,
+    bankrollSet: () => +S.get("bankroll", 0) > 0,
     notify: () => { paint(); window.dispatchEvent(new CustomEvent("icarus:updated")); },
   };
 
@@ -331,7 +347,7 @@
     const ruleTotals = {};
     const tradeHits = new Map();
     for (const t of closed) {
-      const hits = evalTradeRules(t, hist, bank || 10000);
+      const hits = evalTradeRules(t, hist, bank);
       tradeHits.set(t.id, hits);
       const tPL = pl(t) || 0;
       for (const hr of hits) {
@@ -385,7 +401,7 @@
       h("button.btn.quiet.small", { type: "button", onclick: () => { S.set("rules", S.get("rules", []).filter((x) => x.id !== r.id)); paint(); } }, "Remove"))));
 
     $("#i-bank").b.value = bank || "";
-    $("#i-bank-s").textContent = bank ? `1% risk cap = ${money(bank / 100)} per trade · Elder 6% monthly cap = ${money(bank * 0.06)}.` : "Set bankroll to enforce 1%, 2%, and 6% rules.";
+    $("#i-bank-s").textContent = bank ? `1% risk cap = ${money(bank / 100)} per trade · Elder 6% monthly cap = ${money(bank * 0.06)}.` : "No bankroll set. The 1%, 2%, 6% and 25% checks wait until you set one.";
     riskHint();
   }
 
@@ -393,7 +409,7 @@
   F.date.value = day();
   function riskHint() {
     const t = { date: F.date.value, sym: F.sym.value, side: F.side.value, entry: +F.entry.value || 0, stop: F.stop.value ? +F.stop.value : null, qty: +F.qty.value || 0, exit: F.exit.value === "" ? "" : +F.exit.value, fees: +F.fees.value || 0, kept: F.kept.value, why: F.why.value };
-    const r = riskOf(t), bank = +S.get("bankroll", 0) || 10000, el = $("#i-risk"), pre = $("#i-precheck");
+    const r = riskOf(t), bank = +S.get("bankroll", 0) || 0, el = $("#i-risk"), pre = $("#i-precheck");
     if (!F.entry.value || !F.qty.value) { el.textContent = ""; pre.innerHTML = ""; return; }
     if (r == null) el.innerHTML = '<span class="warn">No stop set — Rule #1 fails immediately.</span>';
     else {
@@ -403,7 +419,7 @@
     const hits = evalTradeRules(t, window.ICARUS.getTrades(), bank);
     pre.innerHTML = hits.length
       ? `<div class="bill rule-hit"><div class="bill-when">${hits.length} pre-entry/closed check(s) would trigger:</div><div class="stat-s">${hits.map((x) => `#${x.n} ${esc(x.name)}`).join(" · ")}</div></div>`
-      : `<div class="bill rule-ok"><div class="bill-when">Clean against all 30 automated checks.</div></div>`;
+      : `<div class="bill rule-ok"><div class="bill-when">Clean against the ${checksFor(t, bank).length} checks that apply${checksFor(t, bank).length < window.RULE_CHECKS.length ? ` (the other ${window.RULE_CHECKS.length - checksFor(t, bank).length} need ${OPEN(t) ? "an exit" : ""}${OPEN(t) && !(bank > 0) ? " or " : ""}${!(bank > 0) ? "a bankroll" : ""})` : ""}.</div></div>`;
   }
 
   ["date", "sym", "side", "entry", "stop", "qty", "exit", "fees", "kept", "why"].forEach((n) => F[n].addEventListener("input", riskHint));
@@ -444,7 +460,6 @@
     if (samples().length) { const keep = S.list("trades").filter((t) => !t.sample), gone = samples(); S.set("trades", keep); benchLabel(); window.ICARUS.notify();
       toast(`${gone.length} sample trades removed`, 6000, () => { S.set("trades", [...S.list("trades"), ...gone]); benchLabel(); window.ICARUS.notify(); }); return; }
     if (S.list("trades").length && !confirm("Add 20 sample trades to your ledger? They are marked as samples, counted apart on the headline, and this button takes them out again.")) return;
-    if (!S.get("bankroll")) S.set("bankroll", 10000);
     for (const b of BENCHMARK_20) S.add("trades", { ...b, sample: true });
     toast("20 sample trades loaded");
     benchLabel(); window.ICARUS.notify();
@@ -455,7 +470,7 @@
   };
   $("#r-payoff").addEventListener("input", () => paint());
   $("#r-dd").addEventListener("change", () => paint());
-  $("#i-bank").addEventListener("submit", (e) => { e.preventDefault(); S.set("bankroll", +e.target.b.value || 0); toast("Bankroll saved"); window.ICARUS.notify(); });
+  $("#i-bank").addEventListener("submit", (e) => { e.preventDefault(); S.set("bankroll", +e.target.b.value || 0); S.set("bankrollSet", true); toast("Bankroll saved"); window.ICARUS.notify(); });
   $("#i-rule").addEventListener("submit", (e) => { e.preventDefault(); if (!e.target.t.value.trim()) return need(e.target.t, "Write the rule first"); S.set("rules", [...S.get("rules", []), { id: "r" + Date.now(), text: e.target.t.value.trim() }]); e.target.t.value = ""; paint(); });
   $("#export").onclick = () => download(`icarus_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); window.ICARUS.notify(); } catch (e) { toast(e.message); } };
@@ -470,19 +485,19 @@
     const sec = h("section.glass", { id: "ic-disc-v2", style: "margin-top:14px" });
     host.appendChild(sec);
     function renderDisc() {
-      const trades = S.list("trades");
-      let sumR = 0, brokenCnt = 0, brokenPnl = 0, cleanPnl = 0;
+      /* read from the ledger's own fields (22 Dec 2026): it read pnl, risk and followed, which no trade carries, so broken rules
+         always cost 0 here and every trade was given an invented risk of 100 */
+      const trades = S.list("trades").filter((t) => pl(t) != null);
+      let sumR = 0, nR = 0, brokenCnt = 0, brokenPnl = 0, cleanPnl = 0;
       trades.forEach((t) => {
-        const pnl = +t.pnl || 0;
-        const risk = Math.abs(+t.risk || 100);
-        sumR += Number.isFinite(+t.rMultiple) ? +t.rMultiple : (risk > 0 ? pnl / risk : 0);
-        if (t.followed === false || t.ruleFollowed === false || t.brokenRule) { brokenCnt++; brokenPnl += pnl; }
-        else cleanPnl += pnl;
+        const pnl = pl(t), risk = riskOf(t);
+        if (risk > 0) { sumR += pnl / risk; nR++; }
+        if (t.kept === "no") { brokenCnt++; brokenPnl += pnl; } else cleanPnl += pnl;
       });
-      const expR = trades.length ? (sumR / trades.length).toFixed(2) : "0.00";
+      const expR = nR ? (sumR / nR).toFixed(2) : "—";
       sec.innerHTML = `<h2>Post-Trade Discipline Audit · Cost of Broken Rules</h2>
         <p class="stat-s">Journal-only behavioral accounting (never trading advice): separates P&amp;L when your written checklist was honored vs. broken.</p>
-        <div class="kv"><span>Logged Expectancy</span><b>${expR} R / trade (${trades.length} trades)</b></div>
+        <div class="kv"><span>Logged expectancy</span><b>${nR ? `${expR} R a trade (${nR} closed with a stop)` : "needs a closed trade with a stop"}</b></div>
         <div class="kv"><span>Rule-Compliant Net P&amp;L</span><b>${PK.money(cleanPnl)}</b></div>
         <div class="kv"><span>Broken-Rule Drag (${brokenCnt} trade${brokenCnt === 1 ? "" : "s"})</span><b>${PK.money(brokenPnl)}</b></div>`;
     }

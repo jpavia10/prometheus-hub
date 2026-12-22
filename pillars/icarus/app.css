@@ -70,3 +70,10 @@
   #icarus-market .mk-sess { margin-left: 42px; }
   #icarus-market .mk-year { flex-wrap: wrap; }
 }
+
+/* 22 Dec 2026, the wings above the clouds (room.js): readable sizes and 44 px targets on a phone; the flight picture sits on the summary. */
+body[data-place] :is(.stat-k, .stat-s, .meta, .bill-when, .note, .ruin-grid, .ruin-grid th, .ruin-cell, .mono, #app .t th, #app .t td, #icarus-market .mk-k, #icarus-market .mk-year) { font-size: 13px; letter-spacing: .02em; }
+body[data-place] #icarus-market :is(.mk-tape-y, .mk-tape-n, .mk-wd) { font-size: 13px; width: auto; min-width: 2.4em; }
+body[data-place] :is(.btn.small, .btn.quiet, #app .tab, #app select, #app textarea, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn) { min-height: 44px; }
+body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
+.ic-stage-frame canvas { display: block; width: 100%; height: 260px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #2a1a3a, #07050d 72%); }
