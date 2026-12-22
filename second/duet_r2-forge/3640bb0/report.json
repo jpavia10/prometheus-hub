@@ -1,0 +1,93 @@
+{
+ "taken": "2026-12-22T22:11:00Z",
+ "pillars": {
+  "forge": {
+   "load_s": 0.28,
+   "first": {
+    "url": "/pillars/forge/",
+    "y": 0,
+    "pageScreens": 3.9,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "Gemini",
+      4
+     ],
+     [
+      "file format",
+      1
+     ]
+    ],
+    "shelves": [
+     "Who has what",
+     "The forge"
+    ],
+    "tabs": [
+     "Workload",
+     "Tasks",
+     "Pillars",
+     "Scores",
+     "Quality",
+     "Hand out work",
+     "Check a delivery"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "Open it",
+   "goldTitle": "Muse: Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json)",
+   "land": {
+    "url": "/pillars/forge/",
+    "y": 545,
+    "pageScreens": 4.7,
+    "cover": 53,
+    "topEl": "p.place-sub \"For Midas Ledger \u00b7 came back 8 December. Open it t\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "Gemini",
+      4
+     ],
+     [
+      "file format",
+      2
+     ]
+    ],
+    "shelves": [
+     "Who has what",
+     "The forge"
+    ],
+    "tabs": [
+     "Workload",
+     "Tasks",
+     "Pillars",
+     "Scores",
+     "Quality",
+     "Hand out work",
+     "Check a delivery"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
