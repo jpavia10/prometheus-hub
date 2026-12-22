@@ -65,7 +65,7 @@
       /* the lantern: as bright as the 72-hour bag is checked */
       { const c = scr(S, LANTERN), share = X.bagList.length ? X.bagDone / X.bagList.length : 0, r = S.per(0.07 + 0.14 * share) * (S.still ? 1 : 0.94 + 0.06 * Math.sin(t * 5.3) + 0.03 * Math.sin(t * 13));
         g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], r); gr.addColorStop(0, `rgba(255,205,130,${(0.25 + 0.45 * share + 0.3 * Math.exp(-(t - flash) * 2)) * S.fade})`); gr.addColorStop(1, "rgba(255,180,100,0)"); g.fillStyle = gr; g.fillRect(c[0] - r, c[1] - r, r * 2, r * 2); g.restore();
-        pill(g, S, c[0], c[1] - S.per(0.06) - 30, `72-hour bag · ${X.bagDone} of ${X.bagList.length} checked`, share >= 0.8 ? "#9ff0c0" : "#ffd9a0"); }
+        pill(g, S, c[0], c[1] - S.per(0.06) - 30, `72-hour bag · ${X.bagDone} of ${X.bagList.length} ticked`, share >= 0.8 ? "#9ff0c0" : "#ffd9a0"); }
       /* the go-bag: under 25 lb, over it, over 30 */
       /* the go-bag: lit as soon as anything is in it, brighter for a moment when you pack something; green under 25 lb, amber over, red over 30 */
       if (X.inBag > 0) { const c = scr(S, BAG), tone = X.bag > 480 ? [255, 95, 90] : X.bag > 400 ? [255, 180, 90] : [120, 235, 170], burst = Math.max(0, 1 - Math.max(0, t - packed) / 2.4), r = S.per(0.13 + 0.05 * burst) * (S.still ? 1 : 0.95 + 0.05 * Math.sin(t * 1.4));

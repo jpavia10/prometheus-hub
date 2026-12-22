@@ -240,7 +240,7 @@
     const where = loc === "bag" ? "in the go-bag" : `in the ${loc}`, n = there.length;
     const weight = loc === "bag" && oz > 480 ? `, ${BASTION.fmtWeight(oz)}: over the 30 lb most` : loc === "bag" && oz > 400 ? `, ${BASTION.fmtWeight(oz)}: over the 25 lb target` : oz ? `, ${BASTION.fmtWeight(oz)}` : "";
     say({ kind: "packed", id: rec.id, loc, title: `${name}${qty > 1 ? " ×" + qty : ""} is ${where}`,
-      sub: `${loc === "bag" ? "The go-bag" : "The " + loc} holds ${n} item${n === 1 ? "" : "s"}${weight}. ${rec.expiry ? `Good until ${nice(rec.expiry)}: it is on your calendar.` : "No date given, so it is not on your calendar."} Filed under ${KIND[cat].toLowerCase()}.`,
+      sub: `${loc === "bag" ? "The go-bag" : "The " + loc} holds ${n} item${n === 1 ? "" : "s"}${weight}. ${!rec.expiry ? "No date given, so it is not on your calendar." : rec.expiry < day() ? `Its date, ${nice(rec.expiry)}, has already passed, so the cans by the bench light red for it.` : `Good until ${nice(rec.expiry)}: it is on your calendar.`} Filed under ${KIND[cat].toLowerCase()}.`,
       undo: () => { S.set("items", prevList); if (window.PB) PB.deadlines.unpublish("bastion", rec.id); paint(); } });
   });
   $("#b-import-list").onclick = () => {
