@@ -66,3 +66,40 @@ body[data-place] :is(.btn.small, .btn.quiet, #app .tab, #app select, #app textar
 body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
 @media (max-width: 480px) { body[data-place] .po-plate { grid-template-columns: repeat(2, 1fr); } body[data-place] .po-cell:nth-child(3) { border-left: none; } body[data-place] .po-cell:nth-child(n+3) { border-top: 1px solid var(--line); } }
 .po-stage-frame canvas { display: block; width: 100%; height: 260px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #16304a, #05080e 72%); }
+
+/* 22 Dec 2026, second room: the case page under the gold card (room.js), the add form's More, the chart folded away */
+.po-case { margin: -8px 0 30px; scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px)); }
+html.is-embed .po-case { display: none; }
+.po-case-card { max-width: 620px; padding: 18px 18px 14px; border-radius: 6px 18px 18px 6px; color: #23201a; background: linear-gradient(176deg, #f8eedb, #e6d6b8); box-shadow: 0 22px 40px -24px #000, inset 3px 0 0 rgba(122, 32, 32, .4), inset 0 0 0 1px rgba(255, 255, 255, .35); }
+.po-case-kicker { margin: 0; font: 600 13px var(--sans, system-ui); letter-spacing: .06em; text-transform: uppercase; color: #7a4a14; }
+.po-case-title { margin: 4px 0 0; font: 400 23px/1.2 var(--p-serif); color: #1e1a14; }
+.po-case-when { margin: 6px 0 0; font-size: 15px; color: #4b4232; }
+.po-case-when.late { color: #9a2a1e; font-weight: 600; }
+.po-steps { margin: 14px 0 0; padding: 12px 0 0 22px; border-top: 1px solid rgba(35, 32, 26, .2); display: grid; gap: 9px; }
+.po-steps li { font-size: 15.5px; line-height: 1.45; color: #23201a; padding-left: 2px; }
+.po-steps li::marker { font: 600 15px var(--p-serif); color: #7a4a14; }
+.po-case-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; }
+.po-case-links a, .po-case-row a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: #6b3a0c; text-decoration: underline; text-underline-offset: 3px; }
+.po-case-link { margin: 10px 0 0; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(107, 58, 12, .45); background: rgba(255, 255, 255, .35); color: #4a2a08; font: 600 15px var(--sans, system-ui); cursor: pointer; }
+.po-case-said { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 0; padding: 10px 12px; border-radius: 12px; background: rgba(30, 70, 40, .1); font-size: 15px; color: #1f3a24; }
+.po-case-said button { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid rgba(31, 58, 36, .45); background: #fffaf0; color: #1f3a24; font: 600 15px var(--sans, system-ui); cursor: pointer; }
+.po-case-acts { display: flex; gap: 10px; margin: 14px 0 0; }
+.po-case-go { flex: 1 1 auto; min-height: 50px; border: 0; border-radius: 14px; color: #1d1405; background: linear-gradient(#f8dfab, #e6bd72); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 8px 18px -12px rgba(80, 50, 0, .8); font: 600 16px var(--sans, system-ui); cursor: pointer; }
+.po-case-close { flex: 0 0 auto; min-height: 50px; padding: 0 20px; border-radius: 14px; border: 1px solid rgba(35, 32, 26, .35); background: transparent; color: #2c271f; font: 600 16px var(--sans, system-ui); cursor: pointer; }
+.po-case-more { margin: 12px 0 0; border-top: 1px solid rgba(35, 32, 26, .18); }
+.po-case-more > summary { min-height: 44px; display: flex; align-items: center; font: 600 15px var(--sans, system-ui); color: #4a3f2e; cursor: pointer; }
+.po-case-date { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.po-case-date label { display: grid; gap: 4px; font-size: 14px; color: #4b4232; flex: 1 1 160px; min-width: 0; }
+.po-case-date input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(35, 32, 26, .35); background: #fffaf0; color: #1e1a14; font: 15px var(--sans, system-ui); }
+.po-case-date button, .po-case-row button { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(35, 32, 26, .35); background: rgba(255, 255, 255, .4); color: #2c271f; font: 600 15px var(--sans, system-ui); cursor: pointer; }
+.po-case-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0 6px; }
+#app .po-more { border-top: 1px solid var(--line); padding-top: 4px; }
+#app .po-more > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--p-soft, #cfc6b4); font-size: 15px; }
+#app .po-more[open] { display: grid; gap: 10px; }
+#app .form input[type=date] { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; }
+#app .po-chartbox > summary { list-style: none; cursor: pointer; min-height: 44px; }
+#app .po-chartbox > summary::-webkit-details-marker { display: none; }
+#app .po-chartbox > summary h2 { display: inline; }
+#app .po-chartbox > summary::after { content: " · open"; color: var(--p-soft, #cfc6b4); font-size: 14px; }
+#app .po-chartbox[open] > summary::after { content: ""; }
+#app .po-showmore { width: 100%; margin-top: 10px; }

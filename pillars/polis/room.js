@@ -40,7 +40,7 @@
     tap(x, y, S) {
       const h = hit(x, y, S); if (!h) { if (sel) { sel = null; if (PL) PL.refresh(); } return; }
       flash = S.t;
-      if (h.pan) { flashSide = h.pan; const l = sides()[h.pan]; sel = l.length ? (sel === h.pan ? null : h.pan) : null; if (!l.length) return tab("watches", "#po-wform"); if (PL) PL.refresh(); return; }
+      if (h.pan) { pin = null; flashSide = h.pan; const l = sides()[h.pan]; sel = l.length ? (sel === h.pan ? null : h.pan) : null; if (!l.length) return tab("watches", "#po-wform"); if (PL) PL.refresh(); return; }
       if (h.what === "plinth") return tab("watches", "#po-wform");
       if (h.what === "temple") return tab("rules", "#po-rules");
       if (h.what === "ridge") return tab("dir", "#po-dir");
@@ -75,19 +75,105 @@
     return null;
   }
 
-  /* ---------- the next thing ---------- */
+  /* ---------- what to do (22 Dec 2026, second room) ----------
+     The gold button used to send you to a plain history page. Now a watch that is due or past says how far past it is and offers the two
+     things you came for: mark it done (a watch that comes round again moves to its next date; a one-off leaves the scales), with Undo, and
+     what to do, in the room, with the official page to open. Every fact here carries its source; the history page stays one tap away. */
+  const TTC_DATES = "https://www.kcttc.co.kern.ca.us/index.cfm?fuseaction=kcttcinternet.showImportantDates";
+  const TTC_LATE = "https://www.kcttc.co.kern.ca.us/index.cfm?fuseaction=kcttcinternet.showAvoidPenalties";
+  const nextOf = (due, mds) => { const y = +String(due || today()).slice(0, 4), from = due || today(); for (const yy of [y, y + 1, y + 2]) for (const md of mds) { const d = `${yy}-${md}`; if (d > from) return d; } return ""; };
+  const GUIDES = [
+    { test: /property tax/i,     /* Kern County Treasurer-Tax Collector, important dates and penalties pages (TTC_DATES, TTC_LATE) */
+      now: (w, n) => { const first = /-12-10$/.test(w.due || ""); return n < 0 ? `The ${first ? "first" : "second"} installment went late at 5 p.m. on ${long(w.due)}: the county adds 10%${first ? "" : " and $10"} to what wasn't paid by then.` : `Pay before 5 p.m. on ${long(w.due)}; after that the county adds 10%${first ? "" : " and $10"}.`; },
+      steps: (w, n) => { const first = !/-04-10$/.test(w.due || ""); return [
+        "See whether it's paid: look up your bill on the Treasurer-Tax Collector's site, or your lender's statement if your mortgage pays your taxes.",
+        n < 0 ? `If it isn't, pay it now with the 10%${first ? "" : " and $10"}. Tax still unpaid after June 30 adds a $15 redemption fee and 1.5% a month.` : "If it isn't paid yet, pay it before that deadline.",
+        first ? "The second installment is due February 1 and goes late at 5 p.m. on April 10 (10% plus $10)." : "Next year's first installment is due November 1 and goes late at 5 p.m. on December 10." ]; },
+      links: [["The county's tax dates", TTC_DATES], ["Avoiding late penalties", TTC_LATE]],
+      next: (w) => nextOf(w.due, ["04-10", "12-10"]), nextSay: (d) => (/-04-10$/.test(d) ? "the second installment" : "the first installment") },
+    { test: /defensible|4291|brush clearance/i,   /* Kern County Ordinance Code 8.46 (kern-rules.js row 1) and PRC 4291 */
+      now: () => "The county's clearance deadline is June 1 every year.",
+      steps: () => ["Clear dead brush and plants within 30 feet of the house, and thin what grows out to 100 feet.", "Go through your self-audit on this page, item by item.", "Keep it up all year: the county's deadline for the yearly clearance is June 1."],
+      links: [["Kern County Fire: hazard reduction", "https://kerncountyfire.org/fire-prevention/hazard-reduction/"]], audit: true,
+      next: (w) => (w.due ? `${+w.due.slice(0, 4) + 1}${w.due.slice(4)}` : ""), nextSay: () => "next year's clearance" },
+    { test: /\bCSLB\b|contractor.*licen/i,
+      now: () => "Before you pay a deposit to anyone working on the house.",
+      steps: () => ["Look the contractor's license number up on the Contractors State License Board's site.", "Check that the license is active and that the bond and workers' comp are current.", "Only then pay a deposit."],
+      links: [["Check a license (CSLB)", "https://www.cslb.ca.gov/"]] },
+  ];
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function long(iso, year) { if (!iso) return ""; const [y, m, d] = iso.split("-").map(Number); return `${MONTHS[m - 1]} ${d}${year || y !== +today().slice(0, 4) ? ", " + y : ""}`; }
+  function guideFor(w) {
+    const g = GUIDES.find((x) => x.test.test(`${w.title} ${w.rule || ""}`)); if (g) return g;
+    const r = (window.POLIS_KERN_RULES || []).find((x) => x.topic === w.title), d = (P.DIRECTORY || []).find((x) => w.title === `Check ${x.agency}`);
+    return { now: () => w.rule || "", steps: () => [w.rule, d ? `Call or look them up: ${d.contact}` : null, r ? `The county's words: “${r.quote}” (${r.code_section})` : null].filter(Boolean), links: r && r.url ? [[r.code_section || "The county's page", r.url]] : [] };
+  }
+  const dueLine = (w) => { if (!w.due) return "No date set"; const n = days(w.due); return n < 0 ? `Was due ${long(w.due)} · ${when(n)}` : `Due ${long(w.due)} · ${when(n)}`; };
+
+  let pin = null, caseId = null, said = null;
+  function current() {
+    const s = sides(), open = [...s.act, ...s.watch];
+    const p = pin && open.find((x) => x.id === pin); if (p) return { w: p, kicker: null };
+    if (sel && s[sel].length) return { w: s[sel][0], kicker: sel === "act" ? `On the red pan · ${s.act.length}` : `On the blue pan · ${s.watch.length}` };
+    if (s.act.length) return { w: s.act[0], kicker: null };
+    const past = s.watch.filter((w) => w.due && days(w.due) < 0); if (past.length) return { w: past[0], kicker: null };
+    const up = s.watch.filter((w) => w.due && days(w.due) >= 0); if (up.length) return { w: up[0], kicker: "Next date ahead" };
+    return s.watch.length ? { w: s.watch[0], kicker: `${s.watch.length} watching` } : null;
+  }
+  function doneOf(w) { const g = guideFor(w), nx = g.next ? g.next(w) : ""; return nx ? { due: nx, status: "watching", lastDone: { on: today(), due: w.due || "" } } : { status: "resolved", lastDone: { on: today(), due: w.due || "" } }; }
+  function markDone(w) {
+    const side = w.status === "action-needed" ? "act" : "watch", patch = doneOf(w), undo = P.save(w.id, patch); if (!undo) return;
+    const g = guideFor(w), S0 = PL && PL.scene && PL.scene.S; if (S0) { flash = S0.t; flashSide = side; }
+    sel = null; pin = null; caseId = w.id;
+    const text = patch.due ? `Done. It comes round again on ${long(patch.due, true)}${g.nextSay ? ` (${g.nextSay(patch.due)})` : ""}, so it's on the blue pan till then.` : "Done. It's off the scales.";
+    said = { text, undo: () => { undo(); said = { text: "Put back as it was." }; paintCase(); if (PL) PL.refresh(); } };
+    openCase(w.id, true);
+  }
   function card(w, kicker) {
-    const n = w.due ? days(w.due) : null;
-    return { kicker, title: w.title, sub: [w.jurisdiction, w.due ? `${w.due} (${when(n)})` : "no date", w.rule || null].filter(Boolean).join(" · "), action: "See its history", go: () => { location.href = "chronology/?watch=" + encodeURIComponent(w.id); }, also: { label: "The watchlist", go: () => tab("watches", "#po-watches") } };
+    const n = w.due ? days(w.due) : null, late = n != null && n < 0, act = w.status === "action-needed", g = guideFor(w);
+    const k = kicker || [act ? "Needs action" : "Watching", w.due ? (late ? `${-n} day${n === -1 ? "" : "s"} past` : when(n)) : null].filter(Boolean).join(" · ");
+    const sub = [w.due ? (late ? `Was due ${long(w.due)}.` : `Due ${long(w.due)}.`) : null, g.now(w, n)].filter(Boolean).join(" ");
+    const done = { label: "Mark it done", go: () => markDone(w) }, how = { label: "What to do", go: () => openCase(w.id) };
+    const [main, also] = late || act ? [done, how] : [how, done];
+    return { kicker: k, title: w.title, sub, action: main.label, go: main.go, also };
   }
   function now() {
-    const s = sides();
-    if (sel && s[sel].length) return card(s[sel][0], sel === "act" ? `Needs action · ${s.act.length} on this pan` : `Watching · ${s.watch.length} on this pan`);
-    if (s.act.length) return card(s.act[0], `${s.act.length} need${s.act.length === 1 ? "s" : ""} action`);
-    const up = s.watch.filter((w) => w.due && days(w.due) >= 0);
-    if (up.length) return card(up[0], "Next date ahead");
-    if (s.watch.length) return card(s.watch[0], `${s.watch.length} watching`);
-    return { kicker: "The forum", title: "Track a permit, a rule or a protection", sub: "Each watch you add is a bead on the scales until you resolve it.", action: "Add a watch", go: () => tab("watches", "#po-wform"), also: { label: "Kern County rules", go: () => tab("rules", "#po-rules") } };
+    const c = current();
+    if (c) return card(c.w, c.kicker);
+    return { kicker: "The forum", title: "Track a permit, a rule or a protection", sub: "Each watch you add is a bead on the scales until you mark it done.", action: "Add a watch", go: () => tab("watches", "#po-wform"), also: { label: "County rules", go: () => tab("rules", "#po-rules") } };
+  }
+
+  /* the case: a page in the room under the gold card, for one watch */
+  const caseBox = document.querySelector("[data-po-case]");
+  function openCase(id, keepSaid) { caseId = id; pin = id; if (!keepSaid) said = null; paintCase(); if (PL) PL.refresh(); if (caseBox) requestAnimationFrame(() => (PK.reveal ? PK.reveal(caseBox) : caseBox.scrollIntoView({ block: "start", behavior: "smooth" }))); }
+  function closeCase() { caseId = null; pin = null; said = null; paintCase(); if (PL) PL.refresh(); }
+  function paintCase() {
+    if (!caseBox) return;
+    const w = caseId && P.data().watches.find((x) => x.id === caseId);
+    if (!w) { caseBox.hidden = true; caseBox.replaceChildren(); return; }
+    caseBox.hidden = false;
+    const h = PK.h, n = w.due ? days(w.due) : null, g = guideFor(w), resolved = w.status === "resolved", act = w.status === "action-needed";
+    const steps = resolved ? [] : g.steps(w, n);
+    const date = h("input", { type: "date", value: w.due || "", "aria-label": "New date" });
+    caseBox.replaceChildren(h("div.po-case-card", null,
+      h("p.po-case-kicker", null, resolved ? "Done" : "What to do"),
+      h("h2.po-case-title", null, w.title),
+      h("p.po-case-when" + (n != null && n < 0 && !resolved ? ".late" : ""), null, resolved ? `Marked done${w.lastDone && w.lastDone.on ? " " + long(w.lastDone.on) : ""}` : dueLine(w)),
+      steps.length ? h("ol.po-steps", null, ...steps.map((t) => h("li", null, t))) : null,
+      !resolved && g.audit ? h("button.po-case-link", { type: "button", onclick: () => { const el = document.getElementById("po-wui-v2"); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); } }, "Open your self-audit") : null,
+      !resolved && g.links && g.links.length ? h("p.po-case-links", null, ...g.links.map(([t, u]) => h("a", { href: u, target: "_blank", rel: "noopener" }, t + " ↗"))) : null,
+      said ? h("p.po-case-said", { role: "status" }, h("span", null, said.text), said.undo ? h("button", { type: "button", onclick: said.undo }, "Undo") : null) : null,
+      h("div.po-case-acts", null,
+        resolved ? null : h("button.po-case-go", { type: "button", onclick: () => markDone(w) }, "Mark it done"),
+        h("button.po-case-close", { type: "button", onclick: closeCase }, "Close")),
+      h("details.po-case-more", null, h("summary", null, "More"),
+        resolved ? null : h("form.po-case-date", { onsubmit: (e) => { e.preventDefault(); const v = date.value; if (!v || v === w.due) return; const undo = P.save(w.id, { due: v }); said = { text: `Moved to ${long(v, true)}.`, undo: () => { undo(); said = { text: "Put back as it was." }; paintCase(); if (PL) PL.refresh(); } }; paintCase(); if (PL) PL.refresh(); } },
+          h("label", null, "Move the date", date), h("button", { type: "submit" }, "Save the date")),
+        h("div.po-case-row", null,
+          resolved ? h("button", { type: "button", onclick: () => { const undo = P.save(w.id, { status: "watching" }); said = { text: "Back on the scales.", undo: () => { undo(); said = null; paintCase(); if (PL) PL.refresh(); } }; paintCase(); if (PL) PL.refresh(); } }, "Put it back on the scales")
+            : h("button", { type: "button", onclick: () => { const undo = P.save(w.id, { status: act ? "watching" : "action-needed" }); said = { text: act ? "Moved to the blue pan: you're only watching it." : "Moved to the red pan: it needs action.", undo: () => { undo(); said = null; paintCase(); if (PL) PL.refresh(); } }; paintCase(); if (PL) PL.refresh(); } }, act ? "I'm only watching it" : "It needs action"),
+          h("a", { href: "chronology/?watch=" + encodeURIComponent(w.id) }, "Its history"),
+          h("button", { type: "button", onclick: () => tab("watches", "#po-watches") }, "Your watchlist")))));
   }
 
   /* ---------- the shelves ---------- */
@@ -118,7 +204,7 @@
   function shelves() {
     const s = sides(), open = [...s.act, ...s.watch];
     return [
-      open.length ? { id: "open", title: "On the scales", note: "Needing action first", shape: "square", items: open.map((w) => ({ id: w.id, title: w.title, sub: [w.status === "action-needed" ? "needs action" : "watching", w.due ? when(days(w.due)) : null].filter(Boolean).join(" · "), art: { sig: "w" + w.id + w.status + w.due, draw: (g, ww, ht) => watchCard(g, ww, ht, w) }, open: () => { location.href = "chronology/?watch=" + encodeURIComponent(w.id); } })) } : null,
+      open.length ? { id: "open", title: "On the scales", note: "Needing action first", shape: "square", items: open.map((w) => ({ id: w.id, title: w.title, sub: [w.status === "action-needed" ? "needs action" : "watching", w.due ? when(days(w.due)) : null].filter(Boolean).join(" · "), art: { sig: "w" + w.id + w.status + w.due, draw: (g, ww, ht) => watchCard(g, ww, ht, w) }, open: () => openCase(w.id) })) } : null,
       refShelf(),
       { id: "tools", title: "The forum", shape: "square", items: TOOLS.map(([id, t, sb, k, q, d]) => ({ id, title: t, sub: sb, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => (k ? tab(k, q) : (() => { const el = document.querySelector(q); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); })()) })) },
     ];
@@ -130,6 +216,6 @@
   window.POLIS_STAGE_MOUNT = (o) => PK.inset(box.querySelector(".po-stage-frame"), o);
 
   PL = PK.place({ scene, now, shelves, desk: { title: "The forum's tools", note: "Watches, the county rules, the ballot notebook, the directory and the defensible-space audit" } });
-  addEventListener("pk:store", () => PL && PL.refresh());
-  window.__polisRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), pans: PANS, sides, sel: () => sel };
+  addEventListener("pk:store", () => { if (PL) PL.refresh(); paintCase(); });
+  window.__polisRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), pans: PANS, sides, sel: () => sel, current: () => { const c = current(); return c && c.w.id; }, openCase, doneOf };
 })();
