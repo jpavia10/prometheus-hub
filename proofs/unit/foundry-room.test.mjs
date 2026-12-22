@@ -8,7 +8,7 @@ const room = readFileSync(new URL("../../pillars/foundry/room.js", import.meta.u
 const html = readFileSync(new URL("../../pillars/foundry/index.html", import.meta.url), "utf8");
 
 test("starting a build offers Undo, and every build card can take it off the bench", () => {
-  assert.match(app, /remember\(`Started: \$\{p\.title\} is on the bench, at \$\{STAGES\[1\]\}[^`]*`, \(\) => shelve\(p, false, true\), p\.id\)/);
+  assert.match(app, /remember\(`Started: \$\{p\.title\} is on the bench, at \$\{STAGES\[1\]\}[^`]*`, \(\) => \{ shelve\(p, false, true\);/);
   assert.match(app, /toast\("On the bench", 6000, m\.undo\)/);
   assert.match(app, /"data-action": "shelve", onclick: \(\) => shelve\(p\) \}, "Off the bench"\)/);
 });
