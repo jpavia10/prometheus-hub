@@ -170,6 +170,8 @@ var SHELL = [
   "./pillars/hearth/research-r6.js",
   "./pillars/hearth/research-r7.js",
   "./pillars/hearth/snow-rule.js",
+  "./pillars/hearth/room.js",
+  "./pillars/hearth/progress.js",
   "./pillars/hearth/specs.js",
   "./pillars/hermes/billers.js",
   "./pillars/hermes/builder.js",
