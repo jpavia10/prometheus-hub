@@ -227,7 +227,12 @@
 
   const F = $("#a-form"); F.date.value = day();
   function fill() { const r = days()[F.date.value] || {}; for (const [k] of FIELDS) F[k].value = r[k] ?? ""; F.what.value = r.what || ""; }
-  F.date.addEventListener("change", fill); fill();
+  /* The form's day follows the calendar until you pick another one (22 Dec 2026): left open overnight, the page kept yesterday's date,
+     and "+2 cups water" the next morning went into yesterday. A day you pick yourself stays picked. */
+  let pickedDay = false;
+  F.date.addEventListener("change", () => { pickedDay = F.date.value !== day(); fill(); }); fill();
+  const keepToday = () => { if (!pickedDay && F.date.value !== day()) { F.date.value = day(); fill(); } };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) keepToday(); });
 
   function saveForm(msg) {
     const x = days(), r = {};
@@ -241,13 +246,13 @@
   F.addEventListener("submit", (e) => { e.preventDefault(); saveForm(); });
 
   $("#aq-copy").onclick = () => {
-    const d = days(), prev = Object.keys(d).filter((k) => k < F.date.value).sort().reverse()[0];
+    keepToday(); const d = days(), prev = Object.keys(d).filter((k) => k < F.date.value).sort().reverse()[0];
     if (!prev) { toast("No earlier day to copy"); return; }
     const r = d[prev]; for (const [k] of FIELDS) if (r[k] != null) F[k].value = r[k];
     saveForm("Carried forward from " + prev);
   };
-  $("#aq-water").onclick = () => { F.water.value = (+F.water.value || 0) + 2; saveForm("+2 cups water"); };
-  $("#aq-steps").onclick = () => { F.steps.value = (+F.steps.value || 0) + 2000; saveForm("+2,000 steps"); };
+  $("#aq-water").onclick = () => { keepToday(); F.water.value = (+F.water.value || 0) + 2; saveForm("+2 cups water"); };
+  $("#aq-steps").onclick = () => { keepToday(); F.steps.value = (+F.steps.value || 0) + 2000; saveForm("+2,000 steps"); };
 
   function mergeHealthJson(rawText) {
     const parsed = JSON.parse(rawText);
