@@ -109,10 +109,17 @@
     ["dir", "Civic directory", "Who to call, local to state", "dir", "#po-dir", "M0 -30l30 16v4h-60v-4z M-22 -6v28 M0 -6v28 M22 -6v28 M-30 26h60"],
     ["wui", "Defensible space", "The self-audit before June 1", null, "#po-wui-v2", "M0 -30c14 18 20 28 20 38a20 20 0 0 1 -40 0c0 -10 6 -20 20 -38z"],
   ];
+  /* the sourced reference panels this pillar carries (kit/refs.js), each one tap away: real things to open on a fresh device */
+  function refShelf() {
+    const L = (window.PK_REFS_LIST || []).filter((r) => r.el && r.el.isConnected);
+    return L.length ? { id: "refs", title: "Worth knowing", note: "Sourced: every line with the page it came from", shape: "square", items: L.map((r, i) => ({ id: r.id || "r" + i, title: r.title, sub: `${r.n} sourced line${r.n === 1 ? "" : "s"}${r.intro ? " · " + r.intro : ""}`, art: { sig: "ref" + (r.id || i) + r.n, draw: (g, w, ht) => { const bg = g.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, "#1b1e2a"); bg.addColorStop(1, "#07080d"); g.fillStyle = bg; g.fillRect(0, 0, w, ht); g.strokeStyle = "#f4d494"; g.lineWidth = Math.max(2, w / 46); g.lineCap = "round"; const x0 = w * 0.3, x1 = w * 0.7; for (let k = 0; k < 4; k++) { const y = ht * (0.32 + k * 0.12); g.globalAlpha = k ? 0.55 : 1; g.beginPath(); g.moveTo(x0, y); g.lineTo(k ? x1 - (k % 2) * w * 0.12 : x1, y); g.stroke(); } g.globalAlpha = 1; } }, open: () => { if (PK.reveal) PK.reveal(r.el); else r.el.scrollIntoView({ block: "start" }); } })) } : null;
+  }
+  addEventListener("pk:refs", () => { clearTimeout(refShelf.t); refShelf.t = setTimeout(() => { try { if (typeof PL !== "undefined" && PL && PL.refresh) PL.refresh(); } catch (_) {} }, 120); });
   function shelves() {
     const s = sides(), open = [...s.act, ...s.watch];
     return [
       open.length ? { id: "open", title: "On the scales", note: "Needing action first", shape: "square", items: open.map((w) => ({ id: w.id, title: w.title, sub: [w.status === "action-needed" ? "needs action" : "watching", w.due ? when(days(w.due)) : null].filter(Boolean).join(" · "), art: { sig: "w" + w.id + w.status + w.due, draw: (g, ww, ht) => watchCard(g, ww, ht, w) }, open: () => { location.href = "chronology/?watch=" + encodeURIComponent(w.id); } })) } : null,
+      refShelf(),
       { id: "tools", title: "The forum", shape: "square", items: TOOLS.map(([id, t, sb, k, q, d]) => ({ id, title: t, sub: sb, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => (k ? tab(k, q) : (() => { const el = document.querySelector(q); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); })()) })) },
     ];
   }
