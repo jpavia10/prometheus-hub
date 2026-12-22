@@ -111,10 +111,11 @@
   }
   /* One obligation per schedule item on the shared deadline bus, named by its record reference so Kairos and the hub can open the
      exact item. A new due date reopens it; the same date leaves a "done" mark alone. */
-  function publishDue(pb, it, date) {
+  function publishDue(pb, it, date, L) {
     if (!pb || !pb.deadlines || !date) return;
-    const ref = recRef("schedule", it.id), prev = pb.deadlines.list().find((r) => r.source === "garage" && r.ref === ref);
-    if (pb.deadlines.list().some((r) => r.source === "garage" && r.ref === it.id)) pb.deadlines.unpublish("garage", it.id);   // published before 10 Dec 2026 with the bare id
+    const all = L || pb.deadlines.list();   // a repaint reads the shared list once and passes it in (it was parsed twice per service)
+    const ref = recRef("schedule", it.id), prev = all.find((r) => r.source === "garage" && r.ref === ref);
+    if (all.some((r) => r.source === "garage" && r.ref === it.id)) pb.deadlines.unpublish("garage", it.id);   // published before 10 Dec 2026 with the bare id
     const nd = needsFor(it), title = vehicleName() + ": " + it.name;
     /* nothing changed: no write (every paint used to rewrite the whole list once per service, and each write repaints the room) */
     if (prev && prev.date === date && prev.title === title && prev.kind === "service" && (prev.needs || null) === (nd ? nd.text : null) && (prev.needsSrc || null) === (nd ? nd.src : null)) return;
@@ -350,10 +351,11 @@
     const svcs = S.get(K("services"), []);
     /* soonest first, so the rows that matter are on top; past the first six the rest fold away (a phone screen or two, not five) */
     const order = new Map(nextDueServices(now).map((d, i) => [d.id, i])), sorted = svcs.slice().sort((x, y) => (order.get(x.id) ?? 1e9) - (order.get(y.id) ?? 1e9));
+    const DL = pb && pb.deadlines ? pb.deadlines.list() : null;
     const WORD = { overdue: "overdue", "due soon": "due soon", ok: "on track", unknown: "no record yet", done: "done" };
     const rowOf = (it) => {
       const st = g.dueStatus(it, lastFor(it), now);
-      if (st.dueDate && st.state !== "unknown") publishDue(pb, it, st.dueDate);
+      if (st.dueDate && st.state !== "unknown") publishDue(pb, it, st.dueDate, DL);
       const nd = needsFor(it);
       const cls = st.state === "overdue" ? "over" : st.state === "due soon" ? "soon" : "";
       const last = lastFor(it);
