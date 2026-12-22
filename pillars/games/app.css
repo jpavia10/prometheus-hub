@@ -281,3 +281,39 @@ body[data-place] .g-art::after { font-size: 13px; letter-spacing: .04em; }
 body[data-place] :is(.btn.small, .btn.quiet, .g-filters select, .g-filters input, .g-add input, .g-add button) { min-height: 44px; }
 body[data-place] :is(#app > h2, .g-coop h2) { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
 .g-stage-frame canvas { display: block; width: 100%; height: 340px; border-radius: 14px; background: radial-gradient(ellipse at 50% 45%, #2a1440, #08060f 72%); }
+
+/* ---------- second room (22 Dec 2026): the tools in the room's own colours, shorter on a phone ---------- */
+#app > h2, .g-queue > h2, .g-coop h2 { counter-increment: none; letter-spacing: 0; text-transform: none; font: 400 25px/1.2 var(--p-serif, Georgia, serif); color: var(--p-cream, #fbf1dd); margin: 34px 0 8px; }
+#app > h2::before, .g-queue > h2::before { content: none; }
+#app > h2::after, .g-queue > h2::after { background: linear-gradient(90deg, var(--p-rim, rgba(219,190,131,.3)), transparent); }
+.g-queue > h2 { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.g-queue > h2::after { content: ""; flex: 1; height: 1px; }
+.g-backlog li { font-size: 15px; }
+.g-add { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 10px; align-items: start; }
+.g-add input { min-height: 48px; font-size: 16px; }
+.g-add > .btn { min-height: 48px; }
+.g-add-more { grid-column: 1 / -1; } .g-add-more > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--p-gold, #f4d494); font-size: 15px; }
+.g-add-more input { width: 100%; margin-top: 4px; }
+.g-more { display: block; width: 100%; min-height: 48px; margin-top: 10px; }
+.g-grid > .g-more { grid-column: 1 / -1; }
+.g-source { margin-top: 26px; font-size: 13px; }
+.g-fold { margin-top: 26px; }
+.g-fold > section { padding: 4px 0 10px; } .g-fold h3 { font: 400 20px/1.25 var(--p-serif, Georgia, serif); color: var(--p-cream, #fbf1dd); margin: 6px 0 4px; }
+.g-fold .g-stagebox { margin-top: 14px; }
+#g-arcade-v2 input { min-height: 48px; font-size: 16px; }
+#g-arcade-v2 .btn, .g-tile .btn, .g-nowcard .btn, .g-backlog .btn { min-height: 44px; }
+.g-filters select, .g-filters .btn { min-height: 44px; }
+/* GTA VI is out: the marquee becomes one line of news, not a clock */
+.g-count.is-out { padding: 18px 20px; }
+.g-count.is-out .cd-ghost, .g-count.is-out .cd-meter { display: none; }
+.g-count.is-out .cd-game { font-size: 40px; margin-top: 6px; }
+.g-count.is-out .cd-clock { font-size: 17px; margin: 8px 0 0; color: var(--p-gold, #f4d494); }
+.g-count .cd-title { font-size: 13px; letter-spacing: .08em; }
+.g-count .cd-detail { font-size: 15px; }
+.g-facts-fold { margin: 8px 0 0; }
+@media (max-width: 600px) {
+  .g-art { height: 96px; } .g-art-mono { font-size: 76px; } .g-art-title { font-size: 19px; }
+  .g-grid { gap: 12px; }
+  .g-body .g-note { display: none; }   /* the note is in the game's journal; the tile keeps its title, dates and your words */
+  .g-now { gap: 10px; }
+}

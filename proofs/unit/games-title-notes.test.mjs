@@ -60,3 +60,18 @@ test("uncertain write holds the same writer, including already queued operations
  assert.deepEqual(rs.map(r=>r.code),["uncertain","uncertain"]);assert.equal(writes,1);
  assert.equal((await w.apply(raw,cmd)).code,"uncertain");assert.equal(writes,1);
 });
+
+test("undo: remove takes back only the exact row just added; revert puts back the exact row a change replaced (22 Dec 2026)",async()=>{
+ const f=fixture();const before=f.raw;
+ assert.equal((await f.w.apply(f.raw,{kind:"add",id:"n9",title:"Anno 117: Pax Romana",note:"Harbour next",at,gameRef:"anno117"})).ok,true);
+ const added=f.w.read().rows.find(r=>r.id==="n9");
+ assert.equal((await f.w.apply(f.raw,{kind:"remove",id:"n9",expectedRow:JSON.stringify({...added,note:"other"})})).ok,false);
+ assert.equal((await f.w.apply(f.raw,{kind:"remove",id:"n9",expectedRow:JSON.stringify(added)})).ok,true);
+ assert.equal(f.raw,before);
+ const old=rows[1];
+ assert.equal((await f.w.apply(f.raw,{kind:"progress",id:"n2",gameRef:"anno117",expectedRow:JSON.stringify(old),progress:"Copper",at})).ok,true);
+ const changed=f.w.read().rows[1];
+ assert.equal((await f.w.apply(f.raw,{kind:"revert",id:"n2",expectedRow:JSON.stringify(changed),row:{...old,id:"other"}})).ok,false);
+ assert.equal((await f.w.apply(f.raw,{kind:"revert",id:"n2",expectedRow:JSON.stringify(changed),row:old})).ok,true);
+ assert.equal(f.raw,before);
+});
