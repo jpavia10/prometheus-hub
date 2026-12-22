@@ -26,11 +26,10 @@
   <div id="second">
     <button id="folk" type="button" aria-label="Your people"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.200"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5.500a3 3 0 0 1 0 5.500M17.500 14.500c2.300.7 3.500 2.600 3.500 5.500"/></svg><b>0</b></button>
     <button id="army" type="button" aria-label="Your soldiers"><svg viewBox="0 0 24 24"><path d="M19 4l-9 9M19 4h-4M19 4v4M7 12l5 5M8.500 15.500L4 20"/></svg><b>0</b></button>
-    <span id="when"></span>
   </div>
   <button id="goal" type="button" hidden></button>
   <aside id="side">
-    <canvas id="mini" width="240" height="171" aria-label="Map of the valley. Tap to go there."></canvas>
+    <div id="chart"><canvas id="mini" width="240" height="171" aria-label="Map of the valley. Tap to go there."></canvas><span id="when"></span></div>
     <div><button class="ib" id="fast" type="button" aria-label="Speed 1. Tap to change">1×</button><button class="ib" id="snd" type="button" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5m0-5l-5 5"/></svg></button></div>
   </aside>
   <div id="bands" aria-label="Your groups"></div>
