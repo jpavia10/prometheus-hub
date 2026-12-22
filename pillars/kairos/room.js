@@ -117,6 +117,7 @@
   function now() {
     const Y = year(), f = K.focus();
     if (f.end) return { kicker: `Focus block · ${f.method.name}`, title: `${Math.ceil(f.left / 60)} min left of ${f.len}`, sub: `${K.focusToday()} minutes logged today so far.`, progress: 1 - f.left / (f.len * 60), action: "Open the focus clock", go: () => reveal("t-now", "#k-focus-panel"), also: { label: "Stop it", go: () => { K.stopFocus(); if (PL) PL.refresh(); } } };
+    if (selRow && justAdded && !K.rows().some((x) => x.ref === justAdded || x.id === justAdded)) { justAdded = null; selRow = null; selMonth = null; }   // undone from the toast
     if (selRow && justAdded && (selRow.ref === justAdded || selRow.id === justAdded)) {
       const r = K.rows().find((x) => x.ref === justAdded || x.id === justAdded) || selRow, id = justAdded;
       return { ...rowCard(r, "Added to your year"), action: "Add another", go: () => { justAdded = null; selRow = null; selMonth = null; reveal("t-now", "#k-nl-form"); requestAnimationFrame(() => { const i = document.getElementById("k-nl"); if (i) i.focus({ preventScroll: true }); }); if (PL) PL.refresh(); },
