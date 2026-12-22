@@ -970,7 +970,7 @@
     { name: "Aether · Field Lab", sub: "Atmospheric telemetry, solar & air quality", href: "../aether/", k: "weather power solar grid field" },
     { name: "Polis · Civic Watch", sub: "CA state & local legal/civic watchlist", href: "../polis/", k: "policy law ca legislature bills" },
     { name: "Mythos · Lore Studio", sub: "Worldbuilding, entity graph & chapters", href: "../mythos/", k: "story lore graph characters" },
-    { name: "Continuity · Sovereign Vault", sub: "AES-256-GCM encrypted emergency continuity box", href: "../continuity/", k: "crypto encrypt vault emergency" },
+    { name: "Continuity · The vault", sub: "AES-256-GCM encrypted emergency continuity box", href: "../continuity/", k: "crypto encrypt vault emergency" },
     { name: "Atlas · Work & Pay", sub: "Paydays, pay stubs, time off & work dates", href: "../atlas/", k: "work pay payday paycheck stub salary pto vacation" },
     { name: "Aegis · Insurance & Cover", sub: "Policies, premiums, renewals, claims & warranties", href: "../aegis/", k: "insurance policy premium deductible claim warranty cover" },
     { name: "Calliope · Reading Room", sub: "Seventeen classics and your own texts, to read or hear", href: "../calliope/", k: "calliope reading read listen audiobook aloud classics frankenstein odyssey fables bedtime book books text bookmark passage library" },

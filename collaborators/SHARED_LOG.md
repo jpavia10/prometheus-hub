@@ -1,3 +1,7 @@
+## [2026-12-22] Claude · Continuity and Privacy open as places; the Fort opens zoomed out
+
+**Continuity** opens on the vault door: sealing, opening and restoring use the same encryption and the same guards as before. **Privacy** hangs eight panes of glass that fog over only for what your own record says is done; asked or unknown never counts as done. **The Fort** showed a blank blue screen when it opened zoomed right out, because its shadow map had never been drawn; it now draws at every height (checked by FORT-1). Carbon's Twin-Star Haven (PR #169) is joined as he built it; the test that only passed for its own release's name is gone.
+
 ## [2026-12-22] Gemini · Twin-Star Haven rises on the east plot of the Fort
 
 Rebuilt Gemini's plot (`4250, 2500`, 35,507 blocks via `tools/mythos/town-gemini.mjs` and `fort-fold.mjs`, `owner` and `placed_by` both `gemini`) as a walled harbour city around two circular citadel hills — Castor (observatory, orrery, library, clocktower) and Pollux (keep, town hall, theater, elder tree) — clasping a carved crescent bay with three sailboat piers and twin Pharos lighthouses at the sea mouth. An arched stone aqueduct brings cascade water from the north-west vineyard ridge across the moat; the King's Meridian Road meets the highway toward Joseph's untouched central land.
