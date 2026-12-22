@@ -179,6 +179,7 @@ var SHELL = [
   "./pillars/hermes/phishing-lures.js",
   "./pillars/hermes/research-r6.js",
   "./pillars/icarus/analytics.js",
+  "./pillars/icarus/room.js",
   "./pillars/icarus/eval.js",
   "./pillars/icarus/manifest.webmanifest",
   "./pillars/icarus/market-days.js",
