@@ -1,0 +1,417 @@
+{
+ "pillar": "piano",
+ "taken": "2026-12-22T17:45:37Z",
+ "sets": {
+  "before": {
+   "commit": "1eccb3f190be5d2d355d5efb9056fb03f4677da1",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.44,
+     "audit": {
+      "small": [
+       [
+        "p.pk-cp-readout",
+        11.5,
+        "Tap keys or chord pads for Rhodes voicin"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 3054
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.46,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "button.p-seq-cell.stab",
+        32,
+        26,
+        "Chord stab step 1"
+       ],
+       [
+        "button.p-seq-cell.bass",
+        32,
+        22,
+        "Bass step 1"
+       ],
+       [
+        "button#pf-rh.pf-hand.on",
+        112,
+        40,
+        "Right hand"
+       ],
+       [
+        "button#pf-lh.pf-hand.on",
+        106,
+        40,
+        "Left hand"
+       ],
+       [
+        "button#pf-click.pf-hand",
+        56,
+        40,
+        "Click"
+       ],
+       [
+        "button#pf-follow.pf-hand",
+        108,
+        40,
+        "Follow (MIDI)"
+       ],
+       [
+        "input#pf-tempo",
+        140,
+        40,
+        ""
+       ],
+       [
+        "input#pf-loop",
+        24,
+        24,
+        ""
+       ],
+       [
+        "button.chip.on",
+        37,
+        28,
+        "All"
+       ],
+       [
+        "button.chip",
+        227,
+        28,
+        "\u00c1guas de Mar\u00e7o (Waters of Marc"
+       ]
+      ],
+      "wide": 1440,
+      "high": 21987
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "862a0b0ba575de1692acf3e894bf54a1df920950",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-playing.png",
+      "phone-05-next-song.png",
+      "phone-06-stopped.png",
+      "phone-07-logged.png",
+      "phone-08-slip.png"
+     ],
+     "errors": [],
+     "load_s": 0.29,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3323
+     },
+     "unread_bars": 0,
+     "playing": {
+      "song": "Este Seu Olhar",
+      "bar": 0,
+      "chord": "Emaj7",
+      "kicker": "Playing on the piano",
+      "go": "Stop"
+     },
+     "next_song": {
+      "desk": "O Grande Amor",
+      "playing": "O Grande Amor"
+     },
+     "stopped": {
+      "playing": false,
+      "kicker": "On the stand tonight",
+      "go": "Play it on the piano"
+     },
+     "before": {
+      "ladder": {
+       "bpm": 60,
+       "reps": 0,
+       "rungs": [
+        50,
+        56,
+        60,
+        68,
+        76,
+        84,
+        96,
+        108,
+        120
+       ]
+      },
+      "sessions": 0
+     },
+     "rep": {
+      "ladder": {
+       "bpm": 60,
+       "reps": 1,
+       "rungs": [
+        50,
+        56,
+        60,
+        68,
+        76,
+        84,
+        96,
+        108,
+        120
+       ]
+      },
+      "said": "Clean rep: 1 of 8 at 60Undo",
+      "sub": "Bar 13 of 32 \u00b7 A#maj7 \u00b7 60 bpm \u00b7 1 of 8 clean"
+     },
+     "after_stop": {
+      "kicker": "You just played",
+      "go": "Log 1 minute",
+      "slip": "Log 1 minute"
+     },
+     "logged": {
+      "sessions": 1,
+      "said": "Logged 1 minute: Este Seu Olhar, O Grande Amor at 60 bpmUndo",
+      "kicker": "On the stand \u00b7 1 minute logged today",
+      "shelf": true
+     },
+     "after_reload": {
+      "sessions": 1,
+      "ladder": {
+       "bpm": 60,
+       "reps": 1,
+       "rungs": [
+        50,
+        56,
+        60,
+        68,
+        76,
+        84,
+        96,
+        108,
+        120
+       ]
+      },
+      "kicker": "On the stand \u00b7 1 minute logged today"
+     },
+     "undo_rep": {
+      "bpm": 60,
+      "reps": 1,
+      "rungs": [
+       50,
+       56,
+       60,
+       68,
+       76,
+       84,
+       96,
+       108,
+       120
+      ]
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-playing.png",
+      "desktop-05-next-song.png",
+      "desktop-06-stopped.png",
+      "desktop-07-logged.png",
+      "desktop-08-slip.png"
+     ],
+     "errors": [],
+     "load_s": 0.32,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "button.p-seq-cell.stab",
+        32,
+        26,
+        "Chord stab step 1"
+       ],
+       [
+        "button.p-seq-cell.bass",
+        32,
+        22,
+        "Bass step 1"
+       ],
+       [
+        "button#pf-rh.pf-hand.on",
+        112,
+        40,
+        "Right hand"
+       ],
+       [
+        "button#pf-lh.pf-hand.on",
+        106,
+        40,
+        "Left hand"
+       ],
+       [
+        "button#pf-click.pf-hand",
+        56,
+        40,
+        "Click"
+       ],
+       [
+        "button#pf-follow.pf-hand",
+        108,
+        40,
+        "Follow (MIDI)"
+       ],
+       [
+        "input#pf-tempo",
+        140,
+        40,
+        ""
+       ],
+       [
+        "input#pf-loop",
+        24,
+        24,
+        ""
+       ],
+       [
+        "button.chip.on",
+        37,
+        28,
+        "All"
+       ],
+       [
+        "button.chip",
+        227,
+        28,
+        "\u00c1guas de Mar\u00e7o (Waters of Marc"
+       ]
+      ],
+      "wide": 1440,
+      "high": 17684
+     },
+     "unread_bars": 0,
+     "playing": {
+      "song": "Este Seu Olhar",
+      "bar": 0,
+      "chord": "Emaj7",
+      "kicker": "Playing on the piano",
+      "go": "Stop"
+     },
+     "next_song": {
+      "desk": "O Grande Amor",
+      "playing": "O Grande Amor"
+     },
+     "stopped": {
+      "playing": false,
+      "kicker": "On the stand tonight",
+      "go": "Play it on the piano"
+     },
+     "before": {
+      "ladder": {
+       "bpm": 60,
+       "reps": 0,
+       "rungs": [
+        50,
+        56,
+        60,
+        68,
+        76,
+        84,
+        96,
+        108,
+        120
+       ]
+      },
+      "sessions": 0
+     },
+     "rep": {
+      "ladder": {
+       "bpm": 60,
+       "reps": 1,
+       "rungs": [
+        50,
+        56,
+        60,
+        68,
+        76,
+        84,
+        96,
+        108,
+        120
+       ]
+      },
+      "said": "Clean rep: 1 of 8 at 60Undo",
+      "sub": "Bar 13 of 32 \u00b7 A#maj7 \u00b7 60 bpm \u00b7 1 of 8 clean"
+     },
+     "after_stop": {
+      "kicker": "You just played",
+      "go": "Log 1 minute",
+      "slip": "Log 1 minute"
+     },
+     "logged": {
+      "sessions": 1,
+      "said": "Logged 1 minute: Este Seu Olhar, O Grande Amor at 60 bpmUndo",
+      "kicker": "On the stand \u00b7 1 minute logged today",
+      "shelf": true
+     },
+     "after_reload": {
+      "sessions": 1,
+      "ladder": {
+       "bpm": 60,
+       "reps": 1,
+       "rungs": [
+        50,
+        56,
+        60,
+        68,
+        76,
+        84,
+        96,
+        108,
+        120
+       ]
+      },
+      "kicker": "On the stand \u00b7 1 minute logged today"
+     },
+     "undo_rep": {
+      "bpm": 60,
+      "reps": 1,
+      "rungs": [
+       50,
+       56,
+       60,
+       68,
+       76,
+       84,
+       96,
+       108,
+       120
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
