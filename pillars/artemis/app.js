@@ -9,7 +9,7 @@
   const S = store("artemis"), app = $("#app");
   const companions = () => S.list("companions"), cares = () => S.list("care");
   const byId = (id) => companions().find((c) => c.id === id);
-  const today = () => new Date().toISOString().slice(0, 10);
+  const today = () => PK.day();                                    // the day here, not in Greenwich: an evening watering is today
   const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fmtDay = (s) => (s ? new Date(s + "T12:00:00Z").toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "—");
   const fmtMonth = (k) => new Date(k + "-15T12:00:00Z").toLocaleDateString(undefined, { year: "numeric", month: "long" });
