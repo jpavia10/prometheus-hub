@@ -588,7 +588,7 @@
     },
     {
       "id": "privacy",
-      "name": "Privacy · CA DROP",
+      "name": "Privacy · What they can see",
       "shortName": "Privacy",
       "what": "Shrinking the public footprint.",
       "repo": "",
@@ -1574,7 +1574,7 @@
     },
     {
       "id": "privacy",
-      "name": "Privacy · CA DROP",
+      "name": "Privacy · What they can see",
       "kind": "capability",
       "route": "pillars/privacy/",
       "state": "live",

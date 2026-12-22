@@ -75,6 +75,7 @@ var SHELL = [
   "./city-atlas/atmosphere/catalog.mjs",
   "./city-atlas/atmosphere/grades.mjs",
   "./city-atlas/atmosphere/compositor.mjs",
+  "./pillars/privacy/panes.js", "./pillars/privacy/room.js", "./pillars/privacy/scene.js", "./pillars/privacy/shelf.webp",
   "./pillars/continuity/room.js", "./pillars/continuity/shelf.webp", "./pillars/continuity/unlit.webp", "./pillars/continuity/scene.js", "./pillars/continuity/vault-storage.js",
   "./city-atlas/atmosphere/site-motion.mjs", "./city-atlas/atmosphere/exterior-lights.mjs",
   "./city-atlas/atmosphere/sky-clock.mjs",

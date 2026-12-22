@@ -987,7 +987,7 @@
     { name: "Artemis · Sanctuary", sub: "Companions and their private care timeline", href: "../artemis/", k: "artemis sanctuary pet pets dog cat horse animal companion walk vet vaccine medicine weight groom timeline" },
     { name: "Chronicle · Life story", sub: "The people before you, your trips, your memories", href: "../chronicle/", k: "family ancestors trips photos on this day chronicle life story memory memories memoir write diary past decade year period source evidence remember" },
     { name: "Quartermaster · Supply & Runs", sub: "Household consumables runway, valley shopping runs & packs", href: "../quartermaster/", k: "quartermaster supply pantry water filter propane run pack" },
-    { name: "Privacy · CA DROP", sub: "Data broker opt-out & digital footprint audit", href: "../privacy/", k: "privacy delete broker security" },
+    { name: "Privacy · What they can see", sub: "Data broker opt-out & digital footprint audit", href: "../privacy/", k: "privacy delete broker security" },
     { name: "Odyssey · Trips & Away", sub: "Pack lists, itineraries & Away mode", href: "../odyssey/", k: "travel trips away mode" },
     { name: "Ludus Arcade", sub: "Focus warmups & reflex challenges", href: "../games/", k: "games reflex play" },
     { name: "Argus Album", sub: "Visual inspection & gallery archive", href: "../argus/", k: "photos album media archive" },

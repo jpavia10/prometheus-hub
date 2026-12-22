@@ -264,7 +264,7 @@
   },
   {
    "id": "privacy",
-   "name": "Privacy · CA DROP",
+   "name": "Privacy · What they can see",
    "state": "live",
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/privacy/",
    "open": {
