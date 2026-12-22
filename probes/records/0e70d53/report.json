@@ -1,0 +1,549 @@
+{
+ "pillar": "records",
+ "taken": "2026-12-22T07:00:47Z",
+ "sets": {
+  "before": {
+   "commit": "dfa58e1a61c9c8c96b78f328397fbb88d913a901",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.29,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Records \u00b7 Paper Killer"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Records \u00b7 every paper, accounted for"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Documents kept"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "Action Docket \u2014 Urgent Shield & 30-Day R"
+       ],
+       [
+        "span.plate-k",
+        10.5,
+        "On file"
+       ],
+       [
+        "span",
+        12,
+        "Metadata and optional file fingerprints "
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Bastion"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 2251
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.2,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Records \u00b7 Paper Killer"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Records \u00b7 every paper, accounted for"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Documents kept"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "Action Docket \u2014 Urgent Shield & 30-Day R"
+       ],
+       [
+        "span.plate-k",
+        10.5,
+        "On file"
+       ],
+       [
+        "button#r-export-shield.btn.quiet",
+        12.5,
+        "Export Shield Summary"
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "Search title, serial, issuer, location, "
+       ],
+       [
+        "div#r-count.stat-s",
+        12,
+        "Showing 0 of 0 registered documents."
+       ],
+       [
+        "label.f",
+        10.5,
+        "Categoryschoolwarrantyvehiclehomefinanci"
+       ],
+       [
+        "span.pill",
+        11,
+        "12 / 12"
+       ],
+       [
+        "button.pk-ref-btn",
+        12.5,
+        "more"
+       ],
+       [
+        "a.pk-ref-btn",
+        12.5,
+        "source \u2197"
+       ],
+       [
+        "span.pk-ref-tag",
+        12,
+        "instructions 2026"
+       ],
+       [
+        "span",
+        12,
+        "Metadata and optional file fingerprints "
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Bastion"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "button#pk-tab-0.tab",
+        121,
+        40,
+        "Action Docket"
+       ],
+       [
+        "button#pk-tab-1.tab",
+        186,
+        40,
+        "2026 Templates & Shie\u2026"
+       ],
+       [
+        "button#pk-tab-2.tab",
+        104,
+        40,
+        "Vault Index"
+       ],
+       [
+        "button#pk-tab-3.tab",
+        99,
+        40,
+        "New Entry"
+       ],
+       [
+        "button#pk-tab-4.tab",
+        85,
+        40,
+        "Register"
+       ],
+       [
+        "button#pk-tab-5.tab",
+        183,
+        40,
+        "Kern County property\u2026"
+       ],
+       [
+        "button#pk-tab-6.tab",
+        184,
+        40,
+        "Smog check and regist\u2026"
+       ],
+       [
+        "button#pk-tab-7.tab",
+        181,
+        40,
+        "REAL ID and Californi\u2026"
+       ],
+       [
+        "button#pk-tab-8.tab",
+        169,
+        40,
+        "Social Security card\u2026"
+       ],
+       [
+        "button#pk-tab-9.tab",
+        173,
+        40,
+        "Kern County Recorder"
+       ],
+       [
+        "button#pk-tab-10.tab",
+        183,
+        40,
+        "Kern County property\u2026"
+       ],
+       [
+        "button#pk-tab-11.tab",
+        180,
+        40,
+        "Passport renewal rules"
+       ],
+       [
+        "button#pk-tab-12.tab",
+        179,
+        40,
+        "Moving from Texas to\u2026"
+       ],
+       [
+        "button#pk-tab-13.tab",
+        193,
+        40,
+        "California DMV renewa\u2026"
+       ],
+       [
+        "button#pk-tab-14.tab",
+        181,
+        40,
+        "Tax forms on their wa\u2026"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "button.btn.quiet",
+        220,
+        34,
+        "+ IRS Federal Return / Extensi"
+       ],
+       [
+        "button#r-export-shield.btn.quiet",
+        158,
+        34,
+        "Export Shield Summary"
+       ],
+       [
+        "button.chip.on",
+        37,
+        28,
+        "All"
+       ],
+       [
+        "button.chip",
+        71,
+        28,
+        "Due Feb"
+       ],
+       [
+        "button.pk-ref-btn",
+        52,
+        27,
+        "more"
+       ],
+       [
+        "a.pk-ref-btn",
+        72,
+        27,
+        "source \u2197"
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 19255
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "0e70d53046ad352f3e5128e51662a219fdb44a4d",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-99-where-it-stopped.png"
+     ],
+     "errors": [],
+     "load_s": 0.27,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 2578
+     },
+     "empty": {
+      "kicker": "The archive",
+      "title": "File the first paper",
+      "sub": "A title, where the original lives and when it renews. The paper itself stays with you; only its details are kept here.",
+      "go": "File a paper"
+     },
+     "fail": "walk did not finish: Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#r-form\").locator(\"[name=title]\")\n    - locator resolved to <input required=\"\" name=\"title\" maxlength=\"120\"/>\n    - fill(\"Walk check: car registration\")\n  - attempting fill action\n    2 \u00d7 waiting for element to be visible, en"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-overdue.png",
+      "desktop-05-renew.png",
+      "desktop-06-renewed.png"
+     ],
+     "errors": [],
+     "load_s": 0.23,
+     "audit": {
+      "small": [
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ]
+      ],
+      "tiny": [
+       [
+        "button.chip.on",
+        37,
+        28,
+        "All"
+       ],
+       [
+        "button.chip",
+        71,
+        28,
+        "Due Feb"
+       ]
+      ],
+      "wide": 1440,
+      "high": 20542
+     },
+     "empty": {
+      "kicker": "The archive",
+      "title": "File the first paper",
+      "sub": "A title, where the original lives and when it renews. The paper itself stays with you; only its details are kept here.",
+      "go": "File a paper"
+     },
+     "filed": {
+      "card": {
+       "kicker": "Overdue \u00b7 vehicle",
+       "title": "Walk check: car registration",
+       "sub": "174 days overdue (2026-06-30) \u00b7 original: Glovebox",
+       "go": "I renewed it"
+      },
+      "shown": "61329e33-dbc9-431f-9bf6-282eaffceb3f"
+     },
+     "drawer": {
+      "sel": "vehicle",
+      "card": {
+       "kicker": "Vehicle drawer \u00b7 vehicle",
+       "title": "Walk check: car registration",
+       "sub": "174 days overdue (2026-06-30) \u00b7 original: Glovebox",
+       "go": "I renewed it"
+      }
+     },
+     "dialog": {
+      "title": "Renewed: Walk check: car registration",
+      "date": "2027-06-30"
+     },
+     "renewed": {
+      "card": {
+       "kicker": "Vehicle drawer \u00b7 vehicle",
+       "title": "Walk check: car registration",
+       "sub": "due in 191 days (2027-06-30) \u00b7 original: Glovebox",
+       "go": "Open it"
+      },
+      "doc": {
+       "id": "61329e33-dbc9-431f-9bf6-282eaffceb3f",
+       "at": "2026-12-22T07:01:48.454Z",
+       "title": "Walk check: car registration",
+       "category": "vehicle",
+       "issuer": "DMV",
+       "serial": "",
+       "date": "",
+       "due": "2027-06-30",
+       "where": "Glovebox",
+       "notes": "",
+       "visibility": "private-local",
+       "revision": 2,
+       "renewals": [
+        {
+         "was": "2026-06-30",
+         "now": "2027-06-30",
+         "at": "2026-12-21"
+        }
+       ]
+      }
+     },
+     "result": "renewed: due moved a year on and kept the old date"
+    }
+   ]
+  }
+ }
+}
