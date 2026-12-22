@@ -29,9 +29,7 @@ def walk(pg, out, dev, log, shot):
       out[id] = p ? +(p.getBoundingClientRect().height / 832).toFixed(1) : null; } const j = document.querySelector('#h-jobbook'); if (j) { document.querySelector('#t-phases').click(); j.open = true; out.jobbook_open = +(j.getBoundingClientRect().height / 832).toFixed(1); j.open = false; }
       const ops = document.querySelector('#h-ops-v2'); out.ops_in_jobbook = !!(ops && ops.closest('#h-jobbook')); return out; }"""
     log["tab_screens"] = pg.evaluate(tabs)
-    # undo the walk's own tick so a later run starts where this one did
-    pg.evaluate("() => { const b = document.querySelector('#h-next'); window.HEARTH.openNext(1); const st = JSON.parse(localStorage.getItem('hearth.deck.stages.v1') || '{}'); const k = Object.keys(st).find((x) => st[x].done); if (k) { const i = document.querySelector('#h-next .h-steps input:checked'); if (i) i.click(); } }")
-    pg.wait_for_timeout(500)
+    pg.reload(wait_until="load"); pg.wait_for_timeout(2500)   # a fresh page: the reveal above keeps its card in view for a few seconds
     pg.evaluate("scrollTo(0, 0)"); pg.wait_for_timeout(900)
     centre = "(id) => { const R = window.__hearthRoom, p = R.places.find((x) => x.room === id), q = p.q.map((v) => R.at(v[0], v[1])); return { x: (q[0][0] + q[2][0]) / 2, y: (q[0][1] + q[2][1]) / 2 }; }"
     g = pg.evaluate(centre, "living")

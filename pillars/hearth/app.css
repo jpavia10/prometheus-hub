@@ -369,3 +369,5 @@ form .h-more[open] > summary { flex: 1 1 100%; }
 }
 .h-plate { letter-spacing: 0 !important; font-family: var(--sans) !important; text-transform: none; line-height: 1.5; font-size: 14px !important; }
 body[data-place] .phase-card::before { display: none; }
+body[data-place] .h-wanted > summary { min-height: 44px; display: flex; align-items: center; }
+body[data-place] .btn.quiet.small[aria-label^="Remove"] { min-width: 44px; }
