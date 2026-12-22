@@ -637,8 +637,9 @@ test("garage: preserves DOM IDs & calc math, estimates trips (EPA + logged MPG),
   });
   assert.equal(loggedEst.source, "logged");
   assert.equal(loggedEst.mpg, 360 / 9);
-  assert.ok(Math.abs(loggedEst.costPerMile - (90 / 360)) < 1e-6);
-  assert.ok(Math.abs(loggedEst.cost - 25) < 1e-6);
+  // the span burned the second fill's 9 gallons ($45), not both fills ($90): 22 Dec 2026
+  assert.ok(Math.abs(loggedEst.costPerMile - (45 / 360)) < 1e-6);
+  assert.ok(Math.abs(loggedEst.cost - 12.5) < 1e-6);
 
   // nextDueServices sorts overdue first & supplies nextDueDate
   const due = env.GARAGE.nextDueServices({ date: "2026-11-13", odometer: 15100 });

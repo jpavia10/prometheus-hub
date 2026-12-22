@@ -19,7 +19,8 @@
     { key: "sorento", prefix: "", label: "2025 Sorento Hybrid" },
     { key: "mt07", prefix: "mt07.", label: "2021 Yamaha MT-07" },
   ];
-  const veh = () => VEHICLES.find((v) => v.key === S.get("activeVehicle", "sorento")) || VEHICLES[0];
+  let forced = null;   // GARAGE.of(key) reads one vehicle without switching the page to it
+  const veh = () => forced || VEHICLES.find((v) => v.key === S.get("activeVehicle", "sorento")) || VEHICLES[0];
   const K = (base) => veh().prefix + base;
   /* Spec-plate figures (presentation only): the factory dimensions and power outputs — Sorento 4,815 × 1,900 × 1,695 mm,
      WB 2,815, 227 hp combined; MT-07 2,085 × 795 × 1,095 mm, WB 1,400, 72.4 hp (54 kW). The showroom models
@@ -187,7 +188,14 @@
     };
   }
 
-  const GARAGE_API = Object.assign(getGarageMath(), { data, estimateTrip, nextDueServices });
+  /* for the painted garage (room.js, 22 Dec 2026): one vehicle's state without switching the page, the active one, and switching */
+  function of(key) {
+    const v = VEHICLES.find((x) => x.key === key); if (!v) return null; const was = forced; forced = v;
+    try { const d = data(); return { key, label: v.label, name: vehicleName(), odometer: d.odometer, nextDue: d.nextDue, fuelStats: d.fuelStats, fills: d.fuel.length, history: d.history.length, paperwork: d.paperwork }; } finally { forced = was; }
+  }
+  const active = () => veh().key;
+  const choose = (key) => { if (S.get("activeVehicle", "sorento") !== key) { const b = document.querySelector(`#g-vehicles [data-veh="${key}"]`); if (b) b.click(); else S.set("activeVehicle", key); } };
+  const GARAGE_API = Object.assign(getGarageMath(), { data, estimateTrip, nextDueServices, of, active, choose });
   if (typeof window !== "undefined") window.GARAGE = GARAGE_API;
   if (typeof globalThis !== "undefined") globalThis.GARAGE = GARAGE_API;
 

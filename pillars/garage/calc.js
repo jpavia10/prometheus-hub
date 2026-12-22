@@ -10,7 +10,10 @@
     const miles = es[es.length - 1].odometer - es[0].odometer;
     const gallons = es.slice(1).reduce((s, e) => s + (e.gallons || 0), 0);
     const totalCost = es.reduce((s, e) => s + (e.cost || 0), 0);
-    return { fills: es.length, miles, gallons, mpg: gallons > 0 ? miles / gallons : null, costPerMile: miles > 0 ? totalCost / miles : null, totalCost };
+    /* Cost per mile counts the same fills as the MPG (22 Dec 2026): the fuel bought after the first fill is the fuel burned over the
+       span. Counting the first fill too charged the span for a tank it never used, twice the real cost with two fills logged. */
+    const spanCost = es.slice(1).reduce((s, e) => s + (e.cost || 0), 0);
+    return { fills: es.length, miles, gallons, mpg: gallons > 0 ? miles / gallons : null, costPerMile: miles > 0 ? spanCost / miles : null, totalCost };
   }
   const addMonths = (ds, m) => { const d = new Date(ds + "T12:00:00"); d.setMonth(d.getMonth() + m); return d.toISOString().slice(0, 10); };
   /** item: {name, miles (interval), months (interval)}; last: {date, odometer} of last service;
