@@ -108,12 +108,19 @@
     for (const p of dw.P) { g.globalAlpha = p.tone ? 0.5 : 0.9; g.beginPath(); p.pts.forEach(([x, y], i) => (i ? g.lineTo(cx + x * sc, cy + y * sc) : g.moveTo(cx + x * sc, cy + y * sc))); g.stroke(); }
     g.restore();
   }
+  /* the sourced reference panels this pillar carries (kit/refs.js), each one tap away: real things to open on a fresh device */
+  function refShelf() {
+    const L = (window.PK_REFS_LIST || []).filter((r) => r.el && r.el.isConnected);
+    return L.length ? { id: "refs", title: "Worth knowing", note: "Sourced: every line with the page it came from", shape: "square", items: L.map((r, i) => ({ id: r.id || "r" + i, title: r.title, sub: `${r.n} sourced line${r.n === 1 ? "" : "s"}${r.intro ? " · " + r.intro : ""}`, art: { sig: "ref" + (r.id || i) + r.n, draw: (g, w, ht) => { const bg = g.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, "#1b1e2a"); bg.addColorStop(1, "#07080d"); g.fillStyle = bg; g.fillRect(0, 0, w, ht); g.strokeStyle = "#f4d494"; g.lineWidth = Math.max(2, w / 46); g.lineCap = "round"; const x0 = w * 0.3, x1 = w * 0.7; for (let k = 0; k < 4; k++) { const y = ht * (0.32 + k * 0.12); g.globalAlpha = k ? 0.55 : 1; g.beginPath(); g.moveTo(x0, y); g.lineTo(k ? x1 - (k % 2) * w * 0.12 : x1, y); g.stroke(); } g.globalAlpha = 1; } }, open: () => { if (PK.reveal) PK.reveal(r.el); else r.el.scrollIntoView({ block: "start" }); } })) } : null;
+  }
+  addEventListener("pk:refs", () => { clearTimeout(refShelf.t); refShelf.t = setTimeout(() => { try { if (typeof PL !== "undefined" && PL && PL.refresh) PL.refresh(); } catch (_) {} }, 120); });
   function shelves() {
     const X = read(), P = X.D.projects.slice().sort((a, b) => b.stage - a.stage), B = X.D.board.slice(0, 14);
     const pick = (match) => { const ix = F.table().findIndex(match); if (ix >= 0) { F.focus(ix, true); PL.refresh(); window.scrollTo({ top: 0, behavior: "smooth" }); } };
     return [
       P.length ? { id: "bench", title: "On the bench", note: "Builds, furthest along first", shape: "square", items: P.map((p) => ({ id: p.id, title: p.title, sub: `${F.STAGES[p.stage]}${p.next ? " · next: " + p.next : ""}`, art: { sig: "p" + p.id + p.stage, draw: (g, w, ht) => sheet(g, w, ht, p.title, true) }, open: () => pick((x) => x.project && x.project.id === p.id) })) } : null,
       B.length ? { id: "wall", title: "The wall", note: "Inventions not yet started", shape: "square", items: B.map((i) => ({ id: i.id, title: i.title, sub: String(i.buildState || "concept"), art: { sig: "i" + i.id, draw: (g, w, ht) => sheet(g, w, ht, i.title, false) }, open: () => pick((x) => x.idea && x.idea.id === i.id) })) } : null,
+      refShelf(),
     ];
   }
 
