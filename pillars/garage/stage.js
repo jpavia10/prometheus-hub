@@ -3,7 +3,7 @@
   const S = PK.store("garage"), I = PK.ink;
   const PFX = () => (S.get("activeVehicle", "sorento") === "mt07" ? "mt07." : "");
   const fmt = (n) => Math.round(n).toLocaleString("en-US");
-  PK.stage({
+  (window.GARAGE_STAGE_MOUNT || PK.stage)({
     label: "road horizon & due services",
     data() {
       const P = PFX(); const odo = +S.get(P + "odometer", 0) || 0, hist = S.list(P + "history"), today = I.today(), last = {};

@@ -19,7 +19,8 @@
     { key: "sorento", prefix: "", label: "2025 Sorento Hybrid" },
     { key: "mt07", prefix: "mt07.", label: "2021 Yamaha MT-07" },
   ];
-  const veh = () => VEHICLES.find((v) => v.key === S.get("activeVehicle", "sorento")) || VEHICLES[0];
+  let forced = null;   // GARAGE.of(key) reads one vehicle without switching the page to it
+  const veh = () => forced || VEHICLES.find((v) => v.key === S.get("activeVehicle", "sorento")) || VEHICLES[0];
   const K = (base) => veh().prefix + base;
   /* Spec-plate figures (presentation only): the factory dimensions and power outputs — Sorento 4,815 × 1,900 × 1,695 mm,
      WB 2,815, 227 hp combined; MT-07 2,085 × 795 × 1,095 mm, WB 1,400, 72.4 hp (54 kW). The showroom models
@@ -158,7 +159,7 @@
     };
     const g = getGarageMath();
     const svcs = S.get(K("services"), []);
-    const rank = { overdue: 0, "due soon": 1, ok: 2, unknown: 3 };
+    const rank = { overdue: 0, "due soon": 1, ok: 2, unknown: 3, done: 4 };
     return svcs.map((it) => {
       const last = lastFor(it);
       const st = g.dueStatus ? g.dueStatus(it, last, now) : { state: "unknown", dueDate: null, dueMiles: null };
@@ -187,7 +188,14 @@
     };
   }
 
-  const GARAGE_API = Object.assign(getGarageMath(), { data, estimateTrip, nextDueServices });
+  /* for the painted garage (room.js, 22 Dec 2026): one vehicle's state without switching the page, the active one, and switching */
+  function of(key) {
+    const v = VEHICLES.find((x) => x.key === key); if (!v) return null; const was = forced; forced = v;
+    try { const d = data(); return { key, label: v.label, name: vehicleName(), odometer: d.odometer, nextDue: d.nextDue, fuelStats: d.fuelStats, fills: d.fuel.length, history: d.history.length, paperwork: d.paperwork }; } finally { forced = was; }
+  }
+  const active = () => veh().key;
+  const choose = (key) => { if (S.get("activeVehicle", "sorento") !== key) { const b = document.querySelector(`#g-vehicles [data-veh="${key}"]`); if (b) b.click(); else S.set("activeVehicle", key); } };
+  const GARAGE_API = Object.assign(getGarageMath(), { data, estimateTrip, nextDueServices, of, active, choose });
   if (typeof window !== "undefined") window.GARAGE = GARAGE_API;
   if (typeof globalThis !== "undefined") globalThis.GARAGE = GARAGE_API;
 
@@ -335,8 +343,8 @@
       const cls = st.state === "overdue" ? "over" : st.state === "due soon" ? "soon" : "";
       const detail = st.state === "unknown"
         ? (nextDueDate ? `no service logged yet · est. next ${nextDueDate}` : "no service logged yet")
-        : `due ${st.dueDate || ""}${st.dueMiles ? ` / ${num(st.dueMiles)} mi` : ""} · ${st.milesLeft != null ? num(st.milesLeft) + " mi left" : ""}${st.daysLeft != null ? ` · ${st.daysLeft} days` : ""}`;
-      const interval = (it.miles || it.months) ? `every ${it.miles ? num(it.miles) + " mi" : ""}${it.miles && it.months ? " / " : ""}${it.months ? it.months + " mo" : ""}` : "—";
+        : st.state === "done" ? "done once, does not repeat" : `due ${st.dueDate || ""}${st.dueMiles ? ` / ${num(st.dueMiles)} mi` : ""} · ${st.milesLeft != null ? num(st.milesLeft) + " mi left" : ""}${st.daysLeft != null ? ` · ${st.daysLeft} days` : ""}`;
+      const interval = g.isOnce && g.isOnce(it) ? "once" : (it.miles || it.months) ? `every ${it.miles ? num(it.miles) + " mi" : ""}${it.miles && it.months ? " / " : ""}${it.months ? it.months + " mo" : ""}` : "—";
       return `<div class="kv svc ${cls}" data-rec="${esc(recRef("schedule", it.id))}"><span class="svc-main"><span class="svc-name">${esc(it.name)}</span> <span class="pill ${cls}">${st.state}</span><br><span class="stat-s">${detail}</span></span>
         <span class="svc-int">${interval}</span>
         <span class="row-actions"><button class="btn quiet small" data-sync="${esc(it.id)}" type="button">Sync to Kairos</button><button class="btn quiet small" data-edit="${esc(it.id)}" type="button">Edit interval</button></span>${nd ? `
