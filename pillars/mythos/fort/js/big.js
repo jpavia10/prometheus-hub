@@ -2,7 +2,7 @@
    same size here as on a cottage, so a bigger building has more of them, never larger ones. Each is a function (B, l): B the kit in build.js,
    l the level 1..5, standing in the middle of its own ground (FOOT in pieces.js), front to +z. */
 import { MAT as M, tone, mix } from "./build.js";
-const PI = Math.PI, ST = .34, GOLD = "#e0b54a", IRON = "#4a4b50", COPPER = "#5f9f8c", BRONZE = "#b98a4a", ASH = "#cfc3aa", STONE = "#b3a895", DARKST = "#8d8576", WOOD = "#8a6442", DARKW = "#5b412b", HAYC = "#d9b65c", RED = "#8f2f2a";
+const PI = Math.PI, ST = .34, GOLD = "#e0b54a", IRON = "#4c4744", COPPER = "#5f9f8c", BRONZE = "#b98a4a", ASH = "#cfc3aa", STONE = "#b3a895", DARKST = "#8d8576", WOOD = "#8a6442", DARKW = "#5b412b", HAYC = "#d9b65c", RED = "#8f2f2a";
 const pick = (l, ...a) => a[Math.min(a.length, l) - 1];
 /* what walls and roofs are made of as a building climbs */
 const HOME = (l) => pick(l, { m: M.TIMBER, c: "#dccba6", bays: .2 }, { m: M.TIMBER, c: "#e9dcbc", bays: .19 }, { m: M.TIMBER, c: "#efe2c4", bays: .18 }, { m: M.RUBBLE, c: "#beb29c" }, { m: M.ASHLAR, c: "#d9ccb0" });
@@ -18,7 +18,7 @@ const floor = (B, w, d, o = {}) => B.box(o.x || 0, -.7, o.z || 0, w, .7 + (o.y |
 const barrel = (B, x, z, y = 0, r = .05, h = .11) => B.lathe(x, z, [[r * .82, y], [r, y + h * .3], [r, y + h * .7], [r * .82, y + h], [0, y + h]], 8, { m: M.PLANK, c: WOOD });
 const crate = (B, x, z, y = 0, s = .1, a = 0) => B.at(x, y, z, a, () => B.box(0, 0, 0, s, s * .9, s, { m: M.PLANK, c: "#a77f52", ao: 1 }));
 const sack = (B, x, z, y = 0) => B.blob(x, y + .035, z, .045, { m: M.CLOTH, c: "#c9b48a", sq: .9, seed: x * 9 + z });
-const lamp = (B, x, y, z) => { B.box(x, y, z, .035, .05, .035, { m: M.GLOW, c: "#ffcf7a", ao: 1 }); B.light(x, y, z, 1.9, .6); };
+const lamp = (B, x, y, z) => { B.box(x, y, z, .03, .042, .03, { m: M.GLOW, c: "#ffcf7a", ao: 1 }); B.fine(() => { const I = { m: M.METAL, c: "#403b37", ao: 1 }; B.box(x, y + .042, z, .046, .012, .046, { ...I, taper: .012, bottom: 1 }); B.box(x, y - .008, z, .04, .008, .04, { ...I, bottom: 1 }); for (const i of [-1, 1]) for (const j of [-1, 1]) B.box(x + i * .016, y, z + j * .016, .005, .042, .005, { ...I, skip: "tb" }); B.box(x, y + .056, z - .03, .006, .006, .07, I); }); B.light(x, y, z, 1.9, .6); };
 const post = (B, x, z, h, c = DARKW, t = .035) => B.box(x, 0, z, t, h, t, { m: M.PLANK, c, ao: .95 });
 const stairs = (B, x, z, w, n, h = .035, t = .055) => { for (let i = 0; i < n; i++) B.box(x, 0, z + (n - 1 - i) * t, w + (n - i) * .03, h * (i + 1), t + .002, { m: M.ASHLAR, c: ASH, ao: .95 }); };
 const column = (B, x, y, z, h, r = .035, c = "#e8dfcb") => { B.cyl(x, y + .03, z, r, h - .06, 10, { m: M.MARBLE, c, r2: r * .84, open: 1 }); B.mid(() => { B.box(x, y + h - .035, z, r * 2.8, .035, r * 2.8, { m: M.MARBLE, c, ao: 1 }); B.box(x, y, z, r * 2.8, .035, r * 2.8, { m: M.MARBLE, c, ao: .9 }); }); };
