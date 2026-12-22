@@ -21,7 +21,7 @@ void main() {
   a *= .93 + .15 * st; o = vec4(a, clamp(.16 + st * .5 + lum * .34, 0., 1.));
 }`;
   const SHOW = `#version 300 es
-precision highp float; in vec2 q; uniform sampler2D A, B, C, E; uniform vec2 px; uniform float wipe, lag, old, sweep, light, hush; uniform vec3 wet; uniform float have; out vec4 o; ${NOISE}
+precision highp float; in vec2 q; uniform sampler2D A, B, C, E; uniform vec2 px; uniform float wipe, lag, old, sweep, light, hush; uniform vec3 wet; uniform float have; uniform vec2 rows; out vec4 o; ${NOISE}
 /* the wet edge: each bristle leads or trails a little */
 float edge(float w, vec2 P, float lg) { float b = vn(vec2(P.y / 2.3, floor(w * 3.))) - .5, c = vn(vec2(P.y / 15., 4.)) - .5; return w + (b * .011 + c * .016) + lg * (.35 + b * 1.5) * .05; }
 vec4 two(sampler2D a, sampler2D b, float w, vec2 P, float lg, out float ridge) { float e = edge(w, P, lg), d = (q.x - e) / px.x; float k = smoothstep(-.8, .8, d); ridge = exp(-d * d / 26.) * (.5 + .5 * vn(vec2(P.x / 9., P.y / 1.8))) * smoothstep(0., .01, w) * smoothstep(1., .99, w); return mix(texture(a, q), texture(b, q), k); }
@@ -29,7 +29,7 @@ void main() {
   vec2 P = q / px; float r1 = 0., r2 = 0.; vec4 c = two(A, B, wipe, P, lag, r1); float ridge = r1; float wetK = 0.;
   if (sweep < 1.) {                                            /* a new pair goes on in broad strokes, top to bottom, there and back */
     vec4 p = have > .5 ? two(C, E, old, P, 0., r2) : vec4(0.); float n = 6., s = sweep * (n + .7), best = 0., rr = 0.;
-    for (float i = 0.; i < 6.; i++) { float mid = (i + .5) / n, half_ = .62 / n, dy = (q.y - mid + (vn(vec2(q.x * 5., i * 7.)) - .5) * .03) / half_; if (abs(dy) > 1.) continue; float t = clamp(s - i * .92, 0., 1.6) / 1.05, x = mod(i, 2.) < 1. ? q.x : 1. - q.x, br = vn(vec2(P.y / 2.1, i * 3.)) , head = t * 1.25 - .06 - .10 * dy * dy - br * .07, d = head - x; float dry = smoothstep(.0, .12, d + (br - .45) * .16); float k = smoothstep(0., .006, d) * dry * smoothstep(1., .93, abs(dy) + br * .06); best = max(best, k); rr = max(rr, exp(-abs(d) * 34.) * step(0., d) + smoothstep(.10, .0, 1. - abs(dy)) * k * .5 * (1. - smoothstep(0., .5, d))); }
+    for (float i = rows.x; i <= rows.y; i++) { float mid = (i + .5) / n, half_ = .62 / n, dy = (q.y - mid + (vn(vec2(q.x * 5., i * 7.)) - .5) * .03) / half_; if (abs(dy) > 1.) continue; float t = clamp(s - i * .92, 0., 1.6) / 1.05, x = mod(i, 2.) < 1. ? q.x : 1. - q.x, br = vn(vec2(P.y / 2.1, i * 3.)) , head = t * 1.25 - .06 - .10 * dy * dy - br * .07, d = head - x; float dry = smoothstep(.0, .12, d + (br - .45) * .16); float k = smoothstep(0., .006, d) * dry * smoothstep(1., .93, abs(dy) + br * .06); best = max(best, k); rr = max(rr, exp(-abs(d) * 34.) * step(0., d) + smoothstep(.10, .0, 1. - abs(dy)) * k * .5 * (1. - smoothstep(0., .26, d))); }
     float al = have > .5 ? 1. : best; c = mix(p, c, best); ridge = mix(r2, r1, best) + rr * .9 * step(.001, best); wetK = rr * best; if (al < .003) { o = vec4(0.); return; } c.rgb = mix(c.rgb, wet, clamp(rr * .75, 0., .8) * best); o.a = al;
   } else o.a = 1.;
   /* its surface */
@@ -69,29 +69,45 @@ void main() {
   let up = null, was = null, w = 0.5, wv = 0.5, vel = 0, oldW = 0.5, sweep = 1, hand = false, touched = false, want = null, dirty = true, press = -1, pt = 0, lastL = -9, wet = [0.9, 0.8, 0.6], dabs = null, lastX = 0;
   function put(id, by) {
     const p = D.pair(id); if (!p || !p.at && p.at !== 0) return; if (up && up.p.id === id && !want) return; want = id; start();
-    Promise.all([side(p, "a"), side(p, "b")]).then(([a, b]) => { if (want !== id) return; want = null; was = up; oldW = wv; up = { p, a, b }; sweep = 0; wet = HUES[id] || wet; w = 0.5; if (!touched && !by) wv = 0.5; dirty = true; const S = PL.scene && PL.scene.S; if (S && S.still) { sweep = 1; wv = 0.5; PL.scene.frame(); } }).catch(() => { if (want === id) { want = null; if (by) PK.toast(navigator.onLine ? "That pair didn't arrive. Try again." : "You're offline, and that pair hasn't been up here yet."); } });
+    Promise.all([side(p, "a"), side(p, "b")]).then(([a, b]) => { if (want !== id) return; want = null; was = up; oldW = wv; up = { p, a, b }; sweep = 0; all = true; wet = HUES[id] || wet; w = 0.5; if (!touched && !by) wv = 0.5; dirty = true; const S = PL.scene && PL.scene.S; if (S && S.still) { sweep = 1; wv = 0.5; all = true; PL.scene.frame(); } }).catch(() => { if (want === id) { want = null; if (by) PK.toast(navigator.onLine ? "That pair didn't arrive. Try again." : "You're offline, and that pair hasn't been up here yet."); } });
   }
-  function render(S) {
-    const s = showP; gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(s.p); const bind = (i, n, t) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(s.u[n], i); }; bind(0, "A", up.a); bind(1, "B", up.b); bind(2, "C", was ? was.a : up.a); bind(3, "E", was ? was.b : up.b);
-    gl.uniform1f(s.u.flip, 1); gl.uniform2f(s.u.px, 1 / CW, 1 / CH); gl.uniform1f(s.u.wipe, wv); gl.uniform1f(s.u.lag, Math.max(-1, Math.min(1, -vel * 0.35))); gl.uniform1f(s.u.old, oldW); gl.uniform1f(s.u.sweep, sweep); gl.uniform1f(s.u.have, was ? 1 : 0); gl.uniform3fv(s.u.wet, wet); gl.uniform1f(s.u.light, S.still ? 0 : lastL = Math.sin(S.t * 0.19) * 0.1); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  /* The composed picture is kept in "low" at a fixed working size; only what changed is painted again: the strip the wet edge crossed, or the
+     strokes going on. The rest of the time the kept picture is only laid on the easel as it breathes. */
+  const lg = low.getContext("2d"); let ww = 0, hh = 0, shownW = -1, shownV = 0, all = true, sweptTo = 1;
+  function room() { const w = Math.min(1080, Math.round(Math.max(innerWidth, innerHeight * 1080 / 1935) * Math.min(1.5, window.devicePixelRatio || 1))), h = Math.round(w * CH / CW); if (w === ww) return; ww = w; hh = h; low.width = w; low.height = h; if (cv) { cv.width = w; cv.height = h; } all = true; }
+  addEventListener("resize", room, { passive: true });
+  function render(x, y, w, h, i0 = 0, i1 = 5, keep) {
+    const s = showP; x = Math.max(0, Math.floor(x)); y = Math.max(0, Math.floor(y)); w = Math.min(ww - x, Math.ceil(w)); h = Math.min(hh - y, Math.ceil(h)); if (w <= 0 || h <= 0) return; gl.viewport(0, 0, ww, hh); gl.enable(gl.SCISSOR_TEST); gl.scissor(x, hh - y - h, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(s.p); const bind = (i, n, t) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(s.u[n], i); }; bind(0, "A", up.a); bind(1, "B", up.b); bind(2, "C", was ? was.a : up.a); bind(3, "E", was ? was.b : up.b);
+    gl.uniform1f(s.u.flip, 1); gl.uniform2f(s.u.px, 1 / CW, 1 / CH); gl.uniform1f(s.u.wipe, wv); gl.uniform1f(s.u.lag, Math.max(-1, Math.min(1, -vel * 0.35))); gl.uniform1f(s.u.old, oldW); gl.uniform1f(s.u.sweep, sweep); gl.uniform1f(s.u.have, was ? 1 : 0); gl.uniform3fv(s.u.wet, wet); gl.uniform1f(s.u.light, 0); gl.uniform2f(s.u.rows, i0, i1); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST);
+    if (keep) { keep.push([x, y, w, h]); return; } lg.clearRect(x, y, w, h); lg.drawImage(cv, x, y, w, h, x, y, w, h);
   }
-  const flatly = (g) => { g.drawImage(up.a, 0, 0); g.save(); g.beginPath(); g.rect(wv * CW, 0, CW, CH); g.clip(); g.drawImage(up.b, 0, 0); g.restore(); };
+  function compose() {
+    if (all) { render(0, 0, ww, hh); all = false; sweptTo = sweep; shownW = wv; shownV = vel; return; }
+    if (sweptTo < 1) {                                          /* only round the heads of the strokes that moved */
+      const s0 = sweptTo * 6.7, s1 = sweep * 6.7, done = [], X = (t) => Math.max(0, Math.min(1.6, t)) / 1.05 * 1.25; if (sweep >= 1) render(0, 0, ww, hh);
+      else { for (let i = 0; i < 6; i++) { const a = X(s0 - i * 0.92), b = X(s1 - i * 0.92); if (b <= 0 || a === b) continue; let x0 = a - 0.52, x1 = b + 0.03; if (i % 2) [x0, x1] = [1 - x1, 1 - x0]; render(x0 * ww, (i - 0.2) / 6 * hh, (x1 - x0) * ww, hh * 1.4 / 6, Math.max(0, i - 1), Math.min(5, i + 1), done); } for (const [x, y, w, h] of done) { lg.clearRect(x, y, w, h); lg.drawImage(cv, x, y, w, h, x, y, w, h); } }
+      sweptTo = sweep; shownW = wv; shownV = vel; return;
+    }
+    if (Math.abs(wv - shownW) * ww < 0.3 && Math.abs(vel - shownV) < 0.02) return; const m = 0.017 * ww + 10 + Math.max(Math.abs(vel), Math.abs(shownV)) * 0.02 * ww, x0 = Math.min(wv, shownW) * ww - m, x1 = Math.max(wv, shownW) * ww + m; render(x0, 0, x1 - x0, hh); shownW = wv; shownV = vel;
+  }
+  const flatly = () => { if (!all && wv === shownW) return; lg.drawImage(up.a, 0, 0, ww, hh); lg.save(); lg.beginPath(); lg.rect(wv * ww, 0, ww, hh); lg.clip(); lg.drawImage(up.b, 0, 0, ww, hh); lg.restore(); shownW = wv; all = false; };
 
   /* ---------- the dabs ---------- */
   const DX = (i) => 540 + (i - 3.5) * 109, spot = (i, S) => { const p = S.at(DX(i) / 1080, LEDGE / 1935); return [p[0], p[1], p[2] / 1080]; };
+  const LW = 1080, LH = 150, LK = 0.75, led = document.createElement("canvas"); led.width = LW * LK; led.height = LH * LK; let ledSig = "";
   function ledge(g, S) {
-    if (!dabs) return; const id = want || (up && up.p.id);
-    D.DABS.forEach((d, i) => {
-      const [x, y, k] = spot(i, S), on = d === id, q = press === i ? Math.max(0, 1 - (S.t - pt) / 0.5) : 0, sq = q ? Math.sin(q * 9) * q * 0.22 : 0, wd = 132 * k, h = 84 * k; g.save(); g.translate(x, y);
-      const sh = g.createRadialGradient(-wd * 0.05, 1.5 * k, 0, -wd * 0.05, 1.5 * k, wd * 0.46); sh.addColorStop(0, "rgba(22,10,3,.72)"); sh.addColorStop(0.55, "rgba(22,10,3,.36)"); sh.addColorStop(1, "rgba(22,10,3,0)"); g.save(); g.scale(1, 0.2); g.fillStyle = sh; g.fillRect(-wd, -wd, wd * 2, wd * 2); g.restore();
-      if (on) { g.save(); g.scale(1, 0.24); const gl_ = g.createRadialGradient(0, 0, 0, 0, 0, wd * 0.62); gl_.addColorStop(0, "rgba(255,226,160,.85)"); gl_.addColorStop(1, "rgba(255,210,130,0)"); g.fillStyle = gl_; g.globalCompositeOperation = "screen"; g.fillRect(-wd, -wd, wd * 2, wd * 2); g.restore(); }
-      g.scale(1 + sq, 1 - sq * 1.3); if (on) g.scale(1.12, 1.12); g.drawImage(dabs, i * 132, 0, 132, 84, -wd / 2, -h + 10 * k, wd, h); g.restore();
-    });
+    if (!dabs) return; const id = want || (up && up.p.id), q = press >= 0 ? Math.max(0, 1 - (S.t - pt) / 0.5) : 0, sig = id + "|" + (q > 0 ? q.toFixed(3) : "");
+    if (sig !== ledSig) { ledSig = sig; const c = led.getContext("2d"); c.setTransform(LK, 0, 0, LK, 0, 0); c.clearRect(0, 0, LW, LH);
+      D.DABS.forEach((d, i) => { const on = d === id, w = press === i ? q : 0, sq = w ? Math.sin(w * 9) * w * 0.22 : 0; c.save(); c.translate(DX(i), 104);
+        const sh = c.createRadialGradient(-6, 1.5, 0, -6, 1.5, 61); sh.addColorStop(0, "rgba(22,10,3,.72)"); sh.addColorStop(0.55, "rgba(22,10,3,.36)"); sh.addColorStop(1, "rgba(22,10,3,0)"); c.save(); c.scale(1, 0.2); c.fillStyle = sh; c.fillRect(-132, -132, 264, 264); c.restore();
+        if (on) { c.save(); c.scale(1, 0.24); const l = c.createRadialGradient(0, 0, 0, 0, 0, 82); l.addColorStop(0, "rgba(255,226,160,.85)"); l.addColorStop(1, "rgba(255,210,130,0)"); c.fillStyle = l; c.globalCompositeOperation = "screen"; c.fillRect(-132, -132, 264, 264); c.restore(); }
+        c.scale(1 + sq, 1 - sq * 1.3); if (on) c.scale(1.12, 1.12); c.drawImage(dabs, i * 132, 0, 132, 84, -66, -74, 132, 84); c.restore(); }); }
+    const a = S.at(0, (LEDGE - 104) / 1935), b = S.at(1, (LEDGE - 104) / 1935), c = S.at(0, (LEDGE + 46) / 1935); g.save(); g.transform((b[0] - a[0]) / led.width, (b[1] - a[1]) / led.width, (c[0] - a[0]) / led.height, (c[1] - a[1]) / led.height, a[0], a[1]); g.drawImage(led, 0, 0); g.restore();
   }
   const near = (x, y, S) => { let b = -1, bd = 1e9; const [, ly, k] = spot(0, S); if (y < ly - Math.max(44, 74 * k) || y > ly + Math.max(20, 56 * k)) return -1; D.DABS.forEach((_, i) => { const d = Math.abs(spot(i, S)[0] - x); if (d < bd) { bd = d; b = i; } }); return bd < 62 * k + 4 ? b : -1; };
   const over = (x, y, S) => { const a = S.at(0, TOP / 1935), b = S.at(1, FOOT / 1935); return y > a[1] && y < b[1]; }, along = (x, S) => { const a = S.at(0, 0.4), b = S.at(1, 0.4); return (x - a[0]) / (b[0] - a[0]); };
 
-  let atDab = false;
+  let atDab = false, since = 0;
   const PL = I.place({
     label: "The canvas on the easel: draw a finger across to wipe between two versions of a view; touch a dab of paint to change the pair",
     init(S) { const im = new Image(); im.onload = () => { dabs = im; if (S.still && PL.scene) PL.scene.frame(); }; im.src = "easel/dabs.webp"; const go = () => put(I.today()); if (S.still) setTimeout(go, 60); else (window.requestIdleCallback || ((f) => setTimeout(f, 700)))(go, { timeout: 1800 }); },
@@ -102,9 +118,9 @@ void main() {
     draw(g, S) {
       const dt = Math.min(0.05, S.dt || 0.016), a = S.at(0, TOP / 1935), b = S.at(1, TOP / 1935), c = S.at(0, FOOT / 1935);
       if (up) {
-        if (S.still) wv = w; else { if (!touched && sweep >= 1) w = 0.5 + 0.27 * Math.sin((S.t - 1) * 0.42); const v0 = wv; wv += (w - wv) * Math.min(1, dt * (hand ? 20 : 7)); vel += ((wv - v0) / dt - vel) * 0.25; if (sweep < 1) sweep = Math.min(1, sweep + dt / 1.9); else was = null; }
-        const D2 = Math.min(S.dpr, 2), ww = Math.min(1600, Math.round((b[0] - a[0]) * D2)), hh = Math.round(ww * CH / CW); g.save(); g.transform((b[0] - a[0]) / ww, (b[1] - a[1]) / ww, (c[0] - a[0]) / hh, (c[1] - a[1]) / hh, a[0], a[1]);
-        if (!failed) { if (cv.width !== ww || cv.height !== hh) { cv.width = ww; cv.height = hh; } render(S); g.drawImage(cv, 0, 0); } else { g.scale(ww / CW, hh / CH); flatly(g); } g.restore();
+        if (S.still) wv = w; else { if (!touched && sweep >= 1) { if (!since) since = S.t; const q = (S.t - since) % 13; w = q < 7.5 ? 0.5 + 0.27 * Math.sin(q / 7.5 * Math.PI * 2) : 0.5; } const v0 = wv; if (Math.abs(w - wv) < 0.0004) { wv = w; vel = 0; } else { wv += (w - wv) * Math.min(1, dt * (hand ? 20 : 7)); vel += ((wv - v0) / dt - vel) * 0.25; } if (sweep < 1) sweep = Math.min(1, sweep + dt / 1.9); }
+        room(); if (failed) flatly(); else compose(); if (sweep >= 1 && sweptTo >= 1) was = null;
+        g.save(); g.transform((b[0] - a[0]) / ww, (b[1] - a[1]) / ww, (c[0] - a[0]) / hh, (c[1] - a[1]) / hh, a[0], a[1]); g.drawImage(low, 0, 0); g.restore();
       }
       ledge(g, S);
     }
