@@ -131,3 +131,8 @@ body[data-place] .ic-book .ic-cell input::-webkit-outer-spin-button, body[data-p
 body[data-place] #app .tabs { flex-wrap: wrap; overflow: visible; }
 body[data-place] #app .tabs .tab { flex: 1 1 auto; padding-left: 10px; padding-right: 10px; }
 body[data-place] #app .row-actions .btn { white-space: normal; text-align: center; }
+body[data-place] .ic-book .ic-cell input:not([type=date]):not([type=radio]) { border-bottom: 1.5px dashed var(--p-rim-2) !important; }
+body[data-place] .ic-book .ic-cell:focus-within input { border-bottom-color: var(--p-gold) !important; }
+.ic-row { align-items: end; }
+.ic-row > .ic-save { min-height: 56px; }
+.ic-row > .ic-seg { align-self: stretch; }

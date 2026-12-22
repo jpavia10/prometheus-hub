@@ -87,7 +87,7 @@
         /* the running result, at the end of the line */
         const last = G[G.length - 1], q = scr(S, uv(last.x, last.y)), lab = `${money(X.eq)} over ${X.pts.length} trade${X.pts.length === 1 ? "" : "s"}${X.samples ? " · samples" : ""}`;
         g.save(); g.globalAlpha = S.fade; g.font = `600 13px ${SANS}`; const w = g.measureText(lab).width + 18, x = clamp(q[0] - w + 10, 6, S.w - w - 6), y = q[1] - 40;
-        if (!covered(S, x, y, w, 26)) { g.fillStyle = "rgba(10,8,20,.8)"; g.beginPath(); g.roundRect(x, y, w, 26, 13); g.fill(); g.fillStyle = X.eq >= 0 ? "#ffe2b0" : "#ff9aa2"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 9, y + 13.5); }
+        if (!sel && !covered(S, x, y, w, 26)) { g.fillStyle = "rgba(10,8,20,.8)"; g.beginPath(); g.roundRect(x, y, w, 26, 13); g.fill(); g.fillStyle = X.eq >= 0 ? "#ffe2b0" : "#ff9aa2"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 9, y + 13.5); }
         g.restore();
       } else {
         /* no closed trade yet: the painted line only breathes */
@@ -167,7 +167,7 @@
     if (!LOG) return;
     said$ = h("p.ic-said", { role: "status", hidden: true });
     B = h("form.ic-bank", { novalidate: true },
-      h("p.ic-step", null, "Before the first trade: the money you trade from. Every percentage here is worked from it."),
+      h("p.ic-step", null, "The money you trade from, in dollars. Your 1% and every other percentage here is worked from it."),
       h("div.ic-row", null, cell("b", "Your bankroll", "dollars", { type: "number", step: "any", min: "0", inputmode: "decimal" }),
         h("button.ic-save", { type: "submit" }, "Save")),
       h("button.ic-link", { type: "button", onclick: () => { mode = "trade"; paint(); focus("sym"); } }, "Log a trade first"));
@@ -218,7 +218,8 @@
     if (p != null) bits.push(`${p >= 0 ? "Made" : "Lost"} ${usd(p)}${risk ? `, ${(p / risk).toFixed(1)}R` : ""}.`); else bits.push("Still open: leave Out blank until you close it.");
     if (risk != null) bits.push(`Risk to your stop ${usd(risk)}${bank > 0 ? `, ${((risk / bank) * 100).toFixed(2)}% of your bankroll` : ""}.`); else bits.push("No stop yet (under More).");
     const hits = I.evalTradeRules(r, I.getTrades(), bank);
-    bits.push(hits.length ? `${hits.length} check${hits.length === 1 ? "" : "s"} would flag it: ${hits.slice(0, 2).map((x) => x.name).join(", ")}${hits.length > 2 ? "…" : ""}.` : "No check flags it.");
+    const say = (x) => (/^missing trade thesis/.test(x.name) ? "no reason written (Why you took it, under More)" : x.name.replace("thesis", "reason"));
+    bits.push(hits.length ? `${hits.length} check${hits.length === 1 ? "" : "s"} would flag it: ${hits.slice(0, 2).map(say).join(", ")}${hits.length > 2 ? "…" : ""}.` : "No check flags it.");
     read$.textContent = bits.join(" ");
   }
   function tell(text, undo, card) {

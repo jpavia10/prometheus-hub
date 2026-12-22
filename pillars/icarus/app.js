@@ -409,7 +409,7 @@
         <td class="n">${esc(t.entry)}</td><td class="n">${t.exit === "" || t.exit == null ? "open" : esc(t.exit)}</td>
         <td class="n ${r > 0 ? "up" : r < 0 ? "down" : ""}">${r == null ? "—" : money(r)}</td>
         <td>${t.kept === "yes" ? "kept" : '<span class="warn">broken</span>'}${flags.length ? `<div class="meta">${flags.map((f) => "#" + f.n).join(", ")}</div>` : ""}</td>
-        <td><button class="btn quiet small" data-del="${t.id}">Del</button></td></tr>`;
+        <td><button class="btn quiet small" data-del="${t.id}">Delete</button></td></tr>`;
     }).join("") || `<tr><td colspan="7" class="empty">No trades yet.</td></tr>`;
     if (newest.length > shown.length) { $("#i-rows").insertAdjacentHTML("beforeend", `<tr><td colspan="7"><button class="btn quiet small" type="button" id="i-rows-more">Show all ${newest.length} trades</button></td></tr>`); $("#i-rows-more").onclick = () => { rowsAll = true; paint(); }; }
 
