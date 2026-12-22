@@ -41,6 +41,7 @@ var SHELL = [
   "./pillars/argus/gallery/index.html",
   "./pillars/argus/gallery-core.mjs",
   "./pillars/argus/gallery.mjs",
+  "./pillars/argus/room.js",
   "./pillars/argus/photo-policy.js",
   "./pillars/apollo/meal-journal.js",
   "./pillars/kin/workspaces.css",

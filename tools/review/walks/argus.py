@@ -12,12 +12,12 @@ MAKE = """async () => {
 
 
 def walk(pg, out, dev, log, shot):
-    pg.wait_for_function("window.__argusRoom && window.ARGUS && window.ARGUS.ready", timeout=20000)
+    pg.wait_for_function("!!(window.__argusRoom && window.ARGUS && window.ARGUS.ready)", timeout=20000, polling=400)
     card = "({ kicker: document.querySelector('.place-kicker').textContent, title: document.querySelector('.place-title').textContent, go: document.querySelector('.place-go').textContent })"
     log["empty"] = pg.evaluate(card)
     pg.evaluate("document.getElementById('t-add').click()"); pg.wait_for_timeout(300)
     log["files"] = pg.evaluate(MAKE)
-    pg.click("#g-form button[type=submit]"); pg.wait_for_function("ARGUS.photos().length >= 2", timeout=20000)
+    pg.click("#g-form button[type=submit]"); pg.wait_for_function("!!(ARGUS.photos().length >= 2)", timeout=20000, polling=400)
     pg.evaluate("window.scrollTo(0, 0)"); pg.wait_for_timeout(1500)
     log["added"] = pg.evaluate("({ photos: ARGUS.photos().length, dups: ARGUS.dups().size, card: " + card + " })")
     log["shots"].append(shot(pg, out, f"{dev}-04-table"))
