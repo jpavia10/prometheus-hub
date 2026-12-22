@@ -1,0 +1,498 @@
+{
+ "pillar": "polis",
+ "taken": "2026-12-22T06:51:08Z",
+ "sets": {
+  "before": {
+   "commit": "dfa58e1a61c9c8c96b78f328397fbb88d913a901",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.24,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Polis \u00b7 Civic & Legal Watch"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Polis \u00b7 Kern County \u00b7 California"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Public agencies indexed"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "Add Permit, Rule or Consumer Watch"
+       ],
+       [
+        "label.f",
+        10.5,
+        "JurisdictionLocalCountyStateFederal"
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "Title"
+       ],
+       [
+        "span.po-lab",
+        10.5,
+        "On the docket"
+       ],
+       [
+        "span.pill.hot",
+        11,
+        "action-needed"
+       ],
+       [
+        "a.btn.quiet",
+        12.5,
+        "Chronology"
+       ],
+       [
+        "button.btn.quiet",
+        12.5,
+        "Cycle State"
+       ],
+       [
+        "span.pill",
+        11,
+        "watching"
+       ],
+       [
+        "span.pill.soon",
+        11,
+        "0% ready (0/7)"
+       ],
+       [
+        "span",
+        12,
+        "Your watchlists and ballot research note"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "All pillars"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Aether"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "input",
+        24,
+        24,
+        ""
+       ]
+      ],
+      "wide": 384,
+      "high": 4169
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.15,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Polis \u00b7 Civic & Legal Watch"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Polis \u00b7 Kern County \u00b7 California"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Public agencies indexed"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "Add Permit, Rule or Consumer Watch"
+       ],
+       [
+        "label.f",
+        10.5,
+        "JurisdictionLocalCountyStateFederal"
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "Title"
+       ],
+       [
+        "span.po-lab",
+        10.5,
+        "On the docket"
+       ],
+       [
+        "span.pill.hot",
+        11,
+        "action-needed"
+       ],
+       [
+        "a.btn.quiet",
+        12.5,
+        "Chronology"
+       ],
+       [
+        "button.btn.quiet",
+        12.5,
+        "Cycle State"
+       ],
+       [
+        "span.pill",
+        11,
+        "watching"
+       ],
+       [
+        "span.pill.soon",
+        11,
+        "0% ready (0/7)"
+       ],
+       [
+        "span",
+        12,
+        "Your watchlists and ballot research note"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "All pillars"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Aether"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "button.tab",
+        194,
+        40,
+        "Ordinances & Protections"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "a.btn.quiet",
+        93,
+        34,
+        "Chronology"
+       ],
+       [
+        "button.btn.quiet",
+        93,
+        34,
+        "Cycle State"
+       ],
+       [
+        "input",
+        24,
+        24,
+        ""
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 2762
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "5c9cdaf2570967a4405cc38e05e37a512a60437b",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-scales.png",
+      "phone-05-pan.png"
+     ],
+     "errors": [],
+     "load_s": 0.19,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input",
+        24,
+        24,
+        ""
+       ]
+      ],
+      "wide": 384,
+      "high": 5169
+     },
+     "start": {
+      "sides": {
+       "act": 1,
+       "watch": 2,
+       "resolved": 0
+      },
+      "card": {
+       "kicker": "1 needs action",
+       "title": "Kern County Property Tax Installment Check",
+       "sub": "County \u00b7 2026-12-10 (11 days past) \u00b7 Verify installment schedule in Records pillar (Dec 10 / Apr 10 delinquency cutoffs)"
+      }
+     },
+     "cycled1": true,
+     "needs_action": {
+      "sides": {
+       "act": 2,
+       "watch": 2,
+       "resolved": 0
+      },
+      "onCalendar": 1
+     },
+     "chosen": {
+      "sel": "act",
+      "card": {
+       "kicker": "Needs action \u00b7 2 on this pan",
+       "title": "Kern County Property Tax Installment Check",
+       "sub": "County \u00b7 2026-12-10 (11 days past) \u00b7 Verify installment schedule in Records pillar (Dec 10 / Apr 10 delinquency cutoffs)"
+      }
+     },
+     "cycled2": true,
+     "resolved": {
+      "sides": {
+       "act": 1,
+       "watch": 2,
+       "resolved": 1
+      },
+      "onCalendar": 0
+     },
+     "result": "resolved watch left the scales and the calendar"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-scales.png",
+      "desktop-05-pan.png"
+     ],
+     "errors": [],
+     "load_s": 0.17,
+     "audit": {
+      "small": [
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ]
+      ],
+      "tiny": [
+       [
+        "input",
+        24,
+        24,
+        ""
+       ]
+      ],
+      "wide": 1440,
+      "high": 3898
+     },
+     "start": {
+      "sides": {
+       "act": 1,
+       "watch": 2,
+       "resolved": 0
+      },
+      "card": {
+       "kicker": "1 needs action",
+       "title": "Kern County Property Tax Installment Check",
+       "sub": "County \u00b7 2026-12-10 (11 days past) \u00b7 Verify installment schedule in Records pillar (Dec 10 / Apr 10 delinquency cutoffs)"
+      }
+     },
+     "cycled1": true,
+     "needs_action": {
+      "sides": {
+       "act": 2,
+       "watch": 2,
+       "resolved": 0
+      },
+      "onCalendar": 1
+     },
+     "chosen": {
+      "sel": "act",
+      "card": {
+       "kicker": "Needs action \u00b7 2 on this pan",
+       "title": "Kern County Property Tax Installment Check",
+       "sub": "County \u00b7 2026-12-10 (11 days past) \u00b7 Verify installment schedule in Records pillar (Dec 10 / Apr 10 delinquency cutoffs)"
+      }
+     },
+     "cycled2": true,
+     "resolved": {
+      "sides": {
+       "act": 1,
+       "watch": 2,
+       "resolved": 1
+      },
+      "onCalendar": 0
+     },
+     "result": "resolved watch left the scales and the calendar"
+    }
+   ]
+  }
+ }
+}
