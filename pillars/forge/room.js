@@ -57,11 +57,12 @@
       { const c = scr(S, SKY), fresh = X.age == null ? 0.2 : X.age < 1 ? 1 : X.age < 12 ? 0.6 : 0.25, r = S.per(0.28); g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], r); gr.addColorStop(0, `rgba(200,220,255,${0.22 * fresh * S.fade})`); gr.addColorStop(1, "rgba(180,200,255,0)"); g.fillStyle = gr; g.fillRect(c[0] - r, c[1] - r, r * 2, r * 2); g.restore();
         const lab = X.age == null ? "The board could not be read" : `Board read ${F.ago(X.D.snapshot.built)}`; pill(g, S, c[0], c[1] + S.per(0.05), lab, X.age != null && X.age < 12 ? "#cfe0ff" : "#ffb0a0"); }
       /* the anvils: sparks as thick as each AI's open tasks */
-      for (const A of ANVILS) {
+      for (const [ai_, A] of ANVILS.entries()) {
         const p = X.per[A.ai] || { open: [], late: 0, delivered: 0 }, n = p.open.length, c = scr(S, A.c), hot = p.late > 0, col = hot ? [255, 90, 80] : A.col, glow = S.per(0.05 + Math.min(0.06, n * 0.006));
         g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], glow); gr.addColorStop(0, `rgba(${col.join(",")},${(0.35 + Math.min(0.4, n * 0.04)) * S.fade})`); gr.addColorStop(1, `rgba(${col.join(",")},0)`); g.fillStyle = gr; g.fillRect(c[0] - glow, c[1] - glow, glow * 2, glow * 2); g.restore();
         if (!S.still && n && Math.random() < Math.min(0.9, 0.1 + n * 0.05) * S.dt * 30) sparks.push({ x: c[0] + (Math.random() - 0.5) * 20 * k, y: c[1] - 6, vx: (Math.random() - 0.5) * 40, vy: -60 - Math.random() * 90, life: 1, col });
-        pill(g, S, c[0], c[1] + S.per(0.04), `${A.ai} · ${n} to do${p.late ? ` · ${p.late} late` : ""}`, `rgb(${col.join(",")})`);
+        const slim = S.w < 620; /* four labels side by side on a phone: the name and the count, every other one a step lower */
+        pill(g, S, c[0], c[1] + S.per(slim && ai_ % 2 ? 0.075 : 0.04), slim ? `${A.ai} ${n}` : `${A.ai} · ${n} to do${p.late ? ` · ${p.late} late` : ""}`, `rgb(${col.join(",")})`);
       }
       if (!S.still) { g.save(); g.globalCompositeOperation = "lighter"; sparks = sparks.filter((s) => (s.life -= S.dt * 0.8) > 0); for (const s of sparks) { s.x += s.vx * S.dt; s.y += s.vy * S.dt; s.vy += 40 * S.dt; g.fillStyle = `rgba(${s.col.join(",")},${s.life * S.fade})`; g.fillRect(s.x, s.y, 2, 2); } g.restore(); if (sparks.length > 300) sparks.splice(0, sparks.length - 300); }
       /* the board: a light for every task */
