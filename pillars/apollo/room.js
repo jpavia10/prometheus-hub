@@ -75,7 +75,7 @@
         if (on) { g.save(); archPath(g, S, a); g.shadowColor = "rgba(255,206,130,.9)"; g.shadowBlur = 14; g.strokeStyle = `rgba(244,212,148,${0.9 * S.fade})`; g.lineWidth = 2; g.stroke(); g.restore(); }
         /* its name and how far today has come, at its foot */
         const t0 = (D.days[today()] || {})[a.k], goal = D.goals[a.k], l1 = a.name, l2 = t0 == null ? "not logged today" : `${fmt(a.k, t0)}${goal ? " of " + fmt(a.k, goal) : ""}${a.unit ? " " + a.unit : ""}`;
-        const cx = (geo.l[0] + geo.r[0]) / 2, w = Math.min(190, Math.max(geo.r[0] - geo.l[0] + 30, 130)); pill(g, clamp(cx, w / 2 + 6, S.w - w / 2 - 6), geo.f[1] - 58, w, l1, l2, on);
+        const cx = (geo.l[0] + geo.r[0]) / 2, w = Math.min(190, Math.max(geo.r[0] - geo.l[0] + 30, 130)); pill(g, clamp(cx, w / 2 + 6, S.w - w / 2 - 6), geo.l[1] + (geo.f[1] - geo.l[1]) * 0.5, w, l1, l2, on);   // mid-arch: at the floor they sat on the page's title on a phone (probe ade052a)
       }
       /* the last seven days on the pool */
       const P = scr(S, POOL), y0 = (P[0][1] + P[2][1]) / 2 - (P[2][1] - P[0][1]) * 0.15, xs = P[0][0] + (P[1][0] - P[0][0]) * 0.12, xe = P[1][0] - (P[1][0] - P[0][0]) * 0.12;
