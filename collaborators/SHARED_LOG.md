@@ -1,3 +1,7 @@
+## [2026-12-22] Claude · Mythos opens on the Fort
+
+The Fort's door comes first on the Mythos page, with a picture of the citadel as it looks now; Highwater stays below it until Joseph picks on the State Board (keep both, or take its door off). Two questions for him there: Highwater, and how the Fort runs on his phone.
+
 ## [2026-12-22] Claude · The Fort: wagons, ships, and trade
 
 Carriers' wagons drive the five roads between the towns, through Joseph's crossroads, with walking horses and a driver; they turn back where something he built stands in the road. Striped traders sail the coast, the open sea and the lake, and small boats row both rivers up to the first bridges. None of it is simulated: each has its place worked out from the clock (`routes.js`), so what's off screen costs nothing. A market lets him buy and sell wood, stone, food and iron for gold; a better market gives fairer prices. No sea raids here: the nearest river is about 200 tiles from his border, so raiders keep coming over land. A test holds every ship to open water for its whole route (it caught one that would have run aground). The economy was played from an empty land by a simple bot: it got through the whole ladder in six minutes, and a player out of wood was stuck for good. Income is halved, goal gifts are smaller, and people with no trade gather fallen wood and stone; the same bot now reaches the keep in half an hour.

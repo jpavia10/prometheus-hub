@@ -7,9 +7,9 @@ import vm from "node:vm";
 const at = (f) => new URL("../../pillars/mythos/" + f, import.meta.url), read = (f) => readFileSync(at(f), "utf8");
 const page = read("index.html"), room = read("room.js"), scene = read("scene.js"), app = read("app.js");
 
-test("the doors: Highwater, then the Fort, straight after the painting, there without any script", () => {
+test("the doors: the Fort, then Highwater, straight after the painting, there without any script", () => {
   const body = page.slice(page.indexOf("<body")), slot = body.indexOf("data-stage-slot"), hw = body.indexOf('<a class="my-fort" href="highwater/"'), fort = body.indexOf('<a class="my-fort" href="fort/"'), shelves = body.indexOf("data-place-shelves"), app0 = body.indexOf('<main id="app"');
-  assert.ok(slot > 0 && slot < hw && hw < fort && fort < shelves && shelves < app0, [slot, hw, fort, shelves, app0].join());
+  assert.ok(slot > 0 && slot < fort && fort < hw && hw < shelves && shelves < app0, [slot, hw, fort, shelves, app0].join());
   for (const d of ["highwater", "fort"]) { assert.ok(body.includes(`<img src="${d}/door.webp" width="1200" height="675"`)); assert.ok(existsSync(at(d + "/door.webp"))); assert.ok(existsSync(at(d + "/index.html"))); }
   assert.match(page.slice(0, page.indexOf("<body")), /location\.hash==="#fort"\)location\.replace\("fort\/"\)/);
   assert.equal((body.match(/class="place-go"/g) || []).length, 2);
