@@ -2,7 +2,7 @@
    Mounts front-and-center at the top of #app for:
    - piano: Playable 2-Octave Polyphonic Rhodes Bossa Keyboard + ii-V-I Voicings & 3-2 Groove Loop
    - games: Playable 60fps Vector CRT Arcade (Orbital Breaker & Reflex Pulse) with synth FX
-   - apollo: Concentric Biometric Readiness/Strain/4,632ft Hydration Rings & Breath/Cadence Pacer
+   - apollo: Concentric Sleep/Training/Hydration Rings (from Apollo logs & goals) & Breath Pacer
    - mythos: Interactive 6-String Plucked Guitar Fretboard Studio & 5-Act Canon Arc Scope
    - observatory: Polar Signal Radar & Interactive Bayesian Prior/Likelihood Updater
    - kairos: 24h Temporal Horizon Strip & WebAudio Brown-Noise Focus Sprint Console */
@@ -20,7 +20,8 @@
     var parts = tag.split(".");
     var el = document.createElement(parts[0] || "div");
     if (parts.length > 1) el.className = parts.slice(1).join(" ");
-    if (attrs) {
+    var isAttrObj = attrs && typeof attrs === "object" && !attrs.nodeType && !Array.isArray(attrs);
+    if (isAttrObj) {
       Object.keys(attrs).forEach(function (k) {
         var v = attrs[k];
         if (v == null || v === false) return;
@@ -29,7 +30,7 @@
         else el.setAttribute(k, v === true ? "" : String(v));
       });
     }
-    for (var i = 2; i < arguments.length; i++) {
+    for (var i = isAttrObj ? 2 : 1; i < arguments.length; i++) {
       var c = arguments[i];
       if (c == null || c === false) continue;
       if (Array.isArray(c)) {
@@ -376,7 +377,7 @@
   }
 
   /* ==========================================================================================
-     3. APOLLO: Concentric Readiness / Strain / 4,632ft Hydration Rings & Breath Pacer
+     3. APOLLO: Concentric Sleep / Training / Hydration Rings & Breath Pacer
      ========================================================================================== */
   function buildApollo() {
     function readLatestDay() {
@@ -393,7 +394,7 @@
     var trainManual = false;
     var pacerOn = false, pacerRaf = 0, pacerMode = "box";
 
-    var cv = h("canvas.pk-cp-cv", { style: "height:184px", "aria-label": "Apollo concentric readiness, strain, and altitude hydration rings" });
+    var cv = h("canvas.pk-cp-cv", { style: "height:184px", "aria-label": "Apollo concentric sleep, training, and hydration rings" });
     var note = h("p.pk-cp-readout");
 
     var pacerBtn = h("button.pk-cp-pill", {
@@ -409,7 +410,7 @@
     var trVal = h("b.num", trainMin + " min");
     var trRange = h("input.pk-cp-range", {
       type: "range", min: "0", max: "120", step: "5", value: String(trainMin),
-      "aria-label": "Daily training minutes at 4,632 ft",
+      "aria-label": "Daily training minutes",
       oninput: function (e) { trainManual = true; trainMin = Number(e.target.value); trVal.textContent = trainMin + " min"; draw(0); }
     });
 
@@ -438,21 +439,24 @@
         g.font = "400 10.5px Outfit, sans-serif"; g.fillStyle = "rgba(218, 230, 248, 0.72)";
         g.fillText("Log sleep, training & water below", W / 2, H / 2 + 14);
         g.textAlign = "left";
-        note.textContent = "Log a day in Apollo below to plot recovery, training strain, and altitude hydration rings (or start the Recovery Breath Pacer above).";
+        note.textContent = "Log a day in Apollo below to plot sleep, training, and hydration rings (or start the Recovery Breath Pacer above).";
         return;
       }
+      var goals = readJson("prometheus.apollo.goals", null) || {};
+      var sleepGoal = Number.isFinite(Number(goals.sleep)) && Number(goals.sleep) > 0 ? Number(goals.sleep) : 7.5;
+      var trainGoal = Number.isFinite(Number(goals.train)) && Number(goals.train) > 0 ? Number(goals.train) : 30;
+      var waterGoal = Number.isFinite(Number(goals.water)) && Number(goals.water) > 0 ? Number(goals.water) : 8;
       var sleepHrs = latest && Number.isFinite(Number(latest.sleep)) ? Number(latest.sleep) : 0;
       var waterVal = latest && Number.isFinite(Number(latest.water)) ? Number(latest.water) : 0;
-      var recPct = Math.min(1, sleepHrs / 8);
-      var strainPct = Math.min(1, trainMin / 60);
-      var targetOz = Math.round(98 + trainMin * 0.45);
-      var hydPct = Math.min(1, (waterVal * 8) / targetOz);
+      var recPct = Math.min(1, sleepHrs / sleepGoal);
+      var strainPct = Math.min(1, trainMin / trainGoal);
+      var hydPct = Math.min(1, waterVal / waterGoal);
 
       var cx = Math.min(104, W * 0.28), cy = H / 2;
       var rings = [
-        { r: 68, pct: recPct, col: "#9fe6c2", lbl: "Recovery", val: Math.round(recPct * 100) + "%" },
-        { r: 51, pct: strainPct, col: "#9fd4e6", lbl: "Strain", val: trainMin + "m" },
-        { r: 34, pct: hydPct, col: "#c9b8ea", lbl: "4,632' H2O", val: targetOz + " oz" }
+        { r: 68, pct: recPct, col: "#9fe6c2", lbl: "Sleep", val: sleepHrs + "h" },
+        { r: 51, pct: strainPct, col: "#9fd4e6", lbl: "Training", val: trainMin + "m" },
+        { r: 34, pct: hydPct, col: "#c9b8ea", lbl: "Hydration", val: waterVal + " cups" }
       ];
       rings.forEach(function (rg) {
         g.strokeStyle = "rgba(255,255,255,0.08)"; g.lineWidth = 11; g.lineCap = "round";
@@ -479,12 +483,11 @@
         g.fillStyle = "#ffffff"; g.font = "600 16px Outfit, sans-serif";
         g.fillText(rg.val, rx + 96, y);
       });
-      var naMg = Math.round(500 + trainMin * 11);
-      note.textContent = "4,632 ft Altitude Target: " + targetOz + " oz water + " + naMg + " mg Na+ electrolytes for " + trainMin + "m session (Zone-2 aerobic band: 132–146 BPM).";
+      note.textContent = "Apollo Targets: Sleep " + sleepHrs + "/" + sleepGoal + " h · Training " + trainMin + "/" + trainGoal + " min · Water " + waterVal + "/" + waterGoal + " cups" + (trainManual ? " (slider preview)." : ".");
     }
 
-    var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Apollo Biometric Rings & Altitude Pacer" },
-      h("div.pk-cp-head", h("span.pk-cp-kicker", "Temple Telemetry · Readiness, Strain & 4,632 ft Hydration"), pacerBtn),
+    var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Apollo Biometric Rings & Breath Pacer" },
+      h("div.pk-cp-head", h("span.pk-cp-kicker", "Temple Telemetry · Sleep, Training & Hydration"), pacerBtn),
       cv,
       note,
       h("div.pk-cp-row", h("span.pk-cp-lbl", "Training Load:"), trRange, trVal)
@@ -635,15 +638,15 @@
       g.fillStyle = "rgba(255,255,255,0.08)"; g.beginPath(); g.roundRect(bx, 108, bw, 14, 7); g.fill();
       g.fillStyle = "#9fe6c2"; g.beginPath(); g.roundRect(bx, 108, Math.max(6, bw * (post / 100)), 14, 7); g.fill();
 
-      note.textContent = "Bayes Update: " + prior + "% prior × " + lr.toFixed(1) + "× evidence likelihood → " + post + "% posterior confidence.";
+      note.textContent = "Example Bayes Update: " + prior + "% prior × " + lr.toFixed(1) + "× evidence likelihood → " + post + "% posterior.";
     }
 
     var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Observatory Bayesian Signal Calibration Scope" },
-      h("div.pk-cp-head", h("span.pk-cp-kicker", "Epistemic Radar · Live Bayesian Belief Updater"), h("span.pk-cp-live", "Signal Scope")),
+      h("div.pk-cp-head", h("span.pk-cp-kicker", "Epistemic Radar · Interactive Bayesian Belief Calculator"), h("span.pk-cp-live", "Example Calculator")),
       cv,
       note,
-      h("div.pk-cp-row", h("span.pk-cp-lbl", "Prior %:"), prRange, prVal),
-      h("div.pk-cp-row", h("span.pk-cp-lbl", "Evidence LR:"), lrRange, lrVal)
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Example Prior %:"), prRange, prVal),
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Example Evidence LR:"), lrRange, lrVal)
     );
     window.addEventListener("resize", draw, { passive: true });
     setTimeout(draw, 0);
@@ -693,7 +696,7 @@
       for (var i = 0; i < 14; i++) {
         var dt = new Date(now.getTime() + i * 86400000);
         var iso = dt.toISOString().slice(0, 10);
-        var n = Array.isArray(dls) ? dls.filter(function (x) { return x && x.date === iso; }).length : 0;
+        var n = Array.isArray(dls) ? dls.filter(function (x) { return x && !x.done && x.date === iso; }).length : 0;
         counts.push({ d: i, lbl: dt.toLocaleDateString("en-US", { weekday: "narrow" }), n: n });
       }
       var colW = (W - 24) / 14;
@@ -706,7 +709,7 @@
         g.fillText(c.lbl, x + colW * 0.28, 124);
       });
       var totalSoon = counts.reduce(function (s, x) { return s + x.n; }, 0);
-      note.textContent = totalSoon + " cross-pillar bus deadline(s) across the next 14 days · Pair sprint timer below with synthesized warm brown noise.";
+      note.textContent = totalSoon + " open cross-pillar bus deadline(s) across the next 14 days · Pair sprint timer below with synthesized warm brown noise.";
     }
 
     var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Kairos 14-Day Horizon & Acoustic Focus Bed" },
