@@ -23,7 +23,9 @@ The Fort is a separate place and is untouched: nobody's town was moved or wiped.
   walk along the top through towers and over gates, and take a place each. Archers and mages reach further from up there, everyone else
   throws stones, and the parapet stops almost half of what's shot at them. Raiders can't reach them, so they break the wall, and people
   fall with it. Horses stay below.
-- **Raiders** hold three camps and come every few days. They can be turned off under More.
+- **Raiders** hold three camps and come every few days. They can be turned off under More. Once a camp is
+  cleared some raids come by sea, and once all three are, every one does: dark sails on the horizon first, then up to twenty-two ashore
+  on the west beach. Their ships wait for them.
 - **Sixteen goals** teach it in order and pay a little. They can be ignored.
 - **The view turns.** Twist two fingers, or tap the compass for a quarter turn. Pinch, twist and tilt don't get in each other's way.
 - **Scale**: a tile is two meters. A person is 1.8 m, a house 6 m, a stable 12 by 8.
