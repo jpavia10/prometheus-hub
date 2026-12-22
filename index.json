@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-r2-polis-20261222-2021",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/51160286887",
+   "before": {
+    "ref": "main",
+    "commit": "988763806e25bd309c90daf33ac3add2e32d0575"
+   },
+   "after": {
+    "ref": "duet/r2-polis",
+    "commit": "15ed8116edc161fbdc2b87e7114c200422baeca5"
+   },
+   "taken": "2026-12-22T20:25:04Z"
+  },
+  {
    "label": "duet-r2-apollo-20261222-1907",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/51144431229",
