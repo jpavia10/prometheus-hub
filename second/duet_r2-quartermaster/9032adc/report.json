@@ -1,0 +1,69 @@
+{
+ "taken": "2026-12-22T22:04:26Z",
+ "pillars": {
+  "quartermaster": {
+   "load_s": 0.41,
+   "first": {
+    "url": "/pillars/quartermaster/",
+    "y": 0,
+    "pageScreens": 4.2,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The routes",
+     "The office"
+    ],
+    "tabs": [
+     "Errands",
+     "Drive or ship",
+     "Stock",
+     "Other rooms"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "Queue a stop",
+   "goldTitle": "What do you need from town?",
+   "land": {
+    "url": "/pillars/quartermaster/",
+    "y": 318,
+    "pageScreens": 4.6,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The routes",
+     "The office"
+    ],
+    "tabs": [
+     "Errands",
+     "Drive or ship",
+     "Stock",
+     "Other rooms"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
