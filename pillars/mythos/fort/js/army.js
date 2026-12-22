@@ -46,7 +46,7 @@ export class Command {
   price(type, level = 1) { if (this.R.free) return ""; const k = costOf(type, level); return k && Object.keys(k).length ? Object.entries(k).map(([r, n]) => `${n.toLocaleString("en-US")} ${r}`).join(", ") : "free"; }
 
   /* ---- the stores ---- */
-  stores() { const { el } = this, b = this.bar = el("button", { id: "stores", type: "button", "aria-label": "Your stores", onclick: () => this.ledger() }); this.cell = {}; for (const r of RES) { const s = el("span", { "data-r": r }); s.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[r]}"/></svg><b>0</b>`; this.cell[r] = s; b.append(s); } this.aim = el("button", { id: "goal", type: "button", hidden: true, onclick: () => this.ledger() }); this.$("#top").after(b); b.after(this.aim); }
+  stores() { const { el, R } = this, b = this.bar = el("button", { id: "stores", type: "button", "aria-label": "Your stores", onclick: () => this.ledger() }); this.cell = {}; for (const r of RES) { const s = el("span", { "data-r": r }); s.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[r]}"/></svg><b>0</b>`; this.cell[r] = s; b.append(s); } this.aim = el("button", { id: "goal", type: "button", hidden: true, onclick: () => { const g = R.goal(); g && this.next && this.next(g) || this.ledger(); } }); this.$("#top").after(b); b.after(this.aim); }
   flash(r) { const s = this.cell[r]; s.classList.remove("no"); void s.offsetWidth; s.classList.add("no"); }
   /* what to do next, under the stores */
   goal() { const g = this.R.free ? null : this.R.goal(), t = g ? `${g.say}${g.n ? ` · ${g.now} of ${g.n}` : ""}` : ""; if (this.gt !== t) { this.gt = t; this.aim.hidden = !t; this.aim.textContent = t; } }
