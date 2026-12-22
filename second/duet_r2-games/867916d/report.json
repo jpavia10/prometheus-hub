@@ -1,0 +1,63 @@
+{
+ "taken": "2026-12-22T17:52:39Z",
+ "pillars": {
+  "games": {
+   "load_s": 0.36,
+   "first": {
+    "url": "/pillars/games/",
+    "y": 0,
+    "pageScreens": 8,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "On right now",
+     "In your own words",
+     "The whole library",
+     "The arcade"
+    ],
+    "tabs": [],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "Open its journal",
+   "goldTitle": "Anno 117 \u2014 the Albion campaign",
+   "land": {
+    "url": "/pillars/games/#game=anno117",
+    "y": 1744,
+    "pageScreens": 3.4,
+    "cover": 53,
+    "topEl": "section#gd-journal.gd-journal \"Playing \u00b7 with Dad \u00b7 PCAnno 117: Pax RomanaAdd to \"",
+    "fieldsInView": 1,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "On right now",
+     "In your own words",
+     "The whole library",
+     "The arcade"
+    ],
+    "tabs": [],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
