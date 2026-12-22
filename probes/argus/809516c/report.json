@@ -1,0 +1,430 @@
+{
+ "pillar": "argus",
+ "taken": "2026-12-22T11:04:18Z",
+ "sets": {
+  "before": {
+   "commit": "ede835813717fb32f1eee59f66a08c6331435078",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.31,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Argus Album"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Photos \u00b7 Forensics \u00b7 Numismatic Optical "
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Local album photos"
+       ],
+       [
+        "span.pk-cp-kicker",
+        11,
+        "Optical Forensics \u00b7 Split-Curtain & 64-B"
+       ],
+       [
+        "span.pk-cp-live",
+        11,
+        "Example Curtain"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "div.stat-k",
+        10,
+        "Photos"
+       ],
+       [
+        "h2",
+        11,
+        "Look through \u00b7 Pair \u00b7 Dedup"
+       ],
+       [
+        "button#g-dup-toggle.btn.quiet",
+        12.5,
+        "Filter duplicates only (0)"
+       ],
+       [
+        "span",
+        12,
+        "Every pixel & EXIF check runs locally in"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Hermes"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "button.chip.on",
+        89,
+        28,
+        "Every pillar"
+       ]
+      ],
+      "wide": 384,
+      "high": 2692
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.15,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Argus Album"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Photos \u00b7 Forensics \u00b7 Numismatic Optical "
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Local album photos"
+       ],
+       [
+        "span.pk-cp-kicker",
+        11,
+        "Optical Forensics \u00b7 Split-Curtain & 64-B"
+       ],
+       [
+        "span.pk-cp-live",
+        11,
+        "Example Curtain"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "div.stat-k",
+        10,
+        "Photos"
+       ],
+       [
+        "h2",
+        11,
+        "Look through \u00b7 Pair \u00b7 Dedup"
+       ],
+       [
+        "button#g-dup-toggle.btn.quiet",
+        12.5,
+        "Filter duplicates only (0)"
+       ],
+       [
+        "span",
+        12,
+        "Every pixel & EXIF check runs locally in"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Hermes"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "button#t-all.tab",
+        142,
+        40,
+        "Album & Clusters"
+       ],
+       [
+        "button#t-corpus.tab",
+        124,
+        40,
+        "Corpus Binder"
+       ],
+       [
+        "button#t-add.tab",
+        123,
+        40,
+        "Ingest & Scrub"
+       ],
+       [
+        "button#t-exif.tab",
+        124,
+        40,
+        "EXIF Forensics"
+       ],
+       [
+        "button#t-coin.tab",
+        139,
+        40,
+        "Coin 20-Rule QC"
+       ],
+       [
+        "button#t-cmp.tab",
+        140,
+        40,
+        "Hearth Compare"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "button.chip.on",
+        89,
+        28,
+        "Every pillar"
+       ],
+       [
+        "button#g-dup-toggle.btn.quiet",
+        162,
+        34,
+        "Filter duplicates only (0)"
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 2316
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "809516cd24a5bba6c928e3d942268e2f81243301",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-table.png",
+      "phone-05-lens.png"
+     ],
+     "errors": [],
+     "load_s": 0.27,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3518
+     },
+     "empty": {
+      "kicker": "The lens room",
+      "title": "Add your first photos",
+      "go": "Add photos"
+     },
+     "files": 2,
+     "added": {
+      "photos": 2,
+      "dups": 2,
+      "card": {
+       "kicker": "2 photos on this device",
+       "title": "2 look like duplicates",
+       "go": "Show the duplicates"
+      }
+     },
+     "lens": {
+      "sel": "1797937483253-ulgu",
+      "card": {
+       "kicker": "Other \u00b7 looks like a duplicate",
+       "title": "Morgan dollar, test pair",
+       "go": "Open it"
+      }
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-table.png",
+      "desktop-05-lens.png"
+     ],
+     "errors": [],
+     "load_s": 0.19,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 3334
+     },
+     "empty": {
+      "kicker": "The lens room",
+      "title": "Add your first photos",
+      "go": "Add photos"
+     },
+     "files": 2,
+     "added": {
+      "photos": 2,
+      "dups": 2,
+      "card": {
+       "kicker": "2 photos on this device",
+       "title": "2 look like duplicates",
+       "go": "Show the duplicates"
+      }
+     },
+     "lens": {
+      "sel": null,
+      "card": {
+       "kicker": "2 photos on this device",
+       "title": "2 look like duplicates",
+       "go": "Show the duplicates"
+      }
+     }
+    }
+   ]
+  }
+ }
+}
