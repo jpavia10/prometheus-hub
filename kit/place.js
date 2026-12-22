@@ -111,7 +111,9 @@
       return c;
     }
     function paintShelves() {
-      if (!shelves || !o.shelves) return; const list = (o.shelves() || []).filter((s) => s && s.items && s.items.length);
+      if (!shelves || !o.shelves) return; let list = (o.shelves() || []).filter((s) => s && s.items && s.items.length);
+      /* his things first (22 Dec 2026, second-room brief): the sourced reference shelf goes last, under the plain name of what it opens */
+      const refs = list.filter((s) => s.id === "refs"); list = list.filter((s) => s.id !== "refs").concat(refs.map((s) => ({ ...s, title: "Look it up", note: "Answers with the page each came from", items: s.items.map((i) => ({ ...i, sub: String(i.sub || "").replace(/^(\d+) sourced lines?( · )?/, (m, n, dot) => `${n} answer${n === "1" ? "" : "s"}${dot || ""}`) })) })));
       const sig = JSON.stringify(list.map((s) => [s.id, s.title, s.note, s.shape, s.items.map((i) => [i.id, i.title, i.sub, i.tag, i.progress, i.on, i.art && (i.art.src || i.art.sig)])]));
       open.clear(); list.forEach((s) => s.items.forEach((i) => open.set(s.id + "/" + i.id, i.open)));
       if (shelves.dataset.sig === sig) return; shelves.dataset.sig = sig;
@@ -134,6 +136,22 @@
     addEventListener("pk:store", refresh); addEventListener("storage", refresh); addEventListener("focus", refresh); document.addEventListener("visibilitychange", refresh);
     return { refresh, scene, now: paintNow };
   };
+
+  /* The older "cockpit" decks (kit/*-cockpit.js) mount at the very top of #app, so the gold button used to land on a simulator with
+     made-up numbers instead of the pillar's own tools (22 Dec 2026, second-room brief: "'Example' sliders in Garage, Agora, Bastion and
+     Icarus: use his real numbers or remove them"). On a place: those four are not shown; every other deck moves to the end of the tools
+     in one closed fold, "Try the numbers", where it still works and still opens from a link. */
+  const DROP = /^(garage|selling|bastion|icarus)$/, pillarId = body.dataset.pillar || "", KEEP = /^(mythos|kin|ambrosia|demeter|artemis|continuity|privacy)$/;
+  function tidyDecks() {
+    const app = $("#app"); if (!app || KEEP.test(pillarId)) return;
+    const decks = [...app.querySelectorAll(":scope > .pk-cockpit-deck")]; if (!decks.length) return;
+    if (DROP.test(pillarId)) { decks.forEach((d) => d.remove()); return; }
+    let fold = $(":scope > details.place-more", app);
+    if (!fold) { fold = h("details.place-more", null, h("summary", null, h("b", null, "Try the numbers"), h("span", null, "A model to play with. The numbers are examples unless it says they are yours."))); app.append(fold); }
+    decks.forEach((d) => fold.append(d));
+    const look = $(":scope > .pk-lookup", app); if (look) app.append(look);
+  }
+  if ($("#app") && !embed) { tidyDecks(); new MutationObserver(tidyDecks).observe($("#app"), { childList: true }); addEventListener("load", tidyDecks); }
 
   /* A pillar's older picture (its stage.js) kept with the tools (22 Dec 2026): PK.inset(frame, o) draws the same { label, data, draw,
      tap, init } in a canvas of its own inside frame, animating only while it is on screen. A place points PK.stage's first call here. */
