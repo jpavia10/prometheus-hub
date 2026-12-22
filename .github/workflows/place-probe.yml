@@ -25,7 +25,7 @@ jobs:
         id: s
         run: |
           REF="${{ github.event.inputs.ref || github.ref_name }}"
-          P="${{ github.event.inputs.pillar }}"; [ -z "$P" ] && P="${REF#duet/}"; P="$(echo "$P" | tr -cd 'a-z0-9_-')"
+          P="${{ github.event.inputs.pillar }}"; [ -z "$P" ] && P="${REF#duet/}" && P="${P#r2-}"; P="$(echo "$P" | tr -cd 'a-z0-9_-')"
           echo "ref=$REF" >> $GITHUB_OUTPUT; echo "pillar=$P" >> $GITHUB_OUTPUT
       - uses: actions/checkout@v4
         with: { ref: "${{ steps.s.outputs.ref }}", path: after }

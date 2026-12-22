@@ -1,0 +1,61 @@
+name: second-room
+# 22 Dec 2026 (Joseph's "second room" brief: "Make what's behind the door as good as the door"): every push to a duet/r2-<pillar>
+# branch, or to duet/release-2 (all 22 apps), opens the pillar on the S24's 384 x 832, presses the gold button and measures where it
+# lands (tools/review/second_room.py): a field in view and not under a bar, form controls that spill, text squeezed into narrow
+# columns, page height, build notes and "his"/"the owner" in visible text, the shelves' order. Shots and report.json land on
+# review-shots under second/<branch>/<commit>/ (never on main, so nothing redeploys).
+on:
+  push:
+    branches: ["duet/r2-**", "duet/release-2"]
+  workflow_dispatch:
+    inputs:
+      ref: { description: "branch to measure", required: true }
+      pillars: { description: "comma-separated pillar ids (default: from the branch, or all 22)", default: "" }
+      desktop: { description: "measure at 1440 x 900 instead", type: boolean, default: false }
+permissions:
+  contents: write
+concurrency:
+  group: second-room-${{ github.event.inputs.ref || github.ref_name }}-${{ github.event.inputs.desktop }}
+  cancel-in-progress: true
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Settings
+        id: s
+        run: |
+          REF="${{ github.event.inputs.ref || github.ref_name }}"
+          P="${{ github.event.inputs.pillars }}"
+          if [ -z "$P" ]; then B="${REF#duet/}"; B="${B#r2-}"; case "$B" in release-2|kit*|speed*) P="";; *) P="$B";; esac; fi
+          P="$(echo "$P" | tr -cd 'a-z0-9_,-')"
+          echo "ref=$REF" >> $GITHUB_OUTPUT; echo "pillars=$P" >> $GITHUB_OUTPUT; echo "dir=$(echo "$REF" | tr '/' '_')" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with: { ref: "${{ steps.s.outputs.ref }}", path: after }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Browser
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+      - name: Measure
+        run: |
+          ARGS="--root after --out out"
+          [ -n "${{ steps.s.outputs.pillars }}" ] && ARGS="$ARGS --pillars ${{ steps.s.outputs.pillars }}"
+          [ "${{ github.event.inputs.desktop }}" = "true" ] && ARGS="$ARGS --desktop"
+          python3 after/tools/review/second_room.py $ARGS
+      - name: Publish to review-shots
+        if: always()
+        run: |
+          [ -f out/report.json ] || exit 0
+          SHA="$(git -C after rev-parse --short HEAD)"; D="second/${{ steps.s.outputs.dir }}/$SHA${{ github.event.inputs.desktop == true && '-desktop' || '' }}"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in $(seq 1 12); do
+            rm -rf pub; git clone -q --depth 1 --branch review-shots "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pub || exit 1
+            rm -rf "pub/$D"; mkdir -p "pub/$D"; cp -r out/* "pub/$D/"
+            cd pub; git add -A; git commit -q -m "second room: ${{ steps.s.outputs.ref }} $SHA"
+            if git push -q origin HEAD:review-shots; then exit 0; fi
+            cd ..; sleep $(( (RANDOM % 15) + i * 3 ))
+          done
+          exit 1
