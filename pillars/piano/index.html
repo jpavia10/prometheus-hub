@@ -6,18 +6,20 @@
   <style>html,body{background:#05070e}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Bossa Piano Studio</title>
-  <meta name="description" content="Piano, a capability of Prometheus Hub: a bossa nova practice studio for the Yamaha P-145BT.">
+  <meta name="description" content="Bossa Piano Studio, a pillar of Prometheus: tonight's standard on the piano's music desk, the comping pattern, voicings, the tempo ladder and your practice log.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#05070e">
   <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
   <link rel="preload" href="../../deck/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../art/worlds/world_piano.webp" as="image">
   <link rel="stylesheet" href="../../kit/prometheus.css">
+  <link rel="stylesheet" href="../../kit/place.css">
   <link rel="stylesheet" href="app.css">
 </head>
-<body data-pillar="piano">
-  <canvas id="field" aria-hidden="true"></canvas>
+<body data-pillar="piano" data-place data-focus="0.41" data-band="0.5">
+  <script>if (innerWidth > innerHeight * 1.05) document.body.dataset.focus = "0.42";</script>
   <div class="veil" aria-hidden="true"></div>
   <div class="shell">
     <header class="bar">
@@ -27,11 +29,13 @@
       <a class="back" href="../../">Prometheus</a>
     </header>
     <section class="hero">
-      <p class="kicker">Piano · bossa nova, one clean rep at a time</p>
-      <h1>Root low, <em>two tones up top</em>.</h1>
-      <p class="lede">Your comping pattern, playable: bass on 1 and 3, chord stabs on the bossa figure, at a tempo you control. Plus the chord library, ii–V–I in every key, a clean-rep ladder, and an ear trainer. The tones are synthesized — the rhythm and the voicings are the real thing.</p>
+      <p class="kicker">Piano · the music room over the bay · Theatre District</p>
+      <h1>Tonight's song is on the piano</h1>
+      <p class="lede">Tap the piano and it plays tonight's standard in your comping pattern: root low on 1 and 3, two tones up top on the bossa figure, at the tempo you're climbing. Tap the music desk for another song, run a finger along the keys, tap the guitar to strum the chord. The sequencer, voicings, the tempo ladder, the ear trainer and your practice log are below. The tones are synthesized; the rhythm and the voicings are the real thing.</p>
     </section>
-    <section class="pk-stage" data-stage-slot aria-hidden="true" style="--stage-reads:95px"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <section class="pk-stage" data-stage-slot aria-hidden="true"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <section class="place-now" data-place-now aria-label="Next"></section>
+    <section class="place-shelves" data-place-shelves aria-label="The shelves"></section>
     <main id="app"></main>
     <footer class="foot">
       <span>Your entries stay in this browser. Nothing is sent anywhere.</span>
@@ -42,6 +46,8 @@
   </div>
   <script src="../../kit/kit.js"></script>
   <script src="../../kit/bus.js"></script>
+  <script src="../../kit/stage.js"></script>
+  <script src="../../kit/place.js"></script>
   <script src="music.js"></script>
   <script src="standards.js"></script>
   <script src="progressions.js"></script>
@@ -52,7 +58,7 @@
   <script src="follow.js"></script>
   <script src="../../kit/studio-cockpit.js"></script>
   <script src="sources.js"></script>
-  <script src="../../kit/stage.js"></script>
+  <script src="room.js"></script>
   <script src="stage.js"></script>
   <script src="../../kit/refs.js"></script>
   <script src="research-r11.js"></script>

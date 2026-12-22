@@ -16,7 +16,7 @@
   let ac = null; const play = (midi) => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const t = ac.currentTime, f = 440 * Math.pow(2, (midi - 69) / 12);
     for (const [mul, vol] of [[1, 0.16], [2, 0.05], [3, 0.02]]) { const o = ac.createOscillator(), gn = ac.createGain(); o.type = "sine"; o.frequency.value = f * mul; gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + 0.01); gn.gain.exponentialRampToValueAtTime(0.0001, t + 1.6); o.connect(gn).connect(ac.destination); o.start(t); o.stop(t + 1.7); } } catch (e) { /* no audio */ } };
   let song = Math.floor((Date.now() / 864e5) % Math.max(1, SONGS.length)), keys = [], lit = new Map(), titleBox = null;
-  PK.stage({
+  (window.PIANO_STAGE_MOUNT || PK.stage)({
     label: "Two octaves playing a bossa standard; tap a key to hear it",
     data() { const ses = S.list("sessions"), wk = I.today(); const week = ses.filter((x) => I.days(x.date, wk) <= 6).reduce((s, x) => s + (+x.minutes || 0), 0);
       return { song: SONGS[song], bars: (SONGS[song] ? SONGS[song].bars : []).map(spell).filter(Boolean), week, bpm: S.get("ladder_bpm", null), sessions: ses.length }; },

@@ -210,6 +210,7 @@ var SHELL = [
   "./pillars/piano/bossa-view.js",
   "./pillars/piano/follow.js",
   "./pillars/piano/music.js",
+  "./pillars/piano/room.js",
   "./pillars/piano/progressions.js",
   "./pillars/piano/research-r6.js",
   "./pillars/piano/sources.js",
