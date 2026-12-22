@@ -1,6 +1,5 @@
 /* Prometheus Hub · Wave 4 (d135): Finance, Civic & Sovereign Interactive Command Cockpits.
    Mounts front-and-center at the top of #app for:
-   - money: Principal vs Interest Amortization Curve & Extra-Payment Snowball Accelerator
    - selling (Agora): Multi-Marketplace Net Payout Waterfall & Dim-Weight Visualizer
    - atlas: 90-Day Paycheck & PTO Accrual vs Cap Ceiling Curve
    - aegis: 4-Quadrant Household Shield Coverage & Replacement-Surge Stress Test
@@ -17,14 +16,15 @@
   var pillar = body && body.dataset.pillar;
   var app = document.getElementById("app");
   if (!pillar || !app) return;
-  if (!/^(money|selling|atlas|aegis|hermes|privacy|polis|records|argus|icarus|continuity)$/.test(pillar)) return;
+  if (!/^(selling|atlas|aegis|hermes|privacy|polis|records|argus|icarus|continuity)$/.test(pillar)) return;
   if (app.querySelector(".pk-cockpit-deck")) return;
 
   function h(tag, attrs) {
     var parts = tag.split(".");
     var el = document.createElement(parts[0] || "div");
     if (parts.length > 1) el.className = parts.slice(1).join(" ");
-    if (attrs) {
+    var isAttrObj = attrs && typeof attrs === "object" && !attrs.nodeType && !Array.isArray(attrs);
+    if (isAttrObj) {
       Object.keys(attrs).forEach(function (k) {
         var v = attrs[k];
         if (v == null || v === false) return;
@@ -33,7 +33,7 @@
         else el.setAttribute(k, v === true ? "" : String(v));
       });
     }
-    for (var i = 2; i < arguments.length; i++) {
+    for (var i = isAttrObj ? 2 : 1; i < arguments.length; i++) {
       var c = arguments[i];
       if (c == null || c === false) continue;
       if (Array.isArray(c)) {
@@ -66,69 +66,6 @@
     return { g: g, w: w, h: hPx };
   }
 
-  /* 1. MONEY: Amortization Curve & Extra-Payment Interest-Saved Accelerator */
-  function buildMoney() {
-    var extra = 150, lump = 0;
-    var cv = h("canvas.pk-cp-cv", { style: "height:172px", "aria-label": "Baseline vs accelerated payoff curve" });
-    var note = h("p.pk-cp-readout");
-    var exVal = h("b.num", "+$" + extra + "/mo");
-    var exRange = h("input.pk-cp-range", {
-      type: "range", min: "0", max: "1000", step: "25", value: String(extra),
-      "aria-label": "Extra monthly principal payment",
-      oninput: function (e) { extra = Number(e.target.value); exVal.textContent = "+$" + extra + "/mo"; draw(); }
-    });
-
-    function sim(bal0, apr, pmt, addMo, windfall) {
-      var b = Math.max(0, bal0 - windfall), r = apr / 100 / 12, totInt = 0, pts = [b], m = 0;
-      while (b > 0.5 && m < 120) {
-        var intr = b * r; totInt += intr;
-        b = Math.max(0, b + intr - (pmt + addMo));
-        pts.push(b); m++;
-      }
-      return { months: m, interest: totInt, pts: pts };
-    }
-
-    function draw() {
-      var m = prepCanvas(cv, 172); if (!m.g) return;
-      var g = m.g, W = m.w, H = m.h;
-      g.clearRect(0, 0, W, H);
-      var base = sim(8500, 14.9, 260, 0, 0);
-      var fast = sim(8500, 14.9, 260, extra, lump);
-      var maxM = Math.max(12, base.months), padL = 16, padR = 16, pw = W - padL - padR, topY = 24, ph = 124;
-
-      /* Shaded savings wedge */
-      g.fillStyle = "rgba(159, 230, 194, 0.16)";
-      g.beginPath();
-      base.pts.forEach(function (v, i) { var x = padL + (i / maxM) * pw, y = topY + ph - (v / 8500) * ph; if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); });
-      for (var j = fast.pts.length - 1; j >= 0; j--) {
-        g.lineTo(padL + (j / maxM) * pw, topY + ph - (fast.pts[j] / 8500) * ph);
-      }
-      g.closePath(); g.fill();
-
-      g.strokeStyle = "rgba(201, 184, 234, 0.7)"; g.lineWidth = 1.8; g.setLineDash([5, 4]);
-      g.beginPath(); base.pts.forEach(function (v, i) { var x = padL + (i / maxM) * pw, y = topY + ph - (v / 8500) * ph; if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); }); g.stroke();
-      g.setLineDash([]);
-
-      g.strokeStyle = "#9fe6c2"; g.lineWidth = 2.4;
-      g.beginPath(); fast.pts.forEach(function (v, i) { var x = padL + (i / maxM) * pw, y = topY + ph - (v / 8500) * ph; if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); }); g.stroke();
-
-      var saved = Math.max(0, Math.round(base.interest - fast.interest));
-      var shaved = Math.max(0, base.months - fast.months);
-      g.font = "600 11px Outfit, sans-serif";
-      g.fillStyle = "#9fe6c2"; g.fillText("● Accelerated: " + fast.months + " mo ($" + saved.toLocaleString() + " interest saved)", padL, 15);
-      note.textContent = "With +$" + extra + "/mo extra principal: debt-free " + shaved + " months sooner and $" + saved.toLocaleString() + " less interest burned.";
-    }
-
-    var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Payoff Velocity & Interest Wedge Simulator" },
-      h("div.pk-cp-head", h("span.pk-cp-kicker", "Velocity Wedge · Baseline vs Extra-Principal Curve"), h("span.pk-cp-live", "Interactive What-If")),
-      cv, note,
-      h("div.pk-cp-row", h("span.pk-cp-lbl", "Extra / Mo:"), exRange, exVal)
-    );
-    window.addEventListener("resize", draw, { passive: true });
-    setTimeout(draw, 0);
-    return sec;
-  }
-
   /* 2. SELLING (AGORA): Multi-Platform Net Proceeds & Dim-Weight Comparison */
   function buildSelling() {
     var price = 120, shipCost = 11;
@@ -145,12 +82,16 @@
       var m = prepCanvas(cv, 162); if (!m.g) return;
       var g = m.g, W = m.w, H = m.h;
       g.clearRect(0, 0, W, H);
+      var S = window.SELLING;
+      var fbFee = (S && S.FEES && S.FEES.facebook && S.feeFor) ? S.feeFor(S.FEES.facebook, price) : Math.max(0.80, +(price * 0.10).toFixed(2));
+      var mercFee = (S && S.FEES && S.FEES.mercari && S.feeFor) ? S.feeFor(S.FEES.mercari, price) : +(price * 0.10).toFixed(2);
+      var ebayFee = (S && S.FEES && S.FEES.ebay && S.feeFor) ? S.feeFor(S.FEES.ebay, price) : +(price * 0.136 + (price <= 10 ? 0.30 : 0.40)).toFixed(2);
       var platforms = [
-        { name: "FB Marketplace (Shipped 10%)", fee: price * 0.10, col: "#9fe6c2" },
-        { name: "Mercari (10% + Pmt)", fee: price * 0.10 + price * 0.029 + 0.50, col: "#9fd4e6" },
-        { name: "eBay Standard (~13% fee)", fee: price * 0.1325 + 0.40, col: "#c9b8ea" }
+        { name: "FB Marketplace (10%, minimum fee)", fee: fbFee, col: "#9fe6c2" },
+        { name: "Mercari (10% Nov 2026)", fee: mercFee, col: "#9fd4e6" },
+        { name: "eBay (13.6% + per-order fee)", fee: ebayFee, col: "#c9b8ea" }
       ];
-      var bx = 182, bw = Math.max(80, W - bx - 64);
+      var bx = 196, bw = Math.max(80, W - bx - 64);
       platforms.forEach(function (pl, i) {
         var net = Math.max(0, +(price - pl.fee - shipCost).toFixed(2));
         var y = 24 + i * 44;
@@ -161,14 +102,15 @@
         g.font = "600 11.5px Outfit, sans-serif"; g.fillStyle = "#ffffff";
         g.fillText("$" + net.toFixed(2), bx + bw + 8, y + 13);
       });
-      var bestNet = +(price * 0.90 - shipCost).toFixed(2);
-      note.textContent = "At $" + price + " sale ($" + shipCost + " PirateShip Ground Advantage): FB Shipped nets $" + bestNet.toFixed(2) + " (+" + (bestNet - (price - (price * 0.1325 + 0.4) - shipCost)).toFixed(2) + " over eBay).";
+      var fbNet = Math.max(0, +(price - fbFee - shipCost).toFixed(2));
+      var ebayNet = Math.max(0, +(price - ebayFee - shipCost).toFixed(2));
+      note.textContent = "Example $" + price + " sale (with $" + shipCost + " example shipping, Nov 2026 fees): FB Shipped nets $" + fbNet.toFixed(2) + " (+" + (fbNet - ebayNet).toFixed(2) + " over eBay).";
     }
 
     var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Agora Net Payout Waterfall" },
-      h("div.pk-cp-head", h("span.pk-cp-kicker", "Payout Waterfall · Shipped Net After Fees & Label"), h("span.pk-cp-live", "Shipping Only")),
+      h("div.pk-cp-head", h("span.pk-cp-kicker", "Payout Waterfall · Nov 2026 Fee Comparison (Example)"), h("span.pk-cp-live", "Example Net")),
       cv, note,
-      h("div.pk-cp-row", h("span.pk-cp-lbl", "Sale Price:"), pRange, pVal)
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Example Price:"), pRange, pVal)
     );
     window.addEventListener("resize", draw, { passive: true });
     setTimeout(draw, 0);
@@ -328,7 +270,7 @@
       g.clearRect(0, 0, W, H);
       var sm = samples[sel], ok = sm.risk < 25;
       g.font = "600 13px Outfit, sans-serif"; g.fillStyle = "#ffffff";
-      g.fillText("Sender: " + sm.s, 16, 34);
+      g.fillText("Example Sender: " + sm.s, 16, 34);
       g.fillStyle = "rgba(255,255,255,0.08)"; g.beginPath(); g.roundRect(16, 52, W - 32, 18, 9); g.fill();
       g.fillStyle = ok ? "#9fe6c2" : "#f2a7a7";
       g.beginPath(); g.roundRect(16, 52, Math.max(12, (W - 32) * (sm.risk / 100)), 18, 9); g.fill();
@@ -338,7 +280,7 @@
     }
 
     var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Hermes Domain Spoof Radar" },
-      h("div.pk-cp-head", h("span.pk-cp-kicker", "Post Defense · Homoglyph & Brand-Spoof Heuristic Scope"), h("span.pk-cp-live", "Zero Body Storage")),
+      h("div.pk-cp-head", h("span.pk-cp-kicker", "Post Defense · Homoglyph & Brand-Spoof Examples"), h("span.pk-cp-live", "Example Domains")),
       btns, cv, note
     );
     window.addEventListener("resize", draw, { passive: true });
@@ -370,8 +312,9 @@
         note.textContent = "Update your CA DROP status or Galaxy S24 hardening checklist below to populate the defense rings.";
         return;
       }
+      var S24_TOTAL = 6;
       var layers = [
-        { lbl: "Galaxy S24 Hardening", pct: Math.min(1, s24 / 50), val: s24 + "/50", col: "#9fd4e6" },
+        { lbl: "Galaxy S24 Hardening", pct: Math.min(1, s24 / S24_TOTAL), val: s24 + "/" + S24_TOTAL, col: "#9fd4e6" },
         { lbl: "CA DROP Status", pct: dropStatus === "complete" ? 1 : (dropStatus === "submitted" || dropStatus === "processing" ? 0.5 : 0), val: dropStatus, col: "#c9b8ea" }
       ];
       var cx = 80, cy = H / 2;
@@ -398,10 +341,11 @@
 
   /* 7. POLIS: PRC §4291 Top-Down Mountain Defensible-Space Zone 0 / 1 / 2 Diagram */
   function buildPolis() {
+    var savedWui = readJson("prometheus.polis.wuiV1", {}) || {};
     var zones = [
-      { name: "Zone 0 · 0–5 ft Ember-Zero", ok: true, desc: "Hardscape/gravel within 5 ft of walls & deck, 1/8\" ember mesh vents, zero woodpiles." },
-      { name: "Zone 1 · 5–30 ft Lean & Clean", ok: true, desc: "Dead pine needles raked, 10 ft chimney limb clearance, irrigated islands." },
-      { name: "Zone 2 · 30–100 ft Fuel Break", ok: false, desc: "Annual grass mowed <= 4\", horizontal shrub spacing & lower tree limb pruning." }
+      { name: "Zone 0 · 0–5 ft Ember-Zero", ok: !!(savedWui.z0_ember && savedWui.z0_vents && savedWui.z0_wood), desc: "Hardscape/gravel within 5 ft of walls & deck, 1/8\" ember mesh vents, zero woodpiles." },
+      { name: "Zone 1 · 5–30 ft Lean & Clean", ok: !!(savedWui.z1_clean && savedWui.z1_chimney), desc: "Dead pine needles raked, 10 ft chimney limb clearance, irrigated islands." },
+      { name: "Zone 2 · 30–100 ft Fuel Break", ok: !!savedWui.z2_mow, desc: "Annual grass mowed <= 4\", horizontal shrub spacing & lower tree limb pruning." }
     ];
     var cv = h("canvas.pk-cp-cv", { style: "height:168px", "aria-label": "PRC 4291 defensible space zones 0, 1, and 2" });
     var note = h("p.pk-cp-readout");
@@ -474,8 +418,9 @@
 
       var plotted = 0;
       (Array.isArray(docs) ? docs : []).forEach(function (doc) {
-        if (!doc || !doc.expires) return;
-        var dd = Math.round((new Date(doc.expires + "T12:00:00").getTime() - now) / 86400000);
+        var dueDate = doc && (doc.due || doc.expires);
+        if (!dueDate) return;
+        var dd = Math.round((new Date(dueDate + "T12:00:00").getTime() - now) / 86400000);
         if (dd >= 0 && dd <= spanDays) {
           var x = 20 + (dd / spanDays) * (W - 40);
           g.fillStyle = dd <= 7 ? "#f2a7a7" : dd <= 30 ? "#c9b8ea" : "#9fe6c2";
@@ -499,7 +444,7 @@
   function buildArgus() {
     var split = 0.52;
     var cv = h("canvas.pk-cp-cv", { style: "height:158px", "aria-label": "Argus EXIF scrub split-curtain and 64-bit dHash matrix" });
-    var note = h("p.pk-cp-readout", "Drag across the optical loupe: Left = Raw Camera EXIF/GPS Metadata · Right = Clean Re-encoded Canvas + 8×8 Perceptual dHash.");
+    var note = h("p.pk-cp-readout", "Example optical loupe: Left = Raw Camera EXIF/GPS Metadata · Right = Clean Re-encoded Canvas + 8×8 Perceptual dHash.");
 
     function draw() {
       var m = prepCanvas(cv, 158); if (!m.g) return;
@@ -512,7 +457,7 @@
       if (sx > 110) {
         g.fillText("RAW UPLOAD (EXIF + GPS)", 22, 38);
         g.font = "400 10px Outfit, sans-serif"; g.fillStyle = "rgba(232,239,252,0.75)";
-        g.fillText("GPS: 35.12°N · Serial · Timestamp", 22, 58);
+        g.fillText("Example GPS · Serial · Timestamp", 22, 58);
       }
       /* Right: Clean scrubbed + 8x8 dHash bit grid */
       g.fillStyle = "rgba(159, 230, 194, 0.10)"; g.fillRect(sx, 14, Math.max(0, W - 12 - sx), H - 28);
@@ -546,7 +491,7 @@
     });
 
     var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Argus Optical Split Curtain & dHash Scope" },
-      h("div.pk-cp-head", h("span.pk-cp-kicker", "Optical Forensics · Split-Curtain Scrubber & 64-Bit dHash"), h("span.pk-cp-live", "Drag Curtain")),
+      h("div.pk-cp-head", h("span.pk-cp-kicker", "Optical Forensics · Split-Curtain & 64-Bit dHash Demo"), h("span.pk-cp-live", "Example Curtain")),
       cv, note
     );
     window.addEventListener("resize", draw, { passive: true });
@@ -590,14 +535,14 @@
       g.stroke();
       g.font = "600 12px Outfit, sans-serif"; g.fillStyle = expR >= 0 ? "#9fe6c2" : "#f2a7a7";
       g.fillText("Expectancy: " + (expR >= 0 ? "+" : "") + expR + "R / setup (30-setup projection: " + (expR * 30 >= 0 ? "+" : "") + (expR * 30).toFixed(1) + "R)", padL, 22);
-      note.textContent = "Read-only discipline scope: " + winPct + "% win rate at " + rr.toFixed(1) + ":1 reward-to-risk (breakeven win rate = " + Math.round((1 / (1 + rr)) * 100) + "%).";
+      note.textContent = "Example read-only discipline scope: " + winPct + "% win rate at " + rr.toFixed(1) + ":1 reward-to-risk (breakeven win rate = " + Math.round((1 / (1 + rr)) * 100) + "%).";
     }
 
     var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Icarus Expectancy & Risk Scope" },
-      h("div.pk-cp-head", h("span.pk-cp-kicker", "Discipline Scope · R-Multiple Expectancy (Journal Only)"), h("span.pk-cp-live", "Zero Broker Keys")),
+      h("div.pk-cp-head", h("span.pk-cp-kicker", "Discipline Scope · Example R-Multiple Expectancy (Journal Only)"), h("span.pk-cp-live", "Example Calculator")),
       cv, note,
-      h("div.pk-cp-row", h("span.pk-cp-lbl", "Win Rate:"), wRange, wVal),
-      h("div.pk-cp-row", h("span.pk-cp-lbl", "Reward R:"), rRange, rVal)
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Example Win Rate:"), wRange, wVal),
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Example Reward R:"), rRange, rVal)
     );
     window.addEventListener("resize", draw, { passive: true });
     setTimeout(draw, 0);
@@ -628,14 +573,14 @@
       g.fillStyle = ok ? "#9fe6c2" : "#f2a7a7";
       g.beginPath(); g.roundRect(16, 58, Math.min(W - 32, ((bits / 128) * (W - 32))), 18, 9); g.fill();
       g.font = "400 11px Outfit, sans-serif"; g.fillStyle = "rgba(222,232,250,0.8)";
-      g.fillText(ok ? "✓ Exceeds NIST / sovereign offline brute-force threshold (600k PBKDF2-SHA256)" : "⚠ Add 2+ words to pass 77-bit threshold", 16, 106);
+      g.fillText(ok ? "✓ Strong offline entropy (Continuity vault uses 250k PBKDF2-SHA256)" : "⚠ Add 2+ words to pass 77-bit threshold", 16, 106);
       note.textContent = "Pure math estimator (never type your real passphrase into a strength checker): " + words + " EFF long-list words = " + bits + " bits.";
     }
 
     var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Continuity Zero-Knowledge Entropy Scope" },
       h("div.pk-cp-head", h("span.pk-cp-kicker", "Cryptographic Armor · Diceware Entropy & PBKDF2 Scope"), h("span.pk-cp-live", "RAM-Only")),
       cv, note,
-      h("div.pk-cp-row", h("span.pk-cp-lbl", "Word Count:"), wRange, wVal)
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Example Word Count:"), wRange, wVal)
     );
     window.addEventListener("resize", draw, { passive: true });
     setTimeout(draw, 0);
@@ -643,7 +588,6 @@
   }
 
   var builders = {
-    money: buildMoney,
     selling: buildSelling,
     atlas: buildAtlas,
     aegis: buildAegis,

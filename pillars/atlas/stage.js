@@ -5,7 +5,7 @@
 (function () {
   let cols = [];
   const usd = (n) => (n == null ? "" : "$" + Math.round(n).toLocaleString("en-US"));
-  PK.stage({
+  (window.ATLAS_STAGE_MOUNT || PK.stage)({
     label: "Every payday in the next four months, as tall as its take-home (tap one)",
     data() { return window.ATLAS ? window.ATLAS.data() : null; },
     readouts(D) {

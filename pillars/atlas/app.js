@@ -106,7 +106,7 @@
         h("span", null, h("b", null, nice(s.date, { month: "short", day: "numeric", year: "numeric" })), " ", h("span.stat-s", null, `gross ${usd(s.gross, 2)} · take-home ${usd(s.net, 2)}${c.taxRate != null ? ` · ${(c.taxRate * 100).toFixed(1)}% tax` : ""}${s.hours ? ` · ${s.hours} h` : ""}`),
           c.flag ? h("div.stat-s.a-warn", null, `${c.off > 0 ? "+" : "−"}${Math.abs(c.off * 100).toFixed(1)}% from the usual take-home: check overtime, a bonus or a new deduction.`) : null,
           c.unexplained != null && Math.abs(c.unexplained) >= 1 ? h("div.stat-s", null, `${usd(c.unexplained, 2)} not explained by the taxes and pre-tax entered (post-tax deductions, garnishments or a typo).`) : null),
-        h("button.btn.quiet.small", { type: "button", "aria-label": "Remove the stub from " + s.date, onclick: () => { S.remove("stubs", s.id); paint(); } }, "×"));
+        h("button.btn.quiet.small", { type: "button", "aria-label": "Remove the stub from " + s.date, onclick: () => { const keep = { ...s }; S.remove("stubs", s.id); paint(); toast("Stub removed", 6000, () => { const { id, ...rest } = keep; S.add("stubs", rest); paint(); }); } }, "×"));
     }) : [h("p.empty", null, "No stubs yet. Add each one as it comes: the year's totals, the tax rate and any check that differs from the usual show here.")]));
     /* time off */
     const pto = D.pto;
@@ -189,7 +189,10 @@
     }
     const pto0 = S.get("pto", null);
     if (pto0) {
-      if (pto0.hours != null) $("#atc-cur").value = pto0.hours;
+      /* the balance today, with every payday's accrual since it was entered (22 Dec 2026: it started from the balance on the day it
+         was typed in, so a cap months away read as months away long after the hours had built up) */
+      const nowH = P.ptoOn(pto0, S.get("pay", null), today());
+      if (nowH != null) $("#atc-cur").value = nowH; else if (pto0.hours != null) $("#atc-cur").value = pto0.hours;
       if (pto0.accrue != null) $("#atc-acc").value = pto0.accrue;
       if (pto0.cap != null) $("#atc-cap").value = pto0.cap;
     }
