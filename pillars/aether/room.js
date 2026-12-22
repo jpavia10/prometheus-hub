@@ -76,7 +76,7 @@
       /* the sky follows the real twilight at home */
       if (sk.dark > 0) {
         /* night deepens the painting toward blue without washing it grey, and the stars come out over the ridge */
-        g.save(); g.globalCompositeOperation = "multiply"; g.globalAlpha = Math.min(1, sk.dark * 1.25) * S.fade; const gr = g.createLinearGradient(0, 0, 0, S.h); gr.addColorStop(0, "#2a3570"); gr.addColorStop(0.65, "#3a4478"); gr.addColorStop(1, "#262c48"); g.fillStyle = gr; g.fillRect(0, 0, S.w, S.h); g.restore();
+        g.save(); g.globalCompositeOperation = "multiply"; g.globalAlpha = Math.min(0.85, sk.dark * 1.1) * S.fade; const gr = g.createLinearGradient(0, 0, 0, S.h); gr.addColorStop(0, "#3a4890"); gr.addColorStop(0.65, "#4c5896"); gr.addColorStop(1, "#30395e"); g.fillStyle = gr; g.fillRect(0, 0, S.w, S.h); g.restore();
         if (sk.dark > 0.3) { const k = (sk.dark - 0.3) / 0.35; g.save(); g.globalCompositeOperation = "lighter";
           STARS.forEach(([u, v, b, f], i) => { const p = scr(S, [u, v]); if (p[1] < 0 || p[1] > S.h || covered(S, p[0] - 2, p[1] - 2, 4, 4)) return; const tw = S.still ? 1 : 0.6 + 0.4 * Math.sin(t * f + i); g.fillStyle = `rgba(225,232,255,${Math.min(1, k) * b * tw * S.fade})`; g.fillRect(p[0], p[1], b > 0.8 ? 2 : 1.3, b > 0.8 ? 2 : 1.3); });
           g.restore(); }
@@ -110,10 +110,10 @@
         /* its name over the middle of the stretch */
         const mid = seg[Math.floor(seg.length / 2)], label = (a ? short(a) : st.id) + (on ? ` · ${a.status}` : " · not logged");
         g.save(); g.globalAlpha = S.fade; g.font = `500 13px ${SANS}`; const w = g.measureText(label).width + 18, x = clamp(mid[0] - w / 2, 6, S.w - w - 6), y = mid[1] + 14;
-        if (covered(S, x, y, w, 26)) { g.restore(); hidden.push({ st, label, c, on }); return; }   /* never over the headline or the card */
+        if (covered(S, x, y, w, 26) || y < 60 || y + 26 > S.h - 96 || mid[0] < 0 || mid[0] > S.w) { g.restore(); hidden.push({ st, label, c, on }); return; }   /* never over the headline or the card */
         g.fillStyle = "rgba(6,10,18,.74)"; g.beginPath(); g.roundRect(x, y, w, 26, 13); g.fill(); g.fillStyle = on ? `rgb(${c.join(",")})` : "#dfe6f5"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(label, x + 9, y + 13); g.restore();
       });
-      /* a phone puts the road under the headline: its three stretches stand as road signs in the open sky instead, and they tap the same */
+      /* a phone puts the road under the headline (and a wide screen can push a stretch past its edge): its three stretches stand as road signs in the open sky instead, and they tap the same */
       if (hidden.length) {
         let y = Math.max(70, scr(S, uv(0, 430))[1]);
         g.save(); g.globalAlpha = S.fade; g.font = `500 13px ${SANS}`;

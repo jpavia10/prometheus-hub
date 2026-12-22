@@ -93,7 +93,7 @@ body.pk-v2 .ae-out { position: relative; padding-left: 15px; }
 .ae-next { font-size: clamp(20px, 4.6vw, 28px); font-weight: 500; letter-spacing: -.01em; color: var(--ink); }
 .ae-band { position: relative; height: 34px; margin: 16px 0 26px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line), 0 10px 30px -18px var(--ae-day); }
 .ae-now { position: absolute; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; background: #fff; border-radius: 2px; box-shadow: 0 0 12px 2px rgba(255, 255, 255, .55); animation: ae-now 2.8s ease-in-out infinite; }
-.ae-tick { position: absolute; top: 100%; transform: translateX(-50%); margin-top: 5px; font: 11px/1 var(--ae-mono); color: var(--faint); white-space: nowrap; }
+.ae-tick { position: absolute; top: 100%; transform: translateX(-50%); margin-top: 5px; font: 13px/1 var(--ae-mono); color: var(--faint); white-space: nowrap; }
 .ae-events { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .ae-ev { display: grid; gap: 2px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 12px; background: rgba(3, 5, 10, .35); transition: border-color .3s, opacity .3s; }
 .ae-ev b { font: 500 17px/1.2 var(--ae-mono); color: var(--ink); }
@@ -120,3 +120,4 @@ body[data-place] :is(.btn.small, .btn.quiet, #app .tab, #app select, #app input:
 body[data-place] #app input[type=checkbox] { width: 22px; height: 22px; }
 body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
 .ae-stage-frame canvas { display: block; width: 100%; height: 280px; border-radius: 14px; background: radial-gradient(ellipse at 50% 80%, #1b2a3a, #05070c 72%); cursor: pointer; }
+body[data-place] main p.kicker, body[data-place] section:not(.hero) > p.kicker, body[data-place] .glass p.kicker { font-size: 13px; }
