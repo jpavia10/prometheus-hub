@@ -122,7 +122,7 @@
       [p.dwelling, p.contents, p.liability].some((x) => x != null) ? h("p.stat-s", null, [p.dwelling != null ? `dwelling ${usd(p.dwelling)}` : "", p.contents != null ? `personal property ${usd(p.contents)}` : "", p.liability != null ? `liability ${usd(p.liability)}` : ""].filter(Boolean).join(" · ")) : null,
       r ? h("p.stat-s" + (r.days <= 30 ? ".g-warnt" : ""), null, `Renews ${nice(r.date)} · in ${r.days} days · ${r.term}-month term`) : h("p.stat-s", null, "Add the renewal date"),
       p.where ? h("p.stat-s", null, "Declarations: " + p.where) : null,
-      h("div.row-actions", null, h("button.btn.quiet.small", { type: "button", "aria-label": "Remove " + kindName(p), onclick: () => { if (!confirm("Remove " + kindName(p) + "?")) return; S.remove("policies", p.id); if (window.PB) PB.deadlines.unpublish("aegis", p.id); paint(); } }, "Remove")))));
+      h("div.row-actions", null, h("button.btn.quiet.small", { type: "button", onclick: () => renewed(p) }, "Renewed"), h("button.btn.quiet.small", { type: "button", "aria-label": "Remove " + kindName(p), onclick: () => { if (!confirm("Remove " + kindName(p) + "?")) return; S.remove("policies", p.id); if (window.PB) PB.deadlines.unpublish("aegis", p.id); paint(); } }, "Remove")))));
     /* claims */
     const cf = $("#g-claim");
     cf.policy.replaceChildren(h("option", { value: "" }, "not listed"), ...D.policies.map((p) => h("option", { value: p.id }, kindName(p))));
@@ -132,7 +132,7 @@
         h("span.row-actions", null,
           h("select", { "aria-label": "State of the claim " + c.what, onchange: (e) => { const st = e.target.value; const patch = { status: st }; if (st === "paid" && c.paid == null) { const v = prompt("Amount paid ($):", c.amount ?? ""); if (v !== null) patch.paid = num(v); } S.update("claims", c.id, patch); paint(); } },
             ...STATUS.map((s) => h("option", s === c.status ? { selected: true } : null, s))),
-          h("button.btn.quiet.small", { type: "button", "aria-label": "Remove the claim " + c.what, onclick: () => { S.remove("claims", c.id); paint(); } }, "×"))); })
+          h("button.btn.quiet.small", { type: "button", "aria-label": "Remove the claim " + c.what, onclick: () => { const keep = { ...c }; S.remove("claims", c.id); paint(); toast("Claim removed", 6000, () => { const { id, ...rest } = keep; S.add("claims", rest); paint(); }); } }, "×"))); })
       : [h("p.empty", null, "No claims. When one is filed, log it here and move it along to paid.")]));
     /* warranties */
     put($("#g-war"), ...(D.war.length ? D.war.map((w) => h("div.kv" + (w.days < 0 ? ".g-past" : ""), null,
@@ -147,6 +147,28 @@
       h("p.sub", null, "Shared on this device only: totals, the next renewal, the contents cover and its gap, the largest deductible, open claims. Insurers, limits and claims stay here."));
     homeFields();
   }
+  /* Renewed (22 Dec 2026): a policy could not be changed once added, so the new premium and deductible a renewal brings meant
+     removing the policy and typing it all in again (its links to Hearth's items went with it). Renewed takes the new premium,
+     deductible and renewal date in place and keeps the old premium in the policy's own history. */
+  function renewed(p) {
+    const t = today(), r = C.nextRenewal(p, t), next = r ? C.addMonths(r.date, r.term) : C.addMonths(t, +p.term === 6 ? 6 : 12);
+    const dialog = h("dialog.g-dialog", { "aria-label": "Renewed" }), status = h("p.stat-s", { role: "status" });
+    const prem = h("input", { type: "number", min: "0", step: "0.01", inputmode: "decimal", required: true, value: p.premium ?? "" }), ded = h("input", { type: "number", min: "0", step: "1", inputmode: "decimal", value: p.deductible ?? "" }), ren = h("input", { type: "date", required: true, value: next });
+    const form = h("form.form", null, h("label.f", null, `Premium $ (${BILLED[p.every] || "as billed"})`, prem), h("label.f", null, "Deductible $", ded), h("label.f", null, "Next renewal", ren), h("button.btn", { type: "submit" }, "Save"), h("button.btn.quiet", { type: "button", onclick: () => dialog.close() }, "Cancel"));
+    form.onsubmit = (e) => {
+      e.preventDefault(); const np = num(prem.value);
+      if (np == null || np < 0) { status.textContent = "Enter the new premium."; return; }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(ren.value) || ren.value <= t) { status.textContent = "The next renewal is a date after today."; return; }
+      const prev = { premium: p.premium, deductible: p.deductible, renews: p.renews, history: p.history };
+      S.update("policies", p.id, { premium: np, deductible: num(ded.value), renews: ren.value, history: [...(Array.isArray(p.history) ? p.history : []), { premium: p.premium, deductible: p.deductible, until: r ? r.date : t }].slice(-20) });
+      dialog.close(); paint();
+      const was = num(p.premium), ch = was != null && was > 0 ? Math.round(((np - was) / was) * 1000) / 10 : null;
+      toast(`Renewed${ch != null && ch !== 0 ? `: premium ${ch > 0 ? "up" : "down"} ${Math.abs(ch)}%` : ""}`, 6000, () => { S.update("policies", p.id, prev); paint(); });
+    };
+    dialog.append(h("h2", null, "Renewed: " + kindName(p)), h("p.stat-s", null, `Was ${usd(p.premium, 2)} ${BILLED[p.every] || ""}${p.deductible != null ? `, deductible ${usd(p.deductible)}` : ""}. Enter what the renewal notice says.`), status, form);
+    document.body.append(dialog); dialog.addEventListener("close", () => dialog.remove(), { once: true }); dialog.showModal(); try { prem.focus(); } catch (_) {}
+  }
+  window.AEGIS.renewed = (id) => { const p = S.list("policies").find((x) => x.id === id); if (p) renewed(p); };
   function homeFields() { const f = $("#g-pol"), on = ["home", "renters", "condo"].includes(f.kind.value); f.querySelectorAll("[data-home]").forEach((x) => { x.hidden = !on; }); f.dwelling.closest("label").hidden = !(on && f.kind.value !== "renters"); }
   $("#g-pol").kind.addEventListener("change", homeFields);
   $("#g-pol").addEventListener("submit", (e) => {

@@ -6,7 +6,7 @@
   let bands = [];
   const usd = (n) => (n == null ? "—" : "$" + Math.round(n).toLocaleString("en-US"));
   const KIND = { home: "Home", renters: "Renters", condo: "Condo", auto: "Auto", motorcycle: "Motorcycle", umbrella: "Umbrella", health: "Health", dental: "Dental", vision: "Vision", life: "Life", disability: "Disability", pet: "Pet", travel: "Travel", other: "Other" };
-  PK.stage({
+  (window.AEGIS_STAGE_MOUNT || PK.stage)({
     label: "Every policy as a band across the shield, lit toward its renewal (tap one), and the house's contents against the cover",
     data() { return window.AEGIS ? window.AEGIS.data() : null; },
     readouts(D) {
