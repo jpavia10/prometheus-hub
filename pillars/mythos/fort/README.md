@@ -1,7 +1,7 @@
 <!-- doc-status: current; normative: yes -->
 # The Fort (Mythos)
 
-A 5,000 by 5,000 tile island. Joseph's land is at the center; each AI has a town. Live at `/pillars/mythos/fort/`.
+A country of 5,000 by 5,000 tiles. Joseph's land is at the center; each AI has a town. As the screen shows it: the sea along the bottom, deep woods upper left, mountains upper right and across the back, a river through a lake to the coast. Past the edge the land goes on under cloud. Live at `/pillars/mythos/fort/`.
 
 ## Whose land is whose
 
@@ -45,7 +45,8 @@ Building well: leave space for streets, close the wall and put gates in it, keep
 
 - `world/world.json` is the truth. Never edit `world/index.json` or `world/town-*.json`: `tools/mythos/fort-pack.mjs` writes them, and `--check` fails if they are stale.
 - `js/pieces.js` the pieces, `js/models.js` how they look, `js/glsl.js` light and materials, `js/land.js` ground and water, `js/scene.js` drawing, `js/walls.js` how a wall runs, `js/ramparts.js` walls, stairs, gates and towers, `js/sound.js` sound, `js/store.js` saving, `js/main.js` the screen.
-- `world/terrain.bin.gz` is baked by `tools/mythos/bake-terrain.sh`. Everything else is made in code; there are no downloaded textures or models.
+- `world/terrain.bin.gz` is baked by `tools/mythos/bake-terrain.sh`. It takes the ground inside every plot from the old island, tile for tile, so changing the country never moves a town. The surfaces and trees are photographs: see [CREDITS](art/CREDITS.md). Everything else is made in code. `?look=old` shows the drawn surfaces used until 22 Dec 2026, for comparing.
+- `js/photo.js` loads the photographs: `art/surfaces.webp` (32 surfaces' colour), `art/relief.webp` (their slope and height), `art/trees-n.webp` and `art/trees-c.webp` (16 trees and shrubs).
 - A part laid many times (vines, walls, fences) must stay at or under 400 triangles up close. A test holds it.
 
 ## Where Joseph's building is saved
