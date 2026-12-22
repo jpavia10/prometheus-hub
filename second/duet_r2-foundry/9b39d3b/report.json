@@ -1,0 +1,103 @@
+{
+ "taken": "2026-12-22T20:57:01Z",
+ "pillars": {
+  "foundry": {
+   "load_s": 0.47,
+   "first": {
+    "url": "/pillars/foundry/",
+    "y": 0,
+    "pageScreens": 4.4,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The wall",
+     "Look it up"
+    ],
+    "tabs": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07",
+     "08",
+     "09",
+     "10",
+     "11",
+     "Where things stand",
+     "On the bench",
+     "Wall",
+     "Start from scratch",
+     "What didn't work",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "Start the build",
+   "goldTitle": "Modular self-expanding conveyor system on trailers",
+   "land": {
+    "url": "/pillars/foundry/",
+    "y": 546,
+    "pageScreens": 4.9,
+    "cover": 53,
+    "topEl": "p.place-sub \"Started: Modular self-expanding conveyor system on\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "On the bench",
+     "The wall",
+     "Look it up"
+    ],
+    "tabs": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07",
+     "08",
+     "09",
+     "10",
+     "11",
+     "Where things stand",
+     "On the bench",
+     "Wall",
+     "Start from scratch",
+     "What didn't work",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": [
+     [
+      "button",
+      64,
+      36,
+      "Undo"
+     ]
+    ]
+   },
+   "errors": []
+  }
+ }
+}
