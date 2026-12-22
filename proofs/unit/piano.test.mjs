@@ -17,7 +17,7 @@ test("PIANO_MUSIC preserves backward-compatible exports: NAMES, QUALITIES, chord
   assert.deepEqual(M.NAMES, ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]);
   assert.deepEqual(
     Object.keys(M.QUALITIES).sort(),
-    ["maj7", "maj9", "6", "m7", "m9", "m7b5", "7", "9", "13", "dim7"].sort()
+    ["maj7", "maj9", "6", "m7", "m9", "m7b5", "7", "9", "13", "dim7", "m6", "mmaj7"].sort()
   );
   assert.deepEqual(M.PATTERN, { steps: 16, bass: { 0: 0, 8: 1 }, stabs: [0, 3, 6, 10, 12] });
 
