@@ -58,7 +58,8 @@
   const keptKeys = () => new Set(S.list("notes").filter((n) => n && n.url).map((n) => n.url));
   function fresh(subjectId) {
     const gone = new Set(S.get("dismissed", [])), kept = keptKeys();
-    return signals().filter((x) => (!subjectId || x.subject === subjectId) && !gone.has(keyOf(x)) && !(x.url && kept.has(x.url)));
+    const seen = new Set();   /* one story found under two subjects shows once */
+    return signals().filter((x) => (!subjectId || x.subject === subjectId) && !gone.has(keyOf(x)) && !(x.url && kept.has(x.url)) && !seen.has(keyOf(x)) && seen.add(keyOf(x)));
   }
   function keep(x) {
     if (!x || !x.title) return null;
@@ -220,7 +221,7 @@
     const t = new Date(iso).getTime();
     if (!Number.isFinite(t)) return "unknown time";
     const m = Math.max(0, Math.round((Date.now() - t) / 6e4));
-    return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago";
+    return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago";
   };
 
   /* The Dome chart (design, 2026-11-14): the same palette and sky geometry as stage.js, drawn as a precise

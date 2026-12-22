@@ -11,7 +11,7 @@
   const uv = (x, y) => [x / W, y / HT], clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const reveal = (sel) => { const el = document.querySelector(sel); if (!el) return; if (PK.reveal) PK.reveal(el); else el.scrollIntoView({ block: "start" }); };
-  const ago = (iso) => { const t = new Date(iso).getTime(); if (!Number.isFinite(t)) return ""; const m = Math.max(0, Math.round((Date.now() - t) / 6e4)); return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
+  const ago = (iso) => { const t = new Date(iso).getTime(); if (!Number.isFinite(t)) return ""; const m = Math.max(0, Math.round((Date.now() - t) / 6e4)); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
 
   /* ---------- the telescope and the dome (painting px, traced 22 Dec 2026 on world_observatory.webp) ---------- */
   const MOUTH = uv(597, 642), DOME = [uv(450, 640), uv(1035, 640), uv(1035, 1040), uv(450, 1040)];
@@ -21,6 +21,7 @@
     return Array.from({ length: n }, (_, i) => { const a = Math.PI * (0.88 - 0.76 * (n === 1 ? 0.5 : i / (n - 1))), r = i % 2 ? 360 : 290; return uv(597 + Math.cos(a) * r * 1.05, 642 - Math.sin(a) * r); });
   }
   const scr = (S, p) => S.at(p[0], p[1]);
+  const pts = (n) => (n ? ` · ${n} point${n === 1 ? "" : "s"}` : "");
   const inside = (x, y, Q) => { let c = false; for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) { const a = Q[i], b = Q[j]; if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
 
   /* ---------- what each subject has from the last scan ---------- */
@@ -99,7 +100,7 @@
     const left = O.fresh(s ? s.id : null), h0 = left[0], hs = s ? heads(D, s.id) : D.signals;
     if (h0 && !stale) {
       const sub0 = subs.find((x) => x.id === h0.subject);
-      return { kicker: `${s ? s.name : sub0 ? sub0.name : "Headline"} · ${left.length} to look through${s ? "" : ` · scanned ${ago(D.scanned)}`}`, title: h0.title, sub: `${h0.source}${h0.at ? ", " + ago(h0.at) : ""}${h0.points ? " · " + h0.points + " points" : ""}. Not checked: keep it in your notes, or let it go.${fail}`,
+      return { kicker: `${s ? s.name : sub0 ? sub0.name : "Headline"} · ${left.length} to look through${s ? "" : ` · scanned ${ago(D.scanned)}`}`, title: h0.title, sub: `${h0.source}${h0.at ? ", " + ago(h0.at) : ""}${pts(h0.points)}. Not checked: keep it in your notes, or let it go.${fail}`,
         action: "Keep it", go: () => act("keep", h0), also: { label: "Let it go", go: () => act("dismiss", h0) } };
     }
     if (s && !hs.length) return { kicker: `${s.name} · ${s.ideas ? s.ideas + " of your ideas" : "added by you"}`, title: "No headlines on it in the last scan", sub: `Scanned ${ago(D.scanned)}.${fail}`, action: scanAct.label, go: scanAct.go, also: { label: "Write a note on it", go: () => { const f = document.getElementById("o-note"); if (f) f.subject.value = s.id; reveal("#o-note"); } } };
@@ -140,15 +141,15 @@
       return H("article.ob-row", { style: `--sc:${COL[i % COL.length]}` },
         H("p.ob-row-k", null, H("i", { "aria-hidden": "true" }), name(x.subject)),
         /^https?:\/\//.test(x.url || "") ? H("a.ob-row-t", { href: x.url, target: "_blank", rel: "noopener" }, x.title) : H("span.ob-row-t", null, x.title),
-        H("p.ob-row-m", null, `${x.source || "Hacker News"}${x.at ? " · " + ago(x.at) : ""}${x.points ? " · " + x.points + " points" : ""}`),
-        H("div.ob-row-acts", null, H("button.ob-btn.keep", { type: "button", onclick: () => act("keep", x) }, "Keep"), H("button.ob-btn", { type: "button", onclick: () => act("dismiss", x) }, "Let go"))); });
+        H("div.ob-row-f", null, H("p.ob-row-m", null, `${x.source || "Hacker News"}${x.at ? " · " + ago(x.at) : ""}${pts(x.points)}`),
+          H("div.ob-row-acts", null, H("button.ob-btn.keep", { type: "button", onclick: () => act("keep", x) }, "Keep"), H("button.ob-btn", { type: "button", onclick: () => act("dismiss", x) }, "Let go")))); });
     const more = !logAll && left.length > PAGE ? H("button.ob-btn.ob-more", { type: "button", onclick: () => { logAll = true; paintLog(); } }, `Show ${left.length - PAGE} more`) : null;
     const saidEl = said ? H("p.ob-said", { role: "status" }, H("span", null, said.text), said.undo ? H("button.ob-btn", { type: "button", onclick: said.undo }, "Undo") : null) : null;
     const inp = H("input", { name: "name", required: true, maxlength: "60", placeholder: "A word or two", "aria-label": "A new subject to watch" });
     const add = H("form.ob-add", { id: "ob-log-add", onsubmit: (e) => { e.preventDefault(); const a = O.addSubject(inp.value); if (!a) return;
         said = { text: `Now watching ${a.subject.name}: it's a star in the sky. Scan to bring in its headlines.`, undo: () => { a.undo(); said = { text: "Put back as it was." }; paintLog(); if (PL) PL.refresh(); } }; paintLog(); if (PL) PL.refresh(); } },
       H("label", null, "Watch another subject", inp), H("button.ob-btn", { type: "submit" }, "Watch it"));
-    log.replaceChildren(head, H("p.ob-line", null, line), saidEl, chips, ...rows, more, add);
+    log.replaceChildren(...[head, H("p.ob-line", null, line), saidEl, chips, ...rows, more, add].filter(Boolean));
   }
 
   /* ---------- the shelves ---------- */

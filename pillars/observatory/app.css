@@ -93,7 +93,7 @@ body[data-place] .o-sig { align-items: center; gap: 10px; }
 a.ob-row-t:hover, a.ob-row-t:focus-visible { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--p-gold); }
 .ob-row-m { margin: 4px 0 0; font-size: 13.5px; color: var(--p-soft); }
 .ob-row-acts { display: flex; gap: 10px; margin-top: 10px; }
-.ob-row-acts .ob-btn { min-width: 96px; }
+
 .ob-more { display: block; width: 100%; margin-top: 12px; }
 .ob-said, .o-said { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; padding: 8px 8px 8px 14px; border-radius: 12px; border: 1px solid var(--p-rim); background: rgba(244, 212, 148, .08); font-size: 15px; line-height: 1.4; color: var(--p-cream); }
 .o-said button { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--p-rim-2); background: transparent; color: var(--p-cream); font: 600 15px var(--sans, system-ui); cursor: pointer; }
@@ -108,3 +108,7 @@ a.ob-row-t:hover, a.ob-row-t:focus-visible { text-decoration: underline; text-un
 .o-fore-score { margin: 6px 0 12px; font-size: 14px; }
 .o-fore-list { margin-top: 10px; display: grid; gap: 6px; }
 body .kv.o-fore-row { flex-wrap: wrap; gap: 8px; }
+.ob-row-f { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 6px; }
+.ob-row-f .ob-row-m { margin: 0; }
+.ob-row-f .ob-row-acts { margin: 0; margin-left: auto; }
+.ob-row-acts .ob-btn { min-width: 0; padding: 0 14px; }
