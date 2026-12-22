@@ -1,0 +1,46 @@
+/* Dionysia's films (21 Dec 2026). One is this hub's own. The rest are kept by Wikimedia Commons and come from there only when chosen:
+   `file` is the file's name on Commons (its page is the source and states its licence); its address follows from the name, as Commons
+   lays it out (the MD5 of the name). A smaller copy that Commons makes is asked for first, then the original.
+   Rights: films published before 1931 are in the public domain in the United States; the Blender Studio films are CC BY, credited here;
+   NASA's are public domain. Lengths are approximate (versions differ); the player shows the real one. FILMS-1 in proofs/run.py asks for
+   every address from a machine with an open network. */
+(function (root, make) { const l = make(); if (typeof module === "object" && module.exports) module.exports = l; else root.DIONYSIA_FILMS = l; })(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+  const PD = "Public domain", BY = "CC BY, Blender Foundation | Blender Studio";
+  const L = [
+    { id: "oneweek", file: "One_Week_(1920).webm", title: "One Week", year: 1920, by: "Buster Keaton", mins: 25, kind: "laugh", tonight: 1, art: "house", tone: ["#4a3a24", "#120f0c"], why: "Newlyweds build a house from a kit. Someone has renumbered the boxes. About" },
+    { id: "sherlockjr", file: "Sherlock_Jr.(1924).webm", title: "Sherlock Jr.", year: 1924, by: "Buster Keaton", mins: 45, kind: "laugh", tonight: 1, art: "hat", tone: ["#2c3b4c", "#0b1118"], why: "A projectionist dreams himself into the film. Still nobody knows how he did it. About" },
+    { id: "safetylast", file: "Safety_Last_(1923).webm", title: "Safety Last!", year: 1923, by: "Harold Lloyd", mins: 73, kind: "laugh", tonight: 1, art: "clock", tone: ["#3d2b3f", "#100c14"], why: "The one with the clock. About" },
+    { id: "thekid", file: "The_Kid_(1921).webm", title: "The Kid", year: 1921, by: "Charlie Chaplin", mins: 60, kind: "laugh", tonight: 1, art: "hat", tone: ["#503425", "#140d0a"], why: "A tramp finds a baby and keeps him. Funny, then it isn't, then it is. About" },
+    { id: "general", file: "The_General_1926_720p.webm", title: "The General", year: 1926, by: "Buster Keaton", mins: 78, kind: "laugh", tonight: 1, art: "train", tone: ["#2e4038", "#0a110e"], why: "A man, his locomotive and a whole army after both. Every stunt is real. About" },
+    { id: "cops", file: "Cops_(1922).webm", title: "Cops", year: 1922, by: "Buster Keaton", mins: 18, kind: "laugh", art: "hat", tone: ["#33405e", "#0b0f1a"], why: "One small mistake, then every policeman in the city. About" },
+    { id: "steamboat", file: "Steamboat_Bill_Jr._(1928).webm", title: "Steamboat Bill, Jr.", year: 1928, by: "Buster Keaton", mins: 70, kind: "laugh", art: "house", tone: ["#294657", "#0a1218"], why: "Wait for the storm, and the wall that falls. About" },
+    { id: "immigrant", file: "The_Immigrant_(1917).webm", title: "The Immigrant", year: 1917, by: "Charlie Chaplin", mins: 24, kind: "laugh", art: "hat", tone: ["#45422c", "#11110b"], why: "A rolling ship, a restaurant bill and no money. About" },
+    { id: "moon", file: "Le_Voyage_dans_la_Lune_(1902).webm", title: "A Trip to the Moon", year: 1902, by: "Georges Méliès", mins: 13, kind: "wonder", tonight: 1, art: "moon", tone: ["#27345a", "#090d1a"], why: "The first great journey into space, made with paint and plywood. About" },
+    { id: "train", file: "The_Great_Train_Robbery_(1903).webm", title: "The Great Train Robbery", year: 1903, by: "Edwin S. Porter", mins: 12, kind: "wonder", art: "train", tone: ["#573c22", "#150e08"], why: "The first Western. Mind the last shot. About" },
+    { id: "nemo", file: "Winsor_McCay,_the_Famous_Cartoonist_of_the_N.Y._Herald_and_His_Moving_Comics_-_Little_Nemo_(1911).webm", title: "Little Nemo", year: 1911, by: "Winsor McCay", mins: 11, kind: "wonder", art: "mask", tone: ["#5a2f3c", "#150b10"], why: "A man bets he can make four thousand drawings move. About" },
+    { id: "lostworld", file: "The_Lost_World_(1925).webm", title: "The Lost World", year: 1925, by: "Harry O. Hoyt", mins: 90, kind: "wonder", art: "dino", tone: ["#2c4a34", "#0a120d"], why: "Dinosaurs, eight years before Kong, moved by hand. About" },
+    { id: "bunny", file: "Big_Buck_Bunny_alt.webm", title: "Big Buck Bunny", year: 2008, by: "Blender Foundation", mins: 10, kind: "kids", tonight: 1, art: "rabbit", tone: ["#42652f", "#0d160a"], lic: BY, why: "A very large rabbit has had enough. Ten minutes that work every time. About" },
+    { id: "spring", file: "Spring_-_Blender_Open_Movie.webm", title: "Spring", year: 2019, by: "Blender Studio", mins: 8, kind: "kids", art: "flame", tone: ["#2f5a55", "#0a1615"], lic: BY, why: "A shepherd girl and her dog wake the season. No words needed. About" },
+    { id: "gertie", file: "Winsor_McCay_(1914)Gertie_the_Dinosaur.webm", title: "Gertie the Dinosaur", year: 1914, by: "Winsor McCay", mins: 12, kind: "kids", art: "dino", tone: ["#4b4a2c", "#12120a"], why: "The first cartoon star. She's shy. About" },
+    { id: "felix", file: "Feline_Follies_(1919).webm", title: "Feline Follies", year: 1919, by: "Otto Messmer", mins: 5, kind: "kids", art: "cat", tone: ["#383a52", "#0d0e16"], why: "A black cat goes courting, before he was famous. About" },
+    { id: "nosferatu", file: "Nosferatu_(1922).webm", title: "Nosferatu", year: 1922, by: "F. W. Murnau", mins: 94, kind: "dark", art: "shadow", tone: ["#26303a", "#07090d"], why: "Still the best use of a staircase. About" },
+    { id: "caligari", file: "The_Cabinet_of_Dr._Caligari_(1920).webm", title: "The Cabinet of Dr. Caligari", year: 1920, by: "Robert Wiene", mins: 75, kind: "dark", art: "spiral", tone: ["#43303a", "#0f0a0e"], why: "A fairground, a sleepwalker, and not one straight line. About" },
+    { id: "phantom", file: "The_Phantom_of_the_Opera_(1925).webm", title: "The Phantom of the Opera", year: 1925, by: "Rupert Julian", mins: 95, kind: "dark", art: "mask", tone: ["#5b1f26", "#150709"], why: "He plays the organ. Don't look at his face. About" },
+    { id: "sintel", file: "Sintel_movie_4K.webm", title: "Sintel", year: 2010, by: "Blender Foundation", mins: 15, kind: "dark", art: "dragon", tone: ["#4c4436", "#12100c"], lic: BY, why: "A girl looks for the dragon she raised. Not for the smallest. About" },
+    { id: "tears", file: "Tears_of_Steel_1080p.webm", title: "Tears of Steel", year: 2012, by: "Blender Foundation", mins: 12, kind: "space", art: "gate", tone: ["#24445a", "#081018"], lic: BY, why: "Amsterdam, robots, and an old argument. About" },
+    { id: "cosmos", file: "Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm", title: "Cosmos Laundromat", year: 2015, by: "Blender Studio", mins: 12, kind: "space", art: "spiral", tone: ["#355049", "#0b1211"], lic: BY, why: "A sad sheep is offered every life there is. About" },
+    { id: "eagle", file: "The_Eagle_Has_Landed_-_The_Flight_of_Apollo_11.webm", title: "The Eagle Has Landed", year: 1969, by: "NASA", mins: 28, kind: "space", tonight: 1, art: "rocket", tone: ["#1f3352", "#070c16"], why: "NASA's own film of the first landing, made that same year. About" },
+    { id: "opening", src: ["../../art/intro/intro-16x9.mp4"], page: "../../", title: "The city wakes", year: 2026, by: "Prometheus", mins: 0.25, ratio: 1.78, kind: "wonder", art: "city", tone: ["#37295a", "#0c0a18"], lic: "This hub's own", why: "The opening, on a proper screen." },
+  ];
+  /* where Commons keeps a file: the first one and two characters of the MD5 of its name (RFC 1321, written out here because a browser has none) */
+  function md5(s) {
+    const b = [...new TextEncoder().encode(s)], n = b.length, K = Array.from({ length: 64 }, (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0), R = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21]; b.push(128); while (b.length % 64 !== 56) b.push(0); for (let i = 0; i < 8; i++) b.push(Math.floor(n * 8 / Math.pow(2, 8 * i)) & 255);
+    let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+    for (let o = 0; o < b.length; o += 64) { const M = Array.from({ length: 16 }, (_, i) => b[o + i * 4] | b[o + i * 4 + 1] << 8 | b[o + i * 4 + 2] << 16 | b[o + i * 4 + 3] << 24); let A = a0, B = b0, C = c0, D = d0; for (let i = 0; i < 64; i++) { let F, g; if (i < 16) { F = B & C | ~B & D; g = i; } else if (i < 32) { F = D & B | ~D & C; g = (5 * i + 1) % 16; } else if (i < 48) { F = B ^ C ^ D; g = (3 * i + 5) % 16; } else { F = C ^ (B | ~D); g = 7 * i % 16; } F = F + A + K[i] + M[g] | 0; A = D; D = C; C = B; const r = R[(i >> 4) * 4 + i % 4]; B = B + (F << r | F >>> 32 - r) | 0; } a0 = a0 + A | 0; b0 = b0 + B | 0; c0 = c0 + C | 0; d0 = d0 + D | 0; }
+    return [a0, b0, c0, d0].map((x) => [0, 8, 16, 24].map((k) => (x >>> k & 255).toString(16).padStart(2, "0")).join("")).join("");
+  }
+  const HOST = "https://upload.wikimedia.org/wikipedia/commons/";
+  const list = L.map((f) => { if (f.src) return f; const m = md5(f.file), e = encodeURIComponent(f.file), p = `${m[0]}/${m.slice(0, 2)}/${e}`; return { ratio: 4 / 3, lic: PD, ...f, src: [`${HOST}transcoded/${p}/${e}.480p.vp9.webm`, `${HOST}${p}`], page: "https://commons.wikimedia.org/wiki/File:" + e }; });
+  list.md5 = md5; return list;
+});

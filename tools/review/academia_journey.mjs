@@ -123,6 +123,31 @@ async function run(vp, tag) {
   step(tag + ": errors", errors);
   await browser.close();
 }
+/* Every lesson on a clean device (21 Dec 2026): from its shelf item, and the first one from the gold button, with pictures.js held back so
+   it lands after the lesson player (the order that once left an empty panel); its first question is answered and accepted. */
+async function lessons() {
+  const browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: 384, height: 832 }, hasTouch: true, isMobile: true, reducedMotion: "reduce", serviceWorkers: "block" }), page = await ctx.newPage(), errors = [], bad = [];
+  page.on("pageerror", (e) => errors.push(String(e))); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  await page.route("**/academia/pictures.js", async (r) => { await new Promise((ok) => setTimeout(ok, 500)); await r.continue(); });
+  await page.goto(BASE + "pillars/academia/", { waitUntil: "load" }); const ids = await page.evaluate(() => ACADEMIA_LESSONS.map((l) => l.id)); let done = 0;
+  for (const id of ["", ...ids]) {
+    await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await page.goto("about:blank"); await page.goto(BASE + "pillars/academia/", { waitUntil: "load" });
+    const b = page.locator(id ? `.place-shelves [data-item$="/${id}"]` : ".place-now .place-go").first(); await b.scrollIntoViewIfNeeded(); await b.click(); const name = id || "Start";
+    try {
+      await page.waitForSelector(".ac-sheet .ac-teach", { timeout: 8000 }); const pics = await page.evaluate((k) => { const L = ACADEMIA.have(k || ACADEMIA_LEARN.sit.lesson); return [!!L.intro[0].pic, !!document.querySelector(".ac-pic svg > *")]; }, id); if (pics[0] !== pics[1]) bad.push(name + ": no picture");
+      while (await page.locator(".ac-teach").count()) await page.click(".ac-next");
+      const c = await page.evaluate(() => { const q = ACADEMIA_LEARN.sit.queue[0]; return ACADEMIA.have(q.split(":")[0]).byId[q]; });
+      if ((await page.locator("#ac-q").innerText()) !== c.q) bad.push(name + ": wrong question");
+      if (c.t === "choose") await page.evaluate((a) => [...document.querySelectorAll(".ac-choice")].find((x) => x.textContent === a).click(), c.a);
+      else if (c.t === "type") { await page.fill(".ac-type", c.a[0]); await page.click(".ac-checkit"); }
+      else if (c.t === "tap") { await page.locator(`.hit[data-p="${c.a[0]}"]`).focus(); await page.keyboard.press("Enter"); }
+      else { for (const x of c.t === "order" ? c.a : c.a.map((p) => p[1])) await page.evaluate((t) => [...document.querySelectorAll(".ac-chip")].find((e) => e.textContent === t).click(), x); await page.click(".ac-checkit"); }
+      await page.waitForSelector(".ac-told.ok", { timeout: 4000 }); done++;
+    } catch (e) { bad.push(name + ": " + String(e).split("\n")[0].slice(0, 120)); }
+  }
+  step("lessons: opened and answered on a clean device", { opened: ids.length + 1, answered: done, bad, errors: errors.slice(0, 4) }); await browser.close(); if (bad.length || errors.length) process.exitCode = 1;
+}
+await lessons();
 await run({ width: 390, height: 844 }, "phone");
 await run({ width: 1366, height: 900 }, "desktop");
 writeFileSync(OUT + "/journey.json", JSON.stringify(log, null, 1));

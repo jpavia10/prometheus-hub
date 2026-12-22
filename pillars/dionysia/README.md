@@ -2,6 +2,14 @@
 
 Live since 17 Dec 2026 (V4.2, FX-20261216-CLAUDE-JOURNEYS). Permanent address: `pillars/dionysia/`.
 
+**A place since 21 Dec 2026** ([the layout](../../docs/architecture/PLACE.md)). Films play on the painted stage's own curtain (`stage.js`):
+the cloth stirs under a finger, the house lights go down, the picture's light falls on the boards; one tap fills the screen.
+
+- **Ready to watch** (`films.js`): silent comedies, the first animations, early science fiction and horror, the Blender Studio's free films
+  and NASA's own film of Apollo 11, kept by Wikimedia Commons and fetched only when chosen, plus this hub's opening. Each remembers where
+  you stopped (`prometheus.dionysia.films`). Proof FILMS-1 asks for every address.
+- **His own videos**, as first shipped, below.
+
 **First workflow:** curate a program, play an owner-selected local clip and recover the playhead.
 
 - **Open videos** (`#open`): MP4, WebM or MOV from this device. Each is kept in this browser (IndexedDB `prometheus-dionysia`)

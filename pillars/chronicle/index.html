@@ -6,18 +6,19 @@
   <style>html,body{background:#05070e}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Chronicle · Life story</title>
-  <meta name="description" content="Chronicle, a pillar of Prometheus Hub: private, dated memories of your own life, each resting on records you already keep, found again by decade and year.">
+  <meta name="description" content="Chronicle, a pillar of Prometheus Hub: the people before you, the places you have been and what is still to come, in one book you can add to.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#05070e">
+  <meta name="theme-color" content="#09131b">
   <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
   <link rel="preload" href="../../deck/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../art/worlds/world_chronicle.webp" as="image">
   <link rel="stylesheet" href="../../kit/prometheus.css">
+  <link rel="stylesheet" href="../../kit/place.css">
   <link rel="stylesheet" href="app.css">
 </head>
-<body data-pillar="chronicle">
-  <canvas id="field" aria-hidden="true"></canvas>
+<body data-pillar="chronicle" data-place data-focus="0.53" data-band="0.41">
   <div class="veil" aria-hidden="true"></div>
   <div class="shell">
     <header class="bar">
@@ -28,10 +29,12 @@
     </header>
     <section class="hero">
       <p class="kicker">Chronicle · the stair of hours · Old Town</p>
-      <h1>Your own story, <em>dated and resting on what you kept.</em></h1>
-      <p class="lede">Write a memory with when it happened, as exactly as you know it: a day, a month, a year, about a year, a decade. Attach the records it rests on from the rest of Prometheus. Find it again by decade and year. It stays private in this browser.</p>
+      <h1>Your story so far</h1>
+      <p class="lede">Touch a window and the book below opens there: the people before you, your own life, or what is still to come. The trips, family stories and dates are read from where they already live in this hub. What you write yourself is private: it stays in this browser and nothing else here can see it.</p>
     </section>
     <section class="pk-stage" data-stage-slot aria-hidden="true"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <section class="place-now" data-place-now aria-label="Next"></section>
+    <section class="place-shelves" data-place-shelves aria-label="The shelves"></section>
     <main id="app"></main>
     <footer class="foot">
       <span>Private: kept only in this browser, never searched or published by the hub. Sources are read where they live, never copied.</span>
@@ -42,10 +45,14 @@
   </div>
   <script src="../../kit/kit.js"></script>
   <script src="../../kit/bus.js"></script>
+  <script src="../../kit/stage.js"></script>
+  <script src="../../kit/place.js"></script>
   <script src="../../kit/records.js"></script>
+  <script src="links/index.js"></script>
   <script src="memories.js"></script>
   <script src="app.js"></script>
-  <script src="../../kit/stage.js"></script>
+  <script src="reader.js"></script>
+  <script src="shelf.js"></script>
   <script src="stage.js"></script>
 </body>
 </html>

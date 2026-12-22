@@ -3,7 +3,7 @@
    Pictures, fonts, sounds and models (2026-11-25, c9, the phone pass): from their own cache at once, refreshed behind for next time.
    That cache outlives builds (its name does not start "prometheus-hub-"), so a new build no longer re-downloads every painting, and on a
    phone a page no longer waits on the network for its font and its painting (the late font was reflowing the text). */
-var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-sharedworld1-swguard1-r9finder1-aether1-return-clock1-living5-v42a-table33-motion1-workspaces1-sky1-vaultstock1-full8k1-journeys1-kinload1-archive1-calliope1-desk1-iris1-academia1-archimedes1-elysium1-dionysia1-orpheus1-aesthetica1-daedalus1-ambrosia1-demeter1-artemis1-chronicle1-roomback1-savedata1-tasks1-privacyhonesty1-splash2-lag1-lights2-ptx1-athenaeum2-sky1-ptxroom1-astra4live1-astra4public2-sharpdoor1-film2-roomlights1-tiles1-roomentry1-flightguard1-fort3-places2";
+var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-sharedworld1-swguard1-r9finder1-aether1-return-clock1-living5-v42a-table33-motion1-workspaces1-sky1-vaultstock1-full8k1-journeys1-kinload1-archive1-calliope1-desk1-iris1-academia1-archimedes1-elysium1-dionysia1-orpheus1-aesthetica1-daedalus1-ambrosia1-demeter1-artemis1-chronicle1-roomback1-savedata1-tasks1-privacyhonesty1-splash2-lag1-lights2-ptx1-athenaeum2-sky1-ptxroom1-astra4live1-astra4public2-sharpdoor1-film2-roomlights1-tiles1-roomentry1-flightguard1-fort3-places3";
 var MEDIA = "prometheus-media-v1", MEDIA_RE = /\.(webp|png|jpe?g|gif|svg|woff2?|webm|m4a|mp3|glb)$/i;
 /* D5 precache safety. CRITICAL is the smallest shell that can boot the city
    and the classic deck offline; every entry is also in SHELL below and the
@@ -108,7 +108,7 @@ var SHELL = [
   "./pillars/kin/lineage/album-blog.js", "./pillars/atlas/pay.js", "./pillars/aegis/cover.js", "./pillars/quartermaster/calc.js", "./pillars/quartermaster/request-inbox.js", "./pillars/quartermaster/stock-writer.mjs", "./pillars/quartermaster/receipt-contract.mjs", "./pillars/quartermaster/stock-register.mjs", "./pillars/garage/lights-ref.js", "./pillars/hearth/deck-ref.js", "./pillars/bastion/evac-ref.js", "./pillars/bastion/routes.js", "./pillars/privacy/s24-ref.js", "./pillars/athenaeum/vault.js", "./pillars/athenaeum/ideas-seed.js", "./pillars/athenaeum/history-seed.js",
   "./pillars/odyssey/odyssey-data.js", "./pillars/odyssey/basemap.js", "./pillars/odyssey/photos.js", "./pillars/odyssey/us-photo-places.js", "./pillars/odyssey/odyssey-extra.js", "./pillars/odyssey/globe.js", "./pillars/polis/kern-rules.js", "./pillars/continuity/legacy-policies.js", "./pillars/hearth/permits.js", "./pillars/hearth/house3d.js", "./pillars/hearth/js/three-global.js", "./pillars/hearth/js/config.js", "./pillars/hearth/js/materials.js", "./pillars/hearth/js/geometry-exterior.js", "./pillars/hearth/js/geometry-interior.js", "./pillars/hearth/js/overlays.js", "./pillars/hearth/js/camera.js", "./pillars/hearth/js/viewer3d.js", "./pillars/hearth/data/house-config.json", "./pillars/argus/corpus-data.js", "./pillars/observatory/subjects-seed.js",
   "./pillars/athenaeum/question-desk.css", "./pillars/athenaeum/js/question-desk.mjs", "./pillars/athenaeum/js/editor.mjs", "./pillars/athenaeum/lab/astra/paths.mjs", "./pillars/athenaeum/lab/astra/weave.mjs",
-  "./pillars/athenaeum/js/app.js", "./pillars/athenaeum/js/sky.js", "./pillars/athenaeum/js/model.js", "./pillars/athenaeum/js/library.js", "./pillars/athenaeum/js/knowledge-api.mjs", "./pillars/athenaeum/js/knowledge.mjs", "./pillars/athenaeum/js/knowledge-inquiries.mjs", "./pillars/athenaeum/data/inquiries-v1.mjs", "./pillars/athenaeum/data/inquiries-v2.mjs", "./pillars/athenaeum/data/inquiries-v3.mjs", "./kit/knowledge-context.mjs", "./pillars/athenaeum/data/ideas-curated.js", "./pillars/athenaeum/data/ideas-realworld.js", "./pillars/athenaeum/data/cause-event-consequence.json", "./pillars/athenaeum/js/threads.mjs", "./pillars/athenaeum/data/threads.json",
+  "./pillars/athenaeum/js/app.js", "./pillars/athenaeum/js/room.mjs", "./pillars/athenaeum/js/painted-sky.mjs", "./pillars/athenaeum/room.css", "./pillars/athenaeum/js/sky.js", "./pillars/athenaeum/js/model.js", "./pillars/athenaeum/js/library.js", "./pillars/athenaeum/js/knowledge-api.mjs", "./pillars/athenaeum/js/knowledge.mjs", "./pillars/athenaeum/js/knowledge-inquiries.mjs", "./pillars/athenaeum/data/inquiries-v1.mjs", "./pillars/athenaeum/data/inquiries-v2.mjs", "./pillars/athenaeum/data/inquiries-v3.mjs", "./kit/knowledge-context.mjs", "./pillars/athenaeum/data/ideas-curated.js", "./pillars/athenaeum/data/ideas-realworld.js", "./pillars/athenaeum/data/cause-event-consequence.json", "./pillars/athenaeum/js/threads.mjs", "./pillars/athenaeum/data/threads.json",
   "./pillars/kin/lineage/data.js", "./pillars/kin/lineage/album.js", "./pillars/kin/lineage/stories.js", "./pillars/kin/lineage/kinship.js", "./pillars/kin/lineage/lineage.js", "./pillars/kin/kin-observatory.js",
   "./pillars/kin/album/", "./pillars/kin/album/index.html", "./pillars/kin/album/album.css", "./pillars/kin/album/app.js", "./pillars/kin/album/catalog.js", "./kit/history.js", "./pillars/athenaeum/data/world-history.js", "./pillars/kin/lineage/lineage.css", "./kit/vendor/three/build/three.module.min.js",
   "./pillars/kin/tree/", "./pillars/kin/tree/index.html", "./pillars/kin/tree/tree.css", "./pillars/kin/tree/main.js", "./pillars/kin/tree/core.js", "./pillars/kin/tree/gfx.js", "./pillars/kin/tree/globe.js", "./pillars/kin/tree/poster.webp",
@@ -126,6 +126,7 @@ var SHELL = [
   "./pillars/apollo/exercises.js",
   "./pillars/apollo/foods.js",
   "./pillars/apollo/lookup.js",
+  "./pillars/apollo/room.js",
   "./pillars/apollo/manifest.webmanifest",
   "./pillars/apollo/research-r6.js",
   "./pillars/apollo/research-r7.js",
@@ -247,6 +248,33 @@ var SHELL = [
 ]).concat([
   /* Auto-synced by tools/audit/sw-precache-audit.mjs */
   "./pillars/elysium/rest.js"
+]).concat([
+  /* Auto-synced by tools/audit/sw-precache-audit.mjs */
+  "./pillars/academia/lessons/index.js",
+  "./pillars/academia/paint.js",
+  "./pillars/academia/review.js",
+  "./pillars/academia/shelf.js",
+  "./pillars/aesthetica/floor/index.js",
+  "./pillars/aesthetica/shelf.js",
+  "./pillars/aesthetica/shows.js",
+  "./pillars/aesthetica/walk.js",
+  "./pillars/archimedes/paint.js",
+  "./pillars/archimedes/physics.js",
+  "./pillars/archimedes/shelf.js",
+  "./pillars/chronicle/links/index.js",
+  "./pillars/chronicle/reader.js",
+  "./pillars/chronicle/shelf.js",
+  "./pillars/daedalus/guides.js",
+  "./pillars/daedalus/paint.js",
+  "./pillars/daedalus/shelf.js",
+  "./pillars/daedalus/upkeep.js",
+  "./pillars/dionysia/films.js",
+  "./pillars/dionysia/house.js",
+  "./pillars/iris/paint-model.js",
+  "./pillars/iris/paint.js",
+  "./pillars/iris/pairs.js",
+  "./pillars/iris/shelf.js",
+  "./pillars/iris/view.js"
 ]);
 
 self.addEventListener("install", function (event) {

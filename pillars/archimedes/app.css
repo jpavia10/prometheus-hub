@@ -1,4 +1,6 @@
 /* Archimedes · Workshop: two models in the shared theme; the views are their own dark bench. */
+body[data-place] { --place-h: clamp(420px, 62svh, 690px); } body[data-place] .shell::before { top: calc(var(--place-h) - 84px); }
+@media (min-width: 860px) { body[data-place] { --place-h: clamp(440px, 74svh, 900px); } }
 #app { scroll-margin-top: 84px; }
 .ar-pane { display: grid; gap: 14px; margin-top: 14px; }
 .ar-h { font-size: 1.05rem; margin: 0 0 8px; overflow-wrap: anywhere; }
@@ -32,7 +34,7 @@
 .ar-pick { display: grid; justify-items: center; gap: 4px; min-width: 44px; min-height: 44px; cursor: pointer; }
 .ar-pick input { width: 22px; height: 22px; accent-color: var(--accent); }
 .ar-key { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 6px; font-weight: 700; font-size: .8rem; background: rgba(255, 255, 255, .08); }
-.ar-key.a { background: rgba(127, 209, 255, .25); color: #cfeeff; }
+.ar-key.a { background: rgba(159, 212, 208, .25); color: #d5f1ee; }
 .ar-key.b { background: rgba(255, 179, 107, .25); color: #ffe1c4; }
 .ar-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .88rem; font-variant-numeric: tabular-nums; }
 .ar-table caption { text-align: left; font-weight: 600; padding-bottom: 4px; }
@@ -42,3 +44,25 @@
 .ar-room { margin-right: 8px; }
 .ar-undo { position: fixed; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: rgba(12, 14, 24, .96); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
 @media (pointer: coarse) { .ar-acts .btn { min-height: 44px; } .ar-ctl input[type=range] { min-height: 40px; } }
+
+/* a model, full screen (play.js) */
+html.ar-open { overflow: hidden; } html.ar-open .pk-dock { visibility: hidden; }
+.ar-play { position: fixed; inset: 0; z-index: 90; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); background: var(--p-ground); color: var(--ink); animation: ar-in .3s cubic-bezier(.2, .8, .3, 1); }
+@keyframes ar-in { from { opacity: 0; transform: translateY(18px); } }
+.ar-play > header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 52px; padding: env(safe-area-inset-top, 0px) 8px 0; }
+.ar-play > header h2 { margin: 0; font: 400 18px var(--p-serif); color: var(--p-cream); }
+.ar-x { justify-self: start; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: none; font: 500 15px var(--sans); color: var(--p-gold); cursor: pointer; }
+.ar-cv { position: relative; min-height: 0; overflow: hidden; } .ar-cv canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; } .ar-cv canvas:active { cursor: grabbing; } .ar-cv canvas:focus-visible { outline: 2px solid var(--p-gold); outline-offset: -3px; }
+.ar-pan { max-height: 50svh; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--p-rim); background: var(--p-ground); }
+.ar-ask { margin: 0; font: 400 20px/1.25 var(--p-serif); color: var(--p-cream); text-wrap: balance; } .ar-tip { margin: 3px 0 0; font-size: 14px; line-height: 1.4; color: var(--p-soft); }
+.ar-live { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; } .ar-live > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .ar-live dt { font-size: 13px; line-height: 1.25; color: var(--p-soft); } .ar-live dd { margin: 0; font: 600 16.5px/1.2 var(--sans); color: var(--p-gold); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ar-set { display: grid; gap: 2px; } .ar-row { display: grid; gap: 2px; } .ar-row.one { grid-template-columns: minmax(84px, 36%) minmax(0, 1fr) minmax(52px, max-content); align-items: center; gap: 10px; min-height: 44px; } .ar-lab2 { font-size: 14px; line-height: 1.25; color: var(--p-soft); } .ar-row output { text-align: right; font: 600 14.5px var(--sans); color: var(--p-cream); font-variant-numeric: tabular-nums; }
+.ar-row input[type=range] { width: 100%; height: 44px; margin: 0; background: none; accent-color: #e6bd72; cursor: pointer; }
+.ar-opts { display: flex; flex-wrap: wrap; gap: 6px; padding: 3px 0 5px; } .ar-opts button { flex: 1 1 auto; min-height: 44px; padding: 0 12px; border: 1px solid var(--p-rim); border-radius: 12px; background: none; font: 500 14.5px var(--sans); color: var(--p-cream); cursor: pointer; } .ar-opts button[aria-checked="true"] { color: #1d1405; background: linear-gradient(#f8dfab, #e6bd72); border-color: transparent; font-weight: 600; }
+.ar-foot { display: flex; gap: 10px; } .ar-foot:not(:empty) { margin-top: 10px; } .ar-foot button { flex: 1 1 auto; }
+.ar-why { margin-top: 6px; } .ar-why summary { min-height: 44px; display: flex; align-items: center; font: 500 15px var(--sans); color: var(--p-gold); cursor: pointer; } .ar-why p { margin: 0 0 6px; font-size: 15.5px; line-height: 1.55; color: var(--ink); max-width: 40em; }
+@media (min-width: 860px) { .ar-play { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 400px; } .ar-play > header { grid-column: 1 / -1; } .ar-pan { max-height: none; border-top: 0; border-left: 1px solid var(--p-rim); padding: 26px 26px 30px; } .ar-ask { font-size: 26px; } .ar-live { grid-template-columns: 1fr; gap: 12px; margin: 22px 0; } .ar-live dd { font-size: 21px; } .ar-set { gap: 14px; } }
+@media (prefers-reduced-motion: reduce) { .ar-play { animation: none; } }
+/* the bench in the workshop's own materials */
+.ar-view { border-color: var(--line); background: radial-gradient(120% 90% at 50% 10%, #2a2016 0%, #0e1318 72%); } .ar-name { border-radius: 12px; }
+.ar-meas dt { opacity: 1; color: var(--p-soft); } .ar-ctl input[type=range] { accent-color: #e6bd72; } .ar-chart .ar-tick { font-size: 11px; } .ar-lab, .ar-meas { font-size: 15px; } .ar-table { font-size: 14px; }

@@ -1,21 +1,19 @@
 # Daedalus · Workshop
 
-Live since 17 Dec 2026 (V4.2, FX-20261216-CLAUDE-JOURNEYS). Permanent address: `pillars/daedalus/`.
+Route `pillars/daedalus/`. Opens as a place (`docs/architecture/PLACE.md`).
 
-**First workflow:** inspect a device, associate a service event and recover its history without credentials.
+- **The painted bird.** Drag a wing up and down and both beat with your finger; wind the brass base round and let go, and it flaps by itself
+  until it runs down. The wings, body and wheels are the painting's own pieces (`bird_m.webp`: near wing, far wing, body); behind them is the
+  same yard with no bird (`bare.webp`). At rest nothing is drawn over the painting.
+- **What's wrong?** (`guides.js`, `#fix=<id>`): fifteen guides, one step to a screen. A step can be tried ("That fixed it" or "Not yet"),
+  chosen, waited for with a clock, or be the place to stop. The step and its clock survive a reload (`prometheus.daedalus.guide`), and what cured
+  it is shown next time (`prometheus.daedalus.fixed`). Safety facts name the page they come from.
+- **Keep it all running** (`upkeep.js`, `#keep=<id>`): twelve small jobs, how often, who says so, and when each was last done
+  (`prometheus.daedalus.upkeep`). A job never done isn't late. Where the timing is only a suggestion, the page says so.
+- **In your house**: your devices here, and what plugs in from Hearth's inventory (`prometheus.hearth.assets`, `.rooms`), read and never changed.
+- **Your devices** (`#devices`, `#device=<id>`, `#service`, `#history`): make, model, serial, place, warranty and every service; retired ones keep
+  their history. `devices.js` refuses anything that looks like a password, PIN, key or token. Export and Import: `daedalus-ledger/1`.
 
-- **Devices** (`#devices`, `#device=<id>`): name, kind, make, model, serial, where it is, bought, warranty, notes. A dossier shows
-  its facts with what they add up to (age, warranty state, the version it runs, the last service) and its history, newest first.
-  Edit; retire (the history stays, a "Retired" event is logged); bring back into use.
-- **Log a service** (`#service`): set up, updated (with the version), repaired, battery, reset, warranty claim, checked, note;
-  a date, what was done, by whom. It joins the device's history; remove an event with undo.
-- **Find a history** (`#history`): every word of the search must match the name, make, model, serial or place (spaces, colons
-  and hyphens in a serial don't matter); retired devices are found too.
-- **No credentials:** any field that names a password, passcode, PIN, Wi-Fi key, API key, secret, token or recovery code with a
-  value, holds a private key, an access key or a long unbroken token is refused with the reason (`devices.js` `secrets()`).
-- Export and import: `daedalus-ledger/1`; an import is checked by the same rules and adds by id, never replaces.
-
-Room (the inventor's mill): the mechanical bird `#devices`, the mill gearing `#service`, the parts tray `#history`.
-
-Files: `devices.js` (pure, `proofs/unit/daedalus-devices.test.mjs`), `app.js`, `app.css`, `stage.js` (signature: the gear
-train), `pillar.json`. Journey walk: `tools/review/daedalus_journey.mjs`.
+Files: `paint.js` (moves a piece of the painting), `stage.js`, `shelf.js`, `fix.js` (the guides, full screen; fetched quietly after the page has loaded, since
+they are needed most when there is no internet), `devices.js`, `app.js`, `thumbs/` (brass plates on the painting's own bench).
+Tests: `proofs/unit/daedalus-*.test.mjs`; walk: `tools/review/daedalus_journey.mjs`.

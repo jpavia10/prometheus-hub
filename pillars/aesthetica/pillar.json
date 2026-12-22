@@ -6,12 +6,13 @@
   "route": "pillars/aesthetica/",
   "group": "mind",
   "hue": 311,
-  "mission": "Your own exhibitions: open pictures from this device (kept in this browser, never uploaded), give each a wall label, sequence them into titled exhibitions with a statement, and walk them full screen one work at a time; the order and where each walk stopped are kept. Export carries the exhibitions and labels, never the pictures.",
-  "signature": "The mosaic wall: the current exhibition laid in tesserae, one for each work in its order, the walk's place lit.",
+  "mission": "A gallery to walk through: ten rooms of paintings, one at a time, with things to look at that take you close, the painting's own colours to copy, and a mosaic floor that lifts under your finger and lays itself as another picture. And your own exhibitions: pictures from this device (never uploaded), with wall labels, an order, and a full-screen walk that remembers where it stopped.",
+  "signature": "The mosaic floor: the painted peacock's own stones lift, tip and catch the light under a finger; a tap lays the floor again as one of twelve paintings.",
   "owns": [
     "prometheus.aesthetica.works",
     "prometheus.aesthetica.rooms",
-    "prometheus.aesthetica.current"
+    "prometheus.aesthetica.current",
+    "prometheus.aesthetica.stroll"
   ],
   "reads": [],
   "publishes": [],

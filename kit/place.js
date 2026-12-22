@@ -80,6 +80,9 @@
         draw(g, S, I) { const past = Math.max(0, Math.min(1, (scrollY || 0) / (innerHeight * 0.55))); if (past >= 1 || body.classList.contains("pk-world-peek") && o.scene.hideInView) return; g.globalAlpha = 1 - past; S.fade = 1 - past; draw(g, S, I); g.globalAlpha = 1; } });
     }
 
+    /* with motion turned off a scene draws once; its own pictures may land after that, so it is drawn again as they do */
+    if (scene && scene.S.still) for (const ms of [250, 700, 1500, 3000, 6000]) setTimeout(() => { try { scene.frame(); } catch (_) { /* its next change will */ } }, ms);
+
     /* ---------- the next thing ---------- */
     function paintNow() {
       if (!now || !o.now) return; const n = o.now(); if (!n) { now.hidden = true; return; } now.hidden = false;
@@ -130,5 +133,23 @@
     paintNow(); paintShelves();
     addEventListener("pk:store", refresh); addEventListener("storage", refresh); addEventListener("focus", refresh); document.addEventListener("visibilitychange", refresh);
     return { refresh, scene, now: paintNow };
+  };
+
+  /* A pillar's older picture (its stage.js) kept with the tools (22 Dec 2026): PK.inset(frame, o) draws the same { label, data, draw,
+     tap, init } in a canvas of its own inside frame, animating only while it is on screen. A place points PK.stage's first call here. */
+  PK.inset = function (frame, o) {
+    const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]still=1\b/.test(location.search);
+    const cv = h("canvas", { role: "img", "aria-label": o.label || "" }); frame.append(cv);
+    const g = cv.getContext("2d"), cs = getComputedStyle(body), S = { w: 1, h: 1, dpr: 1, t: 0, dt: 0.016, still: STILL, ptr: { x: -1, y: -1 }, canvas: cv, layer: frame, data: null, accent: cs.getPropertyValue("--accent").trim() || "#f4d494", accent2: cs.getPropertyValue("--accent-2").trim() || "#9fd4d0", tick: 0 };
+    let raf = 0, seen = false, last = 0;
+    const size = () => { const r = cv.getBoundingClientRect(); S.w = Math.max(1, r.width); S.h = Math.max(1, r.height); S.dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(S.w * S.dpr); cv.height = Math.round(S.h * S.dpr); };
+    const frameOnce = () => { if (S.data == null) return; g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); g.clearRect(0, 0, S.w, S.h); try { o.draw(g, S, PK.ink); } catch (e) { console.error("[inset]", e); } };
+    const loop = (t) => { raf = 0; if (!seen || document.hidden) return; S.dt = Math.min(0.1, (t - last) / 1000 || 0.016); last = t; S.t += S.dt; frameOnce(); if (!STILL) raf = requestAnimationFrame(loop); };
+    const refresh = () => { try { S.data = o.data ? o.data(S) : 1; } catch (_) { S.data = null; } if (STILL || !raf) frameOnce(); };
+    cv.addEventListener("click", (e) => { const r = cv.getBoundingClientRect(); if (o.tap) { o.tap(e.clientX - r.left, e.clientY - r.top, S); refresh(); } });
+    new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }, { rootMargin: "80px" }).observe(cv);
+    new ResizeObserver(() => { size(); frameOnce(); }).observe(cv);
+    addEventListener("pk:store", refresh);
+    size(); if (o.init) o.init(S, PK.ink); refresh(); return { S, refresh };
   };
 })();
