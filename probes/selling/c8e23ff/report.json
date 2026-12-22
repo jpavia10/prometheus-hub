@@ -1,0 +1,302 @@
+{
+ "pillar": "selling",
+ "taken": "2026-12-22T20:31:33Z",
+ "sets": {
+  "before": {
+   "commit": "988763806e25bd309c90daf33ac3add2e32d0575",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.3,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 4473
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.31,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        903,
+        40,
+        "Listing sale price"
+       ]
+      ],
+      "wide": 1440,
+      "high": 34329
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "c8e23ff09c8f202888118dafc8f5550ad372305f",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-hold-step.png",
+      "phone-05-off-hold.png",
+      "phone-06-listing-text.png",
+      "phone-07-shipped.png"
+     ],
+     "errors": [],
+     "load_s": 0.19,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3238
+     },
+     "start": {
+      "sel": null,
+      "kicker": "On hold \u00b7 MLT-001",
+      "title": "Before listing 17.3\" laptops",
+      "go": "Clear the hold",
+      "also": "Stage another",
+      "step": null
+     },
+     "laptops_before": {
+      "title": "17.3\" laptops \u2014 BLOCKED: wipe drives first; count & models TBD",
+      "stage": "staged",
+      "held": true,
+      "price": 110
+     },
+     "hold_step": {
+      "sel": null,
+      "kicker": "On hold \u00b7 MLT-001",
+      "title": "Before listing 17.3\" laptops",
+      "go": "Clear the hold",
+      "also": "Stage another",
+      "step": "Take 17.3\" laptops off hold"
+     },
+     "hold_refused": "Tick each one once it's true. Until then it stays on hold.",
+     "cleared": {
+      "sel": "mxz5tdc8sp3l1",
+      "kicker": "Done \u00b7 To list",
+      "title": "Dell 17.3\" laptops is off hold",
+      "go": "Write the listing text",
+      "also": "Undo",
+      "step": null
+     },
+     "laptops_cleared": {
+      "title": "Dell 17.3\" laptops",
+      "stage": "staged",
+      "held": false,
+      "price": 110
+     },
+     "undone": {
+      "title": "17.3\" laptops \u2014 BLOCKED: wipe drives first; count & models TBD",
+      "stage": "staged",
+      "held": true,
+      "price": 110
+     },
+     "list_step": {
+      "sel": "mxz5tdc8sp3l1",
+      "kicker": "Done \u00b7 To list",
+      "title": "Dell 17.3\" laptops is off hold",
+      "go": "Write the listing text",
+      "also": "Undo",
+      "step": "List Dell 17.3\" laptops"
+     },
+     "after_cancel": {
+      "sel": "mxz5tdc8sp3l1",
+      "kicker": "To list \u00b7 MLT-001",
+      "title": "List Dell 17.3\" laptops",
+      "go": "Write the listing text",
+      "also": "It's listed",
+      "step": null
+     },
+     "listed": {
+      "sel": "mxz5tdc8sp3l1",
+      "kicker": "Done \u00b7 Listed today",
+      "title": "Listed: Dell 17.3\" laptops",
+      "go": "It sold",
+      "also": "Undo",
+      "step": null
+     },
+     "after_reload": {
+      "title": "Dell 17.3\" laptops",
+      "stage": "listed",
+      "held": false,
+      "price": 110
+     },
+     "reload_card": {
+      "sel": "mxz5tdc8sp3l1",
+      "kicker": "Listed today \u00b7 MLT-001",
+      "title": "Dell 17.3\" laptops is listed",
+      "go": "It sold",
+      "also": "Stage another",
+      "step": null
+     },
+     "sold": {
+      "sel": "mxz5tdc8sp3l1",
+      "kicker": "Done \u00b7 Ship by Dec 25",
+      "title": "Sold: Dell 17.3\" laptops",
+      "go": "Mark it shipped",
+      "also": "Undo",
+      "step": null
+     },
+     "shipped": {
+      "sel": "mxz5tdc8sp3l1",
+      "kicker": "Done \u00b7 To list",
+      "title": "Shipped: Dell 17.3\" laptops",
+      "go": "The payout arrived",
+      "also": "Undo",
+      "step": null
+     },
+     "laptops_end": {
+      "title": "Dell 17.3\" laptops",
+      "stage": "shipped",
+      "held": false,
+      "price": 110
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-hold-step.png",
+      "desktop-05-off-hold.png",
+      "desktop-06-listing-text.png",
+      "desktop-07-shipped.png"
+     ],
+     "errors": [],
+     "load_s": 0.23,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 6205
+     },
+     "start": {
+      "sel": null,
+      "kicker": "On hold \u00b7 MLT-001",
+      "title": "Before listing 17.3\" laptops",
+      "go": "Clear the hold",
+      "also": "Stage another",
+      "step": null
+     },
+     "laptops_before": {
+      "title": "17.3\" laptops \u2014 BLOCKED: wipe drives first; count & models TBD",
+      "stage": "staged",
+      "held": true,
+      "price": 110
+     },
+     "hold_step": {
+      "sel": null,
+      "kicker": "On hold \u00b7 MLT-001",
+      "title": "Before listing 17.3\" laptops",
+      "go": "Clear the hold",
+      "also": "Stage another",
+      "step": "Take 17.3\" laptops off hold"
+     },
+     "hold_refused": "Tick each one once it's true. Until then it stays on hold.",
+     "cleared": {
+      "sel": "mxz5u3ge6jfwv",
+      "kicker": "Done \u00b7 To list",
+      "title": "Dell 17.3\" laptops is off hold",
+      "go": "Write the listing text",
+      "also": "Undo",
+      "step": null
+     },
+     "laptops_cleared": {
+      "title": "Dell 17.3\" laptops",
+      "stage": "staged",
+      "held": false,
+      "price": 110
+     },
+     "undone": {
+      "title": "17.3\" laptops \u2014 BLOCKED: wipe drives first; count & models TBD",
+      "stage": "staged",
+      "held": true,
+      "price": 110
+     },
+     "list_step": {
+      "sel": "mxz5u3ge6jfwv",
+      "kicker": "Done \u00b7 To list",
+      "title": "Dell 17.3\" laptops is off hold",
+      "go": "Write the listing text",
+      "also": "Undo",
+      "step": "List Dell 17.3\" laptops"
+     },
+     "after_cancel": {
+      "sel": "mxz5u3ge6jfwv",
+      "kicker": "To list \u00b7 MLT-001",
+      "title": "List Dell 17.3\" laptops",
+      "go": "Write the listing text",
+      "also": "It's listed",
+      "step": null
+     },
+     "listed": {
+      "sel": "mxz5u3ge6jfwv",
+      "kicker": "Done \u00b7 Listed today",
+      "title": "Listed: Dell 17.3\" laptops",
+      "go": "It sold",
+      "also": "Undo",
+      "step": null
+     },
+     "after_reload": {
+      "title": "Dell 17.3\" laptops",
+      "stage": "listed",
+      "held": false,
+      "price": 110
+     },
+     "reload_card": {
+      "sel": "mxz5u3ge6jfwv",
+      "kicker": "Listed today \u00b7 MLT-001",
+      "title": "Dell 17.3\" laptops is listed",
+      "go": "It sold",
+      "also": "Stage another",
+      "step": null
+     },
+     "sold": {
+      "sel": "mxz5u3ge6jfwv",
+      "kicker": "Done \u00b7 Ship by Dec 25",
+      "title": "Sold: Dell 17.3\" laptops",
+      "go": "Mark it shipped",
+      "also": "Undo",
+      "step": null
+     },
+     "shipped": {
+      "sel": "mxz5u3ge6jfwv",
+      "kicker": "Done \u00b7 To list",
+      "title": "Shipped: Dell 17.3\" laptops",
+      "go": "The payout arrived",
+      "also": "Undo",
+      "step": null
+     },
+     "laptops_end": {
+      "title": "Dell 17.3\" laptops",
+      "stage": "shipped",
+      "held": false,
+      "price": 110
+     }
+    }
+   ]
+  }
+ }
+}
