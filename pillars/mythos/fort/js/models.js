@@ -2,7 +2,7 @@
    A level changes what a building IS (material, wings, roof, ornament), never only its height.
    Fronts face +z. Keep roofs inside about 0.96 of a tile so neighbours never touch. */
 import { MAT as M, tone, mix } from "./build.js"; import { HALF } from "./walls.js";
-import { WALL_H } from "./pieces.js";
+import { WALL_H } from "./pieces.js"; import { BIG } from "./big.js";
 const PI = Math.PI, GOLD = "#e0b54a", IRON = "#4a4b50", COPPER = "#5f9f8c", BRONZE = "#b98a4a";
 const STONE = "#b3a895", ASH = "#cfc3aa", DARKST = "#8d8576", WOOD = "#8a6442", DARKW = "#5b412b", PLAST = "#e6d9bd", HAYC = "#d9b65c";
 /* the five steps a common building climbs: rough timber, timber frame, frame on stone, rubble stone, dressed stone */
@@ -226,3 +226,5 @@ export const PARTS = {
   guard(B) { B.lathe(0, 0, [[.036, 0], [.033, .06], [.024, .112], [.008, .126]], 6, { m: M.CLOTH, c: "#3f5f8a", ao: [.8, 1, 1, 1] }); B.blob(0, .142, 0, .02, { c: "#e0b08a", bump: 0, sq: 1 }); B.lathe(0, 0, [[.025, .146], [.02, .166], [0, .178]], 6, { m: M.METAL, c: "#9aa3ad" }); B.box(.045, 0, .01, .009, .30, .009, { c: "#6b4a2f" }); B.box(.045, .30, .01, .018, .035, .006, { m: M.METAL, c: "#c8d0d8", taper: .007 }); B.box(-.043, .035, .014, .022, .034, .022, { m: M.GLOW, c: "#ffb45a", bottom: 1 }); },
   folk(B) { B.lathe(0, 0, [[.034, 0], [.03, .05], [.02, .1], [.008, .115]], 6, { m: M.CLOTH, c: "#ffffff", ao: [.8, 1, 1, 1] }); B.blob(0, .132, 0, .019, { c: "#e0b08a", bump: 0, sq: 1 }); B.lathe(0, 0, [[.021, .138], [.012, .154], [0, .158]], 6, { c: "#5a4030" }); }
 };
+/* the same buildings at their true size, on their own ground: "big_keep" and so on */
+for (const [n, f] of Object.entries(BIG)) MODELS["big_" + n] = f;
