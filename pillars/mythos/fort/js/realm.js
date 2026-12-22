@@ -23,6 +23,8 @@ export const MAKES = {
 };
 export const BEDS = { cottage: 3, house: 4, roundhouse: 3, townhouse: 7, manor: 12, inn: 4, keep: 24, tent: 2, barracks: 10 };
 export const HOLDS = { warehouse: { wood: 900, stone: 900, iron: 400 }, granary: { food: 900 }, keep: { wood: 600, stone: 600, food: 600, iron: 300, gold: 1200 }, townhall: { gold: 800 }, bank: { gold: 2000 }, market: { gold: 400 } };
+/* what a carrier gives or asks at the market, in gold: he buys low and sells high, and a better market narrows the gap */
+export const WORTH = { wood: .22, stone: .26, food: .2, iron: 1.1 }, LOT = { wood: 50, stone: 50, food: 50, iron: 10 };
 const BASE = { wood: 900, stone: 900, food: 700, iron: 300, gold: 900 };
 /* soldiers. v tiles a second; reach and sight in tiles; cd seconds between blows */
 export const U = {
@@ -67,7 +69,7 @@ export class Realm {
 
   /* ---- the town's books ---- */
   census() {
-    const T = this.w.town(), cap = { ...BASE }, make = { wood: 0, stone: 0, food: 0, iron: 0, gold: 0 }; let beds = 6, want = 0, mills = 0, joy = 0; const has = this.has = {}, farms = { n: 0 }; for (const b of T) { const l = b.level || 1, k = 1 + .4 * (l - 1); has[b.type] = (has[b.type] || 0) + 1; if (BEDS[b.type]) beds += Math.round(BEDS[b.type] * k); if (HOLDS[b.type]) for (const r in HOLDS[b.type]) cap[r] += Math.round(HOLDS[b.type][r] * k); const m = MAKES[b.type]; if (m && !this.stopped[b.id]) { want += m.hands; for (const r of RES) if (m[r]) make[r] += m[r] * k; if (b.type === "farm") farms.n += m.food * k; } if (b.type === "windmill" || b.type === "watermill") mills += k; if (["well", "fountain", "statue", "chapel", "tavern", "theater", "bathhouse", "garden"].includes(b.type)) joy += b.type === "garden" ? .1 : 1; }
+    const T = this.w.town(), cap = { ...BASE }, make = { wood: 0, stone: 0, food: 0, iron: 0, gold: 0 }; let beds = 6, want = 0, mills = 0, joy = 0; this.fair = 0; const has = this.has = {}, farms = { n: 0 }; for (const b of T) { const l = b.level || 1, k = 1 + .4 * (l - 1); has[b.type] = (has[b.type] || 0) + 1; if (b.type === "market") this.fair = Math.max(this.fair, l); if (BEDS[b.type]) beds += Math.round(BEDS[b.type] * k); if (HOLDS[b.type]) for (const r in HOLDS[b.type]) cap[r] += Math.round(HOLDS[b.type][r] * k); const m = MAKES[b.type]; if (m && !this.stopped[b.id]) { want += m.hands; for (const r of RES) if (m[r]) make[r] += m[r] * k; if (b.type === "farm") farms.n += m.food * k; } if (b.type === "windmill" || b.type === "watermill") mills += k; if (["well", "fountain", "statue", "chapel", "tavern", "theater", "bathhouse", "garden"].includes(b.type)) joy += b.type === "garden" ? .1 : 1; }
     make.food += Math.min(farms.n * .5, mills * 14); const army = this.men.filter((m) => !m.side && m.hp > 0).length + Object.values(this.queue).reduce((a, q) => a + q.length, 0); this.beds = beds; this.army = army; const folk = this.folk = Math.max(0, beds - army), k = want > 0 ? Math.min(1, folk / want) : 1; this.want = Math.ceil(want); this.work = k; this.joy = Math.min(1.15, 1 + joy * .01); this.rate = {}; /* with nothing to eat they still tend the fields, but the rest slows */ for (const r of RES) this.rate[r] = make[r] * k * this.joy * (this.hungry && r !== "food" ? .5 : 1); this.rate.food -= folk * .32 + army * .7; if (!T.length) this.rate.food = 0; this.cap = cap; this.any = T.length > 0; return this.rate;
   }
   gain(mins) { for (const r of RES) { const had = this.res[r], cap = Math.max(this.cap[r], had); this.res[r] = clamp(had + this.rate[r] * mins, 0, cap); } const h = this.res.food <= 0 && this.rate.food < 0; if (h !== !!this.hungry) { this.hungry = h; this.census(); if (h) this.say("hungry"); } }
@@ -76,6 +78,10 @@ export class Realm {
   short(cost, times = 1) { if (this.free || !cost) return null; for (const r of RES) if (cost[r] && this.res[r] < cost[r] * times) return { r, n: Math.ceil(cost[r] * times - this.res[r]) }; return null; }
   /* everything he's still missing for something, in words */
   lack(cost) { if (this.free || !cost) return ""; const L = RES.filter((r) => cost[r] && this.res[r] < cost[r]).map((r) => `${Math.ceil(cost[r] - this.res[r]).toLocaleString("en-US")} more ${r}`); return L.length ? L.slice(0, -1).join(", ") + (L.length > 1 ? " and " : "") + L[L.length - 1] : ""; }
+  /* the market's prices for one lot, for the best market he has */
+  prices(r) { const l = this.fair || 0; if (!l || !WORTH[r]) return null; const v = WORTH[r] * LOT[r]; return { n: LOT[r], sell: Math.max(1, Math.floor(v * (.62 + .06 * l))), buy: Math.ceil(v * (1.62 - .09 * l)) }; }
+  /* dir 1 buys a lot, -1 sells one. Returns what stood in the way, or nothing */
+  trade(r, dir) { const p = this.prices(r); if (!p) return "Build a market to trade."; if (dir > 0) { if (this.res.gold < p.buy) return `You need ${p.buy - Math.floor(this.res.gold)} more gold.`; if (this.res[r] >= this.cap[r]) return `Your ${r} store is full.`; this.res.gold -= p.buy; this.res[r] = Math.min(Math.max(this.cap[r], this.res[r]), this.res[r] + p.n); } else { if (this.res[r] < p.n) return `You have less than ${p.n} ${r}.`; this.res[r] -= p.n; this.res.gold += p.sell; } this.say("traded"); return ""; }
   goal() { const g = GOALS[this.next || 0]; if (!g) return null; const n = g.count ? Math.min(g.n, g.count(this.has, this)) : 0; return { ...g, now: n, done: g.count ? n >= g.n : !!g.ok(this.has, this) }; }
   goals() { let g; const L = []; while ((g = this.goal()) && g.done) { this.next = (this.next || 0) + 1; for (const r of RES) this.res[r] += g.gift[r]; L.push(g); } if (L.length) this.say("goal", { L }); return L; }
   pay(cost, times = 1) { if (this.free || !cost) return true; if (this.short(cost, times)) return false; for (const r in cost) this.res[r] -= cost[r] * times; return true; }

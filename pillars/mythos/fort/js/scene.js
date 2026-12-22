@@ -25,7 +25,7 @@ class Batch {
   commit() { const n = this.list.n; if (this.list.grew) this.attach(); else for (const k of ["iA", "iB"]) { const a = this.geo.attributes[k]; a.clearUpdateRanges(); a.addUpdateRange(0, n * 4); a.needsUpdate = true; } this.geo.instanceCount = n; for (const m of this.meshes) m.visible = n > 0; }
 }
 const quadGeo = () => { const g = new THREE.InstancedBufferGeometry(); g.setAttribute("aQ", new THREE.BufferAttribute(new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), 2)); g.setIndex([0, 1, 2, 0, 2, 3]); return g; };
-function toGeometry(B) { const g = new THREE.InstancedBufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(B.p, 3)); g.setAttribute("nrm", new THREE.BufferAttribute(new Int8Array(B.n), 4, true)); g.setAttribute("uv", new THREE.Float32BufferAttribute(B.u, 2)); g.setAttribute("col", new THREE.BufferAttribute(new Uint8Array(B.c), 4, true)); g.setAttribute("mtl", new THREE.BufferAttribute(new Uint8Array(B.m), 4, false)); g.setIndex(B.p.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(B.idx, 1) : new THREE.Uint16BufferAttribute(B.idx, 1)); return g; }
+export function toGeometry(B) { const g = new THREE.InstancedBufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(B.p, 3)); g.setAttribute("nrm", new THREE.BufferAttribute(new Int8Array(B.n), 4, true)); g.setAttribute("uv", new THREE.Float32BufferAttribute(B.u, 2)); g.setAttribute("col", new THREE.BufferAttribute(new Uint8Array(B.c), 4, true)); g.setAttribute("mtl", new THREE.BufferAttribute(new Uint8Array(B.m), 4, false)); g.setIndex(B.p.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(B.idx, 1) : new THREE.Uint16BufferAttribute(B.idx, 1)); return g; }
 
 export class Scene {
   constructor(canvas, land, opts = {}) {
