@@ -202,6 +202,7 @@ var SHELL = [
   "./pillars/mythos/research-r7.js",
   "./pillars/observatory/research-r6.js",
   "./pillars/observatory/research-r7.js",
+  "./pillars/observatory/room.js",
   "./pillars/odyssey/cities.js",
   "./pillars/odyssey/research-r7.js",
   "./pillars/odyssey/trip.js",
