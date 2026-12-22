@@ -22,3 +22,9 @@
 .a-past { opacity: .55; }
 #a-pay [hidden] { display: none; }
 .form input[type="date"] { min-width: 0; max-width: 100%; }
+
+/* 22 Dec 2026, the mill (room.js): readable sizes and 44 px targets on a phone; the pay track sits under the next pay. */
+body[data-place] :is(.stat-s, .a-k, .a-wd, .a-my, .a-rel, .a-sub, .pill, .f) { font-size: 13px; letter-spacing: .02em; }
+body[data-place] :is(.btn.small, .btn.quiet, #app select, #app textarea, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn) { min-height: 44px; }
+body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
+.a-stage-frame canvas { display: block; width: 100%; height: 240px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #1d2240, #06070e 72%); }
