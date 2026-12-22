@@ -1621,6 +1621,37 @@ with sync_playwright() as p:
           not ft.get("failed") and ft.get("door") == "fort/" and ft.get("hash") and tw.get("joseph") == 0 and tw.get("sebastian", 0) >= 5450 and tw.get("gemini", 0) >= 6997 and tw.get("claude", 0) > 0
           and (ft.get("draw") or {}).get("calls", 0) > 0 and ft.get("tap") and ft.get("line") == 8 and ft.get("ring", 0) >= 20 and ft.get("round") and ft.get("stairs") == [2, 3] and ft.get("refused") and ft.get("reopened") and ft.get("second_copy") and not ft["errors"], json.dumps(ft))
 
+    # HIGHWATER-1 (22 Dec 2026): the game's valley, played by touch from Mythos's own door. The page draws only when asked (?still), so a
+    # machine without a graphics card can finish; the rules run at full length in steps.
+    hv = {}
+    try:
+        ch = b.new_context(viewport={"width": 384, "height": 832}, has_touch=True, is_mobile=True); ph = ch.new_page(); eh = []; ph.on("pageerror", lambda e: eh.append(str(e)[:200]))
+        ph.goto(f"{URL}pillars/mythos/", wait_until="load"); hv["door"] = ph.evaluate("(document.querySelector('a[href=\"highwater/\"]') || {}).textContent || ''").strip()[:10]
+        HQ = f"{URL}pillars/mythos/highwater/?still&tex=256&shadow=1024&scale=.3"
+        ph.goto(HQ, wait_until="load"); ph.wait_for_function("window.HW", timeout=120000)
+        TK = "(n = 1) => { for (let i = 0; i < n; i++) HW.tick(.05); }"
+        ph.tap("#d-build"); ph.tap("#pieces button"); ph.evaluate(TK, 40); ph.tap("#bar .go"); ph.evaluate(TK)
+        hv["hall"] = ph.evaluate("HW.sim.builds.some((b) => b.type === 'hall' && !b.done)")
+        ph.evaluate("() => { for (let i = 0; i < 700; i++) HW.sim.step(.1); HW.tick(.05); HW.tick(.3); }")
+        hv["hall_done"] = ph.evaluate("HW.sim.has('hall')"); hv["goal"] = ph.evaluate("document.getElementById('goal').dataset.id")
+        ph.tap("#goal"); ph.wait_for_timeout(200); ph.tap("#sheet .go"); ph.evaluate(TK, 40); ph.tap("#bar .go"); ph.evaluate(TK)
+        w0 = ph.evaluate("HW.sim.res.wood"); ph.evaluate("() => { for (let i = 0; i < 2400; i++) HW.sim.step(.1); HW.tick(.05); }")
+        hv["cut"] = ph.evaluate("HW.sim.has('woodcutter')"); hv["wood"] = [round(w0), round(ph.evaluate("HW.sim.res.wood"))]
+        # a barracks, trained from its own card; the soldier is chosen and sent by touch
+        ph.evaluate("""() => { const s = HW.sim; for (const k in s.res) s.res[k] = 200; const [hx, hy] = s.home; done: for (let r = 6; r < 26; r++) for (let a = 0; a < 40; a++) { const x = Math.round(hx + Math.cos(a / 40 * 6.283) * r), y = Math.round(hy + Math.sin(a / 40 * 6.283) * r); if (!s.can('barracks', x, y, 1)) { s.place('barracks', x, y, 1); const b = s.at(x, y); b.got = b.loads; s.finish(b); break done; } } HW.act.openCard(s.builds.find((b) => b.type === 'barracks')); HW.tick(.05); }""")
+        ph.tap("#card .unit:nth-child(2)"); ph.evaluate("() => { for (let i = 0; i < 900; i++) HW.sim.step(.1); HW.tick(.05); }"); hv["army"] = ph.evaluate("HW.sim.army")
+        ph.tap("#card .x")
+        at = ph.evaluate("() => { const p = HW.sim.people.find((q) => q.side === 0 && q.unit), [x, z] = HW.toWorld(p.x, p.y); Object.assign(HW.view.cam, { x, z: z + 1, d: 30 }); HW.tick(.02); HW.tick(.02); const [X, Z] = HW.toWorld(p.x, p.y); return [...HW.view.screen(X, HW.land.gheight(p.x, p.y) + .5, Z), p.x, p.y, p.unit]; }")
+        ph.touchscreen.tap(at[0], at[1]); ph.evaluate(TK); hv["chosen"] = ph.evaluate("HW.sel.size"); hv["unit"] = at[5]
+        ph.touchscreen.tap(at[0] - 90, at[1] + 60); ph.evaluate("() => { for (let i = 0; i < 80; i++) HW.sim.step(.1); HW.tick(.05); }")
+        hv["walked"] = round(ph.evaluate("([x, y]) => { const p = HW.sim.people.find((q) => HW.sel.has(q.id)); return p ? Math.hypot(p.x - x, p.y - y) : 0; }", [at[3], at[4]]), 1)
+        n0 = ph.evaluate("HW.sim.builds.length"); ph.evaluate("() => { dispatchEvent(new Event('pagehide')); }")
+        ph.goto(HQ + "&again", wait_until="load"); ph.wait_for_function("window.HW", timeout=120000)
+        hv["back"] = [n0, ph.evaluate("HW.sim.builds.length"), ph.evaluate("HW.sim.army")]; hv["wide"] = ph.evaluate("document.documentElement.scrollWidth"); hv["errors"] = eh; ch.close()
+    except Exception as e: hv["failed"] = str(e)[:300]; hv["errors"] = []
+    proof("HIGHWATER-1", "Highwater, the game's valley: Mythos's own door opens it; by touch the hall goes up, the first goal places a woodcutter who brings wood home, the barracks trains a soldier who is chosen with a tap and sent with another, and the town is there after the page is closed",
+          not hv.get("failed") and hv.get("door", "").startswith("Highwater") and hv.get("hall") and hv.get("hall_done") and hv.get("goal") == "wood" and hv.get("cut") and hv["wood"][1] > hv["wood"][0] and hv.get("army") == 1 and hv.get("chosen") == 1 and hv.get("walked", 0) > 2 and hv["back"][0] == hv["back"][1] and hv["back"][2] == 1 and hv.get("wide") == 384 and not hv["errors"], json.dumps(hv))
+
     skipped = [e for e in errs if "ViewTransition opt-in disabled" in e]; errs = [e for e in errs if e not in skipped]   # the browser dropping its own page-to-page morph is reported, not failed: no script of ours is involved and the page still lands
     proof("DECK-2", "No script errors during the run", not errs, ("; ".join(errs[:4]) or "none") + (f"; the browser skipped the page-to-page morph {len(skipped)} time(s) (open item: cause not found)" if skipped else ""))
     b.close()

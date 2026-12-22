@@ -51,6 +51,19 @@
       "takesText": true
     },
     {
+      "id": "open-highwater",
+      "label": "Play Highwater",
+      "open": "highwater/",
+      "words": [
+        "highwater",
+        "game",
+        "valley",
+        "army",
+        "soldiers",
+        "strategy"
+      ]
+    },
+    {
       "id": "open-fort",
       "label": "Open the Fort",
       "open": "fort/",
