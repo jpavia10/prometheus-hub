@@ -7,7 +7,7 @@
       rows: B.slice().sort((a, b) => a.n - b.n), placeholder: "Search 24 tunes",
       title: (r) => `${r.n}. ${r.title}`, value: (r) => `${r.key} · ${r.tempo_bpm}`, detail: (r) => `Form: ${r.form}\nHard spot: ${r.hard_spot}\nAdds: ${r.adds}\nListen: ${r.recordings}`,
       meta: (r) => [r.composers, r.year ? String(r.year) : null], url: (r) => r.source_url,
-      note: "Gemini PIA-GEM-04 (2026-11-19), from jazzstandards.com, jobim.org, viniciusdemoraes.com.br and musicnotes.com. Keys and forms a source does not print say 'not stated'.",
+      note: "From jazzstandards.com, jobim.org, viniciusdemoraes.com.br and musicnotes.com, 19 Nov 2026. Where a page does not print a key or a form, it says 'not stated'.",
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

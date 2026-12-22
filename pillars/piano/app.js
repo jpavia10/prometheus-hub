@@ -125,7 +125,7 @@
       </div>
 
       <div class="glass lit span-12">
-        <h2>Harmonic Studio &mdash; Sequencer, Voicings, Staff &amp; Keyboard</h2>
+        <h2>Your pattern, voicings and the keys</h2>
         <div class="p-studio-top">
           <div class="p-studio-comp">
             <div class="p-status-row">
@@ -203,7 +203,7 @@
       </div>
 
       <div class="glass span-6">
-        <h2>BPM Rung Ladder &mdash; 50 to 120 BPM</h2>
+        <h2>The tempo ladder, 50 to 120</h2>
         <div id="p-rungs" class="row-actions" style="flex-wrap:wrap;gap:5px;margin:6px 0 10px"></div>
         <div class="rep" id="p-reps">0 / 8</div>
         <div class="stat-s" id="p-ladder-note">Eight clean reps earns next BPM rung.</div>
@@ -215,7 +215,7 @@
       </div>
 
       <div class="glass span-6">
-        <h2>Ear &amp; Interval Trainer</h2>
+        <h2>Name what you hear</h2>
         <div class="stat-s" id="p-ear-note">Hear a chord quality or 2-note interval.</div>
         <div class="row-actions" style="margin-top:8px">
           <button class="btn small" id="p-ear-play" type="button">Play chord</button>
@@ -226,13 +226,13 @@
       </div>
 
       <div class="glass span-12">
-        <h2>Chord Library &mdash; Tap to Sound &amp; Notate</h2>
+        <h2>Chords to tap</h2>
         <div class="stat-s" id="p-lib-now" style="margin-bottom:10px">Active voicing mode applies to every library chord tap.</div>
         <div class="chords" id="p-lib"></div>
       </div>
 
       <div class="glass span-12">
-        <h2>40 Bossa Standards</h2>
+        <h2>The whole book</h2>
         <div class="form" style="margin-bottom:10px">
           <label class="f wide">Filter 40 standards<input id="p-std-filter" type="search" placeholder="Search title, composer, or key (e.g. Jobim, Dm, Wave)…"></label>
         </div>
@@ -240,7 +240,7 @@
       </div>
 
       <div class="glass span-12">
-        <h2>Practice Log</h2>
+        <h2>Your practice</h2>
         <form class="form" id="p-log">
           <label class="f">Minutes<input name="minutes" type="number" min="1" max="600" required></label>
           <label class="f wide">Focus<input name="focus" maxlength="100" placeholder="G13 rootless voicings, Girl from Ipanema changes…"></label>
@@ -796,21 +796,24 @@
       rBox.append(btn);
     });
     $("#p-reps").textContent = `${reps} / 8 at ${bpm} BPM`;
-    $("#p-ladder-note").textContent = reps >= 8 ? "Rung ready — tap Clean rep once more to advance!" : "Eight clean reps promotes you to the next BPM rung.";
+    $("#p-ladder-note").textContent = reps >= 8 ? "Eight clean. One more clean rep moves you up a rung." : "Eight clean reps move you up to the next rung.";
     paintDesk();
     if (document.activeElement !== $("#p-bpm")) $("#p-bpm").value = bpm;
   };
-  $("#p-rep").onclick = () => {
-    reps++;
+  /* one clean rep; the ninth moves you up a rung. Returns the rung you left, or null (the room's practice slip uses it too) */
+  function cleanRep() {
+    reps++; let left = null;
     if (reps > 8) {
-      const prevBpm = bpm;
+      left = bpm;
       const nextRung = RUNGS.find((x) => x > bpm) || (bpm + 6);
-      bpm = nextRung; reps = 0; S.set("ladder_bpm", bpm); toast("Promoted to " + bpm + " BPM!");
-      publishEvent("piano.rung", `Promoted rung ${prevBpm} → ${bpm} BPM`, String(bpm));
+      bpm = nextRung; reps = 0; S.set("ladder_bpm", bpm);
+      publishEvent("piano.rung", `Promoted rung ${left} → ${bpm} BPM`, String(bpm));
     }
-    S.set("ladder_reps", reps); paintLadder();
-  };
-  $("#p-miss").onclick = () => { reps = 0; S.set("ladder_reps", 0); paintLadder(); };
+    S.set("ladder_reps", reps); paintLadder(); return left;
+  }
+  const setLadder = (b, r) => { bpm = b; reps = r; S.set("ladder_bpm", bpm); S.set("ladder_reps", reps); paintLadder(); };
+  $("#p-rep").onclick = () => { const was = [bpm, reps], left = cleanRep(); if (left != null) toast(`Up to ${bpm} beats a minute`, 8000, () => setLadder(...was)); };
+  $("#p-miss").onclick = () => { const was = [bpm, reps]; reps = 0; S.set("ladder_reps", 0); paintLadder(); if (was[1]) toast(`Back to 0 of 8 (you had ${was[1]})`, 6000, () => setLadder(...was)); };
   $("#p-ladder-reset").onclick = () => { const was = [reps, bpm]; reps = 0; bpm = 50; S.set("ladder_reps", 0); S.set("ladder_bpm", 50); paintLadder();   // Undo for a stray tap (Muse, 12 Dec 2026)
     toast(`Ladder reset (was ${was[0]} reps at ${was[1]} BPM)`, 8000, () => { [reps, bpm] = was; S.set("ladder_reps", reps); S.set("ladder_bpm", bpm); paintLadder(); }); };
   paintLadder();
@@ -868,10 +871,10 @@
     const host = (grid && typeof grid.appendChild === "function") ? grid : $("#app");
     if (!host || typeof host.appendChild !== "function" || $("#p-midi-v2")) return;
     const sec = h("section.glass", { id: "p-midi-v2", style: "margin-top:14px" });
-    sec.innerHTML = `<h2>Yamaha P-145BT WebMIDI Bridge &amp; 3-2 Bossa Clave Trainer</h2>
-      <p class="stat-s">Connect a USB or Bluetooth MIDI keyboard to inspect live incoming MIDI notes, or run the authentic 16-step 3-2 Bossa/Son Clave woodblock pulse with +4 BPM step-up rungs.</p>
+    sec.innerHTML = `<h2>Your keyboard and the clave</h2>
+      <p class="stat-s">Plug in your Yamaha P-145BT (cable or Bluetooth) to see the notes you play, or run the 3-2 clave on a woodblock and step it up 4 beats a minute at a time.</p>
       <div class="row-actions" style="gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
-        <button type="button" class="btn quiet small" id="pm-connect">Connect WebMIDI Keyboard</button>
+        <button type="button" class="btn quiet small" id="pm-connect">Connect your keyboard</button>
         <button type="button" class="btn quiet small" id="pm-clave">Start 3-2 Bossa Clave</button>
         <label class="stat-s">BPM <input type="number" id="pm-bpm" min="44" max="200" step="2" value="84" style="width:64px"></label>
         <button type="button" class="btn quiet small" id="pm-step">+4 BPM Step-Up</button>
@@ -918,7 +921,7 @@
     sec.querySelector("#pm-bpm").onchange = () => { if (claveTimer) restartClave(); };
     sec.querySelector("#pm-connect").onclick = async () => {
       const stEl = sec.querySelector("#pm-status");
-      if (!navigator.requestMIDIAccess) { stEl.textContent = "WebMIDI unsupported in this browser"; return; }
+      if (!navigator.requestMIDIAccess) { stEl.textContent = "This browser can't reach a keyboard"; return; }
       try {
         const midi = await navigator.requestMIDIAccess();
         const names = [];
@@ -934,7 +937,7 @@
         }
         stEl.textContent = names.length ? `Connected: ${names.join(", ")}` : "MIDI ready (plug in P-145BT)";
       } catch (_) {
-        stEl.textContent = "MIDI permission denied";
+        stEl.textContent = "The keyboard wasn't allowed";
       }
     };
   })();
@@ -945,6 +948,12 @@
     playing: () => !!playing, live: () => live, tonight: tonightList, note: (midi, dur, vol) => tone(midi, null, dur || 1.2, vol || 0.14),
     chord: (sym) => chartChord(sym), ladder: () => ({ bpm: S.get("ladder_bpm", 60), reps: S.get("ladder_reps", 0), rungs: RUNGS.slice() }),
     sessions: () => S.list("sessions").slice(), ear: () => S.get("ear", { right: 0, total: 0 }),
+    /* the room's practice slip (22 Dec 2026): a clean rep, a miss, put the ladder back, log a session, take one back */
+    rep: () => { const was = { bpm, reps }, left = cleanRep(); return { was, left }; },
+    miss: () => { const was = { bpm, reps }; reps = 0; S.set("ladder_reps", 0); paintLadder(); return { was }; },
+    setLadder: (b, r) => setLadder(b, r),
+    log: (minutes, focus) => { const rec = S.add("sessions", { date: day(), minutes, focus: String(focus || "").trim().slice(0, 100) }); publishEvent("piano.session", `${rec.minutes} min · ${rec.focus || "Bossa practice"}`, rec.id); paintLog(); return rec; },
+    unlog: (id) => { S.remove("sessions", id); paintLog(); },
   };
   window.dispatchEvent(new Event("piano:ready"));
 })();

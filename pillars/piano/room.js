@@ -37,7 +37,7 @@
   const sheet = document.createElement("canvas"); sheet.width = 460; sheet.height = 300; const sg = sheet.getContext("2d");
   let paper = null;
   function drawSheet(t, lv) {
-    const from = lv ? Math.floor(lv.bar / 4) * 4 : 0, sig = t ? t.t + "|" + from + "|" + (lv ? lv.bar : -1) : "-";
+    const ld = P.ladder(), from = lv ? Math.floor(lv.bar / 4) * 4 : 0, sig = t ? t.t + "|" + from + "|" + (lv ? lv.bar : -1) + "|" + ld.bpm + "|" + ld.reps : "-";
     if (paper === sig) return; paper = sig;
     const g = sg, w = sheet.width, ht = sheet.height;
     const bg = g.createLinearGradient(0, 0, 0, ht); bg.addColorStop(0, "#f3e6d4"); bg.addColorStop(1, "#dcc8b2"); g.fillStyle = bg; g.fillRect(0, 0, w, ht);
@@ -54,7 +54,10 @@
       g.fillStyle = on ? "#8a1e66" : "#2a1726"; g.font = `${on ? 700 : 600} 25px ${SERIF}`; g.textAlign = "left";
       let sym = String(t.bars[i]).split(" ")[0]; while (g.measureText(sym).width > bw - 12 && sym.length > 2) sym = sym.slice(0, -1); g.fillText(sym, x + 7, top - 12);
     }
-    g.fillStyle = "#5b3b52"; g.font = `500 16px ${SERIF}`; g.textAlign = "center"; g.fillText(lv ? `bar ${lv.bar + 1} of ${lv.bars}` : `${t.bars.length} bars · ${t.form || ""}`.replace(/ · $/, ""), w / 2, ht - 30);
+    g.fillStyle = "#5b3b52"; g.font = `500 16px ${SERIF}`; g.textAlign = "center"; g.fillText(lv ? `bar ${lv.bar + 1} of ${lv.bars}` : `${t.bars.length} bars · ${t.form || ""}`.replace(/ · $/, ""), w / 2, ht - 52);
+    /* the ladder on the stand: the rung and eight rep marks, filled as you count them */
+    g.font = `600 17px ${SERIF}`; g.fillStyle = "#5b1d47"; g.textAlign = "right"; g.fillText(`${ld.bpm} bpm`, w / 2 - 70, ht - 20);
+    for (let k = 0; k < 8; k++) { const cx = w / 2 - 50 + k * 19, cy = ht - 26; g.beginPath(); g.arc(cx, cy, 6.5, 0, Math.PI * 2); if (k < ld.reps) { g.fillStyle = "#5b1d47"; g.fill(); } else { g.strokeStyle = "rgba(91,29,71,.6)"; g.lineWidth = 1.6; g.stroke(); } }
   }
 
   /* notes rising off the keys while it plays */
@@ -82,7 +85,7 @@
     tap(x, y, S) {
       if (overGuitar(x, y, S)) return strumNow(S);
       if (overDesk(x, y, S)) return next(1);
-      if (overPiano(x, y, S) || overKeys(x, y, S)) { if (P.playing()) P.stop(); else if (desk()) P.play(desk()); if (PL) PL.refresh(); }
+      if (overPiano(x, y, S) || overKeys(x, y, S)) { if (P.playing()) stop(); else if (desk()) { P.play(desk()); paintSlip(); } if (PL) PL.refresh(); }
     },
     draw(g, S) {
       const t = S.t, lv = P.live(), song = (lv && lv.song) || desk();
@@ -103,6 +106,8 @@
         /* waiting: a soft light runs along the keys now and then, so you can see they are there to touch */
         const k = (t * 0.25) % 3; if (k < 1) { const q = scr(S, KEYS), x = L(q[0][0], q[1][0], k), y = L(q[0][1], q[1][1], k) + 4, r = S.per(0.02037); g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(255,200,235,${0.5 * Math.sin(k * Math.PI) * S.fade})`); gr.addColorStop(1, "rgba(255,200,235,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); g.restore(); }
       }
+      /* a clean rep or a log: a handful of gold notes off the keys, the lamp brightening */
+      if (burst && !S.still) { for (let i = 0; i < burst; i++) { const m = 48 + Math.round(Math.random() * 36), p = keyAt(S, m); motes.push({ x: p[0], y: p[1], t: t - i * 0.06, k: i % 3, gold: true }); } burst = 0; } else burst = 0;
       /* notes rising */
       for (let i = motes.length - 1; i >= 0; i--) { const m = motes[i], a = (t - m.t) / 2.4; if (a >= 1 || motes.length > 48) { motes.splice(i, 1); continue; }
         g.globalAlpha = (1 - a) * 0.9 * S.fade; g.fillStyle = m.gold ? "#ffd68c" : "#ff9be0"; g.font = `${Math.round(S.per(0.036))}px ${SERIF}`; g.textAlign = "center"; g.fillText(["♪", "♫", "♩"][m.k], m.x + Math.sin(a * 6 + m.k) * S.per(0.00926), m.y - a * S.per(0.2037)); }
@@ -116,13 +121,126 @@
     },
   };
 
+  /* ---------- tonight's practice: what you played, the ladder, the log (22 Dec 2026, second room) ----------
+     The piano counts the minutes it plays for you (a second at a time, while it plays, saved under prometheus.piano.played), so logging
+     after you stop is one tap. A clean rep, a miss and a log each change the slip, the gold card and the shelves at once, and each has Undo. */
+  const PLAYED = "prometheus.piano.played", today = () => PK.day();
+  const fresh = () => ({ date: today(), secs: 0, songs: [] });
+  let pl = (() => { try { const v = JSON.parse(localStorage.getItem(PLAYED) || "null"); if (v && v.date === today() && v.secs >= 0 && Array.isArray(v.songs)) return v; } catch (_) { /* a fresh day */ } return fresh(); })();
+  const keepPlayed = () => { try { localStorage.setItem(PLAYED, JSON.stringify(pl)); } catch (_) { /* full */ } };
+  let tick = 0;
+  setInterval(() => {
+    if (!P.playing() || document.hidden) return;
+    if (pl.date !== today()) pl = fresh();
+    pl.secs += 1; const lv = P.live(), t = lv && lv.song && lv.song.t; if (t && !pl.songs.includes(t)) pl.songs.push(t);
+    if (++tick % 5 === 0) keepPlayed(); if (pl.secs % 60 === 0) { paintSlip(); if (PL) PL.refresh(); }
+  }, 1000);
+  addEventListener("pagehide", keepPlayed);
+  const stop = () => { P.stop(); keepPlayed(); paintSlip(); if (PL) PL.refresh(); };
+  const playedMin = () => (pl.secs >= 45 ? Math.max(1, Math.round(pl.secs / 60)) : 0);
+  const byNew = (a, b) => String(b.at || b.date).localeCompare(String(a.at || a.date));
+  const todays = () => P.sessions().filter((s) => s.date === today());
+  let minsSet = null, focusSet = null, said = null, burst = 0;
+  function suggest() {
+    const m = playedMin(); if (m) return { m, why: `you played about ${plural(m, "minute")} on the piano here today` };
+    const last = P.sessions().sort(byNew)[0]; if (last && +last.minutes) return { m: +last.minutes, why: "the same as last time" };
+    return { m: 15, why: "" };
+  }
+  const minsNow = () => (minsSet != null ? minsSet : suggest().m);
+  function focusNow() {
+    if (focusSet != null) return focusSet;
+    const songs = pl.songs.length ? pl.songs : desk() ? [desk().t] : [], ld = P.ladder();
+    const names = songs.length > 2 ? `${songs.slice(-2).join(", ")} and ${songs.length - 2} more` : songs.join(", ");
+    return names ? `${names} at ${ld.bpm} bpm` : `Comping at ${ld.bpm} bpm`;
+  }
+  function tell(text, undo) {
+    const me = said = { text, undo }; paintSlip(); setTimeout(() => { if (said === me) { said = null; paintSlip(); } }, 20000);
+    /* the line on the slip carries the Undo; a toast only when that line is off the screen (a rep from the gold card while it plays) */
+    const r = slip && slip.querySelector(".p-slip-said").getBoundingClientRect();
+    if (!r || r.top < 60 || r.bottom > innerHeight - 96) PK.toast(text, 8000, () => { if (said === me) said = null; undo(); paintSlip(); if (PL) PL.refresh(); });
+  }
+  function doRep() {
+    const r = P.rep(), ld = P.ladder(); burst = r.left != null ? 14 : 5;
+    const undo = () => P.setLadder(r.was.bpm, r.was.reps);
+    tell(r.left != null ? `Up a rung: ${ld.bpm} beats a minute now` : `Clean rep: ${ld.reps} of 8 at ${ld.bpm}`, undo);
+    if (PL) PL.refresh();
+  }
+  function doMiss() {
+    const r = P.miss(); if (!r.was.reps) { paintSlip(); return; }
+    tell(`Missed one: back to 0 of 8 (you had ${r.was.reps})`, () => P.setLadder(r.was.bpm, r.was.reps)); if (PL) PL.refresh();
+  }
+  function doLog() {
+    const m = clamp(Math.round(minsNow()), 1, 600), f = focusNow(), was = { ...pl, songs: pl.songs.slice() };
+    const rec = P.log(m, f); burst = 10;
+    pl = fresh(); keepPlayed(); minsSet = null; focusSet = null; const inp = slip && slip.querySelector(".p-slip-focus"); if (inp) inp.value = "";
+    tell(`Logged ${plural(m, "minute")}: ${f}`, () => { P.unlog(rec.id); pl = was; keepPlayed(); });
+    if (PL) PL.refresh();
+  }
+
+  /* the slip: a page on the stand under the gold card */
+  const slipBox = document.querySelector("[data-practice]");
+  let slip = null;
+  function buildSlip() {
+    if (!slipBox || slip) return;
+    const btn = (cls, label, on, aria) => h("button" + cls, { type: "button", onclick: on, "aria-label": aria || null }, label);
+    slip = h("div.p-slip", null,
+      h("header.p-slip-head", null, h("h2", null, "Tonight's practice"), h("p.p-slip-sub")),
+      h("div.p-slip-ladder", null,
+        h("div.p-slip-rung", null, h("b"), h("span", null, "beats a minute")),
+        h("div.p-slip-reps", null, h("div.p-pips", { role: "img" }, ...Array.from({ length: 8 }, () => h("i"))), h("p.p-slip-count")),
+        h("div.p-slip-acts", null, btn(".p-slip-btn.p-slip-rep", "Clean rep", doRep), btn(".p-slip-btn.p-slip-miss", "Missed one", doMiss))),
+      h("div.p-slip-log", null,
+        h("div.p-stepper", null,
+          btn(".p-step", "−", () => { minsSet = clamp(minsNow() - 5, 1, 600); paintSlip(); }, "Five minutes less"),
+          h("output.p-mins", { "aria-live": "polite" }),
+          btn(".p-step", "+", () => { minsSet = clamp(minsNow() < 5 ? 5 : minsNow() + 5, 1, 600); paintSlip(); }, "Five minutes more")),
+        btn(".p-slip-log-go", "Log it", doLog)),
+      h("p.p-slip-why"),
+      h("p.p-slip-said", { role: "status" }),
+      h("details.p-slip-more", null, h("summary", null, "More"),
+        h("label.p-slip-label", null, "What you worked on", h("input.p-slip-focus", { type: "text", maxlength: "100", autocomplete: "off", oninput: (e) => { focusSet = e.target.value.trim() ? e.target.value : null; paintSlip(); } })),
+        h("div.p-slip-links", null,
+          btn(".p-slip-link", "Every session you logged", () => reveal("#p-sessions")),
+          btn(".p-slip-link", "Choose a rung", () => reveal("#p-rungs")),
+          btn(".p-slip-link", "Your pattern and voicings", () => reveal("#p-seq-grid")))));
+    slipBox.replaceChildren(slip);
+  }
+  function paintSlip() {
+    if (!slipBox) return; buildSlip();
+    const ld = P.ladder(), m = minsNow(), sg = suggest(), nextRung = ld.rungs.find((r) => r > ld.bpm) || ld.bpm + 6, q = (c) => slip.querySelector(c);
+    const done = todays(), doneMin = done.reduce((a, s) => a + (+s.minutes || 0), 0), playing = P.playing();
+    const song = (P.live() && P.live().song) || desk();
+    q(".p-slip-sub").textContent = playing ? `${song ? song.t : "The piano"} is playing. Tap Clean rep each time you get through it clean.`
+      : playedMin() ? `You've played about ${plural(playedMin(), "minute")} today${pl.songs.length ? ": " + pl.songs.slice(-2).join(", ") : ""}.`
+      : done.length ? `${plural(doneMin, "minute")} logged today. Play some more, or log another session.`
+      : "Play tonight's song, count your clean reps, then log it.";
+    q(".p-slip-rung b").textContent = String(ld.bpm);
+    q(".p-pips").setAttribute("aria-label", `${ld.reps} of 8 clean reps`);
+    q(".p-pips").querySelectorAll("i").forEach((p, k) => p.classList.toggle("on", k < ld.reps));
+    q(".p-slip-count").textContent = ld.reps >= 8 ? `Eight clean. Next: ${nextRung}` : `${ld.reps} of 8 clean, then ${nextRung}`;
+    q(".p-slip-rep").textContent = ld.reps >= 8 ? `Move up to ${nextRung}` : "Clean rep";
+    q(".p-mins").textContent = `${m} min`;
+    q(".p-slip-log-go").textContent = `Log ${plural(m, "minute")}`;
+    q(".p-slip-why").textContent = `${minsSet == null && sg.why ? sg.why[0].toUpperCase() + sg.why.slice(1) + ". " : ""}It goes in your log as “${focusNow()}”.`;
+    const inp = q(".p-slip-focus"); if (document.activeElement !== inp) inp.placeholder = focusNow();
+    const sd = q(".p-slip-said");
+    if (said) sd.replaceChildren(h("span", null, said.text), h("button.p-slip-undo", { type: "button", onclick: () => { const u = said.undo; said = null; u(); paintSlip(); if (PL) PL.refresh(); document.querySelectorAll(".toast").forEach((t) => t.remove()); } }, "Undo"));
+    else sd.replaceChildren();
+    sd.hidden = !said;
+  }
+  addEventListener("pk:store", () => paintSlip());
+  const toSlip = () => { if (!slipBox) return; slipBox.scrollIntoView({ block: "start", behavior: STILL ? "auto" : "smooth" }); const b = slipBox.querySelector(".p-slip-log-go"); if (b) b.focus({ preventScroll: true }); };
+
   /* ---------- the next thing ---------- */
   function now() {
-    const lv = P.live(), t = desk(), ld = P.ladder();
-    const rep = { label: "Clean rep", go: () => { const b = document.getElementById("p-rep"); if (b) b.click(); if (PL) PL.refresh(); } };
-    if (lv && lv.song) return { kicker: "Playing on the piano", title: lv.song.t, sub: `Bar ${lv.bar + 1} of ${lv.bars} · ${lv.name} · ${lv.bpm} bpm`, progress: (lv.bar + 1) / lv.bars, action: "Stop", go: () => { P.stop(); if (PL) PL.refresh(); }, also: rep };
+    const lv = P.live(), t = desk(), ld = P.ladder(), pm = playedMin();
+    const rep = { label: ld.reps >= 8 ? "Move up a rung" : "Clean rep", go: doRep };
+    if (lv && lv.song) return { kicker: "Playing on the piano", title: lv.song.t, sub: `Bar ${lv.bar + 1} of ${lv.bars} · ${lv.name} · ${lv.bpm} bpm · ${ld.reps} of 8 clean`, progress: (lv.bar + 1) / lv.bars, action: "Stop", go: stop, also: rep };
+    if (P.playing()) return { kicker: "Playing", title: "Your progression", sub: `${ld.bpm} bpm · ${ld.reps} of 8 clean`, action: "Stop", go: stop, also: rep };
+    if (pm) { const song = pl.songs[pl.songs.length - 1] || (t && t.t) || "Practice"; return { kicker: "You just played", title: song, sub: `About ${plural(pm, "minute")} on the piano today · ${ld.bpm} bpm, ${ld.reps} of 8 clean`, progress: ld.reps / 8, action: `Log ${plural(minsNow(), "minute")}`, go: doLog, also: { label: "Play again", go: () => { const s = (pl.songs.length && playable().find((x) => x.t === song)) || desk(); if (s) { put(s, true); } } } }; }
     if (!t) return { kicker: "The studio", title: "Play a chord", sub: "The keyboard and the sequencer are below.", action: "Open the keyboard", go: () => reveal("#p-kbd") };
-    return { kicker: "On the stand tonight", title: t.t, sub: `Key of ${t.key} · ${t.c || "bossa nova"} · the ladder is at ${ld.bpm} bpm, ${ld.reps} of 8 clean reps`, progress: ld.reps / 8, action: "Play it on the piano", go: () => { P.play(t); if (PL) PL.refresh(); }, also: { label: "Log practice", go: () => reveal("#p-log") } };
+    const done = todays(), doneMin = done.reduce((a, s) => a + (+s.minutes || 0), 0);
+    return { kicker: done.length ? `On the stand · ${plural(doneMin, "minute")} logged today` : "On the stand tonight", title: t.t, sub: `Key of ${t.key} · ${t.c || "bossa nova"} · the ladder is at ${ld.bpm} bpm, ${ld.reps} of 8 clean reps`, progress: ld.reps / 8, action: "Play it on the piano", go: () => { P.play(t); paintSlip(); if (PL) PL.refresh(); }, also: { label: "Log practice", go: toSlip } };
   }
 
   /* ---------- the shelves ---------- */
@@ -170,7 +288,7 @@
     return [
       tn.length ? { id: "tonight", title: "Tonight on the stand", note: "Three from the book, new ones every day", shape: "wide", items: tn.map((t) => ({ id: "t" + t.t, title: t.t, sub: `${t.c || ""} · key of ${t.key}`, art: { sig: "ls" + t.t, draw: (g, w, ht) => leadSheet(g, w, ht, t) }, open: () => { put(t, false); scrollTo({ top: 0, behavior: STILL ? "auto" : "smooth" }); } })) } : null,
       { id: "ladder", title: "The tempo ladder", note: `Eight clean reps take you up a rung · you're at ${ld.bpm}`, shape: "square", items: ld.rungs.map((r) => ({ id: "r" + r, title: r === ld.bpm ? `You're here · ${ld.reps} of 8` : r < ld.bpm ? "Climbed" : "Still ahead", sub: `${r} bpm`, art: { sig: "rg" + r + ld.bpm, draw: (g, w, ht) => rung(g, w, ht, r, ld) }, open: () => reveal("#p-rungs") })) },
-      ses.length ? { id: "log", title: "Your practice", note: "The last sessions you logged", shape: "square", items: ses.map((s) => ({ id: s.id, title: s.focus || "Practice", sub: s.date, art: { sig: "lg" + s.id + s.minutes, draw: (g, w, ht) => log(g, w, ht, s) }, open: () => reveal("#p-sessions") })) } : null,
+      ses.length ? { id: "log", title: "Your practice", note: "The last sessions you logged", shape: "square", items: ses.map((s) => ({ id: s.id, title: s.focus || "Practice", sub: s.date, tag: s.date === today() ? "Today" : undefined, art: { sig: "lg" + s.id + s.minutes, draw: (g, w, ht) => log(g, w, ht, s) }, open: () => reveal("#p-sessions") })) } : null,
       all.length ? { id: "book", title: "The whole book", note: `${all.length} standards with their changes`, shape: "book", items: all.map((t, k) => ({ id: "b" + t.t, title: t.t, sub: t.c || "", art: { sig: "sp" + t.t, draw: (g, w, ht) => spine(g, w, ht, t, k) }, open: () => { put(t, false); scrollTo({ top: 0, behavior: STILL ? "auto" : "smooth" }); } })) } : null,
       { id: "tools", title: "The studio", shape: "square", items: TOOLS.map(([id, t, s, sel, d]) => ({ id, title: t, sub: s, art: { sig: "d" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => reveal(sel) })) },
     ];
@@ -194,6 +312,7 @@
     size(); if (o.init) o.init(S, PK.ink); refresh(); return { S, refresh };
   };
 
+  paintSlip();
   PL = PK.place({ scene, now, shelves, desk: { title: "The studio", note: "The sequencer, voicings, keyboard, ladder, ear trainer, the whole book and your log" } });
   window.__pianoRoom = { desk, next: (d) => next(d || 1), at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), keys: KEYS, deskQuad: DESK, piano: PIANO, guitar: GUITAR };
 })();
