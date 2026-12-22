@@ -109,3 +109,9 @@ html.is-embed .place-now, html.is-embed .place-shelves, html.is-embed .place-des
   .place-row { gap: 20px; margin: 0; padding: 4px 4px 8px; } .place-row > li { width: 170px; } [data-shape="book"] .place-row > li { width: 142px; } [data-shape="wide"] .place-row > li { width: 296px; } .place-shelves { gap: 36px; } .place-shelf h2, .place-desk h2 { font-size: 25px; }
 }
 @media (prefers-reduced-motion: reduce) { .place-frame, .place-go, .place-also { transition: none; } }
+/* the cockpits and source buttons from the older kit (22 Dec 2026): plain words at 13 px or more, chips you can hit with a thumb, the
+   chosen one in the place's gold */
+body[data-place] :is(.pk-cp-kicker, .pk-cp-live, .pk-ref-tag) { font-size: 13px; letter-spacing: .02em; text-transform: none; }
+body[data-place] .pk-cp-pill { flex: 0 0 auto; white-space: nowrap; min-height: 44px; padding: 8px 14px; border-radius: 12px; font-size: 14px; }
+body[data-place] .pk-cp-pill.on { background: var(--p-gold); border-color: var(--p-gold); color: #1b1206; }
+body[data-place] .pk-ref-btn { min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; }
