@@ -1,90 +1,141 @@
-/* Title detail / manual progress. The canonical backlog remains the only note store. */
+/* A game's journal (rebuilt 22 Dec 2026, second room). The gold button "Open its journal" lands here: the game's name, one line to
+   write, and your entries newest first. It opens inside the arcade's tools (not a pop-up), so the room stays above it and the rest of
+   the tools step aside until you go back. The canonical backlog (prometheus.games.backlog, title-notes.js) stays the only note store;
+   every change can be undone. What you once said privately about a game stays inside its own journal, behind its own fold. */
 (function(root){
 "use strict";
 const N=root.LudusNotes,D=root.GAMES_DATA;
 if(!N||!D)return;
 const $=(id)=>document.getElementById(id);
-const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
-const button=(label,fn)=>{const b=el("button",label,"btn quiet small");b.type="button";b.onclick=fn;return b;};
-let dialog=null,ref=null,writer=null,onChange=()=>{},focusBack=null,busy=false;
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=text;if(cls)n.className=cls;return n;};
+const button=(label,fn,cls="btn quiet small")=>{const b=el("button",label,cls);b.type="button";b.onclick=fn;return b;};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const when=(iso)=>{if(!iso)return "";const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso),d=m?new Date(+m[1],m[2]-1,+m[3]):new Date(iso);if(isNaN(d))return "";const t=new Date();const same=d.toDateString()===t.toDateString();return same?"Today":`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;};
+const ST={playing:"Playing",preloaded:"Preloaded",finished:"Finished",dropped:"Dropped",wishlist:"Wishlist",unknown:"In the mix"};
+const SHOW=5;
+let box=null,ref=null,writer=null,onChange=()=>{},busy=false,fresh=null,undo=null,showAll=false;
 
-function state(){return writer?writer.read():{ok:false,error:"Backlog is unavailable on this device.",rows:[]};}
-function status(s){$("gd-status").textContent=s;}
-function dirty(except=null){return [...dialog.querySelectorAll("textarea")].some(t=>t!==except&&t.value!==t.defaultValue);}
-function confirmDiscard(except=null){return !dirty(except)||confirm("Discard other unsaved journal text?");}
-function titleHash(){return "#game="+encodeURIComponent(ref);}
-function restoreHash(){if(ref)history.replaceState(null,"",location.pathname+location.search+titleHash());}
-function requestClose(){if(busy){status("A note is being saved.");return;}if(confirmDiscard())dialog.close();else restoreHash();}
+function state(){return writer?writer.read():{ok:false,error:"Your journal can't be read on this device.",rows:[]};}
+function status(s,undoFn){const st=$("gd-status");st.replaceChildren(el("span",s));undo=undoFn||null;if(undoFn)st.append(button("Undo",async()=>{const u=undo;undo=null;if(u)await u();}, "btn quiet small gd-undo"));}
+function dirty(){return [...box.querySelectorAll("textarea")].some(t=>t.value!==t.defaultValue);}
+function confirmDiscard(){return !dirty()||confirm("Leave without saving what you wrote?");}
 function id(){return typeof crypto.randomUUID==="function"?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,"0")).join("");}
+const told=()=>{try{root.dispatchEvent(new Event("pk:store"));}catch(_){}};   // the room's card reads the journal again
+const stamp=(r)=>r.progressAt||r.at||"";
+
 function ensure(){
- if(dialog)return;
- dialog=el("dialog",undefined,"gd-dialog");dialog.id="gd-title-dialog";dialog.setAttribute("aria-labelledby","gd-title");
- dialog.innerHTML='<header class="gd-hero"><div><p class="gd-kicker">Ludus · title journal</p><h2 id="gd-title"></h2><p id="gd-meta"></p></div><button class="btn quiet" type="button" id="gd-close">Return to library</button></header><div class="gd-layout"><section><h3>Recorded context</h3><p id="gd-context"></p><p class="gd-note" id="gd-quote"></p><h3>Launch</h3><p id="gd-launch">Unavailable: no approved external launcher is recorded. Open your game on its own device.</p><button class="btn quiet small" type="button" id="gd-copy-link">Copy title link</button></section><section><h3>Your notes &amp; progress</h3><div id="gd-notes"></div><form id="gd-add" class="gd-form"><label>New note<textarea id="gd-new" required maxlength="200" rows="2" placeholder="Goal, checkpoint, or next action"></textarea></label><button type="submit" class="btn">Add note</button></form><h3>Attach an existing unlinked note</h3><p class="gd-note">Only your explicit selection links a legacy note to this title. No title matching or automatic migration.</p><label>Unlinked note<select id="gd-legacy"></select></label><button class="btn quiet" type="button" id="gd-attach">Attach selected note</button><p id="gd-status" role="status" aria-live="polite"></p></section></div>';
- document.body.append(dialog);
- $("gd-close").onclick=requestClose;
- dialog.addEventListener("cancel",e=>{e.preventDefault();requestClose();});
- dialog.addEventListener("close",()=>{
-  if(dialog.open)return;
-  const old=ref;ref=null; $("gd-new").value=""; $("gd-notes").replaceChildren(); $("gd-legacy").replaceChildren();
-  if(location.hash==="#game="+encodeURIComponent(old))history.replaceState(null,"",location.pathname+location.search);
-  if(focusBack?.isConnected)focusBack.focus();focusBack=null;
- });
- $("gd-copy-link").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);status("Title link copied.");}catch{status("Copy the title link from the address bar.");}};
+ if(box)return;
+ box=el("section",undefined,"gd-journal");box.id="gd-journal";box.hidden=true;box.setAttribute("aria-labelledby","gd-title");
+ box.innerHTML=
+  '<header class="gd-hero"><p class="gd-kicker" id="gd-kicker"></p><h2 id="gd-title" tabindex="-1"></h2></header>'+
+  '<form id="gd-add" class="gd-write"><label for="gd-new">Add to your journal</label>'+
+   '<textarea id="gd-new" required maxlength="200" rows="2" placeholder="Where you stopped, a goal, what&#8217;s next"></textarea>'+
+   '<div class="gd-acts"><button type="submit" class="place-go gd-save">Add it</button><button type="button" class="place-also" id="gd-close">Back to the arcade</button></div></form>'+
+  '<p id="gd-status" role="status" aria-live="polite"></p>'+
+  '<div id="gd-notes" class="gd-entries"></div>'+
+  '<section class="gd-about" aria-labelledby="gd-about-h"><h3 id="gd-about-h">About this game</h3><p id="gd-meta" class="gd-meta"></p><p id="gd-context"></p><p id="gd-quote" class="gd-quote"></p><div id="gd-private"></div></section>'+
+  '<details class="place-more gd-more"><summary><b>More</b><span>A link to this journal, notes you wrote before</span></summary>'+
+   '<div class="gd-more-body"><button class="btn quiet small" type="button" id="gd-copy-link">Copy a link to this journal</button>'+
+   '<p class="gd-note" id="gd-launch">Ludus doesn&#8217;t start games: play it on its own device.</p>'+
+   '<h3>Add a note you wrote earlier</h3><p class="gd-note">Notes from your queue that aren&#8217;t tied to a game. Only the one you pick moves here; its words stay as they are.</p>'+
+   '<label>Your earlier note<select id="gd-legacy"></select></label><button class="btn quiet small" type="button" id="gd-attach">Add it to this journal</button></div></details>';
+ const app=document.getElementById("app");(app||document.body).prepend(box);
+ $("gd-close").onclick=()=>close(true);
+ box.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();close(true);}});
+ $("gd-copy-link").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);status("Link copied.");}catch{status("Copy the link from the address bar.");}};
  $("gd-add").onsubmit=async e=>{e.preventDefault();const s=state();if(!s.ok)return status(s.error);
-  const note=$("gd-new").value.trim();if(!note)return;
-  if(await write(s,{kind:"add",id:id(),title:N.TITLES[ref],note,at:new Date().toISOString(),gameRef:ref},$("gd-new")))$("gd-new").value="";
+  const t=$("gd-new"),note=t.value.trim();if(!note)return;
+  const nid=id(),r=await write(s,{kind:"add",id:nid,title:N.TITLES[ref],note,at:new Date().toISOString(),gameRef:ref});
+  if(!r)return;
+  t.value="";t.defaultValue="";fresh=nid;render();
+  status("Added to your journal.",async()=>{const s2=state(),row=s2.ok&&s2.rows.find(x=>x.id===nid);if(!row)return status("That entry has already changed.");
+   if(await write(s2,{kind:"remove",id:nid,expectedRow:JSON.stringify(row)})){t.value=note;t.defaultValue="";render();status("Taken back. Your words are in the box again.");}});
  };
  $("gd-attach").onclick=async()=>{const s=state();if(!s.ok)return status(s.error);const r=s.rows.find(x=>x.id===$("gd-legacy").value);
-  if(!r||r.gameRef)return status("Select an unlinked note.");
-  if(!confirm("Attach this existing note to "+N.TITLES[ref]+"? Its original title and text stay unchanged."))return;
-  await write(s,{kind:"attach",id:r.id,gameRef:ref,expectedRow:JSON.stringify(r)});
+  if(!r||r.gameRef)return status("Pick one of your earlier notes.");
+  if(await write(s,{kind:"attach",id:r.id,gameRef:ref,expectedRow:JSON.stringify(r)})){fresh=r.id;render();
+   status("Moved into this journal.",()=>revert(r.id,r));}
  };
 }
-async function write(s,cmd,submitted=null){
- if(busy||!writer||!confirmDiscard(submitted))return false;busy=true;
- const controls=[...dialog.querySelectorAll("button,textarea,select")].map(e=>[e,e.disabled]);controls.forEach(([e])=>e.disabled=true);
- try{const r=await writer.apply(s.raw,cmd);if(!r.ok){status(r.error);return false;}
-  onChange();if(dialog.open)render();status("Saved and verified. No other note was changed.");return true;
- }catch(e){status(e.message);return false;}finally{busy=false;controls.forEach(([e,disabled])=>{if(e.isConnected)e.disabled=disabled;});}
+async function write(s,cmd){
+ if(busy||!writer)return null;busy=true;
+ const controls=[...box.querySelectorAll("button,textarea,select")].map(e=>[e,e.disabled]);controls.forEach(([e])=>e.disabled=true);
+ try{const r=await writer.apply(s.raw,cmd);if(!r.ok){status(r.error);return null;}onChange();told();return r;}
+ catch(e){status(e.message);return null;}finally{busy=false;controls.forEach(([e,disabled])=>{if(e.isConnected)e.disabled=disabled;});}
+}
+/* put back exactly the row a change replaced, if nothing has touched it since */
+async function revert(rowId,before){const s=state(),now=s.ok&&s.rows.find(x=>x.id===rowId);if(!now)return status("That entry has already changed.");
+ if(await write(s,{kind:"revert",id:rowId,expectedRow:JSON.stringify(now),row:before})){render();status("Put back as it was.");}}
+
+function entry(s,row){
+ const a=el("article",undefined,"gd-entry"+(row.id===fresh?" is-new":"")+(row.archived?" is-away":""));
+ a.append(el("time",when(row.at)||"Earlier"),el("p",row.note||"(no words)","gd-text"));
+ if(row.progress)a.append(el("p",row.progress,"gd-progress"));
+ if(row.archived){a.append(button("Bring it back",async()=>{if(await write(s,{kind:"restore",id:row.id,expectedRow:JSON.stringify(row)})){render();status("Back in your journal.",()=>revert(row.id,row));}}));return a;}
+ const more=el("details",undefined,"gd-edit"),sum=el("summary",row.progress?"Update where you are":"Add where you are");more.append(sum);
+ const form=el("form",undefined,"gd-form"),label=el("label","Where you are now"),input=el("textarea");input.rows=3;input.maxLength=1200;input.defaultValue=typeof row.progress==="string"?row.progress:"";input.value=input.defaultValue;label.append(input);
+ const save=el("button","Save","btn small");save.type="submit";save.disabled=!navigator.locks;
+ form.append(label,save);
+ form.onsubmit=async e=>{e.preventDefault();if(await write(s,{kind:"progress",id:row.id,gameRef:ref,expectedRow:JSON.stringify(row),progress:input.value,at:new Date().toISOString()})){fresh=row.id;render();status("Saved.",()=>revert(row.id,row));}};
+ more.append(form,button("Put this entry away",async()=>{if(await write(s,{kind:"archive",id:row.id,expectedRow:JSON.stringify(row)})){render();status("Put away. It's kept, folded at the bottom.",()=>revert(row.id,row));}}));
+ a.append(more);return a;
 }
 function render(){
- const s=state(),box=$("gd-notes");box.replaceChildren();
+ const s=state(),list=$("gd-notes");list.replaceChildren();
  const select=$("gd-legacy");select.replaceChildren();
- $("gd-add").querySelector("button").disabled=!s.ok||!navigator.locks;
+ $("gd-add").querySelector("button[type=submit]").disabled=!s.ok||!navigator.locks;
  $("gd-attach").disabled=true;
- if(!s.ok){box.append(el("p",s.error,"gd-note"));return;}
- const rows=s.rows.filter(r=>r.gameRef===ref);
- if(!rows.length)box.append(el("p","No notes explicitly linked to this title yet.","gd-note"));
- for(const row of rows){
-  const a=el("article",undefined,"gd-card");
-  a.append(el("strong",row.title),el("p",row.note||"No original note"),el("small",row.archived?"Archived":row.progressAt?"Progress recorded "+row.progressAt.slice(0,10):"Manual note"));
-  if(row.archived){a.append(button("Restore note",()=>write(s,{kind:"restore",id:row.id,expectedRow:JSON.stringify(row)})));}
-  else{
-   const form=el("form",undefined,"gd-form");const label=el("label","Manual progress"),input=el("textarea");input.rows=3;input.maxLength=1200;input.defaultValue=typeof row.progress==="string"?row.progress:"";input.value=input.defaultValue;label.append(input);
-   const save=el("button","Save progress","btn");save.type="submit";save.disabled=!navigator.locks;
-   form.append(label,save);
-   form.onsubmit=e=>{e.preventDefault();write(s,{kind:"progress",id:row.id,gameRef:ref,expectedRow:JSON.stringify(row),progress:input.value,at:new Date().toISOString()},input);};
-   a.append(form,button("Archive note",()=>{if(confirm("Archive this note? Its original text and progress will be retained."))write(s,{kind:"archive",id:row.id,expectedRow:JSON.stringify(row)});}));
-  }
-  box.append(a);
- }
+ if(!s.ok){list.append(el("p",s.error,"gd-note"));return;}
+ const mine=s.rows.filter(r=>r.gameRef===ref),live=mine.filter(r=>!r.archived).map((r,k)=>[r,k]).sort((x,y)=>String(stamp(y[0])).localeCompare(String(stamp(x[0])))||y[1]-x[1]).map(x=>x[0]),away=mine.filter(r=>r.archived);
+ if(!live.length)list.append(el("p","Your entries will gather here, newest on top.","gd-note"));
+ const shown=showAll?live:live.slice(0,SHOW);
+ for(const row of shown)list.append(entry(s,row));
+ if(live.length>shown.length)list.append(button(`Show ${live.length-shown.length} older`,()=>{showAll=true;render();}));
+ if(away.length){const d=el("details",undefined,"gd-away");d.append(el("summary",`${away.length} put away`));for(const row of away)d.append(entry(s,row));list.append(d);}
  for(const row of s.rows.filter(r=>!r.gameRef&&!r.archived)){const o=el("option",row.title+" · "+String(row.note||"").slice(0,80));o.value=row.id;select.append(o);}
  $("gd-attach").disabled=!select.options.length||!navigator.locks;
+ if(!select.options.length){select.append(el("option","None waiting"));select.disabled=true;}else select.disabled=false;
+}
+function about(g){
+ $("gd-kicker").textContent=[ST[g.status]||"Your journal",g.coopDad?"with Dad":null,(g.platforms||[]).join(", ")||null].filter(Boolean).join(" · ");
+ $("gd-meta").textContent=[g.mentions?`${g.mentions} messages about it`:null,g.firstMention?(g.lastMention&&g.lastMention!==g.firstMention?`${when(g.firstMention)} to ${when(g.lastMention)}`:when(g.firstMention)):null].filter(Boolean).join(" · ");
+ $("gd-context").textContent=g.note||"";
+ const q=$("gd-quote"),p=$("gd-private");p.replaceChildren();
+ if(g.hisTake&&!g.takePrivate){q.hidden=false;q.textContent=`“${g.hisTake}”`+(g.takeDate?` (${when(g.takeDate)})`:"");}else q.hidden=true;
+ if(g.hisTake&&g.takePrivate){const d=el("details",undefined,"gd-private");d.append(el("summary",`Something you said just for you${g.takeDate?", "+when(g.takeDate):""}`),el("p",`“${g.hisTake}”`,"gd-quote"));p.append(d);}
 }
 function open(next,fromHash=false){
  if(!N.validRef(next))return false;
  const g=D.games.find(g=>N.refFor(g.title)===next);if(!g)return false;
- ensure();if(dialog.open){if(busy){restoreHash();status("A note is being saved.");return false;}if(ref===next)return true;if(!confirmDiscard()){restoreHash();return false;}}
- else focusBack=document.activeElement;
- ref=next;
- $("gd-title").textContent=g.title;
- $("gd-meta").textContent=(g.platforms||[]).length?(g.platforms||[]).join(" · ")+" · recorded platform, not verified installation":"Platform not recorded";
- $("gd-context").textContent=g.note||"No recorded title context.";
- $("gd-quote").textContent=g.hisTake?"Recorded owner comment: "+g.hisTake:"No recorded owner comment.";
- $("gd-new").value="";status("");render();
- if(!fromHash)history.replaceState(null,"",location.pathname+location.search+"#game="+encodeURIComponent(next));
- if(!dialog.open)dialog.showModal();$("gd-close").focus();return true;
+ ensure();
+ if(!box.hidden&&ref!==next){if(busy){status("Still saving.");return false;}if(!confirmDiscard()){restoreHash();return false;}}
+ if(box.hidden||ref!==next){ref=next;fresh=null;showAll=false;
+  $("gd-title").textContent=g.title;about(g);
+  $("gd-new").value="";$("gd-new").defaultValue="";status("");render();}
+ box.hidden=false;document.body.classList.add("ludus-in-journal");
+ if(!fromHash||location.hash!==titleHash())history.replaceState(null,"",location.pathname+location.search+titleHash());
+ land();
+ return true;
 }
-function openHash(){const m=/^#game=([^&]+)$/.exec(location.hash);if(!m){if(dialog?.open)requestClose();return;}try{if(!open(decodeURIComponent(m[1]),true)&&dialog?.open)restoreHash();}catch{if(dialog?.open)restoreHash();}}
-root.LudusTitleDesk=Object.freeze({open,connect(fn,sharedWriter){onChange=fn;writer=sharedWriter||null;openHash();window.addEventListener("hashchange",openHash);}});
+/* land with the game's name and the box to write in under the bar; the page above can still settle for a moment (the shelves' art,
+   the scene), so it is put right again until you touch, scroll or type */
+function land(){let moved=false;const stop=()=>{moved=true;};["pointerdown","wheel","touchstart","keydown"].forEach(t=>addEventListener(t,stop,{once:true,passive:true,capture:true}));
+ const go=()=>{if(moved||box.hidden)return;const bar=document.querySelector(".bar"),top=bar?Math.max(0,bar.getBoundingClientRect().bottom):56;const y=box.getBoundingClientRect().top+scrollY-top-10;if(Math.abs(y-scrollY)>2)scrollTo({top:y,behavior:"instant"});};
+ requestAnimationFrame(()=>{go();$("gd-title").focus({preventScroll:true});});[350,900,1800].forEach(ms=>setTimeout(go,ms));}
+function titleHash(){return "#game="+encodeURIComponent(ref);}
+function restoreHash(){if(ref)history.replaceState(null,"",location.pathname+location.search+titleHash());}
+function close(toRoom){
+ if(!box||box.hidden)return true;
+ if(busy){status("Still saving.");return false;}
+ if(!confirmDiscard()){restoreHash();return false;}
+ const old=ref;box.hidden=true;document.body.classList.remove("ludus-in-journal");ref=null;fresh=null;undo=null;
+ $("gd-new").value="";$("gd-new").defaultValue="";$("gd-notes").replaceChildren();$("gd-legacy").replaceChildren();
+ if(location.hash==="#game="+encodeURIComponent(old))history.replaceState(null,"",location.pathname+location.search);
+ if(toRoom){try{if(root.LUDUS_ROOM_PICK)root.LUDUS_ROOM_PICK(N.TITLES[old]);}catch(_){}const c=document.querySelector("[data-place-now]");if(c)c.scrollIntoView({block:"center"});else scrollTo(0,0);}
+ return true;
+}
+function openHash(){const m=/^#game=([^&]+)$/.exec(location.hash);if(!m){if(box&&!box.hidden)close(false);return;}try{if(!open(decodeURIComponent(m[1]),true)&&box&&!box.hidden)restoreHash();}catch{if(box&&!box.hidden)restoreHash();}}
+/* the newest open entry for a title, for the room's card */
+function latest(title){const r=N.refFor(title);if(!r)return null;const s=state();if(!s.ok)return null;const rows=s.rows.filter(x=>x.gameRef===r&&!x.archived);if(!rows.length)return null;return rows.map((x,k)=>[x,k]).sort((a,b)=>String(stamp(b[0])).localeCompare(String(stamp(a[0])))||b[1]-a[1])[0][0];}
+root.LudusTitleDesk=Object.freeze({open,close:()=>close(true),latest,when,connect(fn,sharedWriter){onChange=fn;writer=sharedWriter||null;openHash();window.addEventListener("hashchange",openHash);}});
 })(globalThis);
