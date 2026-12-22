@@ -117,10 +117,13 @@
     ["lures", "Phishing lures", "What this year's scams look like", "t-lures", "#hermes-lures", "M-20 -30v40a20 20 0 0 0 40 0 M20 10l8 -8"],
     ["done", "Done", "The archive", "t-sylade", "#l-done", "M-26 0l16 16l36 -36"],
   ];
+  /* the phishing advisories shipped with Hermes (phishing-lures.js), dated ones newest first: real things to read on a fresh device */
+  const lures = () => (window.PHISHING_LURES || []).slice().sort((a, b) => String(b.published || "").localeCompare(String(a.published || ""))).slice(0, 10);
   function shelves() {
     const items = M.open();
     return [
       items.length ? { id: "open", title: "On the board", note: "Soonest first", shape: "square", items: items.map((m) => ({ id: m.id, title: m.from, sub: [m.about, m.due ? M.when(M.daysTo(m.due)) : null].filter(Boolean).join(" · "), art: { sig: "m" + m.id + m.kind + (late(m) ? "l" : "") + m.amount, draw: (g, w, ht) => boxCard(g, w, ht, m) }, open: () => { sel = m.id; if (PL) PL.refresh(); scrollTo({ top: 0, behavior: "smooth" }); } })) } : null,
+      lures().length ? { id: "lures", title: "Scams going round", note: "Newest first, from the advisories Hermes keeps", shape: "square", items: lures().map((l, i) => ({ id: "l" + (l.n || i), title: l.biller, sub: l.pattern, art: { sig: "lure" + (l.n || i), draw: (g, w, ht) => door(g, w, ht, "M-20 -30v40a20 20 0 0 0 40 0 M20 10l8 -8") }, open: () => tab("t-lures", "#hermes-lures") })) } : null,
       { id: "tools", title: "The post room", shape: "square", items: TOOLS.map(([id, t, s, tb, q, d]) => ({ id, title: t, sub: s, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => tab(tb, q) })) },
     ];
   }
