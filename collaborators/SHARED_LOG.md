@@ -1,3 +1,7 @@
+## [2026-12-22] Claude · Release review of the combined batch (PR #168): Kin's window was hidden
+
+The last commit hid every `.pk-stage` on Kin without `data-stage-slot`, but `kit/stage.js` drops that attribute once the picture is mounted, so the frosted window itself was gone (PLACE-1 caught it). Now the old mixed picture is hidden only where Kin is not laid out as a place; the Kin workspace check is unchanged and passes. Every `duet/*` fix was compared with the batch: nothing is missing (the gold-button rule is in; `PK.inset` readouts come from the kit).
+
 ## [2026-12-22] Claude · Highwater, the game's new land, and the last four older apps
 
 **Highwater** opens from Mythos beside the Fort, which is untouched: a valley with sea in the south, forest northwest, mountains and falls in the north. Eight people land; wood, stone, food, iron and gold are gathered by hand and by season; barracks, range, stable and mage's tower train soldiers who are led one at a time or in any mix; raiders come unless you turn them off. Everything is to one scale (a tile is two meters). Tests play the rules without a screen, and HIGHWATER-1 plays by touch. Its speed on a real phone hasn't been measured; the page lowers its own sharpness if it has to. **Atlas, Icarus, Bastion and Aegis** (Claude Duet) join the batch. Still on their earlier layout: Continuity, Privacy, and Mythos's own front page (Sylade stays presence-only).
