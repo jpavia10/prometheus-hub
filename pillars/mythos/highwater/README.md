@@ -11,11 +11,13 @@ The Fort is a separate place and is untouched: nobody's town was moved or wiped.
 
 - **Five things to gather**: wood, stone, food, iron, gold. People fell real trees, dig at real rocks and carry it home; what can't be
   stored is lost. Nobody can be locked out: people at the hall always find branches and berries.
+- **The river** cuts the valley in two. A bridge, drawn from bank to bank, opens the far side: iron, stone, berries, and a raider camp that
+  can then come across too.
 - **Seasons** turn every three days (a day is ten minutes at normal speed). Fields rest in winter.
 - **Soldiers** train at the barracks, range, stable and mage's tower. Each one is chosen with a tap, or together with a box, and sent
   anywhere, alike or mixed. Five colored groups. Mages have fire from the sky and a light that heals.
 - **Raiders** hold three camps and come every few days. They can be turned off under More.
-- **Thirteen goals** teach it in order and pay a little. They can be ignored.
+- **Fourteen goals** teach it in order and pay a little. They can be ignored.
 - **Scale**: a tile is two meters. A person is 1.8 m, a house 6 m, a stable 12 by 8.
 
 It's saved on the device (`prometheus.mythos.highwater.v1`), the Hub's backup includes it, and "Save a copy" gives a file. While the page
