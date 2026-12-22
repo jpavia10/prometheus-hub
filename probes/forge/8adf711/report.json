@@ -1,0 +1,574 @@
+{
+ "pillar": "forge",
+ "taken": "2026-12-22T07:23:53Z",
+ "sets": {
+  "before": {
+   "commit": "dfa58e1a61c9c8c96b78f328397fbb88d913a901",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.39,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Forge"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Agent exchange"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Forge \u00b7 the AI work floor"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "To do now"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        11.5,
+        "All"
+       ],
+       [
+        "button.pk-cp-pill",
+        11.5,
+        "Gemini"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "Workload"
+       ],
+       [
+        "span.wp-k",
+        10,
+        "To do now"
+       ],
+       [
+        "span",
+        11,
+        "Pillars"
+       ],
+       [
+        "small",
+        10.5,
+        "4 late \u00b7 8 due this week \u00b7 2 done in 7 d"
+       ],
+       [
+        "small",
+        10,
+        "Gemini 4 Carbon in Antigravity \u00b7 builds "
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Expor"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Games"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ]
+      ],
+      "tiny": [
+       [
+        "button.pk-cp-pill.on",
+        38,
+        44,
+        "All"
+       ]
+      ],
+      "wide": 384,
+      "high": 2595
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.19,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Forge"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Agent exchange"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Forge \u00b7 the AI work floor"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "To do now"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        11.5,
+        "All"
+       ],
+       [
+        "button.pk-cp-pill",
+        11.5,
+        "Gemini"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "Workload"
+       ],
+       [
+        "span.wp-k",
+        10,
+        "To do now"
+       ],
+       [
+        "span",
+        11,
+        "Pillars"
+       ],
+       [
+        "small",
+        10.5,
+        "4 late \u00b7 8 due this week \u00b7 2 done in 7 d"
+       ],
+       [
+        "small",
+        10,
+        "Gemini 4 Carbon in Antigravity \u00b7 builds "
+       ],
+       [
+        "button.segb.on",
+        12,
+        "All"
+       ],
+       [
+        "button.segb",
+        12,
+        "Gemini"
+       ],
+       [
+        "span.pill.bad",
+        11,
+        "42 d late"
+       ],
+       [
+        "span.pill.warn",
+        11,
+        "sent back"
+       ],
+       [
+        "span.pill.hot",
+        11,
+        "due tomorrow"
+       ],
+       [
+        "th",
+        10,
+        "Place"
+       ],
+       [
+        "td",
+        12.5,
+        "Titan"
+       ],
+       [
+        "b",
+        12.5,
+        "21"
+       ],
+       [
+        "small",
+        11.5,
+        "30 pillars"
+       ],
+       [
+        "span.q-mk",
+        9.5,
+        "Last 10 avg"
+       ],
+       [
+        "span.q-sc-chip.hi",
+        11,
+        "10"
+       ],
+       [
+        "summary",
+        12,
+        "By pillar (30)"
+       ],
+       [
+        "td.warn",
+        12.5,
+        "6% (5/81)"
+       ],
+       [
+        "td.ok",
+        12.5,
+        "100% (32/32)"
+       ],
+       [
+        "td.bad",
+        12.5,
+        "26% (5/19)"
+       ],
+       [
+        "label.f",
+        10.5,
+        "ToGeminiGrokMuseChatGPTCarbon (Gemini 4 "
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "The task"
+       ],
+       [
+        "button#fv-run.btn.quiet",
+        12.5,
+        "Validate Delivery"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Expor"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Games"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        151,
+        30,
+        "Agent exchange"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        38,
+        30,
+        "All"
+       ],
+       [
+        "button.pk-cp-pill",
+        61,
+        30,
+        "Gemini"
+       ],
+       [
+        "button#pk-tab-0.tab",
+        94,
+        40,
+        "Workload"
+       ],
+       [
+        "button#pk-tab-1.tab",
+        68,
+        40,
+        "Tasks"
+       ],
+       [
+        "button#pk-tab-2.tab",
+        73,
+        40,
+        "Pillars"
+       ],
+       [
+        "button#pk-tab-3.tab",
+        74,
+        40,
+        "Scores"
+       ],
+       [
+        "button#pk-tab-4.tab",
+        80,
+        40,
+        "Quality"
+       ],
+       [
+        "button#pk-tab-5.tab",
+        126,
+        40,
+        "Hand out work"
+       ],
+       [
+        "button#pk-tab-6.tab",
+        175,
+        40,
+        "Instant AI Drop & Cit\u2026"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "summary",
+        357,
+        28,
+        "By pillar (30)"
+       ],
+       [
+        "button#fv-run.btn.quiet",
+        124,
+        34,
+        "Validate Delivery"
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 10865
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "8adf7117fc83c0daf1a41fb5dee4a91a8ca2cf32",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-anvils.png",
+      "phone-99-where-it-stopped.png"
+     ],
+     "errors": [],
+     "load_s": 0.29,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3635
+     },
+     "start": {
+      "muse": {
+       "open": 6,
+       "scored": 247
+      },
+      "card": {
+       "kicker": "Delivered, not checked \u00b7 3",
+       "title": "Muse: Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json)",
+       "go": "See it in the list"
+      }
+     },
+     "fail": "walk did not finish: Locator.select_option: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#f-form\").locator(\"[name=ai]\")\n    - locator resolved to <select name=\"ai\">\u2026</select>\n  - attempting select option action\n    2 \u00d7 waiting for element to be visible and enabled\n      - element is not visible\n    - ret"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-anvils.png",
+      "desktop-05-after.png"
+     ],
+     "errors": [],
+     "load_s": 0.5,
+     "audit": {
+      "small": [
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "span",
+        10.5,
+        "AI \u00b7 submissions"
+       ],
+       [
+        "span.q-mk",
+        9.5,
+        "Last 10 avg"
+       ],
+       [
+        "span.q-sc-chip.hi",
+        11,
+        "10"
+       ],
+       [
+        "summary",
+        12,
+        "By pillar (30)"
+       ]
+      ],
+      "tiny": [
+       [
+        "summary",
+        323,
+        28,
+        "By pillar (30)"
+       ]
+      ],
+      "wide": 1440,
+      "high": 12052
+     },
+     "start": {
+      "muse": {
+       "open": 6,
+       "scored": 247
+      },
+      "card": {
+       "kicker": "Delivered, not checked \u00b7 3",
+       "title": "Muse: Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json)",
+       "go": "See it in the list"
+      }
+     },
+     "handed": {
+      "open": 7,
+      "scored": 247
+     },
+     "scored": {
+      "open": 6,
+      "scored": 248
+     },
+     "cleared": {
+      "muse": {
+       "open": 6,
+       "scored": 248
+      },
+      "row": false
+     },
+     "result": "score kept after clearing"
+    }
+   ]
+  }
+ }
+}
