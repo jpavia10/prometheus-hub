@@ -1,0 +1,299 @@
+{
+ "pillar": "garage",
+ "taken": "2026-12-22T19:07:10Z",
+ "sets": {
+  "before": {
+   "commit": "9a49dd7e9b77b764a7b51bd06ffc5c6d216128c3",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 1.56,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 5097
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 1.31,
+     "audit": {
+      "small": [
+       [
+        "span.stat-k",
+        10,
+        "Estimated fuel \u00b7 84 mi"
+       ]
+      ],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        909,
+        40,
+        "Example morning garage tempera"
+       ],
+       [
+        "a.stat-s",
+        61,
+        18,
+        "NHTSA \u2197"
+       ],
+       [
+        "input#g-chains-carried",
+        24,
+        24,
+        ""
+       ],
+       [
+        "summary",
+        1082,
+        24,
+        "Chain-control rules (10) & Tej"
+       ],
+       [
+        "input",
+        24,
+        24,
+        ""
+       ],
+       [
+        "button.chip.on",
+        37,
+        28,
+        "All"
+       ],
+       [
+        "button.chip",
+        110,
+        28,
+        "Sorento Hybrid"
+       ]
+      ],
+      "wide": 1440,
+      "high": 30414
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "2f083286279699a16f349992fcf193e3958ef8cb",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-the-bike.png",
+      "phone-05-the-form.png",
+      "phone-06-in-the-room.png",
+      "phone-07-logbook-after-reload.png"
+     ],
+     "errors": [],
+     "load_s": 1.63,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 4610
+     },
+     "ready": {
+      "room": true,
+      "garage": true,
+      "of": "function"
+     },
+     "before": {
+      "active": "sorento",
+      "logged": 0,
+      "kicker": "2025 Sorento Hybrid \u00b7 odometer not set",
+      "title": "Log the last service you did",
+      "sub": "18 services on the schedule, none logged yet, so none can say when it is due.",
+      "go": "Log a service",
+      "also": "Set the odometer"
+     },
+     "after_tap": {
+      "active": "mt07",
+      "logged": 0,
+      "kicker": "2021 Yamaha MT-07 \u00b7 odometer not set",
+      "title": "Log the last service you did",
+      "sub": "35 services on the schedule, none logged yet, so none can say when it is due.",
+      "go": "Log a service",
+      "also": "Set the odometer"
+     },
+     "form": {
+      "top": 238,
+      "picked": "Break-in (initial) service",
+      "which": [
+       "Sorento",
+       "MT-07*"
+      ],
+      "more_open": false
+     },
+     "after_log": {
+      "active": "mt07",
+      "logged": 1,
+      "kicker": "2021 Yamaha MT-07 \u00b7 6,200 mi \u00b7 saved just now",
+      "title": "Break-in (initial) service is in your logbook",
+      "sub": "It does not repeat.",
+      "go": "Log another",
+      "also": "Undo"
+     },
+     "after_undo": {
+      "active": "mt07",
+      "logged": 0,
+      "kicker": "2021 Yamaha MT-07 \u00b7 odometer not set",
+      "title": "Log the last service you did",
+      "sub": "35 services on the schedule, none logged yet, so none can say when it is due.",
+      "go": "Log a service",
+      "also": "Set the odometer"
+     },
+     "after_reload": {
+      "active": "mt07",
+      "logged": 1,
+      "kicker": "2021 Yamaha MT-07 \u00b7 6,200 mi",
+      "title": "Log the last service you did",
+      "sub": "34 services on the schedule, none logged yet, so none can say when it is due.",
+      "go": "Log a service",
+      "also": "The Sorento"
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-the-bike.png",
+      "desktop-05-the-form.png",
+      "desktop-06-in-the-room.png",
+      "desktop-07-logbook-after-reload.png"
+     ],
+     "errors": [],
+     "load_s": 2.16,
+     "audit": {
+      "small": [
+       [
+        "span.stat-k",
+        10,
+        "Estimated fuel \u00b7 84 mi"
+       ]
+      ],
+      "tiny": [
+       [
+        "a.stat-s",
+        61,
+        18,
+        "NHTSA \u2197"
+       ],
+       [
+        "input#g-chains-carried",
+        24,
+        24,
+        ""
+       ],
+       [
+        "summary",
+        1082,
+        24,
+        "Chain-control rules (10) & Tej"
+       ],
+       [
+        "input",
+        24,
+        24,
+        ""
+       ],
+       [
+        "button.chip.on",
+        37,
+        28,
+        "All"
+       ],
+       [
+        "button.chip",
+        110,
+        28,
+        "Sorento Hybrid"
+       ]
+      ],
+      "wide": 1440,
+      "high": 18830
+     },
+     "ready": {
+      "room": true,
+      "garage": true,
+      "of": "function"
+     },
+     "before": {
+      "active": "sorento",
+      "logged": 0,
+      "kicker": "2025 Sorento Hybrid \u00b7 odometer not set",
+      "title": "Log the last service you did",
+      "sub": "18 services on the schedule, none logged yet, so none can say when it is due.",
+      "go": "Log a service",
+      "also": "Set the odometer"
+     },
+     "after_tap": {
+      "active": "mt07",
+      "logged": 0,
+      "kicker": "2021 Yamaha MT-07 \u00b7 odometer not set",
+      "title": "Log the last service you did",
+      "sub": "35 services on the schedule, none logged yet, so none can say when it is due.",
+      "go": "Log a service",
+      "also": "Set the odometer"
+     },
+     "form": {
+      "top": 343,
+      "picked": "Break-in (initial) service",
+      "which": [
+       "Sorento",
+       "MT-07*"
+      ],
+      "more_open": false
+     },
+     "after_log": {
+      "active": "mt07",
+      "logged": 1,
+      "kicker": "2021 Yamaha MT-07 \u00b7 6,200 mi \u00b7 saved just now",
+      "title": "Break-in (initial) service is in your logbook",
+      "sub": "It does not repeat.",
+      "go": "Log another",
+      "also": "Undo"
+     },
+     "after_undo": {
+      "active": "mt07",
+      "logged": 0,
+      "kicker": "2021 Yamaha MT-07 \u00b7 odometer not set",
+      "title": "Log the last service you did",
+      "sub": "35 services on the schedule, none logged yet, so none can say when it is due.",
+      "go": "Log a service",
+      "also": "Set the odometer"
+     },
+     "after_reload": {
+      "active": "mt07",
+      "logged": 1,
+      "kicker": "2021 Yamaha MT-07 \u00b7 6,200 mi",
+      "title": "Log the last service you did",
+      "sub": "34 services on the schedule, none logged yet, so none can say when it is due.",
+      "go": "Log a service",
+      "also": "The Sorento"
+     }
+    }
+   ]
+  }
+ }
+}
