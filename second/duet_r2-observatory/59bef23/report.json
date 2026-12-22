@@ -1,0 +1,73 @@
+{
+ "taken": "2026-12-22T21:24:53Z",
+ "pillars": {
+  "observatory": {
+   "load_s": 0.27,
+   "first": {
+    "url": "/pillars/observatory/",
+    "y": 0,
+    "pageScreens": 3.5,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Your subjects",
+     "The observatory"
+    ],
+    "tabs": [
+     "Subjects as a sky",
+     "Subjects",
+     "Every headline from t\u2026",
+     "Dome at a glance",
+     "Notes",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "Scan now",
+   "goldTitle": "Scan the sky for headlines",
+   "land": {
+    "url": "/pillars/observatory/",
+    "y": 0,
+    "pageScreens": 4.9,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Your subjects",
+     "The observatory"
+    ],
+    "tabs": [
+     "Subjects as a sky",
+     "Subjects",
+     "Every headline from t\u2026",
+     "Dome at a glance",
+     "Notes",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
