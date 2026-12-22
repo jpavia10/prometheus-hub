@@ -441,6 +441,8 @@ function drawFinder(){
  if(utils.length){rows.append(el('h2','finder-group','Utilities'));for(const [name,url] of utils){const b=el('button','finder-primary',name);b.type='button';b.dataset.finderResult='utility';b.onclick=()=>{finderNavigating=true;drawer.close();location.assign(url);};rows.append(b);}}
  $('finder-status').textContent=q?matches.reduce((n,d)=>n+d.ids.length,0)+' destinations':'42 destinations · route-only preview';
 }
+/* search also reads each pillar's own name and what it is for from pillars.json (22 Dec 2026: "insurance" found nothing, though Aegis is Insurance & Cover) */
+let WORDS=null;function words(id){if(WORDS===null){WORDS={};fetch('pillars.json').then(r=>r.json()).then(j=>{for(const p of j.pillars||[])WORDS[p.id]=[p.name,p.shortName,p.what].join(' ');if(drawer.open)drawRows()}).catch(()=>{})}return WORDS[id]||''}
 function drawRows(){
  if(drawerMode==='finder'){drawFinder();return;}
  const rows=$('rows');rows.replaceChildren();const q=query.value.trim().toLowerCase();
@@ -494,7 +496,7 @@ function drawRows(){
  /* the Fort is a game inside Mythos, not a pillar: name it and it opens at once (21 Dec 2026) */
  if(q.length>2&&(['fort','castle','island'].some(w=>w.startsWith(q))||(q.length>4&&'the fort'.startsWith(q)))){n++;add('The Fort',P.mythos,'Mythos ↗',()=>{drawer.close();location.assign('pillars/mythos/fort/')},'sub')}
  for(let d of atlas.districts){
- const group=d.name.toLowerCase().includes(q),hit=d.pillars.filter(id=>{let p=P[id];return group||[p.name,p.id,p.registryName,p.description,p.landmark].join(' ').toLowerCase().includes(q)});
+ const group=d.name.toLowerCase().includes(q),hit=d.pillars.filter(id=>{let p=P[id];const hay=[p.name,p.id,p.registryName,p.description,p.landmark,words(id)].join(' ').toLowerCase();return group||q.split(/\s+/).filter(Boolean).every(w=>hay.includes(w))});
  if(hit.length===0)continue;
  n++;add(d.name,d,d.pillars.length+'  ›',()=>go(d.id),'section');
  if(drawerMode!=='menu'||q)for(let id of hit){let p=P[id];add(p.name,p,p.route?'›':p.placeholderRoute?'Placeholder':'Planned',()=>go(d.id,id),'sub')}
