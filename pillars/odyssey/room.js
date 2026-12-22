@@ -153,19 +153,8 @@
   /* ---------- the globe (stage.js) lives with the tools now ---------- */
   const globeBox = h("section.glass.span-12.o-globe", { id: "o-globe", "aria-label": "Your travel world" }, h("h2", null, "Your travel world"), h("p.stat-s", null, "Every trip on a globe, in the order you took them. Tap it for the next trip."), h("div.o-globe-frame"));
   const grid = document.querySelector("#app .grid"); if (grid) grid.append(globeBox);   /* last, so the trip files and the index keep their sections */
-  window.ODYSSEY_GLOBE_MOUNT = function (o) {
-    const frame = globeBox.querySelector(".o-globe-frame"), cv = h("canvas", { role: "img", "aria-label": o.label || "Your travel world" }); frame.append(cv);
-    const g = cv.getContext("2d"), cs = getComputedStyle(document.body), S = { w: 1, h: 1, dpr: 1, t: 0, dt: 0.016, still: STILL, ptr: { x: -1, y: -1 }, canvas: cv, layer: frame, data: null, accent: cs.getPropertyValue("--accent").trim() || "#9fd4d0", accent2: cs.getPropertyValue("--accent-2").trim() || "#f4d494", tick: 0 };
-    let raf = 0, seen = false, last = 0;
-    const size = () => { const r = cv.getBoundingClientRect(); S.w = Math.max(1, r.width); S.h = Math.max(1, r.height); S.dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(S.w * S.dpr); cv.height = Math.round(S.h * S.dpr); };
-    const frameOnce = () => { g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); g.clearRect(0, 0, S.w, S.h); try { o.draw(g, S, PK.ink); } catch (e) { console.error("[globe]", e); } };
-    const loop = (t) => { raf = 0; if (!seen || document.hidden) return; S.dt = Math.min(0.1, (t - last) / 1000 || 0.016); last = t; S.t += S.dt; frameOnce(); if (!STILL) raf = requestAnimationFrame(loop); };
-    const refresh = () => { try { S.data = o.data ? o.data(S) : null; } catch (e) { S.data = null; } if (STILL || !raf) frameOnce(); };
-    cv.addEventListener("click", (e) => { const r = cv.getBoundingClientRect(); if (o.tap) { o.tap(e.clientX - r.left, e.clientY - r.top, S); refresh(); } });
-    new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }, { rootMargin: "80px" }).observe(cv);
-    addEventListener("resize", () => { size(); frameOnce(); }); addEventListener("pk:store", refresh);
-    size(); if (o.init) o.init(S, PK.ink); refresh(); window.__odysseyGlobe = { S, section: globeBox, canvas: cv }; return { S, refresh };
-  };
+  /* mounted while its section is still closed, so it has to be measured again when that opens: PK.inset watches its size */
+  window.ODYSSEY_GLOBE_MOUNT = function (o) { const a = PK.inset(globeBox.querySelector(".o-globe-frame"), o); window.__odysseyGlobe = { S: a.S, section: globeBox, canvas: a.S.canvas }; return a; };
 
   const PL = PK.place({ scene, now, shelves, desk: { title: "Your trips and the house", note: "Every trip file, the routes, the atlas and the checks before you go" } });
   window.__odyRoom = { trip, photo, next: () => show(1, 0, PL && PL.scene ? PL.scene.S : null), at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), glass: GLASS, house: HOUSE };
