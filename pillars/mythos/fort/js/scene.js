@@ -20,7 +20,7 @@ class List { constructor() { this.A = new Float32Array(256); this.B = new Float3
   add(a, b) { const k = a.length / 4; this.need(k); this.A.set(a, this.n * 4); this.B.set(b, this.n * 4); this.n += k; } push(a0, a1, a2, a3, b0, b1, b2, b3) { this.need(1); const q = this.n * 4, A = this.A, B = this.B; A[q] = a0; A[q + 1] = a1; A[q + 2] = a2; A[q + 3] = a3; B[q] = b0; B[q + 1] = b1; B[q + 2] = b2; B[q + 3] = b3; this.n++; } done() { return { A: this.A.slice(0, this.n * 4), B: this.B.slice(0, this.n * 4), n: this.n }; } }
 class Batch {
   constructor(geo, mats) { this.geo = geo; this.list = new List(); this.meshes = mats.map(([scene, mat, order]) => { const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.matrixAutoUpdate = false; m.renderOrder = order || 0; m.visible = false; scene.add(m); return m; }); this.attach(); }
-  attach() { for (const [n, k] of [["iA", "A"], ["iB", "B"]]) { const a = new THREE.InstancedBufferAttribute(this.list[k], 4); a.setUsage(THREE.DynamicDrawUsage); this.geo.setAttribute(n, a); } this.list.grew = false; }
+  attach() { for (const [n, k] of [["iA", "A"], ["iB", "B"]]) { const a = new THREE.InstancedBufferAttribute(this.list[k], 4); a.setUsage(THREE.DynamicDrawUsage); this.geo.setAttribute(n, a); } this.list.grew = false; /* three keeps the first capacity it saw and would draw no more than that: walls went missing after a close look */ this.geo._maxInstanceCount = undefined; }
   reset() { this.list.n = 0; }
   commit() { const n = this.list.n; if (this.list.grew) this.attach(); else for (const k of ["iA", "iB"]) { const a = this.geo.attributes[k]; a.clearUpdateRanges(); a.addUpdateRange(0, n * 4); a.needsUpdate = true; } this.geo.instanceCount = n; for (const m of this.meshes) m.visible = n > 0; }
 }
