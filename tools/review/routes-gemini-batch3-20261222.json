@@ -1,0 +1,191 @@
+[
+ {
+  "id": "hearth-cockpit",
+  "path": "pillars/hearth/",
+  "wait": "body",
+  "settle": 3500,
+  "title": "hearth cockpit",
+  "steps": [
+   {
+    "click": "canvas.pk-cp-cv",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "garage-cockpit",
+  "path": "pillars/garage/",
+  "wait": "body",
+  "settle": 3500,
+  "title": "garage cockpit",
+  "steps": [
+   {
+    "click": "canvas.pk-cp-cv",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "quartermaster-cockpit",
+  "path": "pillars/quartermaster/",
+  "wait": "body",
+  "settle": 3500,
+  "title": "quartermaster cockpit",
+  "steps": [
+   {
+    "click": "canvas.pk-cp-cv",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "odyssey-cockpit",
+  "path": "pillars/odyssey/",
+  "wait": "body",
+  "settle": 3500,
+  "title": "odyssey cockpit",
+  "steps": [
+   {
+    "click": "canvas.pk-cp-cv",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "forge-cockpit",
+  "path": "pillars/forge/",
+  "wait": "body",
+  "settle": 3500,
+  "title": "forge cockpit",
+  "steps": [
+   {
+    "click": "canvas.pk-cp-cv",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "apollo-cockpit",
+  "path": "pillars/apollo/",
+  "wait": "body",
+  "settle": 3500,
+  "title": "apollo cockpit",
+  "steps": [
+   {
+    "click": "canvas.pk-cp-cv",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "observatory-cockpit",
+  "path": "pillars/observatory/",
+  "wait": "body",
+  "settle": 3500,
+  "title": "observatory cockpit",
+  "steps": [
+   {
+    "click": "canvas.pk-cp-cv",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "mythos-cockpit",
+  "path": "pillars/mythos/",
+  "wait": "body",
+  "settle": 3500,
+  "title": "mythos cockpit",
+  "steps": [
+   {
+    "click": "canvas.pk-cp-cv",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "selling-cockpit",
+  "path": "pillars/selling/",
+  "wait": "body",
+  "settle": 3500,
+  "title": "selling cockpit",
+  "steps": [
+   {
+    "click": "canvas.pk-cp-cv",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "records-cockpit",
+  "path": "pillars/records/",
+  "wait": "body",
+  "settle": 3500,
+  "title": "records cockpit",
+  "steps": [
+   {
+    "click": "canvas.pk-cp-cv",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "privacy-cockpit",
+  "path": "pillars/privacy/",
+  "wait": "body",
+  "settle": 3500,
+  "title": "privacy cockpit",
+  "steps": [
+   {
+    "click": "canvas.pk-cp-cv",
+    "wait": 900,
+    "timeout": 8000
+   }
+  ]
+ },
+ {
+  "id": "kin",
+  "path": "pillars/kin/",
+  "wait": "body",
+  "settle": 3500,
+  "title": "Kin"
+ },
+ {
+  "id": "kin-album",
+  "path": "pillars/kin/album/",
+  "wait": "body",
+  "settle": 3500,
+  "title": "Kin album"
+ },
+ {
+  "id": "kin-tree",
+  "path": "pillars/kin/tree/",
+  "wait": "body",
+  "settle": 4000,
+  "title": "Kin tree"
+ },
+ {
+  "id": "athenaeum",
+  "path": "pillars/athenaeum/",
+  "wait": "body",
+  "settle": 3500,
+  "title": "Athenaeum"
+ },
+ {
+  "id": "home",
+  "path": "index.html?arrival=skip",
+  "wait": "body",
+  "settle": 5000,
+  "title": "Home"
+ }
+]
