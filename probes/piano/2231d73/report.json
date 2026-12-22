@@ -1,0 +1,876 @@
+{
+ "pillar": "piano",
+ "taken": "2026-12-22T10:21:15Z",
+ "sets": {
+  "before": {
+   "commit": "6a5dd7d987d9333838fc3d95bcb0ed6a388f6eab",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.39,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Bossa Piano Studio"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Piano \u00b7 bossa nova, one clean rep at a t"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Standards with their changes"
+       ],
+       [
+        "span.pk-cp-kicker",
+        11,
+        "Rhodes Voicing Deck \u00b7 Playable Keys & 3-"
+       ],
+       [
+        "span.pk-cp-live",
+        11,
+        "P-145BT Companion"
+       ],
+       [
+        "button.pk-cp-pill",
+        11.5,
+        "\u25b6 Bossa Groove"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        11.5,
+        "Dm9"
+       ],
+       [
+        "p.pk-cp-readout",
+        11.5,
+        "Tap keys or chord pads for Rhodes voicin"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "Harmonic Studio \u2014 Sequencer, Voicings, S"
+       ],
+       [
+        "span.p-seq-lbl",
+        9,
+        "Beat"
+       ],
+       [
+        "label.f",
+        10.5,
+        "Tempo (BPM)"
+       ],
+       [
+        "button#p-play-prog.btn.small",
+        12.5,
+        "Play progression"
+       ],
+       [
+        "button#p-clave.btn.quiet",
+        12.5,
+        "2 & 4 Clave: OFF"
+       ],
+       [
+        "button#p-stop.btn.quiet",
+        12.5,
+        "Stop"
+       ],
+       [
+        "button#p-pat-std.btn.quiet",
+        12.5,
+        "Standard (1 + a)"
+       ],
+       [
+        "button#p-pat-sparse.btn.quiet",
+        12.5,
+        "Sparse (\"1 + 2\")"
+       ],
+       [
+        "span.p-voicing-title",
+        10.5,
+        "Voicing & Inversion Studio"
+       ],
+       [
+        "button#p-play-vl.btn.small",
+        12.5,
+        "Play Voice-Led ii\u2013V\u2013I\u2013vi"
+       ],
+       [
+        "button#p-v-0.p-seg-btn",
+        11,
+        "Shell"
+       ],
+       [
+        "button#p-v-1.p-seg-btn",
+        11,
+        "1st Inv"
+       ],
+       [
+        "button#p-v-2.p-seg-btn",
+        11,
+        "Rootless A"
+       ],
+       [
+        "button#p-v-3.p-seg-btn",
+        11,
+        "Rootless B"
+       ],
+       [
+        "span",
+        10,
+        "ii"
+       ],
+       [
+        "span.p-prog-travel",
+        10,
+        "Shell"
+       ],
+       [
+        "div.p-prog-form",
+        11,
+        "R-3-9 \u00b7 D F E"
+       ],
+       [
+        "div#p-voicing-readout.p-voicing-readout",
+        12,
+        "Cmaj7 \u00b7 Shell \u00b7 C(R) \u00b7 E(3) \u00b7 B(7)"
+       ],
+       [
+        "b",
+        12,
+        "Cmaj7"
+       ],
+       [
+        "button#p-drill-btn.btn.small",
+        12.5,
+        "Drill Random Note"
+       ],
+       [
+        "span.p-role-chip",
+        10.5,
+        "13 Color"
+       ],
+       [
+        "button#p-oct-shift.btn.quiet",
+        12.5,
+        "Octave: C4\u2013B5"
+       ],
+       [
+        "span.p-key-note",
+        8,
+        "C4"
+       ],
+       [
+        "button#p-rec-btn.btn.quiet",
+        12.5,
+        "Record local audio take"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Nothi"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ]
+      ],
+      "tiny": [
+       [
+        "button.p-seq-cell.stab",
+        24,
+        21,
+        "Chord stab step 1"
+       ],
+       [
+        "button.p-seq-cell.bass",
+        24,
+        17,
+        "Bass step 1"
+       ],
+       [
+        "button#p-v-0.p-seg-btn",
+        72,
+        30,
+        "Shell"
+       ],
+       [
+        "button#p-v-1.p-seg-btn",
+        72,
+        30,
+        "1st Inv"
+       ],
+       [
+        "button#p-v-2.p-seg-btn",
+        72,
+        30,
+        "Rootless A"
+       ],
+       [
+        "button#p-v-3.p-seg-btn",
+        72,
+        30,
+        "Rootless B"
+       ],
+       [
+        "button.p-key.p-key-w",
+        20,
+        110,
+        "RAC4"
+       ],
+       [
+        "button.p-key.p-key-b",
+        14,
+        66,
+        "WC#4"
+       ]
+      ],
+      "wide": 384,
+      "high": 2743
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.4,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Bossa Piano Studio"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Piano \u00b7 bossa nova, one clean rep at a t"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Standards with their changes"
+       ],
+       [
+        "span.pk-cp-kicker",
+        11,
+        "Rhodes Voicing Deck \u00b7 Playable Keys & 3-"
+       ],
+       [
+        "span.pk-cp-live",
+        11,
+        "P-145BT Companion"
+       ],
+       [
+        "button.pk-cp-pill",
+        11.5,
+        "\u25b6 Bossa Groove"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        11.5,
+        "Dm9"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "p.p-desk-kicker",
+        10.5,
+        "Your pattern \u00b7 the whole method, for now"
+       ],
+       [
+        "button#p-desk-load.btn.small",
+        12.5,
+        "Load \u201c1 + 2\u201d in the sequencer"
+       ],
+       [
+        "span.p-keychip",
+        11,
+        "Key of E"
+       ],
+       [
+        "span.p-metachip",
+        11,
+        "4/4"
+       ],
+       [
+        "p.p-sheet-comp",
+        11,
+        "Jobim Antonio-Carlos"
+       ],
+       [
+        "i",
+        10,
+        "8 bars"
+       ],
+       [
+        "p.mono.p-tonight-open",
+        12,
+        "Emaj7  |  Gdim7  |  F#m7  |  Fdim7  \u2026"
+       ],
+       [
+        "button.btn.small",
+        12.5,
+        "Play"
+       ],
+       [
+        "h2",
+        11,
+        "Harmonic Studio \u2014 Sequencer, Voicings, S"
+       ],
+       [
+        "span.p-seq-lbl",
+        10,
+        "Beat"
+       ],
+       [
+        "label.f",
+        10.5,
+        "Tempo (BPM)"
+       ],
+       [
+        "button#p-play-prog.btn.small",
+        12.5,
+        "Play progression"
+       ],
+       [
+        "button#p-clave.btn.quiet",
+        12.5,
+        "2 & 4 Clave: OFF"
+       ],
+       [
+        "button#p-stop.btn.quiet",
+        12.5,
+        "Stop"
+       ],
+       [
+        "button#p-pat-std.btn.quiet",
+        12.5,
+        "Standard (1 + a)"
+       ],
+       [
+        "button#p-pat-sparse.btn.quiet",
+        12.5,
+        "Sparse (\"1 + 2\")"
+       ],
+       [
+        "span.p-voicing-title",
+        10.5,
+        "Voicing & Inversion Studio"
+       ],
+       [
+        "button#p-play-vl.btn.small",
+        12.5,
+        "Play Voice-Led ii\u2013V\u2013I\u2013vi"
+       ],
+       [
+        "button#p-v-0.p-seg-btn",
+        12,
+        "Shell"
+       ],
+       [
+        "button#p-v-1.p-seg-btn",
+        12,
+        "1st Inv"
+       ],
+       [
+        "button#p-v-2.p-seg-btn",
+        12,
+        "Rootless A"
+       ],
+       [
+        "button#p-v-3.p-seg-btn",
+        12,
+        "Rootless B"
+       ],
+       [
+        "span",
+        10,
+        "ii"
+       ],
+       [
+        "span.p-prog-travel",
+        10,
+        "Shell"
+       ],
+       [
+        "div.p-prog-form",
+        11,
+        "R-3-9 \u00b7 D F E"
+       ],
+       [
+        "div#p-voicing-readout.p-voicing-readout",
+        12,
+        "Cmaj7 \u00b7 Shell \u00b7 C(R) \u00b7 E(3) \u00b7 B(7)"
+       ],
+       [
+        "b",
+        12,
+        "Cmaj7"
+       ],
+       [
+        "button#p-drill-btn.btn.small",
+        12.5,
+        "Drill Random Note"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "button.pk-cp-pill",
+        105,
+        30,
+        "\u25b6 Bossa Groove"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        50,
+        30,
+        "Dm9"
+       ],
+       [
+        "button#pk-tab-0.tab",
+        137,
+        40,
+        "Harmonic Studio"
+       ],
+       [
+        "button#pk-tab-1.tab",
+        146,
+        40,
+        "BPM Rung Ladder"
+       ],
+       [
+        "button#pk-tab-2.tab",
+        173,
+        40,
+        "Ear & Interval Trainer"
+       ],
+       [
+        "button#pk-tab-3.tab",
+        124,
+        40,
+        "Chord Library"
+       ],
+       [
+        "button#pk-tab-4.tab",
+        162,
+        40,
+        "40 Bossa Standards"
+       ],
+       [
+        "button#pk-tab-5.tab",
+        111,
+        40,
+        "Practice Log"
+       ],
+       [
+        "button#pk-tab-6.tab",
+        207,
+        40,
+        "Yamaha P-145BT WebMID\u2026"
+       ],
+       [
+        "button#pk-tab-7.tab",
+        169,
+        40,
+        "Connecting a digital\u2026"
+       ],
+       [
+        "button#pk-tab-8.tab",
+        180,
+        40,
+        "Songs entering the US\u2026"
+       ],
+       [
+        "button#pk-tab-9.tab",
+        180,
+        40,
+        "Published key of each\u2026"
+       ],
+       [
+        "button#pk-tab-10.tab",
+        151,
+        40,
+        "Bossa nova ladder"
+       ],
+       [
+        "button#pk-tab-11.tab",
+        110,
+        40,
+        "Follow along"
+       ],
+       [
+        "button#pk-tab-12.tab",
+        181,
+        40,
+        "Where to buy the music"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "button#p-desk-load.btn.small",
+        190,
+        34,
+        "Load \u201c1 + 2\u201d in the sequencer"
+       ],
+       [
+        "button.btn.small",
+        52,
+        34,
+        "Play"
+       ],
+       [
+        "button.p-seq-cell.stab",
+        35,
+        26,
+        "Chord stab step 1"
+       ],
+       [
+        "button.p-seq-cell.bass",
+        35,
+        22,
+        "Bass step 1"
+       ],
+       [
+        "button#p-play-prog.btn.small",
+        120,
+        34,
+        "Play progression"
+       ],
+       [
+        "button#p-clave.btn.quiet",
+        121,
+        34,
+        "2 & 4 Clave: OFF"
+       ],
+       [
+        "button#p-stop.btn.quiet",
+        54,
+        34,
+        "Stop"
+       ],
+       [
+        "button#p-pat-std.btn.quiet",
+        115,
+        34,
+        "Standard (1 + a)"
+       ],
+       [
+        "button#p-pat-sparse.btn.quiet",
+        111,
+        34,
+        "Sparse (\"1 + 2\")"
+       ],
+       [
+        "button#p-play-vl.btn.small",
+        164,
+        34,
+        "Play Voice-Led ii\u2013V\u2013I\u2013vi"
+       ],
+       [
+        "button#p-v-0.p-seg-btn",
+        48,
+        30,
+        "Shell"
+       ],
+       [
+        "button#p-v-1.p-seg-btn",
+        54,
+        30,
+        "1st Inv"
+       ],
+       [
+        "button#p-v-2.p-seg-btn",
+        78,
+        30,
+        "Rootless A"
+       ],
+       [
+        "button#p-v-3.p-seg-btn",
+        77,
+        30,
+        "Rootless B"
+       ],
+       [
+        "button#p-drill-btn.btn.small",
+        132,
+        34,
+        "Drill Random Note"
+       ],
+       [
+        "button#p-oct-shift.btn.quiet",
+        113,
+        34,
+        "Octave: C4\u2013B5"
+       ],
+       [
+        "button#p-rec-btn.btn.quiet",
+        158,
+        34,
+        "Record local audio take"
+       ],
+       [
+        "button.btn.quiet",
+        73,
+        34,
+        "50 BPM"
+       ],
+       [
+        "button#p-rep.btn.small",
+        83,
+        34,
+        "Clean rep"
+       ],
+       [
+        "button#p-miss.btn.quiet",
+        90,
+        34,
+        "Missed one"
+       ]
+      ],
+      "wide": 1440,
+      "high": 18589
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "2231d73dc4d4b84ce3a12e4dd42f9ae6eac19204",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-playing.png",
+      "phone-05-next-song.png"
+     ],
+     "errors": [],
+     "load_s": 0.39,
+     "audit": {
+      "small": [
+       [
+        "p.pk-cp-readout",
+        11.5,
+        "Tap keys or chord pads for Rhodes voicin"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 3054
+     },
+     "unread_bars": 0,
+     "playing": {
+      "song": "Este Seu Olhar",
+      "bar": 0,
+      "chord": "Emaj7",
+      "kicker": "Playing on the piano",
+      "go": "Stop"
+     },
+     "next_song": {
+      "desk": "O Grande Amor",
+      "playing": "O Grande Amor"
+     },
+     "stopped": {
+      "playing": false,
+      "kicker": "On the stand tonight",
+      "go": "Play it on the piano"
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-playing.png",
+      "desktop-05-next-song.png"
+     ],
+     "errors": [],
+     "load_s": 0.35,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "button.p-seq-cell.stab",
+        32,
+        26,
+        "Chord stab step 1"
+       ],
+       [
+        "button.p-seq-cell.bass",
+        32,
+        22,
+        "Bass step 1"
+       ],
+       [
+        "button#pf-rh.pf-hand.on",
+        112,
+        40,
+        "Right hand"
+       ],
+       [
+        "button#pf-lh.pf-hand.on",
+        106,
+        40,
+        "Left hand"
+       ],
+       [
+        "button#pf-click.pf-hand",
+        56,
+        40,
+        "Click"
+       ],
+       [
+        "button#pf-follow.pf-hand",
+        108,
+        40,
+        "Follow (MIDI)"
+       ],
+       [
+        "input#pf-tempo",
+        140,
+        40,
+        ""
+       ],
+       [
+        "input#pf-loop",
+        24,
+        24,
+        ""
+       ],
+       [
+        "button.chip.on",
+        37,
+        28,
+        "All"
+       ],
+       [
+        "button.chip",
+        227,
+        28,
+        "\u00c1guas de Mar\u00e7o (Waters of Marc"
+       ]
+      ],
+      "wide": 1440,
+      "high": 21987
+     },
+     "unread_bars": 0,
+     "playing": {
+      "song": "Este Seu Olhar",
+      "bar": 0,
+      "chord": "Emaj7",
+      "kicker": "Playing on the piano",
+      "go": "Stop"
+     },
+     "next_song": {
+      "desk": "O Grande Amor",
+      "playing": "O Grande Amor"
+     },
+     "stopped": {
+      "playing": false,
+      "kicker": "On the stand tonight",
+      "go": "Play it on the piano"
+     }
+    }
+   ]
+  }
+ }
+}
