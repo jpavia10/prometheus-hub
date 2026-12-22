@@ -122,9 +122,10 @@
     ];
   }
 
-  /* the old picture (stage.js: the road ahead and the next services) lives with the tools now, above the maintenance list */
-  const box = PK.h("section.glass.g-stagebox", { id: "g-stagebox", "aria-label": "The road ahead" }, PK.h("h2", null, "The road ahead"), PK.h("div.g-stage-frame"));
-  const app = document.getElementById("app"); if (app) app.prepend(box);
+  /* the old picture (stage.js: the road ahead and the next services) lives in What's due, at its top, not a screen tall above the tools */
+  const box = PK.h("div.g-stagebox", { id: "g-stagebox", "aria-label": "The road ahead" }, PK.h("div.g-stage-frame"));
+  const dueBox = document.querySelector(".g-due"), app = document.getElementById("app");
+  if (dueBox) dueBox.querySelector("h2").after(box); else if (app) app.prepend(box);
   window.GARAGE_STAGE_MOUNT = (o) => PK.inset(box.querySelector(".g-stage-frame"), o);
 
   PL = PK.place({ scene, now, shelves, desk: { title: "The garage's tools", note: "The bay, maintenance, the fuel log, trip cost, paperwork and recalls" } });

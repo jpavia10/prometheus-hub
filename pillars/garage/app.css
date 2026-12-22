@@ -170,3 +170,5 @@ body[data-place] #g-chain label.check { display: flex; align-items: center; gap:
 body[data-place] #g-chain input[type="checkbox"] { width: 24px; height: 24px; }
 body[data-place] #g-chain details > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
 .g-ops-fold > .glass { margin-top: 8px; }
+body[data-place] .g-stagebox { margin: 0 0 14px; }
+@media (max-width: 700px) { .g-stage-frame canvas { height: 210px; } }
