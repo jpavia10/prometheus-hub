@@ -92,7 +92,7 @@
       g.save(); g.globalCompositeOperation = "lighter"; const lg = g.createRadialGradient(L0[0], L0[1], 0, L0[0], L0[1], lr); lg.addColorStop(0, `rgba(255,170,215,${0.22 * pulse * S.fade})`); lg.addColorStop(1, "rgba(255,170,215,0)"); g.fillStyle = lg; g.fillRect(L0[0] - lr, L0[1] - lr, lr * 2, lr * 2); g.restore();
       /* the lead sheet on the music desk */
       drawSheet(song, lv);
-      g.globalAlpha = 0.9 * S.fade; PK.onQuad(g, sheet, scr(S, DESK), 10, (k) => -0.28 + 0.24 * k); g.globalAlpha = 1;
+      { const q = scr(S, DESK); g.save(); g.beginPath(); q.forEach((v, k) => (k ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath(); g.clip(); g.globalAlpha = S.fade; PK.onQuad(g, sheet, q, 40, (k) => -0.28 + 0.24 * k); g.restore(); g.globalAlpha = 1; }
       /* the keys under the chord, gold for the bass */
       if (lv) {
         if (lv.step !== lastStep) { lastStep = lv.step; if (lv.hit && !S.still) for (const m of [...lv.bass, ...lv.tones]) { const p = keyAt(S, m); motes.push({ x: p[0], y: p[1], t, k: m % 3, gold: lv.bass.includes(m) }); } }
