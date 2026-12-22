@@ -1621,11 +1621,14 @@ with sync_playwright() as p:
         ft["reopened"] = pf.evaluate(MINE) == built
         pf.evaluate("() => localStorage.removeItem('prometheus.mythos.fort.v1')"); pf.close(); pf = cf.new_page(); fort_page(pf); pf.goto(FORT, wait_until="load"); pf.wait_for_function("window.__fortReady === true", timeout=90000)
         ft["second_copy"] = pf.evaluate(MINE) == built
+        # 2026-12-22: opened zoomed right out, before any shadow was drawn, the driver refused every draw and the land was one flat colour
+        pf.close(); pf = cf.new_page(); fort_page(pf); pf.goto(FORT + "&x=3917&y=1083&z=.6", wait_until="load"); pf.wait_for_function("window.__fortReady === true", timeout=90000)
+        ft["far"] = pf.evaluate("() => { const F = window.__fort, S = F.S, g = S.renderer.getContext(), seen = new Set(); F.draw(9); S.renderer.render(S.main, S.camera); const w = g.drawingBufferWidth, h = g.drawingBufferHeight, o = new Uint8Array(4); for (let i = 1; i < 8; i++) for (let j = 1; j < 8; j++) { g.readPixels(w * i / 8 | 0, h * j / 8 | 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, o); seen.add(o.slice(0, 3).join()); } return seen.size; }")
     except Exception as e: ft["failed"] = str(e)[:240]
     ft["errors"] = errsf[:4]; cf.close(); tw = ft.get("towns") or {}
-    proof("FORT-1", "The Fort: Mythos's own door opens it, every town is there and Joseph's land starts empty, a tap lays a wall and a drag a line or a round ring, stairs stand on a wall and climb from level 2 to 3, another town's land refuses, and what he built is back after the page is closed, even with the first save wiped",
+    proof("FORT-1", "The Fort: Mythos's own door opens it, every town is there and Joseph's land starts empty, a tap lays a wall and a drag a line or a round ring, stairs stand on a wall and climb from level 2 to 3, another town's land refuses, and what he built is back after the page is closed, even with the first save wiped, and the land shows when it opens zoomed right out",
           not ft.get("failed") and ft.get("door") == "fort/" and ft.get("hash") and tw.get("joseph") == 0 and tw.get("sebastian", 0) >= 5450 and tw.get("gemini", 0) >= 6997 and tw.get("claude", 0) > 0
-          and (ft.get("draw") or {}).get("calls", 0) > 0 and ft.get("tap") and ft.get("line") == 8 and ft.get("ring", 0) >= 20 and ft.get("round") and ft.get("stairs") == [2, 3] and ft.get("refused") and ft.get("reopened") and ft.get("second_copy") and not ft["errors"], json.dumps(ft))
+          and (ft.get("draw") or {}).get("calls", 0) > 0 and ft.get("tap") and ft.get("line") == 8 and ft.get("ring", 0) >= 20 and ft.get("round") and ft.get("stairs") == [2, 3] and ft.get("refused") and ft.get("reopened") and ft.get("second_copy") and ft.get("far", 0) > 10 and not ft["errors"], json.dumps(ft))
 
     # HIGHWATER-1 (22 Dec 2026): the game's valley, played by touch from Mythos's own door. The page draws only when asked (?still), so a
     # machine without a graphics card can finish; the rules run at full length in steps.

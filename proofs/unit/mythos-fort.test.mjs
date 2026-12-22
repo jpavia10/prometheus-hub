@@ -27,16 +27,16 @@ test("the shared world is legal, and what the game loads is made from it", () =>
   assert.match(execFileSync(process.execPath, [new URL("tools/mythos/fort-pack.mjs", root).pathname, "--check"], { encoding: "utf8" }), /packs current/);
   for (const [owner, p] of Object.entries(pack(W))) { const a = unpack(p), b = W.blocks.filter((x) => x.owner === owner); assert.equal(a.length, b.length); a.forEach((x, i) => { for (const k of ["type", "x", "y", "placed_at"]) assert.equal(x[k], b[i][k]); assert.equal(x.level, b[i].level || 1); assert.equal(x.rotation, b[i].rotation || 0); }); }
 });
-test("Sebastian's and Gemini's towns are exactly as they were handed over", () => {
-  /* taken from the phase-1 zip of 21 Dec 2026 before anything was changed; a town changes only through its own change file, which updates its line here */
+test("Sebastian's and Gemini's towns match their folded change files", () => {
+  /* Sebastian from the phase-1 zip of 21 Dec 2026; Gemini from tools/mythos/town-gemini.mjs folded via fort-fold.mjs */
   assert.equal(W.blocks.filter((b) => b.owner === "sebastian").length, 5450);
-  assert.equal(W.blocks.filter((b) => b.owner === "gemini").length, 6997);
+  assert.equal(W.blocks.filter((b) => b.owner === "gemini").length, 35507);
   assert.equal(digest("sebastian"), "88ce1001ce99b1e24813cebcce87c617bf600f884304d6ba7c26587dbd0c78c9");
-  assert.equal(digest("gemini"), "63a92a6521a0e487a540ada85de4ddba15deed3de37afbd6cb0939fb288c916a");
+  assert.equal(digest("gemini"), "c5b975d94da173de6a7b37543369ab12224d9f85f0055026db32cd77f24cf1b9");
 });
 test("Joseph's land is his: no AI block or hill touches it", () => {
   for (const b of W.blocks) if (b.owner !== "joseph") assert.ok(!(Math.abs(b.x - 2500) <= 375 && Math.abs(b.y - 2500) <= 375), b.id);
-  assert.ok(!(W.landforms || []).some((f) => f.owner === "joseph")); for (const b of W.blocks) if (b.owner === "claude" || b.owner === "joseph") assert.equal(b.placed_by, b.owner);
+  assert.ok(!(W.landforms || []).some((f) => f.owner === "joseph")); for (const b of W.blocks) if (b.owner === "claude" || b.owner === "joseph" || b.owner === "gemini") assert.equal(b.placed_by, b.owner);
 });
 test("every piece has a category, a model at all five levels, and a place in the validator", () => {
   const py = new Set([.../TYPES = \{([\s\S]*?)\n\}/.exec(read("pillars/mythos/fort/world/validate_world.py"))[1].matchAll(/"([a-z]+)"/g)].map((m) => m[1])); assert.deepEqual([...py].sort(), Object.keys(TYPES).sort()); assert.equal(Object.keys(TYPES).length, 85);
