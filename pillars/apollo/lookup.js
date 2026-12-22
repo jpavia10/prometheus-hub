@@ -123,7 +123,7 @@
         + (e.equipment ? `<div class="ex-eq">${esc(e.equipment)}</div>` : "")
         + `<div class="ex-foot"><span class="ex-kcal">${kcal == null ? "—" : "~" + kcal}<small>${kcal == null ? "kcal: add your weight" : "kcal / " + min + "m"}</small></span><button class="btn quiet small" data-ex="${esc(e.n)}" data-kcal="${kcal == null ? "" : kcal}" type="button">+ ${min}m</button></div></article>`;
     }).join("")}</div>` : `<p class="empty">No matches.</p>`;
-    $("#ex-count").textContent = `Showing ${rows.length} of ${matched.length}${exGroup === "All" ? "" : ` in ${exGroup}`} · ${EXERCISES.length} activities in the corpus`;
+    $("#ex-count").textContent = `Showing ${rows.length} of ${matched.length}${exGroup === "All" ? "" : ` in ${exGroup}`} · ${EXERCISES.length} in all`;
     $("#ex-list").querySelectorAll("[data-ex]").forEach((b) => (b.onclick = () => {
       const today = day(), days = S.get("days", {}), was = days[today] ? { ...days[today] } : null, cur = { ...(was || {}) };
       cur.train = Math.round((+cur.train || 0) + min);

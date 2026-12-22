@@ -276,7 +276,7 @@
   function mergeHealthJson(rawText) {
     const parsed = JSON.parse(rawText);
     const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.days) ? parsed.days : Object.entries(parsed).map(([date, obj]) => ({ date, ...(obj || {}) })));
-    const cur = days(); let count = 0;
+    const cur = days(), before = JSON.stringify(cur); let count = 0;
     for (const row of list) {
       const dt = String(row.date || row.day || "").slice(0, 10);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dt)) continue;
@@ -286,16 +286,16 @@
       if (row.stepCount != null) next.steps = +row.stepCount;
       cur[dt] = next; count++;
     }
-    S.set("days", cur); toast(`Merged ${count} health days`); fill(); paint(); notify();
+    S.set("days", cur); toast(`Added ${count} days from your phone`, 10000, () => { S.set("days", JSON.parse(before)); fill(); paint(); notify(); toast("Put back as it was"); }); fill(); paint(); notify();
   }
   $("#a-hc-form").addEventListener("submit", (e) => {
     e.preventDefault();
     try { mergeHealthJson($("#a-hc-json").value); $("#a-hc-json").value = ""; }
-    catch (err) { toast("Invalid JSON: " + err.message); }
+    catch (err) { toast("That text could not be read as days: " + err.message); }
   });
   $("#a-hc-file").onclick = async () => {
     const f = await pickFile(); if (!f) return;
-    try { mergeHealthJson(await f.text()); } catch (err) { toast("Import error: " + err.message); }
+    try { mergeHealthJson(await f.text()); } catch (err) { toast("That file could not be read: " + err.message); }
   };
 
   $("#a-goals").addEventListener("submit", (e) => {
