@@ -30,6 +30,11 @@ def walk(pg, out, dev, log, shot):
         log["after_reload"] = pg.evaluate("({ card: " + card + ", looked: " + looked + " })")
         log["shots"].append(shot(pg, out, f"{dev}-07-reloaded"))
         pg.evaluate("window.__forgeRoom.closeCase()")
+    # the list: grouped by who has it, a few rows each before Show more; measure how tall it is on this screen
+    pg.evaluate("window.FORGE.showIn('todo', 'all')"); pg.wait_for_timeout(900)
+    log["list"] = pg.evaluate("(() => { const t = document.getElementById('f-tasks'), f = document.getElementById('f-filters'); const top = f.getBoundingClientRect().top, bot = t.getBoundingClientRect().bottom; return { screens: Math.round((bot - top) / innerHeight * 10) / 10, groups: t.querySelectorAll('.tgroup').length, rows: t.querySelectorAll('details.trow').length, more: t.querySelectorAll('.f-showmore').length, head: (t.querySelector('.sub') || {}).textContent }; })()")
+    log["shots"].append(shot(pg, out, f"{dev}-07b-list"))
+    pg.evaluate("window.scrollTo(0, 0)"); pg.wait_for_timeout(400)
     # hand out work: the short form, then the hand-out in the room
     pg.locator('[data-place-shelves] [data-item$="/hand"]').first.click(); pg.wait_for_timeout(900)
     f = pg.locator("#f-form")
