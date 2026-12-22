@@ -4,7 +4,7 @@
    Tap the left or right of the table to turn the sheet. (Before: every invention was the same empty outline on an isometric grid.) */
 (function () {
   const len = (pts) => { let L = 0; for (let k = 1; k < pts.length; k++) L += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); return L; };
-  PK.stage({
+  (window.FOUNDRY_STAGE_MOUNT || PK.stage)({
     label: "The drafting table: the invention on the table drawn as its concept sketch; tap the sides to turn the sheet",
     data() { const D = window.FOUNDRY ? FOUNDRY.data() : null; if (!D) return null; const items = FOUNDRY.table(), i = FOUNDRY.focus(); return { D, items, i, it: items[i] || null, since: FOUNDRY.since() }; },
     readouts(X) { return [{ v: X.D.board.length, k: "On the drawing board" }, { v: X.D.projects.length, k: "Builds on the bench" }, { v: "$" + Math.round(X.D.cost).toLocaleString("en-US"), k: "Parts, all builds" }]; },

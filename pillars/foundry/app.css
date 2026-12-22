@@ -91,7 +91,7 @@ body[data-pillar="foundry"] .pk-stage-frame { height: clamp(380px, 56vh, 460px);
   background-size: 28px 28px; animation: fdy-in .45s cubic-bezier(.22, .8, .2, 1); }
 @keyframes fdy-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .table-sheet .sheet-title { font-size: clamp(19px, 3.6vw, 24px); }
-.table-note { margin: 0; color: var(--ink); font-size: 14.5px; line-height: 1.5; } .table-note .dim { color: var(--faint); font-size: 12.5px; }
+.table-note { margin: 0; color: var(--ink); font-size: 14.5px; line-height: 1.5; } .table-note .dim { color: var(--faint); font-size: 13px; }
 .table-sheet .sheet-foot { gap: 8px; flex-wrap: wrap; }
 .wall-list { display: grid; gap: 8px; }
 .wall-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line)); background: color-mix(in srgb, var(--accent) 3%, transparent); }
@@ -110,3 +110,10 @@ body[data-pillar="foundry"] .pk-stage-frame { height: clamp(380px, 56vh, 460px);
 .kv input[type="checkbox"] { width: 22px; height: 22px; }
 .kv label:has(input[type="checkbox"]) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .dwg-strip { padding-right: 44px; }   /* the last sheet scrolls clear of the fade */
+
+/* 22 Dec 2026, the workshop (room.js): readable sizes and 44 px targets on a phone; the drafting table drawing heads the sheet panel. */
+body[data-place] :is(.row-k, .plate-k, .ruler-tick, .bench-stamp, .wall-group-name, .wall-group-n, .sheet-dwg, .sheet-stamp, .spec-k, .sheet-kept, .sheet-tags .chip, .table-of, .stat-s, .wall-meta, .dwg-chip, .link-badge) { font-size: 13px; letter-spacing: .05em; }
+body[data-place] :is(.btn.small, .btn.quiet, #app select, #app textarea, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn, .dwg-chip, .wall-pick) { min-height: 44px; }
+body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
+.y-stage-frame { margin: -4px 0 12px; }
+.y-stage-frame canvas { display: block; width: 100%; height: 300px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #0f2534, #040a10 72%); }

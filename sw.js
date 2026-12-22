@@ -148,6 +148,7 @@ var SHELL = [
   "./pillars/continuity/research-r7.js",
   "./pillars/continuity/small-estate.js",
   "./pillars/foundry/blueprints.js",
+  "./pillars/foundry/room.js",
   "./pillars/foundry/build-states.js",
   "./pillars/foundry/research-r6.js",
   "./pillars/foundry/research-r7.js",
