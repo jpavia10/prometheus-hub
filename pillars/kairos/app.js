@@ -92,20 +92,28 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
     }
     return out;
   };
+  /* Marking one done says what comes next and can be undone exactly (22 Dec 2026, second room): the cycle record and the shared row
+     are put back as they were. The next cycle is published open (it used to inherit done from the row it replaced). */
   function completeCycle(ref) {
     const cur = fixedRows().find((f) => f.ref === ref);
     if (!cur) return;
     const raw = advanceBy(cur.date, cur.repeats);
     const next = raw && window.KICS && KICS.effectiveDueDate ? KICS.effectiveDueDate(raw) : raw;
-    const cycles = readCycles();
+    const cycles = readCycles(), had = Object.prototype.hasOwnProperty.call(cycles, ref), was = cycles[ref];
+    const busWas = window.PB ? PB.deadlines.list().filter((b) => b.source === "kairos-fixed" && b.ref === ref).map((b) => ({ ...b })) : [];
     cycles[ref] = next || "done";
     try { localStorage.setItem(CYCLES_KEY, JSON.stringify(cycles)); } catch (_) {}
     if (window.PB) {
-      for (const b of PB.deadlines.list()) if (b.source === "kairos-fixed" && b.ref === ref && b.id) PB.deadlines.setDone(b.id, true);
-      if (next) PB.deadlines.publish({ title: cur.name, date: next, source: "kairos-fixed", kind: cur.kind, ref });
+      for (const b of busWas) if (b.id) PB.deadlines.setDone(b.id, true);
+      if (next) PB.deadlines.publish({ title: cur.name, date: next, source: "kairos-fixed", kind: cur.kind, ref, done: false });
     }
-    toast(next ? `Cycle complete — next: ${next}` : "Cycle complete");
     paint();
+    toast(next ? `Done: ${cur.name}. The next one is ${niceDate(next)}.` : `Done: ${cur.name}.`, 9000, () => {
+      const c = readCycles(); if (had) c[ref] = was; else delete c[ref];
+      try { localStorage.setItem(CYCLES_KEY, JSON.stringify(c)); } catch (_) {}
+      if (window.PB) { PB.deadlines.unpublish("kairos-fixed", ref); for (const b of busWas) PB.deadlines.publish(b); }
+      paint(); toast(`Back as it was: ${cur.name}, ${niceDate(cur.date)}.`);
+    });
   }
 
   if (window.PB && window.KAIROS_FIXED) {
@@ -132,21 +140,21 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
         <div class="chrono-next" id="k-hero-next"></div>
       </div>
       <div id="k-capture-panel" class="glass span-12">
-        <h2>Natural-Language Quick Add</h2>
+        <h2>Add it the way you&rsquo;d say it</h2>
         <form class="form" id="k-nl-form">
-          <label class="f wide">Type naturally<input id="k-nl" required maxlength="140" placeholder="school: TK packet tomorrow · dentist in 4 days 2pm · DMV renew 2026-11-20"></label>
-          <button class="btn" type="submit" id="k-parse">Review event</button>
+          <label class="f wide">What and when<input id="k-nl" required maxlength="140" placeholder="dentist in 4 days 2pm"></label>
+          <button class="btn" type="submit" id="k-parse">Check it</button>
         </form>
-        <form id="k-draft" class="form" hidden aria-label="Confirm interpreted event"><p id="k-draft-message" class="sub wide" role="status"></p><label class="f wide">Title<input name="title" maxlength="100" required></label><label class="f">Date<input name="date" type="date" required></label><label class="f">Time (optional)<input name="time" type="time"></label><p id="k-draft-zone" class="sub wide"></p><button type="submit" class="btn">Confirm event</button><button type="button" class="btn quiet" id="k-draft-cancel">Cancel</button></form>
+        <form id="k-draft" class="form" hidden aria-label="Confirm interpreted event"><p id="k-draft-message" class="sub wide" role="status"></p><label class="f wide">Title<input name="title" maxlength="100" required></label><label class="f">Date<input name="date" type="date" required></label><label class="f">Time (optional)<input name="time" type="time"></label><p id="k-draft-zone" class="sub wide"></p><button type="submit" class="btn">Add to your year</button><button type="button" class="btn quiet" id="k-draft-cancel">Cancel</button></form>
       </div>
       <div id="k-legacy-today" class="glass lit span-6"><h2>Today · <span id="k-today-label"></span></h2><div id="k-today"></div></div>
-      <div id="k-focus-panel" class="glass span-6"><h2>Focus Clock · 20 Cited Methods</h2>
-        <label class="f" style="margin-bottom:8px">Protocol<select id="k-method">${METHODS.map((m) => `<option value="${m.id}">${esc(m.name)}</option>`).join("")}</select></label>
+      <div id="k-focus-panel" class="glass span-6"><h2>Focus clock</h2>
+        <label class="f" style="margin-bottom:8px">Method<select id="k-method">${METHODS.map((m) => `<option value="${m.id}">${esc(m.name)}</option>`).join("")}</select></label>
         <div id="k-method-cite" class="stat-s" style="margin-bottom:8px"></div>
         <div class="clock-ring" id="k-ring"><div class="stat-v big" id="k-clock">25:00</div></div>
         <div class="stat-s" id="k-clock-s">Ready for your next block</div>
         <div class="row-actions" style="flex-wrap:wrap;gap:6px;margin-top:10px">
-          <button class="btn small" id="k-start-method" type="button">Start Method</button>
+          <button class="btn small" id="k-start-method" type="button">Start</button>
           <button class="btn quiet small" data-min="25" type="button">25m</button>
           <button class="btn quiet small" data-min="52" type="button">52m</button>
           <button class="btn quiet small" data-min="90" type="button">90m</button>
@@ -157,27 +165,30 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
     </section>
 
     <section id="p-risk" role="tabpanel" class="grid">
-      <div class="glass lit span-12"><h2>Deadline Collision &amp; Holiday Overlap Radar</h2>
-        <p class="sub">Automatically detects overdue tasks, crowded days (&ge;3 obligations), and deadlines landing on or adjacent to Federal Holidays, Tax Dates, or DST transitions.</p>
+      <div class="glass lit span-12"><h2>What could trip you up</h2>
+        <p class="sub">Anything overdue, days with three or more things due, and deadlines on or next to a holiday, a tax date or a clock change.</p>
         <div id="k-risk-out" style="margin-top:10px"></div>
       </div>
     </section>
 
-    <section id="p-week" role="tabpanel" class="grid"><div class="glass span-12"><h2>Next 14 Days</h2><div id="k-week"></div></div></section>
-    <section id="p-due" role="tabpanel" class="grid"><div class="glass span-12"><h2>Every Published Obligation</h2><div id="k-all"></div></div></section>
+    <section id="p-week" role="tabpanel" class="grid"><div class="glass span-12"><h2>The next 14 days</h2><div id="k-week"></div></div></section>
+    <section id="p-due" role="tabpanel" class="grid"><div class="glass span-12 k-due"><h2>Everything coming up</h2><p class="sub k-due-sub">Yours from every app, then the tax, renewal and holiday dates, nearest first.</p><div id="k-all"></div></div></section>
 
-    <section id="p-add" role="tabpanel" class="grid"><div class="glass span-12"><h2>Add Custom Event</h2>
+    <section id="p-add" role="tabpanel" class="grid"><div class="glass span-12"><h2>Add something to your year</h2>
       <form class="form" id="k-form">
-        <label class="f wide">Title<input name="title" required maxlength="100"></label>
-        <label class="f">Date<input name="date" type="date" required></label>
-        <label class="f">Time<input name="time" type="time"></label>
-        <label class="f">Area<input name="pillar" maxlength="30" placeholder="School, Garage, House…"></label>
-        <button class="btn" type="submit">Add to calendar</button>
+        <label class="f wide">What is it<input name="title" required maxlength="100"></label>
+        <label class="f wide">When<input name="date" type="date" required></label>
+        <details class="k-more wide"><summary>More: a time, what it&rsquo;s for</summary>
+          <div class="form"><label class="f">Time<input name="time" type="time"></label>
+          <label class="f">What it&rsquo;s for<input name="pillar" maxlength="30" placeholder="School, Garage, House…"></label></div></details>
+        <button class="btn wide" type="submit">Add to your year</button>
       </form></div></section>`;
 
   const addDays = civilAdd;
   /* Display only: whole days from a to b, noon-anchored like the engine's own date math. Never feeds a deadline decision. */
   const diffDays = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
+  const niceDate = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: iso.slice(0, 4) === day().slice(0, 4) ? undefined : "numeric" });
+  const clock12 = (hm) => { const m = /^(\d{1,2}):(\d{2})/.exec(hm || ""); if (!m) return hm || ""; const hr = +m[1]; return `${hr % 12 || 12}:${m[2]} ${hr < 12 ? "AM" : "PM"}`; };
   const readCrossList = (fullKey) => {
     try { const v = JSON.parse(localStorage.getItem(fullKey) || "[]"); return Array.isArray(v) ? v : []; } catch (_) { return []; }
   };
@@ -213,13 +224,79 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
     if (r.localOnly && r.source === "kairos") PB.deadlines.publish({ title: "Calendar event", date: r.date, time: r.time || null, source: "kairos", kind: "event", ref: r.ref || r.id, done: true });
     else if (r.id) PB.deadlines.setDone(r.id, true);
   }
+
+  /* ---------- Everything coming up (22 Dec 2026, second room): a list a phone can read ----------
+     Each row: the date and how long is left on one line, the title on its own full-width line, where it comes from and what happens
+     if it is late under it, then the one thing to do (mark it done, with Undo, or open it where it lives). Months are headed; the
+     first 12 rows show, the rest a tap away. The gold button lands on the row it named (KAIROS.land). */
+  const MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const NAMES = { selling: "Agora", kairos: "your calendar" };
+  const appName = (id) => NAMES[id] || (String(id || "").charAt(0).toUpperCase() + String(id || "").slice(1));
+  const srcName = (r) => (r.fixed ? (r.agency || r.kind || "Reference date") : r.source === "kairos" ? "Your calendar" : "From " + appName(String(r.source || "").split(/[-:./ ]/)[0]));
+  const rowKey = (r) => String(r.source || "") + ":" + String(r.ref || r.id || r.title + "@" + r.date);
+  const STEP = 12;
+  let shown = STEP;
+  function undoDone(r) {
+    if (!window.PB || !r) return;
+    const ref = r.ref || r.id, b = PB.deadlines.list().find((x) => (r.id && x.id === r.id) || (x.source === r.source && x.ref === ref));
+    if (b) PB.deadlines.setDone(b.id, false);
+  }
+  function doneWithUndo(r) {
+    markDone(r); paint();
+    toast(`Done: ${r.title}.`, 9000, () => { undoDone(r); paint(); toast(`Back on your list: ${r.title}.`); });
+  }
+  function paintList(rows, t) {
+    const box = $("#k-all"); if (!box) return;
+    const list = rows.slice(0, 80), out = [];
+    let month = "";
+    list.forEach((r, i) => {
+      const dd = diffDays(t, r.date), m = r.date.slice(0, 7);
+      const state = dd < 0 ? "overdue" : dd === 0 ? "today" : dd <= 7 ? "soon" : "ahead";
+      const hide = i >= shown;
+      if (m !== month) { month = m; const d = new Date(r.date + "T12:00:00"); out.push(h("h3.trail-month", hide ? { hidden: "" } : null, dd < 0 && i === 0 ? "Overdue" : MON[d.getMonth()] + (d.getFullYear() !== new Date(t + "T12:00:00").getFullYear() ? " " + d.getFullYear() : ""))); }
+      const rec = !r.fixed && r.ref && window.PRec ? PRec.parse(String(r.ref)) : null;
+      const own = r.source !== "kairos" && !r.fixed ? ownerHref(r, window.PRec) : "";
+      const act = r.fixed && r.repeats ? h("button.btn.small", { type: "button", onclick: () => completeCycle(r.ref) }, "Mark it done")
+        : r.fixed ? null
+        : r.source === "kairos" ? h("button.btn.small", { type: "button", onclick: () => doneWithUndo(r) }, "Mark it done")
+        : own ? h("a.btn.quiet.small", { href: own }, "Open it in " + appName(String(r.source).split(/[-:./ ]/)[0]))
+        : h("small.trail-src", null, "Mark it done in " + appName(String(r.source).split(/[-:./ ]/)[0]));
+      out.push(h("div.trail-row", { "data-state": state, "data-key": rowKey(r), "data-kind": r.fixed && !r.repeats ? "reference" : "due", hidden: hide ? "" : null },
+        h("div.trail-head", null,
+          h("span.trail-date", null, niceDate(r.date) + (r.time ? " · " + clock12(r.time) : "")),
+          h("span.trail-d", null, dd < 0 ? `${-dd} day${dd === -1 ? "" : "s"} late` : dd === 0 ? "Today" : dd === 1 ? "Tomorrow" : `In ${dd} days`)),
+        h("b.trail-title", null, r.title),
+        /* a deadline that names its record opens it in the owning pillar (docs/architecture/RECORDS.md) */
+        rec ? h("a.trail-src", { href: `../${rec.pillar}/#rec=${encodeURIComponent(r.ref)}` }, `${srcName(r)} · open it there`)
+          : r.fixed && r.url && !r.penalty ? h("a.trail-src", { href: r.url, target: "_blank", rel: "noopener" }, srcName(r))
+          : h("small.trail-src", null, srcName(r)),
+        r.needs ? h("small.trail-src", null, `Needs: ${r.needs}`) : null,
+        r.penalty ? h("small.trail-pen", null, h("b", null, "If it's late: "), `${r.penalty} `, h("a", { href: r.url, target: "_blank", rel: "noopener" }, r.agency || "the source")) : null,
+        act ? h("div.trail-acts", null, act) : null));
+    });
+    if (!list.length) out.push(h("p.empty", null, "Nothing coming up."));
+    if (list.length > shown) out.push(h("button.btn.quiet.trail-more", { type: "button", onclick: () => { shown += 20; paint(); } }, `Show ${Math.min(20, list.length - shown)} more (${list.length - shown} after these)`));
+    box.replaceChildren(h("div.trail", null, ...out));
+  }
+  /* Land on one row of the list (the gold button's "See every deadline"): open the tab, show enough rows, bring it into view. */
+  function land(r) {
+    const rows = allDeadlines().slice(0, 80), t = day();
+    let i = r ? rows.findIndex((x) => rowKey(x) === rowKey(r)) : -1;
+    if (i < 0 && r && r.date) i = rows.findIndex((x) => x.date >= r.date);
+    if (i < 0) i = Math.max(0, rows.findIndex((x) => x.date >= t));
+    if (i >= shown) shown = Math.ceil((i + 1) / STEP) * STEP;
+    const tab = $("#t-due"); if (tab && tab.getAttribute("aria-selected") !== "true") tab.click(); else paint();
+    const el = rows[i] ? [...document.querySelectorAll("#k-all .trail-row")].find((n) => n.dataset.key === rowKey(rows[i])) : $("#k-all");
+    if (el) { if (PK.reveal) PK.reveal(el); else el.scrollIntoView({ block: "center" }); }
+    return el;
+  }
   let selectedDay=day();
   function paint() {
     const t = day(), rows = allDeadlines();
     if(daybookPreview)paintDaybook(rows);
-    $("#k-today-label").textContent = t;
+    $("#k-today-label").textContent = niceDate(t);
     const todayRows = rows.filter((r) => r.date === t);
-    $("#k-today").innerHTML = todayRows.map((r) => `<div class="kv trow"><span><b>${esc(r.title)}</b> <small class="stat-s">[${r.fixed ? r.kind : r.source}${r.time ? " · " + r.time : ""}]</small></span><b class="today-chip">TODAY</b></div>`).join("")
+    $("#k-today").innerHTML = todayRows.map((r) => `<div class="kv trow"><span><b>${esc(r.title)}</b> <small class="stat-s">${esc(srcName(r))}${r.time ? " · " + clock12(r.time) : ""}</small></span><b class="today-chip">Today</b></div>`).join("")
       || `<p class="empty">Nothing blocking today.</p>`;
 
     const wkLimit = addDays(t, 14);
@@ -235,30 +312,7 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
       $("#k-week").innerHTML = `<div class="wstrip">${cells.join("")}</div>`;
     } else $("#k-week").innerHTML = `<p class="empty">Clear for 14 days.</p>`;
 
-    const box = $("#k-all"); box.innerHTML = "";
-    const rail = h("div.trail", null);
-    rows.slice(0, 80).forEach((r) => {
-      const dd = diffDays(t, r.date);
-      const state = dd < 0 ? "overdue" : dd === 0 ? "today" : dd <= 7 ? "soon" : "ahead";
-      const dist = dd < 0 ? `${-dd}d` : dd === 0 ? "0d" : `+${dd}d`;
-      const distLabel = dd < 0 ? "OVERDUE" : dd === 0 ? "TODAY" : dd === 1 ? "TOMORROW" : "TO GO";
-      rail.append(h("div.trail-row", { "data-state": state },
-        h("div.trail-dist", null, h("span.trail-d", null, dist), h("span.trail-dl", null, distLabel)),
-        h("span.trail-node", null),
-        h("div.trail-main", null,
-          h("span.trail-date", null, r.date + (r.time ? " " + r.time : "")),
-          h("b.trail-title", null, r.title),
-          /* a deadline that names its record opens it in the owning pillar (docs/architecture/RECORDS.md) */
-          !r.fixed && r.ref && window.PRec && PRec.parse(String(r.ref)) ? h("a.trail-src", { href: `../${PRec.parse(String(r.ref)).pillar}/#rec=${encodeURIComponent(r.ref)}` }, `${r.source} · open it there`)
-            : h("small.trail-src", null, r.fixed ? r.kind : r.source),
-          r.needs ? h("small.trail-src", null, `Needs: ${r.needs}`) : null,
-          r.penalty ? h("small.trail-pen", null, `Penalty: ${r.penalty} · `, h("a", { href: r.url, target: "_blank", rel: "noopener" }, r.agency || "agency source")) : null),
-        r.fixed && r.repeats ? h("button.btn.quiet.small", { type: "button", onclick: () => completeCycle(r.ref) }, "Complete cycle")
-          : r.fixed ? h("span.stat-s", null, "ref") : r.source!=="kairos" ? (ownerHref(r,window.PRec)?h("a.btn.quiet.small",{href:ownerHref(r,window.PRec)},"Open owner"):h("span.stat-s",null,"Owner completes")) : h("button.btn.quiet.small", { type: "button", onclick: () => { markDone(r); paint();
-            toast("Marked done", 6000, () => { if (window.PB && r.id) PB.deadlines.setDone(r.id, false); paint(); }); } }, "Done")
-      ));
-    });
-    box.append(rail);
+    paintList(rows, t);
 
     // Collision & Holiday Risk Analysis
     const fixedByDate = new Map();
@@ -280,12 +334,12 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
       const src = String(o.source || "").split(/[-:./ ]/)[0].toLowerCase();
       return src && src !== "kairos" && /^[a-z0-9-]+$/.test(src) && window.PK_RECORDS && PK_RECORDS.pillars && PK_RECORDS.pillars[src] ? `../${src}/` : "";
     };
-    overdue.forEach((o) => { const href = overdueHref(o); riskCards.push(`<div class="kv risk-card risk-overdue"><span><b class="down">OVERDUE</b> · ${o.date} · ${href ? `<a href="${esc(href)}">${esc(o.title)}</a>` : esc(o.title)}</span><b>${href ? `<a href="${esc(href)}">${esc(o.source)} · open it</a>` : esc(o.source)}</b></div>`); });
+    overdue.forEach((o) => { const href = overdueHref(o); riskCards.push(`<div class="kv risk-card risk-overdue"><span><b class="down">Overdue</b> · ${niceDate(o.date)} · ${href ? `<a href="${esc(href)}">${esc(o.title)}</a>` : esc(o.title)}</span><b>${href ? `<a href="${esc(href)}">${esc(o.source)} · open it</a>` : esc(o.source)}</b></div>`); });
     Object.entries(byDate).forEach(([dt, list]) => {
-      if (list.length >= 3) riskCards.push(`<div class="kv risk-card risk-cluster"><span><b class="warn">CLUSTER (${list.length} items)</b> · ${dt}: ${list.map((x) => esc(x.title)).join(", ")}</span><b>Congestion</b></div>`);
-      if (fixedByDate.has(dt)) riskCards.push(`<div class="kv risk-card risk-overlap"><span><b class="warn">HOLIDAY/TAX OVERLAP</b> · ${dt} (${fixedByDate.get(dt)[0]}): ${list.map((x) => esc(x.title)).join(", ")}</span><b>Check hours</b></div>`);
+      if (list.length >= 3) riskCards.push(`<div class="kv risk-card risk-cluster"><span><b class="warn">${list.length} things due</b> · ${niceDate(dt)}: ${list.map((x) => esc(x.title)).join(", ")}</span><b>A busy day</b></div>`);
+      if (fixedByDate.has(dt)) riskCards.push(`<div class="kv risk-card risk-overlap"><span><b class="warn">Near a holiday or tax date</b> · ${niceDate(dt)} (${esc(fixedByDate.get(dt)[0])}): ${list.map((x) => esc(x.title)).join(", ")}</span><b>Check opening hours</b></div>`);
     });
-    $("#k-risk-out").innerHTML = riskCards.join("") || `<p class="empty">Zero overdue obligations, clusters (&ge;3/day), or holiday overlaps detected.</p>`;
+    $("#k-risk-out").innerHTML = riskCards.join("") || `<p class="empty">Nothing overdue, no crowded days, nothing next to a holiday.</p>`;
 
     // Chronometer hero: today's date as the dial, the next deadline as the countdown readout.
     const d0 = new Date(t + "T12:00:00");
@@ -295,13 +349,13 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
     $("#k-hero-year").textContent = d0.getFullYear();
     $("#k-hero-iso").textContent = t;
     const nx = rows.find((r) => r.date >= t);
-    const overdueLine = overdue.length ? `<p class="chrono-overdue"><b>${overdue.length} OVERDUE</b> — on the Collisions &amp; Risk tab</p>` : "";
+    const overdueLine = overdue.length ? `<p class="chrono-overdue"><b>${overdue.length} overdue</b>, on the Collisions &amp; Risk tab</p>` : "";
     $("#k-hero-next").innerHTML = nx
       ? `<p class="chrono-next-eyebrow">Next deadline</p><div class="chrono-count">${diffDays(t, nx.date) === 0 ? "TODAY" : diffDays(t, nx.date) === 1 ? "IN 1 DAY" : `IN ${diffDays(t, nx.date)} DAYS`}</div><p class="chrono-next-title"><b>${esc(nx.title)}</b></p><p class="chrono-next-meta">${nx.date} · ${nx.fixed ? esc(nx.kind) : esc(nx.source)}</p>${overdueLine}`
       : `<p class="chrono-next-eyebrow">Next deadline</p><div class="chrono-count">CLEAR</div><p class="chrono-next-meta">Nothing published ahead</p>${overdueLine}`;
 
     const fs = S.list("focus"), todayM = fs.filter((f) => f.date === t).reduce((s, f) => s + (+f.minutes || 0), 0);
-    $("#k-focus-stats").textContent = `Logged today: ${todayM} min · All sessions: ${fs.length}`;
+    $("#k-focus-stats").textContent = `Today: ${todayM} min of focus · ${fs.length} block${fs.length === 1 ? "" : "s"} in all`;
   }
 
   function paintDaybook(rows){
@@ -314,7 +368,7 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
     const buttons=h("nav.k-date-rail",{"aria-label":"Seven day navigator"},...dates.map(d=>h("button",{type:"button","data-daybook-date":d,"aria-pressed":String(d===y),"aria-label":readable(d),onclick:()=>choose(d)},h("span",null,new Date(d+"T12:00:00").toLocaleDateString(undefined,{weekday:"short"})),h("b",null,String(Number(d.slice(-2)))),h("small",null,String(projectDay(mine,rows,d).length)+" entries"))));
     const list=h("div.k-agenda",null,...dayRows.map(r=>{
       const url=ownerHref(r,window.PRec);
-      return h("article.k-agenda-row",{"data-kind":r.type},h("div.k-time",null,r.time||"All day"),h("div.k-agenda-main",null,h("b",null,r.title),h("small",null,r.type==="event"?"Your calendar":r.type==="reference"?"Reference · "+r.kind:r.source+" · owner-managed")),url?h("a.k-owner",{href:url},"Open owner"):null);
+      return h("article.k-agenda-row",{"data-kind":r.type},h("div.k-time",null,r.time||"All day"),h("div.k-agenda-main",null,h("b",null,r.title),h("small",null,r.type==="event"?"Your calendar":r.type==="reference"?"Reference · "+r.kind:"From "+r.source)),url?h("a.k-owner",{href:url},"Open it"):null);
     }));
     const next=rows.find(r=>r.date>=t&&r.source!=="kairos-fixed");
     const capture=h("button.btn",{type:"button",onclick:()=>{$("#k-nl").focus();$("#k-nl").scrollIntoView({block:"center"});}},"＋ Capture");
@@ -359,7 +413,17 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
     if(!S.set("events",[...existing,ev]))return need(field,"Not saved. Your draft remains open.");
     // Neutral pointer only; the title stays with Kairos. Existing owner events untouched.
     if(window.PB){PB.deadlines.publish({title:"Calendar event",date:ev.date,time:ev.time||null,source:"kairos",kind:"event",ref:ev.id});if(PB.events)PB.events.publish({type:"time.event",pillar:"kairos",ref:ev.id,title:"Calendar event"});}
-    selectedDay=ev.date;toast("Event saved in Kairos");paint();return true;
+    /* the result shows in the room: the clock lights it and the gold card names it (room.js, "kairos:saved"); Undo takes it out again */
+    selectedDay=ev.date;paint();
+    toast(`Added: ${ev.title}, ${niceDate(ev.date)}${ev.time?" at "+clock12(ev.time):""}.`,9000,()=>removeEvent(ev.id));
+    try{dispatchEvent(new CustomEvent("kairos:saved",{detail:{id:ev.id}}));}catch(_){}
+    return true;
+  }
+  function removeEvent(id){
+    const ev=S.list("events").find(e=>e&&e.id===id);if(!ev)return;
+    S.set("events",S.list("events").filter(e=>!(e&&e.id===id)));
+    if(window.PB)PB.deadlines.unpublish("kairos",id);
+    paint();toast(`Taken out: ${ev.title}.`);
   }
   $("#k-nl-form").addEventListener("submit",e=>{
     e.preventDefault();const p=parseCapture($("#k-nl").value,day());draftKind=p.kind;
@@ -384,7 +448,8 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
 
   /* for the painted clock (room.js, 22 Dec 2026): what is due, the focus block, and the same buttons the page has */
   window.KAIROS = {
-    rows: allDeadlines, today: day, diffDays, owner: (r) => ownerHref(r, window.PRec), markDone: (r) => { markDone(r); paint(); },
+    rows: allDeadlines, today: day, diffDays, owner: (r) => ownerHref(r, window.PRec), markDone: (r) => doneWithUndo(r),
+    completeCycle: (r) => completeCycle(r.ref), land, key: rowKey, removeEvent, srcName,
     overdue: () => (window.PB ? PB.deadlines.overdue(day()) : []).filter((o) => o.source !== "kairos-fixed" || !/(holiday|dst)/i.test(o.kind || "")),
     focus: () => ({ end: fEnd, len: fLen, left: fEnd ? Math.max(0, Math.round((fEnd - Date.now()) / 1000)) : 0, method: (METHODS.find((x) => x.id === $("#k-method").value) || METHODS[0]) }),
     startFocus: () => $("#k-start-method").click(), stopFocus: () => $("#f-stop").click(),

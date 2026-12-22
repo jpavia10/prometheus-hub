@@ -30,6 +30,8 @@
     return { t, ahead, by, month: +t.slice(5, 7) - 1, over: K.overdue() };
   }
   const mine = (r) => !r.fixed;   // deadlines from his pillars and his own events, as against holidays and reference dates
+  const owes = (r) => r.fixed && r.repeats && r.penalty;   // a tax, renewal or enrolment date with a penalty: something to do, not just a date
+  const land = (r) => (K.land ? K.land(r || null) : reveal("t-due", "#k-all"));
 
   let PL = null, selMonth = null, selRow = null, flash = -9;
   let covers = [], coverAt = -9;
@@ -44,9 +46,9 @@
       const h = hit(x, y, S); if (!h) { if (selMonth != null || selRow) { selMonth = null; selRow = null; if (PL) PL.refresh(); } return; }
       flash = S.t;
       if (h.hub) { const f = K.focus(); if (f.end) return reveal("t-now", "#k-focus-panel"); K.startFocus(); if (PL) PL.refresh(); return; }
-      if (h.row) { if (selRow && selRow.id === h.row.id) { const own = K.owner(h.row); if (own) location.href = own; else reveal("t-due", "#k-all"); return; }   /* a second tap opens it; marking it done is the gold button's */
+      if (h.row) { if (selRow && selRow.id === h.row.id) { const own = K.owner(h.row); if (own) location.href = own; else land(h.row); return; }   /* a second tap opens it; marking it done is the gold button's */
         selRow = h.row; selMonth = +h.row.date.slice(5, 7) - 1; if (PL) PL.refresh(); return; }
-      if (h.month != null) { if (selMonth === h.month && !selRow) return reveal("t-due", "#k-all"); selMonth = h.month; selRow = null; if (PL) PL.refresh(); }
+      if (h.month != null) { if (selMonth === h.month && !selRow) { const l = year().by[h.month]; return land(l.find(mine) || l[0]); } selMonth = h.month; selRow = null; if (PL) PL.refresh(); }
     },
     draw(g, S) {
       const Y = year(), t = S.t, max = Math.max(1, ...Y.by.map((l) => l.filter(mine).length));
@@ -92,25 +94,46 @@
   }
 
   /* ---------- the next thing ---------- */
-  function go(r) { const own = K.owner(r); if (own) location.href = own; else if (r.source === "kairos") { K.markDone(r); selRow = null; if (PL) PL.refresh(); } else reveal("t-due", "#k-all"); }
-  function act(r) { const own = K.owner(r); return own ? "Open it" : r.source === "kairos" ? "Mark it done" : "See every deadline"; }
-  function rowCard(r, kicker) {
-    const n = K.diffDays(K.today(), r.date);
-    return { kicker, title: r.title, sub: [nice(r.date) + (r.time ? " at " + clock(r.time) : ""), when(n), r.fixed ? r.kind : r.source === "kairos" ? "your calendar" : r.source, r.penalty ? "Penalty: " + r.penalty : null].filter(Boolean).join(" · "), action: act(r), go: () => go(r) };
+  /* The gold button does the thing itself: open it where it lives, mark it done (with Undo, and the card moves on to the next), or, for a
+     date there is nothing to do about, land on it in the list with what follows it (22 Dec 2026: it used to land months ahead). */
+  function go(r) {
+    const own = K.owner(r); if (own) { location.href = own; return; }
+    if (r.source === "kairos") { K.markDone(r); selRow = null; justAdded = null; if (PL) PL.refresh(); return; }
+    if (r.fixed && r.repeats && K.completeCycle) { K.completeCycle(r); selRow = null; if (PL) PL.refresh(); return; }
+    land(r);
   }
+  function act(r) { const own = K.owner(r); return own ? "Open it" : r.source === "kairos" || (r.fixed && r.repeats) ? "Mark it done" : "See what's coming"; }
+  function rowCard(r, kicker) {
+    const n = K.diffDays(K.today(), r.date), src = K.srcName ? K.srcName(r) : r.fixed ? r.kind : r.source;
+    return { kicker, title: r.title, sub: [nice(r.date) + (r.time ? " at " + clock(r.time) : ""), when(n), src, r.penalty ? "If it's late: " + r.penalty : null].filter(Boolean).join(" · "), action: act(r), go: () => go(r) };
+  }
+  let justAdded = null;
+  /* a saved event shows here at once: its light on the ring, its month lit, the card naming it with Undo (app.js "kairos:saved") */
+  addEventListener("kairos:saved", (e) => {
+    const id = e.detail && e.detail.id, r = id && K.rows().find((x) => x.ref === id || x.id === id); if (!r) return;
+    justAdded = id; selRow = r; selMonth = +r.date.slice(5, 7) - 1; if (PL) PL.refresh();
+    try { scrollTo({ top: 0, behavior: "smooth" }); } catch (_) { scrollTo(0, 0); }
+  });
   function now() {
     const Y = year(), f = K.focus();
     if (f.end) return { kicker: `Focus block · ${f.method.name}`, title: `${Math.ceil(f.left / 60)} min left of ${f.len}`, sub: `${K.focusToday()} minutes logged today so far.`, progress: 1 - f.left / (f.len * 60), action: "Open the focus clock", go: () => reveal("t-now", "#k-focus-panel"), also: { label: "Stop it", go: () => { K.stopFocus(); if (PL) PL.refresh(); } } };
-    if (selRow) return { ...rowCard(selRow, MON[+selRow.date.slice(5, 7) - 1]), also: { label: "The whole year", go: () => { selRow = null; selMonth = null; if (PL) PL.refresh(); } } };
+    if (selRow && justAdded && (selRow.ref === justAdded || selRow.id === justAdded)) {
+      const r = K.rows().find((x) => x.ref === justAdded || x.id === justAdded) || selRow, id = justAdded;
+      return { ...rowCard(r, "Added to your year"), action: "Add another", go: () => { justAdded = null; selRow = null; selMonth = null; reveal("t-now", "#k-nl-form"); requestAnimationFrame(() => { const i = document.getElementById("k-nl"); if (i) i.focus({ preventScroll: true }); }); if (PL) PL.refresh(); },
+        also: { label: "Undo", go: () => { justAdded = null; selRow = null; selMonth = null; if (K.removeEvent) K.removeEvent(id); if (PL) PL.refresh(); } } };
+    }
+    if (selRow) return { ...rowCard(selRow, MON[+selRow.date.slice(5, 7) - 1]), also: { label: "The whole year", go: () => { selRow = null; selMonth = null; justAdded = null; if (PL) PL.refresh(); } } };
     if (selMonth != null) {
       const l = Y.by[selMonth], m = l.filter(mine), first = m[0] || l[0];
       if (!first) return { kicker: MON[selMonth], title: "Nothing due this month", sub: "Within the coming year.", action: "Add an event", go: () => reveal("t-now", "#k-nl-form"), also: { label: "The whole year", go: () => { selMonth = null; if (PL) PL.refresh(); } } };
-      return { ...rowCard(first, `${MON[selMonth]} · ${m.length} of yours${l.length > m.length ? `, ${l.length - m.length} reference` : ""}`), also: { label: "Every deadline", go: () => reveal("t-due", "#k-all") } };
+      return { ...rowCard(first, `${MON[selMonth]} · ${m.length} of yours${l.length > m.length ? `, ${l.length - m.length} other date${l.length - m.length === 1 ? "" : "s"}` : ""}`), also: { label: "The whole month", go: () => land(first) } };
     }
     if (Y.over.length) { const o = Y.over[0]; return { kicker: `${Y.over.length} overdue`, title: o.title, sub: `Was due ${nice(o.date)} · ${o.source}`, action: "See what's overdue", go: () => reveal("t-risk", "#k-risk-out"), also: { label: "Add an event", go: () => reveal("t-now", "#k-nl-form") } }; }
     const nx = Y.ahead.find(mine) || Y.ahead[0];
     if (!nx) return { kicker: "The coming year", title: "Nothing due ahead", sub: "Deadlines from every pillar land here.", action: "Add an event", go: () => reveal("t-now", "#k-nl-form"), also: { label: "Start a focus block", go: () => K.startFocus() } };
-    return { ...rowCard(nx, "Next up"), also: { label: "Start a focus block", go: () => { K.startFocus(); if (PL) PL.refresh(); } } };
+    const card = rowCard(nx, "Next up");
+    /* a plain date (a holiday) has nothing to do: the gold button lands on it in the list; otherwise the list is the second button */
+    return card.action === "See what's coming" ? { ...card, also: { label: "Start a focus block", go: () => { K.startFocus(); if (PL) PL.refresh(); } } } : { ...card, also: { label: "See every deadline", go: () => land(nx) } };
   }
 
   /* ---------- the shelves ---------- */
@@ -139,11 +162,12 @@
   }
   addEventListener("pk:refs", () => { clearTimeout(refShelf.t); refShelf.t = setTimeout(() => { try { if (typeof PL !== "undefined" && PL && PL.refresh) PL.refresh(); } catch (_) {} }, 120); });
   function shelves() {
-    const Y = year(), soon = Y.ahead.filter(mine).slice(0, 12);
+    /* yours first; then the tax, renewal and enrolment dates that carry a penalty, so the shelf is useful before you add anything */
+    const Y = year(), soon = [...Y.ahead.filter(mine).slice(0, 12), ...Y.ahead.filter(owes)].slice(0, 12).sort((a, b) => a.date.localeCompare(b.date));
     return [
-      soon.length ? { id: "soon", title: "Coming up", note: "From every pillar and your own calendar", shape: "square", items: soon.map((r) => ({ id: String(r.id || r.ref || r.title + r.date), title: r.title, sub: when(K.diffDays(Y.t, r.date)), art: { sig: "d" + r.date + (r.id || r.title), draw: (g, w, ht) => dayCard(g, w, ht, r) }, open: () => { selRow = r; selMonth = +r.date.slice(5, 7) - 1; if (PL) PL.refresh(); scrollTo({ top: 0, behavior: "smooth" }); } })) } : null,
+      soon.length ? { id: "soon", title: "Coming up", note: Y.ahead.some(mine) ? "Yours from every app, and the tax and renewal dates" : "Tax, renewal and enrolment dates with a late penalty", shape: "square", items: soon.map((r) => ({ id: String(r.id || r.ref || r.title + r.date), title: r.title, sub: when(K.diffDays(Y.t, r.date)), art: { sig: "d" + r.date + (r.id || r.title), draw: (g, w, ht) => dayCard(g, w, ht, r) }, open: () => { selRow = r; selMonth = +r.date.slice(5, 7) - 1; if (PL) PL.refresh(); scrollTo({ top: 0, behavior: "smooth" }); } })) } : null,
       refShelf(),
-      { id: "tools", title: "The clock's tools", shape: "square", items: TOOLS.map(([id, t, s, tab, q, d]) => ({ id, title: t, sub: s, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => reveal(tab, q) })) },
+      { id: "tools", title: "The clock's tools", shape: "square", items: TOOLS.map(([id, t, s, tab, q, d]) => ({ id, title: t, sub: s, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => (id === "all" ? land(null) : reveal(tab, q)) })) },
     ];
   }
 
