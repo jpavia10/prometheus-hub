@@ -1,0 +1,459 @@
+{
+ "pillar": "icarus",
+ "taken": "2026-12-22T09:10:59Z",
+ "sets": {
+  "before": {
+   "commit": "90891470fa89920715a8b00dbf7b22079b696e2b",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.42,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Icarus Stake"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "High risk \u00b7 journal"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Win rate, 0 closed"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "div.stat-k",
+        10,
+        "Net result (closed trades)"
+       ],
+       [
+        "button#i-bench.btn.quiet",
+        12.5,
+        "Load 20-Trade Benchmark"
+       ],
+       [
+        "h2",
+        11,
+        "Discipline delta"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Nothi"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Marketplace"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 3194
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.26,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Icarus Stake"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "High risk \u00b7 journal"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Win rate, 0 closed"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "div.stat-k",
+        10,
+        "Net result (closed trades)"
+       ],
+       [
+        "button#i-bench.btn.quiet",
+        12.5,
+        "Load 20-Trade Benchmark"
+       ],
+       [
+        "h2",
+        11,
+        "Discipline delta"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Nothi"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Marketplace"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "input.pk-cp-range",
+        1172,
+        40,
+        "Historical journal win rate"
+       ],
+       [
+        "button#t-sum.tab",
+        93,
+        40,
+        "Summary"
+       ],
+       [
+        "button#t-log.tab",
+        97,
+        40,
+        "Log Trade"
+       ],
+       [
+        "button#t-rules.tab",
+        111,
+        40,
+        "Rules & Cost"
+       ],
+       [
+        "button#t-ruin.tab",
+        105,
+        40,
+        "Risk of Ruin"
+       ],
+       [
+        "button#t-market.tab",
+        128,
+        40,
+        "Ledger & NYSE"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "button#i-bench.btn.quiet",
+        179,
+        34,
+        "Load 20-Trade Benchmark"
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 2605
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "4b27a1a21ac672fd434decec2cfd35db8afee379",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-line.png",
+      "phone-05-trade.png"
+     ],
+     "errors": [],
+     "load_s": 0.28,
+     "audit": {
+      "small": [
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Example Win Rate:"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 4170
+     },
+     "start": {
+      "bank": 0,
+      "card": {
+       "kicker": "Before the first trade",
+       "title": "Set the bankroll you trade from",
+       "sub": "Your 1% risk cap, the 2%, 6% and 25% checks and every percentage here are worked from it. Nothing is filled in for you.",
+       "go": "Set the bankroll"
+      }
+     },
+     "open_precheck": "2 pre-entry/closed check(s) would trigger:#8 missing trade thesis note \u00b7 #22 fee drag exceeding 5% of initial 1R risk",
+     "logged": {
+      "geo": [
+       {
+        "id": "mxyhichwqfah1",
+        "x": 0.10185185185185185,
+        "y": 0.547531260566242,
+        "tone": "flag"
+       },
+       {
+        "id": "mxyhicyku2xdm",
+        "x": 0.9722222222222222,
+        "y": 0.5133686930504556,
+        "tone": "broke"
+       }
+      ],
+      "card": {
+       "kicker": "1 of 2 trades broke a rule",
+       "title": "Breaking the rules cost $31",
+       "sub": "The trades where you kept them made +$14.",
+       "go": "See what each rule cost"
+      }
+     },
+     "chosen": {
+      "sel": null,
+      "card": {
+       "kicker": "1 of 2 trades broke a rule",
+       "title": "Breaking the rules cost $31",
+       "sub": "The trades where you kept them made +$14.",
+       "go": "See what each rule cost"
+      }
+     },
+     "result": "open trade not flagged by exit checks; both trades on the line"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-line.png",
+      "desktop-05-trade.png"
+     ],
+     "errors": [],
+     "load_s": 0.22,
+     "audit": {
+      "small": [
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Example Win Rate:"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ]
+      ],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        874,
+        40,
+        "Historical journal win rate"
+       ]
+      ],
+      "wide": 1440,
+      "high": 3636
+     },
+     "start": {
+      "bank": 0,
+      "card": {
+       "kicker": "Before the first trade",
+       "title": "Set the bankroll you trade from",
+       "sub": "Your 1% risk cap, the 2%, 6% and 25% checks and every percentage here are worked from it. Nothing is filled in for you.",
+       "go": "Set the bankroll"
+      }
+     },
+     "open_precheck": "2 pre-entry/closed check(s) would trigger:#8 missing trade thesis note \u00b7 #22 fee drag exceeding 5% of initial 1R risk",
+     "logged": {
+      "geo": [
+       {
+        "id": "mxyhio1mjjjyh",
+        "x": 0.10185185185185185,
+        "y": 0.547531260566242,
+        "tone": "flag"
+       },
+       {
+        "id": "mxyhioj6j9v75",
+        "x": 0.9722222222222222,
+        "y": 0.5133686930504556,
+        "tone": "broke"
+       }
+      ],
+      "card": {
+       "kicker": "1 of 2 trades broke a rule",
+       "title": "Breaking the rules cost $31",
+       "sub": "The trades where you kept them made +$14.",
+       "go": "See what each rule cost"
+      }
+     },
+     "chosen": {
+      "sel": "mxyhioj6j9v75",
+      "card": {
+       "kicker": "2026-12-22 \u00b7 QQQ long",
+       "title": "-$31 \u00b7 -3.1R, a rule broken",
+       "sub": "#3 loss past the stop \u00b7 #4 loss exceeding 1R \u00b7 #5 catastrophic 2R+ loss blowout \u00b7 Moved the stop and held the loser",
+       "go": "Open the ledger"
+      }
+     },
+     "result": "open trade not flagged by exit checks; both trades on the line"
+    }
+   ]
+  }
+ }
+}
