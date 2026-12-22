@@ -161,7 +161,7 @@
         <div id="f-mine"></div></div>
     </section>`;
 
-  const rel = (d) => { if (!d) return ""; const n = days(today, d); return n < 0 ? `${-n} d late` : n === 0 ? "due today" : n === 1 ? "due tomorrow" : `due in ${n} d`; };
+  const rel = (d) => { if (!d) return ""; const n = days(today, d); return n === -1 ? "1 day late" : n < 0 ? `${-n} days late` : n === 0 ? "due today" : n === 1 ? "due tomorrow" : `due in ${n} days`; };
   const chip = (txt, cls = "") => h("span.pill" + (cls ? "." + cls : ""), null, txt);
   function seg(label, opts, cur, set, onChange) { return h("div.seg", { role: "group", "aria-label": label }, ...opts.map(([v, t]) => h("button.segb" + (v === cur ? ".on" : ""), { type: "button", "aria-pressed": String(v === cur), onclick: () => { set(v); if (onChange) onChange(); else { paintTasks(); paintFilters(); } } }, t))); }
 
@@ -251,7 +251,7 @@
   }
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const short = (iso) => { const m = String(iso || "").match(/(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[3]} ${MON[+m[2] - 1]}` : ""; };
-  const stateWords = (t) => t.status === "todo" ? (t.due ? (t.late ? `${-days(today, t.due)} days late` : rel(t.due)) : "to do, no date") : t.status === "delivered" ? `back${t.delivered && t.delivered.ts ? " " + short(t.delivered.ts) : ""}, not checked yet` : t.status === "queued" ? "for later" : t.status === "done" ? `done${t.closed ? " " + short(t.closed) : ""}` : t.status === "suspended" ? "set aside" : t.status;
+  const stateWords = (t) => t.status === "todo" ? (t.due ? rel(t.due) : "to do, no date") : t.status === "delivered" ? `back${t.delivered && t.delivered.ts ? " " + short(t.delivered.ts) : ""}, not checked yet` : t.status === "queued" ? "for later" : t.status === "done" ? `done${t.closed ? " " + short(t.closed) : ""}` : t.status === "suspended" ? "set aside" : t.status;
   function taskRow(t) {
       const d = t.detail || {}, dv = t.delivered, seen = lookedAt()[keyOf(t)];
       /* 2026-11-20: a row's details are built the first time it is opened. 160 closed rows each carried their whole body

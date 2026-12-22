@@ -117,7 +117,7 @@
       return [a.cleared ? "Off your list" : "Scored", `You gave it ${a.score}/10${a.reviewed ? " on " + long(a.reviewed) : ""}; the score stays in ${t.ai}'s record.`];
     }
     if (t.status === "delivered") return [`Back from ${t.ai} · not checked yet`, `${t.due ? `It was due ${long(t.due)}. ` : ""}It counts once it has been checked and scored.`];
-    if (t.status === "todo") return [t.late ? `${t.ai}'s · ${-dayN(t.due)} days late` : `${t.ai}'s · ${t.due ? F.rel(t.due) : "to do"}`, t.due ? `${t.late ? "It was" : "It's"} due ${long(t.due)}.` : "It has no date."];
+    if (t.status === "todo") return [t.late ? `${t.ai}'s · ${F.rel(t.due)}` : `${t.ai}'s · ${t.due ? F.rel(t.due) : "to do"}`, t.due ? `${t.late ? "It was" : "It's"} due ${long(t.due)}.` : "It has no date."];
     return [`${t.ai}'s · ${F.STATES[t.status] || t.status}`, t.closed ? `Closed ${long(t.closed)}.` : ""];
   }
   function paintCase() {
