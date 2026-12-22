@@ -810,7 +810,7 @@ with sync_playwright() as p:
             pk.locator(f"#kin-workspaces [data-mode={mode}]").click()
             pk.wait_for_function("(mode)=>document.body.dataset.kinMode===mode",arg=mode)
             assert pk.evaluate("""mode=>{const tabs=[...document.querySelectorAll('#app .pk-tabs [role=tab][aria-controls]')];return tabs.some(t=>t.dataset.kinGroup===mode&&t.getAttribute('aria-selected')==='true'&&t.getClientRects().length>0)&&tabs.every(t=>t.dataset.kinGroup===mode||t.getClientRects().length===0);}""",mode)
-            assert pk.locator(".pk-stage").count()==1 and pk.locator(".pk-stage canvas").count()<=1   # the place's own window (21 Dec 2026), never the old mixed instrument beside it
+            assert pk.locator(".pk-stage").count()==1 and pk.locator(".pk-stage canvas:not(.kin-gl)").count()<=1 and pk.locator(".pk-stage canvas.kin-gl").count()<=1   # the place's own window: its glass and its ink (22 Dec 2026), never the old mixed instrument beside it
         assert not mixed and not ke
         proof("STAGE-KIN","Kin replacement workspace navigation stays separate; mixed instrument not initialized",True,"Both actual workspaces selected; inactive tabs hidden; no mixed canvas or request; no script errors. No visual acceptance.")
     except Exception as e:
@@ -910,7 +910,7 @@ with sync_playwright() as p:
     pf.goto(f"{URL}pillars/foundry/?still=1", wait_until="load"); pf.wait_for_function("window.FOUNDRY && window.FOUNDRY_DWG && document.querySelector('#y-table .table-sheet')", timeout=20000)
     fy = pf.evaluate("""() => { const before = JSON.stringify(localStorage); const T = FOUNDRY.table(), kinds = T.map((x) => FOUNDRY_DWG.kind(x.t)); FOUNDRY.focus(3, true);
       const on = (document.querySelector('#y-table .dwg-chip.on') || {}).textContent, title = (document.querySelector('#y-table .sheet-title') || {}).textContent;
-      const cv = document.querySelector('.pk-stage canvas'), r = cv.getBoundingClientRect(); cv.dispatchEvent(new PointerEvent('pointerup', { clientX: r.right - 20, clientY: r.top + r.height / 2, bubbles: true }));
+      const own = document.querySelector('.y-stage-frame canvas'), cv = own || document.querySelector('.pk-stage canvas'); if (own && PK.reveal) PK.reveal(own.parentElement); const r = cv.getBoundingClientRect(); cv.dispatchEvent(new PointerEvent(own ? 'click' : 'pointerup', { clientX: r.right - 20, clientY: r.top + r.height / 2, bubbles: true }));
       return { n: T.length, distinct: new Set(kinds).size, generic: kinds.filter((k) => k === 'gear').length, on, title, want: T[3] && T[3].t, after: FOUNDRY.focus(), wrote: JSON.stringify(localStorage) !== before }; }""")
     proof("FOUNDRY-2", "The Foundry is a drafting table: every invention on the board is drawn as its own concept sketch, the chips and the sheet follow the drawing on the table, a tap on the right turns the sheet, and looking writes nothing",
           fy["n"] >= 11 and fy["distinct"] == fy["n"] and fy["generic"] == 0 and fy["on"] == "04" and fy["title"] == fy["want"] and fy["after"] == 4 and not fy["wrote"] and not badf, json.dumps(fy) + (f"; errors {badf}" if badf else "")); cf.close()
