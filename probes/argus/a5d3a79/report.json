@@ -1,0 +1,245 @@
+{
+ "pillar": "argus",
+ "taken": "2026-12-22T22:17:45Z",
+ "sets": {
+  "before": {
+   "commit": "fd2b484ba89504b609c7ce9a416ffffe1106e458",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.39,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3662
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.3,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 3408
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "a5d3a795627d0b24e877bc1086401432b67041e8",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-tray.png",
+      "phone-05-chosen.png",
+      "phone-06-table.png",
+      "phone-07-undo.png",
+      "phone-08-lens.png"
+     ],
+     "errors": [],
+     "load_s": 0.34,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 4302
+     },
+     "empty": {
+      "kicker": "The lens room",
+      "title": "Add your first photos",
+      "sub": "They lie on the light table up there, and the one you tap rises into the lens.",
+      "go": "Add photos",
+      "also": "Clean copy"
+     },
+     "landed": {
+      "y": 377,
+      "trayTop": 308,
+      "chooseBottom": 465,
+      "vh": 832
+     },
+     "files": 2,
+     "chosen": {
+      "prints": 2,
+      "add": "Add 2 photos"
+     },
+     "cancel": {
+      "readyHidden": true,
+      "photos": 0
+     },
+     "added": {
+      "y": 0,
+      "photos": 2,
+      "dups": 2,
+      "sel": "1797977904679-1pp3",
+      "said": "Added 2 photos, without location or camera details.",
+      "card": {
+       "kicker": "Just added",
+       "title": "2 photos on the table",
+       "sub": "Location and camera details removed. They look like another photo here.",
+       "go": "Open it",
+       "also": "Undo"
+      }
+     },
+     "after_reload": {
+      "photos": 2,
+      "card": {
+       "kicker": "2 photos on this phone",
+       "title": "2 look like each other",
+       "sub": "Same picture, near enough. Look before you delete either.",
+       "go": "Show them",
+       "also": "Add photos"
+      }
+     },
+     "third": {
+      "photos": 3,
+      "card": {
+       "kicker": "Just added",
+       "title": "1 photo on the table",
+       "sub": "Location and camera details removed. It looks like another photo here.",
+       "go": "Open it",
+       "also": "Undo"
+      }
+     },
+     "undo": {
+      "photos": 2,
+      "said": "Taken off the table: 1 photo. The album is as it was.",
+      "card": {
+       "kicker": "2 photos on this phone",
+       "title": "2 look like each other",
+       "sub": "Taken off the table: 1 photo. The album is as it was.",
+       "go": "Show them",
+       "also": "Add photos"
+      }
+     },
+     "lens": {
+      "sel": "1797977904679-1pp3",
+      "card": {
+       "kicker": "Other \u00b7 looks like another photo",
+       "title": "Morgan dollar, test pair",
+       "sub": "2026-12-22 \u00b7 coin-photo grade 90% \u00b7 900\u00d7700 \u00b7 location and camera details removed",
+       "go": "Open it",
+       "also": "Look-alikes"
+      }
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-tray.png",
+      "desktop-05-chosen.png",
+      "desktop-06-table.png",
+      "desktop-07-undo.png",
+      "desktop-08-lens.png"
+     ],
+     "errors": [],
+     "load_s": 0.24,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 3909
+     },
+     "empty": {
+      "kicker": "The lens room",
+      "title": "Add your first photos",
+      "sub": "They lie on the light table up there, and the one you tap rises into the lens.",
+      "go": "Add photos",
+      "also": "Clean copy"
+     },
+     "landed": {
+      "y": 475,
+      "trayTop": 360,
+      "chooseBottom": 501,
+      "vh": 900
+     },
+     "files": 2,
+     "chosen": {
+      "prints": 2,
+      "add": "Add 2 photos"
+     },
+     "cancel": {
+      "readyHidden": true,
+      "photos": 0
+     },
+     "added": {
+      "y": 0,
+      "photos": 2,
+      "dups": 2,
+      "sel": "1797977939357-1j9n",
+      "said": "Added 2 photos, without location or camera details.",
+      "card": {
+       "kicker": "Just added",
+       "title": "2 photos on the table",
+       "sub": "Location and camera details removed. They look like another photo here.",
+       "go": "Open it",
+       "also": "Undo"
+      }
+     },
+     "after_reload": {
+      "photos": 2,
+      "card": {
+       "kicker": "2 photos on this phone",
+       "title": "2 look like each other",
+       "sub": "Same picture, near enough. Look before you delete either.",
+       "go": "Show them",
+       "also": "Add photos"
+      }
+     },
+     "third": {
+      "photos": 3,
+      "card": {
+       "kicker": "Just added",
+       "title": "1 photo on the table",
+       "sub": "Location and camera details removed. It looks like another photo here.",
+       "go": "Open it",
+       "also": "Undo"
+      }
+     },
+     "undo": {
+      "photos": 2,
+      "said": "Taken off the table: 1 photo. The album is as it was.",
+      "card": {
+       "kicker": "2 photos on this phone",
+       "title": "2 look like each other",
+       "sub": "Taken off the table: 1 photo. The album is as it was.",
+       "go": "Show them",
+       "also": "Add photos"
+      }
+     },
+     "lens": {
+      "sel": null,
+      "card": {
+       "kicker": "2 photos on this phone",
+       "title": "2 look like each other",
+       "sub": "Taken off the table: 1 photo. The album is as it was.",
+       "go": "Show them",
+       "also": "Add photos"
+      }
+     }
+    }
+   ]
+  }
+ }
+}
