@@ -234,7 +234,7 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
   const appName = (id) => NAMES[id] || (String(id || "").charAt(0).toUpperCase() + String(id || "").slice(1));
   const srcName = (r) => (r.fixed ? (r.agency || r.kind || "Reference date") : r.source === "kairos" ? "Your calendar" : "From " + appName(String(r.source || "").split(/[-:./ ]/)[0]));
   const rowKey = (r) => String(r.source || "") + ":" + String(r.ref || r.id || r.title + "@" + r.date);
-  const STEP = 12;
+  const STEP = 10;
   let shown = STEP;
   function undoDone(r) {
     if (!window.PB || !r) return;
@@ -268,10 +268,10 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
         h("b.trail-title", null, r.title),
         /* a deadline that names its record opens it in the owning pillar (docs/architecture/RECORDS.md) */
         rec ? h("a.trail-src", { href: `../${rec.pillar}/#rec=${encodeURIComponent(r.ref)}` }, `${srcName(r)} · open it there`)
-          : r.fixed && r.url && !r.penalty ? h("a.trail-src", { href: r.url, target: "_blank", rel: "noopener" }, srcName(r))
+          : r.fixed && r.url ? h("a.trail-src", { href: r.url, target: "_blank", rel: "noopener" }, srcName(r))
           : h("small.trail-src", null, srcName(r)),
         r.needs ? h("small.trail-src", null, `Needs: ${r.needs}`) : null,
-        r.penalty ? h("small.trail-pen", null, h("b", null, "If it's late: "), `${r.penalty} `, h("a", { href: r.url, target: "_blank", rel: "noopener" }, r.agency || "the source")) : null,
+        r.penalty ? h("small.trail-pen", null, h("b", null, "If it's late: "), r.penalty) : null,
         act ? h("div.trail-acts", null, act) : null));
     });
     if (!list.length) out.push(h("p.empty", null, "Nothing coming up."));
