@@ -1,0 +1,504 @@
+{
+ "pillar": "aegis",
+ "taken": "2026-12-22T08:49:24Z",
+ "sets": {
+  "before": {
+   "commit": "90891470fa89920715a8b00dbf7b22079b696e2b",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.33,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Aegis \u00b7 Insurance & Cover"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Aegis \u00b7 what stands between the househol"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Premiums a month"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "Your cover"
+       ],
+       [
+        "span.g-k",
+        11,
+        "Premiums a month"
+       ],
+       [
+        "label.f",
+        10.5,
+        "Rebuild Target (USD)"
+       ],
+       [
+        "span",
+        12,
+        "Your policies stay in this browser. Keep"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Atlas"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 2447
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.26,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Aegis \u00b7 Insurance & Cover"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Aegis \u00b7 what stands between the househol"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Premiums a month"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "Your cover"
+       ],
+       [
+        "span.g-k",
+        11,
+        "Premiums a month"
+       ],
+       [
+        "label.f",
+        10.5,
+        "KindHomeRentersCondoAutoMotorcycleUmbrel"
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "What it covers"
+       ],
+       [
+        "label.f.check",
+        10.5,
+        "Paid automatically"
+       ],
+       [
+        "a.btn.quiet",
+        12.5,
+        "Midas \u2192"
+       ],
+       [
+        "span",
+        12,
+        "Your policies stay in this browser. Keep"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Atlas"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "input.pk-cp-range",
+        1172,
+        40,
+        "Mountain contractor rebuild in"
+       ],
+       [
+        "button#pk-tab-0.tab",
+        71,
+        40,
+        "Cover"
+       ],
+       [
+        "button#pk-tab-1.tab",
+        79,
+        40,
+        "Policies"
+       ],
+       [
+        "button#pk-tab-2.tab",
+        75,
+        40,
+        "Claims"
+       ],
+       [
+        "button#pk-tab-3.tab",
+        105,
+        40,
+        "Warranties"
+       ],
+       [
+        "button#pk-tab-4.tab",
+        177,
+        40,
+        "What the other pillar\u2026"
+       ],
+       [
+        "button#pk-tab-5.tab",
+        185,
+        40,
+        "Covered California 20\u2026"
+       ],
+       [
+        "button#pk-tab-6.tab",
+        171,
+        40,
+        "Life insurance in Cal\u2026"
+       ],
+       [
+        "button#pk-tab-7.tab",
+        181,
+        40,
+        "Umbrella insurance in\u2026"
+       ],
+       [
+        "button#pk-tab-8.tab",
+        194,
+        40,
+        "Homeowners insurance,\u2026"
+       ],
+       [
+        "button#pk-tab-9.tab",
+        174,
+        40,
+        "California auto insur\u2026"
+       ],
+       [
+        "button#pk-tab-10.tab",
+        159,
+        40,
+        "California FAIR Plan"
+       ],
+       [
+        "button#pk-tab-11.tab",
+        184,
+        40,
+        "Earthquake insurance\u2026"
+       ],
+       [
+        "button#pk-tab-12.tab",
+        121,
+        40,
+        "Warranty law"
+       ],
+       [
+        "button#pk-tab-13.tab",
+        171,
+        40,
+        "After a car accident\u2026"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "input",
+        24,
+        20,
+        ""
+       ],
+       [
+        "a.btn.quiet",
+        77,
+        34,
+        "Midas \u2192"
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 15524
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "783af230446686c5af7c56c841f66791ddcd33b9",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-renewing.png",
+      "phone-05-renewed-dialog.png",
+      "phone-06-after.png"
+     ],
+     "errors": [],
+     "load_s": 0.33,
+     "audit": {
+      "small": [
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Cost Surge:"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 2699
+     },
+     "empty": {
+      "kicker": "Your cover",
+      "title": "Add your first policy",
+      "sub": "From its declarations page: the premium, deductible, limits and renewal date. Renewals go on the shared calendar, and the home policy is checked against what Hearth says the house holds.",
+      "go": "Add a policy"
+     },
+     "soon": {
+      "kicker": "Renews in 12 days",
+      "title": "Home \u00b7 Mercury",
+      "sub": "On 2027-01-03. Compare quotes before then; when the renewal notice comes, enter its premium here.",
+      "go": "Renewed"
+     },
+     "after": {
+      "card": {
+       "kicker": "1 policy \u00b7 $165.83 a month",
+       "title": "Next renewal: Home \u00b7 Mercury",
+       "sub": "On 2028-01-03, in 377 days.",
+       "go": "The cover"
+      },
+      "next": "2028-01-03",
+      "year": 1990
+     },
+     "result": "renewed in place"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-renewing.png",
+      "desktop-05-renewed-dialog.png",
+      "desktop-06-after.png"
+     ],
+     "errors": [],
+     "load_s": 0.19,
+     "audit": {
+      "small": [
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Cost Surge:"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ]
+      ],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        838,
+        40,
+        "Mountain contractor rebuild in"
+       ],
+       [
+        "input",
+        24,
+        20,
+        ""
+       ]
+      ],
+      "wide": 1440,
+      "high": 16543
+     },
+     "empty": {
+      "kicker": "Your cover",
+      "title": "Add your first policy",
+      "sub": "From its declarations page: the premium, deductible, limits and renewal date. Renewals go on the shared calendar, and the home policy is checked against what Hearth says the house holds.",
+      "go": "Add a policy"
+     },
+     "soon": {
+      "kicker": "Renews in 12 days",
+      "title": "Home \u00b7 Mercury",
+      "sub": "On 2027-01-03. Compare quotes before then; when the renewal notice comes, enter its premium here.",
+      "go": "Renewed"
+     },
+     "after": {
+      "card": {
+       "kicker": "1 policy \u00b7 $165.83 a month",
+       "title": "Next renewal: Home \u00b7 Mercury",
+       "sub": "On 2028-01-03, in 377 days.",
+       "go": "The cover"
+      },
+      "next": "2028-01-03",
+      "year": 1990
+     },
+     "result": "renewed in place"
+    }
+   ]
+  }
+ }
+}
