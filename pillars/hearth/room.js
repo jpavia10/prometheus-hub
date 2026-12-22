@@ -119,7 +119,7 @@
       g.save(); g.globalCompositeOperation = "lighter";
       WINDOWS.forEach((w, k) => {
         const q = scr(S, w.q), r = all.find((x) => x.id === w.room), f = S.still ? 0.5 : flicker(t, k);
-        path(g, q); g.fillStyle = `rgba(255,176,96,${(0.035 + 0.05 * f + (r && r.open ? 0.02 : 0)) * S.fade})`; g.fill();
+        path(g, q); g.fillStyle = `rgba(255,176,96,${((S.still ? 0.26 : 0.05 + 0.08 * f) + (r && r.open ? 0.03 : 0)) * S.fade})`; g.fill();   /* still (reduced motion): a steady warm lamp in every window */
         if (w.room === nx && sel !== w.room) {
           const cx = (q[0][0] + q[2][0]) / 2, cy = (q[0][1] + q[2][1]) / 2, rad = Math.max(q[1][0] - q[0][0], q[2][1] - q[1][1]) * 0.9, a = S.still ? 0.18 : 0.1 + 0.1 * (0.5 + 0.5 * Math.sin(t * 2));
           const gr = g.createRadialGradient(cx, cy, 0, cx, cy, rad); gr.addColorStop(0, `rgba(255,200,120,${a * S.fade})`); gr.addColorStop(1, "rgba(255,200,120,0)");
