@@ -3,7 +3,7 @@ flagged 20% up), tap its box for the card, then record it paid from the card."""
 
 
 def walk(pg, out, dev, log, shot):
-    pg.wait_for_function("window.__hermesRoom && window.HERMES && document.querySelector('.place-go')", timeout=20000)
+    pg.wait_for_function("!!(window.__hermesRoom && window.HERMES && document.querySelector('.place-go'))", timeout=20000, polling=400)
     card = "({ kicker: document.querySelector('.place-kicker').textContent, title: document.querySelector('.place-title').textContent, sub: (document.querySelector('.place-sub') || {}).textContent, go: document.querySelector('.place-go').textContent })"
     log["empty"] = pg.evaluate(card)
     pg.evaluate("document.getElementById('t-add').click()"); pg.wait_for_timeout(400)
