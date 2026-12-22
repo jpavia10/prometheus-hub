@@ -3,7 +3,7 @@
 
 
 def walk(pg, out, dev, log, shot):
-    pg.wait_for_function("window.__kairosRoom && window.KAIROS && document.querySelector('.place-go')", timeout=20000)
+    pg.wait_for_function("!!(window.__kairosRoom && window.KAIROS && document.querySelector('.place-go'))", timeout=20000, polling=400)
     card = "({ kicker: document.querySelector('.place-kicker').textContent, title: document.querySelector('.place-title').textContent, go: document.querySelector('.place-go').textContent })"
     pt = "(p) => { const q = window.__kairosRoom.at(p[0], p[1]); return { x: q[0], y: q[1] }; }"
     hub = pg.evaluate(pt, pg.evaluate("window.__kairosRoom.hub"))
