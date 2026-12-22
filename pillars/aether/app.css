@@ -190,3 +190,5 @@ body[data-place] .ae-gauge { background: rgba(251, 241, 221, .03); border-color:
 body[data-place] .ae-gauge::before { display: none; }
 body[data-place] .ae-gauge b { font: 400 24px/1.2 var(--p-serif); color: var(--p-cream); text-shadow: none; }
 body[data-place] .ae-light h2 { font: 400 23px/1.25 var(--p-serif); color: var(--p-cream); }
+.ae-opt input { inset: 0; width: 100%; height: 100%; margin: 0; z-index: 1; cursor: pointer; }
+body[data-place] #app .pill { font-family: var(--sans); letter-spacing: .01em; border-radius: 999px; padding: 4px 10px; }

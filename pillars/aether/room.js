@@ -20,6 +20,7 @@
   const TONE = { clear: [110, 240, 220], chains: [255, 175, 80], advisory: [255, 190, 90], watch: [255, 160, 70], closed: [255, 95, 80] };
   const SAY = { clear: "open", chains: "chains", advisory: "advisory", watch: "watch", closed: "closed" };
   const say = (a) => SAY[a.status] || a.status;
+  const CALL = { tejon: "the Grapevine", frazier: "the home road", pmc: "Mil Potrero" }, call = (a) => CALL[a.id] || short(a);   // what a button says
   const scr = (S, p) => S.at(p[0], p[1]);
   const inside = (x, y, Q) => { let c = false; for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) { const a = Q[i], b = Q[j]; if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
   const short = (c) => String(c.corridor || "").split(/ [·(]/)[0].replace(/^mountain road \/ valley$/i, "The home road");
@@ -158,14 +159,14 @@
       const nx = left[0];
       return { kicker: `Logged ${when(lp)}${sun ? " · " + sun : ""}`, title: `${short(lp)}: ${say(lp) === "chains" ? "chains required" : say(lp)}`,
         sub: nx ? `${left.length === 1 ? "One pass" : left.length + " passes"} still to check today: ${left.map(short).join(", ")}.` : warn.length ? `All three are logged today. ${short(warn[0])} is ${say(warn[0])}.` : "All three are logged today and open.",
-        progress: (al.length - left.length) / al.length, action: nx ? `Log ${short(nx)}` : "Log what you see now", go: () => logCorridor(nx ? nx.id : lp.id), also: { label: "Undo", go: () => last.undo() } };
+        progress: (al.length - left.length) / al.length, action: nx ? `Log ${call(nx)}` : "Log what you see now", go: () => logCorridor(nx ? nx.id : lp.id), also: { label: "Undo", go: () => last.undo() } };
     }
     if (warn.length) { const a = warn[0]; return { kicker: `${short(a)} · ${say(a)} · ${when(a)}${sun ? " · " + sun : ""}`, title: a.note || `${short(a)}: ${say(a) === "chains" ? "chains required" : say(a)}`, sub: [a.windMph != null ? `Wind ${a.windMph} mph` : null, warn.length > 1 ? `${warn.length - 1} more not clear` : null, left.length ? `${left.map(short).join(", ")} not checked today` : null].filter(Boolean).join(" · "), action: "Log what you see now", go: () => logCorridor(left[0] ? left[0].id : a.id), also: { label: "Read the weather", go: () => show("pass", "#ae-fetch") } }; }
     if (left.length) {
       const ever = al.filter((a) => A.logged(a)).sort((a, b) => String(b.seenAt || b.updated).localeCompare(String(a.seenAt || a.updated)))[0];
       return { kicker: `The passes${sun ? " · " + sun : ""}`, title: "Log the passes before you drive",
         sub: left.length === al.length ? (ever ? `Last logged: ${short(ever)}, ${say(ever)}, ${when(ever)}.` : `Nothing logged yet for ${al.map(short).join(", ")}.`) + " Tap a stretch of road or the button." : `${left.map(short).join(", ")} not checked today.`,
-        progress: (al.length - left.length) / al.length, action: `Log ${short(left[0])}`, go: () => logCorridor(left[0].id), also: { label: "Read the weather", go: () => show("pass", "#ae-fetch") } };
+        progress: (al.length - left.length) / al.length, action: `Log ${call(left[0])}`, go: () => logCorridor(left[0].id), also: { label: "Read the weather", go: () => show("pass", "#ae-fetch") } };
     }
     const pos = B.netWh >= 0;
     return { kicker: `All three passes open today${sun ? " · " + sun : ""}`, title: pos ? `${B.netWh} Wh a day to spare on ${B.season.peakSunH} h of sun` : `${-B.netWh} Wh a day short on ${B.season.peakSunH} h of sun`, sub: `The battery runs what you have on for ${B.autonomyDays >= 99 ? "as long as you like" : B.autonomyH + " h"} with no sun at all.`, progress: clamp(B.yieldWh / Math.max(1, B.loadWh), 0, 1), action: "Change what you run", go: () => show("solar", "#ae-loads"), also: { label: "Log a pass", go: () => logCorridor(al[0].id) } };

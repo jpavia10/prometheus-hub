@@ -246,6 +246,7 @@
   function emitStore(k, id) {
     window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar: "aether", k: k || "solar", id } }));
   }
+  const where = (a) => { const c = String((a && a.corridor) || ""), n = c.split(/ [·(]/)[0]; if (c === n) return /valley/i.test(c) ? "home down to the valley" : ""; return c.slice(n.length).replace(/^ · /, "").replace(/^ ?\((.*)\)$/, "$1").replace(/^(.*) \((.*)\)$/, "$1, $2").trim(); };
   const shortName = (a) => String((a && a.corridor) || "").split(/ [·(]/)[0].replace(/^mountain road \/ valley$/i, "The home road");
   /* when a pass was seen, said the way you would say it: "today 7:40 am", "yesterday 6:05 pm", "Sat, Dec 20, 9:15 am" */
   function seen(a) {
@@ -336,7 +337,7 @@
 
     const pills = { clear: "pill", chains: "pill warn", advisory: "pill warn", watch: "pill warn", closed: "pill hot" };
     $("#ae-alerts").replaceChildren(...D.alerts.map((a) => h("button.kv.ae-corr.st-" + (logged(a) ? a.status : "unlogged") + (today(a) ? ".fresh" : ""), { type: "button", "data-pass": a.id, onclick: () => pickPass(a.id, true) },
-      h("span", null, h("b", null, a.corridor), h("span.stat-s", null, logged(a) ? [seen(a), a.windMph != null ? `wind ${a.windMph} mph` : null, a.aqi != null ? `air ${a.aqi} AQI` : null, a.note || null].filter(Boolean).join(" · ") : "Not logged yet")),
+      h("span", null, h("b", null, shortName(a)), h("span.stat-s", null, [where(a), ...(logged(a) ? [seen(a), a.windMph != null ? `wind ${a.windMph} mph` : null, a.aqi != null ? `air ${a.aqi} AQI` : null, a.note || null] : ["not logged yet"])].filter(Boolean).join(" · "))),
       h("span." + (pills[a.status] || "pill"), null, SAY[logged(a) ? a.status : "unlogged"] || a.status)
     )));
     const form = $("#ae-alert-form"), was = form.id && form.id.value;
