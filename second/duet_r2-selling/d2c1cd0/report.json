@@ -1,0 +1,90 @@
+{
+ "taken": "2026-12-22T19:11:20Z",
+ "pillars": {
+  "selling": {
+   "load_s": 0.41,
+   "first": {
+    "url": "/pillars/selling/",
+    "y": 0,
+    "pageScreens": 3.8,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "In the pipeline",
+     "The packing room"
+    ],
+    "tabs": [
+     "Everything you're sel\u2026",
+     "Pipeline, staged to c\u2026",
+     "Stage something new",
+     "Listing text",
+     "Totals",
+     "Up a week or more",
+     "Expected against what\u2026",
+     "$20,000 payoff",
+     "By batch",
+     "Shipping supplies",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "Clear the hold",
+   "goldTitle": "Before listing 17.3\" laptops",
+   "land": {
+    "url": "/pillars/selling/",
+    "y": 318,
+    "pageScreens": 4.2,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "In the pipeline",
+     "The packing room"
+    ],
+    "tabs": [
+     "Everything you're sel\u2026",
+     "Pipeline, staged to c\u2026",
+     "Stage something new",
+     "Listing text",
+     "Totals",
+     "Up a week or more",
+     "Expected against what\u2026",
+     "$20,000 payoff",
+     "By batch",
+     "Shipping supplies",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": [
+     [
+      "input",
+      24,
+      24,
+      ""
+     ]
+    ]
+   },
+   "errors": []
+  }
+ }
+}
