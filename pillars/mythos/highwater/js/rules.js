@@ -30,6 +30,7 @@ export const B = {
   spire: { name: "Mage's tower", cat: "Defend", w: 3, d: 3, cost: { stone: 140, wood: 40, gold: 120 }, time: 80, trains: ["mage"], hp: 620, say: "Trains mages: fire from the sky, and light that heals." },
   watchtower: { name: "Watchtower", cat: "Defend", w: 2, d: 2, cost: { wood: 30, stone: 50 }, time: 40, tower: 1, hp: 520, say: "Watches for raiders and shoots at them by itself." },
   wall: { name: "Stone wall", cat: "Defend", w: 1, d: 1, cost: { stone: 3 }, time: 4, hp: 420, line: 1, say: "Draw it with a finger: straight, slanted or curved." },
+  steps: { name: "Wall stairs", cat: "Defend", w: 1, d: 1, cost: { stone: 15 }, time: 12, hp: 320, stair: 1, say: "Put them against a stone wall, then send soldiers up." },
   palisade: { name: "Palisade", cat: "Defend", w: 1, d: 1, cost: { wood: 3 }, time: 3, hp: 160, line: 1, say: "A quick wall of sharpened logs." },
   gate: { name: "Gate", cat: "Defend", w: 1, d: 1, cost: { wood: 12, stone: 8 }, time: 10, hp: 360, line: 1, gate: 1, say: "Put it in a wall. Your people pass, raiders don't." },
 };
@@ -60,6 +61,7 @@ export const STEPS = [
   { id: "store", say: "Build a storehouse near the work", why: "Shorter walks, and room for more.", show: "storehouse", ok: (s) => s.has("storehouse"), pay: { gold: 30 } },
   { id: "army", say: "Build a barracks and train three soldiers", why: "Raiders live in the woods and the hills. Sooner or later they'll come.", show: "barracks", ok: (s) => s.people.filter((p) => p.side === 0 && p.unit).length >= 3, pay: { gold: 40 } },
   { id: "bows", say: "Build an archery range", why: "A few archers behind a few swords beat either alone.", show: "range", ok: (s) => s.has("range"), pay: { gold: 40 } },
+  { id: "walls", say: "Put an archer up on a wall", why: "Build a stone wall and a flight of stairs against it. Choose your archers and tap the wall. From up there they shoot further and are harder to hit.", show: "steps", ok: (s) => s.people.some((p) => p.side === 0 && p.wp && p.h != null && !p.path), pay: { stone: 60, gold: 30 } },
   { id: "camp", say: "Drive the raiders out of a camp", why: "Choose your soldiers, then tap the camp. The nearest is the old one on the southwest coast.", ok: (s) => s.camps.some((c) => c.done), pay: { gold: 80, iron: 30 } },
   { id: "bridge", say: "Build a bridge over the river", why: "Iron, stone and berries are on the far side. So is a raider camp, and a bridge works both ways.", show: "bridge", ok: (s) => s.has("bridge"), pay: { wood: 60, gold: 40 } },
   { id: "iron", say: "Open an iron mine at the red rocks", why: "Iron makes swordsmen and knights.", show: "mine", ok: (s) => s.has("mine"), pay: { gold: 50 } },

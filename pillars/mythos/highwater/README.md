@@ -16,8 +16,12 @@ The Fort is a separate place and is untouched: nobody's town was moved or wiped.
 - **Seasons** turn every three days (a day is ten minutes at normal speed). Fields rest in winter.
 - **Soldiers** train at the barracks, range, stable and mage's tower. Each one is chosen with a tap, or together with a box, and sent
   anywhere, alike or mixed. Five colored groups. Mages have fire from the sky and a light that heals.
+- **Walls can be manned.** A flight of stairs goes against any plain length of stone wall. Choose soldiers and tap the wall: they climb,
+  walk along the top through towers and over gates, and take a place each. Archers and mages reach further from up there, everyone else
+  throws stones, and the parapet stops almost half of what's shot at them. Raiders can't reach them, so they break the wall, and people
+  fall with it. Horses stay below.
 - **Raiders** hold three camps and come every few days. They can be turned off under More.
-- **Fourteen goals** teach it in order and pay a little. They can be ignored.
+- **Fifteen goals** teach it in order and pay a little. They can be ignored.
 - **Scale**: a tile is two meters. A person is 1.8 m, a house 6 m, a stable 12 by 8.
 
 It's saved on the device (`prometheus.mythos.highwater.v1`), the Hub's backup includes it, and "Save a copy" gives a file. While the page
@@ -33,6 +37,7 @@ is closed people keep working more slowly and nobody attacks.
 | `js/models.js`, `js/mesh.js`, `js/people.js`, `js/flora.js` | Buildings, people, animals and trees, all built in code. |
 | `js/draw.js`, `js/gl.js`, `js/sky.js`, `js/fx.js` | The picture: sun shadows, water, falls, grass, smoke, fire, weather. |
 | `js/walls.js` | How a drawn wall bends and joins (the same rules as the Fort's). |
+| `js/heights.js` | Stairs, the walk along the top of a wall, and who can stand there. |
 | `js/main.js` | The screen and the finger. |
 
 Checks: `proofs/unit/mythos-highwater.test.mjs` plays the rules without a screen; `HIGHWATER-1` in `proofs/run.py` plays by touch from
