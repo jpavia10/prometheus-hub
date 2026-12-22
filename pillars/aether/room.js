@@ -100,7 +100,7 @@
       /* the panel glows by the budget: teal for a surplus, amber for a deficit */
       { const q = PANEL.map((p) => scr(S, p)), pos = B.netWh >= 0, k = S.still ? 0.8 : 0.65 + 0.35 * Math.sin(t * 1.6); g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.35 * k * S.fade; g.fillStyle = pos ? "#38d9a9" : "#ffb347"; g.beginPath(); q.forEach((v, i) => (i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath(); g.fill(); g.restore(); }
       /* the road, one stretch per corridor */
-      const pts = ROAD.map((p) => scr(S, p));
+      const pts = ROAD.map((p) => scr(S, p)), hidden = []; chips = [];
       STRETCH.forEach((st) => {
         const a = D.alerts.find((x) => x.id === st.id), on = a && A.logged(a), c = on ? TONE[a.status] || TONE.clear : [190, 200, 215], seg = pts.slice(st.from, st.to + 1), hot = flashId === st.id ? Math.exp(-(t - flash) * 1.5) : 0;
         g.save(); g.lineCap = "round"; g.lineJoin = "round";
@@ -110,12 +110,27 @@
         /* its name over the middle of the stretch */
         const mid = seg[Math.floor(seg.length / 2)], label = (a ? short(a) : st.id) + (on ? ` · ${a.status}` : " · not logged");
         g.save(); g.globalAlpha = S.fade; g.font = `500 13px ${SANS}`; const w = g.measureText(label).width + 18, x = clamp(mid[0] - w / 2, 6, S.w - w - 6), y = mid[1] + 14;
-        if (covered(S, x, y, w, 26)) { g.restore(); return; }   /* never over the headline or the card */
+        if (covered(S, x, y, w, 26)) { g.restore(); hidden.push({ st, label, c, on }); return; }   /* never over the headline or the card */
         g.fillStyle = "rgba(6,10,18,.74)"; g.beginPath(); g.roundRect(x, y, w, 26, 13); g.fill(); g.fillStyle = on ? `rgb(${c.join(",")})` : "#dfe6f5"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(label, x + 9, y + 13); g.restore();
       });
+      /* a phone puts the road under the headline: its three stretches stand as road signs in the open sky instead, and they tap the same */
+      if (hidden.length) {
+        let y = Math.max(70, scr(S, uv(0, 430))[1]);
+        g.save(); g.globalAlpha = S.fade; g.font = `500 13px ${SANS}`;
+        for (const hd of STRETCH.map((st) => ({ st, ...(hidden.find((x) => x.st.id === st.id) || {}) })).filter((x) => x.label)) {
+          const text = hd.label.replace(/ \/ [^·]*·/, " ·"), w = g.measureText(text).width + 30, x = 14;
+          g.fillStyle = "rgba(6,10,18,.8)"; g.beginPath(); g.roundRect(x, y, w, 30, 15); g.fill();
+          g.fillStyle = `rgb(${hd.c.join(",")})`; g.beginPath(); g.arc(x + 13, y + 15, 4.5, 0, Math.PI * 2); g.fill();
+          g.fillStyle = hd.on ? `rgb(${hd.c.join(",")})` : "#dfe6f5"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(text, x + 23, y + 15.5);
+          chips.push({ id: hd.st.id, x, y: y - 7, w, h: 44 }); y += 38;
+        }
+        g.restore();
+      }
     },
   };
+  let chips = [];
   function hit(x, y, S) {
+    for (const c of chips) if (x >= c.x && x <= c.x + c.w && y >= c.y && y <= c.y + c.h) return { road: c.id };
     const pts = ROAD.map((p) => scr(S, p)), tol = Math.max(22, S.per(0.03));
     for (const st of STRETCH) for (let i = st.from; i < st.to; i++) { const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], u = clamp(((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy), 0, 1); if (Math.hypot(a[0] + dx * u - x, a[1] + dy * u - y) < tol) return { road: st.id }; }
     if (inside(x, y, PANEL.map((p) => scr(S, p)))) return { what: "panel" };
@@ -170,5 +185,5 @@
 
   PL = PK.place({ scene, now, shelves, desk: { title: "The field lab's tools", note: "Solar budget, loads, daylight, passes, black ice and the outage log" } });
   addEventListener("pk:store", () => PL && PL.refresh());
-  window.__aetherRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), road: ROAD, stretch: STRETCH, sky };
+  window.__aetherRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), road: ROAD, stretch: STRETCH, sky, chips: () => chips.map((c) => ({ ...c })) };
 })();
