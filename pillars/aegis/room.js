@@ -99,10 +99,10 @@
     if (!X.list.length) return { kicker: "Your cover", title: "Add your first policy", sub: "Four things from its declarations page: what it covers, the insurer, when it renews and the premium. The renewal goes on your calendar, and your home policy is checked against what Hearth says the house holds.", action: "Add a policy", go: () => openDesk("policy"), also: X.war.length ? { label: "Warranties", go: () => reveal("#g-war") } : undefined };
     const ct = R.contents;
     if (ct.gap) return { kicker: "Contents cover", title: `${usd(ct.gap)} of contents past the limit`, sub: `Hearth records ${usd(ct.worth)} of contents; the personal-property limit is ${usd(ct.limit)}. Raise the limit, or check whether the policy pays replacement cost.`, action: "The cover", go: () => reveal("#g-cover"), also: { label: "Hearth", go: () => { location.href = "../hearth/"; } } };
-    if (R.next && R.next.r.days <= 30) return { kicker: `Renews in ${R.next.r.days} days`, title: name(R.next.p), sub: `On ${R.next.r.date}. Compare quotes before then; when the renewal notice comes, enter its premium here.`, action: "Renewed", go: () => A.renewed(R.next.p.id), also: { label: "All policies", go: () => reveal("#g-pols") } };
-    if (X.open.length) { const c2 = X.open[0]; return { kicker: `Open claim${X.open.length > 1 ? `s · ${X.open.length}` : ""}`, title: c2.what, sub: `Since ${c2.date}${c2.amount != null ? ` · claimed ${usd(c2.amount, 2)}` : ""}. Move it along as it changes.`, action: "The claims", go: () => reveal("#g-claims"), also: { label: "Log a claim", go: () => openDesk("claim") } }; }
-    if (X.war90.length) { const w = X.war90[0]; return { kicker: `Warranty ends in ${w.days} days`, title: w.name, sub: `${w.from}${w.room ? " · " + w.room : ""} · ends ${w.end}.`, action: "The warranties", go: () => reveal("#g-war"), also: { label: "The cover", go: () => reveal("#g-cover") } }; }
-    return { kicker: `${X.list.length} polic${X.list.length === 1 ? "y" : "ies"} · ${usd(R.month, 2)} a month`, title: R.next ? `Next renewal: ${name(R.next.p)}` : "Cover on file", sub: R.next ? `On ${R.next.r.date}, in ${R.next.r.days} days.` : "Add the renewal dates and they go on the shared calendar.", action: "The cover", go: () => reveal("#g-cover"), also: { label: "Add a policy", go: () => openDesk("policy") } };
+    if (R.next && R.next.r.days <= 30) return { kicker: `Renews in ${R.next.r.days} days`, title: name(R.next.p), sub: `On ${nice(R.next.r.date)}. Compare quotes before then; when the renewal notice comes, press Renewed and put in the new premium.`, action: "Renewed", go: () => A.renewed(R.next.p.id), also: { label: "All policies", go: () => reveal("#g-pols") } };
+    if (X.open.length) { const c2 = X.open[0]; return { kicker: `Open claim${X.open.length > 1 ? `s · ${X.open.length}` : ""}`, title: c2.what, sub: `Since ${nice(c2.date)}${c2.amount != null ? ` · claimed ${usd(c2.amount, 2)}` : ""}. Move it along as it changes.`, action: "The claims", go: () => reveal("#g-claims"), also: { label: "Log a claim", go: () => openDesk("claim") } }; }
+    if (X.war90.length) { const w = X.war90[0]; return { kicker: `Warranty ends in ${w.days} days`, title: w.name, sub: `${w.from}${w.room ? " · " + w.room : ""} · ends ${nice(w.end)}.`, action: "The warranties", go: () => reveal("#g-war"), also: { label: "The cover", go: () => reveal("#g-cover") } }; }
+    return { kicker: `${X.list.length} polic${X.list.length === 1 ? "y" : "ies"} · ${usd(R.month, 2)} a month`, title: R.next ? `Next renewal: ${name(R.next.p)}` : "Cover on file", sub: R.next ? `On ${nice(R.next.r.date)}, in ${R.next.r.days} days.` : "Add the renewal dates and they go on your calendar.", action: "The cover", go: () => reveal("#g-cover"), also: { label: "Add a policy", go: () => openDesk("policy") } };
   }
 
   /* ---------- the shelves ---------- */
@@ -170,7 +170,7 @@
     const otherRow = h("div.g-other", { hidden: true }, fieldRow("Which kind", otherSel));
     const every = h("select", { name: "every", "aria-label": "How often you pay it" }, ...Object.entries(BILL).map(([k, v]) => h("option", { value: k }, v)));
     psave = h("button.g-save", { type: "submit" }, "Put it on the bridge");
-    pmore = h("details.g-more", null, h("summary", null, "More: deductible, limits, term, where the papers are"),
+    pmore = h("details.g-more", null, h("summary", null, "More: deductible, limits, papers"),
       h("div.g-more-grid", null,
         fieldRow("Which one, in your words", h("input", { name: "covers", maxlength: "80", autocomplete: "off", placeholder: "the house, the Sorento, the family" }), ".g-wide"),
         fieldRow("Deductible $", numIn("deductible")),
@@ -244,7 +244,7 @@
   function cancel() { const was = dirty; editing = null; open = false; if (mode === "policy") fillPolicy(null); else fillClaim(); paintHead(); if (was) tell("Nothing saved; the plaque is clear again."); scrollTo({ top: 0, behavior: STILL ? "auto" : "smooth" }); }
   function paintSaid() {
     if (!said$) return; const f = fresh(); said$.hidden = !f; if (!f) return said$.replaceChildren();
-    said$.replaceChildren(h("span", null, f.text), f.undo ? h("button.g-undo", { type: "button", onclick: () => f.undo() }, "Undo") : null);
+    said$.replaceChildren(...[h("span", null, f.text), f.undo ? h("button.g-undo", { type: "button", onclick: () => f.undo() }, "Undo") : null].filter(Boolean));
   }
   function tell(text, undo, card) {
     const me = { text, at: Date.now(), undo: null, card: card || null };

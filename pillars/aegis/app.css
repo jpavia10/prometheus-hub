@@ -52,7 +52,7 @@ html.is-embed .g-desk { display: none; }
 .g-shut .g-seg { margin: 0; background: none; padding: 0; gap: 8px; }
 .g-shut .g-seg button { border: 1px solid var(--p-rim-2); color: var(--p-cream); background: rgba(244, 212, 148, .06); font-family: var(--p-serif); font-size: 16px; }
 .g-shut :is(.g-p-head, .g-form) { display: none; }
-.g-shut .g-said { margin: 10px 0 0; }
+.g-shut .g-said { display: none; }
 .g-p-head { display: grid; gap: 2px; }
 .g-p-title { margin: 0; font: 400 23px/1.2 var(--p-serif); color: var(--p-cream); overflow-wrap: anywhere; }
 .g-p-sub { margin: 0; font-size: 14px; line-height: 1.45; color: var(--p-soft); }
