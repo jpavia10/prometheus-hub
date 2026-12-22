@@ -25,6 +25,7 @@ The Fort is a separate place and is untouched: nobody's town was moved or wiped.
   fall with it. Horses stay below.
 - **Raiders** hold three camps and come every few days. They can be turned off under More.
 - **Sixteen goals** teach it in order and pay a little. They can be ignored.
+- **The view turns.** Twist two fingers, or tap the compass for a quarter turn. Pinch, twist and tilt don't get in each other's way.
 - **Scale**: a tile is two meters. A person is 1.8 m, a house 6 m, a stable 12 by 8.
 
 It's saved on the device (`prometheus.mythos.highwater.v1`), the Hub's backup includes it, and "Save a copy" gives a file. While the page
