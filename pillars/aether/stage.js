@@ -1,11 +1,11 @@
 /* Aether signature: seasonal solar horizon arc & battery bank autonomy ring (tap canvas to cycle season). */
 (function () {
   const I = PK.ink;
-  PK.stage({
+  (window.AETHER_STAGE_MOUNT || PK.stage)({
     label: "Solar horizon arc and battery autonomy ring",
     data() {
       const D = window.AETHER ? window.AETHER.data() : { budget: { arrayW: 400, bankWh: 2048, yieldWh: 1800, loadWh: 1500, netWh: 300, autonomyH: 32, autonomyDays: 1.4, season: { label: "Autumn", peakSunH: 5.5 } }, alerts: [] };
-      const activeAlerts = (D.alerts || []).filter((a) => a.status !== "clear").length;
+      const activeAlerts = (D.alerts || []).filter((a) => ["advisory", "watch", "closed"].includes(a.status)).length;
       return { B: D.budget, activeAlerts, alerts: D.alerts || [] };
     },
     readouts(X) {
@@ -13,7 +13,7 @@
         { v: `${X.B.yieldWh} Wh`, k: `${X.B.arrayW}W solar yield/d` },
         { v: X.B.autonomyDays >= 99 ? "∞" : `${X.B.autonomyH}h`, k: `${X.B.bankWh} Wh bank`, tone: X.B.autonomyH >= 24 ? "good" : "" },
         { v: `${X.B.netWh >= 0 ? "+" : ""}${X.B.netWh} Wh`, k: "Net balance/d", tone: X.B.netWh >= 0 ? "good" : "warn" },
-        { v: X.activeAlerts ? `${X.activeAlerts} watch` : "Clear", k: "Mountain pass corridors", tone: X.activeAlerts ? "warn" : "good" },
+        { v: X.activeAlerts ? `${X.activeAlerts} watch` : X.alerts.some((a) => a.status === "clear") ? "Clear" : "Not logged", k: "Mountain pass corridors", tone: X.activeAlerts ? "warn" : X.alerts.some((a) => a.status === "clear") ? "good" : "" },
       ];
     },
     draw(g, S, I) {
