@@ -1,0 +1,687 @@
+{
+ "pillar": "odyssey",
+ "taken": "2026-12-22T09:24:18Z",
+ "sets": {
+  "before": {
+   "commit": "f36ce338b6a3e1289f564350d0165309b2b6111a",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.47,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Odyssey \u00b7 Trips & Away"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Odyssey \u00b7 off the mountain, properly"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "No trip planned"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        11.5,
+        "Coron / Manila"
+       ],
+       [
+        "button.pk-cp-pill",
+        11.5,
+        "Rome \u00b7 Euro"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "Home base \u2014 the anchor"
+       ],
+       [
+        "span.stat-k",
+        10,
+        "Anchor point"
+       ],
+       [
+        "span.pill",
+        11,
+        "Home base"
+       ],
+       [
+        "span.log-ix",
+        11,
+        "01"
+       ],
+       [
+        "button#o-lockup-reset.btn.quiet",
+        12.5,
+        "Reset for next trip"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Nothi"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Garage"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "input",
+        24,
+        24,
+        ""
+       ]
+      ],
+      "wide": 384,
+      "high": 2956
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.46,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Odyssey \u00b7 Trips & Away"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Odyssey \u00b7 off the mountain, properly"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "No trip planned"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        11.5,
+        "Coron / Manila"
+       ],
+       [
+        "button.pk-cp-pill",
+        11.5,
+        "Rome \u00b7 Euro"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "span.board-k",
+        10.5,
+        "Home base"
+       ],
+       [
+        "h2",
+        11,
+        "Home base \u2014 the anchor"
+       ],
+       [
+        "span.stat-k",
+        10,
+        "Anchor point"
+       ],
+       [
+        "span.pill",
+        11,
+        "Home base"
+       ],
+       [
+        "span.log-ix",
+        11,
+        "01"
+       ],
+       [
+        "span.ix-m",
+        12,
+        "Aug 30 \u2013 Sep 9, 2024 \u00b7 11\u00a0days \u00b7 3\u00a0stops"
+       ],
+       [
+        "span.ix-c",
+        11,
+        "Philippines"
+       ],
+       [
+        "span.trip-from",
+        12,
+        "FRAZIER PARK"
+       ],
+       [
+        "span.trip-to",
+        12,
+        "MANILA AND EL NIDO, PHILIPPINES"
+       ],
+       [
+        "span.pill.rec",
+        11,
+        "On record \u00b7 2024"
+       ],
+       [
+        "button.btn.quiet",
+        12.5,
+        "Open trip file"
+       ],
+       [
+        "span",
+        12,
+        "Round trip \u00b7 84 mi"
+       ],
+       [
+        "span.wp",
+        12,
+        "Frazier Mountain Park Rd"
+       ],
+       [
+        "span.mk",
+        11.5,
+        "A place (bigger: more nights)"
+       ],
+       [
+        "span.place-ix",
+        11,
+        "01"
+       ],
+       [
+        "span.place-kind",
+        10.5,
+        "trip"
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "Trip name"
+       ],
+       [
+        "label.f",
+        10.5,
+        "Depart"
+       ],
+       [
+        "button.pk-ref-btn",
+        12.5,
+        "quote"
+       ],
+       [
+        "a.pk-ref-btn",
+        12.5,
+        "source \u2197"
+       ],
+       [
+        "span.pk-ref-tag",
+        12,
+        "2,103,778 people (2023)"
+       ],
+       [
+        "button#o-lockup-reset.btn.quiet",
+        12.5,
+        "Reset for next trip"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Garage"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        102,
+        30,
+        "Coron / Manila"
+       ],
+       [
+        "button.pk-cp-pill",
+        83,
+        30,
+        "Rome \u00b7 Euro"
+       ],
+       [
+        "button#pk-tab-0.tab",
+        103,
+        40,
+        "Home base"
+       ],
+       [
+        "button#pk-tab-1.tab",
+        88,
+        40,
+        "Trip files"
+       ],
+       [
+        "button#pk-tab-2.tab",
+        126,
+        40,
+        "Regular routes"
+       ],
+       [
+        "button#pk-tab-3.tab",
+        65,
+        40,
+        "Atlas"
+       ],
+       [
+        "button#pk-tab-4.tab",
+        123,
+        40,
+        "File a new trip"
+       ],
+       [
+        "button#pk-tab-5.tab",
+        106,
+        40,
+        "Away mode"
+       ],
+       [
+        "button#pk-tab-6.tab",
+        179,
+        40,
+        "Entering Mexico by ai\u2026"
+       ],
+       [
+        "button#pk-tab-7.tab",
+        175,
+        40,
+        "10 California State P\u2026"
+       ],
+       [
+        "button#pk-tab-8.tab",
+        183,
+        40,
+        "Entering Europe and t\u2026"
+       ],
+       [
+        "button#pk-tab-9.tab",
+        191,
+        40,
+        "Weekends from the top\u2026"
+       ],
+       [
+        "button#pk-tab-10.tab",
+        177,
+        40,
+        "National parks in 2027"
+       ],
+       [
+        "button#pk-tab-11.tab",
+        181,
+        40,
+        "Parks you have been to"
+       ],
+       [
+        "button#pk-tab-12.tab",
+        195,
+        40,
+        "More landmarks to nam\u2026"
+       ],
+       [
+        "button#pk-tab-13.tab",
+        101,
+        40,
+        "Philippines"
+       ],
+       [
+        "button#pk-tab-14.tab",
+        170,
+        40,
+        "Philippines entry rul\u2026"
+       ],
+       [
+        "button#pk-tab-15.tab",
+        127,
+        40,
+        "Places, in brief"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "button.btn.quiet",
+        102,
+        34,
+        "Open trip file"
+       ],
+       [
+        "button.at-reg",
+        92,
+        34,
+        "Europe 20"
+       ],
+       [
+        "button.at-reg.on",
+        155,
+        34,
+        "US West & Mexico 29"
+       ],
+       [
+        "button.chip.on",
+        67,
+        28,
+        "All trips"
+       ],
+       [
+        "button.chip",
+        213,
+        28,
+        "2015 \u00b7 Los Angeles \u2014 March 201"
+       ],
+       [
+        "input",
+        24,
+        24,
+        ""
+       ],
+       [
+        "button.pk-ref-btn",
+        54,
+        27,
+        "quote"
+       ],
+       [
+        "a.pk-ref-btn",
+        72,
+        27,
+        "source \u2197"
+       ],
+       [
+        "button#o-lockup-reset.btn.quiet",
+        131,
+        34,
+        "Reset for next trip"
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 25850
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "f02c18ffe0a98ca63299066c96353c1c84229129",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-window.png",
+      "phone-05-trip.png",
+      "phone-06-next-trip.png"
+     ],
+     "errors": [],
+     "load_s": 0.56,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input",
+        24,
+        24,
+        ""
+       ]
+      ],
+      "wide": 384,
+      "high": 4056
+     },
+     "window": {
+      "x": 182.81859275969921,
+      "y": 293.8518110504135,
+      "trip": "Manila & El Nido \u2014 Philippines",
+      "photo": "A selfie by the fountain pond in Greenbelt, Makati"
+     },
+     "swiped": {
+      "trip": "Manila, Tagaytay & Coron \u2014 first visit",
+      "photo": "Coming down over Luzon at sunset",
+      "kicker": "In the window",
+      "title": "Manila, Tagaytay & Coron \u2014 first visit"
+     },
+     "opened": {
+      "trip": "Manila, Tagaytay & Coron \u2014 first visit",
+      "photo": "Coming down over Luzon at sunset",
+      "top": 308
+     },
+     "form_seen": true,
+     "backwards": 0,
+     "filed": 1,
+     "now_after": {
+      "kicker": "Your next trip",
+      "title": "Probe: coast weekend",
+      "go": "Get ready to go"
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-window.png",
+      "desktop-05-trip.png",
+      "desktop-06-next-trip.png"
+     ],
+     "errors": [],
+     "load_s": 0.66,
+     "audit": {
+      "small": [
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "span",
+        12,
+        "places"
+       ]
+      ],
+      "tiny": [
+       [
+        "input",
+        24,
+        24,
+        ""
+       ],
+       [
+        "button.chip.on",
+        37,
+        28,
+        "All"
+       ],
+       [
+        "button.chip",
+        62,
+        28,
+        "France"
+       ]
+      ],
+      "wide": 1440,
+      "high": 28984
+     },
+     "window": {
+      "x": 607.261004937393,
+      "y": 449.5023560773617,
+      "trip": "Manila & El Nido \u2014 Philippines",
+      "photo": "A selfie by the fountain pond in Greenbelt, Makati"
+     },
+     "swiped": {
+      "trip": "Manila, Tagaytay & Coron \u2014 first visit",
+      "photo": "Coming down over Luzon at sunset",
+      "kicker": "In the window",
+      "title": "Manila, Tagaytay & Coron \u2014 first visit"
+     },
+     "opened": {
+      "trip": "Manila, Tagaytay & Coron \u2014 first visit",
+      "photo": "Coming down over Luzon at sunset",
+      "top": 308
+     },
+     "form_seen": true,
+     "backwards": 0,
+     "filed": 1,
+     "now_after": {
+      "kicker": "Your next trip",
+      "title": "Probe: coast weekend",
+      "go": "Get ready to go"
+     }
+    }
+   ]
+  }
+ }
+}
