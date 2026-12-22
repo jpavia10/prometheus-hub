@@ -69,7 +69,7 @@
         </div>
         <p class="sub">Checked here, on this device, against ${(window.BILLERS || []).length} billers&rsquo; real addresses and ${(window.PHISHING_LURES || []).length} scams going round. Nothing you paste is saved.</p>
         <form class="form" id="hc-form">
-          <label class="f wide">Who sent it<input id="hc-sender" autocomplete="off" placeholder="billing@pge.com, or just pge.com"></label>
+          <label class="f wide">Who sent it<input id="hc-sender" autocomplete="off" placeholder="The address it came from, or just pge.com"></label>
           <label class="f wide">Its subject line<textarea id="hc-subj" rows="2" placeholder="Paste the subject, e.g. Final notice: scan the QR code to pay"></textarea></label>
           <button class="btn" type="submit">Check it</button>
         </form>
