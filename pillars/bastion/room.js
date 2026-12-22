@@ -4,7 +4,11 @@
    cans light amber for supplies expiring within 90 days and red for any already past; lightning crosses the window when the weather
    service has an alert out or storm words in the forecast. Tap the packs for the inventory, the lantern for the checklists, the cans
    for what expires, the window for the storm watch, the radio for the alert types. Reads window.BASTION_APP and window.BASTION; every
-   change goes through the page's own forms and buttons. */
+   change goes through the page's own forms and buttons.
+   The second room (22 Dec 2026): under the gold button, a tag on the bench (app.js, #b-form) takes what an item is, how many and its
+   date, with where it lives, its kind and its weight under More. Packing it makes the bag on the wall brighten and the gold card say
+   what changed, with Undo. A thing past its date is replaced from the gold card: in one tap when you replaced it before (it lasts as long
+   as the last one did), otherwise by giving the new date. */
 (function () {
   "use strict";
   const PK = window.PK, A = window.BASTION_APP, B = window.BASTION, SC = window.BASTION_SCENARIOS; if (!PK || !PK.place || !A || !B) return;
@@ -35,9 +39,12 @@
     const expired = items.filter((i) => i.expiry && i.expiry < t).sort((a, b) => a.expiry.localeCompare(b.expiry));
     const soon = items.filter((i) => i.expiry && i.expiry >= t && i.expiry <= add(t, 90)).sort((a, b) => a.expiry.localeCompare(b.expiry));
     const bagList = (SC && SC["72-hour bag"]) || [], bagDone = bagList.filter((e) => (checks["72-hour bag"] || {})[e]).length;
-    return { t, items, bag, expired, soon, bagList, bagDone, weather: wx(), season: A.season() };
+    const inBag = items.filter((i) => (i.location || "bag") === "bag").length;
+    return { t, items, bag, inBag, expired, soon, bagList, bagDone, weather: wx(), season: A.season() };
   }
-  let PL = null, flash = -9;
+  let PL = null, flash = -9, packed = -9, Snow = 0;
+  /* the tag on the bench: bring it into view with its first box ready */
+  function tag() { const f = document.getElementById("b-form"); if (!f) return reveal("#b-list"); const n = f.querySelector("input[name=name]"); const r = f.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 90) f.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); try { n.focus({ preventScroll: true }); } catch (_) {} }
   const scene = {
     label: "The gear room at night. The go-bag on the wall glows by its weight; the lantern burns as bright as the 72-hour checklist is checked; the cans light amber for supplies expiring within 90 days and red for any already past; lightning crosses the window when the weather service has an alert out. Tap the packs for the inventory, the lantern for the checklists, the cans for what expires, the window for the storm watch, the radio for the alert types.",
     hover(x, y, S) { S.canvas.style.cursor = hit(x, y, S) ? "pointer" : "default"; },
@@ -45,12 +52,12 @@
       const h = hit(x, y, S); if (!h) return; flash = S.t;
       if (h === "packs") return reveal("#b-list");
       if (h === "lantern") return reveal("#b-scen");
-      if (h === "cans") { const X = read(), it = X.expired[0] || X.soon[0]; if (it) return A.restock(it.id); return reveal("#b-form"); }
+      if (h === "cans") { const X = read(), it = X.expired[0] || X.soon[0]; if (it) return A.replace(it.id); return tag(); }
       if (h === "window") return reveal("#b-wx");
       if (h === "radio") return reveal("#b-alerts");
     },
     draw(g, S) {
-      const X = read(), t = S.t, k = S.per(1 / W);
+      const X = read(), t = S.t, k = S.per(1 / W); Snow = t;
       /* the storm in the window: lightning when an alert is out or storm words are forecast */
       const storm = X.weather && ((X.weather.alerts || []).length || (X.weather.windMph || 0) >= 30);
       if (storm && !S.still) { const ph = (t * 0.37) % 1; if (ph < 0.06) { const q = WINDOW.map((p) => scr(S, p)), a = (0.06 - ph) / 0.06; g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.35 * a * S.fade; g.fillStyle = "#cfd8ff"; g.beginPath(); q.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.fill(); g.restore(); } }
@@ -60,9 +67,10 @@
         g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], r); gr.addColorStop(0, `rgba(255,205,130,${(0.25 + 0.45 * share + 0.3 * Math.exp(-(t - flash) * 2)) * S.fade})`); gr.addColorStop(1, "rgba(255,180,100,0)"); g.fillStyle = gr; g.fillRect(c[0] - r, c[1] - r, r * 2, r * 2); g.restore();
         pill(g, S, c[0], c[1] - S.per(0.06) - 30, `72-hour bag · ${X.bagDone} of ${X.bagList.length} checked`, share >= 0.8 ? "#9ff0c0" : "#ffd9a0"); }
       /* the go-bag: under 25 lb, over it, over 30 */
-      if (X.bag > 0) { const c = scr(S, BAG), tone = X.bag > 480 ? [255, 95, 90] : X.bag > 400 ? [255, 180, 90] : [120, 235, 170], r = S.per(0.13) * (S.still ? 1 : 0.95 + 0.05 * Math.sin(t * 1.4));
-        g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], r); gr.addColorStop(0, `rgba(${tone.join(",")},${0.28 * S.fade})`); gr.addColorStop(1, `rgba(${tone.join(",")},0)`); g.fillStyle = gr; g.fillRect(c[0] - r, c[1] - r, r * 2, r * 2); g.restore();
-        pill(g, S, c[0], c[1] + S.per(0.1), `Go-bag ${B.fmtWeight(X.bag)}${X.bag > 480 ? " · over 30 lb" : X.bag > 400 ? " · over 25 lb" : ""}`, `rgb(${tone.join(",")})`); }
+      /* the go-bag: lit as soon as anything is in it, brighter for a moment when you pack something; green under 25 lb, amber over, red over 30 */
+      if (X.inBag > 0) { const c = scr(S, BAG), tone = X.bag > 480 ? [255, 95, 90] : X.bag > 400 ? [255, 180, 90] : [120, 235, 170], burst = Math.max(0, 1 - Math.max(0, t - packed) / 2.4), r = S.per(0.13 + 0.05 * burst) * (S.still ? 1 : 0.95 + 0.05 * Math.sin(t * 1.4));
+        g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], r); gr.addColorStop(0, `rgba(${tone.join(",")},${(0.28 + 0.4 * burst) * S.fade})`); gr.addColorStop(1, `rgba(${tone.join(",")},0)`); g.fillStyle = gr; g.fillRect(c[0] - r, c[1] - r, r * 2, r * 2); g.restore();
+        pill(g, S, c[0], c[1] + S.per(0.1), `Go-bag · ${X.inBag} item${X.inBag === 1 ? "" : "s"}${X.bag ? " · " + B.fmtWeight(X.bag) : ""}${X.bag > 480 ? " · over 30 lb" : X.bag > 400 ? " · over 25 lb" : ""}`, `rgb(${tone.join(",")})`); }
       /* the cans: one light per supply expiring soon or past, red first */
       const marks = [...X.expired.map((i) => ({ i, c: [255, 90, 90] })), ...X.soon.map((i) => ({ i, c: [255, 190, 90] }))].slice(0, CANS.length);
       marks.forEach((m, n) => { const c = scr(S, CANS[n]), r = Math.max(10, 30 * k) * (S.still ? 1 : 0.85 + 0.15 * Math.sin(t * (m.c[1] < 100 ? 4 : 2) + n)); g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], r); gr.addColorStop(0, `rgba(${m.c.join(",")},${0.7 * S.fade})`); gr.addColorStop(1, `rgba(${m.c.join(",")},0)`); g.fillStyle = gr; g.fillRect(c[0] - r, c[1] - r, r * 2, r * 2); g.restore(); });
@@ -79,14 +87,18 @@
   }
 
   /* ---------- the next thing ---------- */
+  const WH = (it) => ({ bag: "go-bag", house: "house", car: "car" })[it.location || "bag"] || "go-bag";
+  const nice = (ds) => (A.nice ? A.nice(ds) : ds);
   function now() {
-    const X = read();
-    if (!X.items.length) return { kicker: "The gear room", title: "Start with what is in the go-bag", sub: "Add each item with its weight and expiry, or paste a list. The bag's weight is kept against a 25 lb target, and every expiry goes on the shared calendar.", action: "Add an item", go: () => reveal("#b-form"), also: { label: "Paste a list", go: () => reveal("#b-paste") } };
-    if (X.expired.length) { const it = X.expired[0]; return { kicker: `Past its date · ${it.location || "bag"}`, title: `${it.name} expired ${it.expiry}`, sub: `${X.expired.length > 1 ? `${X.expired.length - 1} more past their date. ` : ""}Swap it out, then mark it restocked with the new date.`, action: "Restocked", go: () => A.restock(it.id), also: { label: "The inventory", go: () => reveal("#b-list") } }; }
-    if (X.bag > 400) return { kicker: "Go-bag", title: `${B.fmtWeight(X.bag)}, over the 25 lb target`, sub: X.bag > 480 ? "Over the 30 lb maximum: hard to carry far on foot. Move what you can to the car or the house." : "Under the 30 lb maximum, but heavy to carry far. Move what you can to the car or the house.", action: "The inventory", go: () => reveal("#b-list"), also: { label: "The checklists", go: () => reveal("#b-scen") } };
-    if (X.soon.length) { const it = X.soon[0], d = Math.round((new Date(it.expiry + "T12:00:00") - new Date(X.t + "T12:00:00")) / 864e5); return { kicker: `Expires in ${d} days · ${it.location || "bag"}`, title: it.name, sub: `${X.soon.length > 1 ? `${X.soon.length - 1} more within 90 days. ` : ""}On the shared calendar for ${it.expiry}.`, action: "Restocked", go: () => A.restock(it.id), also: { label: "The inventory", go: () => reveal("#b-list") } }; }
-    if (X.bagDone < X.bagList.length) return { kicker: `72-hour bag · ${X.bagDone} of ${X.bagList.length} checked`, title: "Finish checking the 72-hour bag", sub: "Tick each line once you have looked at the item itself: its count, its condition and its date.", action: "The checklists", go: () => reveal("#b-scen"), also: { label: "Storm watch", go: () => reveal("#b-wx") } };
-    return { kicker: `${X.season === "winter" ? "Winter" : "Summer"} mode`, title: "Everything checked and in date", sub: `${X.items.length} item${X.items.length === 1 ? "" : "s"} on hand, the go-bag at ${B.fmtWeight(X.bag)}.`, action: "Storm watch", go: () => reveal("#b-wx"), also: { label: "Add an item", go: () => reveal("#b-form") } };
+    const X = read(), said = A.said ? A.said() : null;
+    /* what you just did, with Undo, for a minute */
+    if (said) return { kicker: said.kind === "replaced" ? "Replaced" : "Packed", title: said.title, sub: said.sub, action: said.change ? "Change the date" : "Add another", go: said.change ? () => said.change() : tag, also: { label: "Undo", go: () => A.undo() } };
+    if (!X.items.length) return { kicker: "The gear room", title: "Start with what is in the go-bag", sub: "Name it, say how many and when it runs out, on the tag just below. The bag on the wall glows as it fills, and every date goes on your calendar.", action: "Add an item", go: tag, also: { label: "Paste a list", go: () => reveal("#b-paste") } };
+    if (X.expired.length) { const it = X.expired[0], one = A.knowsSpan && A.knowsSpan(it.id); return { kicker: `Past its date · in the ${WH(it)}`, title: `${it.name} ran out ${nice(it.expiry)}`, sub: `${X.expired.length > 1 ? `${X.expired.length - 1} more past their date. ` : ""}${one ? "Swap it for a fresh one, then tap Replaced: it will last as long as the last one did, and you can change the date." : "Swap it for a fresh one, then tap Replaced and give the new one's date."}`, action: "Replaced", go: () => A.replace(it.id), also: { label: "Add an item", go: tag } }; }
+    if (X.bag > 400) return { kicker: "Go-bag", title: `${B.fmtWeight(X.bag)}, over the 25 lb target`, sub: X.bag > 480 ? "Over the 30 lb most: hard to carry far on foot. Move what you can to the car or the house." : "Under the 30 lb most, but heavy to carry far. Move what you can to the car or the house.", action: "See the bag", go: () => reveal("#b-list"), also: { label: "Add an item", go: tag } };
+    if (X.soon.length) { const it = X.soon[0], d = Math.round((new Date(it.expiry + "T12:00:00") - new Date(X.t + "T12:00:00")) / 864e5); return { kicker: `Runs out in ${d} day${d === 1 ? "" : "s"} · in the ${WH(it)}`, title: it.name, sub: `${X.soon.length > 1 ? `${X.soon.length - 1} more within 90 days. ` : ""}Good until ${nice(it.expiry)}; it is on your calendar. Tap Replaced once you have a fresh one.`, action: "Replaced", go: () => A.replace(it.id), also: { label: "Add an item", go: tag } }; }
+    if (X.bagDone < X.bagList.length) return { kicker: `72-hour bag · ${X.bagDone} of ${X.bagList.length} ticked`, title: "Go through the 72-hour bag", sub: "Tick each line once you have looked at the thing itself: how many, what shape it is in, its date. The lantern burns brighter as you go.", action: "The checklist", go: () => reveal("#b-scen"), also: { label: "Add an item", go: tag } };
+    return { kicker: X.season === "winter" ? "Winter" : "Summer", title: "Everything ticked and in date", sub: `${X.items.length} thing${X.items.length === 1 ? "" : "s"} logged, ${X.inBag} in the go-bag${X.bag ? " at " + B.fmtWeight(X.bag) : ""}.`, action: "Storm watch", go: () => reveal("#b-wx"), also: { label: "Add an item", go: tag } };
   }
 
   /* ---------- the shelves ---------- */
@@ -96,10 +108,11 @@
   }
   const ICON = { water: "M0 -30c14 18 20 28 20 38a20 20 0 0 1 -40 0c0 -10 6 -20 20 -38z", food: "M-24 -10h48v30h-48z M-16 -10v-12h32v12", medical: "M-8 -26h16v18h18v16h-18v18h-16v-18h-18v-16h18z", light: "M-12 -26h24l-6 30h-12z M-6 4v18h12v-18", power: "M4 -30l-22 34h16l-4 26l22 -34h-16z", default: "M-24 -20h48v44h-48z M-24 -4h48 M-8 -30h16v10" };
   const TOOLS = [
-    ["add", "Add an item", "With its weight and expiry", "#b-form", "M0 -30v60 M-30 0h60"],
-    ["list", "The inventory", "Bag, house and car", "#b-list", ICON.default],
-    ["scen", "The checklists", "72-hour bag, car, shelter-in, pets", "#b-scen", "M-24 -24h48v48h-48z M-14 -4l8 8l16 -16"],
-    ["wx", "Storm watch", "Weather service forecast and alerts", "#b-wx", "M-24 6a16 16 0 0 1 8 -30a20 20 0 0 1 36 6a14 14 0 0 1 -4 24z M-6 14l-6 14 M8 14l-6 14"],
+    ["add", "Add an item", "What it is, how many, its date", "#b-form", "M0 -30v60 M-30 0h60"],
+    ["list", "Everything you have", "Go-bag, house and car", "#b-list", ICON.default],
+    ["scen", "Checklists", "72-hour bag, car, staying in, pets", "#b-scen", "M-24 -24h48v48h-48z M-14 -4l8 8l16 -16"],
+    ["wx", "Storm watch", "The forecast and any alerts", "#b-wx", "M-24 6a16 16 0 0 1 8 -30a20 20 0 0 1 36 6a14 14 0 0 1 -4 24z M-6 14l-6 14 M8 14l-6 14"],
+    ["power", "Water and power", "How long yours would last", "#b-autonomy-v2", ICON.power],
     ["risk", "Local risk", "Hazards and the county's alerts", "#b-profile", "M0 -30l28 50h-56z M0 -10v14 M0 12v2"],
   ];
   /* the sourced reference panels this pillar carries (kit/refs.js), each one tap away: real things to open on a fresh device */
@@ -109,20 +122,29 @@
   }
   addEventListener("pk:refs", () => { clearTimeout(refShelf.t); refShelf.t = setTimeout(() => { try { if (typeof PL !== "undefined" && PL && PL.refresh) PL.refresh(); } catch (_) {} }, 120); });
   function shelves() {
-    const X = read(), dated = [...X.expired, ...X.soon].slice(0, 12);
+    const X = read(), dated = [...X.expired, ...X.soon].slice(0, 12), ids = new Set(dated.map((i) => i.id));
+    const bag = X.items.filter((i) => (i.location || "bag") === "bag" && !ids.has(i.id)).slice(-12).reverse();
     return [
-      dated.length ? { id: "dates", title: "Past or near its date", note: "Restock and mark the new date", shape: "square", items: dated.map((it) => ({ id: it.id, title: it.name, sub: `${it.expiry < X.t ? "expired" : "expires"} ${it.expiry} · ${it.location || "bag"}`, art: { sig: "i" + it.id + it.expiry, draw: (g, w, ht) => door(g, w, ht, ICON[it.category] || ICON.default, it.expiry < X.t ? "#ff9a9a" : "#ffd29a") }, open: () => A.restock(it.id) })) } : null,
+      dated.length ? { id: "dates", title: "Past or near its date", note: "Tap one once you have a fresh one", shape: "square", items: dated.map((it) => ({ id: it.id, title: it.name, sub: `${it.expiry < X.t ? "ran out" : "good until"} ${nice(it.expiry)} · ${WH(it)}`, art: { sig: "i" + it.id + it.expiry, draw: (g, w, ht) => door(g, w, ht, ICON[it.category] || ICON.default, it.expiry < X.t ? "#ff9a9a" : "#ffd29a") }, open: () => A.replace(it.id) })) } : null,
+      bag.length ? { id: "bag", title: "In your go-bag", note: "Newest first", shape: "square", items: bag.map((it) => ({ id: it.id, title: `${it.name}${(it.qty || 1) > 1 ? " ×" + it.qty : ""}`, sub: it.expiry ? `good until ${nice(it.expiry)}` : (A.KIND && A.KIND[it.category]) || "no date", art: { sig: "b" + it.id + (it.qty || 1) + it.category, draw: (g, w, ht) => door(g, w, ht, ICON[it.category] || ICON.default, "#bfe8cf") }, open: () => reveal("#b-it-" + it.id) })) } : null,
+      { id: "tools", title: "The gear room", shape: "square", items: TOOLS.map(([id, t, sb, q, d]) => ({ id, title: t, sub: sb, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => (id === "add" ? tag() : reveal(q)) })) },
       refShelf(),
-      { id: "tools", title: "The gear room", shape: "square", items: TOOLS.map(([id, t, sb, q, d]) => ({ id, title: t, sub: sb, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => reveal(q) })) },
     ];
   }
 
-  /* the old picture (stage.js) sits with the checklists now */
-  const holder = PK.h("div.glass.span-12.b-stagebox", { id: "b-stagebox", "aria-label": "Readiness at a glance" }, PK.h("h2", null, "Readiness at a glance"), PK.h("div.b-stage-frame"));
-  const scen = document.getElementById("b-scen"); if (scen && scen.parentElement) scen.parentElement.before(holder);
+  /* the old picture (stage.js) sits inside the checklists, above the lists it draws */
+  const holder = PK.h("div.b-stagebox", { id: "b-stagebox", "aria-label": "Every checklist at a glance" }, PK.h("div.b-stage-frame"));
+  const scen = document.getElementById("b-scen"); if (scen) scen.before(holder);
   window.BASTION_STAGE_MOUNT = (o) => PK.inset(holder.querySelector(".b-stage-frame"), o);
 
   PL = PK.place({ scene, now, shelves, desk: { title: "The gear room's tools", note: "The inventory, checklists, storm watch and local risk" } });
   addEventListener("pk:store", () => PL && PL.refresh());
+  /* after you pack or replace something: the gold card comes into view, the bag brightens and the card says what changed, with Undo */
+  addEventListener("bastion:said", (e) => {
+    if (PL) PL.refresh(); const o = e.detail; if (!o) return;
+    packed = Snow; flash = Snow;
+    requestAnimationFrame(() => { const top = document.querySelector("[data-place-now]"); if (!top) return; const r = top.getBoundingClientRect(); if (r.top < 56 || r.bottom > innerHeight - 80) scrollTo({ top: Math.max(0, scrollY + r.bottom - innerHeight + 96), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+  });
+  setInterval(() => { const k = document.querySelector(".place-kicker"); if (PL && A.said && !A.said() && k && /^(Packed|Replaced)$/.test(k.textContent)) PL.refresh(); }, 5000);
   window.__bastionRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), lantern: LANTERN, cans: CANS };
 })();

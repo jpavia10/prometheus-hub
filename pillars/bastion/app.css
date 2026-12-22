@@ -117,3 +117,84 @@ body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 40
 .b-stage-frame canvas { display: block; width: 100%; height: 240px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #1c2030, #06070c 72%); }
 body[data-place] #app .glass h2 { font-size: 20px; }
 body[data-place] .check::before { font-size: 13px; }
+
+/* ---------- The second room (22 Dec 2026) ----------
+   The tag on the bench under the gold button: a canvas pack tag in the gear room's own colours (dark oiled canvas, a stitched gold rim,
+   a brass grommet), three boxes first and the rest under More. The tools below drop the watch-board look on a place: no diamonds, no
+   letter-spaced capitals, the city's serif for names. */
+.b-tag { margin: -6px 0 28px; }
+.b-tag:empty { min-height: 330px; }
+html.is-embed .b-tag { display: none; }
+.b-tag-card { position: relative; max-width: 620px; padding: 18px 16px 12px 16px; border-radius: 16px; color: var(--p-cream, #fbf1dd);
+  background: radial-gradient(120% 90% at 15% 0%, #3a2d1c, #241b11 55%, #18120b); box-shadow: 0 22px 40px -24px #000, inset 0 0 0 1px rgba(244, 212, 148, .18);
+  scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px)); }
+.b-tag-card::before { content: ""; position: absolute; inset: 6px; border: 1.5px dashed rgba(244, 212, 148, .32); border-radius: 12px; pointer-events: none; }
+.b-tag-card::after { content: ""; position: absolute; top: 14px; right: 16px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle, #0c0905 38%, #b98d48 42%, #f4d494 60%, #8a6430 75%); pointer-events: none; }
+.b-tag-head { display: grid; gap: 2px; padding-right: 28px; }
+.b-tag-title { margin: 0; font: italic 400 23px/1.2 var(--p-serif); color: var(--p-cream, #fbf1dd); }
+.b-tag-sub { margin: 0; font-size: 14px; line-height: 1.45; color: var(--p-soft, #cfc6b4); }
+.b-cell { display: grid; gap: 2px; min-width: 0; margin: 10px 0 0; padding: 7px 10px 4px; border: 1.5px solid rgba(244, 212, 148, .26); border-radius: 12px; background: rgba(0, 0, 0, .28); cursor: text; }
+.b-cell:focus-within { border-color: var(--p-gold, #f4d494); background: rgba(0, 0, 0, .4); }
+.b-cell-k { font: 600 14px/1.2 var(--p-serif); color: var(--p-gold, #f4d494); }
+.b-tag-card .b-cell input, .b-tag-card .b-cell select { width: 100%; min-width: 0; max-width: 100%; min-height: 44px; box-sizing: border-box; margin: 0; padding: 0; border: 0; outline: 0; border-radius: 0;
+  background: none; box-shadow: none; color: var(--p-cream, #fbf1dd); font: 400 19px/1.2 var(--p-serif); color-scheme: dark; }
+.b-tag-card .b-cell input[type=date] { font: 400 17px var(--sans, system-ui); }
+.b-tag-card .b-cell select { font: 400 16px var(--sans, system-ui); }
+.b-tag-card .b-cell select option { background: #1b150e; color: #fbf1dd; }
+.b-two { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 8px; }
+.b-two > .b-cell { margin-top: 10px; }
+.b-tag-more .b-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.b-tag-more .b-wide { grid-column: 1 / -1; }
+.b-tag-more { margin: 12px 0 0; border-top: 1px solid rgba(244, 212, 148, .2); }
+.b-tag-more > summary { list-style: none; cursor: pointer; min-height: 48px; display: flex; align-items: center; font: italic 16px/1.3 var(--p-serif); color: var(--p-soft, #cfc6b4); }
+.b-tag-more > summary::-webkit-details-marker { display: none; }
+.b-tag-more > summary::after { content: "›"; margin-left: 8px; font-style: normal; color: var(--p-gold, #f4d494); transition: transform .2s; }
+.b-tag-more[open] > summary::after { transform: rotate(90deg); }
+.b-tag-acts { display: flex; gap: 10px; margin: 12px 0 0; }
+.b-tag-save, .b-tag-paste, .b-tag-undo { min-height: 48px; border-radius: 12px; font: 600 15.5px var(--sans, system-ui); cursor: pointer; transition: transform .15s; }
+.b-tag-save:active, .b-tag-paste:active { transform: scale(.97); }
+.b-tag-save { flex: 1 1 auto; border: 0; color: #1d1405; background: linear-gradient(#f8dfab, #e6bd72); box-shadow: 0 8px 18px -12px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.b-tag-paste { flex: 0 0 auto; padding: 0 14px; border: 1.5px solid rgba(244, 212, 148, .45); color: var(--p-cream, #fbf1dd); background: transparent; }
+.b-tag-said { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 2px; padding: 8px 10px; border-radius: 10px; font-size: 14.5px; line-height: 1.4; background: rgba(125, 255, 192, .08); overflow-wrap: anywhere; }
+.b-tag-said[hidden] { display: none; }
+.b-tag-said > span { flex: 1 1 auto; min-width: 0; }
+.b-tag-undo { flex: none; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--p-gold, #f4d494); color: var(--p-gold, #f4d494); background: none; }
+.b-tag-card :focus-visible { outline: 2px solid var(--p-gold, #f4d494); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .b-tag-save, .b-tag-paste { transition: none; } }
+@media (min-width: 860px) { .b-tag { margin-top: -20px; } .b-tag-card { padding: 22px 22px 14px; } .b-tag-more .b-two { grid-template-columns: repeat(3, minmax(0, 1fr)); } .b-tag-more .b-wide { grid-column: auto; } }
+
+/* the tools on a place: plain titles, no watch-board diamonds or capitals */
+body[data-place] .glass h2::before { display: none; }
+body[data-place] :is(.pill, .board-state, .board-count, .gauge-cap) { text-transform: none; letter-spacing: 0; }
+body[data-place] .pill { font-size: 13px; padding: 3px 9px; }
+body[data-place] .kv { flex-wrap: wrap; row-gap: 6px; }
+body[data-place] .kv > span:first-child { min-width: 0; flex: 1 1 12em; overflow-wrap: anywhere; }
+body[data-place] .b-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+body[data-place] .b-showall { margin-top: 10px; }
+body[data-place] .gauge { margin-bottom: 26px; }
+body[data-place] .b-reserves { margin: 14px 0 0; }
+body[data-place] .b-reserves a { display: inline-flex; align-items: center; min-height: 44px; }
+.b-stagebox { margin: 6px 0 14px; }
+/* each checklist is a fold: its name and how far you are, the lines inside */
+body[data-place] details.board > summary { list-style: none; cursor: pointer; min-height: 48px; border-bottom: 0; margin: 0; padding: 4px 22px 4px 0; position: relative; }
+body[data-place] details.board > summary::-webkit-details-marker { display: none; }
+body[data-place] details.board > summary::after { content: "›"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--p-gold, #f4d494); transition: transform .2s; }
+body[data-place] details.board[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 6px; padding-bottom: 8px; }
+body[data-place] details.board[open] > summary::after { transform: translateY(-50%) rotate(90deg); }
+body[data-place] .board-head h3 { font: 400 18px/1.25 var(--p-serif); color: var(--p-cream, #fbf1dd); }
+/* small folds inside a tab (paste a list, what each alert means) */
+body[data-place] details.b-fold { margin: 14px 0 0; border-top: 1px solid var(--p-rim, rgba(219,190,131,.3)); }
+body[data-place] details.b-fold > summary { list-style: none; cursor: pointer; min-height: 48px; display: flex; align-items: center; font: 400 18px/1.25 var(--p-serif); color: var(--p-cream, #fbf1dd); }
+body[data-place] details.b-fold > summary::-webkit-details-marker { display: none; }
+body[data-place] details.b-fold > summary::after { content: "›"; margin-left: auto; padding-left: 10px; color: var(--p-gold, #f4d494); transition: transform .2s; }
+body[data-place] details.b-fold[open] > summary::after { transform: rotate(90deg); }
+/* the water and power numbers: two to a row on a phone, every box inside its form */
+body[data-place] .b-auto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+body[data-place] .b-auto .f { min-width: 0; } body[data-place] .b-auto input { width: 100%; min-width: 0; box-sizing: border-box; }
+@media (min-width: 860px) { body[data-place] .b-auto { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* the replace dialog, in the room's colours */
+body[data-place] .b-dialog { background: radial-gradient(120% 90% at 15% 0%, #3a2d1c, #1b150e 70%); border-color: rgba(244, 212, 148, .35); color: var(--p-cream, #fbf1dd); }
+body[data-place] .b-dialog h2 { margin: 0 0 4px; font: italic 400 22px/1.25 var(--p-serif); }
+body[data-place] .b-dialog .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+body[data-place] .b-dialog .form .f { min-width: 0; } body[data-place] .b-dialog .form input { width: 100%; min-width: 0; box-sizing: border-box; }
+body[data-place] .b-dialog::backdrop { background: rgba(5, 7, 14, .7); }
