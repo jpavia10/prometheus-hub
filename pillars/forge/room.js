@@ -123,14 +123,7 @@
   /* the old picture (stage.js) sits with the workload now */
   const holder = PK.h("div.f-stage-frame", { "aria-label": "The crucibles" });
   const load = document.getElementById("f-load"); if (load) load.before(holder);
-  /* the crucibles keep their readouts (to do now, submissions scored, best of the last ten) as a line under the picture */
-  window.FORGE_STAGE_MOUNT = (o) => {
-    const r = PK.inset(holder, o), reads = PK.h("div.f-inset-reads.pk-stage-reads");
-    holder.after(reads);
-    const paint = () => { try { const D = o.data ? o.data(r.S) : null; reads.replaceChildren(...(D && o.readouts ? o.readouts(D) : []).map((x) => PK.h("span.pk-read", null, PK.h("b", null, String(x.v)), " ", PK.h("span", null, x.k)))); } catch (_) { /* the snapshot is not read yet */ } };
-    paint(); addEventListener("pk:store", paint); setTimeout(paint, 1500);
-    return r;
-  };
+  window.FORGE_STAGE_MOUNT = (o) => PK.inset(holder, o);   /* its readouts come along under it (PK.inset) */
 
   PL = PK.place({ scene, now, shelves, desk: { title: "The forge's tools", note: "Tasks, hand-outs, scores, quality and the agent exchange" } });
   addEventListener("pk:store", () => PL && PL.refresh());

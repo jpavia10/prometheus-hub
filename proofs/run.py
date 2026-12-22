@@ -438,7 +438,7 @@ with sync_playwright() as p:
             cvb = pf.evaluate("(() => { const c = document.querySelector('.pk-stage canvas'); c.scrollIntoView({ block: 'center' }); const r = c.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; })()")
             pf.mouse.click(cvb[0] + cvb[2] / 14, cvb[1] + cvb[3] * 0.6); pf.wait_for_timeout(400)
         f3 = pf.evaluate("""() => { const s = document.querySelector('.f-sheet'), d = FORGE.data(), g = d.per.find((p) => p.ai === (s && s.getAttribute('aria-label')));
-          const tiles = [...document.querySelectorAll('.pk-stage, .f-inset-reads')].map((x) => x.textContent).join(' ');
+          const tiles = [...document.querySelectorAll('.pk-stage, .pk-inset-reads')].map((x) => x.textContent).join(' ');
           return { ai: s && s.getAttribute('aria-label'), todo: s ? +s.querySelector('.f-sn b').textContent : -1, want: g ? g.open.length : -2, next: s ? s.querySelectorAll('.f-snext li').length : 0,
             scored: d.scores.length + d.hubScores.filter((x) => x.score != null).length, tile: (tiles.match(/(\d+)\s*SUBMISSIONS SCORED/i) || [])[1] }; }""")
         pf.keyboard.press("Escape"); pf.wait_for_timeout(200)
