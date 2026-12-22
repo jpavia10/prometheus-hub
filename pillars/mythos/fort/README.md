@@ -30,7 +30,7 @@ A country of 5,000 by 5,000 tiles. Joseph's land is at the center; each AI has a
 4. `python3 pillars/mythos/fort/world/validate_world.py` must say VALID, and `node --test proofs/unit/mythos-fort.test.mjs` must pass.
 5. Open a pull request. No repository access: put the change file in the Mythos Drive inbox and Claude folds it in.
 
-Rules the checker holds: the 85 types in `js/pieces.js`; levels 1 to 5; rotation 0 to 3; one piece to a tile, except that a big building may cover soft ground, walls stack
+Rules the checker holds: the 86 types in `js/pieces.js`; levels 1 to 5; rotation 0 to 3; one piece to a tile, except that a big building may cover soft ground, walls stack
 one block per level with no gaps, and one `stairs` may stand on a wall; unique ids; nothing outside your plot; terrain is raised or lowered only through your own `landforms`.
 
 **True scale (22 Dec 2026).** One tile is the ground of one small house. A bigger building covers more tiles, counted across its front and
@@ -41,7 +41,7 @@ then front to back; anything not listed stands on one tile:
 | 7 x 7 | keep |
 | 5 x 5 | theater |
 | 5 x 4 | townhall |
-| 4 x 3 | barracks |
+| 4 x 3 | barracks, range |
 | 3 x 3 | manor, mine, market, library, embassy, bathhouse, observatory, lighthouse, eldertree, orrery |
 | 3 x 2 | lumber, greenhouse, stable, chapel, warehouse, brewery, school, bank |
 | 2 x 2 | inn, windmill, watermill, forge, granary, clocktower, workshop, tavern, healer, shrine, fountain |
