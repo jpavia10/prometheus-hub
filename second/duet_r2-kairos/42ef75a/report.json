@@ -1,0 +1,73 @@
+{
+ "taken": "2026-12-22T18:44:15Z",
+ "pillars": {
+  "kairos": {
+   "load_s": 0.75,
+   "first": {
+    "url": "/pillars/kairos/",
+    "y": 0,
+    "pageScreens": 5.6,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Coming up",
+     "The clock's tools",
+     "Look it up"
+    ],
+    "tabs": [
+     "Now",
+     "Coming up",
+     "14 days",
+     "Risks",
+     "Add"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "See what's coming",
+   "goldTitle": "Christmas Day",
+   "land": {
+    "url": "/pillars/kairos/#t-due",
+    "y": 1499,
+    "pageScreens": 6.6,
+    "cover": 202,
+    "topEl": "main#app \"Now\n      Coming up\n      14 days\n      Risks\n    \"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Coming up",
+     "The clock's tools",
+     "Look it up"
+    ],
+    "tabs": [
+     "Now",
+     "Coming up",
+     "14 days",
+     "Risks",
+     "Add"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
