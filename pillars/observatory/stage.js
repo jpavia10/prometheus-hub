@@ -2,7 +2,7 @@
    each headline from the last scan is a meteor that has fallen toward its subject, newest brightest; the telescope sweeps the dome. */
 (function () {
   const I = PK.ink, COL = ["#9c8cff", "#5ee7ff", "#ffc552", "#ff8fb8", "#7dffc0", "#ff9d5c", "#c9b8ea"];
-  PK.stage({
+  (window.OBSERVATORY_STAGE_MOUNT || PK.stage)({
     label: "Your subjects across the sky, with the latest signals falling toward them",
     data() { const D = window.OBSERVATORY ? OBSERVATORY.data() : null; return D; },
     readouts(D) { const v = D.notes.filter((n) => n.kind === "verified").length; return [{ v: D.subjects.length, k: "Subjects watched" }, { v: D.signals.length, k: D.scanned ? "Signals, last scan" : "Signals · press Scan" }, { v: `${v} / ${D.notes.length}`, k: "Your notes verified" }]; },
