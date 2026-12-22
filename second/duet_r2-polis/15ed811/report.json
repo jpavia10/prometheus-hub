@@ -1,0 +1,71 @@
+{
+ "taken": "2026-12-22T20:21:23Z",
+ "pillars": {
+  "polis": {
+   "load_s": 0.44,
+   "first": {
+    "url": "/pillars/polis/",
+    "y": 0,
+    "pageScreens": 6.5,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "On the scales",
+     "The forum",
+     "Look it up"
+    ],
+    "tabs": [
+     "Your watches",
+     "County rules",
+     "Ballot notes",
+     "Who to call"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "Mark it done",
+   "goldTitle": "Kern County Property Tax Installment Check",
+   "land": {
+    "url": "/pillars/polis/",
+    "y": 566,
+    "pageScreens": 7.1,
+    "cover": 53,
+    "topEl": "p.place-sub \"Due April 10, 2027. Pay before 5 p.m. on April 10,\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "On the scales",
+     "The forum",
+     "Look it up"
+    ],
+    "tabs": [
+     "Your watches",
+     "County rules",
+     "Ballot notes",
+     "Who to call"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
