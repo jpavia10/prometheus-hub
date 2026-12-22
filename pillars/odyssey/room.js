@@ -43,9 +43,14 @@
     g.drawImage(im, sx, sy, sw, sh, 0, 0, 840, 400); return true;
   }
   /* a photo on the glass: clipped to the glass's own outline, in strips fine enough that the slant shows no seams (a wide screen needs many) */
-  function onGlass(g, pic, q, shade) {
+  /* drawn whole onto a layer first and only then faded, so the strips' small overlaps never show as lines */
+  const layer = document.createElement("canvas"), lg = layer.getContext("2d");
+  function onGlass(g, pic, q, shade, alpha, S) {
+    const w = Math.round(S.w * S.dpr), ht = Math.round(S.h * S.dpr); if (layer.width !== w || layer.height !== ht) { layer.width = w; layer.height = ht; }
+    lg.setTransform(1, 0, 0, 1, 0, 0); lg.clearRect(0, 0, w, ht); lg.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
     const n = Math.round(clamp(Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) / 8, 24, 140));
-    g.save(); g.beginPath(); q.forEach((v, k) => (k ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath(); g.clip(); PK.onQuad(g, pic, q, n, shade); g.restore();
+    lg.save(); lg.beginPath(); q.forEach((v, k) => (k ? lg.lineTo(v[0], v[1]) : lg.moveTo(v[0], v[1]))); lg.closePath(); lg.clip(); PK.onQuad(lg, pic, q, n, shade); lg.restore();
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = alpha; g.drawImage(layer, 0, 0); g.restore();
   }
   function overGlass(x, y, S) { return inside(x, y, scr(S, GLASS)); }
   function overHouse(x, y, S) { return inside(x, y, scr(S, HOUSE)); }
@@ -77,8 +82,8 @@
       const q = scr(S, GLASS), wob = dragging ? clamp(dragX / 300, -0.3, 0.3) : 0;
       const shade = (k) => -0.22 * Math.exp(-k * 9) - 0.18 * Math.exp(-(1 - k) * 7);
       const fa = S.still ? 1 : clamp((t - fadeAt) / 1.1, 0, 1);
-      if (fadeFrom && fa < 1 && img(fadeFrom).complete && cut(vg, img(fadeFrom), 1)) { g.globalAlpha = 0.94 * S.fade; onGlass(g, view, q, shade); }
-      if (im.complete && cut(vg, im, drift + wob)) { g.globalAlpha = 0.94 * fa * S.fade; onGlass(g, view, q, shade); }
+      if (fadeFrom && fa < 1 && img(fadeFrom).complete && cut(vg, img(fadeFrom), 1)) onGlass(g, view, q, shade, 0.94 * S.fade, S);
+      if (im.complete && cut(vg, im, drift + wob)) onGlass(g, view, q, shade, 0.94 * fa * S.fade, S);
       g.globalAlpha = S.fade;
       /* the glass: a pale sheen high up and a slow reflection crossing it */
       g.save(); g.beginPath(); q.forEach((v, k) => (k ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath(); g.clip();
@@ -87,7 +92,7 @@
       g.restore();
       /* what stands in front of the glass, from the painting itself */
       again(g, S, HOUSE); for (const hd of HANDLE) again(g, S, hd);
-      const tr = trip(), cap = `${p.cap}`, when = monY(p.at), x0 = Math.max(q[3][0] + 14, 12), y0 = Math.min(q[3][1], q[2][1]) - 46;
+      const tr = trip(), cap = `${p.cap}`, when = monY(p.at), x0 = Math.max(q[3][0] + 14, 12), y0 = innerWidth > innerHeight * 1.05 ? Math.max(q[0][1], 64) + 14 : Math.min(q[3][1], q[2][1]) - 46;   /* a wide screen: up in the glass, clear of the card */
       g.font = "500 13px system-ui, -apple-system, Segoe UI, sans-serif"; const maxW = Math.min(innerWidth - 24, (q[2][0] - x0) * 0.62); let c1 = cap; while (c1.length > 4 && g.measureText(c1).width > maxW - 24) c1 = c1.slice(0, -2); if (c1 !== cap) c1 = c1.trimEnd() + "…";
       const w1 = Math.max(g.measureText(c1).width, g.measureText(tr ? `${tr.name.split(/ — | – /)[0]} · ${when}` : when).width) + 24;
       g.fillStyle = "rgba(6,13,19,.72)"; g.beginPath(); g.roundRect(x0, y0, w1, 40, 10); g.fill();

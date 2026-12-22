@@ -710,7 +710,7 @@
       toggle(id, true); const c = document.querySelector(`.trip[data-trip="${CSS.escape(id)}"]`); if (!c) return;
       if (photoId && c._jr && c._jr._go) c._jr._go(photoId);
       /* on a phone the page's panels are sections one at a time: open the one that holds the trip first */
-      if (PK.reveal) PK.reveal(c);
+      if (PK.reveal) { PK.reveal(c); requestAnimationFrame(() => { c.scrollIntoView({ block: "start" }); const b = document.querySelector(".bar"); scrollBy(0, -((b ? b.getBoundingClientRect().bottom : 60) + 64)); }); }
       else c.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
     },
   };

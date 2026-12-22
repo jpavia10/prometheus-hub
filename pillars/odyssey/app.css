@@ -257,3 +257,5 @@ body[data-place] .check { min-height: 44px; display: flex; align-items: center; 
 body[data-place] .jr-nav { min-width: 44px; min-height: 44px; }
 .o-globe-frame canvas { display: block; width: 100%; height: 360px; border-radius: 14px; background: radial-gradient(ellipse at 50% 45%, #10223a, #060c16 70%); cursor: pointer; }
 @media (min-width: 860px) { .o-globe-frame canvas { height: 440px; } }
+body[data-place] :is(.stat-k, .log-ix, .ix-m, .wp, .mk, .place-ix) { font-size: 13px; letter-spacing: .02em; }
+body[data-place] :is(.at-reg, .at-trips .chip) { min-height: 44px; }
