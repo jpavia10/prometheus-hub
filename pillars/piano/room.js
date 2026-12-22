@@ -89,7 +89,7 @@
       const beat = lv ? (lv.step % 4 === 0 ? 1 : 0.4) : 0;
       /* the lamp breathes; on the beat while it plays */
       const L0 = S.at(LAMP[0], LAMP[1]), lr = S.per(0.13889), pulse = S.still ? 0.5 : lv ? 0.55 + 0.45 * Math.exp(-((t * (lv.bpm / 60)) % 1) * 5) : 0.5 + 0.18 * Math.sin(t * 1.3);
-      g.save(); g.globalCompositeOperation = "lighter"; const lg = g.createRadialGradient(L0[0], L0[1], 0, L0[0], L0[1], lr); lg.addColorStop(0, `rgba(255,170,215,${0.22 * pulse * S.fade})`); lg.addColorStop(1, "rgba(255,170,215,0)"); g.fillStyle = lg; g.fillRect(L0[0] - lr, L0[1] - lr, lr * 2, lr * 2); g.restore();
+      g.save(); g.globalCompositeOperation = "lighter"; const lg = g.createRadialGradient(L0[0], L0[1], 0, L0[0], L0[1], lr); lg.addColorStop(0, `rgba(255,170,215,${(S.still ? 0.34 : 0.22 * pulse) * S.fade})`); lg.addColorStop(1, "rgba(255,170,215,0)"); g.fillStyle = lg; g.fillRect(L0[0] - lr, L0[1] - lr, lr * 2, lr * 2); g.restore();
       /* the lead sheet on the music desk */
       drawSheet(song, lv);
       { const q = scr(S, DESK); g.save(); g.beginPath(); q.forEach((v, k) => (k ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath(); g.clip(); g.globalAlpha = S.fade; PK.onQuad(g, sheet, q, 40, (k) => -0.28 + 0.24 * k); g.restore(); g.globalAlpha = 1; }
