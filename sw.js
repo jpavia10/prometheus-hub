@@ -33,6 +33,7 @@ var PILLAR_IDS = [
   "observatory", "kin", "sylade", "aether", "polis", "mythos", "continuity", "atlas", "aegis", "quartermaster"
 ];
 var SHELL = [
+  "./pillars/forge/room.js",
   "./pillars/hermes/reply-desk.js",
   "./pillars/hermes/room.js",
   "./pillars/hermes/reply-desk.css",
