@@ -133,7 +133,7 @@
     if (o.desk && main) main.before(h("header.place-desk", null, h("h2", null, o.desk.title), o.desk.note ? h("p", null, o.desk.note) : null));
     let q = 0; const refresh = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; paintNow(); paintShelves(); }); };
     paintNow(); paintShelves();
-    addEventListener("pk:store", refresh); addEventListener("storage", refresh); addEventListener("focus", refresh); document.addEventListener("visibilitychange", refresh);
+    addEventListener("pk:store", refresh); addEventListener("pk:bus", refresh); addEventListener("storage", refresh); addEventListener("focus", refresh); document.addEventListener("visibilitychange", refresh);
     return { refresh, scene, now: paintNow };
   };
 
