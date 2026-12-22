@@ -91,7 +91,7 @@
   function now() {
     const D = O.data(), subs = D.subjects;
     if (!subs.length) return { kicker: "The observatory", title: "Add a subject to watch", sub: "A word or two your ideas keep coming back to. It becomes a star in the sky.", action: "Add a subject", go: () => reveal("#o-add") };
-    if (D.state === "scanning") return { kicker: "Scanning", title: `Looking for headlines on ${subs.length} subject${subs.length === 1 ? "" : "s"}`, sub: "Each subject's words go to the public Hacker News search. Nothing else leaves this device.", action: "Show the live sky", go: () => reveal("#o-signals") };
+    if (D.state === "scanning") return { kicker: "Scanning", title: `Looking for headlines on ${subs.length} subject${subs.length === 1 ? "" : "s"}`, sub: "Each subject's words go to the public Hacker News search; nothing else leaves this device. The headlines land just below.", action: "Watch them land", go: () => reveal("#ob-log") };
     const s = (sel && subs.find((x) => x.id === sel)) || null;
     const scanAct = { label: D.scanned ? "Scan again" : "Scan now", go: () => O.scan() };
     if (!D.scanned && !D.signals.length) return { kicker: `${subs.length} subjects in the sky`, title: "Scan the sky for headlines", sub: "Sends each subject's words to the public Hacker News search. What comes back lands just below, for you to keep or let go.", action: "Scan now", go: () => O.scan(), also: { label: "Add a subject", go: () => { reveal("#ob-log"); const i = document.querySelector("#ob-log-add input"); if (i) try { i.focus({ preventScroll: true }); } catch (_) {} } } };
@@ -113,21 +113,23 @@
      notes, Let go takes it out of the log; either says what it did, with Undo. A star chosen in the sky narrows the log to its subject.
      One field adds a subject. Every change goes through the page's own OBSERVATORY functions. */
   let said = null, logAll = false;
-  const PAGE = 6;
+  const PAGE = 5;
   function act(kind, x) {
     const undo = kind === "keep" ? O.keep(x) : O.dismiss(x); if (!undo) return;
     const short = x.title.length > 70 ? x.title.slice(0, 68) + "…" : x.title;
-    said = { text: kind === "keep" ? `Kept "${short}" in your notes.` : `Let go of "${short}".`, undo: () => { undo(); said = { text: "Put back as it was." }; paintLog(); if (PL) PL.refresh(); } };
+    let once = false; const back = () => { if (once) return; once = true; undo(); said = { text: "Put back as it was." }; paintLog(); if (PL) PL.refresh(); };
+    said = { text: kind === "keep" ? `Kept "${short}" in your notes.` : `Let go of "${short}".`, undo: back };
+    if (PK.toast) PK.toast(kind === "keep" ? "Kept in your notes." : "Let go.", 6000, back);
     const i = O.data().subjects.findIndex((s) => s.id === x.subject); if (i >= 0 && PL && PL.scene && kind === "keep") flash = PL.scene.S.t;
     paintLog(); if (PL) PL.refresh();
   }
   const H = PK.h;
-  const log = H("section.ob-log", { id: "ob-log", "aria-label": "What the telescope found" });
+  const log = H("section.ob-log", { id: "ob-log", "aria-label": "Headlines found in the sky" });
   const nowEl = document.querySelector("[data-place-now]"); if (nowEl) nowEl.after(log);
   function paintLog() {
     const D = O.data(), subs = D.subjects, name = (id) => (subs.find((x) => x.id === id) || {}).name || "a subject you dropped";
     const s = sel && subs.find((x) => x.id === sel), left = O.fresh(s ? s.id : null), scanning = D.state === "scanning";
-    const head = H("div.ob-log-head", null, H("h2", null, s ? `Headlines on ${s.name}` : "What the telescope found"),
+    const head = H("div.ob-log-head", null, H("h2", null, s ? `On ${s.name}` : "Found in the sky"),
       scanning ? null : H("button.ob-btn", { type: "button", onclick: () => O.scan() }, D.scanned ? "Scan again" : "Scan now"));
     const line = scanning ? `Looking… ${D.progress.done} of ${D.progress.total} subjects. The headlines land here.`
       : D.state === "failed" ? `The last scan failed (${D.error || "news search unreachable"}). Your headlines from before are kept.`
