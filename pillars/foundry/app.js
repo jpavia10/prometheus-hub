@@ -23,7 +23,7 @@
   let restored = false;
   const restore = () => { if (restored) return; restored = true; const want = seen.get(); if (!want) return; const k = table().findIndex((x) => x.idea && x.idea.id === want); if (k >= 0) focusIx = k; };
   const focus = (i, user) => { if (i == null) { restore(); return focusIx; } restore(); const n = table().length || 1; focusIx = ((i % n) + n) % n; focusAt = Date.now(); if (user) { const it = table()[focusIx]; seen.set(it && it.idea ? it.idea.id : null); paintTable(); } if (typeof Event === "function" && typeof dispatchEvent === "function") dispatchEvent(new Event("pk:store")); return focusIx; };
-  window.FOUNDRY = { STAGES, table, focus, since: () => focusAt, data: () => { const P = projects(), started = new Set(P.map((p) => p.ideaId).filter(Boolean)); return { STAGES, projects: P, board: ideas().filter((i) => !started.has(i.id)).map((i) => { const st = stateFor(i); return { ...i, buildState: st ? st.state : "concept", buildEvidence: st ? st.evidence : "" }; }), ideas: ideas(), cost: P.reduce((s, p) => s + cost(p), 0) }; } };
+  window.FOUNDRY = { STAGES, table, focus, since: () => focusAt, shelve: (id) => { const p = projects().find((x) => x.id === id); if (p) shelve(p); }, start: (id) => { const i = ideas().find((x) => x.id === id); if (i) startBuild(i); }, step: (id, d) => { const p = projects().find((x) => x.id === id); if (!p) return; const s2 = Math.max(0, Math.min(STAGES.length - 1, p.stage + d)); if (s2 === p.stage) return; S.update("projects", p.id, { stage: s2, log: log(p, (d > 0 ? "Moved to " : "Back to ") + STAGES[s2]) }); paint(); }, data: () => { const P = projects(), started = new Set(P.map((p) => p.ideaId).filter(Boolean)); return { STAGES, projects: P, board: ideas().filter((i) => !started.has(i.id)).map((i) => { const st = stateFor(i); return { ...i, buildState: st ? st.state : "concept", buildEvidence: st ? st.evidence : "" }; }), ideas: ideas(), cost: P.reduce((s, p) => s + cost(p), 0) }; } };
   app.innerHTML = `
     <section class="table-wrap"><div class="glass table-panel"><div id="y-table"></div></div></section>
     <section class="grid">
@@ -109,7 +109,7 @@
         S.update("projects", p.id, { parts: [...parts, { name: pname.value.trim(), cost: c, have: false }] }); paint(); } }, h("label.f", null, "Part", pname), h("label.f", null, "Cost", pcost), h("button.btn.quiet.small", { type: "submit" }, "Add part")),
       h("div.row-actions", { style: "margin-top:8px;justify-content:space-between;align-items:center" },
         h("p.stat-s", { style: "margin:0" }, `${parts.length} parts · ${have} in hand · ${usd(tot)}${(p.log || []).length ? " · last: " + p.log[p.log.length - 1].text : ""}`),
-        h("button.btn.quiet.small", { type: "button", "data-action": "send-forge", onclick: () => sendToForge(p) }, "Send to Forge")));
+        h("span.row-actions", null, h("button.btn.quiet.small", { type: "button", "data-action": "shelve", onclick: () => shelve(p) }, "Off the bench"), h("button.btn.quiet.small", { type: "button", "data-action": "send-forge", onclick: () => sendToForge(p) }, "Send to Forge"))));
   }
   const linkFromAthenaeum = (ideaId, projectId, label) => {
     if (ideaId && projectId && typeof window !== "undefined" && window.PLinks) {
@@ -124,7 +124,16 @@
     { name: "Earth & field systems", re: /environment|ocean|agricultur|biotech|mining|land|irrigation|waste|insect|climate/i },
   ];
   const themeFor = (i) => { const tags = (i.tags || []).join(" "); const t = THEMES.find((x) => x.re.test(tags)); return t ? t.name : "On the board"; };
-  const startBuild = (i) => { const p = S.add("projects", { title: i.title, ideaId: i.id, stage: 1, next: "", parts: [], started: day(), log: [{ date: day(), text: "Started from the idea kept " + (i.created || "") }] }); linkFromAthenaeum(i.id, p && p.id, i.title); if (window.PB && PB.events) PB.events.publish({ type: "build.started", pillar: "foundry", ref: p.id, title: p.title }); toast("On the bench"); paint(); };
+  /* A build started by mistake could not be taken back (22 Dec 2026): the board's first button starts a build, a project had no way
+     off the bench, and its idea left the wall for good. Starting now offers Undo, and every build can be put back on the wall from
+     its card (its parts and log go with it; the idea in Athenaeum was never touched). */
+  const unlinkAthenaeum = (p) => { try { if (window.PLinks && PLinks.forRecord) for (const lk of PLinks.forRecord("foundry", p.id)) if (lk.kind === "builds-from" && PLinks.unlink) PLinks.unlink(lk.id); } catch (_) { /* links are optional */ } };
+  const shelve = (p, ask = true) => {
+    if (ask && !confirm(`Take “${p.title}” off the bench?${(p.parts || []).length ? ` Its ${(p.parts || []).length} parts and log go with it.` : ""}${p.ideaId ? " The idea goes back on the wall." : ""}`)) return;
+    const keep = { ...p }; S.remove("projects", p.id); unlinkAthenaeum(p); paint();
+    toast(`${p.title} is off the bench`, 6000, () => { const { id, ...rest } = keep; const back = S.add("projects", rest); if (keep.ideaId) linkFromAthenaeum(keep.ideaId, back && back.id, keep.title); paint(); });
+  };
+  const startBuild = (i) => { const p = S.add("projects", { title: i.title, ideaId: i.id, stage: 1, next: "", parts: [], started: day(), log: [{ date: day(), text: "Started from the idea kept " + (i.created || "") }] }); linkFromAthenaeum(i.id, p && p.id, i.title); if (window.PB && PB.events) PB.events.publish({ type: "build.started", pillar: "foundry", ref: p.id, title: p.title }); paint(); toast("On the bench", 6000, () => shelve(p, false)); };
   /* one drawing in the wall's index: number, title, state, its themes; a tap puts it on the table */
   function wallRow(i, n) {
     const tags = (i.tags || []).filter((t) => !/invent/i.test(t)).slice(0, 3), at = () => { const ix = table().findIndex((x) => x.idea && x.idea.id === i.id); focus(ix < 0 ? 0 : ix, true); const st = document.querySelector(".pk-stage"); if (st) st.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };
