@@ -192,7 +192,7 @@ function codex(k) {
   const spine = h("ol.ath-spine.newest", null, write, ...steps, h("li.spark" + (steps.length > SHOW ? ".ath-old" : ""), null, h("time", null, fmt(i.created)), h("p", null, "The spark, as it was first kept.")));
   const earlier = steps.length > SHOW ? h("button.ath-earlier", { type: "button", onclick: (e) => { spine.classList.add("all"); e.currentTarget.remove(); } }, (steps.length - SHOW === 0 ? "Show the spark" : `Show ${plural(steps.length - SHOW, "earlier refinement")} and the spark`)) : null;
   return h("article.ath-codex.ath-read", { style: `--c:${css(PAL[g.index % PAL.length])}` },
-    h("p.ath-eyebrow", null, h("span.ath-const", null, h("i"), g.name), h("span", null, "Sparked " + fmt(i.created))),
+    h("p.ath-eyebrow", null, h("span.ath-group", null, h("i"), g.name), h("span", null, "Sparked " + fmt(i.created))),
     h("h2", { tabindex: "-1" }, i.title),
     h("div.ath-meta", null, h("span.ath-pv." + pv.kind, null, pv.kind === "typed" ? "Typed by you" : pv.kind === "ai" ? "Proposed by " + ((author(i.by) || {}).label || "an AI") : "Imported"), h("span.ath-pv", null, plural(i.chain.length, "refinement")),
       i.strength ? h("span.ath-meter", { title: "How strong it looked when it came in" }, h("i", { style: `width:${Math.max(4, Math.min(100, i.strength))}%` }), h("b", null, `Strength ${i.strength}`)) : null),

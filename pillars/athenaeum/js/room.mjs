@@ -181,7 +181,7 @@ function start() {
     if (!A.live.length) return { kicker: "An empty sky", title: "Keep your first idea", sub: "Name it and write it in your own words. It becomes the first star.", action: "Capture a spark", go: () => go("new") };
     if (!i) return null;
     const g = groupOf(i), last = A.lastOpened(), was = last && last.id === i.id && sel < 0 && !pick, res = window.VAULT ? window.VAULT.pickResurface(A.all, A.today, 99).some((x) => x.id === i.id) : false;
-    const n = (i.chain || []).length, line = [g ? g.name : "", n ? `${plural(n, "refinement")}, last ${fmt(lastDay(i))}` : "Sparked " + fmt(i.created)].filter(Boolean).join(" · ");
+    const n = (i.chain || []).length, stands = i.status === "done" ? "Built" : i.status === "parked" ? "Set aside" : "", line = [stands, g ? g.name : "", n ? `${plural(n, "refinement")}, last ${fmt(lastDay(i))}` : "Sparked " + fmt(i.created)].filter(Boolean).join(" · ");
     const kicker = sel >= 0 && map[sel] ? `From the ${map[sel].group.name} constellation` : was ? "Where you left off" : res ? "Worth another look" : "Open on the book";
     return { kicker, title: i.title, sub: line, action: was ? "Open it again" : "Open this idea", go: () => open(i), also: { label: "New idea", go: () => go("new") } };
   }
