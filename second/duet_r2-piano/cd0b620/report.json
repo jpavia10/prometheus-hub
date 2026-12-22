@@ -1,0 +1,89 @@
+{
+ "taken": "2026-12-22T17:27:39Z",
+ "pillars": {
+  "piano": {
+   "load_s": 0.64,
+   "first": {
+    "url": "/pillars/piano/",
+    "y": 0,
+    "pageScreens": 4,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Tonight on the stand",
+     "The tempo ladder",
+     "The whole book",
+     "The studio"
+    ],
+    "tabs": [
+     "Keys",
+     "Pattern, voicings and\u2026",
+     "Tempo ladder, 50 to 1\u2026",
+     "Name what you hear",
+     "Chords to tap",
+     "Whole book",
+     "Practice",
+     "Keyboard and the clave",
+     "Look it up",
+     "Bossa nova ladder",
+     "Follow along",
+     "Where to buy the music"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "Play it on the piano",
+   "goldTitle": "Este Seu Olhar",
+   "land": {
+    "url": "/pillars/piano/",
+    "y": 0,
+    "pageScreens": 4,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Tonight on the stand",
+     "The tempo ladder",
+     "The whole book",
+     "The studio"
+    ],
+    "tabs": [
+     "Keys",
+     "Pattern, voicings and\u2026",
+     "Tempo ladder, 50 to 1\u2026",
+     "Name what you hear",
+     "Chords to tap",
+     "Whole book",
+     "Practice",
+     "Keyboard and the clave",
+     "Look it up",
+     "Bossa nova ladder",
+     "Follow along",
+     "Where to buy the music"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
