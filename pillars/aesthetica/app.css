@@ -52,3 +52,31 @@ body.ae-walking { overflow: hidden; }
 @media (max-width: 560px) { .ae-pic { max-width: 100vw; max-height: calc(100vh - 230px); box-shadow: 0 20px 60px -20px rgba(0, 0, 0, .9); } .ae-nav { width: 40px; height: 56px; font-size: 1.6rem; background: rgba(0, 0, 0, .25); } .ae-plaque { bottom: 60px; } }
 @media (prefers-reduced-motion: reduce) { .ae-pic { transition: none; } }
 @media (pointer: coarse) { .ae-acts .btn { min-height: 44px; } }
+/* the place: the floor's room needs its light a little lower down */
+body[data-place] .ae-head, body[data-place] .ae-item, body[data-place] .ae-work { border-radius: 16px; }
+body[data-place] .ae-title { font: 400 20px/1.3 var(--p-serif); color: var(--p-cream); min-height: 48px; } body[data-place] .ae-select { min-height: 46px; } body[data-place] .ae-n { background: rgba(9, 19, 27, .85); color: var(--p-gold); font-size: 13px; }
+body[data-place] :is(.ae-from, .ae-labelbox) summary { min-height: 44px; display: flex; align-items: center; font-size: 15px; color: var(--p-gold); } body[data-place] .ae-tile { font-size: 13px; border-color: var(--line); border-radius: 12px; background: rgba(244, 212, 148, .05); }
+/* walking the gallery: one painting on a dark wall, in its own light */
+body.ae-strolling { overflow: hidden; }
+.ae-stroll { position: fixed; inset: 0; z-index: 2147482000; overflow: hidden; background: #070b0f; color: #f6eedd; font-family: var(--sans); } .ae-stroll[hidden] { display: none; }
+.ae-glow { position: absolute; inset: -12%; background: center / cover no-repeat; filter: blur(46px) saturate(1.15) brightness(.42); transition: background-image .6s; }
+.ae-stroll::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(5, 9, 13, .7), transparent 90px); }
+.ae-view { position: absolute; inset: 0; touch-action: none; user-select: none; outline: none; cursor: grab; } .ae-view:active { cursor: grabbing; } .ae-view:focus-visible { box-shadow: inset 0 0 0 2px var(--p-gold); }
+.ae-plane { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; box-shadow: 0 24px 60px -18px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 236, 196, .14); }
+.ae-art, .ae-find { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; -webkit-user-drag: none; } .ae-art { opacity: 0; transition: opacity .45s; } .ae-art.on { opacity: 1; } .ae-art.low { opacity: 1; filter: blur(9px); clip-path: inset(0); } .ae-find { opacity: 0; transition: opacity .35s; } .ae-find.on { opacity: 1; }
+.ae-top { position: absolute; z-index: 3; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; padding: calc(4px + env(safe-area-inset-top, 0px)) 8px 0; transition: opacity .3s; }
+.ae-tb { min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: none; font: 500 15px var(--sans); color: var(--p-gold); text-shadow: 0 1px 8px #000; cursor: pointer; } .ae-tb:active { background: rgba(244, 212, 148, .16); }
+.ae-text { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; max-height: 52svh; overflow-y: auto; box-sizing: border-box; padding: 26px 16px calc(14px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to bottom, rgba(6, 10, 14, 0), rgba(6, 10, 14, .82) 30px, rgba(6, 10, 14, .95)); transition: opacity .3s, transform .3s; }
+.ae-where { margin: 0; font: 500 13px var(--sans); color: var(--p-gold); } .ae-name { margin: 1px 0 6px; font: 400 25px/1.2 var(--p-serif); color: var(--p-cream); outline: none; }
+.ae-looks { list-style: none; margin: 0 -8px; padding: 0; display: grid; } .ae-look { width: 100%; min-height: 44px; padding: 10px 8px 10px 26px; position: relative; border: 0; border-radius: 10px; background: none; text-align: left; font: 400 15px/1.42 var(--sans); color: #ded6c6; cursor: pointer; }
+.ae-look::before { content: ""; position: absolute; left: 9px; top: 17px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--p-gold); box-sizing: border-box; } .ae-look[aria-pressed="true"] { background: rgba(244, 212, 148, .13); color: var(--p-cream); } .ae-look[aria-pressed="true"]::before { background: var(--p-gold); box-shadow: 0 0 8px var(--p-gold); }
+.ae-tones[hidden], .ae-looks[hidden], .ae-end[hidden], .ae-step[hidden] { display: none; } .ae-sw { display: grid; grid-template-columns: repeat(6, 1fr); border-radius: 12px; overflow: hidden; margin: 6px 0; box-shadow: 0 0 0 1px rgba(255, 236, 196, .2); } .ae-sw button { height: 58px; border: 0; cursor: pointer; transition: box-shadow .2s; } .ae-sw button.on { box-shadow: inset 0 0 0 3px #fff8e8, inset 0 0 0 5px rgba(0, 0, 0, .45); } .ae-tone { margin: 0 0 4px; font-size: 14.5px; color: #ded6c6; min-height: 44px; }
+.ae-actrow { display: flex; gap: 8px; margin-top: 6px; } .ae-act { flex: 1 1 0; min-height: 46px; padding: 0 12px; border: 1px solid var(--p-rim-2); border-radius: 12px; background: rgba(244, 212, 148, .07); font: 500 14.5px var(--sans); color: var(--p-cream); cursor: pointer; } .ae-act:active { transform: scale(.98); } .ae-act:disabled { opacity: .5; } .ae-act.gold { width: 100%; margin-top: 8px; border: 0; color: #1d1405; font-weight: 600; background: linear-gradient(#f8dfab, #e6bd72); }
+.ae-step { display: none; } .ae-ic svg { width: 26px; height: 26px; display: block; margin: auto; }
+.ae-stroll.quiet :is(.ae-text, .ae-top) { opacity: 0; pointer-events: none; } .ae-stroll.quiet .ae-text { transform: translateY(20px); }
+.ae-stroll button:focus-visible { outline: 2px solid var(--p-gold); outline-offset: -2px; }
+@media (min-width: 860px) {
+  .ae-text { left: auto; top: 0; width: 380px; max-height: none; padding: 92px 28px 28px; background: linear-gradient(to right, rgba(6, 10, 14, 0), rgba(6, 10, 14, .8) 40px, rgba(6, 10, 14, .92)); } .ae-name { font-size: 32px; margin-bottom: 14px; } .ae-looks { gap: 6px; } .ae-actrow { margin-top: 18px; } .ae-top { padding: 14px 20px 0; }
+  .ae-step { display: block; position: absolute; z-index: 2; top: 50%; width: 52px; height: 72px; margin-top: -36px; border: 0; border-radius: 14px; background: rgba(6, 10, 14, .5); color: var(--p-gold); cursor: pointer; } .ae-step.prev { left: 14px; } .ae-step.next { right: 404px; }
+}
+@media (prefers-reduced-motion: reduce) { .ae-art, .ae-find, .ae-text, .ae-glow { transition: none; } }

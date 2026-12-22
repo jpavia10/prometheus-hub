@@ -242,6 +242,6 @@
     }
   } catch (_) { /* no referrer */ }
   if (!rooms().length) S.set("rooms", [X.room({ title: "My first exhibition" })]);
-  window.AESTHETICA = { addFiles, openWalk, closeWalk, works, rooms, current, get walking() { return walking; } };
+  window.AESTHETICA = { addFiles, openWalk, closeWalk, works, rooms, current, get walking() { return walking; }, thumb: (id) => urlOf(id, "thumb"), pick: () => { const r = current(); openPicker(r && r.id); }, label: (id, patch) => { S.set("works", works().map((w) => (w.id === id ? X.label(w, patch) : w))); paint(); } };
   route();
 })();
