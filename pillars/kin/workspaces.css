@@ -1,5 +1,5 @@
 /* Workspace presentation, not access control. Keep cross-mode surfaces out of view. */
-body[data-pillar="kin"] .kin-wall,body[data-pillar="kin"] .kin-obs{display:none!important}
+body[data-pillar="kin"] .kin-wall,body[data-pillar="kin"] .kin-obs,body[data-pillar="kin"] .pk-stage:not([data-stage-slot]){display:none!important} /* the reserved slot is the frosted window; the old mixed picture stays out of both views */
 body[data-kin-mode="lineage"] .kin-wall,body[data-kin-mode="lineage"] .kin-obs{display:block!important}
 body[data-kin-mode="household"] .pk-tabs [data-kin-group]:not([data-kin-group="household"]),
 body[data-kin-mode="lineage"] .pk-tabs [data-kin-group]:not([data-kin-group="lineage"]),
