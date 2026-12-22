@@ -126,6 +126,7 @@ var SHELL = [
   "./pillars/apollo/exercises.js",
   "./pillars/apollo/foods.js",
   "./pillars/apollo/lookup.js",
+  "./pillars/apollo/room.js",
   "./pillars/apollo/manifest.webmanifest",
   "./pillars/apollo/research-r6.js",
   "./pillars/apollo/research-r7.js",
