@@ -1,0 +1,510 @@
+{
+ "pillar": "games",
+ "taken": "2026-12-22T06:27:48Z",
+ "sets": {
+  "before": {
+   "commit": "dfa58e1a61c9c8c96b78f328397fbb88d913a901",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.26,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Ludus Arcade \u00b7 Games"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Ludus \u00b7 the library, the backlog and the"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "GTA VI unlock"
+       ],
+       [
+        "div.cd-title",
+        12,
+        "GTA VI \u2014 the countdown"
+       ],
+       [
+        "span.cd-live",
+        10.5,
+        "Live countdown"
+       ],
+       [
+        "span.cd-meter-pct",
+        12,
+        "Unlocked"
+       ],
+       [
+        "button.btn.quiet",
+        12.5,
+        "Title journal"
+       ],
+       [
+        "p.g-meta",
+        12.5,
+        "16 of 16 shown"
+       ],
+       [
+        "div.g-meta",
+        12.5,
+        "2026-02-06 \u00b7 10 messages"
+       ],
+       [
+        "time",
+        12,
+        "2026-01-17"
+       ],
+       [
+        "span.g-meta",
+        12.5,
+        "\u2014 Cities: Skylines II"
+       ],
+       [
+        "button.btn.small",
+        12.5,
+        "Add"
+       ],
+       [
+        "h2",
+        11,
+        "\"Where Was I?\" Re-Entry Cards, Vector Mi"
+       ],
+       [
+        "button#ga-play.btn.quiet",
+        12.5,
+        "Play"
+       ],
+       [
+        "button#ga-pad.btn.quiet",
+        12.5,
+        "Check Gamepad Drift"
+       ],
+       [
+        "button.pk-ref-btn",
+        12.5,
+        "quote"
+       ],
+       [
+        "a.pk-ref-btn",
+        12.5,
+        "source \u2197"
+       ],
+       [
+        "span.pk-ref-tag",
+        12,
+        "posted 2026-11-10"
+       ],
+       [
+        "span",
+        12,
+        "Dataset: his own words, machine-verified"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Hearth"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "button.btn.quiet",
+        43,
+        44,
+        "All"
+       ],
+       [
+        "button.pk-ref-btn",
+        54,
+        27,
+        "quote"
+       ],
+       [
+        "a.pk-ref-btn",
+        72,
+        27,
+        "source \u2197"
+       ]
+      ],
+      "wide": 384,
+      "high": 18815
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.26,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Ludus Arcade \u00b7 Games"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Ludus \u00b7 the library, the backlog and the"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "GTA VI unlock"
+       ],
+       [
+        "div.cd-title",
+        12,
+        "GTA VI \u2014 the countdown"
+       ],
+       [
+        "span.cd-live",
+        10.5,
+        "Live countdown"
+       ],
+       [
+        "span.cd-meter-pct",
+        12,
+        "Unlocked"
+       ],
+       [
+        "button.btn.quiet",
+        12.5,
+        "Title journal"
+       ],
+       [
+        "p.g-meta",
+        12.5,
+        "16 of 16 shown"
+       ],
+       [
+        "div.g-meta",
+        12.5,
+        "2026-02-06 \u00b7 10 messages"
+       ],
+       [
+        "time",
+        12,
+        "2026-01-17"
+       ],
+       [
+        "span.g-meta",
+        12.5,
+        "\u2014 Cities: Skylines II"
+       ],
+       [
+        "button.btn.small",
+        12.5,
+        "Add"
+       ],
+       [
+        "h2",
+        11,
+        "\"Where Was I?\" Re-Entry Cards, Vector Mi"
+       ],
+       [
+        "button#ga-play.btn.quiet",
+        12.5,
+        "Play"
+       ],
+       [
+        "button#ga-pad.btn.quiet",
+        12.5,
+        "Check Gamepad Drift"
+       ],
+       [
+        "button.pk-ref-btn",
+        12.5,
+        "quote"
+       ],
+       [
+        "a.pk-ref-btn",
+        12.5,
+        "source \u2197"
+       ],
+       [
+        "span.pk-ref-tag",
+        12,
+        "posted 2026-11-10"
+       ],
+       [
+        "span",
+        12,
+        "Dataset: his own words, machine-verified"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Hearth"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "button.btn.quiet",
+        571,
+        34,
+        "Title journal"
+       ],
+       [
+        "button#ga-play.btn.quiet",
+        52,
+        34,
+        "Play"
+       ],
+       [
+        "button#ga-pad.btn.quiet",
+        152,
+        34,
+        "Check Gamepad Drift"
+       ],
+       [
+        "button.pk-ref-btn",
+        54,
+        27,
+        "quote"
+       ],
+       [
+        "a.pk-ref-btn",
+        72,
+        27,
+        "source \u2197"
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 9667
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "894faf2597d41f30f8b3542a575f5b7cc4947668",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-cabinet.png",
+      "phone-05-journal.png"
+     ],
+     "errors": [],
+     "load_s": 0.3,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 20628
+     },
+     "row_before": [
+      "Anno 117: Pax Romana",
+      "Fortnite",
+      "World of Warcraft"
+     ],
+     "row_after": [
+      "Fortnite",
+      "World of Warcraft",
+      "RuneScape: Dragonwilds"
+     ],
+     "chosen": {
+      "sel": "World of Warcraft",
+      "kicker": "Playing",
+      "title": "World of Warcraft",
+      "go": "Open its journal"
+     },
+     "journal": {
+      "open": true,
+      "title": "World of Warcraft"
+     },
+     "marquee": {
+      "title": "GTA VI, out since Nov 18, 2026",
+      "live_hidden": true
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-cabinet.png",
+      "desktop-05-journal.png"
+     ],
+     "errors": [],
+     "load_s": 0.32,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 12074
+     },
+     "row_before": [
+      "Anno 117: Pax Romana",
+      "Fortnite",
+      "World of Warcraft"
+     ],
+     "row_after": [
+      "Fortnite",
+      "World of Warcraft",
+      "RuneScape: Dragonwilds"
+     ],
+     "chosen": {
+      "sel": "World of Warcraft",
+      "kicker": "Playing",
+      "title": "World of Warcraft",
+      "go": "Open its journal"
+     },
+     "journal": {
+      "open": true,
+      "title": "World of Warcraft"
+     },
+     "marquee": {
+      "title": "GTA VI, out since Nov 18, 2026",
+      "live_hidden": true
+     }
+    }
+   ]
+  }
+ }
+}
