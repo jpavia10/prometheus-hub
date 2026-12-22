@@ -122,10 +122,17 @@
     ["corpus", "Corpus binder", "The duplicate queue and the vault", "t-corpus", "#c-dup", "M-24 -30h48v60h-48z M-24 -14h48 M-24 2h48"],
     ["scrub", "Scrub to share", "A clean copy to download", null, "#ar-scrub-v2", "M-26 -26l52 52 M-30 20l50 -50"],
   ];
+  /* the sourced reference panels this pillar carries (kit/refs.js), each one tap away: real things to open on a fresh device */
+  function refShelf() {
+    const L = (window.PK_REFS_LIST || []).filter((r) => r.el && r.el.isConnected);
+    return L.length ? { id: "refs", title: "Worth knowing", note: "Sourced: every line with the page it came from", shape: "square", items: L.map((r, i) => ({ id: r.id || "r" + i, title: r.title, sub: `${r.n} sourced line${r.n === 1 ? "" : "s"}${r.intro ? " · " + r.intro : ""}`, art: { sig: "ref" + (r.id || i) + r.n, draw: (g, w, ht) => { const bg = g.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, "#1b1e2a"); bg.addColorStop(1, "#07080d"); g.fillStyle = bg; g.fillRect(0, 0, w, ht); g.strokeStyle = "#f4d494"; g.lineWidth = Math.max(2, w / 46); g.lineCap = "round"; const x0 = w * 0.3, x1 = w * 0.7; for (let k = 0; k < 4; k++) { const y = ht * (0.32 + k * 0.12); g.globalAlpha = k ? 0.55 : 1; g.beginPath(); g.moveTo(x0, y); g.lineTo(k ? x1 - (k % 2) * w * 0.12 : x1, y); g.stroke(); } g.globalAlpha = 1; } }, open: () => { if (PK.reveal) PK.reveal(r.el); else r.el.scrollIntoView({ block: "start" }); } })) } : null;
+  }
+  addEventListener("pk:refs", () => { clearTimeout(refShelf.t); refShelf.t = setTimeout(() => { try { if (typeof PL !== "undefined" && PL && PL.refresh) PL.refresh(); } catch (_) {} }, 120); });
   function shelves() {
     const list = newest().slice(0, 18);
     return [
       list.length ? { id: "photos", title: "Your newest photos", note: "On this device only", shape: "square", items: list.map((p) => ({ id: String(p.id), title: p.caption || p.pillar, sub: `${p.pillar}${p.grade != null ? " · " + p.grade + "%" : ""}`, art: { sig: "p" + p.id + (ok(img(p)) ? "y" : "n"), draw: (g, w, ht) => { g.fillStyle = "#0b1414"; g.fillRect(0, 0, w, ht); const im = img(p); if (ok(im)) { const s = Math.max(w / im.naturalWidth, ht / im.naturalHeight); g.drawImage(im, (w - im.naturalWidth * s) / 2, (ht - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s); } } }, open: () => { sel = p.id; rise = 0; if (PL) PL.refresh(); scrollTo({ top: 0, behavior: "smooth" }); } })) } : null,
+      refShelf(),
       { id: "tools", title: "The lens room", shape: "square", items: TOOLS.map(([id, t, s, tb, q, d]) => ({ id, title: t, sub: s, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => (tb ? tab(tb, q) : (() => { const el = document.querySelector(q); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); })()) })) },
     ];
   }
