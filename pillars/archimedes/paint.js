@@ -64,17 +64,20 @@ void main(){vec2 s=vec2(BOX.x+gl_FragCoord.x/KS,BOX.y+BOX.w-gl_FragCoord.y/KS);f
     Promise.all([o.url, base + "_depth.webp", base + "_lights.webp", ...names.map((n) => o.tex[n])].map(img)).then((ims) => {
       if (ims.some((x) => !x)) return;
       ims.forEach((im, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, i > 2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.uniform1i(L(i < 3 ? ["PW", "PD", "PL"][i] : names[i - 3]), i); });
-      api.ready = true; if (o.done) o.done();
+      api.ready = true; api.kick();
     });
     /* The moving piece is its own layer over the painting, never copied into the stage's canvas (reading a WebGL picture back every frame
        cost 27 ms). It is drawn at the painting's own pace, 30 a second, faster only while it is being moved, and a little coarser then. */
-    const top = Math.min(1.5, devicePixelRatio || 1), quick = Math.min(1.15, top); let placed = null, tn = null, last = -1e9, slow = 0, was = "", at = null, calm = 0;
+    const top = Math.min(1.5, devicePixelRatio || 1), quick = Math.min(1.15, top); let placed = null, tn = null, last = -1e9, slow = 0, was = "", at = null, calm = 0, seenAt = 0, drawn = false;
     cv.style.cssText = "position:absolute;left:0;top:0;pointer-events:none;will-change:transform";
     const past = () => (peek() ? 0 : Math.max(0, Math.min(1, (scrollY || 0) / (innerHeight * 0.55)))), veil = () => { const p = past(); cv.style.visibility = p >= 1 ? "hidden" : ""; if (p < 1) cv.style.opacity = (1 - p).toFixed(3); };
     addEventListener("scroll", () => { veil(); if (placed && at) { const q = at(placed.u, placed.v); cv.style.transform = `translate(${placed.x + q[0] - placed.ax}px,${placed.y + q[1] - placed.ay}px)`; } }, { passive: true });
+    /* a still page draws only when something changes, so tell it when the picture has come; with ?still=1 the painting itself still breathes */
+    api.kick = () => { const quiet = still || /[?&]still=1\b/.test(location.search); if (!quiet) return; let n = 0; const again = () => { const s = (window.__stage || [])[0]; if (s && !document.hidden) s.frame(); if (still ? !drawn && n++ < 60 : true) setTimeout(again, 250); }; again(); };
     api.draw = function (g, S, vals, busy) {
       if (!api.ready || !window.PKWorld || !PKWorld.project || !PKWorld.state) return false;
-      const now = performance.now(); calm = busy ? 0 : calm + 1; at = S.at; if (cv.parentNode !== S.layer) S.layer.append(cv); if (cv.style.display) cv.style.display = "";
+      const now = performance.now(); if (!seenAt) { if (!document.querySelector("canvas.pk-living.on, canvas.pk-living.arrive")) return false; seenAt = now; } if (now - seenAt < 450 && !S.still) return false;   // never before the painting it belongs to
+      drawn = true; calm = busy ? 0 : calm + 1; at = S.at; if (cv.parentNode !== S.layer) S.layer.append(cv); if (cv.style.display) cv.style.display = "";
       const size = innerWidth + "x" + innerHeight; if (size === was && !S.still && now - last < (busy ? 15 : 31)) return true; was = size; last = now;
       const [x0, y0, x1, y1] = o.region, c = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map((p) => S.at(p[0] / W, p[1] / H)), xs = c.map((p) => p[0]), ys = c.map((p) => p[1]);
       const X0 = Math.max(0, Math.floor(Math.min(...xs)) - 6), Y0 = Math.max(0, Math.floor(Math.min(...ys)) - 6), X1 = Math.min(S.w, Math.ceil(Math.max(...xs)) + 6), Y1 = Math.min(S.h, Math.ceil(Math.max(...ys)) + 6); if (X1 - X0 < 4 || Y1 - Y0 < 4) return true;

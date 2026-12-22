@@ -6,16 +6,47 @@
   "route": "pillars/daedalus/",
   "group": "homestead",
   "hue": 62,
-  "mission": "The devices in the house and everything done to them: inspect a device (make, model, serial, where it is, age, warranty, the version it runs), log each update, repair, battery or reset against it, and find a device's whole history again by any part of its name or serial, retired ones included. No credential is ever kept: text that looks like a password, PIN, key or token is refused.",
-  "signature": "The gear train: a cog for each device in use, larger for a longer history, lit brass when serviced this month; retired cogs rest at the side.",
+  "mission": "Fix it, keep it running, and remember every device. Fifteen guides take the problems every house has one step at a time, with a clock where waiting matters and a clear point to stop and call someone (Wi-Fi, a phone that won't charge or is full, a silent TV, the printer, a slow computer, a chirping or sounding alarm, breakers, outlets, the garage, a power cut, a wet phone, a swollen battery). Twelve small jobs say how often, with the source, and remember when you did them. Your devices keep their whole history. No credential is ever kept: text that looks like a password, PIN, key or token is refused.",
+  "signature": "The mechanical bird in the painting flies by hand: lift a wing and both beat, or wind its brass base, let go, and the clockwork flaps until it runs down.",
   "owns": [
     "prometheus.daedalus.devices",
-    "prometheus.daedalus.events"
+    "prometheus.daedalus.events",
+    "prometheus.daedalus.guide",
+    "prometheus.daedalus.fixed",
+    "prometheus.daedalus.upkeep"
   ],
-  "reads": [],
+  "reads": [
+    "prometheus.hearth.assets",
+    "prometheus.hearth.rooms"
+  ],
   "publishes": [],
   "search": [],
   "commands": [
+    {
+      "id": "fix-wifi",
+      "label": "Fix the Wi-Fi",
+      "open": "#fix=wifi",
+      "words": [
+        "wifi",
+        "internet",
+        "router",
+        "slow",
+        "fix",
+        "broken"
+      ]
+    },
+    {
+      "id": "power-out",
+      "label": "The power is out",
+      "open": "#fix=power",
+      "words": [
+        "power",
+        "outage",
+        "blackout",
+        "fridge",
+        "dark"
+      ]
+    },
     {
       "id": "devices",
       "label": "Devices in the house",
