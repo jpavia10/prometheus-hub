@@ -37,7 +37,7 @@
   const sheet = document.createElement("canvas"); sheet.width = 460; sheet.height = 300; const sg = sheet.getContext("2d");
   let paper = null;
   function drawSheet(t, lv) {
-    const from = lv ? Math.floor(lv.bar / 4) * 4 : 0, sig = t ? t.t + "|" + from + "|" + (lv ? lv.bar : -1) : "-";
+    const ld = P.ladder(), from = lv ? Math.floor(lv.bar / 4) * 4 : 0, sig = t ? t.t + "|" + from + "|" + (lv ? lv.bar : -1) + "|" + ld.bpm + "|" + ld.reps : "-";
     if (paper === sig) return; paper = sig;
     const g = sg, w = sheet.width, ht = sheet.height;
     const bg = g.createLinearGradient(0, 0, 0, ht); bg.addColorStop(0, "#f3e6d4"); bg.addColorStop(1, "#dcc8b2"); g.fillStyle = bg; g.fillRect(0, 0, w, ht);
@@ -54,7 +54,10 @@
       g.fillStyle = on ? "#8a1e66" : "#2a1726"; g.font = `${on ? 700 : 600} 25px ${SERIF}`; g.textAlign = "left";
       let sym = String(t.bars[i]).split(" ")[0]; while (g.measureText(sym).width > bw - 12 && sym.length > 2) sym = sym.slice(0, -1); g.fillText(sym, x + 7, top - 12);
     }
-    g.fillStyle = "#5b3b52"; g.font = `500 16px ${SERIF}`; g.textAlign = "center"; g.fillText(lv ? `bar ${lv.bar + 1} of ${lv.bars}` : `${t.bars.length} bars · ${t.form || ""}`.replace(/ · $/, ""), w / 2, ht - 30);
+    g.fillStyle = "#5b3b52"; g.font = `500 16px ${SERIF}`; g.textAlign = "center"; g.fillText(lv ? `bar ${lv.bar + 1} of ${lv.bars}` : `${t.bars.length} bars · ${t.form || ""}`.replace(/ · $/, ""), w / 2, ht - 52);
+    /* the ladder on the stand: the rung and eight rep marks, filled as you count them */
+    g.font = `600 17px ${SERIF}`; g.fillStyle = "#5b1d47"; g.textAlign = "right"; g.fillText(`${ld.bpm} bpm`, w / 2 - 70, ht - 20);
+    for (let k = 0; k < 8; k++) { const cx = w / 2 - 50 + k * 19, cy = ht - 26; g.beginPath(); g.arc(cx, cy, 6.5, 0, Math.PI * 2); if (k < ld.reps) { g.fillStyle = "#5b1d47"; g.fill(); } else { g.strokeStyle = "rgba(91,29,71,.6)"; g.lineWidth = 1.6; g.stroke(); } }
   }
 
   /* notes rising off the keys while it plays */
@@ -188,7 +191,7 @@
         h("div.p-stepper", null,
           btn(".p-step", "−", () => { minsSet = clamp(minsNow() - 5, 1, 600); paintSlip(); }, "Five minutes less"),
           h("output.p-mins", { "aria-live": "polite" }),
-          btn(".p-step", "+", () => { minsSet = clamp(minsNow() + 5, 1, 600); paintSlip(); }, "Five minutes more")),
+          btn(".p-step", "+", () => { minsSet = clamp(minsNow() < 5 ? 5 : minsNow() + 5, 1, 600); paintSlip(); }, "Five minutes more")),
         btn(".p-slip-log-go", "Log it", doLog)),
       h("p.p-slip-why"),
       h("p.p-slip-said", { role: "status" }),
@@ -216,7 +219,7 @@
     q(".p-slip-rep").textContent = ld.reps >= 8 ? `Move up to ${nextRung}` : "Clean rep";
     q(".p-mins").textContent = `${m} min`;
     q(".p-slip-log-go").textContent = `Log ${plural(m, "minute")}`;
-    q(".p-slip-why").textContent = minsSet != null ? `As: ${focusNow()}` : `${sg.why ? sg.why[0].toUpperCase() + sg.why.slice(1) + ". " : ""}As: ${focusNow()}`;
+    q(".p-slip-why").textContent = `${minsSet == null && sg.why ? sg.why[0].toUpperCase() + sg.why.slice(1) + ". " : ""}It goes in your log as “${focusNow()}”.`;
     const inp = q(".p-slip-focus"); if (document.activeElement !== inp) inp.placeholder = focusNow();
     const sd = q(".p-slip-said");
     if (said) sd.replaceChildren(document.createTextNode(said.text + " "), h("button.p-slip-undo", { type: "button", onclick: () => { const u = said.undo; said = null; u(); paintSlip(); if (PL) PL.refresh(); document.querySelectorAll(".toast").forEach((t) => t.remove()); } }, "Undo"));
