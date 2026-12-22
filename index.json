@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-r2-kairos-20261222-1818",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/51132158624",
+   "before": {
+    "ref": "main",
+    "commit": "1eccb3f190be5d2d355d5efb9056fb03f4677da1"
+   },
+   "after": {
+    "ref": "duet/r2-kairos",
+    "commit": "f573f1bb02a94ff62310c04f2af4fc8dd23f6717"
+   },
+   "taken": "2026-12-22T18:22:58Z"
+  },
+  {
    "label": "duet-r2-games-20261222-1806",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/51130811389",
