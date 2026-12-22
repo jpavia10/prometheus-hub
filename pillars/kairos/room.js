@@ -17,6 +17,7 @@
   const at = (S, p) => S.at(p[0], p[1]);
   const pol = (S, ang, r) => { const c = at(S, HUB), k = S.per(r / W); return [c[0] + Math.cos(ang) * k, c[1] + Math.sin(ang) * k]; };
   const yearAng = (iso) => { const d = new Date(iso + "T12:00:00"), y0 = new Date(d.getFullYear(), 0, 1), y1 = new Date(d.getFullYear() + 1, 0, 1); return -Math.PI / 2 + ((d - y0) / (y1 - y0)) * Math.PI * 2; };
+  const clock = (hm) => { const m = /^(\d{1,2}):(\d{2})/.exec(hm || ""); if (!m) return hm; const h = +m[1]; return `${h % 12 || 12}:${m[2]} ${h < 12 ? "AM" : "PM"}`; };   // his clock is 12-hour
   const nice = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
   const reveal = (tab, sel) => { const b = tab && document.getElementById(tab); if (b && b.getAttribute("aria-selected") !== "true") b.click(); requestAnimationFrame(() => { const el = document.querySelector(sel); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView({ block: "start" })); }); };
   const when = (n) => (n === 0 ? "today" : n === 1 ? "tomorrow" : n < 0 ? `${-n} day${n === -1 ? "" : "s"} late` : `in ${n} days`);
@@ -94,7 +95,7 @@
   function act(r) { const own = K.owner(r); return own ? "Open it" : r.source === "kairos" ? "Mark it done" : "See every deadline"; }
   function rowCard(r, kicker) {
     const n = K.diffDays(K.today(), r.date);
-    return { kicker, title: r.title, sub: [nice(r.date) + (r.time ? " at " + r.time : ""), when(n), r.fixed ? r.kind : r.source === "kairos" ? "your calendar" : r.source, r.penalty ? "Penalty: " + r.penalty : null].filter(Boolean).join(" · "), action: act(r), go: () => go(r) };
+    return { kicker, title: r.title, sub: [nice(r.date) + (r.time ? " at " + clock(r.time) : ""), when(n), r.fixed ? r.kind : r.source === "kairos" ? "your calendar" : r.source, r.penalty ? "Penalty: " + r.penalty : null].filter(Boolean).join(" · "), action: act(r), go: () => go(r) };
   }
   function now() {
     const Y = year(), f = K.focus();
