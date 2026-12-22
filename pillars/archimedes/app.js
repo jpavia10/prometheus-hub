@@ -26,11 +26,11 @@
     <section id="ar-trials" class="ar-pane" role="tabpanel" aria-label="Trials" hidden></section>`;
   const HASH = { screw: "#screw", lever: "#balance", trials: "#trials" };
   let tab = "screw";
-  function switchTab(next) {
+  function switchTab(next, quiet) {
     tab = next;
     app.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === next)));
     for (const k of ["screw", "lever", "trials"]) $("#ar-" + k).hidden = k !== next;
-    if (location.hash !== HASH[next]) history.replaceState(null, "", HASH[next]);
+    if (!quiet && location.hash !== HASH[next]) history.replaceState(null, "", HASH[next]);   /* arriving at the painting leaves the address alone */
     paint();
   }
   app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
@@ -232,7 +232,7 @@
   /* ---------- trials and the comparison ---------- */
   function paintTrials() {
     const box = $("#ar-trials"), list = trials().slice().reverse(), b = bench();
-    if (!list.length) { box.replaceChildren(h("div.glass.ar-empty", null, h("p", null, "No trials yet. Change the screw or the balance, then record a trial; record a second to compare them."), h("div.ar-acts", null, h("button.btn.small", { type: "button", onclick: () => switchTab("screw") }, "The screw"), h("button.btn.small.quiet", { type: "button", onclick: () => switchTab("lever") }, "The balance")))); return; }
+    if (!list.length) { box.replaceChildren(h("div.glass.ar-empty", null, h("p", null, "Set the screw or the balance as you like and record it. Record a second one and the two are laid side by side here."), h("div.ar-acts", null, h("button.btn.small", { type: "button", onclick: () => switchTab("screw") }, "The screw"), h("button.btn.small.quiet", { type: "button", onclick: () => switchTab("lever") }, "The balance")))); return; }
     const picks = b.picks.filter((id) => list.some((t) => t.id === id));
     const A = trials().find((t) => t.id === picks[0]), B = trials().find((t) => t.id === picks[1]);
     const cmp = h("div.glass.ar-compare", { id: "ar-compare" });
@@ -289,6 +289,8 @@
   /* ---------- arriving ---------- */
   function route(first) {
     const hsh = location.hash;
+    if (/^#play=/.test(hsh)) { if (first) switchTab("screw", true); if (window.ARCHIMEDES.openPlay) window.ARCHIMEDES.openPlay(hsh.slice(6)); return; }   /* a model, full screen (shelf.js) */
+    if (!hsh) { if (first) switchTab("screw", true); return; }
     switchTab(hsh === "#balance" ? "lever" : hsh === "#trials" ? "trials" : "screw");
     if (hsh) { const el = tab === "trials" ? $("#ar-compare") || app : app; el.scrollIntoView({ block: "start", behavior: reduce() || first ? "auto" : "smooth" }); }
   }
@@ -303,6 +305,7 @@
       if (bar) bar.insertBefore(h("a.back.ar-room", { href: ref.href }, "The lifting mill"), bar.querySelector(".back"));
     }
   } catch (_) { /* no referrer */ }
-  window.ARCHIMEDES = { bench, trials, get view() { return current; } };
+  const setBench = (model, v) => { const b = bench(); b[model] = M.clamp(model, { ...b[model], ...v }); saveBench(b); if (current && current.model === model && current.canvas.isConnected) { syncControls(current, b[model]); update(current); } };
+  window.ARCHIMEDES = { models: M, bench, setBench, trials, switchTab, get view() { return current; } };
   route(true);
 })();
