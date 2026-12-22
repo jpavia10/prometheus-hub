@@ -44,7 +44,8 @@
       const h = hit(x, y, S); if (!h) { if (selMonth != null || selRow) { selMonth = null; selRow = null; if (PL) PL.refresh(); } return; }
       flash = S.t;
       if (h.hub) { const f = K.focus(); if (f.end) return reveal("t-now", "#k-focus-panel"); K.startFocus(); if (PL) PL.refresh(); return; }
-      if (h.row) { if (selRow && selRow.id === h.row.id) return go(h.row); selRow = h.row; selMonth = +h.row.date.slice(5, 7) - 1; if (PL) PL.refresh(); return; }
+      if (h.row) { if (selRow && selRow.id === h.row.id) { const own = K.owner(h.row); if (own) location.href = own; else reveal("t-due", "#k-all"); return; }   /* a second tap opens it; marking it done is the gold button's */
+        selRow = h.row; selMonth = +h.row.date.slice(5, 7) - 1; if (PL) PL.refresh(); return; }
       if (h.month != null) { if (selMonth === h.month && !selRow) return reveal("t-due", "#k-all"); selMonth = h.month; selRow = null; if (PL) PL.refresh(); }
     },
     draw(g, S) {

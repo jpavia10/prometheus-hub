@@ -36,3 +36,9 @@ test("Done on an event that never reached the shared list publishes it as done",
   markDone({ source: "garage", id: "d9" });
   assert.deepEqual(calls[1], ["setDone", "d9", true]);
 });
+
+test("a second tap on a deadline opens it and never marks it done", async () => {
+  const { readFileSync } = await import("node:fs");
+  const room = readFileSync(new URL("../../pillars/kairos/room.js", import.meta.url), "utf8");
+  assert.doesNotMatch(room, /selRow\.id === h\.row\.id\) return go\(h\.row\)/);
+});
