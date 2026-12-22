@@ -68,6 +68,12 @@ Building well: leave space for streets, close the wall and put gates in it, keep
 - `js/photo.js` loads the photographs: `art/surfaces.webp` (32 surfaces' colour), `art/relief.webp` (their slope and height), `art/trees-n.webp` and `art/trees-c.webp` (16 trees and shrubs).
 - A part laid many times (vines, walls, fences) must stay at or under 400 triangles up close. A test holds it.
 
+## Joseph's realm: stores, soldiers and raids
+
+Only Joseph's town has these; the AI towns are for looking at and are never charged, raided or fought. Nothing here goes into `world.json`.
+The rules are in `js/realm.js` (no drawing in it, tested in `proofs/unit/mythos-fort-realm.test.mjs`): `COST`, `MAKES`, `BEDS`, `HOLDS`, the soldiers `U`, who `TRAINS` whom, and the `GOALS`. `js/army.js` draws the soldiers and runs the Army panel. A new piece type needs a price in `COST`, or it is free.
+Raiders take from the stores and force gates; no rule may ever remove one of his pieces. His save is `prometheus.mythos.fort.realm.v1` on his device, apart from his building.
+
 ## Where Joseph's building is saved
 
 - On his phone the moment a piece lands: `prometheus.mythos.fort.v1`, only what differs from the shared world, with a second copy in IndexedDB that also keeps a copy a day.
