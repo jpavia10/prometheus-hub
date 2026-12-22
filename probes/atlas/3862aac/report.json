@@ -1,0 +1,479 @@
+{
+ "pillar": "atlas",
+ "taken": "2026-12-22T11:04:54Z",
+ "sets": {
+  "before": {
+   "commit": "ede835813717fb32f1eee59f66a08c6331435078",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.29,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Atlas \u00b7 Work & Pay"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Atlas \u00b7 the work that carries the rest"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Next pay: set the schedule"
+       ],
+       [
+        "span.pk-cp-kicker",
+        11,
+        "Compensation & PTO \u00b7 26-Cycle Accrual vs"
+       ],
+       [
+        "span.pk-cp-live",
+        11,
+        "Zero Forfeiture"
+       ],
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Plan PTO:"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "The next pay"
+       ],
+       [
+        "label.f",
+        10.5,
+        "Current PTO (hrs)"
+       ],
+       [
+        "span",
+        12,
+        "Your pay stays in this browser. Only the"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Continuity"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 2350
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.18,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Atlas \u00b7 Work & Pay"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Atlas \u00b7 the work that carries the rest"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Next pay: set the schedule"
+       ],
+       [
+        "span.pk-cp-kicker",
+        11,
+        "Compensation & PTO \u00b7 26-Cycle Accrual vs"
+       ],
+       [
+        "span.pk-cp-live",
+        11,
+        "Zero Forfeiture"
+       ],
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Plan PTO:"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "The next pay"
+       ],
+       [
+        "label.f",
+        10.5,
+        "How oftenEvery weekEvery two weeksTwice "
+       ],
+       [
+        "span.a-k",
+        11,
+        "Stubs this year"
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "What"
+       ],
+       [
+        "a.btn.quiet",
+        12.5,
+        "Midas \u2192"
+       ],
+       [
+        "span",
+        12,
+        "Your pay stays in this browser. Only the"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Continuity"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "input.pk-cp-range",
+        1026,
+        40,
+        "Planned vacation days over nex"
+       ],
+       [
+        "button#pk-tab-0.tab",
+        90,
+        40,
+        "Next pay"
+       ],
+       [
+        "button#pk-tab-1.tab",
+        115,
+        40,
+        "Pay schedule"
+       ],
+       [
+        "button#pk-tab-2.tab",
+        95,
+        40,
+        "Pay stubs"
+       ],
+       [
+        "button#pk-tab-3.tab",
+        85,
+        40,
+        "Time off"
+       ],
+       [
+        "button#pk-tab-4.tab",
+        106,
+        40,
+        "Work dates"
+       ],
+       [
+        "button#pk-tab-5.tab",
+        177,
+        40,
+        "What the other pillar\u2026"
+       ],
+       [
+        "button#pk-tab-6.tab",
+        180,
+        40,
+        "California SDI and Pa\u2026"
+       ],
+       [
+        "button#pk-tab-7.tab",
+        181,
+        40,
+        "2027 401(k), 403(b) a\u2026"
+       ],
+       [
+        "button#pk-tab-8.tab",
+        190,
+        40,
+        "California unemployme\u2026"
+       ],
+       [
+        "button#pk-tab-9.tab",
+        189,
+        40,
+        "2027 withholding numb\u2026"
+       ],
+       [
+        "button#pk-tab-10.tab",
+        181,
+        40,
+        "Payroll numbers for 2\u2026"
+       ],
+       [
+        "button#pk-tab-11.tab",
+        170,
+        40,
+        "California pay rules\u2026"
+       ],
+       [
+        "button#pk-tab-12.tab",
+        184,
+        40,
+        "Employee's 2027 tax c\u2026"
+       ],
+       [
+        "button#pk-tab-13.tab",
+        183,
+        40,
+        "Federal Reserve bank\u2026"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "a.btn.quiet",
+        77,
+        34,
+        "Midas \u2192"
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 17690
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "3862aac022bcdb624d80126ec277e9d98b65ac87",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-99-where-it-stopped.png"
+     ],
+     "errors": [],
+     "load_s": 0.24,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 2806
+     },
+     "empty": {
+      "kicker": "Work & pay",
+      "title": "Set the pay schedule",
+      "sub": "How often you are paid and one recent payday. Every payday after it is worked out, moved off weekends and bank holidays the way the bank pays it.",
+      "go": "Set the schedule"
+     },
+     "fail": "walk did not finish: Locator.select_option: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#a-pay\").locator(\"[name=every]\")\n    - locator resolved to <select name=\"every\">\u2026</select>\n  - attempting select option action\n    2 \u00d7 waiting for element to be visible and enabled\n      - element is not visible\n    "
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-next-pay.png",
+      "desktop-05-lantern.png"
+     ],
+     "errors": [],
+     "load_s": 0.25,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        912,
+        40,
+        "Planned vacation days over nex"
+       ]
+      ],
+      "wide": 1440,
+      "high": 18768
+     },
+     "empty": {
+      "kicker": "Work & pay",
+      "title": "Set the pay schedule",
+      "sub": "How often you are paid and one recent payday. Every payday after it is worked out, moved off weekends and bank holidays the way the bank pays it.",
+      "go": "Set the schedule"
+     },
+     "schedule": {
+      "next": [
+       "2026-12-24 moved from 2026-12-25",
+       "2027-01-08",
+       "2027-01-22"
+      ],
+      "card": {
+       "kicker": "Next pay \u00b7 moved from Fri, Dec 25 (Christmas Day)",
+       "title": "Thu, Dec 24 \u00b7 $2,141",
+       "sub": "In 2 days. Then Fri, Jan 8, Fri, Jan 22.",
+       "go": "Add the latest stub"
+      }
+     },
+     "work_date": {
+      "kicker": "Work date \u00b7 benefits",
+      "title": "Open enrollment closes in 3 days",
+      "sub": "Fri, Dec 25. Next pay Thu, Dec 24, $2,141.",
+      "go": "All work dates"
+     },
+     "result": "schedule and work date shown"
+    }
+   ]
+  }
+ }
+}
