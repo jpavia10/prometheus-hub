@@ -43,6 +43,21 @@
       : null;
     return { fee, net: fee != null ? cents((o.price || 0) - fee - (o.shipping || 0) - (o.packaging || 0)) : null };
   }
+  /* What the ledger predicts an item will net (22 Dec 2026). One formula for every panel: the totals, the pipeline list, the batches
+     and the drift audit each had their own, so the totals ignored a per-order fee the list subtracted, and the batches subtracted a
+     preset's fee twice (once inside the rule, once as the per-order fee it filled in). A platform rule already holds its per-order
+     fee; a custom percentage adds the per-order fee typed beside it. */
+  function predicted(it) {
+    if (!it) return null;
+    const rule = it.feeRule && FEES[it.feeRule] ? it.feeRule : undefined;
+    const r = net({ price: it.price, feePct: it.feePct, feeRule: rule, shipping: it.shipEst, packaging: it.packaging }).net;
+    return r == null ? null : rule ? r : cents(r - (+it.feeFixed || 0));
+  }
+  /* What it actually netted, once sold and the real costs are in */
+  function actual(it) {
+    if (!it || it.soldPrice == null) return null;
+    return net({ price: it.soldPrice, fee: it.feeActual, shipping: it.shipActual, packaging: it.packagingActual ?? it.packaging }).net;
+  }
   const STAGES = ["staged", "listed", "sold", "shipped", "closed"];
   function summarize(items) {
     const out = { counts: {}, predictedNet: 0, realizedNet: 0 };
@@ -50,7 +65,7 @@
     for (const it of items) {
       out.counts[it.stage] = (out.counts[it.stage] || 0) + 1;
       if (it.stage === "listed" || it.stage === "sold") {
-        const n = net({ price: it.price, feePct: it.feePct, feeRule: it.feeRule, shipping: it.shipEst, packaging: it.packaging }).net;
+        const n = predicted(it);
         if (n != null) out.predictedNet = cents(out.predictedNet + n);
       }
       if (it.stage === "shipped" || it.stage === "closed") {
@@ -87,7 +102,7 @@ function payoutPlan(item,bus){
  if(matches.length>1||matches.some(x=>x.id!==id||x.source!=="selling"||x.ref!==ref||x.kind!=="sale"||x.amount!==amount))return fail("Existing receipt conflicts; no additional payout was posted.");
  return {ok:true,amount,ref,id,existing:matches.length===1};
 }
-  const SELLING = { net, summarize, STAGES, cents, FEES, feeFor, parseFeePct, minor, validDate, nextStage, orderTransition, payoutPlan };
+  const SELLING = { net, predicted, actual, summarize, STAGES, cents, FEES, feeFor, parseFeePct, minor, validDate, nextStage, orderTransition, payoutPlan };
   if (typeof window !== "undefined") window.SELLING = SELLING;
   if (typeof globalThis !== "undefined") globalThis.SELLING = SELLING;
 })();
