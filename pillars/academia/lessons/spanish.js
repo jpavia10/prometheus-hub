@@ -4,6 +4,7 @@ ACADEMIA_LESSON("spanish", {
     { h: "Say it how it's written", p: "Each vowel has one sound: a as in father, e as in bet, i as in ski, o as in or, u as in rule. H is silent, j is a breathy h, ll sounds like y, and ñ is the ny in canyon." },
     { h: "Two words that do half the work", p: "Quiero means I want, and quisiera is the politer I would like. Dónde está means where is. Put any thing after them, add por favor, and you will be understood." },
   ],
+  hear: { bano: "¿Dónde está el baño?", cuenta: "La cuenta, por favor.", right: "a la derecha", left: "a la izquierda", cost: "¿Cuánto cuesta?", alto: "Alto", salida: "Salida", signs: "Abierto. Cerrado. Empuje. Jale.", slow: "Más despacio, por favor.", understand: "No entiendo.", want: "Quisiera un café con leche, por favor.", gas: "La gasolinera. Lleno, por favor.", tire: "Una llanta ponchada", numbers: "Cuatro. Siete. Quince. Cincuenta. Cien.", water: "Agua", help: "¡Ayuda!", allergy: "Soy alérgico a las nueces.", near: "¿Está lejos? Está cerca." },
   cards: [
     ["choose", "bano", "¿Dónde está el baño?", "Where is the bathroom?", ["Where is the bank?", "How much is it?", "Is it far?"], "Dónde está means where is."],
     ["choose", "cuenta", "La cuenta, por favor.", "The check, please.", ["The menu, please.", "The room, please.", "A table, please."], "You ask for it; in most places it won't be brought until you do."],

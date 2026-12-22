@@ -8,7 +8,7 @@
   "use strict";
   const START = 2.5, FLOOR = 1.3;
   const addDays = (day, n) => { const d = new Date(day + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-  /* q: 5 knew it, 4 right, 3 right the second time, under 3 wrong */
+  /* q: 5 right at once, 4 right after a think, under 3 wrong */
   function next(s, q, day) {
     const o = s || { n: 0, i: 0, e: START, l: 0 }, e = Math.max(FLOOR, Math.round((o.e + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02))) * 1000) / 1000);
     if (q < 3) return { n: 0, i: 1, e, due: addDays(day, 1), at: day, l: (o.l || 0) + (o.n ? 1 : 0) };

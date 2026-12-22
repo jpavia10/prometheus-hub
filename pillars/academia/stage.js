@@ -40,7 +40,7 @@ vec4 scene(vec2 p,vec2 u){
   let laid = [], K = 0, ball = { x: 96, v: 0, a: 0, on: false }, hold = null, load = 0, lx = C, warm = 0, cross = 0, wait = 0, glow = [], inited = false;
   /* piece k of n, in the order they are laid: left, right, left, right, and the crown last */
   function seg(k, n) { const half = n / 2, i = Math.floor(k / 2), w = (C - L) / half; if (k === n - 1 && n % 2) return [C - w / 2, C + w / 2]; return k % 2 ? [R - (i + 1) * w, R - i * w] : [L + i * w, L + (i + 1) * w]; }
-  function read(now) { const b = A.bridge(), n = Math.max(2, Math.min(24, b.n)), have = Math.max(0, Math.min(n, b.have)); if (n !== K || (now && !inited)) { K = n; laid = Array.from({ length: n }, (_, k) => (k < have ? 1 : 0)); glow = laid.map(() => 0); } inited = true; return have; }
+  function read(now) { const b = A.bridge(), n = Math.max(3, Math.min(24, b.n + 2)), have = Math.max(2, Math.min(n, b.have + 2));   /* the two end pieces always stand: they are where you build from */ if (n !== K || (now && !inited)) { K = n; laid = Array.from({ length: n }, (_, k) => (k < have ? 1 : 0)); glow = laid.map(() => 0); } inited = true; return have; }
   const whole = () => laid.length && laid.every((x) => x >= 1);
   const ends = () => { if (whole()) return [66, 1034]; let e = L; for (let k = 0; k < K; k += 2) if (laid[k] >= 1) e = seg(k, K)[1]; else break; return [66, Math.max(110, e - 26)]; };
   const spot = (x) => [x, railY(x) - BR * 0.74 + sagAt(x)];
