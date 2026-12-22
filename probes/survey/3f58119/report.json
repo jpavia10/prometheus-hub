@@ -1,0 +1,8803 @@
+{
+ "survey": [
+  "odyssey",
+  "hearth",
+  "piano",
+  "apollo",
+  "games",
+  "garage",
+  "selling",
+  "observatory",
+  "aether",
+  "kairos",
+  "hermes",
+  "argus",
+  "polis",
+  "records",
+  "icarus",
+  "quartermaster",
+  "atlas",
+  "bastion",
+  "foundry",
+  "forge",
+  "aegis"
+ ],
+ "pillars": {
+  "odyssey": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.44,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Odyssey \u00b7 Trips & Away"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Odyssey \u00b7 off the mountain, properly"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "No trip planned"
+      ],
+      [
+       "button.pk-cp-pill.on",
+       11.5,
+       "Coron / Manila"
+      ],
+      [
+       "button.pk-cp-pill",
+       11.5,
+       "Rome \u00b7 Euro"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "Home base \u2014 the anchor"
+      ],
+      [
+       "span.stat-k",
+       10,
+       "Anchor point"
+      ],
+      [
+       "span.pill",
+       11,
+       "Home base"
+      ],
+      [
+       "span.log-ix",
+       11,
+       "01"
+      ],
+      [
+       "button#o-lockup-reset.btn.quiet",
+       12.5,
+       "Reset for next trip"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Nothi"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Garage"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "input",
+       24,
+       24,
+       ""
+      ]
+     ],
+     "wide": 384,
+     "high": 2956
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.33,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Odyssey \u00b7 Trips & Away"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Odyssey \u00b7 off the mountain, properly"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "No trip planned"
+      ],
+      [
+       "button.pk-cp-pill.on",
+       11.5,
+       "Coron / Manila"
+      ],
+      [
+       "button.pk-cp-pill",
+       11.5,
+       "Rome \u00b7 Euro"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "span.board-k",
+       10.5,
+       "Home base"
+      ],
+      [
+       "h2",
+       11,
+       "Home base \u2014 the anchor"
+      ],
+      [
+       "span.stat-k",
+       10,
+       "Anchor point"
+      ],
+      [
+       "span.pill",
+       11,
+       "Home base"
+      ],
+      [
+       "span.log-ix",
+       11,
+       "01"
+      ],
+      [
+       "span.ix-m",
+       12,
+       "Aug 30 \u2013 Sep 9, 2024 \u00b7 11\u00a0days \u00b7 3\u00a0stops"
+      ],
+      [
+       "span.ix-c",
+       11,
+       "Philippines"
+      ],
+      [
+       "span.trip-from",
+       12,
+       "FRAZIER PARK"
+      ],
+      [
+       "span.trip-to",
+       12,
+       "MANILA AND EL NIDO, PHILIPPINES"
+      ],
+      [
+       "span.pill.rec",
+       11,
+       "On record \u00b7 2024"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "Open trip file"
+      ],
+      [
+       "span",
+       12,
+       "Round trip \u00b7 84 mi"
+      ],
+      [
+       "span.wp",
+       12,
+       "Frazier Mountain Park Rd"
+      ],
+      [
+       "span.mk",
+       11.5,
+       "A place (bigger: more nights)"
+      ],
+      [
+       "span.place-ix",
+       11,
+       "01"
+      ],
+      [
+       "span.place-kind",
+       10.5,
+       "trip"
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "Trip name"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Depart"
+      ],
+      [
+       "button.pk-ref-btn",
+       12.5,
+       "quote"
+      ],
+      [
+       "a.pk-ref-btn",
+       12.5,
+       "source \u2197"
+      ],
+      [
+       "span.pk-ref-tag",
+       12,
+       "2,103,778 people (2023)"
+      ],
+      [
+       "button#o-lockup-reset.btn.quiet",
+       12.5,
+       "Reset for next trip"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Garage"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "button.pk-cp-pill.on",
+       102,
+       30,
+       "Coron / Manila"
+      ],
+      [
+       "button.pk-cp-pill",
+       83,
+       30,
+       "Rome \u00b7 Euro"
+      ],
+      [
+       "button#pk-tab-0.tab",
+       103,
+       40,
+       "Home base"
+      ],
+      [
+       "button#pk-tab-1.tab",
+       88,
+       40,
+       "Trip files"
+      ],
+      [
+       "button#pk-tab-2.tab",
+       126,
+       40,
+       "Regular routes"
+      ],
+      [
+       "button#pk-tab-3.tab",
+       65,
+       40,
+       "Atlas"
+      ],
+      [
+       "button#pk-tab-4.tab",
+       123,
+       40,
+       "File a new trip"
+      ],
+      [
+       "button#pk-tab-5.tab",
+       106,
+       40,
+       "Away mode"
+      ],
+      [
+       "button#pk-tab-6.tab",
+       179,
+       40,
+       "Entering Mexico by ai\u2026"
+      ],
+      [
+       "button#pk-tab-7.tab",
+       175,
+       40,
+       "10 California State P\u2026"
+      ],
+      [
+       "button#pk-tab-8.tab",
+       183,
+       40,
+       "Entering Europe and t\u2026"
+      ],
+      [
+       "button#pk-tab-9.tab",
+       191,
+       40,
+       "Weekends from the top\u2026"
+      ],
+      [
+       "button#pk-tab-10.tab",
+       177,
+       40,
+       "National parks in 2027"
+      ],
+      [
+       "button#pk-tab-11.tab",
+       181,
+       40,
+       "Parks you have been to"
+      ],
+      [
+       "button#pk-tab-12.tab",
+       195,
+       40,
+       "More landmarks to nam\u2026"
+      ],
+      [
+       "button#pk-tab-13.tab",
+       101,
+       40,
+       "Philippines"
+      ],
+      [
+       "button#pk-tab-14.tab",
+       170,
+       40,
+       "Philippines entry rul\u2026"
+      ],
+      [
+       "button#pk-tab-15.tab",
+       127,
+       40,
+       "Places, in brief"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "button.btn.quiet",
+       102,
+       34,
+       "Open trip file"
+      ],
+      [
+       "button.at-reg",
+       92,
+       34,
+       "Europe 20"
+      ],
+      [
+       "button.at-reg.on",
+       155,
+       34,
+       "US West & Mexico 29"
+      ],
+      [
+       "button.chip.on",
+       67,
+       28,
+       "All trips"
+      ],
+      [
+       "button.chip",
+       213,
+       28,
+       "2015 \u00b7 Los Angeles \u2014 March 201"
+      ],
+      [
+       "input",
+       24,
+       24,
+       ""
+      ],
+      [
+       "button.pk-ref-btn",
+       54,
+       27,
+       "quote"
+      ],
+      [
+       "a.pk-ref-btn",
+       72,
+       27,
+       "source \u2197"
+      ],
+      [
+       "button#o-lockup-reset.btn.quiet",
+       131,
+       34,
+       "Reset for next trip"
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 25850
+    }
+   }
+  ],
+  "hearth": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.34,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Hephaestus Hearth"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Hearth \u00b7 the house, room by room"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Renovation done"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "p.kicker",
+       12,
+       "The house"
+      ],
+      [
+       "small",
+       11.5,
+       "Renovation done"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "All"
+      ],
+      [
+       "span.h-room-meta",
+       12.5,
+       "0 items"
+      ],
+      [
+       "span.h-room-pct",
+       12.5,
+       "no work planned"
+      ],
+      [
+       "h2",
+       11,
+       "Photos of the house"
+      ],
+      [
+       "span.h-tag",
+       10,
+       "Unfinished"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Room"
+      ],
+      [
+       "button#h-push-qm.btn.quiet",
+       12.5,
+       "Send Queued BOM \u2192 Quartermaster"
+      ],
+      [
+       "button#h-pub-insp.btn.quiet",
+       12.5,
+       "Publish Next Inspection Hold-Point \u2192 Kai"
+      ],
+      [
+       "span.pill.soon",
+       12.5,
+       "QUEUED"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Expor"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Privacy"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "button.btn.quiet",
+       43,
+       44,
+       "All"
+      ],
+      [
+       "summary",
+       314,
+       20,
+       "Photos still wanted (6)"
+      ]
+     ],
+     "wide": 384,
+     "high": 10077
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.25,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Hephaestus Hearth"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Hearth \u00b7 the house, room by room"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Renovation done"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "p.kicker",
+       12,
+       "The house"
+      ],
+      [
+       "small",
+       11.5,
+       "Renovation done"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "All"
+      ],
+      [
+       "span.h-room-meta",
+       12.5,
+       "0 items"
+      ],
+      [
+       "span.h-room-pct",
+       12.5,
+       "no work planned"
+      ],
+      [
+       "h2",
+       11,
+       "Photos of the house"
+      ],
+      [
+       "span.h-tag",
+       10,
+       "Unfinished"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Room"
+      ],
+      [
+       "button#h-push-qm.btn.quiet",
+       12.5,
+       "Send Queued BOM \u2192 Quartermaster"
+      ],
+      [
+       "button#h-pub-insp.btn.quiet",
+       12.5,
+       "Publish Next Inspection Hold-Point \u2192 Kai"
+      ],
+      [
+       "span.pill.soon",
+       12.5,
+       "QUEUED"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Expor"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Privacy"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "input.pk-cp-range",
+       1172,
+       40,
+       "Outside mountain temperature"
+      ],
+      [
+       "button#t-house.tab",
+       71,
+       40,
+       "House"
+      ],
+      [
+       "button#t-phases.tab",
+       110,
+       40,
+       "Renovations"
+      ],
+      [
+       "button#t-inv.tab",
+       93,
+       40,
+       "Inventory"
+      ],
+      [
+       "button#t-upkeep.tab",
+       81,
+       40,
+       "Upkeep"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "button.btn.quiet",
+       43,
+       34,
+       "All"
+      ],
+      [
+       "summary",
+       1186,
+       20,
+       "Photos still wanted (6)"
+      ],
+      [
+       "button#h-push-qm.btn.quiet",
+       238,
+       34,
+       "Send Queued BOM \u2192 Quartermaste"
+      ],
+      [
+       "button#h-pub-insp.btn.quiet",
+       275,
+       34,
+       "Publish Next Inspection Hold-P"
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 5817
+    }
+   }
+  ],
+  "piano": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.2,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Bossa Piano Studio"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Piano \u00b7 bossa nova, one clean rep at a t"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Standards with their changes"
+      ],
+      [
+       "button.pk-cp-pill",
+       11.5,
+       "\u25b6 Bossa Groove"
+      ],
+      [
+       "button.pk-cp-pill.on",
+       11.5,
+       "Dm9"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "Harmonic Studio \u2014 Sequencer, Voicings, S"
+      ],
+      [
+       "span.p-seq-lbl",
+       9,
+       "Beat"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Tempo (BPM)"
+      ],
+      [
+       "button#p-play-prog.btn.small",
+       12.5,
+       "Play progression"
+      ],
+      [
+       "button#p-clave.btn.quiet",
+       12.5,
+       "2 & 4 Clave: OFF"
+      ],
+      [
+       "button#p-stop.btn.quiet",
+       12.5,
+       "Stop"
+      ],
+      [
+       "button#p-pat-std.btn.quiet",
+       12.5,
+       "Standard (1 + a)"
+      ],
+      [
+       "button#p-pat-sparse.btn.quiet",
+       12.5,
+       "Sparse (\"1 + 2\")"
+      ],
+      [
+       "span.p-voicing-title",
+       10.5,
+       "Voicing & Inversion Studio"
+      ],
+      [
+       "button#p-play-vl.btn.small",
+       12.5,
+       "Play Voice-Led ii\u2013V\u2013I\u2013vi"
+      ],
+      [
+       "button#p-v-0.p-seg-btn",
+       11,
+       "Shell"
+      ],
+      [
+       "button#p-v-1.p-seg-btn",
+       11,
+       "1st Inv"
+      ],
+      [
+       "button#p-v-2.p-seg-btn",
+       11,
+       "Rootless A"
+      ],
+      [
+       "button#p-v-3.p-seg-btn",
+       11,
+       "Rootless B"
+      ],
+      [
+       "span",
+       10,
+       "ii"
+      ],
+      [
+       "span.p-prog-travel",
+       10,
+       "Shell"
+      ],
+      [
+       "div.p-prog-form",
+       11,
+       "R-3-9 \u00b7 D F E"
+      ],
+      [
+       "div#p-voicing-readout.p-voicing-readout",
+       12,
+       "Cmaj7 \u00b7 Shell \u00b7 C(R) \u00b7 E(3) \u00b7 B(7)"
+      ],
+      [
+       "b",
+       12,
+       "Cmaj7"
+      ],
+      [
+       "button#p-drill-btn.btn.small",
+       12.5,
+       "Drill Random Note"
+      ],
+      [
+       "span.p-role-chip",
+       10.5,
+       "13 Color"
+      ],
+      [
+       "button#p-oct-shift.btn.quiet",
+       12.5,
+       "Octave: C4\u2013B5"
+      ],
+      [
+       "span.p-key-note",
+       8,
+       "C4"
+      ],
+      [
+       "button#p-rec-btn.btn.quiet",
+       12.5,
+       "Record local audio take"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Nothi"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Apollo"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "button.p-seq-cell.stab",
+       24,
+       21,
+       "Chord stab step 1"
+      ],
+      [
+       "button.p-seq-cell.bass",
+       24,
+       17,
+       "Bass step 1"
+      ],
+      [
+       "button#p-v-0.p-seg-btn",
+       72,
+       30,
+       "Shell"
+      ],
+      [
+       "button#p-v-1.p-seg-btn",
+       72,
+       30,
+       "1st Inv"
+      ],
+      [
+       "button#p-v-2.p-seg-btn",
+       72,
+       30,
+       "Rootless A"
+      ],
+      [
+       "button#p-v-3.p-seg-btn",
+       72,
+       30,
+       "Rootless B"
+      ],
+      [
+       "button.p-key.p-key-w",
+       20,
+       110,
+       "RAC4"
+      ],
+      [
+       "button.p-key.p-key-b",
+       14,
+       66,
+       "WC#4"
+      ]
+     ],
+     "wide": 384,
+     "high": 2671
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.23,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Bossa Piano Studio"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Piano \u00b7 bossa nova, one clean rep at a t"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Standards with their changes"
+      ],
+      [
+       "button.pk-cp-pill",
+       11.5,
+       "\u25b6 Bossa Groove"
+      ],
+      [
+       "button.pk-cp-pill.on",
+       11.5,
+       "Dm9"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "p.p-desk-kicker",
+       10.5,
+       "Your pattern \u00b7 the whole method, for now"
+      ],
+      [
+       "button#p-desk-load.btn.small",
+       12.5,
+       "Load \u201c1 + 2\u201d in the sequencer"
+      ],
+      [
+       "span.p-keychip",
+       11,
+       "Key of Am"
+      ],
+      [
+       "span.p-metachip",
+       11,
+       "4/4"
+      ],
+      [
+       "p.p-sheet-comp",
+       11,
+       "Jobim Antonio-Carlos"
+      ],
+      [
+       "i",
+       10,
+       "8 bars"
+      ],
+      [
+       "p.mono.p-tonight-open",
+       12,
+       "Cmaj7  |  Cmaj7  |  Cmaj7  |  Cmaj7  \u2026"
+      ],
+      [
+       "button.btn.small",
+       12.5,
+       "Play"
+      ],
+      [
+       "h2",
+       11,
+       "Harmonic Studio \u2014 Sequencer, Voicings, S"
+      ],
+      [
+       "span.p-seq-lbl",
+       10,
+       "Beat"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Tempo (BPM)"
+      ],
+      [
+       "button#p-play-prog.btn.small",
+       12.5,
+       "Play progression"
+      ],
+      [
+       "button#p-clave.btn.quiet",
+       12.5,
+       "2 & 4 Clave: OFF"
+      ],
+      [
+       "button#p-stop.btn.quiet",
+       12.5,
+       "Stop"
+      ],
+      [
+       "button#p-pat-std.btn.quiet",
+       12.5,
+       "Standard (1 + a)"
+      ],
+      [
+       "button#p-pat-sparse.btn.quiet",
+       12.5,
+       "Sparse (\"1 + 2\")"
+      ],
+      [
+       "span.p-voicing-title",
+       10.5,
+       "Voicing & Inversion Studio"
+      ],
+      [
+       "button#p-play-vl.btn.small",
+       12.5,
+       "Play Voice-Led ii\u2013V\u2013I\u2013vi"
+      ],
+      [
+       "button#p-v-0.p-seg-btn",
+       12,
+       "Shell"
+      ],
+      [
+       "button#p-v-1.p-seg-btn",
+       12,
+       "1st Inv"
+      ],
+      [
+       "button#p-v-2.p-seg-btn",
+       12,
+       "Rootless A"
+      ],
+      [
+       "button#p-v-3.p-seg-btn",
+       12,
+       "Rootless B"
+      ],
+      [
+       "span",
+       10,
+       "ii"
+      ],
+      [
+       "span.p-prog-travel",
+       10,
+       "Shell"
+      ],
+      [
+       "div.p-prog-form",
+       11,
+       "R-3-9 \u00b7 D F E"
+      ],
+      [
+       "div#p-voicing-readout.p-voicing-readout",
+       12,
+       "Cmaj7 \u00b7 Shell \u00b7 C(R) \u00b7 E(3) \u00b7 B(7)"
+      ],
+      [
+       "b",
+       12,
+       "Cmaj7"
+      ],
+      [
+       "button#p-drill-btn.btn.small",
+       12.5,
+       "Drill Random Note"
+      ],
+      [
+       "span.p-role-chip",
+       10.5,
+       "13 Color"
+      ],
+      [
+       "button#p-oct-shift.btn.quiet",
+       12.5,
+       "Octave: C4\u2013B5"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "button.pk-cp-pill",
+       105,
+       30,
+       "\u25b6 Bossa Groove"
+      ],
+      [
+       "button.pk-cp-pill.on",
+       50,
+       30,
+       "Dm9"
+      ],
+      [
+       "button#pk-tab-0.tab",
+       137,
+       40,
+       "Harmonic Studio"
+      ],
+      [
+       "button#pk-tab-1.tab",
+       146,
+       40,
+       "BPM Rung Ladder"
+      ],
+      [
+       "button#pk-tab-2.tab",
+       173,
+       40,
+       "Ear & Interval Trainer"
+      ],
+      [
+       "button#pk-tab-3.tab",
+       124,
+       40,
+       "Chord Library"
+      ],
+      [
+       "button#pk-tab-4.tab",
+       162,
+       40,
+       "40 Bossa Standards"
+      ],
+      [
+       "button#pk-tab-5.tab",
+       111,
+       40,
+       "Practice Log"
+      ],
+      [
+       "button#pk-tab-6.tab",
+       207,
+       40,
+       "Yamaha P-145BT WebMID\u2026"
+      ],
+      [
+       "button#pk-tab-7.tab",
+       169,
+       40,
+       "Connecting a digital\u2026"
+      ],
+      [
+       "button#pk-tab-8.tab",
+       180,
+       40,
+       "Songs entering the US\u2026"
+      ],
+      [
+       "button#pk-tab-9.tab",
+       180,
+       40,
+       "Published key of each\u2026"
+      ],
+      [
+       "button#pk-tab-10.tab",
+       151,
+       40,
+       "Bossa nova ladder"
+      ],
+      [
+       "button#pk-tab-11.tab",
+       110,
+       40,
+       "Follow along"
+      ],
+      [
+       "button#pk-tab-12.tab",
+       181,
+       40,
+       "Where to buy the music"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "button#p-desk-load.btn.small",
+       190,
+       34,
+       "Load \u201c1 + 2\u201d in the sequencer"
+      ],
+      [
+       "button.btn.small",
+       52,
+       34,
+       "Play"
+      ],
+      [
+       "button.p-seq-cell.stab",
+       35,
+       26,
+       "Chord stab step 1"
+      ],
+      [
+       "button.p-seq-cell.bass",
+       35,
+       22,
+       "Bass step 1"
+      ],
+      [
+       "button#p-play-prog.btn.small",
+       120,
+       34,
+       "Play progression"
+      ],
+      [
+       "button#p-clave.btn.quiet",
+       121,
+       34,
+       "2 & 4 Clave: OFF"
+      ],
+      [
+       "button#p-stop.btn.quiet",
+       54,
+       34,
+       "Stop"
+      ],
+      [
+       "button#p-pat-std.btn.quiet",
+       115,
+       34,
+       "Standard (1 + a)"
+      ],
+      [
+       "button#p-pat-sparse.btn.quiet",
+       111,
+       34,
+       "Sparse (\"1 + 2\")"
+      ],
+      [
+       "button#p-play-vl.btn.small",
+       164,
+       34,
+       "Play Voice-Led ii\u2013V\u2013I\u2013vi"
+      ],
+      [
+       "button#p-v-0.p-seg-btn",
+       48,
+       30,
+       "Shell"
+      ],
+      [
+       "button#p-v-1.p-seg-btn",
+       54,
+       30,
+       "1st Inv"
+      ],
+      [
+       "button#p-v-2.p-seg-btn",
+       78,
+       30,
+       "Rootless A"
+      ],
+      [
+       "button#p-v-3.p-seg-btn",
+       77,
+       30,
+       "Rootless B"
+      ],
+      [
+       "button#p-drill-btn.btn.small",
+       132,
+       34,
+       "Drill Random Note"
+      ],
+      [
+       "button#p-oct-shift.btn.quiet",
+       113,
+       34,
+       "Octave: C4\u2013B5"
+      ],
+      [
+       "button#p-rec-btn.btn.quiet",
+       158,
+       34,
+       "Record local audio take"
+      ],
+      [
+       "button.btn.quiet",
+       73,
+       34,
+       "50 BPM"
+      ],
+      [
+       "button#p-rep.btn.small",
+       83,
+       34,
+       "Clean rep"
+      ],
+      [
+       "button#p-miss.btn.quiet",
+       90,
+       34,
+       "Missed one"
+      ]
+     ],
+     "wide": 1440,
+     "high": 18554
+    }
+   }
+  ],
+  "apollo": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.16,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Apollo Temple"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Body \u00b7 health"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Logging streak"
+      ],
+      [
+       "button.pk-cp-pill",
+       11.5,
+       "\u25b6 4-4-4-4 Recovery Breath"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "div.stat-k",
+       10,
+       "Logging Streak"
+      ],
+      [
+       "h2",
+       11,
+       "7-Axis Biometric Radar"
+      ],
+      [
+       "button#aq-copy.btn.quiet",
+       12.5,
+       "Carry Forward Yesterday"
+      ],
+      [
+       "button#aq-water.btn.quiet",
+       12.5,
+       "+2 Cups Water"
+      ],
+      [
+       "button#aq-steps.btn.quiet",
+       12.5,
+       "+2,000 Steps"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Day"
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "Training / food note"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Nothi"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Kairos"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [],
+     "wide": 384,
+     "high": 3620
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.16,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Apollo Temple"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Body \u00b7 health"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Logging streak"
+      ],
+      [
+       "button.pk-cp-pill",
+       11.5,
+       "\u25b6 4-4-4-4 Recovery Breath"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "div.stat-k",
+       10,
+       "Logging Streak"
+      ],
+      [
+       "h2",
+       11,
+       "7-Axis Biometric Radar"
+      ],
+      [
+       "button#aq-copy.btn.quiet",
+       12.5,
+       "Carry Forward Yesterday"
+      ],
+      [
+       "button#aq-water.btn.quiet",
+       12.5,
+       "+2 Cups Water"
+      ],
+      [
+       "button#aq-steps.btn.quiet",
+       12.5,
+       "+2,000 Steps"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Day"
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "Training / food note"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Nothi"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Kairos"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "button.pk-cp-pill",
+       165,
+       30,
+       "\u25b6 4-4-4-4 Recovery Breath"
+      ],
+      [
+       "input.pk-cp-range",
+       1133,
+       40,
+       "Daily training minutes at 4,63"
+      ],
+      [
+       "button#t-today.tab",
+       128,
+       40,
+       "Today & Radar"
+      ],
+      [
+       "button#t-trend.tab",
+       138,
+       40,
+       "Review & Trends"
+      ],
+      [
+       "button#t-data.tab",
+       139,
+       40,
+       "Foods & 40 Labs"
+      ],
+      [
+       "button#t-hist.tab",
+       132,
+       40,
+       "History & Goals"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "button#aq-copy.btn.quiet",
+       168,
+       34,
+       "Carry Forward Yesterday"
+      ],
+      [
+       "button#aq-water.btn.quiet",
+       110,
+       34,
+       "+2 Cups Water"
+      ],
+      [
+       "button#aq-steps.btn.quiet",
+       103,
+       34,
+       "+2,000 Steps"
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 2595
+    }
+   }
+  ],
+  "games": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.15,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Ludus Arcade \u00b7 Games"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Ludus \u00b7 the library, the backlog and the"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "GTA VI unlock"
+      ],
+      [
+       "div.cd-title",
+       12,
+       "GTA VI \u2014 the countdown"
+      ],
+      [
+       "span.cd-live",
+       10.5,
+       "Live countdown"
+      ],
+      [
+       "span.cd-meter-pct",
+       12,
+       "Unlocked"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "Title journal"
+      ],
+      [
+       "p.g-meta",
+       12.5,
+       "16 of 16 shown"
+      ],
+      [
+       "div.g-meta",
+       12.5,
+       "2026-02-06 \u00b7 10 messages"
+      ],
+      [
+       "time",
+       12,
+       "2026-01-17"
+      ],
+      [
+       "span.g-meta",
+       12.5,
+       "\u2014 Cities: Skylines II"
+      ],
+      [
+       "button.btn.small",
+       12.5,
+       "Add"
+      ],
+      [
+       "h2",
+       11,
+       "\"Where Was I?\" Re-Entry Cards, Vector Mi"
+      ],
+      [
+       "button#ga-play.btn.quiet",
+       12.5,
+       "Play"
+      ],
+      [
+       "button#ga-pad.btn.quiet",
+       12.5,
+       "Check Gamepad Drift"
+      ],
+      [
+       "button.pk-ref-btn",
+       12.5,
+       "quote"
+      ],
+      [
+       "a.pk-ref-btn",
+       12.5,
+       "source \u2197"
+      ],
+      [
+       "span.pk-ref-tag",
+       12,
+       "posted 2026-11-10"
+      ],
+      [
+       "span",
+       12,
+       "Dataset: his own words, machine-verified"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Hearth"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "button.btn.quiet",
+       43,
+       44,
+       "All"
+      ],
+      [
+       "button.pk-ref-btn",
+       54,
+       27,
+       "quote"
+      ],
+      [
+       "a.pk-ref-btn",
+       72,
+       27,
+       "source \u2197"
+      ]
+     ],
+     "wide": 384,
+     "high": 18815
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.18,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Ludus Arcade \u00b7 Games"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Ludus \u00b7 the library, the backlog and the"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "GTA VI unlock"
+      ],
+      [
+       "div.cd-title",
+       12,
+       "GTA VI \u2014 the countdown"
+      ],
+      [
+       "span.cd-live",
+       10.5,
+       "Live countdown"
+      ],
+      [
+       "span.cd-meter-pct",
+       12,
+       "Unlocked"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "Title journal"
+      ],
+      [
+       "p.g-meta",
+       12.5,
+       "16 of 16 shown"
+      ],
+      [
+       "div.g-meta",
+       12.5,
+       "2026-02-06 \u00b7 10 messages"
+      ],
+      [
+       "time",
+       12,
+       "2026-01-17"
+      ],
+      [
+       "span.g-meta",
+       12.5,
+       "\u2014 Cities: Skylines II"
+      ],
+      [
+       "button.btn.small",
+       12.5,
+       "Add"
+      ],
+      [
+       "h2",
+       11,
+       "\"Where Was I?\" Re-Entry Cards, Vector Mi"
+      ],
+      [
+       "button#ga-play.btn.quiet",
+       12.5,
+       "Play"
+      ],
+      [
+       "button#ga-pad.btn.quiet",
+       12.5,
+       "Check Gamepad Drift"
+      ],
+      [
+       "button.pk-ref-btn",
+       12.5,
+       "quote"
+      ],
+      [
+       "a.pk-ref-btn",
+       12.5,
+       "source \u2197"
+      ],
+      [
+       "span.pk-ref-tag",
+       12,
+       "posted 2026-11-10"
+      ],
+      [
+       "span",
+       12,
+       "Dataset: his own words, machine-verified"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Hearth"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "button.btn.quiet",
+       571,
+       34,
+       "Title journal"
+      ],
+      [
+       "button#ga-play.btn.quiet",
+       52,
+       34,
+       "Play"
+      ],
+      [
+       "button#ga-pad.btn.quiet",
+       152,
+       34,
+       "Check Gamepad Drift"
+      ],
+      [
+       "button.pk-ref-btn",
+       54,
+       27,
+       "quote"
+      ],
+      [
+       "a.pk-ref-btn",
+       72,
+       27,
+       "source \u2197"
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 9667
+    }
+   }
+  ],
+  "garage": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.53,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Garage"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Garage \u00b7 service, fuel, and paperwork"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Set the odometer"
+      ],
+      [
+       "button.pk-cp-pill.on",
+       11.5,
+       "10ft Deck Boards"
+      ],
+      [
+       "button.pk-cp-pill",
+       11.5,
+       "8ft Dimensional Studs"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "The bay"
+      ],
+      [
+       "span.plate-bay",
+       10.5,
+       "Bay 01 \u00b7 in the bay"
+      ],
+      [
+       "span.plate-power",
+       12.5,
+       "1.6L turbo hybrid \u00b7 227 hp combined"
+      ],
+      [
+       "span.plate-k",
+       10.5,
+       "Length"
+      ],
+      [
+       "div.plate-src",
+       11.5,
+       "Kia factory dimensions \u00b7 severe mountain"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Door-Jamb Spec (PSI)"
+      ],
+      [
+       "span.pill",
+       11,
+       "Above TPMS threshold"
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "Part # / Torque Spec"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "Save Spec"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Nothi"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Icarus"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [],
+     "wide": 384,
+     "high": 3882
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.36,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Garage"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Garage \u00b7 service, fuel, and paperwork"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Set the odometer"
+      ],
+      [
+       "button.pk-cp-pill.on",
+       11.5,
+       "10ft Deck Boards"
+      ],
+      [
+       "button.pk-cp-pill",
+       11.5,
+       "8ft Dimensional Studs"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "The bay"
+      ],
+      [
+       "span.plate-bay",
+       10.5,
+       "Bay 01 \u00b7 in the bay"
+      ],
+      [
+       "span.plate-power",
+       12.5,
+       "1.6L turbo hybrid \u00b7 227 hp combined"
+      ],
+      [
+       "span.plate-k",
+       10.5,
+       "Length"
+      ],
+      [
+       "div.plate-src",
+       11.5,
+       "Kia factory dimensions \u00b7 severe mountain"
+      ],
+      [
+       "span.odo-u",
+       11,
+       "mi on the clock"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Name on this device"
+      ],
+      [
+       "span.stat-k",
+       10,
+       "Estimated fuel \u00b7 84 mi"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "Mark completed"
+      ],
+      [
+       "h2#g-maint-title",
+       11,
+       "Maintenance (Severe Mountain Schedule)"
+      ],
+      [
+       "span.pill",
+       11,
+       "unknown"
+      ],
+      [
+       "span.svc-int",
+       12,
+       "every 5,000 mi / 6 mo"
+      ],
+      [
+       "i",
+       12,
+       "2025 Sorento Hybrid owner's manual p. 10"
+      ],
+      [
+       "button#g-kia-severe.btn.quiet",
+       12.5,
+       "Load Kia severe schedule"
+      ],
+      [
+       "button#g-kia-normal.btn.quiet",
+       12.5,
+       "Load Kia normal schedule"
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "New service"
+      ],
+      [
+       "button.btn.small",
+       12.5,
+       "Track & Sync"
+      ],
+      [
+       "pre#g-dossier-preview",
+       11.5,
+       "VEHICLE MAINTENANCE & COMPLIANCE DOSSIER"
+      ],
+      [
+       "button.pk-ref-btn",
+       12.5,
+       "quote"
+      ],
+      [
+       "a.pk-ref-btn",
+       12.5,
+       "source \u2197"
+      ],
+      [
+       "span.pk-ref-tag",
+       12,
+       "2025 Sorento Hybrid"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Nothi"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Icarus"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "button.pk-cp-pill.on",
+       114,
+       30,
+       "10ft Deck Boards"
+      ],
+      [
+       "button.pk-cp-pill",
+       135,
+       30,
+       "8ft Dimensional Studs"
+      ],
+      [
+       "input.pk-cp-range",
+       1172,
+       40,
+       "Morning mountain garage temper"
+      ],
+      [
+       "button#pk-tab-0.tab",
+       57,
+       40,
+       "Bay"
+      ],
+      [
+       "button#pk-tab-1.tab",
+       169,
+       40,
+       "Odometer & economy"
+      ],
+      [
+       "button#pk-tab-2.tab",
+       88,
+       40,
+       "Trip cost"
+      ],
+      [
+       "button#pk-tab-3.tab",
+       181,
+       40,
+       "Factory Recalls & Win\u2026"
+      ],
+      [
+       "button#pk-tab-4.tab",
+       191,
+       40,
+       "Maintenance (Severe M\u2026"
+      ],
+      [
+       "button#pk-tab-5.tab",
+       116,
+       40,
+       "Log a service"
+      ],
+      [
+       "button#pk-tab-6.tab",
+       180,
+       40,
+       "Fuel Log (Optional Mo\u2026"
+      ],
+      [
+       "button#pk-tab-7.tab",
+       195,
+       40,
+       "CA DMV, Insurance & W\u2026"
+      ],
+      [
+       "button#pk-tab-8.tab",
+       124,
+       40,
+       "Resale dossier"
+      ],
+      [
+       "button#pk-tab-9.tab",
+       170,
+       40,
+       "Tires and chains for\u2026"
+      ],
+      [
+       "button#pk-tab-10.tab",
+       95,
+       40,
+       "Car seats"
+      ],
+      [
+       "button#pk-tab-11.tab",
+       153,
+       40,
+       "Riding in California"
+      ],
+      [
+       "button#pk-tab-12.tab",
+       129,
+       40,
+       "Sorento Hybrid"
+      ],
+      [
+       "button#pk-tab-13.tab",
+       187,
+       40,
+       "Cold weather and wint\u2026"
+      ],
+      [
+       "button#pk-tab-14.tab",
+       166,
+       40,
+       "Fluids and capacities"
+      ],
+      [
+       "button#pk-tab-15.tab",
+       181,
+       40,
+       "Warning & Indicator L\u2026"
+      ],
+      [
+       "button#pk-tab-16.tab",
+       177,
+       40,
+       "Mileage baseline and\u2026"
+      ],
+      [
+       "button#pk-tab-17.tab",
+       190,
+       40,
+       "From the owner's manu\u2026"
+      ],
+      [
+       "button#pk-tab-18.tab",
+       136,
+       40,
+       "Service bulletins"
+      ],
+      [
+       "button#pk-tab-19.tab",
+       177,
+       40,
+       "Tires and chain contr\u2026"
+      ],
+      [
+       "button#pk-tab-20.tab",
+       185,
+       40,
+       "What California charg\u2026"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "a.stat-s",
+       61,
+       18,
+       "NHTSA \u2197"
+      ],
+      [
+       "button.btn.quiet",
+       120,
+       34,
+       "Mark completed"
+      ],
+      [
+       "input#g-chains-carried",
+       24,
+       24,
+       ""
+      ],
+      [
+       "summary",
+       1186,
+       24,
+       "Chain-control rules (10) & Tej"
+      ],
+      [
+       "button#g-kia-severe.btn.quiet",
+       168,
+       34,
+       "Load Kia severe schedule"
+      ],
+      [
+       "button#g-kia-normal.btn.quiet",
+       171,
+       34,
+       "Load Kia normal schedule"
+      ],
+      [
+       "input",
+       24,
+       24,
+       ""
+      ],
+      [
+       "button.btn.small",
+       182,
+       34,
+       "Track & Sync"
+      ],
+      [
+       "button.chip.on",
+       37,
+       28,
+       "All"
+      ],
+      [
+       "button.chip",
+       110,
+       28,
+       "Sorento Hybrid"
+      ],
+      [
+       "button.pk-ref-btn",
+       54,
+       27,
+       "quote"
+      ]
+     ],
+     "wide": 1440,
+     "high": 27654
+    }
+   }
+  ],
+  "selling": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.19,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Marketplace"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Marketplace \u00b7 Agora district \u00b7 shipping "
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "In the pipeline"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "The $20,000 Payoff \u2014 Draft Pipeline"
+      ],
+      [
+       "span.stat-k",
+       10,
+       "Still to go after this batch"
+      ],
+      [
+       "span",
+       11.5,
+       "$0"
+      ],
+      [
+       "span.mlt-state",
+       10.5,
+       "BLOCKED"
+      ],
+      [
+       "b",
+       11,
+       "Blocker"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Ask Price"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Nothi"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Argus"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [],
+     "wide": 384,
+     "high": 3884
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.2,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Marketplace"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Marketplace \u00b7 Agora district \u00b7 shipping "
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "In the pipeline"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "The $20,000 Payoff \u2014 Draft Pipeline"
+      ],
+      [
+       "span.stat-k",
+       10,
+       "Still to go after this batch"
+      ],
+      [
+       "span",
+       11.5,
+       "$0"
+      ],
+      [
+       "span.mlt-state",
+       10.5,
+       "BLOCKED"
+      ],
+      [
+       "b",
+       11,
+       "Blocker"
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "Title"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Batch"
+      ],
+      [
+       "button#s-copy-btn.btn.small",
+       12.5,
+       "Copy Listing Text"
+      ],
+      [
+       "button.btn.small",
+       12.5,
+       "Save supply"
+      ],
+      [
+       "span.stage.st-staged",
+       11,
+       "staged"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "FB Copy"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Nothi"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Argus"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "input.pk-cp-range",
+       1172,
+       40,
+       "Listing sale price"
+      ],
+      [
+       "button#pk-tab-0.tab",
+       137,
+       40,
+       "$20,000 Payoff"
+      ],
+      [
+       "button#pk-tab-1.tab",
+       124,
+       40,
+       "Pipeline Totals"
+      ],
+      [
+       "button#pk-tab-2.tab",
+       181,
+       40,
+       "Predicted vs Actual D\u2026"
+      ],
+      [
+       "button#pk-tab-3.tab",
+       177,
+       40,
+       "7-Day Stale Relist Ra\u2026"
+      ],
+      [
+       "button#pk-tab-4.tab",
+       120,
+       40,
+       "Stage an Item"
+      ],
+      [
+       "button#pk-tab-5.tab",
+       189,
+       40,
+       "FB Marketplace \"Shipp\u2026"
+      ],
+      [
+       "button#pk-tab-6.tab",
+       159,
+       40,
+       "Batch Net Summary"
+      ],
+      [
+       "button#pk-tab-7.tab",
+       182,
+       40,
+       "Shipping Supplies Low\u2026"
+      ],
+      [
+       "button#pk-tab-8.tab",
+       146,
+       40,
+       "Inventory Pipeline"
+      ],
+      [
+       "button#pk-tab-9.tab",
+       185,
+       40,
+       "When an occasional se\u2026"
+      ],
+      [
+       "button#pk-tab-10.tab",
+       115,
+       40,
+       "Grading fees"
+      ],
+      [
+       "button#pk-tab-11.tab",
+       113,
+       40,
+       "Mailing coins"
+      ],
+      [
+       "button#pk-tab-12.tab",
+       152,
+       40,
+       "Selling bullion back"
+      ],
+      [
+       "button#pk-tab-13.tab",
+       168,
+       40,
+       "California sales tax\u2026"
+      ],
+      [
+       "button#pk-tab-14.tab",
+       180,
+       40,
+       "2026 shipping and sel\u2026"
+      ],
+      [
+       "button#pk-tab-15.tab",
+       175,
+       40,
+       "EBay's 2026 final val\u2026"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "button#s-copy-btn.btn.small",
+       124,
+       34,
+       "Copy Listing Text"
+      ],
+      [
+       "button.btn.small",
+       182,
+       34,
+       "Save supply"
+      ],
+      [
+       "button.btn.quiet",
+       75,
+       34,
+       "FB Copy"
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 33131
+    }
+   }
+  ],
+  "observatory": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.15,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Observatory"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Observatory \u00b7 signals, with sources"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Subjects watched"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "The Dome \u00b7 Canon"
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "Forecast Claim"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Confidence (pct)"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "Log Forecast"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Expor"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Foundry"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [],
+     "wide": 384,
+     "high": 2466
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.16,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Observatory"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Observatory \u00b7 signals, with sources"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Subjects watched"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "The Dome \u00b7 Canon"
+      ],
+      [
+       "span.o-mag-k",
+       10,
+       "ideas"
+      ],
+      [
+       "span.o-quote-k",
+       10,
+       "Strongest thread"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "Drop"
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "Add a subject"
+      ],
+      [
+       "span",
+       11,
+       "Live sky \u2014 external feed"
+      ],
+      [
+       "span.o-live-src",
+       11,
+       "hn.algolia.com"
+      ],
+      [
+       "button.btn.small",
+       12.5,
+       "All"
+      ],
+      [
+       "label.f",
+       10.5,
+       "SubjectAIinventionautomationpolicysociet"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Expor"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Foundry"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "input.pk-cp-range",
+       1172,
+       40,
+       "Prior probability percentage"
+      ],
+      [
+       "button#pk-tab-0.tab",
+       119,
+       40,
+       "Dome \u00b7 Canon"
+      ],
+      [
+       "button#pk-tab-1.tab",
+       180,
+       40,
+       "Subjects \u00b7 Canon read\u2026"
+      ],
+      [
+       "button#pk-tab-2.tab",
+       138,
+       40,
+       "Live Sky \u00b7 Signals"
+      ],
+      [
+       "button#pk-tab-3.tab",
+       118,
+       40,
+       "Observations"
+      ],
+      [
+       "button#pk-tab-4.tab",
+       169,
+       40,
+       "Five official account\u2026"
+      ],
+      [
+       "button#pk-tab-5.tab",
+       179,
+       40,
+       "Each subject's schedu\u2026"
+      ],
+      [
+       "button#pk-tab-6.tab",
+       182,
+       40,
+       "40 terms across the 8\u2026"
+      ],
+      [
+       "button#pk-tab-7.tab",
+       181,
+       40,
+       "15 developments of th\u2026"
+      ],
+      [
+       "button#pk-tab-8.tab",
+       146,
+       40,
+       "Each feed's terms"
+      ],
+      [
+       "button#pk-tab-9.tab",
+       170,
+       40,
+       "Official feeds for ev\u2026"
+      ],
+      [
+       "button#pk-tab-10.tab",
+       178,
+       40,
+       "Official data endpoin\u2026"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "button.btn.quiet",
+       56,
+       34,
+       "Drop"
+      ],
+      [
+       "button.btn.small",
+       43,
+       34,
+       "All"
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 18100
+    }
+   }
+  ],
+  "aether": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.16,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Aether \u00b7 Atmospheric & Field Lab"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Aether \u00b7 field lab"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "400W solar yield/d"
+      ],
+      [
+       "p.kicker",
+       12,
+       "Shared living world \u00b7 read-only input"
+      ],
+      [
+       "h2#ae-world-heading",
+       11,
+       "Atmospheric source"
+      ],
+      [
+       "button.pk-cp-pill.on",
+       11.5,
+       "\u2197 Broadcast Telemetry to Hub"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "Light today"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "Check against USNO"
+      ],
+      [
+       "span.ae-tick",
+       11,
+       "6:59 am"
+      ],
+      [
+       "label.f",
+       10.5,
+       "SeasonWinter (Dec\u2013Feb) \u00b7 4.2hSpring (Mar"
+      ],
+      [
+       "span.stat-s",
+       9,
+       "Solar Yield (5.5h peak sun)"
+      ],
+      [
+       "span.stat-s",
+       11.5,
+       "Daylight 11h 10m \u00b7 snow line ~7400 ft"
+      ],
+      [
+       "span.pill.warn",
+       10.5,
+       "Deficit"
+      ],
+      [
+       "span.ae-tag",
+       9,
+       "ESSENTIAL"
+      ],
+      [
+       "span.pill",
+       10.5,
+       "770 Wh"
+      ],
+      [
+       "th",
+       11,
+       "Month"
+      ],
+      [
+       "span",
+       12,
+       "Telemetry and energy budgets stay in thi"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "All pillars"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Sylade"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "input",
+       24,
+       24,
+       ""
+      ]
+     ],
+     "wide": 384,
+     "high": 6344
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.18,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Aether \u00b7 Atmospheric & Field Lab"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Aether \u00b7 field lab"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "400W solar yield/d"
+      ],
+      [
+       "p.kicker",
+       12,
+       "Shared living world \u00b7 read-only input"
+      ],
+      [
+       "h2#ae-world-heading",
+       11,
+       "Atmospheric source"
+      ],
+      [
+       "button.pk-cp-pill.on",
+       11.5,
+       "\u2197 Broadcast Telemetry to Hub"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "Light today"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "Check against USNO"
+      ],
+      [
+       "span.ae-tick",
+       11,
+       "6:59 am"
+      ],
+      [
+       "label.f",
+       10.5,
+       "SeasonWinter (Dec\u2013Feb) \u00b7 4.2hSpring (Mar"
+      ],
+      [
+       "span.stat-s",
+       10,
+       "Solar Yield (5.5h peak sun)"
+      ],
+      [
+       "span.stat-s",
+       12.5,
+       "Daylight 11h 10m \u00b7 snow line ~7400 ft"
+      ],
+      [
+       "span.pill.warn",
+       10.5,
+       "Deficit"
+      ],
+      [
+       "span.ae-tag",
+       9,
+       "ESSENTIAL"
+      ],
+      [
+       "span.pill",
+       10.5,
+       "770 Wh"
+      ],
+      [
+       "th",
+       11,
+       "Month"
+      ],
+      [
+       "span",
+       12,
+       "Telemetry and energy budgets stay in thi"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "All pillars"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Sylade"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "button.pk-cp-pill.on",
+       181,
+       30,
+       "\u2197 Broadcast Telemetry to Hub"
+      ],
+      [
+       "input.pk-cp-range",
+       1172,
+       40,
+       "Solar array rated Watts"
+      ],
+      [
+       "button.tab",
+       146,
+       40,
+       "Solar & Autonomy"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "button.btn.quiet",
+       145,
+       34,
+       "Check against USNO"
+      ],
+      [
+       "input",
+       24,
+       24,
+       ""
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 4427
+    }
+   }
+  ],
+  "kairos": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.14,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Kairos Meridian"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Time \u00b7 the day"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Christmas Day"
+      ],
+      [
+       "button.pk-cp-pill",
+       11.5,
+       "\u25b6 Focus Brown Noise"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "p.chrono-eyebrow",
+       11,
+       "Now \u00b7 Monday"
+      ],
+      [
+       "span#k-hero-dow",
+       11,
+       "Monday"
+      ],
+      [
+       "p#k-hero-iso.chrono-iso",
+       12,
+       "2026-12-21"
+      ],
+      [
+       "p.chrono-next-eyebrow",
+       11,
+       "Next deadline"
+      ],
+      [
+       "p.chrono-next-meta",
+       11.5,
+       "2026-12-25 \u00b7 federal holiday"
+      ],
+      [
+       "h2",
+       11,
+       "Natural-Language Quick Add"
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "Type naturally"
+      ],
+      [
+       "span#k-today-label",
+       11,
+       "2026-12-21"
+      ],
+      [
+       "label.f",
+       10.5,
+       "ProtocolPomodoro Technique (25/5)52/17 R"
+      ],
+      [
+       "span",
+       10,
+       "WORK 25M"
+      ],
+      [
+       "button#k-start-method.btn.small",
+       12.5,
+       "Start Method"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "25m"
+      ],
+      [
+       "button#f-stop.btn.quiet",
+       12.5,
+       "Stop"
+      ],
+      [
+       "button#ki-export.btn.small",
+       12.5,
+       "Download .ics of my events"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Nothi"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Desk"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [],
+     "wide": 384,
+     "high": 3643
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.17,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Kairos Meridian"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Time \u00b7 the day"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Christmas Day"
+      ],
+      [
+       "button.pk-cp-pill",
+       11.5,
+       "\u25b6 Focus Brown Noise"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "p.chrono-eyebrow",
+       11,
+       "Now \u00b7 Monday"
+      ],
+      [
+       "span#k-hero-dow",
+       11,
+       "Monday"
+      ],
+      [
+       "p#k-hero-iso.chrono-iso",
+       12,
+       "2026-12-21"
+      ],
+      [
+       "p.chrono-next-eyebrow",
+       11,
+       "Next deadline"
+      ],
+      [
+       "p.chrono-next-meta",
+       11.5,
+       "2026-12-25 \u00b7 federal holiday"
+      ],
+      [
+       "h2",
+       11,
+       "Natural-Language Quick Add"
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "Type naturally"
+      ],
+      [
+       "span#k-today-label",
+       11,
+       "2026-12-21"
+      ],
+      [
+       "label.f",
+       10.5,
+       "ProtocolPomodoro Technique (25/5)52/17 R"
+      ],
+      [
+       "span",
+       10,
+       "WORK 25M"
+      ],
+      [
+       "button#k-start-method.btn.small",
+       12.5,
+       "Start Method"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "25m"
+      ],
+      [
+       "button#f-stop.btn.quiet",
+       12.5,
+       "Stop"
+      ],
+      [
+       "button#ki-export.btn.small",
+       12.5,
+       "Download .ics of my events"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Nothi"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Desk"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "button.pk-cp-pill",
+       130,
+       30,
+       "\u25b6 Focus Brown Noise"
+      ],
+      [
+       "button#t-now.tab",
+       112,
+       40,
+       "Now & Focus"
+      ],
+      [
+       "button#t-risk.tab",
+       134,
+       40,
+       "Collisions & Risk"
+      ],
+      [
+       "button#t-week.tab",
+       67,
+       40,
+       "Week"
+      ],
+      [
+       "button#t-due.tab",
+       130,
+       40,
+       "Every Deadline"
+      ],
+      [
+       "button#t-add.tab",
+       99,
+       40,
+       "Add Event"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "button#k-start-method.btn.small",
+       104,
+       34,
+       "Start Method"
+      ],
+      [
+       "button.btn.quiet",
+       53,
+       34,
+       "25m"
+      ],
+      [
+       "button#f-stop.btn.quiet",
+       54,
+       34,
+       "Stop"
+      ],
+      [
+       "button#ki-export.btn.small",
+       180,
+       34,
+       "Download .ics of my events"
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 2906
+    }
+   }
+  ],
+  "hermes": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.14,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Hermes Post"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Mail \u00b7 triage & defense"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Waiting on you"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "span.dp-l",
+       11,
+       "The Desk"
+      ],
+      [
+       "span.dp-r",
+       12,
+       "0 open \u00b7 0 dated"
+      ],
+      [
+       "div.stat-k",
+       10,
+       "Needs an answer"
+      ],
+      [
+       "h2",
+       11,
+       "Dispatch \u2014 due next"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Nothi"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Piano"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [],
+     "wide": 384,
+     "high": 3146
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.16,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Hermes Post"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Mail \u00b7 triage & defense"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Waiting on you"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "span.dp-l",
+       11,
+       "The Desk"
+      ],
+      [
+       "span.dp-r",
+       12,
+       "0 open \u00b7 0 dated"
+      ],
+      [
+       "div.stat-k",
+       10,
+       "Needs an answer"
+      ],
+      [
+       "h2",
+       11,
+       "Dispatch \u2014 due next"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Nothi"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Piano"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "button#t-board.tab",
+       72,
+       40,
+       "Board"
+      ],
+      [
+       "button#t-add.tab",
+       136,
+       40,
+       "Add & Classifier"
+      ],
+      [
+       "button#t-search.tab",
+       130,
+       40,
+       "Search & Lanes"
+      ],
+      [
+       "button#t-lures.tab",
+       123,
+       40,
+       "Phishing Lures"
+      ],
+      [
+       "button#t-sylade.tab",
+       125,
+       40,
+       "Done & Sylade"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 2380
+    }
+   }
+  ],
+  "argus": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.15,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Argus Album"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Photos \u00b7 Forensics \u00b7 Numismatic Optical "
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Local album photos"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "div.stat-k",
+       10,
+       "Photos"
+      ],
+      [
+       "h2",
+       11,
+       "Look through \u00b7 Pair \u00b7 Dedup"
+      ],
+      [
+       "button#g-dup-toggle.btn.quiet",
+       12.5,
+       "Filter duplicates only (0)"
+      ],
+      [
+       "span",
+       12,
+       "Every pixel & EXIF check runs locally in"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Hermes"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "button.chip.on",
+       89,
+       28,
+       "Every pillar"
+      ]
+     ],
+     "wide": 384,
+     "high": 2579
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.17,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Argus Album"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Photos \u00b7 Forensics \u00b7 Numismatic Optical "
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Local album photos"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "div.stat-k",
+       10,
+       "Photos"
+      ],
+      [
+       "h2",
+       11,
+       "Look through \u00b7 Pair \u00b7 Dedup"
+      ],
+      [
+       "button#g-dup-toggle.btn.quiet",
+       12.5,
+       "Filter duplicates only (0)"
+      ],
+      [
+       "span",
+       12,
+       "Every pixel & EXIF check runs locally in"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Hermes"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "button#t-all.tab",
+       142,
+       40,
+       "Album & Clusters"
+      ],
+      [
+       "button#t-corpus.tab",
+       124,
+       40,
+       "Corpus Binder"
+      ],
+      [
+       "button#t-add.tab",
+       123,
+       40,
+       "Ingest & Scrub"
+      ],
+      [
+       "button#t-exif.tab",
+       124,
+       40,
+       "EXIF Forensics"
+      ],
+      [
+       "button#t-coin.tab",
+       139,
+       40,
+       "Coin 20-Rule QC"
+      ],
+      [
+       "button#t-cmp.tab",
+       140,
+       40,
+       "Hearth Compare"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "button.chip.on",
+       89,
+       28,
+       "Every pillar"
+      ],
+      [
+       "button#g-dup-toggle.btn.quiet",
+       162,
+       34,
+       "Filter duplicates only (0)"
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 2281
+    }
+   }
+  ],
+  "polis": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.11,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Polis \u00b7 Civic & Legal Watch"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Polis \u00b7 Kern County \u00b7 California"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Public agencies indexed"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "Add Permit, Rule or Consumer Watch"
+      ],
+      [
+       "label.f",
+       10.5,
+       "JurisdictionLocalCountyStateFederal"
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "Title"
+      ],
+      [
+       "span.po-lab",
+       10.5,
+       "On the docket"
+      ],
+      [
+       "span.pill.hot",
+       11,
+       "action-needed"
+      ],
+      [
+       "a.btn.quiet",
+       12.5,
+       "Chronology"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "Cycle State"
+      ],
+      [
+       "span.pill",
+       11,
+       "watching"
+      ],
+      [
+       "span.pill.soon",
+       11,
+       "0% ready (0/7)"
+      ],
+      [
+       "span",
+       12,
+       "Your watchlists and ballot research note"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "All pillars"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Aether"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "input",
+       24,
+       24,
+       ""
+      ]
+     ],
+     "wide": 384,
+     "high": 4169
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.12,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Polis \u00b7 Civic & Legal Watch"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Polis \u00b7 Kern County \u00b7 California"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Public agencies indexed"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "Add Permit, Rule or Consumer Watch"
+      ],
+      [
+       "label.f",
+       10.5,
+       "JurisdictionLocalCountyStateFederal"
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "Title"
+      ],
+      [
+       "span.po-lab",
+       10.5,
+       "On the docket"
+      ],
+      [
+       "span.pill.hot",
+       11,
+       "action-needed"
+      ],
+      [
+       "a.btn.quiet",
+       12.5,
+       "Chronology"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "Cycle State"
+      ],
+      [
+       "span.pill",
+       11,
+       "watching"
+      ],
+      [
+       "span.pill.soon",
+       11,
+       "0% ready (0/7)"
+      ],
+      [
+       "span",
+       12,
+       "Your watchlists and ballot research note"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "All pillars"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Aether"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "button.tab",
+       194,
+       40,
+       "Ordinances & Protections"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "a.btn.quiet",
+       93,
+       34,
+       "Chronology"
+      ],
+      [
+       "button.btn.quiet",
+       93,
+       34,
+       "Cycle State"
+      ],
+      [
+       "input",
+       24,
+       24,
+       ""
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 2762
+    }
+   }
+  ],
+  "records": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.18,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Records \u00b7 Paper Killer"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Records \u00b7 every paper, accounted for"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Documents kept"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "Action Docket \u2014 Urgent Shield & 30-Day R"
+      ],
+      [
+       "span.plate-k",
+       10.5,
+       "On file"
+      ],
+      [
+       "span",
+       12,
+       "Metadata and optional file fingerprints "
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Bastion"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [],
+     "wide": 384,
+     "high": 2251
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.18,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Records \u00b7 Paper Killer"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Records \u00b7 every paper, accounted for"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Documents kept"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "Action Docket \u2014 Urgent Shield & 30-Day R"
+      ],
+      [
+       "span.plate-k",
+       10.5,
+       "On file"
+      ],
+      [
+       "button#r-export-shield.btn.quiet",
+       12.5,
+       "Export Shield Summary"
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "Search title, serial, issuer, location, "
+      ],
+      [
+       "div#r-count.stat-s",
+       12,
+       "Showing 0 of 0 registered documents."
+      ],
+      [
+       "label.f",
+       10.5,
+       "Categoryschoolwarrantyvehiclehomefinanci"
+      ],
+      [
+       "span.pill",
+       11,
+       "12 / 12"
+      ],
+      [
+       "button.pk-ref-btn",
+       12.5,
+       "more"
+      ],
+      [
+       "a.pk-ref-btn",
+       12.5,
+       "source \u2197"
+      ],
+      [
+       "span.pk-ref-tag",
+       12,
+       "instructions 2026"
+      ],
+      [
+       "span",
+       12,
+       "Metadata and optional file fingerprints "
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Bastion"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "button#pk-tab-0.tab",
+       121,
+       40,
+       "Action Docket"
+      ],
+      [
+       "button#pk-tab-1.tab",
+       186,
+       40,
+       "2026 Templates & Shie\u2026"
+      ],
+      [
+       "button#pk-tab-2.tab",
+       104,
+       40,
+       "Vault Index"
+      ],
+      [
+       "button#pk-tab-3.tab",
+       99,
+       40,
+       "New Entry"
+      ],
+      [
+       "button#pk-tab-4.tab",
+       85,
+       40,
+       "Register"
+      ],
+      [
+       "button#pk-tab-5.tab",
+       183,
+       40,
+       "Kern County property\u2026"
+      ],
+      [
+       "button#pk-tab-6.tab",
+       184,
+       40,
+       "Smog check and regist\u2026"
+      ],
+      [
+       "button#pk-tab-7.tab",
+       181,
+       40,
+       "REAL ID and Californi\u2026"
+      ],
+      [
+       "button#pk-tab-8.tab",
+       169,
+       40,
+       "Social Security card\u2026"
+      ],
+      [
+       "button#pk-tab-9.tab",
+       173,
+       40,
+       "Kern County Recorder"
+      ],
+      [
+       "button#pk-tab-10.tab",
+       183,
+       40,
+       "Kern County property\u2026"
+      ],
+      [
+       "button#pk-tab-11.tab",
+       180,
+       40,
+       "Passport renewal rules"
+      ],
+      [
+       "button#pk-tab-12.tab",
+       179,
+       40,
+       "Moving from Texas to\u2026"
+      ],
+      [
+       "button#pk-tab-13.tab",
+       193,
+       40,
+       "California DMV renewa\u2026"
+      ],
+      [
+       "button#pk-tab-14.tab",
+       181,
+       40,
+       "Tax forms on their wa\u2026"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "button.btn.quiet",
+       220,
+       34,
+       "+ IRS Federal Return / Extensi"
+      ],
+      [
+       "button#r-export-shield.btn.quiet",
+       158,
+       34,
+       "Export Shield Summary"
+      ],
+      [
+       "button.chip.on",
+       37,
+       28,
+       "All"
+      ],
+      [
+       "button.chip",
+       71,
+       28,
+       "Due Feb"
+      ],
+      [
+       "button.pk-ref-btn",
+       52,
+       27,
+       "more"
+      ],
+      [
+       "a.pk-ref-btn",
+       72,
+       27,
+       "source \u2197"
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 19255
+    }
+   }
+  ],
+  "icarus": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.13,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Icarus Stake"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "High risk \u00b7 journal"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Win rate, 0 closed"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "div.stat-k",
+       10,
+       "Net result (closed trades)"
+      ],
+      [
+       "button#i-bench.btn.quiet",
+       12.5,
+       "Load 20-Trade Benchmark"
+      ],
+      [
+       "h2",
+       11,
+       "Discipline delta"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Nothi"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Marketplace"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [],
+     "wide": 384,
+     "high": 3194
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.16,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Icarus Stake"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "High risk \u00b7 journal"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Win rate, 0 closed"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "div.stat-k",
+       10,
+       "Net result (closed trades)"
+      ],
+      [
+       "button#i-bench.btn.quiet",
+       12.5,
+       "Load 20-Trade Benchmark"
+      ],
+      [
+       "h2",
+       11,
+       "Discipline delta"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Nothi"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Marketplace"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "input.pk-cp-range",
+       1172,
+       40,
+       "Historical journal win rate"
+      ],
+      [
+       "button#t-sum.tab",
+       93,
+       40,
+       "Summary"
+      ],
+      [
+       "button#t-log.tab",
+       97,
+       40,
+       "Log Trade"
+      ],
+      [
+       "button#t-rules.tab",
+       111,
+       40,
+       "Rules & Cost"
+      ],
+      [
+       "button#t-ruin.tab",
+       105,
+       40,
+       "Risk of Ruin"
+      ],
+      [
+       "button#t-market.tab",
+       128,
+       40,
+       "Ledger & NYSE"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "button#i-bench.btn.quiet",
+       179,
+       34,
+       "Load 20-Trade Benchmark"
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 2605
+    }
+   }
+  ],
+  "quartermaster": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.15,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Quartermaster \u00b7 Supply & Valley Runs"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Quartermaster \u00b7 mountain logistics & par"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Queued Stops"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "Mountain Dispatch & Stop Queue"
+      ],
+      [
+       "span.stat-k",
+       10,
+       "Open Pickup Stops"
+      ],
+      [
+       "button#qm-copy-aisle.btn.quiet",
+       12.5,
+       "Copy Aisle-Sorted Run Sheet"
+      ],
+      [
+       "div.stat-k",
+       10,
+       "Sorento Fit \u00b7 ROOF RACK OR DELIVERY"
+      ],
+      [
+       "span",
+       12,
+       "Your supply ledger and valley-run queue "
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Aegis"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [],
+     "wide": 384,
+     "high": 4413
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.13,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Quartermaster \u00b7 Supply & Valley Runs"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Quartermaster \u00b7 mountain logistics & par"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Queued Stops"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "Mountain Dispatch & Stop Queue"
+      ],
+      [
+       "span.stat-k",
+       10,
+       "Open Pickup Stops"
+      ],
+      [
+       "button#qm-copy-aisle.btn.quiet",
+       12.5,
+       "Copy Aisle-Sorted Run Sheet"
+      ],
+      [
+       "div.stat-k",
+       10,
+       "Sorento Fit \u00b7 ROOF RACK OR DELIVERY"
+      ],
+      [
+       "span",
+       12,
+       "Your supply ledger and valley-run queue "
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Aegis"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "button#t-runs.tab",
+       151,
+       40,
+       "Valley Run Bundler"
+      ],
+      [
+       "button#t-calc.tab",
+       157,
+       40,
+       "Drive vs. Ship Math"
+      ],
+      [
+       "button#t-stock.tab",
+       133,
+       40,
+       "Par-Level Stock"
+      ],
+      [
+       "button#t-sync.tab",
+       153,
+       40,
+       "Cross-Pillar Intake"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "button#qm-copy-aisle.btn.quiet",
+       191,
+       34,
+       "Copy Aisle-Sorted Run Sheet"
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 2887
+    }
+   }
+  ],
+  "atlas": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.14,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Atlas \u00b7 Work & Pay"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Atlas \u00b7 the work that carries the rest"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Next pay: set the schedule"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "The next pay"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Current PTO (hrs)"
+      ],
+      [
+       "span",
+       12,
+       "Your pay stays in this browser. Only the"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Continuity"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [],
+     "wide": 384,
+     "high": 2292
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.14,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Atlas \u00b7 Work & Pay"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Atlas \u00b7 the work that carries the rest"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Next pay: set the schedule"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "The next pay"
+      ],
+      [
+       "label.f",
+       10.5,
+       "How oftenEvery weekEvery two weeksTwice "
+      ],
+      [
+       "span.a-k",
+       11,
+       "Stubs this year"
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "What"
+      ],
+      [
+       "a.btn.quiet",
+       12.5,
+       "Midas \u2192"
+      ],
+      [
+       "span",
+       12,
+       "Your pay stays in this browser. Only the"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Continuity"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "input.pk-cp-range",
+       1172,
+       40,
+       "Planned vacation days over nex"
+      ],
+      [
+       "button#pk-tab-0.tab",
+       90,
+       40,
+       "Next pay"
+      ],
+      [
+       "button#pk-tab-1.tab",
+       115,
+       40,
+       "Pay schedule"
+      ],
+      [
+       "button#pk-tab-2.tab",
+       95,
+       40,
+       "Pay stubs"
+      ],
+      [
+       "button#pk-tab-3.tab",
+       85,
+       40,
+       "Time off"
+      ],
+      [
+       "button#pk-tab-4.tab",
+       106,
+       40,
+       "Work dates"
+      ],
+      [
+       "button#pk-tab-5.tab",
+       177,
+       40,
+       "What the other pillar\u2026"
+      ],
+      [
+       "button#pk-tab-6.tab",
+       180,
+       40,
+       "California SDI and Pa\u2026"
+      ],
+      [
+       "button#pk-tab-7.tab",
+       181,
+       40,
+       "2027 401(k), 403(b) a\u2026"
+      ],
+      [
+       "button#pk-tab-8.tab",
+       190,
+       40,
+       "California unemployme\u2026"
+      ],
+      [
+       "button#pk-tab-9.tab",
+       189,
+       40,
+       "2027 withholding numb\u2026"
+      ],
+      [
+       "button#pk-tab-10.tab",
+       181,
+       40,
+       "Payroll numbers for 2\u2026"
+      ],
+      [
+       "button#pk-tab-11.tab",
+       170,
+       40,
+       "California pay rules\u2026"
+      ],
+      [
+       "button#pk-tab-12.tab",
+       184,
+       40,
+       "Employee's 2027 tax c\u2026"
+      ],
+      [
+       "button#pk-tab-13.tab",
+       183,
+       40,
+       "Federal Reserve bank\u2026"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "a.btn.quiet",
+       77,
+       34,
+       "Midas \u2192"
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 17674
+    }
+   }
+  ],
+  "bastion": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.18,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Bastion \u00b7 Mountain Prep"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Bastion \u00b7 mountain prep"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Ready, all scenarios"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "Local Risk Profile (CAZ336 / CAZ597)"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Stored Water (gal)"
+      ],
+      [
+       "span.pill",
+       11,
+       "Water: 7.3 days"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Weath"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Odyssey"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a.stat-s",
+       58,
+       20,
+       "sign up \u2197"
+      ]
+     ],
+     "wide": 384,
+     "high": 3460
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.2,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Bastion \u00b7 Mountain Prep"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Bastion \u00b7 mountain prep"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Ready, all scenarios"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       12.5,
+       "Storm watch"
+      ],
+      [
+       "button#b-season-btn.btn.quiet",
+       12.5,
+       "Mode: Winter (Snow / Freeze)"
+      ],
+      [
+       "h2",
+       11,
+       "Local Risk Profile (CAZ336 / CAZ597)"
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "Name"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Categorywaterfoodshelterwarmthpowerlight"
+      ],
+      [
+       "span.board-state",
+       11,
+       "not checked"
+      ],
+      [
+       "span.board-count",
+       12,
+       "0 / 12 checked"
+      ],
+      [
+       "span.pill.soon",
+       11,
+       "winter priority"
+      ],
+      [
+       "span.pill",
+       11,
+       "9 / 9"
+      ],
+      [
+       "text",
+       9,
+       "10"
+      ],
+      [
+       "text",
+       10.5,
+       "Pine Mountain Club"
+      ],
+      [
+       "text",
+       10,
+       "Bakersfield"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Weath"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code and homework"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Odyssey"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "input.pk-cp-range",
+       1172,
+       40,
+       "Battery bank capacity in Watt-"
+      ],
+      [
+       "button#pk-tab-0.tab",
+       169,
+       40,
+       "Local Risk Profile (C\u2026"
+      ],
+      [
+       "button#pk-tab-1.tab",
+       178,
+       40,
+       "Inventory & 25 lb Go-\u2026"
+      ],
+      [
+       "button#pk-tab-2.tab",
+       110,
+       40,
+       "Add an item"
+      ],
+      [
+       "button#pk-tab-3.tab",
+       153,
+       40,
+       "Paste-import a list"
+      ],
+      [
+       "button#pk-tab-4.tab",
+       168,
+       40,
+       "Scenario checklists \u00b7\u2026"
+      ],
+      [
+       "button#pk-tab-5.tab",
+       137,
+       40,
+       "NWS alert types"
+      ],
+      [
+       "button#pk-tab-6.tab",
+       144,
+       40,
+       "Generator safety"
+      ],
+      [
+       "button#pk-tab-7.tab",
+       168,
+       40,
+       "Pets in an evacuation"
+      ],
+      [
+       "button#pk-tab-8.tab",
+       172,
+       40,
+       "Storing and treating\u2026"
+      ],
+      [
+       "button#pk-tab-9.tab",
+       177,
+       40,
+       "Closures on the ways\u2026"
+      ],
+      [
+       "button#pk-tab-10.tab",
+       176,
+       40,
+       "Evacuation zones for\u2026"
+      ],
+      [
+       "button#pk-tab-11.tab",
+       173,
+       40,
+       "Storing generator fuel"
+      ],
+      [
+       "button#pk-tab-12.tab",
+       169,
+       40,
+       "Kit for four, item by\u2026"
+      ],
+      [
+       "button#pk-tab-13.tab",
+       159,
+       40,
+       "Official checklists,\u2026"
+      ],
+      [
+       "button#pk-tab-14.tab",
+       163,
+       40,
+       "Every official alert\u2026"
+      ],
+      [
+       "button#pk-tab-15.tab",
+       141,
+       40,
+       "Defensible space"
+      ],
+      [
+       "button#pk-tab-16.tab",
+       193,
+       40,
+       "NOAA Weather Radio &\u2026"
+      ],
+      [
+       "button#pk-tab-17.tab",
+       124,
+       40,
+       "Every way out"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "button#b-season-btn.btn.quiet",
+       196,
+       38,
+       "Mode: Winter (Snow / Freeze)"
+      ],
+      [
+       "a.stat-s",
+       58,
+       20,
+       "sign up \u2197"
+      ],
+      [
+       "input",
+       24,
+       17,
+       ""
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 30159
+    }
+   }
+  ],
+  "foundry": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.15,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Foundry"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Foundry \u00b7 inventions, built"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "On the drawing board"
+      ],
+      [
+       "span.pk-cp-kicker",
+       11,
+       "Prototype readiness simulator"
+      ],
+      [
+       "button.pk-cp-pill",
+       11.5,
+       "Turn Drafting Sheet \u25b8"
+      ],
+      [
+       "span.pk-cp-lbl",
+       11.5,
+       "Readiness level"
+      ],
+      [
+       "span.table-of",
+       12,
+       "1 of 11"
+      ],
+      [
+       "span.sheet-dwg",
+       11.5,
+       "DWG-01"
+      ],
+      [
+       "span.sheet-stamp",
+       10.5,
+       "CONCEPT"
+      ],
+      [
+       "span.dim",
+       12.5,
+       "The drawing is Claude's concept sketch f"
+      ],
+      [
+       "span.spec-k",
+       10.5,
+       "The idea, in your words"
+      ],
+      [
+       "button.btn.small",
+       12.5,
+       "Start the build"
+      ],
+      [
+       "a.btn.quiet",
+       12.5,
+       "The idea in Athenaeum"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "The honest count"
+      ],
+      [
+       "span.plate-k",
+       11,
+       "Shipped"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Expor"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Forge"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [],
+     "wide": 384,
+     "high": 2937
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.15,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Foundry"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Foundry \u00b7 inventions, built"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "On the drawing board"
+      ],
+      [
+       "span.pk-cp-kicker",
+       11,
+       "Prototype readiness simulator"
+      ],
+      [
+       "button.pk-cp-pill",
+       11.5,
+       "Turn Drafting Sheet \u25b8"
+      ],
+      [
+       "span.pk-cp-lbl",
+       11.5,
+       "Readiness level"
+      ],
+      [
+       "span.table-of",
+       12,
+       "1 of 11"
+      ],
+      [
+       "span.sheet-dwg",
+       11.5,
+       "DWG-01"
+      ],
+      [
+       "span.sheet-stamp",
+       10.5,
+       "CONCEPT"
+      ],
+      [
+       "span.dim",
+       12.5,
+       "The drawing is Claude's concept sketch f"
+      ],
+      [
+       "span.spec-k",
+       10.5,
+       "The idea, in your words"
+      ],
+      [
+       "button.btn.small",
+       12.5,
+       "Start the build"
+      ],
+      [
+       "a.btn.quiet",
+       12.5,
+       "The idea in Athenaeum"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "The honest count"
+      ],
+      [
+       "span.plate-k",
+       11,
+       "Shipped"
+      ],
+      [
+       "span.bench-stamp",
+       12,
+       "Bench clear"
+      ],
+      [
+       "span.wall-group-name",
+       12.5,
+       "Earth & field systems"
+      ],
+      [
+       "span.wall-group-n",
+       11,
+       "4 sheets"
+      ],
+      [
+       "button.btn.quiet",
+       12.5,
+       "Start the build"
+      ],
+      [
+       "span.wall-meta",
+       10.5,
+       "CONCEPT \u00b7 conveyor \u00b7 mining \u00b7 emergency "
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "What it is"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Build / Experiment"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Expor"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Forge"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "button.pk-cp-pill",
+       133,
+       30,
+       "Turn Drafting Sheet \u25b8"
+      ],
+      [
+       "input.pk-cp-range",
+       1061,
+       40,
+       "Simulate Technology Readiness "
+      ],
+      [
+       "button.btn.quiet",
+       44,
+       34,
+       "\u2039"
+      ],
+      [
+       "button.btn.small",
+       108,
+       34,
+       "Start the build"
+      ],
+      [
+       "a.btn.quiet",
+       159,
+       34,
+       "The idea in Athenaeum"
+      ],
+      [
+       "button#pk-tab-0.tab",
+       114,
+       40,
+       "Honest count"
+      ],
+      [
+       "button#pk-tab-1.tab",
+       115,
+       40,
+       "On the bench"
+      ],
+      [
+       "button#pk-tab-2.tab",
+       60,
+       40,
+       "Wall"
+      ],
+      [
+       "button#pk-tab-3.tab",
+       151,
+       40,
+       "Start from scratch"
+      ],
+      [
+       "button#pk-tab-4.tab",
+       182,
+       40,
+       "Stage-Gate Exit Crite\u2026"
+      ],
+      [
+       "button#pk-tab-5.tab",
+       167,
+       40,
+       "For each of the 11 in\u2026"
+      ],
+      [
+       "button#pk-tab-6.tab",
+       181,
+       40,
+       "Price and stock today\u2026"
+      ],
+      [
+       "button#pk-tab-7.tab",
+       180,
+       40,
+       "US provisional patent\u2026"
+      ],
+      [
+       "button#pk-tab-8.tab",
+       170,
+       40,
+       "What it takes to sell\u2026"
+      ],
+      [
+       "button#pk-tab-9.tab",
+       188,
+       40,
+       "Power budget for each\u2026"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "button.wall-pick",
+       1042,
+       37,
+       "DWG-01Modular self-expanding c"
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 13392
+    }
+   }
+  ],
+  "forge": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.12,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Forge"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Agent exchange"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Forge \u00b7 the AI work floor"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "To do now"
+      ],
+      [
+       "button.pk-cp-pill.on",
+       11.5,
+       "All"
+      ],
+      [
+       "button.pk-cp-pill",
+       11.5,
+       "Gemini"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "Workload"
+      ],
+      [
+       "span.wp-k",
+       10,
+       "To do now"
+      ],
+      [
+       "span",
+       11,
+       "Pillars"
+      ],
+      [
+       "small",
+       10.5,
+       "4 late \u00b7 8 due this week \u00b7 2 done in 7 d"
+      ],
+      [
+       "small",
+       10,
+       "Gemini 4 Carbon in Antigravity \u00b7 builds "
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Expor"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Games"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ]
+     ],
+     "tiny": [
+      [
+       "button.pk-cp-pill.on",
+       38,
+       44,
+       "All"
+      ]
+     ],
+     "wide": 384,
+     "high": 2595
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.12,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Forge"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Agent exchange"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Forge \u00b7 the AI work floor"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "To do now"
+      ],
+      [
+       "button.pk-cp-pill.on",
+       11.5,
+       "All"
+      ],
+      [
+       "button.pk-cp-pill",
+       11.5,
+       "Gemini"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "Workload"
+      ],
+      [
+       "span.wp-k",
+       10,
+       "To do now"
+      ],
+      [
+       "span",
+       11,
+       "Pillars"
+      ],
+      [
+       "small",
+       10.5,
+       "4 late \u00b7 8 due this week \u00b7 2 done in 7 d"
+      ],
+      [
+       "small",
+       10,
+       "Gemini 4 Carbon in Antigravity \u00b7 builds "
+      ],
+      [
+       "button.segb.on",
+       12,
+       "All"
+      ],
+      [
+       "button.segb",
+       12,
+       "Gemini"
+      ],
+      [
+       "span.pill.bad",
+       11,
+       "42 d late"
+      ],
+      [
+       "span.pill.warn",
+       11,
+       "sent back"
+      ],
+      [
+       "span.pill.hot",
+       11,
+       "due tomorrow"
+      ],
+      [
+       "th",
+       10,
+       "Place"
+      ],
+      [
+       "td",
+       12.5,
+       "Titan"
+      ],
+      [
+       "b",
+       12.5,
+       "21"
+      ],
+      [
+       "small",
+       11.5,
+       "30 pillars"
+      ],
+      [
+       "span.q-mk",
+       9.5,
+       "Last 10 avg"
+      ],
+      [
+       "span.q-sc-chip.hi",
+       11,
+       "10"
+      ],
+      [
+       "summary",
+       12,
+       "By pillar (30)"
+      ],
+      [
+       "td.warn",
+       12.5,
+       "6% (5/81)"
+      ],
+      [
+       "td.ok",
+       12.5,
+       "100% (32/32)"
+      ],
+      [
+       "td.bad",
+       12.5,
+       "26% (5/19)"
+      ],
+      [
+       "label.f",
+       10.5,
+       "ToGeminiGrokMuseChatGPTCarbon (Gemini 4 "
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "The task"
+      ],
+      [
+       "button#fv-run.btn.quiet",
+       12.5,
+       "Validate Delivery"
+      ],
+      [
+       "span",
+       12,
+       "Your entries stay in this browser. Expor"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Games"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       151,
+       30,
+       "Agent exchange"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "button.pk-cp-pill.on",
+       38,
+       30,
+       "All"
+      ],
+      [
+       "button.pk-cp-pill",
+       61,
+       30,
+       "Gemini"
+      ],
+      [
+       "button#pk-tab-0.tab",
+       94,
+       40,
+       "Workload"
+      ],
+      [
+       "button#pk-tab-1.tab",
+       68,
+       40,
+       "Tasks"
+      ],
+      [
+       "button#pk-tab-2.tab",
+       73,
+       40,
+       "Pillars"
+      ],
+      [
+       "button#pk-tab-3.tab",
+       74,
+       40,
+       "Scores"
+      ],
+      [
+       "button#pk-tab-4.tab",
+       80,
+       40,
+       "Quality"
+      ],
+      [
+       "button#pk-tab-5.tab",
+       126,
+       40,
+       "Hand out work"
+      ],
+      [
+       "button#pk-tab-6.tab",
+       175,
+       40,
+       "Instant AI Drop & Cit\u2026"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "summary",
+       357,
+       28,
+       "By pillar (30)"
+      ],
+      [
+       "button#fv-run.btn.quiet",
+       124,
+       34,
+       "Validate Delivery"
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 10865
+    }
+   }
+  ],
+  "aegis": [
+   {
+    "device": "phone",
+    "shots": [
+     "phone-01-first.png",
+     "phone-00-whole.png",
+     "phone-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.13,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Aegis \u00b7 Insurance & Cover"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Aegis \u00b7 what stands between the househol"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Premiums a month"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "Your cover"
+      ],
+      [
+       "span.g-k",
+       11,
+       "Premiums a month"
+      ],
+      [
+       "label.f",
+       10.5,
+       "Rebuild Target (USD)"
+      ],
+      [
+       "span",
+       12,
+       "Your policies stay in this browser. Keep"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Atlas"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [],
+     "wide": 384,
+     "high": 2447
+    }
+   },
+   {
+    "device": "desktop",
+    "shots": [
+     "desktop-01-first.png",
+     "desktop-03-tools.png"
+    ],
+    "errors": [],
+    "load_s": 0.13,
+    "audit": {
+     "small": [
+      [
+       "span.name",
+       12,
+       "Aegis \u00b7 Insurance & Cover"
+      ],
+      [
+       "a",
+       11,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       11.5,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       10,
+       "Prometheus"
+      ],
+      [
+       "p.kicker",
+       10.5,
+       "Aegis \u00b7 what stands between the househol"
+      ],
+      [
+       "button.pk-more",
+       11,
+       "More"
+      ],
+      [
+       "span",
+       10.5,
+       "Premiums a month"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       11,
+       "All Panels"
+      ],
+      [
+       "h2",
+       11,
+       "Your cover"
+      ],
+      [
+       "span.g-k",
+       11,
+       "Premiums a month"
+      ],
+      [
+       "label.f",
+       10.5,
+       "KindHomeRentersCondoAutoMotorcycleUmbrel"
+      ],
+      [
+       "label.f.wide",
+       10.5,
+       "What it covers"
+      ],
+      [
+       "label.f.check",
+       10.5,
+       "Paid automatically"
+      ],
+      [
+       "a.btn.quiet",
+       12.5,
+       "Midas \u2192"
+      ],
+      [
+       "span",
+       12,
+       "Your policies stay in this browser. Keep"
+      ],
+      [
+       "button#export.btn.quiet",
+       12.5,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       12.5,
+       "Import"
+      ],
+      [
+       "a",
+       12,
+       "Code"
+      ],
+      [
+       "span.compass-name",
+       10.5,
+       "Atlas"
+      ],
+      [
+       "span",
+       9,
+       "Core"
+      ],
+      [
+       "span",
+       11,
+       "\u2318K"
+      ]
+     ],
+     "tiny": [
+      [
+       "a",
+       49,
+       27,
+       "Desk"
+      ],
+      [
+       "button.pk-world-btn",
+       90,
+       32,
+       "\u2726 World"
+      ],
+      [
+       "a.back",
+       121,
+       30,
+       "Prometheus"
+      ],
+      [
+       "button.pk-more",
+       40,
+       22,
+       "More"
+      ],
+      [
+       "input.pk-cp-range",
+       1172,
+       40,
+       "Mountain contractor rebuild in"
+      ],
+      [
+       "button#pk-tab-0.tab",
+       71,
+       40,
+       "Cover"
+      ],
+      [
+       "button#pk-tab-1.tab",
+       79,
+       40,
+       "Policies"
+      ],
+      [
+       "button#pk-tab-2.tab",
+       75,
+       40,
+       "Claims"
+      ],
+      [
+       "button#pk-tab-3.tab",
+       105,
+       40,
+       "Warranties"
+      ],
+      [
+       "button#pk-tab-4.tab",
+       177,
+       40,
+       "What the other pillar\u2026"
+      ],
+      [
+       "button#pk-tab-5.tab",
+       185,
+       40,
+       "Covered California 20\u2026"
+      ],
+      [
+       "button#pk-tab-6.tab",
+       171,
+       40,
+       "Life insurance in Cal\u2026"
+      ],
+      [
+       "button#pk-tab-7.tab",
+       181,
+       40,
+       "Umbrella insurance in\u2026"
+      ],
+      [
+       "button#pk-tab-8.tab",
+       194,
+       40,
+       "Homeowners insurance,\u2026"
+      ],
+      [
+       "button#pk-tab-9.tab",
+       174,
+       40,
+       "California auto insur\u2026"
+      ],
+      [
+       "button#pk-tab-10.tab",
+       159,
+       40,
+       "California FAIR Plan"
+      ],
+      [
+       "button#pk-tab-11.tab",
+       184,
+       40,
+       "Earthquake insurance\u2026"
+      ],
+      [
+       "button#pk-tab-12.tab",
+       121,
+       40,
+       "Warranty law"
+      ],
+      [
+       "button#pk-tab-13.tab",
+       171,
+       40,
+       "After a car accident\u2026"
+      ],
+      [
+       "button#pk-cockpit-btn.pk-cockpit-btn",
+       97,
+       40,
+       "All Panels"
+      ],
+      [
+       "input",
+       24,
+       20,
+       ""
+      ],
+      [
+       "a.btn.quiet",
+       77,
+       34,
+       "Midas \u2192"
+      ],
+      [
+       "button#export.btn.quiet",
+       65,
+       34,
+       "Export"
+      ],
+      [
+       "button#import.btn.quiet",
+       66,
+       34,
+       "Import"
+      ],
+      [
+       "button.pk-cmd-btn",
+       44,
+       42,
+       "\u2318K"
+      ]
+     ],
+     "wide": 1440,
+     "high": 15524
+    }
+   }
+  ]
+ }
+}
