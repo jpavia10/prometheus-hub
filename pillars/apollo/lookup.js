@@ -13,7 +13,7 @@
       const w = Number(days[d] && days[d].weight);
       if (w > 40) return { lb: w, kg: +(w / 2.20462).toFixed(1), from: d };
     }
-    return { lb: 198, kg: 90, from: null };
+    return { lb: null, kg: null, from: null };   // no weight logged: the calories wait for one, nothing is assumed (22 Dec 2026)
   }
 
   const wInfo = latestWeightKg();
@@ -23,28 +23,28 @@
   for (const e of EXERCISES) groupCounts.set(exGroupOf(e), (groupCounts.get(exGroupOf(e)) || 0) + 1);
   const withMuscles = EXERCISES.filter((e) => e.muscles && e.muscles.length).length;
   const topGroups = [...groupCounts.entries()].filter(([g]) => g !== "Compendium activity").sort((a, b) => b[1] - a[1]).slice(0, 6);
-  root.innerHTML = `<div class="glass lit ap-plate"><div class="ap-plate-h">The Corpus — Reference Plate</div>
+  root.innerHTML = `<div class="glass lit ap-plate"><div class="ap-plate-h">What you can look up</div>
     <div class="ap-cells">
       <div class="ap-cell"><div class="ap-v">${FOODS.length}</div><div class="ap-k">USDA Foods</div><div class="ap-s">per 100 g · kcal &amp; macros</div></div>
       <div class="ap-cell"><div class="ap-v">${EXERCISES.length}</div><div class="ap-k">Activities</div><div class="ap-s">Compendium MET · ${withMuscles} with muscle data</div></div>
       <div class="ap-cell"><div class="ap-v" id="ap-bio-n">—</div><div class="ap-k">Biomarkers</div><div class="ap-s">clinical vs longevity range</div></div>
     </div>
     <div class="ap-comp"><b>Movement groups</b>${topGroups.map(([g, n]) => `${esc(g)} ${n}`).join(" · ")}</div></div>
-  <div class="glass"><h2>Food lookup — ${FOODS.length} USDA foods (scalable portion)</h2>
+  <div class="glass"><h2>Look up a food</h2><p class="stat-s">${FOODS.length} foods from the USDA, per portion you choose.</p>
     <form class="form"><label class="f wide">Search foods<input id="fd-q" type="search" placeholder="chicken breast, oats, salmon…"></label>
     <label class="f">Portion (g)<input id="fd-g" type="number" value="100" min="5" max="2000" step="5"></label></form>
     <div id="fd-list"></div>
     <h3 style="margin-top:16px">Meal builder</h3><div id="fd-meal" class="stat-s">Tap a food to add your chosen portion.</div>
     <div class="row-actions" style="margin-top:8px"><button class="btn small" id="fd-save" type="button">Confirm actual meal</button><button class="btn quiet small" id="fd-clear" type="button">Clear</button></div>
-    <div class="form" style="margin-top:16px"><label class="f">Actual meal date<input id="fd-date" type="date"></label><label class="f wide">Food or recipe name<input id="fd-manual-name" maxlength="500"></label><label class="f">Actual amount<input id="fd-manual-amount" type="number" min="0.000001" step="any"></label><label class="f">Unit<input id="fd-manual-unit" maxlength="60" placeholder="g, serving, cup…"></label><label class="f">Calories (optional)<input id="fd-manual-kcal" type="number" min="0" step="any"></label><label class="f">Protein g (optional)<input id="fd-manual-p" type="number" min="0" step="any"></label><label class="f wide">Source / label<input id="fd-manual-source" maxlength="500" placeholder="Owner observation, label, recipe…"></label><label class="f wide">Recipe reference (optional draft reference only)<input id="fd-manual-ref" maxlength="300"></label></div><div class="row-actions"><button class="btn quiet" id="fd-manual-add" type="button">Add portion to draft</button></div><p class="note">Draft items do not count as eaten. Confirm only the portions actually consumed. Meal totals remain separate from existing manually maintained daily summaries; nothing is automatically added twice.</p><div id="fd-saved" role="status" class="stat-s" style="margin-top:8px"></div><div id="fd-history" aria-label="Recorded meals"></div></div>
-  <div class="glass" style="margin-top:14px"><h2>Exercise lookup — ${EXERCISES.length} activities (MET · auto weight)</h2>
+    <details class="a-fold a-fold-in" style="margin-top:12px"><summary>Add a food by hand</summary><div class="form" style="margin-top:8px"><label class="f">Actual meal date<input id="fd-date" type="date"></label><label class="f wide">Food or recipe name<input id="fd-manual-name" maxlength="500"></label><label class="f">Actual amount<input id="fd-manual-amount" type="number" min="0.000001" step="any"></label><label class="f">Unit<input id="fd-manual-unit" maxlength="60" placeholder="g, serving, cup…"></label><label class="f">Calories (optional)<input id="fd-manual-kcal" type="number" min="0" step="any"></label><label class="f">Protein g (optional)<input id="fd-manual-p" type="number" min="0" step="any"></label><label class="f wide">Source / label<input id="fd-manual-source" maxlength="500" placeholder="What you saw, the label, a recipe…"></label><label class="f wide">Recipe reference (optional draft reference only)<input id="fd-manual-ref" maxlength="300"></label></div><div class="row-actions"><button class="btn quiet" id="fd-manual-add" type="button">Add portion to draft</button></div><p class="note">Draft items do not count as eaten. Confirm only the portions actually consumed. Meal totals remain separate from existing manually maintained daily summaries; nothing is automatically added twice.</p></details><div id="fd-saved" role="status" class="stat-s" style="margin-top:8px"></div><div id="fd-history" aria-label="Recorded meals"></div></div>
+  <details class="glass a-fold" style="margin-top:14px"><summary>Look up an exercise</summary><p class="stat-s">${EXERCISES.length} activities and what each burns at your weight.</p>
     <div class="ex-chips" id="ex-chips"></div>
     <form class="form"><label class="f wide">Search activities<input id="ex-q" type="search" placeholder="walking, rowing, cycling…"></label>
-    <label class="f">Weight (kg) ${wInfo.from ? `· from ${wInfo.lb} lb (${wInfo.from})` : ""}<input id="ex-kg" type="number" value="${wInfo.kg}" min="30" max="300" step="0.5"></label>
+    <label class="f">Weight (kg) ${wInfo.from ? `· from your ${wInfo.lb} lb on ${wInfo.from}` : "· type yours"}<input id="ex-kg" type="number" ${wInfo.kg ? `value="${wInfo.kg}"` : ""} min="30" max="300" step="0.5" placeholder="kg"></label>
     <label class="f">Minutes<input id="ex-min" type="number" value="30" min="1" max="600"></label></form>
     <div id="ex-list"></div>
     <div id="ex-count" class="stat-s" style="margin-top:8px"></div>
-    <p class="note">Energy is MET × 3.5 × kg ÷ 200 per minute. Tap "+ log" on any exercise to add its minutes to today's Apollo training ring.</p></div>`;
+    <p class="note">Energy is MET × 3.5 × kg ÷ 200 per minute. Tap "+ 30m" on any exercise to add its minutes to today's training.</p></details>`;
 
   let meal=[],busy=false,draftId=null,held=false;
   const Journal=window.ApolloMealJournal,writer=Journal.writer(localStorage,navigator.locks);
@@ -84,7 +84,7 @@
   function paintFoods() {
     const q = ($("#fd-q").value || "").toLowerCase();
     const raw=Number($("#fd-g").value),g=Number.isFinite(raw)&&raw>0?raw:0,k=g/100;
-    const rows = (window.APOLLO_FOODS || []).filter((f) => !q || f.n.toLowerCase().includes(q)).slice(0, 12);
+    const rows = (window.APOLLO_FOODS || []).filter((f) => !q || f.n.toLowerCase().includes(q)).slice(0, q ? 12 : 5);   // a short list until you search
     $("#fd-list").innerHTML = rows.map((f) => {
       const pk = f.p * k * 4, ck = f.c * k * 4, fk = f.f * k * 9, tot = pk + ck + fk;
       const seg = (v) => (tot > 0 ? Math.max(0, (v / tot) * 100).toFixed(1) : 0);
@@ -112,24 +112,25 @@
   }
 
   function paintEx() {
-    const q = ($("#ex-q").value || "").toLowerCase(), kg = +$("#ex-kg").value || 90, min = +$("#ex-min").value || 30;
+    const q = ($("#ex-q").value || "").toLowerCase(), kg = +$("#ex-kg").value || null, min = +$("#ex-min").value || 30;
     const matched = (window.APOLLO_EXERCISES || []).filter((e) => (exGroup === "All" || exGroupOf(e) === exGroup) && (!q || e.n.toLowerCase().includes(q)));
     const rows = matched.slice(0, 12);
     $("#ex-list").innerHTML = rows.length ? `<div class="ex-grid">${rows.map((e) => {
-      const kcal = Math.round(e.met * 3.5 * kg / 200 * min);
+      const kcal = kg ? Math.round(e.met * 3.5 * kg / 200 * min) : null;
       return `<article class="ex-card"><div class="ex-top"><span class="ex-group">${esc(exGroupOf(e))}</span><span class="ex-met">MET ${e.met}</span></div>`
         + `<div class="ex-name">${esc(e.n)}</div>`
         + (e.muscles && e.muscles.length ? `<div class="ex-muscles">${esc(e.muscles.join(" · "))}</div>` : "")
         + (e.equipment ? `<div class="ex-eq">${esc(e.equipment)}</div>` : "")
-        + `<div class="ex-foot"><span class="ex-kcal">~${kcal}<small>kcal / ${min}m</small></span><button class="btn quiet small" data-ex="${esc(e.n)}" data-kcal="${kcal}" type="button">+ ${min}m</button></div></article>`;
+        + `<div class="ex-foot"><span class="ex-kcal">${kcal == null ? "—" : "~" + kcal}<small>${kcal == null ? "kcal: add your weight" : "kcal / " + min + "m"}</small></span><button class="btn quiet small" data-ex="${esc(e.n)}" data-kcal="${kcal == null ? "" : kcal}" type="button">+ ${min}m</button></div></article>`;
     }).join("")}</div>` : `<p class="empty">No matches.</p>`;
-    $("#ex-count").textContent = `Showing ${rows.length} of ${matched.length}${exGroup === "All" ? "" : ` in ${exGroup}`} · ${EXERCISES.length} activities in the corpus`;
+    $("#ex-count").textContent = `Showing ${rows.length} of ${matched.length}${exGroup === "All" ? "" : ` in ${exGroup}`} · ${EXERCISES.length} in all`;
     $("#ex-list").querySelectorAll("[data-ex]").forEach((b) => (b.onclick = () => {
-      const today = day(), days = S.get("days", {}), cur = days[today] || {};
+      const today = day(), days = S.get("days", {}), was = days[today] ? { ...days[today] } : null, cur = { ...(was || {}) };
       cur.train = Math.round((+cur.train || 0) + min);
-      cur.what = [cur.what, `${b.dataset.ex} (${min}m ~${b.dataset.kcal} kcal)`].filter(Boolean).join(" · ").slice(0, 160);
-      days[today] = cur; S.set("days", days);
-      toast(`Added ${min} min training to Today`);
+      cur.what = [cur.what, `${b.dataset.ex} (${min}m${b.dataset.kcal ? ` ~${b.dataset.kcal} kcal` : ""})`].filter(Boolean).join(" · ").slice(0, 160);
+      days[today] = cur; S.set("days", days); window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar: "apollo", k: "days" } }));
+      /* Undo puts back exactly the day it changed (22 Dec 2026) */
+      toast(`Added ${min} min training to today`, 8000, () => { const d = S.get("days", {}); if (was) d[today] = was; else delete d[today]; S.set("days", d); window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar: "apollo", k: "days" } })); toast("Put back"); });
     }));
   }
 
@@ -161,8 +162,8 @@
   ];
   const bioBox = document.getElementById("apollo-biomarkers");
   if (bioBox) {
-    bioBox.innerHTML = `<h2>Biomarker Reference — 40 Markers (Clinical vs Longevity Target)</h2>
-      <form class="form"><label class="f wide">Filter 40 markers<input id="bio-q" type="search" placeholder="ApoB, ferritin, thyroid, testosterone…"></label></form>
+    bioBox.innerHTML = `<p class="stat-s">Each marker's usual lab range and a narrower target range; type your own result beside it and it stays here.</p>
+      <form class="form"><label class="f wide">Find a marker<input id="bio-q" type="search" placeholder="ApoB, ferritin, thyroid, testosterone…"></label></form>
       <div class="scroll-x"><table class="t"><thead><tr><th>Marker</th><th>Panel</th><th>Clinical</th><th>Optimal</th><th>Your latest</th></tr></thead><tbody id="bio-rows"></tbody></table></div>`;
     const plateN = document.getElementById("ap-bio-n"); if (plateN) plateN.textContent = BIO.length;
     const paintBio = () => {
@@ -175,7 +176,7 @@
         return gh + `<tr><td><b>${m}</b></td><td>${p}</td><td>${c}</td><td><b>${o}</b></td><td><input class="bio-in" data-bio="${m}" value="${esc(vals[m] || "")}" placeholder="—" style="max-width:90px"></td></tr>`;
       }).join("");
       $("#bio-rows").querySelectorAll(".bio-in").forEach((inp) => inp.addEventListener("change", () => {
-        const cur = S.get("labs", {}); if (inp.value.trim()) cur[inp.dataset.bio] = inp.value.trim(); else delete cur[inp.dataset.bio]; S.set("labs", cur); toast("Saved biomarker");
+        const cur = S.get("labs", {}); if (inp.value.trim()) cur[inp.dataset.bio] = inp.value.trim(); else delete cur[inp.dataset.bio]; S.set("labs", cur); toast("Saved your " + inp.dataset.bio);
       }));
     };
     $("#bio-q").addEventListener("input", paintBio);

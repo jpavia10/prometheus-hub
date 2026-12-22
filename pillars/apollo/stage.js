@@ -9,8 +9,8 @@
       const month = Array.from({ length: 30 }, (_, n) => { const r = days[back(29 - n)]; return r ? Object.keys(r).filter((k) => k !== "what").length : 0; });
       const ws = Object.keys(days).sort().map((d) => days[d].weight).filter((x) => x > 0);
       return { t: days[today] || {}, goals, streak, month, logged: Object.keys(days).length, trend: ws.length > 1 ? ws[ws.length - 1] - ws[Math.max(0, ws.length - 8)] : null }; },
-    readouts(D) { const done = RINGS.filter(([k]) => D.goals[k] && D.t[k] >= D.goals[k]).length;
-      return [{ v: D.streak + (D.streak === 1 ? " day" : " days"), k: "Logging streak" }, { v: done + " / " + RINGS.length, k: "Goals met today" }, { v: D.trend == null ? "—" : (D.trend > 0 ? "+" : "") + D.trend.toFixed(1) + " lb", k: "Weight, last week" }]; },
+    readouts(D) { const set = RINGS.filter(([k]) => D.goals[k]), done = set.filter(([k]) => D.t[k] >= D.goals[k]).length;
+      return [{ v: D.streak + (D.streak === 1 ? " day" : " days"), k: "Logged in a row" }, set.length ? { v: done + " / " + set.length, k: "Targets met today" } : { v: "—", k: "No targets set yet" }, { v: D.trend == null ? "—" : (D.trend > 0 ? "+" : "") + D.trend.toFixed(1) + " lb", k: "Weight, last week" }]; },
     draw(g, S, I) {
       const D = S.data, cx = S.w / 2, cy = S.h / 2 + 2, R = Math.min(S.w, S.h) * 0.33, grow = S.still ? 1 : I.ease(Math.min(1, S.t / 1.6));
       I.halo(g, cx, cy, R * 1.9, S.accent, 0.2);
@@ -22,7 +22,7 @@
       D.month.forEach((n, i) => { const a = -Math.PI / 2 + (i + 0.5) / 30 * Math.PI * 2, r = R * 1.22, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r, today = i === 29, lvl = Math.min(1, n / 6);
         if (n) I.halo(g, x, y, 10 + lvl * 8, today ? "#ffffff" : S.accent, 0.35 + lvl * 0.5); I.dot(g, x, y, n ? 2 + lvl * 2 : 1.2, n ? "#ffffff" : "#8b93a7", n ? 0.95 : 0.4); });
       I.text(g, String(D.streak), cx, cy - 4, { size: 30, weight: 300, align: "center" }); I.text(g, D.streak === 1 ? "DAY STREAK" : "DAY STREAK", cx, cy + 18, { size: 8.5, weight: 700, align: "center", color: S.accent, spacing: 2 });
-      if (!D.logged) I.text(g, "Log today below and the rings start to fill", cx, S.h - 12, { size: 10.5, align: "center", color: "#dfe6f5", alpha: 0.75 });
+      if (!D.logged) I.text(g, "Log today above and set your targets: the rings fill toward them", cx, S.h - 12, { size: 10.5, align: "center", color: "#dfe6f5", alpha: 0.75 });
     },
   });
 })();
