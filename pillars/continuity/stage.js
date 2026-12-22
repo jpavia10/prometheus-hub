@@ -1,43 +1,21 @@
-/* Continuity signature: concentric cryptographic seal & binder readiness shield. */
+/* Continuity's older picture (kept with the list, 22 Dec 2026): a ring that fills as the list of where things are gets recorded. It
+   reads window.CONTINUITY.data(), which says nothing about the list while the vault is locked, so then the ring says only that. */
 (function () {
-  const I = PK.ink;
-  PK.stage({
-    label: "Sovereign Vault cryptographic lock ring and emergency binder readiness shield",
-    data() {
-      const D = window.CONTINUITY ? window.CONTINUITY.data() : { sections: [], pct: 0, vault: null, unlocked: false };
-      return D;
-    },
-    readouts(X) {
-      const vState = X.unlocked ? "UNLOCKED" : X.vault ? "SEALED" : "UNSEEDED";
-      return [
-        { v: X.pct == null ? "locked" : `${X.pct}%`, k: "Binder readiness", tone: X.pct != null && X.pct >= 80 ? "good" : "warn" },
-        { v: vState, k: "AES-256-GCM vault", tone: X.vault ? "good" : "" },
-        { v: "PBKDF2", k: "Key stretching" },
-        { v: X.unlocked ? X.sections.length : "locked", k: "Binder locators" },
-      ];
+  "use strict";
+  (window.CONTINUITY_STAGE_MOUNT || PK.stage)({
+    label: "How much of the list of where things are is recorded, shown only while the vault is open",
+    data() { return window.CONTINUITY ? window.CONTINUITY.data() : { sections: [], pct: null, vault: null, unlocked: false }; },
+    readouts(D) {
+      if (!D.unlocked) return []; const n = (s) => D.sections.filter((x) => x.status === s).length;
+      return [{ v: n("ready"), k: "Recorded", tone: n("ready") ? "good" : "" }, { v: n("partial"), k: "Partly recorded" }, { v: n("missing"), k: "Not recorded", tone: n("missing") ? "warn" : "" }];
     },
     draw(g, S, I) {
-      const D = S.data, cx = S.w / 2, cy = S.h / 2, R = Math.min(S.w * 0.42, S.h * 0.43);
-      const A = S.accent, col = D.unlocked ? "#ffd166" : D.vault ? "#b8e94a" : "#8b93a7";
-      I.halo(g, cx, cy, R * 1.65, A, 0.16);
-      I.arc(g, cx, cy, R, 0, Math.PI * 2, A, 1.2, 0.24);
-      I.arc(g, cx, cy, R * 0.68, 0, Math.PI * 2, col, 1.4, 0.28);
-
-      const readyFrac = Math.max(0.05, (D.pct || 0) / 100);
-      I.glow(g, col, 16);
-      I.arc(g, cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * readyFrac, A, 2.8, 0.9);
-      I.noGlow(g);
-
-      // Rotating cipher tumblers
-      const spin = S.still ? 0 : S.t * (D.unlocked ? 0.55 : 0.15);
-      for (let i = 0; i < 8; i++) {
-        const a = spin + (i / 8) * Math.PI * 2;
-        const r = R * 0.68;
-        I.dot(g, cx + Math.cos(a) * r, cy + Math.sin(a) * r, 2.6, col, 0.9);
-      }
-
-      I.text(g, D.unlocked ? "UNLOCKED IN RAM" : D.vault ? "AES-GCM SEALED" : "UNINITIALIZED", cx, cy - 6, { size: 13, weight: 600, align: "center", color: "#ffffff" });
-      I.text(g, D.unlocked ? `${D.pct}% BINDER READY` : "VAULT SEALED IN THIS BROWSER", cx, cy + 12, { size: 9, align: "center", color: A });
+      const D = S.data, cx = S.w / 2, cy = S.h / 2, R = Math.min(S.w * 0.42, S.h * 0.42), open = D.unlocked, gold = "#f4d494", f = open ? (D.pct || 0) / 100 : 0;
+      I.arc(g, cx, cy, R, 0, Math.PI * 2, "#dbbe83", 9, 0.12); I.arc(g, cx, cy, R * 0.8, 0, Math.PI * 2, "#dbbe83", 1, 0.2);
+      if (f > 0) { I.glow(g, gold, 14); I.arc(g, cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * f, gold, 9, 0.95); I.noGlow(g); }
+      const list = open ? D.sections.slice(0, 40) : []; list.forEach((s, i) => { const a = -Math.PI / 2 + (i + 0.5) / list.length * Math.PI * 2; I.dot(g, cx + Math.cos(a) * R * 0.8, cy + Math.sin(a) * R * 0.8, 3.4, s.status === "ready" ? "#8fe0b0" : s.status === "partial" ? gold : "#e88b7d", 1); });
+      I.text(g, open ? (D.sections.length ? `${D.pct}%` : "Empty") : D.vault ? "Locked" : "No vault yet", cx, cy - (open && D.sections.length ? 8 : 0), { size: open ? 34 : 20, weight: 400, align: "center", color: "#fbf1dd", font: "Georgia, serif" });
+      if (open && D.sections.length) I.text(g, "of the list recorded", cx, cy + 20, { size: 14, align: "center", color: "#cfc6b4" });
     },
   });
 })();

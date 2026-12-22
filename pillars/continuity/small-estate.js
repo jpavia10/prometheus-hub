@@ -88,9 +88,9 @@
 
   function start() {
     const grid = document.getElementById("co-pane-accounts"); if (!grid || !PK.ref) return;
-    PK.ref(PK.refPanel(grid, { title: "Passing things on without probate (California)", sub: "The dollar limits and steps for the small-estate affidavit, the primary-residence petition and the transfer-on-death deed, with the code section for each." }), {
-      rows: R, title: (r) => r.rule, value: (r) => r.value, meta: (r) => [r.code_section, "not second-read"], url: (r) => r.url, quote: (r) => r.quote,
-      note: "Gemini CON-GEM-06 (2026-11-20). Not legal advice; not second-read yet. The limits change every three years (next: April 1, 2028).",
+    PK.ref(PK.refPanel(grid, { id: "co-small", title: "Passing things on without probate (California)", sub: "The dollar limits and steps for the small-estate affidavit, the primary-residence petition and the transfer-on-death deed, with the code section for each." }), {
+      rows: R, title: (r) => r.rule, value: (r) => r.value, meta: (r) => [r.code_section, "read the source"], url: (r) => r.url, quote: (r) => r.quote,
+      note: "General information, not legal advice. A second reader has not checked it yet, so open the source before relying on a figure. The limits change every three years (next: April 1, 2028).",
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
