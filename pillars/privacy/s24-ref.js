@@ -569,6 +569,7 @@
     var app = document.getElementById("app");
     if (!app || document.getElementById("v-shield-v2")) return;
     var S24_KEY = "prometheus.privacy.s24DoneV1";
+    window.PRIVACY_PHONE_ROWS = ROWS;   /* the room names where a setting is from these */
     var FRZ_KEY = "prometheus.privacy.freezesV1";
     function rd(k, fb) { try { return JSON.parse(localStorage.getItem(k) || "null") || fb; } catch (_) { return fb; } }
     function wr(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
@@ -593,8 +594,8 @@
       }
       var doneCount = ROWS.filter(function (r) { return !!doneMap[r.n]; }).length;
       var pct = Math.round((doneCount / ROWS.length) * 100);
-      sec.innerHTML = '<h2>Tri-Bureau Credit Freeze &amp; S24 Ultra Hardening Score</h2>' +
-        '<p class="stat-s">Freeze status is shown only as you record it here — this page cannot see your bureau files, so an unrecorded bureau reads “not recorded”, never frozen. When you record a temporary thaw, a 48-hour refreeze reminder publishes automatically.</p>' +
+      sec.innerHTML = '<h2>Credit freezes, and fifty phone settings</h2>' +
+        '<p class="stat-s">This page can’t see your credit files. It shows only what you tell it, so a bureau you haven’t recorded reads “not recorded”, never frozen. When you record that you lifted a freeze, a reminder to freeze it again goes on your calendar for two days later.</p>' +
         '<div style="display:grid;gap:6px;margin:8px 0 12px">' +
         ["Equifax", "Experian", "TransUnion"].map(function (b) {
           var st = freezes[b] || {};
@@ -615,7 +616,7 @@
             '<button type="button" class="btn quiet small" data-frz="' + b + '">' + pill + '</button>' + extra + '</span></div>';
         }).join("") +
         '</div>' +
-        '<details><summary><b>S24 Ultra Hardening Checklist Progress: ' + pct + '% (' + doneCount + ' / ' + ROWS.length + ')</b></summary>' +
+        '<details><summary><b>Fifty phone settings, ' + doneCount + ' marked</b></summary>' +
           '<div style="margin-top:8px;display:grid;gap:6px">' +
           ROWS.map(function (r) {
             return '<label class="check"><input type="checkbox" data-s24="' + r.n + '" ' + (doneMap[r.n] ? "checked" : "") + '> <b>#' + r.n + ' ' + r.setting + '</b> — <span class="stat-s">Target: ' + (r.safest || "Verify") + '</span></label>';

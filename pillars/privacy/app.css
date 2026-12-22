@@ -65,3 +65,23 @@
 @media (max-width:520px){.fee-cmp{table-layout:fixed}}   /* 1.4.10: the table fits a phone, long words wrap (fix queue #16) */
 .drop-tl{margin-top:10px}
 .drop-tl summary{cursor:pointer;font-weight:600}
+
+/* ---------- the place (22 Dec 2026) ---------- */
+.pv-sheet { width: min(560px, calc(100vw - 24px)); max-height: min(84svh, 760px); margin: auto auto 12px; padding: 0; border: 1px solid var(--p-rim-2); border-radius: 20px; background: #0d1922; color: var(--p-cream); overflow: auto; } .pv-sheet::backdrop { background: rgba(4, 8, 14, .66); }
+.pv-in { padding: 20px 18px 18px; } .pv-in h2 { margin: 0; font: 400 25px/1.2 var(--p-serif); color: var(--p-cream); } .pv-sub { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--p-gold); }
+.pv-line { margin: 14px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--p-soft); overflow-wrap: anywhere; } .pv-line b { display: block; font: 600 14px var(--sans); color: var(--p-cream); }
+.pv-in blockquote { margin: 16px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--p-gold-2); font: italic 400 15px/1.5 var(--p-serif); color: var(--p-soft); } .pv-src { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: var(--p-gold); font-size: 15px; }
+.pv-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; } .pv-gold, .pv-plain { flex: 1 1 140px; min-height: 48px; padding: 0 16px; border-radius: 14px; font: 600 15.5px var(--sans); cursor: pointer; } .pv-gold { flex-basis: 100%; border: 0; color: #1d1405; background: linear-gradient(#f8dfab, #e6bd72); } .pv-plain { border: 1px solid var(--p-rim-2); color: var(--p-cream); background: rgba(244, 212, 148, .07); }
+.pv-ring { height: 300px; } .pv-ring canvas { width: 100%; height: 300px; display: block; } .pv-old .pk-inset-reads { display: none; }
+body[data-place] #app :is(.pill, .stamp, .plate-k, .plate-legend, .drow > span:first-child, .dock-eyebrow) { font-size: 13px; letter-spacing: 0; text-transform: none; }
+body[data-place] #app .pill { border-radius: 8px; padding: 3px 9px; } body[data-place] #app .stamp { transform: none; border-width: 1px; border-radius: 8px; padding: 4px 10px; font-weight: 600; }
+body[data-place] #app .plate { border: 0; padding: 0; background: none; } body[data-place] #app .plate-big { font: 400 44px/1 var(--p-serif); color: var(--p-cream); } body[data-place] #app :is(.plate-sub, .note, .sub) { font-size: 14.5px; line-height: 1.5; color: var(--p-soft); }
+body[data-place] #app :is(.stat-s) { font-size: 14px; } body[data-place] #app .brow { gap: 10px; padding: 10px 0 10px 14px; } body[data-place] #app .bname { color: var(--p-cream); } body[data-place] #app .route { display: inline-flex; align-items: center; min-height: 32px; color: var(--p-gold); }
+body[data-place] :is(.st-open, .seg.st-open, .leg-dot.st-open) { --o: #b9b2ff; } body[data-place] #app .pill.st-open { color: #c9c4ff; border-color: rgba(185, 178, 255, .45); } body[data-place] #app :is(.seg.st-open, .leg-dot.st-open) { background: #b9b2ff; } body[data-place] #app .brow.st-open { box-shadow: inset 3px 0 0 rgba(185, 178, 255, .6); } body[data-place] #app .stamp.open { color: #c9c4ff; background: rgba(185, 178, 255, .08); }
+body[data-place] #app .btn { min-height: 44px; } body[data-place] #app .check { min-height: 44px; align-items: center; font-size: 15px; } body[data-place] #app .check input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--p-gold); }
+body[data-place] #app .drop-tl summary { min-height: 44px; display: flex; align-items: center; } body[data-place] #app .fee-cmp { font-size: 14px; }
+/* the freeze tracker writes its states in capitals; here they read as words */
+body[data-place] #v-shield-v2 .btn .pill { display: inline-block; text-transform: lowercase !important; } body[data-place] #v-shield-v2 .btn .pill::first-letter { text-transform: uppercase; } body[data-place] #v-shield-v2 .kv > .pill { text-transform: lowercase !important; } body[data-place] #v-shield-v2 .btn { padding: 4px 8px; } body[data-place] #v-shield-v2 .btn .pill { border: 0; background: none; padding: 2px 6px; font-size: 14px; }
+body[data-place] #v-shield-v2 .kv { flex-wrap: wrap; padding: 12px 0; } body[data-place] #v-shield-v2 summary { min-height: 44px; display: flex; align-items: center; }
+body[data-place] #app .form { grid-template-columns: repeat(2, minmax(0, 1fr)); } body[data-place] #app .form .f { min-width: 0; } body[data-place] #app .form :is(input, select) { width: 100%; min-width: 0; } body[data-place] #app .form input[type="date"] { padding-left: 10px; padding-right: 6px; font-size: 15px; }
+.pv-in h2:focus { outline: none; }
