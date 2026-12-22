@@ -6,12 +6,14 @@
   "route": "pillars/artemis/",
   "group": "homestead",
   "hue": 127,
-  "mission": "The animals in the household and their care: choose a companion, record its walks, meals, vet visits, vaccines, medicines, grooming and weighings (with when the next one is due), and come back to its private timeline, month by month, with its age, weight and what is due or overdue. Private to this browser: never searched or published by the hub.",
-  "signature": "Paw prints: a trail for each companion, a print for each day of the last month it was cared for, rose when something is overdue.",
+  "mission": "Who lives in these mountains and how to know them: thirty-nine animals with a drawing, where and when to look and what to do if you meet one, one tap to keep the day you saw it, and a way to work out what that was. Your own animals beside them: walks, meals, vet visits, vaccines and weighings, what is due or overdue, and lists to have ready. Private to this device: never searched or shared.",
+  "signature": "The painted dog in the archway: it breathes, watches your finger, leans into a stroke with its tail going, and follows the ball you throw.",
   "owns": [
     "prometheus.artemis.companions",
     "prometheus.artemis.care",
-    "prometheus.artemis.current"
+    "prometheus.artemis.current",
+    "prometheus.artemis.sightings",
+    "prometheus.artemis.lists"
   ],
   "reads": [],
   "publishes": [],
@@ -51,6 +53,30 @@
         "history",
         "due",
         "care"
+      ]
+    },
+    {
+      "id": "what-was-that",
+      "label": "What animal was that?",
+      "open": "#find",
+      "words": [
+        "wildlife",
+        "bird",
+        "snake",
+        "identify",
+        "animal",
+        "field guide"
+      ]
+    },
+    {
+      "id": "sightings",
+      "label": "Animals you've seen",
+      "open": "#seen",
+      "words": [
+        "seen",
+        "sighting",
+        "spotted",
+        "wildlife"
       ]
     }
   ],
