@@ -18,8 +18,12 @@
   const addMonths = (ds, m) => { const d = new Date(ds + "T12:00:00"); d.setMonth(d.getMonth() + m); return d.toISOString().slice(0, 10); };
   /** item: {name, miles (interval), months (interval)}; last: {date, odometer} of last service;
       now: {date, odometer}. Due when EITHER trigger passes; the sooner trigger governs. */
+  /* A one-time service (the MT-07's break-in, Yamaha's "initial" service) is done once it is logged; before 22 Dec 2026 logging it
+     made it fall due again 600 miles later, as if it repeated. */
+  const isOnce = (item) => !!(item && (item.once || /\bbreak-in\b|\(initial\)/i.test(String(item.name || ""))));
   function dueStatus(item, last, now) {
     if (!last) return { state: "unknown", dueDate: null, dueMiles: null };
+    if (isOnce(item)) return { state: "done", dueDate: null, dueMiles: null, milesLeft: null, daysLeft: null };
     /* GAR-GEM-05 acceptance vocabulary (2026-11-17): Gemini's spec calls this with
        {everyMiles, everyMonths} intervals and {miles} odometer readings. Normalize
        those aliases to the shipped field names; shipped callers are unaffected. */
@@ -36,7 +40,7 @@
     else if ((milesLeft != null && milesLeft <= 500) || (daysLeft != null && daysLeft <= 30)) state = "due soon";
     return { state, dueDate, dueMiles, milesLeft, daysLeft };
   }
-  const GARAGE = { fuelStats, dueStatus, addMonths };
+  const GARAGE = { fuelStats, dueStatus, addMonths, isOnce };
   if (typeof window !== "undefined") window.GARAGE = GARAGE;
   if (typeof globalThis !== "undefined") globalThis.GARAGE = GARAGE;
 })();

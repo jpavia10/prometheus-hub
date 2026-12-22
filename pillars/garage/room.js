@@ -26,8 +26,8 @@
   /* ---------- what is next for a vehicle ---------- */
   function next(key) {
     const v = G.of(key); if (!v) return null;
-    const known = v.nextDue.filter((d) => d.state !== "unknown"), top = known[0] || null;
-    return { v, top, open: v.nextDue.length, logged: v.history, unknown: v.nextDue.length - known.length };
+    const live = v.nextDue.filter((d) => d.state !== "done"), known = live.filter((d) => d.state !== "unknown"), top = known[0] || null;
+    return { v, top, open: live.length, logged: v.history, unknown: live.length - known.length };
   }
   const toneOf = (n) => (!n || !n.top ? "none" : n.top.state === "overdue" ? "over" : n.top.state === "due soon" ? "soon" : "ok");
   const left = (d) => [d.milesLeft != null ? (d.milesLeft <= 0 ? `${num(-d.milesLeft)} mi over` : `${num(d.milesLeft)} mi to go`) : null, d.daysLeft != null ? (d.daysLeft <= 0 ? `${plural(-d.daysLeft, "day")} late` : `${plural(d.daysLeft, "day")} left`) : null].filter(Boolean).join(" · ");
@@ -99,7 +99,7 @@
     ["recall", "Recalls", "Open recalls and the winter pass", "#g-recalls", "M0 -30l30 52h-60z M0 -8v14 M0 14v2"],
   ];
   function shelves() {
-    const key = G.active(), n = next(key), soon = n ? n.v.nextDue.filter((d) => d.state !== "unknown").slice(0, 8) : [], papers = n ? (n.v.paperwork || []).filter((p) => p.date || p.due).slice(0, 8) : [];
+    const key = G.active(), n = next(key), soon = n ? n.v.nextDue.filter((d) => d.state !== "unknown" && d.state !== "done").slice(0, 8) : [], papers = n ? (n.v.paperwork || []).filter((p) => p.date || p.due).slice(0, 8) : [];
     return [
       soon.length ? { id: "due", title: `Coming due on the ${key === "mt07" ? "MT-07" : "Sorento"}`, note: "The sooner of the date and the miles", shape: "square", items: soon.map((d) => ({ id: d.id, title: d.name, sub: [d.dueDate ? "by " + d.dueDate : null, d.dueMiles ? "at " + num(d.dueMiles) + " mi" : null].filter(Boolean).join(" · ") || d.state, art: { sig: "d" + d.id + d.state + d.milesLeft + d.daysLeft, draw: (g, w, ht) => dueCard(g, w, ht, d) }, open: () => reveal("#g-services") })) } : null,
       papers.length ? { id: "paper", title: "Paperwork with a date", shape: "square", items: papers.map((p, i) => ({ id: "p" + i, title: p.title || p.kind || "Paperwork", sub: p.date || p.due, art: { sig: "pp" + i + (p.date || p.due), draw: (g, w, ht) => door(g, w, ht, TOOLS[6][4]) }, open: () => reveal("#g-paper-list") })) } : null,

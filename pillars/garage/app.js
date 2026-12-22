@@ -159,7 +159,7 @@
     };
     const g = getGarageMath();
     const svcs = S.get(K("services"), []);
-    const rank = { overdue: 0, "due soon": 1, ok: 2, unknown: 3 };
+    const rank = { overdue: 0, "due soon": 1, ok: 2, unknown: 3, done: 4 };
     return svcs.map((it) => {
       const last = lastFor(it);
       const st = g.dueStatus ? g.dueStatus(it, last, now) : { state: "unknown", dueDate: null, dueMiles: null };
@@ -343,8 +343,8 @@
       const cls = st.state === "overdue" ? "over" : st.state === "due soon" ? "soon" : "";
       const detail = st.state === "unknown"
         ? (nextDueDate ? `no service logged yet · est. next ${nextDueDate}` : "no service logged yet")
-        : `due ${st.dueDate || ""}${st.dueMiles ? ` / ${num(st.dueMiles)} mi` : ""} · ${st.milesLeft != null ? num(st.milesLeft) + " mi left" : ""}${st.daysLeft != null ? ` · ${st.daysLeft} days` : ""}`;
-      const interval = (it.miles || it.months) ? `every ${it.miles ? num(it.miles) + " mi" : ""}${it.miles && it.months ? " / " : ""}${it.months ? it.months + " mo" : ""}` : "—";
+        : st.state === "done" ? "done once, does not repeat" : `due ${st.dueDate || ""}${st.dueMiles ? ` / ${num(st.dueMiles)} mi` : ""} · ${st.milesLeft != null ? num(st.milesLeft) + " mi left" : ""}${st.daysLeft != null ? ` · ${st.daysLeft} days` : ""}`;
+      const interval = g.isOnce && g.isOnce(it) ? "once" : (it.miles || it.months) ? `every ${it.miles ? num(it.miles) + " mi" : ""}${it.miles && it.months ? " / " : ""}${it.months ? it.months + " mo" : ""}` : "—";
       return `<div class="kv svc ${cls}" data-rec="${esc(recRef("schedule", it.id))}"><span class="svc-main"><span class="svc-name">${esc(it.name)}</span> <span class="pill ${cls}">${st.state}</span><br><span class="stat-s">${detail}</span></span>
         <span class="svc-int">${interval}</span>
         <span class="row-actions"><button class="btn quiet small" data-sync="${esc(it.id)}" type="button">Sync to Kairos</button><button class="btn quiet small" data-edit="${esc(it.id)}" type="button">Edit interval</button></span>${nd ? `

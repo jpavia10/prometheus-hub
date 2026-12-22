@@ -20,3 +20,11 @@ test("the garage opens on its painted bay and keeps every tool", () => {
   for (const [x, y] of pts) assert.ok(x <= 1080 && y > 420 && y < 1000, `${x},${y}`);
   assert.doesNotMatch(room, /S\.set\(|S\.add\(|localStorage/);
 });
+
+test("a one-time service is done once logged and never falls due again", async () => {
+  const vm = await import("node:vm"), ctx = {}; ctx.globalThis = ctx; vm.runInNewContext(read("pillars/garage/calc.js"), ctx);
+  const G = ctx.GARAGE, now = { date: "2026-12-22", odometer: 6200 }, last = { date: "2026-12-22", odometer: 6200 };
+  assert.equal(G.dueStatus({ name: "Break-in (initial) service", miles: 600, months: 1 }, last, now).state, "done");
+  assert.equal(G.dueStatus({ name: "Engine oil - change", miles: 4000, months: 6 }, last, now).state, "ok");
+  assert.equal(G.dueStatus({ name: "Break-in (initial) service", miles: 600, months: 1 }, null, now).state, "unknown");
+});
