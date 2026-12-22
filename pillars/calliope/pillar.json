@@ -6,8 +6,8 @@
   "route": "pillars/calliope/",
   "group": "mind",
   "hue": 2,
-  "mission": "Reading your own texts: open a plain-text, Markdown or HTML file from this device, read it in the type and light you choose, mark passages with notes, and come back to the exact line. Reads Athenaeum's shelf without copying it; a passage goes to Athenaeum only through its own capture form.",
-  "signature": "The lectern: the text in its own lit column over the poet's loggia, a mark in the margin for every passage kept.",
+  "mission": "A reading room with seventeen great public-domain books ready to open, and your own texts beside them. Read in the type and light you choose or have it read aloud by the device's own voice, mark passages with notes, and come back to the exact line. Reads Athenaeum's shelf without copying it; a passage goes to Athenaeum only through its own capture form.",
+  "signature": "The painted book on the lectern is a real one: drag a page across to turn to another book, tap it to read on from the words it shows.",
   "owns": [
     "prometheus.calliope.shelf",
     "prometheus.calliope.marks",

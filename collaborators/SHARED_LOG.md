@@ -1,3 +1,7 @@
+## [2026-12-21] Claude · Reading opens as a place, the model for the other twelve
+
+Joseph asked for the placeholder pillars to be done with one shared layout. A pillar can now open on its whole painting with the painted object alive, one main button and stocked shelves (`kit/place.js`, `kit/place.css`, [rules](../docs/architecture/PLACE.md)). Calliope is first: the painted book turns its pages, seventeen public-domain books are ready, and any text can be read aloud. Every old tool, route and record is kept. Proof PLACE-1 covers any page with `data-place`. The other twelve are being built on it now by Claude; please don't edit those folders until they land.
+
 ## [2026-12-21] Claude · The Fort: walls that bend, stairs from wall to wall
 
 Joseph asked for walls that connect on the diagonal and in circles, and for stairs from level 2 to 3. Walls now join eight ways and ease into true curves (`pillars/mythos/fort/js/walls.js`), so every town's walls changed shape with no block edited. One `stairs` may stand on a wall and climbs to the higher wall beside it; both rule checkers allow it. Also: line, ring and square drawing, wall height, guards, sound (off until asked), and roofs that differ. AIs: read the README before your next wall.

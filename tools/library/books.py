@@ -37,7 +37,7 @@ def small(s): # a heading in capitals, set down
     keep = {"of", "the", "and", "a", "an", "in", "to", "on", "or", "by", "for", "with", "at"}; w = s.lower().split(); return " ".join(x if i and x in keep else re.sub(r"(^|[-'’(“\"])([a-zæ])", lambda m: m.group(1) + m.group(2).upper() if m.group(1) not in ("'", "’") else m.group(0), x) for i, x in enumerate(w))
 def clean(p):
     p = re.sub(r"\[(Illustration|Footnote|Transcriber)[^\]]*\]", "", p, flags=re.S); p = re.sub(r"\[Pg \d+\]|\{\d+\}|\[\d+\]|\[[A-Z]\]", "", p); verse = len(p.split("\n")) > 1 and all(len(l.strip()) < 58 for l in p.split("\n")) and sum(l.startswith((" ", "\t")) for l in p.split("\n")) >= len(p.split("\n")) * .7
-    p = ALL.sub("", p).replace("--", "\u2014"); lines = [re.sub(r"\s+", " ", l).strip() for l in p.split("\n")]; lines = [l for l in lines if l]; return ("\n" if verse else " ").join(lines)
+    p = ALL.sub("", p).replace("--", "\u2014"); table = len(re.findall(r"\.{5,}", p)) > 1 or bool(re.search(r"\.{6,}", p)); verse = verse or table; lines = [re.sub(r"\.{5,}", " \u2026 ", re.sub(r"\s+", " ", l)).strip() for l in p.split("\n")]; lines = [l for l in lines if l]; return ("\n" if verse else " ").join(lines)
 def main():
     OUT.mkdir(parents=True, exist_ok=True); idx = []
     for slug, g, title, author, year, tr, first, head, last, shelf, about, cover in B:

@@ -162,7 +162,22 @@ Before winter I built a chimney, and shingled the sides of my house, which were 
 
 I have thus a tight shingled and plastered house, ten feet wide by fifteen long, and eight-feet posts, with a garret and a closet, a large window on each side, two trap doors, one door at the end, and a brick fireplace opposite. The exact cost of my house, paying the usual price for such materials as I used, but not counting the work, all of which was done by myself, was as follows; and I give the details because very few are able to tell exactly what their houses cost, and fewer still, if any, the separate cost of the various materials which compose them:—
 
-Boards.......................... $ 8.03-1/2, mostly shanty boards. Refuse shingles for roof sides... 4.00 Laths............................ 1.25 Two second-hand windows with glass.................... 2.43 One thousand old brick........... 4.00 Two casks of lime................ 2.40 That was high. Hair............................. 0.31 More than I needed. Mantle-tree iron................. 0.15 Nails............................ 3.90 Hinges and screws................ 0.14 Latch............................ 0.10 Chalk............................ 0.01 Transportation................... 1.40 I carried a good part ———— on my back. In all...................... $28.12-1/2
+Boards …  $ 8.03-1/2, mostly shanty boards.
+Refuse shingles for roof sides... 4.00
+Laths …  1.25
+Two second-hand windows
+with glass …  2.43
+One thousand old brick …  4.00
+Two casks of lime …  2.40 That was high.
+Hair …  0.31 More than I needed.
+Mantle-tree iron …  0.15
+Nails …  3.90
+Hinges and screws …  0.14
+Latch …  0.10
+Chalk …  0.01
+Transportation …  1.40 I carried a good part
+———— on my back.
+In all …  $28.12-1/2
 
 These are all the materials, excepting the timber, stones, and sand, which I claimed by squatter's right. I have also a small woodshed adjoining, made chiefly of the stuff which was left after building the house.
 
@@ -179,9 +194,9 @@ Such is the universal law, which no man can ever outwit, and with regard to the 
 Before I finished my house, wishing to earn ten or twelve dollars by some honest and agreeable method, in order to meet my unusual expenses, I planted about two acres and a half of light and sandy soil near it chiefly with beans, but also a small part with potatoes, corn, peas, and turnips. The whole lot contains eleven acres, mostly growing up to pines and hickories, and was sold the preceding season for eight dollars and eight cents an acre. One farmer said that it was "good for nothing but to raise cheeping squirrels on." I put no manure whatever on this land, not being the owner, but merely a squatter, and not expecting to cultivate so much again, and I did not quite hoe it all once. I got out several cords of stumps in plowing, which supplied me with fuel for a long time, and left small circles of virgin mould, easily distinguishable through the summer by the greater luxuriance of the beans there. The dead and for the most part unmerchantable wood behind my house, and the driftwood from the pond, have supplied the remainder of my fuel. I was obliged to hire a team and a man for the plowing, though I held the plow myself. My farm outgoes for the first season were, for implements, seed, work, etc., $14.72-1/2. The seed corn was given me. This never costs anything to speak of, unless you plant more than enough. I got twelve bushels of beans, and eighteen bushels of potatoes, beside some peas and sweet corn. The yellow corn and turnips were too late to come to anything. My whole income from the farm was
 
 $ 23.44
-Deducting the outgoes............ 14.72-1/2
+Deducting the outgoes …  14.72-1/2
 ————
-There are left.................. $ 8.71-1/2
+There are left …  $ 8.71-1/2
 
 beside produce consumed and on hand at the time this estimate was made of the value of $4.50—the amount on hand much more than balancing a little grass which I did not raise. All things considered, that is, considering the importance of a man's soul and of today, notwithstanding the short time occupied by my experiment, nay, partly even because of its transient character, I believe that that was doing better than any farmer in Concord did that year.
 
@@ -191,31 +206,47 @@ I am wont to think that men are not so much the keepers of herds as herds are th
 
 By surveying, carpentry, and day-labor of various other kinds in the village in the meanwhile, for I have as many trades as fingers, I had earned $13.34. The expense of food for eight months, namely, from July 4th to March 1st, the time when these estimates were made, though I lived there more than two years—not counting potatoes, a little green corn, and some peas, which I had raised, nor considering the value of what was on hand at the last date—was
 
-Rice.................... $ 1.73-1/2 Molasses................. 1.73 Cheapest form of the saccharine. Rye meal................. 1.04-3/4 Indian meal.............. 0.99-3/4 Cheaper than rye. Pork..................... 0.22 All experiments which failed: Flour.................... 0.88 Costs more than Indian meal, both money and trouble. Sugar.................... 0.80 Lard..................... 0.65 Apples................... 0.25 Dried apple.............. 0.22 Sweet potatoes........... 0.10 One pumpkin.............. 0.06 One watermelon........... 0.02 Salt..................... 0.03
+Rice …  $ 1.73-1/2
+Molasses …  1.73 Cheapest form of the
+saccharine.
+Rye meal …  1.04-3/4
+Indian meal …  0.99-3/4 Cheaper than rye.
+Pork …  0.22
+All experiments which failed:
+Flour …  0.88 Costs more than Indian meal,
+both money and trouble.
+Sugar …  0.80
+Lard …  0.65
+Apples …  0.25
+Dried apple …  0.22
+Sweet potatoes …  0.10
+One pumpkin …  0.06
+One watermelon …  0.02
+Salt …  0.03
 
 Yes, I did eat $8.74, all told; but I should not thus unblushingly publish my guilt, if I did not know that most of my readers were equally guilty with myself, and that their deeds would look no better in print. The next year I sometimes caught a mess of fish for my dinner, and once I went so far as to slaughter a woodchuck which ravaged my bean-field—effect his transmigration, as a Tartar would say—and devour him, partly for experiment's sake; but though it afforded me a momentary enjoyment, notwithstanding a musky flavor, I saw that the longest use would not make that a good practice, however it might seem to have your woodchucks ready dressed by the village butcher.
 
 Clothing and some incidental expenses within the same dates, though little can be inferred from this item, amounted to
 
 $8.40-3/4
-Oil and some household utensils........ 2.00
+Oil and some household utensils …  2.00
 
 So that all the pecuniary outgoes, excepting for washing and mending, which for the most part were done out of the house, and their bills have not yet been received—and these are all and more than all the ways by which money necessarily goes out in this part of the world—were
 
-House................................. $ 28.12-1/2
-Farm one year........................... 14.72-1/2
-Food eight months....................... 8.74
-Clothing, etc., eight months............ 8.40-3/4
-Oil, etc., eight months................. 2.00
+House …  $ 28.12-1/2
+Farm one year …  14.72-1/2
+Food eight months …  8.74
+Clothing, etc., eight months …  8.40-3/4
+Oil, etc., eight months …  2.00
 ——————
-In all............................ $ 61.99-3/4
+In all …  $ 61.99-3/4
 
 I address myself now to those of my readers who have a living to get. And to meet this I have for farm produce sold
 
 $23.44
-Earned by day-labor.................... 13.34
+Earned by day-labor …  13.34
 ————
-In all............................. $36.78,
+In all …  $36.78,
 
 which subtracted from the sum of the outgoes leaves a balance of $25.21-3/4 on the one side—this being very nearly the means with which I started, and the measure of expenses to be incurred—and on the other, beside the leisure and independence and health thus secured, a comfortable house for me as long as I choose to occupy it.
 
@@ -602,19 +633,29 @@ Those summer days which some of my contemporaries devoted to the fine arts in Bo
 
 But to be more particular, for it is complained that Mr. Coleman has reported chiefly the expensive experiments of gentlemen farmers, my outgoes were,—
 
-For a hoe................................... $ 0.54 Plowing, harrowing, and furrowing............ 7.50 Too much. Beans for seed............................... 3.12-1/2 Potatoes for seed............................ 1.33 Peas for seed................................ 0.40 Turnip seed.................................. 0.06 White line for crow fence.................... 0.02 Horse cultivator and boy three hours......... 1.00 Horse and cart to get crop................... 0.75 ———— In all.................................. $14.72-1/2
+For a hoe …  $ 0.54
+Plowing, harrowing, and furrowing …  7.50 Too much.
+Beans for seed …  3.12-1/2
+Potatoes for seed …  1.33
+Peas for seed …  0.40
+Turnip seed …  0.06
+White line for crow fence …  0.02
+Horse cultivator and boy three hours …  1.00
+Horse and cart to get crop …  0.75
+————
+In all …  $14.72-1/2
 
 My income was (patrem familias vendacem, non emacem esse oportet), from
 
 Nine bushels and twelve quarts of beans sold.. $16.94
-Five " large potatoes..................... 2.50
-Nine " small.............................. 2.25
-Grass........................................... 1.00
-Stalks.......................................... 0.75
+Five " large potatoes …  2.50
+Nine " small …  2.25
+Grass …  1.00
+Stalks …  0.75
 ————
-In all.................................... $23.44
+In all …  $23.44
 Leaving a pecuniary profit,
-as I have elsewhere said, of.............. $8.71-1/2
+as I have elsewhere said, of …  $8.71-1/2
 
 This is the result of my experience in raising beans: Plant the common small white bush bean about the first of June, in rows three feet by eighteen inches apart, being careful to select fresh round and unmixed seed. First look out for worms, and supply vacancies by planting anew. Then look out for woodchucks, if it is an exposed place, for they will nibble off the earliest tender leaves almost clean as they go; and again, when the young tendrils make their appearance, they have notice of it, and will shear them off with both buds and young pods, sitting erect like a squirrel. But above all harvest as early as possible, if you would escape frosts and have a fair and salable crop; you may save much loss by this means.
 

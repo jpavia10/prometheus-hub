@@ -15,6 +15,8 @@ At Hub f140c202 and Worlds e6bf462, all 40 local index responses matched the che
 
 ### Thirteen reserved destinations
 
+> **21 Dec 2026: none of these is a placeholder any more.** All thirteen workflows below shipped on 17 December ([what each does](../review/CLAUDE-JOURNEYS-2026-12-17.md)). They still opened as one template with empty shelves, so Claude is rebuilding them as [places](PLACE.md): the painted object works, and there is something to do before any record exists. Calliope is live; the other twelve are in progress with Claude. The table is kept as the record of the first release.
+
 These are proposed first releases in order, not feature claims. Keep a page marked planned until it actually works. Follow docs/pillars/C1-DECISIONS.md and reconcile the atlas, deck, registry, local manifest, room objects, service worker and count-dependent tests together. Preserve routes and update the expected identities in city-finder and placeholder-foundations proofs without weakening the checks.
 
 | District / ID | First usable workflow |
