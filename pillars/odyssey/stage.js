@@ -57,7 +57,7 @@
   }
   const stroke = (g, P, test) => { g.beginPath(); let on = false; for (const p of P) { if (test(p)) { on ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y); on = true; } else on = false; } };
 
-  PK.stage({
+  (window.ODYSSEY_GLOBE_MOUNT || PK.stage)({
     label: "Your travel world: every trip on a globe, from where you left to each stop. Tap for the next trip.",
     data(St) {
       const I = PK.ink, today = I.today();
@@ -142,30 +142,30 @@
       if (hp.z > 0.02) {
         const pulse = St.still ? 0.45 : (t * 0.55) % 1;
         I.arc(g, hp.x, hp.y, 3.5 + pulse * 13, 0, Math.PI * 2, "#ffffff", 1, 0.5 * (1 - pulse));
-        I.dot(g, hp.x, hp.y, 2.6, "#ffffff"); I.text(g, "HOME", hp.x + 7, hp.y - 7, { size: 8.5, weight: 700, color: "#ffffff", alpha: 0.85, spacing: 1.4 });
+        I.dot(g, hp.x, hp.y, 2.6, "#ffffff"); I.text(g, "Home", hp.x + 8, hp.y - 8, { size: 13, weight: 600, color: "#ffffff", alpha: 0.9 });
       }
       I.glow(g, A, 12); I.arc(g, cx, cy, R, 0, Math.PI * 2, A, 1.1, 0.5); I.noGlow(g);
 
       /* wide screens: every trip down the left in the order you took them, the one in view lit */
       if (w >= 720 && D.trips.length) {
-        const row = Math.min(22, (h - 70) / D.trips.length), y0 = h / 2 - (row * D.trips.length) / 2 + row / 2;
-        I.text(g, "EVERY TRIP", 28, y0 - row - 2, { size: 8.5, weight: 700, color: A, spacing: 2, alpha: 0.8 });
+        const row = Math.min(24, (h - 70) / D.trips.length), y0 = h / 2 - (row * D.trips.length) / 2 + row / 2;
+        I.text(g, "Every trip", 28, y0 - row - 2, { size: 13, weight: 600, color: A, alpha: 0.9 });
         D.trips.forEach((tr, i) => {
           const y = y0 + i * row, on = i === view.i, col = tr.ahead ? GOLD : on ? A : "#dfe6f5";
           if (on) { I.halo(g, 22, y, 10, col, 0.8); I.dot(g, 22, y, 2.2, "#ffffff"); } else I.dot(g, 22, y, 1.3, col, 0.5);
-          I.text(g, tr.year, 34, y, { size: 9, weight: 700, color: col, alpha: on ? 0.95 : 0.45, spacing: 1 });
-          I.text(g, I.fit(g, tr.name, Math.min(240, cx - R - 110), 10.5, on ? 600 : 500), 66, y, { size: 10.5, weight: on ? 600 : 500, color: on ? "#f4f1ea" : "#dfe6f5", alpha: on ? 1 : 0.5 });
+          I.text(g, tr.year, 34, y, { size: 13, weight: 600, color: col, alpha: on ? 0.95 : 0.5 });
+          I.text(g, I.fit(g, tr.name, Math.min(260, cx - R - 110), 13, on ? 600 : 500), 74, y, { size: 13, weight: on ? 600 : 500, color: on ? "#f4f1ea" : "#dfe6f5", alpha: on ? 1 : 0.5 });
         });
       }
 
       /* words: the whole record at the top, the trip in view at the bottom */
-      I.text(g, `${D.trips.length} ${D.trips.length === 1 ? "TRIP" : "TRIPS"} · ${D.places.length} PLACES · ${D.countries} ${D.countries === 1 ? "COUNTRY" : "COUNTRIES"}`, w - 14, 18, { size: 8.5, weight: 700, align: "right", color: "#dfe6f5", spacing: 1.4, alpha: 0.6 });
+      I.text(g, `${D.trips.length} ${D.trips.length === 1 ? "trip" : "trips"} · ${D.places.length} places · ${D.countries} ${D.countries === 1 ? "country" : "countries"}`, w - 14, 20, { size: 13, weight: 500, align: "right", color: "#dfe6f5", alpha: 0.8 });
       if (cur) {
-        I.text(g, I.fit(g, cur.name, w - 36, 13.5, 600), cx, h - 31, { size: 13.5, weight: 600, align: "center", color: cur.ahead ? "#ffe2a3" : "#f4f1ea" });
-        const sub = `${cur.ahead ? "AHEAD · " : ""}${cur.year} · ${cur.days} ${cur.days === 1 ? "DAY" : "DAYS"} · ${cur.stops.length} ${cur.stops.length === 1 ? "STOP" : "STOPS"} · ${view.i + 1} OF ${D.trips.length}`;
-        I.text(g, sub, cx, h - 14, { size: 8.5, weight: 600, align: "center", color: "#dfe6f5", spacing: 1.3, alpha: 0.62 });
-      } else I.text(g, "File a trip below to see it on the globe", cx, h - 16, { size: 10.5, align: "center", color: "#dfe6f5", alpha: 0.8 });
-      if (D.away) I.text(g, "AWAY · HOME VIEW PRIORITIZED", cx, 36, { size: 9.5, weight: 700, align: "center", color: "#ffd27a", spacing: 2 });
+        I.text(g, I.fit(g, cur.name, w - 36, 15, 600), cx, h - 32, { size: 15, weight: 600, align: "center", color: cur.ahead ? "#ffe2a3" : "#f4f1ea" });
+        const sub = `${cur.ahead ? "Ahead · " : ""}${cur.year} · ${cur.days} ${cur.days === 1 ? "day" : "days"} · ${cur.stops.length} ${cur.stops.length === 1 ? "stop" : "stops"} · ${view.i + 1} of ${D.trips.length}`;
+        I.text(g, sub, cx, h - 12, { size: 13, weight: 500, align: "center", color: "#dfe6f5", alpha: 0.75 });
+      } else I.text(g, "File a trip below to see it on the globe", cx, h - 16, { size: 13, align: "center", color: "#dfe6f5", alpha: 0.8 });
+      if (D.away) I.text(g, "You're away", cx, 36, { size: 13, weight: 600, align: "center", color: "#ffd27a" });
     },
   });
 })();

@@ -326,6 +326,7 @@
       paintMap(legOf(photos[Math.max(cur, 0)]));
     };
     root.start = () => go(0, true);
+    root._go = (id) => { const k = photos.findIndex((p) => p.id === id); if (k >= 0) go(k); };
     return root;
   }
 
@@ -690,6 +691,7 @@
 
   $("#o-form").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
+    const bad = TRIP.checkDates(f.start.value, f.end.value); if (bad) return PK.need ? PK.need(f.end, bad) : toast(bad);   // a return before the departure was filed as a 0-night trip (22 Dec 2026)
     const t = S.add("trips", { name: f.name.value.trim(), dest: f.dest.value.trim(), start: f.start.value, end: f.end.value, cold: f.cold.checked, rain: f.rain.checked, beach: f.beach.checked, work: f.work.checked, car: f.car.checked, kids: f.kids.checked });
     publishTrip(t); f.reset(); toast("Trip filed"); paint();
   });
@@ -698,6 +700,18 @@
   paintDataset();
   atlasReady = true;
   paint();
+
+  /* For the room (room.js, 22 Dec 2026): the trips as stored, and a way to open one at a photo. Reads only. */
+  window.ODYSSEY_APP = {
+    trips: () => S.list("trips").filter((t) => t.start),
+    photos: (id) => PH[id] || [],
+    isPast, nights, span, longDate, seedOf,
+    openTrip(id, photoId) {
+      toggle(id, true); const c = document.querySelector(`.trip[data-trip="${CSS.escape(id)}"]`); if (!c) return;
+      if (photoId && c._jr && c._jr._go) c._jr._go(photoId);
+      c.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
+    },
+  };
 
   /* Mountain Departure Lockup & Return Thaw Checklist */
   (function mountOdysseyLockup() {
@@ -723,7 +737,7 @@
           <h2 style="margin:0">Mountain House Departure Lockup &amp; Return Thaw</h2>
           <span class="pill">${done} / ${ITEMS.length} checked</span>
         </div>
-        <p class="stat-s" style="margin:6px 0 10px">Pre-trip freeze, water, pet, and return checklist for leaving 4,632 ft elevation unattended.</p>
+        <p class="stat-s" style="margin:6px 0 10px">Pre-trip freeze, water, pet and return checklist for leaving the mountain house empty in winter.</p>
         <div style="display:grid;gap:6px">${ITEMS.map(([k, label]) =>
           `<label class="check"><input type="checkbox" data-lk="${k}" ${st[k] ? "checked" : ""}> ${esc(label)}</label>`
         ).join("")}</div>

@@ -245,3 +245,15 @@
 .at-pick > b{font-weight:600;color:var(--ink)}
 .at-visit{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;font-size:14px;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.at-pick{animation:ix-in .3s ease}}
+
+/* The room (22 Dec 2026, docs/architecture/PLACE.md): the trip files in the city's materials. Labels in plain case at 13 px or more,
+   no letter-spaced capitals; the globe sits with the tools. */
+body[data-place] :is(.pill, .board-k, .trip-route, .tl-head, .check-col h4, .route-meta, .place-kind, .budget h4, .plans summary, .ix-c, .days summary, .lms summary) { font-size: 13px; letter-spacing: 0; text-transform: none; }
+body[data-place] .trip-route .trip-from, body[data-place] .trip-route .trip-to { text-transform: none; }
+body[data-place] .board { border-color: var(--p-rim); background: var(--p-panel); }
+body[data-place] .board-v { font-family: var(--p-serif); color: var(--p-cream); }
+body[data-place] .trip h3, body[data-place] .ix-b b { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); }
+body[data-place] .check { min-height: 44px; display: flex; align-items: center; gap: 8px; font-size: 14px; }
+body[data-place] .jr-nav { min-width: 44px; min-height: 44px; }
+.o-globe-frame canvas { display: block; width: 100%; height: 360px; border-radius: 14px; background: radial-gradient(ellipse at 50% 45%, #10223a, #060c16 70%); cursor: pointer; }
+@media (min-width: 860px) { .o-globe-frame canvas { height: 440px; } }
