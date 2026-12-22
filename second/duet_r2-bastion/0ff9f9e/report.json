@@ -1,0 +1,73 @@
+{
+ "taken": "2026-12-22T21:31:37Z",
+ "pillars": {
+  "bastion": {
+   "load_s": 0.36,
+   "first": {
+    "url": "/pillars/bastion/",
+    "y": 0,
+    "pageScreens": 3,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The gear room",
+     "Look it up"
+    ],
+    "tabs": [
+     "Go-bag and gear",
+     "Checklists",
+     "Storm watch",
+     "Local risk",
+     "Water and power",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "Add an item",
+   "goldTitle": "Start with what is in the go-bag",
+   "land": {
+    "url": "/pillars/bastion/",
+    "y": 522,
+    "pageScreens": 3,
+    "cover": 53,
+    "topEl": "p.place-sub \"Name it, say how many and when it runs out, on the\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The gear room",
+     "Look it up"
+    ],
+    "tabs": [
+     "Go-bag and gear",
+     "Checklists",
+     "Storm watch",
+     "Local risk",
+     "Water and power",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
