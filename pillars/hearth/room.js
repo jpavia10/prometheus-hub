@@ -67,7 +67,17 @@
   function openRoom(id) {
     H.show("house"); H.inspectRoom(id);
     /* straight to it: a smooth scroll this long is easily cut short by the page settling */
-    requestAnimationFrame(() => { const v = document.getElementById("h-room-view"); if (v && !v.hidden) { v.scrollIntoView({ block: "start" }); scrollBy(0, -72); } });
+    requestAnimationFrame(() => { const v = document.getElementById("h-room-view"); if (v && !v.hidden) settle(v); });
+  }
+  /* The 3D house above the room view grows as it loads, which pushed the room off the screen (probe 93b477c, phone: top 759 of 832).
+     Keep the room under the tabs while the page settles, for a moment, unless the person scrolls themselves. */
+  function settle(v) {
+    const tabs = document.querySelector(".pk-tabs, .tabs, [role=tablist]"), off = () => { if (!tabs) return 72; const cs = getComputedStyle(tabs); return Math.max(72, (cs.position === "sticky" ? parseFloat(cs.top) || 0 : 0) + tabs.offsetHeight + 12); };
+    const put = () => scrollBy(0, v.getBoundingClientRect().top - off());
+    put(); let mine = true; const stop = () => { mine = false; };
+    addEventListener("wheel", stop, { once: true, passive: true }); addEventListener("touchstart", stop, { once: true, passive: true });
+    const ro = new ResizeObserver(() => { if (mine && Math.abs(v.getBoundingClientRect().top - off()) > 24) put(); }); ro.observe(document.body);
+    setTimeout(() => { mine = false; ro.disconnect(); removeEventListener("wheel", stop); removeEventListener("touchstart", stop); }, 2500);
   }
 
   /* the photo cut to the window's own shape */
