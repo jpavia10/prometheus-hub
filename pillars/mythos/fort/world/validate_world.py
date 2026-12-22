@@ -66,6 +66,8 @@ def check(world):
     for b in world["blocks"]:
         f = b.get("foot")
         if not f:
+            if b["type"] in FOOT and b["owner"] != "joseph":
+                errors.append(f"{b['id']}: a {b['type']} needs its true ground, {FOOT[b['type']][0]} by {FOOT[b['type']][1]} tiles, not one")
             continue
         size = FOOT.get(b["type"])
         if not size or len(f) != 5 or (f[2], f[3]) != (size if f[4] % 2 == 0 else size[::-1]) or not (0 <= f[0] < f[2] and 0 <= f[1] < f[3] and 0 <= f[4] < 4):

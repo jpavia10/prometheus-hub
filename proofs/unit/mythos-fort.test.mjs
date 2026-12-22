@@ -27,12 +27,12 @@ test("the shared world is legal, and what the game loads is made from it", () =>
   assert.match(execFileSync(process.execPath, [new URL("tools/mythos/fort-pack.mjs", root).pathname, "--check"], { encoding: "utf8" }), /packs current/);
   for (const [owner, p] of Object.entries(pack(W))) { const a = unpack(p), b = W.blocks.filter((x) => x.owner === owner); assert.equal(a.length, b.length); a.forEach((x, i) => { for (const k of ["type", "x", "y", "placed_at"]) assert.equal(x[k], b[i][k]); assert.equal(x.level, b[i].level || 1); assert.equal(x.rotation, b[i].rotation || 0); }); }
 });
-test("Sebastian's and Gemini's towns match their folded change files", () => {
-  /* Sebastian from the phase-1 zip of 21 Dec 2026; Gemini from tools/mythos/town-gemini.mjs folded via fort-fold.mjs */
-  assert.equal(W.blocks.filter((b) => b.owner === "sebastian").length, 5450);
-  assert.equal(W.blocks.filter((b) => b.owner === "gemini").length, 35507);
-  assert.equal(digest("sebastian"), "88ce1001ce99b1e24813cebcce87c617bf600f884304d6ba7c26587dbd0c78c9");
-  assert.equal(digest("gemini"), "c5b975d94da173de6a7b37543369ab12224d9f85f0055026db32cd77f24cf1b9");
+test("Sebastian's and Gemini's towns match their folded change files, less the one-tile stand-ins", () => {
+  /* Sebastian from the phase-1 zip of 21 Dec 2026; Gemini from tools/mythos/town-gemini.mjs. On 22 Dec Joseph had every big building that was still one tile taken out (grow-towns.mjs --clear) */
+  assert.equal(W.blocks.filter((b) => b.owner === "sebastian").length, 5427); assert.equal(W.blocks.filter((b) => b.owner === "gemini").length, 35297); assert.equal(digest("sebastian"), "080ce1538a0b02caca3b833e2d9ce6b7fec6c4b747c18d1adf4db2751affffb2"); assert.equal(digest("gemini"), "21338ab6428f2244efd96ae60e83abf7df437c97bb86b6c8818cb7110b7f3e39");
+});
+test("no big building stands on one tile in an AI town, and neither checker lets one in", () => {
+  assert.deepEqual(W.blocks.filter((b) => FOOT[b.type] && !b.foot && b.owner !== "joseph").map((b) => b.id), []); const w = structuredClone({ ...W, blocks: [] }); w.blocks.push({ id: "x", owner: "grok", type: "keep", x: 2500, y: 4250, rotation: 0, level: 1, placed_by: "grok", placed_at: "2026-12-22T00:00:00Z" }); assert.match(validate(w).join(), /needs its true ground, 7 by 7/); w.blocks[0].owner = w.blocks[0].placed_by = "joseph"; w.blocks[0].y = 2500; assert.equal(validate(w).length, 0, "his own are his to change");
 });
 test("Joseph's land is his: no AI block or hill touches it", () => {
   for (const b of W.blocks) if (b.owner !== "joseph") assert.ok(!(Math.abs(b.x - 2500) <= 375 && Math.abs(b.y - 2500) <= 375), b.id);
