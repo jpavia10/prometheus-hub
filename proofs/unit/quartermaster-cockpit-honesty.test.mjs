@@ -6,9 +6,11 @@ import { runInNewContext } from 'node:vm';
 const cockpitSrc = readFileSync(new URL('../../kit/homestead-cockpit.js', import.meta.url), 'utf8');
 const calcSrc = readFileSync(new URL('../../pillars/quartermaster/calc.js', import.meta.url), 'utf8');
 
-function runQuartermasterCockpit(initialStorage = {}) {
+function runQuartermasterCockpit(initialStorage = {}, opts = {}) {
   const store = new Map(Object.entries(initialStorage));
   const canvasTexts = [];
+  const canvasCalls = [];
+  const canvasW = opts.width || 600;
   let pendingTimer = null;
 
   function makeEl(tag) {
@@ -20,7 +22,7 @@ function runQuartermasterCockpit(initialStorage = {}) {
       attrs: {},
       children: [],
       textContent: '',
-      width: 600,
+      width: canvasW,
       height: 186,
       parentNode: null,
       classList: {
@@ -36,12 +38,13 @@ function runQuartermasterCockpit(initialStorage = {}) {
       insertBefore(ch, ref) { const i = this.children.indexOf(ref); if (i >= 0) this.children.splice(i, 0, ch); else this.children.unshift(ch); ch.parentNode = this; return ch; },
       replaceChildren(...kids) { this.children = []; for (const k of kids) this.appendChild(k); },
       get firstChild() { return this.children[0] || null; },
-      getBoundingClientRect() { return { width: 600, height: 186 }; },
+      getBoundingClientRect() { return { width: canvasW, height: 186 }; },
       getContext() {
         return {
           setTransform() {}, clearRect() {}, beginPath() {}, roundRect() {},
           moveTo() {}, lineTo() {}, stroke() {}, fill() {}, setLineDash() {},
-          fillText(t) { canvasTexts.push(String(t)); },
+          measureText(t) { return { width: String(t).length * 6.8 }; },
+          fillText(t, x, y) { canvasTexts.push(String(t)); canvasCalls.push({ text: String(t), x, y }); },
           strokeStyle: '', fillStyle: '', font: '', textAlign: 'left'
         };
       }
@@ -79,6 +82,7 @@ function runQuartermasterCockpit(initialStorage = {}) {
   sandbox.globalThis = sandbox;
 
   runInNewContext(calcSrc, sandbox);
+  if (opts.setupCalc) opts.setupCalc(sandbox.QM_CALC);
   runInNewContext(cockpitSrc, sandbox);
   if (pendingTimer) pendingTimer();
 
@@ -93,7 +97,7 @@ function runQuartermasterCockpit(initialStorage = {}) {
   }
 
   const note = findReadout(app);
-  return { canvasTexts, noteText: note ? note.textContent : '' };
+  return { canvasTexts, canvasCalls, noteText: note ? note.textContent : '' };
 }
 
 test('Quartermaster cockpit shows honest empty state with zero invented figures when no stops are saved', () => {
@@ -119,4 +123,41 @@ test('Quartermaster cockpit computes real corridor run from saved open stops and
   assert.match(combined, /84 mi/i, 'must use real Bakersfield corridor round-trip miles (84 mi)');
   assert.doesNotMatch(combined, /Sorento Hybrid/i, 'must not hardcode vehicle name');
   assert.doesNotMatch(combined, /No valley stops queued/i, 'must not show empty state when real stops exist');
+});
+
+test('Quartermaster bundled verdict fits a 384 px phone canvas without cutting figures mid-number', () => {
+  const stops = [
+    { id: '1', item: 'Lumber', corridor: 'longrun', store: 'Yard', qty: 2, done: false },
+    { id: '2', item: 'Hardware', corridor: 'longrun', store: 'Supply', qty: 1, done: false },
+    { id: '3', item: 'Pantry', corridor: 'longrun', store: 'Wholesale', qty: 3, done: false }
+  ];
+  const canvasW = 336;
+  const maxW = canvasW - 44;
+  let expectedEv = null;
+  const { canvasCalls } = runQuartermasterCockpit(
+    { 'prometheus.quartermaster.stops': JSON.stringify(stops) },
+    {
+      width: canvasW,
+      setupCalc(calc) {
+        calc.CORRIDORS.push({
+          id: 'longrun',
+          name: 'Greater Los Angeles Metropolitan Basin Valley Run (I-5 South)',
+          roundTripMiles: 1248,
+          elevDropFt: 3900,
+          hubs: 'Specialty Suppliers'
+        });
+        expectedEv = calc.evaluateRun({ corridorId: 'longrun', mpg: 36, stopCount: 3 });
+      }
+    }
+  );
+  const verdictCalls = canvasCalls.filter((c) => c.y >= 136);
+  assert.ok(verdictCalls.length >= 1, 'verdict box must draw at least one line');
+  for (const c of verdictCalls) {
+    assert.ok(c.text.length * 6.8 <= maxW, `line overflows 384px phone box (${Math.round(c.text.length * 6.8)}px > ${maxW}px): ${c.text}`);
+  }
+  const joined = verdictCalls.map((c) => c.text).join(' ');
+  assert.ok(joined.includes('1248 mi'), `four-digit miles must not be cut: ${joined}`);
+  assert.ok(joined.includes('$' + expectedEv.tripCost.toFixed(2)), `trip cost must not be cut: ${joined}`);
+  assert.ok(joined.includes('$' + expectedEv.bundleSavings.toFixed(2)), `bundle savings must not be cut: ${joined}`);
+  assert.match(joined, /est\./, `estimated figures must stay labeled est.: ${joined}`);
 });

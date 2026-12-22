@@ -4,7 +4,7 @@
    cell carries what is in the room. Tap a room to open it (HEARTH.inspectRoom). */
 (function () {
   let hit = [];
-  PK.stage({
+  (window.HEARTH_SECTION_MOUNT || PK.stage)({
     label: "The house in section: every room's renovation progress and contents (tap a room)",
     data() {
       if (!window.HEARTH || !HEARTH.house) return null;
