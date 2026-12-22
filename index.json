@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-aegis-20261222-1103",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/51032433174",
+   "before": {
+    "ref": "main",
+    "commit": "ede835813717fb32f1eee59f66a08c6331435078"
+   },
+   "after": {
+    "ref": "duet/aegis",
+    "commit": "46c914ef4b2c4c384e787686c848e9c12ffd0812"
+   },
+   "taken": "2026-12-22T11:07:57Z"
+  },
+  {
    "label": "duet-quartermaster-20261222-1027",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/51025975178",
