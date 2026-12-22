@@ -80,6 +80,9 @@
         draw(g, S, I) { const past = Math.max(0, Math.min(1, (scrollY || 0) / (innerHeight * 0.55))); if (past >= 1 || body.classList.contains("pk-world-peek") && o.scene.hideInView) return; g.globalAlpha = 1 - past; S.fade = 1 - past; draw(g, S, I); g.globalAlpha = 1; } });
     }
 
+    /* with motion turned off a scene draws once; its own pictures may land after that, so it is drawn again as they do */
+    if (scene && scene.S.still) for (const ms of [250, 700, 1500, 3000, 6000]) setTimeout(() => { try { scene.frame(); } catch (_) { /* its next change will */ } }, ms);
+
     /* ---------- the next thing ---------- */
     function paintNow() {
       if (!now || !o.now) return; const n = o.now(); if (!n) { now.hidden = true; return; } now.hidden = false;

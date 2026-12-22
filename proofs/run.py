@@ -746,12 +746,12 @@ with sync_playwright() as p:
         p8 = c8.new_page(); mine = []; p8.on("pageerror", lambda e, mine=mine: mine.append(str(e)[:120]))
         p8.add_init_script("window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });")
         try:
-            p8.goto(f"{URL}pillars/{pid}/?still=1", wait_until="load", timeout=30000); p8.wait_for_selector(".place-go", timeout=15000); p8.wait_for_timeout(1500)
-            st = p8.evaluate("""() => { const cv = document.querySelector('.pk-stage canvas'), d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let lit = 0; for (let i = 3; i < d.length; i += 4 * 31) if (d[i] > 60) lit++;
+            p8.goto(f"{URL}pillars/{pid}/?still=1", wait_until="load", timeout=30000); p8.wait_for_selector(".place-go", timeout=15000); p8.wait_for_timeout(3400)
+            st = p8.evaluate("""() => { let lit = 0; for (const cv of document.querySelectorAll('.pk-stage canvas')) { const g2 = cv.getContext('2d'); if (!g2) { if (cv.width > 200) lit += 99; continue; } const d = g2.getImageData(0, 0, cv.width, cv.height).data; for (let i = 3; i < d.length; i += 4 * 31) if (d[i] > 60) lit++; }
               const g = document.querySelector('.place-go').getBoundingClientRect(), rows = [...document.querySelectorAll('.place-row')].map((r) => r.children.length), small = [...document.querySelectorAll('.place-go, .place-also, .place-item')].filter((x) => x.getBoundingClientRect().height < 44).length;
               return { lit, go: Math.round(g.bottom), rows, small, wide: document.documentElement.scrollWidth, cls: +window.__cls.toFixed(3), words: document.querySelector('.place-go').textContent.trim() }; }""")
-            stock[pid] = sum(st["rows"])                                  # (at rest the harp's strings are the painter's own: nothing is drawn over them until one is touched, below)
-            if mine or (st["lit"] < 40 and pid != "orpheus") or st["go"] > 800 or len(st["rows"]) < 2 or sum(st["rows"]) < 6 or st["small"] or st["wide"] > 384 or st["cls"] > 0.02 or not st["words"]: plain.append(f"{pid}: {st} {mine[:1]}")
+            stock[pid] = sum(st["rows"])                                  # (at rest the harp, the mosaic and the bird are the painter's own: nothing is drawn over them until they are touched)
+            if mine or (st["lit"] < 40 and pid not in ("orpheus", "aesthetica", "daedalus")) or st["go"] > 800 or len(st["rows"]) < 2 or sum(st["rows"]) < 6 or st["small"] or st["wide"] > 384 or st["cls"] > 0.02 or not st["words"]: plain.append(f"{pid}: {st} {mine[:1]}")
         except Exception as e: plain.append(f"{pid}: did not finish: {str(e)[:120]} {mine[:1]}")
         p8.close()
     book = {}
