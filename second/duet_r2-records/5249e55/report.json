@@ -1,0 +1,75 @@
+{
+ "taken": "2026-12-22T20:17:32Z",
+ "pillars": {
+  "records": {
+   "load_s": 0.28,
+   "first": {
+    "url": "/pillars/records/",
+    "y": 0,
+    "pageScreens": 2.6,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The archive",
+     "Look it up"
+    ],
+    "tabs": [
+     "What needs you",
+     "Year ahead",
+     "File a paper",
+     "Every paper",
+     "Ready-made dates",
+     "Look it up",
+     "Tax forms on their wa\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "File a paper",
+   "goldTitle": "File your first paper",
+   "land": {
+    "url": "/pillars/records/",
+    "y": 1251,
+    "pageScreens": 3.1,
+    "cover": 171,
+    "topEl": "main#app \"What needs youYear aheadFile a paperEvery paperRea\"",
+    "fieldsInView": 12,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The archive",
+     "Look it up"
+    ],
+    "tabs": [
+     "What needs you",
+     "Year ahead",
+     "File a paper",
+     "Every paper",
+     "Ready-made dates",
+     "Look it up",
+     "Tax forms on their wa\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
