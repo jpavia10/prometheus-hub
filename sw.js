@@ -234,6 +234,7 @@ var SHELL = [
   "./pillars/records/tax-forms-2026.js",
   "./pillars/records/tax-forms-view.js",
   "./pillars/selling/calc.js",
+  "./pillars/selling/room.js",
   "./pillars/selling/pipeline-data.js",
   "./pillars/selling/research-r6.js"
 ]).concat([
