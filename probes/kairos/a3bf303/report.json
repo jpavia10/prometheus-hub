@@ -1,0 +1,543 @@
+{
+ "pillar": "kairos",
+ "taken": "2026-12-22T07:45:16Z",
+ "sets": {
+  "before": {
+   "commit": "dfa58e1a61c9c8c96b78f328397fbb88d913a901",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.32,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Kairos Meridian"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Time \u00b7 the day"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Christmas Day"
+       ],
+       [
+        "button.pk-cp-pill",
+        11.5,
+        "\u25b6 Focus Brown Noise"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "p.chrono-eyebrow",
+        11,
+        "Now \u00b7 Monday"
+       ],
+       [
+        "span#k-hero-dow",
+        11,
+        "Monday"
+       ],
+       [
+        "p#k-hero-iso.chrono-iso",
+        12,
+        "2026-12-21"
+       ],
+       [
+        "p.chrono-next-eyebrow",
+        11,
+        "Next deadline"
+       ],
+       [
+        "p.chrono-next-meta",
+        11.5,
+        "2026-12-25 \u00b7 federal holiday"
+       ],
+       [
+        "h2",
+        11,
+        "Natural-Language Quick Add"
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "Type naturally"
+       ],
+       [
+        "span#k-today-label",
+        11,
+        "2026-12-21"
+       ],
+       [
+        "label.f",
+        10.5,
+        "ProtocolPomodoro Technique (25/5)52/17 R"
+       ],
+       [
+        "span",
+        10,
+        "WORK 25M"
+       ],
+       [
+        "button#k-start-method.btn.small",
+        12.5,
+        "Start Method"
+       ],
+       [
+        "button.btn.quiet",
+        12.5,
+        "25m"
+       ],
+       [
+        "button#f-stop.btn.quiet",
+        12.5,
+        "Stop"
+       ],
+       [
+        "button#ki-export.btn.small",
+        12.5,
+        "Download .ics of my events"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Nothi"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Desk"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 3643
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.22,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Kairos Meridian"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Time \u00b7 the day"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Christmas Day"
+       ],
+       [
+        "button.pk-cp-pill",
+        11.5,
+        "\u25b6 Focus Brown Noise"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "p.chrono-eyebrow",
+        11,
+        "Now \u00b7 Monday"
+       ],
+       [
+        "span#k-hero-dow",
+        11,
+        "Monday"
+       ],
+       [
+        "p#k-hero-iso.chrono-iso",
+        12,
+        "2026-12-21"
+       ],
+       [
+        "p.chrono-next-eyebrow",
+        11,
+        "Next deadline"
+       ],
+       [
+        "p.chrono-next-meta",
+        11.5,
+        "2026-12-25 \u00b7 federal holiday"
+       ],
+       [
+        "h2",
+        11,
+        "Natural-Language Quick Add"
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "Type naturally"
+       ],
+       [
+        "span#k-today-label",
+        11,
+        "2026-12-21"
+       ],
+       [
+        "label.f",
+        10.5,
+        "ProtocolPomodoro Technique (25/5)52/17 R"
+       ],
+       [
+        "span",
+        10,
+        "WORK 25M"
+       ],
+       [
+        "button#k-start-method.btn.small",
+        12.5,
+        "Start Method"
+       ],
+       [
+        "button.btn.quiet",
+        12.5,
+        "25m"
+       ],
+       [
+        "button#f-stop.btn.quiet",
+        12.5,
+        "Stop"
+       ],
+       [
+        "button#ki-export.btn.small",
+        12.5,
+        "Download .ics of my events"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Nothi"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Desk"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "button.pk-cp-pill",
+        130,
+        30,
+        "\u25b6 Focus Brown Noise"
+       ],
+       [
+        "button#t-now.tab",
+        112,
+        40,
+        "Now & Focus"
+       ],
+       [
+        "button#t-risk.tab",
+        134,
+        40,
+        "Collisions & Risk"
+       ],
+       [
+        "button#t-week.tab",
+        67,
+        40,
+        "Week"
+       ],
+       [
+        "button#t-due.tab",
+        130,
+        40,
+        "Every Deadline"
+       ],
+       [
+        "button#t-add.tab",
+        99,
+        40,
+        "Add Event"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "button#k-start-method.btn.small",
+        104,
+        34,
+        "Start Method"
+       ],
+       [
+        "button.btn.quiet",
+        53,
+        34,
+        "25m"
+       ],
+       [
+        "button#f-stop.btn.quiet",
+        54,
+        34,
+        "Stop"
+       ],
+       [
+        "button#ki-export.btn.small",
+        180,
+        34,
+        "Download .ics of my events"
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 2906
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "a3bf3035ee85091acb68499a7591b36d7ccc6859",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-focus.png",
+      "phone-05-month.png"
+     ],
+     "errors": [],
+     "load_s": 0.28,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 4179
+     },
+     "focus": {
+      "left": 1498,
+      "card": {
+       "kicker": "Focus block \u00b7 Pomodoro Technique (25/5)",
+       "title": "25 min left of 25",
+       "go": "Open the focus clock"
+      }
+     },
+     "added": {
+      "kicker": "Next up",
+      "title": "dentist",
+      "go": "Mark it done"
+     },
+     "month": {
+      "sel": {
+       "month": 11,
+       "row": null
+      },
+      "card": {
+       "kicker": "December \u00b7 1 of yours, 3 reference",
+       "title": "dentist",
+       "go": "Mark it done"
+      }
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-focus.png",
+      "desktop-05-month.png"
+     ],
+     "errors": [],
+     "load_s": 0.21,
+     "audit": {
+      "small": [
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ]
+      ],
+      "tiny": [],
+      "wide": 1440,
+      "high": 3664
+     },
+     "focus": {
+      "left": 1498,
+      "card": {
+       "kicker": "Focus block \u00b7 Pomodoro Technique (25/5)",
+       "title": "25 min left of 25",
+       "go": "Open the focus clock"
+      }
+     },
+     "added": {
+      "kicker": "Next up",
+      "title": "dentist",
+      "go": "Mark it done"
+     },
+     "month": {
+      "sel": {
+       "month": 11,
+       "row": null
+      },
+      "card": {
+       "kicker": "December \u00b7 1 of yours, 3 reference",
+       "title": "dentist",
+       "go": "Mark it done"
+      }
+     }
+    }
+   ]
+  }
+ }
+}
