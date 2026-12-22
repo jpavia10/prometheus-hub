@@ -57,3 +57,4 @@ body[data-place] #app > .gd-journal { scroll-margin-top: calc(62px + env(safe-ar
 body[data-place] #app .gd-journal .gd-hero h2 { font: 400 clamp(30px, 8vw, 46px)/1.08 var(--p-serif, Georgia, serif); letter-spacing: -.01em; }
 body[data-place] #app .gd-journal :is(.gd-about, .gd-more-body) h3 { font: 400 21px/1.25 var(--p-serif, Georgia, serif); }
 body[data-place] #app .gd-journal .gd-more-body h3 { font-size: 18px; }
+.gd-journal, .gd-journal * { overflow-anchor: none; }   /* a new entry above "About this game" must not slide the page */

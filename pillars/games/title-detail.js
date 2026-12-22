@@ -131,7 +131,7 @@ function close(toRoom){
  const old=ref;box.hidden=true;document.body.classList.remove("ludus-in-journal");ref=null;fresh=null;undo=null;
  $("gd-new").value="";$("gd-new").defaultValue="";$("gd-notes").replaceChildren();$("gd-legacy").replaceChildren();
  if(location.hash==="#game="+encodeURIComponent(old))history.replaceState(null,"",location.pathname+location.search);
- if(toRoom){const c=document.querySelector("[data-place-now]");if(c)c.scrollIntoView({block:"center"});else scrollTo(0,0);}
+ if(toRoom){try{if(root.LUDUS_ROOM_PICK)root.LUDUS_ROOM_PICK(N.TITLES[old]);}catch(_){}const c=document.querySelector("[data-place-now]");if(c)c.scrollIntoView({block:"center"});else scrollTo(0,0);}
  return true;
 }
 function openHash(){const m=/^#game=([^&]+)$/.exec(location.hash);if(!m){if(box&&!box.hidden)close(false);return;}try{if(!open(decodeURIComponent(m[1]),true)&&box&&!box.hidden)restoreHash();}catch{if(box&&!box.hidden)restoreHash();}}

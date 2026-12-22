@@ -148,6 +148,8 @@
   const app = document.getElementById("app"); if (app) (document.getElementById("g-more") || app).append(box);
   window.LUDUS_STAGE_MOUNT = (o) => PK.inset(box.querySelector(".g-stage-frame"), o);
 
-  PL = PK.place({ scene, now, shelves, desk: { title: "The arcade", note: "The whole library, your queue, co-op with Dad, your takes and GTA VI" } });
+  /* back from a journal: that game on the first cabinet and the monitor, and the card says what you just wrote */
+  window.LUDUS_ROOM_PICK = (title) => { const l = lib(), k = l.findIndex((g) => g.title === title); if (k < 0) return; first = k; pick(l[k], PL && PL.scene ? PL.scene.S : null); };
+  PL = PK.place({ scene, now, shelves, desk: { title: "The arcade", note: "Your queue, GTA VI, the whole library, co-op with Dad and your own words" } });
   window.__ludusRoom = { sel: () => sel, onCab, first: () => first, at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), cabs: CABS, monitor: MONITOR };
 })();

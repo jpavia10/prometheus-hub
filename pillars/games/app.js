@@ -27,7 +27,7 @@
   try { if (window.PB) PB.deadlines.publish({ source: "games", ref: "gta-vi", title: "GTA VI — playable on PS5", date: (D.now.countdown || {}).date || "2026-11-18" }); } catch (e) { /* bus is optional */ }
 
   /* ---- your queue first (22 Dec 2026, second room: your things before the library and the facts) ---- */
-  const queueSec = h("section.g-queue", { id: "g-queue", "aria-labelledby": "g-queue-h" }, h("h2#g-queue-h", null, "Your queue"));
+  const queueSec = h("section.g-queue", { id: "g-queue", "aria-labelledby": "g-queue-h" }, h("h2", { id: "g-queue-h" }, "Your queue"));
   app.append(queueSec);
   const fold = (title, sub, id) => h("details.place-more.g-fold", id ? { id } : null, h("summary", null, h("b", null, title), sub ? h("span", null, sub) : null));
   const LIB_SHOW = 6, TAKES_SHOW = 4;
@@ -45,11 +45,11 @@
      the game was out. */
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const outSince = () => `out since ${MON[target.getMonth()]} ${target.getDate()}, ${target.getFullYear()}`;
-  let cdTitle = null, cdLive = null, cdMeter = null, countSec = null;
+  let cdTitle = null, cdLive = null, cdMeter = null, countSec = null, cdDetail = null;
   const tickClock = () => {
     const ms = target - new Date();
     if (ms <= 0) {
-      clockEl.textContent = "Playable now"; meterFill.style.width = "100%"; meterPct.textContent = "Unlocked"; if (countSec) countSec.classList.add("is-out");
+      clockEl.textContent = "Playable now"; meterFill.style.width = "100%"; meterPct.textContent = "Unlocked"; if (countSec) countSec.classList.add("is-out"); if (cdDetail) cdDetail.textContent = cd.detail;
       if (cdTitle) cdTitle.textContent = `${cd.title}, ${outSince()}`; if (cdLive) cdLive.hidden = true; if (cdMeter) cdMeter.hidden = true;
       return;
     }
@@ -82,7 +82,7 @@
       h("div.cd-game", null, cd.title),
       clockEl,
       cdMeter = h("div.cd-meter", null, h("div.meter", null, meterFill), meterPct),
-      h("div.cd-detail", null, `${cd.detail} · unlocks ${cd.date}`),
+      cdDetail = h("div.cd-detail", null, `${cd.detail} · unlocks ${cd.date}`),
       cdGame ? h("div.cd-badges", null,
         ...(cdGame.platforms || []).map((p) => h("span.chip.cd-badge", null, p)),
         cdGame.status === "preloaded" ? h("span.chip.cd-badge.hot", null, "Preloaded on the console") : null) : null),
@@ -153,7 +153,7 @@
   const nextList = h("ul.g-backlog", null);
   const paintNext=()=>{
     const snapshot=backlogState();const mine=snapshot.rows||[];
-    nextList.replaceChildren(...(D.now.nextUp||[]).map(n=>h("li",null,h("b",null,n.title),n.note?" · "+n.note:"")));
+    nextList.replaceChildren(...(D.now.nextUp||[]).filter(n=>!(target-new Date()<=0&&/day one/i.test(n.title))).map(n=>h("li",null,h("b",null,n.title),n.note?" · "+n.note:"")));
     if(!snapshot.ok){nextList.append(h("li",null,snapshot.error));return;}
     for(const n of mine.filter(x=>!x.archived))nextList.append(h("li",null,h("b",null,shownTitle(n)),n.note?" · "+n.note:"",n.progress?h("span.g-meta",null," · "+n.progress):null,
       N.validRef(n.gameRef)?h("button.btn.quiet.small",{type:"button",onclick:()=>LudusTitleDesk.open(n.gameRef)},"Journal"):null,
