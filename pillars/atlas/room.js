@@ -111,7 +111,7 @@
     if (soon && sel !== "pay") { const d = P.diffDays(X.t, soon.date); return { kicker: `Work date · ${soon.kind}`, title: `${soon.title} ${d === 0 ? "today" : d === 1 ? "tomorrow" : `in ${d} days`}`, sub: `${nice(soon.date)}.${nx ? ` Next pay ${nice(nx.date)}${nx.net != null ? ", " + usd(nx.net) : ""}.` : ""}`, action: "All work dates", go: () => reveal("#a-dates"), also: { label: "The next pay", go: () => { sel = "pay"; PL.refresh(); } } }; }
     if (!nx) return { kicker: "Pay schedule", title: "No payday in the next four months", sub: "Check the schedule: the last payday may be missing.", action: "Check the schedule", go: () => openBook("sched") };
     const lastStub = D.stubs[0], stubDue = lastStub ? P.diffDays(lastStub.date, X.t) > 20 : true;
-    return { kicker: `Next pay${nx.moved ? ` · moved from ${nice(nx.scheduled)} (${nx.why})` : ""}`, title: `${nice(nx.date)}${nx.net != null ? ` · ${usd(nx.net)}` : ""}`, sub: [X.toNext === 0 ? "Today." : X.toNext === 1 ? "Tomorrow." : `In ${X.toNext} days.`, rest ? `Then ${rest}.` : null, X.pto != null ? `${X.pto} h of time off banked.` : null].filter(Boolean).join(" "), progress: D.pay.every ? clamp(1 - X.toNext / (P.PER_YEAR[D.pay.every] ? 365 / P.PER_YEAR[D.pay.every] : 14), 0, 1) : undefined, action: stubDue ? "Add the latest stub" : "Paydays ahead", go: () => openBook(stubDue ? "stub" : "view"), also: stubDue ? { label: "Paydays ahead", go: () => openBook("view") } : { label: "Add a stub", go: () => openBook("stub") } };
+    return { kicker: `Next pay${nx.moved ? ` · moved from ${nice(nx.scheduled)} (${nx.why})` : ""}`, title: `${nice(nx.date)}${nx.net != null ? ` · ${usd(nx.net)}` : ""}`, sub: [X.toNext === 0 ? "Today." : X.toNext === 1 ? "Tomorrow." : `In ${X.toNext} days.`, rest ? `Then ${rest}.` : null, X.pto != null ? `${X.pto} h of time off banked.` : null].filter(Boolean).join(" "), progress: D.pay.every ? clamp(1 - X.toNext / (P.PER_YEAR[D.pay.every] ? 365 / P.PER_YEAR[D.pay.every] : 14), 0, 1) : undefined, action: stubDue ? "Add the stub" : "Paydays ahead", go: () => openBook(stubDue ? "stub" : "view"), also: stubDue ? { label: "Paydays ahead", go: () => openBook("view") } : { label: "Add a stub", go: () => openBook("stub") } };
   }
 
   /* ---------- the shelves ---------- */
@@ -140,9 +140,9 @@
   }
   addEventListener("pk:refs", () => { clearTimeout(refShelf.t); refShelf.t = setTimeout(() => { try { if (typeof PL !== "undefined" && PL && PL.refresh) PL.refresh(); } catch (_) {} }, 120); });
   function shelves() {
-    const X = read(), pays = X.D.next.slice(0, 8);
+    const X = read(), pays = X.D.next.slice(5, 13);   // the first five are on the pay book's page just above
     return [
-      pays.length ? { id: "pays", title: "Your paydays ahead", note: "The days the money lands, weekends and bank holidays already moved", shape: "square", items: pays.map((p, i) => ({ id: p.date, title: nice(p.date), sub: [p.net != null ? usd(p.net) : null, p.moved ? `moved from ${nice(p.scheduled)}` : null].filter(Boolean).join(" · ") || "take-home not set", art: { sig: "p" + p.date + p.net + i, draw: (g, w, ht) => payCard(g, w, ht, p, i === 0) }, open: () => openBook("view") })) } : null,
+      pays.length ? { id: "pays", title: "Further ahead", note: "The paydays after the five in your pay book, weekends and bank holidays already moved", shape: "square", items: pays.map((p, i) => ({ id: p.date, title: nice(p.date), sub: [p.net != null ? usd(p.net) : null, p.moved ? `moved from ${nice(p.scheduled)}` : null].filter(Boolean).join(" · ") || "take-home not set", art: { sig: "p" + p.date + p.net + i, draw: (g, w, ht) => payCard(g, w, ht, p, false) }, open: () => openBook("view") })) } : null,
       refShelf(),
       { id: "tools", title: "The mill", shape: "square", items: TOOLS.map(([id, t, sb, q, d]) => ({ id, title: t, sub: sb, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => (typeof q === "function" ? q() : reveal(q)) })) },
     ];
@@ -241,7 +241,7 @@
   function renderView(D) {
     const P0 = D.pay, three = D.three.length ? h("p.a-b-sub", null, `Three paydays in ${D.three.map((m) => new Date(m + "-15T12:00:00").toLocaleDateString("en-US", { month: "long" })).join(" and ")}: a month with one more pay than usual.`) : null;
     return [h("header.a-b-head", null, h("h2.a-b-title", null, "Your paydays ahead"),
-      h("p.a-b-sub", null, [OFTEN.find(([k]) => k === P0.every)[1], P0.employer, D.perMonth != null ? `about ${usd(D.perMonth)} a month take-home` : null].filter(Boolean).join(" · "))),
+      h("p.a-b-sub", null, [OFTEN.find(([k]) => k === P0.every)[1], P0.employer, D.perMonth != null ? `about ${usd(D.perMonth)} a month take‑home` : null].filter(Boolean).join(" · "))),
       saidLine(), aheadList(D, 5), three,
       h("div.a-b-links", null, h("button.a-b-save", { type: "button", onclick: () => openBook("stub") }, "Add a stub"), link("Change the schedule", () => openBook("sched")), link("Time off", () => reveal("#a-pto")))];
   }

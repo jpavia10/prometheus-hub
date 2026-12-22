@@ -27,6 +27,7 @@ def walk(pg, out, dev, log, shot):
     log["shots"].append(shot(pg, out, f"{dev}-07-stub"))
     pg.click(".place-also"); pg.wait_for_timeout(600)
     log["undo"] = pg.evaluate("({ stubs: JSON.parse(localStorage.getItem('prometheus.atlas.stubs') || '[]').length, mode: window.__atlasRoom.mode() })")
+    pg.evaluate("PK.reveal(document.querySelector('#a-date'))"); pg.wait_for_timeout(500)   # on a phone the work dates sit behind their tab
     d = pg.locator("#a-date")
     d.locator("[name=title]").fill("Open enrollment closes"); d.locator("[name=kind]").select_option("benefits")
     d.locator("[name=date]").fill(pg.evaluate("(() => { const x = new Date(); x.setDate(x.getDate() + 3); return x.toISOString().slice(0, 10); })()"))
