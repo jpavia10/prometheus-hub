@@ -13,7 +13,7 @@
       const w = Number(days[d] && days[d].weight);
       if (w > 40) return { lb: w, kg: +(w / 2.20462).toFixed(1), from: d };
     }
-    return { lb: 198, kg: 90, from: null };
+    return { lb: null, kg: null, from: null };   // no weight logged: the calories wait for one, nothing is assumed (22 Dec 2026)
   }
 
   const wInfo = latestWeightKg();
@@ -40,7 +40,7 @@
   <div class="glass" style="margin-top:14px"><h2>Exercise lookup — ${EXERCISES.length} activities (MET · auto weight)</h2>
     <div class="ex-chips" id="ex-chips"></div>
     <form class="form"><label class="f wide">Search activities<input id="ex-q" type="search" placeholder="walking, rowing, cycling…"></label>
-    <label class="f">Weight (kg) ${wInfo.from ? `· from ${wInfo.lb} lb (${wInfo.from})` : ""}<input id="ex-kg" type="number" value="${wInfo.kg}" min="30" max="300" step="0.5"></label>
+    <label class="f">Weight (kg) ${wInfo.from ? `· from your ${wInfo.lb} lb on ${wInfo.from}` : "· type yours"}<input id="ex-kg" type="number" ${wInfo.kg ? `value="${wInfo.kg}"` : ""} min="30" max="300" step="0.5" placeholder="kg"></label>
     <label class="f">Minutes<input id="ex-min" type="number" value="30" min="1" max="600"></label></form>
     <div id="ex-list"></div>
     <div id="ex-count" class="stat-s" style="margin-top:8px"></div>
@@ -112,24 +112,25 @@
   }
 
   function paintEx() {
-    const q = ($("#ex-q").value || "").toLowerCase(), kg = +$("#ex-kg").value || 90, min = +$("#ex-min").value || 30;
+    const q = ($("#ex-q").value || "").toLowerCase(), kg = +$("#ex-kg").value || null, min = +$("#ex-min").value || 30;
     const matched = (window.APOLLO_EXERCISES || []).filter((e) => (exGroup === "All" || exGroupOf(e) === exGroup) && (!q || e.n.toLowerCase().includes(q)));
     const rows = matched.slice(0, 12);
     $("#ex-list").innerHTML = rows.length ? `<div class="ex-grid">${rows.map((e) => {
-      const kcal = Math.round(e.met * 3.5 * kg / 200 * min);
+      const kcal = kg ? Math.round(e.met * 3.5 * kg / 200 * min) : null;
       return `<article class="ex-card"><div class="ex-top"><span class="ex-group">${esc(exGroupOf(e))}</span><span class="ex-met">MET ${e.met}</span></div>`
         + `<div class="ex-name">${esc(e.n)}</div>`
         + (e.muscles && e.muscles.length ? `<div class="ex-muscles">${esc(e.muscles.join(" · "))}</div>` : "")
         + (e.equipment ? `<div class="ex-eq">${esc(e.equipment)}</div>` : "")
-        + `<div class="ex-foot"><span class="ex-kcal">~${kcal}<small>kcal / ${min}m</small></span><button class="btn quiet small" data-ex="${esc(e.n)}" data-kcal="${kcal}" type="button">+ ${min}m</button></div></article>`;
+        + `<div class="ex-foot"><span class="ex-kcal">${kcal == null ? "—" : "~" + kcal}<small>${kcal == null ? "kcal: add your weight" : "kcal / " + min + "m"}</small></span><button class="btn quiet small" data-ex="${esc(e.n)}" data-kcal="${kcal == null ? "" : kcal}" type="button">+ ${min}m</button></div></article>`;
     }).join("")}</div>` : `<p class="empty">No matches.</p>`;
     $("#ex-count").textContent = `Showing ${rows.length} of ${matched.length}${exGroup === "All" ? "" : ` in ${exGroup}`} · ${EXERCISES.length} activities in the corpus`;
     $("#ex-list").querySelectorAll("[data-ex]").forEach((b) => (b.onclick = () => {
-      const today = day(), days = S.get("days", {}), cur = days[today] || {};
+      const today = day(), days = S.get("days", {}), was = days[today] ? { ...days[today] } : null, cur = { ...(was || {}) };
       cur.train = Math.round((+cur.train || 0) + min);
-      cur.what = [cur.what, `${b.dataset.ex} (${min}m ~${b.dataset.kcal} kcal)`].filter(Boolean).join(" · ").slice(0, 160);
-      days[today] = cur; S.set("days", days);
-      toast(`Added ${min} min training to Today`);
+      cur.what = [cur.what, `${b.dataset.ex} (${min}m${b.dataset.kcal ? ` ~${b.dataset.kcal} kcal` : ""})`].filter(Boolean).join(" · ").slice(0, 160);
+      days[today] = cur; S.set("days", days); window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar: "apollo", k: "days" } }));
+      /* Undo puts back exactly the day it changed (22 Dec 2026) */
+      toast(`Added ${min} min training to today`, 8000, () => { const d = S.get("days", {}); if (was) d[today] = was; else delete d[today]; S.set("days", d); window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar: "apollo", k: "days" } })); toast("Put back"); });
     }));
   }
 
