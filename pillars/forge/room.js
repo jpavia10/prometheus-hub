@@ -39,7 +39,7 @@
     const order = { late: 0, delivered: 1, todo: 2 };
     const board = tasks.map((t) => ({ t, k: t.status === "delivered" ? "delivered" : t.late ? "late" : "todo" })).sort((a, b) => order[a.k] - order[b.k] || String(a.t.due || "9").localeCompare(String(b.t.due || "9")));
     const age = D.snapshot && D.snapshot.built ? (Date.now() - Date.parse(D.snapshot.built)) / 36e5 : null;
-    return { D, per, board, age };
+    return { D, per, board, age, L: D.looked || {} };
   }
   let PL = null, flash = -9, sparks = [];
   const scene = {
@@ -70,7 +70,8 @@
       g.save(); g.globalAlpha = 0.55 * S.fade; g.fillStyle = "#07070d"; g.fillRect(a[0] - cw * 0.7, a[1] - rh * 0.7, (b[0] - a[0]) + cw * 1.4, (b[1] - a[1]) + rh * 1.4); g.restore();
       X.board.slice(0, cap).forEach((x, i) => {
         const cx = a[0] + (i % BOARD.cols) * cw, cy = a[1] + Math.floor(i / BOARD.cols) * rh, col = x.k === "late" ? [255, 80, 80] : x.k === "delivered" ? [240, 245, 255] : COL(x.t.ai);
-        const pulse = S.still ? 1 : x.k === "late" ? 0.6 + 0.4 * Math.sin(t * 5 + i) : x.k === "delivered" ? 0.7 + 0.3 * Math.sin(t * 2 + i) : 0.85 + 0.15 * Math.sin(t * 0.8 + i * 0.7), r = Math.max(3, Math.min(cw, rh) * 0.42);
+        const seen = !!X.L[F.keyOf(x.t)], open = caseKey && caseKey === F.keyOf(x.t);
+        const pulse = seen ? 0.32 : open ? 0.7 + 0.3 * Math.sin(t * 6) : S.still ? 1 : x.k === "late" ? 0.6 + 0.4 * Math.sin(t * 5 + i) : x.k === "delivered" ? 0.7 + 0.3 * Math.sin(t * 2 + i) : 0.85 + 0.15 * Math.sin(t * 0.8 + i * 0.7), r = Math.max(3, Math.min(cw, rh) * 0.42);
         g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r * 2.2); gr.addColorStop(0, `rgba(${col.join(",")},${0.95 * pulse * S.fade})`); gr.addColorStop(1, `rgba(${col.join(",")},0)`); g.fillStyle = gr; g.fillRect(cx - r * 2.2, cy - r * 2.2, r * 4.4, r * 4.4); g.restore();
       });
       const late = X.board.filter((x) => x.k === "late").length, del = X.board.filter((x) => x.k === "delivered").length;
@@ -84,15 +85,108 @@
     return null;
   }
 
+  /* ---------- the hand-out, in the room (22 Dec 2026, second room) ----------
+     The gold button used to drop you into the middle of an 8-screen list on a row that wasn't even the one it named. Now it opens that
+     hand-out here, under the card, on a slip of paper: who has it, what it is, where it stands, what came back and where to find it, and the
+     one thing you can do with it (your own mark "I've looked at it", or, for your own hand-outs, back / score / off your list), with Undo. */
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const long = (iso) => { const m = String(iso || "").match(/(\d{4})-(\d{2})-(\d{2})/); if (!m) return ""; const y = +m[1] !== new Date().getFullYear() ? `, ${m[1]}` : ""; return `${+m[3]} ${MONTHS[+m[2] - 1]}${y}`; };
+  const dayN = (iso) => Math.round((Date.parse(String(iso).slice(0, 10)) - Date.parse(new Date().toISOString().slice(0, 10))) / 864e5);
+  const urlIn = (s) => { const m = String(s || "").match(/https:\/\/[^\s)]+/); return m ? m[0] : ""; };
+  const plainPlace = (s) => String(s || "").replace(/\s*\(https?:[^)]*\)\s*/g, "").replace(/\/\s*$/, "").trim();
+  const caseBox = document.querySelector("[data-f-case]");
+  let caseKey = null, said = null;
+  /* what the gold card offers: the first thing back and not looked at, then the first late one not looked at */
+  function queue() {
+    const X = read(), L = X.D.looked || {}, k = (t) => F.keyOf(t);
+    const del = X.board.filter((x) => x.k === "delivered" && !L[k(x.t)]).map((x) => x.t), late = X.board.filter((x) => x.k === "late" && !L[k(x.t)]).map((x) => x.t);
+    return { X, del, late, all: [...del, ...late] };
+  }
+  function openCase(key, keepSaid) {
+    caseKey = key; if (!keepSaid) said = null; paintCase(); if (PL) PL.refresh();
+    if (caseBox) requestAnimationFrame(() => (PK.reveal ? PK.reveal(caseBox) : caseBox.scrollIntoView({ block: "start" })));
+  }
+  function closeCase() { caseKey = null; said = null; paintCase(); if (PL) PL.refresh(); }
+  const after = (text, undo) => { said = { text, undo: undo ? () => { undo(); said = { text: "Put back as it was." }; paintCase(); if (PL) PL.refresh(); } : null }; paintCase(); if (PL) PL.refresh(); };
+  function nextAfter(key) { const q = queue(); return q.all.find((t) => F.keyOf(t) !== key) || null; }
+  function whereStands(t, seen) {
+    if (t.own) {
+      const a = t.own;
+      if (a.state === "out") return [`With ${t.ai}`, `You handed it out ${long(a.given)}${a.due ? `; due back ${long(a.due)} (${F.rel(a.due)})` : ""}.`];
+      if (a.state === "back") return [`Back from ${t.ai}`, "It's back: score it once you've checked it."];
+      return [a.cleared ? "Off your list" : "Scored", `You gave it ${a.score}/10${a.reviewed ? " on " + long(a.reviewed) : ""}; the score stays in ${t.ai}'s record.`];
+    }
+    if (t.status === "delivered") return [`Back from ${t.ai} · not checked yet`, `${t.due ? `It was due ${long(t.due)}. ` : ""}It counts once it has been checked and scored.`];
+    if (t.status === "todo") return [t.late ? `${t.ai}'s · ${-dayN(t.due)} days late` : `${t.ai}'s · ${t.due ? F.rel(t.due) : "to do"}`, t.due ? `${t.late ? "It was" : "It's"} due ${long(t.due)}.` : "It has no date."];
+    return [`${t.ai}'s · ${F.STATES[t.status] || t.status}`, t.closed ? `Closed ${long(t.closed)}.` : ""];
+  }
+  function paintCase() {
+    if (!caseBox) return;
+    const t = caseKey && F.task(caseKey);
+    if (!t) { caseBox.hidden = true; caseBox.replaceChildren(); return; }
+    caseBox.hidden = false;
+    const h = PK.h, d = t.detail || {}, dv = t.delivered, a = t.own, looked = (F.data().looked || {})[F.keyOf(t)], open = t.status === "todo" || t.status === "delivered";
+    const [kick, line] = whereStands(t, looked), late = t.late && t.status === "todo";
+    const folder = urlIn(d.folder), nx = nextAfter(F.keyOf(t));
+    const saidEl = said ? h("p.f-case-said", { role: "status" }, h("span", null, said.text), said.undo ? h("button", { type: "button", onclick: said.undo }, "Undo") : null) : null;
+    let main = null;
+    if (a && !a.cleared) {
+      if (a.state === "out") main = h("button.f-case-go", { type: "button", onclick: () => { const u = F.stepOwn(a); after(`Marked back from ${t.ai}. Score it once you've checked it.`, u); } }, "It's back");
+      else if (a.state === "back") {
+        const sc = h("input", { type: "number", min: "0", max: "10", step: "1", inputmode: "numeric", "aria-label": "Score out of 10", placeholder: "0 to 10" });
+        main = h("form.f-case-score", { onsubmit: (e) => { e.preventDefault(); const v = Number(sc.value); if (sc.value === "" || !Number.isFinite(v) || v < 0 || v > 10) { sc.focus(); return PK.toast && PK.toast("A score from 0 to 10"); } const u = F.stepOwn(a, v); after(`Scored ${Math.round(v)}/10. It counts in ${t.ai}'s record now.`, u); } },
+          h("label", null, "Your score", sc), h("button.f-case-go", { type: "submit" }, "Save the score"));
+      } else main = h("button.f-case-go", { type: "button", onclick: () => { const u = F.stepOwn(a); after(`Off your list. ${t.ai}'s ${a.score}/10 stays counted.`, u); } }, "Take it off your list");
+    } else if (!a && open) {
+      main = looked ? (nx ? h("button.f-case-go", { type: "button", onclick: () => openCase(F.keyOf(nx)) }, "The next one") : null)
+        : h("button.f-case-go", { type: "button", onclick: () => { const u = F.markLooked(t), n2 = nextAfter(F.keyOf(t)); after(`Marked as looked at, on this phone.${n2 ? ` Next: ${n2.ai}'s “${n2.title.slice(0, 60)}${n2.title.length > 60 ? "…" : ""}”.` : " That was the last one waiting."} The board keeps it until it's scored.`, u); } }, "I've looked at it");
+    }
+    caseBox.replaceChildren(h("div.f-case-card", null,
+      h("p.f-case-kicker" + (late ? ".late" : ""), null, kick),
+      h("h2.f-case-title", null, t.title),
+      h("p.f-case-when", null, [t.where !== "Yours" ? `For ${t.where}.` : "", line].filter(Boolean).join(" ")),
+      saidEl,
+      looked && !said ? h("p.f-case-seen", null, `You looked at it ${long(looked.on)}.`) : null,
+      dv ? h("p.f-case-back", null, h("b", null, "What came back: "), `${plainPlace(dv.what) || "a file"}${dv.ts ? `, ${long(dv.ts)}` : ""}.`) : null,
+      a && (a.deliverable || a.branch || a.commitSha) ? h("p.f-case-back", null, h("b", null, "What comes back: "), [a.deliverable, a.branch && "branch " + a.branch, a.commitSha && "commit " + a.commitSha].filter(Boolean).join(" · ")) : null,
+      d.why ? h("p.f-case-why", null, d.why) : null,
+      folder || d.link || d.sheet ? h("p.f-case-links", null,
+        folder ? h("a", { href: folder, target: "_blank", rel: "noopener" }, dv ? "Open the folder it came back to ↗" : "The folder it goes to ↗") : null,
+        d.link ? h("a", { href: d.link, target: "_blank", rel: "noopener" }, `${t.ai}'s list ↗`) : null,
+        d.sheet ? h("a", { href: d.sheet, target: "_blank", rel: "noopener" }, "The answer sheet ↗") : null) : null,
+      h("div.f-case-acts", null, main, h("button.f-case-close", { type: "button", onclick: closeCase }, "Close")),
+      h("details.f-case-more", null, h("summary", null, "More"),
+        d.steps && d.steps.length ? h("ol.f-case-steps", null, ...d.steps.map((s) => h("li", null, s))) : null,
+        d.done ? h("p", null, h("b", null, "Done when: "), d.done) : null,
+        d.make ? h("p", null, h("b", null, "It hands back: "), d.make) : null,
+        d.folder && !folder ? h("p", null, h("b", null, "Saved in: "), d.folder) : null,
+        t.review ? h("p", null, h("b", null, "The review: "), t.review) : null,
+        h("p", null, h("b", null, "Its name on the list: "), t.id),
+        h("div.f-case-row", null,
+          looked && !a ? h("button", { type: "button", onclick: () => { const u = F.unmarkLooked(t); after("Unmarked: it's waiting for you again.", u); } }, "I haven't looked after all") : null,
+          a && a.state === "out" ? h("button", { type: "button", onclick: () => { const keep = { ...a }; F.unHand(a); caseKey = null; said = null; paintCase(); if (PL) PL.refresh(); PK.toast(`Took back the hand-out to ${t.ai}`, 8000, () => { const l = (PK.store("forge").list("assignments")); l.push(keep); PK.store("forge").set("assignments", l); if (window.PB && keep.due) PB.deadlines.publish({ title: `Back from ${keep.ai}: ${keep.title}`, date: keep.due, source: "forge", kind: "homework", ref: keep.id }); F.showIn("todo", "all"); openCase(`mine:${keep.id}`); }); } }, "Take it back") : null,
+          h("button", { type: "button", onclick: () => F.showIn(t.status === "delivered" ? "delivered" : t.status === "todo" ? (t.late ? "late" : "todo") : t.status, t.ai) }, `All of ${t.ai}'s`),
+          h("button", { type: "button", onclick: () => F.openAI && F.openAI(t.ai) }, `${t.ai}'s card`)))));
+  }
+  F.open = (key) => openCase(key);
+  F.onHanded = (a) => { caseKey = `mine:${a.id}`; after(`Handed to ${a.ai}. It's on ${a.ai}'s anvil now${a.due ? `, due back ${long(a.due)}` : ""}.`, () => { F.unHand(a); PK.toast(`Taken back from ${a.ai}`); }); requestAnimationFrame(() => (PK.reveal ? PK.reveal(caseBox) : caseBox.scrollIntoView({ block: "start" }))); };
+  addEventListener("pk:store", () => { if (caseKey) paintCase(); });
+
   /* ---------- the next thing ---------- */
   function now() {
-    const X = read(), del = X.board.filter((x) => x.k === "delivered"), late = X.board.filter((x) => x.k === "late");
-    if (X.age == null) return { kicker: "The board", title: "Forge's board could not be read", sub: "Its file did not load (offline, or not built yet). Your own hand-outs still show below.", action: "Your hand-outs", go: () => reveal("#f-mine"), also: { label: "Hand out work", go: () => reveal("#f-form") } };
-    if (del.length) { const x = del[0].t; return { kicker: `Delivered, not checked · ${del.length}`, title: `${x.ai}: ${x.title}`, sub: `${x.where}${x.due ? ` · was due ${x.due}` : ""}. It counts once someone has checked it.`, action: "See it in the list", go: () => { reveal("#f-tasks"); }, also: { label: `${x.ai}'s card`, go: () => F.openAI && F.openAI(x.ai) } }; }
-    if (late.length) { const x = late[0].t; return { kicker: `Late · ${late.length}`, title: `${x.ai}: ${x.title}`, sub: `${x.where}${x.due ? ` · due ${x.due}` : ""}.`, action: `${x.ai}'s card`, go: () => F.openAI && F.openAI(x.ai), also: { label: "All tasks", go: () => reveal("#f-tasks") } }; }
+    const Q = queue(), X = Q.X;
+    if (X.age == null) return { kicker: "The board", title: "The board couldn't be read just now", sub: "Offline, or not ready yet. Your own hand-outs are still here.", action: "Hand out work", go: () => reveal("#f-form"), also: { label: "Your hand-outs", go: () => reveal("#f-mine") } };
+    const cur = caseKey && F.task(caseKey);
+    const pick = Q.del[0] || Q.late[0];
+    if (pick) {
+      const t = pick, back = t.status === "delivered", n = back ? Q.del.length : Q.late.length;
+      return { kicker: back ? `Back, not checked yet · ${n} waiting` : `Late · ${n}`, title: `${t.ai}: ${t.title}`,
+        sub: back ? `For ${t.where}${t.delivered && t.delivered.ts ? ` · came back ${long(t.delivered.ts)}` : ""}. Open it to see what came back and where.` : `For ${t.where}${t.due ? ` · was due ${long(t.due)}` : ""}.`,
+        action: cur && F.keyOf(cur) === F.keyOf(t) ? "It's open below" : "Open it", go: () => openCase(F.keyOf(t)), also: { label: `${t.ai}'s card`, go: () => F.openAI && F.openAI(t.ai) } };
+    }
     const busiest = X.D.per.slice().sort((a, b) => b.open.length - a.open.length)[0];
-    if (busiest && busiest.open.length) return { kicker: `${X.board.length} to do · board read ${F.ago(X.D.snapshot.built)}`, title: `${busiest.ai} has the most open: ${busiest.open.length}`, sub: busiest.soon ? `${busiest.soon} due this week.` : "Nothing late.", action: `${busiest.ai}'s card`, go: () => F.openAI && F.openAI(busiest.ai), also: { label: "Hand out work", go: () => reveal("#f-form") } };
-    return { kicker: `Board read ${F.ago(X.D.snapshot.built)}`, title: "Nothing open on the board", sub: "An empty queue is right when there is no worthwhile work. Hand something out when there is.", action: "Hand out work", go: () => reveal("#f-form"), also: { label: "Scores", go: () => reveal("#f-scores") } };
+    if (busiest && busiest.open.length) return { kicker: `${X.board.length} to do · board read ${F.ago(X.D.snapshot.built)}`, title: `${busiest.ai} has the most open: ${busiest.open.length}`, sub: busiest.soon ? `${busiest.soon} due this week. You've looked at everything that came back.` : "Nothing waiting for you to look at.", action: `${busiest.ai}'s card`, go: () => F.openAI && F.openAI(busiest.ai), also: { label: "Hand out work", go: () => reveal("#f-form") } };
+    return { kicker: `Board read ${F.ago(X.D.snapshot.built)}`, title: "Nothing open on the board", sub: "An empty list is right when there's no worthwhile work. Hand something out when there is.", action: "Hand out work", go: () => reveal("#f-form"), also: { label: "Scores", go: () => reveal("#f-scores") } };
   }
 
   /* ---------- the shelves ---------- */
@@ -128,5 +222,5 @@
 
   PL = PK.place({ scene, now, shelves, desk: { title: "The forge's tools", note: "Tasks, hand-outs, scores, quality and the agent exchange" } });
   addEventListener("pk:store", () => PL && PL.refresh());
-  window.__forgeRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), anvils: ANVILS };
+  window.__forgeRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), anvils: ANVILS, openCase, closeCase, caseKey: () => caseKey };
 })();
