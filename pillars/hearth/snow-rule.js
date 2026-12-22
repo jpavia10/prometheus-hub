@@ -65,8 +65,8 @@
     const checks = document.getElementById("p-checks"); if (!checks || !PK.ref) return;
     PK.ref(PK.refPanel(checks, { title: "Which snow load governs", sub: "Kern adopted the 2025 codes by Ordinance G-9359, effective Jan 1, 2026. Its snow-load table is not published online yet, so the number is still open: ask Kern Building Inspection." }), {
       rows: R, title: (r) => r.document, value: (r) => (r.value_psf && r.value_psf !== "not stated" ? `${r.value_psf} psf` : "No snow load stated"), detail: (r) => r.says,
-      meta: (r) => [r.section, "not second-read"], url: (r) => r.url, quote: (r) => r.quote,
-      note: "Gemini HEA-GEM-23 (2026-11-20): an honest partial; the ordinance text has to be asked for by email (CBSC) or read at the county.",
+      meta: (r) => [r.section, "not checked twice yet"], url: (r) => r.url, quote: (r) => r.quote,
+      note: "Checked 20 Nov 2026. Only part of the answer: the ordinance text has to be asked for by email (CBSC) or read at the county.",
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

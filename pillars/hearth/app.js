@@ -290,7 +290,7 @@
   /* The house's photographs (Gemini's walkthrough stills, the 2024 baseline and 2025-26 progress; merged 2 Dec 2026): listed in
      data/house-config.json with the room each shows, kept in media/stills/; each room's page shows its own, the House tab all of them,
      and a tap opens one full size. The same file names the photos still wanted (missingPhotos). */
-  let PHOTOS = [], WANTED = [], photoEra = "all";
+  let PHOTOS = [], WANTED = [], photoEra = "all", photoAll = false, invAll = false;
   const ERAS = [["all", "All"], ["2024-baseline", "2024, as bought"], ["2025-26-progress", "2025-26 progress"]];
   (typeof fetch === "function" ? fetch("./data/house-config.json").then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null)).then((c) => {
     if (!c) return;
@@ -328,7 +328,8 @@
       h("h2", null, "Photos of the house"),
       h("p.sub", null, `${PHOTOS.length} stills from the walkthrough videos: the house as bought (2024) and the work since. Tap one to see it full size.`),
       h("div.row-actions", null, ...ERAS.map(([k, label]) => h("button.btn.quiet.small" + (photoEra === k ? ".on" : ""), { type: "button", "aria-pressed": String(photoEra === k), onclick: () => { photoEra = k; paintPhotos(); } }, label))),
-      h("div.h-photos", null, ...shown.map((p) => photoTile(p, true))),
+      h("div.h-photos", null, ...shown.slice(0, photoAll ? shown.length : 6).map((p) => photoTile(p, true))),
+      !photoAll && shown.length > 6 ? h("button.btn.quiet.small", { type: "button", onclick: () => { photoAll = true; paintPhotos(); } }, `Show all ${shown.length} photos`) : null,
       WANTED.length ? h("details.h-wanted", null, h("summary", null, `Photos still wanted (${WANTED.length})`),
         h("ul", null, ...WANTED.map((w) => { const rm = roomList().find((r) => r.id === w.roomId); return h("li", null, h("b", null, rm ? rm.name : w.roomId), ": ", w.need); }))) : null);
   }
@@ -406,13 +407,13 @@
           <button class="btn quiet small" type="button" data-rf="all">All</button>
           <button class="btn quiet small" type="button" data-rf="reno">Active Reno</button>
           <button class="btn quiet small" type="button" data-rf="inv">Has Items</button>
-          <button class="btn quiet small" type="button" data-rf="fv">Unmeasured (FV)</button>
+          <button class="btn quiet small" type="button" data-rf="fv">Not measured</button>
         </div>
       </div>
       <div class="span-12 h-floors" id="h-floors"></div>
       <div class="glass span-12" id="h-photos" hidden></div>
-      <div class="glass span-12">
-        <h2>Room sizes</h2>
+      <details class="glass span-12 h-fold">
+        <summary>Room sizes: measure a room, or add one</summary>
         <p class="sub">Measure a room once and the drawing above uses it. Add a space the list is missing.</p>
         <div id="h-rooms"></div>
         <form class="form" id="h-room" style="margin-top:10px">
@@ -423,62 +424,66 @@
           <label class="f">Length ft<input name="l" type="number" min="0" step="0.1"></label>
           <button class="btn quiet" type="submit">Add room</button>
         </form>
-      </div>
+      </details>
     </section>
 
     <section id="p-phases" role="tabpanel" class="grid">
+      <div class="span-12 h-next" id="h-next" hidden></div>
       <div class="glass lit span-12">
         <h2>Renovations, room by room</h2>
-        <p class="sub">Each project belongs to a room. Its progress comes from its own tasks; the deck refurbish counts the deck's stages.</p>
+        <p class="sub">Each project belongs to a room. Its progress comes from its own steps; the deck refurbish counts the deck's stages.</p>
         <div id="h-plate" class="h-plate"></div>
         <div id="h-phases-list"></div>
-        <form class="form" id="h-proj" style="margin-top:12px">
-          <label class="f wide">New project<input name="title" required maxlength="120" placeholder="Kitchen backsplash, guest bath vanity, attic insulation…"></label>
-          <label class="f">Room<select name="room"></select></label>
-          <label class="f">Budget $<input name="budget" type="number" min="0" step="1"></label>
-          <label class="f">Target date<input name="due" type="date"></label>
-          <button class="btn" type="submit">Add project</button>
-        </form>
-        <details class="h-log"><summary>Done-work log</summary><div id="h-projects"></div></details>
+        <details class="h-fold h-add" id="h-proj-fold">
+          <summary>Add a project</summary>
+          <form class="form" id="h-proj">
+            <label class="f wide">New project<input name="title" required maxlength="120" placeholder="Kitchen backsplash, guest bath vanity…"></label>
+            <label class="f">Room<select name="room"></select></label>
+            <details class="h-more"><summary>More: budget and target date</summary>
+              <label class="f">Budget $<input name="budget" type="number" min="0" step="1"></label>
+              <label class="f">Target date<input name="due" type="date"></label>
+            </details>
+            <button class="btn" type="submit">Add project</button>
+          </form>
+        </details>
+        <details class="h-fold h-log"><summary>Done-work log</summary><div id="h-projects"></div></details>
       </div>
       <details class="span-12 h-jobbook" id="h-jobbook">
-        <summary><span class="kicker">Supplement</span><b>The deck job book</b><small>stages, materials and prices, field requests, specs, the permit, design loads and snow</small></summary>
-        <div class="grid h-jobbook-grid">
-      <div class="glass span-12 h-supp">
-        <p class="kicker">Supplement · the deck job book</p>
-        <h2>Second-floor deck refurbish · Blueprint Rev 7</h2>
-        <div id="h-deck"></div>
-        <div id="h-specs"></div>
-        <div id="h-permit"></div>
-      </div>
-      <div class="glass span-12 h-supp">
-        <h2>Field requests</h2>
-        <p class="sub">Measurements to take on site before a phase starts.</p>
-        <div id="h-reqs-list"></div>
-        <form class="form" id="h-req-form" style="margin-top:12px">
-          <label class="f wide">New field request<input name="title" required maxlength="160" placeholder="Check ledger flashing depth under slider door"></label>
-          <label class="f">Phase<select name="phase"><option value="1">Phase 1</option><option value="2">Phase 2</option><option value="3">Phase 3</option><option value="4">Phase 4</option><option value="5">Phase 5</option></select></label>
-          <label class="f">Room<select name="room"></select></label>
-          <button class="btn quiet" type="submit">Log request</button>
-        </form>
-      </div>
-      <div id="p-mats" class="span-12 grid h-supp-grid">
-        <div class="glass span-4"><div class="stat-k">Planned materials</div><div class="stat-v big" id="h-cost-plan">—</div><div class="stat-s" id="h-cost-plan-s"></div></div>
-        <div class="glass span-4"><div class="stat-k">Actual spent</div><div class="stat-v big" id="h-cost-act">—</div><div class="stat-s" id="h-cost-act-s">Projects + receipts</div></div>
-        <div class="glass span-4"><div class="stat-k">Items priced</div><div class="stat-v big" id="h-cost-sku">0 / 13</div><div class="stat-s">No invented guesses</div></div>
-        <div class="glass span-12">
-          <div class="row-actions" style="justify-content:space-between">
-            <h2>Deck materials</h2>
-            <button class="btn quiet small" id="h-basis-btn" type="button">Sync capital basis → Records</button>
-            <form class="row-actions">
-              <label class="f">Phase <select id="h-mat-phase"><option value="all">All</option><option value="1">P1</option><option value="2">P2</option><option value="3">P3</option><option value="4">P4</option></select></label>
-              <label class="f">Category <select id="h-mat-cat"><option value="all">All</option><option>lumber</option><option>flashing</option><option>sealant</option><option>concrete</option><option>fasteners</option><option>finish</option></select></label>
+        <summary><b>The deck job book</b><small>Materials and prices, field requests, specs, the permit, loads and snow</small></summary>
+        <div class="h-jobbook-grid">
+          <p class="sub h-jobbook-lede">The second-floor deck refurbish, drawn to blueprint revision 7. Each part opens on its own.</p>
+          <div id="h-deck"></div>
+          <details class="h-fold" id="h-fold-mats"><summary>Materials and prices</summary>
+            <div id="p-mats" class="grid h-supp-grid">
+              <div class="glass span-4"><div class="stat-k">Planned materials</div><div class="stat-v big" id="h-cost-plan">—</div><div class="stat-s" id="h-cost-plan-s"></div></div>
+              <div class="glass span-4"><div class="stat-k">Spent so far</div><div class="stat-v big" id="h-cost-act">—</div><div class="stat-s" id="h-cost-act-s">Projects and receipts</div></div>
+              <div class="glass span-4"><div class="stat-k">Items priced</div><div class="stat-v big" id="h-cost-sku">0 / 13</div><div class="stat-s">Only prices you enter</div></div>
+              <div class="span-12">
+                <div class="row-actions">
+                  <form class="row-actions">
+                    <label class="f">Phase <select id="h-mat-phase"><option value="all">All</option><option value="1">P1</option><option value="2">P2</option><option value="3">P3</option><option value="4">P4</option></select></label>
+                    <label class="f">Kind <select id="h-mat-cat"><option value="all">All</option><option>lumber</option><option>flashing</option><option>sealant</option><option>concrete</option><option>fasteners</option><option>finish</option></select></label>
+                  </form>
+                </div>
+                <div class="scroll-x"><table class="t h-mats-t"><thead><tr><th>Phase</th><th>Item</th><th>Kind</th><th class="n">Qty</th><th class="n">Unit $</th><th class="n">Line $</th><th>Status</th><th></th></tr></thead><tbody id="h-mats-body"></tbody></table></div>
+                <button class="btn quiet small" id="h-basis-btn" type="button">Send the materials total to Records</button>
+              </div>
+            </div>
+          </details>
+          <details class="h-fold"><summary>Field requests: measure on site</summary>
+            <p class="sub">Measurements to take before a phase starts.</p>
+            <div id="h-reqs-list"></div>
+            <form class="form" id="h-req-form" style="margin-top:12px">
+              <label class="f wide">New field request<input name="title" required maxlength="160" placeholder="Check ledger flashing depth under slider door"></label>
+              <label class="f">Phase<select name="phase"><option value="1">Phase 1</option><option value="2">Phase 2</option><option value="3">Phase 3</option><option value="4">Phase 4</option><option value="5">Phase 5</option></select></label>
+              <label class="f">Room<select name="room"></select></label>
+              <button class="btn quiet" type="submit">Log request</button>
             </form>
-          </div>
-          <div class="scroll-x"><table class="t"><thead><tr><th>Phase</th><th>Item</th><th>Cat</th><th class="n">Qty</th><th class="n">Unit $</th><th class="n">Line $</th><th>Status</th><th></th></tr></thead><tbody id="h-mats-body"></tbody></table></div>
-        </div>
-      </div>
-      <div id="p-checks" class="span-12 h-supp"><h2 class="h-supp-h">Deck research: loads, permit, snow</h2></div>
+          </details>
+          <details class="h-fold"><summary>Spec library: fasteners, flashing, joists</summary><div id="h-specs"></div></details>
+          <details class="h-fold"><summary>Do you need a permit?</summary><div id="h-permit"></div></details>
+          <details class="h-fold"><summary>Loads, snow and the permit rules, with sources</summary><div id="p-checks" class="h-supp"></div></details>
+          <details class="h-fold" id="h-ops-fold"><summary>Buying list and the house's shutoffs</summary><div id="h-ops-host"></div></details>
         </div>
       </details>
     </section>
@@ -495,17 +500,19 @@
         <h2>Add an item</h2>
         <form class="form" id="h-asset">
           <label class="f wide">Item<input name="name" required maxlength="80" placeholder="Refrigerator, sectional sofa, washer…"></label>
-          <label class="f">Kind<select name="kind"><option>appliance</option><option>furniture</option><option>electronics</option><option>fixture</option><option>tools</option><option>decor</option><option>outdoor</option><option>other</option></select></label>
           <label class="f">Room<select name="room"></select></label>
+          <label class="f">To replace $<input name="value" type="number" min="0" step="1" placeholder="cost to replace today"></label>
+          <details class="h-more"><summary>More: kind, model, serial, price, warranty, receipt</summary>
+          <label class="f">Kind<select name="kind"><option>appliance</option><option>furniture</option><option>electronics</option><option>fixture</option><option>tools</option><option>decor</option><option>outdoor</option><option>other</option></select></label>
           <label class="f">Category<select name="category">${CATS.map((c) => `<option>${c.category}</option>`).join("")}<option>other</option></select></label>
           <label class="f">Brand / model<input name="model" maxlength="60"></label>
           <label class="f">Serial<input name="serial" maxlength="60"></label>
           <label class="f">Bought<input name="purchased" type="date"></label>
           <label class="f">Paid $<input name="paid" type="number" min="0" step="1"></label>
-          <label class="f">To replace $<input name="value" type="number" min="0" step="1" placeholder="cost to replace today"></label>
           <label class="f">Would sell for $<input name="market" type="number" min="0" step="1" placeholder="if you know"></label>
           <label class="f">Warranty until<input name="warranty" type="date"></label>
           <label class="f wide">Receipt location<input name="receipt" maxlength="120" placeholder="Drive folder, drawer"></label>
+          </details>
           <button class="btn" type="submit">Add item</button>
         </form>
       </div>
@@ -517,11 +524,11 @@
         <p class="sub">Mountain-home deadlines; each one shows in the hub's Time.</p>
         <div id="h-maint"></div>
       </div>
-      <div class="glass span-12">
-        <h2>Code and trade checklists (${CHECKS.length} cited checkpoints)</h2>
+      <details class="glass span-12 h-fold">
+        <summary>Code and trade checklists, room by room</summary>
         <form class="form"><label class="f">Room type<select id="h-ctype">${[...new Set(CHECKS.map((c) => c.room))].map((r) => `<option>${r}</option>`).join("")}</select></label></form>
         <div id="h-checks"></div>
-      </div>
+      </details>
     </section>
   `;
 
@@ -539,12 +546,13 @@
         h("b.h-pct", null, progressFull(p).underway ? "under way" : pct + "%")),
       h("div.bar-mini", null, h("i", { style: `width:${pct}%` })),
       p.summary ? h("p.stat-s", { style: "margin:6px 0 8px" }, p.summary) : null,
-      isDeck ? h("p.stat-s", null, `Progress counts the deck's ${DECK.stages.length} stages (the job book below).`) : null,
+      isDeck ? h("p.stat-s", null, `Progress counts the deck's ${DECK.stages.length} stages.`) : null,
+      openSteps(p) ? h("button.btn.small.h-open-steps", { type: "button", onclick: () => window.HEARTH.openNext(p.id) }, isDeck ? "Open the stages" : "Open the steps") : null,
       !isDeck ? h("div.h-tasks", null,
         ...tasks.map((t) => h("label.h-task", null, h("input", { type: "checkbox", ...(t.done ? { checked: "" } : {}), onchange: (e) => save({ tasks: tasks.map((x) => (x.id === t.id ? { ...x, done: e.target.checked } : x)) }) }), " ", t.title)),
         full ? h("form.h-task-add", { onsubmit: (e) => { e.preventDefault(); const v = e.target.t.value.trim(); if (!v) return; save({ tasks: [...tasks, { id: "t" + Date.now().toString(36), title: v, done: false }], status: p.status === "not-started" ? "in-progress" : p.status }); } },
           h("input", { name: "t", maxlength: 120, placeholder: "Add a step (buy tile, demo, paint…)" }), h("button.btn.quiet.small", { type: "submit" }, "Add")) : null) : null,
-      full ? h("div.row-actions", null,
+      full ? h("details.h-more", null, h("summary", null, "More: status, documents, photos"), h("div.row-actions", null,
         h("select", { "aria-label": `Status for ${p.title}`, onchange: (e) => {
           const v = e.target.value;   // the gate holds: starting a project it lists as not ready asks first
           if (gate && !gate.ready && p.status === "not-started" && v !== "not-started" &&
@@ -556,7 +564,7 @@
         p.budget ? h("span.pill", null, `budget ${usd(p.budget)}`) : null, p.due ? h("span.pill", null, `target ${p.due}`) : null,
         h("button.btn.quiet.small", { type: "button", "data-action": "file-records", onclick: () => fileInRecords(pRef, `${p.title.replace(/^Phase \d+ · /, "")} · permit, invoice or warranty`, "home", p.summary || "") }, "File a document"),
         h("button.btn.quiet.small", { type: "button", "data-action": "add-photos", onclick: () => photosInArgus(pRef, p.title.replace(/^Phase \d+ · /, ""), p.status === "completed" ? "after" : "before", "phase-" + p.id) }, p.status === "completed" ? "Add after photos" : "Add before photos"),
-        p.status !== "not-started" ? h("button.btn.quiet.small", { type: "button", "data-action": "installed", onclick: () => recordInstalled(p) }, "Record what was installed") : null) : null,
+        p.status !== "not-started" ? h("button.btn.quiet.small", { type: "button", "data-action": "installed", onclick: () => recordInstalled(p) }, "Record what was installed") : null)) : null,
       full ? trailLine(trail(pRef)) : null);
   }
   // The inventory list holds an item's one canonical row (it carries the record reference links and deadlines open); the room
@@ -659,11 +667,97 @@
     const byKind = {}; for (const a of all) byKind[a.kind || "other"] = (byKind[a.kind || "other"] || 0) + assetValue(a);
     top.replaceChildren(h("p.kicker", null, "Inventory"), h("div.h-stats", null, stat("Items", String(all.length)), stat("To replace", usd(total)), stat("Paid", usd(paidT)), stat("Would sell for", T.market ? usd(T.market) : "—"), stat("No value yet", String(T.unvalued), T.unvalued ? "warn" : "good"), stat("Rooms with items", String(new Set(all.map((a) => a.room)).size) + " of " + rooms.length)),
       Object.keys(byKind).length ? h("p.sub", null, Object.entries(byKind).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${usd(v)}`).join(" · ")) : h("p.sub", null, "Record what is in each room: it totals for insurance (Aegis) and shows beside net worth in Midas."));
-    const groups = rooms.map((r) => ({ r, items: vis.filter((a) => a.room === r.id) })).filter((g) => g.items.length);
-    const loose = vis.filter((a) => !rooms.some((r) => r.id === a.room));
+    const cut = !invAll && !iq && vis.length > 15, shownV = cut ? vis.slice(0, 15) : vis;   // about five phone screens, then Show more
+    const groups = rooms.map((r) => ({ r, items: shownV.filter((a) => a.room === r.id) })).filter((g) => g.items.length);
+    const loose = shownV.filter((a) => !rooms.some((r) => r.id === a.room));
     list.replaceChildren(...(vis.length ? [...groups.map((g) => h("div.h-inv-group", null, h("h3", null, `${g.r.name} `, h("small", null, `${floorOf(g.r).name} · ${usd(g.items.reduce((s, a) => s + assetValue(a), 0))}`)), ...g.items.map(assetRow))),
-      ...(loose.length ? [h("div.h-inv-group", null, h("h3", null, "No room"), ...loose.map(assetRow))] : [])] : [h("p.empty", null, "No items recorded yet.")]));
+      ...(loose.length ? [h("div.h-inv-group", null, h("h3", null, "No room"), ...loose.map(assetRow))] : []),
+      ...(cut ? [h("button.btn.quiet.small", { type: "button", onclick: () => { invAll = true; paintInventory(); } }, `Show all ${vis.length} items`)] : [])] : [h("p.empty", null, "No items recorded yet.")]));
   }
+
+  /* ---- The project the gold button names (22 Dec 2026): its next step first, then every step, each one a tap to tick, and what
+     changed said back with Undo. The deck refurbish counts the deck's eight stages (hearth.deck.stages.v1); any other project its own
+     steps (phases[].tasks). Nothing new is stored: the same records the job book and the project cards always used. ---- */
+  let focusId = null, justDone = null;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  const niceDate = (iso) => { const d = new Date(String(iso).slice(0, 10) + "T12:00:00"); return isNaN(d) ? iso : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
+  const DECK_PROJECT = { id: 1, title: "Second-floor deck refurbish", room: "deck2", status: "in-progress" };
+  function stepsOf(p) {
+    if (+p.id === 1) { const st = deckState(); return DECK.stages.map((x, i) => ({ id: x.id, title: x.name, done: !!(st[x.id] || {}).done, date: (st[x.id] || {}).date || "", n: i + 1 })); }
+    return (p.tasks || []).map((t, i) => ({ id: t.id, title: t.title, done: !!t.done, n: i + 1 }));
+  }
+  function openSteps(p) { return stepsOf(p).filter((x) => !x.done).length; }
+  function focusProject() {
+    const ph = S.get("phases", SEED_PHASES), deck = ph.find((p) => +p.id === 1) || DECK_PROJECT;
+    if (focusId != null) { const want = String(focusId) === "1" ? deck : ph.find((p) => String(p.id) === String(focusId)); if (want) return want; }
+    if (openSteps(deck)) return deck;
+    return ph.find((p) => +p.id !== 1 && openSteps(p)) || null;
+  }
+  const shortStep = (t) => (t.length > 44 && t.includes(":") ? t.split(":")[0] : t);
+  function seeOnHouse(roomId) {
+    try { if (window.__hearthRoom) window.__hearthRoom.choose(roomId); } catch (_) { /* the painting is optional */ }
+    const stage = document.querySelector("[data-stage-slot]") || document.body;
+    try { scrollTo({ top: Math.max(0, stage.getBoundingClientRect().top + scrollY - 60), behavior: PK.reduced && PK.reduced() ? "auto" : "smooth" }); } catch (_) { scrollTo(0, 0); }
+  }
+  function mark(p, sid, on) {
+    let undo;
+    if (+p.id === 1) {
+      const all = deckState(), had = Object.prototype.hasOwnProperty.call(all, sid), prev = had ? { ...all[sid] } : null, s = DECK.stages.find((x) => x.id === sid);
+      all[sid] = { ...(all[sid] || {}), done: on }; saveDeck(all); publishDeck(s, all[sid]);
+      if (window.PB && on) PB.events.publish({ type: "deck.stage", pillar: "hearth", ref: s.id, title: s.name });
+      undo = () => { const a = deckState(); if (had) a[sid] = prev; else delete a[sid]; saveDeck(a); if (had) publishDeck(s, prev); };
+    } else {
+      const ph = S.get("phases", SEED_PHASES), cur = ph.find((x) => x.id === p.id); if (!cur) return;
+      const before = (cur.tasks || []).map((t) => ({ ...t }));
+      S.set("phases", ph.map((x) => (x.id === p.id ? { ...x, tasks: before.map((t) => (t.id === sid ? { ...t, done: on } : t)) } : x)));
+      undo = () => S.set("phases", S.get("phases", SEED_PHASES).map((x) => (x.id === p.id ? { ...x, tasks: before } : x)));
+    }
+    const fresh = (+p.id === 1 ? (S.get("phases", SEED_PHASES).find((x) => +x.id === 1) || DECK_PROJECT) : S.get("phases", SEED_PHASES).find((x) => x.id === p.id)) || p;
+    const step = stepsOf(fresh).find((x) => x.id === sid), rm = roomList().find((r) => r.id === p.room), pct = progressOf(fresh);
+    const left = openSteps(fresh), word = +p.id === 1 ? "stage" : "step";
+    const say = on ? `Done: ${shortStep(step.title)}. ${rm ? rm.name : "This project"} is ${pct}% of the way now${left ? `, ${plural(left, word)} to go` : ", and every " + word + " is done"}.`
+      : `${shortStep(step.title)} is open again.`;
+    let used = false;
+    const back = () => { if (used) return; used = true; undo(); justDone = null; paint(); toast("Put back as it was."); };
+    justDone = { pid: p.id, say, undo: back }; focusId = p.id;
+    paint(); toast(say, 8000, back);
+  }
+  function paintNext() {
+    const box = $("#h-next"); if (!box) return;
+    const p = focusProject(); if (!p) { box.hidden = true; box.replaceChildren(); return; }
+    box.hidden = false;
+    const isDeck = +p.id === 1, steps = stepsOf(p), done = steps.filter((x) => x.done).length, next = steps.find((x) => !x.done);
+    const rm = roomList().find((r) => r.id === p.room), word = isDeck ? "stage" : "step";
+    const addStep = (e) => { e.preventDefault(); const v = e.target.t.value.trim(); if (!v) return; const ph = S.get("phases", SEED_PHASES);
+      S.set("phases", ph.map((x) => (x.id === p.id ? { ...x, tasks: [...(x.tasks || []), { id: "t" + Date.now().toString(36), title: v, done: false }] } : x))); toast(`Added: ${v}`); paint(); };
+    box.replaceChildren(h("article.h-next-card", { "data-project": String(p.id) },
+      h("p.h-next-kicker", null, rm ? `${rm.name} · ${floorOf(rm).name}` : "The whole house"),
+      h("h2.h-next-title", null, p.title.replace(/^Phase \d+ · /, "")),
+      h("div.h-next-bar", { role: "img", "aria-label": `${done} of ${steps.length} done` }, h("i", { style: `width:${steps.length ? (done / steps.length) * 100 : 0}%` })),
+      h("p.h-next-count", null, steps.length ? `${done} of ${plural(steps.length, word)} done` : "No steps yet: add the first one below."),
+      justDone && String(justDone.pid) === String(p.id) ? h("div.h-next-done", { role: "status" }, h("p", null, justDone.say),
+        h("div.row-actions", null, h("button.btn.small", { type: "button", onclick: () => seeOnHouse(p.room) }, "See it on the house"), h("button.btn.quiet.small", { type: "button", "data-action": "undo", onclick: () => justDone && justDone.undo() }, "Undo"))) : null,
+      next ? h("div.h-next-step", null, h("small", null, `Next: ${word} ${next.n}`), h("b", null, next.title), next.date ? h("small", null, `Aiming for ${niceDate(next.date)}`) : null,
+        h("button.btn.h-next-go", { type: "button", "data-action": "step-done", onclick: () => mark(p, next.id, true) }, "Mark it done")) : steps.length ? h("p.h-next-step", null, h("b", null, `Every ${word} is done.`)) : null,
+      steps.length ? h("ol.h-steps", null, ...steps.map((x) => h("li" + (x.done ? ".done" : "") + (next && x.id === next.id ? ".now" : ""), null,
+        h("label", null, h("input", { type: "checkbox", "aria-label": `${word} ${x.n}: ${x.title}`, ...(x.done ? { checked: "" } : {}), onchange: (e) => mark(p, x.id, e.target.checked) }),
+          h("span.h-step-t", null, h("span.h-step-n", null, `${x.n}.`), " ", x.title, x.date ? h("small", null, `by ${niceDate(x.date)}`) : null))))) : null,
+      isDeck ? h("details.h-more", null, h("summary", null, "Target dates for each stage"),
+        ...DECK.stages.map((s, i) => h("label.f.h-date-row", null, `${i + 1}. ${shortStep(s.name)}`, h("input", { type: "date", value: (deckState()[s.id] || {}).date || "", "aria-label": `Target date, stage ${i + 1}`,
+          onchange: (e) => { const all = deckState(); all[s.id] = { ...(all[s.id] || {}), date: e.target.value }; saveDeck(all); publishDeck(s, all[s.id]); toast(e.target.value ? `Stage ${i + 1} aimed for ${niceDate(e.target.value)}; it shows in Time` : `Stage ${i + 1} has no date now`); } }))))
+        : h("form.h-task-add", { onsubmit: addStep }, h("input", { name: "t", maxlength: 120, placeholder: "Add a step (buy tile, demo, paint…)", "aria-label": "New step" }), h("button.btn.quiet.small", { type: "submit" }, "Add")),
+      h("div.row-actions.h-next-also", null,
+        isDeck ? h("button.btn.quiet.small", { type: "button", onclick: () => { const j = $("#h-jobbook"); if (!j) return; j.open = true; if (PK.reveal) PK.reveal(j); else j.scrollIntoView(); } }, "The whole job book") : null,
+        rm ? h("button.btn.quiet.small", { type: "button", onclick: () => { window.HEARTH.show("house"); window.HEARTH.inspectRoom(rm.id); } }, `Open ${rm.name}`) : null)));
+  }
+  /** The gold button: open a project (by id, or the one that is next) at its next step. */
+  window.HEARTH.openNext = (pid) => {
+    focusId = pid == null ? null : pid; if (justDone && String(justDone.pid) !== String(focusId)) justDone = null;
+    window.HEARTH.show("phases"); paint();
+    const n = $("#h-next"); if (!n || n.hidden) return false;
+    if (PK.reveal) PK.reveal(n); else n.scrollIntoView({ block: "start" });
+    return true;
+  };
 
   function paint() {
     const D = window.HEARTH.data();
@@ -674,43 +768,19 @@
     const gatesClear = D.phases.filter((p) => phaseGateStatus(p.id).ready).length;
     const deckDoneN = DECK.stages.filter((s) => (D.deck[s.id] || {}).done).length;
     const openReqN = D.requests.filter((r) => r.status !== "resolved").length;
-    $("#h-plate").textContent = `${D.phases.length} PROJECT${D.phases.length === 1 ? "" : "S"} IN ${new Set(D.phases.map((p) => p.room)).size} ROOMS · ${D.phases.filter((p) => progressOf(p) === 100).length} DONE · DECK ${deckDoneN} / ${DECK.stages.length} STAGES · ${openReqN} FIELD REQUEST${openReqN === 1 ? "" : "S"} OPEN`;
+    $("#h-plate").textContent = `${D.phases.length} project${D.phases.length === 1 ? "" : "s"} in ${new Set(D.phases.map((p) => p.room)).size} rooms, ${D.phases.filter((p) => progressOf(p) === 100).length} done. The deck: ${deckDoneN} of ${DECK.stages.length} stages. ${openReqN} measurement${openReqN === 1 ? "" : "s"} still to take on site.`;
+    paintNext();
 
     // 1. Projects, room by room (the deck refurbish is project 1)
     paintHouse(); paintPhotos(); paintInventory(); publishSummary();
     const phBox = $("#h-phases-list");
     phBox.replaceChildren(...D.phases.slice().sort((a, b) => (floorOf(D.rooms.find((r) => r.id === b.room) || {}).n - floorOf(D.rooms.find((r) => r.id === a.room) || {}).n) || 0).map((p) => projectCard(p, true)));
 
-    // 2. Deck Blueprint Rev 7 Checklist
+    // 2. The deck's stages live in the card at the top of Renovations (paintNext); the job book says where it stands and opens them
     const doneDeck = DECK.stages.filter((s) => (D.deck[s.id] || {}).done).length;
-    $("#h-deck").replaceChildren(
-      h("div", { style: "padding:4px 0 12px" },
-        h("div.kv", null,
-          h("span", null, h("b", null, "2nd-Floor Deck Stages"), h("br"), h("span.stat-s", null, `${DECK.widthFt} × ${DECK.depthFt} ft · ${DECK.courses} courses · staggered 12+11 / 5+12+6`)),
-          h("b", null, `${doneDeck} / ${DECK.stages.length}`)
-        ),
-        h("div.bar-mini", null, h("i", { style: `width:${(doneDeck / DECK.stages.length) * 100}%` })),
-        ...DECK.stages.map((s, i) => {
-          const st = D.deck[s.id] || {};
-          return h("div.kv", null,
-            h("label", null, h("input", {
-              type: "checkbox",
-              ...(st.done ? { checked: "" } : {}),
-              onchange: (e) => {
-                const all = deckState(); all[s.id] = { ...(all[s.id] || {}), done: e.target.checked };
-                saveDeck(all); publishDeck(s, all[s.id]);
-                if (window.PB && e.target.checked) PB.events.publish({ type: "deck.stage", pillar: "hearth", ref: s.id, title: s.name });
-                paint();
-              },
-            }), ` ${i + 1}. ${s.name}`),
-            h("input", {
-              type: "date", value: st.date || "", "aria-label": `Target date stage ${i + 1}`, style: "max-width:145px",
-              onchange: (e) => { const all = deckState(); all[s.id] = { ...(all[s.id] || {}), date: e.target.value }; saveDeck(all); publishDeck(s, all[s.id]); },
-            })
-          );
-        })
-      )
-    );
+    $("#h-deck").replaceChildren(h("div.h-deck-line", null,
+      h("span", null, h("b", null, `${doneDeck} of ${DECK.stages.length} stages done`), h("br"), h("span.stat-s", null, `${DECK.widthFt} × ${DECK.depthFt} ft · ${DECK.courses} courses of 2x6x12, staggered 12+11 / 5+12+6`)),
+      h("button.btn.quiet.small", { type: "button", onclick: () => window.HEARTH.openNext(1) }, "The stages")));
 
     /* HEA-GEM-16 (2026-11-17): the TimberTech/Trex/IRC spec table (window.HEARTH_SPECS,
        specs.js) — searchable by part, product, or spec text; source PDFs linked. */
@@ -720,11 +790,12 @@
       const rows = window.HEARTH_SPECS.filter((r) => !q || (r.part + " " + r.product + " " + r.spec).toLowerCase().includes(q));
       specBox.replaceChildren(
         h("div", { style: "padding:10px 0 4px" },
-          h("div.kv", null, h("b", null, "Deck Spec Library (TimberTech / Trex / IRC)"), h("span.stat-s", null, `${rows.length} / ${window.HEARTH_SPECS.length} specs`)),
-          h("label.f", { style: "display:block;margin:6px 0" }, "Filter ", Object.assign(h("input", { type: "search", placeholder: "fastener, flashing, joist…", value: window.__hearthSpecQ || "" }), {})),
-          ...rows.map((r) => h("div.kv", null,
-            h("span", null, h("b", null, `${r.value} ${r.unit}`), ` — ${esc(r.spec)} `, h("span.stat-s", null, `${r.part} · ${esc(r.product)} · ${esc(r.page)}`), r.flag ? h("span.pill warn", null, " unverified") : null, r.corrected ? h("span.pill", null, " corrected") : null),
-            h("a", { href: r.url, target: "_blank", rel: "noopener", class: "stat-s" }, "guide ↗")))
+          h("div.kv", null, h("b", null, "TimberTech, Trex and the residential code"), h("span.stat-s", null, `${rows.length} of ${window.HEARTH_SPECS.length}`)),
+          h("label.f", { style: "display:block;margin:6px 0" }, "Look for ", Object.assign(h("input", { type: "search", placeholder: "fastener, flashing, joist…", value: window.__hearthSpecQ || "" }), {})),
+          ...rows.slice(0, q || window.__hearthSpecAll ? rows.length : 10).map((r) => h("div.kv", null,
+            h("span", null, h("b", null, `${r.value} ${r.unit}`), ` — ${r.spec} `, h("span.stat-s", null, `${r.part} · ${r.product} · ${r.page}`), r.flag ? h("span.pill warn", null, " unverified") : null, r.corrected ? h("span.pill", null, " corrected") : null),
+            h("a", { href: r.url, target: "_blank", rel: "noopener", class: "stat-s" }, "guide ↗"))),
+          !q && !window.__hearthSpecAll && rows.length > 10 ? h("button.btn.quiet.small", { type: "button", onclick: () => { window.__hearthSpecAll = true; paint(); } }, `Show all ${rows.length}`) : null
         )
       );
       const inp = specBox.querySelector("input[type=search]");
@@ -776,7 +847,7 @@
       h("div.kv", null,
         h("span", null,
           h("span.badge-phase", null, `P${req.phase}`), " ", h("b", null, req.title),
-          h("div.stat-s", null, `${roomName(req.room)} · logged ${req.logged} · ${req.status === "resolved" ? `Resolved: ${req.answer || "verified"}` : "OPEN field measurement"}`)
+          h("div.stat-s", null, `${roomName(req.room)} · logged ${req.logged} · ${req.status === "resolved" ? `Done: ${req.answer || "checked"}` : "still to measure"}`)
         ),
         req.status === "resolved"
           ? h("button.btn.quiet.small", { type: "button", onclick: () => { S.update("requests", req.id, { status: "open" }); paint(); } }, "Reopen")
@@ -793,7 +864,7 @@
               toast("Request resolved");
               paint();
             },
-          }, "Verify & Resolve")
+          }, "Record it")
       )
     ) : [h("p.empty", null, "No field requests.")]));
 
@@ -806,7 +877,7 @@
     const actualSpent = D.projects.reduce((s, p) => s + (+p.cost || 0), 0) + allMats.reduce((s, m) => s + (+m.actualPaid || 0), 0);
     $("#h-cost-sku").textContent = `${pricedCount} / ${allMats.length}`;
     $("#h-cost-plan").textContent = pricedCount ? usd(plannedTotal) : "Unpriced";
-    $("#h-cost-plan-s").textContent = `${allMats.length - pricedCount} SKU(s) still awaiting store quote`;
+    $("#h-cost-plan-s").textContent = `${allMats.length - pricedCount} still to price`;
     $("#h-cost-act").textContent = actualSpent ? usd(actualSpent) : "$0";
 
     /* HEA-GEM-16 basis sync (2026-11-17): write the cumulative capital-improvement
@@ -836,9 +907,9 @@
           trailLine(trail(mRef))
         ),
         h("td", null, m.category),
-        h("td.n", null, m.qty ?? "—"),
-        h("td.n", null, m.unitCost != null ? "$" + Number(m.unitCost).toFixed(2) : "—"),
-        h("td.n", null, lineTotal),
+        h("td.n", { "data-k": "Qty" }, m.qty ?? "—"),
+        h("td.n", { "data-k": "Each" }, m.unitCost != null ? "$" + Number(m.unitCost).toFixed(2) : "—"),
+        h("td.n", { "data-k": "Line" }, lineTotal),
         h("td", null, h("span.h-status", null, m.status)),
         h("td", null,
           h("span.row-actions", null,
@@ -944,7 +1015,7 @@
             onchange: (e) => { const m = S.get("checked", {}); if (e.target.checked) m[c.id] = day(); else delete m[c.id]; S.set("checked", m); },
           }),
           " ", h("b", null, c.title),
-          h("div.stat-s", null, h("span.h-chkid", null, c.id), ` · ${c.phase} · ${c.trade} · ${c.check} `, c.url ? h("a", { href: c.url, target: "_blank", rel: "noopener" }, c.cite || "source") : (c.cite || ""))
+          h("div.stat-s", null, `${c.phase} · ${c.trade} · ${c.check} `, c.url ? h("a", { href: c.url, target: "_blank", rel: "noopener" }, c.cite || "source") : (c.cite || ""))
         )
       )
     ));
@@ -1026,6 +1097,7 @@
     const m = /[#&]rec=([^&]+)/.exec(location.hash); if (!m || !window.PRec) return;
     const want = decodeURIComponent(m[1]), q = PRec.parse(want); if (!q || q.pillar !== "hearth") return;
     const norm = q.collection === "phase" && /^phase-/.test(q.id) ? PRec.ref("hearth", "phase", q.id.slice(6)) : want;
+    if (q.collection === "asset" && !invAll) { invAll = true; paintInventory(); }
     const node = [...document.querySelectorAll("[data-rec]")].find((n) => n.dataset.rec === norm);
     if (node && PK.reveal) PK.reveal(node); else if (!node) toast("That record is not on this device");
     /* the painting and its shelves above can settle a moment later and push the record off the screen: bring it back (22 Dec 2026) */
