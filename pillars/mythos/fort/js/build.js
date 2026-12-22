@@ -37,7 +37,7 @@ export class Mesh {
   box(x, y, z, w, h, d, o) {
     const a = w / 2, b = d / 2, t = o.taper || 0, a2 = a - t, b2 = b - t, s0 = o.s0 || 0, s1 = o.s1 === undefined ? s0 : o.s1, skip = o.skip || "";
     const y1 = y + h, bays = o.bays, st = o.storey || .34; const U = (len) => bays ? Math.max(1, Math.round(len / bays)) : len; const V = (v) => bays ? v / st : v;
-    const side = (p0, p1, p2, p3, len) => { const k = U(len); this.poly([p0, p1, p2, p3], { m: o.m, c: o.c, uv: [[0, V(y - (o.v0 || 0))], [k, V(y - (o.v0 || 0))], [k, V(y1 - (o.v0 || 0))], [0, V(y1 - (o.v0 || 0))]], st: [s0, s0, s1, s1], ao: o.ao, anim: o.anim }); };
+    const side = (p0, p1, p2, p3, len) => { const k = U(len); this.poly([p0, p1, p2, p3], { m: o.m, c: o.c, uv: [[0, V(y - (o.v0 || 0))], [k, V(y - (o.v0 || 0))], [k, V(y1 - (o.v0 || 0))], [0, V(y1 - (o.v0 || 0))]], st: [s0, s0, s1, s1], ao: o.ao, anim: o.anim, win: o.win }); };
     if (!skip.includes("s")) side([x - a, y, z + b], [x + a, y, z + b], [x + a2, y1, z + b2], [x - a2, y1, z + b2], w);
     if (!skip.includes("n")) side([x + a, y, z - b], [x - a, y, z - b], [x - a2, y1, z - b2], [x + a2, y1, z - b2], w);
     if (!skip.includes("e")) side([x + a, y, z + b], [x + a, y, z - b], [x + a2, y1, z - b2], [x + a2, y1, z + b2], d);

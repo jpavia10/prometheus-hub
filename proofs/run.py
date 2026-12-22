@@ -1614,6 +1614,10 @@ with sync_playwright() as p:
         pf.evaluate("([x, y]) => { const F = window.__fort; F.placeAt('wall', x + 1, y); F.placeAt('wall', x + 1, y); F.placeAt('wall', x, y); F.pick('stairs'); F.draw(9); }", [fx, fy - 3])
         q = pf.evaluate("([x, y]) => { const S = window.__fort.S, n = S.runs.wall.node(x, y); return S.project(n.x, S.runs.top(x, y), n.z); }", [fx, fy - 3]); pf.touchscreen.tap(q[0], q[1])
         ft["stairs"] = pf.evaluate("([x, y]) => { const S = window.__fort.S, u = S.runs.upstair(x, y); return u && u.to ? [S.land.stackAt(x, y), S.land.stackAt(...u.to)] : null; }", [fx, fy - 3])
+        # 2026-12-22 (Joseph: "the keep looks like 1 by 1 tile. It's wild"): a keep is shown on all of its ground first, then built with one tap, and nothing else may stand there
+        pf.evaluate("([x, y]) => { window.__fort.goTo(x, y, 24); window.__fort.draw(9); }", [fx - 18, fy]); pf.tap("#pieces [data-t=keep]"); q = at(fx - 18, fy); pf.touchscreen.tap(q[0], q[1]); before = len(pf.evaluate(MINE))
+        ft["shown"] = pf.inner_text("#card p"); ft["ghost"] = pf.evaluate("() => { window.__fort.draw(9); return window.__fort.S.ghostOn && [...window.__fort.S.ghosts.values()].some((b) => b.list.n > 0); }"); pf.tap("#card .act.go"); ft["keep"] = pf.evaluate("([x, y]) => { const b = window.__fort.S.land.bigAt(x + 3, y - 3); return b && [b.w, b.d, b.x - x, b.y - y]; }", [fx - 18, fy]); ft["keep_one"] = len(pf.evaluate(MINE)) - before
+        ft["keep_solid"] = pf.evaluate("([x, y]) => window.__fort.placeAt('house', x + 3, y + 3) === false && window.__fort.placeAt('house', x + 4, y + 4) === true", [fx - 18, fy])
         built = pf.evaluate(MINE)
         ft["refused"] = pf.evaluate("() => { window.__fort.goTo(3917, 1083, 30); return window.__fort.placeAt('house', 3905, 1083); }") is False
         ft["line_saved"] = pf.inner_text("#saveline")
@@ -1626,9 +1630,9 @@ with sync_playwright() as p:
         ft["far"] = pf.evaluate("() => { const F = window.__fort, S = F.S, g = S.renderer.getContext(), seen = new Set(); F.draw(9); S.renderer.render(S.main, S.camera); const w = g.drawingBufferWidth, h = g.drawingBufferHeight, o = new Uint8Array(4); for (let i = 1; i < 8; i++) for (let j = 1; j < 8; j++) { g.readPixels(w * i / 8 | 0, h * j / 8 | 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, o); seen.add(o.slice(0, 3).join()); } return seen.size; }")
     except Exception as e: ft["failed"] = str(e)[:240]
     ft["errors"] = errsf[:4]; cf.close(); tw = ft.get("towns") or {}
-    proof("FORT-1", "The Fort: Mythos's own door opens it, every town is there and Joseph's land starts empty, a tap lays a wall and a drag a line or a round ring, stairs stand on a wall and climb from level 2 to 3, another town's land refuses, and what he built is back after the page is closed, even with the first save wiped, and the land shows when it opens zoomed right out",
+    proof("FORT-1", "The Fort: Mythos's own door opens it, every town is there and Joseph's land starts empty, a tap lays a wall and a drag a line or a round ring, stairs stand on a wall and climb from level 2 to 3, a keep takes seven tiles by seven and is shown before it is built, another town's land refuses, and what he built is back after the page is closed, even with the first save wiped, and the land shows when it opens zoomed right out",
           not ft.get("failed") and ft.get("door") == "fort/" and ft.get("hash") and tw.get("joseph") == 0 and tw.get("sebastian", 0) >= 5450 and tw.get("gemini", 0) >= 6997 and tw.get("claude", 0) > 0
-          and (ft.get("draw") or {}).get("calls", 0) > 0 and ft.get("tap") and ft.get("line") == 8 and ft.get("ring", 0) >= 20 and ft.get("round") and ft.get("stairs") == [2, 3] and ft.get("refused") and ft.get("reopened") and ft.get("second_copy") and ft.get("far", 0) > 10 and not ft["errors"], json.dumps(ft))
+          and (ft.get("draw") or {}).get("calls", 0) > 0 and ft.get("tap") and ft.get("line") == 8 and ft.get("ring", 0) >= 20 and ft.get("round") and ft.get("stairs") == [2, 3] and ft.get("ghost") and ft.get("keep") == [7, 7, 0, 0] and ft.get("keep_one") == 1 and ft.get("keep_solid") and ft.get("refused") and ft.get("reopened") and ft.get("second_copy") and ft.get("far", 0) > 10 and not ft["errors"], json.dumps(ft))
 
     # HIGHWATER-1 (22 Dec 2026): the game's valley, played by touch from Mythos's own door. The page draws only when asked (?still), so a
     # machine without a graphics card can finish; the rules run at full length in steps.
