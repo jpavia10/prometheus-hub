@@ -592,3 +592,7 @@ body.pk-world-peek .bar { background: rgba(5, 7, 14, 0.52); border-bottom-color:
   .pk-world-btn, .pk-more, .foot a { display: inline-flex; align-items: center; justify-content: center; }
   input[type="range"] { min-height: 44px; }
 }
+
+/* 22 Dec 2026: on a place page every word reads at 13px and the panels button is a full-size target (the duet polish's floor) */
+body[data-place] :is(.pk-cockpit-btn, .pk-cp-lbl) { font-size: 13px; }
+body[data-place] .pk-cockpit-btn { min-height: 44px; }
