@@ -84,11 +84,11 @@
   const nextOf = (due, mds) => { const y = +String(due || today()).slice(0, 4), from = due || today(); for (const yy of [y, y + 1, y + 2]) for (const md of mds) { const d = `${yy}-${md}`; if (d > from) return d; } return ""; };
   const GUIDES = [
     { test: /property tax/i,     /* Kern County Treasurer-Tax Collector, important dates and penalties pages (TTC_DATES, TTC_LATE) */
-      now: (w, n) => { const first = /-12-10$/.test(w.due || ""); return n < 0 ? `The ${first ? "first" : "second"} installment went late at 5 p.m. on ${long(w.due)}: the county adds 10%${first ? "" : " and $10"} to what wasn't paid by then.` : `Pay before 5 p.m. on ${long(w.due)}; after that the county adds 10%${first ? "" : " and $10"}.`; },
+      now: (w, n) => { const first = /-12-10$/.test(w.due || ""); return n < 0 ? `The ${first ? "first" : "second"} installment went late at 5 p.m. on ${long(w.due)}: the county adds 10%${first ? "" : " and a 10-dollar cost"} to what wasn't paid by then.` : `Pay before 5 p.m. on ${long(w.due)}; after that the county adds 10%${first ? "" : " and a 10-dollar cost"}.`; },
       steps: (w, n) => { const first = !/-04-10$/.test(w.due || ""); return [
         "See whether it's paid: look up your bill on the Treasurer-Tax Collector's site, or your lender's statement if your mortgage pays your taxes.",
-        n < 0 ? `If it isn't, pay it now with the 10%${first ? "" : " and $10"}. Tax still unpaid after June 30 adds a $15 redemption fee and 1.5% a month.` : "If it isn't paid yet, pay it before that deadline.",
-        first ? "The second installment is due February 1 and goes late at 5 p.m. on April 10 (10% plus $10)." : "Next year's first installment is due November 1 and goes late at 5 p.m. on December 10." ]; },
+        n < 0 ? `If it isn't, pay it now with the 10%${first ? "" : " and a 10-dollar cost"}. Tax still unpaid after June 30 adds a 15-dollar redemption fee and 1.5% a month.` : "If it isn't paid yet, pay it before that deadline.",
+        first ? "The second installment is due February 1 and goes late at 5 p.m. on April 10 (10% plus a 10-dollar cost)." : "Next year's first installment is due November 1 and goes late at 5 p.m. on December 10." ]; },
       links: [["The county's tax dates", TTC_DATES], ["Avoiding late penalties", TTC_LATE]],
       next: (w) => nextOf(w.due, ["04-10", "12-10"]), nextSay: (d) => (/-04-10$/.test(d) ? "the second installment" : "the first installment") },
     { test: /defensible|4291|brush clearance/i,   /* Kern County Ordinance Code 8.46 (kern-rules.js row 1) and PRC 4291 */
@@ -126,7 +126,7 @@
     const g = guideFor(w), S0 = PL && PL.scene && PL.scene.S; if (S0) { flash = S0.t; flashSide = side; }
     sel = null; pin = null; caseId = w.id;
     const text = patch.due ? `Done. It comes round again on ${long(patch.due, true)}${g.nextSay ? ` (${g.nextSay(patch.due)})` : ""}, so it's on the blue pan till then.` : "Done. It's off the scales.";
-    said = { text, undo: () => { undo(); said = { text: "Put back as it was." }; paintCase(); if (PL) PL.refresh(); } };
+    said = { text, done: true, undo: () => { undo(); said = { text: "Put back as it was." }; paintCase(); if (PL) PL.refresh(); } };
     openCase(w.id, true);
   }
   function card(w, kicker) {
@@ -155,16 +155,19 @@
     const h = PK.h, n = w.due ? days(w.due) : null, g = guideFor(w), resolved = w.status === "resolved", act = w.status === "action-needed";
     const steps = resolved ? [] : g.steps(w, n);
     const date = h("input", { type: "date", value: w.due || "", "aria-label": "New date" });
+    const just = !!(said && said.done), saidEl = said ? h("p.po-case-said", { role: "status" }, h("span", null, said.text), said.undo ? h("button", { type: "button", onclick: said.undo }, "Undo") : null) : null;
     caseBox.replaceChildren(h("div.po-case-card", null,
-      h("p.po-case-kicker", null, resolved ? "Done" : "What to do"),
+      h("p.po-case-kicker", null, resolved || just ? "Done" : "What to do"),
       h("h2.po-case-title", null, w.title),
-      h("p.po-case-when" + (n != null && n < 0 && !resolved ? ".late" : ""), null, resolved ? `Marked done${w.lastDone && w.lastDone.on ? " " + long(w.lastDone.on) : ""}` : dueLine(w)),
-      steps.length ? h("ol.po-steps", null, ...steps.map((t) => h("li", null, t))) : null,
-      !resolved && g.audit ? h("button.po-case-link", { type: "button", onclick: () => { const el = document.getElementById("po-wui-v2"); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); } }, "Open your self-audit") : null,
+      just ? saidEl : null,
+      h("p.po-case-when" + (n != null && n < 0 && !resolved ? ".late" : ""), null, resolved ? `Marked done${w.lastDone && w.lastDone.on ? " " + long(w.lastDone.on) : ""}` : (just ? "Next: " : "") + dueLine(w)),
+      steps.length && !just ? h("ol.po-steps", null, ...steps.map((t) => h("li", null, t))) : null,
+      !resolved && !just && g.audit ? h("button.po-case-link", { type: "button", onclick: () => { const el = document.getElementById("po-wui-v2"); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); } }, "Open your self-audit") : null,
       !resolved && g.links && g.links.length ? h("p.po-case-links", null, ...g.links.map(([t, u]) => h("a", { href: u, target: "_blank", rel: "noopener" }, t + " ↗"))) : null,
-      said ? h("p.po-case-said", { role: "status" }, h("span", null, said.text), said.undo ? h("button", { type: "button", onclick: said.undo }, "Undo") : null) : null,
+      just ? null : saidEl,
       h("div.po-case-acts", null,
-        resolved ? null : h("button.po-case-go", { type: "button", onclick: () => markDone(w) }, "Mark it done"),
+        resolved || just ? null : h("button.po-case-go", { type: "button", onclick: () => markDone(w) }, "Mark it done"),
+        just ? h("button.po-case-go", { type: "button", onclick: () => openCase(w.id) }, "What to do next time") : null,
         h("button.po-case-close", { type: "button", onclick: closeCase }, "Close")),
       h("details.po-case-more", null, h("summary", null, "More"),
         resolved ? null : h("form.po-case-date", { onsubmit: (e) => { e.preventDefault(); const v = date.value; if (!v || v === w.due) return; const undo = P.save(w.id, { due: v }); said = { text: `Moved to ${long(v, true)}.`, undo: () => { undo(); said = { text: "Put back as it was." }; paintCase(); if (PL) PL.refresh(); } }; paintCase(); if (PL) PL.refresh(); } },

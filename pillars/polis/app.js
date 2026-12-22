@@ -291,10 +291,10 @@
       const done = ITEMS.filter(([k]) => !!st[k]).length;
       const pct = Math.round((done / ITEMS.length) * 100);
       sec.innerHTML = `<div class="row-actions" style="justify-content:space-between;align-items:center">
-          <h2 style="margin:0">PRC §4291 WUI Defensible-Space Self-Audit</h2>
-          <span class="pill${pct < 80 ? " soon" : ""}">${pct}% ready (${done}/${ITEMS.length})</span>
+          <h2 style="margin:0">Your defensible-space self-audit</h2>
+          <span class="pill${pct < 80 ? " soon" : ""}">${done} of ${ITEMS.length} done</span>
         </div>
-        <p class="stat-s" style="margin:6px 0 10px">California Public Resources Code §4291 &amp; Kern County Fire Department inspection items, ahead of the June 1 clearance deadline (Kern County Ordinance Code 8.46, in the Kern County Rules tab).</p>
+        <p class="stat-s" style="margin:6px 0 10px">California Public Resources Code §4291 &amp; Kern County Fire Department inspection items, ahead of the June 1 clearance deadline (Kern County Ordinance Code 8.46, under County rules).</p>
         <div style="display:grid;gap:6px">${ITEMS.map(([k, l]) => `<label class="check"><input type="checkbox" data-wui="${k}" ${st[k] ? "checked" : ""}> ${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</label>`).join("")}</div>`;
       sec.querySelectorAll("[data-wui]").forEach((cb) => {
         cb.onchange = () => { const cur = read(); cur[cb.dataset.wui] = cb.checked; write(cur); render(); };
