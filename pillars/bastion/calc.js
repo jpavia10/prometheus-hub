@@ -15,6 +15,8 @@
       const raw = line.trim(); if (!raw) continue;
       let m = raw.match(/^(\d+)\s*[x×]\s*(.+)$/i);
       if (m) { out.push({ name: m[2].trim(), qty: +m[1] || 1 }); continue; }
+      m = raw.match(/^(\d+)\s+(?![.)])([^\d].*)$/);   /* "10 MRE": a count before the name (22 Dec 2026: the count was stripped as a list number) */
+      if (m) { out.push({ name: m[2].trim(), qty: +m[1] || 1 }); continue; }
       const s = raw.replace(/^[-*•\d.)\s]+/, "").trim(); if (!s) continue;
       m = s.match(/^(.+?)\s*[x×]\s*(\d+)$/i);
       if (m) { out.push({ name: m[1].trim(), qty: +m[2] || 1 }); continue; }

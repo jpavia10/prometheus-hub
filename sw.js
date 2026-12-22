@@ -135,6 +135,7 @@ var SHELL = [
   "./pillars/argus/research-r7.js",
   "./pillars/argus/tags.js",
   "./pillars/bastion/alerts.js",
+  "./pillars/bastion/room.js",
   "./pillars/bastion/calc.js",
   "./pillars/bastion/research-r6.js",
   "./pillars/bastion/research-r7.js",
