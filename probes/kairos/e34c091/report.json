@@ -1,0 +1,133 @@
+{
+ "pillar": "kairos",
+ "taken": "2026-12-22T17:12:26Z",
+ "sets": {
+  "before": {
+   "commit": "0dedee5565100ff509a6ddc92373fc8e17ac6468",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.52,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 4651
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.59,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 4081
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "e34c091df192375ffc4ebecffb1eeef5e1155df3",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-focus.png",
+      "phone-05-month.png"
+     ],
+     "errors": [],
+     "load_s": 0.36,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 4663
+     },
+     "focus": {
+      "left": 1498,
+      "card": {
+       "kicker": "Focus block \u00b7 Pomodoro Technique (25/5)",
+       "title": "25 min left of 25",
+       "go": "Open the focus clock"
+      }
+     },
+     "added": {
+      "kicker": "Added to your year",
+      "title": "dentist",
+      "go": "Add another"
+     },
+     "month": {
+      "sel": {
+       "month": 11,
+       "row": null
+      },
+      "card": {
+       "kicker": "December \u00b7 1 of yours, 3 other dates",
+       "title": "dentist",
+       "go": "Mark it done"
+      }
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-focus.png",
+      "desktop-05-month.png"
+     ],
+     "errors": [],
+     "load_s": 0.35,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 4279
+     },
+     "focus": {
+      "left": 1498,
+      "card": {
+       "kicker": "Focus block \u00b7 Pomodoro Technique (25/5)",
+       "title": "25 min left of 25",
+       "go": "Open the focus clock"
+      }
+     },
+     "added": {
+      "kicker": "Added to your year",
+      "title": "dentist",
+      "go": "Add another"
+     },
+     "month": {
+      "sel": {
+       "month": 11,
+       "row": null
+      },
+      "card": {
+       "kicker": "December \u00b7 1 of yours, 3 other dates",
+       "title": "dentist",
+       "go": "Mark it done"
+      }
+     }
+    }
+   ]
+  }
+ }
+}
