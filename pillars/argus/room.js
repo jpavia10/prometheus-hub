@@ -140,7 +140,7 @@
   /* the old picture (stage.js: local photos on a turning ring) lives in the album now */
   const box = PK.h("section.glass.a-stagebox", { id: "a-stagebox", "aria-label": "The album turning" }, PK.h("h2", null, "The album turning"), PK.h("div.a-stage-frame"));
   const pane = document.getElementById("p-all"); if (pane) pane.append(box);
-  window.ARGUS_STAGE_MOUNT = (o) => PK.inset(box.querySelector(".a-stage-frame"), o);
+  window.ARGUS_STAGE_MOUNT = (o) => PK.inset(box.querySelector(".a-stage-frame"), o);   /* its readouts come along under it (PK.inset) */
 
   PL = PK.place({ scene, now, shelves, desk: { title: "The lens room's tools", note: "Adding photos, the album, forensics, the coin check, compare, the corpus binder" } });
   addEventListener("argus:photos", () => { const ids = new Set(A.photos().map((p) => p.id)); for (const [id, im] of imgs) if (!ids.has(id)) { if (im.src.startsWith("blob:")) URL.revokeObjectURL(im.src); imgs.delete(id); } if (sel && !ids.has(sel)) sel = null; if (PL) PL.refresh(); });
