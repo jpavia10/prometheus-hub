@@ -309,7 +309,7 @@ var SHELL = [
   "./pillars/kin/pages.js",
   "./pillars/kin/room.css",
   "./pillars/kin/room.js",
-  "./pillars/kin/scene.js",
+  "./pillars/kin/scene.js", "./pillars/kin/tree/walk.js", "./pillars/kin/tree/walk.css", "./pillars/kin/scene/wood.webp",
   "./pillars/artemis/dog-body.webp", "./pillars/artemis/dog-ear.webp", "./pillars/artemis/dog-head.webp", "./pillars/artemis/dog-tail.webp", "./pillars/artemis/yard.webp", "./pillars/kin/scene/lamps.webp", "./pillars/kin/scene/outside.webp", "./pillars/kin/scene/plate.webp", "./pillars/kin/scene/v-ada-91.webp", "./pillars/kin/scene/v-ada-charlie-callie.webp", "./pillars/kin/scene/v-bill-mary.webp", "./pillars/kin/scene/v-bob.webp", "./pillars/kin/scene/v-boys.webp", "./pillars/kin/scene/v-charlie-elizabeth.webp", "./pillars/kin/scene/v-chester-ada.webp", "./pillars/kin/scene/v-claude-maude.webp", "./pillars/kin/scene/v-elizabeth.webp", "./pillars/kin/scene/v-etta.webp", "./pillars/kin/scene/v-glenda.webp", "./pillars/kin/scene/v-joe.webp", "./pillars/kin/scene/v-peter.webp"
 ]);
 
