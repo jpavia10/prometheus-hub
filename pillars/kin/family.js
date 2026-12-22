@@ -106,8 +106,8 @@
   };
   /* today: someone born, married, landed or gone on this date; otherwise the next of those who have both a face and a story */
   const LINEUP = Object.keys(FACE).filter((id) => STORY[id] && SAID[id] && !(P[id] || {}).living);
-  function meet(iso) {
-    const hit = onDay(iso.slice(5)).filter((d) => d.who.some((q) => P[q] && !P[q].living)), rank = (d) => (d.who.some((q) => FACE[q]) ? 4 : 0) + (d.who.some((q) => STORY[q]) ? 2 : 0) + (d.kind !== "died" ? 1 : 0), d = hit.sort((a, b) => rank(b) - rank(a))[0];
+  function meet(iso) {                                     // of several on one day: a face, then a story, then a happy day, then whoever is nearest to you
+    const hit = onDay(iso.slice(5)).filter((d) => d.who.some((q) => P[q] && !P[q].living)), rank = (d) => (d.who.some((q) => FACE[q]) ? 4 : 0) + (d.who.some((q) => STORY[q]) ? 2 : 0) + (d.kind !== "died" ? 1 : 0) - Math.min(...d.who.map((q) => { const b = K && K.blood(q); return b ? (b.g + b.d) / 10 : 1.2; })), d = hit.sort((a, b) => rank(b) - rank(a))[0];
     if (d) { const id = d.who.find((q) => FACE[q]) || d.who.find((q) => STORY[q]) || d.who[0]; return { id, day: d, line: daySay(d, +iso.slice(0, 4)) + "." }; }
     const n = Math.floor(Date.parse(iso + "T12:00:00Z") / 864e5), id = LINEUP[((n % LINEUP.length) + LINEUP.length) % LINEUP.length]; return { id, line: SAID[id][0] };
   }

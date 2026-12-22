@@ -124,7 +124,7 @@ void main() {
   float steam = exp(-max(0., w.x) / 150.) * .30 + .05; c = mix(c, vec3(.70, .47, .50) * lit(P), steam * (.55 + .45 * smoothstep(40., 330., w.y)) * (.65 + .35 * fog)); c *= .80 + .20 * smoothstep(0., 7., e); c *= mix(1., lit(P), .35);
   float a = smoothstep(-.7, .7, e); vec2 pot = (P - vec2(975., 797.)) / vec2(26., 38.); a *= smoothstep(.72, 1.1, length(pot)); o = vec4(c * a, a);
 }`;
-  const FLAT = HEAD + LIGHT + "in vec2 P; uniform sampler2D T; uniform vec4 q; uniform float room; out vec4 o; void main() { vec2 u = (P - q.xy) / q.zw; vec4 c = texture(T, u); vec2 e = min(P - q.xy, q.xy + q.zw - P); float a = smoothstep(0., 3., min(e.x, e.y)) * c.a; o = vec4(c.rgb * mix(1., lit(P), room) * a, a); }";
+  const FLAT = HEAD + LIGHT + "in vec2 P; uniform sampler2D T; uniform vec4 q; uniform float room, al; out vec4 o; void main() { vec2 u = (P - q.xy) / q.zw; vec4 c = texture(T, u); vec2 e = min(P - q.xy, q.xy + q.zw - P); float a = smoothstep(0., 3., min(e.x, e.y)) * c.a * al; o = vec4(c.rgb * mix(1., lit(P), room) * a, a); }";
   const LAMPF = HEAD + `in vec2 P; uniform sampler2D T; uniform float n, halo; out vec4 o;      // P: across -50..50, down from the cord's end
 void main() {
   if (halo > .5) { vec2 d = (P - vec2(0., 67.)) / vec2(1., 1.12); float r = length(d); vec3 c = vec3(1., .50, .48) * (exp(-r * r / 800.) * .15 + exp(-r * r / 5200.) * .08 * smoothstep(118., 70., r)); o = vec4(c * halo, 0.); return; }
@@ -174,16 +174,18 @@ void main() {
   }
 
   /* ---------- drawing ---------- */
+  let veil = 1; function lift(S, dt) { if (!veil || !cv) return; const w = document.querySelector("canvas.pk-living"), up = w && w.classList.contains("on") && +getComputedStyle(w).opacity > 0.97; if (S.still) veil = up ? 0 : 1; else if (up) veil = Math.max(0, veil - dt * 1.6); }
   function draw3(S) {
     const D = Math.min(2, S.dpr), w = Math.round(S.w * D), h = Math.round(S.h * D); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); attrs(); const L = new Float32Array([0, 1, 2].flatMap((i) => bulb(i)));
     const on = (n) => { const q = pr[n]; gl.useProgram(q.p); gl.uniform2f(q.u.S, S.w, S.h); if (q.u.L) gl.uniform2fv(q.u.L, L); return q.u; }; let u;
+    if (veil > 0.002) { u = on("flat"); use(0, "T", tx.T, u); gl.uniform1f(u.room, 0); gl.uniform1f(u.al, veil); gl.uniform4f(u.q, -4, -4, W + 8, H + 8); mesh(S, 0, 0, W, H, 12, 20); }      // the painting itself, until the living one has come up behind
     if (moving) { u = on("room"); use(0, "T", tx.T, u); use(1, "PL", tx.PL, u); gl.uniform1f(u.away, 1); mesh(S, 60, 90, 1020, 1330, 10, 14); }
-    if (tx.C) { u = on("flat"); use(0, "T", tx.C, u); gl.uniform1f(u.room, 1); gl.uniform4f(u.q, ...SHEET); mesh(S, SHEET[0], SHEET[1], SHEET[0] + SHEET[2], SHEET[1] + SHEET[3], 4, 4); }
+    if (tx.C) { u = on("flat"); use(0, "T", tx.C, u); gl.uniform1f(u.room, 1); gl.uniform1f(u.al, 1); gl.uniform4f(u.q, ...SHEET); mesh(S, SHEET[0], SHEET[1], SHEET[0] + SHEET[2], SHEET[1] + SHEET[3], 4, 4); }
     if (tx.V) {
       u = on("glass"); use(0, "T", tx.T, u); use(1, "O", tx.O, u); use(2, "V", tx.V, u); use(3, "F", tx.F, u); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tx.M); if (wet || S.tick < 4 || meltWas) { for (let i = 0; i < melt.length; i++) bytes[i] = Math.min(255, melt[i] * 204); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, MW, MH, gl.RED, gl.UNSIGNED_BYTE, bytes); meltWas = wet; } gl.uniform1i(u.M, 4);
       const ws = window.PKWorld && PKWorld.state, d = new Float32Array(42); drops.forEach((q, i) => d.set([q.x, q.y, q.r], i * 3)); gl.uniform3fv(u.D, d); gl.uniform1f(u.t, S.t); gl.uniform1f(u.seen, seen); gl.uniform2f(u.lean, ws ? ws.px : 0, ws ? ws.py : 0); mesh(S, 552, 457, 767, 831, 5, 8); mesh(S, 815, 457, 988, 831, 4, 8);
     }
-    if (view[0] > 1.001) { u = on("flat"); use(0, "T", tx.T, u); gl.uniform1f(u.room, 0); gl.uniform4f(u.q, 0, 0, W, H); mesh(S, 984, 300, 1070, 1100, 1, 8); }                  // the door frame past the picture's edge
+    if (view[0] > 1.001) { u = on("flat"); use(0, "T", tx.T, u); gl.uniform1f(u.room, 0); gl.uniform1f(u.al, 1); gl.uniform4f(u.q, 0, 0, W, H); mesh(S, 984, 300, 1070, 1100, 1, 8); }                  // the door frame past the picture's edge
     for (let i = 0; i < 3; i++) {
       if (i === 0 && !moving) continue; const c = Math.cos(lamp[i].a), s = Math.sin(lamp[i].a), at = (x, y) => { const r = y + 430 - LAMPS[i][1]; return spot(S, LAMPS[i][0] + x * c + r * s, LAMPS[i][1] - x * s + r * c); }, quad = (x0, y0, x1, y1) => { const V = []; for (const [x, y] of [[x0, y0], [x1, y0], [x0, y1], [x1, y0], [x1, y1], [x0, y1]]) { const p = at(x, y); V.push(p[0], p[1], x, y); } gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.DYNAMIC_DRAW); gl.drawArrays(gl.TRIANGLES, 0, 6); };
       u = on("lamp"); use(0, "T", tx.Q, u); gl.uniform1f(u.n, i); gl.uniform1f(u.halo, 0); quad(-49, moving ? -(430 - LAMPS[i][1]) + 2 : 2, 49, 118); gl.uniform1f(u.halo, 1); quad(-120, -55, 120, 190);
@@ -201,7 +203,7 @@ void main() {
   /* ---------- the hand ---------- */
   let mode = null, last = null, wiped = 0, touched = false, quiet = 0, ghost = 0, there = false;
   const stepUp = (v) => { cam.want = v ? 1 : 0; document.body.classList.toggle("kin-near", !!v); };
-  function wipe(S, q) { const r = clamp(19 / wide(S), 17, 44); if (last) { const d = Math.hypot(q[0] - last[0], q[1] - last[1]), n = Math.max(1, Math.ceil(d / (r * 0.35))); for (let i = 1; i <= n; i++) warm(last[0] + (q[0] - last[0]) * i / n, last[1] + (q[1] - last[1]) * i / n, r); wiped += d; if (Math.random() < d / 90) drip(q[0] + (Math.random() - 0.5) * r, q[1] + r * 0.72, 1.8 + Math.random() * 2.2); } else warm(q[0], q[1], r); last = q; quiet = 0; }
+  function wipe(S, q) { const r = clamp(20 / wide(S), 25, 44); if (last) { const d = Math.hypot(q[0] - last[0], q[1] - last[1]), n = Math.max(1, Math.ceil(d / (r * 0.35))); for (let i = 1; i <= n; i++) warm(last[0] + (q[0] - last[0]) * i / n, last[1] + (q[1] - last[1]) * i / n, r); wiped += d; if (Math.random() < d / 90) drip(q[0] + (Math.random() - 0.5) * r, q[1] + r * 0.72, 1.8 + Math.random() * 2.2); } else warm(q[0], q[1], r); last = q; quiet = 0; }
   const redraw = () => { if (PL.scene && PL.scene.S.still) PL.scene.frame(); };
   let PL = null;
   PL = R.place({
@@ -215,9 +217,9 @@ void main() {
       if (there && melted(q[0], q[1]) > 0.4 && who) { let best = null, bd = 1e9; who.faces.forEach((f, i) => { const d = Math.hypot(q[0] - f[0] - f[2] / 2, q[1] - f[1] - f[3] / 2); if (d < bd) { bd = d; best = i; } }); if (tapHeld()) R.meetVisitor(who, best); } else for (let r = 10; r < 60; r += 8) warm(q[0], q[1], r); redraw();
     },
     draw(g, S) {
-      const dt = Math.min(0.05, S.dt || 0.016); if (!art.T) return; if (dirtyCal && art.P) paintSheet(); if (!S.still) swing(dt);
+      const dt = Math.min(0.05, S.dt || 0.016); if (!art.T) return; if (dirtyCal && art.P) paintSheet(); lift(S, dt); if (!S.still) swing(dt);
       /* before anyone touches it, a fingertip of warmth shows there is something behind the frost */
-      if (!touched && !S.still && who && S.t > 2.4) { ghost += dt; const k = (ghost % 10.5) / 1.5; if (k < 1) { const f = who.faces[Math.floor(ghost / 10.5) % who.faces.length], e = k * k * (3 - 2 * k); warm(f[0] + f[2] * (0.05 + 0.9 * e), f[1] + f[3] * (0.62 - 0.35 * Math.sin(e * 3.1)), 15, 0.74); } }
+      if (!touched && !S.still && who && S.t > 2.4) { ghost += dt; const k = (ghost % 10.5) / 1.5; if (k < 1) { const f = who.faces[Math.floor(ghost / 10.5) % who.faces.length], e = k * k * (3 - 2 * k); warm(f[0] + f[2] * (0.05 + 0.9 * e), f[1] + f[3] * (0.60 - 0.30 * Math.sin(e * 3.1)), clamp(f[3] * 0.34, 14, 30), 0.80); } }
       if (!S.still) { run(dt); freeze(dt); quiet += dt; } else freeze(0);
       if (touched && !there && who && clear > 0.3) { there = true; R.there(who); } if (there && clear < 0.02 && !wet) { there = false; stepUp(false); R.there(null); }
       if (touched && !wet && !next && !there && quiet > 3) { next = R.visitor(1); touched = !!next; show(next); ghost = -6; }
