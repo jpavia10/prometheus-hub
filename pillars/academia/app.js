@@ -35,11 +35,11 @@
     <section id="ac-make" class="ac-pane" role="tabpanel" aria-label="Make an exercise" hidden></section>
     <section id="ac-list" class="ac-pane" role="tabpanel" aria-label="Exercises" hidden></section>`;
   let tab = "practise";
-  function switchTab(next) {
+  function switchTab(next, quiet) {
     tab = next;
     app.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === next)));
     for (const k of ["practise", "make", "list"]) $("#ac-" + k).hidden = k !== next;
-    if (location.hash !== "#" + next) history.replaceState(null, "", "#" + next);   /* a reload comes back to the same tab */
+    if (!quiet && location.hash !== "#" + next) history.replaceState(null, "", "#" + next);   /* a reload comes back to the same tab */
     paint();
   }
   app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
@@ -117,9 +117,9 @@
     if (s) { paintCard(box, s); return; }
     const missN = miss.reduce((a, x) => a + x.blanks.length, 0);
     box.replaceChildren(h("div.glass.ac-home", null,
-      h("h2.ac-h", null, all.length ? "What to practise" : "No exercises yet"),
+      h("h2.ac-h", null, all.length ? "What to practise" : "Learn a passage by heart"),
       all.length ? h("p.sub", null, `${all.length} exercise${all.length === 1 ? "" : "s"} · ${missN} word${missN === 1 ? "" : "s"} still missed · ${newOnes.length} not tried yet`)
-        : h("p.sub", null, "Make one from a passage you kept: Calliope's marks, Athenaeum's clippings, or one you paste."),
+        : h("p.sub", null, "Take a passage you marked in Reading, one you clipped in Ideas, or anything you paste. Choose the words to recall, and the ones you miss come back."),
       h("div.ac-acts", null,
         missN ? h("button.btn", { type: "button", id: "ac-missed", onclick: () => startSession(miss.map((x) => ({ exId: x.ex.id, blanks: x.blanks })), "missed") }, `Practise the missed ones (${missN})`) : null,
         newOnes.length ? h("button.btn" + (missN ? ".quiet" : ""), { type: "button", onclick: () => startSession(newOnes.map((ex) => ({ exId: ex.id, blanks: ex.blanks })), "new") }, `Practise the new ones (${newOnes.length})`) : null,
@@ -160,7 +160,7 @@
   /* ---------- the list ---------- */
   function paintList() {
     const box = $("#ac-list"), all = exs().slice().reverse(), st = P.state(exs(), atts());
-    if (!all.length) { box.replaceChildren(h("div.glass.ac-empty", null, h("p", null, "No exercises yet."), h("button.btn.small", { type: "button", onclick: () => switchTab("make") }, "Make one"))); return; }
+    if (!all.length) { box.replaceChildren(h("div.glass.ac-empty", null, h("p", null, "Every passage you turn into practice is kept here, with what you know and what you still miss."), h("button.btn.small", { type: "button", onclick: () => switchTab("make") }, "Make the first one"))); return; }
     box.replaceChildren(h("ul.ac-exlist", null, ...all.map((ex) => {
       const v = [...st.get(ex.id).values()], k = (s) => v.filter((x) => x === s).length;
       const open = ex.cite.from === "calliope" ? "../calliope/#marks" : ex.cite.from === "athenaeum" ? "../athenaeum/#questions" : null;
@@ -183,7 +183,7 @@
 
   /* ---------- export and import ---------- */
   $("#ac-export").addEventListener("click", () => {
-    const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify({ schema: "academia-practice/1", exported: new Date().toISOString(), exercises: exs(), attempts: atts() }, null, 1)], { type: "application/json" })), download: `academia-practice-${new Date().toISOString().slice(0, 10)}.json` });
+    const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify({ schema: "academia-practice/1", exported: new Date().toISOString(), exercises: exs(), attempts: atts(), review: S.get("review", {}) || {} }, null, 1)], { type: "application/json" })), download: `academia-practice-${new Date().toISOString().slice(0, 10)}.json` });
     document.body.append(a); a.click(); a.remove();
   });
   $("#ac-import").addEventListener("click", async () => {
@@ -191,14 +191,19 @@
     let file; try { file = JSON.parse(await f.text()); } catch (_) { toast("That isn't an Academia practice file."); return; }
     const p = P.plan({ exercises: exs(), attempts: atts() }, file);
     if (p.error) { toast(p.error); return; }
-    if (!p.addEx.length && !p.addAt.length) { toast("Everything in that file is already here."); return; }
-    if (!confirm(`Add ${p.addEx.length} exercises and ${p.addAt.length} attempts? The ${p.kept} exercises already here are kept as they are.`)) return;
-    S.set("exercises", exs().concat(p.addEx)); S.set("attempts", atts().concat(p.addAt)); paint(); toast("Imported. Nothing already here was replaced.");
+    /* what the lessons know: for each question, whichever was seen last */
+    const here = S.get("review", {}) || {}, news = Object.entries(file.review && typeof file.review === "object" ? file.review : {}).filter(([k, v]) => /^[a-z]+:[\w-]+$/.test(k) && v && /^\d{4}-\d{2}-\d{2}$/.test(v.due) && [v.n, v.i, v.e].every(Number.isFinite) && (!here[k] || String(v.at) > String(here[k].at)));
+    if (!p.addEx.length && !p.addAt.length && !news.length) { toast("Everything in that file is already here."); return; }
+    if (!confirm(`Add ${p.addEx.length} exercises and ${p.addAt.length} attempts${news.length ? `, and what you know of ${news.length} lesson questions` : ""}? The ${p.kept} exercises already here are kept as they are.`)) return;
+    S.set("exercises", exs().concat(p.addEx)); S.set("attempts", atts().concat(p.addAt)); if (news.length) S.set("review", { ...here, ...Object.fromEntries(news) }); paint(); toast("Imported. Nothing already here was replaced.");
   });
 
   /* ---------- arriving ---------- */
+  let booted = false;
   function route() {
     const hsh = location.hash, go = (el, block) => { if (hsh && el) el.scrollIntoView({ block, behavior: reduce() ? "auto" : "smooth" }); };
+    if (!hsh || /^#(lesson=|today$)/.test(hsh)) { if (!booted) switchTab("practise", true); booted = true; return; }   /* the painting, or a lesson over it (shelf.js) */
+    booted = true;
     if (hsh === "#make") switchTab("make");
     else if (hsh === "#list") switchTab("list");
     else {
@@ -209,6 +214,10 @@
   }
   window.addEventListener("hashchange", route);
   window.addEventListener("storage", (e) => { if (e.key && (e.key.startsWith("prometheus.academia.") || e.key === "prometheus.calliope.marks" || e.key === "prometheus.athenaeum.desk") && !session()) paint(); });
-  window.ACADEMIA = { get draft() { return draft; }, session };
+  const toDesk = () => { const el = $(".place-desk") || app; el.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" }); };
+  window.ACADEMIA = { get draft() { return draft; }, session, exercises: exs, passages: () => [...calliopePassages().map((x) => ({ ...x, from: "calliope" })), ...athenaeumClippings().map((x) => ({ ...x, from: "athenaeum" }))],
+    practise(id) { const x = exs().find((e) => e.id === id); if (!x) return; startSession([{ exId: x.id, blanks: x.blanks }], "all"); toDesk(); },
+    makeFrom(p) { startDraft({ text: p.text, cite: { from: p.from, id: p.id, title: p.title, locator: p.locator }, note: p.note }); toDesk(); },
+    makeTyped() { draft = null; source = "typed"; switchTab("make"); toDesk(); } };
   route();
 })();
