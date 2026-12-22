@@ -84,7 +84,7 @@
   /* ---------- the next step for one item ---------- */
   function step(m) {
     const n = m.due ? M.daysTo(m.due) : null, jump = M.jumpOf(m);
-    const sub = [M.KINDS[m.kind], m.amount ? money(m.amount) : null, m.due ? `by ${m.due} (${M.when(n)})` : null, m.box, jump ? `up ${jump.pct}% on the usual ${money(jump.avg)}` : null].filter(Boolean).join(" · ");
+    const sub = [M.KINDS[m.kind], m.amount ? money(m.amount) : null, m.due ? `by ${M.niceDate(m.due)} (${M.when(n)})` : null, M.boxName(m.box), jump ? `up ${jump.pct}% on the usual ${money(jump.avg)}` : null].filter(Boolean).join(" · ");
     if (m.kind === "pay" && m.amount > 0) return { title: `${m.from}: ${m.about}`, sub: sub + ". Record it once you have paid; nothing is paid from here.", action: "I paid it", go: () => handled(m, M.pay(m, true), "Paid") };
     if (m.kind === "reply") return { title: `${m.from}: ${m.about}`, sub, action: "Prepare a reply", go: () => M.reply(m) };
     return { title: `${m.from}: ${m.about}`, sub, action: "Mark it done", go: () => handled(m, M.done(m, true), "Done") };

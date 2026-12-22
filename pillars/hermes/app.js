@@ -252,6 +252,9 @@
   }
 
   const daysTo = (iso) => (iso ? Math.round((new Date(iso + "T12:00:00") - new Date(day() + "T12:00:00")) / 864e5) : null);
+  /* dates and the inbox in plain words: "Fri 20 Nov", "your Gmail" (the stored values stay as they are) */
+  const niceDate = (iso) => { const d = iso ? new Date(iso + "T12:00:00") : null; return d && !isNaN(d) ? d.toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" }).replace(/^(\w+), (\w+) (\d+)$/, "$1 $3 $2") : iso || ""; };
+  const boxName = (b) => (b === "Joseph's Gmail" ? "your Gmail" : b || "");
   const when = (n) => (n == null ? "" : n < 0 ? `${-n} day${n === -1 ? "" : "s"} late` : n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`);
 
   // Display-only date stamps for the ledger: split an ISO date into a day/month stamp; no date math.
@@ -284,11 +287,11 @@
         h("b", null, m.from), " · ", m.about, " ",
         isJump ? h("span.badge-jump", null, `↑ +${jumpPct}% vs avg ${money(avg)}`) : null,
         h("div.meta", null,
-          m.box || "",
+          boxName(m.box),
           m.box && m.amount ? " · " : "",
           m.amount ? h("span.amt", null, money(+m.amount)) : "",
           (m.box || m.amount) && m.due ? " · " : "",
-          m.due ? `by ${m.due} (${when(n)})` : "")
+          m.due ? `by ${niceDate(m.due)} (${when(n)})` : "")
       ),
       h("span.acts", null,
         h("button.btn.quiet.small", {type:"button",onclick:()=>{if(!window.HermesReplyDesk)return toast("Reply desk unavailable.");HermesReplyDesk.open(m.id,()=>HermesReplyCore.readRows(localStorage));}}, "Prepare reply"),
@@ -331,7 +334,7 @@
       db.append(h("div.drow", null,
         stampEl(m.due),
         h("span.dmain", null, h("b", null, m.from), " · ", m.about,
-          h("div.meta", null, [KINDS[m.kind] || "", m.box || ""].filter(Boolean).join(" · "))),
+          h("div.meta", null, [KINDS[m.kind] || "", boxName(m.box)].filter(Boolean).join(" · "))),
         h("span.damt", null, m.amount ? money(+m.amount) : ""),
         h("span" + (n < 0 ? ".dwhen.late" : n <= 3 ? ".dwhen.soon" : ".dwhen"), null, when(n))
       ));
@@ -414,7 +417,7 @@
   /* for the painted post room (room.js, 22 Dec 2026): the open items, what each is, and the same actions as the board */
   window.HERMES = {
     open: () => S.list("mail").filter((m) => !m.done).sort((a, b) => (a.due || "9").localeCompare(b.due || "9")),
-    all: () => S.list("mail"), KINDS, daysTo, when, jumpOf: (m) => jumpOf(m, S.list("mail")), billBaseline,
+    all: () => S.list("mail"), KINDS, daysTo, when, niceDate, boxName, jumpOf: (m) => jumpOf(m, S.list("mail")), billBaseline,
     done: (m, quiet) => markDone(m, quiet), pay: (m, quiet) => sendPaidToBus(m, quiet), undoAdd: removeQuiet,
     reply: (m) => { if (!window.HermesReplyDesk) return toast("Reply desk unavailable."); HermesReplyDesk.open(m.id, () => HermesReplyCore.readRows(localStorage)); },
   };

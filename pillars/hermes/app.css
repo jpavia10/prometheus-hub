@@ -117,6 +117,6 @@ body[data-place] #app .h-log > .sub { margin: 0 0 12px; font-size: 14.5px; color
 body[data-place] #app .h-log .form > .btn.wide { grid-column: 1 / -1; min-height: 50px; border-radius: 14px; border: 0; font: 600 16px var(--sans, system-ui, sans-serif); color: #1d1405; background: linear-gradient(#f8dfab, #e6bd72); }
 .h-amt[hidden] { display: none; }
 /* an empty board says what to do, not rows of zeros */
-#p-board.h-empty .h-stat, #p-board.h-empty .h-kind, .h-kind[hidden] { display: none; }
+#p-board.h-empty .h-stat, #p-board.h-empty .h-kind, #p-board.h-empty .desk-plate, .h-kind[hidden] { display: none; }
 .h-none { display: grid; gap: 12px; justify-items: start; }
 .h-none p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--p-soft, #cfc6b4); }
