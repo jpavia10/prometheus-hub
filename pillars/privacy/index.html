@@ -5,56 +5,62 @@
   <meta name="color-scheme" content="dark">
   <style>html,body{background:#05070e}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Privacy · CA DROP & Broker Shrink</title>
-  <meta name="description" content="Privacy, a capability of Prometheus Hub: California DROP tracker and data-broker removal ledger.">
+  <title>Privacy · What they can see</title>
+  <meta name="description" content="Privacy, a pillar of Prometheus Hub: eight things the world can see about you, what to do about each, and a record of what is done.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#05070e">
+  <meta name="theme-color" content="#09131b">
   <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
   <link rel="preload" href="../../deck/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../art/worlds/world_privacy.webp" as="image">
   <link rel="stylesheet" href="../../kit/prometheus.css">
+  <link rel="stylesheet" href="../../kit/place.css">
   <link rel="stylesheet" href="app.css">
 </head>
-<body data-pillar="privacy">
-  <canvas id="field" aria-hidden="true"></canvas>
+<body data-pillar="privacy" data-place data-focus="0.42" data-band="0.36">
   <div class="veil" aria-hidden="true"></div>
   <div class="shell">
     <header class="bar">
       <span class="mark" aria-hidden="true"></span>
-      <span class="name">Privacy · Shrink the Footprint</span>
+      <span class="name">Privacy · What they can see</span>
       <span class="spacer"></span>
       <a class="back" href="../../">Prometheus</a>
     </header>
     <section class="hero">
-      <p class="kicker">Privacy · California DROP + the broker ledger</p>
-      <h1>Submitted, tracked, <em>rechecked</em>.</h1>
-      <p class="lede">One place for the deletion campaign: the California DROP request, every broker removal with its recheck date on the shared calendar, and an account inventory so nothing you signed up for is forgotten. <strong>Never store your DROP ID here</strong> — California warns against sharing it; this page tracks dates and states only.</p>
+      <p class="kicker">Privacy · the glass hall</p>
+      <h1>What they can see of you</h1>
+      <p class="lede">Each pane is one thing the world can see about you. It fogs over only when your own record says it's done; clear glass means it isn't, or that you haven't said. This page can't look you up anywhere: it knows what you tell it. Dates and states only, never passwords, and never your DROP ID.</p>
     </section>
-    <section class="pk-stage" data-stage-slot aria-hidden="true" style="--stage-reads:95px"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <section class="pk-stage" data-stage-slot aria-hidden="true"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <section class="place-now" data-place-now aria-label="Next"></section>
+    <section class="place-shelves" data-place-shelves aria-label="The shelves"></section>
     <main id="app"></main>
     <footer class="foot">
-      <span>Your entries stay in this browser. No credentials, no IDs — dates and states only.</span>
+      <span>What you record stays in this browser. Dates and states only.</span>
       <button class="btn quiet small" id="export" type="button">Export</button>
       <button class="btn quiet small" id="import" type="button">Import</button>
-      <a href="https://github.com/jpavia10/prometheus-hub/tree/main/pillars/privacy">Code and homework</a>
+      <a href="https://github.com/jpavia10/prometheus-hub/tree/main/pillars/privacy">Code</a>
     </footer>
   </div>
   <script src="../../kit/kit.js"></script>
   <script src="../../kit/bus.js"></script>
+  <script src="../../kit/stage.js"></script>
+  <script src="../../kit/place.js"></script>
   <script src="brokers-data.js"></script>
+  <script src="panes.js"></script>
   <script src="app.js"></script>
-  <script src="../../kit/sovereign-cockpit.js"></script>
   <script src="../../kit/ref.js"></script>
   <script src="google-settings.js"></script>
   <script src="google-view.js"></script>
   <script src="registry.js"></script>
-  <script src="../../kit/stage.js"></script>
+  <script src="scene.js"></script>
+  <script src="room.js"></script>
   <script src="stage.js"></script>
   <script src="../../kit/refs.js"></script>
   <script src="research-r11.js"></script>
   <script src="research-r7.js"></script>
   <script src="research-r6.js"></script>
-    <script src="s24-ref.js"></script>
-  </body>
+  <script src="s24-ref.js"></script>
+</body>
 </html>
