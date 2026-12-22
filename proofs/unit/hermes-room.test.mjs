@@ -26,3 +26,12 @@ test("a bill is measured against the sender's other bills, so a 20% rise is flag
   assert.equal(jumpOf({ id: "c", kind: "pay", from: "Chase", amount: 500 }, [old, now]), null);   // nothing to compare with
   assert.equal(jumpOf({ id: "d", kind: "reply", from: "PG&E", amount: 500 }, [old, now]), null);
 });
+
+test("a box is always on the wall, and one tap never pays a bill", async () => {
+  const { readFileSync } = await import("node:fs");
+  const room = readFileSync(new URL("../../pillars/hermes/room.js", import.meta.url), "utf8");
+  assert.match(room, /r = 1 \+ \(\(k >>> 8\) % 9\)/);            // a signed shift gave negative rows, a box drawn above the wall
+  assert.doesNotMatch(room, /if \(sel === h\.item\.id\) return step\(h\.item\)\.go\(\)/);   // a new item is preselected, so a tap paid it
+  // every row a hash can give lands on the wall
+  for (let k of [0, 1, 0x80000000, 0xffffffff, 0xdeadbeef]) { const r = 1 + ((k >>> 8) % 9); assert.ok(r >= 1 && r <= 9); }
+});

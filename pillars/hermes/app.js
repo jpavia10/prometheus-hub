@@ -221,7 +221,7 @@
       PB.money.add({ kind: "bill", amount: -Math.abs(+m.amount), date: day(), source: "hermes", label: "Hermes bill payment" });
     }
     S.update("mail", m.id, { done: day(), paidLogged: true });
-    toast("Marked done & logged to money bus");
+    toast(m.amount ? "Marked paid" : "Marked done");
     paint();
   }
 

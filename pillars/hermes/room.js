@@ -27,7 +27,7 @@
     const used = new Set(PAINTED.map(([c, r]) => c + "," + r)), out = new Map();
     for (const m of items) {
       let k = hash(m.id || m.from + m.about), c, r, tries = 0;
-      do { c = 3 + (k % 20); r = 1 + ((k >> 8) % 9); k = Math.imul(k ^ (k >>> 13), 1597334677) >>> 0; tries++; } while (used.has(c + "," + r) && tries < 400);
+      do { c = 3 + (k % 20); r = 1 + ((k >>> 8) % 9); k = Math.imul(k ^ (k >>> 13), 1597334677) >>> 0; tries++; } while (used.has(c + "," + r) && tries < 400);
       used.add(c + "," + r); out.set(m.id, [c, r]);
     }
     return out;
@@ -41,7 +41,7 @@
     tap(x, y, S) {
       const h = hit(x, y, S); if (!h) { if (sel) { sel = null; if (PL) PL.refresh(); } return; }
       if (h.vane) return tab("t-add", "#hc-form");
-      flash = S.t; if (sel === h.item.id) return step(h.item).go(); sel = h.item.id; if (PL) PL.refresh();
+      flash = S.t; sel = h.item.id; if (PL) PL.refresh();   /* a tap only picks the box: paying or closing it is the card's gold button, never a second tap */
     },
     draw(g, S) {
       const items = M.open(), pos = places(items), t = S.t;

@@ -18,3 +18,9 @@ def walk(pg, out, dev, log, shot):
     pg.mouse.click(b["x"], b["y"]); pg.wait_for_timeout(900)
     log["chosen"] = pg.evaluate("({ sel: window.__hermesRoom.sel(), card: " + card + " })")
     log["shots"].append(shot(pg, out, f"{dev}-05-bill"))
+    log["still_open"] = pg.evaluate("HERMES.open().some((m) => m.amount === 120)")
+    pg.click(".place-go"); pg.wait_for_timeout(900)
+    pg.evaluate("window.scrollTo(0, 0)"); pg.wait_for_timeout(900)
+    log["paid"] = pg.evaluate("({ open: HERMES.open().map((m) => m.about), card: " + card + " })")
+    log["shots"].append(shot(pg, out, f"{dev}-06-paid"))
+    log["result"] = "a tap picks the box, the gold button pays it" if log["still_open"] and len(log["paid"]["open"]) == 1 else "check the log"
