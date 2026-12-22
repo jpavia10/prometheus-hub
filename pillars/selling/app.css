@@ -71,3 +71,11 @@
 .fee-cmp{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px}
 .fee-cmp th,.fee-cmp td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
 .fee-cmp tr.sel td{color:var(--ink-strong);font-weight:600}
+
+/* The room (22 Dec 2026, docs/architecture/PLACE.md): every label at 13 px or more in plain case; controls at least 44 px; the old
+   picture of the pipeline sits with the tools. */
+body[data-place] :is(.gauge-scale, .mlt-state, .mlt-sku, .mlt-blocker b, .stage, .fee-cmp, .stat-k, .gauge-note) { font-size: 13px; letter-spacing: .03em; text-transform: none; }
+body[data-place] .gauge-mark::after { font-size: 13px; letter-spacing: .02em; }
+body[data-place] :is(.btn.small, .btn.quiet, #app select, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn) { min-height: 44px; }
+body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
+.s-stage-frame canvas { display: block; width: 100%; height: 260px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #2a2016, #07060a 72%); }
