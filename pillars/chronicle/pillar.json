@@ -6,8 +6,8 @@
   "route": "pillars/chronicle/",
   "group": "core",
   "hue": 350,
-  "mission": "Your own story, privately: draft a memory with when it happened as exactly as you know it (a day, a month, a year, about a year, a decade, a span), where and who was there; attach the records it rests on from the rest of Prometheus (resolved where they live, never copied); and find it again by decade and year or by its words. Drafts save as you write. Never searched or published by the hub.",
-  "signature": "The stair of hours: a step for each decade your memories touch, lit by how many it holds; drafts wait as candles at the foot.",
+  "mission": "Your story in one book: the people before you (from Kin's family stories), your own life (your trips and photos, from Odyssey, among the memories you keep here) and what is still to come (dates already on this device, and questions worth answering). Records are read where they live, never copied. Memories you write are private: dated as exactly as you know it, with the records they rest on, found again by decade, year or words, and never searched or published by the hub.",
+  "signature": "Three stained-glass windows over an open book: touch one and its light falls in colour across the pages, and the book opens at that part of your story.",
   "owns": [
     "prometheus.chronicle.memories",
     "prometheus.chronicle.editing"

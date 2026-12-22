@@ -21,13 +21,13 @@
     </div>
     <section id="ch-write" class="ch-pane" role="tabpanel" aria-label="Write"></section>
     <section id="ch-periods" class="ch-pane" role="tabpanel" aria-label="Find by period" hidden></section>`;
-  let tab = "write", reading = null, picking = false;
-  function switchTab(next) {
+  let tab = "write", reading = null, picking = false, nudge = "", asked = null;
+  function switchTab(next, quiet) {
     tab = next;
     app.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === next)));
     $("#ch-write").hidden = next !== "write"; $("#ch-periods").hidden = next !== "periods";
     const want = next === "periods" && reading ? "#memory=" + reading : "#" + next;
-    if (location.hash !== want) history.replaceState(null, "", want);
+    if (!quiet && location.hash !== want) history.replaceState(null, "", want);      /* quiet: the page was opened at its own address, and a reload should open on the windows again */
     paint();
   }
   app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { if (b.dataset.tab === "periods") reading = null; switchTab(b.dataset.tab); }));
@@ -51,7 +51,7 @@
         h("label.f", null, "When", h("input", { name: "when", maxlength: "40", value: m.when, placeholder: "about 1998", oninput: (e) => sayWhen(e.target.value) })),
         h("label.f", null, "Where", h("input", { name: "place", maxlength: String(C.LIMIT.place), value: m.place })),
         h("label.f.wide", null, "Who was there", h("input", { name: "people", maxlength: String(C.LIMIT.people), value: m.people })),
-        h("label.f.wide", null, "What you remember", h("textarea.ta.ch-text", { name: "text", rows: "9" }, m.text))),
+        h("label.f.wide", null, "What you remember", h("textarea.ta.ch-text", { name: "text", rows: "9", placeholder: nudge || "Start anywhere. One line is enough for today." }, m.text))),
       w,
       h("section.ch-sources", null, h("h3.ch-h", null, `Sources · ${m.sources.length}`), sourceList(m, true),
         h("button.btn.quiet.small", { type: "button", id: "ch-attach", "aria-expanded": String(picking), onclick: () => { picking = !picking; paintWrite(); if (picking) { const q = $("#ch-q"); if (q) q.focus(); } } }, picking ? "Close the sources" : "Attach a source"),
@@ -175,13 +175,15 @@
   });
 
   /* ---------- arriving ---------- */
+  /* bring something into view, and again once the pictures above it have settled, unless he has moved the page himself */
+  let later = 0; const bring = (el, block) => { el.scrollIntoView({ block, behavior: reduce() ? "auto" : "smooth" }); clearTimeout(later); later = setTimeout(() => { const t = el.getBoundingClientRect().top; if (el.isConnected && (t < 50 || t > innerHeight * 0.62)) el.scrollIntoView({ block }); }, 900); }; for (const n of ["touchstart", "wheel", "keydown"]) addEventListener(n, () => clearTimeout(later), { passive: true });
   function route() {
     const hsh = location.hash, mm = /^#memory=([\w-]+)$/.exec(hsh);
     if (mm && byId(mm[1]) && !byId(mm[1]).draft) { reading = mm[1]; switchTab("periods"); }
     else if (hsh === "#periods") { reading = null; switchTab("periods"); }
     else if (hsh === "#attach") { picking = true; switchTab("write"); const q = $("#ch-q"); if (q) q.focus({ preventScroll: true }); }
-    else switchTab("write");
-    if (hsh) app.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" });
+    else switchTab("write", !hsh);
+    if (hsh) { const q = hsh === "#attach" && $(".ch-sources"); bring(q || app, "start"); }
   }
   window.addEventListener("hashchange", route);
   try {
@@ -191,6 +193,16 @@
       if (bar) bar.insertBefore(h("a.back.ch-room", { href: ref.href }, "The stair of hours"), bar.querySelector(".back"));
     }
   } catch (_) { /* no referrer */ }
-  window.CHRONICLE = { memories, get reading() { return reading; } };
+  /* ---------- for the place: start one, carry on with one, read one ---------- */
+  const unfinished = () => memories().filter((m) => m.draft && (m.text || m.title)).sort((a, b) => !!b.text - !!a.text || String(b.edited).localeCompare(String(a.edited)));
+  function toForm() { switchTab("write"); const f = $("#ch-form"); if (!f) return; f.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" }); const t = f.querySelector(f.elements.title.value ? "textarea" : "input[name=title]"); t.focus({ preventScroll: true }); setTimeout(() => { if (f.isConnected && Math.abs(f.getBoundingClientRect().top - 112) > 30 && scrollY > 0) f.scrollIntoView({ block: "start" }); }, 750); }      /* pictures above may have arrived while it was scrolling */
+  function write(o = {}) {
+    const f = $("#ch-form"); if (f) saveDraft(f); const mine = o.id ? byId(o.id) : o.title ? memories().find((m) => m.draft && m.title === o.title) : null;
+    if (asked && (!mine || mine.id !== asked)) { const a = byId(asked); if (a && a.draft && !a.text && !a.people) S.set("memories", memories().filter((x) => x.id !== asked)); }      /* a question looked at and left alone leaves nothing behind */
+    asked = null; if (mine) S.set("editing", mine.id); else { const m = C.draft(o); S.set("memories", memories().filter((x) => !empty(x)).concat(m)); S.set("editing", m.id); if (o.title) asked = m.id; }
+    nudge = o.nudge || ""; reading = null; picking = false; toForm();
+  }
+  function openMemory(id) { const m = byId(id); if (!m || m.draft) return; reading = id; switchTab("periods"); $("#ch-periods").scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" }); }
+  window.CHRONICLE = { memories, get reading() { return reading; }, unfinished, write, openMemory, nameOf, has: (ref) => { try { return !!(R && R.resolve(ref).found); } catch (_) { return false; } } };
   route();
 })();
