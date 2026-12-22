@@ -125,3 +125,4 @@ body.ath[data-place] .ath-form > .btn { min-height: 48px; justify-self: start; p
 body.ath[data-place] .ath-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 body.ath[data-place] #app .ath-read .ath-actions { margin-top: 18px; } body.ath[data-place] #app .ath-read .ath-actions .btn { min-height: 44px; }
 body.ath[data-place] #app .ath-read .ath-tags .ath-tag { font-size: 13.5px; }
+body.ath[data-place] .ath-play { width: 44px; height: 44px; flex: none; } body.ath[data-place] .ath-res { min-height: 44px; }
