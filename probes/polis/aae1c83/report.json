@@ -1,0 +1,241 @@
+{
+ "pillar": "polis",
+ "taken": "2026-12-22T19:52:10Z",
+ "sets": {
+  "before": {
+   "commit": "e203de86bbeb1d22db1f372c732a0cfa4d7fcd9d",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.49,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input",
+        24,
+        24,
+        ""
+       ]
+      ],
+      "wide": 384,
+      "high": 5641
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.21,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input",
+        24,
+        24,
+        ""
+       ]
+      ],
+      "wide": 1440,
+      "high": 4316
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "aae1c83f4107fefcf84546b56a29dc7521cb8a63",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-done.png",
+      "phone-05-reloaded.png",
+      "phone-06-what-to-do.png"
+     ],
+     "errors": [],
+     "load_s": 0.25,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input",
+        24,
+        24,
+        ""
+       ]
+      ],
+      "wide": 384,
+      "high": 5443
+     },
+     "start": {
+      "card": {
+       "kicker": "Needs action \u00b7 12 days past",
+       "title": "Kern County Property Tax Installment Check",
+       "sub": "Was due December 10. The first installment went late at 5 p.m. on December 10: the county adds 10% to what wasn't paid by then.",
+       "go": "Mark it done",
+       "also": "What to do"
+      },
+      "tax": "{\"id\":\"pw-2\",\"jurisdiction\":\"County\",\"title\":\"Kern County Property Tax Installment Check\",\"rule\":\"Verify installment schedule in Records pillar (Dec 10 / Apr 10 delinquency cutoffs)\",\"due\":\"2026-12-10\",\"status\":\"action-needed\"}"
+     },
+     "done": {
+      "card": {
+       "kicker": "Watching \u00b7 in 109 days",
+       "title": "Kern County Property Tax Installment Check",
+       "sub": "Due April 10, 2027. Pay before 5 p.m. on April 10, 2027; after that the county adds 10% and a 10-dollar cost.",
+       "go": "What to do",
+       "also": "Mark it done"
+      },
+      "tax": "{\"id\":\"pw-2\",\"jurisdiction\":\"County\",\"title\":\"Kern County Property Tax Installment Check\",\"rule\":\"Verify installment schedule in Records pillar (Dec 10 / Apr 10 delinquency cutoffs)\",\"due\":\"2027-04-10\",\"status\":\"watching\",\"lastDone\":{\"on\":\"2026-12-22\",\"due\":\"2026-12-10\"}}",
+      "case": {
+       "hidden": false,
+       "said": "Done. It comes round again on April 10, 2027 (the second installment), so it's on the blue pan till then.",
+       "steps": 0,
+       "links": [
+        "https://www.kcttc.co.kern.ca.us/index.cfm?fuseaction=kcttcinternet.showImportantDates",
+        "https://www.kcttc.co.kern.ca.us/index.cfm?fuseaction=kcttcinternet.showAvoidPenalties"
+       ],
+       "top": 166
+      }
+     },
+     "undone": {
+      "same": true,
+      "card": {
+       "kicker": "Needs action \u00b7 12 days past",
+       "title": "Kern County Property Tax Installment Check",
+       "sub": "Was due December 10. The first installment went late at 5 p.m. on December 10: the county adds 10% to what wasn't paid by then.",
+       "go": "Mark it done",
+       "also": "What to do"
+      }
+     },
+     "after_reload": {
+      "card": {
+       "kicker": "Next date ahead",
+       "title": "Kern County Property Tax Installment Check",
+       "sub": "Due April 10, 2027. Pay before 5 p.m. on April 10, 2027; after that the county adds 10% and a 10-dollar cost.",
+       "go": "What to do",
+       "also": "Mark it done"
+      },
+      "tax": "{\"id\":\"pw-2\",\"jurisdiction\":\"County\",\"title\":\"Kern County Property Tax Installment Check\",\"rule\":\"Verify installment schedule in Records pillar (Dec 10 / Apr 10 delinquency cutoffs)\",\"due\":\"2027-04-10\",\"status\":\"watching\",\"lastDone\":{\"on\":\"2026-12-22\",\"due\":\"2026-12-10\"}}"
+     },
+     "what_to_do": {
+      "hidden": false,
+      "said": "",
+      "steps": 3,
+      "links": [
+       "https://www.kcttc.co.kern.ca.us/index.cfm?fuseaction=kcttcinternet.showImportantDates",
+       "https://www.kcttc.co.kern.ca.us/index.cfm?fuseaction=kcttcinternet.showAvoidPenalties"
+      ],
+      "top": 166
+     },
+     "closed": true,
+     "added": true,
+     "result": "marked done, undone exactly, done again, kept after reload; what to do opens in the room"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-done.png",
+      "desktop-05-reloaded.png",
+      "desktop-06-what-to-do.png"
+     ],
+     "errors": [],
+     "load_s": 0.2,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input",
+        24,
+        24,
+        ""
+       ]
+      ],
+      "wide": 1440,
+      "high": 4354
+     },
+     "start": {
+      "card": {
+       "kicker": "Needs action \u00b7 12 days past",
+       "title": "Kern County Property Tax Installment Check",
+       "sub": "Was due December 10. The first installment went late at 5 p.m. on December 10: the county adds 10% to what wasn't paid by then.",
+       "go": "Mark it done",
+       "also": "What to do"
+      },
+      "tax": "{\"id\":\"pw-2\",\"jurisdiction\":\"County\",\"title\":\"Kern County Property Tax Installment Check\",\"rule\":\"Verify installment schedule in Records pillar (Dec 10 / Apr 10 delinquency cutoffs)\",\"due\":\"2026-12-10\",\"status\":\"action-needed\"}"
+     },
+     "done": {
+      "card": {
+       "kicker": "Watching \u00b7 in 109 days",
+       "title": "Kern County Property Tax Installment Check",
+       "sub": "Due April 10, 2027. Pay before 5 p.m. on April 10, 2027; after that the county adds 10% and a 10-dollar cost.",
+       "go": "What to do",
+       "also": "Mark it done"
+      },
+      "tax": "{\"id\":\"pw-2\",\"jurisdiction\":\"County\",\"title\":\"Kern County Property Tax Installment Check\",\"rule\":\"Verify installment schedule in Records pillar (Dec 10 / Apr 10 delinquency cutoffs)\",\"due\":\"2027-04-10\",\"status\":\"watching\",\"lastDone\":{\"on\":\"2026-12-22\",\"due\":\"2026-12-10\"}}",
+      "case": {
+       "hidden": false,
+       "said": "Done. It comes round again on April 10, 2027 (the second installment), so it's on the blue pan till then.",
+       "steps": 0,
+       "links": [
+        "https://www.kcttc.co.kern.ca.us/index.cfm?fuseaction=kcttcinternet.showImportantDates",
+        "https://www.kcttc.co.kern.ca.us/index.cfm?fuseaction=kcttcinternet.showAvoidPenalties"
+       ],
+       "top": 166
+      }
+     },
+     "undone": {
+      "same": true,
+      "card": {
+       "kicker": "Needs action \u00b7 12 days past",
+       "title": "Kern County Property Tax Installment Check",
+       "sub": "Was due December 10. The first installment went late at 5 p.m. on December 10: the county adds 10% to what wasn't paid by then.",
+       "go": "Mark it done",
+       "also": "What to do"
+      }
+     },
+     "after_reload": {
+      "card": {
+       "kicker": "Next date ahead",
+       "title": "Kern County Property Tax Installment Check",
+       "sub": "Due April 10, 2027. Pay before 5 p.m. on April 10, 2027; after that the county adds 10% and a 10-dollar cost.",
+       "go": "What to do",
+       "also": "Mark it done"
+      },
+      "tax": "{\"id\":\"pw-2\",\"jurisdiction\":\"County\",\"title\":\"Kern County Property Tax Installment Check\",\"rule\":\"Verify installment schedule in Records pillar (Dec 10 / Apr 10 delinquency cutoffs)\",\"due\":\"2027-04-10\",\"status\":\"watching\",\"lastDone\":{\"on\":\"2026-12-22\",\"due\":\"2026-12-10\"}}"
+     },
+     "what_to_do": {
+      "hidden": false,
+      "said": "",
+      "steps": 3,
+      "links": [
+       "https://www.kcttc.co.kern.ca.us/index.cfm?fuseaction=kcttcinternet.showImportantDates",
+       "https://www.kcttc.co.kern.ca.us/index.cfm?fuseaction=kcttcinternet.showAvoidPenalties"
+      ],
+      "top": 166
+     },
+     "closed": true,
+     "added": true,
+     "result": "marked done, undone exactly, done again, kept after reload; what to do opens in the room"
+    }
+   ]
+  }
+ }
+}
