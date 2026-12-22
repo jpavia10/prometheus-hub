@@ -63,7 +63,7 @@ vec4 scene(vec2 p,vec2 u){
   const step = (S) => S.per(150 / 1080);
   function turn(d) {          // d: blades climbed (may be negative); the water in the screw follows
     ph += d; while (ph >= 1) ph -= 1; while (ph < 0) ph += 1;
-    if (d > 0) A.lift(d);
+    if (d > 0 && touched) A.lift(d);
   }
   const PL = A.place({
     label: "The bronze water screw: drag along it to turn it, tap to give it a push",

@@ -19,13 +19,14 @@
   /* one blade's step in the painting lifts one bucket of the screw as it stands on the bench */
   let bucket = null, sig = ""; A.lift = (d) => { const b = A.bench().screw, k = JSON.stringify(b); if (k !== sig) { sig = k; bucket = M.bucket(b).v * 1000; } lifted += d * bucket; if (performance.now() - told > 250) { told = performance.now(); if (PL && lifted > 1) PL.refresh(); } };
   const L = (n) => (n < 10 ? n.toFixed(1) : Math.round(n).toLocaleString());
-  const against = (n) => (n < 9 ? "A bucket holds about ten." : n < 140 ? "A bath holds about 150." : n < 900 ? `That is about ${n < 210 ? "a bath" : Math.round(n / 150) + " baths"}.` : `That weighs ${(n / 1000).toFixed(1)} tonnes.`);
+  const GAL = 3.785412;                                       // liters in a US gallon
+  const against = (g) => (g < 4.5 ? "A big bucket holds five." : g < 38 ? "A bathtub takes about 40." : g < 300 ? `That is about ${g < 60 ? "a bathtub" : Math.round(g / 40) + " bathtubs"}.` : `That weighs about ${(g * GAL / 907.185).toFixed(1)} tons.`);
   const item = (id) => ({ id, title: ITEMS[id][0], sub: ITEMS[id][1], art: { src: `thumbs/${id}.webp` }, open: (b) => A.openPlay(id, b) });
   A.place = (scene) => (PL = PK.place({
     scene,
     now() {
       const p = play(), last = p.last && ITEMS[p.last] ? p.last : null;
-      if (lifted > 1) return { kicker: "You've just lifted", title: `${L(lifted)} litres of water`, sub: `${against(lifted)} Keep turning, or see how a screw does it.`, action: "See inside the screw", go: () => A.openPlay("screw"), ...(last && last !== "screw" ? { also: { label: ITEMS[last][0].replace(/^The /, "").replace(/^./, (c) => c.toUpperCase()), go: () => A.openPlay(last) } } : {}) };
+      if (lifted > 1) return { kicker: "You've just lifted", title: `${L(lifted / GAL)} gallons of water`, sub: `${against(lifted / GAL)} Keep turning, or see how a screw does it.`, action: "See inside the screw", go: () => A.openPlay("screw"), ...(last && last !== "screw" ? { also: { label: ITEMS[last][0].replace(/^The /, "").replace(/^./, (c) => c.toUpperCase()), go: () => A.openPlay(last) } } : {}) };
       if (last) return { kicker: "Where you left off", title: ITEMS[last][0], sub: ITEMS[last][1], action: "Pick it up again", go: () => A.openPlay(last) };
       return { kicker: "Turn the screw with your finger", title: "Lift some water", sub: "Then see how it works, and make it steeper until it fails.", action: "See inside the screw", go: () => A.openPlay("screw") };
     },
@@ -35,7 +36,7 @@
         { id: "strong", title: "Lift more than you can", note: "With rope, wood and bronze", shape: "wide", items: ["tackle", "balance", "gears", "screw"].map(item) },
         { id: "swing", title: "Swing, throw, look up", shape: "wide", items: ["row", "throw", "pendulum", "moon"].map(item) },
         { id: "water", title: "Water is stranger than it looks", shape: "wide", items: ["waves", "crown", "float", "waterclock"].map(item) },
-        t.length ? { id: "trials", title: "Trials you recorded", shape: "wide", items: t.map((x) => ({ id: x.id, title: x.label || (x.model === "lever" ? "The balance" : "The screw"), sub: x.model === "lever" ? (x.measures.tips === "balanced" ? "It balances" : `${x.measures.tips === "left" ? "Left" : "Right"} side goes down`) : x.measures.steep ? "Too steep to lift" : `${L(x.measures.flowLmin)} litres a minute`, art: { src: `thumbs/${x.model === "lever" ? "balance" : "screw"}.webp` }, open: () => { location.hash = "#trials"; } })) } : null
+        t.length ? { id: "trials", title: "Trials you recorded", shape: "wide", items: t.map((x) => ({ id: x.id, title: x.label || (x.model === "lever" ? "The balance" : "The screw"), sub: x.model === "lever" ? (x.measures.tips === "balanced" ? "It balances" : `${x.measures.tips === "left" ? "Left" : "Right"} side goes down`) : x.measures.steep ? "Too steep to lift" : `${L(x.measures.flowLmin)} liters a minute`, art: { src: `thumbs/${x.model === "lever" ? "balance" : "screw"}.webp` }, open: () => { location.hash = "#trials"; } })) } : null
       ];
     },
     desk: { title: "The bench", note: "Measure the screw and the balance closely, and compare trials" }

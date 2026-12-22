@@ -50,3 +50,9 @@ test("a wave in the tank travels at its speed and never grows on its own", () =>
   for (let i = 0; i < 60; i++) t.step(); const a = front(); for (let i = 0; i < 120; i++) t.step(); near((front() - a) / 120, 0.5, 0.03, "cells a step");
   for (let i = 0; i < 4000; i++) t.step(); assert.ok(peak() < m0, `${peak()} after ${m0}`);
 });
+test("every model on the shelf has a picture, a question, a reason and a place in the player", () => {
+  const D = new URL("../../pillars/archimedes/", import.meta.url), shelf = fs.readFileSync(new URL("shelf.js", D), "utf8"), play = fs.readFileSync(new URL("play.js", D), "utf8");
+  const ids = [...shelf.slice(shelf.indexOf("const ITEMS"), shelf.indexOf("const play =")).matchAll(/(\w+): \["/g)].map((m) => m[1]), made = [...play.matchAll(/add\(\{ id: "(\w+)", name: "[^"]+", ask: "[^"]+\?", tip: "[^"]+",\s+why: "[^"]{60,}"/g)].map((m) => m[1]);
+  assert.equal(ids.length, 12); assert.deepEqual([...ids].sort(), [...made].sort()); const rows = [...shelf.matchAll(/items: \[([^\]]+)\]\.map\(item\)/g)].flatMap((m) => JSON.parse(`[${m[1]}]`)); assert.deepEqual([...rows].sort(), [...ids].sort());
+  for (const id of ids) assert.ok(fs.statSync(new URL(`thumbs/${id}.webp`, D)).size < 40000, id);
+});
