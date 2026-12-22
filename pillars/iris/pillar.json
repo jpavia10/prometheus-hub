@@ -6,10 +6,12 @@
   "route": "pillars/iris/",
   "group": "mind",
   "hue": 120,
-  "mission": "Comparing versions of a picture: two at the same zoom with a wipe, a flip and a difference view; where each came from (file facts and SHA-256, plus the tool, prompt or source, author and note); and the decision of which is kept and why, recorded by fingerprint and exported as a file. The pictures themselves are never stored.",
-  "signature": "The easel: two versions under a wipe, and a framed study on the wall for every decision kept.",
+  "mission": "A studio: two versions of one view on the easel, wiped from one to the other with a finger (seasons, hours, weather, and a painter's four checks), full screen when wanted; a canvas to paint on with wet colours that mix, taken from any painting here; and a workbench to judge two pictures of your own closely, keep one and say why. Compared pictures are never stored; what you paint stays on this device.",
+  "signature": "The canvas on the easel: a finger moves the wet edge between two versions of a view, and a dab of paint on the ledge brushes the next pair on.",
   "owns": [
-    "prometheus.iris.decisions"
+    "prometheus.iris.decisions",
+    "prometheus.iris.last",
+    "prometheus.iris.canvases"
   ],
   "reads": [],
   "publishes": [],
@@ -47,5 +49,9 @@
       "title": "title"
     }
   ],
-  "events": []
+  "events": [],
+  "storage": {
+    "indexedDB": "prometheus-iris",
+    "holds": "the canvases you paint: their colour and thickness, and a small picture of each"
+  }
 }

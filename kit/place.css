@@ -11,6 +11,7 @@ body[data-place] #field { display: none; }
 /* the painting, whole and clear */
 body[data-place] .pk-world, body[data-place] canvas.pk-living { background-position: center var(--place-bg-y, 0); background-size: cover; -webkit-mask-image: none; mask-image: none; background-color: var(--p-ground); }
 body[data-place] .pk-world.on, body[data-place] canvas.pk-living.on, body[data-place] canvas.pk-living.arrive, body[data-place] .pk-world.pk-held.on { opacity: 1; }
+body[data-place] .pk-world.pk-flat { opacity: 1; transition: opacity .5s ease .25s; } body[data-place] .pk-world.pk-flat.gone { opacity: 0; }
 body[data-place] .veil { background: linear-gradient(to bottom, rgba(6, 12, 18, .5) 0, rgba(6, 12, 18, 0) 110px); }
 
 /* one line over the painting */
@@ -54,7 +55,8 @@ body[data-place].pk-world-peek .shell::before { opacity: 0; } body[data-place] .
 .place-also { flex: 0 0 auto; padding: 0 20px; border: 1px solid var(--p-rim-2); color: var(--p-cream); background: rgba(244, 212, 148, .07); }
 .place-go:active, .place-also:active { transform: scale(.97); } .place-go:hover { filter: brightness(1.05); }
 
-/* the shelves */
+/* the shelves (their room is held until they are filled, so the tools below start off the screen and never jump) */
+.place-shelves:empty { min-height: 900px; }
 .place-shelves { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 0 0 30px; }
 .place-shelf > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 0 10px; }
 .place-shelf h2, .place-desk h2 { margin: 0; font: 400 21px/1.25 var(--p-serif); color: var(--p-cream); }

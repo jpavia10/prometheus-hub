@@ -80,10 +80,15 @@
         draw(g, S, I) { const past = Math.max(0, Math.min(1, (scrollY || 0) / (innerHeight * 0.55))); if (past >= 1 || body.classList.contains("pk-world-peek") && o.scene.hideInView) return; g.globalAlpha = 1 - past; S.fade = 1 - past; draw(g, S, I); g.globalAlpha = 1; } });
     }
 
+    /* with motion turned off a scene draws once; its own pictures may land after that, so it is drawn again as they do */
+    if (scene && scene.S.still) for (const ms of [250, 700, 1500, 3000, 6000]) setTimeout(() => { try { scene.frame(); } catch (_) { /* its next change will */ } }, ms);
+
     /* ---------- the next thing ---------- */
     function paintNow() {
       if (!now || !o.now) return; const n = o.now(); if (!n) { now.hidden = true; return; } now.hidden = false;
-      const sig = JSON.stringify([n.kicker, n.title, n.sub, n.progress, n.action, n.also && n.also.label]); if (now.dataset.sig === sig) { now.__n = n; return; } now.dataset.sig = sig; now.__n = n;
+      const sig = JSON.stringify([n.kicker, n.title, n.sub, n.progress > 0, n.action, n.also && n.also.label]);
+      if (now.dataset.sig === sig) { now.__n = n; const b = $(".place-bar > span", now); if (b) { b.style.width = `${Math.round(n.progress * 1000) / 10}%`; b.parentNode.setAttribute("aria-valuenow", String(Math.round(n.progress * 100))); } return; }   // only the bar moved: the button under a finger stays the same button
+      now.dataset.sig = sig; now.__n = n;
       const had = now.contains(document.activeElement);
       now.replaceChildren(h("div.place-card", null,
         h("p.place-kicker", null, n.kicker || ""), h("h2.place-title", null, n.title), n.sub ? h("p.place-sub", null, n.sub) : null,

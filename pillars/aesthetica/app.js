@@ -78,11 +78,11 @@
     <section id="ae-sequence" class="ae-pane" role="tabpanel" aria-label="The sequence"></section>
     <section id="ae-collection" class="ae-pane" role="tabpanel" aria-label="The collection" hidden></section>`;
   let tab = "sequence";
-  function switchTab(next) {
+  function switchTab(next, quiet) {
     tab = next;
     app.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === next)));
     $("#ae-sequence").hidden = next !== "sequence"; $("#ae-collection").hidden = next !== "collection";
-    if (!walking && location.hash !== "#" + next) history.replaceState(null, "", "#" + next);
+    if (!quiet && !walking && location.hash !== "#" + next) history.replaceState(null, "", "#" + next);
     paint();
   }
   app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
@@ -231,7 +231,7 @@
     if (walking) closeWalk();
     if (hsh === "#open") { switchTab("collection"); const b = $("#ae-addc"); if (b) { b.focus({ preventScroll: true }); b.scrollIntoView({ block: "center", behavior: reduce() ? "auto" : "smooth" }); } }
     else if (hsh === "#collection") switchTab("collection");
-    else { switchTab("sequence"); if (hsh) app.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" }); }
+    else { switchTab("sequence", !hsh); if (hsh) app.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" }); }
   }
   window.addEventListener("hashchange", route);
   try {
@@ -242,6 +242,6 @@
     }
   } catch (_) { /* no referrer */ }
   if (!rooms().length) S.set("rooms", [X.room({ title: "My first exhibition" })]);
-  window.AESTHETICA = { addFiles, openWalk, closeWalk, works, rooms, current, get walking() { return walking; } };
+  window.AESTHETICA = { addFiles, openWalk, closeWalk, works, rooms, current, get walking() { return walking; }, thumb: (id) => urlOf(id, "thumb"), pick: () => { const r = current(); openPicker(r && r.id); }, label: (id, patch) => { S.set("works", works().map((w) => (w.id === id ? X.label(w, patch) : w))); paint(); } };
   route();
 })();

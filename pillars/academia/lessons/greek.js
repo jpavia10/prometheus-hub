@@ -1,0 +1,25 @@
+ACADEMIA_LESSON("greek", {
+  intro: [
+    { h: "Twenty-four letters, and you know half already", p: "A, B, E, Z, I, K, M, N, O and T look and sound much as you'd expect. The word alphabet is just the first two: alpha, beta." , pic: "greek" },
+    { h: "A few that fool you", p: "H is eta, not h. P is rho, an r. X is chi, as in the ch of loch. And the small n-shape η is eta too, while ν is nu, the n. You meet the rest in maths and science.", pic: "greek" },
+  ],
+  cards: [
+    ["choose", "alpha", "Α α", "Alpha", ["Delta", "Lambda", "Omega"], "The first letter. Alpha and beta together gave us alphabet."],
+    ["choose", "gamma", "Γ γ", "Gamma", ["Tau", "Lambda", "Pi"], "A hard g. Gamma rays are named after it."],
+    ["choose", "delta", "Δ δ", "Delta", ["Alpha", "Lambda", "Theta"], "A river's delta is named for the triangle. In maths it means a change."],
+    ["choose", "theta", "Θ θ", "Theta", ["Omicron", "Phi", "Omega"], "The th in think. Used for angles."],
+    ["choose", "lambda", "Λ λ", "Lambda", ["Alpha", "Delta", "Nu"], "An l. In physics it is the length of a wave."],
+    ["choose", "xi", "Ξ ξ", "Xi", ["Epsilon", "Zeta", "Sigma"], "The ks in fox."],
+    ["choose", "pi", "Π π", "Pi", ["Tau", "Gamma", "Eta"], "A p. It stands for the distance round a circle divided by the distance across, about 3.14."],
+    ["choose", "rho", "Ρ ρ", "Rho", ["Pi", "Beta", "Psi"], "It looks like P but it is an r."],
+    ["choose", "sigma", "Σ σ ς", "Sigma", ["Epsilon", "Xi", "Zeta"], "An s. The last small shape is used only at the end of a word."],
+    ["choose", "phi", "Φ φ", "Phi", ["Psi", "Theta", "Chi"], "An f sound, which is why photo has a ph."],
+    ["choose", "psi", "Ψ ψ", "Psi", ["Phi", "Upsilon", "Chi"], "The ps in lapse. The sign for psychology."],
+    ["choose", "omega", "Ω ω", "Omega", ["Omicron", "Theta", "Phi"], "The last letter. Omega means big o; omicron means little o."],
+    ["type", "mu", "Name this letter: Μ μ", ["mu"], "An m. In measurements μ means a millionth, as in μm."],
+    ["type", "eta", "Name this letter: Η η", ["eta"], "It looks like H and n, and it is neither: a long e."],
+    ["choose", "chi", "Χ χ", "Chi", ["Xi", "Psi", "Kappa"], "The ch in loch. The X in Xmas is this letter, the first one of Christ in Greek."],
+    ["order", "first", "Put the first five in order.", ["Alpha", "Beta", "Gamma", "Delta", "Epsilon"], "Α Β Γ Δ Ε."],
+    ["match", "pairs", "Match the small letter to its name.", [["β", "Beta"], ["ε", "Epsilon"], ["κ", "Kappa"], ["τ", "Tau"], ["ν", "Nu"]], "ν looks like a v but is an n."],
+    ["order", "last", "Put the last four in order.", ["Phi", "Chi", "Psi", "Omega"], "Φ Χ Ψ Ω."],
+  ] });

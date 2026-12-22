@@ -6,16 +6,34 @@
   "route": "pillars/archimedes/",
   "group": "mind",
   "hue": 143,
-  "mission": "Working physical models: an Archimedes screw (bucket volume integrated from its geometry, flow, lift and power) and a balance beam (torque, the effort that balances it, its tilt after release). Adjust a model, read what it does, record trials, compare two side by side and reset. Every number is the model's, not a measurement of a real machine.",
-  "signature": "The lifting mill: a screw climbing from the pool, its pockets as full as your latest screw trial, and a balance resting as your latest balance trial left it.",
+  "mission": "Science you can put your hands on: the painted water screw turns under a finger and lifts water, and twelve working models open full screen (ropes and pulleys, a balance, gears, a water screw, pendulums, a catapult, the moon tonight, waves in a tank, what floats, the king's crown, a water clock). Each asks one question, shows live results and says in a sentence why. The bench measures the screw and the balance closely and compares trials. Every number is worked out from physics, not measured on a real machine.",
+  "signature": "The bronze screw in the painting, turned by hand: its painted blades climb the trough, water pours into the pool, and when you stop it drips.",
   "owns": [
     "prometheus.archimedes.trials",
-    "prometheus.archimedes.bench"
+    "prometheus.archimedes.bench",
+    "prometheus.archimedes.play"
   ],
   "reads": [],
   "publishes": [],
   "search": [],
   "commands": [
+    {
+      "id": "play-models",
+      "label": "Play with a working model",
+      "open": "#play=tackle",
+      "words": [
+        "science",
+        "pulley",
+        "pendulum",
+        "gears",
+        "catapult",
+        "moon",
+        "float",
+        "waves",
+        "model",
+        "play"
+      ]
+    },
     {
       "id": "the-screw",
       "label": "The Archimedes screw",

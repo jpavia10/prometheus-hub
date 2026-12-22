@@ -6,12 +6,14 @@
   "route": "pillars/academia/",
   "group": "mind",
   "hue": 236,
-  "mission": "Practice from what you read: turn a cited passage (a mark in Calliope, a clipping from Athenaeum's question desk, or one you paste with its source) into a recall exercise, attempt it, and come back to the words you missed. Reads those passages without changing them; keeps its own exercises and attempts.",
-  "signature": "The bridge lesson: an arch whose stones are the words you have learned; the ones still missed wait on the centring until you answer them right.",
+  "mission": "Learn something in five minutes: seventeen ready lessons (the night sky, reading a map, bad arguments, engines, Spanish for the road, clouds, coins, knots, Greek letters and roots, reading music, money words, elements, state capitals, and three for the children), each a short explanation and then questions to choose, type, order, match or tap. What you know comes back a day later, then a week, then less and less often. A passage you kept can become an exercise of your own. No streaks and no nagging.",
+  "signature": "The model bridge in the painting, built by what you learn: each right answer lays a piece of it from both ends, the last one closes the crown, and a stone ball rolls across.",
   "owns": [
     "prometheus.academia.exercises",
     "prometheus.academia.attempts",
-    "prometheus.academia.session"
+    "prometheus.academia.session",
+    "prometheus.academia.review",
+    "prometheus.academia.sitting"
   ],
   "reads": [
     "prometheus.calliope.marks",
@@ -21,6 +23,21 @@
   "publishes": [],
   "search": [],
   "commands": [
+    {
+      "id": "five-minutes",
+      "label": "Today's five minutes",
+      "open": "#today",
+      "words": [
+        "learn",
+        "lesson",
+        "lessons",
+        "today",
+        "review",
+        "spanish",
+        "sky",
+        "kids"
+      ]
+    },
     {
       "id": "practise",
       "label": "Practise",

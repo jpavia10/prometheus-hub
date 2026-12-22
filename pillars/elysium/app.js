@@ -63,7 +63,7 @@
     setTimeout(() => { if (!snd.playing && snd.ctx) snd.ctx.suspend().catch(() => {}); }, 700);
     paintSoundState();
   }
-  document.addEventListener("visibilitychange", () => { if (document.hidden && snd.playing) stopSound(true); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && snd.playing && !snd.stay) stopSound(true); });
 
   /* ---------- the page ---------- */
   app.innerHTML = `
@@ -157,6 +157,7 @@
     const own = soundBox.querySelector(".el-own"); if (own) own.hidden = prefs.mix !== "own";
   }
   function paintSoundState() {
+    window.dispatchEvent(new Event("elysium:sound"));
     const b = $("#el-play"); if (b) { b.textContent = snd.playing ? "Sound off" : prefs.sound ? "Bring the sound back" : "Let the sound in"; b.setAttribute("aria-pressed", String(snd.playing)); }
     document.body.classList.toggle("el-playing", snd.playing);
   }
@@ -208,7 +209,9 @@
       if (bar) bar.insertBefore(h("a.back.el-room", { href: ref.href }, "The still garden"), bar.querySelector(".back"));
     }
   } catch (_) { /* no referrer */ }
-  window.ELYSIUM = { get prefs() { return prefs; }, view, get sound() { return { playing: snd.playing, layers: [...snd.layers.keys()], ctx: snd.ctx && snd.ctx.state }; }, enterQuiet, leaveQuiet };
+  window.ELYSIUM = { get prefs() { return prefs; }, view, get sound() { return { playing: snd.playing, layers: [...snd.layers.keys()], ctx: snd.ctx && snd.ctx.state }; }, enterQuiet, leaveQuiet, choose, startSound, stopSound,
+    mix(id) { const m = R.MIXES.find((x) => x.id === id); if (!m) return; prefs.mix = m.id; prefs.layers = { ...m.layers }; save(); paintSound(); return snd.playing ? applySound() : startSound(); },
+    get awake() { return !!snd.stay; }, set awake(v) { snd.stay = !!v; } };
   paintViews(); paintSound(); paintKept(); applyView();
   let quietStored = false; try { quietStored = sessionStorage.getItem(QUIET) === "1"; } catch (_) {}
   if (quietStored && location.hash !== "#rest") { route(); enterQuiet(false); } else route();

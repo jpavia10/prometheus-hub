@@ -136,7 +136,7 @@
   seek.addEventListener("change", () => { seeking = false; const c = byId(cur), d = (c && c.duration) || audio.duration; if (d) audio.currentTime = (seek.value / 1000) * d; });
   window.addEventListener("pagehide", () => save(true));
   document.addEventListener("visibilitychange", () => { if (document.hidden) save(true); });
-  if ("mediaSession" in navigator) { try { navigator.mediaSession.setActionHandler("play", () => toggle()); navigator.mediaSession.setActionHandler("pause", () => audio.pause()); navigator.mediaSession.setActionHandler("previoustrack", () => skip(-1)); navigator.mediaSession.setActionHandler("nexttrack", () => skip(1)); } catch (_) {} }
+  if ("mediaSession" in navigator) { try { navigator.mediaSession.setActionHandler("play", () => (window.ORPHEUS_ROOM && window.ORPHEUS_ROOM.mode ? window.ORPHEUS_ROOM.toggle() : toggle())); navigator.mediaSession.setActionHandler("pause", () => (window.ORPHEUS_ROOM && window.ORPHEUS_ROOM.mode ? window.ORPHEUS_ROOM.toggle() : audio.pause())); navigator.mediaSession.setActionHandler("previoustrack", () => skip(-1)); navigator.mediaSession.setActionHandler("nexttrack", () => skip(1)); } catch (_) {} }
 
   /* ---------- tabs ---------- */
   app.innerHTML = `
@@ -147,11 +147,12 @@
     <section id="or-play" class="or-pane" role="tabpanel" aria-label="Listening"></section>
     <section id="or-queue" class="or-pane" role="tabpanel" aria-label="The queue" hidden></section>`;
   let tab = "play";
+  let settled = false;   /* the tab a visit starts on is not written into the address, or a reload would land on the tools instead of the harp */
   function switchTab(next) {
     tab = next;
     app.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === next)));
     $("#or-play").hidden = next !== "play"; $("#or-queue").hidden = next !== "queue";
-    if (location.hash !== "#" + next) history.replaceState(null, "", "#" + next);
+    if (settled && location.hash !== "#" + next) history.replaceState(null, "", "#" + next);
     paintQueue();
   }
   app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
@@ -225,5 +226,5 @@
   } catch (_) { /* no referrer */ }
   window.ORPHEUS = { addFiles, select, audio, get cur() { return cur; }, tracks, order, pos, get lease() { return !!lease; } };
   paintRepeat();
-  (async () => { const sel = S.get("selected", null), o = order(); if (o.length) await select(sel && byId(sel.id) ? sel.id : o[0], { resume: true }); else paintNow(null); paintQueue(); route(); })();
+  (async () => { const sel = S.get("selected", null), o = order(); if (o.length) await select(sel && byId(sel.id) ? sel.id : o[0], { resume: true }); else paintNow(null); paintQueue(); route(); settled = true; })();
 })();

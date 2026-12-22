@@ -91,11 +91,12 @@
     <section id="dy-screen" class="dy-pane" role="tabpanel" aria-label="The screen"></section>
     <section id="dy-program" class="dy-pane" role="tabpanel" aria-label="The program" hidden></section>`;
   let tab = "screen";
+  let settled = false;   /* the tab a visit starts on is not written into the address, or a reload would land on the tools instead of the stage */
   function switchTab(next) {
     tab = next;
     app.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === next)));
     $("#dy-screen").hidden = next !== "screen"; $("#dy-program").hidden = next !== "program";
-    if (location.hash !== "#" + next) history.replaceState(null, "", "#" + next);
+    if (settled && location.hash !== "#" + next) history.replaceState(null, "", "#" + next);
     if (next === "program") paintProgram();
   }
   app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
@@ -238,5 +239,5 @@
     }
   } catch (_) { /* no referrer */ }
   window.DIONYSIA = { addFiles, load, get now() { return now; }, video, clips, order: inOrder, heads };
-  paintScreen(); route();
+  paintScreen(); route(); settled = true;
 })();

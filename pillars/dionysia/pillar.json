@@ -6,13 +6,14 @@
   "route": "pillars/dionysia/",
   "group": "mind",
   "hue": 284,
-  "mission": "A private screening room for your own videos: open clips from this device (kept in this browser, never uploaded), put them in a program with a note for each, play them here and come back to the exact moment you left each one. Export carries the program, never the videos.",
-  "signature": "The velvet circle: curtains around the screen and the program as a filmstrip beneath it, each frame filled as far as you have watched.",
+  "mission": "A theater: silent classics, early animation, free modern shorts and NASA's own films, played on the painted stage or across the whole screen, each remembering where you stopped; and a program of your own videos, opened from this device and never uploaded.",
+  "signature": "Films play on the painted theater's own curtain: the cloth stirs under a finger, the house lights go down, and the picture's light falls on the boards.",
   "owns": [
     "prometheus.dionysia.clips",
     "prometheus.dionysia.order",
     "prometheus.dionysia.playheads",
-    "prometheus.dionysia.last"
+    "prometheus.dionysia.last",
+    "prometheus.dionysia.films"
   ],
   "reads": [],
   "publishes": [],

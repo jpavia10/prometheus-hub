@@ -47,7 +47,7 @@
       h("h2.da-h", null, d ? `Edit “${d.name}”` : "Add a device"),
       h("div.da-fields", null,
         h("label.f", null, "Name", h("input", { name: "name", required: "", maxlength: String(D.LIMIT.name), value: d ? d.name : "", placeholder: "Hall router" })),
-        h("label.f", null, "Kind", h("select", { name: "kind" }, ...D.KINDS.map((k) => h("option", { value: k, selected: d && d.kind === k ? "" : null }, KIND[k])))),
+        h("label.f", null, "Kind", h("select", { name: "kind" }, ...D.KINDS.map((k) => h("option", { value: k, selected: (d ? d.kind : addKind) === k ? "" : null }, KIND[k])))),
         h("label.f", null, "Make", h("input", { name: "make", maxlength: "120", value: d ? d.make : "" })),
         h("label.f", null, "Model", h("input", { name: "model", maxlength: "120", value: d ? d.model : "" })),
         h("label.f", null, "Serial number", h("input", { name: "serial", maxlength: "120", value: d ? d.serial : "", autocomplete: "off", spellcheck: "false" })),
@@ -61,14 +61,14 @@
   }
 
   /* ---------- devices and a dossier ---------- */
-  let adding = false, editing = null;
+  let adding = false, editing = null, addKind = null, svcWhat = null;
   function paintDevices() {
     const box = $("#da-devices");
     if (open && byId(open)) { box.replaceChildren(dossier(byId(open))); return; }
     open = null;
-    if (adding) { box.replaceChildren(deviceForm(null, (d) => { adding = false; if (d) { open = d.id; history.replaceState(null, "", "#device=" + d.id); } paint(); })); box.querySelector("input[name=name]").focus(); return; }
+    if (adding) { box.replaceChildren(deviceForm(null, (d) => { adding = false; addKind = null; if (d) { open = d.id; history.replaceState(null, "", "#device=" + d.id); } paint(); })); box.querySelector("input[name=name]").focus(); return; }
     const live = devices().filter((d) => !d.retired), ev = events();
-    box.replaceChildren(h("div.glass.da-bar", null, h("p", null, live.length ? `${live.length} device${live.length === 1 ? "" : "s"} in use` : "No devices yet. Add one to start its history."), h("button.btn", { type: "button", id: "da-add", onclick: () => { adding = true; paint(); } }, "Add a device")),
+    box.replaceChildren(h("div.glass.da-bar", null, h("p", null, live.length ? `${live.length} device${live.length === 1 ? "" : "s"} in use` : "Add a device and its whole life is kept here: what it is, where it is, and everything done to it."), h("button.btn", { type: "button", id: "da-add", onclick: () => { adding = true; paint(); } }, "Add a device")),
       h("ul.da-list", null, ...live.map((d) => {
         const H = D.history(d, ev, today());
         return h("li", null, h("button.glass.da-card", { type: "button", "data-device": d.id, onclick: () => { open = d.id; history.replaceState(null, "", "#device=" + d.id); paint(); } },
@@ -125,7 +125,7 @@
       e.preventDefault();
       const r = D.event(Object.fromEntries(new FormData(f).entries()));
       if (r.error) { toast(r.error); return; }
-      S.set("events", events().concat(r.event)); svcFor = null; open = r.event.device;
+      S.set("events", events().concat(r.event)); svcFor = null; svcWhat = null; open = r.event.device;
       toast(`Logged on “${byId(r.event.device).name}”.`); switchTab("devices");
     } },
       h("h2.da-h", null, "Log a service"),
@@ -133,7 +133,7 @@
         h("label.f", null, "Device", h("select", { name: "device", id: "da-svc-device" }, ...list.map((d) => h("option", { value: d.id, selected: d.id === pick ? "" : null }, d.name)))),
         h("label.f", null, "Date", h("input", { name: "date", type: "date", required: "", value: today() })),
         h("label.f", null, "What kind", type), ver,
-        h("label.f.wide", null, "What was done", h("input", { name: "what", maxlength: String(D.LIMIT.what), placeholder: "Replaced the battery" })),
+        h("label.f.wide", null, "What was done", h("input", { name: "what", maxlength: String(D.LIMIT.what), placeholder: "Replaced the battery", value: svcWhat || "" })),
         h("label.f", null, "By", h("input", { name: "by", maxlength: "120", placeholder: "Me, or the shop" })),
         h("label.f.wide", null, "Note", h("textarea.ta", { name: "note", rows: "2", maxlength: String(D.LIMIT.note) }))),
       h("p.fine.da-nocred", null, "No passwords, PINs, keys or tokens: a note that looks like one is refused."),
@@ -176,8 +176,11 @@
   });
 
   /* ---------- arriving ---------- */
+  let booted = false;
   function route() {
     const hsh = location.hash, m = /^#device=([\w-]+)$/.exec(hsh);
+    if (!hsh || /^#(fix|keep)=/.test(hsh)) { if (!booted) { booted = true; switchTab("devices", true); } return; }   /* the painting, or a guide over it (shelf.js) */
+    booted = true;
     if (m && byId(m[1])) { open = m[1]; switchTab("devices", true); }
     else if (hsh === "#service") switchTab("service");
     else if (hsh === "#history") { switchTab("history"); const q = $("#da-q"); if (q) q.focus({ preventScroll: true }); }
@@ -192,6 +195,9 @@
       if (bar) bar.insertBefore(h("a.back.da-room", { href: ref.href }, "The inventor’s mill"), bar.querySelector(".back"));
     }
   } catch (_) { /* no referrer */ }
-  window.DAEDALUS = { devices, events, get open() { return open; } };
+  const toDesk = () => { const el = document.querySelector(".place-desk") || app; el.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" }); };
+  window.DAEDALUS = { devices, events, get open() { return open; },
+    addDevice(kind) { addKind = KIND[kind] ? kind : null; adding = true; open = null; switchTab("devices"); toDesk(); },
+    logFix(title, how) { svcWhat = (how ? `${title}: ${how.charAt(0).toLowerCase() + how.slice(1)}` : title).slice(0, D.LIMIT.what); switchTab("service"); const t = $('#da-svc select[name="type"]'); if (t) { t.value = "repair"; t.dispatchEvent(new Event("change")); } toDesk(); } };
   route();
 })();

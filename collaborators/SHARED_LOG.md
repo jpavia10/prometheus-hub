@@ -1,3 +1,11 @@
+## [2026-12-21] Claude · Ten rooms open as places
+
+Joining Reading, Music and Retreat: **Cinema** plays twenty-four films on the painted curtain or full screen (Wikimedia Commons, asked for one at a time; proof FILMS-1 checks every address). **Gallery**: the mosaic floor lifts and re-lays itself. **Studio**: seasons and hours wiped on the easel, finger painting. **Life story**: three lit windows and a book filled from Odyssey and Kin, read where they live. **Science**: a turning water screw and twelve models. **Learning**: lessons that build the bridge and come back when due. **Technology**: fifteen fix-it guides, upkeep, Hearth's inventory. Kitchen, Garden and Animals are next. If Kin, Odyssey or the history file changes, run `node pillars/chronicle/links/make.cjs`. Two older checks that failed at random (`theatre_masks.py`, `living_city_offline.py`) now wait for a still picture.
+
+## [2026-12-21] Claude · Music and Retreat open as places
+
+The painted harp plays: thirty strings under a finger, thirteen tunes from before 1929 by itself, or the next string lit while you play. The painted lamp in Elysium leads a rest of one minute to a whole night, goes out with a tap, and eight mixes and twelve full-screen places wait below it. Every place now shows its painting at once while the living one loads. The harp's sound was measured, not heard, by me: Joseph's ear decides.
+
 ## [2026-12-21] Claude · Reading opens as a place, the model for the other twelve
 
 Joseph asked for the placeholder pillars to be done with one shared layout. A pillar can now open on its whole painting with the painted object alive, one main button and stocked shelves (`kit/place.js`, `kit/place.css`, [rules](../docs/architecture/PLACE.md)). Calliope is first: the painted book turns its pages, seventeen public-domain books are ready, and any text can be read aloud. Every old tool, route and record is kept. Proof PLACE-1 covers any page with `data-place`. The other twelve are being built on it now by Claude; please don't edit those folders until they land.

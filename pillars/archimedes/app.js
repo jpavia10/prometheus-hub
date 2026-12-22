@@ -13,7 +13,7 @@
   const saveBench = (b) => S.set("bench", b);
   const NAMES = { screw: "The screw", lever: "The balance" };
   const fmt = (v, d = 2) => v == null ? "—" : typeof v === "number" ? (Math.round(v * 10 ** d) / 10 ** d).toLocaleString(undefined, { maximumFractionDigits: d }) : String(v);
-  const A_COL = "#7fd1ff", B_COL = "#ffb36b";
+  const A_COL = "#9fd4d0", B_COL = "#f0b968";
 
   app.innerHTML = `
     <div class="tabs" role="tablist" aria-label="Archimedes">
@@ -26,11 +26,11 @@
     <section id="ar-trials" class="ar-pane" role="tabpanel" aria-label="Trials" hidden></section>`;
   const HASH = { screw: "#screw", lever: "#balance", trials: "#trials" };
   let tab = "screw";
-  function switchTab(next) {
+  function switchTab(next, quiet) {
     tab = next;
     app.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === next)));
     for (const k of ["screw", "lever", "trials"]) $("#ar-" + k).hidden = k !== next;
-    if (location.hash !== HASH[next]) history.replaceState(null, "", HASH[next]);
+    if (!quiet && location.hash !== HASH[next]) history.replaceState(null, "", HASH[next]);   /* arriving at the painting leaves the address alone */
     paint();
   }
   app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
@@ -150,10 +150,10 @@
     g.clearRect(0, 0, w, hh);
     g.fillStyle = "rgba(255,255,255,.05)"; g.fillRect(0, hh * 0.86, w, hh * 0.14);
     /* the fulcrum */
-    g.fillStyle = "#c9b48a"; g.beginPath(); g.moveTo(G.px, G.y + 4 * dpr); g.lineTo(G.px - 22 * dpr, hh * 0.86); g.lineTo(G.px + 22 * dpr, hh * 0.86); g.closePath(); g.fill();
+    g.fillStyle = "#a8762e"; g.beginPath(); g.moveTo(G.px, G.y + 4 * dpr); g.lineTo(G.px - 22 * dpr, hh * 0.86); g.lineTo(G.px + 22 * dpr, hh * 0.86); g.closePath(); g.fill();
     g.save(); g.translate(G.px, G.y); g.rotate(ang);
     const bx = (x) => (x - s.pivot) * G.k;
-    g.fillStyle = "#e8dcc0"; g.fillRect(bx(0), -5 * dpr, bx(M.BEAM) - bx(0), 10 * dpr);
+    g.fillStyle = "#9a6634"; g.fillRect(bx(0), -5 * dpr, bx(M.BEAM) - bx(0), 10 * dpr);
     g.fillStyle = "rgba(0,0,0,.35)"; for (let x = 0; x <= M.BEAM + 1e-9; x += 0.25) g.fillRect(bx(x) - 0.5 * dpr, -5 * dpr, 1 * dpr, x % 1 === 0 ? 10 * dpr : 5 * dpr);
     const block = (x, mass, col, name) => {
       const side = Math.max(14, Math.min(46, 10 + Math.sqrt(mass) * 8)) * dpr, X = bx(x);
@@ -163,8 +163,8 @@
       g.fillStyle = "#0b0f18"; g.font = `600 ${11 * dpr}px Outfit, system-ui, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
       g.fillText(`${mass} kg`, 0, side / 2); g.fillStyle = "#e7ecf5"; g.fillText(name, 0, side + 12 * dpr); g.restore();
     };
-    if (s.loadM > 0) block(s.loadX, s.loadM, "#ffb36b", "load");
-    if (s.effortM > 0) block(s.effortX, s.effortM, "#7fd1ff", "effort");
+    if (s.loadM > 0) block(s.loadX, s.loadM, "#e2b062", "load");
+    if (s.effortM > 0) block(s.effortX, s.effortM, "#9fd4d0", "effort");
     g.restore();
     g.fillStyle = "#e7ecf5"; g.font = `500 ${11 * dpr}px Outfit, system-ui, sans-serif`; g.textAlign = "left";
     g.fillText(`${(ang * 180 / Math.PI).toFixed(1)}°`, 10 * dpr, 16 * dpr);
@@ -175,20 +175,20 @@
     const th = (s.angle * Math.PI) / 180, len = Math.min(w * 0.86, (hh * 0.8) / Math.max(0.2, Math.sin(th)) * 0.95), R = Math.max(14 * dpr, Math.min(hh * 0.16, len * s.radius / s.length * 1.4));
     const ox = w * 0.07, oy = hh * 0.9;
     /* the lower pool and the upper trough */
-    g.fillStyle = "rgba(90,160,220,.35)"; g.fillRect(0, oy - 6 * dpr, ox + 60 * dpr, hh - oy + 6 * dpr);
+    g.fillStyle = "rgba(74,120,126,.55)"; g.fillRect(0, oy - 6 * dpr, ox + 60 * dpr, hh - oy + 6 * dpr);
     const tx = ox + Math.cos(th) * len, ty = oy - Math.sin(th) * len;
     g.fillStyle = "rgba(200,180,140,.35)"; g.fillRect(tx - 10 * dpr, ty - R * 0.4, w - tx + 10 * dpr, R * 0.5);
     g.save(); g.translate(ox, oy); g.rotate(-th);
-    g.fillStyle = "rgba(200,180,140,.18)"; g.fillRect(0, -R, len, 2 * R);
-    g.strokeStyle = "rgba(232,220,192,.75)"; g.lineWidth = 1.5 * dpr; g.strokeRect(0, -R, len, 2 * R);
-    g.fillStyle = "rgba(232,220,192,.5)"; g.fillRect(0, -R * s.inner * 0.9, len, 2 * R * s.inner * 0.9);
+    g.fillStyle = "rgba(150,96,36,.32)"; g.fillRect(0, -R, len, 2 * R);
+    g.strokeStyle = "rgba(240,200,128,.8)"; g.lineWidth = 1.5 * dpr; g.strokeRect(0, -R, len, 2 * R);
+    g.fillStyle = "rgba(190,130,56,.75)"; g.fillRect(0, -R * s.inner * 0.9, len, 2 * R * s.inner * 0.9);
     const turns = s.length / s.pitch, step = len / turns / s.blades, phase = ((reduce() ? 0 : t * Math.min(1.2, s.rpm / 60)) % 1) * (len / turns);
     /* water: one pocket at the bottom between each pair of blades, its depth from the bucket's fill */
     if (!m.steep) {
       const depth = Math.min(1, m.fill * 1.6);
-      for (let x = phase - step; x < len; x += step) { const a = Math.max(0, x + step * 0.15), b = Math.min(len, x + step * 0.85); if (b <= a) continue; g.fillStyle = "rgba(110,180,240,.75)"; g.fillRect(a, R - 2 * R * depth * 0.5, b - a, 2 * R * depth * 0.5); }
+      for (let x = phase - step; x < len; x += step) { const a = Math.max(0, x + step * 0.15), b = Math.min(len, x + step * 0.85); if (b <= a) continue; g.fillStyle = "rgba(112,168,170,.85)"; g.fillRect(a, R - 2 * R * depth * 0.5, b - a, 2 * R * depth * 0.5); }
     }
-    g.strokeStyle = "#e8dcc0"; g.lineWidth = 2 * dpr;
+    g.strokeStyle = "#e0ad58"; g.lineWidth = 2.6 * dpr;
     for (let x = phase - step; x < len + step; x += step) { g.beginPath(); g.moveTo(Math.max(0, Math.min(len, x)), -R); g.lineTo(Math.max(0, Math.min(len, x + step * 0.5)), R); g.stroke(); }
     g.restore();
     g.fillStyle = "#e7ecf5"; g.font = `500 ${11 * dpr}px Outfit, system-ui, sans-serif`; g.textAlign = "left";
@@ -232,7 +232,7 @@
   /* ---------- trials and the comparison ---------- */
   function paintTrials() {
     const box = $("#ar-trials"), list = trials().slice().reverse(), b = bench();
-    if (!list.length) { box.replaceChildren(h("div.glass.ar-empty", null, h("p", null, "No trials yet. Change the screw or the balance, then record a trial; record a second to compare them."), h("div.ar-acts", null, h("button.btn.small", { type: "button", onclick: () => switchTab("screw") }, "The screw"), h("button.btn.small.quiet", { type: "button", onclick: () => switchTab("lever") }, "The balance")))); return; }
+    if (!list.length) { box.replaceChildren(h("div.glass.ar-empty", null, h("p", null, "Set the screw or the balance as you like and record it. Record a second one and the two are laid side by side here."), h("div.ar-acts", null, h("button.btn.small", { type: "button", onclick: () => switchTab("screw") }, "The screw"), h("button.btn.small.quiet", { type: "button", onclick: () => switchTab("lever") }, "The balance")))); return; }
     const picks = b.picks.filter((id) => list.some((t) => t.id === id));
     const A = trials().find((t) => t.id === picks[0]), B = trials().find((t) => t.id === picks[1]);
     const cmp = h("div.glass.ar-compare", { id: "ar-compare" });
@@ -289,6 +289,8 @@
   /* ---------- arriving ---------- */
   function route(first) {
     const hsh = location.hash;
+    if (/^#play=/.test(hsh)) { if (first) switchTab("screw", true); if (window.ARCHIMEDES.openPlay) window.ARCHIMEDES.openPlay(hsh.slice(6)); return; }   /* a model, full screen (shelf.js) */
+    if (!hsh) { if (first) switchTab("screw", true); return; }
     switchTab(hsh === "#balance" ? "lever" : hsh === "#trials" ? "trials" : "screw");
     if (hsh) { const el = tab === "trials" ? $("#ar-compare") || app : app; el.scrollIntoView({ block: "start", behavior: reduce() || first ? "auto" : "smooth" }); }
   }
@@ -303,6 +305,7 @@
       if (bar) bar.insertBefore(h("a.back.ar-room", { href: ref.href }, "The lifting mill"), bar.querySelector(".back"));
     }
   } catch (_) { /* no referrer */ }
-  window.ARCHIMEDES = { bench, trials, get view() { return current; } };
+  const setBench = (model, v) => { const b = bench(); b[model] = M.clamp(model, { ...b[model], ...v }); saveBench(b); if (current && current.model === model && current.canvas.isConnected) { syncControls(current, b[model]); update(current); } };
+  window.ARCHIMEDES = { models: M, bench, setBench, trials, switchTab, get view() { return current; } };
   route(true);
 })();

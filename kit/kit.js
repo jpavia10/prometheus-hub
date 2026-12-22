@@ -912,6 +912,10 @@
         var f0 = document.getElementById("field"); body.insertBefore(held, f0 || body.firstChild); body.classList.add("has-world");
         requestAnimationFrame(function () { requestAnimationFrame(function () { held.classList.add("on"); }); });
       }
+      /* a place (kit/place.js) is its painting: the still one is up as soon as it has arrived, and the living one takes over in its place */
+      if (!dive && body.hasAttribute("data-place")) {
+        held = el("div", "pk-world pk-flat"); held.setAttribute("aria-hidden", "true"); held.style.backgroundImage = 'url("' + url + '")'; body.insertBefore(held, body.firstChild); body.classList.add("has-world");
+      }
       var keepHeld = function () { if (held) held.classList.add("on"); else still(); };
       var s = document.createElement("script"); s.src = new URL("world.js", src).href;
       s.onload = function () {
@@ -965,18 +969,18 @@
     { name: "Atlas · Work & Pay", sub: "Paydays, pay stubs, time off & work dates", href: "../atlas/", k: "work pay payday paycheck stub salary pto vacation" },
     { name: "Aegis · Insurance & Cover", sub: "Policies, premiums, renewals, claims & warranties", href: "../aegis/", k: "insurance policy premium deductible claim warranty cover" },
     { name: "Calliope · Reading Room", sub: "Seventeen classics and your own texts, to read or hear", href: "../calliope/", k: "calliope reading read listen audiobook aloud classics frankenstein odyssey fables bedtime book books text bookmark passage library" },
-    { name: "Iris · Atelier", sub: "Compare versions with a wipe, provenance and decisions", href: "../iris/", k: "iris atelier compare version versions image render wipe provenance decision approve" },
-    { name: "Academia · Practice", sub: "Practise from cited passages; resume missed words", href: "../academia/", k: "academia practice practise study recall exercise lesson learn quiz memorise missed passage" },
-    { name: "Archimedes · Workshop", sub: "Working models: the screw and the balance; record and compare trials", href: "../archimedes/", k: "archimedes workshop experiment model physics screw water pump flow lever balance torque pivot fulcrum trial compare measure" },
-    { name: "Elysium · Retreat", sub: "A quiet view with sound and motion; nothing to do", href: "../elysium/", k: "elysium retreat rest relax calm quiet break view garden sound ambience rain water birds peaceful" },
-    { name: "Dionysia · Theatre", sub: "Your own videos in a program; resume where you left off", href: "../dionysia/", k: "dionysia theatre cinema film movie video clip program playlist watch resume screening" },
-    { name: "Orpheus · Music room", sub: "Your music in a queue; back to the track you chose", href: "../orpheus/", k: "orpheus music listen song audio mp3 queue playlist track play resume album" },
-    { name: "Aesthetica · Gallery", sub: "Your pictures as exhibitions; walk them full screen", href: "../aesthetica/", k: "aesthetica gallery exhibition art picture photo image slideshow walk curate label museum" },
-    { name: "Daedalus · Workshop", sub: "Devices and their service histories; no passwords", href: "../daedalus/", k: "daedalus workshop device devices router laptop phone printer serial warranty firmware update repair battery service history" },
+    { name: "Iris · Atelier", sub: "Two versions wiped on the easel; paint with a finger", href: "../iris/", k: "paint painting finger draw easel seasons iris atelier compare version versions image render wipe provenance decision approve" },
+    { name: "Academia · Practice", sub: "Something new in five minutes", href: "../academia/", k: "lesson stars constellation map knots spanish coins music elements capitals times tables kids academia practice practise study recall exercise lesson learn quiz memorise missed passage" },
+    { name: "Archimedes · Workshop", sub: "Twelve working models to play with", href: "../archimedes/", k: "pendulum pulley gears catapult moon float buoyancy waves clock crown science archimedes workshop experiment model physics screw water pump flow lever balance torque pivot fulcrum trial compare measure" },
+    { name: "Elysium · Retreat", sub: "Two minutes by the lamp, rain, or somewhere far away", href: "../elysium/", k: "elysium breathe breathing sleep meditation retreat rest relax calm quiet break view garden sound ambience rain water birds peaceful" },
+    { name: "Dionysia · Theatre", sub: "Films ready to watch, and your own videos", href: "../dionysia/", k: "buster keaton chaplin nosferatu apollo silent movie night kids cartoon dionysia theatre cinema film movie video clip program playlist watch resume screening" },
+    { name: "Orpheus · Music room", sub: "Play the harp, let it play, or your own music", href: "../orpheus/", k: "orpheus harp strings bach satie carol lullaby sleep music listen song audio mp3 queue playlist track play resume album" },
+    { name: "Aesthetica · Gallery", sub: "Walk through ten rooms of paintings", href: "../aesthetica/", k: "mosaic peacock paintings palette colours aesthetica gallery exhibition art picture photo image slideshow walk curate label museum" },
+    { name: "Daedalus · Workshop", sub: "Fix it now, keep it running, every device", href: "../daedalus/", k: "fix broken wifi slow phone charge printer smoke alarm breaker maintenance daedalus workshop device devices router laptop phone printer serial warranty firmware update repair battery service history" },
     { name: "Ambrosia · Kitchen", sub: "Recipes, scaled copies and a cooking mode", href: "../ambrosia/", k: "ambrosia kitchen recipe recipes cook cooking bake scale servings double halve timer steps ingredients" },
     { name: "Demeter · Garden", sub: "Beds, plantings and their dated care", href: "../demeter/", k: "demeter garden bed beds plant planting sow seed seedling water watering feed weed harvest vegetables herbs" },
     { name: "Artemis · Sanctuary", sub: "Companions and their private care timeline", href: "../artemis/", k: "artemis sanctuary pet pets dog cat horse animal companion walk vet vaccine medicine weight groom timeline" },
-    { name: "Chronicle · Life story", sub: "Private memories, dated, with their sources", href: "../chronicle/", k: "chronicle life story memory memories memoir write diary past decade year period source evidence remember" },
+    { name: "Chronicle · Life story", sub: "The people before you, your trips, your memories", href: "../chronicle/", k: "family ancestors trips photos on this day chronicle life story memory memories memoir write diary past decade year period source evidence remember" },
     { name: "Quartermaster · Supply & Runs", sub: "Household consumables runway, valley shopping runs & packs", href: "../quartermaster/", k: "quartermaster supply pantry water filter propane run pack" },
     { name: "Privacy · CA DROP", sub: "Data broker opt-out & digital footprint audit", href: "../privacy/", k: "privacy delete broker security" },
     { name: "Odyssey · Trips & Away", sub: "Pack lists, itineraries & Away mode", href: "../odyssey/", k: "travel trips away mode" },

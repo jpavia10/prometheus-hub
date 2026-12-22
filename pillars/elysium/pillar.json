@@ -6,8 +6,8 @@
   "route": "pillars/elysium/",
   "group": "mind",
   "hue": 276,
-  "mission": "Somewhere to be, not something to do: choose a quiet painted view, set how much it moves and what you hear (field recordings of water, birds, wind and rain), then hide everything else until a tap or a key. Keep a view with its motion and sound under a name to come back to. Nothing is scored, timed or counted.",
-  "signature": "The reflecting basin: still water under the lemon trees, a ring opening for each sound you chose.",
+  "mission": "A quiet place: rests of one minute to a whole night, led by the lamp's flame; field recordings of rain, water, wind and night to mix; and painted places that fill the screen with nothing else on it. Nothing is scored, timed against you or counted.",
+  "signature": "The painted oil lamp is lit: its flame leans from a finger, goes out with a tap, and rises and falls with your breath.",
   "owns": [
     "prometheus.elysium.prefs",
     "prometheus.elysium.places"
