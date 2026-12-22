@@ -1,0 +1,566 @@
+{
+ "pillar": "selling",
+ "taken": "2026-12-22T08:32:07Z",
+ "sets": {
+  "before": {
+   "commit": "7afb86631e8b67036d8b5bad56c9b04af5c31696",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.3,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Marketplace"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Marketplace \u00b7 Agora district \u00b7 shipping "
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "In the pipeline"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "The $20,000 Payoff \u2014 Draft Pipeline"
+       ],
+       [
+        "span.stat-k",
+        10,
+        "Still to go after this batch"
+       ],
+       [
+        "span",
+        11.5,
+        "$0"
+       ],
+       [
+        "span.mlt-state",
+        10.5,
+        "BLOCKED"
+       ],
+       [
+        "b",
+        11,
+        "Blocker"
+       ],
+       [
+        "label.f",
+        10.5,
+        "Ask Price"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Nothi"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Argus"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 3884
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.31,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Marketplace"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Marketplace \u00b7 Agora district \u00b7 shipping "
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "In the pipeline"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "The $20,000 Payoff \u2014 Draft Pipeline"
+       ],
+       [
+        "span.stat-k",
+        10,
+        "Still to go after this batch"
+       ],
+       [
+        "span",
+        11.5,
+        "$0"
+       ],
+       [
+        "span.mlt-state",
+        10.5,
+        "BLOCKED"
+       ],
+       [
+        "b",
+        11,
+        "Blocker"
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "Title"
+       ],
+       [
+        "label.f",
+        10.5,
+        "Batch"
+       ],
+       [
+        "button#s-copy-btn.btn.small",
+        12.5,
+        "Copy Listing Text"
+       ],
+       [
+        "button.btn.small",
+        12.5,
+        "Save supply"
+       ],
+       [
+        "span.stage.st-staged",
+        11,
+        "staged"
+       ],
+       [
+        "button.btn.quiet",
+        12.5,
+        "FB Copy"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Nothi"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Argus"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "input.pk-cp-range",
+        1172,
+        40,
+        "Listing sale price"
+       ],
+       [
+        "button#pk-tab-0.tab",
+        137,
+        40,
+        "$20,000 Payoff"
+       ],
+       [
+        "button#pk-tab-1.tab",
+        124,
+        40,
+        "Pipeline Totals"
+       ],
+       [
+        "button#pk-tab-2.tab",
+        181,
+        40,
+        "Predicted vs Actual D\u2026"
+       ],
+       [
+        "button#pk-tab-3.tab",
+        177,
+        40,
+        "7-Day Stale Relist Ra\u2026"
+       ],
+       [
+        "button#pk-tab-4.tab",
+        120,
+        40,
+        "Stage an Item"
+       ],
+       [
+        "button#pk-tab-5.tab",
+        189,
+        40,
+        "FB Marketplace \"Shipp\u2026"
+       ],
+       [
+        "button#pk-tab-6.tab",
+        159,
+        40,
+        "Batch Net Summary"
+       ],
+       [
+        "button#pk-tab-7.tab",
+        182,
+        40,
+        "Shipping Supplies Low\u2026"
+       ],
+       [
+        "button#pk-tab-8.tab",
+        146,
+        40,
+        "Inventory Pipeline"
+       ],
+       [
+        "button#pk-tab-9.tab",
+        185,
+        40,
+        "When an occasional se\u2026"
+       ],
+       [
+        "button#pk-tab-10.tab",
+        115,
+        40,
+        "Grading fees"
+       ],
+       [
+        "button#pk-tab-11.tab",
+        113,
+        40,
+        "Mailing coins"
+       ],
+       [
+        "button#pk-tab-12.tab",
+        152,
+        40,
+        "Selling bullion back"
+       ],
+       [
+        "button#pk-tab-13.tab",
+        168,
+        40,
+        "California sales tax\u2026"
+       ],
+       [
+        "button#pk-tab-14.tab",
+        180,
+        40,
+        "2026 shipping and sel\u2026"
+       ],
+       [
+        "button#pk-tab-15.tab",
+        175,
+        40,
+        "EBay's 2026 final val\u2026"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "button#s-copy-btn.btn.small",
+        124,
+        34,
+        "Copy Listing Text"
+       ],
+       [
+        "button.btn.small",
+        182,
+        34,
+        "Save supply"
+       ],
+       [
+        "button.btn.quiet",
+        75,
+        34,
+        "FB Copy"
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 33131
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "f578c5162e3c43942760a7909bf10afc8cc08ad9",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-box.png",
+      "phone-05-listed.png"
+     ],
+     "errors": [],
+     "load_s": 0.23,
+     "audit": {
+      "small": [
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Example Price:"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 4441
+     },
+     "floor": 4,
+     "chosen": {
+      "sel": "mxyg43xa5y4z6",
+      "kicker": "On hold \u00b7 MLT-002",
+      "title": "Before listing Motorcycle gear",
+      "go": "Write the listing text",
+      "also": "Stage another"
+     },
+     "staged": {
+      "sel": "mxyg4ci8hppzf",
+      "kicker": "To list \u00b7 the pipeline",
+      "title": "List Garmin Forerunner watch",
+      "go": "Write the listing text",
+      "also": "Mark it listed"
+     },
+     "totals_match": {
+      "predicted": 106
+     },
+     "listed": {
+      "stage": "listed",
+      "listedFor": 0
+     },
+     "after": {
+      "sel": "mxyg4ci8hppzf",
+      "kicker": "Listed today \u00b7 the pipeline",
+      "title": "Garmin Forerunner watch is listed",
+      "go": "Mark it sold",
+      "also": "Stage another"
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-box.png",
+      "desktop-05-listed.png"
+     ],
+     "errors": [],
+     "load_s": 0.26,
+     "audit": {
+      "small": [
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Example Price:"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ]
+      ],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        918,
+        40,
+        "Listing sale price"
+       ]
+      ],
+      "wide": 1440,
+      "high": 34254
+     },
+     "floor": 4,
+     "chosen": {
+      "sel": "mxyg4hetrexco",
+      "kicker": "On hold \u00b7 MLT-002",
+      "title": "Before listing Motorcycle gear",
+      "go": "Write the listing text",
+      "also": "Stage another"
+     },
+     "staged": {
+      "sel": "mxyg4p6qflret",
+      "kicker": "To list \u00b7 the pipeline",
+      "title": "List Garmin Forerunner watch",
+      "go": "Write the listing text",
+      "also": "Mark it listed"
+     },
+     "totals_match": {
+      "predicted": 106
+     },
+     "listed": {
+      "stage": "listed",
+      "listedFor": 0
+     },
+     "after": {
+      "sel": "mxyg4p6qflret",
+      "kicker": "Listed today \u00b7 the pipeline",
+      "title": "Garmin Forerunner watch is listed",
+      "go": "Mark it sold",
+      "also": "Stage another"
+     }
+    }
+   ]
+  }
+ }
+}
