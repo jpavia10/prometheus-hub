@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "gemini-batch3-20261222-0415",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/50970335427",
+   "before": {
+    "ref": "main",
+    "commit": "e1a6d5536c997440753952491ac0543839b3e651"
+   },
+   "after": {
+    "ref": "claude/gemini-batch-3",
+    "commit": "bad3ab2d0195680bd328410f4a4717c700ac3d65"
+   },
+   "taken": "2026-12-22T04:22:03Z"
+  },
+  {
    "label": "gemini-qm-coldopen-20261221-1207",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/50797074666",

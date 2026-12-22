@@ -1,0 +1,306 @@
+{
+ "label": "claude/gemini-batch-3",
+ "commit": "bad3ab2d0195680bd328410f4a4717c700ac3d65",
+ "taken": "2026-12-22T04:22:03Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "route": "hearth-cockpit",
+   "title": "hearth cockpit",
+   "path": "pillars/hearth/",
+   "device": "desktop",
+   "file": "hearth-cockpit-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "garage-cockpit",
+   "title": "garage cockpit",
+   "path": "pillars/garage/",
+   "device": "desktop",
+   "file": "garage-cockpit-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "quartermaster-cockpit",
+   "title": "quartermaster cockpit",
+   "path": "pillars/quartermaster/",
+   "device": "desktop",
+   "file": "quartermaster-cockpit-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "odyssey-cockpit",
+   "title": "odyssey cockpit",
+   "path": "pillars/odyssey/",
+   "device": "desktop",
+   "file": "odyssey-cockpit-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "forge-cockpit",
+   "title": "forge cockpit",
+   "path": "pillars/forge/",
+   "device": "desktop",
+   "file": "forge-cockpit-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "apollo-cockpit",
+   "title": "apollo cockpit",
+   "path": "pillars/apollo/",
+   "device": "desktop",
+   "file": "apollo-cockpit-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "observatory-cockpit",
+   "title": "observatory cockpit",
+   "path": "pillars/observatory/",
+   "device": "desktop",
+   "file": "observatory-cockpit-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "mythos-cockpit",
+   "title": "mythos cockpit",
+   "path": "pillars/mythos/",
+   "device": "desktop",
+   "file": "mythos-cockpit-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "selling-cockpit",
+   "title": "selling cockpit",
+   "path": "pillars/selling/",
+   "device": "desktop",
+   "file": "selling-cockpit-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "records-cockpit",
+   "title": "records cockpit",
+   "path": "pillars/records/",
+   "device": "desktop",
+   "file": "records-cockpit-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "privacy-cockpit",
+   "title": "privacy cockpit",
+   "path": "pillars/privacy/",
+   "device": "desktop",
+   "file": "privacy-cockpit-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "kin",
+   "title": "Kin",
+   "path": "pillars/kin/",
+   "device": "desktop",
+   "file": "kin-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "kin-album",
+   "title": "Kin album",
+   "path": "pillars/kin/album/",
+   "device": "desktop",
+   "file": "kin-album-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "kin-tree",
+   "title": "Kin tree",
+   "path": "pillars/kin/tree/",
+   "device": "desktop",
+   "file": "kin-tree-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "athenaeum",
+   "title": "Athenaeum",
+   "path": "pillars/athenaeum/",
+   "device": "desktop",
+   "file": "athenaeum-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "home",
+   "title": "Home",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "home-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "hearth-cockpit",
+   "title": "hearth cockpit",
+   "path": "pillars/hearth/",
+   "device": "phone",
+   "file": "hearth-cockpit-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "garage-cockpit",
+   "title": "garage cockpit",
+   "path": "pillars/garage/",
+   "device": "phone",
+   "file": "garage-cockpit-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "quartermaster-cockpit",
+   "title": "quartermaster cockpit",
+   "path": "pillars/quartermaster/",
+   "device": "phone",
+   "file": "quartermaster-cockpit-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "odyssey-cockpit",
+   "title": "odyssey cockpit",
+   "path": "pillars/odyssey/",
+   "device": "phone",
+   "file": "odyssey-cockpit-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "forge-cockpit",
+   "title": "forge cockpit",
+   "path": "pillars/forge/",
+   "device": "phone",
+   "file": "forge-cockpit-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "apollo-cockpit",
+   "title": "apollo cockpit",
+   "path": "pillars/apollo/",
+   "device": "phone",
+   "file": "apollo-cockpit-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "observatory-cockpit",
+   "title": "observatory cockpit",
+   "path": "pillars/observatory/",
+   "device": "phone",
+   "file": "observatory-cockpit-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "mythos-cockpit",
+   "title": "mythos cockpit",
+   "path": "pillars/mythos/",
+   "device": "phone",
+   "file": "mythos-cockpit-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "selling-cockpit",
+   "title": "selling cockpit",
+   "path": "pillars/selling/",
+   "device": "phone",
+   "file": "selling-cockpit-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "records-cockpit",
+   "title": "records cockpit",
+   "path": "pillars/records/",
+   "device": "phone",
+   "file": "records-cockpit-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "privacy-cockpit",
+   "title": "privacy cockpit",
+   "path": "pillars/privacy/",
+   "device": "phone",
+   "file": "privacy-cockpit-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "kin",
+   "title": "Kin",
+   "path": "pillars/kin/",
+   "device": "phone",
+   "file": "kin-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "kin-album",
+   "title": "Kin album",
+   "path": "pillars/kin/album/",
+   "device": "phone",
+   "file": "kin-album-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "kin-tree",
+   "title": "Kin tree",
+   "path": "pillars/kin/tree/",
+   "device": "phone",
+   "file": "kin-tree-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "athenaeum",
+   "title": "Athenaeum",
+   "path": "pillars/athenaeum/",
+   "device": "phone",
+   "file": "athenaeum-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "home",
+   "title": "Home",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "home-phone.png",
+   "ready": true,
+   "errors": []
+  }
+ ]
+}
