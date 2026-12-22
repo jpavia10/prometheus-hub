@@ -95,7 +95,7 @@
       const rail = !it.expiry ? "div.kv.plate" : it.expiry < day() ? "div.kv.plate.bad" : it.expiry <= PB_safe_add(day(), 90) ? "div.kv.plate.warn" : "div.kv.plate";
       $("#b-list").append(h(rail, null,
         h("span", null, `${it.name} `, h("span.qty", null, `×${it.qty || 1}`), " ", h("span.stat-s", null, `${it.category} · ${it.location || "bag"} · ${BASTION.fmtWeight((it.weightOz || 0) * (it.qty || 1))}`)),
-        h("span", null, h("span", { html: st }), " ", h("button.btn.quiet.small", {
+        h("span", null, h("span", { html: st }), " ", it.expiry ? h("button.btn.quiet.small", { type: "button", onclick: () => restock(it) }, "Restocked") : "", " ", h("button.btn.quiet.small", {
           type: "button",
           onclick: () => {
             const prev = S.list("items"); S.remove("items", it.id);
@@ -141,6 +141,29 @@
       $("#b-scen").append(box);
     }
   }
+
+  /* Restocked (22 Dec 2026): an item's date and count could not be changed once added, so a water rotation or a new first-aid kit
+     meant removing the item and adding it again, and an expired one stayed red on the list and on the shared calendar until then.
+     Restocked takes the new expiry and count in place and moves the calendar date with it. */
+  function restock(it) {
+    const dialog = h("dialog.b-dialog", { "aria-label": "Restocked" }), status = h("p.stat-s", { role: "status" });
+    const exp = h("input", { type: "date", name: "expiry", required: true }), qty = h("input", { type: "number", name: "qty", min: "1", value: String(it.qty || 1) });
+    const form = h("form.form", null, h("label.f", null, "New expiry", exp), h("label.f", null, "Count now", qty), h("button.btn", { type: "submit" }, "Save"), h("button.btn.quiet", { type: "button", onclick: () => dialog.close() }, "Cancel"));
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(exp.value)) { status.textContent = "Choose the new expiry date."; return; }
+      if (exp.value <= day()) { status.textContent = "That date has already passed: check the year."; return; }
+      const prev = { expiry: it.expiry || null, qty: it.qty || 1 };
+      S.update("items", it.id, { expiry: exp.value, qty: Math.max(1, +qty.value || 1), restocked: [...(Array.isArray(it.restocked) ? it.restocked : []), { was: prev.expiry, at: day() }].slice(-20) });
+      dialog.close(); paint();
+      toast(`Restocked: ${it.name} to ${exp.value}`, 6000, () => { S.update("items", it.id, prev); paint(); });
+    };
+    dialog.append(h("h2", null, "Restocked: " + it.name), h("p.stat-s", null, it.expiry ? `Was good to ${it.expiry}.` : ""), status, form);
+    document.body.append(dialog); dialog.addEventListener("close", () => dialog.remove(), { once: true }); dialog.showModal(); try { exp.focus(); } catch (_) {}
+  }
+  window.BASTION_APP = {
+    items: () => S.list("items"), checks: () => S.get("checks", {}), season: () => S.get("season", "winter"), restock: (id) => { const it = S.list("items").find((x) => x.id === id); if (it) restock(it); },
+  };
 
   $("#b-form").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;

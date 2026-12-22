@@ -13,11 +13,13 @@
   <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
   <link rel="preload" href="../../deck/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../art/worlds/world_bastion.webp" as="image">
   <link rel="stylesheet" href="../../kit/prometheus.css">
+  <link rel="stylesheet" href="../../kit/place.css">
   <link rel="stylesheet" href="app.css">
 </head>
-<body data-pillar="bastion">
-  <canvas id="field" aria-hidden="true"></canvas>
+<body data-pillar="bastion" data-place data-focus="0.52" data-band="0.42">
+  <script>if (innerWidth > innerHeight * 1.05) document.body.dataset.focus = "0.46";</script>
   <div class="veil" aria-hidden="true"></div>
   <div class="shell">
     <header class="bar">
@@ -27,11 +29,13 @@
       <a class="back" href="../../">Prometheus</a>
     </header>
     <section class="hero">
-      <p class="kicker">Bastion · mountain prep</p>
-      <h1>Packed, weighed, <em>in date</em>.</h1>
-      <p class="lede">The bugout and household readiness ledger: every item with its weight and expiry, scenario checklists with an honest readiness score, and a National Weather Service panel for the mountain. Expiries publish to the shared calendar before they lapse.</p>
+      <p class="kicker">Bastion · the gear room · Hearth District</p>
+      <h1>Packed, weighed and in date</h1>
+      <p class="lede">The go-bag on the wall glows by its weight, the lantern burns as bright as the 72-hour checklist is checked, and the cans light up for supplies near or past their date. Every item carries its weight and expiry, the expiries go on the shared calendar, and the weather service's forecast for the mountain is here.</p>
     </section>
     <section class="pk-stage" data-stage-slot aria-hidden="true"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <section class="place-now" data-place-now aria-label="Next"></section>
+    <section class="place-shelves" data-place-shelves aria-label="The shelves"></section>
     <div class="row-actions" style="margin:0 0 16px"><a class="btn" href="reserves/">Plan reserve requirements</a></div>
     <main id="app"></main>
     <footer class="foot">
@@ -48,6 +52,8 @@
   <script src="app.js"></script>
   <script src="../../kit/homestead-cockpit.js"></script>
   <script src="../../kit/stage.js"></script>
+  <script src="../../kit/place.js"></script>
+  <script src="room.js"></script>
   <script src="stage.js"></script>
   <script src="../../kit/refs.js"></script>
   <script src="research-r11.js"></script>
