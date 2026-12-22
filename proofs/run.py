@@ -1592,7 +1592,7 @@ with sync_playwright() as p:
     try:
         FORT = WORKFLOW_URL + "pillars/mythos/fort/?keep=1&hour=15.6"
         MINE = "() => window.__fort.W.towns.joseph.map((x) => [x.type, x.x, x.y, x.level, x.rotation].join()).sort()"
-        pf.goto(WORKFLOW_URL + "pillars/mythos/", wait_until="load"); ft["door"] = pf.evaluate("() => { const a = document.querySelector('a.my-fort[href="fort/"]'); return a ? a.getAttribute('href') : null; }")
+        pf.goto(WORKFLOW_URL + "pillars/mythos/", wait_until="load"); ft["door"] = pf.evaluate("() => { const a = document.querySelector('a.my-fort[href^=fort]'); return a ? a.getAttribute('href') : null; }")
         pf.goto(WORKFLOW_URL + "pillars/mythos/#fort", wait_until="load"); pf.wait_for_url("**/mythos/fort/**", timeout=15000); ft["hash"] = "/mythos/fort/" in pf.url
         pf.close(); pf = cf.new_page(); fort_page(pf)
         pf.goto(FORT, wait_until="load"); pf.wait_for_function("window.__fortReady === true", timeout=90000); pf.wait_for_timeout(500)
