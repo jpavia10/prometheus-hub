@@ -203,7 +203,7 @@
     /* each paper that needs you, with the two things you do about it right there: renew it (one tap, Undo) or open it */
     const stampFor = (c) => c.flag === "overdue" ? `${-c.days} day${c.days === -1 ? "" : "s"} overdue` : c.flag === "urgent" ? (c.days === 0 ? "School, today" : `School, ${c.days} day${c.days === 1 ? "" : "s"}`) : c.days === 0 ? "Due today" : `In ${c.days} day${c.days === 1 ? "" : "s"}`;
     const al = $("#r-alerts"); al.replaceChildren();
-    if (!alerts.length) al.append(h("p.empty", null, docs.length ? "Nothing is overdue or due in the next 30 days." : "Nothing filed yet. File a paper with the date that matters and it shows here when it comes close."));
+    if (!alerts.length) al.append(h("div.r-clear", null, h("p", null, docs.length ? "Nothing is overdue or due in the next 30 days." : "Nothing filed yet. File a paper with the date that matters and it shows here when it comes close."), h("button.btn.quiet", { type: "button", onclick: () => { const f = $("#r-form"); if (PK.reveal) PK.reveal(f); setTimeout(() => { try { f.elements.title.focus({ preventScroll: true }); } catch (_) {} }, 450); } }, "File a paper")));
     for (const { d, c } of alerts.sort((a, b) => a.c.days - b.c.days)) al.append(h("div.docket-row.f-" + c.flag, null,
       h("span.stamp." + (c.flag === "soon" ? "warn" : "bad"), null, stampFor(c)),
       h("span.docket-main", null, h("b", null, d.title), d.where ? h("span.docket-where", null, " · " + d.where) : ""),
@@ -454,10 +454,10 @@
         return `<div class="kv"><span><b>${esc(p.title)}</b> · expires ${esc(p.expires)}<br><span class="stat-s">Six months of validity left until ${safe180}</span></span><span class="${cls}">${st}</span></div>`;
       });
       const R = getRecordsMath(), shred = docs.filter((d) => R && R.shredStatus && R.shredStatus(d, day()).canShred);
-      sec.innerHTML = `<h2>Passport validity &amp; papers past their keep date</h2>
+      sec.innerHTML = `<h2>Passports</h2>
         <p class="stat-s">Many countries ask for a passport valid six months past the trip, and Schengen countries for three months past the day you leave, so the date that matters comes before the printed one.</p>
-        ${rows.join("") || '<p class="stat-s">Register a document with Passport in its title and its expiry as the due date, and its six-month mark shows here.</p>'}
-        <div class="kv" style="margin-top:6px"><span>Papers past their keep-for date (check before you shred them)</span><b>${shred.length}</b></div>`;
+        ${rows.join("") || '<p class="stat-s">File your passport with the day it runs out as the date that matters, and its six-month mark shows here.</p>'}
+        ${shred.length ? `<div class="kv" style="margin-top:6px"><span>Papers past their keep-for date (check before you shred them)</span><b>${shred.length}</b></div>` : ""}`;
     }
     upd();
     window.addEventListener("pk:store", upd);

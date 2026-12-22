@@ -79,6 +79,10 @@
     },
     draw(g, S) {
       const X = read(), t = S.t, top = shown(X), pc = scr(S, PAGE_C);
+      /* on a phone the paper's name sits on a tag over the page; the drawer names it would cover step aside for it */
+      const pq0 = PAGE.map((p) => scr(S, p)), pw0 = Math.hypot(pq0[1][0] - pq0[0][0], pq0[1][1] - pq0[0][1]);
+      let tagBox = null;
+      if (top && pw0 < 110) { g.save(); g.font = `600 13px ${SANS}`; const w = Math.min(S.w - 16, g.measureText(`${top.d.title} · ${when(top.c)}`).width + 20); g.restore(); const x = clamp(pc[0] - w / 2, 8, S.w - w - 8), y = Math.min(pq0[0][1], pq0[1][1]) - 40; tagBox = [x - 4, y - 8, x + w + 4, y + 36]; }
       /* the threads: light runs from a drawer that holds something pressing to the page */
       DRAWERS.forEach((dr, i) => {
         const f = X.worst(dr.cat), hot = f === "overdue" || f === "urgent" || f === "soon", on = sel === dr.cat; if (!hot && !on) return;
@@ -103,7 +107,8 @@
         const lab = n ? `${dr.cat} · ${n}` : dr.cat;
         g.save(); g.globalAlpha = S.fade; g.font = `${on ? 600 : 500} 13px ${SANS}`; const w = g.measureText(lab).width + 16, hgt = 24;
         const x = clamp(dr.side < 0 ? Math.max(q[1][0], q[2][0]) + 6 : Math.min(q[0][0], q[3][0]) - w - 6, 4, S.w - w - 4), y = cy - hgt / 2;
-        if (!covered(S, x, y, w, hgt)) { g.fillStyle = on ? "rgba(40,30,14,.9)" : "rgba(6,10,18,.74)"; g.beginPath(); g.roundRect(x, y, w, hgt, 12); g.fill(); g.fillStyle = n ? `rgb(${c.join(",")})` : "#aab3c6"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, y + hgt / 2 + 0.5); }
+        const underTag = tagBox && x < tagBox[2] && x + w > tagBox[0] && y < tagBox[3] && y + hgt > tagBox[1];
+        if (!covered(S, x, y, w, hgt) && !underTag) { g.fillStyle = on ? "rgba(40,30,14,.9)" : "rgba(6,10,18,.74)"; g.beginPath(); g.roundRect(x, y, w, hgt, 12); g.fill(); g.fillStyle = n ? `rgb(${c.join(",")})` : "#aab3c6"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, y + hgt / 2 + 0.5); }
         g.restore();
       });
       /* the page: it lifts and glows in the colour of the paper on it, and carries that paper's name */
