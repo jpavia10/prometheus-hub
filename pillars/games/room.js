@@ -26,7 +26,7 @@
   const ORDER = { playing: 0, preloaded: 1, wishlist: 2, finished: 3, unknown: 4, dropped: 5 };
   const take = (g) => (g && g.hisTake && !g.takePrivate ? g.hisTake : null);   // a remark you kept to yourself stays inside its journal
   const last = (g) => (g && window.LudusTitleDesk && LudusTitleDesk.latest ? LudusTitleDesk.latest(g.title) : null);
-  const lastLine = (e) => { const n = String(e.note || ""); return `Last entry, ${LudusTitleDesk.when(e.at) || "earlier"}: “${n.length > 120 ? n.slice(0, 120).replace(/\s*\S*$/, "") + "…" : n}”`; };
+  const lastLine = (e) => { const n = String(e.note || ""); return `Last entry, ${(LudusTitleDesk.when(e.at) || "earlier").replace(/^Today$/, "today")}: “${n.length > 120 ? n.slice(0, 120).replace(/\s*\S*$/, "") + "…" : n}”`; };
   const lib = () => L.games().sort((a, b) => (ORDER[a.status] ?? 9) - (ORDER[b.status] ?? 9) || (b.mentions || 0) - (a.mentions || 0));
   let first = 0, sel = null, swipe = 0, dragging = false, PL = null, since = -9;
   const onCab = (i) => { const l = lib(); return l.length ? l[(((first + i) % l.length) + l.length) % l.length] : null; };
