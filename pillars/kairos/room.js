@@ -132,10 +132,17 @@
     ["all", "Every deadline", "From every pillar, nearest first", "t-due", "#k-all", "M-30 -24h60 M-30 -8h60 M-30 8h60 M-30 24h40"],
     ["add", "Add an event", "Title, date, time", "t-add", "#k-form", "M-30 -24h60v52h-60z M0 -8v24 M-12 4h24"],
   ];
+  /* the sourced reference panels this pillar carries (kit/refs.js), each one tap away: real things to open on a fresh device */
+  function refShelf() {
+    const L = (window.PK_REFS_LIST || []).filter((r) => r.el && r.el.isConnected);
+    return L.length ? { id: "refs", title: "Worth knowing", note: "Sourced: every line with the page it came from", shape: "square", items: L.map((r, i) => ({ id: r.id || "r" + i, title: r.title, sub: `${r.n} sourced line${r.n === 1 ? "" : "s"}${r.intro ? " · " + r.intro : ""}`, art: { sig: "ref" + (r.id || i) + r.n, draw: (g, w, ht) => { const bg = g.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, "#1b1e2a"); bg.addColorStop(1, "#07080d"); g.fillStyle = bg; g.fillRect(0, 0, w, ht); g.strokeStyle = "#f4d494"; g.lineWidth = Math.max(2, w / 46); g.lineCap = "round"; const x0 = w * 0.3, x1 = w * 0.7; for (let k = 0; k < 4; k++) { const y = ht * (0.32 + k * 0.12); g.globalAlpha = k ? 0.55 : 1; g.beginPath(); g.moveTo(x0, y); g.lineTo(k ? x1 - (k % 2) * w * 0.12 : x1, y); g.stroke(); } g.globalAlpha = 1; } }, open: () => { if (PK.reveal) PK.reveal(r.el); else r.el.scrollIntoView({ block: "start" }); } })) } : null;
+  }
+  addEventListener("pk:refs", () => { clearTimeout(refShelf.t); refShelf.t = setTimeout(() => { try { if (typeof PL !== "undefined" && PL && PL.refresh) PL.refresh(); } catch (_) {} }, 120); });
   function shelves() {
     const Y = year(), soon = Y.ahead.filter(mine).slice(0, 12);
     return [
       soon.length ? { id: "soon", title: "Coming up", note: "From every pillar and your own calendar", shape: "square", items: soon.map((r) => ({ id: String(r.id || r.ref || r.title + r.date), title: r.title, sub: when(K.diffDays(Y.t, r.date)), art: { sig: "d" + r.date + (r.id || r.title), draw: (g, w, ht) => dayCard(g, w, ht, r) }, open: () => { selRow = r; selMonth = +r.date.slice(5, 7) - 1; if (PL) PL.refresh(); scrollTo({ top: 0, behavior: "smooth" }); } })) } : null,
+      refShelf(),
       { id: "tools", title: "The clock's tools", shape: "square", items: TOOLS.map(([id, t, s, tab, q, d]) => ({ id, title: t, sub: s, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => reveal(tab, q) })) },
     ];
   }
