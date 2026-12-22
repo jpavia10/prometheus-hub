@@ -138,57 +138,87 @@ const noteOf = (i) => (/^Example note\b/.test(String(i.body || "")) ? "" : Strin
 const kw = (t) => String(t || "").replace(/^Example note\.?\s*/, "");
 function save(msg) { S.set("ideas", all); if (msg) toast(msg); }
 function reason(e) { const p = []; if (e.linked) p.push("linked by you"); if (e.tags.length) p.push("shares " + e.tags.map(nice).join(", ")); if (e.terms.length) p.push("both speak of " + e.terms.slice(0, 3).join(", ")); return p.join(" · "); }
+/* An idea, opened (22 Dec 2026, the second room): a page to read, not a dashboard. The words first; then where it stands and what you
+   can do today (write more, mark it built, link it); then what it became, newest first, down to the spark; what it connects to; and
+   everything else under one closed "More". Every tool it had is still here. Each change comes with Undo. */
+const LIB_STOP = new Set("a an the and or of to for in on with as by from your you that this it its is be ai".split(" "));
+const libNorm = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/s\b/g, "");
+const libWords = (t) => new Set(libNorm(t).split(" ").filter((w) => w.length > 2 && !LIB_STOP.has(w)));
+/** The library entry written about the same idea, when one plainly is (shared tags and shared title words); never a guess. */
+function companion(i) {
+  const C = window.ATHENAEUM_CURATED || [], vt = new Set((i.tags || []).map(libNorm)), vw = libWords(i.title); let best = null, bs = 0;
+  for (const c of C) { const st = (c.tags || []).map(libNorm).filter((t) => vt.has(t)).length, cw = libWords(c.title), sw = [...vw].filter((w) => cw.has(w)).length; if (!st || !sw) continue; const s = st * 2 + sw; if (s > bs) { bs = s; best = c; } }
+  return bs >= 6 && best && !/\b(his|he|him)\b/i.test(best.summary || "") ? best : null;
+}
+const STAND = [["live", "Still thinking"], ["parked", "Set aside"], ["done", "Built"]];
+const snapshot = () => JSON.stringify(S.list("ideas"));
+function restore(snap, msg, then) { S.set("ideas", JSON.parse(snap)); rebuild(); if (msg) toast(msg); if (then) then(); }
 function codex(k) {
   const i = live[k], g = groups.list[groups.of[k]] || { name: "", index: 0 }, pv = provenance(i), res = VAULT.pickResurface(all, TODAY, 99).some((x) => x.id === i.id);
   const rel = edges.filter((e) => e.a === k || e.b === k).slice(0, 5), men = mentions(i, PILLARS), others = live.filter((o) => o.id !== i.id && !(i.links || []).includes(o.id));
-  const ta = h("textarea", { rows: "2", maxlength: "2000", placeholder: "What did it become?", "aria-label": "A refinement" }), pick = h("select", { "aria-label": "Another idea" }, ...others.map((o) => h("option", { value: o.id }, short(o.title))));
-  // "This changes my mind" (11 Dec 2026): a change of position is the owner's own record, never inferred from a later refinement
+  const reopen = () => { const k2 = live.findIndex((x) => x.id === i.id); if (k2 >= 0) showIdea(k2, true); };
+  const ta = h("textarea", { rows: "3", maxlength: "2000", placeholder: "What is it now? A line is enough.", "aria-label": "Write more about this idea" }), pick = h("select", { "aria-label": "Another idea" }, ...others.map((o) => h("option", { value: o.id }, short(o.title))));
+  // "This changes my mind" (11 Dec 2026): a change of position is your own record, never inferred from a later refinement
   const turn = h("input", { type: "checkbox", "aria-label": "This changes my mind" });
   const add = () => {
     const t = ta.value.trim(); if (!t) return ta.focus();
     if (!permitted()) return toast("Unlock Prometheus to save.");
-    const changed = turn.checked;
-    try { appendIdea(S,knowledge(),i,t,changed,TODAY); }
-    catch(e) { toast(e.message); ta.focus(); return; }
-    emit("idea.refined", i.id, i.title); rebuild(); const k2 = live.findIndex((x) => x.id === i.id); sky.ignite(k2); blip(); showIdea(k2, true); toast(changed ? "Kept as a change of mind. What you thought before stays as it was." : "Appended. Nothing above it changed."); };
+    const changed = turn.checked, snap = snapshot();
+    try { appendIdea(S, knowledge(), i, t, changed, TODAY); }
+    catch (e) { toast(e.message); ta.focus(); return; }
+    emit("idea.refined", i.id, i.title); rebuild(); const k2 = live.findIndex((x) => x.id === i.id); sky.ignite(k2); blip(); showIdea(k2, true);
+    toast(changed ? "Kept as a change of mind, dated today. What you thought before stays as it was." : "Kept, dated today. A new moon for this star.", 9000, () => restore(snap, "Taken back. The idea is as it was.", reopen)); };
   const whoSaid = (c) => { const r = refinementBy(i, c); return r === "you" ? (c.kind === "position-change" ? "you changed your mind" : "you") : r === "ai" ? "proposed by " + author(c.by).label : "from the import"; };
+  const isKw = (t) => /^Example note\b/.test(String(t || ""));
   const chainDates = (i.chain || []).map((c) => c.date).filter(Boolean).sort(), lastD = chainDates.length ? chainDates[chainDates.length - 1] : i.created,
     threadDays = Math.max(0, Math.round((new Date(String(lastD).slice(0, 10) + "T12:00:00") - new Date(String(i.created).slice(0, 10) + "T12:00:00")) / 864e5));
-  const thread = h("p.ath-thread", null, i.chain.length ? `Thread · ${fmt(i.created)} → ${fmt(lastD)} · ${plural(i.chain.length, "refinement")} · ${threadDays <= 1 ? "a single day" : plural(threadDays, "day")}` : `Kept ${fmt(i.created)} · the thread starts here`);
-  return h("article.ath-codex", { style: `--c:${css(PAL[g.index % PAL.length])}` },
-    h("p.ath-eyebrow", null, h("span.ath-chip.c", null, h("i"), g.name), h("span", null, "Sparked " + fmt(i.created))),
+  const thread = h("p.ath-thread", null, i.chain.length ? `${fmt(i.created)} to ${fmt(lastD)} · ${plural(i.chain.length, "refinement")} · ${threadDays <= 1 ? "a single day" : plural(threadDays, "day")}` : `Kept ${fmt(i.created)} · this is where it starts`);
+  /* the words: what you wrote, else your latest line, else the library's page on it; the import's key words are labelled as such */
+  const mine = (i.chain || []).filter((c) => refinementBy(i, c) === "you" && !isKw(c.text)).pop(), lib = !noteOf(i) && !mine ? companion(i) : null;
+  const words = noteOf(i) ? [h("p.ath-text", null, i.body)] : [
+    mine ? h("div.ath-lead", null, h("p", null, mine.text), h("small", null, `Your latest words, ${fmt(mine.date)}`)) : null,
+    lib ? h("div.ath-lead", null, h("p", null, lib.summary), h("small", null, `From your library, “${lib.title}” · ${lib.source}${lib.date ? ", " + fmt(lib.date) : ""}`)) : null,
+    h("p.ath-text.ath-kw", null, h("em", null, mine || lib ? "Key words kept from your conversations: " : "Only key words were kept from your conversations: "), kw(i.body))];
+  const nextLine = lib && lib.next && !/\b(his|he|him)\b/i.test(lib.next) ? h("p.ath-nextstep", null, h("b", null, "A next step from your library: "), lib.next) : null;
+  /* where it stands: one tap, with Undo */
+  const cur = i.status === "merged" ? "merged" : STAND.some(([v]) => v === i.status) ? i.status : "live";
+  const setStand = (v) => { if (v === cur) return; if (!permitted()) return toast("Unlock Prometheus to save."); const snap = snapshot(), l = S.list("ideas"), x = l.find((r) => r.id === i.id); if (!x) return; x.status = v; S.set("ideas", l); rebuild(); reopen(); blip();
+    toast(v === "done" ? "Marked built. It shows as built in your library." : v === "parked" ? "Set aside. It stays in the sky." : "Back to still thinking.", 9000, () => restore(snap, "Taken back.", reopen)); };
+  const stand = h("div.ath-stand", { role: "group", "aria-label": "Where this idea stands" }, ...STAND.map(([v, label]) => h("button" + (v === cur ? ".on" : ""), { type: "button", "aria-pressed": String(v === cur), onclick: () => setStand(v) }, label)), cur === "merged" ? h("button.on", { type: "button", "aria-pressed": "true", disabled: true }, "Merged") : null);
+  const link = () => { if (!pick.value) return; if (!permitted()) return toast("Unlock Prometheus to save."); const snap = snapshot(), l = S.list("ideas"), x = l.find((r) => r.id === i.id); if (!x) return; (x.links = x.links || []).push(pick.value); S.set("ideas", l); rebuild(); reopen(); toast("Linked. The sky moved to match.", 9000, () => restore(snap, "Unlinked.", reopen)); };
+  const write = h("li.next", null, h("time", null, "Today"), h("div.ath-add", null, ta, h("button.btn.small", { type: "button", onclick: add }, "Keep it")), h("label.ath-turnbox", null, turn, h("span", null, "This changes my mind")), h("small", null, "Dated today. Nothing above it is ever rewritten."));
+  const steps = i.chain.map((c) => { const r = refinementBy(i, c); return h("li" + (r === "you" ? ".you" : r === "ai" ? ".ai" : "") + (r === "you" && c.kind === "position-change" ? ".turn" : ""), null, h("time", null, fmt(c.date), h("em", null, whoSaid(c))), isKw(c.text) ? h("p.ath-kw", null, h("em", null, "Key words: "), kw(c.text)) : h("p", null, c.text)); }).reverse();
+  const SHOW = 3; steps.forEach((li, n) => { if (n >= SHOW) li.classList.add("ath-old"); });
+  const spine = h("ol.ath-spine.newest", null, write, ...steps, h("li.spark" + (steps.length > SHOW ? ".ath-old" : ""), null, h("time", null, fmt(i.created)), h("p", null, "The spark, as it was first kept.")));
+  const earlier = steps.length > SHOW ? h("button.ath-earlier", { type: "button", onclick: (e) => { spine.classList.add("all"); e.currentTarget.remove(); } }, (steps.length - SHOW === 0 ? "Show the spark" : `Show ${plural(steps.length - SHOW, "earlier refinement")} and the spark`)) : null;
+  return h("article.ath-codex.ath-read", { style: `--c:${css(PAL[g.index % PAL.length])}` },
+    h("p.ath-eyebrow", null, h("span.ath-group", null, h("i"), g.name), h("span", null, "Sparked " + fmt(i.created))),
     h("h2", { tabindex: "-1" }, i.title),
-    h("div.ath-meta", null, i.strength ? h("span.ath-meter", { title: "Scored when it was imported" }, h("i", { style: `width:${Math.max(4, Math.min(100, i.strength))}%` }), h("b", null, `Strength ${i.strength}`)) : null,
-      h("span.ath-pv." + pv.kind, null, pv.kind === "typed" ? "Typed by you" : pv.kind === "ai" ? "Proposed by " + ((author(i.by) || {}).label || "an AI") : "Imported"), h("span.ath-pv", null, plural(i.chain.length, "refinement"))),
-    noteOf(i) ? h("p.ath-text", null, i.body) : h("p.ath-text.ath-kw", null, h("em", null, "Keywords from the import: "), kw(i.body)),   /* the idea's own words, as stored; the example set's placeholder notes are keyword lists and say so (22 Dec 2026) */
-    (i.tags || []).length ? h("div.ath-tags", null, ...i.tags.map((t) => h("button.ath-tag", { type: "button", onclick: () => { closeRecord(); openFind("\"" + t + "\""); } }, nice(t)))) : null,
-    h("section", null, h("h3", null, "Lineage"), thread,
-      h("ol.ath-spine", null, h("li.spark", null, h("time", null, fmt(i.created)), h("p", null, "The spark, as it was first kept.")),
-        ...i.chain.map((c) => { const r = refinementBy(i, c); return h("li" + (r === "you" ? ".you" : r === "ai" ? ".ai" : "") + (r === "you" && c.kind === "position-change" ? ".turn" : ""), null, h("time", null, fmt(c.date), h("em", null, whoSaid(c))), /^Example note\b/.test(String(c.text || "")) ? h("p.ath-kw", null, h("em", null, "Keywords from the import: "), kw(c.text)) : h("p", null, c.text)); }),
-        h("li.next", null, h("div.ath-add", null, ta, h("button.btn.small", { type: "button", onclick: add }, "Append")), h("label.ath-turnbox", null, turn, h("span", null, "This changes my mind")), h("small", null, "Added with today's date. Nothing above is ever rewritten, a change of mind included.")))),
+    h("div.ath-meta", null, h("span.ath-pv." + pv.kind, null, pv.kind === "typed" ? "Typed by you" : pv.kind === "ai" ? "Proposed by " + ((author(i.by) || {}).label || "an AI") : "Imported"), h("span.ath-pv", null, plural(i.chain.length, "refinement")),
+      i.strength ? h("span.ath-meter", { title: "How strong it looked when it came in" }, h("i", { style: `width:${Math.max(4, Math.min(100, i.strength))}%` }), h("b", null, `Strength ${i.strength}`)) : null),
+    ...words, nextLine,
+    h("section.ath-now", null, h("h3", null, "Where it stands"), stand),
+    h("section", null, h("h3", null, "What it became"), thread, spine, earlier),
     rel.length ? h("section", null, h("h3", null, "Connected"), h("div.ath-rel", null, ...rel.map((e) => { const o = e.a === k ? e.b : e.a; return h("button", { type: "button", style: `--c:${css(nodes[o].color)};--w:${Math.round(Math.min(1, e.w * 1.8) * 100)}%`, onclick: () => go("idea/" + encodeURIComponent(live[o].id), true) }, h("i"), h("span", null, h("b", null, live[o].title), h("small", null, reason(e))), h("u")); }))) : null,
-    others.length ? h("section", null, h("h3", null, "Link it yourself"), h("div.ath-add", null, pick, h("button.btn.quiet.small", { type: "button", onclick: () => { if (!pick.value) return; (i.links = i.links || []).push(pick.value); save(); rebuild(); showIdea(live.findIndex((x) => x.id === i.id), true); toast("Linked. The sky moved to match."); } }, "Link"))) : null,
-    men.length ? h("section", null, h("h3", null, "Names these pillars"), h("div.ath-tags", null, ...men.map((p) => h("a.ath-tag.go", { href: p.ext ? p.route : "../../" + p.route }, p.name + " →")))) : null,
-    chron.length && /\bhistor/i.test([i.title, i.body, ...(i.tags || [])].join(" ")) ? h("section", null, h("h3", null, "In the same sky"), h("button.ath-jump", { type: "button", onclick: () => go("chronicle", true) }, h("b", null, "The Chronicle"), h("span", null, `${chron.length} moments of cause and consequence, ${chron[0].short} to ${chron[chron.length - 1].short} →`))) : null,
-    h("section", null, h("h3", null, "Route to Pillar"), h("div.ath-tags", null,
-      ...[["foundry", "Foundry"], ["observatory", "Observatory"], ["forge", "Forge"], ["hearth", "Hearth"], ["bastion", "Bastion"]].map(([pillar, label]) =>
-        h("button.ath-tag.go", {
-          type: "button",
-          onclick: () => {
+    h("details.ath-more", null, h("summary", null, h("span", null, "More"), h("small", null, "Link it, tags, other places, where it came from")),
+      others.length ? h("section", null, h("h3", null, "Link it to another idea"), h("div.ath-add", null, pick, h("button.btn.quiet.small", { type: "button", onclick: link }, "Link"))) : null,
+      (i.tags || []).length ? h("section", null, h("h3", null, "Tags"), h("div.ath-tags", null, ...i.tags.map((t) => h("button.ath-tag", { type: "button", onclick: () => { closeRecord(); openFind("\"" + t + "\""); } }, nice(t))))) : null,
+      men.length ? h("section", null, h("h3", null, "Places it names"), h("div.ath-tags", null, ...men.map((p) => h("a.ath-tag.go", { href: p.ext ? p.route : "../../" + p.route }, p.name + " →")))) : null,
+      chron.length && /\bhistor/i.test([i.title, i.body, ...(i.tags || [])].join(" ")) ? h("section", null, h("h3", null, "In the same sky"), h("button.ath-jump", { type: "button", onclick: () => go("chronicle", true) }, h("b", null, "The Chronicle"), h("span", null, `${chron.length} moments of cause and consequence, ${chron[0].short} to ${chron[chron.length - 1].short} →`))) : null,
+      h("section", null, h("h3", null, "Take it to another place"), h("div.ath-tags", null,
+        ...[["foundry", "Foundry"], ["observatory", "Observatory"], ["forge", "Forge"], ["hearth", "Hearth"], ["bastion", "Bastion"]].map(([pillar, label]) =>
+          h("button.ath-tag.go", { type: "button", onclick: () => {
             try { sessionStorage.setItem("prometheus.handoff", JSON.stringify({ pillar, title: i.title, text: i.body, ideaId: i.id })); } catch (e) { /* storage optional */ }
-            emit("idea.routed", i.id, `${i.title} → ${label}`);
-            location.href = `../${pillar}/`;
-          }
-        }, label + " →")))),
-    h("section", null, h("h3", null, "In the Library"), h("button.ath-jump", { type: "button", onclick: () => go("library/" + encodeURIComponent(i.id), true) }, h("b", null, "Open in the Library"), h("span", null, "Its theme, status, next step and related ideas, beside everything else."))),
-    h("section.ath-prov", null, h("h3", null, "Where this comes from"), h("p", null, pv.label + "."), pv.kind === "imported" ? h("p", null, "The words above are a summary made from your conversations, not text you typed here. Refinements you append are marked as yours.") : null, h("p", null, "Kept in this browser only.")),
+            emit("idea.routed", i.id, `${i.title} → ${label}`); location.href = `../${pillar}/`; } }, label + " →")))),
+      h("section", null, h("h3", null, "In the Library"), h("button.ath-jump", { type: "button", onclick: () => go("library/" + encodeURIComponent(i.id), true) }, h("b", null, "Open in the Library"), h("span", null, "Its theme, status, next step and related ideas, beside everything else."))),
+      h("section.ath-prov", null, h("h3", null, "Where this comes from"), h("p", null, pv.label + "."), pv.kind === "imported" ? h("p", null, "The words above are a summary made from your conversations, not text you typed here. What you add is marked as yours.") : null, h("p", null, "Kept in this browser only."))),
     h("div.ath-actions", null,
-      res ? h("button.btn.quiet.small", { type: "button", onclick: () => { i.lastResurfaced = TODAY; save("Seen. It will come back in 30 days."); paintChrome(); showIdea(k, true); } }, "Seen · resurface later") : null,
+      res ? h("button.btn.quiet.small", { type: "button", onclick: () => { const snap = snapshot(); i.lastResurfaced = TODAY; save(); paintChrome(); showIdea(k, true); toast("Seen. It will come back in 30 days.", 9000, () => restore(snap, "Taken back.", reopen)); } }, "Seen · resurface later") : null,
       h("button.btn.quiet.small", { type: "button", onclick: () => { i.archived = true; save(); emit("idea.archived", i.id, i.title); closeRecord(); rebuild(); const id = i.id; toast("Archived. Still in the Index.", 7000, () => { all = S.list("ideas"); const back = all.find((x) => x.id === id); if (back) { back.archived = false; save(); rebuild(); } }); } }, "Archive")));
 }
-function showIdea(k, keep) {
+function showIdea(k, keep, to) {
   if (!live[k]) return; if (st.t < 1 && nodes[k].born > st.t) { stop(); setT(1); }
-  st.sel = { kind: "idea", id: live[k].id }; remember(live[k].id); if (st.mode === "sky") sky.focus("idea", k); openSheet("idea", codex(k), keep ? st.snap : sheetEl.hidden ? "half" : st.snap); if (!keep) tick();
+  st.sel = { kind: "idea", id: live[k].id }; remember(live[k].id); if (st.mode === "sky") sky.focus("idea", k); openSheet("idea", codex(k), to || (keep ? st.snap : sheetEl.hidden ? "half" : st.snap)); if (!keep) tick();
 }
 
 /* ---- the chronicle ---- */
@@ -235,18 +265,22 @@ async function loadChronicle() {
 /* ---- capture ---- */
 function capture() {
   const tally = new Map(); for (const i of live) for (const t0 of i.tags || []) { const t = String(t0).trim().toLowerCase().replace(/\s+/g, "-"); if (t) tally.set(t, (tally.get(t) || 0) + 1); }   // "AI" and "ai" are one tag (Muse, 12 Dec 2026: + AI showed twice)
-  const title = h("input", { name: "title", required: true, maxlength: "120", placeholder: "Name it", "aria-label": "Title" }), body = h("textarea", { name: "body", required: true, maxlength: "2000", rows: "5", placeholder: "The idea, in your words", "aria-label": "The idea" }), tags = h("input", { name: "tags", maxlength: "120", placeholder: "tags, separated by commas", "aria-label": "Tags" }), why = h("input", { name: "why", maxlength: "240", placeholder: "Why it matters (optional)", "aria-label": "Why it matters" }), status = h("select", { name: "status", "aria-label": "Status" }, ...["live", "parked", "merged", "done"].map((x) => h("option", null, x)));
+  const title = h("input", { name: "title", required: true, maxlength: "120", placeholder: "Name it", "aria-label": "Title" }), body = h("textarea", { name: "body", required: true, maxlength: "2000", rows: "5", placeholder: "The idea, in your words", "aria-label": "The idea" }), tags = h("input", { name: "tags", maxlength: "120", placeholder: "tags, separated by commas", "aria-label": "Tags" }), why = h("input", { name: "why", maxlength: "240", placeholder: "Why it matters (optional)", "aria-label": "Why it matters" }), status = h("select", { name: "status", "aria-label": "Status" }, ...[["live", "Still thinking"], ["parked", "Set aside"], ["merged", "Merged into another"], ["done", "Built"]].map(([v, x]) => h("option", { value: v }, x)));
   try { const hand = JSON.parse(sessionStorage.getItem("prometheus.handoff") || "null"); if (hand && hand.pillar === "athenaeum" && hand.text) { sessionStorage.removeItem("prometheus.handoff"); title.value = String(hand.text).slice(0, 120); body.value = String(hand.text).slice(0, 2000); } } catch (e) { /* nothing was handed over */ }   // words typed on the hub ("idea: ...") arrive here, still to be kept by hand
   const form = h("form.ath-form", { onsubmit: (e) => { e.preventDefault(); const t = title.value.trim(), b = body.value.trim(); if (!t) return need(title, "Name the idea first"); if (!b) return need(body, "Write the idea itself: it is what gets kept");
     if (!permitted()) return toast("Unlock Prometheus to save.");
     let rec;
     try { rec=captureIdea(S,knowledge(),{title:t,body:b,tags:tags.value,why:why.value,status:status.value},TODAY); }
     catch(e) { toast(e.message); title.focus(); return; }
-    emit("idea.captured", rec.id, rec.title); st.cluster = -1; stop(); setT(1); rebuild(); const k = live.findIndex((x) => x.id === rec.id); st.pushed = false; history.replaceState(null, "", location.pathname + location.search + "#idea/" + encodeURIComponent(rec.id)); routed = null; setMode("sky", true); showIdea(k); sky.ignite(k); blip(); toast("Kept. A new star."); } },
-    h("label", null, h("span", null, "Title"), title), h("label", null, h("span", null, "The idea"), body), h("label", null, h("span", null, "Why it matters"), why), h("div.ath-two", null, h("label", null, h("span", null, "Tags"), tags), h("label", null, h("span", null, "Status"), status)),
-    tally.size ? h("div.ath-tags", null, ...[...tally.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([t]) => h("button.ath-tag", { type: "button", onclick: () => { const cur = tags.value.split(",").map((x) => x.trim()).filter(Boolean); if (!cur.includes(t)) cur.push(t); tags.value = cur.join(", "); } }, "+ " + nice(t)))) : null,
-    h("button.btn", { type: "submit" }, "Keep it"), h("small", null, "Kept with today's date, in this browser only. Marked as typed by you."));
-  return h("article.ath-codex", null, h("p.ath-eyebrow", null, h("span", null, "A new spark")), h("h2", { tabindex: "-1" }, "Capture it before it goes."), form);
+    emit("idea.captured", rec.id, rec.title); st.cluster = -1; stop(); setT(1); rebuild(); const k = live.findIndex((x) => x.id === rec.id); st.pushed = false; history.replaceState(null, "", location.pathname + location.search + "#idea/" + encodeURIComponent(rec.id)); routed = null; setMode("sky", true); showIdea(k, false, "half"); sky.ignite(k); blip();
+    const g = groups.list[groups.of[k]], where = g && g.members.length > 1 ? ` in the ${g.name} constellation` : "";
+    toast(`Kept. A new star${where}, dated today.`, 9000, () => { S.remove("ideas", rec.id); rebuild(); closeRecord(); toast("Taken back. Nothing was kept."); }); } },
+    h("label", null, h("span", null, "Name it"), title), h("label", null, h("span", null, "The idea, in your words"), body),
+    h("details.ath-more", null, h("summary", null, h("span", null, "More"), h("small", null, "Why it matters, tags, where it stands")),
+      h("label", null, h("span", null, "Why it matters"), why), h("div.ath-two", null, h("label", null, h("span", null, "Tags"), tags), h("label", null, h("span", null, "Where it stands"), status)),
+      tally.size ? h("div.ath-tags", null, ...[...tally.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([t]) => h("button.ath-tag", { type: "button", onclick: () => { const cur = tags.value.split(",").map((x) => x.trim()).filter(Boolean); if (!cur.includes(t)) cur.push(t); tags.value = cur.join(", "); } }, "+ " + nice(t)))) : null),
+    h("button.btn", { type: "submit" }, "Keep it"), h("small", null, "Dated today and kept in this browser, marked as yours. It becomes a star."));
+  return h("article.ath-codex.ath-read", null, h("p.ath-eyebrow", null, h("span", null, "A new idea")), h("h2", { tabindex: "-1" }, "Catch it before it goes."), form);
 }
 
 /* ---- index: every idea as a list (also the way in when the sky cannot start) ---- */
@@ -444,13 +478,15 @@ addEventListener("storage",e=>{
 });
 new MutationObserver(guardDesk).observe(document.body,{childList:true});
 addEventListener("pageshow",e=>{if(e.persisted)guardDesk();});
+let firstRoute = true;
 function route(force) {
   const raw = location.hash.replace(/^#/, ""); if (!force && raw === routed) return; routed = raw; const [a, b] = raw.split("/");
   if (!raw || raw === "room") { if (st.mode === "questions") leaveDesk(); stop(); closeFind(); st.sel = null; hideSheet(); return room(true); }
+  const fromRoom = inRoom || firstRoute; firstRoute = false;   /* the gold button, a shelf card or a link: the idea opens as a page to read */
   room(false);
   if (raw === "questions") { enterDesk(); return; }
   if (st.mode === "questions") leaveDesk();
-  if (a === "idea" && b) { const k = live.findIndex((i) => i.id === decodeURIComponent(b)); if (k >= 0) { if (st.mode !== "index" || !sky.ok) setMode(sky.ok ? "sky" : "index", true); return showIdea(k); } }
+  if (a === "idea" && b) { const k = live.findIndex((i) => i.id === decodeURIComponent(b)); if (k >= 0) { if (st.mode !== "index" || !sky.ok) setMode(sky.ok ? "sky" : "index", true); return showIdea(k, false, fromRoom && !wide() ? "full" : undefined); } }
   if (a === "event" && b) { const k = chron.findIndex((e) => e.id === b); if (k >= 0) { setMode("chronicle", true); return showEvent(k, true); } if (!chron.length) return; }
   if (a === "new") { if (st.mode !== "index") setMode("sky", true); st.sel = { kind: "new" }; sky.focus(null); openSheet("new", capture(), "full"); setTimeout(() => { const t = sheetBody.querySelector("input"); if (t) t.focus(); }, CALM ? 0 : 350); return; }
   if (a === "library") { st.lib = st.lib || {}; if (b) { st.libFocus = decodeURIComponent(b); st.lib.q = ""; st.lib.theme = st.lib.status = st.lib.kind = st.lib.month = st.lib.tag = ""; } st.sel = null; hideSheet(); if (st.mode !== "library") setMode("library", true); else paintLib(); return; }
