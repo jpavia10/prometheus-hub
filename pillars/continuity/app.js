@@ -154,62 +154,62 @@
   let tab = "vault";
   app.innerHTML = `
     <div class="tabs" role="tablist" aria-label="Continuity views">
-      <button class="tab" type="button" role="tab" data-tab="vault" aria-selected="true">Encrypted Sovereign Vault</button>
-      <button class="tab" type="button" role="tab" data-tab="checklist" aria-selected="false">Binder Readiness Checklist</button>
-      <button class="tab" type="button" role="tab" data-tab="accounts" aria-selected="false">Accounts After Death</button>
+      <button class="tab" type="button" role="tab" data-tab="vault" aria-selected="true">Printouts</button>
+      <button class="tab" type="button" role="tab" data-tab="checklist" aria-selected="false">Where things are</button>
+      <button class="tab" type="button" role="tab" data-tab="accounts" aria-selected="false">Accounts</button>
     </div>
     <section id="co-pane-vault" class="grid">
       <div class="glass span-7">
-        <h2>Encrypted Vault (this browser)</h2>
-        <div class="vault-banner" id="co-vstate">Checking vault status...</div>
+        <h2>The vault</h2>
+        <div class="vault-banner" id="co-vstate">Looking for a vault on this device</div>
         <form class="form" id="co-unlock-form" autocomplete="off">
-          <label class="f wide">Passphrase (min 8 chars · never saved)<input name="pass" id="co-pass" type="password" minlength="8" required autocomplete="new-password" placeholder="Enter master passphrase to unlock or seal"></label>
-          <button class="btn" id="co-btn-unlock" type="submit">Unlock Vault</button>
-          <button class="btn quiet" id="co-btn-lock" type="button" hidden>Lock &amp; Clear Editor</button>
+          <label class="f wide">Passphrase<input name="pass" id="co-pass" type="password" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters"></label>
+          <button class="btn" id="co-btn-unlock" type="submit">Unlock</button>
+          <button class="btn quiet" id="co-btn-lock" type="button" hidden>Lock it</button>
         </form>
         <div id="co-editor" style="margin-top:12px">
-          <label class="f wide" for="co-plain">Runbook / Legacy Instructions (encrypted only when you click Encrypt &amp; Seal)</label>
-          <textarea class="ta" id="co-plain" placeholder="Unlock an existing vault or compose legacy locator notes here, then Encrypt &amp; Seal with your passphrase..."></textarea>
+          <label class="f wide" for="co-plain">What they would need to know</label>
+          <textarea class="ta" id="co-plain" placeholder="Who to call first. Where the papers are. What has to be paid, and what can wait."></textarea>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-            <button class="btn" id="co-btn-seal" type="button">Encrypt &amp; Seal Vault</button>
-            <button class="btn quiet" id="co-btn-dl" type="button">Download .vault.json</button>
-            <button class="btn quiet" id="co-btn-load" type="button">Load .vault.json</button>
-            <button class="btn quiet" id="co-btn-prev" type="button" hidden>Put back the previous vault</button>
+            <button class="btn" id="co-btn-seal" type="button">Seal it</button>
+            <button class="btn quiet" id="co-btn-dl" type="button">Save a sealed copy</button>
+            <button class="btn quiet" id="co-btn-load" type="button">Bring in a sealed copy</button>
+            <button class="btn quiet" id="co-btn-prev" type="button" hidden>Put back the one before</button>
           </div>
         </div>
         <div id="co-envelope" style="margin-top:12px"></div>
       </div>
       <div class="glass lit span-5">
-        <h2>Entropy Meter &amp; Recovery Sheet</h2>
-        <p class="sub">Evaluates passphrase strength live in RAM + compiles a printable non-secret recovery sheet.</p>
-        <div id="co-meter" class="kv"><span>Passphrase check</span><b>Type above to check length and common patterns</b></div>
+        <h2>The sheet for the drawer</h2>
+        <p class="sub">A page to print and keep with the papers. It says whether there is a vault, how to open it, and where things are kept. The passphrase is not on it, and neither is anything you sealed.</p>
+        <div id="co-meter" class="kv"><span>Passphrase check</span><b>Checked here as you type</b></div>
         <div id="co-readiness" style="margin-top:8px"></div>
         <div class="row-actions" style="margin-top:12px">
-          <button class="btn quiet small" id="co-print" type="button">Export Recovery Sheet (.txt)</button>
+          <button class="btn quiet small" id="co-print" type="button">Save the sheet</button>
         </div>
       </div>
     </section>
     <section id="co-pane-checklist" class="grid" hidden>
       <div class="glass span-12 co-folio">
-        <h2>Emergency Binder Readiness (Non-Secret Locators)</h2>
+        <h2>Where things are</h2>
         <div class="co-titleblock">
           <div class="co-tb-main">
-            <p class="sub">Do not put secrets or passwords here — record where sealed physical &amp; digital packets live so kin can act fast. What this binder does not hold is listed on the docket, in the open — a gap is never dressed as a record.</p>
+            <p class="sub">Write down where each thing is kept, so someone can find it fast. This list is not locked, so never put a password or a secret in it. Anything not recorded yet stays on the list below until it is.</p>
           </div>
           <div class="co-tb-side">
             <div id="co-folio-summary" aria-label="Binder completeness by chapter"></div>
-            <button class="btn quiet small" id="co-drill" type="button">Schedule 6-Month Continuity Drill → Calendar</button>
+            <button class="btn quiet small" id="co-drill" type="button">Remind me to test this in six months</button>
           </div>
         </div>
         <div id="co-docket"></div>
         <div id="co-sections"></div>
         <div class="co-amend">
-          <h3 class="co-amend-h">Amend This Record</h3>
+          <h3 class="co-amend-h">Add something</h3>
           <form class="form" id="co-sform">
-            <label class="f">Category<input name="name" required maxlength="80" placeholder="Trust binder, spare vehicle key..."></label>
-            <label class="f">Status<select name="status"><option value="ready">ready</option><option value="partial">partial</option><option value="missing">missing</option></select></label>
-            <label class="f wide">Physical / Non-Secret Locator<input name="locator" required maxlength="160" placeholder="Fireproof safe shelf B, CPA phone..."></label>
-            <button class="btn" type="submit">Add Locator</button>
+            <label class="f">What it is<input name="name" required maxlength="80" placeholder="The will, the spare key"></label>
+            <label class="f">Status<select name="status"><option value="ready">recorded</option><option value="partial">partly recorded</option><option value="missing">not recorded</option></select></label>
+            <label class="f wide">Where it is<input name="locator" required maxlength="160" placeholder="Top shelf of the safe"></label>
+            <button class="btn" type="submit">Add it</button>
           </form>
         </div>
       </div>
@@ -217,7 +217,7 @@
     <section id="co-pane-accounts" class="grid" hidden>
       <div class="glass span-12">
         <h2>What happens to each account when its owner dies</h2>
-        <p class="sub"><span id="co-acc-intro">The services</span>: what to set up now, what the family can do after, in the provider's own words with a link (CON-GEM-03, checked 8/10). Mark one when it is set up; nothing here stores a password.</p>
+        <p class="sub"><span id="co-acc-intro">The services</span>: what to set up now, and what the family can do after, each with a link to the company's own page. Mark one when it is set up. Never type a password here.</p>
         <div id="co-acc-sum" class="kv" style="margin:6px 0 10px"></div>
         <label class="f wide" style="display:block;margin:0 0 10px">Search<input id="co-aq" type="search" placeholder="Google, bank, crypto, password manager…"></label>
         <div id="co-accounts"></div>
@@ -294,26 +294,26 @@
     const vault = S.get("vault", null), D = { sections: S.list("sections") };
     const banner = $("#co-vstate");
     if (unlockedText !== null) {
-      banner.textContent = `UNLOCKED IN RAM · Edit above and click "Encrypt & Seal Vault" to re-encrypt before locking.`;
+      banner.textContent = `Read it, change it, then seal it again. It locks by itself after five minutes without a tap or a key, and as soon as you leave this page. Changes you have not sealed are lost when it locks.`;
       /* C08: a repaint (checklist action, store event) must not discard unsaved edits. */
       if (!editorDirty) $("#co-plain").value = unlockedText;
       $("#co-btn-lock").hidden = false;
     } else if (vault) {
-      banner.textContent = `SEALED IN THIS BROWSER · Enter the passphrase to unlock.`;
+      banner.textContent = `Your passphrase opens it. This page never saves it, so there is no way to look it up here.`;
       $("#co-btn-lock").hidden = true;
     } else {
-      banner.textContent = `NO VAULT YET · Compose legacy runbook notes below, enter a passphrase (min 8 chars), and click "Encrypt & Seal Vault".`;
+      banner.textContent = `Write what they would need, choose a passphrase, and seal it. Only the locked copy is kept, and only on this device.`;
       $("#co-btn-lock").hidden = true;
     }
 
     banner.dataset.state = unlockedText !== null ? "open" : vault ? "sealed" : "empty";
     const prev = S.get("vaultPrev", null);
     $("#co-btn-prev").hidden = !(prev && prev.vault);
-    if (prev && prev.vault) $("#co-btn-prev").title = `Kept ${String(prev.savedAt || "").slice(0, 10)} when the vault was last replaced (still encrypted)`;
+    if (prev && prev.vault) $("#co-btn-prev").title = `Kept ${String(prev.savedAt || "").slice(0, 10)} when the vault was last replaced (still locked)`;
 
     $("#co-envelope").replaceChildren(vault
-      ? h("div.mono-box", null, "A sealed vault is stored in this browser. Its contents open only with the passphrase.")
-      : h("p.stat-s", null, "Nothing encrypted yet."));
+      ? h("div.mono-box", null, "Save a sealed copy somewhere else too. It is just as locked, and it brings the vault back if this device is lost.")
+      : h("p.stat-s", null, "Nothing is kept until you seal it. The box is cleared if you leave this page or stop for five minutes."));
 
     const secNo = (i) => "§ " + String(i + 1).padStart(2, "0");
 
@@ -337,8 +337,8 @@
       const open = D.sections.map((s, i) => ({ s, i })).filter(({ s }) => s.status !== "ready");
       docket.replaceChildren(
         h("div.co-docket-head", null,
-          h("h3.co-docket-title", null, "Open Items Docket"),
-          h("span.co-docket-note", null, open.length ? `${open.length} of ${D.sections.length} chapters are not fully recorded` : "Nothing outstanding")),
+          h("h3.co-docket-title", null, "Still to do"),
+          h("span.co-docket-note", null, open.length ? `${open.length} of ${D.sections.length} not fully recorded` : "")),
         ...(open.length
           ? open.map(({ s, i }) => h("a.co-docket-row", { href: "#co-ch-" + s.id, "data-status": s.status },
               h("span.co-docket-sec", null, secNo(i)),
@@ -346,7 +346,7 @@
                 h("b", null, s.name),
                 h("span.co-docket-gap", null, gapText(s))),
               h("span.co-docket-state", null, STATUS_LABEL[s.status] || s.status)))
-          : [h("p.co-docket-clear", null, "No open items — every chapter of this binder is recorded in full.")]));
+          : [h("p.co-docket-clear", null, "Nothing is waiting here.")]));
     }
 
     $("#co-sections").replaceChildren(...D.sections.map((s, i) => h("article.co-chapter", { id: "co-ch-" + s.id, "data-status": s.status },
@@ -359,7 +359,7 @@
           h("span.co-ch-state", null, STATUS_LABEL[s.status] || s.status)),
         h("p.co-locator", null, locatorNodes(s.locator)),
         h("div.co-ch-actions", null,
-          h("button.btn.quiet.small", { type: "button", onclick: () => { S.update("sections", s.id, { status: NEXT_ST[s.status] || "ready" }); paint(); emitStore(); } }, "Cycle status"),
+          h("button.btn.quiet.small", { type: "button", onclick: () => { S.update("sections", s.id, { status: NEXT_ST[s.status] || "ready" }); paint(); emitStore(); } }, "Change status"),
           h("button.btn.quiet.small", { type: "button", onclick: () => {   // Undo for six seconds (Muse's phone walk, 12 Dec 2026: one mis-tap lost a chapter)
             const all = S.list("sections"), at = all.findIndex((x) => x.id === s.id), gone = all[at];
             S.remove("sections", s.id); paint(); emitStore();
@@ -369,9 +369,9 @@
     const ready = D.sections.filter((s) => s.status === "ready").length, tot = D.sections.length || 1;
     const rdBox = document.getElementById("co-readiness");
     if (rdBox) {
-      rdBox.innerHTML = `<div class="kv"><span>Binder readiness</span><b>${ready} / ${D.sections.length} (${Math.round(ready / tot * 100)}%)</b></div>`
-        + `<div class="kv"><span>Encryption</span><b>AES-256-GCM, key stretched with PBKDF2</b></div>`
-        + `<div class="kv"><span>Open items on the docket</span><b>${D.sections.length - ready} of ${D.sections.length} chapters</b></div>`;
+      rdBox.innerHTML = `<div class="kv"><span>Recorded so far</span><b>${ready} / ${D.sections.length} (${Math.round(ready / tot * 100)}%)</b></div>`
+        + `<div class="kv"><span>How it is locked</span><b>AES-256-GCM, key stretched with PBKDF2</b></div>`
+        + `<div class="kv"><span>Still to do</span><b>${D.sections.length - ready} of ${D.sections.length}</b></div>`;
     }
   }
 
@@ -389,12 +389,12 @@
       const common = /(password|passw0rd|qwerty|letmein|welcome|admin|iloveyou|monkey|dragon|football|sunshine|master|shadow|superman|trustno1|123456|12345|1234|abcd|1111|0000)/.test(lower);
       const repeated = /(.)\1\1/.test(p);
       let score = p.length + classes * 2 - (common ? 14 : 0) - (repeated ? 4 : 0);
-      const tier = !p ? "Type above to check length and common patterns"
-        : common ? "Weak — contains a common, guessable pattern; use a longer unique phrase"
-        : score >= 24 ? "Longer and varied — still keep it unique to this vault"
-        : score >= 16 ? "Moderate — a longer phrase is better"
-        : "Weak — use a longer phrase";
-      $("#co-meter").innerHTML = `<span>Passphrase check (this page only)</span><b>${p.length} characters · ${classes} character class${classes === 1 ? "" : "es"} · ${tier}</b>`;
+      const tier = !p ? "Checked here as you type"
+        : common ? "Weak. It has a common, guessable pattern; use a longer phrase only you would think of"
+        : score >= 24 ? "Long and varied. Use it only for this vault"
+        : score >= 16 ? "Fair. A longer phrase is better"
+        : "Weak. Use a longer phrase";
+      $("#co-meter").innerHTML = `<span>Passphrase check</span><b>${p.length} characters, ${classes} kind${classes === 1 ? "" : "s"} of character. ${tier}</b>`;
     });
   }
   const printBtn = document.getElementById("co-print");
@@ -402,8 +402,8 @@
     printBtn.onclick = () => {
       const vault = S.get("vault", null), secs = S.list("sections");
       const sheet = [
-        `SOVEREIGN CONTINUITY RECOVERY SHEET — ${day()}`,
-        `IMPORTANT: No passphrase or vault contents are on this sheet, but it lists where things are kept — store it like a sensitive document.`,
+        `WHAT TO DO WITH THE VAULT, ${day()}`,
+        `No passphrase and nothing from the vault is on this sheet, but it does say where things are kept. Store it with care.`,
         ``,
         `1. VAULT`,
         vault ? `A sealed vault exists in the browser where it was created (AES-256-GCM, PBKDF2 key stretching). It opens only with its passphrase; this sheet cannot open it.` : `Status: No vault sealed yet.`,
@@ -412,10 +412,10 @@
         ...secs.map((s, i) => `${i + 1}. [${s.status.toUpperCase()}] ${s.name} -> ${s.locator}`),
         ``,
         `3. DECRYPTION INSTRUCTIONS`,
-        `Open Prometheus Hub -> Continuity Sovereign Vault, load .vault.json (or local browser storage), enter master passphrase.`
+        `Open Prometheus Hub, then Continuity. Type the passphrase and press Unlock. If the vault is not on that device, type the passphrase first, press "Bring in a sealed copy" and choose the .vault.json file. Then type the passphrase again and press Unlock.`
       ].join("\n");
       download(`continuity_recovery_sheet_${day()}.txt`, sheet);
-      toast("Downloaded recovery sheet — it lists locators, store it carefully");
+      toast("Saved. It says where things are kept, so store it with care");
     };
   }
 
@@ -467,7 +467,7 @@
      Returns true only when the candidate authenticated. The plaintext is discarded, never displayed. */
   async function authenticateCandidate(candidate, what) {
     const pass = $("#co-unlock-form").pass.value;
-    if (String(pass).length < 8) { need($("#co-pass"), `Enter the passphrase that opens ${what} above first — a vault is never replaced unauthenticated`); return false; }
+    if (String(pass).length < 8) { need($("#co-pass"), `First type the passphrase that opens ${what}. The vault is never replaced without it`); return false; }
     const my = vaultOp;
     try { await decryptVault(candidate, pass); return my === vaultOp; }
     catch (_) { toast(`That passphrase does not open ${what}: nothing was changed`); return false; }
@@ -476,7 +476,7 @@
   $("#co-unlock-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const pass = e.target.pass.value, vault = S.get("vault", null);
-    if (!vault) { toast("No sealed vault yet — compose below and press Encrypt & Seal Vault"); return; }
+    if (!vault) { toast("Nothing is sealed yet. Write it in the box, then press Seal it"); return; }
     const my = ++vaultOp;
     try {
       const text = await decryptVault(vault, pass);
@@ -485,7 +485,7 @@
       unlockedText = text; unlockedEnvelope = vault;
       editorDirty = false;
       e.target.pass.value = "";
-      toast("Vault decrypted into memory");
+      toast("Unlocked, on this page only");
       paint();
       emitStore();
     } catch (err) {
@@ -496,7 +496,7 @@
   $("#co-btn-seal").addEventListener("click", async () => {
     const pass = $("#co-unlock-form").pass.value;
     const text = $("#co-plain").value;
-    if (!text.trim()) return need($("#co-plain"), "Write the runbook notes to seal first");
+    if (!text.trim()) return need($("#co-plain"), "Write something to seal first");
     if (String(pass).length < 8) return need($("#co-pass"), "The passphrase needs at least 8 characters");
     const my = ++vaultOp;
     try {
@@ -535,18 +535,18 @@
       });
       if(my!==vaultOp)return;
       if($("#co-plain").value!==text){toast("Earlier text sealed. Newer edits are still in the editor.");unlockedEnvelope=env;return;}
-      if (window.PB && PB.events) PB.events.publish({ type: "continuity.sealed", pillar: "continuity", title: "Sovereign vault sealed" });
-      lockVault("Encrypted with AES-256-GCM & locked");
+      if (window.PB && PB.events) PB.events.publish({ type: "continuity.sealed", pillar: "continuity", title: "The vault was sealed" });
+      lockVault("Sealed and locked");
     } catch (err) {
       toast(err.message);
     }
   });
 
-  $("#co-btn-lock").addEventListener("click", () => lockVault("Vault locked — editor and passphrase fields cleared"));
+  $("#co-btn-lock").addEventListener("click", () => lockVault("Locked. The words and the passphrase are cleared from the page"));
 
   $("#co-btn-dl").addEventListener("click", () => {
     const vault = S.get("vault", null);
-    if (!vault) { toast("Encrypt & seal a vault before downloading"); return; }
+    if (!vault) { toast("Seal a vault first, then save a copy"); return; }
     download(`continuity_${day()}.vault.json`, JSON.stringify(vault, null, 2));
   });
 
@@ -564,10 +564,10 @@
       if (cur && sameVault(cur, v)) { toast("That file is the vault already on this device"); return; }
       if (!(await authenticateCandidate(v, "the vault file"))) return;
       if (!vaultUnchangedSince(cur)) { toast("The vault changed in another tab: the file was not loaded"); paint(); return; }
-      if (cur && !window.confirm("Replace the sealed vault on this device with this file? The current one is kept, still encrypted, and \"Put back the previous vault\" restores it.")) return;
+      if (cur && !window.confirm("Replace the sealed vault on this device with this file? The current one is kept, still locked, and \"Put back the one before\" restores it.")) return;
       await replaceVault(snapshot,v,epoch);
       if(epoch!==vaultOp)return;
-      lockVault("Encrypted .vault.json loaded — enter passphrase to unlock");
+      lockVault("The sealed copy is in place. Its passphrase opens it");
     } catch (err) {
       toast(err.message);
     }
@@ -586,7 +586,7 @@
     if (!window.confirm(`Put back the vault kept ${String(prev.savedAt || "").slice(0, 10)}? The one sealed now becomes the previous vault, so this can be undone.`)) return;
     await replaceVault(snapshot,prev.vault,epoch);
     if(epoch!==vaultOp)return;
-    lockVault("Previous vault put back — enter its passphrase to unlock");
+    lockVault("The one before is back. Its passphrase opens it");
     }catch(error){toast(error.message);}
   });
 
@@ -595,7 +595,7 @@
     const f = e.target;
     S.add("sections", { name: f.name.value.trim(), status: f.status.value, locator: f.locator.value.trim() });
     f.reset();
-    toast("Locator added");
+    toast("Added");
     paint();
     emitStore();
   });
@@ -606,7 +606,7 @@
     const due = day(d);
     if (window.PB && PB.deadlines) {
       PB.deadlines.publish({ title: "Continuity: Test Emergency Binder & Passphrase Recall", date: due, source: "continuity", kind: "vault", ref: "drill-180" });
-      toast(`Published 6-month drill for ${due} to calendar`);
+      toast(`On your calendar for ${due}`);
     }
   });
 
@@ -640,7 +640,7 @@
         if(cur&&envelopeProblem(cur))throw new Error("Current vault format requires recovery review; nothing was imported");
         if(!(await authenticateCandidate(data.vault,"the vault in this file"))){toast("Nothing was imported");return;}
         if(cur){
-          if(!window.confirm("This file holds a different sealed vault. Import it and replace the one on this device? The current one is kept, still encrypted, and \"Put back the previous vault\" restores it.")){toast("Nothing was imported");return;}
+          if(!window.confirm("This file holds a different sealed vault. Import it and replace the one on this device? The current one is kept, still locked, and \"Put back the one before\" restores it.")){toast("Nothing was imported");return;}
           data.vaultPrev={savedAt:new Date().toISOString(),vault:cur};
         }
       }
@@ -683,22 +683,22 @@
 
     if (!host || typeof host.appendChild !== "function" || $("#co-ice-v2")) return;
     const sec = h("section.glass", { id: "co-ice-v2", style: "margin-top:14px" });
-    sec.innerHTML = `<h2>Printable Non-Secret Red-Binder Cover Sheet (ICE)</h2>
-      <p class="stat-s">Generates a clean, zero-secret physical cover page listing only your binder section locators and statutory instructions — never passphrases or account numbers.</p>
-      <button type="button" class="btn quiet small" id="co-ice-dl">Download Red-Binder ICE Cover Sheet (.txt)</button>`;
+    sec.innerHTML = `<h2>A cover page for the binder</h2>
+      <p class="stat-s">One page for the front of a red binder: each thing on your list and where it is, just as you wrote it. Nothing from the vault is on it.</p>
+      <button type="button" class="btn quiet small" id="co-ice-dl">Save the cover page</button>`;
     host.appendChild(sec);
     sec.querySelector("#co-ice-dl").onclick = () => {
       const rows = S.list("sections");
       const txt = [
-        `SOVEREIGN EMERGENCY BINDER — NON-SECRET LOCATOR COVER SHEET (${day()})`,
-        "IMPORTANT: Zero passphrases or account numbers appear on this page.",
-        "Encrypted vault payload resides locally in Continuity (AES-256-GCM, PBKDF2-SHA256 250k iter).",
+        `THE RED BINDER: WHERE THINGS ARE (${day()})`,
+        "This is the list as it was written. Nothing from the vault is on it.",
+        "If there is a locked vault, it is in Prometheus Hub, under Continuity, in the browser where it was made. Only its passphrase opens it.",
         "",
-        "PHYSICAL & DIGITAL BINDER SECTIONS:",
-        ...rows.map((s, i) => `${i + 1}. [${String(s.status || "pending").toUpperCase()}] ${s.name} — Locator: ${s.locator || "Not recorded"}`)
+        "WHAT IS WHERE:",
+        ...rows.map((s, i) => `${i + 1}. [${String(s.status || "pending").toUpperCase()}] ${s.name}: ${s.locator || "Not recorded"}`)
       ].join("\n");
       download(`red_binder_cover_${day()}.txt`, txt);
-      toast("Downloaded non-secret ICE cover sheet");
+      toast("Saved the cover page");
     };
   })();
 })();
