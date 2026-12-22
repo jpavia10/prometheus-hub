@@ -25,3 +25,14 @@
 .form input[type="date"] { min-width: 0; max-width: 100%; }
 .check { flex-direction: row; align-items: center; gap: 10px; font-size: 14px; color: var(--text, #e8edf7); }
 .check input[type="checkbox"] { appearance: auto; -webkit-appearance: checkbox; width: 20px; height: 20px; min-height: 0; padding: 0; flex: none; accent-color: var(--accent); }
+
+/* 22 Dec 2026, the bridge (room.js): readable sizes and 44 px targets on a phone; the renewal dialog; the year's cover under the cover. */
+body[data-place] :is(.stat-s, .g-k, .g-pill, .pill, .f) { font-size: 13px; letter-spacing: .02em; }
+body[data-place] :is(.btn.small, .btn.quiet, #app select, #app textarea, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn, .g-dialog .btn) { min-height: 44px; }
+body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
+.g-dialog { max-width: min(480px, calc(100vw - 32px)); width: 100%; border: 1px solid var(--line-strong, #445); border-radius: 14px; background: #12141c; color: var(--ink, #eef); padding: 20px; }
+.g-dialog::backdrop { background: rgba(2, 4, 10, .7); }
+.g-dialog h2 { margin: 0 0 6px; font-size: 18px; }
+.g-dialog .form { display: grid; gap: 10px; margin-top: 10px; }
+.g-stagebox { margin-top: 14px; }
+.g-stage-frame canvas { display: block; width: 100%; height: 260px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #16252a, #05090b 72%); }
