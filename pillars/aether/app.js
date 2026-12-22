@@ -124,76 +124,98 @@
     }),
   };
 
-  let tab = "solar";
+  /* 22 Dec 2026 (second room): the passes come first, because logging them before a drive is the job the room's gold button
+     opens. Which pass and what you see are the only things asked; when, wind and a note wait under "More". Every older tool is
+     still here, folded under its own plain heading. */
+  const CAUSE = { "SCE PSPS": "SCE safety shut-off", "Storm / Ice": "storm or ice", "Equipment Fault": "equipment fault", "Planned Maintenance": "planned work" };
+  const STATUS = [["clear", "Open"], ["chains", "Chains"], ["advisory", "Advisory"], ["closed", "Closed"]];
+  const SAY = { clear: "open", chains: "chains required", advisory: "advisory", watch: "watch", closed: "closed", unlogged: "not logged" };
+  let tab = "pass";
   app.innerHTML = `
     <div class="tabs" role="tablist" aria-label="Aether views">
-      <button class="tab" type="button" role="tab" data-tab="solar" aria-selected="true">Solar &amp; Autonomy</button>
-      <button class="tab" type="button" role="tab" data-tab="pass" aria-selected="false">Pass &amp; Telemetry</button>
-      <button class="tab" type="button" role="tab" data-tab="psps" aria-selected="false">PSPS Outage Log</button>
+      <button class="tab" type="button" role="tab" data-tab="pass" aria-selected="true">Passes</button>
+      <button class="tab" type="button" role="tab" data-tab="solar" aria-selected="false">Power</button>
+      <button class="tab" type="button" role="tab" data-tab="psps" aria-selected="false">Outages</button>
     </div>
-    <section id="ae-pane-solar" class="grid">
-      <div class="glass span-6">
-        <h2>Solar and power-station budget</h2>
-        <p class="sub">Peak sun hours minus inverter and charge losses, against the loads you mark essential.</p>
-        <form class="form ae-plate" id="ae-cfg">
-          <label class="f">Season<select name="season">${Object.entries(SEASONS).map(([k, s]) => `<option value="${k}">${s.label} · ${s.peakSunH}h</option>`).join("")}</select></label>
-          <label class="f">Solar Array (W)<input name="arrayW" type="number" min="0" max="20000" step="50" value="400"></label>
-          <label class="f">Battery Bank (Wh)<input name="bankWh" type="number" min="200" max="50000" step="1" value="2048"></label>
-          <label class="f">Panel Derate<input name="derate" type="number" min="0.4" max="0.95" step="0.02" value="0.78"></label>
-          <button class="btn" type="submit">Update Sizing</button>
+    <section id="ae-pane-pass" class="grid">
+      <div class="ae-room span-12" id="ae-log">
+        <p class="kicker">Before you drive</p>
+        <h2>How is the pass?</h2>
+        <form class="ae-logform" id="ae-alert-form">
+          <fieldset class="ae-pick ae-pick-pass"><legend>Which pass</legend><div id="ae-pass-pick"></div></fieldset>
+          <fieldset class="ae-pick ae-pick-status"><legend>What you see</legend><div>${STATUS.map(([v, l], i) => `<label class="ae-opt ae-s-${v}"><input type="radio" name="status" value="${v}" required><span>${l}</span></label>`).join("")}</div></fieldset>
+          <details class="ae-more" id="ae-log-more">
+            <summary>More: when, wind and a note</summary>
+            <div class="ae-more-body">
+              <label class="f">When you saw it<input name="at" type="datetime-local"></label>
+              <label class="f">Wind (mph)<input name="windMph" type="number" min="0" max="150" inputmode="numeric" placeholder="mph"></label>
+              <label class="f wide">Note<input name="note" maxlength="140" placeholder="Fog at 4,200 ft, chains past the summit"></label>
+            </div>
+          </details>
+          <button class="btn ae-save" type="submit">Log it</button>
         </form>
-        <div class="grid-2" id="ae-summary" style="margin-top:12px"></div>
       </div>
-      <div class="glass lit span-6">
-        <h2>24-Hour Solar Yield vs Load &amp; Battery SoC</h2>
-        <p class="sub">Hourly PV bell curve against active critical loads (00:00–24:00 PST).</p>
-        <canvas id="ae-curve" role="img" aria-label="The day's curve: temperature and conditions through the hours" style="width:100%;height:240px;display:block;margin-top:8px"></canvas>
-      </div>
-      <div class="glass span-12">
-        <h2>Appliance Load Schedule</h2>
-        <p class="sub">Toggle devices and hours/day to size runtime and daily solar surplus or deficit.</p>
-        <button class="btn quiet" id="ae-holdover" type="button" style="margin-bottom:10px">PSPS Critical Holdover Mode — essentials only</button>
-        <div id="ae-loads"></div>
-      </div>
-    </section>
-    <section id="ae-pane-pass" class="grid" hidden>
-      <div class="glass span-12">
-        <h2>Mountain Corridor &amp; Ephemeris Telemetry</h2>
-        <p class="sub ae-wx" id="ae-wx-status">Stored baseline pass status (shared read-only to Bastion via prometheus.aether.alerts).</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-          <button class="btn" id="ae-fetch" type="button">Fetch telemetry</button>
-          <button class="btn quiet" id="ae-sched" type="button">Publish Winter Chain &amp; PSPS Check → Calendar</button>
-        </div>
+      <div class="ae-room span-12">
+        <h2>The three passes</h2>
         <div id="ae-alerts"></div>
-        <div class="ae-plate" style="margin:12px 0;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.1)">
-          <h3 style="margin:0 0 6px;font-size:15px">Pass Black-Ice &amp; Radiative Frost Check (I-5 Tejon / Mil Potrero)</h3>
+      </div>
+      <details class="place-more span-12 ae-fold" id="ae-fold-wx">
+        <summary><b>Weather now and black ice</b><span>A reading for home, the ice check and a reminder</span></summary>
+        <p class="sub ae-wx" id="ae-wx-status">Nothing read yet.</p>
+        <div class="ae-acts">
+          <button class="btn" id="ae-fetch" type="button">Read the weather now</button>
+          <button class="btn quiet" id="ae-sched" type="button">Remind me in two weeks</button>
+        </div>
+        <div class="ae-plate ae-ice">
+          <h3>Black ice and frost check</h3>
+          <p class="sub">For the Tejon and Mil Potrero grades. Put in what the thermometer says.</p>
           <div class="form" id="ae-ice-inputs">
-            <label class="f">Air Temp (°F)<input id="ae-ice-t" type="number" value="34"></label>
-            <label class="f">Dew Point (°F)<input id="ae-ice-dp" type="number" value="31"></label>
+            <label class="f">Air (°F)<input id="ae-ice-t" type="number" value="34"></label>
+            <label class="f">Dew point (°F)<input id="ae-ice-dp" type="number" value="31"></label>
             <label class="f">Elevation (ft)<input id="ae-ice-el" type="number" value="4632"></label>
-            <label class="f">Recent Rain/Snow<select id="ae-ice-wet"><option value="1">Yes — wet road / melt</option><option value="0">No — dry pavement</option></select></label>
+            <label class="f">Rain or snow lately<select id="ae-ice-wet"><option value="1">Yes, wet road or melt</option><option value="0">No, dry road</option></select></label>
           </div>
           <div id="ae-ice-out" class="stat-s" style="margin-top:8px"></div>
         </div>
+      </details>
+      <details class="place-more span-12 ae-fold" id="ae-fold-feeds">
+        <summary><b>Live weather pages</b><span>Alerts, the nearest station, sun and moon, air and aurora</span></summary>
         <div id="ae-feeds"></div>
-        <form class="form ae-plate" id="ae-alert-form" style="margin-top:14px">
-          <label class="f">Corridor<select name="id"></select></label>
-          <label class="f">Status<select name="status"><option value="clear">clear</option><option value="advisory">advisory</option><option value="watch">watch</option><option value="closed">closed</option></select></label>
-          <label class="f">Wind (mph)<input name="windMph" type="number" min="0" max="150" placeholder="mph"></label>
-          <label class="f wide">Field note<input name="note" maxlength="140" placeholder="Fog at 4,200 ft, chains R2 required..."></label>
-          <button class="btn quiet" type="submit">Update Corridor</button>
+      </details>
+    </section>
+    <section id="ae-pane-solar" class="grid" hidden>
+      <div class="ae-room span-12">
+        <h2>Your power for a day</h2>
+        <p class="sub">What the panels make on this season's sun, against what you run.</p>
+        <div class="grid-2" id="ae-summary"></div>
+        <form class="form ae-plate" id="ae-cfg">
+          <label class="f">Season<select name="season">${Object.entries(SEASONS).map(([k, s]) => `<option value="${k}">${s.label} · ${s.peakSunH} h</option>`).join("")}</select></label>
+          <label class="f">Panels (W)<input name="arrayW" type="number" min="0" max="20000" step="50" value="400"></label>
+          <label class="f">Battery (Wh)<input name="bankWh" type="number" min="200" max="50000" step="1" value="2048"></label>
+          <details class="ae-more"><summary>More: losses</summary><div class="ae-more-body"><label class="f">Share the panels deliver (0.4 to 0.95)<input name="derate" type="number" min="0.4" max="0.95" step="0.02" value="0.78"></label></div></details>
+          <button class="btn" type="submit">Save</button>
         </form>
       </div>
+      <div class="ae-room span-12">
+        <h2>What you run</h2>
+        <p class="sub">Tick what runs and for how many hours a day.</p>
+        <button class="btn quiet ae-wrap" id="ae-holdover" type="button">Outage mode: essentials only</button>
+        <div id="ae-loads"></div>
+      </div>
+      <details class="place-more span-12 ae-fold" id="ae-fold-curve">
+        <summary><b>The day hour by hour</b><span>Sun in, power out and the battery through 24 hours</span></summary>
+        <canvas id="ae-curve" role="img" aria-label="Solar, load and battery through the day" style="width:100%;height:240px;display:block;margin-top:8px"></canvas>
+      </details>
     </section>
     <section id="ae-pane-psps" class="grid" hidden>
-      <div class="glass span-12">
-        <h2>SCE PSPS &amp; Grid Outage Log</h2>
+      <div class="ae-room span-12">
+        <h2>When the power went out</h2>
         <form class="form ae-plate" id="ae-outage-form">
           <label class="f">Date<input name="date" type="date" required></label>
-          <label class="f">Duration (hrs)<input name="durationH" type="number" min="0.5" max="240" step="0.5" required value="6"></label>
-          <label class="f">Cause<select name="cause"><option value="SCE PSPS">SCE PSPS</option><option value="Storm / Ice">Storm / Ice</option><option value="Equipment Fault">Equipment Fault</option><option value="Planned Maintenance">Planned Maintenance</option></select></label>
-          <label class="f wide">Notes (battery % used, generator run, lessons)<input name="note" maxlength="160" required placeholder="Ran 2048Wh bank at 65% SoC overnight; Starlink stable"></label>
-          <button class="btn" type="submit">Log Outage</button>
+          <label class="f">Hours out<input name="durationH" type="number" min="0.5" max="240" step="0.5" required value="6"></label>
+          <label class="f">Why<select name="cause"><option value="SCE PSPS">SCE safety shut-off</option><option value="Storm / Ice">Storm or ice</option><option value="Equipment Fault">Equipment fault</option><option value="Planned Maintenance">Planned work</option></select></label>
+          <details class="ae-more"><summary>More: a note</summary><div class="ae-more-body"><label class="f wide">Note<input name="note" maxlength="160" placeholder="Battery at 65% by morning; internet stayed up"></label></div></details>
+          <button class="btn" type="submit">Log the outage</button>
         </form>
         <div id="ae-outages" style="margin-top:12px"></div>
       </div>
@@ -209,7 +231,7 @@
     const was = tab; switchTab(b.dataset.tab);
     if (was !== b.dataset.tab) try { history.pushState({ aeTab: b.dataset.tab }, "", "#" + b.dataset.tab); } catch (_) { /* fine */ }
   }));
-  window.addEventListener("popstate", (e) => { const k = e.state && e.state.aeTab; switchTab(["pass", "solar", "psps"].includes(k) ? k : ["pass", "solar", "psps"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "solar"); });
+  window.addEventListener("popstate", (e) => { const k = e.state && e.state.aeTab; switchTab(["pass", "solar", "psps"].includes(k) ? k : ["pass", "solar", "psps"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "pass"); });
 
   // Instrument links carry a public view name only. Unknown fragments are inert.
   function instrumentLink() {
@@ -221,9 +243,21 @@
     window.addEventListener("hashchange", instrumentLink);
   }
 
-  function emitStore() {
-    window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar: "aether", k: "solar" } }));
+  function emitStore(k, id) {
+    window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar: "aether", k: k || "solar", id } }));
   }
+  const shortName = (a) => String((a && a.corridor) || "").split(/ [·(]/)[0].replace(/^mountain road \/ valley$/i, "The home road");
+  /* when a pass was seen, said the way you would say it: "today 7:40 am", "yesterday 6:05 pm", "Sat, Dec 20, 9:15 am" */
+  function seen(a) {
+    if (!a) return "";
+    const t = a.seenAt ? new Date(a.seenAt) : null;
+    if (!t || isNaN(t)) return a.updated ? (a.updated === day() ? "today" : a.updated) : "";
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0); const d1 = new Date(t); d1.setHours(0, 0, 0, 0);
+    const n = Math.round((d0 - d1) / 864e5), hm = t.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).toLowerCase();
+    return n === 0 ? `today ${hm}` : n === 1 ? `yesterday ${hm}` : `${t.toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" })}, ${hm}`;
+  }
+  const today = (a) => logged(a) && a.updated === day();
+  const local = (d) => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 6e4); return z.toISOString().slice(0, 16); };
 
   function paint() {
     const D = window.AETHER.data(), B = D.budget;
@@ -235,18 +269,19 @@
 
     const netCls = B.netWh >= 0 ? "pill" : B.netWh >= -400 ? "pill warn" : "pill hot";
     $("#ae-summary").replaceChildren(
-      h("div.stat-box.ae-gauge.g-yield", null, h("span.stat-s", null, `Solar Yield (${B.season.peakSunH}h peak sun)`), h("b", null, `${B.yieldWh} Wh/day`), h("span.stat-s", null, `Daylight ${B.season.daylight} · snow line ~${B.season.snowLineFt} ft`)),
-      h("div.stat-box.ae-gauge.g-load", null, h("span.stat-s", null, "Daily Consumption"), h("b", null, `${B.loadWh} Wh/day`), h("span.stat-s", null, `Continuous active peak: ${B.peakW} W`)),
-      h("div.stat-box.ae-gauge.g-auto", null, h("span.stat-s", null, "Zero-Sun Autonomy"), h("b", null, B.autonomyDays >= 99 ? "∞" : `${B.autonomyH} hrs`), h("span.ae-bar", null, h("i", { style: `width:${Math.min(100, Math.round((B.autonomyH / 48) * 100))}%` })), h("span.stat-s", null, `${B.autonomyDays} days from ${B.bankWh} Wh bank`)),
-      h("div.stat-box.ae-gauge.g-net", null, h("span.stat-s", null, "Daily Net Solar Balance"), h("b", null, `${B.netWh >= 0 ? "+" : ""}${B.netWh} Wh/d`), h("span." + netCls, null, B.netWh >= 0 ? "Surplus" : "Deficit"))
+      h("div.stat-box.ae-gauge.g-net", null, h("span.stat-s", null, "Each day"), h("b", null, `${B.netWh >= 0 ? "+" : ""}${B.netWh} Wh`), h("span." + netCls, null, B.netWh >= 0 ? "to spare" : "short")),
+      h("div.stat-box.ae-gauge.g-auto", null, h("span.stat-s", null, "With no sun"), h("b", null, B.autonomyDays >= 99 ? "∞" : `${B.autonomyH} h`), h("span.ae-bar", null, h("i", { style: `width:${Math.min(100, Math.round((B.autonomyH / 48) * 100))}%` })), h("span.stat-s", null, `${B.autonomyDays} days on a ${B.bankWh} Wh battery`)),
+      h("div.stat-box.ae-gauge.g-yield", null, h("span.stat-s", null, "Panels make"), h("b", null, `${B.yieldWh} Wh`), h("span.stat-s", null, `${B.season.peakSunH} h of full sun · ${B.season.daylight} of daylight`)),
+      h("div.stat-box.ae-gauge.g-load", null, h("span.stat-s", null, "You use"), h("b", null, `${B.loadWh} Wh`), h("span.stat-s", null, `${B.peakW} W with all of it on`))
     );
+    if (S.get("solar", null) == null) $("#ae-summary").append(h("p.sub.ae-start", null, "These are starting figures. Put in your own panels and battery below and they become yours."));
 
     $("#ae-loads").replaceChildren(...B.rows.map((r) => {
       const cb = h("input", { type: "checkbox", ...(r.on ? { checked: "" } : {}), onchange: () => saveLoad(r.id, cb.checked, +hrs.value) });
       const hrs = h("input.num-in", { type: "number", min: "0", max: "24", step: "0.5", value: String(r.hours), onchange: () => saveLoad(r.id, cb.checked, +hrs.value) });
       return h("div.check-row.ae-load" + (r.on ? " on" : " off") + (r.essential ? " ess" : ""), null,
-        h("label", null, cb, h("b", null, r.name), h("span.stat-s", null, `(${r.watts}W)`), r.essential ? h("span.ae-tag", null, "ESSENTIAL") : null),
-        h("span", { style: "display:flex;align-items:center;gap:8px" }, hrs, h("span.stat-s", null, "h/d"), h("span.pill", null, `${r.wh} Wh`))
+        h("label", null, cb, h("b", null, r.name), h("span.stat-s", null, `${r.watts} W`), r.essential ? h("span.ae-tag", null, "essential") : null),
+        h("span", { style: "display:flex;align-items:center;gap:8px" }, hrs, h("span.stat-s", null, "h a day"), h("span.pill", null, `${r.wh} Wh`))
       );
     }));
 
@@ -293,33 +328,36 @@
     const place = PK.devicePlace && PK.devicePlace();
     const wxEl = $("#ae-wx-status");
     wxEl.textContent = !place
-      ? "Set a location"
+      ? "Set a location (your home place on the hub's weather) first; until then nothing is read."
       : wx
-        ? `Last Open-Meteo sample (${wx.at}): ${wx.tempF}°F · Wind ${wx.windMph} mph · Precip ${wx.precipMm} mm.`
-        : "Stored baseline corridor logs shared read-only to Bastion (prometheus.aether.alerts).";
+        ? `Last reading (${wx.at}): ${wx.tempF}°F, wind ${wx.windMph} mph, ${wx.precipMm} mm of rain or snow.`
+        : "Nothing read yet. A reading also fills in the home road's wind.";
     wxEl.setAttribute("data-state", !place ? "noloc" : wx ? "sample" : "baseline");
 
-    const pills = { clear: "pill", advisory: "pill warn", watch: "pill warn", closed: "pill hot" };
-    $("#ae-alerts").replaceChildren(...D.alerts.map((a) => h("div.kv.ae-corr.st-" + (a.status || "clear"), null,
-      h("span", null, h("b", null, a.corridor), h("br"), h("span.stat-s", null, logged(a) ? [a.note || null, a.windMph != null ? `Wind ${a.windMph} mph` : null, a.aqi != null ? `AQI ${a.aqi}` : null, a.updated ? `logged ${a.updated}` : null].filter(Boolean).join(" · ") : "Not logged yet. Log what you see below.")),
-      h("span." + (pills[a.status] || "pill"), null, logged(a) ? a.status : "not logged")
+    const pills = { clear: "pill", chains: "pill warn", advisory: "pill warn", watch: "pill warn", closed: "pill hot" };
+    $("#ae-alerts").replaceChildren(...D.alerts.map((a) => h("button.kv.ae-corr.st-" + (logged(a) ? a.status : "unlogged") + (today(a) ? ".fresh" : ""), { type: "button", "data-pass": a.id, onclick: () => pickPass(a.id, true) },
+      h("span", null, h("b", null, a.corridor), h("span.stat-s", null, logged(a) ? [seen(a), a.windMph != null ? `wind ${a.windMph} mph` : null, a.aqi != null ? `air ${a.aqi} AQI` : null, a.note || null].filter(Boolean).join(" · ") : "Not logged yet")),
+      h("span." + (pills[a.status] || "pill"), null, SAY[logged(a) ? a.status : "unlogged"] || a.status)
     )));
-    $("#ae-alert-form").id.replaceChildren(...D.alerts.map((a) => h("option", { value: a.id }, a.corridor)));
+    const form = $("#ae-alert-form"), was = form.id && form.id.value;
+    $("#ae-pass-pick").replaceChildren(...D.alerts.map((a, i) => h("label.ae-opt.ae-passopt", null,
+      h("input", { type: "radio", name: "id", value: a.id, ...((was ? was === a.id : i === 0) ? { checked: "" } : {}) }),
+      h("span", null, h("b", null, shortName(a)), h("small", null, logged(a) ? `${SAY[a.status] || a.status} · ${seen(a)}` : "not logged")))));
 
     /* AET-GEM-04 (2026-11-17): the verified feed table — endpoint, auth, CORS, limits,
        docs — rendered in the telemetry pane. */
     const feedsBox = $("#ae-feeds");
     if (feedsBox) feedsBox.replaceChildren(
-      h("h3", { style: "margin:14px 0 6px" }, "Data feeds (AET-GEM-04)"),
-      ...FEEDS.map((f) => h("div.kv", null,
-        h("span", null, h("b", null, f.feed), h("br"), h("span.stat-s", null, `${f.gives} · auth: ${f.auth} · CORS: ${f.cors} · ${f.limits}`)),
-        h("span", null, h("a", { href: feedUrl(f), target: "_blank", rel: "noopener", class: "stat-s" }, "endpoint ↗"), " ", h("a", { href: f.docs_url, target: "_blank", rel: "noopener", class: "stat-s" }, "docs ↗"))))
+      h("p.sub", null, "Each opens the agency's own page for your home place. The air-quality pages need your own free AirNow key."),
+      ...FEEDS.map((f) => h("div.kv.ae-feed", null,
+        h("span", null, h("b", null, f.gives), h("span.stat-s", null, f.feed.replace(/ \(lat\/long\)/, "") + (f.auth === "free key" ? " · needs a free key" : ""))),
+        h("span.ae-links", null, h("a", { href: feedUrl(f), target: "_blank", rel: "noopener" }, "Open ↗"), h("a", { href: f.docs_url, target: "_blank", rel: "noopener" }, "About ↗"))))
     );
 
     const outs = D.outages.sort((a, b) => String(b.date).localeCompare(String(a.date)));
     $("#ae-outages").replaceChildren(...(outs.length ? outs.map((o) => h("div.kv.ae-out", null,
-      h("span", null, h("b", null, `${o.date} · ${o.cause} (${o.durationH}h)`), h("br"), h("span.stat-s", null, o.note)),
-      h("button.btn.quiet.small", { type: "button", onclick: () => { S.remove("outages", o.id); paint(); emitStore(); } }, "Delete")
+      h("span", null, h("b", null, `${o.date} · ${CAUSE[o.cause] || o.cause} · ${o.durationH} h`), o.note ? h("span.stat-s", null, o.note) : null),
+      h("button.btn.quiet.small", { type: "button", onclick: () => { const all = S.list("outages"); S.remove("outages", o.id); paint(); emitStore(); toast("Outage taken off the log", 8000, () => { S.set("outages", all); paint(); emitStore(); }); } }, "Delete")
     )) : [h("p.empty", null, "No PSPS or grid outages logged yet.")]));
   }
 
@@ -346,7 +384,7 @@
       loads[a.id] = { on: false, hours: cur.hours != null ? cur.hours : a.defaultH };
     }
     S.set("solar", { ...cfg, loads });
-    toast("PSPS Critical Holdover — non-essential loads shed");
+    toast("Outage mode: only the essentials stay on");
     paint();
     emitStore();
   });
@@ -355,21 +393,42 @@
     e.preventDefault();
     const f = e.target, cur = getSolar();
     S.set("solar", { ...cur, season: f.season.value, arrayW: +f.arrayW.value || 0, bankWh: +f.bankWh.value || 2048, derate: +f.derate.value || 0.78 });
-    toast("Solar sizing updated");
+    toast("Saved. The panel in the painting shows the new balance.");
     paint();
     emitStore();
   });
 
+  /* Log a pass: which one and what you see; when (now unless you say), wind and a note under More. The road in the painting and the
+     gold card take it at once, and Undo puts back exactly what was there (22 Dec 2026). A new log is a new sighting: its wind and note
+     are the ones given now, not the last sighting's. */
+  function pickPass(id, focus) {
+    const f = $("#ae-alert-form"), r = f.querySelector(`input[name="id"][value="${CSS.escape(id)}"]`); if (!r) return;
+    r.checked = true; f.at.value = local(new Date());
+    if (focus) { try { (f.querySelector('input[name="status"]:checked') || r).focus({ preventScroll: true }); } catch (_) { /* fine */ } }
+    if (focus !== false) { const box = $("#ae-log"); if (box && box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: "start" }); }
+  }
+  function undoLog(prev) {
+    S.set("alerts", prev); window.AETHER.last = null;
+    paint(); emitStore("alerts"); toast("Put back as it was");
+  }
   $("#ae-alert-form").addEventListener("submit", (e) => {
     e.preventDefault();
-    const f = e.target, list = getAlerts();
-    const next = list.map((a) => a.id === f.id.value ? { ...a, status: f.status.value, windMph: f.windMph.value === "" ? null : +f.windMph.value, note: f.note.value.trim() || (logged(a) ? a.note : ""), updated: day() } : a);
-    S.set("alerts", next);
-    if (window.PB && PB.events) PB.events.publish({ type: "aether.alert", pillar: "aether", ref: f.id.value, title: `${f.id.value}: ${f.status.value}` });
-    f.note.value = "";
-    toast("Corridor updated");
+    const f = e.target, list = getAlerts(), id = f.id.value, st = f.status.value;
+    if (!id || !st) { toast("Pick a pass and what you see"); return; }
+    const when = f.at.value ? new Date(f.at.value) : new Date(), t = isNaN(when) ? new Date() : when;
+    const prev = JSON.parse(JSON.stringify(list));
+    const next = list.map((a) => a.id === id ? { ...a, status: st, windMph: f.windMph.value === "" ? null : +f.windMph.value, note: f.note.value.trim(), updated: day(t), seenAt: t.toISOString() } : a);
+    S.set("alerts", next);   // prometheus.aether.alerts: what other pillars (Bastion, the hub) read for the passes
+    if (window.PB && PB.events) PB.events.publish({ type: "aether.alert", pillar: "aether", ref: id, title: `${id}: ${st}` });
+    const a = next.find((x) => x.id === id);
+    window.AETHER.last = { id, status: st, t: Date.now(), undo: () => undoLog(prev) };
+    f.note.value = ""; f.windMph.value = ""; f.at.value = ""; const more = $("#ae-log-more"); if (more) more.open = false;
     paint();
-    emitStore();
+    emitStore("alerts", id);
+    toast(`${shortName(a)}: ${SAY[st] || st}. The road shows it.`, 9000, () => undoLog(prev));
+    /* back up to the painting, where that stretch of road now glows in its colour and the card offers the next pass */
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" }));
   });
 
   $("#ae-outage-form").addEventListener("submit", (e) => {
@@ -378,7 +437,7 @@
     const o = S.add("outages", { date: f.date.value, durationH: +f.durationH.value || 1, cause: f.cause.value, note: f.note.value.trim() });
     if (window.PB && PB.events) PB.events.publish({ type: "aether.outage", pillar: "aether", ref: o.id, title: `${o.cause} (${o.durationH}h)` });
     f.note.value = "";
-    toast("Outage logged");
+    toast(`Logged: ${o.date}, ${o.durationH} h out`, 8000, () => { S.remove("outages", o.id); paint(); emitStore(); toast("Taken off the log"); });
     paint();
     emitStore();
   });
@@ -389,7 +448,7 @@
     if (!place) {
       const status = $("#ae-wx-status");
       if (status) status.textContent = "Set a location";
-      toast("Set a location");
+      toast("Set a location first");
       return;
     }
     btn.disabled = true;
@@ -404,11 +463,11 @@
       try { localStorage.setItem("prometheus.shared.wx", JSON.stringify({ fetchedAt: new Date().toISOString(), tempF: wx.tempF, windMph: wx.windMph, alerts: [] })); } catch (_) {}
       const alerts = getAlerts().map((a, idx) => a.id === "frazier" ? { ...a, windMph: wx.windMph, status: wx.windMph >= 35 ? "advisory" : logged(a) ? a.status : "clear", note: logged(a) && a.note ? a.note : "From the home weather reading", updated: day() } : a);
       S.set("alerts", alerts);
-      toast(`Synced the field reading (${wx.tempF}°F, ${wx.windMph} mph wind)`);
+      toast(`Read: ${wx.tempF}°F, ${wx.windMph} mph wind`);
       paint();
       emitStore();
     } catch (e) {
-      toast("Offline or Open-Meteo unreachable — local baseline preserved");
+      toast("No signal for the weather just now; what you logged is kept");
     } finally {
       btn.disabled = false;
     }
@@ -420,7 +479,7 @@
     const due = day(d);
     if (window.PB && PB.deadlines) {
       PB.deadlines.publish({ title: "Aether: Winter PSPS, chains & solar bank load check", date: due, source: "aether", kind: "readiness", ref: "psps-check" });
-      toast(`Published readiness check for ${due} to shared calendar`);
+      toast(`On your calendar for ${due}: chains, outage kit and battery check`);
     }
   });
 
@@ -458,6 +517,10 @@
     if (inp) { inp.addEventListener("input", paintBlackIce); inp.addEventListener("change", paintBlackIce); }
   });
 
+  Object.assign(window.AETHER, { pickPass, seen, today, last: null });
   paint();
   paintBlackIce();
+  const of = $("#ae-outage-form"); if (of && !of.date.value) of.date.value = day();
+  /* the day's curve draws at its real width once its fold is opened */
+  const cf = $("#ae-fold-curve"); if (cf) cf.addEventListener("toggle", () => { if (cf.open) paint(); });
 })();

@@ -90,7 +90,7 @@
       title: (r) => `${r.id} · ${r.name.replace(/\s+/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}`,
       value: (r) => r.measures, meta: (r) => [`${r.dist_mi} mi`, `${Number(r.elev_ft).toLocaleString()} ft`, r.network, `seen ${r.observed}`],
       url: (r) => r.latest_url,
-      note: "From Gemini's AET-GEM-09 list (2026-11-19); distances re-checked from the coordinates by Claude.",
+      note: "Seen live on 19 Nov 2026; distances worked out from each station's coordinates.",
     });
   }
 
