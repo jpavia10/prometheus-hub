@@ -885,7 +885,7 @@
     },
     {
       "id": "mythos",
-      "name": "Mythos · Creative & Lore Studio",
+      "name": "Mythos · Games and stories",
       "shortName": "Mythos",
       "what": "Worldbuilding, fiction drafts, guitar & lyric notebooks, moodboards and essays.",
       "repo": "",
@@ -1659,7 +1659,7 @@
     },
     {
       "id": "mythos",
-      "name": "Mythos · Creative & Lore Studio",
+      "name": "Mythos · Games and stories",
       "kind": "capability",
       "what": "Worldbuilding, fiction drafts, guitar & lyric notebooks, moodboards and personal essays.",
       "route": "pillars/mythos/",
