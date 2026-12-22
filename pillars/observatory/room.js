@@ -28,6 +28,11 @@
   let sel = null, PL = null, aim = 0, from = MOUTH, to = null, flash = -9;
   function choose(id, S) { sel = id; aim = 0; flash = S ? S.t : flash; if (PL) PL.refresh(); }
 
+  let covers = [], coverAt = -9;
+  function covered(S, x, y, w, ht) {
+    if (S.t - coverAt > 0.5 || S.t < coverAt) { coverAt = S.t; covers = [...document.querySelectorAll(".hero h1, .hero .kicker, [data-place-now] > *")].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height); }
+    return covers.some((r) => x < r.right + 4 && x + w > r.left - 4 && y < r.bottom + 4 && y + ht > r.top - 4);
+  }
   const scene = {
     label: "The observatory at night. The subjects your ideas keep returning to are stars in the sky, bigger the more of your ideas they come from. Tap a star for its newest headline; tap the dome to scan the sky.",
     hover(x, y, S) { S.canvas.style.cursor = starAt(x, y, S) != null || inside(x, y, DOME.map((p) => scr(S, p))) ? "pointer" : "default"; },
@@ -55,16 +60,20 @@
       /* the dome's screens glow when there are headlines */
       if (D.signals.length || scanning) { g.save(); g.globalCompositeOperation = "lighter"; for (const p of SCREENS) { const q = scr(S, p), r = S.per(0.035) * (scanning && !S.still ? 1 + 0.25 * Math.sin(t * 6) : 1); const gr = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); gr.addColorStop(0, `rgba(170,200,255,${0.45 * S.fade})`); gr.addColorStop(1, "rgba(150,180,255,0)"); g.fillStyle = gr; g.fillRect(q[0] - r, q[1] - r, r * 2, r * 2); } g.restore(); }
       /* the stars and their names */
-      subs.forEach((s, i) => {
+      const placed = [], order = subs.map((s, i) => i).sort((a, b) => (subs[b].id === sel) - (subs[a].id === sel));
+      order.forEach((i) => { const s = subs[i];
         const p = pts[i], c = rgb(COL[i % COL.length]), on = s.id === sel, n = heads(D, s.id).length, r = S.per(0.008 + 0.014 * ((s.ideas || 1) / maxI)) * (on ? 1.35 : 1);
         const tw = S.still ? 1 : 0.85 + 0.15 * Math.sin(t * 1.7 + i * 1.3) + (on ? 0.3 * Math.exp(-(t - flash) * 2) : 0);
         g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 4.5); gr.addColorStop(0, `rgba(${c.join(",")},${0.75 * tw * S.fade})`); gr.addColorStop(0.25, `rgba(${c.join(",")},${0.3 * tw * S.fade})`); gr.addColorStop(1, `rgba(${c.join(",")},0)`); g.fillStyle = gr; g.fillRect(p[0] - r * 4.5, p[1] - r * 4.5, r * 9, r * 9);
         g.fillStyle = `rgba(255,255,255,${0.95 * S.fade})`; g.beginPath(); g.arc(p[0], p[1], r * 0.45, 0, Math.PI * 2); g.fill(); g.restore();
         if (n && !on) { g.save(); g.globalAlpha = S.fade; g.fillStyle = `rgb(${c.join(",")})`; g.font = `600 13px ${SANS}`; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(String(n), p[0] + r * 1.4, p[1] - r * 1.4); g.restore(); }
-        const name = s.name, wide = S.w > 700;
-        if (on || wide || subs.length <= 6) {
+        const name = s.name;
+        {
           g.save(); g.globalAlpha = S.fade; g.font = `${on ? 600 : 500} ${on ? 16 : 13}px ${on ? SERIF : SANS}`; g.textAlign = "center"; g.textBaseline = "top";
-          const tw2 = g.measureText(name).width, x = clamp(p[0], tw2 / 2 + 8, S.w - tw2 / 2 - 8), y = p[1] + r * 2.2;
+          const tw2 = g.measureText(name).width, x = clamp(p[0], tw2 / 2 + 8, S.w - tw2 / 2 - 8), y = p[1] + r * 2.2, box = [x - tw2 / 2 - 8, y - 3, tw2 + 16, (on ? 16 : 13) + 8];
+          /* a name never sits under the top bar, the headline or the card, or on another name (the chosen one is placed first) */
+          if (box[1] < 58 || covered(S, ...box) || (!on && placed.some((b) => box[0] < b[0] + b[2] + 4 && box[0] + box[2] + 4 > b[0] && box[1] < b[1] + b[3] + 2 && box[1] + box[3] + 2 > b[1]))) { g.restore(); return; }
+          placed.push(box);
           g.fillStyle = "rgba(4,6,14,.72)"; g.beginPath(); g.roundRect(x - tw2 / 2 - 8, y - 3, tw2 + 16, (on ? 16 : 13) + 8, 10); g.fill();
           g.fillStyle = on ? "#fbf1dd" : `rgb(${c.join(",")})`; g.fillText(name, x, y + 1); g.restore();
         }

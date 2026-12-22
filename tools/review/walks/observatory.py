@@ -3,7 +3,7 @@ headline the card offers and keep it as an observation."""
 
 
 def walk(pg, out, dev, log, shot):
-    pg.wait_for_function("window.__observatoryRoom && window.OBSERVATORY && window.OBSERVATORY.noteFrom", timeout=20000)
+    pg.wait_for_function("!!(window.__observatoryRoom && window.OBSERVATORY && window.OBSERVATORY.noteFrom)", timeout=20000, polling=400)
     card = "({ kicker: document.querySelector('.place-kicker').textContent, title: document.querySelector('.place-title').textContent, go: document.querySelector('.place-go').textContent })"
     p = pg.evaluate("(() => { const R = window.__observatoryRoom, s = R.stars()[2]; const q = R.at(s[0], s[1]); return { x: q[0], y: q[1] }; })()")
     pg.mouse.click(p["x"], p["y"]); pg.wait_for_timeout(1200)
@@ -11,7 +11,7 @@ def walk(pg, out, dev, log, shot):
     log["shots"].append(shot(pg, out, f"{dev}-04-star"))
     pg.evaluate("OBSERVATORY.scan({ timeoutMs: 8000 })"); pg.wait_for_timeout(500)
     log["scanning"] = pg.evaluate(card)
-    pg.wait_for_function("OBSERVATORY.data().state !== 'scanning'", timeout=90000); pg.wait_for_timeout(900)
+    pg.wait_for_function("!!(OBSERVATORY.data().state !== 'scanning')", timeout=90000, polling=400); pg.wait_for_timeout(900)
     log["scanned"] = pg.evaluate("({ state: OBSERVATORY.data().state, error: OBSERVATORY.data().error, signals: OBSERVATORY.data().signals.length, card: " + card + " })")
     log["shots"].append(shot(pg, out, f"{dev}-05-scanned"))
     if log["scanned"]["signals"]:
