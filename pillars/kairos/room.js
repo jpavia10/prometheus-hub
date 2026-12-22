@@ -111,7 +111,7 @@
   /* a saved event shows here at once: its light on the ring, its month lit, the card naming it with Undo (app.js "kairos:saved") */
   addEventListener("kairos:saved", (e) => {
     const id = e.detail && e.detail.id, r = id && K.rows().find((x) => x.ref === id || x.id === id); if (!r) return;
-    justAdded = id; selRow = r; selMonth = +r.date.slice(5, 7) - 1; if (PL) PL.refresh();
+    e.detail.shown = true; justAdded = id; selRow = r; selMonth = +r.date.slice(5, 7) - 1; if (PL) PL.refresh();
     try { scrollTo({ top: 0, behavior: "smooth" }); } catch (_) { scrollTo(0, 0); }
   });
   function now() {
@@ -178,7 +178,7 @@
   window.KAIROS_STAGE_MOUNT = (o) => PK.inset(box.querySelector(".k-stage-frame"), o);
 
   PL = PK.place({ scene, now, shelves, desk: { title: "The clock's tools", note: "Quick add, the focus clock, the next 14 days, risk, every deadline" } });
-  addEventListener("pk:store", () => PL && PL.refresh());
+  addEventListener("pk:store", () => PL && PL.refresh()); addEventListener("kairos:painted", () => PL && PL.refresh());
   /* the focus block counts down outside the store: refresh the card once a second while one runs */
   let ran = false; setInterval(() => { const f = K.focus(); if (f.end || ran) { const ended = ran && !f.end; ran = !!f.end; if (PL) (ended ? PL.refresh() : PL.now()); } }, 1000);
   window.__kairosRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), lamps: LAMPS, hub: HUB, year, sel: () => ({ month: selMonth, row: selRow && selRow.title }) };

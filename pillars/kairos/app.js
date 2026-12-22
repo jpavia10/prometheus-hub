@@ -356,6 +356,8 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
 
     const fs = S.list("focus"), todayM = fs.filter((f) => f.date === t).reduce((s, f) => s + (+f.minutes || 0), 0);
     $("#k-focus-stats").textContent = `Today: ${todayM} min of focus · ${fs.length} block${fs.length === 1 ? "" : "s"} in all`;
+    /* the shared list writes no store event, so a change made here (done, undone, a cycle moved on) tells the room itself */
+    try { dispatchEvent(new CustomEvent("kairos:painted")); } catch (_) {}
   }
 
   function paintDaybook(rows){
@@ -415,8 +417,9 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
     if(window.PB){PB.deadlines.publish({title:"Calendar event",date:ev.date,time:ev.time||null,source:"kairos",kind:"event",ref:ev.id});if(PB.events)PB.events.publish({type:"time.event",pillar:"kairos",ref:ev.id,title:"Calendar event"});}
     /* the result shows in the room: the clock lights it and the gold card names it (room.js, "kairos:saved"); Undo takes it out again */
     selectedDay=ev.date;paint();
-    toast(`Added: ${ev.title}, ${niceDate(ev.date)}${ev.time?" at "+clock12(ev.time):""}.`,9000,()=>removeEvent(ev.id));
-    try{dispatchEvent(new CustomEvent("kairos:saved",{detail:{id:ev.id}}));}catch(_){}
+    const said={id:ev.id,shown:false};
+    try{dispatchEvent(new CustomEvent("kairos:saved",{detail:said}));}catch(_){}
+    if(!said.shown)toast(`Added: ${ev.title}, ${niceDate(ev.date)}${ev.time?" at "+clock12(ev.time):""}.`,9000,()=>removeEvent(ev.id));   // the room shows it with its own Undo
     return true;
   }
   function removeEvent(id){
