@@ -45,3 +45,10 @@ test("when shipping is cheaper the gold button says so instead of planning a dri
   const room = readFileSync(new URL("../../pillars/quartermaster/room.js", import.meta.url), "utf8");
   assert.match(room, /action: ship \? "Compare shipping" : "Plan the run"/);
 });
+
+test("a fresh device shows the corridors: named on the map and a shelf of them", async () => {
+  const { readFileSync } = await import("node:fs");
+  const room = readFileSync(new URL("../../pillars/quartermaster/room.js", import.meta.url), "utf8");
+  assert.match(room, /id: "corridors", title: "The corridors"/);
+  assert.match(room, /an empty corridor still names where it goes/);
+});

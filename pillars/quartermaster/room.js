@@ -60,10 +60,15 @@
       /* the map: a route per corridor with stops on it */
       const home = scr(S, uv(...HOME));
       g.save(); g.globalCompositeOperation = "lighter"; const hg = g.createRadialGradient(home[0], home[1], 0, home[0], home[1], Math.max(10, 26 * k)); hg.addColorStop(0, `rgba(160,255,240,${0.55 * S.fade})`); hg.addColorStop(1, "rgba(120,240,230,0)"); g.fillStyle = hg; g.fillRect(home[0] - 40, home[1] - 40, 80, 80); g.restore();
+      const placed = [];
       for (const c of Q.corridors) {
         const end = ENDS[c.id]; if (!end) continue;
         const n = X.by[c.id].length, on = X.filter === c.id, e = scr(S, uv(...end)), mid = [(home[0] + e[0]) / 2, Math.min(home[1], e[1]) - 10 * k];
-        if (!n && !on) { g.save(); g.globalAlpha = 0.35 * S.fade; g.setLineDash([3, 5]); g.strokeStyle = "#9fe9e0"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(home[0], home[1]); g.quadraticCurveTo(mid[0], mid[1], e[0], e[1]); g.stroke(); g.restore(); continue; }
+        if (!n && !on) { g.save(); g.globalAlpha = 0.5 * S.fade; g.setLineDash([3, 5]); g.strokeStyle = "#9fe9e0"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(home[0], home[1]); g.quadraticCurveTo(mid[0], mid[1], e[0], e[1]); g.stroke(); g.restore();
+          /* an empty corridor still names where it goes, where its name fits */
+          const lab = short(c); g.save(); g.globalAlpha = S.fade; g.font = `600 13px ${SANS}`; const w = g.measureText(lab).width + 16, x = clamp(e[0] - w / 2, 6, S.w - w - 6), y = e[1] + 8;
+          if (!covered(S, x, y, w, 24) && !placed.some((b) => x < b[0] + b[2] + 4 && x + w > b[0] - 4 && y < b[1] + 28 && y + 24 > b[1] - 4)) { placed.push([x, y, w]); g.fillStyle = "rgba(6,16,18,.72)"; g.beginPath(); g.roundRect(x, y, w, 24, 12); g.fill(); g.fillStyle = "#bfe9e2"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, y + 12.5); }
+          g.restore(); continue; }
         g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round"; g.shadowColor = on ? "#ffd27a" : "#6ff0e0"; g.shadowBlur = 10;
         g.strokeStyle = on ? `rgba(255,214,140,${0.95 * S.fade})` : `rgba(130,250,235,${0.8 * S.fade})`; g.lineWidth = Math.max(2, 3.2 * k); g.beginPath(); g.moveTo(home[0], home[1]); g.quadraticCurveTo(mid[0], mid[1], e[0], e[1]); g.stroke();
         if (!S.still) { const u = (t * 0.35 + c.id.length * 0.17) % 1, a = 1 - u, px = a * a * home[0] + 2 * a * u * mid[0] + u * u * e[0], py = a * a * home[1] + 2 * a * u * mid[1] + u * u * e[1]; g.fillStyle = `rgba(255,255,255,${0.9 * S.fade})`; g.beginPath(); g.arc(px, py, 2.2, 0, Math.PI * 2); g.fill(); }
@@ -71,7 +76,7 @@
         /* the count at the route's end */
         const lab = `${short(c)} · ${n}`;
         g.save(); g.globalAlpha = S.fade; g.font = `${on ? 700 : 600} 13px ${SANS}`; const w = g.measureText(lab).width + 16, x = clamp(e[0] - w / 2, 6, S.w - w - 6), y = e[1] + 8;
-        if (!covered(S, x, y, w, 24)) { g.fillStyle = on ? "rgba(40,30,12,.9)" : "rgba(6,16,18,.82)"; g.beginPath(); g.roundRect(x, y, w, 24, 12); g.fill(); g.fillStyle = on ? "#ffd27a" : "#a8fff0"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, y + 12.5); }
+        if (!covered(S, x, y, w, 24)) { placed.push([x, y, w]); g.fillStyle = on ? "rgba(40,30,12,.9)" : "rgba(6,16,18,.82)"; g.beginPath(); g.roundRect(x, y, w, 24, 12); g.fill(); g.fillStyle = on ? "#ffd27a" : "#a8fff0"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, y + 12.5); }
         g.restore();
       }
       /* the shelves: one amber light per consumable below par */
@@ -133,6 +138,7 @@
     const stopItems = X.stops.slice(0, 12).map((s) => { const c = Q.corridors.find((x) => x.id === s.corridor) || Q.corridors[0]; return { id: s.id, title: s.item, sub: [short(c), s.store || null].filter(Boolean).join(" · "), art: { sig: "s" + s.id + s.corridor, draw: (g, w, ht) => door(g, w, ht, "M-26 -16h52v40h-52z M-26 -4h52 M-8 -26h16v10", "#ffd27a") }, open: () => { tab("t-runs"); Q.selectCorridor(s.corridor); } }; });
     return [
       stopItems.length ? { id: "queue", title: "The queue", note: "Open stops, by corridor", shape: "square", items: stopItems } : null,
+      { id: "corridors", title: "The corridors", note: "Where the errands go, and how far", shape: "square", items: Q.corridors.map((c) => ({ id: c.id, title: short(c), sub: c.roundTripMiles ? `${c.roundTripMiles} mi round trip · ${c.hubs}` : c.hubs, tag: X.by[c.id] && X.by[c.id].length ? String(X.by[c.id].length) : null, art: { sig: "c" + c.id + (X.by[c.id] || []).length, draw: (g, w, ht) => door(g, w, ht, c.roundTripMiles ? "M-30 22c18 -10 30 -34 60 -44 M-30 22a4 4 0 1 0 0.1 0 M30 -22a4 4 0 1 0 0.1 0" : "M-26 -16h52v40h-52z M-26 -4h52") }, open: () => { const f = document.getElementById("qm-stop-form"); tab("t-runs", "#qm-stop-form"); if (f && f.corridor) f.corridor.value = c.id; } })) },
       { id: "tools", title: "The office", shape: "square", items: TOOLS.map(([id, t, sb, tb, q, d]) => ({ id, title: t, sub: sb, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => tab(tb, q) })) },
     ];
   }
