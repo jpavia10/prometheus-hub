@@ -124,7 +124,51 @@
 .r-reader::backdrop{background:#050b13d9}.r-reader h2{font:400 clamp(24px,4vw,36px) Georgia,serif;overflow-wrap:anywhere}.r-reader-status{color:#a9cde8}.r-reader-meta{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr);gap:8px 14px}.r-reader-meta dt{color:#adbbca;font-size:13px}.r-reader-meta dd{margin:0;overflow-wrap:anywhere}.r-reader-preview{margin:16px 0;max-height:50vh;overflow:auto}.r-reader-preview img{display:block;max-width:100%;max-height:48vh;object-fit:contain;margin:auto}.r-reader-preview pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#080f18;border-radius:8px}.r-reader details{padding:12px 0}.r-reader .btn{min-height:48px}.r-reader input{max-width:100%}
 
 /* 22 Dec 2026, the archive (room.js): readable sizes and 44 px targets on a phone; the year-ahead picture sits with the docket. */
-body[data-place] :is(.pill, .stamp, .plate-k, .drawer-count, .led-date, .led-days, .docket-main code, .index-panel #r-count, .led-loc, .stat-s) { font-size: 13px; letter-spacing: .05em; }
+body[data-place] :is(.pill, .stamp, .plate-k, .drawer-count, .led-date, .led-days, .docket-main code, .index-panel #r-count, .led-loc) { font-size: 13px; letter-spacing: .05em; }
+body[data-place] #app .stat-s { font-size: 14px; letter-spacing: 0; line-height: 1.5; }
 body[data-place] :is(.btn.small, .btn.quiet, #app select, #app textarea, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn, .r-reader .btn) { min-height: 44px; }
 body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
 .r-stage-frame canvas { display: block; width: 100%; height: 260px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #12263a, #05080e 72%); }
+
+/* ——— the second room (22 Dec 2026): filing a paper is three things on the room's own paper, the rest under More ——— */
+body[data-place] #r-form.r-file { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.r-kinds { margin: 0; padding: 0; border: 0; min-width: 0; }
+.r-kinds legend { padding: 0; margin-bottom: 8px; font: 500 14px var(--sans, system-ui, sans-serif); color: var(--p-soft, #cfc6b4); }
+.r-kind-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.r-kind { position: relative; display: inline-flex; }
+.r-kind input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.r-kind span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px 10px 4px 4px;
+  border: 1px solid var(--p-rim, rgba(219, 190, 131, .3)); background: rgba(9, 19, 27, .6);
+  font: 400 15px var(--p-serif, Georgia, serif); letter-spacing: .04em; text-transform: capitalize; color: var(--p-soft, #cfc6b4); transition: background .2s, color .2s, border-color .2s; }
+.r-kind input:checked + span { border-color: var(--p-gold, #f4d494); color: #1a1408; background: linear-gradient(180deg, var(--p-gold, #f4d494), var(--p-gold-2, #d9ac5e)); }
+.r-kind input:focus-visible + span { outline: 2px solid var(--p-gold, #f4d494); outline-offset: 2px; }
+.r-hint { display: block; margin-top: -2px; font-size: 13px; color: var(--faint); font-weight: 400; }
+.r-more { grid-column: 1 / -1; border-top: 1px solid var(--p-rim, rgba(219, 190, 131, .3)); }
+.r-more > summary { min-height: 48px; display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font: 500 15px var(--sans, system-ui, sans-serif); color: var(--p-gold, #f4d494); }
+.r-more > summary::-webkit-details-marker { display: none; }
+.r-more > summary::before { content: "+"; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid currentColor; font-size: 15px; line-height: 1; }
+.r-more[open] > summary::before { content: "−"; }
+.r-more > .r-more-body { margin: 4px 0 6px; }
+.r-file-acts { display: flex; gap: 10px; }
+.r-file-acts .btn { min-width: 140px; min-height: 48px; font-size: 16px; }
+body[data-place] .slip-panel { border-color: var(--p-rim, rgba(219, 190, 131, .3)); background: linear-gradient(180deg, rgba(20, 30, 40, .92), rgba(9, 19, 27, .94)); }
+
+/* what needs you: the two things you do about a paper sit on its line */
+.docket-acts { display: flex; gap: 8px; flex: none; }
+.docket-where { color: var(--faint); font-weight: 400; }
+@media (max-width: 560px) {
+  .docket-row { grid-template-areas: "stamp due" "main main" "acts acts"; }
+  .docket-acts { grid-area: acts; }
+}
+.docket-main b { font-family: var(--p-serif, Georgia, serif); font-weight: 400; font-size: 17px; color: var(--p-cream, #fbf1dd); }
+
+/* every paper: the search sits over the register */
+.register-panel .r-find { margin-bottom: 6px; }
+.register-panel #r-count { margin: 6px 0 4px; }
+.r-showall { display: block; width: 100%; margin-top: 14px; min-height: 48px; }
+.tpl-panel #r-tpls { flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.r-reader-acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; }
+body[data-place] :is(.r-hint, .docket-where, .r-kinds legend) { font-size: 13.5px; }
+#r-plate:empty { display: none; }
+.r-clear { display: grid; gap: 12px; justify-items: start; padding: 6px 0 2px; }
+.r-clear p { margin: 0; color: var(--p-soft, #cfc6b4); font-size: 15px; line-height: 1.5; }
