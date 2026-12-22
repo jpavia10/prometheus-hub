@@ -322,3 +322,12 @@ body[data-place] #app > h2, body[data-place] #app .g-queue > h2, body[data-place
   .g-now:not(.g-coop-grid) .g-nowart { display: none; }   /* the shelf above already shows each title card */
   .g-take { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 }
+/* the library on a phone: two title cards a row; each opens its journal, where your words and the notes are */
+@media (max-width: 600px) {
+  .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .g-tile .g-body { padding: 10px 10px 12px; gap: 6px; }
+  .g-tile .g-body :is(h3, .g-take, .g-note, .g-tags) { display: none; }
+  .g-tile .g-body .g-meta { font-size: 13px; }
+  .g-tile .g-body .btn { width: 100%; }
+  .g-art { height: 112px; } .g-art-title { font-size: 17px; } .g-art-mono { font-size: 70px; }
+}

@@ -30,7 +30,7 @@
   const queueSec = h("section.g-queue", { id: "g-queue", "aria-labelledby": "g-queue-h" }, h("h2#g-queue-h", null, "Your queue"));
   app.append(queueSec);
   const fold = (title, sub, id) => h("details.place-more.g-fold", id ? { id } : null, h("summary", null, h("b", null, title), sub ? h("span", null, sub) : null));
-  const LIB_SHOW = 4, TAKES_SHOW = 4;
+  const LIB_SHOW = 6, TAKES_SHOW = 4;
 
   /* ---- countdown marquee ---- */
   const cd = D.now.countdown || { title: "GTA VI", date: "2026-11-18", detail: "" };

@@ -10,7 +10,7 @@ const $=(id)=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=text;if(cls)n.className=cls;return n;};
 const button=(label,fn,cls="btn quiet small")=>{const b=el("button",label,cls);b.type="button";b.onclick=fn;return b;};
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const when=(iso)=>{if(!iso)return "";const d=new Date(iso);if(isNaN(d))return "";const t=new Date();const same=d.toDateString()===t.toDateString();return same?"Today":`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;};
+const when=(iso)=>{if(!iso)return "";const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso),d=m?new Date(+m[1],m[2]-1,+m[3]):new Date(iso);if(isNaN(d))return "";const t=new Date();const same=d.toDateString()===t.toDateString();return same?"Today":`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;};
 const ST={playing:"Playing",preloaded:"Preloaded",finished:"Finished",dropped:"Dropped",wishlist:"Wishlist",unknown:"In the mix"};
 const SHOW=5;
 let box=null,ref=null,writer=null,onChange=()=>{},busy=false,fresh=null,undo=null,showAll=false;
