@@ -6,7 +6,9 @@ def walk(pg, out, dev, log, shot):
     pg.wait_for_function("!!(window.__recordsRoom && window.RECORDS_APP && document.querySelector('.place-go'))", timeout=20000, polling=400)
     card = "({ kicker: document.querySelector('.place-kicker').textContent, title: document.querySelector('.place-title').textContent, sub: (document.querySelector('.place-sub') || {}).textContent, go: document.querySelector('.place-go').textContent })"
     log["empty"] = pg.evaluate(card)
+    pg.click(".place-go"); pg.wait_for_timeout(900)   # the gold button is how the form is reached, on a phone too
     f = pg.locator("#r-form")
+    log["form_shown"] = f.locator("[name=title]").is_visible()
     f.locator("[name=title]").fill("Walk check: car registration")
     f.locator("[name=category]").select_option("vehicle")
     f.locator("[name=issuer]").fill("DMV")
