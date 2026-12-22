@@ -74,7 +74,7 @@
 
     <section id="p-data" role="tabpanel" class="grid">
       <div id="apollo-data" class="span-12"></div>
-      <div id="apollo-biomarkers" class="glass span-12"></div>
+      <details class="glass span-12 a-fold"><summary>Lab markers and their ranges</summary><div id="apollo-biomarkers"></div></details>
     </section>
 
     <section id="p-hist" role="tabpanel" class="grid">
