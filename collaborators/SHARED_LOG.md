@@ -1,3 +1,7 @@
+## [2026-12-22] Claude · Highwater: a ship, moving buildings, and a view that turns
+
+Settlers sail in on a trader that beaches, lets them off and leaves, instead of appearing. A finished building can be picked up and set down elsewhere for nothing, with its workers following. Two fingers twist the view and a compass turns it a quarter; everything was drawn to be seen from any side already. The first goal is now the hall. Rings under chosen soldiers show on top of a wall, and a few broken pixels at the edge of striped cloth are gone.
+
 ## [2026-12-22] Claude · Soldiers on Highwater's walls; Mythos opens on its games
 
 **Highwater**: stairs go against any plain length of stone wall. Chosen soldiers climb them, walk along the top through towers and over gates, and take a place each; archers and mages reach further from there, others throw stones, the parapet shelters them, and raiders have to break the wall. Archers now aim ahead of someone who's running. **Mythos** opens on its painted desk with Highwater and the Fort first and large, and every old tool and address kept. That was the last one: every pillar page here is now a place, apart from Sylade (presence only) and Money's old address.
