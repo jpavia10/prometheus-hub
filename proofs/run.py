@@ -902,9 +902,11 @@ with sync_playwright() as p:
     # sheet follow the drawing on the table, a tap on the right of the table turns the sheet, and nothing is written
     cf = b.new_context(viewport={"width": 384, "height": 832}); pf = cf.new_page(); badf = []; pf.on("pageerror", lambda e: badf.append(str(e)[:100]))
     pf.goto(f"{URL}pillars/foundry/?still=1", wait_until="load"); pf.wait_for_function("window.FOUNDRY && window.FOUNDRY_DWG && document.querySelector('#y-table .table-sheet')", timeout=20000)
+    pf.wait_for_function("!!(!window.__foundryRoom || window.__foundryRoom.at(0.5, 0.5))", timeout=10000, polling=400)
     fy = pf.evaluate("""() => { const before = JSON.stringify(localStorage); const T = FOUNDRY.table(), kinds = T.map((x) => FOUNDRY_DWG.kind(x.t)); FOUNDRY.focus(3, true);
       const on = (document.querySelector('#y-table .dwg-chip.on') || {}).textContent, title = (document.querySelector('#y-table .sheet-title') || {}).textContent;
-      const cv = document.querySelector('.pk-stage canvas'), r = cv.getBoundingClientRect(); cv.dispatchEvent(new PointerEvent('pointerup', { clientX: r.right - 20, clientY: r.top + r.height / 2, bubbles: true }));
+      const cv = document.querySelector('.pk-stage canvas'), r = cv.getBoundingClientRect(), R = window.__foundryRoom, a = R && R.at(R.sheet[1][0], R.sheet[1][1]), z = R && R.at(R.sheet[2][0], R.sheet[2][1]);   /* a place (22 Dec 2026): the right edge of the painted sheet */
+      const tx = a && z ? (a[0] + z[0]) / 2 - 6 : r.right - 20, ty = a && z ? (a[1] + z[1]) / 2 : r.top + r.height / 2; cv.dispatchEvent(new PointerEvent('pointerup', { clientX: tx, clientY: ty, bubbles: true }));
       return { n: T.length, distinct: new Set(kinds).size, generic: kinds.filter((k) => k === 'gear').length, on, title, want: T[3] && T[3].t, after: FOUNDRY.focus(), wrote: JSON.stringify(localStorage) !== before }; }""")
     proof("FOUNDRY-2", "The Foundry is a drafting table: every invention on the board is drawn as its own concept sketch, the chips and the sheet follow the drawing on the table, a tap on the right turns the sheet, and looking writes nothing",
           fy["n"] >= 11 and fy["distinct"] == fy["n"] and fy["generic"] == 0 and fy["on"] == "04" and fy["title"] == fy["want"] and fy["after"] == 4 and not fy["wrote"] and not badf, json.dumps(fy) + (f"; errors {badf}" if badf else "")); cf.close()
