@@ -157,42 +157,25 @@
       cardsEl.innerHTML = `<div class="ko-empty">No one found for <b>${esc(query)}</b>. Try a family name, a year, or a place like Detroit or Tennessee.</div>`;
       return;
     }
+    const F = window.KINFAM;
     cardsEl.innerHTML = shown.map((p) => {
-      const fc = FACE[p.id];
-      const rel = p.id === L.root ? "You" : (K ? (K.rel(p.id, { side: true }) || "").replace(/^Your /, "") : p.status);
-      const place = homePlaceOf(p);
-      const evCount = (L.events || []).filter((e) => (e.who || []).includes(p.id)).length;
-      const phCount = photoCountOf(p.id);
-      const badgeParts = [];
-      if (evCount) badgeParts.push(`${evCount} record${evCount === 1 ? "" : "s"}`);
-      if (phCount) badgeParts.push(`${phCount} photo${phCount === 1 ? "" : "s"}`);
-      badgeParts.push(p.status);
-      const avatar = fc
-        ? `<img class="ko-face" src="${DOCS}t/${fc}.webp" alt="" loading="lazy" decoding="async">`
-        : `<span class="ko-monogram st-${esc(p.status)}">${esc(initials(fullName(p)))}</span>`;
+      const fc = FACE[p.id], rel = F ? F.rel(p.id) : K ? K.rel(p.id, { side: true }) : "", when = F ? F.years(p.id) : spanOf(p), place = homePlaceOf(p), ph = F ? F.photos(p.id).length : photoCountOf(p.id), pp = F ? F.papers(p.id).length : 0;
+      const has = [ph ? `${ph} picture${ph === 1 ? "" : "s"}` : "", pp ? `${pp} paper${pp === 1 ? "" : "s"}` : ""].filter(Boolean).join(", ");
       return `<article class="ko-card st-${esc(p.status)}" role="listitem">
-        <button type="button" class="ko-card-main" data-go="${esc(p.id)}">
-          ${avatar}
-          <span class="ko-meta">
-            <span class="ko-rel">${esc(rel || p.status)}</span>
-            <b class="ko-name">${esc(fullName(p))}</b>
-            <span class="ko-sub">${esc(spanOf(p))}${place ? " · " + esc(place.split(",")[0]) : ""}</span>
-          </span>
+        <button type="button" class="ko-card-main" data-person="${esc(p.id)}">
+          ${fc ? `<img class="ko-face" src="${DOCS}${fc}.webp" alt="" loading="lazy" decoding="async">` : `<span class="ko-face ko-locket" data-locket="${esc(p.id)}"></span>`}
+          <span class="ko-meta"><b class="ko-name">${esc(fullName(p))}</b><span class="ko-rel">${esc(rel)}</span><span class="ko-sub">${esc([when, place.split(",")[0]].filter(Boolean).join(" · "))}</span></span>
         </button>
-        <div class="ko-card-foot">
-          <span class="ko-ev-pill">${esc(badgeParts.join(" · "))}</span>
-          <span class="ko-card-links">
-            <button type="button" class="ko-mini-btn" data-tree-jump="${esc(p.id)}" title="Center on 2D tree">Tree</button>
-            <a class="ko-mini-btn" href="tree/#${esc(p.id)}" title="Fly to in 3D tree">3D ↗</a>
-          </span>
-        </div>
+        <div class="ko-card-foot"><span class="ko-ev-pill">${esc(has)}</span><span class="ko-card-links"><button type="button" class="ko-mini-btn" data-tree-jump="${esc(p.id)}">In the tree</button></span></div>
       </article>`;
     }).join("");
   }
 
+  const lockets = () => { if (window.KINPAGES) for (const el of cardsEl.querySelectorAll("[data-locket]")) if (!el.firstChild) el.append(window.KINPAGES.locket(el.dataset.locket, 160)); };
+  new MutationObserver(lockets).observe(cardsEl, { childList: true });
   /* Mount synchronously before first paint -> 0.000 CLS! */
   renderCards();
-  app.insertBefore(sec, app.firstChild);
+  app.insertBefore(sec, app.firstChild); lockets();
 
   qInput.addEventListener("input", () => {
     query = qInput.value.trim();
@@ -213,6 +196,7 @@
   });
 
   sec.addEventListener("click", (e) => {
+    const who = e.target.closest("[data-person]"); if (who && window.KINPAGES) { window.KINPAGES.person(who.dataset.person); return; }
     const jump = e.target.closest("[data-tree-jump]");
     if (jump && window.KIN_LINEAGE_UI) {
       e.stopPropagation();

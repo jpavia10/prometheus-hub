@@ -33,23 +33,23 @@
   app.innerHTML = `
     <section class="grid">
       <div id="kin-household" class="glass lit span-12">
-        <h2>Household &amp; fortnight</h2>
-        <p class="sub">Your next dated connection, the 14-day custody &amp; school horizon, transition bag readiness, and repeating pattern settings in one workspace.</p>
+        <h2>The next two weeks</h2>
+        <p class="sub">What is coming up, who has the kids, and a list for the next handoff.</p>
         <div class="k-bento">
           <div class="k-bento-main">
             <div id="k-next"></div>
-            <h3 class="circle-h">The next two weeks</h3>
+            <h3 class="circle-h">Day by day</h3>
             <div id="k-days"></div>
           </div>
           <div class="k-bento-side">
             <div class="k-subcard">
-              <h3 class="k-subh">Add a household date</h3>
-              <form class="form" id="k-item"><label class="f wide">What<input name="title" required maxlength="120" placeholder="Field trip form, soccer, dentist, handoff at school…"></label>
+              <h3 class="k-subh">Add a date</h3>
+              <form class="form" id="k-item"><label class="f wide">What<input name="title" required maxlength="120" placeholder="Dentist, soccer, a school form"></label>
                 <label class="f">Kind<select name="kind">${KINDS.map((k) => `<option>${k}</option>`).join("")}</select></label><label class="f">For<select name="who"><option value="">everyone</option></select></label>
                 <label class="f">Date<input name="date" type="date" required></label><label class="f">Time<input name="time" type="time"></label><button class="btn" type="submit">Add</button></form>
             </div>
             <div class="k-subcard">
-              <h3 class="k-subh">Schedule &amp; district calendar</h3>
+              <h3 class="k-subh">Who has the kids, and school days</h3>
               <form class="form" id="k-sch"><label class="f">Pattern<select name="pattern"><option value="">none set</option>${Object.entries(PATTERNS).map(([k, p]) => `<option value="${k}">${p.label}</option>`).join("")}</select></label>
                 <label class="f">Starting<input name="start" type="date"></label><button class="btn quiet" type="submit">Save pattern</button></form>
               <label class="f k-cal" style="margin-top:10px">School calendar<select id="k-cal"><option value="">none</option>${Object.entries(window.SCHOOL_CALENDARS || {}).map(([k, c]) => `<option value="${k}">${c.name}</option>`).join("")}</select></label>
@@ -59,15 +59,15 @@
         </div>
       </div>
       <div id="kin-circle" class="glass span-12">
-        <h2>Family circle &amp; linked pillars</h2>
-        <p class="sub">Living household roster, upcoming birthdays, school shields from Records, and family journeys from Odyssey.</p>
+        <h2>The people at home</h2>
+        <p class="sub">Everyone you keep here and their birthdays, with school papers from Records and family trips from Odyssey.</p>
         <div id="k-people"></div>
         <div class="k-subcard" style="margin-top:16px">
-          <h3 class="k-subh">Add to living household register</h3>
+          <h3 class="k-subh">Add someone</h3>
           <form class="form" id="k-person"><label class="f">Name<input name="name" required maxlength="40"></label><label class="f">Who<select name="role"><option value="kid">kid</option><option value="co-parent">co-parent</option><option value="family">family</option></select></label>
             <label class="f">Birthday<input name="born" type="date"></label><button class="btn quiet" type="submit">Add</button></form>
         </div>
-        <h3 class="circle-h" style="margin-top:22px">From Records &amp; Odyssey</h3>
+        <h3 class="circle-h" style="margin-top:22px">From Records and Odyssey</h3>
         <div id="k-other"></div>
       </div>
     </section>`;
@@ -104,7 +104,7 @@
           h("p.next-title", null, nx.title),
           h("p.next-meta", null, [nx.time, nx.meta].filter(Boolean).join(" · ")))),
       ...(then.length ? [h("div.next-then", null, h("span.next-then-k", null, "Then"), ...then.map((t) => h("span.next-then-it", null, h("b", null, asDate(t.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })), t.title)))] : [])
-    ] : [h("p.empty", null, "Nothing dated ahead. When something is on the calendar — a conference, a trip, a birthday — it leads the register here.")]));
+    ] : [h("p.empty", null, "Nothing is coming up. Add a date below and it shows here and on the kitchen calendar.")]));
     $("#k-days").replaceChildren(...Array.from({ length: 14 }, (_, n) => { const d = addDays(D.today, n), who = whoHas(d, D.sch), its = D.items.filter((i) => i.date === d), sch = D.school.filter((s) => s.due === d), tr = D.trips.filter((t) => t.start <= d && (t.end || t.start) >= d);
       const bds = D.people.map((p) => ({ p, b: nextBirthday(p.born, D.today) })).filter((x) => x.b && x.b.date === d);
       const sd = schoolDay(D.schoolCal, d);
@@ -131,13 +131,13 @@
           h("button.btn.quiet.small", { type: "button", onclick: () => { S.remove("people", p.id); paint(); } }, "Remove")),
         p.note ? h("p.person-note", null, p.note) : null,
         b ? h("p.person-bday", null, `Birthday in ${b.days} d · turns ${b.age}`) : null); }))
-    ]) : [h("p.empty", null, "No one in the register yet — add the first name below.")]));
+    ]) : [h("p.empty", null, "Add the people at home below, and their birthdays join the calendar.")]));
     $("#k-other").replaceChildren(...(D.school.length || D.trips.length ? [
       ...D.school.map((s) => h("div.kv", null, h("span", null, h("b", null, s.title), h("br"), h("span.stat-s", null, `Records · school${s.due ? " · due " + s.due : ""}`)), h("a.btn.quiet.small", { href: "../records/" }, "Open Records →"))),
       ...D.trips.map((t) => h("div.kv", null, h("span", null, h("b", null, t.name || t.dest), h("br"), h("span.stat-s", null, `Odyssey · with the kids · ${t.start}${t.end ? " to " + t.end : ""}`)), h("a.btn.quiet.small", { href: "../odyssey/" }, "Open Odyssey →")))
     ] : [
-      h("p.empty", null, "School documents in Records and trips marked kids in Odyssey show up here."),
-      h("div.kv", null, h("span.stat-s", null, "Add school records or family trips in linked pillars:"), h("span", null, h("a.btn.quiet.small", { href: "../records/" }, "Records →"), " ", h("a.btn.quiet.small", { href: "../odyssey/" }, "Odyssey →")))
+      h("p.empty", null, "School papers kept in Records, and Odyssey trips marked for the kids, show here."),
+      h("div.kv", null, h("span.stat-s", null, "Add one:"), h("span", null, h("a.btn.quiet.small", { href: "../records/" }, "Records →"), " ", h("a.btn.quiet.small", { href: "../odyssey/" }, "Odyssey →")))
     ]));
   }
   $("#k-item").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target; const it = S.add("items", { title: f.title.value.trim(), kind: f.kind.value, who: f.who.value, date: f.date.value, time: f.time.value });
@@ -160,17 +160,17 @@
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
   paint();
 
-  /* Custody-Swap Packing Checklist & Living-Relative Screen Redaction Toggle */
+  /* what goes in the bag at a handoff, and hiding birthdays while someone looks on */
   (function mountKinOps() {
     const host = $("#k-ops-slot") || $("#app");
     if (!host || typeof host.appendChild !== "function" || $("#k-ops-v2")) return;
     const PACK_KEY = "prometheus.kin.swapPackV1";
     const ITEMS = [
-      ["folder", "School folder, signed permission slips & reading log"],
-      ["comfort", "Favorite comfort stuffed animal / bedtime book"],
-      ["layers", "Mountain weather layers (warm coat, boots, gloves)"],
-      ["meds", "Any active meds, hairbrush & toothbrush kit"],
-      ["tech", "Tablet / watch + charging cable"]
+      ["folder", "School folder, signed slips and the reading log"],
+      ["comfort", "The favorite stuffed animal and a bedtime book"],
+      ["layers", "Warm coat, boots and gloves"],
+      ["meds", "Any medicine, hairbrush and toothbrush"],
+      ["tech", "Tablet, watch and the charger"]
     ];
     const rd = () => { try { return JSON.parse(localStorage.getItem(PACK_KEY) || "{}") || {}; } catch (_) { return {}; } };
     const wr = (v) => { try { localStorage.setItem(PACK_KEY, JSON.stringify(v)); } catch (_) {} };
@@ -181,20 +181,20 @@
       const st = rd();
       const done = ITEMS.filter(([k]) => !!st[k]).length;
       sec.innerHTML = `<div class="row-actions" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <h2 style="margin:0">Transition Bag Checklist &amp; Living-Relative Privacy</h2>
+          <h3 class="k-subh" style="margin:0">The bag for the next handoff</h3>
           <span class="row-actions"><span class="pill">${done}/${ITEMS.length} packed</span>
-          <button type="button" class="btn quiet small" id="k-redact-btn">${redact ? "Unblur Dates" : "Redact Living Dates"}</button></span>
+          <button type="button" class="btn quiet small" id="k-redact-btn">${redact ? "Show birthdays" : "Hide birthdays"}</button></span>
         </div>
-        <p class="stat-s" style="margin:6px 0 10px">Zero-forgotten-item custody/school handoff checklist, plus one-tap screen redaction when sharing Kin or Lineage views.</p>
+        <p class="stat-s" style="margin:6px 0 10px">Tick things as they go in. Hide birthdays before you show someone this screen.</p>
         <div style="display:grid;gap:6px">${ITEMS.map(([k, l]) => `<label class="check"><input type="checkbox" data-kp="${k}" ${st[k] ? "checked" : ""}> ${l}</label>`).join("")}</div>
-        <div style="margin-top:8px"><button type="button" class="btn quiet small" id="k-pack-reset">Reset bag for next swap</button></div>`;
+        <div style="margin-top:8px"><button type="button" class="btn quiet small" id="k-pack-reset">Empty the bag for next time</button></div>`;
       sec.querySelectorAll("[data-kp]").forEach((cb) => {
         cb.onchange = () => { const c = rd(); c[cb.dataset.kp] = cb.checked; wr(c); render(); };
       });
-      sec.querySelector("#k-pack-reset").onclick = () => { wr({}); render(); toast("Transition bag reset"); };
+      sec.querySelector("#k-pack-reset").onclick = () => { wr({}); render(); toast("Ready for next time"); };
       sec.querySelector("#k-redact-btn").onclick = () => {
         redact = !redact;
-        document.querySelectorAll("#k-dates .stat-s, #k-people .stat-s").forEach((el) => { el.style.filter = redact ? "blur(6px)" : ""; });
+        document.querySelectorAll("#k-dates .stat-s, #k-people .stat-s, #k-people .person-bday").forEach((el) => { el.style.filter = redact ? "blur(6px)" : ""; });
         render();
       };
     }
