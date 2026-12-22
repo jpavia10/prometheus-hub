@@ -829,7 +829,7 @@ with sync_playwright() as p:
           localStorage.setItem('prometheus.atlas.pto', JSON.stringify({ hours: 40, asof: '2026-12-18', accrue: 4, cap: 120 })); }""")
         p8.reload(wait_until="load"); p8.wait_for_timeout(600)
         a1 = p8.evaluate("""() => { const s = JSON.parse(localStorage.getItem('prometheus.atlas.summary') || 'null'), d = JSON.parse(localStorage.getItem('prometheus.bus.deadlines') || '[]').find((x) => x.source === 'atlas' && x.ref === 'next-pay');
-          return { next: s && s.nextPay, perMonth: s && s.perMonth, pto: s && s.ptoHours, cal: d ? d.date : null, card: (document.querySelector('#a-next .a-sub') || {}).textContent || '', reads: document.querySelectorAll('.pk-stage .pk-read').length }; }""")
+          return { next: s && s.nextPay, perMonth: s && s.perMonth, pto: s && s.ptoHours, cal: d ? d.date : null, card: (document.querySelector('#a-next .a-sub') || {}).textContent || '', reads: document.querySelectorAll('.pk-stage .pk-read, .pk-inset-reads .pk-read').length }; }""")
         okA = a1["next"] == {"date": "2026-12-31", "net": 2104.5} and a1["cal"] == "2026-12-31" and abs((a1["perMonth"] or 0) - 4559.75) < 0.01 and a1["pto"] == 40 and "New Year" in a1["card"] and a1["reads"] >= 3 and not e8
         proof("ATLAS-1", "Atlas pays a holiday payday the business day before and shares the next pay with Midas and the calendar", okA, json.dumps(a1) + (f"; errors {e8[:2]}" if e8 else ""))
         p8.goto(f"{URL}pillars/aegis/?today=2026-12-28&still=1", wait_until="load")
@@ -840,7 +840,7 @@ with sync_playwright() as p:
           localStorage.setItem('prometheus.midas.summary', JSON.stringify({ v: 1, floor: 2000 })); }""")
         p8.reload(wait_until="load"); p8.wait_for_timeout(600)
         g1 = p8.evaluate("""() => { const s = JSON.parse(localStorage.getItem('prometheus.aegis.summary') || 'null'), d = JSON.parse(localStorage.getItem('prometheus.bus.deadlines') || '[]').filter((x) => x.source === 'aegis').map((x) => x.date).sort();
-          return { sum: s && { monthly: s.monthly, renewal: s.renewal, cover: s.contentsCoverage, gap: s.gap, ded: s.maxDeductible }, cal: d, bad: [...document.querySelectorAll('#g-cover .g-bad')].map((x) => x.textContent.slice(0, 60)), unknown: document.querySelector('#g-cover').textContent.includes('Cash floor unknown'), floor: window.AEGIS.data().R.deductible.floor, reads: document.querySelectorAll('.pk-stage .pk-read').length }; }""")
+          return { sum: s && { monthly: s.monthly, renewal: s.renewal, cover: s.contentsCoverage, gap: s.gap, ded: s.maxDeductible }, cal: d, bad: [...document.querySelectorAll('#g-cover .g-bad')].map((x) => x.textContent.slice(0, 60)), unknown: document.querySelector('#g-cover').textContent.includes('Cash floor unknown'), floor: window.AEGIS.data().R.deductible.floor, reads: document.querySelectorAll('.pk-stage .pk-read, .pk-inset-reads .pk-read').length }; }""")
         okG = (g1["sum"] == {"monthly": 218.5, "renewal": "2027-03-15", "cover": 3000, "gap": 600, "ded": 2500} and g1["cal"] == ["2027-03-15", "2027-05-02"] and len(g1["bad"]) == 1 and g1["unknown"] and g1["floor"] is None
                and "$600" in g1["bad"][0] and g1["reads"] >= 3 and not e8)
         proof("AEGIS-1", "Aegis checks Hearth contents, keeps cash floor unknown despite the protected fixture, rolls renewals forward and shares the totals", okG, json.dumps(g1) + (f"; errors {e8[:2]}" if e8 else ""))
