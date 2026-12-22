@@ -1,0 +1,63 @@
+name: place-probe
+# 22 Dec 2026 (Joseph's polish brief: "Use it on a phone first ... Compare before and after screenshots at 384x832 and desktop"):
+# every push to duet/<pillar> uses that pillar like a person would (tools/review/place_probe.py): the first screen, the shelves and the
+# tools before (main) and after (the branch), on the S24's 384 x 832 and on a 1440 x 900 desktop, every text under 13 px and every
+# control under 44 px listed, and the pillar's own main task walked step by step. The shots and report land on review-shots under
+# probes/<pillar>/<commit>/ (never on main, so nothing redeploys).
+on:
+  push:
+    branches: ["duet/**"]
+  workflow_dispatch:
+    inputs:
+      ref: { description: "branch to probe", required: true }
+      pillar: { description: "pillar id (default: the part after duet/)", default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: place-probe-${{ github.event.inputs.ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Settings
+        id: s
+        run: |
+          REF="${{ github.event.inputs.ref || github.ref_name }}"
+          P="${{ github.event.inputs.pillar }}"; [ -z "$P" ] && P="${REF#duet/}"; P="$(echo "$P" | tr -cd 'a-z0-9_-')"
+          echo "ref=$REF" >> $GITHUB_OUTPUT; echo "pillar=$P" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with: { ref: "${{ steps.s.outputs.ref }}", path: after }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: before }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Browser
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+      - name: Probe
+        run: |
+          if [ "${{ steps.s.outputs.pillar }}" = "survey" ] && [ -f after/tools/review/survey.txt ]; then python3 after/tools/review/place_probe.py --survey after/tools/review/survey.txt --before before --out out; exit 0; fi
+          [ -d "after/pillars/${{ steps.s.outputs.pillar }}" ] || { echo "no pillar ${{ steps.s.outputs.pillar }}"; exit 0; }
+          python3 after/tools/review/place_probe.py --pillar "${{ steps.s.outputs.pillar }}" --before before --after after --out out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "probe-${{ steps.s.outputs.pillar }}", path: out }
+      - name: Publish to review-shots
+        if: always()
+        run: |
+          [ -f out/report.json ] || exit 0
+          SHA="$(git -C after rev-parse --short HEAD)"; D="probes/${{ steps.s.outputs.pillar }}/$SHA"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # many probes publish at once: retry with a random wait so they do not keep colliding
+          for i in $(seq 1 12); do
+            rm -rf pub; git clone -q --depth 1 --branch review-shots "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pub || exit 1
+            rm -rf "pub/$D"; mkdir -p "pub/$D"; cp -r out/* "pub/$D/"
+            cd pub; git add -A; git commit -q -m "probe: ${{ steps.s.outputs.pillar }} $SHA"
+            if git push -q origin HEAD:review-shots; then exit 0; fi
+            cd ..; sleep $(( (RANDOM % 15) + i * 3 ))
+          done
+          exit 1

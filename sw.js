@@ -221,6 +221,7 @@ var SHELL = [
   "./pillars/privacy/research-r6.js",
   "./pillars/privacy/research-r7.js",
   "./pillars/records/calc.js",
+  "./pillars/records/room.js",
   "./pillars/records/research-r6.js",
   "./pillars/records/research-r7.js",
   "./pillars/records/retention.js",

@@ -2,7 +2,7 @@
    at its day, taller and hotter the closer it is; anything overdue burns at the edge. Documents without a date rest along the ground. */
 (function () {
   const S = PK.store("records"), I = PK.ink, COL = { overdue: "#ff7a8c", urgent: "#ff9d5c", soon: "#ffd27a", ok: null, none: "#8b93a7" };
-  PK.stage({
+  (window.RECORDS_STAGE_MOUNT || PK.stage)({
     label: "Every document's next date over the coming year",
     data() { const today = I.today(), docs = S.list("docs").map((d) => ({ d, c: window.RECORDS ? RECORDS.classify(d, today) : { flag: "none", days: null } })); return { today, docs,
       over: docs.filter((x) => x.c.flag === "overdue").length, soon: docs.filter((x) => x.c.flag === "soon" || x.c.flag === "urgent").length }; },
