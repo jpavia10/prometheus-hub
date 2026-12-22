@@ -57,7 +57,7 @@
           g.fillStyle = `rgba(255,255,255,${0.9 * S.fade})`; g.beginPath(); g.arc(x, y, r * 0.5, 0, Math.PI * 2); g.fill(); g.restore();
         });
         /* the pan's count, under it; the two never overlap: each keeps to its own side of the pillar */
-        const lab = side === "act" ? `${n} need action` : `${n} watching`, mid = scr(S, PIVOT)[0];
+        const lab = side === "act" ? `${n} to act on` : `${n} watching`, mid = scr(S, PIVOT)[0];
         g.save(); g.globalAlpha = S.fade; g.font = `600 13px ${SANS}`; const w = g.measureText(lab).width + 16, y = c[1] + 14;
         const x = side === "act" ? clamp(Math.min(c[0] - w / 2, mid - 3 - w), 6, S.w - w - 6) : clamp(Math.max(c[0] - w / 2, mid + 3), 6, S.w - w - 6);
         g.fillStyle = "rgba(8,10,22,.74)"; g.beginPath(); g.roundRect(x, y, w, 24, 12); g.fill(); g.fillStyle = `rgb(${col.join(",")})`; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, y + 12.5); g.restore();
