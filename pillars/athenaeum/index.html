@@ -23,7 +23,8 @@
   <link rel="modulepreload" href="js/app.js"><link rel="modulepreload" href="js/threads.mjs"><link rel="modulepreload" href="js/sky.js"><link rel="modulepreload" href="js/model.js"><link rel="modulepreload" href="js/library.js"><link rel="modulepreload" href="js/room.mjs"><link rel="modulepreload" href="js/painted-sky.mjs">
 <script type="module" src="../../lab/transitions/adapter/boot.mjs"></script></head>
 <body data-pillar="athenaeum" data-own-handoff data-place data-focus="0.4" data-band="0.4" class="ath-room">
-  <script>if (location.hash.length > 1 && location.hash !== "#room") { document.body.classList.replace("ath-room", "ath"); document.body.setAttribute("data-world-asleep", ""); }</script>
+  <script>if (innerWidth > innerHeight * 1.05) document.body.dataset.focus = "0.25";   /* a wide screen shows a band of the painting: the sky's, where the constellations are */
+  if (location.hash.length > 1 && location.hash !== "#room") { document.body.classList.replace("ath-room", "ath"); document.body.setAttribute("data-world-asleep", ""); }</script>
   <canvas id="sky" aria-hidden="true"></canvas>
   <div id="ath-layer"></div>
   <div class="veil" aria-hidden="true"></div>

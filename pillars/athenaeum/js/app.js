@@ -135,6 +135,7 @@ function hideSheet() { if (sheetEl.hidden) return; sheetEl.style.height = wide()
 /* The example set's notes are placeholder word lists, kept only so the sky's relations hold ("Example note. ..."); they are not shown as
    if they were notes (Muse's phone walks, 12 Dec 2026: 69 rows read "Example note. dont quid." in the Index). The Library already hid them. */
 const noteOf = (i) => (/^Example note\b/.test(String(i.body || "")) ? "" : String(i.body || ""));
+const kw = (t) => String(t || "").replace(/^Example note\.?\s*/, "");
 function save(msg) { S.set("ideas", all); if (msg) toast(msg); }
 function reason(e) { const p = []; if (e.linked) p.push("linked by you"); if (e.tags.length) p.push("shares " + e.tags.map(nice).join(", ")); if (e.terms.length) p.push("both speak of " + e.terms.slice(0, 3).join(", ")); return p.join(" · "); }
 function codex(k) {
@@ -159,11 +160,11 @@ function codex(k) {
     h("h2", { tabindex: "-1" }, i.title),
     h("div.ath-meta", null, i.strength ? h("span.ath-meter", { title: "Scored when it was imported" }, h("i", { style: `width:${Math.max(4, Math.min(100, i.strength))}%` }), h("b", null, `Strength ${i.strength}`)) : null,
       h("span.ath-pv." + pv.kind, null, pv.kind === "typed" ? "Typed by you" : pv.kind === "ai" ? "Proposed by " + ((author(i.by) || {}).label || "an AI") : "Imported"), h("span.ath-pv", null, plural(i.chain.length, "refinement"))),
-    h("p.ath-text", null, i.body),   /* the idea's own words, as stored; only the Index list hides the example set's placeholder notes */
+    noteOf(i) ? h("p.ath-text", null, i.body) : h("p.ath-text.ath-kw", null, h("em", null, "Keywords from the import: "), kw(i.body)),   /* the idea's own words, as stored; the example set's placeholder notes are keyword lists and say so (22 Dec 2026) */
     (i.tags || []).length ? h("div.ath-tags", null, ...i.tags.map((t) => h("button.ath-tag", { type: "button", onclick: () => { closeRecord(); openFind("\"" + t + "\""); } }, nice(t)))) : null,
     h("section", null, h("h3", null, "Lineage"), thread,
       h("ol.ath-spine", null, h("li.spark", null, h("time", null, fmt(i.created)), h("p", null, "The spark, as it was first kept.")),
-        ...i.chain.map((c) => { const r = refinementBy(i, c); return h("li" + (r === "you" ? ".you" : r === "ai" ? ".ai" : "") + (r === "you" && c.kind === "position-change" ? ".turn" : ""), null, h("time", null, fmt(c.date), h("em", null, whoSaid(c))), h("p", null, c.text)); }),
+        ...i.chain.map((c) => { const r = refinementBy(i, c); return h("li" + (r === "you" ? ".you" : r === "ai" ? ".ai" : "") + (r === "you" && c.kind === "position-change" ? ".turn" : ""), null, h("time", null, fmt(c.date), h("em", null, whoSaid(c))), /^Example note\b/.test(String(c.text || "")) ? h("p.ath-kw", null, h("em", null, "Keywords from the import: "), kw(c.text)) : h("p", null, c.text)); }),
         h("li.next", null, h("div.ath-add", null, ta, h("button.btn.small", { type: "button", onclick: add }, "Append")), h("label.ath-turnbox", null, turn, h("span", null, "This changes my mind")), h("small", null, "Added with today's date. Nothing above is ever rewritten, a change of mind included.")))),
     rel.length ? h("section", null, h("h3", null, "Connected"), h("div.ath-rel", null, ...rel.map((e) => { const o = e.a === k ? e.b : e.a; return h("button", { type: "button", style: `--c:${css(nodes[o].color)};--w:${Math.round(Math.min(1, e.w * 1.8) * 100)}%`, onclick: () => go("idea/" + encodeURIComponent(live[o].id), true) }, h("i"), h("span", null, h("b", null, live[o].title), h("small", null, reason(e))), h("u")); }))) : null,
     others.length ? h("section", null, h("h3", null, "Link it yourself"), h("div.ath-add", null, pick, h("button.btn.quiet.small", { type: "button", onclick: () => { if (!pick.value) return; (i.links = i.links || []).push(pick.value); save(); rebuild(); showIdea(live.findIndex((x) => x.id === i.id), true); toast("Linked. The sky moved to match."); } }, "Link"))) : null,
@@ -353,7 +354,8 @@ function room(on) {
   inRoom = on; document.body.classList.toggle("ath", !on); document.body.classList.toggle("ath-room", on);
   sky.pause(on || ["questions", "index", "shelf", "library", "threads"].includes(st.mode));
   document.body.toggleAttribute("data-world-asleep", !on); try { if (window.PKWorld && PKWorld.pause) PKWorld.pause(!on); } catch (e) { /* the painting is optional */ }
-  if (on) requestAnimationFrame(() => scrollTo(0, roomY)); else if (st.mode === "sky" && sky.ok) sky.flyHome("sky");
+  /* the sky measured itself while it was hidden (1 x 1): it measures again now that it shows, or it draws nothing (22 Dec 2026 probe) */
+  if (on) requestAnimationFrame(() => scrollTo(0, roomY)); else { requestAnimationFrame(() => window.dispatchEvent(new Event("resize"))); if (st.mode === "sky" && sky.ok) sky.flyHome("sky"); }
   window.dispatchEvent(new CustomEvent("ath:room", { detail: { on } }));
 }
 const LAST = "prometheus.athenaeum.lastOpened";

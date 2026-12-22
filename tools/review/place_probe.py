@@ -22,7 +22,7 @@ AUDIT = """() => {
   for (const el of document.querySelectorAll('body *')) {
     if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'SVG', 'PATH', 'CANVAS', 'OPTION'].includes(el.tagName.toUpperCase())) continue;
     const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1);
-    if (own && vis(el)) { const fs = parseFloat(getComputedStyle(el).fontSize); if (fs < 12.9 && !el.closest('.pk-sr,[aria-hidden="true"]')) { const k = name(el) + fs; if (!seen.has(k)) { seen.add(k); out.small.push([name(el), fs, el.textContent.trim().slice(0, 40)]); } } }
+    if (own && vis(el)) { const fs = parseFloat(getComputedStyle(el).fontSize); if (fs > 0 && fs < 12.9 && !el.closest('.pk-sr,[aria-hidden="true"]')) { const k = name(el) + fs; if (!seen.has(k)) { seen.add(k); out.small.push([name(el), fs, el.textContent.trim().slice(0, 40)]); } } }
   }
   for (const el of document.querySelectorAll('button, a[href], input:not([type=hidden]), select, textarea, [role=tab], summary')) {
     if (!vis(el) || el.closest('[aria-hidden="true"], .pk-sr')) continue; const r = el.getBoundingClientRect();

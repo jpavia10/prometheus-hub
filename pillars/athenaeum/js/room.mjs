@@ -31,7 +31,9 @@ function start() {
     const hero = document.querySelector(".hero"); heroBottom = hero ? hero.getBoundingClientRect().bottom + (scrollY || 0) : innerHeight * 0.6;
     const order = figs.map((f, k) => ({ k, v: visible(S, f), n: f.stars.length })).filter((x) => x.v >= 0.5).sort((a, b) => b.v - a.v || b.n - a.n);
     const groups = A.groups.list.filter((g) => g.members.length).slice().sort((a, b) => b.members.length - a.members.length);
+    const was = sel >= 0 && map[sel] ? map[sel].group.tag + "|" + map[sel].group.name : null;
     map = order.slice(0, groups.length).map((o, i) => ({ fig: figs[o.k], group: groups[i] }));
+    sel = was ? map.findIndex((m) => m.group.tag + "|" + m.group.name === was) : -1;
   }
   const ideasOf = (g) => g.members.map((k) => A.live[k]).filter(Boolean).sort((a, b) => (b.strength || 0) - (a.strength || 0) || lastDay(b).localeCompare(lastDay(a)));
 
@@ -185,16 +187,23 @@ function start() {
   }
 
   /* ---------- the shelves ---------- */
-  function seal(g, w, ht, seed, color, words, sub) {
-    const I = PK.ink, r = I.rand(seed), bg = g.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, "#14263a"); bg.addColorStop(1, "#08121c"); g.fillStyle = bg; g.fillRect(0, 0, w, ht);
-    for (let k = 0; k < 70; k++) { g.fillStyle = `rgba(255,255,255,${(0.15 + r() * 0.5).toFixed(2)})`; g.fillRect(r() * w, r() * ht * 0.7, r() < 0.15 ? 2 : 1, r() < 0.15 ? 2 : 1); }
-    const n = 4 + Math.floor(r() * 3), P = []; for (let k = 0; k < n; k++) P.push([w * (0.2 + r() * 0.6), ht * (0.12 + r() * 0.42)]);
-    g.strokeStyle = color; g.globalAlpha = 0.75; g.lineWidth = 1.6; g.beginPath(); P.forEach((p, k) => (k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.stroke(); g.globalAlpha = 1;
-    for (const p of P) { const gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], 9); gr.addColorStop(0, "#fffaf0"); gr.addColorStop(0.3, color); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(p[0] - 9, p[1] - 9, 18, 18); }
-    g.fillStyle = "#fbf1dd"; g.textAlign = "left"; let fs = 25, L; do { fs -= 1; g.font = `500 ${fs}px ${SERIF}`; L = wrap(g, words, w - 34); } while (L.length > 3 && fs > 16);
-    let y = ht - 22 - (Math.min(3, L.length) - 1) * fs * 1.12 - (sub ? 22 : 0); for (const l of L.slice(0, 3)) { g.fillText(l, 17, y); y += fs * 1.12; }
-    if (sub) { g.fillStyle = "rgba(244,212,148,.9)"; g.font = `500 16px system-ui, sans-serif`; g.fillText(sub, 17, ht - 16); }
+  /* a card is a small star chart: the idea's own constellation (the painted figure its group lives in, when it has one), its stars in the
+     group's colour, the chart's rings, and the group's name; the title is written under the card, so it is never written twice */
+  function seal(g, w, ht, seed, color, words, sub, shape) {
+    const I = PK.ink, r = I.rand(seed), bg = g.createRadialGradient(w * 0.5, ht * 0.38, 4, w * 0.5, ht * 0.45, Math.max(w, ht) * 0.75); bg.addColorStop(0, "#1b3149"); bg.addColorStop(0.6, "#0d1a28"); bg.addColorStop(1, "#060d15"); g.fillStyle = bg; g.fillRect(0, 0, w, ht);
+    for (let k = 0; k < 90; k++) { g.fillStyle = `rgba(255,250,235,${(0.12 + r() * 0.5).toFixed(2)})`; const s = r() < 0.1 ? 2 : 1; g.fillRect(r() * w, r() * ht, s, s); }
+    const cx = w / 2, cy = ht * 0.44, R = Math.min(w, ht) * 0.36;
+    g.strokeStyle = "rgba(244,212,148,.16)"; g.lineWidth = 1; for (const k of [1, 0.66]) { g.beginPath(); g.arc(cx, cy, R * k, 0, Math.PI * 2); g.stroke(); }
+    for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2; g.beginPath(); g.moveTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); g.lineTo(cx + Math.cos(a) * R * (k % 6 ? 0.95 : 0.9), cy + Math.sin(a) * R * (k % 6 ? 0.95 : 0.9)); g.stroke(); }
+    let P, L;
+    if (shape) { const xs = shape.stars.map((p) => p[0]), ys = shape.stars.map((p) => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), k = (R * 1.45) / Math.max(x1 - x0, y1 - y0, 1e-6);
+      P = shape.stars.map(([x, y]) => [cx + (x - (x0 + x1) / 2) * k, cy + (y - (y0 + y1) / 2) * k]); L = shape.lines; }
+    else { const n = 4 + Math.floor(r() * 3); P = []; for (let k = 0; k < n; k++) { const a = r() * Math.PI * 2, d = R * (0.25 + r() * 0.6); P.push([cx + Math.cos(a) * d, cy + Math.sin(a) * d]); } L = P.slice(1).map((_, k) => [k, k + 1]); }
+    g.strokeStyle = color; g.globalAlpha = 0.8; g.lineWidth = 2; g.lineCap = "round"; for (const [a, b] of L) { g.beginPath(); g.moveTo(P[a][0], P[a][1]); g.lineTo(P[b][0], P[b][1]); g.stroke(); } g.globalAlpha = 1;
+    for (const p of P) { const gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], 12); gr.addColorStop(0, "#fffaf0"); gr.addColorStop(0.28, color); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(p[0] - 12, p[1] - 12, 24, 24); }
+    if (sub) { g.textAlign = "center"; g.fillStyle = "rgba(244,212,148,.95)"; let fs = 24; do { fs -= 1; g.font = `italic 500 ${fs}px ${SERIF}`; } while (g.measureText(sub).width > w - 30 && fs > 15); g.fillText(sub, cx, ht - 22); }
   }
+  const shapeOf = (i) => { const g = groupOf(i), m = g && map.find((x) => x.group === g); return m ? { stars: m.fig.stars.filter((_, j) => !m.fig.out[j]).map(([u, v]) => [u * W, v * H]), lines: m.fig.lines.filter(([a, b]) => !m.fig.out[a] && !m.fig.out[b]).map(([a, b]) => [a - m.fig.out.slice(0, a).filter(Boolean).length, b - m.fig.out.slice(0, b).filter(Boolean).length]) } : null; };
   function medal(g, w, ht, e) {
     const bg = g.createLinearGradient(0, 0, 0, ht); bg.addColorStop(0, "#e9d6ad"); bg.addColorStop(1, "#cdb07a"); g.fillStyle = bg; g.fillRect(0, 0, w, ht);
     g.strokeStyle = "rgba(110,70,30,.55)"; g.lineWidth = 3; g.strokeRect(12, 12, w - 24, ht - 24); g.lineWidth = 1; g.strokeRect(18, 18, w - 36, ht - 36);
@@ -202,9 +211,18 @@ function start() {
     g.fillStyle = "#8a3a22"; g.fillRect(w / 2 - 22, ht * 0.36 + 14, 44, 2);
     g.fillStyle = "#3a2412"; let fs = 26, L; do { fs -= 1; g.font = `500 ${fs}px ${SERIF}`; L = wrap(g, e.name, w - 54); } while (L.length > 3 && fs > 15); let y = ht * 0.6; for (const l of L.slice(0, 3)) { g.fillText(l, w / 2, y); y += fs * 1.15; }
   }
+  /* a thread: one gold line from its spark to today, a knot for every refinement, the first and last dates */
+  function thread(g, w, ht, th) {
+    const bg = g.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, "#17283a"); bg.addColorStop(1, "#08121c"); g.fillStyle = bg; g.fillRect(0, 0, w, ht);
+    const ds = [th.spark && th.spark.date, ...(th.refinements || []).map((x) => x.date)].filter(Boolean).sort(), t = (d) => { const a = +new Date(ds[0]), b = +new Date(ds[ds.length - 1]); return b > a ? (+new Date(d) - a) / (b - a) : 0.5; };
+    const x = (u) => 28 + u * (w - 56), y = (u) => ht * 0.46 + Math.sin(u * Math.PI * 2.2 + 0.6) * ht * 0.16;
+    g.strokeStyle = "rgba(244,212,148,.85)"; g.lineWidth = 2.4; g.lineCap = "round"; g.beginPath(); for (let k = 0; k <= 60; k++) { const u = k / 60; k ? g.lineTo(x(u), y(u)) : g.moveTo(x(u), y(u)); } g.stroke();
+    ds.forEach((d, k) => { const u = t(d), gr = g.createRadialGradient(x(u), y(u), 0, x(u), y(u), k ? 9 : 14); gr.addColorStop(0, "#fffaf0"); gr.addColorStop(0.35, "#f4d494"); gr.addColorStop(1, "rgba(244,212,148,0)"); g.fillStyle = gr; g.fillRect(x(u) - 14, y(u) - 14, 28, 28); });
+    g.fillStyle = "rgba(251,241,221,.9)"; g.font = `italic 500 19px ${SERIF}`; g.textAlign = "left"; g.fillText(fmt(ds[0]).replace(/^\w+ \d+, /, ""), 24, ht - 20); g.textAlign = "right"; g.fillText(fmt(ds[ds.length - 1]).replace(/^\w+ \d+, /, ""), w - 24, ht - 20);
+  }
   let threads = null;
   function loadThreads() { if (threads) return; threads = []; fetch("data/threads.json").then((r) => r.json()).then((d) => { threads = (d && d.threads) || []; if (PL) PL.refresh(); }).catch(() => {}); }
-  const ideaItem = (i, sub) => ({ id: i.id, title: i.title.split(/ — | – /)[0], sub, art: { sig: i.id + colorOf(i), draw: (g, w, ht) => seal(g, w, ht, i.id.length * 977 + i.title.length, colorOf(i), i.title.split(/ — | – /)[0], (groupOf(i) || {}).name || "") }, open: () => open(i) });
+  const ideaItem = (i, sub) => { const sh = shapeOf(i); return { id: i.id, title: i.title.split(/ — | – /)[0], sub, art: { sig: i.id + colorOf(i) + (sh ? sh.stars.length : 0), draw: (g, w, ht) => seal(g, w, ht, i.id.length * 977 + i.title.length, colorOf(i), "", (groupOf(i) || {}).name || "", sh) }, open: () => open(i) }; };
   function shelves() {
     const live = A.live; if (!live.length) return [];
     const recent = live.slice().sort((a, b) => lastDay(b).localeCompare(lastDay(a))).slice(0, 12);
@@ -217,9 +235,9 @@ function start() {
       { id: "moved", title: "Where your thinking moved last", shape: "square", items: recent.map((i) => ideaItem(i, `${fmt(lastDay(i))} · ${plural((i.chain || []).length, "refinement")}`)) },
       res.length ? { id: "again", title: "Worth another look", note: "Not opened for a month or more", shape: "square", items: res.map((i) => ideaItem(i, "Kept " + fmt(i.created))) } : null,
       otd.length ? { id: "otd", title: "Kept around this time of year", shape: "square", items: otd.slice(0, 10).map((i) => ideaItem(i, fmt(i.created))) } : null,
-      threads && threads.length ? { id: "threads", title: "Ideas kept whole", note: "From the first spark to the question each still holds", shape: "wide", items: threads.map((th) => ({ id: th.id, title: th.title, sub: [th.spark && th.spark.date ? fmt(th.spark.date) : "", plural((th.refinements || []).length, "refinement")].filter(Boolean).join(" · "), art: { sig: "t" + th.id, draw: (g, w, ht) => seal(g, w, ht, th.id.length * 131 + 7, "#f4d494", th.title.split(/:|—/)[0], "A thread") }, open: () => go("thread/" + encodeURIComponent(th.id)) })) } : null,
+      threads && threads.length ? { id: "threads", title: "Ideas kept whole", note: "From the first spark to the question each still holds", shape: "wide", items: threads.map((th) => ({ id: th.id, title: th.title, sub: [th.spark && th.spark.date ? fmt(th.spark.date) : "", plural((th.refinements || []).length, "refinement")].filter(Boolean).join(" · "), art: { sig: "t" + th.id, draw: (g, w, ht) => thread(g, w, ht, th) }, open: () => go("thread/" + encodeURIComponent(th.id)) })) } : null,
       ev.length ? { id: "chron", title: "Cause and consequence", note: "Moments in history, each with what led to it and what it led to", shape: "book", items: ev.map((e) => ({ id: e.id, title: e.name, sub: e.civilization || "", art: { sig: "e" + e.id, draw: (g, w, ht) => medal(g, w, ht, e) }, open: () => go("event/" + e.id) })) } : null,
-      lib.length ? { id: "library", title: "Ideas you've built or started", note: "From your library", shape: "square", items: lib.map((c) => ({ id: c.id, title: c.title, sub: c.status === "built" ? "Built" : "In progress", tag: c.status === "built" ? "Built" : null, art: { sig: "c" + c.id, draw: (g, w, ht) => seal(g, w, ht, c.id.length * 71 + 3, c.status === "built" ? "#9fd4d0" : "#f4d494", c.title, c.theme || "") }, open: () => go("library/" + encodeURIComponent(c.id)) })) } : null,
+      lib.length ? { id: "library", title: "Ideas you've built or started", note: "From your library", shape: "square", items: lib.map((c) => ({ id: c.id, title: c.title, sub: c.status === "built" ? "Built" : "In progress", tag: c.status === "built" ? "Built" : null, art: { sig: "c" + c.id, draw: (g, w, ht) => seal(g, w, ht, c.id.length * 71 + 3, c.status === "built" ? "#9fd4d0" : "#f4d494", "", c.theme || "") }, open: () => go("library/" + encodeURIComponent(c.id)) })) } : null,
     ];
   }
 
@@ -244,5 +262,6 @@ function start() {
 
   const PL = PK.place({ scene, now, shelves, desk: { title: "Everything here", note: "Each opens over the room; ‹ Room brings you back" } });
   window.__athRoom = { map: () => map, choose: (k) => S0 && choose(k, S0), current, figAt: (x, y) => (S0 ? figAt(x, y, S0) : -1), overBook: (x, y) => (S0 ? overBook(x, y, S0) : false), at: (u, v) => (S0 ? S0.at(u, v) : null), refresh: () => PL && PL.refresh() };
-  addEventListener("ath:room", (e) => { if (e.detail.on && PL) { PL.refresh(); } });
+  /* back in the room after opening something else: the book shows what he last opened, not the constellation he touched before */
+  addEventListener("ath:room", (e) => { if (!e.detail.on || !PL) return; const last = A.lastOpened(), cur = current(); if (last && (!cur || cur.id !== last.id)) { sel = -1; pick = null; } PL.refresh(); });
 }
