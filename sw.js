@@ -152,6 +152,7 @@ var SHELL = [
   "./pillars/games/games-data.js",
   "./pillars/games/gta6-facts.js",
   "./pillars/games/gta6.js",
+  "./pillars/games/room.js",
   "./pillars/games/research-r6.js",
   "./pillars/games/research-r7.js",
   "./pillars/garage/calc.js",

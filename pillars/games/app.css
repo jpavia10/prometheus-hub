@@ -272,3 +272,12 @@
   .g-take-row p { font-size: 15.5px; padding: 13px 15px 13px 38px; }
 }
 @media (prefers-reduced-motion: reduce) { .cd-dot, .g-nowcard.st-playing .g-nowmeta::before { animation: none !important; } }
+
+/* The room (22 Dec 2026, docs/architecture/PLACE.md): every label at 13 px or more in plain case; controls at least 44 px; the old
+   picture of the library sits with the tools. */
+body[data-place] :is(.cd-title, .cd-live, .cd-lab, .cd-meter-pct, .g-nowplat, .g-meta, .g-take-row time, .g-take-row .g-meta) { font-size: 13px; letter-spacing: .02em; text-transform: none; }
+body[data-place] #app > h2::before, body[data-place] .g-backlog li::before { font-size: 13px; }
+body[data-place] .g-art::after { font-size: 13px; letter-spacing: .04em; }
+body[data-place] :is(.btn.small, .btn.quiet, .g-filters select, .g-filters input, .g-add input, .g-add button) { min-height: 44px; }
+body[data-place] :is(#app > h2, .g-coop h2) { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
+.g-stage-frame canvas { display: block; width: 100%; height: 340px; border-radius: 14px; background: radial-gradient(ellipse at 50% 45%, #2a1440, #08060f 72%); }

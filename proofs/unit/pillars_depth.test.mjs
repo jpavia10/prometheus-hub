@@ -374,6 +374,10 @@ function bootPillarEnv({ scripts, seedLocal = {}, seedSession = {}, fetchImpl, t
     decodeURIComponent,
     setTimeout,
     clearTimeout,
+    setInterval: () => 0,
+    clearInterval() {},
+    navigator: {},
+    crypto: globalThis.crypto,
     document: doc,
     localStorage: ls,
     sessionStorage: ss,
@@ -777,4 +781,14 @@ test("records: preserves required DOM IDs and exportShieldSummary() returns over
   assert.match(sh.summary, /TK Immunization Packet/);
   assert.match(sh.summary, /Homeowners Insurance Renewal/);
 
+});
+
+test("games: once GTA VI's day has come, the marquee says it is out, not a live countdown (22 Dec 2026)", () => {
+  const { env, doc } = bootPillarEnv({ scripts: ["pillars/games/games-data.js", "pillars/games/title-notes.js", "pillars/games/app.js"] });
+  env.GAMES_DATA.now.countdown.date < env.PK.day() || assert.fail("the shipped date is in the past");
+  const title = doc.querySelector(".cd-title"), live = doc.querySelector(".cd-live");
+  assert.match(title.textContent, /^GTA VI, out since Nov 18, 2026$/);
+  assert.equal(live.hidden, true);
+  assert.equal(typeof env.LUDUS.games, "function");
+  assert.equal(env.LUDUS.released(), true);
 });

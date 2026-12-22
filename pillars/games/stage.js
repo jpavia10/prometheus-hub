@@ -2,7 +2,7 @@
 (function () {
   const S = PK.store("games"), I = PK.ink;
   const ST_COL = { playing: "#5ee7ff", preloaded: "#ffb347", finished: "#7dffc0", dropped: "#ff7a8c", wishlist: "#b9a2ff", unknown: "#8b93a7" };
-  PK.stage({
+  (window.LUDUS_STAGE_MOUNT || PK.stage)({
     label: "GTA VI orbital launch ring & game constellation",
     data() {
       const D = window.GAMES_DATA || { games: [], now: {} };
