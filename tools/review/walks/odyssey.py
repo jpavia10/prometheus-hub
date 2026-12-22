@@ -12,7 +12,9 @@ def walk(pg, out, dev, log, shot):
     pg.mouse.click(g["x"], g["y"]); pg.wait_for_timeout(1600)
     log["opened"] = pg.evaluate("() => { const c = document.querySelector('.trip.open'); return c ? { trip: c.querySelector('h3').textContent, photo: (c.querySelector('.jr-title') || {}).textContent, top: Math.round(c.getBoundingClientRect().top) } : null; }")
     log["shots"].append(shot(pg, out, f"{dev}-05-trip"))
-    pg.evaluate("document.querySelector('#o-form').scrollIntoView()"); pg.wait_for_timeout(400)
+    pg.evaluate("scrollTo(0, 0)"); pg.wait_for_timeout(600)
+    pg.click(".place-also"); pg.wait_for_timeout(900)   # "File a trip" beside the gold button: on a phone it opens the section that holds the form
+    log["form_seen"] = pg.evaluate("() => { const r = document.querySelector('#o-form').getBoundingClientRect(); return r.height > 0 && r.top < innerHeight && r.bottom > 0; }")
     before = pg.evaluate("JSON.parse(localStorage.getItem('prometheus.odyssey.trips') || '[]').length")
     pg.fill("#o-form input[name=name]", "Probe: coast weekend"); pg.fill("#o-form input[name=dest]", "Monterey")
     pg.fill("#o-form input[name=start]", "2027-03-12"); pg.fill("#o-form input[name=end]", "2027-03-10"); pg.click("#o-form button[type=submit]"); pg.wait_for_timeout(600)

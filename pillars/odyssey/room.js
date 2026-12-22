@@ -13,7 +13,8 @@
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const d12 = (s) => new Date(s + "T12:00:00"), monY = (s) => { const d = d12(s); return `${MON[d.getMonth()]} ${d.getFullYear()}`; };
   const today = PK.day(), plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
-  const scrollTo = (sel) => { const el = document.querySelector(sel); if (el) el.scrollIntoView({ block: "start", behavior: STILL ? "auto" : "smooth" }); };
+  /* a tool can sit in a section a phone hides until it is picked (kit/kit.js): open its section, then bring it to the top */
+  const scrollTo = (sel) => { const el = document.querySelector(sel); if (!el) return; if (PK.reveal) PK.reveal(el); else el.scrollIntoView({ block: "start" }); };
 
   /* ---------- the painted window, the suitcase and the little house (painting px, traced 22 Dec 2026) ---------- */
   const GLASS = [uv(-4, 524), uv(936, 622), uv(790, 995), uv(-4, 1069)];
@@ -40,6 +41,11 @@
     let sw = iw, sh = iw / A; if (sh > ih) { sh = ih; sw = ih * A; } const z = 1 + 0.08 * drift; sw /= z; sh /= z;
     const sx = (iw - sw) * (0.5 + 0.35 * Math.sin(drift * 2.1)), sy = (ih - sh) * (ih > iw ? 0.3 : 0.5);
     g.drawImage(im, sx, sy, sw, sh, 0, 0, 840, 400); return true;
+  }
+  /* a photo on the glass: clipped to the glass's own outline, in strips fine enough that the slant shows no seams (a wide screen needs many) */
+  function onGlass(g, pic, q, shade) {
+    const n = Math.round(clamp(Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) / 8, 24, 140));
+    g.save(); g.beginPath(); q.forEach((v, k) => (k ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath(); g.clip(); PK.onQuad(g, pic, q, n, shade); g.restore();
   }
   function overGlass(x, y, S) { return inside(x, y, scr(S, GLASS)); }
   function overHouse(x, y, S) { return inside(x, y, scr(S, HOUSE)); }
@@ -71,8 +77,8 @@
       const q = scr(S, GLASS), wob = dragging ? clamp(dragX / 300, -0.3, 0.3) : 0;
       const shade = (k) => -0.22 * Math.exp(-k * 9) - 0.18 * Math.exp(-(1 - k) * 7);
       const fa = S.still ? 1 : clamp((t - fadeAt) / 1.1, 0, 1);
-      if (fadeFrom && fa < 1 && img(fadeFrom).complete && cut(vg, img(fadeFrom), 1)) { g.globalAlpha = 0.94 * S.fade; PK.onQuad(g, view, q, 18, shade); }
-      if (im.complete && cut(vg, im, drift + wob)) { g.globalAlpha = 0.94 * fa * S.fade; PK.onQuad(g, view, q, 18, shade); }
+      if (fadeFrom && fa < 1 && img(fadeFrom).complete && cut(vg, img(fadeFrom), 1)) { g.globalAlpha = 0.94 * S.fade; onGlass(g, view, q, shade); }
+      if (im.complete && cut(vg, im, drift + wob)) { g.globalAlpha = 0.94 * fa * S.fade; onGlass(g, view, q, shade); }
       g.globalAlpha = S.fade;
       /* the glass: a pale sheen high up and a slow reflection crossing it */
       g.save(); g.beginPath(); q.forEach((v, k) => (k ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath(); g.clip();
