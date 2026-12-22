@@ -17,10 +17,17 @@ def measure(page,record):
     def read():
         return Image.open(BytesIO(page.screenshot())).convert("RGB")
     page.evaluate("document.fonts.ready")
-    first=read()
-    page.evaluate("document.querySelector('#apertures').style.visibility='hidden'")
-    second=read()
-    page.evaluate("document.querySelector('#apertures').style.visibility=''")
+    # The two pictures compare only the apertures if nothing else changed between them. The room may still be settling (a sharper picture
+    # arriving, a pan ending, a label appearing), and on a slow runner that was counted as light "outside" the glass. So look again
+    # afterwards with the apertures back: unless that is the first picture exactly, the pair is thrown away and taken again.
+    for _ in range(12):
+        first=read()
+        page.evaluate("document.querySelector('#apertures').style.visibility='hidden'")
+        second=read()
+        page.evaluate("document.querySelector('#apertures').style.visibility=''")
+        if read().tobytes()==first.tobytes(): break
+        page.wait_for_timeout(250)
+    else: raise AssertionError("the room never held still")
     # Sample real display pixels on a regular grid. A small guard band
     # excludes antialiasing on the exact edge at fractional scales.
     delta=[]

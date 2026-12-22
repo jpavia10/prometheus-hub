@@ -777,6 +777,20 @@ with sync_playwright() as p:
     okb = book.get("turned") and book["turned"] != book["first"] and book.get("scrolled") == 0 and book.get("paragraphs", 0) > 60 and book.get("kept", [0, 1])[0] == book.get("kept", [0, 1])[1] > 0
     proof("PLACE-1", "Every place opens on its painting with the painted object alive, one main button on the first screen and stocked shelves, with no jump and nothing off the side; in Calliope a finger turns the painted book to another book, opens it and finds the same line after a reload; the harp sounds, plays and teaches",
           bool(places) and not plain and bool(okb) and bool(okh), f"{len(places)} places, items on their shelves {stock}; book {book}; harp {harp}" + ("; not right: " + " | ".join(plain) if plain else "")); c8.close()
+    # FILMS-1 (21 Dec 2026): Cinema's films live at Wikimedia Commons. Every address on the list is asked for (headers only) from wherever this
+    # runs: a film none of whose copies exist fails; a machine that can't reach the library says so and passes nothing as checked.
+    try:
+        cf = b.new_context(); pf8 = cf.new_page(); pf8.goto(f"{URL}pillars/dionysia/", wait_until="load"); films = pf8.evaluate("(window.DIONYSIA_FILMS || []).map((f) => ({ id: f.id, src: f.src.map((s) => new URL(s, document.baseURI).href) }))"); gone = []; there = []; unsure = []
+        for f in films:
+            got = []
+            for s8 in f["src"]:                                               # politely: one at a time, and the original only when the smaller copy isn't there
+                if any(200 <= x < 400 for x in got): break
+                if s8.startswith("https://"): pf8.wait_for_timeout(1600)
+                try: got.append(cf.request.head(s8, timeout=20000, headers={"User-Agent": "PrometheusHub-proofs/1.0 (https://github.com/jpavia10/prometheus-hub)"}).status)
+                except Exception: got.append(0)
+            (there if any(200 <= x < 400 for x in got) else gone if all(x in (404, 410) for x in got) else unsure).append(f"{f['id']} {got}")
+        cf.close(); proof("FILMS-1", "Every film on Cinema's shelves is where its page says it is", len(films) >= 20 and not gone, f"{len(there)} there: {', '.join(there)}" + (f"; not reachable from here, so not checked: {', '.join(unsure)}" if unsure else "") + (f"; MISSING: {', '.join(gone)}" if gone else ""))
+    except Exception as e: proof("FILMS-1", "Every film on Cinema's shelves is where its page says it is", False, "did not finish: " + str(e)[:200])
     # The suspension is not a free pass: use the real application's navigation,
     # require no mixed stage load or hidden canvas, and check both workspaces.
     pk = c7.new_page(); ke=[]; mixed=[]

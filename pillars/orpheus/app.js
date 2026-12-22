@@ -147,11 +147,12 @@
     <section id="or-play" class="or-pane" role="tabpanel" aria-label="Listening"></section>
     <section id="or-queue" class="or-pane" role="tabpanel" aria-label="The queue" hidden></section>`;
   let tab = "play";
+  let settled = false;   /* the tab a visit starts on is not written into the address, or a reload would land on the tools instead of the harp */
   function switchTab(next) {
     tab = next;
     app.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === next)));
     $("#or-play").hidden = next !== "play"; $("#or-queue").hidden = next !== "queue";
-    if (location.hash !== "#" + next) history.replaceState(null, "", "#" + next);
+    if (settled && location.hash !== "#" + next) history.replaceState(null, "", "#" + next);
     paintQueue();
   }
   app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
@@ -225,5 +226,5 @@
   } catch (_) { /* no referrer */ }
   window.ORPHEUS = { addFiles, select, audio, get cur() { return cur; }, tracks, order, pos, get lease() { return !!lease; } };
   paintRepeat();
-  (async () => { const sel = S.get("selected", null), o = order(); if (o.length) await select(sel && byId(sel.id) ? sel.id : o[0], { resume: true }); else paintNow(null); paintQueue(); route(); })();
+  (async () => { const sel = S.get("selected", null), o = order(); if (o.length) await select(sel && byId(sel.id) ? sel.id : o[0], { resume: true }); else paintNow(null); paintQueue(); route(); settled = true; })();
 })();
