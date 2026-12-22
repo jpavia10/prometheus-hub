@@ -792,3 +792,14 @@ test("games: once GTA VI's day has come, the marquee says it is out, not a live 
   assert.equal(typeof env.LUDUS.games, "function");
   assert.equal(env.LUDUS.released(), true);
 });
+
+test("apollo: left open overnight, the quick buttons log to the new day (22 Dec 2026)", () => {
+  const { env, doc } = bootPillarEnv({ scripts: ["kit/bus.js", "pillars/apollo/app.js"] });
+  const today = env.PK.day(), y = new Date(today + "T12:00:00"); y.setDate(y.getDate() - 1); const yesterday = env.PK.day(y);
+  const F = doc.getElementById("a-form");
+  F.date.value = yesterday;   // the page was opened yesterday and kept the date it opened with
+  doc.getElementById("aq-water").click();
+  const days = JSON.parse(env.localStorage.getItem("prometheus.apollo.days"));
+  assert.ok(days[today] && days[today].water === 2, "the water went into today");
+  assert.equal(days[yesterday], undefined, "not into yesterday");
+});
