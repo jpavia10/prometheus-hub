@@ -1,0 +1,23 @@
+/* Where things travel: the wagons' roads and the ships' water. Pure sums, no drawing (traffic.js draws).
+   Nothing is simulated. Every wagon and ship has one place on its round trip at any moment, worked out from the clock, so two hundred of
+   them cost nothing until one is on the screen. */
+/* mid-channel all the way (a test holds them to it), and never under a bridge with a mast up */
+export const WATER = {
+  coast: [[4929,3420],[4895,3455],[4880,3484],[4880,3538],[4373,4045],[3997,4050],[3899,4148],[3860,4211],[3855,4421],[3694,4583],[3689,4617],[3586,4719],[3562,4719],[3518,4768],[3455,4768],[3401,4817],[3284,4817],[3235,4866],[3225,4890],[3176,4934],[2932,4929],[2815,4817],[2717,4788],[2595,4788],[2556,4802],[2385,4807],[2288,4768],[2166,4758],[2136,4734],[2043,4709],[1990,4680],[1902,4592],[1902,4558]],
+  lake: [[4500,4500],[4465,4465],[4451,4431],[3884,3865],[3801,3860],[3792,3870],[3762,3870],[3708,3821],[3704,3762],[3523,3562],[3523,3518],[3562,3479],[3523,3474],[3489,3455],[3352,3450],[3342,3440]],
+  sea: [[4949,4299],[4299,4299],[4260,4363],[4260,4441],[3801,4900],[3450,4900],[3372,4978],[3318,4978],[3298,4958]],
+  west: [[1868,4500],[1843,4500],[1833,4495],[1790,4456],[1755,4436],[1736,4417],[1736,4338],[1726,4329],[1711,4299],[1711,4270],[1707,4265],[1707,4241],[1702,4236],[1697,4192],[1692,4187],[1687,4167],[1672,4148],[1672,4109],[1677,4104],[1677,4084],[1682,4075],[1721,4036],[1726,4021],[1736,4011],[1736,3987],[1731,3982],[1731,3967],[1726,3962],[1731,3850],[1721,3835],[1716,3816],[1682,3787],[1677,3699],[1682,3689],[1711,3660],[1711,3606],[1716,3601],[1716,3586],[1731,3562],[1731,3552],[1736,3547],[1736,3538],[1741,3533],[1750,3499],[1799,3455],[1799,3440],[1824,3430],[1843,3411],[1843,3381],[1863,3347],[1877,3333],[1877,3230],[1882,3220],[1941,3167],[1941,3162],[1965,3132],[1965,3069],[1985,3030],[1985,2991],[1980,2986],[1980,2913],[1990,2893],[1990,2869],[1985,2864],[1985,2795],[1960,2771],[1970,2761],[1970,2722],[1936,2688],[1931,2659],[1926,2654],[1926,2629],[1956,2585],[1956,2571],[1960,2566],[1960,2542]],
+  east: [[3420,3401],[3420,3396],[3411,3386],[3411,3352],[3401,3342],[3401,3284],[3406,3279],[3406,3264],[3411,3259],[3411,3167],[3406,3162],[3406,3147],[3401,3142],[3401,3118],[3337,3054],[3333,3044],[3328,3015],[3318,2996],[3318,2927],[3313,2922],[3313,2893],[3308,2888],[3308,2869],[3303,2864],[3303,2844],[3298,2839],[3298,2776],[3303,2771],[3303,2761],[3323,2737],[3323,2732],[3333,2722],[3342,2722],[3337,2717],[3337,2668],[3328,2654],[3328,2595],[3333,2590],[3333,2576],[3342,2566],[3347,2566]],
+  tarn: [[4334,2500],[4365,2496],[4440,2498],[4498,2496]]
+};
+/* how many sail each, what, and how fast in tiles a second */
+export const FLEET = [["coast", "ship", 7, .62], ["sea", "ship", 4, .7], ["lake", "ship", 4, .5], ["west", "skiff", 9, .34], ["east", "skiff", 5, .34], ["tarn", "skiff", 2, .22]];
+export const GAP = 105, WAGON = .5; /* one wagon each way every hundred tiles or so */
+/* a line of points, measured, with its corners eased */
+export function line(P) { let q = P; for (let k = 0; k < 2; k++) { const o = [q[0]]; for (let i = 0; i < q.length - 1; i++) { const [a, b] = [q[i], q[i + 1]]; o.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]); } o.push(q[q.length - 1]); q = o; } const d = [0]; for (let i = 1; i < q.length; i++) d.push(d[i - 1] + Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1])); return { p: q, d, L: d[d.length - 1] }; }
+/* the place s tiles along it: x, y, and the way it runs */
+export function along(l, s) { s = Math.max(0, Math.min(l.L, s)); let a = 0, b = l.d.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (l.d[m] <= s) a = m; else b = m; } const t = (s - l.d[a]) / (l.d[b] - l.d[a] || 1), p = l.p[a], q = l.p[b], L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, (q[0] - p[0]) / L, (q[1] - p[1]) / L]; }
+/* there, a rest, back, a rest: how far along at this moment, and which way (1 out, -1 home, 0 resting) */
+export function trip(u, from, to, rest) { const D = Math.max(1, to - from), T = 2 * D + 2 * rest; u = ((u % T) + T) % T; return u < D ? [from + u, 1] : u < D + rest ? [to, 0] : u < 2 * D + rest ? [to - (u - D - rest), -1] : [from, 0]; }
+/* how near to the heart of his land a road is still open: wagons turn round where something he built stands in the way. shut(x, y) says so */
+export function opening(l, shut, far = 420) { let s = Math.min(far, l.L); for (; s > 0; s -= .5) { const p = along(l, s); if (shut(Math.floor(p[0]), Math.floor(p[1]))) return Math.min(l.L, s + 2.2); } return 0; }

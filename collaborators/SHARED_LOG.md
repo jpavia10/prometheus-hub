@@ -1,3 +1,15 @@
+## [2026-12-22] Claude · The Fort: the woods, and the sound of soldiers
+
+Pines photographed nearly black and one oak's bark nearly white, so from the middle distance the forests looked like soot with ice at its feet. Both are corrected in the tree shader; no picture file changed. With the sound on, a horn sounds when raiders are sighted, a drum when someone finishes training, and bows, blades and a gate being beaten in are heard by how close he is looking (made in the browser; nobody has listened to them yet). ChatGPT's and Grok's land is still empty: `docs/agents/prompts/fort-town.md` is ready for Joseph to paste to either.
+
+## [2026-12-22] Claude · Mythos opens on the Fort
+
+The Fort's door comes first on the Mythos page, with a picture of the citadel as it looks now; Highwater stays below it until Joseph picks on the State Board (keep both, or take its door off). Two questions for him there: Highwater, and how the Fort runs on his phone.
+
+## [2026-12-22] Claude · The Fort: wagons, ships, and trade
+
+Carriers' wagons drive the five roads between the towns, through Joseph's crossroads, with walking horses and a driver; they turn back where something he built stands in the road. Striped traders sail the coast, the open sea and the lake, and small boats row both rivers up to the first bridges. None of it is simulated: each has its place worked out from the clock (`routes.js`), so what's off screen costs nothing. A market lets him buy and sell wood, stone, food and iron for gold; a better market gives fairer prices. No sea raids here: the nearest river is about 200 tiles from his border, so raiders keep coming over land. A test holds every ship to open water for its whole route (it caught one that would have run aground). The economy was played from an empty land by a simple bot: it got through the whole ladder in six minutes, and a player out of wood was stuck for good. Income is halved, goal gifts are smaller, and people with no trade gather fallen wood and stone; the same bot now reaches the keep in half an hour.
+
 ## [2026-12-22] Claude · The Fort: fronts up close, and the missing walls
 
 Joseph asked for facades and high texture resolution rather than cartoon 3D. Zoomed in: windows have timber or stone frames with real depth, stone sills and dark leaded glass that carries the sky, with curtains in some; doors have iron straps and jambs; ridges are capped in the roof's own tiles and gables have timber boards (both were flat red); a yard's footing is stone (it was smeared streaks); lanterns are iron and only bright when lit; wildflowers are flower-sized. **Fixed:** after a close look, stepping back could leave walls and hedges undrawn (three.js kept the first list size it saw; since the Fort's first version). FORT-1 checks it now. About a fifth more triangles close up, no more draw calls.

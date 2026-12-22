@@ -1,4 +1,4 @@
-/* What the island sounds like. The beds are the Hub's own recordings (audio/town, licences in its CREDITS.md); the sounds of building are
+/* What the land sounds like. The beds are the Hub's own recordings (audio/town, licences in its CREDITS.md); the sounds of building are
    made here from noise and a struck note. Silent, and nothing fetched, until he turns it on. */
 const DIR = new URL("../../../../audio/town/", import.meta.url).href, clamp = (v, a, b) => v < a ? a : v > b ? b : v, ease = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const BEDS = ["wind", "birds", "crickets", "river", "windTrees"];
@@ -22,5 +22,15 @@ export class Sound {
   build(kind, n = 1, down = false) {
     if (!this.on || !this.ac || this.ac.state !== "running") return; const t0 = this.ac.currentTime + .004, m = Math.min(9, 1 + Math.floor(Math.log2(Math.max(1, n)) * 1.4)); for (let i = 0; i < m; i++) { const t = t0 + i * .052 + Math.random() * .014, r = .88 + Math.random() * .24, k = (down ? .8 : 1) / (1 + i * .16);
       if (kind === "stone") this.hit(t, { f: (down ? 850 : 1900) * r, q: 1.6, len: down ? .12 : .05, v: .32 * k, low: (down ? 92 : 148) * r, lowTo: 62, lowLen: .11, lowV: .34 * k }); else if (kind === "wood") this.hit(t, { f: 950 * r, q: 2.6, len: .06, v: .26 * k, low: (down ? 190 : 285) * r, lowTo: 170, lowLen: .1, lowV: .28 * k }); else if (kind === "leaf") this.hit(t, { f: 4200 * r, q: .7, len: .17, v: .13 * k }); else if (kind === "water") this.hit(t, { f: 2300 * r, q: .8, len: .13, v: .10 * k, low: 640 * r, lowTo: 230, lowLen: .13, lowV: .16 * k }); else this.hit(t, { f: 480 * r, q: .8, len: .1, v: .26 * k, type: "lowpass", low: 98 * r, lowTo: 58, lowLen: .1, lowV: .24 * k }); }
+  }
+  /* soldiers and raids, made here too. near: 0..1, how close he is to it */
+  war(kind, near = 1) {
+    if (!this.on || !this.ac || this.ac.state !== "running" || near < .04) return; const A = this.ac, t = A.currentTime + .005, r = .9 + Math.random() * .2; if (kind !== "horn" && kind !== "drum") { if (t < (this.busy || 0)) return; this.busy = t + .06; }
+    const ring = (f, v, len) => { const o = A.createOscillator(), g = A.createGain(); o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * near, t + .002); g.gain.exponentialRampToValueAtTime(.0006, t + len); o.connect(g); g.connect(this.out); o.start(t); o.stop(t + len + .02); };
+    if (kind === "clash") { this.hit(t, { f: 3600 * r, q: 2.2, len: .05, v: .16 * near }); ring(2140 * r, .045, .22); ring(3310 * r, .03, .16); ring(5120 * r, .016, .1); }
+    else if (kind === "loose") this.hit(t, { f: 1500 * r, q: 1.1, len: .09, v: .10 * near, low: 210 * r, lowTo: 120, lowLen: .07, lowV: .12 * near });
+    else if (kind === "gate") this.hit(t, { f: 520 * r, q: 1.4, len: .14, v: .30 * near, low: 88 * r, lowTo: 48, lowLen: .2, lowV: .4 * near });
+    else if (kind === "drum") for (const [d, v] of [[0, 1], [.16, .7], [.32, 1]]) this.hit(t + d, { f: 320, q: .8, len: .08, v: .12 * v, type: "lowpass", low: 118, lowTo: 64, lowLen: .2, lowV: .32 * v });
+    else if (kind === "horn") for (const [d, f, len] of [[0, 174.6, .55], [.6, 233.1, 1.25]]) { /* a long low call: two reeds a hair apart, opening as he blows */ const F = A.createBiquadFilter(), g = A.createGain(); F.type = "lowpass"; F.Q.value = 1.4; F.frequency.setValueAtTime(260, t + d); F.frequency.linearRampToValueAtTime(1250, t + d + .22); F.frequency.linearRampToValueAtTime(520, t + d + len); g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.17, t + d + .09); g.gain.setValueAtTime(.17, t + d + len * .6); g.gain.exponentialRampToValueAtTime(.0008, t + d + len); for (const q of [.997, 1.004]) { const o = A.createOscillator(); o.type = "sawtooth"; o.frequency.setValueAtTime(f * q * .97, t + d); o.frequency.linearRampToValueAtTime(f * q, t + d + .08); o.connect(F); o.start(t + d); o.stop(t + d + len + .05); } F.connect(g); g.connect(this.out); }
   }
 }
