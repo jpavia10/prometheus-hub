@@ -608,8 +608,7 @@ with sync_playwright() as p:
         seen = {}
         for pid in ("kairos", "garage", "odyssey", "apollo", "sylade", "athenaeum"):
             po.goto(f"{URL}pillars/{pid}/", wait_until="load"); po.wait_for_timeout(300)
-            if pid != "athenaeum": po.wait_for_selector("canvas.pk-living.on", state="attached", timeout=15000)
-            else: po.wait_for_timeout(1500)
+            po.wait_for_selector("canvas.pk-living.on", state="attached", timeout=15000)
             seen[pid] = po.evaluate("""() => ({ living: !!document.querySelector('canvas.pk-living'), still: !!document.querySelector('div.pk-world'),
               acc: getComputedStyle(document.body).getPropertyValue('--world-accent').trim(), wide: document.documentElement.scrollWidth })""")
         po.evaluate("sessionStorage.setItem('pk:dive', JSON.stringify({ id: 'garage', t: Date.now() }))")
@@ -639,8 +638,8 @@ with sync_playwright() as p:
         # so its first frame sits where the clock says (pushed in on a fast device, nearly settled on a slow test machine), never jumping back in
         fa = po.evaluate("window.PKWorld.state.firstAge || 0"); zc = 1 + 0.6 * __import__('math').exp(-2.6 * fa); gone = po.evaluate("!document.querySelector('.pk-world.pk-held')")
         ok = (all(seen[k]["living"] and seen[k]["acc"].startswith("hsl(") and seen[k]["wide"] <= 384 for k in ("kairos", "garage", "odyssey", "apollo", "sylade"))
-              and not seen["athenaeum"]["living"] and seen["athenaeum"]["wide"] <= 384 and held and abs(z0 - zc) < 0.06 and abs(z1 - 1) < 0.01 and not bo)
-        proof("WORLD-1", "Every painted pillar opens on its own living painting (accent from the painting, no sideways scroll); Athenaeum keeps its own sky; from the menu's dive the painting arrives pushed in and settles",
+              and seen["athenaeum"]["living"] and seen["athenaeum"]["wide"] <= 384 and held and abs(z0 - zc) < 0.06 and abs(z1 - 1) < 0.01 and not bo)
+        proof("WORLD-1", "Every painted pillar opens on its own living painting (accent from the painting, no sideways scroll); Athenaeum opens on its painted reading room, its own sky one tap away; from the menu's dive the painting arrives pushed in and settles",
               ok, f"{ {k: (v['living'], v['acc'], v['wide']) for k, v in seen.items()} }; dive arrival: held painting at first paint {held}, living painting's first frame at zoom {z0:.2f} after {fa:.2f} s (the clock says {zc:.2f}), settled to {z1:.3f} within {settle:.1f} s, held painting handed over {gone}" + (f"; errors {bo[:2]}" if bo else ""))
     except Exception as e: proof("WORLD-1", "The living painted header", False, "did not finish: " + str(e)[:200])
     co.close()
@@ -938,7 +937,23 @@ with sync_playwright() as p:
     try:
         c5 = b.new_context(viewport={"width": 384, "height": 832}, accept_downloads=True); p5 = c5.new_page(); p5.on("pageerror", lambda e: errs.append("athenaeum: " + str(e)[:160])); p5.on("console", lambda m: errs.append("athenaeum: " + m.text[:160]) if m.type == "error" and "ERR_" not in m.text and "Failed to load resource" not in m.text else None)
         A = f"{URL}pillars/athenaeum/?still=1&today=2026-11-13"
-        p5.goto(A, wait_until="load"); p5.wait_for_function("window.__ath && window.__ath.ready && window.__ath.chron.length > 0", timeout=30000); p5.wait_for_timeout(500)
+        # ATH-0 (22 Dec 2026, docs/architecture/PLACE.md): the Athenaeum opens on its painting. The painted constellations hold his idea groups;
+        # a tap lights one and brings one of its ideas to the open book and to the gold button, which opens it; Back returns to the room.
+        p5.goto(A, wait_until="load"); p5.wait_for_function("window.__ath && window.__ath.ready && window.__ath.chron.length > 0 && window.__athRoom && window.__athRoom.map().length > 0", timeout=30000); p5.wait_for_timeout(700)
+        r0 = p5.evaluate("""() => ({ room: document.body.classList.contains('ath-room'), sky: getComputedStyle(document.getElementById('sky')).display, figs: window.__athRoom.map().length, groups: window.__ath.groups.list.length,
+          kicker: document.querySelector('.place-kicker').textContent, go: document.querySelector('.place-go').textContent, shelves: [...document.querySelectorAll('.place-shelf')].map((s) => s.querySelectorAll('.place-item').length),
+          doors: document.querySelectorAll('.ath-door').length, wide: document.documentElement.scrollWidth })""")
+        tgt = p5.evaluate("""() => { const R = window.__athRoom; for (const [k, f] of R.map().entries()) for (const s of f.fig.stars) { const p = R.at(s[0], s[1]); if (p && p[1] > 90 && p[1] < innerHeight * 0.5 && p[0] > 20 && p[0] < innerWidth - 20) return { k, x: p[0], y: p[1], name: f.group.name, ids: f.group.members.map((m) => window.__ath.live[m].id) }; } return null; }""")
+        p5.mouse.click(tgt["x"], tgt["y"]); p5.wait_for_timeout(500)
+        r1 = p5.evaluate("(ids) => ({ kicker: document.querySelector('.place-kicker').textContent, title: document.querySelector('.place-title').textContent, book: window.__athRoom.current().id, inGroup: ids.includes(window.__athRoom.current().id) })", tgt["ids"])
+        p5.click(".place-go"); p5.wait_for_selector(".ath-sheet:not([hidden]) h2", timeout=8000); p5.wait_for_timeout(300)
+        r2 = p5.evaluate("(id) => ({ hash: decodeURIComponent(location.hash), tool: document.body.classList.contains('ath'), h2: document.querySelector('.ath-sheet h2').textContent, last: JSON.parse(localStorage.getItem('prometheus.athenaeum.lastOpened') || '{}').id === id })", r1["book"])
+        p5.go_back(); p5.wait_for_timeout(500); r3 = p5.evaluate("({ room: document.body.classList.contains('ath-room'), hash: location.hash })")
+        proof("ATH-0", "Athenaeum opens on its painting: the painted constellations hold his idea groups, a tap lights one and brings one of its ideas to the open book and the gold button, which opens it whole; Back returns to the room; shelves and every tool are a tap away",
+              r0["room"] and r0["sky"] == "none" and r0["figs"] == min(r0["groups"], r0["figs"]) and r0["figs"] >= 6 and len([n for n in r0["shelves"] if n >= 3]) >= 3 and r0["doors"] == 10 and r0["wide"] <= 384
+              and r1["kicker"] == "From the " + tgt["name"] + " constellation" and r1["inGroup"] and r2["hash"] == "#idea/" + r1["book"] and r2["tool"] and r2["h2"] == r1["title"] and r2["last"] and r3["room"] and r3["hash"] == "",
+              f"room {r0}; tapped {tgt['name']} at ({tgt['x']:.0f}, {tgt['y']:.0f}): {r1['kicker']} / {r1['title']}; opened {r2['hash'][:40]} ({r2['h2'][:40]}); back {r3}")
+        p5.goto(A + "#sky", wait_until="load"); p5.wait_for_function("window.__ath && window.__ath.ready && window.__ath.chron.length > 0", timeout=30000); p5.wait_for_timeout(500)
         a1 = p5.evaluate("""() => { const d = window.__ath.sky.debug(); return { n: window.__ath.live.length, gl: d.ok && d.viewport[2] === d.canvas[0] && d.viewport[3] === d.canvas[1], stars: d.ideas.filter((n) => n && n.on && n.x > 0 && n.x < 384 && n.y > 60 && n.y < 790).length, lines: d.lines, arm: d.arm, groups: window.__ath.groups.list.map((g) => g.name + " " + g.members.length),
           labels: [...document.querySelectorAll('.ath-label')].filter((b) => +getComputedStyle(b).opacity > .5).length, count: document.getElementById('ath-count').textContent, wide: document.documentElement.scrollWidth, tall: document.documentElement.scrollHeight, dock: !!document.querySelector('.pk-dock .pk-core') }; }""")
         proof("ATH-1", "Athenaeum opens as a sky: every kept idea is a star in 3D, tied by what they share, in named constellations", a1["gl"] and a1["n"] >= 11 and a1["stars"] >= a1["n"] * .9 and a1["lines"] >= a1["n"] and a1["arm"] == len(json.load(open("pillars/athenaeum/data/cause-event-consequence.json"))["entries"]) - 1 and 2 <= len(a1["groups"]) <= a1["n"] / 3 + 1 and a1["labels"] >= 6 and a1["wide"] <= 384 and a1["tall"] <= 844 and a1["dock"],
@@ -947,7 +962,7 @@ with sync_playwright() as p:
         a2 = p5.evaluate("""(k) => { const i = window.__ath.live[k]; return { hash: location.hash, title: document.querySelector('.ath-sheet h2').textContent, same: document.querySelector('.ath-sheet h2').textContent === i.title, body: document.querySelector('.ath-text').textContent === i.body,
           lineage: document.querySelectorAll('.ath-spine li').length, chain: i.chain.length, pv: [...document.querySelectorAll('.ath-meta .ath-pv')].map((x) => x.textContent), marks: [...new Set([...document.querySelectorAll('.ath-spine time em')].map((x) => x.textContent))],
           rel: [...document.querySelectorAll('.ath-rel button')].map((x) => x.querySelector('b').textContent.slice(0, 28) + ' [' + x.querySelector('small').textContent + ']'), focus: window.__ath.sky.debug().focus }; }""", spot["k"])
-        p5.go_back(); p5.wait_for_timeout(500); closed = p5.evaluate("!document.body.classList.contains('ath-open') && location.hash === ''")
+        p5.go_back(); p5.wait_for_timeout(500); closed = p5.evaluate("!document.body.classList.contains('ath-open') && location.hash === '#sky'")
         proof("ATH-2", "Tapping a star opens the idea whole: its words unchanged, its lineage, where it came from, and what it connects to and why", a2["same"] and a2["body"] and a2["lineage"] == a2["chain"] + 2 and "Imported" in a2["pv"] and a2["marks"] == ["from the import"] and len(a2["rel"]) >= 2 and all("shares" in x or "speak of" in x for x in a2["rel"]) and a2["focus"] == spot["k"] and closed,
               f"{a2['title']}: {a2['chain']} refinements on the spine, marked {a2['marks']}; {a2['pv']}; connected: {a2['rel'][0]}; Back closes it: {closed}")
         before = p5.evaluate("localStorage.getItem('prometheus.athenaeum.ideas')")
@@ -960,7 +975,7 @@ with sync_playwright() as p:
         proof("ATH-3", "Capture and refinement: a new idea becomes a star marked as typed by you, finds its relatives by itself, a refinement only appends, and no other record changes",
               a3["added"] == 1 and a3["untouched"] and a3["mine"]["origin"] == "typed" and a3["mine"]["created"] == "2026-11-13" and len(a3["mine"]["chain"]) == 1 and a3["mine"]["chain"][0].get("by") == "owner" and a3["stars"] == a1["n"] + 1 and any("Example: Independent blind audits" in x for x in a3["rel"]) and a3["marks"] == ["you"] and a3["events"] == ["idea.captured:athenaeum", "idea.refined:athenaeum"],
               f"{a3['stars']} stars; the {a1['n']} earlier records byte-identical: {a3['untouched']}; found by itself: {a3['rel'][:2]}; refinement marked {a3['marks']}; events {a3['events']}")
-        p5.evaluate("window.__ath.go('', true); window.__ath.setT(0.4)"); p5.wait_for_timeout(300)
+        p5.evaluate("window.__ath.go('sky', true); window.__ath.setT(0.4)"); p5.wait_for_timeout(300)
         a4 = p5.evaluate("""() => { const d = window.__ath.sky.debug(), txt = document.querySelector('.ath-when').textContent, day = new Date(txt.split(' · ')[0] + ' 12:00').toLocaleDateString('en-CA'); return { txt, lit: d.ideas.filter((n) => n && n.on).length, due: window.__ath.live.filter((i) => i.created <= day).length, day }; }""")
         p5.evaluate("window.__ath.setT(1)"); p5.wait_for_timeout(200); lit_now = p5.evaluate("window.__ath.sky.debug().ideas.filter((n) => n && n.on).length")
         proof("ATH-4", "The time slider shows the sky as it was: only the ideas that existed on that day are lit", a4["lit"] == a4["due"] and 0 < a4["lit"] < a1["n"] + 1 and lit_now == a1["n"] + 1 and str(a4["due"]) + " idea" in a4["txt"], f"at {a4['txt']}: {a4['lit']} stars lit, {a4['due']} ideas existed by {a4['day']}; today {lit_now}")
@@ -986,7 +1001,7 @@ with sync_playwright() as p:
               f"search 'first reader' (words only in a refinement) finds {found}; actions {seen}; archive {arch} then undo {undone}; shelved {shelved}"); c5.close()
     except Exception as e:
         _done = {r["id"] for r in results}
-        for _k in range(1, 8):
+        for _k in range(0, 8):
             if f"ATH-{_k}" not in _done: proof(f"ATH-{_k}", "Athenaeum", False, "did not finish: " + str(e)[:200])
         try: c5.close()
         except Exception: pass

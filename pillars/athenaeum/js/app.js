@@ -44,7 +44,7 @@ const st = { mode: "sky", sel: null, snap: "half", cluster: -1, q: "", sort: "ne
 let all = [], live = [], shelf = [], edges = [], drawn = [], groups = { list: [], of: [] }, nodes = [], sp = span([], TODAY), chron = [], pack = null, routed = null;
 
 /* ---- the frame of the place ---- */
-const modes = h("div.tabs.ath-modes", { role: "tablist", "aria-label": "Views" }, ...[["sky", "Sky"], ["threads", "Threads"], ["library", "Library"], ["chronicle", "Chronicle"], ["index", "Index"], ["shelf", "Shelf"]].map(([m, n]) => h("button.tab", { type: "button", role: "tab", "data-mode": m, "aria-selected": m === "sky" ? "true" : "false", onclick: () => go(m === "sky" ? "" : m, true) }, n)));
+const modes = h("div.tabs.ath-modes", { role: "tablist", "aria-label": "Views" }, ...[["sky", "Sky"], ["threads", "Threads"], ["library", "Library"], ["chronicle", "Chronicle"], ["index", "Index"], ["shelf", "Shelf"]].map(([m, n]) => h("button.tab", { type: "button", role: "tab", "data-mode": m, "aria-selected": m === "sky" ? "true" : "false", onclick: () => go(m, true) }, n)));
 const legend = h("div.ath-legend", { role: "group", "aria-label": "Constellations" });
 const resBtn = h("button.ath-res", { type: "button", hidden: true, onclick: () => { const r = VAULT.pickResurface(all, TODAY); if (!r.length) return; const pick = r[st.resAt++ % r.length]; go("idea/" + encodeURIComponent(pick.id), !!st.sel); } });
 const hint = h("p.ath-hint", { "aria-hidden": "true" }, "Drag to turn · pinch to zoom · tap a star");
@@ -187,7 +187,7 @@ function codex(k) {
 }
 function showIdea(k, keep) {
   if (!live[k]) return; if (st.t < 1 && nodes[k].born > st.t) { stop(); setT(1); }
-  st.sel = { kind: "idea", id: live[k].id }; if (st.mode === "sky") sky.focus("idea", k); openSheet("idea", codex(k), keep ? st.snap : sheetEl.hidden ? "half" : st.snap); if (!keep) tick();
+  st.sel = { kind: "idea", id: live[k].id }; remember(live[k].id); if (st.mode === "sky") sky.focus("idea", k); openSheet("idea", codex(k), keep ? st.snap : sheetEl.hidden ? "half" : st.snap); if (!keep) tick();
 }
 
 /* ---- the chronicle ---- */
@@ -312,11 +312,12 @@ function menu() {
   return h("article.ath-codex", null, h("p.ath-eyebrow", null, h("span", null, "Athenaeum")), h("h2", { tabindex: "-1" }, "The idea, and everything it became."),
     h("p.ath-text.small", null, "Capture in seconds. Every refinement is appended with its date and never overwrites what came before. Ideas that share tags or words draw together by themselves; nothing here is sent anywhere to work that out."),
     h("section", null, h("h3", null, "Backup"), h("p", null, `${plural(s.ideas + s.archived, "idea")}, ${plural(s.refinements, "refinement")} and ${plural(s.shelf, "shelf entry").replace("entrys", "entries")} are in this browser.`),
-      h("div.ath-actions", null, h("button.btn.small", { id: "export", type: "button", onclick: () => { download(`athenaeum_${TODAY}.json`, S.dump()); toast("Backup saved to your downloads."); } }, "Export a backup"), h("button.btn.quiet.small", { id: "import", type: "button", onclick: importFile }, "Import a file")),
+      h("div.ath-actions", null, h("button.btn.small", { id: "export", type: "button", onclick: exportBackup }, "Export a backup"), h("button.btn.quiet.small", { id: "import", type: "button", onclick: importFile }, "Import a file")),
       h("small", null, "An import only adds: new ideas, and refinements you do not have yet. It never replaces or deletes.")),
     h("section", null, h("h3", null, "Feel"), h("div.ath-actions", null, snd, h("button.ath-chip", { type: "button", onclick: () => { closeRecord(); setMode("sky", true); play(); } }, "Replay the sky"))),
     h("section.ath-prov", null, h("h3", null, "Keys"), h("p", null, "Arrows turn the sky, + and − zoom, / searches, N captures, Esc closes."), h("p", null, h("a", { href: "https://github.com/jpavia10/prometheus-hub/tree/main/pillars/athenaeum" }, "Code and homework"))));
 }
+function exportBackup() { download(`athenaeum_${TODAY}.json`, S.dump()); toast("Backup saved to your downloads."); }
 async function importFile() {
   const f = await pickFile(); if (!f) return; let inc; try { inc = JSON.parse(await f.text()); } catch (e) { return toast("That file is not readable as a backup."); }
   if (inc && inc.pillar && inc.pillar !== "athenaeum") return toast(`That is a ${inc.pillar} backup, not an Athenaeum one.`);
@@ -343,12 +344,29 @@ function closeFind(keep) { if (finder.hidden) return; finder.hidden = true; docu
 findIn.addEventListener("input", paintFound); findIn.addEventListener("keydown", (e) => { if (e.key === "Enter") { const first = findOut.querySelector(".ath-hit"); if (first) first.click(); } });
 $("#ath-find").addEventListener("click", () => openFind("")); $("#ath-more").addEventListener("click", () => go("menu", !!st.sel));
 
+/* ---- the room (22 Dec 2026, docs/architecture/PLACE.md): with no address the Athenaeum opens on its painting, the reading room, and
+   every tool opens over it full screen as before. body.ath is the tools' look (app.css); body.ath-room is the room's (room.css). ---- */
+let inRoom = !location.hash || location.hash === "#" || location.hash === "#room", roomY = 0;
+function room(on) {
+  if (on === inRoom && document.body.classList.contains(on ? "ath-room" : "ath")) return;
+  if (!on && inRoom) roomY = scrollY || 0;
+  inRoom = on; document.body.classList.toggle("ath", !on); document.body.classList.toggle("ath-room", on);
+  sky.pause(on || ["questions", "index", "shelf", "library", "threads"].includes(st.mode));
+  document.body.toggleAttribute("data-world-asleep", !on); try { if (window.PKWorld && PKWorld.pause) PKWorld.pause(!on); } catch (e) { /* the painting is optional */ }
+  if (on) requestAnimationFrame(() => scrollTo(0, roomY)); else if (st.mode === "sky" && sky.ok) sky.flyHome("sky");
+  window.dispatchEvent(new CustomEvent("ath:room", { detail: { on } }));
+}
+const LAST = "prometheus.athenaeum.lastOpened";
+function remember(id) { try { localStorage.setItem(LAST, JSON.stringify({ id, at: new Date().toISOString() })); } catch (e) { /* private mode */ } }
+function lastOpened() { try { const r = JSON.parse(localStorage.getItem(LAST) || "null"); return r && r.id ? r : null; } catch (e) { return null; } }
+$("#ath-room").addEventListener("click", () => go("", true));
+
 /* ---- where am I: modes and the address ---- */
 function setMode(m, quiet) {
   if (!sky.ok && (m === "sky")) m = "index";
   const changed = st.mode !== m; st.mode = m; document.body.dataset.mode = m; modes.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.mode === m)));
   pageIndex.hidden = m !== "index"; pageShelf.hidden = m !== "shelf"; pageLib.hidden = m !== "library"; pageThreads.hidden = m !== "threads"; rail.hidden = m !== "chronicle"; timebar.hidden = m !== "sky"; hud.hidden = m !== "sky"; spark.hidden = m === "shelf" || m === "chronicle" || m === "questions" || m === "threads";
-  sky.pause(m === "questions" || m === "index" || m === "shelf" || m === "library" || m === "threads"); sky.setArm(m === "chronicle");
+  sky.pause(inRoom || m === "questions" || m === "index" || m === "shelf" || m === "library" || m === "threads"); sky.setArm(m === "chronicle");
   if (changed || !quiet) { if (m === "sky") { sky.flyHome("sky"); } if (m === "chronicle") { stop(); setT(1); rideTo(Math.max(0, railAt)); } }
   if (m === "index") paintIndex(); if (m === "shelf") paintShelf(); if (m === "library") paintLib(); if (m === "threads") paintThreads(pageThreads, { h, fill, fmt, go: (x, r) => go(x, r), threadId: st.threadId || null });
 }
@@ -374,7 +392,7 @@ function reviewRoute(relation, status, reason) {
   paintLib();
 }
 function paintLib() { paintLibrary(pageLib, { knowledge, reviewRoute, h, fill, fmt, toast, calm: CALM, permalink: (id) => { const u = location.origin + location.pathname + "#library/" + encodeURIComponent(id); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Link copied."), () => toast(u, 6000)); }, go: (x, r) => go(x, r === undefined ? !!st.sel : r), PILLARS, st, live, chron, shelf, today: TODAY, addQuote: (t, who) => { const rec = S.add("shelf", { title: t, author: who, kind: "quote", status: "done", chain: "" }); emit("shelf.added", rec.id, rec.title); shelf = S.list("shelf"); toast("Quote kept."); paintLib(); } }); }
-function closeRecord() { if (st.pushed) { st.pushed = false; history.back(); return; } go(st.mode === "sky" ? "" : st.mode, true); }
+function closeRecord() { if (st.pushed) { st.pushed = false; history.back(); return; } go(st.mode, true); }
 function go(hash, replace) { const url = location.pathname + location.search + (hash ? "#" + hash : ""); if (replace) history.replaceState(history.state, "", url); else { history.pushState({ ath: 1 }, "", url); st.pushed = true; } route(); }
 // The desk borrows this app's knowledge snapshot and its existing editors.
 // The investigation (question, reading, pin, clippings and notes) is saved on this device while Prometheus is unlocked (V4.2).
@@ -426,6 +444,8 @@ new MutationObserver(guardDesk).observe(document.body,{childList:true});
 addEventListener("pageshow",e=>{if(e.persisted)guardDesk();});
 function route(force) {
   const raw = location.hash.replace(/^#/, ""); if (!force && raw === routed) return; routed = raw; const [a, b] = raw.split("/");
+  if (!raw || raw === "room") { if (st.mode === "questions") leaveDesk(); stop(); closeFind(); st.sel = null; hideSheet(); return room(true); }
+  room(false);
   if (raw === "questions") { enterDesk(); return; }
   if (st.mode === "questions") leaveDesk();
   if (a === "idea" && b) { const k = live.findIndex((i) => i.id === decodeURIComponent(b)); if (k >= 0) { if (st.mode !== "index" || !sky.ok) setMode(sky.ok ? "sky" : "index", true); return showIdea(k); } }
@@ -436,6 +456,7 @@ function route(force) {
   if (a === "menu") { st.sel = { kind: "menu" }; return openSheet("menu", menu(), "half"); }
   const had = st.sel; st.sel = null; hideSheet(); const m = ["chronicle", "index", "shelf", "library", "threads"].includes(a) ? a : "sky";
   if (m !== st.mode) setMode(m); else if (had) { if (m === "sky") sky.flyHome("sky"); else if (m === "chronicle") rideTo(Math.max(0, railAt)); }
+  if (m === "sky" && sky.ok && !CALM && live.length > 1 && !st.arrived) { st.arrived = true; let seen = false; try { seen = sessionStorage.getItem("prometheus.athenaeum.arrived") === "1"; sessionStorage.setItem("prometheus.athenaeum.arrived", "1"); } catch (e) { /* fine */ } if (!seen) play(true); }
 }
 window.addEventListener("popstate", () => { st.pushed = !!(history.state && history.state.ath); route(); }); window.addEventListener("hashchange", () => route());
 window.addEventListener("resize", () => { if (!sheetEl.hidden) snap(st.snap); });
@@ -466,6 +487,6 @@ document.addEventListener("keydown", (e) => {
 
 /* ---- open ---- */
 rebuild(); setT(1); setMode(sky.ok ? "sky" : "index", true); route(true); loadChronicle();
-if (sky.ok && !CALM && !location.hash && live.length > 1) { let seen = false; try { seen = sessionStorage.getItem("prometheus.athenaeum.arrived") === "1"; sessionStorage.setItem("prometheus.athenaeum.arrived", "1"); } catch (e) { /* fine */ } if (!seen) play(true); }
 setTimeout(() => { if (live.length) hint.classList.add("gone"); }, 9000);
-window.__ath = { sky, st, get live() { return live; }, get chron() { return chron; }, get edges() { return edges; }, get groups() { return groups; }, go, setT, play, rebuild, ready: true };
+window.__ath = { sky, st, get live() { return live; }, get all() { return all; }, get shelf() { return shelf; }, get nodes() { return nodes; }, get chron() { return chron; }, get edges() { return edges; }, get groups() { return groups; }, get inRoom() { return inRoom; }, today: TODAY, palette: PAL, go, setT, play, rebuild, openFind, exportBackup, importFile, lastOpened, ready: true };
+window.dispatchEvent(new Event("ath:ready"));

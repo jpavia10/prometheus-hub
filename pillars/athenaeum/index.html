@@ -6,41 +6,65 @@
   <style>html,body{background:#05070e}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Athenaeum</title>
-  <meta name="description" content="Athenaeum, a pillar of Prometheus: every idea as a star, with everything it became, and a chronicle of causes and consequences.">
+  <meta name="description" content="Athenaeum, a pillar of Prometheus: the reading room of your ideas. Every idea under its painted constellation, with everything it became, and a chronicle of causes and consequences.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#04050c">
+  <meta name="theme-color" content="#09131b">
   <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
   <link rel="preload" href="../../deck/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../art/worlds/world_athenaeum.webp" as="image">
   <link rel="stylesheet" href="../../kit/prometheus.css">
+  <link rel="stylesheet" href="../../kit/place.css">
   <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="room.css">
   <link rel="stylesheet" href="question-desk.css">
   <script src="../../deck/lock.js?v=d141"></script>
-  <link rel="modulepreload" href="js/app.js"><link rel="modulepreload" href="js/threads.mjs"><link rel="modulepreload" href="js/sky.js"><link rel="modulepreload" href="js/model.js"><link rel="modulepreload" href="js/library.js">
+  <link rel="modulepreload" href="js/app.js"><link rel="modulepreload" href="js/threads.mjs"><link rel="modulepreload" href="js/sky.js"><link rel="modulepreload" href="js/model.js"><link rel="modulepreload" href="js/library.js"><link rel="modulepreload" href="js/room.mjs"><link rel="modulepreload" href="js/painted-sky.mjs">
 <script type="module" src="../../lab/transitions/adapter/boot.mjs"></script></head>
-<body data-pillar="athenaeum" data-own-handoff class="ath">
+<body data-pillar="athenaeum" data-own-handoff data-place data-focus="0.4" data-band="0.4" class="ath-room">
+  <script>if (location.hash.length > 1 && location.hash !== "#room") { document.body.classList.replace("ath-room", "ath"); document.body.setAttribute("data-world-asleep", ""); }</script>
   <canvas id="sky" aria-hidden="true"></canvas>
   <div id="ath-layer"></div>
+  <div class="veil" aria-hidden="true"></div>
   <div class="shell">
     <header class="bar">
-      <a class="ath-home" href="../../" aria-label="Back to the core"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M5 8h14L12 4zM7 8v9M12 8v9M17 8v9M5 17h14"/></svg></a>
-      <span class="ath-title"><span class="name">Athenaeum</span><span class="ath-count" id="ath-count"></span></span>
+      <span class="mark" aria-hidden="true"></span>
+      <span class="name">Athenaeum</span><span class="ath-count" id="ath-count" hidden></span>
       <span class="spacer"></span>
+      <button class="ath-ic ath-roomback" id="ath-room" type="button" aria-label="Back to the reading room">‹ Room</button>
       <button class="ath-ic" id="ath-find" type="button" aria-label="Search everything here"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
       <button class="ath-ic" id="ath-more" type="button" aria-label="Backup, sound and more"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
+      <a class="back" href="../../">Prometheus</a>
     </header>
+    <section class="hero">
+      <p class="kicker">Athenaeum · the hall of ideas · Acropolis</p>
+      <h1>The Athenaeum</h1>
+      <p class="lede">Every idea you keep is a star in this hall, and the ideas that share something are drawn together into the constellations over the shelves. Touch a constellation to bring one of its ideas down to the open book; open it to see everything it became. Refinements only ever add, nothing here is rewritten, and nothing leaves this browser.</p>
+    </section>
+    <section class="pk-stage" data-stage-slot aria-hidden="true"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <section class="place-now" data-place-now aria-label="Next"></section>
+    <section class="place-shelves" data-place-shelves aria-label="The shelves"></section>
     <main id="app"><h1 class="pk-sr">Athenaeum</h1></main>
+    <footer class="foot">
+      <span>Your ideas stay in this browser. Export makes one file you can bring back; an import only adds.</span>
+      <button class="btn quiet small" id="ath-export" type="button">Export</button>
+      <button class="btn quiet small" id="ath-import" type="button">Import</button>
+      <a href="https://github.com/jpavia10/prometheus-hub/tree/main/pillars/athenaeum">Code</a>
+    </footer>
   </div>
   <main id="questions" aria-label="Question desk" hidden></main>
   <noscript><p style="padding:90px 20px;color:#e8eef7">Athenaeum needs JavaScript to open.</p></noscript>
   <script src="../../kit/kit.js"></script>
   <script src="../../kit/bus.js"></script>
-  <script src="vault.js"></script>
-  <script src="history-seed.js"></script>
-  <script src="ideas-seed.js"></script>
-  <script src="data/ideas-curated.js"></script>
-  <script src="data/ideas-realworld.js"></script>
+  <script src="../../kit/stage.js"></script>
+  <script src="../../kit/place.js"></script>
+  <script defer src="vault.js"></script>
+  <script defer src="history-seed.js"></script>
+  <script defer src="ideas-seed.js"></script>
+  <script defer src="data/ideas-curated.js"></script>
+  <script defer src="data/ideas-realworld.js"></script>
   <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/room.mjs"></script>
 </body>
 </html>
