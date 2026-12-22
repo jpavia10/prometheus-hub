@@ -40,6 +40,7 @@
     { title: "Violet TK Enrollment / Shot Record Packet", category: "school", issuer: "El Tejon / District", due: "2026-08-01", where: "Binder + Drive", serial: "TK-IMMUN-26", notes: "Flags urgent inside 7 days" }
   ];
 
+  const nextOf = (iso, today) => { let d = iso; while (d < today) { const x = new Date(d + "T12:00:00"); x.setFullYear(x.getFullYear() + 1); d = x.toISOString().slice(0, 10); } return d; };
   const getRecordsMath = () => (typeof window !== "undefined" && window.RECORDS) || (typeof globalThis !== "undefined" && globalThis.RECORDS);
   const getPB = () => (typeof window !== "undefined" && window.PB) || (typeof globalThis !== "undefined" && globalThis.PB) || null;
 
@@ -112,7 +113,11 @@
 
   const RECORDS_APP_API = {
     data: () => ({ today: day(), docs: S.list("docs"), shield: exportShieldSummary() }),
-    exportShieldSummary,
+    exportShieldSummary, CATS,
+    open: (id) => { const d = S.list("docs").find((x) => x.id === id); if (d) openDocument(d); },
+    renew: (id) => { const d = S.list("docs").find((x) => x.id === id); if (d) renewDialog(d); },
+    search: (q) => { const i = $("#r-q"); if (i) { i.value = q || ""; paint(); } },
+    nextOf,
   };
   if (typeof window !== "undefined") window.RECORDS_APP = RECORDS_APP_API;
   if (typeof globalThis !== "undefined") globalThis.RECORDS_APP = RECORDS_APP_API;
@@ -121,7 +126,7 @@
     <section class="grid">
       <div class="glass lit span-12 docket-panel"><h2>Action Docket — Urgent Shield &amp; 30-Day Renewal Radar</h2><div id="r-plate"></div><div id="r-alerts"></div></div>
       <div class="glass span-6 tpl-panel">
-        <h2>2026 Templates &amp; Shield Export</h2>
+        <h2>Deadline templates &amp; shield export</h2>
         <div class="row-actions" id="r-tpls" style="flex-wrap:wrap;gap:6px;margin-top:8px"></div>
         <div class="row-actions" style="margin-top:10px">
           <button class="btn quiet small" id="r-export-shield" type="button">Export Shield Summary</button>
@@ -153,8 +158,9 @@
     $("#r-tpls").append(h("button.btn.quiet.small", {
       type: "button",
       onclick: () => {
-        if (S.list("docs").some((d) => d.title === tpl.title && d.due === tpl.due)) { toast("Already registered"); return; }
-        S.add("docs", { ...tpl, date: day() }); toast("Added " + tpl.title); paint();
+        const due = nextOf(tpl.due, day());   /* a deadline that has passed this year is filed for its next one (22 Dec 2026) */
+        if (S.list("docs").some((d) => d.title === tpl.title && d.due === due)) { toast("Already registered"); return; }
+        S.add("docs", { ...tpl, due, date: day() }); toast(`Added ${tpl.title}, due ${due}`); paint();
       }
     }, "+ " + tpl.title.split("(")[0].trim()));
   });
@@ -248,6 +254,7 @@
               h("span.led-days", null, daysLine)
             ),
             h("button.btn.small", {type:"button",onclick:()=>openDocument(d)}, "Open document"),
+            d.due ? h("button.btn.quiet.small", { type: "button", onclick: () => renewDialog(d) }, "Renewed") : "",
             h("button.btn.quiet.small", { type: "button", onclick: () => { if(!confirm("Remove this catalogue entry? Original files are not deleted."))return;try{const rows=durableDocs();if(rows.filter(x=>x.id===d.id).length!==1||JSON.stringify(rows.find(x=>x.id===d.id))!==JSON.stringify(d))throw Error("Record changed; reopen.");saveDocs(rows.filter(x=>x.id!==d.id));filesThisPage.delete(d.id);if (pb && pb.deadlines) pb.deadlines.unpublish("records", d.id); paint(); toast("Removed metadata");}catch(e){toast(e.message);} } }, "Remove")
           )
         ));
@@ -290,6 +297,14 @@
     setTimeout(() => { if (PK.reveal) PK.reveal(f); try { f.elements.title.focus(); } catch (_) {} }, 150);
   }
 
+  /* Renewed (22 Dec 2026): the new due date goes on the record, the old one into its history, and the shared calendar moves with it. */
+  function renewDialog(d){
+    const t=day(),dialog=h("dialog.r-reader",{"aria-label":"Renewed"}),status=h("p.r-reader-status",{role:"status"}),input=h("input",{type:"date",name:"due",required:true,value:RECORDS.nextDue(d.due,t)});
+    const form=h("form.form",null,h("label.f.wide",null,"New due date",input),h("button.btn",{type:"submit"},"Save the new date"),h("button.btn.quiet",{type:"button",onclick:()=>dialog.close()},"Cancel"));
+    form.onsubmit=(e)=>{e.preventDefault();try{saveDocs(RECORDS.renew(durableDocs(),d,input.value,t));dialog.close();paint();toast(`Renewed: next due ${input.value}`);}catch(err){status.textContent=err.message;}};
+    dialog.append(h("h2",null,"Renewed: "+d.title),h("p.stat-s",null,`Was due ${d.due}. A year on is filled in; change it to the date on the new paper.`),status,form);
+    document.body.append(dialog);dialog.addEventListener("close",()=>dialog.remove(),{once:true});dialog.showModal();try{input.focus();}catch(_){}
+  }
   function openDocument(d){
     const dialog=h("dialog.r-reader",{"aria-label":"Document reader"});
     const title=h("h2",null,d.title),status=h("p.r-reader-status",{role:"status"}),preview=h("div.r-reader-preview"),meta=h("dl.r-reader-meta"),close=h("button.btn.quiet",{type:"button",onclick:()=>dialog.close()},"Close");
@@ -362,20 +377,20 @@
     host.appendChild(sec);
     function upd() {
       const docs = S.list("docs");
-      const pass = docs.filter((d) => /passport/i.test(String(d.title || "") + " " + String(d.category || "")) && d.expires);
+      const pass = docs.filter((d) => /passport/i.test(String(d.title || "") + " " + String(d.category || "")) && (d.expires || d.due)).map((d) => ({ ...d, expires: d.expires || d.due }));   /* the form files the date as due; this read only expires, so a registered passport never showed (22 Dec 2026) */
       const t0 = new Date(day() + "T12:00:00").getTime();
       const rows = pass.map((p) => {
         const left = Math.round((new Date(p.expires + "T12:00:00").getTime() - t0) / 864e5);
         const safe180 = new Date(new Date(p.expires + "T12:00:00").getTime() - 180 * 864e5).toISOString().slice(0, 10);
         const cls = left < 180 ? "pill over" : (left < 270 ? "pill soon" : "pill");
-        const st = left < 180 ? "6-MO BOARDING CUTOFF PASSED" : (left < 270 ? "RENEW SOON (<9 MO)" : "INTERNATIONAL CLEAR");
-        return `<div class="kv"><span><b>${esc(p.title)}</b> · expires ${esc(p.expires)}<br><span class="stat-s">Safe 6-month Schengen/Asia boarding until ${safe180}</span></span><span class="${cls}">${st}</span></div>`;
+        const st = left < 0 ? "Expired" : left < 180 ? "Under six months left" : (left < 270 ? "Renew soon, under nine months" : "Six months or more left");
+        return `<div class="kv"><span><b>${esc(p.title)}</b> · expires ${esc(p.expires)}<br><span class="stat-s">Six months of validity left until ${safe180}</span></span><span class="${cls}">${st}</span></div>`;
       });
-      const shred = docs.filter((d) => d.shredAfter && d.shredAfter <= day());
-      sec.innerHTML = `<h2>Passport 6-Month International Boarding Buffer &amp; Shred Queue</h2>
-        <p class="stat-s">Airlines enforce a 180-day validity rule on international passports well before printed expiration; expired retention rows appear in the shred batch below.</p>
-        ${rows.join("") || '<p class="stat-s">Add a document titled "Passport" with an expiration date above to track its 180-day international boarding cutoff automatically.</p>'}
-        <div class="kv" style="margin-top:6px"><span>Shred-eligible expired retention records</span><b>${shred.length}</b></div>`;
+      const R = getRecordsMath(), shred = docs.filter((d) => R && R.shredStatus && R.shredStatus(d, day()).canShred);
+      sec.innerHTML = `<h2>Passport validity &amp; papers past their keep date</h2>
+        <p class="stat-s">Many countries ask for a passport valid six months past the trip, and Schengen countries for three months past the day you leave, so the date that matters comes before the printed one.</p>
+        ${rows.join("") || '<p class="stat-s">Register a document with Passport in its title and its expiry as the due date, and its six-month mark shows here.</p>'}
+        <div class="kv" style="margin-top:6px"><span>Papers past their retention date (review before disposal)</span><b>${shred.length}</b></div>`;
     }
     upd();
     window.addEventListener("pk:store", upd);
