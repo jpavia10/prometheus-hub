@@ -1,7 +1,7 @@
 /* Polis signature: concentric jurisdiction radar (Local -> County -> State) plotting tracked watches. */
 (function () {
   const I = PK.ink;
-  PK.stage({
+  (window.POLIS_STAGE_MOUNT || PK.stage)({
     label: "Jurisdictional civic watch radar across Local, County, and State levels",
     data() {
       const D = window.POLIS ? window.POLIS.data() : { watches: [], notes: [], directory: [] };
