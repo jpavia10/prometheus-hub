@@ -19,7 +19,7 @@ concurrency:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - name: Settings
         id: s
@@ -52,11 +52,12 @@ jobs:
           SHA="$(git -C after rev-parse --short HEAD)"; D="probes/${{ steps.s.outputs.pillar }}/$SHA"
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for i in 1 2 3 4 5; do
+          # many probes publish at once: retry with a random wait so they do not keep colliding
+          for i in $(seq 1 12); do
             rm -rf pub; git clone -q --depth 1 --branch review-shots "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pub || exit 1
             rm -rf "pub/$D"; mkdir -p "pub/$D"; cp -r out/* "pub/$D/"
             cd pub; git add -A; git commit -q -m "probe: ${{ steps.s.outputs.pillar }} $SHA"
             if git push -q origin HEAD:review-shots; then exit 0; fi
-            cd ..; sleep $((i * 5))
+            cd ..; sleep $(( (RANDOM % 15) + i * 3 ))
           done
           exit 1

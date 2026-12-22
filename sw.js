@@ -123,6 +123,7 @@ var SHELL = [
   "./pillars/aether/research-r7.js",
   "./pillars/aether/stations-data.js",
   "./pillars/aether/sun.js",
+  "./pillars/aether/room.js",
   "./pillars/apollo/exercises.js",
   "./pillars/apollo/foods.js",
   "./pillars/apollo/lookup.js",
@@ -230,6 +231,7 @@ var SHELL = [
   "./pillars/records/tax-forms-2026.js",
   "./pillars/records/tax-forms-view.js",
   "./pillars/selling/calc.js",
+  "./pillars/selling/room.js",
   "./pillars/selling/pipeline-data.js",
   "./pillars/selling/research-r6.js"
 ]).concat([
