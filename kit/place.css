@@ -39,7 +39,7 @@ body[data-place] .pk-stage-frame::before, body[data-place] .pk-stage-frame::afte
 body[data-place] .pk-stage canvas { background: none; animation: none !important; transform: none; }
 body[data-place] .pk-stage-reads, body[data-place] .pk-stage-reads:empty { display: none; }
 body[data-place].pk-world-peek .shell > .pk-stage { opacity: 1; transform: none; pointer-events: auto; }
-body[data-place].pk-world-peek .shell::before { opacity: 0; } body[data-place] .shell::before { transition: opacity .38s ease; }
+body[data-place].pk-world-peek .shell::before { opacity: 0; } body[data-place] .pk-dock { transition: opacity .3s ease; } body[data-place].pk-world-peek .pk-dock { opacity: 0; pointer-events: none; } body[data-place] .shell::before { transition: opacity .38s ease; }
 
 /* the next thing */
 .place-now { min-height: 176px; margin: 0 0 22px; }

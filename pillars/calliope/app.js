@@ -165,8 +165,8 @@
         h("button.btn.quiet.small", { type: "button", onclick: () => removeText(s), "aria-label": `Take ${s.title} off the desk` }, "Remove"));
     });
     kids.push(h("section.cal-shelf", { "aria-label": "On your desk" },
-      h("h2.cal-h", null, list.length ? `On your desk · ${list.length}` : "Your desk is empty"),
-      list.length ? h("ul.cal-books", null, ...cards) : h("p.sub", null, "Nothing is here yet. Open a text above; it stays on this device, ready where you left it.")));
+      h("h2.cal-h", null, list.length ? `On your desk · ${list.length}` : "Books you open wait here"),
+      list.length ? h("ul.cal-books", null, ...cards) : h("p.sub", null, "Each one keeps its place and the passages you mark, on this device.")));
     box.replaceChildren(...kids);
   }
   async function pasteSubmit(e) {

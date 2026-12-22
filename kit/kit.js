@@ -964,7 +964,7 @@
     { name: "Continuity · Sovereign Vault", sub: "AES-256-GCM encrypted emergency continuity box", href: "../continuity/", k: "crypto encrypt vault emergency" },
     { name: "Atlas · Work & Pay", sub: "Paydays, pay stubs, time off & work dates", href: "../atlas/", k: "work pay payday paycheck stub salary pto vacation" },
     { name: "Aegis · Insurance & Cover", sub: "Policies, premiums, renewals, claims & warranties", href: "../aegis/", k: "insurance policy premium deductible claim warranty cover" },
-    { name: "Calliope · Reading Room", sub: "Your own texts, marked passages and the line you left", href: "../calliope/", k: "calliope reading read book books text bookmark passage library" },
+    { name: "Calliope · Reading Room", sub: "Seventeen classics and your own texts, to read or hear", href: "../calliope/", k: "calliope reading read listen audiobook aloud classics frankenstein odyssey fables bedtime book books text bookmark passage library" },
     { name: "Iris · Atelier", sub: "Compare versions with a wipe, provenance and decisions", href: "../iris/", k: "iris atelier compare version versions image render wipe provenance decision approve" },
     { name: "Academia · Practice", sub: "Practise from cited passages; resume missed words", href: "../academia/", k: "academia practice practise study recall exercise lesson learn quiz memorise missed passage" },
     { name: "Archimedes · Workshop", sub: "Working models: the screw and the balance; record and compare trials", href: "../archimedes/", k: "archimedes workshop experiment model physics screw water pump flow lever balance torque pivot fulcrum trial compare measure" },
