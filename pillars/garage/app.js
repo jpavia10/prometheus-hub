@@ -115,8 +115,10 @@
     if (!pb || !pb.deadlines || !date) return;
     const ref = recRef("schedule", it.id), prev = pb.deadlines.list().find((r) => r.source === "garage" && r.ref === ref);
     if (pb.deadlines.list().some((r) => r.source === "garage" && r.ref === it.id)) pb.deadlines.unpublish("garage", it.id);   // published before 10 Dec 2026 with the bare id
-    const nd = needsFor(it);
-    pb.deadlines.publish({ title: vehicleName() + ": " + it.name, date, source: "garage", kind: "service", ref, ...(nd ? { needs: nd.text, needsSrc: nd.src } : {}), ...(prev && prev.date !== date ? { done: false } : {}) });
+    const nd = needsFor(it), title = vehicleName() + ": " + it.name;
+    /* nothing changed: no write (every paint used to rewrite the whole list once per service, and each write repaints the room) */
+    if (prev && prev.date === date && prev.title === title && prev.kind === "service" && (prev.needs || null) === (nd ? nd.text : null) && (prev.needsSrc || null) === (nd ? nd.src : null)) return;
+    pb.deadlines.publish({ title, date, source: "garage", kind: "service", ref, ...(nd ? { needs: nd.text, needsSrc: nd.src } : {}), ...(prev && prev.date !== date ? { done: false } : {}) });
   }
   const fallbackAddMonths = (ds, m) => { const d = new Date(ds + "T12:00:00"); d.setMonth(d.getMonth() + m); return d.toISOString().slice(0, 10); };
   const getGarageMath = () => (typeof window !== "undefined" && window.GARAGE) || (typeof globalThis !== "undefined" && globalThis.GARAGE) || {};
@@ -492,13 +494,15 @@
 
   $("#g-log").date.value = day(); $("#g-fuel").date.value = day();
   GARAGE_API.justLogged = () => (just ? { ...just } : null); GARAGE_API.undoLog = undoLog; GARAGE_API.pickToLog = pickToLog;
+  /* publish only what changed: an unchanged deadline is not written again on every repaint */
+  const pubIfNew = (rec) => { const p = PB.deadlines.list().find((r) => r.source === rec.source && r.ref === rec.ref); if (p && Object.keys(rec).every((k) => p[k] === rec[k])) return; PB.deadlines.publish(rec); };
   function paintPaperworkAndDossier() {
     const t = day();
     const docs = S.list(K("paperwork"));
     const box = $("#g-paper-list"); if (box) {
       box.innerHTML = "";
       docs.forEach((p) => {
-        if (window.PB && p.due) PB.deadlines.publish({ title: `${vehicleName()}: ${p.title}`, date: p.due, source: "garage", kind: p.kind || "vehicle", ref: "pap_" + p.id });
+        if (window.PB && p.due) pubIfNew({ title: `${vehicleName()}: ${p.title}`, date: p.due, source: "garage", kind: p.kind || "vehicle", ref: "pap_" + p.id });
         const daysLeft = Math.round((new Date(p.due + "T12:00:00") - new Date(t + "T12:00:00")) / 864e5);
         box.append(h("div.kv", null,
           h("span", null, h("b", { className: daysLeft <= 14 ? "warn" : "" }, p.title), ` · ${p.kind || "doc"} · due ${p.due} (${daysLeft}d)`),
@@ -519,7 +523,7 @@
     if (window.PB) for (const r of myRecalls) {
       if (r.campaign === "none") continue;
       const done = !!(recState[r.campaign] && recState[r.campaign].done);
-      PB.deadlines.publish({ title: `Recall ${r.campaign} — ${r.component.split("(")[0].trim()}`, date: r.date, source: "garage-recall", kind: "recall", ref: "recall-" + r.campaign, done });
+      pubIfNew({ title: `Recall ${r.campaign} — ${r.component.split("(")[0].trim()}`, date: r.date, source: "garage-recall", kind: "recall", ref: "recall-" + r.campaign, done });
     }
     const recBox = $("#g-recalls");
     if (recBox) {
