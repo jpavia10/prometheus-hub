@@ -39,3 +39,9 @@ test("the room reads the page's own queue and is wired as a place", () => {
   assert.match(html, /data-place\b/);
   assert.ok(html.indexOf("kit/place.js") < html.indexOf('src="room.js"') && html.indexOf('src="room.js"') < html.indexOf('src="stage.js"'));
 });
+
+test("when shipping is cheaper the gold button says so instead of planning a drive", async () => {
+  const { readFileSync } = await import("node:fs");
+  const room = readFileSync(new URL("../../pillars/quartermaster/room.js", import.meta.url), "utf8");
+  assert.match(room, /action: ship \? "Compare shipping" : "Plan the run"/);
+});
