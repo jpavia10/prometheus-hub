@@ -564,22 +564,24 @@
       if (t.notes) body.append(h("p.trip-notes", null, t.notes));
       if (!past) {
         const home = TRIP.HOME_CHECKS, ticked = home.filter((c) => (t.homeState || {})[c.task]).length, list = TRIP.packingList(t), packed = list.filter((p) => packs[p]).length;
-        const houseBox = h("details.oy-house", days0 <= 7 ? { open: "" } : null, h("summary", null, `The house before you leave · ${ticked} of ${home.length} done`),
+        const houseSum = h("summary", null, `The house before you leave · ${ticked} of ${home.length} done`), packH = h("h4.oy-h", null, `Packing, made from this trip · ${packed} of ${list.length}`);
+        const tally = () => { houseSum.textContent = `The house before you leave · ${home.filter((c) => (t.homeState || {})[c.task]).length} of ${home.length} done`; packH.textContent = `Packing, made from this trip · ${list.filter((p) => (t.packState || {})[p]).length} of ${list.length}`; };
+        const houseBox = h("details.oy-house", days0 <= 7 ? { open: "" } : null, houseSum,
           ...[7, 5, 4, 3, 2, 1, 0].flatMap((d) => {
             const group = home.filter((c) => c.daysBefore === d);
             if (!group.length) return [];
             return [h("p.stat-s.oy-when", null, d === 0 ? "The day you leave" : `${d} day${d === 1 ? "" : "s"} before`),
               ...group.map((c) => h("label.check", null,
-                h("input", { type: "checkbox", ...((t.homeState || {})[c.task] ? { checked: "" } : {}), onchange: (ev) => { t.homeState = t.homeState || {}; t.homeState[c.task] = ev.target.checked; S.set("trips", trips); } }),
+                h("input", { type: "checkbox", ...((t.homeState || {})[c.task] ? { checked: "" } : {}), onchange: (ev) => { t.homeState = t.homeState || {}; t.homeState[c.task] = ev.target.checked; S.set("trips", trips); tally(); } }),
                 " ", c.task, c.critical ? h("span.pill over", null, " important") : null,
                 c.url ? h("a", { href: c.url, target: "_blank", rel: "noopener", class: "stat-s" }, " source ↗") : null
               ))];
           }));
         body.append(h("section.oy-part.checks", null,
           h("div.check-col", null,
-            h("h4.oy-h", null, `Packing, made from this trip · ${packed} of ${list.length}`),
+            packH,
             ...list.map((p) => h("label.check", null,
-              h("input", { type: "checkbox", ...(packs[p] ? { checked: "" } : {}), onchange: (ev) => { t.packState = t.packState || {}; t.packState[p] = ev.target.checked; S.set("trips", trips); } }),
+              h("input", { type: "checkbox", ...(packs[p] ? { checked: "" } : {}), onchange: (ev) => { t.packState = t.packState || {}; t.packState[p] = ev.target.checked; S.set("trips", trips); tally(); } }),
               " ", p
             ))
           ),

@@ -277,7 +277,7 @@ body.oy-open { overflow: hidden; }
 .oy-in { max-width: 760px; margin: 0 auto; padding: 0 16px; }
 .oy-room .trip { display: block; border: 0; padding: 2px 0 0; }
 .oy-room .trip-body { display: block; }
-.oy-room .trip-toggle { display: none; }
+.oy-room .trip .trip-toggle { display: none !important; }   /* the room itself is the open file */
 .oy-room .trip-head { gap: 8px; }
 .oy-room .trip-route { font-size: 14px; color: var(--p-soft); }
 .oy-room .trip-to { color: var(--p-gold); }
