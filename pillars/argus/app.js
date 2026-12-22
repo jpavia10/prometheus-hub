@@ -9,6 +9,15 @@
   function localCorpusAbsent(){try{return localStorage.getItem("prometheus.argus.corpus")===null;}catch{return false;}}
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+  function importPlan(obj, have, corpusNow) {
+    if (!obj || typeof obj !== "object" || obj.pillar !== "argus") return { error: "That file is not an Argus export." };
+    const ids = new Set((have || []).map((b) => String(b.id)));
+    const batches = (Array.isArray(obj.batches) ? obj.batches : []).filter((b) => b && b.id != null && !ids.has(String(b.id)) && /^\d{4}-\d{2}-\d{2}$/.test(String(b.date || "")) && +b.pairs > 0)
+      .map((b) => ({ id: String(b.id), date: String(b.date), pairs: Math.round(+b.pairs), note: String(b.note || "").slice(0, 120), ...(b.at ? { at: String(b.at) } : {}) }));
+    const corpus = !corpusNow && obj.corpus && typeof obj.corpus === "object" ? obj.corpus : null;
+    return { batches, corpus, photos: Array.isArray(obj.meta) ? obj.meta.length : 0 };
+  }
+
   /* The corpus binder's data is Joseph's real photo program (corpus-data.js), seeded once into this
      pillar's own store; after the seed the stored copy is the record and the shipped file only
      matters for fresh devices. */
@@ -255,7 +264,7 @@
     d.querySelector(".cap").textContent = `${i.title} · ${i.sub} · ${i.pillar}${i.pairId ? ` · pair ${i.pairId}` : ""}${i.grade != null ? ` · QC ${i.grade}%` : ""}`;
     const a = $("#g-view-acts"); a.innerHTML = "";
     if (i.local) a.append(h("a.btn.quiet.small",{href:"gallery/#rec="+encodeURIComponent("argus/photo/"+encodeURIComponent(String(i.id)))},"Inspect in local archive"));
-    if (i.local) a.append(h("button.btn.quiet.small", { type: "button", onclick: async () => { if (!confirm("Remove this photo from the album?")) return; await tx("readwrite", (s) => s.delete(i.id)); d.close(); local = await allLocal(); syncIdbMirror(local); render(); toast("Removed"); } }, "Delete"));
+    if (i.local) a.append(h("button.btn.quiet.small", { type: "button", onclick: async () => { if (!confirm("Remove this photo from the album?")) return; await tx("readwrite", (s) => s.delete(i.id)); d.close(); local = await allLocal(); syncIdbMirror(local); render(); dispatchEvent(new CustomEvent("argus:photos")); toast("Removed"); } }, "Delete"));
     d.showModal();
   }
 
@@ -359,7 +368,7 @@
       } catch (err) { toast(err.message); }
     }
     f.files.value = "";
-    local = await allLocal(); syncIdbMirror(local); render();
+    local = await allLocal(); syncIdbMirror(local); render(); dispatchEvent(new CustomEvent("argus:photos"));
     if (pendingShow && n && window.PLinks && window.PRec) {
       for (const pid of made) if (local.some((x) => x.id === pid)) PLinks.linkRefs(PRec.ref("argus", "photo", pid), pendingShow.to, { kind: pendingShow.kind || "shows", label: pendingShow.label || pendingShow.title, basis: "user" });
       const note = $("#g-for"); if (note) { note.replaceChildren(`Linked to ${pendingShow.title}. `, pendingShow.back ? h("a", { href: pendingShow.back }, `Back to it in ${pendingShow.pillar[0].toUpperCase() + pendingShow.pillar.slice(1)}`) : ""); note.id = "g-filed"; }
@@ -427,7 +436,17 @@
   });
 
   $("#export").onclick = () => download(`argus_${day()}.json`, { v: 2, pillar: "argus", exported: new Date().toISOString(), meta: local.map(({ id, pillar, caption, at, dhash, grade, pairId, pairRole }) => ({ id, pillar, caption, at, dhash, grade, pairId, pairRole })), corpus: policy.publicCorpus(S.get("corpus", null)), batches: S.list("batches") });
-  $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { const obj = JSON.parse(await f.text()); toast(`Read ${obj.meta ? obj.meta.length : 0} photo metadata records (binary blobs stay local)`); } catch (e) { toast(e.message); } };
+  /* Import used to read the file, say how many photo records it held, and keep nothing (22 Dec 2026): the review batches the export
+     carries were never restored. It now adds the batches this device does not have yet, and the corpus binder when this device has
+     none; the photos themselves never travel in the file, and it says so. */
+  $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try {
+    const obj = JSON.parse(await f.text()), plan = importPlan(obj, S.list("batches"), S.get("corpus", null));
+    if (plan.error) return toast(plan.error);
+    if (plan.batches.length) S.set("batches", [...S.list("batches"), ...plan.batches]);
+    if (plan.corpus) S.set("corpus", policy.publicCorpus(plan.corpus));
+    paintCorpus();
+    toast(`Restored ${plan.batches.length} review batch${plan.batches.length === 1 ? "" : "es"}${plan.corpus ? " and the corpus binder" : ""}. The file lists ${plan.photos} photo${plan.photos === 1 ? "" : "s"}; the pictures stay on the device that added them.`);
+  } catch (e) { toast(e.message); } };
 
   $("#c-batch-form").date.value = day();
   paintCorpus();
@@ -469,7 +488,13 @@
     };
   })();
 
+  /* for the painted lens room (room.js, 22 Dec 2026): the photos on this device, which look like duplicates, and the album's viewer */
+  window.ARGUS = {
+    photos: () => local, dups: () => findDupSet(), ready: false,
+    open: (id) => { const p = local.find((x) => String(x.id) === String(id)); if (!p) return; const src = p.blob instanceof Blob ? URL.createObjectURL(p.blob) : ""; if (src) urls.push(src); open({ src, title: p.caption || p.pillar, sub: String(p.at || "").slice(0, 10), pillar: p.pillar, pairId: p.pairId, grade: p.grade, local: true, id: p.id }); },
+    showDups: () => { if (!dupOnly) { dupOnly = true; render(); } },
+  };
   tabs(app, () => requestAnimationFrame(render));
-  allLocal().then((r) => { local = r; syncIdbMirror(local); render(); });
+  allLocal().then((r) => { local = r; syncIdbMirror(local); render(); window.ARGUS.ready = true; dispatchEvent(new CustomEvent("argus:photos")); });
   $("#g-src").replaceChildren(h("span",null,"Local Argus photos only. "),h("a",{href:"https://jpavia10.github.io/titan-reliquary/",rel:"noopener noreferrer"},"Open Titan separately"),h("span",null," for collection photography."));
 })();

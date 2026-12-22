@@ -96,3 +96,11 @@
 .flow-t { font-size: 13.5px; line-height: 1.5; color: var(--ink); }
 input[type="file"] { min-height: 44px; }   /* the only way into the scrubber and the coin check (Muse, 12 Dec 2026) */
 #g-pill .tab, #g-sub .tab { min-height: 44px; }
+
+/* The room (22 Dec 2026, docs/architecture/PLACE.md): every label at 13 px or more in plain case; controls at least 44 px; the old
+   picture of the album sits in the album. */
+body[data-place] :is(.ph span, .ph .ph-badge, .ph .ph-dup, .cmp-label, .qc-item, .sub-h, .stamp-k, .stamp-s, .rail-n, .tree-kind, .mono-chip, .folder-id, .flow-n, .stat-k) { font-size: 13px; letter-spacing: .03em; text-transform: none; }
+body[data-place] :is(.btn.small, .btn.quiet, .chip, #app .tab, #app select, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn) { min-height: 44px; }
+body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
+.a-stagebox { margin-top: 14px; }
+.a-stage-frame canvas { display: block; width: 100%; height: 280px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #12302c, #040a0a 72%); }
