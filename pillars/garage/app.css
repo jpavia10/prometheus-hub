@@ -146,7 +146,7 @@ body[data-place] .g-more[open] > summary::before { transform: rotate(90deg); }
 .g-just[hidden] { display: none; }
 .g-just p { margin: 0; flex: 1 1 200px; font: italic 400 17px/1.4 var(--p-serif, Georgia, serif); color: var(--p-cream, #fbf1dd); }
 .g-just p b { font-style: normal; color: var(--p-gold, #f4d494); font-weight: 600; }
-.g-booktitle { margin: 22px 0 6px; font: 400 19px var(--p-serif, Georgia, serif); color: var(--p-cream, #fbf1dd); letter-spacing: 0; text-transform: none; }
+body[data-place] #app .g-booktitle { margin: 22px 0 6px; font: 400 19px var(--p-serif, Georgia, serif); color: var(--p-cream, #fbf1dd); letter-spacing: 0; text-transform: none; }
 body[data-place] #g-history .kv { align-items: flex-start; padding: 10px 0; font-size: 14.5px; }
 .g-h-what { display: block; font: 400 17px/1.35 var(--p-serif, Georgia, serif); color: var(--p-cream, #fbf1dd); font-weight: 400; }
 
