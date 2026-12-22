@@ -1,0 +1,81 @@
+{
+ "taken": "2026-12-22T18:08:49Z",
+ "pillars": {
+  "odyssey": {
+   "load_s": 0.52,
+   "first": {
+    "url": "/pillars/odyssey/",
+    "y": 0,
+    "pageScreens": 4.5,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Trips you've taken",
+     "A photo from each trip",
+     "Close to home",
+     "Before you go"
+    ],
+    "tabs": [
+     "Home base",
+     "Trips",
+     "Regular routes",
+     "Atlas",
+     "File a new trip",
+     "Travel world",
+     "Look it up",
+     "Places, in brief"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "Open this trip",
+   "goldTitle": "Manila & El Nido \u2014 Philippines",
+   "land": {
+    "url": "/pillars/odyssey/#trip/seed-philippines-2024",
+    "y": 0,
+    "pageScreens": 4.5,
+    "cover": 52,
+    "topEl": "span.trip-to \"Manila and El Nido, Philippines\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Trips you've taken",
+     "A photo from each trip",
+     "Close to home",
+     "Before you go"
+    ],
+    "tabs": [
+     "Home base",
+     "Trips",
+     "Regular routes",
+     "Atlas",
+     "File a new trip",
+     "Travel world",
+     "Look it up",
+     "Places, in brief"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
