@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="app.css">
 </head>
 <body data-pillar="hearth" data-place data-focus="0.36" data-band="0.42">
+  <script>if (innerWidth > innerHeight * 1.05) document.body.dataset.focus = "0.4";   /* a wide screen: the two lit floors in view */</script>
   <div class="veil" aria-hidden="true"></div>
   <div class="shell">
     <header class="bar">
@@ -54,7 +55,7 @@
   <script src="permits.js"></script>
   <script src="progress.js"></script>
   <script src="app.js"></script>
-  <script src="../../kit/homestead-cockpit.js"></script>
+  <!-- kit/homestead-cockpit.js is not loaded here: its Hearth panel is an example breaker load, not this house (22 Dec 2026) -->
   <script src="../../kit/ref.js"></script>
   <script src="deck-research.js"></script>
   <script src="deck-panels.js"></script>

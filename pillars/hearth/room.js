@@ -36,11 +36,18 @@
     { room: "deck2", q: R(60, 688, 900, 760), y: 692 },
     { room: "deck1", q: R(70, 918, 510, 990), y: 922 },
   ];
-  const PLACES = [...WINDOWS, ...RAILS];   // hit order: a window before the rail in front of it
+  const PLACES = [...WINDOWS, ...RAILS];
+  const HOUSE = R(60, 320, 975, 1230);   // hit order: a window before the rail in front of it
   const ORDER = ["attic", "living", "violet-room", "master-bed", "master-deck", "kitchen", "deck2", "studio", "office", "guest-bed", "foyer", "deck1", "garage", "mudroom"];
   const inside = (x, y, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
   const scr = (S, P) => P.map((p) => S.at(p[0], p[1]));
-  const placeAt = (x, y, S) => PLACES.find((p) => inside(x, y, scr(S, p.q))) || null;
+  /* a finger is wider than the attic window on a phone: the nearest place within 24 px counts too */
+  const placeAt = (x, y, S) => {
+    const hit = PLACES.find((p) => inside(x, y, scr(S, p.q))); if (hit) return hit;
+    let best = null, bd = 24;
+    for (const p of PLACES) { const q = scr(S, p.q), dx = Math.max(q[0][0] - x, 0, x - q[1][0]), dy = Math.max(q[0][1] - y, 0, y - q[2][1]), d = Math.hypot(dx, dy); if (d < bd) { bd = d; best = p; } }
+    return best;
+  };
   const placeOf = (id) => PLACES.find((p) => p.room === id) || null;
 
   /* ---------- what Hearth knows ---------- */
@@ -57,7 +64,11 @@
     if (PL) PL.refresh();
   }
   function step(d, S) { const i = sel ? ORDER.indexOf(sel) : (d > 0 ? -1 : ORDER.length); choose(ORDER[(i + d + ORDER.length) % ORDER.length], S); }
-  function openRoom(id) { H.show("house"); H.inspectRoom(id); }
+  function openRoom(id) {
+    H.show("house"); H.inspectRoom(id);
+    /* straight to it: a smooth scroll this long is easily cut short by the page settling */
+    requestAnimationFrame(() => { const v = document.getElementById("h-room-view"); if (v && !v.hidden) { v.scrollIntoView({ block: "start" }); scrollBy(0, -72); } });
+  }
 
   /* the photo cut to the window's own shape */
   const view = document.createElement("canvas"), vg = view.getContext("2d");
@@ -82,7 +93,7 @@
   const scene = {
     label: "The house at night. Each lit window is a room: tap it to look inside, tap again to open it. Swipe across the house to walk room to room. The deck rails light up as the work on them gets done.",
     init() { const n = nextRoom(); if (n) { const p = photosOf(n)[0]; if (p) img(p); } },
-    grab(x, y, S) { return !!placeAt(x, y, S); },
+    grab(x, y, S) { return inside(x, y, scr(S, HOUSE)); },   // anywhere on the house: a swipe walks room to room
     hover(x, y, S) { S.canvas.style.cursor = placeAt(x, y, S) ? "pointer" : "default"; },
     drag(x, y, dx, dy, S, held) { if (!held) return; dragging = true; swipe += dx; },
     release(x, y, S) { if (dragging && Math.abs(swipe) > 40) step(swipe < 0 ? 1 : -1, S); dragging = false; swipe = 0; },
@@ -112,7 +123,9 @@
         const r = all.find((x) => x.id === rl.room); if (!r || r.pct == null) continue;
         const q = scr(S, rl.q), y = S.at(0, rl.y / HT)[1], x0 = q[0][0], x1 = q[1][0], lit = x0 + (x1 - x0) * clamp(r.pct / 100, 0, 1), on = sel === rl.room;
         g.save(); g.lineCap = "round";
-        g.strokeStyle = `rgba(244,212,148,${(on ? 0.35 : 0.18) * S.fade})`; g.lineWidth = on ? 3 : 2; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke();
+        const nextHere = rl.room === nx && !on && !S.still, pulse = nextHere ? 0.5 + 0.5 * Math.sin(t * 2.2) : 0;
+        if (nextHere) { g.shadowColor = "rgba(255,200,110,.8)"; g.shadowBlur = 14 * pulse; }
+        g.strokeStyle = `rgba(244,212,148,${(on ? 0.35 : 0.18 + 0.4 * pulse) * S.fade})`; g.lineWidth = on ? 3 : 2 + pulse; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); g.shadowBlur = 0;
         if (lit > x0 + 1) { g.shadowColor = "rgba(255,200,110,.9)"; g.shadowBlur = on ? 16 : 10; g.strokeStyle = `rgba(255,214,140,${0.95 * S.fade})`; g.lineWidth = on ? 4 : 3; g.beginPath(); g.moveTo(x0, y); g.lineTo(lit, y); g.stroke();
           if (!S.still) { const sp = x0 + ((t * 0.18) % 1) * (lit - x0); g.fillStyle = "rgba(255,240,210,.9)"; g.beginPath(); g.arc(sp, y, on ? 3.5 : 2.5, 0, 7); g.fill(); } }
         g.restore();
@@ -158,19 +171,30 @@
       const r = room(sel); if (r) {
         const n = photosOf(r.id).length;
         const sub = [r.pct == null ? "No renovation planned" : `${r.pct}% renovated`, r.open ? plural(r.open, "open step") : null, r.items ? plural(r.items, "item") + " recorded" : "Nothing recorded in it yet", n ? plural(n, "photo") : null].filter(Boolean).join(" · ");
-        return { kicker: r.floor, title: r.name, sub, progress: r.pct ? r.pct / 100 : 0, action: "Open this room", go: () => openRoom(r.id), also: { label: "Back to the house", go: () => { sel = null; if (PL) PL.refresh(); } } };
+        return { kicker: r.floor, title: r.name, sub, progress: r.pct ? r.pct / 100 : 0, action: "Open the room", go: () => openRoom(r.id), also: { label: "Whole house", go: () => { sel = null; if (PL) PL.refresh(); } } };
       }
     }
     const d = H.deckStages();
-    if (d.next) return { kicker: "Next on the house", title: d.next.name, sub: `The large deck · stage ${d.done + 1} of ${d.total}`, progress: d.done / d.total, action: "Open the deck job book", go: () => go("#h-jobbook", "phases"), also: { label: "Every room", go: () => go("#h-floors", "house") } };
+    if (d.next) return { kicker: "Next on the house", title: d.next.name, sub: `The large deck · stage ${d.done + 1} of ${d.total}`, progress: d.done / d.total, action: "Open the job book", go: () => go("#h-jobbook", "phases"), also: { label: "Rooms", go: () => go("#h-floors", "house") } };
     const hs = H.house();
-    if (hs.next) return { kicker: "Next on the house", title: hs.next.replace(/^[^:]+:\s*/, ""), sub: hs.next.split(":")[0], action: "Open Renovations", go: () => go("#p-phases", "phases"), also: { label: "Every room", go: () => go("#h-floors", "house") } };
+    if (hs.next) return { kicker: "Next on the house", title: hs.next.replace(/^[^:]+:\s*/, ""), sub: hs.next.split(":")[0], action: "Open Renovations", go: () => go("#p-phases", "phases"), also: { label: "Rooms", go: () => go("#h-floors", "house") } };
     return { kicker: "Nothing open", title: "Every project is done", sub: "Add the next one when you have it in mind.", action: "Add a project", go: () => { go("#h-proj", "phases"); setTimeout(() => { const f = document.querySelector("#h-proj input[name=title]"); if (f) f.focus({ preventScroll: true }); }, 350); } };
   }
 
   /* ---------- the shelves ---------- */
   function card(g, w, ht, r) {
     const bg = g.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, "#2b1d12"); bg.addColorStop(1, "#0d0a09"); g.fillStyle = bg; g.fillRect(0, 0, w, ht);
+    const ph = photosOf(r.id)[0], im = ph && img(ph);
+    if (im && im.complete && im.naturalWidth) {
+      /* the room itself, darkened, with how far its work has come over it and a bar along the foot */
+      const A = w / ht; let sw = im.naturalWidth, sh = sw / A; if (sh > im.naturalHeight) { sh = im.naturalHeight; sw = sh * A; }
+      g.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, 0, 0, w, ht);
+      const sh2 = g.createLinearGradient(0, 0, w * 0.7, 0); sh2.addColorStop(0, "rgba(10,7,5,.86)"); sh2.addColorStop(1, "rgba(10,7,5,.1)"); g.fillStyle = sh2; g.fillRect(0, 0, w, ht);
+      g.fillStyle = "#f4d494"; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.font = `600 ${r.pct == null ? 34 : 64}px ${SERIF}`; g.fillText(r.pct == null ? "No work" : r.pct + "%", 26, ht * 0.56);
+      g.font = `italic 500 22px ${SERIF}`; g.fillStyle = "#fbf1dd"; g.fillText(r.pct == null ? "planned yet" : r.pct ? "done" : "not started yet", 28, ht * 0.56 + 32);
+      g.fillStyle = "rgba(255,255,255,.18)"; g.fillRect(0, ht - 8, w, 8); g.fillStyle = "#f4d494"; g.fillRect(0, ht - 8, w * (r.pct || 0) / 100, 8);
+      return;
+    }
     /* a lit window: the room's progress fills it from the sill up */
     const ww = w * 0.34, wh = ht * 0.56, x = w - ww - 26, y = (ht - wh) / 2, pct = r.pct || 0;
     g.fillStyle = "rgba(255,190,110,.12)"; g.fillRect(x, y, ww, wh);
@@ -209,7 +233,7 @@
     const maint = H.maint().slice().sort((a, b) => a.date.localeCompare(b.date));
     const name = (id) => { const r = all.find((x) => x.id === id); return r ? r.name : "The house"; };
     return [
-      working.length ? { id: "work", title: "Rooms with work going", note: "Your projects, by how far they've come", shape: "wide", items: working.map((r) => ({ id: r.id, title: r.name, sub: r.projects.map((p) => p.title).join(" · "), art: { sig: "w" + r.id + r.pct, draw: (g, w, ht) => card(g, w, ht, r) }, open: () => openRoom(r.id) })) } : null,
+      working.length ? { id: "work", title: "Rooms with work going", note: "Your projects, by how far they've come", shape: "wide", items: working.map((r) => { const ph = photosOf(r.id)[0], im = ph && img(ph); if (im && !im.complete) im.addEventListener("load", () => PL && PL.refresh(), { once: true }); return { id: r.id, title: r.name, sub: r.projects.map((p) => p.title).join(" · "), art: { sig: "w" + r.id + r.pct + (im && im.complete ? "p" : ""), draw: (g, w, ht) => card(g, w, ht, r) }, open: () => openRoom(r.id) }; }) } : null,
       pics.length ? { id: "photos", title: "Inside the house", note: "Your own photos, newest first", shape: "wide", items: pics.map((p) => ({ id: p.id, title: name(p.roomId), sub: [monY(p.date), ERA[p.era]].filter(Boolean).join(" · "), art: { src: p.src }, open: () => H.openPhoto(p) })) } : null,
       maint.length ? { id: "upkeep", title: "Around the house, coming up", note: "Each one moves to its next date when you tick it", shape: "square", items: maint.map((m) => ({ id: m.id, title: m.title, sub: m.date < today ? `Was due ${monY(m.date)}` : m.cadence, art: { sig: "m" + m.id + m.date + (m.date < today), draw: (g, w, ht) => upkeep(g, w, ht, m) }, open: () => go("#h-maint", "upkeep") })) } : null,
       { id: "rooms", title: "Every room", note: "Top floor to the garage", shape: "square", items: all.map((r) => { const p = photosOf(r.id)[0]; return { id: r.id, title: r.name, sub: `${r.floor} · ${r.pct == null ? "no work planned" : r.pct + "% renovated"}`, art: p ? { src: p.src } : { sig: "r" + r.id + r.pct, draw: (g, w, ht) => card(g, w, ht, r) }, open: () => openRoom(r.id) }; }) },
