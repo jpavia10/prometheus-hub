@@ -1,0 +1,634 @@
+{
+ "pillar": "bastion",
+ "taken": "2026-12-22T11:21:50Z",
+ "sets": {
+  "before": {
+   "commit": "ede835813717fb32f1eee59f66a08c6331435078",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.46,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Bastion \u00b7 Mountain Prep"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Bastion \u00b7 mountain prep"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Ready, all scenarios"
+       ],
+       [
+        "span.pk-cp-kicker",
+        11,
+        "Mountain Readiness Planner \u00b7 Scenario & "
+       ],
+       [
+        "span.pk-cp-live",
+        11,
+        "Example Scenario Model"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        11.5,
+        "72h Storm Lock-In"
+       ],
+       [
+        "button.pk-cp-pill",
+        11.5,
+        "PSPS Grid Shutoff"
+       ],
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Example Battery:"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "Local Risk Profile (CAZ336 / CAZ597)"
+       ],
+       [
+        "label.f",
+        10.5,
+        "Stored Water (gal)"
+       ],
+       [
+        "span.pill",
+        11,
+        "Water: 7.3 days"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Weath"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Odyssey"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a.stat-s",
+        58,
+        20,
+        "sign up \u2197"
+       ]
+      ],
+      "wide": 384,
+      "high": 3694
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.37,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Bastion \u00b7 Mountain Prep"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Bastion \u00b7 mountain prep"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Ready, all scenarios"
+       ],
+       [
+        "span.pk-cp-kicker",
+        11,
+        "Mountain Readiness Planner \u00b7 Scenario & "
+       ],
+       [
+        "span.pk-cp-live",
+        11,
+        "Example Scenario Model"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        11.5,
+        "72h Storm Lock-In"
+       ],
+       [
+        "button.pk-cp-pill",
+        11.5,
+        "PSPS Grid Shutoff"
+       ],
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Example Battery:"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        12.5,
+        "Storm watch"
+       ],
+       [
+        "button#b-season-btn.btn.quiet",
+        12.5,
+        "Mode: Winter (Snow / Freeze)"
+       ],
+       [
+        "h2",
+        11,
+        "Local Risk Profile (CAZ336 / CAZ597)"
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "Name"
+       ],
+       [
+        "label.f",
+        10.5,
+        "Categorywaterfoodshelterwarmthpowerlight"
+       ],
+       [
+        "span.board-state",
+        11,
+        "not checked"
+       ],
+       [
+        "span.board-count",
+        12,
+        "0 / 12 checked"
+       ],
+       [
+        "span.pill.soon",
+        11,
+        "winter priority"
+       ],
+       [
+        "span.pill",
+        11,
+        "9 / 9"
+       ],
+       [
+        "text",
+        9,
+        "10"
+       ],
+       [
+        "text",
+        10.5,
+        "Pine Mountain Club"
+       ],
+       [
+        "text",
+        10,
+        "Bakersfield"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Weath"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Odyssey"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "button.pk-cp-pill.on",
+        117,
+        30,
+        "72h Storm Lock-In"
+       ],
+       [
+        "button.pk-cp-pill",
+        114,
+        30,
+        "PSPS Grid Shutoff"
+       ],
+       [
+        "input.pk-cp-range",
+        977,
+        40,
+        "Example battery bank capacity "
+       ],
+       [
+        "button#pk-tab-0.tab",
+        169,
+        40,
+        "Local Risk Profile (C\u2026"
+       ],
+       [
+        "button#pk-tab-1.tab",
+        178,
+        40,
+        "Inventory & 25 lb Go-\u2026"
+       ],
+       [
+        "button#pk-tab-2.tab",
+        110,
+        40,
+        "Add an item"
+       ],
+       [
+        "button#pk-tab-3.tab",
+        153,
+        40,
+        "Paste-import a list"
+       ],
+       [
+        "button#pk-tab-4.tab",
+        168,
+        40,
+        "Scenario checklists \u00b7\u2026"
+       ],
+       [
+        "button#pk-tab-5.tab",
+        137,
+        40,
+        "NWS alert types"
+       ],
+       [
+        "button#pk-tab-6.tab",
+        144,
+        40,
+        "Generator safety"
+       ],
+       [
+        "button#pk-tab-7.tab",
+        168,
+        40,
+        "Pets in an evacuation"
+       ],
+       [
+        "button#pk-tab-8.tab",
+        172,
+        40,
+        "Storing and treating\u2026"
+       ],
+       [
+        "button#pk-tab-9.tab",
+        177,
+        40,
+        "Closures on the ways\u2026"
+       ],
+       [
+        "button#pk-tab-10.tab",
+        176,
+        40,
+        "Evacuation zones for\u2026"
+       ],
+       [
+        "button#pk-tab-11.tab",
+        173,
+        40,
+        "Storing generator fuel"
+       ],
+       [
+        "button#pk-tab-12.tab",
+        169,
+        40,
+        "Kit for four, item by\u2026"
+       ],
+       [
+        "button#pk-tab-13.tab",
+        159,
+        40,
+        "Official checklists,\u2026"
+       ],
+       [
+        "button#pk-tab-14.tab",
+        163,
+        40,
+        "Every official alert\u2026"
+       ],
+       [
+        "button#pk-tab-15.tab",
+        141,
+        40,
+        "Defensible space"
+       ],
+       [
+        "button#pk-tab-16.tab",
+        193,
+        40,
+        "NOAA Weather Radio &\u2026"
+       ],
+       [
+        "button#pk-tab-17.tab",
+        124,
+        40,
+        "Every way out"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "button#b-season-btn.btn.quiet",
+        196,
+        38,
+        "Mode: Winter (Snow / Freeze)"
+       ],
+       [
+        "a.stat-s",
+        58,
+        20,
+        "sign up \u2197"
+       ],
+       [
+        "input",
+        24,
+        17,
+        ""
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 30206
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "422a4386e2a1bad1608b4e092cbb2a86acce3180",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-99-where-it-stopped.png"
+     ],
+     "errors": [],
+     "load_s": 0.49,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "a.stat-s",
+        58,
+        19,
+        "sign up \u2197"
+       ]
+      ],
+      "wide": 384,
+      "high": 4208
+     },
+     "empty": {
+      "kicker": "The gear room",
+      "title": "Start with what is in the go-bag",
+      "sub": "Add each item with its weight and expiry, or paste a list. The bag's weight is kept against a 25 lb target, and every expiry goes on the shared calendar.",
+      "go": "Add an item"
+     },
+     "fail": "walk did not finish: Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#b-form\").locator(\"[name=name]\")\n    - locator resolved to <input name=\"name\" required=\"\" maxlength=\"100\"/>\n    - fill(\"Water jug, 5 gal\")\n  - attempting fill action\n    2 \u00d7 waiting for element to be visible, enabled and edit"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-expired.png",
+      "desktop-05-restocked.png"
+     ],
+     "errors": [],
+     "load_s": 0.4,
+     "audit": {
+      "small": [
+       [
+        "text",
+        9,
+        "10"
+       ],
+       [
+        "text",
+        10.5,
+        "Pine Mountain Club"
+       ],
+       [
+        "text",
+        10,
+        "Bakersfield"
+       ]
+      ],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        856,
+        40,
+        "Example battery bank capacity "
+       ],
+       [
+        "a.stat-s",
+        58,
+        19,
+        "sign up \u2197"
+       ],
+       [
+        "input",
+        24,
+        17,
+        ""
+       ],
+       [
+        "a",
+        128,
+        16,
+        "Caltrans QuickMap \u2197"
+       ]
+      ],
+      "wide": 1440,
+      "high": 32024
+     },
+     "empty": {
+      "kicker": "The gear room",
+      "title": "Start with what is in the go-bag",
+      "sub": "Add each item with its weight and expiry, or paste a list. The bag's weight is kept against a 25 lb target, and every expiry goes on the shared calendar.",
+      "go": "Add an item"
+     },
+     "expired": {
+      "kicker": "Past its date \u00b7 house",
+      "title": "Water jug, 5 gal expired 2026-11-15",
+      "sub": "Swap it out, then mark it restocked with the new date.",
+      "go": "Restocked"
+     },
+     "dialog": 1,
+     "restocked": {
+      "items": [
+       "Water jug, 5 gal 2027-11-15"
+      ],
+      "card": {
+       "kicker": "72-hour bag \u00b7 0 of 12 checked",
+       "title": "Finish checking the 72-hour bag",
+       "sub": "Tick each line once you have looked at the item itself: its count, its condition and its date.",
+       "go": "The checklists"
+      }
+     },
+     "result": "restocked in place"
+    }
+   ]
+  }
+ }
+}
