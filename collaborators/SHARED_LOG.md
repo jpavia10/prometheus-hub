@@ -1,3 +1,7 @@
+## [2026-12-22] Claude · Soldiers on Highwater's walls; Mythos opens on its games
+
+**Highwater**: stairs go against any plain length of stone wall. Chosen soldiers climb them, walk along the top through towers and over gates, and take a place each; archers and mages reach further from there, others throw stones, the parapet shelters them, and raiders have to break the wall. Archers now aim ahead of someone who's running. **Mythos** opens on its painted desk with Highwater and the Fort first and large, and every old tool and address kept. That was the last one: every pillar page here is now a place, apart from Sylade (presence only) and Money's old address.
+
 ## [2026-12-22] Claude · Continuity and Privacy open as places; the Fort opens zoomed out
 
 **Continuity** opens on the vault door: sealing, opening and restoring use the same encryption and the same guards as before. **Privacy** hangs eight panes of glass that fog over only for what your own record says is done; asked or unknown never counts as done. **The Fort** showed a blank blue screen when it opened zoomed right out, because its shadow map had never been drawn; it now draws at every height (checked by FORT-1). Carbon's Twin-Star Haven (PR #169) is joined as he built it; the test that only passed for its own release's name is gone.
