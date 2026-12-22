@@ -118,7 +118,7 @@ void main() {
     draw(g, S) {
       const dt = Math.min(0.05, S.dt || 0.016), a = S.at(0, TOP / 1935), b = S.at(1, TOP / 1935), c = S.at(0, FOOT / 1935);
       if (up) {
-        if (S.still) wv = w; else { if (!touched && sweep >= 1) { if (!since) since = S.t; const q = (S.t - since) % 13; w = q < 7.5 ? 0.5 + 0.27 * Math.sin(q / 7.5 * Math.PI * 2) : 0.5; } const v0 = wv; if (Math.abs(w - wv) < 0.0004) { wv = w; vel = 0; } else { wv += (w - wv) * Math.min(1, dt * (hand ? 20 : 7)); vel += ((wv - v0) / dt - vel) * 0.25; } if (sweep < 1) sweep = Math.min(1, sweep + dt / 1.9); }
+        if (S.still) wv = w; else { if (!touched && sweep >= 1) { if (!since) since = S.t; const q = (S.t - since) % 20; w = q < 5 ? 0.5 + 0.24 * Math.sin(q / 5 * Math.PI * 2) : 0.5; } const v0 = wv; if (Math.abs(w - wv) < 0.0004) { wv = w; vel = 0; } else { wv += (w - wv) * Math.min(1, dt * (hand ? 20 : 7)); vel += ((wv - v0) / dt - vel) * 0.25; } if (sweep < 1) sweep = Math.min(1, sweep + dt / 1.9); }
         room(); if (failed) flatly(); else compose(); if (sweep >= 1 && sweptTo >= 1) was = null;
         g.save(); g.transform((b[0] - a[0]) / ww, (b[1] - a[1]) / ww, (c[0] - a[0]) / hh, (c[1] - a[1]) / hh, a[0], a[1]); g.drawImage(low, 0, 0); g.restore();
       }
