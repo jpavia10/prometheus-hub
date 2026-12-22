@@ -31,6 +31,11 @@
   const mine = (r) => !r.fixed;   // deadlines from his pillars and his own events, as against holidays and reference dates
 
   let PL = null, selMonth = null, selRow = null, flash = -9;
+  let covers = [], coverAt = -9;
+  function covered(S, x, y, w, ht) {
+    if (S.t - coverAt > 0.5 || S.t < coverAt) { coverAt = S.t; covers = [...document.querySelectorAll(".hero h1, .hero .kicker, [data-place-now] > *")].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height); }
+    return covers.some((r) => x < r.right + 4 && x + w > r.left - 4 && y < r.bottom + 4 && y + ht > r.top - 4);
+  }
   const scene = {
     label: "The great clock as your year. The twelve lamps are the months, January at the top, brighter the more is due in them; a gold hand points at today and every deadline is a light on the inner ring. Tap a lamp for its month, a light for its deadline, the hub for a focus block.",
     hover(x, y, S) { S.canvas.style.cursor = hit(x, y, S) ? "pointer" : "default"; },
@@ -54,7 +59,8 @@
         const c = at(S, HUB), dx = q[0] - c[0], dy = q[1] - c[1], L = Math.hypot(dx, dy) || 1, ox = q[0] + (dx / L) * Math.max(26, r * 1.3), oy = q[1] + (dy / L) * Math.max(26, r * 1.3);
         g.save(); g.globalAlpha = S.fade * (n || now || on ? 1 : 0.6); g.font = `${now || on ? 700 : 600} 13px ${SANS}`; g.textAlign = "center"; g.textBaseline = "middle";
         const lab = MON[m].slice(0, 3) + (n ? " " + n : ""), w = g.measureText(lab).width + 12, lx = clamp(ox, w / 2 + 4, S.w - w / 2 - 4);
-        g.fillStyle = "rgba(10,8,24,.66)"; g.beginPath(); g.roundRect(lx - w / 2, oy - 11, w, 22, 11); g.fill(); g.fillStyle = now ? "#f4d494" : n ? "#fbf1dd" : "#cbbcf5"; g.fillText(lab, lx, oy + 0.5); g.restore();
+        if (covered(S, lx - w / 2, oy - 11, w, 22)) { g.restore(); } else {   /* never under the headline or the card */
+        g.fillStyle = "rgba(10,8,24,.66)"; g.beginPath(); g.roundRect(lx - w / 2, oy - 11, w, 22, 11); g.fill(); g.fillStyle = now ? "#f4d494" : n ? "#fbf1dd" : "#cbbcf5"; g.fillText(lab, lx, oy + 0.5); g.restore(); }
       });
       /* every deadline of the coming year, a light on the inner ring at its date; his own brighter than reference dates */
       for (const r of Y.ahead) {
