@@ -85,6 +85,8 @@
 .k-more > .form { margin-top: 8px; }
 #k-form .btn.wide, #k-form .f.wide { grid-column: 1 / -1; }
 
+#k-today .k-today-none { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: var(--p-soft, #cfc6b4); }
+
 /* on the place the painted clock and its gold card already say today and what is next: the old dial is not repeated */
 body[data-place] #p-now .chrono { display: none; }
 

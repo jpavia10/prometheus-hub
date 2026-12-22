@@ -149,11 +149,11 @@
     g.strokeStyle = "#d9c7ff"; g.lineWidth = 7; g.lineCap = "round"; g.lineJoin = "round"; g.save(); g.translate(w / 2, ht / 2); g.scale(w / 140, w / 140); g.stroke(new Path2D(d)); g.restore();
   }
   const TOOLS = [
-    ["quick", "Quick add", "Type it the way you'd say it", "t-now", "#k-nl-form", "M0 -30v60 M-30 0h60"],
+    ["quick", "Add something", "Type it the way you'd say it", "t-now", "#k-nl-form", "M0 -30v60 M-30 0h60"],
     ["focus", "Focus clock", "Twenty cited methods", "t-now", "#k-focus-panel", "M0 0m-30 0a30 30 0 1 0 60 0a30 30 0 1 0 -60 0 M0 0v-20 M0 0l14 10"],
     ["week", "The next 14 days", "Day by day", "t-week", "#k-week", "M-34 -24h68v52h-68z M-34 -10h68 M-16 -32v14 M16 -32v14"],
-    ["risk", "Collisions and risk", "Overdue, crowded days, holidays", "t-risk", "#k-risk-out", "M0 -30l30 52h-60z M0 -8v14 M0 14v2"],
-    ["all", "Every deadline", "From every pillar, nearest first", "t-due", "#k-all", "M-30 -24h60 M-30 -8h60 M-30 8h60 M-30 24h40"],
+    ["risk", "Risks", "Overdue, crowded days, holidays", "t-risk", "#k-risk-out", "M0 -30l30 52h-60z M0 -8v14 M0 14v2"],
+    ["all", "Everything coming up", "From every app, nearest first", "t-due", "#k-all", "M-30 -24h60 M-30 -8h60 M-30 8h60 M-30 24h40"],
     ["add", "Add an event", "Title, date, time", "t-add", "#k-form", "M-30 -24h60v52h-60z M0 -8v24 M-12 4h24"],
   ];
   /* the sourced reference panels this pillar carries (kit/refs.js), each one tap away: real things to open on a fresh device */
@@ -177,7 +177,7 @@
   const pane = document.getElementById("p-now"); if (pane) pane.append(box);
   window.KAIROS_STAGE_MOUNT = (o) => PK.inset(box.querySelector(".k-stage-frame"), o);
 
-  PL = PK.place({ scene, now, shelves, desk: { title: "The clock's tools", note: "Quick add, the focus clock, the next 14 days, risk, every deadline" } });
+  PL = PK.place({ scene, now, shelves, desk: { title: "The clock's tools", note: "Add something, the focus clock, everything coming up, the next 14 days, risks" } });
   addEventListener("pk:store", () => PL && PL.refresh()); addEventListener("kairos:painted", () => PL && PL.refresh());
   /* the focus block counts down outside the store: refresh the card once a second while one runs */
   let ran = false; setInterval(() => { const f = K.focus(); if (f.end || ran) { const ended = ran && !f.end; ran = !!f.end; if (PL) (ended ? PL.refresh() : PL.now()); } }, 1000);

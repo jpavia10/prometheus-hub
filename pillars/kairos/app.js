@@ -122,11 +122,11 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
 
   app.innerHTML = `
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="t-now" aria-controls="p-now">Now &amp; Focus</button>
-      <button class="tab" role="tab" id="t-risk" aria-controls="p-risk">Collisions &amp; Risk</button>
-      <button class="tab" role="tab" id="t-week" aria-controls="p-week">Week</button>
-      <button class="tab" role="tab" id="t-due" aria-controls="p-due">Every Deadline</button>
-      <button class="tab" role="tab" id="t-add" aria-controls="p-add">Add Event</button>
+      <button class="tab" role="tab" id="t-now" aria-controls="p-now">Now</button>
+      <button class="tab" role="tab" id="t-due" aria-controls="p-due">Coming up</button>
+      <button class="tab" role="tab" id="t-week" aria-controls="p-week">14 days</button>
+      <button class="tab" role="tab" id="t-risk" aria-controls="p-risk">Risks</button>
+      <button class="tab" role="tab" id="t-add" aria-controls="p-add">Add</button>
     </div>
 
     <section id="p-now" role="tabpanel" class="grid">
@@ -297,7 +297,7 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
     $("#k-today-label").textContent = niceDate(t);
     const todayRows = rows.filter((r) => r.date === t);
     $("#k-today").innerHTML = todayRows.map((r) => `<div class="kv trow"><span><b>${esc(r.title)}</b> <small class="stat-s">${esc(srcName(r))}${r.time ? " · " + clock12(r.time) : ""}</small></span><b class="today-chip">Today</b></div>`).join("")
-      || `<p class="empty">Nothing blocking today.</p>`;
+      || (() => { const nx = rows.find((r) => r.date > t); return `<p class="k-today-none">Nothing due today.${nx ? ` Next: ${esc(nx.title)}, ${diffDays(t, nx.date) === 1 ? "tomorrow" : `in ${diffDays(t, nx.date)} days`}.` : ""}</p>`; })();
 
     const wkLimit = addDays(t, 14);
     const wk = rows.filter((r) => r.date >= t && r.date <= wkLimit);
@@ -349,7 +349,7 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
     $("#k-hero-year").textContent = d0.getFullYear();
     $("#k-hero-iso").textContent = t;
     const nx = rows.find((r) => r.date >= t);
-    const overdueLine = overdue.length ? `<p class="chrono-overdue"><b>${overdue.length} overdue</b>, on the Collisions &amp; Risk tab</p>` : "";
+    const overdueLine = overdue.length ? `<p class="chrono-overdue"><b>${overdue.length} overdue</b>, under Risks</p>` : "";
     $("#k-hero-next").innerHTML = nx
       ? `<p class="chrono-next-eyebrow">Next deadline</p><div class="chrono-count">${diffDays(t, nx.date) === 0 ? "TODAY" : diffDays(t, nx.date) === 1 ? "IN 1 DAY" : `IN ${diffDays(t, nx.date)} DAYS`}</div><p class="chrono-next-title"><b>${esc(nx.title)}</b></p><p class="chrono-next-meta">${nx.date} · ${nx.fixed ? esc(nx.kind) : esc(nx.source)}</p>${overdueLine}`
       : `<p class="chrono-next-eyebrow">Next deadline</p><div class="chrono-count">CLEAR</div><p class="chrono-next-meta">Nothing published ahead</p>${overdueLine}`;
