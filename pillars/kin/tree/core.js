@@ -10,7 +10,7 @@
    (window.KIN_LINEAGE_UI.model(): your own additions and the inferred parents included). */
 
 export const L = window.KIN_LINEAGE;
-export const NOW = 2026;
+export const NOW = new Date().getFullYear();
 export const RS = 5.4; /* one generation, in world units */
 export const TS = 0.17; /* one year of depth */
 export const yOf = (year) => (year - NOW) * TS;

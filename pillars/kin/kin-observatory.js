@@ -100,19 +100,28 @@
     });
   }
 
+  const eventYears = (L.events || [])
+    .map((e) => e && e.date && e.date.sort ? Number(String(e.date.sort).slice(0, 4)) : NaN)
+    .filter((y) => Number.isFinite(y) && y >= 1000);
+  const minYear = eventYears.length ? Math.min(...eventYears) : null;
+  const maxYear = eventYears.length ? Math.max(...eventYears) : null;
+  const spanLabel = minYear && maxYear ? ` · ${minYear} – ${maxYear}` : "";
+  const headingLead = minYear && maxYear && maxYear > minYear ? `${maxYear - minYear} years of bloodline,` : "Bloodline,";
+  const albumCount = L.album && Array.isArray(L.album.items) ? L.album.items.length : 0;
+
   const sec = document.createElement("section");
   sec.className = "kin-obs glass";
   sec.setAttribute("aria-label", "Dynasty Observatory and Instant Relative Search");
   sec.innerHTML = `
     <div class="ko-top">
       <div class="ko-brand">
-        <p class="ko-kicker">Sovereign Dynasty Observatory · 1613 – 2026</p>
-        <h3 class="ko-heading">Four centuries of bloodline, <em>cited to the record.</em></h3>
+        <p class="ko-kicker">Sovereign Dynasty Observatory${spanLabel}</p>
+        <h3 class="ko-heading">${headingLead} <em>cited to the record.</em></h3>
       </div>
       <div class="ko-actions">
         <button type="button" class="ko-score-btn" id="ko-score-btn" aria-pressed="false" title="Ambient felt-piano & cello chamber score">♪ Chamber Score</button>
         <a class="ko-pill-link" href="tree/">◈ 3D Tree</a>
-        <a class="ko-pill-link" href="album/">✦ Album (${(L.album && L.album.items ? L.album.items.length : 144)})</a>
+        <a class="ko-pill-link" href="album/">✦ Album${albumCount ? ` (${albumCount})` : ""}</a>
       </div>
     </div>
     <div class="ko-search-bar">

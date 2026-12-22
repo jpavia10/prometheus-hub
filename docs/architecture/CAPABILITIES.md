@@ -11,8 +11,8 @@ A capability is shared behaviour, not a place: it owns no records. It reads the 
 | Director Mode | One control for scene, motion, sound across the Hub | Aetherium, town contract time | Aetherium lab (this round) supplies scene and sound control. |
 | Creator Mode | Make media and compositions | Iris Atelier, Aetherium compositions | Aetherium saved compositions (lab). Iris not built. |
 | Expedition Mode | A guided route through several pillars | town contract trails and connections | Geography ready (town contract v1); runtime not built. |
-| Universal Workbench | Open any record or experience from anywhere | search-index, experience registry | Registry and resolve() on main; UI not built. |
-| Personal Intelligence | Answers from his own records, local first | records, search-index | Not started; no AI service without his yes. |
+| Universal Workbench | Open any record or experience from anywhere | experience registry (search index not built) | Registry and resolve() on main; UI not built. |
+| Personal Intelligence | Answers from his own records, local first | records (search index not built) | Not started; no AI service without his yes. |
 | Exhibition Mode | Present records and experiences as an exhibit | Aesthetica, experience registry | Not started; borrowable() feeds it. |
 | Evolution Timeline | How a project, pillar or idea changed | work-trace.mjs, history.js | Partly: work-trace on main (ChatGPT, HUB-GPT-11). |
 

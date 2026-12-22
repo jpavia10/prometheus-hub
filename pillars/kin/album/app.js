@@ -381,8 +381,9 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden && !show.hidden && playing) { playing = false; setPause(); clearTimeout(timer); cancelAnimationFrame(raf); } });
 
   /* ---------- everything in Drive ---------- */
-  if (D && D.files) {
+  if (D && D.files && D.files.length) {
     const F = D.files, G = Object.fromEntries(D.groups.map((g) => [g.id, g.title]));
+    const dqEl = $("#al-dq"); if (dqEl) dqEl.placeholder = `Search the ${F.length} files`;
     const st = (s) => F.filter((f) => f[5] === s).length;
     const mb = (n) => n >= 1e6 ? (n / 1e6).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1e3)) + " KB";
     $("#al-drivei").textContent = `The Kin media folder in your Drive holds ${F.length} files (${mb(F.reduce((s, f) => s + f[4], 0))}), gathered by Gemini on 24 November and listed here on ${D.listed}. The family pictures are all placed: in this album, already in Kin's records, or set aside with the reason. The book pages and the places-and-times pictures are listed so nothing is lost; the links open in Drive for your account.`;
@@ -400,6 +401,8 @@
     let dt; $("#al-dq").addEventListener("input", (e) => { clearTimeout(dt); dt = setTimeout(() => { dq = e.target.value.trim().toLowerCase(); lim = 120; paintD(); }, 150); });
     $("#al-dmore").addEventListener("click", () => { lim += 200; paintD(); });
     paintD();
+  } else {
+    const di = $("#al-drivei"); if (di) di.textContent = "No entries yet.";
   }
   $("#al-dropped").innerHTML = (A.dropped || []).map((d) => `<li><b>${esc(d.file)}</b>: ${esc(d.why)}.</li>`).join("");
   $("#al-foot").textContent = `${items.length} pictures in the album · ${(A.dropped || []).length} set aside · built ${A.built}`;

@@ -522,7 +522,7 @@ vw.addEventListener("click", (e) => {
 /* ------------------------------------------------------------------ time: scrub or play through the centuries */
 const track = $(".tv-track"), thumb = $(".tv-thumb"), yout = $(".tv-year"), cap = $(".tv-cap");
 let Y0 = 1700;
-function timeRange() { Y0 = Math.floor((yearOf(T.yMin) - 5) / 50) * 50; $(".tv-eras").innerHTML = [...Array(Math.floor((2000 - Y0) / 50) + 1)].map((_, i) => { const y = Y0 + i * 50; return `<i style="left:${((y - Y0) / (NOW - Y0)) * 100}%"><span>${y % 100 === 0 ? y : ""}</span></i>`; }).join(""); track.setAttribute("aria-valuemin", Y0); track.setAttribute("aria-valuemax", NOW); }
+function timeRange() { Y0 = Math.floor((yearOf(T.yMin) - 5) / 50) * 50; $(".tv-eras").innerHTML = [...Array(Math.floor((2000 - Y0) / 50) + 1)].map((_, i) => { const y = Y0 + i * 50; return `<i style="left:${((y - Y0) / (NOW - Y0)) * 100}%"><span>${y % 100 === 0 ? y : ""}</span></i>`; }).join(""); track.setAttribute("aria-valuemin", Y0); track.setAttribute("aria-valuemax", NOW); track.setAttribute("aria-valuenow", NOW); }
 function setYear(y, follow = true) {
   y = clamp(Math.round(y), Y0, NOW); state.year = y; state.timeOn = true;
   U.uYear.value = y; U.uTimeOn.value = 1;
@@ -798,6 +798,7 @@ function startIntro() {
   const ov = overview();
   if (RM) { Object.assign(cam, ov, { th: Math.PI / 2 }); Object.assign(want, cam); $(".tv-intro").remove(); state.intro = false; return; }
   Object.assign(cam, { tx: 0, ty: -2, tz: 0, th: Math.PI / 2 - 0.9, ph: 0.55, d: 22 }); Object.assign(want, cam);
+  const iy = $(".tv-intro-y"); if (iy) iy.textContent = String(NOW);
   state.introAt = performance.now();
   flyTo({ ...ov, th: Math.PI / 2 }, 5.2); fly.t0 += 350;
   setTimeout(() => { const el = $(".tv-intro"); if (el) el.classList.add("out"); }, 2600);
