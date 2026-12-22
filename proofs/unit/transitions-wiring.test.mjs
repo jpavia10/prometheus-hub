@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {readSwitch,journeysOn} from '../../lab/transitions/adapter/boot.mjs';
 import {classify,decideOnLoad} from '../../lab/transitions/adapter/adapter.mjs';
+import '../../lab/transitions/astra/routes.js';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const count=(s,n)=>s.split(n).length-1;
 
@@ -80,4 +81,16 @@ test('a page marked for the review seam lets app-bootstrap start the adapter aft
   const boot=read('lab/transitions/adapter/boot.mjs'),seam=read('lab/integration/app-bootstrap.mjs');
   assert.match(boot,/hasAttribute\("data-ptx-app-preview"\) && !window\.PrometheusRuntime\)\) await startAdapter\(\)/);
   assert.match(seam,/await boot\.startAdapter\(\)/);
+});
+
+test('AstraRoutes keeps protected rooms empty and sw.js precaches the six Astra journey modules',()=>{
+  const routes=globalThis.AstraRoutes;
+  assert.ok(routes&&typeof routes.room==='function'&&typeof routes.district==='function');
+  for(const id of ['titan','midas','continuity','money']){
+    assert.equal(routes.room(id),undefined,id);
+    assert.equal(routes.district(id),undefined,id);
+  }
+  const sw=read('sw.js');
+  for(const f of ['routes.js','bridge.js','flight.mjs','optics.mjs','air.mjs','threshold.mjs'])
+    assert.ok(sw.includes('"./lab/transitions/astra/'+f+'"'),f);
 });
