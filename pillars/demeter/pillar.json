@@ -6,12 +6,14 @@
   "route": "pillars/demeter/",
   "group": "homestead",
   "hue": 112,
-  "mission": "The garden, bed by bed: open a bed, record what is sown or planted in it and when (with days to harvest if known), log watering, feeding, mulching, pruning, weeding, pests and harvests, and see each bed's dated history with what is growing, when it was last watered and fed, and when each planting should be ready.",
-  "signature": "The raised bed: a row of soil for each bed, a stem for each planting growing, taller as it nears harvest; watered beds glisten.",
+  "mission": "A garden at about 4,600 feet with snow in it: the one job that matters this week, what can be planted here now and what comes next, worked out from frost, and a page for each of fifty-two vegetables, herbs, flowers and fruits that puts it in one of your beds. Each bed keeps what went into it, when it was watered and fed, and when it should be ready.",
+  "signature": "The painted bed: drag over it and it rains there, the soil darkens, the lavender sways and leans from a finger, and the seedlings grow a little while you stay.",
   "owns": [
     "prometheus.demeter.beds",
     "prometheus.demeter.plantings",
-    "prometheus.demeter.care"
+    "prometheus.demeter.care",
+    "prometheus.demeter.frost",
+    "prometheus.demeter.jobs"
   ],
   "reads": [],
   "publishes": [],
@@ -51,6 +53,18 @@
         "feed",
         "weed",
         "harvest"
+      ]
+    },
+    {
+      "id": "frost-dates",
+      "label": "Frost dates here",
+      "open": "#frost",
+      "words": [
+        "frost",
+        "freeze",
+        "season",
+        "safe",
+        "planting dates"
       ]
     }
   ],
