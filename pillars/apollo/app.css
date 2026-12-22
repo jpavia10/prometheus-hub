@@ -137,3 +137,7 @@ body[data-place] details.a-fold > summary { list-style: none; cursor: pointer; m
 body[data-place] details.a-fold > summary::-webkit-details-marker { display: none; }
 body[data-place] details.a-fold > summary::after { content: "›"; margin-left: auto; padding-left: 10px; color: var(--p-gold); transition: transform .2s; }
 body[data-place] details.a-fold[open] > summary::after { transform: rotate(90deg); }
+/* the kit gives every field a dark well; on the marble the number is carved straight into its cell */
+body[data-place].pk-v2 .a-tablet .a-cell input, body[data-place] .a-tablet .a-cell input { border: 0; border-radius: 0; background: none; box-shadow: none; color: #2b2112; padding: 0; outline: 0; }
+body[data-place] .a-tablet .a-cell input[type=date] { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-height: 44px; text-align: left; color-scheme: light; }
+body[data-place] .a-tablet .a-cell input::-webkit-date-and-time-value { text-align: left; }

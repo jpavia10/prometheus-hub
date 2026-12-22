@@ -110,7 +110,7 @@
     const D = data(), t = D.days[today()], g = D.goals, set = KEYS.filter(([k]) => g[k]);
     const fresh = said && Date.now() - said.at < 30000 ? said : null, undo = fresh ? { label: "Undo", go: () => fresh.undo() } : null;
     const log = { label: "Log today", go: () => openLog(null, "sleep") };
-    if (sel && !fresh) { const a = ARCHES.find((x) => x.k === sel), v = t && t[sel], goal = g[sel], days7 = Array.from({ length: 7 }, (_, n) => (D.days[back(today(), n)] || {})[sel]).filter((x) => x != null), avg = days7.length ? days7.reduce((s, x) => s + x, 0) / days7.length : null;
+    if (sel) { const a = ARCHES.find((x) => x.k === sel), v = t && t[sel], goal = g[sel], days7 = Array.from({ length: 7 }, (_, n) => (D.days[back(today(), n)] || {})[sel]).filter((x) => x != null), avg = days7.length ? days7.reduce((s, x) => s + x, 0) / days7.length : null;
       return { kicker: "Today · " + a.name, title: v == null ? `${a.name} isn't logged today` : `${fmt(sel, v)}${goal ? " of " + fmt(sel, goal) : ""}${a.unit ? " " + a.unit : ""}`, sub: avg == null ? "No days logged this week" : `This week's average: ${fmt(sel, avg)}${a.unit ? " " + a.unit : ""} over ${days7.length} day${days7.length === 1 ? "" : "s"}`, progress: v != null && goal ? clamp(v / goal, 0, 1) : 0, action: v == null ? "Log it" : "Change today", go: () => openLog(null, sel), also: { label: "Trends", go: () => { tab("t-trend"); reveal("#p-trend"); } } }; }
     if (!t) { const y = D.days[back(today(), 1)];
       return { kicker: D.streak ? `${D.streak} day${D.streak === 1 ? "" : "s"} in a row` : "Today", title: "Log today's line", sub: fresh ? fresh.text : y && line(y, KEYS.slice(0, 3)) ? `Yesterday: ${line(y, KEYS.slice(0, 3))}` : "Sleep, steps and training light the three arches.", action: "Log today", go: log.go, also: undo || (y ? { label: "Same as yesterday", go: () => sameAsYesterday(today()) } : undefined) }; }
@@ -202,7 +202,7 @@
   }
   function paintSaid() {
     if (!said$) return; const f = said && Date.now() - said.at < 30000 ? said : null; said$.hidden = !f; if (!f) return said$.replaceChildren();
-    said$.replaceChildren(h("span", null, f.text), f.undo ? h("button.a-t-undo", { type: "button", onclick: () => f.undo() }, "Undo") : null);
+    said$.replaceChildren(...[h("span", null, f.text), f.undo ? h("button.a-t-undo", { type: "button", onclick: () => f.undo() }, "Undo") : null].filter(Boolean));
   }
   function tell(text, undo) {
     const me = { text, at: Date.now(), undo: null };
@@ -217,7 +217,7 @@
     A.put(dt, rec); dirty = false; fillLog();
     lit = { t: PL && PL.scene ? PL.scene.S.t : 0, keys: d.ks };
     const when = dt === today() ? "today" : WDL[d12(dt).getDay()];
-    tell(`${how || "Saved for " + when}: ${d.text}.`, () => { A.put(dt, was); tell(`Put back ${when} as it was.`); });
+    tell(how ? how(rec) : `Saved for ${when}: ${d.text}.`, () => { A.put(dt, was); tell(`Put back ${when} as it was.`); });
     return true;
   }
   function saveLog() {
@@ -229,12 +229,12 @@
     /* the result in the room: back up to the arches, the gold card says what was saved and carries Undo */
     if (dt === today()) scrollTo({ top: 0, behavior: STILL ? "auto" : "smooth" });
   }
-  function addWater(n, dt = theDay()) { const r = { ...(data().days[dt] || {}) }; r.water = (+r.water || 0) + n; commit(dt, r, `+${n} cups water, ${r.water} in all ${dt === today() ? "today" : "that day"}`); }
+  function addWater(n, dt = theDay()) { const r = { ...(data().days[dt] || {}) }; r.water = (+r.water || 0) + n; commit(dt, r, () => `+${n} cups water: ${r.water} ${dt === today() ? "today" : "that day"}.`); }
   function sameAsYesterday(dt = theDay()) {
     const D = data(), prev = Object.keys(D.days).filter((k) => k < dt).sort().pop();
     if (!prev) return tell("No earlier day to copy.");
     const r = { ...(D.days[dt] || {}) }; for (const k of Object.keys(NAME)) if (D.days[prev][k] != null) r[k] = D.days[prev][k];
-    commit(dt, r, `Same as ${longDay(prev)}`);
+    commit(dt, r, () => `Same as ${longDay(prev)}: ${describe(D.days[dt], r).text}.`);
   }
   function openLog(dt, focus) {
     if (!LOG) return reveal("#a-form", `#a-form input[name=${focus || "sleep"}]`);
@@ -248,7 +248,7 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden && !dirty) fillLog(); });
 
   /* the rings (stage.js) live with the tools now */
-  const box = PK.h("section.glass.span-12.a-rings", { id: "a-rings", "aria-label": "Today's rings" }, PK.h("h2", null, "Today's rings"), PK.h("p.stat-s", null, "Your five targets as rings that fill as you log, and the last thirty days around them."), PK.h("div.a-rings-frame"));
+  const box = PK.h("section.glass.span-12.a-rings", { id: "a-rings", "aria-label": "Today's rings" }, PK.h("h2", null, "Today's rings"), PK.h("p.stat-s", null, "Steps, sleep, training, water and protein as rings that fill toward your targets, and the last thirty days around them."), PK.h("div.a-rings-frame"));
   const grid = document.querySelector("#p-today"); if (grid) grid.insertBefore(box, grid.children[0] || null);
   window.APOLLO_RINGS_MOUNT = (o) => PK.inset(box.querySelector(".a-rings-frame"), o);
 
