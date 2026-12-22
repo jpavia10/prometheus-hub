@@ -1,0 +1,375 @@
+{
+ "pillar": "athenaeum",
+ "taken": "2026-12-22T07:42:39Z",
+ "sets": {
+  "before": {
+   "commit": "dfa58e1a61c9c8c96b78f328397fbb88d913a901",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.31,
+     "audit": {
+      "small": [
+       [
+        "span",
+        11.5,
+        "Titan Reliquary"
+       ],
+       [
+        "span#ath-count.ath-count",
+        11,
+        "70 ideas \u00b7 335 refinements"
+       ],
+       [
+        "button.tab",
+        11.5,
+        "Sky"
+       ],
+       [
+        "button.ath-chip.c",
+        12,
+        "AI14"
+       ],
+       [
+        "b",
+        12,
+        "14"
+       ],
+       [
+        "button.ath-res",
+        12,
+        "3 worth revisiting"
+       ],
+       [
+        "output.ath-when",
+        11.5,
+        "Today"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Records"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "button.ath-label",
+        170,
+        23,
+        "Framework first, conten\u2026"
+       ],
+       [
+        "a.ath-home",
+        36,
+        40,
+        "Back to the core"
+       ],
+       [
+        "button#ath-find.ath-ic",
+        40,
+        40,
+        "Search everything here"
+       ],
+       [
+        "button#ath-more.ath-ic",
+        40,
+        40,
+        "Backup, sound and more"
+       ],
+       [
+        "button.tab",
+        30,
+        44,
+        "Sky"
+       ],
+       [
+        "button.ath-play",
+        38,
+        38,
+        "Replay how the sky formed"
+       ]
+      ],
+      "wide": 384,
+      "high": 832
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.22,
+     "audit": {
+      "small": [
+       [
+        "span",
+        12.5,
+        "Titan Reliquary"
+       ],
+       [
+        "span#ath-count.ath-count",
+        11,
+        "70 ideas \u00b7 335 refinements"
+       ],
+       [
+        "button.tab",
+        12.5,
+        "Sky"
+       ],
+       [
+        "button.ath-chip.c",
+        12,
+        "AI14"
+       ],
+       [
+        "b",
+        12,
+        "14"
+       ],
+       [
+        "button.ath-res",
+        12,
+        "3 worth revisiting"
+       ],
+       [
+        "output.ath-when",
+        11.5,
+        "Today"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Records"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "button.ath-label",
+        176,
+        24,
+        "Consciousness is a spec\u2026"
+       ],
+       [
+        "a.ath-home",
+        36,
+        40,
+        "Back to the core"
+       ],
+       [
+        "button#ath-find.ath-ic",
+        40,
+        40,
+        "Search everything here"
+       ],
+       [
+        "button#ath-more.ath-ic",
+        40,
+        40,
+        "Backup, sound and more"
+       ],
+       [
+        "button.tab",
+        41,
+        38,
+        "Sky"
+       ],
+       [
+        "button.ath-chip.c",
+        66,
+        30,
+        "AI14"
+       ],
+       [
+        "button.ath-res",
+        123,
+        30,
+        "3 worth revisiting"
+       ],
+       [
+        "button.ath-play",
+        38,
+        38,
+        "Replay how the sky formed"
+       ],
+       [
+        "input",
+        448,
+        24,
+        "Time. Drag to see the sky on a"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 900
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "505d9445f42f85ab94f170b72ebc03a5e5b4f32a",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-constellation.png",
+      "phone-05-idea.png",
+      "phone-06-sky.png",
+      "phone-07-capture.png",
+      "phone-08-room-after.png"
+     ],
+     "errors": [],
+     "load_s": 0.24,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3801
+     },
+     "figure": {
+      "k": 0,
+      "x": 104.74966999311366,
+      "y": 99.18955477035468,
+      "name": "AI",
+      "n": 8
+     },
+     "after_tap": {
+      "kicker": "From the AI constellation",
+      "title": "Athenaeum \u2014 preserve an example record of ideas",
+      "book": "Athenaeum \u2014 preserve an example record of ideas"
+     },
+     "opened": {
+      "hash": "#idea/imp20261110-3",
+      "h2": "Athenaeum \u2014 preserve an example record of ideas",
+      "room": false,
+      "tool": true
+     },
+     "back": {
+      "hash": "",
+      "room": true,
+      "kicker": "Where you left off"
+     },
+     "sky": {
+      "hash": "#sky",
+      "mode": "sky",
+      "tool": true,
+      "tab": "Sky"
+     },
+     "room_again": {
+      "hash": "",
+      "room": true
+     },
+     "captured": {
+      "added": 1,
+      "last": "Probe: a lamp that follows the reader",
+      "hash": "#idea/mxyecyc6r2zd8"
+     },
+     "room_last": {
+      "room": true,
+      "kicker": "Where you left off",
+      "title": "Probe: a lamp that follows the reader"
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-constellation.png",
+      "desktop-05-idea.png",
+      "desktop-06-sky.png",
+      "desktop-07-capture.png",
+      "desktop-08-room-after.png"
+     ],
+     "errors": [],
+     "load_s": 0.34,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 3553
+     },
+     "figure": {
+      "k": 0,
+      "x": 612.6770652224553,
+      "y": 125.58326066777863,
+      "name": "AI",
+      "n": 6
+     },
+     "after_tap": {
+      "kicker": "From the AI constellation",
+      "title": "Athenaeum \u2014 preserve an example record of ideas",
+      "book": "Athenaeum \u2014 preserve an example record of ideas"
+     },
+     "opened": {
+      "hash": "#idea/imp20261110-3",
+      "h2": "Athenaeum \u2014 preserve an example record of ideas",
+      "room": false,
+      "tool": true
+     },
+     "back": {
+      "hash": "",
+      "room": true,
+      "kicker": "Where you left off"
+     },
+     "sky": {
+      "hash": "#sky",
+      "mode": "sky",
+      "tool": true,
+      "tab": "Sky"
+     },
+     "room_again": {
+      "hash": "",
+      "room": true
+     },
+     "captured": {
+      "added": 1,
+      "last": "Probe: a lamp that follows the reader",
+      "hash": "#idea/mxyedfhzyt44l"
+     },
+     "room_last": {
+      "room": true,
+      "kicker": "Where you left off",
+      "title": "Probe: a lamp that follows the reader"
+     }
+    }
+   ]
+  }
+ }
+}
