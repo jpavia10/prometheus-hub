@@ -224,6 +224,7 @@ var SHELL = [
   "./pillars/piano/sources.js",
   "./pillars/piano/standards.js",
   "./pillars/polis/research-r6.js",
+  "./pillars/polis/room.js",
   "./pillars/privacy/brokers-data.js",
   "./pillars/privacy/google-settings.js",
   "./pillars/privacy/google-view.js",

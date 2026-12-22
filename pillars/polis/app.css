@@ -58,3 +58,11 @@
   .po-num{font-size:22px}
   .po-num.date{font-size:16px}
 }
+
+/* 22 Dec 2026, the forum (room.js): readable sizes and 44 px targets on a phone; the watches' old radar sits with the watchlist. */
+body[data-place] :is(.pill, .po-lab, .po-noteplate, .po-dircount, .stat-s, .meta, .f) { font-size: 13px; letter-spacing: .05em; }
+body[data-place] .po-lab { letter-spacing: .06em; }
+body[data-place] :is(.btn.small, .btn.quiet, #app .tab, #app select, #app textarea, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn) { min-height: 44px; }
+body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
+@media (max-width: 480px) { body[data-place] .po-plate { grid-template-columns: repeat(2, 1fr); } body[data-place] .po-cell:nth-child(3) { border-left: none; } body[data-place] .po-cell:nth-child(n+3) { border-top: 1px solid var(--line); } }
+.po-stage-frame canvas { display: block; width: 100%; height: 260px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #16304a, #05080e 72%); }

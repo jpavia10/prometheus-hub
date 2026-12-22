@@ -26,7 +26,7 @@
   }
 
   window.POLIS = {
-    DIRECTORY,
+    DIRECTORY, busFor: (...a) => busFor(...a),
     data: () => ({
       watches: S.list("watches"),
       notes: S.list("notes"),
@@ -114,6 +114,21 @@
   }
 
   const NEXT_STATUS = { watching: "action-needed", "action-needed": "resolved", resolved: "watching" };
+  /* What the shared calendar should hold for a watch (22 Dec 2026). A watch cycled to resolved stayed on the shared calendar as an open
+     deadline, so Kairos and the hub kept showing it; a resolved one now comes off, and one taken back to watching goes back on if it
+     has a date it was published with. */
+  function busFor(w, wasPublished) {
+    if (!w || !w.due) return wasPublished ? "unpublish" : null;
+    if (w.status === "resolved") return wasPublished ? "unpublish" : null;
+    return wasPublished ? "publish" : null;
+  }
+  const publishedRefs = () => new Set((window.PB ? PB.deadlines.list() : []).filter((d) => d.source === "polis").map((d) => d.ref));
+  function syncBus(w, was) {
+    if (!window.PB) return;
+    const act = busFor(w, was);
+    if (act === "unpublish") PB.deadlines.unpublish("polis", w.id);
+    else if (act === "publish") PB.deadlines.publish({ title: `Polis: ${w.title}`, date: w.due, source: "polis", kind: "civic", ref: w.id });
+  }
   const PILL = { watching: "pill", "action-needed": "pill hot", resolved: "pill good" };
 
   function paint() {
@@ -147,9 +162,10 @@
     const dated = D.watches.filter((w) => w.due && w.status !== "resolved")
       .map((w) => ({ w, t: new Date(w.due + "T00:00:00") })).filter((x) => !isNaN(x.t))
       .sort((a, b) => a.t - b.t);
-    const nx = dated[0] || null;
+    /* the next date is the next one ahead; a date already past is counted as past, not offered as next (22 Dec 2026) */
+    const past = dated.filter((x) => x.t < today0).length, nx = dated.find((x) => x.t >= today0) || null;
     const nxDays = nx ? Math.round((nx.t - today0) / 86400000) : null;
-    const nxDist = nx ? (nxDays === 0 ? "TODAY" : nxDays > 0 ? `IN ${nxDays}D` : `${-nxDays}D PAST`) : "NONE ON FILE";
+    const nxDist = nx ? (nxDays === 0 ? "TODAY" : `IN ${nxDays}D`) + (past ? ` · ${past} PAST` : "") : past ? `${past} PAST, NONE AHEAD` : "NONE ON FILE";
     $("#po-plate").replaceChildren(
       h("div.po-cell", null, h("span.po-num", null, String(D.watches.length)), h("span.po-lab", null, "On the docket")),
       h("div.po-cell" + (actN ? ".bad" : ""), null, h("span.po-num", null, String(actN)), h("span.po-lab", null, "Action needed")),
@@ -161,7 +177,7 @@
         h("span.stat-s", null, `${w.jurisdiction}${w.due ? " · due " + w.due : ""}${w.rule ? " · " + w.rule : ""}`)),
       h("span", { style: "display:flex;gap:6px;flex-wrap:wrap" },
         h("a.btn.quiet.small", {href:"chronology/?watch="+encodeURIComponent(w.id)}, "Chronology"),
-        h("button.btn.quiet.small", { type: "button", onclick: () => { S.update("watches", w.id, { status: NEXT_STATUS[w.status] || "watching" }); paint(); emitStore(); } }, "Cycle State"),
+        h("button.btn.quiet.small", { type: "button", onclick: () => { const was = publishedRefs().has(w.id) || !!w.published, next = { ...w, status: NEXT_STATUS[w.status] || "watching" }; S.update("watches", w.id, { status: next.status, ...(was ? { published: true } : {}) }); syncBus(next, was); paint(); emitStore(); } }, "Cycle State"),
         w.due ? h("button.btn.quiet.small", { type: "button", onclick: () => { if (window.PB) PB.deadlines.publish({ title: `Polis: ${w.title}`, date: w.due, source: "polis", kind: "civic", ref: w.id }); toast("Published to shared calendar"); } }, "Calendar") : null,
         h("button.btn.quiet.small", { type: "button", onclick: () => { S.remove("watches", w.id); if (window.PB) PB.deadlines.unpublish("polis", w.id); paint(); emitStore(); } }, "Remove"))
     )) : [h("p.empty", null, "No civic or legal watches tracked yet.")]));
@@ -264,7 +280,7 @@
           <h2 style="margin:0">PRC §4291 WUI Defensible-Space Self-Audit</h2>
           <span class="pill${pct < 80 ? " soon" : ""}">${pct}% ready (${done}/${ITEMS.length})</span>
         </div>
-        <p class="stat-s" style="margin:6px 0 10px">California Public Resources Code §4291 &amp; Kern County Fire Department SRA inspection items before annual May 15 clearance.</p>
+        <p class="stat-s" style="margin:6px 0 10px">California Public Resources Code §4291 &amp; Kern County Fire Department inspection items, ahead of the June 1 clearance deadline (Kern County Ordinance Code 8.46, in the Kern County Rules tab).</p>
         <div style="display:grid;gap:6px">${ITEMS.map(([k, l]) => `<label class="check"><input type="checkbox" data-wui="${k}" ${st[k] ? "checked" : ""}> ${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</label>`).join("")}</div>`;
       sec.querySelectorAll("[data-wui]").forEach((cb) => {
         cb.onchange = () => { const cur = read(); cur[cb.dataset.wui] = cb.checked; write(cur); render(); };
