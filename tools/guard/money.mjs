@@ -51,6 +51,7 @@ export const ALLOW = [
   ["pillars/athenaeum/data/", "chronicle reference"],
   ["pillars/bastion/data/", "public-agency contacts in the readiness reference"],
   ["pillars/kin/docs/REQUESTS.md", "record-request letters: public office fees and the offices' own public addresses (Barnardo's, Mt. Elliott, MDHHS, USCIS, VA); no account or card numbers"],
+  ["pillars/calliope/library/walden.md", "Walden (1854), the published book: Thoreau's own accounts for building his house and growing beans in 1845"],
   ["pillars/sylade/", "public presence address, not a private inbox"],
   ["pillars/hermes/research/", "public vendor quotas and prices (second-reader checks)"],
   ["pillars/hearth/research/", "public scan-app prices (second-reader checks)"],

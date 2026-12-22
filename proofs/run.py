@@ -736,6 +736,38 @@ with sync_playwright() as p:
         else: shown.append(pid)
         p7.close()
     proof("STAGE-1", "All active signature instruments render with live readouts; Kin mixed instrument intentionally suspended", not bare and len(shown) == 19, f"{len(shown)} of 19 active drawn: {', '.join(shown)}; Kin suspended, not visually accepted" + ("; missing: " + " | ".join(bare) if bare else ""))
+    # PLACE-1 (21 Dec 2026, docs/architecture/PLACE.md): every pillar laid out as a place opens on its painting with the painted object drawn
+    # on it, one main button in reach on the first screen, stocked shelves on a clean device, nothing wider than the phone, no jump as it
+    # loads. Then Calliope by touch: a page of the painted book turns to another book, the button opens it, and its place is kept.
+    import re as _re
+    places = [f.parent.name for f in sorted((pathlib.Path(__file__).resolve().parents[1] / "pillars").glob("*/index.html")) if _re.search(r"<body[^>]* data-place", f.read_text(encoding="utf-8"))]
+    c8 = b.new_context(viewport={"width": 384, "height": 832}, device_scale_factor=1, has_touch=True, is_mobile=True); plain = []; stock = {}
+    for pid in places:
+        p8 = c8.new_page(); mine = []; p8.on("pageerror", lambda e, mine=mine: mine.append(str(e)[:120]))
+        p8.add_init_script("window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });")
+        try:
+            p8.goto(f"{URL}pillars/{pid}/?still=1", wait_until="load", timeout=30000); p8.wait_for_selector(".place-go", timeout=15000); p8.wait_for_timeout(1500)
+            st = p8.evaluate("""() => { const cv = document.querySelector('.pk-stage canvas'), d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let lit = 0; for (let i = 3; i < d.length; i += 4 * 31) if (d[i] > 60) lit++;
+              const g = document.querySelector('.place-go').getBoundingClientRect(), rows = [...document.querySelectorAll('.place-row')].map((r) => r.children.length), small = [...document.querySelectorAll('.place-go, .place-also, .place-item')].filter((x) => x.getBoundingClientRect().height < 44).length;
+              return { lit, go: Math.round(g.bottom), rows, small, wide: document.documentElement.scrollWidth, cls: +window.__cls.toFixed(3), words: document.querySelector('.place-go').textContent.trim() }; }""")
+            stock[pid] = sum(st["rows"])
+            if mine or st["lit"] < 40 or st["go"] > 800 or len(st["rows"]) < 2 or sum(st["rows"]) < 6 or st["small"] or st["wide"] > 384 or st["cls"] > 0.02 or not st["words"]: plain.append(f"{pid}: {st} {mine[:1]}")
+        except Exception as e: plain.append(f"{pid}: did not finish: {str(e)[:120]} {mine[:1]}")
+        p8.close()
+    book = {}
+    try:
+        # texts are fingerprinted with crypto.subtle, which a browser only gives a secure address: CI's prometheus.test is not one, 127.0.0.1 (the same server) is
+        p8 = c8.new_page(); p8.goto(URL.replace("//prometheus.test:", "//127.0.0.1:") + "pillars/calliope/", wait_until="load"); p8.wait_for_selector(".place-go"); p8.wait_for_timeout(1200)
+        book["first"] = p8.inner_text(".place-title"); cd = c8.new_cdp_session(p8); tch = lambda k, x=0, y=0: cd.send("Input.dispatchTouchEvent", {"type": k, "touchPoints": [] if k == "touchEnd" else [{"x": x, "y": y}]})
+        tch("touchStart", 300, 330); [(tch("touchMove", 300 - i * 14, 330), p8.wait_for_timeout(16)) for i in range(1, 16)]; tch("touchEnd"); p8.wait_for_function("(t) => document.querySelector('.place-title').textContent !== t", arg=book["first"], timeout=8000)
+        book["turned"] = p8.inner_text(".place-title"); book["scrolled"] = p8.evaluate("scrollY"); p8.tap(".place-go"); p8.wait_for_selector(".cal-reader:not([hidden]) .cal-p", timeout=45000); p8.wait_for_timeout(500)
+        book["paragraphs"] = p8.locator(".cal-reader .cal-p").count(); p8.evaluate("document.querySelector('.cal-reader').scrollTo(0, 9000)"); p8.wait_for_timeout(900); at0 = p8.evaluate("CALLIOPE.here().b"); p8.reload(wait_until="load"); p8.wait_for_timeout(1200)
+        if p8.locator(".cal-reader:not([hidden])").count() == 0: p8.tap(".place-go")
+        p8.wait_for_selector(".cal-reader:not([hidden]) .cal-p", timeout=20000); p8.wait_for_timeout(700); book["kept"] = [at0, p8.evaluate("CALLIOPE.here().b")]
+    except Exception as e: book["error"] = str(e)[:200]
+    okb = book.get("turned") and book["turned"] != book["first"] and book.get("scrolled") == 0 and book.get("paragraphs", 0) > 60 and book.get("kept", [0, 1])[0] == book.get("kept", [0, 1])[1] > 0
+    proof("PLACE-1", "Every place opens on its painting with the painted object alive, one main button on the first screen and stocked shelves, with no jump and nothing off the side; in Calliope a finger turns the painted book to another book, opens it and finds the same line after a reload",
+          bool(places) and not plain and bool(okb), f"{len(places)} places, items on their shelves {stock}; book {book}" + ("; not right: " + " | ".join(plain) if plain else "")); c8.close()
     # The suspension is not a free pass: use the real application's navigation,
     # require no mixed stage load or hidden canvas, and check both workspaces.
     pk = c7.new_page(); ke=[]; mixed=[]

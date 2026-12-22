@@ -10,6 +10,7 @@
   const { $, h, toast, store } = PK;
   const R = window.CALLIOPE_READER;
   const S = store("calliope"), app = $("#app");
+  const speech = "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function" ? window.speechSynthesis : null;
   const DB = "prometheus-calliope", TEXTS = "texts";
   const PREFS = { size: 19, lead: 1.7, width: 36, face: "serif", light: "night" };
   const LIGHTS = { night: "Night", lamp: "Lamplight", paper: "Paper" };
@@ -75,7 +76,7 @@
     const sha = await sha256(bytes);
     const id = "t-" + sha.slice(0, 20);
     const have = shelfFor(id);
-    if (have) { toast("That text is already on your desk."); return have; }
+    if (have) { if (extra.lib) { try { await tx("readwrite", (st) => req(st.put({ id, title: have.title, fileName: have.fileName, kind: have.kind, sha, size: bytes.byteLength, addedAt: have.addedAt, original: new Blob([bytes], { type: type || "text/plain" }) }))); } catch (_) { /* kept for this visit below */ } if (!have.lib) S.update("shelf", have.id, extra); return shelfFor(id); } toast("That text is already on your desk."); return have; }
     const rec = { id, title: "", fileName: String(name).slice(0, 260), kind: k, sha, size: bytes.byteLength, addedAt: new Date().toISOString(), original: new Blob([bytes], { type: type || "text/plain" }) };
     const bl = await blocksOf(rec);
     if (!bl.length) { toast("That file has no readable words."); return null; }
@@ -130,7 +131,7 @@
       kids.push(h("article.glass.cal-continue", { "aria-label": "Continue reading" },
         h("p.kicker", null, "Continue reading"),
         h("h2.cal-ct", null, last.title),
-        h("p.cal-where", null, (last.chapter ? last.chapter + " · " : "") + `${progressOf(last)}% read` + (last.minutesLeft ? ` · about ${last.minutesLeft} min left` : "") + (last.readAt ? ` · ${when(last.readAt)}` : "")),
+        h("p.cal-where", null, (last.chapter ? last.chapter + " · " : "") + `${progressOf(last)}% read` + (last.minutesLeft ? ` · about ${last.minutesLeft > 90 ? Math.round(last.minutesLeft / 60) + " hours" : last.minutesLeft + " min"} left` : "") + (last.readAt ? ` · ${when(last.readAt)}` : "")),
         h("div.cal-bar", { role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(progressOf(last)), "aria-label": "Read" }, h("span", { style: `width:${progressOf(last)}%` })),
         h("div.cal-acts", null, h("button.btn", { type: "button", "data-resume": last.textId, onclick: () => openText(last.textId) }, "Resume at the same line"))));
     }
@@ -164,8 +165,8 @@
         h("button.btn.quiet.small", { type: "button", onclick: () => removeText(s), "aria-label": `Take ${s.title} off the desk` }, "Remove"));
     });
     kids.push(h("section.cal-shelf", { "aria-label": "On your desk" },
-      h("h2.cal-h", null, list.length ? `On your desk · ${list.length}` : "Your desk is empty"),
-      list.length ? h("ul.cal-books", null, ...cards) : h("p.sub", null, "Nothing is here yet. Open a text above; it stays on this device, ready where you left it.")));
+      h("h2.cal-h", null, list.length ? `On your desk · ${list.length}` : "Books you open wait here"),
+      list.length ? h("ul.cal-books", null, ...cards) : h("p.sub", null, "Each one keeps its place and the passages you mark, on this device.")));
     box.replaceChildren(...kids);
   }
   async function pasteSubmit(e) {
@@ -251,6 +252,7 @@
       <button class="btn quiet small cal-close" type="button" data-r="close" aria-label="Close the book">Close</button>
       <div class="cal-rtitle"><b></b><span></span></div>
       <span class="cal-rpct" aria-live="polite"></span>
+      <button class="btn quiet small cal-listen" type="button" data-r="listen" aria-pressed="false" hidden>Listen</button>
       <button class="btn quiet small" type="button" data-r="contents" aria-expanded="false">Contents</button>
       <button class="btn quiet small" type="button" data-r="marks" aria-expanded="false">Marks</button>
       <button class="btn quiet small" type="button" data-r="type" aria-expanded="false" aria-label="Type and light">Aa</button>
@@ -265,6 +267,15 @@
     <div class="cal-panel" data-panel="contents" hidden><ol class="cal-toc"></ol></div>
     <div class="cal-panel" data-panel="marks" hidden><ul class="cal-rmarks"></ul></div>
     <article class="cal-text" lang="en"></article>
+    <div class="cal-voice" role="group" aria-label="Reading aloud" hidden>
+      <button type="button" data-v="back" aria-label="Back a paragraph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M19 6l-9 6 9 6z"/></svg></button>
+      <button type="button" data-v="play" class="cal-vplay" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+      <button type="button" data-v="on" aria-label="On a paragraph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M5 6l9 6-9 6z"/></svg></button>
+      <label>Pace<select data-v="rate"><option value="0.8">Slow</option><option value="1">Normal</option><option value="1.2">Brisk</option><option value="1.45">Fast</option></select></label>
+      <label class="cal-vwho">Voice<select data-v="voice"></select></label>
+      <label>Stop<select data-v="stop"><option value="">Never</option><option value="chapter">End of chapter</option><option value="15">In 15 min</option><option value="30">In 30 min</option><option value="60">In an hour</option></select></label>
+      <button type="button" data-v="end" aria-label="Stop reading aloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
     <div class="cal-sel" role="toolbar" aria-label="This passage" hidden>
       <button class="btn small" type="button" data-r="mark">Mark this passage</button>
       <button class="btn quiet small" type="button" data-r="note">Mark with a note</button>
@@ -314,6 +325,7 @@
     showMarksInText(); paintReaderMarks();
     S.set("last", { textId: id, at: new Date().toISOString() });
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    if (at && at.head) { const c = R.chapters(bl).find((x) => x.t === at.head); at = c ? { b: c.b, f: 0 } : null; }   /* a shelf opens a book at a chapter by its name */
     goTo(at || s.pos || { b: 0, f: 0 });
     if (markId) { const m = marks().find((x) => x.id === markId); if (m) flash(m.b); }
     rd.focus({ preventScroll: true });
@@ -321,6 +333,7 @@
   }
   function closeReader(fromHistory) {
     if (!reading) return;
+    hush();
     save(true);
     const id = reading.id;
     reading = null; rd.hidden = true; document.body.classList.remove("cal-reading"); select(null);
@@ -354,8 +367,13 @@
     if (!pos || !reading) return;
     const pr = R.progress(reading.bl, pos), ch = R.chapterAt(reading.bl, pos.b);
     rd.querySelector(".cal-rpct").textContent = `${Math.round(pr.pct)}%`;
-    rd.querySelector(".cal-rtitle span").textContent = ch ? ch.t : "";
+    rd.querySelector(".cal-rtitle span").textContent = ch && ch.t !== reading.s.title ? ch.t : reading.s.author || "";
     return { pos, pr, ch };
+  }
+  /* the words at a place, for the lectern's open page (stage.js) */
+  function placeWords(pos) {
+    let t = ""; for (let b = pos.b; b < reading.bl.length && t.length < 420; b++) { const x = reading.bl[b]; if (x.k === "h") { if (t) break; continue; } let s = x.t; if (b === pos.b && pos.f > 0.02) { const k = s.indexOf(". ", Math.floor(s.length * pos.f) - 80); s = k > 0 && k < s.length - 60 ? s.slice(k + 2) : s.slice(s.indexOf(" ", Math.floor(s.length * pos.f)) + 1); } t += (t ? " " : "") + s; }
+    return t.replace(/\s+/g, " ").slice(0, 440);
   }
   /* the place is saved as the reader moves (a moment after scrolling stops), on leaving the page and on closing */
   function save(now) {
@@ -366,7 +384,7 @@
       const st = status();
       if (!st) return;
       const at = new Date().toISOString();
-      S.update("shelf", reading.s.id, { pos: st.pos, pct: Math.round(st.pr.pct), minutesLeft: st.pr.minutesLeft, chapter: st.ch ? st.ch.t : "", readAt: at });
+      S.update("shelf", reading.s.id, { pos: st.pos, pct: Math.round(st.pr.pct), minutesLeft: st.pr.minutesLeft, chapter: st.ch ? st.ch.t : "", at: placeWords(st.pos), readAt: at });
       reading.s = shelfFor(reading.id) || reading.s;
     };
     if (now) run(); else reading.saveT = setTimeout(run, 450);
@@ -451,6 +469,7 @@
     if (r) {
       const a = r.dataset.r, p = prefs();
       if (a === "close") closeReader();
+      else if (a === "listen") { if (say.on) hush(); else listen(reading && reading.sel !== null ? reading.sel : undefined); }
       else if (a === "contents" || a === "marks" || a === "type") togglePanel(a);
       else if (a === "smaller") setPref("size", Math.max(14, p.size - 1));
       else if (a === "larger") setPref("size", Math.min(30, p.size + 1));
@@ -483,6 +502,44 @@
     if (e.key === "Enter" && e.target.matches(".cal-text [data-b]")) { select(Number(e.target.dataset.b)); }
   });
   window.addEventListener("popstate", () => { if (reading && location.hash !== "#read") closeReader(true); else route(); });
+
+  /* ---------- reading aloud (21 Dec 2026): the device's own voices, a sentence at a time ----------
+     Long paragraphs are spoken sentence by sentence (a browser cuts a long utterance off), the sentence being read is lit in the text,
+     the page follows it, and the place is kept as it goes. Pace and voice are remembered; the screen stays awake while it reads. */
+  const say = { on: false, paused: false, b: 0, k: 0, list: [], n: 0, until: 0, stop: "", lock: null };
+  const vbar = rd.querySelector(".cal-voice"), V = (k) => vbar.querySelector(`[data-v="${k}"]`);
+  const sentences = (t) => { const out = []; const re = /[^.!?;:\u2014]+(?:[.!?;:\u2014]+["'\u201d\u2019)\]]*\s*|$)/g; let m, from = 0, buf = ""; while ((m = re.exec(t)) && m[0]) { if (buf && (buf + m[0]).length > 210) { out.push([from, buf]); from += buf.length; buf = ""; } buf += m[0]; if (/[.!?]["'\u201d\u2019)\]]*\s*$/.test(buf) && buf.length > 40) { out.push([from, buf]); from += buf.length; buf = ""; } } if (buf.trim()) out.push([from, buf]); return out; };
+  function voices() { const l = speech ? speech.getVoices() : [], en = l.filter((v) => /^en/i.test(v.lang)); return (en.length ? en : l).sort((a, b) => Number(b.localService) - Number(a.localService) || Number(/en[-_]US/i.test(b.lang)) - Number(/en[-_]US/i.test(a.lang)) || a.name.localeCompare(b.name)); }
+  function paintVoices() { const l = voices(), sel = V("voice"), cur = prefs().voice; sel.replaceChildren(...l.map((v) => h("option", { value: v.voiceURI }, v.name.replace(/^(Google|Microsoft|Apple)\s+/, "").replace(/\s*\(.*\)$/, "").slice(0, 34) + (v.localService ? "" : " (needs a network)")))); if (cur && l.some((v) => v.voiceURI === cur)) sel.value = cur; vbar.querySelector(".cal-vwho").hidden = l.length < 2; rd.querySelector(".cal-listen").hidden = !speech; }
+  if (speech) { try { speech.addEventListener("voiceschanged", paintVoices); } catch (_) { /* older engines */ } }
+  function lit(b, from, len) {
+    article.querySelectorAll(".cal-say").forEach((n) => { if (Number(n.dataset.b) !== b) n.classList.remove("cal-say"); });
+    const n = article.querySelector(`[data-b="${b}"]`); if (!n) return; n.classList.add("cal-say");
+    if (window.CSS && CSS.highlights && n.firstChild && len) { const r = new Range(); try { r.setStart(n.firstChild, Math.min(from, n.firstChild.length)); r.setEnd(n.firstChild, Math.min(from + len, n.firstChild.length)); CSS.highlights.set("cal-voice", new Highlight(r)); const q = r.getBoundingClientRect(), top = rd.querySelector(".cal-rtop").getBoundingClientRect().bottom, low = innerHeight - vbar.offsetHeight - 14; if (q.top < top + 12 || q.bottom > low) rd.scrollBy({ top: q.top - top - 70, behavior: reduce() ? "auto" : "smooth" }); } catch (_) { /* the paragraph light is enough */ } }
+    else { const q = n.getBoundingClientRect(); if (q.top < 90 || q.top > innerHeight - vbar.offsetHeight - 60) n.scrollIntoView({ block: "center", behavior: reduce() ? "auto" : "smooth" }); }
+  }
+  function next() {
+    if (!say.on || say.paused || !reading) return;
+    if (say.until && Date.now() > say.until) return hush("That's the time you set.");
+    while (say.k >= say.list.length) { say.b++; say.k = 0; const x = reading.bl[say.b]; if (!x) return hush("That's the end of the book."); if (x.k === "h" && say.stop === "chapter") return hush("End of the chapter."); say.list = sentences(x.t); save(false); }
+    const [from, t] = say.list[say.k], u = new SpeechSynthesisUtterance(t.trim()), p = prefs(), v = voices().find((x) => x.voiceURI === (p.voice || "")) || voices()[0], n = ++say.n;
+    if (v) { u.voice = v; u.lang = v.lang; } u.rate = p.rate || 1; u.onend = () => { if (n !== say.n) return; say.k++; next(); }; u.onerror = (e) => { if (n !== say.n || e.error === "canceled" || e.error === "interrupted") return; hush(e.error === "network" ? "That voice needs a network. Pick another." : "This device couldn't read that aloud."); };
+    lit(say.b, from, t.length); speech.speak(u); say.u = u;                         // kept: some browsers drop an utterance nothing holds
+  }
+  async function awake(on) { try { if (on && navigator.wakeLock) say.lock = await navigator.wakeLock.request("screen"); else if (say.lock) { await say.lock.release(); say.lock = null; } } catch (_) { say.lock = null; } }
+  function paintVoice() { vbar.hidden = !say.on; rd.classList.toggle("cal-speaking", say.on); const b = rd.querySelector(".cal-listen"); b.setAttribute("aria-pressed", String(say.on)); b.textContent = say.on ? "Listening" : "Listen"; const pl = V("play"); pl.setAttribute("aria-label", say.paused ? "Go on reading" : "Pause"); pl.querySelector("path").setAttribute("d", say.paused ? "M8 5l11 7-11 7z" : "M8 5v14M16 5v14"); V("rate").value = String(prefs().rate || 1); }
+  function listen(b) {
+    if (!speech) { toast("This browser has no reading voice."); return; } if (!reading) return;
+    const pos = here() || { b: 0 }; say.b = b !== undefined ? b : pos.b; const x = reading.bl[say.b]; say.list = sentences(x ? x.t : ""); say.k = 0;
+    if (b === undefined && pos.f > 0.05 && x) { const c = pos.f * x.t.length; say.k = Math.max(0, say.list.findIndex(([f, t]) => f + t.length > c)); }
+    closePanels(); select(null); paintVoices(); say.on = true; say.paused = false; say.n++; speech.cancel(); paintVoice(); awake(true); next();
+  }
+  function hush(why) { if (!say.on) return; say.on = false; say.paused = false; say.n++; say.until = 0; say.stop = ""; V("stop").value = ""; speech.cancel(); paintVoice(); awake(false); article.querySelectorAll(".cal-say").forEach((n) => n.classList.remove("cal-say")); if (window.CSS && CSS.highlights) CSS.highlights.delete("cal-voice"); if (why) toast(why); }
+  function jump(d) { say.n++; speech.cancel(); let b = say.b; if (d < 0 && say.k > 0) b++; do { b += d; } while (reading.bl[b] && !reading.bl[b].t); say.b = Math.max(0, Math.min(reading.bl.length - 1, b)); say.k = 0; say.list = sentences(reading.bl[say.b].t); say.paused = false; paintVoice(); next(); save(false); }
+  vbar.addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (!b) return; e.stopPropagation(); const a = b.dataset.v; if (a === "end") hush(); else if (a === "back") jump(-1); else if (a === "on") jump(1); else if (a === "play") { say.paused = !say.paused; say.n++; speech.cancel(); paintVoice(); if (!say.paused) next(); } });
+  vbar.addEventListener("change", (e) => { const a = e.target.dataset.v, v = e.target.value, p = prefs(); if (a === "stop") { say.stop = v === "chapter" ? v : ""; say.until = Number(v) ? Date.now() + Number(v) * 6e4 : 0; return; } if (a === "rate") p.rate = Number(v); if (a === "voice") p.voice = v; S.set("prefs", p); if (say.on && !say.paused) { say.n++; speech.cancel(); next(); } });
+  window.addEventListener("pagehide", () => { if (speech && say.on) speech.cancel(); });
+  paintVoices();
 
   /* ---------- export and import (one file with the originals) ---------- */
   const b64 = (buf) => { let s = ""; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
@@ -537,6 +594,6 @@
     }
   } catch (_) { /* no referrer */ }
   window.addEventListener("storage", (e) => { if (e.key && e.key.startsWith("prometheus.calliope.") && !reading) paint(); if (e.key === "prometheus.athenaeum.shelf" && tab === "athenaeum") paint(); });
-  window.CALLIOPE = { openText, closeReader, here, get reading() { return reading; } };
+  window.CALLIOPE = { openText, closeReader, here, addFile, shelf, listen, hush, canSpeak: () => !!speech, has: (id) => getText(id).then((r) => !!(r && r.original)).catch(() => false), get reading() { return reading; }, get speaking() { return say; } };
   route();
 })();

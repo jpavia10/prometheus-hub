@@ -77,6 +77,7 @@
         canvas.__ac = cs.getPropertyValue("--accent").trim() || "#ff9d5c";
         canvas.__ac2 = cs.getPropertyValue("--accent-2").trim() || "#4de8ff";
       }
+      if (!o.bare) {
       /* subtle perspective instrument grid + corner reticles + telemetry scope label */
       g.save();
       g.strokeStyle = canvas.__ac2;
@@ -101,6 +102,7 @@
       g.stroke();
       ink.text(g, `STAGE · ${pillarSlug} · LIVE`, p + 8, p + 8, { size: 9, weight: 600, color: canvas.__ac2, alpha: 0.45, spacing: 1.4 });
       g.restore();
+      }
 
       if (S.data != null) try { o.draw(g, S, ink); } catch (e) { console.error("[stage]", e); }
       for (let i = ripples.length - 1; i >= 0; i--) {
@@ -117,7 +119,7 @@
         g.stroke();
         g.restore();
       }
-      if (S.ptr && S.ptr.on) {
+      if (S.ptr && S.ptr.on && !o.bare) {
         g.save();
         g.strokeStyle = canvas.__ac2;
         g.globalAlpha = 0.28;
@@ -169,11 +171,17 @@
       reads.replaceChildren(...list.map((r) => { const b = PK.h("b", null, String(r.v)); tween(b, before.has(r.k) ? before.get(r.k) : null, String(r.v)); return PK.h("div.pk-read" + (r.tone ? "." + r.tone : ""), null, b, PK.h("span", null, r.k)); })); };
     const refresh = () => { try { S.data = o.data ? o.data(S) : null; } catch (e) { console.error("[stage data]", e); S.data = null; } paintReads(); dirty = true; if (STILL) frame(); };
     const at = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    canvas.addEventListener("pointermove", (e) => { [S.ptr.x, S.ptr.y] = at(e); S.ptr.on = true; if (STILL) frame(); });
-    canvas.addEventListener("pointerleave", () => { S.ptr.on = false; S.ptr.down = false; });
-    canvas.addEventListener("pointerdown", (e) => { [S.ptr.x, S.ptr.y] = at(e); S.ptr.on = true; S.ptr.down = true; if (!STILL) ripples.push({ x: S.ptr.x, y: S.ptr.y, t: 0 }); if (o.press) o.press(S.ptr.x, S.ptr.y, S); });
-    canvas.addEventListener("pointerup", (e) => { S.ptr.down = false; const [x, y] = at(e); if (o.tap) { o.tap(x, y, S); refresh(); } });
-    if (o.tap || o.press) { canvas.removeAttribute("aria-hidden"); canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", o.label || "Signature view"); canvas.style.cursor = "pointer"; }
+    /* A scene (kit/place.js) can be taken hold of: grab(x, y) answers whether something is under the finger, and while it is held the
+       page doesn't scroll. drag(x, y, dx, dy) follows it, release(x, y) lets go; a tap is a press that didn't travel. */
+    let from = null, held = false, moved = 0;
+    if (o.grab) canvas.addEventListener("touchstart", (e) => { const t = e.touches[0], r = canvas.getBoundingClientRect(); if (e.touches.length === 1 && o.grab(t.clientX - r.left, t.clientY - r.top, S) === true) e.preventDefault(); }, { passive: false });
+    canvas.addEventListener("pointermove", (e) => { const px = S.ptr.x, py = S.ptr.y; [S.ptr.x, S.ptr.y] = at(e); S.ptr.on = true; if (from) { moved = Math.max(moved, Math.hypot(S.ptr.x - from[0], S.ptr.y - from[1])); if (o.drag) { o.drag(S.ptr.x, S.ptr.y, S.ptr.x - px, S.ptr.y - py, S, held); dirty = true; } } else if (o.hover) o.hover(S.ptr.x, S.ptr.y, S); if (STILL) frame(); });
+    const letGo = () => { if (from && o.release) { o.release(S.ptr.x, S.ptr.y, S, moved); dirty = true; if (STILL) frame(); } from = null; held = false; S.ptr.down = false; };
+    canvas.addEventListener("pointercancel", letGo);
+    canvas.addEventListener("pointerleave", () => { S.ptr.on = false; if (!from) S.ptr.down = false; });
+    canvas.addEventListener("pointerdown", (e) => { [S.ptr.x, S.ptr.y] = at(e); S.ptr.on = true; S.ptr.down = true; from = [S.ptr.x, S.ptr.y]; moved = 0; held = !!(o.grab && o.grab(S.ptr.x, S.ptr.y, S)); if (o.drag || o.release) try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* a synthetic pointer */ } if (!STILL && !o.bare) ripples.push({ x: S.ptr.x, y: S.ptr.y, t: 0 }); if (o.press) o.press(S.ptr.x, S.ptr.y, S); });
+    canvas.addEventListener("pointerup", (e) => { const [x, y] = at(e), far = moved; S.ptr.x = x; S.ptr.y = y; letGo(); if (o.tap && (!o.drag || far < 9)) { o.tap(x, y, S); refresh(); } });
+    if (o.tap || o.press || o.drag) { canvas.removeAttribute("aria-hidden"); canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", o.label || "Signature view"); canvas.style.cursor = "pointer"; }
     const wake = () => { if (!raf && seen && !document.hidden && (!STILL || dirty)) raf = requestAnimationFrame(loop); };
     if ("IntersectionObserver" in window) new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; wake(); }, { rootMargin: "60px" }).observe(sec);
     document.addEventListener("visibilitychange", wake);

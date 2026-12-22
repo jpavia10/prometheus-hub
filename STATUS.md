@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 21 Dec 2026 · [Places](docs/architecture/PLACE.md): Calliope opens on its painting with a working book on the lectern, seventeen classics and reading aloud. Proof PLACE-1 turns a page by touch, opens the book and finds the same line after a reload. The voice is the device's own, so how it sounds, and whether it goes on with the screen locked, is not checked here. The other twelve follow.
+
 > 21 Dec 2026 · [The Fort](pillars/mythos/fort/README.md) opens from Mythos and from the Mythos room in the city. Walls join on the diagonal and bend; stairs climb from wall to wall. Proof FORT-1 builds by touch, closes the page and finds every piece again. Joseph's changes reach the shared world by a change file he sends; nothing syncs by itself. Joseph reports it runs well on his Galaxy; no frame rate is recorded.
 
 > 21 Dec 2026 · [Camera and Back checks](tools/review/painted/README.md) cover the exterior pullback, the switch to 8K and browser history. Foundry’s readiness simulator now mounts. The unrelated optional panel error remains on 23 other app pages. Physical Galaxy timing remains open.

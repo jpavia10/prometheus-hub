@@ -363,6 +363,10 @@
   if (bar && at >= 0 && parts[at + 1] && !embedded && !bar.querySelector(".compass")) {
     const here = parts[at + 1];
     const seats = [["kairos", "Kairos"], ["apollo", "Apollo"], ["piano", "Piano"], ["hermes", "Hermes"], ["argus", "Argus"], ["selling", "Marketplace"], ["icarus", "Icarus"], ["garage", "Garage"], ["odyssey", "Odyssey"], ["bastion", "Bastion"], ["records", "Records"], ["athenaeum", "Athenaeum"], ["privacy", "Privacy"], ["hearth", "Hearth"], ["games", "Games"], ["forge", "Forge"], ["foundry", "Foundry"], ["observatory", "Observatory"], ["kin", "Kin"], ["sylade", "Sylade"], ["aether", "Aether"], ["polis", "Polis"], ["mythos", "Mythos"], ["continuity", "Continuity"], ["atlas", "Atlas"], ["aegis", "Aegis"], ["quartermaster", "Quartermaster"]];
+    /* The thirteen places (21 Dec 2026) are their own round, by the plain name of what each is for: they were in no list, so both
+       neighbours said "Desk". */
+    const places = [["calliope", "Reading"], ["orpheus", "Music"], ["dionysia", "Cinema"], ["aesthetica", "Gallery"], ["iris", "Atelier"], ["academia", "Learning"], ["archimedes", "Science"], ["daedalus", "Technology"], ["ambrosia", "Kitchen"], ["demeter", "Garden"], ["artemis", "Animals"], ["chronicle", "Life story"], ["elysium", "Retreat"]];
+    const pi = places.findIndex(([id]) => id === here);
     const idx = seats.findIndex(([id]) => id === here);
     const link = (id, name, current) => h("a", Object.assign({ href: id ? "../" + id + "/" : "../../#/" }, current ? { "aria-current": "page" } : {}), name);
     const step = (seat, dir) => {
@@ -377,8 +381,8 @@
         "aria-keyshortcuts": keys
       }, h("span.compass-go", { "aria-hidden": "true" }, dir < 0 ? "‹" : "›"), h("span.compass-name", null, name));
     };
-    const prev = idx > 0 ? seats[idx - 1] : null;
-    const next = idx >= 0 && idx < seats.length - 1 ? seats[idx + 1] : null;
+    const prev = pi >= 0 ? places[(pi + places.length - 1) % places.length] : idx > 0 ? seats[idx - 1] : null;
+    const next = pi >= 0 ? places[(pi + 1) % places.length] : idx >= 0 && idx < seats.length - 1 ? seats[idx + 1] : null;
     const track = h("div.compass-track", null,
       link("", "Desk", false),
       ...seats.map(([id, name]) => link(id, name, id === here)));
@@ -960,7 +964,7 @@
     { name: "Continuity · Sovereign Vault", sub: "AES-256-GCM encrypted emergency continuity box", href: "../continuity/", k: "crypto encrypt vault emergency" },
     { name: "Atlas · Work & Pay", sub: "Paydays, pay stubs, time off & work dates", href: "../atlas/", k: "work pay payday paycheck stub salary pto vacation" },
     { name: "Aegis · Insurance & Cover", sub: "Policies, premiums, renewals, claims & warranties", href: "../aegis/", k: "insurance policy premium deductible claim warranty cover" },
-    { name: "Calliope · Reading Room", sub: "Your own texts, marked passages and the line you left", href: "../calliope/", k: "calliope reading read book books text bookmark passage library" },
+    { name: "Calliope · Reading Room", sub: "Seventeen classics and your own texts, to read or hear", href: "../calliope/", k: "calliope reading read listen audiobook aloud classics frankenstein odyssey fables bedtime book books text bookmark passage library" },
     { name: "Iris · Atelier", sub: "Compare versions with a wipe, provenance and decisions", href: "../iris/", k: "iris atelier compare version versions image render wipe provenance decision approve" },
     { name: "Academia · Practice", sub: "Practise from cited passages; resume missed words", href: "../academia/", k: "academia practice practise study recall exercise lesson learn quiz memorise missed passage" },
     { name: "Archimedes · Workshop", sub: "Working models: the screw and the balance; record and compare trials", href: "../archimedes/", k: "archimedes workshop experiment model physics screw water pump flow lever balance torque pivot fulcrum trial compare measure" },
