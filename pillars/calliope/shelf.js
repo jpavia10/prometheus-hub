@@ -55,7 +55,7 @@
     const b = byId.get(id); if (!b || busy) return; let s = kept(id);
     if (!s || !(await C.has(s.textId))) {
       busy = id; if (PL) PL.refresh();
-      try { const r = await fetch("library/" + b.file); if (!r.ok) throw Error(String(r.status)); s = await C.addFile(b.file, "text/markdown", await r.arrayBuffer(), { lib: b.id, author: b.author }); }
+      try { const r = await fetch("library/" + b.file, { priority: "high" }); if (!r.ok) throw Error(String(r.status)); s = await C.addFile(b.file, "text/markdown", await r.arrayBuffer(), { lib: b.id, author: b.author }); }
       catch (_) { PK.toast(navigator.onLine ? `${b.title.split(";")[0]} didn't arrive. Try again.` : "You're offline, and this book hasn't been opened here yet."); s = null; }
       busy = null; if (PL) PL.refresh(); if (!s) return;
     }

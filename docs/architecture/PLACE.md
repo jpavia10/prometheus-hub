@@ -27,4 +27,4 @@ A scene costs under about 6 ms a frame on a phone; draw static parts once to an 
 must show a complete, good-looking picture and still answer a tap.
 
 **Page.** Parts in this order, so nothing jumps as it loads: hero, the `data-stage-slot` section, `data-place-now`, `data-place-shelves`,
-`<main id="app">`. Scripts: kit, bus, stage, place, then the pillar's own. `proofs/unit/stage-slot.test.mjs` checks it.
+`<main id="app">`. The inline `html,body{background:#05070e}` stays (dark before any stylesheet, TRANS-1). Scripts: kit, bus, stage, place, then the pillar's own. `proofs/unit/stage-slot.test.mjs` checks it.
