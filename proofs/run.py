@@ -1275,6 +1275,8 @@ with sync_playwright() as p:
     pw7.add_init_script(MARKS_JS); pw7.goto(WORKFLOW_URL + "pillars/garage/#rec=" + ref.replace("/", "%2F"), wait_until="load")
     try: pw7.wait_for_function("(ref) => (window.__marks || []).includes(ref)", arg=ref, timeout=8000)
     except Exception: pass                                                    # reported below as hit False
+    try: pw7.wait_for_function("""(ref) => { const n = [...document.querySelectorAll('[data-rec]')].find((x) => x.dataset.rec === ref); if (!n) return false; const r = n.getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }""", arg=ref, timeout=5000)      # a painting and its shelves can still be arriving above the row; the shell brings it back (22 Dec 2026)
+    except Exception: pass                                                    # reported below as visible False
     wr["deep"] = pw7.evaluate("""(ref) => { const n = [...document.querySelectorAll('[data-rec]')].find((x) => x.dataset.rec === ref); if (!n) return null;
         const r = n.getBoundingClientRect(); const panel = n.closest('.glass');
         return { hit: (window.__marks || []).includes(ref), visible: r.top >= 0 && r.bottom <= innerHeight && r.height > 0, vehicle: JSON.parse(localStorage.getItem('prometheus.garage.activeVehicle')),
@@ -1417,6 +1419,8 @@ with sync_playwright() as p:
     pw8.goto("about:blank"); pw8.add_init_script(MARKS_JS); pw8.goto(WORKFLOW_URL + "pillars/hearth/#rec=" + AREF.replace("/", "%2F"), wait_until="load")
     try: pw8.wait_for_function("(ref) => (window.__marks || []).includes(ref)", arg=AREF, timeout=8000)
     except Exception: pass
+    try: pw8.wait_for_function("""(ref) => { const n = [...document.querySelectorAll('[data-rec]')].find((x) => x.dataset.rec === ref); if (!n) return false; const r = n.getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }""", arg=AREF, timeout=5000)
+    except Exception: pass                                                    # as in WORKFLOW-C: reported below as visible False
     wb["deep"] = pw8.evaluate("(ref) => { const n = [...document.querySelectorAll('[data-rec]')].find((x) => x.dataset.rec === ref); if (!n) return null; const r = n.getBoundingClientRect(); return { hit: (window.__marks || []).includes(ref), visible: r.top >= 0 && r.bottom <= innerHeight && r.height > 0 }; }", AREF)
     wb["errors"] = errs8[:3]
     cw8.close()
@@ -1588,7 +1592,7 @@ with sync_playwright() as p:
     try:
         FORT = WORKFLOW_URL + "pillars/mythos/fort/?keep=1&hour=15.6"
         MINE = "() => window.__fort.W.towns.joseph.map((x) => [x.type, x.x, x.y, x.level, x.rotation].join()).sort()"
-        pf.goto(WORKFLOW_URL + "pillars/mythos/", wait_until="load"); ft["door"] = pf.evaluate("() => { const a = document.querySelector('a.my-fort'); return a ? a.getAttribute('href') : null; }")
+        pf.goto(WORKFLOW_URL + "pillars/mythos/", wait_until="load"); ft["door"] = pf.evaluate("() => { const a = document.querySelector('a.my-fort[href="fort/"]'); return a ? a.getAttribute('href') : null; }")
         pf.goto(WORKFLOW_URL + "pillars/mythos/#fort", wait_until="load"); pf.wait_for_url("**/mythos/fort/**", timeout=15000); ft["hash"] = "/mythos/fort/" in pf.url
         pf.close(); pf = cf.new_page(); fort_page(pf)
         pf.goto(FORT, wait_until="load"); pf.wait_for_function("window.__fortReady === true", timeout=90000); pf.wait_for_timeout(500)

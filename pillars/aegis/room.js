@@ -61,7 +61,7 @@
           a0 = a1 + gap;
         });
         pill(g, S, c[0], c[1] + r * 1.3, `${X.list.length} polic${X.list.length === 1 ? "y" : "ies"} · ${usd(X.R.month, 2)} a month`, "#cdeee8");
-      }
+      } else pill(g, S, c[0], c[1] + r * 1.3, "No policies on it yet", "#cdeee8");
       /* the lamps: one per policy, pulsing as a renewal nears */
       X.list.slice(0, LAMPS.length).forEach((x, i) => {
         const q = scr(S, LAMPS[i]), soon = x.r && x.r.days <= 30, on = sel === x.p.id, rr = Math.max(10, (soon ? 34 : 24) * k) * (S.still ? 1 : soon ? 0.75 + 0.25 * Math.sin(t * 3 + i) : 0.92 + 0.08 * Math.sin(t + i));
