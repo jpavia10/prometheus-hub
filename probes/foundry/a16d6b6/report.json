@@ -1,0 +1,591 @@
+{
+ "pillar": "foundry",
+ "taken": "2026-12-22T11:21:09Z",
+ "sets": {
+  "before": {
+   "commit": "ede835813717fb32f1eee59f66a08c6331435078",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.27,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Foundry"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Foundry \u00b7 inventions, built"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "On the drawing board"
+       ],
+       [
+        "span.pk-cp-kicker",
+        11,
+        "Prototype readiness simulator"
+       ],
+       [
+        "button.pk-cp-pill",
+        11.5,
+        "Turn Drafting Sheet \u25b8"
+       ],
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Readiness level"
+       ],
+       [
+        "span.table-of",
+        12,
+        "1 of 11"
+       ],
+       [
+        "span.sheet-dwg",
+        11.5,
+        "DWG-01"
+       ],
+       [
+        "span.sheet-stamp",
+        10.5,
+        "CONCEPT"
+       ],
+       [
+        "span.dim",
+        12.5,
+        "The drawing is Claude's concept sketch f"
+       ],
+       [
+        "span.spec-k",
+        10.5,
+        "The idea, in your words"
+       ],
+       [
+        "button.btn.small",
+        12.5,
+        "Start the build"
+       ],
+       [
+        "a.btn.quiet",
+        12.5,
+        "The idea in Athenaeum"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "The honest count"
+       ],
+       [
+        "span.plate-k",
+        11,
+        "Shipped"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Expor"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Forge"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 2937
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.2,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Foundry"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Foundry \u00b7 inventions, built"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "On the drawing board"
+       ],
+       [
+        "span.pk-cp-kicker",
+        11,
+        "Prototype readiness simulator"
+       ],
+       [
+        "button.pk-cp-pill",
+        11.5,
+        "Turn Drafting Sheet \u25b8"
+       ],
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Readiness level"
+       ],
+       [
+        "span.table-of",
+        12,
+        "1 of 11"
+       ],
+       [
+        "span.sheet-dwg",
+        11.5,
+        "DWG-01"
+       ],
+       [
+        "span.sheet-stamp",
+        10.5,
+        "CONCEPT"
+       ],
+       [
+        "span.dim",
+        12.5,
+        "The drawing is Claude's concept sketch f"
+       ],
+       [
+        "span.spec-k",
+        10.5,
+        "The idea, in your words"
+       ],
+       [
+        "button.btn.small",
+        12.5,
+        "Start the build"
+       ],
+       [
+        "a.btn.quiet",
+        12.5,
+        "The idea in Athenaeum"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "The honest count"
+       ],
+       [
+        "span.plate-k",
+        11,
+        "Shipped"
+       ],
+       [
+        "span.bench-stamp",
+        12,
+        "Bench clear"
+       ],
+       [
+        "span.wall-group-name",
+        12.5,
+        "Earth & field systems"
+       ],
+       [
+        "span.wall-group-n",
+        11,
+        "4 sheets"
+       ],
+       [
+        "button.btn.quiet",
+        12.5,
+        "Start the build"
+       ],
+       [
+        "span.wall-meta",
+        10.5,
+        "CONCEPT \u00b7 conveyor \u00b7 mining \u00b7 emergency "
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "What it is"
+       ],
+       [
+        "label.f",
+        10.5,
+        "Build / Experiment"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Expor"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Forge"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "button.pk-cp-pill",
+        133,
+        30,
+        "Turn Drafting Sheet \u25b8"
+       ],
+       [
+        "input.pk-cp-range",
+        1061,
+        40,
+        "Simulate Technology Readiness "
+       ],
+       [
+        "button.btn.quiet",
+        44,
+        34,
+        "\u2039"
+       ],
+       [
+        "button.btn.small",
+        108,
+        34,
+        "Start the build"
+       ],
+       [
+        "a.btn.quiet",
+        159,
+        34,
+        "The idea in Athenaeum"
+       ],
+       [
+        "button#pk-tab-0.tab",
+        114,
+        40,
+        "Honest count"
+       ],
+       [
+        "button#pk-tab-1.tab",
+        115,
+        40,
+        "On the bench"
+       ],
+       [
+        "button#pk-tab-2.tab",
+        60,
+        40,
+        "Wall"
+       ],
+       [
+        "button#pk-tab-3.tab",
+        151,
+        40,
+        "Start from scratch"
+       ],
+       [
+        "button#pk-tab-4.tab",
+        182,
+        40,
+        "Stage-Gate Exit Crite\u2026"
+       ],
+       [
+        "button#pk-tab-5.tab",
+        167,
+        40,
+        "For each of the 11 in\u2026"
+       ],
+       [
+        "button#pk-tab-6.tab",
+        181,
+        40,
+        "Price and stock today\u2026"
+       ],
+       [
+        "button#pk-tab-7.tab",
+        180,
+        40,
+        "US provisional patent\u2026"
+       ],
+       [
+        "button#pk-tab-8.tab",
+        170,
+        40,
+        "What it takes to sell\u2026"
+       ],
+       [
+        "button#pk-tab-9.tab",
+        188,
+        40,
+        "Power budget for each\u2026"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "button.wall-pick",
+        1042,
+        37,
+        "DWG-01Modular self-expanding c"
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 13392
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "a16d6b657092a96aa6a86e980741ceccc632cd86",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-sheet.png",
+      "phone-05-started.png"
+     ],
+     "errors": [],
+     "load_s": 0.33,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3540
+     },
+     "start": {
+      "focus": 0,
+      "n": 11,
+      "card": {
+       "kicker": "On the drafting table \u00b7 01 of 11",
+       "title": "Modular self-expanding conveyor system on trailers",
+       "go": "Start the build"
+      }
+     },
+     "turned": {
+      "focus": 1,
+      "card": {
+       "kicker": "On the drafting table \u00b7 02 of 11",
+       "title": "Automated ocean-cleanup freighter with drone collectors",
+       "go": "Start the build"
+      }
+     },
+     "started": {
+      "projects": 1,
+      "card": {
+       "kicker": "On the bench \u00b7 Research",
+       "title": "Automated ocean-cleanup freighter with drone collectors",
+       "go": "On to Design"
+      }
+     },
+     "undone": 0,
+     "result": "started and taken back"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-sheet.png",
+      "desktop-05-started.png"
+     ],
+     "errors": [],
+     "load_s": 0.3,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        941,
+        40,
+        "Simulate Technology Readiness "
+       ]
+      ],
+      "wide": 1440,
+      "high": 14608
+     },
+     "start": {
+      "focus": 0,
+      "n": 11,
+      "card": {
+       "kicker": "On the drafting table \u00b7 01 of 11",
+       "title": "Modular self-expanding conveyor system on trailers",
+       "go": "Start the build"
+      }
+     },
+     "turned": {
+      "focus": 1,
+      "card": {
+       "kicker": "On the drafting table \u00b7 02 of 11",
+       "title": "Automated ocean-cleanup freighter with drone collectors",
+       "go": "Start the build"
+      }
+     },
+     "started": {
+      "projects": 1,
+      "card": {
+       "kicker": "On the bench \u00b7 Research",
+       "title": "Automated ocean-cleanup freighter with drone collectors",
+       "go": "On to Design"
+      }
+     },
+     "undone": 0,
+     "result": "started and taken back"
+    }
+   ]
+  }
+ }
+}
