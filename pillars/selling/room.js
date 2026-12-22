@@ -41,6 +41,7 @@
   function stamp(it) {
     const b = A.blockerOf(it);
     if (it.stage === "sold") return { word: it.shipBy ? "Ship by " + nice(it.shipBy) : "Sold", tone: "gold" };
+    if (it.stage === "shipped") return { word: "Shipped · payout to come", tone: "teal" };
     if (it.stage === "listed") { const d = A.listedFor(it); return { word: d >= 7 ? `Listed ${d} days` : d === 0 ? "Listed today" : `Listed ${d} day${d === 1 ? "" : "s"}`, tone: d >= 7 ? "amber" : "teal" }; }
     if (b) return { word: b.state === "parked" ? "Parked" : "On hold", tone: "red" };
     return { word: "To list", tone: "kraft" };
@@ -152,7 +153,7 @@
     closeStep(); A.paint();
     last = { id: rec.before.id, title, sub, rec };
     choose(rec.before.id);
-    toast(title, 9000, () => undo(rec));
+    /* the card under the painting says what changed and carries Undo; no second Undo in a toast to linger over the next step */
     window.scrollTo({ top: 0, behavior: PL && PL.scene && PL.scene.S && PL.scene.S.still ? "auto" : "smooth" });
   }
   const oneTap = (p, title, sub) => p.then((rec) => done(rec, title, typeof sub === "function" ? sub(rec) : sub)).catch((e) => toast(e.message));
@@ -190,7 +191,7 @@
     showStep(`To list · ${money(it.price)}`, `List ${A.cleanTitle(it)}`, [
       fieldOf("Your listing text: fill in the brackets, then copy it", text),
       copy,
-      h("p.ag-note", null, "Once it's up on Facebook Marketplace, tell the room."),
+      h("p.ag-note", null, "Once it's up on Facebook Marketplace, tap It's listed."),
     ], "It's listed", () => A.list(it).then((rec) => done(rec, `Listed: ${A.cleanTitle(it)}`, `Up today at ${money(it.price)}. The room counts the days.`)));
   }
   function soldStep(it) {
