@@ -756,10 +756,11 @@ with sync_playwright() as p:
         p8.close()
     book = {}
     try:
-        p8 = c8.new_page(); p8.goto(f"{URL}pillars/calliope/", wait_until="load"); p8.wait_for_selector(".place-go"); p8.wait_for_timeout(1200)
+        # texts are fingerprinted with crypto.subtle, which a browser only gives a secure address: CI's prometheus.test is not one, 127.0.0.1 (the same server) is
+        p8 = c8.new_page(); p8.goto(URL.replace("//prometheus.test:", "//127.0.0.1:") + "pillars/calliope/", wait_until="load"); p8.wait_for_selector(".place-go"); p8.wait_for_timeout(1200)
         book["first"] = p8.inner_text(".place-title"); cd = c8.new_cdp_session(p8); tch = lambda k, x=0, y=0: cd.send("Input.dispatchTouchEvent", {"type": k, "touchPoints": [] if k == "touchEnd" else [{"x": x, "y": y}]})
         tch("touchStart", 300, 330); [(tch("touchMove", 300 - i * 14, 330), p8.wait_for_timeout(16)) for i in range(1, 16)]; tch("touchEnd"); p8.wait_for_function("(t) => document.querySelector('.place-title').textContent !== t", arg=book["first"], timeout=8000)
-        book["turned"] = p8.inner_text(".place-title"); book["scrolled"] = p8.evaluate("scrollY"); p8.tap(".place-go"); p8.wait_for_selector(".cal-reader:not([hidden]) .cal-p", timeout=90000); p8.wait_for_timeout(500)   # on a first visit the book queues behind the worker's own first downloads
+        book["turned"] = p8.inner_text(".place-title"); book["scrolled"] = p8.evaluate("scrollY"); p8.tap(".place-go"); p8.wait_for_selector(".cal-reader:not([hidden]) .cal-p", timeout=45000); p8.wait_for_timeout(500)
         book["paragraphs"] = p8.locator(".cal-reader .cal-p").count(); p8.evaluate("document.querySelector('.cal-reader').scrollTo(0, 9000)"); p8.wait_for_timeout(900); at0 = p8.evaluate("CALLIOPE.here().b"); p8.reload(wait_until="load"); p8.wait_for_timeout(1200)
         if p8.locator(".cal-reader:not([hidden])").count() == 0: p8.tap(".place-go")
         p8.wait_for_selector(".cal-reader:not([hidden]) .cal-p", timeout=20000); p8.wait_for_timeout(700); book["kept"] = [at0, p8.evaluate("CALLIOPE.here().b")]
