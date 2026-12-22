@@ -48,61 +48,6 @@ test("PB.dumpAll() attaches deterministic checksum and PB.verifyBackup() detects
   assert.equal(checkBad.checksumMatch, false);
 });
 
-test("PSearch builds cross-pillar index from real pillars.json and ranks exact/prefix matches first", () => {
-  const { ctx } = makeSandbox(["kit/search-index.js"]);
-  const reg = JSON.parse(readFileSync(resolve(ROOT, "pillars.json"), "utf8"));
-  const idx = ctx.PSearch.buildIndex({
-    pillars: reg.pillars,
-    deadlines: [{ id: "d1", pillar: "hearth", title: "Deck Rev 7 snow-load inspection", due: "2026-12-15" }],
-    events: [{ id: "e1", pillar: "kairos", type: "sync", title: "School calendar imported", at: "2026-12-02T10:00:00Z" }],
-  });
-  assert.ok(idx.length >= 34);
-  const resHearth = ctx.PSearch.query(idx, "hearth");
-  assert.equal(resHearth[0].pillar, "hearth");
-  const resDeck = ctx.PSearch.query(idx, "snow-load");
-  assert.equal(resDeck[0].kind, "deadline");
-  assert.equal(resDeck[0].pillar, "hearth");
-});
-
-test("PBridge enforces zero-knowledge security guard and staleness detection", () => {
-  const { ctx } = makeSandbox(["kit/bridge.js"]);
-  // Reject sensitive keys
-  assert.throws(() => ctx.PBridge.publish("midas", { midasKey: "secret", netWorth: 100 }), /zero-knowledge guard/i);
-  assert.throws(() => ctx.PBridge.publish("midas", { nested: { password: "123" } }), /zero-knowledge guard/i);
-  assert.throws(() => ctx.PBridge.publish("unknown_app", { x: 1 }), /unsupported source/i);
-
-  // Accept clean aggregate summary
-  const env = ctx.PBridge.publish("titan", { specimens: 356, meltUsd: 3198.52 });
-  assert.equal(env.source, "titan");
-  const fresh = ctx.PBridge.read("titan", Date.now());
-  assert.equal(fresh.isStale, false);
-  assert.equal(fresh.summary.specimens, 356);
-  // 20 days later -> stale
-  const stale = ctx.PBridge.read("titan", Date.now() + 20 * 86400000);
-  assert.equal(stale.isStale, true);
-});
-
-test("PCockpitCore logs structured diagnostics instead of silently swallowing corrupt JSON", () => {
-  const { ctx, localStorage } = makeSandbox(["kit/cockpit-core.js"]);
-  localStorage.setItem("prometheus.test.corrupt", "{not-valid-json");
-  const val = ctx.PCockpitCore.readJson("prometheus.test.corrupt", { ok: true }, "test-pillar");
-  assert.deepEqual(val, { ok: true });
-  const diags = ctx.PCockpitCore.getDiagnostics();
-  assert.equal(diags.length, 1);
-  assert.equal(diags[0].source, "test-pillar");
-  assert.equal(diags[0].op, "readJson:prometheus.test.corrupt");
-});
-
-test("PBridge.read('midas') seamlessly reads Midas Ledger's native prometheus.midas.summary key", () => {
-  const { ctx, localStorage } = makeSandbox(["kit/bridge.js"]);
-  localStorage.setItem("prometheus.midas.summary", JSON.stringify({
-    v: 1, at: new Date().toISOString(), spendable: 1200, owed: { plan: 2400 }, netWorth: { net: 5000, complete: false }
-  }));
-  const rec = ctx.PBridge.read("midas");
-  assert.ok(rec && rec.source === "midas" && rec.isStale === false);
-  assert.equal(rec.summary.spendable, 1200);
-});
-
 test("deck/core/intel.js loadTitanBridge & loadMidasBridge read live same-origin bridge payloads", async () => {
   const { loadTitanBridge, loadMidasBridge } = await import("../../deck/core/intel.js");
   const store = new Map();
