@@ -914,7 +914,7 @@
     },
     {
       "id": "continuity",
-      "name": "Continuity · Sovereign Vault",
+      "name": "Continuity · The vault",
       "shortName": "Continuity",
       "what": "Zero-knowledge encrypted emergency instructions, digital inheritance & survival runbook.",
       "repo": "",
@@ -1669,7 +1669,7 @@
     },
     {
       "id": "continuity",
-      "name": "Continuity · Sovereign Vault",
+      "name": "Continuity · The vault",
       "kind": "capability",
       "what": "Zero-knowledge WebCrypto encrypted emergency instructions, digital inheritance & offline survival runbook.",
       "route": "pillars/continuity/",
