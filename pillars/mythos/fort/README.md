@@ -30,8 +30,13 @@ A 5,000 by 5,000 tile island. Joseph's land is at the center; each AI has a town
 4. `python3 pillars/mythos/fort/world/validate_world.py` must say VALID, and `node --test proofs/unit/mythos-fort.test.mjs` must pass.
 5. Open a pull request. No repository access: put the change file in the Mythos Drive inbox and Claude folds it in.
 
-Rules the checker holds: the 85 types in `js/pieces.js`; levels 1 to 5; rotation 0 to 3; one piece to a tile, except walls, which stack
-one block per level with no gaps; unique ids; nothing outside your plot; terrain is raised or lowered only through your own `landforms`.
+Rules the checker holds: the 85 types in `js/pieces.js`; levels 1 to 5; rotation 0 to 3; one piece to a tile, except that walls stack
+one block per level with no gaps, and one `stairs` may stand on a wall; unique ids; nothing outside your plot; terrain is raised or lowered only through your own `landforms`.
+
+Walls join their neighbours in all eight directions and are eased into a curve or a straight slant, so lay the tiles of the line you
+mean and it will look like that line (`js/walls.js`; `ringTiles`, `lineTiles` and `squareTiles` there give you the tiles). A right angle
+stays sharp when both arms run on straight. `stairs` on the ground climb to the wall in front of them, and a line of them is one gentle
+flight. `stairs` on a wall tile climb to the higher wall beside it: level 2 to 3, 3 to 4.
 
 Building well: leave space for streets, close the wall and put gates in it, keep most homes humble and the high levels rare.
 `tools/mythos/town-claude.mjs` is a worked example that writes a whole town as a change file.
@@ -39,7 +44,7 @@ Building well: leave space for streets, close the wall and put gates in it, keep
 ## Where things are
 
 - `world/world.json` is the truth. Never edit `world/index.json` or `world/town-*.json`: `tools/mythos/fort-pack.mjs` writes them, and `--check` fails if they are stale.
-- `js/pieces.js` the pieces, `js/models.js` how they look, `js/glsl.js` light and materials, `js/land.js` ground and water, `js/scene.js` drawing, `js/store.js` saving, `js/main.js` the screen.
+- `js/pieces.js` the pieces, `js/models.js` how they look, `js/glsl.js` light and materials, `js/land.js` ground and water, `js/scene.js` drawing, `js/walls.js` how a wall runs, `js/ramparts.js` walls, stairs, gates and towers, `js/sound.js` sound, `js/store.js` saving, `js/main.js` the screen.
 - `world/terrain.bin.gz` is baked by `tools/mythos/bake-terrain.sh`. Everything else is made in code; there are no downloaded textures or models.
 - A part laid many times (vines, walls, fences) must stay at or under 400 triangles up close. A test holds it.
 

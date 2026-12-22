@@ -1520,7 +1520,17 @@ with sync_playwright() as p:
         qa, qb = at(fx - 2, fy - 3), at(fx + 4, fy - 3)
         pf.evaluate("""([A, B]) => { const v = document.getElementById('view'); v.setPointerCapture = () => {}; const f = (t, x, y) => v.dispatchEvent(new PointerEvent(t, { pointerId: 7, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, bubbles: true, button: 0 }));
           f('pointerdown', A[0], A[1]); for (let i = 1; i <= 14; i++) f('pointermove', A[0] + (B[0] - A[0]) * i / 14, A[1] + (B[1] - A[1]) * i / 14); f('pointerup', B[0], B[1]); }""", [qa, qb])
-        built = pf.evaluate(MINE); ft["line"] = len(built)
+        ft["line"] = len(pf.evaluate(MINE))
+        # 2026-12-21 (Joseph: walls on the diagonal and round, stairs from 2 to 3): a ring in one drag, then stairs put on a wall by a tap on its top
+        pf.tap("#shape [data-s=ring]"); n0 = len(pf.evaluate(MINE)); qa, qb = at(fx, fy + 4), at(fx + 4, fy + 4)
+        DRAG = """([A, B]) => { const v = document.getElementById('view'); const f = (t, x, y) => v.dispatchEvent(new PointerEvent(t, { pointerId: 8, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, bubbles: true, button: 0 }));
+          f('pointerdown', A[0], A[1]); for (let i = 1; i <= 12; i++) f('pointermove', A[0] + (B[0] - A[0]) * i / 12, A[1] + (B[1] - A[1]) * i / 12); f('pointerup', B[0], B[1]); }"""
+        pf.evaluate(DRAG, [qa, qb]); ft["ring"] = len(pf.evaluate(MINE)) - n0; pf.tap("#shape [data-s=free]")
+        ft["round"] = pf.evaluate("([x, y, r]) => { const W = window.__fort.S.runs.wall, d = []; for (const b of window.__fort.W.towns.joseph) if (Math.hypot(b.x - x, b.y - y) > r - 1 && Math.hypot(b.x - x, b.y - y) < r + 1) { const n = W.node(b.x, b.y); d.push(Math.hypot(n.x - x - .5, n.z - y - .5)); } return Math.max(...d) - Math.min(...d) < .5; }", [fx, fy + 4, 4])
+        pf.evaluate("([x, y]) => { const F = window.__fort; F.placeAt('wall', x + 1, y); F.placeAt('wall', x + 1, y); F.placeAt('wall', x, y); F.pick('stairs'); F.draw(9); }", [fx, fy - 3])
+        q = pf.evaluate("([x, y]) => { const S = window.__fort.S, n = S.runs.wall.node(x, y); return S.project(n.x, S.runs.top(x, y), n.z); }", [fx, fy - 3]); pf.touchscreen.tap(q[0], q[1])
+        ft["stairs"] = pf.evaluate("([x, y]) => { const S = window.__fort.S, u = S.runs.upstair(x, y); return u && u.to ? [S.land.stackAt(x, y), S.land.stackAt(...u.to)] : null; }", [fx, fy - 3])
+        built = pf.evaluate(MINE)
         ft["refused"] = pf.evaluate("() => { window.__fort.goTo(3917, 1083, 30); return window.__fort.placeAt('house', 3905, 1083); }") is False
         ft["line_saved"] = pf.inner_text("#saveline")
         pf.wait_for_timeout(400); pf.close(); pf = cf.new_page(); fort_page(pf); pf.goto(FORT, wait_until="load"); pf.wait_for_function("window.__fortReady === true", timeout=90000)
@@ -1529,9 +1539,9 @@ with sync_playwright() as p:
         ft["second_copy"] = pf.evaluate(MINE) == built
     except Exception as e: ft["failed"] = str(e)[:240]
     ft["errors"] = errsf[:4]; cf.close(); tw = ft.get("towns") or {}
-    proof("FORT-1", "The Fort: Mythos's own door opens it, every town is there and Joseph's land starts empty, a tap lays a wall and a drag a line, another town's land refuses, and what he built is back after the page is closed, even with the first save wiped",
+    proof("FORT-1", "The Fort: Mythos's own door opens it, every town is there and Joseph's land starts empty, a tap lays a wall and a drag a line or a round ring, stairs stand on a wall and climb from level 2 to 3, another town's land refuses, and what he built is back after the page is closed, even with the first save wiped",
           not ft.get("failed") and ft.get("door") == "fort/" and ft.get("hash") and tw.get("joseph") == 0 and tw.get("sebastian", 0) >= 5450 and tw.get("gemini", 0) >= 6997 and tw.get("claude", 0) > 0
-          and (ft.get("draw") or {}).get("calls", 0) > 0 and ft.get("tap") and ft.get("line") == 8 and ft.get("refused") and ft.get("reopened") and ft.get("second_copy") and not ft["errors"], json.dumps(ft))
+          and (ft.get("draw") or {}).get("calls", 0) > 0 and ft.get("tap") and ft.get("line") == 8 and ft.get("ring", 0) >= 20 and ft.get("round") and ft.get("stairs") == [2, 3] and ft.get("refused") and ft.get("reopened") and ft.get("second_copy") and not ft["errors"], json.dumps(ft))
 
     skipped = [e for e in errs if "ViewTransition opt-in disabled" in e]; errs = [e for e in errs if e not in skipped]   # the browser dropping its own page-to-page morph is reported, not failed: no script of ours is involved and the page still lands
     proof("DECK-2", "No script errors during the run", not errs, ("; ".join(errs[:4]) or "none") + (f"; the browser skipped the page-to-page morph {len(skipped)} time(s) (open item: cause not found)" if skipped else ""))

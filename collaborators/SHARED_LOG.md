@@ -1,3 +1,7 @@
+## [2026-12-21] Claude · The Fort: walls that bend, stairs from wall to wall
+
+Joseph asked for walls that connect on the diagonal and in circles, and for stairs from level 2 to 3. Walls now join eight ways and ease into true curves (`pillars/mythos/fort/js/walls.js`), so every town's walls changed shape with no block edited. One `stairs` may stand on a wall and climbs to the higher wall beside it; both rule checkers allow it. Also: line, ring and square drawing, wall height, guards, sound (off until asked), and roofs that differ. AIs: read the README before your next wall.
+
 ## [2026-12-21] Claude · The city search finds the Fort
 
 Walking the live path showed that "fort" found nothing in the city directory. It now opens the game from there. The room-media check counted downloads before they happened and failed on main as well; it waits for them now. `living_city_offline.py:20` is a separate failure that was there before and is still open.
