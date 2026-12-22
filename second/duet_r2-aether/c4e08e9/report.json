@@ -1,0 +1,74 @@
+{
+ "taken": "2026-12-22T21:14:25Z",
+ "pillars": {
+  "aether": {
+   "load_s": 0.68,
+   "first": {
+    "url": "/pillars/aether/",
+    "y": 0,
+    "pageScreens": 5.4,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The passes",
+     "Power, light and the road"
+    ],
+    "tabs": [
+     "Passes",
+     "Power",
+     "Outages"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "Log I-5 Tejon / Grapevine",
+   "goldTitle": "Log the passes before you drive",
+   "land": {
+    "url": "/pillars/aether/",
+    "y": 1115,
+    "pageScreens": 5.4,
+    "cover": 53,
+    "topEl": "span.place-isub \"Panels, battery and the day\"",
+    "fieldsInView": 8,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The passes",
+     "Power, light and the road"
+    ],
+    "tabs": [
+     "Passes",
+     "Power",
+     "Outages"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": [
+     [
+      "input",
+      1,
+      1,
+      ""
+     ]
+    ]
+   },
+   "errors": []
+  }
+ }
+}
