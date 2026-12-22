@@ -372,8 +372,8 @@
     if (pendingShow && n && window.PLinks && window.PRec) {
       for (const pid of made) if (local.some((x) => x.id === pid)) PLinks.linkRefs(PRec.ref("argus", "photo", pid), pendingShow.to, { kind: pendingShow.kind || "shows", label: pendingShow.label || pendingShow.title, basis: "user" });
       const note = $("#g-for"); if (note) { note.replaceChildren(`Linked to ${pendingShow.title}. `, pendingShow.back ? h("a", { href: pendingShow.back }, `Back to it in ${pendingShow.pillar[0].toUpperCase() + pendingShow.pillar.slice(1)}`) : ""); note.id = "g-filed"; }
-      toast(`Added ${n} photo${n === 1 ? "" : "s"} (EXIF stripped) and linked to ${pendingShow.title}`); pendingShow = null;
-    } else toast(`Added ${n} photo${n === 1 ? "" : "s"} (EXIF stripped)`);
+      toast(`Added ${n} photo${n === 1 ? "" : "s"} (camera and location details removed) and linked to ${pendingShow.title}`); pendingShow = null;
+    } else toast(`Added ${n} photo${n === 1 ? "" : "s"} (camera and location details removed)`);
   });
 
   /* Auditor's-console renderers for the Corpus Binder: numbered rails, a directory tree,
@@ -482,7 +482,7 @@
           done++;
         }
       }
-      sec.querySelector("#ar-scrub-msg").textContent = `Scrubbed & downloaded ${done} clean WebP file(s) (GPS/EXIF stripped).`;
+      sec.querySelector("#ar-scrub-msg").textContent = `Scrubbed & downloaded ${done} clean WebP file(s) (camera and location details removed).`;
       if (window.PB && PB.events) PB.events.publish({ type: "argus.photo.cleaned", pillar: "argus", title: `Scrubbed EXIF on ${done} photo(s)` });
       toast(`Scrubbed EXIF from ${done} photo(s)`);
     };

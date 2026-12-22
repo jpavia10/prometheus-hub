@@ -32,6 +32,11 @@
   const ok = (im) => im && im.complete && im.naturalWidth;
 
   let PL = null, sel = null, rise = 1, flash = -9;
+  let covers = [], coverAt = -9;
+  function covered(S, x, y, w, ht) {
+    if (S.t - coverAt > 0.5 || S.t < coverAt) { coverAt = S.t; covers = [...document.querySelectorAll(".hero h1, .hero .kicker, [data-place-now] > *")].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height); }
+    return covers.some((r) => x < r.right + 4 && x + w > r.left - 4 && y < r.bottom + 4 && y + ht > r.top - 4);
+  }
   const scene = {
     label: "The lens room. Your newest photos lie as prints on the light table; tap one and it rises into the lens with its grade and whether it looks like a duplicate. Tap the lens to open it, the empty table to add photos.",
     hover(x, y, S) { S.canvas.style.cursor = hit(x, y, S) ? "pointer" : "default"; },
@@ -64,7 +69,7 @@
           const v = g.createRadialGradient(c[0], c[1], R * 0.55, c[0], c[1], R); v.addColorStop(0, "rgba(0,20,20,0)"); v.addColorStop(1, "rgba(0,20,20,.55)"); g.fillStyle = v; g.fillRect(c[0] - R, c[1] - R, R * 2, R * 2); g.restore(); }
         /* its label under the lens */
         const dup = dups.has(p.id), l1 = p.caption || p.pillar || "Photo", l2 = [p.pillar, p.grade != null ? `optical grade ${p.grade}%` : null, dup ? "looks like a duplicate" : null].filter(Boolean).join(" · ");
-        g.save(); g.globalAlpha = S.fade; g.font = `600 15px ${SERIF}`; const w1 = g.measureText(l1).width; g.font = `500 13px ${SANS}`; const w2 = g.measureText(l2).width, bw = Math.min(S.w - 16, Math.max(w1, w2) + 24), x = clamp(c[0] - bw / 2, 8, S.w - bw - 8), y = c[1] + R + 16;
+        g.save(); g.globalAlpha = S.fade; g.font = `600 15px ${SERIF}`; const w1 = g.measureText(l1).width; g.font = `500 13px ${SANS}`; const w2 = g.measureText(l2).width, bw = Math.min(S.w - 16, Math.max(w1, w2) + 24), x = clamp(c[0] - bw / 2, 8, S.w - bw - 8); let y = c[1] + R + 16; if (covered(S, x, y, bw, 46)) y = Math.max(58, c[1] - R - 62);   /* above the lens when the page's words sit under it */
         g.fillStyle = "rgba(4,16,16,.8)"; g.beginPath(); g.roundRect(x, y, bw, 46, 12); g.fill(); g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = "#fbf1dd"; g.font = `600 15px ${SERIF}`; g.fillText(l1, x + 12, y + 15, bw - 24); g.fillStyle = dup ? "#ffaa9a" : "#a8f0e0"; g.font = `500 13px ${SANS}`; g.fillText(l2, x + 12, y + 33, bw - 24); g.restore();
       } else {
         /* an empty lens breathes, and says what it is for */
