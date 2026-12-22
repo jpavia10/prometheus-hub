@@ -138,3 +138,5 @@ body[data-place] #app .qm-corridor .kv { flex-wrap: wrap; row-gap: 6px; }
 body[data-place] #app .qm-corridor .kv > span:first-child { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
 #qm-more { margin-top: 4px; }
 #qm-more-in { margin-top: 8px; }
+body[data-place] #app .kv[hidden] { display: none; }
+.qm-fold { margin-top: 10px; }

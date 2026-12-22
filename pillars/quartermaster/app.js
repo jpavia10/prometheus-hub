@@ -258,13 +258,13 @@
         <label class="stat-s"><input type="checkbox" id="qm-show-archived"> Show archived items</label>
         <div id="qm-stock-list" style="margin-top:14px"></div>
         <dialog id="qm-stock-edit" aria-labelledby="qm-stock-edit-title" style="max-width:min(520px,calc(100vw - 32px));width:100%;border:1px solid #526359;border-radius:12px;background:#14211f;color:#eef5ef;padding:22px">
-          <h2 id="qm-stock-edit-title">Record observation</h2><p class="stat-s" id="qm-stock-edit-current"></p>
+          <h2 id="qm-stock-edit-title">Count it again</h2><p class="stat-s" id="qm-stock-edit-current"></p>
           <form id="qm-stock-edit-form" class="qm-form-grid">
             <label>Observed quantity<input name="count" type="number" min="0" max="100000000" step="any" placeholder="Unknown"></label>
             <label>Unit<input name="unit" maxlength="60" placeholder="Unknown"></label>
-            <label>Reason<input name="reason" required maxlength="300" placeholder="Physical count, reconciliation…"></label>
-            <p class="stat-s">Blank count means unknown, not zero. Existing history is retained.</p>
-            <div class="row-actions"><button class="btn" type="submit">Confirm observation</button><button class="btn quiet" type="button" id="qm-stock-edit-cancel">Cancel</button></div>
+            <label>Reason<input name="reason" required maxlength="300" placeholder="Counted the shelf, used some…"></label>
+            <p class="stat-s">Leave the count blank if you don't know; blank is not zero. Earlier counts are kept.</p>
+            <div class="row-actions"><button class="btn" type="submit">Save the count</button><button class="btn quiet" type="button" id="qm-stock-edit-cancel">Cancel</button></div>
           </form>
         </dialog>
       </div>
@@ -305,6 +305,14 @@
           or ${money(res.perStopDriveCost)} a stop over ${res.stopCount} stop${res.stopCount === 1 ? "" : "s"}.${res.stopCount > 1 ? ` One trip for all ${res.stopCount} instead of ${res.stopCount} trips saves <b>${money(res.bundleSavings)}</b>.` : ""}
         </p>
       </div>`;
+  }
+
+  /* no list longer than a few phone screens (22 Dec 2026, second room): past n rows, the rest wait behind Show all */
+  const unfolded = new Set();
+  function fold(box, sel, n, what) {
+    const rows = [...box.querySelectorAll(sel)]; if (rows.length <= n || unfolded.has(box.id)) return;
+    rows.slice(n).forEach((r) => { r.hidden = true; });
+    box.append(h("button.btn.quiet.small.qm-fold", { type: "button", onclick: (e) => { unfolded.add(box.id); rows.forEach((r) => { r.hidden = false; }); e.currentTarget.remove(); } }, `Show all ${rows.length} ${what}`));
   }
 
   function paint() {
@@ -415,6 +423,7 @@
           }},it.archived?"Restore":"Archive")
         )));
     });
+    fold(stBox, ".kv", 12, "items");
 
     // Cross-Pillar Sync Feed
     const syncBox = $("#qm-sync-out");
@@ -478,6 +487,7 @@
           queueLinkedStop({item:label,corridor:"bakersfield",store:m.category === "lumber" ? "Lumber yard / Home Depot" : "Hardware store",qty,unit:typeof m.unit === "string" && m.unit.trim() ? m.unit : null,source:"hearth",sourceRef:PRec.ref("hearth","material",m.id)}, {kind:"supplies-for",label:"Renovation supply request",basis:"structural"});
         } }, onRun.has(m.id) ? "On a run" : "Queue")));
     }
+    fold(hearthMats, "[data-mat]", 8, "materials");
     syncBox.append(hearthMats);
 
     // Hearth 37-row Deck Cut List intake
@@ -520,7 +530,7 @@
             const label = `Bastion replace: ${b.name}`;
             if (!existing.has(label)) { S.add("stops", { item: label, corridor: "bakersfield", store: "Emergency restock", qty: Math.max(1, +b.qty || 1), source: "bastion", done: false }); added++; }
           });
-          toast(`Queued ${added} Bastion replacement(s)`); paint(); notify();
+          toast(`${added} replacement${added === 1 ? "" : "s"} queued`); paint(); notify();
         },
       }, "Queue the replacements"));
     }
@@ -529,14 +539,14 @@
     // Agora packaging check
     const agCard = h("div.qm-corridor", null,
       h("div.qm-cor-head", null, h("b", null, "Boxes for what you're selling"), h("span.pill", null, `${xs.pkg.activeListings} listed / ${xs.pkg.shippingUnitsOnHand} mailers`)),
-      h("p.stat-s", null, !xs.pkg.coverageKnown ? "Packaging count is unknown or incomplete. Review physical containers before planning supplies." : xs.pkg.shortfall > 0 ? `Estimated shortage of ${xs.pkg.shortfall} parcel containers if all active listings sell; verify package sizes and units.` : "Recorded candidate containers meet this simple count estimate; size and units still need review.")
+      h("p.stat-s", null, !xs.pkg.coverageKnown ? "Count your mailers and boxes under Stock, and this says whether you have enough for what's listed." : xs.pkg.shortfall > 0 ? `About ${xs.pkg.shortfall} boxes or mailers short if everything listed sells; check the sizes.` : "You have about enough boxes and mailers for what's listed; check the sizes.")
     );
     if (xs.pkg.shortfall > 0) {
       agCard.append(h("button.btn.quiet.small", {
         type: "button",
         onclick: () => {
-          S.add("stops", { item: `Poly mailers / boxes for Agora (${xs.pkg.shortfall} needed)`, corridor: "ship", store: "Bulk parcel supply", qty: xs.pkg.shortfall, source: "selling", done: false });
-          toast("Queued Agora shipping supply order"); paint(); notify();
+          S.add("stops", { item: `Poly mailers / boxes for selling (${xs.pkg.shortfall} needed)`, corridor: "ship", store: "Bulk parcel supply", qty: xs.pkg.shortfall, source: "selling", done: false });
+          toast("Boxes and mailers queued"); paint(); notify();
         },
       }, "Queue the boxes"));
     }
