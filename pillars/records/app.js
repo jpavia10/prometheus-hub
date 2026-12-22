@@ -455,7 +455,7 @@
       });
       const R = getRecordsMath(), shred = docs.filter((d) => R && R.shredStatus && R.shredStatus(d, day()).canShred);
       sec.innerHTML = `<h2>Passports</h2>
-        <p class="stat-s">Many countries ask for a passport valid six months past the trip, and Schengen countries for three months past the day you leave, so the date that matters comes before the printed one.</p>
+        <p class="stat-s"${rows.length ? "" : " hidden"}>Many countries ask for a passport valid six months past the trip, and Schengen countries for three months past the day you leave, so the date that matters comes before the printed one.</p>
         ${rows.join("") || '<p class="stat-s">File your passport with the day it runs out as the date that matters, and its six-month mark shows here.</p>'}
         ${shred.length ? `<div class="kv" style="margin-top:6px"><span>Papers past their keep-for date (check before you shred them)</span><b>${shred.length}</b></div>` : ""}`;
     }
