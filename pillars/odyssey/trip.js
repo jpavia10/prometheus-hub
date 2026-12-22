@@ -1,6 +1,6 @@
 /* Odyssey trip logic (Sebastian, 2026-11-10): pure packing-list generation. No DOM.
    Rules keyed to trip context: nights, weather flags, and trip kind. No generic filler —
-   every line traces to a rule. window.TRIP = { packingList, HOME_CHECKS }
+   every line traces to a rule. window.TRIP = { packingList, HOME_CHECKS, checkDates }
    ODY-GEM-01 (Sebastian, 2026-11-17): HOME_CHECKS is now Gemini's 50-row Frazier Park
    winter away-mode countdown (odyssey_gemini_away-house_20261116-2040.json), structured
    as {n, task, daysBefore, why, source, url, critical?}. Tasks 40 and 49 were corrected
@@ -436,7 +436,15 @@
     if (trip.kids) { out.add("Violet's kit: change of clothes, snacks, comfort item, tablet + headphones"); }
     return [...out];
   }
-  const T = { packingList, HOME_CHECKS };
+  /* A trip has to come home after it leaves (22 Dec 2026): "" when the dates make a trip, else what is wrong, in plain words. */
+  function checkDates(start, end) {
+    const ok = (d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d || "")) && !isNaN(new Date(d + "T12:00:00"));
+    if (!ok(start)) return "Pick the day you leave";
+    if (!ok(end)) return "Pick the day you come back";
+    if (end < start) return "The return is before the departure";
+    return "";
+  }
+  const T = { packingList, HOME_CHECKS, checkDates };
   if (typeof window !== "undefined") window.TRIP = T;
   if (typeof globalThis !== "undefined") globalThis.TRIP = T;
 })();

@@ -413,11 +413,13 @@ with sync_playwright() as p:
         po.click('.at-reg[data-reg="europe"]'); po.wait_for_timeout(200); po.evaluate("document.querySelector('.at-map .at-hit').dispatchEvent(new MouseEvent('click', { bubbles: true }))"); po.wait_for_timeout(200)
         po.click('.at-pick [data-open]'); po.wait_for_timeout(500)
         a4 = po.evaluate("[...document.querySelectorAll('.trip.open')].map((t) => t.dataset.trip)")
-        g1 = po.evaluate("() => { const s = (window.__stage || [])[0]; return s && s.S.data ? { trips: s.S.data.trips.length, places: s.S.data.places.length, label: s.section.getAttribute('aria-label') } : null; }")
-        po.evaluate("window.scrollTo(0, 0)"); po.wait_for_timeout(200)
-        box = po.evaluate("(() => { const r = document.querySelector('.pk-stage canvas').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()")
-        before = po.evaluate("document.querySelector('.pk-stage canvas').toDataURL().length"); po.mouse.click(box[0], box[1]); po.wait_for_timeout(2400)
-        after = po.evaluate("document.querySelector('.pk-stage canvas').toDataURL().length")
+        # 22 Dec 2026: Odyssey is a place (the painted harbour opens the page), so the globe lives with the tools, in its own frame
+        g1 = po.evaluate("() => { const s = window.__odysseyGlobe || (window.__stage || [])[0]; return s && s.S.data && s.S.data.trips ? { trips: s.S.data.trips.length, places: s.S.data.places.length, label: s.section.getAttribute('aria-label') } : null; }")
+        GL = "(window.__odysseyGlobe ? window.__odysseyGlobe.canvas : document.querySelector('.pk-stage canvas'))"
+        po.evaluate("(() => { const c = " + GL + "; if (window.__odysseyGlobe && PK.reveal) PK.reveal(window.__odysseyGlobe.section); c.scrollIntoView({ block: 'center' }); })()"); po.wait_for_timeout(600)
+        box = po.evaluate("(() => { const r = " + GL + ".getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()")
+        before = po.evaluate(GL + ".toDataURL().length"); po.mouse.click(box[0], box[1]); po.wait_for_timeout(2400)
+        after = po.evaluate(GL + ".toDataURL().length")
         wide = po.evaluate("document.documentElement.scrollWidth")
         ok = (a1["regs"] == {"europe": 20, "philippines": 4, "west": 29, "east": 8} and a1["stats"] == ["61", "13"] and a1["shown"] == "west" and a1["dots"] == 29
               and a2["name"].startswith("Manila") and a2["visits"] == 2 and a3["on"] >= 2 and a3["off"] >= 1 and a4 == ["seed-eurotrip-2015"]
