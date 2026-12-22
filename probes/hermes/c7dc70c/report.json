@@ -1,0 +1,439 @@
+{
+ "pillar": "hermes",
+ "taken": "2026-12-22T08:36:47Z",
+ "sets": {
+  "before": {
+   "commit": "90891470fa89920715a8b00dbf7b22079b696e2b",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.29,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Hermes Post"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Mail \u00b7 triage & defense"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Waiting on you"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "span.dp-l",
+        11,
+        "The Desk"
+       ],
+       [
+        "span.dp-r",
+        12,
+        "0 open \u00b7 0 dated"
+       ],
+       [
+        "div.stat-k",
+        10,
+        "Needs an answer"
+       ],
+       [
+        "h2",
+        11,
+        "Dispatch \u2014 due next"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Nothi"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Piano"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 3146
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.26,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Hermes Post"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Mail \u00b7 triage & defense"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Waiting on you"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "span.dp-l",
+        11,
+        "The Desk"
+       ],
+       [
+        "span.dp-r",
+        12,
+        "0 open \u00b7 0 dated"
+       ],
+       [
+        "div.stat-k",
+        10,
+        "Needs an answer"
+       ],
+       [
+        "h2",
+        11,
+        "Dispatch \u2014 due next"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Nothi"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Piano"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "button#t-board.tab",
+        72,
+        40,
+        "Board"
+       ],
+       [
+        "button#t-add.tab",
+        136,
+        40,
+        "Add & Classifier"
+       ],
+       [
+        "button#t-search.tab",
+        130,
+        40,
+        "Search & Lanes"
+       ],
+       [
+        "button#t-lures.tab",
+        123,
+        40,
+        "Phishing Lures"
+       ],
+       [
+        "button#t-sylade.tab",
+        125,
+        40,
+        "Done & Sylade"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 2380
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "c7dc70cb05c20562f976c3a031e2c59a0ba916dd",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-boxes.png",
+      "phone-05-bill.png",
+      "phone-06-paid.png"
+     ],
+     "errors": [],
+     "load_s": 0.46,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3527
+     },
+     "empty": {
+      "kicker": "The post room",
+      "title": "Nothing open on the board",
+      "sub": "Log a bill, a reply you owe or something you are waiting on. Only one line, never the mail itself.",
+      "go": "Log an item"
+     },
+     "logged": {
+      "open": 2,
+      "jump": {
+       "avg": 100,
+       "pct": 20
+      },
+      "card": {
+       "kicker": "A bill to pay",
+       "title": "PG&E: Electric bill 12",
+       "sub": "A bill to pay \u00b7 $120.00 \u00b7 by 2026-12-28 (in 6 days) \u00b7 Joseph's Gmail \u00b7 up 20% on the usual $100.00. Record it once you have paid; nothing is paid from here.",
+       "go": "I paid it"
+      }
+     },
+     "chosen": {
+      "sel": "mxygadv03tefq",
+      "card": {
+       "kicker": "A bill to pay",
+       "title": "PG&E: Electric bill 12",
+       "sub": "A bill to pay \u00b7 $120.00 \u00b7 by 2026-12-28 (in 6 days) \u00b7 Joseph's Gmail \u00b7 up 20% on the usual $100.00. Record it once you have paid; nothing is paid from here.",
+       "go": "I paid it"
+      }
+     },
+     "still_open": true,
+     "paid": {
+      "open": [
+       "Electric bill 11"
+      ],
+      "card": {
+       "kicker": "1 late",
+       "title": "PG&E: Electric bill 11",
+       "sub": "A bill to pay \u00b7 $100.00 \u00b7 by 2026-11-20 (32 days late) \u00b7 Joseph's Gmail. Record it once you have paid; nothing is paid from here.",
+       "go": "I paid it"
+      }
+     },
+     "result": "a tap picks the box, the gold button pays it"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-boxes.png",
+      "desktop-05-bill.png",
+      "desktop-06-paid.png"
+     ],
+     "errors": [],
+     "load_s": 0.3,
+     "audit": {
+      "small": [
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ]
+      ],
+      "tiny": [],
+      "wide": 1440,
+      "high": 2983
+     },
+     "empty": {
+      "kicker": "The post room",
+      "title": "Nothing open on the board",
+      "sub": "Log a bill, a reply you owe or something you are waiting on. Only one line, never the mail itself.",
+      "go": "Log an item"
+     },
+     "logged": {
+      "open": 2,
+      "jump": {
+       "avg": 100,
+       "pct": 20
+      },
+      "card": {
+       "kicker": "A bill to pay",
+       "title": "PG&E: Electric bill 12",
+       "sub": "A bill to pay \u00b7 $120.00 \u00b7 by 2026-12-28 (in 6 days) \u00b7 Joseph's Gmail \u00b7 up 20% on the usual $100.00. Record it once you have paid; nothing is paid from here.",
+       "go": "I paid it"
+      }
+     },
+     "chosen": {
+      "sel": "mxygasied7jy5",
+      "card": {
+       "kicker": "A bill to pay",
+       "title": "PG&E: Electric bill 12",
+       "sub": "A bill to pay \u00b7 $120.00 \u00b7 by 2026-12-28 (in 6 days) \u00b7 Joseph's Gmail \u00b7 up 20% on the usual $100.00. Record it once you have paid; nothing is paid from here.",
+       "go": "I paid it"
+      }
+     },
+     "still_open": true,
+     "paid": {
+      "open": [
+       "Electric bill 11"
+      ],
+      "card": {
+       "kicker": "1 late",
+       "title": "PG&E: Electric bill 11",
+       "sub": "A bill to pay \u00b7 $100.00 \u00b7 by 2026-11-20 (32 days late) \u00b7 Joseph's Gmail. Record it once you have paid; nothing is paid from here.",
+       "go": "I paid it"
+      }
+     },
+     "result": "a tap picks the box, the gold button pays it"
+    }
+   ]
+  }
+ }
+}
