@@ -36,12 +36,12 @@
   let PL = null, sel = null, flash = -9, capsule = null;
   const late = (m) => m.due && M.daysTo(m.due) < 0;
   const scene = {
-    label: "The post room. Each open item on your board is a lit box in the wall: gold a bill to pay, white an answer owed, violet waiting on someone, teal read later, red once it is late. Tap a lit box for the item; tap the weather vane for the phishing screener.",
+    label: "The post room. Each open item on your board is a lit box in the wall: gold a bill to pay, white an answer owed, violet waiting on someone, teal read later, red once it is late. Tap a lit box for the item; tap the weather vane to check a message for a scam.",
     hover(x, y, S) { S.canvas.style.cursor = hit(x, y, S) ? "pointer" : "default"; },
     tap(x, y, S) {
       const h = hit(x, y, S); if (!h) { if (sel) { sel = null; if (PL) PL.refresh(); } return; }
       if (h.vane) return tab("t-add", "#hc-form");
-      flash = S.t; sel = h.item.id; if (PL) PL.refresh();   /* a tap only picks the box: paying or closing it is the card's gold button, never a second tap */
+      flash = S.t; sel = h.item.id; just = null; if (PL) PL.refresh();   /* a tap only picks the box: paying or closing it is the card's gold button, never a second tap */
     },
     draw(g, S) {
       const items = M.open(), pos = places(items), t = S.t;
@@ -84,18 +84,40 @@
   /* ---------- the next step for one item ---------- */
   function step(m) {
     const n = m.due ? M.daysTo(m.due) : null, jump = M.jumpOf(m);
-    const sub = [M.KINDS[m.kind], m.amount ? money(m.amount) : null, m.due ? `by ${m.due} (${M.when(n)})` : null, m.box, jump ? `up ${jump.pct}% on the usual ${money(jump.avg)}` : null].filter(Boolean).join(" · ");
-    if (m.kind === "pay" && m.amount > 0) return { title: `${m.from}: ${m.about}`, sub: sub + ". Record it once you have paid; nothing is paid from here.", action: "I paid it", go: () => { M.pay(m); sel = null; } };
+    const sub = [M.KINDS[m.kind], m.amount ? money(m.amount) : null, m.due ? `by ${M.niceDate(m.due)} (${M.when(n)})` : null, M.boxName(m.box), jump ? `up ${jump.pct}% on the usual ${money(jump.avg)}` : null].filter(Boolean).join(" · ");
+    if (m.kind === "pay" && m.amount > 0) return { title: `${m.from}: ${m.about}`, sub: sub + ". Record it once you have paid; nothing is paid from here.", action: "I paid it", go: () => handled(m, M.pay(m, true), "Paid") };
     if (m.kind === "reply") return { title: `${m.from}: ${m.about}`, sub, action: "Prepare a reply", go: () => M.reply(m) };
-    return { title: `${m.from}: ${m.about}`, sub, action: "Mark it done", go: () => { M.done(m); sel = null; } };
+    return { title: `${m.from}: ${m.about}`, sub, action: "Mark it done", go: () => handled(m, M.done(m, true), "Done") };
   }
+  /* one tap handles it: the box goes dark and the card says so, with Undo that puts it back exactly (app.js keeps the undo) */
+  let just = null;   // { kind: "added" | "handled", m, undo, word }
+  function handled(m, undo, word) { sel = null; just = { kind: "handled", m, undo, word }; if (PL) PL.refresh(); }
+  addEventListener("hermes:saved", (e) => {
+    const m = M.all().find((x) => x.id === (e.detail && e.detail.id)); if (!m) return;
+    e.detail.shown = true; sel = m.id; just = { kind: "added", m, undo: () => M.undoAdd(m.id) }; if (PL) PL.refresh();
+    try { scrollTo({ top: 0, behavior: "smooth" }); } catch (_) { scrollTo(0, 0); }
+  });
   function now() {
-    const items = M.open(), s = sel && items.find((m) => m.id === sel);
+    const items = M.open();
+    if (just && just.kind === "added" && !items.some((m) => m.id === just.m.id)) just = null;            // undone, or handled elsewhere
+    if (just && just.kind === "handled" && items.some((m) => m.id === just.m.id)) just = null;           // put back from the toast or the archive
+    if (just && just.kind === "added") {
+      const m = items.find((x) => x.id === just.m.id), j = just, st = step(m);
+      return { kicker: "On the wall now", title: st.title, sub: st.sub.replace(/\. Record it once you have paid; nothing is paid from here\.$/, "") + ". Its box is lit above.", action: "Log another", go: () => { just = null; sel = null; if (PL) PL.refresh(); tab("t-add", "#h-log"); },
+        also: { label: "Undo", go: () => { just = null; sel = null; j.undo(); if (PL) PL.refresh(); } } };
+    }
+    if (just && just.kind === "handled") {
+      const j = just, next = items.filter(late)[0] || items.find((m) => m.due) || items[0];
+      return { kicker: `${j.word}. Off the wall`, title: `${j.m.from}: ${j.m.about}`, sub: next ? `Next: ${next.from}, ${[M.KINDS[next.kind], next.due ? M.when(M.daysTo(next.due)) : null].filter(Boolean).join(", ").toLowerCase()}.` : "Nothing else is open.",
+        action: next ? "Show the next one" : "Log an item", go: () => { just = null; if (next) sel = next.id; if (PL) PL.refresh(); if (!next) tab("t-add", "#h-log"); },
+        also: { label: "Undo", go: () => { just = null; j.undo(); sel = j.m.id; if (PL) PL.refresh(); } } };
+    }
+    const s = sel && items.find((m) => m.id === sel);
     if (s) return { kicker: late(s) ? "Late" : M.KINDS[s.kind] || "On the board", ...step(s), also: { label: "Open the board", go: () => tab("t-board", "#l-" + s.kind) } };
-    if (!items.length) return { kicker: "The post room", title: "Nothing open on the board", sub: "Log a bill, a reply you owe or something you are waiting on. Only one line, never the mail itself.", action: "Log an item", go: () => tab("t-add", "#m-form"), also: { label: "Screen a message", go: () => tab("t-add", "#hc-form") } };
+    if (!items.length) return { kicker: "The post room", title: "Nothing open on the board", sub: "Log a bill, a reply you owe or something you are waiting on. Only one line, never the mail itself.", action: "Log an item", go: () => tab("t-add", "#h-log"), also: { label: "Is it a scam?", go: () => tab("t-add", "#hc-form") } };
     const l = items.filter(late), jumps = items.filter((m) => M.jumpOf(m)), first = l[0] || items.find((m) => m.due) || items[0];
     const kick = l.length ? `${l.length} late` : jumps.length ? `${jumps.length} bill${jumps.length === 1 ? "" : "s"} up 15% or more` : `${items.length} open`;
-    return { kicker: kick, ...step(first), also: { label: "Log an item", go: () => tab("t-add", "#m-form") } };
+    return { kicker: kick, ...step(first), also: { label: "Log an item", go: () => tab("t-add", "#h-log") } };
   }
 
   /* ---------- the shelves ---------- */
@@ -110,12 +132,12 @@
     g.strokeStyle = "#bfe0ff"; g.lineWidth = 7; g.lineCap = "round"; g.lineJoin = "round"; g.save(); g.translate(w / 2, ht / 2); g.scale(w / 140, w / 140); g.stroke(new Path2D(d)); g.restore();
   }
   const TOOLS = [
-    ["board", "The board", "Everything open, by what it asks", "t-board", "#m-dispatch", "M-34 -26h68v52h-68z M-34 -6h68 M0 -26v52"],
-    ["log", "Log an item", "One line, never the mail", "t-add", "#m-form", "M0 -30v60 M-30 0h60"],
-    ["screen", "Phishing screener", "Sender and subject, checked here only", "t-add", "#hc-form", "M0 -32l26 10v18c0 18 -12 28 -26 34c-14 -6 -26 -16 -26 -34v-18z"],
-    ["search", "Gmail searches", "Lanes and operators", "t-search", "#hermes-lanes", "M-8 -8m-18 0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0 M6 6l22 22"],
-    ["lures", "Phishing lures", "What this year's scams look like", "t-lures", "#hermes-lures", "M-20 -30v40a20 20 0 0 0 40 0 M20 10l8 -8"],
-    ["done", "Done", "The archive", "t-sylade", "#l-done", "M-26 0l16 16l36 -36"],
+    ["board", "Your board", "Everything open, by what it asks", "t-board", "#m-dispatch", "M-34 -26h68v52h-68z M-34 -6h68 M0 -26v52"],
+    ["log", "Log an item", "One line, never the mail", "t-add", "#h-log", "M0 -30v60 M-30 0h60"],
+    ["screen", "Is it a scam?", "Check a sender and subject, here only", "t-add", "#hc-form", "M0 -32l26 10v18c0 18 -12 28 -26 34c-14 -6 -26 -16 -26 -34v-18z"],
+    ["search", "Gmail searches", "Find any bill in your inbox", "t-search", "#hermes-lanes", "M-8 -8m-18 0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0 M6 6l22 22"],
+    ["lures", "Scams going round", "What this year's look like", "t-lures", "#hermes-lures", "M-20 -30v40a20 20 0 0 0 40 0 M20 10l8 -8"],
+    ["done", "What you've handled", "Paid and done, with Reopen", "t-sylade", "#l-done", "M-26 0l16 16l36 -36"],
   ];
   /* the phishing advisories shipped with Hermes (phishing-lures.js), dated ones newest first: real things to read on a fresh device */
   const lures = () => (window.PHISHING_LURES || []).slice().sort((a, b) => String(b.published || "").localeCompare(String(a.published || ""))).slice(0, 10);
@@ -123,7 +145,7 @@
     const items = M.open();
     return [
       items.length ? { id: "open", title: "On the board", note: "Soonest first", shape: "square", items: items.map((m) => ({ id: m.id, title: m.from, sub: [m.about, m.due ? M.when(M.daysTo(m.due)) : null].filter(Boolean).join(" · "), art: { sig: "m" + m.id + m.kind + (late(m) ? "l" : "") + m.amount, draw: (g, w, ht) => boxCard(g, w, ht, m) }, open: () => { sel = m.id; if (PL) PL.refresh(); scrollTo({ top: 0, behavior: "smooth" }); } })) } : null,
-      lures().length ? { id: "lures", title: "Scams going round", note: "Newest first, from the advisories Hermes keeps", shape: "square", items: lures().map((l, i) => ({ id: "l" + (l.n || i), title: l.biller, sub: l.pattern, art: { sig: "lure" + (l.n || i), draw: (g, w, ht) => door(g, w, ht, "M-20 -30v40a20 20 0 0 0 40 0 M20 10l8 -8") }, open: () => tab("t-lures", "#hermes-lures") })) } : null,
+      lures().length ? { id: "lures", title: "Scams going round", note: "Newest first, each with how to spot it", shape: "square", items: lures().map((l, i) => ({ id: "l" + (l.n || i), title: l.biller, sub: l.pattern, art: { sig: "lure" + (l.n || i), draw: (g, w, ht) => door(g, w, ht, "M-20 -30v40a20 20 0 0 0 40 0 M20 10l8 -8") }, open: () => tab("t-lures", "#hermes-lures") })) } : null,
       { id: "tools", title: "The post room", shape: "square", items: TOOLS.map(([id, t, s, tb, q, d]) => ({ id, title: t, sub: s, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => tab(tb, q) })) },
     ];
   }
@@ -133,7 +155,7 @@
   const pane = document.getElementById("p-board"); if (pane) pane.append(box);
   window.HERMES_STAGE_MOUNT = (o) => PK.inset(box.querySelector(".h-stage-frame"), o);
 
-  PL = PK.place({ scene, now, shelves, desk: { title: "The post room's tools", note: "The board, logging, the screener, Gmail searches, lures and the archive" } });
+  PL = PK.place({ scene, now, shelves, desk: { title: "The post room's tools", note: "Your board, logging, the scam check, Gmail searches and what you've handled" } });
   /* a new item arrives down the tube; any change refreshes the card */
   let known = new Set(M.all().map((m) => m.id));
   addEventListener("pk:store", () => { const all = M.all(), fresh = all.filter((m) => !known.has(m.id)); known = new Set(all.map((m) => m.id)); if (fresh.length && PL && PL.scene) { const m = fresh[fresh.length - 1]; capsule = { t0: PL.scene.S.t, kind: m.kind }; sel = m.id; } if (PL) PL.refresh(); });
