@@ -88,7 +88,7 @@
       const t = S.t, lv = P.live(), song = (lv && lv.song) || desk();
       const beat = lv ? (lv.step % 4 === 0 ? 1 : 0.4) : 0;
       /* the lamp breathes; on the beat while it plays */
-      const L0 = S.at(LAMP[0], LAMP[1]), lr = S.per(150), pulse = S.still ? 0.5 : lv ? 0.55 + 0.45 * Math.exp(-((t * (lv.bpm / 60)) % 1) * 5) : 0.5 + 0.18 * Math.sin(t * 1.3);
+      const L0 = S.at(LAMP[0], LAMP[1]), lr = S.per(0.13889), pulse = S.still ? 0.5 : lv ? 0.55 + 0.45 * Math.exp(-((t * (lv.bpm / 60)) % 1) * 5) : 0.5 + 0.18 * Math.sin(t * 1.3);
       g.save(); g.globalCompositeOperation = "lighter"; const lg = g.createRadialGradient(L0[0], L0[1], 0, L0[0], L0[1], lr); lg.addColorStop(0, `rgba(255,170,215,${0.22 * pulse * S.fade})`); lg.addColorStop(1, "rgba(255,170,215,0)"); g.fillStyle = lg; g.fillRect(L0[0] - lr, L0[1] - lr, lr * 2, lr * 2); g.restore();
       /* the lead sheet on the music desk */
       drawSheet(song, lv);
@@ -97,20 +97,20 @@
       if (lv) {
         if (lv.step !== lastStep) { lastStep = lv.step; if (lv.hit && !S.still) for (const m of [...lv.bass, ...lv.tones]) { const p = keyAt(S, m); motes.push({ x: p[0], y: p[1], t, k: m % 3, gold: lv.bass.includes(m) }); } }
         g.save(); g.globalCompositeOperation = "lighter";
-        for (const m of [...lv.bass, ...lv.tones]) { const p = keyAt(S, m), gold = lv.bass.includes(m), r = S.per(16) * (0.8 + 0.5 * beat); const gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); gr.addColorStop(0, gold ? `rgba(255,214,140,${0.95 * S.fade})` : `rgba(255,120,220,${0.95 * S.fade})`); gr.addColorStop(1, "rgba(255,120,220,0)"); g.fillStyle = gr; g.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); }
+        for (const m of [...lv.bass, ...lv.tones]) { const p = keyAt(S, m), gold = lv.bass.includes(m), r = S.per(0.022) * (0.8 + 0.5 * beat); const gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); gr.addColorStop(0, gold ? `rgba(255,214,140,${0.95 * S.fade})` : `rgba(255,120,220,${0.95 * S.fade})`); gr.addColorStop(1, "rgba(255,120,220,0)"); g.fillStyle = gr; g.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); }
         g.restore();
       } else if (!S.still) {
         /* waiting: a soft light runs along the keys now and then, so you can see they are there to touch */
-        const k = (t * 0.25) % 3; if (k < 1) { const q = scr(S, KEYS), x = L(q[0][0], q[1][0], k), y = L(q[0][1], q[1][1], k) + 4, r = S.per(22); g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(255,200,235,${0.5 * Math.sin(k * Math.PI) * S.fade})`); gr.addColorStop(1, "rgba(255,200,235,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); g.restore(); }
+        const k = (t * 0.25) % 3; if (k < 1) { const q = scr(S, KEYS), x = L(q[0][0], q[1][0], k), y = L(q[0][1], q[1][1], k) + 4, r = S.per(0.02037); g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(255,200,235,${0.5 * Math.sin(k * Math.PI) * S.fade})`); gr.addColorStop(1, "rgba(255,200,235,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); g.restore(); }
       }
       /* notes rising */
       for (let i = motes.length - 1; i >= 0; i--) { const m = motes[i], a = (t - m.t) / 2.4; if (a >= 1 || motes.length > 48) { motes.splice(i, 1); continue; }
-        g.globalAlpha = (1 - a) * 0.9 * S.fade; g.fillStyle = m.gold ? "#ffd68c" : "#ff9be0"; g.font = `${Math.round(S.per(26))}px ${SERIF}`; g.textAlign = "center"; g.fillText(["♪", "♫", "♩"][m.k], m.x + Math.sin(a * 6 + m.k) * S.per(10), m.y - a * S.per(220)); }
+        g.globalAlpha = (1 - a) * 0.9 * S.fade; g.fillStyle = m.gold ? "#ffd68c" : "#ff9be0"; g.font = `${Math.round(S.per(0.036))}px ${SERIF}`; g.textAlign = "center"; g.fillText(["♪", "♫", "♩"][m.k], m.x + Math.sin(a * 6 + m.k) * S.per(0.00926), m.y - a * S.per(0.2037)); }
       g.globalAlpha = 1;
       /* the guitar's strings, ringing after a strum */
       const ring = t - strum; if (ring < 1.8) { const a = S.at(STRINGS[0][0], STRINGS[0][1]), b = S.at(STRINGS[1][0], STRINGS[1][1]), nx = -(b[1] - a[1]), ny = b[0] - a[0], nl = Math.hypot(nx, ny) || 1;
         g.save(); g.globalCompositeOperation = "lighter"; g.lineWidth = 1;
-        for (let s = 0; s < 6; s++) { const off = (s - 2.5) * S.per(3.2), amp = S.per(2.2) * (1 - ring / 1.8) * Math.sin(t * 60 + s); g.strokeStyle = `rgba(255,236,200,${0.55 * (1 - ring / 1.8) * S.fade})`; g.beginPath(); g.moveTo(a[0] + nx / nl * off, a[1] + ny / nl * off); g.quadraticCurveTo((a[0] + b[0]) / 2 + nx / nl * (off + amp), (a[1] + b[1]) / 2 + ny / nl * (off + amp), b[0] + nx / nl * off * 0.4, b[1] + ny / nl * off * 0.4); g.stroke(); }
+        for (let s = 0; s < 6; s++) { const off = (s - 2.5) * S.per(0.00296), amp = S.per(0.00204) * (1 - ring / 1.8) * Math.sin(t * 60 + s); g.strokeStyle = `rgba(255,236,200,${0.55 * (1 - ring / 1.8) * S.fade})`; g.beginPath(); g.moveTo(a[0] + nx / nl * off, a[1] + ny / nl * off); g.quadraticCurveTo((a[0] + b[0]) / 2 + nx / nl * (off + amp), (a[1] + b[1]) / 2 + ny / nl * (off + amp), b[0] + nx / nl * off * 0.4, b[1] + ny / nl * off * 0.4); g.stroke(); }
         g.restore(); }
       const bar = lv ? lv.bar : -1; if (PL && bar !== lastBar) { lastBar = bar; PL.refresh(); }
     },
