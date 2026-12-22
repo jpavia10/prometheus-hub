@@ -125,7 +125,7 @@
       var scale = place ? 1 : 0.8, bandCur = band;
       function size() { var d = Math.min(place ? 1.75 : 1, devicePixelRatio || 1) * scale; frameIt(); cv.width = Math.round(innerWidth * d); cv.height = Math.round(innerHeight * d); gl.viewport(0, 0, cv.width, cv.height); }
       size(); addEventListener("resize", function () { size(); wake(); }, { passive: true });
-      var t0 = performance.now(), last = t0, raf = 0, lastDraw = 0, vis = true;
+      var t0 = performance.now(), last = t0, raf = 0, lastDraw = 0, vis = !document.body.hasAttribute("data-world-asleep");
       function peeking() { return document.body && document.body.classList.contains("pk-world-peek"); }
       function scr() { return peeking() ? 0 : Math.max(0, (window.scrollY || 0) / Math.max(1, innerHeight)); }
       function draw(now) {
@@ -176,6 +176,8 @@
       o.done(cv);
       if (still) draw(performance.now()); else wake();
       window.PKWorld.state = st;
+      /* a page can put its painting to sleep while something else covers the whole screen (Athenaeum's tools over its room) */
+      window.PKWorld.pause = function (p) { vis = !p; if (!p) { last = performance.now(); wake(); } };
       return true;
     });
   }
