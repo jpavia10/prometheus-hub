@@ -4,6 +4,17 @@ Live since 17 Dec 2026 (V4.2, FX-20261216-CLAUDE-JOURNEYS). Permanent address: `
 
 **First workflow:** choose a quiet view, control sound and motion, hide the UI and restore it, without a score.
 
+
+**A place since 21 Dec 2026** ([the layout](../../docs/architecture/PLACE.md)). The painted oil lamp is lit (`stage.js`): its flame leans
+from a finger, a tap puts it out and the room's own lamplight goes with it, and the basin answers a touch with rings.
+
+- **Rests** (`rest.js`): a minute, two, five, ten, or until you sleep. The screen becomes the painting, leans in to the lamp, and the
+  flame rises for four seconds and falls for six; a few words, then none. "Until you sleep" darkens the room and fades the sound. The
+  screen is kept awake. Nothing is counted or kept.
+- **Something to listen to**: eight mixes of the field recordings, one tap each. **Places**: twelve paintings that fill the screen.
+
+As first shipped, all of it still here under "Make it yours":
+
 - **The view** (`#views`): twelve painted places (the hub's world paintings with their depth and lights maps), drawn live by
   `view.js` (WebGL): a slow drift and breath, depth parallax by pointer or tilt, lamps that glow, mist on the far planes. Motion:
   Still, Gentle or Drifting; parallax, lamps and mist each switch off. A device that asks for reduced motion starts Still.

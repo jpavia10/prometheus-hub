@@ -28,7 +28,7 @@
     bus = ctx.createGain(); bus.gain.value = 0.9; const warm = ctx.createBiquadFilter(); warm.type = "peaking"; warm.frequency.value = 230; warm.Q.value = 0.7; warm.gain.value = 2.5; const air = ctx.createBiquadFilter(); air.type = "highshelf"; air.frequency.value = 5200; air.gain.value = -3;
     const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 8; lim.ratio.value = 6; lim.attack.value = 0.004; lim.release.value = 0.22; bus.connect(warm); warm.connect(air); air.connect(lim); lim.connect(ctx.destination);
     wet = ctx.createConvolver(); const send = ctx.createGain(); send.gain.value = 0.3; const cut = ctx.createBiquadFilter(); cut.type = "highpass"; cut.frequency.value = 160; air.connect(cut); cut.connect(wet); wet.connect(send); send.connect(lim);
-    ready = (async () => { for (const ext of ["webm", "m4a"]) try { const r = await fetch("../../audio/ir/hall." + ext); if (!r.ok) continue; wet.buffer = await ctx.decodeAudioData(await r.arrayBuffer()); return; } catch (_) { /* the other kind, or no room at all */ } })();
+    ready = (async () => { for (const file of ["hall.webm", "hall.m4a"]) try { const r = await fetch(new URL("../../audio/ir/" + file, document.baseURI)); if (!r.ok) continue; wet.buffer = await ctx.decodeAudioData(await r.arrayBuffer()); return; } catch (_) { /* the other kind, or no room at all */ } })();
     return ctx;
   }
   const buffer = (midi) => { let b = made.get(midi); if (!b) { const d = string(midi, ctx.sampleRate); b = ctx.createBuffer(1, d.length, ctx.sampleRate); b.copyToChannel(d, 0); made.set(midi, b); } return b; };

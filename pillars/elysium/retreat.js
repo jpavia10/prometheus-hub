@@ -36,12 +36,18 @@
     { id: "frogs", name: "Frogs", group: "Night" },
     { id: "rainLight", name: "Light rain", group: "Weather" },
     { id: "wind", name: "Wind", group: "Weather" },
+    { id: "rainHeavy", name: "Hard rain", group: "Weather" },
+    { id: "windHowl", name: "Wind round the house", group: "Weather" },
   ];
   const MIXES = [
     { id: "garden", name: "The garden at noon", layers: { fountain: 0.55, birds: 0.35, windTrees: 0.25 } },
     { id: "water", name: "By the water", layers: { river: 0.5, lapping: 0.45, birds: 0.15 } },
     { id: "evening", name: "A warm evening", layers: { crickets: 0.4, frogs: 0.2, fountain: 0.3 } },
     { id: "rain", name: "Rain on the leaves", layers: { rainLight: 0.55, leaves: 0.2, wind: 0.15 } },
+    { id: "falls", name: "Under the falls", layers: { waterfall: 0.55, birds: 0.12 } },
+    { id: "storm", name: "Storm outside, dry inside", layers: { rainHeavy: 0.5, windHowl: 0.25 } },
+    { id: "snow", name: "Snow against the window", layers: { windHowl: 0.3, wind: 0.2 } },
+    { id: "pond", name: "The pond at midnight", layers: { frogs: 0.35, crickets: 0.3, lapping: 0.4 } },
   ];
   const MOTIONS = [
     { id: "still", name: "Still", speed: 0 },

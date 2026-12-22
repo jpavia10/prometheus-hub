@@ -750,8 +750,8 @@ with sync_playwright() as p:
             st = p8.evaluate("""() => { const cv = document.querySelector('.pk-stage canvas'), d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let lit = 0; for (let i = 3; i < d.length; i += 4 * 31) if (d[i] > 60) lit++;
               const g = document.querySelector('.place-go').getBoundingClientRect(), rows = [...document.querySelectorAll('.place-row')].map((r) => r.children.length), small = [...document.querySelectorAll('.place-go, .place-also, .place-item')].filter((x) => x.getBoundingClientRect().height < 44).length;
               return { lit, go: Math.round(g.bottom), rows, small, wide: document.documentElement.scrollWidth, cls: +window.__cls.toFixed(3), words: document.querySelector('.place-go').textContent.trim() }; }""")
-            stock[pid] = sum(st["rows"])
-            if mine or st["lit"] < 40 or st["go"] > 800 or len(st["rows"]) < 2 or sum(st["rows"]) < 6 or st["small"] or st["wide"] > 384 or st["cls"] > 0.02 or not st["words"]: plain.append(f"{pid}: {st} {mine[:1]}")
+            stock[pid] = sum(st["rows"])                                  # (at rest the harp's strings are the painter's own: nothing is drawn over them until one is touched, below)
+            if mine or (st["lit"] < 40 and pid != "orpheus") or st["go"] > 800 or len(st["rows"]) < 2 or sum(st["rows"]) < 6 or st["small"] or st["wide"] > 384 or st["cls"] > 0.02 or not st["words"]: plain.append(f"{pid}: {st} {mine[:1]}")
         except Exception as e: plain.append(f"{pid}: did not finish: {str(e)[:120]} {mine[:1]}")
         p8.close()
     book = {}
@@ -765,9 +765,18 @@ with sync_playwright() as p:
         if p8.locator(".cal-reader:not([hidden])").count() == 0: p8.tap(".place-go")
         p8.wait_for_selector(".cal-reader:not([hidden]) .cal-p", timeout=20000); p8.wait_for_timeout(700); book["kept"] = [at0, p8.evaluate("CALLIOPE.here().b")]
     except Exception as e: book["error"] = str(e)[:200]
+    harp = {}
+    if "orpheus" in places:
+        try:
+            p8 = c8.new_page(); p8.goto(f"{URL}pillars/orpheus/", wait_until="load"); p8.wait_for_selector(".place-go"); p8.wait_for_timeout(1500)
+            x, y = p8.evaluate("(() => { const p = __stage[0].S.at(530 / 1080, 900 / 1935); return [p[0], p[1]]; })()"); p8.touchscreen.tap(x, y); p8.wait_for_timeout(200)
+            harp["swinging"] = p8.evaluate("ORPHEUS_SCENE.st.filter((s) => s.a > 0.05).length"); p8.tap(".place-go"); p8.wait_for_function("ORPHEUS_ROOM.mode === 'listen' && ORPHEUS_ROOM.beat > 1", timeout=20000); harp["plays"] = True
+            p8.tap(".place-also"); p8.wait_for_function("ORPHEUS_ROOM.mode === 'self'", timeout=8000); i = p8.evaluate("ORPHEUS_ROOM.leads[0].n[0].i"); p8.evaluate("(i) => { ORPHEUS_ROOM.touch(i, 0.8); }", i); harp["learned"] = p8.evaluate("ORPHEUS_ROOM.step")
+        except Exception as e: harp["error"] = str(e)[:200]
+    okh = "orpheus" not in places or (harp.get("swinging", 0) >= 1 and harp.get("plays") and harp.get("learned") == 1)
     okb = book.get("turned") and book["turned"] != book["first"] and book.get("scrolled") == 0 and book.get("paragraphs", 0) > 60 and book.get("kept", [0, 1])[0] == book.get("kept", [0, 1])[1] > 0
-    proof("PLACE-1", "Every place opens on its painting with the painted object alive, one main button on the first screen and stocked shelves, with no jump and nothing off the side; in Calliope a finger turns the painted book to another book, opens it and finds the same line after a reload",
-          bool(places) and not plain and bool(okb), f"{len(places)} places, items on their shelves {stock}; book {book}" + ("; not right: " + " | ".join(plain) if plain else "")); c8.close()
+    proof("PLACE-1", "Every place opens on its painting with the painted object alive, one main button on the first screen and stocked shelves, with no jump and nothing off the side; in Calliope a finger turns the painted book to another book, opens it and finds the same line after a reload; the harp sounds, plays and teaches",
+          bool(places) and not plain and bool(okb) and bool(okh), f"{len(places)} places, items on their shelves {stock}; book {book}; harp {harp}" + ("; not right: " + " | ".join(plain) if plain else "")); c8.close()
     # The suspension is not a free pass: use the real application's navigation,
     # require no mixed stage load or hidden canvas, and check both workspaces.
     pk = c7.new_page(); ke=[]; mixed=[]

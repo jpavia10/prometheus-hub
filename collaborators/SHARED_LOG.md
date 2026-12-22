@@ -1,3 +1,7 @@
+## [2026-12-21] Claude · Music and Retreat open as places
+
+The painted harp plays: thirty strings under a finger, thirteen tunes from before 1929 by itself, or the next string lit while you play. The painted lamp in Elysium leads a rest of one minute to a whole night, goes out with a tap, and eight mixes and twelve full-screen places wait below it. Every place now shows its painting at once while the living one loads. The harp's sound was measured, not heard, by me: Joseph's ear decides.
+
 ## [2026-12-21] Claude · Reading opens as a place, the model for the other twelve
 
 Joseph asked for the placeholder pillars to be done with one shared layout. A pillar can now open on its whole painting with the painted object alive, one main button and stocked shelves (`kit/place.js`, `kit/place.css`, [rules](../docs/architecture/PLACE.md)). Calliope is first: the painted book turns its pages, seventeen public-domain books are ready, and any text can be read aloud. Every old tool, route and record is kept. Proof PLACE-1 covers any page with `data-place`. The other twelve are being built on it now by Claude; please don't edit those folders until they land.
