@@ -16,7 +16,9 @@
     "prometheus.mythos.canonSeedV3",
     "prometheus.mythos.worlds",
     "prometheus.mythos.activeWorld",
-    "prometheus.mythos.draft"
+    "prometheus.mythos.draft",
+    "prometheus.mythos.fort.v1",
+    "prometheus.mythos.fort.view"
   ],
   "reads": [
     "prometheus.athenaeum.ideas"
@@ -47,6 +49,18 @@
         "motif"
       ],
       "takesText": true
+    },
+    {
+      "id": "open-fort",
+      "label": "Open the Fort",
+      "open": "fort/",
+      "words": [
+        "fort",
+        "castle",
+        "island",
+        "town",
+        "build"
+      ]
     }
   ],
   "records": [

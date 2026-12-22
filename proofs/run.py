@@ -1499,6 +1499,40 @@ with sync_playwright() as p:
           and mw.get("garage") == 0 and any("future" in d for d in mw["dialogs"]) and mw.get("back", [0, 0])[0] > 0 and mw["back"][0] == mw["back"][1] and not mw["errors"],
           "; ".join(f"{k} {v}" for k, v in mw.items()))
 
+    # FORT-1 (2026-12-21): Mythos's Fort, on the path a finger takes. The Mythos page's own door opens the game; it draws in WebGL; the
+    # shared world holds every town with Joseph's land empty; a tap lays a wall, a drag a line; another town's land refuses; the page is
+    # closed and opened again and every piece is back; the first save is wiped and the second copy brings it back. ?keep=1 only draws when asked.
+    cf = b.new_context(viewport={"width": 384, "height": 832}, has_touch=True, is_mobile=True, **workflow_context); pf = cf.new_page(); errsf = []; ft = {}
+    def fort_page(page): page.on("pageerror", lambda e: errsf.append(str(e)[:200]) if not vt_dropped(e) else None); page.on("console", lambda m: errsf.append(m.text[:200]) if m.type == "error" and "ERR_" not in m.text else None)
+    fort_page(pf)
+    try:
+        FORT = WORKFLOW_URL + "pillars/mythos/fort/?keep=1&hour=15.6"
+        MINE = "() => window.__fort.W.towns.joseph.map((x) => [x.type, x.x, x.y, x.level, x.rotation].join()).sort()"
+        pf.goto(WORKFLOW_URL + "pillars/mythos/", wait_until="load"); ft["door"] = pf.evaluate("() => { const a = document.querySelector('a.my-fort'); return a ? a.getAttribute('href') : null; }")
+        pf.goto(WORKFLOW_URL + "pillars/mythos/#fort", wait_until="load"); pf.wait_for_url("**/mythos/fort/**", timeout=15000); ft["hash"] = "/mythos/fort/" in pf.url
+        pf.close(); pf = cf.new_page(); fort_page(pf)
+        pf.goto(FORT, wait_until="load"); pf.wait_for_function("window.__fortReady === true", timeout=90000); pf.wait_for_timeout(500)
+        ft["towns"] = pf.evaluate("() => Object.fromEntries(Object.entries(window.__fort.W.towns).map(([k, v]) => [k, v.length || v.n || v.count || 0]))")
+        pf.click("#dock [data-m=build]"); pf.evaluate("() => window.__fort.draw(9)"); ft["draw"] = pf.evaluate("() => ({ calls: window.__fort.S.stats.calls, tris: window.__fort.S.stats.tris })")
+        fx, fy = pf.evaluate("() => [Math.floor(window.__fort.S.cam.x), Math.floor(window.__fort.S.cam.y)]")
+        at = lambda x, y: pf.evaluate("([x, y]) => window.__fort.tileScreen(x, y)", [x, y])
+        q = at(fx - 3, fy - 3); pf.touchscreen.tap(q[0], q[1]); ft["tap"] = pf.evaluate(MINE) == [f"wall,{fx-3},{fy-3},1,0"]
+        qa, qb = at(fx - 2, fy - 3), at(fx + 4, fy - 3)
+        pf.evaluate("""([A, B]) => { const v = document.getElementById('view'); v.setPointerCapture = () => {}; const f = (t, x, y) => v.dispatchEvent(new PointerEvent(t, { pointerId: 7, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, bubbles: true, button: 0 }));
+          f('pointerdown', A[0], A[1]); for (let i = 1; i <= 14; i++) f('pointermove', A[0] + (B[0] - A[0]) * i / 14, A[1] + (B[1] - A[1]) * i / 14); f('pointerup', B[0], B[1]); }""", [qa, qb])
+        built = pf.evaluate(MINE); ft["line"] = len(built)
+        ft["refused"] = pf.evaluate("() => { window.__fort.goTo(3917, 1083, 30); return window.__fort.placeAt('house', 3905, 1083); }") is False
+        ft["line_saved"] = pf.inner_text("#saveline")
+        pf.wait_for_timeout(400); pf.close(); pf = cf.new_page(); fort_page(pf); pf.goto(FORT, wait_until="load"); pf.wait_for_function("window.__fortReady === true", timeout=90000)
+        ft["reopened"] = pf.evaluate(MINE) == built
+        pf.evaluate("() => localStorage.removeItem('prometheus.mythos.fort.v1')"); pf.close(); pf = cf.new_page(); fort_page(pf); pf.goto(FORT, wait_until="load"); pf.wait_for_function("window.__fortReady === true", timeout=90000)
+        ft["second_copy"] = pf.evaluate(MINE) == built
+    except Exception as e: ft["failed"] = str(e)[:240]
+    ft["errors"] = errsf[:4]; cf.close(); tw = ft.get("towns") or {}
+    proof("FORT-1", "The Fort: Mythos's own door opens it, every town is there and Joseph's land starts empty, a tap lays a wall and a drag a line, another town's land refuses, and what he built is back after the page is closed, even with the first save wiped",
+          not ft.get("failed") and ft.get("door") == "fort/" and ft.get("hash") and tw.get("joseph") == 0 and tw.get("sebastian", 0) >= 5450 and tw.get("gemini", 0) >= 6997 and tw.get("claude", 0) > 0
+          and (ft.get("draw") or {}).get("calls", 0) > 0 and ft.get("tap") and ft.get("line") == 8 and ft.get("refused") and ft.get("reopened") and ft.get("second_copy") and not ft["errors"], json.dumps(ft))
+
     skipped = [e for e in errs if "ViewTransition opt-in disabled" in e]; errs = [e for e in errs if e not in skipped]   # the browser dropping its own page-to-page morph is reported, not failed: no script of ours is involved and the page still lands
     proof("DECK-2", "No script errors during the run", not errs, ("; ".join(errs[:4]) or "none") + (f"; the browser skipped the page-to-page morph {len(skipped)} time(s) (open item: cause not found)" if skipped else ""))
     b.close()

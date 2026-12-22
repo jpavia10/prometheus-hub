@@ -1,0 +1,8 @@
+#!/usr/bin/env node
+/* world.json is the source of truth. This checks it and writes what the game loads: world/index.json and one town-<owner>.json each.
+   node tools/mythos/fort-pack.mjs          write
+   node tools/mythos/fort-pack.mjs --check  fail if the written files are stale */
+import { readFileSync, writeFileSync, existsSync } from "node:fs"; import { createHash } from "node:crypto"; import { resolve, dirname } from "node:path"; import { fileURLToPath } from "node:url"; import { COLORS, validate, pack, highways } from "./fort-lib.mjs";
+const dir = resolve(dirname(fileURLToPath(import.meta.url)), "../../pillars/mythos/fort/world"), check = process.argv.includes("--check"); const raw = readFileSync(resolve(dir, "world.json"), "utf8"), w = JSON.parse(raw); const err = validate(w); if (err.length) { console.error("INVALID\n" + err.slice(0, 30).map((e) => " - " + e).join("\n")); process.exit(1); }
+const packs = pack(w), files = {}; for (const [o, p] of Object.entries(packs)) files[`town-${o}.json`] = JSON.stringify(p) + "\n"; files["index.json"] = JSON.stringify({ v: 1, version: w.version, hash: createHash("sha256").update(raw).digest("hex").slice(0, 16), map: w.map, plots: w.plots.map((p) => ({ ...p, color: COLORS[p.owner], count: packs[p.owner].n })), roads: w.roads, landforms: w.landforms || [], highways: highways(w) }) + "\n";
+let stale = 0; for (const [f, s] of Object.entries(files)) { const at = resolve(dir, f); if (check) { if (!existsSync(at) || readFileSync(at, "utf8") !== s) { console.error("stale: " + f); stale++; } } else writeFileSync(at, s); } if (stale) process.exit(1); console.log(`${w.blocks.length} blocks, ${check ? "packs current" : "packs written"}: ` + Object.entries(packs).map(([o, p]) => `${o} ${p.n}`).join(", "));
