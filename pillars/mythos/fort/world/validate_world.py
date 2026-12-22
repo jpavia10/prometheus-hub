@@ -41,9 +41,12 @@ def check(world):
         if not b.get("placed_by") or not b.get("placed_at"):
             errors.append(f"{b['id']}: missing placed_by/placed_at")
         k = (b["x"], b["y"])
-        if k in seen and not (b["type"] == "wall" and seen[k] == "wall"):
-            errors.append(f"{b['id']}: overlaps {seen[k]} at {k}")
-        seen[k] = b["type"]
+        # one piece to a tile, except that walls stack, and one stair may stand on a wall (21 Dec 2026)
+        here = seen.setdefault(k, [])
+        if here and not (b["type"] in ("wall", "stairs") and all(t in ("wall", "stairs") for t in here)
+                         and (b["type"] == "wall" or "stairs" not in here)):
+            errors.append(f"{b['id']}: overlaps {here[-1]} at {k}")
+        here.append(b["type"])
     # new with the remodel: an AI may shape the ground of its own plot, never Joseph's and never a neighbour's
     for f in world.get("landforms", []):
         p, rx, ry = plots.get(f["owner"]), f.get("rx", f.get("r", 0)), f.get("ry", f.get("r", 0))

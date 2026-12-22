@@ -13,7 +13,7 @@ export const hash2 = (x, y, s = 0) => { let h = Math.imul(x | 0, 374761393) + Ma
 async function gunzip(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); const b = new Uint8Array(await r.arrayBuffer()); if (b[0] !== 0x1f || b[1] !== 0x8b) return b; /* the server already unpacked it */ return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()); }
 
 export class Land {
-  constructor(world) { this.world = world; this.plots = world.plots.map((p, i) => ({ ...p, i, x0: p.center[0] - p.radius, y0: p.center[1] - p.radius, ax: (i % 3) * PLOT, ay: Math.floor(i / 3) * PLOT, type: new Uint8Array(PLOT * PLOT), level: new Uint8Array(PLOT * PLOT), rot: new Uint8Array(PLOT * PLOT), stack: new Uint8Array(PLOT * PLOT), field: new Uint8Array(PLOT * PLOT) })); }
+  constructor(world) { this.world = world; this.plots = world.plots.map((p, i) => ({ ...p, i, x0: p.center[0] - p.radius, y0: p.center[1] - p.radius, ax: (i % 3) * PLOT, ay: Math.floor(i / 3) * PLOT, type: new Uint8Array(PLOT * PLOT), level: new Uint8Array(PLOT * PLOT), rot: new Uint8Array(PLOT * PLOT), stack: new Uint8Array(PLOT * PLOT), steps: new Uint8Array(PLOT * PLOT), field: new Uint8Array(PLOT * PLOT) })); }
   async load(base) {
     const raw = await gunzip(base + "world/terrain.bin.gz"), n = HN * HN; const hi = raw.subarray(0, n), lo = raw.subarray(n, 2 * n), fo = raw.subarray(2 * n, 3 * n); const H = this.H = new Float32Array(n), F = this.F = new Uint8Array(n);
     for (let j = 0, q = 0; j < HN; j++) { let ph = 0, pf = 0; for (let i = 0; i < HN; i++, q++) { let d = (hi[q] << 8) | lo[q]; d = (d >>> 1) ^ -(d & 1); ph += d; H[q] = ph / 200; pf = (pf + fo[q]) & 255; F[q] = pf; } }
@@ -29,7 +29,8 @@ export class Land {
   tile(x, y) { const p = this.plotAt(x, y); return p ? p.type[(y - p.y0) * PLOT + x - p.x0] : 0; }
   name(x, y) { const t = this.tile(x, y); return t ? NAMES[t - 1] : ""; }
   stackAt(x, y) { const p = this.plotAt(x, y); return p ? p.stack[(y - p.y0) * PLOT + x - p.x0] : 0; }
-  put(x, y, type, level, rot, stack) { const p = this.plotAt(x, y); if (!p) return; const q = (y - p.y0) * PLOT + x - p.x0; p.type[q] = type ? IDX[type] : 0; p.level[q] = level || 1; p.rot[q] = rot || 0; p.stack[q] = stack || 0; }
+  /* steps: a stair standing on a wall, 1 + the way it was turned; 0 = none */ stepsAt(x, y) { const p = this.plotAt(x, y); return p ? p.steps[(y - p.y0) * PLOT + x - p.x0] : 0; }
+  put(x, y, type, level, rot, stack, steps) { const p = this.plotAt(x, y); if (!p) return; const q = (y - p.y0) * PLOT + x - p.x0; p.type[q] = type ? IDX[type] : 0; p.level[q] = level || 1; p.rot[q] = rot || 0; p.stack[q] = stack || 0; p.steps[q] = steps || 0; }
 
   buildTextures() {
     const T = (data, w, h, fmt, type, o = {}) => { const t = new THREE.DataTexture(data, w, h, fmt, type); t.wrapS = t.wrapT = o.wrap || THREE.ClampToEdgeWrapping; t.magFilter = o.near ? THREE.NearestFilter : THREE.LinearFilter; t.minFilter = o.mip ? THREE.LinearMipmapLinearFilter : o.near ? THREE.NearestFilter : THREE.LinearFilter; t.generateMipmaps = !!o.mip; t.unpackAlignment = 1; t.needsUpdate = true; return t; };

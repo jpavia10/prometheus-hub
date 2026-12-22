@@ -7,10 +7,10 @@
 export const CATS = ["Defense", "Housing", "Resources", "Town", "Land", "Nature", "Life", "Wonder"];
 const T = (cat, label, color, o = {}) => ({ cat, label, color, ...o });
 export const TYPES = {
-  wall: T("Defense", "Wall", "#a39a8b", { link: "wall", paint: 1, say: "Stacks. Tap a wall on a wall to raise it." }),
+  wall: T("Defense", "Wall", "#a39a8b", { link: "wall", paint: 1, say: "Joins on every side, slants too. Tap a wall to raise it." }),
   gate: T("Defense", "Gate", "#978c7c", { link: "wall", say: "Always open. The road runs through." }),
   tower: T("Defense", "Tower", "#978c7c", { link: "wall", lit: 1, say: "Stands with the wall beside it." }),
-  stairs: T("Defense", "Stairs", "#ada393", { say: "Climbs to the wall it touches." }),
+  stairs: T("Defense", "Stairs", "#ada393", { paint: 1, say: "Climbs to the wall beside it. Tap a wall to put stairs on top, up to a higher one." }),
   palisade: T("Defense", "Palisade", "#7d5c3c", { link: "palisade", paint: 1, isNew: 1, say: "Sharpened logs. Joins itself." }),
   keep: T("Defense", "Keep", "#a89e8c", { lit: 1, isNew: 1, say: "The last strong house." }),
   barracks: T("Defense", "Barracks", "#a9744f", { lit: 1 }),
@@ -98,3 +98,5 @@ export const isWater = (t) => !!(TYPES[t] && TYPES[t].water);
 export const isBuilding = (t) => !!TYPES[t] && !TYPES[t].surface && !TYPES[t].link && !TYPES[t].flora;
 export const WALL_H = 0.6;   // one wall level, in tiles
 export const plotOf = (plots, x, y) => plots.find((p) => x >= p.center[0] - p.radius && x < p.center[0] + p.radius && y >= p.center[1] - p.radius && y < p.center[1] + p.radius) || null;
+/* what may share a tile: walls stack on walls, and one stair may stand on a wall */
+export const share = (a, b) => (a === "wall" && (b === "wall" || b === "stairs")) || (a === "stairs" && b === "wall");

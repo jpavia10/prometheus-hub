@@ -1,7 +1,7 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
-> 21 Dec 2026 · [The Fort](pillars/mythos/fort/README.md) opens from Mythos and from the Mythos room in the city. Proof FORT-1 builds by touch, closes the page and finds every piece again. Joseph's changes reach the shared world by a change file he sends; nothing syncs by itself. Frame rate on a physical Galaxy is not measured.
+> 21 Dec 2026 · [The Fort](pillars/mythos/fort/README.md) opens from Mythos and from the Mythos room in the city. Walls join on the diagonal and bend; stairs climb from wall to wall. Proof FORT-1 builds by touch, closes the page and finds every piece again. Joseph's changes reach the shared world by a change file he sends; nothing syncs by itself. Joseph reports it runs well on his Galaxy; no frame rate is recorded.
 
 > 21 Dec 2026 · [Camera and Back checks](tools/review/painted/README.md) cover the exterior pullback, the switch to 8K and browser history. Foundry’s readiness simulator now mounts. The unrelated optional panel error remains on 23 other app pages. Physical Galaxy timing remains open.
 

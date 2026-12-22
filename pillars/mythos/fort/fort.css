@@ -33,7 +33,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;background:rad
 #pieces button[aria-pressed=true]{border-color:var(--brass);background:#e9c98a26}
 #pieces canvas{display:block;width:76px;height:68px;margin:0 auto 3px}
 #tool{display:flex;align-items:center;gap:8px;padding:4px 10px 2px}#hint{flex:1;font-size:13px;color:var(--dim);line-height:1.3;min-width:0}
-#tool button{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;border-radius:22px;border:1px solid var(--line);font-size:13.5px}#tool svg{width:17px;height:17px}
+#tool{min-height:22px}#tools{display:flex;align-items:center;gap:8px;padding:4px 10px 4px}#tools>button,#shape,#tall{flex:none;display:flex;align-items:center;min-height:46px;border-radius:23px;border:1px solid var(--line)}#tools>button{gap:6px;padding:0 14px;font-size:13.5px}#tools svg{width:18px;height:18px}
+#tools [hidden]{display:none}#shape{padding:0 2px}#shape button{width:44px;min-height:44px;display:grid;place-items:center;border-radius:22px;color:var(--dim)}#shape button[aria-pressed=true]{color:#17120a;background:var(--brass)}
+#tall{margin-left:auto}#tall button{width:44px;min-height:44px;display:grid;place-items:center;border-radius:22px}#tall button:disabled{opacity:.35}#tall b{min-width:58px;text-align:center;font-weight:600;font-size:14px;white-space:nowrap}
+#sound .x{display:none}#sound[aria-pressed=false] .w{display:none}#sound[aria-pressed=false] .x{display:inline}#sound[aria-pressed=false]{color:var(--dim)}
 body[data-mode=build] #side{gap:6px}
 #card{position:fixed;left:10px;right:10px;bottom:calc(80px + var(--safe-b));max-width:460px;margin:auto;background:#101a22f2;border:1px solid var(--line);border-radius:18px;padding:10px 12px 12px;box-shadow:0 10px 40px #0009;backdrop-filter:blur(10px)}
 #card .r{display:flex;gap:12px;align-items:center}#card canvas{width:74px;height:66px;flex:none}
