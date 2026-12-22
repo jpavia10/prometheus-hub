@@ -154,12 +154,19 @@
     ["register", "The register", "Every paper, by drawer", "#r-list", "M-26 -28h52v56h-52z M-26 -8h52 M-26 12h52 M-6 -18h12 M-6 2h12 M-6 22h12"],
     ["passport", "Passport validity", "The six-month mark", "#r-pass-v2", "M-20 -30h40v60h-40z M0 -4m-10 0a10 10 0 1 0 20 0a10 10 0 1 0 -20 0 M-10 20h20"],
   ];
+  /* the sourced reference panels this pillar carries (kit/refs.js), each one tap away: real things to open on a fresh device */
+  function refShelf() {
+    const L = (window.PK_REFS_LIST || []).filter((r) => r.el && r.el.isConnected);
+    return L.length ? { id: "refs", title: "Worth knowing", note: "Sourced: every line with the page it came from", shape: "square", items: L.map((r, i) => ({ id: r.id || "r" + i, title: r.title, sub: `${r.n} sourced line${r.n === 1 ? "" : "s"}${r.intro ? " · " + r.intro : ""}`, art: { sig: "ref" + (r.id || i) + r.n, draw: (g, w, ht) => { const bg = g.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, "#1b1e2a"); bg.addColorStop(1, "#07080d"); g.fillStyle = bg; g.fillRect(0, 0, w, ht); g.strokeStyle = "#f4d494"; g.lineWidth = Math.max(2, w / 46); g.lineCap = "round"; const x0 = w * 0.3, x1 = w * 0.7; for (let k = 0; k < 4; k++) { const y = ht * (0.32 + k * 0.12); g.globalAlpha = k ? 0.55 : 1; g.beginPath(); g.moveTo(x0, y); g.lineTo(k ? x1 - (k % 2) * w * 0.12 : x1, y); g.stroke(); } g.globalAlpha = 1; } }, open: () => { if (PK.reveal) PK.reveal(r.el); else r.el.scrollIntoView({ block: "start" }); } })) } : null;
+  }
+  addEventListener("pk:refs", () => { clearTimeout(refShelf.t); refShelf.t = setTimeout(() => { try { if (typeof PL !== "undefined" && PL && PL.refresh) PL.refresh(); } catch (_) {} }, 120); });
   function shelves() {
     const X = read(), pressing = X.docs.filter((x) => ["overdue", "urgent", "soon"].includes(x.c.flag)), dated = X.docs.filter((x) => x.c.flag === "ok").slice(0, 8);
     const item = (x) => ({ id: x.d.id, title: x.d.title, sub: [x.d.category, when(x.c)].filter(Boolean).join(" · "), art: { sig: "p" + x.d.id + x.d.due + x.c.flag + x.c.days, draw: (g, w, ht) => paper(g, w, ht, x) }, open: () => A.open(x.d.id) });
     return [
       pressing.length ? { id: "due", title: "Needs you", note: "Overdue and due soon", shape: "square", items: pressing.map(item) } : null,
       dated.length ? { id: "ahead", title: "Further out", note: "The next dates on file", shape: "square", items: dated.map(item) } : null,
+      refShelf(),
       { id: "tools", title: "The archive", shape: "square", items: TOOLS.map(([id, t, sb, q, d]) => ({ id, title: t, sub: sb, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => reveal(q) })) },
     ];
   }

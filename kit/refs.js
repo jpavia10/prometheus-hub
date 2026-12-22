@@ -79,6 +79,10 @@
     });
     p.appendChild(list);
     p.appendChild(el("p", "pk-refs-foot", o.foot || "Sourced reference rows with verbatim citations. Open the primary source before relying on a statutory figure."));
-    place(p); return p;
+    place(p);
+    /* the place pages shelve these panels (22 Dec 2026): a fresh device still has real, sourced things to open */
+    (window.PK_REFS_LIST = window.PK_REFS_LIST || []).push({ id: o.id || "", title: str(o.title), intro: str(o.intro), n: o.rows.length, el: p });
+    try { dispatchEvent(new Event("pk:refs")); } catch (_) { /* an old browser */ }
+    return p;
   };
 })();
