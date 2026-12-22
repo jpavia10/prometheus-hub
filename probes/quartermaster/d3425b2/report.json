@@ -1,0 +1,485 @@
+{
+ "pillar": "quartermaster",
+ "taken": "2026-12-22T11:00:13Z",
+ "sets": {
+  "before": {
+   "commit": "ede835813717fb32f1eee59f66a08c6331435078",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.36,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Quartermaster \u00b7 Supply & Valley Runs"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Quartermaster \u00b7 mountain logistics & par"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Queued Stops"
+       ],
+       [
+        "span.pk-cp-kicker",
+        11,
+        "Logistics Horizon \u00b7 30-Day Par Runway & "
+       ],
+       [
+        "span.pk-cp-live",
+        11,
+        "Local Stock & Stops"
+       ],
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Queued Corridors:"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "Mountain Dispatch & Stop Queue"
+       ],
+       [
+        "span.stat-k",
+        10,
+        "Open Pickup Stops"
+       ],
+       [
+        "button#qm-copy-aisle.btn.quiet",
+        12.5,
+        "Copy Aisle-Sorted Run Sheet"
+       ],
+       [
+        "div.stat-k",
+        10,
+        "Sorento Fit \u00b7 ROOF RACK OR DELIVERY"
+       ],
+       [
+        "span",
+        12,
+        "Your supply ledger and valley-run queue "
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Aegis"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 4488
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.21,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Quartermaster \u00b7 Supply & Valley Runs"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Quartermaster \u00b7 mountain logistics & par"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Queued Stops"
+       ],
+       [
+        "span.pk-cp-kicker",
+        11,
+        "Logistics Horizon \u00b7 30-Day Par Runway & "
+       ],
+       [
+        "span.pk-cp-live",
+        11,
+        "Local Stock & Stops"
+       ],
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Queued Corridors:"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "h2",
+        11,
+        "Mountain Dispatch & Stop Queue"
+       ],
+       [
+        "span.stat-k",
+        10,
+        "Open Pickup Stops"
+       ],
+       [
+        "button#qm-copy-aisle.btn.quiet",
+        12.5,
+        "Copy Aisle-Sorted Run Sheet"
+       ],
+       [
+        "div.stat-k",
+        10,
+        "Sorento Fit \u00b7 ROOF RACK OR DELIVERY"
+       ],
+       [
+        "span",
+        12,
+        "Your supply ledger and valley-run queue "
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Aegis"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "button#t-runs.tab",
+        151,
+        40,
+        "Valley Run Bundler"
+       ],
+       [
+        "button#t-calc.tab",
+        157,
+        40,
+        "Drive vs. Ship Math"
+       ],
+       [
+        "button#t-stock.tab",
+        133,
+        40,
+        "Par-Level Stock"
+       ],
+       [
+        "button#t-sync.tab",
+        153,
+        40,
+        "Cross-Pillar Intake"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "button#qm-copy-aisle.btn.quiet",
+        191,
+        34,
+        "Copy Aisle-Sorted Run Sheet"
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 2920
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "d3425b205e6c83cb5749e929d0b6e96f6c5c2c31",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-routes.png",
+      "phone-05-run-today.png",
+      "phone-06-ran.png"
+     ],
+     "errors": [],
+     "load_s": 0.29,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 5038
+     },
+     "start": {
+      "kicker": "The supply office",
+      "title": "Queue the next thing you need from the valley",
+      "sub": "Errands wait here until there are enough to make the drive down the pass worth it, or shipping wins.",
+      "go": "Queue a stop"
+     },
+     "queued": {
+      "stops": 2,
+      "card": {
+       "kicker": "2 stops queued",
+       "title": "2 on the Bakersfield corridor",
+       "sub": "With your settings the drive costs about $23 and shipping is cheaper. Wait for more stops, or have it delivered.",
+       "go": "Compare shipping"
+      }
+     },
+     "route": {
+      "filter": "all",
+      "card": {
+       "kicker": "2 stops queued",
+       "title": "2 on the Bakersfield corridor",
+       "sub": "With your settings the drive costs about $23 and shipping is cheaper. Wait for more stops, or have it delivered.",
+       "go": "Compare shipping"
+      }
+     },
+     "planned": {
+      "kicker": "Valley run \u00b7 today",
+      "title": "Did the Bakersfield run happen?",
+      "sub": "2 stops still open on it. Ran it marks them picked up and takes the run off the calendar.",
+      "go": "Ran it"
+     },
+     "ran": {
+      "stops": 0,
+      "run": {
+       "id": "mxylev2jrft8d",
+       "at": "2026-12-22T11:00:42.571Z",
+       "corridor": "bakersfield",
+       "date": "2026-12-22",
+       "note": "",
+       "ranAt": "2026-12-22",
+       "closed": 2
+      },
+      "cal": [
+       true
+      ],
+      "card": {
+       "kicker": "The supply office",
+       "title": "Queue the next thing you need from the valley",
+       "sub": "Errands wait here until there are enough to make the drive down the pass worth it, or shipping wins.",
+       "go": "Queue a stop"
+      }
+     },
+     "result": "ran: stops picked up, run off the calendar"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-routes.png",
+      "desktop-05-run-today.png",
+      "desktop-06-ran.png"
+     ],
+     "errors": [],
+     "load_s": 0.33,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 3811
+     },
+     "start": {
+      "kicker": "The supply office",
+      "title": "Queue the next thing you need from the valley",
+      "sub": "Errands wait here until there are enough to make the drive down the pass worth it, or shipping wins.",
+      "go": "Queue a stop"
+     },
+     "queued": {
+      "stops": 2,
+      "card": {
+       "kicker": "2 stops queued",
+       "title": "2 on the Bakersfield corridor",
+       "sub": "With your settings the drive costs about $23 and shipping is cheaper. Wait for more stops, or have it delivered.",
+       "go": "Compare shipping"
+      }
+     },
+     "route": {
+      "filter": "bakersfield",
+      "card": {
+       "kicker": "Bakersfield \u00b7 84 mi round trip",
+       "title": "2 stops on this corridor",
+       "sub": "Driving it costs about $23 with your settings; delivery at the surcharge in the math tab is $15, so shipping wins.",
+       "go": "Plan this run"
+      }
+     },
+     "planned": {
+      "kicker": "Valley run \u00b7 today",
+      "title": "Did the Bakersfield run happen?",
+      "sub": "2 stops still open on it. Ran it marks them picked up and takes the run off the calendar.",
+      "go": "Ran it"
+     },
+     "ran": {
+      "stops": 0,
+      "run": {
+       "id": "mxylf8rro17zk",
+       "at": "2026-12-22T11:01:00.327Z",
+       "corridor": "bakersfield",
+       "date": "2026-12-22",
+       "note": "",
+       "ranAt": "2026-12-22",
+       "closed": 2
+      },
+      "cal": [
+       true
+      ],
+      "card": {
+       "kicker": "Bakersfield \u00b7 84 mi round trip",
+       "title": "Nothing queued on this corridor",
+       "sub": "Home Depot, Costco, Lumber, Bulk Grocery",
+       "go": "Queue a stop"
+      }
+     },
+     "result": "ran: stops picked up, run off the calendar"
+    }
+   ]
+  }
+ }
+}
