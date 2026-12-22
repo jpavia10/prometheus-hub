@@ -71,6 +71,7 @@ body.am-cooking { overflow: hidden; }
 .am-cmain { overflow: auto; padding: 20px clamp(20px, 6vw, 80px); display: grid; align-content: safe center; gap: 18px; }
 .am-stepno { margin: 0; font: 500 16px var(--sans); color: #e8b86a; text-transform: none; }
 .am-step { margin: 0; font: 400 clamp(1.72rem, 4.4vw, 2.8rem)/1.34 var(--p-serif); overflow-wrap: anywhere; }
+.am-cguide { margin: 0; font-size: 15px; line-height: 1.45; color: #e3cda6; } .am-cguide[hidden] { display: none; } .am-cguide a { color: #ffd98f; } .am-page .am-guide { font-weight: 600; }
 .am-timers, .am-running { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 body[data-place].pk-v2 .am-cook .am-timerbtn { min-height: 54px; font-size: 16.5px; border-color: #e8b86a; color: #ffe2ae; }
 .am-timer { display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 16px; border-radius: 16px; background: rgba(251, 238, 214, .09); font-size: 15px; font-variant-numeric: tabular-nums; } .am-timer b { font-size: 1.5rem; color: #ffd98f; } .am-timer.done { background: #a5522a; } .am-timer .btn { min-width: 44px; }

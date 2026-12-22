@@ -8,9 +8,9 @@
   const D = window.DEMETER_ROOM; if (!D) return;
   const Y0 = 800, Y1 = 1420, CUT = [[0, 4], [4, 6], [6, 8]], MH = 460, W = 1080, H = 1935, NX = 15, NY = 8, GW = 90, GH = 24, WY0 = 1000, WY1 = 1250;
   const ROOTS = [[384, 1207], [446, 1208], [520, 1207], [605, 1205], [672, 1207], [730, 1211], [402, 1170], [460, 1174], [530, 1158], [604, 1155], [666, 1172], [715, 1170], [531, 1135]];
-  const VS = "attribute vec4 a;uniform vec2 R;varying vec2 p;void main(){p=a.zw;gl_Position=vec4(a.x/R.x*2.-1.,1.-a.y/R.y*2.,0.,1.);}";
+  const VS = "attribute vec4 a;uniform vec2 R;varying vec2 p;varying float sy;void main(){p=a.zw;sy=a.y;gl_Position=vec4(a.x/R.x*2.-1.,1.-a.y/R.y*2.,0.,1.);}";
   const FS = (part) => `#define PART ${part}
-    precision highp float;varying vec2 p;uniform sampler2D P,M,N;uniform float T,B,SC,LG;uniform vec3 S[13];uniform vec4 G[4];
+    precision highp float;varying vec2 p;varying float sy;uniform float TOP;uniform sampler2D P,M,N;uniform float T,B,SC,LG;uniform vec3 S[13];uniform vec4 G[4];
     float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
     float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
     vec4 map(vec2 q){return texture2D(M,vec2(q.x/1080.,(q.y-800.)/460.))*step(q.y,1258.);}
@@ -34,7 +34,7 @@
     #if PART<2
       float lum=dot(c,vec3(.3,.6,.1)),w=wet(p),sw=w*m.g;
       c*=1.-.56*sw;c.b+=.018*sw;c+=sw*smoothstep(.34,.62,lum)*vec3(.20,.22,.25);
-      float lw=w*m.b*step(.01,m.b);c*=1.+.10*lw;c+=lw*step(.965,h(floor(p/3.)))*(.35+.3*sin(T*3.+p.x))*vec3(.8,.9,1.);
+      float lw=w*m.b*step(.01,m.b);c*=1.+.10*lw;vec2 dc=floor(p/7.),df=fract(p/7.)-.5-(vec2(h(dc+3.),h(dc+9.))-.5)*.5;c+=lw*step(.86,h(dc))*smoothstep(.2,.04,length(df))*(.34+.2*sin(T*3.+dc.x*5.))*vec3(.8,.9,1.);
       a=max(max(a,near),max(sw,lw*.8));
     #endif
     #if PART>0
@@ -42,14 +42,14 @@
       float zone=smoothstep(1100.,1170.,p.y)*(1.-smoothstep(1330.,1410.,p.y));c*=mix(1.,.84+.34*li,zone*LG);c+=zone*LG*li*vec3(.035,.026,.008);
       a=max(a,zone);
     #endif
-      a*=smoothstep(800.,826.,p.y);c*=1.-.55*smoothstep(0.,1.1,SC);gl_FragColor=vec4(c*a,a);}`;
+      a*=smoothstep(800.,826.,p.y);c*=1.-.55*smoothstep(0.,1.1,SC);c=mix(c,vec3(.0235,.047,.0706),.5*clamp(1.-(sy+TOP)/110.,0.,1.));gl_FragColor=vec4(c*a,a);}`;
   let gl = null, prs = [], cv = null, buf = null, ready = false, dirty = true, failed = false;
   const img = (s) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = s; });
   async function start() {
     const [paint, map] = await Promise.all([img("../../art/worlds/world_demeter.webp"), img("bed.webp")]); cv = document.createElement("canvas"); gl = cv.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) throw Error("no webgl");
     const crop = document.createElement("canvas"); crop.width = W; crop.height = Y1 - Y0; crop.getContext("2d").drawImage(paint, 0, Y0, W, Y1 - Y0, 0, 0, W, Y1 - Y0);
     const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); return x; };
-    const vs = sh(gl.VERTEX_SHADER, VS); prs = CUT.map((_, i) => { const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS(i))); gl.bindAttribLocation(pr, 0, "a"); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw Error("link"); gl.useProgram(pr); const U = {}; for (const k of ["R", "P", "M", "N", "T", "B", "SC", "LG", "S", "G"]) U[k] = gl.getUniformLocation(pr, k); gl.uniform1i(U.P, 0); gl.uniform1i(U.M, 1); gl.uniform1i(U.N, 2); return { pr, U }; });
+    const vs = sh(gl.VERTEX_SHADER, VS); prs = CUT.map((_, i) => { const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS(i))); gl.bindAttribLocation(pr, 0, "a"); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw Error("link"); gl.useProgram(pr); const U = {}; for (const k of ["R", "P", "M", "N", "T", "B", "SC", "TOP", "LG", "S", "G"]) U[k] = gl.getUniformLocation(pr, k); gl.uniform1i(U.P, 0); gl.uniform1i(U.M, 1); gl.uniform1i(U.N, 2); return { pr, U }; });
     const tex = (i, src) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); if (src) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); }; tex(0, crop); tex(1, map); tex(2);
     const ix = []; for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const a = j * (NX + 1) + i, b = a + NX + 1; ix.push(a, a + 1, b, b, a + 1, b + 1); } gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW); buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.disable(gl.BLEND);
     /* the map again, small, for the rain: where is leaf, where is soil */
@@ -92,7 +92,7 @@
           if (dirty) { for (let i = 0; i < wetG.length; i++) wetB[i] = Math.round(Math.min(1, wetG[i]) * 255); gl.activeTexture(gl.TEXTURE2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, GW, GH, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, wetB); dirty = false; }
           ROOTS.forEach((r, i) => { Su[i * 3] = r[0]; Su[i * 3 + 1] = r[1]; Su[i * 3 + 2] = S.still ? 0.12 : size[i]; }); gusts.forEach((q, i) => { Gu[i * 4] = q.x; Gu[i * 4 + 1] = q.v; Gu[i * 4 + 2] = q.r; Gu[i * 4 + 3] = q.dip; });
           gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); const sc = Math.max(0, (window.scrollY || 0) / innerHeight);
-          prs.forEach(({ pr, U }, i) => { gl.useProgram(pr); gl.uniform2f(U.R, S.w, hh); gl.uniform1f(U.T, S.still ? 2 : t); gl.uniform1f(U.B, S.still ? 0.2 : 1); gl.uniform1f(U.LG, 1); gl.uniform1f(U.SC, sc); if (U.S) gl.uniform3fv(U.S, Su); if (U.G) gl.uniform4fv(U.G, Gu); const [r0, r1] = CUT[i]; gl.drawElements(gl.TRIANGLES, (r1 - r0) * NX * 6, gl.UNSIGNED_SHORT, r0 * NX * 12); });
+          prs.forEach(({ pr, U }, i) => { gl.useProgram(pr); gl.uniform2f(U.R, S.w, hh); gl.uniform1f(U.T, S.still ? 2 : t); gl.uniform1f(U.B, S.still ? 0.2 : 1); gl.uniform1f(U.LG, 1); gl.uniform1f(U.SC, sc); gl.uniform1f(U.TOP, top); if (U.S) gl.uniform3fv(U.S, Su); if (U.G) gl.uniform4fv(U.G, Gu); const [r0, r1] = CUT[i]; gl.drawElements(gl.TRIANGLES, (r1 - r0) * NX * 6, gl.UNSIGNED_SHORT, r0 * NX * 12); });
           if (S.still) g.drawImage(cv, 0, top, S.w, hh);                                      // one frame: into the scene's own canvas
           else { if (!cv.isConnected) { cv.setAttribute("aria-hidden", "true"); S.canvas.after(cv); } const st = `position:absolute;left:0;top:0;width:${S.w}px;height:${hh}px;transform:translateY(${top}px);z-index:-1;pointer-events:none;opacity:${S.fade == null ? 1 : S.fade.toFixed(3)}`; if (cv.__st !== st) { cv.__st = st; cv.style.cssText = st; } }   // laid under it, so nothing is copied back from the graphics chip
         }

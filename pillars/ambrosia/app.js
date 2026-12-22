@@ -121,11 +121,11 @@
   /* ---------- cooking mode ---------- */
   let cook = null, wake = null, tick = 0;
   const stage = h("div.am-cook", { role: "dialog", "aria-modal": "true", "aria-label": "Cooking", hidden: "", tabindex: "-1" }), bar = h("div.am-cprog", { "aria-hidden": "true" }), pill = h("button.am-pill", { type: "button", hidden: "", onclick: () => { const c = cooking(); if (c) openCook(c.id); } });
-  const stepText = h("p.am-step", { "aria-live": "polite" }), stepNo = h("p.am-stepno"), timerRow = h("div.am-timers"), running = h("ul.am-running"), ingList = h("ul.am-tick");
+  const stepText = h("p.am-step", { "aria-live": "polite" }), stepNo = h("p.am-stepno"), guide = h("p.am-cguide", { hidden: "" }), timerRow = h("div.am-timers"), running = h("ul.am-running"), ingList = h("ul.am-tick");
   const prev = h("button.btn.quiet.am-nav", { type: "button", onclick: () => go(-1) }, "‹ Back"), next = h("button.btn.am-nav", { type: "button", id: "am-next", onclick: () => go(1) }, "Next ›");
   const ingBox = h("details.am-ingbox", null, h("summary", null, "Ingredients"), ingList);
   stage.append(h("div.am-cbar", null, h("b.am-ctitle"), h("button.btn.quiet.small", { type: "button", id: "am-leave", onclick: () => closeCook() }, "Close")), bar,
-    h("div.am-cmain", null, stepNo, stepText, timerRow, running), h("div.am-cfoot", null, ingBox, h("div.am-navs", null, prev, next)));
+    h("div.am-cmain", null, stepNo, stepText, guide, timerRow, running), h("div.am-cfoot", null, ingBox, h("div.am-navs", null, prev, next)));
   document.body.append(stage, pill);
   const saveCook = () => S.set("cooking", cook);
   async function lock(on) {
@@ -164,6 +164,8 @@
     bar.replaceChildren(...r.steps.map((_, i) => h("i" + (i < cook.step ? ".done" : i === cook.step ? ".on" : ""))));
     stepNo.textContent = `Step ${cook.step + 1} of ${r.steps.length}`; stepText.textContent = s;
     prev.disabled = cook.step === 0; next.textContent = cook.step === r.steps.length - 1 ? "Finish" : "Next ›";
+    /* where a step names a safe temperature, the page says what kind of number it is and where the official one lives */
+    const temp = r.book && BOOK.byId(r.book).safe && /\b(145|160|165)°F/.test(s) && !/oven/i.test(s); guide.hidden = !temp; if (temp) guide.replaceChildren("General guidance. The official number: ", h("a", { href: BOOK.SEE.temps.url, target: "_blank", rel: "noopener" }, BOOK.SEE.temps.title), ".");
     timerRow.replaceChildren(...R.timers(s).map((t) => h("button.btn.quiet.am-timerbtn", { type: "button", onclick: () => { ready(); cook.timers.push({ label: t.label, step: cook.step, ends: Date.now() + t.seconds * 1000 }); saveCook(); ticking(); } }, `Start a ${span(t.seconds)} timer`)));
     ingList.replaceChildren(...r.ingredients.map((l, i) => h("li", null, h("label", null, h("input", { type: "checkbox", checked: cook.ticked.includes(i) ? "" : null, onchange: (e) => { cook.ticked = e.target.checked ? cook.ticked.concat(i) : cook.ticked.filter((x) => x !== i); saveCook(); } }), l))));
     paintTimers();
