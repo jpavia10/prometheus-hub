@@ -1,6 +1,6 @@
-## [2026-12-22] Claude · The Fort: the woods
+## [2026-12-22] Claude · The Fort: the woods, and the sound of soldiers
 
-Pines photographed nearly black and one oak's bark nearly white, so from the middle distance the forests looked like soot with ice at its feet. Both are corrected in the tree shader; no picture file changed.
+Pines photographed nearly black and one oak's bark nearly white, so from the middle distance the forests looked like soot with ice at its feet. Both are corrected in the tree shader; no picture file changed. With the sound on, a horn sounds when raiders are sighted, a drum when someone finishes training, and bows, blades and a gate being beaten in are heard by how close he is looking (made in the browser; nobody has listened to them yet).
 
 ## [2026-12-22] Claude · Mythos opens on the Fort
 
