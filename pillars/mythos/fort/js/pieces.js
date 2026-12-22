@@ -13,7 +13,8 @@ export const TYPES = {
   stairs: T("Defense", "Stairs", "#ada393", { paint: 1, say: "Climbs to the wall beside it. Tap a wall to put stairs on top, up to a higher one." }),
   palisade: T("Defense", "Palisade", "#7d5c3c", { link: "palisade", paint: 1, isNew: 1, say: "Sharpened logs. Joins itself." }),
   keep: T("Defense", "Keep", "#a89e8c", { lit: 1, isNew: 1, say: "The last strong house." }),
-  barracks: T("Defense", "Barracks", "#a9744f", { lit: 1 }),
+  barracks: T("Defense", "Barracks", "#a9744f", { lit: 1, say: "Trains swordsmen and spearmen." }),
+  range: T("Defense", "Archery Range", "#8f9a5c", { lit: 1, isNew: 1, say: "Trains archers." }),
   archer: T("Defense", "Archer Post", "#7d8c5c", { lit: 1 }),
   watchfire: T("Defense", "Watchfire", "#e07b39", { isNew: 1, say: "An iron basket that burns all night." }),
   ballista: T("Defense", "Ballista", "#7a5a3a"),
@@ -43,7 +44,7 @@ export const TYPES = {
   market: T("Town", "Market", "#d9b45b", { lit: 1 }),
   forge: T("Town", "Forge", "#6e6e6e", { lit: 1 }),
   granary: T("Town", "Granary", "#cbb26a"),
-  stable: T("Town", "Stable", "#9c7a4d", { lit: 1 }),
+  stable: T("Defense", "Stable", "#9c7a4d", { lit: 1, say: "Trains riders and knights." }),
   library: T("Town", "Library", "#7a6aa8", { lit: 1 }),
   townhall: T("Town", "Town Hall", "#c8b88a", { lit: 1 }),
   clocktower: T("Town", "Clock Tower", "#c9b18a", { lit: 1, isNew: 1, say: "Its hands keep the real time." }),
@@ -105,7 +106,7 @@ export const share = (a, b) => (a === "wall" && (b === "wall" || b === "stairs")
    One tile is the ground of one small house. A bigger building covers more: tiles across its front, then front to back. Anything not listed
    stands on a single tile. A block that covers more than its own tile says so: foot: [tiles left of x, tiles above y, width, depth, facing].
    Facing: 0 south (down the map's y), 1 east, 2 north, 3 west. A big building from before 22 Dec 2026 without a foot is still one tile. */
-export const FOOT = { keep: [7, 7], barracks: [4, 3], manor: [3, 3], inn: [2, 2], lumber: [3, 2], mine: [3, 3], windmill: [2, 2], watermill: [2, 2], greenhouse: [3, 2], market: [3, 3], forge: [2, 2], granary: [2, 2], stable: [3, 2], library: [3, 3], townhall: [5, 4], clocktower: [2, 2], chapel: [3, 2], workshop: [2, 2], warehouse: [3, 2], tavern: [2, 2], brewery: [3, 2], healer: [2, 2], school: [3, 2], bank: [3, 2], embassy: [3, 3], bathhouse: [3, 3], theater: [5, 5], observatory: [3, 3], lighthouse: [3, 3], shrine: [2, 2], eldertree: [3, 3], orrery: [3, 3], fountain: [2, 2] };
+export const FOOT = { keep: [7, 7], barracks: [4, 3], range: [4, 3], manor: [3, 3], inn: [2, 2], lumber: [3, 2], mine: [3, 3], windmill: [2, 2], watermill: [2, 2], greenhouse: [3, 2], market: [3, 3], forge: [2, 2], granary: [2, 2], stable: [3, 2], library: [3, 3], townhall: [5, 4], clocktower: [2, 2], chapel: [3, 2], workshop: [2, 2], warehouse: [3, 2], tavern: [2, 2], brewery: [3, 2], healer: [2, 2], school: [3, 2], bank: [3, 2], embassy: [3, 3], bathhouse: [3, 3], theater: [5, 5], observatory: [3, 3], lighthouse: [3, 3], shrine: [2, 2], eldertree: [3, 3], orrery: [3, 3], fountain: [2, 2] };
 export const footFor = (type, rot = 0) => { const f = FOOT[type]; if (!f) return null; const [w, d] = rot & 1 ? [f[1], f[0]] : f; return [(w - 1) >> 1, (d - 1) >> 1, w, d, rot & 3]; };
 export const tilesOf = (b) => { if (!b.foot) return [[b.x, b.y]]; const [l, t, w, d] = b.foot, o = []; for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) o.push([b.x - l + i, b.y - t + j]); return o; };
 /* soft ground and plants make way for a building that covers them. They stay in the world and show again when it goes */

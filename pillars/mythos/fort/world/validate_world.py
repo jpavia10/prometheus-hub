@@ -7,7 +7,7 @@ import os
 import sys
 
 TYPES = {
-    "wall", "gate", "tower", "stairs", "barracks", "archer", "moat", "bridge", "house", "cottage", "manor", "inn",
+    "wall", "gate", "tower", "stairs", "barracks", "range", "archer", "moat", "bridge", "house", "cottage", "manor", "inn",
     "farm", "orchard", "pasture", "lumber", "mine", "quarry", "well", "market", "forge", "granary", "stable", "library",
     "townhall", "chapel", "workshop", "warehouse", "tavern", "road", "plaza", "garden", "pond", "fence", "torch",
     "fountain", "statue", "tree", "banner", "bakery", "brewery", "healer", "school", "bank", "embassy", "bathhouse",
@@ -21,7 +21,7 @@ TYPES = {
 
 # tiles across the front, then front to back (22 Dec 2026). The same list is FOOT in js/pieces.js; a test compares them
 FOOT = {
-    "keep": (7, 7), "barracks": (4, 3), "manor": (3, 3), "inn": (2, 2), "lumber": (3, 2), "mine": (3, 3), "windmill": (2, 2),
+    "keep": (7, 7), "barracks": (4, 3), "range": (4, 3), "manor": (3, 3), "inn": (2, 2), "lumber": (3, 2), "mine": (3, 3), "windmill": (2, 2),
     "watermill": (2, 2), "greenhouse": (3, 2), "market": (3, 3), "forge": (2, 2), "granary": (2, 2), "stable": (3, 2),
     "library": (3, 3), "townhall": (5, 4), "clocktower": (2, 2), "chapel": (3, 2), "workshop": (2, 2), "warehouse": (3, 2),
     "tavern": (2, 2), "brewery": (3, 2), "healer": (2, 2), "school": (3, 2), "bank": (3, 2), "embassy": (3, 3),
