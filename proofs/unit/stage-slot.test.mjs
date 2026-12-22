@@ -33,10 +33,13 @@ test("the stage adopts the slot instead of inserting a section, and the CSS hold
 });
 
 
-test("Kin's mixed instrument is intentionally suspended, not mounted offscreen",()=>{
+test("Kin's old mixed instrument stays suspended; its place (21 Dec 2026) draws in the reserved slot instead",()=>{
  const page=fs.readFileSync(path.join(ROOT,"pillars/kin/index.html"),"utf8");
- assert.doesNotMatch(page,/<script[^>]+src="(?:\.\.\/\.\.\/kit\/)?stage\.js"/);
- assert.doesNotMatch(page,/<section class="pk-stage"/);
+ assert.doesNotMatch(page,/<script[^>]+src="(?:\.\/)?stage\.js/);
+ const slot=page.match(/<section class="pk-stage"[^>]*>/g)||[];
+ assert.equal(slot.length,1);
+ assert.match(slot[0],/data-stage-slot/);
+ assert.match(page,/<body[^>]* data-place/);
  assert.match(page,/<nav id="kin-workspaces" aria-label="Kin workspaces"/);
  assert.ok(page.indexOf('<nav id="kin-workspaces"')>page.indexOf('<section class="hero">'));
  assert.ok(page.indexOf('<nav id="kin-workspaces"')<page.indexOf('<main id="app"'));

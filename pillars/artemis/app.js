@@ -9,7 +9,7 @@
   const S = store("artemis"), app = $("#app");
   const companions = () => S.list("companions"), cares = () => S.list("care");
   const byId = (id) => companions().find((c) => c.id === id);
-  const today = () => new Date().toISOString().slice(0, 10);
+  const today = () => PK.day();                                    // the day here, not in Greenwich: an evening watering is today
   const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fmtDay = (s) => (s ? new Date(s + "T12:00:00Z").toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "—");
   const fmtMonth = (k) => new Date(k + "-15T12:00:00Z").toLocaleDateString(undefined, { year: "numeric", month: "long" });
@@ -25,12 +25,12 @@
     <section id="ar-companions" class="at-pane" role="tabpanel" aria-label="Companions"></section>
     <section id="ar-care" class="at-pane" role="tabpanel" aria-label="Record care" hidden></section>
     <section id="ar-timeline" class="at-pane" role="tabpanel" aria-label="Timeline" hidden></section>`;
-  let tab = "companions", adding = false, editing = null;
-  function switchTab(next) {
+  let tab = "companions", adding = false, editing = null, want = null;
+  function switchTab(next, quiet) {
     tab = next;
     app.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === next)));
     for (const k of ["companions", "care", "timeline"]) $("#ar-" + k).hidden = k !== next;
-    if (location.hash !== "#" + next) history.replaceState(null, "", "#" + next);
+    if (!quiet && location.hash !== "#" + next) history.replaceState(null, "", "#" + next);
     paint();
   }
   app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
@@ -59,7 +59,7 @@
     const box = $("#ar-companions");
     if (adding || editing) { box.replaceChildren(form(editing && byId(editing))); box.querySelector("input[name=name]").focus(); return; }
     const list = companions(), cur = current(), all = cares(), day = today();
-    box.replaceChildren(h("div.glass.at-bar", null, h("p", null, list.length ? "Choose a companion to see its timeline or record its care." : "No companions yet. Add one; everything about it stays private in this browser."), h("button.btn", { type: "button", id: "at-add", onclick: () => { adding = true; paint(); } }, "Add a companion")),
+    box.replaceChildren(h("div.glass.at-bar", null, h("p", null, list.length ? "Choose a companion to see its timeline or record its care." : "Your own animals go here: what they had done, what is due next, and how they are growing. It all stays on this device."), h("button.btn", { type: "button", id: "at-add", onclick: () => { adding = true; paint(); } }, "Add a companion")),
       h("ul.at-list", null, ...list.map((c) => { const T = A.timeline(c, all, day);
         return h("li", null, h("button.glass.at-card" + (cur && cur.id === c.id ? ".on" : ""), { type: "button", "data-companion": c.id, "aria-pressed": String(!!(cur && cur.id === c.id)), onclick: () => { choose(c.id); switchTab("timeline"); } },
           h("span.at-kind", null, A.KINDS[c.kind] + (c.breed ? ` · ${c.breed}` : "")), h("b", null, c.name),
@@ -86,9 +86,12 @@
         h("label.f", null, "Detail (optional)", h("input", { name: "detail", maxlength: "120", placeholder: "Rabies booster; 40 minutes by the river" })), wL, dueL,
         h("label.f.wide", null, "Note", h("textarea.ta", { name: "note", rows: "2" }))),
       h("div.at-acts", null, h("button.btn", { type: "submit", id: "at-caresave" }, "Record it")));
-    dueL.hidden = true; wL.hidden = true;
+    if (want && A.CARE[want]) type.value = want; want = null; dueL.hidden = !A.DUES.has(type.value); wL.hidden = !(type.value === "weight" || type.value === "vet");
     box.replaceChildren(f);
   }
+
+  /* one tap for the everyday things; the rest open the form with the kind already chosen */
+  function quick(id, type) { const c = byId(id); if (!c) return; const r = A.care({ companion: id, date: today(), type }); if (r.error) { toast(r.error); return; } S.set("care", cares().concat(r.care)); paint(); toast(`${A.CARE[type]} for ${c.name}, today.`, 7000, () => { S.set("care", cares().filter((x) => x.id !== r.care.id)); paint(); }); }
 
   /* ---------- the private timeline ---------- */
   function paintTimeline() {
@@ -101,7 +104,8 @@
       h("div.glass.at-head", null,
         list.length > 1 ? h("label.at-switch", null, "Companion ", h("select", { id: "at-switch", onchange: (e) => { choose(e.target.value); paint(); } }, ...list.map((x) => h("option", { value: x.id, selected: x.id === c.id ? "" : null }, x.name)))) : null,
         h("h2.at-name", null, c.name, h("span.at-private", { title: "Kept only in this browser; never searched or published by the hub" }, "Private")),
-        h("dl.at-facts", null, ...facts.flatMap(([k, v]) => [h("dt", null, k), h("dd", null, v)])),
+        h("div.at-quick", { role: "group", "aria-label": "Today" }, ...["walk", "feed", "play", "groom"].map((k) => h("button.btn.quiet.small", { type: "button", "data-quick": k, onclick: () => quick(c.id, k) }, A.CARE[k])), ...["weight", "vet", "vaccine"].map((k) => h("button.btn.quiet.small", { type: "button", onclick: () => { want = k; switchTab("care"); } }, `${A.CARE[k]}…`))),
+        h("dl.at-facts", null, ...facts.filter((f) => f[1] !== "—").flatMap(([k, v]) => [h("dt", null, k), h("dd", null, v)])),
         T.overdue.length || T.due.length ? h("ul.at-dues", null, ...T.overdue.map((d) => h("li.late", null, `${A.CARE[d.type]} was due ${fmtDay(d.due)}`)), ...T.due.map((d) => h("li", null, `${A.CARE[d.type]} due ${fmtDay(d.due)}`))) : null,
         h("div.at-acts", null, h("button.btn", { type: "button", id: "at-record", onclick: () => switchTab("care") }, `Record care for ${c.name}`), h("button.btn.quiet", { type: "button", onclick: () => { editing = c.id; switchTab("companions"); } }, "Edit"))),
       h("div.glass.at-tl", null, h("h3.at-h", null, `Timeline · ${T.events.length} entr${T.events.length === 1 ? "y" : "ies"}`),
@@ -121,22 +125,24 @@
   /* ---------- export and import ---------- */
   $("#at-export").addEventListener("click", () => {
     if (!confirm("The file will hold your companions' private timeline. Keep it somewhere private.")) return;
-    const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify(A.envelope(companions(), cares()), null, 1)], { type: "application/json" })), download: `artemis-${today()}.json` });
+    const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify({ ...A.envelope(companions(), cares()), sightings: S.list("sightings") }, null, 1)], { type: "application/json" })), download: `artemis-${today()}.json` });
     document.body.append(a); a.click(); a.remove();
   });
   $("#at-import").addEventListener("click", async () => {
     const f = await PK.pickFile(); if (!f) return;
     let file; try { file = JSON.parse(await f.text()); } catch (_) { toast("That isn't an Artemis file."); return; }
     const p = A.plan({ companions: companions(), care: cares() }, file); if (p.error) { toast(p.error); return; }
-    if (!p.companions.length && !p.care.length) { toast("Everything in that file is already here."); return; }
-    if (!confirm(`Add ${p.companions.length} companions and ${p.care.length} care entries? Nothing here is replaced.`)) return;
-    S.set("companions", companions().concat(p.companions)); S.set("care", cares().concat(p.care)); paint(); toast("Imported.");
+    const W = window.ARTEMIS_WILD, had = new Set(S.list("sightings").map((x) => x.id)), seen = W && Array.isArray(file.sightings) ? file.sightings.map((x) => W.sighting(x || {}).sighting).filter((x) => x && !had.has(x.id)) : [];
+    if (!p.companions.length && !p.care.length && !seen.length) { toast("Everything in that file is already here."); return; }
+    if (!confirm(`Add ${p.companions.length} companions, ${p.care.length} care entries and ${seen.length} sightings? Nothing here is replaced.`)) return;
+    S.set("companions", companions().concat(p.companions)); S.set("care", cares().concat(p.care)); if (seen.length) S.set("sightings", S.list("sightings").concat(seen)); paint(); toast("Imported.");
   });
 
   /* ---------- arriving ---------- */
   function route() {
     const hsh = location.hash;
-    switchTab(hsh === "#care" ? "care" : hsh === "#timeline" ? "timeline" : "companions");
+    if (/^#(wild=|find|seen|list=)/.test(hsh)) { switchTab("companions", true); return; }      /* the field guide: shelf.js */
+    switchTab(hsh === "#care" ? "care" : hsh === "#timeline" ? "timeline" : "companions", !hsh);
     if (hsh) app.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" });
   }
   window.addEventListener("hashchange", route);
@@ -147,6 +153,7 @@
       if (bar) bar.insertBefore(h("a.back.at-room", { href: ref.href }, "The stable courtyard"), bar.querySelector(".back"));
     }
   } catch (_) { /* no referrer */ }
-  window.ARTEMIS = { companions, cares, current };
+  const go = (t) => { switchTab(t); app.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" }); };
+  window.ARTEMIS = { companions, cares, current, S, quick, show(id) { choose(id); go("timeline"); }, record(id, type) { if (id) choose(id); want = type || null; go("care"); }, add() { adding = true; editing = null; go("companions"); } };
   route();
 })();

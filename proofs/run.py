@@ -413,11 +413,13 @@ with sync_playwright() as p:
         po.click('.at-reg[data-reg="europe"]'); po.wait_for_timeout(200); po.evaluate("document.querySelector('.at-map .at-hit').dispatchEvent(new MouseEvent('click', { bubbles: true }))"); po.wait_for_timeout(200)
         po.click('.at-pick [data-open]'); po.wait_for_timeout(500)
         a4 = po.evaluate("[...document.querySelectorAll('.trip.open')].map((t) => t.dataset.trip)")
-        g1 = po.evaluate("() => { const s = (window.__stage || [])[0]; return s && s.S.data ? { trips: s.S.data.trips.length, places: s.S.data.places.length, label: s.section.getAttribute('aria-label') } : null; }")
-        po.evaluate("window.scrollTo(0, 0)"); po.wait_for_timeout(200)
-        box = po.evaluate("(() => { const r = document.querySelector('.pk-stage canvas').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()")
-        before = po.evaluate("document.querySelector('.pk-stage canvas').toDataURL().length"); po.mouse.click(box[0], box[1]); po.wait_for_timeout(2400)
-        after = po.evaluate("document.querySelector('.pk-stage canvas').toDataURL().length")
+        # 22 Dec 2026: Odyssey is a place (the painted harbour opens the page), so the globe lives with the tools, in its own frame
+        g1 = po.evaluate("() => { const s = window.__odysseyGlobe || (window.__stage || [])[0]; return s && s.S.data && s.S.data.trips ? { trips: s.S.data.trips.length, places: s.S.data.places.length, label: s.section.getAttribute('aria-label') } : null; }")
+        GL = "(window.__odysseyGlobe ? window.__odysseyGlobe.canvas : document.querySelector('.pk-stage canvas'))"
+        po.evaluate("(() => { const c = " + GL + "; if (window.__odysseyGlobe && PK.reveal) PK.reveal(window.__odysseyGlobe.section); c.scrollIntoView({ block: 'center' }); })()"); po.wait_for_timeout(600)
+        box = po.evaluate("(() => { const r = " + GL + ".getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()")
+        before = po.evaluate(GL + ".toDataURL().length"); po.mouse.click(box[0], box[1]); po.wait_for_timeout(2400)
+        after = po.evaluate(GL + ".toDataURL().length")
         wide = po.evaluate("document.documentElement.scrollWidth")
         ok = (a1["regs"] == {"europe": 20, "philippines": 4, "west": 29, "east": 8} and a1["stats"] == ["61", "13"] and a1["shown"] == "west" and a1["dots"] == 29
               and a2["name"].startswith("Manila") and a2["visits"] == 2 and a3["on"] >= 2 and a3["off"] >= 1 and a4 == ["seed-eurotrip-2015"]
@@ -431,10 +433,14 @@ with sync_playwright() as p:
     try:
         cf = b.new_context(viewport={"width": 384, "height": 832}); pf = cf.new_page(); bf = []; pf.on("pageerror", lambda e: bf.append(str(e)[:100]))
         pf.goto(f"{URL}pillars/forge/?still=1", wait_until="load"); pf.wait_for_timeout(1500)
-        cvb = pf.evaluate("(() => { const c = document.querySelector('.pk-stage canvas'); c.scrollIntoView({ block: 'center' }); const r = c.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; })()")
-        pf.mouse.click(cvb[0] + cvb[2] / 14, cvb[1] + cvb[3] * 0.6); pf.wait_for_timeout(400)
+        if pf.evaluate("!!window.__forgeRoom"):                         # 22 Dec 2026: Forge is a place; Gemini's anvil in the painting opens the card
+            pf.wait_for_function("!!(window.__forgeRoom.at(0.5, 0.5))", timeout=8000, polling=400)
+            a = pf.evaluate("(() => { const A = window.__forgeRoom.anvils[0], p = window.__forgeRoom.at(A.c[0], A.c[1]); return [p[0], p[1]]; })()"); pf.mouse.click(a[0], a[1]); pf.wait_for_timeout(400)
+        else:
+            cvb = pf.evaluate("(() => { const c = document.querySelector('.pk-stage canvas'); c.scrollIntoView({ block: 'center' }); const r = c.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; })()")
+            pf.mouse.click(cvb[0] + cvb[2] / 14, cvb[1] + cvb[3] * 0.6); pf.wait_for_timeout(400)
         f3 = pf.evaluate("""() => { const s = document.querySelector('.f-sheet'), d = FORGE.data(), g = d.per.find((p) => p.ai === (s && s.getAttribute('aria-label')));
-          const tiles = [...document.querySelectorAll('.pk-stage')].map((x) => x.innerText).join(' ');
+          const tiles = [...document.querySelectorAll('.f-stage-frame .pk-read, .pk-stage .pk-read')].map((x) => [...x.children].map((k) => k.textContent).join(' ')).join(' ');
           return { ai: s && s.getAttribute('aria-label'), todo: s ? +s.querySelector('.f-sn b').textContent : -1, want: g ? g.open.length : -2, next: s ? s.querySelectorAll('.f-snext li').length : 0,
             scored: d.scores.length + d.hubScores.filter((x) => x.score != null).length, tile: (tiles.match(/(\d+)\s*SUBMISSIONS SCORED/i) || [])[1] }; }""")
         pf.keyboard.press("Escape"); pf.wait_for_timeout(200)
@@ -804,7 +810,7 @@ with sync_playwright() as p:
             pk.locator(f"#kin-workspaces [data-mode={mode}]").click()
             pk.wait_for_function("(mode)=>document.body.dataset.kinMode===mode",arg=mode)
             assert pk.evaluate("""mode=>{const tabs=[...document.querySelectorAll('#app .pk-tabs [role=tab][aria-controls]')];return tabs.some(t=>t.dataset.kinGroup===mode&&t.getAttribute('aria-selected')==='true'&&t.getClientRects().length>0)&&tabs.every(t=>t.dataset.kinGroup===mode||t.getClientRects().length===0);}""",mode)
-            assert pk.locator(".pk-stage").count()==0
+            assert pk.locator(".pk-stage").count()==1 and pk.locator(".pk-stage canvas:not(.kin-gl)").count()<=1 and pk.locator(".pk-stage canvas.kin-gl").count()<=1   # the place's own window: its glass and its ink (22 Dec 2026), never the old mixed instrument beside it
         assert not mixed and not ke
         proof("STAGE-KIN","Kin replacement workspace navigation stays separate; mixed instrument not initialized",True,"Both actual workspaces selected; inactive tabs hidden; no mixed canvas or request; no script errors. No visual acceptance.")
     except Exception as e:
@@ -823,7 +829,7 @@ with sync_playwright() as p:
           localStorage.setItem('prometheus.atlas.pto', JSON.stringify({ hours: 40, asof: '2026-12-18', accrue: 4, cap: 120 })); }""")
         p8.reload(wait_until="load"); p8.wait_for_timeout(600)
         a1 = p8.evaluate("""() => { const s = JSON.parse(localStorage.getItem('prometheus.atlas.summary') || 'null'), d = JSON.parse(localStorage.getItem('prometheus.bus.deadlines') || '[]').find((x) => x.source === 'atlas' && x.ref === 'next-pay');
-          return { next: s && s.nextPay, perMonth: s && s.perMonth, pto: s && s.ptoHours, cal: d ? d.date : null, card: (document.querySelector('#a-next .a-sub') || {}).textContent || '', reads: document.querySelectorAll('.pk-stage .pk-read').length }; }""")
+          return { next: s && s.nextPay, perMonth: s && s.perMonth, pto: s && s.ptoHours, cal: d ? d.date : null, card: (document.querySelector('#a-next .a-sub') || {}).textContent || '', reads: document.querySelectorAll('.pk-stage .pk-read, .pk-inset-reads .pk-read').length }; }""")
         okA = a1["next"] == {"date": "2026-12-31", "net": 2104.5} and a1["cal"] == "2026-12-31" and abs((a1["perMonth"] or 0) - 4559.75) < 0.01 and a1["pto"] == 40 and "New Year" in a1["card"] and a1["reads"] >= 3 and not e8
         proof("ATLAS-1", "Atlas pays a holiday payday the business day before and shares the next pay with Midas and the calendar", okA, json.dumps(a1) + (f"; errors {e8[:2]}" if e8 else ""))
         p8.goto(f"{URL}pillars/aegis/?today=2026-12-28&still=1", wait_until="load")
@@ -834,7 +840,7 @@ with sync_playwright() as p:
           localStorage.setItem('prometheus.midas.summary', JSON.stringify({ v: 1, floor: 2000 })); }""")
         p8.reload(wait_until="load"); p8.wait_for_timeout(600)
         g1 = p8.evaluate("""() => { const s = JSON.parse(localStorage.getItem('prometheus.aegis.summary') || 'null'), d = JSON.parse(localStorage.getItem('prometheus.bus.deadlines') || '[]').filter((x) => x.source === 'aegis').map((x) => x.date).sort();
-          return { sum: s && { monthly: s.monthly, renewal: s.renewal, cover: s.contentsCoverage, gap: s.gap, ded: s.maxDeductible }, cal: d, bad: [...document.querySelectorAll('#g-cover .g-bad')].map((x) => x.textContent.slice(0, 60)), unknown: document.querySelector('#g-cover').textContent.includes('Cash floor unknown'), floor: window.AEGIS.data().R.deductible.floor, reads: document.querySelectorAll('.pk-stage .pk-read').length }; }""")
+          return { sum: s && { monthly: s.monthly, renewal: s.renewal, cover: s.contentsCoverage, gap: s.gap, ded: s.maxDeductible }, cal: d, bad: [...document.querySelectorAll('#g-cover .g-bad')].map((x) => x.textContent.slice(0, 60)), unknown: document.querySelector('#g-cover').textContent.includes('Cash floor unknown'), floor: window.AEGIS.data().R.deductible.floor, reads: document.querySelectorAll('.pk-stage .pk-read, .pk-inset-reads .pk-read').length }; }""")
         okG = (g1["sum"] == {"monthly": 218.5, "renewal": "2027-03-15", "cover": 3000, "gap": 600, "ded": 2500} and g1["cal"] == ["2027-03-15", "2027-05-02"] and len(g1["bad"]) == 1 and g1["unknown"] and g1["floor"] is None
                and "$600" in g1["bad"][0] and g1["reads"] >= 3 and not e8)
         proof("AEGIS-1", "Aegis checks Hearth contents, keeps cash floor unknown despite the protected fixture, rolls renewals forward and shares the totals", okG, json.dumps(g1) + (f"; errors {e8[:2]}" if e8 else ""))
@@ -902,9 +908,11 @@ with sync_playwright() as p:
     # sheet follow the drawing on the table, a tap on the right of the table turns the sheet, and nothing is written
     cf = b.new_context(viewport={"width": 384, "height": 832}); pf = cf.new_page(); badf = []; pf.on("pageerror", lambda e: badf.append(str(e)[:100]))
     pf.goto(f"{URL}pillars/foundry/?still=1", wait_until="load"); pf.wait_for_function("window.FOUNDRY && window.FOUNDRY_DWG && document.querySelector('#y-table .table-sheet')", timeout=20000)
+    pf.wait_for_function("!!(!window.__foundryRoom || window.__foundryRoom.at(0.5, 0.5))", timeout=10000, polling=400)
     fy = pf.evaluate("""() => { const before = JSON.stringify(localStorage); const T = FOUNDRY.table(), kinds = T.map((x) => FOUNDRY_DWG.kind(x.t)); FOUNDRY.focus(3, true);
       const on = (document.querySelector('#y-table .dwg-chip.on') || {}).textContent, title = (document.querySelector('#y-table .sheet-title') || {}).textContent;
-      const cv = document.querySelector('.pk-stage canvas'), r = cv.getBoundingClientRect(); cv.dispatchEvent(new PointerEvent('pointerup', { clientX: r.right - 20, clientY: r.top + r.height / 2, bubbles: true }));
+      const cv = document.querySelector('.pk-stage canvas'), r = cv.getBoundingClientRect(), R = window.__foundryRoom, a = R && R.at(R.sheet[1][0], R.sheet[1][1]), z = R && R.at(R.sheet[2][0], R.sheet[2][1]);   /* a place (22 Dec 2026): the right edge of the painted sheet */
+      const tx = a && z ? (a[0] + z[0]) / 2 - 6 : r.right - 20, ty = a && z ? (a[1] + z[1]) / 2 : r.top + r.height / 2; cv.dispatchEvent(new PointerEvent('pointerup', { clientX: tx, clientY: ty, bubbles: true }));
       return { n: T.length, distinct: new Set(kinds).size, generic: kinds.filter((k) => k === 'gear').length, on, title, want: T[3] && T[3].t, after: FOUNDRY.focus(), wrote: JSON.stringify(localStorage) !== before }; }""")
     proof("FOUNDRY-2", "The Foundry is a drafting table: every invention on the board is drawn as its own concept sketch, the chips and the sheet follow the drawing on the table, a tap on the right turns the sheet, and looking writes nothing",
           fy["n"] >= 11 and fy["distinct"] == fy["n"] and fy["generic"] == 0 and fy["on"] == "04" and fy["title"] == fy["want"] and fy["after"] == 4 and not fy["wrote"] and not badf, json.dumps(fy) + (f"; errors {badf}" if badf else "")); cf.close()
@@ -1267,6 +1275,8 @@ with sync_playwright() as p:
     pw7.add_init_script(MARKS_JS); pw7.goto(WORKFLOW_URL + "pillars/garage/#rec=" + ref.replace("/", "%2F"), wait_until="load")
     try: pw7.wait_for_function("(ref) => (window.__marks || []).includes(ref)", arg=ref, timeout=8000)
     except Exception: pass                                                    # reported below as hit False
+    try: pw7.wait_for_function("""(ref) => { const n = [...document.querySelectorAll('[data-rec]')].find((x) => x.dataset.rec === ref); if (!n) return false; const r = n.getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }""", arg=ref, timeout=5000)      # a painting and its shelves can still be arriving above the row; the shell brings it back (22 Dec 2026)
+    except Exception: pass                                                    # reported below as visible False
     wr["deep"] = pw7.evaluate("""(ref) => { const n = [...document.querySelectorAll('[data-rec]')].find((x) => x.dataset.rec === ref); if (!n) return null;
         const r = n.getBoundingClientRect(); const panel = n.closest('.glass');
         return { hit: (window.__marks || []).includes(ref), visible: r.top >= 0 && r.bottom <= innerHeight && r.height > 0, vehicle: JSON.parse(localStorage.getItem('prometheus.garage.activeVehicle')),
@@ -1409,6 +1419,8 @@ with sync_playwright() as p:
     pw8.goto("about:blank"); pw8.add_init_script(MARKS_JS); pw8.goto(WORKFLOW_URL + "pillars/hearth/#rec=" + AREF.replace("/", "%2F"), wait_until="load")
     try: pw8.wait_for_function("(ref) => (window.__marks || []).includes(ref)", arg=AREF, timeout=8000)
     except Exception: pass
+    try: pw8.wait_for_function("""(ref) => { const n = [...document.querySelectorAll('[data-rec]')].find((x) => x.dataset.rec === ref); if (!n) return false; const r = n.getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }""", arg=AREF, timeout=5000)
+    except Exception: pass                                                    # as in WORKFLOW-C: reported below as visible False
     wb["deep"] = pw8.evaluate("(ref) => { const n = [...document.querySelectorAll('[data-rec]')].find((x) => x.dataset.rec === ref); if (!n) return null; const r = n.getBoundingClientRect(); return { hit: (window.__marks || []).includes(ref), visible: r.top >= 0 && r.bottom <= innerHeight && r.height > 0 }; }", AREF)
     wb["errors"] = errs8[:3]
     cw8.close()
@@ -1580,7 +1592,7 @@ with sync_playwright() as p:
     try:
         FORT = WORKFLOW_URL + "pillars/mythos/fort/?keep=1&hour=15.6"
         MINE = "() => window.__fort.W.towns.joseph.map((x) => [x.type, x.x, x.y, x.level, x.rotation].join()).sort()"
-        pf.goto(WORKFLOW_URL + "pillars/mythos/", wait_until="load"); ft["door"] = pf.evaluate("() => { const a = document.querySelector('a.my-fort'); return a ? a.getAttribute('href') : null; }")
+        pf.goto(WORKFLOW_URL + "pillars/mythos/", wait_until="load"); ft["door"] = pf.evaluate("() => { const a = document.querySelector('a.my-fort[href^=fort]'); return a ? a.getAttribute('href') : null; }")
         pf.goto(WORKFLOW_URL + "pillars/mythos/#fort", wait_until="load"); pf.wait_for_url("**/mythos/fort/**", timeout=15000); ft["hash"] = "/mythos/fort/" in pf.url
         pf.close(); pf = cf.new_page(); fort_page(pf)
         pf.goto(FORT, wait_until="load"); pf.wait_for_function("window.__fortReady === true", timeout=90000); pf.wait_for_timeout(500)
@@ -1609,11 +1621,45 @@ with sync_playwright() as p:
         ft["reopened"] = pf.evaluate(MINE) == built
         pf.evaluate("() => localStorage.removeItem('prometheus.mythos.fort.v1')"); pf.close(); pf = cf.new_page(); fort_page(pf); pf.goto(FORT, wait_until="load"); pf.wait_for_function("window.__fortReady === true", timeout=90000)
         ft["second_copy"] = pf.evaluate(MINE) == built
+        # 2026-12-22: opened zoomed right out, before any shadow was drawn, the driver refused every draw and the land was one flat colour
+        pf.close(); pf = cf.new_page(); fort_page(pf); pf.goto(FORT + "&x=3917&y=1083&z=.6", wait_until="load"); pf.wait_for_function("window.__fortReady === true", timeout=90000)
+        ft["far"] = pf.evaluate("() => { const F = window.__fort, S = F.S, g = S.renderer.getContext(), seen = new Set(); F.draw(9); S.renderer.render(S.main, S.camera); const w = g.drawingBufferWidth, h = g.drawingBufferHeight, o = new Uint8Array(4); for (let i = 1; i < 8; i++) for (let j = 1; j < 8; j++) { g.readPixels(w * i / 8 | 0, h * j / 8 | 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, o); seen.add(o.slice(0, 3).join()); } return seen.size; }")
     except Exception as e: ft["failed"] = str(e)[:240]
     ft["errors"] = errsf[:4]; cf.close(); tw = ft.get("towns") or {}
-    proof("FORT-1", "The Fort: Mythos's own door opens it, every town is there and Joseph's land starts empty, a tap lays a wall and a drag a line or a round ring, stairs stand on a wall and climb from level 2 to 3, another town's land refuses, and what he built is back after the page is closed, even with the first save wiped",
+    proof("FORT-1", "The Fort: Mythos's own door opens it, every town is there and Joseph's land starts empty, a tap lays a wall and a drag a line or a round ring, stairs stand on a wall and climb from level 2 to 3, another town's land refuses, and what he built is back after the page is closed, even with the first save wiped, and the land shows when it opens zoomed right out",
           not ft.get("failed") and ft.get("door") == "fort/" and ft.get("hash") and tw.get("joseph") == 0 and tw.get("sebastian", 0) >= 5450 and tw.get("gemini", 0) >= 6997 and tw.get("claude", 0) > 0
-          and (ft.get("draw") or {}).get("calls", 0) > 0 and ft.get("tap") and ft.get("line") == 8 and ft.get("ring", 0) >= 20 and ft.get("round") and ft.get("stairs") == [2, 3] and ft.get("refused") and ft.get("reopened") and ft.get("second_copy") and not ft["errors"], json.dumps(ft))
+          and (ft.get("draw") or {}).get("calls", 0) > 0 and ft.get("tap") and ft.get("line") == 8 and ft.get("ring", 0) >= 20 and ft.get("round") and ft.get("stairs") == [2, 3] and ft.get("refused") and ft.get("reopened") and ft.get("second_copy") and ft.get("far", 0) > 10 and not ft["errors"], json.dumps(ft))
+
+    # HIGHWATER-1 (22 Dec 2026): the game's valley, played by touch from Mythos's own door. The page draws only when asked (?still), so a
+    # machine without a graphics card can finish; the rules run at full length in steps.
+    hv = {}
+    try:
+        ch = b.new_context(viewport={"width": 384, "height": 832}, has_touch=True, is_mobile=True); ph = ch.new_page(); eh = []; ph.on("pageerror", lambda e: eh.append(str(e)[:200]))
+        ph.goto(f"{URL}pillars/mythos/", wait_until="load"); hv["door"] = ph.evaluate("(document.querySelector('a[href=\"highwater/\"]') || {}).textContent || ''").strip()[:10]
+        HQ = f"{URL}pillars/mythos/highwater/?still&tex=256&shadow=1024&scale=.3"
+        ph.goto(HQ, wait_until="load"); ph.wait_for_function("window.HW", timeout=120000)
+        TK = "(n = 1) => { for (let i = 0; i < n; i++) HW.tick(.05); }"
+        ph.tap("#d-build"); ph.tap("#pieces button"); ph.evaluate(TK, 40); ph.tap("#bar .go"); ph.evaluate(TK)
+        hv["hall"] = ph.evaluate("HW.sim.builds.some((b) => b.type === 'hall' && !b.done)")
+        ph.evaluate("() => { for (let i = 0; i < 700; i++) HW.sim.step(.1); HW.tick(.05); HW.tick(.3); }")
+        hv["hall_done"] = ph.evaluate("HW.sim.has('hall')"); hv["goal"] = ph.evaluate("document.getElementById('goal').dataset.id")
+        ph.tap("#goal"); ph.wait_for_timeout(200); ph.tap("#sheet .go"); ph.evaluate(TK, 40); ph.tap("#bar .go"); ph.evaluate(TK)
+        w0 = ph.evaluate("HW.sim.res.wood"); ph.evaluate("() => { for (let i = 0; i < 2400; i++) HW.sim.step(.1); HW.tick(.05); }")
+        hv["cut"] = ph.evaluate("HW.sim.has('woodcutter')"); hv["wood"] = [round(w0), round(ph.evaluate("HW.sim.res.wood"))]
+        # a barracks, trained from its own card; the soldier is chosen and sent by touch
+        ph.evaluate("""() => { const s = HW.sim; for (const k in s.res) s.res[k] = 200; const [hx, hy] = s.home; done: for (let r = 6; r < 26; r++) for (let a = 0; a < 40; a++) { const x = Math.round(hx + Math.cos(a / 40 * 6.283) * r), y = Math.round(hy + Math.sin(a / 40 * 6.283) * r); if (!s.can('barracks', x, y, 1)) { s.place('barracks', x, y, 1); const b = s.at(x, y); b.got = b.loads; s.finish(b); break done; } } HW.act.openCard(s.builds.find((b) => b.type === 'barracks')); HW.tick(.05); }""")
+        ph.tap("#card .unit:nth-child(2)"); ph.evaluate("() => { for (let i = 0; i < 900; i++) HW.sim.step(.1); HW.tick(.05); }"); hv["army"] = ph.evaluate("HW.sim.army")
+        ph.tap("#card .x")
+        at = ph.evaluate("() => { const p = HW.sim.people.find((q) => q.side === 0 && q.unit), [x, z] = HW.toWorld(p.x, p.y); Object.assign(HW.view.cam, { x, z: z + 1, d: 30 }); HW.tick(.02); HW.tick(.02); const [X, Z] = HW.toWorld(p.x, p.y); return [...HW.view.screen(X, HW.land.gheight(p.x, p.y) + .5, Z), p.x, p.y, p.unit]; }")
+        ph.touchscreen.tap(at[0], at[1]); ph.evaluate(TK); hv["chosen"] = ph.evaluate("HW.sel.size"); hv["unit"] = at[5]
+        ph.touchscreen.tap(at[0] - 90, at[1] + 60); ph.evaluate("() => { for (let i = 0; i < 80; i++) HW.sim.step(.1); HW.tick(.05); }")
+        hv["walked"] = round(ph.evaluate("([x, y]) => { const p = HW.sim.people.find((q) => HW.sel.has(q.id)); return p ? Math.hypot(p.x - x, p.y - y) : 0; }", [at[3], at[4]]), 1)
+        n0 = ph.evaluate("HW.sim.builds.length"); ph.evaluate("() => { dispatchEvent(new Event('pagehide')); }")
+        ph.goto(HQ + "&again", wait_until="load"); ph.wait_for_function("window.HW", timeout=120000)
+        hv["back"] = [n0, ph.evaluate("HW.sim.builds.length"), ph.evaluate("HW.sim.army")]; hv["wide"] = ph.evaluate("document.documentElement.scrollWidth"); hv["errors"] = eh; ch.close()
+    except Exception as e: hv["failed"] = str(e)[:300]; hv["errors"] = []
+    proof("HIGHWATER-1", "Highwater, the game's valley: Mythos's own door opens it; by touch the hall goes up, the first goal places a woodcutter who brings wood home, the barracks trains a soldier who is chosen with a tap and sent with another, and the town is there after the page is closed",
+          not hv.get("failed") and hv.get("door", "").startswith("Highwater") and hv.get("hall") and hv.get("hall_done") and hv.get("goal") == "wood" and hv.get("cut") and hv["wood"][1] > hv["wood"][0] and hv.get("army") == 1 and hv.get("chosen") == 1 and hv.get("walked", 0) > 2 and hv["back"][0] == hv["back"][1] and hv["back"][2] == 1 and hv.get("wide") == 384 and not hv["errors"], json.dumps(hv))
 
     skipped = [e for e in errs if "ViewTransition opt-in disabled" in e]; errs = [e for e in errs if e not in skipped]   # the browser dropping its own page-to-page morph is reported, not failed: no script of ours is involved and the page still lands
     proof("DECK-2", "No script errors during the run", not errs, ("; ".join(errs[:4]) or "none") + (f"; the browser skipped the page-to-page morph {len(skipped)} time(s) (open item: cause not found)" if skipped else ""))

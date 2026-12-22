@@ -570,12 +570,12 @@
     const s0 = ui.M.SRC[srcId] || {}, s = cap ? Object.assign({}, s0, { short: cap.length > 90 ? cap.slice(0, 87) + "…" : cap, read: cap.length > 90 ? cap : "" }) : s0;   /* a picture from a story or the album speaks with its own caption */
     const box = h("div", { class: "ln-view", role: "dialog", "aria-modal": "true", "aria-label": s.short || img, tabindex: "-1" });
     box.innerHTML = `<div class="ln-vstage"><img src="${picUrl(img)}" alt="${esc(s.short || img)}" draggable="false"></div>
-      <div class="ln-vtools" role="toolbar" aria-label="Curator archival inspection tools">
+      <div class="ln-vtools" role="toolbar" aria-label="Look closer">
         <button type="button" class="ln-vbtn" data-vt="1">1×</button>
         <button type="button" class="ln-vbtn" data-vt="2.5">2.5×</button>
-        <button type="button" class="ln-vbtn" data-vt="4">4× Loupe</button>
-        <button type="button" class="ln-vbtn" data-vt="ink">◐ Ink Enhance</button>
-        <button type="button" class="ln-vbtn" data-vt="rot">↻ Rotate</button>
+        <button type="button" class="ln-vbtn" data-vt="4">4×</button>
+        <button type="button" class="ln-vbtn" data-vt="ink">Darker ink</button>
+        <button type="button" class="ln-vbtn" data-vt="rot">Turn</button>
       </div>
       <aside class="ln-vcap"><b>${esc(s.short || "")}</b><p>${esc(s.read || "")}</p><p class="ln-cite">${esc(s.cite || "")}</p>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">Open the record</a>` : ""}</aside>
       <button type="button" class="ln-vx" aria-label="Close">×</button>`;
@@ -963,12 +963,12 @@
     /* museum portal diptych: 3D family tree (tree/) + curated family album (album/) side by side on wide screens */
     const doorsWrap = h("div", { class: "ln-doors" });
     const door = h("a", { class: "ln-door", href: "tree/" });
-    door.innerHTML = `<img src="tree/poster.webp" alt="" loading="lazy" decoding="async"><span class="ln-door-in"><span class="kicker">In three dimensions · WebGL</span><b>Walk through the family tree</b><span class="ln-door-p">${L.people.length} people across ${Math.max(...Object.values(gensFrom(model())))} generations, set in time: every life from birth to death, every record beside the person it proves, the journeys on a globe, and what is still open.</span><span class="btn">Enter 3D Tree →</span></span>`;
+    door.innerHTML = `<img src="tree/poster.webp" alt="" loading="lazy" decoding="async"><span class="ln-door-in"><span class="kicker">The family tree</span><b>Walk through the family</b><span class="ln-door-p">One person at a time, with their parents above them and their children below. Tap anyone to go to them, or pinch out to see all ${L.people.length} at once, back to the 1600s.</span><span class="btn">Open the tree</span></span>`;
     doorsWrap.appendChild(door);
     if (L.album) {
       const al = L.album, cover = (al.items.find((x) => x.id === "M-bill-culberson-family-1902") || al.items.find((x) => x.id === "M-bill-mary-portrait") || al.items[0]).img;
       const adoor = h("a", { class: "ln-door ln-door-album", href: "album/" });
-      adoor.innerHTML = `<img src="${DOCS}${cover}.webp" alt="" loading="lazy" decoding="async"><span class="ln-door-in"><span class="kicker">Curated Archival Gallery</span><b>${al.items.length} pictures, and a show for the table</b><span class="ln-door-p">Bill and Mary Culberson, Ada and Chester Moss, Peter Culberson's cavalry company, the aunts and uncles, Joseph Termenas's convoy: every picture checked by hand and linked to the tree. ${al.items.filter((x) => x.who).length} await identification.</span><span class="btn">Open Family Album →</span></span>`;
+      adoor.innerHTML = `<img src="${DOCS}${cover}.webp" alt="" loading="lazy" decoding="async"><span class="ln-door-in"><span class="kicker">The album</span><b>${al.items.length} pictures, and a show for the table</b><span class="ln-door-p">Bill and Mary Culberson, Ada and Chester Moss, Peter Culberson's cavalry company, the aunts and uncles, Joseph Termenas's convoy: every picture checked by hand and linked to the tree. ${al.items.filter((x) => x.who).length} still need a name.</span><span class="btn">Open the album</span></span>`;
       doorsWrap.appendChild(adoor);
     }
     tree.insertBefore(doorsWrap, tree.querySelector(".ln-stage"));
@@ -1107,7 +1107,7 @@
     /* the photo wall (owner, 26 Nov: "Make the layout better and incorporate more media"): the family's own faces and pictures, first
        thing under the title. A face opens the person; a picture or record opens full size with its caption. */
     (function wall() {
-      const hero = document.querySelector(".shell .hero"); if (!hero || document.querySelector(".kin-wall")) return;
+      const hero = document.querySelector(".shell .hero"); if (!hero || document.body.hasAttribute("data-place") || document.querySelector(".kin-wall")) return;   /* on the place layout the shelves hold these faces and pictures (room.js) */
       const MM = model(), K = window.KinKinship ? window.KinKinship.make(MM.families, MM.P, L.root) : null, med = Object.fromEntries((L.media || []).map((m) => [m.id, m]));
       const order = ["P-glenda", "P-chester", "P-ada", "P-billc", "P-marytt", "P-peterc", "P-charliec", "P-callie", "P-caroline"];
       const faces = order.concat(Object.keys(FACE).filter((id) => !order.includes(id))).filter((id) => FACE[id] && MM.P[id]);

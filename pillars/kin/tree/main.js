@@ -18,6 +18,7 @@ const phone = () => innerWidth < 760;
 const LOW = (navigator.hardwareConcurrency || 8) <= 4 || /Android [4-8]\b/.test(navigator.userAgent);
 const S = PK.store("kin");
 const SRC = Object.fromEntries(L.sources.map((s) => [s.id, s]));
+const WHEN = Object.fromEntries(((L.album || {}).items || []).map((i) => [i.img, i.when])); /* the day of the picture, not the year it was put online */
 const PLC = Object.fromEntries(L.places.map((p) => [p.id, p]));
 
 /* ------------------------------------------------------------------ renderer */
@@ -389,13 +390,13 @@ function dossier(id) {
     <header class="tv-dh">
       <div class="tv-face s-${n.status}${n.ghost ? " ghost" : ""}">${face ? `<img src="${DOCS + face}.webp" alt="">` : `<span>${esc(n.id === L.root ? "You" : initials(p))}</span>`}</div>
       <div><p class="tv-rel">${esc(T.rel(id))}</p><h2>${esc(n.id === L.root ? nm(p) || "You" : known(p) ? nm(p) : p.placeholder)}</h2>
-      ${relNote}<p class="tv-life">${esc(lifeLine(n))}</p>${n.cert ? `<p class="tv-cert" title="${esc(n.cert.basis)}"><i style="--p:${n.cert.pct}%"></i>${n.cert.pct}% sure of ${n.id === L.root ? "this" : "the link to " + (n.p.sex === "F" ? "her" : "his") + " parents"}${n.cert.gemini || n.cert.muse ? ` <small>(${[n.cert.gemini ? "Gemini: " + n.cert.gemini + "%" : "", n.cert.muse ? "Muse: " + n.cert.muse + "%" : ""].filter(Boolean).join(", ")})</small>` : ""}</p>` : ""}<span class="tv-st s-${n.status}">${esc(st.t)}</span></div>
+      ${relNote}<p class="tv-life">${esc(lifeLine(n))}</p>${n.cert ? `<p class="tv-cert" title="${esc(n.cert.basis)}"><i style="--p:${n.cert.pct}%"></i>${n.cert.pct}% sure of ${n.id === L.root ? "this" : "the link to " + (n.p.sex === "F" ? "her" : "his") + " parents"}</p>` : ""}<span class="tv-st s-${n.status}">${esc(st.t)}</span></div>
       <button type="button" class="tv-x" data-close aria-label="Close">×</button>
     </header>
     ${p.summary ? `<p class="tv-sum">${esc(p.summary)}</p>` : ""}${p.note ? `<p class="tv-note">${esc(p.note)}</p>` : ""}
     ${(() => { /* the family stories this person is in (lineage/stories.js): each opens Kin's Stories at their chapter */ const hits = (L.stories || []).map((s) => { const i = s.chapters.findIndex((c) => c.people.includes(id)); return i >= 0 ? `<a class="tv-story" href="../?story=${s.id}&amp;ch=${i}">${esc(s.title)}</a>` : ""; }).filter(Boolean); return hits.length ? `<p class="tv-stories"><span>Read their story</span>${hits.join("")}</p>` : ""; })()}
     ${n.ghost ? ghostHtml(n) : ""}
-    ${media.length ? `<section class="tv-sec" id="tv-media"><h3>Records and pictures <small>${media.length}</small></h3><div class="tv-strip">${media.map((m, i) => `<button type="button" class="tv-doc" data-doc="${i}" aria-label="${esc(m.cap || "record")}"><img loading="lazy" src="${DOCS}t/${m.img}.webp" alt=""><span>${esc(((SRC[m.src] || {}).year || "") + "")}</span></button>`).join("")}</div></section>` : ""}
+    ${media.length ? `<section class="tv-sec" id="tv-media"><h3>Records and pictures <small>${media.length}</small></h3><div class="tv-strip">${media.map((m, i) => `<button type="button" class="tv-doc" data-doc="${i}" aria-label="${esc(m.cap || "record")}"><img loading="lazy" src="${DOCS}t/${m.img}.webp" alt=""><span>${esc(WHEN[m.img] || ((SRC[m.src] || {}).year || "") + "")}</span></button>`).join("")}</div></section>` : ""}
     ${names.length > 1 ? `<section class="tv-sec"><h3>Names in the records</h3><ul class="tv-names">${names.map((x) => `<li><b>${esc(`${x.given || ""} ${x.surname || ""}`.trim())}</b> <small>${esc(x.type || "")}${x.note ? " · " + esc(x.note) : ""}</small></li>`).join("")}</ul></section>` : ""}
     ${ev.length ? `<section class="tv-sec"><h3>Life, from the records</h3><ol class="tv-life-ev">${ev.map((e) => `<li class="c-${e.confidence || "possible"}"><details><summary><time>${esc(e.date.text || "")}</time><b>${esc(TYPE[e.type] || e.type)}</b>${e.place && PLC[e.place] ? `<span>${esc(PLC[e.place].name)}</span>` : ""}</summary>
       <p>${esc(e.conclusion || "")}</p>${(e.assert || []).map((a) => `<div class="tv-as"><p>“${esc(a.value)}”</p><p class="tv-src">${esc((SRC[a.src] || {}).short || a.src)}${a.note ? " · " + esc(a.note) : ""}</p><p>${chipsFor(a)}</p></div>`).join("")}</details></li>`).join("")}</ol></section>` : ""}
@@ -417,7 +418,7 @@ function lifeLine(n) {
   if (!known(n.p)) return "No record names this person yet.";
   const birth = L.events.find((e) => e.who.includes(n.id) && e.type === "birth"), death = L.events.find((e) => e.who.includes(n.id) && e.type === "death");
   if (!birth && mayLive(n)) return n.p.living ? "Living: no dates are shown for the living." : "No dates known yet.";
-  const b = birth ? `${birth.date.text}${birth.place && PLC[birth.place] ? ", " + PLC[birth.place].name : ""}` : n.bq === "tree" ? `${n.by} (compiled trees)` : `about ${n.by} (estimate)`;
+  const b = birth ? `${birth.date.text}${birth.place && PLC[birth.place] ? ", " + PLC[birth.place].name : ""}` : n.bq === "tree" ? `${n.by}, from other family trees` : `about ${n.by} (estimate)`;
   const d = n.p.living ? "" : death ? ` – ${death.date.text}${death.place && PLC[death.place] ? ", " + PLC[death.place].name : ""}` : n.dq === "tree" ? ` – ${n.dy}` : "";
   return b + d;
 }
@@ -703,7 +704,7 @@ $("#tv-find input").addEventListener("input", (e) => { const q = e.target.value.
 
 function stats() {
   const people = T.nodes.filter((n) => known(n.p) && n.id !== L.root), deep = Math.max(...T.nodes.filter((n) => n.ancestor).map((n) => n.gen));
-  $(".tv-stats").innerHTML = `<b>${people.length}</b> people · <b>${deep}</b> generations · <b>${yearOf(T.yMin)}</b> to today · <b>${L.sources.length}</b> sources`;
+  $(".tv-stats").innerHTML = `<b>${people.length}</b> people · <b>${deep}</b> generations · <b>${yearOf(T.yMin)}</b> to today`;
 }
 
 /* ------------------------------------------------------------------ Cinema Camera Flights, Auto-Tour & Cathedral Ambient Score */

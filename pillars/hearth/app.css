@@ -284,3 +284,17 @@ tr.st-purchased .h-status { color: var(--good); border-color: rgba(125, 255, 192
 #app .kv.h-asset .h-asset-acts{display:flex;flex-wrap:wrap;margin:6px 0 0;gap:6px;max-width:100%}
 .h-upkeep{margin-top:4px}
 #app .kv.h-asset .h-asset-acts > .btn{flex:0 0 auto;white-space:nowrap}
+
+/* The room (22 Dec 2026, docs/architecture/PLACE.md): the tools in the house's own warm materials. Labels at 13 px or more in plain
+   case, no letter-spaced capitals; every control at least 44 px; the section drawing sits in the House tab. */
+body[data-place] :is(.row-k, .badge-phase, .h-plate, .phase-card::before, .phase-card .pill, .h-status, .h-tag, .h-date-m, .h-chkid, .h-stat small, .h-room-meta, .h-room-pct, .h-room-tag, .h-asset-side small, .h-inv-group h3 small, .h-3d-badge, .h-3d-stage .h-kicker, .h-floor-head h2) { font-size: 13px; letter-spacing: .02em; text-transform: none; }
+body[data-place] .phase-card::before { content: "Job " counter(job); font-family: inherit; }
+body[data-place] .phase-card .pill { transform: none; }
+body[data-place] .h-floor-head h2, body[data-place] .h-room-head h2, body[data-place] .h-room-card b, body[data-place] #p-phases h2, body[data-place] .h-jobbook > summary b { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); }
+body[data-place] .h-floor-head h2 { font-size: 20px; letter-spacing: 0; }
+body[data-place] .h-room-card { min-height: 64px; border-color: var(--p-rim); background: var(--p-panel); }
+body[data-place] .tab, body[data-place] .btn.small, body[data-place] .h-filter-bar .btn, body[data-place] .h-photo, body[data-place] .h-jobbook > summary { min-height: 44px; }
+body[data-place] .kv label, body[data-place] .h-task { min-height: 44px; display: flex; align-items: center; gap: 8px; }
+body[data-place] .kv input[type="checkbox"], body[data-place] .h-task input[type="checkbox"] { width: 22px; height: 22px; flex: 0 0 22px; }
+.h-section-frame canvas { display: block; width: 100%; height: 380px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #1d1712, #08070a 75%); cursor: pointer; }
+@media (min-width: 860px) { .h-section-frame canvas { height: 460px; } }

@@ -9,7 +9,7 @@
      did: 9 ms a frame at phone speed). Month names, the day and the fitted next-date line are now made once and reused. */
   const MON = Array.from({ length: 12 }, (_, m) => new Date(2000, m, 1, 12).toLocaleDateString("en-US", { month: "short" }).toUpperCase());
   const day = { key: "", wk: "", md: "" }, fitted = new Map();
-  PK.stage({
+  (window.KAIROS_STAGE_MOUNT || PK.stage)({
     label: "The year ahead from today, with every fixed date, event and deadline",
     data() {
       const today = I.today(), out = [];

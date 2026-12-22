@@ -109,7 +109,7 @@
       delivered: all.filter((t) => t.status === "delivered").length, items: open.reduce((s, t) => s + (t.items || 0), 0), done: all.filter((t) => t.status === "done").length,
       done7: base.done7 || 0, sc, n: sc.length, avg: sc.length ? sc.reduce((s, x) => s + x.score, 0) / sc.length : null, recent: r10.length ? r10.reduce((s, x) => s + x.score, 0) / r10.length : null, last: sc[sc.length - 1] };
   };
-  window.FORGE = { load, STATES, data: () => ({ ...D, snapshot: snap, snapState, per: AIS.map(per), assignments: S.list("assignments") }) };
+  window.FORGE = { load, STATES, AIS, ago, data: () => ({ ...D, snapshot: snap, snapState, per: AIS.map(per), assignments: S.list("assignments"), tasks: allTasks() }) };
 
   const F = { ai: Q.get("ai") || "all", src: "all", where: "all", state: "todo", q: "" };
   const QF = { view: "ai", ai: "all", pillar: "all" };
@@ -117,7 +117,7 @@
     <section class="grid">
       <div class="glass span-12"><h2>Workload</h2><p class="sub f-fresh" id="f-src"></p><div id="f-warn"></div><div id="f-load"></div></div>
       <div class="glass span-12"><h2>Tasks</h2><div id="f-filters"></div><div id="f-tasks"></div></div>
-      <div class="glass span-12"><h2>Pillars</h2><p class="sub">To-do per place and AI, and what is delivered but not checked. A red cell is an AI below its minimum in that pillar (Gemini 3, Muse 2, Grok 2).</p><div id="f-matrix"></div></div>
+      <div class="glass span-12"><h2>Pillars</h2><p class="sub">To do per place and AI, and what is delivered but not checked. There are no minimums to fill since 12 Dec; a red cell shows only where a minimum is still set in pillars.json.</p><div id="f-matrix"></div></div>
       <div class="glass span-12"><h2>Scores</h2><p class="sub" id="f-sstate"></p><div id="f-scores"></div></div>
       <div class="glass span-12"><h2>Quality</h2><p class="sub" id="f-qstate"></p><div id="f-qfilters"></div><div id="f-quality"></div></div>
       <div class="glass span-12"><h2>Hand out work</h2>
@@ -411,15 +411,17 @@
   window.FORGE.openAI = openAI;
 
   const STEP = { out: "back", back: "reviewed" };
+  /* Clear on a scored hand-out (22 Dec 2026) deleted the record, and with it the score from that AI's history and averages, with no
+     way back. It now only takes the line off your register; the score stays counted, and Undo puts the line back. */
   function advance(a) {
-    if (a.state === "reviewed") { S.remove("assignments", a.id); if (window.PB) PB.deadlines.unpublish("forge", a.id); paintAll(); return; }
+    if (a.state === "reviewed") { S.update("assignments", a.id, { cleared: day() }); if (window.PB) PB.deadlines.unpublish("forge", a.id); paintAll(); toast(`Off the register; ${a.ai}'s score stays counted`, 6000, () => { S.update("assignments", a.id, { cleared: null }); paintAll(); }); return; }
     const next = STEP[a.state]; const patch = { state: next };
     if (next === "reviewed") { const v = prompt("Score it out of 10 (place, accepted, accurate, complete, on the sheet):"); if (v === null || !String(v).trim()) return; const raw = Number(String(v).trim()); if (!Number.isFinite(raw)) return; const n = Math.max(0, Math.min(10, Math.round(raw)));  /* trial 4 #3: a blank answer used to record 0 */ patch.score = n; patch.reviewed = day(); if (window.PB) PB.deadlines.unpublish("forge", a.id); }
     const evType = next === "reviewed" ? "forge.reviewed" : "forge.back";
     S.update("assignments", a.id, patch); if (window.PB && PB.events) PB.events.publish({ type: evType, pillar: "forge", ref: a.id, title: a.title }); paintAll();
   }
   function paintMine() {
-    const mine = S.list("assignments").sort((a, b) => String(a.due || "9").localeCompare(String(b.due || "9")));
+    const mine = S.list("assignments").filter((a) => !a.cleared).sort((a, b) => String(a.due || "9").localeCompare(String(b.due || "9")));
     $("#f-mine").replaceChildren(...(mine.length ? [h("div.reg-head", null, h("span", null, "Your register"), h("span", null, `${mine.filter((a) => a.state === "out").length} out · ${mine.filter((a) => a.state === "back").length} back · ${mine.filter((a) => a.state === "reviewed").length} reviewed`))] : []),
       ...mine.map((a) => h("div.kv.arow.s-" + a.state, null, h("span", null, h("b", null, a.title), h("br"), h("span.stat-s", null, `${a.ai}${a.pillar ? " · " + a.pillar : ""}${a.due ? " · " + rel(a.due) : ""}${a.score != null ? " · " + a.score + "/10" : ""}`)),
         h("button.btn.quiet.small", { type: "button", onclick: () => advance(a) }, a.state === "out" ? "It's back" : a.state === "back" ? "Score it" : "Clear"))));

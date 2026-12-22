@@ -1,9 +1,8 @@
-/* Prometheus Hub · Wave 6 (d137): Journey, Lineage, Forge & Foundry Interactive Command Cockpits.
+/* Prometheus Hub · Wave 6 (d137): Odyssey, Forge & Foundry Interactive Command Cockpits.
    Mounts front-and-center at the top of #app (with synchronous first-paint sizing for 0.000 CLS) across:
-   - odyssey: Great-Circle Expedition Radar (from BVS 4,632 ft) & Mountain Away-Mode Pre-Flight Gate
-   - kin: Dual-Mode 14-Day 2-2-3 Custody Rhythm Horizon & 7-Generation Sourced Lineage Density Scope
-   - forge: Multi-Agent Velocity & Scored Calibration Bar Radar (Claude, Gemini, Muse, Grok)
-   - foundry: Pure-RAM NASA/DoD TRL 1-9 Invention Readiness & Prototype Gate Simulator (zero storage writes) */
+   - odyssey: Route Radar (from pillars/odyssey/odyssey-data.js) & Mountain Away-Mode Pre-Flight Gate
+   - forge: Multi-Agent Live Queue vs Scored Calibration Bar Radar (honest empty state before snapshot)
+   - foundry: Pure-RAM TRL 1-9 Invention Readiness & Prototype Gate Simulator (zero storage writes) */
 (function () {
   "use strict";
   if (typeof document === "undefined" || document.documentElement.classList.contains("is-embed")) return;
@@ -18,7 +17,8 @@
     var parts = tag.split(".");
     var el = document.createElement(parts[0] || "div");
     if (parts.length > 1) el.className = parts.slice(1).join(" ");
-    if (attrs) {
+    var hasAttrs = attrs && typeof attrs === "object" && !attrs.nodeType && !Array.isArray(attrs);
+    if (hasAttrs) {
       Object.keys(attrs).forEach(function (k) {
         var v = attrs[k];
         if (v == null || v === false) return;
@@ -27,7 +27,7 @@
         else el.setAttribute(k, v === true ? "" : String(v));
       });
     }
-    for (var i = 2; i < arguments.length; i++) {
+    for (var i = hasAttrs ? 2 : 1; i < arguments.length; i++) {
       var c = arguments[i];
       if (c == null || c === false) continue;
       if (Array.isArray(c)) {
@@ -54,29 +54,33 @@
   }
 
   /* ==========================================================================================
-     1. ODYSSEY: Great-Circle Expedition Radar (from BVS 4,632 ft) & Away-Mode Pre-Flight
+     1. ODYSSEY: Route Radar (from ODYSSEY_DATA) & Mountain Away-Mode Pre-Flight Gate
      ========================================================================================== */
   function buildOdyssey() {
-    var DESTS = [
-      { id: "coron", name: "Coron / Manila", mi: 7310, tzDiff: 16, hrs: "17h air", arc: 0.92 },
-      { id: "rome", name: "Rome · Euro", mi: 6340, tzDiff: 9, hrs: "13h air", arc: 0.78 },
-      { id: "miami", name: "Miami", mi: 2330, tzDiff: 3, hrs: "5h air", arc: 0.52 },
-      { id: "detroit", name: "Detroit", mi: 1920, tzDiff: 3, hrs: "4h air", arc: 0.44 },
-      { id: "mammoth", name: "Mammoth", mi: 248, tzDiff: 0, hrs: "4h US-395", arc: 0.22 },
-      { id: "lax", name: "LAX Term B", mi: 116, tzDiff: 0, hrs: "2h I-5 S", arc: 0.14 }
-    ];
-    var cur = DESTS[0];
-    var checks = { water: true, pex: true, pets: false };
+    var od = window.ODYSSEY_DATA || null;
+    var homeName = (od && od.home && od.home.name) ? String(od.home.name).split(",")[0].trim() : "Frazier Park";
+    var rawRoutes = (od && Array.isArray(od.routes)) ? od.routes : [];
+    var maxMi = rawRoutes.reduce(function (m, r) { return Math.max(m, Number(r.miles) || 0); }, 100);
+    var DESTS = rawRoutes.map(function (r, idx) {
+      var mi = Number(r.miles) || 0;
+      return {
+        id: "route-" + idx,
+        name: String(r.dest || "Route " + (idx + 1)),
+        mi: mi,
+        label: String(r.label || (mi + " mi")),
+        arc: maxMi > 0 ? Math.max(0.18, Math.min(0.95, mi / maxMi)) : 0.5
+      };
+    });
+    var cur = DESTS[0] || null;
+    var checks = { water: false, freeze: false, care: false };
 
-    var cv = h("canvas.pk-cp-cv", { style: "height:132px", "aria-label": "Odyssey Great-Circle Flight & Mountain Pre-Flight Radar" });
-    var note = h("p.pk-cp-readout", "Coron / Manila: 7,310 mi from BVS 4,632 ft (+16h TZ) · Away Pre-Flight: 2/3 mountain gates armed.");
+    var placeCount = (od && Array.isArray(od.places)) ? od.places.length : 0;
+    var liveBadge = placeCount
+      ? (placeCount + " Places")
+      : (homeName + " · Away Gate");
 
-    function destClock(tzDiff) {
-      var d = new Date(Date.now() + tzDiff * 3600000);
-      var hh = d.getHours(), mm = String(d.getMinutes()).padStart(2, "0");
-      var ap = hh >= 12 ? "PM" : "AM";
-      return ((hh % 12) || 12) + ":" + mm + " " + ap;
-    }
+    var cv = h("canvas.pk-cp-cv", { style: "height:132px", "aria-label": "Odyssey Route Radar and Mountain Away-Mode Pre-Flight Gate" });
+    var note = h("p.pk-cp-readout", "");
 
     function draw() {
       var m = prepCanvas(cv, 132); if (!m.g) return;
@@ -88,7 +92,23 @@
       g.strokeStyle = "rgba(159, 212, 230, 0.22)"; g.lineWidth = 1.2;
       g.beginPath(); g.moveTo(16, y0); g.quadraticCurveTo(W * 0.5, y0 - 12, W - 16, y1); g.stroke();
 
-      /* Ghost arcs for all destinations */
+      /* Home node */
+      g.fillStyle = "#8ee6c9";
+      g.beginPath(); g.arc(x0, y0, 5, 0, Math.PI * 2); g.fill();
+      g.font = "600 10px Outfit, sans-serif"; g.fillStyle = "#e8f2ff";
+      g.fillText(homeName, 14, y0 + 16);
+
+      var armed = (checks.water ? 1 : 0) + (checks.freeze ? 1 : 0) + (checks.care ? 1 : 0);
+
+      if (!DESTS.length || !cur) {
+        g.font = "500 10.5px Outfit, sans-serif";
+        g.fillStyle = "rgba(218, 230, 248, 0.78)";
+        g.fillText("No Odyssey routes loaded · Away Gate " + armed + "/3", 14, 18);
+        note.textContent = homeName + " Away Pre-Flight: " + armed + "/3 checks marked. Open Odyssey routes below.";
+        return;
+      }
+
+      /* Arcs for repo-grounded routes from ODYSSEY_DATA.routes */
       DESTS.forEach(function (d) {
         var tx = x0 + (x1 - x0) * (0.18 + 0.82 * d.arc);
         var lift = 22 + d.arc * 70;
@@ -100,26 +120,19 @@
         g.beginPath(); g.arc(tx, y1 - 2, on ? 4.5 : 2.5, 0, Math.PI * 2); g.fill();
       });
 
-      /* Home BVS summit node */
-      g.fillStyle = "#8ee6c9";
-      g.beginPath(); g.arc(x0, y0, 5, 0, Math.PI * 2); g.fill();
-      g.font = "600 10px Outfit, sans-serif"; g.fillStyle = "#e8f2ff";
-      g.fillText("BVS 4,632'", 14, y0 + 16);
-      var selX = Math.min(W - 96, x0 + (x1 - x0) * (0.18 + 0.82 * cur.arc) - 28);
+      var selX = Math.min(W - 110, x0 + (x1 - x0) * (0.18 + 0.82 * cur.arc) - 28);
       g.fillStyle = "#9fd4e6";
-      g.fillText(cur.name + " (" + destClock(cur.tzDiff) + ")", Math.max(96, selX), 18);
+      g.fillText(cur.name.slice(0, 24), Math.max(96, selX), 18);
 
       /* Away-mode readiness badge */
-      var armed = (checks.water ? 1 : 0) + (checks.pex ? 1 : 0) + (checks.pets ? 1 : 0);
       g.font = "500 10.5px Outfit, sans-serif";
       g.fillStyle = armed === 3 ? "#8ee6c9" : "#c9b8ea";
-      g.fillText(cur.mi.toLocaleString() + " mi · " + cur.hrs + " · Away Gate " + armed + "/3", 14, 18);
+      g.fillText(cur.mi.toLocaleString() + " mi · Away Gate " + armed + "/3", 14, 18);
 
-      var tzTxt = cur.tzDiff === 0 ? "Same TZ" : (cur.tzDiff > 0 ? "+" + cur.tzDiff + "h TZ" : cur.tzDiff + "h TZ");
-      note.textContent = cur.name + ": " + cur.mi.toLocaleString() + " mi from BVS (" + tzTxt + ") · Away Pre-Flight: " + armed + "/3 mountain gates armed.";
+      note.textContent = cur.name + " (" + cur.label + ") from " + homeName + " · Away Pre-Flight: " + armed + "/3 checks marked.";
     }
 
-    var destBar = h("div.pk-cp-pills", { style: "flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none" }, DESTS.map(function (d, idx) {
+    var destBar = h("div.pk-cp-pills", { style: "flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none" }, DESTS.length ? DESTS.map(function (d, idx) {
       return h("button.pk-cp-pill" + (idx === 0 ? ".on" : ""), {
         type: "button",
         onclick: function (ev) {
@@ -128,12 +141,12 @@
           draw();
         }
       }, d.name);
-    }));
+    }) : [h("span.pk-cp-lbl", "No routes loaded")]);
 
     var gateBar = h("div.pk-cp-pills", null, [
-      ["water", "✓ Main Water Valve"],
-      ["pex", "✓ PEX Heat-Tape 26°F"],
-      ["pets", "✓ Wolfgang + 4 Cats Care"]
+      ["water", "Water shutoff checked"],
+      ["freeze", "Freeze / HVAC set"],
+      ["care", "Home / pet care set"]
     ].map(function (pair) {
       var k = pair[0];
       return h("button.pk-cp-pill" + (checks[k] ? ".on" : ""), {
@@ -146,8 +159,8 @@
       }, pair[1]);
     }));
 
-    var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Odyssey Great-Circle & Mountain Departure Radar" },
-      h("div.pk-cp-head", h("span.pk-cp-kicker", "Expedition Vector · BVS 4,632' Great-Circle & Away Gate"), h("span.pk-cp-live", "19 Trips · 55 Places")),
+    var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Odyssey Route Radar and Mountain Departure Gate" },
+      h("div.pk-cp-head", h("span.pk-cp-kicker", "Route Vector · " + homeName + " & Away Gate"), h("span.pk-cp-live", liveBadge)),
       cv,
       destBar,
       gateBar,
@@ -158,40 +171,64 @@
   }
 
   /* ==========================================================================================
-     3. FORGE: Multi-Agent Velocity & Scored Calibration Bar Scope
+     2. FORGE: Multi-Agent Velocity & Scored Calibration Bar Scope (live snapshot only)
      ========================================================================================== */
   function buildForge() {
     var AGENTS = ["Gemini", "Muse", "Grok", "Claude", "ChatGPT"];
     var selAi = "All";
     var cv = h("canvas.pk-cp-cv", { style: "height:136px", "aria-label": "Forge multi-agent open queue vs scored deliveries" });
-    var note = h("p.pk-cp-readout", "Multi-Agent Crucible: live open homework vs scored deliveries across Prometheus & Titan.");
+    var liveBadge = h("span.pk-cp-live", "Forge Snapshot");
+    var note = h("p.pk-cp-readout", "Multi-Agent Crucible: live open queue vs scored deliveries from Forge snapshot.");
 
-    function stats() {
+    function readForge() {
       var d = (window.FORGE && typeof window.FORGE.data === "function") ? window.FORGE.data() : null;
-      if (!d || !Array.isArray(d.per) || !d.per.length) {
-        return [
-          { ai: "Gemini", open: 57, scored: 79 },
-          { ai: "Muse", open: 8, scored: 54 },
-          { ai: "Grok", open: 9, scored: 43 },
-          { ai: "Claude", open: 2, scored: 12 },
-          { ai: "ChatGPT", open: 0, scored: 2 }
-        ];
+      if (!d || !Array.isArray(d.per) || !d.per.length || d.queueState === "loading" || d.queueState === "unreachable") {
+        return { state: d ? d.queueState : "empty", rows: null, queuesRead: null };
       }
       var scBy = {};
       (d.scores || []).concat(d.hubScores || []).forEach(function (s) {
         if (s && s.ai) scBy[s.ai] = (scBy[s.ai] || 0) + 1;
       });
-      return AGENTS.map(function (name) {
-        var row = d.per.find(function (p) { return p.ai === name; });
-        return { ai: name, open: row && row.open ? row.open.length : 0, scored: scBy[name] || 0 };
-      });
+      var queuesRead = d.snapshot && d.snapshot.sources && d.snapshot.sources.queues && typeof d.snapshot.sources.queues.read === "number"
+        ? d.snapshot.sources.queues.read : null;
+      return {
+        state: "ok",
+        queuesRead: queuesRead,
+        rows: AGENTS.map(function (name) {
+          var row = d.per.find(function (p) { return p.ai === name; });
+          return { ai: name, open: row && row.open ? row.open.length : 0, scored: scBy[name] || 0 };
+        })
+      };
     }
 
     function draw() {
       var m = prepCanvas(cv, 136); if (!m.g) return;
       var g = m.g, W = m.w, H = m.h;
       g.clearRect(0, 0, W, H);
-      var rows = stats();
+      var info = readForge();
+
+      if (info.queuesRead !== null) {
+        liveBadge.textContent = info.queuesRead + " Queues · Live";
+      } else if (info.state === "loading") {
+        liveBadge.textContent = "Loading Snapshot…";
+      } else if (info.state === "unreachable") {
+        liveBadge.textContent = "Snapshot Offline";
+      } else {
+        liveBadge.textContent = "Forge Snapshot";
+      }
+
+      if (!info.rows) {
+        g.strokeStyle = "rgba(255,255,255,0.14)"; g.setLineDash([4, 4]);
+        g.beginPath(); g.roundRect(12, 16, W - 24, H - 32, 8); g.stroke(); g.setLineDash([]);
+        g.font = "600 11.5px Outfit, sans-serif"; g.fillStyle = "#e8f2ff"; g.textAlign = "center";
+        g.fillText(info.state === "loading" ? "Waiting for Forge snapshot…" : "No live Forge snapshot loaded", W / 2, H / 2 - 4);
+        g.font = "400 10px Outfit, sans-serif"; g.fillStyle = "rgba(218, 230, 248, 0.72)";
+        g.fillText("Counts appear once Forge finishes loading live queues", W / 2, H / 2 + 14);
+        g.textAlign = "left";
+        return;
+      }
+
+      var rows = info.rows;
       var maxVal = Math.max.apply(null, rows.map(function (r) { return r.open + r.scored; }).concat([10]));
       var rowH = 22, top = 16;
 
@@ -246,7 +283,7 @@
     }, 350);
 
     var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Forge Multi-Agent Velocity & Scored Calibration Scope" },
-      h("div.pk-cp-head", h("span.pk-cp-kicker", "Orchestration Radar · Scored vs Open Queue Velocity"), h("span.pk-cp-live", "29 Queues · Live")),
+      h("div.pk-cp-head", h("span.pk-cp-kicker", "Orchestration Radar · Scored vs Open Queue Velocity"), liveBadge),
       cv,
       pillBar,
       note
@@ -256,7 +293,7 @@
   }
 
   /* ==========================================================================================
-     4. FOUNDRY: Pure-RAM TRL 1-9 Readiness & Prototype Gate Simulator (zero storage writes!)
+     3. FOUNDRY: Pure-RAM TRL 1-9 Readiness & Prototype Gate Simulator (zero storage writes!)
      ========================================================================================== */
   function buildFoundry() {
     var GATES = [
@@ -266,7 +303,7 @@
       "TRL 4 · Benchtop Breadboard",
       "TRL 5 · Subsystem Validation",
       "TRL 6 · Full Prototype CAD/Code",
-      "TRL 7 · 4,632' Mountain Field Test",
+      "TRL 7 · Operational Field Test",
       "TRL 8 · Hardened Spec & Proofs",
       "TRL 9 · Shipped Sovereign Pillar"
     ];

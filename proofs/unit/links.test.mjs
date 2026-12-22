@@ -576,7 +576,7 @@ test("Hearth hands documents to Records instead of writing them there, and shows
   const existingDoc = { id: "doc-existing-p1", title: "Phase 1 · 2nd-Floor Deck Refurbish — Permit", category: "home", due: "2020-01-01", where: "Kern Building Dept" };
   const receipt = { id: "doc-r2", title: "Deck boards receipt", category: "home" };
   const env = runPillarEnv(
-    ["kit/kit.js", "kit/bus.js", "kit/records.js", "kit/links.js", "pillars/hearth/app.js"],
+    ["kit/kit.js", "kit/bus.js", "kit/records.js", "kit/links.js", "pillars/hearth/progress.js", "pillars/hearth/app.js"],
     {
       pathname: "/pillars/hearth/",
       localSeed: {

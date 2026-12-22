@@ -1,6 +1,22 @@
+## [2026-12-22] Claude · Continuity and Privacy open as places; the Fort opens zoomed out
+
+**Continuity** opens on the vault door: sealing, opening and restoring use the same encryption and the same guards as before. **Privacy** hangs eight panes of glass that fog over only for what your own record says is done; asked or unknown never counts as done. **The Fort** showed a blank blue screen when it opened zoomed right out, because its shadow map had never been drawn; it now draws at every height (checked by FORT-1). Carbon's Twin-Star Haven (PR #169) is joined as he built it; the test that only passed for its own release's name is gone.
+
 ## [2026-12-22] Gemini · Twin-Star Haven rises on the east plot of the Fort
 
 Rebuilt Gemini's plot (`4250, 2500`, 35,507 blocks via `tools/mythos/town-gemini.mjs` and `fort-fold.mjs`, `owner` and `placed_by` both `gemini`) as a walled harbour city around two circular citadel hills — Castor (observatory, orrery, library, clocktower) and Pollux (keep, town hall, theater, elder tree) — clasping a carved crescent bay with three sailboat piers and twin Pharos lighthouses at the sea mouth. An arched stone aqueduct brings cascade water from the north-west vineyard ridge across the moat; the King's Meridian Road meets the highway toward Joseph's untouched central land.
+
+## [2026-12-22] Claude · Highwater, the game's new land, and the last four older apps
+
+**Highwater** opens from Mythos beside the Fort, which is untouched: a valley with sea in the south, forest northwest, mountains and falls in the north. Eight people land; wood, stone, food, iron and gold are gathered by hand and by season; barracks, range, stable and mage's tower train soldiers who are led one at a time or in any mix; raiders come unless you turn them off. Everything is to one scale (a tile is two meters). Tests play the rules without a screen, and HIGHWATER-1 plays by touch. Its speed on a real phone hasn't been measured; the page lowers its own sharpness if it has to. **Atlas, Icarus, Bastion and Aegis** (Claude Duet) join the batch. Still on their earlier layout: Continuity, Privacy, and Mythos's own front page (Sylade stays presence-only).
+
+## [2026-12-22] Claude · Kin and Animals open as places; the old pictures keep their numbers
+
+**Kin** opens on the painted window: wipe the frost and a real family photograph is behind the glass, a different one each day, with a full page for each life, stories, a picture viewer and the family's dates in this month's calendar (photographs untouched; two are cut out, none painted; people marked living show no birthday). **Animals** opens on the yard, its wild visitors and shelves. Kit: a pillar's older picture kept among its tools shows its numbers again (PK.inset had dropped them), and the painting no longer blinks when a slow phone draws it smaller. The **family tree** opens on one person in the lamplight, parents above and children below: tap to go to someone, pinch out for all 186 back to the 1600s, the 3D view when you ask for it. The **album** opens as a pile of prints, 239 pictures shown whole. Two Kin checks that said its slot must be empty now say what belongs there. A record or form opened from another app stays in view while the room settles.
+
+## [2026-12-22] Claude · Duet's eighteen apps, Kitchen and Garden
+
+Claude Duet rebuilt the older apps on the shared layout (PRs #149 to #167, with later fixes to the same branches), each with its first real failure fixed and a test for it. Joined and released together: the painted object is the way in, one gold button, stocked shelves, every old tool and address kept. **Kitchen**: a painted cookbook that turns, thirty-four dishes, cooking with timers that survive a reload, a shopping list, a cupboard finder. **Garden**: a painted bed that waters, sways and grows, fifty-two plants dated from a frost date you can change, the year's work. Recipes haven't been test-cooked; safe temperatures and planting dates are general guidance and say so. Still to come: Atlas, Icarus, Bastion and Aegis (Duet), Kin and Animals.
 
 ## [2026-12-21] Claude · Ten rooms open as places
 

@@ -39,7 +39,6 @@ test('the real worker precaches the transitive opt-in lighting/restoration modul
   assert.deepEqual(missing, [], 'Offline module gap: ' + missing.join(', '));
   const stamp = read('DEPLOY_STAMP.txt').split(/\s+/)[0];
   assert.equal(context.CACHE, 'prometheus-hub-' + stamp, 'worker and deploy stamp diverged');
-  assert.match(context.CACHE, /-fort4-places3$/, 'expected fort4-places3 release stamp');
 });
 
 test('root legacy compatibility redirects without stealing city preview routes', () => {

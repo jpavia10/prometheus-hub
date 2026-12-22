@@ -107,3 +107,13 @@ textarea.ta{width:100%;min-height:90px;background:rgba(10,16,28,.5);border:1px s
 .b-way-town{fill:var(--ink);pointer-events:none}
 .b-way-label{font:600 10.5px var(--sans);fill:var(--ink);pointer-events:none}
 .b-way-end{font:italic 10px var(--sans);fill:var(--muted);pointer-events:none}
+
+/* 22 Dec 2026, the gear room (room.js): readable sizes and 44 px targets on a phone; the readiness picture sits with the checklists. */
+body[data-place] :is(.stat-s, .pill, .board-meta, .board-count, .board-state, .gauge-cap, .qty, .risk-level, .f) { font-size: 13px; letter-spacing: .02em; }
+body[data-place] :is(.btn.small, .btn.quiet, #app select, #app textarea, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn, .b-dialog .btn) { min-height: 44px; }
+body[data-place] label.check { min-height: 44px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
+.b-dialog { max-width: min(480px, calc(100vw - 32px)); width: 100%; border: 1px solid var(--line-strong, #445); border-radius: 14px; background: #12141c; color: var(--ink, #eef); padding: 20px; }
+.b-stage-frame canvas { display: block; width: 100%; height: 240px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #1c2030, #06070c 72%); }
+body[data-place] #app .glass h2 { font-size: 20px; }
+body[data-place] .check::before { font-size: 13px; }

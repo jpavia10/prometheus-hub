@@ -574,11 +574,13 @@
     presentVoicing(prog[0], false);
   };
 
+  let live = null;   // what the player is on, for the painted piano (room.js): the song, its bar, the chord's keys
   function startPlayer(chords, bpm, opts = {}) {
     stopPlayer(); ac();
     const stepDur = 60 / bpm / 4; let step = 0, bar = 0;
     const tick = () => {
       const ch = chords[bar % chords.length];
+      live = { song: opts.song || null, bar: bar % chords.length, bars: chords.length, step, bpm, name: ch.name, bass: (ch.bass || []).slice(0, 1), tones: ch.midi || ch.tones || [], hit: customStabs.has(step) || customBass.has(step) };
       const ctx = ac(), t = ctx ? ctx.currentTime + 0.03 : 0;
       if (customBass.has(step) && ch.bass && ch.bass.length) tone(ch.bass[customBass.get(step) % ch.bass.length], t, stepDur * 8, 0.22);
       if (customStabs.has(step) && ch.tones) ch.tones.forEach((m) => tone(m, t, stepDur * 5, 0.11));
@@ -605,6 +607,7 @@
     tick(); playing = { timer: setInterval(tick, stepDur * 1000) };
   }
   function stopPlayer() {
+    live = null;
     if (playing) {
       clearInterval(playing.timer); playing = null;
       const np = $("#now-playing"); if (np) np.textContent = "Stopped.";
@@ -690,15 +693,7 @@
   };
   $("#p-stop").onclick = stopPlayer;
 
-  const QMAP = { "": "maj7", "maj7": "maj7", "maj9": "maj9", "6": "6", "69": "maj9", "m": "m7", "m6": "m7", "m69": "m7", "m7": "m7", "m9": "m9", "7": "7", "9": "9", "13": "13", "7b13": "13", "7#11": "13", "7sus4": "7", "sus4": "7", "m7b5": "m7b5", "dim7": "dim7", "dim": "dim7" };
-  const FLAT = { Db: "C#", Eb: "D#", Gb: "F#", Ab: "G#", Bb: "A#", Cb: "B", Fb: "E", "E#": "F", "B#": "C" };
-  const chartChord = (tok) => {
-    const m = String(tok).split("/")[0].match(/^([A-G])(#|b)?(.*)$/);
-    if (!m) return null;
-    const r = FLAT[m[1] + (m[2] || "")] || (m[1] + (m[2] || ""));
-    const q = QMAP[(m[3] || "").trim()];
-    try { return q ? M.chord(r, q) : null; } catch (_) { return null; }
-  };
+  const chartChord = (tok) => M.fromSymbol(tok);   // music.js reads every chord symbol in the 40 standards (22 Dec 2026)
 
   const parsedOf = (t) => t.bars.map((bar) => chartChord(String(bar).split(" ")[0]));
   const playableOf = (t) => parsedOf(t).filter(Boolean).length >= Math.ceil(t.bars.length * 0.7);
@@ -706,7 +701,7 @@
     const parsed = parsedOf(t);
     const rawProg = parsed.map((c, i) => c || parsed.slice(0, i).reverse().find(Boolean) || LIBRARY[0]);
     const voicedProg = voiceLedActive ? M.voiceLead(rawProg) : rawProg.map((c) => M.invertChord(c, activeInv));
-    startPlayer(voicedProg, +$("#p-bpm").value || 60);
+    startPlayer(voicedProg, +$("#p-bpm").value || 60, { song: t });
   }
   function formSegs(t) {
     const prog = (window.BOSSA_PROGRESSIONS || {})[t.t] || null;
@@ -776,6 +771,8 @@
     });
   }
   renderTonight();
+  /* the three on the stand tonight, as renderTonight picks them */
+  const tonightList = () => { const list = window.BOSSA_STANDARDS || []; if (!list.length) return []; const now = new Date(), doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5); return [0, 1, 2].map((i) => list[(doy * 3 + i * 13) % list.length]); };
 
   function paintDesk() {
     const el = $("#p-desk-state"); if (!el) return;
@@ -941,4 +938,13 @@
       }
     };
   })();
+
+  /* for the painted piano (room.js, 22 Dec 2026): play and stop a standard, a single note, what is playing, tonight's three, the ladder */
+  window.PIANO_APP = {
+    standards: () => (window.BOSSA_STANDARDS || []).slice(), playable: (t) => playableOf(t), play: (t) => playStandard(t), stop: () => stopPlayer(),
+    playing: () => !!playing, live: () => live, tonight: tonightList, note: (midi, dur, vol) => tone(midi, null, dur || 1.2, vol || 0.14),
+    chord: (sym) => chartChord(sym), ladder: () => ({ bpm: S.get("ladder_bpm", 60), reps: S.get("ladder_reps", 0), rungs: RUNGS.slice() }),
+    sessions: () => S.list("sessions").slice(), ear: () => S.get("ear", { right: 0, total: 0 }),
+  };
+  window.dispatchEvent(new Event("piano:ready"));
 })();

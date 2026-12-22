@@ -1,0 +1,160 @@
+/* Kairos's room (22 Dec 2026, docs/architecture/PLACE.md). The painting is the great clock in the hall, twelve lamps round its rim,
+   standing over still water. Here the clock is the year: the twelve lamps are the twelve months, January at the top, each burning
+   brighter the more is due in it over the coming year, this month's ringed in gold, and red if something is overdue. A gold hand
+   points at today. Every deadline from every pillar is a small light on the inner ring at its date, nearest first. While a focus block
+   runs, the inner ring drains like a clock face. Tap a lamp for that month, a light for its deadline, the hub to start or stop a
+   focus block. Reads window.KAIROS; every change goes through the page's own buttons. */
+(function () {
+  "use strict";
+  const PK = window.PK, K = window.KAIROS; if (!PK || !PK.place || !K || !K.rows) return;
+  const W = 1080, HT = 1935, SERIF = 'Georgia, "Iowan Old Style", "Noto Serif", serif', SANS = "system-ui, -apple-system, Segoe UI, sans-serif";
+  const uv = (x, y) => [x / W, y / HT], clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+  /* ---------- the clock (painting px, traced 22 Dec 2026 on world_kairos.webp): the hub, the lamp ring and the inner ring ---------- */
+  const HUB = uv(540, 697), LAMP_R = 315, INNER_R = 285;
+  const LAMPS = [[540, 392], [699, 432], [814, 548], [857, 702], [816, 855], [699, 974], [540, 1017], [380, 974], [264, 855], [223, 702], [266, 548], [380, 432]].map(([x, y]) => uv(x, y));
+  const at = (S, p) => S.at(p[0], p[1]);
+  const pol = (S, ang, r) => { const c = at(S, HUB), k = S.per(r / W); return [c[0] + Math.cos(ang) * k, c[1] + Math.sin(ang) * k]; };
+  const yearAng = (iso) => { const d = new Date(iso + "T12:00:00"), y0 = new Date(d.getFullYear(), 0, 1), y1 = new Date(d.getFullYear() + 1, 0, 1); return -Math.PI / 2 + ((d - y0) / (y1 - y0)) * Math.PI * 2; };
+  const clock = (hm) => { const m = /^(\d{1,2}):(\d{2})/.exec(hm || ""); if (!m) return hm; const h = +m[1]; return `${h % 12 || 12}:${m[2]} ${h < 12 ? "AM" : "PM"}`; };   // his clock is 12-hour
+  const nice = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const reveal = (tab, sel) => { const b = tab && document.getElementById(tab); if (b && b.getAttribute("aria-selected") !== "true") b.click(); requestAnimationFrame(() => { const el = document.querySelector(sel); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView({ block: "start" })); }); };
+  const when = (n) => (n === 0 ? "today" : n === 1 ? "tomorrow" : n < 0 ? `${-n} day${n === -1 ? "" : "s"} late` : `in ${n} days`);
+
+  /* the coming year: the next twelve months, each lamp the month it names */
+  function year() {
+    const t = K.today(), rows = K.rows().filter((r) => r.date >= t), until = (() => { const d = new Date(t + "T12:00:00"); d.setFullYear(d.getFullYear() + 1); return d.toISOString().slice(0, 10); })();
+    const ahead = rows.filter((r) => r.date < until), by = Array.from({ length: 12 }, () => []);
+    for (const r of ahead) by[+r.date.slice(5, 7) - 1].push(r);
+    return { t, ahead, by, month: +t.slice(5, 7) - 1, over: K.overdue() };
+  }
+  const mine = (r) => !r.fixed;   // deadlines from his pillars and his own events, as against holidays and reference dates
+
+  let PL = null, selMonth = null, selRow = null, flash = -9;
+  let covers = [], coverAt = -9;
+  function covered(S, x, y, w, ht) {
+    if (S.t - coverAt > 0.5 || S.t < coverAt) { coverAt = S.t; covers = [...document.querySelectorAll(".hero h1, .hero .kicker, [data-place-now] > *")].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height); }
+    return covers.some((r) => x < r.right + 4 && x + w > r.left - 4 && y < r.bottom + 4 && y + ht > r.top - 4);
+  }
+  const scene = {
+    label: "The great clock as your year. The twelve lamps are the months, January at the top, brighter the more is due in them; a gold hand points at today and every deadline is a light on the inner ring. Tap a lamp for its month, a light for its deadline, the hub for a focus block.",
+    hover(x, y, S) { S.canvas.style.cursor = hit(x, y, S) ? "pointer" : "default"; },
+    tap(x, y, S) {
+      const h = hit(x, y, S); if (!h) { if (selMonth != null || selRow) { selMonth = null; selRow = null; if (PL) PL.refresh(); } return; }
+      flash = S.t;
+      if (h.hub) { const f = K.focus(); if (f.end) return reveal("t-now", "#k-focus-panel"); K.startFocus(); if (PL) PL.refresh(); return; }
+      if (h.row) { if (selRow && selRow.id === h.row.id) { const own = K.owner(h.row); if (own) location.href = own; else reveal("t-due", "#k-all"); return; }   /* a second tap opens it; marking it done is the gold button's */
+        selRow = h.row; selMonth = +h.row.date.slice(5, 7) - 1; if (PL) PL.refresh(); return; }
+      if (h.month != null) { if (selMonth === h.month && !selRow) return reveal("t-due", "#k-all"); selMonth = h.month; selRow = null; if (PL) PL.refresh(); }
+    },
+    draw(g, S) {
+      const Y = year(), t = S.t, max = Math.max(1, ...Y.by.map((l) => l.filter(mine).length));
+      /* the lamps */
+      LAMPS.forEach((p, m) => {
+        const q = at(S, p), n = Y.by[m].filter(mine).length, ref = Y.by[m].length - n, now = m === Y.month, on = m === selMonth, over = now && Y.over.length;
+        const k = n ? 0.35 + 0.65 * (n / max) : ref ? 0.18 : 0.06, r = S.per(0.03 + 0.03 * k) * (on ? 1.3 : 1), tw = S.still ? 1 : 0.85 + 0.15 * Math.sin(t * 1.2 + m);
+        const col = over ? [255, 110, 100] : n ? [255, 214, 140] : [190, 160, 255];
+        g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], r * 2.4); gr.addColorStop(0, `rgba(${col.join(",")},${0.8 * k * tw * S.fade})`); gr.addColorStop(1, `rgba(${col.join(",")},0)`); g.fillStyle = gr; g.fillRect(q[0] - r * 2.4, q[1] - r * 2.4, r * 4.8, r * 4.8); g.restore();
+        if (now || on) { g.save(); g.globalAlpha = S.fade; g.strokeStyle = on ? "#fbf1dd" : "rgba(244,212,148,.95)"; g.lineWidth = 2; g.beginPath(); g.arc(q[0], q[1], Math.max(14, r * 0.9), 0, Math.PI * 2); g.stroke(); g.restore(); }
+        /* the month's initial and its count beside the lamp, outward */
+        const c = at(S, HUB), dx = q[0] - c[0], dy = q[1] - c[1], L = Math.hypot(dx, dy) || 1, ox = q[0] + (dx / L) * Math.max(26, r * 1.3), oy = q[1] + (dy / L) * Math.max(26, r * 1.3);
+        g.save(); g.globalAlpha = S.fade * (n || now || on ? 1 : 0.6); g.font = `${now || on ? 700 : 600} 13px ${SANS}`; g.textAlign = "center"; g.textBaseline = "middle";
+        const lab = MON[m].slice(0, 3) + (n ? " " + n : ""), w = g.measureText(lab).width + 12, lx = clamp(ox, w / 2 + 4, S.w - w / 2 - 4);
+        if (covered(S, lx - w / 2, oy - 11, w, 22)) { g.restore(); } else {   /* never under the headline or the card */
+        g.fillStyle = "rgba(10,8,24,.66)"; g.beginPath(); g.roundRect(lx - w / 2, oy - 11, w, 22, 11); g.fill(); g.fillStyle = now ? "#f4d494" : n ? "#fbf1dd" : "#cbbcf5"; g.fillText(lab, lx, oy + 0.5); g.restore(); }
+      });
+      /* every deadline of the coming year, a light on the inner ring at its date; his own brighter than reference dates */
+      for (const r of Y.ahead) {
+        const p = pol(S, yearAng(r.date), INNER_R), on = selRow && selRow.id === r.id, m = mine(r), rr = (on ? 6 : m ? 3.6 : 2.2) * (S.w > 700 ? 1.2 : 1);
+        g.save(); g.globalAlpha = S.fade * (m ? 0.95 : 0.55); g.fillStyle = on ? "#fbf1dd" : m ? "#f4d494" : "#bfa8ff"; g.shadowColor = g.fillStyle; g.shadowBlur = on ? 14 : 6; g.beginPath(); g.arc(p[0], p[1], rr, 0, Math.PI * 2); g.fill(); g.restore();
+      }
+      /* the focus block drains the inner ring */
+      const f = K.focus();
+      if (f.end && f.len) { const frac = clamp(f.left / (f.len * 60), 0, 1), c = at(S, HUB), R = S.per(INNER_R / W) - 10; g.save(); g.globalAlpha = S.fade; g.strokeStyle = "rgba(120,230,255,.85)"; g.lineWidth = 5; g.lineCap = "round"; g.shadowColor = "#78e6ff"; g.shadowBlur = 12; g.beginPath(); g.arc(c[0], c[1], R, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2); g.stroke(); g.restore(); }
+      /* today's hand */
+      { const c = at(S, HUB), a = yearAng(Y.t), tip = pol(S, a, INNER_R * 0.93), k = S.still ? 1 : 0.85 + 0.15 * Math.sin(t * 2);
+        g.save(); g.globalCompositeOperation = "lighter"; g.strokeStyle = `rgba(255,214,140,${0.9 * k * S.fade})`; g.lineWidth = 3; g.lineCap = "round"; g.shadowColor = "#ffd68c"; g.shadowBlur = 16; g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(tip[0], tip[1]); g.stroke(); g.restore();
+        const hr = S.per(0.022) * (1 + (S.still ? 0 : 0.5 * Math.exp(-(t - flash) * 3))); g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], hr * 2.5); gr.addColorStop(0, `rgba(${f.end ? "120,230,255" : "255,230,180"},${0.7 * S.fade})`); gr.addColorStop(1, "rgba(255,230,180,0)"); g.fillStyle = gr; g.fillRect(c[0] - hr * 2.5, c[1] - hr * 2.5, hr * 5, hr * 5); g.restore();
+        /* today, written under the hub */
+        const lab = f.end ? `Focus · ${Math.floor(f.left / 60)}:${String(f.left % 60).padStart(2, "0")} left` : new Date(Y.t + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+        g.save(); g.globalAlpha = S.fade; g.font = `500 ${S.w > 700 ? 18 : 15}px ${SERIF}`; g.textAlign = "center"; g.textBaseline = "top"; const w = g.measureText(lab).width + 20; g.fillStyle = "rgba(10,8,24,.7)"; g.beginPath(); g.roundRect(c[0] - w / 2, c[1] + S.per(0.05), w, 28, 14); g.fill(); g.fillStyle = f.end ? "#9fefff" : "#fbf1dd"; g.fillText(lab, c[0], c[1] + S.per(0.05) + 5); g.restore(); }
+    },
+  };
+  function hit(x, y, S) {
+    const c = at(S, HUB); if (Math.hypot(x - c[0], y - c[1]) < Math.max(28, S.per(0.05))) return { hub: true };
+    const Y = year(), tol = Math.max(16, S.per(0.02));
+    let best = null, bd = tol; for (const r of Y.ahead) { const p = pol(S, yearAng(r.date), INNER_R), d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = r; } }
+    let m = null, md = Math.max(30, S.per(0.05)); LAMPS.forEach((p, i) => { const q = at(S, p), d = Math.hypot(q[0] - x, q[1] - y); if (d < md) { md = d; m = i; } });
+    /* the lamps sit just outside the inner ring: whichever is nearer the finger wins */
+    if (best && (m == null || bd < md)) return { row: best };
+    return m != null ? { month: m } : null;
+  }
+
+  /* ---------- the next thing ---------- */
+  function go(r) { const own = K.owner(r); if (own) location.href = own; else if (r.source === "kairos") { K.markDone(r); selRow = null; if (PL) PL.refresh(); } else reveal("t-due", "#k-all"); }
+  function act(r) { const own = K.owner(r); return own ? "Open it" : r.source === "kairos" ? "Mark it done" : "See every deadline"; }
+  function rowCard(r, kicker) {
+    const n = K.diffDays(K.today(), r.date);
+    return { kicker, title: r.title, sub: [nice(r.date) + (r.time ? " at " + clock(r.time) : ""), when(n), r.fixed ? r.kind : r.source === "kairos" ? "your calendar" : r.source, r.penalty ? "Penalty: " + r.penalty : null].filter(Boolean).join(" · "), action: act(r), go: () => go(r) };
+  }
+  function now() {
+    const Y = year(), f = K.focus();
+    if (f.end) return { kicker: `Focus block · ${f.method.name}`, title: `${Math.ceil(f.left / 60)} min left of ${f.len}`, sub: `${K.focusToday()} minutes logged today so far.`, progress: 1 - f.left / (f.len * 60), action: "Open the focus clock", go: () => reveal("t-now", "#k-focus-panel"), also: { label: "Stop it", go: () => { K.stopFocus(); if (PL) PL.refresh(); } } };
+    if (selRow) return { ...rowCard(selRow, MON[+selRow.date.slice(5, 7) - 1]), also: { label: "The whole year", go: () => { selRow = null; selMonth = null; if (PL) PL.refresh(); } } };
+    if (selMonth != null) {
+      const l = Y.by[selMonth], m = l.filter(mine), first = m[0] || l[0];
+      if (!first) return { kicker: MON[selMonth], title: "Nothing due this month", sub: "Within the coming year.", action: "Add an event", go: () => reveal("t-now", "#k-nl-form"), also: { label: "The whole year", go: () => { selMonth = null; if (PL) PL.refresh(); } } };
+      return { ...rowCard(first, `${MON[selMonth]} · ${m.length} of yours${l.length > m.length ? `, ${l.length - m.length} reference` : ""}`), also: { label: "Every deadline", go: () => reveal("t-due", "#k-all") } };
+    }
+    if (Y.over.length) { const o = Y.over[0]; return { kicker: `${Y.over.length} overdue`, title: o.title, sub: `Was due ${nice(o.date)} · ${o.source}`, action: "See what's overdue", go: () => reveal("t-risk", "#k-risk-out"), also: { label: "Add an event", go: () => reveal("t-now", "#k-nl-form") } }; }
+    const nx = Y.ahead.find(mine) || Y.ahead[0];
+    if (!nx) return { kicker: "The coming year", title: "Nothing due ahead", sub: "Deadlines from every pillar land here.", action: "Add an event", go: () => reveal("t-now", "#k-nl-form"), also: { label: "Start a focus block", go: () => K.startFocus() } };
+    return { ...rowCard(nx, "Next up"), also: { label: "Start a focus block", go: () => { K.startFocus(); if (PL) PL.refresh(); } } };
+  }
+
+  /* ---------- the shelves ---------- */
+  function dayCard(g, w, ht, r) {
+    const bg = g.createLinearGradient(0, 0, 0, ht); bg.addColorStop(0, mine(r) ? "#2a2040" : "#1a1830"); bg.addColorStop(1, "#08070f"); g.fillStyle = bg; g.fillRect(0, 0, w, ht);
+    const d = new Date(r.date + "T12:00:00"); g.textAlign = "center"; g.textBaseline = "alphabetic";
+    g.fillStyle = mine(r) ? "#f4d494" : "#bfa8ff"; g.font = `600 ${Math.round(w / 2.6)}px ${SERIF}`; g.fillText(String(d.getDate()), w / 2, ht * 0.58);
+    g.fillStyle = "#fbf1dd"; g.font = `500 ${Math.round(w / 9)}px ${SANS}`; g.fillText(d.toLocaleDateString("en-US", { month: "short", weekday: "short" }), w / 2, ht * 0.78);
+  }
+  function door(g, w, ht, d) {
+    const bg = g.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, "#241c40"); bg.addColorStop(1, "#08070f"); g.fillStyle = bg; g.fillRect(0, 0, w, ht);
+    g.strokeStyle = "#d9c7ff"; g.lineWidth = 7; g.lineCap = "round"; g.lineJoin = "round"; g.save(); g.translate(w / 2, ht / 2); g.scale(w / 140, w / 140); g.stroke(new Path2D(d)); g.restore();
+  }
+  const TOOLS = [
+    ["quick", "Quick add", "Type it the way you'd say it", "t-now", "#k-nl-form", "M0 -30v60 M-30 0h60"],
+    ["focus", "Focus clock", "Twenty cited methods", "t-now", "#k-focus-panel", "M0 0m-30 0a30 30 0 1 0 60 0a30 30 0 1 0 -60 0 M0 0v-20 M0 0l14 10"],
+    ["week", "The next 14 days", "Day by day", "t-week", "#k-week", "M-34 -24h68v52h-68z M-34 -10h68 M-16 -32v14 M16 -32v14"],
+    ["risk", "Collisions and risk", "Overdue, crowded days, holidays", "t-risk", "#k-risk-out", "M0 -30l30 52h-60z M0 -8v14 M0 14v2"],
+    ["all", "Every deadline", "From every pillar, nearest first", "t-due", "#k-all", "M-30 -24h60 M-30 -8h60 M-30 8h60 M-30 24h40"],
+    ["add", "Add an event", "Title, date, time", "t-add", "#k-form", "M-30 -24h60v52h-60z M0 -8v24 M-12 4h24"],
+  ];
+  /* the sourced reference panels this pillar carries (kit/refs.js), each one tap away: real things to open on a fresh device */
+  function refShelf() {
+    const L = (window.PK_REFS_LIST || []).filter((r) => r.el && r.el.isConnected);
+    return L.length ? { id: "refs", title: "Worth knowing", note: "Sourced: every line with the page it came from", shape: "square", items: L.map((r, i) => ({ id: r.id || "r" + i, title: r.title, sub: `${r.n} sourced line${r.n === 1 ? "" : "s"}${r.intro ? " · " + r.intro : ""}`, art: { sig: "ref" + (r.id || i) + r.n, draw: (g, w, ht) => { const bg = g.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, "#1b1e2a"); bg.addColorStop(1, "#07080d"); g.fillStyle = bg; g.fillRect(0, 0, w, ht); g.strokeStyle = "#f4d494"; g.lineWidth = Math.max(2, w / 46); g.lineCap = "round"; const x0 = w * 0.3, x1 = w * 0.7; for (let k = 0; k < 4; k++) { const y = ht * (0.32 + k * 0.12); g.globalAlpha = k ? 0.55 : 1; g.beginPath(); g.moveTo(x0, y); g.lineTo(k ? x1 - (k % 2) * w * 0.12 : x1, y); g.stroke(); } g.globalAlpha = 1; } }, open: () => { if (PK.reveal) PK.reveal(r.el); else r.el.scrollIntoView({ block: "start" }); } })) } : null;
+  }
+  addEventListener("pk:refs", () => { clearTimeout(refShelf.t); refShelf.t = setTimeout(() => { try { if (typeof PL !== "undefined" && PL && PL.refresh) PL.refresh(); } catch (_) {} }, 120); });
+  function shelves() {
+    const Y = year(), soon = Y.ahead.filter(mine).slice(0, 12);
+    return [
+      soon.length ? { id: "soon", title: "Coming up", note: "From every pillar and your own calendar", shape: "square", items: soon.map((r) => ({ id: String(r.id || r.ref || r.title + r.date), title: r.title, sub: when(K.diffDays(Y.t, r.date)), art: { sig: "d" + r.date + (r.id || r.title), draw: (g, w, ht) => dayCard(g, w, ht, r) }, open: () => { selRow = r; selMonth = +r.date.slice(5, 7) - 1; if (PL) PL.refresh(); scrollTo({ top: 0, behavior: "smooth" }); } })) } : null,
+      refShelf(),
+      { id: "tools", title: "The clock's tools", shape: "square", items: TOOLS.map(([id, t, s, tab, q, d]) => ({ id, title: t, sub: s, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => reveal(tab, q) })) },
+    ];
+  }
+
+  /* the old picture (stage.js) lives with the day's tools now */
+  const box = PK.h("section.glass.span-12.k-stagebox", { id: "k-stagebox", "aria-label": "The day at a glance" }, PK.h("h2", null, "The day at a glance"), PK.h("div.k-stage-frame"));
+  const pane = document.getElementById("p-now"); if (pane) pane.append(box);
+  window.KAIROS_STAGE_MOUNT = (o) => PK.inset(box.querySelector(".k-stage-frame"), o);
+
+  PL = PK.place({ scene, now, shelves, desk: { title: "The clock's tools", note: "Quick add, the focus clock, the next 14 days, risk, every deadline" } });
+  addEventListener("pk:store", () => PL && PL.refresh());
+  /* the focus block counts down outside the store: refresh the card once a second while one runs */
+  let ran = false; setInterval(() => { const f = K.focus(); if (f.end || ran) { const ended = ran && !f.end; ran = !!f.end; if (PL) (ended ? PL.refresh() : PL.now()); } }, 1000);
+  window.__kairosRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), lamps: LAMPS, hub: HUB, year, sel: () => ({ month: selMonth, row: selRow && selRow.title }) };
+})();

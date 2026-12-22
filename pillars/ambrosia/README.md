@@ -1,22 +1,23 @@
 # Ambrosia · Kitchen
 
-Live since 17 Dec 2026 (V4.2, FX-20261216-CLAUDE-JOURNEYS). Permanent address: `pillars/ambrosia/`.
+Permanent address: `pillars/ambrosia/`. A place since 21 Dec 2026 (`docs/architecture/PLACE.md`).
 
-**First workflow:** keep original recipe quantities, scale a copy and follow the steps in cooking mode.
+**What it is.** The painted recipe book on the counter is real. Drag a page to turn from dish to dish; tap to open one. The main button
+cooks the dish that is showing, or goes back to the step you were on.
 
-- **Recipes** (`#recipes`, `#recipe=<id>`): title, serves, ingredients and steps one per line (kept exactly as written), source,
-  notes. Each card says whether it is an original or a scaled copy.
-- **Scale a copy** (`#scale`): by servings (when the recipe says how many it serves) or by a factor; half, ×2, ×3 or any number.
-  Each line is read into a quantity (whole numbers, decimals, 1 1/2, ½, ranges like 1-2), a unit (cups, spoons, grams, litres,
-  ounces, pounds, cloves, cans, pinches…) and the rest; the preview shows each original line beside its scaled one, in kitchen
-  fractions for cups and spoons and rounded weights. "Keep this copy" saves a new recipe that names its original and factor;
-  the original is not touched. Lines without a quantity ("a pinch of salt") stay as written.
-- **Cooking mode** (`#cook`): one step at a time in large type; ← → or swipe; timers offered for each time a step mentions
-  ("Bake for 25-30 minutes" → a 25-minute timer) that keep running between steps and chime when done; the ingredients to tick;
-  the screen kept awake (Wake Lock). The step, ticks and timers are saved, so a reload or a visit comes back to the same step.
-- Export and import: `ambrosia-recipes/1`, adds by id, never replaces.
+- **The book** (`cookbook.js`): 34 dishes written for this kitchen, each with its own pencil drawing (`ink.js`), sized for as many people as you
+  like (`#dish=<id>`). Amounts are written into the steps at the size chosen. Baking is mixed for about 4,600 ft. The dishes come from
+  ordinary kitchen ratios and have not been cooked from this page yet; safe temperatures are the USDA's published ones, from general
+  knowledge, with the chart linked (the page could not be opened when this was written).
+- **Cooking** (`#cook`): one step to a screen; timers read from the step, several at once, kept as the moment they end so a phone that slept is
+  still right, with a bell and a buzz; the screen kept awake; the same step after a reload. A running timer stays in sight when you leave the stove.
+- **Shopping list** (`#shopping`): the dishes you choose, by aisle, the same thing from two dishes added up; ticks, extras, send.
+- **What's in the cupboard**: pick two or three things on the shelf; the next shelf says what they make.
+- **Your recipes** (`#recipes`, `#recipe=<id>`, `#new`, `#scale`): title, serves, ingredients and steps kept exactly as written; a scaled copy
+  names its original, which never changes. Export and import: `ambrosia-recipes/1`, adds by id, never replaces.
 
-Room (the bread oven): the cookbook `#recipes`, the oven `#cook`, the bread board `#scale`.
+Records: `prometheus.ambrosia.recipes`, `.cooking`, `.shopping`, `.sizes`, `.made`. City room: cookbook `#recipes`, oven `#cook`, bread board `#scale`.
 
-Files: `recipes.js` (pure, `proofs/unit/ambrosia-recipes.test.mjs`), `app.js`, `app.css`, `stage.js` (signature: the bread
-oven), `pillar.json`. Journey walk: `tools/review/ambrosia_journey.mjs`.
+Files: `recipes.js` (reading and scaling lines; `proofs/unit/ambrosia-recipes.test.mjs`), `cookbook.js` (dishes, shopping, cupboard;
+`proofs/unit/ambrosia-cookbook.test.mjs`), `ink.js`, `app.js`, `shelf.js`, `stage.js`, `app.css`, `page-l.webp`, `page-r.webp`, `stem.webp`
+(the painted pages laid flat with the sketches lifted off, and the lemon's stalk that lies over them). Walk: `tools/review/ambrosia_journey.mjs`.

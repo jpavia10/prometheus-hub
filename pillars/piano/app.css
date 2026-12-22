@@ -693,3 +693,11 @@ body[data-pillar="piano"] {
 .pf .pf-dot.r { background: #5fd4ff; } .pf .pf-dot.l { background: #ffd166; }
 .pf canvas { display: block; width: 100%; height: 320px; margin-top: 12px; border-radius: 12px; background: rgba(5,7,14,0.72); border: 1px solid rgba(255,255,255,0.1); }
 .pf .pf-note { opacity: 0.8; }
+
+/* The room (22 Dec 2026, docs/architecture/PLACE.md): the studio in the music room's own materials. Every label at 13 px or more in
+   plain case; every control at least 44 px; the old two-octave picture sits with the tools as "The keys". */
+body[data-place] :is(.chord span, .p-beatruler, .p-desk-kicker, .p-fseg i, .p-key-note, .p-keychip, .p-metachip, .p-prog-deg, .p-prog-form, .p-role-chip, .p-role-pill, .p-seg-btn, .p-seq-grid, .p-seq-lbl, .p-sheet-comp, .p-sys-line, .p-sys-tab, .p-tonight-open, .p-voicing-readout, .p-voicing-title, .pk-cp-readout) { font-size: 13px; letter-spacing: .02em; text-transform: none; }
+body[data-place] :is(.p-desk-title, .p-sheet-title, .p-tonight-title) { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); }
+body[data-place] :is(.btn.small, .p-seg-btn, .p-rung, #p-rungs .btn) { min-height: 44px; }
+.p-keys-frame canvas { display: block; width: 100%; height: 340px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #2a1030, #0a060d 75%); cursor: pointer; }
+@media (min-width: 860px) { .p-keys-frame canvas { height: 400px; } }

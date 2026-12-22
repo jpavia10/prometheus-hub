@@ -13,11 +13,13 @@
   <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
   <link rel="preload" href="../../deck/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../art/worlds/world_atlas.webp" as="image">
   <link rel="stylesheet" href="../../kit/prometheus.css">
+  <link rel="stylesheet" href="../../kit/place.css">
   <link rel="stylesheet" href="app.css">
 </head>
-<body data-pillar="atlas">
-  <canvas id="field" aria-hidden="true"></canvas>
+<body data-pillar="atlas" data-place data-focus="0.62" data-band="0.42">
+  <script>if (innerWidth > innerHeight * 1.05) document.body.dataset.focus = "0.56";</script>
   <div class="veil" aria-hidden="true"></div>
   <div class="shell">
     <header class="bar">
@@ -27,11 +29,13 @@
       <a class="back" href="../../">Prometheus</a>
     </header>
     <section class="hero">
-      <p class="kicker">Atlas · the work that carries the rest</p>
-      <h1>When the pay lands, <em>and what it is.</em></h1>
+      <p class="kicker">Atlas · the mill · Foundry Quarter</p>
+      <h1>When the pay lands, and what it is</h1>
       <p class="lede">Your pay schedule, every stub, the hours of time off you have banked and the dates work sets. Midas reads the next payday from here, so its safe-to-spend counts only what is due before the money arrives.</p>
     </section>
     <section class="pk-stage" data-stage-slot aria-hidden="true"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <section class="place-now" data-place-now aria-label="Next"></section>
+    <section class="place-shelves" data-place-shelves aria-label="The shelves"></section>
     <main id="app"></main>
     <footer class="foot">
       <span>Your pay stays in this browser. Only the next payday and totals are shared with the other pillars on this device.</span>
@@ -46,6 +50,8 @@
   <script src="app.js"></script>
   <script src="../../kit/sovereign-cockpit.js"></script>
   <script src="../../kit/stage.js"></script>
+  <script src="../../kit/place.js"></script>
+  <script src="room.js"></script>
   <script src="stage.js"></script>
   <script src="../../kit/refs.js"></script>
   <script src="research-r11.js"></script>

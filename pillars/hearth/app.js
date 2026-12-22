@@ -160,11 +160,11 @@
     noPapers: list.filter((a) => !(a.receipt || "").trim()).length,
   });
   /** A project's progress, 0..100: the deck's stages for the deck refurbish, its own tasks otherwise, else its status. */
-  function progressOf(p) {
-    if (+p.id === 1) { const st = deckState(); const done = DECK.stages.filter((x) => (st[x.id] || {}).done).length; return Math.round((done / DECK.stages.length) * 100); }
-    const t = p.tasks || []; if (t.length) return Math.round((t.filter((x) => x.done).length / t.length) * 100);
-    return p.status === "completed" ? 100 : p.status === "in-progress" ? 40 : 0;
-  }
+  const progressFull = (p) => {
+    const deck = +p.id === 1 ? (() => { const st = deckState(); return { done: DECK.stages.filter((x) => (st[x.id] || {}).done).length, total: DECK.stages.length }; })() : null;
+    return window.HEARTH_PROGRESS.progress(p, deck);
+  };
+  function progressOf(p) { return progressFull(p).pct; }
   /** Everything Hearth knows about one room. */
   function roomFacts(id) {
     const projects = S.get("phases", SEED_PHASES).filter((p) => p.room === id);
@@ -298,6 +298,7 @@
     WANTED = Array.isArray(c.missingPhotos) ? c.missingPhotos : [];
     paintPhotos();
     if (inspectedRoomId) paintInspector(true);
+    window.dispatchEvent(new Event("hearth:photos"));
   });
   let lb = null;
   function openPhoto(p) {
@@ -350,6 +351,20 @@
         window.HEARTH.focusRoom3D(id);
       }
     },
+    /** Every room, floor by floor (top first), with what Hearth knows about it: for the painted house (room.js). */
+    rooms: () => FLOORS.flatMap((F) => roomList().filter((r) => +r.floor === F.n).map((r) => {
+      const R = roomFacts(r.id);
+      return { id: r.id, name: r.name, short: SHORT[r.name] || r.name, floor: F.name, type: r.type, pct: R.pct, open: R.open, items: R.assets.length, value: R.value,
+        measured: !!(r.w && r.l), projects: R.projects.map((p) => ({ id: p.id, title: p.title.replace(/^Phase \d+ · /, ""), pct: progressOf(p) })) };
+    })),
+    photos: () => PHOTOS.slice(),
+    wanted: () => WANTED.slice(),
+    openPhoto: (p) => openPhoto(p),
+    /** The deck refurbish: stages done, the next one. */
+    deckStages: () => { const st = deckState(); return { done: DECK.stages.filter((x) => (st[x.id] || {}).done).length, total: DECK.stages.length, next: DECK.stages.find((x) => !(st[x.id] || {}).done) || null, room: "deck2" }; },
+    maint: () => S.get("maint", SEASONAL_MAINT).slice(),
+    /** Open one of the tool tabs: house, phases, inv, upkeep. */
+    show: (tab) => { const b = $("#t-" + tab); if (b && b.getAttribute("aria-selected") !== "true") b.click(); },
     data: () => ({
       deck: deckState(),
       rooms: S.list("rooms"),
@@ -382,6 +397,7 @@
 
     <section id="p-house" role="tabpanel" class="grid">
       <div class="glass lit span-12 h-totals" id="h-totals"></div>
+      <div class="glass span-12 h-section" id="h-section"><h2>The house in section</h2><p class="sub">Every room, floor by floor: each one fills as its renovation gets done. Tap a room to open it.</p><div class="h-section-frame"></div></div>
       <div class="glass span-12 h-3d-card" id="h-3d-host"></div>
       <div class="span-12" id="h-room-view" hidden></div>
       <div class="glass span-12 h-filter-bar">
@@ -520,7 +536,7 @@
     return h("div.phase-card.h-proj", { "data-phase-id": p.id, ...(full ? { "data-rec": pRef } : {}) },
       h("div.kv", { style: "border-bottom:none;padding:0 0 4px" },
         h("span", null, h("span.h-room-tag", null, rm ? `${rm.name} · ${floorOf(rm).name}` : "Whole house"), h("br"), h("b", null, p.title.replace(/^Phase \d+ · /, ""))),
-        h("b.h-pct", null, pct + "%")),
+        h("b.h-pct", null, progressFull(p).underway ? "under way" : pct + "%")),
       h("div.bar-mini", null, h("i", { style: `width:${pct}%` })),
       p.summary ? h("p.stat-s", { style: "margin:6px 0 8px" }, p.summary) : null,
       isDeck ? h("p.stat-s", null, `Progress counts the deck's ${DECK.stages.length} stages (the job book below).`) : null,
@@ -1012,8 +1028,12 @@
     const norm = q.collection === "phase" && /^phase-/.test(q.id) ? PRec.ref("hearth", "phase", q.id.slice(6)) : want;
     const node = [...document.querySelectorAll("[data-rec]")].find((n) => n.dataset.rec === norm);
     if (node && PK.reveal) PK.reveal(node); else if (!node) toast("That record is not on this device");
+    /* the painting and its shelves above can settle a moment later and push the record off the screen: bring it back (22 Dec 2026) */
+    if (node && PK.reveal) for (const ms of [600, 1400]) setTimeout(() => { const r = node.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) PK.reveal(node); }, ms);
   }
   // after the page has loaded, so late images cannot shift the record out of view or outlast its mark
-  if (document.readyState === "complete") setTimeout(openRec, 120); else window.addEventListener("load", () => setTimeout(openRec, 120), { once: true });
+  // a place page (the painting, its card and shelves above the tools) settles for a moment longer before the record is shown
+  const recWait = document.body && document.body.dataset && "place" in document.body.dataset ? 900 : 120;
+  if (document.readyState === "complete") setTimeout(openRec, recWait); else window.addEventListener("load", () => setTimeout(openRec, recWait), { once: true });
   window.addEventListener("hashchange", openRec);
 })();

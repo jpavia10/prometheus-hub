@@ -16,6 +16,8 @@
     "9": { label: "dominant 9", intervals: [0, 4, 7, 10, 14] },
     "13": { label: "dominant 13", intervals: [0, 4, 7, 10, 21] },
     "dim7": { label: "diminished 7", intervals: [0, 3, 6, 9] },
+    "m6": { label: "minor 6", intervals: [0, 3, 7, 9] },
+    "mmaj7": { label: "minor major 7", intervals: [0, 3, 7, 11] },
   };
   const idx = (name) => NAMES.indexOf(name);
   const MIDI_MIN = 55; // G3
@@ -46,7 +48,7 @@
   function roleForColor(quality, iv) {
     if (iv === 21) return "13";
     if (iv === 14) return "9";
-    if (iv === 9) return quality === "6" ? "6" : "7";
+    if (iv === 9) return quality === "6" || quality === "m6" ? "6" : "7";
     if (iv === 10 || iv === 11) return "7";
     if (iv === 6) return "b5";
     return "5";
@@ -59,7 +61,7 @@
     const fifthIv = quality === "13" ? 9 : fifthRaw;
     const fifthRole = quality === "13" ? "13" : (fifthIv === 6 ? "b5" : "5");
     const seventhIv = q.intervals.find((i) => i === 9 || i === 10 || i === 11);
-    const seventhRole = quality === "6" ? "6" : "7";
+    const seventhRole = quality === "6" || quality === "m6" ? "6" : "7";
     return [
       { iv: third, role: "3" },
       { iv: fifthIv, role: fifthRole },
@@ -242,7 +244,30 @@
   /* One bar of 4/4 on a 16-step grid. Bass on 1 and 3 (root, then fifth).
      Chord stabs: 1, the "a" of 1, the "&" of 2, the "&" of 3, 4 — the classic bossa comping figure. */
   const PATTERN = { steps: 16, bass: { 0: 0, 8: 1 }, stabs: [0, 3, 6, 10, 12] };
-  const M = { NAMES, QUALITIES, chord, progression, PATTERN, invertChord, voiceLead };
+  /* A chord symbol from a lead sheet ("Dm6", "A7b9", "Ebmaj7#11", "G7/B") as a chord this studio can voice (22 Dec 2026). Every
+     dominant colour keeps its root, 3 and 7, which are what the comping shell plays; a 6 stays a 6. Before this, 7b9, 7#9, 7alt,
+     7sus, 7#5, mmaj7 and more had no match, and the player held the previous bar's chord through them: about one bar in seven of
+     the 40 standards was the wrong chord. Returns null only for something that is not a chord symbol. */
+  const ENH = { Db: "C#", Eb: "D#", Gb: "F#", Ab: "G#", Bb: "A#", Cb: "B", Fb: "E", "E#": "F", "B#": "C" };
+  function quality(rest) {
+    const q = String(rest || "").replace(/[()]/g, "").trim();
+    if (/^(dim|o|°)/.test(q)) return "dim7";
+    if (/^(m7b5|ø|-7b5)/.test(q)) return "m7b5";
+    if (/^(mmaj|m\(?maj|-maj|mM)/.test(q)) return "mmaj7";
+    if (/^(m|min|-)(?!aj)/.test(q)) return /^(m|min|-)(6|69)/.test(q) ? "m6" : /^(m|min|-)(9|11)/.test(q) ? "m9" : "m7";
+    if (/^(maj|M|Δ)/.test(q) || q === "") return /^(maj|M|Δ)(9|13)/.test(q) ? "maj9" : "maj7";
+    if (/^6/.test(q)) return "6";
+    if (/^13/.test(q)) return "13";
+    if (/^9(?![#b])/.test(q) && !/su/.test(q)) return "9";
+    if (/^(7|9|11|\+|aug|alt)/.test(q)) return "7";
+    return null;
+  }
+  function fromSymbol(sym) {
+    const m = String(sym || "").split("/")[0].trim().match(/^([A-G])(#|b)?(.*)$/); if (!m) return null;
+    const root = ENH[m[1] + (m[2] || "")] || (m[1] + (m[2] || "")), q = quality(m[3]);
+    try { return q ? chord(root, q) : null; } catch (_) { return null; }
+  }
+  const M = { NAMES, QUALITIES, chord, progression, PATTERN, invertChord, voiceLead, fromSymbol };
   if (typeof window !== "undefined") window.PIANO_MUSIC = M;
   if (typeof globalThis !== "undefined") globalThis.PIANO_MUSIC = M;
 })();

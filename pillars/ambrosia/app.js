@@ -1,16 +1,20 @@
 /* Ambrosia · Kitchen (V4.2): keep a recipe's original quantities, scale a copy and follow the steps in cooking mode.
    Recipes live in prometheus.ambrosia.recipes; an original is never changed by scaling (the copy says what it came from). Cooking
    mode is one step at a time in large type, with the ingredients to tick, timers read from the step, the screen kept awake, and
-   the step, ticks and running timers saved in prometheus.ambrosia.cooking so a reload or a visit comes back to the same step.
+   the step, ticks and running timers saved in prometheus.ambrosia.cooking so a reload or a visit comes back to the same step. It
+   cooks his own recipes and the dishes in the book alike (cookbook.js: ids that begin "book-", at the size chosen). Timers go on when
+   the stove is left: they are kept as the moment they end, so a phone that slept is still right.
    Room actions: the cookbook #recipes, the oven #cook, the bread board #scale. */
 (function () {
   "use strict";
   const { $, h, toast, store } = PK;
   const R = window.AMBROSIA_RECIPES;
   const S = store("ambrosia"), app = $("#app");
-  const recipes = () => S.list("recipes"), byId = (id) => recipes().find((r) => r.id === id);
+  const BOOK = window.AMBROSIA_COOKBOOK;
+  const recipes = () => S.list("recipes"), mine = (id) => recipes().find((r) => r.id === id);
+  const byId = (id, serves) => { const d = BOOK && /^book-/.test(id || "") && BOOK.byId(id.slice(5)); return d ? BOOK.asRecipe(R, d, serves) : mine(id); };
   const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cooking = () => { const c = S.get("cooking", null); return c && byId(c.id) ? c : null; };
+  const cooking = () => { const c = S.get("cooking", null); return c && byId(c.id, c.serves) ? c : null; };
 
   app.innerHTML = `
     <div class="tabs" role="tablist" aria-label="Ambrosia">
@@ -20,11 +24,11 @@
     <section id="am-recipes" class="am-pane" role="tabpanel" aria-label="Recipes"></section>
     <section id="am-new" class="am-pane" role="tabpanel" aria-label="Write a recipe" hidden></section>`;
   let tab = "recipes", openId = null, scaling = false, editing = null;
-  function switchTab(next) {
+  function switchTab(next, quiet) {
     tab = next;
     app.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === next)));
     $("#am-recipes").hidden = next !== "recipes"; $("#am-new").hidden = next !== "new";
-    if (!cook && location.hash !== (next === "recipes" && openId ? "#recipe=" + openId : "#" + next)) history.replaceState(null, "", next === "recipes" && openId ? "#recipe=" + openId : "#" + next);
+    if (!quiet && !cook && location.hash !== (next === "recipes" && openId ? "#recipe=" + openId : "#" + next)) history.replaceState(null, "", next === "recipes" && openId ? "#recipe=" + openId : "#" + next);
     paint();
   }
   app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { if (b.dataset.tab === "recipes") { openId = null; scaling = false; } if (b.dataset.tab === "new") editing = null; switchTab(b.dataset.tab); }));
@@ -33,7 +37,7 @@
 
   /* ---------- write or edit a recipe ---------- */
   function paintForm() {
-    const r = editing && byId(editing);
+    const r = editing && mine(editing);
     const f = h("form.glass.am-form", { id: "am-form", onsubmit: (e) => {
       e.preventDefault();
       const o = Object.fromEntries(new FormData(f).entries());
@@ -58,19 +62,19 @@
 
   /* ---------- the box and one recipe ---------- */
   function paintRecipes() {
-    const box = $("#am-recipes"), r = openId && byId(openId);
+    const box = $("#am-recipes"), r = openId && mine(openId);
     if (r) { box.replaceChildren(view(r)); return; }
     openId = null;
     const list = recipes().slice().sort((a, b) => a.title.localeCompare(b.title)), c = cooking();
     box.replaceChildren(
-      ...(c ? [h("div.glass.am-resume", null, h("p", null, `You were cooking “${byId(c.id).title}”, step ${c.step + 1} of ${byId(c.id).steps.length}.`), h("button.btn", { type: "button", id: "am-resume", onclick: () => openCook(c.id) }, "Back to the stove"))] : []),
+      ...(c ? [h("div.glass.am-resume", null, h("p", null, `You were cooking “${byId(c.id, c.serves).title}”, step ${c.step + 1} of ${byId(c.id, c.serves).steps.length}.`), h("button.btn", { type: "button", id: "am-resume", onclick: () => openCook(c.id) }, "Back to the stove"))] : []),
       list.length ? h("ul.am-list", null, ...list.map((x) => h("li", null, h("button.glass.am-card", { type: "button", "data-recipe": x.id, onclick: () => open(x.id) },
         h("b", null, x.title), h("span.fine", null, `${x.serves ? `Serves ${x.serves} · ` : ""}${x.ingredients.length} ingredients · ${x.steps.length} steps`),
         x.scaledFrom ? h("span.am-badge", null, `Scaled copy ×${x.factor}`) : h("span.am-badge.orig", null, "Original")))))
-        : h("div.glass.am-empty", null, h("p", null, "No recipes yet. Write one, with its quantities as you have them; scaling never changes them."), h("button.btn", { type: "button", onclick: () => switchTab("new") }, "Write a recipe")));
+        : h("div.glass.am-empty", null, h("p", null, "A family recipe goes here, in your own words and amounts. Then cook it from this page like any other."), h("button.btn", { type: "button", onclick: () => switchTab("new") }, "Write a recipe")));
   }
   function view(r) {
-    const from = r.scaledFrom && byId(r.scaledFrom);
+    const from = r.scaledFrom && mine(r.scaledFrom);
     const scaleBox = scaling ? scaler(r) : null;
     return h("div.am-view", null,
       h("div.glass.am-vhead", null,
@@ -116,62 +120,72 @@
 
   /* ---------- cooking mode ---------- */
   let cook = null, wake = null, tick = 0;
-  const stage = h("div.am-cook", { role: "dialog", "aria-modal": "true", "aria-label": "Cooking", hidden: "", tabindex: "-1" });
-  const stepText = h("p.am-step", { "aria-live": "polite" }), stepNo = h("p.am-stepno"), timerRow = h("div.am-timers"), running = h("ul.am-running"), ingList = h("ul.am-tick");
+  const stage = h("div.am-cook", { role: "dialog", "aria-modal": "true", "aria-label": "Cooking", hidden: "", tabindex: "-1" }), bar = h("div.am-cprog", { "aria-hidden": "true" }), pill = h("button.am-pill", { type: "button", hidden: "", onclick: () => { const c = cooking(); if (c) openCook(c.id); } });
+  const stepText = h("p.am-step", { "aria-live": "polite" }), stepNo = h("p.am-stepno"), guide = h("p.am-cguide", { hidden: "" }), timerRow = h("div.am-timers"), running = h("ul.am-running"), ingList = h("ul.am-tick");
   const prev = h("button.btn.quiet.am-nav", { type: "button", onclick: () => go(-1) }, "‹ Back"), next = h("button.btn.am-nav", { type: "button", id: "am-next", onclick: () => go(1) }, "Next ›");
   const ingBox = h("details.am-ingbox", null, h("summary", null, "Ingredients"), ingList);
-  stage.append(h("div.am-cbar", null, h("b.am-ctitle"), h("button.btn.quiet.small", { type: "button", id: "am-leave", onclick: () => closeCook() }, "Leave the kitchen")),
-    h("div.am-cmain", null, stepNo, stepText, timerRow, running), h("div.am-cfoot", null, ingBox, h("div.am-navs", null, prev, next)));
-  document.body.append(stage);
+  stage.append(h("div.am-cbar", null, h("b.am-ctitle"), h("button.btn.quiet.small", { type: "button", id: "am-leave", onclick: () => closeCook() }, "Close")), bar,
+    h("div.am-cmain", null, stepNo, stepText, guide, timerRow, running), h("div.am-cfoot", null, ingBox, h("div.am-navs", null, prev, next)));
+  document.body.append(stage, pill);
   const saveCook = () => S.set("cooking", cook);
   async function lock(on) {
     try { if (on && "wakeLock" in navigator && !wake) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); } else if (!on && wake) { await wake.release(); wake = null; } } catch (_) { wake = null; }
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden && cook) lock(true); });
-  function openCook(id) {
-    const r = byId(id); if (!r) return;
-    const c = cooking(); cook = c && c.id === id ? c : { id, step: 0, ticked: [], timers: [] };
+  function openCook(id, serves) {
+    const c = cooking(), same = c && c.id === id; if (same && serves) c.serves = serves; const r = byId(id, same ? c.serves : serves); if (!r) return;
+    cook = same ? c : { id, ...(r.book ? { serves: r.serves } : {}), step: 0, ticked: [], timers: c ? c.timers.filter((t) => t.ends > Date.now()).map((t) => ({ ...t, from: t.from || byId(c.id, c.serves).title })) : [] };
+    if (c && !same && c.step > 0) toast(`${byId(c.id, c.serves).title} is put aside.`, 7000, () => { S.set("cooking", c); openCook(c.id); });
     saveCook(); stage.hidden = false; document.body.classList.add("am-cooking");
     if (location.hash !== "#cook") history.replaceState(null, "", "#cook");
     stage.querySelector(".am-ctitle").textContent = r.title + (r.scaledFrom && !/\((for |×)/.test(r.title) ? ` (×${r.factor})` : "");
     paintCook(); lock(true); stage.focus({ preventScroll: true });
-    if (!tick) tick = setInterval(paintTimers, 1000);
+    ticking();
   }
   function closeCook() {
     stage.hidden = true; document.body.classList.remove("am-cooking"); lock(false);
-    const id = cook && cook.id; cook = null; if (tick) { clearInterval(tick); tick = 0; }
-    if (id) open(id); else switchTab("recipes");
-    const b = $("#am-cook"); if (b) b.focus({ preventScroll: true });
+    const id = cook && cook.id; cook = null; ticking();
+    if (id && mine(id)) { open(id); const b = $("#am-cook"); if (b) b.focus({ preventScroll: true }); }
+    else { history.replaceState(null, "", location.pathname + location.search); paint(); const b = $(".place-go"); if (b) b.focus({ preventScroll: true }); }
   }
+  /* the clock runs while anything is cooking, on the stove's page or off it */
+  function ticking() { const c = cook || cooking(), on = !!(c && (cook || c.timers.length)); if (on && !tick) tick = setInterval(paintTimers, 500); if (!on && tick) { clearInterval(tick); tick = 0; } paintTimers(); }
   function go(d) {
-    const r = byId(cook.id); const n = Math.max(0, Math.min(r.steps.length - 1, cook.step + d));
-    if (n === cook.step && d > 0 && cook.step === r.steps.length - 1) { if (confirm("That was the last step. Finish and leave the kitchen?")) { S.set("cooking", null); const id = cook.id; cook = null; stage.hidden = true; document.body.classList.remove("am-cooking"); lock(false); if (tick) { clearInterval(tick); tick = 0; } open(id); toast("Enjoy it."); } return; }
+    const r = byId(cook.id, cook.serves), n = Math.max(0, Math.min(r.steps.length - 1, cook.step + d));
+    if (n === cook.step && d > 0) {
+      const was = cook; S.set("cooking", null); S.set("made", S.list("made").filter((x) => x.id !== was.id).concat({ id: was.id, on: PK.day() }).slice(-60)); cook = null; stage.hidden = true; document.body.classList.remove("am-cooking"); lock(false); ticking();
+      if (mine(was.id)) open(was.id); else { history.replaceState(null, "", location.pathname + location.search); paint(); }
+      toast("Enjoy it.", 7000, () => { S.set("cooking", was); openCook(was.id); }); return;
+    }
     cook.step = n; saveCook(); paintCook();
   }
   function paintCook() {
-    const r = byId(cook.id), s = r.steps[cook.step];
+    const r = byId(cook.id, cook.serves), s = r.steps[cook.step];
+    bar.replaceChildren(...r.steps.map((_, i) => h("i" + (i < cook.step ? ".done" : i === cook.step ? ".on" : ""))));
     stepNo.textContent = `Step ${cook.step + 1} of ${r.steps.length}`; stepText.textContent = s;
     prev.disabled = cook.step === 0; next.textContent = cook.step === r.steps.length - 1 ? "Finish" : "Next ›";
-    timerRow.replaceChildren(...R.timers(s).map((t) => h("button.btn.quiet.am-timerbtn", { type: "button", onclick: () => { cook.timers.push({ label: t.label, step: cook.step, ends: Date.now() + t.seconds * 1000 }); saveCook(); paintTimers(); } }, `Start a ${span(t.seconds)} timer`)));
+    /* where a step names a safe temperature, the page says what kind of number it is and where the official one lives */
+    const temp = r.book && BOOK.byId(r.book).safe && /\b(145|160|165)°F/.test(s) && !/oven/i.test(s); guide.hidden = !temp; if (temp) guide.replaceChildren("General guidance. The official number: ", h("a", { href: BOOK.SEE.temps.url, target: "_blank", rel: "noopener" }, BOOK.SEE.temps.title), ".");
+    timerRow.replaceChildren(...R.timers(s).map((t) => h("button.btn.quiet.am-timerbtn", { type: "button", onclick: () => { ready(); cook.timers.push({ label: t.label, step: cook.step, ends: Date.now() + t.seconds * 1000 }); saveCook(); ticking(); } }, `Start a ${span(t.seconds)} timer`)));
     ingList.replaceChildren(...r.ingredients.map((l, i) => h("li", null, h("label", null, h("input", { type: "checkbox", checked: cook.ticked.includes(i) ? "" : null, onchange: (e) => { cook.ticked = e.target.checked ? cook.ticked.concat(i) : cook.ticked.filter((x) => x !== i); saveCook(); } }), l))));
     paintTimers();
   }
   /* span(1500) -> "25-minute", span(5400) -> "90-minute", span(3600) -> "1-hour", span(45) -> "45-second" */
   const span = (s) => s % 3600 === 0 ? `${s / 3600}-hour` : s % 60 === 0 ? `${s / 60}-minute` : s > 120 ? `${Math.round(s / 60)}-minute` : `${s}-second`;
-  let beeped = new Set();
+  /* a small bell, three times. The sound is opened by the tap that starts the timer, so a phone lets it ring later. */
+  const rung = new Set(); let ac = null;
+  function ready() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== "running") ac.resume(); } catch (_) { ac = null; } }
+  document.addEventListener("pointerdown", () => { if (tick) ready(); }, { passive: true });
   function chime() {
-    try { const C = window.AudioContext || window.webkitAudioContext, c = new C(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(0.3, c.currentTime + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 1.2); o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + 1.3); } catch (_) {}
-    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    ready(); if (ac) try { for (let k = 0; k < 3; k++) for (const [f, v, d] of [[1174.7, 0.26, 1.5], [1761, 0.11, 1], [2637, 0.05, 0.5]]) { const t = ac.currentTime + 0.05 + k * 0.85, o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + 0.05); } } catch (_) { /* no sound here: the words and the buzz still come */ }
+    if (navigator.vibrate) navigator.vibrate([220, 120, 220, 120, 420]);
   }
   function paintTimers() {
-    if (!cook) return;
-    const now = Date.now();
-    running.replaceChildren(...cook.timers.map((t, i) => {
-      const left = (t.ends - now) / 1000, done = left <= 0, key = t.ends + ":" + t.label;
-      if (done && !beeped.has(key)) { beeped.add(key); chime(); toast(`Time: ${t.label} (step ${t.step + 1}).`); }
-      return h("li.am-timer" + (done ? ".done" : ""), null, h("span", null, `Step ${t.step + 1} · ${t.label}`), h("b", null, done ? "Done" : R.clock(left)),
-        h("button.btn.quiet.small", { type: "button", "aria-label": `Clear the ${t.label} timer`, onclick: () => { cook.timers.splice(i, 1); saveCook(); paintTimers(); } }, "×"));
-    }));
+    const c = cook || cooking(), now = Date.now(); if (!c) { pill.hidden = true; return; }
+    for (const t of c.timers) { const key = t.ends + ":" + t.label; if (t.ends <= now && !t.rung && !rung.has(key)) { rung.add(key); t.rung = true; S.set("cooking", c); if (now - t.ends < 36e5) { chime(); toast(`Time's up: ${t.label}${t.from ? `, ${t.from}` : ` (step ${t.step + 1})`}.`); } } }
+    if (cook) running.replaceChildren(...cook.timers.map((t, i) => { const left = (t.ends - now) / 1000, done = left <= 0; return h("li.am-timer" + (done ? ".done" : ""), null, h("span", null, `${t.from || `Step ${t.step + 1}`} · ${t.label}`), h("b", null, done ? "Done" : R.clock(left)), h("button.btn.quiet.small", { type: "button", "aria-label": `Clear the ${t.label} timer`, onclick: () => { cook.timers.splice(i, 1); saveCook(); paintTimers(); } }, "×")); }));
+    const next = c.timers.filter((t) => t.ends > now).sort((a, b) => a.ends - b.ends)[0], late = c.timers.find((t) => t.ends <= now); pill.hidden = !!cook || !(next || late);
+    if (!pill.hidden) { const t = next ? `${R.clock((next.ends - now) / 1000)}  ${byId(c.id, c.serves).title}` : `Time's up  ${byId(c.id, c.serves).title}`; if (pill.textContent !== t) pill.textContent = t; }
   }
   stage.addEventListener("keydown", (e) => {
     if (e.target.closest("input, summary")) return;
@@ -198,12 +212,13 @@
   /* ---------- arriving ---------- */
   function route() {
     const hsh = location.hash, m = /^#recipe=([\w-]+)$/.exec(hsh), c = cooking();
-    if (hsh === "#cook") { if (c) { openCook(c.id); return; } const any = recipes()[0]; if (any) { openId = any.id; switchTab("recipes"); toast("Choose a recipe and press Cook."); } else switchTab("new"); return; }
+    if (hsh === "#cook") { if (c) { openCook(c.id); return; } const any = recipes()[0]; if (any) openId = any.id; switchTab("recipes"); history.replaceState(null, "", location.pathname + location.search); requestAnimationFrame(() => { scrollTo(0, 0); const b = $(".place-go"); if (b) b.focus({ preventScroll: true }); }); return; }   /* nothing on the stove: the book is open on the counter */
     if (cook) closeCook();
-    if (m && byId(m[1])) { openId = m[1]; switchTab("recipes"); }
+    if (m && mine(m[1])) { openId = m[1]; switchTab("recipes"); }
     else if (hsh === "#scale") { const id = openId || (c && c.id) || (recipes().find((r) => !r.scaledFrom) || {}).id; if (id) open(id, true); else { switchTab("new"); toast("Write a recipe first; then scale a copy of it."); } }
     else if (hsh === "#new") switchTab("new");
-    else { openId = null; switchTab("recipes"); }
+    else if (/^#(dish=|shopping)/.test(hsh)) { switchTab("recipes", true); return; }      /* a page of the book: shelf.js */
+    else { openId = null; switchTab("recipes", !hsh); }
     if (hsh && hsh !== "#cook") app.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" });
   }
   window.addEventListener("hashchange", route);
@@ -214,6 +229,6 @@
       if (bar) bar.insertBefore(h("a.back.am-room", { href: ref.href }, "The bread oven"), bar.querySelector(".back"));
     }
   } catch (_) { /* no referrer */ }
-  window.AMBROSIA = { recipes, get cook() { return cook; }, open, openCook };
-  route();
+  window.AMBROSIA = { recipes, get cook() { return cook; }, open, openCook, cooking, byId, S, write: () => { editing = null; switchTab("new"); app.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" }); }, keep: (r) => { S.set("recipes", recipes().concat(r)); } };
+  route(); ticking();
 })();

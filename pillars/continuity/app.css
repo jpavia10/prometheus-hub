@@ -140,3 +140,46 @@ textarea.ta { width: 100%; min-height: 170px; background: rgba(3, 4, 11, .55); b
 
 /* CON-GEM-03: a policy row the second read could not open */
 .pill.warn { border-color: rgba(255, 197, 82, 0.55); color: #ffc552; background: rgba(255, 197, 82, 0.08); }
+
+/* ---------- the place (22 Dec 2026): the vault's card under the painting, and the old tools in the same materials ---------- */
+.co-now { min-height: 560px; }
+.co-door { max-width: 720px; display: grid; gap: 0; }
+.co-door .place-title { font-size: 25px; margin: 0; } .co-door .place-title::before { display: none; }
+.co-door .place-sub { margin: 4px 0 0; padding: 0; border: 0; background: none; }
+.co-door .co-off { display: none; } .co-door .co-start { margin-top: 14px; }
+.co-door :is(.co-gold, .co-plainbtn) { flex: 1 1 100%; min-height: 50px; padding: 0 18px; border: 0; border-radius: 14px; font: 600 16px var(--sans); cursor: pointer; color: #1d1405; background: linear-gradient(#f8dfab, #e6bd72); box-shadow: 0 10px 24px -14px rgba(244, 212, 148, .9), inset 0 1px 0 rgba(255, 255, 255, .6); } .co-door .co-plainbtn { color: var(--p-cream); background: rgba(244, 212, 148, .07); border: 1px solid var(--p-rim-2); box-shadow: none; }
+.co-door .co-lock { margin-top: 12px; justify-self: start; min-height: 44px; padding: 0 22px; }
+.co-door form.form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; margin: 14px 0 0; }
+.co-door form.form > label { grid-column: 1; margin: 0; } .co-door form.form > .place-go { grid-column: 1 / -1; }
+.co-door :is(.co-passlabel, .co-boxlabel) { display: block; font: 500 14px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--p-soft); }
+.co-door .co-boxlabel { margin: 16px 0 6px; }
+.co-door #co-pass { display: block; width: 100%; min-height: 52px; margin: 6px 0 0; padding: 0 14px; border: 1px solid var(--p-rim-2); border-radius: 14px; background: #08121a; color: var(--p-cream); font: 500 17px var(--sans); letter-spacing: .02em; }
+.co-door #co-pass:focus-visible, .co-door textarea.ta:focus-visible { outline: 2px solid var(--p-gold); outline-offset: 2px; }
+.co-door #co-pass[aria-invalid="true"] { border-color: #f0a08e; }
+.co-eye { min-width: 68px; min-height: 52px; border: 1px solid var(--p-rim); border-radius: 14px; background: none; color: var(--p-gold); font: 600 15px var(--sans); cursor: pointer; }
+.co-door #co-meter { grid-column: 1 / -1; display: block; padding: 0; border: 0; font-size: 14px; line-height: 1.45; color: var(--p-soft); } .co-door #co-meter span { display: none; } .co-door #co-meter b { font-weight: 500; color: var(--p-soft); }
+.co-door[data-state="sealed"] #co-meter { display: none; }
+.co-door textarea.ta { display: block; width: 100%; min-height: 168px; max-height: 62svh; field-sizing: content; padding: 14px; border: 1px solid var(--p-rim-2); border-radius: 14px; background: #08121a; color: var(--p-cream); font: 400 16px/1.5 var(--sans); resize: vertical; }
+.co-door textarea.ta::placeholder { color: #8f9aa0; }
+.co-door .co-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; } .co-door .co-acts .place-go { flex: 1 1 100%; } .co-door .co-acts .btn { flex: 1 1 auto; min-height: 46px; font-size: 14.5px; }
+.co-door .co-swap { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--p-rim); } .co-swap[hidden] { display: none; }
+.co-swap h3 { margin: 0; font: 400 19px/1.3 var(--p-serif); color: var(--p-cream); } .co-swap p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--p-soft); }
+.co-door[data-state="sealed"] .co-boxlabel { margin-top: 12px; } .co-door[data-state="sealed"] textarea.ta { min-height: 96px; }
+.co-door[data-state="empty"] #co-btn-dl { display: none; }
+.co-door #co-envelope { margin-top: 12px; } .co-door :is(.mono-box, #co-envelope .stat-s) { margin: 0; padding: 0; border: 0; background: none; font: 400 14px/1.45 var(--sans); color: var(--p-soft); word-break: normal; } .co-door .mono-box::before { display: none; }
+@media (min-width: 860px) { .co-now { min-height: 480px; } .co-door .place-title { font-size: 30px; } .co-door .co-acts :is(.place-go, .co-gold, .co-plainbtn) { flex: 0 1 260px; } .co-door .co-start { justify-self: start; min-width: 280px; } .co-door .co-acts .btn { flex: 0 0 auto; } .co-door form.form > .place-go { grid-column: auto; flex: none; min-width: 170px; min-height: 52px; } .co-door form.form { grid-template-columns: minmax(0, 1fr) auto auto; } .co-door:is([data-state="open"], [data-state="empty"]) form.form { max-width: 560px; } }
+
+body[data-place] #co-docket { background: none; border-color: var(--line); }
+body[data-place] :is(.co-docket-title, .co-amend-h) { font: 400 18px/1.3 var(--p-serif); letter-spacing: 0; text-transform: none; color: var(--p-cream); }
+body[data-place] :is(.co-docket-state, .co-ch-state, .co-sec, .co-docket-sec, .co-docket-note) { font-size: 13px; letter-spacing: 0; text-transform: none; }
+body[data-place] .co-titleblock { border-top: 1px solid var(--line); } body[data-place] .co-sum-line { letter-spacing: 0; white-space: normal; }
+body[data-place] .co-ch-name { font: 500 17px/1.35 var(--sans); } body[data-place] .co-locator { font-size: 15px; }
+body[data-place] #app .btn { min-height: 44px; }
+body[data-place] #app .sub, body[data-place] #app .stat-s { color: var(--p-soft); }
+/* nothing listed yet: no zeros; the ring speaks only while the vault is open */
+body[data-place] .co-folio:has(#co-sections:empty) :is(#co-folio-summary, #co-docket), body[data-place] #app:has(#co-sections:empty) #co-readiness .kv:is(:first-child, :last-child), body[data-place]:not([data-vault="open"]) .co-ringbox { display: none; }
+.co-ring { height: 230px; } .co-ring canvas { width: 100%; height: 230px; display: block; } .co-ring .pk-inset-reads { padding-top: 0; } .co-ringbox:has(.pk-inset-reads:not(:empty)) .co-ring { height: auto; }
+.co-long summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font: 400 19px/1.3 var(--p-serif); color: var(--p-cream); } .co-long .pk-cockpit-deck { margin: 10px 0 0; padding: 0; border: 0; background: none; } .co-long .pk-cp-head { display: none; }
+body[data-place] #co-accounts .kv { flex-wrap: wrap; font-size: 15px; line-height: 1.5; } body[data-place] #co-accounts .kv > span:first-child { flex: 1 1 260px; min-width: 0; } body[data-place] #co-accounts .pill { font-size: 13px; letter-spacing: 0; text-transform: none; border-radius: 8px; }
+body[data-place] #co-accounts .stat-s, body[data-place] #co-accounts q { font-size: 14px; }
+@media print { .place-shelves, .place-desk, .co-door form, .co-ringbox, .co-long, .pk-stage { display: none !important; } .co-door { border: 1.5px solid #111; background: #fff; } .co-door * { color: #111 !important; } .co-door textarea.ta { background: #fff; border-color: #999; max-height: none; } }

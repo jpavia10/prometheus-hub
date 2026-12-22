@@ -6,18 +6,19 @@
   <style>html,body{background:#05070e}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Artemis · Sanctuary</title>
-  <meta name="description" content="Artemis, a pillar of Prometheus Hub: the animals you care for and a private timeline of their walks, meals, vet visits, vaccines and weight.">
+  <meta name="description" content="Artemis, a pillar of Prometheus Hub: thirty-nine wild neighbours to look for, a log of the ones you see, and your own animals and their care.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#05070e">
+  <meta name="theme-color" content="#09131b">
   <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
   <link rel="preload" href="../../deck/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../art/worlds/world_artemis.webp" as="image">
   <link rel="stylesheet" href="../../kit/prometheus.css">
+  <link rel="stylesheet" href="../../kit/place.css">
   <link rel="stylesheet" href="app.css">
 </head>
-<body data-pillar="artemis">
-  <canvas id="field" aria-hidden="true"></canvas>
+<body data-pillar="artemis" data-place data-focus="0.64" data-band="0.42">
   <div class="veil" aria-hidden="true"></div>
   <div class="shell">
     <header class="bar">
@@ -28,13 +29,15 @@
     </header>
     <section class="hero">
       <p class="kicker">Artemis · the stable courtyard · Hearth district</p>
-      <h1>Each companion, <em>and a timeline only you can see.</em></h1>
-      <p class="lede">Choose a companion, record its walks, meals, vet visits, vaccines, medicines and weighings, and come back to its timeline: newest first, month by month, with its age, its weight and what is due. It stays private in this browser.</p>
+      <h1>Animals</h1>
+      <p class="lede">Who lives in these mountains, how to know them and when to look, with one tap to keep the day you saw one. Your own animals are here too: what they had done, what is due, their weight and their vet. The field notes are general knowledge about each animal, with a page to check beside each one. What you write here stays on this device and is never searched or shared.</p>
     </section>
     <section class="pk-stage" data-stage-slot aria-hidden="true"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <section class="place-now" data-place-now aria-label="Next"></section>
+    <section class="place-shelves" data-place-shelves aria-label="The shelves"></section>
     <main id="app"></main>
     <footer class="foot">
-      <span>Private: kept only in this browser, never searched or published by the hub.</span>
+      <span>Private: kept only on this device, never searched or shared.</span>
       <button class="btn quiet small" id="at-export" type="button">Export</button>
       <button class="btn quiet small" id="at-import" type="button">Import</button>
       <a href="https://github.com/jpavia10/prometheus-hub/tree/main/pillars/artemis">Code</a>
@@ -42,9 +45,13 @@
   </div>
   <script src="../../kit/kit.js"></script>
   <script src="../../kit/bus.js"></script>
+  <script src="../../kit/stage.js"></script>
+  <script src="../../kit/place.js"></script>
   <script src="companions.js"></script>
   <script src="app.js"></script>
-  <script src="../../kit/stage.js"></script>
+  <script src="wild.js"></script>
+  <script src="wildink.js"></script>
+  <script src="shelf.js"></script>
   <script src="stage.js"></script>
 </body>
 </html>

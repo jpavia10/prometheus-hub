@@ -3,7 +3,7 @@
    that expires within 60 days. */
 (function () {
   const S = PK.store("bastion"), I = PK.ink;
-  PK.stage({
+  (window.BASTION_STAGE_MOUNT || PK.stage)({
     label: "Readiness for each scenario, from your own checklists",
     data() { const sc = window.BASTION_SCENARIOS || {}, checks = S.get("checks", {}), today = I.today(), items = S.list("items");
       const parts = Object.entries(sc).map(([name, list]) => ({ name, total: list.length, done: list.filter((e) => checks[name] && checks[name][e]).length }));

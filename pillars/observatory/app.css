@@ -62,3 +62,11 @@ body .kv.o-subj { align-items: flex-start; }
 .o-note-opinion { --nc: var(--accent-2); }
 .o-note-question { --nc: var(--warn); }
 .o-note-unverified-signal { --nc: var(--muted); }
+
+/* The room (22 Dec 2026, docs/architecture/PLACE.md): every label at 13 px or more in plain case; controls at least 44 px; the old
+   picture of the dome sits with the tools. */
+body[data-place] :is(.o-mag-k, .o-quote-k, .o-livebar, .o-live-src, .pill) { font-size: 13px; letter-spacing: .03em; text-transform: none; }
+body[data-place] :is(.btn.small, .btn.quiet, #app select, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn) { min-height: 44px; }
+body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
+body[data-place] .o-sig { align-items: center; gap: 10px; }
+.o-stage-frame canvas { display: block; width: 100%; height: 300px; border-radius: 14px; background: radial-gradient(ellipse at 50% 90%, #1d1f44, #04050c 72%); }

@@ -1,12 +1,12 @@
 {
   "manifest": 1,
   "id": "privacy",
-  "name": "Privacy · CA DROP",
+  "name": "Privacy · What they can see",
   "state": "live",
   "private": true,
   "route": "pillars/privacy/",
-  "mission": "Shrinking public footprint: California DROP broker removal tracker, credential rotation & S24 Ultra hardening.",
-  "signature": "Exposure reduction radar across 45-day CA DROP cycles and credential age.",
+  "mission": "Eight things the world can see about him and what to do about each: California's one delete request, credit freezes, people-search sites, data sellers, Google, the phone, logins, and card offers. It records only what he says is done; anything else reads as not recorded.",
+  "signature": "Eight painted panes of glass. A pane fogs over only as far as his record says it is done; a finger wipes it, and it fogs again.",
   "owns": [
     "prometheus.privacy.brokers",
     "prometheus.privacy.brokersV4",
@@ -15,7 +15,10 @@
     "prometheus.privacy.drop",
     "prometheus.privacy.accounts",
     "prometheus.privacy.s24",
-    "prometheus.privacy.intake"
+    "prometheus.privacy.intake",
+    "prometheus.privacy.freezesV1",
+    "prometheus.privacy.s24DoneV1",
+    "prometheus.privacy.googleDone"
   ],
   "reads": [
     "prometheus.privacy.intake"
@@ -48,7 +51,7 @@
   "commands": [
     {
       "id": "queue-opt-out",
-      "label": "Queue an opt-out",
+      "label": "Take your name off a site",
       "open": "",
       "takesText": true,
       "words": [

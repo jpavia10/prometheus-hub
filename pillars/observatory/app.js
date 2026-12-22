@@ -240,7 +240,7 @@
     });
     paintChart(subs);
     const view = getFiltered();
-    const sigEls = view.signals.slice(0, 24).map((x) => h("div.kv.o-sig", { style: `--sc:${colOf(subs, x.subject)}` }, h("span", null, h("span.o-sig-dot", { style: `background:${colOf(subs, x.subject)};color:${colOf(subs, x.subject)}` }), h("a", { href: x.url, target: "_blank", rel: "noopener" }, x.title), h("br"), h("span.stat-s", null, `${name(x.subject)} · ${x.source}, ${classifySignal(x)} · ${ago(x.at)}${x.points ? " · " + x.points + " points" : ""}`))));
+    const sigEls = view.signals.slice(0, 24).map((x) => h("div.kv.o-sig", { style: `--sc:${colOf(subs, x.subject)}` }, h("span", null, h("span.o-sig-dot", { style: `background:${colOf(subs, x.subject)};color:${colOf(subs, x.subject)}` }), h("a", { href: x.url, target: "_blank", rel: "noopener" }, x.title), h("br"), h("span.stat-s", null, `${name(x.subject)} · ${x.source}, ${classifySignal(x)} · ${ago(x.at)}${x.points ? " · " + x.points + " points" : ""}`)), h("button.btn.quiet.small", { type: "button", "aria-label": `Note this headline: ${x.title}`, onclick: () => noteFrom(x) }, "Note it")));
     if (!sigEls.length) {
       const emptyMsg = filterMode === "verified"
         ? (S.list("notes").some((n) => classifySignal(n) === "verified-fact") ? "Unverified headlines hidden — see verified facts in Your observations." : "No verified notes yet.")
@@ -288,6 +288,18 @@
       }
     }
   } catch (e) { /* sessionStorage optional */ }
+  /* A headline stays unverified until you note it yourself, but there was no way from a headline to a note: its words and link had to
+     be copied by hand (22 Dec 2026). "Note it" fills the observation form with the subject, the headline and its link, as an opinion
+     until you change the kind, and takes you there; nothing is kept until you press Keep it. */
+  function noteFrom(x) {
+    const f = $("#o-note"); if (!f || !x) return null;
+    if ([...f.subject.options].some((o) => o.value === x.subject)) f.subject.value = x.subject;
+    f.kind.value = "opinion"; f.text.value = String(x.title || "").slice(0, 240); f.url.value = /^https?:\/\//.test(x.url || "") ? x.url : "";
+    if (PK.reveal) PK.reveal(f); else f.scrollIntoView({ block: "center" });
+    try { f.text.focus({ preventScroll: true }); } catch (_) {}
+    return { subject: f.subject.value, text: f.text.value, url: f.url.value };
+  }
+  API_OBJ.noteFrom = noteFrom;
   $("#o-note").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target; S.add("notes", { subject: f.subject.value, kind: f.kind.value, text: f.text.value.trim(), url: f.url.value.trim() }); f.text.value = ""; f.url.value = ""; toast("Kept"); paint(); });
   $("#export").onclick = () => download(`observatory_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (e) { toast(e.message); } };

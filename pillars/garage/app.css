@@ -110,3 +110,12 @@
 /* 2026-12-12 (owner: "the 3D models in the forefront"): the showroom is the first thing on the page; vehicle picker sits above the model */
 .showroom-hero #g-vehicles{margin-bottom:10px}
 .showroom-hero #g-plate{margin-top:12px}
+
+/* The room (22 Dec 2026, docs/architecture/PLACE.md): every label at 13 px or more in plain case; controls at least 44 px; the old
+   picture of the road ahead sits with the tools. */
+body[data-place] :is(.pill, .plate-bay, .plate-power, .plate-k, .plate-src, .odo-u, .svc-int, .spec-k, #g-services .kv.svc .svc-needs i) { font-size: 13px; letter-spacing: .03em; text-transform: none; }
+body[data-place] #g-vehicles .btn::before { font-size: 13px; letter-spacing: .03em; text-transform: none; }
+body[data-place] #g-dossier-preview { font-size: 13px !important; }
+body[data-place] :is(.btn.small, .btn.quiet, #app select, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn) { min-height: 44px; }
+body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
+.g-stage-frame canvas { display: block; width: 100%; height: 300px; border-radius: 14px; background: radial-gradient(ellipse at 50% 30%, #12303a, #05080b 72%); }

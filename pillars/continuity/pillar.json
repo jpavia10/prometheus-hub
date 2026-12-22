@@ -1,13 +1,13 @@
 {
   "manifest": 1,
   "id": "continuity",
-  "name": "Continuity · Sovereign Vault",
+  "name": "Continuity · The vault",
   "state": "live",
   "route": "pillars/continuity/",
   "group": "shield",
   "hue": 84,
-  "mission": "Zero-knowledge WebCrypto encrypted emergency binder (PBKDF2-SHA256 + AES-256-GCM) plus a non-secret readiness checklist seeded from Joseph's real records — locators only, gaps named honestly, no fabricated 'ready' rows.",
-  "signature": "Concentric cryptographic vault seal and emergency binder readiness shield.",
+  "mission": "What the family would need to know, sealed on this device with a passphrase; a plain list of where things are; and what each company does when someone dies, with its own page to read. Nothing is filled in for him, and what isn't recorded says so.",
+  "signature": "The painted canister, held by beams of light that ring under a finger. They part when the vault is unlocked and close when it locks, and show nothing of what is inside.",
   "owns": [
     "prometheus.continuity.sections",
     "prometheus.continuity.vault",
@@ -34,10 +34,13 @@
   "commands": [
     {
       "id": "seal-vault",
-      "label": "Seal the vault",
+      "label": "Open the vault",
       "open": "",
       "words": [
-        "vault"
+        "vault",
+        "passphrase",
+        "will",
+        "emergency"
       ]
     }
   ],

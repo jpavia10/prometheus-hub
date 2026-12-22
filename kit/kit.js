@@ -548,8 +548,16 @@
     }
     var tabEls = old.querySelectorAll(".tab"), setA = function (e, k, v) { if (e.getAttribute(k) !== v) e.setAttribute(k, v); };
     panels.forEach(function (p, i) { if (!p.id) p.id = "pk-panel-" + i; setA(p, "role", "tabpanel"); if (tabEls[i]) { setA(p, "aria-labelledby", tabEls[i].id); setA(tabEls[i], "aria-controls", p.id); } });
-    made = { grid: grid, panels: panels, tabs: old }; grid.classList.add("pk-sections"); show(Math.min(active, panels.length - 1), false);
+    made = { grid: grid, panels: panels, tabs: old }; grid.classList.add("pk-sections"); var asked = wanted(); show(asked >= 0 ? asked : Math.min(active, panels.length - 1), false);
   }
+  /* What a link asked for stays asked for while the page is still settling: a record or a form opened before the sections exist, or
+     pushed down by a painting and its shelves arriving above it, is shown again when they do, until a finger or a key takes over
+     (22 Dec 2026: Records opened from Hearth with its filled-in form in a section that wasn't showing). */
+  var want = null;
+  function holder(node) { if (!made) return -1; var top = node; while (top && top.parentElement !== made.grid) top = top.parentElement; var k = -1, c = top; while (c && k < 0) { k = made.panels.indexOf(c); c = c.previousElementSibling; } return k; }
+  function wanted() { if (!want || performance.now() - want.t > 4000) return -1; if (!want.n.isConnected && want.again) want.n = document.querySelector(want.again) || want.n; return want.n.isConnected ? holder(want.n) : -1; }
+  ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (t) { window.addEventListener(t, function () { want = null; }, { passive: true, capture: true }); });
+  function keepInView() { var w = want; [500, 1100, 2000, 3200].forEach(function (ms) { setTimeout(function () { if (!w || want !== w) return; if (!w.n.isConnected && w.again) w.n = document.querySelector(w.again) || w.n; var k = holder(w.n); if (k >= 0 && k !== active) show(k, false); var r = w.n.getBoundingClientRect(); if (r.height && (r.bottom < 60 || r.top > innerHeight - 60)) try { w.n.scrollIntoView({ block: r.height > innerHeight * .8 ? "start" : "center" }); } catch (e) { /* an old browser */ } }, ms); }); }
   /* Open the tab that holds a node (the record a link or a deadline points at), bring it into view and mark it for a moment
      (Claude, 10 Dec 2026; docs/architecture/RECORDS.md: a reference opens the record itself, not just its pillar). */
   if (window.PK) window.PK.reveal = function (node) {
@@ -561,11 +569,8 @@
       if (a.tagName === "DETAILS" && !a.open) a.open = true;                   // and any closed <details> around it (ChatGPT red team r2)
     }
     if (!node.isConnected && again) node = document.querySelector(again) || node;   // opening a tab can repaint it and replace the node
-    if (made) {
-      var top = node; while (top && top.parentElement !== made.grid) top = top.parentElement;
-      var k = -1, c = top; while (c && k < 0) { k = made.panels.indexOf(c); c = c.previousElementSibling; }
-      if (k >= 0 && k !== active) show(k, false);
-    }
+    want = { n: node, again: again, t: performance.now() }; keepInView();
+    var k = holder(node); if (k >= 0 && k !== active) show(k, false);
     try { node.scrollIntoView({ block: "center" }); } catch (e) { node.scrollIntoView(); }      // a jump: a smooth scroll is cancelled by the tab that just opened
     node.classList.add("pk-hit");
     // A pillar may repaint just after (a tab switch, a store event) and rebuild the row: until the person does something, each change
@@ -965,7 +970,7 @@
     { name: "Aether · Field Lab", sub: "Atmospheric telemetry, solar & air quality", href: "../aether/", k: "weather power solar grid field" },
     { name: "Polis · Civic Watch", sub: "CA state & local legal/civic watchlist", href: "../polis/", k: "policy law ca legislature bills" },
     { name: "Mythos · Lore Studio", sub: "Worldbuilding, entity graph & chapters", href: "../mythos/", k: "story lore graph characters" },
-    { name: "Continuity · Sovereign Vault", sub: "AES-256-GCM encrypted emergency continuity box", href: "../continuity/", k: "crypto encrypt vault emergency" },
+    { name: "Continuity · The vault", sub: "AES-256-GCM encrypted emergency continuity box", href: "../continuity/", k: "crypto encrypt vault emergency" },
     { name: "Atlas · Work & Pay", sub: "Paydays, pay stubs, time off & work dates", href: "../atlas/", k: "work pay payday paycheck stub salary pto vacation" },
     { name: "Aegis · Insurance & Cover", sub: "Policies, premiums, renewals, claims & warranties", href: "../aegis/", k: "insurance policy premium deductible claim warranty cover" },
     { name: "Calliope · Reading Room", sub: "Seventeen classics and your own texts, to read or hear", href: "../calliope/", k: "calliope reading read listen audiobook aloud classics frankenstein odyssey fables bedtime book books text bookmark passage library" },
@@ -977,12 +982,12 @@
     { name: "Orpheus · Music room", sub: "Play the harp, let it play, or your own music", href: "../orpheus/", k: "orpheus harp strings bach satie carol lullaby sleep music listen song audio mp3 queue playlist track play resume album" },
     { name: "Aesthetica · Gallery", sub: "Walk through ten rooms of paintings", href: "../aesthetica/", k: "mosaic peacock paintings palette colours aesthetica gallery exhibition art picture photo image slideshow walk curate label museum" },
     { name: "Daedalus · Workshop", sub: "Fix it now, keep it running, every device", href: "../daedalus/", k: "fix broken wifi slow phone charge printer smoke alarm breaker maintenance daedalus workshop device devices router laptop phone printer serial warranty firmware update repair battery service history" },
-    { name: "Ambrosia · Kitchen", sub: "Recipes, scaled copies and a cooking mode", href: "../ambrosia/", k: "ambrosia kitchen recipe recipes cook cooking bake scale servings double halve timer steps ingredients" },
-    { name: "Demeter · Garden", sub: "Beds, plantings and their dated care", href: "../demeter/", k: "demeter garden bed beds plant planting sow seed seedling water watering feed weed harvest vegetables herbs" },
+    { name: "Ambrosia · Kitchen", sub: "What to cook, cooking with timers, the shopping list", href: "../ambrosia/", k: "dinner lunch breakfast soup stew bread muffins hummus tacos shopping list cupboard leftovers kids ambrosia kitchen recipe recipes cook cooking bake scale servings double halve timer steps ingredients" },
+    { name: "Demeter · Garden", sub: "What to plant this week, frost dates, the year's work", href: "../demeter/", k: "frost dates calendar tomatoes herbs lavender apple tree poppies milkweed pests compost demeter garden bed beds plant planting sow seed seedling water watering feed weed harvest vegetables herbs" },
     { name: "Artemis · Sanctuary", sub: "Companions and their private care timeline", href: "../artemis/", k: "artemis sanctuary pet pets dog cat horse animal companion walk vet vaccine medicine weight groom timeline" },
     { name: "Chronicle · Life story", sub: "The people before you, your trips, your memories", href: "../chronicle/", k: "family ancestors trips photos on this day chronicle life story memory memories memoir write diary past decade year period source evidence remember" },
     { name: "Quartermaster · Supply & Runs", sub: "Household consumables runway, valley shopping runs & packs", href: "../quartermaster/", k: "quartermaster supply pantry water filter propane run pack" },
-    { name: "Privacy · CA DROP", sub: "Data broker opt-out & digital footprint audit", href: "../privacy/", k: "privacy delete broker security" },
+    { name: "Privacy · What they can see", sub: "Data broker opt-out & digital footprint audit", href: "../privacy/", k: "privacy delete broker security" },
     { name: "Odyssey · Trips & Away", sub: "Pack lists, itineraries & Away mode", href: "../odyssey/", k: "travel trips away mode" },
     { name: "Ludus Arcade", sub: "Focus warmups & reflex challenges", href: "../games/", k: "games reflex play" },
     { name: "Argus Album", sub: "Visual inspection & gallery archive", href: "../argus/", k: "photos album media archive" },

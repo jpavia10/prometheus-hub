@@ -43,7 +43,7 @@
   window.addEventListener("storage",e=>{if(e.key===null||e.key==="prometheus.lock.hash"||e.key==="prometheus.lock.open")syncLock();});
   window.addEventListener("pagehide",()=>{ended=true;clear("unavailable");});
   window.addEventListener("pageshow",e=>{if(e.persisted){ended=false;readLocal();}});
-  const api=PK.stage({
+  const api=(window.ARGUS_STAGE_MOUNT || PK.stage)({
     label:"Local photos on a turning ring",
     data(){return {local:local===null?"—":partial?"≥"+local:local,prepared:pics.length,slots:Math.min(14,ready().length)};},
     readouts(D){return [{v:D.local,k:"Local album photos"},{v:D.prepared,k:"Prepared thumbnails"},{v:D.slots,k:"On the ring now"}];},

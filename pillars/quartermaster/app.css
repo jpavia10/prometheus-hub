@@ -93,3 +93,11 @@ body[data-pillar="quartermaster"] {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* 22 Dec 2026, the supply office (room.js): readable sizes and 44 px targets on a phone; the mountain-to-valley picture sits with the queue. */
+body[data-place] :is(.stat-k, .stat-s, .pill, .qm-kpi .stat-k, .qm-form-grid label, .check) { font-size: 13px; letter-spacing: .02em; }
+body[data-place] :is(.btn.small, .btn.quiet, #app .tab, #app select, #app textarea, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .btn) { min-height: 44px; }
+body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
+.pill.good { border-color: rgba(125,255,192,.55); color: #7dffc0; }
+.pill.soon { border-color: rgba(255,214,162,.6); color: #ffd6a2; }
+.qm-stage-frame canvas { display: block; width: 100%; height: 240px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #12302a, #050a09 72%); }

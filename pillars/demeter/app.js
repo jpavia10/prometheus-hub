@@ -9,7 +9,7 @@
   const S = store("demeter"), app = $("#app");
   const beds = () => S.list("beds"), plantings = () => S.list("plantings"), cares = () => S.list("care");
   const bedOf = (id) => beds().find((b) => b.id === id);
-  const today = () => new Date().toISOString().slice(0, 10);
+  const today = () => PK.day();                                    // the day here, not in Greenwich: an evening watering is today
   const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fmtDay = (s) => (s ? new Date(s + "T12:00:00Z").toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "—");
   const ago = (n) => n == null ? "" : n <= 0 ? "today" : n === 1 ? "yesterday" : `${n} days ago`;
@@ -55,7 +55,7 @@
     open = null;
     if (adding) { box.replaceChildren(bedForm()); box.querySelector("input[name=name]").focus(); return; }
     const list = beds(), ps = plantings(), cs = cares(), day = today();
-    box.replaceChildren(h("div.glass.de-bar", null, h("p", null, list.length ? `${list.length} bed${list.length === 1 ? "" : "s"}` : "No beds yet. Add one, then record what you plant in it."), h("button.btn", { type: "button", id: "de-newbed", onclick: () => { adding = true; paint(); } }, "Add a bed")),
+    box.replaceChildren(h("div.glass.de-bar", null, h("p", null, list.length ? `${list.length} bed${list.length === 1 ? "" : "s"}` : "A bed keeps its own history: what went in, when you watered, when it should be ready."), h("button.btn", { type: "button", id: "de-newbed", onclick: () => { adding = true; paint(); } }, "Add a bed")),
       h("ul.de-list", null, ...list.map((b) => { const H = G.history(b, ps, cs, day);
         return h("li", null, h("button.glass.de-card", { type: "button", "data-bed": b.id, onclick: () => goBed(b.id) },
           h("b", null, b.name), h("span.fine", null, [b.place, G.LIGHT[b.light]].filter(Boolean).join(" · ") || " "),
@@ -171,7 +171,8 @@
     else if (hsh === "#plant") switchTab("plant");
     else if (hsh === "#care") switchTab("care");
     else if (hsh === "#bed") { const b = beds()[0]; if (b) goBed(b.id); else { adding = true; switchTab("beds"); } }
-    else { open = null; switchTab("beds"); }
+    else if (/^#(grow=|month=|job=|frost)/.test(hsh)) { switchTab("beds", true); return; }      /* a page of the almanac: shelf.js */
+    else { open = null; switchTab("beds", !hsh); }
     if (hsh) app.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" });
   }
   window.addEventListener("hashchange", route);
@@ -182,6 +183,6 @@
       if (bar) bar.insertBefore(h("a.back.de-room", { href: ref.href }, "The hillside nursery"), bar.querySelector(".back"));
     }
   } catch (_) { /* no referrer */ }
-  window.DEMETER = { beds, plantings, cares, get open() { return open; } };
+  window.DEMETER = { beds, plantings, cares, S, goBed, get open() { return open; }, newBed() { adding = true; open = null; switchTab("beds"); app.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" }); }, show(id) { goBed(id); app.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" }); } };
   route();
 })();
