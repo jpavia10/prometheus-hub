@@ -155,7 +155,9 @@
   }
   function tell(text, undo) {
     const me = said = { text, undo }; paintSlip(); setTimeout(() => { if (said === me) { said = null; paintSlip(); } }, 20000);
-    PK.toast(text, 8000, () => { undo(); said = null; paintSlip(); if (PL) PL.refresh(); });
+    /* the line on the slip carries the Undo; a toast only when that line is off the screen (a rep from the gold card while it plays) */
+    const r = slip && slip.querySelector(".p-slip-said").getBoundingClientRect();
+    if (!r || r.top < 60 || r.bottom > innerHeight - 96) PK.toast(text, 8000, () => { if (said === me) said = null; undo(); paintSlip(); if (PL) PL.refresh(); });
   }
   function doRep() {
     const r = P.rep(), ld = P.ladder(); burst = r.left != null ? 14 : 5;
@@ -222,7 +224,7 @@
     q(".p-slip-why").textContent = `${minsSet == null && sg.why ? sg.why[0].toUpperCase() + sg.why.slice(1) + ". " : ""}It goes in your log as “${focusNow()}”.`;
     const inp = q(".p-slip-focus"); if (document.activeElement !== inp) inp.placeholder = focusNow();
     const sd = q(".p-slip-said");
-    if (said) sd.replaceChildren(document.createTextNode(said.text + " "), h("button.p-slip-undo", { type: "button", onclick: () => { const u = said.undo; said = null; u(); paintSlip(); if (PL) PL.refresh(); document.querySelectorAll(".toast").forEach((t) => t.remove()); } }, "Undo"));
+    if (said) sd.replaceChildren(h("span", null, said.text), h("button.p-slip-undo", { type: "button", onclick: () => { const u = said.undo; said = null; u(); paintSlip(); if (PL) PL.refresh(); document.querySelectorAll(".toast").forEach((t) => t.remove()); } }, "Undo"));
     else sd.replaceChildren();
     sd.hidden = !said;
   }
