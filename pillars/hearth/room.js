@@ -185,10 +185,10 @@
       }
     }
     const d = H.deckStages();
-    if (d.next) return { kicker: "Next on the house", title: d.next.name, sub: `The large deck · stage ${d.done + 1} of ${d.total}`, progress: d.done / d.total, action: "Open the job book", go: () => go("#h-jobbook", "phases"), also: { label: "Rooms", go: () => go("#h-floors", "house") } };
+    if (d.next) return { kicker: "Next on the house", title: d.next.name, sub: `The large deck · stage ${d.done + 1} of ${d.total}`, progress: d.done / d.total, action: "Open the stages", go: () => { if (!H.openNext || !H.openNext(1)) go("#h-jobbook", "phases"); }, also: { label: "Rooms", go: () => go("#h-floors", "house") } };
     const hs = H.house();
-    if (hs.next) return { kicker: "Next on the house", title: hs.next.replace(/^[^:]+:\s*/, ""), sub: hs.next.split(":")[0], action: "Open Renovations", go: () => go("#p-phases", "phases"), also: { label: "Rooms", go: () => go("#h-floors", "house") } };
-    return { kicker: "Nothing open", title: "Every project is done", sub: "Add the next one when you have it in mind.", action: "Add a project", go: () => { go("#h-proj", "phases"); setTimeout(() => { const f = document.querySelector("#h-proj input[name=title]"); if (f) f.focus({ preventScroll: true }); }, 350); } };
+    if (hs.next) return { kicker: "Next on the house", title: hs.next.replace(/^[^:]+:\s*/, ""), sub: hs.next.split(":")[0], action: "Open the steps", go: () => { if (!H.openNext || !H.openNext()) go("#p-phases", "phases"); }, also: { label: "Rooms", go: () => go("#h-floors", "house") } };
+    return { kicker: "Nothing open", title: "Every project is done", sub: "Add the next one when you have it in mind.", action: "Add a project", go: () => { go("#h-proj-fold", "phases"); setTimeout(() => { const f = document.querySelector("#h-proj input[name=title]"); if (f) f.focus({ preventScroll: true }); }, 350); } };
   }
 
   /* ---------- the shelves ---------- */

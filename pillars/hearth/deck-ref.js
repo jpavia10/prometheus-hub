@@ -489,7 +489,7 @@
 
   /* Stateful Deck BOM Procurement Tracker + Emergency Shutoff & Breaker Directory */
   function mountHearthOps() {
-    var app = document.getElementById("app");
+    var app = document.getElementById("h-ops-host") || document.getElementById("app");   /* inside the job book, folded (22 Dec 2026) */
     if (!app || document.getElementById("h-ops-v2")) return;
     var BOM_KEY = "prometheus.hearth.deckBomV1";
     var SHUT_KEY = "prometheus.hearth.shutoffsV1";

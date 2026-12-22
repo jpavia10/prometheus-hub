@@ -298,3 +298,76 @@ body[data-place] .kv label, body[data-place] .h-task { min-height: 44px; display
 body[data-place] .kv input[type="checkbox"], body[data-place] .h-task input[type="checkbox"] { width: 22px; height: 22px; flex: 0 0 22px; }
 .h-section-frame canvas { display: block; width: 100%; height: 380px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #1d1712, #08070a 75%); cursor: pointer; }
 @media (min-width: 860px) { .h-section-frame canvas { height: 460px; } }
+
+/* ---- The project the gold button opens (22 Dec 2026): a card in the painting's night, its next step first, every step a 44 px tick ---- */
+.h-next-card { padding: 20px 18px 18px; border: 1px solid var(--p-rim-2, rgba(219,190,131,.55)); border-radius: 18px; color: var(--p-cream, #fbf1dd);
+  background: radial-gradient(120% 80% at 85% 0%, rgba(255, 190, 110, .16), transparent 60%), var(--p-panel, rgba(13,25,34,.94));
+  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 236, 200, .08); }
+.h-next-kicker { margin: 0 0 4px; font: 500 13px var(--sans); color: var(--p-gold, #f4d494); }
+.h-next-title { margin: 0; font: 400 26px/1.2 var(--p-serif, Georgia, serif); color: var(--p-cream, #fbf1dd); letter-spacing: 0; }
+.h-next-bar { height: 8px; margin: 14px 0 6px; border-radius: 4px; background: rgba(251, 241, 221, .12); overflow: hidden; }
+.h-next-bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #e6bd72, #f8dfab); transition: width .5s; }
+.h-next-count { margin: 0 0 14px; font-size: 14px; color: var(--p-soft, #cfc6b4); }
+.h-next-done { margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(244, 212, 148, .45); background: rgba(244, 212, 148, .09); }
+.h-next-done p { margin: 0 0 10px; font: italic 400 17px/1.4 var(--p-serif, Georgia, serif); color: var(--p-cream, #fbf1dd); }
+.h-next-step { display: grid; gap: 4px; margin: 0 0 16px; padding: 14px; border-radius: 14px; background: rgba(5, 7, 14, .45); border-left: 3px solid var(--p-gold, #f4d494); }
+.h-next-step small { font-size: 13px; color: var(--p-gold, #f4d494); }
+.h-next-step b { font: 400 19px/1.35 var(--p-serif, Georgia, serif); color: var(--p-cream, #fbf1dd); }
+.h-next-step .h-next-go { justify-self: start; margin-top: 8px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 14px; font: 600 16px var(--sans); color: #1d1405;
+  background: linear-gradient(#f8dfab, #e6bd72); box-shadow: 0 10px 24px -14px rgba(244, 212, 148, .9), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.h-steps { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 2px; }
+.h-steps li label { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 4px 6px; border-radius: 12px; cursor: pointer; font-size: 15px; line-height: 1.35; color: var(--p-cream, #fbf1dd); }
+.h-steps li.now label { background: rgba(244, 212, 148, .07); }
+.h-steps li.done .h-step-t { color: var(--p-soft, #cfc6b4); text-decoration: line-through; text-decoration-color: rgba(244, 212, 148, .5); }
+.h-step-n { color: var(--p-gold, #f4d494); font-variant-numeric: tabular-nums; }
+.h-step-t { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.h-step-t small { display: block; font-size: 13px; color: var(--p-soft, #cfc6b4); text-decoration: none; }
+/* a tick the size of a fingertip */
+body[data-place] .h-steps input[type="checkbox"], body[data-place] .h-task input[type="checkbox"], body[data-place] .kv input[type="checkbox"] {
+  -webkit-appearance: none; appearance: none; flex: 0 0 44px; width: 44px; height: 44px; margin: 0; border-radius: 12px; cursor: pointer;
+  border: 1.5px solid var(--p-rim-2, rgba(219,190,131,.55)); background: rgba(5, 7, 14, .35); display: inline-grid; place-items: center; }
+body[data-place] :is(.h-steps, .h-task, .kv) input[type="checkbox"]:checked { background: linear-gradient(#f8dfab, #e6bd72); border-color: transparent; }
+body[data-place] :is(.h-steps, .h-task, .kv) input[type="checkbox"]:checked::after { content: "✓"; color: #1d1405; font: 700 22px/1 var(--sans); }
+body[data-place] :is(.h-steps, .h-task, .kv) input[type="checkbox"]:focus-visible { outline: 2px solid var(--p-gold, #f4d494); outline-offset: 2px; }
+.h-date-row { display: grid !important; gap: 6px; margin: 10px 0 0; font-size: 14px; color: var(--p-cream, #fbf1dd); }
+.h-date-row input { max-width: 100%; box-sizing: border-box; }
+.h-next-also { margin-top: 12px; }
+.h-next .h-task-add { margin-top: 8px; }
+.h-next .h-task-add input { min-height: 44px; }
+
+/* ---- Folds: every long part opens on its own, quiet until asked ---- */
+body[data-place] .h-fold > summary, body[data-place] .h-more > summary, body[data-place] .h-log > summary {
+  min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font: 500 15px var(--sans); color: var(--p-gold, #f4d494); }
+body[data-place] :is(.h-fold, .h-more, .h-log) > summary::-webkit-details-marker { display: none; }
+body[data-place] :is(.h-fold, .h-more, .h-log) > summary::before { content: "›"; display: inline-block; width: 14px; font-size: 20px; line-height: 1; transition: transform .2s; }
+body[data-place] :is(.h-fold, .h-more, .h-log)[open] > summary::before { transform: rotate(90deg); }
+.h-more { margin: 8px 0 0; }
+.h-more[open] { padding-bottom: 4px; }
+.h-more .row-actions { margin-top: 4px; }
+.h-fold { margin: 6px 0 0; border-top: 1px solid var(--p-rim, rgba(219,190,131,.3)); padding-top: 4px; }
+details.glass.h-fold { border-top: 0; padding: 6px 16px; }
+details.glass.h-fold[open] { padding-bottom: 16px; }
+form .h-more { flex: 1 1 100%; width: 100%; }
+form .h-more[open] { display: flex; flex-wrap: wrap; gap: 10px; }
+form .h-more[open] > summary { flex: 1 1 100%; }
+.h-jobbook-lede { margin: 0 0 10px; }
+.h-deck-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; color: var(--p-cream, #fbf1dd); }
+.h-open-steps { margin: 4px 0 6px; }
+#p-mats .stat-v.big { font-size: 22px; }
+/* the materials table becomes one card per line on a phone: no column narrower than its words */
+@media (max-width: 640px) {
+  .h-mats-t thead { display: none; }
+  .h-mats-t, .h-mats-t tbody, .h-mats-t tr { display: block; width: 100%; }
+  .h-mats-t tr { padding: 10px 0; border-bottom: 1px solid var(--p-rim, rgba(219,190,131,.3)); }
+  .h-mats-t td { display: inline-block; padding: 2px 10px 2px 0 !important; border: 0 !important; text-align: left !important; font-size: 14px; }
+  .h-mats-t td:nth-child(2) { display: block; width: 100%; }
+  .h-mats-t td:nth-child(2) b { font-size: 15px; }
+  .h-mats-t td[data-k]::before { content: attr(data-k) " "; color: var(--p-soft, #cfc6b4); }
+  .h-mats-t td:last-child { display: block; }
+  .h-mats-t + * { margin-top: 8px; }
+  #app .scroll-x:has(.h-mats-t) { overflow: visible; }
+}
+.h-plate { letter-spacing: 0 !important; font-family: var(--sans) !important; text-transform: none; line-height: 1.5; font-size: 14px !important; }
+body[data-place] .phase-card::before { display: none; }
+body[data-place] .h-wanted > summary { min-height: 44px; display: flex; align-items: center; }
+body[data-place] .btn.quiet.small[aria-label^="Remove"] { min-width: 44px; }
