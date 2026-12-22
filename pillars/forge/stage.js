@@ -107,5 +107,5 @@
         if (p.floor) { const fl = "floor " + p.floor; I.text(g, fl, cx, bot + 50, { size: fit(fl, 9.5), align: "center", color: p.open.length < p.floor ? "#ff9aa8" : "#cfd8ea", alpha: 0.85 }); } });
     },
   };
-  PK.stage(LAB ? COMMISSIONS : CRUCIBLES);
+  (window.FORGE_STAGE_MOUNT || PK.stage)(LAB ? COMMISSIONS : CRUCIBLES);
 })();
