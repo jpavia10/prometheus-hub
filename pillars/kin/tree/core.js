@@ -2,7 +2,7 @@
    aaa flagship interactive design with 3d graphics and motion. Clickable with media and data integrated").
    core.js: the model and the layout. Nothing here is drawn; main.js and globe.js draw it.
 
-   The space: you stand at the centre of the present (the surface, 2026). Each generation back is one ring further out, and
+   The space: you stand at the centre of the present (the surface, this year). Each generation back is one ring further out, and
    depth is time: a person sits at the year they were born, with a lifeline rising to the year they died. A child's birth is
    a bridge to both parents' lifelines at that same year, so every bridge shows how old the parents were. Angles are shared
    out by how much is known above each person (a weighted fan), so a well-researched line gets room and an unknown one still
@@ -10,7 +10,7 @@
    (window.KIN_LINEAGE_UI.model(): your own additions and the inferred parents included). */
 
 export const L = window.KIN_LINEAGE;
-export const NOW = 2026;
+export const NOW = new Date().getFullYear();
 export const RS = 5.4; /* one generation, in world units */
 export const TS = 0.17; /* one year of depth */
 export const yOf = (year) => (year - NOW) * TS;

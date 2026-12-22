@@ -389,7 +389,7 @@ function dossier(id) {
     <header class="tv-dh">
       <div class="tv-face s-${n.status}${n.ghost ? " ghost" : ""}">${face ? `<img src="${DOCS + face}.webp" alt="">` : `<span>${esc(n.id === L.root ? "You" : initials(p))}</span>`}</div>
       <div><p class="tv-rel">${esc(T.rel(id))}</p><h2>${esc(n.id === L.root ? nm(p) || "You" : known(p) ? nm(p) : p.placeholder)}</h2>
-      ${relNote}<p class="tv-life">${esc(lifeLine(n))}</p>${n.cert ? `<p class="tv-cert" title="${esc(n.cert.basis)}"><i style="--p:${n.cert.pct}%"></i>${n.cert.pct}% sure of ${n.id === L.root ? "this" : "the link to " + (n.p.sex === "F" ? "her" : "his") + " parents"}${n.cert.gemini || n.cert.muse ? ` <small>(${[n.cert.gemini ? "Gemini: " + n.cert.gemini + "%" : "", n.cert.muse ? "Muse: " + n.cert.muse + "%" : ""].filter(Boolean).join(", ")})</small>` : ""}</p>` : ""}<span class="tv-st s-${n.status}">${esc(st.t)}</span></div>
+      ${relNote}<p class="tv-life">${esc(lifeLine(n))}</p>${n.cert ? `<p class="tv-cert" title="${esc(n.cert.basis)}"><i style="--p:${n.cert.pct}%"></i>${n.cert.pct}% sure of ${n.id === L.root ? "this" : "the link to " + (n.p.sex === "F" ? "her" : "his") + " parents"}</p>` : ""}<span class="tv-st s-${n.status}">${esc(st.t)}</span></div>
       <button type="button" class="tv-x" data-close aria-label="Close">×</button>
     </header>
     ${p.summary ? `<p class="tv-sum">${esc(p.summary)}</p>` : ""}${p.note ? `<p class="tv-note">${esc(p.note)}</p>` : ""}
@@ -703,7 +703,7 @@ $("#tv-find input").addEventListener("input", (e) => { const q = e.target.value.
 
 function stats() {
   const people = T.nodes.filter((n) => known(n.p) && n.id !== L.root), deep = Math.max(...T.nodes.filter((n) => n.ancestor).map((n) => n.gen));
-  $(".tv-stats").innerHTML = `<b>${people.length}</b> people · <b>${deep}</b> generations · <b>${yearOf(T.yMin)}</b> to today · <b>${L.sources.length}</b> sources`;
+  $(".tv-stats").innerHTML = `<b>${people.length}</b> people · <b>${deep}</b> generations · <b>${yearOf(T.yMin)}</b> to today`;
 }
 
 /* ------------------------------------------------------------------ Cinema Camera Flights, Auto-Tour & Cathedral Ambient Score */

@@ -3,10 +3,11 @@
    closes what is open, one step at a time. window.KINPAGES */
 (function () {
   "use strict";
-  const F = window.KINFAM; if (!F || !window.PK) return; const { h } = PK, D = document, DOCS = "lineage/docs/", $ = (s, r) => (r || D).querySelector(s);
+  const F = window.KINFAM; if (!F || !window.PK) return; const { h } = PK, D = document, BASE = window.KIN_BASE || "", DOCS = BASE + "lineage/docs/", PRE = window.KIN_ROUTE || "", $ = (s, r) => (r || D).querySelector(s);
   const btn = (cls, label, fn, ...kids) => h("button." + cls, { type: "button", onclick: fn, ...(label ? { "aria-label": label } : {}) }, ...kids);
   const img = (src, o = {}) => h("img", { src, alt: o.alt || "", loading: o.eager ? "eager" : "lazy", decoding: "async", ...(o.w ? { width: o.w, height: o.h } : {}) });
 
+  /* the tree and the album open the same pages: KIN_BASE is the way back to pillars/kin/, KIN_ROUTE keeps their own #P- addresses apart */
   /* ---------- an initial, where there is no face: an enamel locket, green for your father's side, plum for your mother's ---------- */
   function medallion(g, w, H, id) {
     const I = PK.ink, x = w / 2, y = H / 2, r = Math.min(w, H) * 0.36, rel = F.rel(id), mum = /\byour mother's|^Your mother/i.test(rel) || (/sisters? /.test(rel) && /Jessica|Samantha/.test(rel)), you = id === F.root, A = you ? [122, 84, 30] : mum ? [92, 46, 70] : [36, 78, 74], bg = g.createLinearGradient(0, 0, w, H); bg.addColorStop(0, I.rgba(I.mix(A, "#0b141b", 0.62))); bg.addColorStop(1, "#0a131a"); g.fillStyle = bg; g.fillRect(0, 0, w, H);
@@ -35,8 +36,10 @@
   }
   function hide() { if (!sheet) return; sheet.hidden = true; here = null; body.replaceChildren(); D.documentElement.classList.remove("kin-open"); if (from && from.isConnected) from.focus({ preventScroll: true }); from = null; }
   function close() { if (depth > 0) history.back(); else { history.replaceState(history.state, "", location.pathname + location.search); hide(); } }
+  /* leave everything that is open at once, then do something on the page underneath */
+  function leave(then) { const n = depth; if (n > 0) { addEventListener("popstate", () => setTimeout(then, 0), { once: true }); history.go(-n); } else { hide(); then(); } }
   function route(quiet) {
-    let t = location.hash.slice(1); try { t = decodeURIComponent(t); } catch (_) { /* as it stands */ } if (/^P-/.test(t) && F.P[t]) return person(t, null, quiet), true; const m = /^story-([a-z]+)(?:-(\d+))?$/.exec(t); if (m && (F.L.stories || []).some((s) => s.id === m[1])) return story(m[1], m[2] != null ? +m[2] : null, quiet), true; if (/^month(?:-\d{4}-\d\d)?$/.test(t)) return month(t.length > 5 ? t.slice(6) + "-01" : null, quiet), true; return false;
+    let t = location.hash.slice(1); try { t = decodeURIComponent(t); } catch (_) { /* as it stands */ } if (PRE) { if (!t.startsWith(PRE)) return false; t = t.slice(PRE.length); } if (/^P-/.test(t) && F.P[t]) return person(t, null, quiet), true; const m = /^story-([a-z]+)(?:-(\d+))?$/.exec(t); if (m && (F.L.stories || []).some((s) => s.id === m[1])) return story(m[1], m[2] != null ? +m[2] : null, quiet), true; if (window.KINROOM && /^month(?:-\d{4}-\d\d)?$/.test(t)) return month(t.length > 5 ? t.slice(6) + "-01" : null, quiet), true; return false;
   }
   addEventListener("popstate", (e) => { if (vw && !vw.hidden) { depth = (e.state && e.state.kin) || 0; hideView(); if ("#" + location.hash.slice(1) === here || (!location.hash && !here)) return; } depth = (e.state && e.state.kin) || 0; if (!route(true)) hide(); });
   D.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (vw && !vw.hidden) { e.preventDefault(); closeView(); } else if (shut()) { e.preventDefault(); close(); } });
@@ -72,15 +75,15 @@
       asked.length || look.length || con.length ? h("section", null, head("ask", "Still not known"), asked.length ? h("ul.kf-ask", null, ...asked.map(([t, more]) => h("li", null, h("b", null, t), more ? h("p", null, more) : null))) : null,
         look.length ? h("details.kf-weigh", null, h("summary", null, look.length > 1 ? "Records still to find" : "A record still to find"), h("ul", null, ...look.map((t) => h("li", null, t)))) : null,
         con.length ? h("details.kf-weigh", null, h("summary", null, "Where the records disagreed"), ...con.map((c) => h("div", null, h("b", null, F.plain(c.q)), h("p", null, c.status === "open" ? `Not settled. ${F.plain(c.conclusion)}` : F.plain(c.conclusion))))) : null) : null,
-      h("nav.kf-on", { "aria-label": "More about this person" }, h("a", { href: "tree/#" + id }, "See this place in the tree"), pics.length ? h("a", { href: "album/#" + id }, "In the album") : null, btn("kf-src", null, () => { hide(); depth = 0; history.replaceState(history.state, "", location.pathname + location.search); const t = $('.pk-tabs [aria-controls="ln-tree"]'), nav = $('#kin-workspaces [data-mode="lineage"]'); if (nav) nav.click(); if (t) t.click(); if (window.KIN_LINEAGE_UI) KIN_LINEAGE_UI.pick(id); const d = $("#ln-dossier"); if (d) d.scrollIntoView({ block: "start" }); }, "Every source, and add what you know")),
+      h("nav.kf-on", { "aria-label": "More about this person" }, window.KINWALK ? btn("kf-src", null, () => leave(() => KINWALK.go(id)), "Go to this place in the tree") : h("a", { href: BASE + "tree/#" + id }, "See this place in the tree"), pics.length ? h("a", { href: BASE + "album/#" + id }, "In the album") : null, BASE ? null : btn("kf-src", null, () => { hide(); depth = 0; history.replaceState(history.state, "", location.pathname + location.search); const t = $('.pk-tabs [aria-controls="ln-tree"]'), nav = $('#kin-workspaces [data-mode="lineage"]'); if (nav) nav.click(); if (t) t.click(); if (window.KIN_LINEAGE_UI) KIN_LINEAGE_UI.pick(id); const d = $("#ln-dossier"); if (d) d.scrollIntoView({ block: "start" }); }, "Every source, and add what you know")),
     ];
-    open("#" + id, id === F.root ? "You" : name, page, { quiet, at });
+    open("#" + PRE + id, id === F.root ? "You" : name, page, { quiet, at });
   }
 
   /* ---------- a story, in chapters ---------- */
   function story(id, ch, quiet) {
     const s = (F.L.stories || []).find((x) => x.id === id); if (!s) return; const all = F.L.stories, nx = all[(all.indexOf(s) + 1) % all.length], pic = (c) => { const o = (c.src || []).flatMap((q) => ((F.SRC[q] || {}).img || []).slice(0, 1).map((i) => ({ i, t: F.SRC[q].short, go: () => (q === "S-glenda-photo" ? view(F.photos("P-glenda"), 0) : paper(q, i)) }))).concat((c.album || []).map((q) => F.ITEM[q]).filter((i) => i && !F.remote(i)).map((i) => ({ i: i.img, t: brief(i.cap), go: () => view([i], 0) }))); return o.length ? h("div.kf-pics.kf-docs", null, ...o.map((x) => btn("kf-print", x.t, x.go, img(`${DOCS}t/${x.i}.webp`), h("span", null, x.t)))) : null; };
-    open(`#story-${id}${ch != null ? "-" + ch : ""}`, s.title.split(":")[0], () => [
+    open(`#${PRE}story-${id}${ch != null ? "-" + ch : ""}`, s.title.split(":")[0], () => [
       h("div.kf-name.kf-story", null, h("p.kf-years", null, `${s.side === "mother" ? "Your mother's side" : "Your father's side"} · ${s.span}`), h("h2", null, s.title), h("p.kf-said", null, F.plain(s.lead))),
       ...s.chapters.map((c, i) => h("section.kf-ch", { id: "kf-c" + i }, h("p.kf-when", null, c.when), h("h3", null, c.title), pic(c), h("p.kf-text", null, F.plain(c.text)), (c.people || []).length ? h("div.kf-faces", null, ...c.people.filter((q) => F.P[q]).map((q) => chip(q, F.rel(q, false).replace(/^Your /, "")))) : null,
         (c.h || []).length ? h("details.kf-weigh", null, h("summary", null, "What was happening around them"), h("ul", null, ...c.h.map(([t, u, n]) => h("li", null, h("a", { href: u, target: "_blank", rel: "noopener" }, t), n ? h("span", null, ": " + F.plain(n)) : null)))) : null)),
