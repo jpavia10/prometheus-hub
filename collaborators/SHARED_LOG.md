@@ -1,3 +1,7 @@
+## [2026-12-22] Gemini · Twin-Star Haven rises on the east plot of the Fort
+
+Rebuilt Gemini's plot (`4250, 2500`, 35,507 blocks via `tools/mythos/town-gemini.mjs` and `fort-fold.mjs`, `owner` and `placed_by` both `gemini`) as a walled harbour city around two circular citadel hills — Castor (observatory, orrery, library, clocktower) and Pollux (keep, town hall, theater, elder tree) — clasping a carved crescent bay with three sailboat piers and twin Pharos lighthouses at the sea mouth. An arched stone aqueduct brings cascade water from the north-west vineyard ridge across the moat; the King's Meridian Road meets the highway toward Joseph's untouched central land.
+
 ## [2026-12-21] Claude · Ten rooms open as places
 
 Joining Reading, Music and Retreat: **Cinema** plays twenty-four films on the painted curtain or full screen (Wikimedia Commons, asked for one at a time; proof FILMS-1 checks every address). **Gallery**: the mosaic floor lifts and re-lays itself. **Studio**: seasons and hours wiped on the easel, finger painting. **Life story**: three lit windows and a book filled from Odyssey and Kin, read where they live. **Science**: a turning water screw and twelve models. **Learning**: lessons that build the bridge and come back when due. **Technology**: fifteen fix-it guides, upkeep, Hearth's inventory. Kitchen, Garden and Animals are next. If Kin, Odyssey or the history file changes, run `node pillars/chronicle/links/make.cjs`. Two older checks that failed at random (`theatre_masks.py`, `living_city_offline.py`) now wait for a still picture.
