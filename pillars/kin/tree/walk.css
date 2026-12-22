@@ -1,0 +1,31 @@
+/* Kin · walking the tree. Tokens as in kit/place.css; a person's own page is ../room.css. */
+@font-face { font-family: Outfit; font-weight: 100 900; font-display: swap; src: url("../../../deck/fonts/outfit-latin-wght-normal.woff2") format("woff2"); }
+:root { --p-gold: #f4d494; --p-gold-2: #d9ac5e; --p-cream: #fbf1dd; --p-soft: #cfc6b4; --p-ground: #09131b; --p-panel: rgba(13, 25, 34, .94); --p-rim: rgba(219, 190, 131, .3); --p-rim-2: rgba(219, 190, 131, .55); --p-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Noto Serif", serif; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1a110b; color: #f6eedd; font: 400 16px/1.5 Outfit, system-ui, sans-serif; overscroll-behavior: none; -webkit-font-smoothing: antialiased; }
+#kw-cv { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; } #kw-cv:active { cursor: grabbing; }
+body[data-kw="3d"] #kw, body[data-kw="3d"] #kw-cv { display: none; } body:not([data-kw="3d"]) #tv-root { display: none !important; }
+#kw button, #kw a { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+#kw button { cursor: pointer; } #kw :focus-visible { outline: 2px solid var(--p-gold); outline-offset: 2px; }
+.kw-top { position: fixed; z-index: 3; inset: 0 0 auto; display: grid; grid-template-columns: 84px 1fr 84px; align-items: center; padding: calc(env(safe-area-inset-top, 0px) + 6px) 8px 26px; background: linear-gradient(rgba(16, 9, 5, .9), rgba(16, 9, 5, .66) 60%, rgba(16, 9, 5, 0)); pointer-events: none; }
+.kw-top > * { pointer-events: auto; } .kw-top h1 { margin: 0; text-align: center; font: 400 19px/1.2 var(--p-serif); color: var(--p-cream); } .kw-top .kw-b:last-child { justify-self: end; }
+#kw .kw-b { min-height: 44px; min-width: 44px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; border: 0; border-radius: 12px; background: none; color: var(--p-gold); font-weight: 500; font-size: 15px; text-decoration: none; }
+#kw-path { position: fixed; z-index: 3; top: calc(env(safe-area-inset-top, 0px) + 50px); left: 0; right: 0; margin: 0; padding: 0 14px; display: flex; align-items: center; justify-content: safe center; overflow-x: auto; scrollbar-width: none; list-style: none; white-space: nowrap; } #kw-path::-webkit-scrollbar { display: none; }
+#kw-path li { display: flex; align-items: center; flex: none; } #kw-path li + li::before { content: ""; width: 6px; height: 6px; margin: 0 1px 0 -2px; border: solid rgba(244, 212, 148, .7); border-width: 1.6px 1.6px 0 0; transform: rotate(45deg); }
+#kw-path button { min-height: 44px; min-width: 44px; padding: 0 9px; border: 0; background: none; color: #e6d3b0; font-size: 14.5px; text-shadow: 0 1px 6px #000; max-width: 170px; overflow: hidden; text-overflow: ellipsis; } #kw-path [aria-current] { color: var(--p-cream); font-weight: 500; }
+body[data-kw="all"] .kw-top { background: linear-gradient(rgba(16, 9, 5, .97) 62%, rgba(16, 9, 5, 0)); padding-bottom: 14px; } body[data-kw="all"] .kw-foot { background: linear-gradient(rgba(16, 9, 5, 0), rgba(16, 9, 5, .95) 34%); }
+#kw-path li:only-child { visibility: hidden; } body[data-kw="all"] #kw-path { visibility: hidden; }
+#kw-hint { position: fixed; z-index: 2; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); margin: 0; text-align: center; font-size: 14.5px; color: #eadbbd; text-shadow: 0 1px 8px #000, 0 0 3px #000; pointer-events: none; transition: opacity .3s; } #kw-hint.off { opacity: 0; }
+.kw-foot { position: fixed; z-index: 3; inset: auto 0 0; display: flex; justify-content: center; align-items: center; gap: 6px; padding: 26px 12px calc(env(safe-area-inset-bottom, 0px) + 14px); background: linear-gradient(rgba(16, 9, 5, 0), rgba(16, 9, 5, .72) 42%, rgba(16, 9, 5, .92)); pointer-events: none; } .kw-foot > * { pointer-events: auto; }
+#kw .kw-main { flex: 0 1 auto; min-height: 50px; padding: 0 22px; border: 0; border-radius: 25px; background: linear-gradient(#f7dda4, #dfb365); color: #1a1206; font-weight: 600; font-size: 16px; box-shadow: 0 10px 26px -10px #000, inset 0 1px 0 #fff3d2; } #kw .kw-main:active { transform: translateY(1px); }
+#kw .kw-foot .kw-b { padding: 0 14px; flex: none; } #kw .kw-b:disabled { opacity: .7; }
+.kw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#kw-find { position: fixed; z-index: 20; inset: 0; display: flex; flex-direction: column; background: #150e09; } #kw-find header { display: flex; gap: 4px; align-items: center; width: 100%; max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 10px) 8px 10px 16px; }
+#kw-find input { flex: 1; min-width: 0; min-height: 48px; padding: 0 16px; border: 1px solid var(--p-rim-2); border-radius: 24px; background: #0d0805; color: var(--p-cream); font: 400 17px Outfit, system-ui, sans-serif; } #kw-find input::placeholder { color: #b7a98c; }
+#kw-find ul { flex: 1; overflow-y: auto; overscroll-behavior: contain; width: 100%; max-width: 640px; margin: 0 auto; padding: 0 8px 40px; list-style: none; } #kw-find li p { padding: 12px; color: var(--p-soft); }
+#kw-find li button { width: 100%; min-height: 72px; display: flex; align-items: center; gap: 14px; padding: 6px 8px; border: 0; border-radius: 14px; background: none; text-align: left; } #kw-find li button:active, #kw-find li button:hover { background: rgba(244, 212, 148, .08); }
+#kw-find .kf-pic { flex: none; width: 58px; height: 58px; border-radius: 50%; overflow: hidden; } #kw-find .kf-pic > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+#kw-find b { display: block; font: 400 18px/1.25 var(--p-serif); color: var(--p-cream); } #kw-find small { display: block; font-size: 14px; line-height: 1.35; color: var(--p-soft); } #kw-find i { display: block; font-style: normal; }
+@media (min-width: 760px) { .kw-top h1 { font-size: 22px; } #kw .kw-b { font-size: 16px; } .kw-foot { gap: 14px; } }
+@media (prefers-reduced-motion: no-preference) { #kw-find { animation: kw-in .22s ease; } @keyframes kw-in { from { opacity: 0; transform: translateY(10px); } } }

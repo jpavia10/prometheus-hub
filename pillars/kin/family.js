@@ -47,9 +47,9 @@
   function years(id) { const s = span(id); if (s.living) return ""; return s.born && s.died ? `${yr(s.born)} to ${yr(s.died)}` : s.born ? `Born ${yr(s.born)}` : s.died ? `Died ${yr(s.died)}` : ""; }
 
   /* ---------- pictures ---------- */
-  const DOCS = "lineage/docs/", remote = (i) => i.src === "S-wave5-gemini" && !!i.drive;
-  const pic = (img, base) => ({ thumb: `${base || ""}${DOCS}t/${img}.webp`, full: `${base || ""}${DOCS}${img}.webp` });
-  const face = (id, base) => (FACE[id] ? pic(FACE[id].face, base).full : null);
+  const DOCS = (root.KIN_BASE || "") + "lineage/docs/", remote = (i) => i.src === "S-wave5-gemini" && !!i.drive;
+  const pic = (img) => ({ thumb: `${DOCS}t/${img}.webp`, full: `${DOCS}${img}.webp` });
+  const face = (id) => (FACE[id] ? pic(FACE[id].face).full : null);
   /* the pictures a person is in: people first, then their stones; the places and maps filed beside them are kept apart */
   function photos(id) { const l = (PIC[id] || []).filter((i) => i.ch !== "places" && !remote(i) && (i.kind === "photo" || i.kind === "stone") && !/^ctx-/.test(i.img)); const m = FACE[id]; if (m && !m.album && !l.some((i) => i.img === m.img)) l.push({ id: m.id, img: m.img, cap: m.caption, when: m.when || (/\babout (\d{4})/.exec(m.caption) || [""])[0], y: m.year || +(/\d{4}/.exec(m.caption) || [0])[0], kind: "photo", ppl: [id], src: m.src }); return l.sort((a, b) => (a.kind === "stone") - (b.kind === "stone") || a.y - b.y); }
   const around = (id) => (PIC[id] || []).filter((i) => !remote(i) && (i.ch === "places" || /^ctx-/.test(i.img)));
