@@ -71,11 +71,18 @@ function detail(h, fmt, go, threads, thread) {
 }
 
 function list(h, fmt, go, threads) {
+  if (!threads || !threads.length) {
+    return [
+      h("div.ath-pagehead", null,
+        h("h2", null, "Threads"),
+        h("p.ath-thread-lede", null, "No entries yet.")),
+    ];
+  }
   const counts = verifiedCount(threads);
   return [
     h("div.ath-pagehead", null,
       h("h2", null, "Threads"),
-      h("p.ath-thread-lede", null, "Twelve ideas kept whole: the spark, everything it became, and the tension it still carries. Words are shown as quotation only where the record verifies them; the rest is labelled paraphrase. Dates are Pacific; excerpts are marked; the December 2026 voice quotations are single-transcription grade."),
+      h("p.ath-thread-lede", null, `${threads.length} ${threads.length === 1 ? "idea" : "ideas"} kept whole: the spark, everything it became, and the tension it still carries. Words are shown as quotation only where the record verifies them; the rest is labelled paraphrase. Dates are Pacific; excerpts are marked; the December 2026 voice quotations are single-transcription grade.`),
       h("p.ath-folio", null,
         h("span", null, h("b", null, String(threads.length)), " threads"),
         h("span", null, h("b", null, String(counts.verified)), " verified quotations"),
