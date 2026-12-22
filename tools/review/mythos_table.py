@@ -45,7 +45,7 @@ def review(b,root,fixture,w,h):
         q.locator('#story').select_option(value)
         scene(phase,wx)
         assert q.evaluate('document.activeElement.id')=='options'
-    q.locator('#objects button').nth(1).click()
+    q.locator('#objects button',has_text='Call rain').click()
     scene('night','rain')
     for name in ('table-engine.js','table-stage.js'):
         q.add_script_tag(path=str(fixture/name))

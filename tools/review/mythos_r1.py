@@ -153,6 +153,8 @@ def run(base, out, before_base=None):
             p2.fill("#lt-action", "fact: Another tab was here"); p2.get_by_role("button", name="Preview", exact=True).click(); p2.click(".lt-confirm")
             # the save is asynchronous (lock, then ledger claim, then write): wait for it to land before closing the tab
             p2.wait_for_function(f"JSON.parse(localStorage.getItem('prometheus.mythos.worlds')).worlds[0].rev > {before_other}", timeout=10000)
+            # the write lands a moment before that tab refreshes its own copy; read it once it has (21 Dec 2026: seen on main too, 1 run in 20)
+            p2.wait_for_function(f"window.MYTHOS_TABLE.world.rev > {before_other}", timeout=10000)
             other = W(p2); p2.close()
             p.wait_for_function("(() => { const a = document.querySelector('.lt-alert'); return !!a && /another tab/i.test(a.innerText); })()", timeout=10000)
             wa = W()
@@ -214,6 +216,8 @@ def run(base, out, before_base=None):
             # phone: the world sheet; desk: the inspector beside the story
             if name == "phone":
                 p.evaluate("scrollTo(0, 0)"); p.get_by_role("button", name="World", exact=True).click(); p.wait_for_timeout(450)
+                # software drawing runs near 10 frames a second and the slide can outlast 450 ms: wait until the sheet has stopped moving, then measure
+                p.evaluate("""async () => { const s = document.querySelector('.lt-inspect'); let last = null, still = 0; for (let i = 0; i < 40 && still < 3; i++) { const t = Math.round(s.getBoundingClientRect().top); still = t === last ? still + 1 : 0; last = t; await new Promise((r) => setTimeout(r, 60)); } }""")
                 r["sheet_open"] = p.evaluate("(() => { const s = document.querySelector('.lt-inspect').getBoundingClientRect(); return s.top >= 0 && s.bottom <= innerHeight + 1 && s.left >= 0 && s.right <= innerWidth + 1; })()")
                 p.screenshot(path=f"{out}/{name}-5-world-sheet.png")
                 r["sheet_clipped"] = p.evaluate("""(() => { const s = document.querySelector('.lt-inspect'); const bad = []; let n = 0;

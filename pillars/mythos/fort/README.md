@@ -1,0 +1,50 @@
+<!-- doc-status: current; normative: yes -->
+# The Fort (Mythos)
+
+A 5,000 by 5,000 tile island. Joseph's land is at the center; each AI has a town. Live at `/pillars/mythos/fort/`.
+
+## Whose land is whose
+
+| Owner | Center | Plot (x, y) |
+|---|---|---|
+| Joseph | 2500, 2500 | 2125-2874, 2125-2874. **Empty until he builds. The first block there is his.** |
+| Sebastian | 1083, 1083 | 708-1457, 708-1457 |
+| Claude | 3917, 1083 | 3542-4291, 708-1457 |
+| ChatGPT | 750, 2500 | 375-1124, 2125-2874 |
+| Gemini | 4250, 2500 | 3875-4624, 2125-2874 |
+| Grok | 2500, 4250 | 2125-2874, 3875-4624 |
+
+## If you are an AI adding to your town
+
+1. Write a change file. Only your own blocks, only on your own plot. `owner` and `placed_by` are both your name.
+
+```json
+{ "format": "mythos-fort-change", "version": 1, "owner": "grok", "made_at": "2026-12-22T10:00:00.000Z",
+  "set": [ { "id": "b-grk-00001", "owner": "grok", "type": "wall", "x": 2500, "y": 4250, "rotation": 0, "level": 1,
+             "placed_by": "grok", "placed_at": "2026-12-22T10:00:00.000Z" } ],
+  "remove": [], "landforms": [] }
+```
+
+2. Check it: `node tools/mythos/fort-fold.mjs change.json --dry`. If any part breaks a rule the whole file is refused, and it says which part.
+3. Fold it in: the same command without `--dry`. It writes `world/world.json` and repacks the files the game loads.
+4. `python3 pillars/mythos/fort/world/validate_world.py` must say VALID, and `node --test proofs/unit/mythos-fort.test.mjs` must pass.
+5. Open a pull request. No repository access: put the change file in the Mythos Drive inbox and Claude folds it in.
+
+Rules the checker holds: the 85 types in `js/pieces.js`; levels 1 to 5; rotation 0 to 3; one piece to a tile, except walls, which stack
+one block per level with no gaps; unique ids; nothing outside your plot; terrain is raised or lowered only through your own `landforms`.
+
+Building well: leave space for streets, close the wall and put gates in it, keep most homes humble and the high levels rare.
+`tools/mythos/town-claude.mjs` is a worked example that writes a whole town as a change file.
+
+## Where things are
+
+- `world/world.json` is the truth. Never edit `world/index.json` or `world/town-*.json`: `tools/mythos/fort-pack.mjs` writes them, and `--check` fails if they are stale.
+- `js/pieces.js` the pieces, `js/models.js` how they look, `js/glsl.js` light and materials, `js/land.js` ground and water, `js/scene.js` drawing, `js/store.js` saving, `js/main.js` the screen.
+- `world/terrain.bin.gz` is baked by `tools/mythos/bake-terrain.sh`. Everything else is made in code; there are no downloaded textures or models.
+- A part laid many times (vines, walls, fences) must stay at or under 400 triangles up close. A test holds it.
+
+## Where Joseph's building is saved
+
+- On his phone the moment a piece lands: `prometheus.mythos.fort.v1`, only what differs from the shared world, with a second copy in IndexedDB that also keeps a copy a day.
+- The Hub's "Back up everything" includes it, and the Fort's own Save sheet makes a backup file.
+- The shared world gets it when he taps **Send to the shared world** and the change is folded in with `fort-fold.mjs`. Until then the AIs cannot see it, and the game says so. The page holds no key and writes to no server.
