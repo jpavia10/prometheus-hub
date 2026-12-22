@@ -4,8 +4,8 @@
   "name": "Kin",
   "state": "live",
   "route": "pillars/kin/",
-  "mission": "Family logistics in one view: who has the kids, what is dated, what other pillars already hold.",
-  "signature": "The fortnight ring: who has the kids each day, with every dated thing on its day.",
+  "mission": "The family in one place: their photographs, papers and stories, a page for each person, the tree, and a household planner kept on this phone.",
+  "signature": "A frosted kitchen window: wipe it and one of the family's own photographs is there behind the glass.",
   "owns": [
     "prometheus.kin.people",
     "prometheus.kin.schedule",
@@ -13,7 +13,12 @@
     "prometheus.kin.peopleSeedV1",
     "prometheus.kin.testimony",
     "prometheus.kin.searches",
-    "prometheus.kin.asked"
+    "prometheus.kin.asked",
+    "prometheus.kin.window",
+    "prometheus.kin.albumNotes",
+    "prometheus.kin.lineage",
+    "prometheus.kin.schoolCal",
+    "prometheus.kin.swapPackV1"
   ],
   "reads": [
     "prometheus.records.docs",

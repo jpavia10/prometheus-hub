@@ -94,7 +94,7 @@
 /* ——— from the other pillars ——— */
 #k-other .kv b { font-size: 15.5px; }
 
-/* ——— Wave 1 (d138): Sovereign Dynasty Observatory & Household Bento ——— */
+/* ——— find someone, and the household planner ——— */
 body[data-pillar="kin"] {
   --kin-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --kin-gold: #e7c27a;

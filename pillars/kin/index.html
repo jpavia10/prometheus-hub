@@ -5,36 +5,40 @@
   <meta name="color-scheme" content="dark">
   <style>html,body{background:#05070e}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Kin</title>
-  <meta name="description" content="Kin, a pillar of Prometheus.">
+  <title>Kin · The family</title>
+  <meta name="description" content="Kin, a pillar of Prometheus Hub: the family's photographs, papers and stories, its tree and its days, with a household planner kept on this phone.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#05070e">
+  <meta name="theme-color" content="#09131b">
   <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
   <link rel="preload" href="../../deck/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../art/worlds/world_kin.webp" as="image">
   <link rel="stylesheet" href="../../kit/prometheus.css">
+  <link rel="stylesheet" href="../../kit/place.css">
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="lineage/lineage.css">
   <link rel="stylesheet" href="workspaces.css">
+  <link rel="stylesheet" href="room.css">
 </head>
-<body data-pillar="kin">
-  <canvas id="field" aria-hidden="true"></canvas>
+<body data-pillar="kin" data-place data-focus="0.36" data-band="0.44">
   <div class="veil" aria-hidden="true"></div>
   <div class="shell">
     <header class="bar">
       <span class="mark" aria-hidden="true"></span>
-      <span class="name">Kin</span>
+      <span class="name">Kin · The family</span>
       <span class="spacer"></span>
       <a class="back" href="../../">Prometheus</a>
     </header>
     <section class="hero">
-      <p class="kicker">Kin · the family, kept straight</p>
-      <h1><span class="kin-origin">The Hall of <em>Lineage</em></span><span class="kin-today">Around the <em>family table</em></span></h1>
-      <p class="lede"><span class="kin-origin">Follow a branch into its stories. Open a name to inspect sources, conflicting accounts and questions that remain.</span><span class="kin-today">Plan the next fortnight and keep school dates, trips and household contacts close.</span></p>
+      <p class="kicker">Kin · the family</p>
+      <h1>Someone's at the window.<br>Wipe the frost.</h1>
+      <p class="lede">Your family is here: their photographs, their papers and what is known of their lives. Wipe the window to see who has come, tap a face to open that life, or tap the calendar for this month's days. What you add stays on this phone.</p>
     </section>
-    <!-- Mixed stage intentionally suspended: household and lineage must remain separate. Source retained for review. -->
-    <nav id="kin-workspaces" aria-label="Kin workspaces"><div class="kin-switch"><button type="button" data-mode="household" aria-pressed="false">Household</button><button type="button" data-mode="lineage" aria-pressed="false">Lineage research</button><button type="button" data-mode="other" aria-pressed="false">Other tools</button></div><p class="sub" data-mode-description>Lineage, sources and research. Household scheduling remains separate.</p></nav>
+    <section class="pk-stage" data-stage-slot aria-hidden="true"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <section class="place-now" data-place-now aria-label="Next"></section>
+    <section class="place-shelves" data-place-shelves aria-label="The shelves"></section>
+    <nav id="kin-workspaces" aria-label="Kin workspaces"><div class="kin-switch"><button type="button" data-mode="household" aria-pressed="false">Household planner</button><button type="button" data-mode="lineage" aria-pressed="false">Family records</button><button type="button" data-mode="other" aria-pressed="false">Other tools</button></div><p class="sub" data-mode-description>The family tree, its sources and what is still open.</p></nav>
     <main id="app"></main>
     <footer class="foot">
       <span>Your entries stay in this browser. Export to keep a copy.</span>
@@ -45,6 +49,18 @@
   </div>
   <script src="../../kit/kit.js"></script>
   <script src="../../kit/bus.js"></script>
+  <script src="../../kit/stage.js"></script>
+  <script src="../../kit/place.js"></script>
+  <script src="lineage/data.js"></script>
+  <script src="lineage/album.js"></script>
+  <script src="lineage/stories.js"></script>
+  <script src="lineage/kinship.js"></script>
+  <script src="family.js"></script>
+  <script src="room.js"></script>
+  <script src="pages.js"></script>
+  <script src="scene.js"></script>
+  <!-- The room is ready here. Below: the desk (the household planner and the family records), as it was. stage.js, the old picture that
+       mixed the two, is kept in the repository and not loaded. -->
   <script src="../../kit/records.js"></script>
   <script src="../../kit/links.js"></script>
   <script src="people-seed.js"></script>
@@ -53,13 +69,8 @@
   <script src="../odyssey/globe.js"></script>
   <script src="../athenaeum/data/world-history.js"></script>
   <script src="../../kit/history.js"></script>
-  <script src="lineage/data.js"></script>
-  <script src="lineage/album.js"></script>
-  <script src="lineage/stories.js"></script>
-  <script src="lineage/kinship.js"></script>
   <script src="lineage/lineage.js"></script>
   <script src="kin-observatory.js"></script>
-  <!-- Mixed stage.js is retained but not initialized on the workspace route. -->
   <script src="../../kit/refs.js"></script>
   <script src="research-r11.js"></script>
   <script src="research-r9.js"></script>

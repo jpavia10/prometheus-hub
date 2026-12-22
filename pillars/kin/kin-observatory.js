@@ -1,8 +1,5 @@
-/* Kin · Sovereign Dynasty Observatory & Archive Command Deck (Build d138).
-   Replaces generic bars with an heirloom museum-grade interactive deck directly above the tabs:
-   1. Instant Dynasty Omnisearch (searches all 177 relatives, 111 life events, 51 places & 104 sources with live portrait cards)
-   2. Surname House Filter & Featured Ancestor Spotlight (faces, kinship badge, birth/death span, 1-tap Dossier, 3D Tree & Album links)
-   3. Synthesized Warm Chamber Score ("♪ Chamber Score" — gentle WebAudio felt-piano & cello harmonic pad in D major / B minor) */
+/* Kin · Find someone: search everyone in the tree by name, place, year or what is recorded about them, and by family name; a card opens
+   that person. "Quiet music" is a few soft chords made on the device, off until asked for. */
 (function () {
   "use strict";
   if (typeof document === "undefined" || document.documentElement.classList.contains("is-embed")) return;
@@ -38,7 +35,7 @@
         if (yrs.length) by = "fl. " + yrs[0];
       }
     }
-    if (!by && !dy) return p.living ? "Living generation" : "Archival branch";
+    if (!by && !dy) return "";
     if (String(by).startsWith("fl.")) return by;
     return `${by || "?"} – ${dy || (p.living ? "living" : "?")}`;
   };
@@ -61,7 +58,7 @@
   }
   const HOUSES = ["All Houses", ...[...houseMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 7).map(([k]) => k)];
 
-  /* Curated Spotlight Roster (faces & richly documented ancestors first) */
+  /* who shows before anything is typed: those with a face or many records */
   const FEATURED_IDS = [
     "P-joseph", "P-glenda", "P-peterc", "P-billc", "P-marytt",
     "P-ada", "P-chester", "P-della", "P-charles", "P-laurie", "P-francis", "P-callie"
@@ -70,7 +67,7 @@
   let curHouse = "All Houses";
   let query = "";
 
-  /* Procedural Warm Chamber Music Box / Cello Score (WebAudio, zero external asset bloat) */
+  /* a few soft chords, made on the device */
   let ac = null, scoreTimer = 0, scoreStep = 0;
   const CHORDS = [
     [146.83, 220.00, 293.66, 369.99, 440.00], // Dmaj7
@@ -102,27 +99,24 @@
 
   const sec = document.createElement("section");
   sec.className = "kin-obs glass";
-  sec.setAttribute("aria-label", "Dynasty Observatory and Instant Relative Search");
+  sec.setAttribute("aria-label", "Find someone in the family");
   sec.innerHTML = `
     <div class="ko-top">
-      <div class="ko-brand">
-        <p class="ko-kicker">Sovereign Dynasty Observatory · 1613 – 2026</p>
-        <h3 class="ko-heading">Four centuries of bloodline, <em>cited to the record.</em></h3>
-      </div>
+      <div class="ko-brand"><h2 class="ko-heading">Find someone</h2></div>
       <div class="ko-actions">
-        <button type="button" class="ko-score-btn" id="ko-score-btn" aria-pressed="false" title="Ambient felt-piano & cello chamber score">♪ Chamber Score</button>
-        <a class="ko-pill-link" href="tree/">◈ 3D Tree</a>
-        <a class="ko-pill-link" href="album/">✦ Album (${(L.album && L.album.items ? L.album.items.length : 144)})</a>
+        <button type="button" class="ko-score-btn" id="ko-score-btn" aria-pressed="false" title="Quiet piano and strings while you read">♪ Quiet music</button>
+        <a class="ko-pill-link" href="tree/">The tree</a>
+        <a class="ko-pill-link" href="album/">The album</a>
       </div>
     </div>
     <div class="ko-search-bar">
       <div class="ko-search-wrap">
         <span class="ko-search-ic" aria-hidden="true">⌕</span>
-        <input type="search" id="ko-q" class="ko-input" placeholder="Search ${L.people.length} relatives, surnames, places (Lithuania, Detroit, Tennessee, WWI)…" aria-label="Search relatives, places, and life events" autocomplete="off">
-        <span class="ko-count" id="ko-count">${L.people.length} kin</span>
+        <input type="search" id="ko-q" class="ko-input" placeholder="A name, a place or a year" aria-label="Find a relative by name, place or year" autocomplete="off">
+        <span class="ko-count" id="ko-count">${L.people.length} people</span>
       </div>
-      <div class="ko-houses" id="ko-houses" role="tablist" aria-label="Filter by ancestral house">
-        ${HOUSES.map((h, i) => `<button type="button" role="tab" class="ko-house${i === 0 ? " on" : ""}" data-house="${esc(h)}" aria-selected="${i === 0}">${esc(h)}${h !== "All Houses" ? ` <i>${houseMap.get(h)}</i>` : ""}</button>`).join("")}
+      <div class="ko-houses" id="ko-houses" role="tablist" aria-label="By family name">
+        ${HOUSES.map((h, i) => `<button type="button" role="tab" class="ko-house${i === 0 ? " on" : ""}" data-house="${esc(h)}" aria-selected="${i === 0}">${esc(i === 0 ? "Everyone" : h)}${h !== "All Houses" ? ` <i>${houseMap.get(h)}</i>` : ""}</button>`).join("")}
       </div>
     </div>
     <div class="ko-cards" id="ko-cards" role="list"></div>
@@ -158,47 +152,30 @@
 
   function renderCards() {
     const { total, shown } = matchingPeople();
-    countEl.textContent = query || curHouse !== "All Houses" ? `${total} match${total === 1 ? "" : "es"}` : `${L.people.length} kin`;
+    countEl.textContent = query || curHouse !== "All Houses" ? `${total} ${total === 1 ? "person" : "people"}` : `${L.people.length} people`;
     if (!shown.length) {
-      cardsEl.innerHTML = `<div class="ko-empty">No relative matched <b>${esc(query)}</b> in ${esc(curHouse)}. Try a surname, year, or place like <i>Detroit</i> or <i>Tennessee</i>.</div>`;
+      cardsEl.innerHTML = `<div class="ko-empty">No one found for <b>${esc(query)}</b>. Try a family name, a year, or a place like Detroit or Tennessee.</div>`;
       return;
     }
+    const F = window.KINFAM;
     cardsEl.innerHTML = shown.map((p) => {
-      const fc = FACE[p.id];
-      const rel = p.id === L.root ? "Root · You" : (K ? (K.rel(p.id, { side: true }) || "").replace(/^Your /, "") : p.status);
-      const place = homePlaceOf(p);
-      const evCount = (L.events || []).filter((e) => (e.who || []).includes(p.id)).length;
-      const phCount = photoCountOf(p.id);
-      const badgeParts = [];
-      if (evCount) badgeParts.push(`${evCount} record${evCount === 1 ? "" : "s"}`);
-      if (phCount) badgeParts.push(`${phCount} photo${phCount === 1 ? "" : "s"}`);
-      badgeParts.push(p.status);
-      const avatar = fc
-        ? `<img class="ko-face" src="${DOCS}t/${fc}.webp" alt="" loading="lazy" decoding="async">`
-        : `<span class="ko-monogram st-${esc(p.status)}">${esc(initials(fullName(p)))}</span>`;
+      const fc = FACE[p.id], rel = F ? F.rel(p.id) : K ? K.rel(p.id, { side: true }) : "", when = F ? F.years(p.id) : spanOf(p), place = homePlaceOf(p), ph = F ? F.photos(p.id).length : photoCountOf(p.id), pp = F ? F.papers(p.id).length : 0;
+      const has = [ph ? `${ph} picture${ph === 1 ? "" : "s"}` : "", pp ? `${pp} paper${pp === 1 ? "" : "s"}` : ""].filter(Boolean).join(", ");
       return `<article class="ko-card st-${esc(p.status)}" role="listitem">
-        <button type="button" class="ko-card-main" data-go="${esc(p.id)}">
-          ${avatar}
-          <span class="ko-meta">
-            <span class="ko-rel">${esc(rel || p.status)}</span>
-            <b class="ko-name">${esc(fullName(p))}</b>
-            <span class="ko-sub">${esc(spanOf(p))}${place ? " · " + esc(place.split(",")[0]) : ""}</span>
-          </span>
+        <button type="button" class="ko-card-main" data-person="${esc(p.id)}">
+          ${fc ? `<img class="ko-face" src="${DOCS}${fc}.webp" alt="" loading="lazy" decoding="async">` : `<span class="ko-face ko-locket" data-locket="${esc(p.id)}"></span>`}
+          <span class="ko-meta"><b class="ko-name">${esc(fullName(p))}</b><span class="ko-rel">${esc(rel)}</span><span class="ko-sub">${esc([when, place.split(",")[0]].filter(Boolean).join(" · "))}</span></span>
         </button>
-        <div class="ko-card-foot">
-          <span class="ko-ev-pill">${esc(badgeParts.join(" · "))}</span>
-          <span class="ko-card-links">
-            <button type="button" class="ko-mini-btn" data-tree-jump="${esc(p.id)}" title="Center on 2D tree">Tree</button>
-            <a class="ko-mini-btn" href="tree/#${esc(p.id)}" title="Fly to in 3D tree">3D ↗</a>
-          </span>
-        </div>
+        <div class="ko-card-foot"><span class="ko-ev-pill">${esc(has)}</span><span class="ko-card-links"><button type="button" class="ko-mini-btn" data-tree-jump="${esc(p.id)}">In the tree</button></span></div>
       </article>`;
     }).join("");
   }
 
+  const lockets = () => { if (window.KINPAGES) for (const el of cardsEl.querySelectorAll("[data-locket]")) if (!el.firstChild) el.append(window.KINPAGES.locket(el.dataset.locket, 160)); };
+  new MutationObserver(lockets).observe(cardsEl, { childList: true });
   /* Mount synchronously before first paint -> 0.000 CLS! */
   renderCards();
-  app.insertBefore(sec, app.firstChild);
+  app.insertBefore(sec, app.firstChild); lockets();
 
   qInput.addEventListener("input", () => {
     query = qInput.value.trim();
@@ -219,6 +196,7 @@
   });
 
   sec.addEventListener("click", (e) => {
+    const who = e.target.closest("[data-person]"); if (who && window.KINPAGES) { window.KINPAGES.person(who.dataset.person); return; }
     const jump = e.target.closest("[data-tree-jump]");
     if (jump && window.KIN_LINEAGE_UI) {
       e.stopPropagation();
@@ -236,12 +214,12 @@
       clearInterval(scoreTimer); scoreTimer = 0;
       scoreBtn.classList.remove("on");
       scoreBtn.setAttribute("aria-pressed", "false");
-      scoreBtn.textContent = "♪ Chamber Score";
+      scoreBtn.textContent = "♪ Quiet music";
       return;
     }
     scoreBtn.classList.add("on");
     scoreBtn.setAttribute("aria-pressed", "true");
-    scoreBtn.textContent = "■ Score Playing";
+    scoreBtn.textContent = "Stop the music";
     scoreStep = 0;
     playFeltChord(CHORDS[0]);
     scoreTimer = setInterval(() => {

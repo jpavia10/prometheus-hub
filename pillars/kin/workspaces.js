@@ -26,7 +26,7 @@ function sync(){
   if(btn.hidden===available)btn.hidden=!available;
  }
  const desc=nav.querySelector("[data-mode-description]");
- const value=mode==="household"?"Household plans and dates. Family research remains in its own workspace.":mode==="lineage"?"Lineage, sources and research. Household scheduling remains separate.":"Other existing tools.";
+ const value=mode==="household"?"The next two weeks, your dates and the people at home. All of it stays on this phone.":mode==="lineage"?"The family tree, its sources and what is still open.":"Everything else that was here.";
  if(desc&&desc.textContent!==value)desc.textContent=value;
 }
 function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(sync);}}
