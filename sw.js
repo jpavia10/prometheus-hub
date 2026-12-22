@@ -108,7 +108,7 @@ var SHELL = [
   "./pillars/kin/lineage/album-blog.js", "./pillars/atlas/pay.js", "./pillars/aegis/cover.js", "./pillars/quartermaster/calc.js", "./pillars/quartermaster/request-inbox.js", "./pillars/quartermaster/stock-writer.mjs", "./pillars/quartermaster/receipt-contract.mjs", "./pillars/quartermaster/stock-register.mjs", "./pillars/garage/lights-ref.js", "./pillars/hearth/deck-ref.js", "./pillars/bastion/evac-ref.js", "./pillars/bastion/routes.js", "./pillars/privacy/s24-ref.js", "./pillars/athenaeum/vault.js", "./pillars/athenaeum/ideas-seed.js", "./pillars/athenaeum/history-seed.js",
   "./pillars/odyssey/odyssey-data.js", "./pillars/odyssey/basemap.js", "./pillars/odyssey/photos.js", "./pillars/odyssey/us-photo-places.js", "./pillars/odyssey/odyssey-extra.js", "./pillars/odyssey/globe.js", "./pillars/polis/kern-rules.js", "./pillars/continuity/legacy-policies.js", "./pillars/hearth/permits.js", "./pillars/hearth/house3d.js", "./pillars/hearth/js/three-global.js", "./pillars/hearth/js/config.js", "./pillars/hearth/js/materials.js", "./pillars/hearth/js/geometry-exterior.js", "./pillars/hearth/js/geometry-interior.js", "./pillars/hearth/js/overlays.js", "./pillars/hearth/js/camera.js", "./pillars/hearth/js/viewer3d.js", "./pillars/hearth/data/house-config.json", "./pillars/argus/corpus-data.js", "./pillars/observatory/subjects-seed.js",
   "./pillars/athenaeum/question-desk.css", "./pillars/athenaeum/js/question-desk.mjs", "./pillars/athenaeum/js/editor.mjs", "./pillars/athenaeum/lab/astra/paths.mjs", "./pillars/athenaeum/lab/astra/weave.mjs",
-  "./pillars/athenaeum/js/app.js", "./pillars/athenaeum/js/sky.js", "./pillars/athenaeum/js/model.js", "./pillars/athenaeum/js/library.js", "./pillars/athenaeum/js/knowledge-api.mjs", "./pillars/athenaeum/js/knowledge.mjs", "./pillars/athenaeum/js/knowledge-inquiries.mjs", "./pillars/athenaeum/data/inquiries-v1.mjs", "./pillars/athenaeum/data/inquiries-v2.mjs", "./pillars/athenaeum/data/inquiries-v3.mjs", "./kit/knowledge-context.mjs", "./pillars/athenaeum/data/ideas-curated.js", "./pillars/athenaeum/data/ideas-realworld.js", "./pillars/athenaeum/data/cause-event-consequence.json", "./pillars/athenaeum/js/threads.mjs", "./pillars/athenaeum/data/threads.json",
+  "./pillars/athenaeum/js/app.js", "./pillars/athenaeum/js/room.mjs", "./pillars/athenaeum/js/painted-sky.mjs", "./pillars/athenaeum/room.css", "./pillars/athenaeum/js/sky.js", "./pillars/athenaeum/js/model.js", "./pillars/athenaeum/js/library.js", "./pillars/athenaeum/js/knowledge-api.mjs", "./pillars/athenaeum/js/knowledge.mjs", "./pillars/athenaeum/js/knowledge-inquiries.mjs", "./pillars/athenaeum/data/inquiries-v1.mjs", "./pillars/athenaeum/data/inquiries-v2.mjs", "./pillars/athenaeum/data/inquiries-v3.mjs", "./kit/knowledge-context.mjs", "./pillars/athenaeum/data/ideas-curated.js", "./pillars/athenaeum/data/ideas-realworld.js", "./pillars/athenaeum/data/cause-event-consequence.json", "./pillars/athenaeum/js/threads.mjs", "./pillars/athenaeum/data/threads.json",
   "./pillars/kin/lineage/data.js", "./pillars/kin/lineage/album.js", "./pillars/kin/lineage/stories.js", "./pillars/kin/lineage/kinship.js", "./pillars/kin/lineage/lineage.js", "./pillars/kin/kin-observatory.js",
   "./pillars/kin/album/", "./pillars/kin/album/index.html", "./pillars/kin/album/album.css", "./pillars/kin/album/app.js", "./pillars/kin/album/catalog.js", "./kit/history.js", "./pillars/athenaeum/data/world-history.js", "./pillars/kin/lineage/lineage.css", "./kit/vendor/three/build/three.module.min.js",
   "./pillars/kin/tree/", "./pillars/kin/tree/index.html", "./pillars/kin/tree/tree.css", "./pillars/kin/tree/main.js", "./pillars/kin/tree/core.js", "./pillars/kin/tree/gfx.js", "./pillars/kin/tree/globe.js", "./pillars/kin/tree/poster.webp",
@@ -123,9 +123,11 @@ var SHELL = [
   "./pillars/aether/research-r7.js",
   "./pillars/aether/stations-data.js",
   "./pillars/aether/sun.js",
+  "./pillars/aether/room.js",
   "./pillars/apollo/exercises.js",
   "./pillars/apollo/foods.js",
   "./pillars/apollo/lookup.js",
+  "./pillars/apollo/room.js",
   "./pillars/apollo/manifest.webmanifest",
   "./pillars/apollo/research-r6.js",
   "./pillars/apollo/research-r7.js",
@@ -227,6 +229,7 @@ var SHELL = [
   "./pillars/records/tax-forms-2026.js",
   "./pillars/records/tax-forms-view.js",
   "./pillars/selling/calc.js",
+  "./pillars/selling/room.js",
   "./pillars/selling/pipeline-data.js",
   "./pillars/selling/research-r6.js"
 ]).concat([

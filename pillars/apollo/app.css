@@ -86,3 +86,10 @@
   .fd-kcal { font-size: 25px; }
   .ex-grid { grid-template-columns: 1fr; }
 }
+
+/* The room (22 Dec 2026, docs/architecture/PLACE.md): every label at 13 px or more in plain case; controls at least 44 px; the rings
+   sit with the tools. */
+body[data-place] :is(.ap-plate-h, .ap-comp b, .fd-portion, .fd-kcal small, .ex-group, .ex-met, .ex-eq, .ex-kcal small, .bio-gh td, .stat-k) { font-size: 13px; letter-spacing: .02em; text-transform: none; }
+body[data-place] :is(.btn.small, .btn.quiet) { min-height: 44px; }
+.a-rings-frame canvas { display: block; width: 100%; height: 340px; border-radius: 14px; background: radial-gradient(ellipse at 50% 45%, #2a2112, #0b0a08 72%); }
+@media (min-width: 860px) { .a-rings-frame canvas { height: 400px; } }
