@@ -1,4 +1,6 @@
 /* Daedalus · Workshop: device cards, a dossier with its facts, and a timeline of services. */
+body[data-place] { --place-h: clamp(420px, 60svh, 690px); } body[data-place] .shell::before { top: calc(var(--place-h) - 84px); }
+@media (min-width: 860px) { body[data-place] { --place-h: clamp(440px, 74svh, 900px); } }
 #app { scroll-margin-top: 84px; }
 .da-pane { display: grid; gap: 14px; margin-top: 14px; }
 .da-h { font-size: 1.05rem; margin: 0 0 8px; }

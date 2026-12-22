@@ -74,7 +74,7 @@ void main(){vec2 s=vec2(BOX.x+gl_FragCoord.x/KS,BOX.y+BOX.w-gl_FragCoord.y/KS);f
     addEventListener("scroll", () => { veil(); if (placed && at) { const q = at(placed.u, placed.v); cv.style.transform = `translate(${placed.x + q[0] - placed.ax}px,${placed.y + q[1] - placed.ay}px)`; } }, { passive: true });
     api.draw = function (g, S, vals, busy) {
       if (!api.ready || !window.PKWorld || !PKWorld.project || !PKWorld.state) return false;
-      const now = performance.now(); calm = busy ? 0 : calm + 1; at = S.at; if (cv.parentNode !== S.layer) S.layer.append(cv);
+      const now = performance.now(); calm = busy ? 0 : calm + 1; at = S.at; if (cv.parentNode !== S.layer) S.layer.append(cv); if (cv.style.display) cv.style.display = "";
       const size = innerWidth + "x" + innerHeight; if (size === was && !S.still && now - last < (busy ? 15 : 31)) return true; was = size; last = now;
       const [x0, y0, x1, y1] = o.region, c = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map((p) => S.at(p[0] / W, p[1] / H)), xs = c.map((p) => p[0]), ys = c.map((p) => p[1]);
       const X0 = Math.max(0, Math.floor(Math.min(...xs)) - 6), Y0 = Math.max(0, Math.floor(Math.min(...ys)) - 6), X1 = Math.min(S.w, Math.ceil(Math.max(...xs)) + 6), Y1 = Math.min(S.h, Math.ceil(Math.max(...ys)) + 6); if (X1 - X0 < 4 || Y1 - Y0 < 4) return true;
@@ -85,6 +85,8 @@ void main(){vec2 s=vec2(BOX.x+gl_FragCoord.x/KS,BOX.y+BOX.w-gl_FragCoord.y/KS);f
       for (const k in vals) { const x = vals[k], l = L(k); if (!l) continue; if (typeof x === "number") gl.uniform1f(l, x); else if (x.n) gl[`uniform${x.n}fv`](l, x.v); else gl[`uniform${x.length}fv`](l, x); }
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); return true;
     };
+    /* nothing moving: the layer is put away and costs nothing */
+    api.clearNow = () => { if (cv.style.display !== "none" && placed) cv.style.display = "none"; return true; };
     return api;
   }
   window.PAINT = { open, W, H };

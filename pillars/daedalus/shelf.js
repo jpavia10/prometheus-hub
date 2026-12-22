@@ -1,0 +1,1 @@
+(function () { "use strict"; const A = window.DAEDALUS; A.place = (scene) => PK.place({ scene, now: () => ({ kicker: "k", title: "Test", action: "Go", go() {} }), shelves: () => [], desk: { title: "Your devices", note: "" } }); })();
