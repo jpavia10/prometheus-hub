@@ -35,7 +35,7 @@ test('reveal opens closed details containing the destination record',()=>{
   const body={};const details={tagName:'DETAILS',nodeName:'DETAILS',open:false,hidden:false,parentElement:body};
   const node={parentElement:details,id:'target',isConnected:true,classList:{add(){},remove(){},contains(){return false;}},scrollIntoView(){}};
   const win={PK:{},addEventListener(){},removeEventListener(){}};
-  new Function('window','document','made','MutationObserver','setTimeout',excerpt('  if (window.PK) window.PK.reveal =','  function show(i, byHand)'))(
+  new Function('window','document','made','MutationObserver','setTimeout',excerpt('  var want = null;','  function show(i, byHand)'))(
     win,{body,querySelector:()=>null},null,function(){this.observe=()=>{};this.disconnect=()=>{};},()=>{});
   assert.equal(win.PK.reveal(node),true);assert.equal(details.open,true,'destination remains hidden in a closed details element');
 });
