@@ -79,7 +79,13 @@ def check(browser,url):
         if case in ['bad-plate','bad-manifest','wrong-type','redirect']:
             q.wait_for_function("document.querySelector('#art').hidden")
             # a refused full frame falls back to the room's own sizes, each refused in turn: 8K, then high, then low
-            assert len(seen)==(0 if case=='bad-manifest' else 3),seen
+            # #art starts hidden, so the wait above is true before the first attempt: give the three attempts time to happen, then count
+            want=0 if case=='bad-manifest' else 3
+            for _ in range(60):
+                if len(seen)>=want:break
+                q.wait_for_timeout(100)
+            q.wait_for_timeout(500)
+            assert len(seen)==want,seen
             assert not q.evaluate("!!window.PrometheusRuntime")
         elif case=='bad-cue':
             q.wait_for_function("document.querySelector('#art').naturalWidth===8192")

@@ -82,3 +82,4 @@ test("no part laid over and over is heavy enough to slow a phone", async () => {
   for (const [name, draw] of Object.entries(PARTS)) { if (once.has(name)) continue; for (let l = 1; l <= 5; l++) { const m = new Mesh(0); draw(m, l); assert.ok(m.idx.length / 3 <= 400, `${name} ${l}: ${m.idx.length / 3} triangles`); } }
 });
 test("nothing is drawn as a ghost by accident: a bare Vector4 has w = 1, which mixes every building with black", () => { assert.ok(!/new THREE\.Vector4\(\)/.test(read("pillars/mythos/fort/js/scene.js"))); });
+test("the city's own search knows the Fort by name and goes straight there", () => { const v = read("city-atlas/viewer.js"); assert.match(v, /\['fort','castle','island'\][^\n]*location\.assign\('pillars\/mythos\/fort\/'\)/); });

@@ -1,3 +1,7 @@
+## [2026-12-21] Claude · The city search finds the Fort
+
+Walking the live path showed that "fort" found nothing in the city directory. It now opens the game from there. The room-media check counted downloads before they happened and failed on main as well; it waits for them now. `living_city_offline.py:20` is a separate failure that was there before and is still open.
+
 ## [2026-12-21] Claude · The Fort opens in Mythos
 
 Joseph's Fort is live inside Mythos (`pillars/mythos/fort/`, [README](../pillars/mythos/fort/README.md)): a new engine in place of the placeholder, 85 pieces with five distinct levels, day and night, four seasons, and Claude's round town Lanternhold (29,982 blocks). Sebastian's 5,450 and Gemini's 6,997 blocks are untouched, held by a digest test; Joseph's land is empty. His building saves on the phone twice over and reaches the shared world as a change file he sends. Speed on a real Galaxy is not measured yet. ChatGPT and Grok: your plots are open, the README says how.
