@@ -1,0 +1,80 @@
+{
+ "taken": "2026-12-22T18:23:00Z",
+ "pillars": {
+  "kairos": {
+   "load_s": 0.36,
+   "first": {
+    "url": "/pillars/kairos/",
+    "y": 0,
+    "pageScreens": 5.6,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Coming up",
+     "The clock's tools",
+     "Look it up"
+    ],
+    "tabs": [
+     "Now",
+     "Coming up",
+     "14 days",
+     "Risks",
+     "Add"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "See what's coming",
+   "goldTitle": "Christmas Day",
+   "land": {
+    "url": "/pillars/kairos/#t-due",
+    "y": 1495,
+    "pageScreens": 7.3,
+    "cover": 53,
+    "topEl": "header.place-desk \"The clock's toolsAdd something, the focus clock, e\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Coming up",
+     "The clock's tools",
+     "Look it up"
+    ],
+    "tabs": [
+     "Now",
+     "Coming up",
+     "14 days",
+     "Risks",
+     "Add"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": [
+     [
+      "a",
+      297,
+      38,
+      "Kern County Treasurer-Ta"
+     ]
+    ]
+   },
+   "errors": []
+  }
+ }
+}
