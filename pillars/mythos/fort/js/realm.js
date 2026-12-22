@@ -18,8 +18,8 @@ export const COST = {
 export const costOf = (type, to = 1) => { const k = COST[type]; if (!k) return null; const m = to <= 1 ? 1 : type === "wall" ? 1 : [0, 0, 1, 1.5, 2, 3][Math.min(5, to)], o = {}; for (const r of RES) if (k[r]) o[r] = Math.ceil(k[r] * m); return o; };
 /* what a building makes in a minute with all its hands, at level 1. Each level above adds two fifths */
 export const MAKES = {
-  lumber: { hands: 4, wood: 26 }, quarry: { hands: .5, stone: 2.6 }, mine: { hands: 5, iron: 8, stone: 6 }, farm: { hands: .12, food: .85 }, orchard: { hands: .1, food: .8 }, pasture: { hands: .06, food: .55 }, vineyard: { hands: .1, gold: .28 }, lavender: { hands: .1, gold: .22 }, beehive: { hands: .2, food: 1.2 }, greenhouse: { hands: 2, food: 9 }, dock: { hands: 2, food: 9 },
-  market: { hands: 3, gold: 12 }, tavern: { hands: 1, gold: 4 }, inn: { hands: 2, gold: 6 }, bakery: { hands: 1, food: 4 }, brewery: { hands: 2, gold: 6 }, workshop: { hands: 2, wood: 4, iron: 1 }, bank: { hands: 2, gold: 9 }, stall: { hands: .5, gold: 1.5 }, theater: { hands: 4, gold: 12 }, embassy: { hands: 2, gold: 6 }, townhall: { hands: 3, gold: 8 }, forge: { hands: 2, iron: 2.5 }
+  lumber: { hands: 4, wood: 13 }, quarry: { hands: .5, stone: 1.3 }, mine: { hands: 5, iron: 4, stone: 3 }, farm: { hands: .12, food: .85 }, orchard: { hands: .1, food: .8 }, pasture: { hands: .06, food: .55 }, vineyard: { hands: .1, gold: .14 }, lavender: { hands: .1, gold: .11 }, beehive: { hands: .2, food: 1.2 }, greenhouse: { hands: 2, food: 9 }, dock: { hands: 2, food: 9 },
+  market: { hands: 3, gold: 6 }, tavern: { hands: 1, gold: 2 }, inn: { hands: 2, gold: 3 }, bakery: { hands: 1, food: 4 }, brewery: { hands: 2, gold: 3 }, workshop: { hands: 2, wood: 2, iron: .5 }, bank: { hands: 2, gold: 4.5 }, stall: { hands: .5, gold: .75 }, theater: { hands: 4, gold: 6 }, embassy: { hands: 2, gold: 3 }, townhall: { hands: 3, gold: 4 }, forge: { hands: 2, iron: 1.2 }
 };
 export const BEDS = { cottage: 3, house: 4, roundhouse: 3, townhouse: 7, manor: 12, inn: 4, keep: 24, tent: 2, barracks: 10 };
 export const HOLDS = { warehouse: { wood: 900, stone: 900, iron: 400 }, granary: { food: 900 }, keep: { wood: 600, stone: 600, food: 600, iron: 300, gold: 1200 }, townhall: { gold: 800 }, bank: { gold: 2000 }, market: { gold: 400 } };
@@ -38,22 +38,22 @@ export const U = {
 export const TRAINS = { barracks: ["sword", "spear"], range: ["bow"], stable: ["rider", "knight"] };
 /* what to do next, one at a time, each with something for the stores. ok(has, realm) says whether it's done; a town that is past one skips it, paid */
 export const GOALS = [
-  { id: "wood", say: "Build a lumber camp", ok: (h) => h.lumber, gift: c(80) },
-  { id: "homes", say: "Build three homes", n: 3, count: (h) => (h.house || 0) + (h.cottage || 0) + (h.townhouse || 0) + (h.roundhouse || 0) + (h.manor || 0), gift: c(60, 40) },
-  { id: "fields", say: "Sow eight fields", n: 8, count: (h) => (h.farm || 0) + (h.orchard || 0) + (h.pasture || 0), gift: c(0, 0, 120) },
-  { id: "stone", say: "Lay eight tiles of quarry", n: 8, count: (h) => h.quarry || 0, gift: c(0, 120) },
-  { id: "barracks", say: "Build a barracks", ok: (h) => h.barracks, gift: c(0, 0, 60, 30, 60) },
-  { id: "four", say: "Train four soldiers", n: 4, count: (h, R) => R.mine().length, gift: c(60, 60, 60) },
-  { id: "market", say: "Open a market", ok: (h) => h.market, gift: c(0, 0, 0, 0, 120) },
-  { id: "wall", say: "Raise thirty lengths of wall", n: 30, count: (h) => h.wall || 0, gift: c(0, 160) },
-  { id: "gate", say: "Give the wall a gate", ok: (h) => h.gate, gift: c(60, 60, 0, 20) },
-  { id: "range", say: "Build an archery range", ok: (h) => h.range, gift: c(100, 0, 40) },
-  { id: "bows", say: "Train four archers", n: 4, count: (h, R) => R.mine().filter((m) => m.u === "bow").length, gift: c(80, 0, 60, 0, 40) },
-  { id: "win", say: "Beat a raid", ok: (h, R) => R.wins > 0, gift: c(120, 120, 80, 40, 120) },
-  { id: "iron", say: "Dig a mine and raise a forge", ok: (h) => h.mine && h.forge, gift: c(0, 0, 0, 80, 60) },
-  { id: "store", say: "Build a warehouse and a granary", ok: (h) => h.warehouse && h.granary, gift: c(150, 150) },
-  { id: "knights", say: "Train two knights", n: 2, count: (h, R) => R.mine().filter((m) => m.u === "knight").length, gift: c(0, 0, 120, 60, 160) },
-  { id: "keep", say: "Raise the keep", ok: (h) => h.keep, gift: c(300, 300, 200, 100, 400) }
+  { id: "wood", say: "Build a lumber camp", ok: (h) => h.lumber, gift: c(50) },
+  { id: "homes", say: "Build three homes", n: 3, count: (h) => (h.house || 0) + (h.cottage || 0) + (h.townhouse || 0) + (h.roundhouse || 0) + (h.manor || 0), gift: c(35, 25) },
+  { id: "fields", say: "Sow eight fields", n: 8, count: (h) => (h.farm || 0) + (h.orchard || 0) + (h.pasture || 0), gift: c(0, 0, 70) },
+  { id: "stone", say: "Lay eight tiles of quarry", n: 8, count: (h) => h.quarry || 0, gift: c(0, 70) },
+  { id: "barracks", say: "Build a barracks", ok: (h) => h.barracks, gift: c(0, 0, 35, 20, 35) },
+  { id: "four", say: "Train four soldiers", n: 4, count: (h, R) => R.mine().length, gift: c(35, 35, 35) },
+  { id: "market", say: "Open a market", ok: (h) => h.market, gift: c(0, 0, 0, 0, 70) },
+  { id: "wall", say: "Raise thirty lengths of wall", n: 30, count: (h) => h.wall || 0, gift: c(0, 95) },
+  { id: "gate", say: "Give the wall a gate", ok: (h) => h.gate, gift: c(35, 35, 0, 10) },
+  { id: "range", say: "Build an archery range", ok: (h) => h.range, gift: c(60, 0, 25) },
+  { id: "bows", say: "Train four archers", n: 4, count: (h, R) => R.mine().filter((m) => m.u === "bow").length, gift: c(50, 0, 35, 0, 25) },
+  { id: "win", say: "Beat a raid", ok: (h, R) => R.wins > 0, gift: c(70, 70, 50, 25, 70) },
+  { id: "iron", say: "Dig a mine and raise a forge", ok: (h) => h.mine && h.forge, gift: c(0, 0, 0, 50, 35) },
+  { id: "store", say: "Build a warehouse and a granary", ok: (h) => h.warehouse && h.granary, gift: c(90, 90) },
+  { id: "knights", say: "Train two knights", n: 2, count: (h, R) => R.mine().filter((m) => m.u === "knight").length, gift: c(0, 0, 70, 35, 95) },
+  { id: "keep", say: "Raise the keep", ok: (h) => h.keep, gift: c(180, 180, 120, 60, 240) }
 ];
 const D8 = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [-1, -1], [1, -1]], hyp = Math.hypot, clamp = (v, a, b) => v < a ? a : v > b ? b : v, STEP = .1, FAR = 90;
 
@@ -70,7 +70,7 @@ export class Realm {
   /* ---- the town's books ---- */
   census() {
     const T = this.w.town(), cap = { ...BASE }, make = { wood: 0, stone: 0, food: 0, iron: 0, gold: 0 }; let beds = 6, want = 0, mills = 0, joy = 0; this.fair = 0; const has = this.has = {}, farms = { n: 0 }; for (const b of T) { const l = b.level || 1, k = 1 + .4 * (l - 1); has[b.type] = (has[b.type] || 0) + 1; if (b.type === "market") this.fair = Math.max(this.fair, l); if (BEDS[b.type]) beds += Math.round(BEDS[b.type] * k); if (HOLDS[b.type]) for (const r in HOLDS[b.type]) cap[r] += Math.round(HOLDS[b.type][r] * k); const m = MAKES[b.type]; if (m && !this.stopped[b.id]) { want += m.hands; for (const r of RES) if (m[r]) make[r] += m[r] * k; if (b.type === "farm") farms.n += m.food * k; } if (b.type === "windmill" || b.type === "watermill") mills += k; if (["well", "fountain", "statue", "chapel", "tavern", "theater", "bathhouse", "garden"].includes(b.type)) joy += b.type === "garden" ? .1 : 1; }
-    make.food += Math.min(farms.n * .5, mills * 14); const army = this.men.filter((m) => !m.side && m.hp > 0).length + Object.values(this.queue).reduce((a, q) => a + q.length, 0); this.beds = beds; this.army = army; const folk = this.folk = Math.max(0, beds - army), k = want > 0 ? Math.min(1, folk / want) : 1; this.want = Math.ceil(want); this.work = k; this.joy = Math.min(1.15, 1 + joy * .01); this.rate = {}; /* with nothing to eat they still tend the fields, but the rest slows */ for (const r of RES) this.rate[r] = make[r] * k * this.joy * (this.hungry && r !== "food" ? .5 : 1); this.rate.food -= folk * .32 + army * .7; if (!T.length) this.rate.food = 0; this.cap = cap; this.any = T.length > 0; return this.rate;
+    make.food += Math.min(farms.n * .5, mills * 14); const army = this.men.filter((m) => !m.side && m.hp > 0).length + Object.values(this.queue).reduce((a, q) => a + q.length, 0); this.beds = beds; this.army = army; const folk = this.folk = Math.max(0, beds - army), k = want > 0 ? Math.min(1, folk / want) : 1; const spare = this.spare = Math.max(0, folk - want); /* whoever has no work picks up fallen wood and loose stone, so nobody is ever stuck */ this.want = Math.ceil(want); this.work = k; this.joy = Math.min(1.15, 1 + joy * .01); this.rate = {}; /* with nothing to eat they still tend the fields, but the rest slows */ for (const r of RES) this.rate[r] = make[r] * k * this.joy * (this.hungry && r !== "food" ? .5 : 1); this.rate.food -= folk * .32 + army * .7; this.rate.wood += spare * .35; this.rate.stone += spare * .18; if (!T.length) this.rate.food = 0; this.cap = cap; this.any = T.length > 0; return this.rate;
   }
   gain(mins) { for (const r of RES) { const had = this.res[r], cap = Math.max(this.cap[r], had); this.res[r] = clamp(had + this.rate[r] * mins, 0, cap); } const h = this.res.food <= 0 && this.rate.food < 0; if (h !== !!this.hungry) { this.hungry = h; this.census(); if (h) this.say("hungry"); } }
   /* while he was away the town worked on, up to eight hours, at half pace; nobody raids an empty chair */
