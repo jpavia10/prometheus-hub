@@ -76,3 +76,15 @@ test("the room loads the scene, never the old mixed picture, and its artwork is 
   const owns = JSON.parse(read("pillar.json")).owns; for (const k of ["window", "albumNotes"]) assert.ok(owns.includes("prometheus.kin." + k), k);
   for (const f of ["index.html", "room.js", "pages.js", "kin-observatory.js"]) assert.doesNotMatch(read(f), /Dynasty|Sovereign|Hall of|bloodline|—/, f);
 });
+
+test("the tree is walked one person at a time, and everyone can be reached", () => {
+  const seen = new Set([F.root]), q = [F.root]; while (q.length) { const k = F.kin(q.shift()); for (const n of [...k.parents, ...k.children, ...k.partners.map((x) => x.id), ...k.siblings]) if (!seen.has(n)) { seen.add(n); q.push(n); } } assert.equal(seen.size, F.L.people.length);
+  for (const p of F.L.people) { const k = F.kin(p.id); assert.ok(k.parents.length <= 2 && k.partners.length <= 3 && k.siblings.length <= 5 && k.children.length <= 6, `${p.id} has more family than the walk has places for`); }
+  const page = read("tree/index.html"), walk = read("tree/walk.js"); for (const s of ["kw-cv", "kw-path", "kw-open", "kw-all", "kw-3d", "kw-find", "tv-gl", "tv-dossier", "tv-back"]) assert.match(page, new RegExp(`id="${s}"`)); assert.doesNotMatch(page, /<script[^>]*src="(?:main|gfx|globe)\.js"/, "the 3D view is only loaded when it is asked for"); assert.match(walk, /tag\("main\.js", true\)/);
+});
+
+test("the tree, the album and the 3D view carry no year, count or helper's name of their own", () => {
+  for (const f of ["tree/index.html", "album/index.html"]) { const t = read(f).replace(/<!--[\s\S]*?-->/g, ""); assert.doesNotMatch(t, /\b20\d\d\b|\b9(?:18|43)\b|Gemini|Claude|Muse|Loupe|Cinema|—/, f); }
+  assert.match(read("tree/core.js"), /NOW = new Date\(\)\.getFullYear\(\)/); for (const f of ["album/album.css", "tree/walk.css", "tree/tree.css"]) assert.doesNotMatch(read(f), /text-transform:\s*uppercase/, f);
+  for (const f of ["album/album.css", "tree/walk.css", "tree/tree.css", "room.css"]) for (const m of read(f).matchAll(/font(?:-size)?:[^;{}]*?\b(\d+(?:\.\d+)?)px/g)) assert.ok(+m[1] >= 13, `${f}: ${m[0]}`);
+});
