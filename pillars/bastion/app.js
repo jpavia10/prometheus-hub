@@ -158,7 +158,7 @@
       const prev = { expiry: it.expiry || null, qty: it.qty || 1 };
       S.update("items", it.id, { expiry: exp.value, qty: Math.max(1, +qty.value || 1), restocked: [...(Array.isArray(it.restocked) ? it.restocked : []), { was: prev.expiry, at: day() }].slice(-20) });
       dialog.close(); paint();
-      toast(`Restocked: ${it.name} to ${exp.value}`, 6000, () => { S.update("items", it.id, prev); paint(); });
+      if (!document.body.hasAttribute("data-place")) toast(`Restocked: ${it.name} to ${exp.value}`, 6000, () => { S.update("items", it.id, prev); paint(); });
       say({ kind: "replaced", id: it.id, title: prev.expiry ? `${it.name}: replaced` : `${it.name}: dated`, sub: `Good until ${nice(exp.value)}. ${prev.expiry ? "Its date on your calendar moved with it." : "It is on your calendar now."}`, undo: () => { S.update("items", it.id, { ...prev, restocked: it.restocked }); paint(); } });
     };
     dialog.append(h("h2", null, (it.expiry ? "Replaced: " : "Its date: ") + it.name), h("p.stat-s", null, it.expiry ? `The old one was good until ${nice(it.expiry)}. When is the new one good until?` : "When is the new one good until?"), status, form);
