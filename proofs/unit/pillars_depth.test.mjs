@@ -374,6 +374,10 @@ function bootPillarEnv({ scripts, seedLocal = {}, seedSession = {}, fetchImpl, t
     decodeURIComponent,
     setTimeout,
     clearTimeout,
+    setInterval: () => 0,
+    clearInterval() {},
+    navigator: {},
+    crypto: globalThis.crypto,
     document: doc,
     localStorage: ls,
     sessionStorage: ss,
@@ -788,4 +792,14 @@ test("apollo: left open overnight, the quick buttons log to the new day (22 Dec 
   const days = JSON.parse(env.localStorage.getItem("prometheus.apollo.days"));
   assert.ok(days[today] && days[today].water === 2, "the water went into today");
   assert.equal(days[yesterday], undefined, "not into yesterday");
+});
+
+test("games: once GTA VI's day has come, the marquee says it is out, not a live countdown (22 Dec 2026)", () => {
+  const { env, doc } = bootPillarEnv({ scripts: ["pillars/games/games-data.js", "pillars/games/title-notes.js", "pillars/games/app.js"] });
+  env.GAMES_DATA.now.countdown.date < env.PK.day() || assert.fail("the shipped date is in the past");
+  const title = doc.querySelector(".cd-title"), live = doc.querySelector(".cd-live");
+  assert.match(title.textContent, /^GTA VI, out since Nov 18, 2026$/);
+  assert.equal(live.hidden, true);
+  assert.equal(typeof env.LUDUS.games, "function");
+  assert.equal(env.LUDUS.released(), true);
 });

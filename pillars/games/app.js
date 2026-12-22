@@ -32,9 +32,18 @@
   const clockEl = h("div.cd-clock", null, cdUnit("Days"), cdUnit("Hrs"), cdUnit("Min"), cdUnit("Sec"));
   const meterFill = h("i", null);
   const meterPct = h("span.cd-meter-pct", null, "");
+  /* Once the day has come the marquee says so (22 Dec 2026): it went on reading "the countdown" and "Live countdown" a month after
+     the game was out. */
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const outSince = () => `out since ${MON[target.getMonth()]} ${target.getDate()}, ${target.getFullYear()}`;
+  let cdTitle = null, cdLive = null, cdMeter = null;
   const tickClock = () => {
     const ms = target - new Date();
-    if (ms <= 0) { clockEl.textContent = "Playable now"; meterFill.style.width = "100%"; meterPct.textContent = "Unlocked"; return; }
+    if (ms <= 0) {
+      clockEl.textContent = "Playable now"; meterFill.style.width = "100%"; meterPct.textContent = "Unlocked";
+      if (cdTitle) cdTitle.textContent = `${cd.title}, ${outSince()}`; if (cdLive) cdLive.hidden = true; if (cdMeter) cdMeter.hidden = true;
+      return;
+    }
     const d = Math.floor(ms / 864e5), hh = Math.floor(ms / 36e5) % 24, mm = Math.floor(ms / 6e4) % 60, ss = Math.floor(ms / 1e3) % 60;
     cdNums.Days.textContent = d; cdNums.Hrs.textContent = String(hh).padStart(2, "0");
     cdNums.Min.textContent = String(mm).padStart(2, "0"); cdNums.Sec.textContent = String(ss).padStart(2, "0");
@@ -42,7 +51,7 @@
     meterFill.style.width = pct.toFixed(1) + "%";
     meterPct.textContent = `${pct.toFixed(0)}% of the final year already gone`;
   };
-  tickClock(); setInterval(tickClock, 1000);
+  setInterval(tickClock, 1000);
   const ghostTxt = (cd.title.match(/[IVX]+$/) || [mono(cd.title)])[0];
   const nowGames = (D.games || []).filter((g) => g.status === "playing" || g.status === "preloaded");
   const nowCard = (g, extra) =>
@@ -59,11 +68,11 @@
     h("section.g-count", null,
       h("span.cd-ghost", { "aria-hidden": "true" }, ghostTxt),
       h("div.cd-top", null,
-        h("div.cd-title", null, `${cd.title} — the countdown`),
-        h("span.cd-live", null, h("i.cd-dot", null), "Live countdown")),
+        cdTitle = h("div.cd-title", null, `${cd.title} — the countdown`),
+        cdLive = h("span.cd-live", null, h("i.cd-dot", null), "Live countdown")),
       h("div.cd-game", null, cd.title),
       clockEl,
-      h("div.cd-meter", null, h("div.meter", null, meterFill), meterPct),
+      cdMeter = h("div.cd-meter", null, h("div.meter", null, meterFill), meterPct),
       h("div.cd-detail", null, `${cd.detail} · unlocks ${cd.date}`),
       cdGame ? h("div.cd-badges", null,
         ...(cdGame.platforms || []).map((p) => h("span.chip.cd-badge", null, p)),
@@ -71,6 +80,8 @@
     h("h2", null, "Now playing"),
     h("div.g-now", null, ...nowGames.map((g) => nowCard(g)))
   );
+
+  tickClock();
 
   /* ---- library ---- */
   app.append(h("h2", null, `The library — ${D.games.length} games`));
@@ -142,6 +153,10 @@
   app.append(h("form.g-add",{onsubmit:async e=>{e.preventDefault();const title=tIn.value.trim();if(!title)return;const snapshot=backlogState();if(!snapshot.ok)return toast(snapshot.error);if(await updateBacklog(snapshot,{kind:"add",id:freshId(),title,note:nIn.value.trim(),at:new Date().toISOString(),gameRef:null})){tIn.value="";nIn.value="";}}},tIn,nIn,h("button.btn.small",{type:"submit",disabled:!navigator.locks},"Add")));
   if(!navigator.locks)app.append(h("p.g-meta",null,"This browser cannot serialize backlog writes; notes remain read-only."));
   window.LudusTitleDesk?.connect(paintNext,backlogWriter);
+
+  /* for the painted arcade (room.js, 22 Dec 2026): the library, what is next, a title's journal */
+  window.LUDUS = { games: () => (D.games || []).slice(), nextUp: () => (D.now.nextUp || []).slice(), released: () => target - new Date() <= 0, countdown: () => ({ ...cd }),
+    journal: (title) => { const ref = N && N.refFor(title); if (ref && window.LudusTitleDesk) { LudusTitleDesk.open(ref); return true; } return false; }, ST, mono, hueOf };
 
   /* ---- provenance ---- */
   if (D.meta) app.append(h("p.g-meta", null, `Dataset built ${D.meta.built} — ${D.meta.source}`));

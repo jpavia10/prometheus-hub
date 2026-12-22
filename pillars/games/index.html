@@ -13,12 +13,14 @@
   <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
   <link rel="preload" href="../../deck/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../art/worlds/world_games.webp" as="image">
   <link rel="stylesheet" href="../../kit/prometheus.css">
+  <link rel="stylesheet" href="../../kit/place.css">
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="title-detail.css">
 </head>
-<body data-pillar="games">
-  <canvas id="field" aria-hidden="true"></canvas>
+<body data-pillar="games" data-place data-focus="0.33" data-band="0.42">
+  <script>if (innerWidth > innerHeight * 1.05) document.body.dataset.focus = "0.34";</script>
   <div class="veil" aria-hidden="true"></div>
   <div class="shell">
     <header class="bar">
@@ -28,11 +30,13 @@
       <a class="back" href="../../">Prometheus</a>
     </header>
     <section class="hero">
-      <p class="kicker">Ludus · the library, the backlog and the next session</p>
-      <h1>Every game, <em>in his own words</em>.</h1>
-      <p class="lede">The library is built from his real history — 27 gaming conversations across 2023–2026, quotes verbatim, dates real. What's marked unknown stays unknown. His own additions live on top and stay in this browser.</p>
+      <p class="kicker">Ludus · the arcade after hours · Theatre District</p>
+      <h1>Every game, in your own words</h1>
+      <p class="lede">Each cabinet shows one of your games, from your real history: 27 gaming conversations across 2023 to 2026, quotes word for word, dates real. What's marked unknown stays unknown. Swipe along the cabinets for the rest of the library, tap one to read it in your own words on the big monitor. What you add to your queue stays in this browser.</p>
     </section>
-    <section class="pk-stage" data-stage-slot aria-hidden="true" style="--stage-reads:95px"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <section class="pk-stage" data-stage-slot aria-hidden="true"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <section class="place-now" data-place-now aria-label="Next"></section>
+    <section class="place-shelves" data-place-shelves aria-label="The shelves"></section>
     <main id="app"></main>
     <footer class="foot">
       <span>Dataset: his own words, machine-verified. Additions stay in this browser.</span>
@@ -43,6 +47,8 @@
   </div>
   <script src="../../kit/kit.js"></script>
   <script src="../../kit/bus.js"></script>
+  <script src="../../kit/stage.js"></script>
+  <script src="../../kit/place.js"></script>
   <script src="games-data.js"></script>
   <script src="title-notes.js"></script>
   <script src="title-detail.js"></script>
@@ -51,7 +57,7 @@
   <script src="../../kit/ref.js"></script>
   <script src="gta6-facts.js"></script>
   <script src="gta6.js"></script>
-  <script src="../../kit/stage.js"></script>
+  <script src="room.js"></script>
   <script src="stage.js"></script>
   <script src="../../kit/refs.js"></script>
   <script src="research-r11.js"></script>
