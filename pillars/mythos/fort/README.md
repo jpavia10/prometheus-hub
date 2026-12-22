@@ -72,7 +72,7 @@ Building well: leave space for streets, close the wall and put gates in it, keep
 ## Joseph's realm: stores, soldiers and raids
 
 Only Joseph's town has these; the AI towns are for looking at and are never charged, raided or fought. Nothing here goes into `world.json`.
-The rules are in `js/realm.js` (no drawing in it, tested in `proofs/unit/mythos-fort-realm.test.mjs`): `COST`, `MAKES`, `BEDS`, `HOLDS`, the soldiers `U`, who `TRAINS` whom, and the `GOALS`. `js/army.js` draws the soldiers and runs the Army panel. `js/routes.js` says where wagons and ships are at any moment (no drawing) and `js/traffic.js` draws them; they are for the eye and carry nothing. A new piece type needs a price in `COST`, or it is free.
+The rules are in `js/realm.js` (no drawing in it, tested in `proofs/unit/mythos-fort-realm.test.mjs`): `COST`, `MAKES`, `BEDS`, `HOLDS`, the soldiers `U`, who `TRAINS` whom, and the `GOALS`. `js/army.js` draws the soldiers and runs the Army panel. `js/routes.js` says where wagons and ships are at any moment (no drawing) and `js/traffic.js` draws them; they are for the eye and carry nothing. `js/crowd.js` puts people to work in every town seen close, and `js/camp.js` is the settlers' camp at the crossroads until Joseph's first home stands (drawn only: no block, nothing saved). The Next line under the stores picks the right piece and a place for it (`NEXT` in `js/main.js`). A new piece type needs a price in `COST`, or it is free.
 Raiders take from the stores and force gates; no rule may ever remove one of his pieces. His save is `prometheus.mythos.fort.realm.v1` on his device, apart from his building.
 
 ## Where Joseph's building is saved
