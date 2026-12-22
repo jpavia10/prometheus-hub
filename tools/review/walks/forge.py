@@ -9,6 +9,7 @@ def walk(pg, out, dev, log, shot):
     muse = "(() => { const p = FORGE.data().per.find((x) => x.ai === 'Muse'); return { open: p.open.length, scored: p.n }; })()"
     log["start"] = pg.evaluate("({ muse: " + muse + ", card: " + card + " })")
     log["shots"].append(shot(pg, out, f"{dev}-04-anvils"))
+    pg.locator('[data-place-shelves] [data-item="hand"]').first.click(); pg.wait_for_timeout(900)   # the shelf's Hand out work, as a phone reaches the form
     f = pg.locator("#f-form")
     f.locator("[name=ai]").select_option("Muse"); f.locator("[name=title]").fill("Walk check: second read of the Kern rules")
     f.locator("button[type=submit]").click(); pg.wait_for_timeout(600)
