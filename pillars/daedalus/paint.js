@@ -1,7 +1,7 @@
 /* Paint (21 Dec 2026): a piece of the pillar's own painting, moving. A small WebGL canvas redraws one region of the painting on top of
    itself, with the living painting's own arithmetic (kit/world.js: framing, breathing, lean, lamps, mist), so what is moved here keeps the
    painter's brushwork and light and meets the still parts without a seam. The same file serves Archimedes, Academia and Daedalus.
-   PAINT.open({ url, region: [x0, y0, x1, y1] (painting pixels), tex: { NAME: url }, uniforms: "GLSL declarations", glsl }) -> { ready, draw(g, S, values) }
+   PAINT.open({ url, region: [x0, y0, x1, y1] (painting pixels), tex: { NAME: url }, uniforms: "GLSL declarations", glsl }) -> { ready, draw(g, S, values, busy) }
    glsl gives: vec4 scene(vec2 p, vec2 u)   p: painting pixels here, u: the same from 0 to 1; returns colour and how much of it covers.
    helpers in it: pic(p) the painting at a pixel, lit(rgb, p, u) with the picture's own light on it, n2(p) smooth noise.
    Without WebGL, or before the living painting arrives, draw() answers false and the painting is simply still. */
@@ -66,18 +66,24 @@ void main(){vec2 s=vec2(BOX.x+gl_FragCoord.x/KS,BOX.y+BOX.w-gl_FragCoord.y/KS);f
       ims.forEach((im, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, i > 2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.uniform1i(L(i < 3 ? ["PW", "PD", "PL"][i] : names[i - 3]), i); });
       api.ready = true; if (o.done) o.done();
     });
-    let scale = Math.min(1.75, devicePixelRatio || 1);
-    api.draw = function (g, S, vals) {
+    /* The moving piece is its own layer over the painting, never copied into the stage's canvas (reading a WebGL picture back every frame
+       cost 27 ms). It is drawn at the painting's own pace, 30 a second, faster only while it is being moved, and a little coarser then. */
+    const top = Math.min(1.5, devicePixelRatio || 1), quick = Math.min(1.15, top); let placed = null, tn = null, last = -1e9, slow = 0, was = "", at = null, calm = 0;
+    cv.style.cssText = "position:absolute;left:0;top:0;pointer-events:none;will-change:transform";
+    const past = () => (peek() ? 0 : Math.max(0, Math.min(1, (scrollY || 0) / (innerHeight * 0.55)))), veil = () => { const p = past(); cv.style.visibility = p >= 1 ? "hidden" : ""; if (p < 1) cv.style.opacity = (1 - p).toFixed(3); };
+    addEventListener("scroll", () => { veil(); if (placed && at) { const q = at(placed.u, placed.v); cv.style.transform = `translate(${placed.x + q[0] - placed.ax}px,${placed.y + q[1] - placed.ay}px)`; } }, { passive: true });
+    api.draw = function (g, S, vals, busy) {
       if (!api.ready || !window.PKWorld || !PKWorld.project || !PKWorld.state) return false;
+      const now = performance.now(); calm = busy ? 0 : calm + 1; at = S.at; if (cv.parentNode !== S.layer) S.layer.append(cv);
+      const size = innerWidth + "x" + innerHeight; if (size === was && !S.still && now - last < (busy ? 15 : 31)) return true; was = size; last = now;
       const [x0, y0, x1, y1] = o.region, c = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map((p) => S.at(p[0] / W, p[1] / H)), xs = c.map((p) => p[0]), ys = c.map((p) => p[1]);
       const X0 = Math.max(0, Math.floor(Math.min(...xs)) - 6), Y0 = Math.max(0, Math.floor(Math.min(...ys)) - 6), X1 = Math.min(S.w, Math.ceil(Math.max(...xs)) + 6), Y1 = Math.min(S.h, Math.ceil(Math.max(...ys)) + 6); if (X1 - X0 < 4 || Y1 - Y0 < 4) return true;
-      if (S.gap > 30 && S.t > 5 && scale > 1) scale = Math.max(1, scale - 0.25), S.gap = 0;
-      const w = Math.max(2, Math.round((X1 - X0) * scale)), h = Math.max(2, Math.round((Y1 - Y0) * scale)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h);
-      const f = frame(), a = tint();
+      if (S.gap > 34 && S.t > 5 && slow < 1) { slow = Math.min(1, slow + 0.02); } const scale = S.still ? top : calm < 12 || slow >= 1 ? quick : top;
+      const w = Math.max(2, Math.round((X1 - X0) * scale)), h = Math.max(2, Math.round((Y1 - Y0) * scale)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv.style.width = w / scale + "px"; cv.style.height = h / scale + "px"; } gl.viewport(0, 0, w, h);
+      const f = frame(), a = tn && S.t > 4 ? tn : (tn = tint()), u = (x0 + x1) / 2 / W, v = (y0 + y1) / 2 / H, q = S.at(u, v); placed = { x: X0, y: Y0, u, v, ax: q[0], ay: q[1] }; cv.style.transform = `translate(${X0}px,${Y0}px)`; veil();
       gl.uniform4f(L("BOX"), X0, Y0, w / scale, h / scale); gl.uniform2f(L("VIEW"), innerWidth, innerHeight); gl.uniform1f(L("KS"), scale); gl.uniform1f(L("T"), f.T); gl.uniform2f(L("PT"), f.px, f.py); gl.uniform1f(L("SCR"), f.scr); gl.uniform1f(L("Z"), f.z); gl.uniform1f(L("Q"), f.q); gl.uniform1f(L("FY"), f.fy); gl.uniform1f(L("BAND"), f.band); gl.uniform3f(L("A"), a[0], a[1], a[2]);
-      for (const k in vals) { const v = vals[k], l = L(k); if (!l) continue; if (typeof v === "number") gl.uniform1f(l, v); else if (v.n) gl[`uniform${v.n}fv`](l, v.v); else gl[`uniform${v.length}fv`](l, v); }
-      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
-      g.drawImage(cv, 0, 0, w, h, X0, Y0, w / scale, h / scale); return true;
+      for (const k in vals) { const x = vals[k], l = L(k); if (!l) continue; if (typeof x === "number") gl.uniform1f(l, x); else if (x.n) gl[`uniform${x.n}fv`](l, x.v); else gl[`uniform${x.length}fv`](l, x); }
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); return true;
     };
     return api;
   }

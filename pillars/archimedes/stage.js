@@ -82,7 +82,7 @@ vec4 scene(vec2 p,vec2 u){
       for (let i = drops.length - 1; i >= 0; i--) { const d = drops[i]; d.v += 620 * dt; d.y += d.v * dt; if (!d.b && d.y > 1345) { d.b = 1; d.v = 60; d.x += 5; d.y = 1356; } if (d.y > 1440) { ring(d.x, 1443, 0.7); drops.splice(i, 1); } }
       for (const r of rip) r[2] += dt; while (rip.length && rip[rip.length - 1][2] > 5) rip.pop();
       const RP = new Float32Array(24); rip.forEach((r, i) => RP.set(r, i * 4)); const DR = new Float32Array(16); drops.slice(0, 4).forEach((d, i) => DR.set([d.x, d.y, Math.min(9, d.v * 0.014), 1], i * 4));
-      GL.draw(g, S, { PH: ph, RUN: run, WT: S.still ? 1.3 : wt, POUR: pour, FALL: fall, RP: { n: 4, v: RP }, DR: { n: 4, v: DR } });
+      GL.draw(g, S, { PH: ph, RUN: run, WT: S.still ? 1.3 : wt, POUR: pour, FALL: fall, RP: { n: 4, v: RP }, DR: { n: 4, v: DR } }, held || Math.abs(om) > 0.05);
     }
   });
   A.scene = { push: (v) => { touched = true; om = Math.min(6, om + (v || 2)); }, get state() { return { ph, om, pour, fall, head }; } };

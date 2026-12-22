@@ -63,7 +63,7 @@ vec4 scene(vec2 p,vec2 u){
       }
       warm = Math.max(0, warm - dt * 0.16); const on = ball.x > 150 && ball.x < 948 ? 1 : 0; load += (on * (hold === "ball" ? 11 : 7) - load) * Math.min(1, dt * 9); if (on) lx = ball.x; else lx += (Math.max(150, Math.min(948, ball.x)) - lx) * Math.min(1, dt * 5);
       const SG = new Float32Array(96); for (let k = 0; k < K; k++) { const s = seg(k, K), t = laid[k], e = t < 1 ? 1 - (1 - t) ** 3 : 1; SG.set([s[0] - (k < 2 ? 9 : 0) * (k % 2 ? 0 : 1), s[1] + (k === 1 ? 9 : 0), e, glow[k]], k * 4); }
-      const b = spot(ball.x); GL.draw(g, S, { SG: { n: 4, v: SG }, NS: K, BL: [b[0], b[1], BR, ball.a], LD: [lx, 0, load], GH: 0.27, WARM: warm });
+      const b = spot(ball.x); GL.draw(g, S, { SG: { n: 4, v: SG }, NS: K, BL: [b[0], b[1], BR, ball.a], LD: [lx, 0, load], GH: 0.27, WARM: warm }, hold || !done || Math.abs(ball.v) > 6);
     }
   });
   A.scene = { get state() { return { laid, ball, load }; } };
