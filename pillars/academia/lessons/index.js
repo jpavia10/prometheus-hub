@@ -1,0 +1,21 @@
+/* Academia's ready lessons (21 Dec 2026): what each one is called and how many questions it holds. The lessons themselves are lessons/<id>.js,
+   loaded when one is opened. n is checked against each file by proofs/unit/academia-lessons.test.mjs. */
+window.ACADEMIA_LESSONS = [
+  { id: "sky", title: "The night sky, season by season", sub: "Find north, and what is overhead tonight", n: 16 },
+  { id: "topo", title: "Read a map of the mountains", sub: "What the brown lines are telling you", n: 15 },
+  { id: "fallacies", title: "Spot a bad argument", sub: "Fourteen tricks and mistakes, by name", n: 15 },
+  { id: "engine", title: "What's going on under the hood", sub: "The parts of an engine and what each does", n: 16 },
+  { id: "spanish", title: "Spanish for the road", sub: "Directions, food, fuel and help", n: 18 },
+  { id: "clouds", title: "Read the clouds", sub: "Which ones bring rain, and which don't", n: 14 },
+  { id: "coins", title: "Know your coins", sub: "Mint marks, metals and the parts of a coin", n: 16 },
+  { id: "knots", title: "Knots worth knowing", sub: "Which one to reach for, and why", n: 13 },
+  { id: "greek", title: "The Greek alphabet", sub: "All twenty-four letters", n: 18 },
+  { id: "roots", title: "Words inside words", sub: "Greek and Latin roots that unlock hundreds more", n: 17 },
+  { id: "music", title: "Read music", sub: "The notes on the staff and how long they last", n: 17 },
+  { id: "money", title: "What money words mean", sub: "Plain meanings for the small print", n: 16 },
+  { id: "elements", title: "The first twenty elements", sub: "Symbols, names and where you meet them", n: 22 },
+  { id: "capitals", title: "State capitals", sub: "All fifty, a dozen at a time", n: 50 },
+  { id: "times", title: "Times tables", sub: "From 2 times 2 to 9 times 9", n: 36, kids: true },
+  { id: "planets", title: "The planets", sub: "In order, and what makes each one special", n: 15, kids: true },
+  { id: "clock", title: "Tell the time", sub: "Quarter past, half past and the rest", n: 14, kids: true },
+];
