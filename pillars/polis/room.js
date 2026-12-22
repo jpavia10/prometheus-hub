@@ -56,9 +56,10 @@
           g.save(); g.globalCompositeOperation = "lighter"; const r = Math.max(3.2, 5.5 * k * 1.2); const gr = g.createRadialGradient(x, y, 0, x, y, r * 3); gr.addColorStop(0, `rgba(${col.join(",")},${0.85 * tw * S.fade})`); gr.addColorStop(1, `rgba(${col.join(",")},0)`); g.fillStyle = gr; g.fillRect(x - r * 3, y - r * 3, r * 6, r * 6);
           g.fillStyle = `rgba(255,255,255,${0.9 * S.fade})`; g.beginPath(); g.arc(x, y, r * 0.5, 0, Math.PI * 2); g.fill(); g.restore();
         });
-        /* the pan's count, under it */
-        const lab = side === "act" ? `${n} need action` : `${n} watching`;
-        g.save(); g.globalAlpha = S.fade; g.font = `600 13px ${SANS}`; const w = g.measureText(lab).width + 16, x = clamp(c[0] - w / 2, 6, S.w - w - 6), y = c[1] + 14;
+        /* the pan's count, under it; the two never overlap: each keeps to its own side of the pillar */
+        const lab = side === "act" ? `${n} need action` : `${n} watching`, mid = scr(S, PIVOT)[0];
+        g.save(); g.globalAlpha = S.fade; g.font = `600 13px ${SANS}`; const w = g.measureText(lab).width + 16, y = c[1] + 14;
+        const x = side === "act" ? clamp(Math.min(c[0] - w / 2, mid - 3 - w), 6, S.w - w - 6) : clamp(Math.max(c[0] - w / 2, mid + 3), 6, S.w - w - 6);
         g.fillStyle = "rgba(8,10,22,.74)"; g.beginPath(); g.roundRect(x, y, w, 24, 12); g.fill(); g.fillStyle = `rgb(${col.join(",")})`; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, y + 12.5); g.restore();
       }
       /* the turbines' lights blink on the ridge */
@@ -77,7 +78,7 @@
   /* ---------- the next thing ---------- */
   function card(w, kicker) {
     const n = w.due ? days(w.due) : null;
-    return { kicker, title: w.title, sub: [w.jurisdiction, w.due ? `${w.due} (${when(n)})` : "no date", w.rule || null].filter(Boolean).join(" · "), action: "Open its chronology", go: () => { location.href = "chronology/?watch=" + encodeURIComponent(w.id); }, also: { label: "The watchlist", go: () => tab("watches", "#po-watches") } };
+    return { kicker, title: w.title, sub: [w.jurisdiction, w.due ? `${w.due} (${when(n)})` : "no date", w.rule || null].filter(Boolean).join(" · "), action: "See its history", go: () => { location.href = "chronology/?watch=" + encodeURIComponent(w.id); }, also: { label: "The watchlist", go: () => tab("watches", "#po-watches") } };
   }
   function now() {
     const s = sides();
