@@ -121,7 +121,7 @@ function start() {
       map.forEach((m, k) => {
         const lit = k === sel, P = m.fig.stars.map((p) => S.at(p[0], p[1])), base = S.per(0.016);
         /* the lines: lit gold for the chosen one (drawn on, star to star), a slow breath for the one being suggested */
-        const breath = !still && sel < 0 && map.length ? (Math.floor(t / 4.2) % map.length === k ? Math.pow(Math.sin(((t % 4.2) / 4.2) * Math.PI), 2) : 0) : 0;
+        const breath = still ? (sel < 0 ? 0.7 : 0) : sel < 0 && map.length ? (Math.floor(t / 4.2) % map.length === k ? Math.pow(Math.sin(((t % 4.2) / 4.2) * Math.PI), 2) : 0) : 0;
         const grow = lit ? (still ? 1 : clamp((t - litAt) / 0.7, 0, 1)) : 0, la = lit ? 0.95 : k === hover ? 0.55 : breath * 0.42;
         if (la > 0.02) {
           g.save(); g.lineCap = "round"; g.strokeStyle = `rgba(255,222,150,${(la * F).toFixed(3)})`; g.lineWidth = lit ? 1.9 : 1.4; I.glow(g, "rgba(255,200,110,.9)", lit ? 10 : 6);
