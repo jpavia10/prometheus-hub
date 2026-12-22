@@ -145,7 +145,10 @@
     const size = () => { const r = cv.getBoundingClientRect(); S.w = Math.max(1, r.width); S.h = Math.max(1, r.height); S.dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(S.w * S.dpr); cv.height = Math.round(S.h * S.dpr); };
     const frameOnce = () => { if (S.data == null) return; g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); g.clearRect(0, 0, S.w, S.h); try { o.draw(g, S, PK.ink); } catch (e) { console.error("[inset]", e); } };
     const loop = (t) => { raf = 0; if (!seen || document.hidden) return; S.dt = Math.min(0.1, (t - last) / 1000 || 0.016); last = t; S.t += S.dt; frameOnce(); if (!STILL) raf = requestAnimationFrame(loop); };
-    const refresh = () => { try { S.data = o.data ? o.data(S) : 1; } catch (_) { S.data = null; } if (STILL || !raf) frameOnce(); };
+    /* its readouts come along, as a line under the picture (22 Dec 2026: an inset dropped them, and what they said was lost) */
+    const reads = o.readouts ? h("div.pk-stage-reads.pk-inset-reads") : null; if (reads) frame.after(reads);
+    const paintReads = () => { if (!reads) return; let L = []; try { L = S.data != null && S.data !== 1 ? o.readouts(S.data) || [] : []; } catch (_) { L = []; } reads.replaceChildren(...L.map((r) => h("div.pk-read" + (r.tone ? "." + r.tone : ""), null, h("b", null, String(r.v)), h("span", null, r.k)))); };
+    const refresh = () => { try { S.data = o.data ? o.data(S) : 1; } catch (_) { S.data = null; } paintReads(); if (STILL || !raf) frameOnce(); };
     cv.addEventListener("click", (e) => { const r = cv.getBoundingClientRect(); if (o.tap) { o.tap(e.clientX - r.left, e.clientY - r.top, S); refresh(); } });
     new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }, { rootMargin: "80px" }).observe(cv);
     new ResizeObserver(() => { size(); frameOnce(); }).observe(cv);
