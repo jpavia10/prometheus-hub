@@ -1028,8 +1028,12 @@
     const norm = q.collection === "phase" && /^phase-/.test(q.id) ? PRec.ref("hearth", "phase", q.id.slice(6)) : want;
     const node = [...document.querySelectorAll("[data-rec]")].find((n) => n.dataset.rec === norm);
     if (node && PK.reveal) PK.reveal(node); else if (!node) toast("That record is not on this device");
+    /* the painting and its shelves above can settle a moment later and push the record off the screen: bring it back (22 Dec 2026) */
+    if (node && PK.reveal) for (const ms of [600, 1400]) setTimeout(() => { const r = node.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) PK.reveal(node); }, ms);
   }
   // after the page has loaded, so late images cannot shift the record out of view or outlast its mark
-  if (document.readyState === "complete") setTimeout(openRec, 120); else window.addEventListener("load", () => setTimeout(openRec, 120), { once: true });
+  // a place page (the painting, its card and shelves above the tools) settles for a moment longer before the record is shown
+  const recWait = document.body && document.body.dataset && "place" in document.body.dataset ? 900 : 120;
+  if (document.readyState === "complete") setTimeout(openRec, recWait); else window.addEventListener("load", () => setTimeout(openRec, recWait), { once: true });
   window.addEventListener("hashchange", openRec);
 })();
