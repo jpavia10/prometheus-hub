@@ -30,6 +30,8 @@
     const f = document.getElementById("ae-alert-form"); if (f && f.id) { f.id.value = id; try { f.note.focus({ preventScroll: true }); } catch (_) {} }
   }
 
+  /* stars over the sky above the ridge (fixed, so they stay put night to night); none on the moon or the station's mast */
+  const STARS = (() => { let z = 7; const r = () => ((z = (z * 16807) % 2147483647) / 2147483647); const out = []; while (out.length < 140) { const x = r() * W, y = r() * 560; if (Math.hypot(x - 910, y - 566) < 70 || (x > 600 && x < 830 && y > 360)) continue; out.push([x / W, y / HT, 0.35 + r() * 0.65, 0.6 + r() * 2]); } return out; })();
   /* ---------- the real sky: twilight from the offline sun module, the moon's phase from the date ---------- */
   const mins = (s) => (s ? +s.slice(0, 2) * 60 + +s.slice(3, 5) : null);
   function sky() {
@@ -52,6 +54,12 @@
   const phaseName = (a) => a < 1.85 ? "New moon" : a < 5.54 ? "Waxing crescent" : a < 9.23 ? "First quarter" : a < 12.92 ? "Waxing gibbous" : a < 16.61 ? "Full moon" : a < 20.3 ? "Waning gibbous" : a < 23.99 ? "Last quarter" : a < 27.68 ? "Waning crescent" : "New moon";
 
   let PL = null, spin = 0, flash = -9, flashId = null;
+  /* the page's own words sit over the bottom of the painting on a phone; a label never goes under them (checked twice a second) */
+  let covers = [], coverAt = -9;
+  function covered(S, x, y, w, ht) {
+    if (S.t - coverAt > 0.5 || S.t < coverAt) { coverAt = S.t; covers = [...document.querySelectorAll(".hero h1, .hero .kicker, [data-place-now] > *")].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height); }
+    return covers.some((r) => x < r.right + 4 && x + w > r.left - 4 && y < r.bottom + 4 && y + ht > r.top - 4);
+  }
   const scene = {
     label: "The weather station above the pass road. The cups spin at the last wind reading, the panel glows by the solar budget, the sky follows the real twilight and the moon its phase. The road is lit in three stretches, one per corridor, in the colour of what was last logged. Tap a stretch to log it, the panel for the solar budget.",
     hover(x, y, S) { S.canvas.style.cursor = hit(x, y, S) ? "pointer" : "default"; },
@@ -66,7 +74,13 @@
     draw(g, S) {
       const D = A.data(), B = D.budget, sk = sky(), t = S.t;
       /* the sky follows the real twilight at home */
-      if (sk.dark > 0) { g.save(); g.globalAlpha = sk.dark * S.fade; const gr = g.createLinearGradient(0, 0, 0, S.h); gr.addColorStop(0, "#050816"); gr.addColorStop(0.6, "#0a1024"); gr.addColorStop(1, "#04060c"); g.fillStyle = gr; g.fillRect(0, 0, S.w, S.h); g.restore(); }
+      if (sk.dark > 0) {
+        /* night deepens the painting toward blue without washing it grey, and the stars come out over the ridge */
+        g.save(); g.globalCompositeOperation = "multiply"; g.globalAlpha = Math.min(1, sk.dark * 1.25) * S.fade; const gr = g.createLinearGradient(0, 0, 0, S.h); gr.addColorStop(0, "#2a3570"); gr.addColorStop(0.65, "#3a4478"); gr.addColorStop(1, "#262c48"); g.fillStyle = gr; g.fillRect(0, 0, S.w, S.h); g.restore();
+        if (sk.dark > 0.3) { const k = (sk.dark - 0.3) / 0.35; g.save(); g.globalCompositeOperation = "lighter";
+          STARS.forEach(([u, v, b, f], i) => { const p = scr(S, [u, v]); if (p[1] < 0 || p[1] > S.h || covered(S, p[0] - 2, p[1] - 2, 4, 4)) return; const tw = S.still ? 1 : 0.6 + 0.4 * Math.sin(t * f + i); g.fillStyle = `rgba(225,232,255,${Math.min(1, k) * b * tw * S.fade})`; g.fillRect(p[0], p[1], b > 0.8 ? 2 : 1.3, b > 0.8 ? 2 : 1.3); });
+          g.restore(); }
+      }
       /* the sun breathes while it is up */
       if (sk.dark < 0.3) { const p = scr(S, SUN), r = S.per(0.12) * (S.still ? 1 : 1 + 0.05 * Math.sin(t * 0.8)); g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); gr.addColorStop(0, `rgba(255,220,150,${0.35 * (1 - sk.dark / 0.3) * S.fade})`); gr.addColorStop(1, "rgba(255,200,120,0)"); g.fillStyle = gr; g.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); g.restore(); }
       /* tonight's moon: the dark part laid over the painted full disc */
@@ -96,6 +110,7 @@
         /* its name over the middle of the stretch */
         const mid = seg[Math.floor(seg.length / 2)], label = (a ? short(a) : st.id) + (on ? ` · ${a.status}` : " · not logged");
         g.save(); g.globalAlpha = S.fade; g.font = `500 13px ${SANS}`; const w = g.measureText(label).width + 18, x = clamp(mid[0] - w / 2, 6, S.w - w - 6), y = mid[1] + 14;
+        if (covered(S, x, y, w, 26)) { g.restore(); return; }   /* never over the headline or the card */
         g.fillStyle = "rgba(6,10,18,.74)"; g.beginPath(); g.roundRect(x, y, w, 26, 13); g.fill(); g.fillStyle = on ? `rgb(${c.join(",")})` : "#dfe6f5"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(label, x + 9, y + 13); g.restore();
       });
     },
