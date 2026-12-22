@@ -1,0 +1,84 @@
+{
+ "taken": "2026-12-22T21:47:05Z",
+ "pillars": {
+  "atlas": {
+   "load_s": 0.29,
+   "first": {
+    "url": "/pillars/atlas/",
+    "y": 0,
+    "pageScreens": 3,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The mill",
+     "Look it up"
+    ],
+    "tabs": [
+     "Next pay",
+     "Pay track",
+     "Pay schedule",
+     "Pay stubs",
+     "Time off",
+     "Work dates",
+     "What the other pillar\u2026",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "Set your paydays",
+   "goldTitle": "When are you paid?",
+   "land": {
+    "url": "/pillars/atlas/",
+    "y": 526,
+    "pageScreens": 3,
+    "cover": 53,
+    "topEl": "p.place-sub \"How often, and your last payday. Every payday afte\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The mill",
+     "Look it up"
+    ],
+    "tabs": [
+     "Next pay",
+     "Pay track",
+     "Pay schedule",
+     "Pay stubs",
+     "Time off",
+     "Work dates",
+     "What the other pillar\u2026",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": [
+     [
+      "input",
+      24,
+      24,
+      ""
+     ]
+    ]
+   },
+   "errors": []
+  }
+ }
+}
