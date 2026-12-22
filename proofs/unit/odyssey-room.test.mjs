@@ -27,3 +27,9 @@ test("the room opens on the painted window and keeps every tool, the globe among
   for (const [x, y] of glass) { assert.ok(x >= -10 && x <= 1080); assert.ok(y > 450 && y < 1120); }
   assert.doesNotMatch(app, /4,632 ft/);
 });
+
+test("the globe sizes itself when its section opens (it was 1 x 1 when mounted in a hidden section)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const room = readFileSync(new URL("../../pillars/odyssey/room.js", import.meta.url), "utf8");
+  assert.match(room, /new ResizeObserver\(\(\) => \{ size\(\); frameOnce\(\); \}\)\.observe\(cv\)/);
+});
