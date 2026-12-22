@@ -1,0 +1,101 @@
+{
+ "taken": "2026-12-22T19:38:16Z",
+ "pillars": {
+  "garage": {
+   "load_s": 3.79,
+   "first": {
+    "url": "/pillars/garage/",
+    "y": 0,
+    "pageScreens": 3.4,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "the owner",
+      1
+     ]
+    ],
+    "shelves": [
+     "The garage",
+     "Look it up"
+    ],
+    "tabs": [
+     "Bay",
+     "Log a service",
+     "What's due",
+     "Miles and MPG",
+     "Trip cost",
+     "Recalls and chains",
+     "Fuel",
+     "Paperwork",
+     "For a buyer",
+     "Look it up",
+     "Mileage baseline and\u2026",
+     "From the manuals",
+     "Service bulletins",
+     "Tires and chain contr\u2026",
+     "What California charg\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "Log a service",
+   "goldTitle": "Log the last service you did",
+   "land": {
+    "url": "/pillars/garage/",
+    "y": 1249,
+    "pageScreens": 3,
+    "cover": 170,
+    "topEl": "main#app \"BayLog a serviceWhat's dueMiles and MPGTrip costRe\"",
+    "fieldsInView": 6,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "the owner",
+      1
+     ]
+    ],
+    "shelves": [
+     "The garage",
+     "Look it up"
+    ],
+    "tabs": [
+     "Bay",
+     "Log a service",
+     "What's due",
+     "Miles and MPG",
+     "Trip cost",
+     "Recalls and chains",
+     "Fuel",
+     "Paperwork",
+     "For a buyer",
+     "Look it up",
+     "Mileage baseline and\u2026",
+     "From the manuals",
+     "Service bulletins",
+     "Tires and chain contr\u2026",
+     "What California charg\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
