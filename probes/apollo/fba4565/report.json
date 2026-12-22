@@ -1,0 +1,465 @@
+{
+ "pillar": "apollo",
+ "taken": "2026-12-22T06:28:05Z",
+ "sets": {
+  "before": {
+   "commit": "dfa58e1a61c9c8c96b78f328397fbb88d913a901",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.22,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Apollo Temple"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Body \u00b7 health"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Logging streak"
+       ],
+       [
+        "button.pk-cp-pill",
+        11.5,
+        "\u25b6 4-4-4-4 Recovery Breath"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "div.stat-k",
+        10,
+        "Logging Streak"
+       ],
+       [
+        "h2",
+        11,
+        "7-Axis Biometric Radar"
+       ],
+       [
+        "button#aq-copy.btn.quiet",
+        12.5,
+        "Carry Forward Yesterday"
+       ],
+       [
+        "button#aq-water.btn.quiet",
+        12.5,
+        "+2 Cups Water"
+       ],
+       [
+        "button#aq-steps.btn.quiet",
+        12.5,
+        "+2,000 Steps"
+       ],
+       [
+        "label.f",
+        10.5,
+        "Day"
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "Training / food note"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Nothi"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Kairos"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 3620
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.18,
+     "audit": {
+      "small": [
+       [
+        "span.name",
+        12,
+        "Apollo Temple"
+       ],
+       [
+        "a",
+        11,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        11.5,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        10,
+        "Prometheus"
+       ],
+       [
+        "p.kicker",
+        10.5,
+        "Body \u00b7 health"
+       ],
+       [
+        "button.pk-more",
+        11,
+        "More"
+       ],
+       [
+        "span",
+        10.5,
+        "Logging streak"
+       ],
+       [
+        "button.pk-cp-pill",
+        11.5,
+        "\u25b6 4-4-4-4 Recovery Breath"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ],
+       [
+        "div.stat-k",
+        10,
+        "Logging Streak"
+       ],
+       [
+        "h2",
+        11,
+        "7-Axis Biometric Radar"
+       ],
+       [
+        "button#aq-copy.btn.quiet",
+        12.5,
+        "Carry Forward Yesterday"
+       ],
+       [
+        "button#aq-water.btn.quiet",
+        12.5,
+        "+2 Cups Water"
+       ],
+       [
+        "button#aq-steps.btn.quiet",
+        12.5,
+        "+2,000 Steps"
+       ],
+       [
+        "label.f",
+        10.5,
+        "Day"
+       ],
+       [
+        "label.f.wide",
+        10.5,
+        "Training / food note"
+       ],
+       [
+        "span",
+        12,
+        "Your entries stay in this browser. Nothi"
+       ],
+       [
+        "button#export.btn.quiet",
+        12.5,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        12.5,
+        "Import"
+       ],
+       [
+        "a",
+        12,
+        "Code and homework"
+       ],
+       [
+        "span.compass-name",
+        10.5,
+        "Kairos"
+       ],
+       [
+        "span",
+        9,
+        "Core"
+       ],
+       [
+        "span",
+        11,
+        "\u2318K"
+       ]
+      ],
+      "tiny": [
+       [
+        "a",
+        49,
+        27,
+        "Desk"
+       ],
+       [
+        "button.pk-world-btn",
+        90,
+        32,
+        "\u2726 World"
+       ],
+       [
+        "a.back",
+        121,
+        30,
+        "Prometheus"
+       ],
+       [
+        "button.pk-more",
+        40,
+        22,
+        "More"
+       ],
+       [
+        "button.pk-cp-pill",
+        165,
+        30,
+        "\u25b6 4-4-4-4 Recovery Breath"
+       ],
+       [
+        "input.pk-cp-range",
+        1133,
+        40,
+        "Daily training minutes at 4,63"
+       ],
+       [
+        "button#t-today.tab",
+        128,
+        40,
+        "Today & Radar"
+       ],
+       [
+        "button#t-trend.tab",
+        138,
+        40,
+        "Review & Trends"
+       ],
+       [
+        "button#t-data.tab",
+        139,
+        40,
+        "Foods & 40 Labs"
+       ],
+       [
+        "button#t-hist.tab",
+        132,
+        40,
+        "History & Goals"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        97,
+        40,
+        "All Panels"
+       ],
+       [
+        "button#aq-copy.btn.quiet",
+        168,
+        34,
+        "Carry Forward Yesterday"
+       ],
+       [
+        "button#aq-water.btn.quiet",
+        110,
+        34,
+        "+2 Cups Water"
+       ],
+       [
+        "button#aq-steps.btn.quiet",
+        103,
+        34,
+        "+2,000 Steps"
+       ],
+       [
+        "button#export.btn.quiet",
+        65,
+        34,
+        "Export"
+       ],
+       [
+        "button#import.btn.quiet",
+        66,
+        34,
+        "Import"
+       ],
+       [
+        "button.pk-cmd-btn",
+        44,
+        42,
+        "\u2318K"
+       ]
+      ],
+      "wide": 1440,
+      "high": 2595
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "fba4565cb9dce6c51908beb792e7e5e28dcb81a7",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-logged.png",
+      "phone-05-arch.png"
+     ],
+     "errors": [],
+     "load_s": 0.26,
+     "audit": {
+      "small": [
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Training Load:"
+       ]
+      ],
+      "tiny": [],
+      "wide": 384,
+      "high": 4629
+     },
+     "before": {
+      "title": "Log today's line",
+      "go": "Log today"
+     },
+     "after_log": {
+      "title": "1 of 5 targets met",
+      "sub": "Still to go: 1 h sleep, 2,800 steps, 150 g protein",
+      "go": "Add to today"
+     },
+     "arch": {
+      "sel": "train",
+      "kicker": "Today \u00b7 Training",
+      "title": "40 of 30 min"
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-logged.png",
+      "desktop-05-arch.png"
+     ],
+     "errors": [],
+     "load_s": 0.19,
+     "audit": {
+      "small": [
+       [
+        "span.pk-cp-lbl",
+        11.5,
+        "Training Load:"
+       ],
+       [
+        "button#pk-cockpit-btn.pk-cockpit-btn",
+        11,
+        "All Panels"
+       ]
+      ],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        918,
+        40,
+        "Daily training minutes"
+       ]
+      ],
+      "wide": 1440,
+      "high": 3838
+     },
+     "before": {
+      "title": "Log today's line",
+      "go": "Log today"
+     },
+     "after_log": {
+      "title": "1 of 5 targets met",
+      "sub": "Still to go: 1 h sleep, 2,800 steps, 150 g protein",
+      "go": "Add to today"
+     },
+     "arch": {
+      "sel": "train",
+      "kicker": "Today \u00b7 Training",
+      "title": "40 of 30 min"
+     }
+    }
+   ]
+  }
+ }
+}
