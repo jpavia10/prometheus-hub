@@ -102,10 +102,17 @@
     ["wx", "Storm watch", "Weather service forecast and alerts", "#b-wx", "M-24 6a16 16 0 0 1 8 -30a20 20 0 0 1 36 6a14 14 0 0 1 -4 24z M-6 14l-6 14 M8 14l-6 14"],
     ["risk", "Local risk", "Hazards and the county's alerts", "#b-profile", "M0 -30l28 50h-56z M0 -10v14 M0 12v2"],
   ];
+  /* the sourced reference panels this pillar carries (kit/refs.js), each one tap away: real things to open on a fresh device */
+  function refShelf() {
+    const L = (window.PK_REFS_LIST || []).filter((r) => r.el && r.el.isConnected);
+    return L.length ? { id: "refs", title: "Worth knowing", note: "Sourced: every line with the page it came from", shape: "square", items: L.map((r, i) => ({ id: r.id || "r" + i, title: r.title, sub: `${r.n} sourced line${r.n === 1 ? "" : "s"}${r.intro ? " · " + r.intro : ""}`, art: { sig: "ref" + (r.id || i) + r.n, draw: (g, w, ht) => { const bg = g.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, "#1b1e2a"); bg.addColorStop(1, "#07080d"); g.fillStyle = bg; g.fillRect(0, 0, w, ht); g.strokeStyle = "#f4d494"; g.lineWidth = Math.max(2, w / 46); g.lineCap = "round"; const x0 = w * 0.3, x1 = w * 0.7; for (let k = 0; k < 4; k++) { const y = ht * (0.32 + k * 0.12); g.globalAlpha = k ? 0.55 : 1; g.beginPath(); g.moveTo(x0, y); g.lineTo(k ? x1 - (k % 2) * w * 0.12 : x1, y); g.stroke(); } g.globalAlpha = 1; } }, open: () => { if (PK.reveal) PK.reveal(r.el); else r.el.scrollIntoView({ block: "start" }); } })) } : null;
+  }
+  addEventListener("pk:refs", () => { clearTimeout(refShelf.t); refShelf.t = setTimeout(() => { try { if (typeof PL !== "undefined" && PL && PL.refresh) PL.refresh(); } catch (_) {} }, 120); });
   function shelves() {
     const X = read(), dated = [...X.expired, ...X.soon].slice(0, 12);
     return [
       dated.length ? { id: "dates", title: "Past or near its date", note: "Restock and mark the new date", shape: "square", items: dated.map((it) => ({ id: it.id, title: it.name, sub: `${it.expiry < X.t ? "expired" : "expires"} ${it.expiry} · ${it.location || "bag"}`, art: { sig: "i" + it.id + it.expiry, draw: (g, w, ht) => door(g, w, ht, ICON[it.category] || ICON.default, it.expiry < X.t ? "#ff9a9a" : "#ffd29a") }, open: () => A.restock(it.id) })) } : null,
+      refShelf(),
       { id: "tools", title: "The gear room", shape: "square", items: TOOLS.map(([id, t, sb, q, d]) => ({ id, title: t, sub: sb, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => reveal(q) })) },
     ];
   }
