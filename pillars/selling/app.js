@@ -104,7 +104,7 @@
     }).join("");
     let headline;
     if (hasRule || feePct !== null) {
-      const estFee = hasRule ? SELLING.feeFor(SELLING.FEES[ruleKey], price) : Math.round(((price + ship) * (feePct / 100) + feeFixed) * 100) / 100;
+      const estFee = hasRule ? SELLING.feeFor(SELLING.FEES[ruleKey], price) : Math.round((price * (feePct / 100) + feeFixed) * 100) / 100;   // the same fee the ledger counts once it is staged (SELLING.predicted)
       const net = Math.round((price - estFee - ship - pack) * 100) / 100;
       headline = `Projected fee: <b>${money(estFee)}</b> · Projected net: <b class="${net >= 0 ? "up" : "down"}">${money(net)}</b>`;
     } else {
@@ -156,9 +156,7 @@
     const completed = list.filter((it) => it.soldPrice != null);
     let predSum = 0, realSum = 0;
     const dRows = completed.slice(0, 6).map((it) => {
-      const pRaw = it.feeRule ? SELLING.net({ price: it.price, feeRule: it.feeRule, shipping: it.shipEst, packaging: it.packaging }).net : SELLING.net({ price: it.price, feePct: it.feePct, shipping: it.shipEst, packaging: it.packaging }).net;
-      const p = pRaw != null ? (it.feeRule ? pRaw : pRaw - (+it.feeFixed || 0)) : null;
-      const r = SELLING.net({ price: it.soldPrice, fee: it.feeActual, shipping: it.shipActual, packaging: it.packagingActual ?? it.packaging }).net;
+      const p = SELLING.predicted(it), r = SELLING.actual(it);
       if (p != null && r != null) { predSum += p; realSum += r; }
       const diff = p != null && r != null ? r - p : null;
       return `<div class="kv"><span>${esc(it.title)}</span><b>${r != null ? money(r) : "—"}${diff != null ? ` <small class="${diff >= 0 ? "up" : "down"}">(${diff >= 0 ? "+" : ""}${money(diff)})</small>` : ""}</b></div>`;
@@ -197,8 +195,8 @@
     for (const it of list) {
       const k = (it.batch || "Unbatched").trim() || "Unbatched";
       if (!byBatch[k]) byBatch[k] = { count: 0, gross: 0, net: 0 };
-      const r = it.soldPrice != null ? SELLING.net({ price: it.soldPrice, fee: it.feeActual, shipping: it.shipActual, packaging: it.packagingActual ?? it.packaging }) : SELLING.net({ price: it.price, feePct: it.feePct, feeRule: it.feeRule, shipping: it.shipEst, packaging: it.packaging });
-      byBatch[k].count++; byBatch[k].gross += +(it.soldPrice != null ? it.soldPrice : it.price) || 0; if (r.net != null) byBatch[k].net += r.net - (+it.feeFixed || 0);
+      const n = it.soldPrice != null ? SELLING.actual(it) : SELLING.predicted(it);
+      byBatch[k].count++; byBatch[k].gross += +(it.soldPrice != null ? it.soldPrice : it.price) || 0; if (n != null) byBatch[k].net += n;
     }
     const batchRows = Object.entries(byBatch).map(([k, v]) => `<div class="kv"><span><b>${esc(k)}</b> (${v.count} items · ${money(v.gross)})</span><b>${money(v.net)} net</b></div>`);
     const bTotals = Object.values(byBatch).reduce((a, v) => ({ count: a.count + v.count, gross: a.gross + v.gross, net: a.net + v.net }), { count: 0, gross: 0, net: 0 });
@@ -209,9 +207,7 @@
     const el = $("#s-list"); if (!list.length) { el.innerHTML = `<p class="empty">Nothing staged yet.</p>`; return; }
     el.innerHTML = "";
     for (const it of list) {
-      const predRaw = it.feeRule ? SELLING.net({ price: it.price, feeRule: it.feeRule, shipping: it.shipEst, packaging: it.packaging }).net : SELLING.net({ price: it.price, feePct: it.feePct, shipping: it.shipEst, packaging: it.packaging }).net;
-      const pred = predRaw != null ? (it.feeRule ? predRaw : predRaw - (+it.feeFixed || 0)) : null;
-      const real = it.soldPrice != null ? SELLING.net({ price: it.soldPrice, fee: it.feeActual, shipping: it.shipActual, packaging: it.packagingActual ?? it.packaging }) : null;
+      const pred = SELLING.predicted(it), realNet = SELLING.actual(it), real = realNet != null ? { net: realNet } : null;
       el.append(h("div.item", null,
         h("h3", null, h("span.t", null, it.title), h("span.stage st-" + it.stage, null, it.stage)),
         h("div.stat-s", null, `${it.batch ? it.batch + " · " : ""}list ${money(it.price)} · est net ${pred != null ? money(pred) : "—"}${real && real.net != null ? ` · actual ${money(real.net)}` : ""}${it.tracking ? ` · ${it.tracking}` : ""}${it.busRecorded ? " · on bus" : ""}`),
@@ -293,6 +289,16 @@
   $("#export").onclick = () => download(`selling_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
 
+  /* for the painted packing room (room.js, 22 Dec 2026): the items, their next step and the listing text, through the same dialogs */
+  const cleanTitle = (it) => String(it.title || "").split(" — ")[0].trim();
+  const blockerOf = (it) => { const s = PIPE && it.batch ? PIPE.skus.find((x) => x.sku === it.batch) : null; return /\b(BLOCKED|PARKED)\b/.test(it.title || "") && s ? { state: s.state, text: s.blocker } : null; };
+  const listedFor = (it) => it.stage === "listed" ? daysBetween(it.listedDate || it.date || (it.at || day()).slice(0, 10), day()) : null;
+  window.AGORA = {
+    items, paint, advance, recordPayout, cleanTitle, blockerOf, listedFor,
+    copy(it) { $("#s-copy-box").value = buildFbCopy(cleanTitle(it), it.price); },
+    relist(it) { S.update("items", it.id, { listedDate: day() }); toast("Relist timer reset"); paint(); },
+  };
+
   fillPresets();
   fetch("./data/fees-nov2026.json").then((r) => (r.ok ? r.json() : null)).then((j) => {
     if (!j || !j.fees) return;
@@ -310,8 +316,8 @@
     const host = $("#app");
     if (!host || typeof host.appendChild !== "function" || $("#s-comp-v2")) return;
     const sec = h("section.glass", { id: "s-comp-v2", style: "margin-top:14px" });
-    sec.innerHTML = `<h2>4-Platform Fee Comparator &amp; Dimensional Weight Check</h2>
-      <p class="stat-s">Compare net proceeds across eBay, Mercari, Poshmark, and Local Pickup, and check whether parcel box dimensions trigger USPS/UPS 166-divisor dimensional billing.</p>
+    sec.innerHTML = `<h2>Fee comparison &amp; dimensional weight</h2>
+      <p class="stat-s">Compare what you keep on each marketplace that ships, and check whether parcel box dimensions trigger USPS/UPS 166-divisor dimensional billing.</p>
       <div class="form" style="margin-top:8px">
         <label class="f">Ask Price<input id="sc-p" type="number" min="0" step="1" placeholder="$"></label>
         <label class="f">Ship Cost<input id="sc-sh" type="number" min="0" step="0.5" placeholder="$"></label>
@@ -325,7 +331,7 @@
       const p = pRaw !== "" && Number.isFinite(+pRaw) && +pRaw > 0 ? +pRaw : null;
       const sh = shRaw !== "" && Number.isFinite(+shRaw) && +shRaw >= 0 ? +shRaw : 0;
       if (p == null) {
-        $("#sc-out").innerHTML = `<p class="stat-s">Enter an ask price above to compare net proceeds across Local Pickup, Mercari, eBay, and Poshmark (add box dimensions and scale weight to check dimensional billing).</p>`;
+        $("#sc-out").innerHTML = `<p class="stat-s">Enter an ask price above to compare what you keep on each marketplace that ships (add box dimensions and scale weight to check dimensional billing).</p>`;
         return;
       }
       const dims = String($("#sc-dim").value || "").trim().split(/[x×* ]+/i).map(Number).filter((n) => Number.isFinite(n) && n > 0);
@@ -341,14 +347,11 @@
       } else if (actLb != null) {
         wtLine = `<div class="stat-s" style="margin-bottom:6px"><span class="pill">Scale Wt: ${actLb} lb</span> (enter L×W×H to check dim weight)</div>`;
       }
-      const rows = [
-        ["Local Pickup (Cash)", 0, p],
-        ["Mercari", +(p * 0.10).toFixed(2), +(p * 0.90 - sh).toFixed(2)],
-        ["eBay Standard", +(p * 0.136 + (p > 10 ? 0.4 : 0.3)).toFixed(2), +(p - (p * 0.136 + (p > 10 ? 0.4 : 0.3)) - sh).toFixed(2)],
-        ["Poshmark", +(p < 15 ? 2.95 : p * 0.20).toFixed(2), +(p - (p < 15 ? 2.95 : p * 0.20) - sh).toFixed(2)]
-      ].sort((a, b) => b[2] - a[2]);
+      /* (22 Dec 2026) the rows come from the same published schedules as the rest of the page (SELLING.FEES), so Facebook, his
+         channel, is in it; local pickup is gone because this pipeline ships only, and OfferUp no longer ships at all. */
+      const rows = Object.entries(SELLING.FEES).filter(([k]) => k !== "offerup").map(([, r]) => { const fee = SELLING.feeFor(r, p); return [r.label, fee, SELLING.cents(p - fee - sh)]; }).sort((a, b) => b[2] - a[2]);
       $("#sc-out").innerHTML = wtLine +
-        rows.map(([n, fee, net], i) => `<div class="kv"><span>${i === 0 ? "<b>" + n + " (Best Net)</b>" : n} · fee ${money(fee)}</span><b>${money(net)} net</b></div>`).join("");
+        rows.map(([n, fee, net], i) => `<div class="kv"><span>${i === 0 ? "<b>" + n + " · keeps the most</b>" : n} · fee ${money(fee)}</span><b>${money(net)} net</b></div>`).join("");
     }
     ["sc-p", "sc-sh", "sc-dim", "sc-lb"].forEach((id) => $("#" + id).addEventListener("input", upd));
     upd();
