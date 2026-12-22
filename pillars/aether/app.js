@@ -23,16 +23,31 @@
     { id: "blanket", name: "Electric Blanket (Low)", watts: 75, defaultH: 4, on: false, essential: false },
   ];
 
+  /* The three corridors he watches (22 Dec 2026). They used to arrive with conditions filled in (status, wind, AQI, a note) and dated
+     the day the page first opened, so a pass nobody had looked at read as checked and clear, here and in Bastion, which reads these.
+     A corridor now starts "not logged" until he logs it or the home weather reading fills the home road. A stored corridor still
+     holding exactly the old made-up values is put back to "not logged" (OLD_SEED); one he has logged is never touched. */
   const DEFAULT_CORRIDORS = [
-    { id: "tejon", corridor: "I-5 Tejon / Grapevine (4,144 ft)", status: "clear", aqi: 34, windMph: 14, note: "Nominal pass flow · carry winter chains Nov–Apr", updated: day() },
-    { id: "frazier", corridor: "mountain road / valley", status: "clear", aqi: 29, windMph: 11, note: "Dry pavement · frost watch overnight", updated: day() },
-    { id: "pmc", corridor: "Mil Potrero Hwy · Pine Mountain Club (5,550 ft)", status: "advisory", aqi: 28, windMph: 18, note: "Gusts above 5,000 ft · shaded ice patches after storms", updated: day() },
+    { id: "tejon", corridor: "I-5 Tejon / Grapevine (4,144 ft)", status: "unlogged", aqi: null, windMph: null, note: "", updated: null },
+    { id: "frazier", corridor: "mountain road / valley", status: "unlogged", aqi: null, windMph: null, note: "", updated: null },
+    { id: "pmc", corridor: "Mil Potrero Hwy · Pine Mountain Club (5,550 ft)", status: "unlogged", aqi: null, windMph: null, note: "", updated: null },
   ];
+  const OLD_SEED = {
+    tejon: { status: "clear", aqi: 34, windMph: 14, note: "Nominal pass flow · carry winter chains Nov–Apr" },
+    frazier: { status: "clear", aqi: 29, windMph: 11, note: "Dry pavement · frost watch overnight" },
+    pmc: { status: "advisory", aqi: 28, windMph: 18, note: "Gusts above 5,000 ft · shaded ice patches after storms" },
+  };
+  const madeUp = (a) => { const o = a && OLD_SEED[a.id]; return !!o && a.status === o.status && a.aqi === o.aqi && a.windMph === o.windMph && a.note === o.note; };
+  const logged = (a) => a && a.status && a.status !== "unlogged";
 
   const getSolar = () => S.get("solar", { season: "autumn", arrayW: 400, bankWh: 2048, derate: 0.78, loads: {} });
   const getAlerts = () => {
     const cur = S.get("alerts", null);
-    if (Array.isArray(cur) && cur.length) return cur;
+    if (Array.isArray(cur) && cur.length) {
+      if (!cur.some(madeUp)) return cur;
+      const fixed = cur.map((a) => (madeUp(a) ? { ...a, status: "unlogged", aqi: null, windMph: null, note: "", updated: null } : a));
+      S.set("alerts", fixed); return fixed;
+    }
     S.set("alerts", DEFAULT_CORRIDORS);
     return DEFAULT_CORRIDORS;
   };
@@ -99,6 +114,7 @@
     FEEDS,
     feedUrl,
     computeBudget,
+    logged,
     data: () => ({
       solar: getSolar(),
       budget: computeBudget(getSolar(), APPLIANCES),
@@ -163,7 +179,7 @@
         <form class="form ae-plate" id="ae-alert-form" style="margin-top:14px">
           <label class="f">Corridor<select name="id"></select></label>
           <label class="f">Status<select name="status"><option value="clear">clear</option><option value="advisory">advisory</option><option value="watch">watch</option><option value="closed">closed</option></select></label>
-          <label class="f">Wind (mph)<input name="windMph" type="number" min="0" max="150" value="14"></label>
+          <label class="f">Wind (mph)<input name="windMph" type="number" min="0" max="150" placeholder="mph"></label>
           <label class="f wide">Field note<input name="note" maxlength="140" placeholder="Fog at 4,200 ft, chains R2 required..."></label>
           <button class="btn quiet" type="submit">Update Corridor</button>
         </form>
@@ -285,8 +301,8 @@
 
     const pills = { clear: "pill", advisory: "pill warn", watch: "pill warn", closed: "pill hot" };
     $("#ae-alerts").replaceChildren(...D.alerts.map((a) => h("div.kv.ae-corr.st-" + (a.status || "clear"), null,
-      h("span", null, h("b", null, a.corridor), h("br"), h("span.stat-s", null, `${a.note} · Wind ${a.windMph} mph · AQI ${a.aqi} · ${a.updated}`)),
-      h("span." + (pills[a.status] || "pill"), null, a.status)
+      h("span", null, h("b", null, a.corridor), h("br"), h("span.stat-s", null, logged(a) ? [a.note || null, a.windMph != null ? `Wind ${a.windMph} mph` : null, a.aqi != null ? `AQI ${a.aqi}` : null, a.updated ? `logged ${a.updated}` : null].filter(Boolean).join(" · ") : "Not logged yet. Log what you see below.")),
+      h("span." + (pills[a.status] || "pill"), null, logged(a) ? a.status : "not logged")
     )));
     $("#ae-alert-form").id.replaceChildren(...D.alerts.map((a) => h("option", { value: a.id }, a.corridor)));
 
@@ -347,7 +363,7 @@
   $("#ae-alert-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target, list = getAlerts();
-    const next = list.map((a) => a.id === f.id.value ? { ...a, status: f.status.value, windMph: +f.windMph.value || 0, note: f.note.value.trim() || a.note, updated: day() } : a);
+    const next = list.map((a) => a.id === f.id.value ? { ...a, status: f.status.value, windMph: f.windMph.value === "" ? null : +f.windMph.value, note: f.note.value.trim() || (logged(a) ? a.note : ""), updated: day() } : a);
     S.set("alerts", next);
     if (window.PB && PB.events) PB.events.publish({ type: "aether.alert", pillar: "aether", ref: f.id.value, title: `${f.id.value}: ${f.status.value}` });
     f.note.value = "";
@@ -386,7 +402,7 @@
       /* BAS-GEM-04 / AET-GEM-04 shared cache (2026-11-17): prometheus.shared.wx is the
          cross-pillar weather snapshot Bastion and Hearth's temp check read. */
       try { localStorage.setItem("prometheus.shared.wx", JSON.stringify({ fetchedAt: new Date().toISOString(), tempF: wx.tempF, windMph: wx.windMph, alerts: [] })); } catch (_) {}
-      const alerts = getAlerts().map((a, idx) => idx === 1 ? { ...a, windMph: wx.windMph, status: wx.windMph >= 35 ? "advisory" : a.status, updated: day() } : a);
+      const alerts = getAlerts().map((a, idx) => a.id === "frazier" ? { ...a, windMph: wx.windMph, status: wx.windMph >= 35 ? "advisory" : logged(a) ? a.status : "clear", note: logged(a) && a.note ? a.note : "From the home weather reading", updated: day() } : a);
       S.set("alerts", alerts);
       toast(`Synced the field reading (${wx.tempF}°F, ${wx.windMph} mph wind)`);
       paint();
