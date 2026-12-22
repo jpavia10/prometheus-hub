@@ -54,10 +54,19 @@
   }
   /* the monitor: the game in your own words */
   const mon = document.createElement("canvas"); mon.width = 640; mon.height = 520; const mg = mon.getContext("2d"); let monSig = "";
-  function drawMonitor(g, nx) {
-    const sig = g ? "g" + g.title : "n" + (nx ? nx.title : ""); if (sig === monSig) return; monSig = sig;
-    const w = mon.width, ht = mon.height, hu = g ? L.hueOf(g.title) : 270, bg = mg.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, `hsl(${hu} 50% 16%)`); bg.addColorStop(1, "#08060f"); mg.fillStyle = bg; mg.fillRect(0, 0, w, ht);
-    mg.textAlign = "left"; mg.textBaseline = "alphabetic"; mg.fillStyle = "#d9b8ff"; mg.font = `600 26px ${SANS}`; mg.fillText(g ? (L.ST[g.status] || g.status) + (g.takeDate ? " · his words, " + g.takeDate : "") : "Next up", 34, 60);
+  /* vis: how much of the monitor's width is on screen (a phone shows its left part only, 22 Dec probe a0069d0); the words are laid out
+     inside that part, and when the monitor is small on screen it shows the title large and leaves the quote to the card below */
+  function drawMonitor(g, nx, vis, small) {
+    const sig = (g ? "g" + g.title : "n" + (nx ? nx.title : "")) + "|" + vis.toFixed(2) + small; if (sig === monSig) return; monSig = sig;
+    const w = mon.width * vis, ht = mon.height, hu = g ? L.hueOf(g.title) : 270, bg = mg.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, `hsl(${hu} 50% 16%)`); bg.addColorStop(1, "#08060f"); mg.fillStyle = bg; mg.fillRect(0, 0, w, ht);
+    if (vis < 1) { mg.fillStyle = "#08060f"; mg.fillRect(w, 0, mon.width - w, ht); }
+    if (small) {
+      mg.textAlign = "left"; mg.textBaseline = "alphabetic"; mg.fillStyle = "#d9b8ff"; mg.font = `700 54px ${SANS}`; mg.fillText(g ? (L.ST[g.status] || g.status) : "Next up", 30, 92, w - 60);
+      mg.fillStyle = "#ffffff"; mg.font = `800 82px ${SANS}`; wrap(mg, g ? g.title : nx ? nx.title : "Your library", 30, 200, w - 60, 90, 3);
+      for (let y = 0; y < ht; y += 3) { mg.fillStyle = "rgba(0,0,0,.12)"; mg.fillRect(0, y, w, 1); }
+      return;
+    }
+    mg.textAlign = "left"; mg.textBaseline = "alphabetic"; mg.fillStyle = "#d9b8ff"; mg.font = `600 26px ${SANS}`; mg.fillText(g ? (L.ST[g.status] || g.status) + (g.takeDate ? " · his words, " + g.takeDate : "") : "Next up", 34, 60, w - 68);
     mg.fillStyle = "#ffffff"; mg.font = `700 44px ${SANS}`; wrap(mg, g ? g.title : nx ? nx.title : "Your library", 34, 118, w - 68, 50, 2);
     mg.fillStyle = "#efe2ff"; mg.font = `italic 400 31px ${SERIF}`; wrap(mg, g ? (g.hisTake ? `“${g.hisTake}”` : g.note || "No words of his on this one yet.") : nx ? nx.note || "" : "", 34, 230, w - 68, 40, 6);
     for (let y = 0; y < ht; y += 3) { mg.fillStyle = "rgba(0,0,0,.12)"; mg.fillRect(0, y, w, 1); }
@@ -86,18 +95,19 @@
         g.save(); g.globalCompositeOperation = "lighter"; g.beginPath(); q.forEach((v, k) => (k ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath();
         g.shadowColor = `hsl(${L.hueOf(gm.title)} 90% 65%)`; g.shadowBlur = on ? 26 : 12; g.strokeStyle = on ? "rgba(244,212,148,.95)" : `hsla(${L.hueOf(gm.title)},90%,70%,.45)`; g.lineWidth = on ? 2.5 : 1.2; g.stroke(); g.restore();
       });
-      drawMonitor(selected(), L.nextUp()[0]);
+      const mq = scr(S, MONITOR), ml = Math.min(mq[0][0], mq[3][0]), mr = Math.max(mq[1][0], mq[2][0]), vis = clamp((S.w - 8 - ml) / (mr - ml), 0.3, 1);
+      drawMonitor(selected(), L.nextUp()[0], Math.round(vis * 20) / 20, (mr - ml) * vis < 220);
       g.globalAlpha = 0.9 * S.fade; PK.onQuad(g, mon, scr(S, MONITOR), 14, (k) => -0.1 * k); g.globalAlpha = 1;
       /* where the row goes on: a small count under the cabinets */
-      const l = lib(), r = scr(S, ROW), cx = (r[0][0] + r[1][0]) / 2, y = r[2][1] + 18;
-      g.font = `500 13px ${SANS}`; g.textAlign = "center"; g.fillStyle = "rgba(233,210,255,.9)"; if (l.length) g.fillText(`${((first % l.length) + l.length) % l.length + 1}–${((first + 2) % l.length + l.length) % l.length + 1} of ${l.length} · swipe for more`, cx, y);
+      const l = lib(), r = scr(S, ROW), y = r[2][1] + 18;
+      g.font = `500 13px ${SANS}`; const tw = g.measureText("00–00 of 00 · swipe for more").width, cx = clamp((r[0][0] + r[1][0]) / 2, tw / 2 + 10, S.w - tw / 2 - 10); g.textAlign = "center"; g.fillStyle = "rgba(233,210,255,.9)"; if (l.length) g.fillText(`${((first % l.length) + l.length) % l.length + 1}–${((first + 2) % l.length + l.length) % l.length + 1} of ${l.length} · swipe for more`, cx, y);
     },
   };
 
   /* ---------- the next thing ---------- */
   function now() {
     const g = selected();
-    if (g) return { kicker: (L.ST[g.status] || g.status) + (g.coopDad ? " · with Dad" : ""), title: g.title, sub: [g.platforms && g.platforms.length ? g.platforms.join(", ") : null, g.mentions ? `${g.mentions} messages about it` : null, g.lastMention ? "last spoke of it " + g.lastMention : null].filter(Boolean).join(" · "), action: "Open its journal", go: () => open(g), also: { label: "Back to the row", go: () => pick(null) } };
+    if (g) return { kicker: (L.ST[g.status] || g.status) + (g.coopDad ? " · with Dad" : ""), title: g.title, sub: (g.hisTake ? `“${g.hisTake.length > 150 ? g.hisTake.slice(0, 150).replace(/\s*\S*$/, "") + "…" : g.hisTake}” ` : "") + [g.platforms && g.platforms.length ? g.platforms.join(", ") : null, g.mentions ? `${g.mentions} messages about it` : null, g.lastMention ? "last spoke of it " + g.lastMention : null].filter(Boolean).join(" · "), action: "Open its journal", go: () => open(g), also: { label: "Back to the row", go: () => pick(null) } };
     const nx = L.nextUp().filter((n) => !(L.released() && /day one/i.test(n.title)))[0];
     if (nx) { const m = lib().find((x) => nx.title.toLowerCase().startsWith(x.title.toLowerCase().split(":")[0])); return { kicker: "Next up", title: nx.title, sub: nx.note || "", action: m ? "Open its journal" : "Your queue", go: () => (m ? open(m) : reveal(".g-backlog")), also: { label: "Add to the queue", go: () => { const f = document.querySelector(".g-add input"); reveal(".g-add"); if (f) setTimeout(() => f.focus({ preventScroll: true }), 400); } } }; }
     return { kicker: "The library", title: `${lib().length} games in your own words`, sub: "Swipe along the cabinets.", action: "Your queue", go: () => reveal(".g-backlog") };
