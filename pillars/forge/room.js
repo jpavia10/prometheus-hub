@@ -124,7 +124,7 @@
   /* the old picture (stage.js) sits with the workload now */
   const holder = PK.h("div.f-stage-frame", { "aria-label": "The crucibles" });
   const load = document.getElementById("f-load"); if (load) load.before(holder);
-  window.FORGE_STAGE_MOUNT = (o) => PK.inset(holder, o);
+  window.FORGE_STAGE_MOUNT = (o) => PK.inset(holder, o);   /* its readouts come with it (kit/place.js) */
 
   PL = PK.place({ scene, now, shelves, desk: { title: "The forge's tools", note: "Tasks, hand-outs, scores, quality and the agent exchange" } });
   addEventListener("pk:store", () => PL && PL.refresh());

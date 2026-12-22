@@ -433,10 +433,12 @@ with sync_playwright() as p:
     try:
         cf = b.new_context(viewport={"width": 384, "height": 832}); pf = cf.new_page(); bf = []; pf.on("pageerror", lambda e: bf.append(str(e)[:100]))
         pf.goto(f"{URL}pillars/forge/?still=1", wait_until="load"); pf.wait_for_timeout(1500)
-        # 22 Dec 2026: the crucibles sit with the workload, under the painted forge
-        pf.evaluate("(() => { const f = document.querySelector('.f-stage-frame'); if (f && PK.reveal) PK.reveal(f); })()"); pf.wait_for_timeout(900)
-        cvb = pf.evaluate("(() => { const c = document.querySelector('.f-stage-frame canvas') || document.querySelector('.pk-stage canvas'); c.scrollIntoView({ block: 'center' }); const r = c.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; })()"); pf.wait_for_timeout(200)
-        pf.mouse.click(cvb[0] + cvb[2] / 14, cvb[1] + cvb[3] * 0.6); pf.wait_for_timeout(400)
+        if pf.evaluate("!!window.__forgeRoom"):                         # 22 Dec 2026: Forge is a place; Gemini's anvil in the painting opens the card
+            pf.wait_for_function("!!(window.__forgeRoom.at(0.5, 0.5))", timeout=8000, polling=400)
+            a = pf.evaluate("(() => { const A = window.__forgeRoom.anvils[0], p = window.__forgeRoom.at(A.c[0], A.c[1]); return [p[0], p[1]]; })()"); pf.mouse.click(a[0], a[1]); pf.wait_for_timeout(400)
+        else:
+            cvb = pf.evaluate("(() => { const c = document.querySelector('.pk-stage canvas'); c.scrollIntoView({ block: 'center' }); const r = c.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; })()")
+            pf.mouse.click(cvb[0] + cvb[2] / 14, cvb[1] + cvb[3] * 0.6); pf.wait_for_timeout(400)
         f3 = pf.evaluate("""() => { const s = document.querySelector('.f-sheet'), d = FORGE.data(), g = d.per.find((p) => p.ai === (s && s.getAttribute('aria-label')));
           const tiles = [...document.querySelectorAll('.f-stage-frame .pk-read, .pk-stage .pk-read')].map((x) => [...x.children].map((k) => k.textContent).join(' ')).join(' ');
           return { ai: s && s.getAttribute('aria-label'), todo: s ? +s.querySelector('.f-sn b').textContent : -1, want: g ? g.open.length : -2, next: s ? s.querySelectorAll('.f-snext li').length : 0,
