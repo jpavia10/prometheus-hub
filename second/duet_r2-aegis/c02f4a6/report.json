@@ -1,0 +1,77 @@
+{
+ "taken": "2026-12-22T21:13:15Z",
+ "pillars": {
+  "aegis": {
+   "load_s": 0.27,
+   "first": {
+    "url": "/pillars/aegis/",
+    "y": 0,
+    "pageScreens": 4,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Start with what you have",
+     "On the bridge",
+     "Look it up"
+    ],
+    "tabs": [
+     "Cover",
+     "Year's cover",
+     "Policies",
+     "Claims",
+     "Warranties",
+     "Shared",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "gold": "Add a policy",
+   "goldTitle": "Add your first policy",
+   "land": {
+    "url": "/pillars/aegis/",
+    "y": 686,
+    "pageScreens": 4,
+    "cover": 53,
+    "topEl": "div.g-plaque \"A policyA claimAdd a policyFour things from its de\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Start with what you have",
+     "On the bridge",
+     "Look it up"
+    ],
+    "tabs": [
+     "Cover",
+     "Year's cover",
+     "Policies",
+     "Claims",
+     "Warranties",
+     "Shared",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
