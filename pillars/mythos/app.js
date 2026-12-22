@@ -40,42 +40,42 @@
   let tab = "lore";
   app.innerHTML = `
     <div class="tabs" role="tablist" aria-label="Mythos views">
-      <button class="tab" type="button" role="tab" data-tab="lore" aria-selected="true">Lore &amp; Drafts</button>
-      <button class="tab" type="button" role="tab" data-tab="arcs" aria-selected="false">Story Arc Board</button>
-      <button class="tab" type="button" role="tab" data-tab="motifs" aria-selected="false">Guitar, Lyrics &amp; Motifs</button>
+      <button class="tab" type="button" role="tab" data-tab="lore" aria-selected="true">Your wall</button>
+      <button class="tab" type="button" role="tab" data-tab="arcs" aria-selected="false">Story beats</button>
+      <button class="tab" type="button" role="tab" data-tab="motifs" aria-selected="false">Songs</button>
       <button class="tab" type="button" role="tab" data-tab="table" aria-selected="false">Living Table</button>
     </div>
     <section id="my-pane-table" hidden></section>
     <section id="my-pane-lore" class="grid">
       <div class="glass lit span-12">
-        <h2>The Canon Wall</h2>
-        <p class="sub">Search lore, prompts and saved drafts on this device. Copy a passage to reuse it at the Living Table.</p>
-        <div class="my-find"><input type="search" id="my-search" aria-label="Search lore" placeholder="Find a title, tag or passage…" autocomplete="off"><button type="button" class="btn quiet" id="my-files">Open private archive</button></div>
+        <h2>Your wall</h2>
+        <p class="sub">Everything you’ve written, oldest first. Any page can start a turn at the Living Table.</p>
+        <div class="my-find"><input type="search" id="my-search" aria-label="Search your wall" placeholder="Find a title, tag or line" autocomplete="off"><button type="button" class="btn quiet" id="my-files">Open an archive</button></div>
         <p id="my-count" aria-live="polite"></p>
         <div class="my-legend">${KINDS.map((k) => `<span class="pill ${kindClass(k)}">${k}</span>`).join("")}</div>
         <div id="my-ath-row" style="margin-top:10px"></div>
         <div id="my-entries" class="my-wall"></div>
       </div>
       <div class="glass span-6">
-        <h2>Write Lore, Essay or Draft</h2>
+        <h2>Write something</h2>
         <form class="form" id="my-eform">
-          <label class="f">Category<select name="kind">${KINDS.map((k) => `<option>${k}</option>`).join("")}</select></label>
-          <label class="f wide">Title<input name="title" required maxlength="120" placeholder="Character, realm, Sylade myth, or chapter title..."></label>
-          <label class="f">Tag<input name="tag" maxlength="40" placeholder="canon, draft-1, folk..."></label>
-          <label class="f wide">Body<textarea class="ta" name="body" required maxlength="2500" placeholder="Keep voice raw and vivid..."></textarea></label>
-          <button class="btn" type="submit">Commit Entry</button>
+          <label class="f">What it is<select name="kind">${KINDS.map((k) => `<option>${k}</option>`).join("")}</select></label>
+          <label class="f wide">Title<input name="title" required maxlength="120" placeholder="A name, a place, a chapter"></label>
+          <label class="f">Tag<input name="tag" maxlength="40" placeholder="Optional"></label>
+          <label class="f wide">The words<textarea class="ta" name="body" required maxlength="2500" placeholder="Start anywhere"></textarea></label>
+          <button class="btn" type="submit">Put it on the wall</button>
         </form>
       </div>
       <div class="glass span-6">
-        <h2>Lore &amp; Motif Relationship Constellation</h2>
-        <p class="sub">Maps entries, story beats, and motifs with resonance links across shared tags and keywords.</p>
+        <h2>How it connects</h2>
+        <p class="sub">Bright lines join pages, beats and songs that share a word.</p>
         <canvas id="my-graph" style="width:100%;height:260px;display:block;margin-top:8px"></canvas>
       </div>
     </section>
     <section id="my-pane-arcs" class="grid" hidden>
       <div class="glass lit span-12">
-        <h2>Dramatic Arc &amp; Scene Beats</h2>
-        <p class="sub">Five-movement narrative spine (${ARCS.join(" \u2192 ")}).</p>
+        <h2>The shape of a story</h2>
+        <p class="sub">Five acts: ${ARCS.join(", ")}.</p>
         <div class="my-arcbox">
           <svg id="my-arc" viewBox="0 0 640 196" role="img" aria-label="Five-act story arc: Spark, Threshold, Ordeal, Revelation, Return">
             <defs>
@@ -91,22 +91,22 @@
         <div id="my-beats" class="my-acts"></div>
       </div>
       <div class="glass span-12">
-        <h2>Add a Beat</h2>
+        <h2>Add a beat</h2>
         <form class="form" id="my-bform">
-          <label class="f">Movement<select name="arc">${ARCS.map((a, idx) => `<option value="${idx}">${idx + 1}. ${a}</option>`).join("")}</select></label>
-          <label class="f wide">Scene Beat<input name="title" required maxlength="120" placeholder="What irreversible shift occurs in this scene?"></label>
-          <label class="f wide">Summary<input name="summary" maxlength="220" placeholder="Stakes, sensory detail, or emotional turn"></label>
-          <button class="btn" type="submit">Add Beat</button>
+          <label class="f">Which act<select name="arc">${ARCS.map((a, idx) => `<option value="${idx}">${idx + 1}. ${a}</option>`).join("")}</select></label>
+          <label class="f wide">What happens<input name="title" required maxlength="120" placeholder="The thing that can’t be undone"></label>
+          <label class="f wide">A line about it<input name="summary" maxlength="220" placeholder="Optional"></label>
+          <button class="btn" type="submit">Add it</button>
         </form>
       </div>
     </section>
     <section id="my-pane-motifs" class="grid" hidden>
       <div class="glass span-12">
-        <h2>Guitar Tunings, Lyric Hooks &amp; Symbolic Motifs</h2>
+        <h2>Lines, chords and things that come back</h2>
         <form class="form" id="my-mform">
-          <label class="f">Symbol / Chord / Key<input name="key" required maxlength="60" placeholder="DADGAD \u00b7 Em9, Silver Lantern..."></label>
-          <label class="f wide">Fragment / Resonance<input name="note" required maxlength="220" placeholder="Stanza line, capo position, or recurring symbol across chapters"></label>
-          <button class="btn" type="submit">Keep Motif</button>
+          <label class="f">Name or chord<input name="key" required maxlength="60" placeholder="Em9, or a silver lantern"></label>
+          <label class="f wide">The line<input name="note" required maxlength="220" placeholder="Words, a capo position, where it returns"></label>
+          <button class="btn" type="submit">Keep it</button>
         </form>
         <div id="my-motifs" class="my-motifgrid" style="margin-top:12px"></div>
       </div>
@@ -218,7 +218,7 @@
     const wall = matches.map((e, i) => ({ e, i, d: parseDay(e.updated) }))
       .sort((a, b) => (a.d && b.d ? a.d - b.d : a.d ? -1 : b.d ? 1 : a.i - b.i));
     const wallKids = [];
-    if (!wall.length) wallKids.push(h("p.empty", null, term?"No matching passages. Try a different name or tag.":"No lore or drafts yet."));
+    if (!wall.length) wallKids.push(h("p.empty", null, term?"Nothing matches. Try another word.":"The first page you write hangs here."));
     let lastYear = null, chNum = 0;
     for (const { e, d } of wall) {
       const yr = d ? String(d.getFullYear()) : "Undated";
@@ -227,7 +227,7 @@
       wallKids.push(h("article.my-card " + kindClass(e.kind), { "data-entry": e.id, tabindex: "-1" },
         h("div.my-rail", null,
           h("span.my-md", null, d ? MONTHS[d.getMonth()] + " " + d.getDate() : "No date"),
-          h("span.my-ch", null, "Chapter " + (ROMAN_TXT[chNum - 1] || chNum)),
+          h("span.my-ch", null, "Page " + (ROMAN_TXT[chNum - 1] || chNum)),
           h("span.my-dot", null)),
         h("div.my-main", null,
           h("div.my-meta", null, h("span.pill " + kindClass(e.kind), null, e.kind), e.tag ? h("span.my-tag", null, e.tag) : null),
@@ -253,8 +253,8 @@
         b.summary ? h("p.my-beat-s", null, ...rich(b.summary)) : null,
         h("span.my-beat-a", null,
           ai < ARCS.length - 1 ? h("button.btn.quiet.small", { type: "button", onclick: () => { S.update("beats", b.id, { arc: ai + 1 }); paint(); emitStore(); } }, "Next Act →") : null,   // none on the last act (Muse, 12 Dec 2026)
-          h("button.btn.quiet.small", { type: "button", onclick: () => gone("beats", b, `Beat “${b.title}” removed`) }, "Remove"))))
-        : [h("p.my-act-empty", null, "No beats yet")]))));
+          h("button.btn.quiet.small", { type: "button", onclick: () => gone("beats", b, `“${b.title}” removed`) }, "Remove"))))
+        : [h("p.my-act-empty", null, "Empty so far")]))));
     const dotsG = document.getElementById("my-arc-dots");
     if (dotsG) {
       const NS = "http://www.w3.org/2000/svg";
@@ -272,8 +272,8 @@
     $("#my-motifs").replaceChildren(...(D.motifs.length ? [...D.motifs].reverse().map((m) => h("div.my-motif", null,
       h("b.my-motif-k", null, m.key),
       h("p.my-motif-n", null, m.note),
-      h("button.btn.quiet.small", { type: "button", onclick: () => gone("motifs", m, "Motif removed") }, "Remove")
-    )) : [h("p.empty", null, "No guitar tunings, lyrics or motifs captured yet.")]));
+      h("button.btn.quiet.small", { type: "button", onclick: () => gone("motifs", m, "Removed") }, "Remove")
+    )) : [h("p.empty", null, "The first line you keep shows here.")]));
   }
 
   /* One tap deleted canon for good (Muse's phone walks, 12 Dec 2026): every delete and remove now offers Undo for six seconds */
@@ -291,7 +291,7 @@
     S.add("entries", { kind: f.kind.value, title, tag: f.tag.value.trim(), body: f.body.value.trim(), updated: day() });
     if (window.PB && PB.events) PB.events.publish({ type: "mythos.updated", pillar: "mythos", title });
     f.reset();
-    toast("Entry committed");
+    toast("On the wall");
     paint();
     emitStore();
   });
@@ -313,11 +313,11 @@
     e.preventDefault();
     const f = e.target;
     const key = f.key.value.trim();
-    if (!key) return need(f.key, "Write the motif first");
+    if (!key) return need(f.key, "Give it a name first");
     S.add("motifs", { key, note: f.note.value.trim() });
     if (window.PB && PB.events) PB.events.publish({ type: "mythos.updated", pillar: "mythos", title: "Motif: " + key });
     f.reset();
-    toast("Motif saved");
+    toast("Kept");
     paint();
     emitStore();
   });
@@ -379,14 +379,14 @@
       const escapeText = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
       const bkEntries = Object.entries(backlinks);
       sec.innerHTML = `<div class="row-actions" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <h2 style="margin:0">6-String Songwriter Fretboard &amp; [[Canon Wiki]] Backlinks</h2>
-          <button type="button" class="btn quiet small" id="my-zenith">${zenith ? "Exit Zenith Room" : "Zenith Focus Mode"}</button>
+          <h2 style="margin:0">Six more chords, and names that link</h2>
+          <button type="button" class="btn quiet small" id="my-zenith">${zenith ? "Show the picture" : "Hide the picture"}</button>
         </div>
-        <p class="stat-s" style="margin:6px 0 10px">Audition warm acoustic voicings for lyric/motif sketches, and link characters or places anywhere with <code>[[Name]]</code> brackets.</p>
+        <p class="stat-s" style="margin:6px 0 10px">Tap a chord to hear it. In a song or a line, put a name in double brackets, like <code>[[Mara]]</code>, and it is listed here with everywhere it appears.</p>
         <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">
           ${Object.entries(SHAPES).map(([ch, fr]) => `<button type="button" class="btn quiet small" data-strum="${ch}">♪ ${ch} (${fr.map((x) => x < 0 ? "x" : x).join("")})</button>`).join("")}
         </div>
-        <div class="stat-s">${bkEntries.length ? bkEntries.map(([k, srcs]) => `<div class="kv"><span><b>[[${escapeText(k)}]]</b></span><span>Referenced in: ${srcs.map(escapeText).join(", ")}</span></div>`).join("") : "No [[Wiki Links]] yet — wrap any name in [[double brackets]] inside a scene or motif note to auto-build canon backlinks."}</div>`;
+        <div class="stat-s">${bkEntries.length ? bkEntries.map(([k, srcs]) => `<div class="kv"><span><b>[[${escapeText(k)}]]</b></span><span>In: ${srcs.map(escapeText).join(", ")}</span></div>`).join("") : "No linked names yet."}</div>`;
       sec.querySelectorAll("[data-strum]").forEach((b) => { b.onclick = () => strum(b.dataset.strum); });
       sec.querySelector("#my-zenith").onclick = () => {
         zenith = !zenith;
