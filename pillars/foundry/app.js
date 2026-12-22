@@ -157,7 +157,7 @@
         h("div.sheet-top", null, h("span.sheet-dwg", null, "DWG-" + String(n).padStart(2, "0")), h("span.sheet-stamp", null, p ? STAGES[p.stage].toUpperCase() : String((i && i.buildState) || "concept").toUpperCase())),
         h("h3.sheet-title", null, it.t),
         kind && kind.note ? h("p.table-note", null, kind.note, h("span.dim", null, " The drawing is Claude's concept sketch from your words, not a design.")) : null,
-        i && i.body ? h("div.spec", null, h("span.spec-k", null, "The idea, in your words"), h("p.spec-v", null, i.body)) : null,
+        i && i.body && !/^Example note\b/.test(i.body) ? h("div.spec", null, h("span.spec-k", null, "The idea, in your words"), h("p.spec-v", null, i.body)) : null,   // the example set's placeholder word lists are not his words (Athenaeum hides them too)
         i && i.buildEvidence ? h("div.spec", null, h("span.spec-k", null, "Build check: the record"), h("p.spec-v dim", null, i.buildEvidence)) : null,
         p ? h("div.spec", null, h("span.spec-k", null, "On the bench"), h("p.spec-v", null, `${STAGES[p.stage]} · started ${p.started}${p.next ? " · next: " + p.next : ""}`)) : null,
         h("div.sheet-foot", null, i ? h("button.btn.small", { type: "button", onclick: () => startBuild(i) }, "Start the build") : h("a.btn.quiet.small", { href: "#y-bench" }, "To the bench"),

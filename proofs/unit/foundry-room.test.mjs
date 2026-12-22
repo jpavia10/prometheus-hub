@@ -40,3 +40,11 @@ test("starting a build keeps the drafting table on it", async () => {
   const app = readFileSync(new URL("../../pillars/foundry/app.js", import.meta.url), "utf8");
   assert.match(app, /startBuild\(i\); const ix = table\(\)\.findIndex\(\(x\) => x\.project && x\.project\.ideaId === id\); if \(ix >= 0\) focus\(ix, true\);/);
 });
+
+test("the example set's placeholder notes are never shown as his words", async () => {
+  const { readFileSync } = await import("node:fs");
+  const app = readFileSync(new URL("../../pillars/foundry/app.js", import.meta.url), "utf8");
+  const room = readFileSync(new URL("../../pillars/foundry/room.js", import.meta.url), "utf8");
+  assert.match(app, /!\/\^Example note\\b\/\.test\(i\.body\)/);
+  assert.match(room, /\/\^Example note\\b\/\.test\(String\(i\.body/);
+});
