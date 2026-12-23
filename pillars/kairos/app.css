@@ -131,3 +131,37 @@ body[data-place] :is(.chrono-eyebrow, .chrono-next-eyebrow, .chrono-iso, .chrono
 body[data-place] :is(.btn.small, .btn.quiet, #app .tab, #app select, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn) { min-height: 44px; }
 body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
 .k-stage-frame canvas { display: block; width: 100%; height: 280px; border-radius: 14px; background: radial-gradient(ellipse at 50% 50%, #241a44, #07060e 72%); }
+
+/* ——— What's coming (23 Dec 2026, fresh-eyes review): the short list in the room, right under the gold card. The clock's own night
+   navy and gold, a date set like a small dial, the title said plainly, how long is left, and the one thing to do. ——— */
+.k-soon { margin: -6px 0 30px; scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px)); }
+.k-soon:empty { min-height: 420px; }
+html.is-embed .k-soon { display: none; }
+.k-soon-in { max-width: 620px; padding: 16px 16px 8px; border: 1px solid var(--p-rim); border-radius: 18px; background: radial-gradient(120% 80% at 50% 0%, rgba(58, 44, 96, .55), rgba(13, 18, 32, .96) 70%), var(--p-panel); box-shadow: 0 18px 40px -22px #000, inset 0 1px 0 rgba(244, 212, 148, .12); }
+.k-s-head { display: grid; gap: 2px; }
+body[data-place] .k-s-head h2 { margin: 0; font: italic 400 22px/1.2 var(--p-serif); color: var(--p-cream); }
+.k-s-head p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--p-soft); }
+.k-s-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.k-s-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid rgba(219, 190, 131, .14); }
+.k-s-row:first-child { border-top: 0; }
+.k-s-dial { display: grid; place-items: center; align-content: center; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgba(191, 168, 255, .4); background: radial-gradient(circle at 50% 35%, rgba(191, 168, 255, .16), rgba(10, 8, 24, .7)); }
+.k-s-dial b { font: 400 21px/1 var(--p-serif); color: #d9c7ff; }
+.k-s-dial small { font: 600 13px/1.1 var(--sans); color: var(--p-soft); }
+.k-s-row[data-mine] .k-s-dial { border-color: rgba(244, 212, 148, .7); background: radial-gradient(circle at 50% 35%, rgba(244, 212, 148, .2), rgba(10, 8, 24, .7)); box-shadow: 0 0 16px -4px rgba(244, 212, 148, .45); }
+.k-s-row[data-mine] .k-s-dial b { color: var(--p-gold); }
+.k-s-body { display: grid; gap: 3px; min-width: 0; }
+.k-s-title { font: 400 18px/1.3 var(--p-serif); color: var(--p-cream); overflow-wrap: anywhere; }
+.k-s-row:not([data-mine]) .k-s-title { font-size: 16.5px; color: var(--p-soft); }
+.k-s-meta, .k-s-pen { font-size: 14px; line-height: 1.4; color: var(--p-soft); overflow-wrap: anywhere; }
+.k-s-pen { color: #e8dcc4; }
+.k-s-act { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 0 18px; border: 1px solid var(--p-rim-2); border-radius: 12px; font: 600 15px var(--sans); color: var(--p-cream); background: rgba(244, 212, 148, .08); text-decoration: none; cursor: pointer; transition: transform .15s; }
+.k-s-act:active, .k-s-all:active, .k-s-add:active { transform: scale(.97); }
+.k-s-foot { display: flex; gap: 10px; padding: 12px 0 8px; border-top: 1px solid rgba(219, 190, 131, .14); }
+.k-s-all, .k-s-add { min-height: 48px; border-radius: 12px; font: 600 15.5px var(--sans); cursor: pointer; transition: transform .15s; }
+.k-s-all { flex: 1 1 auto; border: 0; color: #1d1405; background: linear-gradient(#f8dfab, #e6bd72); box-shadow: 0 8px 18px -12px rgba(244, 212, 148, .8), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.k-s-add { flex: 0 0 auto; padding: 0 16px; border: 1px solid var(--p-rim-2); color: var(--p-cream); background: rgba(244, 212, 148, .07); }
+.k-soon-in :focus-visible { outline: 2px solid var(--p-gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .k-s-act, .k-s-all, .k-s-add { transition: none; } }
+@media (min-width: 860px) { .k-soon { margin-top: -20px; } .k-soon-in { padding: 20px 22px 10px; } }
+/* a row the page brought into view gets a soft wash, not a ring round it like a stray focus outline */
+body[data-place] #k-all .trail-row.pk-hit { outline: 0; background: linear-gradient(90deg, rgba(244, 212, 148, .1), transparent 80%); }

@@ -64,6 +64,49 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
 
   const METHODS = window.KAIROS_METHODS || [{ id: "pomodoro", name: "Pomodoro (25/5)", work: 25, short: 5, source: "Cirillo (2006)", quote: "25 min work + 5 min rest" }];
 
+  /* Plain titles (23 Dec 2026, fresh-eyes review): the reference dates keep their official names in the data (and in every saved ref),
+     but the page says them the way you would. Display only. */
+  const ORD = ["", "first", "second", "third", "fourth"];
+  const PLAIN = {
+    "Birthday of Martin Luther King, Jr.": "Martin Luther King Jr. Day", "Washington's Birthday": "Presidents' Day",
+    "Juneteenth National Independence Day": "Juneteenth", "Juneteenth National Independence Day (Observed)": "Juneteenth, day off",
+    "Independence Day (Observed)": "Independence Day, day off", "Christmas Day (Observed)": "Christmas Day, day off", "Veterans Day (Observed)": "Veterans Day, day off",
+    "New Year's Day (2028 Observed)": "New Year's Day 2028, day off",
+    "US Daylight Saving Time Starts (Spring Forward)": "Clocks go forward an hour", "US Daylight Saving Time Ends (Fall Back)": "Clocks go back an hour",
+    "Kern County Secured Property Tax 1st Installment Due": "Kern County property tax, first payment due",
+    "Kern County Secured Property Tax 2nd Installment Due": "Kern County property tax, second payment due",
+    "Kern County Property Tax 1st Installment Delinquent": "Last day for the first Kern County property tax payment",
+    "Kern County Property Tax 2nd Installment Delinquent": "Last day for the second Kern County property tax payment",
+    "Kern County Delinquent Tax Roll Transfer": "Unpaid Kern County property tax goes into default",
+    "Kern County Unsecured Property Tax Deadline": "Kern County unsecured property tax due",
+    "Kern County Regular Assessment Appeal Filing Window": "Last day to appeal your Kern County assessment",
+    "Kern County Supplemental Assessment Appeal Deadline": "Last day to appeal a Kern County supplemental assessment",
+    "Kern County Supplemental Tax 1st Installment (Nov-Jun Mail)": "Kern County supplemental tax, first payment",
+    "Kern County Supplemental Tax 2nd Installment Penalty Rule": "Kern County supplemental tax, second payment",
+    "California FTB Individual Income Tax Return & Payment": "File and pay your California income tax",
+    "California FTB Extended Tax Return Filing Deadline": "California tax return, extended deadline",
+    "California FTB Q3 Estimated Tax Window (0%)": "California estimated tax: no third payment",
+    "Federal IRS Individual Income Tax Return (Form 1040)": "File and pay your federal income tax",
+    "Federal IRS Extended Return Deadline (Form 4868)": "Federal tax return, extended deadline",
+    "CA DMV Annual Vehicle Registration Renewal (1-10 Days Late)": "Car registration: late fees start",
+    "CA DMV Vehicle Registration Late Tier 2 (11-30 Days Late)": "Car registration: late fees go up",
+    "CA DMV Vehicle Registration Late Tier 3 (31 Days-1 Year)": "Car registration: highest late fees",
+    "CA DMV Planned Non-Operation (PNO) Late Filing Cut-Off": "Last day to file a car as not in use",
+    "California Driver License Birthday Renewal": "Renew your California driver's license",
+    "Covered California Open Enrollment Ends": "Covered California: sign up for February cover",
+    "Covered California Annual Open Enrollment Final Deadline": "Covered California: last day to sign up",
+    "California Online/Mail Voter Registration Cutoff": "Last day to register to vote online or by mail",
+  };
+  function plainTitle(name) {
+    const s = String(name || ""); if (PLAIN[s]) return PLAIN[s];
+    let m = /^(\d{4}) Q([1-4]) Estimated Tax Payment Due$/.exec(s); if (m) return `Federal estimated tax, ${ORD[+m[2]]} payment for ${m[1]}`;
+    m = /^(\d{4}) Individual Income Tax Return \(Form 1040\) Filing & Payment Deadline$/.exec(s); if (m) return `File and pay your ${m[1]} federal income tax`;
+    m = /^(\d{4}) Individual Income Tax Extended Filing Deadline$/.exec(s); if (m) return `Your ${m[1]} federal tax return, extended deadline`;
+    m = /^California FTB Q([1-4]) Estimated Tax Payment \((\d+%)\)$/.exec(s); if (m) return `California estimated tax, ${ORD[+m[1]]} payment (${m[2]})`;
+    m = /^Federal IRS Q([1-4]) Estimated Tax Payment \(Form 1040-ES\)$/.exec(s); if (m) return `Federal estimated tax, ${ORD[+m[1]]} payment`;
+    return s;
+  }
+
   /* KAI-GEM-10 (2026-11-17): cycle completion for the merged deadline ledger. Completing a
      cycle records the roll-forward in localStorage["prometheus.kairos.completedCycles"]
      (ref -> the date the cycle was completed from); the row's effective date advances by
@@ -94,7 +137,7 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
   };
   /* Marking one done says what comes next and can be undone exactly (22 Dec 2026, second room): the cycle record and the shared row
      are put back as they were. The next cycle is published open (it used to inherit done from the row it replaced). */
-  function completeCycle(ref) {
+  function completeCycle(ref, quiet) {
     const cur = fixedRows().find((f) => f.ref === ref);
     if (!cur) return;
     const raw = advanceBy(cur.date, cur.repeats);
@@ -108,12 +151,15 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
       if (next) PB.deadlines.publish({ title: cur.name, date: next, source: "kairos-fixed", kind: cur.kind, ref, done: false });
     }
     paint();
-    toast(next ? `Done: ${cur.name}. The next one is ${niceDate(next)}.` : `Done: ${cur.name}.`, 9000, () => {
+    /* quiet: the room shows what changed and its own Undo, so no toast (23 Dec 2026) */
+    const undo = () => {
       const c = readCycles(); if (had) c[ref] = was; else delete c[ref];
       try { localStorage.setItem(CYCLES_KEY, JSON.stringify(c)); } catch (_) {}
       if (window.PB) { PB.deadlines.unpublish("kairos-fixed", ref); for (const b of busWas) PB.deadlines.publish(b); }
-      paint(); toast(`Back as it was: ${cur.name}, ${niceDate(cur.date)}.`);
-    });
+      paint();
+    };
+    if (quiet) return { title: plainTitle(cur.name), next, undo };
+    toast(next ? `Done: ${plainTitle(cur.name)}. The next one is ${niceDate(next)}.` : `Done: ${plainTitle(cur.name)}.`, 9000, () => { undo(); toast(`Back as it was: ${plainTitle(cur.name)}, ${niceDate(cur.date)}.`); });
   }
 
   if (window.PB && window.KAIROS_FIXED) {
@@ -206,14 +252,14 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
     const kinItems = readCrossList("prometheus.kin.items")
       .filter((it) => it && !it.done && it.due && it.due >= t && !haveRefs.has(`kin:${it.id}`))
       .map((it) => ({ id: "kn_" + it.id, title: "Family date \u00b7 open in Kin", date: it.due, source: "kin", kind: "family", fixed: true }));
-    const fixed = fixedRows().filter((f) => f.date >= t).map((f) => ({ id: "fx_" + f.date, title: f.name, date: f.date, source: "kairos-fixed", kind: f.kind, fixed: true, penalty: f.penalty, url: f.url, agency: f.agency, repeats: f.repeats, ref: f.ref }));
+    const fixed = fixedRows().filter((f) => f.date >= t).map((f) => ({ id: "fx_" + f.date, title: plainTitle(f.name), date: f.date, source: "kairos-fixed", kind: f.kind, fixed: true, penalty: f.penalty, url: f.url, agency: f.agency, repeats: f.repeats, ref: f.ref }));
     return [...bus, ...trips, ...kinItems, ...fixed].sort((a, b) => a.date.localeCompare(b.date));
   };
 
   function paintMethodInfo() {
     const m = METHODS.find((x) => x.id === $("#k-method").value) || METHODS[0];
     const cyc = Math.round((m.work / (m.work + m.short)) * 100);
-    $("#k-method-cite").innerHTML = `<b>${m.work}m</b> work · <b>${m.short}m</b> break — <em>${esc(m.source)}</em><br>"${esc(m.quote)}"<div class="cycle" role="img" aria-label="Cycle: ${m.work} minutes work, ${m.short} minutes break"><span class="cycle-work" style="width:${cyc}%"></span><span class="cycle-break" style="width:${100 - cyc}%"></span></div><div class="cycle-cap"><span>WORK ${m.work}M</span><span>BREAK ${m.short}M</span></div>`;
+    $("#k-method-cite").innerHTML = `<b>${m.work} min</b> work, then <b>${m.short} min</b> rest<div class="cycle" role="img" aria-label="Cycle: ${m.work} minutes work, ${m.short} minutes break"><span class="cycle-work" style="width:${cyc}%"></span><span class="cycle-break" style="width:${100 - cyc}%"></span></div><div class="cycle-cap"><span>WORK ${m.work}M</span><span>BREAK ${m.short}M</span></div>`;
     if (!fEnd) { $("#k-clock").textContent = `${String(m.work).padStart(2, "0")}:00`; $("#k-clock-s").textContent = m.name; const ring = $("#k-ring"); if (ring) ring.style.setProperty("--p", 1); }
   }
 
@@ -241,8 +287,9 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
     const ref = r.ref || r.id, b = PB.deadlines.list().find((x) => (r.id && x.id === r.id) || (x.source === r.source && x.ref === ref));
     if (b) PB.deadlines.setDone(b.id, false);
   }
-  function doneWithUndo(r) {
+  function doneWithUndo(r, quiet) {
     markDone(r); paint();
+    if (quiet) return { title: r.title, next: null, undo: () => { undoDone(r); paint(); } };
     toast(`Done: ${r.title}.`, 9000, () => { undoDone(r); paint(); toast(`Back on your list: ${r.title}.`); });
   }
   function paintList(rows, t) {
@@ -320,7 +367,7 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
       for (const offset of [-1, 0, 1]) {
         const dt = addDays(fx.date, offset);
         if (!fixedByDate.has(dt)) fixedByDate.set(dt, []);
-        fixedByDate.get(dt).push(`${fx.name} (${offset === 0 ? "same day" : offset > 0 ? "day after" : "eve"})`);
+        fixedByDate.get(dt).push(`${plainTitle(fx.name)} (${offset === 0 ? "same day" : offset > 0 ? "day after" : "eve"})`);
       }
     }
     const mine = rows.filter((r) => !r.fixed);
@@ -334,7 +381,7 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
       const src = String(o.source || "").split(/[-:./ ]/)[0].toLowerCase();
       return src && src !== "kairos" && /^[a-z0-9-]+$/.test(src) && window.PK_RECORDS && PK_RECORDS.pillars && PK_RECORDS.pillars[src] ? `../${src}/` : "";
     };
-    overdue.forEach((o) => { const href = overdueHref(o); riskCards.push(`<div class="kv risk-card risk-overdue"><span><b class="down">Overdue</b> · ${niceDate(o.date)} · ${href ? `<a href="${esc(href)}">${esc(o.title)}</a>` : esc(o.title)}</span><b>${href ? `<a href="${esc(href)}">${esc(o.source)} · open it</a>` : esc(o.source)}</b></div>`); });
+    overdue.forEach((o) => { const href = overdueHref(o), ot = o.source === "kairos-fixed" ? plainTitle(o.title) : o.title, os = o.source === "kairos-fixed" ? "Reference date" : o.source === "kairos" ? "Your calendar" : appName(String(o.source || "").split(/[-:./ ]/)[0]); riskCards.push(`<div class="kv risk-card risk-overdue"><span><b class="down">Overdue</b> · ${niceDate(o.date)} · ${href ? `<a href="${esc(href)}">${esc(ot)}</a>` : esc(ot)}</span><b>${href ? `<a href="${esc(href)}">${esc(os)} · open it</a>` : esc(os)}</b></div>`); });
     Object.entries(byDate).forEach(([dt, list]) => {
       if (list.length >= 3) riskCards.push(`<div class="kv risk-card risk-cluster"><span><b class="warn">${list.length} things due</b> · ${niceDate(dt)}: ${list.map((x) => esc(x.title)).join(", ")}</span><b>A busy day</b></div>`);
       if (fixedByDate.has(dt)) riskCards.push(`<div class="kv risk-card risk-overlap"><span><b class="warn">Near a holiday or tax date</b> · ${niceDate(dt)} (${esc(fixedByDate.get(dt)[0])}): ${list.map((x) => esc(x.title)).join(", ")}</span><b>Check opening hours</b></div>`);
@@ -451,9 +498,10 @@ function focusDay(endMs){const d=new Date(endMs);if(!Number.isFinite(+d))return 
 
   /* for the painted clock (room.js, 22 Dec 2026): what is due, the focus block, and the same buttons the page has */
   window.KAIROS = {
-    rows: allDeadlines, today: day, diffDays, owner: (r) => ownerHref(r, window.PRec), markDone: (r) => doneWithUndo(r),
-    completeCycle: (r) => completeCycle(r.ref), land, key: rowKey, removeEvent, srcName,
-    overdue: () => (window.PB ? PB.deadlines.overdue(day()) : []).filter((o) => o.source !== "kairos-fixed" || !/(holiday|dst)/i.test(o.kind || "")),
+    rows: allDeadlines, today: day, diffDays, owner: (r) => ownerHref(r, window.PRec), markDone: (r, quiet) => doneWithUndo(r, quiet),
+    completeCycle: (r, quiet) => completeCycle(r.ref, quiet), niceDate, land, key: rowKey, removeEvent, srcName,
+    overdue: () => (window.PB ? PB.deadlines.overdue(day()) : []).filter((o) => o.source !== "kairos-fixed" || !/(holiday|dst)/i.test(o.kind || "")).map((o) => (o.source === "kairos-fixed" ? { ...o, title: plainTitle(o.title) } : o)),
+    plain: plainTitle,
     focus: () => ({ end: fEnd, len: fLen, left: fEnd ? Math.max(0, Math.round((fEnd - Date.now()) / 1000)) : 0, method: (METHODS.find((x) => x.id === $("#k-method").value) || METHODS[0]) }),
     startFocus: () => $("#k-start-method").click(), stopFocus: () => $("#f-stop").click(),
     focusToday: () => S.list("focus").filter((f) => f.date === day()).reduce((s, f) => s + (+f.minutes || 0), 0),
