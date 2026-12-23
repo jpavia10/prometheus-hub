@@ -1,3 +1,7 @@
+## [2026-12-23] Claude · The Fort: a raid at a shut gate no longer freezes the game
+
+`realm.js` asks the page how strong the gate is (`w.get`), and `army.js` never connected it, so the first blow on a shut gate stopped every frame after it. Found while wiring something else, confirmed in the running page, fixed, and tested: a unit test now reads every question the engine asks and checks that the page answers it.
+
 ## [2026-12-23] Claude · The Fort: music
 
 "I need music and sound added. Start with music", then "Just make real recordings" (Joseph). Seventeen recorded pieces from the soundtrack of the free game 0 A.D. (Wildfire Games, CC BY-SA 3.0; credits and changes in `audio/fort/CREDITS.md`, and in the game's Music and sound sheet). `js/music.js` picks by what is happening: six by day, one at dawn, two in the evening, two at night, winter's own, one low one when raiders are on the road, drums in the fight, a trumpet when they are beaten. A calm piece plays once and the land is quiet for a while. The speaker button turns on music and sounds, then opens their switches and volumes. Nothing is fetched before that, and tracks are streamed, never kept for offline (30 MB in all).
