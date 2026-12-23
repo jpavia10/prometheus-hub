@@ -104,20 +104,20 @@
   }
 
   /* ---------- the next thing ---------- */
-  const KEYS = [["sleep", "sleep", "h"], ["steps", "steps", ""], ["train", "training", "min"], ["protein", "protein", "g"], ["water", "water", "cups"]];
+  const KEYS = [["sleep", "sleep", "h"], ["train", "training", "min"], ["steps", "steps", ""], ["protein", "protein", "g"], ["water", "water", "cups"]];   // the arches' order: sleep, training, steps
   const line = (r, keys) => keys.filter(([k]) => r && r[k] != null).map(([k, n, u]) => `${fmt(k, r[k])}${u ? " " + u : ""} ${n}`).join(", ");
   function now() {
     const D = data(), t = D.days[today()], g = D.goals, set = KEYS.filter(([k]) => g[k]);
-    const fresh = said && Date.now() - said.at < 30000 ? said : null, undo = fresh ? { label: "Undo", go: () => fresh.undo() } : null;
+    const fresh = said && !said.here && Date.now() - said.at < 30000 ? said : null, undo = fresh ? { label: "Undo", go: () => fresh.undo() } : null;
     const log = { label: "Log today", go: () => openLog(null, "sleep") };
     if (sel) { const a = ARCHES.find((x) => x.k === sel), v = t && t[sel], goal = g[sel], days7 = Array.from({ length: 7 }, (_, n) => (D.days[back(today(), n)] || {})[sel]).filter((x) => x != null), avg = days7.length ? days7.reduce((s, x) => s + x, 0) / days7.length : null;
       return { kicker: "Today · " + a.name, title: v == null ? `${a.name} isn't logged today` : `${fmt(sel, v)}${goal ? " of " + fmt(sel, goal) : ""}${a.unit ? " " + a.unit : ""}`, sub: avg == null ? "No days logged this week" : `This week's average: ${fmt(sel, avg)}${a.unit ? " " + a.unit : ""} over ${days7.length} day${days7.length === 1 ? "" : "s"}`, progress: v != null && goal ? clamp(v / goal, 0, 1) : 0, action: v == null ? "Log it" : "Change today", go: () => openLog(null, sel), also: { label: "Trends", go: () => { tab("t-trend"); reveal("#p-trend"); } } }; }
     if (!t) { const y = D.days[back(today(), 1)];
-      return { kicker: D.streak ? `${D.streak} day${D.streak === 1 ? "" : "s"} in a row` : "Today", title: "Log today's line", sub: fresh ? fresh.text : y && line(y, KEYS.slice(0, 3)) ? `Yesterday: ${line(y, KEYS.slice(0, 3))}` : "Sleep, steps and training light the three arches.", action: "Log today", go: log.go, also: undo || (y ? { label: "Same as yesterday", go: () => sameAsYesterday(today()) } : undefined) }; }
+      return { kicker: D.streak ? `${D.streak} day${D.streak === 1 ? "" : "s"} in a row` : "Today", title: "Today is still open", sub: fresh ? fresh.text : y && line(y, KEYS.slice(0, 3)) ? `Yesterday: ${line(y, KEYS.slice(0, 3))}` : "Sleep, training and steps light the three arches.", action: "Log today", go: log.go, also: undo || (y ? { label: "Same as yesterday", go: () => sameAsYesterday(today(), false) } : undefined) }; }
     const sub0 = fresh ? fresh.text : null;
     if (!set.length) return { kicker: fresh ? "Saved" : "Today", title: "Today's line is in", sub: sub0 || `${line(t, KEYS) || "Logged"}. Set your targets and the arches fill toward them.`, action: "Add to today", go: log.go, also: undo || { label: "Set targets", go: () => reveal("#a-targets") } };
     const met = set.filter(([k]) => t[k] >= g[k]), left = set.filter(([k]) => !(t[k] >= g[k]));
-    return { kicker: fresh ? "Saved" : "Today", title: `${met.length} of ${set.length} target${set.length === 1 ? "" : "s"} met`, sub: sub0 || (left.length ? "Still to go: " + left.slice(0, 3).map(([k, n, u]) => `${fmt(k, Math.max(0, g[k] - (t[k] || 0)))}${u ? " " + u : ""} ${n}`).join(", ") : "Every target met today."), progress: met.length / set.length, action: "Add to today", go: log.go, also: undo || { label: "+2 cups water", go: () => addWater(2, today()) } };
+    return { kicker: fresh ? "Saved" : "Today", title: `${met.length} of ${set.length} target${set.length === 1 ? "" : "s"} met`, sub: sub0 || (left.length ? "Still to go: " + left.slice(0, 3).map(([k, n, u]) => `${fmt(k, Math.max(0, g[k] - (t[k] || 0)))}${u ? " " + u : ""} ${n}`).join(", ") : "Every target met today."), progress: met.length / set.length, action: "Add to today", go: log.go, also: undo || { label: "+2 cups water", go: () => addWater(2, today(), false) } };
   }
 
   /* ---------- the shelves ---------- */
@@ -125,7 +125,7 @@
     const bg = g.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, r ? "#3a2c14" : "#1c1e24"); bg.addColorStop(1, "#0c0b09"); g.fillStyle = bg; g.fillRect(0, 0, w, ht);
     const d = d12(dt); g.fillStyle = r ? "#f4d494" : "#9a96a6"; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.font = `600 ${Math.round(w / 3.2)}px ${SERIF}`; g.fillText(String(d.getDate()), 18, ht * 0.38);
     g.font = `italic 500 ${Math.round(w / 10)}px ${SERIF}`; g.fillStyle = "#fbf1dd"; g.fillText(`${WD[d.getDay()]} · ${MON[d.getMonth()]}`, 20, ht * 0.38 + w / 7.5);
-    KEYS.forEach(([k], i) => { const y = ht * 0.62 + i * (ht * 0.07), f = r && goals[k] && r[k] != null ? clamp(r[k] / goals[k], 0, 1) : 0; g.fillStyle = "rgba(255,255,255,.1)"; g.fillRect(18, y, w - 36, ht * 0.035); g.fillStyle = f >= 1 ? "#f4d494" : "#c9a45e"; g.fillRect(18, y, (w - 36) * f, ht * 0.035); });
+    KEYS.forEach(([k], i) => { const y = ht * 0.62 + i * (ht * 0.07), f = r && r[k] != null ? (goals[k] ? clamp(r[k] / goals[k], 0, 1) : 1) : 0; /* logged with no target set: the bar is simply lit */ g.fillStyle = "rgba(255,255,255,.1)"; g.fillRect(18, y, w - 36, ht * 0.035); g.fillStyle = f >= 1 ? "#f4d494" : "#c9a45e"; g.fillRect(18, y, (w - 36) * f, ht * 0.035); });
   }
   function trend(g, w, ht, k, name, pts, unit) {
     const bg = g.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, "#2a2112"); bg.addColorStop(1, "#0b0a08"); g.fillStyle = bg; g.fillRect(0, 0, w, ht);
@@ -138,7 +138,7 @@
     g.strokeStyle = "#f4d494"; g.lineWidth = 7; g.lineCap = "round"; g.lineJoin = "round"; g.save(); g.translate(w / 2, ht / 2); g.scale(w / 140, w / 140); g.stroke(new Path2D(d)); g.restore();
   }
   const TOOLS = [
-    ["log", "Log a day", "Sleep, steps, training, food, mood", () => openLog(null, "sleep"), "M-26 -30h52v60h-52z M-14 -14h28 M-14 0h28 M-14 14h16"],
+    ["log", "Log a day", "Sleep, training, steps, food, mood", () => openLog(null, "sleep"), "M-26 -30h52v60h-52z M-14 -14h28 M-14 0h28 M-14 14h16"],
     ["trend", "Review and trends", "This week against the last thirty days", () => { tab("t-trend"); reveal("#p-trend"); }, "M-34 26l20 -22 16 12 32 -36"],
     ["data", "Foods and labs", "900 foods and 40 lab markers", () => { tab("t-data"); reveal("#p-data"); }, "M-24 -28h48l-6 58h-36z M-24 -12h48"],
     ["hist", "History and targets", "Every day you logged, and your targets", () => { tab("t-hist"); reveal("#p-hist"); }, "M0 0m-30 0a30 30 0 1 0 60 0a30 30 0 1 0 -60 0 M0 -18v18l12 10"],
@@ -150,7 +150,7 @@
     const series = (k) => Array.from({ length: 30 }, (_, n) => back(today(), 29 - n)).map((d) => ({ d, y: (D.days[d] || {})[k] })).filter((p) => p.y != null);
     const trends = [["weight", "Weight", "lb"], ["sleep", "Sleep", "h"], ["steps", "Steps", ""], ["train", "Training", "min"]].map(([k, n, u]) => ({ k, n, u, pts: series(k) })).filter((x) => x.pts.length >= 2);
     return [
-      { id: "week", title: "This week", note: KEYS.some(([k]) => D.goals[k]) ? "Each day against your targets" : "Each day you logged", shape: "square", items: wk.map((dt, i) => { const r = D.days[dt]; return { id: dt, title: i === 0 ? "Today" : i === 1 ? "Yesterday" : WD[d12(dt).getDay()], sub: r ? (r.what || "Logged") : "Not logged", art: { sig: "d" + dt + JSON.stringify(r || 0), draw: (g, w, ht) => dayCard(g, w, ht, dt, r, D.goals) }, open: () => openLog(dt, "sleep") }; }) },
+      { id: "week", title: "This week", note: KEYS.some(([k]) => D.goals[k]) ? "The days you logged, against your targets" : "The days you logged",   /* only days with something in them: no row of empty tiles (round 2) */ shape: "square", items: wk.filter((dt) => D.days[dt]).map((dt) => { const r = D.days[dt], i = wk.indexOf(dt); return { id: dt, title: i === 0 ? "Today" : i === 1 ? "Yesterday" : WD[d12(dt).getDay()], sub: r.what || line(r, KEYS.slice(0, 3)) || "Logged", art: { sig: "d" + dt + JSON.stringify(r || 0), draw: (g, w, ht) => dayCard(g, w, ht, dt, r, D.goals) }, open: () => openLog(dt, "sleep") }; }) },
       trends.length ? { id: "trends", title: "The last thirty days", shape: "wide", items: trends.map((x) => ({ id: x.k, title: x.n, sub: `${x.pts.length} days logged`, art: { sig: "t" + x.k + x.pts.map((p) => p.y).join(","), draw: (g, w, ht) => trend(g, w, ht, x.k, x.n, x.pts, x.u) }, open: () => { tab("t-trend"); reveal("#p-trend"); } })) } : null,
       { id: "tools", title: "In the temple", shape: "square", items: TOOLS.map(([id, t, s, go, d]) => ({ id, title: t, sub: s, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: go })) },
     ];
@@ -158,7 +158,7 @@
 
   /* ---------- today's line: the marble tablet under the gold button ---------- */
   const LOG = document.querySelector("[data-today-log]"), h = PK.h;
-  const MAIN3 = [["sleep", "Sleep", "hours", "0.25", "decimal"], ["steps", "Steps", "today", "1", "numeric"], ["train", "Training", "minutes", "1", "numeric"]];
+  const MAIN3 = [["sleep", "Sleep", "hours", "0.25", "decimal"], ["train", "Training", "minutes", "1", "numeric"], ["steps", "Steps", "steps", "1", "numeric"]];   // left to right as the arches stand
   const MORE = [["weight", "Weight", "lb", "0.1", "decimal"], ["water", "Water", "cups", "1", "numeric"], ["calories", "Calories", "kcal", "1", "numeric"], ["protein", "Protein", "grams", "1", "numeric"], ["mood", "Mood", "1 to 5", "1", "numeric"]];
   const UNIT = { weight: " lb", sleep: " h", steps: "", train: " min", calories: " kcal", protein: " g", water: " cups", mood: " of 5" };
   const NAME = { weight: "weight", sleep: "sleep", steps: "steps", train: "training", calories: "calories", protein: "protein", water: "water", mood: "mood" };
@@ -166,7 +166,7 @@
   const longDay = (s) => { const d = d12(s); return `${WDL[d.getDay()]} ${d.getDate()} ${MONL[d.getMonth()]}`; };
   let logDay = null, dirty = false;   // null: today, and it follows the calendar past midnight
   const theDay = () => logDay || today();
-  const cell = ([k, n, u, st, im]) => h("label.a-cell", null, h("span.a-cell-k", null, n), h("input", { name: k, type: "number", step: st, min: "0", max: k === "mood" ? "5" : null, inputmode: im, autocomplete: "off" }), h("span.a-cell-u", null, u));
+  const cell = ([k, n, u, st, im]) => h("label.a-cell", null, h("span.a-cell-k", null, n), h("input", { name: k, type: "number", step: st, min: "0", max: k === "mood" ? "5" : null, inputmode: im, autocomplete: "off", placeholder: u }), h("span.a-cell-u", null, u));
   let form = null, said$ = null, title$ = null, sub$ = null, save$ = null, more$ = null;
   if (LOG) {
     title$ = h("h2.a-t-title", null, "Today's line"); sub$ = h("p.a-t-sub"); said$ = h("p.a-t-said", { role: "status", hidden: true });
@@ -175,12 +175,12 @@
       h("div.a-more-grid", null, ...MORE.map(cell), h("label.a-cell.a-wide", null, h("span.a-cell-k", null, "A note"), h("input", { name: "what", type: "text", maxlength: "120", autocomplete: "off" })),
         h("label.a-cell.a-wide", null, h("span.a-cell-k", null, "Which day"), h("input", { name: "date", type: "date" }))),
       h("div.a-t-links", null,
-        h("button.a-t-link", { type: "button", onclick: () => sameAsYesterday() }, "Same as the day before"),
+        h("button.a-t-link", { type: "button", onclick: () => sameAsYesterday(theDay(), true) }, "Same as the day before"),
         h("button.a-t-link", { type: "button", onclick: () => reveal("#a-targets") }, "Your targets"),
         h("button.a-t-link", { type: "button", onclick: () => { tab("t-hist"); reveal("#p-hist"); } }, "Every day you logged")));
     form = h("form.a-t-form", { novalidate: true },
       h("div.a-three", null, ...MAIN3.map(cell)),
-      h("div.a-t-acts", null, save$, h("button.a-t-water", { type: "button", onclick: () => addWater(2) }, "+2 cups water")),
+      h("div.a-t-acts", null, save$, h("button.a-t-water", { type: "button", onclick: () => addWater(2, theDay(), true) }, "+2 cups water")),
       more$);
     LOG.replaceChildren(h("div.a-tablet", null, h("header.a-t-head", null, title$, sub$), said$, form));
     form.addEventListener("input", (e) => { if (e.target.name !== "date") dirty = true; });
@@ -200,46 +200,55 @@
     if (((was || {}).what || "") !== (rec.what || "")) out.push(rec.what ? "a note" : "cleared the note");
     return { ks, text: out.join(", ") };
   }
+  /* one place says what was saved, with one Undo: the gold card when the page went back up to it, the tablet when you stayed here */
   function paintSaid() {
-    if (!said$) return; const f = said && Date.now() - said.at < 30000 ? said : null; said$.hidden = !f; if (!f) return said$.replaceChildren();
+    if (!said$) return; const f = said && said.here && Date.now() - said.at < 30000 ? said : null; said$.hidden = !f; if (!f) return said$.replaceChildren();
     said$.replaceChildren(...[h("span", null, f.text), f.undo ? h("button.a-t-undo", { type: "button", onclick: () => f.undo() }, "Undo") : null].filter(Boolean));
   }
-  function tell(text, undo) {
-    const me = { text, at: Date.now(), undo: null };
+  function tell(text, undo, here = true) {
+    const me = { text, at: Date.now(), undo: null, here };
     if (undo) me.undo = () => { if (said !== me) return; said = null; undo(); fillLog(); paintSaid(); if (PL) PL.refresh(); };
     said = me; paintSaid(); if (PL) PL.refresh();
     setTimeout(() => { if (said === me) { said = null; paintSaid(); if (PL) PL.refresh(); } }, 30500);
   }
   /* one change to one day: write it, light the arches it touched, say what was saved, keep exactly what was there for Undo */
-  function commit(dt, rec, how) {
+  function commit(dt, rec, how, here = true) {
     const D = data(), was = D.days[dt] ? { ...D.days[dt] } : null, d = describe(was, rec);
-    if (!d.ks.length && d.text === "") { tell("Nothing new to save."); return false; }
+    if (!d.ks.length && d.text === "") { tell("Nothing new to save.", null, here); return false; }
     A.put(dt, rec); dirty = false; fillLog();
     lit = { t: PL && PL.scene ? PL.scene.S.t : 0, keys: d.ks };
     const when = dt === today() ? "today" : WDL[d12(dt).getDay()];
-    tell(how ? how(rec) : `Saved for ${when}: ${d.text}.`, () => { A.put(dt, was); tell(`Put back ${when} as it was.`); });
+    tell(how ? how(rec) : `Saved for ${when}: ${d.text}.`, () => { A.put(dt, was); tell(`Put back ${when} as it was.`, null, here); }, here);
     return true;
   }
   function saveLog() {
     const dt = theDay(), was = data().days[dt] || {}, rec = { ...was };
     for (const [k, n] of [...MAIN3, ...MORE]) { const raw = form[k].value.trim(), v = +raw; if (raw === "") delete rec[k]; else if (!Number.isFinite(v) || v < 0 || (k === "mood" && v > 5)) { form[k].focus(); return tell(`${n} needs a number${k === "mood" ? " from 1 to 5" : ""}.`); } else rec[k] = v; }
     const w = form.what.value.trim(); if (w) rec.what = w; else delete rec.what;
-    if (!commit(dt, rec)) return;
+    if (!commit(dt, rec, null, dt !== today())) return;
     if (document.activeElement && LOG.contains(document.activeElement)) document.activeElement.blur();
     /* the result in the room: back up to the arches, the gold card says what was saved and carries Undo */
     if (dt === today()) scrollTo({ top: 0, behavior: STILL ? "auto" : "smooth" });
   }
-  function addWater(n, dt = theDay()) { const r = { ...(data().days[dt] || {}) }; r.water = (+r.water || 0) + n; commit(dt, r, () => `+${n} cups water: ${r.water} ${dt === today() ? "today" : "that day"}.`); }
-  function sameAsYesterday(dt = theDay()) {
+  function addWater(n, dt = theDay(), here = true) { const r = { ...(data().days[dt] || {}) }; r.water = (+r.water || 0) + n; commit(dt, r, () => `+${n} cups water: ${r.water} ${dt === today() ? "today" : "that day"}.`, here); }
+  function sameAsYesterday(dt = theDay(), here = true) {
     const D = data(), prev = Object.keys(D.days).filter((k) => k < dt).sort().pop();
-    if (!prev) return tell("No earlier day to copy.");
+    if (!prev) return tell("No earlier day to copy.", null, here);
     const r = { ...(D.days[dt] || {}) }; for (const k of Object.keys(NAME)) if (D.days[prev][k] != null) r[k] = D.days[prev][k];
-    commit(dt, r, () => `Same as ${longDay(prev)}: ${describe(D.days[dt], r).text}.`);
+    commit(dt, r, () => `Same as ${longDay(prev)}: ${describe(D.days[dt], r).text}.`, here);
+  }
+  /* the gold button lands on the tablet itself, its title just under the bar, the gold card above out of sight (round 2: it used to stop
+     half way, a second "Log today" card above the tablet and the page title cut under the bar) */
+  function land() {
+    const bar = [...document.querySelectorAll("header, .pk-bar, .bar, [class*=topbar]")].filter((e) => { const cs = getComputedStyle(e), r = e.getBoundingClientRect(); return (cs.position === "fixed" || cs.position === "sticky") && r.top <= 1 && r.height < 140; }).reduce((m, e) => Math.max(m, e.getBoundingClientRect().bottom), 0);
+    const y = Math.max(0, Math.round(LOG.getBoundingClientRect().top + scrollY - Math.max(56, bar) - 10));
+    scrollTo({ top: y, behavior: "auto" });
+    setTimeout(() => { const r = LOG.getBoundingClientRect(); if (r.top < bar || r.top > bar + 40) scrollTo({ top: Math.max(0, Math.round(r.top + scrollY - Math.max(56, bar) - 10)), behavior: "auto" }); }, 450);   // a picture above may still be settling
   }
   function openLog(dt, focus) {
     if (!LOG) return reveal("#a-form", `#a-form input[name=${focus || "sleep"}]`);
     logDay = dt && dt !== today() ? dt : null; fillLog();
-    if (PK.reveal) PK.reveal(LOG); else LOG.scrollIntoView({ block: "start" });
+    land();
     const f = form[focus] || form.sleep; if (MORE.some(([k]) => k === focus)) more$.open = true;
     setTimeout(() => f.focus({ preventScroll: true }), 420);
   }

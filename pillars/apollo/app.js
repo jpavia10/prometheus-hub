@@ -202,8 +202,11 @@
   function paint() {
     const d = days(), g = { ...GOALS, ...S.get("goals", GOALS) };
     const st = streak(d);
-    $("#a-streak").textContent = st;
-    $("#a-streak-s").textContent = Object.keys(d).length + " days logged in all";
+    const nAll = Object.keys(d).length, sc = $("#a-streak").closest(".glass");
+    if (sc && sc.hidden !== !nAll) sc.hidden = !nAll;   // nothing logged yet: no "0 days in a row" card (round 2)
+    if (sc) sc.querySelector(".stat-k").textContent = st ? "Days in a row" : "Days logged";
+    $("#a-streak").textContent = st || nAll;
+    $("#a-streak-s").textContent = st ? nAll + (nAll === 1 ? " day" : " days") + " logged in all" : "Log today to start a run of days";
     $("#a-goalbars").innerHTML = ["sleep", "steps", "train", "protein", "water"].map((k) => {
       const a = avg(lastN(d, k, 7)), goal = g[k], f = FIELDS.find((x) => x[0] === k);
       if (!goal || !f) return "";
@@ -309,6 +312,21 @@
 
   tabs(app, (id) => { if (id === "p-today" || id === "p-trend") { fill(); paint(); } });
   paint();
+
+  /* Foods and labs load when you open them (round 2: the 900 foods and 450 activities were read and drawn on every visit, about 170 KB
+     and most of the second the page froze as it opened). The same four scripts, in the same order, the first time the section shows. */
+  (function lazyLookup() {
+    const box = document.getElementById("apollo-data"); if (!box) return;
+    const SRC = ["foods.js", "exercises.js", "meal-journal.js", "lookup.js"]; let went = false;
+    const go = () => { if (went) return; went = true; if (io) io.disconnect();
+      box.replaceChildren(h("p.stat-s", null, "Opening foods and labs…"));
+      const next = (i) => { if (i >= SRC.length) return; const sc = document.createElement("script"); sc.src = SRC[i]; sc.async = false;
+        sc.onload = () => { if (i === SRC.length - 2) box.replaceChildren(); next(i + 1); }; sc.onerror = () => box.replaceChildren(h("p.stat-s", null, "Foods and labs could not open. Reload to try again.")); document.body.appendChild(sc); };
+      next(0); };
+    const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) go(); }) : null;
+    if (io) io.observe(box); else go();
+    window.APOLLO_LOOKUP = go;
+  })();
 
   /* Water and easy-pace heart rate: two rules of thumb */
   (function mountApolloAltitude() {

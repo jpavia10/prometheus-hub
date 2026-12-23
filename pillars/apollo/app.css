@@ -145,3 +145,7 @@ body[data-place] .a-tablet .a-cell input::-webkit-date-and-time-value { text-ali
 body[data-place] details.a-fold-in > summary { font-size: 17px; }
 body[data-place] .a-tablet .a-cell input:not([type=date]):not([type=text]) { border-bottom: 1.5px dashed rgba(122, 83, 32, .4) !important; }
 body[data-place] .a-tablet .a-cell:focus-within input { border-bottom-color: #7a5320 !important; }
+/* round 2: a plain hint inside each empty box (hours, minutes, steps); the unit under the line once there is a number */
+body[data-place] .a-tablet .a-cell input::placeholder { color: #9a8566; opacity: 1; font: italic 400 17px var(--p-serif); }
+body[data-place] .a-tablet .a-cell input:placeholder-shown + .a-cell-u { visibility: hidden; }
+#apollo-data:empty { min-height: 200px; }
