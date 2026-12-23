@@ -3,7 +3,8 @@
      2. IndexedDB      prometheus-mythos-fort / saves  a second copy of the same save, plus one kept per day
    A save holds only what differs from the shared world (world.json): blocks added or changed, and ids removed. When the shared
    world has caught up with a change, that change is dropped here, so nothing is ever counted twice.
-   No network, no account, no key of any kind: changes reach the shared world only as a change file Joseph sends. */
+   Nothing in this file uses the network: changes reach the shared world only as a change file Joseph sends, and his other devices
+   only through cloud.js, if he turns that on. */
 import { share, TYPES, plotOf, tilesOf, gives, goodFoot, footCode, footFrom } from "./pieces.js";
 export const KEY = "prometheus.mythos.fort.v1", FORMAT = "mythos-fort-change", LIMIT = 200000;
 const same = (a, b) => a && b && a.type === b.type && a.x === b.x && a.y === b.y && (a.rotation || 0) === (b.rotation || 0) && (a.level || 1) === (b.level || 1) && footCode(a.foot) === footCode(b.foot);
