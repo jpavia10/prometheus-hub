@@ -9,7 +9,7 @@ with sync_playwright() as p:
         page=c.new_page()
         page.add_init_script("""(() => {if(!sessionStorage.getItem('selling-proof')){sessionStorage.setItem('selling-proof','1');localStorage.setItem('prometheus.selling.pipelineSeedV1','1');localStorage.setItem('prometheus.selling.items',JSON.stringify([{id:'L1',title:'Synthetic order',stage:'listed',price:100,feePct:12,shipEst:8,packaging:0}]));localStorage.setItem('prometheus.midas.summary','PROTECTED-CANARY');}})()""")
         page.goto(url)
-        page.get_by_role('tab',name="Everything you're selling").click();page.evaluate("window.__agoraRoom=null;AGORA.paint()")  # the old dialogs, not the room's one-tap steps (22 Dec 2026)
+        page.wait_for_function("!!window.AGORA");page.evaluate("window.__agoraRoom=null;AGORA.paint();PK.reveal(document.getElementById('s-list'))")  # the old dialogs, not the room's one-tap steps (22 Dec 2026)
         card=page.locator('#s-list .item').filter(has_text='Synthetic order')
         card.get_by_text('It sold',exact=True).click()
         page.get_by_role('button',name='Cancel',exact=True).click()
@@ -35,7 +35,7 @@ with sync_playwright() as p:
         # Emulate receipt persisted but owner flag interrupted. Reopen and retry.
         page.evaluate("""() => {const a=JSON.parse(localStorage.getItem('prometheus.selling.items'));delete a[0].busRecorded;localStorage.setItem('prometheus.selling.items',JSON.stringify(a));}""")
         page.reload()
-        page.get_by_role('tab',name="Everything you're selling").click();page.evaluate("window.__agoraRoom=null;AGORA.paint()")  # the old dialogs, not the room's one-tap steps (22 Dec 2026)
+        page.wait_for_function("!!window.AGORA");page.evaluate("window.__agoraRoom=null;AGORA.paint();PK.reveal(document.getElementById('s-list'))")  # the old dialogs, not the room's one-tap steps (22 Dec 2026)
         card.get_by_text('Confirm payout',exact=True).click()
         page.get_by_role('dialog').get_by_role('button',name='Confirm',exact=True).click()
         card.get_by_text('Payout confirmed',exact=True).wait_for()

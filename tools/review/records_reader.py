@@ -57,6 +57,7 @@ with sync_playwright() as p:
     page.locator('#r-form button[type=submit]').click()
     page.wait_for_function("JSON.parse(localStorage.getItem('prometheus.records.docs')||'[]').some(r=>r.title==='Synthetic metadata-only vehicle receipt')")
     assert page.evaluate("JSON.parse(localStorage.getItem('prometheus.records.docs')).find(r=>r.title==='Synthetic metadata-only vehicle receipt').id.length===32")
+    page.evaluate("document.querySelector('#r-source-file').closest('details').open=true")  # filing closes the More fold again
     page.locator('#r-source-file').set_input_files({'name':'synthetic.txt','mimeType':'text/plain','buffer':b'test'})
     page.locator('#r-file-state').get_by_text('secure browser origin',exact=False).wait_for()
     assert page.evaluate("JSON.parse(localStorage.getItem('prometheus.records.docs')).length===1")
