@@ -89,7 +89,7 @@ def main():
             ctx = b.new_context(viewport=view, has_touch=view["width"] < 600, is_mobile=view["width"] < 600, timezone_id="America/Los_Angeles"); ctx.add_init_script(SKIP_INTRO); ctx.add_init_script(LONG); pg = ctx.new_page()
             t0 = time.time(); pg.goto(f"http://127.0.0.1:{port}/", wait_until="load", timeout=60000); lt = round(time.time() - t0, 2); pg.wait_for_timeout(6000)
             os.makedirs(os.path.join(a.out, "home"), exist_ok=True); pg.screenshot(path=os.path.join(a.out, "home", "1-first.png"))
-            rep["home"] = {"load_s": lt, "weight": pg.evaluate(WEIGHT)}; print("home", rep["home"], flush=True); ctx.close()
+            rep["home"] = {"load_s": lt, "weight": pg.evaluate(WEIGHT), "pictures": pg.evaluate("() => performance.getEntriesByType('resource').filter((e) => /\\.(webp|png|jpe?g|avif)(\\?|$)/.test(e.name)).map((e) => [e.name.replace(location.origin, ''), Math.round((e.encodedBodySize || e.transferSize || 0) / 1024), Math.round(e.startTime)]).sort((a, b) => b[1] - a[1]).slice(0, 40)")}; print("home", rep["home"], flush=True); ctx.close()
         for pid in [x for x in a.pillars.split(",") if x]:
             od = os.path.join(a.out, pid); os.makedirs(od, exist_ok=True)
             try: rep["pillars"][pid] = visit(b, port, pid, od, view)
