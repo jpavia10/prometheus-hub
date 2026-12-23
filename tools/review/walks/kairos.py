@@ -1,5 +1,5 @@
-"""Kairos's main task, walked by tools/review/place_probe.py (second room, 22 Dec 2026): tap the gold card's list button and land on the
-next deadline (not months ahead); add "dentist tomorrow 2pm" by quick add and see it named in the room, undo it, add it again, reload and
+"""Kairos's main task, walked by tools/review/place_probe.py (second room, 22 Dec 2026; 23 Dec: what's coming sits in the room under
+the card, the gold button marks the next thing done with Undo on the card, "See the whole year" lands on the next deadline); add "dentist tomorrow 2pm" by quick add and see it named in the room, undo it, add it again, reload and
 find it still there; mark it done from the gold card and undo that; tap the hub for a focus block and stop it."""
 
 
@@ -12,9 +12,19 @@ def walk(pg, out, dev, log, shot):
                  next: first ? first.querySelector('.trail-title').textContent : null, shown: rows.length, y: Math.round(scrollY) }; }"""
     pt = "(p) => { const q = window.__kairosRoom.at(p[0], p[1]); return { x: q[0], y: q[1] }; }"
     log["card"] = pg.evaluate(card)
-    # the list button on the gold card lands on the row it names
-    btn = ".place-go" if "See" in log["card"]["go"] else ".place-also"
-    pg.click(btn); pg.wait_for_timeout(1400)
+    # what's coming is in the room, right under the gold card; "See the whole year" lands on the nearest row of the full list
+    log["soon"] = pg.evaluate("[...document.querySelectorAll('[data-k-soon] .k-s-row')].map((r) => r.querySelector('.k-s-title').textContent + ' | ' + r.querySelector('.k-s-meta').textContent)")
+    pg.evaluate("document.querySelector('[data-k-soon]').scrollIntoView({ block: 'start' })"); pg.wait_for_timeout(500)
+    log["shots"].append(shot(pg, out, f"{dev}-02-soon"))
+    # the gold button does the next thing to do, and the card says so with Undo
+    if log["card"]["go"] == "Mark it done":
+        pg.evaluate("window.scrollTo(0, 0)"); pg.wait_for_timeout(300)
+        pg.click(".place-go"); pg.wait_for_timeout(900)
+        log["gold_done"] = pg.evaluate(card)
+        log["shots"].append(shot(pg, out, f"{dev}-02-done"))
+        pg.click(".place-also"); pg.wait_for_timeout(900)      # Undo, on the card
+        log["gold_undone"] = pg.evaluate(card)
+    pg.click("[data-k-soon] .k-s-all"); pg.wait_for_timeout(1400)
     log["landed"] = pg.evaluate(near)
     log["shots"].append(shot(pg, out, f"{dev}-02-landed"))
     # add by quick add: the room names it, Undo takes it out
@@ -34,7 +44,7 @@ def walk(pg, out, dev, log, shot):
     if log["after_reload"]["go"] == "Mark it done":
         pg.click(".place-go"); pg.wait_for_timeout(900)
         log["done"] = pg.evaluate(card)
-        pg.click(".toast button"); pg.wait_for_timeout(900)
+        pg.click(".place-also"); pg.wait_for_timeout(900)      # Undo, on the card
         log["undo_done"] = pg.evaluate(card)
     pg.evaluate("window.scrollTo(0, 0)"); pg.wait_for_timeout(700)
     hub = pg.evaluate(pt, pg.evaluate("window.__kairosRoom.hub"))
