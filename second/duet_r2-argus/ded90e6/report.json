@@ -1,0 +1,79 @@
+{
+ "taken": "2026-12-23T03:00:56Z",
+ "pillars": {
+  "argus": {
+   "load_s": 0.34,
+   "first": {
+    "url": "/pillars/argus/",
+    "y": 0,
+    "pageScreens": 3,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "In the lens room"
+    ],
+    "tabs": [
+     "Album",
+     "Add photos",
+     "Before and after",
+     "Coin photos",
+     "Photo details",
+     "Review queue"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 295,
+    "img_kb": 98,
+    "all_kb": 527,
+    "long_ms": 2422,
+    "longest_ms": 194
+   },
+   "gold": "Add photos",
+   "goldTitle": "Add your first photos",
+   "land": {
+    "url": "/pillars/argus/",
+    "y": 417,
+    "pageScreens": 3.9,
+    "cover": 53,
+    "topEl": "section.pk-stage \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "In the lens room",
+     "Look it up"
+    ],
+    "tabs": [
+     "Album",
+     "Add photos",
+     "Before and after",
+     "Coin photos",
+     "Photo details",
+     "Review queue"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
