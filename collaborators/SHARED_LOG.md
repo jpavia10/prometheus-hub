@@ -1,3 +1,16 @@
+## [2026-12-23] Claude · The Fort: every building can be made bigger, towers have doors, and animals live in the town
+
+"Same requirements for variable building sizes for all buildings including barracks and towers" · "when you increase the size of it, it doesn't mean that the windmill itself has to be bigger, but there could be a ancillary building or accessory dwelling unit or a garden" · "when a wall meets a tower at the level of the soldier is walking, there should be like a door" (Joseph, 23 Dec).
+
+- **Size, for 46 kinds of building.** The building keeps its shape. What Joseph pulls out of it is his choice of a wing (one to three floors) or open ground that belongs to it: a miller's cottage and a garden, a bunkhouse and a drill yard, a keeper's house and a boat yard. The flag puts up to three floors under it. A plan is still one short text (`js/plan.js`: c to f are the building, g is open ground); what goes with what is in `js/adds.js`, how it looks in `js/estate.js`. Four new ways of building wings in `js/homes.js`.
+- **It does something.** More room, homes, output, beds, builders or training speed in proportion; a floor lets archers shoot 0.9 tiles farther; a garden cheers people. The card shows before and after. Price rises a little faster than size.
+- **Builders** put up each piece by itself, from carried materials, and leave the building alone: over 99.5% of what stood is untouched (tested), and a windmill keeps turning while its cottage goes up. Exception: a floor goes *under* a building, so that one is taken down and set up again on top.
+- **Wall towers** grow by whole floors and take a guardhouse or a stockade. A tower has a door at the height of each wall that meets it and one at its foot, and soldiers use them.
+- **Animals** (`js/pets.js`): real horses in every stable's stalls and yard, hens in gardens and by some doors, dogs and cats on rounds over open ground, and one raccoon in the whole town, somewhere else each day, about at night. Joseph's granaries show the food he really has, by kind.
+- `world/validate_world.py` reads these plans, and a unit test keeps its list in step.
+
+Seen in software graphics and tried by touch at phone size there. Speed on a real phone is not checked. Joseph's stable and granary change their look; no piece of his moves.
+
 ## [2026-12-23] Claude · The Fort: healers who go with the army
 
 "create a new unit to cast ranged or close up healing spells and skills with advanced animations like what i keep sending to muse for curation" (Joseph, 23 Dec). The reels he sends are on Instagram and were not seen; these are Claude's own designs.

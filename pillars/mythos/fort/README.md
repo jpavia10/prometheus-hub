@@ -70,6 +70,7 @@ Building well: leave space for streets, close the wall and put gates in it, keep
 - `js/haul.js` who carries what where; `js/goods.js` what a price is in things, and how they lie; `js/bills.js` is written by `tools/fort/bills.mjs` from the models: run it again when a model changes (`--check` in CI terms). `js/realm.js` `lay()` and `raise()` keep the jobs, `js/sites.js` draws them.
 - `js/ward.js` the healer's beds and the litters; `js/grades.js` how far each piece can be raised.
 - `js/arts.js` what the healers can do and when they do it; `js/glow.js` how it looks: ribbons, motes, light on the ground, herbs, and up to four lights that fall on everything near them (`uSpell` in `js/glsl.js`).
+- `js/plan.js` a sized building as a text of tiles; `js/adds.js` what each building can be made bigger with, and what that does; `js/estate.js` how it looks; `js/pets.js` which animals live where.
 - `js/fields.js` the fields' year and soil; `js/crops.js` what grows on them; `js/farmhands.js` who works them and what grazes; `js/beasts.js` the animals.
 - `js/setout.js` pegs, cord, lime and the rod with the flag; `js/faces.js` the pictures on the controls, all taken by the engine. Names are in Grenze Gotisch (OFL, `fonts/`).
 - `js/sound.js` the land, building and battle; `js/music.js` which recorded piece plays when (`mood`, `PLAYS`). The tracks are 0 A.D.'s, CC BY-SA 3.0: keep `audio/fort/CREDITS.md` and the credit in the sheet when you change them.
