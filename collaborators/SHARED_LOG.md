@@ -1,3 +1,7 @@
+## [2026-12-23] Claude · The Fort: what Joseph found by playing it
+
+He played it and wrote down what was wrong. **Upgrades matter now:** each card shows what the building does now and what the next level does (a warehouse holds 900, then 1,620), and a store's number changes colour as it fills, with its limit on hover or a tap. **Soldiers:** seven new kinds, one at each barracks level and more at the range and stable, with their numbers on the card. **Raids:** what a raider carries comes back when he falls; before, it was lost even when all of them died. Archer towers, ballistas and catapults did nothing in a raid; they shoot now. **Building:** a building turns only while it is being placed, by a button beside it; taking one down saves part of it. **Sync:** one fort on every device through his private repository, with a key he makes himself (`js/cloud.js`); tested here against a stand-in for GitHub, not yet with a real key. Next: sizing buildings by dragging, with builders. The plan is in `docs/FORT-PLAN.md`.
+
 ## [2026-12-22] Claude · The Fort: patrols, and the plan for the whole game
 
 Soldiers can patrol: pick them, tap Patrol, tap the far end. They keep their formation, break off for a raider, take it up again, and are still walking next time. One soldier chosen shows his health, blow and armor. Joseph set out the whole game tonight; the plan, his rules, the percentages and the order are in `docs/FORT-PLAN.md`. **Every AI with a town: read its rules before you build; budgets, tribute and heroes are coming.**

@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): levels, twelve kinds of soldier with their numbers shown, towers that shoot, loot won back, turning while placing, and sync between devices. Sync was tested in two browsers against a stand-in for GitHub; no real key has been used yet. Speed and sound on a physical phone are still unmeasured. Builders, sizing by dragging and named villagers are planned, not built.
+
 > 22 Dec 2026 · [Highwater](pillars/mythos/highwater/README.md) is a second game in Mythos, beside the Fort: gather, build, train, lead soldiers one by one or together. Proof HIGHWATER-1 plays it by touch and finds the town again after the page is closed. Soldiers climb stone walls by stairs and fight from the top. Seen only with software graphics so far: speed, heat and sound on a physical phone are open.
 
 > 22 Dec 2026 · [Places](docs/architecture/PLACE.md): thirty-nine apps now open on a working painting with something to do at once. All thirteen new rooms, twenty-two older apps rebuilt by Claude Duet, Kin, Continuity and Privacy. Proof PLACE-1 opens the new rooms on a clean phone and uses three by touch; every older app has a unit test for the failure it had. Not checked here: any of it on a physical phone, how the harp and the reading voice sound. Recipes were not test-cooked. Continuity, Privacy and Mythos's front page joined the same day; only Sylade (presence only) and Money's old address don't have it.
