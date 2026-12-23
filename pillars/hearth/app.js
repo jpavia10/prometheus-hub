@@ -290,11 +290,12 @@
   /* The house's photographs (Gemini's walkthrough stills, the 2024 baseline and 2025-26 progress; merged 2 Dec 2026): listed in
      data/house-config.json with the room each shows, kept in media/stills/; each room's page shows its own, the House tab all of them,
      and a tap opens one full size. The same file names the photos still wanted (missingPhotos). */
-  let PHOTOS = [], WANTED = [], photoEra = "all", photoAll = false, invAll = false;
+  let PHOTOS = [], WANTED = [], photoEra = "all", photoAll = false, invAll = false, roomAll = null;
   const ERAS = [["all", "All"], ["2024-baseline", "2024, as bought"], ["2025-26-progress", "2025-26 progress"]];
   (typeof fetch === "function" ? fetch("./data/house-config.json").then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null)).then((c) => {
     if (!c) return;
-    PHOTOS = (Array.isArray(c.photos) ? c.photos : []).filter((p) => p && p.src && p.id);
+    /* each photo has a light copy (media/thumbs, 640 px wide) for the shelves, the cards and the window glass; the full one opens on a tap */
+    PHOTOS = (Array.isArray(c.photos) ? c.photos : []).filter((p) => p && p.src && p.id).map((p) => (/\/media\/stills\/[^/]+\.jpg$/.test(p.src) && !p.thumb ? { ...p, thumb: p.src.replace("/media/stills/", "/media/thumbs/") } : p));
     WANTED = Array.isArray(c.missingPhotos) ? c.missingPhotos : [];
     paintPhotos();
     if (inspectedRoomId) paintInspector(true);
@@ -316,7 +317,7 @@
   const photoTile = (p, withRoom) => {
     const rm = withRoom && roomList().find((r) => r.id === p.roomId);
     return h("button.h-photo", { type: "button", onclick: () => openPhoto(p), title: p.caption || "" },
-      h("img", { src: p.src, alt: p.caption || "", loading: "lazy", decoding: "async" }),
+      h("img", { src: p.thumb || p.src, alt: p.caption || "", loading: "lazy", decoding: "async" }),
       h("span", null, withRoom ? [rm ? rm.name : "", p.date ? p.date.slice(0, 7) : ""].filter(Boolean).join(" · ") : (p.caption || "")));
   };
   function paintPhotos() {
@@ -431,7 +432,7 @@
       <div class="span-12 h-next" id="h-next" hidden></div>
       <div class="glass lit span-12">
         <h2>Renovations, room by room</h2>
-        <p class="sub">Each project belongs to a room. Its progress comes from its own steps; the deck refurbish counts the deck's stages.</p>
+        <p class="sub">Each project belongs to a room and fills up as you tick its steps.</p>
         <div id="h-plate" class="h-plate"></div>
         <div id="h-phases-list"></div>
         <details class="h-fold h-add" id="h-proj-fold">
@@ -546,9 +547,9 @@
         h("b.h-pct", null, progressFull(p).underway ? "under way" : pct + "%")),
       h("div.bar-mini", null, h("i", { style: `width:${pct}%` })),
       p.summary ? h("p.stat-s", { style: "margin:6px 0 8px" }, p.summary) : null,
-      isDeck ? h("p.stat-s", null, `Progress counts the deck's ${DECK.stages.length} stages.`) : null,
+      isDeck ? h("p.stat-s", null, `It fills up as you finish its ${DECK.stages.length} stages.`) : null,
       openSteps(p) ? h("button.btn.small.h-open-steps", { type: "button", onclick: () => window.HEARTH.openNext(p.id) }, isDeck ? "Open the stages" : "Open the steps") : null,
-      !isDeck ? h("div.h-tasks", null,
+      !isDeck && full ? h("div.h-tasks", null,
         ...tasks.map((t) => h("label.h-task", null, h("input", { type: "checkbox", ...(t.done ? { checked: "" } : {}), onchange: (e) => save({ tasks: tasks.map((x) => (x.id === t.id ? { ...x, done: e.target.checked } : x)) }) }), " ", t.title)),
         full ? h("form.h-task-add", { onsubmit: (e) => { e.preventDefault(); const v = e.target.t.value.trim(); if (!v) return; save({ tasks: [...tasks, { id: "t" + Date.now().toString(36), title: v, done: false }], status: p.status === "not-started" ? "in-progress" : p.status }); } },
           h("input", { name: "t", maxlength: 120, placeholder: "Add a step (buy tile, demo, paint…)" }), h("button.btn.quiet.small", { type: "submit" }, "Add")) : null) : null,
@@ -592,38 +593,45 @@
     const rm = inspectedRoomId && roomList().find((r) => r.id === inspectedRoomId);
     if (!rm) { el.hidden = true; el.replaceChildren(); return; }
     const F = roomFacts(rm.id), fl = floorOf(rm); el.hidden = false;
+    /* one phone screen or two (second room, round 2): its photos and where it stands first, every item and the size under a fold */
+    const mine = PHOTOS.filter((p) => p.roomId === rm.id), want = WANTED.filter((w) => w.roomId === rm.id), allA = roomAll === rm.id;
+    const shownA = allA ? F.assets : F.assets.slice(0, 3);
+    const to3D = (mode) => { if (window.HEARTH && window.HEARTH.focusRoom3D) window.HEARTH.focusRoom3D(rm.id, mode); };
     el.replaceChildren(h("article.glass.lit.h-room", null,
       h("div.h-room-head", null,
         h("div", null, h("p.kicker", null, fl.name), h("h2", null, rm.name), h("p.sub", null, [rm.w && rm.l ? `${rm.w} × ${rm.l} ft (${Math.round(rm.w * rm.l)} ft²)` : "not measured yet", rm.notes].filter(Boolean).join(" · "))),
+        h("button.btn.quiet.small", { type: "button", onclick: () => { inspectedRoomId = null; paintInspector(); } }, "Close")),
+      mine.length ? h("div.h-photos.h-photos-room", null, ...mine.slice(0, 4).map((p) => photoTile(p, false))) : null,
+      ...want.slice(0, 1).map((w) => h("p.h-none", null, "Photo still to take: " + w.need)),
+      h("div.h-stats", null, stat("Renovation", F.pct == null ? "none planned" : F.pct + "%", F.pct === 100 ? "good" : ""), stat("Open steps", String(F.open)), stat("Items", String(F.assets.length)), stat("Worth", usd(F.value))),
+      F.projects.length ? h("h3", null, F.projects.length === 1 ? "The project" : "Projects") : null,
+      F.projects.length ? h("div", null, ...F.projects.map((p) => projectCard(p, false))) : null,
+      F.assets.length ? h("h3", null, "What is in it") : null,
+      F.assets.length ? h("div", null, ...shownA.map((a) => assetRow(a, true))) : null,
+      F.assets.length > shownA.length ? h("button.btn.quiet.small", { type: "button", onclick: () => { roomAll = rm.id; paintInspector(true); } }, `Show all ${F.assets.length} items`) : null,
+      h("div.row-actions.h-room-adds", null,
+        h("button.btn.quiet.small", { type: "button", onclick: () => { $("#t-phases").click(); const f = $("#h-proj"); const fold = $("#h-proj-fold"); if (fold) fold.open = true; f.room.value = rm.id; f.title.focus(); } }, "+ A project here"),
+        h("button.btn.quiet.small", { type: "button", onclick: () => { $("#t-inv").click(); const f = $("#h-asset"); f.room.value = rm.id; f.name.focus(); } }, "+ An item here")),
+      h("details.h-more.h-room-more", null, h("summary", null, "More: its size and the 3D house"),
+        h("form.h-dim-inline", {
+          onsubmit: (e) => {
+            e.preventDefault();
+            const wv = parseFloat(e.target.w.value), lv = parseFloat(e.target.l.value);
+            S.update("rooms", rm.id, { w: wv > 0 ? wv : null, l: lv > 0 ? lv : null });
+            toast(`Saved the size of ${rm.name}`);
+            paint();
+          }
+        },
+          h("span.stat-s", null, "Size in feet:"),
+          h("input", { name: "w", type: "number", step: "0.1", min: "0", placeholder: "Width", "aria-label": "Width in feet", value: rm.w ?? "" }),
+          h("span.stat-s", null, "×"),
+          h("input", { name: "l", type: "number", step: "0.1", min: "0", placeholder: "Length", "aria-label": "Length in feet", value: rm.l ?? "" }),
+          h("button.btn.quiet.small", { type: "submit" }, "Save size")),
         h("div.row-actions", null,
-          h("button.btn.quiet.small", { type: "button", onclick: () => { if (window.HEARTH && window.HEARTH.focusRoom3D) window.HEARTH.focusRoom3D(rm.id, "walkthrough"); } }, "Walk 3D"),
-          h("button.btn.quiet.small", { type: "button", onclick: () => { if (window.HEARTH && window.HEARTH.focusRoom3D) window.HEARTH.focusRoom3D(rm.id, "dollhouse"); } }, "Focus 3D"),
-          h("button.btn.quiet.small", { type: "button", onclick: () => { inspectedRoomId = null; paintInspector(); } }, "Close"))),
-      h("form.h-dim-inline", {
-        onsubmit: (e) => {
-          e.preventDefault();
-          const wv = parseFloat(e.target.w.value), lv = parseFloat(e.target.l.value);
-          S.update("rooms", rm.id, { w: wv > 0 ? wv : null, l: lv > 0 ? lv : null });
-          toast(`Saved ${rm.name} dimensions`);
-          paint();
-        }
-      },
-        h("span.stat-s", null, "Dimensions (ft):"),
-        h("input", { name: "w", type: "number", step: "0.1", min: "0", placeholder: "W", value: rm.w ?? "" }),
-        h("span.stat-s", null, "×"),
-        h("input", { name: "l", type: "number", step: "0.1", min: "0", placeholder: "L", value: rm.l ?? "" }),
-        h("button.btn.quiet.small", { type: "submit" }, "Save size")),
-      h("div.h-stats", null, stat("Renovation", F.pct == null ? "none planned" : F.pct + "%", F.pct === 100 ? "good" : ""), stat("Open steps", String(F.open)), stat("Items", String(F.assets.length)), stat("Contents worth", usd(F.value))),
-      h("h3", null, "Projects"), F.projects.length ? h("div", null, ...F.projects.map((p) => projectCard(p, false))) : h("p.h-none", null, "No project in this room yet."),
-      h("button.btn.quiet.small", { type: "button", onclick: () => { $("#t-phases").click(); const f = $("#h-proj"); f.room.value = rm.id; f.title.focus(); } }, "+ Add a project here"),
-      h("h3", null, "What is in it"), F.assets.length ? h("div", null, ...F.assets.map((a) => assetRow(a, true))) : h("p.h-none", null, "Nothing recorded yet: appliances, furniture, electronics, fixtures."),
-      h("button.btn.quiet.small", { type: "button", onclick: () => { $("#t-inv").click(); const f = $("#h-asset"); f.room.value = rm.id; f.name.focus(); } }, "+ Add an item here"),
-      ...(() => {
-        const mine = PHOTOS.filter((p) => p.roomId === rm.id), want = WANTED.filter((w) => w.roomId === rm.id);
-        if (!mine.length && !want.length) return [];
-        return [h("h3", null, "Photos"), mine.length ? h("div.h-photos.h-photos-room", null, ...mine.map((p) => photoTile(p, false))) : null,
-          ...want.map((w) => h("p.h-none", null, "Still wanted: " + w.need))];
-      })()));
+          h("button.btn.quiet.small", { type: "button", onclick: () => to3D("walkthrough") }, "Walk through it in 3D"),
+          h("button.btn.quiet.small", { type: "button", onclick: () => to3D("dollhouse") }, "See it in the doll's house")),
+        mine.length > 4 ? h("div.h-photos.h-photos-room", null, ...mine.slice(4).map((p) => photoTile(p, false))) : null,
+        ...want.slice(1).map((w) => h("p.h-none", null, "Photo still to take: " + w.need)))));
     if (!still) try { el.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (_) { /* old browser */ }
   }
   /* the House tab: totals and every floor's rooms */
@@ -678,7 +686,11 @@
   /* ---- The project the gold button names (22 Dec 2026): its next step first, then every step, each one a tap to tick, and what
      changed said back with Undo. The deck refurbish counts the deck's eight stages (hearth.deck.stages.v1); any other project its own
      steps (phases[].tasks). Nothing new is stored: the same records the job book and the project cards always used. ---- */
-  let focusId = null, justDone = null;
+  let focusId = null, justDone = null, deskOpen = false;
+  /* The card lives in the room, right under the gold button (second room, round 2): the gold button unfolds it there, Close folds it. */
+  const DESK = document.querySelector("[data-hearth-desk]");
+  if (DESK && $("#h-next")) DESK.append($("#h-next"));
+  const inDesk = () => !!(DESK && DESK.contains($("#h-next")));
   const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
   const niceDate = (iso) => { const d = new Date(String(iso).slice(0, 10) + "T12:00:00"); return isNaN(d) ? iso : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
   const DECK_PROJECT = { id: 1, title: "Second-floor deck refurbish", room: "deck2", status: "in-progress" };
@@ -720,17 +732,18 @@
     let used = false;
     const back = () => { if (used) return; used = true; undo(); justDone = null; paint(); toast("Put back as it was."); };
     justDone = { pid: p.id, say, undo: back }; focusId = p.id;
-    paint(); toast(say, 8000, back);
+    paint(); if (!inDesk() || !deskOpen) toast(say, 8000, back);   // the card says it, with Undo: no second copy in a toast
   }
   function paintNext() {
     const box = $("#h-next"); if (!box) return;
-    const p = focusProject(); if (!p) { box.hidden = true; box.replaceChildren(); return; }
-    box.hidden = false;
+    const p = focusProject(); if (!p) { box.hidden = true; box.replaceChildren(); if (inDesk()) DESK.hidden = true; return; }
+    box.hidden = inDesk() && !deskOpen; if (inDesk()) DESK.hidden = box.hidden;
     const isDeck = +p.id === 1, steps = stepsOf(p), done = steps.filter((x) => x.done).length, next = steps.find((x) => !x.done);
     const rm = roomList().find((r) => r.id === p.room), word = isDeck ? "stage" : "step";
     const addStep = (e) => { e.preventDefault(); const v = e.target.t.value.trim(); if (!v) return; const ph = S.get("phases", SEED_PHASES);
       S.set("phases", ph.map((x) => (x.id === p.id ? { ...x, tasks: [...(x.tasks || []), { id: "t" + Date.now().toString(36), title: v, done: false }] } : x))); toast(`Added: ${v}`); paint(); };
     box.replaceChildren(h("article.h-next-card", { "data-project": String(p.id) },
+      inDesk() ? h("button.h-next-close", { type: "button", "aria-label": "Fold the steps away", onclick: () => closeDesk() }, "Close") : null,
       h("p.h-next-kicker", null, rm ? `${rm.name} · ${floorOf(rm).name}` : "The whole house"),
       h("h2.h-next-title", null, p.title.replace(/^Phase \d+ · /, "")),
       h("div.h-next-bar", { role: "img", "aria-label": `${done} of ${steps.length} done` }, h("i", { style: `width:${steps.length ? (done / steps.length) * 100 : 0}%` })),
@@ -753,11 +766,25 @@
   /** The gold button: open a project (by id, or the one that is next) at its next step. */
   window.HEARTH.openNext = (pid) => {
     focusId = pid == null ? null : pid; if (justDone && String(justDone.pid) !== String(focusId)) justDone = null;
-    window.HEARTH.show("phases"); paint();
+    deskOpen = true;
+    if (!inDesk()) window.HEARTH.show("phases");
+    paint();
     const n = $("#h-next"); if (!n || n.hidden) return false;
-    if (PK.reveal) PK.reveal(n); else n.scrollIntoView({ block: "start" });
+    if (!inDesk()) { if (PK.reveal) PK.reveal(n); else n.scrollIntoView({ block: "start" }); return true; }
+    /* in the room: the card unfolds under the gold button; bring its top just under the bar, and keep it there while the page settles */
+    const bar = () => { const b = document.querySelector("header.bar"); return Math.max(56, b ? b.getBoundingClientRect().bottom : 56) + 8; };
+    const put = () => { const t = DESK.getBoundingClientRect().top - bar(); if (Math.abs(t) > 6) scrollBy(0, t); };
+    put(); let mine = true; const stop = () => { mine = false; };
+    addEventListener("wheel", stop, { once: true, passive: true }); addEventListener("touchstart", stop, { once: true, passive: true });
+    [120, 400, 900, 1600].forEach((ms) => setTimeout(() => { if (mine && deskOpen) put(); }, ms));
+    setTimeout(() => { mine = false; removeEventListener("wheel", stop); removeEventListener("touchstart", stop); }, 1800);
     return true;
   };
+  function closeDesk() {
+    deskOpen = false; justDone = null; paintNext();
+    const now = document.querySelector("[data-place-now]"); if (now && now.getBoundingClientRect().top < 0) now.scrollIntoView({ block: "start" });
+  }
+  window.HEARTH.deskOpen = () => deskOpen;
 
   function paint() {
     const D = window.HEARTH.data();

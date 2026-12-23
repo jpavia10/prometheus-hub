@@ -55,7 +55,7 @@
   const room = (id) => rooms().find((r) => r.id === id) || null;
   const photosOf = (id) => H.photos().filter((p) => p.roomId === id).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   const imgs = new Map();
-  function img(p) { let im = imgs.get(p.id); if (!im) { im = new Image(); im.decoding = "async"; im.src = p.src; imgs.set(p.id, im); } return im; }
+  function img(p) { let im = imgs.get(p.id); if (!im) { im = new Image(); im.decoding = "async"; im.src = p.thumb || p.src; imgs.set(p.id, im); } return im; }
 
   let sel = null, pi = 0, shownAt = -9, swipe = 0, dragging = false, PL = null;
   function choose(id, S) {
@@ -244,9 +244,9 @@
     const name = (id) => { const r = all.find((x) => x.id === id); return r ? r.name : "The house"; };
     return [
       working.length ? { id: "work", title: "Rooms with work going", note: "Your projects, by how far they've come", shape: "wide", items: working.map((r) => { const ph = photosOf(r.id)[0], im = ph && img(ph); if (im && !im.complete) im.addEventListener("load", () => PL && PL.refresh(), { once: true }); return { id: r.id, title: r.name, sub: r.projects.map((p) => p.title).join(" · "), art: { sig: "w" + r.id + r.pct + (im && im.complete ? "p" : ""), draw: (g, w, ht) => card(g, w, ht, r) }, open: () => openRoom(r.id) }; }) } : null,
-      pics.length ? { id: "photos", title: "Inside the house", note: "Your own photos, newest first", shape: "wide", items: pics.map((p) => ({ id: p.id, title: name(p.roomId), sub: [monY(p.date), ERA[p.era]].filter(Boolean).join(" · "), art: { src: p.src }, open: () => H.openPhoto(p) })) } : null,
+      pics.length ? { id: "photos", title: "Inside the house", note: "Your own photos, newest first", shape: "wide", items: pics.map((p) => ({ id: p.id, title: name(p.roomId), sub: [monY(p.date), ERA[p.era]].filter(Boolean).join(" · "), art: { src: p.thumb || p.src }, open: () => H.openPhoto(p) })) } : null,
       maint.length ? { id: "upkeep", title: "Around the house, coming up", note: "Each one moves to its next date when you tick it", shape: "square", items: maint.map((m) => ({ id: m.id, title: m.title, sub: m.date < today ? `Was due ${monY(m.date)}` : m.cadence, art: { sig: "m" + m.id + m.date + (m.date < today), draw: (g, w, ht) => upkeep(g, w, ht, m) }, open: () => go("#h-maint", "upkeep") })) } : null,
-      { id: "rooms", title: "Every room", note: "Top floor to the garage", shape: "square", items: all.map((r) => { const p = photosOf(r.id)[0]; return { id: r.id, title: r.name, sub: `${r.floor} · ${r.pct == null ? "no work planned" : r.pct + "% renovated"}`, art: p ? { src: p.src } : { sig: "r" + r.id + r.pct, draw: (g, w, ht) => card(g, w, ht, r) }, open: () => openRoom(r.id) }; }) },
+      { id: "rooms", title: "Every room", note: "Top floor to the garage", shape: "square", items: all.map((r) => { const p = photosOf(r.id)[0]; return { id: r.id, title: r.name, sub: `${r.floor} · ${r.pct == null ? "no work planned" : r.pct + "% renovated"}`, art: p ? { src: p.thumb || p.src } : { sig: "r" + r.id + r.pct, draw: (g, w, ht) => card(g, w, ht, r) }, open: () => openRoom(r.id) }; }) },
       want.length ? { id: "wanted", title: "Photos still to take", note: "So every room has a picture", shape: "square", items: want.map((x, i) => ({ id: "w" + i, title: name(x.roomId), sub: x.need, art: { sig: "cam", draw: camera }, open: () => openRoom(x.roomId) })) } : null,
       { id: "tools", title: "The house's tools", shape: "square", items: TOOLS.map(([id, t, s, sel2, tab, d]) => ({ id, title: t, sub: s, art: { sig: "d" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => go(sel2, tab) })) },
     ];
@@ -266,7 +266,7 @@
     refresh(); return { S, refresh };
   };
 
-  PL = PK.place({ scene, now, shelves, desk: { title: "Every room, project and item", note: "Renovations, the deck job book, inventory, upkeep and the 3D house" } });
+  PL = PK.place({ scene, now, shelves, desk: { title: "Everything in the house", note: "Your rooms, your projects, what you own and the seasonal jobs" } });
   addEventListener("hearth:photos", () => { if (PL) PL.refresh(); });
   addEventListener("pk:store", () => { if (PL) PL.refresh(); });
   window.__hearthRoom = { choose: (id) => choose(id, PL && PL.scene ? PL.scene.S : null), sel: () => sel, at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), places: PLACES, step: (d) => step(d, PL && PL.scene ? PL.scene.S : null) };

@@ -371,3 +371,21 @@ form .h-more[open] > summary { flex: 1 1 100%; }
 body[data-place] .phase-card::before { display: none; }
 body[data-place] .h-wanted > summary { min-height: 44px; display: flex; align-items: center; }
 body[data-place] .btn.quiet.small[aria-label^="Remove"] { min-width: 44px; }
+
+/* ---- The desk in the room (second room, round 2): the gold button unfolds the project's steps right under it, in the painting's night ---- */
+.h-desk { margin: -6px 0 28px; scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px)); }
+.h-desk[hidden] { display: none; }
+html.is-embed .h-desk { display: none; }
+.h-desk .h-next { display: block; }
+.h-desk .h-next-card { position: relative; max-width: 680px; animation: h-unfold .38s cubic-bezier(.2, .8, .2, 1) both; }
+.h-desk .h-next-card.pk-hit, .h-desk .h-next.pk-hit { outline: 0; box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .9); }
+.h-desk .h-next-kicker { padding-right: 84px; }
+.h-next-close { position: absolute; top: 10px; right: 10px; min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--p-rim, rgba(219,190,131,.3)); border-radius: 12px;
+  background: rgba(5, 7, 14, .35); color: var(--p-soft, #cfc6b4); font: 500 14px var(--sans); cursor: pointer; }
+.h-next-close:focus-visible { outline: 2px solid var(--p-gold, #f4d494); outline-offset: 2px; }
+@keyframes h-unfold { from { opacity: 0; transform: translateY(-10px) scale(.985); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .h-desk .h-next-card { animation: none; } }
+@media (min-width: 860px) { .h-desk { margin-top: -20px; } }
+.h-room-adds { margin-top: 4px; }
+.h-room .h-photos-room { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 4px; }
+.h-room-more .h-dim-inline { margin-top: 6px; }
