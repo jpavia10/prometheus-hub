@@ -1,0 +1,220 @@
+{
+ "pillar": "observatory",
+ "taken": "2026-12-23T02:57:04Z",
+ "sets": {
+  "before": {
+   "commit": "c6eb39c44459ae72b09afdcfd0a1d3c17db30496",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.38,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3046
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.31,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        896,
+        40,
+        "Prior probability percentage"
+       ]
+      ],
+      "wide": 1440,
+      "high": 19332
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "40bf77f819ba897bc1ae25dd34e083ed9989107d",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-star.png",
+      "phone-05-log.png",
+      "phone-06-kept.png",
+      "phone-07-forecast.png",
+      "phone-08-reloaded.png"
+     ],
+     "errors": [],
+     "load_s": 0.24,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3040
+     },
+     "star": {
+      "sel": "t-automation",
+      "card": {
+       "kicker": "8 subjects in the sky",
+       "title": "Scan the sky for headlines",
+       "go": "Scan now"
+      }
+     },
+     "scanning": {
+      "card": {
+       "kicker": "Scanning",
+       "title": "Looking for headlines on 8 subjects",
+       "go": "Watch them land"
+      },
+      "line": "Looking\u2026 1 of 8 subjects. The headlines land here."
+     },
+     "scanned": {
+      "state": "idle",
+      "error": null,
+      "signals": 48,
+      "rows": 5,
+      "card": {
+       "kicker": "AI \u00b7 44 to look through \u00b7 scanned just now",
+       "title": "CharAI: 2D character animation engine and AI agent skill",
+       "go": "Keep it"
+      }
+     },
+     "kept": {
+      "notes": 1,
+      "said": "Kept \"CharAI: 2D character animation engine and AI agent skill\" in your notes.Undo",
+      "card": {
+       "kicker": "AI \u00b7 43 to look through \u00b7 scanned just now",
+       "title": "AI didn't replace the craft. It gave us room to think",
+       "go": "Keep it"
+      },
+      "added": 1
+     },
+     "undone": true,
+     "letgo": {
+      "dismissed": 1,
+      "rows": 5
+     },
+     "subject": true,
+     "forecast": {
+      "claim": "Walk check forecast",
+      "prob": null,
+      "due": "",
+      "outcome": null,
+      "at": "2026-12-22"
+     },
+     "after_reload": {
+      "notes": 1,
+      "subject": true,
+      "forecast": "Walk check forecast",
+      "rows": 5,
+      "card": {
+       "kicker": "AI \u00b7 42 to look through \u00b7 scanned just now",
+       "title": "MCP in R: letting an AI assistant call your R functions with mcptools",
+       "go": "Keep it"
+      }
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-star.png",
+      "desktop-05-log.png",
+      "desktop-06-kept.png",
+      "desktop-07-forecast.png",
+      "desktop-08-reloaded.png"
+     ],
+     "errors": [],
+     "load_s": 0.2,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 6720
+     },
+     "star": {
+      "sel": "t-automation",
+      "card": {
+       "kicker": "8 subjects in the sky",
+       "title": "Scan the sky for headlines",
+       "go": "Scan now"
+      }
+     },
+     "scanning": {
+      "card": {
+       "kicker": "Scanning",
+       "title": "Looking for headlines on 8 subjects",
+       "go": "Watch them land"
+      },
+      "line": "Looking\u2026 0 of 8 subjects. The headlines land here."
+     },
+     "scanned": {
+      "state": "idle",
+      "error": null,
+      "signals": 48,
+      "rows": 5,
+      "card": {
+       "kicker": "AI \u00b7 44 to look through \u00b7 scanned just now",
+       "title": "CharAI: 2D character animation engine and AI agent skill",
+       "go": "Keep it"
+      }
+     },
+     "kept": {
+      "notes": 1,
+      "said": "Kept \"CharAI: 2D character animation engine and AI agent skill\" in your notes.Undo",
+      "card": {
+       "kicker": "AI \u00b7 43 to look through \u00b7 scanned just now",
+       "title": "AI didn't replace the craft. It gave us room to think",
+       "go": "Keep it"
+      },
+      "added": 1
+     },
+     "undone": true,
+     "letgo": {
+      "dismissed": 1,
+      "rows": 5
+     },
+     "subject": true,
+     "forecast": {
+      "claim": "Walk check forecast",
+      "prob": null,
+      "due": "",
+      "outcome": null,
+      "at": "2026-12-22"
+     },
+     "after_reload": {
+      "notes": 1,
+      "subject": true,
+      "forecast": "Walk check forecast",
+      "rows": 5,
+      "card": {
+       "kicker": "AI \u00b7 42 to look through \u00b7 scanned just now",
+       "title": "MCP in R: letting an AI assistant call your R functions with mcptools",
+       "go": "Keep it"
+      }
+     }
+    }
+   ]
+  }
+ }
+}
