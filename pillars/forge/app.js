@@ -109,7 +109,12 @@
       delivered: all.filter((t) => t.status === "delivered").length, items: open.reduce((s, t) => s + (t.items || 0), 0), done: all.filter((t) => t.status === "done").length,
       done7: base.done7 || 0, sc, n: sc.length, avg: sc.length ? sc.reduce((s, x) => s + x.score, 0) / sc.length : null, recent: r10.length ? r10.reduce((s, x) => s + x.score, 0) / r10.length : null, last: sc[sc.length - 1] };
   };
-  window.FORGE = { load, STATES, AIS, ago, data: () => ({ ...D, snapshot: snap, snapState, per: AIS.map(per), assignments: S.list("assignments"), tasks: allTasks(), looked: lookedAt() }) };
+  /* 23 Dec 2026 (speed): the painting asks for this every frame; it used to sift all 1,400 tasks and every score ten times a frame.
+     Now it is worked out once and kept until something changes (a save on this device, or the board read again). */
+  let memo = null;
+  const forget = () => { memo = null; };
+  addEventListener("pk:store", forget);
+  window.FORGE = { load, STATES, AIS, ago, data: () => memo || (memo = { ...D, snapshot: snap, snapState, per: AIS.map(per), assignments: S.list("assignments"), tasks: allTasks(), looked: lookedAt() }) };
 
   /* The hand-out in the room (22 Dec 2026, second room). A task from the board can't be changed from here (the board is built from the
      AIs' own lists), so the one thing you do with it is your own mark, "I've looked at it", kept on this device in `prometheus.forge.looked` (a map of task to the day you looked): it moves the
@@ -476,7 +481,12 @@
       ...mine.map((a) => h("div.kv.arow.s-" + a.state, null, h("span", null, h("b", null, a.title), h("br"), h("span.stat-s", null, `${a.ai}${a.pillar ? " · " + a.pillar : ""}${a.due ? " · " + rel(a.due) : ""}${a.score != null ? " · " + a.score + "/10" : ""}`)),
         h("button.btn.quiet.small", { type: "button", onclick: () => advance(a) }, a.state === "out" ? "It's back" : a.state === "back" ? "Score it" : "Clear"))));
   }
-  function paintAll() { paintFresh(); paintLoad(); paintFilters(); paintTasks(); paintMatrix(); paintScores(); paintQuality(); paintMine(); }
+  /* 23 Dec 2026 (speed): the first screen is the room; the pillar table, the scores and the quality tab are drawn when the page is idle,
+     not in the same breath as the board arrives (they held the phone for over a second as it opened). */
+  let laterId = 0;
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  function paintLater() { if (laterId) return; laterId = 1; idle(() => { paintMatrix(); idle(() => { paintScores(); idle(() => { laterId = 0; paintQuality(); }, { timeout: 400 }); }, { timeout: 400 }); }, { timeout: 400 }); }
+  function paintAll() { memo = null; paintFresh(); paintLoad(); paintFilters(); paintTasks(); paintMine(); paintLater(); }
 
   $("#f-form").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target;
     if (!f.title.value.trim()) return need(f.title, "Write the task first: what exactly, what file back");

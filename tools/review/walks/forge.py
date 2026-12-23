@@ -16,6 +16,7 @@ def walk(pg, out, dev, log, shot):
     log["shots"].append(shot(pg, out, f"{dev}-04-anvils"))
     pg.click(".place-go"); pg.wait_for_timeout(1000)                                  # Open it
     log["opened"] = pg.evaluate(case)
+    log["gold_when_open"] = pg.evaluate(card)                                          # round 2: the gold button is now the hand-out's own action
     log["shots"].append(shot(pg, out, f"{dev}-05-open"))
     before = pg.evaluate(looked)
     has_go = log["opened"]["go"] == "I've looked at it"
