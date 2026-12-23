@@ -1,8 +1,8 @@
 {
- "built": "2026-12-23T02:44:11Z",
- "checked": "2026-12-23T02:44:11Z",
+ "built": "2026-12-23T09:12:24Z",
+ "checked": "2026-12-23T09:12:24Z",
  "version": 2,
- "today": "2026-12-22",
+ "today": "2026-12-23",
  "sources": {
   "queues": {
    "read": 41,
@@ -24,8 +24,8 @@
  },
  "totals": {
   "todo": 41,
-  "late": 16,
-  "due7": 19,
+  "late": 19,
+  "due7": 17,
   "delivered": 3,
   "queued": 17,
   "withdrawn": 174,
@@ -34,7 +34,7 @@
  "per": {
   "Gemini": {
    "todo": 15,
-   "late": 4,
+   "late": 5,
    "due7": 10,
    "delivered": 0,
    "queued": 9,
@@ -178,8 +178,8 @@
   },
   "Carbon": {
    "todo": 3,
-   "late": 1,
-   "due7": 2,
+   "late": 2,
+   "due7": 1,
    "delivered": 0,
    "queued": 0,
    "done7": 0,
@@ -203,8 +203,8 @@
   },
   "Astra": {
    "todo": 1,
-   "late": 0,
-   "due7": 1,
+   "late": 1,
+   "due7": 0,
    "delivered": 0,
    "queued": 2,
    "done7": 0,
@@ -2187,7 +2187,7 @@
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_gemini.md"
    },
-   "late": false
+   "late": true
   },
   {
    "ai": "Muse",
@@ -3273,7 +3273,7 @@
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_carbon.md"
    },
-   "late": false
+   "late": true
   },
   {
    "ai": "Carbon",
@@ -3407,7 +3407,7 @@
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_astra.md"
    },
-   "late": false
+   "late": true
   },
   {
    "ai": "Astra",
