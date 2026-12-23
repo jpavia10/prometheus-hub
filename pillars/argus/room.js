@@ -33,6 +33,11 @@
   }
   const newest = () => (allowed() ? A.photos().slice().sort((a, b) => String(b.at || "").localeCompare(String(a.at || ""))) : []);
   const ok = (im) => im && im.complete && im.naturalWidth;
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const day = (at) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(at || "")); return m ? `${+m[3]} ${MON[+m[2] - 1]} ${m[1]}` : ""; };   // "23 Dec 2026"
+  const app = (p) => (p.pillar && p.pillar !== "Other" ? p.pillar : "");   // "Other" means no app in particular: say nothing
+  const named = (p) => String(p.caption || "").replace(/\.(jpe?g|png|webp|heic|heif|gif|tiff?)$/i, "");   // a photo added without words keeps its file's name: show it without the ending
+  const coin = (p) => p.grade != null && /^(obverse|reverse)$/.test(p.pairRole || p.role || "");   // the coin checks only mean something on a coin photo
 
   let PL = null, sel = null, rise = 1, flash = -9;
   let covers = [], coverAt = -9;
@@ -71,9 +76,9 @@
           g.save(); g.globalAlpha = (0.25 + 0.7 * rise) * S.fade; g.beginPath(); g.arc(c[0], c[1], R, 0, Math.PI * 2); g.clip(); g.drawImage(im, c[0] - (im.naturalWidth * s) / 2, c[1] - (im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s);
           const v = g.createRadialGradient(c[0], c[1], R * 0.55, c[0], c[1], R); v.addColorStop(0, "rgba(0,20,20,0)"); v.addColorStop(1, "rgba(0,20,20,.55)"); g.fillStyle = v; g.fillRect(c[0] - R, c[1] - R, R * 2, R * 2); g.restore(); }
         /* its label under the lens */
-        const dup = dups.has(p.id), l1 = p.caption || p.pillar || "Photo", l2 = [p.pillar, p.grade != null ? `coin-photo grade ${p.grade}%` : null, dup ? "looks like another photo" : null].filter(Boolean).join(" · ");
+        const dup = dups.has(p.id), l1 = named(p) || app(p) || "Your photo", l2 = [day(p.at) ? "Added " + day(p.at) : null, dup ? "looks like another photo" : null].filter(Boolean).join(" · ") || "Location and camera details removed";
         g.save(); g.globalAlpha = S.fade; g.font = `600 15px ${SERIF}`; const w1 = g.measureText(l1).width; g.font = `500 13px ${SANS}`; const w2 = g.measureText(l2).width, bw = Math.min(S.w - 16, Math.max(w1, w2) + 24), x = clamp(c[0] - bw / 2, 8, S.w - bw - 8); let y = c[1] + R + 16; if (covered(S, x, y, bw, 46)) y = Math.max(58, c[1] - R - 62);   /* above the lens when the page's words sit under it */
-        g.fillStyle = "rgba(4,16,16,.8)"; g.beginPath(); g.roundRect(x, y, bw, 46, 12); g.fill(); g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = "#fbf1dd"; g.font = `600 15px ${SERIF}`; g.fillText(l1, x + 12, y + 15, bw - 24); g.fillStyle = dup ? "#ffaa9a" : "#a8f0e0"; g.font = `500 13px ${SANS}`; g.fillText(l2, x + 12, y + 33, bw - 24); g.restore();
+        g.fillStyle = "rgba(4,16,16,.8)"; g.beginPath(); g.roundRect(x, y, bw, 46, 12); g.fill(); g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = "#fbf1dd"; g.font = `600 15px ${SERIF}`; g.fillText(l1, x + 12, y + 15, bw - 24); g.fillStyle = dup ? "#f4d494" : "#cfe9e2"; g.font = `500 13px ${SANS}`; g.fillText(l2, x + 12, y + 33, bw - 24); g.restore();
       } else {
         /* an empty lens breathes, and says what it is for */
         g.save(); g.globalCompositeOperation = "lighter"; const k = S.still ? 0.6 : 0.5 + 0.2 * Math.sin(t * 0.9); const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], R); gr.addColorStop(0, `rgba(140,255,230,${0.18 * k * S.fade})`); gr.addColorStop(1, "rgba(140,255,230,0)"); g.fillStyle = gr; g.fillRect(c[0] - R, c[1] - R, R * 2, R * 2); g.restore();
@@ -101,17 +106,17 @@
 
   /* ---------- the next thing ---------- */
   function now() {
-    const scrub = { label: "Clean copy", go: () => { const el = document.getElementById("ar-scrub-v2"); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); } };
-    if (!allowed()) return { kicker: "Argus", title: "The album is locked", sub: "Open the passcode lock to see your photos here.", action: "Make a clean copy", go: scrub.go };
-    const list = newest(), dups = A.dups(), p = sel && list.find((x) => x.id === sel), f = fresh();
+    const scrub = { label: "Copy without location", go: () => { const el = document.getElementById("ar-scrub-v2"); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); } };
+    if (!allowed()) return { kicker: "Argus", title: "The album is locked", sub: "Open the passcode lock to see your photos here.", action: "Copy a photo without location", go: scrub.go };
+    const list = newest(), dups = A.dups(), p = sel && list.find((x) => x.id === sel), f = fresh(); if (album$) album$.hidden = !list.length;
     const add = { label: "Add photos", go: pick }, undo = f && f.ids ? { label: "Undo", go: () => undoAdd(f) } : null;
     if (f && f.ids) { const n = f.ids.length, look = f.ids.filter((id) => dups.has(id)).length;
       return { kicker: "Just added", title: `${n} photo${n === 1 ? "" : "s"} on the table`, sub: [ "Location and camera details removed.", look ? `${look === n ? (n === 1 ? "It looks" : "They look") : look + " of them look" + (look === 1 ? "s" : "")} like another photo here.` : "Tap a print to look closer.", f.fails ? `${f.fails} couldn't be read.` : null].filter(Boolean).join(" "), action: "Open it", go: () => A.open(sel || f.ids[0]), also: undo }; }
-    if (p) return { kicker: `${p.pillar}${p.pairId ? " · " + p.pairId : ""}${dups.has(p.id) ? " · looks like another photo" : ""}`, title: p.caption || "Photo", sub: [String(p.at || "").slice(0, 10), p.grade != null ? `coin-photo grade ${p.grade}%` : null, p.width ? `${p.width}×${p.height}` : null, "location and camera details removed"].filter(Boolean).join(" · "), action: "Open it", go: () => A.open(p.id), also: dups.has(p.id) ? { label: "Look-alikes", go: () => { A.showDups(); tab("t-all", "#g-grid"); } } : add };
+    if (p) return { kicker: [app(p), p.pairId, dups.has(p.id) ? "looks like another photo" : null].filter(Boolean).join(" · ") || "Under the lens", title: named(p) || "Your photo", sub: [day(p.at) ? `Added ${day(p.at)}.` : null, coin(p) ? `It passes ${p.grade}% of the coin photo checks.` : null, "Location and camera details removed."].filter(Boolean).join(" "), action: "Open it", go: () => A.open(p.id), also: dups.has(p.id) ? { label: "Look-alikes", go: () => { A.showDups(); tab("t-all", "#g-grid"); } } : add };
     if (!list.length) return { kicker: "The lens room", title: A.ready ? "Add your first photos" : "Opening the album", sub: f ? f.text : "They lie on the light table up there, and the one you tap rises into the lens.", action: "Add photos", go: pick, also: scrub };
     if (dups.size) return { kicker: `${list.length} photos on this phone`, title: `${dups.size} look like each other`, sub: f ? f.text : "Same picture, near enough. Look before you delete either.", action: "Show them", go: () => { A.showDups(); tab("t-all", "#g-grid"); }, also: add };
     const n = list[0];
-    return { kicker: `${list.length} photo${list.length === 1 ? "" : "s"} on this phone`, title: n.caption || "Your newest photo", sub: f ? f.text : `Added ${String(n.at || "").slice(0, 10)}. Tap a print on the table to look closer.`, action: "Open it", go: () => A.open(n.id), also: add };
+    return { kicker: `${list.length} photo${list.length === 1 ? "" : "s"} on this phone`, title: named(n) || "Your newest photo", sub: f ? f.text : `${day(n.at) ? "Added " + day(n.at) + ". " : ""}Tap a print on the table to look closer.`, action: "Open it", go: () => A.open(n.id), also: add };
   }
 
   /* ---------- the shelves ---------- */
@@ -123,7 +128,7 @@
     ["add", "Add photos", "Location and camera details removed", "t-add", "#g-form", "M0 -30v60 M-30 0h60"],
     ["album", "The album", "Search, pairs, look-alikes", "t-all", "#g-grid", "M-30 -24h60v48h-60z M-30 10l18 -14l14 10l12 -8l16 12"],
     ["cmp", "Before and after", "Two photos, one line to drag", "t-cmp", "#cmp-box", "M-30 -24h60v48h-60z M0 -30v60"],
-    ["scrub", "A clean copy to share", "Saved to your downloads", null, "#ar-scrub-v2", "M-26 -26l52 52 M-30 20l50 -50"],
+    ["scrub", "Copy a photo without location", "To share or sell; saved to your downloads", null, "#ar-scrub-v2", "M-26 -26l52 52 M-30 20l50 -50"],
     ["coin", "Coin photo check", "Twenty rules for a good coin photo", "t-coin", "#qc-summary", "M0 0m-28 0a28 28 0 1 0 56 0a28 28 0 1 0 -56 0 M0 0m-18 0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0"],
     ["exif", "What a photo gives away", "Read the details inside one", "t-exif", "#argus-exif", "M0 0m-24 0a24 24 0 1 0 48 0a24 24 0 1 0 -48 0 M18 18l16 16"],
     ["corpus", "The review queue", "Look-alikes waiting in Drive", "t-corpus", "#c-dup", "M-24 -30h48v60h-48z M-24 -14h48 M-24 2h48"],
@@ -137,7 +142,7 @@
   function shelves() {
     const list = newest().slice(0, 18);
     return [
-      list.length ? { id: "photos", title: "Your newest photos", note: "On this phone only", shape: "square", items: list.map((p) => ({ id: String(p.id), title: p.caption || p.pillar, sub: `${p.pillar}${p.grade != null ? " · " + p.grade + "%" : ""}`, art: { sig: "p" + p.id + (ok(img(p)) ? "y" : "n"), draw: (g, w, ht) => { g.fillStyle = "#0b1414"; g.fillRect(0, 0, w, ht); const im = img(p); if (ok(im)) { const s = Math.max(w / im.naturalWidth, ht / im.naturalHeight); g.drawImage(im, (w - im.naturalWidth * s) / 2, (ht - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s); } } }, open: () => { sel = p.id; rise = 0; if (PL) PL.refresh(); scrollTo({ top: 0, behavior: "smooth" }); } })) } : null,
+      list.length ? { id: "photos", title: "Your newest photos", note: "On this phone only", shape: "square", items: list.map((p) => ({ id: String(p.id), title: named(p) || app(p) || "Your photo", sub: [day(p.at), app(p)].filter(Boolean).join(" · ") || "On this phone", art: { sig: "p" + p.id + (ok(img(p)) ? "y" : "n"), draw: (g, w, ht) => { g.fillStyle = "#0b1414"; g.fillRect(0, 0, w, ht); const im = img(p); if (ok(im)) { const s = Math.max(w / im.naturalWidth, ht / im.naturalHeight); g.drawImage(im, (w - im.naturalWidth * s) / 2, (ht - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s); } } }, open: () => { sel = p.id; rise = 0; if (PL) PL.refresh(); scrollTo({ top: 0, behavior: "smooth" }); } })) } : null,
       refShelf(),
       { id: "tools", title: "In the lens room", shape: "square", items: TOOLS.map(([id, t, s, tb, q, d]) => ({ id, title: t, sub: s, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => (tb ? tab(tb, q) : (() => { const el = document.querySelector(q); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); })()) })) },
     ];
@@ -153,7 +158,7 @@
   const KINDS = [["single", "Just a photo"], ["before", "Before"], ["after", "After"], ["obverse", "Coin, front"], ["reverse", "Coin, back"]];
   let said = null, chosen = [], thumbs = [], busy = false;
   const fresh = () => (said && Date.now() - said.at < 30000 ? said : null);
-  let file$, pickBox$, ready$, prints$, cap$, for$, kind$, pair$, add$, busy$, said$, more$;
+  let album$, file$, pickBox$, ready$, prints$, cap$, for$, kind$, pair$, add$, busy$, said$, more$;
   function pick() {
     if (!TRAY || !file$) return tab("t-add", "#g-form");
     if (PK.reveal) PK.reveal(TRAY); else TRAY.scrollIntoView({ block: "start" });
@@ -183,8 +188,8 @@
       h("header.a-l-head", null, h("h2.a-l-title", null, "Lay new photos on the table"), h("p.a-l-sub", null, "Each one is redrawn here without its location and camera details, and stays on this phone.")),
       said$, pickBox$, ready$, busy$,
       h("div.a-l-links", null,
-        h("button.a-l-link", { type: "button", onclick: () => tab("t-all", "#g-grid") }, "The whole album"),
-        h("button.a-l-link", { type: "button", onclick: () => { const el = document.getElementById("ar-scrub-v2"); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); } }, "A clean copy to share"))));
+        (album$ = h("button.a-l-link", { type: "button", hidden: true, onclick: () => tab("t-all", "#g-grid") }, "The whole album")),
+        h("button.a-l-link", { type: "button", onclick: () => { const el = document.getElementById("ar-scrub-v2"); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); } }, "Copy a photo without location"))));
     file$.addEventListener("change", () => { const fs = [...(file$.files || [])]; if (fs.length) choose(fs); });
     ready$.addEventListener("submit", (e) => { e.preventDefault(); addChosen(); });
   }

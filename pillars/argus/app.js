@@ -40,7 +40,7 @@
       <button class="tab" role="tab" id="t-corpus" aria-controls="p-corpus">Review queue</button>
     </div>
     <section id="p-all" role="tabpanel">
-      <div class="grid" style="margin-bottom:14px">
+      <div class="grid" id="g-top" style="margin-bottom:14px">
         <div class="glass lit span-4"><div class="stat-k">Photos on this phone</div><div class="stat-v big" id="g-n">—</div><div class="stat-s" id="g-n-s"></div></div>
         <div class="glass span-8"><h2>Find a photo</h2><div class="tabs" id="g-pill"></div>
           <input id="g-q" type="search" placeholder="Search a caption or a pair's name" aria-label="Search the album"><div class="tabs" id="g-sub" style="margin-top:10px"></div>
@@ -233,20 +233,25 @@
     urls.forEach(URL.revokeObjectURL); urls = [];
     const dups = findDupSet();
     $("#g-dup-toggle").textContent = dupOnly ? `Show every photo` : `Only the look-alikes (${dups.size})`;
+    /* with nothing in the album, no counts of nothing: one calm line and a way to add (round 2, fresh eyes) */
+    $("#g-top").hidden = !local.length; const sb = document.getElementById("a-stagebox"); if (sb) sb.hidden = !local.length;
+    $("#g-dup-toggle").hidden = !dups.size && !dupOnly;
     const items = local.map((p) => {
       return { blob: p.blob, pillar: p.pillar, title: p.caption || p.pillar, sub: String(p.at || "").slice(0, 10), group: p.pairId || p.pillar, id: p.id, local: true, dup: dups.has(p.id), grade: p.grade, role: p.pairRole, pairId: p.pairId };
     });
     $("#g-n").textContent = items.length;
     $("#g-n-s").textContent = (PILLARS.map((p) => [p, items.filter((i) => i.pillar === p).length]).filter((x) => x[1]).map((x) => `${x[0]} ${x[1]}`).join(" · ") || "No photos yet.") + (dups.size ? ` · ${dups.size} look-alikes` : "");
     const gp = $("#g-pill"); gp.innerHTML = "";
-    ["", ...PILLARS.filter((p) => items.some((i) => i.pillar === p))].forEach((p) => gp.append(h("button.chip" + (p === pill ? ".on" : ""), { type: "button", onclick: () => { pill = p; sub = ""; cap = 24; render(); } }, p || "Every app")));
+    const here = PILLARS.filter((p) => items.some((i) => i.pillar === p)); gp.hidden = here.length < 2 && !pill;   // one app only: no lone "Every app" chip
+    ["", ...here].forEach((p) => gp.append(h("button.chip" + (p === pill ? ".on" : ""), { type: "button", onclick: () => { pill = p; sub = ""; cap = 24; render(); } }, p || "Every app")));
     const inP = items.filter((i) => (!pill || i.pillar === pill) && (!dupOnly || i.dup)), groups = [...new Set(inP.map((i) => i.group))].sort();
     const gs = $("#g-sub"); gs.innerHTML = "";
     if (pill && groups.length > 1) ["", ...groups].forEach((g) => gs.append(h("button.chip" + (g === sub ? ".on" : ""), { type: "button", onclick: () => { sub = g; cap = 24; render(); } }, g || "All")));
     const q = $("#g-q").value.trim().toLowerCase();
     const shown = inP.filter((i) => (!sub || i.group === sub) && (!q || `${i.title} ${i.sub} ${i.id} ${i.group} ${i.pairId || ""} ${i.role || ""}`.toLowerCase().includes(q)));
     const grid = $("#g-grid"); grid.innerHTML = "";
-    if (!shown.length) grid.append(h("p.empty", null, dupOnly ? "No look-alikes." : local.length ? "No photos match." : "No photos on this phone yet. Add some on the light table at the top."));
+    if (!shown.length) grid.append(local.length ? h("p.empty.a-none", null, dupOnly ? "No look-alikes." : "No photos match.")
+      : h("div.a-none", null, h("p", null, "No photos on this phone yet."), h("button.btn", { type: "button", onclick: () => (window.__argusRoom ? window.__argusRoom.pick() : $("#t-add").click()) }, "Add photos")));
     shown.slice(0, cap).forEach((i) => {
       if (i.local && i.blob instanceof Blob) { i.src = URL.createObjectURL(i.blob); urls.push(i.src); }
       grid.append(h("button.ph", { type: "button", title: i.title, onclick: () => open(i) },
@@ -475,7 +480,7 @@
     const host = $("#app");
     if (!host || typeof host.appendChild !== "function" || $("#ar-scrub-v2")) return;
     const sec = h("section.glass", { id: "ar-scrub-v2", style: "margin-top:14px" });
-    sec.innerHTML = `<h2>A clean copy to share</h2>
+    sec.innerHTML = `<h2>Copy a photo without location</h2>
       <p class="stat-s">Before you list something on Agora or post a photo, pick it here: you get a copy without its location and camera details, saved to your downloads. Nothing is uploaded, and it isn't added to the album.</p>
       <div class="row-actions" style="gap:8px;align-items:center;margin-top:8px">
         <input type="file" id="ar-scrub-in" accept="image/*" multiple>
