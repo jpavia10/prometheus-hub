@@ -693,7 +693,7 @@
       if (c) idle(step, { timeout: 400 }); else el.dataset.built = "1";
     };
     idle(step, { timeout: 400 });
-    if (typeof paintAtlas === "function" && atlasReady) paintAtlas();
+    if (typeof paintAtlas === "function" && atlasReady) idle(() => { if (gen === paints) paintAtlas(); }, { timeout: 600 });   /* the atlas sits in a closed section: drawn once the page has answered */
   }
 
   /* Shipped dataset panels (odyssey-data.js): read-only — his record, rendered as an
@@ -930,7 +930,7 @@
       const done = ITEMS.filter(([k]) => !!st[k]).length;
       box.innerHTML = `<div class="row-actions" style="justify-content:space-between;align-items:center">
           <h2 style="margin:0">Leaving the house, and coming home</h2>
-          <span class="pill">${done} / ${ITEMS.length} checked</span>
+          ${done ? `<span class="pill">${done} / ${ITEMS.length} checked</span>` : ""}
         </div>
         <p class="stat-s" style="margin:6px 0 10px">Water, heat, pets and mail before the house sits empty in winter, and the water back on when you're home.</p>
         <div style="display:grid;gap:6px">${ITEMS.map(([k, label]) =>

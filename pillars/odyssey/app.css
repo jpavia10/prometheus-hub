@@ -351,3 +351,5 @@ body[data-pillar="odyssey"] input[type="checkbox"]::before { content: ""; positi
 body[data-pillar="odyssey"] input[type="checkbox"]:checked::before { background: var(--p-gold, #f4d494); border-color: var(--p-gold, #f4d494); }
 body[data-pillar="odyssey"] input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 18px; top: 14px; width: 6px; height: 12px; border: solid #1b1408; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 body[data-pillar="odyssey"] input[type="checkbox"]:focus-visible::before { outline: 2px solid var(--p-gold, #f4d494); outline-offset: 2px; }
+body[data-place] #o-atlas .chip { min-height: 44px; }
+body[data-place] .at-stats span { font-size: 13px; }
