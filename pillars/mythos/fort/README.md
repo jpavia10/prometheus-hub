@@ -77,6 +77,7 @@ Raiders take from the stores and force gates; no rule may ever remove one of his
 
 ## Where Joseph's building is saved
 
-- On his phone the moment a piece lands: `prometheus.mythos.fort.v1`, only what differs from the shared world, with a second copy in IndexedDB that also keeps a copy a day.
+- On the device he is using, the moment a piece lands: `prometheus.mythos.fort.v1`, only what differs from the shared world, with a second copy in IndexedDB that also keeps a copy a day.
+- Each device keeps its own fort; nothing syncs by itself. `js/carry.js` puts the whole fort (buildings, stores, soldiers) in a link or small file he sends himself; opening it on the other device asks first, then sets that device's fort aside so it can be brought back.
 - The Hub's "Back up everything" includes it, and the Fort's own Save sheet makes a backup file.
 - The shared world gets it when he taps **Send to the shared world** and the change is folded in with `fort-fold.mjs`. Until then the AIs cannot see it, and the game says so. The page holds no key and writes to no server.
