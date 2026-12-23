@@ -1,0 +1,96 @@
+{
+ "taken": "2026-12-23T02:57:26Z",
+ "pillars": {
+  "forge": {
+   "load_s": 0.29,
+   "first": {
+    "url": "/pillars/forge/",
+    "y": 0,
+    "pageScreens": 3.9,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "Gemini",
+      4
+     ]
+    ],
+    "shelves": [
+     "Who has what",
+     "The forge"
+    ],
+    "tabs": [
+     "Workload",
+     "Tasks",
+     "Pillars",
+     "Scores",
+     "Quality",
+     "Hand out work",
+     "Check a delivery"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 261,
+    "img_kb": 120,
+    "all_kb": 3275,
+    "long_ms": 1805,
+    "longest_ms": 141
+   },
+   "gold": "Open it",
+   "goldTitle": "Midas: second reader on the library's new rules tab",
+   "land": {
+    "url": "/pillars/forge/",
+    "y": 524,
+    "pageScreens": 4.6,
+    "cover": 53,
+    "topEl": "p.place-sub \"For Midas Ledger \u00b7 came back 8 December.\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "Gemini",
+      4
+     ],
+     [
+      "file format",
+      1
+     ]
+    ],
+    "shelves": [
+     "Who has what",
+     "The forge"
+    ],
+    "tabs": [
+     "Workload",
+     "Tasks",
+     "Pillars",
+     "Scores",
+     "Quality",
+     "Hand out work",
+     "Check a delivery"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
