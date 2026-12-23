@@ -1,0 +1,255 @@
+{
+ "pillar": "aegis",
+ "taken": "2026-12-23T01:44:47Z",
+ "sets": {
+  "before": {
+   "commit": "fd2b484ba89504b609c7ce9a416ffffe1106e458",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.35,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3010
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.28,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        826,
+        40,
+        "Mountain contractor rebuild in"
+       ],
+       [
+        "input",
+        24,
+        20,
+        ""
+       ]
+      ],
+      "wide": 1440,
+      "high": 16961
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "988e10834ce8259bb44a08187e864a525946081f",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-plaque.png",
+      "phone-05-filled.png",
+      "phone-06-on-the-bridge.png",
+      "phone-07-reloaded.png",
+      "phone-08-claim.png"
+     ],
+     "errors": [],
+     "load_s": 0.24,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3074
+     },
+     "empty": {
+      "kicker": "Your cover",
+      "title": "Add your first policy",
+      "sub": "Four things from its declarations page: what it covers, the insurer, when it renews and the premium. The renewal goes on your calendar, and your home policy is checked against what Hearth says the house holds.",
+      "go": "Add a policy",
+      "also": null,
+      "y": 0
+     },
+     "landed": {
+      "plaqueTop": 62,
+      "saveBottom": 649,
+      "vh": 832,
+      "fields": 11
+     },
+     "saved": {
+      "card": {
+       "kicker": "On the bridge",
+       "title": "Home \u00b7 Mercury \u00b7 the house",
+       "sub": "Renews Jan 4, 2027, in 13 days. $153.33 a month. Its lamp is lit and the renewal is on your calendar.",
+       "go": "Add another",
+       "also": "Undo",
+       "y": 0
+      },
+      "said": "On the bridge: Home \u00b7 Mercury. Renews Jan 4, 2027, in 13 days \u00b7 $153.33 a month.Undo",
+      "sel": "mxzh0jbmqy6l4",
+      "n": 1
+     },
+     "undo": {
+      "n": 0,
+      "card": {
+       "kicker": "Your cover",
+       "title": "Add your first policy",
+       "sub": "Four things from its declarations page: what it covers, the insurer, when it renews and the premium. The renewal goes on your calendar, and your home policy is checked against what Hearth says the house holds.",
+       "go": "Add a policy",
+       "also": null,
+       "y": 0
+      }
+     },
+     "after_reload": {
+      "n": 1,
+      "card": {
+       "kicker": "Renews in 13 days",
+       "title": "Home \u00b7 Mercury",
+       "sub": "On Jan 4, 2027. Compare quotes before then; when the renewal notice comes, press Renewed and put in the new premium.",
+       "go": "Renewed",
+       "also": "All policies",
+       "y": 0
+      },
+      "shut": true
+     },
+     "cancel": {
+      "premium": 1840,
+      "said": "Nothing saved; the plaque is clear again."
+     },
+     "claim": {
+      "card": {
+       "kicker": "Claim logged",
+       "title": "Hail on the roof",
+       "sub": "Dec 22, 2026 \u00b7 Home \u00b7 Mercury. The water ripples while it's open.",
+       "go": "Move it along",
+       "also": "Undo",
+       "y": 0
+      },
+      "claims": [
+       [
+        "Hail on the roof",
+        "filed",
+        "linked"
+       ]
+      ]
+     },
+     "result": "added, undone, re-added, kept after reload, cancel left it alone, claim logged"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-plaque.png",
+      "desktop-05-filled.png",
+      "desktop-06-on-the-bridge.png",
+      "desktop-07-reloaded.png",
+      "desktop-08-claim.png"
+     ],
+     "errors": [],
+     "load_s": 0.2,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        826,
+        40,
+        "Mountain contractor rebuild in"
+       ]
+      ],
+      "wide": 1440,
+      "high": 4527
+     },
+     "empty": {
+      "kicker": "Your cover",
+      "title": "Add your first policy",
+      "sub": "Four things from its declarations page: what it covers, the insurer, when it renews and the premium. The renewal goes on your calendar, and your home policy is checked against what Hearth says the house holds.",
+      "go": "Add a policy",
+      "also": null,
+      "y": 0
+     },
+     "landed": {
+      "plaqueTop": 62,
+      "saveBottom": 583,
+      "vh": 900,
+      "fields": 11
+     },
+     "saved": {
+      "card": {
+       "kicker": "On the bridge",
+       "title": "Home \u00b7 Mercury \u00b7 the house",
+       "sub": "Renews Jan 4, 2027, in 13 days. $153.33 a month. Its lamp is lit and the renewal is on your calendar.",
+       "go": "Add another",
+       "also": "Undo",
+       "y": 0
+      },
+      "said": "On the bridge: Home \u00b7 Mercury. Renews Jan 4, 2027, in 13 days \u00b7 $153.33 a month.Undo",
+      "sel": "mxzh16m9z9w8t",
+      "n": 1
+     },
+     "undo": {
+      "n": 0,
+      "card": {
+       "kicker": "Your cover",
+       "title": "Add your first policy",
+       "sub": "Four things from its declarations page: what it covers, the insurer, when it renews and the premium. The renewal goes on your calendar, and your home policy is checked against what Hearth says the house holds.",
+       "go": "Add a policy",
+       "also": null,
+       "y": 41
+      }
+     },
+     "after_reload": {
+      "n": 1,
+      "card": {
+       "kicker": "Renews in 13 days",
+       "title": "Home \u00b7 Mercury",
+       "sub": "On Jan 4, 2027. Compare quotes before then; when the renewal notice comes, press Renewed and put in the new premium.",
+       "go": "Renewed",
+       "also": "All policies",
+       "y": 0
+      },
+      "shut": true
+     },
+     "cancel": {
+      "premium": 1840,
+      "said": "Nothing saved; the plaque is clear again."
+     },
+     "claim": {
+      "card": {
+       "kicker": "Claim logged",
+       "title": "Hail on the roof",
+       "sub": "Dec 22, 2026 \u00b7 Home \u00b7 Mercury. The water ripples while it's open.",
+       "go": "Move it along",
+       "also": "Undo",
+       "y": 0
+      },
+      "claims": [
+       [
+        "Hail on the roof",
+        "filed",
+        "linked"
+       ]
+      ]
+     },
+     "result": "added, undone, re-added, kept after reload, cancel left it alone, claim logged"
+    }
+   ]
+  }
+ }
+}
