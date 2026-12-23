@@ -14,7 +14,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: place-probe-${{ github.event.inputs.ref || github.ref_name }}
+  group: place-probe-${{ github.event.inputs.ref || github.ref_name }}-${{ github.event.inputs.pillar }}
   cancel-in-progress: true
 jobs:
   probe:
