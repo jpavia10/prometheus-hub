@@ -1,0 +1,304 @@
+{
+ "pillar": "bastion",
+ "taken": "2026-12-23T01:45:19Z",
+ "sets": {
+  "before": {
+   "commit": "fd2b484ba89504b609c7ce9a416ffffe1106e458",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.44,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "a.stat-s",
+        58,
+        19,
+        "sign up \u2197"
+       ]
+      ],
+      "wide": 384,
+      "high": 4208
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.31,
+     "audit": {
+      "small": [
+       [
+        "text",
+        9,
+        "10"
+       ],
+       [
+        "text",
+        10.5,
+        "Pine Mountain Club"
+       ],
+       [
+        "text",
+        10,
+        "Bakersfield"
+       ]
+      ],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        856,
+        40,
+        "Example battery bank capacity "
+       ],
+       [
+        "a.stat-s",
+        58,
+        19,
+        "sign up \u2197"
+       ],
+       [
+        "input",
+        24,
+        17,
+        ""
+       ],
+       [
+        "a",
+        128,
+        16,
+        "Caltrans QuickMap \u2197"
+       ]
+      ],
+      "wide": 1440,
+      "high": 32098
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "988e10834ce8259bb44a08187e864a525946081f",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-tag.png",
+      "phone-05-packed.png",
+      "phone-06-expired.png",
+      "phone-07-replaced.png"
+     ],
+     "errors": [],
+     "load_s": 0.17,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 2532
+     },
+     "empty": {
+      "kicker": "The gear room",
+      "title": "Start with what is in the go-bag",
+      "sub": "Name it, say how many and when it runs out, on the tag just below. The bag on the wall glows as it fills, and every date goes on your calendar.",
+      "go": "Add an item",
+      "also": "Paste a list"
+     },
+     "landed": {
+      "tagTop": 184,
+      "nameBottom": 357,
+      "dateBottom": 447,
+      "focus": "name",
+      "vh": 832
+     },
+     "packed": {
+      "card": {
+       "kicker": "Packed",
+       "title": "Water jug, 5 gal \u00d72 is in the go-bag",
+       "sub": "The go-bag holds 1 item. Its date, Nov 15, 2026, has already passed, so the cans by the bench light red for it. Filed under water.",
+       "go": "Add another",
+       "also": "Undo"
+      },
+      "items": [
+       [
+        "Water jug, 5 gal",
+        2,
+        "water",
+        "bag",
+        "2026-11-15"
+       ]
+      ]
+     },
+     "undone": {
+      "card": {
+       "kicker": "The gear room",
+       "title": "Start with what is in the go-bag",
+       "sub": "Name it, say how many and when it runs out, on the tag just below. The bag on the wall glows as it fills, and every date goes on your calendar.",
+       "go": "Add an item",
+       "also": "Paste a list"
+      },
+      "n": 0
+     },
+     "after_reload": {
+      "card": {
+       "kicker": "Past its date \u00b7 in the go-bag",
+       "title": "Water jug, 5 gal ran out Nov 15, 2026",
+       "sub": "Swap it for a fresh one, then tap Replaced and give the new one's date.",
+       "go": "Replaced",
+       "also": "Add an item"
+      },
+      "n": 1
+     },
+     "dialog": 1,
+     "restocked": {
+      "items": [
+       "Water jug, 5 gal 2027-11-15"
+      ],
+      "card": {
+       "kicker": "Replaced",
+       "title": "Water jug, 5 gal: replaced",
+       "sub": "Good until Nov 15, 2027. Its date on your calendar moved with it.",
+       "go": "Add another",
+       "also": "Undo"
+      }
+     },
+     "result": "packed, undone, kept on reload, replaced in place"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-tag.png",
+      "desktop-05-packed.png",
+      "desktop-06-expired.png",
+      "desktop-07-replaced.png"
+     ],
+     "errors": [],
+     "load_s": 0.22,
+     "audit": {
+      "small": [
+       [
+        "text",
+        9,
+        "10"
+       ],
+       [
+        "text",
+        10.5,
+        "Pine Mountain Club"
+       ],
+       [
+        "text",
+        10,
+        "Bakersfield"
+       ]
+      ],
+      "tiny": [
+       [
+        "input",
+        22,
+        22,
+        ""
+       ],
+       [
+        "a.stat-s",
+        42,
+        44,
+        "sce \u2197"
+       ],
+       [
+        "a",
+        128,
+        16,
+        "Caltrans QuickMap \u2197"
+       ]
+      ],
+      "wide": 1440,
+      "high": 6283
+     },
+     "empty": {
+      "kicker": "The gear room",
+      "title": "Start with what is in the go-bag",
+      "sub": "Name it, say how many and when it runs out, on the tag just below. The bag on the wall glows as it fills, and every date goes on your calendar.",
+      "go": "Add an item",
+      "also": "Paste a list"
+     },
+     "landed": {
+      "tagTop": 184,
+      "nameBottom": 340,
+      "dateBottom": 430,
+      "focus": "name",
+      "vh": 900
+     },
+     "packed": {
+      "card": {
+       "kicker": "Packed",
+       "title": "Water jug, 5 gal \u00d72 is in the go-bag",
+       "sub": "The go-bag holds 1 item. Its date, Nov 15, 2026, has already passed, so the cans by the bench light red for it. Filed under water.",
+       "go": "Add another",
+       "also": "Undo"
+      },
+      "items": [
+       [
+        "Water jug, 5 gal",
+        2,
+        "water",
+        "bag",
+        "2026-11-15"
+       ]
+      ]
+     },
+     "undone": {
+      "card": {
+       "kicker": "The gear room",
+       "title": "Start with what is in the go-bag",
+       "sub": "Name it, say how many and when it runs out, on the tag just below. The bag on the wall glows as it fills, and every date goes on your calendar.",
+       "go": "Add an item",
+       "also": "Paste a list"
+      },
+      "n": 0
+     },
+     "after_reload": {
+      "card": {
+       "kicker": "Past its date \u00b7 in the go-bag",
+       "title": "Water jug, 5 gal ran out Nov 15, 2026",
+       "sub": "Swap it for a fresh one, then tap Replaced and give the new one's date.",
+       "go": "Replaced",
+       "also": "Add an item"
+      },
+      "n": 1
+     },
+     "dialog": 1,
+     "restocked": {
+      "items": [
+       "Water jug, 5 gal 2027-11-15"
+      ],
+      "card": {
+       "kicker": "Replaced",
+       "title": "Water jug, 5 gal: replaced",
+       "sub": "Good until Nov 15, 2027. Its date on your calendar moved with it.",
+       "go": "Add another",
+       "also": "Undo"
+      }
+     },
+     "result": "packed, undone, kept on reload, replaced in place"
+    }
+   ]
+  }
+ }
+}
