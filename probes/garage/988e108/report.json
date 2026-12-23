@@ -1,0 +1,281 @@
+{
+ "pillar": "garage",
+ "taken": "2026-12-23T01:44:07Z",
+ "sets": {
+  "before": {
+   "commit": "fd2b484ba89504b609c7ce9a416ffffe1106e458",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.6,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 5097
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.58,
+     "audit": {
+      "small": [
+       [
+        "span.stat-k",
+        10,
+        "Estimated fuel \u00b7 84 mi"
+       ]
+      ],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        909,
+        40,
+        "Example morning garage tempera"
+       ],
+       [
+        "a.stat-s",
+        61,
+        18,
+        "NHTSA \u2197"
+       ],
+       [
+        "input#g-chains-carried",
+        24,
+        24,
+        ""
+       ],
+       [
+        "summary",
+        1082,
+        24,
+        "Chain-control rules (10) & Tej"
+       ],
+       [
+        "input",
+        24,
+        24,
+        ""
+       ],
+       [
+        "button.chip.on",
+        37,
+        28,
+        "All"
+       ],
+       [
+        "button.chip",
+        110,
+        28,
+        "Sorento Hybrid"
+       ]
+      ],
+      "wide": 1440,
+      "high": 30414
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "988e10834ce8259bb44a08187e864a525946081f",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-the-bike.png",
+      "phone-05-the-form.png",
+      "phone-06-in-the-room.png",
+      "phone-07-logbook-after-reload.png"
+     ],
+     "errors": [],
+     "load_s": 0.31,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 2661
+     },
+     "ready": {
+      "room": true,
+      "garage": true,
+      "of": "function"
+     },
+     "before": {
+      "active": "sorento",
+      "logged": 0,
+      "kicker": "2025 Sorento Hybrid \u00b7 odometer not set",
+      "title": "Log the last service you did",
+      "sub": "18 services on the schedule, none logged yet, so none can say when it is due.",
+      "go": "Log a service",
+      "also": "Set the odometer"
+     },
+     "after_tap": {
+      "active": "mt07",
+      "logged": 0,
+      "kicker": "2021 Yamaha MT-07 \u00b7 odometer not set",
+      "title": "Log the last service you did",
+      "sub": "35 services on the schedule, none logged yet, so none can say when it is due.",
+      "go": "Log a service",
+      "also": "Set the odometer"
+     },
+     "form": {
+      "top": 238,
+      "picked": "Engine oil - change",
+      "which": [
+       "Sorento",
+       "MT-07*"
+      ],
+      "more_open": false
+     },
+     "after_log": {
+      "active": "mt07",
+      "logged": 1,
+      "kicker": "2021 Yamaha MT-07 \u00b7 6,200 mi \u00b7 saved just now",
+      "title": "Engine oil - change is in your logbook",
+      "sub": "Next one by 2027-06-22 or at 10,200 mi.",
+      "go": "Log another",
+      "also": "Undo"
+     },
+     "after_undo": {
+      "active": "mt07",
+      "logged": 0,
+      "kicker": "2021 Yamaha MT-07 \u00b7 odometer not set",
+      "title": "Log the last service you did",
+      "sub": "35 services on the schedule, none logged yet, so none can say when it is due.",
+      "go": "Log a service",
+      "also": "Set the odometer"
+     },
+     "after_reload": {
+      "active": "mt07",
+      "logged": 1,
+      "kicker": "2021 Yamaha MT-07 \u00b7 6,200 mi",
+      "title": "Engine oil - change is next",
+      "sub": "4,000 mi to go \u00b7 182 days left \u00b7 by 2027-06-22 \u00b7 at 10,200 mi",
+      "go": "Log this service",
+      "also": "The Sorento"
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-the-bike.png",
+      "desktop-05-the-form.png",
+      "desktop-06-in-the-room.png",
+      "desktop-07-logbook-after-reload.png"
+     ],
+     "errors": [],
+     "load_s": 0.39,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input#g-chains-carried",
+        24,
+        24,
+        ""
+       ],
+       [
+        "input",
+        24,
+        24,
+        ""
+       ],
+       [
+        "button.chip.on",
+        37,
+        28,
+        "All"
+       ],
+       [
+        "button.chip",
+        110,
+        28,
+        "Sorento Hybrid"
+       ]
+      ],
+      "wide": 1440,
+      "high": 18020
+     },
+     "ready": {
+      "room": true,
+      "garage": true,
+      "of": "function"
+     },
+     "before": {
+      "active": "sorento",
+      "logged": 0,
+      "kicker": "2025 Sorento Hybrid \u00b7 odometer not set",
+      "title": "Log the last service you did",
+      "sub": "18 services on the schedule, none logged yet, so none can say when it is due.",
+      "go": "Log a service",
+      "also": "Set the odometer"
+     },
+     "after_tap": {
+      "active": "mt07",
+      "logged": 0,
+      "kicker": "2021 Yamaha MT-07 \u00b7 odometer not set",
+      "title": "Log the last service you did",
+      "sub": "35 services on the schedule, none logged yet, so none can say when it is due.",
+      "go": "Log a service",
+      "also": "Set the odometer"
+     },
+     "form": {
+      "top": 343,
+      "picked": "Engine oil - change",
+      "which": [
+       "Sorento",
+       "MT-07*"
+      ],
+      "more_open": false
+     },
+     "after_log": {
+      "active": "mt07",
+      "logged": 1,
+      "kicker": "2021 Yamaha MT-07 \u00b7 6,200 mi \u00b7 saved just now",
+      "title": "Engine oil - change is in your logbook",
+      "sub": "Next one by 2027-06-22 or at 10,200 mi.",
+      "go": "Log another",
+      "also": "Undo"
+     },
+     "after_undo": {
+      "active": "mt07",
+      "logged": 0,
+      "kicker": "2021 Yamaha MT-07 \u00b7 odometer not set",
+      "title": "Log the last service you did",
+      "sub": "35 services on the schedule, none logged yet, so none can say when it is due.",
+      "go": "Log a service",
+      "also": "Set the odometer"
+     },
+     "after_reload": {
+      "active": "mt07",
+      "logged": 1,
+      "kicker": "2021 Yamaha MT-07 \u00b7 6,200 mi",
+      "title": "Engine oil - change is next",
+      "sub": "4,000 mi to go \u00b7 182 days left \u00b7 by 2027-06-22 \u00b7 at 10,200 mi",
+      "go": "Log this service",
+      "also": "The Sorento"
+     }
+    }
+   ]
+  }
+ }
+}
