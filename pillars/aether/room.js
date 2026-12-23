@@ -67,10 +67,12 @@
 
   let PL = null, spin = 0, flash = -9, flashId = null, flashWant = null;
   /* the page's own words sit over the bottom of the painting on a phone; a label never goes under them (checked twice a second) */
-  let covers = [], coverAt = -9;
+  /* and nothing tappable is drawn below the headline's top: the page's own sections lie over the painting there and take the tap */
+  let covers = [], coverAt = -9, floor = 1e9;
   function covered(S, x, y, w, ht) {
-    if (S.t - coverAt > 0.5 || S.t < coverAt) { coverAt = S.t; covers = [...document.querySelectorAll(".hero h1, .hero .kicker, [data-place-now] > *")].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height); }
-    return covers.some((r) => x < r.right + 4 && x + w > r.left - 4 && y < r.bottom + 4 && y + ht > r.top - 4);
+    if (S.t - coverAt > 0.5 || S.t < coverAt) { coverAt = S.t; covers = [...document.querySelectorAll(".hero h1, .hero .kicker, [data-place-now] > *")].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
+      floor = Math.min(1e9, ...[...document.querySelectorAll(".hero h1, [data-place-now]")].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height).map((r) => r.top)); }
+    return y + ht > floor - 4 || covers.some((r) => x < r.right + 4 && x + w > r.left - 4 && y < r.bottom + 4 && y + ht > r.top - 4);
   }
   const scene = {
     label: "The weather station above the pass road. The cups spin at the last wind reading, the panel glows by the solar budget, the sky follows the real twilight and the moon its phase. The road is lit in three stretches, one per corridor, in the colour of what was last logged. Tap a stretch to log it, the panel for the solar budget.",
@@ -143,7 +145,8 @@
   };
   let chips = [];
   function hit(x, y, S) {
-    for (const c of chips) if (x >= c.x && x <= c.x + c.w && y >= c.y && y <= c.y + c.h) return { road: c.id };
+    const inChip = chips.filter((c) => x >= c.x && x <= c.x + c.w && y >= c.y && y <= c.y + c.h).sort((a, b) => Math.abs(a.y + a.h / 2 - y) - Math.abs(b.y + b.h / 2 - y));
+    if (inChip.length) return { road: inChip[0].id };
     const pts = ROAD.map((p) => scr(S, p)), tol = Math.max(22, S.per(0.03));
     for (const st of STRETCH) for (let i = st.from; i < st.to; i++) { const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], u = clamp(((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy), 0, 1); if (Math.hypot(a[0] + dx * u - x, a[1] + dy * u - y) < tol) return { road: st.id }; }
     if (inside(x, y, PANEL.map((p) => scr(S, p)))) return { what: "panel" };

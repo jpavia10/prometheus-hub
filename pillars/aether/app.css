@@ -224,3 +224,4 @@ body[data-place] .ae-dash .ae-save { width: 100%; min-height: 50px; border-radiu
 body[data-place] #app button.ae-corr .ae-go { flex: none; font: 500 14px var(--sans); color: var(--p-gold); }
 @media (min-width: 860px) { .ae-dash { margin-top: -20px; } body[data-place] .ae-dash .ae-desk { padding: 20px 22px 16px; } }
 html.is-embed .ae-dash { display: none; }
+body[data-place] #app .chip { min-width: 44px; justify-content: center; }
