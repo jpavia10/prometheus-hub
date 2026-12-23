@@ -184,6 +184,10 @@
         return { kicker: r.floor, title: r.name, sub, progress: r.pct ? r.pct / 100 : 0, action: "Open the room", go: () => openRoom(r.id), also: { label: "Whole house", go: () => { sel = null; if (PL) PL.refresh(); } } };
       }
     }
+    /* the steps are open under the card: the gold button is the next step itself */
+    const f = H.deskOpen && H.deskOpen() && H.focus ? H.focus() : null;
+    if (f && f.next) return { kicker: `${f.room || "The house"} · ${f.word} ${f.next.n} of ${f.total}`, title: f.next.title, sub: f.next.date ? `Aiming for ${monY(f.next.date)}` : f.title, progress: f.total ? f.done / f.total : 0, action: "Mark it done", go: () => H.markNext(), also: { label: "Close", go: () => H.closeDesk() } };
+    if (f) return { kicker: f.title, title: f.total ? `Every ${f.word} is done` : "No steps yet", sub: f.total ? `${f.total} of ${plural(f.total, f.word)} done` : "Add the first one under this card.", progress: f.total ? 1 : 0, action: "Close", go: () => H.closeDesk() };
     const d = H.deckStages();
     if (d.next) return { kicker: "Next on the house", title: d.next.name, sub: `The large deck · stage ${d.done + 1} of ${d.total}`, progress: d.done / d.total, action: "Open the stages", go: () => { if (!H.openNext || !H.openNext(1)) go("#h-jobbook", "phases"); }, also: { label: "Rooms", go: () => go("#h-floors", "house") } };
     const hs = H.house();
@@ -269,5 +273,6 @@
   PL = PK.place({ scene, now, shelves, desk: { title: "Everything in the house", note: "Your rooms, your projects, what you own and the seasonal jobs" } });
   addEventListener("hearth:photos", () => { if (PL) PL.refresh(); });
   addEventListener("pk:store", () => { if (PL) PL.refresh(); });
+  addEventListener("hearth:desk", () => { if (PL) PL.refresh(); });
   window.__hearthRoom = { choose: (id) => choose(id, PL && PL.scene ? PL.scene.S : null), sel: () => sel, at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), places: PLACES, step: (d) => step(d, PL && PL.scene ? PL.scene.S : null) };
 })();

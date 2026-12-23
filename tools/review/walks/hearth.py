@@ -1,4 +1,4 @@
-"""Hearth's main task, walked by tools/review/place_probe.py (22 Dec 2026): press the gold button, land on the project it names at its
+"""Hearth's main task (round 2: the steps unfold under the gold button, which then marks the next one done), walked by tools/review/place_probe.py (22 Dec 2026): press the gold button, land on the project it names at its
 next step, mark that step done, see what changed (the card, the gold button above), undo it, do it again, reload and check it stayed.
 Then look into a lit window and open that room. Also measures each tab's height in phone screens (the second room: about 5 at most)."""
 
@@ -8,19 +8,19 @@ def walk(pg, out, dev, log, shot):
     gold = "({ title: (document.querySelector('.place-title') || {}).textContent, go: (document.querySelector('.place-go') || {}).textContent })"
     log["gold_before"] = pg.evaluate(gold)
     pg.click(".place-go"); pg.wait_for_timeout(1600)
-    card = """() => { const c = document.querySelector('#h-next'); if (!c || c.hidden) return null; const r = c.getBoundingClientRect(), s = c.querySelector('.h-next-step b'), t = c.querySelector('.h-next-title');
-      return { top: Math.round(r.top), title: t && t.textContent, next: s && s.textContent, count: (c.querySelector('.h-next-count') || {}).textContent, goInView: (() => { const b = c.querySelector('.h-next-go'); if (!b) return null; const q = b.getBoundingClientRect(); return q.top > 0 && q.bottom < innerHeight; })() }; }"""
+    card = """() => { const c = document.querySelector('#h-next'); if (!c || c.hidden) return null; const r = c.getBoundingClientRect(), s = document.querySelector('.place-title'), t = c.querySelector('.h-next-title');
+      return { top: Math.round(r.top), title: t && t.textContent, next: s && s.textContent, count: (c.querySelector('.h-next-count') || {}).textContent, goInView: (() => { const b = document.querySelector('.place-go'); if (!b) return null; const q = b.getBoundingClientRect(); return q.top > 0 && q.bottom < innerHeight; })() }; }"""
     log["landed"] = pg.evaluate(card)
     log["in_room"] = pg.evaluate("() => { const c = document.querySelector('#h-next'), n = document.querySelector('[data-place-now]'); return { inDesk: !!(c && c.closest('[data-hearth-desk]')), underGold: !!(c && n && (n.compareDocumentPosition(c) & 4) && !document.querySelector('#app').contains(c)), y: Math.round(scrollY) }; }")
     log["shots"].append(shot(pg, out, f"{dev}-04-gold-landing"))
-    pg.click("#h-next .h-next-go"); pg.wait_for_timeout(900)
+    pg.click(".place-go"); pg.wait_for_timeout(900)
     log["marked"] = pg.evaluate("() => ({ said: (document.querySelector('.h-next-done p') || {}).textContent, toast: (document.querySelector('.toast') || {}).textContent, card: (document.querySelector('#h-next .h-next-count') || {}).textContent })")
     log["gold_after_mark"] = pg.evaluate(gold)
     log["shots"].append(shot(pg, out, f"{dev}-05-marked"))
     pg.click("#h-next [data-action=undo]"); pg.wait_for_timeout(800)
     log["undone"] = pg.evaluate("() => ({ count: (document.querySelector('#h-next .h-next-count') || {}).textContent, deck: localStorage.getItem('hearth.deck.stages.v1') })")
     log["gold_after_undo"] = pg.evaluate(gold)
-    pg.click("#h-next .h-next-go"); pg.wait_for_timeout(700)
+    pg.click(".place-go"); pg.wait_for_timeout(700)
     pg.click("#h-next .h-next-done .btn:not(.quiet)"); pg.wait_for_timeout(1500)
     log["on_house"] = pg.evaluate("() => ({ y: Math.round(scrollY), sel: window.__hearthRoom.sel(), title: (document.querySelector('.place-title') || {}).textContent })")
     log["shots"].append(shot(pg, out, f"{dev}-06-on-the-house"))

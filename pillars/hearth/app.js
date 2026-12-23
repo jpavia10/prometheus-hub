@@ -686,7 +686,7 @@
   /* ---- The project the gold button names (22 Dec 2026): its next step first, then every step, each one a tap to tick, and what
      changed said back with Undo. The deck refurbish counts the deck's eight stages (hearth.deck.stages.v1); any other project its own
      steps (phases[].tasks). Nothing new is stored: the same records the job book and the project cards always used. ---- */
-  let focusId = null, justDone = null, deskOpen = false;
+  let focusId = null, justDone = null, deskOpen = false, openedAt = 0;
   /* The card lives in the room, right under the gold button (second room, round 2): the gold button unfolds it there, Close folds it. */
   const DESK = document.querySelector("[data-hearth-desk]");
   if (DESK && $("#h-next")) DESK.append($("#h-next"));
@@ -743,15 +743,14 @@
     const addStep = (e) => { e.preventDefault(); const v = e.target.t.value.trim(); if (!v) return; const ph = S.get("phases", SEED_PHASES);
       S.set("phases", ph.map((x) => (x.id === p.id ? { ...x, tasks: [...(x.tasks || []), { id: "t" + Date.now().toString(36), title: v, done: false }] } : x))); toast(`Added: ${v}`); paint(); };
     box.replaceChildren(h("article.h-next-card", { "data-project": String(p.id) },
-      inDesk() ? h("button.h-next-close", { type: "button", "aria-label": "Fold the steps away", onclick: () => closeDesk() }, "Close") : null,
       h("p.h-next-kicker", null, rm ? `${rm.name} · ${floorOf(rm).name}` : "The whole house"),
       h("h2.h-next-title", null, p.title.replace(/^Phase \d+ · /, "")),
       h("div.h-next-bar", { role: "img", "aria-label": `${done} of ${steps.length} done` }, h("i", { style: `width:${steps.length ? (done / steps.length) * 100 : 0}%` })),
       h("p.h-next-count", null, steps.length ? `${done} of ${plural(steps.length, word)} done` : "No steps yet: add the first one below."),
       justDone && String(justDone.pid) === String(p.id) ? h("div.h-next-done", { role: "status" }, h("p", null, justDone.say),
         h("div.row-actions", null, h("button.btn.small", { type: "button", onclick: () => seeOnHouse(p.room) }, "See it on the house"), h("button.btn.quiet.small", { type: "button", "data-action": "undo", onclick: () => justDone && justDone.undo() }, "Undo"))) : null,
-      next ? h("div.h-next-step", null, h("small", null, `Next: ${word} ${next.n}`), h("b", null, next.title), next.date ? h("small", null, `Aiming for ${niceDate(next.date)}`) : null,
-        h("button.btn.h-next-go", { type: "button", "data-action": "step-done", onclick: () => mark(p, next.id, true) }, "Mark it done")) : steps.length ? h("p.h-next-step", null, h("b", null, `Every ${word} is done.`)) : null,
+      next && !inDesk() ? h("div.h-next-step", null, h("small", null, `Next: ${word} ${next.n}`), h("b", null, next.title), next.date ? h("small", null, `Aiming for ${niceDate(next.date)}`) : null,
+        h("button.btn.h-next-go", { type: "button", "data-action": "step-done", onclick: () => mark(p, next.id, true) }, "Mark it done")) : steps.length && !inDesk() ? h("p.h-next-step", null, h("b", null, `Every ${word} is done.`)) : null,
       steps.length ? h("ol.h-steps", null, ...steps.map((x) => h("li" + (x.done ? ".done" : "") + (next && x.id === next.id ? ".now" : ""), null,
         h("label", null, h("input", { type: "checkbox", "aria-label": `${word} ${x.n}: ${x.title}`, ...(x.done ? { checked: "" } : {}), onchange: (e) => mark(p, x.id, e.target.checked) }),
           h("span.h-step-t", null, h("span.h-step-n", null, `${x.n}.`), " ", x.title, x.date ? h("small", null, `by ${niceDate(x.date)}`) : null))))) : null,
@@ -761,19 +760,22 @@
         : h("form.h-task-add", { onsubmit: addStep }, h("input", { name: "t", maxlength: 120, placeholder: "Add a step (buy tile, demo, paint…)", "aria-label": "New step" }), h("button.btn.quiet.small", { type: "submit" }, "Add")),
       h("div.row-actions.h-next-also", null,
         isDeck ? h("button.btn.quiet.small", { type: "button", onclick: () => { const j = $("#h-jobbook"); if (!j) return; j.open = true; if (PK.reveal) PK.reveal(j); else j.scrollIntoView(); } }, "The whole job book") : null,
-        rm ? h("button.btn.quiet.small", { type: "button", onclick: () => { window.HEARTH.show("house"); window.HEARTH.inspectRoom(rm.id); } }, `Open ${rm.name}`) : null)));
+        rm ? h("button.btn.quiet.small", { type: "button", onclick: () => { window.HEARTH.show("house"); window.HEARTH.inspectRoom(rm.id); } }, `Open ${rm.name}`) : null,
+        inDesk() ? h("button.btn.quiet.small", { type: "button", onclick: () => closeDesk() }, "Fold it away") : null)));
   }
   /** The gold button: open a project (by id, or the one that is next) at its next step. */
   window.HEARTH.openNext = (pid) => {
     focusId = pid == null ? null : pid; if (justDone && String(justDone.pid) !== String(focusId)) justDone = null;
-    deskOpen = true;
+    deskOpen = true; openedAt = Date.now();
     if (!inDesk()) window.HEARTH.show("phases");
-    paint();
+    paint(); dispatchEvent(new CustomEvent("hearth:desk"));
     const n = $("#h-next"); if (!n || n.hidden) return false;
     if (!inDesk()) { if (PK.reveal) PK.reveal(n); else n.scrollIntoView({ block: "start" }); return true; }
-    /* in the room: the card unfolds under the gold button; bring its top just under the bar, and keep it there while the page settles */
+    /* in the room: the steps unfold under the gold button, which now marks the next one done. Land with a strip of the painting at the
+       top, the gold card whole and the first steps under it, and keep it there while the page settles. */
+    const gold = document.querySelector("[data-place-now]") || DESK;
     const bar = () => { const b = document.querySelector("header.bar"); return Math.max(56, b ? b.getBoundingClientRect().bottom : 56) + 8; };
-    const put = () => { const t = DESK.getBoundingClientRect().top - bar(); if (Math.abs(t) > 6) scrollBy(0, t); };
+    const put = () => { const t = gold.getBoundingClientRect().top - bar() - Math.min(110, Math.max(0, innerHeight - 700)); if (Math.abs(t) > 6) scrollBy(0, t); };
     put(); let mine = true; const stop = () => { mine = false; };
     addEventListener("wheel", stop, { once: true, passive: true }); addEventListener("touchstart", stop, { once: true, passive: true });
     [120, 400, 900, 1600].forEach((ms) => setTimeout(() => { if (mine && deskOpen) put(); }, ms));
@@ -781,10 +783,23 @@
     return true;
   };
   function closeDesk() {
-    deskOpen = false; justDone = null; paintNext();
+    deskOpen = false; justDone = null; paintNext(); dispatchEvent(new CustomEvent("hearth:desk"));
     const now = document.querySelector("[data-place-now]"); if (now && now.getBoundingClientRect().top < 0) now.scrollIntoView({ block: "start" });
   }
-  window.HEARTH.deskOpen = () => deskOpen;
+  window.HEARTH.deskOpen = () => deskOpen && inDesk();
+  window.HEARTH.closeDesk = () => closeDesk();
+  /** The project the desk holds and its next step, for the gold button while the desk is open (room.js). */
+  window.HEARTH.focus = () => {
+    const p = focusProject(); if (!p) return null;
+    const steps = stepsOf(p), rm = roomList().find((r) => r.id === p.room);
+    return { id: p.id, title: p.title.replace(/^Phase \d+ · /, ""), room: rm ? rm.name : "", roomId: p.room, word: +p.id === 1 ? "stage" : "step", next: steps.find((x) => !x.done) || null, done: steps.filter((x) => x.done).length, total: steps.length };
+  };
+  /** The gold button, desk open: mark the next step done (a second tap within a moment of opening is the same tap, not a mark). */
+  window.HEARTH.markNext = () => {
+    if (Date.now() - openedAt < 700) return false;
+    const p = focusProject(); if (!p) return false; const n = stepsOf(p).find((x) => !x.done); if (!n) return false;
+    mark(p, n.id, true); dispatchEvent(new CustomEvent("hearth:desk")); return true;
+  };
 
   function paint() {
     const D = window.HEARTH.data();
