@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md) has music: 17 recorded pieces from the free game 0 A.D., chosen by the hour, the season and the raids, with separate switches and volumes for music and sounds. Measured in every state by touch at phone size; nobody has listened to it on a phone yet. Placing a keep no longer stops the picture.
+
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the House, the Cottage and the Townhouse are dragged to any size and shape, up to 6 by 6 tiles and three floors; the other buildings keep their fixed sizes for now. Builders raise, change, move and take down every building; stone by stone, stick by stick and board by board, with scaffolding that climbs as they climb. L, T, U, Z, cross and court are buttons on the card, checked with real taps. Seen with software graphics only, so its speed on a physical phone is unmeasured.
 
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): levels, twelve kinds of soldier with their numbers shown, towers that shoot, loot won back, turning while placing, and sync between devices. Sync was tested in two browsers against a stand-in for GitHub; no real key has been used yet. Speed and sound on a physical phone are still unmeasured. Named villagers came later the same day: each has a home, a trade, a family and needs, and can be tapped. Farms by plot and journeys are planned, not built.
