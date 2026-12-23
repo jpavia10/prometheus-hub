@@ -18,7 +18,7 @@ A living world that runs alongside Joseph's own life. About the year 1300: he is
 | 1b Army controls | 75% | groups, formations, drawn lines, patrol; twelve kinds of soldier, one more at each barracks level; numbers on the card; towers that shoot | guard and attack orders, upgrade tree |
 | 2 Farms, food, animals | 5% | one-tile fields, mills, docks | plots, crops, 5 stages, fallow soil, granary by kind, hunting, fishing hut, animals |
 | 3 Journeys: tribute, tax, escorts, trader; crafting | 10% | wagons and ships as scenery, a market | everything below |
-| 1c Sizing buildings, builders | 0% | buildings turn while being placed; taking one down saves part of it | the section below. **Next.** |
+| 1c Sizing buildings, builders | 45% | houses drag to any size and shape, one to three floors (`js/plan.js`, `js/homes.js`, `js/sizing.js`); buildings turn while being placed; taking one down saves part of it | builders and the building of it, then the other homes, then the rest. **Now.** |
 | 4 Decorations | 5% | adaptive walls, roads, rivers | two, L, 2x2 up to 3x3; braziers, plants, props, wall decor |
 | 5 Heroes and town budgets | 0% | designs agreed for Sebastian | all |
 | 6 Shared Wonder, research, expeditions, the great battle | 0% | | all |
@@ -27,7 +27,7 @@ A living world that runs alongside Joseph's own life. About the year 1300: he is
 Whole vision: about 33%.
 
 ## Next: sizing buildings, with builders (Joseph, 23 Dec, moved to the front: "that's what I want to play with")
-- **Drag to size** in place of merging: length, depth and height, and pulling out part of a wall makes a wing (L, T, U). "It can't just be dragged out and stretched. It needs to add detail and feel like leveling up when you're spending more and more to make it bigger." Homes first.
+- **Drag to size** in place of merging: length, depth and height, and pulling out part of a wall makes a wing (L, T, U). "It can't just be dragged out and stretched. It needs to add detail and feel like leveling up when you're spending more and more to make it bigger." Homes first. (The House is live: arrows on its sides and its roof, a tap on one part of it to pull only that part.)
 - **Turning:** only while placing. Once it stands, take it down to turn it. (Live.)
 - **Builders do the work.** A new building is an outline until a builder walks over and raises it. It takes time, and he can watch it.
 - **Moving:** an outline appears at the new spot at once. The old building stays and keeps working until a builder reaches it, takes it down piece by piece, walks to the outline and builds it there. One tile over, both are seen through each other. It can be called off until the builder starts. Materials and level are kept (Claude's reading; Joseph has not objected).

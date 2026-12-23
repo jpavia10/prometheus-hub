@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the House is dragged to any size and shape, up to 6 by 6 tiles and three floors; the other homes and buildings keep their fixed sizes for now. A new house still rises with the old effect; builders are next. Seen with software graphics only, so its speed on a physical phone is unmeasured.
+
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): levels, twelve kinds of soldier with their numbers shown, towers that shoot, loot won back, turning while placing, and sync between devices. Sync was tested in two browsers against a stand-in for GitHub; no real key has been used yet. Speed and sound on a physical phone are still unmeasured. Builders, sizing by dragging and named villagers are planned, not built.
 
 > 22 Dec 2026 · [Highwater](pillars/mythos/highwater/README.md) is a second game in Mythos, beside the Fort: gather, build, train, lead soldiers one by one or together. Proof HIGHWATER-1 plays it by touch and finds the town again after the page is closed. Soldiers climb stone walls by stairs and fight from the top. Seen only with software graphics so far: speed, heat and sound on a physical phone are open.
