@@ -1,0 +1,70 @@
+{
+ "taken": "2026-12-23T02:09:58Z",
+ "pillars": {
+  "games": {
+   "load_s": 0.55,
+   "first": {
+    "url": "/pillars/games/",
+    "y": 0,
+    "pageScreens": 4.7,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "On right now",
+     "In your own words",
+     "The whole library",
+     "The arcade"
+    ],
+    "tabs": [],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 313,
+    "img_kb": 84,
+    "all_kb": 544,
+    "long_ms": 776,
+    "longest_ms": 153
+   },
+   "gold": "Open its journal",
+   "goldTitle": "Anno 117 \u2014 the Albion campaign",
+   "land": {
+    "url": "/pillars/games/#game=anno117",
+    "y": 1744,
+    "pageScreens": 3.3,
+    "cover": 53,
+    "topEl": "div.gd-marquee \"Playing \u00b7 with Dad \u00b7 PC\"",
+    "fieldsInView": 1,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "On right now",
+     "In your own words",
+     "The whole library",
+     "The arcade"
+    ],
+    "tabs": [],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
