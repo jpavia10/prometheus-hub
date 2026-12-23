@@ -1,7 +1,8 @@
 /* A game's journal (rebuilt 22 Dec 2026, second room). The gold button "Open its journal" lands here: the game's name, one line to
    write, and your entries newest first. It opens inside the arcade's tools (not a pop-up), so the room stays above it and the rest of
    the tools step aside until you go back. The canonical backlog (prometheus.games.backlog, title-notes.js) stays the only note store;
-   every change can be undone. What you once said privately about a game stays inside its own journal, behind its own fold. */
+   every change can be undone. What you once said privately about a game is never shown by default (round 2, 23 Dec 2026): it stays
+   stored, and shows only when you open More and tap "Private note"; it hides again when you leave the journal or reload. */
 (function(root){
 "use strict";
 const N=root.LudusNotes,D=root.GAMES_DATA;
@@ -13,7 +14,9 @@ const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","De
 const when=(iso)=>{if(!iso)return "";const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso),d=m?new Date(+m[1],m[2]-1,+m[3]):new Date(iso);if(isNaN(d))return "";const t=new Date();const same=d.toDateString()===t.toDateString();return same?"Today":`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;};
 const ST={playing:"Playing",preloaded:"Preloaded",finished:"Finished",dropped:"Dropped",wishlist:"Wishlist",unknown:"In the mix"};
 const SHOW=5;
-let box=null,ref=null,writer=null,onChange=()=>{},busy=false,fresh=null,undo=null,showAll=false;
+let box=null,ref=null,writer=null,onChange=()=>{},busy=false,fresh=null,undo=null,showAll=false,secret=null;
+const hueOf=(t)=>{let x=0;for(const c of String(t))x=(x*31+c.charCodeAt(0))%997;return (x*47)%360;};   // the cabinet's own colour (app.js)
+const span=(a,b)=>{const A=when(a),B=when(b);if(!A)return "";if(!B||A===B)return `You talked about it on ${A}`;const ya=A.slice(-4);return `You talked about it from ${B.endsWith(ya)?A.slice(0,-5):A} to ${B}`;};
 
 function state(){return writer?writer.read():{ok:false,error:"Your journal can't be read on this device.",rows:[]};}
 function status(s,undoFn){const st=$("gd-status");st.replaceChildren(el("span",s));undo=undoFn||null;if(undoFn)st.append(button("Undo",async()=>{const u=undo;undo=null;if(u)await u();}, "btn quiet small gd-undo"));}
@@ -27,21 +30,24 @@ function ensure(){
  if(box)return;
  box=el("section",undefined,"gd-journal");box.id="gd-journal";box.hidden=true;box.setAttribute("aria-labelledby","gd-title");
  box.innerHTML=
-  '<header class="gd-hero"><p class="gd-kicker" id="gd-kicker"></p><h2 id="gd-title" tabindex="-1"></h2></header>'+
+  '<header class="gd-hero"><div class="gd-marquee"><p class="gd-kicker" id="gd-kicker"></p></div><h2 id="gd-title" tabindex="-1"></h2></header>'+
   '<form id="gd-add" class="gd-write"><label for="gd-new">Add to your journal</label>'+
    '<textarea id="gd-new" required maxlength="200" rows="2" placeholder="Where you stopped, a goal, what&#8217;s next"></textarea>'+
    '<div class="gd-acts"><button type="submit" class="place-go gd-save">Add it</button><button type="button" class="place-also" id="gd-close">Back to the arcade</button></div></form>'+
   '<p id="gd-status" role="status" aria-live="polite"></p>'+
   '<div id="gd-notes" class="gd-entries"></div>'+
-  '<section class="gd-about" aria-labelledby="gd-about-h"><h3 id="gd-about-h">About this game</h3><p id="gd-meta" class="gd-meta"></p><p id="gd-context"></p><p id="gd-quote" class="gd-quote"></p><div id="gd-private"></div></section>'+
+  '<section class="gd-about" aria-labelledby="gd-about-h"><h3 id="gd-about-h">About this game</h3><p id="gd-meta" class="gd-meta"></p><p id="gd-context"></p><p id="gd-quote" class="gd-quote"></p></section>'+
   '<details class="place-more gd-more"><summary><b>More</b><span>A link to this journal, notes you wrote before</span></summary>'+
    '<div class="gd-more-body"><button class="btn quiet small" type="button" id="gd-copy-link">Copy a link to this journal</button>'+
+   '<div id="gd-private" class="gd-private" hidden><button class="btn quiet small" type="button" id="gd-private-btn" aria-expanded="false">Private note</button><p id="gd-private-text" class="gd-quote" hidden></p></div>'+
    '<p class="gd-note" id="gd-launch">Ludus doesn&#8217;t start games: play it on its own device.</p>'+
    '<h3>Add a note you wrote earlier</h3><p class="gd-note">Notes from your queue that aren&#8217;t tied to a game. Only the one you pick moves here; its words stay as they are.</p>'+
    '<label>Your earlier note<select id="gd-legacy"></select></label><button class="btn quiet small" type="button" id="gd-attach">Add it to this journal</button></div></details>';
  const app=document.getElementById("app");(app||document.body).prepend(box);
  $("gd-close").onclick=()=>close(true);
  box.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();close(true);}});
+ $("gd-private-btn").onclick=()=>{const t=$("gd-private-text"),b=$("gd-private-btn"),show=t.hidden;t.hidden=!show;b.setAttribute("aria-expanded",String(show));b.textContent=show?"Hide private note":"Private note";
+  t.textContent=show&&secret?secret:"";};
  $("gd-copy-link").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);status("Link copied.");}catch{status("Copy the link from the address bar.");}};
  $("gd-add").onsubmit=async e=>{e.preventDefault();const s=state();if(!s.ok)return status(s.error);
   const t=$("gd-new"),note=t.value.trim();if(!note)return;
@@ -98,12 +104,15 @@ function render(){
 }
 function about(g){
  $("gd-kicker").textContent=[ST[g.status]||"Your journal",g.coopDad?"with Dad":null,(g.platforms||[]).join(", ")||null].filter(Boolean).join(" · ");
- $("gd-meta").textContent=[g.mentions?`${g.mentions} messages about it`:null,g.firstMention?(g.lastMention&&g.lastMention!==g.firstMention?`${when(g.firstMention)} to ${when(g.lastMention)}`:when(g.firstMention)):null].filter(Boolean).join(" · ");
+ $("gd-meta").textContent=g.firstMention?span(g.firstMention,g.lastMention):"";
+ box.style.setProperty("--gd-hue",String(hueOf(g.title)));
  $("gd-context").textContent=g.note||"";
- const q=$("gd-quote"),p=$("gd-private");p.replaceChildren();
+ const q=$("gd-quote");
  if(g.hisTake&&!g.takePrivate){q.hidden=false;q.textContent=`“${g.hisTake}”`+(g.takeDate?` (${when(g.takeDate)})`:"");}else q.hidden=true;
- if(g.hisTake&&g.takePrivate){const d=el("details",undefined,"gd-private");d.append(el("summary",`Something you said just for you${g.takeDate?", "+when(g.takeDate):""}`),el("p",`“${g.hisTake}”`,"gd-quote"));p.append(d);}
+ hidePrivate(g.hisTake&&g.takePrivate?`“${g.hisTake}”`:null);
 }
+/* the private remark: kept out of the page until asked for, and out again when the journal closes */
+function hidePrivate(next){secret=next;const t=$("gd-private-text"),b=$("gd-private-btn");t.hidden=true;t.textContent="";b.textContent="Private note";b.setAttribute("aria-expanded","false");$("gd-private").hidden=!secret;}
 function open(next,fromHash=false){
  if(!N.validRef(next))return false;
  const g=D.games.find(g=>N.refFor(g.title)===next);if(!g)return false;
@@ -129,7 +138,7 @@ function close(toRoom){
  if(busy){status("Still saving.");return false;}
  if(!confirmDiscard()){restoreHash();return false;}
  const old=ref;box.hidden=true;document.body.classList.remove("ludus-in-journal");ref=null;fresh=null;undo=null;
- $("gd-new").value="";$("gd-new").defaultValue="";$("gd-notes").replaceChildren();$("gd-legacy").replaceChildren();
+ $("gd-new").value="";$("gd-new").defaultValue="";$("gd-notes").replaceChildren();$("gd-legacy").replaceChildren();hidePrivate(null);
  if(location.hash==="#game="+encodeURIComponent(old))history.replaceState(null,"",location.pathname+location.search);
  if(toRoom){try{if(root.LUDUS_ROOM_PICK)root.LUDUS_ROOM_PICK(N.TITLES[old]);}catch(_){}const c=document.querySelector("[data-place-now]");if(c)c.scrollIntoView({block:"center"});else scrollTo(0,0);}
  return true;

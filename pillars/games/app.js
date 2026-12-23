@@ -73,7 +73,12 @@
         h("span.g-nowmeta", null, `${ST[g.status]}${g.coopDad ? " · with Dad" : ""}${(g.platforms || []).length ? " · " + g.platforms.join(", ") : ""}`),
         extra || null,
         N?.refFor(g.title)?h("button.btn.quiet.small",{type:"button",onclick:()=>LudusTitleDesk.open(N.refFor(g.title))},"Journal"):null));
-  app.append(
+  /* Round 2 (23 Dec 2026, fresh eyes: the room was 8 screens long): GTA VI, what you're playing, the library and your words fold
+     under one line each, so the arcade's tools fit in about two screens; the shelves and the gold button open them (PK.reveal). */
+  const gtaFold = fold(cd.title, `${target - new Date() <= 0 ? outSince().replace(/^o/, "O") : "Unlocks " + cd.date}: the day it came, and the facts`, "g-gta-fold");
+  const nowFold = fold("Now playing", `${nowGames.length} games you're on right now, each with its journal`, "g-now-fold");
+  app.append(gtaFold, nowFold);
+  gtaFold.append(
     countSec = h("section.g-count", null,
       h("span.cd-ghost", { "aria-hidden": "true" }, ghostTxt),
       h("div.cd-top", null,
@@ -85,15 +90,14 @@
       cdDetail = h("div.cd-detail", null, `${cd.detail} · unlocks ${cd.date}`),
       cdGame ? h("div.cd-badges", null,
         ...(cdGame.platforms || []).map((p) => h("span.chip.cd-badge", null, p)),
-        cdGame.status === "preloaded" ? h("span.chip.cd-badge.hot", null, "Preloaded on the console") : null) : null),
-    h("h2", null, "Now playing"),
-    h("div.g-now", null, ...nowGames.map((g) => nowCard(g)))
-  );
+        cdGame.status === "preloaded" ? h("span.chip.cd-badge.hot", null, "Preloaded on the console") : null) : null));
+  nowFold.append(h("div.g-now", null, ...nowGames.map((g) => nowCard(g))));
 
   tickClock();
 
   /* ---- library ---- */
-  app.append(h("h2", null, `The library — ${D.games.length} games`));
+  const libFold = fold("The whole library", `${D.games.length} games: filter, search, open a journal`, "g-lib-fold");
+  app.append(libFold);
   const statuses = ["all", ...Object.keys(ST).filter((s) => D.games.some((g) => g.status === s))];
   const platforms = ["all", ...new Set(D.games.flatMap((g) => g.platforms || []))];
   let fStatus = "all", fPlatform = "all", fQ = "", libAll = false;
@@ -105,7 +109,7 @@
     h("select", { onchange: (e) => { fPlatform = e.target.value; paint(); }, "aria-label": "Platform" },
       ...platforms.map((p) => h("option", { value: p }, p === "all" ? "Any platform" : p))),
     h("input", { type: "search", placeholder: "Search title, take, note…", oninput: (e) => { fQ = e.target.value.toLowerCase(); paint(); }, "aria-label": "Search the library" }));
-  app.append(chipRow, countEl, grid);
+  libFold.append(chipRow, countEl, grid);
   function paint() {
     const list = D.games.filter((g) =>
       (fStatus === "all" || g.status === fStatus) &&
@@ -120,7 +124,7 @@
           h("span.g-art-title", null, g.title)),
         h("div.g-body", null,
           h("h3", null, g.title),
-          h("div.g-meta", null, `${g.firstMention || ""}${g.lastMention && g.lastMention !== g.firstMention ? " → " + g.lastMention : ""} · ${g.mentions || 0} messages`),
+          h("div.g-meta", null, `${g.firstMention || ""}${g.lastMention && g.lastMention !== g.firstMention ? " → " + g.lastMention : ""}`),
           take(g) ? h("p.g-take", null, `“${take(g)}”`) : null,
           g.note ? h("p.g-note", null, g.note) : null,
           h("div.g-tags", null,
@@ -147,7 +151,7 @@
   const takeRow = (t) => h("div.g-take-row", null, h("time", { style: `--th:${hueOf(t.game || t.quote || "")}` }, t.date || ""), h("p", null, `“${t.quote}”`, t.game ? h("span.g-meta", null, ` — ${t.game}`) : null));
   if (takes.length) { const box = h("div.g-takes", null, ...takes.slice(0, TAKES_SHOW).map(takeRow));
     if (takes.length > TAKES_SHOW) box.append(h("button.btn.quiet.g-more", { type: "button", onclick: (e) => { e.target.replaceWith(...takes.slice(TAKES_SHOW).map(takeRow)); } }, `Show ${takes.length - TAKES_SHOW} more`));
-    app.append(h("h2", null, "In your own words"), box); }
+    app.append(fold("In your own words", `${takes.length} things you said about games, newest first`, "g-takes-fold")); app.querySelector("#g-takes-fold").append(box); }
 
   /* ---- next up + personal backlog ---- */
   const nextList = h("ul.g-backlog", null);
