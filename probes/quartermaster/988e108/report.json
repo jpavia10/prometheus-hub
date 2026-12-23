@@ -1,0 +1,277 @@
+{
+ "pillar": "quartermaster",
+ "taken": "2026-12-23T01:44:39Z",
+ "sets": {
+  "before": {
+   "commit": "fd2b484ba89504b609c7ce9a416ffffe1106e458",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.4,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 5183
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.18,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 3886
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "988e10834ce8259bb44a08187e864a525946081f",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-01-step.png",
+      "phone-02-queued.png",
+      "phone-03-routes.png",
+      "phone-04-plan.png",
+      "phone-05-run-today.png",
+      "phone-06-ran.png"
+     ],
+     "errors": [],
+     "load_s": 0.16,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3454
+     },
+     "start": {
+      "kicker": "The supply office",
+      "title": "What do you need from town?",
+      "go": "Queue a stop",
+      "also": "Count your stock",
+      "step": null
+     },
+     "step": {
+      "kicker": "The supply office",
+      "title": "What do you need from town?",
+      "go": "Queue a stop",
+      "also": "Count your stock",
+      "step": "What do you need from town?"
+     },
+     "cancelled": {
+      "step": null,
+      "stops": 0
+     },
+     "queued": {
+      "stops": 1,
+      "card": {
+       "kicker": "Queued",
+       "title": "Deck screws, 5 lb box",
+       "go": "Queue another",
+       "also": "Undo",
+       "step": null
+      }
+     },
+     "undone": {
+      "stops": 0,
+      "card": {
+       "kicker": "The supply office",
+       "title": "What do you need from town?",
+       "go": "Queue a stop",
+       "also": "Count your stock",
+       "step": null
+      }
+     },
+     "reloaded": {
+      "stops": [
+       "Deck screws, 5 lb box",
+       "Water filter cartridges"
+      ],
+      "card": {
+       "kicker": "2 stops queued",
+       "title": "2 on the Bakersfield route",
+       "go": "Compare shipping",
+       "also": "Plan it anyway",
+       "step": null
+      }
+     },
+     "planned": {
+      "kicker": "On your calendar",
+      "title": "Bakersfield on 2026-12-22",
+      "go": "Copy the run sheet",
+      "also": "Undo",
+      "step": null
+     },
+     "due": {
+      "kicker": "Valley run \u00b7 today",
+      "title": "Did you make the Bakersfield run?",
+      "go": "Done the run",
+      "also": "Your errands",
+      "step": null
+     },
+     "ran": {
+      "stops": 0,
+      "run": {
+       "id": "mxzh0ia6fe7m4",
+       "at": "2026-12-23T01:45:20.526Z",
+       "corridor": "bakersfield",
+       "date": "2026-12-22",
+       "note": "",
+       "ranAt": "2026-12-22",
+       "closed": 2
+      },
+      "cal": [
+       true
+      ],
+      "card": {
+       "kicker": "Run done",
+       "title": "2 stops picked up",
+       "go": "Queue a stop",
+       "also": "Undo",
+       "step": null
+      }
+     },
+     "ranUndone": {
+      "stops": 2,
+      "ran": null
+     },
+     "result": "queued, undone, reloaded, planned, ran and undone in the room"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-01-step.png",
+      "desktop-02-queued.png",
+      "desktop-03-routes.png",
+      "desktop-04-plan.png",
+      "desktop-05-run-today.png",
+      "desktop-06-ran.png"
+     ],
+     "errors": [],
+     "load_s": 0.15,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 3332
+     },
+     "start": {
+      "kicker": "The supply office",
+      "title": "What do you need from town?",
+      "go": "Queue a stop",
+      "also": "Count your stock",
+      "step": null
+     },
+     "step": {
+      "kicker": "The supply office",
+      "title": "What do you need from town?",
+      "go": "Queue a stop",
+      "also": "Count your stock",
+      "step": "What do you need from town?"
+     },
+     "cancelled": {
+      "step": null,
+      "stops": 0
+     },
+     "queued": {
+      "stops": 1,
+      "card": {
+       "kicker": "Queued",
+       "title": "Deck screws, 5 lb box",
+       "go": "Queue another",
+       "also": "Undo",
+       "step": null
+      }
+     },
+     "undone": {
+      "stops": 0,
+      "card": {
+       "kicker": "The supply office",
+       "title": "What do you need from town?",
+       "go": "Queue a stop",
+       "also": "Count your stock",
+       "step": null
+      }
+     },
+     "reloaded": {
+      "stops": [
+       "Deck screws, 5 lb box",
+       "Water filter cartridges"
+      ],
+      "card": {
+       "kicker": "2 stops queued",
+       "title": "2 on the Bakersfield route",
+       "go": "Compare shipping",
+       "also": "Plan it anyway",
+       "step": null
+      }
+     },
+     "planned": {
+      "kicker": "On your calendar",
+      "title": "Bakersfield on 2026-12-22",
+      "go": "Copy the run sheet",
+      "also": "Undo",
+      "step": null
+     },
+     "due": {
+      "kicker": "Valley run \u00b7 today",
+      "title": "Did you make the Bakersfield run?",
+      "go": "Done the run",
+      "also": "Your errands",
+      "step": null
+     },
+     "ran": {
+      "stops": 0,
+      "run": {
+       "id": "mxzh15t78wv78",
+       "at": "2026-12-23T01:45:51.019Z",
+       "corridor": "bakersfield",
+       "date": "2026-12-22",
+       "note": "",
+       "ranAt": "2026-12-22",
+       "closed": 2
+      },
+      "cal": [
+       true
+      ],
+      "card": {
+       "kicker": "Run done",
+       "title": "2 stops picked up",
+       "go": "Queue a stop",
+       "also": "Undo",
+       "step": null
+      }
+     },
+     "ranUndone": {
+      "stops": 2,
+      "ran": null
+     },
+     "result": "queued, undone, reloaded, planned, ran and undone in the room"
+    }
+   ]
+  }
+ }
+}
