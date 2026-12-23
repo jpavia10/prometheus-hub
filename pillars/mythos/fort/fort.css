@@ -138,3 +138,6 @@ body:is([data-mode=army],[data-mode=build]) :is(#sky,#sound,#fit){display:none}
 .grip.right span{right:auto;left:50%;margin:0 0 0 -14px}
 /* a picture of a building ends in its footing, which goes down into the ground */
 #card .r>canvas,#card .next>canvas,#card .shapes canvas,#pieces canvas{-webkit-mask:linear-gradient(#000 86%,#0000 98%);mask:linear-gradient(#000 86%,#0000 98%)}
+/* a field: its five looks with how far it has got under them, and what can be sown */
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:8px}.stages span{display:block;position:relative;padding-bottom:5px;border-bottom:4px solid;border-image:linear-gradient(90deg,var(--brass) var(--p,0%),#f1ecdc24 var(--p,0%)) 1;opacity:.45}.stages span.on{opacity:1}.stages canvas{display:block;width:100%;height:auto;background:linear-gradient(#4a3a27,#5d4730);border-radius:4px 4px 0 0}#card .yield{margin-top:8px;font-size:14px}#card .yield b{color:var(--paper);font-weight:600}
+#card .crops canvas{width:66px;height:52px;margin:4px auto 2px;-webkit-mask:none;mask:none}#card .crops+.how{margin-top:9px}

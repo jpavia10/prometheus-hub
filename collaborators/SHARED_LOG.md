@@ -1,3 +1,16 @@
+## [2026-12-23] Claude · The Fort: fields that are farmed, and animals with bones in them
+
+"you build a plot and then you select what crop you want there" · "like 5 different stages of growth" · "you could see it disappear" · "also the option for a barren field" · granary by kind (Joseph, 22 Dec) · "make the horses and other animal models more detailed" (23 Dec).
+
+- `js/fields.js` (pure, tested): tiles of field that touch are one field. It is ploughed, sown, grows through five looks, is reaped, and what is cut lies at its edge until it is carried home; nobody has to be told. Wheat, rye, barley, oats, beans, greens or rest. Soil tires and mends; taking turns (beans after corn, rest when worn out) is on from the start and can be switched off. A field that is enlarged or cut in two stays the field it was. Fields that stood already are in the middle of their year.
+- `js/crops.js`: every crop stalk by stalk, on its own furrows, with fewer and broader stalks from afar or when there is a lot of it. The ground is turned, sown, green, gold, cut or at rest (`surf` in `js/glsl.js`), tile by tile behind the plough and the scythe.
+- `js/farmhands.js`: an ox team and ploughman, a sower, reapers side by side with scythes, women binding sheaves, hoers between, sheep on land at rest. All of them are his villagers.
+- The card of a field: how far it is, how good the soil is, what the harvest will be, and what to grow. He can have a crop ploughed in.
+- Food has kinds (`Realm.larder`): bread, wheat, fish, apples and so on, shown under Your stores. Variety cheers people and makes them work a little better. One number stays on top.
+- `js/beasts.js`: horse, saddle horse, barded warhorse, plough horse, ox, cow, sheep, ram, goat, pig, deer, wolf, dog, hen and cock, each a skin over the same bones the moves drive.
+
+About as much food as before from the same fields. Drawn in 1.5 ms or less here for six fields; not tried on a real phone. Not yet: hunting, fishing huts, hens and dogs about the houses, a granary that shows its grain.
+
 ## [2026-12-23] Claude · The Fort: controls made of what a building site is made of
 
 "the ui is less impressive than the building animation and outline" (Joseph, 23 Dec).
