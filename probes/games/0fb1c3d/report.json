@@ -1,0 +1,221 @@
+{
+ "pillar": "games",
+ "taken": "2026-12-23T02:09:33Z",
+ "sets": {
+  "before": {
+   "commit": "fd2b484ba89504b609c7ce9a416ffffe1106e458",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.36,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 20789
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.42,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 12149
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "0fb1c3d3a33240233f4b85ef88ecf07c5c721512",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-cabinet.png",
+      "phone-05-journal.png",
+      "phone-06-added.png",
+      "phone-07-room.png"
+     ],
+     "errors": [],
+     "load_s": 0.23,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3924
+     },
+     "row_before": [
+      "Anno 117: Pax Romana",
+      "Fortnite",
+      "World of Warcraft"
+     ],
+     "row_after": [
+      "Fortnite",
+      "World of Warcraft",
+      "RuneScape: Dragonwilds"
+     ],
+     "chosen": {
+      "sel": "World of Warcraft",
+      "kicker": "Playing",
+      "title": "World of Warcraft",
+      "go": "Open its journal"
+     },
+     "journal": {
+      "open": true,
+      "title": "World of Warcraft",
+      "entries": [],
+      "status": "",
+      "field_top": 216,
+      "hash": "#game=wow",
+      "page_screens": 3.6
+     },
+     "added": {
+      "open": true,
+      "title": "World of Warcraft",
+      "entries": [
+       "Probe: Albion harbour next, then the copper mine"
+      ],
+      "status": "Added to your journal.Undo",
+      "field_top": 174,
+      "hash": "#game=wow",
+      "page_screens": 3.7
+     },
+     "undone": {
+      "open": true,
+      "title": "World of Warcraft",
+      "entries": [],
+      "status": "Taken back. Your words are in the box again.",
+      "field_top": 216,
+      "hash": "#game=wow",
+      "page_screens": 3.6
+     },
+     "undone_box": "Probe: Albion harbour next, then the copper mine",
+     "after_reload": {
+      "open": true,
+      "title": "World of Warcraft",
+      "entries": [
+       "Probe: Albion harbour next, then the copper mine"
+      ],
+      "status": "",
+      "field_top": 217,
+      "hash": "#game=wow",
+      "page_screens": 3.7
+     },
+     "back_in_room": {
+      "hash": "",
+      "journal_hidden": true,
+      "card": "Last entry, today: \u201cProbe: Albion harbour next, then the copper mine\u201d"
+     },
+     "marquee": {
+      "title": "GTA VI, out since Nov 18, 2026",
+      "live_hidden": true
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-cabinet.png",
+      "desktop-05-journal.png",
+      "desktop-06-added.png",
+      "desktop-07-room.png"
+     ],
+     "errors": [],
+     "load_s": 0.23,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 3805
+     },
+     "row_before": [
+      "Anno 117: Pax Romana",
+      "Fortnite",
+      "World of Warcraft"
+     ],
+     "row_after": [
+      "Fortnite",
+      "World of Warcraft",
+      "RuneScape: Dragonwilds"
+     ],
+     "chosen": {
+      "sel": "World of Warcraft",
+      "kicker": "Playing",
+      "title": "World of Warcraft",
+      "go": "Open its journal"
+     },
+     "journal": {
+      "open": true,
+      "title": "World of Warcraft",
+      "entries": [],
+      "status": "",
+      "field_top": 245,
+      "hash": "#game=wow",
+      "page_screens": 3.4
+     },
+     "added": {
+      "open": true,
+      "title": "World of Warcraft",
+      "entries": [
+       "Probe: Albion harbour next, then the copper mine"
+      ],
+      "status": "Added to your journal.Undo",
+      "field_top": 224,
+      "hash": "#game=wow",
+      "page_screens": 3.6
+     },
+     "undone": {
+      "open": true,
+      "title": "World of Warcraft",
+      "entries": [],
+      "status": "Taken back. Your words are in the box again.",
+      "field_top": 245,
+      "hash": "#game=wow",
+      "page_screens": 3.5
+     },
+     "undone_box": "Probe: Albion harbour next, then the copper mine",
+     "after_reload": {
+      "open": true,
+      "title": "World of Warcraft",
+      "entries": [
+       "Probe: Albion harbour next, then the copper mine"
+      ],
+      "status": "",
+      "field_top": 246,
+      "hash": "#game=wow",
+      "page_screens": 3.5
+     },
+     "back_in_room": {
+      "hash": "",
+      "journal_hidden": true,
+      "card": "Last entry, today: \u201cProbe: Albion harbour next, then the copper mine\u201d"
+     },
+     "marquee": {
+      "title": "GTA VI, out since Nov 18, 2026",
+      "live_hidden": true
+     }
+    }
+   ]
+  }
+ }
+}
