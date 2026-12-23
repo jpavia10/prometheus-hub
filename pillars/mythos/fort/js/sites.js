@@ -28,7 +28,7 @@ export class Sites {
   progress(j) { return j.w.eta > 0 || !j.w.hands ? j.w.t / j.w.T : clamp(j.w.t / j.w.T, 0, 1); }
   /* every frame */
   frame() {
-    this.sync(); const S = this.S; let moving = false; for (const j of this.jobs.values()) { const p = this.progress(j), live = j.w.hands > 0 && !(j.w.eta > 0); if (j.p !== p) { j.p = p; j.B.array[2] = p; j.B.needsUpdate = true; moving = true; } if (j.plan) { const show = j.w.k === "move" || !live && p < .02; j.plan.visible = show; } }
+    this.sync(); const S = this.S; let moving = false; for (const j of this.jobs.values()) { const p = this.progress(j), live = j.w.hands > 0 && !(j.w.eta > 0); if (j.p !== p) { j.p = p; j.B.array[2] = p; j.B.needsUpdate = true; moving = true; } if (j.plan) { const show = j.w.k === "move" || p < .10; /* until the first stones are down, so there is always something there */ j.plan.visible = show; } }
     if (moving && S.time - (this.shaded || 0) > .2) { this.shaded = S.time; S.shadowDirty = true; } return moving;
   }
   /* the builders: drawn by army.js with everyone else */
