@@ -1,0 +1,193 @@
+{
+ "pillar": "apollo",
+ "taken": "2026-12-23T01:21:48Z",
+ "sets": {
+  "before": {
+   "commit": "fd2b484ba89504b609c7ce9a416ffffe1106e458",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.58,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 4773
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.58,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        904,
+        40,
+        "Daily training minutes"
+       ]
+      ],
+      "wide": 1440,
+      "high": 3913
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "4f242d248991d0a3653ae3d00489c778cff0343f",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-tablet.png",
+      "phone-05-saved.png",
+      "phone-06-water.png",
+      "phone-07-arch.png"
+     ],
+     "errors": [],
+     "load_s": 0.28,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 4000
+     },
+     "before": {
+      "title": "Log today's line",
+      "go": "Log today"
+     },
+     "landed": {
+      "tabletTop": 280,
+      "firstFieldBottom": 456,
+      "focus": "sleep",
+      "vh": 832
+     },
+     "after_log": {
+      "y": 0,
+      "kicker": "Saved",
+      "title": "Today's line is in",
+      "sub": "Saved for today: 6.5 h sleep, 5,200 steps, 40 min training.",
+      "also": "Undo",
+      "said": "Saved for today: 6.5 h sleep, 5,200 steps, 40 min training.Undo",
+      "day": {
+       "sleep": 6.5,
+       "steps": 5200,
+       "train": 40
+      }
+     },
+     "after_reload": {
+      "title": "Today's line is in",
+      "sleep": "6.5",
+      "steps": "5200"
+     },
+     "water": {
+      "said": "+2 cups water: 2 today.Undo",
+      "water": 2
+     },
+     "undo": {
+      "said": "Put back today as it was.",
+      "day": {
+       "sleep": 6.5,
+       "steps": 5200,
+       "train": 40
+      }
+     },
+     "arch": {
+      "sel": "train",
+      "kicker": "Today \u00b7 Training",
+      "title": "40 min"
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-tablet.png",
+      "desktop-05-saved.png",
+      "desktop-06-water.png",
+      "desktop-07-arch.png"
+     ],
+     "errors": [],
+     "load_s": 0.24,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        904,
+        40,
+        "Daily training minutes"
+       ]
+      ],
+      "wide": 1440,
+      "high": 3679
+     },
+     "before": {
+      "title": "Log today's line",
+      "go": "Log today"
+     },
+     "landed": {
+      "tabletTop": 321,
+      "firstFieldBottom": 480,
+      "focus": "sleep",
+      "vh": 900
+     },
+     "after_log": {
+      "y": 0,
+      "kicker": "Saved",
+      "title": "Today's line is in",
+      "sub": "Saved for today: 6.5 h sleep, 5,200 steps, 40 min training.",
+      "also": "Undo",
+      "said": "Saved for today: 6.5 h sleep, 5,200 steps, 40 min training.Undo",
+      "day": {
+       "sleep": 6.5,
+       "steps": 5200,
+       "train": 40
+      }
+     },
+     "after_reload": {
+      "title": "Today's line is in",
+      "sleep": "6.5",
+      "steps": "5200"
+     },
+     "water": {
+      "said": "+2 cups water: 2 today.Undo",
+      "water": 2
+     },
+     "undo": {
+      "said": "Put back today as it was.",
+      "day": {
+       "sleep": 6.5,
+       "steps": 5200,
+       "train": 40
+      }
+     },
+     "arch": {
+      "sel": "train",
+      "kicker": "Today \u00b7 Training",
+      "title": "40 min"
+     }
+    }
+   ]
+  }
+ }
+}
