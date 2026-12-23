@@ -67,6 +67,7 @@ Building well: leave space for streets, close the wall and put gates in it, keep
 ## Where things are
 
 - `world/world.json` is the truth. Never edit `world/index.json` or `world/town-*.json`: `tools/mythos/fort-pack.mjs` writes them, and `--check` fails if they are stale.
+- `js/haul.js` who carries what where; `js/goods.js` what a price is in things, and how they lie; `js/bills.js` is written by `tools/fort/bills.mjs` from the models: run it again when a model changes (`--check` in CI terms). `js/realm.js` `lay()` and `raise()` keep the jobs, `js/sites.js` draws them.
 - `js/sound.js` the land, building and battle; `js/music.js` which recorded piece plays when (`mood`, `PLAYS`). The tracks are 0 A.D.'s, CC BY-SA 3.0: keep `audio/fort/CREDITS.md` and the credit in the sheet when you change them.
 - `js/pieces.js` the pieces, `js/models.js` how they look, `js/big.js` the true-size buildings and the parts they are made of (`wing`, `tower`, `arcade`, `yard`), `js/glsl.js` light and materials, `js/land.js` ground and water, `js/scene.js` drawing, `js/walls.js` how a wall runs, `js/ramparts.js` walls, stairs, gates and towers, `js/sound.js` sound, `js/store.js` saving, `js/main.js` the screen.
 - `world/terrain.bin.gz` is baked by `tools/mythos/bake-terrain.sh`. It takes the ground inside every plot from the old island, tile for tile, so changing the country never moves a town. The surfaces and trees are photographs: see [CREDITS](art/CREDITS.md). Everything else is made in code. `?look=old` shows the drawn surfaces used until 22 Dec 2026, for comparing.

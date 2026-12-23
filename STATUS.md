@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): whatever is built, changed or taken down is carried by people and carts, piece by piece, and nothing stands at once, walls and fields included. Wood is timber, beams and planks; prices follow what the models show. Goods add up at every tick in the tests, and FORT-1 watches a house and a wall being fetched and built. Walls cannot be upgraded yet, and what the town makes is not carried yet. Not tried on a real phone.
+
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md) has music: 17 recorded pieces from the free game 0 A.D., chosen by the hour, the season and the raids, with separate switches and volumes for music and sounds. Measured in every state by touch at phone size; nobody has listened to it on a phone yet. Placing a keep no longer stops the picture.
 
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the House, the Cottage and the Townhouse are dragged to any size and shape, up to 6 by 6 tiles and three floors; the other buildings keep their fixed sizes for now. Builders raise, change, move and take down every building; stone by stone, stick by stick and board by board, with scaffolding that climbs as they climb. L, T, U, Z, cross and court are buttons on the card, checked with real taps. Seen with software graphics only, so its speed on a physical phone is unmeasured.
