@@ -29,7 +29,7 @@ export class Land {
   tile(x, y) { const p = this.plotAt(x, y); return p ? p.type[(y - p.y0) * PLOT + x - p.x0] : 0; }
   name(x, y) { const t = this.tile(x, y); return t ? NAMES[t - 1] : ""; }
   /* the big building standing over a tile: where its own tile is, and its ground */
-  bigAt(x, y) { const p = this.plotAt(x, y); if (!p || !p.feet.size) return null; for (const [q, f] of p.feet) { const X = p.x0 + q % PLOT, Y = p.y0 + (q / PLOT | 0), x0 = X - f[0], y0 = Y - f[1]; if (x >= x0 && y >= y0 && x < x0 + f[2] && y < y0 + f[3]) return { x: X, y: Y, x0, y0, w: f[2], d: f[3], face: f[4] }; } return null; }
+  bigAt(x, y) { const p = this.plotAt(x, y); if (!p || !p.feet.size) return null; for (const [q, f] of p.feet) { const X = p.x0 + q % PLOT, Y = p.y0 + (q / PLOT | 0), x0 = X - f[0], y0 = Y - f[1]; if (x >= x0 && y >= y0 && x < x0 + f[2] && y < y0 + f[3] && (!f[5] || f[5].split("/")[y - y0][x - x0] !== "0")) return { x: X, y: Y, x0, y0, w: f[2], d: f[3], face: f[4], plan: f[5] || null }; } return null; }
   stackAt(x, y) { const p = this.plotAt(x, y); return p ? p.stack[(y - p.y0) * PLOT + x - p.x0] : 0; }
   /* steps: a stair standing on a wall, 1 + the way it was turned; 0 = none */ stepsAt(x, y) { const p = this.plotAt(x, y); return p ? p.steps[(y - p.y0) * PLOT + x - p.x0] : 0; }
   put(x, y, type, level, rot, stack, steps, part) { const p = this.plotAt(x, y); if (!p) return; const q = (y - p.y0) * PLOT + x - p.x0; p.type[q] = type ? IDX[type] : 0; p.level[q] = level || 1; p.rot[q] = rot || 0; p.stack[q] = stack || 0; p.steps[q] = steps || 0; p.part[q] = part || 0; }

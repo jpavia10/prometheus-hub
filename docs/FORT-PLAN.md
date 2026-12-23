@@ -18,7 +18,7 @@ A living world that runs alongside Joseph's own life. About the year 1300: he is
 | 1b Army controls | 75% | groups, formations, drawn lines, patrol; twelve kinds of soldier, one more at each barracks level; numbers on the card; towers that shoot | guard and attack orders, upgrade tree |
 | 2 Farms, food, animals | 5% | one-tile fields, mills, docks | plots, crops, 5 stages, fallow soil, granary by kind, hunting, fishing hut, animals |
 | 3 Journeys: tribute, tax, escorts, trader; crafting | 10% | wagons and ships as scenery, a market | everything below |
-| 1c Sizing buildings, builders | 0% | buildings turn while being placed; taking one down saves part of it | the section below. **Next.** |
+| 1c Sizing buildings, builders | 70% | houses drag to any size and shape, one to three floors (`js/plan.js`, `js/homes.js`, `js/sizing.js`); every building is raised, changed, moved and taken down by builders (`js/site.js`, `js/sites.js`, jobs in `js/realm.js`); a house goes up part by part, the others by courses behind scaffolding | the other homes sized and made of parts, then the rest; carts that bring the stuff. **Now.** |
 | 4 Decorations | 5% | adaptive walls, roads, rivers | two, L, 2x2 up to 3x3; braziers, plants, props, wall decor |
 | 5 Heroes and town budgets | 0% | designs agreed for Sebastian | all |
 | 6 Shared Wonder, research, expeditions, the great battle | 0% | | all |
@@ -27,11 +27,12 @@ A living world that runs alongside Joseph's own life. About the year 1300: he is
 Whole vision: about 33%.
 
 ## Next: sizing buildings, with builders (Joseph, 23 Dec, moved to the front: "that's what I want to play with")
-- **Drag to size** in place of merging: length, depth and height, and pulling out part of a wall makes a wing (L, T, U). "It can't just be dragged out and stretched. It needs to add detail and feel like leveling up when you're spending more and more to make it bigger." Homes first.
+- **Drag to size** in place of merging: length, depth and height, and pulling out part of a wall makes a wing (L, T, U). "It can't just be dragged out and stretched. It needs to add detail and feel like leveling up when you're spending more and more to make it bigger." Homes first. (The House is live: arrows on its sides and its roof, a tap on one part of it to pull only that part.)
 - **Turning:** only while placing. Once it stands, take it down to turn it. (Live.)
-- **Builders do the work.** A new building is an outline until a builder walks over and raises it. It takes time, and he can watch it.
-- **Moving:** an outline appears at the new spot at once. The old building stays and keeps working until a builder reaches it, takes it down piece by piece, walks to the outline and builds it there. One tile over, both are seen through each other. It can be called off until the builder starts. Materials and level are kept (Claude's reading; Joseph has not objected).
-- **Taking down** is dismantled the same way, and only part of the material is saved: stone half, iron two fifths, wood three tenths. (The saving is live.)
+- **Builders do the work.** (Live: two builders, two more for each workshop level; jobs queue; they go on while he is away but the last step waits for him.) A new building is an outline until a builder walks over and raises it. It takes time, and he can watch it.
+- **Moving:** (live) an outline appears at the new spot at once. The old building stays and keeps working until a builder reaches it, takes it down piece by piece, walks to the outline and builds it there. One tile over, both are seen through each other. It can be called off until the builder starts. Materials and level are kept (Claude's reading; Joseph has not objected).
+- **Taking down** (live) is dismantled the same way, and only part of the material is saved: stone half, iron two fifths, wood three tenths.
+- "The construction and deconstruction animations have to be legit ... I want that to be extraordinary." So no effect is ever laid over a finished building: new kinds of building join by being made of parts in `homes.js` style.
 
 ## Then: people (Joseph, 23 Dec: "how do I know anything about these people?")
 Tap any villager: name, age, home, work, family, health, happiness, needs. Today they are only drawn, and the number comes from beds. Claude's proposals, put to him and not yet answered: people arrive by road or are born instead of filling a house at once; a soldier is a villager who was trained; hunger and sickness can kill, with warning and never while he is away; raiders damage buildings, never destroy them, and have a camp he can burn; each life goes in the town's chronicle.

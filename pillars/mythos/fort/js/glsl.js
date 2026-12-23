@@ -38,6 +38,20 @@ void main(){ float st=mtl.y/255.; vec3 p=position; if(uSeg>.5){ float t=clamp(p.
   float cy=cos(iA.w), sy=sin(iA.w); mat3 R=mat3(cy,0.,-sy, 0.,1.,0., sy,0.,cy); vec3 w=R*p+iA.xyz; n=R*n;
   if(cloth>.01){ float f=sin(uTime*3.1+w.x*7.+w.z*5.+iB.y*9.)*cloth*(.6+uWind); w+=vec3(uRight.x,.25,uRight.z)*f*.045; n+=vec3(uRight.x,0.,uRight.z)*f*.5; }
   vN=n; vW=w; vUv=uv; vUv.y+=st*iB.x; if(uSeg>.5&&uSeg<1.5) vUv.x+=w.x*sy+w.z*cy; vC=col; vM=mtl.xzw; vSeed=uSeg>.5?fract(iA.x*.137+iA.z*.291):iB.y; vY=w.y-iA.y; vCut=1e3; for(int i=0;i<uNewN;i++) if(abs(iA.x-uNew[i].x)+abs(iA.z-uNew[i].y)<.03) vCut=mix(uNewH[i].y,uNewH[i].x,clamp((uTime-uNew[i].z)/uNew[i].w,0.,1.)); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`;
+/* the same, for a building site: every corner has the moment its part comes and goes (aT), the point it moves about and the way it moves (aP; site.js, HOW).
+   How far the work has got is the third number of iB */
+export const SITE_VERT = OBJ_VERT.replace("in vec4 iA;", "in vec4 aT; in vec4 aP; in vec4 iA;").replace("vec3 n=nrm.xyz;", `vec3 n=nrm.xyz; float wet=0.;
+  { float pr=iB.z, ki=clamp((pr-aT.x)/max(aT.y-aT.x,1e-4),0.,1.), ko=clamp((pr-aT.z)/max(aT.w-aT.z,1e-4),0.,1.), k=ki*(1.-ko); if(k<=.002){ gl_Position=vec4(3.,3.,3.,1.); vN=vec3(0.,1.,0.); vW=vec3(0.); vUv=uv; vC=col; vM=mtl.xzw; vSeed=0.; vY=0.; vCut=1e3; return; }
+    if(k<1.){ int how=int(floor(aP.w)); float an=fract(aP.w)*6.28318, e=1.-(1.-k)*(1.-k)*(1.-k), r=1.-e; vec3 o=vec3(sin(an),0.,cos(an)), pv=aP.xyz, q=p-pv;
+      if(how==0) p.y=mix(pv.y,p.y,k);
+      else if(how==1){ p.y+=r*.17; p+=o*r*.03; }
+      else if(how==2){ float s=r*.35, c1=cos(s), s1=sin(s); q.xz=mat2(c1,s1,-s1,c1)*q.xz; p=pv+q; p.y+=r*.24; }
+      else if(how==3||how==5){ float w=r*(how==3?1.5:1.25), c1=cos(w), s1=sin(w); float d=dot(q,o); vec3 t=q-o*d; p=pv+t*vec3(1.,0.,1.)+o*(d*c1+q.y*s1)+vec3(0.,q.y*c1-d*s1,0.); float dn=dot(n,o); vec3 tn=n-o*dn; n=vec3(tn.x,0.,tn.z)+o*(dn*c1+n.y*s1)+vec3(0.,n.y*c1-dn*s1,0.); }
+      else if(how==4){ p.y-=r*max(pv.y-.06,0.)*.85; p+=o*r*.16; }
+      else if(how==6) p.y=mix(pv.y,p.y,smoothstep(0.,1.,k));
+      else if(how==7){ p+=o*r*.16; p.y+=r*.10-r*.02; }
+      else { p+=o*r*.17; p.y-=r*.05; } }
+    if(int(floor(aP.w))==6) wet=1.-smoothstep(aT.y,aT.y+.10,pr); }`).replace("vC=col;", "vC=col; vC.rgb*=mix(vec3(1.),vec3(.66,.60,.54),wet);");
 export const OBJ_DEPTH = /* glsl */`in float vCut, vY; out vec4 o; void main(){ if(vY>vCut) discard; o=vec4(1.); }`;
 export const OBJ_FRAG = /* glsl */`
 in vec3 vN, vW; in vec2 vUv; in vec4 vC; flat in vec3 vM; flat in float vSeed; in float vY; in float vCut; uniform vec4 uGhost; uniform float uSeg; out vec4 outC;
@@ -92,7 +106,7 @@ void main(){
   else { c*=.9+.18*grain; }
   if(m!=13&&m!=17&&m!=16&&m!=21){ c*=mix(1.,.82+.18*smoothstep(0.,.22,vY),step(.0,vY)); float s=uSnow*smoothstep(.26,.50,N.y+.22*(nz.g-.5)+.1*(grain-.5)); c=mix(c,vec3(.80,.86,.95),s*.94); spec*=1.-s; }
   vec3 r=lit(c,N,vW,ao,max(vY,0.),wrap)+em+spec*uSunCol*.35*shadowAt(vW,N);
-  r=finish(r,vW,max(vY,0.)); if(uGhost.a>0.){ r=mix(r,uGhost.rgb,.42); outC=vec4(r,uGhost.a); } else outC=vec4(r,1.); }`;
+  r=finish(r,vW,max(vY,0.)); if(uGhost.a>0.){ r=mix(r,uGhost.rgb,uGhost.a>1.?.10:.42); outC=vec4(r,min(uGhost.a,1.)); } else outC=vec4(r,1.); }`;
 /* ------------------------------------------------ the ground, the roads, the fields and all water ------------------------------------------------ */
 export const GROUND_VERT = /* glsl */`
 uniform mat4 projectionMatrix, viewMatrix; uniform vec2 uOrg, uGu, uGv; uniform sampler2D tHeight; in vec2 aG; out vec3 vW; out float vH;
