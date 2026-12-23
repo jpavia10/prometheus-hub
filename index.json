@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-release-2-20261223-1529",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/51369046176",
+   "before": {
+    "ref": "main",
+    "commit": "2590a44bd2e39b0d1b488d2c7db92e4cd11ce511"
+   },
+   "after": {
+    "ref": "duet/release-2",
+    "commit": "9c8530974cbb10d076fdf004e247b9417d1de458"
+   },
+   "taken": "2026-12-23T15:33:39Z"
+  },
+  {
    "label": "duet-r2-garage-20261223-1519",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/51364550189",
