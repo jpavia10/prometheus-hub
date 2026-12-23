@@ -142,13 +142,10 @@
 ];
 
   function start() {
-    const grid = document.querySelector("#app section.grid"); if (!grid || !PK.ref) return;
-    PK.ref(PK.refPanel(grid, { title: "What California charges each year", sub: "Registration, smog, the vehicle license fee and the Kern add-ons for both vehicles, each from the agency's own page." }), {
-      rows: R, group: (r) => (/Kia/.test(r.vehicle) ? "Sorento Hybrid" : "MT-07"),
-      title: (r) => r.item, value: (r) => r.amount, detail: (r) => r.rule,
-      meta: (r) => [/Kia/.test(r.vehicle) ? "2025 Sorento Hybrid" : "2021 MT-07", "not second-read"], url: (r) => r.url, quote: (r) => r.quote,
-      note: "Gemini GAR-GEM-12 (2026-11-20). Not second-read yet; DMV changes some amounts each January.",
-    });
+    /* a topic of the one "Look it up" page (round 2, 22 Dec 2026), not a tab of its own */
+    if (!window.PK_REFS) return;
+    window.PK_REFS({ id: "g-fees", title: "What California charges each year", intro: "Registration, smog, the vehicle license fee and the Kern add-ons for both vehicles; the DMV changes some amounts each January",
+      rows: R, head: (r) => r.item + " · " + (/Kia/.test(r.vehicle) ? "2025 Sorento Hybrid" : "2021 MT-07"), sub: (r) => r.amount, fields: [["rule", "The rule"]], foot: "20 Nov 2026" });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

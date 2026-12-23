@@ -1,5 +1,5 @@
-/* Garage reference panels (Claude, 2026-11-19): the manuals, NHTSA's bulletins, tires and chain controls, and the mileage
-   baseline with this week's gas price, from window.GARAGE_REF (reference-data.js; Gemini 4 Neon GAR-GEM-08 to 11).
+/* Garage reference (2026-11-19): the manuals, NHTSA's bulletins, tires and chain controls, and the mileage
+   baseline with the latest gas price, from window.GARAGE_REF (reference-data.js; GAR-GEM-08 to 11).
    "Check live" asks fueleconomy.gov from the phone: it answers GAR-GEM-11's open CORS question and is kept in
    prometheus.garage.epaLive. Nothing here writes to the service or fuel logs. */
 (function () {
@@ -7,10 +7,13 @@
   const { h, store, money } = PK; const S = store("garage");
   const clean = (s) => String(s || "").replace(/\s+/g, " ").trim();
 
+  /* round 2 (22 Dec 2026): it lives, closed, at the end of Fuel and miles instead of being a tab of its own */
   function baseline(grid) {
-    const panel = h("div.glass.lit.span-12.g-base", null, h("h2", null, "Mileage baseline and gas price"),
-      h("p.sub", null, "The EPA rating for the Sorento Hybrid next to what your fill-ups say, and this week's California price for a full tank."));
-    const body = h("div"); panel.append(body); grid.append(panel);
+    const home = document.getElementById("g-base-home");
+    const panel = home ? h("details.g-more.g-base", null, h("summary", null, "Your MPG next to the EPA rating, and the price of gas"))
+      : h("div.glass.lit.span-12.g-base", null, h("h2", null, "Mileage baseline and gas price"));
+    panel.append(h("p.sub", null, "The EPA rating for the Sorento Hybrid next to what your fill-ups say, and the latest California price for a full tank."));
+    const body = h("div"); panel.append(body); (home || grid).append(panel);
     const ca = R.eia.last4.find((s) => /SCA/.test(s.series_id)), us = R.eia.last4.find((s) => /NUS/.test(s.series_id));
     const tankRow = R.specs.find((r) => /Sorento/.test(r.vehicle) && r.item === "fuel tank capacity");
     const tank = tankRow ? parseFloat(tankRow.value) : null;
@@ -55,22 +58,15 @@
   function start() {
     const grid = document.querySelector("#app section.grid"); if (!grid) return;
     baseline(grid);
-    PK.ref(PK.refPanel(grid, { title: "From the manuals", sub: "Oil, fluids, capacities, pressures and torques, each with its manual page and the manual's own line." }), {
-      rows: R.specs, group: (r) => (/Kia/.test(r.vehicle) ? "Sorento Hybrid" : "MT-07"),
-      title: (r) => r.item.charAt(0).toUpperCase() + r.item.slice(1), value: (r) => r.value,
-      meta: (r) => [/Kia/.test(r.vehicle) ? "2025 Sorento Hybrid" : "2021 MT-07", `p. ${r.page}`], url: (r) => r.url, quote: (r) => r.quote,
-      note: "Gemini GAR-GEM-08 (2026-11-19): 30 rows from Kia's and Yamaha's own owner's manuals.",
-    });
-    PK.ref(PK.refPanel(grid, { title: "Service bulletins", sub: "What Kia has told dealers about the 2025 Sorento Hybrid (NHTSA manufacturer communications). Not recalls: a dealer applies these when the symptom shows." }), {
-      rows: R.tsbs, group: (r) => (r.hybrid === "yes" ? "Hybrid system" : clean(r.component.split(",")[0]).toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())),
-      title: (r) => r.symptom, meta: (r) => [r.date, r.bulletin_no, clean(r.component).toLowerCase(), `NHTSA ${r.nhtsa_id}`], url: (r) => r.url, quote: (r) => r.quote,
-      note: `${R.tsb_total.symptom} Gemini GAR-GEM-09, 2026-11-19.`,
-    });
-    PK.ref(PK.refPanel(grid, { title: "Tires and chain controls", sub: "Factory sizes, what Caltrans R1, R2 and R3 mean on the Grapevine, and three all-weather tires that carry the snowflake mark." }), {
-      rows: R.tires, group: (r) => ({ oe: "Factory", caltrans: "Chain controls", replacement: "All-weather" }[r.kind] || r.kind),
-      title: (r) => r.subject, value: (r) => r.size || "", detail: (r) => r.details, url: (r) => r.url, quote: (r) => r.quote,
-      note: "Gemini GAR-GEM-10, 2026-11-19.",
-    });
+    /* the manuals, the bulletins and the tires are topics of the one "Look it up" page (with its search), not three more tabs */
+    const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1), veh = (r) => (/Kia/.test(r.vehicle) ? "2025 Sorento Hybrid" : "2021 MT-07");
+    const refs = (o) => (window.PK_REFS ? window.PK_REFS(o) : null);
+    refs({ id: "g-manuals", title: "From the manuals", intro: "Oil, fluids, capacities, pressures and torques, each with its manual page", rows: R.specs,
+      head: (r) => cap(r.item) + " · " + veh(r), sub: (r) => r.value, fields: [["page", "Manual page"]], foot: "19 Nov 2026" });
+    refs({ id: "g-bulletins", title: "Service bulletins", intro: "What Kia has told dealers about the 2025 Sorento Hybrid; not recalls, a dealer applies these when the symptom shows", rows: R.tsbs,
+      head: (r) => r.symptom, sub: (r) => [r.date, r.bulletin_no, clean(r.component).toLowerCase()].filter(Boolean).join(" · "), fields: [["nhtsa_id", "NHTSA id"]], foot: R.tsb_total && R.tsb_total.date ? R.tsb_total.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/, (m, y, mo, d) => `${+d} ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[+mo - 1]} ${y}`) : "" });
+    refs({ id: "g-tires", title: "Tires and chain controls", intro: "Factory sizes, what each Caltrans chain level means on the Grapevine, and all-weather tires with the snowflake mark", rows: R.tires,
+      head: (r) => r.subject + (r.size ? " · " + r.size : ""), sub: (r) => ({ oe: "Factory", caltrans: "Chain controls", replacement: "All-weather" }[r.kind] || r.kind), fields: [["details", "Details"]], foot: "19 Nov 2026" });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

@@ -784,9 +784,10 @@
     fold.className = "place-more g-ops-fold";
     fold.innerHTML = '<summary><b>Cold mornings and your parts list</b><span>Tire pressure on a frosty morning; the parts, fluids and torques you keep</span></summary>';
     fold.appendChild(sec);
-    app.appendChild(fold);
+    var home = document.getElementById("g-ops-home"); (home || app).appendChild(fold);   // round 2: at the end of What's due, not under every tab
 
     function calcPsi() {
+      if (sec.querySelector("#gp-cold").value === "" || sec.querySelector("#gp-warm").value === "") { sec.querySelector("#gp-out").textContent = "Put in where you fill up and tonight's low to see the morning pressure."; return; }
       var spec = +(sec.querySelector("#gp-spec").value) || 35;
       var warm = +(sec.querySelector("#gp-warm").value) || 68;
       var cold = +(sec.querySelector("#gp-cold").value) || 24;
@@ -802,12 +803,12 @@
 
     function render() {
       var parts = getParts();
-      sec.innerHTML = '<h2>Tire pressure on a cold morning</h2>' +
+      sec.innerHTML = '<h3 class="g-subhead">Tire pressure on a cold morning</h3>' +
         '<p class="stat-s">Tires lose about 1 PSI for every 10°F colder. Put in where you fill up and tomorrow morning\'s low.</p>' +
         '<div class="form" style="margin-top:8px">' +
           '<label class="f">Door sticker (PSI)<input id="gp-spec" type="number" step="1" value="35"></label>' +
-          '<label class="f">Where you fill up (°F)<input id="gp-warm" type="number" step="1" value="68"></label>' +
-          '<label class="f">Overnight low (°F)<input id="gp-cold" type="number" step="1" value="24"></label>' +
+          '<label class="f">Where you fill up (°F)<input id="gp-warm" type="number" inputmode="numeric" step="1"></label>' +
+          '<label class="f">Overnight low (°F)<input id="gp-cold" type="number" inputmode="numeric" step="1"></label>' +
         '</div>' +
         '<div id="gp-out" class="stat-s" style="margin:8px 0 12px"></div>' +
         '<h3 class="subhead">Parts, fluids and torques</h3><p class="stat-s">Check a number against your manual before you use it. Add your own below.</p>' +
@@ -818,9 +819,9 @@
         '</div>' +
         '<form class="form" id="gp-form" style="margin-top:10px">' +
           '<label class="f">Bay<select name="v"><option value="sorento">Sorento HEV</option><option value="mt07">Yamaha MT-07</option></select></label>' +
-          '<label class="f">Part / Fastener<input name="item" required placeholder="e.g. Cabin filter OEM #"></label>' +
-          '<label class="f wide">Part # / Torque Spec<input name="spec" required placeholder="e.g. 97133-L1000 · swap every 16k mi"></label>' +
-          '<button class="btn quiet small" type="submit">Save Spec</button>' +
+          '<label class="f">Part or fastener<input name="item" required></label>' +
+          '<label class="f wide">Part number or torque<input name="spec" required></label>' +
+          '<button class="btn quiet" type="submit">Save it</button>' +
         '</form>';
 
       ["gp-spec", "gp-warm", "gp-cold"].forEach(function (id) {
