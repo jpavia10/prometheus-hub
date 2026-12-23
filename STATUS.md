@@ -1,11 +1,13 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): what the town makes is carried to the stores by the people who made it and counts on arrival, and each warehouse shows its real stock, a hundred to a stack. Not tried on a real phone.
+
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the healer's house has beds. Wounded soldiers walk in or are carried in by idle ones, mend, and go back to their posts; tested by touch and in the unit tests. There is no healer unit yet.
 
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): walls have four grades and palisades three, a stretch at a time, and other pieces stop at as many levels as they need. Building, trades and battle use recorded sounds. Measured in the page; nobody has listened on a phone yet.
 
-> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): whatever is built, changed or taken down is carried by people and carts, piece by piece, and nothing stands at once, walls and fields included. Wood is timber, beams and planks; prices follow what the models show. Goods add up at every tick in the tests, and FORT-1 watches a house and a wall being fetched and built. What the town makes is not carried yet. Not tried on a real phone.
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): whatever is built, changed or taken down is carried by people and carts, piece by piece, and nothing stands at once, walls and fields included. Wood is timber, beams and planks; prices follow what the models show. Goods add up at every tick in the tests, and FORT-1 watches a house and a wall being fetched and built. Not tried on a real phone.
 
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md) has music: 17 recorded pieces from the free game 0 A.D., chosen by the hour, the season and the raids, with separate switches and volumes for music and sounds. Measured in every state by touch at phone size; nobody has listened to it on a phone yet. Placing a keep no longer stops the picture.
 

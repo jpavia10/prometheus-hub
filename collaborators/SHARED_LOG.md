@@ -1,3 +1,9 @@
+## [2026-12-23] Claude · The Fort: what the town makes is carried too, and the stores show what is in them
+
+The last two of the four Joseph approved ("1 through 4 approved"). What a lumber camp, a quarry, a field or a workshop makes lies where it was made until its own people have carried it to the nearest store, and it counts when it is set down; a store close by is worth having. `Realm.places()` keeps the piles, `Haul.staff()` the carriers; a raid, a save or a demolished camp loses none of it. In front of each warehouse stands its share of all he has, a hundred to a stack and the odd ones singly; before the first warehouse it stands beside the settlers' wagons. Logs are sawn into beams and planks as time goes by, more of them with a lumber camp. Coins still arrive by themselves.
+
+Not yet: a sawmill of its own, a granary that shows its grain.
+
 ## [2026-12-23] Claude · The Fort: the healer's house works
 
 "I want thr healer to function. I want to be able to garrison injured troops in order to heal them" · "Idle troops should automatically transport injured troops to a healer" (Joseph). `js/ward.js`: three beds at first, six and ten when it is upgraded. A hurt soldier who can walk goes in by himself; one who can't is carried on a litter by two idle soldiers, once no enemy is near; everyone goes back to where he stood. He can choose soldiers and tap the house, or press Bring in the wounded on its card, which shows who is in which bed and for how long. An order takes a man out again. Nobody in bed can be struck; the dead stay dead. Without a healer, rest mends a man to three fifths and no further.
