@@ -25,6 +25,21 @@
   /* a point of the sketch (x -1..1, y -0.62..0.62) on the painted sheet */
   function onSheet(q, x, y) { const u = clamp((x + 1.06) / 2.12, 0, 1), v = clamp((y + 0.66) / 1.32, 0, 1), top = [q[0][0] + (q[1][0] - q[0][0]) * u, q[0][1] + (q[1][1] - q[0][1]) * u], bot = [q[3][0] + (q[2][0] - q[3][0]) * u, q[3][1] + (q[2][1] - q[3][1]) * u]; return [top[0] + (bot[0] - top[0]) * v, top[1] + (bot[1] - top[1]) * v]; }
   const len = (pts) => { let L = 0; for (let k = 1; k < pts.length; k++) L += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); return L; };
+  /* the sketch's space (x -1.06..1.06, y -0.66..0.66) onto the painted sheet as one transform, from its top left, top right and bottom left */
+  function affine(q) { const a = (q[1][0] - q[0][0]) / 2.12, b = (q[1][1] - q[0][1]) / 2.12, c = (q[3][0] - q[0][0]) / 1.32, d = (q[3][1] - q[0][1]) / 1.32, e = q[0][0] + 1.06 * a + 0.66 * c, f = q[0][1] + 1.06 * b + 0.66 * d;
+    return { a, b, c, d, e, f, s: Math.sqrt(Math.abs(a * d - b * c)) || 1, map: (x, y) => [a * x + c * y + e, b * x + d * y + f] }; }
+  /* the finished sketch, drawn once (with its glow) at the sheet's size on screen and kept until the drawing or that size changes */
+  const PIC = { key: "", cv: null };
+  function sketchPic(dw, title, q, S, k) {
+    if (typeof document === "undefined") return null;
+    const dpr = S.dpr || 1, W2 = Math.max(64, Math.round((Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) * dpr) / 16) * 16), H2 = Math.max(40, Math.round((Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1]) * dpr) / 16) * 16), key = `${title}|${W2}|${H2}|${Math.round(k * 100)}`;
+    if (PIC.key === key && PIC.cv) return PIC.cv;
+    const cv = PIC.cv || document.createElement("canvas"); cv.width = W2; cv.height = H2; const c = cv.getContext("2d"); if (!c) return null;
+    const sx = W2 / 2.12, sy = H2 / 1.32, unit = Math.sqrt(sx * sy); c.setTransform(sx, 0, 0, sy, 1.06 * sx, 0.66 * sy); c.lineCap = "round"; c.lineJoin = "round"; c.shadowColor = "#7fe4ff"; c.shadowBlur = 6 * dpr;
+    for (const p of dw.P) { c.strokeStyle = p.tone ? "rgba(150,220,255,0.55)" : "rgba(190,245,255,0.9)"; c.lineWidth = (Math.max(1, (p.w || 1.2) * k * 1.6) * dpr) / unit; c.setLineDash(p.dash ? [(4 * dpr) / unit, (4 * dpr) / unit] : []);
+      c.beginPath(); p.pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); }
+    PIC.key = key; PIC.cv = cv; return cv;
+  }
 
   let covers = [], coverAt = -9;
   function covered(S, x, y, w, ht) {
@@ -58,17 +73,24 @@
         if (!dw.L) { dw.L = dw.P.map((p) => len(p.pts)); dw.total = dw.L.reduce((a, b) => a + b, 0) || 1; }
         g.save(); g.globalAlpha = 0.62 * S.fade; g.fillStyle = "#06121c"; g.beginPath(); q.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.fill(); g.restore();
         const age = S.still ? 99 : (Date.now() - (X.since || 0)) / 1000, e = 1 - Math.pow(1 - Math.min(1, age / 2.6), 2.2), drawn = dw.total * e;
-        g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round"; g.lineJoin = "round"; g.shadowColor = "#7fe4ff"; g.shadowBlur = 6;
-        let acc = 0, tip = null;
-        for (let pi = 0; pi < dw.P.length; pi++) {
-          const p = dw.P[pi], L = dw.L[pi]; if (acc >= drawn) break; const take = Math.min(1, (drawn - acc) / (L || 1)); acc += L;
-          g.strokeStyle = p.tone ? `rgba(150,220,255,${0.55 * S.fade})` : `rgba(190,245,255,${0.9 * S.fade})`; g.lineWidth = Math.max(1, (p.w || 1.2) * k * 1.6); if (p.dash) g.setLineDash([4, 4]); else g.setLineDash([]);
-          g.beginPath(); let left = take * L; const pts = p.pts; let a = onSheet(q, pts[0][0], pts[0][1]); g.moveTo(a[0], a[1]);
-          for (let k2 = 1; k2 < pts.length && left > 0; k2++) { const seg = Math.hypot(pts[k2][0] - pts[k2 - 1][0], pts[k2][1] - pts[k2 - 1][1]), f = Math.min(1, left / (seg || 1)), x = pts[k2 - 1][0] + (pts[k2][0] - pts[k2 - 1][0]) * f, y = pts[k2 - 1][1] + (pts[k2][1] - pts[k2 - 1][1]) * f, b = onSheet(q, x, y); g.lineTo(b[0], b[1]); left -= seg; tip = b; }
-          g.stroke();
+        /* Speed (23 Dec 2026, round 2): the sketch is laid on the sheet with one transform, not point by point; while the pen draws it,
+           a wide faint stroke stands in for the blur (a canvas blur on every line, every frame, was most of the page's work at open);
+           once it is drawn, it is kept as one picture and laid on the sheet each frame. */
+        const A2 = affine(q), lw = (p) => Math.max(1, (p.w || 1.2) * k * 1.6);
+        if (e >= 1) { const c = sketchPic(dw, X.it.t, q, S, k); if (c) { g.save(); g.globalAlpha = S.fade; g.globalCompositeOperation = "lighter"; const ux = [(q[1][0] - q[0][0]) / c.width, (q[1][1] - q[0][1]) / c.width], vy = [(q[3][0] - q[0][0]) / c.height, (q[3][1] - q[0][1]) / c.height]; g.transform(ux[0], ux[1], vy[0], vy[1], q[0][0], q[0][1]); g.drawImage(c, 0, 0); g.restore(); } }
+        else {
+          let acc = 0, tip = null; g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round"; g.lineJoin = "round"; g.transform(A2.a, A2.b, A2.c, A2.d, A2.e, A2.f);
+          for (let pi = 0; pi < dw.P.length; pi++) {
+            const p = dw.P[pi], L = dw.L[pi]; if (acc >= drawn) break; let left = Math.min(1, (drawn - acc) / (L || 1)) * L; acc += L;
+            const pts = p.pts; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+            for (let k2 = 1; k2 < pts.length && left > 0; k2++) { const seg = Math.hypot(pts[k2][0] - pts[k2 - 1][0], pts[k2][1] - pts[k2 - 1][1]), f = Math.min(1, left / (seg || 1)), x = pts[k2 - 1][0] + (pts[k2][0] - pts[k2 - 1][0]) * f, y = pts[k2 - 1][1] + (pts[k2][1] - pts[k2 - 1][1]) * f; g.lineTo(x, y); left -= seg; tip = [x, y]; }
+            g.setLineDash(p.dash ? [4 / A2.s, 4 / A2.s] : []);
+            if (!p.tone) { g.strokeStyle = `rgba(127,228,255,${0.16 * S.fade})`; g.lineWidth = (lw(p) * 3.4) / A2.s; g.stroke(); }
+            g.strokeStyle = p.tone ? `rgba(150,220,255,${0.55 * S.fade})` : `rgba(190,245,255,${0.9 * S.fade})`; g.lineWidth = lw(p) / A2.s; g.stroke();
+          }
+          g.restore();
+          if (tip) { const T2 = A2.map(tip[0], tip[1]); g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(T2[0], T2[1], 0, T2[0], T2[1], 10); gr.addColorStop(0, `rgba(255,255,255,${0.95 * S.fade})`); gr.addColorStop(1, "rgba(160,230,255,0)"); g.fillStyle = gr; g.fillRect(T2[0] - 10, T2[1] - 10, 20, 20); g.restore(); }
         }
-        g.restore();
-        if (tip && e < 1) { g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(tip[0], tip[1], 0, tip[0], tip[1], 10); gr.addColorStop(0, `rgba(255,255,255,${0.95 * S.fade})`); gr.addColorStop(1, "rgba(160,230,255,0)"); g.fillStyle = gr; g.fillRect(tip[0] - 10, tip[1] - 10, 20, 20); g.restore(); }
         /* its name and place, over the sheet */
         const top = [(q[0][0] + q[1][0]) / 2, Math.min(q[0][1], q[1][1])];
         pill(g, S, top[0], top[1] - 36, `${String(X.i + 1).padStart(2, "0")} of ${X.T.length} · ${X.it.t}`, X.it.project ? "#ffd9a0" : "#cdf3ff");
@@ -105,18 +127,20 @@
   /* ---------- the next thing ---------- */
   const fresh = () => { const m = F.said && F.said(); return m && Date.now() - m.at < 45000 ? m : null; };
   function now() {
-    const X = read(), it = X.it, m = fresh(), undo = m ? { label: "Undo", go: () => m.undo() } : null;
-    if (!it) return { kicker: "The workshop", title: "Nothing on the drafting table yet", sub: m ? m.text : "Tag an idea as an invention in Athenaeum and it lands on the wall here, or start a build from scratch.", action: "Start from scratch", go: () => openSheet("input[name=title]"), also: undo || { label: "Athenaeum", go: () => { location.href = "../athenaeum/"; } } };
+    /* Round 2 (23 Dec 2026): what just changed, and its Undo, are said once, on the build sheet under this card; the card says where
+       things stand ("Saved" in its kicker) and carries the one next move. */
+    const X = read(), it = X.it, m = fresh();
+    if (!it) return { kicker: "The workshop", title: "Nothing on the drafting table yet", sub: "Tag an idea as an invention in Athenaeum and it lands on the wall here, or start a build from scratch.", action: "Start from scratch", go: () => openSheet("input[name=title]", true), also: { label: "Athenaeum", go: () => { location.href = "../athenaeum/"; } } };
     if (it.project) {
       const p = it.project, parts = p.parts || [], have = parts.filter((x) => x.have).length, last = p.stage >= F.STAGES.length - 1;
-      const sub = m ? m.text : [p.next ? `Next: ${p.next}` : "No next step written yet.", parts.length ? `${have} of ${parts.length} parts in hand` : null].filter(Boolean).join(" · ");
+      const sub = [last ? "Built." : p.next ? `Next: ${p.next}` : "No next step written yet.", parts.length ? `${have} of ${parts.length} parts in hand` : null].filter(Boolean).join(" · ");
       return { kicker: `${m ? "Saved · " : "On the bench · "}${F.STAGES[p.stage]}`, title: it.t, sub, progress: p.stage / (F.STAGES.length - 1),
-        action: p.next ? "Step done" : "Write the next step",
-        go: () => { if (p.next) F.doneNext(p.id); openSheet("input[name=next]", true); },
-        also: undo || (last ? { label: "The build sheet", go: () => openSheet() } : { label: `On to ${F.STAGES[p.stage + 1]}`, go: () => F.step(p.id, 1) }) };
+        action: p.next ? "Step done" : last ? "The build sheet" : "Write the next step",
+        go: () => { if (p.next) F.doneNext(p.id); openSheet(last && !p.next ? null : "input[name=next]", !last || !!p.next); },
+        also: X.T.length > 1 ? { label: "Next drawing", go: () => { F.focus(X.i + 1, true); PL.refresh(); } } : null };
     }
     const i = it.idea, body = /^Example note\b/.test(String(i.body || "")) ? "" : String(i.body || "");
-    return { kicker: `On the drafting table · ${String(X.i + 1).padStart(2, "0")} of ${X.T.length}`, title: it.t, sub: m ? m.text : [String(i.buildState || "concept"), body ? body.slice(0, 140) + (body.length > 140 ? "…" : "") : null].filter(Boolean).join(" · "), action: "Start the build", go: () => { if (F.start(i.id)) openSheet("input[name=next]"); }, also: undo || { label: "Next drawing", go: () => { F.focus(X.i + 1, true); PL.refresh(); } } };
+    return { kicker: `On the drafting table · ${String(X.i + 1).padStart(2, "0")} of ${X.T.length}`, title: it.t, sub: [String(i.buildState || "concept"), body ? body.slice(0, 140) + (body.length > 140 ? "…" : "") : null].filter(Boolean).join(" · "), action: "Start the build", go: () => { const f = SH && SH.querySelector("input[name=next]"); if (F.start(i.id, f ? f.value : "")) openSheet("input[name=next]"); }, also: X.T.length > 1 ? { label: "Next drawing", go: () => { F.focus(X.i + 1, true); PL.refresh(); } } : null };
   }
 
   /* ---------- the shelves ---------- */
@@ -188,8 +212,8 @@
     const nextIn = h("input", { name: "next", maxlength: "160", autocomplete: "off", value: "", placeholder: "What moves it forward", "aria-label": "The next step" });
     const nextBox = p.next
       ? h("div.f-next", null, kf("Next step"), h("p.f-next-v", null, p.next),
-          h("div.f-acts", null, h("button.f-go", { type: "button", onclick: () => { F.doneNext(p.id); openSheet("input[name=next]", true); } }, "Done"),
-            h("button.f-ghost", { type: "button", onclick: (e) => { const box = e.target.closest(".f-next"); box.replaceWith(nextForm(p.next)); const f = SH.querySelector("input[name=next]"); if (f) f.focus(); } }, "Change it")))
+          h("div.f-acts", null, h("button.f-ghost", { type: "button", onclick: (e) => { const box = e.target.closest(".f-next"); box.replaceWith(nextForm(p.next)); const f = SH.querySelector("input[name=next]"); if (f) f.focus(); } }, "Change it"),
+            h("span.f-hint", null, "Done? The gold button above marks it.")))
       : nextForm("");
     function nextForm(v) { nextIn.value = v; return h("form.f-row.f-next", { onsubmit: (e) => { e.preventDefault(); if (!nextIn.value.trim()) return PK.need ? PK.need(nextIn, "Write the next step first") : nextIn.focus(); F.setNext(p.id, nextIn.value); } }, h("label.f-field", null, kf(p.next ? "Change the next step" : "The next step"), nextIn), h("button.f-go", { type: "submit" }, "Save")); }
     const pn = h("input", { name: "part", maxlength: "80", autocomplete: "off", placeholder: "A part or material", "aria-label": "Part or material" });
@@ -206,13 +230,13 @@
       nextBox,
       h("div.f-parts-box", null, kf(parts.length ? `Parts · ${have} of ${parts.length} in hand${tot ? " · " + F.usd(tot) : ""}` : "Parts"), partList, partForm),
       last ? h("p.f-built", null, "Built. It stays on the bench as a record of how it was made.") : h("button.f-stage-go", { type: "button", onclick: () => F.step(p.id, 1) }, `${F.STAGES[p.stage]} done: on to ${F.STAGES[p.stage + 1]}`),
-      more("More: the log, the design journal, Forge", [
+      more("More: what happened, the design journal, back a stage", [
         lg.length ? h("div.f-note", null, kf("What happened"), h("ul.f-log", null, ...lg.map((r) => h("li", null, h("span.f-when", null, r.date || ""), " ", r.text)))) : null,
         h("div.f-links", null,
           p.stage > 0 ? h("button.f-link", { type: "button", onclick: () => F.step(p.id, -1) }, `Back to ${F.STAGES[p.stage - 1]}`) : null,
           h("a.f-link", { href: "design/?project=" + encodeURIComponent(p.id) }, "The design journal"),
           p.ideaId ? h("a.f-link", { href: `../athenaeum/#idea/${encodeURIComponent(p.ideaId)}` }, "The idea in Athenaeum") : null,
-          h("button.f-link", { type: "button", onclick: () => { const b = document.querySelector(`[data-project-id="${p.id}"] [data-action="send-forge"]`); if (b) b.click(); } }, "Send to Forge"),
+          h("button.f-link", { type: "button", onclick: () => { const b = document.querySelector(`[data-project-id="${p.id}"] [data-action="send-forge"]`); if (b) b.click(); } }, "Put it on the team's work board"),
           h("button.f-link", { type: "button", onclick: () => F.shelve(p.id) }, "Take it off the bench")),
         scratch(),
       ]),

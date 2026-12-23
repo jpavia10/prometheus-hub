@@ -8,20 +8,33 @@
   const { $, h, day, toast, need, store, download, pickFile } = PK;
   const S = store("foundry"), app = $("#app"), STAGES = ["Drawing board", "Research", "Design", "Prototype", "Test", "Built"];
   const usd = (n) => "$" + (Math.round(n * 100) / 100).toLocaleString("en-US");
-  const ideas = () => { let l = []; try { l = JSON.parse(localStorage.getItem("prometheus.athenaeum.ideas") || "[]"); } catch (e) { l = []; } if (!l.length) l = window.ATHENAEUM_IDEAS || []; return l.filter((i) => !i.archived && (i.tags || []).some((t) => /invent/i.test(t))); };
+  /* Speed (23 Dec 2026, round 2): the room and the table read FOUNDRY.data() on every frame, and each read parsed Athenaeum's whole
+     list and every build again. The inventions are read once until something is saved (pk:store), another tab changes them (storage)
+     or the page comes back; data() is rebuilt only when that or the builds themselves change. */
+  let ver = 0; const bump = () => { ver++; };
+  if (typeof addEventListener === "function") { addEventListener("pk:store", bump); addEventListener("storage", bump); addEventListener("pageshow", bump); }
+  if (typeof document !== "undefined" && document.addEventListener) document.addEventListener("visibilitychange", bump);
+  let ideasMemo = null, ideasVer = -1;
+  const ideas = () => { if (ideasMemo && ideasVer === ver) return ideasMemo; let l = []; try { l = JSON.parse(localStorage.getItem("prometheus.athenaeum.ideas") || "[]"); } catch (e) { l = []; } if (!l.length) l = window.ATHENAEUM_IDEAS || []; ideasVer = ver; return (ideasMemo = l.filter((i) => !i.archived && (i.tags || []).some((t) => /invent/i.test(t)))); };
   const projects = () => S.list("projects");
   const cost = (p) => (p.parts || []).reduce((s, x) => s + (+x.cost || 0), 0);
   const BUILD_STATES = (typeof window !== "undefined" && window.FOUNDRY_BUILD_STATES) || (typeof globalThis !== "undefined" && globalThis.FOUNDRY_BUILD_STATES) || [];
   const stateFor = (i) => BUILD_STATES.find((r) => (i.id && r.id === i.id) || r.title === i.title || (r.altTitle && r.altTitle === i.title)) || null;
   /* the drafting table (2026-11-24 revamp): builds first, then the drawing board in its own order; one of them is on the table */
   let focusIx = 0, focusAt = Date.now();
-  const table = () => { const D = window.FOUNDRY.data(); return [...D.projects.slice().sort((a, b) => b.stage - a.stage).map((p) => ({ t: p.title, s: p.stage, next: p.next, project: p })), ...D.board.map((i) => ({ t: i.title, s: 0, idea: i }))]; };
+  /* Round 2 (23 Dec 2026): every invention keeps one drawing number. The table runs in that order: each invention from Athenaeum in its
+     own place, as its build once one is started (so a build started from drawing 02 is still drawing 02), then the builds started
+     from scratch. Before, builds were moved to the front and renumbered (02 became DWG-01). */
+  const table = () => window.FOUNDRY.data().sheets;
   /* 2026-12-17 (task-level probe): the drawing a person put on the table stays there after a reload, kept by its idea's id for this
      tab's session only: looking writes nothing to the device (FOUNDRY-2) */
   const TABLE_KEY = "prometheus.foundry.onTable";
   const seen = { get: () => { try { return sessionStorage.getItem(TABLE_KEY); } catch (_) { return null; } }, set: (v) => { try { if (v) sessionStorage.setItem(TABLE_KEY, v); else sessionStorage.removeItem(TABLE_KEY); } catch (_) { /* private mode */ } } };
   let restored = false;
-  const restore = () => { if (restored) return; restored = true; const want = seen.get(); if (!want) return; const k = table().findIndex((x) => (x.idea && x.idea.id === want) || (x.project && "p:" + x.project.id === want)); if (k >= 0) focusIx = k; };   /* a build on the table is kept too, as "p:" + its id */
+  const restore = () => { if (restored) return; restored = true; const want = seen.get(), T = table();
+    const k = want ? T.findIndex((x) => (x.idea && x.idea.id === want) || (x.project && "p:" + x.project.id === want)) : -1; if (k >= 0) { focusIx = k; return; }
+    /* nothing chosen in this tab yet: the build furthest along (and not yet built) is on the table, your own work first */
+    let best = -1; T.forEach((x, j) => { if (x.project && x.project.stage < STAGES.length - 1 && (best < 0 || x.project.stage > T[best].project.stage)) best = j; }); if (best >= 0) focusIx = best; };   /* a build on the table is kept too, as "p:" + its id */
   const focus = (i, user) => { if (i == null) { restore(); return focusIx; } restore(); const n = table().length || 1; focusIx = ((i % n) + n) % n; focusAt = Date.now(); if (user) { const it = table()[focusIx]; seen.set(it && it.idea ? it.idea.id : it && it.project ? "p:" + it.project.id : null); paintTable(); } if (typeof Event === "function" && typeof dispatchEvent === "function") dispatchEvent(new Event("pk:store")); return focusIx; };
   /* The second room (22 Dec 2026): every change made on the build sheet under the gold button goes through edit(), which keeps the
      record as it was, writes the change, says in words what changed and offers an Undo that puts the record back exactly. The room
@@ -51,14 +64,27 @@
     dropPart: (id, k) => { const p = byId(id), x = p && (p.parts || [])[k]; if (!x) return null; return edit(id, { parts: p.parts.filter((_, j) => j !== k) }, `Took ${x.name} off the parts`); },
     /* a build that is not on the wall: its name and, if you know it, the first step (the room's "Start from scratch") */
     fresh: (title, next) => { const t = String(title || "").trim().slice(0, 120), n = String(next || "").trim().slice(0, 160); if (!t) return null; const p = S.add("projects", { title: t, ideaId: null, stage: 0, next: n, parts: [], started: day(), log: [{ date: day(), text: "Started" }] }); if (window.PB && PB.events) PB.events.publish({ type: "build.started", pillar: "foundry", ref: p.id, title: p.title }); remember(`Started: ${t} is on the bench`, () => shelve(p, false, true), p.id); paint(); const ix = table().findIndex((x) => x.project && x.project.id === p.id); if (ix >= 0) focus(ix, true); else poke(); return p; },
-    data: () => { const P = projects(), started = new Set(P.map((p) => p.ideaId).filter(Boolean)); return { STAGES, projects: P, board: ideas().filter((i) => !started.has(i.id)).map((i) => { const st = stateFor(i); return { ...i, buildState: st ? st.state : "concept", buildEvidence: st ? st.evidence : "" }; }), ideas: ideas(), cost: P.reduce((s, p) => s + cost(p), 0) }; } };
+    data: () => {
+      let raw = null; try { raw = localStorage.getItem("prometheus.foundry.projects"); } catch (_) { raw = null; }
+      if (dataMemo && dataVer === ver && dataRaw === raw) return dataMemo;
+      const P = projects(), all = ideas(), started = new Set(P.map((p) => p.ideaId).filter(Boolean)), have = new Set(all.map((i) => i.id));
+      const board = all.filter((i) => !started.has(i.id)).map((i) => { const st = stateFor(i); return { ...i, buildState: st ? st.state : "concept", buildEvidence: st ? st.evidence : "" }; });
+      const boardBy = new Map(board.map((i) => [i.id, i])), buildBy = new Map(), extra = [];
+      for (const p of P) { if (p.ideaId && have.has(p.ideaId) && !buildBy.has(p.ideaId)) buildBy.set(p.ideaId, p); else extra.push(p); }
+      const asBuild = (p) => ({ t: p.title, s: p.stage, next: p.next, project: p });
+      const sheets = [...all.map((i) => (buildBy.has(i.id) ? asBuild(buildBy.get(i.id)) : boardBy.has(i.id) ? { t: i.title, s: 0, idea: boardBy.get(i.id) } : null)).filter(Boolean), ...extra.map(asBuild)];
+      dataVer = ver; dataRaw = raw;
+      return (dataMemo = { STAGES, projects: P, board, sheets, ideas: all, cost: P.reduce((s, p) => s + cost(p), 0) });
+    },
+    /* the drawing number of a build or an idea (1-based), the same on the table, the sheet, the painting and the wall */
+    number: (rec) => { const T = table(); const k = T.findIndex((x) => (rec.ideaId === undefined ? x.idea && x.idea.id === rec.id : x.project && x.project.id === rec.id)); return k + 1; } };
+  let dataMemo = null, dataVer = -1, dataRaw = null;
   app.innerHTML = `
     <section class="table-wrap"><div class="glass table-panel"><div id="y-table"></div></div></section>
     <section class="grid">
-      <div class="glass span-12"><h2>Where things stand</h2><div id="y-plate"></div></div>
       <div class="glass span-12"><h2>On the bench</h2><div id="y-bench"></div></div>
-      <div class="glass span-12"><h2>The wall</h2><p class="sub">Every idea you tagged as an invention in Athenaeum, as a drawing on the wall. Put one on the table to see it drawn; starting a build keeps the idea as it is and links back to it.</p><div id="y-board"></div></div>
-      <div class="glass span-12"><h2>Start from scratch</h2>
+      <div class="glass span-12"><h2>The wall</h2><p class="sub">Every idea you tagged as an invention in Athenaeum, as a drawing on the wall. Put one on the table to see it drawn; starting a build keeps the idea as it is and links back to it.</p><div id="y-board"></div>
+        <h3 class="y-scratch-h">Start from scratch</h3>
         <form class="form" id="y-form"><label class="f wide">What it is<input name="title" required maxlength="120"></label>
           <label class="f wide">The first next step<input name="next" maxlength="160" placeholder="The one thing that moves it forward"></label><button class="btn" type="submit">Start the build</button></form></div>
     </section>`;
@@ -177,7 +203,7 @@
     const box = $("#y-table"); if (!box) return; restore(); const T = table(), ix = Math.min(focusIx, Math.max(0, T.length - 1)), it = T[ix];
     if (!it) { box.replaceChildren(h("h2", null, "On the drafting table"), h("p.empty", null, "No ideas tagged invention in Athenaeum yet.")); return; }
     const kind = window.FOUNDRY_DWG ? FOUNDRY_DWG.forTitle(it.t) : null, n = ix + 1;
-    const chips = h("div.dwg-strip", { role: "tablist", "aria-label": "Drawings" }, ...T.map((x, j) => h("button.dwg-chip" + (j === ix ? ".on" : "") + (x.project ? ".built" : ""), { type: "button", role: "tab", "aria-selected": String(j === ix), title: x.t, onclick: () => focus(j, true) }, String(j + 1).padStart(2, "0"))));
+    const chips = h("div.dwg-strip", { role: "group", "aria-label": "Drawings" }, ...T.map((x, j) => h("button.dwg-chip" + (j === ix ? ".on" : "") + (x.project ? ".built" : ""), { type: "button", "aria-pressed": String(j === ix), "aria-label": `Drawing ${j + 1}: ${x.t}`, title: x.t, onclick: () => focus(j, true) }, String(j + 1).padStart(2, "0"))));
     const nav = h("div.table-nav", null, h("button.btn.quiet.small", { type: "button", "aria-label": "Previous drawing", onclick: () => focus(ix - 1, true) }, "‹"), h("span.table-of", null, `${n} of ${T.length}`), h("button.btn.quiet.small", { type: "button", "aria-label": "Next drawing", onclick: () => focus(ix + 1, true) }, "›"));
     const i = it.idea, p = it.project;
     box.replaceChildren(
@@ -195,25 +221,14 @@
   }
   function paint() {
     const D = window.FOUNDRY.data();
-    const shipped = D.projects.filter((p) => p.stage >= STAGES.length - 1).length;
-    const inProgress = D.projects.length - shipped;
-    const stageCount = (ix) => D.projects.filter((p) => p.stage === ix).length;
-    $("#y-plate").replaceChildren(
-      h("div.plate", null,
-        h("div.plate-cell", null, h("span.plate-v", null, String(shipped)), h("span.plate-k", null, "Shipped")),
-        h("div.plate-cell", null, h("span.plate-v", null, String(inProgress)), h("span.plate-k", null, "In progress")),
-        h("div.plate-cell hot", null, h("span.plate-v", null, String(D.board.length)), h("span.plate-k", null, "Ideas on the wall"))),
-      h("div.ruler", { "aria-hidden": "true" },
-        h("span.ruler-tick on", null, h("b", null, String(D.board.length)), "Concept"),
-        ...STAGES.map((s, ix) => h("span.ruler-tick" + (stageCount(ix) ? " on" : ""), null, h("b", null, String(stageCount(ix))), s))),
-      h("p.plate-note", null, "Nothing is called built until it is. An idea leaves the wall only when you start its build."));
     paintTable();
-    $("#y-bench").replaceChildren(...(D.projects.length ? D.projects.sort((a, b) => b.stage - a.stage).map(card) : [h("div.bench-clear", null, h("span.bench-stamp", null, "Bench clear"), h("p", null, "Nothing on the bench right now. Start a build from the wall and it lands here with its next step, its parts and what they cost."))]));
+    $("#y-bench").replaceChildren(...(D.projects.length ? D.projects.slice().sort((a, b) => b.stage - a.stage).map(card) : [h("div.bench-clear", null, h("span.bench-stamp", null, "Bench clear"), h("p", null, "Nothing on the bench right now. Start a build from the wall and it lands here with its next step, its parts and what they cost."))]));
     if (!D.board.length) {
       $("#y-board").replaceChildren(h("p.empty", null, D.ideas.length ? "Every invention is on the bench." : "No ideas tagged invention in Athenaeum yet."));
     } else {
       const groups = new Map();
-      D.board.forEach((i, ix) => { const t = themeFor(i); if (!groups.has(t)) groups.set(t, []); groups.get(t).push({ i, n: D.projects.length + ix + 1 }); });
+      const num = new Map(D.sheets.map((x, j) => [x.idea ? x.idea.id : null, j + 1]));
+      D.board.forEach((i) => { const t = themeFor(i); if (!groups.has(t)) groups.set(t, []); groups.get(t).push({ i, n: num.get(i.id) || 0 }); });
       const nodes = [];
       for (const [name, items] of groups) {
         nodes.push(h("div.wall-group", null, h("span.wall-group-name", null, name), h("span.wall-group-n", null, items.length + (items.length === 1 ? " sheet" : " sheets"))));
