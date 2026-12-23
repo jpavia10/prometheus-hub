@@ -15,7 +15,7 @@ with sync_playwright() as p:
         pg.goto(base,wait_until="load")
         pg.evaluate("""()=>{localStorage.setItem('prometheus.apollo.meals',JSON.stringify([{id:'legacy',date:'2026-12-14',items:['Old synthetic meal'],totals:{kcal:120,p:10}},{id:'plan',date:'2026-12-14',kind:'planned',totals:{kcal:900}}]));localStorage.setItem('prometheus.apollo.days',JSON.stringify({'2026-12-14':{calories:120,sleep:8}}));}""")
         pg.reload(wait_until="load")
-        pg.locator("#t-data").click()
+        pg.locator("#t-data").click();pg.evaluate("document.querySelector('#fd-date').closest('details').open=true")
         pg.locator("#fd-date").fill("2026-12-14")
         before=pg.evaluate("localStorage.getItem('prometheus.apollo.days')")
         original=pg.evaluate("localStorage.getItem('prometheus.apollo.meals')")
@@ -39,7 +39,7 @@ with sync_playwright() as p:
         pg.get_by_role("button",name="Confirm actual meal").click()
         assert pg.evaluate("JSON.parse(localStorage.getItem('prometheus.apollo.meals')).length")==3
         pg.get_by_role("button",name="Clear",exact=True).click()
-        pg.reload(wait_until="load");pg.locator("#t-data").click();pg.locator("#fd-date").fill("2026-12-14")
+        pg.reload(wait_until="load");pg.locator("#t-data").click();pg.evaluate("document.querySelector('#fd-date').closest('details').open=true");pg.locator("#fd-date").fill("2026-12-14")
         assert "1 confirmed meals" in pg.locator("#fd-saved").inner_text()
         assert "Unknown" in pg.locator("#fd-history").inner_text()
         pg.locator("#fd-history").scroll_into_view_if_needed()

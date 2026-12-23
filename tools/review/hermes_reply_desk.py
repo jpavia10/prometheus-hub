@@ -68,7 +68,7 @@ with sync_playwright() as p:
         d.get_by_role("button",name="Close & discard").click()
         page.locator("#l-reply li").first.get_by_role("button",name="Opt-out").click()
         assert page.evaluate("PB.events.list().some(x=>x.type==='privacy.unsubscribe'&&x.title==='Hermes opt-out queued'&&x.ref==='proof-a')")
-        page.get_by_role("button",name="Pay",exact=True).first.click()
+        page.get_by_role("button",name="I paid it",exact=True).first.click()
         assert page.evaluate("PB.money.list().some(x=>x.source==='hermes'&&x.amount===-10&&x.label==='Hermes bill payment')")
         assert page.evaluate("!JSON.stringify([PB.deadlines.list(),PB.events.list(),PB.money.list()]).includes('Synthetic pay subject') && !JSON.stringify([PB.deadlines.list(),PB.events.list(),PB.money.list()]).includes('Proof sender')")
         assert not errors,errors
