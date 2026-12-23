@@ -1,0 +1,74 @@
+{
+ "taken": "2026-12-23T15:08:59Z",
+ "pillars": {
+  "apollo": {
+   "load_s": 0.39,
+   "first": {
+    "url": "/pillars/apollo/",
+    "y": 0,
+    "pageScreens": 3.6,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "In the temple"
+    ],
+    "tabs": [
+     "Today",
+     "Trends",
+     "Foods and labs",
+     "History"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 257,
+    "img_kb": 83,
+    "all_kb": 470,
+    "long_ms": 372,
+    "longest_ms": 190
+   },
+   "gold": "Log today",
+   "goldTitle": "Today is still open",
+   "land": {
+    "url": "/pillars/apollo/",
+    "y": 610,
+    "pageScreens": 4.1,
+    "cover": 53,
+    "topEl": "div.a-tablet \"Today's lineWednesday 23 December. What you log li\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "In the temple"
+    ],
+    "tabs": [
+     "Today",
+     "Trends",
+     "Foods and labs",
+     "History"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
