@@ -1,0 +1,1815 @@
+{
+ "taken": "2026-12-23T15:30:51Z",
+ "pillars": {
+  "odyssey": {
+   "load_s": 0.43,
+   "first": {
+    "url": "/pillars/odyssey/",
+    "y": 0,
+    "pageScreens": 4.8,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Trips you've taken",
+     "A photo from each trip",
+     "Close to home",
+     "Before you go",
+     "Look it up"
+    ],
+    "tabs": [
+     "Home base",
+     "Trips",
+     "Regular routes",
+     "Atlas",
+     "File a new trip",
+     "Travel world",
+     "Places, in brief",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 541,
+    "img_kb": 484,
+    "all_kb": 1171,
+    "long_ms": 2374,
+    "longest_ms": 207
+   },
+   "gold": "Open this trip",
+   "goldTitle": "Manila & El Nido \u2014 Philippines",
+   "land": {
+    "url": "/pillars/odyssey/#trip/seed-philippines-2024",
+    "y": 0,
+    "pageScreens": 4.8,
+    "cover": 52,
+    "topEl": "span.trip-to \"Manila and El Nido, Philippines\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Trips you've taken",
+     "A photo from each trip",
+     "Close to home",
+     "Before you go",
+     "Look it up"
+    ],
+    "tabs": [
+     "Home base",
+     "Trips",
+     "Regular routes",
+     "Atlas",
+     "File a new trip",
+     "Travel world",
+     "Places, in brief",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "athenaeum": {
+   "load_s": 0.47,
+   "first": {
+    "url": "/pillars/athenaeum/",
+    "y": 0,
+    "pageScreens": 4.6,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Where your thinking moved last",
+     "Worth another look",
+     "Kept around this time of year",
+     "Ideas kept whole",
+     "Cause and consequence",
+     "Ideas you've built or started"
+    ],
+    "tabs": [],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 881,
+    "img_kb": 135,
+    "all_kb": 1303,
+    "long_ms": 3055,
+    "longest_ms": 240
+   },
+   "gold": "Open this idea",
+   "goldTitle": "The intelligence-building interactive story engine",
+   "land": {
+    "url": "/pillars/athenaeum/#idea/imp20261113-15",
+    "y": 0,
+    "pageScreens": 1,
+    "cover": 108,
+    "topEl": "span \"Sparked Jan 2, 2023\"",
+    "fieldsInView": 1,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Where your thinking moved last",
+     "Worth another look",
+     "Kept around this time of year",
+     "Ideas kept whole",
+     "Cause and consequence",
+     "Ideas you've built or started"
+    ],
+    "tabs": [
+     "Sky",
+     "Threads",
+     "Library",
+     "Chronicle",
+     "Index",
+     "Shelf"
+    ],
+    "small": [],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "hearth": {
+   "load_s": 0.54,
+   "first": {
+    "url": "/pillars/hearth/",
+    "y": 0,
+    "pageScreens": 8.7,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Rooms with work going",
+     "Inside the house",
+     "Around the house, coming up",
+     "Every room",
+     "Photos still to take",
+     "The house's tools",
+     "Look it up"
+    ],
+    "tabs": [
+     "House",
+     "Renovations",
+     "Inventory",
+     "Upkeep"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 666,
+    "img_kb": 927,
+    "all_kb": 1825,
+    "long_ms": 1866,
+    "longest_ms": 196
+   },
+   "gold": "Open the stages",
+   "goldTitle": "Paint left side: soffits, roof fascia, window trim, wall",
+   "land": {
+    "url": "/pillars/hearth/",
+    "y": 310,
+    "pageScreens": 11.5,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Rooms with work going",
+     "Inside the house",
+     "Around the house, coming up",
+     "Every room",
+     "Photos still to take",
+     "The house's tools",
+     "Look it up"
+    ],
+    "tabs": [
+     "House",
+     "Renovations",
+     "Inventory",
+     "Upkeep"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "kairos": {
+   "load_s": 0.3,
+   "first": {
+    "url": "/pillars/kairos/",
+    "y": 0,
+    "pageScreens": 6.5,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Later this year",
+     "The clock's tools",
+     "Look it up"
+    ],
+    "tabs": [
+     "Now",
+     "Coming up",
+     "14 days",
+     "Risks",
+     "Add"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 346,
+    "img_kb": 125,
+    "all_kb": 605,
+    "long_ms": 2425,
+    "longest_ms": 153
+   },
+   "gold": "Mark it done",
+   "goldTitle": "Kern County supplemental tax, first payment",
+   "land": {
+    "url": "/pillars/kairos/",
+    "y": 0,
+    "pageScreens": 6.5,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Later this year",
+     "The clock's tools",
+     "Look it up"
+    ],
+    "tabs": [
+     "Now",
+     "Coming up",
+     "14 days",
+     "Risks",
+     "Add"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "games": {
+   "load_s": 0.27,
+   "first": {
+    "url": "/pillars/games/",
+    "y": 0,
+    "pageScreens": 4.4,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "On right now",
+     "In your own words",
+     "The whole library",
+     "The arcade",
+     "Look it up"
+    ],
+    "tabs": [],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 291,
+    "img_kb": 84,
+    "all_kb": 522,
+    "long_ms": 2555,
+    "longest_ms": 182
+   },
+   "gold": "Open its journal",
+   "goldTitle": "Anno 117 \u2014 the Albion campaign",
+   "land": {
+    "url": "/pillars/games/#game=anno117",
+    "y": 2014,
+    "pageScreens": 3.7,
+    "cover": 53,
+    "topEl": "div.gd-marquee \"Playing \u00b7 with Dad \u00b7 PC\"",
+    "fieldsInView": 1,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "On right now",
+     "In your own words",
+     "The whole library",
+     "The arcade",
+     "Look it up"
+    ],
+    "tabs": [],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "piano": {
+   "load_s": 0.36,
+   "first": {
+    "url": "/pillars/piano/",
+    "y": 0,
+    "pageScreens": 4.3,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Tonight on the stand",
+     "The tempo ladder",
+     "The whole book",
+     "The studio",
+     "Look it up"
+    ],
+    "tabs": [
+     "Keys",
+     "Pattern, voicings and\u2026",
+     "Tempo ladder, 50 to 1\u2026",
+     "Name what you hear",
+     "Chords to tap",
+     "Whole book",
+     "Practice",
+     "Keyboard and the clave",
+     "Bossa nova ladder",
+     "Follow along",
+     "Where to buy the music",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 412,
+    "img_kb": 129,
+    "all_kb": 685,
+    "long_ms": 2679,
+    "longest_ms": 168
+   },
+   "gold": "Play it on the piano",
+   "goldTitle": "Se Todos Fossem Iguais A Voce",
+   "land": {
+    "url": "/pillars/piano/",
+    "y": 0,
+    "pageScreens": 4.3,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Tonight on the stand",
+     "The tempo ladder",
+     "The whole book",
+     "The studio",
+     "Look it up"
+    ],
+    "tabs": [
+     "Keys",
+     "Pattern, voicings and\u2026",
+     "Tempo ladder, 50 to 1\u2026",
+     "Name what you hear",
+     "Chords to tap",
+     "Whole book",
+     "Practice",
+     "Keyboard and the clave",
+     "Bossa nova ladder",
+     "Follow along",
+     "Where to buy the music",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "garage": {
+   "load_s": 0.25,
+   "first": {
+    "url": "/pillars/garage/",
+    "y": 0,
+    "pageScreens": 3.2,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The garage",
+     "Look it up"
+    ],
+    "tabs": [
+     "Bay",
+     "Log a service",
+     "What's due",
+     "Miles and MPG",
+     "Trip cost",
+     "Recalls and chains",
+     "Fuel",
+     "Paperwork",
+     "For a buyer",
+     "Look it up",
+     "Mileage baseline and\u2026",
+     "From the manuals",
+     "Service bulletins",
+     "Tires and chain contr\u2026",
+     "What California charg\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 434,
+    "img_kb": 95,
+    "all_kb": 661,
+    "long_ms": 2087,
+    "longest_ms": 164
+   },
+   "gold": "Log a service",
+   "goldTitle": "Log the last service you did",
+   "land": {
+    "url": "/pillars/garage/",
+    "y": 1249,
+    "pageScreens": 3,
+    "cover": 170,
+    "topEl": "main#app \"BayLog a serviceWhat's dueMiles and MPGTrip costRe\"",
+    "fieldsInView": 6,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The garage",
+     "Look it up"
+    ],
+    "tabs": [
+     "Bay",
+     "Log a service",
+     "What's due",
+     "Miles and MPG",
+     "Trip cost",
+     "Recalls and chains",
+     "Fuel",
+     "Paperwork",
+     "For a buyer",
+     "Look it up",
+     "Mileage baseline and\u2026",
+     "From the manuals",
+     "Service bulletins",
+     "Tires and chain contr\u2026",
+     "What California charg\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "records": {
+   "load_s": 0.18,
+   "first": {
+    "url": "/pillars/records/",
+    "y": 0,
+    "pageScreens": 2.5,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The archive",
+     "Look it up"
+    ],
+    "tabs": [
+     "What needs you",
+     "Year ahead",
+     "File a paper",
+     "Every paper",
+     "Ready-made dates",
+     "Tax forms on their wa\u2026",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 315,
+    "img_kb": 76,
+    "all_kb": 521,
+    "long_ms": 1954,
+    "longest_ms": 173
+   },
+   "gold": "File a paper",
+   "goldTitle": "File your first paper",
+   "land": {
+    "url": "/pillars/records/",
+    "y": 1233,
+    "pageScreens": 3,
+    "cover": 189,
+    "topEl": "main#app \"What needs youYear aheadFile a paperEvery paperRea\"",
+    "fieldsInView": 11,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The archive",
+     "Look it up"
+    ],
+    "tabs": [
+     "What needs you",
+     "Year ahead",
+     "File a paper",
+     "Every paper",
+     "Ready-made dates",
+     "Tax forms on their wa\u2026",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "hermes": {
+   "load_s": 0.18,
+   "first": {
+    "url": "/pillars/hermes/",
+    "y": 0,
+    "pageScreens": 3.5,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Scams going round",
+     "The post room",
+     "Look it up"
+    ],
+    "tabs": [
+     "Your board",
+     "Log or check",
+     "Gmail searches",
+     "Scams",
+     "Done"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 302,
+    "img_kb": 116,
+    "all_kb": 548,
+    "long_ms": 1962,
+    "longest_ms": 173
+   },
+   "gold": "Log an item",
+   "goldTitle": "Nothing open on the board",
+   "land": {
+    "url": "/pillars/hermes/#t-add",
+    "y": 1193,
+    "pageScreens": 4.6,
+    "cover": 53,
+    "topEl": "section.place-shelves \"Scams going roundNewest first, each with how to sp\"",
+    "fieldsInView": 5,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Scams going round",
+     "The post room",
+     "Look it up"
+    ],
+    "tabs": [
+     "Your board",
+     "Log or check",
+     "Gmail searches",
+     "Scams",
+     "Done"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "apollo": {
+   "load_s": 0.23,
+   "first": {
+    "url": "/pillars/apollo/",
+    "y": 0,
+    "pageScreens": 4.6,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "This week",
+     "In the temple",
+     "Look it up"
+    ],
+    "tabs": [
+     "Today",
+     "Trends",
+     "Foods and labs",
+     "History"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 424,
+    "img_kb": 83,
+    "all_kb": 637,
+    "long_ms": 1920,
+    "longest_ms": 160
+   },
+   "gold": "Log today",
+   "goldTitle": "Log today's line",
+   "land": {
+    "url": "/pillars/apollo/",
+    "y": 396,
+    "pageScreens": 5.1,
+    "cover": 53,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "This week",
+     "In the temple",
+     "Look it up"
+    ],
+    "tabs": [
+     "Today",
+     "Trends",
+     "Foods and labs",
+     "History"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "selling": {
+   "load_s": 0.2,
+   "first": {
+    "url": "/pillars/selling/",
+    "y": 0,
+    "pageScreens": 4.2,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "In the pipeline",
+     "The packing room",
+     "Look it up"
+    ],
+    "tabs": [
+     "Everything you're sel\u2026",
+     "Pipeline, staged to c\u2026",
+     "Stage something new",
+     "Listing text",
+     "Totals",
+     "Up a week or more",
+     "Expected against what\u2026",
+     "$20,000 payoff",
+     "By batch",
+     "Shipping supplies",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 246,
+    "img_kb": 70,
+    "all_kb": 453,
+    "long_ms": 1831,
+    "longest_ms": 166
+   },
+   "gold": "Clear the hold",
+   "goldTitle": "Before listing 17.3\" laptops",
+   "land": {
+    "url": "/pillars/selling/",
+    "y": 318,
+    "pageScreens": 4.7,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "In the pipeline",
+     "The packing room",
+     "Look it up"
+    ],
+    "tabs": [
+     "Everything you're sel\u2026",
+     "Pipeline, staged to c\u2026",
+     "Stage something new",
+     "Listing text",
+     "Totals",
+     "Up a week or more",
+     "Expected against what\u2026",
+     "$20,000 payoff",
+     "By batch",
+     "Shipping supplies",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "polis": {
+   "load_s": 0.21,
+   "first": {
+    "url": "/pillars/polis/",
+    "y": 0,
+    "pageScreens": 5.8,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "On the scales",
+     "The forum",
+     "Look it up"
+    ],
+    "tabs": [
+     "Your watches",
+     "County rules",
+     "Ballot notes",
+     "Who to call"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 232,
+    "img_kb": 60,
+    "all_kb": 418,
+    "long_ms": 2065,
+    "longest_ms": 160
+   },
+   "gold": "Mark it done",
+   "goldTitle": "Kern County Property Tax Installment Check",
+   "land": {
+    "url": "/pillars/polis/",
+    "y": 566,
+    "pageScreens": 7,
+    "cover": 53,
+    "topEl": "p.place-sub \"Due April 10, 2027. Pay before 5 p.m. on April 10,\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "On the scales",
+     "The forum",
+     "Look it up"
+    ],
+    "tabs": [
+     "Your watches",
+     "County rules",
+     "Ballot notes",
+     "Who to call"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "argus": {
+   "load_s": 0.19,
+   "first": {
+    "url": "/pillars/argus/",
+    "y": 0,
+    "pageScreens": 3.3,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "In the lens room",
+     "Look it up"
+    ],
+    "tabs": [
+     "Album",
+     "Add photos",
+     "Before and after",
+     "Coin photos",
+     "Photo details",
+     "Review queue"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 296,
+    "img_kb": 98,
+    "all_kb": 529,
+    "long_ms": 1808,
+    "longest_ms": 153
+   },
+   "gold": "Add photos",
+   "goldTitle": "Add your first photos",
+   "land": {
+    "url": "/pillars/argus/",
+    "y": 417,
+    "pageScreens": 3.9,
+    "cover": 53,
+    "topEl": "section.pk-stage \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "In the lens room",
+     "Look it up"
+    ],
+    "tabs": [
+     "Album",
+     "Add photos",
+     "Before and after",
+     "Coin photos",
+     "Photo details",
+     "Review queue"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "bastion": {
+   "load_s": 0.17,
+   "first": {
+    "url": "/pillars/bastion/",
+    "y": 0,
+    "pageScreens": 3,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The gear room",
+     "Look it up"
+    ],
+    "tabs": [
+     "Go-bag and gear",
+     "Checklists",
+     "Storm watch",
+     "Local risk",
+     "Water and power",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 247,
+    "img_kb": 145,
+    "all_kb": 546,
+    "long_ms": 2826,
+    "longest_ms": 171
+   },
+   "gold": "Add an item",
+   "goldTitle": "Start with what is in the go-bag",
+   "land": {
+    "url": "/pillars/bastion/",
+    "y": 522,
+    "pageScreens": 3,
+    "cover": 53,
+    "topEl": "p.place-sub \"Name it, say how many and when it runs out, on the\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The gear room",
+     "Look it up"
+    ],
+    "tabs": [
+     "Go-bag and gear",
+     "Checklists",
+     "Storm watch",
+     "Local risk",
+     "Water and power",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "atlas": {
+   "load_s": 0.17,
+   "first": {
+    "url": "/pillars/atlas/",
+    "y": 0,
+    "pageScreens": 3,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The mill",
+     "Look it up"
+    ],
+    "tabs": [
+     "Next pay",
+     "Pay track",
+     "Pay schedule",
+     "Pay stubs",
+     "Time off",
+     "Work dates",
+     "What the other pillar\u2026",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 233,
+    "img_kb": 156,
+    "all_kb": 516,
+    "long_ms": 1906,
+    "longest_ms": 172
+   },
+   "gold": "Set your paydays",
+   "goldTitle": "When are you paid?",
+   "land": {
+    "url": "/pillars/atlas/",
+    "y": 526,
+    "pageScreens": 3,
+    "cover": 53,
+    "topEl": "p.place-sub \"How often, and your last payday. Every payday afte\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The mill",
+     "Look it up"
+    ],
+    "tabs": [
+     "Next pay",
+     "Pay track",
+     "Pay schedule",
+     "Pay stubs",
+     "Time off",
+     "Work dates",
+     "What the other pillar\u2026",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": [
+     [
+      "input",
+      24,
+      24,
+      ""
+     ]
+    ]
+   },
+   "errors": []
+  },
+  "aegis": {
+   "load_s": 0.23,
+   "first": {
+    "url": "/pillars/aegis/",
+    "y": 0,
+    "pageScreens": 3.9,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Start with what you have",
+     "On the bridge",
+     "Look it up"
+    ],
+    "tabs": [
+     "Cover",
+     "Year's cover",
+     "Policies",
+     "Claims",
+     "Warranties",
+     "Shared",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 265,
+    "img_kb": 107,
+    "all_kb": 498,
+    "long_ms": 1888,
+    "longest_ms": 162
+   },
+   "gold": "Add a policy",
+   "goldTitle": "Add your first policy",
+   "land": {
+    "url": "/pillars/aegis/",
+    "y": 686,
+    "pageScreens": 3.9,
+    "cover": 53,
+    "topEl": "div.g-plaque \"A policyA claimAdd a policyFour things from its de\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Start with what you have",
+     "On the bridge",
+     "Look it up"
+    ],
+    "tabs": [
+     "Cover",
+     "Year's cover",
+     "Policies",
+     "Claims",
+     "Warranties",
+     "Shared",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "foundry": {
+   "load_s": 0.21,
+   "first": {
+    "url": "/pillars/foundry/",
+    "y": 0,
+    "pageScreens": 4.3,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The wall",
+     "Look it up"
+    ],
+    "tabs": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07",
+     "08",
+     "09",
+     "10",
+     "11",
+     "Where things stand",
+     "On the bench",
+     "Wall",
+     "Start from scratch",
+     "What didn't work",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 355,
+    "img_kb": 123,
+    "all_kb": 616,
+    "long_ms": 2701,
+    "longest_ms": 175
+   },
+   "gold": "Start the build",
+   "goldTitle": "Modular self-expanding conveyor system on trailers",
+   "land": {
+    "url": "/pillars/foundry/",
+    "y": 546,
+    "pageScreens": 4.9,
+    "cover": 53,
+    "topEl": "p.place-sub \"Started: Modular self-expanding conveyor system on\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "On the bench",
+     "The wall",
+     "Look it up"
+    ],
+    "tabs": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07",
+     "08",
+     "09",
+     "10",
+     "11",
+     "Where things stand",
+     "On the bench",
+     "Wall",
+     "Start from scratch",
+     "What didn't work",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "observatory": {
+   "load_s": 0.22,
+   "first": {
+    "url": "/pillars/observatory/",
+    "y": 0,
+    "pageScreens": 4,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Your subjects",
+     "The observatory",
+     "Look it up"
+    ],
+    "tabs": [
+     "Subjects as a sky",
+     "Subjects",
+     "Every headline from t\u2026",
+     "Dome at a glance",
+     "Notes",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 304,
+    "img_kb": 127,
+    "all_kb": 558,
+    "long_ms": 2464,
+    "longest_ms": 192
+   },
+   "gold": "Scan now",
+   "goldTitle": "Scan the sky for headlines",
+   "land": {
+    "url": "/pillars/observatory/",
+    "y": 0,
+    "pageScreens": 5.2,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Your subjects",
+     "The observatory",
+     "Look it up"
+    ],
+    "tabs": [
+     "Subjects as a sky",
+     "Subjects",
+     "Every headline from t\u2026",
+     "Dome at a glance",
+     "Notes",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "aether": {
+   "load_s": 0.21,
+   "first": {
+    "url": "/pillars/aether/",
+    "y": 0,
+    "pageScreens": 4.1,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The passes",
+     "Power, light and the road",
+     "Look it up"
+    ],
+    "tabs": [
+     "Passes",
+     "Power",
+     "Outages"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 287,
+    "img_kb": 67,
+    "all_kb": 492,
+    "long_ms": 1923,
+    "longest_ms": 148
+   },
+   "gold": "Log Grapevine",
+   "goldTitle": "Log the passes before you drive",
+   "land": {
+    "url": "/pillars/aether/",
+    "y": 625,
+    "pageScreens": 5.3,
+    "cover": 53,
+    "topEl": "div#ae-log.ae-room.ae-desk \"Before you drive\n        How is the pass?\n        \"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The passes",
+     "Power, light and the road",
+     "Look it up"
+    ],
+    "tabs": [
+     "Passes",
+     "Power",
+     "Outages"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "quartermaster": {
+   "load_s": 0.17,
+   "first": {
+    "url": "/pillars/quartermaster/",
+    "y": 0,
+    "pageScreens": 4.1,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The routes",
+     "The office",
+     "Look it up"
+    ],
+    "tabs": [
+     "Errands",
+     "Drive or ship",
+     "Stock",
+     "Other rooms"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 356,
+    "img_kb": 107,
+    "all_kb": 585,
+    "long_ms": 1906,
+    "longest_ms": 162
+   },
+   "gold": "Queue a stop",
+   "goldTitle": "What do you need from town?",
+   "land": {
+    "url": "/pillars/quartermaster/",
+    "y": 318,
+    "pageScreens": 4.8,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The routes",
+     "The office",
+     "Look it up"
+    ],
+    "tabs": [
+     "Errands",
+     "Drive or ship",
+     "Stock",
+     "Other rooms"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "icarus": {
+   "load_s": 0.18,
+   "first": {
+    "url": "/pillars/icarus/",
+    "y": 0,
+    "pageScreens": 5,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The journal",
+     "Look it up"
+    ],
+    "tabs": [
+     "Summary",
+     "Log",
+     "Rules",
+     "Ruin",
+     "Ledger"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 278,
+    "img_kb": 74,
+    "all_kb": 481,
+    "long_ms": 2775,
+    "longest_ms": 157
+   },
+   "gold": "Set the bankroll",
+   "goldTitle": "Set the bankroll you trade from",
+   "land": {
+    "url": "/pillars/icarus/",
+    "y": 425,
+    "pageScreens": 5.6,
+    "cover": 53,
+    "topEl": "div.place-card \"Before the first tradeSet the bankroll you trade f\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The journal",
+     "Look it up"
+    ],
+    "tabs": [
+     "Summary",
+     "Log",
+     "Rules",
+     "Ruin",
+     "Ledger"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "forge": {
+   "load_s": 0.23,
+   "first": {
+    "url": "/pillars/forge/",
+    "y": 0,
+    "pageScreens": 3.9,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "Gemini",
+      4
+     ]
+    ],
+    "shelves": [
+     "Who has what",
+     "The forge"
+    ],
+    "tabs": [
+     "Workload",
+     "Tasks",
+     "Pillars",
+     "Scores",
+     "Quality",
+     "Hand out work",
+     "Check a delivery"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 263,
+    "img_kb": 120,
+    "all_kb": 3277,
+    "long_ms": 2373,
+    "longest_ms": 174
+   },
+   "gold": "Open it",
+   "goldTitle": "Midas: second reader on the library's new rules tab",
+   "land": {
+    "url": "/pillars/forge/",
+    "y": 524,
+    "pageScreens": 4.6,
+    "cover": 53,
+    "topEl": "p.place-sub \"For Midas Ledger \u00b7 came back 8 December.\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "Gemini",
+      4
+     ],
+     [
+      "file format",
+      1
+     ]
+    ],
+    "shelves": [
+     "Who has what",
+     "The forge"
+    ],
+    "tabs": [
+     "Workload",
+     "Tasks",
+     "Pillars",
+     "Scores",
+     "Quality",
+     "Hand out work",
+     "Check a delivery"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ },
+ "home": {
+  "load_s": 0.15,
+  "weight": {
+   "js_kb": 759,
+   "img_kb": 5452,
+   "all_kb": 6448,
+   "long_ms": 196,
+   "longest_ms": 131
+  },
+  "pictures": [
+   [
+    "/city-atlas/scenes/city.jpg",
+    1621,
+    116
+   ],
+   [
+    "/city-atlas/first-fire/world.webp",
+    875,
+    57
+   ],
+   [
+    "/city-atlas/first-fire/bronze.webp",
+    749,
+    56
+   ],
+   [
+    "/city-atlas/first-fire/titan.webp",
+    600,
+    57
+   ],
+   [
+    "/city-atlas/first-fire/gate.webp",
+    482,
+    57
+   ],
+   [
+    "/city-atlas/first-fire/origin.webp",
+    375,
+    57
+   ],
+   [
+    "/city-atlas/first-fire/arcade.webp",
+    285,
+    58
+   ],
+   [
+    "/city-atlas/first-fire/opal.webp",
+    240,
+    57
+   ],
+   [
+    "/city-atlas/first-fire/title.webp",
+    120,
+    57
+   ],
+   [
+    "/city-atlas/first-fire/glints.webp",
+    104,
+    57
+   ]
+  ]
+ }
+}
