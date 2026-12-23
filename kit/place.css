@@ -164,3 +164,4 @@ body[data-place] #app .form { grid-template-columns: repeat(auto-fill, minmax(mi
   body[data-place] #app .list li > :first-child { flex: 1 1 200px; min-width: 0; }
   body[data-place] #app .list li > .row-actions, body[data-place] #app .kv .row-actions { flex: 1 1 100%; justify-content: flex-start; margin-left: 0; }
 }
+.pk-lookup-wait { margin: 12px 2px; font-size: 14px; color: var(--p-soft, #cfc6b4); }

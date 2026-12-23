@@ -160,4 +160,26 @@
     return d;
   };
   window.PK_REFS.full = full;
+
+  /* Loaded when asked for (22 Dec 2026, step 3 of the second-room brief: "load reference data only when it's opened"). A place lists its
+     reference files as <script type="text/x-pk-refs" data-src="research-r6.js">, which the browser does not run. They are fetched, in
+     order, the first time the "Look it up" section or the shelves come near the screen, the search box is touched, or the address
+     names a topic; until then the section shows its search box and says the answers are on their way. */
+  function lazyLoad() {
+    var tags = Array.prototype.slice.call(document.querySelectorAll('script[type="text/x-pk-refs"][data-src]')); if (!tags.length) return;
+    if (!box) make();
+    var wait = el("p", "pk-lookup-wait", "Opening the answers…"); box.querySelector(".pk-lookup-topics").appendChild(wait);
+    var started = false;
+    function go() {
+      if (started) return; started = true; if (io) io.disconnect();
+      var left = tags.length;
+      tags.forEach(function (t) { var sc = document.createElement("script"); sc.src = t.dataset.src; sc.async = false; sc.onload = sc.onerror = function () { if (--left === 0) { wait.remove(); if (input.value.trim()) search(); var h = location.hash.slice(1); if (h) { var n = document.getElementById(h); if (n && window.PK && PK.reveal) PK.reveal(n); } } }; document.body.appendChild(sc); });
+    }
+    var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) go(); }, { rootMargin: "500px 0px" }) : null;
+    if (io) { io.observe(box); var sh = document.querySelector("[data-place-shelves]"); if (sh) io.observe(sh); } else go();
+    input.addEventListener("focus", go); input.addEventListener("input", go);
+    if (location.hash.length > 1 && !document.getElementById(location.hash.slice(1))) go();
+    window.PK_REFS.load = go;
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", lazyLoad); else lazyLoad();
 })();
