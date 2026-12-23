@@ -1,4 +1,4 @@
-"""Aether's main task, walked by tools/review/place_probe.py: tap the Mil Potrero stretch of the road (the pass log opens on it),
+"""Aether's main task, walked by tools/review/place_probe.py: tap the Mil Potrero stretch of the road (the pass log under the gold card scrolls into view with it picked),
 log it as chains (wind and a note under More), see the road and the card take it with Undo, then reload and check it stayed."""
 
 
