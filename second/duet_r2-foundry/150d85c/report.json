@@ -1,0 +1,76 @@
+{
+ "taken": "2026-12-23T15:08:42Z",
+ "pillars": {
+  "foundry": {
+   "load_s": 0.42,
+   "first": {
+    "url": "/pillars/foundry/",
+    "y": 0,
+    "pageScreens": 3.8,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The wall"
+    ],
+    "tabs": [
+     "On the bench",
+     "Wall",
+     "What didn't work",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 358,
+    "img_kb": 123,
+    "all_kb": 619,
+    "long_ms": 1170,
+    "longest_ms": 189
+   },
+   "gold": "Start the build",
+   "goldTitle": "Modular self-expanding conveyor system on trailers",
+   "land": {
+    "url": "/pillars/foundry/",
+    "y": 525,
+    "pageScreens": 5.2,
+    "cover": 53,
+    "topEl": "p.place-sub \"No next step written yet.\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "On the bench",
+     "The wall",
+     "Look it up"
+    ],
+    "tabs": [
+     "On the bench",
+     "Wall",
+     "What didn't work",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
