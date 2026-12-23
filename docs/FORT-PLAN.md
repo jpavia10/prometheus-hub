@@ -15,17 +15,20 @@ A living world that runs alongside Joseph's own life. About the year 1300: he is
 |---|---|---|---|
 | Foundation: land, building, true scale, first economy, raids | 100% | live | |
 | 1a Sync between devices | 90% | `js/cloud.js`: a key per device, saves by itself, asks when both changed | the first real save with Joseph's own key |
-| 1b Army controls | 75% | groups, formations, drawn lines, patrol; twelve kinds of soldier, one more at each barracks level; numbers on the card; towers that shoot | guard and attack orders, upgrade tree |
+| 1b Army controls | 78% | groups, formations, drawn lines, patrol; twelve kinds of soldier, one more at each barracks level; numbers on the card; towers that shoot; the wounded go or are carried to a healer's house and mend there (`js/ward.js`) | guard and attack orders, upgrade tree, a healer who goes with them and has spells |
 | 2 Farms, food, animals | 5% | one-tile fields, mills, docks | plots, crops, 5 stages, fallow soil, granary by kind, hunting, fishing hut, animals |
 | 3 Journeys: tribute, tax, escorts, trader; crafting | 10% | wagons and ships as scenery, a market | everything below |
 | 1d People by name | 50% | everyone in his town is somebody: name, age, family, home, trade, health, needs; tap, follow, list, chronicle (`js/villagers.js`, `js/townsfolk.js`); a soldier is the villager who trained | dying of hunger or age, with warning and never while away; children who grow into work; arriving by road where he can see it |
 | 1c Sizing buildings, builders | 88% | houses, cottages and townhouses drag to any size, with shapes by name (L, T, U, Z, cross, court), one to three floors (`js/plan.js`, `js/homes.js`, `js/sizing.js`); every building is raised, changed, moved and taken down by builders (`js/site.js`, `js/sites.js`, jobs in `js/realm.js`), stone by stone and board by board whatever it is (`js/crafted.js`) | the manor and the inn dragged to size; joints where a building meets its neighbour. **Now.** |
+| 1e Everything is carried | 95% | what is built, changed or taken down, and what is made, goes piece by piece on people and carts and counts on arrival; stores show what is in them; first in line, set aside, how many builders (`js/haul.js`, `js/goods.js`) | a sawmill, a granary that shows its grain |
+| 1f Levels, music, sound | 95% | every piece has as many levels as it needs, walls and palisades too (`js/grades.js`); 17 recorded tunes, recorded sounds | what Joseph says doesn't fit |
+| 1g The controls | 85% | set out with pegs, cord and lime; pictures of the real models; prices as stacks (`js/setout.js`, `js/faces.js`) | the villagers' faces and the towns' sheets |
 | 4 Decorations | 5% | adaptive walls, roads, rivers | two, L, 2x2 up to 3x3; braziers, plants, props, wall decor |
 | 5 Heroes and town budgets | 0% | designs agreed for Sebastian | all |
 | 6 Shared Wonder, research, expeditions, the great battle | 0% | | all |
 | 7 Weather, puddles, better light | 10% | hours, seasons, cloud shadow | rain, wet ground, reflections |
 
-Whole vision: about 33%.
+Whole vision: about 40%.
 
 ## Next: sizing buildings, with builders (Joseph, 23 Dec, moved to the front: "that's what I want to play with")
 - **Drag to size** in place of merging: length, depth and height, and pulling out part of a wall makes a wing (L, T, U). "It can't just be dragged out and stretched. It needs to add detail and feel like leveling up when you're spending more and more to make it bigger." Homes first. (The House, the Cottage and the Townhouse: arrows on its sides and its roof, a tap on one part of it to pull only that part.)

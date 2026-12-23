@@ -30,3 +30,15 @@ test("a cottage and a townhouse follow the same rules in their own dress, and a 
 test("every shape on the card is one tap away from any house, may be turned every way, and stays where it stood", () => {
   for (const k of Object.keys(NAMED)) for (const from of ["1", "11", "111", "1/1/1", "22/22", "111111", "333/333/333", "111/100", "111/101/111", "1111/1111/1111/1111"]) { const L = liesOf(k, from); assert.ok(L.length >= 1, `${k} from ${from}`); for (const t of L) { assert.ok(goodPlan(t), t); assert.equal(shapeOf(t), k, t); } assert.equal(new Set(L).size, L.length); let f = { t: from, x0: 2500, y0: 2500, face: 0 }; const p0 = readPlan(from), mid = [2500 + p0.w / 2, 2500 + p0.d / 2], seen = new Set(); for (let n = 0; n < 17; n++) { f = reshape(k, f); seen.add(f.t); const p = readPlan(f.t); assert.ok(Math.hypot(f.x0 + p.w / 2 - mid[0], f.y0 + p.d / 2 - mid[1]) < 1, `${k}: it walks away`); assert.equal(f.face, 0); } assert.equal(seen.size, L.length, `${k} from ${from}: every way it can lie comes round`); }
   assert.equal(liesOf("L", "111").length, 8); assert.equal(liesOf("U", "111").length, 4); for (const t of ["1", "11/11", "111/111", "3/2/1".replace(/[23]/g, "1") + "/1"]) assert.ok(["", "line"].includes(shapeOf(t)), t); assert.equal(shapeOf("111/101/101"), "U", "deeper wings are still a U"); assert.equal(shapeOf("2111/2000"), "L", "whatever its floors"); assert.equal(readPlan(liesOf("T", "222")[0]).at(0, 0), 2, "it keeps its floors"); });
+
+test("the cord goes round the real shape: wings, courts and the wall he is pulling", async () => {
+  const { ringsOf, SHAPES, cellsOf } = await import("../../pillars/mythos/fort/js/plan.js");
+  const area = (V) => Math.abs(V.reduce((a, p, i) => { const q = V[(i + 1) % V.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2, near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`);
+  /* standing right on the walls it holds exactly the tiles of the house, and every corner is square */
+  for (const [k, [, t]] of Object.entries(SHAPES)) { const R = ringsOf(t, 5, 9, 0); near(k === "court" ? area(R[0]) + area(R[1]) - 2 * Math.min(area(R[0]), area(R[1])) : area(R[0]), cellsOf(t).length); for (const V of R) V.forEach((p, i) => { const q = V[(i + 1) % V.length]; assert.ok((p[0] === q[0]) !== (p[1] === q[1]), k + ": a slanting side"); }); }
+  assert.equal(ringsOf("111/101/111").length, 2); assert.equal(ringsOf("100/111").flat().length, 6);
+  /* a little outside the walls all the way round, inside a court too */
+  near(area(ringsOf("1", 0, 0, .1)[0]), 1.44); near(Math.min(...ringsOf("111/101/111", 0, 0, .1).map(area)), .64);
+  /* one tile of a wall pulled half a tile out: only that much of the cord moves */
+  const P = ringsOf("111", 0, 0, 0, (i, j, f) => (i === 1 && f === 0 ? .5 : 0)); near(area(P[0]), 3.5); assert.equal(P[0].length, 8);
+});

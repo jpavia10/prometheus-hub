@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the controls were redrawn. A building is set out with pegs, cord and lime on the ground; shapes, soldiers and prices are pictures of the real models. Played by touch at phone size and seen on a PC screen; not tried on a real phone.
+
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): what the town makes is carried to the stores by the people who made it and counts on arrival, and each warehouse shows its real stock, a hundred to a stack. Not tried on a real phone.
 
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the healer's house has beds. Wounded soldiers walk in or are carried in by idle ones, mend, and go back to their posts; tested by touch and in the unit tests. There is no healer unit yet.
