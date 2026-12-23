@@ -176,7 +176,8 @@
       tags.forEach(function (t) { var sc = document.createElement("script"); sc.src = t.dataset.src; sc.async = false; sc.onload = sc.onerror = function () { if (--left === 0) { wait.remove(); if (input.value.trim()) search(); var h = location.hash.slice(1); if (h) { var n = document.getElementById(h); if (n && window.PK && PK.reveal) PK.reveal(n); } } }; document.body.appendChild(sc); });
     }
     var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) go(); }, { rootMargin: "500px 0px" }) : null;
-    if (io) { io.observe(box); var sh = document.querySelector("[data-place-shelves]"); if (sh) io.observe(sh); } else go();
+    /* the shelves sit near the first screen, so watching them waits for his first scroll or touch: a page left alone does no work (PERF-1) */
+    if (io) { io.observe(box); var sh = document.querySelector("[data-place-shelves]"); if (sh) { var arm = function () { removeEventListener("scroll", arm); removeEventListener("pointerdown", arm); if (!started) io.observe(sh); }; addEventListener("scroll", arm, { passive: true }); addEventListener("pointerdown", arm, { passive: true }); } } else go();
     input.addEventListener("focus", go); input.addEventListener("input", go);
     if (location.hash.length > 1 && !document.getElementById(location.hash.slice(1))) go();
     window.PK_REFS.load = go;
