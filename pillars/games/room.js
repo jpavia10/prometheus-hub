@@ -65,7 +65,12 @@
     if (vis < 1) { mg.fillStyle = "#08060f"; mg.fillRect(w, 0, mon.width - w, ht); }
     if (small) {
       mg.textAlign = "left"; mg.textBaseline = "alphabetic"; mg.fillStyle = "#d9b8ff"; mg.font = `700 54px ${SANS}`; mg.fillText(g ? (L.ST[g.status] || g.status) : "Next up", 30, 92, w - 60);
-      mg.fillStyle = "#ffffff"; mg.font = `800 82px ${SANS}`; wrap(mg, g ? g.title : nx ? nx.title : "Your library", 30, 200, w - 60, 90, 3);
+      /* the short name ("Anno 117", not "Anno 117 — the Albion campaign"), sized so every word fits the part that shows (round 2:
+         the phone cut it to "Anno 117 — …") */
+      const name = String(g ? g.title : nx ? nx.title : "Your library").split(/\s+[—–-]\s+|:\s/)[0];
+      let fs = 82; const fits = () => { mg.font = `800 ${fs}px ${SANS}`; const ws = name.split(/\s+/); if (ws.some((x) => mg.measureText(x).width > w - 60)) return false; let n = 1, ln = ""; for (const x of ws) { const t = ln ? ln + " " + x : x; if (mg.measureText(t).width > w - 60 && ln) { n++; ln = x; } else ln = t; } return n <= 3; };
+      while (fs > 40 && !fits()) fs -= 4;
+      mg.fillStyle = "#ffffff"; mg.font = `800 ${fs}px ${SANS}`; wrap(mg, name, 30, 120 + fs, w - 60, fs * 1.1, 3);
       for (let y = 0; y < ht; y += 3) { mg.fillStyle = "rgba(0,0,0,.12)"; mg.fillRect(0, y, w, 1); }
       return;
     }
@@ -110,9 +115,9 @@
   /* ---------- the next thing ---------- */
   function now() {
     const g = selected();
-    if (g) { const e = last(g), t = take(g); return { kicker: (L.ST[g.status] || g.status) + (g.coopDad ? " · with Dad" : ""), title: g.title, sub: e ? lastLine(e) : (t ? `“${t.length > 150 ? t.slice(0, 150).replace(/\s*\S*$/, "") + "…" : t}” ` : "") + [g.platforms && g.platforms.length ? g.platforms.join(", ") : null, g.mentions ? `${g.mentions} messages about it` : null, g.lastMention ? "last spoke of it " + g.lastMention : null].filter(Boolean).join(" · "), action: "Open its journal", go: () => open(g), also: { label: "Back to the row", go: () => pick(null) } }; }
+    if (g) { const e = last(g), t = take(g); return { kicker: (L.ST[g.status] || g.status) + (g.coopDad ? " · with Dad" : ""), title: g.title, sub: e ? lastLine(e) : (t ? `“${t.length > 150 ? t.slice(0, 150).replace(/\s*\S*$/, "") + "…" : t}” ` : "") + [g.platforms && g.platforms.length ? g.platforms.join(", ") : null, g.lastMention ? "last spoke of it " + g.lastMention : null].filter(Boolean).join(" · "), action: "Open its journal", go: () => open(g), also: { label: "Back to the row", go: () => pick(null) } }; }
     const nx = L.nextUp().filter((n) => !(L.released() && /day one/i.test(n.title)))[0];
-    if (nx) { const m = lib().find((x) => nx.title.toLowerCase().startsWith(x.title.toLowerCase().split(":")[0])); const e = m && last(m); return { kicker: "Next up", title: nx.title, sub: e ? lastLine(e) : nx.note || "", action: m ? "Open its journal" : "Your queue", go: () => (m ? open(m) : reveal(".g-backlog")), also: { label: "Add to the queue", go: () => { const f = document.querySelector(".g-add input"); reveal(".g-add"); if (f) setTimeout(() => f.focus({ preventScroll: true }), 400); } } }; }
+    if (nx) { const m = lib().find((x) => nx.title.toLowerCase().startsWith(x.title.toLowerCase().split(":")[0])); const e = m && last(m); return { kicker: "Next up", title: nx.title, sub: e ? lastLine(e) : nx.note || "", action: m ? "Open its journal" : "Your queue", go: () => (m ? open(m) : reveal(".g-backlog")), also: { label: "Add to queue", go: () => { const f = document.querySelector(".g-add input"); reveal(".g-add"); if (f) setTimeout(() => f.focus({ preventScroll: true }), 400); } } }; }
     return { kicker: "The library", title: `${lib().length} games in your own words`, sub: "Swipe along the cabinets.", action: "Your queue", go: () => reveal(".g-backlog") };
   }
 

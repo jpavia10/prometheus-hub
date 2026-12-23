@@ -331,3 +331,9 @@ body[data-place] #app > h2, body[data-place] #app .g-queue > h2, body[data-place
   .g-tile .g-body .btn { width: 100%; }
   .g-art { height: 112px; } .g-art-title { font-size: 17px; } .g-art-mono { font-size: 70px; }
 }
+/* round 2 (23 Dec 2026): the card's two buttons sit on one line each on the phone ("Open its journal" wrapped) */
+body[data-pillar="games"] .place-now .place-acts :is(.place-go, .place-also) { white-space: nowrap; padding: 0 14px; }
+/* the folds that hold GTA VI, what you're playing, the library and your words: a little air inside */
+.g-fold > .g-count, .g-fold > .g-now, .g-fold > .g-takes { margin-top: 10px; }
+.g-fold > .g-filters { margin-top: 10px; }
+.g-fold + .g-fold { margin-top: 10px; }
