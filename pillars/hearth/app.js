@@ -599,11 +599,11 @@
     const to3D = (mode) => { if (window.HEARTH && window.HEARTH.focusRoom3D) window.HEARTH.focusRoom3D(rm.id, mode); };
     el.replaceChildren(h("article.glass.lit.h-room", null,
       h("div.h-room-head", null,
-        h("div", null, h("p.kicker", null, fl.name), h("h2", null, rm.name), h("p.sub", null, [rm.w && rm.l ? `${rm.w} × ${rm.l} ft (${Math.round(rm.w * rm.l)} ft²)` : "not measured yet", rm.notes].filter(Boolean).join(" · "))),
+        h("div", null, h("p.kicker", null, fl.name), h("h2", null, rm.name), h("p.sub", null, [rm.w && rm.l ? `${rm.w} × ${rm.l} ft (${Math.round(rm.w * rm.l)} ft²)` : "Not measured yet", rm.notes].filter(Boolean).join(" · "))),
         h("button.btn.quiet.small", { type: "button", onclick: () => { inspectedRoomId = null; paintInspector(); } }, "Close")),
       mine.length ? h("div.h-photos.h-photos-room", null, ...mine.slice(0, 4).map((p) => photoTile(p, false))) : null,
       ...want.slice(0, 1).map((w) => h("p.h-none", null, "Photo still to take: " + w.need)),
-      h("div.h-stats", null, stat("Renovation", F.pct == null ? "none planned" : F.pct + "%", F.pct === 100 ? "good" : ""), stat("Open steps", String(F.open)), stat("Items", String(F.assets.length)), stat("Worth", usd(F.value))),
+      h("div.h-stats", null, stat("Renovation", F.pct == null ? "none planned" : F.pct + "%", F.pct === 100 ? "good" : ""), stat("Open steps", String(F.open)), stat("Items", String(F.assets.length)), stat("Worth", F.assets.length ? usd(F.value) : "—")),
       F.projects.length ? h("h3", null, F.projects.length === 1 ? "The project" : "Projects") : null,
       F.projects.length ? h("div", null, ...F.projects.map((p) => projectCard(p, false))) : null,
       F.assets.length ? h("h3", null, "What is in it") : null,
@@ -743,7 +743,7 @@
     const addStep = (e) => { e.preventDefault(); const v = e.target.t.value.trim(); if (!v) return; const ph = S.get("phases", SEED_PHASES);
       S.set("phases", ph.map((x) => (x.id === p.id ? { ...x, tasks: [...(x.tasks || []), { id: "t" + Date.now().toString(36), title: v, done: false }] } : x))); toast(`Added: ${v}`); paint(); };
     box.replaceChildren(h("article.h-next-card", { "data-project": String(p.id) },
-      h("p.h-next-kicker", null, rm ? `${rm.name} · ${floorOf(rm).name}` : "The whole house"),
+      inDesk() ? null : h("p.h-next-kicker", null, rm ? `${rm.name} · ${floorOf(rm).name}` : "The whole house"),
       h("h2.h-next-title", null, p.title.replace(/^Phase \d+ · /, "")),
       h("div.h-next-bar", { role: "img", "aria-label": `${done} of ${steps.length} done` }, h("i", { style: `width:${steps.length ? (done / steps.length) * 100 : 0}%` })),
       h("p.h-next-count", null, steps.length ? `${done} of ${plural(steps.length, word)} done` : "No steps yet: add the first one below."),
