@@ -4,7 +4,7 @@
    paint    dragging lays a line or a field of it
    lit      its windows glow at night
    Adding a piece: add it here, model it in models.js, add its name to validate_world.py. The unit test checks all three agree. */
-import { SIZED, readPlan, goodPlan } from "./plan.js";
+import { SIZED, readPlan, goodPlan, planFoot } from "./plan.js";
 export const CATS = ["Defense", "Housing", "Resources", "Town", "Land", "Nature", "Life", "Wonder"];
 const T = (cat, label, color, o = {}) => ({ cat, label, color, ...o });
 export const TYPES = {
@@ -95,6 +95,9 @@ export const TYPES = {
   orrery: T("Wonder", "Orrery", "#d9b45b", { isNew: 1, say: "Brass rings that never stop turning." }),
   cascade: T("Wonder", "Cascade", "#8fc4d6", { isNew: 1, say: "Water falling over stone." })
 };
+/* the tiles beside a wall tower that belong to it: its guardhouse and its yard. Never a piece of its own, so no list shows it, and the walls next to them don't take them for tower */
+Object.defineProperty(TYPES, "annex", { value: T("Defense", "Tower", "#978c7c"), enumerable: false });
+export const under = (b, x, y) => (b.type === "tower" && (x !== b.x || y !== b.y) ? "annex" : b.type);
 export const isSurface = (t) => !!(TYPES[t] && TYPES[t].surface);
 export const isWater = (t) => !!(TYPES[t] && TYPES[t].water);
 export const isBuilding = (t) => !!TYPES[t] && !TYPES[t].surface && !TYPES[t].link && !TYPES[t].flora;
@@ -109,12 +112,23 @@ export const share = (a, b) => (a === "wall" && (b === "wall" || b === "stairs")
    Facing: 0 south (down the map's y), 1 east, 2 north, 3 west. A big building from before 22 Dec 2026 without a foot is still one tile. */
 export const FOOT = { keep: [7, 7], barracks: [4, 3], range: [4, 3], manor: [3, 3], inn: [2, 2], lumber: [3, 2], mine: [3, 3], windmill: [2, 2], watermill: [2, 2], greenhouse: [3, 2], market: [3, 3], forge: [2, 2], granary: [2, 2], stable: [3, 2], library: [3, 3], townhall: [5, 4], clocktower: [2, 2], chapel: [3, 2], workshop: [2, 2], warehouse: [3, 2], tavern: [2, 2], brewery: [3, 2], healer: [2, 2], school: [3, 2], bank: [3, 2], embassy: [3, 3], bathhouse: [3, 3], theater: [5, 5], observatory: [3, 3], lighthouse: [3, 3], shrine: [2, 2], eldertree: [3, 3], orrery: [3, 3], fountain: [2, 2] };
 export const footFor = (type, rot = 0) => { const f = FOOT[type]; if (!f) return null; const [w, d] = rot & 1 ? [f[1], f[0]] : f; return [(w - 1) >> 1, (d - 1) >> 1, w, d, rot & 3]; };
+/* the buildings he can size: homes all of a piece, and the others by what he adds round them (plan.js). Not what runs (walls, fences), grows, or is only set down */
+const ADDS = new Set(["tower", "barracks", "range", "stable", "archer", "keep", "watchfire", "ballista", "catapult", "manor", "inn", "roundhouse", "lumber", "mine", "windmill", "watermill", "greenhouse", "market", "forge", "granary", "warehouse", "library", "townhall", "clocktower", "chapel", "workshop", "tavern", "bakery", "brewery", "healer", "school", "bank", "embassy", "bathhouse", "theater", "observatory", "shrine", "lighthouse", "orrery", "well", "fountain", "statue", "dock"]);
+export const homely = (t) => SIZED.has(t), sizable = (t) => SIZED.has(t) || ADDS.has(t);
+/* the ground the building itself has, tiles across and deep; null for a home */
+export const coreFor = (type) => homely(type) ? null : FOOT[type] || [1, 1];
+/* what it is before he adds anything */
+export const plainPlan = (type, rot = 0) => { if (homely(type)) return SIZED.get(type); const [a, b] = coreFor(type), [w, d] = rot & 1 ? [b, a] : [a, b]; return Array(d).fill("c".repeat(w)).join("/"); };
+export const planOf = (b) => b.foot && b.foot[5] || plainPlan(b.type, b.foot ? b.foot[4] : b.rotation || 0);
+/* the foot a plan is stored with: a building as it comes has the foot it always had */
+/* a tower he has sized keeps its plan even when it is plain again */
+export const footOf = (type, t, i, j, face) => type !== "tower" && t === plainPlan(type, face) ? homely(type) ? null : footFor(type, face) : planFoot(t, i, j, face);
 export const tilesOf = (b) => { if (!b.foot) return [[b.x, b.y]]; const [l, t, w, d, , plan] = b.foot, o = [], p = plan ? readPlan(plan) : null; for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) if (!p || p.at(i, j)) o.push([b.x - l + i, b.y - t + j]); return o; };
 /* soft ground and plants make way for a building that covers them. They stay in the world and show again when it goes */
 export const gives = (t) => { const T = TYPES[t]; return !!T && (!!T.flora || t === "hedge" || t === "reeds" || t === "boulder" || !!T.surface && !T.water && !["road", "street", "quarry", "bridge"].includes(t)); };
 /* a foot that could be right: whole numbers, its own tile inside it, the size its type has */
-export const goodFoot = (b) => { const f = b.foot; if (!f) return true; if (Array.isArray(f) && f.length === 6) { /* one he sized himself */ if (!SIZED.has(b.type) || !goodPlan(f[5]) || !f.slice(0, 5).every(Number.isInteger)) return false; const p = readPlan(f[5]); return p.w === f[2] && p.d === f[3] && f[4] >= 0 && f[4] < 4 && f[0] >= 0 && f[1] >= 0 && p.at(f[0], f[1]) > 0; } if (!Array.isArray(f) || f.length !== 5 || !f.every(Number.isInteger)) return false; const [l, t, w, d, r] = f, F = FOOT[b.type]; return !!F && r >= 0 && r < 4 && l >= 0 && t >= 0 && l < w && t < d && (r & 1 ? w === F[1] && d === F[0] : w === F[0] && d === F[1]); };
-export const footCode = (f) => { if (!f) return 0; const n = 1 + f[0] + f[1] * 8 + f[2] * 64 + f[3] * 512 + f[4] * 4096; return f[5] ? n + "." + f[5] : n; };
-export const footFrom = (c) => typeof c === "string" && c.includes(".") ? [...footFrom(+c.split(".")[0]), c.split(".")[1]] : c ? (c--, [c & 7, (c >> 3) & 7, (c >> 6) & 7, (c >> 9) & 7, (c >> 12) & 3]) : null;
+export const goodFoot = (b) => { const f = b.foot; if (!f) return true; if (Array.isArray(f) && f.length === 6) { /* one he sized himself */ if (!sizable(b.type) || !goodPlan(f[5], coreFor(b.type)) || !f.slice(0, 5).every(Number.isInteger)) return false; const p = readPlan(f[5]); return p.w === f[2] && p.d === f[3] && f[4] >= 0 && f[4] < 4 && f[0] >= 0 && f[1] >= 0 && p.at(f[0], f[1]) > 0; } if (!Array.isArray(f) || f.length !== 5 || !f.every(Number.isInteger)) return false; const [l, t, w, d, r] = f, F = FOOT[b.type]; return !!F && r >= 0 && r < 4 && l >= 0 && t >= 0 && l < w && t < d && (r & 1 ? w === F[1] && d === F[0] : w === F[0] && d === F[1]); };
+export const footCode = (f) => { if (!f) return 0; if (f[5] && (f[2] > 7 || f[3] > 7 || /[a-z]/.test(f[5]))) return `e${f[0]}_${f[1]}_${f[4]}.${f[5]}`; const n = 1 + f[0] + f[1] * 8 + f[2] * 64 + f[3] * 512 + f[4] * 4096; return f[5] ? n + "." + f[5] : n; };
+export const footFrom = (c) => typeof c === "string" && c[0] === "e" ? ((m) => { if (!m) return [0, 0, 0, 0, 0]; const p = readPlan(m[4]); return [+m[1], +m[2], p.w, p.d, +m[3], m[4]]; })(/^e(\d+)_(\d+)_(\d)\.([0-3gcdef/]+)$/.exec(c)) : typeof c === "string" && c.includes(".") ? [...footFrom(+c.split(".")[0]), c.split(".")[1]] : c ? (c--, [c & 7, (c >> 3) & 7, (c >> 6) & 7, (c >> 9) & 7, (c >> 12) & 3]) : null;
 /* what is seen on a tile with these pieces on it, in the order they were set: the top one, or the wall with its height and the stair up it */
 export function shows(s) { const walls = s.filter((v) => v.type === "wall").length, t = walls ? s[walls - 1] : s[s.length - 1], up = walls && s.find((v) => v.type === "stairs"); return { type: t ? t.type : null, level: t ? t.level : 0, rot: t ? t.rotation : 0, stack: walls, steps: up ? 1 + (up.rotation & 3) : 0 }; }

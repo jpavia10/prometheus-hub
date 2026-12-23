@@ -1,6 +1,6 @@
-/* One building by its name: "big_keep:3", "bakery:1", "home_111/100_0_0.0_house:2". No three.js here, so a background thread can use it too (site-worker.js) */
-import { MODELS, PARTS } from "./models.js"; import { home } from "./homes.js";
-export const model = (B, key) => { const [name, lv, part] = key.split(":"); if (name.startsWith("home_")) { const [, plan, face, own, style] = name.split("_"); return home(B, plan, +lv || 1, +face || 0, false, own ? own.split(".").map(Number) : [0, 0], style); } (part ? PARTS[name] : MODELS[name])(B, +lv || 1); };
+/* One building by its name: "big_keep:3", "bakery:1", "home_111/100_0_0.0_house:2", "estate_cc1/ccg_0_0.0_windmill:2" (rest_ for all but the building itself). No three.js here, so a background thread can use it too (site-worker.js) */
+import { MODELS, PARTS } from "./models.js"; import { home } from "./homes.js"; import { estate, rest } from "./estate.js";
+export const model = (B, key) => { const [name, lv, part] = key.split(":"); if (name.startsWith("estate_") || name.startsWith("rest_")) { const [what, plan, face, own, type] = name.split("_"); return (what === "rest" ? rest : estate)(B, plan, +lv || 1, +face || 0, own ? own.split(".").map(Number) : [0, 0], type); } if (name.startsWith("home_")) { const [, plan, face, own, style] = name.split("_"); return home(B, plan, +lv || 1, +face || 0, false, own ? own.split(".").map(Number) : [0, 0], style); } (part ? PARTS[name] : MODELS[name])(B, +lv || 1); };
 /* models as they stand in the picture: [key, how it is bent (0 as it is, 1 a length of wall, 2 an arm), [x, y, z, yaw], [taller by, length or seed, slant, slant or size]].
    The picture bends them on the graphics card (glsl.js); a building site needs them bent here, so that every stone knows where it goes */
 export function placed(B, list) {

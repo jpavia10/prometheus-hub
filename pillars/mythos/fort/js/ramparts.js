@@ -1,7 +1,7 @@
 /* Draws everything that runs: walls with their stairs, gates and towers, and the lighter runs (palisade, fence, hedge, aqueduct).
    The shape of a run comes from walls.js. This file decides what each piece shows: which side is open to a stair, where a higher wall
    ends above a lower one, how far a stair climbs. */
-import { IDX, NAMES } from "./land.js"; import { WALL_H, TYPES } from "./pieces.js"; import { Lines, D8, HALF } from "./walls.js";
+import { IDX, NAMES } from "./land.js"; import { WALL_H, TYPES } from "./pieces.js"; import { Lines, D8, HALF } from "./walls.js"; import { coreOf } from "./plan.js";
 const WALL = IDX.wall, GATE = IDX.gate, TOWER = IDX.tower, STAIRS = IDX.stairs, PI = Math.PI, HP = PI / 2;
 const wallish = (t) => t === WALL || t === GATE || t === TOWER, unit = (x, z) => { const l = Math.hypot(x, z) || 1; return [x / l, z / l]; };
 const O4 = [[0, 1], [1, 0], [0, -1], [-1, 0]]; /* a turn of 0-3; O4[i] is D8[2 * i] */
@@ -16,7 +16,9 @@ export class Ramparts {
   /* does a change here reach further than its own tile? */
   runs(x, y) { for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const t = this.L.tile(x + a, y + b); if (wallish(t) || t === STAIRS || t === IDX.palisade || t === IDX.hedge || t === IDX.fence || t === IDX.aqueduct) return true; } return false; }
   ground(x, y) { return this.L.heightAt(x + .5, y + .5); }
-  height(x, y) { const L = this.L, t = L.tile(x, y); if (t === WALL) return Math.max(1, L.stackAt(x, y)) * WALL_H; let m = 0; for (const i of this.wall.links(x, y)) { const X = x + D8[i][0], Y = y + D8[i][1]; if (L.tile(X, Y) === WALL) m = Math.max(m, L.stackAt(X, Y) * WALL_H); } return t === TOWER ? Math.max(3 * WALL_H, m + .74) : Math.max(1, m + .32); } /* a tower stands high enough over its walls for a man to walk in at a door */
+  height(x, y) { const L = this.L, t = L.tile(x, y); if (t === WALL) return Math.max(1, L.stackAt(x, y)) * WALL_H; let m = 0; for (const i of this.wall.links(x, y)) { const X = x + D8[i][0], Y = y + D8[i][1]; if (L.tile(X, Y) === WALL) m = Math.max(m, L.stackAt(X, Y) * WALL_H); } return t === TOWER ? Math.max(3 * WALL_H, m + .74) + this.storeys(x, y) * WALL_H : Math.max(1, m + .32); } /* a tower stands high enough over its walls for a man to walk in at a door */
+  /* floors he has added to a tower (its foot's plan) */
+  storeys(x, y) { const p = this.L.plotAt(x, y), f = p && p.feet && p.feet.get((y - p.y0) * 750 + x - p.x0), K = f && f[5] && coreOf(f[5]); return K ? K.up : 0; }
   top(x, y) { return wallish(this.L.tile(x, y)) ? this.ground(x, y) + this.height(x, y) : -99; }
 
   /* ---------- stairs ---------- */

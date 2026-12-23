@@ -3,7 +3,7 @@
 import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js";
 import { TYPES, isSurface, isWater } from "./pieces.js";
 export const MAP = 5000, PLOT = 750, HN = 1024, CELL = MAP / HN, WATER = -1.2, ATLAS_W = 2250, ATLAS_H = 1500;
-export const NAMES = Object.keys(TYPES), IDX = Object.fromEntries(NAMES.map((n, i) => [n, i + 1]));
+export const NAMES = [...Object.keys(TYPES), "annex"], IDX = Object.fromEntries(NAMES.map((n, i) => [n, i + 1]));
 const SURF = [0, ...NAMES.map((n) => TYPES[n].surface || 0)], WET = [0, ...NAMES.map((n) => TYPES[n].water ? 1 : 0)];
 const STANDS = [0, ...NAMES.map((n) => !TYPES[n].surface && !TYPES[n].link ? 1 : 0)];
 const HARD = [0, ...NAMES.map((n) => n === "road" || n === "street" || n === "plaza" || n === "gate" || n === "bridge" ? 1 : 0)];
