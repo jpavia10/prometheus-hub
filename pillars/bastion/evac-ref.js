@@ -103,43 +103,50 @@
     fields: [["covers", "Coverage area"]]
   });
 
-  /* Household + Pet (Wolfgang + 4 Cats) Potable Water Gallon-Days & LiFePO4 Wh Autonomy Calculator */
+  /* How long your water and your battery last (22 Dec 2026, second room): it used to open on made-up numbers (30 gal, 3 people, a
+     2,048 Wh bank, an 85 W load). Now every box starts empty except the battery, which comes from Aether when you saved one there, and
+     what you type is kept on this device (prometheus.bastion.autonomy) so it is your own numbers next time. The pets are yours:
+     Wolfgang and the four cats from the pet evacuation list. */
   function mountBastionAutonomy() {
     var app = document.getElementById("app");
     if (!app || document.getElementById("b-autonomy-v2")) return;
-    var aetherCfg = {};
+    var KEY = "prometheus.bastion.autonomy", mine = {}, aetherCfg = {};
+    try { mine = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (_) { mine = {}; }
     try { aetherCfg = JSON.parse(localStorage.getItem("prometheus.aether.solar") || "{}") || {}; } catch (_) {}
-    var defWh = Number(aetherCfg.bankWh) || 2048;
+    var v = function (k, alt) { return mine[k] != null && mine[k] !== "" ? String(mine[k]) : alt != null ? String(alt) : ""; };
+    var aWh = Number(aetherCfg.bankWh) || "";
 
     var sec = document.createElement("section");
     sec.id = "b-autonomy-v2";
-    sec.className = "glass";
-    sec.style.marginTop = "14px";
-    sec.innerHTML = '<h2>Household + Pet Water Gallon-Days &amp; Power-Station Runtime</h2>' +
-      '<p class="stat-s">Sizes potable water reserves (1 gal/person/day + 0.5 gal Wolfgang + 0.15 gal × 4 cats) and 85% DoD LiFePO4 battery autonomy during extended snow-in or PG&amp;E/SCE PSPS shutoffs.</p>' +
-      '<div class="form" style="margin-top:8px">' +
-        '<label class="f">Stored Water (gal)<input id="ba-gal" type="number" min="0" step="1" value="30"></label>' +
-        '<label class="f">People<input id="ba-ppl" type="number" min="1" max="12" value="3"></label>' +
-        '<label class="f">Dogs / Cats<input id="ba-pets" type="text" value="1 dog · 4 cats" readonly></label>' +
-        '<label class="f">Battery Bank (Wh)<input id="ba-wh" type="number" min="100" step="64" value="' + defWh + '"></label>' +
-        '<label class="f">Critical Load (W avg)<input id="ba-w" type="number" min="5" step="5" value="85"></label>' +
+    sec.className = "glass span-12";
+    sec.innerHTML = '<h2>Water and power</h2>' +
+      '<p class="stat-s">How many days your stored water lasts, and how many hours your battery runs, if you are snowed in or the power is cut. Water: a gallon a person a day, half a gallon for Wolfgang and a little for each of the four cats. Battery: 85% of it usable.</p>' +
+      '<div class="form b-auto" style="margin-top:8px">' +
+        '<label class="f">Water stored, gallons<input id="ba-gal" type="number" min="0" step="1" inputmode="numeric" value="' + v("gal") + '"></label>' +
+        '<label class="f">People at home<input id="ba-ppl" type="number" min="1" max="12" inputmode="numeric" value="' + v("ppl") + '"></label>' +
+        '<label class="f">Pets<input id="ba-pets" type="text" value="1 dog · 4 cats" readonly></label>' +
+        '<label class="f">Battery, watt-hours<input id="ba-wh" type="number" min="100" step="64" inputmode="numeric" value="' + v("wh", aWh) + '"></label>' +
+        '<label class="f">What runs on it, watts<input id="ba-w" type="number" min="5" step="5" inputmode="numeric" value="' + v("w") + '"></label>' +
       '</div>' +
       '<div id="ba-out" class="stat-s" style="margin-top:10px"></div>';
-    app.appendChild(sec);
+    var grid = app.querySelector(":scope > section.grid");
+    var look = grid && grid.querySelector(":scope > #look-it-up");
+    if (look) grid.insertBefore(sec, look); else (grid || app).appendChild(sec);
 
-    function update() {
-      var gal = +sec.querySelector("#ba-gal").value || 0;
-      var ppl = Math.max(1, +sec.querySelector("#ba-ppl").value || 3);
-      var wh = Math.max(0, +sec.querySelector("#ba-wh").value || 2048);
-      var w = Math.max(5, +sec.querySelector("#ba-w").value || 85);
-      var dailyGal = +(ppl * 1.0 + 0.5 + 4 * 0.15).toFixed(2);
-      var wDays = +(gal / dailyGal).toFixed(1);
-      var usableWh = Math.round(wh * 0.85);
-      var pHours = +(usableWh / w).toFixed(1);
-      var wPill = wDays >= 7 ? "pill" : (wDays >= 3 ? "pill soon" : "pill over");
-      sec.querySelector("#ba-out").innerHTML =
-        '<span class="' + wPill + '">Water: ' + wDays + ' days</span> (' + dailyGal + ' gal/day incl. Wolfgang &amp; 4 cats; 14-day mountain target = ' + Math.ceil(dailyGal * 14) + ' gal) · ' +
-        '<span class="pill">Power (no solar): ' + pHours + ' hrs</span> (' + usableWh + ' Wh usable @ ' + w + 'W continuous Starlink/fridge draw)';
+    function update(e) {
+      var raw = { gal: sec.querySelector("#ba-gal").value, ppl: sec.querySelector("#ba-ppl").value, wh: sec.querySelector("#ba-wh").value, w: sec.querySelector("#ba-w").value };
+      if (e) try { localStorage.setItem(KEY, JSON.stringify(raw)); } catch (_) {}
+      var out = [];
+      if (raw.gal !== "" && +raw.ppl >= 1) {
+        var gal = +raw.gal || 0, ppl = Math.min(12, +raw.ppl), dailyGal = +(ppl * 1.0 + 0.5 + 4 * 0.15).toFixed(2), wDays = +(gal / dailyGal).toFixed(1);
+        var wPill = wDays >= 7 ? "pill" : (wDays >= 3 ? "pill soon" : "pill over");
+        out.push('<span class="' + wPill + '">Water: ' + wDays + ' days</span> (' + dailyGal + ' gal a day with Wolfgang and the cats; two weeks snowed in takes ' + Math.ceil(dailyGal * 14) + ' gal)');
+      } else out.push("Type the water you have stored and how many people are at home, and the days appear here.");
+      if (+raw.wh > 0 && +raw.w > 0) {
+        var usableWh = Math.round(+raw.wh * 0.85), pHours = +(usableWh / +raw.w).toFixed(1);
+        out.push('<span class="pill">Battery, no sun: ' + pHours + ' hours</span> (' + usableWh + ' Wh usable at ' + (+raw.w) + ' W)');
+      } else out.push("Type your battery's size and what runs on it (a fridge, the internet, a light), and the hours appear here.");
+      sec.querySelector("#ba-out").innerHTML = out.join("<br>");
     }
     ["ba-gal", "ba-ppl", "ba-wh", "ba-w"].forEach(function (id) {
       sec.querySelector("#" + id).addEventListener("input", update);
