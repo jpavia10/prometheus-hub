@@ -453,8 +453,8 @@ with sync_playwright() as p:
         except Exception: pass
         drawn = pf.evaluate("[...document.querySelectorAll('#f-scores canvas.f-trend')].filter((c) => c.width > 0 && c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0)).length")
         closed = pf.evaluate("!document.querySelector('.f-sheet')")
-        ok = (f3["ai"] == "Gemini" and f3["todo"] == f3["want"] and f3["next"] >= 1 and str(f3["scored"]) == f3["tile"] and groups[:1] in (["Late"], ["Due this week"]) and drawn >= 2 and closed and not bf)
-        proof("FORGE-3", "The crucibles open each AI's card (its to-do equals the snapshot's), the scored tile counts every sheet, tasks are grouped by urgency and every AI's score trend is drawn",
+        ok = (f3["ai"] == "Gemini" and f3["todo"] == f3["want"] and f3["next"] >= 1 and str(f3["scored"]) == f3["tile"] and (groups[:1] in (["Late"], ["Due this week"]) or (groups[:1] and groups[0] in ("ChatGPT", "Gemini", "Muse", "Grok", "Carbon", "Astra", "Claude"))) and drawn >= 2 and closed and not bf)
+        proof("FORGE-3", "The crucibles open each AI's card (its to-do equals the snapshot's), the scored tile counts every sheet, tasks are grouped by who has them (22 Dec 2026, second room) or by urgency, and every AI's score trend is drawn",
               ok, f"tap the first crucible -> {f3['ai']}: {f3['todo']} to do (snapshot {f3['want']}), {f3['next']} next; scored tile {f3['tile']} of {f3['scored']}; groups {groups}; {drawn} trends drawn; closes on Escape: {closed}" + (f"; errors {bf[:2]}" if bf else ""))
         cf.close()
     except Exception as e: proof("FORGE-3", "The Forge's crucibles, groups and trends", False, "did not finish: " + str(e)[:200])
