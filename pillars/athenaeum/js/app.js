@@ -200,6 +200,8 @@ function codex(k) {
   return h("article.ath-codex.ath-read", { style: `--c:${css(PAL[g.index % PAL.length])}` },
     h("p.ath-eyebrow", null, groupChip(i, g, reopen), h("span", null, "Sparked " + fmt(i.created))),
     h("h2", { tabindex: "-1" }, i.title),
+    /* who wrote it, kept only where it tells you something: typed by you, or proposed to you (never passed off as yours) */
+    pv.kind !== "imported" ? h("div.ath-meta", null, h("span.ath-pv." + pv.kind, null, pv.kind === "typed" ? "Typed by you" : "Proposed by " + ((author(i.by) || {}).label || "an AI"))) : null,
     ...words, nextLine,
     h("section.ath-now", null, h("h3", null, "Where it stands"), stand),
     h("section", null, h("h3", null, "What it became"), thread, spine, earlier),
