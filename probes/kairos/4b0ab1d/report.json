@@ -1,0 +1,269 @@
+{
+ "pillar": "kairos",
+ "taken": "2026-12-23T02:11:22Z",
+ "sets": {
+  "before": {
+   "commit": "fd2b484ba89504b609c7ce9a416ffffe1106e458",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.5,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 4651
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.65,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 4081
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "4b0ab1dc61bbf50601e6d37ba5d323e03b4e5873",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-02-soon.png",
+      "phone-02-done.png",
+      "phone-02-landed.png",
+      "phone-03-added.png",
+      "phone-04-focus.png",
+      "phone-05-month.png"
+     ],
+     "errors": [],
+     "load_s": 0.42,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 5153
+     },
+     "card": {
+      "kicker": "Next to do",
+      "title": "Kern County supplemental tax, first payment",
+      "go": "Mark it done",
+      "also": "Official page"
+     },
+     "soon": [
+      "Christmas Day | In 3 days \u00b7 Fri \u00b7 federal holiday",
+      "Kern County supplemental tax, first payment | In 9 days \u00b7 Thu \u00b7 Kern County Treasurer-Tax Collector",
+      "New Year's Day | In 10 days \u00b7 Fri \u00b7 federal holiday",
+      "Federal estimated tax, fourth payment for 2026 | In 24 days \u00b7 Fri \u00b7 tax deadline",
+      "Last day to appeal a Kern County supplemental assessment | In 24 days \u00b7 Fri \u00b7 Kern County Assessment Appeals Board",
+      "California estimated tax, fourth payment (30%) | In 24 days \u00b7 Fri \u00b7 California Franchise Tax Board"
+     ],
+     "gold_done": {
+      "kicker": "Marked done",
+      "title": "Kern County supplemental tax, first payment",
+      "go": "What's next",
+      "also": "Undo"
+     },
+     "gold_undone": {
+      "kicker": "Next to do",
+      "title": "Kern County supplemental tax, first payment",
+      "go": "Mark it done",
+      "also": "Official page"
+     },
+     "landed": {
+      "landed": "Christmas Day",
+      "top": 360,
+      "inView": true,
+      "next": "Christmas Day",
+      "shown": 10,
+      "y": 2624
+     },
+     "added": {
+      "kicker": "Added to your year",
+      "title": "dentist",
+      "go": "Add another",
+      "also": "Undo"
+     },
+     "undone": {
+      "card": {
+       "kicker": "Next to do",
+       "title": "Kern County supplemental tax, first payment",
+       "go": "Mark it done",
+       "also": "Official page"
+      },
+      "events": 0
+     },
+     "after_reload": {
+      "kicker": "Next to do",
+      "title": "dentist",
+      "go": "Mark it done",
+      "also": "Focus block"
+     },
+     "done": {
+      "kicker": "Marked done",
+      "title": "dentist",
+      "go": "What's next",
+      "also": "Undo"
+     },
+     "undo_done": {
+      "kicker": "Next to do",
+      "title": "dentist",
+      "go": "Mark it done",
+      "also": "Focus block"
+     },
+     "focus": {
+      "left": 1498,
+      "card": {
+       "kicker": "Focus block \u00b7 Pomodoro Technique (25/5)",
+       "title": "25 min left of 25",
+       "go": "Focus clock",
+       "also": "Stop it"
+      }
+     },
+     "month": {
+      "sel": {
+       "month": 11,
+       "row": null
+      },
+      "card": {
+       "kicker": "December \u00b7 1 of yours, 3 other dates",
+       "title": "dentist",
+       "go": "Mark it done",
+       "also": "Whole year"
+      }
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-02-soon.png",
+      "desktop-02-done.png",
+      "desktop-02-landed.png",
+      "desktop-03-added.png",
+      "desktop-04-focus.png",
+      "desktop-05-month.png"
+     ],
+     "errors": [],
+     "load_s": 0.54,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 4630
+     },
+     "card": {
+      "kicker": "Next to do",
+      "title": "Kern County supplemental tax, first payment",
+      "go": "Mark it done",
+      "also": "Official page"
+     },
+     "soon": [
+      "Christmas Day | In 3 days \u00b7 Fri \u00b7 federal holiday",
+      "Kern County supplemental tax, first payment | In 9 days \u00b7 Thu \u00b7 Kern County Treasurer-Tax Collector",
+      "New Year's Day | In 10 days \u00b7 Fri \u00b7 federal holiday",
+      "Federal estimated tax, fourth payment for 2026 | In 24 days \u00b7 Fri \u00b7 tax deadline",
+      "Last day to appeal a Kern County supplemental assessment | In 24 days \u00b7 Fri \u00b7 Kern County Assessment Appeals Board",
+      "California estimated tax, fourth payment (30%) | In 24 days \u00b7 Fri \u00b7 California Franchise Tax Board"
+     ],
+     "gold_done": {
+      "kicker": "Marked done",
+      "title": "Kern County supplemental tax, first payment",
+      "go": "What's next",
+      "also": "Undo"
+     },
+     "gold_undone": {
+      "kicker": "Next to do",
+      "title": "Kern County supplemental tax, first payment",
+      "go": "Mark it done",
+      "also": "Official page"
+     },
+     "landed": {
+      "landed": "Christmas Day",
+      "top": 394,
+      "inView": true,
+      "next": "Christmas Day",
+      "shown": 10,
+      "y": 2568
+     },
+     "added": {
+      "kicker": "Added to your year",
+      "title": "dentist",
+      "go": "Add another",
+      "also": "Undo"
+     },
+     "undone": {
+      "card": {
+       "kicker": "Next to do",
+       "title": "Kern County supplemental tax, first payment",
+       "go": "Mark it done",
+       "also": "Official page"
+      },
+      "events": 0
+     },
+     "after_reload": {
+      "kicker": "Next to do",
+      "title": "dentist",
+      "go": "Mark it done",
+      "also": "Focus block"
+     },
+     "done": {
+      "kicker": "Marked done",
+      "title": "dentist",
+      "go": "What's next",
+      "also": "Undo"
+     },
+     "undo_done": {
+      "kicker": "Next to do",
+      "title": "dentist",
+      "go": "Mark it done",
+      "also": "Focus block"
+     },
+     "focus": {
+      "left": 1498,
+      "card": {
+       "kicker": "Focus block \u00b7 Pomodoro Technique (25/5)",
+       "title": "25 min left of 25",
+       "go": "Focus clock",
+       "also": "Stop it"
+      }
+     },
+     "month": {
+      "sel": {
+       "month": 11,
+       "row": null
+      },
+      "card": {
+       "kicker": "December \u00b7 1 of yours, 3 other dates",
+       "title": "dentist",
+       "go": "Mark it done",
+       "also": "Whole year"
+      }
+     }
+    }
+   ]
+  }
+ }
+}
