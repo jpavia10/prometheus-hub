@@ -1,0 +1,261 @@
+{
+ "pillar": "foundry",
+ "taken": "2026-12-23T01:44:22Z",
+ "sets": {
+  "before": {
+   "commit": "fd2b484ba89504b609c7ce9a416ffffe1106e458",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.48,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3701
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.4,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        941,
+        40,
+        "Simulate Technology Readiness "
+       ]
+      ],
+      "wide": 1440,
+      "high": 14683
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "988e10834ce8259bb44a08187e864a525946081f",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-sheet.png",
+      "phone-05-started.png",
+      "phone-06-parts.png",
+      "phone-07-stage.png",
+      "phone-08-reloaded.png"
+     ],
+     "errors": [],
+     "load_s": 0.22,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3685
+     },
+     "start": {
+      "focus": 0,
+      "n": 11,
+      "card": {
+       "kicker": "On the drafting table \u00b7 01 of 11",
+       "title": "Modular self-expanding conveyor system on trailers",
+       "sub": "concept",
+       "go": "Start the build",
+       "also": "Next drawing"
+      }
+     },
+     "turned": {
+      "focus": 1,
+      "card": {
+       "kicker": "On the drafting table \u00b7 02 of 11",
+       "title": "Automated ocean-cleanup freighter with drone collectors",
+       "sub": "concept",
+       "go": "Start the build",
+       "also": "Next drawing"
+      }
+     },
+     "started": {
+      "projects": 1,
+      "title": "Automated ocean-cleanup freighter with drone collectors",
+      "titleTop": 216,
+      "fieldBottom": 499,
+      "vh": 832,
+      "said": "Started: Automated ocean-cleanup freighter with drone collectors is on the bench, at ResearchUndo"
+     },
+     "worked": {
+      "next": "Price the trailer axles",
+      "parts": [
+       {
+        "name": "Trailer axle",
+        "cost": 240,
+        "have": true
+       }
+      ],
+      "said": "Trailer axle is in handUndo",
+      "card": {
+       "kicker": "Saved \u00b7 Research",
+       "title": "Automated ocean-cleanup freighter with drone collectors",
+       "sub": "Trailer axle is in hand",
+       "go": "Step done",
+       "also": "Undo"
+      }
+     },
+     "done": {
+      "next": "",
+      "last": {
+       "date": "2026-12-22",
+       "text": "Done: Price the trailer axles"
+      },
+      "said": "Done: Price the trailer axles. What's next?Undo"
+     },
+     "undone": {
+      "next": "Price the trailer axles",
+      "logs": 2
+     },
+     "staged": {
+      "stage": "Design",
+      "card": {
+       "kicker": "Saved \u00b7 Design",
+       "title": "Automated ocean-cleanup freighter with drone collectors",
+       "sub": "Research done: on to Design",
+       "go": "Step done",
+       "also": "Undo"
+      }
+     },
+     "reloaded": {
+      "onTable": "Automated ocean-cleanup freighter with drone collectors",
+      "project": true,
+      "next": "Price the trailer axles",
+      "parts": 1,
+      "sheet": "Automated ocean-cleanup freighter with drone collectors"
+     },
+     "after": 0,
+     "result": "started, worked, undone, reloaded and taken back"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-sheet.png",
+      "desktop-05-started.png",
+      "desktop-06-parts.png",
+      "desktop-07-stage.png",
+      "desktop-08-reloaded.png"
+     ],
+     "errors": [],
+     "load_s": 0.24,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        941,
+        40,
+        "Simulate Technology Readiness "
+       ]
+      ],
+      "wide": 1440,
+      "high": 5850
+     },
+     "start": {
+      "focus": 0,
+      "n": 11,
+      "card": {
+       "kicker": "On the drafting table \u00b7 01 of 11",
+       "title": "Modular self-expanding conveyor system on trailers",
+       "sub": "concept",
+       "go": "Start the build",
+       "also": "Next drawing"
+      }
+     },
+     "turned": {
+      "focus": 1,
+      "card": {
+       "kicker": "On the drafting table \u00b7 02 of 11",
+       "title": "Automated ocean-cleanup freighter with drone collectors",
+       "sub": "concept",
+       "go": "Start the build",
+       "also": "Next drawing"
+      }
+     },
+     "started": {
+      "projects": 1,
+      "title": "Automated ocean-cleanup freighter with drone collectors",
+      "titleTop": 220,
+      "fieldBottom": 438,
+      "vh": 900,
+      "said": "Started: Automated ocean-cleanup freighter with drone collectors is on the bench, at ResearchUndo"
+     },
+     "worked": {
+      "next": "Price the trailer axles",
+      "parts": [
+       {
+        "name": "Trailer axle",
+        "cost": 240,
+        "have": true
+       }
+      ],
+      "said": "Trailer axle is in handUndo",
+      "card": {
+       "kicker": "Saved \u00b7 Research",
+       "title": "Automated ocean-cleanup freighter with drone collectors",
+       "sub": "Trailer axle is in hand",
+       "go": "Step done",
+       "also": "Undo"
+      }
+     },
+     "done": {
+      "next": "",
+      "last": {
+       "date": "2026-12-22",
+       "text": "Done: Price the trailer axles"
+      },
+      "said": "Done: Price the trailer axles. What's next?Undo"
+     },
+     "undone": {
+      "next": "Price the trailer axles",
+      "logs": 2
+     },
+     "staged": {
+      "stage": "Design",
+      "card": {
+       "kicker": "Saved \u00b7 Design",
+       "title": "Automated ocean-cleanup freighter with drone collectors",
+       "sub": "Research done: on to Design",
+       "go": "Step done",
+       "also": "Undo"
+      }
+     },
+     "reloaded": {
+      "onTable": "Automated ocean-cleanup freighter with drone collectors",
+      "project": true,
+      "next": "Price the trailer axles",
+      "parts": 1,
+      "sheet": "Automated ocean-cleanup freighter with drone collectors"
+     },
+     "after": 0,
+     "result": "started, worked, undone, reloaded and taken back"
+    }
+   ]
+  }
+ }
+}
