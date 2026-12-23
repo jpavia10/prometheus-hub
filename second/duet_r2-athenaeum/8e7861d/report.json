@@ -1,0 +1,76 @@
+{
+ "taken": "2026-12-23T02:30:21Z",
+ "pillars": {
+  "athenaeum": {
+   "load_s": 0.85,
+   "first": {
+    "url": "/pillars/athenaeum/",
+    "y": 0,
+    "pageScreens": 4.6,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Where your thinking moved last",
+     "Worth another look",
+     "Kept around this time of year",
+     "Ideas kept whole",
+     "Cause and consequence",
+     "Ideas you've built or started"
+    ],
+    "tabs": [],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 879,
+    "img_kb": 135,
+    "all_kb": 1302,
+    "long_ms": 2502,
+    "longest_ms": 223
+   },
+   "gold": "Open this idea",
+   "goldTitle": "The intelligence-building interactive story engine",
+   "land": {
+    "url": "/pillars/athenaeum/#idea/imp20261113-15",
+    "y": 0,
+    "pageScreens": 1,
+    "cover": 108,
+    "topEl": "span \"Sparked Jan 2, 2023\"",
+    "fieldsInView": 1,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Where your thinking moved last",
+     "Worth another look",
+     "Kept around this time of year",
+     "Ideas kept whole",
+     "Cause and consequence",
+     "Ideas you've built or started"
+    ],
+    "tabs": [
+     "Sky",
+     "Threads",
+     "Library",
+     "Chronicle",
+     "Index",
+     "Shelf"
+    ],
+    "small": [],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
