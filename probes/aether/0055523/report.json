@@ -1,0 +1,199 @@
+{
+ "pillar": "aether",
+ "taken": "2026-12-23T02:10:05Z",
+ "sets": {
+  "before": {
+   "commit": "fd2b484ba89504b609c7ce9a416ffffe1106e458",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.73,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input",
+        24,
+        22,
+        ""
+       ]
+      ],
+      "wide": 384,
+      "high": 7266
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.32,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input.pk-cp-range",
+        889,
+        40,
+        "Example solar array rated Watt"
+       ],
+       [
+        "input",
+        24,
+        22,
+        ""
+       ]
+      ],
+      "wide": 1440,
+      "high": 5580
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "0055523f71617db6032def9faef1268292549830",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-03-log.png",
+      "phone-04-logged.png"
+     ],
+     "errors": [],
+     "load_s": 0.31,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "button.chip.on",
+        37,
+        44,
+        "All"
+       ]
+      ],
+      "wide": 384,
+      "high": 4172
+     },
+     "before": {
+      "card": {
+       "kicker": "The passes \u00b7 Last light 5:17 pm \u00b7 full moon",
+       "title": "Log the passes before you drive",
+       "go": "Log Grapevine"
+      },
+      "passes": [
+       "unlogged",
+       "unlogged",
+       "unlogged"
+      ]
+     },
+     "tap_via": "road",
+     "form_on": "pmc",
+     "after": {
+      "card": {
+       "kicker": "Logged today 6:10 pm \u00b7 Last light 5:17 pm \u00b7 full moon",
+       "title": "Mil Potrero Hwy: chains required",
+       "go": "Log Grapevine"
+      },
+      "also": "Undo",
+      "scrollY": 0,
+      "passes": [
+       "tejon:unlogged",
+       "frazier:unlogged",
+       "pmc:chains"
+      ]
+     },
+     "after_reload": {
+      "card": {
+       "kicker": "Mil Potrero Hwy \u00b7 chains \u00b7 today 6:10 pm \u00b7 Last light 5:17 pm \u00b7 full moon",
+       "title": "Gusts on the grade, shaded ice",
+       "go": "Log Grapevine"
+      },
+      "passes": [
+       "tejon:unlogged:-",
+       "frazier:unlogged:-",
+       "pmc:chains:timed"
+      ]
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-03-log.png",
+      "desktop-04-logged.png"
+     ],
+     "errors": [],
+     "load_s": 0.28,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "button.chip.on",
+        37,
+        44,
+        "All"
+       ]
+      ],
+      "wide": 1440,
+      "high": 3917
+     },
+     "before": {
+      "card": {
+       "kicker": "The passes \u00b7 Last light 5:17 pm \u00b7 full moon",
+       "title": "Log the passes before you drive",
+       "go": "Log Grapevine"
+      },
+      "passes": [
+       "unlogged",
+       "unlogged",
+       "unlogged"
+      ]
+     },
+     "tap_via": "sign",
+     "form_on": "tejon",
+     "after": {
+      "card": {
+       "kicker": "Logged today 6:10 pm \u00b7 Last light 5:17 pm \u00b7 full moon",
+       "title": "I-5 Tejon / Grapevine: chains required",
+       "go": "Log Home road"
+      },
+      "also": "Undo",
+      "scrollY": 0,
+      "passes": [
+       "tejon:chains",
+       "frazier:unlogged",
+       "pmc:unlogged"
+      ]
+     },
+     "after_reload": {
+      "card": {
+       "kicker": "I-5 Tejon / Grapevine \u00b7 chains \u00b7 today 6:10 pm \u00b7 Last light 5:17 pm \u00b7 full moon",
+       "title": "Gusts on the grade, shaded ice",
+       "go": "Log Home road"
+      },
+      "passes": [
+       "tejon:chains:timed",
+       "frazier:unlogged:-",
+       "pmc:unlogged:-"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
