@@ -1,0 +1,78 @@
+{
+ "taken": "2026-12-23T02:11:18Z",
+ "pillars": {
+  "kairos": {
+   "load_s": 0.66,
+   "first": {
+    "url": "/pillars/kairos/",
+    "y": 0,
+    "pageScreens": 6.2,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Later this year",
+     "The clock's tools"
+    ],
+    "tabs": [
+     "Now",
+     "Coming up",
+     "14 days",
+     "Risks",
+     "Add"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 345,
+    "img_kb": 125,
+    "all_kb": 603,
+    "long_ms": 3003,
+    "longest_ms": 207
+   },
+   "gold": "Mark it done",
+   "goldTitle": "Kern County supplemental tax, first payment",
+   "land": {
+    "url": "/pillars/kairos/",
+    "y": 0,
+    "pageScreens": 6.1,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Later this year",
+     "The clock's tools"
+    ],
+    "tabs": [
+     "Now",
+     "Coming up",
+     "14 days",
+     "Risks",
+     "Add"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
