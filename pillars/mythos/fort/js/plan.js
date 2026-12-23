@@ -57,3 +57,11 @@ export function liesOf(kind, t) { const p = readPlan(t), C = cellsOf(t), h = Mat
 export function shapeOf(t) { const thin = (rows) => { const R = []; for (const r of rows) if (!R.length || R[R.length - 1].join() !== r.join()) R.push(r); return R; }, across = (R) => R[0].map((_, i) => R.map((r) => r[i])), norm = (s) => { let R = readPlan(s).rows.map((r) => r.map((v) => +(v > 0))); R = across(thin(across(thin(R)))); return writePlan(R); }, me = norm(t); if (!t.includes("0")) { const p = readPlan(t); return Math.min(p.w, p.d) === 1 && Math.max(p.w, p.d) > 1 ? "line" : ""; } for (const k in SHAPES) { if (k === "line") continue; let q = SHAPES[k][1]; for (const m of [q, flip(q)]) { let o = m; for (let i = 0; i < 4; i++) { if (norm(o) === me) return k; o = turnPlan(o).t; } } } return ""; }
 /* a shape set down where the old one stood: same middle, near enough. Returns { t, x0, y0 } */
 export function reshape(kind, f) { const L = liesOf(kind, f.t); if (!L.length) return null; const at = L.indexOf(f.t), t = L[shapeOf(f.t) === kind && at >= 0 ? (at + 1) % L.length : 0], p = readPlan(f.t), q = readPlan(t); const mid = f.mid || [f.x0 + p.w / 2, f.y0 + p.d / 2]; /* turning it again and again must not walk it across the land */ return { ...f, t, mid, x0: Math.round(mid[0] - q.w / 2), y0: Math.round(mid[1] - q.d / 2) }; }
+/* ground a wagon can stand on and stuff can lie on */
+const BARE = new Set(["grass", "meadow", "road", "street", "plaza", "garden", "farm"]); export const bare = (name) => !name || BARE.has(name);
+/* where the stuff for a site is set down: beside it, near the door, on open ground if there is some. box: { plan, face, x0, y0 }; free(x, y): is that tile open
+   -> the middle of the yard, the way out from the wall (a, b) and the tile's own numbers */
+export function yardOf(box, free = () => true) {
+  const p = readPlan(box.plan), d0 = doorIn(box.plan, box.face), O = []; for (const [i, j] of cellsOf(box.plan)) D4.forEach(([a, b], f) => { if (p.at(i + a, j + b)) return; const X = box.x0 + i, Y = box.y0 + j; O.push({ i: X, j: Y, a, b, f, v: Math.hypot(i - d0.i, j - d0.j) + (f === d0.f ? 0 : 1.5) + (free(X + a, Y + b) ? 0 : 20) + (i === d0.i && j === d0.j && f === d0.f ? 1.2 : 0) }); });
+  O.sort((p, q) => p.v - q.v); const e = O[0]; return { ...e, x: e.i + .5 + e.a * .98, y: e.j + .5 + e.b * .98 };
+}

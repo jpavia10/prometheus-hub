@@ -1,3 +1,18 @@
+## [2026-12-23] Claude · The Fort: everything is carried, and nothing is built at once
+
+"I want all resources used in all construction and upgrades to require transport visually from the source to the destination" · "accurate in visual representation" · "I want to confirm no building are built instantly. I want the walls ..." · "raw timber plus processed planks" · "6 stone for a building isnt correct" · "a build priority like in farthest frontier" (Joseph, 23 Dec).
+
+- `js/haul.js` (pure, tested): what is paid for is promised to the site and lies in the store until someone comes for it. People carry 20, carts 160, over ground they can cross, faster on roads. It counts when it is set down, and builders can use only what has come. What is saved from a building lies in a heap and is carried home. A test adds up stores, backs, sites and heaps at every tick: nothing is made or lost.
+- `js/goods.js`, `js/bills.js`: wood is timber, beams and planks. One log, beam, stack of planks or block that is seen is ten, on a shoulder, a cart or a site. Prices are never less than what the models show (`tools/fort/bills.mjs` counts them); wood, stone and iron are counted four times as finely, and what a town had grew by the same.
+- Walls, palisades, gates, towers, stairs, fields, paving, lamps: laid by people, in stretches of up to eight tiles, from the pieces of the real model (`Scene.standing`, `placed` in `js/draw.js`), with rubble between the faces of a wall. They are his when the stretch stands. Undo, calling off and taking down give the goods back the same way.
+- The card of a site shows what has come, what is on its way and what is missing; Do this first, Set aside, fewer or more builders. "N being built" at the top opens the whole list.
+
+Not yet: walls and palisades have no grades to upgrade to, some pieces still have five levels that need fewer, what the town makes is not carried yet, warehouses do not show their stock, no sawmill. Not tried on a real phone.
+
+## [2026-12-23] Claude · The Fort: a raid at a shut gate no longer freezes the game
+
+`realm.js` asks the page how strong the gate is (`w.get`), and `army.js` never connected it, so the first blow on a shut gate stopped every frame after it. Found while wiring something else, confirmed in the running page, fixed, and tested: a unit test now reads every question the engine asks and checks that the page answers it.
+
 ## [2026-12-23] Claude · The Fort: music
 
 "I need music and sound added. Start with music", then "Just make real recordings" (Joseph). Seventeen recorded pieces from the soundtrack of the free game 0 A.D. (Wildfire Games, CC BY-SA 3.0; credits and changes in `audio/fort/CREDITS.md`, and in the game's Music and sound sheet). `js/music.js` picks by what is happening: six by day, one at dawn, two in the evening, two at night, winter's own, one low one when raiders are on the road, drums in the fight, a trumpet when they are beaten. A calm piece plays once and the land is quiet for a while. The speaker button turns on music and sounds, then opens their switches and volumes. Nothing is fetched before that, and tracks are streamed, never kept for offline (30 MB in all).
