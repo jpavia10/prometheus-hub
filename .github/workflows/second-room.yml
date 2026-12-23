@@ -53,9 +53,10 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in $(seq 1 12); do
-            rm -rf pub; git clone -q --depth 1 --branch review-shots "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pub || exit 1
-            rm -rf "pub/$D"; mkdir -p "pub/$D"; cp -r out/* "pub/$D/"
-            cd pub; git add -A; git commit -q -m "second room: ${{ steps.s.outputs.ref }} $SHA"
+            rm -rf pub; git clone -q --depth 1 --filter=blob:none --sparse --branch review-shots "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pub || exit 1
+            # only this run's folder is checked out: the branch holds thousands of pictures and a full clone took 20+ minutes (22 Dec 2026)
+            git -C pub sparse-checkout set "$D"; rm -rf "pub/$D"; mkdir -p "pub/$D"; cp -r out/* "pub/$D/"
+            cd pub; git add -A "$D"; git commit -q -m "second room: ${{ steps.s.outputs.ref }} $SHA"
             if git push -q origin HEAD:review-shots; then exit 0; fi
             cd ..; sleep $(( (RANDOM % 15) + i * 3 ))
           done
