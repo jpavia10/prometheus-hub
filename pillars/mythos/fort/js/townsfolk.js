@@ -10,7 +10,7 @@ export class Townsfolk {
   /* who is under his finger */
   under(p) { const S = this.S; if (S.cam.z < 15 || !S.hits) return null; const r = clamp(S.cam.z * .17, 13, 28); let best = null, bd = r; for (const [q, x, h, y, k] of S.hits) { const s = S.project(x, h + .10 * k, y), d = Math.hypot(s[0] - p[0], s[1] - p[1]); if (d < bd) { bd = d; best = q; } } return best; }
   hit() { const e = this.eye; return e && this.S.hits ? this.S.hits.find((h) => h[0] === e) : null; }
-  close() { this.eye = null; this.follow = false; this.tag.hidden = true; }
+  close() { this.$("#card").classList.remove("person"); this.eye = null; this.follow = false; this.tag.hidden = true; }
   meter(t, v, [w, c]) { const { el } = this; return el("div", { class: "meter " + c }, el("span", {}, t), el("i", {}, el("u", { style: `width:${Math.round(clamp(v, .03, 1) * 100)}%` })), el("b", {}, w)); }
   chip(p, say) { const { el, V } = this, b = el("button", { type: "button", class: "chip", onclick: () => this.show(p, true) }); b.innerHTML = face(p, V); b.append(el("span", {}, el("b", {}, V.first(p)), el("small", {}, say || V.trade(p)))); return b; }
   /* the card. go: bring the picture to them */
@@ -21,10 +21,10 @@ export class Townsfolk {
       el("p", { class: "habit" }, V.habit(p)), el("div", { class: "meters" }, this.meter("Happiness", V.happy(p), MOOD(V.happy(p))), this.meter("Health", p.hp / 100, WELL(p.hp))),
       el("ul", { class: "needs" }, ...(want.length ? want.map((n) => el("li", { class: n.v > 0 ? "mid" : "bad" }, el("b", {}, n.t), el("span", {}, n.d))) : [el("li", { class: "good" }, el("b", {}, "Has everything a person could want."))])),
       el("div", { class: "kin" }, ...(home ? [place(home, "Home")] : []), ...(work ? [place(work, "Work")] : []), ...kin.map(([q, w]) => this.chip(q, w))),
-      el("div", { class: "acts" }, el("button", { type: "button", class: "act go", "aria-pressed": String(this.follow), onclick: () => { if (this.follow) { this.follow = false; this.show(p); } else { this.follow = true; this.find(p); this.follow = true; this.show(p); } } }, this.follow ? "Stop following" : "Follow"))); c.hidden = false; if (go) this.find(p); else this.clear(c); this.wake(400); void C;
+      el("div", { class: "acts" }, el("button", { type: "button", class: "act go", "aria-pressed": String(this.follow), onclick: () => { if (this.follow) { this.follow = false; this.show(p); } else { this.follow = true; this.find(p); this.follow = true; this.show(p); } } }, this.follow ? "Stop following" : "Follow"))); c.hidden = false; c.classList.add("person"); if (go) this.find(p); else this.clear(c); this.wake(400); void C;
   }
   /* the card must not lie over the one it is about */
-  clear(c) { const h = this.hit(), S = this.S; if (!h || innerWidth > 760) return; const s = S.project(h[1], h[2], h[3]), top = c.getBoundingClientRect().top, want = Math.max(150, (120 + top) / 2 + 20); if (s[1] < top - 46 && s[1] > 150) return; const d = (want - s[1]) / S.cam.z / S.sp; this.goTo(S.cam.x + S.fwd[0] * d, S.cam.y + S.fwd[2] * d, S.cam.z, .45); }
+  clear(c) { const h = this.hit(), S = this.S; if (!h) return; const s = S.project(h[1], h[2], h[3]), box = c.getBoundingClientRect(), top = box.top; if (innerWidth > 760) { /* beside the card, not under it */ if (s[0] < box.left - 40) return; const d = (s[0] - box.left * .55) / S.cam.z; this.goTo(S.cam.x + S.right[0] * d, S.cam.y + S.right[2] * d, S.cam.z, .45); return; } const want = Math.max(150, (120 + top) / 2 + 20); if (s[1] < top - 46 && s[1] > 150) return; const d = (want - s[1]) / S.cam.z / S.sp; this.goTo(S.cam.x + S.fwd[0] * d, S.cam.y + S.fwd[2] * d, S.cam.z, .45); }
   find(p) { const keep = this.follow; this.eye = p; const h = this.hit(), z = Math.max(this.S.cam.z, 46), q = h ? [h[1], h[3]] : this.V.at(p), low = innerWidth < 760 ? innerHeight * .19 / z / this.S.sp : 0; this.goTo(q[0] - this.S.fwd[0] * low, q[1] - this.S.fwd[2] * low, z); if (!h && !keep) this.toast(this.V.block(p.h) ? "Indoors just now. This is where they live." : "Not about just now."); this.follow = keep; }
   /* every frame: the name over the one he picked, and the picture going with them */
   frame() {
