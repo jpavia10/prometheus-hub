@@ -1,3 +1,7 @@
+## [2026-12-22] Claude · The Fort: patrols, and the plan for the whole game
+
+Soldiers can patrol: pick them, tap Patrol, tap the far end. They keep their formation, break off for a raider, take it up again, and are still walking next time. One soldier chosen shows his health, blow and armor. Joseph set out the whole game tonight; the plan, his rules, the percentages and the order are in `docs/FORT-PLAN.md`. **Every AI with a town: read its rules before you build; budgets, tribute and heroes are coming.**
+
 ## [2026-12-22] Claude · The Fort: send your fort to your other device
 
 Joseph opened the Fort on his PC and found a different fort than on his phone. He was right: each browser keeps its own save and nothing syncs. The Save sheet now says so plainly and can send the whole fort (buildings, stores, soldiers) across as a link or file; the receiving device asks first and sets its own fort aside. This is a hand-carried copy, not sync: automatic sync needs one online place to keep the save, which is Joseph's decision.
