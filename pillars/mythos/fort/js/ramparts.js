@@ -1,7 +1,7 @@
 /* Draws everything that runs: walls with their stairs, gates and towers, and the lighter runs (palisade, fence, hedge, aqueduct).
    The shape of a run comes from walls.js. This file decides what each piece shows: which side is open to a stair, where a higher wall
    ends above a lower one, how far a stair climbs. */
-import { IDX } from "./land.js"; import { WALL_H } from "./pieces.js"; import { Lines, D8, HALF } from "./walls.js";
+import { IDX, NAMES } from "./land.js"; import { WALL_H, TYPES } from "./pieces.js"; import { Lines, D8, HALF } from "./walls.js";
 const WALL = IDX.wall, GATE = IDX.gate, TOWER = IDX.tower, STAIRS = IDX.stairs, PI = Math.PI, HP = PI / 2;
 const wallish = (t) => t === WALL || t === GATE || t === TOWER, unit = (x, z) => { const l = Math.hypot(x, z) || 1; return [x / l, z / l]; };
 const O4 = [[0, 1], [1, 0], [0, -1], [-1, 0]]; /* a turn of 0-3; O4[i] is D8[2 * i] */
@@ -16,7 +16,7 @@ export class Ramparts {
   /* does a change here reach further than its own tile? */
   runs(x, y) { for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const t = this.L.tile(x + a, y + b); if (wallish(t) || t === STAIRS || t === IDX.palisade || t === IDX.hedge || t === IDX.fence || t === IDX.aqueduct) return true; } return false; }
   ground(x, y) { return this.L.heightAt(x + .5, y + .5); }
-  height(x, y) { const L = this.L, t = L.tile(x, y); if (t === WALL) return Math.max(1, L.stackAt(x, y)) * WALL_H; let m = 0; for (const i of this.wall.links(x, y)) { const X = x + D8[i][0], Y = y + D8[i][1]; if (L.tile(X, Y) === WALL) m = Math.max(m, L.stackAt(X, Y) * WALL_H); } return t === TOWER ? Math.max(3 * WALL_H, m + .5) : Math.max(1, m + .32); }
+  height(x, y) { const L = this.L, t = L.tile(x, y); if (t === WALL) return Math.max(1, L.stackAt(x, y)) * WALL_H; let m = 0; for (const i of this.wall.links(x, y)) { const X = x + D8[i][0], Y = y + D8[i][1]; if (L.tile(X, Y) === WALL) m = Math.max(m, L.stackAt(X, Y) * WALL_H); } return t === TOWER ? Math.max(3 * WALL_H, m + .74) : Math.max(1, m + .32); } /* a tower stands high enough over its walls for a man to walk in at a door */
   top(x, y) { return wallish(this.L.tile(x, y)) ? this.ground(x, y) + this.height(x, y) : -99; }
 
   /* ---------- stairs ---------- */
@@ -65,6 +65,16 @@ export class Ramparts {
   drawStairs(S, out, x, y) { const f = this.flight(x, y); S.seg(out, "stairs:1:p", f.at[0], f.y, f.at[1], f.yaw, f.rise, f.len, 0, 0); if (f.to && f.y > f.g + .3) S.seg(out, "stairFoot:1:p", f.at[0], f.g, f.at[1], f.yaw, f.y - f.g, 1, 0, 0); }
   /* gates and towers stand square to the wall that runs through them. A gate's own wall lies along its x */
   yaw(x, y, rot, quarter) { const W = this.wall, l = W.links(x, y); if (l.length === 2 && Math.abs(((l[1] - l[0] + 8) % 8) - 4) < 2) { const a = W.node(x + D8[l[0]][0], y + D8[l[0]][1]), b = W.node(x + D8[l[1]][0], y + D8[l[1]][1]); let [dx, dz] = unit(b.x - a.x, b.z - a.z); if (dx < -1e-6 || Math.abs(dx) < 1e-6 && dz > 0) { dx = -dx; dz = -dz; } const r = Math.atan2(-dz, dx); return quarter ? r - Math.round(r / HP) * HP : r; } if (quarter) return 0; let ax = 0, az = 0; for (const i of l) { ax += Math.abs(D8[i][0]); az += Math.abs(D8[i][1]); } return ax === az ? rot * HP : ax > az ? 0 : HP; }
+  /* the doors of a tower (Joseph, 23 Dec 2026: "when a wall meets a tower at the level the soldier is walking, there should be a door ... variable based on where the wall or ground intersects").
+     One on every side a wall comes to, at the height of that wall's walk; and one at the foot, on a side with no wall, towards a road if there is one, else towards the middle of the town.
+     -> [{ side 0-3 of the tower's own faces, along, y over the tower's ground, to: the tile it opens on, foot }] */
+  doors(x, y) {
+    const L = this.L, W = this.wall, g = this.ground(x, y), H = this.height(x, y), yaw = this.yaw(x, y, 0, true), o = [], used = new Set(), tight = new Set(), c = [x + .5, y + .5], face = (dx, dz) => { let best = 0, bv = -9; for (let s = 0; s < 4; s++) { const a = yaw + s * HP, v = Math.sin(a) * dx + Math.cos(a) * dz; if (v > bv) { bv = v; best = s; } } const a = yaw + best * HP; return [best, Math.cos(a) * dx - Math.sin(a) * dz]; };
+    for (const i of W.links(x, y)) { const X = x + D8[i][0], Y = y + D8[i][1], t = L.tile(X, Y); const n = W.node(X, Y), u = unit(n.x - c[0], n.z - c[1]), [side, along] = face(u[0], u[1]); used.add(side); if (i % 2) for (const q of [i - 1, (i + 1) % 8]) tight.add(face(D8[q][0], D8[q][1])[0]); if (t !== WALL) continue; const h = this.top(X, Y) - g; if (h < .1 || h > H - .32 - .28) continue; o.push({ side, along: Math.max(-.34, Math.min(.34, along * .56)), y: h, to: [X, Y], foot: false }); }
+    const p = L.plotAt(x, y), mid = p && p.used ? [(p.used[0] + p.used[2]) / 2 + .5, (p.used[1] + p.used[3]) / 2 + .5] : c, m = unit(mid[0] - c[0] + 1e-4, mid[1] - c[1]); let best = null, bv = -9; for (let i = 0; i < 4; i++) { const [side] = face(O4[i][0], O4[i][1]); if (used.has(side)) continue; const X = x + O4[i][0], Y = y + O4[i][1], t = L.tile(X, Y); if (wallish(t) || t && !this.free(t)) continue; const v = (this.road(t) ? 3 : 0) - (tight.has(side) ? 2 : 0) + O4[i][0] * m[0] + O4[i][1] * m[1]; if (v > bv) { bv = v; best = { side, along: 0, y: Math.max(-.25, Math.min(.25, L.heightAt(c[0] + O4[i][0] * .72, c[1] + O4[i][1] * .72) - g)), to: [X, Y], foot: true }; } } if (best) o.push(best); return o;
+  }
+  free(t) { const n = NAMES[t - 1], T = TYPES[n]; return !!T && !!T.surface && !T.water; }
+  road(t) { return t === IDX.road || t === IDX.street || t === IDX.plaza || t === IDX.bridge; }
   /* a post on every tile and an arm toward every neighbour it holds */
   drawLight(S, out, name, lv, x, y, g, sd, rot) { const F = this.light[name], n = F.node(x, y), a = F.along(x, y), arm = (dx, dz, len) => S.seg(out, name + "Arm:" + lv + ":p", n.x, g, n.z, Math.atan2(dx, dz), 0, len / .5, 0, 0); S.piece(out, name + "Post:" + lv + ":p", n.x, g, n.z, a ? Math.atan2(a[0], a[1]) : 0, 0, sd); if (!n.links.length) { for (const i of [rot, (rot + 2) % 4]) arm(O4[i][0], O4[i][1], .5); return; } for (const i of n.links) { const X = x + D8[i][0], Y = y + D8[i][1]; let m; if (F.own(X, Y)) m = F.meet(x, y, i); else { const q = wallish(this.L.tile(X, Y)) ? this.wall.node(X, Y) : { x: X + .5, z: Y + .5 }, u = unit(n.x - q.x, n.z - q.z); m = [q.x + u[0] * .34, q.z + u[1] * .34]; } arm(m[0] - n.x, m[1] - n.z, Math.hypot(m[0] - n.x, m[1] - n.z)); } }
   /* level stretches on top of the walls where a guard can walk: from x z, to x z, height */
