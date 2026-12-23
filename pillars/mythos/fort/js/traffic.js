@@ -15,11 +15,19 @@ export const RIGS = {
     const P = { m: M.PLANK, c: "#8f6a47", ao: 1 }; B.box(0, .088, 0, .20, .018, .46, { ...P, bottom: 1 }); for (const s of [1, -1]) { B.box(s * .101, .100, 0, .012, .040, .46, { ...P, c: "#7a5636" }); for (const z of [-.20, -.07, .07, .20]) B.box(s * .110, .080, z, .010, .085, .016, { ...P, c: "#6a4a30" }); B.at(s * .126, .092, -.02, PI / 2, () => { B.ring(0, 0, 0, .088, .010, 16, { m: M.PLANK, c: "#5b412b", up: 1 }); for (let k = 0; k < 5; k++) { const a = k * PI / 5; B.bar([Math.cos(a) * .084, Math.sin(a) * .084, 0], [-Math.cos(a) * .084, -Math.sin(a) * .084, 0], .009, { m: M.PLANK, c: "#6a4c33" }); } B.box(0, -.014, 0, .028, .028, .034, { m: M.METAL, c: "#403b37", ao: 1 }); }); B.bar([s * .055, .095, .20], [s * .055, .125, .66], .012, { m: M.PLANK, c: "#5b412b" }); }
     B.box(0, .100, -.232, .20, .035, .012, { ...P, c: "#7a5636" }); B.box(0, .100, .232, .20, .05, .012, { ...P, c: "#7a5636" }); B.bar([-.125, .092, -.02], [.125, .092, -.02], .014, { m: M.METAL, c: "#403b37" });
   },
+  /* two poles and a cloth, in a man's own measure: for carrying the wounded */
+  litter(B) { for (const x of [-.17, .17]) B.bar([x, 0, -.82], [x, 0, .82], .030, { m: M.PLANK, c: "#8a6a48" }); B.box(0, -.012, 0, .33, .014, 1.12, { m: M.CLOTH, c: "#d8ccb0", ao: 1, bottom: 1 }); },
   /* one piece of each good, lying lengthwise along z, its foot at 0. A piece is ten, wherever it is seen (goods.js) */
   p_logs(B) { B.at(0, .021, -.21, 0, () => { const n = 7; for (let i = 0; i < n; i++) { const a = i / n * 2 * PI, b = (i + 1) / n * 2 * PI, p = (t, z) => [Math.cos(t) * .021, Math.sin(t) * .021, z]; B.poly([p(a, 0), p(b, 0), p(b, .42), p(a, .42)].reverse(), { m: M.LOG, c: "#77583c", ao: 1, uv: [[0, 0], [.1, 0], [.1, 1], [0, 1]], n: [a, b, b, a].map((t) => [Math.cos(t), Math.sin(t), 0]).reverse() }); } for (const [z, d] of [[0, -1], [.42, 1]]) { const P = []; for (let i = 0; i < n; i++) { const a = d * i / n * 2 * PI; P.push([Math.cos(a) * .021, Math.sin(a) * .021, z]); } B.poly(P, { c: "#cfa671", ao: 1 }); } }); },
   p_beams(B) { B.box(0, 0, 0, .028, .028, .42, { c: "#c09a66", ao: 1 }); },
   p_planks(B) { for (let i = 0; i < 2; i++) B.box((i ? .003 : -.002), i * .009, i ? .008 : 0, .072, .0085, .40, { c: i ? "#dcbf90" : "#cba974", ao: 1 }); },
   p_stone(B) { B.box(0, 0, 0, .066, .046, .078, { m: M.RUBBLE, c: "#b9ae99", ao: 1, taper: .003 }); },
+  /* ten of each, stacked as they are kept */
+  s_logs(B) { let k = 0; for (const [n, y] of [[4, 0], [3, .037], [2, .074], [1, .111]]) for (let i = 0; i < n; i++, k++) B.at((i - (n - 1) / 2) * .043, y, (k % 3 - 1) * .008, 0, () => RIGS.p_logs(B)); },
+  s_beams(B) { for (let k = 0; k < 10; k++) B.at((k % 5 - 2) * .031, Math.floor(k / 5) * .029, (k % 3 - 1) * .006, 0, () => RIGS.p_beams(B)); },
+  s_planks(B) { for (let k = 0; k < 10; k++) B.at((k % 2 - .5) * .076, Math.floor(k / 2) * .019, (k % 3 - 1) * .006, 0, () => RIGS.p_planks(B)); },
+  s_stone(B) { for (let k = 0; k < 8; k++) B.at((k % 2 - .5) * .088 + (k > 3 ? .004 : 0), Math.floor(k / 4) * .047, (Math.floor(k / 2) % 2 - .5) * .086, k * .07, () => B.box(0, 0, 0, .084, .046, .082, { m: M.RUBBLE, c: k % 3 ? "#b9ae99" : "#aca08b", ao: 1, taper: .003 })); },
+  s_iron(B) { for (let k = 0; k < 10; k++) B.at((k % 5 - 2) * .027, Math.floor(k / 5) * .021, 0, k > 4 ? .06 : 0, () => B.box(0, 0, 0, .024, .02, .12, { m: M.METAL, c: "#6d6a68", ao: 1, taper: .004 })); },
   p_iron(B) { B.box(0, 0, 0, .034, .02, .07, { m: M.METAL, c: "#6d6a68", ao: 1, taper: .006 }); },
   p_food(B) { B.blob(0, .032, 0, .036, { c: "#cdb88e", sq: .85, seed: 3, tiny: 1 }); },
   p_gold(B) { B.box(0, 0, 0, .05, .034, .036, { m: M.PLANK, c: "#7a5636", ao: 1 }); B.box(0, .034, 0, .052, .010, .038, { m: M.METAL, c: "#c79a3c", ao: 1 }); },
