@@ -139,15 +139,17 @@
 
   /* The older "cockpit" decks (kit/*-cockpit.js) mount at the very top of #app, so the gold button used to land on a simulator with
      made-up numbers instead of the pillar's own tools (22 Dec 2026, second-room brief: "'Example' sliders in Garage, Agora, Bastion and
-     Icarus: use his real numbers or remove them"). On a place: those four are not shown; every other deck moves to the end of the tools
-     in one closed fold, "Try the numbers", where it still works and still opens from a link. */
-  const DROP = /^(garage|selling|bastion|icarus)$/, pillarId = body.dataset.pillar || "", KEEP = /^(mythos|kin|ambrosia|demeter|artemis|continuity|privacy)$/;
+     Icarus: use his real numbers or remove them"; the fresh-eyes review found the same in the rest). On a place: the decks built on example
+     numbers are not shown; the ones that are toys or read his own records (the keyboard, the arcade, the focus sound, the trip radar, the
+     AI board, the health rings) stay; every other deck moves to the end of the tools
+     in one closed fold, "Something to play with", where it still works and still opens from a link. */
+  const DROP = /^(garage|selling|bastion|icarus|hearth|aether|quartermaster|atlas|aegis|hermes|polis|records|argus|observatory|foundry)$/, pillarId = body.dataset.pillar || "", KEEP = /^(mythos|kin|ambrosia|demeter|artemis|continuity|privacy)$/;
   function tidyDecks() {
     const app = $("#app"); if (!app || KEEP.test(pillarId)) return;
     const decks = [...app.querySelectorAll(":scope > .pk-cockpit-deck")]; if (!decks.length) return;
     if (DROP.test(pillarId)) { decks.forEach((d) => d.remove()); return; }
     let fold = $(":scope > details.place-more", app);
-    if (!fold) { fold = h("details.place-more", null, h("summary", null, h("b", null, "Try the numbers"), h("span", null, "A model to play with. The numbers are examples unless it says they are yours."))); app.append(fold); }
+    if (!fold) { fold = h("details.place-more", null, h("summary", null, h("b", null, "Something to play with"), h("span", null, "A toy that goes with this room"))); app.append(fold); }
     decks.forEach((d) => fold.append(d));
     const look = $(":scope > .pk-lookup", app); if (look) app.append(look);
   }

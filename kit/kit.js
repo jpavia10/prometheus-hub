@@ -67,6 +67,7 @@
     toast(`${name}: ${f.validationMessage || "needs a value"}`);
   }, true);
   function toast(msg, ms = 6000, undo) {
+    document.querySelectorAll("body > .toast").forEach((o) => o.remove());   // one at a time: a second used to land on top of the first (fresh-eyes review, 22 Dec 2026)
     const t = h("div.toast", { role: "status" });
     t.append(document.createTextNode(msg));
     if (typeof undo === "function") {
