@@ -108,7 +108,7 @@
   function now() {
     const scrub = { label: "Copy without location", go: () => { const el = document.getElementById("ar-scrub-v2"); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); } };
     if (!allowed()) return { kicker: "Argus", title: "The album is locked", sub: "Open the passcode lock to see your photos here.", action: "Copy a photo without location", go: scrub.go };
-    const list = newest(), dups = A.dups(), p = sel && list.find((x) => x.id === sel), f = fresh(); if (album$) album$.hidden = !list.length;
+    const list = newest(), dups = A.dups(), p = sel && list.find((x) => x.id === sel), f = fresh(); if (album$) album$.hidden = scrub$.hidden = !list.length;   /* with no photos the gold card already offers the copy */
     const add = { label: "Add photos", go: pick }, undo = f && f.ids ? { label: "Undo", go: () => undoAdd(f) } : null;
     if (f && f.ids) { const n = f.ids.length, look = f.ids.filter((id) => dups.has(id)).length;
       return { kicker: "Just added", title: `${n} photo${n === 1 ? "" : "s"} on the table`, sub: [ "Location and camera details removed.", look ? `${look === n ? (n === 1 ? "It looks" : "They look") : look + " of them look" + (look === 1 ? "s" : "")} like another photo here.` : "Tap a print to look closer.", f.fails ? `${f.fails} couldn't be read.` : null].filter(Boolean).join(" "), action: "Open it", go: () => A.open(sel || f.ids[0]), also: undo }; }
@@ -158,7 +158,7 @@
   const KINDS = [["single", "Just a photo"], ["before", "Before"], ["after", "After"], ["obverse", "Coin, front"], ["reverse", "Coin, back"]];
   let said = null, chosen = [], thumbs = [], busy = false;
   const fresh = () => (said && Date.now() - said.at < 30000 ? said : null);
-  let album$, file$, pickBox$, ready$, prints$, cap$, for$, kind$, pair$, add$, busy$, said$, more$;
+  let album$, scrub$, file$, pickBox$, ready$, prints$, cap$, for$, kind$, pair$, add$, busy$, said$, more$;
   function pick() {
     if (!TRAY || !file$) return tab("t-add", "#g-form");
     if (PK.reveal) PK.reveal(TRAY); else TRAY.scrollIntoView({ block: "start" });
@@ -189,7 +189,7 @@
       said$, pickBox$, ready$, busy$,
       h("div.a-l-links", null,
         (album$ = h("button.a-l-link", { type: "button", hidden: true, onclick: () => tab("t-all", "#g-grid") }, "The whole album")),
-        h("button.a-l-link", { type: "button", onclick: () => { const el = document.getElementById("ar-scrub-v2"); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); } }, "Copy a photo without location"))));
+        (scrub$ = h("button.a-l-link", { type: "button", hidden: true, onclick: () => { const el = document.getElementById("ar-scrub-v2"); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); } }, "Copy a photo without location")))));
     file$.addEventListener("change", () => { const fs = [...(file$.files || [])]; if (fs.length) choose(fs); });
     ready$.addEventListener("submit", (e) => { e.preventDefault(); addChosen(); });
   }
