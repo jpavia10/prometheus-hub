@@ -1,0 +1,257 @@
+{
+ "pillar": "hermes",
+ "taken": "2026-12-23T01:46:27Z",
+ "sets": {
+  "before": {
+   "commit": "fd2b484ba89504b609c7ce9a416ffffe1106e458",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.34,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3983
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.26,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 3400
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "988e10834ce8259bb44a08187e864a525946081f",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-02-form.png",
+      "phone-03-added.png",
+      "phone-04-boxes.png",
+      "phone-05-bill.png",
+      "phone-06-paid.png"
+     ],
+     "errors": [],
+     "load_s": 0.19,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3206
+     },
+     "empty": {
+      "kicker": "The post room",
+      "title": "Nothing open on the board",
+      "sub": "Log a bill, a reply you owe or something you are waiting on. Only one line, never the mail itself.",
+      "go": "Log an item",
+      "also": "Is it a scam?"
+     },
+     "landed": {
+      "top": 237,
+      "title": "Log something that came",
+      "firstField": 548
+     },
+     "added": {
+      "open": 1,
+      "y": 0,
+      "card": {
+       "kicker": "On the wall now",
+       "title": "PG&E: Electric bill 11",
+       "sub": "A bill to pay \u00b7 $100.00 \u00b7 by Fri 20 Nov (32 days late) \u00b7 your Gmail. Its box is lit above.",
+       "go": "Log another",
+       "also": "Undo"
+      }
+     },
+     "undone_add": {
+      "open": 0,
+      "card": {
+       "kicker": "The post room",
+       "title": "Nothing open on the board",
+       "sub": "Log a bill, a reply you owe or something you are waiting on. Only one line, never the mail itself.",
+       "go": "Log an item",
+       "also": "Is it a scam?"
+      }
+     },
+     "after_reload": {
+      "open": 2,
+      "jump": {
+       "avg": 100,
+       "pct": 20
+      },
+      "card": {
+       "kicker": "1 late",
+       "title": "PG&E: Electric bill 11",
+       "sub": "A bill to pay \u00b7 $100.00 \u00b7 by Fri 20 Nov (32 days late) \u00b7 your Gmail. Record it once you have paid; nothing is paid from here.",
+       "go": "I paid it",
+       "also": "Log an item"
+      }
+     },
+     "chosen": {
+      "sel": null,
+      "card": {
+       "kicker": "1 late",
+       "title": "PG&E: Electric bill 11",
+       "sub": "A bill to pay \u00b7 $100.00 \u00b7 by Fri 20 Nov (32 days late) \u00b7 your Gmail. Record it once you have paid; nothing is paid from here.",
+       "go": "I paid it",
+       "also": "Log an item"
+      }
+     },
+     "still_open": true,
+     "paid": {
+      "open": [
+       "Electric bill 12"
+      ],
+      "money": 1,
+      "card": {
+       "kicker": "Paid. Off the wall",
+       "title": "PG&E: Electric bill 11",
+       "sub": "Next: PG&E, a bill to pay, in 6 days.",
+       "go": "Show the next one",
+       "also": "Undo"
+      }
+     },
+     "undone_pay": {
+      "open": 2,
+      "money": 0,
+      "card": {
+       "kicker": "Late",
+       "title": "PG&E: Electric bill 11",
+       "sub": "A bill to pay \u00b7 $100.00 \u00b7 by Fri 20 Nov (32 days late) \u00b7 your Gmail. Record it once you have paid; nothing is paid from here.",
+       "go": "I paid it",
+       "also": "Open the board"
+      }
+     },
+     "result": "logged with Undo, kept over a reload, paid from the card with Undo"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-02-form.png",
+      "desktop-03-added.png",
+      "desktop-04-boxes.png",
+      "desktop-05-bill.png",
+      "desktop-06-paid.png"
+     ],
+     "errors": [],
+     "load_s": 0.19,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 3061
+     },
+     "empty": {
+      "kicker": "The post room",
+      "title": "Nothing open on the board",
+      "sub": "Log a bill, a reply you owe or something you are waiting on. Only one line, never the mail itself.",
+      "go": "Log an item",
+      "also": "Is it a scam?"
+     },
+     "landed": {
+      "top": 252,
+      "title": "Log something that came",
+      "firstField": 542
+     },
+     "added": {
+      "open": 1,
+      "y": 0,
+      "card": {
+       "kicker": "On the wall now",
+       "title": "PG&E: Electric bill 11",
+       "sub": "A bill to pay \u00b7 $100.00 \u00b7 by Fri 20 Nov (32 days late) \u00b7 your Gmail. Its box is lit above.",
+       "go": "Log another",
+       "also": "Undo"
+      }
+     },
+     "undone_add": {
+      "open": 0,
+      "card": {
+       "kicker": "The post room",
+       "title": "Nothing open on the board",
+       "sub": "Log a bill, a reply you owe or something you are waiting on. Only one line, never the mail itself.",
+       "go": "Log an item",
+       "also": "Is it a scam?"
+      }
+     },
+     "after_reload": {
+      "open": 2,
+      "jump": {
+       "avg": 100,
+       "pct": 20
+      },
+      "card": {
+       "kicker": "1 late",
+       "title": "PG&E: Electric bill 11",
+       "sub": "A bill to pay \u00b7 $100.00 \u00b7 by Fri 20 Nov (32 days late) \u00b7 your Gmail. Record it once you have paid; nothing is paid from here.",
+       "go": "I paid it",
+       "also": "Log an item"
+      }
+     },
+     "chosen": {
+      "sel": null,
+      "card": {
+       "kicker": "1 late",
+       "title": "PG&E: Electric bill 11",
+       "sub": "A bill to pay \u00b7 $100.00 \u00b7 by Fri 20 Nov (32 days late) \u00b7 your Gmail. Record it once you have paid; nothing is paid from here.",
+       "go": "I paid it",
+       "also": "Log an item"
+      }
+     },
+     "still_open": true,
+     "paid": {
+      "open": [
+       "Electric bill 12"
+      ],
+      "money": 1,
+      "card": {
+       "kicker": "Paid. Off the wall",
+       "title": "PG&E: Electric bill 11",
+       "sub": "Next: PG&E, a bill to pay, in 6 days.",
+       "go": "Show the next one",
+       "also": "Undo"
+      }
+     },
+     "undone_pay": {
+      "open": 2,
+      "money": 0,
+      "card": {
+       "kicker": "Late",
+       "title": "PG&E: Electric bill 11",
+       "sub": "A bill to pay \u00b7 $100.00 \u00b7 by Fri 20 Nov (32 days late) \u00b7 your Gmail. Record it once you have paid; nothing is paid from here.",
+       "go": "I paid it",
+       "also": "Open the board"
+      }
+     },
+     "result": "logged with Undo, kept over a reload, paid from the card with Undo"
+    }
+   ]
+  }
+ }
+}
