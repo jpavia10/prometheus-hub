@@ -4,9 +4,9 @@
 import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js";
 import { COMMON, LIGHT, OBJ_VERT, OBJ_FRAG, OBJ_DEPTH, SITE_VERT, SITE_FRAG, GROUND_VERT, GROUND_FRAG, TREE_VERT, TREE_FRAG, TREE_DEPTH, TUFT_VERT, TUFT_FRAG, LAMP_VERT, LAMP_FRAG, SPRITE_VERT, SPRITE_FRAG, WEATHER_VERT, WEATHER_FRAG, FOLK_VERT, BEAM_VERT, BEAM_FRAG } from "./glsl.js";
 import { Mesh } from "./build.js";
-import { MODELS, PARTS } from "./models.js"; import { home } from "./homes.js"; import { SIZED } from "./plan.js";
+import { PARTS } from "./models.js"; import { model } from "./draw.js"; import { SIZED } from "./plan.js";
 /* a home he sized himself is named by its plan and the side its door is on: "home_111/100_0" */
-export const model = (B, key) => { const [name, lv, part] = key.split(":"); if (name.startsWith("home_")) { const [, plan, face, own, style] = name.split("_"); return home(B, plan, +lv || 1, +face || 0, false, own ? own.split(".").map(Number) : [0, 0], style); } (part ? PARTS[name] : MODELS[name])(B, +lv || 1); };
+export { model };
 import { TYPES, WALL_H, isBuilding, footFor } from "./pieces.js";
 import { Ramparts } from "./ramparts.js"; 
 import { NAMES, IDX, PLOT, hash2, noiseTextures } from "./land.js";
