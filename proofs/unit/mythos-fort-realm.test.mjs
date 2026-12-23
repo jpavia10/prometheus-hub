@@ -65,3 +65,11 @@ test("a group forms a block, a line, a wedge, a ring or the line he draws, each 
   const drawn = r.ranks(ms, 0, 0, undefined, "line", [[2505, 2512], [2513, 2512]]); assert.ok(drawn.every((p) => Math.abs(p[1] - 2512) < .01)); assert.ok(Math.abs(Math.min(...drawn.map((p) => p[0])) - 2505) < .01 && Math.abs(Math.max(...drawn.map((p) => p[0])) - 2513) < .01); assert.ok(Math.sin(r.facing) > .9, "facing away from where they came"); apart(r.ranks(ms, 0, 0, undefined, "line", [[2505, 2512], [2506, 2512]]), .2, "a short line makes ranks");
   r.order(ids, { along: [[2505, 2512], [2513, 2512]] }); for (let i = 0; i < 260; i++) r.step(.1); for (const m of ms) { assert.ok(Math.abs(m.y - 2512) < .15, `${m.x},${m.y}`); assert.ok(Math.cos(m.yaw) > .95, "facing the way he drew " + m.yaw); } r.form = "ring"; assert.equal(new Realm(w, JSON.parse(JSON.stringify(r.save()))).form, "ring");
 });
+
+test("a patrol walks there and back, breaks off for a raider, takes it up again, and is still walking next time", () => {
+  const w = world([]), r = new Realm(w), ms = ["sword", "spear", "bow", "sword"].map((u, i) => r.man(u, 0, 2500 + i * .4, 2500)), ids = ms.map((m) => m.id), mid = () => ms.reduce((a, m) => a + m.x / 4, 0); r.peace = true;
+  assert.equal(r.order(ids, { beat: [2512, 2500] }), 4); let far = 0, back = 0, turns = 0; for (let i = 0; i < 900; i++) { r.step(.1); const x = mid(); if (x > 2510.5) { far = 1; if (back) turns++, back = 0; } if (far && x < 2502) back = 1; } assert.ok(far && turns >= 1, "there, back and there again");
+  const again = new Realm(w, JSON.parse(JSON.stringify(r.save()))); again.peace = true; const x0 = again.mine().map((m) => m.x); let went = 0; for (let i = 0; i < 300; i++) { again.step(.1); went = Math.max(went, ...again.mine().map((m, j) => Math.abs(m.x - x0[j]))); } assert.ok(went > 5, "still on patrol after coming back");
+  const foe = r.man("raider", 1, mid(), 2502); foe.hp = 30; for (let i = 0; i < 260; i++) r.step(.1); assert.ok(foe.hp <= 0, "they dealt with him"); assert.ok(ms.filter((m) => m.hp > 0).every((m) => m.beat));
+  r.stop(ids); const at = mid(); for (let i = 0; i < 80; i++) r.step(.1); assert.ok(Math.abs(mid() - at) < .6, "stop ends it"); r.order(ids, { beat: [2512, 2500] }); r.order(ids, { x: 2495, y: 2495 }); assert.ok(ms.every((m) => !m.beat), "a new order ends it");
+});
