@@ -2,8 +2,8 @@
    rules, the tests and the fold can all read it. homes.js builds the house from it. In a block it is the sixth part of its foot:
    foot: [tiles left of x, tiles above y, width, depth, door side, plan]. Tiles with a 0 are not the house's: anything may stand there. */
 export const D4 = [[0, 1], [1, 0], [0, -1], [-1, 0]], MAXW = 6, MAXH = 3, MAXC = 24;
-/* the pieces he can size, all of one tile to begin with */
-export const SIZED = new Set(["house"]);
+/* the pieces he can size, and what each is to begin with: a townhouse has an upper floor from the start */
+export const SIZED = new Map([["house", "1"], ["cottage", "1"], ["townhouse", "2"]]);
 export function readPlan(t) { const rows = String(t).split("/").map((r) => [...r].map(Number)); return { w: rows[0].length, d: rows.length, at: (i, j) => (rows[j] && rows[j][i]) || 0, rows }; }
 export const writePlan = (rows) => rows.map((r) => r.join("")).join("/");
 export const cellsOf = (t) => { const p = readPlan(t), o = []; for (let j = 0; j < p.d; j++) for (let i = 0; i < p.w; i++) if (p.at(i, j)) o.push([i, j, p.at(i, j)]); return o; };

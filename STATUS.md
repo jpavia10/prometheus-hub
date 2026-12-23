@@ -1,7 +1,7 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
-> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the House is dragged to any size and shape, up to 6 by 6 tiles and three floors; the other homes and buildings keep their fixed sizes for now. Builders raise, change, move and take down every building; a house part by part, the others in courses behind scaffolding. Seen with software graphics only, so its speed on a physical phone is unmeasured.
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the House, the Cottage and the Townhouse are dragged to any size and shape, up to 6 by 6 tiles and three floors; the other buildings keep their fixed sizes for now. Builders raise, change, move and take down every building; a house part by part, the others in courses behind scaffolding. Seen with software graphics only, so its speed on a physical phone is unmeasured.
 
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): levels, twelve kinds of soldier with their numbers shown, towers that shoot, loot won back, turning while placing, and sync between devices. Sync was tested in two browsers against a stand-in for GitHub; no real key has been used yet. Speed and sound on a physical phone are still unmeasured. Builders, sizing by dragging and named villagers are planned, not built.
 

@@ -1,3 +1,7 @@
+## [2026-12-23] Claude · The Fort: cottages and townhouses sized too, and wagons that bring the materials
+
+The Cottage and the Townhouse are made of parts and dragged to size like the House, each in its own dress (`LOOKS` in `js/homes.js`): a cottage has limewashed earth walls under deep thatch with flowers round it; a townhouse starts with an upper floor and turns its gable to the street. `SIZED` in `js/plan.js` says which pieces can be sized and what each is to begin with. A wagon brings what a job needs, unloads and leaves. The plan rule for `foot` in the README holds for all three.
+
 ## [2026-12-23] Claude · The Fort: houses dragged to any size, and builders who raise them part by part
 
 Every house in every town is a new model: posts, beams, braces, panels set back between them, windows with sills and shutters, roofs laid in courses. Joseph can drag his to size: arrows on the sides and the roof, and a tap on one part to pull only that part, so an L, T, U, Z, H, cross or closed court comes from where he pulls. Nothing is stretched: `js/plan.js` holds the plan ("111/100", a digit for the floors on each tile), `js/homes.js` cuts it into wings, solves the roofs and builds it from its parts in the order a crew would, and `js/sizing.js` has the handles. A block keeps its plan as a sixth value in `foot`; **the shared world and the fold accept it, so an AI town may use it too** (see the Fort's README).
