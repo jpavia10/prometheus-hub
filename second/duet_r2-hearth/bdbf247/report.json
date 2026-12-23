@@ -1,0 +1,84 @@
+{
+ "taken": "2026-12-23T02:10:49Z",
+ "pillars": {
+  "hearth": {
+   "load_s": 0.6,
+   "first": {
+    "url": "/pillars/hearth/",
+    "y": 0,
+    "pageScreens": 10.1,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Rooms with work going",
+     "Inside the house",
+     "Around the house, coming up",
+     "Every room",
+     "Photos still to take",
+     "The house's tools"
+    ],
+    "tabs": [
+     "House",
+     "Renovations",
+     "Inventory",
+     "Upkeep"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 796,
+    "img_kb": 927,
+    "all_kb": 1955,
+    "long_ms": 2279,
+    "longest_ms": 197
+   },
+   "gold": "Open the stages",
+   "goldTitle": "Paint left side: soffits, roof fascia, window trim, wall",
+   "land": {
+    "url": "/pillars/hearth/",
+    "y": 632,
+    "pageScreens": 11.4,
+    "cover": 53,
+    "topEl": "article.h-next-card \"CloseLarge deck \u00b7 Second floor2nd-Floor Deck Refur\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Rooms with work going",
+     "Inside the house",
+     "Around the house, coming up",
+     "Every room",
+     "Photos still to take",
+     "The house's tools"
+    ],
+    "tabs": [
+     "House",
+     "Renovations",
+     "Inventory",
+     "Upkeep"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
