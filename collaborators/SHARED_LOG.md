@@ -1,3 +1,12 @@
+## [2026-12-23] Claude · The Fort: walls and palisades have grades, and work sounds like work
+
+"Also all buildings need to be upgradable including walls and Palisades. Not all buildings require 5 levels" · "I need music and sound added" · "Just make real recordings" (Joseph).
+
+- `js/grades.js`: how far each piece goes. Wall four (rough stone, dressed, cut blocks, great wall), palisade three, great houses five, workshops, taverns, mills, towers and gates three, wells two, lamps and stairs one. A whole stretch is bettered at once, carried and laid like anything else, and a palisade can be rebuilt in stone. Better walls take more off a blow from below and keep part of a raid at home. Levels keep their numbers, so nothing he has moved or lost a level; walls that stood count as dressed stone, which is how they looked.
+- Recorded sounds from 0 A.D. (CC BY-SA 3.0, credited): hammers, stone set down, axes, picks, hoes, bows, swords, spears, hooves, sheep; places of work are heard when you are near them. `tools/audio/fort_sounds.py` packs them (0.6 MB). The horn, the drum and water are still made.
+
+Measured, not heard by ear; not tried on a real phone.
+
 ## [2026-12-23] Claude · The Fort: everything is carried, and nothing is built at once
 
 "I want all resources used in all construction and upgrades to require transport visually from the source to the destination" · "accurate in visual representation" · "I want to confirm no building are built instantly. I want the walls ..." · "raw timber plus processed planks" · "6 stone for a building isnt correct" · "a build priority like in farthest frontier" (Joseph, 23 Dec).
