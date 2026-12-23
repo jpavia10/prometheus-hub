@@ -6,9 +6,10 @@ export const WOOD = ["logs", "beams", "planks"], GOODS = [...WOOD, "stone", "foo
 export const USE = ["stone", "logs", "beams", "planks", "iron", "gold", "food"];
 /* one drawn log, beam, stack of planks or block is this much, wherever it is seen: on a shoulder, a cart, in a yard or at a site */
 export const PIECE = 10;
-/* the stores: the three woods are kept apart, and .wood is their sum. Giving .wood a number shares it out as it lies */
+/* the stores: the three woods are kept apart, and .wood is their sum. More wood comes in as logs; less goes out of all three alike */
 export function purse(o = {}) {
-  const p = { logs: 0, beams: 0, planks: 0, stone: 0, food: 0, iron: 0, gold: 0 }; Object.defineProperty(p, "wood", { enumerable: false, get() { return p.logs + p.beams + p.planks; }, set(v) { v = Math.max(0, +v || 0); const s = p.logs + p.beams + p.planks; if (v >= s) { const d = v - s; p.logs += d * .4; p.beams += d * .3; p.planks += d * .3; } else { const k = s ? v / s : 0; for (const w of WOOD) p[w] *= k; } } }); for (const k in o) if (k === "wood" || GOODS.includes(k)) p[k] = +o[k] || 0; return p;
+  const p = { logs: 0, beams: 0, planks: 0, stone: 0, food: 0, iron: 0, gold: 0 }; Object.defineProperty(p, "wood", { enumerable: false, get() { return p.logs + p.beams + p.planks; }, set(v) { v = Math.max(0, +v || 0); const s = p.logs + p.beams + p.planks; if (v >= s) p.logs += v - s; else for (const w of WOOD) p[w] *= v / s; } });
+  for (const k in o) if (GOODS.includes(k)) p[k] = +o[k] || 0; if (o.wood > 0) Object.assign(p, { logs: o.wood * .4, beams: o.wood * .35, planks: o.wood * .25 }); return p;
 }
 /* how a price in wood falls into logs, beams and planks for this building, in whole pieces */
 const PLAIN = { gate: [10, 60, 30], tower: [20, 60, 20], palisade: [100, 0, 0], bridge: [40, 20, 40], fence: [70, 0, 30], stairs: [0, 60, 40], farm: [60, 0, 40], orchard: [100, 0, 0], pasture: [70, 0, 30], vineyard: [100, 0, 0], quarry: [50, 30, 20], hedge: [100, 0, 0], aqueduct: [40, 60, 0], orrery: [0, 60, 40] };
