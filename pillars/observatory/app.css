@@ -13,21 +13,18 @@
 #o-chart .o-field { fill: #fff; }
 #o-chart .o-arc { fill: none; stroke: color-mix(in srgb, var(--accent) 26%, transparent); stroke-width: 1; }
 #o-chart .o-spoke { stroke: color-mix(in srgb, var(--accent) 13%, transparent); stroke-width: 1; }
-#o-chart .o-sweep { stroke: color-mix(in srgb, var(--accent) 32%, transparent); stroke-width: 1.5; }
 #o-chart .o-horizon { stroke: color-mix(in srgb, var(--accent-2) 45%, transparent); stroke-width: 1; }
 #o-chart .o-link { fill: none; stroke: color-mix(in srgb, var(--accent-2) 38%, transparent); stroke-width: 1; stroke-dasharray: 3 5; }
 #o-chart .o-halo { opacity: .16; }
 #o-chart .o-heart { fill: #fff; }
-#o-chart .o-name { font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: .05em; }
-#o-chart .o-meta { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; fill: var(--muted); }
-#o-chart .o-chart-empty { font-family: var(--sans); font-size: 14px; fill: var(--muted); }
+#o-chart .o-name { font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: .02em; paint-order: stroke; stroke: rgba(4, 6, 14, .85); stroke-width: 3px; }
+#o-chart .o-chart-empty { font-family: var(--sans); font-size: 15px; fill: var(--muted); }
 .o-chart-cap { margin-top: 8px; font-variant-numeric: tabular-nums; }
-/* Phone: the chart scales to ~0.46×, so its labels are set larger in chart units to stay legible;
-   the readout cards below carry the same figures at full size. */
-@media (max-width: 719px) {
-  #o-chart .o-name { font-size: 20px; }
-  #o-chart .o-meta { font-size: 14.5px; }
-}
+/* the chart is drawn at the width it is shown at, so its names stay 13 px or more; the list under it names every star */
+.o-legend { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 2px 18px; }
+.o-legend li { display: flex; align-items: baseline; gap: 8px; min-height: 28px; font-size: 14px; line-height: 1.35; color: var(--p-soft, var(--muted)); }
+.o-legend i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--sc); box-shadow: 0 0 8px var(--sc); transform: translateY(-1px); }
+.o-legend b { font-weight: 600; color: var(--sc); }
 
 /* — Subjects: canon readouts — */
 body .kv.o-subj { align-items: flex-start; }
@@ -112,3 +109,9 @@ body .kv.o-fore-row { flex-wrap: wrap; gap: 8px; }
 .ob-row-f .ob-row-m { margin: 0; }
 .ob-row-f .ob-row-acts { margin: 0; margin-left: auto; }
 .ob-row-acts .ob-btn { min-width: 0; padding: 0 14px; }
+
+/* Fresh eyes (23 Dec 2026): a headline on the card is read whole, not cut at two lines; the log's Scan again sits at its foot, quiet,
+   only while the card is busy with a headline (otherwise the gold button is the scan). */
+body[data-place] [data-place-now] .place-title { -webkit-line-clamp: 5; font-size: 21px; line-height: 1.25; }
+.ob-rescan { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 14px; color: var(--p-soft); }
+.ob-rescan .ob-btn { background: transparent; }

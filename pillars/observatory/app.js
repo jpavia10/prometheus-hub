@@ -123,8 +123,9 @@
   app.innerHTML = `
     <section class="grid">
       <div class="glass span-12 o-dome"><h2>Your subjects as a sky</h2>
-        <p class="note">Each star is a subject your ideas keep returning to: its size is how many of your ideas, its label the years they cover. It comes from your ideas in Athenaeum and stays on this device; the headlines below are kept apart.</p>
-        <div id="o-chart" role="img" aria-label="Constellation chart of your canon subjects, sized by idea count and labeled with their spans"></div>
+        <p class="note">Each star is a subject your ideas keep returning to, bigger the more of your ideas it comes from. It comes from your ideas in Athenaeum and stays on this device; the headlines are kept apart.</p>
+        <div id="o-chart" role="img" aria-label="Your subjects drawn as stars, bigger the more of your ideas they come from"></div>
+        <ul class="o-legend" id="o-legend"></ul>
         <p class="stat-s o-chart-cap" id="o-chart-cap"></p></div>
       <div class="glass span-12"><h2>Your subjects</h2><div id="o-subjects"></div>
         <form class="form" id="o-add"><label class="f wide">Add a subject<input name="name" required maxlength="60" placeholder="A word or two your ideas keep coming back to"></label><button class="btn quiet" type="submit">Watch it</button></form></div>
@@ -214,7 +215,9 @@
       lastError = (e && e.message) || "scan failed";
     }
     paint();
-    toast(ok > 0 ? `${got.length} headlines on ${ok} of ${subs.length} subjects` : `Scan failed (${lastError}) — your last headlines are kept`);
+    /* in the room the card and the log under it already say what the scan brought; a toast there sat over them (fresh eyes, 23 Dec) */
+    const inRoom = !!(document.body && typeof document.body.hasAttribute === "function" && document.body.hasAttribute("data-place"));
+    if (!inRoom) toast(ok > 0 ? `${got.length} headlines on ${ok} of ${subs.length} subjects` : `Scan failed (${lastError}): your last headlines are kept`);
   }
 
   const ago = (iso) => {
@@ -233,38 +236,50 @@
   const colOf = (subs, id) => colAt(Math.max(0, subs.findIndex((s) => s.id === id)));
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  /* Drawn at the width it is shown at (fresh eyes, 23 Dec 2026): on the phone the old 720-wide drawing shrank its labels to 6 px and
+     ran them into each other. A star's name sits by it only where it fits clear of the others; the list under the drawing names every
+     star with its ideas and years, at full size. */
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const monthYear = (d) => { const m = /^(\d{4})-(\d{2})/.exec(String(d || "")); return m ? `${MONTHS[+m[2] - 1] || ""} ${m[1]}`.trim() : ""; };
+  const years = (s) => { const a = String(s.spanStart || "").slice(0, 4), b = String(s.spanEnd || "").slice(0, 4); return a && b ? (a === b ? a : `${a} to ${b}`) : a || b; };
   function paintChart(subs) {
-    const host = $("#o-chart"), cap = $("#o-chart-cap");
+    const host = $("#o-chart"), cap = $("#o-chart-cap"), legend = $("#o-legend");
     if (!host) return;
-    const W = 720, H = 364, cx = W / 2, cy = 330, R = 316, K = 0.86;
+    const W = Math.round(Math.min(720, Math.max(300, host.clientWidth || (typeof innerWidth === "number" ? innerWidth - 64 : 720)))), H = Math.round(Math.min(380, W * 0.66));
+    const K = 0.86, cx = W / 2, cy = H - 14, R = Math.min(W / 2 - 18, (H - 34) / K), FS = W < 560 ? 13 : 15;
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     let g = "";
     for (let i = 0; i < 64; i++) { const a = rnd() * Math.PI, rr = 0.12 + rnd() * 0.86, x = cx + Math.cos(a) * R * rr, y = cy - Math.sin(a) * R * K * rr; g += `<circle class="o-field" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.5 + rnd() * 0.9).toFixed(2)}" opacity="${(0.12 + rnd() * 0.3).toFixed(2)}"/>`; }
     for (let j = 1; j <= 3; j++) { const rx = (R * j) / 3, ry = (R * K * j) / 3; g += `<path class="o-arc" d="M ${(cx - rx).toFixed(1)} ${cy} A ${rx.toFixed(1)} ${ry.toFixed(1)} 0 0 1 ${(cx + rx).toFixed(1)} ${cy}"/>`; }
     for (let j = 1; j < 6; j++) { const a = (Math.PI * j) / 6; g += `<line class="o-spoke" x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(a) * R).toFixed(1)}" y2="${(cy - Math.sin(a) * R * K).toFixed(1)}"/>`; }
-    const sa = Math.PI * 0.7; g += `<line class="o-sweep" x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(sa) * R * 1.03).toFixed(1)}" y2="${(cy - Math.sin(sa) * R * K * 1.03).toFixed(1)}"/>`;
-    g += `<line class="o-horizon" x1="10" y1="${cy}" x2="${W - 10}" y2="${cy}"/>`;
+    g += `<line class="o-horizon" x1="6" y1="${cy}" x2="${W - 6}" y2="${cy}"/>`;
     if (!subs.length) {
-      g += `<text class="o-chart-empty" x="${cx}" y="${H * 0.48}" text-anchor="middle">Add a subject below to start watching</text>`;
+      g += `<text class="o-chart-empty" x="${cx}" y="${(H * 0.55).toFixed(1)}" text-anchor="middle">Add a subject to start watching</text>`;
     } else {
-      const n = subs.length;
-      const pts = subs.map((s, i) => { const a = Math.PI - ((i + 0.5) / n) * Math.PI, rf = 0.62 + 0.22 * (i % 2); return { s, i, x: cx + Math.cos(a) * R * rf, y: cy - Math.sin(a) * R * K * rf, r: 3.5 + (s.ideas || 2) * 0.55, col: colAt(i) }; });
+      const n = subs.length, maxI = Math.max(1, ...subs.map((s) => s.ideas || 1)), big = W < 560 ? 9 : 13;
+      const pts = subs.map((s, i) => { const a = Math.PI - ((i + 0.5) / n) * Math.PI, rf = 0.6 + 0.26 * (i % 2); return { s, i, x: cx + Math.cos(a) * R * rf, y: cy - Math.sin(a) * R * K * rf, r: 3 + big * ((s.ideas || 1) / maxI), col: colAt(i) }; });
       g += `<polyline class="o-link" points="${pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}"/>`;
-      for (const p of pts) {
-        const anchor = p.x < 96 ? "start" : p.x > W - 96 ? "end" : "middle";
-        const span = p.s.spanStart && p.s.spanEnd ? `${p.s.spanStart.slice(0, 4)} – ${p.s.spanEnd.slice(0, 4)}` : "";
-        const meta = typeof p.s.ideas === "number" ? `${p.s.ideas} ideas${span ? " · " + span : ""}` : span;
-        g += `<circle class="o-halo" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(p.r * 2.3).toFixed(1)}" fill="${p.col}"/>`
-          + `<circle class="o-core" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.col}"/>`
-          + `<circle class="o-heart" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(p.r * 0.34).toFixed(1)}"/>`
-          + `<text class="o-name" x="${p.x.toFixed(1)}" y="${(p.y - p.r - 9).toFixed(1)}" text-anchor="${anchor}" fill="${p.col}">${esc(p.s.name)}</text>`
-          + (meta ? `<text class="o-meta" x="${p.x.toFixed(1)}" y="${(p.y + p.r + 15).toFixed(1)}" text-anchor="${anchor}">${esc(meta)}</text>` : "");
+      const placed = pts.map((p) => [p.x - p.r, p.y - p.r, p.r * 2, p.r * 2]);
+      const hit = (b) => placed.some((q) => b[0] < q[0] + q[2] + 3 && b[0] + b[2] + 3 > q[0] && b[1] < q[1] + q[3] + 2 && b[1] + b[3] + 2 > q[1]);
+      let labels = "";
+      /* the biggest stars choose their place first */
+      for (const p of [...pts].sort((a, b) => (b.s.ideas || 0) - (a.s.ideas || 0))) {
+        const tw = String(p.s.name).length * FS * 0.56 + 4, x = Math.max(4 + tw / 2, Math.min(W - 4 - tw / 2, p.x));
+        const spots = [p.y - p.r - 6, p.y + p.r + FS + 4];
+        for (const base of spots) { const b = [x - tw / 2, base - FS, tw, FS + 3]; if (b[1] < 2 || b[1] + b[3] > cy - 2 || hit(b)) continue; placed.push(b); labels += `<text class="o-name" x="${x.toFixed(1)}" y="${base.toFixed(1)}" text-anchor="middle" fill="${p.col}" style="font-size:${FS}px">${esc(p.s.name)}</text>`; break; }
       }
+      for (const p of pts) g += `<circle class="o-halo" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(p.r * 2.3).toFixed(1)}" fill="${p.col}"/>`
+        + `<circle class="o-core" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.col}"/>`
+        + `<circle class="o-heart" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(p.r * 0.34).toFixed(1)}"/>`;
+      g += labels;
     }
     host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="presentation" aria-hidden="true">${g}</svg>`;
+    if (legend) legend.replaceChildren(...subs.map((s, i) => { const y = years(s), n = typeof s.ideas === "number" ? `${s.ideas} idea${s.ideas === 1 ? "" : "s"}` : "added by you";
+      return h("li", { style: `--sc:${colAt(i)}` }, h("i", { "aria-hidden": "true" }), h("b", null, s.name), h("span", null, y ? `${n}, ${y}` : n)); }));
     const total = subs.reduce((a, s) => a + (typeof s.ideas === "number" ? s.ideas : 0), 0);
     const starts = subs.map((s) => s.spanStart).filter(Boolean).sort(), ends = subs.map((s) => s.spanEnd).filter(Boolean).sort();
-    cap.textContent = !subs.length ? "" : `${subs.length} subject${subs.length === 1 ? "" : "s"}${total ? ` · ${total} ideas behind them` : ""}${starts.length ? ` · canon spans ${starts[0]} – ${ends[ends.length - 1]}` : ""} · star size ∝ ideas`;
+    const from = starts.length ? monthYear(starts[0]) : "", to = ends.length ? monthYear(ends[ends.length - 1]) : "";
+    cap.textContent = !subs.length ? "" : `${subs.length} subject${subs.length === 1 ? "" : "s"}${total ? `, from ${total} of your ideas` : ""}${from && to ? `, written between ${from} and ${to}` : ""}.`;
   }
 
   function paint() {
