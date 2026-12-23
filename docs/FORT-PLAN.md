@@ -15,7 +15,7 @@ A living world that runs alongside Joseph's own life. About the year 1300: he is
 |---|---|---|---|
 | Foundation: land, building, true scale, first economy, raids | 100% | live | |
 | 1a Sync between devices | 90% | `js/cloud.js`: a key per device, saves by itself, asks when both changed | the first real save with Joseph's own key |
-| 1b Army controls | 78% | groups, formations, drawn lines, patrol; twelve kinds of soldier, one more at each barracks level; numbers on the card; towers that shoot; the wounded go or are carried to a healer's house and mend there (`js/ward.js`) | guard and attack orders, upgrade tree, a healer who goes with them and has spells |
+| 1b Army controls | 86% | groups, formations, drawn lines, patrol; twelve kinds of soldier, one more at each barracks level; numbers on the card; towers that shoot; the wounded go or are carried to a healer's house and mend there (`js/ward.js`); two healers who go with the army, four arts (`js/arts.js`, `js/glow.js`) | guard and attack orders, upgrade tree |
 | 2 Farms, food, animals | 60% | fields with seven crops, five stages, soil that tires, rotation (`js/fields.js`, `js/crops.js`, `js/farmhands.js`); food by kind; new animals (`js/beasts.js`) | hunting, a fishing hut, hens, dogs, cats and the raccoon, a granary that shows its grain, a stable with horses in it |
 | 3 Journeys: tribute, tax, escorts, trader; crafting | 10% | wagons and ships as scenery, a market | everything below |
 | 1d People by name | 50% | everyone in his town is somebody: name, age, family, home, trade, health, needs; tap, follow, list, chronicle (`js/villagers.js`, `js/townsfolk.js`); a soldier is the villager who trained | dying of hunger or age, with warning and never while away; children who grow into work; arriving by road where he can see it |
@@ -28,7 +28,7 @@ A living world that runs alongside Joseph's own life. About the year 1300: he is
 | 6 Shared Wonder, research, expeditions, the great battle | 0% | | all |
 | 7 Weather, puddles, better light | 10% | hours, seasons, cloud shadow | rain, wet ground, reflections |
 
-Whole vision: about 45%.
+Whole vision: about 46%.
 
 ## Next: sizing buildings, with builders (Joseph, 23 Dec, moved to the front: "that's what I want to play with")
 - **Drag to size** in place of merging: length, depth and height, and pulling out part of a wall makes a wing (L, T, U). "It can't just be dragged out and stretched. It needs to add detail and feel like leveling up when you're spending more and more to make it bigger." Homes first. (The House, the Cottage and the Townhouse: arrows on its sides and its roof, a tap on one part of it to pull only that part.)

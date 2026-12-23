@@ -1,3 +1,15 @@
+## [2026-12-23] Claude · The Fort: healers who go with the army
+
+"create a new unit to cast ranged or close up healing spells and skills with advanced animations like what i keep sending to muse for curation" (Joseph, 23 Dec). The reels he sends are on Instagram and were not seen; these are Claude's own designs.
+
+- Two units at the healer's house. The **Mender** (level 1) kneels by one man, or draws a ring of herbs round everyone near her. The **Lightbearer** (level 2 on the card) sends a thread of lantern light 5 tiles, which leaps to two more men, or raises a little dawn over a group. `js/arts.js`, pure and tested.
+- They choose for themselves, the worst hurt first, stand behind the others in every formation, never strike, and give ground when a raider comes at them. An order comes first. The great art is also a button in Army. It costs strength that comes back in about 40 seconds. The dead stay dead.
+- `js/glow.js`: every light has a place in the world, goes behind walls and people, and lights the ground, walls and men round it. The herbs are models and grow out of the ground as the line passes. The sun comes up through the grass. Healed men are lit from the feet up; the bar over a man shows what is still on its way.
+- Sound: single strikes from the Hub's recorded wind chimes.
+- Weighed in the unit engine: eight soldiers lose to 18 raiders alone, and win with two healers.
+
+Seen in software graphics only. Speed on a real phone and the sound by ear are not checked.
+
 ## [2026-12-23] Claude · The Fort: fields that are farmed, and animals with bones in them
 
 "you build a plot and then you select what crop you want there" · "like 5 different stages of growth" · "you could see it disappear" · "also the option for a barren field" · granary by kind (Joseph, 22 Dec) · "make the horses and other animal models more detailed" (23 Dec).
