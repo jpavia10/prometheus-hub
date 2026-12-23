@@ -72,6 +72,8 @@ Building well: leave space for streets, close the wall and put gates in it, keep
 - `js/photo.js` loads the photographs: `art/surfaces.webp` (32 surfaces' colour), `art/relief.webp` (their slope and height), `art/trees-n.webp` and `art/trees-c.webp` (16 trees and shrubs).
 - A part laid many times (vines, walls, fences) must stay at or under 400 triangles up close. A test holds it.
 
+- **Being built is not something a model has to know about.** `js/crafted.js` is the same kit, listening: it breaks what a model draws into stones, boards, woven sticks and clay, rafters, laths and courses, in the order a crew would work. Draw a new building with the kit in `js/build.js`, give it a price, and builders can raise it, upgrade it and take it down. Homes that can be dragged to size name their own parts (`js/homes.js`). `js/site.js` gives every part its moment and every builder his place; `js/sites.js` draws it. Test: `proofs/unit/mythos-fort-builders.test.mjs`.
+
 ## Joseph's realm: stores, soldiers and raids
 
 Only Joseph's town has these; the AI towns are for looking at and are never charged, raided or fought. Nothing here goes into `world.json`.
