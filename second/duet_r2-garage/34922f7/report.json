@@ -1,0 +1,80 @@
+{
+ "taken": "2026-12-23T15:16:25Z",
+ "pillars": {
+  "garage": {
+   "load_s": 0.27,
+   "first": {
+    "url": "/pillars/garage/",
+    "y": 0,
+    "pageScreens": 3.1,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The garage",
+     "Look it up"
+    ],
+    "tabs": [
+     "Bay",
+     "Log a service",
+     "What's due",
+     "Fuel and miles",
+     "Paperwork",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 435,
+    "img_kb": 95,
+    "all_kb": 662,
+    "long_ms": 186,
+    "longest_ms": 103
+   },
+   "gold": "Log a service",
+   "goldTitle": "Log the last service you did",
+   "land": {
+    "url": "/pillars/garage/",
+    "y": 1249,
+    "pageScreens": 2.9,
+    "cover": 170,
+    "topEl": "main#app \"BayLog a serviceWhat's dueFuel and milesPaperworkL\"",
+    "fieldsInView": 6,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The garage",
+     "Look it up"
+    ],
+    "tabs": [
+     "Bay",
+     "Log a service",
+     "What's due",
+     "Fuel and miles",
+     "Paperwork",
+     "Look it up"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
