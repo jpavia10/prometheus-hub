@@ -130,7 +130,7 @@ body.ath[data-place] .ath-play { width: 44px; height: 44px; flex: none; } body.a
 /* ---- round 2 (fresh eyes, 23 Dec 2026) ---- */
 /* the six views fit one phone row: no tab cut to "Sh" at the edge */
 body.ath[data-place].pk-v2 .ath-modes { display: flex; }
-body.ath[data-place].pk-v2 .ath-modes .tab { flex: 1 1 auto; min-width: 0; padding: 0 6px; font-size: 13.5px; white-space: nowrap; }
+body.ath[data-place].pk-v2 .ath-modes .tab { flex: 1 1 auto; min-width: 44px; padding: 0 5px; font-size: 13.5px; white-space: nowrap; }
 /* stars' names: whole words on up to two lines, and a 44 px tap area around the pill (the pill itself is drawn behind) */
 body.ath[data-place] .ath-label { translate: -50% -8px; min-height: 44px; max-width: 184px; padding: 8px 11px 8px 9px; background: none; white-space: normal; text-align: left; line-height: 1.25; }
 body.ath[data-place] .ath-label::before { content: ""; position: absolute; inset: 5px 0; z-index: -1; border-radius: 14px; background: rgba(5, 9, 16, .58); transition: background .2s; }

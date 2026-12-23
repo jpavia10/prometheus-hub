@@ -138,7 +138,7 @@ function hideSheet() { if (sheetEl.hidden) return; sheetEl.style.height = wide()
 const noteOf = (i) => (/^Example note\b/.test(String(i.body || "")) ? "" : String(i.body || ""));
 const kw = (t) => String(t || "").replace(/^Example note\.?\s*/, "");
 function save(msg) { S.set("ideas", all); if (msg) toast(msg); }
-function reason(e) { const p = []; if (e.linked) p.push("linked by you"); if (e.tags.length) p.push("shares " + e.tags.map(nice).join(", ")); if (e.terms.length) p.push("both speak of " + e.terms.slice(0, 3).join(", ")); return p.join(" · "); }
+function reason(e) { const p = []; if (e.linked) p.push("linked by you"); if (e.tags.length) p.push("shares " + e.tags.map(nice).join(", ")); if (e.terms.length && !e.tags.length) p.push("both speak of " + e.terms.slice(0, 3).join(", ")); return p.join(" · "); }
 /* An idea, opened (22 Dec 2026, the second room): a page to read, not a dashboard. The words first; then where it stands and what you
    can do today (write more, mark it built, link it); then what it became, newest first, down to the spark; what it connects to; and
    everything else under one closed "More". Every tool it had is still here. Each change comes with Undo. */
