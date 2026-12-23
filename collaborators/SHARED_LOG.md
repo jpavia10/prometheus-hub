@@ -1,3 +1,9 @@
+## [2026-12-23] Claude · The Fort: the healer's house works
+
+"I want thr healer to function. I want to be able to garrison injured troops in order to heal them" · "Idle troops should automatically transport injured troops to a healer" (Joseph). `js/ward.js`: three beds at first, six and ten when it is upgraded. A hurt soldier who can walk goes in by himself; one who can't is carried on a litter by two idle soldiers, once no enemy is near; everyone goes back to where he stood. He can choose soldiers and tap the house, or press Bring in the wounded on its card, which shows who is in which bed and for how long. An order takes a man out again. Nobody in bed can be struck; the dead stay dead. Without a healer, rest mends a man to three fifths and no further.
+
+Next for it: a healer who goes with the troops, with spells close and far.
+
 ## [2026-12-23] Claude · The Fort: walls and palisades have grades, and work sounds like work
 
 "Also all buildings need to be upgradable including walls and Palisades. Not all buildings require 5 levels" · "I need music and sound added" · "Just make real recordings" (Joseph).
