@@ -3,7 +3,10 @@
    fallen by its result, gold where the rules held, amber where a check flagged it, red where he says he broke one. The wings glow gold
    while the rules hold and burn red as broken rules cost him; the sun flares when the risk he takes runs past his 1% cap. Tap a point
    for that trade, the wings for the rules and their cost, the sun for the risk of ruin, the cliff to log a trade. A journal only: it
-   never places a trade, connects to no broker and gives no advice. Reads window.ICARUS; every change goes through the page's forms. */
+   never places a trade, connects to nothing and gives no advice. Reads window.ICARUS; every change goes through the page's forms.
+   The logbook (22 Dec 2026, second room): under the gold button, a night-blue logbook. With no bankroll it asks for that one number;
+   then a trade in five boxes (what, long or short, size, in, out) and kept or broke, the rest under More. Saving puts the trade on the
+   line across the clouds, the gold card names it, and Undo (on the card and in the logbook) takes exactly that change back. */
 (function () {
   "use strict";
   const PK = window.PK, I = window.ICARUS; if (!PK || !PK.place || !I) return;
@@ -41,7 +44,7 @@
     return { all, bank, closed, open, pts, eq, broke, cost, avgRiskPct, noStop, samples: all.filter((t) => t.sample).length };
   }
   const TONE = { kept: [255, 214, 140], flag: [255, 170, 90], broke: [255, 90, 100] };
-  let PL = null, sel = null, flash = -9;
+  let PL = null, sel = null, flash = -9, said = null;
 
   function geo(X) {   /* where each closed trade sits on the line: spread along it, risen or fallen by the running result */
     const n = X.pts.length, x0 = 110, x1 = 1050, maxAbs = Math.max(1, ...X.pts.map((p) => Math.abs(p.eq)));
@@ -57,7 +60,7 @@
       if (h.trade) { sel = sel === h.trade ? null : h.trade; PL.refresh(); return; }
       if (h.what === "wings") return tab("t-rules", "#i-rule-ledger");
       if (h.what === "sun") return tab("t-ruin", "#i-ruin-box");
-      if (h.what === "cliff") return tab("t-log", "#i-form");
+      if (h.what === "cliff") return openLog();
     },
     draw(g, S) {
       const X = read(), G = geo(X), t = S.t, k = S.per(1 / W);
@@ -84,7 +87,7 @@
         /* the running result, at the end of the line */
         const last = G[G.length - 1], q = scr(S, uv(last.x, last.y)), lab = `${money(X.eq)} over ${X.pts.length} trade${X.pts.length === 1 ? "" : "s"}${X.samples ? " · samples" : ""}`;
         g.save(); g.globalAlpha = S.fade; g.font = `600 13px ${SANS}`; const w = g.measureText(lab).width + 18, x = clamp(q[0] - w + 10, 6, S.w - w - 6), y = q[1] - 40;
-        if (!covered(S, x, y, w, 26)) { g.fillStyle = "rgba(10,8,20,.8)"; g.beginPath(); g.roundRect(x, y, w, 26, 13); g.fill(); g.fillStyle = X.eq >= 0 ? "#ffe2b0" : "#ff9aa2"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 9, y + 13.5); }
+        if (!sel && !covered(S, x, y, w, 26)) { g.fillStyle = "rgba(10,8,20,.8)"; g.beginPath(); g.roundRect(x, y, w, 26, 13); g.fill(); g.fillStyle = X.eq >= 0 ? "#ffe2b0" : "#ff9aa2"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 9, y + 13.5); }
         g.restore();
       } else {
         /* no closed trade yet: the painted line only breathes */
@@ -112,12 +115,13 @@
   /* ---------- the next thing ---------- */
   function now() {
     const X = read(), G = geo(X), s = sel && G.find((p) => p.t.id === sel);
+    if (said && said.card && Date.now() - said.at < 30000) return { kicker: said.card.kicker, title: said.card.title, sub: said.card.sub, action: said.card.action || "Log another trade", go: () => openLog(), also: said.undo ? { label: "Undo", go: () => said && said.undo && said.undo() } : null };
     if (s) { const r = I.riskOf(s.t); return { kicker: `${s.t.date} · ${s.t.sym} ${s.t.side}${s.t.sample ? " · sample" : ""}`, title: `${money(s.p)}${r ? ` · ${(s.p / r).toFixed(1)}R` : ""}, ${s.tone === "broke" ? "a rule broken" : s.tone === "flag" ? "flagged by a check" : "rules kept"}`, sub: [s.hits.length ? s.hits.slice(0, 3).map((h) => `#${h.n} ${h.name}`).join(" · ") : null, s.t.why || null].filter(Boolean).join(" · ") || "No reason written.", action: "Open the ledger", go: () => tab("t-market", "#i-rows"), also: { label: "The rules and their cost", go: () => tab("t-rules", "#i-rule-ledger") } }; }
-    if (!(X.bank > 0)) return { kicker: "Before the first trade", title: "Set the bankroll you trade from", sub: "Your 1% risk cap, the 2%, 6% and 25% checks and every percentage here are worked from it. Nothing is filled in for you.", action: "Set the bankroll", go: () => tab("t-rules", "#i-bank"), also: { label: "Log a trade", go: () => tab("t-log", "#i-form") } };
-    if (X.noStop.length) { const t = X.noStop[0]; return { kicker: `Open · no stop`, title: `${t.sym} ${t.side} has no stop`, sub: "Your first rule: every trade has a stop before it is entered. The risk on it cannot be worked out until it has one.", action: "Open the ledger", go: () => tab("t-market", "#i-rows"), also: { label: "Log a trade", go: () => tab("t-log", "#i-form") } }; }
-    if (X.broke.length && X.cost < 0) return { kicker: `${X.broke.length} of ${X.pts.length} trades broke a rule`, title: `Breaking the rules cost ${money(X.cost).slice(1)}`, sub: `The trades where you kept them made ${money(X.pts.filter((p) => p.tone !== "broke").reduce((a, p) => a + p.p, 0))}.${X.samples ? ` ${X.samples} of these are sample trades.` : ""}`, action: "See what each rule cost", go: () => tab("t-rules", "#i-rule-ledger"), also: { label: "Log a trade", go: () => tab("t-log", "#i-form") } };
-    if (X.pts.length) return { kicker: `${X.pts.length} closed · ${X.open.length} open`, title: `${money(X.eq)} so far, rules held`, sub: X.avgRiskPct != null ? `Average risk ${X.avgRiskPct.toFixed(2)}% of the bankroll a trade${X.avgRiskPct > 1 ? ", over your 1% cap" : ""}.` : "Log the stop with each trade to see the risk it carries.", action: "Log a trade", go: () => tab("t-log", "#i-form"), also: { label: "Risk of ruin", go: () => tab("t-ruin", "#i-ruin-box") } };
-    return { kicker: "The journal", title: "Log your first trade", sub: "Write the reason before the entry and set the stop. The 30 checks read it as you type. It never places a trade.", action: "Log a trade", go: () => tab("t-log", "#i-form"), also: { label: "Your rules", go: () => tab("t-rules", "#i-rules") } };
+    if (!(X.bank > 0)) return { kicker: "Before the first trade", title: "Set the bankroll you trade from", sub: "Your 1% risk cap, the 2%, 6% and 25% checks and every percentage here are worked from it. Nothing is filled in for you.", action: "Set the bankroll", go: () => openLog("bank"), also: { label: "Log a trade", go: () => openLog("trade") } };
+    if (X.noStop.length) { const t = X.noStop[0]; return { kicker: `Open · no stop`, title: `${t.sym} ${t.side} has no stop`, sub: "The risk on it cannot be worked out until it has a stop. It is in your ledger with the others.", action: "Open the ledger", go: () => tab("t-market", "#i-rows"), also: { label: "Log a trade", go: () => openLog() } }; }
+    if (X.broke.length && X.cost < 0) return { kicker: `${X.broke.length} of ${X.pts.length} trades broke a rule`, title: `Breaking the rules cost ${money(X.cost).slice(1)}`, sub: `The trades where you kept them made ${money(X.pts.filter((p) => p.tone !== "broke").reduce((a, p) => a + p.p, 0))}.${X.samples ? ` ${X.samples} of these are sample trades.` : ""}`, action: "See what each rule cost", go: () => tab("t-rules", "#i-rule-ledger"), also: { label: "Log a trade", go: () => openLog() } };
+    if (X.pts.length) return { kicker: `${X.pts.length} closed · ${X.open.length} open`, title: `${money(X.eq)} so far, rules held`, sub: X.avgRiskPct != null ? `Average risk ${X.avgRiskPct.toFixed(2)}% of the bankroll a trade${X.avgRiskPct > 1 ? ", over your 1% cap" : ""}.` : "Log the stop with each trade to see the risk it carries.", action: "Log a trade", go: () => openLog(), also: { label: "Risk of ruin", go: () => tab("t-ruin", "#i-ruin-box") } };
+    return { kicker: "The journal", title: "Log your first trade", sub: "What, long or short, how many, in and out. The 30 checks read it as you type. It never places a trade.", action: "Log a trade", go: () => openLog(), also: { label: "Your rules", go: () => tab("t-rules", "#i-rules") } };
   }
 
   /* ---------- the shelves ---------- */
@@ -131,7 +135,7 @@
     g.strokeStyle = "#ffcf9a"; g.lineWidth = 7; g.lineCap = "round"; g.lineJoin = "round"; g.save(); g.translate(w / 2, ht / 2); g.scale(w / 140, w / 140); g.stroke(new Path2D(d)); g.restore();
   }
   const TOOLS = [
-    ["log", "Log a trade", "Checked as you type", "t-log", "#i-form", "M0 -30v60 M-30 0h60"],
+    ["log", "Every field", "The full form, checked as you type", "t-log", "#i-form", "M0 -30v60 M-30 0h60"],
     ["rules", "Rules & their cost", "What breaking each one cost", "t-rules", "#i-rule-ledger", "M-24 -30h48v60h-48z M-14 -12h28 M-14 2h28 M-14 16h18"],
     ["ruin", "Risk of ruin", "Win rate against risk a trade", "t-ruin", "#i-ruin-box", "M-30 30h60 M-30 30v-60 M-30 20c20 0 30 -30 60 -46"],
     ["ledger", "The ledger", "Every trade, with its flags", "t-market", "#i-rows", "M-28 -24h56 M-28 -8h56 M-28 8h56 M-28 24h40"],
@@ -152,6 +156,116 @@
     ];
   }
 
+
+  /* ---------- the logbook, under the gold button ---------- */
+  const h = PK.h, LOG = document.querySelector("[data-ic-log]"), STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const usd = (n) => "$" + Math.abs(+n).toLocaleString("en-US", { maximumFractionDigits: 2 });
+  let mode = null, B = null, T = null, said$ = null, read$ = null, more$ = null, dirty = false;   // mode: "bank" or "trade"
+  const cell = (name, label, unit, attrs, wide) => h("label.ic-cell" + (wide ? ".ic-wide" : ""), null, h("span.ic-cell-k", null, label), h("input", { name, autocomplete: "off", ...attrs }), unit ? h("span.ic-cell-u", null, unit) : null);
+  const seg = (name, opts) => h("div.ic-seg", { role: "radiogroup" }, ...opts.map(([v, l], i) => h("label", null, h("input", { type: "radio", name, value: v, checked: i === 0 ? "" : null }), h("span", null, l))));
+  function build() {
+    if (!LOG) return;
+    said$ = h("p.ic-said", { role: "status", hidden: true });
+    B = h("form.ic-bank", { novalidate: true },
+      h("p.ic-step", null, "The money you trade from, in dollars. Your 1% and every other percentage here is worked from it."),
+      h("div.ic-row", null, cell("b", "Your bankroll", "dollars", { type: "number", step: "any", min: "0", inputmode: "decimal" }),
+        h("button.ic-save", { type: "submit" }, "Save")),
+      h("button.ic-link", { type: "button", onclick: () => { mode = "trade"; paint(); focus("sym"); } }, "Log a trade first"));
+    read$ = h("p.ic-read", { "aria-live": "polite" });
+    more$ = h("details.ic-more", null, h("summary", null, "More: the day, a stop, fees, why you took it"),
+      h("div.ic-grid", null,
+        cell("date", "Day", "", { type: "date" }),
+        cell("stop", "Stop", "price", { type: "number", step: "any", min: "0", inputmode: "decimal" }),
+        cell("fees", "Fees", "dollars", { type: "number", step: "any", min: "0", inputmode: "decimal" }),
+        h("label.ic-cell.ic-wide", null, h("span.ic-cell-k", null, "Why you took it"), h("textarea", { name: "why", maxlength: "600", rows: "2" }))),
+      h("div.ic-links", null,
+        h("button.ic-link", { type: "button", onclick: () => tab("t-log", "#i-form") }, "Every field at once"),
+        h("button.ic-link", { type: "button", onclick: () => tab("t-rules", "#i-bank") }, "Your bankroll and rules"),
+        h("button.ic-link", { type: "button", onclick: () => tab("t-market", "#i-rows") }, "Every trade")));
+    T = h("form.ic-trade", { novalidate: true },
+      h("div.ic-row", null, cell("sym", "What", "", { type: "text", maxlength: "16", autocapitalize: "characters", spellcheck: "false" }), seg("side", [["long", "Long"], ["short", "Short"]])),
+      h("div.ic-three", null,
+        cell("qty", "Size", "how many", { type: "number", step: "any", min: "0", inputmode: "decimal" }),
+        cell("entry", "In", "price", { type: "number", step: "any", min: "0", inputmode: "decimal" }),
+        cell("exit", "Out", "blank if open", { type: "number", step: "any", min: "0", inputmode: "decimal" })),
+      seg("kept", [["yes", "Kept my rules"], ["no", "Broke one"]]),
+      read$,
+      h("button.ic-save.ic-wide-save", { type: "submit" }, "Save the trade"),
+      more$);
+    LOG.replaceChildren(h("div.ic-book", null, h("header.ic-head", null, h("h2.ic-title", null, "The logbook"), h("p.ic-sub", null, "What you write here goes on the line across the clouds.")), said$, B, T));
+    B.addEventListener("submit", (e) => { e.preventDefault(); saveBank(); });
+    T.addEventListener("submit", (e) => { e.preventDefault(); saveTrade(); });
+    T.addEventListener("input", () => { dirty = true; hint(); });
+    T.addEventListener("change", hint);
+  }
+  const focus = (n) => setTimeout(() => { const f = (mode === "bank" ? B : T)[n]; if (f) f.focus({ preventScroll: true }); }, 420);
+  function fresh() { if (!T) return; T.reset(); T.date.value = PK.day(); dirty = false; hint(); }
+  function paint() {
+    if (!LOG || !B) return;
+    if (mode == null || (mode === "bank" && I.getBankroll() > 0)) mode = I.getBankroll() > 0 ? "trade" : "bank";
+    B.hidden = mode !== "bank"; T.hidden = mode !== "trade";
+    const f = said && Date.now() - said.at < 30000 ? said : null; said$.hidden = !f;
+    said$.replaceChildren(...(f ? [h("span", null, f.text), f.undo ? h("button.ic-undo", { type: "button", onclick: () => f.undo() }, "Undo") : null].filter(Boolean) : []));
+  }
+  function rec() {
+    const v = (n) => T[n].value.trim();
+    return { date: v("date") || PK.day(), sym: v("sym").toUpperCase(), side: T.side.value || "long", qty: +v("qty"), entry: +v("entry"), stop: v("stop") ? +v("stop") : null, exit: v("exit") === "" ? "" : +v("exit"), fees: +v("fees") || 0, kept: T.kept.value || "yes", why: v("why") };
+  }
+  function hint() {
+    if (!read$) return; const r = rec(), bank = I.getBankroll();
+    if (!(r.qty > 0) || !(r.entry > 0)) { read$.textContent = ""; return; }
+    const risk = I.riskOf(r), p = I.pl(r), bits = [];
+    if (p != null) bits.push(`${p >= 0 ? "Made" : "Lost"} ${usd(p)}${risk ? `, ${(p / risk).toFixed(1)}R` : ""}.`); else bits.push("Still open: leave Out blank until you close it.");
+    if (risk != null) bits.push(`Risk to your stop ${usd(risk)}${bank > 0 ? `, ${((risk / bank) * 100).toFixed(2)}% of your bankroll` : ""}.`); else bits.push("No stop yet (under More).");
+    const hits = I.evalTradeRules(r, I.getTrades(), bank);
+    const say = (x) => (/^missing trade thesis/.test(x.name) ? "no reason written (Why you took it, under More)" : x.name.replace("thesis", "reason"));
+    bits.push(hits.length ? `${hits.length} check${hits.length === 1 ? "" : "s"} would flag it: ${hits.slice(0, 2).map(say).join(", ")}${hits.length > 2 ? "…" : ""}.` : "No check flags it.");
+    read$.textContent = bits.join(" ");
+  }
+  function tell(text, undo, card) {
+    const me = { text, at: Date.now(), undo: null, card };
+    if (undo) me.undo = () => { if (said !== me) return; said = null; undo(); paint(); if (PL) PL.refresh(); };
+    said = me; paint(); if (PL) PL.refresh();
+    setTimeout(() => { if (said === me) { said = null; paint(); if (PL) PL.refresh(); } }, 30500);
+  }
+  function need(f, msg) { f.focus(); tell(msg); return false; }
+  function saveBank() {
+    const raw = B.b.value.trim(), v = +raw;
+    if (!raw || !Number.isFinite(v) || v <= 0) return need(B.b, "Write the money you trade from, in dollars.");
+    const was = I.getBankroll(), wasSet = I.wasBankrollSet();
+    I.setBankroll(v, true); B.b.value = ""; mode = "trade"; I.notify(); fresh();
+    tell(`Bankroll set: ${usd(v)}. 1% of it is ${usd(v / 100)} a trade.`, () => { I.setBankroll(was, wasSet); mode = null; I.notify(); tell(was > 0 ? `Bankroll back to ${usd(was)}.` : "Bankroll taken off."); },
+      { kicker: "Bankroll set", title: `You trade from ${usd(v)}`, sub: `1% of it is ${usd(v / 100)} a trade, 6% is ${usd(v * 0.06)} a month. Next: log a trade just below.`, action: "Log a trade" });
+    focus("sym");
+  }
+  function saveTrade() {
+    const r = rec();
+    if (!r.sym) return need(T.sym, "What did you trade? Write its symbol.");
+    if (!(r.qty > 0)) return need(T.qty, "Size has to be more than 0.");
+    if (!(r.entry > 0)) return need(T.entry, "In: the price you got in at.");
+    if (r.exit !== "" && !(r.exit > 0)) return need(T.exit, "Out has to be a price, or blank if it is still open.");
+    if (r.date > PK.day()) { more$.open = true; return need(T.date, "That day is still ahead: log a trade after it happens."); }
+    const hits = I.evalTradeRules(r, I.getTrades(), I.getBankroll());
+    const t = I.addTrade(r); I.publishCost(r, hits);
+    const p = I.pl(t), risk = I.riskOf(t), what = `${t.sym} ${t.side}`;
+    sel = p != null ? t.id : null; fresh(); I.notify();
+    const card = p != null
+      ? { kicker: `Saved · ${t.date}`, title: `${what}: ${p >= 0 ? "+" : "-"}${usd(p)}${risk ? `, ${(p / risk).toFixed(1)}R` : ""}`, sub: `${t.kept === "no" ? "Marked red on the line: a rule broken." : hits.length ? `Amber on the line: ${hits.length} check${hits.length === 1 ? "" : "s"} flagged it.` : "Gold on the line: rules kept."} Tap its point for the details.` }
+      : { kicker: `Saved · ${t.date} · open`, title: `${what}: ${t.qty} in at ${t.entry}`, sub: risk != null ? `Risk to your stop ${usd(risk)}. It joins the line when you close it.` : "No stop on it yet. It joins the line when you close it." };
+    tell(`Saved ${what}${p != null ? ` (${p >= 0 ? "+" : "-"}${usd(p)})` : ", still open"}.`, () => { I.removeTrade(t.id); if (sel === t.id) sel = null; I.notify(); tell(`Took ${what} off again.`); }, card);
+    if (document.activeElement && LOG.contains(document.activeElement)) document.activeElement.blur();
+    scrollTo({ top: 0, behavior: STILL ? "auto" : "smooth" });
+  }
+  function openLog(want) {
+    if (!LOG) return tab("t-log", "#i-form");
+    if (want === "bank" && !(I.getBankroll() > 0)) mode = "bank"; else if (want === "trade" || I.getBankroll() > 0) mode = "trade";
+    paint(); if (mode === "trade" && !dirty) fresh();
+    if (PK.reveal) PK.reveal(LOG); else LOG.scrollIntoView({ block: "start" });
+    focus(mode === "bank" ? "b" : "sym");
+  }
+  build(); fresh(); paint();
+  addEventListener("pk:store", () => { paint(); if (!dirty) hint(); });
+
   /* the old picture (stage.js) sits on the summary now */
   const holder = PK.h("section.glass.span-12.ic-stagebox", { id: "ic-stagebox", "aria-label": "The flight" }, PK.h("h2", null, "The flight"), PK.h("p.sub", null, "Your closed trades as one line from your bankroll."), PK.h("div.ic-stage-frame"));
   const sum = document.getElementById("p-sum"); if (sum) sum.append(holder);
@@ -160,5 +274,5 @@
   PL = PK.place({ scene, now, shelves, desk: { title: "The journal's tools", note: "Logging, the rules and their cost, risk of ruin, the ledger and the summary" } });
   addEventListener("pk:store", () => PL && PL.refresh());
   addEventListener("icarus:updated", () => PL && PL.refresh());
-  window.__icarusRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), geo: () => geo(read()).map((p) => ({ id: p.t.id, x: p.x / W, y: p.y / HT, tone: p.tone })), sel: () => sel, sun: SUN };
+  window.__icarusRoom = { openLog, mode: () => mode, said: () => said && said.text, at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), geo: () => geo(read()).map((p) => ({ id: p.t.id, x: p.x / W, y: p.y / HT, tone: p.tone })), sel: () => sel, sun: SUN };
 })();
