@@ -65,3 +65,13 @@ export function yardOf(box, free = () => true) {
   const p = readPlan(box.plan), d0 = doorIn(box.plan, box.face), O = []; for (const [i, j] of cellsOf(box.plan)) D4.forEach(([a, b], f) => { if (p.at(i + a, j + b)) return; const X = box.x0 + i, Y = box.y0 + j; O.push({ i: X, j: Y, a, b, f, v: Math.hypot(i - d0.i, j - d0.j) + (f === d0.f ? 0 : 1.5) + (free(X + a, Y + b) ? 0 : 20) + (i === d0.i && j === d0.j && f === d0.f ? 1.2 : 0) }); });
   O.sort((p, q) => p.v - q.v); const e = O[0]; return { ...e, x: e.i + .5 + e.a * .98, y: e.j + .5 + e.b * .98 };
 }
+/* the line round a plan, standing o outside its walls: a list of closed rings of corners [x, z]. out(i, j, f): how much further out that tile's wall is being pulled just now */
+export function ringsOf(t, x0 = 0, y0 = 0, o = .06, out = () => 0) {
+  const p = readPlan(t), E = new Map(), at = (x, z) => x + "," + z, from = [[0, 1], [1, 1], [1, 0], [0, 0]], to = [[1, 1], [1, 0], [0, 0], [0, 1]];
+  for (const [i, j] of cellsOf(t)) D4.forEach(([a, b], f) => { if (p.at(i + a, j + b)) return; const e = { i, j, f, s: at(i + from[f][0], j + from[f][1]), e: [i + to[f][0], j + to[f][1]], off: o + out(i, j, f) }; if (!E.has(e.s)) E.set(e.s, []); E.get(e.s).push(e); });
+  const rings = []; for (const list of E.values()) while (list.length) {
+    const ring = []; let e = list.pop(); while (e) { ring.push(e); const L = E.get(at(...e.e)); if (!L || !L.length) break; /* two wings that only touch at a corner: keep to the one we are on */ let k = L.findIndex((q) => q.i === e.i && q.j === e.j); if (k < 0) k = 0; e = L.splice(k, 1)[0]; }
+    const V = [], n = ring.length; for (let k = 0; k < n; k++) { const a = ring[k], b = ring[(k + 1) % n], [x, z] = a.e, [ax, az] = D4[a.f], [bx, bz] = D4[b.f]; if (a.f === b.f) { if (Math.abs(a.off - b.off) < 1e-6) continue; V.push([x0 + x + ax * a.off, y0 + z + az * a.off], [x0 + x + ax * b.off, y0 + z + az * b.off]); } else V.push([x0 + x + ax * a.off + bx * b.off, y0 + z + az * a.off + bz * b.off]); }
+    rings.push(V);
+  } return rings;
+}

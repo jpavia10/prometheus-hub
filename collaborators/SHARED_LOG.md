@@ -1,3 +1,16 @@
+## [2026-12-23] Claude · The Fort: controls made of what a building site is made of
+
+"the ui is less impressive than the building animation and outline" (Joseph, 23 Dec).
+
+- `js/setout.js`: a building is set out on its ground with pegs and cord and a line of lime, the way it was done. What he pulls is an arrow of lime cut into the turf; floors are a flag on a banded rod; the cord stretches with his finger. Red ochre where it can't stand. The outline follows the real shape (`ringsOf` in `js/plan.js`, tested), courts and all. The round buttons are gone.
+- `js/faces.js`: every picture on the controls is taken by the engine. Shapes are his own house in each shape, soldiers wear their own kit, prices are the stacks his people carry, red where he is short. In the running game they are read back without stopping it.
+- Cards: half the height while building; the next level shows what it will look like, what it brings and what it takes. On a PC they stand at the side.
+- Colours of oak, lime and straw; names in Grenze Gotisch (OFL, `pillars/mythos/fort/fonts/`).
+- Found on the way: a wholly opaque bar along the bottom made Chrome leave out a strip at the top of the picture, so the bar lets a little through (said in `fort.css`).
+- `tools/review/interior_app_journey.py` waits 45 s for a slow page, not 15: Foundry at 3440 wide failed four times only because GitHub's machine was busy.
+
+Played by touch at phone size and looked at on a PC screen, by day and at night. Not tried on a real phone.
+
 ## [2026-12-23] Claude · The Fort: what the town makes is carried too, and the stores show what is in them
 
 The last two of the four Joseph approved ("1 through 4 approved"). What a lumber camp, a quarry, a field or a workshop makes lies where it was made until its own people have carried it to the nearest store, and it counts when it is set down; a store close by is worth having. `Realm.places()` keeps the piles, `Haul.staff()` the carriers; a raid, a save or a demolished camp loses none of it. In front of each warehouse stands its share of all he has, a hundred to a stack and the odd ones singly; before the first warehouse it stands beside the settlers' wagons. Logs are sawn into beams and planks as time goes by, more of them with a lumber camp. Coins still arrive by themselves.
