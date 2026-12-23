@@ -21,6 +21,7 @@
   const SAY = { clear: "open", chains: "chains", advisory: "advisory", watch: "watch", closed: "closed" };
   const say = (a) => SAY[a.status] || a.status;
   const HEIGHT = { tejon: "4,144 ft at the summit", frazier: "Home down to the valley", pmc: "5,550 ft at Pine Mountain Club" };   // from the corridor names
+  const TILE = { tejon: "4,144 ft", frazier: "to the valley", pmc: "5,550 ft" };
   const NAME = { tejon: "Grapevine", frazier: "Home road", pmc: "Mil Potrero" };   // the short names on the road and the log
   const scr = (S, p) => S.at(p[0], p[1]);
   const inside = (x, y, Q) => { let c = false; for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) { const a = Q[i], b = Q[j]; if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
@@ -189,6 +190,7 @@
     const on = A.logged(a), c = on ? TONE[a.status] || TONE.clear : [150, 160, 175], bg = g.createLinearGradient(0, 0, 0, ht); bg.addColorStop(0, "#1a2233"); bg.addColorStop(1, "#06080d"); g.fillStyle = bg; g.fillRect(0, 0, w, ht);
     g.strokeStyle = `rgb(${c.join(",")})`; g.lineWidth = w / 22; g.lineCap = "round"; if (!on) g.setLineDash([w / 18, w / 14]); g.beginPath(); g.moveTo(w * 0.08, ht * 0.75); g.bezierCurveTo(w * 0.35, ht * 0.5, w * 0.6, ht * 0.85, w * 0.92, ht * 0.55); g.stroke(); g.setLineDash([]);
     g.fillStyle = `rgb(${c.join(",")})`; g.font = `600 ${Math.round(w / 7)}px ${SERIF}`; g.textAlign = "center"; g.textBaseline = "alphabetic"; if (on) g.fillText(say(a), w / 2, ht * 0.36);
+    else { g.fillStyle = "rgba(251,241,221,.72)"; g.font = `400 ${Math.round(w / 8)}px ${SERIF}`; g.fillText(TILE[a.id] || "", w / 2, ht * 0.36); }   /* the pass's height until it is logged */
   }
   function door(g, w, ht, d) {
     const bg = g.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, "#1d2a3a"); bg.addColorStop(1, "#06080d"); g.fillStyle = bg; g.fillRect(0, 0, w, ht);
