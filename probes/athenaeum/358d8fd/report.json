@@ -1,0 +1,225 @@
+{
+ "pillar": "athenaeum",
+ "taken": "2026-12-23T02:08:35Z",
+ "sets": {
+  "before": {
+   "commit": "fd2b484ba89504b609c7ce9a416ffffe1106e458",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 1.3,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3801
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.46,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 3553
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "358d8fd3369c7c90a7f3275338755bcc3fcbc5e3",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-constellation.png",
+      "phone-05b-idea-lower.png",
+      "phone-05-idea.png",
+      "phone-06-sky.png",
+      "phone-07-capture.png",
+      "phone-07b-kept.png",
+      "phone-08-room-after.png"
+     ],
+     "errors": [],
+     "load_s": 1.13,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3801
+     },
+     "figure": {
+      "k": 0,
+      "x": 260.01886965619894,
+      "y": 98.83391631549051,
+      "name": "AI",
+      "n": 8
+     },
+     "after_tap": {
+      "kicker": "From the AI constellation",
+      "title": "Athenaeum \u2014 preserve an example record of ideas",
+      "book": "Athenaeum \u2014 preserve an example record of ideas"
+     },
+     "opened": {
+      "hash": "#idea/imp20261110-3",
+      "h2": "Athenaeum \u2014 preserve an example record of ideas",
+      "room": false,
+      "tool": true,
+      "snap": "full",
+      "h2y": 182,
+      "stand": [
+       "Still thinking*",
+       "Set aside",
+       "Built"
+      ],
+      "write": true
+     },
+     "back": {
+      "hash": "",
+      "room": true,
+      "kicker": "Where you left off"
+     },
+     "sky": {
+      "hash": "#sky",
+      "mode": "sky",
+      "tool": true,
+      "tab": "Sky"
+     },
+     "room_again": {
+      "hash": "",
+      "room": true
+     },
+     "captured": {
+      "added": 1,
+      "last": "Probe: a lamp that follows the reader",
+      "hash": "#idea/mxzhvfkg96p1a",
+      "toast": "Kept. A new star, dated today.Undo",
+      "undo": true
+     },
+     "kept_group": {
+      "text": "Not filed yet \u00b7 choose a groupAIAI trainingAutonomyInfrastructureInteractive fic",
+      "guess": true,
+      "options": 14,
+      "meta": false,
+      "kw": 0
+     },
+     "after_reload": {
+      "hash": "#idea/mxzhvfkg96p1a",
+      "h2": "Probe: a lamp that follows the reader",
+      "kept": true
+     },
+     "room_last": {
+      "room": true,
+      "kicker": "Where you left off",
+      "title": "Probe: a lamp that follows the reader"
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-constellation.png",
+      "desktop-05b-idea-lower.png",
+      "desktop-05-idea.png",
+      "desktop-06-sky.png",
+      "desktop-07-capture.png",
+      "desktop-07b-kept.png",
+      "desktop-08-room-after.png"
+     ],
+     "errors": [],
+     "load_s": 0.4,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 3553
+     },
+     "figure": {
+      "k": 0,
+      "x": 612.5721771035497,
+      "y": 125.59936910357743,
+      "name": "AI",
+      "n": 7
+     },
+     "after_tap": {
+      "kicker": "From the AI constellation",
+      "title": "Athenaeum \u2014 preserve an example record of ideas",
+      "book": "Athenaeum \u2014 preserve an example record of ideas"
+     },
+     "opened": {
+      "hash": "#idea/imp20261110-3",
+      "h2": "Athenaeum \u2014 preserve an example record of ideas",
+      "room": false,
+      "tool": true,
+      "snap": "half",
+      "h2y": 190,
+      "stand": [
+       "Still thinking*",
+       "Set aside",
+       "Built"
+      ],
+      "write": true
+     },
+     "back": {
+      "hash": "",
+      "room": true,
+      "kicker": "Where you left off"
+     },
+     "sky": {
+      "hash": "#sky",
+      "mode": "sky",
+      "tool": true,
+      "tab": "Sky"
+     },
+     "room_again": {
+      "hash": "",
+      "room": true
+     },
+     "captured": {
+      "added": 1,
+      "last": "Probe: a lamp that follows the reader",
+      "hash": "#idea/mxzhw4995w4ra",
+      "toast": "Kept. A new star, dated today.Undo",
+      "undo": true
+     },
+     "kept_group": {
+      "text": "Not filed yet \u00b7 choose a groupAIAI trainingAutonomyInfrastructureInteractive fic",
+      "guess": true,
+      "options": 14,
+      "meta": false,
+      "kw": 0
+     },
+     "after_reload": {
+      "hash": "#idea/mxzhw4995w4ra",
+      "h2": "Probe: a lamp that follows the reader",
+      "kept": true
+     },
+     "room_last": {
+      "room": true,
+      "kicker": "Where you left off",
+      "title": "Probe: a lamp that follows the reader"
+     }
+    }
+   ]
+  }
+ }
+}
