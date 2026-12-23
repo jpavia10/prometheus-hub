@@ -123,12 +123,12 @@
         /* its name beside the stretch: under the road if there is room, else above it, never over another name, the headline or the card */
         const label = NAME[st.id] + (on ? ` · ${say(a)}` : "");
         g.save(); g.globalAlpha = S.fade; g.font = `500 13px ${SANS}`; const w = g.measureText(label).width + (on ? 30 : 20);
-        const tries = []; [Math.floor(seg.length / 2), 0, seg.length - 1].forEach((k) => { const p = seg[k]; if (p) tries.push([p, 14], [p, -40], [p, -74]); });
+        const tries = []; [Math.floor(seg.length / 2), 0, seg.length - 1].forEach((k) => { const p = seg[k]; if (p) tries.push([p, 14], [p, -40], [p, -74], [p, -108]); });
         let at = null;
         for (const [p, dy] of tries) {
           const x = clamp(p[0] - w / 2, 8, S.w - w - 8), y = p[1] + dy;
           if (p[0] < -20 || p[0] > S.w + 20 || y < 62 || y + 26 > S.h - 96 || covered(S, x, y, w, 26)) continue;
-          if (placed.some((r) => x < r.x + r.w + 6 && x + w > r.x - 6 && y < r.y + 26 + 6 && y + 26 > r.y - 6)) continue;
+          if (placed.some((r) => x < r.x + r.w + 4 && x + w > r.x - 4 && y < r.y + 26 + 4 && y + 26 > r.y - 4)) continue;
           at = { x, y }; break;
         }
         if (!at) { g.restore(); return; }   /* no clear spot: the road still taps, and the log under the card names all three */
