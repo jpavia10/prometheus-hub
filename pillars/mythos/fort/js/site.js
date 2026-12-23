@@ -3,7 +3,7 @@
    Nothing here is an effect laid over a finished house. homes.js hands over the parts of the house he asked for and of the one that stands there. A part in
    both stays. One only in the old house is taken down, last up first down. One only in the new house is put up, in a crew's order. So a new wing opens the
    wall and the roof where it joins and leaves the rest alone. Each part has a moment, a way of moving, and someone at it (cues). realm.js keeps the time. */
-import { Mesh, MAT as M, tone } from "./build.js"; import { home, STAGES, FLOOR } from "./homes.js"; import { Crafted } from "./crafted.js"; import { model } from "./draw.js"; import { readPlan, cellsOf, doorIn, D4, sizeOf } from "./plan.js";
+import { Mesh, MAT as M, tone } from "./build.js"; import { home, STAGES, FLOOR } from "./homes.js"; import { Crafted } from "./crafted.js"; import { model } from "./draw.js"; import { readPlan, cellsOf, doorIn, D4, sizeOf, yardOf } from "./plan.js";
 const PI = Math.PI, HP = PI / 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v, hyp = Math.hypot, fr = (v) => v - Math.floor(v), ease = (k) => 1 - (1 - k) ** 3;
 const ST = Object.fromEntries(STAGES.map((s, i) => [s, i])), HOW = { sink: 0, drop: 1, lower: 2, tilt: 3, lift: 4, swing: 5, daub: 6, slide: 7, set: 8, lay: 9, cob: 10, weave: 11 };
 /* how long each kind of work takes, one against another */
@@ -60,7 +60,7 @@ export function plot(now, was, secs, free = () => true) {
       /* a ladder to it, at every bay of a house and every third of something bigger */ if (e.len > .3 && (!box.plain || nth % 3 === 0)) thing(q.a + slow * 2, off, "tilt", ang, (B) => { const m = Math.min(.30, h - .12), o0 = k ? .19 : .34, o1 = k ? .13 : .20, H = y - y0 + .12, n = Math.round(H / .045); for (const x of [m, m + .08]) stick(B, P(x, o0, y0), P(x, o1, y0 + H), .012, C); for (let i = 1; i <= n; i++) { const v = i / (n + 1), o = o0 + (o1 - o0) * v, r = y0 + H * v; B.poly([P(m, o, r - .006), P(m + .08, o, r - .006), P(m + .08, o - .004, r + .006), P(m, o - .004, r + .006)], { c: "#c0a06c", ao: 1 }); } }); }); }
 
   /* the yard: where the stuff lies. On open ground beside the door if there is some */
-  const d0 = doorIn(box.plan, box.face), rank = edges.map((e) => { const near = hyp(e.i - box.x0 - d0.i, e.j - box.y0 - d0.j) + (e.f === d0.f ? 0 : 1.5), ok = free(e.i + e.a, e.j + e.b) ? 0 : 20; return { e, v: near + ok + (e.i === box.x0 + d0.i && e.j === box.y0 + d0.j && e.f === d0.f ? 1.2 : 0) }; }).sort((a, b) => a.v - b.v)[0].e, yard = { x: rank.i + .5 + rank.a * .98, z: rank.j + .5 + rank.b * .98, a: Math.atan2(rank.a, rank.b) };
+  const rank = yardOf(box, free), yard = { x: rank.x, z: rank.y, a: Math.atan2(rank.a, rank.b) };
   /* the wagon that brings it: in from the open, unloaded, and away again. No room for one, and the builders have carried it here themselves */
   let run = 0; for (let k = 1; k <= 6; k++) { if (!free(Math.floor(yard.x + rank.a * k), Math.floor(yard.z + rank.b * k))) break; run = k; } const cart = now && !box.quiet && run >= 2 ? { x: yard.x + rank.a * .62, z: yard.z + rank.b * .62, a: rank.a, b: rank.b, run, there: fetch, off: fetch + Math.min(.2, 4 / secs) } : null;
   { const ax = Math.abs(rank.b), az = Math.abs(rank.a), spot = (u, o) => L(yard.x + ax * u + rank.a * o, yard.z + az * u + rank.b * o); const mine = (S) => up.filter((t) => S.includes(STAGES[t.stage])), lvl = box.level, straw = soft(box);
