@@ -882,14 +882,16 @@
     e.preventDefault(); const f = e.target;
     const bad = TRIP.checkDates(f.start.value, f.end.value); if (bad) return PK.need ? PK.need(f.end, bad) : toast(bad);   // a return before the departure was filed as a 0-night trip (22 Dec 2026)
     const t = S.add("trips", { name: f.name.value.trim(), dest: f.dest.value.trim(), start: f.start.value, end: f.end.value, cold: f.cold.checked, rain: f.rain.checked, beach: f.beach.checked, work: f.work.checked, car: f.car.checked, kids: f.kids.checked });
-    publishTrip(t); f.reset(); justChanged = t.id; paint();
+    publishTrip(t); f.reset(); justChanged = t.id;
     /* filed: the new trip opens as its room, in the sheet's place in the history, and says so at its top with Undo (no toast over it) */
-    if (sheetOn) { const wasPushed = sheetPushed; closeSheet(false, true); if (wasPushed) pushed = true; else if (location.hash === "#new-trip") history.replaceState(null, "", location.pathname + location.search); }
     said = { id: t.id, where: "top", msg: `Filed. ${TRIP.packingList(t).length} things to pack and the house checks are below.`, undo: () => {
       if (window.PB) { PB.deadlines.unpublish("odyssey", t.id + ":out"); PB.deadlines.unpublish("odyssey", t.id + ":back"); }
       S.remove("trips", t.id); paint(); toast("The trip is taken back.");
     } };
-    enter(t.id); said = null;
+    paint();   /* the trip's top line, with the note, is drawn here */
+    document.querySelectorAll("body > .toast").forEach((o) => o.remove());   /* an earlier "pick a day" is answered now */
+    if (sheetOn) { const wasPushed = sheetPushed; closeSheet(false, true); if (wasPushed) pushed = true; else if (location.hash === "#new-trip") history.replaceState(null, "", location.pathname + location.search); }
+    enter(t.id);
   });
   $("#export").onclick = () => download(`odyssey_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); for (const t of S.list("trips")) publishTrip(t); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
