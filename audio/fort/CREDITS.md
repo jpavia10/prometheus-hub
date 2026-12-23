@@ -30,3 +30,10 @@ read, it is listed as the 0 A.D. music team (Allan Brown, Sam Gossner, Boris Han
 | `calm-before-storm` | Calm Before the Storm | the 0 A.D. music team | raiders on the road |
 | `taiko-1`, `taiko-2` | Taiko | Jeff Willet | the fight |
 | `victorious` | You Are Victorious! | Omri Lahav | a raid beaten |
+
+## The sounds of work and battle (`sounds/`)
+
+From the same place and under the same licence, CC BY-SA 3.0 (`audio/resource`, `audio/attack`, `audio/actor` and `audio/interface` there). Changed here: a few takes
+of each were trimmed, made mono, set to one loudness and joined in one Opus file for each kind (`tools/audio/fort_sounds.py` names every original; `js/takes.js`
+says where each take starts). `wood` and `stone` are building, `axe`, `pick`, `iron`, `dig` and `leaf` the trades, `bow`, `arrow`, `sword`, `spear` and `fall` the fight,
+`hoof` the carts, `sheep` the pasture, `done` a building that is finished. The war horn, the drum and water are made by the page and belong to nobody.

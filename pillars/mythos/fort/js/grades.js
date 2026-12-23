@@ -1,0 +1,15 @@
+/* How far each piece can be raised (Joseph, 23 Dec 2026: "all buildings need to be upgradable including walls and Palisades. Not all buildings require 5 levels").
+   A level is still a number from 1 to 5, as it is in every town's plan, and it says how a piece looks, what it costs and what it does. What changes here is
+   which of them he stops at: a workshop goes from its first to its third look and then to its best, and that is three steps. What stood on a level in between stays as it is. */
+import { TYPES } from "./pieces.js";
+const FIVE = [1, 2, 3, 4, 5], THREE = [1, 3, 5], TWO = [1, 4], ONE = [1];
+const STEPS = { wall: [1, 2, 3, 4], palisade: THREE, ...Object.fromEntries(["house", "cottage", "townhouse", "manor", "keep", "barracks", "range", "stable", "townhall", "market", "warehouse", "granary"].map((t) => [t, FIVE])), ...Object.fromEntries(["well", "bridge", "fountain", "statue", "dock", "vineyard"].map((t) => [t, TWO])), ...Object.fromEntries(["stairs", "fence", "hedge", "torch", "lantern", "banner", "campfire", "tent", "stall", "cart", "haystack", "beehive", "arch", "aqueduct"].map((t) => [t, ONE])) };
+export const stepsOf = (type) => STEPS[type] || (TYPES[type] && TYPES[type].flora ? FIVE : THREE);
+export const nextStep = (type, l = 1) => stepsOf(type).find((s) => s > l) || 0;
+export const lastStep = (type, l = 1) => [...stepsOf(type)].reverse().find((s) => s < l) || 0;
+/* which step it is on, and of how many: for the card */
+export const rank = (type, l = 1) => { const S = stepsOf(type), i = S.filter((s) => s <= l).length; return [Math.max(1, i), S.length]; };
+/* a wall's and a palisade's steps have names */
+export const NAMED = { wall: { 1: "Rough stone", 2: "Dressed stone", 3: "Cut blocks", 4: "Great wall" }, palisade: { 1: "Sharpened logs", 3: "Braced, with a walk behind", 5: "Banded with iron, and lit" } };
+/* the stretch a tile is part of: the tiles of the same piece at the same level that touch, nearest first */
+export function stretch(at, x, y, most = 40) { const a = at(x, y); if (!a) return []; const seen = new Set([x + "," + y]), Q = [[x, y]]; for (let i = 0; i < Q.length && Q.length < most; i++) for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) { const X = Q[i][0] + u, Y = Q[i][1] + v, k = X + "," + Y; if (seen.has(k) || Q.length >= most) continue; const b = at(X, Y); if (!b || b.type !== a.type || (b.level || 1) !== (a.level || 1)) continue; seen.add(k); Q.push([X, Y]); } return Q; }
