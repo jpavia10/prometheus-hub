@@ -40,18 +40,32 @@ void main(){ float st=mtl.y/255.; vec3 p=position; if(uSeg>.5){ float t=clamp(p.
   vN=n; vW=w; vUv=uv; vUv.y+=st*iB.x; if(uSeg>.5&&uSeg<1.5) vUv.x+=w.x*sy+w.z*cy; vC=col; vM=mtl.xzw; vSeed=uSeg>.5?fract(iA.x*.137+iA.z*.291):iB.y; vY=w.y-iA.y; vCut=1e3; for(int i=0;i<uNewN;i++) if(abs(iA.x-uNew[i].x)+abs(iA.z-uNew[i].y)<.03) vCut=mix(uNewH[i].y,uNewH[i].x,clamp((uTime-uNew[i].z)/uNew[i].w,0.,1.)); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`;
 /* the same, for a building site: every corner has the moment its part comes and goes (aT), the point it moves about and the way it moves (aP; site.js, HOW).
    How far the work has got is the third number of iB */
-export const SITE_VERT = OBJ_VERT.replace("in vec4 iA;", "in vec4 aT; in vec4 aP; in vec4 iA;").replace("vec3 n=nrm.xyz;", `vec3 n=nrm.xyz; float wet=0.;
-  { float pr=iB.z, ki=clamp((pr-aT.x)/max(aT.y-aT.x,1e-4),0.,1.), ko=clamp((pr-aT.z)/max(aT.w-aT.z,1e-4),0.,1.), k=ki*(1.-ko); if(k<=.002){ gl_Position=vec4(3.,3.,3.,1.); vN=vec3(0.,1.,0.); vW=vec3(0.); vUv=uv; vC=col; vM=mtl.xzw; vSeed=0.; vY=0.; vCut=1e3; return; }
-    if(k<1.){ int how=int(floor(aP.w)); float an=fract(aP.w)*6.28318, e=1.-(1.-k)*(1.-k)*(1.-k), r=1.-e; vec3 o=vec3(sin(an),0.,cos(an)), pv=aP.xyz, q=p-pv;
+export const SITE_VERT = OBJ_VERT.replace("in vec4 iA;", "in vec4 aT; in vec4 aP; flat out vec4 vJob; in vec4 iA;").replace("vec3 n=nrm.xyz;", `vec3 n=nrm.xyz;
+  { float pr=iB.z, ki=clamp((pr-aT.x)/max(aT.y-aT.x,1e-4),0.,1.), ko=clamp((pr-aT.z)/max(aT.w-aT.z,1e-4),0.,1.), k=ki*(1.-ko); int how=int(floor(aP.w)); vJob=vec4(float(how),k,aT.x<0.?1.:max(pr-aT.y,0.),aT.x<0.?0.:1.-smoothstep(.70,.98,pr)); if(k<=.002){ gl_Position=vec4(3.,3.,3.,1.); vN=vec3(0.,1.,0.); vW=vec3(0.); vUv=uv; vC=col; vM=mtl.xzw; vSeed=0.; vY=0.; vCut=1e3; return; }
+    if(k<1.){ float an=fract(aP.w)*6.28318, e=1.-(1.-k)*(1.-k)*(1.-k), r=1.-e; vec3 o=vec3(sin(an),0.,cos(an)), pv=aP.xyz, q=p-pv, al=vec3(o.z,0.,-o.x);
       if(how==0) p.y=mix(pv.y,p.y,k);
       else if(how==1){ p.y+=r*.17; p+=o*r*.03; }
       else if(how==2){ float s=r*.35, c1=cos(s), s1=sin(s); q.xz=mat2(c1,s1,-s1,c1)*q.xz; p=pv+q; p.y+=r*.24; }
       else if(how==3||how==5){ float w=r*(how==3?1.5:1.25), c1=cos(w), s1=sin(w); float d=dot(q,o); vec3 t=q-o*d; p=pv+t*vec3(1.,0.,1.)+o*(d*c1+q.y*s1)+vec3(0.,q.y*c1-d*s1,0.); float dn=dot(n,o); vec3 tn=n-o*dn; n=vec3(tn.x,0.,tn.z)+o*(dn*c1+n.y*s1)+vec3(0.,n.y*c1-dn*s1,0.); }
       else if(how==4){ p.y-=r*max(pv.y-.06,0.)*.85; p+=o*r*.16; }
-      else if(how==6) p.y=mix(pv.y,p.y,smoothstep(0.,1.,k));
+      else if(how==6){}
       else if(how==7){ p+=o*r*.16; p.y+=r*.10-r*.02; }
-      else { p+=o*r*.17; p.y-=r*.05; } }
-    if(int(floor(aP.w))==6) wet=1.-smoothstep(aT.y,aT.y+.10,pr); }`).replace("vC=col;", "vC=col; vC.rgb*=mix(vec3(1.),vec3(.66,.60,.54),wet);");
+      else if(how==8){ p+=o*r*.17; p.y-=r*.05; }
+      /* a stone is swung in from outside and let down on its bed */
+      else if(how==9){ p+=o*r*.075; p.y+=.085*(r-r*r*.35); q=p-pv; float s=r*.5, c1=cos(s), s1=sin(s); float a=dot(p-pv,al), b=dot(p-pv,o); p+=al*(a*(c1-1.)-b*s1)+o*(a*s1+b*(c1-1.)); }
+      /* a forkful of wet earth: it falls, and flattens */
+      else if(how==10){ p.y=pv.y+q.y*(1.+.55*r)+r*.10; p.xz=pv.xz+q.xz*(1.-.35*r); }
+      /* a stick threaded in from one end and pushed down on the one below */
+      else { float a=dot(q,al); p+=al*r*.13+o*r*.025; p.y+=r*(.035+max(a+.06,0.)*.75); } } }`);
+/* A site's surface. Clay goes on by the handful, each lump spreading into the ones beside it, dark while it is wet; when it has dried, the limewash is brushed
+   over it. New timber is pale, and has weathered by the time the work is done */
+export const SITE_FRAG = (v) => v.replace("in vec4 vC; flat in vec3 vM;", "in vec4 vC; flat in vec3 vM; flat in vec4 vJob;").replace("if(uGhost.a<-1.) discard;", `vec2 dab=vec2(0.); float wet=0., lime=1.; { float how=vJob.x, k=vJob.y, since=vJob.z; if(how>5.5&&how<6.5||how>9.5&&how<10.5){
+    if(how<7.&&k<.999){ float s=.068, best=-1.; vec2 a=vUv, g=floor(a/s), push=vec2(0.); float age=0.; for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){ vec2 c=g+vec2(float(i),float(j)); float r1=h21(c+17.3), r2=h21(c.yx+5.1); vec2 q=(c+.5+(vec2(r1,r2)-.5)*.7)*s; float s0=(clamp(q.x+.5,0.,1.)*.62+clamp(q.y/.36,0.,1.)*.20+r1*.18)*.78, kk=clamp((k-s0)/.20,0.,1.); if(kk<=0.) continue; vec2 d=a-q; float f=s*1.45*sqrt(kk)*(1.+.22*sin(atan(d.y,d.x)*3.+r2*20.))-length(d); if(f>best){ best=f; push=d/max(length(d),1e-4); } if(f>0.) age=max(age,kk); }
+      if(best<0.) discard; dab=push*(1.-smoothstep(.0,.020,best))*.95+push*(1.-age)*.25; wet=1.; }
+    else wet=1.-smoothstep(.0,.05,since+.02*(h21(floor(vUv*40.))-.5));
+    float x=clamp(vUv.x+.5,0.,1.), sw=clamp((since-.055)/.065,0.,1.)*1.25, str=texture(tNoise,vec2(vUv.y*2.3+vSeed,vUv.x*.35)).r; lime=how>9.5?smoothstep(.0,.16,sw-.6*str):smoothstep(-.02,.05,sw-x*.8-str*.32); if(vJob.w<=0.) { lime=1.; wet=0.; } } }`).replace("/*SITE*/", `
+  if(vJob.x>5.5&&vJob.x<6.5||vJob.x>9.5&&vJob.x<10.5){ vec3 al=vec3(vN.z,0.,-vN.x); N=normalize(N+(al*dab.x+vec3(0.,dab.y,0.))*.9); c*=mix(vec3(.60,.43,.285)*(.86+.28*texture(tNoise,vUv*1.9).a),vec3(1.),lime); c*=mix(1.,.56,wet*(1.-lime)); spec+=wet*(1.-lime)*.10*pow(max(dot(N,normalize(uSun+uViewDir)),0.),12.); }
+  else if(m==6) c*=mix(vec3(1.),vec3(1.72,1.74,1.46),vJob.w);`);
 export const OBJ_DEPTH = /* glsl */`in float vCut, vY; out vec4 o; void main(){ if(vY>vCut) discard; o=vec4(1.); }`;
 export const OBJ_FRAG = /* glsl */`
 in vec3 vN, vW; in vec2 vUv; in vec4 vC; flat in vec3 vM; flat in float vSeed; in float vY; in float vCut; uniform vec4 uGhost; uniform float uSeg; out vec4 outC;
@@ -61,7 +75,8 @@ vec3 scan(int l, vec2 u, float s, float bump, inout vec3 N, out float hg){ vec2 
 vec3 hue(vec3 c, float k){ float l=max(dot(c,vec3(.3,.59,.11)),.02); return mix(vec3(1.),min(c/l,vec3(2.2)),k); }
 vec3 blocks(vec2 u, vec2 s, float off){ vec2 q=u/s; float r=floor(q.y); q.x+=off*r+h11(r*3.7)*.35; vec2 c=floor(q), f=fract(q); vec2 e=min(f,1.-f)*s; float w=min(e.x,e.y); return vec3(w,h21(c+vec2(3.1,7.7)),f.y); }
 void main(){
-  if(vY>vCut) discard; int m=int(vM.x+.5); vec3 N=normalize(vN), c=lin(vC.rgb)*.84; float ao=vC.a, glow=0., spec=0., wrap=0.; vec2 u=vUv; vec3 em=vec3(0.);
+  if(uGhost.a<-1.) discard; if(vCut<900.){ /* the top of unfinished work is never a straight line: whole stones and boards, some courses further on than others */ float run=abs(vN.x)>abs(vN.z)?vW.z:vW.x, row=floor(vY/.042), at=run/.085+.5*mod(row,2.), far=floor(run/.34); float top=vCut+(h21(vec2(floor(at),row+3.))-.5)*.05+(h21(vec2(far,7.))-.5)*.10; if(abs(vN.y)<.75?(row+.6)*.042>top:vY>vCut+(h21(floor(vW.xz/.09))-.5)*.09) discard; }
+  int m=int(vM.x+.5); vec3 N=normalize(vN), c=lin(vC.rgb)*.84; float ao=vC.a, glow=0., spec=0., wrap=0.; vec2 u=vUv; vec3 em=vec3(0.);
   float fw=max(fwidth(u.x),fwidth(u.y)); vec4 nz=texture(tNoise,vW.xz*.21+vec2(vW.y*.17,vSeed)); float grain=texture(tNoise,(abs(N.y)>.6?vW.xz:vec2(vW.x+vW.z,vW.y))*1.1).a;
   vec2 q=uSeg>.5&&uSeg<1.5?vUv:abs(N.x)>abs(N.z)+.02?vec2(vW.z,vUv.y):vec2(vW.x,vUv.y); float seedy=h11(vSeed*91.7), seedz=h11(vSeed*37.3+.2); /* no two roofs and no two walls of plaster quite alike */ if(uSeg<.5){ if(m==9) c*=mix(vec3(.74,.80,.90),vec3(1.16,1.05,.86),seedy)*(.84+.30*seedz); else if(m==8) c*=mix(vec3(.84,.80,.76),vec3(1.08,1.04,.90),seedy)*(.88+.2*seedz); else if(m==10) c*=mix(vec3(.90,.94,1.04),vec3(1.06,1.,.94),seedy); else if(m==4||m==20) c*=mix(vec3(.90,.94,1.0),vec3(1.05,.98,.84),seedz)*(.93+.12*seedy); }
   bool real=uPhoto>.5&&(m>=1&&m<=10||m==15||m==18||m==19||m==20||m==22||m==24);
@@ -104,6 +119,7 @@ void main(){
   else if(m==18){ c*=.9+.16*nz.g; float v=abs(texture(tNoise,vW.xz*.5+vec2(vW.y*.8,vSeed)).g-.5); c*=mix(.86,1.,smoothstep(0.,.05,v)); }
   else if(m==19){ float d=1.-smoothstep(.05,.16,fw); vec3 b=blocks(vW.xz,vec2(.21,.15),.5); c*=mix(1.,mix(.84,1.12,b.y),d); c*=mix(.95,mix(.62,1.,smoothstep(0.,.018,b.x)),d); c*=.88+.24*nz.g; }
   else { c*=.9+.18*grain; }
+  /*SITE*/
   if(m!=13&&m!=17&&m!=16&&m!=21){ c*=mix(1.,.82+.18*smoothstep(0.,.22,vY),step(.0,vY)); float s=uSnow*smoothstep(.26,.50,N.y+.22*(nz.g-.5)+.1*(grain-.5)); c=mix(c,vec3(.80,.86,.95),s*.94); spec*=1.-s; }
   vec3 r=lit(c,N,vW,ao,max(vY,0.),wrap)+em+spec*uSunCol*.35*shadowAt(vW,N);
   r=finish(r,vW,max(vY,0.)); if(uGhost.a>0.){ r=mix(r,uGhost.rgb,uGhost.a>1.?.10:.42); outC=vec4(r,min(uGhost.a,1.)); } else outC=vec4(r,1.); }`;

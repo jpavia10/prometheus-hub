@@ -1,7 +1,7 @@
 /* Joseph's realm: what things cost, what his town makes, and the soldiers he trains and leads. No drawing here (army.js draws and listens).
    Everything is in tiles of his fort. The town itself stays in store.js; this keeps only stores, soldiers and raiders, in a save of its own.
    Nothing here ever takes one of his pieces away: raiders steal from the stores and force gates, they don't knock his town down. */
-import { TYPES, isSurface, isWater, tilesOf } from "./pieces.js"; import { sizeOf, stepOf } from "./plan.js";
+import { TYPES, isSurface, isWater, tilesOf } from "./pieces.js"; import { sizeOf, stepOf, SIZED } from "./plan.js";
 export const SAVE = "prometheus.mythos.fort.realm.v1", RES = ["wood", "stone", "food", "iron", "gold"];
 export const START = { wood: 420, stone: 260, food: 240, iron: 30, gold: 160 };
 const c = (wood = 0, stone = 0, food = 0, iron = 0, gold = 0) => ({ wood, stone, food, iron, gold });
@@ -24,7 +24,7 @@ export const MAKES = {
 /* what a level is worth (Joseph, 23 Dec: upgrading was only for looks). The same people and the same ground do more, so going up beats building a second one */
 const lift = (T) => (l) => T[Math.max(1, Math.min(5, l || 1))]; export const MORE = lift([0, 1, 1.6, 2.3, 3.1, 4]), ROOM = lift([0, 1, 1.8, 2.8, 4, 5.5]), LODGE = lift([0, 1, 1.5, 2.1, 2.8, 3.6]), CHEER = { well: 1, fountain: 1, statue: 1, chapel: 1, tavern: 1, theater: 1, bathhouse: 1, library: 1.5, school: 1.5, clocktower: 1, garden: .1 };
 /* a building he sized himself: what it costs climbs a little faster than its size, and so does what it gives */
-export const bulk = (b) => b && b.foot && b.foot[5] ? sizeOf(b.foot[5]) : 1; const dear = (s) => s * (1 + .06 * (s - 1)), good = (s) => s * (1 + .05 * (s - 1));
+export const bulkOf = (type, t) => sizeOf(t) / sizeOf(SIZED.get(type) || "1"), bulk = (b) => b && b.foot && b.foot[5] ? bulkOf(b.type, b.foot[5]) : 1; const dear = (s) => s * (1 + .06 * (s - 1)), good = (s) => s * (1 + .05 * (s - 1));
 export const BEDS = { cottage: 3, house: 4, roundhouse: 3, townhouse: 7, manor: 12, inn: 4, keep: 24, tent: 2, barracks: 10 };
 export const HOLDS = { warehouse: { wood: 900, stone: 900, iron: 400 }, granary: { food: 900 }, keep: { wood: 600, stone: 600, food: 600, iron: 300, gold: 1200 }, townhall: { gold: 800 }, bank: { gold: 2000 }, market: { gold: 400 } };
 /* what a carrier gives or asks at the market, in gold: he buys low and sells high, and a better market narrows the gap */
@@ -128,7 +128,7 @@ export class Realm {
   salvage(cost) { const o = {}; for (const r in cost) { const n = Math.floor(cost[r] * (SCRAP[r] || 0)); if (n) o[r] = n; } return o; }
   refund(cost, part = .5) { if (this.free || !cost) return; for (const r in cost) this.res[r] = Math.min(Math.max(this.cap[r], this.res[r]), this.res[r] + Math.floor(cost[r] * part)); }
   /* what he already spent to raise a piece to its level */
-  worth(b) { const o = {}; for (let l = 1; l <= (b.type === "wall" ? 1 : b.level || 1); l++) { const k = costOf(b.type, l); if (k) for (const r in k) o[r] = (o[r] || 0) + k[r]; } const s = bulk(b); if (s > 1) for (const r in o) o[r] = Math.round(o[r] * dear(s)); return o; }
+  worth(b) { const o = {}; for (let l = 1; l <= (b.type === "wall" ? 1 : b.level || 1); l++) { const k = costOf(b.type, l); if (k) for (const r in k) o[r] = (o[r] || 0) + k[r]; } const s = bulk(b); if (s !== 1) for (const r in o) o[r] = Math.round(o[r] * dear(s)); return o; }
   /* what it takes to get from what stands there to what he wants; nothing for what gets smaller */
   toward(b, was) { const n = this.worth(b), o = was && was.type === b.type ? this.worth(was) : {}, c = {}; for (const r in n) if (n[r] > (o[r] || 0)) c[r] = n[r] - (o[r] || 0); return c; }
 

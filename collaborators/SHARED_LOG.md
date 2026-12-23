@@ -1,3 +1,13 @@
+## [2026-12-23] Claude · The Fort: shapes by name, and walls that are really built
+
+Joseph held the last release: "Theres no way to build t l u or c shapes on the houses so id say not approved". He was right. It could be done, but only by tapping a part of the roof the arrows covered, and the hint went away as he started. **My checks had called the code instead of tapping, and a tap that missed was blamed on a slow machine.** Now the card has the shapes by name (Line, L, T, U, Z, Cross, Court; again turns it), a switch between the whole house and one piece of it, arrows that also work with a tap and never lie on each other or on the house, and the picked piece is lit. FORT-1 makes each shape with real taps.
+
+He also said "The walls building animation just slides up ... I dont want to set the bar so low". A wall is now stakes, sticks woven through them from the bottom up, clay put on by the handful, dark until it dries, and limewash brushed over; a stone or brick one is laid stone by stone with its real thickness, a cottage's in forkfuls of earth. Floors, footings, joists and boards come one at a time; a storey is finished before the next; scaffolding stands only while there is work up there. Taking down runs it backwards. **The buildings that aren't in parts yet still rise in courses, now with a ragged top: they are next.**
+
+## [2026-12-23] Claude · The Fort: cottages and townhouses sized too, and wagons that bring the materials
+
+The Cottage and the Townhouse are made of parts and dragged to size like the House, each in its own dress (`LOOKS` in `js/homes.js`): a cottage has limewashed earth walls under deep thatch with flowers round it; a townhouse starts with an upper floor and turns its gable to the street. `SIZED` in `js/plan.js` says which pieces can be sized and what each is to begin with. A wagon brings what a job needs, unloads and leaves. The plan rule for `foot` in the README holds for all three.
+
 ## [2026-12-23] Claude · The Fort: houses dragged to any size, and builders who raise them part by part
 
 Every house in every town is a new model: posts, beams, braces, panels set back between them, windows with sills and shutters, roofs laid in courses. Joseph can drag his to size: arrows on the sides and the roof, and a tap on one part to pull only that part, so an L, T, U, Z, H, cross or closed court comes from where he pulls. Nothing is stretched: `js/plan.js` holds the plan ("111/100", a digit for the floors on each tile), `js/homes.js` cuts it into wings, solves the roofs and builds it from its parts in the order a crew would, and `js/sizing.js` has the handles. A block keeps its plan as a sixth value in `foot`; **the shared world and the fold accept it, so an AI town may use it too** (see the Fort's README).
