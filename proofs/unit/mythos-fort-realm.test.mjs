@@ -48,3 +48,20 @@ test("a market buys low and sells high, a better one is fairer, and nobody trade
 test("nobody is ever stuck: with no wood and no trade, people gather some, and those with work don't", () => {
   const w = world([B("cottage", 2500, 2500)]), r = new Realm(w); r.res.wood = 0; r.res.stone = 0; r.gain(12); assert.ok(r.res.wood >= costOf("lumber").wood, String(r.res.wood)); assert.ok(r.res.stone > 5); w.list.push(B("lumber", 2510, 2500), B("mine", 2520, 2500)); r.census(); assert.ok(r.spare < 1);
 });
+
+test("his people carry what they make to the stores, only over ground they can walk", async () => {
+  const { errands, whereabouts, LOAD } = await import("../../pillars/mythos/fort/js/errands.js");
+  const list = [B("lumber", 2510, 2500), B("warehouse", 2500, 2510), B("market", 2520, 2512), ...Array.from({ length: 5 }, (_, i) => B("house", 2500 + i * 2, 2500)), ...Array.from({ length: 60 }, (_, i) => B("farm", 2485 + i % 10, 2520 + (i / 10 | 0))), ...Array.from({ length: 9 }, (_, i) => B("wall", 2504 + i, 2506))], w = world(list), r = new Realm(w), open = (x, y) => { const k = r.look(x, y); return k === 0 || k === 4; };
+  const E = errands(list, open); assert.ok(E.length >= 8, String(E.length)); assert.ok(E.some((e) => e.load === "carrylog")); assert.ok(E.some((e) => e.load === "carrywheat")); assert.ok(E.some((e) => !e.load)); for (const t in LOAD) assert.ok(costOf(t), t);
+  for (const e of E) { let carried = false; for (let t = 0; t < 400; t += .7) { const p = whereabouts(e, t); assert.ok(Number.isFinite(p.x + p.y)); assert.ok(open(p.x + p.dy * .09, p.y - p.dx * .09), `${w.name(p.x, p.y)} at ${p.x},${p.y} for ${e.load} ${JSON.stringify(e.pts)}`); carried ||= p.full; const q = whereabouts(e, t + .1); assert.ok(Math.hypot(p.x - q.x, p.y - q.y) < .3 || Math.abs(p.dx * q.dx + p.dy * q.dy) < 1, "a jump"); } assert.equal(carried, !!e.load); }
+  assert.equal(errands([], open).length, 0); assert.equal(errands(list, open, 5).length, 5); assert.deepEqual(errands(list, open), E);
+});
+test("a group forms a block, a line, a wedge, a ring or the line he draws, each in his own place", () => {
+  const w = world([]), r = new Realm(w), ms = ["bow", "sword", "bow", "spear", "sword", "rider", "bow", "sword", "spear", "sword", "bow", "knight"].map((u, i) => r.man(u, 0, 2500 + i % 4 * .5, 2500 + (i >> 2) * .5)), ids = ms.map((m) => m.id);
+  const apart = (P, d, s) => { for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) assert.ok(Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]) > d, `${s} ${i} ${j}`); };
+  for (const form of ["block", "line", "wedge", "ring"]) { const P = r.ranks(ms, 2510, 2510, 0, form); assert.equal(P.length, 12); assert.ok(P.every((p) => p && Number.isFinite(p[0] + p[1] + p[2]))); apart(P, .2, form); }
+  const ring = r.ranks(ms, 2510, 2510, 0, "ring"), far = (u) => ms.map((m, i) => m.u === u ? Math.hypot(ring[i][0] - 2510, ring[i][1] - 2510) : 0).filter(Boolean); assert.ok(Math.max(...far("bow")) < Math.min(...far("sword")), "bows stand inside");
+  const line = r.ranks(ms, 2510, 2510, 0, "line"); assert.ok(ms.every((m, i) => m.u !== "bow" || line[i][0] < 2510 - .2) && ms.every((m, i) => m.u !== "sword" || line[i][0] > 2510 - .01), "bows a row behind");
+  const drawn = r.ranks(ms, 0, 0, undefined, "line", [[2505, 2512], [2513, 2512]]); assert.ok(drawn.every((p) => Math.abs(p[1] - 2512) < .01)); assert.ok(Math.abs(Math.min(...drawn.map((p) => p[0])) - 2505) < .01 && Math.abs(Math.max(...drawn.map((p) => p[0])) - 2513) < .01); assert.ok(Math.sin(r.facing) > .9, "facing away from where they came"); apart(r.ranks(ms, 0, 0, undefined, "line", [[2505, 2512], [2506, 2512]]), .2, "a short line makes ranks");
+  r.order(ids, { along: [[2505, 2512], [2513, 2512]] }); for (let i = 0; i < 260; i++) r.step(.1); for (const m of ms) { assert.ok(Math.abs(m.y - 2512) < .15, `${m.x},${m.y}`); assert.ok(Math.cos(m.yaw) > .95, "facing the way he drew " + m.yaw); } r.form = "ring"; assert.equal(new Realm(w, JSON.parse(JSON.stringify(r.save()))).form, "ring");
+});

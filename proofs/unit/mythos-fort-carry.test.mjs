@@ -1,0 +1,12 @@
+import test from "node:test"; import assert from "node:assert/strict";
+import { pack, unpack, take, before, sum, here } from "../../pillars/mythos/fort/js/carry.js"; import { Mine, KEY } from "../../pillars/mythos/fort/js/store.js"; import { SAVE } from "../../pillars/mythos/fort/js/realm.js";
+const box = () => { const m = new Map(); return { getItem: (k) => m.has(k) ? m.get(k) : null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; }, safe = () => { const m = new Map(); return { get: async (k) => m.get(k), put: async (k, v) => { m.set(k, v); } }; };
+const plot = { owner: "joseph", center: [2500, 2500], radius: 375 }, B = (id, x) => ({ id, owner: "joseph", type: "wall", x, y: 2500, rotation: 0, level: 2, placed_by: "joseph", placed_at: "2026-12-22T20:00:00.000Z" });
+test("a fort goes from the phone to the PC whole, and what the PC had can be brought back", async () => {
+  const phone = box(), pv = safe(), pc = box(), cv = safe(); const a = await Mine.open({ storage: phone, vault: pv, plot }); a.commit({ up: [B("p1", 2500), B("p2", 2501), B("p3", 2502)] }); phone.setItem(SAVE, JSON.stringify({ v: 1, at: 1, res: { wood: 77 }, men: [[1], [2]] }));
+  const b = await Mine.open({ storage: pc, vault: cv, plot }); for (let i = 0; i < 9; i++) b.commit({ up: [B("c" + i, 2510 + i)] }); await b.vaultDone;
+  const link = "https://x.test/fort/#go=" + await pack(phone), o = await unpack(link); assert.deepEqual([sum(o).pieces, sum(o).men], [3, 2]); await take(o, pc, cv);
+  const c = await Mine.open({ storage: pc, vault: cv, plot }); assert.deepEqual(c.blocks().map((q) => q.id).sort(), ["p1", "p2", "p3"], "the older second copy must not win"); assert.equal(JSON.parse(pc.getItem(SAVE)).res.wood, 77); assert.notEqual(c.s.dev, a.s.dev, "new pieces get their own names");
+  assert.equal(sum(before(pc)).pieces, 9); await take(before(pc), pc, cv); assert.equal((await Mine.open({ storage: pc, vault: cv, plot })).blocks().length, 9); assert.equal(sum(before(pc)).pieces, 3, "and back again");
+});
+test("a link that was cut short changes nothing", async () => { const s = box(), m = await Mine.open({ storage: s, plot }); m.commit({ up: [B("a", 2500)] }); const code = await pack(s), t = s.getItem(KEY); await assert.rejects(unpack(code.slice(0, code.length - 30))); assert.equal(await unpack("hello"), null); assert.equal(s.getItem(KEY), t); assert.equal(sum(here(s)).pieces, 1); });
