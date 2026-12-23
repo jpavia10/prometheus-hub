@@ -1,0 +1,311 @@
+{
+ "pillar": "forge",
+ "taken": "2026-12-23T01:44:08Z",
+ "sets": {
+  "before": {
+   "commit": "fd2b484ba89504b609c7ce9a416ffffe1106e458",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.25,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3799
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.42,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 12306
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "988e10834ce8259bb44a08187e864a525946081f",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-anvils.png",
+      "phone-05-open.png",
+      "phone-06-looked.png",
+      "phone-07-reloaded.png",
+      "phone-07b-list.png",
+      "phone-08-handed.png",
+      "phone-09-after.png"
+     ],
+     "errors": [],
+     "load_s": 0.21,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 3250
+     },
+     "start": {
+      "card": {
+       "kicker": "Back, not checked yet \u00b7 3 waiting",
+       "title": "Muse: Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json)",
+       "go": "Open it"
+      },
+      "looked": "{}"
+     },
+     "opened": {
+      "hidden": false,
+      "kicker": "Back from Muse \u00b7 not checked yet",
+      "title": "Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json)",
+      "said": "",
+      "go": "I've looked at it",
+      "links": [
+       "Open the folder it came back to \u2197",
+       "Muse's list \u2197"
+      ],
+      "top": 166
+     },
+     "marked": {
+      "case": {
+       "hidden": false,
+       "kicker": "Back from Muse \u00b7 not checked yet",
+       "title": "Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json)",
+       "said": "Marked as looked at, on this phone. Next: Muse's \u201cMidas: second reader on Gemini's 30 statement lines (MID-GEM\u2026\u201d. The board keeps it until it's scored.",
+       "go": "The next one",
+       "links": [
+        "Open the folder it came back to \u2197",
+        "Muse's list \u2197"
+       ],
+       "top": 166
+      },
+      "card": {
+       "kicker": "Back, not checked yet \u00b7 2 waiting",
+       "title": "Muse: Midas: second reader on Gemini's 30 statement lines (MID-GEM-15) once they land: 8 rows",
+       "go": "Open it"
+      },
+      "looked": "{\"hub:MID-MUS-05\":{\"on\":\"2026-12-22\",\"ai\":\"Muse\"}}"
+     },
+     "undone": {
+      "same": true,
+      "card": {
+       "kicker": "Back, not checked yet \u00b7 3 waiting",
+       "title": "Muse: Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json)",
+       "go": "It's open below"
+      }
+     },
+     "after_reload": {
+      "card": {
+       "kicker": "Back, not checked yet \u00b7 2 waiting",
+       "title": "Muse: Midas: second reader on Gemini's 30 statement lines (MID-GEM-15) once they land: 8 rows",
+       "go": "Open it"
+      },
+      "looked": "{\"hub:MID-MUS-05\":{\"on\":\"2026-12-22\",\"ai\":\"Muse\"}}"
+     },
+     "list": {
+      "screens": 3.7,
+      "groups": 9,
+      "rows": 21,
+      "more": 4,
+      "head": "41 tasks \u00b7 to do"
+     },
+     "handed": {
+      "muse": {
+       "open": 7,
+       "scored": 247
+      },
+      "case": {
+       "hidden": false,
+       "kicker": "With Muse",
+       "title": "Walk check: second read of the Kern rules",
+       "said": "Handed to Muse. It's on Muse's anvil now.",
+       "go": "It's back",
+       "links": [],
+       "top": 263
+      }
+     },
+     "taken_back": {
+      "muse": {
+       "open": 6,
+       "scored": 247
+      },
+      "mine": 0
+     },
+     "scored": {
+      "muse": {
+       "open": 6,
+       "scored": 248
+      },
+      "case": {
+       "hidden": false,
+       "kicker": "Scored",
+       "title": "Walk check: second read of the Kern rules",
+       "said": "Scored 9/10. It counts in Muse's record now.",
+       "go": "Take it off your list",
+       "links": [],
+       "top": 263
+      }
+     },
+     "cleared": {
+      "muse": {
+       "open": 6,
+       "scored": 248
+      },
+      "row": false
+     },
+     "result": "opened the hand-out, looked at it, undone exactly, kept after reload; handed out, taken back, scored, score kept"
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-anvils.png",
+      "desktop-05-open.png",
+      "desktop-06-looked.png",
+      "desktop-07-reloaded.png",
+      "desktop-07b-list.png",
+      "desktop-08-handed.png",
+      "desktop-09-after.png"
+     ],
+     "errors": [],
+     "load_s": 0.19,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 11249
+     },
+     "start": {
+      "card": {
+       "kicker": "Back, not checked yet \u00b7 3 waiting",
+       "title": "Muse: Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json)",
+       "go": "Open it"
+      },
+      "looked": "{}"
+     },
+     "opened": {
+      "hidden": false,
+      "kicker": "Back from Muse \u00b7 not checked yet",
+      "title": "Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json)",
+      "said": "",
+      "go": "I've looked at it",
+      "links": [
+       "Open the folder it came back to \u2197",
+       "Muse's list \u2197"
+      ],
+      "top": 166
+     },
+     "marked": {
+      "case": {
+       "hidden": false,
+       "kicker": "Back from Muse \u00b7 not checked yet",
+       "title": "Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json)",
+       "said": "Marked as looked at, on this phone. Next: Muse's \u201cMidas: second reader on Gemini's 30 statement lines (MID-GEM\u2026\u201d. The board keeps it until it's scored.",
+       "go": "The next one",
+       "links": [
+        "Open the folder it came back to \u2197",
+        "Muse's list \u2197"
+       ],
+       "top": 166
+      },
+      "card": {
+       "kicker": "Back, not checked yet \u00b7 2 waiting",
+       "title": "Muse: Midas: second reader on Gemini's 30 statement lines (MID-GEM-15) once they land: 8 rows",
+       "go": "Open it"
+      },
+      "looked": "{\"hub:MID-MUS-05\":{\"on\":\"2026-12-22\",\"ai\":\"Muse\"}}"
+     },
+     "undone": {
+      "same": true,
+      "card": {
+       "kicker": "Back, not checked yet \u00b7 3 waiting",
+       "title": "Muse: Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json)",
+       "go": "It's open below"
+      }
+     },
+     "after_reload": {
+      "card": {
+       "kicker": "Back, not checked yet \u00b7 2 waiting",
+       "title": "Muse: Midas: second reader on Gemini's 30 statement lines (MID-GEM-15) once they land: 8 rows",
+       "go": "Open it"
+      },
+      "looked": "{\"hub:MID-MUS-05\":{\"on\":\"2026-12-22\",\"ai\":\"Muse\"}}"
+     },
+     "list": {
+      "screens": 3.1,
+      "groups": 9,
+      "rows": 21,
+      "more": 4,
+      "head": "41 tasks \u00b7 to do"
+     },
+     "handed": {
+      "muse": {
+       "open": 7,
+       "scored": 247
+      },
+      "case": {
+       "hidden": false,
+       "kicker": "With Muse",
+       "title": "Walk check: second read of the Kern rules",
+       "said": "Handed to Muse. It's on Muse's anvil now.",
+       "go": "It's back",
+       "links": [],
+       "top": 311
+      }
+     },
+     "taken_back": {
+      "muse": {
+       "open": 6,
+       "scored": 247
+      },
+      "mine": 0
+     },
+     "scored": {
+      "muse": {
+       "open": 6,
+       "scored": 248
+      },
+      "case": {
+       "hidden": false,
+       "kicker": "Scored",
+       "title": "Walk check: second read of the Kern rules",
+       "said": "Scored 9/10. It counts in Muse's record now.",
+       "go": "Take it off your list",
+       "links": [],
+       "top": 311
+      }
+     },
+     "cleared": {
+      "muse": {
+       "open": 6,
+       "scored": 248
+      },
+      "row": false
+     },
+     "result": "opened the hand-out, looked at it, undone exactly, kept after reload; handed out, taken back, scored, score kept"
+    }
+   ]
+  }
+ }
+}
