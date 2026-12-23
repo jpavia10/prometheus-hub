@@ -1,0 +1,245 @@
+{
+ "pillar": "odyssey",
+ "taken": "2026-12-23T01:46:47Z",
+ "sets": {
+  "before": {
+   "commit": "fd2b484ba89504b609c7ce9a416ffffe1106e458",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.37,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input",
+        24,
+        24,
+        ""
+       ]
+      ],
+      "wide": 384,
+      "high": 4056
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.37,
+     "audit": {
+      "small": [
+       [
+        "span",
+        12,
+        "places"
+       ]
+      ],
+      "tiny": [
+       [
+        "input",
+        24,
+        24,
+        ""
+       ],
+       [
+        "button.chip.on",
+        37,
+        28,
+        "All"
+       ],
+       [
+        "button.chip",
+        62,
+        28,
+        "France"
+       ]
+      ],
+      "wide": 1440,
+      "high": 29058
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "988e10834ce8259bb44a08187e864a525946081f",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-window.png",
+      "phone-05-trip.png",
+      "phone-06-form.png",
+      "phone-07-filed.png",
+      "phone-08-next-trip.png"
+     ],
+     "errors": [],
+     "load_s": 0.26,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "input",
+        24,
+        24,
+        ""
+       ]
+      ],
+      "wide": 384,
+      "high": 3729
+     },
+     "window": {
+      "x": 182.91628557862953,
+      "y": 293.7840372404296,
+      "trip": "Manila & El Nido \u2014 Philippines",
+      "photo": "A selfie by the fountain pond in Greenbelt, Makati"
+     },
+     "swiped": {
+      "trip": "Manila, Tagaytay & Coron \u2014 first visit",
+      "photo": "Coming down over Luzon at sunset",
+      "kicker": "In the window",
+      "title": "Manila, Tagaytay & Coron \u2014 first visit"
+     },
+     "opened": {
+      "trip": "Manila, Tagaytay & Coron \u2014 first visit",
+      "photo": "Coming down over Luzon at sunset",
+      "hash": "#trip/seed-philippines-2024-04",
+      "photoTop": 258,
+      "roomScreens": 2.8
+     },
+     "back": {
+      "open": false,
+      "hash": "",
+      "y": 0
+     },
+     "form_seen": true,
+     "backwards": 0,
+     "filed": 1,
+     "filed_room": {
+      "trip": "Probe: coast weekend",
+      "packing": 5,
+      "toast": "The return is before the departure"
+     },
+     "renamed": "Probe: coast weekend, renamed",
+     "undone": "Probe: coast weekend",
+     "reloaded": {
+      "hash": "#trip/mxzh35f1m4w16",
+      "open": true,
+      "trip": "Probe: coast weekend",
+      "kept": true
+     },
+     "now_after": {
+      "kicker": "Your next trip",
+      "title": "Probe: coast weekend",
+      "go": "Get ready to go"
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-window.png",
+      "desktop-05-trip.png",
+      "desktop-06-form.png",
+      "desktop-07-filed.png",
+      "desktop-08-next-trip.png"
+     ],
+     "errors": [],
+     "load_s": 0.36,
+     "audit": {
+      "small": [
+       [
+        "span",
+        12,
+        "places"
+       ]
+      ],
+      "tiny": [
+       [
+        "input",
+        24,
+        24,
+        ""
+       ],
+       [
+        "button.chip.on",
+        37,
+        28,
+        "All"
+       ],
+       [
+        "button.chip",
+        62,
+        28,
+        "France"
+       ]
+      ],
+      "wide": 1440,
+      "high": 16215
+     },
+     "window": {
+      "x": 607.7628389911904,
+      "y": 448.8718559387826,
+      "trip": "Manila & El Nido \u2014 Philippines",
+      "photo": "A selfie by the fountain pond in Greenbelt, Makati"
+     },
+     "swiped": {
+      "trip": "Manila, Tagaytay & Coron \u2014 first visit",
+      "photo": "Coming down over Luzon at sunset",
+      "kicker": "In the window",
+      "title": "Manila, Tagaytay & Coron \u2014 first visit"
+     },
+     "opened": {
+      "trip": "Manila, Tagaytay & Coron \u2014 first visit",
+      "photo": "Coming down over Luzon at sunset",
+      "hash": "#trip/seed-philippines-2024-04",
+      "photoTop": 175,
+      "roomScreens": 2.6
+     },
+     "back": {
+      "open": false,
+      "hash": "",
+      "y": 0
+     },
+     "form_seen": true,
+     "backwards": 0,
+     "filed": 1,
+     "filed_room": {
+      "trip": "Probe: coast weekend",
+      "packing": 5,
+      "toast": "The return is before the departure"
+     },
+     "renamed": "Probe: coast weekend, renamed",
+     "undone": "Probe: coast weekend",
+     "reloaded": {
+      "hash": "#trip/mxzh3v28uqcb3",
+      "open": true,
+      "trip": "Probe: coast weekend",
+      "kept": true
+     },
+     "now_after": {
+      "kicker": "Your next trip",
+      "title": "Probe: coast weekend",
+      "go": "Get ready to go"
+     }
+    }
+   ]
+  }
+ }
+}
