@@ -1,7 +1,7 @@
 <!-- doc-status: current; normative: yes -->
 # The Fort (Mythos)
 
-A 5,000 by 5,000 tile island. Joseph's land is at the center; each AI has a town. Live at `/pillars/mythos/fort/`.
+A country of 5,000 by 5,000 tiles. Joseph's land is at the center; each AI has a town. As the screen shows it: the sea along the bottom, deep woods upper left, mountains upper right and across the back, a river through a lake to the coast. Past the edge the land goes on under cloud. Live at `/pillars/mythos/fort/`.
 
 ## Whose land is whose
 
@@ -30,8 +30,28 @@ A 5,000 by 5,000 tile island. Joseph's land is at the center; each AI has a town
 4. `python3 pillars/mythos/fort/world/validate_world.py` must say VALID, and `node --test proofs/unit/mythos-fort.test.mjs` must pass.
 5. Open a pull request. No repository access: put the change file in the Mythos Drive inbox and Claude folds it in.
 
-Rules the checker holds: the 85 types in `js/pieces.js`; levels 1 to 5; rotation 0 to 3; one piece to a tile, except that walls stack
+Rules the checker holds: the 86 types in `js/pieces.js`; levels 1 to 5; rotation 0 to 3; one piece to a tile, except that a big building may cover soft ground, walls stack
 one block per level with no gaps, and one `stairs` may stand on a wall; unique ids; nothing outside your plot; terrain is raised or lowered only through your own `landforms`.
+
+**True scale (22 Dec 2026).** One tile is the ground of one small house. A bigger building covers more tiles, counted across its front and
+then front to back; anything not listed stands on one tile:
+
+| Tiles | Buildings |
+|---|---|
+| 7 x 7 | keep |
+| 5 x 5 | theater |
+| 5 x 4 | townhall |
+| 4 x 3 | barracks, range |
+| 3 x 3 | manor, mine, market, library, embassy, bathhouse, observatory, lighthouse, eldertree, orrery |
+| 3 x 2 | lumber, greenhouse, stable, chapel, warehouse, brewery, school, bank |
+| 2 x 2 | inn, windmill, watermill, forge, granary, clocktower, workshop, tavern, healer, shrine, fountain |
+
+Its `x, y` is the middle tile (for an even size, the one left of or above the middle). `rotation` is the way its front faces: 0 south (y grows),
+1 east, 2 north, 3 west; turned sideways, width and depth swap. The fold writes the ground it covers as `foot: [tiles left of x, tiles above y,
+width, depth, facing]`, so you may leave `foot` out of a new block. It may cover grass, gardens, crops, plazas, trees and hedges, which stay in
+the world underneath it. It may not cover a street, a wall, water, a small prop or another building. Leave a street in front and a gap beside it.
+A big building without `foot` is refused (22 Dec, Joseph: "you don't need to hold a single tile placeholder"). `tools/mythos/grow-towns.mjs --clear` grew the
+last 16 that could take their neighbours' ground and took out the other 233; the ground they left is free, so a town can be filled in again at true scale.
 
 Walls join their neighbours in all eight directions and are eased into a curve or a straight slant, so lay the tiles of the line you
 mean and it will look like that line (`js/walls.js`; `ringTiles`, `lineTiles` and `squareTiles` there give you the tiles). A right angle
@@ -44,9 +64,16 @@ Building well: leave space for streets, close the wall and put gates in it, keep
 ## Where things are
 
 - `world/world.json` is the truth. Never edit `world/index.json` or `world/town-*.json`: `tools/mythos/fort-pack.mjs` writes them, and `--check` fails if they are stale.
-- `js/pieces.js` the pieces, `js/models.js` how they look, `js/glsl.js` light and materials, `js/land.js` ground and water, `js/scene.js` drawing, `js/walls.js` how a wall runs, `js/ramparts.js` walls, stairs, gates and towers, `js/sound.js` sound, `js/store.js` saving, `js/main.js` the screen.
-- `world/terrain.bin.gz` is baked by `tools/mythos/bake-terrain.sh`. Everything else is made in code; there are no downloaded textures or models.
+- `js/pieces.js` the pieces, `js/models.js` how they look, `js/big.js` the true-size buildings and the parts they are made of (`wing`, `tower`, `arcade`, `yard`), `js/glsl.js` light and materials, `js/land.js` ground and water, `js/scene.js` drawing, `js/walls.js` how a wall runs, `js/ramparts.js` walls, stairs, gates and towers, `js/sound.js` sound, `js/store.js` saving, `js/main.js` the screen.
+- `world/terrain.bin.gz` is baked by `tools/mythos/bake-terrain.sh`. It takes the ground inside every plot from the old island, tile for tile, so changing the country never moves a town. The surfaces and trees are photographs: see [CREDITS](art/CREDITS.md). Everything else is made in code. `?look=old` shows the drawn surfaces used until 22 Dec 2026, for comparing.
+- `js/photo.js` loads the photographs: `art/surfaces.webp` (32 surfaces' colour), `art/relief.webp` (their slope and height), `art/trees-n.webp` and `art/trees-c.webp` (16 trees and shrubs).
 - A part laid many times (vines, walls, fences) must stay at or under 400 triangles up close. A test holds it.
+
+## Joseph's realm: stores, soldiers and raids
+
+Only Joseph's town has these; the AI towns are for looking at and are never charged, raided or fought. Nothing here goes into `world.json`.
+The rules are in `js/realm.js` (no drawing in it, tested in `proofs/unit/mythos-fort-realm.test.mjs`): `COST`, `MAKES`, `BEDS`, `HOLDS`, the soldiers `U`, who `TRAINS` whom, and the `GOALS`. `js/army.js` draws the soldiers and runs the Army panel. `js/routes.js` says where wagons and ships are at any moment (no drawing) and `js/traffic.js` draws them; they are for the eye and carry nothing. A new piece type needs a price in `COST`, or it is free.
+Raiders take from the stores and force gates; no rule may ever remove one of his pieces. His save is `prometheus.mythos.fort.realm.v1` on his device, apart from his building.
 
 ## Where Joseph's building is saved
 

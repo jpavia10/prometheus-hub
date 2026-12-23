@@ -30,6 +30,7 @@ export const B = {
   spire: { name: "Mage's tower", cat: "Defend", w: 3, d: 3, cost: { stone: 140, wood: 40, gold: 120 }, time: 80, trains: ["mage"], hp: 620, say: "Trains mages: fire from the sky, and light that heals." },
   watchtower: { name: "Watchtower", cat: "Defend", w: 2, d: 2, cost: { wood: 30, stone: 50 }, time: 40, tower: 1, hp: 520, say: "Watches for raiders and shoots at them by itself." },
   wall: { name: "Stone wall", cat: "Defend", w: 1, d: 1, cost: { stone: 3 }, time: 4, hp: 420, line: 1, say: "Draw it with a finger: straight, slanted or curved." },
+  steps: { name: "Wall stairs", cat: "Defend", w: 1, d: 1, cost: { stone: 15 }, time: 12, hp: 320, stair: 1, say: "Put them against a stone wall, then send soldiers up." },
   palisade: { name: "Palisade", cat: "Defend", w: 1, d: 1, cost: { wood: 3 }, time: 3, hp: 160, line: 1, say: "A quick wall of sharpened logs." },
   gate: { name: "Gate", cat: "Defend", w: 1, d: 1, cost: { wood: 12, stone: 8 }, time: 10, hp: 360, line: 1, gate: 1, say: "Put it in a wall. Your people pass, raiders don't." },
 };
@@ -52,6 +53,7 @@ export const FORGE = [
 export const TRADE = { wood: [2.6, 1.2], stone: [3.2, 1.6], food: [2.4, 1.0], iron: [6, 3.2] }; /* gold for one: to buy, to sell */
 /* what to do next, for someone who has never played: each is checked by the game, and pays a little */
 export const STEPS = [
+  { id: "hall", say: "Choose where your hall goes", why: "It's free. Everything else starts there, so pick open ground near trees and water.", show: "hall", ok: (s) => s.builds.some((b) => b.type === "hall"), pay: { wood: 20 } },
   { id: "wood", say: "Build a woodcutter by the trees", why: "Wood builds everything else.", show: "woodcutter", ok: (s) => s.has("woodcutter"), pay: { wood: 30 } },
   { id: "homes", say: "Build two houses", why: "New settlers sail in when there's a bed for them.", show: "house", ok: (s) => s.count("house") >= 2, pay: { food: 40 } },
   { id: "food", say: "Find a way to feed everyone", why: "A fisher's hut on the water works all year. Fields give more, but not in winter.", show: "fisher", ok: (s) => s.has("fisher") || s.has("field") || s.has("pasture"), pay: { food: 40 } },
@@ -60,10 +62,13 @@ export const STEPS = [
   { id: "store", say: "Build a storehouse near the work", why: "Shorter walks, and room for more.", show: "storehouse", ok: (s) => s.has("storehouse"), pay: { gold: 30 } },
   { id: "army", say: "Build a barracks and train three soldiers", why: "Raiders live in the woods and the hills. Sooner or later they'll come.", show: "barracks", ok: (s) => s.people.filter((p) => p.side === 0 && p.unit).length >= 3, pay: { gold: 40 } },
   { id: "bows", say: "Build an archery range", why: "A few archers behind a few swords beat either alone.", show: "range", ok: (s) => s.has("range"), pay: { gold: 40 } },
+  { id: "walls", say: "Put an archer up on a wall", why: "Build a stone wall and a flight of stairs against it. Choose your archers and tap the wall. From up there they shoot further and are harder to hit.", show: "steps", ok: (s) => s.people.some((p) => p.side === 0 && p.wp && p.h != null && !p.path), pay: { stone: 60, gold: 30 } },
   { id: "camp", say: "Drive the raiders out of a camp", why: "Choose your soldiers, then tap the camp. The nearest is the old one on the southwest coast.", ok: (s) => s.camps.some((c) => c.done), pay: { gold: 80, iron: 30 } },
   { id: "bridge", say: "Build a bridge over the river", why: "Iron, stone and berries are on the far side. So is a raider camp, and a bridge works both ways.", show: "bridge", ok: (s) => s.has("bridge"), pay: { wood: 60, gold: 40 } },
   { id: "iron", say: "Open an iron mine at the red rocks", why: "Iron makes swordsmen and knights.", show: "mine", ok: (s) => s.has("mine"), pay: { gold: 50 } },
   { id: "horse", say: "Build a stable and ride out", why: "Riders cross the map in no time.", show: "stable", ok: (s) => s.people.some((p) => p.side === 0 && p.unit && U[p.unit].horse), pay: { gold: 60 } },
   { id: "mage", say: "Raise a mage's tower", why: "Fire from the sky, and light that heals.", show: "spire", ok: (s) => s.people.some((p) => p.unit === "mage"), pay: { gold: 80 } },
   { id: "free", say: "Clear every camp", why: "Then the whole valley is yours.", ok: (s) => s.camps.every((c) => c.done), pay: { gold: 200 } }];
+/* the ship: seconds to sail in, to unload, and to leave */
+export const SHIP = { in: 26, stay: 10, out: 30 };
 export const CAMPS = [{ x: -112, z: 52, n: ["raider", "raider", "raider", "hunter"], gold: 70, name: "The camp on the coast" }, { x: 112, z: -22, n: ["raider", "raider", "raider", "raider", "hunter", "hunter", "hunter"], gold: 130, name: "The camp in the hills" }, { x: -108, z: -86, n: ["raider", "raider", "raider", "raider", "raider", "raider", "hunter", "hunter", "hunter", "chief"], gold: 240, name: "The chief's camp in the deep woods" }];

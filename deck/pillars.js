@@ -26,7 +26,7 @@ export const PILLARS = [
   P("presence", "Sylade · Presence", "Sylade", "The public presence page.", "pillars/sylade/", 292, "star"),
   P("aether", "Aether · Atmospheric & Field Lab", "Aether", "Weather, wildfire/AQI, solar & lunar ephemeris, and mountain pass readiness.", "pillars/aether/", 134, "aurora"),
   P("polis", "Polis · Civic & Legal Watch", "Polis", "CA & Kern policy tracking, ballot measures, HOA/permit rules & consumer protections.", "pillars/polis/", 228, "civic"),
-  P("mythos", "Mythos · Creative & Lore Studio", "Mythos", "Worldbuilding, fiction drafts, guitar & lyric notebooks, moodboards and essays.", "pillars/mythos/", 304, "feather"),
+  P("mythos", "Mythos · Games and stories", "Mythos", "Worldbuilding, fiction drafts, guitar & lyric notebooks, moodboards and essays.", "pillars/mythos/", 304, "feather"),
   P("continuity", "Continuity · The vault", "Continuity", "What your family would need to know, sealed on this device with a passphrase, and where the papers are kept.", "pillars/continuity/", 84, "vault"),
   P("atlas", "Atlas · Work & Pay", "Atlas", "Work and pay: every payday, the stubs, time off banked and the dates work sets.", "pillars/atlas/", 38, "globe"),
   P("aegis", "Aegis · Insurance & Cover", "Aegis", "Insurance: every policy, what it costs and when it renews, claims, warranties, and whether the cover is enough.", "pillars/aegis/", 172, "aegis"),

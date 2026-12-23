@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, rmSync } from "node:fs"; import { join } from "node:path"; import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { TYPES, CATS, isBuilding, isSurface } from "../../pillars/mythos/fort/js/pieces.js";
+import { TYPES, CATS, isBuilding, isSurface, FOOT, footFor, tilesOf, footCode, footFrom, gives } from "../../pillars/mythos/fort/js/pieces.js"; import { BIG } from "../../pillars/mythos/fort/js/big.js";
 import { Mesh } from "../../pillars/mythos/fort/js/build.js";
 import { MODELS, PARTS } from "../../pillars/mythos/fort/js/models.js";
 import { Mine, KEY, encode, decode, shrink, grow } from "../../pillars/mythos/fort/js/store.js";
@@ -27,19 +27,19 @@ test("the shared world is legal, and what the game loads is made from it", () =>
   assert.match(execFileSync(process.execPath, [new URL("tools/mythos/fort-pack.mjs", root).pathname, "--check"], { encoding: "utf8" }), /packs current/);
   for (const [owner, p] of Object.entries(pack(W))) { const a = unpack(p), b = W.blocks.filter((x) => x.owner === owner); assert.equal(a.length, b.length); a.forEach((x, i) => { for (const k of ["type", "x", "y", "placed_at"]) assert.equal(x[k], b[i][k]); assert.equal(x.level, b[i].level || 1); assert.equal(x.rotation, b[i].rotation || 0); }); }
 });
-test("Sebastian's and Gemini's towns match their folded change files", () => {
-  /* Sebastian from the phase-1 zip of 21 Dec 2026; Gemini from tools/mythos/town-gemini.mjs folded via fort-fold.mjs */
-  assert.equal(W.blocks.filter((b) => b.owner === "sebastian").length, 5450);
-  assert.equal(W.blocks.filter((b) => b.owner === "gemini").length, 35507);
-  assert.equal(digest("sebastian"), "88ce1001ce99b1e24813cebcce87c617bf600f884304d6ba7c26587dbd0c78c9");
-  assert.equal(digest("gemini"), "c5b975d94da173de6a7b37543369ab12224d9f85f0055026db32cd77f24cf1b9");
+test("Sebastian's and Gemini's towns match their folded change files, less the one-tile stand-ins", () => {
+  /* Sebastian from the phase-1 zip of 21 Dec 2026; Gemini from tools/mythos/town-gemini.mjs. On 22 Dec Joseph had every big building that was still one tile taken out (grow-towns.mjs --clear) */
+  assert.equal(W.blocks.filter((b) => b.owner === "sebastian").length, 5427); assert.equal(W.blocks.filter((b) => b.owner === "gemini").length, 35297); assert.equal(digest("sebastian"), "080ce1538a0b02caca3b833e2d9ce6b7fec6c4b747c18d1adf4db2751affffb2"); assert.equal(digest("gemini"), "21338ab6428f2244efd96ae60e83abf7df437c97bb86b6c8818cb7110b7f3e39");
+});
+test("no big building stands on one tile in an AI town, and neither checker lets one in", () => {
+  assert.deepEqual(W.blocks.filter((b) => FOOT[b.type] && !b.foot && b.owner !== "joseph").map((b) => b.id), []); const w = structuredClone({ ...W, blocks: [] }); w.blocks.push({ id: "x", owner: "grok", type: "keep", x: 2500, y: 4250, rotation: 0, level: 1, placed_by: "grok", placed_at: "2026-12-22T00:00:00Z" }); assert.match(validate(w).join(), /needs its true ground, 7 by 7/); w.blocks[0].owner = w.blocks[0].placed_by = "joseph"; w.blocks[0].y = 2500; assert.equal(validate(w).length, 0, "his own are his to change");
 });
 test("Joseph's land is his: no AI block or hill touches it", () => {
   for (const b of W.blocks) if (b.owner !== "joseph") assert.ok(!(Math.abs(b.x - 2500) <= 375 && Math.abs(b.y - 2500) <= 375), b.id);
   assert.ok(!(W.landforms || []).some((f) => f.owner === "joseph")); for (const b of W.blocks) if (b.owner === "claude" || b.owner === "joseph" || b.owner === "gemini") assert.equal(b.placed_by, b.owner);
 });
 test("every piece has a category, a model at all five levels, and a place in the validator", () => {
-  const py = new Set([.../TYPES = \{([\s\S]*?)\n\}/.exec(read("pillars/mythos/fort/world/validate_world.py"))[1].matchAll(/"([a-z]+)"/g)].map((m) => m[1])); assert.deepEqual([...py].sort(), Object.keys(TYPES).sort()); assert.equal(Object.keys(TYPES).length, 85);
+  const py = new Set([.../TYPES = \{([\s\S]*?)\n\}/.exec(read("pillars/mythos/fort/world/validate_world.py"))[1].matchAll(/"([a-z]+)"/g)].map((m) => m[1])); assert.deepEqual([...py].sort(), Object.keys(TYPES).sort()); assert.equal(Object.keys(TYPES).length, 86);
   for (const [n, t] of Object.entries(TYPES)) { assert.ok(CATS.includes(t.cat), n); assert.ok(isSurface(n) || t.flora || t.link || n === "stairs" || MODELS[n], `${n} has no model`); }
   for (const n of Object.keys(TYPES).filter(isBuilding).filter((n) => MODELS[n])) { const seen = new Set(); for (let l = 1; l <= 5; l++) for (const lod of [0, 1, 2]) { const B = new Mesh(lod); MODELS[n](B, l); assert.ok(B.idx.length > 0, `${n} ${l}`); assert.ok(B.p.every(Number.isFinite) && B.n.every(Number.isFinite) && B.u.every(Number.isFinite), `${n} level ${l} has a broken vertex`); if (!lod) seen.add(createHash("md5").update(JSON.stringify([B.p, B.c, B.m])).digest("hex")); } assert.equal(seen.size, 5, `${n}: two levels look the same`); }
   for (const [n, f] of Object.entries(PARTS)) for (let l = 1; l <= 5; l++) { const B = new Mesh(0); f(B, l); assert.ok(B.p.every(Number.isFinite), n); }
@@ -102,3 +102,22 @@ test("one stair may stand on a wall, and nothing else may; both checkers say so"
   const b = (id, type, level = 1) => ({ id, owner: "joseph", type, x: 2500, y: 2500, rotation: 0, level, placed_by: "joseph", placed_at: "2027-01-01T00:00:00.000Z" }); const w = (...B) => ({ ...W, blocks: B }); const py = (world) => { const f = join(tmpdir(), `fort-${process.pid}-${Math.random().toString(36).slice(2)}.json`); writeFileSync(f, JSON.stringify(world)); try { execFileSync("python3", [new URL("pillars/mythos/fort/world/validate_world.py", root).pathname, f], { stdio: "pipe" }); return true; } catch (_) { return false; } finally { rmSync(f); } };
   for (const [good, ...B] of [[true, b("a", "wall"), b("b", "wall", 2), b("c", "stairs")], [true, b("c", "stairs"), b("a", "wall")], [false, b("a", "wall"), b("c", "stairs"), b("d", "stairs")], [false, b("a", "wall"), b("e", "house")], [false, b("c", "stairs"), b("e", "torch")], [false, b("c", "stairs"), b("d", "stairs")]]) { const what = B.map((x) => x.type).join("+"); assert.equal(validate(w(...B)).length === 0, good, what); assert.equal(py(w(...B)), good, "python: " + what); }
 });
+test("the country may change, but the ground under every town stays exactly as it is", async () => {
+  const { heights } = await import("../../tools/mythos/unpack-terrain.mjs"), { createHash } = await import("node:crypto"); const H = heights(readFileSync(new URL("../../pillars/mythos/fort/world/terrain.bin.gz", import.meta.url))), c = 5000 / 1024;
+  const kept = { joseph: "a4f64737ad745dba", sebastian: "107e4eae70b535cb", claude: "a9543a5c424edc59", chatgpt: "9339ee45b4759fab", gemini: "0a0f6a27b1cadcb9", grok: "0a170abd48a246cf" };
+  for (const p of JSON.parse(read("pillars/mythos/fort/world/index.json")).plots) { const [x, y] = p.center, s = createHash("sha256"); for (let j = Math.ceil((y - 375) / c); j < Math.floor((y + 375) / c); j++) for (let i = Math.ceil((x - 375) / c); i < Math.floor((x + 375) / c); i++) s.update(Math.round(H[j * 1024 + i] * 200) + ","); assert.equal(s.digest("hex").slice(0, 16), kept[p.owner], p.owner); } });
+test("it is no island: sea along the bottom of the screen, and land to the edge everywhere else", async () => {
+  const { heights } = await import("../../tools/mythos/unpack-terrain.mjs"); const H = heights(readFileSync(new URL("../../pillars/mythos/fort/world/terrain.bin.gz", import.meta.url))), at = (x, y) => H[Math.min(1023, y / 5000 * 1024 | 0) * 1024 + Math.min(1023, x / 5000 * 1024 | 0)];
+  let dry = 0, n = 0; for (let t = 100; t < 2300; t += 50) for (const [x, y] of [[t, 8], [8, t], [t + 2300, 8], [8, t + 2300]]) { n++; if (at(x, y) > -1.2) dry++; } assert.ok(dry / n > .97, `${dry} of ${n}`); for (const [x, y] of [[4900, 4900], [4600, 4600], [4980, 4300], [4300, 4980]]) assert.ok(at(x, y) < -1.2, `${x},${y}`); assert.ok(at(3500, 3440) < -1.2, "the lake"); });
+test("big buildings: both checkers know the same sizes, and each one has a model that stays on its own ground", () => {
+  const py = Object.fromEntries([.../\nFOOT = \{([\s\S]*?)\n\}/.exec(read("pillars/mythos/fort/world/validate_world.py"))[1].matchAll(/"([a-z]+)": \((\d), (\d)\)/g)].map((m) => [m[1], [+m[2], +m[3]]])); assert.deepEqual(py, FOOT);
+  const soft = [.../\nGIVES = \{([\s\S]*?)\}/.exec(read("pillars/mythos/fort/world/validate_world.py"))[1].matchAll(/"([a-z]+)"/g)].map((m) => m[1]); assert.deepEqual(soft.sort(), Object.keys(TYPES).filter(gives).sort()); assert.deepEqual(Object.keys(BIG).sort(), Object.keys(FOOT).sort());
+  for (const [n, [w, d]] of Object.entries(FOOT)) { const seen = new Set(); for (let l = 1; l <= 5; l++) for (const lod of [0, 1, 2]) { const B = new Mesh(lod); BIG[n](B, l); assert.ok(B.p.every(Number.isFinite) && B.n.every(Number.isFinite), `${n} ${l} has a broken vertex`); for (let i = 0; i < B.p.length; i += 3) assert.ok(Math.abs(B.p[i]) < w / 2 + .3 && Math.abs(B.p[i + 2]) < d / 2 + .3, `${n} level ${l} reaches off its ground`); assert.ok(B.idx.length / 3 <= [14000, 6500, 900][lod], `${n} level ${l} is heavy: ${B.idx.length / 3}`); if (!lod) seen.add(createHash("md5").update(JSON.stringify([B.p, B.c, B.m, B.crown3 || 0, B.sails || 0, B.rings || 0])).digest("hex")); } assert.equal(seen.size, 5, `${n}: two levels look the same`); }
+  for (const n of Object.keys(FOOT)) for (let r = 0; r < 4; r++) assert.deepEqual(footFrom(footCode(footFor(n, r))), footFor(n, r)); });
+test("a big building is saved with its ground, travels to the shared world, and never shares a tile", async () => {
+  const s = phone(), a = await open(s, null), k = { ...block(a, "keep", 2500, 2500), foot: footFor("keep", 0) }; a.commit({ up: [block(a, "garden", 2502, 2501), k] }); const b = await open(s, null); assert.deepEqual(b.get(k.id).foot, [3, 3, 7, 7, 0]);
+  const c = b.changeFile(); const { grow, shrink } = await import("../../pillars/mythos/fort/js/store.js"); assert.deepEqual((await grow(await shrink(c))).set.find((x) => x.type === "keep").foot, [3, 3, 7, 7, 0]); const w = fold(W, c).world, got = w.blocks.find((x) => x.type === "keep" && x.owner === "joseph"); assert.deepEqual(got.foot, k.foot); assert.deepEqual(unpack(pack(w).joseph).find((x) => x.type === "keep").foot, k.foot);
+  assert.throws(() => a.commit({ up: [{ ...block(a, "keep", 2126, 2500), foot: footFor("keep", 0) }] }), /outside your land/); assert.throws(() => a.commit({ up: [{ ...block(a, "keep", 2520, 2500), foot: [0, 0, 2, 2, 0] }] }), /wrong size/);
+  const over = { ...c, set: [...c.set, { ...c.set[0], id: "b-jos-x", type: "house", x: 2503, y: 2503 }] }; assert.throws(() => fold(W, over), /stands on a house/); assert.equal(tilesOf(k).length, 49); });
+test("the towns grew where they stood: every big building with room has its true ground, and no piece of Sebastian's or Gemini's was moved or lost", async () => {
+  const { growTowns } = await import("../../tools/mythos/grow-towns.mjs"); const big = W.blocks.filter((b) => b.foot); assert.ok(big.length >= 340, String(big.length)); for (const n of ["keep", "townhall", "theater", "barracks", "stable", "library"]) assert.ok(big.some((b) => b.type === n), n); const again = growTowns(structuredClone(W)); assert.equal(again.grown.length, 0); });

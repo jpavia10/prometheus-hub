@@ -2,8 +2,8 @@
    A level changes what a building IS (material, wings, roof, ornament), never only its height.
    Fronts face +z. Keep roofs inside about 0.96 of a tile so neighbours never touch. */
 import { MAT as M, tone, mix } from "./build.js"; import { HALF } from "./walls.js";
-import { WALL_H } from "./pieces.js";
-const PI = Math.PI, GOLD = "#e0b54a", IRON = "#4a4b50", COPPER = "#5f9f8c", BRONZE = "#b98a4a";
+import { WALL_H } from "./pieces.js"; import { BIG } from "./big.js";
+const PI = Math.PI, GOLD = "#e0b54a", IRON = "#4c4744", COPPER = "#5f9f8c", BRONZE = "#b98a4a";
 const STONE = "#b3a895", ASH = "#cfc3aa", DARKST = "#8d8576", WOOD = "#8a6442", DARKW = "#5b412b", PLAST = "#e6d9bd", HAYC = "#d9b65c";
 /* the five steps a common building climbs: rough timber, timber frame, frame on stone, rubble stone, dressed stone */
 const WALLS = [{ m: M.LOG, c: "#94714c" }, { m: M.TIMBER, c: "#e4d5b2", bays: .2 }, { m: M.TIMBER, c: "#efe2c4", bays: .17 }, { m: M.RUBBLE, c: "#beb29c" }, { m: M.ASHLAR, c: "#d9ccb0" }];
@@ -15,7 +15,7 @@ const barrel = (B, x, y, z, r = .045, h = .1, c = WOOD) => B.lathe(x, z, [[r * .
 const crate = (B, x, y, z, s = .08, a = 0) => B.at(x, y, z, a, () => B.box(0, 0, 0, s, s * .9, s, { m: M.PLANK, c: "#a77f52", ao: 1 }));
 const sack = (B, x, y, z) => B.blob(x, y + .035, z, .042, { m: M.CLOTH, c: "#c9b48a", sq: .9, seed: x * 9 + z });
 const tub = (B, x, z, c) => { B.box(x, 0, z, .09, .05, .06, { m: M.PLANK, c: DARKW, ao: .9 }); B.blob(x, .065, z, .045, { m: M.LEAF, c, sq: .6, seed: x * 7 }); };
-const lamp = (B, x, y, z) => { B.box(x, y, z, .035, .05, .035, { m: M.GLOW, c: "#ffcf7a", ao: 1 }); B.light(x, y, z, 1.6, .55); };
+const lamp = (B, x, y, z) => { B.box(x, y, z, .03, .042, .03, { m: M.GLOW, c: "#ffcf7a", ao: 1 }); B.fine(() => { const I = { m: M.METAL, c: "#403b37", ao: 1 }; B.box(x, y + .042, z, .046, .012, .046, { ...I, taper: .012, bottom: 1 }); B.box(x, y - .008, z, .04, .008, .04, { ...I, bottom: 1 }); for (const i of [-1, 1]) for (const j of [-1, 1]) B.box(x + i * .016, y, z + j * .016, .005, .042, .005, { ...I, skip: "tb" }); B.box(x, y + .056, z - .03, .006, .006, .07, I); }); B.light(x, y, z, 1.6, .55); };
 const steps = (B, x, z, w, n = 3, h = .03) => { for (let i = 0; i < n; i++) B.box(x, 0, z + (n - 1 - i) * .035, w + (n - i) * .02, h * (i + 1), .036, { m: M.ASHLAR, c: ASH, ao: .95 }); };
 const column = (B, x, y, z, h, r = .025, c = "#e8dfcb") => { B.cyl(x, y, z, r, h, 8, { m: M.MARBLE, c, r2: r * .86 }); B.mid(() => { B.box(x, y + h - .012, z, r * 2.7, .02, r * 2.7, { m: M.MARBLE, c, ao: 1 }); B.box(x, y, z, r * 2.7, .016, r * 2.7, { m: M.MARBLE, c, ao: .9 }); }); };
 const sign = (B, x, y, z, c) => { B.bar([x, y, z], [x, y, z + .12], .014, { c: IRON }); B.box(x, y - .085, z + .085, .012, .07, .075, { m: M.PLANK, c, ao: 1 }); };
@@ -226,3 +226,6 @@ export const PARTS = {
   guard(B) { B.lathe(0, 0, [[.036, 0], [.033, .06], [.024, .112], [.008, .126]], 6, { m: M.CLOTH, c: "#3f5f8a", ao: [.8, 1, 1, 1] }); B.blob(0, .142, 0, .02, { c: "#e0b08a", bump: 0, sq: 1 }); B.lathe(0, 0, [[.025, .146], [.02, .166], [0, .178]], 6, { m: M.METAL, c: "#9aa3ad" }); B.box(.045, 0, .01, .009, .30, .009, { c: "#6b4a2f" }); B.box(.045, .30, .01, .018, .035, .006, { m: M.METAL, c: "#c8d0d8", taper: .007 }); B.box(-.043, .035, .014, .022, .034, .022, { m: M.GLOW, c: "#ffb45a", bottom: 1 }); },
   folk(B) { B.lathe(0, 0, [[.034, 0], [.03, .05], [.02, .1], [.008, .115]], 6, { m: M.CLOTH, c: "#ffffff", ao: [.8, 1, 1, 1] }); B.blob(0, .132, 0, .019, { c: "#e0b08a", bump: 0, sq: 1 }); B.lathe(0, 0, [[.021, .138], [.012, .154], [0, .158]], 6, { c: "#5a4030" }); }
 };
+/* the same buildings at their true size, on their own ground: "big_keep" and so on */
+for (const [n, f] of Object.entries(BIG)) MODELS["big_" + n] = f;
+MODELS.range = (B, l) => { B.at(0, 0, 0, 0, () => BIG.range(B, l), .24); };

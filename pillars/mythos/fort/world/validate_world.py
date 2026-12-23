@@ -7,7 +7,7 @@ import os
 import sys
 
 TYPES = {
-    "wall", "gate", "tower", "stairs", "barracks", "archer", "moat", "bridge", "house", "cottage", "manor", "inn",
+    "wall", "gate", "tower", "stairs", "barracks", "range", "archer", "moat", "bridge", "house", "cottage", "manor", "inn",
     "farm", "orchard", "pasture", "lumber", "mine", "quarry", "well", "market", "forge", "granary", "stable", "library",
     "townhall", "chapel", "workshop", "warehouse", "tavern", "road", "plaza", "garden", "pond", "fence", "torch",
     "fountain", "statue", "tree", "banner", "bakery", "brewery", "healer", "school", "bank", "embassy", "bathhouse",
@@ -17,6 +17,20 @@ TYPES = {
     "street", "hedge", "arch", "lantern", "pine", "birch", "willow", "blossom", "boulder", "reeds", "meadow", "lavender",
     "stall", "cart", "campfire", "tent", "eldertree", "aqueduct", "orrery", "cascade",
 }
+
+
+# tiles across the front, then front to back (22 Dec 2026). The same list is FOOT in js/pieces.js; a test compares them
+FOOT = {
+    "keep": (7, 7), "barracks": (4, 3), "range": (4, 3), "manor": (3, 3), "inn": (2, 2), "lumber": (3, 2), "mine": (3, 3), "windmill": (2, 2),
+    "watermill": (2, 2), "greenhouse": (3, 2), "market": (3, 3), "forge": (2, 2), "granary": (2, 2), "stable": (3, 2),
+    "library": (3, 3), "townhall": (5, 4), "clocktower": (2, 2), "chapel": (3, 2), "workshop": (2, 2), "warehouse": (3, 2),
+    "tavern": (2, 2), "brewery": (3, 2), "healer": (2, 2), "school": (3, 2), "bank": (3, 2), "embassy": (3, 3),
+    "bathhouse": (3, 3), "theater": (5, 5), "observatory": (3, 3), "lighthouse": (3, 3), "shrine": (2, 2),
+    "eldertree": (3, 3), "orrery": (3, 3), "fountain": (2, 2),
+}
+# soft ground and plants make way under a big building; everything else keeps its tile
+GIVES = {"farm", "orchard", "pasture", "vineyard", "garden", "plaza", "meadow", "lavender",
+         "tree", "pine", "birch", "willow", "blossom", "hedge", "reeds", "boulder"}
 
 
 def check(world):
@@ -47,6 +61,34 @@ def check(world):
                          and (b["type"] == "wall" or "stairs" not in here)):
             errors.append(f"{b['id']}: overlaps {here[-1]} at {k}")
         here.append(b["type"])
+    # a big building: foot = [tiles left of x, tiles above y, width, depth, facing 0-3]
+    under = {}
+    for b in world["blocks"]:
+        f = b.get("foot")
+        if not f:
+            if b["type"] in FOOT and b["owner"] != "joseph":
+                errors.append(f"{b['id']}: a {b['type']} needs its true ground, {FOOT[b['type']][0]} by {FOOT[b['type']][1]} tiles, not one")
+            continue
+        size = FOOT.get(b["type"])
+        if not size or len(f) != 5 or (f[2], f[3]) != (size if f[4] % 2 == 0 else size[::-1]) or not (0 <= f[0] < f[2] and 0 <= f[1] < f[3] and 0 <= f[4] < 4):
+            errors.append(f"{b['id']}: its foot {f} is not the size of a {b['type']}")
+            continue
+        for k in [(b["x"] - f[0] + i, b["y"] - f[1] + j) for j in range(f[3]) for i in range(f[2])]:
+            others = list(seen.get(k, []))
+            if k == (b["x"], b["y"]):
+                others.remove(b["type"])
+            bad = [t for t in others if t not in GIVES]
+            p = plots.get(b["owner"])
+            if p and not inside(p, *k):
+                errors.append(f"{b['id']}: reaches outside its plot at {k}")
+            elif k in under:
+                errors.append(f"{b['id']}: stands on {under[k]} at {k}")
+            elif bad:
+                errors.append(f"{b['id']}: stands on a {bad[0]} at {k}")
+            else:
+                under[k] = b["id"]
+                continue
+            break
     # new with the remodel: an AI may shape the ground of its own plot, never Joseph's and never a neighbour's
     for f in world.get("landforms", []):
         p, rx, ry = plots.get(f["owner"]), f.get("rx", f.get("r", 0)), f.get("ry", f.get("r", 0))
