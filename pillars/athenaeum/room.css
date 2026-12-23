@@ -126,3 +126,26 @@ body.ath[data-place] .ath-two { grid-template-columns: minmax(0, 1fr) minmax(0, 
 body.ath[data-place] #app .ath-read .ath-actions { margin-top: 18px; } body.ath[data-place] #app .ath-read .ath-actions .btn { min-height: 44px; }
 body.ath[data-place] #app .ath-read .ath-tags .ath-tag { font-size: 13.5px; }
 body.ath[data-place] .ath-play { width: 44px; height: 44px; flex: none; } body.ath[data-place] .ath-res { min-height: 44px; }
+
+/* ---- round 2 (fresh eyes, 23 Dec 2026) ---- */
+/* the six views fit one phone row: no tab cut to "Sh" at the edge */
+body.ath[data-place].pk-v2 .ath-modes { display: flex; }
+body.ath[data-place].pk-v2 .ath-modes .tab { flex: 1 1 auto; min-width: 0; padding: 0 6px; font-size: 13.5px; white-space: nowrap; }
+/* stars' names: whole words on up to two lines, and a 44 px tap area around the pill (the pill itself is drawn behind) */
+body.ath[data-place] .ath-label { translate: -50% -8px; min-height: 44px; max-width: 184px; padding: 8px 11px 8px 9px; background: none; white-space: normal; text-align: left; line-height: 1.25; }
+body.ath[data-place] .ath-label::before { content: ""; position: absolute; inset: 5px 0; z-index: -1; border-radius: 14px; background: rgba(5, 9, 16, .58); transition: background .2s; }
+body.ath[data-place] .ath-label i { flex: none; }
+body.ath[data-place] .ath-label:hover, body.ath[data-place] .ath-label:focus-visible { background: none; outline: none; }
+body.ath[data-place] .ath-label:hover::before, body.ath[data-place] .ath-label:focus-visible::before { background: rgba(13, 25, 34, .94); outline: 1.5px solid var(--c); outline-offset: 1px; }
+body.ath[data-place] .ath-year { translate: -50% -12px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 8px; }
+/* "Keep it": the one gold action, full width */
+body.ath[data-place] .btn.ath-gold, body.ath[data-place] .ath-spine li.next .ath-add .btn.ath-gold, body.ath[data-place] .ath-form > .btn.ath-gold { align-self: stretch; justify-self: stretch; width: 100%; min-height: 50px; padding: 0 22px; font-size: 16px; color: #1d1405; background: linear-gradient(#f8dfab, #e6bd72); border: 0; }
+/* an idea with no words of yours yet: a plain ask, then the write box is one tap away */
+body.ath[data-place] .ath-ask { margin: 0 0 18px; padding: 14px 16px 16px; border: 1px dashed var(--p-rim-2); border-radius: 16px; background: rgba(244, 212, 148, .05); }
+body.ath[data-place] .ath-ask p { margin: 0 0 12px; font: 400 18px/1.55 var(--p-serif); color: var(--p-cream); }
+/* a group the sky only guessed: say so, and file it in one tap */
+body.ath[data-place] .ath-group.guess { position: relative; }
+body.ath[data-place] .ath-group.guess select { appearance: none; -webkit-appearance: none; min-height: 44px; max-width: 100%; padding: 0 34px 0 12px; border: 1px solid var(--p-rim-2); border-radius: 12px; background: rgba(244, 212, 148, .07); color: var(--p-gold); font: italic 400 16px/1.2 var(--p-serif); cursor: pointer; }
+body.ath[data-place] .ath-group.guess::after { content: "▾"; position: absolute; right: 12px; top: 50%; translate: 0 -50%; color: var(--p-gold); pointer-events: none; font-size: 14px; }
+body.ath[data-place] .ath-group.guess select:focus-visible { outline: 2px solid var(--p-gold); outline-offset: 2px; }
+body.ath[data-place] #app .ath-prov .ath-kw { margin: 6px 0; }
