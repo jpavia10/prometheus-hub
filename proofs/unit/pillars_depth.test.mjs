@@ -571,7 +571,7 @@ test("observatory: scan() hardens HTTP 500, malformed JSON, HTML, offline & time
 
   const filterBar = doc.getElementById("o-filter");
   assert.ok(filterBar, "filter toggle bar rendered");
-  assert.deepEqual(filterBar.querySelectorAll("button").map((b) => b.textContent), ["All", "Unverified Signals", "Verified Notes"]);
+  assert.deepEqual(filterBar.querySelectorAll("button").map((b) => b.textContent), ["All", "Headlines only", "Facts you checked"]);
 
   const onlyUnverified = env.OBSERVATORY.filterView("unverified");
   assert.equal(onlyUnverified.signals.length, 3);

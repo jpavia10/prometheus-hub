@@ -29,7 +29,7 @@
     S.set("subjectsSeedV1", 1);
   }
 
-  let st = "idle";
+  let st = "idle", scanDone = 0, scanTotal = 0;
   let lastError = "";
   /* the chosen filter is view state: kept for this tab across a reload (V4.2 task walk, 18 Dec 2026), never written as a record */
   const FILTER_KEY = "prometheus.observatory.filter";
@@ -50,6 +50,40 @@
     if (m === "verified" || m === "verified-notes" || m === "verified-fact" || m === "notes") return "verified";
     return "all";
   }
+
+  /* The room's log (second room, 22 Dec 2026): after a scan the headlines are gone through in the room itself, one tap to keep one in
+     your notes or to let it go, each with Undo. A headline you let go stays out of the log, even after the next scan brings it back;
+     its key is its link and title, kept in prometheus.observatory.dismissed. Nothing here leaves the device. */
+  const keyOf = (x) => `${(x && x.url) || ""}|${(x && x.title) || ""}`;
+  const keptKeys = () => new Set(S.list("notes").filter((n) => n && n.url).map((n) => n.url));
+  function fresh(subjectId) {
+    const gone = new Set(S.get("dismissed", [])), kept = keptKeys();
+    const seen = new Set();   /* one story found under two subjects shows once */
+    return signals().filter((x) => (!subjectId || x.subject === subjectId) && !gone.has(keyOf(x)) && !(x.url && kept.has(x.url)) && !seen.has(keyOf(x)) && seen.add(keyOf(x)));
+  }
+  function keep(x) {
+    if (!x || !x.title) return null;
+    const r = S.add("notes", { subject: x.subject, kind: "saved", text: String(x.title).slice(0, 240), url: /^https?:\/\//.test(x.url || "") ? x.url : "", from: "headline", source: x.source || "", published: x.at || "" });
+    if (!r) return null;
+    paint();
+    return () => { S.remove("notes", r.id); paint(); };
+  }
+  function dismiss(x) {
+    if (!x) return null;
+    const before = S.get("dismissed", []), k = keyOf(x);
+    if (!before.includes(k)) S.set("dismissed", [...before, k].slice(-400));
+    paint();
+    return () => { S.set("dismissed", before); paint(); };
+  }
+  function addSubject(name) {
+    const v = String(name || "").trim().slice(0, 60); if (!v) return null;
+    const before = S.get("subjects", null), s = { id: "u-" + Date.now().toString(36), name: v, q: v, from: "you" };
+    S.set("subjects", [...subjects(), s]); paint();
+    return { subject: s, undo: () => { if (before) S.set("subjects", before); else S.set("subjects", subjects().filter((x) => x.id !== s.id)); paint(); } };
+  }
+  /* what a note is, in plain words */
+  const KIND_WORDS = { "verified-fact": "a fact you checked", opinion: "your opinion", question: "an open question", "unverified-signal": "a headline you kept, not checked" };
+  function sayKind(n) { return KIND_WORDS[classifySignal(n)] || "a note"; }
 
   function getFiltered() {
     const allSig = signals();
@@ -73,8 +107,13 @@
   }
 
   const API_OBJ = {
-    data: () => ({ subjects: subjects(), signals: signals(), notes: S.list("notes"), scanned: S.get("scanned", null), state: st, error: lastError || null, filter: filterMode }),
+    data: () => ({ subjects: subjects(), signals: signals(), notes: S.list("notes"), scanned: S.get("scanned", null), state: st, error: lastError || null, filter: filterMode, progress: { done: scanDone, total: scanTotal } }),
     scan,
+    fresh,
+    keep,
+    dismiss,
+    addSubject,
+    sayKind,
     classifySignal,
     filterView,
   };
@@ -83,21 +122,22 @@
 
   app.innerHTML = `
     <section class="grid">
-      <div class="glass span-12 o-dome"><h2>The Dome · Canon</h2>
-        <p class="note">Your canon, charted as a sky. Each star is a subject your ideas keep returning to — its size is the idea count, its label the span those ideas cover. This layer is derived from your Athenaeum canon and stored on this device; the live sky below is separate.</p>
+      <div class="glass span-12 o-dome"><h2>Your subjects as a sky</h2>
+        <p class="note">Each star is a subject your ideas keep returning to: its size is how many of your ideas, its label the years they cover. It comes from your ideas in Athenaeum and stays on this device; the headlines below are kept apart.</p>
         <div id="o-chart" role="img" aria-label="Constellation chart of your canon subjects, sized by idea count and labeled with their spans"></div>
         <p class="stat-s o-chart-cap" id="o-chart-cap"></p></div>
-      <div class="glass span-12"><h2>Subjects · Canon readouts</h2><div id="o-subjects"></div>
-        <form class="form" id="o-add"><label class="f wide">Add a subject<input name="name" required maxlength="60" placeholder="battery chemistry, desalination…"></label><button class="btn quiet" type="submit">Watch it</button></form></div>
-      <div class="glass span-12 o-live"><h2>Live Sky · Signals</h2>
-        <div class="o-livebar"><span class="o-pulse" aria-hidden="true"></span><span>Live sky — external feed</span><span class="o-live-src">hn.algolia.com</span></div>
+      <div class="glass span-12"><h2>Your subjects</h2><div id="o-subjects"></div>
+        <form class="form" id="o-add"><label class="f wide">Add a subject<input name="name" required maxlength="60" placeholder="A word or two your ideas keep coming back to"></label><button class="btn quiet" type="submit">Watch it</button></form></div>
+      <div class="glass span-12 o-live"><h2>Every headline from the last scan</h2>
+        <div class="o-livebar"><span class="o-pulse" aria-hidden="true"></span><span>Other people's news</span><span class="o-live-src">Hacker News search</span></div>
         <p class="sub" id="o-state"></p><button class="btn" id="o-scan" type="button">Scan now</button>
         <p class="note" style="margin-top:8px">Scanning sends each subject's words to the public Hacker News search at hn.algolia.com. Nothing else leaves this device. Headlines are other people's claims: unverified until you note them.</p>
-        <div id="o-filter" class="row-actions" role="group" aria-label="Filter signals and notes" style="margin:10px 0 8px"><button class="btn small" data-filter="all" type="button" aria-pressed="true">All</button><button class="btn quiet small" data-filter="unverified" type="button" aria-pressed="false">Unverified Signals</button><button class="btn quiet small" data-filter="verified" type="button" aria-pressed="false">Verified Notes</button></div>
+        <div id="o-filter" class="row-actions" role="group" aria-label="Filter signals and notes" style="margin:10px 0 8px"><button class="btn small" data-filter="all" type="button" aria-pressed="true">All</button><button class="btn quiet small" data-filter="unverified" type="button" aria-pressed="false">Headlines only</button><button class="btn quiet small" data-filter="verified" type="button" aria-pressed="false">Facts you checked</button></div>
         <div id="o-signals"></div></div>
-      <div class="glass span-12"><h2>Your observations</h2>
-        <form class="form" id="o-note"><label class="f">Subject<select name="subject"></select></label><label class="f">Kind<select name="kind"><option value="verified">verified fact</option><option value="opinion">opinion</option><option value="question">open question</option></select></label>
-          <label class="f wide">The note<input name="text" required maxlength="240"></label><label class="f wide">Source link<input name="url" type="url" maxlength="300" placeholder="https://…"></label><button class="btn" type="submit">Keep it</button></form><div id="o-notes"></div></div>
+      <div class="glass span-12"><h2>Your notes</h2>
+        <form class="form" id="o-note"><label class="f wide">Your note<input name="text" required maxlength="240" placeholder="What you noticed"></label><label class="f">On<select name="subject"></select></label>
+          <details class="o-more" id="o-note-more"><summary>More: what kind, and a link</summary><div class="o-more-in"><label class="f">It is<select name="kind"><option value="opinion">your opinion</option><option value="verified">a fact you checked</option><option value="question">an open question</option></select></label>
+          <label class="f wide">Link to where you read it<input name="url" type="url" maxlength="300" placeholder="https://…"></label></div></details><button class="btn" type="submit">Keep it</button></form><p class="o-said" id="o-note-said" role="status" hidden></p><div id="o-notes"></div></div>
     </section>`;
 
   async function fetchSubjectSignals(s, timeoutMs) {
@@ -146,6 +186,7 @@
     }
     const got = [];
     let ok = 0;
+    scanDone = 0; scanTotal = subs.length;
     let errNote = "";
     try {
       for (const s of subs) {
@@ -156,6 +197,7 @@
         } catch (e) {
           errNote = e && e.name === "AbortError" ? "request timed out (8s)" : (e && e.message) || "network error";
         }
+        scanDone++;
       }
       if (ok > 0) {
         S.set("signals", got.sort((a, b) => String(b.at || "").localeCompare(String(a.at || ""))).slice(0, 80));
@@ -172,14 +214,14 @@
       lastError = (e && e.message) || "scan failed";
     }
     paint();
-    toast(ok > 0 ? `${got.length} signals on ${ok} of ${subs.length} subjects` : `Scan failed (${lastError}) — cached signals kept`);
+    toast(ok > 0 ? `${got.length} headlines on ${ok} of ${subs.length} subjects` : `Scan failed (${lastError}) — your last headlines are kept`);
   }
 
   const ago = (iso) => {
     const t = new Date(iso).getTime();
     if (!Number.isFinite(t)) return "unknown time";
     const m = Math.max(0, Math.round((Date.now() - t) / 6e4));
-    return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago";
+    return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago";
   };
 
   /* The Dome chart (design, 2026-11-14): the same palette and sky geometry as stage.js, drawn as a precise
@@ -228,10 +270,10 @@
   function paint() {
     const subs = subjects(), sig = signals(), sc = S.get("scanned", null), name = (id) => (subs.find((s) => s.id === id) || {}).name || "—";
     $("#o-state").textContent = st === "scanning"
-      ? "Scanning…"
+      ? `Scanning… ${scanDone} of ${scanTotal} subjects`
       : st === "failed"
-        ? `Scan failed (${lastError || "news search unreachable"}) — existing cached signals (${sig.length}) were preserved.`
-        : sc ? `${sig.length} signals from the last scan, ${ago(sc)}.` : "No scan yet.";
+        ? `Scan failed (${lastError || "news search unreachable"}) — your ${sig.length} headlines from before were preserved.`
+        : sc ? `${sig.length} headlines from the last scan, ${ago(sc)}.` : "No scan yet.";
     $("#o-scan").disabled = st === "scanning";
     $("#o-filter").querySelectorAll("[data-filter]").forEach((btn) => {
       const on = btn.dataset.filter === filterMode;
@@ -240,11 +282,11 @@
     });
     paintChart(subs);
     const view = getFiltered();
-    const sigEls = view.signals.slice(0, 24).map((x) => h("div.kv.o-sig", { style: `--sc:${colOf(subs, x.subject)}` }, h("span", null, h("span.o-sig-dot", { style: `background:${colOf(subs, x.subject)};color:${colOf(subs, x.subject)}` }), h("a", { href: x.url, target: "_blank", rel: "noopener" }, x.title), h("br"), h("span.stat-s", null, `${name(x.subject)} · ${x.source}, ${classifySignal(x)} · ${ago(x.at)}${x.points ? " · " + x.points + " points" : ""}`)), h("button.btn.quiet.small", { type: "button", "aria-label": `Note this headline: ${x.title}`, onclick: () => noteFrom(x) }, "Note it")));
+    const sigEls = view.signals.slice(0, 24).map((x) => h("div.kv.o-sig", { style: `--sc:${colOf(subs, x.subject)}` }, h("span", null, h("span.o-sig-dot", { style: `background:${colOf(subs, x.subject)};color:${colOf(subs, x.subject)}` }), h("a", { href: x.url, target: "_blank", rel: "noopener" }, x.title), h("br"), h("span.stat-s", null, `${name(x.subject)} · ${x.source}, not checked · ${ago(x.at)}${x.points ? " · " + x.points + " points" : ""}`)), h("button.btn.quiet.small", { type: "button", "aria-label": `Note this headline: ${x.title}`, onclick: () => noteFrom(x) }, "Note it")));
     if (!sigEls.length) {
       const emptyMsg = filterMode === "verified"
-        ? (S.list("notes").some((n) => classifySignal(n) === "verified-fact") ? "Unverified headlines hidden — see verified facts in Your observations." : "No verified notes yet.")
-        : (st === "failed" ? "No cached signals yet; failed scan made no changes." : "No signals yet. Press Scan now.");
+        ? (S.list("notes").some((n) => classifySignal(n) === "verified-fact") ? "Headlines are hidden: the facts you checked are in Your notes." : "No facts checked yet.")
+        : (st === "failed" ? "No headlines yet; the failed scan changed nothing." : "No headlines yet. Press Scan now.");
       sigEls.push(h("p.empty", null, emptyMsg));
     }
     $("#o-signals").replaceChildren(...sigEls);
@@ -266,9 +308,9 @@
     }));
     const sel = $("#o-note").subject; sel.replaceChildren(...subs.map((s) => h("option", { value: s.id }, s.name)));
     const noteEls = view.notes.length
-      ? view.notes.map((n) => h("div.kv.o-note.o-note-" + classifySignal(n), null, h("span", null, n.text, h("br"), h("span.stat-s", null, `${name(n.subject)} · ${classifySignal(n)}${n.url ? " · " : ""}`, n.url ? h("a", { href: n.url, target: "_blank", rel: "noopener" }, "source") : null)),
-        h("button.btn.quiet.small", { type: "button", onclick: () => { S.remove("notes", n.id); paint(); } }, "Remove")))
-      : [h("p.empty", null, filterMode === "unverified" ? "Filtered to Unverified Signals — switch filter to All or Verified Notes to view observations." : filterMode === "verified" ? "No verified facts noted yet." : "Nothing noted yet.")];
+      ? view.notes.map((n) => h("div.kv.o-note.o-note-" + classifySignal(n), null, h("span", null, n.text, h("br"), h("span.stat-s", null, `${name(n.subject)} · ${sayKind(n)}${n.url ? " · " : ""}`, n.url ? h("a", { href: n.url, target: "_blank", rel: "noopener" }, "source") : null)),
+        h("button.btn.quiet.small", { type: "button", onclick: () => { S.remove("notes", n.id); paint(); toast("Removed the note.", 9000, () => { S.set("notes", [...S.list("notes"), n]); paint(); }); } }, "Remove")))
+      : [h("p.empty", null, filterMode === "unverified" ? "Showing headlines only: choose All to see your notes." : filterMode === "verified" ? "No facts checked yet." : "Nothing noted yet.")];
     $("#o-notes").replaceChildren(...noteEls);
   }
 
@@ -276,7 +318,7 @@
   $("#o-filter").querySelectorAll("[data-filter]").forEach((btn) => {
     btn.addEventListener("click", () => filterView(btn.dataset.filter));
   });
-  $("#o-add").addEventListener("submit", (e) => { e.preventDefault(); const v = e.target.name.value.trim(); if (!v) return; S.set("subjects", [...subjects(), { id: "u-" + Date.now().toString(36), name: v, q: v, from: "you" }]); e.target.reset(); paint(); });
+  $("#o-add").addEventListener("submit", (e) => { e.preventDefault(); const a = addSubject(e.target.name.value); if (!a) return; e.target.reset(); toast(`Now watching ${a.subject.name}.`, 9000, a.undo); });
   try {
     const raw = sessionStorage.getItem("prometheus.handoff");
     if (raw) {
@@ -284,7 +326,7 @@
       if (handoff && handoff.pillar === "observatory") {
         sessionStorage.removeItem("prometheus.handoff");
         $("#o-add").name.value = String(handoff.title || "").slice(0, 60);
-        toast("Idea routed from Athenaeum — click Watch it to add subject");
+        toast("Your idea from Athenaeum is in the box: press Watch it to add it");
       }
     }
   } catch (e) { /* sessionStorage optional */ }
@@ -295,58 +337,70 @@
     const f = $("#o-note"); if (!f || !x) return null;
     if ([...f.subject.options].some((o) => o.value === x.subject)) f.subject.value = x.subject;
     f.kind.value = "opinion"; f.text.value = String(x.title || "").slice(0, 240); f.url.value = /^https?:\/\//.test(x.url || "") ? x.url : "";
+    const more = $("#o-note-more"); if (more && f.url.value) more.open = true;
     if (PK.reveal) PK.reveal(f); else f.scrollIntoView({ block: "center" });
     try { f.text.focus({ preventScroll: true }); } catch (_) {}
     return { subject: f.subject.value, text: f.text.value, url: f.url.value };
   }
   API_OBJ.noteFrom = noteFrom;
-  $("#o-note").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target; S.add("notes", { subject: f.subject.value, kind: f.kind.value, text: f.text.value.trim(), url: f.url.value.trim() }); f.text.value = ""; f.url.value = ""; toast("Kept"); paint(); });
+  $("#o-note").addEventListener("submit", (e) => {
+    e.preventDefault(); const f = e.target, r = S.add("notes", { subject: f.subject.value, kind: f.kind.value, text: f.text.value.trim(), url: f.url.value.trim() });
+    const was = { text: f.text.value, url: f.url.value, kind: f.kind.value }; f.text.value = ""; f.url.value = ""; f.kind.value = "opinion"; paint();
+    const said = $("#o-note-said"); said.hidden = false;
+    said.replaceChildren(h("span", null, `Kept in your notes, as ${sayKind(r)}.`), h("button", { type: "button", onclick: () => { S.remove("notes", r.id); f.text.value = was.text; f.url.value = was.url; f.kind.value = was.kind; said.replaceChildren(h("span", null, "Taken back out; your words are in the box again.")); paint(); } }, "Undo"));
+  });
   $("#export").onclick = () => download(`observatory_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
   paint();
 
-  /* Superforecasting Prediction Calibration & Brier Score Ledger */
+  /* Your forecasts (second room, 22 Dec 2026): what you expect and by when, the odds under More, Undo after every change. The key and the
+     record shape are as they were (prometheus.observatory.predictionsV1: { claim, prob, due, outcome, at }); a forecast logged without
+     odds has prob null and is left out of the score, since a score needs odds. Each forecast is written with text nodes, never as markup. */
   (function mountObservatoryBrier() {
     const host = $("#app");
     if (!host || typeof host.appendChild !== "function" || $("#ob-brier-v2")) return;
     const KEY = "prometheus.observatory.predictionsV1";
     const rd = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch (_) { return []; } };
     const wr = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (_) {} };
-    const sec = h("section.glass", { id: "ob-brier-v2", style: "margin-top:14px" });
+    const sec = h("section.glass.o-fore", { id: "ob-brier-v2" });
     host.appendChild(sec);
+    let said = null;
+    const longDay = (d) => { const t = new Date(d + "T12:00:00"); return Number.isFinite(t.getTime()) ? t.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : d; };
+    function change(next, text) { const before = rd(); wr(next); said = { text, undo: () => { wr(before); said = { text: "Put back as it was." }; render(); } }; render(); }
     function render() {
-      const list = rd();
-      const res = list.filter((p) => p.outcome === 0 || p.outcome === 1);
-      let brierTxt = "Unscored (resolve >=1 forecast)";
+      const list = rd(), res = list.filter((p) => (p.outcome === 0 || p.outcome === 1) && typeof p.prob === "number");
+      let score = "No score yet: it comes once a forecast with odds is settled.";
       if (res.length) {
         const b = res.reduce((s, p) => s + Math.pow((p.prob / 100) - p.outcome, 2), 0) / res.length;
-        brierTxt = `${b.toFixed(3)} (${b <= 0.15 ? "Calibrated" : b <= 0.25 ? "Better than coin-flip" : "Overconfident"} · ${res.length} resolved)`;
+        score = `Your score ${b.toFixed(3)}: ${b <= 0.15 ? "well judged" : b <= 0.25 ? "better than a coin flip" : "too sure of yourself"}, from ${res.length} settled. Lower is better; 0.25 is a coin flip.`;
       }
-      sec.innerHTML = `<div class="row-actions" style="justify-content:space-between;align-items:center">
-          <h2 style="margin:0">Forecast Calibration &amp; Brier Score Ledger</h2>
-          <span class="pill">${brierTxt}</span>
-        </div>
-        <p class="stat-s" style="margin:6px 0 10px">Log explicit probability forecasts (0–100 pct) on technology, policy, or macro questions; resolve Yes/No to measure Brier calibration (0.000 = ideal, 0.250 = random).</p>
-        <form class="form" id="ob-pred-form">
-          <label class="f wide">Forecast Claim<input name="claim" required maxlength="140" placeholder="e.g. Solid-state EV pack ships under 120 USD/kWh by Q4 2027"></label>
-          <label class="f">Confidence (pct)<input name="prob" type="number" min="1" max="99" value="65"></label>
-          <label class="f">Resolve By<input name="due" type="date"></label>
-          <button class="btn quiet small" type="submit">Log Forecast</button>
-        </form>
-        <div style="margin-top:10px;display:grid;gap:6px">${list.map((p, idx) =>
-          `<div class="kv"><span><b>${p.prob}%</b> · ${p.claim}${p.due ? ` <span class="stat-s">(by ${p.due})</span>` : ""}</span>
-            <span class="row-actions">${p.outcome == null
-              ? `<button type="button" class="btn quiet small" data-res="${idx}:1">Happened</button><button type="button" class="btn quiet small" data-res="${idx}:0">Did Not</button>`
-              : `<span class="pill">${p.outcome ? "YES (1)" : "NO (0)"}</span>`}</span></div>`
-        ).join("")}</div>`;
-      sec.querySelector("#ob-pred-form").onsubmit = (e) => {
-        e.preventDefault(); const f = e.target;
-        const next = rd(); next.unshift({ claim: f.claim.value.trim(), prob: Math.max(1, Math.min(99, +f.prob.value || 50)), due: f.due.value || "", outcome: null, at: day() });
-        wr(next); render(); toast("Forecast logged");
-      };
-      sec.querySelectorAll("[data-res]").forEach((b) => {
-        b.onclick = () => { const [i, o] = b.dataset.res.split(":").map(Number); const next = rd(); if (next[i]) { next[i].outcome = o; wr(next); render(); } };
-      });
+      const claim = h("input", { name: "claim", required: true, maxlength: "140", placeholder: "What do you expect to happen?" });
+      const due = h("input", { name: "due", type: "date" });
+      const prob = h("input", { name: "prob", type: "number", min: "1", max: "99", inputmode: "numeric", placeholder: "How sure, 1 to 99" });
+      const form = h("form.form.o-fore-form", { id: "ob-pred-form", onsubmit: (e) => {
+        e.preventDefault(); const c = claim.value.trim(); if (!c) return;
+        const pv = prob.value === "" ? null : Math.max(1, Math.min(99, Math.round(+prob.value) || 50));
+        change([{ claim: c, prob: pv, due: due.value || "", outcome: null, at: day() }, ...rd()], `Logged: you expect "${c}"${due.value ? ` by ${longDay(due.value)}` : ""}.`);
+      } },
+        h("label.f.wide", null, "What you expect", claim),
+        h("label.f", null, "By when", due),
+        h("details.o-more", null, h("summary", null, "More: how sure you are"), h("div.o-more-in", null, h("label.f", null, "How sure, in percent", prob),
+          h("p.stat-s", null, "With odds, a settled forecast counts toward your score."))),
+        h("button.btn", { type: "submit" }, "Log it"));
+      const rows = list.map((p, idx) => h("div.kv.o-fore-row", null,
+        h("span", null, h("b", null, typeof p.prob === "number" ? `${p.prob}%` : "No odds"), " · ", p.claim, p.due ? h("span.stat-s", null, ` (by ${longDay(p.due)})`) : null),
+        h("span.row-actions", null, p.outcome == null
+          ? [h("button.btn.quiet.small", { type: "button", onclick: () => { const n = rd(); if (n[idx]) { n[idx] = { ...n[idx], outcome: 1 }; change(n, `Settled: "${p.claim}" happened.`); } } }, "Happened"),
+             h("button.btn.quiet.small", { type: "button", onclick: () => { const n = rd(); if (n[idx]) { n[idx] = { ...n[idx], outcome: 0 }; change(n, `Settled: "${p.claim}" didn't happen.`); } } }, "Didn't")]
+          : h("span.pill", null, p.outcome ? "Happened" : "Didn't happen"))));
+      const SHOW = 12, more = rows.length > SHOW && !sec.dataset.all;
+      sec.replaceChildren(
+        h("h2", null, "Your forecasts"),
+        h("p.stat-s.o-fore-score", null, score),
+        form,
+        said ? h("p.o-said", { role: "status" }, h("span", null, said.text), said.undo ? h("button", { type: "button", onclick: said.undo }, "Undo") : null) : null,
+        h("div.o-fore-list", null, ...(more ? rows.slice(0, SHOW) : rows)),
+        more ? h("button.btn.quiet", { type: "button", onclick: () => { sec.dataset.all = "1"; render(); } }, `Show ${rows.length - SHOW} more`) : null);
     }
     render();
   })();
