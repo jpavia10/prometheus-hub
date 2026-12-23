@@ -1,6 +1,10 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): two healers go with the army, one who heals beside you and one from afar, each with a spell for one man and one for many. Tested by touch and in unit tests, seen in software graphics; not tried on a real phone.
+
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): fields are farmed: ploughed by oxen, sown, grown through five stages, reaped and carried home, with seven choices of crop and soil that tires. Food is kept by kind. Fifteen animals were modelled anew. Tested by touch and in unit tests; not tried on a real phone.
+
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the controls were redrawn. A building is set out with pegs, cord and lime on the ground; shapes, soldiers and prices are pictures of the real models. Played by touch at phone size and seen on a PC screen; not tried on a real phone.
 
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): what the town makes is carried to the stores by the people who made it and counts on arrival, and each warehouse shows its real stock, a hundred to a stack. Not tried on a real phone.
