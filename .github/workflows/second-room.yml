@@ -43,6 +43,7 @@ jobs:
           ARGS="--root after --out out"
           [ -n "${{ steps.s.outputs.pillars }}" ] && ARGS="$ARGS --pillars ${{ steps.s.outputs.pillars }}"
           [ "${{ github.event.inputs.desktop }}" = "true" ] && ARGS="$ARGS --desktop"
+          [ -z "${{ steps.s.outputs.pillars }}" ] && ARGS="$ARGS --home"
           python3 after/tools/review/second_room.py $ARGS
       - name: Publish to review-shots
         if: always()

@@ -15,6 +15,9 @@ Writes OUT/report.json and OUT/<id>/*.png. Screenshots come only from the runnin
 """
 import argparse, functools, http.server, json, os, socketserver, threading, time
 
+LONG = "window.__long = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__long.push(Math.round(e.duration)); }).observe({ type: 'longtask', buffered: true }); } catch (e) {}"
+WEIGHT = """() => { const r = performance.getEntriesByType('resource'), k = (f) => Math.round(r.filter(f).reduce((a, e) => a + (e.encodedBodySize || e.transferSize || 0), 0) / 1024);
+  return { js_kb: k((e) => /\\.m?js(\\?|$)/.test(e.name)), img_kb: k((e) => /\\.(webp|png|jpe?g|avif|gif)(\\?|$)/.test(e.name)), all_kb: k(() => true), long_ms: (window.__long || []).reduce((a, b) => a + b, 0), longest_ms: Math.max(0, ...(window.__long || [])) }; }"""
 SKIP_INTRO = "try { sessionStorage.setItem('prom.deck.boot','1'); sessionStorage.setItem('prometheus.splash.seen.v1','1'); sessionStorage.setItem('prom.deck.opened','1'); } catch (e) {}"
 ORDER = "odyssey athenaeum hearth kairos games piano garage records hermes apollo selling polis argus bastion atlas aegis foundry observatory aether quartermaster icarus forge".split()
 
@@ -57,11 +60,11 @@ def serve(root):
 
 def visit(b, port, pid, out, view):
     ctx = b.new_context(viewport=view, has_touch=view["width"] < 600, is_mobile=view["width"] < 600, device_scale_factor=1, timezone_id="America/Los_Angeles", locale="en-US")
-    ctx.add_init_script(SKIP_INTRO); pg = ctx.new_page(); errs = []
+    ctx.add_init_script(SKIP_INTRO); ctx.add_init_script(LONG); pg = ctx.new_page(); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
     t0 = time.time(); pg.goto(f"http://127.0.0.1:{port}/pillars/{pid}/", wait_until="load", timeout=60000); r = {"load_s": round(time.time() - t0, 2)}
     pg.wait_for_timeout(3000); pg.screenshot(path=os.path.join(out, "1-first.png"))
-    r["first"] = pg.evaluate(MEASURE)
+    r["first"] = pg.evaluate(MEASURE); r["weight"] = pg.evaluate(WEIGHT)
     go = pg.query_selector(".place-go")
     if go:
         r["gold"] = go.inner_text().strip()
@@ -75,13 +78,18 @@ def visit(b, port, pid, out, view):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--root", default="."); ap.add_argument("--out", required=True); ap.add_argument("--pillars", default=",".join(ORDER)); ap.add_argument("--desktop", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("--root", default="."); ap.add_argument("--out", required=True); ap.add_argument("--pillars", default=",".join(ORDER)); ap.add_argument("--desktop", action="store_true"); ap.add_argument("--home", action="store_true", help="also weigh the home page")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     from playwright.sync_api import sync_playwright
     rep = {"taken": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "pillars": {}}
     view = {"width": 1440, "height": 900} if a.desktop else {"width": 384, "height": 832}
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"]); port = serve(os.path.abspath(a.root))
+        if a.home:
+            ctx = b.new_context(viewport=view, has_touch=view["width"] < 600, is_mobile=view["width"] < 600, timezone_id="America/Los_Angeles"); ctx.add_init_script(SKIP_INTRO); ctx.add_init_script(LONG); pg = ctx.new_page()
+            t0 = time.time(); pg.goto(f"http://127.0.0.1:{port}/", wait_until="load", timeout=60000); lt = round(time.time() - t0, 2); pg.wait_for_timeout(6000)
+            os.makedirs(os.path.join(a.out, "home"), exist_ok=True); pg.screenshot(path=os.path.join(a.out, "home", "1-first.png"))
+            rep["home"] = {"load_s": lt, "weight": pg.evaluate(WEIGHT)}; print("home", rep["home"], flush=True); ctx.close()
         for pid in [x for x in a.pillars.split(",") if x]:
             od = os.path.join(a.out, pid); os.makedirs(od, exist_ok=True)
             try: rep["pillars"][pid] = visit(b, port, pid, od, view)
