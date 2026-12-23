@@ -21,13 +21,41 @@
   const TABLE_KEY = "prometheus.foundry.onTable";
   const seen = { get: () => { try { return sessionStorage.getItem(TABLE_KEY); } catch (_) { return null; } }, set: (v) => { try { if (v) sessionStorage.setItem(TABLE_KEY, v); else sessionStorage.removeItem(TABLE_KEY); } catch (_) { /* private mode */ } } };
   let restored = false;
-  const restore = () => { if (restored) return; restored = true; const want = seen.get(); if (!want) return; const k = table().findIndex((x) => x.idea && x.idea.id === want); if (k >= 0) focusIx = k; };
-  const focus = (i, user) => { if (i == null) { restore(); return focusIx; } restore(); const n = table().length || 1; focusIx = ((i % n) + n) % n; focusAt = Date.now(); if (user) { const it = table()[focusIx]; seen.set(it && it.idea ? it.idea.id : null); paintTable(); } if (typeof Event === "function" && typeof dispatchEvent === "function") dispatchEvent(new Event("pk:store")); return focusIx; };
-  window.FOUNDRY = { STAGES, table, focus, since: () => focusAt, shelve: (id) => { const p = projects().find((x) => x.id === id); if (p) shelve(p); }, start: (id) => { const i = ideas().find((x) => x.id === id); if (!i) return; startBuild(i); const ix = table().findIndex((x) => x.project && x.project.ideaId === id); if (ix >= 0) focus(ix, true); }, step: (id, d) => { const p = projects().find((x) => x.id === id); if (!p) return; const s2 = Math.max(0, Math.min(STAGES.length - 1, p.stage + d)); if (s2 === p.stage) return; S.update("projects", p.id, { stage: s2, log: log(p, (d > 0 ? "Moved to " : "Back to ") + STAGES[s2]) }); paint(); }, data: () => { const P = projects(), started = new Set(P.map((p) => p.ideaId).filter(Boolean)); return { STAGES, projects: P, board: ideas().filter((i) => !started.has(i.id)).map((i) => { const st = stateFor(i); return { ...i, buildState: st ? st.state : "concept", buildEvidence: st ? st.evidence : "" }; }), ideas: ideas(), cost: P.reduce((s, p) => s + cost(p), 0) }; } };
+  const restore = () => { if (restored) return; restored = true; const want = seen.get(); if (!want) return; const k = table().findIndex((x) => (x.idea && x.idea.id === want) || (x.project && "p:" + x.project.id === want)); if (k >= 0) focusIx = k; };   /* a build on the table is kept too, as "p:" + its id */
+  const focus = (i, user) => { if (i == null) { restore(); return focusIx; } restore(); const n = table().length || 1; focusIx = ((i % n) + n) % n; focusAt = Date.now(); if (user) { const it = table()[focusIx]; seen.set(it && it.idea ? it.idea.id : it && it.project ? "p:" + it.project.id : null); paintTable(); } if (typeof Event === "function" && typeof dispatchEvent === "function") dispatchEvent(new Event("pk:store")); return focusIx; };
+  /* The second room (22 Dec 2026): every change made on the build sheet under the gold button goes through edit(), which keeps the
+     record as it was, writes the change, says in words what changed and offers an Undo that puts the record back exactly. The room
+     (room.js) reads FOUNDRY.said() for the line and the gold card. */
+  let said = null;
+  const remember = (text, undo, ref) => { let used = false; said = { text, ref, at: Date.now(), undo: () => { if (used) return; used = true; said = null; undo(); poke(); } }; return said; };
+  const poke = () => { if (typeof Event === "function" && typeof dispatchEvent === "function") dispatchEvent(new Event("pk:store")); };
+  const edit = (id, patch, text, ev) => {
+    const p = projects().find((x) => x.id === id); if (!p) return null;
+    const keep = JSON.parse(JSON.stringify(p));
+    S.update("projects", id, patch);
+    if (ev && window.PB && PB.events) PB.events.publish({ type: ev, pillar: "foundry", ref: id, title: `${p.title}: ${text}` });
+    const follow = () => { const ix = table().findIndex((x) => x.project && x.project.id === id); if (ix >= 0) focusIx = ix; };   // a stage change re-sorts the table: the build stays on it
+    remember(text, () => { const { id: _id, ...rest } = keep; if (projects().some((x) => x.id === id)) S.update("projects", id, rest); follow(); paint(); }, id);
+    follow(); paint(); poke(); return said;
+  };
+  const stepTo = (p, d) => { const s2 = Math.max(0, Math.min(STAGES.length - 1, p.stage + d)); if (s2 === p.stage) return null; return edit(p.id, { stage: s2, log: log(p, (d > 0 ? "Moved to " : "Back to ") + STAGES[s2]) }, d > 0 ? (s2 === STAGES.length - 1 ? `${p.title} is built` : `${STAGES[p.stage]} done: on to ${STAGES[s2]}`) : `Back to ${STAGES[s2]}`, "build.stage"); };
+  const byId = (id) => projects().find((x) => x.id === id);
+  window.FOUNDRY = { STAGES, table, focus, since: () => focusAt, said: () => said, cost, usd,
+    shelve: (id) => { const p = byId(id); if (p) shelve(p); },
+    start: (id, next) => { const i = ideas().find((x) => x.id === id); if (!i) return null; const p = startBuild(i, next, true); const ix = table().findIndex((x) => x.project && x.project.ideaId === id); if (ix >= 0) focus(ix, true); return p; },
+    step: (id, d) => { const p = byId(id); return p ? stepTo(p, d) : null; },
+    setNext: (id, text) => { const p = byId(id), t = String(text || "").trim().slice(0, 160); if (!p || !t || t === p.next) return null; return edit(id, { next: t, log: log(p, "Next: " + t) }, `Next step: ${t}`); },
+    doneNext: (id) => { const p = byId(id); if (!p || !p.next) return null; return edit(id, { next: "", log: log(p, "Done: " + p.next) }, `Done: ${p.next}. What's next?`); },
+    addPart: (id, name, c) => { const p = byId(id), n = String(name || "").trim().slice(0, 80); if (!p || !n) return null; const v = +c || 0; return edit(id, { parts: [...(p.parts || []), { name: n, cost: v, have: false }] }, `Added ${n}${v ? " (" + usd(v) + ")" : ""} to the parts`); },
+    havePart: (id, k, have) => { const p = byId(id), x = p && (p.parts || [])[k]; if (!x) return null; const l = [...p.parts]; l[k] = { ...x, have: !!have }; return edit(id, { parts: l }, have ? `${x.name} is in hand` : `${x.name} is back on the list`); },
+    dropPart: (id, k) => { const p = byId(id), x = p && (p.parts || [])[k]; if (!x) return null; return edit(id, { parts: p.parts.filter((_, j) => j !== k) }, `Took ${x.name} off the parts`); },
+    /* a build that is not on the wall: its name and, if you know it, the first step (the room's "Start from scratch") */
+    fresh: (title, next) => { const t = String(title || "").trim().slice(0, 120), n = String(next || "").trim().slice(0, 160); if (!t) return null; const p = S.add("projects", { title: t, ideaId: null, stage: 0, next: n, parts: [], started: day(), log: [{ date: day(), text: "Started" }] }); if (window.PB && PB.events) PB.events.publish({ type: "build.started", pillar: "foundry", ref: p.id, title: p.title }); remember(`Started: ${t} is on the bench`, () => shelve(p, false, true), p.id); paint(); const ix = table().findIndex((x) => x.project && x.project.id === p.id); if (ix >= 0) focus(ix, true); else poke(); return p; },
+    data: () => { const P = projects(), started = new Set(P.map((p) => p.ideaId).filter(Boolean)); return { STAGES, projects: P, board: ideas().filter((i) => !started.has(i.id)).map((i) => { const st = stateFor(i); return { ...i, buildState: st ? st.state : "concept", buildEvidence: st ? st.evidence : "" }; }), ideas: ideas(), cost: P.reduce((s, p) => s + cost(p), 0) }; } };
   app.innerHTML = `
     <section class="table-wrap"><div class="glass table-panel"><div id="y-table"></div></div></section>
     <section class="grid">
-      <div class="glass span-12"><h2>The honest count</h2><div id="y-plate"></div></div>
+      <div class="glass span-12"><h2>Where things stand</h2><div id="y-plate"></div></div>
       <div class="glass span-12"><h2>On the bench</h2><div id="y-bench"></div></div>
       <div class="glass span-12"><h2>The wall</h2><p class="sub">Every idea you tagged as an invention in Athenaeum, as a drawing on the wall. Put one on the table to see it drawn; starting a build keeps the idea as it is and links back to it.</p><div id="y-board"></div></div>
       <div class="glass span-12"><h2>Start from scratch</h2>
@@ -88,25 +116,24 @@
       if (typeof location !== "undefined" && location) location.href = "../forge/";
     } catch (_) { /* navigation optional */ }
   }
+  const said$ = (m) => { if (m) toast(m.text, 6000, m.undo); };   // a change made down in the build card says so where the finger is
   function card(p) {
     const parts = p.parts || [], tot = cost(p), have = parts.filter((x) => x.have).length;
-    const step = (d) => h("button.btn.quiet.small", { type: "button", disabled: d < 0 ? p.stage <= 0 : p.stage >= STAGES.length - 1, onclick: () => { const s = p.stage + d; S.update("projects", p.id, { stage: s, log: log(p, (d > 0 ? "Moved to " : "Back to ") + STAGES[s]) }); if (window.PB && PB.events) PB.events.publish({ type: "build.stage", pillar: "foundry", ref: p.id, title: `${p.title}: ${STAGES[s]}` }); paint(); } }, d < 0 ? "◀" : "▶");
+    const step = (d) => h("button.btn.quiet.small", { type: "button", disabled: d < 0 ? p.stage <= 0 : p.stage >= STAGES.length - 1, "aria-label": d < 0 ? "Back a stage" : "On to the next stage", onclick: () => said$(stepTo(p, d)) }, d < 0 ? "◀" : "▶");
     const pname = h("input", { placeholder: "Part or material", maxlength: "80", "aria-label": "Part or material" }), pcost = h("input", { type: "number", min: "0", step: "0.01", placeholder: "Cost $", "aria-label": "Part cost in dollars" }), next = h("input", { value: p.next || "", maxlength: "160", placeholder: "The one next step" });
     return h("div", { "data-project-id": p.id, style: "padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)" },
       h("div.kv", null, h("span", null, h("b", null, p.title), h("br"), h("span.stat-s", null, `${STAGES[p.stage]} · started ${p.started}${p.ideaId ? " · from Athenaeum" : ""}`)), h("span", null, step(-1), " ", step(1))),
       renderLinkBadges(p),
       h("a.btn.quiet.small", {href:"design/?project="+encodeURIComponent(p.id)}, "Open design journal"),
       h("div.bar-mini", null, h("i", { style: `width:${(p.stage / (STAGES.length - 1)) * 100}%` })),
-      h("form.form", { style: "margin-top:8px", onsubmit: (e) => { e.preventDefault(); S.update("projects", p.id, { next: next.value.trim(), log: log(p, "Next: " + next.value.trim()) }); toast("Next step saved"); paint(); } }, h("label.f.wide", null, "Next step", next), h("button.btn.quiet.small", { type: "submit" }, "Save")),
-      h("div", { style: "margin-top:6px" }, ...parts.map((x, k) => h("div.kv", null, h("label", null, h("input", { type: "checkbox", ...(x.have ? { checked: "" } : {}), onchange: (e) => { const l = [...parts]; l[k] = { ...x, have: e.target.checked }; S.update("projects", p.id, { parts: l }); paint(); } }), " ", x.name), h("span", null, h("span.stat-s", null, x.cost ? usd(+x.cost) + " " : ""),
-        h("button.btn.quiet.small", { type: "button", "aria-label": "Remove the part " + x.name, onclick: () => {   // a typo'd part can go (Muse, 12 Dec 2026), with Undo
-          const l = parts.filter((_, j) => j !== k); S.update("projects", p.id, { parts: l }); paint();
-          toast(`Removed ${x.name}`, 6000, () => { const now = (S.list("projects").find((q) => q.id === p.id) || {}).parts || []; const back = [...now]; back.splice(Math.min(k, back.length), 0, x); S.update("projects", p.id, { parts: back }); paint(); }); } }, "×"))))),
+      h("form.form", { style: "margin-top:8px", onsubmit: (e) => { e.preventDefault(); if (!next.value.trim()) return need(next, "Write the next step first"); said$(window.FOUNDRY.setNext(p.id, next.value)); } }, h("label.f.wide", null, "Next step", next), h("button.btn.quiet.small", { type: "submit" }, "Save")),
+      h("div", { style: "margin-top:6px" }, ...parts.map((x, k) => h("div.kv", null, h("label", null, h("input", { type: "checkbox", ...(x.have ? { checked: "" } : {}), onchange: (e) => said$(window.FOUNDRY.havePart(p.id, k, e.target.checked)) }), " ", x.name), h("span", null, h("span.stat-s", null, x.cost ? usd(+x.cost) + " " : ""),
+        h("button.btn.quiet.small", { type: "button", "aria-label": "Remove the part " + x.name, onclick: () => said$(window.FOUNDRY.dropPart(p.id, k)) }, "×"))))),
       h("form.form", { onsubmit: (e) => { e.preventDefault(); if (!pname.value.trim()) return need(pname, "Name the part or material first");
         const c = pcost.value === "" ? 0 : +pcost.value;   // Muse, 12 Dec 2026: a negative cost was dropped silently and a nine-digit cost went in as typed
         if (!Number.isFinite(c) || c < 0) return need(pcost, "A cost is $0 or more");
         if (c > 100000) return need(pcost, "Over 100,000 for one part: check the amount");
-        S.update("projects", p.id, { parts: [...parts, { name: pname.value.trim(), cost: c, have: false }] }); paint(); } }, h("label.f", null, "Part", pname), h("label.f", null, "Cost", pcost), h("button.btn.quiet.small", { type: "submit" }, "Add part")),
+        said$(window.FOUNDRY.addPart(p.id, pname.value, c)); } }, h("label.f", null, "Part", pname), h("label.f", null, "Cost", pcost), h("button.btn.quiet.small", { type: "submit" }, "Add part")),
       h("div.row-actions", { style: "margin-top:8px;justify-content:space-between;align-items:center" },
         h("p.stat-s", { style: "margin:0" }, `${parts.length} parts · ${have} in hand · ${usd(tot)}${(p.log || []).length ? " · last: " + p.log[p.log.length - 1].text : ""}`),
         h("span.row-actions", null, h("button.btn.quiet.small", { type: "button", "data-action": "shelve", onclick: () => shelve(p) }, "Off the bench"), h("button.btn.quiet.small", { type: "button", "data-action": "send-forge", onclick: () => sendToForge(p) }, "Send to Forge"))));
@@ -128,12 +155,14 @@
      off the bench, and its idea left the wall for good. Starting now offers Undo, and every build can be put back on the wall from
      its card (its parts and log go with it; the idea in Athenaeum was never touched). */
   const unlinkAthenaeum = (p) => { try { if (window.PLinks && PLinks.forRecord) for (const lk of PLinks.forRecord("foundry", p.id)) if (lk.kind === "builds-from" && PLinks.unlink) PLinks.unlink(lk.id); } catch (_) { /* links are optional */ } };
-  const shelve = (p, ask = true) => {
+  const shelve = (p, ask = true, quiet = false) => {
     if (ask && !confirm(`Take “${p.title}” off the bench?${(p.parts || []).length ? ` Its ${(p.parts || []).length} parts and log go with it.` : ""}${p.ideaId ? " The idea goes back on the wall." : ""}`)) return;
-    const keep = { ...p }; S.remove("projects", p.id); unlinkAthenaeum(p); paint();
-    toast(`${p.title} is off the bench`, 6000, () => { const { id, ...rest } = keep; const back = S.add("projects", rest); if (keep.ideaId) linkFromAthenaeum(keep.ideaId, back && back.id, keep.title); paint(); });
+    const keep = { ...p }; S.remove("projects", p.id); unlinkAthenaeum(p); if (quiet) { said = null; paint(); return; }
+    /* back with the same id, so the build's links, its design journal and Forge's hand-off still find it */
+    const m = remember(`${p.title} is off the bench${p.ideaId ? " and back on the wall" : ""}`, () => { const l = S.list("projects"); if (!l.some((x) => x.id === keep.id)) { S.add("projects", keep); if (keep.ideaId) linkFromAthenaeum(keep.ideaId, keep.id, keep.title); } paint(); }, p.id);
+    paint(); poke(); toast(`${p.title} is off the bench`, 6000, m.undo);
   };
-  const startBuild = (i) => { const p = S.add("projects", { title: i.title, ideaId: i.id, stage: 1, next: "", parts: [], started: day(), log: [{ date: day(), text: "Started from the idea kept " + (i.created || "") }] }); linkFromAthenaeum(i.id, p && p.id, i.title); if (window.PB && PB.events) PB.events.publish({ type: "build.started", pillar: "foundry", ref: p.id, title: p.title }); paint(); toast("On the bench", 6000, () => shelve(p, false)); };
+  const startBuild = (i, first, inRoom) => { const nx = String(first || "").trim().slice(0, 160); const p = S.add("projects", { title: i.title, ideaId: i.id, stage: 1, next: nx, parts: [], started: day(), log: [{ date: day(), text: "Started from the idea kept " + (i.created || "") }] }); linkFromAthenaeum(i.id, p && p.id, i.title); if (window.PB && PB.events) PB.events.publish({ type: "build.started", pillar: "foundry", ref: p.id, title: p.title }); const m = remember(`Started: ${p.title} is on the bench, at ${STAGES[1]}${nx ? ". Next: " + nx : ""}`, () => { shelve(p, false, true); const ix = table().findIndex((x) => x.idea && x.idea.id === i.id); if (ix >= 0) focus(ix, true); }, p.id); paint(); poke(); if (!inRoom) toast("On the bench", 6000, m.undo); return p; };   // started in the room: the build sheet and the gold card say it, with Undo
   /* one drawing in the wall's index: number, title, state, its themes; a tap puts it on the table */
   function wallRow(i, n) {
     const tags = (i.tags || []).filter((t) => !/invent/i.test(t)).slice(0, 3), at = () => { const ix = table().findIndex((x) => x.idea && x.idea.id === i.id); focus(ix < 0 ? 0 : ix, true); const st = document.querySelector(".pk-stage"); if (st) st.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };
@@ -156,7 +185,7 @@
       h("article.table-sheet", null,
         h("div.sheet-top", null, h("span.sheet-dwg", null, "DWG-" + String(n).padStart(2, "0")), h("span.sheet-stamp", null, p ? STAGES[p.stage].toUpperCase() : String((i && i.buildState) || "concept").toUpperCase())),
         h("h3.sheet-title", null, it.t),
-        kind && kind.note ? h("p.table-note", null, kind.note, h("span.dim", null, " The drawing is Claude's concept sketch from your words, not a design.")) : null,
+        kind && kind.note ? h("p.table-note", null, kind.note, h("span.dim", null, " The drawing is a rough sketch from your words, not a design.")) : null,
         i && i.body && !/^Example note\b/.test(i.body) ? h("div.spec", null, h("span.spec-k", null, "The idea, in your words"), h("p.spec-v", null, i.body)) : null,   // the example set's placeholder word lists are not his words (Athenaeum hides them too)
         i && i.buildEvidence ? h("div.spec", null, h("span.spec-k", null, "Build check: the record"), h("p.spec-v dim", null, i.buildEvidence)) : null,
         p ? h("div.spec", null, h("span.spec-k", null, "On the bench"), h("p.spec-v", null, `${STAGES[p.stage]} · started ${p.started}${p.next ? " · next: " + p.next : ""}`)) : null,
@@ -173,13 +202,13 @@
       h("div.plate", null,
         h("div.plate-cell", null, h("span.plate-v", null, String(shipped)), h("span.plate-k", null, "Shipped")),
         h("div.plate-cell", null, h("span.plate-v", null, String(inProgress)), h("span.plate-k", null, "In progress")),
-        h("div.plate-cell hot", null, h("span.plate-v", null, String(D.board.length)), h("span.plate-k", null, "Concept — on the wall"))),
+        h("div.plate-cell hot", null, h("span.plate-v", null, String(D.board.length)), h("span.plate-k", null, "Ideas on the wall"))),
       h("div.ruler", { "aria-hidden": "true" },
         h("span.ruler-tick on", null, h("b", null, String(D.board.length)), "Concept"),
         ...STAGES.map((s, ix) => h("span.ruler-tick" + (stageCount(ix) ? " on" : ""), null, h("b", null, String(stageCount(ix))), s))),
-      h("p.plate-note", null, "The count is the design: every sheet on the wall below carries its build state and the check that set it, cited on the sheet. Nothing here is called built until it is — a sheet leaves the wall only when a build actually starts."));
+      h("p.plate-note", null, "Nothing is called built until it is. An idea leaves the wall only when you start its build."));
     paintTable();
-    $("#y-bench").replaceChildren(...(D.projects.length ? D.projects.sort((a, b) => b.stage - a.stage).map(card) : [h("div.bench-clear", null, h("span.bench-stamp", null, "Bench clear"), h("p", null, "Nothing is being built right now — the bench is empty on purpose, not by accident. When a sheet leaves the wall, its build lands here with parts, cost and the one next step."))]));
+    $("#y-bench").replaceChildren(...(D.projects.length ? D.projects.sort((a, b) => b.stage - a.stage).map(card) : [h("div.bench-clear", null, h("span.bench-stamp", null, "Bench clear"), h("p", null, "Nothing on the bench right now. Start a build from the wall and it lands here with its next step, its parts and what they cost."))]));
     if (!D.board.length) {
       $("#y-board").replaceChildren(h("p.empty", null, D.ideas.length ? "Every invention is on the bench." : "No ideas tagged invention in Athenaeum yet."));
     } else {
@@ -216,7 +245,7 @@
         f.title.value = String(handoff.title || "").slice(0, 120);
         f.next.value = String(handoff.text || "").slice(0, 160);
         if (handoff.ideaId) f.dataset.ideaId = String(handoff.ideaId);
-        toast("Routed from Athenaeum — ready to start build");
+        toast("From Athenaeum: ready to start the build");
       }
     }
   } catch (e) { /* sessionStorage optional */ }
@@ -236,12 +265,12 @@
     const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));   // typed text is text, never markup
     function render() {
       const list = rd();
-      sec.innerHTML = `<h2>Stage-Gate Exit Criteria &amp; Bench Failure Log</h2>
-        <p class="stat-s">Before promoting a build from Prototype → Shipped, verify zero console errors, offline resilience, and mobile fit; record dead-end experiments below so lessons persist.</p>
+      sec.innerHTML = `<h2>What didn't work</h2>
+        <p class="stat-s">Write down what failed and what you learned, so the next build starts from there.</p>
         <form class="form" id="yf-pm-form" style="margin-top:8px">
-          <label class="f">Build / Experiment<input name="build" required maxlength="80" placeholder="e.g. Sensor enclosure v1"></label>
-          <label class="f wide">What failed &amp; lesson kept<input name="lesson" required maxlength="180" placeholder="e.g. PLA warped in sun -> switch to ASA/PETG"></label>
-          <button class="btn quiet small" type="submit">Log Lesson</button>
+          <label class="f wide">Which build or try<input name="build" required maxlength="80"></label>
+          <label class="f wide">What failed, and the lesson<input name="lesson" required maxlength="180"></label>
+          <button class="btn quiet small" type="submit">Keep the lesson</button>
         </form>
         <div style="margin-top:8px;display:grid;gap:6px">${list.map((r, i) => `<div class="kv"><span><b>${esc(r.build)}</b> — <span class="stat-s">${esc(r.lesson)}</span></span><button type="button" class="btn quiet small" data-pdel="${i}" aria-label="Delete the lesson on ${esc(r.build)}">×</button></div>`).join("")}</div>`;
       sec.querySelector("#yf-pm-form").onsubmit = (e) => {
@@ -250,7 +279,7 @@
         if (!lesson) return need(f.lesson, "Write what failed and the lesson kept");
         if (n.some((r) => r.build === build && r.lesson === lesson)) return need(f.lesson, "That lesson is already in the log");   // a double tap no longer logs it twice
         n.unshift({ build, lesson, at: day() });
-        wr(n); render(); toast("Bench lesson recorded");
+        wr(n); render(); toast("Lesson kept");
       };
       sec.querySelectorAll("[data-pdel]").forEach((b) => { b.onclick = () => { const n = rd(), k = +b.dataset.pdel, gone = n[k]; n.splice(k, 1); wr(n); render();
         toast("Lesson deleted", 6000, () => { const m = rd(); m.splice(Math.min(k, m.length), 0, gone); wr(m); render(); }); }; });
