@@ -1,0 +1,225 @@
+{
+ "pillar": "hearth",
+ "taken": "2026-12-23T02:17:04Z",
+ "sets": {
+  "before": {
+   "commit": "fd2b484ba89504b609c7ce9a416ffffe1106e458",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-00-whole.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.87,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "summary",
+        318,
+        20,
+        "Photos still wanted (6)"
+       ],
+       [
+        "button.btn.quiet",
+        38,
+        44,
+        "\u00d7"
+       ]
+      ],
+      "wide": 384,
+      "high": 11962
+     }
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png"
+     ],
+     "errors": [],
+     "load_s": 0.9,
+     "audit": {
+      "small": [],
+      "tiny": [
+       [
+        "summary",
+        1082,
+        20,
+        "Photos still wanted (6)"
+       ],
+       [
+        "button.btn.quiet",
+        38,
+        44,
+        "\u00d7"
+       ]
+      ],
+      "wide": 1440,
+      "high": 8422
+     }
+    }
+   ]
+  },
+  "after": {
+   "commit": "80ea5db5d9697be3b7191cd9d33a42b3132cc557",
+   "devices": [
+    {
+     "device": "phone",
+     "shots": [
+      "phone-01-first.png",
+      "phone-02-shelves.png",
+      "phone-03-tools.png",
+      "phone-04-gold-landing.png",
+      "phone-05-marked.png",
+      "phone-06-on-the-house.png",
+      "phone-07-room-open.png"
+     ],
+     "errors": [],
+     "load_s": 0.89,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 384,
+      "high": 8444
+     },
+     "gold_before": {
+      "title": "Paint left side: soffits, roof fascia, window trim, wall",
+      "go": "Mark it done"
+     },
+     "landed": {
+      "top": 382,
+      "title": "2nd-Floor Deck Refurbish",
+      "next": "Paint left side: soffits, roof fascia, window trim, wall",
+      "count": "0 of 8 stages done",
+      "goInView": true
+     },
+     "in_room": {
+      "inDesk": true,
+      "underGold": true,
+      "y": 310
+     },
+     "marked": {
+      "said": "Done: Paint left side. Large deck is 13% of the way now, 7 stages to go.",
+      "toast": null,
+      "card": "1 of 8 stages done"
+     },
+     "gold_after_mark": {
+      "title": "Sand, prime and paint the exposed joists (orange zone, right of door, near house)",
+      "go": "Mark it done"
+     },
+     "undone": {
+      "count": "0 of 8 stages done",
+      "deck": "{}"
+     },
+     "gold_after_undo": {
+      "title": "Paint left side: soffits, roof fascia, window trim, wall",
+      "go": "Mark it done"
+     },
+     "on_house": {
+      "y": 0,
+      "sel": "deck2",
+      "title": "Large deck"
+     },
+     "after_reload": {
+      "deck": "{\"paint-left\":{\"done\":true}}",
+      "gold": "Sand, prime and paint the exposed joists (orange zone, right of door, near house)"
+     },
+     "tab_screens": {
+      "house": 4.4,
+      "phases": 2.3,
+      "inv": 1.5,
+      "upkeep": 1.4,
+      "jobbook_open": 0.7,
+      "ops_in_jobbook": true
+     },
+     "opened_room": {
+      "room": "Living room",
+      "top": 111
+     },
+     "room_screens": 0.9
+    },
+    {
+     "device": "desktop",
+     "shots": [
+      "desktop-01-first.png",
+      "desktop-02-shelves.png",
+      "desktop-03-tools.png",
+      "desktop-04-gold-landing.png",
+      "desktop-05-marked.png",
+      "desktop-06-on-the-house.png",
+      "desktop-07-room-open.png"
+     ],
+     "errors": [],
+     "load_s": 2.97,
+     "audit": {
+      "small": [],
+      "tiny": [],
+      "wide": 1440,
+      "high": 7040
+     },
+     "gold_before": {
+      "title": "Paint left side: soffits, roof fascia, window trim, wall",
+      "go": "Mark it done"
+     },
+     "landed": {
+      "top": 402,
+      "title": "2nd-Floor Deck Refurbish",
+      "next": "Paint left side: soffits, roof fascia, window trim, wall",
+      "count": "0 of 8 stages done",
+      "goInView": true
+     },
+     "in_room": {
+      "inDesk": true,
+      "underGold": true,
+      "y": 466
+     },
+     "marked": {
+      "said": "Done: Paint left side. Large deck is 13% of the way now, 7 stages to go.",
+      "toast": null,
+      "card": "1 of 8 stages done"
+     },
+     "gold_after_mark": {
+      "title": "Sand, prime and paint the exposed joists (orange zone, right of door, near house)",
+      "go": "Mark it done"
+     },
+     "undone": {
+      "count": "0 of 8 stages done",
+      "deck": "{}"
+     },
+     "gold_after_undo": {
+      "title": "Paint left side: soffits, roof fascia, window trim, wall",
+      "go": "Mark it done"
+     },
+     "on_house": {
+      "y": 0,
+      "sel": "deck2",
+      "title": "Large deck"
+     },
+     "after_reload": {
+      "deck": "{\"paint-left\":{\"done\":true}}",
+      "gold": "Sand, prime and paint the exposed joists (orange zone, right of door, near house)"
+     },
+     "tab_screens": {
+      "house": 3,
+      "phases": 1.9,
+      "inv": 0.9,
+      "upkeep": 0.8,
+      "jobbook_open": 0.7,
+      "ops_in_jobbook": true
+     },
+     "opened_room": {
+      "room": "Living room",
+      "top": 111
+     },
+     "room_screens": 1.5
+    }
+   ]
+  }
+ }
+}
