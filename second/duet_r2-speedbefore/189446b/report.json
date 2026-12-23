@@ -1,0 +1,2204 @@
+{
+ "taken": "2026-12-23T01:46:05Z",
+ "pillars": {
+  "odyssey": {
+   "load_s": 0.51,
+   "first": {
+    "url": "/pillars/odyssey/",
+    "y": 0,
+    "pageScreens": 4.9,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Trips you've taken",
+     "A photo from each trip",
+     "Close to home",
+     "Before you go"
+    ],
+    "tabs": [
+     "Home base",
+     "Trip files",
+     "Regular routes",
+     "Atlas",
+     "File a new trip",
+     "Travel world",
+     "Away mode",
+     "Entering Mexico by ai\u2026",
+     "10 California State P\u2026",
+     "Entering Europe and t\u2026",
+     "Weekends from the top\u2026",
+     "National parks in 2027",
+     "Parks you have been to",
+     "More landmarks to nam\u2026",
+     "Philippines",
+     "Philippines entry rul\u2026",
+     "Places, in brief"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 572,
+    "img_kb": 484,
+    "all_kb": 1188,
+    "long_ms": 2951,
+    "longest_ms": 209
+   },
+   "gold": "Open this trip",
+   "goldTitle": "Manila & El Nido \u2014 Philippines",
+   "land": {
+    "url": "/pillars/odyssey/",
+    "y": 4400,
+    "pageScreens": 14.2,
+    "cover": 99,
+    "topEl": "span.ix-m \"Aug 4 \u2013 Sep 30, 2015 \u00b7 58\u00a0days \u00b7 20\u00a0stops \u00b7 20\u00a0pho\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Trips you've taken",
+     "A photo from each trip",
+     "Close to home",
+     "Before you go"
+    ],
+    "tabs": [
+     "Home base",
+     "Trip files",
+     "Regular routes",
+     "Atlas",
+     "File a new trip",
+     "Travel world",
+     "Away mode",
+     "Entering Mexico by ai\u2026",
+     "10 California State P\u2026",
+     "Entering Europe and t\u2026",
+     "Weekends from the top\u2026",
+     "National parks in 2027",
+     "Parks you have been to",
+     "More landmarks to nam\u2026",
+     "Philippines",
+     "Philippines entry rul\u2026",
+     "Places, in brief"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ],
+     [
+      "span.jr-place",
+      10.5
+     ],
+     [
+      "span.jr-when",
+      12
+     ],
+     [
+      "span.jr-count",
+      11
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "athenaeum": {
+   "load_s": 0.49,
+   "first": {
+    "url": "/pillars/athenaeum/",
+    "y": 0,
+    "pageScreens": 4.6,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Where your thinking moved last",
+     "Worth another look",
+     "Kept around this time of year",
+     "Ideas kept whole",
+     "Cause and consequence",
+     "Ideas you've built or started"
+    ],
+    "tabs": [],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 868,
+    "img_kb": 135,
+    "all_kb": 1275,
+    "long_ms": 3209,
+    "longest_ms": 245
+   },
+   "gold": "Open this idea",
+   "goldTitle": "The intelligence-building interactive story engine",
+   "land": {
+    "url": "/pillars/athenaeum/#idea/imp20261113-15",
+    "y": 0,
+    "pageScreens": 1,
+    "cover": 108,
+    "topEl": "button.ath-chip.c \"Worldview9\"",
+    "fieldsInView": 1,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Where your thinking moved last",
+     "Worth another look",
+     "Kept around this time of year",
+     "Ideas kept whole",
+     "Cause and consequence",
+     "Ideas you've built or started"
+    ],
+    "tabs": [
+     "Sky",
+     "Threads",
+     "Library",
+     "Chronicle",
+     "Index",
+     "Shelf"
+    ],
+    "small": [],
+    "tiny": [
+     [
+      "button.ath-label",
+      120,
+      25,
+      "Titan Reliquary"
+     ],
+     [
+      "button.ath-year",
+      70,
+      20,
+      "1200 BCE"
+     ],
+     [
+      "button.ath-res",
+      132,
+      36,
+      "3 worth revisiting"
+     ],
+     [
+      "button.ath-play",
+      38,
+      38,
+      "Replay how the sky forme"
+     ],
+     [
+      "button.ath-grab",
+      382,
+      26,
+      "Make this panel taller o"
+     ],
+     [
+      "button.ath-x",
+      36,
+      36,
+      "Close"
+     ]
+    ]
+   },
+   "errors": []
+  },
+  "hearth": {
+   "load_s": 0.83,
+   "first": {
+    "url": "/pillars/hearth/",
+    "y": 0,
+    "pageScreens": 14.4,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Rooms with work going",
+     "Inside the house",
+     "Around the house, coming up",
+     "Every room",
+     "Photos still to take",
+     "The house's tools"
+    ],
+    "tabs": [
+     "House",
+     "Renovations",
+     "Inventory",
+     "Upkeep"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 1447,
+    "img_kb": 1818,
+    "all_kb": 3485,
+    "long_ms": 2021,
+    "longest_ms": 185
+   },
+   "gold": "Open the job book",
+   "goldTitle": "Paint left side: soffits, roof fascia, window trim, wall",
+   "land": {
+    "url": "/pillars/hearth/#t-phases",
+    "y": 4974,
+    "pageScreens": 40.4,
+    "cover": 99,
+    "topEl": "summary \"SupplementThe deck job bookstages, materials and p\"",
+    "fieldsInView": 5,
+    "fieldsUnderBar": [
+     "input"
+    ],
+    "spill": [
+     [
+      "input",
+      "date",
+      167,
+      "over button.btn"
+     ]
+    ],
+    "squeeze": [
+     [
+      "b",
+      92,
+      "4x6 Railing Posts (P1\u2013P5)"
+     ]
+    ],
+    "words": [
+     [
+      "Gemini",
+      5
+     ],
+     [
+      "task id",
+      5
+     ],
+     [
+      "Claude",
+      1
+     ]
+    ],
+    "shelves": [
+     "Rooms with work going",
+     "Inside the house",
+     "Around the house, coming up",
+     "Every room",
+     "Photos still to take",
+     "The house's tools"
+    ],
+    "tabs": [
+     "House",
+     "Renovations",
+     "Inventory",
+     "Upkeep"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": [
+     [
+      "summary",
+      318,
+      24,
+      "Done-work log"
+     ],
+     [
+      "input",
+      24,
+      24,
+      ""
+     ]
+    ]
+   },
+   "errors": []
+  },
+  "kairos": {
+   "load_s": 0.28,
+   "first": {
+    "url": "/pillars/kairos/",
+    "y": 0,
+    "pageScreens": 5.6,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Worth knowing",
+     "The clock's tools"
+    ],
+    "tabs": [
+     "Now & Focus",
+     "Collisions & Risk",
+     "Week",
+     "Every Deadline",
+     "Add Event"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 346,
+    "img_kb": 125,
+    "all_kb": 594,
+    "long_ms": 2447,
+    "longest_ms": 208
+   },
+   "gold": "See every deadline",
+   "goldTitle": "Christmas Day",
+   "land": {
+    "url": "/pillars/kairos/#t-due",
+    "y": 11064,
+    "pageScreens": 26.7,
+    "cover": 97,
+    "topEl": "small.trail-src \"California Department of Motor Vehicles\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [
+     [
+      "b.trail-title",
+      77,
+      "Kern County Supplemental Tax 1st Install"
+     ],
+     [
+      "small.trail-src",
+      77,
+      "Kern County Treasurer-Tax Collector"
+     ],
+     [
+      "small.trail-pen",
+      77,
+      "Penalty: 10% delinquency penalty added i"
+     ],
+     [
+      "a",
+      74,
+      "Kern County Treasurer-Tax Collector"
+     ]
+    ],
+    "words": [],
+    "shelves": [
+     "Worth knowing",
+     "The clock's tools"
+    ],
+    "tabs": [
+     "Now & Focus",
+     "Collisions & Risk",
+     "Week",
+     "Every Deadline",
+     "Add Event"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "games": {
+   "load_s": 0.33,
+   "first": {
+    "url": "/pillars/games/",
+    "y": 0,
+    "pageScreens": 25,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "Gemini",
+      1
+     ],
+     [
+      "task id",
+      1
+     ],
+     [
+      "he/his",
+      31
+     ]
+    ],
+    "shelves": [
+     "On right now",
+     "In your own words",
+     "The whole library",
+     "The arcade"
+    ],
+    "tabs": [],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 290,
+    "img_kb": 84,
+    "all_kb": 506,
+    "long_ms": 2453,
+    "longest_ms": 205
+   },
+   "gold": "Open its journal",
+   "goldTitle": "Anno 117 \u2014 the Albion campaign",
+   "land": {
+    "url": "/pillars/games/#game=anno117",
+    "y": 0,
+    "pageScreens": 25,
+    "cover": 52,
+    "topEl": "h2#gd-title \"Anno 117: Pax Romana\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "Gemini",
+      1
+     ],
+     [
+      "task id",
+      1
+     ],
+     [
+      "he/his",
+      35
+     ]
+    ],
+    "shelves": [
+     "On right now",
+     "In your own words",
+     "The whole library",
+     "The arcade"
+    ],
+    "tabs": [],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ],
+     [
+      "p.gd-kicker",
+      11.68
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "piano": {
+   "load_s": 0.42,
+   "first": {
+    "url": "/pillars/piano/",
+    "y": 0,
+    "pageScreens": 3.7,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Tonight on the stand",
+     "The tempo ladder",
+     "The whole book",
+     "The studio"
+    ],
+    "tabs": [
+     "Keys",
+     "Harmonic Studio",
+     "BPM Rung Ladder",
+     "Ear & Interval Trainer",
+     "Chord Library",
+     "40 Bossa Standards",
+     "Practice Log",
+     "Yamaha P-145BT WebMID\u2026",
+     "Connecting a digital\u2026",
+     "Songs entering the US\u2026",
+     "Published key of each\u2026",
+     "Bossa nova ladder",
+     "Follow along",
+     "Where to buy the music"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 415,
+    "img_kb": 129,
+    "all_kb": 678,
+    "long_ms": 2506,
+    "longest_ms": 178
+   },
+   "gold": "Play it on the piano",
+   "goldTitle": "Este Seu Olhar",
+   "land": {
+    "url": "/pillars/piano/",
+    "y": 0,
+    "pageScreens": 3.7,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Tonight on the stand",
+     "The tempo ladder",
+     "The whole book",
+     "The studio"
+    ],
+    "tabs": [
+     "Keys",
+     "Harmonic Studio",
+     "BPM Rung Ladder",
+     "Ear & Interval Trainer",
+     "Chord Library",
+     "40 Bossa Standards",
+     "Practice Log",
+     "Yamaha P-145BT WebMID\u2026",
+     "Connecting a digital\u2026",
+     "Songs entering the US\u2026",
+     "Published key of each\u2026",
+     "Bossa nova ladder",
+     "Follow along",
+     "Where to buy the music"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "garage": {
+   "load_s": 0.93,
+   "first": {
+    "url": "/pillars/garage/",
+    "y": 0,
+    "pageScreens": 6.1,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "the owner",
+      2
+     ]
+    ],
+    "shelves": [
+     "Worth knowing",
+     "The garage"
+    ],
+    "tabs": [
+     "Bay",
+     "Odometer & economy",
+     "Trip cost",
+     "Factory Recalls & Win\u2026",
+     "Maintenance (Severe M\u2026",
+     "Log a service",
+     "Fuel Log (Optional Mo\u2026",
+     "CA DMV, Insurance & W\u2026",
+     "Resale dossier",
+     "Tires and chains for\u2026",
+     "Car seats",
+     "Riding in California",
+     "Sorento Hybrid",
+     "Cold weather and wint\u2026",
+     "Fluids and capacities",
+     "Warning & Indicator L\u2026",
+     "Mileage baseline and\u2026",
+     "From the owner's manu\u2026",
+     "Service bulletins",
+     "Tires and chain contr\u2026",
+     "What California charg\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 1375,
+    "img_kb": 95,
+    "all_kb": 1817,
+    "long_ms": 4430,
+    "longest_ms": 3123
+   },
+   "gold": "Log a service",
+   "goldTitle": "Log the last service you did",
+   "land": {
+    "url": "/pillars/garage/",
+    "y": 2388,
+    "pageScreens": 5.5,
+    "cover": 172,
+    "topEl": "main#app \"The road ahead\u2014Set the odometer18Services never lo\"",
+    "fieldsInView": 5,
+    "fieldsUnderBar": [
+     "input.pk-cp-range"
+    ],
+    "spill": [
+     [
+      "input",
+      "date",
+      167,
+      "over label.f"
+     ]
+    ],
+    "squeeze": [],
+    "words": [
+     [
+      "the owner",
+      2
+     ]
+    ],
+    "shelves": [
+     "Worth knowing",
+     "The garage"
+    ],
+    "tabs": [
+     "Bay",
+     "Odometer & economy",
+     "Trip cost",
+     "Factory Recalls & Win\u2026",
+     "Maintenance (Severe M\u2026",
+     "Log a service",
+     "Fuel Log (Optional Mo\u2026",
+     "CA DMV, Insurance & W\u2026",
+     "Resale dossier",
+     "Tires and chains for\u2026",
+     "Car seats",
+     "Riding in California",
+     "Sorento Hybrid",
+     "Cold weather and wint\u2026",
+     "Fluids and capacities",
+     "Warning & Indicator L\u2026",
+     "Mileage baseline and\u2026",
+     "From the owner's manu\u2026",
+     "Service bulletins",
+     "Tires and chain contr\u2026",
+     "What California charg\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "records": {
+   "load_s": 0.27,
+   "first": {
+    "url": "/pillars/records/",
+    "y": 0,
+    "pageScreens": 3.5,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Worth knowing",
+     "The archive"
+    ],
+    "tabs": [
+     "Action Docket",
+     "Year ahead",
+     "Deadline templates &\u2026",
+     "Vault Index",
+     "New Entry",
+     "Register",
+     "Kern County property\u2026",
+     "Smog check and regist\u2026",
+     "REAL ID and Californi\u2026",
+     "Social Security card\u2026",
+     "Kern County Recorder",
+     "Kern County property\u2026",
+     "Passport renewal rules",
+     "Moving from Texas to\u2026",
+     "California DMV renewa\u2026",
+     "Tax forms on their wa\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 402,
+    "img_kb": 76,
+    "all_kb": 599,
+    "long_ms": 2040,
+    "longest_ms": 181
+   },
+   "gold": "File a paper",
+   "goldTitle": "File the first paper",
+   "land": {
+    "url": "/pillars/records/",
+    "y": 1869,
+    "pageScreens": 4,
+    "cover": 99,
+    "topEl": "input \"\"",
+    "fieldsInView": 9,
+    "fieldsUnderBar": [
+     "input"
+    ],
+    "spill": [
+     [
+      "input",
+      "date",
+      167,
+      "past form#r-form.form.pk-hit"
+     ]
+    ],
+    "squeeze": [],
+    "words": [
+     [
+      "task id",
+      1
+     ]
+    ],
+    "shelves": [
+     "Worth knowing",
+     "The archive"
+    ],
+    "tabs": [
+     "Action Docket",
+     "Year ahead",
+     "Deadline templates &\u2026",
+     "Vault Index",
+     "New Entry",
+     "Register",
+     "Kern County property\u2026",
+     "Smog check and regist\u2026",
+     "REAL ID and Californi\u2026",
+     "Social Security card\u2026",
+     "Kern County Recorder",
+     "Kern County property\u2026",
+     "Passport renewal rules",
+     "Moving from Texas to\u2026",
+     "California DMV renewa\u2026",
+     "Tax forms on their wa\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "hermes": {
+   "load_s": 0.23,
+   "first": {
+    "url": "/pillars/hermes/",
+    "y": 0,
+    "pageScreens": 4.8,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Scams going round",
+     "The post room"
+    ],
+    "tabs": [
+     "Board",
+     "Add & Classifier",
+     "Search & Lanes",
+     "Phishing Lures",
+     "Done & Sylade"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 349,
+    "img_kb": 116,
+    "all_kb": 587,
+    "long_ms": 2259,
+    "longest_ms": 167
+   },
+   "gold": "Log an item",
+   "goldTitle": "Nothing open on the board",
+   "land": {
+    "url": "/pillars/hermes/#t-add",
+    "y": 1670,
+    "pageScreens": 3.9,
+    "cover": 173,
+    "topEl": "main#app \"Post Defense \u00b7 Homoglyph & Brand-Spoof ExamplesExa\"",
+    "fieldsInView": 6,
+    "fieldsUnderBar": [],
+    "spill": [
+     [
+      "input",
+      "date",
+      167,
+      "past form#m-form.form.pk-hit"
+     ]
+    ],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Scams going round",
+     "The post room"
+    ],
+    "tabs": [
+     "Board",
+     "Add & Classifier",
+     "Search & Lanes",
+     "Phishing Lures",
+     "Done & Sylade"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "apollo": {
+   "load_s": 0.25,
+   "first": {
+    "url": "/pillars/apollo/",
+    "y": 0,
+    "pageScreens": 5.7,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [
+     [
+      "input",
+      "date",
+      167,
+      "over label.f"
+     ]
+    ],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "This week",
+     "In the temple"
+    ],
+    "tabs": [
+     "Today & Radar",
+     "Review & Trends",
+     "Foods & 40 Labs",
+     "History & Goals"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 474,
+    "img_kb": 83,
+    "all_kb": 675,
+    "long_ms": 2052,
+    "longest_ms": 183
+   },
+   "gold": "Log today",
+   "goldTitle": "Log today's line",
+   "land": {
+    "url": "/pillars/apollo/",
+    "y": 3251,
+    "pageScreens": 5.7,
+    "cover": 99,
+    "topEl": "button#aq-steps.btn.quiet \"+2,000 Steps\"",
+    "fieldsInView": 10,
+    "fieldsUnderBar": [],
+    "spill": [
+     [
+      "input",
+      "date",
+      167,
+      "over label.f"
+     ]
+    ],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "This week",
+     "In the temple"
+    ],
+    "tabs": [
+     "Today & Radar",
+     "Review & Trends",
+     "Foods & 40 Labs",
+     "History & Goals"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "selling": {
+   "load_s": 0.32,
+   "first": {
+    "url": "/pillars/selling/",
+    "y": 0,
+    "pageScreens": 5.4,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "In the pipeline",
+     "The packing room"
+    ],
+    "tabs": [
+     "$20,000 Payoff",
+     "Pipeline Totals",
+     "Predicted vs Actual D\u2026",
+     "7-Day Stale Relist Ra\u2026",
+     "Stage an Item",
+     "FB Marketplace \"Shipp\u2026",
+     "Batch Net Summary",
+     "Shipping Supplies Low\u2026",
+     "Pipeline, staged to c\u2026",
+     "Inventory Pipeline",
+     "When an occasional se\u2026",
+     "Grading fees",
+     "Mailing coins",
+     "Selling bullion back",
+     "California sales tax\u2026",
+     "2026 shipping and sel\u2026",
+     "EBay's 2026 final val\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 370,
+    "img_kb": 70,
+    "all_kb": 568,
+    "long_ms": 2071,
+    "longest_ms": 171
+   },
+   "gold": "Write the listing text",
+   "goldTitle": "Before listing 17.3\" laptops",
+   "land": {
+    "url": "/pillars/selling/",
+    "y": 1618,
+    "pageScreens": 3.5,
+    "cover": 193,
+    "topEl": "main#app \"Payout Waterfall \u00b7 Nov 2026 Fee Comparison (Exampl\"",
+    "fieldsInView": 3,
+    "fieldsUnderBar": [
+     "input.pk-cp-range"
+    ],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "In the pipeline",
+     "The packing room"
+    ],
+    "tabs": [
+     "$20,000 Payoff",
+     "Pipeline Totals",
+     "Predicted vs Actual D\u2026",
+     "7-Day Stale Relist Ra\u2026",
+     "Stage an Item",
+     "FB Marketplace \"Shipp\u2026",
+     "Batch Net Summary",
+     "Shipping Supplies Low\u2026",
+     "Pipeline, staged to c\u2026",
+     "Inventory Pipeline",
+     "When an occasional se\u2026",
+     "Grading fees",
+     "Mailing coins",
+     "Selling bullion back",
+     "California sales tax\u2026",
+     "2026 shipping and sel\u2026",
+     "EBay's 2026 final val\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "polis": {
+   "load_s": 0.22,
+   "first": {
+    "url": "/pillars/polis/",
+    "y": 0,
+    "pageScreens": 6.8,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "On the scales",
+     "Worth knowing",
+     "The forum"
+    ],
+    "tabs": [
+     "Ordinances & Protections",
+     "Kern County Rules",
+     "Ballot & Policy Notes",
+     "Civic Directory"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 270,
+    "img_kb": 60,
+    "all_kb": 447,
+    "long_ms": 2065,
+    "longest_ms": 171
+   },
+   "gold": "See its history",
+   "goldTitle": "Kern County Property Tax Installment Check",
+   "land": {
+    "url": "/pillars/polis/chronology/",
+    "y": 0,
+    "pageScreens": 2.3,
+    "cover": 0,
+    "topEl": "main \"Polis \u00b7 civic evidence readerThe record of a measu\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [],
+    "tabs": [],
+    "small": [
+     [
+      "p.eyebrow",
+      12
+     ]
+    ],
+    "tiny": [
+     [
+      "a",
+      115,
+      19,
+      "Return to Polis"
+     ],
+     [
+      "input#inactive",
+      20,
+      20,
+      ""
+     ]
+    ]
+   },
+   "errors": [
+    "Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+   ]
+  },
+  "argus": {
+   "load_s": 0.19,
+   "first": {
+    "url": "/pillars/argus/",
+    "y": 0,
+    "pageScreens": 4.4,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "file format",
+      1
+     ]
+    ],
+    "shelves": [
+     "Worth knowing",
+     "The lens room"
+    ],
+    "tabs": [
+     "Album & Clusters",
+     "Corpus Binder",
+     "Ingest & Scrub",
+     "EXIF Forensics",
+     "Coin 20-Rule QC",
+     "Hearth Compare"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 328,
+    "img_kb": 98,
+    "all_kb": 548,
+    "long_ms": 2088,
+    "longest_ms": 184
+   },
+   "gold": "Add photos",
+   "goldTitle": "Add your first photos",
+   "land": {
+    "url": "/pillars/argus/#t-add",
+    "y": 1685,
+    "pageScreens": 3.8,
+    "cover": 174,
+    "topEl": "main#app \"Optical Forensics \u00b7 Split-Curtain & 64-Bit dHash D\"",
+    "fieldsInView": 5,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "file format",
+      1
+     ]
+    ],
+    "shelves": [
+     "Worth knowing",
+     "The lens room"
+    ],
+    "tabs": [
+     "Album & Clusters",
+     "Corpus Binder",
+     "Ingest & Scrub",
+     "EXIF Forensics",
+     "Coin 20-Rule QC",
+     "Hearth Compare"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "bastion": {
+   "load_s": 0.33,
+   "first": {
+    "url": "/pillars/bastion/",
+    "y": 0,
+    "pageScreens": 5.1,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Worth knowing",
+     "The gear room"
+    ],
+    "tabs": [
+     "Local Risk Profile (C\u2026",
+     "Inventory & 25 lb Go-\u2026",
+     "Add an item",
+     "Paste-import a list",
+     "Readiness at a glance",
+     "Scenario checklists \u00b7\u2026",
+     "NWS alert types",
+     "Generator safety",
+     "Pets in an evacuation",
+     "Storing and treating\u2026",
+     "Closures on the ways\u2026",
+     "Evacuation zones for\u2026",
+     "Storing generator fuel",
+     "Kit for four, item by\u2026",
+     "Official checklists,\u2026",
+     "Every official alert\u2026",
+     "Defensible space",
+     "NOAA Weather Radio &\u2026",
+     "Every way out"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 374,
+    "img_kb": 145,
+    "all_kb": 659,
+    "long_ms": 2198,
+    "longest_ms": 178
+   },
+   "gold": "Add an item",
+   "goldTitle": "Start with what is in the go-bag",
+   "land": {
+    "url": "/pillars/bastion/",
+    "y": 1976,
+    "pageScreens": 4.1,
+    "cover": 189,
+    "topEl": "main#app \"Mountain Readiness Planner \u00b7 Scenario & Corridor P\"",
+    "fieldsInView": 6,
+    "fieldsUnderBar": [
+     "input.pk-cp-range"
+    ],
+    "spill": [
+     [
+      "input",
+      "date",
+      167,
+      "over button.btn"
+     ]
+    ],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Worth knowing",
+     "The gear room"
+    ],
+    "tabs": [
+     "Local Risk Profile (C\u2026",
+     "Inventory & 25 lb Go-\u2026",
+     "Add an item",
+     "Paste-import a list",
+     "Readiness at a glance",
+     "Scenario checklists \u00b7\u2026",
+     "NWS alert types",
+     "Generator safety",
+     "Pets in an evacuation",
+     "Storing and treating\u2026",
+     "Closures on the ways\u2026",
+     "Evacuation zones for\u2026",
+     "Storing generator fuel",
+     "Kit for four, item by\u2026",
+     "Official checklists,\u2026",
+     "Every official alert\u2026",
+     "Defensible space",
+     "NOAA Weather Radio &\u2026",
+     "Every way out"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "atlas": {
+   "load_s": 0.23,
+   "first": {
+    "url": "/pillars/atlas/",
+    "y": 0,
+    "pageScreens": 3.4,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Worth knowing",
+     "The mill"
+    ],
+    "tabs": [
+     "Next pay",
+     "Pay track",
+     "Pay schedule",
+     "Pay stubs",
+     "Time off",
+     "Work dates",
+     "What the other pillar\u2026",
+     "California SDI and Pa\u2026",
+     "2027 401(k), 403(b) a\u2026",
+     "California unemployme\u2026",
+     "2027 withholding numb\u2026",
+     "Payroll numbers for 2\u2026",
+     "California pay rules\u2026",
+     "Employee's 2027 tax c\u2026",
+     "Federal Reserve bank\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 300,
+    "img_kb": 156,
+    "all_kb": 570,
+    "long_ms": 2073,
+    "longest_ms": 187
+   },
+   "gold": "Set the schedule",
+   "goldTitle": "Set the pay schedule",
+   "land": {
+    "url": "/pillars/atlas/",
+    "y": 1765,
+    "pageScreens": 3.6,
+    "cover": 111,
+    "topEl": "main#app \"Compensation & PTO \u00b7 26-Cycle Accrual vs Cap Ceili\"",
+    "fieldsInView": 8,
+    "fieldsUnderBar": [
+     "input.pk-cp-range"
+    ],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Worth knowing",
+     "The mill"
+    ],
+    "tabs": [
+     "Next pay",
+     "Pay track",
+     "Pay schedule",
+     "Pay stubs",
+     "Time off",
+     "Work dates",
+     "What the other pillar\u2026",
+     "California SDI and Pa\u2026",
+     "2027 401(k), 403(b) a\u2026",
+     "California unemployme\u2026",
+     "2027 withholding numb\u2026",
+     "Payroll numbers for 2\u2026",
+     "California pay rules\u2026",
+     "Employee's 2027 tax c\u2026",
+     "Federal Reserve bank\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "aegis": {
+   "load_s": 0.23,
+   "first": {
+    "url": "/pillars/aegis/",
+    "y": 0,
+    "pageScreens": 3.6,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Worth knowing",
+     "The bridge"
+    ],
+    "tabs": [
+     "Cover",
+     "Year's cover",
+     "Policies",
+     "Claims",
+     "Warranties",
+     "What the other pillar\u2026",
+     "Covered California 20\u2026",
+     "Life insurance in Cal\u2026",
+     "Umbrella insurance in\u2026",
+     "Homeowners insurance,\u2026",
+     "California auto insur\u2026",
+     "California FAIR Plan",
+     "Earthquake insurance\u2026",
+     "Warranty law",
+     "After a car accident\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 340,
+    "img_kb": 107,
+    "all_kb": 561,
+    "long_ms": 1974,
+    "longest_ms": 197
+   },
+   "gold": "Add a policy",
+   "goldTitle": "Add your first policy",
+   "land": {
+    "url": "/pillars/aegis/",
+    "y": 1813,
+    "pageScreens": 3.9,
+    "cover": 99,
+    "topEl": "h2 \"Policies\"",
+    "fieldsInView": 13,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Worth knowing",
+     "The bridge"
+    ],
+    "tabs": [
+     "Cover",
+     "Year's cover",
+     "Policies",
+     "Claims",
+     "Warranties",
+     "What the other pillar\u2026",
+     "Covered California 20\u2026",
+     "Life insurance in Cal\u2026",
+     "Umbrella insurance in\u2026",
+     "Homeowners insurance,\u2026",
+     "California auto insur\u2026",
+     "California FAIR Plan",
+     "Earthquake insurance\u2026",
+     "Warranty law",
+     "After a car accident\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": [
+     [
+      "input",
+      24,
+      20,
+      ""
+     ]
+    ]
+   },
+   "errors": []
+  },
+  "foundry": {
+   "load_s": 0.24,
+   "first": {
+    "url": "/pillars/foundry/",
+    "y": 0,
+    "pageScreens": 4.4,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "Claude",
+      1
+     ]
+    ],
+    "shelves": [
+     "The wall",
+     "Worth knowing"
+    ],
+    "tabs": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07",
+     "08",
+     "09",
+     "10",
+     "11",
+     "Honest count",
+     "On the bench",
+     "Wall",
+     "Start from scratch",
+     "Stage-Gate Exit Crite\u2026",
+     "For each of the 11 in\u2026",
+     "Price and stock today\u2026",
+     "US provisional patent\u2026",
+     "What it takes to sell\u2026",
+     "Power budget for each\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 394,
+    "img_kb": 123,
+    "all_kb": 641,
+    "long_ms": 2717,
+    "longest_ms": 178
+   },
+   "gold": "Start the build",
+   "goldTitle": "Modular self-expanding conveyor system on trailers",
+   "land": {
+    "url": "/pillars/foundry/",
+    "y": 0,
+    "pageScreens": 4.7,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "Claude",
+      1
+     ]
+    ],
+    "shelves": [
+     "On the bench",
+     "The wall",
+     "Worth knowing"
+    ],
+    "tabs": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07",
+     "08",
+     "09",
+     "10",
+     "11",
+     "Honest count",
+     "On the bench",
+     "Wall",
+     "Start from scratch",
+     "Stage-Gate Exit Crite\u2026",
+     "For each of the 11 in\u2026",
+     "Price and stock today\u2026",
+     "US provisional patent\u2026",
+     "What it takes to sell\u2026",
+     "Power budget for each\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": [
+     [
+      "button",
+      64,
+      36,
+      "Undo"
+     ]
+    ]
+   },
+   "errors": []
+  },
+  "observatory": {
+   "load_s": 0.31,
+   "first": {
+    "url": "/pillars/observatory/",
+    "y": 0,
+    "pageScreens": 3.7,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [
+     [
+      "input",
+      "date",
+      167,
+      "past form#ob-pred-form.form"
+     ]
+    ],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Your subjects",
+     "The observatory"
+    ],
+    "tabs": [
+     "Dome \u00b7 Canon",
+     "Subjects \u00b7 Canon read\u2026",
+     "Live Sky \u00b7 Signals",
+     "Dome at a glance",
+     "Observations",
+     "Five official account\u2026",
+     "Each subject's schedu\u2026",
+     "40 terms across the 8\u2026",
+     "15 developments of th\u2026",
+     "Each feed's terms",
+     "Official feeds for ev\u2026",
+     "Official data endpoin\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 390,
+    "img_kb": 127,
+    "all_kb": 634,
+    "long_ms": 2267,
+    "longest_ms": 186
+   },
+   "gold": "Scan now",
+   "goldTitle": "Scan the sky for headlines",
+   "land": {
+    "url": "/pillars/observatory/",
+    "y": 0,
+    "pageScreens": 4,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [
+     [
+      "input",
+      "date",
+      167,
+      "past form#ob-pred-form.form"
+     ]
+    ],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Newest headlines",
+     "Your subjects",
+     "The observatory"
+    ],
+    "tabs": [
+     "Dome \u00b7 Canon",
+     "Subjects \u00b7 Canon read\u2026",
+     "Live Sky \u00b7 Signals",
+     "Dome at a glance",
+     "Observations",
+     "Five official account\u2026",
+     "Each subject's schedu\u2026",
+     "40 terms across the 8\u2026",
+     "15 developments of th\u2026",
+     "Each feed's terms",
+     "Official feeds for ev\u2026",
+     "Official data endpoin\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "aether": {
+   "load_s": 0.46,
+   "first": {
+    "url": "/pillars/aether/",
+    "y": 0,
+    "pageScreens": 8.7,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "Gemini",
+      1
+     ],
+     [
+      "task id",
+      1
+     ],
+     [
+      "Claude",
+      1
+     ]
+    ],
+    "shelves": [
+     "The passes",
+     "The field lab"
+    ],
+    "tabs": [
+     "Solar & Autonomy",
+     "Pass & Telemetry",
+     "PSPS Outage Log"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 364,
+    "img_kb": 67,
+    "all_kb": 554,
+    "long_ms": 2560,
+    "longest_ms": 198
+   },
+   "gold": "Log a pass",
+   "goldTitle": "Log the passes before you drive",
+   "land": {
+    "url": "/pillars/aether/#pass",
+    "y": 4547,
+    "pageScreens": 10.2,
+    "cover": 97,
+    "topEl": "div.kv \"SWPC aurora (OVATION)30-minute aurora probability \"",
+    "fieldsInView": 4,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "Gemini",
+      1
+     ],
+     [
+      "task id",
+      2
+     ],
+     [
+      "Claude",
+      1
+     ]
+    ],
+    "shelves": [
+     "The passes",
+     "The field lab"
+    ],
+    "tabs": [
+     "Solar & Autonomy",
+     "Pass & Telemetry",
+     "PSPS Outage Log"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": [
+     [
+      "a.stat-s",
+      71,
+      18,
+      "endpoint \u2197"
+     ],
+     [
+      "button.chip.on",
+      37,
+      28,
+      "All"
+     ],
+     [
+      "button.chip",
+      51,
+      28,
+      "NWS"
+     ]
+    ]
+   },
+   "errors": []
+  },
+  "quartermaster": {
+   "load_s": 0.22,
+   "first": {
+    "url": "/pillars/quartermaster/",
+    "y": 0,
+    "pageScreens": 6.2,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The corridors",
+     "The office"
+    ],
+    "tabs": [
+     "Valley Run Bundler",
+     "Drive vs. Ship Math",
+     "Par-Level Stock",
+     "Cross-Pillar Intake"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 389,
+    "img_kb": 107,
+    "all_kb": 610,
+    "long_ms": 1772,
+    "longest_ms": 177
+   },
+   "gold": "Queue a stop",
+   "goldTitle": "Queue the next thing you need from the valley",
+   "land": {
+    "url": "/pillars/quartermaster/",
+    "y": 1977,
+    "pageScreens": 6.2,
+    "cover": 97,
+    "topEl": "div#qm-kpis.qm-kpis \"Open Pickup Stops0\n      Below-Par Stock0\n      Bu\"",
+    "fieldsInView": 4,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The corridors",
+     "The office"
+    ],
+    "tabs": [
+     "Valley Run Bundler",
+     "Drive vs. Ship Math",
+     "Par-Level Stock",
+     "Cross-Pillar Intake"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "icarus": {
+   "load_s": 0.25,
+   "first": {
+    "url": "/pillars/icarus/",
+    "y": 0,
+    "pageScreens": 5.2,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Worth knowing",
+     "The journal"
+    ],
+    "tabs": [
+     "Summary",
+     "Log Trade",
+     "Rules & Cost",
+     "Risk of Ruin",
+     "Ledger & NYSE"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 318,
+    "img_kb": 74,
+    "all_kb": 510,
+    "long_ms": 2373,
+    "longest_ms": 183
+   },
+   "gold": "Set the bankroll",
+   "goldTitle": "Set the bankroll you trade from",
+   "land": {
+    "url": "/pillars/icarus/#t-rules",
+    "y": 1766,
+    "pageScreens": 5.1,
+    "cover": 53,
+    "topEl": "div.pk-cp-row \"Example Reward R:2.2R\"",
+    "fieldsInView": 1,
+    "fieldsUnderBar": [
+     "input.pk-cp-range"
+    ],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Worth knowing",
+     "The journal"
+    ],
+    "tabs": [
+     "Summary",
+     "Log Trade",
+     "Rules & Cost",
+     "Risk of Ruin",
+     "Ledger & NYSE"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  },
+  "forge": {
+   "load_s": 0.23,
+   "first": {
+    "url": "/pillars/forge/",
+    "y": 0,
+    "pageScreens": 4.6,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [
+     [
+      "small",
+      78,
+      "Gemini 4 Carbon in Antigravity \u00b7 builds "
+     ]
+    ],
+    "words": [
+     [
+      "Gemini",
+      8
+     ],
+     [
+      "file format",
+      1
+     ],
+     [
+      "Claude",
+      1
+     ]
+    ],
+    "shelves": [
+     "Who has what",
+     "The forge"
+    ],
+    "tabs": [
+     "Workload",
+     "Tasks",
+     "Pillars",
+     "Scores",
+     "Quality",
+     "Hand out work",
+     "Instant AI Drop & Cit\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 240,
+    "img_kb": 120,
+    "all_kb": 3241,
+    "long_ms": 2370,
+    "longest_ms": 176
+   },
+   "gold": "See it in the list",
+   "goldTitle": "Muse: Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json)",
+   "land": {
+    "url": "/pillars/forge/",
+    "y": 3582,
+    "pageScreens": 8.6,
+    "cover": 99,
+    "topEl": "b \"Forge: the 21 signature briefs read together: whic\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [
+     [
+      "Gemini",
+      19
+     ],
+     [
+      "task id",
+      14
+     ],
+     [
+      "file format",
+      2
+     ],
+     [
+      "Claude",
+      2
+     ]
+    ],
+    "shelves": [
+     "Who has what",
+     "The forge"
+    ],
+    "tabs": [
+     "Workload",
+     "Tasks",
+     "Pillars",
+     "Scores",
+     "Quality",
+     "Hand out work",
+     "Instant AI Drop & Cit\u2026"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ },
+ "home": {
+  "load_s": 0.13,
+  "weight": {
+   "js_kb": 759,
+   "img_kb": 6132,
+   "all_kb": 7128,
+   "long_ms": 197,
+   "longest_ms": 132
+  }
+ }
+}
