@@ -138,9 +138,10 @@
       <button class="tab" type="button" role="tab" data-tab="psps" aria-selected="false">Outages</button>
     </div>
     <section id="ae-pane-pass" class="grid">
-      <div class="ae-room span-12" id="ae-log">
+      <div class="ae-room ae-desk span-12" id="ae-log">
         <p class="kicker">Before you drive</p>
         <h2>How is the pass?</h2>
+        <p class="ae-said" id="ae-said" role="status" hidden></p>
         <form class="ae-logform" id="ae-alert-form">
           <fieldset class="ae-pick ae-pick-pass"><legend>Which pass</legend><div id="ae-pass-pick"></div></fieldset>
           <fieldset class="ae-pick ae-pick-status"><legend>What you see</legend><div>${STATUS.map(([v, l], i) => `<label class="ae-opt ae-s-${v}"><input type="radio" name="status" value="${v}" required><span>${l}</span></label>`).join("")}</div></fieldset>
@@ -152,7 +153,7 @@
               <label class="f wide">Note<input name="note" maxlength="140" placeholder="Fog at 4,200 ft, chains past the summit"></label>
             </div>
           </details>
-          <button class="btn ae-save" type="submit">Log it</button>
+          <button class="btn ae-save" type="submit">Save</button>
         </form>
       </div>
       <div class="ae-room span-12">
@@ -257,7 +258,26 @@
     const n = Math.round((d0 - d1) / 864e5), hm = t.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).toLowerCase();
     return n === 0 ? `today ${hm}` : n === 1 ? `yesterday ${hm}` : `${t.toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" })}, ${hm}`;
   }
+  /* the same, in a few words for the pass buttons: "7:40 am", "yesterday", "Dec 20" */
+  function brief(a) {
+    const t = a && a.seenAt ? new Date(a.seenAt) : null;
+    if (!t || isNaN(t)) return a && a.updated === day() ? "today" : (a && a.updated) || "";
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0); const d1 = new Date(t); d1.setHours(0, 0, 0, 0); const n = Math.round((d0 - d1) / 864e5);
+    return n === 0 ? t.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).toLowerCase() : n === 1 ? "yesterday" : t.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  }
+  const NICK = { tejon: "Grapevine", frazier: "Home road", pmc: "Mil Potrero" }, PICKSAY = { clear: "Open", chains: "Chains", advisory: "Advisory", watch: "Watch", closed: "Closed" };
   const today = (a) => logged(a) && a.updated === day();
+  /* what was just saved, said in the log itself with Undo, for half a minute */
+  let said = null;
+  function paintSaid() {
+    const el = $("#ae-said"); if (!el) return;
+    const f = said && Date.now() - said.at < 30000 ? said : null; el.hidden = !f;
+    el.replaceChildren(...(f ? [h("span", null, f.text), f.undo ? h("button.ae-undo", { type: "button", onclick: () => f.undo() }, "Undo") : null].filter(Boolean) : []));
+  }
+  function tell(text, undo) {
+    const me = { text, at: Date.now(), undo }; said = me; paintSaid();
+    setTimeout(() => { if (said === me) { said = null; paintSaid(); } }, 30500);
+  }
   const local = (d) => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 6e4); return z.toISOString().slice(0, 16); };
 
   function paint() {
@@ -337,13 +357,15 @@
 
     const pills = { clear: "pill", chains: "pill warn", advisory: "pill warn", watch: "pill warn", closed: "pill hot" };
     $("#ae-alerts").replaceChildren(...D.alerts.map((a) => h("button.kv.ae-corr.st-" + (logged(a) ? a.status : "unlogged") + (today(a) ? ".fresh" : ""), { type: "button", "data-pass": a.id, onclick: () => pickPass(a.id, true) },
-      h("span", null, h("b", null, shortName(a)), h("span.stat-s", null, [where(a), ...(logged(a) ? [seen(a), a.windMph != null ? `wind ${a.windMph} mph` : null, a.aqi != null ? `air ${a.aqi} AQI` : null, a.note || null] : ["not logged yet"])].filter(Boolean).join(" · "))),
-      h("span." + (pills[a.status] || "pill"), null, SAY[logged(a) ? a.status : "unlogged"] || a.status)
+      h("span", null, h("b", null, shortName(a)), h("span.stat-s", null, [where(a), ...(logged(a) ? [seen(a), a.windMph != null ? `wind ${a.windMph} mph` : null, a.aqi != null ? `air ${a.aqi} AQI` : null, a.note || null] : [])].filter(Boolean).join(" · "))),
+      logged(a) ? h("span." + (pills[a.status] || "pill"), null, SAY[a.status] || a.status) : h("span.ae-go", { "aria-hidden": "true" }, "Log ›")
     )));
     const form = $("#ae-alert-form"), was = form.id && form.id.value;
-    $("#ae-pass-pick").replaceChildren(...D.alerts.map((a, i) => h("label.ae-opt.ae-passopt", null,
-      h("input", { type: "radio", name: "id", value: a.id, ...((was ? was === a.id : i === 0) ? { checked: "" } : {}) }),
-      h("span", null, h("b", null, shortName(a)), h("small", null, logged(a) ? `${SAY[a.status] || a.status} · ${seen(a)}` : "not logged")))));
+    const first = (D.alerts.find((a) => !today(a)) || D.alerts[0] || {}).id;
+    $("#ae-pass-pick").replaceChildren(...D.alerts.map((a) => h("label.ae-opt.ae-passopt", null,
+      h("input", { type: "radio", name: "id", value: a.id, ...((was ? was === a.id : a.id === first) ? { checked: "" } : {}) }),
+      h("span", null, h("b", null, NICK[a.id] || shortName(a)), logged(a) ? h("small", null, `${PICKSAY[a.status] || a.status} · ${brief(a)}`) : null))));
+    paintSaid();
 
     /* AET-GEM-04 (2026-11-17): the verified feed table — endpoint, auth, CORS, limits,
        docs — rendered in the telemetry pane. */
@@ -408,9 +430,10 @@
     if (focus) { try { (f.querySelector('input[name="status"]:checked') || r).focus({ preventScroll: true }); } catch (_) { /* fine */ } }
     if (focus !== false) { const box = $("#ae-log"); if (box && box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: "start" }); }
   }
-  function undoLog(prev) {
+  function undoLog(prev, name) {
     S.set("alerts", prev); window.AETHER.last = null;
-    paint(); emitStore("alerts"); toast("Put back as it was");
+    tell(`${name || "That pass"} is back as it was.`);
+    paint(); emitStore("alerts");
   }
   $("#ae-alert-form").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -422,11 +445,15 @@
     S.set("alerts", next);   // prometheus.aether.alerts: what other pillars (Bastion, the hub) read for the passes
     if (window.PB && PB.events) PB.events.publish({ type: "aether.alert", pillar: "aether", ref: id, title: `${id}: ${st}` });
     const a = next.find((x) => x.id === id);
-    window.AETHER.last = { id, status: st, t: Date.now(), undo: () => undoLog(prev) };
-    f.note.value = ""; f.windMph.value = ""; f.at.value = ""; const more = $("#ae-log-more"); if (more) more.open = false;
+    const name = NICK[id] || shortName(a), undo = () => undoLog(prev, name);
+    window.AETHER.last = { id, status: st, t: Date.now(), undo };
+    f.note.value = ""; f.windMph.value = ""; f.at.value = ""; f.querySelectorAll('input[name="status"]').forEach((r) => { r.checked = false; }); const more = $("#ae-log-more"); if (more) more.open = false;
+    if (document.activeElement && f.contains(document.activeElement)) document.activeElement.blur();
+    tell(`Saved: ${name}, ${SAY[st] || st}, ${brief(a)}.`, undo);   /* said here and on the gold card, both with Undo; no toast as well */
+    /* the next pass not yet logged today is picked, ready */
+    const nx = next.find((x) => x.id !== id && !today(x)); if (nx) { const r = f.querySelector(`input[name="id"][value="${CSS.escape(nx.id)}"]`); if (r) r.checked = true; }
     paint();
     emitStore("alerts", id);
-    toast(`${shortName(a)}: ${SAY[st] || st}. The road shows it.`, 9000, () => undoLog(prev));
     /* back up to the painting, where that stretch of road now glows in its colour and the card offers the next pass */
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" }));
@@ -518,7 +545,10 @@
     if (inp) { inp.addEventListener("input", paintBlackIce); inp.addEventListener("change", paintBlackIce); }
   });
 
-  Object.assign(window.AETHER, { pickPass, seen, today, last: null });
+  /* the pass log stands in the room, right under the gold card, not down among the older tools */
+  const slot = document.querySelector("[data-ae-log]"), logBox = $("#ae-log");
+  if (slot && logBox) { logBox.classList.remove("span-12"); slot.append(logBox); }
+  Object.assign(window.AETHER, { pickPass, seen, today, brief, NICK, last: null });
   paint();
   paintBlackIce();
   const of = $("#ae-outage-form"); if (of && !of.date.value) of.date.value = day();

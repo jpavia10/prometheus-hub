@@ -20,7 +20,8 @@
   const TONE = { clear: [110, 240, 220], chains: [255, 175, 80], advisory: [255, 190, 90], watch: [255, 160, 70], closed: [255, 95, 80] };
   const SAY = { clear: "open", chains: "chains", advisory: "advisory", watch: "watch", closed: "closed" };
   const say = (a) => SAY[a.status] || a.status;
-  const CALL = { tejon: "the Grapevine", frazier: "the home road", pmc: "Mil Potrero" }, call = (a) => CALL[a.id] || short(a);   // what a button says
+  const HEIGHT = { tejon: "4,144 ft at the summit", frazier: "Home down to the valley", pmc: "5,550 ft at Pine Mountain Club" };   // from the corridor names
+  const NAME = { tejon: "Grapevine", frazier: "Home road", pmc: "Mil Potrero" };   // the short names on the road and the log
   const scr = (S, p) => S.at(p[0], p[1]);
   const inside = (x, y, Q) => { let c = false; for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) { const a = Q[i], b = Q[j]; if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
   const short = (c) => String(c.corridor || "").split(/ [·(]/)[0].replace(/^mountain road \/ valley$/i, "The home road");
@@ -28,10 +29,17 @@
     const b = document.querySelector(`#app .tab[data-tab="${tab}"]`); if (b) b.click();
     requestAnimationFrame(() => { const el = sel ? document.querySelector(sel) : document.getElementById("ae-pane-" + tab); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView({ block: "start" })); });
   }
+  /* the pass log stands right under the gold card (app.js moves it there): the button and the road scroll to it, no tab and no
+     outline, with the pass already picked */
   function logCorridor(id) {
-    show("pass", "#ae-log");
+    const box = document.getElementById("ae-log");
     if (A.pickPass) A.pickPass(id, false);
     else { const f = document.getElementById("ae-alert-form"); if (f && f.id) f.id.value = id; }
+    if (!box) return;
+    if (!document.querySelector("[data-ae-log] #ae-log")) return show("pass", "#ae-log");
+    const bar = document.querySelector(".shell > .bar, header.bar"), top = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 56;
+    window.scrollTo({ top: Math.max(0, box.getBoundingClientRect().top + scrollY - top - 8), behavior: "auto" });
+    box.classList.remove("ae-glow"); void box.offsetWidth; box.classList.add("ae-glow");
   }
 
   /* stars over the sky above the ridge (fixed, so they stay put night to night); none on the moon or the station's mast */
@@ -105,32 +113,31 @@
       /* the panel glows by the budget: teal for a surplus, amber for a deficit */
       { const q = PANEL.map((p) => scr(S, p)), pos = B.netWh >= 0, k = S.still ? 0.8 : 0.65 + 0.35 * Math.sin(t * 1.6); g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.35 * k * S.fade; g.fillStyle = pos ? "#38d9a9" : "#ffb347"; g.beginPath(); q.forEach((v, i) => (i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath(); g.fill(); g.restore(); }
       /* the road, one stretch per corridor */
-      const pts = ROAD.map((p) => scr(S, p)), hidden = []; chips = [];
+      const pts = ROAD.map((p) => scr(S, p)), placed = []; chips = [];
       STRETCH.forEach((st) => {
         const a = D.alerts.find((x) => x.id === st.id), on = a && A.logged(a), c = on ? TONE[a.status] || TONE.clear : [190, 200, 215], seg = pts.slice(st.from, st.to + 1), hot = flashId === st.id ? Math.exp(-(t - flash) * 1.5) : 0;
         g.save(); g.lineCap = "round"; g.lineJoin = "round";
         if (!on) { g.setLineDash([6, 8]); g.strokeStyle = `rgba(${c.join(",")},${(0.45 + hot * 0.5) * S.fade})`; g.lineWidth = 2.5; }
         else { g.globalCompositeOperation = "lighter"; g.shadowColor = `rgb(${c.join(",")})`; g.shadowBlur = 14; const pulse = S.still ? 1 : 0.75 + 0.25 * Math.sin(t * (a.status === "closed" ? 4 : 1.5)); g.strokeStyle = `rgba(${c.join(",")},${(0.6 * pulse + hot * 0.4) * S.fade})`; g.lineWidth = 4; }
         g.beginPath(); seg.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.stroke(); g.restore();
-        /* its name over the middle of the stretch */
-        const mid = seg[Math.floor(seg.length / 2)], label = (a ? short(a) : st.id) + (on ? ` · ${say(a)}` : " · not logged");
-        g.save(); g.globalAlpha = S.fade; g.font = `500 13px ${SANS}`; const w = g.measureText(label).width + 18, x = clamp(mid[0] - w / 2, 6, S.w - w - 6), y = mid[1] + 14;
-        if (covered(S, x, y, w, 26) || y < 60 || y + 26 > S.h - 96 || mid[0] < 0 || mid[0] > S.w) { g.restore(); hidden.push({ st, label, c, on }); return; }   /* never over the headline or the card */
-        g.fillStyle = "rgba(6,10,18,.74)"; g.beginPath(); g.roundRect(x, y, w, 26, 13); g.fill(); g.fillStyle = on ? `rgb(${c.join(",")})` : "#dfe6f5"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(label, x + 9, y + 13); g.restore();
-      });
-      /* a phone puts the road under the headline (and a wide screen can push a stretch past its edge): its three stretches stand as road signs in the open sky instead, and they tap the same */
-      if (hidden.length) {
-        let y = Math.max(70, scr(S, uv(0, 430))[1]);
-        g.save(); g.globalAlpha = S.fade; g.font = `500 13px ${SANS}`;
-        for (const hd of STRETCH.map((st) => ({ st, ...(hidden.find((x) => x.st.id === st.id) || {}) })).filter((x) => x.label)) {
-          const text = hd.label.replace(/ \/ [^·]*·/, " ·"), w = g.measureText(text).width + 30, x = 14;
-          g.fillStyle = "rgba(6,10,18,.8)"; g.beginPath(); g.roundRect(x, y, w, 30, 15); g.fill();
-          g.fillStyle = `rgb(${hd.c.join(",")})`; g.beginPath(); g.arc(x + 13, y + 15, 4.5, 0, Math.PI * 2); g.fill();
-          g.fillStyle = hd.on ? `rgb(${hd.c.join(",")})` : "#dfe6f5"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(text, x + 23, y + 15.5);
-          chips.push({ id: hd.st.id, x, y: y - 7, w, h: 44 }); y += 38;
+        /* its name beside the stretch: under the road if there is room, else above it, never over another name, the headline or the card */
+        const label = NAME[st.id] + (on ? ` · ${say(a)}` : "");
+        g.save(); g.globalAlpha = S.fade; g.font = `500 13px ${SANS}`; const w = g.measureText(label).width + (on ? 30 : 20);
+        const tries = []; [Math.floor(seg.length / 2), 0, seg.length - 1].forEach((k) => { const p = seg[k]; if (p) tries.push([p, 14], [p, -40], [p, -74]); });
+        let at = null;
+        for (const [p, dy] of tries) {
+          const x = clamp(p[0] - w / 2, 8, S.w - w - 8), y = p[1] + dy;
+          if (p[0] < -20 || p[0] > S.w + 20 || y < 62 || y + 26 > S.h - 96 || covered(S, x, y, w, 26)) continue;
+          if (placed.some((r) => x < r.x + r.w + 6 && x + w > r.x - 6 && y < r.y + 26 + 6 && y + 26 > r.y - 6)) continue;
+          at = { x, y }; break;
         }
-        g.restore();
-      }
+        if (!at) { g.restore(); return; }   /* no clear spot: the road still taps, and the log under the card names all three */
+        placed.push({ x: at.x, y: at.y, w });
+        g.fillStyle = "rgba(6,10,18,.78)"; g.beginPath(); g.roundRect(at.x, at.y, w, 26, 13); g.fill();
+        if (on) { g.fillStyle = `rgb(${c.join(",")})`; g.beginPath(); g.arc(at.x + 13, at.y + 13, 4, 0, Math.PI * 2); g.fill(); }
+        g.fillStyle = on ? `rgb(${c.join(",")})` : "#e8eefa"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(label, at.x + (on ? 22 : 10), at.y + 13.5); g.restore();
+        chips.push({ id: st.id, x: at.x, y: at.y - 9, w, h: 44 });
+      });
     },
   };
   let chips = [];
@@ -153,20 +160,21 @@
     const D = A.data(), B = D.budget, sk = sky(), al = D.alerts, today = (a) => A.today && A.today(a);
     const sun = sk.t ? (sk.m < mins(sk.t.sunrise) ? `Sunrise ${clock(sk.t.sunrise)}` : sk.m < mins(sk.t.sunset) ? `Sunset ${clock(sk.t.sunset)}` : `Last light ${clock(sk.t.civilDusk)} · ${phaseName(sk.age).toLowerCase()}`) : "";
     const rank = (a) => ["closed", "chains", "watch", "advisory"].indexOf(a.status), warn = al.filter((a) => today(a) && rank(a) >= 0).sort((a, b) => rank(a) - rank(b));
+    const list = (xs) => { const n = xs.map((a) => (NAME[a.id] === "Home road" ? "the home road" : NAME[a.id] === "Grapevine" ? "the Grapevine" : NAME[a.id] || short(a))); return n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n[n.length - 1] : n[0] || ""; };
     const left = al.filter((a) => !today(a)), when = (a) => (A.seen ? A.seen(a) : a.updated || "");
     const last = A.last && Date.now() - A.last.t < 10 * 60 * 1000 ? A.last : null, lp = last && al.find((a) => a.id === last.id);
     if (lp && A.logged(lp)) {
       const nx = left[0];
       return { kicker: `Logged ${when(lp)}${sun ? " · " + sun : ""}`, title: `${short(lp)}: ${say(lp) === "chains" ? "chains required" : say(lp)}`,
-        sub: nx ? `${left.length === 1 ? "One pass" : left.length + " passes"} still to check today: ${left.map(short).join(", ")}.` : warn.length ? `All three are logged today. ${short(warn[0])} is ${say(warn[0])}.` : "All three are logged today and open.",
-        progress: (al.length - left.length) / al.length, action: nx ? `Log ${call(nx)}` : "Log what you see now", go: () => logCorridor(nx ? nx.id : lp.id), also: { label: "Undo", go: () => last.undo() } };
+        sub: nx ? `Still to check today: ${list(left)}. The log is just below.` : warn.length ? `All three are logged today. ${short(warn[0])} is ${say(warn[0])}.` : "All three are logged today and open.",
+        progress: (al.length - left.length) / al.length, action: nx ? `Log ${NAME[nx.id]}` : "Log again", go: () => logCorridor(nx ? nx.id : lp.id), also: { label: "Undo", go: () => last.undo() } };
     }
-    if (warn.length) { const a = warn[0]; return { kicker: `${short(a)} · ${say(a)} · ${when(a)}${sun ? " · " + sun : ""}`, title: a.note || `${short(a)}: ${say(a) === "chains" ? "chains required" : say(a)}`, sub: [a.windMph != null ? `Wind ${a.windMph} mph` : null, warn.length > 1 ? `${warn.length - 1} more not clear` : null, left.length ? `${left.map(short).join(", ")} not checked today` : null].filter(Boolean).join(" · "), action: "Log what you see now", go: () => logCorridor(left[0] ? left[0].id : a.id), also: { label: "Read the weather", go: () => show("pass", "#ae-fetch") } }; }
+    if (warn.length) { const a = warn[0]; return { kicker: `${short(a)} · ${say(a)} · ${when(a)}${sun ? " · " + sun : ""}`, title: a.note || `${short(a)}: ${say(a) === "chains" ? "chains required" : say(a)}`, sub: [a.windMph != null ? `Wind ${a.windMph} mph` : null, warn.length > 1 ? `${warn.length - 1} more not clear` : null, left.length ? `still to check today: ${list(left)}` : null].filter(Boolean).join(" · "), action: left[0] ? `Log ${NAME[left[0].id]}` : "Log again", go: () => logCorridor(left[0] ? left[0].id : a.id), also: { label: "Weather", go: () => show("pass", "#ae-fetch") } }; }
     if (left.length) {
       const ever = al.filter((a) => A.logged(a)).sort((a, b) => String(b.seenAt || b.updated).localeCompare(String(a.seenAt || a.updated)))[0];
       return { kicker: `The passes${sun ? " · " + sun : ""}`, title: "Log the passes before you drive",
-        sub: left.length === al.length ? (ever ? `Last logged: ${short(ever)}, ${say(ever)}, ${when(ever)}.` : `Nothing logged yet for ${al.map(short).join(", ")}.`) + " Tap a stretch of road or the button." : `${left.map(short).join(", ")} not checked today.`,
-        progress: (al.length - left.length) / al.length, action: `Log ${call(left[0])}`, go: () => logCorridor(left[0].id), also: { label: "Read the weather", go: () => show("pass", "#ae-fetch") } };
+        sub: left.length === al.length ? (ever ? `Last time: ${NAME[ever.id]}, ${say(ever)}, ${when(ever)}. ` : "") + `Check ${list(al)}: tap one on the road, or log it just below.` : `Still to check today: ${list(left)}.`,
+        progress: (al.length - left.length) / al.length, action: `Log ${NAME[left[0].id]}`, go: () => logCorridor(left[0].id), also: { label: "Weather", go: () => show("pass", "#ae-fetch") } };
     }
     const pos = B.netWh >= 0;
     return { kicker: `All three passes open today${sun ? " · " + sun : ""}`, title: pos ? `${B.netWh} Wh a day to spare on ${B.season.peakSunH} h of sun` : `${-B.netWh} Wh a day short on ${B.season.peakSunH} h of sun`, sub: `The battery runs what you have on for ${B.autonomyDays >= 99 ? "as long as you like" : B.autonomyH + " h"} with no sun at all.`, progress: clamp(B.yieldWh / Math.max(1, B.loadWh), 0, 1), action: "Change what you run", go: () => show("solar", "#ae-loads"), also: { label: "Log a pass", go: () => logCorridor(al[0].id) } };
@@ -176,7 +184,7 @@
   function corCard(g, w, ht, a) {
     const on = A.logged(a), c = on ? TONE[a.status] || TONE.clear : [150, 160, 175], bg = g.createLinearGradient(0, 0, 0, ht); bg.addColorStop(0, "#1a2233"); bg.addColorStop(1, "#06080d"); g.fillStyle = bg; g.fillRect(0, 0, w, ht);
     g.strokeStyle = `rgb(${c.join(",")})`; g.lineWidth = w / 22; g.lineCap = "round"; if (!on) g.setLineDash([w / 18, w / 14]); g.beginPath(); g.moveTo(w * 0.08, ht * 0.75); g.bezierCurveTo(w * 0.35, ht * 0.5, w * 0.6, ht * 0.85, w * 0.92, ht * 0.55); g.stroke(); g.setLineDash([]);
-    g.fillStyle = `rgb(${c.join(",")})`; g.font = `600 ${Math.round(w / 7)}px ${SERIF}`; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillText(on ? say(a) : "not logged", w / 2, ht * 0.36);
+    g.fillStyle = `rgb(${c.join(",")})`; g.font = `600 ${Math.round(w / 7)}px ${SERIF}`; g.textAlign = "center"; g.textBaseline = "alphabetic"; if (on) g.fillText(say(a), w / 2, ht * 0.36);
   }
   function door(g, w, ht, d) {
     const bg = g.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, "#1d2a3a"); bg.addColorStop(1, "#06080d"); g.fillStyle = bg; g.fillRect(0, 0, w, ht);
@@ -193,7 +201,7 @@
   function shelves() {
     const D = A.data();
     return [
-      { id: "passes", title: "The passes", note: "Tap one to log what you see", shape: "square", items: D.alerts.map((a) => ({ id: a.id, title: short(a), sub: A.logged(a) ? [A.seen ? A.seen(a) : a.updated, a.windMph != null ? a.windMph + " mph" : null].filter(Boolean).join(" · ") : "not logged yet", art: { sig: "c" + a.id + a.status + a.updated, draw: (g, w, ht) => corCard(g, w, ht, a) }, open: () => logCorridor(a.id) })) },
+      { id: "passes", title: "The passes", note: "Tap one to log what you see", shape: "square", items: D.alerts.map((a) => ({ id: a.id, title: short(a), sub: A.logged(a) ? [A.seen ? A.seen(a) : a.updated, a.windMph != null ? a.windMph + " mph" : null].filter(Boolean).join(" · ") : HEIGHT[a.id] || "", art: { sig: "c" + a.id + a.status + a.updated, draw: (g, w, ht) => corCard(g, w, ht, a) }, open: () => logCorridor(a.id) })) },
       { id: "tools", title: "Power, light and the road", shape: "square", items: TOOLS.map(([id, t, s, tab, q, d]) => ({ id, title: t, sub: s, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => show(tab, q) })) },
     ];
   }

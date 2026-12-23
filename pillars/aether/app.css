@@ -140,8 +140,8 @@ body[data-place] #app .tab { padding: 0 12px; }
 .ae-pick legend { padding: 0; margin: 0 0 8px; font: 500 14px var(--sans); color: var(--p-soft); }
 .ae-pick > div { display: grid; gap: 8px; }
 .ae-pick-status > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 560px) { .ae-pick-status > div { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 760px) { .ae-pick-pass > div { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.ae-pick-pass > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ae-opt { position: relative; display: block; cursor: pointer; }
 .ae-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .ae-opt > span { display: flex; flex-direction: column; justify-content: center; gap: 1px; min-height: 48px; padding: 8px 14px; border: 1px solid var(--p-rim); border-radius: 14px; background: rgba(251, 241, 221, .03); color: var(--p-cream); font: 500 15px/1.25 var(--sans); transition: border-color .2s, background .2s, box-shadow .2s; }
@@ -192,3 +192,35 @@ body[data-place] .ae-gauge b { font: 400 24px/1.2 var(--p-serif); color: var(--p
 body[data-place] .ae-light h2 { font: 400 23px/1.25 var(--p-serif); color: var(--p-cream); }
 .ae-opt input { inset: 0; width: 100%; height: 100%; margin: 0; z-index: 1; cursor: pointer; }
 body[data-place] #app .pill { font-family: var(--sans); letter-spacing: .01em; border-radius: 999px; padding: 4px 10px; }
+
+/* ---- Round 2 (23 Dec 2026): the pass log stands in the room, right under the gold card, as the station's logbook: night navy with a
+   gold rim like the card above it, a thin teal line for the station's lamp, a serif question, the three passes and four answers each
+   on one row, Save in reach of a thumb, and what you saved said here with Undo. No outline when the button brings you to it. ---- */
+.ae-dash { margin: -6px 0 30px; }
+.ae-dash:empty { display: none; }
+body[data-place] .ae-dash .ae-desk { position: relative; max-width: 620px; padding: 16px 16px 14px; border: 1px solid var(--p-rim); border-radius: 18px; background: radial-gradient(120% 80% at 85% 0%, rgba(56, 217, 169, .07), transparent 55%), var(--p-panel); box-shadow: 0 18px 40px -22px #000; scroll-margin-top: 64px; }
+.ae-dash .ae-desk::before { content: ""; position: absolute; top: 0; left: 22px; right: 22px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(110, 240, 220, .55), transparent); }
+body[data-place] .ae-dash .ae-desk > h2 { margin: 2px 0 4px; font: 400 24px/1.2 var(--p-serif); color: var(--p-cream); }
+body[data-place] .ae-dash .ae-desk > .kicker { margin: 0; font: 500 13px var(--sans); color: var(--p-gold); letter-spacing: .02em; text-transform: none; }
+.ae-dash .ae-desk.ae-glow { animation: ae-glow 1.6s ease-out; }
+@keyframes ae-glow { 0% { box-shadow: 0 0 0 1px var(--p-gold), 0 0 34px -6px rgba(244, 212, 148, .55); } 100% { box-shadow: 0 18px 40px -22px #000; } }
+@media (prefers-reduced-motion: reduce) { .ae-dash .ae-desk.ae-glow { animation: none; } }
+.ae-dash .ae-desk:focus-within, .ae-dash .ae-desk.pk-hit, .ae-dash .pk-hit { outline: 0; }
+.ae-dash .ae-logform { gap: 12px; margin-top: 10px; }
+.ae-dash .ae-pick legend { margin-bottom: 6px; font-size: 13px; color: var(--p-soft); }
+.ae-dash .ae-pick > div { gap: 7px; }
+.ae-dash .ae-opt > span { min-height: 50px; padding: 6px 6px; align-items: center; text-align: center; border-radius: 13px; font-size: 15px; }
+.ae-dash .ae-passopt b { font: 500 15px/1.2 var(--sans); }
+.ae-dash .ae-passopt small { font-size: 13px; line-height: 1.2; }
+.ae-dash .ae-pick-status > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ae-dash .ae-more { border-top: 1px solid var(--line); }
+.ae-dash .ae-more-body input { min-height: 46px; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.ae-dash .ae-more-body input[type="datetime-local"] { -webkit-appearance: none; appearance: none; display: block; line-height: 1.2; text-align: left; }
+.ae-dash .ae-more-body .f { font-size: 14px; color: var(--p-soft); }
+body[data-place] .ae-dash .ae-save { width: 100%; min-height: 50px; border-radius: 14px; border: 0; background: linear-gradient(#f8dfab, #e6bd72); color: #1d1405; font: 600 16px var(--sans); box-shadow: 0 10px 24px -14px rgba(244, 212, 148, .9), inset 0 1px 0 rgba(255, 255, 255, .6); cursor: pointer; }
+.ae-said { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 0; padding: 6px 6px 6px 12px; border-radius: 12px; background: rgba(110, 240, 220, .08); border: 1px solid rgba(110, 240, 220, .3); color: var(--p-cream); font-size: 14.5px; line-height: 1.35; }
+.ae-said[hidden] { display: none; }
+.ae-undo { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid var(--p-rim-2); border-radius: 12px; background: rgba(244, 212, 148, .08); color: var(--p-gold); font: 600 15px var(--sans); cursor: pointer; }
+body[data-place] #app button.ae-corr .ae-go { flex: none; font: 500 14px var(--sans); color: var(--p-gold); }
+@media (min-width: 860px) { .ae-dash { margin-top: -20px; } body[data-place] .ae-dash .ae-desk { padding: 20px 22px 16px; } }
+html.is-embed .ae-dash { display: none; }
