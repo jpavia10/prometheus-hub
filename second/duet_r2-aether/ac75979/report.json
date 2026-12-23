@@ -1,0 +1,74 @@
+{
+ "taken": "2026-12-23T02:18:58Z",
+ "pillars": {
+  "aether": {
+   "load_s": 0.27,
+   "first": {
+    "url": "/pillars/aether/",
+    "y": 0,
+    "pageScreens": 5,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The passes",
+     "Power, light and the road"
+    ],
+    "tabs": [
+     "Passes",
+     "Power",
+     "Outages"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 349,
+    "img_kb": 67,
+    "all_kb": 554,
+    "long_ms": 1083,
+    "longest_ms": 149
+   },
+   "gold": "Log Grapevine",
+   "goldTitle": "Log the passes before you drive",
+   "land": {
+    "url": "/pillars/aether/",
+    "y": 625,
+    "pageScreens": 5,
+    "cover": 53,
+    "topEl": "div#ae-log.ae-room.ae-desk \"Before you drive\n        How is the pass?\n        \"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "The passes",
+     "Power, light and the road"
+    ],
+    "tabs": [
+     "Passes",
+     "Power",
+     "Outages"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
