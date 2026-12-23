@@ -27,6 +27,8 @@
     <section class="grid">
       <div class="glass lit span-12"><h2>The next pay</h2><div id="a-next"></div></div>
       <div class="glass span-12"><h2>Pay schedule</h2>
+        <p class="sub" id="a-sched-line"></p>
+        <details class="a-fold" id="a-pay-fold"><summary>Every setting</summary>
         <p class="sub">Set it once from any recent payday. A payday on a weekend or a bank holiday lands on the business day before, as most employers pay; choose "after" if yours pays late.</p>
         <form class="form" id="a-pay">
           <label class="f">How often<select name="every">${Object.entries(EVERY).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label>
@@ -38,8 +40,9 @@
           <label class="f">Weekend or holiday<select name="move"><option value="before">paid the business day before</option><option value="after">paid the business day after</option></select></label>
           <label class="f">Employer (optional)<input name="employer" maxlength="60" placeholder="a short name"></label>
           <button class="btn" type="submit">Save the schedule</button>
-        </form></div>
+        </form></details></div>
       <div class="glass span-12"><h2>Pay stubs</h2><div id="a-ytd"></div><div id="a-stubs"></div>
+        <details class="a-fold" id="a-stub-fold"><summary>Add a stub with every line</summary>
         <form class="form" id="a-stub" style="margin-top:12px">
           <label class="f">Pay date<input name="date" type="date" required></label>
           <label class="f">Gross $<input name="gross" type="number" min="0" step="0.01" inputmode="decimal" required></label>
@@ -50,7 +53,7 @@
           <label class="f">Take-home $<input name="net" type="number" min="0" step="0.01" inputmode="decimal" required></label>
           <label class="f">Hours<input name="hours" type="number" min="0" step="0.25" inputmode="decimal"></label>
           <button class="btn" type="submit">Add the stub</button>
-        </form></div>
+        </form></details></div>
       <div class="glass span-12"><h2>Time off</h2><div id="a-pto"></div>
         <form class="form" id="a-ptof">
           <label class="f">Hours banked<input name="hours" type="number" min="0" step="0.25" inputmode="decimal" required></label>
@@ -59,7 +62,8 @@
           <label class="f">Cap<input name="cap" type="number" min="0" step="0.25" inputmode="decimal" placeholder="hours, if there is one"></label>
           <button class="btn quiet" type="submit">Save</button>
         </form>
-        <label class="f" style="margin-top:10px">How much on<input id="a-pto-on" type="date"></label><p class="sub" id="a-pto-ans"></p></div>
+        <label class="f" style="margin-top:10px">How much on<input id="a-pto-on" type="date"></label><p class="sub" id="a-pto-ans"></p>
+        <div id="a-cap-slot"></div></div>
       <div class="glass span-12"><h2>Work dates</h2><p class="sub">Open enrollment, reviews, training, the W-2 (employers must send it by January 31). They go on the shared calendar.</p>
         <div id="a-dates"></div>
         <form class="form" id="a-date"><label class="f wide">What<input name="title" required maxlength="100" placeholder="Open enrollment closes, annual review…"></label>
@@ -74,6 +78,7 @@
       ytd: { year: D.today.slice(0, 4), stubs: D.ytd.n, gross: D.ytd.gross, net: D.ytd.net }, ptoHours: D.pto ? P.ptoOn(D.pto, D.pay, D.today) : null, threePayMonths: D.three };
     try { localStorage.setItem("prometheus.atlas.summary", JSON.stringify(sum)); } catch (_) { /* storage full or blocked: the page still works */ }
     if (window.PB && nx) PB.deadlines.publish({ title: "Payday" + (nx.net != null ? " · " + usd(nx.net) : ""), date: nx.date, source: "atlas", kind: "pay", ref: "next-pay" });
+    else if (window.PB && PB.deadlines.unpublish) { try { PB.deadlines.unpublish("atlas", "next-pay"); } catch (_) { /* nothing was there */ } }   // an undone schedule leaves no payday on the calendar
     return sum;
   }
 
@@ -90,7 +95,9 @@
       h("div.a-list", null, ...D.next.slice(1, 7).map((p) => h("div.a-row", null, h("span", null, nice(p.date)), h("span.stat-s", null, p.moved ? `from ${nice(p.scheduled)}, ${p.why}` : ""), h("b", null, p.net != null ? usd(p.net) : "")))),
       D.three.length ? h("p.sub", null, `Three paydays in ${D.three.map((m) => nice(m + "-01", { month: "long", year: "numeric" })).join(" and ")}: a month with one more pay than usual.`) : null,
       D.perMonth != null ? h("p.sub", null, `About ${usd(D.perMonth)} a month take-home (${usd(D.pay.net)} × ${P.PER_YEAR[D.pay.every]} a year ÷ 12).`) : null,
-    ] : [h("p.empty", null, "Set the pay schedule below and the next payday shows here, moved off weekends and bank holidays.")]));
+    ] : [h("p.empty", null, "No paydays yet. Tell the pay book how often you are paid and your last payday; the next one shows here, moved off weekends and bank holidays."),
+      h("button.btn", { type: "button", onclick: () => window.ATLAS.openBook ? window.ATLAS.openBook("sched") : PK.reveal($("#a-pay")) }, "Set your paydays")]));
+    put($("#a-sched-line"), D.pay ? `${EVERY[D.pay.every]}${D.pay.every === "semimonthly" ? ` (${(D.pay.days || [15, "last"]).map((d) => (d === "last" ? "last day" : ordinal(d))).join(" and ")})` : D.pay.every === "monthly" ? ` (${D.pay.day === "last" || !D.pay.day ? "last day" : ordinal(D.pay.day)})` : D.pay.anchor ? `, counting from ${nice(D.pay.anchor, { month: "short", day: "numeric", year: "numeric" })}` : ""}${D.pay.net != null ? ` · ${usd(D.pay.net, 2)} take-home` : ""}${D.pay.employer ? ` · ${D.pay.employer}` : ""}. Paid the business day ${D.pay.move === "after" ? "after" : "before"} a weekend or bank holiday.` : "Not set yet.");
     /* the schedule form */
     const f = $("#a-pay"), pay = D.pay || {};
     if (D.pay) { f.every.value = pay.every; f.anchor.value = pay.anchor || ""; f.days.value = (pay.days || [15, "last"]).join(","); f.day.value = String(pay.day || "last"); f.net.value = pay.net ?? ""; f.gross.value = pay.gross ?? ""; f.move.value = pay.move || "before"; f.employer.value = pay.employer || ""; }
@@ -113,7 +120,8 @@
     if (pto) { const g = $("#a-ptof"); g.hours.value = pto.hours; g.asof.value = pto.asof; g.accrue.value = pto.accrue ?? ""; g.cap.value = pto.cap ?? ""; }
     const now = pto ? P.ptoOn(pto, D.pay, D.today) : null;
     put($("#a-pto"), ...(pto ? [h("div.a-stats", null, stat("Banked today", now != null ? `${now} h` : "—"), stat("Days of 8 h", now != null ? (now / 8).toFixed(1) : "—"), stat("Earned a payday", pto.accrue ? `${pto.accrue} h` : "—"), stat("Cap", pto.cap ? `${pto.cap} h` : "none")),
-      pto.cap && now != null && now >= +pto.cap ? h("p.sub.a-warn", null, "At the cap: nothing more is earned until some is used.") : null]
+      pto.cap && now != null && now >= +pto.cap ? h("p.sub.a-warn", null, "At the cap: nothing more is earned until some is used.") : null,
+      (() => { if (!pto.cap || !pto.accrue || now == null || now >= +pto.cap || !D.pay) return null; const k = Math.ceil((+pto.cap - now) / +pto.accrue), at = P.paydays(D.pay, D.today, 900)[k - 1]; return at ? h("p.sub", null, `If you take none, you reach your ${pto.cap}-hour cap around ${nice(at.date, { month: "short", day: "numeric", year: "numeric" })}, ${k} payday${k === 1 ? "" : "s"} from now.`) : null; })()]
       : [h("p.empty", null, "Enter the balance from the last stub and what each payday adds; Atlas projects it forward.")]));
     /* work dates */
     const dates = D.dates.slice().sort((a, b) => a.date.localeCompare(b.date));
@@ -127,6 +135,7 @@
       h("div.kv", null, h("span", null, h("b", null, "Time"), h("br"), h("span.stat-s", null, "The next payday and the work dates are on the shared calendar.")), h("a.btn.quiet.small", { href: "../../#/time" }, "Time →")),
       h("p.sub", null, "Shared on this device only: the next payday, take-home per month, this year's totals and hours of time off. Stubs and the employer stay here."));
   }
+  const ordinal = (n) => { n = +n; const s = n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"; return n + s; };
   const stat = (k, v) => h("div.a-stat", null, h("span.a-k", null, k), h("b.a-v", null, v));
   function showFields() {
     const f = $("#a-pay"), e = f.every.value;
@@ -160,32 +169,39 @@
   $("#export").onclick = () => download(`atlas_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (err) { toast(err.message); } };
   paint();
+  /* the pay book under the gold button (room.js) writes through the same store: repaint the tools when it does */
+  let rp = 0; addEventListener("pk:store", (e) => { if (e.detail && e.detail.pillar !== "atlas") return; if (rp) return; rp = requestAnimationFrame(() => { rp = 0; paint(); }); });
 
   /* PTO Accrual Cap Forecast & Holiday-Bridge Planner */
   (function mountAtlasPtoCap() {
-    const host = $("#app");
+    const host = $("#a-cap-slot");
     if (!host || typeof host.appendChild !== "function" || $("#at-cap-v2")) return;
-    const sec = h("section.glass", { id: "at-cap-v2", style: "margin-top:14px" });
-    sec.innerHTML = `<h2>PTO Accrual Cap Warning &amp; Holiday-Bridge Planner</h2>
-      <p class="stat-s">Forecasts how many pay periods remain before hitting your maximum PTO accrual ceiling so zero earned hours are forfeited.</p>
+    /* 22 Dec 2026 (second room): it sits in Time off now, folded, in plain words; it replaces the old 26-payday chart whose
+       "days off" slider started at a made-up 3 days. */
+    const sec = h("details.a-fold", { id: "at-cap-v2", style: "margin-top:12px" });
+    sec.innerHTML = `<summary>When you reach the cap</summary>
+      <p class="stat-s">How many paydays until your time off stops building, so no hours you earn are lost. Filled in from what you saved; change any number to try another.</p>
       <div class="form" style="margin-top:8px">
-        <label class="f">Current PTO (hrs)<input id="atc-cur" type="number" min="0" step="0.5" placeholder="hours"></label>
-        <label class="f">Accrual / Period (hrs)<input id="atc-acc" type="number" min="0.05" step="0.05" placeholder="hrs / period"></label>
-        <label class="f">Employer Cap (hrs)<input id="atc-cap" type="number" min="1" step="1" placeholder="hours"></label>
+        <label class="f">Hours you have<input id="atc-cur" type="number" min="0" step="0.5" placeholder="hours"></label>
+        <label class="f">Earned each payday<input id="atc-acc" type="number" min="0.05" step="0.05" placeholder="hours"></label>
+        <label class="f">Your cap<input id="atc-cap" type="number" min="1" step="1" placeholder="hours"></label>
+        <label class="f">Days off you plan<input id="atc-off" type="number" min="0" step="0.5" placeholder="days of 8 hours"></label>
       </div>
       <div id="atc-out" class="stat-s" style="margin-top:8px"></div>`;
     host.appendChild(sec);
     function upd() {
       const cur = num($("#atc-cur").value);
       const acc = num($("#atc-acc").value);
-      const cap = num($("#atc-cap").value);
+      const cap = num($("#atc-cap").value), off = Math.max(0, num($("#atc-off").value) || 0) * 8;
       if (cur == null || acc == null || acc <= 0 || cap == null || cap <= 0) {
-        $("#atc-out").textContent = "Enter your banked PTO hours, accrual per payday, and employer cap above (or save them in Time off) to forecast cap headroom.";
+        $("#atc-out").textContent = "Fill in the hours you have, what each payday adds and your cap (or save them in Time off above) to see when you reach it.";
         return;
       }
-      const head = Math.max(0, +(cap - cur).toFixed(1));
+      const left = Math.max(0, cur - off), head = Math.max(0, +(cap - left).toFixed(1));
       const per = head === 0 ? 0 : Math.ceil(head / acc);
-      $("#atc-out").innerHTML = `<span class="pill${per <= 4 ? " soon" : ""}">${per} pay period(s) to cap</span> · <b>${head} hrs</b> headroom remaining before ${cap} hr ceiling.`;
+      const D = window.ATLAS.data(), when = per > 0 && D.pay ? P.paydays(D.pay, D.today, 900)[per - 1] : null;
+      $("#atc-out").replaceChildren(h("span.pill" + (per <= 4 ? ".soon" : ""), null, per === 0 ? "At the cap now" : `${per} payday${per === 1 ? "" : "s"} to the cap`),
+        ` ${head} hours of room under your ${cap}-hour cap${off ? `, after the ${off / 8} day${off === 8 ? "" : "s"} off you plan` : ""}.${when ? ` You reach it around ${nice(when.date, { month: "short", day: "numeric", year: "numeric" })}.` : ""}`);
     }
     const pto0 = S.get("pto", null);
     if (pto0) {
@@ -196,7 +212,7 @@
       if (pto0.accrue != null) $("#atc-acc").value = pto0.accrue;
       if (pto0.cap != null) $("#atc-cap").value = pto0.cap;
     }
-    ["atc-cur", "atc-acc", "atc-cap"].forEach((id) => $("#" + id).addEventListener("input", upd));
+    ["atc-cur", "atc-acc", "atc-cap", "atc-off"].forEach((id) => $("#" + id).addEventListener("input", upd));
     upd();
   })();
 })();
