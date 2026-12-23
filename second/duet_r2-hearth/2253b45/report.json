@@ -1,0 +1,84 @@
+{
+ "taken": "2026-12-23T02:22:31Z",
+ "pillars": {
+  "hearth": {
+   "load_s": 0.72,
+   "first": {
+    "url": "/pillars/hearth/",
+    "y": 0,
+    "pageScreens": 10.1,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Rooms with work going",
+     "Inside the house",
+     "Around the house, coming up",
+     "Every room",
+     "Photos still to take",
+     "The house's tools"
+    ],
+    "tabs": [
+     "House",
+     "Renovations",
+     "Inventory",
+     "Upkeep"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "weight": {
+    "js_kb": 798,
+    "img_kb": 927,
+    "all_kb": 1957,
+    "long_ms": 384,
+    "longest_ms": 183
+   },
+   "gold": "Open the stages",
+   "goldTitle": "Paint left side: soffits, roof fascia, window trim, wall",
+   "land": {
+    "url": "/pillars/hearth/",
+    "y": 310,
+    "pageScreens": 11.2,
+    "cover": 52,
+    "topEl": "canvas \"\"",
+    "fieldsInView": 0,
+    "fieldsUnderBar": [],
+    "spill": [],
+    "squeeze": [],
+    "words": [],
+    "shelves": [
+     "Rooms with work going",
+     "Inside the house",
+     "Around the house, coming up",
+     "Every room",
+     "Photos still to take",
+     "The house's tools"
+    ],
+    "tabs": [
+     "House",
+     "Renovations",
+     "Inventory",
+     "Upkeep"
+    ],
+    "small": [
+     [
+      "a.back.place-back",
+      0
+     ]
+    ],
+    "tiny": []
+   },
+   "errors": []
+  }
+ }
+}
