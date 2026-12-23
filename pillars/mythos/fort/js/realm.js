@@ -57,6 +57,7 @@ export const GOALS = [
 ];
 const D8 = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [-1, -1], [1, -1]], hyp = Math.hypot, clamp = (v, a, b) => v < a ? a : v > b ? b : v, STEP = .1, FAR = 90;
 
+export const SCRAP = { stone: .5, iron: .4, wood: .3 };
 export class Realm {
   /* world: { plot, town() -> blocks, name(x, y) -> piece on a tile, bigAt(x, y), stack(x, y), steps(x, y), h(x, y) ground, top(x, y) height of a wall's walk, wet(x, y), steep(x, y) } */
   constructor(world, save, now = Date.now()) {
@@ -85,6 +86,8 @@ export class Realm {
   goal() { const g = GOALS[this.next || 0]; if (!g) return null; const n = g.count ? Math.min(g.n, g.count(this.has, this)) : 0; return { ...g, now: n, done: g.count ? n >= g.n : !!g.ok(this.has, this) }; }
   goals() { let g; const L = []; while ((g = this.goal()) && g.done) { this.next = (this.next || 0) + 1; for (const r of RES) this.res[r] += g.gift[r]; L.push(g); } if (L.length) this.say("goal", { L }); return L; }
   pay(cost, times = 1) { if (this.free || !cost) return true; if (this.short(cost, times)) return false; for (const r in cost) this.res[r] -= cost[r] * times; return true; }
+  /* what can be picked out of the remains (Joseph, 23 Dec: "you don't get all the resources back. It's kind of like scavenging"). Dressed stone lasts, timber splits, and what was paid in gold and food is gone */
+  salvage(cost) { const o = {}; for (const r in cost) { const n = Math.floor(cost[r] * (SCRAP[r] || 0)); if (n) o[r] = n; } return o; }
   refund(cost, part = .5) { if (this.free || !cost) return; for (const r in cost) this.res[r] = Math.min(Math.max(this.cap[r], this.res[r]), this.res[r] + Math.floor(cost[r] * part)); }
   /* what he already spent to raise a piece to its level */
   worth(b) { const o = {}; for (let l = 1; l <= (b.type === "wall" ? 1 : b.level || 1); l++) { const k = costOf(b.type, l); if (k) for (const r in k) o[r] = (o[r] || 0) + k[r]; } return o; }
