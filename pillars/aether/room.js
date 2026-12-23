@@ -129,10 +129,11 @@
           const x = clamp(p[0] - w / 2, 8, S.w - w - 8), y = p[1] + dy;
           if (p[0] < -20 || p[0] > S.w + 20 || y < 62 || y + 26 > S.h - 96 || covered(S, x, y, w, 26)) continue;
           if (placed.some((r) => x < r.x + r.w + 4 && x + w > r.x - 4 && y < r.y + 26 + 4 && y + 26 > r.y - 4)) continue;
-          at = { x, y }; break;
+          at = { x, y, p, dy }; break;
         }
         if (!at) { g.restore(); return; }   /* no clear spot: the road still taps, and the log under the card names all three */
         placed.push({ x: at.x, y: at.y, w });
+        if (at.dy < -40) { const lx = clamp(at.p[0], at.x + 12, at.x + w - 12); g.strokeStyle = "rgba(232,238,250,.55)"; g.lineWidth = 1.2; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(lx, at.y + 26); g.lineTo(at.p[0], at.p[1] - 4); g.stroke(); g.setLineDash([]); }   /* a name lifted clear of the others points down to its stretch */
         g.fillStyle = "rgba(6,10,18,.78)"; g.beginPath(); g.roundRect(at.x, at.y, w, 26, 13); g.fill();
         if (on) { g.fillStyle = `rgb(${c.join(",")})`; g.beginPath(); g.arc(at.x + 13, at.y + 13, 4, 0, Math.PI * 2); g.fill(); }
         g.fillStyle = on ? `rgb(${c.join(",")})` : "#e8eefa"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(label, at.x + (on ? 22 : 10), at.y + 13.5); g.restore();
