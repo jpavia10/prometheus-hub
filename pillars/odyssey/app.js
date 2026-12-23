@@ -402,12 +402,20 @@
   }
 
   /* ---------- changing a trip, with Undo (22 Dec 2026) ---------- */
-  let justChanged = null;
+  let justChanged = null, said = null;
+  /* what was just done, shown in the trip where it happened, with Undo (round 2, 23 Dec 2026: a toast covered the house checks and
+     "Add a stop"); it shows for one drawing, so the next change or a tick elsewhere takes it away */
+  function saidEl(t, where) {
+    if (!said || said.id !== t.id || said.where !== where) return null;
+    const s = said;
+    return h("div.oy-said", { role: "status" }, h("span", null, s.msg),
+      h("button.btn.quiet.small", { type: "button", onclick: () => { said = null; s.undo(); } }, "Undo"));
+  }
   function change(id, fn, msg) {
     const prev = S.list("trips"), next = prev.map((x) => (x.id === id ? fn({ ...x }) : x));
     S.set("trips", next); const t = next.find((x) => x.id === id); if (t) publishTrip(t);
+    said = { id, where: "acts", msg, undo: () => { S.set("trips", prev); const o = prev.find((x) => x.id === id); if (o) publishTrip(o); justChanged = id; paint(); } };
     justChanged = id; paint();
-    toast(msg, 8000, () => { S.set("trips", prev); const o = prev.find((x) => x.id === id); if (o) publishTrip(o); justChanged = id; paint(); });
   }
   function editForm(t) {
     const f = h("form.form.oy-form", { hidden: true, "aria-label": "Change this trip" });
@@ -468,6 +476,7 @@
   function quiet() { timers.forEach((x) => clearInterval(x)); timers.clear(); room.querySelectorAll(".jr-play").forEach((b) => { b.textContent = "▶ Play the trip"; b.setAttribute("aria-pressed", "false"); }); }
   function adopt(id, photoId) {
     const card = $("#o-list").querySelector(`.trip[data-trip="${CSS.escape(id)}"]`); if (!card) return false;
+    if (card._build) card._build();
     roomIn.replaceChildren(card); card.classList.add("in-room"); toggle(id, true);
     if (photoId && card._jr && card._jr._go) card._jr._go(photoId);
     room.querySelector(".oy-name").textContent = card.querySelector("h3").textContent;
@@ -496,11 +505,43 @@
   room.querySelector(".oy-back").onclick = () => leave();
   room.addEventListener("scroll", () => room.classList.toggle("scrolled", room.scrollTop > 120), { passive: true });   /* the name shows in the bar once the title has gone up */
   addEventListener("popstate", () => {
+    if (sheetOn && location.hash !== "#new-trip") closeSheet(true);
     const m = location.hash.match(/^#trip\/(.+)$/);
     if (inRoom && !m) leave(true); else if (m && decodeURIComponent(m[1]) !== inRoom) enter(decodeURIComponent(m[1]));
+    else if (location.hash === "#new-trip" && !sheetOn) openSheet(true);
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && inRoom && !document.querySelector(".jr-lb")) leave(); });
+  document.addEventListener("keydown", (e) => { if (e.key !== "Escape" || document.querySelector(".jr-lb")) return; if (sheetOn) closeSheet(); else if (inRoom) leave(); });
 
+  /* ---------- filing a trip opens over the room too (round 2, 23 Dec 2026) ----------
+     The gold button's "File a trip", the suitcase and the shelf open this sheet: the suitcase from the painting, the name and two
+     dates, the rest under More. The form is the same one the tools hold (#o-form); it moves into the sheet while the sheet is open and
+     goes back when it closes. Filed, the new trip opens in its own room in the sheet's place. #new-trip opens it. */
+  const sheet = h("section.oy-room.oy-sheet", { role: "dialog", "aria-modal": "true", "aria-label": "File a trip", hidden: true, tabindex: "-1" });
+  sheet.innerHTML = `<header class="oy-top"><button class="oy-back" type="button">‹ Back to the room</button></header>
+    <div class="oy-in"><div class="oy-case" aria-hidden="true"></div><p class="oy-kick">A new trip</p><h2 class="oy-sh">Where to next?</h2>
+    <p class="oy-lede">A name and the two days. The packing list and the house checks are made from them, and you can add the place, the weather and who's coming under More.</p></div>`;
+  document.body.append(sheet);
+  const form = $("#o-form"), formHome = form.parentNode;
+  let sheetOn = false, sheetPushed = false, sheetY = 0;
+  function openSheet(fromHistory) {
+    if (sheetOn || inRoom) return;
+    sheetOn = true; sheetY = scrollY; sheet.querySelector(".oy-in").append(form);
+    sheet.hidden = false; document.body.classList.add("oy-open");
+    if (!fromHistory && location.hash !== "#new-trip") { history.pushState({ oySheet: 1 }, "", "#new-trip"); sheetPushed = true; }
+    sheet.scrollTop = 0; sheet.focus({ preventScroll: true });
+    if (matchMedia("(pointer: fine)").matches) form.name.focus({ preventScroll: true });   /* a phone's keyboard waits for a tap */
+  }
+  function closeSheet(fromHistory, keepPlace) {
+    if (!sheetOn) return;
+    sheetOn = false; sheet.hidden = true; formHome.append(form);
+    if (!inRoom) document.body.classList.remove("oy-open");
+    if (!fromHistory && !keepPlace) { if (sheetPushed) history.back(); else if (location.hash === "#new-trip") history.replaceState(null, "", location.pathname + location.search); }
+    sheetPushed = false;
+    if (!keepPlace) { const y = sheetY; scrollTo(0, y); setTimeout(() => scrollTo(0, y), 80); }
+  }
+  sheet.querySelector(".oy-back").onclick = () => closeSheet();
+
+  let paints = 0;
   function paint() {
     timers.forEach((x) => clearInterval(x)); timers.clear();
     const stay = inRoom, roomY = room.scrollTop; if (stay) roomIn.replaceChildren();   /* the open trip is drawn again, in its room */
@@ -536,17 +577,23 @@
       const when = past ? "" : t.start <= TODAY ? `You're away · day ${Math.round((dparse(TODAY) - dparse(t.start)) / 864e5) + 1} of ${nights(t) + 1}` : days0 === 0 ? "Leaves today" : days0 === 1 ? "Leaves tomorrow" : `Leaves in ${days0} days`;
       const card = h("div.trip" + (past ? ".past" : ""), { "data-trip": t.id },
         h("div.trip-head", null,
-          h("div.trip-route", null,
+          t.dest ? h("div.trip-route", null,   /* only where it says where to: with no place it only said the name again */
             h("span.trip-from", null, from.name),
             h("span.trip-arrow", null, "⟶"),
-            h("span.trip-to", null, t.dest || t.name || "")
-          ),
+            h("span.trip-to", null, t.dest)
+          ) : null,
           isAway ? h("span.pill.soon", null, "Away mode on") : past ? h("span.pill.rec", null, "On record · " + t.start.slice(0, 4)) : when ? h("span.pill.soon", null, when) : null
         ),
         h("h3", null, t.name),
-        h("div.stat-s", null, `${t.dest ? t.dest + " · " : ""}${span(t)} · ${nights(t) + 1} ${nights(t) ? "days" : "day"}${roadNote ? " · " + roadNote : ""}`),
+        h("div.stat-s", null, `${span(t)} · ${nights(t) + 1} ${nights(t) ? "days" : "day"}${roadNote ? " · " + roadNote : ""}`),   /* the place is in the line above; the title said it once already */
+        saidEl(t, "top"),
         h("button.btn.quiet.small.trip-toggle", { type: "button", "aria-expanded": "false", onclick: () => enter(t.id) }, "Open trip file")
       );
+      el.append(card);
+      /* the inside of a trip is made when it is first opened, or a moment after the page is drawn (round 2, 23 Dec 2026: nineteen
+         trip files with their maps and photo strips were built before the page could answer, 1.7 s on a phone) */
+      card._build = () => {
+      card._build = null;
       const body = h("div.trip-body", null);
       /* the trip as a place (22 Dec 2026): its photos first, then where you went, then getting ready; the rest under More */
       const jr = journey(t, card); if (jr) body.append(jr);
@@ -564,19 +611,31 @@
       if (t.notes) body.append(h("p.trip-notes", null, t.notes));
       if (!past) {
         const home = TRIP.HOME_CHECKS, ticked = home.filter((c) => (t.homeState || {})[c.task]).length, list = TRIP.packingList(t), packed = list.filter((p) => packs[p]).length;
-        const houseSum = h("summary", null, `The house before you leave · ${ticked} of ${home.length} done`), packH = h("h4.oy-h", null, `Packing, made from this trip · ${packed} of ${list.length}`);
-        const tally = () => { houseSum.textContent = `The house before you leave · ${home.filter((c) => (t.homeState || {})[c.task]).length} of ${home.length} done`; packH.textContent = `Packing, made from this trip · ${list.filter((p) => (t.packState || {})[p]).length} of ${list.length}`; };
-        const houseBox = h("details.oy-house", days0 <= 7 ? { open: "" } : null, houseSum,
-          ...[7, 5, 4, 3, 2, 1, 0].flatMap((d) => {
-            const group = home.filter((c) => c.daysBefore === d);
-            if (!group.length) return [];
-            return [h("p.stat-s.oy-when", null, d === 0 ? "The day you leave" : `${d} day${d === 1 ? "" : "s"} before`),
-              ...group.map((c) => h("label.check", null,
-                h("input", { type: "checkbox", ...((t.homeState || {})[c.task] ? { checked: "" } : {}), onchange: (ev) => { t.homeState = t.homeState || {}; t.homeState[c.task] = ev.target.checked; S.set("trips", trips); tally(); } }),
-                " ", c.task, c.critical ? h("span.pill over", null, " important") : null,
-                c.url ? h("a", { href: c.url, target: "_blank", rel: "noopener", class: "stat-s" }, " source ↗") : null
-              ))];
-          }));
+        /* counts only once something is ticked: "0 of 50" counted nothing (round 2, 23 Dec 2026) */
+        const houseWords = () => { const n = home.filter((c) => (t.homeState || {})[c.task]).length; return n ? `The house before you leave · ${n} of ${home.length} done` : "The house before you leave"; };
+        const packWords = () => { const n = list.filter((p) => (t.packState || {})[p]).length; return n ? `Packing, made from this trip · ${n} of ${list.length} packed` : `Packing, made from this trip · ${list.length} ${list.length === 1 ? "thing" : "things"}`; };
+        const houseH = h("h4.oy-h", null, houseWords()), packH = h("h4.oy-h", null, packWords());
+        const tally = () => { houseH.textContent = houseWords(); packH.textContent = packWords(); };
+        /* the first five checks, in the order they come due, and the rest on asking (fifty was four phone screens of boxes) */
+        const SHOW = 5, firstBox = h("div.oy-first"), restBox = h("div.oy-rest", { hidden: true });
+        let shown = 0;
+        for (const d of [7, 5, 4, 3, 2, 1, 0]) {
+          const group = home.filter((c) => c.daysBefore === d); if (!group.length) continue;
+          let into = shown < SHOW ? firstBox : restBox, head = null;
+          const title = () => h("p.stat-s.oy-when", null, d === 0 ? "The day you leave" : `${d} day${d === 1 ? "" : "s"} before`);
+          for (const c of group) {
+            const box = shown < SHOW ? firstBox : restBox;
+            if (box !== into || !head) { into = box; head = title(); into.append(head); }
+            into.append(h("label.check", null,
+              h("input", { type: "checkbox", ...((t.homeState || {})[c.task] ? { checked: "" } : {}), onchange: (ev) => { t.homeState = t.homeState || {}; t.homeState[c.task] = ev.target.checked; S.set("trips", trips); tally(); } }),
+              " ", c.task, c.critical ? h("span.pill over", null, " important") : null,
+              c.url ? h("a", { href: c.url, target: "_blank", rel: "noopener", class: "stat-s" }, " source ↗") : null));
+            shown++;
+          }
+        }
+        const others = home.length - Math.min(SHOW, home.length);
+        const houseBox = h("section.oy-house", null, houseH, firstBox, restBox,
+          others ? h("button.btn.quiet.small.oy-showall", { type: "button", "aria-expanded": "false", onclick: (e) => { const on = restBox.hidden; restBox.hidden = !on; e.target.setAttribute("aria-expanded", String(on)); e.target.textContent = on ? "Show fewer" : `Show the other ${others} checks`; } }, `Show the other ${others} checks`) : null);
         body.append(h("section.oy-part.checks", null,
           h("div.check-col", null,
             packH,
@@ -590,10 +649,11 @@
       }
       const edit = editForm(t), addStop = stopForm(t);
       const open1 = (f) => { [edit, addStop].forEach((x) => { if (x !== f) x.hidden = true; }); f.hidden = !f.hidden; if (!f.hidden) { const i = f.querySelector("input"); if (i) i.focus(); f.scrollIntoView({ block: "nearest" }); } };
+      const sayActs = saidEl(t, "acts"); if (sayActs) body.append(sayActs);
       body.append(h("div.row-actions.oy-acts", null,
         isAway
-          ? h("button.btn.quiet.small", { type: "button", onclick: () => { setAway(null); toast("Away mode is off."); paint(); } }, "End away mode")
-          : past ? null : h("button.btn.small", { type: "button", onclick: () => { setAway(t); if (awayWarnedFor) return; toast("Away mode is on: the city shows this trip until you're back."); paint(); } }, "Set away mode"),
+          ? h("button.btn.quiet.small", { type: "button", onclick: () => { setAway(null); said = { id: t.id, where: "acts", msg: "Away mode is off.", undo: () => { setAway(t, true); paint(); } }; paint(); } }, "End away mode")
+          : past ? null : h("button.btn.small", { type: "button", onclick: () => { setAway(t); if (awayWarnedFor) return; said = { id: t.id, where: "acts", msg: "Away mode is on: the city shows this trip until you're back.", undo: () => { setAway(null); paint(); } }; paint(); } }, "Set away mode"),
         h("button.btn.quiet.small", { type: "button", "aria-expanded": "false", onclick: (e) => { open1(edit); e.target.setAttribute("aria-expanded", String(!edit.hidden)); } }, "Change name or dates"),
         h("button.btn.quiet.small", { type: "button", onclick: () => open1(addStop) }, "Add a stop")
       ), edit, addStop);
@@ -620,10 +680,19 @@
       ));
       body.append(more);
       card.append(body);
-      el.append(card);
+      };
     }
+    const gen = ++paints; delete el.dataset.built;
     if (stay) { if (adopt(stay)) room.scrollTop = roomY; else leave(); }
-    justChanged = null;
+    justChanged = null; said = null;
+    /* the rest, one trip at a time while the phone is idle; #o-list[data-built] once every trip file is made */
+    const idle = window.requestIdleCallback || ((f) => setTimeout(() => f({ timeRemaining: () => 8 }), 30));
+    const step = (dl) => {
+      if (gen !== paints) return;
+      let c; do { c = [...document.querySelectorAll(".trip[data-trip]")].find((x) => x._build); if (c) c._build(); } while (c && dl.timeRemaining() > 6);
+      if (c) idle(step, { timeout: 400 }); else el.dataset.built = "1";
+    };
+    idle(step, { timeout: 400 });
     if (typeof paintAtlas === "function" && atlasReady) paintAtlas();
   }
 
@@ -813,11 +882,14 @@
     e.preventDefault(); const f = e.target;
     const bad = TRIP.checkDates(f.start.value, f.end.value); if (bad) return PK.need ? PK.need(f.end, bad) : toast(bad);   // a return before the departure was filed as a 0-night trip (22 Dec 2026)
     const t = S.add("trips", { name: f.name.value.trim(), dest: f.dest.value.trim(), start: f.start.value, end: f.end.value, cold: f.cold.checked, rain: f.rain.checked, beach: f.beach.checked, work: f.work.checked, car: f.car.checked, kids: f.kids.checked });
-    publishTrip(t); f.reset(); justChanged = t.id; paint(); enter(t.id);   /* filed: the new trip opens as its room, packing list and house checks made */
-    toast(`${t.name} is filed: ${TRIP.packingList(t).length} things to pack and the house checks are ready.`, 8000, () => {
+    publishTrip(t); f.reset(); justChanged = t.id; paint();
+    /* filed: the new trip opens as its room, in the sheet's place in the history, and says so at its top with Undo (no toast over it) */
+    if (sheetOn) { const wasPushed = sheetPushed; closeSheet(false, true); if (wasPushed) pushed = true; else if (location.hash === "#new-trip") history.replaceState(null, "", location.pathname + location.search); }
+    said = { id: t.id, where: "top", msg: `Filed. ${TRIP.packingList(t).length} things to pack and the house checks are below.`, undo: () => {
       if (window.PB) { PB.deadlines.unpublish("odyssey", t.id + ":out"); PB.deadlines.unpublish("odyssey", t.id + ":back"); }
       S.remove("trips", t.id); paint(); toast("The trip is taken back.");
-    });
+    } };
+    enter(t.id); said = null;
   });
   $("#export").onclick = () => download(`odyssey_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); for (const t of S.list("trips")) publishTrip(t); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
@@ -832,8 +904,9 @@
     isPast, nights, span, longDate, seedOf,
     openTrip(id, photoId) { enter(id, photoId); },
     closeTrip: () => leave(),
+    fileTrip: () => openSheet(),
   };
-  { const m = location.hash.match(/^#trip\/(.+)$/); if (m) enter(decodeURIComponent(m[1])); }   /* a link to one trip opens it */
+  { const m = location.hash.match(/^#trip\/(.+)$/); if (m) enter(decodeURIComponent(m[1])); else if (location.hash === "#new-trip" || location.hash === "#o-form") openSheet(true); }   /* a link to one trip opens it; a link to the form opens the sheet */
 
   /* Mountain Departure Lockup & Return Thaw Checklist */
   (function mountOdysseyLockup() {

@@ -327,7 +327,7 @@ with sync_playwright() as p:
     po.on("pageerror", lambda e: bo.append(str(e)[:120]))
     if MOCK: po.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); po.route("https://api.weather.gov/**", lambda route, request: route.abort()); po.route("**/titan-reliquary/**", lambda route, request: route.abort())
     try:
-        po.goto(f"{URL}pillars/odyssey/", wait_until="load"); po.wait_for_selector(".trip .tmap", state="attached", timeout=15000)
+        po.goto(f"{URL}pillars/odyssey/", wait_until="load"); po.wait_for_selector("#o-list[data-built] .trip .tmap", state="attached", timeout=15000)   # 2026-12-23: trip files are made a moment after the page draws
         o1 = po.evaluate("""() => { const e = document.querySelector('.trip[data-trip="seed-eurotrip-2015"]'), m = e.querySelector('.tmap');
           return { trips: document.querySelectorAll('.trip').length, stops: +m.dataset.stops, named: +m.dataset.named, land: (m.querySelector('.map-land') || { getAttribute: () => '' }).getAttribute('d').length,
             legs: e.querySelectorAll('.leg').length, nights: [...e.querySelectorAll('.leg-h')].reduce((s, x) => s + (+((x.textContent.match(/(\\d+) nights?/) || [0, 0])[1])), 0),
@@ -339,10 +339,10 @@ with sync_playwright() as p:
         po2.evaluate("""() => { localStorage.clear(); localStorage.setItem('prometheus.odyssey.tripsSeedV1', '1');
           localStorage.setItem('prometheus.odyssey.trips', JSON.stringify([{ id: 'seed-philippines-2024', name: 'Manila & El Nido — Philippines', dest: 'Manila and El Nido, Philippines', start: '2024-08-30', end: '2024-09-09', notes: 'the old shipped note', packState: { 'his mark': true } },
             { id: 'mine1', name: 'Coast weekend', dest: 'Monterey', start: '2027-03-05', end: '2027-03-07' }])); }""")
-        po2.reload(wait_until="load"); po2.wait_for_selector(".trip", state="attached", timeout=15000)
+        po2.reload(wait_until="load"); po2.wait_for_selector("#o-list[data-built] .trip", state="attached", timeout=15000)
         m1 = po2.evaluate("() => { const t = JSON.parse(localStorage.getItem('prometheus.odyssey.trips')), s = t.find((x) => x.id === 'seed-philippines-2024'); return { ids: t.map((x) => x.id).sort(), notes: /BGC residences Sep 6/.test(s.notes) && s.rev === window.ODYSSEY_DATA.seedTrips.find((x) => x.id === s.id).rev, mark: !!(s.packState || {})['his mark'], ctl: document.querySelectorAll('.trip[data-trip=mine1] .checks').length }; }")
         po2.evaluate("""() => [...document.querySelectorAll('.trip[data-trip="seed-eurotrip-2015"] button')].find((x) => x.textContent === 'Delete trip').click()""")
-        po2.reload(wait_until="load"); po2.wait_for_selector(".trip", state="attached", timeout=15000)
+        po2.reload(wait_until="load"); po2.wait_for_selector("#o-list[data-built] .trip", state="attached", timeout=15000)
         m2 = po2.evaluate("() => JSON.parse(localStorage.getItem('prometheus.odyssey.trips')).map((x) => x.id).sort()")
         po2.goto(f"{URL}?now={NOW}&home=orbit&nosweep=1#/", wait_until="load"); po2.wait_for_function("window.__deck && window.__deck.reach", timeout=20000); po2.wait_for_timeout(1500)
         hit = po2.evaluate("window.__deck.reach.searchRecords('Tagaytay')"); co2.close()
@@ -360,7 +360,7 @@ with sync_playwright() as p:
     # 2024 5); every photo and thumbnail is served; picking a photo moves the map (route drawn up to that stop, the stop ringed); tapping a
     # stop on the map jumps to its first photo; full screen opens, steps with the arrow keys, closes with Escape; Play advances by itself.
     try:
-        po.goto(f"{URL}pillars/odyssey/", wait_until="load"); po.wait_for_selector(".jr .jr-th", state="attached", timeout=15000)
+        po.goto(f"{URL}pillars/odyssey/", wait_until="load"); po.wait_for_selector("#o-list[data-built] .jr .jr-th", state="attached", timeout=15000)
         j1 = po.evaluate("""async () => { const P = window.ODYSSEY_PHOTOS, ids = Object.values(P).flat().map((p) => p.id); let bad = 0;
           for (const id of ids) for (const u of ['photos/' + id + '.webp', 'photos/t/' + id + '.webp']) { const r = await fetch(u); if (!r.ok || !(r.headers.get('content-type') || '').includes('webp')) bad++; }
           const n = Object.fromEntries([...document.querySelectorAll('.trip')].map((t) => [t.dataset.trip, t.querySelectorAll('.jr-th').length]));
