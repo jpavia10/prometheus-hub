@@ -113,6 +113,10 @@
     function paintShelves() {
       if (!shelves || !o.shelves) return; let list = (o.shelves() || []).filter((s) => s && s.items && s.items.length);
       /* his things first (22 Dec 2026, second-room brief): the sourced reference shelf goes last, under the plain name of what it opens */
+      /* before the answers are fetched (kit/refs.js loads them when asked), the shelf still offers them: one card that opens "Look it up" */
+      if (!list.some((s) => s.id === "refs") && document.querySelector('script[type="text/x-pk-refs"]'))
+        list.push({ id: "refs", title: "Look it up", shape: "square", items: [{ id: "search", title: "Search the answers", sub: "From manuals, laws and official pages", art: { sig: "lookup", draw: (g, w, ht) => { const bg = g.createLinearGradient(0, 0, w, ht); bg.addColorStop(0, "#1b1e2a"); bg.addColorStop(1, "#07080d"); g.fillStyle = bg; g.fillRect(0, 0, w, ht); g.strokeStyle = "#f4d494"; g.lineWidth = Math.max(3, w / 40); g.lineCap = "round"; g.beginPath(); g.arc(w * 0.46, ht * 0.44, w * 0.17, 0, Math.PI * 2); g.moveTo(w * 0.58, ht * 0.57); g.lineTo(w * 0.72, ht * 0.71); g.stroke(); } },
+          open: () => { if (window.PK_REFS && PK_REFS.load) PK_REFS.load(); const box = document.getElementById("look-it-up"); if (box) { if (PK.reveal) PK.reveal(box); else box.scrollIntoView({ block: "start" }); const q = box.querySelector("input"); if (q) setTimeout(() => q.focus({ preventScroll: true }), 400); } } }] });
       const refs = list.filter((s) => s.id === "refs"); list = list.filter((s) => s.id !== "refs").concat(refs.map((s) => ({ ...s, title: "Look it up", note: "Answers with the page each came from", items: s.items.map((i) => ({ ...i, sub: String(i.sub || "").replace(/^(\d+) sourced lines?( · )?/, (m, n, dot) => `${n} answer${n === "1" ? "" : "s"}${dot || ""}`) })) })));
       const sig = JSON.stringify(list.map((s) => [s.id, s.title, s.note, s.shape, s.items.map((i) => [i.id, i.title, i.sub, i.tag, i.progress, i.on, i.art && (i.art.src || i.art.sig)])]));
       open.clear(); list.forEach((s) => s.items.forEach((i) => open.set(s.id + "/" + i.id, i.open)));
