@@ -1,5 +1,5 @@
-"""Aether's main task, walked by tools/review/place_probe.py: tap the Mil Potrero stretch of the road (the corridor log opens on it),
-log it as an advisory, and see the road and the card take it."""
+"""Aether's main task, walked by tools/review/place_probe.py: tap the Mil Potrero stretch of the road (the pass log opens on it),
+log it as chains (wind and a note under More), see the road and the card take it with Undo, then reload and check it stayed."""
 
 
 def walk(pg, out, dev, log, shot):
@@ -12,8 +12,11 @@ def walk(pg, out, dev, log, shot):
     pg.mouse.click(p["x"], p["y"]); pg.wait_for_timeout(1200)
     f = pg.locator("#ae-alert-form")
     log["form_on"] = pg.evaluate("document.getElementById('ae-alert-form').id.value")
-    f.locator("[name=status]").select_option("advisory"); f.locator("[name=windMph]").fill("22"); f.locator("[name=note]").fill("Gusts on the grade, shaded ice")
-    f.locator("button[type=submit]").click(); pg.wait_for_timeout(700)
-    pg.evaluate("window.scrollTo(0, 0)"); pg.wait_for_timeout(1000)
-    log["after"] = pg.evaluate("({ card: " + card + ", passes: AETHER.data().alerts.map((a) => a.id + ':' + a.status) })")
+    log["shots"].append(shot(pg, out, f"{dev}-03-log"))
+    f.locator("label.ae-s-chains").click()
+    f.locator("#ae-log-more > summary").click(); f.locator("[name=windMph]").fill("22"); f.locator("[name=note]").fill("Gusts on the grade, shaded ice")
+    f.locator("button[type=submit]").click(); pg.wait_for_timeout(1600)
+    log["after"] = pg.evaluate("({ card: " + card + ", also: (document.querySelector('.place-also') || {}).textContent, scrollY, passes: AETHER.data().alerts.map((a) => a.id + ':' + a.status) })")
     log["shots"].append(shot(pg, out, f"{dev}-04-logged"))
+    pg.reload(); pg.wait_for_function("!!(window.AETHER && document.querySelector('.place-go'))", timeout=20000, polling=400); pg.wait_for_timeout(1000)
+    log["after_reload"] = pg.evaluate("({ card: " + card + ", passes: AETHER.data().alerts.map((a) => a.id + ':' + a.status + ':' + (a.seenAt ? 'timed' : '-')) })")

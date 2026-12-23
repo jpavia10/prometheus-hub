@@ -121,3 +121,74 @@ body[data-place] #app input[type=checkbox] { width: 22px; height: 22px; }
 body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
 .ae-stage-frame canvas { display: block; width: 100%; height: 280px; border-radius: 14px; background: radial-gradient(ellipse at 50% 80%, #1b2a3a, #05070c 72%); cursor: pointer; }
 body[data-place] main p.kicker, body[data-place] section:not(.hero) > p.kicker, body[data-place] .glass p.kicker { font-size: 13px; }
+
+/* ---- The second room (22 Dec 2026): what the gold button opens is part of the painting's room, not a dashboard. Night navy,
+   cream and gold, a serif for names, no glass boxes; every choice is a 44 px target; long words wrap instead of being cut. ---- */
+body[data-place] #app .ae-room, body[data-place] .ae-worldbox { padding: 6px 2px 18px; margin: 0; background: none; border: 0; border-bottom: 1px solid var(--p-rim); border-radius: 0; box-shadow: none; }
+body[data-place] .ae-room > h2, body[data-place] .ae-worldbox h2 { margin: 2px 0 6px; font: 400 23px/1.25 var(--p-serif); color: var(--p-cream); letter-spacing: 0; text-transform: none; overflow-wrap: anywhere; }
+body[data-place] .ae-room > .kicker, body[data-place] .ae-worldbox .kicker { margin: 0; font: 500 13px var(--sans); letter-spacing: .02em; text-transform: none; color: var(--p-gold); }
+body[data-place] .ae-room .sub, body[data-place] .ae-worldbox .sub { font-size: 14.5px; line-height: 1.45; color: var(--p-soft); }
+body[data-place] .ae-worldbox { margin: 18px 0 0; }
+body[data-place] #app .grid { gap: 14px; }
+/* a long button label wraps onto two lines rather than being cut off on a phone */
+body[data-place] #app .btn, body[data-place] .ae-worldbox .btn, body[data-place] .foot .btn { white-space: normal; text-align: center; line-height: 1.25; padding-top: 8px; padding-bottom: 8px; height: auto; max-width: 100%; }
+body[data-place] #app .tab { padding: 0 12px; }
+
+/* the log: which pass, what you see, More, Log it */
+.ae-logform { display: grid; gap: 14px; margin-top: 8px; }
+.ae-pick { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ae-pick legend { padding: 0; margin: 0 0 8px; font: 500 14px var(--sans); color: var(--p-soft); }
+.ae-pick > div { display: grid; gap: 8px; }
+.ae-pick-status > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 560px) { .ae-pick-status > div { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 760px) { .ae-pick-pass > div { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ae-opt { position: relative; display: block; cursor: pointer; }
+.ae-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ae-opt > span { display: flex; flex-direction: column; justify-content: center; gap: 1px; min-height: 48px; padding: 8px 14px; border: 1px solid var(--p-rim); border-radius: 14px; background: rgba(251, 241, 221, .03); color: var(--p-cream); font: 500 15px/1.25 var(--sans); transition: border-color .2s, background .2s, box-shadow .2s; }
+.ae-pick-status .ae-opt > span { align-items: center; text-align: center; }
+.ae-opt small { font-size: 13px; color: var(--p-soft); font-weight: 400; }
+.ae-opt input:checked + span { border-color: var(--p-gold); background: rgba(244, 212, 148, .14); box-shadow: inset 0 0 0 1px var(--p-gold); }
+.ae-opt input:focus-visible + span { outline: 2px solid var(--p-gold); outline-offset: 2px; }
+.ae-s-clear input:checked + span { border-color: #6ef0dc; background: rgba(110, 240, 220, .12); box-shadow: inset 0 0 0 1px #6ef0dc; }
+.ae-s-chains input:checked + span, .ae-s-advisory input:checked + span { border-color: #ffb050; background: rgba(255, 176, 80, .13); box-shadow: inset 0 0 0 1px #ffb050; }
+.ae-s-closed input:checked + span { border-color: #ff6f60; background: rgba(255, 111, 96, .13); box-shadow: inset 0 0 0 1px #ff6f60; }
+.ae-more { border-top: 1px solid var(--line); }
+.ae-more > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; font: 500 14.5px var(--sans); color: var(--p-gold); }
+.ae-more > summary::-webkit-details-marker { display: none; }
+.ae-more > summary::before { content: "+"; font-size: 18px; width: 14px; }
+.ae-more[open] > summary::before { content: "−"; }
+.ae-more-body { display: grid; gap: 10px; padding: 4px 0 6px; }
+.ae-more-body .f, .ae-logform .f { display: grid; gap: 6px; min-width: 0; }
+.ae-more-body input { width: 100%; min-width: 0; box-sizing: border-box; }
+.ae-save { width: 100%; }
+body[data-place] #app .ae-save { background: linear-gradient(180deg, #f6dca2, #d9ac5e); color: #1a1206; border-color: var(--p-gold); font-weight: 600; }
+
+/* the three passes, each a row you can tap to log it */
+body[data-place] #app button.ae-corr { width: 100%; min-height: 56px; margin: 0; padding: 10px 4px 10px 16px; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; color: var(--p-cream); font: inherit; text-align: left; cursor: pointer; flex-wrap: nowrap; }
+body[data-place] #app button.ae-corr > span:first-child { display: grid; gap: 2px; min-width: 0; }
+body[data-place] #app button.ae-corr b { font: 400 17px/1.3 var(--p-serif); color: var(--p-cream); overflow-wrap: anywhere; }
+body[data-place] #app button.ae-corr .stat-s { font: 13px/1.4 var(--sans); color: var(--p-soft); overflow-wrap: anywhere; }
+body[data-place] #app button.ae-corr .pill { flex: none; }
+.ae-corr.st-chains::before { background: var(--ae-amber); }
+.ae-corr.st-unlogged::before { background: rgba(207, 198, 180, .35); box-shadow: none; }
+.ae-corr.fresh { background: linear-gradient(90deg, rgba(244, 212, 148, .06), transparent 70%); }
+
+/* folds: the older tools, each under a plain heading */
+body[data-place] #app .ae-fold { margin: 0; }
+body[data-place] #app .ae-fold > :not(summary) { margin-top: 10px; }
+body[data-place] #app .ae-fold > .glass, body[data-place] #app .ae-fold > .ae-stagebox { background: none; border: 0; box-shadow: none; padding: 0; }
+.ae-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.ae-ice h3 { margin: 0 0 4px; font: 400 18px var(--p-serif); color: var(--p-cream); }
+.ae-feed > span:first-child { display: grid; gap: 2px; min-width: 0; flex: 1 1 200px; }
+.ae-links { display: flex; gap: 6px; flex: none; }
+.ae-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--p-rim); border-radius: 12px; color: var(--p-gold); font-size: 14px; text-decoration: none; }
+body[data-place] .pk-ref .chip, body[data-place] .pk-ref button { min-height: 44px; }
+body[data-place] .pk-ref a, body[data-place] .pk-ref-btn { min-height: 44px; display: inline-flex; align-items: center; }
+.ae-start { margin: 8px 0 0; }
+body[data-place] #ae-summary { margin: 10px 0 14px; }
+body[data-place] .ae-gauge { background: rgba(251, 241, 221, .03); border-color: var(--p-rim); box-shadow: none; }
+body[data-place] .ae-gauge::before { display: none; }
+body[data-place] .ae-gauge b { font: 400 24px/1.2 var(--p-serif); color: var(--p-cream); text-shadow: none; }
+body[data-place] .ae-light h2 { font: 400 23px/1.25 var(--p-serif); color: var(--p-cream); }
+.ae-opt input { inset: 0; width: 100%; height: 100%; margin: 0; z-index: 1; cursor: pointer; }
+body[data-place] #app .pill { font-family: var(--sans); letter-spacing: .01em; border-radius: 999px; padding: 4px 10px; }
