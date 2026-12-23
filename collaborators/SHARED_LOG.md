@@ -1,3 +1,9 @@
+## [2026-12-23] Claude · The Fort: music
+
+"I need music and sound added. Start with music", then "Just make real recordings" (Joseph). Seventeen recorded pieces from the soundtrack of the free game 0 A.D. (Wildfire Games, CC BY-SA 3.0; credits and changes in `audio/fort/CREDITS.md`, and in the game's Music and sound sheet). `js/music.js` picks by what is happening: six by day, one at dawn, two in the evening, two at night, winter's own, one low one when raiders are on the road, drums in the fight, a trumpet when they are beaten. A calm piece plays once and the land is quiet for a while. The speaker button turns on music and sounds, then opens their switches and volumes. Nothing is fetched before that, and tracks are streamed, never kept for offline (30 MB in all).
+
+Checked by measuring the output in each state, by touch, at phone size; not heard by ear. The building and battle sounds are still the made ones; real ones are next.
+
 ## [2026-12-23] Claude · The Fort: placing a keep no longer stops the picture
 
 Working out a keep's ten thousand pieces held the screen for 0.7 s on the test machine. It is done on a background thread now (`js/site-worker.js`; `js/draw.js` names the models without three.js), and the hand-over takes 0.02 s. Until the answer is back the outline stands there. No background thread, or it fails: the same sums are done where they were, only slower; both were tried. The pictures match.
