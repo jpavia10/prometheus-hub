@@ -27,8 +27,13 @@
   /* ---------- what each subject has from the last scan ---------- */
   function heads(D, id) { return D.signals.filter((x) => x.subject === id).sort((a, b) => String(b.at || "").localeCompare(String(a.at || ""))); }
   let sel = null, PL = null, aim = 0, from = MOUTH, to = null, flash = -9;
-  function choose(id, S) { sel = id; aim = 0; flash = S ? S.t : flash; logAll = false; if (PL) PL.refresh(); paintLog(); }
+  function choose(id, S) { sel = id; aim = 0; said = null; flash = S ? S.t : flash; logAll = false; if (PL) PL.refresh(); paintLog(); }
 
+  /* what the sky draws is read once and kept until something changes (a save, or the scan moving on), not parsed afresh 60 times a second */
+  let FC = null;
+  const frame = () => FC || (FC = { D: O.data(), n: new Map() });
+  const freshN = (id) => { const f = frame(); if (!f.n.has(id)) f.n.set(id, O.fresh(id).length); return f.n.get(id); };
+  addEventListener("pk:store", () => { FC = null; });
   let covers = [], coverAt = -9;
   function covered(S, x, y, w, ht) {
     if (S.t - coverAt > 0.5 || S.t < coverAt) { coverAt = S.t; covers = [...document.querySelectorAll(".hero h1, .hero .kicker, [data-place-now] > *")].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height); }
@@ -43,7 +48,7 @@
       if (inside(x, y, DOME.map((p) => scr(S, p)))) { if (D.state !== "scanning") O.scan(); return; }
     },
     draw(g, S) {
-      const D = O.data(), subs = D.subjects, P = stars(subs.length), t = S.t, scanning = D.state === "scanning";
+      const D = frame().D, subs = D.subjects, P = stars(subs.length), t = S.t, scanning = D.state === "scanning";
       const mouth = scr(S, MOUTH), pts = P.map((p) => scr(S, p)), maxI = Math.max(1, ...subs.map((s) => s.ideas || 1));
       aim = S.still ? 1 : Math.min(1, aim + S.dt * 1.4);
       /* the constellation */
@@ -61,13 +66,13 @@
       /* the dome's screens glow when there are headlines */
       if (D.signals.length || scanning) { g.save(); g.globalCompositeOperation = "lighter"; for (const p of SCREENS) { const q = scr(S, p), r = S.per(0.035) * (scanning && !S.still ? 1 + 0.25 * Math.sin(t * 6) : 1); const gr = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); gr.addColorStop(0, `rgba(170,200,255,${0.45 * S.fade})`); gr.addColorStop(1, "rgba(150,180,255,0)"); g.fillStyle = gr; g.fillRect(q[0] - r, q[1] - r, r * 2, r * 2); } g.restore(); }
       /* the stars and their names */
-      const placed = [], order = subs.map((s, i) => i).sort((a, b) => (subs[b].id === sel) - (subs[a].id === sel));
+      const placed = [], counts = [], order = subs.map((s, i) => i).sort((a, b) => (subs[b].id === sel) - (subs[a].id === sel));
       order.forEach((i) => { const s = subs[i];
-        const p = pts[i], c = rgb(COL[i % COL.length]), on = s.id === sel, n = heads(D, s.id).length, r = S.per(0.008 + 0.014 * ((s.ideas || 1) / maxI)) * (on ? 1.35 : 1);
+        const p = pts[i], c = rgb(COL[i % COL.length]), on = s.id === sel, n = freshN(s.id), r = S.per(0.008 + 0.014 * ((s.ideas || 1) / maxI)) * (on ? 1.35 : 1);
         const tw = S.still ? 1 : 0.85 + 0.15 * Math.sin(t * 1.7 + i * 1.3) + (on ? 0.3 * Math.exp(-(t - flash) * 2) : 0);
         g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 4.5); gr.addColorStop(0, `rgba(${c.join(",")},${0.75 * tw * S.fade})`); gr.addColorStop(0.25, `rgba(${c.join(",")},${0.3 * tw * S.fade})`); gr.addColorStop(1, `rgba(${c.join(",")},0)`); g.fillStyle = gr; g.fillRect(p[0] - r * 4.5, p[1] - r * 4.5, r * 9, r * 9);
         g.fillStyle = `rgba(255,255,255,${0.95 * S.fade})`; g.beginPath(); g.arc(p[0], p[1], r * 0.45, 0, Math.PI * 2); g.fill(); g.restore();
-        if (n && !on) { g.save(); g.globalAlpha = S.fade; g.fillStyle = `rgb(${c.join(",")})`; g.font = `600 13px ${SANS}`; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(String(n), p[0] + r * 1.4, p[1] - r * 1.4); g.restore(); }
+        if (n && !on) counts.push({ n: String(n), p, r, c });
         const name = s.name;
         {
           g.save(); g.globalAlpha = S.fade; g.font = `${on ? 600 : 500} ${on ? 16 : 13}px ${on ? SERIF : SANS}`; g.textAlign = "center"; g.textBaseline = "top";
@@ -79,11 +84,20 @@
           g.fillStyle = on ? "#fbf1dd" : `rgb(${c.join(",")})`; g.fillText(name, x, y + 1); g.restore();
         }
       });
+      /* how many headlines each star still has for you to look through: kept inside the screen and off the names (fresh eyes, 23 Dec) */
+      g.save(); g.globalAlpha = S.fade; g.font = `600 13px ${SANS}`; g.textBaseline = "middle";
+      for (const k of counts) {
+        const tw = g.measureText(k.n).width, right = k.p[0] + k.r * 1.4 + tw + 6 <= S.w, x = right ? k.p[0] + k.r * 1.4 : k.p[0] - k.r * 1.4 - tw, y = k.p[1] - k.r * 1.4;
+        const b = [x - 3, y - 9, tw + 6, 18];
+        if (x < 4 || b[1] < 58 || covered(S, ...b) || placed.some((q) => b[0] < q[0] + q[2] && b[0] + b[2] > q[0] && b[1] < q[1] + q[3] && b[1] + b[3] > q[1])) continue;
+        placed.push(b); g.fillStyle = `rgb(${k.c.join(",")})`; g.textAlign = "left"; g.fillText(k.n, x, y);
+      }
+      g.restore();
       if (!subs.length) { const p = scr(S, uv(540, 420)); g.save(); g.globalAlpha = S.fade; g.font = `500 14px ${SANS}`; g.fillStyle = "#fbf1dd"; g.textAlign = "center"; g.fillText("No subjects yet. Add one below and it becomes a star.", clamp(p[0], 160, S.w - 160), p[1]); g.restore(); }
     },
   };
   function starAt(x, y, S) {
-    const D = O.data(), pts = stars(D.subjects.length).map((p) => scr(S, p)), rr = Math.max(24, S.per(0.04));
+    const D = frame().D, pts = stars(D.subjects.length).map((p) => scr(S, p)), rr = Math.max(24, S.per(0.04));
     let best = null, bd = rr; pts.forEach((p, i) => { const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = i; } }); return best;
   }
 
@@ -114,12 +128,15 @@
      One field adds a subject. Every change goes through the page's own OBSERVATORY functions. */
   let said = null, logAll = false;
   const PAGE = 5;
-  function act(kind, x) {
-    const undo = kind === "keep" ? O.keep(x) : O.dismiss(x); if (!undo) return;
+  /* Fresh eyes (23 Dec 2026): the answer is one line in the room, never a toast as well (two of them used to pile up over the page). A
+     headline kept or let go from its row is answered in the row's place; one kept from the gold card, right under the card. */
+  const keyOf = (x) => `${(x && x.url) || ""}|${(x && x.title) || ""}`;
+  function act(kind, x, fromRow) {
+    const list = O.fresh(sel || null), at = fromRow ? list.findIndex((y) => keyOf(y) === keyOf(x)) : -1;
+    const undo = kind === "keep" ? O.keep(x) : O.dismiss(x); FC = null; if (!undo) return;
     const short = x.title.length > 70 ? x.title.slice(0, 68) + "…" : x.title;
-    let once = false; const back = () => { if (once) return; once = true; undo(); said = { text: "Put back as it was." }; paintLog(); if (PL) PL.refresh(); };
-    said = { text: kind === "keep" ? `Kept "${short}" in your notes.` : `Let go of "${short}".`, undo: back };
-    if (PK.toast) PK.toast(kind === "keep" ? "Kept in your notes." : "Let go.", 6000, back);
+    let once = false; const back = () => { if (once) return; once = true; undo(); said = { text: "Put back as it was.", at: said && said.at }; paintLog(); if (PL) PL.refresh(); };
+    said = { text: kind === "keep" ? `Kept "${short}" in your notes.` : `Let go of "${short}".`, undo: back, at: at >= 0 ? at : null };
     const i = O.data().subjects.findIndex((s) => s.id === x.subject); if (i >= 0 && PL && PL.scene && kind === "keep") flash = PL.scene.S.t;
     paintLog(); if (PL) PL.refresh();
   }
@@ -129,8 +146,8 @@
   function paintLog() {
     const D = O.data(), subs = D.subjects, name = (id) => (subs.find((x) => x.id === id) || {}).name || "a subject you dropped";
     const s = sel && subs.find((x) => x.id === sel), left = O.fresh(s ? s.id : null), scanning = D.state === "scanning";
-    const head = H("div.ob-log-head", null, H("h2", null, s ? `On ${s.name}` : "Found in the sky"),
-      scanning ? null : H("button.ob-btn", { type: "button", onclick: () => O.scan() }, D.scanned ? "Scan again" : "Scan now"));
+    const head = H("div.ob-log-head", null, H("h2", null, s ? `On ${s.name}` : "Found in the sky"));
+    const stale = D.scanned && Date.now() - new Date(D.scanned).getTime() > 864e5;
     const line = scanning ? `Looking… ${D.progress.done} of ${D.progress.total} subjects. The headlines land here.`
       : D.state === "failed" ? `The last scan failed (${D.error || "news search unreachable"}). Your headlines from before are kept.`
       : D.scanned ? `${left.length ? left.length + " to look through" : "Nothing left to look through"} · scanned ${ago(D.scanned)} · from the public Hacker News search, not checked`
@@ -144,14 +161,18 @@
         H("p.ob-row-k", null, H("i", { "aria-hidden": "true" }), name(x.subject)),
         /^https?:\/\//.test(x.url || "") ? H("a.ob-row-t", { href: x.url, target: "_blank", rel: "noopener" }, x.title) : H("span.ob-row-t", null, x.title),
         H("div.ob-row-f", null, H("p.ob-row-m", null, `${x.source || "Hacker News"}${x.at ? " · " + ago(x.at) : ""}${pts(x.points)}`),
-          H("div.ob-row-acts", null, H("button.ob-btn.keep", { type: "button", onclick: () => act("keep", x) }, "Keep"), H("button.ob-btn", { type: "button", onclick: () => act("dismiss", x) }, "Let go")))); });
+          H("div.ob-row-acts", null, H("button.ob-btn.keep", { type: "button", onclick: () => act("keep", x, true) }, "Keep"), H("button.ob-btn", { type: "button", onclick: () => act("dismiss", x, true) }, "Let go")))); });
     const more = !logAll && left.length > PAGE ? H("button.ob-btn.ob-more", { type: "button", onclick: () => { logAll = true; paintLog(); } }, `Show ${left.length - PAGE} more`) : null;
     const saidEl = said ? H("p.ob-said", { role: "status" }, H("span", null, said.text), said.undo ? H("button.ob-btn", { type: "button", onclick: said.undo }, "Undo") : null) : null;
+    const inRow = saidEl && typeof said.at === "number" && said.at <= rows.length, onAdd = saidEl && said.at === "add";
+    if (inRow) rows.splice(said.at, 0, saidEl);
+    /* the gold button scans whenever the card has no headline to offer; while it has one, the scan waits quietly at the foot of the log */
+    const rescan = !scanning && D.scanned && left.length && !stale ? H("div.ob-rescan", null, H("span", null, `Last scan ${ago(D.scanned)}`), H("button.ob-btn", { type: "button", onclick: () => O.scan() }, "Scan again")) : null;
     const inp = H("input", { name: "name", required: true, maxlength: "60", placeholder: "A word or two", "aria-label": "A new subject to watch" });
     const add = H("form.ob-add", { id: "ob-log-add", onsubmit: (e) => { e.preventDefault(); const a = O.addSubject(inp.value); if (!a) return;
-        said = { text: `Now watching ${a.subject.name}: it's a star in the sky. Scan to bring in its headlines.`, undo: () => { a.undo(); said = { text: "Put back as it was." }; paintLog(); if (PL) PL.refresh(); } }; paintLog(); if (PL) PL.refresh(); } },
+        said = { text: `Now watching ${a.subject.name}: it's a star in the sky. Scan to bring in its headlines.`, at: "add", undo: () => { a.undo(); said = { text: "Put back as it was.", at: "add" }; paintLog(); if (PL) PL.refresh(); } }; paintLog(); if (PL) PL.refresh(); } },
       H("label", null, "Watch another subject", inp), H("button.ob-btn", { type: "submit" }, "Watch it"));
-    log.replaceChildren(...[head, H("p.ob-line", null, line), saidEl, chips, ...rows, more, add].filter(Boolean));
+    log.replaceChildren(...[saidEl && !inRow && !onAdd ? saidEl : null, head, H("p.ob-line", null, line), chips, ...rows, more, onAdd ? saidEl : null, add, rescan].filter(Boolean));
   }
 
   /* ---------- the shelves ---------- */
@@ -189,7 +210,7 @@
   PL = PK.place({ scene, now, shelves, desk: { title: "Everything in the observatory", note: "Your subjects, every headline, your notes and your forecasts" } });
   addEventListener("pk:store", () => PL && PL.refresh());
   /* the scan's state lives in app.js, not the store: watch it so the card and beam follow a scan from start to end */
-  let was = ""; setInterval(() => { const d = O.data(), s = d.state + d.progress.done; if (s !== was) { was = s; if (PL) PL.refresh(); paintLog(); } }, 400);
+  let was = ""; setInterval(() => { const d = O.data(), s = d.state + d.progress.done; if (s !== was) { was = s; FC = null; if (d.state === "scanning") said = null; if (PL) PL.refresh(); paintLog(); } }, 400);
   addEventListener("pk:store", paintLog); paintLog();
   window.__observatoryRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), stars: () => stars(O.data().subjects.length), sel: () => sel, choose };
 })();
