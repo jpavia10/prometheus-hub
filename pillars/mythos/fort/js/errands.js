@@ -1,14 +1,14 @@
 /* Joseph's people about their day: from each place of work to the nearest store and back with a load, and from the homes to the market, the well
    and the tavern. Worked out once each time he builds, only along ground a man could walk; the clock then says where each one is, so it costs
    nothing to keep and nobody can get stuck. The stores do not wait for them: what a building makes is in realm.js. No drawing here. */
-import { isSurface } from "./pieces.js"; import { hash2 } from "./land.js";
+import { isSurface } from "./pieces.js"; import { hash2 } from "./land.js"; import { stepOf } from "./plan.js";
 /* what they carry away, and how many people for each building or tile */
 export const LOAD = { lumber: ["carrylog", 2], quarry: ["carrystone", .5], mine: ["carryiron", 2], farm: ["carrywheat", .24], orchard: ["carrysack", .12], vineyard: ["carrysack", .12], windmill: ["carrysack", 1], watermill: ["carrysack", 1], brewery: ["carrysack", 1], forge: ["carryiron", 1] };
 export const STORES = new Set(["warehouse", "granary", "keep", "market", "townhall", "dock"]), VISIT = new Set(["market", "tavern", "inn", "well", "chapel", "bakery", "fountain", "townhall", "library", "bathhouse"]), HOMES = new Set(["house", "cottage", "townhouse", "roundhouse", "manor"]);
 const hyp = Math.hypot, FAR = 46, PACE = .4, REST = 2.6;
 /* open(x, y): can someone stand there */
 export function errands(blocks, open, cap = 40) {
-  const door = (b) => { if (isSurface(b.type)) return [b.x + .5, b.y + .5]; const f = b.foot || [0, 0, 1, 1, b.rotation || 0], x0 = b.x - f[0], y0 = b.y - f[1], cx = x0 + f[2] / 2, cy = y0 + f[3] / 2; for (let k = 0; k < 4; k++) { const r = (f[4] + k) % 4, p = r === 1 ? [x0 + f[2] + .32, cy] : r === 3 ? [x0 - .32, cy] : r === 0 ? [cx, y0 + f[3] + .32] : [cx, y0 - .32]; if (open(...p)) return p; } return null; };
+  const door = (b) => { if (isSurface(b.type)) return [b.x + .5, b.y + .5]; if (b.foot && b.foot[5]) { const p = stepOf(b, .32); return open(...p) ? p : null; } const f = b.foot || [0, 0, 1, 1, b.rotation || 0], x0 = b.x - f[0], y0 = b.y - f[1], cx = x0 + f[2] / 2, cy = y0 + f[3] / 2; for (let k = 0; k < 4; k++) { const r = (f[4] + k) % 4, p = r === 1 ? [x0 + f[2] + .32, cy] : r === 3 ? [x0 - .32, cy] : r === 0 ? [cx, y0 + f[3] + .32] : [cx, y0 - .32]; if (open(...p)) return p; } return null; };
   const leg = (a, b) => { const n = Math.ceil(hyp(b[0] - a[0], b[1] - a[1]) / .22); for (let i = 1; i < n; i++) { const x = a[0] + (b[0] - a[0]) * i / n, y = a[1] + (b[1] - a[1]) * i / n; if (!ok(x, y) || !ok(x + .14, y) || !ok(x - .14, y) || !ok(x, y + .14) || !ok(x, y - .14)) return false; } return true; };
   const seen = new Map(), key = (x, y) => Math.floor(x) * 8192 + Math.floor(y), ok = (x, y) => { const k = key(x, y); let v = seen.get(k); if (v === undefined) seen.set(k, v = open(Math.floor(x) + .5, Math.floor(y) + .5)); return v; };
   /* spread out from every place in the list at once; each tile then knows the way to the nearest of them */

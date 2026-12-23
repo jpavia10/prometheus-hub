@@ -4,6 +4,7 @@
    paint    dragging lays a line or a field of it
    lit      its windows glow at night
    Adding a piece: add it here, model it in models.js, add its name to validate_world.py. The unit test checks all three agree. */
+import { SIZED, readPlan, goodPlan } from "./plan.js";
 export const CATS = ["Defense", "Housing", "Resources", "Town", "Land", "Nature", "Life", "Wonder"];
 const T = (cat, label, color, o = {}) => ({ cat, label, color, ...o });
 export const TYPES = {
@@ -108,10 +109,10 @@ export const share = (a, b) => (a === "wall" && (b === "wall" || b === "stairs")
    Facing: 0 south (down the map's y), 1 east, 2 north, 3 west. A big building from before 22 Dec 2026 without a foot is still one tile. */
 export const FOOT = { keep: [7, 7], barracks: [4, 3], range: [4, 3], manor: [3, 3], inn: [2, 2], lumber: [3, 2], mine: [3, 3], windmill: [2, 2], watermill: [2, 2], greenhouse: [3, 2], market: [3, 3], forge: [2, 2], granary: [2, 2], stable: [3, 2], library: [3, 3], townhall: [5, 4], clocktower: [2, 2], chapel: [3, 2], workshop: [2, 2], warehouse: [3, 2], tavern: [2, 2], brewery: [3, 2], healer: [2, 2], school: [3, 2], bank: [3, 2], embassy: [3, 3], bathhouse: [3, 3], theater: [5, 5], observatory: [3, 3], lighthouse: [3, 3], shrine: [2, 2], eldertree: [3, 3], orrery: [3, 3], fountain: [2, 2] };
 export const footFor = (type, rot = 0) => { const f = FOOT[type]; if (!f) return null; const [w, d] = rot & 1 ? [f[1], f[0]] : f; return [(w - 1) >> 1, (d - 1) >> 1, w, d, rot & 3]; };
-export const tilesOf = (b) => { if (!b.foot) return [[b.x, b.y]]; const [l, t, w, d] = b.foot, o = []; for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) o.push([b.x - l + i, b.y - t + j]); return o; };
+export const tilesOf = (b) => { if (!b.foot) return [[b.x, b.y]]; const [l, t, w, d, , plan] = b.foot, o = [], p = plan ? readPlan(plan) : null; for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) if (!p || p.at(i, j)) o.push([b.x - l + i, b.y - t + j]); return o; };
 /* soft ground and plants make way for a building that covers them. They stay in the world and show again when it goes */
 export const gives = (t) => { const T = TYPES[t]; return !!T && (!!T.flora || t === "hedge" || t === "reeds" || t === "boulder" || !!T.surface && !T.water && !["road", "street", "quarry", "bridge"].includes(t)); };
 /* a foot that could be right: whole numbers, its own tile inside it, the size its type has */
-export const goodFoot = (b) => { const f = b.foot; if (!f) return true; if (!Array.isArray(f) || f.length !== 5 || !f.every(Number.isInteger)) return false; const [l, t, w, d, r] = f, F = FOOT[b.type]; return !!F && r >= 0 && r < 4 && l >= 0 && t >= 0 && l < w && t < d && (r & 1 ? w === F[1] && d === F[0] : w === F[0] && d === F[1]); };
-export const footCode = (f) => f ? 1 + f[0] + f[1] * 8 + f[2] * 64 + f[3] * 512 + f[4] * 4096 : 0;
-export const footFrom = (c) => c ? (c--, [c & 7, (c >> 3) & 7, (c >> 6) & 7, (c >> 9) & 7, (c >> 12) & 3]) : null;
+export const goodFoot = (b) => { const f = b.foot; if (!f) return true; if (Array.isArray(f) && f.length === 6) { /* one he sized himself */ if (!SIZED.has(b.type) || !goodPlan(f[5]) || !f.slice(0, 5).every(Number.isInteger)) return false; const p = readPlan(f[5]); return p.w === f[2] && p.d === f[3] && f[4] >= 0 && f[4] < 4 && f[0] >= 0 && f[1] >= 0 && p.at(f[0], f[1]) > 0; } if (!Array.isArray(f) || f.length !== 5 || !f.every(Number.isInteger)) return false; const [l, t, w, d, r] = f, F = FOOT[b.type]; return !!F && r >= 0 && r < 4 && l >= 0 && t >= 0 && l < w && t < d && (r & 1 ? w === F[1] && d === F[0] : w === F[0] && d === F[1]); };
+export const footCode = (f) => { if (!f) return 0; const n = 1 + f[0] + f[1] * 8 + f[2] * 64 + f[3] * 512 + f[4] * 4096; return f[5] ? n + "." + f[5] : n; };
+export const footFrom = (c) => typeof c === "string" && c.includes(".") ? [...footFrom(+c.split(".")[0]), c.split(".")[1]] : c ? (c--, [c & 7, (c >> 3) & 7, (c >> 6) & 7, (c >> 9) & 7, (c >> 12) & 3]) : null;

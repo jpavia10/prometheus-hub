@@ -43,8 +43,9 @@ export class Command {
   welcome(b) { const g = Object.entries(b.got).map(([r, n]) => `${n.toLocaleString("en-US")} ${r}`).join(", "); this.toast(`While you were away your town made ${g}.`, 6000); }
 
   /* ---- paying for what he builds ---- */
-  bill(up, was) { const c = {}, add = (k, m = 1) => { if (k) for (const r in k) c[r] = (c[r] || 0) + k[r] * m; }; for (const b of up) { const o = was(b.id); if (!o) for (let l = 1; l <= (b.type === "wall" ? 1 : b.level || 1); l++) add(costOf(b.type, l)); else if ((b.level || 1) > (o.level || 1) && o.type === b.type) for (let l = (o.level || 1) + 1; l <= b.level; l++) add(costOf(b.type, l)); } return c; }
+  bill(up, was) { const c = {}; for (const b of up) { const k = this.R.toward(b, was(b.id)); for (const r in k) c[r] = (c[r] || 0) + k[r]; } return c; }
   lacks(c) { const s = this.R.short(c); if (!s) return false; this.toast(`You need ${this.R.lack(c)}.`, 4200, "Your stores", () => this.ledger()); this.flash(s.r); return true; }
+  priceTo(b, was) { if (this.R.free) return ""; return words(this.R.toward(b, was)) || "free"; }
   price(type, level = 1) { if (this.R.free) return ""; const k = costOf(type, level); return k && Object.keys(k).length ? Object.entries(k).map(([r, n]) => `${n.toLocaleString("en-US")} ${r}`).join(", ") : "free"; }
 
   /* ---- the stores ---- */

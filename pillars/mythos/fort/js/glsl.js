@@ -92,7 +92,7 @@ void main(){
   else { c*=.9+.18*grain; }
   if(m!=13&&m!=17&&m!=16&&m!=21){ c*=mix(1.,.82+.18*smoothstep(0.,.22,vY),step(.0,vY)); float s=uSnow*smoothstep(.26,.50,N.y+.22*(nz.g-.5)+.1*(grain-.5)); c=mix(c,vec3(.80,.86,.95),s*.94); spec*=1.-s; }
   vec3 r=lit(c,N,vW,ao,max(vY,0.),wrap)+em+spec*uSunCol*.35*shadowAt(vW,N);
-  r=finish(r,vW,max(vY,0.)); if(uGhost.a>0.){ r=mix(r,uGhost.rgb,.42); outC=vec4(r,uGhost.a); } else outC=vec4(r,1.); }`;
+  r=finish(r,vW,max(vY,0.)); if(uGhost.a>0.){ r=mix(r,uGhost.rgb,uGhost.a>1.?.10:.42); outC=vec4(r,min(uGhost.a,1.)); } else outC=vec4(r,1.); }`;
 /* ------------------------------------------------ the ground, the roads, the fields and all water ------------------------------------------------ */
 export const GROUND_VERT = /* glsl */`
 uniform mat4 projectionMatrix, viewMatrix; uniform vec2 uOrg, uGu, uGv; uniform sampler2D tHeight; in vec2 aG; out vec3 vW; out float vH;
