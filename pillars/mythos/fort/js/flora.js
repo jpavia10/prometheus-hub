@@ -2,7 +2,7 @@
    game's own angle into a small atlas (normals + shade), then drawn as one lit card per tree: a wood of thousands costs little. */
 import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js";
 import { COMMON, LEAF_VERT, LEAF_FRAG } from "./glsl.js";
-import { hash2 } from "./land.js";
+import { hash2 } from "./land.js"; import { treesIn } from "./woods.js";
 export const KIND = { oak: 0, pine: 1, birch: 2, willow: 3, blossom: 4, apple: 5, shrub: 6, poplar: 7 };
 const CELLS = { oak: [0, 1, 2], pine: [3, 4, 15], birch: [5], willow: [6], blossom: [7], apple: [8], shrub: [9], poplar: [10] }, BARE = { oak: [11, 12], birch: [13], willow: [14], blossom: [12], apple: [12], shrub: [12], poplar: [13], pine: [3] };
 export const cellOf = (k, r) => { const c = CELLS[k]; return c[Math.floor(r * c.length) % c.length]; };
@@ -55,11 +55,10 @@ export function tuftTexture() {
   cell(6, () => { for (let i = 0; i < 20; i++) { const x = (r() - .5) * 90, h = 62 + r() * 44, l = (r() - .5) * 24; blade(x, h * .7, l * .7, 3, "#7d9a68"); for (let k = 0; k < 6; k++) { const s = .8 + r() * .4; g.fillStyle = `rgb(${150 * s | 0},${122 * s | 0},${206 * s | 0})`; g.beginPath(); g.ellipse(x + l * (.7 + k * .06), -h * (.62 + k * .075), 5.2, 5, 0, 0, 7); g.fill(); } } });
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.premultiplyAlpha = true; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 2; return t;
 }
-/* wild woods of one 40 x 40 square, sorted so that a prefix is an even thinning. Never on or beside a piece, a road or water */
-export const WILD = 40;
-export function wildWood(land, cx, cy, roadAt) {
-  const x0 = cx * WILD, y0 = cy * WILD, out = [], rocks = [], st = 1.55; const n = Math.ceil(WILD / st); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const gx = cx * n + i, gy = cy * n + j, a = hash2(gx, gy, 1), b = hash2(gx, gy, 2), x = x0 + (i + a) * st, y = y0 + (j + b) * st; const f = land.forestAt(x, y); const lone = hash2(gx, gy, 9) < .009; const edge = f + (hash2(gx >> 1, gy >> 1, 5) - .5) * .5; if (edge < .30 && !lone) continue; const h = land.heightAt(x, y); if (h < -.75 || h > 112) continue; if (roadAt(x, y) < 3.4) continue; const tx = Math.floor(x), ty = Math.floor(y); const p = land.plotAt(tx, ty); if (p) { let busy = false; for (let v = -1; v <= 1 && !busy; v++) for (let u = -1; u <= 1; u++) if (land.tile(tx + u, ty + v)) { busy = true; break; } if (busy) continue; }
-    if (lone && edge < .30 && hash2(gx, gy, 14) < .3) { rocks.push([x, h - .02, y, hash2(gx, gy, 15) * 6.28, .5 + .8 * hash2(gx, gy, 16), 1 + Math.floor(hash2(gx, gy, 17) * 5)]); continue; } const sp = hash2(gx, gy, 3), zone = hash2(Math.floor(x / 110), Math.floor(y / 110), 6) * .5 + hash2(Math.floor(x / 37), Math.floor(y / 37), 7) * .3; let k = h > 34 + sp * 26 || zone > .55 ? (sp < .9 ? "pine" : "birch") : sp < .60 ? "oak" : sp < .75 ? "birch" : sp < .86 ? "pine" : sp < .93 ? "poplar" : "shrub"; if (lone && edge < .30 && sp > .45) k = "shrub"; if (h < .1 && sp > .5) k = "willow"; const s = (k === "shrub" ? 1.15 : k === "pine" ? 2.7 : k === "poplar" ? 2.5 : 2.35) * (.78 + .5 * hash2(gx, gy, 4)); out.push([hash2(gx, gy, 8), x, h - .03, y, s, cellOf(k, hash2(gx, gy, 10)), hash2(gx, gy, 12), bareOf(k, hash2(gx, gy, 13)), KIND[k]]); }
-  out.sort((p, q) => p[0] - q[0]); const A = new Float32Array(out.length * 4), B = new Float32Array(out.length * 4); out.forEach((t, i) => { A.set([t[1], t[2], t[3], t[4]], i * 4); B.set([t[5], t[6], t[7], t[8]], i * 4); }); return { A, B, n: out.length, rocks };
+/* the woods of one 40 x 40 square (woods.js says what stands there), sorted so that a prefix is an even thinning. woods: what has been felled and is growing again */
+export { WILD } from "./woods.js";
+export function wildWood(land, cx, cy, roadAt, woods) {
+  const { trees, rocks } = woods ? woods.cell(cx, cy) : treesIn(land, cx, cy, roadAt), now = Date.now(), out = [], stumps = []; for (const t of trees) { const g = woods && woods.cut.size ? woods.grown(t.key, now) : 1; if (g < .5) stumps.push([t.x, t.h + .03, t.y, t.sd * 6.28, t.s * .31]); if (g > 0) out.push([t.x, t.h, t.y, t.s * g, cellOf(t.k, t.a), t.sd, bareOf(t.k, t.b), KIND[t.k]]); }
+  const A = new Float32Array(out.length * 4), B = new Float32Array(out.length * 4); out.forEach((t, i) => { A.set(t.slice(0, 4), i * 4); B.set(t.slice(4), i * 4); }); return { A, B, n: out.length, rocks, stumps };
 }
 void COMMON;
