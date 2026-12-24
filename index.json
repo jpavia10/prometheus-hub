@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-fort-fd-9-20261224-2048",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/51664401658",
+   "before": {
+    "ref": "main",
+    "commit": "ebb4b7b361866d9141144cd27baf7025a091bc90"
+   },
+   "after": {
+    "ref": "duet/fort-fd-9",
+    "commit": "ab63fe7f6b1454521d5e5715077e1b666f245716"
+   },
+   "taken": "2026-12-24T20:52:51Z"
+  },
+  {
    "label": "duet-fort-fd-9-20261224-2035",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/51662598923",
