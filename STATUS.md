@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): pigs, hens, a tannery and a candlemaker, with boots, saddles, candles and arrows that people use up. Unit-tested and played in the browser proof; how much food and strength they add over real days is a guess until it has been lived with.
+>
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): most buildings can be looked into, with furnished rooms and the people who are really there. Unit-tested for every building and floor and played in the browser proof; not yet seen on a real phone, and the roundhouse has no inside yet.
 >
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): Lord Joseph lives in the town. The game opens on him, he goes about his day, he goes where he is sent, and he cannot die. His rules are unit-tested and he is met in the browser proof; how he looks and moves on a real phone has not been seen yet.

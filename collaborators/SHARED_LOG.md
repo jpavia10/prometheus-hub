@@ -1,3 +1,16 @@
+## [2026-12-23] Claude · The Fort: pigs, hens, a tannery and a candlemaker
+
+"Pigs, chickens" · "make sure everything you said, add it" (Joseph, 23 Dec).
+
+- **Pigsty** (2 by 2): real pigs in the mud, a trough, a smokehouse from level 3. Ham, lard and hides. With a wood near by they live on acorns and cost nothing; otherwise barley, grain or windfalls.
+- **Henhouse** (2 by 1): hens in a run of woven hazel, eggs in the nest boxes, doves from level 3. Eggs and feathers.
+- **Tannery** (3 by 2): hides and oak bark in pits that darken, frames to dry on, a loft. Leather, boots, and saddles from level 3.
+- **Candlemaker** (2 by 2): wicks dipped in lard or beeswax and hung in rows.
+- **Wool** from the pastures; the weaver takes it as well as hemp. The hunter and the pastures send hides.
+- **All of it is used** (`js/comforts.js`, `js/kit.js`): boots make people walk and carry up to 14% faster and wear out; a candle burns on every table of an evening; riders in a saddle strike harder; the blacksmith fletches arrows with the feathers, and archers shoot them away.
+- Also mended: a workshop could stand idle because the stores held less than its people would have liked to carry, or because the first thing it could make lacked something. They now carry what there is and see to the next job.
+- Checked: 11 unit tests of the rules, and FORT-1 fattens, tans, dips and shoes.
+
 ## [2026-12-23] Claude · The Fort: look inside
 
 Approved by Joseph on 23 Dec: "See inside. A tap lifts the roof: real rooms with the people who live and work there."

@@ -15,7 +15,7 @@ TYPES = {
     # added 21 Dec 2026 with the remodel
     "palisade", "keep", "watchfire", "townhouse", "roundhouse", "watermill", "greenhouse", "haystack", "clocktower",
     "street", "hedge", "arch", "lantern", "pine", "birch", "willow", "blossom", "boulder", "reeds", "meadow", "lavender",
-    "stall", "cart", "campfire", "tent", "eldertree", "aqueduct", "orrery", "cascade", "hunter", "sawmill", "forester", "curing", "winery", "smithy", "charcoal", "weaver", "tailor",
+    "stall", "cart", "campfire", "tent", "eldertree", "aqueduct", "orrery", "cascade", "hunter", "sawmill", "forester", "curing", "winery", "smithy", "charcoal", "sty", "coop", "tannery", "chandler", "weaver", "tailor",
     # added 23 Dec 2026: what is only for show
     "brazier", "flowers", "planter", "rosearch", "pergola", "rosegarden", "rider", "bench", "sundial", "signpost", "barrels", "crates", "woodpile", "weapons", "target", "scarecrow",
 }
@@ -28,11 +28,11 @@ FOOT = {
     "library": (3, 3), "townhall": (5, 4), "clocktower": (2, 2), "chapel": (3, 2), "workshop": (2, 2), "warehouse": (3, 2),
     "tavern": (2, 2), "brewery": (3, 2), "healer": (2, 2), "school": (3, 2), "bank": (3, 2), "embassy": (3, 3),
     "bathhouse": (3, 3), "theater": (5, 5), "observatory": (3, 3), "lighthouse": (3, 3), "shrine": (2, 2),
-    "eldertree": (3, 3), "orrery": (3, 3), "fountain": (2, 2), "sawmill": (3, 2), "forester": (2, 2), "curing": (2, 2), "winery": (3, 2), "smithy": (3, 3), "charcoal": (2, 2), "weaver": (3, 2), "tailor": (2, 2), "pergola": (2, 2), "rider": (2, 2), "rosegarden": (3, 3),
+    "eldertree": (3, 3), "orrery": (3, 3), "fountain": (2, 2), "sawmill": (3, 2), "forester": (2, 2), "curing": (2, 2), "winery": (3, 2), "smithy": (3, 3), "charcoal": (2, 2), "sty": (2, 2), "coop": (2, 1), "tannery": (3, 2), "chandler": (2, 2), "weaver": (3, 2), "tailor": (2, 2), "pergola": (2, 2), "rider": (2, 2), "rosegarden": (3, 3),
 }
 # soft ground and plants make way under a big building; everything else keeps its tile
 # the pieces that can be made bigger, and how a plan is read: js/pieces.js and js/plan.js, kept in step by the unit test
-SIZED = {"curing", "winery", "smithy", "charcoal", "weaver", "tailor", "archer", "bakery", "ballista", "bank", "barracks", "bathhouse", "brewery", "catapult", "chapel", "clocktower", "cottage", "dock", "embassy", "forester", "forge", "fountain", "granary", "greenhouse", "healer", "house", "hunter", "inn", "keep", "library", "lighthouse", "lumber", "manor", "market", "mine", "observatory", "orrery", "range", "roundhouse", "sawmill", "school", "shrine", "stable", "statue", "tavern", "theater", "tower", "townhall", "townhouse", "warehouse", "watchfire", "watermill", "well", "windmill", "workshop"}
+SIZED = {"curing", "winery", "smithy", "charcoal", "sty", "coop", "tannery", "chandler", "weaver", "tailor", "archer", "bakery", "ballista", "bank", "barracks", "bathhouse", "brewery", "catapult", "chapel", "clocktower", "cottage", "dock", "embassy", "forester", "forge", "fountain", "granary", "greenhouse", "healer", "house", "hunter", "inn", "keep", "library", "lighthouse", "lumber", "manor", "market", "mine", "observatory", "orrery", "range", "roundhouse", "sawmill", "school", "shrine", "stable", "statue", "tavern", "theater", "tower", "townhall", "townhouse", "warehouse", "watchfire", "watermill", "well", "windmill", "workshop"}
 
 
 def good_plan(f, kind):
