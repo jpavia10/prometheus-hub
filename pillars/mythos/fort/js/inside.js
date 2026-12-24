@@ -90,7 +90,7 @@ const FIT = {
   watermill: [(r) => { if (r.w > .5 && r.d > .5) r.put("mill", (r.x0 + r.x1) / 2 + .1, (r.z0 + r.z1) / 2 - .04, 0); has("sacks", "sacks", "sacks", "shelf")(r); }, has("sacks", "sacks"), SLEEPING],
   stable: [(r) => { for (let i = 0; i < Math.floor(r.w / .36); i++) r.wall("stall", [2]); has("sacks", "barrel", "chest")(r); }, has("sacks", "barrel", "rack"), has("sacks", "sacks", "crates")], bathhouse: [(r) => { for (let i = 0; i < 4; i++) r.wall("tub"); has("shelf", "hearth", "stand")(r); }, has("tub", "tub", "shelf"), has("tub", "tub", "stand")], embassy: [(r) => { has("desk", "books", "hearth", "chest", "stand")(r); r.dine(6, .34); }, has("desk", "books", "stand"), SLEEPING],
   serai: [has("bed", "chest", "stand", "bed", "shelf"), has("bed", "chest", "crates", "sacks"), SLEEPING],
-  tannery: [has("vat", "rack", "chest", "shelf", "crates", "desk"), has("shelf", "crates"), SLEEPING], chandler: [has("hearth", "shelf", "stand", "shelf", "desk", "chest"), has("shelf", "crates"), SLEEPING],
+  tannery: [has("vat", "rack", "chest", "shelf", "crates", "desk"), has("shelf", "crates"), SLEEPING], ropewalk: [has("crates", "sacks", "shelf", "chest"), has("shelf", "crates"), SLEEPING], bowyer: [has("bench", "rack", "shelf", "chest", "stand", "desk"), has("bed", "shelf", "chest"), SLEEPING], chandler: [has("hearth", "shelf", "stand", "shelf", "desk", "chest"), has("shelf", "crates"), SLEEPING],
   store: [has("sacks", "crates", "barrel", "sacks", "crates", "casks", "sacks"), has("crates", "barrel", "sacks", "crates"), has("sacks", "crates", "sacks", "crates")], work: [has("shelf", "chest", "crates", "desk", "barrel"), has("crates", "sacks", "barrel"), SLEEPING],
 };
 FIT.magetower = CHAMBERS;

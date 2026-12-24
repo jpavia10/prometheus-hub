@@ -4,7 +4,7 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), ease = (a, b, v) => { co
 /* single strokes and calls. [what, how loud beside the others, 1: also at night] */
 export const STROKES = {
   lumber: [["axe", 1]], sawmill: [["wood", .7]], workshop: [["wood", 1]], quarry: [["pick", 1], ["chisel", .8]], mine: [["iron", 1], ["ox", .5]], forge: [["bellows", 1], ["iron", .7]], smithy: [["anvil", 1], ["bellows", .6], ["quench", .5]], farm: [["dig", 1]], orchard: [["leaf", 1]], vineyard: [["leaf", 1]],
-  pasture: [["sheep", 1], ["goat", .8], ["cow", .8]], sty: [["pig", 1]], coop: [["hens", 1]], weaver: [["loom", 1]], stable: [["donkey", .7], ["hoof", .6]], forester: [["dig", .7]],
+  pasture: [["sheep", 1], ["goat", .8], ["cow", .8]], sty: [["pig", 1]], coop: [["hens", 1]], ropewalk: [["ox", .4]], bowyer: [["wood", .5]], weaver: [["loom", 1]], stable: [["donkey", .7], ["hoof", .6]], forester: [["dig", .7]],
 };
 /* what goes on and on. night: how much of it is left at night */
 export const HUMS = { windmill: ["mill", .7, .2], watermill: ["mill", 1, .3], tavern: ["tavern", 1, 1], inn: ["tavern", .5, .7], market: ["market", 1, 0], forge: ["fire", .8, .4], charcoal: ["fire", 1, 1], smithy: ["fire", .4, .1] };
