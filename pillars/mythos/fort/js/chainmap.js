@@ -3,7 +3,7 @@
    Nothing is written down here about any good. What there is comes from goods.js, who makes what of what from trades.js, realm.js, fields.js and deep.js, and what a day brings and takes is the town's own rules, worked
    through on a copy of its stores. So a good that is added there is on this page the same day.
    openChains(realm, { faces, thumb, build }): faces draws the goods (faces.js), thumb(type) a building, build(type) puts one in his hand. Without them it still tells everything, in words. */
-import { GOODS, WARE, CALL, purse } from "./goods.js"; import { RECIPE, ASFOOD, SAYS, have } from "./trades.js"; import { MAKES } from "./realm.js"; import { CROPS } from "./fields.js"; import { REACH, FINDS } from "./deep.js"; import { KIND } from "./haul.js"; import { TYPES } from "./pieces.js"; import { Kit } from "./kit.js"; import { RARE, FOLK3 } from "./traders.js";
+import { BRANCHES } from "./winter.js"; import { GOODS, WARE, CALL, purse } from "./goods.js"; import { RECIPE, ASFOOD, SAYS, have } from "./trades.js"; import { MAKES } from "./realm.js"; import { CROPS } from "./fields.js"; import { REACH, FINDS } from "./deep.js"; import { KIND } from "./haul.js"; import { TYPES } from "./pieces.js"; import { Kit } from "./kit.js"; import { RARE, FOLK3 } from "./traders.js";
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), cap = (s) => s[0].toUpperCase() + s.slice(1), and = (L, w = "and") => (L.length > 1 ? `${L.slice(0, -1).join(", ")} ${w} ${L[L.length - 1]}` : L[0] || ""), many = (g) => /[^s]s$/.test(nameOf(g)), nameOf = (g) => CALL[g] || (WARE[g] && WARE[g].call) || SAYS[g] || g;
 /* a thing in the singular, with its article */
 const label = (t) => (TYPES[t] ? TYPES[t].label : t).toLowerCase(), one = (t) => { const l = label(t); return /s$/.test(l) && !/ss$/.test(l) ? l : (/^[aeiou]/.test(l) ? "an " : "a ") + l; };
@@ -14,7 +14,7 @@ export const DAY = 240;
 
 /* ---------- what there is, from the game's own lists ---------- */
 /* a town with plenty of what is needed and nothing of what is made, so that every way of doing a thing shows itself */
-const willing = (lv, has) => { const res = purse(); for (const g of Object.keys(WARE)) if (!(g in res)) res[g] = 0; res.logs = 1e5; res.feathers = 9; const own = new Proxy({}, { get: (_, k) => (has === null ? 0 : 1) }), men = Array.from({ length: 6 }, (_, i) => ({ id: i })); return { res, cap: new Proxy({}, { get: () => 1e9 }), has: own, folk: 1e3, larder: {}, yards: null, comforts: { heads: () => 1e3, booted: 0 }, mine: () => men, unit: () => ({ horse: 1, shot: 1 }), lv }; };
+const willing = (lv, has) => { const res = purse(); for (const g of Object.keys(WARE)) if (!(g in res)) res[g] = 0; res.logs = 1e5; res.feathers = 9; const own = new Proxy({}, { get: (_, k) => (has === null ? 0 : 1) }), men = Array.from({ length: 6 }, (_, i) => ({ id: i })); return { res, cap: new Proxy({}, { get: () => 1e9 }), has: own, folk: 1e3, larder: {}, yards: null, hearths: {}, comforts: { heads: () => 1e3, booted: 0 }, mine: () => men, unit: () => ({ horse: 1, shot: 1 }), lv }; };
 /* every step there is: { at: the building, lv: from which level, crop, need: { good: how much }, out: { good: how much } } */
 export function steps() {
   const L = [], seen = new Map(), add = (s) => { const k = [s.at, s.crop || "", Object.keys(s.need).sort(), Object.keys(s.out).sort()].join("|"), o = seen.get(k); if (o) { o.lv = Math.min(o.lv, s.lv); return; } seen.set(k, s); L.push(s); };
@@ -24,6 +24,7 @@ export function steps() {
   }
   /* what is dug, felled, shorn, hunted and picked. With a forge in the game a mine's iron comes up as ore */
   for (const at in MAKES) { const out = {}; for (const r in MAKES[at]) { if (r === "hands") continue; const g = r === "wood" ? "logs" : r === "iron" && at === "mine" && RECIPE.forge ? "ore" : r; if (g === "food" || g === "gold" || at === "workshop") { if (g === "food") { add({ at, lv: 1, need: {}, out: { food: MAKES[at].food } }); for (const f in ASFOOD) if (ASFOOD[f].includes(KIND[at])) add({ at, lv: 1, need: {}, out: { [f]: 1 } }); } continue; } if (known(g)) out[g] = MAKES[at][r]; } for (const g in out) add({ at, lv: 1, need: {}, out: { [g]: out[g] } }); }
+  if (known("firewood")) add({ at: "lumber", lv: 1, need: {}, out: { firewood: Math.round(MAKES.lumber.wood * BRANCHES) } }); /* the branches (winter.js) */
   FINDS.forEach((g, i) => { if (g !== "iron" && known(g)) add({ at: "mine", lv: Math.max(1, REACH.findIndex((d) => d > i)), need: {}, out: { [g]: 1 } }); });
   for (const crop in CROPS) { const c = CROPS[crop]; if (c.ware) for (const g in c.ware) if (known(g)) add({ at: "farm", crop, lv: 1, need: {}, out: { [g]: c.ware[g] } }); for (const f in ASFOOD) if (ASFOOD[f].includes(crop)) add({ at: "farm", crop, lv: 1, need: {}, out: { [f]: c.get } }); }
   /* and what only the traders bring, whether he hosts them or not */ for (const w in FOLK3) for (const [g, n] of FOLK3[w].sells) if (RARE[g] && known(g)) add({ at: w, trader: 1, lv: 1, need: {}, out: { [g]: n } });

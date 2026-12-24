@@ -1,3 +1,15 @@
+## [2026-12-24] Claude · The Fort: winter and firewood
+
+"Firewood byproduct from cutting timber or also explicitly selected for faster gains" (Joseph, 24 Dec). Both.
+
+- `js/winter.js`: the seasons go round with the town's year, which is a real week: snow from Sunday morning to Monday evening, his time. In the hour and season panel he can still keep one season, or take the real one.
+- Every tree felled for timber brings its branches home as firewood, on the men's shoulders. Each lumber camp has a switch: mostly timber, half and half, or firewood only. On firewood only the whole tree is split where it fell and comes home on a sledge. A timber camp cuts firewood by itself while the stores can hold no more timber.
+- Hearths burn it when it is cold. Without it a house is cold: the people say so, get less done and are worn down, but nobody dies of it. Sebastian warns in the autumn when there is too little. Kilns, vats, the forge and charcoal burners burn it before good timber, and leave the last 160 for the homes.
+- Winter looks different: snow with depth to it and blue shadows under a low sun, bare patches on steep roofs, slush on the paths, and smoke over every warm house (`js/glsl.js`, `scene.js`).
+- `js/firewood.js`: billets, the stack, the sledge and the bundle. `tools/fort/weeks.mjs` now plays the seasons too.
+- While he is away only as many trees come down as the stores can take and the hearths burn. Before, a camp went on felling for timber that was thrown away.
+- Checked: 11 unit tests, a step in FORT-1, and eight days of a small, a middle and a large town.
+
 ## [2026-12-24] Claude · The Fort: generations, and a level of detail for the street
 
 "Generations. A game year is a real week. A child learns a parent's trade and takes it over; the old die and are buried, and their families remember them." (approved by Joseph, 23 Dec)
