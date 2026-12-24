@@ -11,7 +11,7 @@ export class Fires {
   heads() { const P = this.R.people; return P ? P.L.length : this.R.folk || 0; }
   /* is this one shut: on fire, or being mended after it */
   shut(id) { return !!(this.on && this.on.id === id) || this.burnt.has(id); }
-  weight(b) { return this.R.works[b.id] || this.shut(b.id) || !isBuilding(b.type) ? 0 : ROOF[Math.min(5, b.level || 1)] * (TINDER[b.type] || (homely(b.type) || ["house", "cottage", "roundhouse", "townhouse"].includes(b.type) ? HOME * (1 + 1.5 * (this.R.chill || 0)) / 4 : 0)); }
+  weight(b) { return this.R.works[b.id] || this.shut(b.id) || !isBuilding(b.type) ? 0 : (this.R.has && this.R.has.firehouse ? .55 : 1) * ROOF[Math.min(5, b.level || 1)] * (TINDER[b.type] || (homely(b.type) || ["house", "cottage", "roundhouse", "townhouse"].includes(b.type) ? HOME * (1 + 1.5 * (this.R.chill || 0)) / 4 : 0)); }
   middle(b) { const f = b.foot || [0, 0, 1, 1]; return [b.x - f[0] + f[2] / 2, b.y - f[1] + f[3] / 2, Math.max(f[2], f[3])]; }
   /* the nearest water, and the way from it */
   water(b) { const [x, y] = this.middle(b); let best = null, d = FAR; for (const w of this.R.w.town()) { if (!WATER.includes(w.type) || w.id === b.id || this.R.works[w.id]) continue; const m = this.middle(w), e = hyp(m[0] - x, m[1] - y); if (e < d) { d = e; best = w; } } return best; }
