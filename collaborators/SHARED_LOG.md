@@ -1,3 +1,13 @@
+## [2026-12-24] Claude · The Fort: Lord Joseph's court
+
+"Now and then somebody brings him a quarrel or a wish; he decides, and it is remembered. The steward settles it when he is away, so it is never a chore." (approved by Joseph, 23 Dec)
+
+- `js/court.js`: every twenty to thirty minutes, by day and never in a raid, somebody stands before his door, and he goes to hear them. A wedding, a quarrel between neighbors, a family that lacks a well or a chapel, a child who would rather learn another trade, somebody whose husband or wife fell fighting, a child with a question.
+- Whoever comes is one of his people, and what they say of themselves is so. What he decides is done: they marry and move in together, the apprentice changes workshops, the money is paid. A promise has a week; kept or broken, they remember it.
+- They are glad of it or not for some days: it counts in how happy they are, it stands on their card, they say so in the street, and the chronicle has it.
+- If he doesn't come, the steward settles it after twelve minutes in the mildest way.
+- Checked: 13 unit tests and a step in FORT-1.
+
 ## [2026-12-24] Claude · The Fort: Sebastian, Sylade, Prometheus, and a chief with a name
 
 Joseph, 24 Dec: "Approved", of all six faces.
