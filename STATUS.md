@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the mine sends up ore, the forge smelts it, and a blacksmith makes tools, weapons, horseshoes and armor; the best smith becomes the master and sometimes makes a named piece. The rules are unit-tested and it is played through in the browser proof; how much stronger it makes an army is a guess until raids have been fought with it. A soldier's figure does not change with his gear yet: it is told on his card.
+
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): mills grind and bakers bake, a brewery and a press house make four drinks, and he sets how freely the tavern pours. The rules are unit-tested and it is played through in the browser proof; the amounts are guesses until he has lived with them.
 
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): hemp can be sown, and is woven, sewn and worn, or dried and smoked, each step by people he can watch. The rules are unit-tested and it is played through in the browser proof; how much cloth a town really goes through is a guess.
