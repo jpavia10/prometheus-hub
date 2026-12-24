@@ -1,3 +1,15 @@
+## [2026-12-23] Claude · The Fort: rain, a town in the puddles, and a film of it
+
+"better lighting, lights reflected in puddles, weather" (Joseph, 22 Dec) · "I want you to build me something that's jaw-dropping" (23 Dec).
+
+- **Weather** (`js/storm.js`). Clouds come over, take the sun and light the lamps; it rains, harder or softer; the ground wets in under a minute and dries in about four. By the clock it is wet about a fifth of the time; in winter that falls as snow. Hour and season has a choice: as it comes, clear, rain, storm.
+- **Wet ground.** Water stands in the low places of roads, earth, yards and squares, and what stands in it is the town itself: the picture is drawn a second time upside down about the ground, at half size, only while it is wet and near enough to see. Drops break it up. Roofs shine.
+- **Lightning** is a bolt from above the picture to the land, with branches, and it lights the whole town with its shadows. The thunder comes after it, the farther the later. Rain and thunder are the Hub's own recordings.
+- **Show my town** (`js/show.js`, the camera button): a minute and a half through his own fort, from the golden hour into a storm at night and out into the morning, with music. It picks the grandest buildings that stand; with little built it visits the league's towns too, by name. A tap ends it and everything is as it was.
+- On Lightest pictures there is no mirrored town, only the wet shine.
+
+Seen in software graphics. How fast it runs on a real phone is not checked: the second drawing is the thing to watch.
+
 ## [2026-12-23] Claude · The Fort: tribute comes down the road
 
 "It could have a tribute system, whereas the other AIs have to give me resources" · "it should all load up on carts" (Joseph, 22 Dec).

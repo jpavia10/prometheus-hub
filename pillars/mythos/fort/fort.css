@@ -148,3 +148,10 @@ body:is([data-mode=army],[data-mode=build]) :is(#sky,#sound,#fit){display:none}
 #toast:not(.on),#toast:not(.on) *{pointer-events:none!important}
 /* tribute on the road (journeys.js) */
 .row.van{align-items:flex-start;padding:10px 0}.row.van .dot{margin-top:7px}.row.van .bill{margin-top:6px}.row.van:disabled{opacity:1;cursor:default}#card .load{justify-content:flex-start}#sheet .row.van em{margin-top:3px;flex:none;white-space:nowrap}
+/* Show my town (show.js): everything but the picture steps aside */
+body[data-show] :is(#top,#side,#dock,#tray,#card,#toast,#labels,#stores,#goal,#works,#mapwrap,#grips,#spin,#army){visibility:hidden!important}
+#film{position:fixed;inset:0;z-index:40;border:0;padding:0;background:none;cursor:pointer;color:#f6efdf;display:block;width:100%;text-align:center;-webkit-tap-highlight-color:transparent}
+#film i{position:absolute;left:0;right:0;pointer-events:none}#film .bar{top:0;height:7vh;background:#000}#film .bar.low{top:auto;bottom:0}#film .dark{inset:0;background:#000;opacity:0;transition:opacity .42s}#film.dim .dark{opacity:1}#film.cut:not(.dim) .dark{animation:film-in .9s ease-out both}@keyframes film-in{from{opacity:1}to{opacity:0}}
+#film b,#film span{position:absolute;left:6vw;right:6vw;opacity:0;text-shadow:0 2px 26px #000c,0 1px 3px #000}#film.on b,#film.on span{animation:film-say 7s ease both .7s}@keyframes film-say{0%{opacity:0;transform:translateY(8px)}18%,72%{opacity:1;transform:none}100%{opacity:0}}
+#film b{bottom:calc(15vh + 34px);font:400 clamp(40px,11vw,86px)/1 "Grenze Gotisch",serif}#film span{bottom:calc(11vh + 14px);font-size:clamp(16px,4.4vw,24px)}#film:focus-visible{outline:none}
+@media(prefers-reduced-motion:reduce){#film.on b,#film.on span{animation:none;opacity:1}}
