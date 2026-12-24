@@ -15,7 +15,7 @@ TYPES = {
     # added 21 Dec 2026 with the remodel
     "palisade", "keep", "watchfire", "townhouse", "roundhouse", "watermill", "greenhouse", "haystack", "clocktower",
     "street", "hedge", "arch", "lantern", "pine", "birch", "willow", "blossom", "boulder", "reeds", "meadow", "lavender",
-    "stall", "cart", "campfire", "tent", "eldertree", "aqueduct", "orrery", "cascade",
+    "stall", "cart", "campfire", "tent", "eldertree", "aqueduct", "orrery", "cascade", "hunter",
 }
 
 

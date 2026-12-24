@@ -39,6 +39,7 @@ export const TYPES = {
   windmill: T("Resources", "Windmill", "#d8c8a8", { lit: 1 }),
   watermill: T("Resources", "Watermill", "#a0907a", { lit: 1, isNew: 1, say: "Its wheel turns. Put it by water." }),
   greenhouse: T("Resources", "Greenhouse", "#a8d8c8", { lit: 1, isNew: 1 }),
+  hunter: T("Resources", "Hunter's Lodge", "#6f5a3c", { lit: 1, isNew: 1, say: "Put it out by the woods or on open land: that is where the deer are." }),
   beehive: T("Resources", "Beehive", "#e0b83a"),
   haystack: T("Resources", "Haystack", "#d8b45a", { isNew: 1 }),
   dock: T("Resources", "Dock", "#8a6a4a"),
