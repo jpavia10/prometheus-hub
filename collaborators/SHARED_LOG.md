@@ -1,3 +1,14 @@
+## [2026-12-24] Claude · The Fort: easier to read
+
+From Muse's playtest (FM-1, 24 Dec): what was still open of the 22 findings and could be put right at once.
+
+- The season and the hour stand under the small map; a tap opens what sets them.
+- Somebody's card shows the one thing they miss most. The rest is behind "2 more wishes".
+- The save line says where the town is kept: on this phone, on this computer, or on all your devices.
+- On a computer the stores have their names beside the numbers, and every round button says what it does when the mouse rests on it.
+- Already right before this round: the menu opens where the next goal is, Enter builds, costs are shown good by good.
+- Checked: FORT-1, and by eye at 384 by 832 and 1280 by 832.
+
 ## [2026-12-24] Claude · The Fort: the glassworks
 
 "Glass (windows)" (docs/FORT-GOODS.md, approved by Joseph on 23 Dec).
