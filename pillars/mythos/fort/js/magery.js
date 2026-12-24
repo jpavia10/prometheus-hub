@@ -116,8 +116,8 @@ export const MAGIC = {
   ...Object.fromEntries(RINGS.map(([R, a, b, w], i) => ["starring" + i, (B) => hoop(B, 0, 0, 0, R, w, a, b, 24, BRASS)])),
   shard: (B) => shard(B, 0, -.18, 0, .072, .3), hover: (B) => finialAt(B, 0, 0, 0), /* one letter of light, for the ones the young ones let go of */ glyph: (B) => { for (let i = 0; i < 3; i++) { const a = i / 3 * TAU; strut(B, [sin(a) * .020, cos(a) * .020, 0], [sin(a + TAU / 3) * .020, cos(a + TAU / 3) * .020, 0], .005, { m: M.GLOW, c: STAR }); } },
 };
-/* the master and the apprentice of MAGES have new faces, and Joseph sees every new face first: until he has said yes the tower's people look like the scholars he knows */
-export const FACES = { seen: false }; const STAND = { magusfree: "mage", magus: "mage", apprenticefree: "woman", apprentice: "woman" };
+/* the master and the apprentice of MAGES: Joseph saw their faces and said yes on 24 December 2026. With seen false the tower's people look like the scholars he knew before */
+export const FACES = { seen: true }; const STAND = { magusfree: "mage", magus: "mage", apprenticefree: "woman", apprentice: "woman" };
 export function conjuring(c, T, t, size, big, night, put, shown) {
   const S = c.S, V = S.cuts; if (S.cam.z < 11) return; const lod = S.lodOf ? S.lodOf(S.cam.z) : 0;
   for (const [k, b] of S.batches) { const m = /^(?:big_|core_)?magetower:(\d)/.exec(k); if (!m || !b.list.n) continue; const l = +m[1], A = b.list.A; for (let i = 0; i < b.list.n; i++) { const X = A[i * 4], Y = A[i * 4 + 1], Z = A[i * 4 + 2], yaw = A[i * 4 + 3], C = cos(yaw), D = sin(yaw), at = (u, v) => [X + C * u + D * v, Z - D * u + C * v], sd = h1(X * 3.1 + Z * 7.7), open = V && V.some((v) => Math.abs(X - v.x) < 2 && Math.abs(Z - v.z) < 2); if (!shown(S.project(X, Y + 3, Z), 6 * S.cam.z)) continue;
