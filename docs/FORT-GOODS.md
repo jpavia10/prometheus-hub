@@ -67,6 +67,16 @@ Put last by Joseph, 18:13 ("put the holiday stuff on the back end, because I'd r
 - **Walking the town** at street level as Lord Joseph.
 - **Fire** and the bucket line: only while he is there; slate makes it rare.
 
+## Forestry, from the tree up (Joseph, 18:15)
+"You might have to add a little bit more depth to the forestry ... it's probably still lacking in a way." Checked in the code and true: no tree was ever felled. Timber appeared at the lumber camp, and `realm.js saw()` turned it into beams and planks inside the stores, unseen.
+- **Real trees fall.** Two woodcutters choose one, chop, it cracks and comes down; they trim it; oxen drag the trunk home. A stump stays.
+- **The wood is alive.** Cut too much and the land is bare. A forester plants saplings and they grow back over the years.
+- **Kinds:** oak (beams, ships, great halls), pine (planks), ash (tool handles, spears), yew (bows; rare).
+- **A sawmill to watch.** A pit with one man above and one below; later a water wheel. Planks dry in stacks before they are used.
+- **Nothing wasted.** Branches to firewood and charcoal, bark to the tanner.
+Joseph, 18:18: "implement all of that stuff you talked about for the forestry chain, and then a little bit more detail on top of it, because it's a big aspect of these type of games." More on top: a notch cut on the side it will fall to, a shout before it goes, birds going up, the crown shaking its leaves off; children gather sticks and mushrooms, charcoal clamps smoke for days, bee trees are left standing; old giants that a town would miss; the forester marks what may be cut, and he sets on the map which wood is spared.
+This is the first chain built: the mine, the forge and every building lean on it.
+
 ## Mining and stone (Joseph, 18:14)
 "We could have the mining and stone gathering adjusted ... when you're mining, stone should be a byproduct of mining as well. Like, you should get stone from doing that, obviously."
 - Every cart from the mine is ore **and** stone. It is tipped at the top and sorted; the ore goes to the smelter, the rest to the stone pile. Cutting a new tunnel gives nearly all stone, a vein more ore.
@@ -74,12 +84,19 @@ Put last by Joseph, 18:13 ("put the holiday stuff on the back end, because I'd r
 - Going deeper takes timber props, then torches, then a wheel to lift the water.
 - Depth decides what is found: iron, then coal, then silver and salt.
 
+## Mages, and Joseph's spells
+"At some point we're gonna add like mages ... At least let's get the building set to where they're gonna come from. But there's gonna be spells" (18:17). A **mages' tower**: a library, a practice court, stranger with each level; they are trained there as soldiers are at the barracks. Today the only magic is the healers' four arts (`arts.js`).
+1. **Forest growth** (Joseph, 18:18): "increase the growth speed of a forest for a certain region with a cool animation." Light sinks into the ground, then roots, saplings and full trees rise in a ring that spreads. Dear, so foresters still matter. "It doesn't have to be built right now."
+
+## What Sebastian has filed (Drive `Sebastian/`, read 23 Dec)
+From "FLEET CONTEXT - isometric fort game - 2026-12-21" and "FOR ASTRA - three.js keyword techniques": an island through its seasons; **game water** (a sliding texture, depth picks pale or dark, scrolling noise, foam over the seams, fake caustics); **a waterfall** from one curved sheet and a dozen cheap layers (noise, distortion, edge falloff, moved vertices, a deepening pool, spray, soft mist, a rainbow); ten techniques to add one at a time (triplanar relief, instanced leaves, light from the sky, soft shadows, darkened corners, flow maps, soft particles, low haze, shafts of light, bloom); a seamless zoom from one village to a whole region; a dark isometric painting (a robed figure with a green staff, gnarled autumn trees, mist over ivied ruins, a torchlit court). **Not there:** the 26 spell reels, or links to them; asked for.
+
 ## Lord Joseph
 Modeled from two photographs he sent, used only to look at: dark green hooded cloak with a brown leather clasp, cream tunic, russet trousers, tall buckled boots laced up the side, dark swept hair, short beard. A longsword. Hood up in rain, down in sun. He has a day of his own. **The game opens on him**, close in, wherever he is ("Whenever I boot into the game, it should always zoom in to wherever he is. So it encourages development of a living world with depth"). The photographs are never put in the game or the repository.
 
 ## Order
 1. No bare faces, anywhere.
-2. The first chains, whole and seen: sawmill; mill and bakery; brewery and tavern; hemp (rope, cloth, tunics, smokeleaf); smelter and blacksmith.
+2. The first chains, whole and seen: forestry and the sawmill; mill and bakery; brewery and tavern; hemp (rope, cloth, tunics, smokeleaf); smelter and blacksmith.
 3. Lord Joseph, and the game opening on him.
 4. Livestock, tanner, kiln, salt, candles, medicine, dyes; what cold and wear do.
 5. The three traders and the caravanserai. 6. The rest of the vices. 7. The web page of goods. Each part ships as soon as it plays.
