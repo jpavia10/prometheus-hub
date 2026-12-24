@@ -1,4 +1,4 @@
-## [2026-12-24] Claude and Gemini · The Fort: rope, flax and bows
+## [2026-12-24] Claude and Gemini · The Fort: rope, flax and bows, and the Red Lantern
 
 "Bowstrings are often made from flax ... for a siege, likely would need a rope. Carts and ships would need ropes and rigging ... add the crop flax and an artisan to craft bowstrings" (Joseph, 24 Dec).
 
@@ -6,7 +6,9 @@
 - **Flax**, a new crop: blue flowers for a week, then gold. The weaver spins it into linen thread where there is a bowyer to want it.
 - **The bowyer** (2 by 2): bows of yew and ash, and strings twisted from linen thread, whichever the archers are shorter of. An archer takes a bow with a string on it, then a spare; with a spare he shoots an eighth faster until one snaps. No rope in a bow. Where there is no bowyer the blacksmith arms the archers as before.
 - Not yet: rope for cranes, ships' rigging, ballistas and catapults.
-- Checked: 9 unit tests and a step in FORT-1.
+- **The Red Lantern** (`js/vices.js`, 3 by 2; Joseph, 24 Dec: "Add a brothel"): opens at dusk, with lamps, a gallery and a walled yard. Nobody under 25 is ever given work there, only grown-ups go, and nothing explicit is shown: looking inside shows the parlor. Under Your stores he says how freely: shut, quiet evenings, or open all night. It cheers the town and brings coins, some at home mind, and now and then somebody needs the healer. While it is open he hears of a raid two and a half minutes ahead instead of one.
+- Woods seen from far off no longer look like a tortoise shell.
+- Checked: 16 unit tests and two steps in FORT-1.
 
 ## [2026-12-24] Claude and Claude Duet · The Fort: the mages' tower, and the first spell
 

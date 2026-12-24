@@ -52,7 +52,7 @@ Each lifts the mood at a price. A few people get hooked, and that is part of who
 | Kola nut | from the South: wakes people up, work goes faster | they sleep badly |
 | Coffee, tobacco | much later in Europe: rare goods from far away | |
 
-**The Red Lantern**, 3 by 2, opens at dusk. Only grown-ups work there or go in, nobody works there against their will, and the woman who keeps it knows everybody's secrets, so she hears of trouble early. Looking inside shows the parlor; the doors upstairs stay closed. Nothing explicit is ever shown. Drawings: Gemini's list, GA-66.
+**The Red Lantern**, 3 by 2, opens at dusk. Only grown-ups work there or go in, nobody works there against their will, and the woman who keeps it knows everybody's secrets, so she hears of trouble early. Looking inside shows the parlor; the doors upstairs stay closed. Nothing explicit is ever shown. Drawings: Gemini's list, GA-66. **Built 24 Dec 2026** (`js/vices.js`), before the drawings came.
 
 ## Traders
 "One that comes from the east ... another one that comes from the south, and another one that comes from like the northwest. Like one can be like a Viking vibe, one can be like a African vibe." They really arrive, set up in the town for a while, and leave. Each buys what his own country lacks.
