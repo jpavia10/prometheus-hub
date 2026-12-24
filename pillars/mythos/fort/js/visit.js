@@ -3,7 +3,7 @@ import { WHO, IDS, counsel } from "./companions.js"; import { U } from "./realm.
 export class Visit {
   /* o: { C, S, el, $, faces, act, closeX, toast, goTo, choose, setMode, wake } */
   constructor(o) { Object.assign(this, o); this.on = null; }
-  man(id) { const R = this.C.R; return id === "captain" ? R.men.find((m) => m.u === "captain" && m.hp > 0) : (R.trio && R.trio.of(id) || {}).m; }
+  man(id) { const R = this.C.R; return id === "captain" ? R.men.find((m) => m.u === "captain" && m.hp > 0 && !m.goes) : (R.trio && R.trio.of(id) || {}).m; }
   name(id) { return id === "captain" ? this.C.R.foe.name : WHO[id].name; }
   doing(id) { const R = this.C.R, m = this.man(id); if (id !== "captain") return R.trio.of(id).doing; return m.st === "hunt" || m.act ? "Fighting beside your men" : m.path ? "On his way where you sent him" : m.beat ? "On patrol" : "Waiting for a word from you"; }
   open(id, asked = false) {
