@@ -1,3 +1,11 @@
+## [2026-12-24] Claude · The Fort: people speak to him in the street
+
+- When Lord Joseph stops beside somebody on his walk, they say something (`js/talk.js`). What they complain of is so: it is what `villagers.js` reckons they lack most (a well close by, a healer, new clothes, guards). Whoever lacks nothing much talks of the work they do.
+- At a door with rooms behind it a button offers to look inside.
+- A button beside the map walks him, so he needn't be found first.
+- Not yet: finer faces for the townspeople, now that they are seen from an arm's length. Gemini's drawings for them are in Drive (GA-8).
+- Checked: 4 unit tests, and seen on a phone-sized screen.
+
 ## [2026-12-24] Claude · The Fort: walking the town as Lord Joseph
 
 "Walking the town at street level as Lord Joseph" (approved by Joseph, 23 Dec).
