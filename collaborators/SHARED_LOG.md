@@ -1,3 +1,14 @@
+## [2026-12-24] Claude and Claude Duet · The Fort: much less to draw, what feeds what, and homes for a household
+
+"It's still too laggy" · "the house capacity is way too high" (Joseph, 24 Dec, 01:22).
+
+- **What stands still is drawn once and slid** (`js/still.js`, Duet, FD-2). Claude then closed three gaps: while he **zooms** the last picture is stretched, with the tilt of the view worked in, and painted sharp again when he stops (every frame of a zoom used to be drawn whole); when something is built the picture is painted afresh in that one frame and not drawn whole for seven; and it no longer stands aside in rain unless the puddles mirror the town. A busy town of 80 homes on a machine without a graphics card: zooming 1,224 ms a frame to 291, standing among six building sites 685 to 415. **Not measured on a real phone.** A third setting, Middle.
+- **What feeds what** (`js/chainmap.js`, Duet, FD-3): from Your stores. Every good, what he has of it, what a day makes and uses; touch one and its chain lights up, and a missing building can be put in his hand from there.
+- **Homes hold a household** (`js/realm.js`, `lodges`): a small house 3, one of two floors and four tiles 10, the largest that can be dragged out 21, twice that at its finest. It was 4, 38 and 198, up to 714. Barracks are as before. Existing towns shrink to their beds.
+- **The economy over four weeks** (`tools/fort/weeks.mjs`, Duet, FD-1), and its six proposals, now in the game: every absence goes by one rule (before, a closed game stopped the workshops while people used everything up); no store ends up holding more than it can; a full granary takes a new kind of food in place of what there is most of; a field shares out what an absence brought among its crops; a full granary no longer stops the lard and the feathers; hemp gives more tops. After them, only fruit and honey run low, in the middle town.
+- Also: coal is black.
+- Checked: unit tests of the new rules, FORT-1 opens the page of goods and compares a picture that was slid with one drawn whole. Heroes (FD-4) wait for Joseph.
+
 ## [2026-12-23] Claude · The Fort: the mine goes down
 
 "The mine one is very interesting ... when you're mining, stone should be a byproduct of mining as well" (Joseph, 23 Dec).
