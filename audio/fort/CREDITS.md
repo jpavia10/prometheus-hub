@@ -42,6 +42,7 @@ says where each take starts). `wood` and `stone` are building, `axe`, `pick`, `i
 
 Found on freesound.org by Muse (FM-3, 24 December 2026), each with its page. Changed here: trimmed, made mono, set to one loudness and joined in one Opus file for each
 kind; the five long ones (`loop-mill`, `loop-tavern`, `loop-market`, `loop-fire`, `loop-cart`) are cut to a part that can go round and round (`tools/audio/fort_sounds.py`).
+The kinds: `pig`, `hens`, `goat`, `cow`, `donkey`, `dog`, `camel`, `ox`, `anvil`, `bellows`, `quench`, `chisel`, `loom`.
 Those marked CC BY ask for this credit; the others are in the public domain and are named out of thanks. The fire is a large open fire, not a kiln.
 
 | recording | by | licence |
