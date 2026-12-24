@@ -1,3 +1,23 @@
+## [2026-12-24] Claude · The Fort: easier to read
+
+From Muse's playtest (FM-1, 24 Dec): what was still open of the 22 findings and could be put right at once.
+
+- The season and the hour stand under the small map; a tap opens what sets them.
+- Somebody's card shows the one thing they miss most. The rest is behind "2 more wishes".
+- The save line says where the town is kept: on this phone, on this computer, or on all your devices.
+- On a computer the stores have their names beside the numbers, and every round button says what it does when the mouse rests on it.
+- Already right before this round: the menu opens where the next goal is, Enter builds, costs are shown good by good.
+- Checked: FORT-1, and by eye at 384 by 832 and 1280 by 832.
+
+## [2026-12-24] Claude · The Fort: the glassworks
+
+"Glass (windows)" (docs/FORT-GOODS.md, approved by Joseph on 23 Dec).
+
+- `js/glassworks.js`, 3 by 3, five levels: a round furnace with three glowing mouths; a shed of shakes over it; a cooling oven and a rack of green panes; walls, tiles and the glazier's table; a tall brick cone and a great window in colored glass. Up to six people work there.
+- Sand is dug at the quarries once there is a glassworks. Sand and firewood, timber or coal make glass.
+- Glass goes into the windows of the homes, a lot for each table; it lasts about four days. A home with glass burns nearly a third less firewood, and its people like the light.
+- Checked: the nine workshop tests, two more for glass, and FORT-1.
+
 ## [2026-12-24] Claude · The Fort: winter and firewood
 
 "Firewood byproduct from cutting timber or also explicitly selected for faster gains" (Joseph, 24 Dec). Both.
