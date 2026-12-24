@@ -1,3 +1,11 @@
+## [2026-12-24] Duet · The Fort: the raiders have faces, and their camp grows (fort62)
+
+FD-9, the first round Duet finished itself: models, rules, words, tests and papers.
+- **Seven raiders** (`js/bandits.js`), up to 8,000 triangles each: a big one with a club, an old soldier, a young one with a shield made from a door, a man in mail, two archers and a scout. Joseph saw them and said "They're right". They carry their own weapons, so `raider` and `hunter` have no `gear` any more. Whoever sits, carries or builds has empty hands.
+- **The camp in three sizes.** Three tents; after four raids two of them raise a wall, twenty seconds a piece and only while nobody troubles them; after eight they move to an old watchtower over the border with all they took. He is told once each time, the chronicle writes it down, and the camp's card says what stands there. An older save opens with three tents and goes on from there.
+- **The wall is real.** Its squares are closed on the map (`realm.js`, look), so soldiers go in by the gate. Fighting there counts 15% more for them in the odds on the card. One archer stands up on the lookout.
+- Checked: 1,905 unit tests, nothing bare, money guard, the balance tool, and a new step "bandits" in FORT-1. Not checked: a real phone. The chief still has the figure from FD-4.
+
 ## [2026-12-24] Claude and Duet · The Fort: four houses, twenty-four faces, and the bandits off his land
 
 - **Four houses, modeled by Duet (FD-8), put into the game by Claude.** The cooper makes barrels from planks; a dozen people need one, and in good barrels beer, cider, mead and wine no longer go sour (a quarter less is used up). The joiner makes chairs, tables and beds, one set for each home, and the people like it. The gaming house is a new pleasure under "His people": shut, small stakes or high stakes; the town has its share, and at high stakes some lose their wages. With a firehouse fires break out about half as often and the water comes faster.
