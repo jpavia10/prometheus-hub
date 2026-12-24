@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): mines go down level by level and can be looked into; coal, silver and salt come from below. Unit-tested and played in the browser proof; the hours it takes to reach the bottom are reckoned, not yet lived through. Rough stone and cut blocks are still one good.
+>
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): pigs, hens, a tannery and a candlemaker, with boots, saddles, candles and arrows that people use up. Unit-tested and played in the browser proof; how much food and strength they add over real days is a guess until it has been lived with.
 >
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): most buildings can be looked into, with furnished rooms and the people who are really there. Unit-tested for every building and floor and played in the browser proof; not yet seen on a real phone, and the roundhouse has no inside yet.
