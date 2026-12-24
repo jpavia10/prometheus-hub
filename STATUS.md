@@ -1,6 +1,10 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): a mages' tower, and a spell that wakes a felled wood. Unit-tested and played in the browser proof; what it costs is a guess, and its speed on a real phone hasn't been measured.
+
+> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): beasts, workshops, mills, taverns and markets are heard, from real recordings with their credits. Which sound plays where is tested; nobody has listened to the mix yet.
+
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): three peoples come to trade, and a caravanserai takes them in. Unit-tested and played in the browser proof; prices, and how often a craftsman stays, are guesses until he has traded with them.
 
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the town is drawn once and slid, also while he zooms; a page shows what feeds what; homes hold a household; an absence works by one rule. Speed was measured only on a machine without a graphics card, a quarter to a half of the time per frame; not yet on his phone.
