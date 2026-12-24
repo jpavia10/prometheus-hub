@@ -68,7 +68,7 @@ Each lifts the mood at a price. A few people get hooked, and that is part of who
 
 ## Added by Claude at Joseph's invitation (18:12: "I actually like it when you add these"; 18:13: "Everything you said in the last 2 prompts have been approved")
 - **Generations.** A game year is a real week. A child learns a parent's trade and takes it over; the old die and are buried, and their families remember them.
-- **The chronicle.** A scribe in the library writes down what really happened, and only that: storms, caravans lost, who fell and who was saved, who came to stay.
+- **The chronicle.** A scribe in the library writes down what really happened, and only that: storms, caravans lost, who fell and who was saved, who came to stay. **Built 24 Dec 2026** (`js/annals.js`, `js/book.js`): a parchment book, opened from the library or from his people, illustrated with his own buildings on gold.
 
 Put last by Joseph, 18:13 ("put the holiday stuff on the back end, because I'd rather build a strong foundation and adapt first instead of having to redo things that we change"): **Christmas in the Fort**, on the real date every year: a Yule fire on the square, greenery and candles on the doors, one long table, singing after dark.
 

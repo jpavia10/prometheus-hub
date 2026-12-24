@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the town's chronicle, a book of what really happened. Unit-tested and played in the browser proof. For days before it existed it only knows when each kind of building was first laid; raids and deaths from then are not in it.
+
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the mages call rain, and strike raiders with lightning. Unit-tested and played in the browser proof; prices, the time they rest and how strong a bolt is are guesses until a real raid has met it. Its speed on a real phone hasn't been measured.
 
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): a brick kiln, a lime kiln, a masons' yard, dyers and an apothecary, with ten new goods that people use. Unit-tested and played in the browser proof; how fast pots break and how much time mortar saves are guesses. Medicine and dyes need honey or wine and timber only: the herbs, woad, madder and weld are not crops yet.

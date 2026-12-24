@@ -1,3 +1,13 @@
+## [2026-12-24] Claude · The Fort: the town's chronicle
+
+"The chronicle. A scribe in the library writes down what really happened, and only that" (approved by Joseph, 23 Dec).
+
+- `js/annals.js` puts it down as it happens: the first building of every kind, the great ones when they are finished, every raid with who fell in it, the raiders' camp found and burned, traders and how they were received, craftsmen who stayed, how deep the miners are and what they found, what the mages did, hungry nights. Births and arrivals are counted and told once a year. A year of the town is a real week.
+- A town that is older than the book gets its first pages from the dates its pieces carry. Nothing else about those days is known, so nothing else is written.
+- `js/book.js` binds it: parchment, a book hand (Cormorant Garamond, OFL, from Kin), the day in red, paragraph marks in red and blue by turns, a great first letter, a vine over every year, and small pictures on a gold ground, which are his own buildings photographed by the engine. Leaves turn by a tap, a swipe or the arrow keys; two side by side on a computer.
+- It opens from the library's card and from Your people. Whoever works at the library is named as the one who writes it.
+- Checked: 9 unit tests and a step in FORT-1.
+
 ## [2026-12-24] Claude · The Fort: rain and lightning
 
 "There's gonna be spells" (Joseph, 23 Dec). Two more from the mages' tower, after Muse's notes on "Storm" (FM-2).
