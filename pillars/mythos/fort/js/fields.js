@@ -11,11 +11,12 @@ export const CROPS = {
   oats: { name: "Oats", say: "The quickest corn, for porridge and for horses.", grow: 7, get: 10.4, soil: -.20, poor: .50 },
   beans: { name: "Beans", say: "Less to eat, but they give back to the soil.", grow: 6, get: 7.6, soil: .22, poor: .60 },
   greens: { name: "Greens", say: "Cabbages, leeks and onions for the pot.", grow: 7, get: 11.6, soil: -.24, poor: .36 },
+  hemp: { name: "Hemp", say: "Taller than a man. The stalks are for cloth, the ripe tops for smoking.", grow: 9, get: 0, soil: -.12, poor: .55, ware: { hemp: 9, tops: 1.8 } },
   rest: { name: "Rest", say: "Nothing is sown. Sheep graze it, and it grows rich again.", grow: 6, get: 0, soil: .5, poor: 0 },
 };
 /* seconds for one tile, one pair of hands, and how many go out to it */
 export const TAKES = { plough: 3.2, sow: 1.5, reap: 2.8 }, SEND = { plough: (n) => 1 + (n > 45) + (n > 110), sow: (n) => 1 + (n > 30) + (n > 80), reap: (n) => clamp(Math.ceil(n / 6), 1, 7) };
-export const STAGES = ["Just up", "Green", "Tall", "In ear", "Ripe"];
+export const STAGES = ["Just up", "Green", "Tall", "In ear", "Ripe"], STAGE = (crop, s) => (crop === "hemp" ? ["Just up", "First fans", "Shoulder high", "In bud", "Ripe, and it smells"] : STAGES)[s];
 /* the bare ground: turned, sown, green under a crop, thick green, gold, cut, and grown over */
 export const GROUND = { turned: 0, sown: 1, thin: 2, green: 3, gold: 4, stubble: 5, rest: 6 };
 /* tiles that touch are one field */
@@ -49,7 +50,7 @@ export class Fields {
   /* is that tile done in this round of work: 0, 1, or between while they are at it */
   done(f, t) { const n = this.now(f); if (!n) return 0; if (!f.plan.rank) { f.plan.rank = new Map(); f.plan.S.forEach((s, i) => { if (s.T) for (const q of s.T) f.plan.rank.set(K(q[0], q[1]), i); }); } const i = f.plan.rank.get(K(t[0], t[1])); return i < n.i ? 1 : i > n.i ? 0 : n.k; }
   stage(f) { return f.ph === "grow" ? Math.min(4, Math.floor(f.t / CROPS[f.crop].grow * 5)) : f.ph === "reap" ? 4 : -1; }
-  ground(f, t) { const G = GROUND; if (f.ph === "rest") return G.rest; const leafy = f.crop === "beans" || f.crop === "greens"; if (f.ph === "grow") return f.crop === "greens" ? this.stage(f) ? G.thin : G.sown : [G.sown, G.thin, G.green, G.green, leafy ? G.green : G.gold][this.stage(f)]; const d = this.done(f, t) >= 1; return f.ph === "plough" ? d ? G.turned : f.was : f.ph === "sow" ? d ? G.sown : G.turned : d ? leafy ? G.sown : G.stubble : f.crop === "greens" ? G.thin : leafy ? G.green : G.gold; }
+  ground(f, t) { const G = GROUND; if (f.ph === "rest") return G.rest; const leafy = f.crop === "beans" || f.crop === "greens" || f.crop === "hemp"; if (f.ph === "grow") return f.crop === "greens" ? this.stage(f) ? G.thin : G.sown : [G.sown, G.thin, G.green, G.green, leafy ? G.green : G.gold][this.stage(f)]; const d = this.done(f, t) >= 1; return f.ph === "plough" ? d ? G.turned : f.was : f.ph === "sow" ? d ? G.sown : G.turned : d ? leafy ? G.sown : G.stubble : f.crop === "greens" ? G.thin : leafy ? G.green : G.gold; }
   /* food from one tile, at this soil */
   yield(f, soil = f.soil, crop = f.crop) { const c = CROPS[crop]; return c.get * (c.poor + (1 - c.poor) * soil) * (1 + .25 * (f.lv - 1)); }
   /* what comes after this harvest: his crop, then beans to mend the soil; and when it is worn out it rests */
@@ -68,12 +69,15 @@ export class Fields {
   /* secs of the town's time. A tile that is reaped is food at the edge of the field */
   step(secs, one) {
     const k = Math.max(.25, Math.min(1, this.R.work || 0)); for (const f of one ? [one] : this.L) { const n = f.tiles.length; if (f.ph === "grow" || f.ph === "rest") { /* rain brings it on by a third */ f.t += secs / 60 * (f.ph === "grow" && !this.quiet ? 1 + .34 * (this.R.rain || 0) : 1); if (f.t < CROPS[f.crop].grow) continue; if (f.ph === "grow") { f.ph = "reap"; f.t = 0; f.i = 0; f.plan = null; if (!this.quiet) this.R.say("ripe", { x: f.tiles[0][0], y: f.tiles[0][1], crop: f.crop }); } else { f.soil = clamp(f.soil + CROPS.rest.soil, 0, 1); f.crop = f.want === "rest" ? "rest" : f.want; if (f.want === "rest") { f.t = 0; continue; } f.was = GROUND.rest; f.ph = "plough"; f.t = 0; f.i = 0; f.plan = null; } continue; }
-      const p = this.plan(f), t0 = f.t; f.t = Math.min(p.W, f.t + secs * k * p.n / TAKES[f.ph]); if (f.ph === "reap" && !this.quiet) this.pile(f, (f.t - t0) / p.W * n * this.yield(f)); if (f.t < p.W - 1e-6) continue; f.t = 0; f.i = 0; f.plan = null;
-      if (f.ph === "plough") f.ph = "sow"; else if (f.ph === "sow") f.ph = "grow"; else { const got = Math.round(this.yield(f) * n); f.last = f.crop; f.soil = clamp(f.soil + CROPS[f.crop].soil, 0, 1); const c = this.after(f); if (!this.quiet) this.R.say("reaped", { x: f.tiles[0][0], y: f.tiles[0][1], crop: f.crop, n: got }); f.crop = c; f.was = GROUND.stubble; f.ph = c === "rest" ? "rest" : "plough"; } }
+      const p = this.plan(f), t0 = f.t; f.t = Math.min(p.W, f.t + secs * k * p.n / TAKES[f.ph]); if (f.ph === "reap" && !this.quiet) CROPS[f.crop].ware ? this.bale(f, (f.t - t0) / p.W * n) : this.pile(f, (f.t - t0) / p.W * n * this.yield(f)); if (f.t < p.W - 1e-6) continue; f.t = 0; f.i = 0; f.plan = null;
+      if (f.ph === "plough") f.ph = "sow"; else if (f.ph === "sow") f.ph = "grow"; else { const got = Math.round(CROPS[f.crop].ware ? this.wares(f).hemp * n : this.yield(f) * n); f.last = f.crop; f.soil = clamp(f.soil + CROPS[f.crop].soil, 0, 1); const c = this.after(f); if (!this.quiet) this.R.say("reaped", { x: f.tiles[0][0], y: f.tiles[0][1], crop: f.crop, n: got }); f.crop = c; f.was = GROUND.stubble; f.ph = c === "rest" ? "rest" : "plough"; } }
   }
   /* what is cut is stacked at the edge of the field, by kind, until somebody carries it home (realm.js, places; haul.js) */
   pile(f, n) { const y = this.R.yards && this.R.yards.get("field|" + f.id); if (this.R.instant || !(n > 0) || !y) return; y.goods.food = (y.goods.food || 0) + n; y.kinds[f.crop] = (y.kinds[f.crop] || 0) + n; }
+  /* what is not for eating: so much of each from one tile, at this soil */
+  wares(f) { const c = CROPS[f.crop], k = (c.poor + (1 - c.poor) * f.soil) * (1 + .25 * (f.lv - 1)), o = {}; for (const g in c.ware) o[g] = c.ware[g] * k; return o; }
+  bale(f, tiles) { const y = this.R.yards && this.R.yards.get("field|" + f.id); if (this.R.instant || !(tiles > 0) || !y) return; const w = this.wares(f); for (const g in w) y.goods[g] = (y.goods[g] || 0) + w[g] * tiles; }
   /* while he was away: they worked on, and what was brought in is counted at the town's half pace (realm.js, away). Nothing is lost and nothing rots */
-  away(mins) { for (const f of this.L) { this.pile(f, this.rate(f) * mins); let m = mins; for (let i = 0; i < 40 && m > 0; i++) { const all = f.ph === "grow" || f.ph === "rest" ? CROPS[f.crop].grow - f.t : (this.plan(f).W - f.t) * TAKES[f.ph] / this.crew(f) / 60 / Math.max(.25, this.R.work || 0); if (all > m) { f.t += f.ph === "grow" || f.ph === "rest" ? m : m * 60 * Math.max(.25, this.R.work || 0) * this.crew(f) / TAKES[f.ph]; break; } m -= all; this.quiet = true; this.step(all * 60 + .01, f); this.quiet = false; } } }
+  away(mins) { for (const f of this.L) { if (CROPS[f.want].ware && f.crop === f.want) this.bale(f, f.tiles.length * mins / this.round(f) * .8); else this.pile(f, this.rate(f) * mins); let m = mins; for (let i = 0; i < 40 && m > 0; i++) { const all = f.ph === "grow" || f.ph === "rest" ? CROPS[f.crop].grow - f.t : (this.plan(f).W - f.t) * TAKES[f.ph] / this.crew(f) / 60 / Math.max(.25, this.R.work || 0); if (all > m) { f.t += f.ph === "grow" || f.ph === "rest" ? m : m * 60 * Math.max(.25, this.R.work || 0) * this.crew(f) / TAKES[f.ph]; break; } m -= all; this.quiet = true; this.step(all * 60 + .01, f); this.quiet = false; } } }
   save() { const r = (v) => Math.round(v * 1000) / 1000; return this.L.map((f) => [f.id, f.crop, f.want, f.turn ? 1 : 0, f.ph, r(f.t), r(f.soil), f.was, f.last || ""]); }
 }

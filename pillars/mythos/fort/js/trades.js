@@ -1,12 +1,17 @@
 /* Making one thing out of another (Joseph, 23 Dec 2026: "raw timber plus processed planks", and on 23 Dec at night a whole web of goods). A workshop has a tray for what it needs. Its people fetch that from
    the stores on their shoulders, work it, and lay what they made by the door, from where it is carried in like anything else. Nothing turns into something else out of sight. Every trade is one line in RECIPE.
    The first part is only rules; sawing() below shows the saw pit at work. */
-import { MAT as M } from "./build.js"; import { hash2 } from "./land.js"; import { sum } from "./goods.js"; import { PITS, DECK } from "./works.js";
+import { MAT as M } from "./build.js"; import { hash2 } from "./land.js"; import { sum, CALL } from "./goods.js"; import { PITS, DECK } from "./works.js";
 const PI = Math.PI, hyp = Math.hypot, clamp = (v, a, b) => v < a ? a : v > b ? b : v, fr = (v) => v - Math.floor(v), MORE = [0, 1, 1.6, 2.3, 3.1, 4];
 /* need: what one piece of work takes. make(R): what it becomes, or null when there is enough of it. secs: how long, with all hands at level 1. spare: what is always left in the stores for the builders */
 export const RECIPE = {
-  sawmill: { need: { logs: 40 }, secs: 24, spare: { logs: 60 }, make: (R) => boards(R, 40) },
+  sawmill: { need: { logs: 40 }, secs: 24, spare: { logs: 60 }, make: (R) => boards(R, 40), at: "Sawing", waits: "timber", full: "There are beams and planks enough, so the saw rests." },
+  curing: { need: { tops: 10 }, secs: 40, load: 5, make: (R) => some(R, "leaf", 8, 200), at: "Drying", waits: "hemp tops", full: "There is leaf enough for now." },
+  weaver: { need: { hemp: 24 }, secs: 26, load: 12, make: (R) => some(R, "cloth", 8, 200), at: "Weaving", waits: "hemp", full: "There is cloth enough for now." },
+  tailor: { need: { cloth: 6 }, secs: 20, load: 4, make: (R) => some(R, "clothes", 3, 60 + (R.folk || 0) * .5), at: "Sewing", waits: "cloth", full: "Everybody has something new to wear, so they rest their needles." },
 };
+/* n of one thing, unless there is enough of it already */
+const some = (R, g, n, top) => (R.res[g] + coming(R, g) >= Math.min(top, R.cap[g] || top) ? null : { [g]: n });
 /* beams or planks, whichever is short, so that of all his wood about a third is beams and a quarter planks */
 export const SHARE = { beams: .36, planks: .26 };
 export function boards(R, n) { const p = R.res, all = p.wood + coming(R, "beams") + coming(R, "planks") + coming(R, "logs"), want = {}, o = {}; let miss = 0; for (const g in SHARE) { want[g] = Math.max(0, all * SHARE[g] - p[g] - coming(R, g)); miss += want[g]; } if (miss < n * .5) return null; const b = Math.round(n * want.beams / miss / 10) * 10; if (b) o.beams = b; if (n - b) o.planks = n - b; return o; }
@@ -23,7 +28,7 @@ export class Trades {
     for (const h of this.hands) this.carry(h, dt); this.hands = this.hands.filter((h) => h.st !== "done");
   }
   /* somebody goes for more before the tray is empty */
-  send(y) { const R = this.R, r = RECIPE[y.b.type]; if (!R.haul || !this.pace(y) || y.why === "enough") return; const on = this.hands.filter((h) => h.y === y.k).length; if (on >= Math.min(4, 1 + Math.ceil(MORE[y.b.level || 1] * .7))) return; for (const g in r.need) { const want = Math.min(CARRY, r.need[g] * 3 * Math.max(1, Math.round(MORE[y.b.level || 1] * .6)) - this.held(y, g)); if (want < 10 || (R.free ? 1e9 : R.res[g] - ((r.spare || {})[g] || 0)) < want) continue; const d = R.haul.depot(g, y.x, y.y); if (d[2] === y.b.id) continue; const h = { id: "t" + ++this.n, y: y.k, b: y.b.id, g, want, n: 0, x: y.x, y0: 0, px: y.x, py: y.y, a: 0, st: "fetch", t: 0, s: 0, walked: 0 }; h.path = R.haul.way([y.x, y.y], [d[0], d[1]]); this.hands.push(h); return; } }
+  send(y) { const R = this.R, r = RECIPE[y.b.type]; if (!R.haul || !this.pace(y) || y.why === "enough") return; const on = this.hands.filter((h) => h.y === y.k).length; if (on >= Math.min(4, 1 + Math.ceil(MORE[y.b.level || 1] * .7))) return; for (const g in r.need) { const want = Math.min(CARRY, r.need[g] * 3 * Math.max(1, Math.round(MORE[y.b.level || 1] * .6)) - this.held(y, g)); if (want < (r.load || 10) || (R.free ? 1e9 : R.res[g] - ((r.spare || {})[g] || 0)) < want) continue; const d = R.haul.depot(g, y.x, y.y); if (d[2] === y.b.id) continue; const h = { id: "t" + ++this.n, y: y.k, b: y.b.id, g, want, n: 0, x: y.x, y0: 0, px: y.x, py: y.y, a: 0, st: "fetch", t: 0, s: 0, walked: 0 }; h.path = R.haul.way([y.x, y.y], [d[0], d[1]]); this.hands.push(h); return; } }
   carry(h, dt) {
     const R = this.R, y = R.yards && R.yards.get(h.y); if (!y) { if (h.n && !R.free) R.res[h.g] += h.n; h.st = "done"; return; }
     if (h.st === "take") { h.t -= dt; if (h.t > 0) return; const n = R.free ? h.want : Math.min(h.want, Math.max(0, R.res[h.g] || 0)); if (n < 1) { h.st = "done"; return; } if (!R.free) R.res[h.g] -= n; h.n = n; h.path = R.haul.way([h.px, h.py], [y.x, y.y]); h.s = 0; h.st = "bring"; return; }
@@ -34,7 +39,7 @@ export class Trades {
   away(mins) { const R = this.R; for (const h of this.hands) if (h.n && !R.free) R.res[h.g] += h.n; this.hands = []; if (R.free) return; for (const y of this.yards()) { const r = RECIPE[y.b.type]; let n = Math.floor(mins * 60 * this.pace(y) / r.secs); y.run = null; for (; n > 0; n--) { let ok = true; for (const g in r.need) if (R.res[g] - ((r.spare || {})[g] || 0) < r.need[g]) ok = false; const out = ok && r.make(R, y); if (!out) break; for (const g in r.need) R.res[g] -= r.need[g]; for (const g in out) R.res[g] += out[g]; } } }
   /* what lies in the trays and is being worked belongs to him too: for the saved copy */
   owed() { const o = {}; const add = (g, n) => { if (n > 0) o[g] = (o[g] || 0) + n; }; for (const y of this.yards()) { for (const g in y.tray) add(g, y.tray[g]); if (y.run) for (const g in RECIPE[y.b.type].need) add(g, RECIPE[y.b.type].need[g]); } for (const h of this.hands) add(h.g, h.n); return o; }
-  say(b) { const y = this.yards().find((q) => q.b.id === b.id); if (!y) return ""; const lies = Object.entries(y.goods).filter(([, n]) => n >= 1).map(([g, n]) => `${Math.floor(n)} ${g}`).join(" and "), t = Math.floor(y.tray.logs || 0); return `${y.run ? `Sawing ${Object.keys(y.run.out).join(" and ")}. ` : y.why === "enough" ? "There are beams and planks enough, so the saw rests. " : y.why === "wait" ? "Waiting for timber. " : y.why === "full" ? "The boards wait to be carried in. " : ""}${t ? `${t} timber lies ready.` : ""}${lies ? ` ${lies} done.` : ""}`.trim(); }
+  say(b) { const y = this.yards().find((q) => q.b.id === b.id); if (!y) return ""; const r = RECIPE[b.type], g0 = Object.keys(r.need)[0], lies = Object.entries(y.goods).filter(([, n]) => n >= 1).map(([g, n]) => `${Math.floor(n)} ${CALL[g]}`).join(" and "), t = Math.floor(y.tray[g0] || 0), out = y.run && Object.keys(y.run.out).map((g) => CALL[g]).join(" and "); return `${y.run ? `${r.at} ${r.at === "Drying" ? CALL[g0] : out}. ` : y.why === "enough" ? r.full + " " : y.why === "wait" ? `Waiting for ${r.waits}. ` : y.why === "full" ? "What is made waits to be carried in. " : ""}${t ? `${t} ${CALL[g0]} ${g0 === "tops" ? "lie" : "lies"} ready.` : ""}${lies ? ` ${lies} done.` : ""}`.trim(); }
 }
 
 /* ---------- seen ---------- */
