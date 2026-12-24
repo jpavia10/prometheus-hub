@@ -67,7 +67,7 @@ Each lifts the mood at a price. A few people get hooked, and that is part of who
 **Proposed by Claude; Joseph, 18:12: "Those are all excellent ideas."** Lord Joseph walks over and bargains at the table, face to face. Well hosted, now and then somebody asks to stay: a papermaker from the East, a goldsmith from Mali, a Norse shipbuilder, each a named person who teaches a craft that can't be learned any other way. Traders bring news of the road (bandits, a town in trouble, a ruin) and living things to raise: a pair of camels, a falcon, indigo seed.
 
 ## Added by Claude at Joseph's invitation (18:12: "I actually like it when you add these"; 18:13: "Everything you said in the last 2 prompts have been approved")
-- **Generations.** A game year is a real week. A child learns a parent's trade and takes it over; the old die and are buried, and their families remember them.
+- **Generations.** A game year is a real week. A child learns a parent's trade and takes it over; the old die and are buried, and their families remember them. **Built 24 Dec 2026** (`js/graves.js`).
 - **The chronicle.** A scribe in the library writes down what really happened, and only that: storms, caravans lost, who fell and who was saved, who came to stay. **Built 24 Dec 2026** (`js/annals.js`, `js/book.js`): a parchment book, opened from the library or from his people, illustrated with his own buildings on gold.
 
 Put last by Joseph, 18:13 ("put the holiday stuff on the back end, because I'd rather build a strong foundation and adapt first instead of having to redo things that we change"): **Christmas in the Fort**, on the real date every year: a Yule fire on the square, greenery and candles on the doors, one long table, singing after dark.

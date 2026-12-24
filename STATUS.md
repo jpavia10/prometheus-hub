@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): generations: the old die, their children take over, and they lie by the chapel. Unit-tested and played in the browser proof; how many die in a week is a guess that a real town has to prove.
+
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): Lord Joseph's court. Six kinds of matters so far. Unit-tested and played in the browser proof; how often somebody comes, and how long they remember, are guesses.
 
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): Sebastian, Sylade and Prometheus live in the town and do work that counts, and the raiders' chief has a name and remembers. Unit-tested and played in the browser proof; how strong they are, and how often the chief gets away, are guesses until he has played it.

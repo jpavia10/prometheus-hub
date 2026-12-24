@@ -59,7 +59,7 @@ export class Annals {
   /* what happens to people (villagers.js, tell) */
   person(e) {
     const T = this.tally(); if (e.k === "born") T.born++; else if (e.k === "came") { T.came += e.n || 1; if (e.f && T.fam.length < 8 && !T.fam.includes(e.f)) T.fam.push(e.f); } else if (e.k === "fell") { T.fell++; const who = `${e.name}, ${e.age},`; if (this.fight) this.fight.fell.push(who); else if (this.last && this.clock() - this.last.t < 9e5) { this.last.fell.push(who); this.tellFight(); } else this.write(`${who.replace(/,$/, "")}, fell in battle.`, 3); }
-    else if (e.k === "smith") this.write(`${e.name} was made ${an(e.what.toLowerCase())}.`, 2, "smithy:3"); else if (e.k === "found") this.write(`The miners found ${e.what}.`, 3); this.v = (this.v || 0) + 1;
+    else if (e.k === "rest") this.write(`${e.name} died, ${e.age} years old${e.work && !/^(Elder|Gathers)/.test(e.work) ? `, ${an(e.work.toLowerCase())}` : ""}.${e.heir ? ` ${e.heir} took over the work.` : ""}`, e.age > 84 || e.heir ? 2 : 1); else if (e.k === "smith") this.write(`${e.name} was made ${an(e.what.toLowerCase())}.`, 2, "smithy:3"); else if (e.k === "found") this.write(`The miners found ${e.what}.`, 3); this.v = (this.v || 0) + 1;
   }
   /* now and then: how many they are, and whether the traders have gone again */
   step(dt) {
