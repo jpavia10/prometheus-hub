@@ -12,11 +12,12 @@ export const CROPS = {
   beans: { name: "Beans", say: "Less to eat, but they give back to the soil.", grow: 6, get: 7.6, soil: .22, poor: .60 },
   greens: { name: "Greens", say: "Cabbages, leeks and onions for the pot.", grow: 7, get: 11.6, soil: -.24, poor: .36 },
   hemp: { name: "Hemp", say: "Taller than a man. The stalks are for cloth, the ripe tops for smoking.", grow: 9, get: 0, soil: -.12, poor: .55, ware: { hemp: 9, tops: 3 } },
+  flax: { name: "Flax", say: "Blue flowers for a week in summer. Pulled up by the roots, soaked, and spun into linen thread.", grow: 7, get: 0, soil: -.14, poor: .60, ware: { flax: 8 } },
   rest: { name: "Rest", say: "Nothing is sown. Sheep graze it, and it grows rich again.", grow: 6, get: 0, soil: .5, poor: 0 },
 };
 /* seconds for one tile, one pair of hands, and how many go out to it */
 export const TAKES = { plough: 3.2, sow: 1.5, reap: 2.8 }, SEND = { plough: (n) => 1 + (n > 45) + (n > 110), sow: (n) => 1 + (n > 30) + (n > 80), reap: (n) => clamp(Math.ceil(n / 6), 1, 7) };
-export const STAGES = ["Just up", "Green", "Tall", "In ear", "Ripe"], STAGE = (crop, s) => (crop === "hemp" ? ["Just up", "First fans", "Shoulder high", "In bud", "Ripe, and it smells"] : STAGES)[s];
+export const STAGES = ["Just up", "Green", "Tall", "In ear", "Ripe"], STAGE = (crop, s) => (crop === "hemp" ? ["Just up", "First fans", "Shoulder high", "In bud", "Ripe, and it smells"] : crop === "flax" ? ["Just up", "Green", "Knee high", "In flower", "Ripe, and golden"] : STAGES)[s];
 /* the bare ground: turned, sown, green under a crop, thick green, gold, cut, and grown over */
 export const GROUND = { turned: 0, sown: 1, thin: 2, green: 3, gold: 4, stubble: 5, rest: 6 };
 /* tiles that touch are one field */
@@ -70,7 +71,7 @@ export class Fields {
   step(secs, one) {
     const k = Math.max(.25, Math.min(1, this.R.work || 0)); for (const f of one ? [one] : this.L) { const n = f.tiles.length; if (f.ph === "grow" || f.ph === "rest") { /* rain brings it on by a third */ f.t += secs / 60 * (f.ph === "grow" && !this.quiet ? 1 + .34 * (this.R.rain || 0) : 1); if (f.t < CROPS[f.crop].grow) continue; if (f.ph === "grow") { f.ph = "reap"; f.t = 0; f.i = 0; f.plan = null; if (!this.quiet) this.R.say("ripe", { x: f.tiles[0][0], y: f.tiles[0][1], crop: f.crop }); } else { f.soil = clamp(f.soil + CROPS.rest.soil, 0, 1); f.crop = f.want === "rest" ? "rest" : f.want; if (f.want === "rest") { f.t = 0; continue; } f.was = GROUND.rest; f.ph = "plough"; f.t = 0; f.i = 0; f.plan = null; } continue; }
       const p = this.plan(f), t0 = f.t; f.t = Math.min(p.W, f.t + secs * k * p.n / TAKES[f.ph]); if (f.ph === "reap" && !this.quiet) CROPS[f.crop].ware ? this.bale(f, (f.t - t0) / p.W * n) : this.pile(f, (f.t - t0) / p.W * n * this.yield(f)); if (f.t < p.W - 1e-6) continue; f.t = 0; f.i = 0; f.plan = null;
-      if (f.ph === "plough") f.ph = "sow"; else if (f.ph === "sow") f.ph = "grow"; else { const got = Math.round(CROPS[f.crop].ware ? this.wares(f).hemp * n : this.yield(f) * n); f.last = f.crop; f.soil = clamp(f.soil + CROPS[f.crop].soil, 0, 1); const c = this.after(f); if (!this.quiet) this.R.say("reaped", { x: f.tiles[0][0], y: f.tiles[0][1], crop: f.crop, n: got }); f.crop = c; f.was = GROUND.stubble; f.ph = c === "rest" ? "rest" : "plough"; } }
+      if (f.ph === "plough") f.ph = "sow"; else if (f.ph === "sow") f.ph = "grow"; else { const got = Math.round(CROPS[f.crop].ware ? Object.values(this.wares(f))[0] * n : this.yield(f) * n); f.last = f.crop; f.soil = clamp(f.soil + CROPS[f.crop].soil, 0, 1); const c = this.after(f); if (!this.quiet) this.R.say("reaped", { x: f.tiles[0][0], y: f.tiles[0][1], crop: f.crop, n: got }); f.crop = c; f.was = GROUND.stubble; f.ph = c === "rest" ? "rest" : "plough"; } }
   }
   /* what is cut is stacked at the edge of the field, by kind, until somebody carries it home (realm.js, places; haul.js) */
   pile(f, n) { const y = this.R.yards && this.R.yards.get("field|" + f.id); if (this.R.instant || !(n > 0) || !y) return; y.goods.food = (y.goods.food || 0) + n; y.kinds[f.crop] = (y.kinds[f.crop] || 0) + n; }
