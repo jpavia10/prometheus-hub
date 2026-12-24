@@ -1,5 +1,6 @@
 /* The cards of the three heroes and of the raiders' chief when he comes to ask (24 Dec 2026): who it is, what he is doing at this moment, and what he is good for. The rules are in companions.js and nemesis.js. */
 import { WHO, IDS, counsel } from "./companions.js"; import { U } from "./realm.js";
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 export class Visit {
   /* o: { C, S, el, $, faces, act, closeX, toast, goTo, choose, setMode, wake } */
   constructor(o) { Object.assign(this, o); this.on = null; }
@@ -24,6 +25,11 @@ export class Visit {
     c.replaceChildren(el("div", { class: "r" }, el("div", {}, el("h3", {}, o.t)), this.closeX(() => this.choose(null))), el("p", {}, o.say), el("div", { class: "kin" }, ...o.who.map((i) => P.by(i)).filter(Boolean).map((p) => folk.chip(p))), el("div", { class: "judge" }, ...o.opts.map((q) => { const no = T.why(q), b = act(q.t, () => { this.choose(null); T.decide(q.k); C.keep(); this.wake(2500); }, "", !!no); if (q.cost && !R.free) b.append(el("small", {}, no || Object.entries(q.cost).map(([g, n]) => `${n} ${g}`).join(", "))); return b; })), el("p", { class: "none" }, "They will remember what you decide. If you'd rather not, your steward settles it."));
     c.hidden = false; const z = Math.max(this.S.cam.z, 96), d = innerHeight * (innerWidth < 760 ? .2 : 0) / z / this.S.sp, [x, y] = T.place; this.goTo(x - this.S.fwd[0] * d, y - this.S.fwd[2] * d, z, 1.2); this.wake(1500); return true;
   }
+  /* a stone, and what is written on it (graves.js) */
+  grave(g, go = false) { const { el, act } = this, G = this.C.R.graves, s = G.says(g), c = this.$("#card"); this.choose(null); this.on = null; if (go) { const d = innerHeight * (innerWidth < 760 ? .16 : 0) / 130 / this.S.sp; this.goTo(g.x - this.S.fwd[0] * d, g.y - this.S.fwd[2] * d, 130, 1.1); } c.replaceChildren(el("div", { class: "r stone" }, el("div", {}, el("h3", {}, s.name), el("p", {}, s.years)), this.closeX(() => this.choose(null))), ...(s.line || s.of ? [el("p", {}, [s.line, s.of].filter(Boolean).join(" "))] : []), el("div", { class: "acts" }, act("Everyone who lies here", () => this.yard()))); c.hidden = false; this.wake(1200); return true; }
+  yard() { const { el } = this, G = this.C.R.graves, L = [...G.L].reverse(); this.choose(null); this.sheet("graves", "Who lies here", el("p", {}, L.length ? "The dead of your town, the last first. Tap a name to go to the stone." : "Nobody yet."), el("div", { class: "rolls" }, ...L.map((g) => { const s = G.says(g); return el("button", { type: "button", onclick: () => { this.sheet(); this.grave(g, true); } }, el("b", {}, s.name), el("small", {}, `${s.years}${s.line ? ". " + s.line : ""}`)); }))); }
+  /* the stone under his finger */
+  stoneAt(p) { const G = this.C.R.graves, S = this.S; if (!G || S.cam.z < 16) return null; let b = null, bd = clamp(S.cam.z * .16, 12, 26); for (const g of G.L) { const s = S.project(g.x, S.land.heightAt(g.x, g.y) + .06, g.y), d = Math.hypot(s[0] - p[0], s[1] - p[1]); if (d < bd) { bd = d; b = g; } } return b; }
   /* the line about what he is doing, kept true while the card is open */
   frame() { if (!this.on) return; const d = document.querySelector("#card .doing[data-who]"); if (!d || !this.man(this.on) || this.$("#card").hidden) { this.on = null; return; } const t = `${this.doing(this.on)}.`; if (d.textContent !== t && this.$("#card h3").textContent === this.name(this.on)) d.textContent = t; }
   /* what happens to them is said once */

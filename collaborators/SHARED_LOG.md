@@ -1,3 +1,14 @@
+## [2026-12-24] Claude · The Fort: generations, and a level of detail for the street
+
+"Generations. A game year is a real week. A child learns a parent's trade and takes it over; the old die and are buried, and their families remember them." (approved by Joseph, 23 Dec)
+
+- `js/graves.js`: from about 52 on people may die in their sleep, sooner when they are weak, later where there is a healer. A grown child without work takes over the parent's place. While he is away they die no faster.
+- The dead lie by the chapel, or at the edge of town where there is none, each under a stone or a cross with their own name; whoever fell for the town has a helmet on a spear. The family stands there for some minutes, and mourns for some days.
+- A tap on a stone says who it was; the chapel's card has the whole list; on foot he reads the name when he stands beside it. If he builds there, the stone moves.
+- In the street everything is drawn afresh in every picture, so it now finds its own level of detail and remembers it, apart from the map's (`js/main.js`, `D.street`).
+- Until Duet's graveyard (FD-10) is there the stones are Claude's own small ones.
+- Checked: 9 unit tests and a step in FORT-1.
+
 ## [2026-12-24] Claude · The Fort: Lord Joseph's court
 
 "Now and then somebody brings him a quarrel or a wish; he decides, and it is remembered. The steward settles it when he is away, so it is never a chore." (approved by Joseph, 23 Dec)
