@@ -47,7 +47,7 @@ export const WARE = {
   linen: { call: "linen thread", from: "Flax, soaked and spun by the weaver.", to: "The bowyer twists it into bowstrings." },
   strings: { call: "bowstrings", from: "Linen thread, twisted and waxed at the bowyer's.", to: "One goes on every bow, and an archer carries a spare." },
   bows: { call: "bows", from: "Shaved from yew and ash at the bowyer's.", to: "Each archer takes one. It shoots harder the better the bowyer." },
-  rope: { call: "rope", from: "Laid from hemp at the ropewalk.", to: "Mines, quarries, lumber camps, docks and builders haul with it, and get more done." },
+  rope: { call: "rope", from: "Laid from hemp at the ropewalk.", to: "Mines, quarries, lumber camps, docks and builders haul with it, and get more done. Ballistas and catapults are wound with it." },
   mail: { call: "armor", from: "Made by the blacksmith, from level 4.", to: "Each soldier takes one, and can stand more." },
 };
 /* and what only the traders bring */ Object.assign(WARE, RARE);

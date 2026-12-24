@@ -6,6 +6,7 @@
 - A town that is older than the book gets its first pages from the dates its pieces carry. Nothing else about those days is known, so nothing else is written.
 - `js/book.js` binds it: parchment, a book hand (Cormorant Garamond, OFL, from Kin), the day in red, paragraph marks in red and blue by turns, a great first letter, a vine over every year, and small pictures on a gold ground, which are his own buildings photographed by the engine. Leaves turn by a tap, a swipe or the arrow keys; two side by side on a computer.
 - It opens from the library's card and from Your people. Whoever works at the library is named as the one who writes it.
+- Also: ballistas and catapults are wound with rope and are ready a sixth sooner while there is some.
 - Checked: 9 unit tests and a step in FORT-1.
 
 ## [2026-12-24] Claude · The Fort: rain and lightning
