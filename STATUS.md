@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): peace with the raiders' camp. He helps them, they come to trust him, stop raiding, and end as neighbors. Unit-tested number by number, and its step in the browser proof was tried on a stand-in page first. Not checked: a real phone, and how long it feels: with one cart a day it takes about four to six days from the start to peace, and whether that is right is a guess.
+
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): seven raiders with faces and weapons of their own, and a camp that grows from three tents to a walled one and then an old watchtower. Unit-tested, and its step in the browser proof was tried on a stand-in page first. Not checked: a real phone, a battle at the gate watched from start to end, and whether four and eight raids are the right moments for it to grow.
 
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the gaming house, the cooper, the joiner and the firehouse; twenty-four new faces; the raiders' camp outside his land. Unit-tested and played in the browser proof. How long barrels and furniture last and what the dice bring in are guesses. The march to the camp was timed in a made-up town, not in his.

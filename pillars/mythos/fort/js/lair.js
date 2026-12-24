@@ -3,7 +3,7 @@
    somewhere else. They only defend it: nothing there comes for him by itself, and while he is away nothing happens to it. Drawn by scene.js (what stands there) and army.js (who does).
    It grows with the raids (24 Dec, Duet): three tents at first; after four raids they put a wall round it, one length after another, and he can watch them do it; after eight they move to an old watchtower with everything they have.
    Nobody walks through that wall: his soldiers go in by the gate. Where everything stands, and who stands where, is in bandits.js */
-import { sum, GOODS, WOOD } from "./goods.js"; import { berth, campSize, labor, walled, RAISED } from "./bandits.js";
+import { sum, GOODS, WOOD } from "./goods.js"; import { AROUND, berth, campSize, labor, walled, RAISED } from "./bandits.js";
 export const REST = 45 * 60, REACH = 5.2, MOST = 18, OWN = 750, /* a long march: how far is far, how near a raider is near, and how much faster they walk */ LONG = 30, SIGHT = 26, BRISK = 2; const hyp = Math.hypot, PI = Math.PI;
 /* their hoard lies here. RAISE: how many seconds two of them need for the next piece of wall. HOLD: how much a wall round them is worth when it is fought over */
 export const HEAP = [-.35, 1.75], RAISE = 20, HOLD = 1.15;
@@ -11,8 +11,9 @@ const kind = (i, chief) => (i === 0 && chief ? "chief" : i % 3 === 2 ? "hunter" 
 export class Lair {
   constructor(R, save) { this.R = R; this.on = false; this.x = 0; this.y = 0; this.hoard = {}; this.until = 0; this.taken = 0; this.more = 0; this.big = 1; this.up = 0; this.toil = 0; R.lair = this; const s = save && typeof save === "object" ? save : null; if (!s) return; this.hoard = good(s.hoard); this.until = +s.until || 0; this.taken = s.taken | 0; if (this.taken && this.until > R.t) R.lull = this.until; if (s.on && Number.isFinite(s.x) && Number.isFinite(s.y) && s.n > 0) { this.on = true; this.x = s.x; this.y = s.y; this.big = [1, 2, 3].includes(s.big) ? s.big : 1; this.up = this.big === 2 ? Math.max(0, Math.min(RAISED.length, s.up | 0)) : 0; this.fence(); this.crew(Math.min(MOST, s.n | 0), !!s.chief && this.led()); } }
   men() { return this.R.men.filter((m) => m.lair && m.hp > 0); }
-  /* is their chief there: he can't be when he leads a raid, is dead, or rides for Lord Joseph */ led() { const R = this.R; return R.raid.n >= 3 && (!R.foe || R.foe.st === "out" && !R.foe.man()); }
-  size() { return Math.min(MOST, 4 + Math.round(this.R.raid.n * .9)); }
+  /* what they think of him (peace.js), and how often they were at his town themselves: strangers from farther off don't count */ get mood() { return this.R.pact ? this.R.pact.mood : 0; } get raids() { return this.R.raid.n - (this.R.pact ? this.R.pact.strange : 0); }
+  /* is their chief there: he can't be when he leads a raid, is dead, or rides for Lord Joseph */ led() { const R = this.R; return this.raids >= 3 && (!R.foe || R.foe.st === "out" && !R.foe.man()); }
+  size() { return Math.min(MOST, 4 + Math.round(this.raids * .9)); }
   /* what was carried off ends up here, whether he has found the place or not */
   add(o) { const g = good(o); for (const k in g) this.hoard[k] = (this.hoard[k] || 0) + g[k]; }
   crew(n, chief) { for (let i = 0; i < n; i++) this.join(i, kind(i, chief)); }
@@ -20,12 +21,12 @@ export class Lair {
   /* that is his place from now on, and he walks there */
   post(m, p) { m.hx = this.x + p.x; m.hy = this.y + p.y; m.home = p.a; m.seat = p.sit ? 1 : 0; m.lift = p.lift || 0; m.work = 0; if (hyp(m.x - m.hx, m.y - m.hy) > .3) this.R.go(m, m.hx, m.hy); }
   /* the wall stands on squares nobody can walk through, until the camp is gone */
-  fence() { const R = this.R, old = this.wall ? [...this.wall] : [], T = this.on ? walled(this.big, this.up) : []; this.wall = T.length ? new Set(T.map(([i, j]) => (Math.floor(this.x) + i) + "," + (Math.floor(this.y) + j))) : null; if (R.nav) for (const k of [...old, ...(this.wall || [])]) { const [x, y] = k.split(",").map(Number), q = R.q(x, y); if (q >= 0) R.nav[q] = R.look(x, y); } }
+  fence() { const R = this.R, old = this.wall ? [...this.wall] : [], T = this.on ? [...walled(this.big, this.up), ...(this.mood > 1 ? AROUND : [])] : []; this.wall = T.length ? new Set(T.map(([i, j]) => (Math.floor(this.x) + i) + "," + (Math.floor(this.y) + j))) : null; if (R.nav) for (const k of [...old, ...(this.wall || [])]) { const [x, y] = k.split(",").map(Number), q = R.q(x, y); if (q >= 0) R.nav[q] = R.look(x, y); } }
   /* are they left in peace just now: nobody of theirs in a fight, none of his soldiers near, no raid out */
   calm(L) { return !this.R.siege && !L.some((m) => m.aim) && !this.R.men.some((m) => !m.side && m.hp > 0 && hyp(m.x - this.x, m.y - this.y) < 16); }
   /* what more raids have made of them */
   grow(L) {
-    const R = this.R, to = campSize(R.raid.n), rest = () => { for (const m of L) if (m.shift) { m.shift = 0; this.post(m, berth(this.big, m.i, this.up)); } }; if (!this.calm(L)) { rest(); return; }
+    const R = this.R, to = campSize(this.raids), rest = () => { for (const m of L) if (m.shift) { m.shift = 0; this.post(m, berth(this.big, m.i, this.up)); } }; if (!this.calm(L)) { rest(); return; }
     if (this.big === 1 && to > 1) { this.big = 2; this.up = 0; this.toil = 0; for (const m of L) this.post(m, berth(2, m.i, 0)); R.say("lairgrows", { x: this.x, y: this.y }); }
     if (this.big !== 2) return; if (this.up >= RAISED.length) { if (to > 2 && R.t >= (this.eyed || 0)) { this.eyed = R.t + 180; const p = this.spot([this.x, this.y]); if (p) this.move(p, L); } return; }
     /* two of them at it: whoever has the least to do comes first */ const H = L.filter((m) => m.u !== "chief").sort((a, b) => (b.i > 9 ? b.i : b.i > 6 ? -b.i : b.i - 9) - (a.i > 9 ? a.i : a.i > 6 ? -a.i : a.i - 9)).slice(0, 2); if (H.length < 2) return;
@@ -42,7 +43,7 @@ export class Lair {
     for (let k = 0; k < 40; k++) { const out = 11 + R.rnd() * 14 + k * .5; for (const [x, y] of [[p.x0 - out, along(C[1], p.y0, k)], [p.x0 + OWN + out, along(C[1], p.y0, k)], [along(C[0], p.x0, k), p.y0 - out], [along(C[0], p.x0, k), p.y0 + OWN + out]]) tries.push([Math.round(x) + .5, Math.round(y) + .5, hyp(x - C[0], y - C[1]) + R.rnd() * 60]); }
     let walks = 0; for (const [x, y] of tries.sort((a, b) => a[2] - b[2])) { let good = ok(x, y), lo = 1e9, hi = -1e9; for (let i = 0; i < 16 && good; i++) for (const r of [2.4, 5]) { const X = x + Math.cos(i * PI / 8) * r, Y = y + Math.sin(i * PI / 8) * r; if (!ok(X, Y) || R.w.name(X, Y)) { good = false; break; } const h = R.w.h(X, Y); lo = Math.min(lo, h); hi = Math.max(hi, h); } if (!good || from && hyp(x - from[0], y - from[1]) < 24 || hi - lo > 1.5 || R.w.wild && !R.w.wild(x, y)) continue; if (R.route(C[0], C[1], x, y, 0, 0, 0) || R.route(...R.beside(C[0], C[1], {}) || C, x, y, 0, 0, 0)) return [x, y]; if (++walks > 8) return null; } return null;
   }
-  open() { const p = this.spot(); if (!p) { this.until = this.R.t + 120; return false; } [this.x, this.y] = p; this.on = true; this.big = campSize(this.R.raid.n); this.up = this.big === 2 ? RAISED.length : 0; this.toil = 0; this.fence(); this.crew(this.size(), this.led()); this.R.say("lair", { x: this.x, y: this.y, n: this.men().length, big: this.big }); return true; }
+  open() { const p = this.spot(); if (!p) { this.until = this.R.t + 120; return false; } [this.x, this.y] = p; this.on = true; this.big = campSize(this.raids); this.up = this.big === 2 ? RAISED.length : 0; this.toil = 0; this.fence(); this.crew(this.size(), this.led()); this.R.say("lair", { x: this.x, y: this.y, n: this.men().length, big: this.big }); return true; }
   /* everyone who sits there hears a fight */
   alarm(by) { for (const m of this.men()) if (!m.aim) { m.aim = by.id; m.st = "hunt"; m.path = null; } }
   close() { this.on = false; this.fence(); this.R.men = this.R.men.filter((m) => !m.lair || m.hp <= 0); }
@@ -59,7 +60,7 @@ export class Lair {
   /* what there is to see, for the card */
   looks() { return this.big > 2 ? "They hold an old watchtower, with a wall of logs round it and one gate." : this.big < 2 ? "A few tents round a fire." : this.up >= RAISED.length ? "A wall of logs stands round it, with one gate." : "They are putting up a wall of logs round it."; }
   /* how it would go, in a word: his men against theirs. might(u, xp) as beside a cart */
-  odds(mine, might) { const s = (L) => L.reduce((a, m) => a + might(m.u, m.xp) * Math.max(.3, m.hp / m.max), 0), a = s(mine), b = s(this.men()) * (this.wall ? HOLD : 1); const k = a / Math.max(.1, b); return !mine.length ? "" : k > 1.7 ? "Your soldiers should win easily." : k > 1.1 ? "Your soldiers should win, with losses." : k > .75 ? "It could go either way." : "They are too strong for you yet."; }
+  odds(mine, might) { const s = (L) => L.reduce((a, m) => a + might(m.u, m.xp) * Math.max(.3, m.hp / m.max), 0), a = s(mine), b = s(this.men()) * (walled(this.big, this.up).length ? HOLD : 1); const k = a / Math.max(.1, b); return !mine.length ? "" : k > 1.7 ? "Your soldiers should win easily." : k > 1.1 ? "Your soldiers should win, with losses." : k > .75 ? "It could go either way." : "They are too strong for you yet."; }
   save() { const L = this.men(); return { on: this.on ? 1 : 0, big: this.big, up: this.up, x: this.x, y: this.y, n: L.length, chief: L.some((m) => m.u === "chief") ? 1 : 0, hoard: this.hoard, until: Math.round(this.until), taken: this.taken }; }
 }
 /* "north-east" of here: y grows to the south */

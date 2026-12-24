@@ -72,6 +72,7 @@ Building well: leave space for streets, close the wall and put gates in it, keep
 - `js/arts.js` what the healers can do and when they do it; `js/glow.js` how it looks: ribbons, motes, light on the ground, herbs, and up to four lights that fall on everything near them (`uSpell` in `js/glsl.js`).
 - `js/plan.js` a sized building as a text of tiles; `js/adds.js` what each building can be made bigger with, and what that does; `js/estate.js` how it looks; `js/pets.js` which animals live where.
 - `js/storm.js` rain, wet ground, the mirrored town, lightning; `js/show.js` the film of his town.
+- `js/peace.js` what the camp thinks of him: trust, what he can send, the cart with the white cloth, bread and salt, and good neighbors.
 - `js/lair.js` the raiders' camp: where it is, how it grows, what they took; `js/bandits.js` the seven raiders, what stands in the camp at each size and who stands where; `js/hideout.js` the totem and the older tents.
 - `js/ventures.js` the caravans he sends: prices, danger, the fight, coming home; `js/dispatch.js` their sheet and card; `js/veterans.js` ranks.
 - `js/journeys.js` who sends what and where it is now; `js/caravan.js` how it looks on the road.

@@ -1,3 +1,13 @@
+## [2026-12-24] Duet · The Fort: peace with the camp (fort63)
+
+FD-14 (Joseph: "make a way to make them not attack like peacefully"). The rules are in `js/peace.js`; the words are help, neighbors and trust.
+- **Trust, 0 to 100, on the camp's card**, with one sentence under the bar. He sends food, firewood and clothes, or a healer with medicine. The goods leave his stores, his carriers bring them to a cart, and two of his people go there and back with a white cloth on a pole. If more than five of them have died and trust is under ten, the first cart is turned back with everything on it.
+- **What changes:** from 25 raids come half as often. From 50 that camp doesn't raid, nobody of either side starts a fight, the roads are quieter, and only strangers from farther off come, about a third as often. They are told apart: their chief isn't one of the camp, what they take doesn't lie there, and the camp doesn't grow by them. When trust goes up or down, a raid that is due moves with it.
+- **What he sees:** at 25 the stakes at the way in are gone; at 50 washing on a line, a few rows of greens, children playing, and their chief at his gate with bread and salt; at 80 two of them with furs and game at his market.
+- One raider in three who goes down is only hurt: his people fetch him on a litter, the healer mends him, he walks home. A family from the camp can come before his court and ask to live in the town. "Keep sending what they need" lets the steward send a cart a day when trust is under 60 and the stores can spare it, also while he is away.
+- An attack on people who are at peace with him takes two taps, and soldiers can't be sent into the camp by a stray tap.
+- Older saves open with trust 10. Checked: 28 new unit tests, nothing bare, money guard, the balance tool, and a new step "peace" in FORT-1. Not checked: a real phone. The chief who comes to the gate has the figure from FD-4, which Joseph approved; there are no new faces.
+
 ## [2026-12-24] Duet · The Fort: the raiders have faces, and their camp grows (fort62)
 
 FD-9, the first round Duet finished itself: models, rules, words, tests and papers.
