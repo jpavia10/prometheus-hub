@@ -53,6 +53,9 @@ with sync_playwright() as p:
     p2.on("response",lambda resp:core_requests.append({"path":resp.url.split("?")[0],"status":resp.status}) if resp.status>=400 else None)
     try:
         p2.goto(f"{URL}?now={NOW}&home=orbit#/", wait_until="load"); p2.wait_for_selector(".realm .rl-pl", timeout=20000); p2.wait_for_selector(".wx-chip", timeout=20000); p2.wait_for_timeout(900)
+        # 24 Dec: on a slow machine the opening was still moving after 900 ms, and CORE-1 measured a town that did not fill the screen yet (one run of two). It is measured when it has come to rest; a town that never fills the screen still fails
+        try: p2.wait_for_function("() => { const r = document.querySelector('.realm .rl-stage').getBoundingClientRect(); return r.top <= 1 && r.bottom >= innerHeight - 1 && r.width >= innerWidth - 1; }", timeout=8000, polling=100)
+        except Exception: pass
     except Exception as exc:
         try:
             diagnostic=p2.evaluate("""()=>({path:location.pathname,ready:document.documentElement.classList.contains('ready'),deck:!!window.__deck,boot:!!document.querySelector('#boot'),city:!!document.querySelector('#atlas-shell'),locked:!!document.querySelector('#pk-lock'),controller:!!navigator.serviceWorker?.controller})""")
