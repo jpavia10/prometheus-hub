@@ -45,11 +45,14 @@ Each lifts the mood at a price. A few people get hooked, and that is part of who
 | Beer, wine, mead, cider | an evening at the tavern | a slow morning after too much |
 | Smokeleaf | evenings on a bench, at the tavern, round a fire | slower work the next morning |
 | Dice | cheap fun | some gamble away their wages |
+| The Red Lantern, a brothel (Joseph, 24 Dec, 00:35) | an evening out for grown men and women | wages gone, jealousy at home, now and then an illness the healer has to see to |
 | Poppy | the healer's painkiller | some don't want to stop |
 | Henbane ale | wild nights | bad mornings |
 | Hashish | from the East, or from his own hemp | as smokeleaf, more so |
 | Kola nut | from the South: wakes people up, work goes faster | they sleep badly |
 | Coffee, tobacco | much later in Europe: rare goods from far away | |
+
+**The Red Lantern**, 3 by 2, opens at dusk. Only grown-ups work there or go in, nobody works there against their will, and the woman who keeps it knows everybody's secrets, so she hears of trouble early. Looking inside shows the parlor; the doors upstairs stay closed. Nothing explicit is ever shown. Drawings: Gemini's list, GA-66.
 
 ## Traders
 "One that comes from the east ... another one that comes from the south, and another one that comes from like the northwest. Like one can be like a Viking vibe, one can be like a African vibe." They really arrive, set up in the town for a while, and leave. Each buys what his own country lacks.
