@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): a glassworks, sand and glass for the windows. Unit-tested and played in the browser proof. The windows of the homes don't look different yet when there is glass in them.
+
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): winter and firewood, and seasons that turn with the town's year. Unit-tested and played in the browser proof. How much a hearth burns is a guess. In test towns played for eight days homes were cold only in the first minutes, before any wood had come in, so it may turn out too easy.
 
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): generations: the old die, their children take over, and they lie by the chapel. Unit-tested and played in the browser proof; how many die in a week is a guess that a real town has to prove.

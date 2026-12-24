@@ -32,7 +32,7 @@ export class Hearths {
   /* ---- the hearths ---- */
   tables() { const K = this.R.comforts; return K ? K.tables() : Math.ceil((this.R.folk || 0) / 4); }
   chill(now) { return this.turns && now !== undefined ? CHILL[seasonAt(now)] : this.R.chill || 0; }
-  /* what is burnt in a minute, this cold */ burns(c = this.chill()) { return this.tables() * BURN * c; }
+  /* what is burnt in a minute, this cold */ burns(c = this.chill()) { const K = this.R.comforts; return this.tables() * BURN * c * (K && K.panes ? 1 - .3 * K.panes() : 1); } /* glass keeps the wind out */
   /* so many minutes go by. Awake, the wood comes in with the oxen; away, it comes in and burns at the same half pace as the rest of the town */
   pass(m, c = this.chill(), pace = 1, come = 0) {
     const R = this.R, p = R.res, room = Math.max(p.firewood || 0, R.cap && R.cap.firewood || 0), need = this.burns(c) * m * pace, had = (p.firewood || 0) + this.gather() * m * pace, took = clamp(need + room - had, 0, come * m * pace), have = had + took; if (have >= 1) this.known = true;
