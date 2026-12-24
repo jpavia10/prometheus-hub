@@ -49,6 +49,8 @@ Each lifts the mood at a price. A few people get hooked, and that is part of who
 - **Northwest**, Norse, by longship: furs, amber, walrus ivory, tar, stockfish, whale oil, mead horns, a hunting falcon.
 - **A fourth, rare, not yet** ("we don't have to add this part right now ... like a extraterrestrial, like we could add like a Easter egg"): one night, from above.
 
+**The caravanserai** (Joseph, 18:10): "I want to be a little bit more hospitable ... a building for the trader to arrive at, so they don't have to set up like some little bullshit camp ... I'm gonna host them, you know, like welcome, you know, free food." A walled court with a great gate: beasts led in, unloaded and watered, guest rooms round the upper floor, a long table and a kitchen. The Norse tie up at the quay and walk up to it. The welcome is paid from his own stores (bread, meat, beer, wine) and he chooses how well: plain bread to a feast. Well hosted, they stay longer, come oftener, bring the rare goods and give better prices; badly hosted, they camp outside and leave early. It upgrades like the rest: more rooms, a bathhouse, a garden court, gifts from each of the three countries on its walls.
+
 ## Lord Joseph
 Modeled from two photographs he sent, used only to look at: dark green hooded cloak with a brown leather clasp, cream tunic, russet trousers, tall buckled boots laced up the side, dark swept hair, short beard. A longsword. Hood up in rain, down in sun. He has a day of his own. **The game opens on him**, close in, wherever he is ("Whenever I boot into the game, it should always zoom in to wherever he is. So it encourages development of a living world with depth"). The photographs are never put in the game or the repository.
 
@@ -57,4 +59,4 @@ Modeled from two photographs he sent, used only to look at: dark green hooded cl
 2. The first chains, whole and seen: sawmill; mill and bakery; brewery and tavern; hemp (rope, cloth, tunics, smokeleaf); smelter and blacksmith.
 3. Lord Joseph, and the game opening on him.
 4. Livestock, tanner, kiln, salt, candles, medicine, dyes; what cold and wear do.
-5. The three traders. 6. The rest of the vices. 7. The web page of goods. Each part ships as soon as it plays.
+5. The three traders and the caravanserai. 6. The rest of the vices. 7. The web page of goods. Each part ships as soon as it plays.
