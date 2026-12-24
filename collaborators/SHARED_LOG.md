@@ -1,3 +1,14 @@
+## [2026-12-24] Claude · The Fort: traders from the East, the South and the Northwest, and a caravanserai to host them
+
+"One that comes from the east ... another one that comes from the south, and another one that comes from like the northwest" · "I'm gonna host them, you know, like welcome, you know, free food" (Joseph, 23 Dec).
+
+- **Three peoples come by road** (`js/traders.js` the rules, `js/guests.js` what is seen): from the Silk Road with Bactrian camels, from the empire of Mali with dromedaries, from the North with furs and pack horses. The first come within ten minutes, then each about every seventeen hours. If he was away they wait for him.
+- **The caravanserai** (`js/serai.js`, 4 by 4, five levels): the beasts go in at the gate and are tied up in the court, the goods are laid out on rugs, there is a long table under an awning, a kitchen and rooms to sleep in; later a second storey, a bathhouse, a garden and a blue dome. Without one they pitch their own tents by the road.
+- **He bargains face to face** (`js/bazaar.js`): Lord Joseph walks over. How well he feeds them (bread, a good table, a feast) comes out of his stores and decides how long they stay, what they ask, what they pay and how soon they are back. A friend may stay for good: a papermaker, a goldsmith, a shipbuilder.
+- **Ten rare goods**, and each does something: silk, spice, tea, porcelain, indigo cloth, kola, ivory, manuscripts, furs, amber. People really wear the blue and the silk.
+- **The three leaders** are modelled as closely as Lord Joseph (`js/masters.js`), after he turned down the first one.
+- Checked: 13 unit tests of the rules and the drawings; FORT-1 meets them in camp and in the court, buys, sells, feeds them and sees them off.
+
 ## [2026-12-24] Claude and Claude Duet · The Fort: much less to draw, what feeds what, and homes for a household
 
 "It's still too laggy" · "the house capacity is way too high" (Joseph, 24 Dec, 01:22).

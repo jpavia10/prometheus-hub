@@ -7,7 +7,7 @@ Agreed with Joseph on 23 December 2026, 17:59 to 18:08. "Make sure everything yo
 **The standard for every building** (Joseph, 23 Dec, on a chimney and a thatched ridge with no texture): "Stuff like that is unacceptable, especially when the roof has that much detail on it." No bare face on anything. `tools/fort/bare.mjs` lists them; the unit test keeps the list empty.
 
 ## Built so far (kept up to date with each release)
-Timber, beams and planks, with real trees, a sawmill and foresters. Hemp, cloth, clothes, smokeleaf. Grain, flour, bread. Beer, cider, mead, grapes, wine. Ore, charcoal, iron, tools, weapons, horseshoes, armor, and a master smith. Ham, lard, eggs, feathers, wool, hides, leather, boots, saddles, candles and arrows. Coal, silver and salt from deep in a mine. Every one of them is made by people he can watch, is counted, and is used by somebody. Lord Joseph lives in the town, and the game opens on him. Roofs lift off, and there are rooms with people in them.
+Timber, beams and planks, with real trees, a sawmill and foresters. Hemp, cloth, clothes, smokeleaf. Grain, flour, bread. Beer, cider, mead, grapes, wine. Ore, charcoal, iron, tools, weapons, horseshoes, armor, and a master smith. Ham, lard, eggs, feathers, wool, hides, leather, boots, saddles, candles and arrows. Coal, silver and salt from deep in a mine. Every one of them is made by people he can watch, is counted, and is used by somebody. Three traders come with ten goods that cannot be made here, and a caravanserai hosts them. Lord Joseph lives in the town, and the game opens on him. Roofs lift off, and there are rooms with people in them.
 
 ## Goods
 
@@ -19,6 +19,7 @@ Timber, beams and planks, with real trees, a sawmill and foresters. Hemp, cloth,
 | Field | wheat, rye, barley, beans, roots | flour (mill), malt | bread (bakery), **beer** |
 | Vine and tree | grapes, apples | must | **wine**, **cider** |
 | Hemp | stalks, tops | fiber, then rope and cloth | **tunics**, cloaks; **smokeleaf** |
+| Flax | stalks, soaked in a pond | linen thread | **bowstrings** (waxed with beeswax), linen cloth |
 | Beasts | wool, milk, hides, eggs, feathers, lard, wax, meat | yarn, wool cloth, leather | cloaks, boots, saddles (riders), cheese, ham, bacon, candles, arrows (archers) |
 | Water | fish, **salt** (pans on the shore) | | smoked and salted fish and meat keep through winter |
 | Hedge and wood | honey, herbs, dyes, peat, firewood | | **mead**, medicine (the healer), colored cloth, heat for homes in winter |
@@ -30,6 +31,12 @@ Pigs: modeled, never placed. They eat scraps and acorns and give ham, bacon, lar
 
 **The blacksmith** is a trade of its own ("we definitely need a blacksmith, like a deep"): smelting ore, forging bars, then a bench each for tools, weapons, armor and horseshoes. A master smith is one of the named people; he gets better with the years and his best pieces carry his name.
 
+## Rope, flax and bows (Joseph, 24 Dec, 00:26)
+"Bowstrings are often made from flax. I think I'd prefer that route over rope for a bow. However, for a siege, likely would need a rope. Carts and ships would need ropes and rigging ... Mines and quarries, yes. Definitely add it, but it looks like now we need to add the crop flax and an artisan to craft bowstrings." Not built yet; after the traders.
+- **Ropewalk**, 5 by 2, a trade of its own: hemp into rope. Used by cranes on the larger building levels, the mine's winch, the quarry's sledges, carts, ships' rigging, ballistas and catapults. So hemp must be shared between clothes and rope.
+- **Flax** is a crop: blue flowers, pulled up by the roots, soaked, then spun at the weaver into linen thread.
+- **Bowyer**, 2 by 2: bows from yew and ash, and an artisan who twists linen thread into bowstrings and waxes them. No rope in a bow. Drawings: Gemini's list, GA-33.
+
 ## Vices
 Each lifts the mood at a price. A few people get hooked, and that is part of who they are.
 
@@ -38,11 +45,14 @@ Each lifts the mood at a price. A few people get hooked, and that is part of who
 | Beer, wine, mead, cider | an evening at the tavern | a slow morning after too much |
 | Smokeleaf | evenings on a bench, at the tavern, round a fire | slower work the next morning |
 | Dice | cheap fun | some gamble away their wages |
+| The Red Lantern, a brothel (Joseph, 24 Dec, 00:35) | an evening out for grown men and women | wages gone, jealousy at home, now and then an illness the healer has to see to |
 | Poppy | the healer's painkiller | some don't want to stop |
 | Henbane ale | wild nights | bad mornings |
 | Hashish | from the East, or from his own hemp | as smokeleaf, more so |
 | Kola nut | from the South: wakes people up, work goes faster | they sleep badly |
 | Coffee, tobacco | much later in Europe: rare goods from far away | |
+
+**The Red Lantern**, 3 by 2, opens at dusk. Only grown-ups work there or go in, nobody works there against their will, and the woman who keeps it knows everybody's secrets, so she hears of trouble early. Looking inside shows the parlor; the doors upstairs stay closed. Nothing explicit is ever shown. Drawings: Gemini's list, GA-66.
 
 ## Traders
 "One that comes from the east ... another one that comes from the south, and another one that comes from like the northwest. Like one can be like a Viking vibe, one can be like a African vibe." They really arrive, set up in the town for a while, and leave. Each buys what his own country lacks.
