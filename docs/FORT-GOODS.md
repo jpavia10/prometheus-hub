@@ -77,7 +77,7 @@ Put last by Joseph, 18:13 ("put the holiday stuff on the back end, because I'd r
 - **His court.** Now and then somebody brings him a quarrel or a wish; he decides, and it is remembered. The steward settles it when he is away, so it is never a chore.
 - **The mine goes down.** Tunnels to look into, deeper as they dig; one day something old.
 - **A bandit chief with a name** who remembers him, comes back smarter, or offers to ride for him.
-- **Walking the town** at street level as Lord Joseph.
+- **Walking the town** at street level as Lord Joseph. **Built 24 Dec 2026** (`js/stroll.js`, `js/eye.js`): from his card, "Walk as him"; the left thumb walks, the right one looks round; W A S D and the mouse on a computer.
 - **Fire** and the bucket line: only while he is there; slate makes it rare.
 
 ## Forestry, from the tree up (Joseph, 18:15)

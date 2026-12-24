@@ -1,3 +1,13 @@
+## [2026-12-24] Claude · The Fort: walking the town as Lord Joseph
+
+"Walking the town at street level as Lord Joseph" (approved by Joseph, 23 Dec).
+
+- On Lord Joseph's card: **Walk as him**. The view comes down behind him. On a phone the left thumb walks (pushed all the way he runs) and the right one looks round; on a computer W A S D or the arrows walk, Shift runs, the mouse looks, the wheel sets the distance, Esc goes back up.
+- `js/stroll.js`: he is the same man who is on the map. He goes along a wall and not through it, raiders see him, the people he meets are named with their trade, and back on the map he stands where he walked to.
+- `js/eye.js`: the second camera. The models were always whole, so nothing had to be made again: near squares are drawn whole, farther ones simpler, and the distance goes into haze. A sky of its own, with the sun where it really is, clouds that move, a dull one in the rain, and stars. The ground is as fine as the scans allow under his feet, and short grass grows there.
+- Not yet: doors that open, and trees that were pictured from the ground.
+- Checked: 6 unit tests and a step in FORT-1 that walks him in four directions and back. Speed on a real phone hasn't been measured.
+
 ## [2026-12-24] Claude · The Fort: the town's chronicle
 
 "The chronicle. A scribe in the library writes down what really happened, and only that" (approved by Joseph, 23 Dec).
