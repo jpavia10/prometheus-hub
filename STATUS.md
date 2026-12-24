@@ -1,7 +1,7 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
-> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): Lord Joseph can be walked through his town at street level, on the phone and on a computer. Unit-tested and played in the browser proof; how smoothly it runs on a real phone hasn't been measured. Doors don't open yet, and trees are pictures that were taken from above.
+> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): Lord Joseph can be walked through his town at street level, on the phone and on a computer. Unit-tested and played in the browser proof; how smoothly it runs on a real phone hasn't been measured. People say what they lack, doors offer a look inside but don't open, the townspeople's faces are still plain from close by, and trees are pictures that were taken from above.
 
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the town's chronicle, a book of what really happened. Unit-tested and played in the browser proof. For days before it existed it only knows when each kind of building was first laid; raids and deaths from then are not in it.
 
