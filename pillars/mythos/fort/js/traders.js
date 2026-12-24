@@ -12,7 +12,7 @@ export const RARE = {
   indigo: { call: "indigo cloth", from: "From Mali, dyed ten times over.", to: "Your people wear it, and it shows.", price: 6, per: .5, joy: 1.2 },
   kola: { call: "kola nuts", from: "From the forests south of Mali.", to: "Chewed at work: people wake up and get more done. They sleep a little worse.", price: 4, per: 1.2, joy: 2.5 },
   ivory: { call: "ivory", from: "From Mali.", to: "Carved into combs, chessmen and saints.", price: 12, per: .15, joy: 1 },
-  books: { call: "manuscripts", from: "From the scribes of Timbuktu.", to: "Read at your library or school. Without one they gather dust.", price: 14, per: .12, joy: 2.5, needs: ["library", "school"] },
+  books: { call: "books", from: "Written by hand in Timbuktu.", to: "Read at your library or school. Without one they gather dust.", price: 14, per: .12, joy: 2.5, needs: ["library", "school"] },
   furs: { call: "furs", from: "From the North, by longship.", to: "Nobody in furs is cold in winter.", price: 7, per: .4, joy: .8 },
   amber: { call: "amber", from: "From the shores of the North.", to: "Worn, and burned for its scent.", price: 9, per: .2, joy: 1 },
 };
