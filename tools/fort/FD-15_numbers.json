@@ -1,0 +1,480 @@
+{
+ "task": "FD-15",
+ "town": {
+  "buildings": 60,
+  "people": 148,
+  "soldiers": 14,
+  "size": "384 x 832"
+ },
+ "machine": "Intel Xeon 2.10GHz, 4 cores, no graphics card: every pixel is worked out by the processor (software WebGL, the same for both). The milliseconds are far above a phone's; compare before with after. Before is fort63, after is fort64, measured in turn on the same machine.",
+ "tool": "tools/fort/speed.py needs a browser and could not be run here. The same town, zooms and hours were run on a page without a window (Node with WebGL2 in software), with every random number the same in both.",
+ "ms": "mean time for one picture, everything included",
+ "measurements": [
+  {
+   "light": "by day",
+   "pixels_a_tile": 15,
+   "moving": "standing still",
+   "before": {
+    "ms": 489,
+    "slowest": 568,
+    "draw_calls": 92,
+    "triangles": 147965,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 105,
+    "slowest": 339,
+    "draw_calls": 81,
+    "triangles": 30443,
+    "pictures": 20
+   },
+   "time": 0.21
+  },
+  {
+   "light": "by day",
+   "pixels_a_tile": 15,
+   "moving": "4 pixels a picture",
+   "before": {
+    "ms": 509,
+    "slowest": 698,
+    "draw_calls": 100,
+    "triangles": 161026,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 117,
+    "slowest": 231,
+    "draw_calls": 88,
+    "triangles": 35854,
+    "pictures": 20
+   },
+   "time": 0.23
+  },
+  {
+   "light": "by day",
+   "pixels_a_tile": 48,
+   "moving": "standing still",
+   "before": {
+    "ms": 442,
+    "slowest": 538,
+    "draw_calls": 79,
+    "triangles": 112388,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 177,
+    "slowest": 410,
+    "draw_calls": 67,
+    "triangles": 75220,
+    "pictures": 20
+   },
+   "time": 0.4
+  },
+  {
+   "light": "by day",
+   "pixels_a_tile": 48,
+   "moving": "4 pixels a picture",
+   "before": {
+    "ms": 480,
+    "slowest": 554,
+    "draw_calls": 81,
+    "triangles": 125371,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 168,
+    "slowest": 294,
+    "draw_calls": 71,
+    "triangles": 87197,
+    "pictures": 20
+   },
+   "time": 0.35
+  },
+  {
+   "light": "by day",
+   "pixels_a_tile": 100,
+   "moving": "standing still",
+   "before": {
+    "ms": 142,
+    "slowest": 199,
+    "draw_calls": 42,
+    "triangles": 38995,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 82,
+    "slowest": 196,
+    "draw_calls": 43,
+    "triangles": 39980,
+    "pictures": 20
+   },
+   "time": 0.58
+  },
+  {
+   "light": "by day",
+   "pixels_a_tile": 100,
+   "moving": "4 pixels a picture",
+   "before": {
+    "ms": 179,
+    "slowest": 246,
+    "draw_calls": 43,
+    "triangles": 53883,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 81,
+    "slowest": 192,
+    "draw_calls": 44,
+    "triangles": 47075,
+    "pictures": 20
+   },
+   "time": 0.45
+  },
+  {
+   "light": "by night",
+   "pixels_a_tile": 15,
+   "moving": "standing still",
+   "before": {
+    "ms": 371,
+    "slowest": 492,
+    "draw_calls": 66,
+    "triangles": 74789,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 102,
+    "slowest": 309,
+    "draw_calls": 55,
+    "triangles": 17142,
+    "pictures": 20
+   },
+   "time": 0.27
+  },
+  {
+   "light": "by night",
+   "pixels_a_tile": 15,
+   "moving": "4 pixels a picture",
+   "before": {
+    "ms": 420,
+    "slowest": 531,
+    "draw_calls": 73,
+    "triangles": 82113,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 99,
+    "slowest": 219,
+    "draw_calls": 58,
+    "triangles": 20653,
+    "pictures": 20
+   },
+   "time": 0.24
+  },
+  {
+   "light": "by night",
+   "pixels_a_tile": 48,
+   "moving": "standing still",
+   "before": {
+    "ms": 420,
+    "slowest": 511,
+    "draw_calls": 58,
+    "triangles": 68287,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 138,
+    "slowest": 350,
+    "draw_calls": 47,
+    "triangles": 30293,
+    "pictures": 20
+   },
+   "time": 0.33
+  },
+  {
+   "light": "by night",
+   "pixels_a_tile": 48,
+   "moving": "4 pixels a picture",
+   "before": {
+    "ms": 638,
+    "slowest": 774,
+    "draw_calls": 60,
+    "triangles": 79504,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 189,
+    "slowest": 453,
+    "draw_calls": 50,
+    "triangles": 40765,
+    "pictures": 20
+   },
+   "time": 0.3
+  },
+  {
+   "light": "by night",
+   "pixels_a_tile": 100,
+   "moving": "standing still",
+   "before": {
+    "ms": 107,
+    "slowest": 159,
+    "draw_calls": 29,
+    "triangles": 9437,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 79,
+    "slowest": 185,
+    "draw_calls": 30,
+    "triangles": 16293,
+    "pictures": 20
+   },
+   "time": 0.74
+  },
+  {
+   "light": "by night",
+   "pixels_a_tile": 100,
+   "moving": "4 pixels a picture",
+   "before": {
+    "ms": 148,
+    "slowest": 215,
+    "draw_calls": 30,
+    "triangles": 24325,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 75,
+    "slowest": 179,
+    "draw_calls": 31,
+    "triangles": 23388,
+    "pictures": 20
+   },
+   "time": 0.5
+  },
+  {
+   "light": "snow",
+   "pixels_a_tile": 15,
+   "moving": "standing still",
+   "before": {
+    "ms": 465,
+    "slowest": 605,
+    "draw_calls": 90,
+    "triangles": 143400,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 110,
+    "slowest": 330,
+    "draw_calls": 85,
+    "triangles": 31872,
+    "pictures": 20
+   },
+   "time": 0.24
+  },
+  {
+   "light": "snow",
+   "pixels_a_tile": 15,
+   "moving": "4 pixels a picture",
+   "before": {
+    "ms": 572,
+    "slowest": 799,
+    "draw_calls": 97,
+    "triangles": 152969,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 116,
+    "slowest": 228,
+    "draw_calls": 89,
+    "triangles": 36573,
+    "pictures": 20
+   },
+   "time": 0.2
+  },
+  {
+   "light": "snow",
+   "pixels_a_tile": 48,
+   "moving": "standing still",
+   "before": {
+    "ms": 489,
+    "slowest": 593,
+    "draw_calls": 80,
+    "triangles": 112351,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 185,
+    "slowest": 466,
+    "draw_calls": 67,
+    "triangles": 74533,
+    "pictures": 20
+   },
+   "time": 0.38
+  },
+  {
+   "light": "snow",
+   "pixels_a_tile": 48,
+   "moving": "4 pixels a picture",
+   "before": {
+    "ms": 494,
+    "slowest": 568,
+    "draw_calls": 84,
+    "triangles": 127094,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 186,
+    "slowest": 329,
+    "draw_calls": 69,
+    "triangles": 83649,
+    "pictures": 20
+   },
+   "time": 0.38
+  },
+  {
+   "light": "snow",
+   "pixels_a_tile": 100,
+   "moving": "standing still",
+   "before": {
+    "ms": 142,
+    "slowest": 196,
+    "draw_calls": 43,
+    "triangles": 38975,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 90,
+    "slowest": 200,
+    "draw_calls": 44,
+    "triangles": 39965,
+    "pictures": 20
+   },
+   "time": 0.64
+  },
+  {
+   "light": "snow",
+   "pixels_a_tile": 100,
+   "moving": "4 pixels a picture",
+   "before": {
+    "ms": 200,
+    "slowest": 268,
+    "draw_calls": 44,
+    "triangles": 53870,
+    "pictures": 10
+   },
+   "after": {
+    "ms": 93,
+    "slowest": 233,
+    "draw_calls": 45,
+    "triangles": 47058,
+    "pictures": 20
+   },
+   "time": 0.46
+  }
+ ],
+ "aim": "a third less time (0.67) at every zoom, by day, at night and in snow",
+ "aim_missed": [
+  {
+   "where": "by night, 100 pixels a tile, standing still",
+   "reached": 0.74,
+   "why": "standing still by night there was little left to save: nobody was in that view, so most of the time goes into the lamps' light on the ground, which has to flicker"
+  }
+ ],
+ "steps": {
+  "what": "the longest single step of the page while a building goes up from level 2 to 3 (or is built), is finished, and in the seconds after, with a second thread at work; the graphics card's own work is not in it",
+  "kinds": 64,
+  "over_50_ms_before": 33,
+  "over_50_ms_after": [
+   "keep",
+   "workshop"
+  ],
+  "worst_before": 1582,
+  "worst_after": 70,
+  "worst_after_level_5": 47,
+  "the_twelve_that_were_slowest": [
+   {
+    "kind": "magetower",
+    "before": 1582,
+    "after": 36
+   },
+   {
+    "kind": "keep",
+    "before": 664,
+    "after": 70
+   },
+   {
+    "kind": "theater",
+    "before": 538,
+    "after": 36
+   },
+   {
+    "kind": "townhall",
+    "before": 398,
+    "after": 27
+   },
+   {
+    "kind": "serai",
+    "before": 260,
+    "after": 19
+   },
+   {
+    "kind": "range",
+    "before": 212,
+    "after": 19
+   },
+   {
+    "kind": "winery",
+    "before": 209,
+    "after": 13
+   },
+   {
+    "kind": "inn",
+    "before": 199,
+    "after": 18
+   },
+   {
+    "kind": "gaming",
+    "before": 187,
+    "after": 14
+   },
+   {
+    "kind": "market",
+    "before": 170,
+    "after": 17
+   },
+   {
+    "kind": "bank",
+    "before": 169,
+    "after": 26
+   },
+   {
+    "kind": "lighthouse",
+    "before": 168,
+    "after": 12
+   }
+  ]
+ },
+ "opening": {
+  "town": "a saved town of 60 buildings and 148 people, opened as he opens it, with the second thread",
+  "ms": "from the start of the page's own program to the first picture he can see",
+  "before": {
+   "whole": 8767,
+   "to_open": 1754,
+   "first_picture": 7013,
+   "of_it_the_page_itself": 3290
+  },
+  "after": {
+   "whole": 5743,
+   "to_open": 2440,
+   "first_picture": 3303,
+   "of_it_the_page_itself": 400
+  },
+  "people_and_goods": "come with the next pictures, as their models arrive from the other thread",
+  "note": "the rest is the processor doing the graphics card's work, which a phone does not have to"
+ },
+ "pictures_compared": "see sheet_FD-15.jpg; same town, same moment, same people",
+ "not_measured": [
+  "a real phone",
+  "a browser: only the browser proof ran there",
+  "turning the view, and rain"
+ ]
+}

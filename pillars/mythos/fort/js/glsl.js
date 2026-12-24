@@ -33,14 +33,16 @@ vec3 finish(vec3 c, vec3 P, float hgt){
 `;
 /* ------------------------------------------------ buildings and everything modelled ------------------------------------------------ */
 export const OBJ_VERT = /* glsl */`
-uniform mat4 projectionMatrix, viewMatrix; uniform float uSpin, uSpeed, uSeg; uniform vec2 uClock; uniform int uNewN; uniform vec4 uNew[8]; uniform vec2 uNewH[8]; out float vCut; /* what has just been built: where, since when, how long, how high, and from what height */ /* uSeg 1: a length of wall or stair, b = height, length, slant of its two ends. 2: an arm, b = height, stretch */
+uniform vec3 uMid; uniform mat4 projectionMatrix, viewMatrix; uniform float uSpin, uSpeed, uSeg; uniform vec2 uClock; uniform int uNewN; uniform vec4 uNew[8]; uniform vec2 uNewH[8]; out float vCut; /* what has just been built: where, since when, how long, how high, and from what height */ /* uSeg 1: a length of wall or stair, b = height, length, slant of its two ends. 2: an arm, b = height, stretch */
 in vec3 position; in vec4 nrm; in vec2 uv; in vec4 col; in vec4 mtl; in vec4 iA; in vec4 iB;
 out vec3 vN, vW; out vec2 vUv; out vec4 vC; flat out vec3 vM; flat out float vSeed; out float vY;
 void main(){ float st=mtl.y/255.; vec3 p=position; if(uSeg>.5){ float t=clamp(p.z,0.,1.); p.z=p.z*iB.y; if(uSeg<1.5) p.z+=p.x*mix(iB.z,iB.w,t); } else p*=iB.w; p.y+=st*iB.x; vec3 n=nrm.xyz; float cloth=nrm.w;
   if(uSpin>.5){ float a=uSpin>3.5?-uClock.y:uSpin>2.5?-uClock.x:uTime*uSpeed+iB.y*6.28; float c=cos(a), s=sin(a); if(uSpin<1.5||uSpin>2.5){ p.xy=mat2(c,s,-s,c)*p.xy; n.xy=mat2(c,s,-s,c)*n.xy; } else { p.xz=mat2(c,s,-s,c)*p.xz; n.xz=mat2(c,s,-s,c)*n.xz; float b=a*.37; c=cos(b); s=sin(b); p.xy=mat2(c,s,-s,c)*p.xy; n.xy=mat2(c,s,-s,c)*n.xy; } }
-  float cy=cos(iA.w), sy=sin(iA.w); mat3 R=mat3(cy,0.,-sy, 0.,1.,0., sy,0.,cy); vec3 w=R*p+iA.xyz; n=R*n;
-  if(cloth>.01){ float f=sin(uTime*3.1+w.x*7.+w.z*5.+iB.y*9.)*cloth*(.6+uWind); w+=vec3(uRight.x,.25,uRight.z)*f*.045; n+=vec3(uRight.x,0.,uRight.z)*f*.5; }
-  vN=n; vW=w; vUv=uv; vUv.y+=st*iB.x; if(uSeg>.5&&uSeg<1.5) vUv.x+=w.x*sy+w.z*cy; vC=col; vM=mtl.xzw; vSeed=uSeg>.5?fract(iA.x*.137+iA.z*.291):iB.y; vY=w.y-iA.y; vCut=1e3; for(int i=0;i<uNewN;i++) if(abs(iA.x-uNew[i].x)+abs(iA.z-uNew[i].y)<.03) vCut=mix(uNewH[i].y,uNewH[i].x,clamp((uTime-uNew[i].z)/uNew[i].w,0.,1.)); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`;
+  float cy=cos(iA.w), sy=sin(iA.w); mat3 R=mat3(cy,0.,-sy, 0.,1.,0., sy,0.,cy); vec3 r=R*p, w=r+iA.xyz; n=R*n; /* where it hangs when there is no wind. Its shadow is cast from there and falls there: the map of shadows is older than this frame, and cloth that has moved since would lie in its own (a dark patch on the market's awnings, 24 Dec 2026) */ vW=w;
+#ifndef CAST
+  if(cloth>.01){ float f=sin(uTime*3.1+w.x*7.+w.z*5.+iB.y*9.)*cloth*(.6+uWind); vec3 fly=vec3(uRight.x,.25,uRight.z)*f*.045; w+=fly; r+=fly; n+=vec3(uRight.x,0.,uRight.z)*f*.5; }
+#endif
+  vN=n; vUv=uv; vUv.y+=st*iB.x; if(uSeg>.5&&uSeg<1.5) vUv.x+=w.x*sy+w.z*cy; vC=col; vM=mtl.xzw; vSeed=uSeg>.5?fract(iA.x*.137+iA.z*.291):iB.y; vY=w.y-iA.y; vCut=1e3; for(int i=0;i<uNewN;i++) if(abs(iA.x-uNew[i].x)+abs(iA.z-uNew[i].y)<.03) vCut=mix(uNewH[i].y,uNewH[i].x,clamp((uTime-uNew[i].z)/uNew[i].w,0.,1.)); /* His land is five thousand tiles wide, and out there a number has no room left for a ten-thousandth of a tile: two sheets as close as an awning and its lining came to lie in one another. So places are reckoned from the middle of the view (uMid) */ gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*(r+(iA.xyz-uMid))+(viewMatrix*vec4(uMid,1.)).xyz,1.); }`;
 /* the same, for a building site: every corner has the moment its part comes and goes (aT), the point it moves about and the way it moves (aP; site.js, HOW).
    How far the work has got is the third number of iB */
 export const SITE_VERT = OBJ_VERT.replace("in vec4 iA;", "in vec4 aT; in vec4 aP; flat out vec4 vJob; out vec2 vLoc; in vec4 iA;").replace("vec3 n=nrm.xyz;", `vec3 n=nrm.xyz;
@@ -69,6 +71,8 @@ export const SITE_FRAG = (v) => v.replace("in vec4 vC; flat in vec3 vM;", "in ve
     float x=clamp(vLoc.x+.5,0.,1.), sw=clamp((since-.055)/.065,0.,1.)*1.25, str=texture(tNoise,vec2(vLoc.y*2.3+vSeed,vLoc.x*.35)).r; lime=how>9.5?smoothstep(.0,.16,sw-.6*str):smoothstep(-.02,.05,sw-x*.8-str*.32); if(vJob.w<=0.) { lime=1.; wet=0.; } } }`).replace("/*SITE*/", `
   if(vJob.x>5.5&&vJob.x<6.5||vJob.x>9.5&&vJob.x<10.5){ vec3 al=vec3(vN.z,0.,-vN.x); N=normalize(N+(al*dab.x+vec3(0.,dab.y,0.))*.9); c*=mix(vec3(.60,.43,.285)*(.86+.28*texture(tNoise,vLoc*1.9).a),vec3(1.),lime); c*=mix(1.,.56,wet*(1.-lime)); spec+=wet*(1.-lime)*.10*pow(max(dot(N,normalize(uSun+uViewDir)),0.),12.); }
   else if(m==6) c*=mix(vec3(1.),vec3(1.72,1.74,1.46),vJob.w);`);
+/* put before either of the two, for the map of shadows */
+export const CAST = "#define CAST\n";
 export const OBJ_DEPTH = /* glsl */`in float vCut, vY; in vec3 vW; out vec4 o; void main(){ bool neat=vCut>400.&&vCut<900.; if(vY>(neat?vCut-500.:vCut)&&(!neat||uCutBox.z<=0.||all(lessThan(abs(vW.xz-uCutBox.xy),uCutBox.zw)))) discard; o=vec4(1.); }`;
 export const OBJ_FRAG = /* glsl */`
 in vec3 vN, vW; in vec2 vUv; in vec4 vC; flat in vec3 vM; flat in float vSeed; in float vY; in float vCut; uniform vec4 uGhost; uniform float uSeg; out vec4 outC;

@@ -20,7 +20,7 @@ export class Laid {
   end(T) {
     const S = this.S, t = S.time, P = S.slide, slid = P && P.on, l = S.eye ? -1 : grainAt(S.cam.z * (S.dpr || 1)); let sig = l + "|"; for (const id of [...this.heaps.keys()]) if (!this.seen.has(id)) this.heaps.delete(id);
     for (const [id, h] of this.heaps) { h.on = slid && t - h.hot < REST; if (!h.on && h.L.length) sig += id + ":" + h.sig + ";"; }
-    if (sig !== this.sig) { this.sig = sig; this.ver++; this.l = l; for (const b of this.B.values()) b.reset(); for (const h of this.heaps.values()) if (!h.on) { if (h.since < 0) h.since = this.ver; for (const p of h.L) { const b = this.batch(p[0], l); if (!b) { this.sig = ""; h.since = -1; break; } b.list.push(p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8]); } } for (const b of this.B.values()) b.commit(); }
+    if (sig !== this.sig) { this.sig = sig; this.ver++; this.l = l; for (const b of this.B.values()) b.reset(); for (const h of this.heaps.values()) if (!h.on) { if (h.since < 0) h.since = this.ver; for (const p of h.L) { const b = this.batch(p[0], l); if (!b) { /* still being made: once it is there it is drawn, and does not wait for the picture */ this.sig = ""; h.since = -1; h.cool = 1; break; } b.list.push(p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8]); } } for (const b of this.B.values()) b.commit(); }
     if (!slid) return; const has = (h) => h.since >= 0 && P.now && P.now.laid >= h.since && !(P.fade > 0 && P.was && P.was.laid < h.since); this.live = 0;
     for (const h of this.heaps.values()) { const L = h.on ? h.L : has(h) ? null : h.cool ? h.L : h.add; if (h.on) h.cool = 1; else if (!L) { h.cool = 0; h.add = []; } if (L) for (const p of L) { T.push(T.kit(p[0]), [p[1], p[2], p[3], p[4]], [p[5], p[6], p[7], p[8]]); this.live++; } }
   }
