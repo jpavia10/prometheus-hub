@@ -12,7 +12,7 @@ export class Laid {
   clear() { if (this.sig === "") return; this.sig = ""; this.ver++; this.heaps.clear(); for (const b of this.B.values()) { b.reset(); b.commit(); } }
   /* one heap as it is now. id: which it is; sig: what lies in it; lay(add): sets out every piece of it. always: it is never drawn by itself: whole stacks, which hardly ever change */
   heap(id, sig, lay, always) {
-    let h = this.heaps.get(id); const t = this.S.time, set = () => { const L = []; lay((name, x, y, z, yaw, seed, k = 1) => L.push([name, x, y, z, yaw, 0, seed, 0, k])); return L; }; if (!h) this.heaps.set(id, h = { sig, L: set(), hot: -1e9, since: 0, add: [] }); else if (h.sig !== sig) {
+    let h = this.heaps.get(id); const t = this.S.time, set = () => { const L = []; lay((name, x, y, z, yaw, seed, k = 1) => L.push([name, x, y, z, yaw, 0, seed, 0, k])); return L; }; if (!h) { /* the very first picture has it in it already; one that is begun later shows at once too */ const P = this.S.slide, late = P && P.now, L = set(); this.heaps.set(id, h = { sig, L, hot: -1e9, since: late ? -1 : 0, cool: 0, add: late ? L : [] }); } else if (h.sig !== sig) {
       const was = h.L; h.sig = sig; h.L = set(); if (always) { /* what is new shows at once, if nothing had to make room for it */ const old = new Set(was.map(String)), add = h.L.filter((p) => !old.has(String(p))); h.add = h.L.length - add.length === was.length ? add : []; h.since = -1; } else { h.hot = t; h.since = -1; } }
     if (h.hot > t) h.hot = t - REST; /* the clock was put back */ this.seen.add(id); return h;
   }
