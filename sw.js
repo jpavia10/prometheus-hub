@@ -92,7 +92,7 @@ var SHELL = [
   "./city-atlas/first-fire/opal.webp", "./city-atlas/first-fire/arcade.webp", "./city-atlas/first-fire/score.js",
   "./city-atlas/first-fire/origin.webp", "./city-atlas/first-fire/titan.webp", "./city-atlas/first-fire/world.webp",
   "./city-atlas/first-fire/bronze.webp", "./city-atlas/first-fire/glints.webp", "./city-atlas/first-fire/gate.webp", "./city-atlas/first-fire/title.webp",
-  "./", "./index.html", "./legacy.html", "./city-atlas/route.js", "./city-atlas/camera.js", "./city-atlas/viewer.js", "./city-atlas/deep-link.mjs", "./city-atlas/finder.js", "./city-atlas/atlas.json", "./city-atlas/seals.json", "./city-atlas/scenes/city.jpg", "./manifest.webmanifest", "./pillars.json",
+  "./", "./index.html", "./legacy.html", "./city-atlas/route.js", "./city-atlas/camera.js", "./city-atlas/viewer.js", "./city-atlas/fort-way.webp", "./city-atlas/deep-link.mjs", "./city-atlas/finder.js", "./city-atlas/atlas.json", "./city-atlas/seals.json", "./city-atlas/scenes/city.jpg", "./manifest.webmanifest", "./pillars.json",
   "./pillars/kairos/methods.js", "./pillars/kairos/fixed-dates.js", "./deck/core/deadlines.js",
   "./deck/deck.css", "./deck/lock.js", "./deck/app.js", "./deck/caps.js", "./deck/pillars.js",
   "./deck/core/legacy.js", "./deck/core/fx.js", "./deck/core/voice.js", "./deck/core/reach.js", "./deck/core/graph.js", "./kit/record-graph.mjs", "./deck/core/intel.js", "./deck/core/town-plates.js", "./deck/data/titan-bridge.json",
