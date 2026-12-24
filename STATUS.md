@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · The city has a button that takes you through every step to [the Fort](pillars/mythos/fort/README.md) in one tap. Ridden end to end on a phone-sized screen here; not yet on a real phone.
+
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): raiders have a camp he can find and take, with what they stole in it, and Army has an attack order. Unit-tested and played through by touch in the browser proof; how hard it should be is a guess until he has played it.
 
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): he can send his own caravans to sell, buy, or help a town grow; bandits, optional guards, and ranks for soldiers. The rules are unit-tested and it is played through by touch in the browser proof; how the prices and dangers feel over days of real play is not known yet.
