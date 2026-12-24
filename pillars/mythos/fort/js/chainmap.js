@@ -3,7 +3,7 @@
    Nothing is written down here about any good. What there is comes from goods.js, who makes what of what from trades.js, realm.js, fields.js and deep.js, and what a day brings and takes is the town's own rules, worked
    through on a copy of its stores. So a good that is added there is on this page the same day.
    openChains(realm, { faces, thumb, build }): faces draws the goods (faces.js), thumb(type) a building, build(type) puts one in his hand. Without them it still tells everything, in words. */
-import { GOODS, WARE, CALL, purse } from "./goods.js"; import { RECIPE, ASFOOD, SAYS, have } from "./trades.js"; import { MAKES } from "./realm.js"; import { CROPS } from "./fields.js"; import { REACH, FINDS } from "./deep.js"; import { KIND } from "./haul.js"; import { TYPES } from "./pieces.js"; import { Kit } from "./kit.js";
+import { GOODS, WARE, CALL, purse } from "./goods.js"; import { RECIPE, ASFOOD, SAYS, have } from "./trades.js"; import { MAKES } from "./realm.js"; import { CROPS } from "./fields.js"; import { REACH, FINDS } from "./deep.js"; import { KIND } from "./haul.js"; import { TYPES } from "./pieces.js"; import { Kit } from "./kit.js"; import { RARE, FOLK3 } from "./traders.js";
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), cap = (s) => s[0].toUpperCase() + s.slice(1), and = (L, w = "and") => (L.length > 1 ? `${L.slice(0, -1).join(", ")} ${w} ${L[L.length - 1]}` : L[0] || ""), many = (g) => /[^s]s$/.test(nameOf(g)), nameOf = (g) => CALL[g] || (WARE[g] && WARE[g].call) || SAYS[g] || g;
 /* a thing in the singular, with its article */
 const label = (t) => (TYPES[t] ? TYPES[t].label : t).toLowerCase(), one = (t) => { const l = label(t); return /s$/.test(l) && !/ss$/.test(l) ? l : (/^[aeiou]/.test(l) ? "an " : "a ") + l; };
@@ -26,6 +26,7 @@ export function steps() {
   for (const at in MAKES) { const out = {}; for (const r in MAKES[at]) { if (r === "hands") continue; const g = r === "wood" ? "logs" : r === "iron" && at === "mine" && RECIPE.forge ? "ore" : r; if (g === "food" || g === "gold" || at === "workshop") { if (g === "food") { add({ at, lv: 1, need: {}, out: { food: MAKES[at].food } }); for (const f in ASFOOD) if (ASFOOD[f].includes(KIND[at])) add({ at, lv: 1, need: {}, out: { [f]: 1 } }); } continue; } if (known(g)) out[g] = MAKES[at][r]; } for (const g in out) add({ at, lv: 1, need: {}, out: { [g]: out[g] } }); }
   FINDS.forEach((g, i) => { if (g !== "iron" && known(g)) add({ at: "mine", lv: Math.max(1, REACH.findIndex((d) => d > i)), need: {}, out: { [g]: 1 } }); });
   for (const crop in CROPS) { const c = CROPS[crop]; if (c.ware) for (const g in c.ware) if (known(g)) add({ at: "farm", crop, lv: 1, need: {}, out: { [g]: c.ware[g] } }); for (const f in ASFOOD) if (ASFOOD[f].includes(crop)) add({ at: "farm", crop, lv: 1, need: {}, out: { [f]: c.get } }); }
+  /* and what only the traders bring, whether he hosts them or not */ for (const w in FOLK3) for (const [g, n] of FOLK3[w].sells) if (RARE[g] && known(g)) add({ at: w, trader: 1, lv: 1, need: {}, out: { [g]: n } });
   return L;
 }
 const known = (g) => GOODS.includes(g) || !!WARE[g];
@@ -40,6 +41,7 @@ export function lacks(R, g, S = steps(), memo = new Map(), path = []) {
   if (best && !path.length) memo.set(g, best); return best;
 }
 function missing(R, s, good) {
+  if (s.trader) return null;
   const T = R.w && R.w.town ? R.w.town() : [], L = T.filter((b) => b.type === s.at), up = L.filter((b) => !(R.works && R.works[b.id] && R.works[b.id].k === "up")); if (!L.length && !(R.has && R.has[s.at])) return { at: s.at, lv: s.lv, crop: s.crop, why: "none", good }; if (L.length && !up.length) return { at: s.at, lv: s.lv, crop: s.crop, why: "work", good };
   if (s.lv > 1 && Math.max(...up.map((b) => b.level || 1)) < s.lv) return { at: s.at, lv: s.lv, why: "level", good }; if (s.crop && R.fields && !R.fields.L.some((f) => f.crop === s.crop || f.want === s.crop || f.turn && s.crop === "beans")) return { at: s.at, crop: s.crop, lv: 1, why: "sow", good }; return null;
 }
@@ -83,7 +85,7 @@ export function around(g, S = steps()) { const L = linksOf(S), go = (from, a, b)
 
 /* ---------- the page ---------- */
 const NS = "http://www.w3.org/2000/svg", count = (n) => (n >= 1e5 ? Math.round(n / 1e3) + "k" : Math.floor(n).toLocaleString("en-US")), brief = (n) => (n >= 9950 ? Math.round(n / 1e3) + "k" : n >= 995 ? (Math.round(n / 100) / 10).toString() + "k" : n >= 9.5 ? String(Math.round(n)) : String(Math.round(n * 10) / 10));
-const HEADS = ["From the land", "Worked once", "Twice", "Three times", "Four times", "Five times"];
+const HEADS = ["As it comes", "Worked once", "Twice", "Three times", "Four times", "Five times"];
 /* the picture of a kind of food that has no stack of its own in the stores: where it comes from */
 const SHOWN = { grain: ["crop", "wheat"], barley: ["crop", "barley"], fruit: ["place", "orchard"], honey: ["place", "beehive"] };
 export function openChains(realm, o = {}) {
@@ -101,7 +103,7 @@ export function openChains(realm, o = {}) {
   };
   const light = () => { const A = chosen ? around(chosen, S) : null, on = (g) => !A || g === chosen || A.before.has(g) || A.after.has(g); map.classList.toggle("lit", !!A); for (const [g, q] of nodes) { q.b.classList.toggle("on", !!A && on(g)); q.b.setAttribute("aria-pressed", String(g === chosen)); } for (const l of lines) { const b = A && (l.b === chosen || A.before.has(l.b)) && A.before.has(l.a), a = A && (l.a === chosen || A.after.has(l.a)) && A.after.has(l.b); l.p.setAttribute("class", b || a ? "on" : ""); if (b || a) art.append(l.p); } };
   /* who makes it and out of what; and what comes straight from the land */
-  const ways = (g) => { const by = new Map(), land = []; for (const q of S) { if (!q.out[g]) continue; const n = and(Object.keys(q.need).map(nameOf)); if (!n) { const t = (q.crop ? `a field of ${CROPS[q.crop].name.toLowerCase()}` : one(q.at)) + (q.lv > 1 ? ` of level ${q.lv}` : ""); if (!land.includes(t)) land.push(t); continue; } const w = by.get(q.at) || { lv: q.lv, need: [] }; w.lv = Math.min(w.lv, q.lv); if (!w.need.includes(n)) w.need.push(n); by.set(q.at, w); } return { made: [...by].map(([at, w]) => `${one(at)}${w.lv > 1 ? ` of level ${w.lv}` : ""} out of ${and(w.need, "or")}`), land }; };
+  const ways = (g) => { const by = new Map(), land = []; for (const q of S) { if (!q.out[g]) continue; const n = and(Object.keys(q.need).map(nameOf)); if (!n) { const t = q.trader ? `the traders from ${FOLK3[q.at].name}` : (q.crop ? `a field of ${CROPS[q.crop].name.toLowerCase()}` : one(q.at)) + (q.lv > 1 ? ` of level ${q.lv}` : ""); if (!land.includes(t)) land.push(t); continue; } const w = by.get(q.at) || { lv: q.lv, need: [] }; w.lv = Math.min(w.lv, q.lv); if (!w.need.includes(n)) w.need.push(n); by.set(q.at, w); } return { made: [...by].map(([at, w]) => `${one(at)}${w.lv > 1 ? ` of level ${w.lv}` : ""} out of ${and(w.need, "or")}`), land }; };
   const users = (g) => [...new Set(S.filter((s) => s.need[g]).map((s) => label(s.at)))];
   const pick = (g) => { chosen = g; light(); tell(); if (g) { const b = nodes.get(g).b; if (b.scrollIntoView) b.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" }); } };
   const tell = () => {

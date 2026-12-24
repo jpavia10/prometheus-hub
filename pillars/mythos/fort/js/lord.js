@@ -40,4 +40,5 @@ function figure(B, hood) {
   });
 }
 const done = (f) => () => { const B = new Mesh(); f(B); const o = B.done(); return { p: o.p, n: o.n, c: o.c, m: o.m, i: o.i }; };
+export { surf, robe, lock, strap, buckle, velvet, part };
 export const LORD = { lord: done((B) => figure(B, false)), lordhood: done((B) => figure(B, true)) };
