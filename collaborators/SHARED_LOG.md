@@ -1,3 +1,15 @@
+## [2026-12-23] Claude · The Fort: nothing left bare, one level of detail, hunters, and things to set out
+
+"The chimney is a super basic geometry with no textures ... that piece of timber running across the top of the roof has absolutely no textures. Stuff like that is unacceptable." And, of the game on his phone: "it's pretty laggy ... maybe you could work on the level of detail settings ... there's probably different variables we could combine" (Joseph, 23 Dec).
+
+- **Mended at the source** (`js/build.js`), so in every building in every town: a face with no material gets the one its colour says it is; a thatch has thick ends and a scalloped ridge pinned with hazel rods; a chimney has stepped courses, a stone cap, clay pots and soot; logs are round, with rings at their ends; the grain of the wood runs along every beam and board (the shader laid it by the compass before). Crates have battens, sacks are tied, cloth is woven when seen close. `tools/fort/bare.mjs` lists anything bare, and a unit test keeps that list empty.
+- **One level of detail** (`js/detail.js`), 1 to 7, moves pixels, ground, shadows and grass together. It steps down within seconds when pictures come late, up slowly when there is room, and **remembers** for each device. It aims at a steady 60: a screen of 120 was being asked for twice the work, and the old rule sharpened the picture until the phone could not keep up, then forgot it all at the next opening.
+- **The ground cost three quarters of the drawing** (measured in a software renderer, a test town at zoom 22: 538 of 696 ms). What can't be seen from where he looks is no longer worked out: about a fifth to a third less, the same picture. Its own round later: draw the ground once and slide it.
+- **Hunters**: a hunter's lodge; herds of deer along the woods; a man walks out, creeps up, shoots, and carries it home. How much game there is depends on the woods and how built-up the place is.
+- **Sixteen decorations** under Decor: brazier, flowers, planter, rose arch, pergola, rose garden, The Rider, bench, sundial, signpost, barrels, crates, woodpile, weapon rack, practice dummies, scarecrow.
+- The weather touches people, fields and carts. The plan for goods, trades, vices, traders, mages and the rest is `docs/FORT-GOODS.md`.
+- Not done: measured on a real phone. Nobody here has one.
+
 ## [2026-12-23] Claude · One tap from the city to the Fort
 
 "Can you make a button on the Prometheus Hub homepage that brings me through the transitions ... So I can not have to click all these buttons every time I want to open the game." And: "the button that says Open Mythos, when you click the fort, doesn't really make sense" (Joseph, 23 Dec).

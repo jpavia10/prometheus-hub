@@ -9,7 +9,7 @@ const hyp = Math.hypot, fr = (v) => v - Math.floor(v), h3 = (a, b, c) => fr(Math
 /* how each kind of wall is laid: how high a course, how long a piece, how it moves, which stage it counts as */
 const LAID = { [M.ASHLAR]: [.06, .15, "lay", "footing"], [M.RUBBLE]: [.055, .13, "lay", "footing"], [M.BRICK]: [.047, .115, "lay", "footing"], [M.MARBLE]: [.075, .17, "lay", "footing"], [M.FLAG]: [.06, .15, "lay", "footing"], [M.ROCK]: [.12, .19, "lay", "footing"], [M.SOIL]: [.10, .2, "cob", "footing"], [M.LOG]: [.062, 1.1, "lower", "frame"], [M.SIDING]: [.09, .55, "set", "frame"], [M.PLANK]: [9, .08, "tilt", "frame"] };
 const CLAY = new Set([M.PLASTER, M.TIMBER]), ROOF = { [M.THATCH]: [.11, .24, .030], [M.TILE]: [.066, .24, .012], [M.SLATE]: [.06, .24, .010], [M.HAY]: [.12, .24, .03] };
-const WHOLE = new Set(["window", "door", "finial", "flag", "hang", "ring", "blob", "bar", "chimney"]);
+const WHOLE = new Set(["window", "door", "finial", "flag", "hang", "ring", "blob", "bar", "log", "chimney"]);
 const lerp = (a, b, t) => { const o = new Array(a.length); for (let i = 0; i < a.length; i++) o[i] = a[i] + (b[i] - a[i]) * t; return o; }, mixV = (a, b, t) => ({ p: lerp(a.p, b.p, t), n: lerp(a.n, b.n, t), u: lerp(a.u, b.u, t), c: lerp(a.c, b.c, t), m: a.m });
 /* what is left of a polygon where f is not negative */
 const clip = (P, f) => { const v = P.map(f); let all = true; for (const x of v) if (x < -1e-6) { all = false; break; } if (all) return P; const o = []; for (let i = 0; i < P.length; i++) { const j = (i + 1) % P.length, a = v[i], b = v[j]; if (a >= -1e-6) o.push(P[i]); if (a > 1e-6 && b < -1e-6 || a < -1e-6 && b > 1e-6) o.push(mixV(P[i], P[j], a / (a - b))); } return o.length > 2 ? o : null; };
@@ -59,5 +59,5 @@ export class Crafted extends Mesh {
   }
 }
 /* everything drawn by one call belongs together, unless it is broken up above */
-for (const k of ["box", "gable", "hip", "lathe", "cyl", "disc", "cone", "dome", "blob", "bar", "ring", "window", "door", "chimney", "finial", "flag", "hang"]) { const f = Mesh.prototype[k]; Crafted.prototype[k] = function (...a) { if (!this.deep) this.kinds.push(k); this.deep++; try { return f.apply(this, a); } finally { this.deep--; } }; }
+for (const k of ["box", "gable", "hip", "lathe", "cyl", "disc", "cone", "dome", "blob", "bar", "log", "ring", "window", "door", "chimney", "finial", "flag", "hang"]) { const f = Mesh.prototype[k]; Crafted.prototype[k] = function (...a) { if (!this.deep) this.kinds.push(k); this.deep++; try { return f.apply(this, a); } finally { this.deep--; } }; }
 void HP;

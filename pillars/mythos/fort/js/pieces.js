@@ -5,7 +5,7 @@
    lit      its windows glow at night
    Adding a piece: add it here, model it in models.js, add its name to validate_world.py. The unit test checks all three agree. */
 import { SIZED, readPlan, goodPlan, planFoot } from "./plan.js";
-export const CATS = ["Defense", "Housing", "Resources", "Town", "Land", "Nature", "Life", "Wonder"];
+export const CATS = ["Defense", "Housing", "Resources", "Town", "Land", "Nature", "Life", "Decor", "Wonder"];
 const T = (cat, label, color, o = {}) => ({ cat, label, color, ...o });
 export const TYPES = {
   wall: T("Defense", "Wall", "#a39a8b", { link: "wall", paint: 1, say: "Joins on every side, slants too. Tap a wall to raise it." }),
@@ -39,6 +39,7 @@ export const TYPES = {
   windmill: T("Resources", "Windmill", "#d8c8a8", { lit: 1 }),
   watermill: T("Resources", "Watermill", "#a0907a", { lit: 1, isNew: 1, say: "Its wheel turns. Put it by water." }),
   greenhouse: T("Resources", "Greenhouse", "#a8d8c8", { lit: 1, isNew: 1 }),
+  hunter: T("Resources", "Hunter's Lodge", "#6f5a3c", { lit: 1, isNew: 1, say: "Put it out by the woods or on open land: that is where the deer are." }),
   beehive: T("Resources", "Beehive", "#e0b83a"),
   haystack: T("Resources", "Haystack", "#d8b45a", { isNew: 1 }),
   dock: T("Resources", "Dock", "#8a6a4a"),
@@ -86,6 +87,22 @@ export const TYPES = {
   cart: T("Life", "Cart", "#8a6238", { isNew: 1 }),
   campfire: T("Life", "Campfire", "#ff8a3a", { isNew: 1 }),
   tent: T("Life", "Tent", "#e2d3b0", { isNew: 1 }),
+  brazier: T("Decor", "Brazier", "#c9752f", { lit: 1, isNew: 1 }),
+  flowers: T("Decor", "Flower Bed", "#c2566e", { isNew: 1 }),
+  planter: T("Decor", "Potted Tree", "#5a8a44", { isNew: 1 }),
+  rosearch: T("Decor", "Rose Arch", "#d98a94", { isNew: 1 }),
+  pergola: T("Decor", "Pergola", "#7d9a52", { isNew: 1 }),
+  rosegarden: T("Decor", "Rose Garden", "#c23b4a", { isNew: 1 }),
+  rider: T("Decor", "The Rider", "#6f9a86", { say: "Lord Joseph on his horse. Stone, then bronze, then gold.", isNew: 1 }),
+  bench: T("Decor", "Bench", "#8a6442", { isNew: 1 }),
+  sundial: T("Decor", "Sundial", "#ddd4c1", { isNew: 1 }),
+  signpost: T("Decor", "Signpost", "#a07a50", { isNew: 1 }),
+  barrels: T("Decor", "Barrels", "#7a5636", { isNew: 1 }),
+  crates: T("Decor", "Crates", "#a77f52", { isNew: 1 }),
+  woodpile: T("Decor", "Firewood", "#8b6540", { isNew: 1 }),
+  weapons: T("Decor", "Weapon Rack", "#6f7378", { isNew: 1 }),
+  target: T("Decor", "Training Dummies", "#c9a75a", { isNew: 1 }),
+  scarecrow: T("Decor", "Scarecrow", "#b8965a", { isNew: 1 }),
   theater: T("Wonder", "Theater", "#d8a8b8", { lit: 1 }),
   observatory: T("Wonder", "Observatory", "#8a9ac8", { lit: 1 }),
   shrine: T("Wonder", "Shrine", "#e8d8a8"),
@@ -110,10 +127,10 @@ export const share = (a, b) => (a === "wall" && (b === "wall" || b === "stairs")
    One tile is the ground of one small house. A bigger building covers more: tiles across its front, then front to back. Anything not listed
    stands on a single tile. A block that covers more than its own tile says so: foot: [tiles left of x, tiles above y, width, depth, facing].
    Facing: 0 south (down the map's y), 1 east, 2 north, 3 west. A big building from before 22 Dec 2026 without a foot is still one tile. */
-export const FOOT = { keep: [7, 7], barracks: [4, 3], range: [4, 3], manor: [3, 3], inn: [2, 2], lumber: [3, 2], mine: [3, 3], windmill: [2, 2], watermill: [2, 2], greenhouse: [3, 2], market: [3, 3], forge: [2, 2], granary: [2, 2], stable: [3, 2], library: [3, 3], townhall: [5, 4], clocktower: [2, 2], chapel: [3, 2], workshop: [2, 2], warehouse: [3, 2], tavern: [2, 2], brewery: [3, 2], healer: [2, 2], school: [3, 2], bank: [3, 2], embassy: [3, 3], bathhouse: [3, 3], theater: [5, 5], observatory: [3, 3], lighthouse: [3, 3], shrine: [2, 2], eldertree: [3, 3], orrery: [3, 3], fountain: [2, 2] };
+export const FOOT = { keep: [7, 7], barracks: [4, 3], range: [4, 3], manor: [3, 3], inn: [2, 2], lumber: [3, 2], mine: [3, 3], windmill: [2, 2], watermill: [2, 2], greenhouse: [3, 2], market: [3, 3], forge: [2, 2], granary: [2, 2], stable: [3, 2], library: [3, 3], townhall: [5, 4], clocktower: [2, 2], chapel: [3, 2], workshop: [2, 2], warehouse: [3, 2], tavern: [2, 2], brewery: [3, 2], healer: [2, 2], school: [3, 2], bank: [3, 2], embassy: [3, 3], bathhouse: [3, 3], theater: [5, 5], observatory: [3, 3], lighthouse: [3, 3], shrine: [2, 2], eldertree: [3, 3], orrery: [3, 3], fountain: [2, 2], pergola: [2, 2], rider: [2, 2], rosegarden: [3, 3] };
 export const footFor = (type, rot = 0) => { const f = FOOT[type]; if (!f) return null; const [w, d] = rot & 1 ? [f[1], f[0]] : f; return [(w - 1) >> 1, (d - 1) >> 1, w, d, rot & 3]; };
 /* the buildings he can size: homes all of a piece, and the others by what he adds round them (plan.js). Not what runs (walls, fences), grows, or is only set down */
-const ADDS = new Set(["tower", "barracks", "range", "stable", "archer", "keep", "watchfire", "ballista", "catapult", "manor", "inn", "roundhouse", "lumber", "mine", "windmill", "watermill", "greenhouse", "market", "forge", "granary", "warehouse", "library", "townhall", "clocktower", "chapel", "workshop", "tavern", "bakery", "brewery", "healer", "school", "bank", "embassy", "bathhouse", "theater", "observatory", "shrine", "lighthouse", "orrery", "well", "fountain", "statue", "dock"]);
+const ADDS = new Set(["hunter", "tower", "barracks", "range", "stable", "archer", "keep", "watchfire", "ballista", "catapult", "manor", "inn", "roundhouse", "lumber", "mine", "windmill", "watermill", "greenhouse", "market", "forge", "granary", "warehouse", "library", "townhall", "clocktower", "chapel", "workshop", "tavern", "bakery", "brewery", "healer", "school", "bank", "embassy", "bathhouse", "theater", "observatory", "shrine", "lighthouse", "orrery", "well", "fountain", "statue", "dock"]);
 export const homely = (t) => SIZED.has(t), sizable = (t) => SIZED.has(t) || ADDS.has(t);
 /* the ground the building itself has, tiles across and deep; null for a home */
 export const coreFor = (type) => homely(type) ? null : FOOT[type] || [1, 1];
