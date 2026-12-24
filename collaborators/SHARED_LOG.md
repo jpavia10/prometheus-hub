@@ -1,3 +1,13 @@
+## [2026-12-23] Claude · The Fort: the raiders' camp, and an order to attack
+
+Raiders came from nowhere and what they took was gone. Now they come from somewhere (`js/lair.js`).
+
+- After the first raid scouts find their camp, out on open ground beyond his town: hide tents, sharpened stakes, a fire with them round it, the ram's skull they fight under. It is on the small map and in Towns.
+- Raids set out from it, and **what raiders and bandits carry off lies there in a heap**, the same stacks as at home.
+- Its card says who is there, what they took and how a fight would go. "Attack with everyone", or he picks who goes and taps the camp. When it falls all of it is his, with their own gold and iron; his people go and fetch it; no raids for 45 minutes of play and quieter roads. In time another band sets up elsewhere.
+- They only defend it, and nothing happens to it while he is away.
+- **Attack** is a new order in Army: everyone goes at the pace of the slowest and fights whoever they meet, then goes on. An ordinary order is still not turned aside, so he can pull them out.
+
 ## [2026-12-23] Claude · The Fort: his own caravans, bandits, and guards worth sending
 
 "[Escorts] aren't mandatory, but if you're sending out 10,000 gold, maybe you'll want to add them, because something could happen. But generally speaking, I'm sending 100 wood, low risk ... But there needs to be some sort of incentive" (Joseph, 23 Dec).

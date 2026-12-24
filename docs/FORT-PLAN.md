@@ -15,7 +15,7 @@ A living world that runs alongside Joseph's own life. About the year 1300: he is
 |---|---|---|---|
 | Foundation: land, building, true scale, first economy, raids | 100% | live | |
 | 1a Sync between devices | 90% | `js/cloud.js`: a key per device, saves by itself, asks when both changed | the first real save with Joseph's own key |
-| 1b Army controls | 86% | groups, formations, drawn lines, patrol; twelve kinds of soldier, one more at each barracks level; numbers on the card; towers that shoot; the wounded go or are carried to a healer's house and mend there (`js/ward.js`); two healers who go with the army, four arts (`js/arts.js`, `js/glow.js`) | guard and attack orders, upgrade tree |
+| 1b Army controls | 92% | the raiders' camp to find and take, with what they stole in it (`js/lair.js`, `js/hideout.js`); an attack order, all at one pace, that fights whoever it meets; ranks for soldiers who live through fights; groups, formations, drawn lines, patrol; twelve kinds of soldier, one more at each barracks level; numbers on the card; towers that shoot; the wounded go or are carried to a healer's house and mend there (`js/ward.js`); two healers who go with the army, four arts (`js/arts.js`, `js/glow.js`) | guarding a place, upgrade tree |
 | 2 Farms, food, animals | 78% | fields with seven crops, five stages, soil that tires, rotation (`js/fields.js`, `js/crops.js`, `js/farmhands.js`); food by kind; new animals (`js/beasts.js`); horses, hens, dogs, cats and one raccoon about town (`js/pets.js`); a granary that shows its food | hunting, a fishing hut |
 | 3 Journeys: tribute, tax, escorts, trader; crafting | 60% | his own caravans to sell, buy, or help a town grow (`js/ventures.js`, `js/dispatch.js`), with danger and optional guards who learn from it (`js/veterans.js`); tribute: caravans from every town that has built something, on the real roads, by the clock, unloaded and carried in (`js/journeys.js`, `js/caravan.js`); wagons and ships as scenery; a market | tax up to the emperor, by ship; the trader who comes to him; envoys and expeditions; crafting |
 | 1d People by name | 50% | everyone in his town is somebody: name, age, family, home, trade, health, needs; tap, follow, list, chronicle (`js/villagers.js`, `js/townsfolk.js`); a soldier is the villager who trained | dying of hunger or age, with warning and never while away; children who grow into work; arriving by road where he can see it |
@@ -28,7 +28,7 @@ A living world that runs alongside Joseph's own life. About the year 1300: he is
 | 6 Shared Wonder, research, expeditions, the great battle | 0% | | all |
 | 7 Weather, puddles, better light | 75% | hours, seasons, cloud shadow; rain, storms, wet ground with the town mirrored in it, lightning, thunder (`js/storm.js`); Show my town (`js/show.js`) | what weather does to people, fields and roads |
 
-Whole vision: about 58%.
+Whole vision: about 60%.
 
 ## Next: sizing buildings, with builders (Joseph, 23 Dec, moved to the front: "that's what I want to play with")
 - **Drag to size** in place of merging: length, depth and height, and pulling out part of a wall makes a wing (L, T, U). "It can't just be dragged out and stretched. It needs to add detail and feel like leveling up when you're spending more and more to make it bigger." Homes first. (The House, the Cottage and the Townhouse: arrows on its sides and its roof, a tap on one part of it to pull only that part.)
