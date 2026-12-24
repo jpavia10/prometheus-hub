@@ -2,7 +2,7 @@
    A level changes what a building IS (material, wings, roof, ornament), never only its height.
    Fronts face +z. Keep roofs inside about 0.96 of a tile so neighbours never touch. */
 import { HIDEOUT } from "./hideout.js"; import { MAT as M, tone, mix } from "./build.js"; import { HALF } from "./walls.js";
-import { WALL_H } from "./pieces.js"; import { BIG } from "./big.js";
+import { WALL_H } from "./pieces.js"; import { BIG } from "./big.js"; import { DECOR } from "./decor.js";
 const PI = Math.PI, GOLD = "#e0b54a", IRON = "#4c4744", COPPER = "#5f9f8c", BRONZE = "#b98a4a";
 const STONE = "#b3a895", ASH = "#cfc3aa", DARKST = "#8d8576", WOOD = "#8a6442", DARKW = "#5b412b", PLAST = "#e6d9bd", HAYC = "#d9b65c";
 /* the five steps a common building climbs: rough timber, timber frame, frame on stone, rubble stone, dressed stone */
@@ -26,6 +26,7 @@ function hall(B, l, o) {
 }
 
 export const MODELS = {
+  /* what is only for show */ ...DECOR,
   /* ---------- housing ---------- */
   house(B, l) {
     const R = "#a4502f";

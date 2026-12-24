@@ -16,6 +16,8 @@ TYPES = {
     "palisade", "keep", "watchfire", "townhouse", "roundhouse", "watermill", "greenhouse", "haystack", "clocktower",
     "street", "hedge", "arch", "lantern", "pine", "birch", "willow", "blossom", "boulder", "reeds", "meadow", "lavender",
     "stall", "cart", "campfire", "tent", "eldertree", "aqueduct", "orrery", "cascade", "hunter",
+    # added 23 Dec 2026: what is only for show
+    "brazier", "flowers", "planter", "rosearch", "pergola", "rosegarden", "rider", "bench", "sundial", "signpost", "barrels", "crates", "woodpile", "weapons", "target", "scarecrow",
 }
 
 
