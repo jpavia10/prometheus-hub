@@ -24,6 +24,7 @@ export class Faces {
   /* a price, or what comes back: each good as its own stack and how much of it. short(g): he hasn't that much. o.plus: these come back to him */
   bill(goods, o = {}) { const L = USE.filter((g) => goods && Math.round(goods[g]) > 0), n = (g) => Math.round(goods[g]).toLocaleString("en-US"); return L.length ? this.el("span", { class: "bill" + (o.plus ? " plus" : "") + (L.length > 4 ? " many" : ""), "aria-label": L.map((g) => `${n(g)} ${CALL[g]}`).join(", ") }, ...L.map((g) => this.el("span", { class: "g" + (o.short && o.short(g) ? " short" : ""), "data-g": g, title: CALL[g] }, this.good(g), this.el("b", { "aria-hidden": "true" }, (o.plus ? "+" : "") + n(g))))) : null; }
   /* one of his soldiers. T: the army's drawing (army.js), which knows how he is dressed */
+  bust(T, u) { return this.ask(this.el("canvas", { width: 96, height: 112, class: "mp", "aria-hidden": "true" }), "bust:" + u, () => T.bust(u)); }
   man(T, u) { return this.ask(this.el("canvas", { width: 88, height: 104, class: "mp", "aria-hidden": "true" }), "man:" + u, () => T.portrait(u, 88, 104)); }
   /* his house in one of the shapes. It takes a moment to build, so they come one after another and the card never waits for them */
   shape(type, level, face, plan) { return this.ask(this.el("canvas", { width: 152, height: 136, class: "hp", "aria-hidden": "true" }), [type, level, face, plan].join(":"), () => this.S.photo(type, level, face, 152, 136, planFoot(plan, 0, 0, face))); }

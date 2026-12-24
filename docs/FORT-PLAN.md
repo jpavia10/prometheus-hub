@@ -24,7 +24,7 @@ A living world that runs alongside Joseph's own life. About the year 1300: he is
 | 1f Levels, music, sound | 95% | every piece has as many levels as it needs, walls and palisades too (`js/grades.js`); 17 recorded tunes, recorded sounds | what Joseph says doesn't fit |
 | 1g The controls | 85% | set out with pegs, cord and lime; pictures of the real models; prices as stacks (`js/setout.js`, `js/faces.js`) | the villagers' faces and the towns' sheets |
 | 4 Decorations | 5% | adaptive walls, roads, rivers | two, L, 2x2 up to 3x3; braziers, plants, props, wall decor |
-| 5 Heroes and town budgets | 0% | designs agreed for Sebastian | all |
+| 5 Heroes and town budgets | 40% | Sebastian, Sylade and Prometheus in his town | a hero for each AI town, their budgets |
 | 6 Shared Wonder, research, expeditions, the great battle | 0% | | all |
 | 7 Weather, puddles, better light | 75% | hours, seasons, cloud shadow; rain, storms, wet ground with the town mirrored in it, lightning, thunder (`js/storm.js`); Show my town (`js/show.js`) | what weather does to people, fields and roads |
 

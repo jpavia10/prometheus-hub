@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): Sebastian, Sylade and Prometheus live in the town and do work that counts, and the raiders' chief has a name and remembers. Unit-tested and played in the browser proof; how strong they are, and how often the chief gets away, are guesses until he has played it.
+
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): less work in every frame, above all in rain and while zooming, and new faces for the mages. Unit-tested, compared in pictures with the whole scene, and played in the browser proof. The gain was measured on a machine without a graphics card only; on his phone it hasn't been measured.
 
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): Lord Joseph can be walked through his town at street level, on the phone and on a computer. Unit-tested and played in the browser proof; how smoothly it runs on a real phone hasn't been measured. People say what they lack, doors offer a look inside but don't open, the townspeople's faces are still plain from close by, and trees are pictures that were taken from above.

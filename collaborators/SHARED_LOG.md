@@ -1,3 +1,18 @@
+## [2026-12-24] Claude · The Fort: Sebastian, Sylade, Prometheus, and a chief with a name
+
+Joseph, 24 Dec: "Approved", of all six faces.
+
+- `js/companions.js`: each of the three comes on foot once there is something in the town he cares for (Sebastian: a hall, a library, a school; Sylade: a forester, the mages, hunters; Prometheus: a forge, a smithy, a kiln), greets Lord Joseph, and stays. Left alone each goes about his own work, and it counts:
+  - **Sylade** stands among the stumps, and about once a minute one tree comes back there. In a fight roots hold every raider near him.
+  - **Prometheus** feeds a workshop's fire, and that workshop makes half as much again while he is there. What he strikes burns.
+  - **Sebastian** sits with the unhappiest families, who are happier for a while. Asked, he says what the town lacks: at most three things, reckoned from the same needs as everybody's cards, each with "Show me".
+- They are nobody's soldiers and can be sent. Badly hurt they get away by themselves. Killed, they are dead.
+- `js/nemesis.js`: the raiders' chief is one man with a name. He runs when a raid goes badly, remembers what beat him, and his men come ready for it. Beaten three times and still alive, he comes alone to Lord Joseph's door and asks for a captain's pay. Taken in, he fights for him and raids are a third smaller. Sent off, he is a raider again. Killed, he is dead, and after an hour and a half another man leads them.
+- The chronicle, the street and the Army's buttons know them. `js/visit.js` has their cards, `js/heroglow.js` their light and Sylade's roots.
+- The models are Claude Duet's (`js/heroes.js`, PR #212), from Gemini's sheets.
+- Numbers (a tree in 50 seconds, half as much again, 150 gold) are guesses until Joseph has lived with them.
+- Checked: 17 unit tests, a step in FORT-1, and raids played through to his offer.
+
 ## [2026-12-24] Claude · The Fort: faster, and the mages have their own faces
 
 Joseph, 24 Dec: "The performance is better, but it still could improve more, I'm sure."

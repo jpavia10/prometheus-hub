@@ -1,7 +1,7 @@
 /* Making one thing out of another (Joseph, 23 Dec 2026: "raw timber plus processed planks", and on 23 Dec at night a whole web of goods). A workshop has a tray for what it needs. Its people fetch that from
    the stores on their shoulders, work it, and lay what they made by the door, from where it is carried in like anything else. Nothing turns into something else out of sight. Every trade is one line in RECIPE.
    The first part is only rules; sawing() below shows the saw pit at work. */
-import { MAT as M } from "./build.js"; import { hash2 } from "./land.js"; import { sum, CALL } from "./goods.js"; import { PITS, DECK } from "./works.js";
+import { WARM } from "./companions.js"; import { MAT as M } from "./build.js"; import { hash2 } from "./land.js"; import { sum, CALL } from "./goods.js"; import { PITS, DECK } from "./works.js";
 const PI = Math.PI, hyp = Math.hypot, clamp = (v, a, b) => v < a ? a : v > b ? b : v, fr = (v) => v - Math.floor(v), MORE = [0, 1, 1.6, 2.3, 3.1, 4];
 /* need: what one piece of work takes. make(R): what it becomes, or null when there is enough of it. secs: how long, with all hands at level 1. spare: what is always left in the stores for the builders and the
    table. ways: more than one way to do it, the first that can be done is done. tells: what the card says it makes in a minute. at, waits, full: how the card says it works, waits, and rests */
@@ -58,7 +58,7 @@ export class Trades {
   constructor(R) { this.R = R; R.trades = this; this.hands = []; this.n = 0; }
   /* how much of it lies finished, or is being finished */ lying(g) { return coming(this.R, g); }
   yards() { const R = this.R, o = []; if (R.yards) for (const y of R.yards.values()) if (y.tray && RECIPE[y.b.type]) o.push(y); return o; }
-  pace(y) { const R = this.R, l = y.b.level || 1, s = R.slots && R.slots.find((q) => q.b.id === y.b.id); return s ? MORE[l] * (y.big || 1) * clamp(R.work ?? 1, 0, 1) * (R.joy || 1) * (R.hungry ? .5 : 1) : 0; }
+  pace(y) { const R = this.R, l = y.b.level || 1, s = R.slots && R.slots.find((q) => q.b.id === y.b.id); return s ? MORE[l] * (y.big || 1) * clamp(R.work ?? 1, 0, 1) * (R.joy || 1) * (R.hungry ? .5 : 1) * (R.trio && R.trio.warm(y.b.id) ? WARM : 1) : 0; }
   held(y, g) { let n = y.tray[g] || 0; for (const h of this.hands) if (h.y === y.k && h.g === g) n += h.st === "fetch" || h.st === "take" ? h.want : h.n; return n; }
   step(dt) {
     const R = this.R; this.look = (this.look || 0) - dt; const Y = this.yards(); if (this.look <= 0) { this.look = .5; for (const y of Y) this.send(y); }

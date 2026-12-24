@@ -18,4 +18,12 @@ export function says(R, p, hour = 0) {
   let worst = null, w = .3; for (const n of V.needs(p)) { const v = n.w * (1 - n.v); if (LACK[n.k] && v > w) { w = v; worst = n; } } /* not everybody complains every time */ if (worst && (p.id + Math.floor(hour / 3)) % 3) { const L = LACK[worst.k]; return L[worst.v > .25 && L[1] ? 1 : 0]; }
   if (p.m) return pick(SOLDIER); const b = p.w && p.w !== "crew" && V.block ? V.block(p.w) : null; if (p.w === "crew") return "It'll stand when we're gone, my lord."; if (b && DOES[b.type]) return pick(DOES[b.type]); return pick(age > 57 ? OLD : WELL);
 }
-export const LINES = { LACK, DOES };
+/* what the three say when he stops beside them. What Sebastian says about the town is so (companions.js, counsel) */
+const HERO = {
+  sebastian: ["Where I come from nobody bakes bread. I don't know how we managed.", "Your people sing when they're sad and when they're glad. It's the same song.", "I counted your chickens. One of them counted me back."],
+  sylade: ["The oaks remember you, Lord Joseph. So far they speak well of you.", "Take what you need. I'll see that it grows again.", "Listen. No, longer than that."],
+  prometheus: ["They said it wasn't mine to give. Look how warm everybody is.", "A fire's like a friend. Feed it, and don't turn your back on it.", "Hold your hand here. See? It knows you."],
+  captain: ["I know every gap in your wall, my lord. I've used most of them.", "The pay's better here. So's the soup.", "They'll come from where the wood's thickest. I always did."],
+};
+export function heroSays(R, id, hour = 0, best = "") { if (id === "sebastian" && best && Math.floor(hour) % 2) return best; const L = HERO[id]; return L ? L[Math.floor(hour / 2) % L.length] : ""; }
+export const LINES = { LACK, DOES, HERO };

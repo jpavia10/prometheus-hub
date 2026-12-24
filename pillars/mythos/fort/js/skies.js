@@ -31,7 +31,7 @@ export class Skies {
   /* one bolt: the one in the ring, or a step outside it, who has most of his own about him and hasn't had one yet */
   bolt(c) {
     const R = this.R, L = this.foes().filter((m) => hyp(m.x - c.x, m.y - c.y) <= c.r + 1); let to = null, bv = -1; for (const m of L) { const v = L.filter((o) => hyp(o.x - m.x, o.y - m.y) <= FELT).length + (m.struck === c.seed ? -3 : 0) + (m.u === "chief" ? 1.5 : 0) + R.rnd() * .8; if (v > bv) { bv = v; to = m; } }
-    const a = R.rnd() * 6.28, d = Math.sqrt(R.rnd()) * c.r, x = to ? to.x : c.x + Math.cos(a) * d, y = to ? to.y : c.y + Math.sin(a) * d; for (const m of L) { const e = hyp(m.x - x, m.y - y); if (e > FELT) continue; const was = m.hp; m.struck = c.seed; m.stun = Math.max(m.stun || 0, 1.6 * (1 - .5 * e / FELT)); R.hurt(m, FORCE * (1 - .62 * e / FELT)); c.hit++; if (was > 0 && m.hp <= 0) c.fell++; }
+    const a = R.rnd() * 6.28, d = Math.sqrt(R.rnd()) * c.r, x = to ? to.x : c.x + Math.cos(a) * d, y = to ? to.y : c.y + Math.sin(a) * d; for (const m of L) { const e = hyp(m.x - x, m.y - y); if (e > FELT) continue; const was = m.hp; m.struck = c.seed; m.stun = Math.max(m.stun || 0, 1.6 * (1 - .5 * e / FELT)); R.hurt(m, FORCE * (1 - .62 * e / FELT), null, 1); c.hit++; if (was > 0 && m.hp <= 0) c.fell++; }
     const B = { x, y, t: 0, n: c.n++, seed: R.rnd() }; c.bolts.push(B); this.scars.push(B); if (this.scars.length > 14) this.scars.shift(); R.say("bolt", { x, y, n: B.n, last: c.n === c.all });
   }
 }

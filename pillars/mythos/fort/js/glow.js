@@ -1,7 +1,7 @@
 /* What a healing looks like (Joseph, 23 Dec 2026: "spells and skills with advanced animations"). Nothing here is a picture laid over the screen: every light has a place in the world, goes
    behind walls and men, and falls on what is round it (uSpell in glsl.js lights the ground, the houses and the people). Four kinds of thing are drawn: ribbons of light, motes, a glow that lies on
    the ground, and real herbs that come up out of it. What happens, and to whom, is decided in arts.js. */
-import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js"; import { COMMON } from "./glsl.js"; import { ARTS } from "./arts.js"; import { RIGS } from "./traffic.js"; import { LAMP } from "./people.js"; import { quicken } from "./quicken.js"; import { tempest } from "./tempest.js";
+import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js"; import { COMMON } from "./glsl.js"; import { ARTS } from "./arts.js"; import { RIGS } from "./traffic.js"; import { LAMP } from "./people.js"; import { quicken } from "./quicken.js"; import { tempest } from "./tempest.js"; import { heroglow } from "./heroglow.js";
 const TAU = 6.28319, clamp = (v, a, b) => v < a ? a : v > b ? b : v, ease = (a, b, t) => { t = clamp((t - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, out = (t) => 1 - (1 - t) ** 3, mix = (a, b, t) => a + (b - a) * t, frac = (v) => v - Math.floor(v), h = (n) => frac(Math.sin(n * 127.1) * 43758.5453);
 /* the colours of each: the body of the light, and the edge of it */
 const HUE = { hands: [[.72, .90, .46], [1, .87, .50]], ring: [[.66, .86, .40], [1, .89, .52]], thread: [[1, .74, .30], [.62, .80, 1]], dawn: [[1, .62, .26], [1, .42, .40]] };
@@ -61,6 +61,7 @@ export class Glow {
   draw(T, R) {
     const S = this.S, A = R && R.arts; this.rib.n = this.mote.n = 0; this.lights = []; for (const p of this.lies.values()) p.used = 0; if (A && S.cam.z > 7) { this.z = .262 * clamp(36 / S.cam.z, 1, 1.4); for (const c of A.casts) { if (c.x < S.cam.x - 60 || c.x > S.cam.x + 60) continue; const m = R.by(c.by); if (this[c.art]) this[c.art](c, m, R, T); } this.mending(R, T); for (const m of R.men) if (m.u === "lamp" && m.hp > 0 && !m.inn && m.rx !== undefined) this.lantern(m, A); }
     if (R && R.spells) { quicken(this, R); if (R.spells.sky) tempest(this, R); }
+    if (R && R.trio && S.cam.z > 7) heroglow(this, R, T);
     for (const [k, p] of this.lies) if (!p.used) { p.m.visible = false; p.for = 0; this.lies.delete(k); }
     for (const b of [this.rib, this.mote]) { b.m.visible = b.n > 0; if (b.n) { b.g.instanceCount = b.n; for (const a of b.d) { a.clearUpdateRanges(); a.addUpdateRange(0, b.n * 4); a.needsUpdate = true; } } }
     const U = S.U, n = Math.min(4, this.lights.length); U.uSpellN.value = n; if (n) { this.lights.sort((a, b) => b[5] * b[3] - a[5] * a[3]); for (let i = 0; i < n; i++) { const [x, y, z, r, c, k] = this.lights[i]; U.uSpell.value[i].set(x, y, z, r); U.uSpellC.value[i].set(c[0] * k, c[1] * k, c[2] * k); } }
