@@ -2,7 +2,7 @@
    everywhere, and something to lift with. 3 by 3, front to +z. Five levels, each standing on the one before: a roof of boards and one banker; a longer roof with templates hanging under it; three poles and a tackle;
    the lodge closed in, with a floor to draw on and a second banker for carving; a crane with a wheel to walk in, columns, arch stones and a window for some church. MASONGEAR, STONES and hewing() are at the end. */
 import { MAT as M, tone } from "./build.js"; import { BIG, crate, lamp } from "./big.js";
-import { yardof, worn, flags, tufts, basket, lumps, barrow, pallet, shed, boards, held, metal, hand, crewOf, worker, errand, OAK, DARK, PALE, IRON, STEEL, h1 } from "./kiln.js";
+import { yardof, worn, flags, tufts, basket, lumps, barrow, pallet, shed, boards, held, metal, aim, AIM, crewOf, worker, errand, OAK, DARK, PALE, IRON, STEEL, h1 } from "./kiln.js";
 const PI = Math.PI, HP = PI / 2, sin = Math.sin, cos = Math.cos, CUT = ["#d6cdb8", "#cbc2ad", "#ddd5c2", "#c3baa6"], ROUGH = ["#8d887c", "#7f7a6f", "#99948a", "#75706a"], ROPE = "#b79a66";
 const cut = (B, x, y, z, w, h, d, a = 0, k = 0) => B.at(x, y, z, a, () => B.box(0, 0, 0, w, h, d, { m: M.MARBLE, c: CUT[k % 4], ao: [.86, .86, 1, 1], taper: .0025, skip: "b" }));
 /* chips: they lie white round every banker */
@@ -55,8 +55,8 @@ export const STONES = {
 };
 /* ---------- in their hands, for GEAR: a mallet in the right hand and a chisel in the left; a squared stone on the shoulder, a pad of sacking under it ---------- */
 export const MASONGEAR = {
-  malletg: held((B) => { B.beam([.125, hand, -.05], [.125, hand, .13], .010, 0xa8845a, 10); B.at(.125, hand, .16, 0, (q) => q.at(0, 0, 0, 0, (k) => k.turn(0, -.055, 0, [[0, 0], [.036, .001], [.040, .055], [.036, .110], [0, .111]], 9, 0x8a6442, 10)), 1); metal(B, () => B.beam([-.125, hand + .035, .01], [-.110, hand - .125, .055], .009, 0x9aa0a6, 11, .006)); }),
-  carryashlar: held((B) => { B.ball(.095, .795, -.01, .062, .022, .085, 0xb39c70, 0, { n: 7, m: 4 }); B.box(.012, .808, -.095, .165, .115, .170, 0xd9d1be, 0); B.beam([.012, .93, -.03], [.177, .93, -.03], .004, 0xb9b09c, 0); }),
+  malletg: held((B) => { aim(B, AIM.blow, () => { B.beam([.05, -.012, 0], [-.21, .094, .012], .010, 0xa8845a, 10); B.turn(-.205, .040, .012, [[0, 0], [.036, .001], [.040, .055], [.036, .110], [0, .111]], 9, 0x8a6442, 10); }); aim(B, AIM.blowL, () => metal(B, () => B.beam([.045, .045, -.02], [.052, -.115, .055], .009, 0x9aa0a6, 11, .006)), -1); }),
+  carryashlar: held((B) => { B.box(-.102, .640, .115, .204, .120, .170, 0xd9d1be, 0); B.box(-.106, .636, .150, .212, .007, .022, 0xb39c70, 0); B.box(-.106, .636, .228, .212, .007, .022, 0xb39c70, 0); for (const s of [-1, 1]) for (const z of [.150, .228]) B.box(s > 0 ? .102 : -.107, .640, z, .005, .121, .022, 0xb39c70, 0); for (const z of [.150, .228]) B.box(-.106, .760, z, .212, .005, .022, 0xb39c70, 0); }),
 };
 /* ---------- seen ---------- */
 export function hewing(c, T, t, size, big, night, put, shown) {
@@ -64,6 +64,6 @@ export function hewing(c, T, t, size, big, night, put, shown) {
     const [x0, z0] = BANKERS[0]; go(0, x0 - .02, z0 - .20, 0, on ? 4 : 0, on ? 4.6 : .6, ["malletg"], "bearded"); if (!on) return; dust(x0, z0, .20, 4.6, 0); void yaw;
     if (l > 1) { if (l < 4) { go(1, -.10, -.83, PI, 4, 4.1, ["malletg"], "man"); dust(-.12, -1.04, .20, 4.1, 2); } else { const [p, q] = BANKERS[1]; go(1, p, q - .20, -.12, 4, 5.4, ["malletg"], "man"); dust(p, q, .17, 5.4, 2); } }
     /* a hand on the block as it comes down */ if (l > 2) go(2, TRIPOD[0] - .20, TRIPOD[1] + .16, 2.2, 5, .8, null, "man"); if (l > 4) { go(4, WHEEL[0], WHEEL[2] + .001, HP, 1, 3.4, null, "man"); go(5, CRANE[0] - .06, CRANE[1] + .26, 2.7, 5, .7, null, "bearded"); }
-    /* rough in, squared out */ if (l > 1) { const e = errand([[-.06, .86], [.40, .98], [.76, .98]], t * .05); go(3, e.u, e.v, e.a, e.there ? 6 : 1, 5.6, e.there ? ["carryashlar"] : null, "man"); } });
+    /* rough in, squared out */ if (l > 1) { const e = errand(l > 4 ? [[-.12, .95], [.20, .95], [.50, .94]] : [[-.06, .86], [.40, .98], [.76, .98]], t * .05); go(3, e.u, e.v, e.a, e.there ? 6 : 1, 5.6, e.there ? ["carryashlar"] : null, "man"); } });
 }
 STONES.chip = (B) => B.box(0, 0, 0, .012, .006, .009, { m: M.CLOTH, c: "#d8d1c0", ao: 1 });
