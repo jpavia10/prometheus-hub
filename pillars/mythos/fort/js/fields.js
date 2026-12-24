@@ -11,7 +11,7 @@ export const CROPS = {
   oats: { name: "Oats", say: "The quickest corn, for porridge and for horses.", grow: 7, get: 10.4, soil: -.20, poor: .50 },
   beans: { name: "Beans", say: "Less to eat, but they give back to the soil.", grow: 6, get: 7.6, soil: .22, poor: .60 },
   greens: { name: "Greens", say: "Cabbages, leeks and onions for the pot.", grow: 7, get: 11.6, soil: -.24, poor: .36 },
-  hemp: { name: "Hemp", say: "Taller than a man. The stalks are for cloth, the ripe tops for smoking.", grow: 9, get: 0, soil: -.12, poor: .55, ware: { hemp: 9, tops: 1.8 } },
+  hemp: { name: "Hemp", say: "Taller than a man. The stalks are for cloth, the ripe tops for smoking.", grow: 9, get: 0, soil: -.12, poor: .55, ware: { hemp: 9, tops: 3 } },
   rest: { name: "Rest", say: "Nothing is sown. Sheep graze it, and it grows rich again.", grow: 6, get: 0, soil: .5, poor: 0 },
 };
 /* seconds for one tile, one pair of hands, and how many go out to it */
@@ -74,10 +74,13 @@ export class Fields {
   }
   /* what is cut is stacked at the edge of the field, by kind, until somebody carries it home (realm.js, places; haul.js) */
   pile(f, n) { const y = this.R.yards && this.R.yards.get("field|" + f.id); if (this.R.instant || !(n > 0) || !y) return; y.goods.food = (y.goods.food || 0) + n; y.kinds[f.crop] = (y.kinds[f.crop] || 0) + n; }
+  /* what an absence brought in, shared among the crops the field goes through as it turns, and not all called by what happens to stand there now */
+  share(f) { const q = { ...f, crop: f.want, soil: f.turn ? .8 : f.soil }, o = {}; let all = 0; for (let i = 0; i < (f.turn ? 14 : 1); i++) { const n = this.yield(q); if (n > 0) { o[q.crop] = (o[q.crop] || 0) + n; all += n; } q.soil = clamp(q.soil + CROPS[q.crop].soil, 0, 1); q.crop = this.after(q); } for (const k in o) o[k] /= all; return o; }
+  heap(f, n) { const y = this.R.yards && this.R.yards.get("field|" + f.id); if (this.R.instant || !(n > 0) || !y) return; const S = this.share(f); for (const k in S) { y.goods.food = (y.goods.food || 0) + n * S[k]; y.kinds[k] = (y.kinds[k] || 0) + n * S[k]; } }
   /* what is not for eating: so much of each from one tile, at this soil */
   wares(f) { const c = CROPS[f.crop], k = (c.poor + (1 - c.poor) * f.soil) * (1 + .25 * (f.lv - 1)), o = {}; for (const g in c.ware) o[g] = c.ware[g] * k; return o; }
   bale(f, tiles) { const y = this.R.yards && this.R.yards.get("field|" + f.id); if (this.R.instant || !(tiles > 0) || !y) return; const w = this.wares(f); for (const g in w) y.goods[g] = (y.goods[g] || 0) + w[g] * tiles; }
   /* while he was away: they worked on, and what was brought in is counted at the town's half pace (realm.js, away). Nothing is lost and nothing rots */
-  away(mins) { for (const f of this.L) { if (CROPS[f.want].ware && f.crop === f.want) this.bale(f, f.tiles.length * mins / this.round(f) * .8); else this.pile(f, this.rate(f) * mins); let m = mins; for (let i = 0; i < 40 && m > 0; i++) { const all = f.ph === "grow" || f.ph === "rest" ? CROPS[f.crop].grow - f.t : (this.plan(f).W - f.t) * TAKES[f.ph] / this.crew(f) / 60 / Math.max(.25, this.R.work || 0); if (all > m) { f.t += f.ph === "grow" || f.ph === "rest" ? m : m * 60 * Math.max(.25, this.R.work || 0) * this.crew(f) / TAKES[f.ph]; break; } m -= all; this.quiet = true; this.step(all * 60 + .01, f); this.quiet = false; } } }
+  away(mins) { for (const f of this.L) { if (CROPS[f.want].ware && f.crop === f.want) this.bale(f, f.tiles.length * mins / this.round(f) * .8); else this.heap(f, this.rate(f) * mins); let m = mins; for (let i = 0; i < 40 && m > 0; i++) { const all = f.ph === "grow" || f.ph === "rest" ? CROPS[f.crop].grow - f.t : (this.plan(f).W - f.t) * TAKES[f.ph] / this.crew(f) / 60 / Math.max(.25, this.R.work || 0); if (all > m) { f.t += f.ph === "grow" || f.ph === "rest" ? m : m * 60 * Math.max(.25, this.R.work || 0) * this.crew(f) / TAKES[f.ph]; break; } m -= all; this.quiet = true; this.step(all * 60 + .01, f); this.quiet = false; } } }
   save() { const r = (v) => Math.round(v * 1000) / 1000; return this.L.map((f) => [f.id, f.crop, f.want, f.turn ? 1 : 0, f.ph, r(f.t), r(f.soil), f.was, f.last || ""]); }
 }

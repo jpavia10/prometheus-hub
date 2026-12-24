@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the town is drawn once and slid, also while he zooms; a page shows what feeds what; homes hold a household; an absence works by one rule. Speed was measured only on a machine without a graphics card, a quarter to a half of the time per frame; not yet on his phone.
+
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): mines go down level by level and can be looked into; coal, silver and salt come from below. Unit-tested and played in the browser proof; the hours it takes to reach the bottom are reckoned, not yet lived through. Rough stone and cut blocks are still one good.
 >
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): pigs, hens, a tannery and a candlemaker, with boots, saddles, candles and arrows that people use up. Unit-tested and played in the browser proof; how much food and strength they add over real days is a guess until it has been lived with.
