@@ -5,10 +5,10 @@ import { MAT as M } from "./build.js"; import { hash2 } from "./land.js"; import
 const PI = Math.PI, hyp = Math.hypot, clamp = (v, a, b) => v < a ? a : v > b ? b : v, fr = (v) => v - Math.floor(v), MORE = [0, 1, 1.6, 2.3, 3.1, 4];
 /* need: what one piece of work takes. make(R): what it becomes, or null when there is enough of it. secs: how long, with all hands at level 1. spare: what is always left in the stores for the builders */
 export const RECIPE = {
-  sawmill: { need: { logs: 40 }, secs: 24, spare: { logs: 60 }, make: (R) => boards(R, 40), at: "Sawing", waits: "timber", full: "There are beams and planks enough, so the saw rests." },
-  curing: { need: { tops: 10 }, secs: 40, load: 5, make: (R) => some(R, "leaf", 8, 200), at: "Drying", waits: "hemp tops", full: "There is leaf enough for now." },
-  weaver: { need: { hemp: 24 }, secs: 26, load: 12, make: (R) => some(R, "cloth", 8, 200), at: "Weaving", waits: "hemp", full: "There is cloth enough for now." },
-  tailor: { need: { cloth: 6 }, secs: 20, load: 4, make: (R) => some(R, "clothes", 3, 60 + (R.folk || 0) * .5), at: "Sewing", waits: "cloth", full: "Everybody has something new to wear, so they rest their needles." },
+  sawmill: { need: { logs: 40 }, secs: 24, spare: { logs: 60 }, make: (R) => boards(R, 40), tells: ["Beams and planks a minute", 40], at: "Sawing", waits: "timber", full: "There are beams and planks enough, so the saw rests." },
+  curing: { need: { tops: 10 }, secs: 40, load: 5, make: (R) => some(R, "leaf", 8, 200), tells: ["Smokeleaf a minute", 8], at: "Drying", waits: "hemp tops", full: "There is leaf enough for now." },
+  weaver: { need: { hemp: 24 }, secs: 26, load: 12, make: (R) => some(R, "cloth", 8, 200), tells: ["Cloth a minute", 8], at: "Weaving", waits: "hemp", full: "There is cloth enough for now." },
+  tailor: { need: { cloth: 6 }, secs: 20, load: 4, make: (R) => some(R, "clothes", 3, 60 + (R.folk || 0) * .5), tells: ["Clothes a minute", 3], at: "Sewing", waits: "cloth", full: "Everybody has something new to wear, so they rest their needles." },
 };
 /* n of one thing, unless there is enough of it already */
 const some = (R, g, n, top) => (R.res[g] + coming(R, g) >= Math.min(top, R.cap[g] || top) ? null : { [g]: n });
