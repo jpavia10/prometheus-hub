@@ -2,6 +2,9 @@
    automatically transport injured troops to a healer"). It has beds. Whoever can walk goes in by himself, whoever can't is carried on a litter by two idle
    soldiers once no enemy is near, and each goes back to where he stood when he is whole. Nobody comes back from the dead here. No drawing: army.js shows them.
    A realm without this (a test) mends its soldiers as it did before. */
+import { bulk } from "./realm.js";
+/* more ward, more beds: a wing or a herb garden he adds (adds.js) counts in proportion */
+export const bedsIn = (l, size = 1) => Math.round(BEDS[Math.max(1, Math.min(5, l))] * (1 + .85 * (size - 1))); const bedsOf = (b) => bedsIn(b.level || 1, bulk(b));
 export const BEDS = [0, 3, 4, 6, 8, 10], MEND = [0, 2.2, 3, 4.2, 5.6, 7.5]; const hyp = Math.hypot, lv = (b) => Math.max(1, Math.min(5, b.level || 1));
 /* below this share of his strength a man can't walk; below the other he is worth a bed */
 export const LAME = .45, HURT = .9; const NEAR = 10, REACH = 45;
@@ -9,14 +12,14 @@ export class Ward {
   constructor(R) { this.R = R; this.teams = []; this.n = 0; this.t = 0; R.ward = this; if (R.gone > 5e3) this.settle(R.gone / 1e3); }
   houses() { return this.R.w.town().filter((b) => b.type === "healer" && !(this.R.works[b.id] && (this.R.works[b.id].k === "up" || this.R.works[b.id].hands && !this.R.works[b.id].eta))); }
   inside(b) { return this.R.men.filter((m) => m.inn === b.id && m.hp > 0); }
-  room(b) { return BEDS[lv(b)] - this.R.men.filter((m) => m.hp > 0 && (m.inn === b.id || m.sick === b.id)).length; }
+  room(b) { return bedsOf(b) - this.R.men.filter((m) => m.hp > 0 && (m.inn === b.id || m.sick === b.id)).length; }
   /* who doesn't act for himself: in bed, on a litter, or at the back end of one */
   holds(m) { return !!(m.inn || m.borne || m.tow); }
   alarm(m) { return this.R.men.some((o) => o.side && o.hp > 0 && hyp(o.x - m.x, o.y - m.y) < NEAR); }
   nearest(m) { let best = null, bd = 1e9; for (const b of this.houses()) { if (this.room(b) < 1) continue; const d = hyp(b.x - m.x, b.y - m.y); if (d < bd) { bd = d; best = b; } } return best; }
   /* he goes by himself, slowly if he is badly hurt */
   walk(m, b) { if (!m.post) m.post = [m.px ?? m.x, m.py ?? m.y, m.up]; m.sick = b.id; m.aim = 0; m.beat = null; const [x, y] = this.R.door(b); this.R.go(m, x, y, 0, (q) => this.enter(q, b.id)); }
-  enter(m, id) { const b = this.R.blocks().get(id); m.sick = null; m.borne = 0; if (!b || BEDS[lv(b)] <= this.inside(b).length) return false; m.inn = id; m.path = null; m.then = null; m.st = "inn"; m.aim = 0; m.up = 0; const [x, y] = this.R.door(b); m.x = x; m.y = y; this.R.say("abed", { m, b }); return true; }
+  enter(m, id) { const b = this.R.blocks().get(id); m.sick = null; m.borne = 0; if (!b || bedsOf(b) <= this.inside(b).length) return false; m.inn = id; m.path = null; m.then = null; m.st = "inn"; m.aim = 0; m.up = 0; const [x, y] = this.R.door(b); m.x = x; m.y = y; this.R.say("abed", { m, b }); return true; }
   leave(m, home = true) { const b = this.R.blocks().get(m.inn); m.inn = null; m.st = "stand"; if (b) { const [x, y] = this.R.door(b); m.x = x; m.y = y; } const p = m.post; m.post = null; m.px = m.x; m.py = m.y; if (home && p) this.R.go(m, p[0], p[1], p[2] || 0); }
   /* he gave this man an order: whatever he was doing here is over */
   free(m) { /* and he stays where he is told to stand, for a while at least */ m.wait = this.R.t + 90; if (m.inn) this.leave(m, false); m.sick = null; m.post = null; for (const t of [...this.teams]) if (t.w === m.id || t.b.includes(m.id)) this.part(t); }

@@ -3,7 +3,7 @@
 import { SIZE } from "./people.js"; import { PILES } from "./crops.js";
 const PI = Math.PI, fr = (v) => v - Math.floor(v), h1 = (n) => fr(Math.sin(n * 127.1 + 11.7) * 43758.5453), clamp = (v, a, b) => v < a ? a : v > b ? b : v, NONE = [.2, .1, .05, 0];
 /* one animal. act: 0 stand, 13 walk, 17 graze, 18 lie */
-export function beast(T, S, L, name, x, y, a, act, ph, sd, size) { const k = size * SIZE[name], h = L.heightAt(x, y); T.push(T.crew(name), [x, h, y, a], [act, ph, sd, k], NONE); T.push(T.under, [x, h, y, .72 * k], [act === 18 ? .5 : .36, 0, 0, 0]); }
+export function beast(T, S, L, name, x, y, a, act, ph, sd, size, coat = NONE) { const k = size * SIZE[name], h = L.heightAt(x, y); T.push(T.crew(name), [x, h, y, a], [act, ph, sd, k], coat); T.push(T.under, [x, h, y, .72 * k], [act === 18 ? .5 : .36, 0, 0, 0]); }
 /* an animal that lives somewhere: it grazes, walks a little way and grazes again, and lies down now and then. Where it is comes from the clock. r: how far it strays */
 export function strolls(x, y, r, sd, t, rest = .2) { const T = 17 + sd * 11, u = t / T + sd * 40, i = Math.floor(u), f = u - i, P = (n) => { const a = h1(n * 3.7 + sd * 91) * 2 * PI, d = Math.sqrt(h1(n * 5.3 + sd * 57)) * r; return [x + Math.cos(a) * d, y + Math.sin(a) * d]; }, A = P(i), B = P(i + 1), dx = B[0] - A[0], dy = B[1] - A[1], D = Math.hypot(dx, dy), go = clamp(D / .16 / T, .02, .5); if (f < go) { const k = f / go; return { x: A[0] + dx * k, y: A[1] + dy * k, a: Math.atan2(dx, dy), act: 13, ph: k * D * 30 }; } return { x: B[0], y: B[1], a: Math.atan2(dx, dy) + (h1(i + sd * 7) - .5) * 1.6, act: h1(i * 1.9 + sd * 31) < rest ? 18 : h1(i * 2.3 + sd * 13) < .8 ? 17 : 0, ph: 0 }; }
 /* c: the crowd (crowd.js), which knows who is free; put: how it draws a person */

@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): every building can be made bigger with wings, gardens or yards, and floors under it, and wall towers too; towers have doors where walls meet them; horses, hens, dogs, cats and one raccoon live in the town; a granary shows its food. Tested by touch and in unit tests, seen in software graphics; not tried on a real phone.
+
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): two healers go with the army, one who heals beside you and one from afar, each with a spell for one man and one for many. Tested by touch and in unit tests, seen in software graphics; not tried on a real phone.
 
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): fields are farmed: ploughed by oxen, sown, grown through five stages, reaped and carried home, with seven choices of crop and soil that tires. Food is kept by kind. Fifteen animals were modelled anew. Tested by touch and in unit tests; not tried on a real phone.

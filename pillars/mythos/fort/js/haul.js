@@ -4,13 +4,13 @@
    loads, along ground they can really cross. It counts at the site when it is set down there, and the builders can only use what has come. What is saved from
    a building that comes down lies in a heap and is carried home the same way. No drawing here: sites.js shows each of them where this says they are.
    A town without this (a test, an old page) builds as before. */
-import { GOODS, WOOD, USE, sum } from "./goods.js"; import { HOLDS, MAKES } from "./realm.js"; import { yardOf, bare, SIZED } from "./plan.js"; import { footFor } from "./pieces.js";
+import { GOODS, WOOD, USE, sum } from "./goods.js"; import { HOLDS, MAKES } from "./realm.js"; import { yardOf, bare } from "./plan.js"; import { footFor, homely, plainPlan } from "./pieces.js";
 export const MAN = 20, BACK = 40, CART = 160, LIE = 560; /* what a man and a cart can take, and how much may lie at one site before they wait with the rest */
 const PACE = 1.15, WHEEL = 1.05, TOW = .62, hyp = Math.hypot, res = (g) => (WOOD.includes(g) ? "wood" : g);
 /* how much has been used at progress p, good by good, in the order a crew uses them */
 export function used(need = {}, p) { const o = {}; let n = sum(need) * Math.max(0, Math.min(1, (p - .04) / .96)); for (const g of USE) if (need[g]) { const k = Math.min(need[g], n); o[g] = k; n -= k; } return o; }
 /* the ground a job stands on, as yardOf wants it */
-export function boxOf(w, b) { if (w.tiles) { const L = w.tiles, x0 = Math.min(...L.map((q) => q.x)), y0 = Math.min(...L.map((q) => q.y)), W = Math.max(...L.map((q) => q.x)) - x0 + 1, D = Math.max(...L.map((q) => q.y)) - y0 + 1, on = new Set(L.map((q) => q.x - x0 + "," + (q.y - y0))); return { plan: Array.from({ length: D }, (_, j) => Array.from({ length: W }, (_, i) => (on.has(i + "," + j) ? 1 : 0)).join("")).join("/"), face: 0, x0, y0 }; } const f = b.foot || footFor(b.type, b.rotation || 0), x0 = b.x - (f ? f[0] : 0), y0 = b.y - (f ? f[1] : 0); return { plan: f && f[5] || (SIZED.has(b.type) ? SIZED.get(b.type) : Array(f ? f[3] : 1).fill("1".repeat(f ? f[2] : 1)).join("/")), face: f ? f[4] : b.rotation || 0, x0, y0 }; }
+export function boxOf(w, b) { if (w.tiles) { const L = w.tiles, x0 = Math.min(...L.map((q) => q.x)), y0 = Math.min(...L.map((q) => q.y)), W = Math.max(...L.map((q) => q.x)) - x0 + 1, D = Math.max(...L.map((q) => q.y)) - y0 + 1, on = new Set(L.map((q) => q.x - x0 + "," + (q.y - y0))); return { plan: Array.from({ length: D }, (_, j) => Array.from({ length: W }, (_, i) => (on.has(i + "," + j) ? 1 : 0)).join("")).join("/"), face: 0, x0, y0 }; } const f = b.foot || footFor(b.type, b.rotation || 0), x0 = b.x - (f ? f[0] : 0), y0 = b.y - (f ? f[1] : 0); return { plan: f && f[5] || (homely(b.type) ? plainPlan(b.type) : Array(f ? f[3] : 1).fill("1".repeat(f ? f[2] : 1)).join("/")), face: f ? f[4] : b.rotation || 0, x0, y0 }; }
 
 /* what kind of food comes from where; a field says for itself (fields.js) */
 export const KIND = { orchard: "fruit", pasture: "cheese", beehive: "honey", dock: "fish", greenhouse: "greens" };

@@ -29,6 +29,24 @@ FOOT = {
     "eldertree": (3, 3), "orrery": (3, 3), "fountain": (2, 2),
 }
 # soft ground and plants make way under a big building; everything else keeps its tile
+# the pieces that can be made bigger, and how a plan is read: js/pieces.js and js/plan.js, kept in step by the unit test
+SIZED = {"archer", "bakery", "ballista", "bank", "barracks", "bathhouse", "brewery", "catapult", "chapel", "clocktower", "cottage", "dock", "embassy", "forge", "fountain", "granary", "greenhouse", "healer", "house", "inn", "keep", "library", "lighthouse", "lumber", "manor", "market", "mine", "observatory", "orrery", "range", "roundhouse", "school", "shrine", "stable", "statue", "tavern", "theater", "tower", "townhall", "townhouse", "warehouse", "watchfire", "watermill", "well", "windmill", "workshop"}
+
+
+def good_plan(f, kind):
+    rows = f[5].split("/")
+    if any(len(r) != f[2] or set(r) - set("0123gcdef") for r in rows) or len(rows) != f[3] or not (0 <= f[0] < f[2] and 0 <= f[1] < f[3] and 0 <= f[4] < 4) or rows[f[1]][f[0]] == "0":
+        return False
+    core = [(i, j, c) for j, r in enumerate(rows) for i, c in enumerate(r) if c in "cdef"]
+    if kind in ("house", "cottage", "townhouse"):
+        return not core
+    if not core or len({c for _, _, c in core}) != 1:
+        return False
+    w, d = max(i for i, _, _ in core) - min(i for i, _, _ in core) + 1, max(j for _, j, _ in core) - min(j for _, j, _ in core) + 1
+    size = FOOT.get(kind, (1, 1))
+    return len(core) == w * d and (w, d) in (tuple(size), tuple(size)[::-1])
+
+
 GIVES = {"farm", "orchard", "pasture", "vineyard", "garden", "plaza", "meadow", "lavender",
          "tree", "pine", "birch", "willow", "blossom", "hedge", "reeds", "boulder"}
 
@@ -69,11 +87,19 @@ def check(world):
             if b["type"] in FOOT and b["owner"] != "joseph":
                 errors.append(f"{b['id']}: a {b['type']} needs its true ground, {FOOT[b['type']][0]} by {FOOT[b['type']][1]} tiles, not one")
             continue
+        if len(f) == 6:  # one Joseph has sized himself (23 Dec 2026)
+            if b["type"] not in SIZED or not good_plan(f, b["type"]):
+                errors.append(f"{b['id']}: its plan {f} can't be a {b['type']}")
+                continue
+            rows = f[5].split("/")
+            ground = [(b["x"] - f[0] + i, b["y"] - f[1] + j) for j, r in enumerate(rows) for i, c in enumerate(r) if c != "0"]
+        else:
+            ground = None
         size = FOOT.get(b["type"])
-        if not size or len(f) != 5 or (f[2], f[3]) != (size if f[4] % 2 == 0 else size[::-1]) or not (0 <= f[0] < f[2] and 0 <= f[1] < f[3] and 0 <= f[4] < 4):
+        if ground is None and (not size or len(f) != 5 or (f[2], f[3]) != (size if f[4] % 2 == 0 else size[::-1]) or not (0 <= f[0] < f[2] and 0 <= f[1] < f[3] and 0 <= f[4] < 4)):
             errors.append(f"{b['id']}: its foot {f} is not the size of a {b['type']}")
             continue
-        for k in [(b["x"] - f[0] + i, b["y"] - f[1] + j) for j in range(f[3]) for i in range(f[2])]:
+        for k in ground or [(b["x"] - f[0] + i, b["y"] - f[1] + j) for j in range(f[3]) for i in range(f[2])]:
             others = list(seen.get(k, []))
             if k == (b["x"], b["y"]):
                 others.remove(b["type"])
