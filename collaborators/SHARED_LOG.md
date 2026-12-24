@@ -1,3 +1,14 @@
+## [2026-12-23] Claude · The Fort: Lord Joseph
+
+"Whenever I boot into the game, it should always zoom in to wherever he is" (Joseph, 23 Dec, with two pictures "For my hero").
+
+- **The figure** (`js/lord.js`): red velvet cloak with a deep hood, long hair, full beard, leather and gold, a longsword. About 21,000 triangles, so he holds up when the view is close. The pictures were only looked at; nothing of them is in the repository.
+- **A life in town** (`js/hero.js`): he walks his rounds. He watches a building go up, looks at the fields and the smith's fire, stands at the well, drinks at the tavern in the evening, is at home at night, puts his hood up in rain and cold, and goes to the wall when raiders come. People near him turn and wave.
+- **The game opens on him**, wherever he is and whatever he is doing, and his card says what that is. The Army panel has a chip that goes to him.
+- **He goes where he is sent**, and fights if he is sent to a fight. He cannot die: a blow that would kill anyone else leaves him spent for a while.
+- Paving and flagstones are drawn smaller, in scale with a person.
+- Checked: 8 unit tests of his day and his rules, and FORT-1 opens on him.
+
 ## [2026-12-23] Claude · The Fort: a blacksmith, charcoal, and a master smith
 
 "We definitely need a blacksmith, like a deep." (Joseph, 23 Dec).
