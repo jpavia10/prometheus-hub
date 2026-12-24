@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): he can send his own caravans to sell, buy, or help a town grow; bandits, optional guards, and ranks for soldiers. The rules are unit-tested and it is played through by touch in the browser proof; how the prices and dangers feel over days of real play is not known yet.
+
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): it rains and storms, the town is mirrored in the puddles, and "Show my town" films it with music. Tested by touch and in unit tests, seen in software graphics; its speed on a real phone is not known.
 
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): towns that have built something send tribute: carts on the real roads, unloaded at the end of Joseph's and carried in by his people. No danger on the way yet, and no tax. Tested by touch and in unit tests; not tried on a real phone.

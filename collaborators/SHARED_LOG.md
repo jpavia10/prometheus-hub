@@ -1,3 +1,14 @@
+## [2026-12-23] Claude · The Fort: his own caravans, bandits, and guards worth sending
+
+"[Escorts] aren't mandatory, but if you're sending out 10,000 gold, maybe you'll want to add them, because something could happen. But generally speaking, I'm sending 100 wood, low risk ... But there needs to be some sort of incentive" (Joseph, 23 Dec).
+
+- **Send a caravan** (Towns, or a market's card): sell what he has, buy what a town makes, or give gold so the town grows and its tribute with it for good (500 gold a quarter more, 10,000 a little over twice). A town pays most for what it lacks, less after it has had a lot. As many carts as he has at home: one, and one more for each level of warehouse; a cart takes 160 of anything, or 2,000 gold in coffers.
+- **It is really loaded.** His carriers bring it from the stores to the end of his road; the guards walk there; then it goes the real road in real time, trades at their gates and comes home, whether he is there or not.
+- **Danger** follows what the load is worth and falls with who guards it, and he is told both before he sends it. 100 wood is beneath a bandit's notice. Nobody has to be sent.
+- **What guards are good for:** they put bandits off, and when they beat them they bring back the bandits' iron and gold, gain a rank, and the road is quiet for two days, for which its town adds a tenth to its tribute. A mender along halves the wounds. Unguarded, a third is taken, never all. Nobody dies on the road.
+- **Ranks** (`js/veterans.js`): Seasoned, Veteran, Champion, by 10, 22 and 40 percent. Raiders beaten at home count too.
+- It can be followed all the way, and a fight is there to be watched. "Raiders" off means no bandits either.
+
 ## [2026-12-23] Claude · The Fort: rain, a town in the puddles, and a film of it
 
 "better lighting, lights reflected in puddles, weather" (Joseph, 22 Dec) · "I want you to build me something that's jaw-dropping" (23 Dec).
