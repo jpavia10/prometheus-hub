@@ -14,7 +14,7 @@ export const warms = (t) => !!FIRES[t];
 class Companion {
   constructor(C, id, m) { Object.assign(this, { C, R: C.R, id, m, doing: "On his way to you", pose: 0, stay: 0, wait: 0, goal: null, last: "", cool: 4, act: null, at: null }); m.stroll = 1; }
   get x() { return this.m.rx ?? this.m.x; } get y() { return this.m.ry ?? this.m.y; }
-  /* his hands are empty when he sits */ body() { return this.pose === 10 ? this.id + "free" : this.id; } gear() { return []; }
+  /* his hands are empty when he sits or runs: a staff would swing through his hood. a: what his body does (army.js) */ body(a = 0) { return this.pose === 10 || a === 2 || a === 10 ? this.id + "free" : this.id; } gear() { return []; }
   spot(b, s = 0) { return this.R.hero.spot(b, s); }
   foe(r) { const m = this.m; let b = null, bd = r; for (const o of this.R.men) if (o.side && !o.lair && o.hp > 0 && !o.leave) { const d = hyp(o.x - m.x, o.y - m.y); if (d < bd) { bd = d; b = o; } } return b; }
   home() { const T = this.C.done(), L = T.filter((b) => WHO[this.id].calls.includes(b.type)); return L[0] || this.R.hero.home(); }
