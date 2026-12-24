@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): no face is left without a material, one level of detail finds what a device can draw and remembers it, and there are hunters, deer and sixteen decorations. He found the last release laggy on his phone; the changes were measured in a software renderer only, so whether it is smooth there now is not known until he tries it.
+
 > 23 Dec 2026 · The city has a button that takes you through every step to [the Fort](pillars/mythos/fort/README.md) in one tap. Ridden end to end on a phone-sized screen here; not yet on a real phone.
 
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): raiders have a camp he can find and take, with what they stole in it, and Army has an attack order. Unit-tested and played through by touch in the browser proof; how hard it should be is a guess until he has played it.
