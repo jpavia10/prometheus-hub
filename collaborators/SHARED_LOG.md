@@ -1,3 +1,17 @@
+## [2026-12-24] Claude · The Fort: faster, and the mages have their own faces
+
+Joseph, 24 Dec: "The performance is better, but it still could improve more, I'm sure."
+
+- **Rain** used to be drawn whole in every frame, because puddles mirror the town. The mirror is now made once for each picture and the picture slides like any other (`js/still.js`, `js/storm.js`).
+- **Zooming** used to paint a whole new picture in one frame, several times in every zoom. It is now painted a few strips a frame, at the size he will have come to. When a flight's end is known, the last picture is painted for exactly that.
+- Lightning and a spell's light no longer throw the picture away: they are laid over it (`lamps` in `still.js`).
+- 16 strips instead of 12, and fewer of them a frame while he stands still or is far up.
+- **Figures** that are small on the screen are drawn with fewer triangles (`js/lighter.js`). Lord Joseph had 20,870 from however far away. From the street, who is far off is lighter and who is behind him isn't drawn.
+- While he turns the view, the whole scene is drawn with fewer pixels until he stops.
+- Finer models are built a few at a time instead of all in the frame in which he came close.
+- `tools/fort/speed.py` measures the moments that matter, always the same ones. The live version and this one on the same machine (no graphics card, so a fifth more or less from one run to the next), a town of 366 pieces, ms a frame, middle and worst: standing 190/222 and 150/203; going along 204/287 and 159/242; zooming out worst 1,406 and 711; zooming in worst 1,309 and 495; rain 1,490/2,081 and 331/379. Walking in the street gained little, and turning only gains on a sharp screen. **Not measured on his phone.**
+- The master and the apprentice at the mages' tower have the faces Joseph said yes to, and hold their book and their scrolls.
+
 ## [2026-12-24] Claude · The Fort: people speak to him in the street
 
 - When Lord Joseph stops beside somebody on his walk, they say something (`js/talk.js`). What they complain of is so: it is what `villagers.js` reckons they lack most (a well close by, a healer, new clothes, guards). Whoever lacks nothing much talks of the work they do.
