@@ -4,8 +4,9 @@ import { Land, PLOT, IDX } from "./land.js";
 const un = (a) => { const o = []; for (let i = 0; i < a.length; i += 2) for (let k = 0; k < a[i + 1]; k++) o.push(a[i]); return o; };
 export function unpackTown(c) { const t = un(c.t), x = un(c.x), y = un(c.y), r = un(c.r), l = un(c.l), a = un(c.a), f = c.f ? un(c.f) : null, o = new Array(t.length); let px = 0, py = 0; for (let i = 0; i < t.length; i++) { px += x[i]; py += y[i]; o[i] = { owner: c.owner, type: c.types[t[i]], x: px, y: py, rotation: r[i], level: l[i], placed_at: c.at[a[i]], ...(f && f[i] ? { foot: footFrom(f[i]) } : {}), ...(c.ids ? { id: c.ids[i], placed_by: c.by[i] } : {}) }; } return o; }
 const json = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u.split("/").pop() + " answered " + r.status); return r.json(); };
-export async function loadWorld(base, mine) {
-  const idx = await json(base + "world/index.json"); const land = new Land(idx); const towns = {}; await Promise.all([land.load(base), ...idx.plots.map(async (p) => { towns[p.owner] = p.count ? unpackTown(await json(base + `world/town-${p.owner}.json`)) : []; })]);
+/* come(part): how much of it is here, 0 to 1 */
+export async function loadWorld(base, mine, come = () => {}) {
+  const idx = await json(base + "world/index.json"); let done = 1; const n = idx.plots.length + 5, one = (k = 1) => { done += k; come(Math.min(1, done / n)); }; come(done / n); const land = new Land(idx); const towns = {}; await Promise.all([land.load(base).then(() => one(4)), ...idx.plots.map(async (p) => { towns[p.owner] = p.count ? unpackTown(await json(base + `world/town-${p.owner}.json`)) : []; one(); })]);
   const shared = towns.joseph; if (mine) towns.joseph = mine(shared); const W = new World(idx, land, towns); W.sharedJoseph = shared; return W;
 }
 export class World {

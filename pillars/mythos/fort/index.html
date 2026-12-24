@@ -21,6 +21,8 @@
 <body data-pillar="mythos-fort">
   <canvas id="view" aria-label="The land. Drag to move, pinch to zoom, tap a piece to choose it." tabindex="0"></canvas>
   <div id="labels" aria-hidden="true"></div>
+  <div id="signs" aria-hidden="true"></div>
+  <button id="storm" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13.500h5.500L9 22l9-12.500h-6z"/></svg>Call down lightning</button>
   <div id="lordtag" aria-hidden="true" hidden>Lord Joseph</div>
   <header id="top">
     <a id="back" class="ib" href="../" aria-label="Back to Mythos"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
@@ -65,7 +67,7 @@
     <button id="towns" type="button"><svg viewBox="0 0 24 24"><path d="M4 20V9l4-3 4 3v11M12 20v-8l4-3 4 3v8zM3 20h18M7 12h2m-2 4h2m7-2h2"/></svg>Towns</button>
   </footer>
   <dialog id="sheet" aria-labelledby="sheet-t"><header><h2 id="sheet-t"></h2><button class="ib" id="sheet-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="sheet-b"></div></dialog>
-  <div id="boot"><div><i></i><b>The Fort</b><span id="bootline">Raising the land…</span><button id="retry" type="button" hidden>Try again</button><a href="../">Back to Mythos</a></div></div>
+  <div id="boot"><div><i></i><b>The Fort</b><span id="bootline">Raising the land…</span><u id="bootbar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"></u><button id="retry" type="button" hidden>Try again</button><a href="../">Back to Mythos</a></div></div>
   <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#f3e6cc">The Fort needs JavaScript.</p></noscript>
   <script type="module" src="js/main.js"></script>
 </body>

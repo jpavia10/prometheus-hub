@@ -1,6 +1,14 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): Lord Joseph can be walked through his town at street level, on the phone and on a computer. Unit-tested and played in the browser proof; how smoothly it runs on a real phone hasn't been measured. Doors don't open yet, and trees are pictures that were taken from above.
+
+> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the town's chronicle, a book of what really happened. Unit-tested and played in the browser proof. For days before it existed it only knows when each kind of building was first laid; raids and deaths from then are not in it.
+
+> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the mages call rain, and strike raiders with lightning. Unit-tested and played in the browser proof; prices, the time they rest and how strong a bolt is are guesses until a real raid has met it. Its speed on a real phone hasn't been measured.
+
+> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): a brick kiln, a lime kiln, a masons' yard, dyers and an apothecary, with ten new goods that people use. Unit-tested and played in the browser proof; how fast pots break and how much time mortar saves are guesses. Medicine and dyes need honey or wine and timber only: the herbs, woad, madder and weld are not crops yet.
+
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): a ropewalk, a bowyer, flax, and the Red Lantern. Unit-tested and played in the browser proof; how long a rope lasts is a guess, and cranes, ships and siege engines don't use any yet.
 
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): a mages' tower, and a spell that wakes a felled wood. Unit-tested and played in the browser proof; what it costs is a guess, and its speed on a real phone hasn't been measured.
