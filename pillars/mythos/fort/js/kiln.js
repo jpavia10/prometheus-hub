@@ -100,7 +100,8 @@ export const KILN = {
 for (const n in KILN) BIG[n] = KILN[n];
 
 /* ---------- the goods: one piece (ten) and a stack (a hundred), for RIGS in army.js ---------- */
-export const POTTERY = {
+/* clay as it is dug: grey-brown lumps, wet where the spade went through */ const clod = (B, x, y, z, r, i) => B.blob(x, y + r * .5, z, r, { m: M.SOIL, c: ["#7d6b58", "#6f5e4d", "#8a7763"][i % 3], sq: .72, seed: i, tiny: 1 });
+export const POTTERY = { p_clay: (B) => { basket(B, 0, 0, 0, .034, .030, null); for (let i = 0; i < 5; i++) clod(B, Math.cos(i * 1.26) * .016, .026, Math.sin(i * 1.26) * .016, .014, i); }, s_clay: (B) => { for (let i = 0; i < 9; i++) clod(B, ((i % 3) - 1) * .044, 0, ((i / 3 | 0) - 1) * .044, .030, i); for (let i = 0; i < 4; i++) clod(B, ((i % 2) - .5) * .046, .034, ((i >> 1) - .5) * .046, .028, i + 9); clod(B, 0, .062, 0, .026, 14); },
   p_brick: (B) => { for (let i = 0; i < 4; i++) brick(B, (i % 2 ? .014 : -.014) * (i < 2 ? 1 : 0), i < 2 ? 0 : (i - 1) * .020, i < 2 ? 0 : 0, i < 2 ? HP : 0, FIRED[i]); }, s_brick: (B) => { for (let j = 0; j < 5; j++) for (let i = 0; i < 6; i++) { const q = j % 2, u = (i % 3 - 1) * .053, v = (i < 3 ? -1 : 1) * .028; if (j === 4 && i % 5 === 1) continue; brick(B, q ? v * 1.0 : u, j * .0205, q ? u : v, q ? HP : 0, FIRED[(i * 2 + j) % 4]); } },
   p_rooftile: (B) => pantile(B, 0, 0, 0, .2, 3, FIRED[2], .8), s_rooftile: (B) => { for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) pantile(B, -.058 + i * .058, 0, -.045 + j * .090, 0, 5 + (i + j) % 3, FIRED[(i * 2 + j) % 4], .80); },
   p_pots: (B) => pot(B, 0, 0, 0, .062, "jug", POT[0], 9), s_pots: (B) => { [[-.050, -.030, "jar", .085], [.045, -.035, "jug", .100], [0, .040, "bowl", .060], [-.062, .045, "jug", .070], [.062, .038, "jar", .072]].forEach(([x, z, k, s], i) => pot(B, x, 0, z, s, k, POT[i % 4], 9)); pot(B, 0, .034, .040, .052, "bowl", POT[2], 9); },

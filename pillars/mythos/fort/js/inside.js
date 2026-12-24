@@ -94,6 +94,7 @@ const FIT = {
   store: [has("sacks", "crates", "barrel", "sacks", "crates", "casks", "sacks"), has("crates", "barrel", "sacks", "crates"), has("sacks", "crates", "sacks", "crates")], work: [has("shelf", "chest", "crates", "desk", "barrel"), has("crates", "sacks", "barrel"), SLEEPING],
 };
 FIT.magetower = CHAMBERS;
+Object.assign(FIT, { masonry: [has("desk", "books", "stand", "chest", "shelf")], dyehouse: [has("vat", "shelf", "sacks", "chest", "barrel"), has("shelf", "chest", "desk", "sacks"), SLEEPING], apothecary: [has("herbs", "shelf", "tub", "stand", "books"), has("herbs", "desk", "bed", "shelf"), SLEEPING] });
 const KIND = { house: "home", cottage: "home", townhouse: "home", manor: "home", granary: "store", warehouse: "store", market: "store", workshop: "work", lumber: "work", forester: "home", range: "barracks", hunter: "home", greenhouse: "work", dock: "store", theater: "tavern", shrine: "chapel" };
 export const fitOf = (t) => FIT[t] || FIT[KIND[t]] || FIT.work;
 /* the rectangles a home of his own shape is made of, on floor f (0 the ground): one for each tile, open to its neighbors through doorways */

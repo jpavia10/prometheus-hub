@@ -2,7 +2,7 @@
    A level changes what a building IS (material, wings, roof, ornament), never only its height.
    Fronts face +z. Keep roofs inside about 0.96 of a tile so neighbours never touch. */
 import { HIDEOUT } from "./hideout.js"; import { MAT as M, tone, mix } from "./build.js"; import { HALF } from "./walls.js";
-import { WALL_H } from "./pieces.js"; import { BIG } from "./big.js"; import { DECOR } from "./decor.js"; import "./works.js"; import "./cloth.js"; import "./cellar.js"; import "./smith.js"; import "./magery.js"; import "./ropery.js"; import "./vices.js"; import "./husbandry.js"; import "./serai.js";
+import { WALL_H } from "./pieces.js"; import { BIG } from "./big.js"; import { DECOR } from "./decor.js"; import "./works.js"; import "./cloth.js"; import "./cellar.js"; import "./smith.js"; import "./kiln.js"; import "./limekiln.js"; import "./masonry.js"; import "./dyehouse.js"; import "./apothecary.js"; import "./magery.js"; import "./ropery.js"; import "./vices.js"; import "./husbandry.js"; import "./serai.js";
 const PI = Math.PI, GOLD = "#e0b54a", IRON = "#4c4744", COPPER = "#5f9f8c", BRONZE = "#b98a4a";
 const STONE = "#b3a895", ASH = "#cfc3aa", DARKST = "#8d8576", WOOD = "#8a6442", DARKW = "#5b412b", PLAST = "#e6d9bd", HAYC = "#d9b65c";
 /* the five steps a common building climbs: rough timber, timber frame, frame on stone, rubble stone, dressed stone */
@@ -258,5 +258,5 @@ export const PARTS = {
 };
 /* the same buildings at their true size, on their own ground: "big_keep" and so on */
 for (const [n, f] of Object.entries(BIG)) MODELS["big_" + n] = f;
-for (const [n, k] of [["pergola", .46], ["rider", .46], ["rosegarden", .32], ["sawmill", .32], ["forester", .46], ["curing", .46], ["winery", .32], ["smithy", .32], ["magetower", .24], ["charcoal", .46], ["serai", .235], ["sty", .46], ["coop", .46], ["tannery", .32], ["chandler", .46], ["ropewalk", .19], ["bowyer", .46], ["redlantern", .32], ["weaver", .32], ["tailor", .46]]) MODELS[n] = (B, l) => { B.at(0, 0, 0, 0, () => BIG[n](B, l), k); };
+for (const [n, k] of [["pergola", .46], ["rider", .46], ["rosegarden", .32], ["sawmill", .32], ["forester", .46], ["curing", .46], ["winery", .32], ["smithy", .32], ["kiln", .32], ["limekiln", .32], ["masonry", .32], ["dyehouse", .32], ["apothecary", .32], ["magetower", .24], ["charcoal", .46], ["serai", .235], ["sty", .46], ["coop", .46], ["tannery", .32], ["chandler", .46], ["ropewalk", .19], ["bowyer", .46], ["redlantern", .32], ["weaver", .32], ["tailor", .46]]) MODELS[n] = (B, l) => { B.at(0, 0, 0, 0, () => BIG[n](B, l), k); };
 MODELS.range = (B, l) => { B.at(0, 0, 0, 0, () => BIG.range(B, l), .24); };

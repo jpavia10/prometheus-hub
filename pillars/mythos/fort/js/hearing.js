@@ -4,10 +4,10 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), ease = (a, b, v) => { co
 /* single strokes and calls. [what, how loud beside the others, 1: also at night] */
 export const STROKES = {
   lumber: [["axe", 1]], sawmill: [["wood", .7]], workshop: [["wood", 1]], quarry: [["pick", 1], ["chisel", .8]], mine: [["iron", 1], ["ox", .5]], forge: [["bellows", 1], ["iron", .7]], smithy: [["anvil", 1], ["bellows", .6], ["quench", .5]], farm: [["dig", 1]], orchard: [["leaf", 1]], vineyard: [["leaf", 1]],
-  pasture: [["sheep", 1], ["goat", .8], ["cow", .8]], sty: [["pig", 1]], coop: [["hens", 1]], ropewalk: [["ox", .4]], bowyer: [["wood", .5]], weaver: [["loom", 1]], stable: [["donkey", .7], ["hoof", .6]], forester: [["dig", .7]],
+  pasture: [["sheep", 1], ["goat", .8], ["cow", .8]], sty: [["pig", 1]], coop: [["hens", 1]], ropewalk: [["ox", .4]], bowyer: [["wood", .5]], masonry: [["chisel", 1]], weaver: [["loom", 1]], stable: [["donkey", .7], ["hoof", .6]], forester: [["dig", .7]],
 };
 /* what goes on and on. night: how much of it is left at night */
-export const HUMS = { windmill: ["mill", .7, .2], watermill: ["mill", 1, .3], tavern: ["tavern", 1, 1], inn: ["tavern", .5, .7], redlantern: ["tavern", .45, 1], market: ["market", 1, 0], forge: ["fire", .8, .4], charcoal: ["fire", 1, 1], smithy: ["fire", .4, .1] };
+export const HUMS = { windmill: ["mill", .7, .2], watermill: ["mill", 1, .3], tavern: ["tavern", 1, 1], inn: ["tavern", .5, .7], redlantern: ["tavern", .45, 1], market: ["market", 1, 0], forge: ["fire", .8, .4], charcoal: ["fire", 1, 1], kiln: ["fire", .8, .5], limekiln: ["fire", .9, .7], smithy: ["fire", .4, .1] };
 /* how lively a tavern and a market are at that hour */
 const LIVELY = { tavern: (h) => (h < 2 ? 1 - h / 2 : .15 + .85 * ease(15.5, 19, h)), market: (h) => ease(6.5, 9, h) * (1 - ease(16.5, 19, h)) };
 /* town: his pieces; busy: who has people at work, or null for all of them; more: { dogs: [[x, y]], hens: [[x, y]], beasts: [[kind, x, y]], carts: how many are in view }.

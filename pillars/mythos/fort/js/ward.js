@@ -34,7 +34,7 @@ export class Ward {
   }
   step(dt) {
     const R = this.R; this.t -= dt; if (this.t <= 0) { this.t = .5; this.look(); }
-    for (const b of this.houses()) for (const m of this.inside(b)) { m.hp = Math.min(m.max, m.hp + MEND[lv(b)] * dt); if (m.hp >= m.max) { this.leave(m); R.say("healed", { m, b }); } } for (const m of R.men) if (m.inn && !this.houses().some((b) => b.id === m.inn)) this.leave(m);
+    for (const b of this.houses()) for (const m of this.inside(b)) { { /* with medicine they are up half as soon again; one jar does for forty seconds in bed */ const p = R.res, k = p && p.medicine > 0 ? 1.5 : 1; if (k > 1) p.medicine = Math.max(0, p.medicine - dt / 40); m.hp = Math.min(m.max, m.hp + MEND[lv(b)] * k * dt); } if (m.hp >= m.max) { this.leave(m); R.say("healed", { m, b }); } } for (const m of R.men) if (m.inn && !this.houses().some((b) => b.id === m.inn)) this.leave(m);
     for (const t of [...this.teams]) { const w = R.by(t.w), [a, c] = t.b.map((i) => R.by(i)); t.t += dt; if (!w || w.hp <= 0 || !a || a.hp <= 0 || !c || c.hp <= 0 || a.aim || c.aim || !R.blocks().get(t.h) || this.alarm(w)) { this.part(t); continue; }
       const there = (m) => !m.path && !m.asked; if (t.st === "go") { if (there(a) && there(c) && hyp(a.x - w.x, a.y - w.y) < .9 && hyp(c.x - w.x, c.y - w.y) < .9) { t.st = "lift"; t.t = 0; } else if (t.t > 60) { this.part(t); w.wait = R.t + 30; } continue; }
       if (t.st === "lift") { if (t.t < 1.6) continue; t.st = "carry"; t.t = 0; w.borne = t.id; c.tow = t.id; const [x, y] = R.door(R.blocks().get(t.h)); R.go(a, x, y); a.slow = 1; continue; }
