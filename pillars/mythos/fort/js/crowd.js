@@ -1,11 +1,10 @@
 /* The people of every town, seen close: they walk the streets, stand guard on the walls and work where the work is. Joseph's soldiers are in
    army.js; these are only for the eye. Nobody is simulated: where each one is comes from the clock, exactly as the small figures did that
    are drawn from further away (PARTS.folk in models.js), so nobody jumps as he zooms in. */
-import { fieldwork, beast, strolls } from "./farmhands.js"; import { animals } from "./pets.js"; import * as CAMP from "./camp.js"; import { errands, whereabouts } from "./errands.js"; import { plotOf } from "./pieces.js"; import { NAMES, PLOT, hash2 } from "./land.js";
+import { fieldwork, beast, strolls } from "./farmhands.js"; import { animals } from "./pets.js"; import { LIVERY } from "./journeys.js"; import * as CAMP from "./camp.js"; import { errands, whereabouts } from "./errands.js"; import { plotOf } from "./pieces.js"; import { NAMES, PLOT, hash2 } from "./land.js";
 const PI = Math.PI, fr = (v) => v - Math.floor(v), NEAR = 13, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 /* linear colours of everyday cloth, and each town's own for its guards */
 const CLOTH = [[.16, .055, .035], [.045, .085, .13], [.20, .135, .045], [.075, .10, .045], [.21, .18, .13], [.085, .045, .10], [.12, .075, .04], [.06, .10, .095]];
-const LIVERY = { joseph: [.25, .03, .026], sebastian: [.03, .09, .26], claude: [.32, .10, .025], chatgpt: [.03, .17, .10], gemini: [.13, .07, .30], grok: [.16, .16, .17] };
 /* who is at work in a building's own ground: x and z in its model (front to +z), the way they face, what they do, who, and with what.
    act: 0 stand, 3 strike down (axe, pick), 4 hammer, 5 hoe or scrub, 7 fence, 8 shoot, 10 sit, 11 call and wave */
 const S = 0, N = PI, E = PI / 2, W = -PI / 2;

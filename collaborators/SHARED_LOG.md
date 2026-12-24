@@ -1,3 +1,14 @@
+## [2026-12-23] Claude · The Fort: tribute comes down the road
+
+"It could have a tribute system, whereas the other AIs have to give me resources" · "it should all load up on carts" (Joseph, 22 Dec).
+
+- Every town that has built something sends Joseph what it makes, about every 21 hours each, three to five open carts with a banner, drivers and spearmen. What it pays follows from what stands in it (`dues` in `js/journeys.js`); ChatGPT and Grok have built nothing yet and pay nothing.
+- The carts travel the real highway by the clock, a little over an hour's drive, also while he is away. At the end of his road they are unloaded one by one into a heap, and his own people carry it in: it counts when it is in the stores. What came while he was away is already in, and he is told.
+- Towns lists each caravan with its load and when it arrives. Tap one, there or on the road, and follow it.
+- One record for every journey, so tax, traders, escorts and expeditions can use it.
+
+No danger on the road yet, and no tax to the emperor: both wait for Joseph's ideas.
+
 ## [2026-12-23] Claude · The Fort: every building can be made bigger, towers have doors, and animals live in the town
 
 "Same requirements for variable building sizes for all buildings including barracks and towers" · "when you increase the size of it, it doesn't mean that the windmill itself has to be bigger, but there could be a ancillary building or accessory dwelling unit or a garden" · "when a wall meets a tower at the level of the soldier is walking, there should be like a door" (Joseph, 23 Dec).
