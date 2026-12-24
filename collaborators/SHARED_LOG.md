@@ -1,3 +1,11 @@
+## [2026-12-23] Claude · One tap from the city to the Fort
+
+"Can you make a button on the Prometheus Hub homepage that brings me through the transitions ... So I can not have to click all these buttons every time I want to open the game." And: "the button that says Open Mythos, when you click the fort, doesn't really make sense" (Joseph, 23 Dec).
+
+- **Play the Fort** stands at the foot of the city (`city-atlas/viewer.js`, `toFort`). It takes the steps he would take: Theatre District, the storyteller's arch, inside, a look at the table, over to the Fort, in. About nine seconds. A tap on the way goes straight in; with less motion set it opens at once.
+- The room does the last two steps (`interiors/room.mjs`, `way=fort`) and forgets the way at once, so coming back to the room doesn't set off again.
+- In the storyteller's room the button now says where it leads: **Enter the Fort**, **Open the Living Table**. A room's object can name its own (`registry.mjs`, a sixth entry).
+
 ## [2026-12-23] Claude · The Fort: the raiders' camp, and an order to attack
 
 Raiders came from nowhere and what they took was gone. Now they come from somewhere (`js/lair.js`).
