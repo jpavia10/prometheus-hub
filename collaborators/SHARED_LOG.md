@@ -1,3 +1,24 @@
+## [2026-12-23] Claude · The Fort: hemp, cloth, clothes and smokeleaf
+
+"I would like to have a hemp aspect with detailed hemp crops that basically look like weed. And I want it to be able to make like tunics and stuff like that, like clothes, and then also like in RimWorld they call it smoke leaf, and you can just smoke it." (Joseph, 23 Dec).
+
+- **Hemp** is an eighth crop (`js/crops.js`, `fields.js`): five ages, seven-fingered leaves with teeth, taller than a man, heavy tops when ripe. It gives no food: it gives stalks and tops, carried in like anything else.
+- **Three workshops** (`js/cloth.js`): the **weaver** (3 by 2: looms under a porch, a soaking trough, dye vats, cloth drying in rows), the **tailor** (2 by 2: a shop front, finished tunics and cloaks on forms) and the **curing barn** (2 by 2: hemp hanging in rows). Each works through `trades.js`, seen, with real counts.
+- **Used, not only stored** (`js/comforts.js`): people put new clothes on, wear their colours, and need another set in a day of the clock. In winter those without are cold. Nothing is held against a town that never made any.
+- **Smokeleaf**: he sets how freely (not at all, now and then, every evening). In the evening some sit by their door with a pipe. It cheers them, and the next morning's work goes slower. Children never.
+- **Your stores** shows what the town makes under the five main numbers: where each comes from and who uses it. Two new next steps lead to it.
+- Checked: 8 unit tests of the rules, and FORT-1 weaves, sews, dries and changes the setting by touch.
+
+## [2026-12-23] Claude · The Fort: trees that fall, oxen, a saw pit and a forester
+
+"Implement all of that stuff you talked about for the forestry chain, and then a little bit more detail on top of it, because it's a big aspect of these type of games." (Joseph, 23 Dec). Until now no tree was ever felled: timber appeared at the lumber camp and turned into beams and planks inside the stores, unseen.
+
+- **Real trees** (`js/woods.js`, `js/fellers.js`): nine woods stand round his land. Two woodcutters walk out, choose a tree on the open side, notch it, chop, shout, and it comes down away from them; they trim it, hitch an ox and drag the trunk home. Timber counts when it arrives, not before. A stump stays, then rots.
+- **The woods run out.** A camp with no wood in reach makes nothing and says so. Cut ground comes back by itself in 24 days of the game, or in 9 when a **forester** plants there (new building, 2 by 2).
+- **The sawmill** (new, 3 by 2): people fetch timber, one man stands on the log and one in the pit, sawdust falls, boards dry under the roof. It makes whichever is short, beams or planks. Two pits at level 3, a water wheel at level 5. `js/trades.js` is the workshop behind it, one line for each trade, and the weaver, the mill, the brewery and the smith will use it too.
+- Without a sawmill a little is still hewn by hand, so nobody is stuck. Sounds for the axe, the crack and the fall.
+- Checked: 12 unit tests of the rules, and FORT-1 fells a tree, brings it home and saws it. Not done yet: firewood, charcoal, bark, and different woods for different uses.
+
 ## [2026-12-23] Claude · The Fort: nothing left bare, one level of detail, hunters, and things to set out
 
 "The chimney is a super basic geometry with no textures ... that piece of timber running across the top of the roof has absolutely no textures. Stuff like that is unacceptable." And, of the game on his phone: "it's pretty laggy ... maybe you could work on the level of detail settings ... there's probably different variables we could combine" (Joseph, 23 Dec).

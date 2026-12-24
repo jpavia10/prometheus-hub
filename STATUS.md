@@ -1,6 +1,10 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): hemp can be sown, and is woven, sewn and worn, or dried and smoked, each step by people he can watch. The rules are unit-tested and it is played through in the browser proof; how much cloth a town really goes through is a guess.
+
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): timber comes from real trees that are felled and hauled home by oxen, a sawmill turns it into beams and planks in front of him, and a forester plants the woods again. The rules are unit-tested and it is played through in the browser proof; whether the woods run out too fast or too slowly over real days is a guess.
+
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): no face is left without a material, one level of detail finds what a device can draw and remembers it, and there are hunters, deer and sixteen decorations. He found the last release laggy on his phone; the changes were measured in a software renderer only, so whether it is smooth there now is not known until he tries it.
 
 > 23 Dec 2026 · The city has a button that takes you through every step to [the Fort](pillars/mythos/fort/README.md) in one tap. Ridden end to end on a phone-sized screen here; not yet on a real phone.
