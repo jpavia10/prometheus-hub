@@ -1,3 +1,13 @@
+## [2026-12-23] Claude · The Fort: the mine goes down
+
+"The mine one is very interesting ... when you're mining, stone should be a byproduct of mining as well" (Joseph, 23 Dec).
+
+- **The miners dig on their own** (`js/deep.js`), one gallery after another, in a plan that is different for every mine and stays the same for that mine. Each gallery takes a little timber for props. A better mine may go deeper: one level, then two, three and four.
+- **Look inside** cuts the rock open: the daylight goes, and there are lanterns, props, rails and carts, veins in the walls, a wheel that lifts the water, ladders between the levels, and his miners at the faces.
+- **What comes up** changes with the depth: ore and stone always, then coal (the forge gets the most iron with it), silver (the bank strikes coins of it) and salt (meat and fish keep, so less food is wasted).
+- **Once in every mine they find something old.** What it is differs from mine to mine. Joseph hasn't been told what they are.
+- Checked: 7 unit tests, over 240 different mines at every level, and a step in FORT-1 that digs to the bottom and looks.
+
 ## [2026-12-23] Claude · The Fort: pigs, hens, a tannery and a candlemaker
 
 "Pigs, chickens" · "make sure everything you said, add it" (Joseph, 23 Dec).
