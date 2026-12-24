@@ -1,0 +1,48 @@
+/* What the blacksmith's work is for, and the master smith himself (Joseph, 23 Dec 2026: a deep blacksmith; "a named master smith"). Only rules.
+   Tools: whoever has a trade works faster with a good one, and it lasts a day of the clock. Weapons and armor: each soldier takes one set from the stores when he stands easy, and keeps it for life. Horseshoes: riders and
+   the oxen's and horses' carts go faster. The one who has made most in the smithy is the master. He gets better by working, what he makes is as good as he is, and now and then he makes something that gets a name. */
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+export const TOOL = 1440, SHOD = 600, GRADE = ["", "Apprentice", "Journeyman smith", "Blacksmith", "Master smith", "Grand master"], STEP = [0, 0, 24, 80, 200, 500], gradeAt = (n) => (n >= STEP[5] ? 5 : n >= STEP[4] ? 4 : n >= STEP[3] ? 3 : n >= STEP[2] ? 2 : 1), FINEST = 24;
+/* how much harder a blow falls, and how much more a man can take, by the hand that made it */
+export const bite = (q) => (q ? 1.06 + .04 * q : 1), guard = (q) => (q ? 1.05 + .03 * q : 1);
+const TITLES = ["Black Heron", "First Frost", "Old Argument", "The Toll", "Morning Debt", "Fen Light", "Quiet Harvest", "Iron Psalm", "Widow's Lamp", "Kingfisher", "Last Word", "Low Bell", "Candlemas", "Grey Promise", "Thornwake", "The Long Patience", "Hollow Oak", "Saint's Elbow", "Winter's Answer", "Red Furrow", "Two Rivers", "Nettle", "Harrow", "Salt and Smoke"], BLADES = { spear: "a spear", sword: "a sword", axe: "an axe", pike: "a pike", heavy: "a greatsword", guard: "a halberd", bow: "a bow", cross: "a crossbow", long: "a longbow", rider: "a lance", knight: "a longsword", harch: "a saber" };
+export const bladeOf = (u) => BLADES[u] || "a blade";
+export class Kit {
+  constructor(R, save) {
+    this.R = R; R.kit = this; this.tooled = 0; this.worn = 0; this.carts = 0; this.skill = new Map(); this.names = []; this.n = 0; this.known = false; this.kept = new Map(); if (!save || typeof save !== "object") return; const n = (v, b) => Number.isFinite(v) ? clamp(v, 0, b) : 0; this.tooled = n(save.t, 2000); this.worn = n(save.w, 1); this.carts = n(save.c, 1); this.n = n(save.n, 1e6) | 0; this.known = !!save.k; for (const a of Array.isArray(save.s) ? save.s.slice(0, 60) : []) if (Array.isArray(a) && Number.isFinite(a[0])) this.skill.set(a[0], n(a[1], 1e6)); for (const a of Array.isArray(save.b) ? save.b.slice(0, 60) : []) if (Array.isArray(a) && typeof a[0] === "string") this.names.push({ name: a[0].slice(0, 40), by: String(a[1] || "").slice(0, 60), m: a[2] | 0, u: typeof a[3] === "string" ? a[3] : "sword", mail: a[4] ? 1 : 0 });
+    for (const a of Array.isArray(save.m) ? save.m : []) if (Array.isArray(a) && Number.isFinite(a[0])) { const m = R.men.find((q) => q.id === a[0] && !q.side); if (!m) continue; if (a[1]) m.arm = clamp(a[1] | 0, 1, 5); if (a[2]) this.dress(m, clamp(a[2] | 0, 1, 5)); if (a[3]) this.shoe(m); if (Number.isFinite(a[4])) m.hp = clamp(a[4], 1, m.max); }
+  }
+  dress(m, q) { const k = guard(q); m.mail = q; m.max = Math.round(m.max * k * 10) / 10; m.hp = Math.min(m.max, m.hp * k); }
+  shoe(m) { m.shod = 1; m.v *= 1.12; }
+  hands() { const V = this.R.people; return V ? V.L.filter((p) => !p.m && p.w).length : Math.min(this.R.want || 0, this.R.folk || 0); }
+  share() { const n = this.hands(); return n ? Math.min(1, this.tooled / n) : 0; }
+  joy() { return this.share() * 8; }
+  /* everyone who works in a smithy, best first */
+  smiths() { const V = this.R.people, ids = new Set((this.R.slots || []).filter((s) => s.b.type === "smithy").map((s) => s.b.id)); return V ? V.L.filter((p) => ids.has(p.w)).sort((a, b) => (this.skill.get(b.id) || 0) - (this.skill.get(a.id) || 0) || a.b - b.b) : []; }
+  master() { return this.smiths()[0] || null; }
+  grade() { const p = this.master(); return p ? gradeAt(this.skill.get(p.id) || 0) : 1; }
+  /* what is wanted, most wanted first: [good, how badly] */
+  wants(lv) { const R = this.R, p = R.res, M = R.mine(), wait = (g) => (R.trades ? R.trades.lying(g) : 0), o = [], need = (g, n, l) => { const short = n - (p[g] || 0) - wait(g); if (lv >= l && short > 0 && n > 0) o.push([g, short / n]); }; need("tools", Math.max(4, this.hands() - this.tooled + 6), 1); need("arms", M.filter((m) => !m.arm).length + 4, 2); need("shoes", M.filter((m) => !m.shod && R.unit(m).horse).length + (R.haul ? 6 : 0), 2); need("mail", M.filter((m) => !m.mail).length + 4, 4); return o.sort((a, b) => b[1] - a[1]).map((q) => q[0]); }
+  /* a piece of work is done at a smithy */
+  made(out) {
+    const R = this.R, p = this.master(), V = R.people; let k = 0; for (const g in out) k += out[g]; if (!k) return; this.known = true; const all = this.smiths(); for (const q of all) { const was = this.skill.get(q.id) || 0, now = was + k * (q === p ? 1 : .5); this.skill.set(q.id, now); if (q === p && gradeAt(now) > gradeAt(was) && V) { R.say("smith", { p: q, grade: gradeAt(now) }); V.tell({ k: "smith", p: q.id, name: V.name(q), what: GRADE[gradeAt(now)] }); } }
+    /* now and then, something better than he knew he could make */ for (const g of ["arms", "mail"]) if (out[g]) { this.n += out[g]; if (p && gradeAt(this.skill.get(p.id) || 0) > 1 && this.n >= FINEST) { this.n = 0; const free = TITLES.filter((t) => !this.names.some((q) => q.name === t)); if (free.length) { const o = { name: free[Math.floor(R.rnd() * free.length)], by: V ? V.name(p) : "the smith", m: 0, u: "sword", mail: g === "mail" ? 1 : 0 }; this.names.push(o); this.pass_on(o, true); } } }
+  }
+  /* a named piece goes to the most tried soldier who has none; if he falls it is brought home and goes to the next */
+  pass_on(o, fresh) { const R = this.R, M = R.mine().filter((m) => !this.names.some((q) => q !== o && q.m === m.id)).sort((a, b) => (b.xp || 0) - (a.xp || 0) || a.id - b.id), m = M[0]; o.m = m ? m.id : 0; if (m) { o.u = m.u; if (o.mail) { if (!m.mail) this.dress(m, 5); } else m.arm = Math.max(m.arm || 0, 5); } R.say(fresh ? "finest" : "heirloom", { o, m: m || null }); return !!m; }
+  named(m) { return this.names.filter((q) => q.m === m.id); }
+  pass(mins) {
+    const p = this.R.res, n = this.hands(); if (this.tooled > n) { p.tools += this.tooled - n; this.tooled = n; } this.worn += this.tooled * mins / TOOL; while (this.worn >= 1 && this.tooled > 0) { this.worn--; this.tooled--; } if (this.tooled <= 0) this.worn = 0; const put = Math.min(Math.floor(p.tools), n - this.tooled); if (put > 0) { p.tools -= put; this.tooled += put; this.known = true; }
+    this.carts = Math.max(0, this.carts - mins / SHOD); if (this.carts <= 0 && p.shoes >= 4 && !this.R.mine().some((m) => !m.shod && this.R.unit(m).horse)) { p.shoes -= 4; this.carts = 1; }
+  }
+  /* two men at a time go and fetch what they lack, when nobody is fighting */
+  issue(k = 2) { const R = this.R, p = R.res; if (R.men.some((m) => m.side && !m.lair && m.hp > 0)) return 0; let n = 0; const q = this.grade(); for (const m of R.mine().sort((a, b) => (b.xp || 0) - (a.xp || 0))) { if (n >= k) break; if (m.st !== "stand" && m.st !== undefined || m.u === "chief") continue; if (!m.arm && p.arms >= 1) { p.arms--; m.arm = q; n++; continue; } if (!m.mail && p.mail >= 1) { p.mail--; this.dress(m, q); n++; continue; } if (!m.shod && R.unit(m).horse && p.shoes >= 1) { p.shoes--; this.shoe(m); n++; } } if (n) R.say("issued", { n }); return n; }
+  second() { if (this.R.free) return; const now = Date.now(), m = clamp((now - (this.at || now)) / 6e4, 0, 2); this.at = now; const was = Math.round(this.share() * 10); this.pass(m); this.issue(); if (Math.round(this.share() * 10) !== was) this.R.census(); for (const o of this.names) { const b = o.m && this.R.by(o.m); if (o.m && (!b || b.hp <= 0) || !o.m && this.R.mine().length && !(this.late = ((this.late || 0) + 1) % 20)) this.pass_on(o, false); } }
+  away(mins) { this.at = Date.now(); if (this.R.free) return; for (let left = mins; left > 0; left -= 60) this.pass(Math.min(60, left)); this.issue(400); }
+  /* on the smithy's card */
+  tell() { const V = this.R.people, p = this.master(); if (!p || !V) return ""; const n = Math.floor(this.skill.get(p.id) || 0), g = gradeAt(n), best = this.names.filter((o) => o.by === V.name(p)).slice(-3); return `${GRADE[g]} ${V.name(p)}${n ? `, ${n} ${n === 1 ? "piece" : "pieces"} made` : ", still to make a first piece"}.${g < 5 ? ` ${Math.ceil(STEP[g + 1] - n)} more and ${p.s ? "she is" : "he is"} ${/^[AEIOU]/.test(GRADE[g + 1]) ? "an" : "a"} ${GRADE[g + 1].toLowerCase()}.` : ""}${best.length ? ` Known for ${best.map((o) => o.name).join(", ")}.` : ""}`; }
+  /* on a soldier's */
+  of(m) { const L = [], N = this.named(m); for (const o of N) L.push(`${o.mail ? "Wears" : "Carries"} ${o.name}, ${o.mail ? "armor" : bladeOf(m.u)} by ${o.by}.`); if (m.arm && !N.some((o) => !o.mail)) L.push(`Carries ${bladeOf(m.u)} from your smithy.`); if (m.mail && !N.some((o) => o.mail)) L.push("Wears your smith's armor."); if (m.shod) L.push("His horse is shod."); return L.join(" "); }
+  counts() { const M = this.R.mine(); return { hands: this.hands(), tooled: this.tooled, men: M.length, armed: M.filter((m) => m.arm).length, mailed: M.filter((m) => m.mail).length }; }
+  save() { const r = (v) => Math.round(v * 1000) / 1000; return { t: this.tooled, w: r(this.worn), c: r(this.carts), n: this.n, k: this.known ? 1 : 0, s: [...this.skill].filter(([id]) => !this.R.people || this.R.people.by(id)).map(([a, b]) => [a, r(b)]), b: this.names.map((o) => [o.name, o.by, o.m, o.u, o.mail]), m: this.R.mine().filter((m) => m.arm || m.mail || m.shod).map((m) => [m.id, m.arm || 0, m.mail || 0, m.shod || 0, r(m.hp)]) }; }
+}
