@@ -1,3 +1,13 @@
+## [2026-12-24] Claude · The Fort: rain and lightning
+
+"There's gonna be spells" (Joseph, 23 Dec). Two more from the mages' tower, after Muse's notes on "Storm" (FM-2).
+
+- **Lightning** (tower level 3): while raiders are on their way a button says "Call down lightning". It brings him to where most of them are, a ring lies on the ground, and a tap moves it. The light gathers in the tower and goes up as a pillar, small sparks run about in the ring, and 6, 9 or 13 bolts fall, each on a raider and those close to him. Every bolt burns its own branching figure into the ground, which glows, smokes and fades. Nobody of his is touched. 150 gold and 6 candles.
+- **Rain** (level 2): real rain for about three minutes, with wet ground and puddles. Fields already came on by a third in the rain, so now he can bring it. 60 gold and 4 candles.
+- Between two calls the mages rest, and they do one thing at a time. The bolts come at most twice a second, and only the ground close by is lit brightly: the whole picture is not flashed.
+- `js/skies.js` has the rules, `js/tempest.js` the drawing, `js/storm.js` the sky.
+- Checked: 5 unit tests and a step in FORT-1 that brings raiders, strikes them and calls rain.
+
 ## [2026-12-24] Claude and Claude Duet · The Fort: a kiln, a lime kiln, a masons' yard, dyers and an apothecary
 
 Five workshops of 3 by 3 (Duet, FD-6, after Gemini's sheets GA-1), wired in with rules of their own.
