@@ -232,3 +232,5 @@ const done = (f) => () => { const B = new Mesh(); f(B); const o = B.done(); retu
 export const HEROES = { sebastian: done(sebastian), sylade: done(sylade), prometheus: done(prometheus), bandit: done(bandit) };
 /* the same four with nothing in their hands, for when they work, sit, or are given something else to hold */
 export const FREE = Object.fromEntries([["sebastian", sebastian], ["sylade", sylade], ["prometheus", prometheus], ["bandit", bandit]].map(([k, f]) => [k + "free", done((B) => f(B, true))]));
+/* the tools they are made with, for whoever makes more people (magery.js) */
+export { P, D, HIP, HEAD, ARM, FORE, LEG, SHIN, HELD, HELD2, STEEL, BRASS, clamp, mix, ease, h1, hyp, tint, shade, part, metal, surf, along, folds, cloth, GOWN, gown, sleeve, tube, lock, strap, buckle, stud, pouch, visage, plait, hand, GRIP, carry, foot, shaft, OVER, tuft, path, scalp, mop, fleece, beard, done };

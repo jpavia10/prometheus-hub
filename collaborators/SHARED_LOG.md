@@ -1,3 +1,42 @@
+## [2026-12-24] Claude and Claude Duet · The Fort: the mages' tower, and the first spell
+
+"Let's get the building set to where they're gonna come from. But there's gonna be spells" · "increase the growth speed of a forest for a certain region with a cool animation" (Joseph, 23 Dec).
+
+- **The mages' tower** (`js/magery.js`, Duet, FD-5, after Gemini's sheets FG-3): 4 by 4, five levels, each with the one before it still inside: a scholar's house with a court to practise in, an oriel, a library with a platform for the stars, an observatory on flying buttresses, a lantern of open stone with a small star in it. Seven floors of rooms to look into. Stones float and turn.
+- **Waking a wood** (`js/spells.js` the rules, `js/quicken.js` the light, `glsl.js` the trees): tap a wood to see what stands and what has been felled. With a tower, its mages wake every stump and sapling in reach: a light goes from the top of the tower into the ground, roots of light run out and fork, and the trees come up where they have passed. 5 gold a tree and a candle for every five. Only what was felled comes back.
+- Duet's master and apprentice have new faces, so they wait for Joseph; until then scholars he knows stand in the court (`FACES.seen` in `magery.js`). The heroes' file is here too, for its joints; none of them is in the game.
+- News no longer comes in over the buttons of an open card (Muse, FM-1).
+- Checked: 23 unit tests of the tower, 6 of the spell, and a step in FORT-1 that fells a wood and wakes it. How fast it runs on his phone hasn't been measured.
+
+## [2026-12-24] Claude and Muse · The Fort: beasts and workshops that can be heard
+
+- **44 real recordings**, found on freesound.org by Muse (FM-3), each with its page and licence in `audio/fort/CREDITS.md`: pigs, hens, goats, cows, donkeys, dogs, camels, ox carts, an anvil, bellows, quenching, a chisel, a loom, and five that go on and on: a water mill, a tavern, a market, a fire, carts on stones.
+- **What is heard is what is there** (`js/hearing.js`): the nearest one in view sets how loud it is. An idle shop is silent, hammers rest at night, a tavern fills up in the evening, a market lives by day, and the camels are heard when the traders are.
+- **From Muse's playtest (FM-1):** the build menu opens at what the next goal asks for instead of at Defense, and on a computer Enter builds what is shown on the ground.
+- Checked: 4 unit tests (every sound has its file and its credit), and a busy town listened through in the browser, place by place. Claude cannot hear: how they sound together is for Joseph to say.
+
+## [2026-12-24] Claude · The Fort: traders from the East, the South and the Northwest, and a caravanserai to host them
+
+"One that comes from the east ... another one that comes from the south, and another one that comes from like the northwest" · "I'm gonna host them, you know, like welcome, you know, free food" (Joseph, 23 Dec).
+
+- **Three peoples come by road** (`js/traders.js` the rules, `js/guests.js` what is seen): from the Silk Road with Bactrian camels, from the empire of Mali with dromedaries, from the North with furs and pack horses. The first come within ten minutes, then each about every seventeen hours. If he was away they wait for him.
+- **The caravanserai** (`js/serai.js`, 4 by 4, five levels): the beasts go in at the gate and are tied up in the court, the goods are laid out on rugs, there is a long table under an awning, a kitchen and rooms to sleep in; later a second storey, a bathhouse, a garden and a blue dome. Without one they pitch their own tents by the road.
+- **He bargains face to face** (`js/bazaar.js`): Lord Joseph walks over. How well he feeds them (bread, a good table, a feast) comes out of his stores and decides how long they stay, what they ask, what they pay and how soon they are back. A friend may stay for good: a papermaker, a goldsmith, a shipbuilder.
+- **Ten rare goods**, and each does something: silk, spice, tea, porcelain, indigo cloth, kola, ivory, manuscripts, furs, amber. People really wear the blue and the silk.
+- **The three leaders** are modelled as closely as Lord Joseph (`js/masters.js`), after he turned down the first one.
+- Checked: 13 unit tests of the rules and the drawings; FORT-1 meets them in camp and in the court, buys, sells, feeds them and sees them off.
+
+## [2026-12-24] Claude and Claude Duet · The Fort: much less to draw, what feeds what, and homes for a household
+
+"It's still too laggy" · "the house capacity is way too high" (Joseph, 24 Dec, 01:22).
+
+- **What stands still is drawn once and slid** (`js/still.js`, Duet, FD-2). Claude then closed three gaps: while he **zooms** the last picture is stretched, with the tilt of the view worked in, and painted sharp again when he stops (every frame of a zoom used to be drawn whole); when something is built the picture is painted afresh in that one frame and not drawn whole for seven; and it no longer stands aside in rain unless the puddles mirror the town. A busy town of 80 homes on a machine without a graphics card: zooming 1,224 ms a frame to 291, standing among six building sites 685 to 415. **Not measured on a real phone.** A third setting, Middle.
+- **What feeds what** (`js/chainmap.js`, Duet, FD-3): from Your stores. Every good, what he has of it, what a day makes and uses; touch one and its chain lights up, and a missing building can be put in his hand from there.
+- **Homes hold a household** (`js/realm.js`, `lodges`): a small house 3, one of two floors and four tiles 10, the largest that can be dragged out 21, twice that at its finest. It was 4, 38 and 198, up to 714. Barracks are as before. Existing towns shrink to their beds.
+- **The economy over four weeks** (`tools/fort/weeks.mjs`, Duet, FD-1), and its six proposals, now in the game: every absence goes by one rule (before, a closed game stopped the workshops while people used everything up); no store ends up holding more than it can; a full granary takes a new kind of food in place of what there is most of; a field shares out what an absence brought among its crops; a full granary no longer stops the lard and the feathers; hemp gives more tops. After them, only fruit and honey run low, in the middle town.
+- Also: coal is black.
+- Checked: unit tests of the new rules, FORT-1 opens the page of goods and compares a picture that was slid with one drawn whole. Heroes (FD-4) wait for Joseph.
+
 ## [2026-12-23] Claude · The Fort: the mine goes down
 
 "The mine one is very interesting ... when you're mining, stone should be a byproduct of mining as well" (Joseph, 23 Dec).

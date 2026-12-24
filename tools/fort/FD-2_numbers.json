@@ -1,0 +1,260 @@
+{
+ "task": "FD-2",
+ "town": {
+  "homes": 80,
+  "people": 292,
+  "workshops": "one or more of every kind, largest plans of tools/fort/weeks.mjs",
+  "hour": 14,
+  "size": "384 x 832"
+ },
+ "machine": "Intel Xeon 2.10GHz, 4 cores, no graphics card: ANGLE with SwiftShader, so every pixel is worked out by the processor. The milliseconds are far above a phone's; compare before with after, not with 28.",
+ "ms": "mean time for one picture, everything included",
+ "draw_calls_and_triangles": "everything drawn for that picture, shadows and strips included",
+ "measurements": [
+  {
+   "view": "close",
+   "pixels_a_tile": 70,
+   "moving": "standing still",
+   "before": {
+    "ms": 1887,
+    "slowest": 1955,
+    "draw_calls": 96,
+    "triangles": 611986,
+    "pictures": 3
+   },
+   "after": {
+    "ms": 219,
+    "slowest": 285,
+    "draw_calls": 44,
+    "triangles": 29992,
+    "pictures": 24
+   },
+   "time": 0.12
+  },
+  {
+   "view": "close",
+   "pixels_a_tile": 70,
+   "moving": "4 pixels a picture",
+   "before": {
+    "ms": 1825,
+    "slowest": 1867,
+    "draw_calls": 54,
+    "triangles": 316636,
+    "pictures": 3
+   },
+   "after": {
+    "ms": 324,
+    "slowest": 505,
+    "draw_calls": 52,
+    "triangles": 73399,
+    "pictures": 24
+   },
+   "time": 0.18
+  },
+  {
+   "view": "middle",
+   "pixels_a_tile": 26,
+   "moving": "standing still",
+   "before": {
+    "ms": 2403,
+    "slowest": 2601,
+    "draw_calls": 109,
+    "triangles": 547151,
+    "pictures": 5
+   },
+   "after": {
+    "ms": 486,
+    "slowest": 708,
+    "draw_calls": 65,
+    "triangles": 199996,
+    "pictures": 24
+   },
+   "time": 0.2
+  },
+  {
+   "view": "middle",
+   "pixels_a_tile": 26,
+   "moving": "4 pixels a picture",
+   "before": {
+    "ms": 2214,
+    "slowest": 2306,
+    "draw_calls": 72,
+    "triangles": 401505,
+    "pictures": 5
+   },
+   "after": {
+    "ms": 595,
+    "slowest": 983,
+    "draw_calls": 72,
+    "triangles": 205448,
+    "pictures": 24
+   },
+   "time": 0.27
+  },
+  {
+   "view": "middle",
+   "pixels_a_tile": 26,
+   "moving": "24 pixels a picture",
+   "before": {
+    "ms": 2433,
+    "slowest": 2470,
+    "draw_calls": 114,
+    "triangles": 565009,
+    "pictures": 3
+   },
+   "after": {
+    "ms": 240,
+    "slowest": 738,
+    "draw_calls": 52,
+    "triangles": 119555,
+    "pictures": 18
+   },
+   "time": 0.1
+  },
+  {
+   "view": "far",
+   "pixels_a_tile": 9,
+   "moving": "standing still",
+   "before": {
+    "ms": 1655,
+    "slowest": 1785,
+    "draw_calls": 60,
+    "triangles": 156074,
+    "pictures": 3
+   },
+   "after": {
+    "ms": 277,
+    "slowest": 465,
+    "draw_calls": 51,
+    "triangles": 62062,
+    "pictures": 24
+   },
+   "time": 0.17
+  },
+  {
+   "view": "far",
+   "pixels_a_tile": 9,
+   "moving": "4 pixels a picture",
+   "before": {
+    "ms": 1615,
+    "slowest": 1632,
+    "draw_calls": 60,
+    "triangles": 158384,
+    "pictures": 3
+   },
+   "after": {
+    "ms": 353,
+    "slowest": 678,
+    "draw_calls": 60,
+    "triangles": 76050,
+    "pictures": 24
+   },
+   "time": 0.22
+  },
+  {
+   "view": "far",
+   "pixels_a_tile": 9,
+   "moving": "24 pixels a picture",
+   "before": {
+    "ms": 1665,
+    "slowest": 1725,
+    "draw_calls": 96,
+    "triangles": 232858,
+    "pictures": 3
+   },
+   "after": {
+    "ms": 128,
+    "slowest": 530,
+    "draw_calls": 30,
+    "triangles": 32031,
+    "pictures": 18
+   },
+   "time": 0.08
+  }
+ ],
+ "settings": [
+  {
+   "setting": "lightest",
+   "device_pixels": 1,
+   "view": "middle",
+   "moving": "4 pixels a picture",
+   "before_ms": 2214,
+   "after_ms": 547,
+   "time": 0.25,
+   "before_ms_note": "at 1 device pixel with everything else at its finest"
+  },
+  {
+   "setting": "middle",
+   "device_pixels": 1.7,
+   "view": "middle",
+   "moving": "4 pixels a picture",
+   "after_ms": 972
+  },
+  {
+   "setting": "sharpest",
+   "device_pixels": 2.7,
+   "view": "middle",
+   "moving": "4 pixels a picture",
+   "before_ms": 6904,
+   "after_ms": 1595,
+   "time": 0.23
+  }
+ ],
+ "pictures_compared": [
+  {
+   "view": "town, middle",
+   "hour": 14,
+   "device_pixels": 2,
+   "pixels_that_differ_by_more_than_24_of_255": "0.34%"
+  },
+  {
+   "view": "town, close",
+   "hour": 14,
+   "device_pixels": 2,
+   "pixels_that_differ_by_more_than_24_of_255": "0.30%"
+  },
+  {
+   "view": "town at night, middle",
+   "hour": 23,
+   "device_pixels": 1,
+   "pixels_that_differ_by_more_than_24_of_255": "0.10%"
+  },
+  {
+   "view": "town, far, dusk",
+   "hour": 18,
+   "device_pixels": 1,
+   "pixels_that_differ_by_more_than_24_of_255": "0.08%"
+  },
+  {
+   "view": "river",
+   "hour": 10,
+   "device_pixels": 2,
+   "pixels_that_differ_by_more_than_24_of_255": "0.01%"
+  },
+  {
+   "view": "the whole land",
+   "hour": 12,
+   "device_pixels": 1,
+   "pixels_that_differ_by_more_than_24_of_255": "0.00%"
+  },
+  {
+   "view": "dragging fast, far, dusk",
+   "hour": 17,
+   "device_pixels": 1,
+   "pixels_that_differ_by_more_than_24_of_255": "0.10%"
+  },
+  {
+   "view": "dragging fast, night",
+   "hour": 23,
+   "device_pixels": 1,
+   "pixels_that_differ_by_more_than_24_of_255": "0.03%"
+  },
+  {
+   "view": "dragging at three speeds, middle",
+   "hour": 14,
+   "device_pixels": 1,
+   "pixels_that_differ_by_more_than_24_of_255": "0.26% to 0.69%, nearly all of it people and carts that had walked on"
+  }
+ ],
+ "not_measured": "Nothing was measured on a real phone. That needs his own S24 Ultra."
+}

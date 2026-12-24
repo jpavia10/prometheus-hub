@@ -58,7 +58,7 @@ export function tuftTexture() {
 /* the woods of one 40 x 40 square (woods.js says what stands there), sorted so that a prefix is an even thinning. woods: what has been felled and is growing again */
 export { WILD } from "./woods.js";
 export function wildWood(land, cx, cy, roadAt, woods) {
-  const { trees, rocks } = woods ? woods.cell(cx, cy) : treesIn(land, cx, cy, roadAt), now = Date.now(), out = [], stumps = []; for (const t of trees) { const g = woods && woods.cut.size ? woods.grown(t.key, now) : 1; if (g < .5) stumps.push([t.x, t.h + .03, t.y, t.sd * 6.28, t.s * .31]); if (g > 0) out.push([t.x, t.h, t.y, t.s * g, cellOf(t.k, t.a), t.sd, bareOf(t.k, t.b), KIND[t.k]]); }
+  const { trees, rocks } = woods ? woods.cell(cx, cy) : treesIn(land, cx, cy, roadAt), now = Date.now(), out = [], stumps = []; for (const t of trees) { const g = woods && woods.cut.size ? woods.grown(t.key, now) : 1; if (g < .5) stumps.push([t.x, t.h + .03, t.y, t.sd * 6.28, t.s * .31]); if (g > 0) out.push([t.x, t.h, t.y, t.s * g, cellOf(t.k, t.a), /* one that a spell is waking says so with two more: the shader makes it come up */ t.sd + (woods && woods.born && woods.born.has(t.key) ? 2 : 0), bareOf(t.k, t.b), KIND[t.k]]); }
   const A = new Float32Array(out.length * 4), B = new Float32Array(out.length * 4); out.forEach((t, i) => { A.set(t.slice(0, 4), i * 4); B.set(t.slice(4), i * 4); }); return { A, B, n: out.length, rocks, stumps };
 }
 void COMMON;

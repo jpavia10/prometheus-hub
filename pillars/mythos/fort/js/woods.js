@@ -38,10 +38,12 @@ export class Woods {
   choose(x, y, taken, now = Date.now()) { for (const r of [16, 30, 48, REACH]) { let best = null, bs = 1e9; const L = this.near(x, y, r + 5, now); for (const t of L) { if (t.d > r || !this.fit(t) || taken && taken.has(t.key)) continue; let v = t.d - 2.2 * t.s * t.g; if (v > bs) continue; /* from the open side in, where there is room for it to fall and he can see them at it: not one with others standing in front of it */ for (const q of L) { const u = q.x - t.x + q.y - t.y; if (u > .6 && u < 6.4 && Math.abs(q.x - t.x - q.y + t.y) < 3.2 && q.g > .5) v += 3; } if (v < bs) { bs = v; best = t; } } if (best) return best; } return null; }
   fell(key, now = Date.now()) { this.cut.set(key, { t: now, p: 0 }); this.ver++; this.news.push(cellAt(key)); }
   plant(key, now = Date.now()) { const c = this.cut.get(key); if (!c || c.p) return false; c.p = now; this.ver++; this.news.push(cellAt(key)); return true; }
+  /* the mages woke it (spells.js): it is a whole tree again, there and then */
+  wake(key) { if (!this.cut.delete(key)) return false; if (this.born) this.born.add(key); this.ver++; this.news.push(cellAt(key)); return true; }
   /* the nearest stump with nothing set beside it */
   stump(x, y, taken, r = REACH) { let best = null, bd = r; for (const [k, c] of this.cut) { if (c.p || taken && taken.has(k)) continue; const t = this.tree(k); if (!t) continue; const d = hyp(t.x - x, t.y - y); if (d < bd) { bd = d; best = { ...t, d }; } } return best; }
   tree(key) { const [i, j] = cellAt(key); return this.cell(i, j).trees.find((t) => t.key === key) || null; }
   /* for the card of a camp: how many stand within its reach, how many are coming on, and how far the nearest is */
   count(x, y, r = REACH, now = Date.now()) { let stand = 0, young = 0, stumps = 0, first = 0; for (const t of this.near(x, y, r, now, true)) { if (t.k === "shrub") continue; if (this.fit(t)) { stand++; if (!first) first = t.d; } else if (t.g > 0 && this.cut.has(t.key)) young++; else if (!t.g) stumps++; } return { stand, young, stumps, first }; }
-  save() { const o = []; for (const [k, c] of [...this.cut].slice(-2400)) o.push(`${k.toString(36)}.${Math.round(c.t / 6e4).toString(36)}${c.p ? "." + Math.round(c.p / 6e4).toString(36) : ""}`); return o.join(","); }
+  save() { const o = []; /* what is just being woken is as good as grown */ for (const [k, c] of [...this.cut].filter(([k]) => !(this.waking && this.waking.has(k))).slice(-2400)) o.push(`${k.toString(36)}.${Math.round(c.t / 6e4).toString(36)}${c.p ? "." + Math.round(c.p / 6e4).toString(36) : ""}`); return o.join(","); }
 }

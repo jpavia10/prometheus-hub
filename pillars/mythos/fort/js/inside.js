@@ -1,7 +1,7 @@
 /* Seeing inside (Joseph, 23 Dec 2026, approved at 18:14: "A tap lifts the roof: real rooms with the people who live and work there"). The roof of a building is taken down to just above the heads of the people on the
    floor he looks at, and the rooms are really there: thick walls, floors, hearths, beds, tables, and whoever is at home. The walls are the building's own: every wing that is drawn says where it stands (big.js and
    models.js, B.rooms), and a home of his own shape is read from its plan (plan.js). What stands in a room follows from what the building is, and is the same every time. */
-import { MAT as M, Mesh, tone } from "./build.js"; import { readPlan, cellsOf, doorIn, D4 } from "./plan.js"; import { DYES } from "./cloth.js";
+import { MAT as M, Mesh, tone } from "./build.js"; import { readPlan, cellsOf, doorIn, D4 } from "./plan.js"; import { DYES } from "./cloth.js"; import { CHAMBERS, FLOORS } from "./magery.js";
 const PI = Math.PI, HP = PI / 2, WOOD = "#8a6442", DARKW = "#5b412b", PALE = "#a98455", STONE = "#b3a895", IRON = "#4c4744", h1 = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); }, clamp = (v, a, b) => v < a ? a : v > b ? b : v, fr = (v) => v - Math.floor(v);
 export const HEAD = .215, STOREY = { big: .34, home: .33 }, BASE = { big: .08, home: .05 }; /* how much of the walls is left standing above the floor he looks at, and how high floors are */
 /* ---------- furniture: its back to -z, its front to +z, standing on the floor ---------- */
@@ -89,9 +89,11 @@ const FIT = {
   roundhouse: [(r) => { r.put("rug", (r.x0 + r.x1) / 2, (r.z0 + r.z1) / 2 + .04, 0, undefined, .2, .14); r.wall("bed", [3, 2]); r.wall("hearth", [2, 1], .16); has("chest", "barrel", "sacks")(r); }, has("chest"), SLEEPING],
   watermill: [(r) => { if (r.w > .5 && r.d > .5) r.put("mill", (r.x0 + r.x1) / 2 + .1, (r.z0 + r.z1) / 2 - .04, 0); has("sacks", "sacks", "sacks", "shelf")(r); }, has("sacks", "sacks"), SLEEPING],
   stable: [(r) => { for (let i = 0; i < Math.floor(r.w / .36); i++) r.wall("stall", [2]); has("sacks", "barrel", "chest")(r); }, has("sacks", "barrel", "rack"), has("sacks", "sacks", "crates")], bathhouse: [(r) => { for (let i = 0; i < 4; i++) r.wall("tub"); has("shelf", "hearth", "stand")(r); }, has("tub", "tub", "shelf"), has("tub", "tub", "stand")], embassy: [(r) => { has("desk", "books", "hearth", "chest", "stand")(r); r.dine(6, .34); }, has("desk", "books", "stand"), SLEEPING],
+  serai: [has("bed", "chest", "stand", "bed", "shelf"), has("bed", "chest", "crates", "sacks"), SLEEPING],
   tannery: [has("vat", "rack", "chest", "shelf", "crates", "desk"), has("shelf", "crates"), SLEEPING], chandler: [has("hearth", "shelf", "stand", "shelf", "desk", "chest"), has("shelf", "crates"), SLEEPING],
   store: [has("sacks", "crates", "barrel", "sacks", "crates", "casks", "sacks"), has("crates", "barrel", "sacks", "crates"), has("sacks", "crates", "sacks", "crates")], work: [has("shelf", "chest", "crates", "desk", "barrel"), has("crates", "sacks", "barrel"), SLEEPING],
 };
+FIT.magetower = CHAMBERS;
 const KIND = { house: "home", cottage: "home", townhouse: "home", manor: "home", granary: "store", warehouse: "store", market: "store", workshop: "work", lumber: "work", forester: "home", range: "barracks", hunter: "home", greenhouse: "work", dock: "store", theater: "tavern", shrine: "chapel" };
 export const fitOf = (t) => FIT[t] || FIT[KIND[t]] || FIT.work;
 /* the rectangles a home of his own shape is made of, on floor f (0 the ground): one for each tile, open to its neighbors through doorways */
@@ -114,9 +116,9 @@ function build(B, rooms, type, y, f, seed, look, floors = 1) {
 export function wingsAt(rec, f) { const L = rec.filter((r) => r.n > f && (r.from || 0) <= f && r.w > .3 && r.d > (r.d < .3 ? .19 : .3)); return L.map((r) => ({ x0: r.x - r.w / 2, x1: r.x + r.w / 2, z0: r.z - r.d / 2, z1: r.z + r.d / 2, doors: f ? [] : r.doors, side: null, round: r.round && r.round[f], scope: r.scope })); }
 /* what there is to see in a building: how many floors, and a drawing of each. key: the scene's name for it. model: how the scene draws it (models.js) */
 export function insideOf(key, type, model, seed = 1) {
-  const plan = /^home_([^_]+)_(\d)_/.exec(key), l = +(/:(\d)/.exec(key) || [0, 1])[1], look = { wood: l < 3 && !["keep", "chapel", "townhall", "library", "bank"].includes(type), wall: l < 2 ? "#cdb890" : l < 4 ? "#e6dabd" : "#ece2ca", cut: { m: l < 3 ? M.SOIL : M.RUBBLE, c: l < 3 ? "#8a7354" : "#8d8270" } };
+  const plan = /^home_([^_]+)_(\d)_/.exec(key), l = +(/:(\d)/.exec(key) || [0, 1])[1], look = { wood: l < 3 && !["keep", "chapel", "townhall", "library", "bank", "magetower"].includes(type), wall: l < 2 ? "#cdb890" : l < 4 ? "#e6dabd" : "#ece2ca", cut: { m: l < 3 ? M.SOIL : M.RUBBLE, c: l < 3 ? "#8a7354" : "#8d8270" } };
   if (type === "keep" || type === "chapel" && l > 2) { look.wm = M.ASHLAR; look.wall = type === "keep" ? "#a89c88" : "#cbbfa6"; }
   if (plan) { const inset = type === "townhouse" ? .075 : .10, floors = Math.max(...cellsOf(plan[1]).map((c) => (c[2] <= 3 ? c[2] : 0)), 0); if (!floors) return null; const d = doorIn(plan[1], +plan[2]); return { floors, base: BASE.home, storey: STOREY.home, draw: (B, f) => { const C = cellsAt(plan[1], f, inset).map((c) => ({ ...c, doors: !f && d && c.i === d.i && c.j === d.j ? [[d.f, 0, .15]] : [] })).sort((a, b) => (b.doors.length - a.doors.length) || 0); return build(B, C, type, BASE.home + f * STOREY.home + .012, f, seed, look, floors); } }; }
-  const probe = new Mesh(2); probe.rooms = []; try { model(probe, key); } catch (_) { return null; } const rec = probe.rooms.filter((r) => r.y < .02); if (!rec.length) return null; const floors = Math.max(...rec.map((r) => r.n)); rec.sort((a, b) => b.w * b.d - a.w * a.d); return { floors, main: rec[0], base: rec[0].base, storey: rec[0].st, draw: (B, f) => build(B, wingsAt(rec, f), type, rec[0].base + f * rec[0].st + .012, f, seed, look, floors) };
+  const probe = new Mesh(2); probe.rooms = []; try { model(probe, key); } catch (_) { return null; } const rec = probe.rooms.filter((r) => r.y < .02); if (!rec.length) return null; const floors = Math.max(...rec.map((r) => r.n)); rec.sort((a, b) => b.w * b.d - a.w * a.d); return { floors, names: type === "magetower" && floors > 4 ? FLOORS : undefined, main: rec[0], base: rec[0].base, storey: rec[0].st, draw: (B, f) => build(B, wingsAt(rec, f), type, rec[0].base + f * rec[0].st + .012, f, seed, look, floors) };
 }
 void D4; void fr;

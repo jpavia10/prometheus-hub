@@ -1,8 +1,8 @@
 {
- "built": "2026-12-23T20:06:06Z",
- "checked": "2026-12-24T07:23:07Z",
+ "built": "2026-12-24T10:35:32Z",
+ "checked": "2026-12-24T10:35:32Z",
  "version": 2,
- "today": "2026-12-23",
+ "today": "2026-12-24",
  "sources": {
   "queues": {
    "read": 41,
@@ -24,8 +24,8 @@
  },
  "totals": {
   "todo": 41,
-  "late": 19,
-  "due7": 17,
+  "late": 20,
+  "due7": 16,
   "delivered": 3,
   "queued": 17,
   "withdrawn": 174,
@@ -34,8 +34,8 @@
  "per": {
   "Gemini": {
    "todo": 15,
-   "late": 5,
-   "due7": 10,
+   "late": 6,
+   "due7": 9,
    "delivered": 0,
    "queued": 9,
    "done7": 2,
@@ -5060,7 +5060,7 @@
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_gemini.md"
    },
-   "late": false
+   "late": true
   },
   {
    "ai": "Gemini",

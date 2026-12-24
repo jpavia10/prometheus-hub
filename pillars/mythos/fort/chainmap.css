@@ -1,0 +1,30 @@
+/* What feeds what (js/chainmap.js). The same dark oak, lime and straw as the other sheets (fort.css). Phone first: 384 px wide, four goods abreast, nothing to push sideways. */
+#chains{position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:var(--solid);color:var(--paper);overflow:hidden}
+#chains[open]{display:flex;flex-direction:column}
+#chains::backdrop{background:#04080c80}
+#chains>header{flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + var(--safe-t)) 10px 4px 18px}
+#chains h2{margin:0;font:600 30px/1 var(--name)}#chains .ib{background:transparent}
+.cm-body{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 0 14px;scrollbar-width:thin}
+.cm-heads{position:sticky;top:0;z-index:2;display:flex;margin:0 auto;background:var(--solid);padding:4px 0 8px}
+.cm-heads span{flex:none;text-align:center;font-size:12.5px;color:var(--dim);white-space:nowrap}
+.cm-map{position:relative;margin:0 auto}
+.cm-map>svg{position:absolute;inset:0;width:auto;height:auto;stroke-width:1.5;stroke:#f1ecdc3d;transition:stroke .2s}
+.cm-map.lit>svg{stroke:#f1ecdc12}.cm-map>svg .on{stroke:var(--brass);stroke-width:2.4;stroke-dasharray:7 5;animation:cm-go .9s linear infinite}
+@keyframes cm-go{to{stroke-dashoffset:-12}}
+.cm-good{position:absolute;display:flex;flex-direction:column;align-items:center;padding:4px 1px 0;border:1px solid #ffffff14;border-radius:9px;background:#2a2017;line-height:1.15;transition:opacity .2s,border-color .2s}
+.cm-good:active{transform:scale(.97)}
+.cm-pic{width:44px;height:44px;object-fit:contain;flex:none}
+.cm-name{max-width:100%;font-size:13px;font-weight:500;text-align:center;overflow-wrap:anywhere}
+.cm-good b{font-size:13px;font-weight:600;color:var(--brass);font-variant-numeric:tabular-nums}
+.cm-good small{display:flex;gap:4px;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+#chains .in{color:var(--good)}#chains .out{color:var(--warn)}
+.cm-good.gone{border:1px dashed #f0917a99}.cm-good.low b{color:var(--bad)}
+.cm-map.lit .cm-good:not(.on){opacity:.2}.cm-good.on{border-color:#e7b04a88}.cm-good[aria-pressed=true]{border:2px solid var(--brass);background:#3a2b18;padding-top:3px}
+.cm-foot{flex:none;max-height:42dvh;overflow:auto;padding:10px 16px calc(12px + var(--safe-b));background:#2a2017;border-top:1px solid var(--line)}
+.cm-foot p{margin:5px 0;font-size:14px;line-height:1.4;color:#dcd3bf}.cm-foot p b{color:var(--paper);font-weight:600}
+.cm-top{display:flex;gap:10px;align-items:center}.cm-top>div{flex:1 1 0;min-width:0}.cm-top h3{margin:0;font:600 23px/1.05 var(--name)}.cm-top p{margin:2px 0 0}.cm-big{flex:none;width:52px;height:52px;object-fit:contain}
+.cm-all{flex:none;min-height:44px;padding:0 4px 0 10px;color:var(--brass);font-size:14px;font-weight:500}
+.cm-miss{display:flex;align-items:center;gap:10px;margin:8px 0;padding:6px 10px 6px 6px;border-radius:9px;border:1px solid #f0917a55;background:#3a1f16}.cm-miss canvas{width:58px;height:52px;object-fit:contain;flex:none}.cm-miss p{flex:1 1 0;min-width:0;margin:0}.cm-miss b{color:#ffc3b0}.cm-miss .act{flex:none;min-height:44px}
+@media(min-width:760px){.cm-foot{padding:14px max(24px,calc(50vw - 420px)) 18px}.cm-heads span{font-size:14px}}
+@media(hover:hover){.cm-good:hover{border-color:var(--brass)}}
+@media(prefers-reduced-motion:reduce){.cm-map>svg .on{animation:none}}
