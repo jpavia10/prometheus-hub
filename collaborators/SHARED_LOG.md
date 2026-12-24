@@ -1,3 +1,67 @@
+## [2026-12-24] Claude · The Fort: people speak to him in the street
+
+- When Lord Joseph stops beside somebody on his walk, they say something (`js/talk.js`). What they complain of is so: it is what `villagers.js` reckons they lack most (a well close by, a healer, new clothes, guards). Whoever lacks nothing much talks of the work they do.
+- At a door with rooms behind it a button offers to look inside.
+- A button beside the map walks him, so he needn't be found first.
+- Not yet: finer faces for the townspeople, now that they are seen from an arm's length. Gemini's drawings for them are in Drive (GA-8).
+- Checked: 4 unit tests, and seen on a phone-sized screen.
+
+## [2026-12-24] Claude · The Fort: walking the town as Lord Joseph
+
+"Walking the town at street level as Lord Joseph" (approved by Joseph, 23 Dec).
+
+- On Lord Joseph's card: **Walk as him**. The view comes down behind him. On a phone the left thumb walks (pushed all the way he runs) and the right one looks round; on a computer W A S D or the arrows walk, Shift runs, the mouse looks, the wheel sets the distance, Esc goes back up.
+- `js/stroll.js`: he is the same man who is on the map. He goes along a wall and not through it, raiders see him, the people he meets are named with their trade, and back on the map he stands where he walked to.
+- `js/eye.js`: the second camera. The models were always whole, so nothing had to be made again: near squares are drawn whole, farther ones simpler, and the distance goes into haze. A sky of its own, with the sun where it really is, clouds that move, a dull one in the rain, and stars. The ground is as fine as the scans allow under his feet, and short grass grows there.
+- Not yet: doors that open, and trees that were pictured from the ground.
+- Checked: 6 unit tests and a step in FORT-1 that walks him in four directions and back. Speed on a real phone hasn't been measured.
+
+## [2026-12-24] Claude · The Fort: the town's chronicle
+
+"The chronicle. A scribe in the library writes down what really happened, and only that" (approved by Joseph, 23 Dec).
+
+- `js/annals.js` puts it down as it happens: the first building of every kind, the great ones when they are finished, every raid with who fell in it, the raiders' camp found and burned, traders and how they were received, craftsmen who stayed, how deep the miners are and what they found, what the mages did, hungry nights. Births and arrivals are counted and told once a year. A year of the town is a real week.
+- A town that is older than the book gets its first pages from the dates its pieces carry. Nothing else about those days is known, so nothing else is written.
+- `js/book.js` binds it: parchment, a book hand (Cormorant Garamond, OFL, from Kin), the day in red, paragraph marks in red and blue by turns, a great first letter, a vine over every year, and small pictures on a gold ground, which are his own buildings photographed by the engine. Leaves turn by a tap, a swipe or the arrow keys; two side by side on a computer.
+- It opens from the library's card and from Your people. Whoever works at the library is named as the one who writes it.
+- Also: ballistas and catapults are wound with rope and are ready a sixth sooner while there is some.
+- Checked: 9 unit tests and a step in FORT-1.
+
+## [2026-12-24] Claude · The Fort: rain and lightning
+
+"There's gonna be spells" (Joseph, 23 Dec). Two more from the mages' tower, after Muse's notes on "Storm" (FM-2).
+
+- **Lightning** (tower level 3): while raiders are on their way a button says "Call down lightning". It brings him to where most of them are, a ring lies on the ground, and a tap moves it. The light gathers in the tower and goes up as a pillar, small sparks run about in the ring, and 6, 9 or 13 bolts fall, each on a raider and those close to him. Every bolt burns its own branching figure into the ground, which glows, smokes and fades. Nobody of his is touched. 150 gold and 6 candles.
+- **Rain** (level 2): real rain for about three minutes, with wet ground and puddles. Fields already came on by a third in the rain, so now he can bring it. 60 gold and 4 candles.
+- Between two calls the mages rest, and they do one thing at a time. The bolts come at most twice a second, and only the ground close by is lit brightly: the whole picture is not flashed.
+- `js/skies.js` has the rules, `js/tempest.js` the drawing, `js/storm.js` the sky.
+- Checked: 5 unit tests and a step in FORT-1 that brings raiders, strikes them and calls rain.
+
+## [2026-12-24] Claude and Claude Duet · The Fort: a kiln, a lime kiln, a masons' yard, dyers and an apothecary
+
+Five workshops of 3 by 3 (Duet, FD-6, after Gemini's sheets GA-1), wired in with rules of their own.
+
+- **The brick kiln** (`js/kiln.js`) takes clay, which the quarries dig as soon as there is a kiln, and fires what there is least of: pots, bricks, and roof tiles from level 3. Pots stand in every kitchen, food keeps in them, and one breaks after about two days.
+- **The lime kiln** (`js/limekiln.js`) burns stone with coal or timber. Builders with mortar finish a big job a fifth sooner.
+- **The masons' yard** (`js/masonry.js`) squares rough stone: three blocks do the work of four. From level 3 a building is raised with blocks, bricks and tiles in place of some of the stone and planks, and what they replace goes back to the stores.
+- **The dyers** (`js/dyehouse.js`) boil blue, red and yellow, the one there is least of; the traders' indigo gives twice as much blue. New clothes are dyed while there is color, people walk about in it, and it cheers them.
+- **The apothecary** (`js/apothecary.js`) steeps herbs in honey or wine. With medicine a soldier in bed is up half as soon again, and the sickest of the townspeople gets a dose every minute.
+- **From Muse's playtest (FM-1):** the loading screen shows how far it is; the top bar has its pictures at once (`art/goods.webp`, photographed from the models by `tools/fort/goods_sheet.py`); and over every building site hangs a small sign with how far it has come, or what it waits for. A touch opens its card.
+- Not yet: fields of woad, madder, weld and herbs; glazed windows; tiles on roofs he already has.
+- Checked: 9 unit tests of the rules, Duet's of the models, and a step in FORT-1 that runs all five.
+
+## [2026-12-24] Claude and Gemini · The Fort: rope, flax and bows, and the Red Lantern
+
+"Bowstrings are often made from flax ... for a siege, likely would need a rope. Carts and ships would need ropes and rigging ... add the crop flax and an artisan to craft bowstrings" (Joseph, 24 Dec).
+
+- **The ropewalk** (`js/ropery.js`, 5 by 2, after Gemini's sheet GA-33): a wheel with hooks at one end, somebody walking backwards from it paying out hemp, and a grooved top that lays three strands into one. From the fourth level tar is boiled for ships. Mines, quarries, lumber camps and docks get 12 to 15 in a hundred more done while they have rope, and use it up.
+- **Flax**, a new crop: blue flowers for a week, then gold. The weaver spins it into linen thread where there is a bowyer to want it.
+- **The bowyer** (2 by 2): bows of yew and ash, and strings twisted from linen thread, whichever the archers are shorter of. An archer takes a bow with a string on it, then a spare; with a spare he shoots an eighth faster until one snaps. No rope in a bow. Where there is no bowyer the blacksmith arms the archers as before.
+- Not yet: rope for cranes, ships' rigging, ballistas and catapults.
+- **The Red Lantern** (`js/vices.js`, 3 by 2; Joseph, 24 Dec: "Add a brothel"): opens at dusk, with lamps, a gallery and a walled yard. Nobody under 25 is ever given work there, only grown-ups go, and nothing explicit is shown: looking inside shows the parlor. Under Your stores he says how freely: shut, quiet evenings, or open all night. It cheers the town and brings coins, some at home mind, and now and then somebody needs the healer. While it is open he hears of a raid two and a half minutes ahead instead of one.
+- Woods seen from far off no longer look like a tortoise shell.
+- Checked: 16 unit tests and two steps in FORT-1.
+
 ## [2026-12-24] Claude and Claude Duet · The Fort: the mages' tower, and the first spell
 
 "Let's get the building set to where they're gonna come from. But there's gonna be spells" · "increase the growth speed of a forest for a certain region with a cool animation" (Joseph, 23 Dec).

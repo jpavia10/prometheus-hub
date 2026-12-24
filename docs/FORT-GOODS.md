@@ -7,7 +7,7 @@ Agreed with Joseph on 23 December 2026, 17:59 to 18:08. "Make sure everything yo
 **The standard for every building** (Joseph, 23 Dec, on a chimney and a thatched ridge with no texture): "Stuff like that is unacceptable, especially when the roof has that much detail on it." No bare face on anything. `tools/fort/bare.mjs` lists them; the unit test keeps the list empty.
 
 ## Built so far (kept up to date with each release)
-Timber, beams and planks, with real trees, a sawmill and foresters. Hemp, cloth, clothes, smokeleaf. Grain, flour, bread. Beer, cider, mead, grapes, wine. Ore, charcoal, iron, tools, weapons, horseshoes, armor, and a master smith. Ham, lard, eggs, feathers, wool, hides, leather, boots, saddles, candles and arrows. Coal, silver and salt from deep in a mine. Every one of them is made by people he can watch, is counted, and is used by somebody. Three traders come with ten goods that cannot be made here, and a caravanserai hosts them. A mages' tower, whose mages can wake a felled wood. Lord Joseph lives in the town, and the game opens on him. Roofs lift off, and there are rooms with people in them.
+Timber, beams and planks, with real trees, a sawmill and foresters. Hemp, cloth, clothes, smokeleaf. Grain, flour, bread. Beer, cider, mead, grapes, wine. Ore, charcoal, iron, tools, weapons, horseshoes, armor, and a master smith. Ham, lard, eggs, feathers, wool, hides, leather, boots, saddles, candles and arrows. Coal, silver and salt from deep in a mine. Every one of them is made by people he can watch, is counted, and is used by somebody. Three traders come with ten goods that cannot be made here, and a caravanserai hosts them. A mages' tower, whose mages can wake a felled wood, call rain, and strike raiders with lightning. Rope, flax, linen thread, bows and bowstrings. Clay, pots, bricks, roof tiles, lime, squared blocks, three dyes and medicine. Lord Joseph lives in the town, and the game opens on him. Roofs lift off, and there are rooms with people in them.
 
 ## Goods
 
@@ -32,7 +32,7 @@ Pigs: modeled, never placed. They eat scraps and acorns and give ham, bacon, lar
 **The blacksmith** is a trade of its own ("we definitely need a blacksmith, like a deep"): smelting ore, forging bars, then a bench each for tools, weapons, armor and horseshoes. A master smith is one of the named people; he gets better with the years and his best pieces carry his name.
 
 ## Rope, flax and bows (Joseph, 24 Dec, 00:26)
-"Bowstrings are often made from flax. I think I'd prefer that route over rope for a bow. However, for a siege, likely would need a rope. Carts and ships would need ropes and rigging ... Mines and quarries, yes. Definitely add it, but it looks like now we need to add the crop flax and an artisan to craft bowstrings." Not built yet; after the traders.
+"Bowstrings are often made from flax. I think I'd prefer that route over rope for a bow. However, for a siege, likely would need a rope. Carts and ships would need ropes and rigging ... Mines and quarries, yes. Definitely add it, but it looks like now we need to add the crop flax and an artisan to craft bowstrings." **Built 24 Dec 2026** (`js/ropery.js`), but for the rope of cranes, ships and siege engines.
 - **Ropewalk**, 5 by 2, a trade of its own: hemp into rope. Used by cranes on the larger building levels, the mine's winch, the quarry's sledges, carts, ships' rigging, ballistas and catapults. So hemp must be shared between clothes and rope.
 - **Flax** is a crop: blue flowers, pulled up by the roots, soaked, then spun at the weaver into linen thread.
 - **Bowyer**, 2 by 2: bows from yew and ash, and an artisan who twists linen thread into bowstrings and waxes them. No rope in a bow. Drawings: Gemini's list, GA-33.
@@ -52,7 +52,7 @@ Each lifts the mood at a price. A few people get hooked, and that is part of who
 | Kola nut | from the South: wakes people up, work goes faster | they sleep badly |
 | Coffee, tobacco | much later in Europe: rare goods from far away | |
 
-**The Red Lantern**, 3 by 2, opens at dusk. Only grown-ups work there or go in, nobody works there against their will, and the woman who keeps it knows everybody's secrets, so she hears of trouble early. Looking inside shows the parlor; the doors upstairs stay closed. Nothing explicit is ever shown. Drawings: Gemini's list, GA-66.
+**The Red Lantern**, 3 by 2, opens at dusk. Only grown-ups work there or go in, nobody works there against their will, and the woman who keeps it knows everybody's secrets, so she hears of trouble early. Looking inside shows the parlor; the doors upstairs stay closed. Nothing explicit is ever shown. Drawings: Gemini's list, GA-66. **Built 24 Dec 2026** (`js/vices.js`), before the drawings came.
 
 ## Traders
 "One that comes from the east ... another one that comes from the south, and another one that comes from like the northwest. Like one can be like a Viking vibe, one can be like a African vibe." They really arrive, set up in the town for a while, and leave. Each buys what his own country lacks.
@@ -68,7 +68,7 @@ Each lifts the mood at a price. A few people get hooked, and that is part of who
 
 ## Added by Claude at Joseph's invitation (18:12: "I actually like it when you add these"; 18:13: "Everything you said in the last 2 prompts have been approved")
 - **Generations.** A game year is a real week. A child learns a parent's trade and takes it over; the old die and are buried, and their families remember them.
-- **The chronicle.** A scribe in the library writes down what really happened, and only that: storms, caravans lost, who fell and who was saved, who came to stay.
+- **The chronicle.** A scribe in the library writes down what really happened, and only that: storms, caravans lost, who fell and who was saved, who came to stay. **Built 24 Dec 2026** (`js/annals.js`, `js/book.js`): a parchment book, opened from the library or from his people, illustrated with his own buildings on gold.
 
 Put last by Joseph, 18:13 ("put the holiday stuff on the back end, because I'd rather build a strong foundation and adapt first instead of having to redo things that we change"): **Christmas in the Fort**, on the real date every year: a Yule fire on the square, greenery and candles on the doors, one long table, singing after dark.
 
@@ -77,7 +77,7 @@ Put last by Joseph, 18:13 ("put the holiday stuff on the back end, because I'd r
 - **His court.** Now and then somebody brings him a quarrel or a wish; he decides, and it is remembered. The steward settles it when he is away, so it is never a chore.
 - **The mine goes down.** Tunnels to look into, deeper as they dig; one day something old.
 - **A bandit chief with a name** who remembers him, comes back smarter, or offers to ride for him.
-- **Walking the town** at street level as Lord Joseph.
+- **Walking the town** at street level as Lord Joseph. **Built 24 Dec 2026** (`js/stroll.js`, `js/eye.js`): from his card, "Walk as him"; the left thumb walks, the right one looks round; W A S D and the mouse on a computer.
 - **Fire** and the bucket line: only while he is there; slate makes it rare.
 
 ## Forestry, from the tree up (Joseph, 18:15)
@@ -100,6 +100,8 @@ This is the first chain built: the mine, the forge and every building lean on it
 ## Mages, and Joseph's spells
 "At some point we're gonna add like mages ... At least let's get the building set to where they're gonna come from. But there's gonna be spells" (18:17). A **mages' tower**: a library, a practice court, stranger with each level; they are trained there as soldiers are at the barracks. Today the only magic is the healers' four arts (`arts.js`).
 1. **Forest growth** (Joseph, 18:18): "increase the growth speed of a forest for a certain region with a cool animation." Light sinks into the ground, then roots, saplings and full trees rise in a ring that spreads. Dear, so foresters still matter. "It doesn't have to be built right now." **Built 24 Dec 2026** with roots of light (`js/spells.js`, `js/quicken.js`): 5 gold a tree, a candle for every five.
+2. **Lightning** (Claude, 24 Dec 2026, after Muse's notes on "Storm", FM-2: aimed, instant, readable on a phone). From tower level 3. A ring on the ground, a pillar of light from the tower, and 6, 9 or 13 bolts that find raiders. 150 gold and 6 candles; then the mages rest. While raiders are coming a button offers it. **Built** (`js/skies.js`, `js/tempest.js`).
+3. **Rain** (Claude, the same day). From level 2. It rains for about three minutes, with puddles, and fields come on by a third. 60 gold and 4 candles. **Built.**
 
 ## Water: leave it alone (Joseph, 18:19)
 "I want to make sure you don't go into that water and waterfall too much, because you might fuck up the game like you did last time. You need to do it yourself, not take inspiration from that random thing." So: the sea, the rivers and the falls stay as they are. Nothing from the water and waterfall reels filed in Drive `Sebastian/` is used. If the water is ever improved it is Claude's own work, and he sees a picture before it goes in.
