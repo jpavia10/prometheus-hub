@@ -17,12 +17,12 @@ export const counted = (blocks) => { const o = {}; for (const b of blocks) o[b.t
 /* this time's load: near what is due, never the same twice, in whole pieces, cart by cart, the heavy things together */
 export function load(due, k) { const carts = []; let c = null, room = 0; for (const g of GOODS) { let n = Math.round((due[g] || 0) * (.85 + .3 * h1(k * 7.3 + g.length * 3.1)) / 10) * 10; while (n > 0) { if (room < 10) { carts.push(c = {}); room = HOLD; } const m = Math.min(n, room); c[g] = (c[g] || 0) + m; room -= m; n -= m; } } return carts; }
 export class Journeys {
-  /* towns: [{ owner, name, due, far }], far: tiles from their gate to the end of the road at his land. land(goods, cart): a cart is unloaded there. save: what save() gave back */
+  /* towns: [{ owner, name, due, far }], far: tiles from their gate to the end of the road at his land; more: how much more they send than what stands there would (ventures.js). land(goods, cart): a cart is unloaded there. save: what save() gave back */
   constructor(towns, save, now = Date.now(), land = () => {}) {
     this.towns = towns.filter((t) => sum(t.due) >= 10); this.land = land; this.runs = {}; this.news = []; const S = save && typeof save === "object" ? save : {};
     this.towns.forEach((t, i) => { const q = S[t.owner], ok = Array.isArray(q) && Number.isFinite(q[0]) && Number.isInteger(q[1]) && Array.isArray(q[3]) && Math.abs(q[0] - now) < 9e10; /* the first ones are already on the road when he first looks: one is nearly there */ this.runs[t.owner] = ok ? { at: q[0], k: q[1], off: q[2] | 0, carts: q[3].map((c) => Object.fromEntries(GOODS.filter((g) => +c[g] > 0).map((g) => [g, +c[g]]))) } : this.next(t, now + [7 * 60e3, 5.2 * 3600e3, 12.4 * 3600e3, 16 * 3600e3, 19 * 3600e3][i % 5], 1); }); this.tick(now, true);
   }
-  next(t, at, k) { return { at, k, off: 0, carts: load(t.due, k + t.owner.length * 31) }; }
+  next(t, at, k) { return { at, k, off: 0, carts: load(t.more > 1 ? Object.fromEntries(Object.entries(t.due).map(([g, n]) => [g, n * t.more])) : t.due, k + t.owner.length * 31) }; }
   /* the clock goes on: whatever has arrived is unloaded, and the next one is on its way. away: he wasn't there to see it. More than three of one town's that he missed were sent home again */
   tick(now = Date.now(), away = false) {
     for (const t of this.towns) { let r = this.runs[t.owner], guard = 0; for (;;) {

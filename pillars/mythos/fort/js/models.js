@@ -1,7 +1,7 @@
 /* What every piece looks like, at every level. Each model is a function (B, l): B is the kit in build.js, l the level 1..5.
    A level changes what a building IS (material, wings, roof, ornament), never only its height.
    Fronts face +z. Keep roofs inside about 0.96 of a tile so neighbours never touch. */
-import { MAT as M, tone, mix } from "./build.js"; import { HALF } from "./walls.js";
+import { HIDEOUT } from "./hideout.js"; import { MAT as M, tone, mix } from "./build.js"; import { HALF } from "./walls.js";
 import { WALL_H } from "./pieces.js"; import { BIG } from "./big.js";
 const PI = Math.PI, GOLD = "#e0b54a", IRON = "#4c4744", COPPER = "#5f9f8c", BRONZE = "#b98a4a";
 const STONE = "#b3a895", ASH = "#cfc3aa", DARKST = "#8d8576", WOOD = "#8a6442", DARKW = "#5b412b", PLAST = "#e6d9bd", HAYC = "#d9b65c";
@@ -172,6 +172,7 @@ function doorway(B, l, foot) {
   if (foot) { B.box(0, -.30, .10, w + .17, .272, .09, { ...S, c: tone(S.c, .84) }); B.mid(() => { B.box(r + .085, h * .98, .028, .026, .036, .026, { m: M.GLOW, c: "#ffcf7a", ao: 1 }); B.box(r + .085, h * .98 + .036, .028, .038, .010, .038, { m: M.METAL, c: "#38332f", ao: 1, bottom: 1 }); B.box(r + .085, h * .98 + .044, .012, .006, .006, .040, { m: M.METAL, c: "#38332f", ao: 1 }); }); B.light(r + .06, h, .12, 1.8, .6); }
 }
 export const PARTS = {
+  /* the raiders' camp */ ...HIDEOUT,
   /* one wall tile: a walk on top, and a face for every side that has no wall beside it. The instance height is the wall's own. */
   wallTop(B) { B.poly([[-.5, 0, .5], [.5, 0, .5], [.5, 0, -.5], [-.5, 0, -.5]], { m: M.FLAG, c: "#b9ae99", uv: [[0, 0], [1, 0], [1, 1], [0, 1]], st: [1, 1, 1, 1], ao: .96 }); },
   /* one face of a block of wall. v 1: with its battlement; v 2: the bare face, where a run of wall or a stair arrives */

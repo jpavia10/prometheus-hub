@@ -1,3 +1,24 @@
+## [2026-12-23] Claude · The Fort: the raiders' camp, and an order to attack
+
+Raiders came from nowhere and what they took was gone. Now they come from somewhere (`js/lair.js`).
+
+- After the first raid scouts find their camp, out on open ground beyond his town: hide tents, sharpened stakes, a fire with them round it, the ram's skull they fight under. It is on the small map and in Towns.
+- Raids set out from it, and **what raiders and bandits carry off lies there in a heap**, the same stacks as at home.
+- Its card says who is there, what they took and how a fight would go. "Attack with everyone", or he picks who goes and taps the camp. When it falls all of it is his, with their own gold and iron; his people go and fetch it; no raids for 45 minutes of play and quieter roads. In time another band sets up elsewhere.
+- They only defend it, and nothing happens to it while he is away.
+- **Attack** is a new order in Army: everyone goes at the pace of the slowest and fights whoever they meet, then goes on. An ordinary order is still not turned aside, so he can pull them out.
+
+## [2026-12-23] Claude · The Fort: his own caravans, bandits, and guards worth sending
+
+"[Escorts] aren't mandatory, but if you're sending out 10,000 gold, maybe you'll want to add them, because something could happen. But generally speaking, I'm sending 100 wood, low risk ... But there needs to be some sort of incentive" (Joseph, 23 Dec).
+
+- **Send a caravan** (Towns, or a market's card): sell what he has, buy what a town makes, or give gold so the town grows and its tribute with it for good (500 gold a quarter more, 10,000 a little over twice). A town pays most for what it lacks, less after it has had a lot. As many carts as he has at home: one, and one more for each level of warehouse; a cart takes 160 of anything, or 2,000 gold in coffers.
+- **It is really loaded.** His carriers bring it from the stores to the end of his road; the guards walk there; then it goes the real road in real time, trades at their gates and comes home, whether he is there or not.
+- **Danger** follows what the load is worth and falls with who guards it, and he is told both before he sends it. 100 wood is beneath a bandit's notice. Nobody has to be sent.
+- **What guards are good for:** they put bandits off, and when they beat them they bring back the bandits' iron and gold, gain a rank, and the road is quiet for two days, for which its town adds a tenth to its tribute. A mender along halves the wounds. Unguarded, a third is taken, never all. Nobody dies on the road.
+- **Ranks** (`js/veterans.js`): Seasoned, Veteran, Champion, by 10, 22 and 40 percent. Raiders beaten at home count too.
+- It can be followed all the way, and a fight is there to be watched. "Raiders" off means no bandits either.
+
 ## [2026-12-23] Claude · The Fort: rain, a town in the puddles, and a film of it
 
 "better lighting, lights reflected in puddles, weather" (Joseph, 22 Dec) · "I want you to build me something that's jaw-dropping" (23 Dec).

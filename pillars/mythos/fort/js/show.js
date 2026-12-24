@@ -10,11 +10,11 @@ export function sights(town, n = 5) { const o = []; for (const b of town) { cons
 export function script(home, others = [], w = 384, h = 832) {
   const S = [], tall = h > w, wide = Math.min(w, h), at = (p, zf, k = 1) => clamp(wide / ((p.r + zf) * 1.5) * k, 14, 95), own = sights(home.town), rich = own.length >= 4, L = [...own.map((s) => ({ ...s, of: home }))]; if (!rich) for (const o of others) for (const s of sights(o.town, 3)) if (L.length < 6) L.push({ ...s, of: o }); const C = rich || !L.length ? home.heart : [L[0].x, L[0].y], pick = (i) => L[i % Math.max(1, L.length)] || { x: C[0], y: C[1], r: 4, of: home }, say = (p) => (p.of === home ? "" : p.of.name);
   const low = tall ? .10 : .04; const shot = (t, p, z0, z1, y0, y1, h0, h1, o = {}) => S.push({ t, a: { x: p.x + (o.dx || 0), y: p.y + (o.dy || 0), z: z0, yaw: Q + y0 }, b: { x: p.x, y: p.y, z: z1, yaw: Q + y1 }, h0, h1, low, ...o });
-  const H = { x: C[0], y: C[1], r: 9, of: home }; shot(10, H, 9, at(H, 8), -.34, .06, 16.9, 17.8, { title: home.name, dx: 26, dy: 10 });
+  const H = { x: C[0], y: C[1], r: 9, of: home }; shot(10, H, 9, at(H, 8), -.34, .06, 16.9, 17.8, { title: own.length ? home.name : "The League", dx: 26, dy: 10 });
   shot(9, pick(0), at(pick(0), 3, .72), at(pick(0), 2.2), .30, -.12, 17.8, 18.5, { line: say(pick(0)) }); shot(8, pick(1), at(pick(1), 2), at(pick(1), 3, .9), -.24, .16, 18.5, 19.3, { line: say(pick(1)), dx: -1.5 });
   shot(9, pick(2), at(pick(2), 4, .75), at(pick(2), 2.6), .10, .46, 19.5, 20.6, { line: say(pick(2)) }); shot(8, pick(3), at(pick(3), 2.4), at(pick(3), 3.2, .86), -.36, -.02, 20.8, 21.4, { line: say(pick(3)), wx: "rain" });
   shot(12, pick(0), at(pick(0), 6, .8), at(pick(0), 3.2), -.10, .30, 21.4, 22, { wx: "storm", rush: 9 }); shot(10, pick(1), at(pick(1), 3.4, .85), at(pick(1), 2.2), .36, -.04, 22, 22.4, { wx: "storm" });
-  shot(10, pick(4), at(pick(4), 3), at(pick(4), 4.6, .8), .16, -.28, 6.3, 7.3, { wx: "dry", rush: 5 }); shot(13, H, at(H, 7), 7.5, -.06, .42, 7.4, 9.3, { wx: "dry", end: 1 }); return S;
+  shot(10, pick(4), at(pick(4), 3), at(pick(4), 4.6, .8), .16, -.28, 6.3, 7.3, { wx: "dry", rush: 5 }); shot(13, H, at(H, 7), 7.5, -.06, .42, 7.4, 9.3, { wx: "dry", end: 1, /* nothing of his is in it yet */ ...(own.length ? {} : { title: "The League" }) }); return S;
 }
 export class Show {
   /* o: { S, el, root, hold(on): stop or give back the page's own clock and hands, done(), by: who made it } */
