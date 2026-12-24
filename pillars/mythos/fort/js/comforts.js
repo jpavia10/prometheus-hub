@@ -24,9 +24,13 @@ export class Comforts {
   joy() { if (!this.known && this.lit < .5 && this.merry < .5) return 0; const s = this.share(); return (this.known ? s * 4 - (this.R.cold ? (1 - s) * 5 : 0) : 0) - (this.lit > .5 && this.morning() ? [0, 2, 6][this.smoke] : 0) - (this.merry > .5 && this.morning() ? [0, 1.5, 7][this.drink] : 0); }
   /* is this one dressed in new cloth; does this one smoke. The same people every time */
   wears(p) { const V = this.R.people; if (!V || !this.dressed) return false; if (this.rankOf !== V.stamp) { this.rankOf = V.stamp; this.rank = new Map(V.L.map((q, i) => [q.id, i])); } return (this.rank.get(p.id) ?? 1e9) < this.dressed; }
+<<<<<<< HEAD
   smokes(p) { return this.lit > .5 && this.R.people.age(p) >= 16 && (p.id * 37 + p.q * 11) % 100 < PIPE[this.smoke] * 100; }
-  drinks(p) { return this.merry > .5 && this.R.people.age(p) >= 16 && (p.id * 53 + p.q * 17) % 100 < CUP[this.drink] * 100; }
+  drinks(p) { const V = this.R.people; return !!V && this.merry > .5 && V.age(p) >= 16 && (p.id * 53 + p.q * 17) % 100 < CUP[this.drink] * 100; }
   /* and who has had too much tonight: only when he lets them drink as they like */ tipsy(p) { const h = this.R.hour; return this.drink === 2 && (h >= 20 || h < 3) && this.drinks(p) && (p.id * 29 + p.q * 7) % 100 < 38; }
+=======
+  /* (the people are still being called to mind when a saved town opens: R.people comes a moment later) */ smokes(p) { const V = this.R.people; return !!V && this.lit > .5 && V.age(p) >= 16 && (p.id * 37 + p.q * 11) % 100 < PIPE[this.smoke] * 100; }
+>>>>>>> claude/fort-hemp
   /* for the list of what somebody needs (villagers.js) */
   needs(p) { const L = [], w = this.wears(p); if (this.known) L.push({ k: "Clothes", w: this.R.cold ? 1.3 : .8, v: w ? 1 : this.R.cold ? 0 : .5, t: w ? "Wears good new cloth." : this.R.cold ? "Cold, in worn-out clothes." : "Wears old clothes, patched and patched again.", d: "Hemp, a weaver and a tailor make new ones." }); if (this.smokes(p)) L.push({ k: "Pipe", w: .7, v: 1, t: this.smoke === 2 ? "A pipe of smokeleaf every evening. Mornings come slowly." : "A pipe of smokeleaf now and then.", d: "" }); if (this.drinks(p)) { const n = this.choice(); L.push({ k: "Tavern", w: .8, v: 1, t: `${n > 1 ? "Good company at the tavern, and a choice of what to drink." : "A mug at the tavern of an evening."}${this.drink === 2 && (p.id * 29 + p.q * 7) % 100 < 38 ? " Often one too many." : ""}`, d: "" }); } return L; }
   say() { const n = this.heads(), m = this.grown(); return { clothes: `${this.dressed} of ${n} people wear new clothes.`, smoke: this.lit > .5 ? `About ${Math.round(m * PIPE[this.smoke])} of them smoke of an evening.` : this.smoke ? "There is no leaf to smoke." : "Nobody smokes; you don't allow it." }; }
