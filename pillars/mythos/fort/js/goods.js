@@ -10,6 +10,12 @@ export const WARE = {
   cloth: { call: "cloth", from: "Woven from hemp.", to: "The tailor makes clothes of it." },
   clothes: { call: "clothes", from: "Sewn from cloth.", to: "Your people wear them. In winter they are cold without." },
   leaf: { call: "smokeleaf", from: "Hemp tops, dried in a curing barn.", to: "Smoked of an evening. You say how freely." },
+  flour: { call: "flour", from: "Ground at a mill.", to: "The baker's. A sack of flour feeds more people than a sack of grain." },
+  grapes: { call: "grapes", from: "Picked in a vineyard.", to: "Pressed for wine at the press house." },
+  beer: { call: "beer", from: "Brewed from barley.", to: "Drunk at the tavern of an evening." },
+  cider: { call: "cider", from: "Brewed from apples.", to: "Drunk at the tavern of an evening." },
+  mead: { call: "mead", from: "Brewed from honey.", to: "Drunk at the tavern of an evening." },
+  wine: { call: "wine", from: "Pressed from grapes.", to: "Drunk at the tavern, and poured for guests." },
 };
 export const WARES = Object.keys(WARE), ALL = [...GOODS, ...WARES]; for (const g of WARES) CALL[g] = WARE[g].call;
 /* the order things are used in on a site, and so the order they are brought */
@@ -38,12 +44,12 @@ export function lie(g, k) {
   if (g === "planks") { const [c, h] = row(k, 2); return [.335 + c * .078, .15, h * .019, 1]; }
   if (g === "iron") { const [c, h] = row(k, 6); return [-.44 + c * .04, .33, h * .021, 1]; }
   if (g === "gold") { const [c, h] = row(k, 4); return [-.16 + c * .058, .42, h * .045, 0]; }
-  const [c, h] = row(k, 5), w = WARES.indexOf(g); return w < 0 ? [.10 + c * .075, .42, h * .05, 0] : [-.45 + c * .082, .56 + w * .13, h * .042, 1];
+  const [c, h] = row(k, 5), w = WARES.indexOf(g); return w < 0 ? [.10 + c * .075, .42, h * .05, 0] : [-.45 + (w % 2) * .46 + c * .082, .56 + (w >> 1) * .13, h * .042, 1];
 }
 /* a cart's load, layer on layer: a list of [good, x, z, h] */
 export function aboard(load) { const o = []; let h = .106; for (const g of USE) { if (g === "gold" && load.gold > 160) { /* a lot of gold goes in coffers, a hundred in each */ const m = Math.ceil(load.gold / 100 - .05); for (let k = 0; k < m; k++) o.push(["coffer", ((k % 6) % 2 - .5) * .082, -.135 + Math.floor((k % 6) / 2) * .135, h + Math.floor(k / 6) * .062]); h += Math.ceil(m / 6) * .062; continue; } const n = Math.ceil((load[g] || 0) / PIECE - .05); if (!n) continue; const long = g === "logs" || g === "beams" || g === "planks", per = g === "logs" ? 4 : g === "beams" ? 6 : g === "planks" ? 2 : g === "stone" ? 10 : 12, t = { logs: .037, beams: .029, planks: .019, stone: .047, iron: .021, gold: .045, food: .05 }[g] || .042; for (let k = 0; k < n; k++) { const c = k % per, l = Math.floor(k / per); long ? o.push([g, (c - (per - 1) / 2) * (g === "logs" ? .043 : g === "beams" ? .031 : .078), 0, h + l * t]) : o.push([g, -.066 + (c % (g === "stone" ? 2 : 3)) * (g === "stone" ? .10 : .062), -.17 + Math.floor(c / (g === "stone" ? 2 : 3)) * .085, h + l * t]); } h += Math.ceil(n / per) * t; } return o; }
 /* what a man has on his shoulder or in his arms */
-export const ARMS = { logs: "carrylog", beams: "carrybeam", planks: "carryplank", stone: "carrystone", iron: "carryiron", food: "carrysack", gold: "carrysack", hemp: "carryhemp", tops: "baskethemp", cloth: "carrycloth", clothes: "carrycloth", leaf: "baskethemp" };
+export const ARMS = { logs: "carrylog", beams: "carrybeam", planks: "carryplank", stone: "carrystone", iron: "carryiron", food: "carrysack", gold: "carrysack", hemp: "carryhemp", tops: "baskethemp", cloth: "carrycloth", clothes: "carrycloth", leaf: "baskethemp", flour: "carrysack", grapes: "basketgrape", beer: "carrykeg", cider: "carrykeg", mead: "carrykeg", wine: "carrykeg", grain: "carrysack", barley: "carrysack", fruit: "carrybasket", honey: "carrykeg" };
 /* a store shows what it holds: stacks of ten pieces, a hundred to a stack, and the odd ones singly. Along a front of w tiles, d deep: [[good, stack or single, u, o, h]] */
 export function stocked(have, w = 2.7, d = .46) {
   const o = [], wide = { logs: .19, beams: .17, planks: .17, stone: .20, iron: .15 }, high = { logs: .15, beams: .058, planks: .095, stone: .10, iron: .045 }, L = []; for (const g of WARES) { wide[g] = .17; high[g] = .20; } for (const g of ["logs", "beams", "planks", "stone", "iron", ...WARES]) { const n = Math.floor((have[g] || 0) / (PIECE * 10) + .02), odd = Math.floor(((have[g] || 0) - n * PIECE * 10) / PIECE); if (n || odd) L.push({ g, n, odd }); }

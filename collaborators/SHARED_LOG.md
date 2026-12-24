@@ -1,3 +1,13 @@
+## [2026-12-23] Claude · The Fort: bread, beer, cider, mead and wine
+
+"We also need wine and other vices." (Joseph, 23 Dec), and the goods agreed that evening (`docs/FORT-GOODS.md`).
+
+- **Bread is made now.** A mill fetches wheat, rye or oats and grinds flour; a baker bakes it, and a sack of flour feeds more people than the grain did. A baker with no mill in town grinds by hand, for less. A mill with no baker helps the fields as it always has. The oven has a proper brick mouth.
+- **The brewery** makes beer of barley, cider of apples and mead of honey, whichever there is least of. The **press house** (new, 3 by 2) makes wine: vineyards give grapes as well as their gold, two people tread them in a vat, a beam presses the skins, and the wine lies in great casks.
+- **The tavern** fills in the evening, mugs in hand, at the tables in front. He sets how freely it pours: nobody, an evening mug, as they like. They pay for it and are happier; as they like means some weave their way home and the morning goes slowly.
+- A workshop can now have more than one way to do its work, and use grain, barley, apples or honey out of the larder (`js/trades.js`). `js/cellar.js` holds the press house, the casks and who is seen.
+- Checked: 9 unit tests of the rules; FORT-1 grinds, bakes, brews, presses and changes the setting.
+
 ## [2026-12-23] Claude · The Fort: hemp, cloth, clothes and smokeleaf
 
 "I would like to have a hemp aspect with detailed hemp crops that basically look like weed. And I want it to be able to make like tunics and stuff like that, like clothes, and then also like in RimWorld they call it smoke leaf, and you can just smoke it." (Joseph, 23 Dec).

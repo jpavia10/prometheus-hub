@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): mills grind and bakers bake, a brewery and a press house make four drinks, and he sets how freely the tavern pours. The rules are unit-tested and it is played through in the browser proof; the amounts are guesses until he has lived with them.
+
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): hemp can be sown, and is woven, sewn and worn, or dried and smoked, each step by people he can watch. The rules are unit-tested and it is played through in the browser proof; how much cloth a town really goes through is a guess.
 
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): timber comes from real trees that are felled and hauled home by oxen, a sawmill turns it into beams and planks in front of him, and a forester plants the woods again. The rules are unit-tested and it is played through in the browser proof; whether the woods run out too fast or too slowly over real days is a guess.
