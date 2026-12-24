@@ -1,6 +1,6 @@
 /* Things to set out about the town because they look well there (Joseph, 22 Dec 2026: decorations; "braziers, plants, props"). One tile each, and three larger ones: a pergola and a rider two by two, a rose garden
    three by three. big_ is the larger ones' name in the drawing (pieces.js, FOOT). */
-import { MAT as M, tone } from "./build.js"; import { barrel, crate, sack, lamp, bush, bed, dummy, rack, logs } from "./big.js";
+import { MAT as M, tone } from "./build.js"; import { BIG, barrel, crate, sack, lamp, bush, bed, dummy, rack, logs } from "./big.js";
 const PI = Math.PI, TAU = PI * 2, IRON = "#4c4744", BRONZE = "#b98a4a", WOOD = "#8a6442", DARKW = "#5b412b", STONE = "#b3a895", ASH = "#cfc3aa", h1 = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 const LEAFY = "#4d7a3c", ROSE = ["#c23b4a", "#e08a94", "#f0dcd4", "#d95f3c", "#8f2338"], roses = (B, x, y, z, r, n, sd = 0) => { for (let i = 0; i < n; i++) { const a = h1(i * 3.1 + sd) * TAU, e = h1(i * 5.7 + sd) * 1.2 - .1, q = r * .96; B.blob(x + Math.cos(a) * Math.cos(e) * q, y + Math.sin(e) * q * .85, z + Math.sin(a) * Math.cos(e) * q, .017 + .008 * h1(i + sd), { c: ROSE[Math.floor(h1(i * 7.3 + sd) * ROSE.length)], sq: .9, seed: i, tiny: 1 }); } };
 /* a climber along a line of points: leaves close together, and here and there a rose */
@@ -38,3 +38,5 @@ export const DECOR = {
     if (l < 3) DECOR.sundial(B); else if (l < 5) { B.cyl(0, .01, 0, .30, .11, 20, { m: M.ASHLAR, c: ASH }); B.disc(0, .10, 0, .25, 18, { m: M.WATER, c: "#5f93a6" }); B.lathe(0, 0, [[.05, .10], [.04, .26], [.13, .31], [.15, .34], [.05, .33]], 14, { m: M.MARBLE, c: "#ddd4c1" }); B.lathe(0, 0, [[.10, .12], [.13, .33]], 12, { m: M.FALLS, c: "#a9ccd6" }); } else { /* a rotunda over the middle, with roses up its columns */ const S = { m: M.MARBLE, c: "#e8dfcc" }; B.cyl(0, .01, 0, .50, .06, 24, S); for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + .39, x = Math.sin(a) * .42, z = Math.cos(a) * .42; B.cyl(x, .07, z, .030, .58, 10, S); if (i % 2) climber(B, [[x * 1.08, .08, z * 1.08], [x * 1.12, .36, z * 1.12], [x * 1.08, .64, z * 1.08]], .055, i * 11); } B.lathe(0, 0, [[.36, .65], [.49, .65], [.51, .69], [.49, .73]], 24, S); B.dome(0, .73, 0, .46, .30, 20, { m: M.METAL, c: "#6f9f8c" }); B.finial(0, 1.03, 0, .12); DECOR.sundial(B); } B.light(0, .4, 0, 2, .35, 1);
   }
 };
+/* the three that take more than one tile stand with the other big ones */
+for (const n of ["pergola", "rider", "rosegarden"]) BIG[n] = DECOR["big_" + n];

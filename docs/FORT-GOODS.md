@@ -53,10 +53,26 @@ Each lifts the mood at a price. A few people get hooked, and that is part of who
 
 **Proposed by Claude; Joseph, 18:12: "Those are all excellent ideas."** Lord Joseph walks over and bargains at the table, face to face. Well hosted, now and then somebody asks to stay: a papermaker from the East, a goldsmith from Mali, a Norse shipbuilder, each a named person who teaches a craft that can't be learned any other way. Traders bring news of the road (bandits, a town in trouble, a ruin) and living things to raise: a pair of camels, a falcon, indigo seed.
 
-## Added by Claude at Joseph's invitation (18:12: "I actually like it when you add these")
-- **Christmas in the Fort**, on the real date every year: a Yule fire on the square, greenery and candles on the doors, one long table, singing after dark. First one: 24 December 2026.
+## Added by Claude at Joseph's invitation (18:12: "I actually like it when you add these"; 18:13: "Everything you said in the last 2 prompts have been approved")
 - **Generations.** A game year is a real week. A child learns a parent's trade and takes it over; the old die and are buried, and their families remember them.
 - **The chronicle.** A scribe in the library writes down what really happened, and only that: storms, caravans lost, who fell and who was saved, who came to stay.
+
+Put last by Joseph, 18:13 ("put the holiday stuff on the back end, because I'd rather build a strong foundation and adapt first instead of having to redo things that we change"): **Christmas in the Fort**, on the real date every year: a Yule fire on the square, greenery and candles on the doors, one long table, singing after dark.
+
+## Approved by Joseph at 18:14 ("All of those are approved. The mine one is very interesting.")
+- **See inside.** A tap lifts the roof: real rooms with the people who live and work there. Right after the first trades.
+- **His court.** Now and then somebody brings him a quarrel or a wish; he decides, and it is remembered. The steward settles it when he is away, so it is never a chore.
+- **The mine goes down.** Tunnels to look into, deeper as they dig; one day something old.
+- **A bandit chief with a name** who remembers him, comes back smarter, or offers to ride for him.
+- **Walking the town** at street level as Lord Joseph.
+- **Fire** and the bucket line: only while he is there; slate makes it rare.
+
+## Mining and stone (Joseph, 18:14)
+"We could have the mining and stone gathering adjusted ... when you're mining, stone should be a byproduct of mining as well. Like, you should get stone from doing that, obviously."
+- Every cart from the mine is ore **and** stone. It is tipped at the top and sorted; the ore goes to the smelter, the rest to the stone pile. Cutting a new tunnel gives nearly all stone, a vein more ore.
+- Two kinds of stone, as with timber: **rough stone** (from the mine, or lying about) for foundations, wall cores, roads and lime; **blocks**, squared by a mason at the quarry, for the fine work of higher levels.
+- Going deeper takes timber props, then torches, then a wheel to lift the water.
+- Depth decides what is found: iron, then coal, then silver and salt.
 
 ## Lord Joseph
 Modeled from two photographs he sent, used only to look at: dark green hooded cloak with a brown leather clasp, cream tunic, russet trousers, tall buckled boots laced up the side, dark swept hair, short beard. A longsword. Hood up in rain, down in sun. He has a day of his own. **The game opens on him**, close in, wherever he is ("Whenever I boot into the game, it should always zoom in to wherever he is. So it encourages development of a living world with depth"). The photographs are never put in the game or the repository.

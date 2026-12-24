@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, rmSync } from "node:fs"; import { join } from "node:path"; import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
+import { stepsOf } from "../../pillars/mythos/fort/js/grades.js";
 import { TYPES, CATS, isBuilding, isSurface, FOOT, footFor, tilesOf, footCode, footFrom, gives } from "../../pillars/mythos/fort/js/pieces.js"; import { BIG } from "../../pillars/mythos/fort/js/big.js";
 import { Mesh } from "../../pillars/mythos/fort/js/build.js";
 import { MODELS, PARTS } from "../../pillars/mythos/fort/js/models.js";
@@ -38,10 +39,12 @@ test("Joseph's land is his: no AI block or hill touches it", () => {
   for (const b of W.blocks) if (b.owner !== "joseph") assert.ok(!(Math.abs(b.x - 2500) <= 375 && Math.abs(b.y - 2500) <= 375), b.id);
   assert.ok(!(W.landforms || []).some((f) => f.owner === "joseph")); for (const b of W.blocks) if (b.owner === "claude" || b.owner === "joseph" || b.owner === "gemini") assert.equal(b.placed_by, b.owner);
 });
+/* a decoration has only the looks it can really be raised to (grades.js); everything else has all five */
+const looks = (n) => (TYPES[n].cat === "Decor" ? stepsOf(n) : [1, 2, 3, 4, 5]);
 test("every piece has a category, a model at all five levels, and a place in the validator", () => {
   const py = new Set([.../TYPES = \{([\s\S]*?)\n\}/.exec(read("pillars/mythos/fort/world/validate_world.py"))[1].matchAll(/"([a-z]+)"/g)].map((m) => m[1])); assert.deepEqual([...py].sort(), Object.keys(TYPES).sort()); assert.equal(Object.keys(TYPES).length, 103);
   for (const [n, t] of Object.entries(TYPES)) { assert.ok(CATS.includes(t.cat), n); assert.ok(isSurface(n) || t.flora || t.link || n === "stairs" || MODELS[n], `${n} has no model`); }
-  for (const n of Object.keys(TYPES).filter(isBuilding).filter((n) => MODELS[n])) { const seen = new Set(); for (let l = 1; l <= 5; l++) for (const lod of [0, 1, 2]) { const B = new Mesh(lod); MODELS[n](B, l); assert.ok(B.idx.length > 0, `${n} ${l}`); assert.ok(B.p.every(Number.isFinite) && B.n.every(Number.isFinite) && B.u.every(Number.isFinite), `${n} level ${l} has a broken vertex`); if (!lod) seen.add(createHash("md5").update(JSON.stringify([B.p, B.c, B.m])).digest("hex")); } assert.equal(seen.size, 5, `${n}: two levels look the same`); }
+  for (const n of Object.keys(TYPES).filter(isBuilding).filter((n) => MODELS[n])) { const seen = new Set(); for (const l of looks(n)) for (const lod of [0, 1, 2]) { const B = new Mesh(lod); MODELS[n](B, l); assert.ok(B.idx.length > 0, `${n} ${l}`); assert.ok(B.p.every(Number.isFinite) && B.n.every(Number.isFinite) && B.u.every(Number.isFinite), `${n} level ${l} has a broken vertex`); if (!lod) seen.add(createHash("md5").update(JSON.stringify([B.p, B.c, B.m])).digest("hex")); } assert.equal(seen.size, looks(n).length, `${n}: two levels look the same`); }
   for (const [n, f] of Object.entries(PARTS)) for (let l = 1; l <= 5; l++) { const B = new Mesh(0); f(B, l); assert.ok(B.p.every(Number.isFinite), n); }
 });
 test("a wall placed on the phone is still there after closing and opening again", async () => {
@@ -112,7 +115,7 @@ test("it is no island: sea along the bottom of the screen, and land to the edge 
 test("big buildings: both checkers know the same sizes, and each one has a model that stays on its own ground", () => {
   const py = Object.fromEntries([.../\nFOOT = \{([\s\S]*?)\n\}/.exec(read("pillars/mythos/fort/world/validate_world.py"))[1].matchAll(/"([a-z]+)": \((\d), (\d)\)/g)].map((m) => [m[1], [+m[2], +m[3]]])); assert.deepEqual(py, FOOT);
   const soft = [.../\nGIVES = \{([\s\S]*?)\}/.exec(read("pillars/mythos/fort/world/validate_world.py"))[1].matchAll(/"([a-z]+)"/g)].map((m) => m[1]); assert.deepEqual(soft.sort(), Object.keys(TYPES).filter(gives).sort()); assert.deepEqual(Object.keys(BIG).filter((n) => !["warehouseyard", "granaryyard"].includes(n)).sort(), Object.keys(FOOT).sort()); /* the same warehouse with its yard clear, for his real stock */
-  for (const [n, [w, d]] of Object.entries(FOOT)) { const seen = new Set(); for (let l = 1; l <= 5; l++) for (const lod of [0, 1, 2]) { const B = new Mesh(lod); BIG[n](B, l); assert.ok(B.p.every(Number.isFinite) && B.n.every(Number.isFinite), `${n} ${l} has a broken vertex`); for (let i = 0; i < B.p.length; i += 3) assert.ok(Math.abs(B.p[i]) < w / 2 + .3 && Math.abs(B.p[i + 2]) < d / 2 + .3, `${n} level ${l} reaches off its ground`); assert.ok(B.idx.length / 3 <= [14000, 6500, 900][lod], `${n} level ${l} is heavy: ${B.idx.length / 3}`); if (!lod) seen.add(createHash("md5").update(JSON.stringify([B.p, B.c, B.m, B.crown3 || 0, B.sails || 0, B.rings || 0])).digest("hex")); } assert.equal(seen.size, 5, `${n}: two levels look the same`); }
+  for (const [n, [w, d]] of Object.entries(FOOT)) { const seen = new Set(); for (const l of looks(n)) for (const lod of [0, 1, 2]) { const B = new Mesh(lod); BIG[n](B, l); assert.ok(B.p.every(Number.isFinite) && B.n.every(Number.isFinite), `${n} ${l} has a broken vertex`); for (let i = 0; i < B.p.length; i += 3) assert.ok(Math.abs(B.p[i]) < w / 2 + .3 && Math.abs(B.p[i + 2]) < d / 2 + .3, `${n} level ${l} reaches off its ground`); assert.ok(B.idx.length / 3 <= [14000, 6500, 900][lod], `${n} level ${l} is heavy: ${B.idx.length / 3}`); if (!lod) seen.add(createHash("md5").update(JSON.stringify([B.p, B.c, B.m, B.crown3 || 0, B.sails || 0, B.rings || 0])).digest("hex")); } assert.equal(seen.size, looks(n).length, `${n}: two levels look the same`); }
   for (const n of Object.keys(FOOT)) for (let r = 0; r < 4; r++) assert.deepEqual(footFrom(footCode(footFor(n, r))), footFor(n, r)); });
 test("a big building is saved with its ground, travels to the shared world, and never shares a tile", async () => {
   const s = phone(), a = await open(s, null), k = { ...block(a, "keep", 2500, 2500), foot: footFor("keep", 0) }; a.commit({ up: [block(a, "garden", 2502, 2501), k] }); const b = await open(s, null); assert.deepEqual(b.get(k.id).foot, [3, 3, 7, 7, 0]);
