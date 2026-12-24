@@ -4,7 +4,7 @@
      view drawn once from above, then sampled by everything), low mist, haze and one tone curve. */
 export const COMMON = /* glsl */`
 precision highp float; precision highp int; precision highp sampler2D; precision highp sampler2DShadow; precision highp sampler2DArray; uniform sampler2DArray tPh, tRl; uniform float uPhoto;
-uniform float uTime, uPx, uSnow, uWet, uLamp, uMist, uCloud, uExpo, uShadowOn, uGlowy, uWind, uYaw;
+uniform float uFlip, uMirP, uRainy, uFlash, uMirOn; uniform vec3 uMirK; uniform sampler2D tMir; uniform float uTime, uPx, uSnow, uWet, uLamp, uMist, uCloud, uExpo, uShadowOn, uGlowy, uWind, uYaw;
 uniform vec4 uSeason; /* spring summer autumn winter weights */
 uniform vec3 uSun, uSunCol, uSky, uGnd, uFog, uMistCol, uRight, uFwd, uViewDir;
 uniform sampler2D tNoise, tWave, tLamp; uniform vec4 uLampRect; uniform sampler2DShadow tShadow; uniform mat4 uShadowM; uniform float uShadowTexel; uniform vec2 uFocus; uniform float uViewH; uniform int uSpellN; uniform vec4 uSpell[4]; uniform vec3 uSpellC[4]; /* a spell's own lights: where, how far, what colour (glow.js) */
@@ -114,8 +114,10 @@ void main(){
   else { c*=.9+.18*grain; }
   /*SITE*/
   if(m!=13&&m!=17&&m!=16&&m!=21){ c*=mix(1.,.82+.18*smoothstep(0.,.22,vY),step(.0,vY)); float s=uSnow*smoothstep(.26,.50,N.y+.22*(nz.g-.5)+.1*(grain-.5)); c=mix(c,vec3(.80,.86,.95),s*.94); spec*=1.-s; }
+  if(uFlip>.5&&vW.y<uMirP-.02) discard; if(uWet>.01){ float k=uWet*clamp(N.y*.8+.25,0.,1.); c*=1.-.34*k; float g=pow(max(dot(normalize(N+vec3(0.,.15,0.)),normalize(vec3(0.,1.,0.)+uViewDir)),0.),9.); em+=(uSky*.16+lampAt(vW,N)*.05*exp(-max(vY,0.))+uFlash*vec3(.10,.115,.15))*g*k*(.35+.9*nz.g); }
   vec3 r=lit(c,N,vW,ao,max(vY,0.),wrap)+em+spec*uSunCol*.35*shadowAt(vW,N);
-  r=finish(r,vW,max(vY,0.)); if(uGhost.a>0.){ r=mix(r,uGhost.rgb,uGhost.a>1.?.10:.42); outC=vec4(r,min(uGhost.a,1.)); } else outC=vec4(r,1.); }`;
+  r=finish(r,vW,max(vY,0.)); if(uWet>.05&&uMirOn>.5&&uFlip<.5&&vN.y>.9&&vY<.15&&vY>-.05){ /* water stands on yards and squares too */ float lo=texture(tNoise,vW.xz*.23+.31).g*.58+texture(tNoise,vW.xz*.61+.7).g*.42, pd2=smoothstep(.60-.07*uWet,.62-.06*uWet,lo); vec2 mu=gl_FragCoord.xy*uMirK.xy; mu.y-=(vW.y-uMirP)*uMirK.z; vec3 sk=vec3(.075,.09,.125)+uSky*vec3(.40,.42,.44)+uFlash*.11; vec4 ma=textureLod(tMir,mu+(nz.rg-.5)*.008,.6), mb=textureLod(tMir,mu,3.4); vec3 a1=mix(sk,ma.rgb/max(ma.a,.02),ma.a), b1=mix(sk,mb.rgb/max(mb.a,.02),mb.a); r+=b1*b1*.16*uWet; r=mix(r,r*.42+a1*(.34+.46*smoothstep(.02,.5,dot(a1,vec3(.33)))),pd2*.86*uWet); }
+  if(uGhost.a>0.){ r=mix(r,uGhost.rgb,uGhost.a>1.?.10:.42); outC=vec4(r,min(uGhost.a,1.)); } else outC=vec4(r,1.); }`;
 /* ------------------------------------------------ the ground, the roads, the fields and all water ------------------------------------------------ */
 export const GROUND_VERT = /* glsl */`
 uniform mat4 projectionMatrix, viewMatrix; uniform vec2 uOrg, uGu, uGv; uniform sampler2D tHeight; in vec2 aG; out vec3 vW; out float vH;
@@ -217,6 +219,12 @@ void main(){
   vec3 P=vW; vec3 r; if(isW){ float ice=uSnow*smoothstep(.62,.36,foam*.0+n1.g*.6+n2.g*.4)*.55; float sh=shadowAt(P,vec3(0.,1.,0.))*cloudShade(p); vec3 R=reflect(-uViewDir,Nw); float fr=.055+.5*pow(1.-max(dot(Nw,uViewDir),0.),3.); r=c*(uSunCol*max(uSun.y,0.)*sh*.75+uSky*.72); r=mix(r,uSky*1.25+uSunCol*.04,fr); r+=uSunCol*pow(max(dot(R,uSun),0.),140.)*2.6*sh*md; float gl=pow(max(dot(normalize(Nw+vec3(0.,.1,0.)),normalize(uSun+uViewDir)),0.),60.); r+=uSunCol*gl*.16*sh; r+=foam*(uSunCol*sh*.42+uSky*.75)*.62; r=mix(r,(uSky*.9+uSunCol*.4*sh)*vec3(.75,.84,.92),ice); vec3 l=lampAt(P+vec3(Nw.x,0.,Nw.z)*2.2,vec3(0.)); r+=l*(.10+.25*smoothstep(.55,.8,wave(p,vec2(.1)).z)); }
   else { r=lit(c,N,P,ao,0.,.08); r+=c*spec; }
   r+=em; r=finish(r,P,0.);
+  /* rain on the ground (storm.js): everything darkens and shines a little, and water stands in the low places. What stands in it is the town itself, upside down, broken up by the drops */
+  if(uWet>.01&&!isW&&md>.02){ float hard=clamp(max(way?rk:0.,mine?max(in0,max(smoothstep(.2,.7,texture(tField,(base+q)/ATLAS).a),0.)*.75):0.),0.,1.), flatk=smoothstep(.34,.10,slope)*(1.-rock)*(1.-cap); float lo=nt(p*.23+.31,.23).g*.55+nt(p*.61+.7,.61).g*.33+n2.g*.12; float pud=smoothstep(.640-.075*uWet-.030*hard,.655-.065*uWet-.025*hard,lo)*flatk*mix(.55,1.,hard)*smoothstep(.12,.6,uWet)*md; vec2 rp=vec2(0.); float ring=0.;
+    if(uRainy>.03&&pd>14.){ for(int i=0;i<2;i++){ vec2 g=p*(i==0?4.3:6.1)+float(i)*3.7, ce=floor(g); float tt=uTime*(i==0?1.5:1.9)+h21(ce)*7., ph=fract(tt); vec2 o=vec2(h21(ce+floor(tt)*1.7),h21(ce*1.3+floor(tt)+4.))*.5+.25, d=fract(g)-o; float ln=length(d), w=smoothstep(.07,.0,abs(ln-ph*.36))*(1.-ph)*step(h21(ce+floor(tt)),uRainy); rp+=d/max(ln,.02)*w; ring+=w; } }
+    float th=vW.y-uMirP; vec2 uv=gl_FragCoord.xy*uMirK.xy; uv.y-=th*uMirK.z; vec2 wob=(vec2(nt(p*1.3+uTime*.05,1.3).g,nt(p*1.1-uTime*.04,1.1).b)-.5)*.010; vec3 skyc=vec3(.075,.09,.125)+uSky*vec3(.40,.42,.44)+uFlash*vec3(.10,.115,.14); vec3 mp=skyc, mb=skyc;
+    if(uMirOn>.5){ vec4 a=textureLod(tMir,uv+wob*.6+rp*.010,.6), b2=textureLod(tMir,uv+wob,3.2)*.5+textureLod(tMir,uv+vec2(0.,.020),4.)*.5; mp=mix(skyc,a.rgb/max(a.a,.02),a.a); mb=mix(skyc,b2.rgb/max(b2.a,.02),b2.a); }
+    vec3 la=lampAt(P,vec3(0.)); r*=mix(1.,.60,uWet*md*(1.-.35*pud)); r+=mb*mb*(.05+.17*hard)*uWet*flatk*md; r=mix(r,r*.42+mp*(.34+.46*smoothstep(.02,.5,dot(mp,vec3(.33))))+pow(clamp(la,0.,1.),vec3(.7))*.10,pud*.90); r+=ring*(.05+.10*dot(la,vec3(.33))+.10*uSky.b)*mix(.35,1.,pud)*uWet; }
   /* past the edge of the map the country goes on under a sea of cloud */ if(od>-260.){ vec2 cp=p*.00042+vec2(uTime*.0011,uTime*.0004), sd=uSun.xz*.012; float cn=puff(cp), cs=puff(cp+sd); float lit1=clamp((cn-cs)*9.,-1.,1.); vec3 air=pow(clamp(mix(uFog,uSky*.55+uSunCol*.05,.55),0.,1.),vec3(1./2.2))*.80; r=mix(r,air,smoothstep(-200.,2300.,od)*.80); float k=smoothstep(.455,.60,cn+clamp(od/5200.,-.10,.22)); vec3 cc=pow(clamp(uSunCol*(.17+.15*lit1)+uSky*(.44+.08*lit1),0.,1.),vec3(1./2.2)); cc*=.80+.28*smoothstep(.46,.64,cn); r=mix(r,cc,k*.90*smoothstep(-260.,340.,od)); }
   outC=vec4(r,1.); }`;
 /* ------------------------------------------------ trees: baked once from real leaves, drawn as lit cards ------------------------------------------------ */
