@@ -1,10 +1,10 @@
 /* The pictures on the controls (Joseph, 23 Dec 2026: "the ui is less impressive than the building animation"). Nothing here is drawn by hand: a shape is his own house built in
    that shape, and a price is the very stacks his people carry, all photographed by the engine in the same afternoon light as the land. */
-import { RIGS } from "./traffic.js"; import { MAT as M } from "./build.js"; import { USE, CALL } from "./goods.js"; import { planFoot } from "./plan.js"; import { Crops } from "./crops.js";
+import { RIGS } from "./traffic.js"; import { MAT as M } from "./build.js"; import { USE, CALL, WARES } from "./goods.js"; import { planFoot } from "./plan.js"; import { Crops } from "./crops.js";
 /* food is a sheaf of wheat, bound; gold is coin. (On a cart food goes in sacks and gold in a chest, and neither says what is in it.) */
 const sheaf = (B) => { for (let k = 0; k < 46; k++) { const a = k * 2.4, q = Math.sqrt((k + .5) / 46), c = Math.cos(a) * q, s = Math.sin(a) * q, b = [c * .046, 0, s * .046], w = [c * .020, .085, s * .020], t = [c * .064, .158 - q * q * .022, s * .064], C = ["#d2a445", "#e3bb5e", "#c29236"][k % 3]; B.bar(b, w, .0065, { c: C, ao: 1 }); B.bar(w, t, .0065, { c: C, ao: 1 }); B.bar(t, [t[0] * 1.16, t[1] + .034, t[2] * 1.16], .015, { c: ["#e6bd59", "#f0cf77", "#d5a544"][k % 3], ao: 1 }); } B.cyl(0, .074, 0, .026, .017, 12, { c: "#8a5a2e", ao: 1 }); };
 const coin = (B) => { for (const [x, z, n] of [[-.045, -.012, 7], [.042, -.026, 4], [.004, .050, 2]]) for (let k = 0; k < n; k++) B.cyl(x + (k % 3 - 1) * .003, k * .0135, z + (k % 2) * .003, .036, .0105, 18, { m: M.METAL, c: k % 2 ? "#e2b23f" : "#c99a30", ao: 1, top: { m: M.METAL, c: "#f0c65a", ao: 1 } }); };
-const PILE = { logs: (B) => RIGS.s_logs(B), beams: (B) => RIGS.s_beams(B), planks: (B) => RIGS.s_planks(B), stone: (B) => RIGS.s_stone(B), iron: (B) => RIGS.s_iron(B), food: sheaf, gold: coin };
+const PILE = { logs: (B) => RIGS.s_logs(B), beams: (B) => RIGS.s_beams(B), planks: (B) => RIGS.s_planks(B), stone: (B) => RIGS.s_stone(B), iron: (B) => RIGS.s_iron(B), food: sheaf, gold: coin, ...Object.fromEntries(WARES.map((g) => [g, (B) => RIGS["s_" + g](B)])) };
 const TURN = { stone: .3, food: .4, gold: .2 };
 export class Faces {
   /* later: the game is running, so pictures are made a few frames apart (main.js calls next()) */

@@ -1,3 +1,14 @@
+## [2026-12-23] Claude · The Fort: hemp, cloth, clothes and smokeleaf
+
+"I would like to have a hemp aspect with detailed hemp crops that basically look like weed. And I want it to be able to make like tunics and stuff like that, like clothes, and then also like in RimWorld they call it smoke leaf, and you can just smoke it." (Joseph, 23 Dec).
+
+- **Hemp** is an eighth crop (`js/crops.js`, `fields.js`): five ages, seven-fingered leaves with teeth, taller than a man, heavy tops when ripe. It gives no food: it gives stalks and tops, carried in like anything else.
+- **Three workshops** (`js/cloth.js`): the **weaver** (3 by 2: looms under a porch, a soaking trough, dye vats, cloth drying in rows), the **tailor** (2 by 2: a shop front, finished tunics and cloaks on forms) and the **curing barn** (2 by 2: hemp hanging in rows). Each works through `trades.js`, seen, with real counts.
+- **Used, not only stored** (`js/comforts.js`): people put new clothes on, wear their colours, and need another set in a day of the clock. In winter those without are cold. Nothing is held against a town that never made any.
+- **Smokeleaf**: he sets how freely (not at all, now and then, every evening). In the evening some sit by their door with a pipe. It cheers them, and the next morning's work goes slower. Children never.
+- **Your stores** shows what the town makes under the five main numbers: where each comes from and who uses it. Two new next steps lead to it.
+- Checked: 8 unit tests of the rules, and FORT-1 weaves, sews, dries and changes the setting by touch.
+
 ## [2026-12-23] Claude · The Fort: trees that fall, oxen, a saw pit and a forester
 
 "Implement all of that stuff you talked about for the forestry chain, and then a little bit more detail on top of it, because it's a big aspect of these type of games." (Joseph, 23 Dec). Until now no tree was ever felled: timber appeared at the lumber camp and turned into beams and planks inside the stores, unseen.

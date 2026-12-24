@@ -1,12 +1,12 @@
 /* The people of the woods (Joseph, 23 Dec 2026). From every lumber camp a gang goes out with two oxen: they pick a tree, notch it, chop, shout, and it comes down; they strike off its branches, chain up the
    trunk and the oxen drag it home, where it is timber. More gangs at a better camp. What lies at the camp is what they brought: nothing appears there by itself. A forester goes from stump to stump and sets a
    sapling by each. The first part is only rules, for the tests; felling() below shows it. The trees are in woods.js. */
-import { Mesh, MAT as M } from "./build.js"; import { beast } from "./farmhands.js"; import { hash2 } from "./land.js"; import { sum } from "./goods.js"; import { logsOf } from "./woods.js";
+import { Mesh, MAT as M } from "./build.js"; import { beast } from "./farmhands.js"; import { hash2 } from "./land.js"; import { sum } from "./goods.js"; import { logsOf, GANGS, SETTERS, ROAMS } from "./woods.js";
 const PI = Math.PI, hyp = Math.hypot, fr = (v) => v - Math.floor(v), clamp = (v, a, b) => v < a ? a : v > b ? b : v, ease = (k) => k * k * (3 - 2 * k);
 export const OUT = .95, DRAG = .62, T_CHOP = 15, T_FALL = 2.6, T_TRIM = 9, T_HITCH = 2.2, T_STACK = 2.6, T_REST = 1.6, T_SET = 5.5, STAND = .52, HEAP = 420, LOAD = 64;
 /* how long a round takes when the trees stand d tiles off, and what a camp makes by it, against the old count of 52 a minute */
 export const round = (d) => d / OUT + d / DRAG + T_CHOP + T_FALL + T_TRIM + T_HITCH + T_STACK + T_REST; export const yields = (d) => (d > 0 ? LOAD * 60 / round(d) / 52 : 0);
-export const GANGS = (l) => (l > 4 ? 4 : l > 2 ? 2 : 1), SETTERS = (l) => (l > 4 ? 3 : l > 2 ? 2 : 1);
+export { GANGS, SETTERS };
 export class Fellers {
   constructor(R, W) { this.R = R; this.W = W; R.fellers = this; this.gangs = []; this.taken = new Set(); this.far = new Map(); this.look = 0; }
   blocks(type) { return this.R.w.town().filter((b) => b.type === type && !(this.R.works[b.id] && (this.R.works[b.id].k === "up" || this.R.works[b.id].hands && !this.R.works[b.id].eta))); }
@@ -39,12 +39,12 @@ export class Fellers {
     }
   }
   /* the forester's next stump */
-  next(g, p) { const t = this.W.stump(p[0], p[1], this.taken, 90); if (!t) return false; g.why = ""; g.tree = t; this.taken.add(t.key); const d = hyp(t.x - p[0], t.y - p[1]) || 1, k = Math.min(.9, .3 / d); this.go(g, "out", t.x + (p[0] - t.x) * k, t.y + (p[1] - t.y) * k); return true; }
+  next(g, p) { const t = this.W.stump(p[0], p[1], this.taken, ROAMS(g.b.level || 1)); if (!t) return false; g.why = ""; g.tree = t; this.taken.add(t.key); const d = hyp(t.x - p[0], t.y - p[1]) || 1, k = Math.min(.9, .3 / d); this.go(g, "out", t.x + (p[0] - t.x) * k, t.y + (p[1] - t.y) * k); return true; }
   piles() { let n = 0; if (this.R.yards) for (const y of this.R.yards.values()) if (y.b.type === "lumber") n += y.goods.logs || 0; return n; }
   /* he was away: as many trees are down as it takes to make what the camps made, and the foresters went round. The gangs begin again from the camp */
   away(mins, made) {
     const now = Date.now(), L = this.blocks("lumber"), then = (k) => now - mins * 6e4 * (1 - k); let left = made; for (let i = 0; i < 600 && left > 20 && L.length; i++) { const b = L[i % L.length], p = this.gate(b), t = this.W.choose(p[0], p[1], null, now); if (!t) break; left -= logsOf(t); this.W.fell(t.key, then(i * logsOf(t) / Math.max(1, made))); }
-    let n = Math.floor(mins * 2.2 * this.blocks("forester").reduce((a, b) => a + SETTERS(b.level || 1), 0)); for (const b of this.blocks("forester")) { const p = this.gate(b); for (; n > 0; n--) { const t = this.W.stump(p[0], p[1], null, 90); if (!t) break; this.W.plant(t.key, now - mins * 3e4); } }
+    let n = Math.floor(mins * 2.2 * this.blocks("forester").reduce((a, b) => a + SETTERS(b.level || 1), 0)); for (const b of this.blocks("forester")) { const p = this.gate(b); for (; n > 0; n--) { const t = this.W.stump(p[0], p[1], null, ROAMS(b.level || 1)); if (!t) break; this.W.plant(t.key, now - mins * 3e4); } }
     this.W.tidy(now); for (const g of this.gangs) { this.drop(g); g.st = "rest"; g.t = 1 + g.i * 3; const p = this.gate(g.b); g.x = p[0]; g.y = p[1]; g.bx = p[0]; g.by = p[1] - .9; g.load = 0; } this.far.clear();
   }
   /* for the card of a camp or a forester's hut */
