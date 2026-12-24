@@ -1,5 +1,5 @@
 /* Wagons on the roads and ships on the water. Where each one is comes from routes.js; this makes them and puts them on the screen. */
-import { Mesh, MAT as M, tone } from "./build.js"; import { WATER, FLEET, GAP, WAGON, line, along, trip, opening } from "./routes.js"; import { caravans, placeOf } from "./caravan.js";
+import { Mesh, MAT as M, tone } from "./build.js"; import { WATER, FLEET, GAP, WAGON, line, along, trip, opening } from "./routes.js"; import { caravans, placeOf, onRoad } from "./caravan.js";
 const PI = Math.PI, OAK = "#6b4b30", PALE = "#a07a50";
 const h1 = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 
@@ -17,7 +17,7 @@ export const RIGS = {
     B.box(0, .100, -.232, .20, .035, .012, { ...P, c: "#7a5636" }); B.box(0, .100, .232, .20, .05, .012, { ...P, c: "#7a5636" }); B.bar([-.125, .092, -.02], [.125, .092, -.02], .014, { m: M.METAL, c: "#403b37" });
   },
   /* the banner a town's men carry in front of their carts. The cloth hangs from a cross-pole */
-  pennon_sebastian(B) { pennon(B, "#3d6fb0", "#d9c27a"); }, pennon_claude(B) { pennon(B, "#c9713a", "#f0e4c8"); }, pennon_chatgpt(B) { pennon(B, "#2f8f6a", "#e6e0c8"); }, pennon_gemini(B) { pennon(B, "#7d58b8", "#cfe0f0"); }, pennon_grok(B) { pennon(B, "#8a8d92", "#23252a"); },
+  pennon_joseph(B) { pennon(B, "#8f2a24", "#e8c25a"); }, pennon_sebastian(B) { pennon(B, "#3d6fb0", "#d9c27a"); }, pennon_claude(B) { pennon(B, "#c9713a", "#f0e4c8"); }, pennon_chatgpt(B) { pennon(B, "#2f8f6a", "#e6e0c8"); }, pennon_gemini(B) { pennon(B, "#7d58b8", "#cfe0f0"); }, pennon_grok(B) { pennon(B, "#8a8d92", "#23252a"); },
   /* two poles and a cloth, in a man's own measure: for carrying the wounded */
   litter(B) { for (const x of [-.17, .17]) B.bar([x, 0, -.82], [x, 0, .82], .030, { m: M.PLANK, c: "#8a6a48" }); B.box(0, -.012, 0, .33, .014, 1.12, { m: M.CLOTH, c: "#d8ccb0", ao: 1, bottom: 1 }); },
   /* one piece of each good, lying lengthwise along z, its foot at 0. A piece is ten, wherever it is seen (goods.js) */
@@ -33,6 +33,7 @@ export const RIGS = {
   s_iron(B) { for (let k = 0; k < 10; k++) B.at((k % 5 - 2) * .027, Math.floor(k / 5) * .021, 0, k > 4 ? .06 : 0, () => B.box(0, 0, 0, .024, .02, .12, { m: M.METAL, c: "#6d6a68", ao: 1, taper: .004 })); },
   p_iron(B) { B.box(0, 0, 0, .034, .02, .07, { m: M.METAL, c: "#6d6a68", ao: 1, taper: .006 }); },
   p_food(B) { B.blob(0, .032, 0, .036, { c: "#cdb88e", sq: .85, seed: 3, tiny: 1 }); },
+  p_coffer(B) { const W = { m: M.PLANK, c: "#5f3f28", ao: 1 }, I = { m: M.METAL, c: "#b98f3a", ao: 1 }; B.box(0, 0, 0, .074, .036, .118, W); B.box(0, .036, 0, .078, .013, .122, { ...W, c: "#74502f", taper: .010 }); for (const z of [-.036, .036]) { B.box(0, -.001, z, .077, .0385, .010, I); B.box(0, .0365, z, .080, .0145, .010, { ...I, taper: .010 }); } B.box(.039, .024, 0, .006, .018, .018, I); },
   p_gold(B) { B.box(0, 0, 0, .05, .034, .036, { m: M.PLANK, c: "#7a5636", ao: 1 }); B.box(0, .034, 0, .052, .010, .038, { m: M.METAL, c: "#c79a3c", ao: 1 }); },
   /* a round-bellied trader of fifteen metres with one square sail. Bow to +z, y = 0 at the waterline */
   ship(B) {
@@ -60,9 +61,9 @@ export class Traffic {
   road(owner) { const r = this.roads.find((q) => q.owner === owner); if (r && this.stale) this.open(); return r; }
   open() { this.stale = false; for (const r of this.roads) r.s0 = opening(r.l, this.shut); }
   quay(owner) { const r = this.road(owner); if (!r) return null; for (const side of [1, -1]) for (const d of [.95, 1.5]) { const p = along(r.l, r.s0 + 1.2), x = p[0] - p[3] * d * side, y = p[1] + p[2] * d * side; if (!this.shut(Math.floor(x), Math.floor(y))) return [x, y]; } const p = along(r.l, r.s0 + 1.5); return [p[0], p[1]]; }
-  where(owner) { const c = this.J && this.J.list(this.now()).find((q) => q.owner === owner); if (!c || c.st === "wait") return null; const r = this.road(owner), p = placeOf(r, c, Math.min(1, c.carts.length - 1)) || placeOf(r, c, 0); return p && [p.x, p.y, c]; }
+  where(key) { const c = onRoad(this).find((q) => (q.key || q.owner) === key); if (!c || c.st === "wait") return null; const r = this.road(c.owner), p = placeOf(r, c, Math.min(1, c.carts.length - 1)) || placeOf(r, c, 0); return p && [p.x, p.y, c]; }
   /* the caravan under a finger */
-  under(p) { if (!this.J || this.S.cam.z < 8) return null; let best = null, bd = 26; for (const c of this.J.list(this.now())) { if (c.st === "wait") continue; const r = this.road(c.owner); for (let i = -1; i < c.carts.length; i++) { const q = placeOf(r, c, i); if (!q) continue; const s = this.S.project(q.x, this.deck(q.x, q.y) + .15, q.y), d = Math.hypot(s[0] - p[0], s[1] - p[1]); if (d < Math.max(bd, best ? 0 : this.S.cam.z * .35)) { bd = d; best = c; } } } return best; }
+  under(p) { if (!this.J || this.S.cam.z < 8) return null; let best = null, bd = 26; for (const c of onRoad(this)) { if (c.st === "wait") continue; const r = this.road(c.owner); for (let i = -1; i < c.carts.length; i++) { const q = placeOf(r, c, i); if (!q) continue; const s = this.S.project(q.x, this.deck(q.x, q.y) + .15, q.y), d = Math.hypot(s[0] - p[0], s[1] - p[1]); if (d < Math.max(bd, best ? 0 : this.S.cam.z * .35)) { bd = d; best = c; } } } return best; }
   /* T: the army's drawing (army.js), which owns the horses and the people */
   draw(T, K, big) {
     const S = this.S, c = S.cam, z = c.z, t = Date.now() / 1000 % 864000, seen = (p, r) => p[0] > -r && p[1] > -r && p[0] < S.w + r && p[1] < S.h + r; this.on = 0;
