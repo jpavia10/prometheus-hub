@@ -110,7 +110,7 @@ function build(B, rooms, type, y, f, seed, look, floors = 1) {
   }); return all.flatMap((R) => R.uses);
 }
 /* rooms as a big building's wings are drawn, on floor f. rec: what wing() wrote down */
-export function wingsAt(rec, f) { const L = rec.filter((r) => r.n > f && r.w > .3 && r.d > (r.d < .3 ? .19 : .3)); return L.map((r) => ({ x0: r.x - r.w / 2, x1: r.x + r.w / 2, z0: r.z - r.d / 2, z1: r.z + r.d / 2, doors: f ? [] : r.doors, side: null, round: r.round && r.round[f], scope: r.scope })); }
+export function wingsAt(rec, f) { const L = rec.filter((r) => r.n > f && (r.from || 0) <= f && r.w > .3 && r.d > (r.d < .3 ? .19 : .3)); return L.map((r) => ({ x0: r.x - r.w / 2, x1: r.x + r.w / 2, z0: r.z - r.d / 2, z1: r.z + r.d / 2, doors: f ? [] : r.doors, side: null, round: r.round && r.round[f], scope: r.scope })); }
 /* what there is to see in a building: how many floors, and a drawing of each. key: the scene's name for it. model: how the scene draws it (models.js) */
 export function insideOf(key, type, model, seed = 1) {
   const plan = /^home_([^_]+)_(\d)_/.exec(key), l = +(/:(\d)/.exec(key) || [0, 1])[1], look = { wood: l < 3 && !["keep", "chapel", "townhall", "library", "bank"].includes(type), wall: l < 2 ? "#cdb890" : l < 4 ? "#e6dabd" : "#ece2ca", cut: { m: l < 3 ? M.SOIL : M.RUBBLE, c: l < 3 ? "#8a7354" : "#8d8270" } };
