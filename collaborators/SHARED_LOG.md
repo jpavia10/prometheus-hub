@@ -1,3 +1,13 @@
+## [2026-12-24] Claude and Claude Duet · The Fort: the mages' tower, and the first spell
+
+"Let's get the building set to where they're gonna come from. But there's gonna be spells" · "increase the growth speed of a forest for a certain region with a cool animation" (Joseph, 23 Dec).
+
+- **The mages' tower** (`js/magery.js`, Duet, FD-5, after Gemini's sheets FG-3): 4 by 4, five levels, each with the one before it still inside: a scholar's house with a court to practise in, an oriel, a library with a platform for the stars, an observatory on flying buttresses, a lantern of open stone with a small star in it. Seven floors of rooms to look into. Stones float and turn.
+- **Waking a wood** (`js/spells.js` the rules, `js/quicken.js` the light, `glsl.js` the trees): tap a wood to see what stands and what has been felled. With a tower, its mages wake every stump and sapling in reach: a light goes from the top of the tower into the ground, roots of light run out and fork, and the trees come up where they have passed. 5 gold a tree and a candle for every five. Only what was felled comes back.
+- Duet's master and apprentice have new faces, so they wait for Joseph; until then scholars he knows stand in the court (`FACES.seen` in `magery.js`). The heroes' file is here too, for its joints; none of them is in the game.
+- News no longer comes in over the buttons of an open card (Muse, FM-1).
+- Checked: 23 unit tests of the tower, 6 of the spell, and a step in FORT-1 that fells a wood and wakes it. How fast it runs on his phone hasn't been measured.
+
 ## [2026-12-24] Claude and Muse · The Fort: beasts and workshops that can be heard
 
 - **44 real recordings**, found on freesound.org by Muse (FM-3), each with its page and licence in `audio/fort/CREDITS.md`: pigs, hens, goats, cows, donkeys, dogs, camels, ox carts, an anvil, bellows, quenching, a chisel, a loom, and five that go on and on: a water mill, a tavern, a market, a fire, carts on stones.

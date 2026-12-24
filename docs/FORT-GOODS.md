@@ -7,7 +7,7 @@ Agreed with Joseph on 23 December 2026, 17:59 to 18:08. "Make sure everything yo
 **The standard for every building** (Joseph, 23 Dec, on a chimney and a thatched ridge with no texture): "Stuff like that is unacceptable, especially when the roof has that much detail on it." No bare face on anything. `tools/fort/bare.mjs` lists them; the unit test keeps the list empty.
 
 ## Built so far (kept up to date with each release)
-Timber, beams and planks, with real trees, a sawmill and foresters. Hemp, cloth, clothes, smokeleaf. Grain, flour, bread. Beer, cider, mead, grapes, wine. Ore, charcoal, iron, tools, weapons, horseshoes, armor, and a master smith. Ham, lard, eggs, feathers, wool, hides, leather, boots, saddles, candles and arrows. Coal, silver and salt from deep in a mine. Every one of them is made by people he can watch, is counted, and is used by somebody. Three traders come with ten goods that cannot be made here, and a caravanserai hosts them. Lord Joseph lives in the town, and the game opens on him. Roofs lift off, and there are rooms with people in them.
+Timber, beams and planks, with real trees, a sawmill and foresters. Hemp, cloth, clothes, smokeleaf. Grain, flour, bread. Beer, cider, mead, grapes, wine. Ore, charcoal, iron, tools, weapons, horseshoes, armor, and a master smith. Ham, lard, eggs, feathers, wool, hides, leather, boots, saddles, candles and arrows. Coal, silver and salt from deep in a mine. Every one of them is made by people he can watch, is counted, and is used by somebody. Three traders come with ten goods that cannot be made here, and a caravanserai hosts them. A mages' tower, whose mages can wake a felled wood. Lord Joseph lives in the town, and the game opens on him. Roofs lift off, and there are rooms with people in them.
 
 ## Goods
 
@@ -99,7 +99,7 @@ This is the first chain built: the mine, the forge and every building lean on it
 
 ## Mages, and Joseph's spells
 "At some point we're gonna add like mages ... At least let's get the building set to where they're gonna come from. But there's gonna be spells" (18:17). A **mages' tower**: a library, a practice court, stranger with each level; they are trained there as soldiers are at the barracks. Today the only magic is the healers' four arts (`arts.js`).
-1. **Forest growth** (Joseph, 18:18): "increase the growth speed of a forest for a certain region with a cool animation." Light sinks into the ground, then roots, saplings and full trees rise in a ring that spreads. Dear, so foresters still matter. "It doesn't have to be built right now."
+1. **Forest growth** (Joseph, 18:18): "increase the growth speed of a forest for a certain region with a cool animation." Light sinks into the ground, then roots, saplings and full trees rise in a ring that spreads. Dear, so foresters still matter. "It doesn't have to be built right now." **Built 24 Dec 2026** with roots of light (`js/spells.js`, `js/quicken.js`): 5 gold a tree, a candle for every five.
 
 ## Water: leave it alone (Joseph, 18:19)
 "I want to make sure you don't go into that water and waterfall too much, because you might fuck up the game like you did last time. You need to do it yourself, not take inspiration from that random thing." So: the sea, the rivers and the falls stay as they are. Nothing from the water and waterfall reels filed in Drive `Sebastian/` is used. If the water is ever improved it is Claude's own work, and he sees a picture before it goes in.
