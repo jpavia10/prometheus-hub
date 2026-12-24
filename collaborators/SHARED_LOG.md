@@ -1,3 +1,15 @@
+## [2026-12-24] Duet · The Fort: hot water, a graveyard, hawks and hounds (fort65)
+
+FD-10. Four places of three tiles by three, each with five levels, workers, and things they carry. All of it is drawn from new files (`js/bathhouse.js`, `js/graveyard.js`, `js/falconry.js`, `js/kennels.js`); the old bathhouse is gone from `js/big.js`.
+- **The bathhouse works now** (`js/baths.js`). It wants 4 logs or 4 armfuls of firewood for 40 seconds of hot water. Twenty people can bathe at level 1, more at each higher level. Who has bathed gets 3 in a hundred more done, 4 in the cold, and can be a little healthier. It lasts 24 minutes after the fire is out. Before this it was only good for company, so a town that has one starts using wood for it: 80 logs are always left for building.
+- **The graveyard** (`js/graves.js`). Whoever dies gets a place of their own: 8 at level 1, then 13, 18, 23 and 28. Twelve kinds of stones and crosses. On the first day a wooden cross stands there, then the stone. The family mourns for two days instead of four when there is a grave to go to. Whoever lay at the edge of town, far from a chapel, is brought in, one at a time. A grave next to a chapel stays where it is.
+- **The falconry** (`js/hunt.js`): small game and feathers, and by day the hawks see raiders 90 to 150 seconds ahead, where the scouts give 60. One hawk flies its round over the roofs; a test holds it out of every wall.
+- **The kennels**: hunters bring 15 to 60 in a hundred more, and at night the hounds smell raiders 90 to 150 seconds ahead. They want a little grain; hungry hounds do nothing.
+- New for everybody: four-legged animals can sit (act 19), and trees have an old yew that stays green in winter.
+- Three new things to do in Next: a bathhouse half the town uses, kennels and a falconry, a graveyard.
+- **Tests**: `proofs/unit/mythos-fort-yards.test.mjs` (16) and FORT-1's step `yards`.
+- Not checked: a real phone. The numbers above are guesses until FD-22 weighs the grown town.
+
 ## [2026-12-24] Duet · The Fort: faster again (fort64)
 
 FD-15 (Joseph: "The performance is better, but it still could improve more."). No rule of the game changed.

@@ -3,8 +3,8 @@
 import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js";
 import { COMMON, LEAF_VERT, LEAF_FRAG } from "./glsl.js";
 import { hash2 } from "./land.js"; import { treesIn } from "./woods.js";
-export const KIND = { oak: 0, pine: 1, birch: 2, willow: 3, blossom: 4, apple: 5, shrub: 6, poplar: 7 };
-const CELLS = { oak: [0, 1, 2], pine: [3, 4, 15], birch: [5], willow: [6], blossom: [7], apple: [8], shrub: [9], poplar: [10] }, BARE = { oak: [11, 12], birch: [13], willow: [14], blossom: [12], apple: [12], shrub: [12], poplar: [13], pine: [3] };
+export const KIND = { oak: 0, pine: 1, birch: 2, willow: 3, blossom: 4, apple: 5, shrub: 6, poplar: 7, /* an old yew: the crown of an oak, dark as a pine and green all winter, on a trunk that is a model of its own (graveyard.js) */ yew: 1.3 };
+const CELLS = { oak: [0, 1, 2], pine: [3, 4, 15], birch: [5], willow: [6], blossom: [7], apple: [8], shrub: [9], poplar: [10], yew: [1] }, BARE = { oak: [11, 12], birch: [13], willow: [14], blossom: [12], apple: [12], shrub: [12], poplar: [13], pine: [3], yew: [1] };
 export const cellOf = (k, r) => { const c = CELLS[k]; return c[Math.floor(r * c.length) % c.length]; };
 export const bareOf = (k, r) => { const c = BARE[k]; return c[Math.floor(r * c.length) % c.length]; };
 const rng = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return (s >>> 8) / 16777216; };

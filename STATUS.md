@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): a bathhouse with a fire and real guests, a graveyard with a stone for each of his dead, a falconry and kennels. Unit-tested number by number, looked at in the game at every level on a stand-in page, and its step in the browser proof was tried there first. Not checked: a real phone. How much a bath, a hawk and a hound should bring is a guess until the grown town is weighed (FD-22).
+
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): faster again, above all from far off, when a building is finished, and when the game opens. Compared picture by picture with the version before it, unit-tested, and its step in the browser proof was tried on a stand-in page first. The gain was measured on a computer without a graphics card only. Not checked: a real phone, turning the view, and rain.
 >
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): peace with the raiders' camp. He helps them, they come to trust him, stop raiding, and end as neighbors. Unit-tested number by number, and its step in the browser proof was tried on a stand-in page first. Not checked: a real phone, and how long it feels: with one cart a day it takes about four to six days from the start to peace, and whether that is right is a guess.
