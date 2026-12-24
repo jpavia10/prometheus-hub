@@ -3,7 +3,7 @@
    Nobody he sees there is an extra. There are as many people as realm.js counts, each with a name, a family, a home, a trade and one habit, and they stay who
    they are from one visit to the next. What they feel is worked out from what is true of the town: is there food, how far is the well. A soldier is one of them
    who was trained. No drawing here and nothing about where they walk (crowd.js gives each one a part to play). */
-import { isSurface } from "./pieces.js"; import { hash2 } from "./land.js";
+import { neighbor } from "./neighbors.js"; import { isSurface } from "./pieces.js"; import { hash2 } from "./land.js";
 export const YEAR = 7 * 864e5, DAWN = Date.UTC(2026, 11, 21); /* a year here is a week of his; the town was founded in 1300 */
 export const yearAt = (now) => 1300 + (now - DAWN) / YEAR;
 const MEN = "William John Thomas Robert Richard Hugh Walter Adam Ralph Roger Geoffrey Simon Peter Stephen Gilbert Edmund Alan Nicholas Henry Philip Giles Osbert Bartholomew Luke Martin Godwin Laurence Piers Reynold Elias Wymond Drew".split(" ");
@@ -65,7 +65,7 @@ export class Villagers {
   tick(dt, now) { this.now = now; const R = this.R, m = dt / 60; for (const p of this.L) { const old = Math.max(0, this.age(p) - 55), top = Math.min(R.hearths ? R.hearths.top() : 100, clamp(92 + (R.heals > 0 ? 8 : 0) - old * 1.2, 40, 100)); if (R.hungry) p.hp = Math.max(15, p.hp - 7 * m); else if (p.hp < top) p.hp = Math.min(top, p.hp + (2 + 2 * Math.min(3, R.heals)) * m); else p.hp = Math.max(top, p.hp - m); } }
   trade(p) { const a = this.age(p); if (p.m > 0) return "Soldier"; if (p.m < 0) return "In training"; if (a < 4) return a < 1 ? "Newborn" : "Little one"; if (a < ADULT) return "Child"; if (!p.w) return a > 62 ? "Elder" : "Gathers wood and stone"; const t = p.w === "crew" ? "crew" : this.block(p.w)?.type, L = TRADE[t] || ["Worker"]; return L[p.id % L.length]; }
   /* how they look: which figure, how tall, and whose coat (crowd.js) */
-  look(p) { const a = this.age(p), t = p.w && p.w !== "crew" ? this.block(p.w)?.type : null; return { who: p.s ? "woman" : a < ADULT ? "man" : t === "chapel" || t === "school" || t === "healer" || t === "library" || t === "magetower" ? "mage" : ["farm", "orchard", "pasture", "vineyard", "granary"].includes(t) ? "farmer" : a > 47 || p.id % 4 === 0 ? "bearded" : "man", k: a >= 16 ? 1 : .52 + .030 * a, coat: p.id * 5 + p.f }; }
+  look(p) { const a = this.age(p), t = p.w && p.w !== "crew" ? this.block(p.w)?.type : null; const N = neighbor(p.s, a, p.id); if (!p.s && a >= ADULT && ["chapel", "school", "healer", "library", "magetower"].includes(t)) N.who = "mage"; return { ...N, coat: p.id * 5 + p.f }; }
   kin(p) { const L = [], add = (q, w) => q && L.push([q, w]); add(this.by(p.wed), p.s ? "Husband" : "Wife"); add(this.by(p.ma), "Mother"); add(this.by(p.pa), "Father"); for (const q of this.L) { if (q === p) continue; if (q.ma === p.id || q.pa === p.id) add(q, q.s ? "Daughter" : "Son"); else if (p.ma && q.ma === p.ma) add(q, q.s ? "Sister" : "Brother"); } return L; }
   home(id) { return this.L.filter((p) => p.h === id); }
   staff(id) { return this.L.filter((p) => p.w === id); }

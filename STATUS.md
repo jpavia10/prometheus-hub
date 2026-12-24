@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the gaming house, the cooper, the joiner and the firehouse; twenty-four new faces; the raiders' camp outside his land. Unit-tested and played in the browser proof. How long barrels and furniture last and what the dice bring in are guesses. The march to the camp was timed in a made-up town, not in his.
+
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): fires, and lines of people with buckets. Unit-tested and played in the browser proof. How often one breaks out is a guess.
 
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): easier to read, after Muse's playtest. Looked at on a phone's and a computer's screen size, not on a real phone.
