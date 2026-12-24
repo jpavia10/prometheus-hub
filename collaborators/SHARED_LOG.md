@@ -1,3 +1,10 @@
+## [2026-12-24] Claude and Muse · The Fort: beasts and workshops that can be heard
+
+- **44 real recordings**, found on freesound.org by Muse (FM-3), each with its page and licence in `audio/fort/CREDITS.md`: pigs, hens, goats, cows, donkeys, dogs, camels, ox carts, an anvil, bellows, quenching, a chisel, a loom, and five that go on and on: a water mill, a tavern, a market, a fire, carts on stones.
+- **What is heard is what is there** (`js/hearing.js`): the nearest one in view sets how loud it is. An idle shop is silent, hammers rest at night, a tavern fills up in the evening, a market lives by day, and the camels are heard when the traders are.
+- **From Muse's playtest (FM-1):** the build menu opens at what the next goal asks for instead of at Defense, and on a computer Enter builds what is shown on the ground.
+- Checked: 4 unit tests (every sound has its file and its credit), and a busy town listened through in the browser, place by place. Claude cannot hear: how they sound together is for Joseph to say.
+
 ## [2026-12-24] Claude · The Fort: traders from the East, the South and the Northwest, and a caravanserai to host them
 
 "One that comes from the east ... another one that comes from the south, and another one that comes from like the northwest" · "I'm gonna host them, you know, like welcome, you know, free food" (Joseph, 23 Dec).
