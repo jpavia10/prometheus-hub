@@ -2,7 +2,7 @@
    A level changes what a building IS (material, wings, roof, ornament), never only its height.
    Fronts face +z. Keep roofs inside about 0.96 of a tile so neighbours never touch. */
 import { HIDEOUT } from "./hideout.js"; import { MAT as M, tone, mix } from "./build.js"; import { HALF } from "./walls.js";
-import { WALL_H } from "./pieces.js"; import { BIG } from "./big.js"; import { DECOR } from "./decor.js";
+import { WALL_H } from "./pieces.js"; import { BIG } from "./big.js"; import { DECOR } from "./decor.js"; import "./works.js";
 const PI = Math.PI, GOLD = "#e0b54a", IRON = "#4c4744", COPPER = "#5f9f8c", BRONZE = "#b98a4a";
 const STONE = "#b3a895", ASH = "#cfc3aa", DARKST = "#8d8576", WOOD = "#8a6442", DARKW = "#5b412b", PLAST = "#e6d9bd", HAYC = "#d9b65c";
 /* the five steps a common building climbs: rough timber, timber frame, frame on stone, rubble stone, dressed stone */
@@ -184,6 +184,8 @@ function doorway(B, l, foot) {
   if (foot) { B.box(0, -.30, .10, w + .17, .272, .09, { ...S, c: tone(S.c, .84) }); B.mid(() => { B.box(r + .085, h * .98, .028, .026, .036, .026, { m: M.GLOW, c: "#ffcf7a", ao: 1 }); B.box(r + .085, h * .98 + .036, .028, .038, .010, .038, { m: M.METAL, c: "#38332f", ao: 1, bottom: 1 }); B.box(r + .085, h * .98 + .044, .012, .006, .006, .040, { m: M.METAL, c: "#38332f", ao: 1 }); }); B.light(r + .06, h, .12, 1.8, .6); }
 }
 export const PARTS = {
+  /* what is left of a tree: the rings, a hinge of torn wood where it broke, roots, and chips about it */
+  stump(B) { B.lathe(0, 0, [[.20, -.06], [.135, .03], [.112, .10], [.105, .15]], 9, { m: M.LOG, c: "#6b6052", ao: [.6, .8, 1, 1] }); B.disc(0, .15, 0, .105, 9, { m: M.PLANK, c: "#cfa870" }); B.mid(() => { for (let i = 0; i < 4; i++) B.box(-.045 + i * .028, .145, -.02 + (i % 2) * .012, .018, .035 + (i % 3) * .018, .010, { m: M.PLANK, c: "#d9b57c", ao: 1, taper: .003 }); for (let i = 0; i < 5; i++) { const a = i * 1.257 + .3; B.bar([Math.cos(a) * .10, .035, Math.sin(a) * .10], [Math.cos(a) * .24, -.02, Math.sin(a) * .24], .045, { m: M.LOG, c: "#62584b" }); } }); B.fine(() => { for (let i = 0; i < 12; i++) { const a = i * 2.4, r = .20 + .14 * ((i * 7) % 5) / 5; B.at(Math.cos(a) * r, .004, Math.sin(a) * r, a * 3, () => B.box(0, 0, 0, .030, .006, .016, { m: M.PLANK, c: i % 2 ? "#d2ae78" : "#b98f5a", ao: 1, skip: "b" })); } }); },
   /* the raiders' camp */ ...HIDEOUT,
   /* one wall tile: a walk on top, and a face for every side that has no wall beside it. The instance height is the wall's own. */
   wallTop(B) { B.poly([[-.5, 0, .5], [.5, 0, .5], [.5, 0, -.5], [-.5, 0, -.5]], { m: M.FLAG, c: "#b9ae99", uv: [[0, 0], [1, 0], [1, 1], [0, 1]], st: [1, 1, 1, 1], ao: .96 }); },
@@ -256,5 +258,5 @@ export const PARTS = {
 };
 /* the same buildings at their true size, on their own ground: "big_keep" and so on */
 for (const [n, f] of Object.entries(BIG)) MODELS["big_" + n] = f;
-for (const [n, k] of [["pergola", .46], ["rider", .46], ["rosegarden", .32]]) MODELS[n] = (B, l) => { B.at(0, 0, 0, 0, () => DECOR["big_" + n](B, l), k); };
+for (const [n, k] of [["pergola", .46], ["rider", .46], ["rosegarden", .32], ["sawmill", .32], ["forester", .46]]) MODELS[n] = (B, l) => { B.at(0, 0, 0, 0, () => BIG[n](B, l), k); };
 MODELS.range = (B, l) => { B.at(0, 0, 0, 0, () => BIG.range(B, l), .24); };

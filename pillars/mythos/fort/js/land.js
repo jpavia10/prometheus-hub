@@ -1,7 +1,7 @@
 /* The land: baked height and woods, the tile map of every plot, and the textures the ground shader reads.
    heightAt(x, y) is the same smooth surface the shader draws, so everything stands where the ground is. */
 import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js";
-import { TYPES, isSurface, isWater } from "./pieces.js";
+import { TYPES, isSurface, isWater } from "./pieces.js"; import { groves } from "./woods.js";
 export const MAP = 5000, PLOT = 750, HN = 1024, CELL = MAP / HN, WATER = -1.2, ATLAS_W = 2250, ATLAS_H = 1500;
 export const NAMES = [...Object.keys(TYPES), "annex"], IDX = Object.fromEntries(NAMES.map((n, i) => [n, i + 1]));
 const SURF = [0, ...NAMES.map((n) => TYPES[n].surface || 0)], WET = [0, ...NAMES.map((n) => TYPES[n].water ? 1 : 0)];
@@ -19,11 +19,12 @@ export class Land {
     const raw = await gunzip(base + "world/terrain.bin.gz"), n = HN * HN; const hi = raw.subarray(0, n), lo = raw.subarray(n, 2 * n), fo = raw.subarray(2 * n, 3 * n); const H = this.H = new Float32Array(n), F = this.F = new Uint8Array(n);
     for (let j = 0, q = 0; j < HN; j++) { let ph = 0, pf = 0; for (let i = 0; i < HN; i++, q++) { let d = (hi[q] << 8) | lo[q]; d = (d >>> 1) ^ -(d & 1); ph += d; H[q] = (((ph + 8192) & 65535) - 8192) / 200; pf = (pf + fo[q]) & 255; F[q] = pf; } }
     for (const f of this.world.landforms || []) this.raise(f);
+    /* Joseph's own woods, a walk from his crossroads (woods.js) */ { const p = this.plots.find((q) => q.owner === "joseph"); if (p) { const g = this.grove = groves(p.center), r = 92; for (let j = Math.floor((p.center[1] - r) / CELL); j <= (p.center[1] + r) / CELL; j++) for (let i = Math.floor((p.center[0] - r) / CELL); i <= (p.center[0] + r) / CELL; i++) { const q = j * HN + i, v = g((i + .5) * CELL, (j + .5) * CELL); if (H[q] > -.6) F[q] = Math.max(F[q], Math.round(v * 255)); } } }
   }
   /* a landform in world.json lifts the ground of its own plot: a rounded hill with a level top */
   raise(f) { const X = f.rx || f.r, Y = f.ry || f.r; const i0 = Math.floor((f.x - X) / CELL) - 1, i1 = Math.ceil((f.x + X) / CELL) + 1, j0 = Math.floor((f.y - Y) / CELL) - 1, j1 = Math.ceil((f.y + Y) / CELL) + 1; for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const x = (i + .5) * CELL, y = (j + .5) * CELL; const wob = 1 + .10 * Math.sin(Math.atan2(y - f.y, x - f.x) * 3 + f.x) + .06 * Math.sin(Math.atan2(y - f.y, x - f.x) * 5 + f.y); const d = Math.hypot((x - f.x) / X, (y - f.y) / Y) * wob, t = f.top || .3; const k = clamp((1 - d) / (1 - t), 0, 1); this.H[j * HN + i] += f.height * k * k * (3 - 2 * k); } }
   heightAt(x, y) { if (x < 0 || y < 0 || x > MAP || y > MAP) { x = fold(x); y = fold(y); } const sx = clamp(x / CELL - .5, 1, HN - 3), sy = clamp(y / CELL - .5, 1, HN - 3), i = Math.floor(sx), j = Math.floor(sy), f = sx - i, g = sy - j, H = this.H; const w = (t) => { const u = 1 - t; const a = u * u * u / 6, b = (4 - 6 * t * t + 3 * t * t * t) / 6, d = t * t * t / 6; return [a, b, 1 - a - b - d, d]; }; const wx = w(f), wy = w(g); let s = 0; for (let b = 0; b < 4; b++) { const r = (j + b - 1) * HN + i - 1; s += wy[b] * (H[r] * wx[0] + H[r + 1] * wx[1] + H[r + 2] * wx[2] + H[r + 3] * wx[3]); } return s; }
-  forestAt(x, y) { if (x < 0 || y < 0 || x > MAP || y > MAP) { x = fold(x); y = fold(y); } const i = clamp(Math.floor(x / CELL), 0, HN - 1), j = clamp(Math.floor(y / CELL), 0, HN - 1); return this.F[j * HN + i] / 255; }
+  forestAt(x, y) { if (x < 0 || y < 0 || x > MAP || y > MAP) { x = fold(x); y = fold(y); } const i = clamp(Math.floor(x / CELL), 0, HN - 1), j = clamp(Math.floor(y / CELL), 0, HN - 1); const f = this.F[j * HN + i] / 255; if (!this.grove) return f; const p = this.mid || (this.mid = (this.plots.find((q) => q.owner === "joseph") || { center: [-1e9, 0] }).center); return Math.abs(x - p[0]) < 92 && Math.abs(y - p[1]) < 92 ? this.grove(x, y) : f; }
   plotAt(x, y) { for (const p of this.plots) if (x >= p.x0 && y >= p.y0 && x < p.x0 + PLOT && y < p.y0 + PLOT) return p; return null; }
   /* the piece standing on a tile: type index (0 = nothing) */
   tile(x, y) { const p = this.plotAt(x, y); return p ? p.type[(y - p.y0) * PLOT + x - p.x0] : 0; }
