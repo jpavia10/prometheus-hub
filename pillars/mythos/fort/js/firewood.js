@@ -1,0 +1,27 @@
+/* Firewood (winter.js): split billets, pale where the axe went through and barked on the round side. A bundle of branches tied with a withy, a stack between two stakes, a sledge that the oxen draw home from the
+   woods, and what a man has on his shoulder. No rules here. */
+import { MAT as M, tone } from "./build.js"; import { held, h1 } from "./kiln.js";
+const PI = Math.PI, TAU = PI * 2, cos = Math.cos, sin = Math.sin, BARK = ["#6d5238", "#7d5f41", "#5e4732", "#86694a"], CUT = ["#d6b07a", "#c99e64", "#deba86", "#c8a26c"];
+/* one split billet lying along z, its middle at x y z: a third or a quarter of a round, turned by q */
+export function billet(B, x, y, z, len, r, q, k = 0, n = B.lod ? 1 : 2) {
+  const open = 1.25 + .5 * h1(k), P = [[0, 0]]; for (let i = 0; i <= n; i++) { const a = q - open / 2 + open * i / n; P.push([cos(a) * r, sin(a) * r]); } const cx = P.reduce((a, p) => a + p[0], 0) / P.length, cy = P.reduce((a, p) => a + p[1], 0) / P.length, V = P.map(([u, v]) => [x + u - cx, y + v - cy]), e = len / 2, s = (h1(k + 3) - .5) * .012, c = CUT[Math.floor(h1(k + 7) * 4)], b = BARK[Math.floor(h1(k + 11) * 4)];
+  for (let i = 0; i < V.length; i++) { const a = V[i], d = V[(i + 1) % V.length], bark = i > 0 && i < V.length - 1; B.poly([[a[0], a[1], z + e + s], [a[0], a[1], z - e + s], [d[0], d[1], z - e + s], [d[0], d[1], z + e + s]], { m: bark ? M.LOG : M.PLANK, c: bark ? b : c, ao: 1, uv: [[0, h1(k)], [len * 2, h1(k)], [len * 2, h1(k) + .06], [0, h1(k) + .06]] }); }
+  B.poly(V.map((p) => [p[0], p[1], z + e + s]), { m: M.PLANK, c: tone(c, 1.06), ao: 1 }); B.poly(V.slice().reverse().map((p) => [p[0], p[1], z - e + s]), { m: M.PLANK, c: tone(c, .96), ao: 1 });
+}
+/* rows of them, w wide and n high, their ends to the front */
+export function rick(B, x, y, z, w, n, len, r, k = 1) { const per = Math.max(2, Math.round(w / (r * 1.12))), up = r * .92; /* it is dark between them */ B.box(x, y, z, w * .92, n * up - r * .2, len * .74, { m: M.LOG, c: "#3f2f22", ao: .8 }); for (let j = 0; j < n; j++) for (let i = 0; i < per - (j % 2); i++) billet(B, x - w / 2 + (i + .5 + (j % 2) * .5) * w / per, y + r * .55 + j * up, z, len * (.92 + .14 * h1(i * 5 + j * 11 + k)), r * (.90 + .26 * h1(i * 3 + j * 7 + k)), h1(i + j * 13 + k) * TAU, i * 17 + j * 31 + k, 1); return n * up; }
+export const FUEL = {
+  /* a bundle: a dozen branches and split sticks with a twisted withy round the middle */
+  p_firewood(B) { for (let i = 0; i < 9; i++) { const a = i * 2.4, q = .021 * Math.sqrt(i / 9); if (i % 3) billet(B, cos(a) * q, .024 + sin(a) * q * .8, (h1(i) - .5) * .014, .128, .012, a, i); else B.bar([cos(a) * q, .024 + sin(a) * q * .8, -.070 - .012 * h1(i)], [cos(a) * q + .004, .025 + sin(a) * q * .8, .068 + .012 * h1(i + 2)], .009, { m: M.LOG, c: BARK[i % 4] }); } B.at(0, .024, 0, 0, () => { for (const z of [-.030, .032]) B.at(0, 0, z, 0, () => B.ring(0, 0, 0, .0285, .0035, 9, { m: M.LOG, c: "#a08a5a", up: 1 })); }); },
+  /* a hundred: split wood stacked between stakes, with the top row thrown on */
+  s_firewood(B) { const y = rick(B, 0, .006, 0, .150, 8, .120, .0180, 5); for (const s of [-1, 1]) for (const z of [-.036, .036]) B.bar([s * .082, 0, z], [s * .080, .178, z], .009, { m: M.LOG, c: "#6b4f35" }); B.mid(() => { for (let i = 0; i < 4; i++) B.at(-.048 + i * .034, y + .008, (h1(i) - .5) * .03, .5 + i * 1.3, () => billet(B, 0, .010, 0, .110, .016, 1 + i, i + 60)); }); },
+  /* the sledge: two runners bent up in front, three bars across, four stakes, and the wood of a whole tree on it. It lies behind the oxen: its front at z 0, its back at z -.62 */
+  sledge(B) {
+    const OAKEN = { m: M.LOG, c: "#7b5a3b" }, PL = { m: M.PLANK, c: "#94714a", ao: 1 }; for (const s of [-1, 1]) { B.box(s * .105, .004, -.33, .026, .030, .56, { ...PL, bottom: 1 }); B.bar([s * .105, .018, -.055], [s * .102, .085, .045], .027, PL); B.bar([s * .100, .078, .040], [0, .105, .32], .007, { m: M.CLOTH, c: "#a58a5c" }); for (const z of [-.13, -.54]) B.bar([s * .118, .03, z], [s * .126, .275, z], .015, OAKEN); } for (const z of [-.12, -.33, -.55]) B.box(0, .034, z, .27, .024, .036, { ...PL, bottom: 1 }); B.bar([-.105, .080, .035], [.105, .080, .035], .016, OAKEN);
+    const y = rick(B, 0, .058, -.235, .205, 7, .200, .0235, 21); rick(B, 0, .058, -.455, .205, 7, .200, .0235, 47); B.mid(() => { for (let i = 0; i < 7; i++) B.at((h1(i) - .5) * .12, .058 + y + .004 * (i % 2), -.18 - i * .055, (h1(i + 9) - .5) * 1.3, () => billet(B, 0, .012, 0, .190, .021, 1 + i, i + 80)); for (const z of [-.20, -.48]) { B.bar([-.120, .20, z], [0, .075 + y + .034, z], .006, { m: M.CLOTH, c: "#a58a5c" }); B.bar([0, .075 + y + .034, z], [.120, .20, z], .006, { m: M.CLOTH, c: "#a58a5c" }); } });
+  },
+};
+/* a bundle of branches on the shoulder: thin ends behind, tied twice */
+export const FUELGEAR = {
+  carryfirewood: held((B) => { B.at(.10, .845, -.03, .05, (q) => { for (let i = 0; i < 15; i++) { const a = i * 2.4, r = .058 * Math.sqrt(i / 15), x = cos(a) * r, y = sin(a) * r * .85, j = h1(i) - .5; q.beam([x, y, .27 + j * .07], [x * 1.25 + j * .02, y * 1.25 + .01, -.36 - .10 * h1(i + 4)], .011 + .006 * h1(i + 8), [0x6d5238, 0x7d5f41, 0xc39a63, 0x5e4732, 0x86694a][i % 5], 0, .007); } for (const z of [.13, -.12]) for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, b = (i + 1) / 8 * TAU; q.beam([cos(a) * .070, sin(a) * .062, z], [cos(b) * .070, sin(b) * .062, z], .008, 0xa58a5c, 0); } }); }),
+};

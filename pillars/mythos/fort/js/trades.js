@@ -39,7 +39,8 @@ export const RECIPE = {
   smithy: { ways: (R, y) => { const L = R.kit ? R.kit.wants(y ? y.b.level || 1 : 5) : []; return L.map((g) => WORKS_IRON[g]); }, secs: 24, load: 6, spare: { iron: 80 }, tells: ["Pieces a minute", 2.5], at: "At the anvil:", waits: "iron", full: "Everyone has what they need, so the fires are banked." },
 }; RECIPE.watermill = RECIPE.windmill;
 const WORKS_IRON = { tools: { need: { iron: 12 }, make: () => ({ tools: 3 }) }, arms: { need: { iron: 20 }, make: () => ({ arms: 2 }) }, shoes: { need: { iron: 10 }, make: () => ({ shoes: 4 }) }, mail: { need: { iron: 26 }, make: () => ({ mail: 2 }) }, arrows: { need: { iron: 4, planks: 6, feathers: 3 }, make: () => ({ arrows: 30 }) } }; export { WORKS_IRON };
-export const waysOf = (R, t, y) => { const r = RECIPE[t]; return typeof r.ways === "function" ? r.ways(R, y) : r.ways || [r]; };
+/* these only burn the wood, so split branches do as well as good timber; but the hearths come first */ const FUEL = new Set(["charcoal", "kiln", "limekiln", "dyehouse", "forge"]), KEPT = 160; for (const t of FUEL) RECIPE[t].spare = { ...(RECIPE[t].spare || {}), firewood: KEPT };
+export const waysOf = (R, t, y) => { const r = RECIPE[t], L = typeof r.ways === "function" ? r.ways(R, y) : r.ways || [r]; return FUEL.has(t) ? L.flatMap((w) => { if (!w.need.logs || !R || !R.hearths) return [w]; const { logs, ...rest } = w.need; return [{ ...w, need: { ...rest, firewood: logs } }, w]; }) : L; };
 /* what is kept with the food, and which kinds of it will do */
 export const ASFOOD = { grain: ["wheat", "rye", "oats"], barley: ["barley"], fruit: ["fruit"], honey: ["honey"] }, SAYS = { grain: "grain", barley: "barley", fruit: "apples", honey: "honey" }; const named = (g) => CALL[g] || SAYS[g] || g;
 export const have = (R, g) => { if (!ASFOOD[g]) return R.res[g] || 0; if (R.pantry) R.pantry(); const L = R.larder || {}; return Math.min(R.res.food, ASFOOD[g].reduce((a, k) => a + (L[k] || 0), 0)); };
