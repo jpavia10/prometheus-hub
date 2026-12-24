@@ -1,7 +1,7 @@
 /* What every piece looks like, at every level. Each model is a function (B, l): B is the kit in build.js, l the level 1..5.
    A level changes what a building IS (material, wings, roof, ornament), never only its height.
    Fronts face +z. Keep roofs inside about 0.96 of a tile so neighbours never touch. */
-import { HIDEOUT } from "./hideout.js"; import { MAT as M, tone, mix } from "./build.js"; import { HALF } from "./walls.js";
+import { HIDEOUT } from "./hideout.js"; import { CAMPKIT } from "./bandits.js"; import { MAT as M, tone, mix } from "./build.js"; import { HALF } from "./walls.js";
 import { WALL_H } from "./pieces.js"; import { BIG } from "./big.js"; import { DECOR } from "./decor.js"; import "./works.js"; import "./cloth.js"; import "./cellar.js"; import "./smith.js"; import "./kiln.js"; import "./limekiln.js"; import "./glassworks.js"; import "./cooper.js"; import "./joiner.js"; import "./gaming.js"; import "./firehouse.js"; import "./masonry.js"; import "./dyehouse.js"; import "./apothecary.js"; import "./magery.js"; import "./ropery.js"; import "./vices.js"; import "./husbandry.js"; import "./serai.js";
 const PI = Math.PI, GOLD = "#e0b54a", IRON = "#4c4744", COPPER = "#5f9f8c", BRONZE = "#b98a4a";
 const STONE = "#b3a895", ASH = "#cfc3aa", DARKST = "#8d8576", WOOD = "#8a6442", DARKW = "#5b412b", PLAST = "#e6d9bd", HAYC = "#d9b65c";
@@ -186,7 +186,7 @@ function doorway(B, l, foot) {
 export const PARTS = {
   /* what is left of a tree: the rings, a hinge of torn wood where it broke, roots, and chips about it */
   stump(B) { B.lathe(0, 0, [[.20, -.06], [.135, .03], [.112, .10], [.105, .15]], 9, { m: M.LOG, c: "#6b6052", ao: [.6, .8, 1, 1] }); B.disc(0, .15, 0, .105, 9, { m: M.PLANK, c: "#cfa870" }); B.mid(() => { for (let i = 0; i < 4; i++) B.box(-.045 + i * .028, .145, -.02 + (i % 2) * .012, .018, .035 + (i % 3) * .018, .010, { m: M.PLANK, c: "#d9b57c", ao: 1, taper: .003 }); for (let i = 0; i < 5; i++) { const a = i * 1.257 + .3; B.bar([Math.cos(a) * .10, .035, Math.sin(a) * .10], [Math.cos(a) * .24, -.02, Math.sin(a) * .24], .045, { m: M.LOG, c: "#62584b" }); } }); B.fine(() => { for (let i = 0; i < 12; i++) { const a = i * 2.4, r = .20 + .14 * ((i * 7) % 5) / 5; B.at(Math.cos(a) * r, .004, Math.sin(a) * r, a * 3, () => B.box(0, 0, 0, .030, .006, .016, { m: M.PLANK, c: i % 2 ? "#d2ae78" : "#b98f5a", ao: 1, skip: "b" })); } }); },
-  /* the raiders' camp */ ...HIDEOUT,
+  /* the raiders' camp */ ...HIDEOUT, ...CAMPKIT,
   /* one wall tile: a walk on top, and a face for every side that has no wall beside it. The instance height is the wall's own. */
   wallTop(B) { B.poly([[-.5, 0, .5], [.5, 0, .5], [.5, 0, -.5], [-.5, 0, -.5]], { m: M.FLAG, c: "#b9ae99", uv: [[0, 0], [1, 0], [1, 1], [0, 1]], st: [1, 1, 1, 1], ao: .96 }); },
   /* one face of a block of wall. v 1: with its battlement; v 2: the bare face, where a run of wall or a stair arrives */
