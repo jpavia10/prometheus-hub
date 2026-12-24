@@ -51,6 +51,13 @@ Each lifts the mood at a price. A few people get hooked, and that is part of who
 
 **The caravanserai** (Joseph, 18:10): "I want to be a little bit more hospitable ... a building for the trader to arrive at, so they don't have to set up like some little bullshit camp ... I'm gonna host them, you know, like welcome, you know, free food." A walled court with a great gate: beasts led in, unloaded and watered, guest rooms round the upper floor, a long table and a kitchen. The Norse tie up at the quay and walk up to it. The welcome is paid from his own stores (bread, meat, beer, wine) and he chooses how well: plain bread to a feast. Well hosted, they stay longer, come oftener, bring the rare goods and give better prices; badly hosted, they camp outside and leave early. It upgrades like the rest: more rooms, a bathhouse, a garden court, gifts from each of the three countries on its walls.
 
+**Proposed by Claude; Joseph, 18:12: "Those are all excellent ideas."** Lord Joseph walks over and bargains at the table, face to face. Well hosted, now and then somebody asks to stay: a papermaker from the East, a goldsmith from Mali, a Norse shipbuilder, each a named person who teaches a craft that can't be learned any other way. Traders bring news of the road (bandits, a town in trouble, a ruin) and living things to raise: a pair of camels, a falcon, indigo seed.
+
+## Added by Claude at Joseph's invitation (18:12: "I actually like it when you add these")
+- **Christmas in the Fort**, on the real date every year: a Yule fire on the square, greenery and candles on the doors, one long table, singing after dark. First one: 24 December 2026.
+- **Generations.** A game year is a real week. A child learns a parent's trade and takes it over; the old die and are buried, and their families remember them.
+- **The chronicle.** A scribe in the library writes down what really happened, and only that: storms, caravans lost, who fell and who was saved, who came to stay.
+
 ## Lord Joseph
 Modeled from two photographs he sent, used only to look at: dark green hooded cloak with a brown leather clasp, cream tunic, russet trousers, tall buckled boots laced up the side, dark swept hair, short beard. A longsword. Hood up in rain, down in sun. He has a day of his own. **The game opens on him**, close in, wherever he is ("Whenever I boot into the game, it should always zoom in to wherever he is. So it encourages development of a living world with depth"). The photographs are never put in the game or the repository.
 

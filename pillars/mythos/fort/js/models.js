@@ -256,4 +256,5 @@ export const PARTS = {
 };
 /* the same buildings at their true size, on their own ground: "big_keep" and so on */
 for (const [n, f] of Object.entries(BIG)) MODELS["big_" + n] = f;
+for (const [n, k] of [["pergola", .46], ["rider", .46], ["rosegarden", .32]]) MODELS[n] = (B, l) => { B.at(0, 0, 0, 0, () => DECOR["big_" + n](B, l), k); };
 MODELS.range = (B, l) => { B.at(0, 0, 0, 0, () => BIG.range(B, l), .24); };

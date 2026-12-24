@@ -28,11 +28,11 @@ FOOT = {
     "library": (3, 3), "townhall": (5, 4), "clocktower": (2, 2), "chapel": (3, 2), "workshop": (2, 2), "warehouse": (3, 2),
     "tavern": (2, 2), "brewery": (3, 2), "healer": (2, 2), "school": (3, 2), "bank": (3, 2), "embassy": (3, 3),
     "bathhouse": (3, 3), "theater": (5, 5), "observatory": (3, 3), "lighthouse": (3, 3), "shrine": (2, 2),
-    "eldertree": (3, 3), "orrery": (3, 3), "fountain": (2, 2),
+    "eldertree": (3, 3), "orrery": (3, 3), "fountain": (2, 2), "pergola": (2, 2), "rider": (2, 2), "rosegarden": (3, 3),
 }
 # soft ground and plants make way under a big building; everything else keeps its tile
 # the pieces that can be made bigger, and how a plan is read: js/pieces.js and js/plan.js, kept in step by the unit test
-SIZED = {"archer", "bakery", "ballista", "bank", "barracks", "bathhouse", "brewery", "catapult", "chapel", "clocktower", "cottage", "dock", "embassy", "forge", "fountain", "granary", "greenhouse", "healer", "house", "inn", "keep", "library", "lighthouse", "lumber", "manor", "market", "mine", "observatory", "orrery", "range", "roundhouse", "school", "shrine", "stable", "statue", "tavern", "theater", "tower", "townhall", "townhouse", "warehouse", "watchfire", "watermill", "well", "windmill", "workshop"}
+SIZED = {"archer", "bakery", "ballista", "bank", "barracks", "bathhouse", "brewery", "catapult", "chapel", "clocktower", "cottage", "dock", "embassy", "forge", "fountain", "granary", "greenhouse", "healer", "house", "hunter", "inn", "keep", "library", "lighthouse", "lumber", "manor", "market", "mine", "observatory", "orrery", "range", "roundhouse", "school", "shrine", "stable", "statue", "tavern", "theater", "tower", "townhall", "townhouse", "warehouse", "watchfire", "watermill", "well", "windmill", "workshop"}
 
 
 def good_plan(f, kind):
