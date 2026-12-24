@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): it rains and storms, the town is mirrored in the puddles, and "Show my town" films it with music. Tested by touch and in unit tests, seen in software graphics; its speed on a real phone is not known.
+
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): towns that have built something send tribute: carts on the real roads, unloaded at the end of Joseph's and carried in by his people. No danger on the way yet, and no tax. Tested by touch and in unit tests; not tried on a real phone.
 
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): every building can be made bigger with wings, gardens or yards, and floors under it, and wall towers too; towers have doors where walls meet them; horses, hens, dogs, cats and one raccoon live in the town; a granary shows its food. Tested by touch and in unit tests, seen in software graphics; not tried on a real phone.

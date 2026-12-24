@@ -26,9 +26,9 @@ A living world that runs alongside Joseph's own life. About the year 1300: he is
 | 4 Decorations | 5% | adaptive walls, roads, rivers | two, L, 2x2 up to 3x3; braziers, plants, props, wall decor |
 | 5 Heroes and town budgets | 0% | designs agreed for Sebastian | all |
 | 6 Shared Wonder, research, expeditions, the great battle | 0% | | all |
-| 7 Weather, puddles, better light | 10% | hours, seasons, cloud shadow | rain, wet ground, reflections |
+| 7 Weather, puddles, better light | 75% | hours, seasons, cloud shadow; rain, storms, wet ground with the town mirrored in it, lightning, thunder (`js/storm.js`); Show my town (`js/show.js`) | what weather does to people, fields and roads |
 
-Whole vision: about 52%.
+Whole vision: about 55%.
 
 ## Next: sizing buildings, with builders (Joseph, 23 Dec, moved to the front: "that's what I want to play with")
 - **Drag to size** in place of merging: length, depth and height, and pulling out part of a wall makes a wing (L, T, U). "It can't just be dragged out and stretched. It needs to add detail and feel like leveling up when you're spending more and more to make it bigger." Homes first. (The House, the Cottage and the Townhouse: arrows on its sides and its roof, a tap on one part of it to pull only that part.)
