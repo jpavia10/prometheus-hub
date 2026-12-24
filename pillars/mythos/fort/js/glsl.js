@@ -4,7 +4,7 @@
      view drawn once from above, then sampled by everything), low mist, haze and one tone curve. */
 export const COMMON = /* glsl */`
 precision highp float; precision highp int; precision highp sampler2D; precision highp sampler2DShadow; precision highp sampler2DArray; uniform sampler2DArray tPh, tRl; uniform float uPhoto, uFine;
-uniform float uFlip, uMirP, uRainy, uFlash, uMirOn; uniform vec3 uMirK; uniform sampler2D tMir; uniform float uTime, uPx, uSnow, uWet, uLamp, uMist, uCloud, uExpo, uShadowOn, uGlowy, uWind, uYaw;
+uniform vec4 uCutBox; uniform float uFlip, uMirP, uRainy, uFlash, uMirOn; uniform vec3 uMirK; uniform sampler2D tMir; uniform float uTime, uPx, uSnow, uWet, uLamp, uMist, uCloud, uExpo, uShadowOn, uGlowy, uWind, uYaw;
 uniform vec4 uSeason; /* spring summer autumn winter weights */
 uniform vec3 uSun, uSunCol, uSky, uGnd, uFog, uMistCol, uRight, uFwd, uViewDir;
 uniform sampler2D tNoise, tWave, tLamp; uniform vec4 uLampRect; uniform sampler2DShadow tShadow; uniform mat4 uShadowM; uniform float uShadowTexel; uniform vec2 uFocus; uniform float uViewH; uniform int uSpellN; uniform vec4 uSpell[4]; uniform vec3 uSpellC[4]; /* a spell's own lights: where, how far, what colour (glow.js) */
@@ -67,7 +67,7 @@ export const SITE_FRAG = (v) => v.replace("in vec4 vC; flat in vec3 vM;", "in ve
     float x=clamp(vLoc.x+.5,0.,1.), sw=clamp((since-.055)/.065,0.,1.)*1.25, str=texture(tNoise,vec2(vLoc.y*2.3+vSeed,vLoc.x*.35)).r; lime=how>9.5?smoothstep(.0,.16,sw-.6*str):smoothstep(-.02,.05,sw-x*.8-str*.32); if(vJob.w<=0.) { lime=1.; wet=0.; } } }`).replace("/*SITE*/", `
   if(vJob.x>5.5&&vJob.x<6.5||vJob.x>9.5&&vJob.x<10.5){ vec3 al=vec3(vN.z,0.,-vN.x); N=normalize(N+(al*dab.x+vec3(0.,dab.y,0.))*.9); c*=mix(vec3(.60,.43,.285)*(.86+.28*texture(tNoise,vLoc*1.9).a),vec3(1.),lime); c*=mix(1.,.56,wet*(1.-lime)); spec+=wet*(1.-lime)*.10*pow(max(dot(N,normalize(uSun+uViewDir)),0.),12.); }
   else if(m==6) c*=mix(vec3(1.),vec3(1.72,1.74,1.46),vJob.w);`);
-export const OBJ_DEPTH = /* glsl */`in float vCut, vY; out vec4 o; void main(){ if(vY>vCut) discard; o=vec4(1.); }`;
+export const OBJ_DEPTH = /* glsl */`in float vCut, vY; in vec3 vW; out vec4 o; void main(){ bool neat=vCut>400.&&vCut<900.; if(vY>(neat?vCut-500.:vCut)&&(!neat||uCutBox.z<=0.||all(lessThan(abs(vW.xz-uCutBox.xy),uCutBox.zw)))) discard; o=vec4(1.); }`;
 export const OBJ_FRAG = /* glsl */`
 in vec3 vN, vW; in vec2 vUv; in vec4 vC; flat in vec3 vM; flat in float vSeed; in float vY; in float vCut; uniform vec4 uGhost; uniform float uSeg; out vec4 outC;
 /* rows of blocks: x = joint mask, y = a random number for the block, z = height within it */
@@ -76,7 +76,7 @@ vec3 scan(int l, vec2 u, float s, float bump, inout vec3 N, out float hg){ vec2 
 vec3 hue(vec3 c, float k){ float l=max(dot(c,vec3(.3,.59,.11)),.02); return mix(vec3(1.),min(c/l,vec3(2.2)),k); }
 vec3 blocks(vec2 u, vec2 s, float off){ vec2 q=u/s; float r=floor(q.y); q.x+=off*r+h11(r*3.7)*.35; vec2 c=floor(q), f=fract(q); vec2 e=min(f,1.-f)*s; float w=min(e.x,e.y); return vec3(w,h21(c+vec2(3.1,7.7)),f.y); }
 void main(){
-  if(uGhost.a<-1.) discard; if(vCut<900.){ /* the top of unfinished work is never a straight line: whole stones and boards, some courses further on than others */ float run=abs(vN.x)>abs(vN.z)?vW.z:vW.x, row=floor(vY/.042), at=run/.085+.5*mod(row,2.), far=floor(run/.34); float top=vCut+(h21(vec2(floor(at),row+3.))-.5)*.05+(h21(vec2(far,7.))-.5)*.10; if(abs(vN.y)<.75?(row+.6)*.042>top:vY>vCut+(h21(floor(vW.xz/.09))-.5)*.09) discard; }
+  if(uGhost.a<-1.) discard; if(vCut>400.&&vCut<900.){ /* taken down to look inside: a clean edge */ if(vY>vCut-500.&&(uCutBox.z<=0.||all(lessThan(abs(vW.xz-uCutBox.xy),uCutBox.zw)))) discard; } else if(vCut<900.){ /* the top of unfinished work is never a straight line: whole stones and boards, some courses further on than others */ float run=abs(vN.x)>abs(vN.z)?vW.z:vW.x, row=floor(vY/.042), at=run/.085+.5*mod(row,2.), far=floor(run/.34); float top=vCut+(h21(vec2(floor(at),row+3.))-.5)*.05+(h21(vec2(far,7.))-.5)*.10; if(abs(vN.y)<.75?(row+.6)*.042>top:vY>vCut+(h21(floor(vW.xz/.09))-.5)*.09) discard; }
   int m=int(vM.x+.5); vec3 N=normalize(vN), c=lin(vC.rgb)*.84; float ao=vC.a, glow=0., spec=0., wrap=0.; vec2 u=vUv; vec3 em=vec3(0.);
   float fw=max(fwidth(u.x),fwidth(u.y)); vec4 nz=texture(tNoise,vW.xz*.21+vec2(vW.y*.17,vSeed)); float grain=texture(tNoise,(abs(N.y)>.6?vW.xz:vec2(vW.x+vW.z,vW.y))*1.1).a;
   vec2 q=uSeg>.5&&uSeg<1.5?vUv:abs(N.x)>abs(N.z)+.02?vec2(vW.z,vUv.y):vec2(vW.x,vUv.y); float seedy=h11(vSeed*91.7), seedz=h11(vSeed*37.3+.2); /* no two roofs and no two walls of plaster quite alike */ if(uSeg<.5){ if(m==9) c*=mix(vec3(.74,.80,.90),vec3(1.16,1.05,.86),seedy)*(.84+.30*seedz); else if(m==8) c*=mix(vec3(.84,.80,.76),vec3(1.08,1.04,.90),seedy)*(.88+.2*seedz); else if(m==10) c*=mix(vec3(.90,.94,1.04),vec3(1.06,1.,.94),seedy); else if(m==4||m==20) c*=mix(vec3(.90,.94,1.0),vec3(1.05,.98,.84),seedz)*(.93+.12*seedy); }
