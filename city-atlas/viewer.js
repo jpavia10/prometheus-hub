@@ -589,7 +589,7 @@ async function toFort(){
   await pause(420);if(left)return;const url=new URL(step.href);url.searchParams.set('way','fort');step.href=url.href;ctrl.abort();step.click();
  }catch{if(!left)location.assign(FORT)}
 }
-way.onclick=toFort;way.hidden=false;
+if(way){way.onclick=toFort;way.hidden=false}/* the lab opens this viewer without the button */
 let resizeTimer;function adapt(){if(busy){resizeTimer=setTimeout(adapt,100);return}
  const oldW=W,oldH=H;W=innerWidth;H=innerHeight;
  const adaptView=(p,k)=>p?camera.resize(p,...size(k),oldW,oldH,W,H,maxZoom(k)):p;
