@@ -1583,6 +1583,20 @@ with sync_playwright() as p:
           and mw.get("garage") == 0 and any("future" in d for d in mw["dialogs"]) and mw.get("back", [0, 0])[0] > 0 and mw["back"][0] == mw["back"][1] and not mw["errors"],
           "; ".join(f"{k} {v}" for k, v in mw.items()))
 
+    # WAY-1 (2026-12-23, Joseph: "a button on the Prometheus Hub homepage that brings me through the transitions ... So I can not have to click all these buttons every time I want to open the game"): one tap on the city's
+    # button goes to the Theatre District, the storyteller's arch, inside, over to the Fort on the table, whose button says Enter the Fort, and in; going back stays in the room and doesn't set off again
+    wy, errsw = {}, []
+    try:
+        cw = b.new_context(viewport={"width": 384, "height": 832}, has_touch=True, is_mobile=True); pw = cw.new_page(); pw.on("pageerror", lambda e: errsw.append(str(e)[:200])); pw.goto(URL); pw.wait_for_selector(".ff-leave, #way-fort:visible", timeout=40000)
+        if pw.locator(".ff-leave").count(): pw.tap(".ff-leave")
+        pw.wait_for_selector("#way-fort", state="visible", timeout=30000); pw.wait_for_timeout(1500); wy["says"] = pw.inner_text("#way-fort").strip(); wy["tall"] = pw.locator("#way-fort").bounding_box()["height"]; seen = []; pw.on("framenavigated", lambda f: seen.append(f.url.split("/", 3)[-1]))
+        pw.tap("#way-fort"); pw.wait_for_url("**/interiors/?room=mythos*", timeout=60000); pw.wait_for_function("() => document.querySelector('#subject')?.textContent === 'The Fort'", timeout=60000); wy["room"] = pw.inner_text("#open"); pw.wait_for_url("**/mythos/fort/**", timeout=60000); wy["steps"] = [any("place=theatre" in u for u in seen), any("room=mythos" in u for u in seen)]
+        pw.go_back(); pw.wait_for_url("**/interiors/?room=mythos*", timeout=60000); pw.wait_for_timeout(6000); wy["stays"] = "/interiors/" in pw.url and "way=" not in pw.url
+        cw.close()
+    except Exception as e: wy["failed"] = str(e)[:240]
+    proof("WAY-1", "One tap on the city's button takes the whole way to the Fort: the Theatre District, the storyteller's arch, the room, the Fort on its table and in; coming back leaves him in the room",
+          not wy.get("failed") and wy.get("says") == "Play the Fort" and wy.get("tall", 0) >= 44 and wy.get("room") == "Enter the Fort" and wy.get("steps") == [True, True] and wy.get("stays") is True and not errsw, str(wy) + str(errsw[:2]))
+
     # FORT-1 (2026-12-21): Mythos's Fort, on the path a finger takes. The Mythos page's own door opens the game; it draws in WebGL; the
     # shared world holds every town with Joseph's land empty; a tap lays a wall, a drag a line; another town's land refuses; the page is
     # closed and opened again and every piece is back; the first save is wiped and the second copy brings it back. ?keep=1 only draws when asked.

@@ -570,6 +570,26 @@ document.addEventListener('keydown',e=>{
  else if(k==='l')action('layers');else if(k==='0')glide(active?hero(active):reset(place));else if(k==='+'||k==='='||k==='-')refocus(W/2,H/2,view.s*(k==='-'?.8:1.25));
  else if(k.startsWith('arrow')){e.preventDefault();let h=88/view.s;paint({...view,x:view.x+(k==='arrowright'?h:k==='arrowleft'?-h:0),y:view.y+(k==='arrowdown'?h:k==='arrowup'?-h:0)})}
 });
+/* The whole way to the Fort in one tap (Joseph, 23 Dec 2026: "a button on the Prometheus Hub homepage that brings me through the transitions from the homepage to the district, to the step inside the theater,
+   to step inside the storyteller arch ... So I can not have to click all these buttons every time I want to open the game"). Every step is the one he would take himself, one after the other; the room does the
+   last two (interiors/room.mjs, way=fort). A tap anywhere on the way goes straight in. */
+const way=$('way-fort'),FORT='pillars/mythos/fort/';let onWay=false;
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+async function toFort(){
+ if(busy||routing||onWay||window.FirstFire?.active)return;
+ if(motion){location.assign(FORT);return}
+ onWay=true;way.classList.add('on');way.querySelector('span').textContent='Skip';
+ let left=false;const straight=e=>{if(left||e.type==='keydown'&&!['Escape','Enter',' '].includes(e.key))return;left=true;e.preventDefault();e.stopImmediatePropagation();location.assign(FORT)};
+ const ctrl=new AbortController();setTimeout(()=>{if(onWay)for(const t of ['pointerdown','keydown'])addEventListener(t,straight,{capture:true,signal:ctrl.signal})},250);
+ addEventListener('pagehide',()=>{ctrl.abort();onWay=false;way.classList.remove('on');way.querySelector('span').textContent='Play the Fort'},{once:true});
+ try{
+  await go('theatre','mythos',true);
+  let step=null;for(let i=0;i<16&&!left&&!(step=active==='mythos'&&entryMode&&!busy&&info.querySelector('[data-room]'));i++)await pause(120);
+  if(left)return;if(!step){location.assign(FORT);return}
+  await pause(420);if(left)return;const url=new URL(step.href);url.searchParams.set('way','fort');step.href=url.href;ctrl.abort();step.click();
+ }catch{if(!left)location.assign(FORT)}
+}
+if(way){way.onclick=toFort;way.hidden=false}/* the lab opens this viewer without the button */
 let resizeTimer;function adapt(){if(busy){resizeTimer=setTimeout(adapt,100);return}
  const oldW=W,oldH=H;W=innerWidth;H=innerHeight;
  const adaptView=(p,k)=>p?camera.resize(p,...size(k),oldW,oldH,W,H,maxZoom(k)):p;
