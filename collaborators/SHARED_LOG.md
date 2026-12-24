@@ -1,3 +1,14 @@
+## [2026-12-23] Claude · The Fort: a blacksmith, charcoal, and a master smith
+
+"We definitely need a blacksmith, like a deep." (Joseph, 23 Dec).
+
+- **Ore is not iron.** With a forge in town the mine sends up ore, and the forge smelts it. With **charcoal** (new: the charcoal burner, 2 by 2, timber smoldering under earth) it gets more iron from the same ore. With no forge the mine gives iron as it always has.
+- **The blacksmith** (new, 3 by 3, `js/smith.js`): a forge floor open to the yard, hammers going, sparks at every blow. Tools first, then weapons and the farrier with a horse at his rail, then armor and a second fire. It makes what the town lacks most, and rests when nobody lacks anything.
+- **Used, not only stored** (`js/kit.js`): people with a trade work faster with a good tool, which wears out in a day; each soldier takes one weapon and one suit of armor for life, and hits harder and stands more; shod horses and carts go faster. Nothing is handed out while there is fighting.
+- **A master smith.** Whoever has made most is the master, by name, and rises from apprentice to grand master. The better he is, the better what he makes. Now and then he makes something that gets a name, and the most tried soldier carries it. If that soldier falls it comes home, and goes to the next.
+- Also mended: a saved town where people smoked or drank could not open (caught by the browser proof before it was released; now a unit test).
+- Checked: 9 unit tests of the rules, and FORT-1 mines, burns, smelts and forges.
+
 ## [2026-12-23] Claude · The Fort: bread, beer, cider, mead and wine
 
 "We also need wine and other vices." (Joseph, 23 Dec), and the goods agreed that evening (`docs/FORT-GOODS.md`).
