@@ -1,3 +1,16 @@
+## [2026-12-24] Claude and Claude Duet · The Fort: a kiln, a lime kiln, a masons' yard, dyers and an apothecary
+
+Five workshops of 3 by 3 (Duet, FD-6, after Gemini's sheets GA-1), wired in with rules of their own.
+
+- **The brick kiln** (`js/kiln.js`) takes clay, which the quarries dig as soon as there is a kiln, and fires what there is least of: pots, bricks, and roof tiles from level 3. Pots stand in every kitchen, food keeps in them, and one breaks after about two days.
+- **The lime kiln** (`js/limekiln.js`) burns stone with coal or timber. Builders with mortar finish a big job a fifth sooner.
+- **The masons' yard** (`js/masonry.js`) squares rough stone: three blocks do the work of four. From level 3 a building is raised with blocks, bricks and tiles in place of some of the stone and planks, and what they replace goes back to the stores.
+- **The dyers** (`js/dyehouse.js`) boil blue, red and yellow, the one there is least of; the traders' indigo gives twice as much blue. New clothes are dyed while there is color, people walk about in it, and it cheers them.
+- **The apothecary** (`js/apothecary.js`) steeps herbs in honey or wine. With medicine a soldier in bed is up half as soon again, and the sickest of the townspeople gets a dose every minute.
+- **From Muse's playtest (FM-1):** the loading screen shows how far it is; the top bar has its pictures at once (`art/goods.webp`, photographed from the models by `tools/fort/goods_sheet.py`); and over every building site hangs a small sign with how far it has come, or what it waits for. A touch opens its card.
+- Not yet: fields of woad, madder, weld and herbs; glazed windows; tiles on roofs he already has.
+- Checked: 9 unit tests of the rules, Duet's of the models, and a step in FORT-1 that runs all five.
+
 ## [2026-12-24] Claude and Gemini · The Fort: rope, flax and bows, and the Red Lantern
 
 "Bowstrings are often made from flax ... for a siege, likely would need a rope. Carts and ships would need ropes and rigging ... add the crop flax and an artisan to craft bowstrings" (Joseph, 24 Dec).

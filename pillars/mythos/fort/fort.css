@@ -54,6 +54,7 @@ body[data-mode=build] #side{gap:6px}
 /* while a card is open the news comes in above it, clear of its buttons */body:not([data-mode=build]):not([data-mode=army]):has(#card:not([hidden])) #toast{bottom:auto;top:calc(214px + var(--safe-t,0px));left:12px;max-width:min(calc(100vw - 92px),440px);text-align:left;transform:translate(0,-10px)}body:not([data-mode=build]):not([data-mode=army]):has(#card:not([hidden])) #toast.on{transform:none}
 body[data-mode=build] #toast,body[data-mode=build] #card{bottom:calc(var(--tray,310px) + 10px)}
 #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#signs{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}#signs button{position:absolute;left:0;top:0;display:grid;gap:3px;justify-items:center;padding:3px 8px 5px;min-width:46px;border:0;border-radius:8px;background:rgba(24,18,13,.8);color:#f0ead8;font-size:12px;line-height:1.1;font-weight:600;white-space:nowrap;pointer-events:auto}#signs button[hidden]{display:none}#signs s{order:2;position:relative;width:100%;height:3px;border-radius:2px;background:#f0ead833;overflow:hidden}#signs s::after{content:"";position:absolute;inset:0;background:#e9b15a;transform-origin:0 50%;transform:scaleX(var(--k,0))}
 #labels button{position:absolute;left:0;top:0;pointer-events:auto;transform-origin:50% 100%;padding:5px 12px 6px;min-height:44px;border-radius:22px;background:var(--panel);border:1px solid var(--c,#f1ecdc55);font-size:14px;font-weight:600;line-height:1.15;white-space:nowrap;box-shadow:0 3px 14px #0008}
 #labels small{display:block;font-weight:400;font-size:12px;color:var(--dim)}
 #sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:86dvh;border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;background:var(--solid);color:var(--paper);padding:0;overflow:auto;overscroll-behavior:contain}
@@ -65,13 +66,14 @@ body[data-mode=build] #toast,body[data-mode=build] #card{bottom:calc(var(--tray,
 .where{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;margin:10px 0 4px;align-items:start}.where i{width:11px;height:11px;border-radius:50%;margin-top:6px;background:var(--good)}.where i.warn{background:var(--warn)}.where i.bad{background:var(--bad)}.where b{font-weight:600}.where span{color:#dcd3bf;display:block;font-size:14px;line-height:1.45}
 input[type=range]{width:100%;height:44px;accent-color:var(--brass);background:transparent}
 #boot{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 44%,#3a2b1c,#17110b 70%);transition:opacity .6s}#boot.off{opacity:0;pointer-events:none}
+#bootbar{display:block;position:relative;width:190px;height:4px;margin:18px auto 0;border-radius:2px;background:#f0ead81f;overflow:hidden}#bootbar::after{content:"";position:absolute;inset:0;border-radius:2px;background:#e9b15a;transform-origin:0 50%;transform:scaleX(var(--k,.04));transition:transform .5s}
 #boot div{text-align:center;padding:24px}#boot b{display:block;font:600 44px/1 var(--name);margin:16px 0 4px}#boot span{color:var(--dim)}#boot a{display:block;margin-top:26px;color:var(--dim);padding:12px;font-size:14px}
 #boot i{display:block;width:10px;height:15px;margin:0 auto;background:#ffdfa7;border-radius:55% 25% 55% 45%;box-shadow:0 0 18px 5px #ea89358a,0 0 70px 24px #cc5a1433;animation:fl 1.6s ease-in-out infinite alternate}@keyframes fl{to{transform:scale(1.12,1.25) rotate(4deg)}}
 #retry{margin-top:18px;background:var(--brass);color:var(--ink);border-radius:12px;min-height:46px;padding:0 22px;font-weight:600}
 #perf{position:fixed;left:10px;top:calc(68px + var(--safe-t));z-index:4;background:#0a1117d9;border-radius:10px;padding:6px 10px;font:500 12px/1.4 ui-monospace,monospace;color:#cfe3c8;pointer-events:none;white-space:pre}
 @media(min-width:760px){#dock{left:50%;right:auto;transform:translateX(-50%);bottom:14px;border:1px solid var(--line);border-radius:18px;padding:6px;width:620px}#tray{left:50%;right:auto;transform:translateX(-50%);bottom:90px;width:min(860px,94vw);border:1px solid var(--line);border-radius:18px}#card{bottom:100px}#mapwrap{width:168px;height:168px}#side{top:190px}#sheet{inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;width:420px;border-radius:0;border-width:0 0 0 1px}#toast{bottom:104px}}
 @media(max-height:560px){#side{top:10px;right:122px;flex-direction:row}#mapwrap{width:88px;height:88px}#pieces canvas{height:46px;width:52px}}
-@media(prefers-reduced-motion:reduce){#boot i{animation:none}#toast,#boot{transition:none}}
+@media(prefers-reduced-motion:reduce){#boot i{animation:none}#toast,#boot,#bootbar::after{transition:none}}
 /* while a big building is being placed, the pieces step away so the ground can be seen */
 body[data-plan] #tray{display:none}body[data-mode=build][data-plan] #card{bottom:calc(80px + var(--safe-b))}body[data-plan] #toast{display:none}
 @media(min-width:760px){body[data-mode=build][data-plan] #card{bottom:100px}}
@@ -151,7 +153,7 @@ body:is([data-mode=army],[data-mode=build]) :is(#sky,#sound,#fit){display:none}
 /* tribute on the road (journeys.js) */
 .row.van{align-items:flex-start;padding:10px 0}.row.van .dot{margin-top:7px}.row.van .bill{margin-top:6px}.row.van:disabled{opacity:1;cursor:default}#card .load{justify-content:flex-start}#sheet .row.van em{margin-top:3px;flex:none;white-space:nowrap}
 /* Show my town (show.js): everything but the picture steps aside */
-body[data-show] :is(#top,#side,#dock,#tray,#card,#toast,#labels,#stores,#goal,#works,#mapwrap,#grips,#spin,#army){visibility:hidden!important}
+body[data-show] :is(#top,#side,#dock,#tray,#card,#toast,#labels,#signs,#stores,#goal,#works,#mapwrap,#grips,#spin,#army){visibility:hidden!important}
 #film{position:fixed;inset:0;z-index:40;border:0;padding:0;background:none;cursor:pointer;color:#f6efdf;display:block;width:100%;text-align:center;-webkit-tap-highlight-color:transparent}
 #film i{position:absolute;left:0;right:0;pointer-events:none}#film .bar{top:0;height:7vh;background:#000}#film .bar.low{top:auto;bottom:0}#film .dark{inset:0;background:#000;opacity:0;transition:opacity .42s}#film.dim .dark{opacity:1}#film.cut:not(.dim) .dark{animation:film-in .9s ease-out both}@keyframes film-in{from{opacity:1}to{opacity:0}}
 #film b,#film span{position:absolute;left:6vw;right:6vw;opacity:0;text-shadow:0 2px 26px #000c,0 1px 3px #000}#film.on b,#film.on span{animation:film-say 7s ease both .7s}@keyframes film-say{0%{opacity:0;transform:translateY(8px)}18%,72%{opacity:1;transform:none}100%{opacity:0}}

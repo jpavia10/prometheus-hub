@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): a brick kiln, a lime kiln, a masons' yard, dyers and an apothecary, with ten new goods that people use. Unit-tested and played in the browser proof; how fast pots break and how much time mortar saves are guesses. Medicine and dyes need honey or wine and timber only: the herbs, woad, madder and weld are not crops yet.
+
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): a ropewalk, a bowyer, flax, and the Red Lantern. Unit-tested and played in the browser proof; how long a rope lasts is a guess, and cranes, ships and siege engines don't use any yet.
 
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): a mages' tower, and a spell that wakes a felled wood. Unit-tested and played in the browser proof; what it costs is a guess, and its speed on a real phone hasn't been measured.
