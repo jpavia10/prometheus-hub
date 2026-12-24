@@ -22,6 +22,7 @@ export class Mesh {
   dir(v) { const t = this.T; return [v[0] * t.c + v[2] * t.s, v[1], -v[0] * t.s + v[2] * t.c]; }
   fine(fn) { if (this.lod === 0) fn(this); return this; }
   mid(fn) { if (this.lod <= 1) fn(this); return this; }
+  /* where a building that isn't made of wings can be looked into (inside.js): a round one gives the inside radius of each floor */ room(o) { if (!this.rooms) return this; const p = this.pt([o.x || 0, 0, o.z || 0]), w = o.round ? o.round[0] * 2 : o.w, d = o.round ? w : o.d; this.rooms.push({ n: 1, base: .08, st: .34, doors: [[0, 0, .15]], ...o, x: p[0], z: p[2], y: 0, w, d }); return this; }
   light(x, y, z, r, k = 1, tint = 0) { const q = this.pt([x, y, z]); this.lights.push([...q, r, k, tint]); return this; }
   smoke(x, y, z, k = 1) { this.smokes.push([...this.pt([x, y, z]), k]); return this; }
   flame(x, y, z, k = 1) { this.flames.push([...this.pt([x, y, z]), k]); return this; }

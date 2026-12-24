@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): most buildings can be looked into, with furnished rooms and the people who are really there. Unit-tested for every building and floor and played in the browser proof; not yet seen on a real phone, and the roundhouse has no inside yet.
+>
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): Lord Joseph lives in the town. The game opens on him, he goes about his day, he goes where he is sent, and he cannot die. His rules are unit-tested and he is met in the browser proof; how he looks and moves on a real phone has not been seen yet.
 >
 > 23 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the mine sends up ore, the forge smelts it, and a blacksmith makes tools, weapons, horseshoes and armor; the best smith becomes the master and sometimes makes a named piece. The rules are unit-tested and it is played through in the browser proof; how much stronger it makes an army is a guess until raids have been fought with it. A soldier's figure does not change with his gear yet: it is told on his card.
