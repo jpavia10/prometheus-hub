@@ -7,7 +7,7 @@ Agreed with Joseph on 23 December 2026, 17:59 to 18:08. "Make sure everything yo
 **The standard for every building** (Joseph, 23 Dec, on a chimney and a thatched ridge with no texture): "Stuff like that is unacceptable, especially when the roof has that much detail on it." No bare face on anything. `tools/fort/bare.mjs` lists them; the unit test keeps the list empty.
 
 ## Built so far (kept up to date with each release)
-Timber, beams and planks, with real trees, a sawmill and foresters. Hemp, cloth, clothes, smokeleaf. Grain, flour, bread. Beer, cider, mead, grapes, wine. Ore, charcoal, iron, tools, weapons, horseshoes, armor, and a master smith. Every one of them is made by people he can watch, is counted, and is used by somebody. Lord Joseph lives in the town, and the game opens on him.
+Timber, beams and planks, with real trees, a sawmill and foresters. Hemp, cloth, clothes, smokeleaf. Grain, flour, bread. Beer, cider, mead, grapes, wine. Ore, charcoal, iron, tools, weapons, horseshoes, armor, and a master smith. Every one of them is made by people he can watch, is counted, and is used by somebody. Lord Joseph lives in the town, and the game opens on him. Roofs lift off, and there are rooms with people in them.
 
 ## Goods
 

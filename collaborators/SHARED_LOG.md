@@ -1,3 +1,13 @@
+## [2026-12-23] Claude · The Fort: look inside
+
+Approved by Joseph on 23 Dec: "See inside. A tap lifts the roof: real rooms with the people who live and work there."
+
+- **Look inside** is on the card of every building that has an inside. The roof and the walls above head height come off, the view moves in, and he can go from floor to floor. A tap on anyone in there opens who it is.
+- **The rooms are the building's own** (`js/inside.js`): every wing says where it stands, and homes of his own shape are read from their plan, room by room with doorways between. What stands in a room follows from what the building is, and is the same every time: hearth and table, beds, looms, vats, bunks, books, pews before the altar, the great hall with his chair and two long tables, millstones, a telescope.
+- **The people are the real ones** (`js/peek.js`): whoever lives there at meals and at night, whoever works there by day, guests at the tavern. Nobody is drawn inside while they are out in the street.
+- Not yet: the roundhouse, and open-sided places where there is no roof to lift.
+- Checked: 6 unit tests over every building, level and floor, and a step in FORT-1 that lifts a roof, finds the family at supper, goes upstairs and puts it back.
+
 ## [2026-12-23] Claude · The Fort: Lord Joseph
 
 "Whenever I boot into the game, it should always zoom in to wherever he is" (Joseph, 23 Dec, with two pictures "For my hero").
