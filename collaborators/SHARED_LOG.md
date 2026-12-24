@@ -1,3 +1,21 @@
+## [2026-12-24] Claude and Duet · The Fort: four houses, twenty-four faces, and the bandits off his land
+
+- **Four houses, modeled by Duet (FD-8), put into the game by Claude.** The cooper makes barrels from planks; a dozen people need one, and in good barrels beer, cider, mead and wine no longer go sour (a quarter less is used up). The joiner makes chairs, tables and beds, one set for each home, and the people like it. The gaming house is a new pleasure under "His people": shut, small stakes or high stakes; the town has its share, and at high stakes some lose their wages. With a firehouse fires break out about half as often and the water comes faster.
+- **Twenty-four townspeople by Duet (FD-7), approved by Joseph on 24 Dec.** Each of his people has one of these faces, always the same one, and it changes as they grow up and grow old.
+- **The raiders' camp stands outside his land** (Joseph: it "shouldn't be on my territory"; Duet's patch). A camp that already stands on it is struck and set up over the border with all they took. Raiders are seen where their road comes near the town. Soldiers march there at twice the pace while no raider is in sight.
+- From FD-9 on Duet finishes whole rounds itself (its homework page says how); Claude checks and merges.
+- Checked: 1,885 unit tests and a new step "houses" in FORT-1. The towns of the balance tool have none of the four houses yet, so how barrels and furniture run over weeks is not known.
+
+## [2026-12-24] Claude · The Fort: fire, and the line of buckets
+
+"Fire + bucket line" (docs/FORT-GOODS.md, approved by Joseph on 23 Dec).
+
+- `js/fires.js`: now and then a spark finds straw, at the baker's, at the forge, in a kitchen in winter. People run to the nearest well, stand in a line and pass buckets from hand to hand; children run back with the empty ones; the last one throws.
+- One button rings the bell and goes there. With the bell the soldiers come too, and it is out sooner. Rain helps. Without a well near by they beat it out with sacks, which takes longest.
+- Nothing of his is lost: what has burnt is shut for two to five minutes, smokes a while, and is mended. Never in a raid or in the rain, and never in a hamlet. There are none while he is away. Thatch burns more easily than tile, and slate hardly at all.
+- About once in forty minutes to an hour and a half of his own time.
+- Checked: 8 unit tests and a step in FORT-1.
+
 ## [2026-12-24] Claude · The Fort: easier to read
 
 From Muse's playtest (FM-1, 24 Dec): what was still open of the 22 findings and could be put right at once.

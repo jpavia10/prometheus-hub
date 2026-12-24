@@ -7,7 +7,7 @@ Agreed with Joseph on 23 December 2026, 17:59 to 18:08. "Make sure everything yo
 **The standard for every building** (Joseph, 23 Dec, on a chimney and a thatched ridge with no texture): "Stuff like that is unacceptable, especially when the roof has that much detail on it." No bare face on anything. `tools/fort/bare.mjs` lists them; the unit test keeps the list empty.
 
 ## Built so far (kept up to date with each release)
-Timber, beams and planks, with real trees, a sawmill and foresters. Hemp, cloth, clothes, smokeleaf. Grain, flour, bread. Beer, cider, mead, grapes, wine. Ore, charcoal, iron, tools, weapons, horseshoes, armor, and a master smith. Ham, lard, eggs, feathers, wool, hides, leather, boots, saddles, candles and arrows. Coal, silver and salt from deep in a mine. Every one of them is made by people he can watch, is counted, and is used by somebody. Three traders come with ten goods that cannot be made here, and a caravanserai hosts them. A mages' tower, whose mages can wake a felled wood, call rain, and strike raiders with lightning. Rope, flax, linen thread, bows and bowstrings. Clay, pots, bricks, roof tiles, sand, glass, lime, squared blocks, three dyes and medicine. Lord Joseph lives in the town, and the game opens on him. Roofs lift off, and there are rooms with people in them. Sebastian, Sylade and Prometheus live in the town and work in it, and the raiders' chief is a man with a name. Lord Joseph holds court before his door. The seasons turn with the town's year, and firewood keeps the homes warm in winter.
+Timber, beams and planks, with real trees, a sawmill and foresters. Hemp, cloth, clothes, smokeleaf. Grain, flour, bread. Beer, cider, mead, grapes, wine. Ore, charcoal, iron, tools, weapons, horseshoes, armor, and a master smith. Ham, lard, eggs, feathers, wool, hides, leather, boots, saddles, candles and arrows. Coal, silver and salt from deep in a mine. Every one of them is made by people he can watch, is counted, and is used by somebody. Three traders come with ten goods that cannot be made here, and a caravanserai hosts them. A mages' tower, whose mages can wake a felled wood, call rain, and strike raiders with lightning. Rope, flax, linen thread, bows and bowstrings. Clay, pots, bricks, roof tiles, sand, glass, lime, squared blocks, three dyes and medicine. Barrels that keep the drink, furniture for the homes, a gaming house, and a firehouse. Lord Joseph lives in the town, and the game opens on him. Roofs lift off, and there are rooms with people in them. Sebastian, Sylade and Prometheus live in the town and work in it, and the raiders' chief is a man with a name. Lord Joseph holds court before his door. The seasons turn with the town's year, and firewood keeps the homes warm in winter. Fires break out now and then, and the town puts them out with buckets.
 
 ## Goods
 
@@ -44,7 +44,7 @@ Each lifts the mood at a price. A few people get hooked, and that is part of who
 |---|---|---|
 | Beer, wine, mead, cider | an evening at the tavern | a slow morning after too much |
 | Smokeleaf | evenings on a bench, at the tavern, round a fire | slower work the next morning |
-| Dice | cheap fun | some gamble away their wages |
+| Dice (built, 24 Dec) | cheap fun | some gamble away their wages |
 | The Red Lantern, a brothel (Joseph, 24 Dec, 00:35) | an evening out for grown men and women | wages gone, jealousy at home, now and then an illness the healer has to see to |
 | Poppy | the healer's painkiller | some don't want to stop |
 | Henbane ale | wild nights | bad mornings |
@@ -76,9 +76,10 @@ Put last by Joseph, 18:13 ("put the holiday stuff on the back end, because I'd r
 - **See inside.** A tap lifts the roof: real rooms with the people who live and work there. Right after the first trades.
 - **His court.** Now and then somebody brings him a quarrel or a wish; he decides, and it is remembered. The steward settles it when he is away, so it is never a chore. **Built 24 Dec 2026** (`js/court.js`): weddings, quarrels, wishes, apprentices, the bereaved, and one child with a question.
 - **The mine goes down.** Tunnels to look into, deeper as they dig; one day something old.
-- **A bandit chief with a name** who remembers him, comes back smarter, or offers to ride for him. *Built 24 Dec: all three, in that order.*
+- **A bandit chief with a name** who remembers him, comes back smarter, or offers to ride for him. *Built 24 Dec: all three, in that order.* His camp stands outside Joseph's land.
+- **Peace with the camp** (Joseph, 24 Dec, 11:27: "make a way to make them not attack like peacefully ... Like help the savages"): send food, firewood or a healer; they come to trust him, stop raiding, and end as neighbors. Not built yet: Duet's FD-14.
 - **Walking the town** at street level as Lord Joseph. **Built 24 Dec 2026** (`js/stroll.js`, `js/eye.js`): from his card, "Walk as him"; the left thumb walks, the right one looks round; W A S D and the mouse on a computer.
-- **Fire** and the bucket line: only while he is there; slate makes it rare.
+- **Fire** and the bucket line (built, 24 Dec): only while he is there; slate makes it rare.
 
 ## Forestry, from the tree up (Joseph, 18:15)
 "You might have to add a little bit more depth to the forestry ... it's probably still lacking in a way." Checked in the code and true: no tree was ever felled. Timber appeared at the lumber camp, and `realm.js saw()` turned it into beams and planks inside the stores, unseen.
