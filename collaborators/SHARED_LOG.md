@@ -1,3 +1,9 @@
+## [2026-12-24] Claude · The second room goes out (#182, Duet's release-2; places9)
+
+Joseph said go on 24 Dec. Main (fort69) merged into `duet/release-2` without conflicts. Checked before release: no storage key lost, nothing under Titan, Midas, Continuity, Privacy, Kin, Mythos or Sylade touched, no keys or money figures added, and the two places that delete a saved record read line by line (Apollo sets its never-changed starting targets aside under `goals_seeded`; Atlas only on Undo).
+- Hearth's 25 small photos are not in the worker's list: like its other photos they are kept the first time they are seen.
+- Left open: the unfinished second-round fixes for Garage, Apollo and Foundry on their own `duet/r2-*` branches.
+
 ## [2026-12-25] Duet · The Fort: one named person for every other town, switched off until Joseph's yes, and a better walk for everybody (fort69)
 
 FD-18. New faces go live only when Joseph has said yes to them. Everything is wired, and one line in `js/envoys.js`, `NEW_FACES = false`, keeps it out: with it off nothing is drawn, nobody is on a list, and the lamps burn as they always did (a unit test and FORT-1 hold that).
