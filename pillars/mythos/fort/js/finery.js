@@ -2,7 +2,7 @@
    for it. His strongroom holds more gold, and robbers find half as much. The scriptorium's books teach people to read, slowly, as long as there is a school or a library to read them in; clerks who can read bring in more
    gold. When the books are gone it is forgotten again, slower still. Nothing here needs him. No drawing (goldsmith.js, scriptorium.js). */
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-export const PAIRS = 4, /* pairs to a casket */ VOWS = 1, /* of them a minute */ LEARN = 150, FORGET = 900, /* minutes */ CLERKS = { townhall: .20, bank: .20, embassy: .15, market: .10 }, VAULT = [0, 0, 0, 0, 400, 900], /* more gold in the strongroom, by level */ LOCKED = .5, PLEASED = { rings: 1.6, letters: 1.2 }, READERS = .6; /* of all who are grown, at most */
+export const PAIRS = 4, /* pairs to a casket */ VOWS = 1, /* of them a minute */ LEARN = 150, FORGET = 900, /* minutes */ CLERKS = { townhall: .20, bank: .20, embassy: .15, market: .10 }, VAULT = [0, 0, 0, 0, 400, 900], /* more gold in the strongroom, by level */ LOCKED = .5, PLEASED = { rings: 2, letters: 2 }, READERS = .6; /* of all who are grown, at most */
 export class Finery {
   constructor(R, save) { this.R = R; R.finery = this; this.rings = 0; this.letters = 0; if (save && typeof save === "object") { if (Number.isFinite(save.r)) this.rings = clamp(save.r, 0, 9999); if (Number.isFinite(save.l)) this.letters = clamp(save.l, 0, 1); } }
   /* how many pairs are married */ pairs() { const V = this.R.people; return V ? V.L.reduce((a, p) => a + (p.wed ? 1 : 0), 0) >> 1 : Math.round((this.R.folk || 0) * .3); }

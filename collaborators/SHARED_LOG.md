@@ -1,3 +1,15 @@
+## [2026-12-25] Duet · The Fort: a grown town that holds up for four weeks, and hats off in the tubs (fort71)
+
+FD-22. The numbers of FD-10, 11, 12 and 16 were guesses; now they are weighed and tried.
+- **`tools/fort/weeks.mjs`** has two more towns: `grown` (every kind of building at least once, 60 homes, everybody at work, he raises two buildings a visit and trades) and `friends` (the same, and he sends the camp all three gifts each day). 28 real days with his own breaks. It says what is wrong: a good never made, never used, short for more than a tenth of the time, piling up, a trade without hands.
+- **An absence** (`Realm.absent`, `Realm.away`) goes by in turns of twenty minutes: what is made in one turn is used, burned, eaten and made into something else in the next. In one go of eight hours every shelf was full and then empty, and ten goods (ale, wine, salt, candles, leaf, milk, cheese, smoked food) were short for more than a tenth of the time.
+- **Hands** (`villagers.js`): one for every place first, then the second and the third. When nobody is free, one comes over from where the most are.
+- **Weighed** (`tools/fort/weigh.mjs`): what each of the nine places takes and gives, told in hands. A bath washes 40 instead of 20 and burns half the wood; hounds are worth 40 to 100 in a hundred more game; a hawk brings 7 food instead of 5; smoked food, rings and letters gladden a little more; traders pay more for jewels than for the silver in them.
+- **Oak and pine** (`timber.js`, `fellers.js`): one beam or plank in five more, instead of one in ten, and the woodcutters go four tiles aside for it and not eighteen, which is as far as it pays. They look for oak and pine by turns; before, nobody ever went for a pine.
+- **The windmill** leaves the last of the grain for the goats, the hens and the hounds when the granary is nearly full.
+- **`js/bathers.js`** (new): the same eighteen grown people as in the street, as they sit in the tub: their own faces, wet hair, no hats, the men bare to the waist and the women in a linen shift.
+- **Tests**: `mythos-fort-weigh.test.mjs` (5), `mythos-fort-bathers.test.mjs` (6), more in absence, villagers and timber, and a step of FORT-1 that comes home after eight hours. The table before and after, and every number with its reason: `tools/fort/FD-22_numbers.json`.
+
 ## [2026-12-25] Duet · The Fort: the five people are in, and the lamps are built again (fort70)
 
 FD-18, second part. #239 went out before Joseph's answer; this is what came of it.
