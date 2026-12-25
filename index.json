@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-fort-clocktower-20261225-0901",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/51759558804",
+   "before": {
+    "ref": "main",
+    "commit": "9cc1ae5a2d701465bb67e97e899807b75604a6ef"
+   },
+   "after": {
+    "ref": "duet/fort-clocktower",
+    "commit": "3f572998d112df85921556dbd1052f40728a8d5a"
+   },
+   "taken": "2026-12-25T09:05:47Z"
+  },
+  {
    "label": "duet-fort-bank-20261225-0848",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/51757003121",
