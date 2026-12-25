@@ -1,6 +1,6 @@
 /* What the three wonders are built from (homework FD-19, js/greatclock.js, js/beacon.js, js/rose.js): masons' work of about 1300. Pointed arches with a rim of cut stone, windows of colored glass in lead, round windows with
    tracery, buttresses that step back and arches that fly, pinnacles, parapets, statues in their niches, and what stands about while such a thing is still being built. Nothing in the game uses any of it yet: Joseph picks one first. */
-import { MAT as M, tone, mix } from "./build.js";
+import { MAT as M, tone, mix } from "./build.js"; import { lamp as small } from "./lamps.js";
 export const PI = Math.PI, TAU = PI * 2, h2 = (i, j) => { const v = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453; return v - Math.floor(v); };
 export const GOLD = { m: M.METAL, c: "#d9a93f", ao: 1 }, IRON = { m: M.METAL, c: "#3d3a37", ao: 1 }, OAK = { m: M.PLANK, c: "#6d4e33" }, ROPE = { m: M.CLOTH, c: "#b49a68", ao: 1 };
 export const JEWEL = { blue: "#1f49c4", deep: "#142e8c", ruby: "#c3152c", gold: "#f0b02c", green: "#1f9950", violet: "#7a2fb0", rose: "#ec6a8a", white: "#f2e6c2", sky: "#4aa5e8" };
@@ -61,5 +61,5 @@ export const court = (B, w, o = {}) => { B.box(0, 0, 0, w, .035, w, { m: M.ASHLA
 /* a flat ring of paving, or a part of one, a little above y */
 export const inlay = (B, y, r0, r1, a0, a1, n, o) => { for (let i = 0; i < n; i++) { const a = a0 + (a1 - a0) * i / n, b = a0 + (a1 - a0) * (i + 1) / n, P = (t, r) => [Math.sin(t) * r, y, Math.cos(t) * r], p = r0 < 1e-4 ? [P(a, r1), P(b, r1), [0, y, 0]] : [P(a, r1), P(b, r1), P(b, r0), P(a, r0)]; B.poly(p, { ...o, uv: p.map((q) => [q[0], q[2]]), ao: o.ao || 1 }); } };
 /* a lamp on a post */
-export const lamp = (B, x, y, z, k = 1) => { B.box(x, y, z, .05, .03, .05, { m: M.ASHLAR, c: "#b9ad97" }); B.box(x, y + .03, z, .020, .34 * k, .020, IRON); B.box(x, y + .37 * k, z, .058, .072, .058, { m: M.GLOW, c: "#ffb45a", ao: 1 }); B.mid(() => { for (const a of [-1, 1]) for (const b of [-1, 1]) B.box(x + a * .029, y + .37 * k, z + b * .029, .008, .074, .008, IRON); prism1(B, x, y + .37 * k + .072, z); }); B.light(x, y + .41 * k, z, 1.5, .8); };
-const prism1 = (B, x, y, z) => B.at(x, y, z, 0, () => prism(B, 4, [[.042, 0], [0, .045]], IRON)); export { M, tone, mix };
+export const lamp = (B, x, y, z, k = 1) => { B.box(x, y, z, .05, .03, .05, { m: M.ASHLAR, c: "#b9ad97" }); B.box(x, y + .03, z, .020, .34 * k, .020, IRON); small(B, x, y + .37 * k, z, { stand: 1, s: 1.55, r: 1.5, k: .8 }); };
+export { M, tone, mix };
