@@ -111,9 +111,9 @@ export function find(text, index) {
 }
 
 /* ---------- what he sees ---------- */
-/* On a phone the tray is 296 px high whatever is in it, so that nothing jumps under his finger, and lower on a low screen. The groups are one row: two rows would show all thirteen at once and cost the town, or the things themselves, another
+/* On a phone the tray is 300 px high whatever is in it, so that nothing jumps under his finger, and lower on a low screen. The groups are one row: two rows would show all thirteen at once and cost the town, or the things themselves, another
    48 px. Five whole names fit between the glass and the arrow (384 - 8 - 44 - 44 = 288, 57 px each; the widest name, Materials, is 54), the row always comes to rest on whole ones, and the arrow says that there are more. So no name is ever cut.
-   What is left holds two rows of two things and the top of a third (54 px each). On a wide screen all the groups fit and the arrow goes. */
+   What is left holds two rows of two things and the top of a third (52 px each). On a wide screen all the groups fit and the arrow goes. */
 const GLASS = "M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.300 15.300L20 20", RIGHT = "M9 5l7 7-7 7", LEFT = "M15 5l-7 7 7 7", CLOSE = "M6 6l12 12M18 6L6 18";
 export class Menu {
   /* el, icon, thumb(type), faces: the page's own. realm(): his town. next(): the piece his goal asks for. pick(type): he chose it. put(): show it on his land. rot(): how it is turned. live(): called every second, also while the menu is away */

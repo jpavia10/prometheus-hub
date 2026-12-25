@@ -77,6 +77,12 @@ def look(url, dev, b):
     for sel, name in (("#stores", "stores"), ("#saved", "saved"), ("#when", "when"), ("#towns", "towns"), ("#sound", "sound")):
         if name == "sound": tap("#more", 1500); shot("tools")
         if tap(sel, 2500): pg.wait_for_timeout(300); shot("sheet-" + name); say("sheet", name, (text("#sheet") or "")[:700]); tap("#sheet-x", 1500)
+    # the build menu (FD-23): its groups, what is looked for, and the card of something big, with nothing in the stores to pay for it
+    tap("#dock [data-m=build]")
+    for t in ("tavern", "smithy", "wall"): ev("(t) => window.__fort.pick(t)", t); shot("menu-" + t)
+    tap("#find"); pg.fill("#seek", "sword"); shot("menu-found"); pg.fill("#seek", "tavrn"); shot("menu-nearest"); pg.press("#seek", "Escape")
+    ev("() => { const r = window.__fort.C.R.res; window.__kept = { wood: r.wood, stone: r.stone }; r.wood = 200; r.stone = 60; window.__fort.pick('barracks'); }"); tap("#place"); shot("menu-cannot-pay"); say("cannot pay", text("#card")); tap("#card .x")
+    ev("() => { const r = window.__fort.C.R.res; Object.assign(r, window.__kept); window.__fort.pick('house'); }"); tap("#place"); tap("#card .shapes [data-k=L]"); shot("menu-bigger"); say("bigger", text("#card")); tap("#card .x"); tap("#dock [data-m=look]")
     tap("#more", 1500); tap("#dock [data-m=build]"); shot("build-menu"); say("cats", text("#cats"), "pieces", text("#pieces")); tap("#dock [data-m=army]"); shot("army"); say("army", text("#army")); tap("#dock [data-m=remove]"); shot("remove"); tap("#dock [data-m=look]")
     ev("() => { const F = window.__fort; F.hold(22); const b = F.W.towns.joseph.find((b) => b.type === 'market') || F.W.towns.joseph[0]; F.goTo(b.x, b.y, 40); }"); shot("night")
     ev("() => { const F = window.__fort, b = F.W.towns.joseph.find((b) => ['cottage', 'house', 'townhouse'].includes(b.type)); F.hold(14); F.choose({ x: b.x, y: b.y }); }"); shot("home-card"); say("home", text("#card"))
