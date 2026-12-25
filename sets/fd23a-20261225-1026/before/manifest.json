@@ -1,0 +1,144 @@
+{
+ "label": "main",
+ "commit": "9cc1ae5a2d701465bb67e97e899807b75604a6ef",
+ "taken": "2026-12-25T10:33:58Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "route": "fort-raid",
+   "title": "fort-raid",
+   "path": "tools/fort/look.html?do=raid",
+   "device": "desktop",
+   "file": "fort-raid-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-raidcard",
+   "title": "fort-raidcard",
+   "path": "tools/fort/look.html?do=raidcard",
+   "device": "desktop",
+   "file": "fort-raidcard-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-menu",
+   "title": "fort-menu",
+   "path": "tools/fort/look.html?do=menu&group=town",
+   "device": "desktop",
+   "file": "fort-menu-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-chosen",
+   "title": "fort-chosen",
+   "path": "tools/fort/look.html?do=chosen&piece=tavern",
+   "device": "desktop",
+   "file": "fort-chosen-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-ghost",
+   "title": "fort-ghost",
+   "path": "tools/fort/look.html?do=ghost&piece=barracks",
+   "device": "desktop",
+   "file": "fort-ghost-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-hour",
+   "title": "fort-hour",
+   "path": "tools/fort/look.html?do=hour",
+   "device": "desktop",
+   "file": "fort-hour-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-fort",
+   "title": "fort-fort",
+   "path": "tools/fort/look.html?do=fort",
+   "device": "desktop",
+   "file": "fort-fort-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-raid",
+   "title": "fort-raid",
+   "path": "tools/fort/look.html?do=raid",
+   "device": "phone",
+   "file": "fort-raid-phone.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-raidcard",
+   "title": "fort-raidcard",
+   "path": "tools/fort/look.html?do=raidcard",
+   "device": "phone",
+   "file": "fort-raidcard-phone.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-menu",
+   "title": "fort-menu",
+   "path": "tools/fort/look.html?do=menu&group=town",
+   "device": "phone",
+   "file": "fort-menu-phone.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-chosen",
+   "title": "fort-chosen",
+   "path": "tools/fort/look.html?do=chosen&piece=tavern",
+   "device": "phone",
+   "file": "fort-chosen-phone.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-ghost",
+   "title": "fort-ghost",
+   "path": "tools/fort/look.html?do=ghost&piece=barracks",
+   "device": "phone",
+   "file": "fort-ghost-phone.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-hour",
+   "title": "fort-hour",
+   "path": "tools/fort/look.html?do=hour",
+   "device": "phone",
+   "file": "fort-hour-phone.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-fort",
+   "title": "fort-fort",
+   "path": "tools/fort/look.html?do=fort",
+   "device": "phone",
+   "file": "fort-fort-phone.png",
+   "ready": false,
+   "errors": []
+  }
+ ]
+}
