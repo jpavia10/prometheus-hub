@@ -15,19 +15,19 @@ const list = (o) => { const L = Object.entries(o).filter(([, n]) => n >= 1).map(
 /* ---------- raiders ---------- */
 /* how far somebody still has to walk */ export const left = (m) => { const P = m.path; if (!P || !P.length) return 0; let x = m.x, y = m.y, n = 0; for (let i = m.pi || 0; i < P.length; i++) { n += hyp(P[i][0] - x, P[i][1] - y); x = P[i][0]; y = P[i][1]; } return n; };
 const FOUND = { hawks: "Your hawks have gone up over raiders", hounds: "Your hounds have scented raiders", lantern: "A guest at the Red Lantern talked. Raiders are coming" };
-/* the raid as it stands, or nothing. by: who saw them first */
+/* the raid as it stands, or nothing. by: who saw them first. rank: how grave it is beside the other warnings; stage: how far it has got, and one he has put away comes back at the next */
 export function raidOf(R, by = "") {
   const L = R.men.filter((m) => m.side === 1 && !m.lair && m.hp > 0 && !m.asks && !m.goes), men = R.mine ? R.mine().length : 0;
   if (!L.length) { /* seen, and not here yet */ if (!R.raid || !R.raid.said || R.siege || R.peace) return null; const s = R.raid.at - R.t; return s > 0 && s < 1e4 ? { k: "raid", id: "raid" + (R.raid.n + 1), at: "seen", rank: 75, stage: 0, tone: "bad", icon: "raid", text: `${FOUND[by] || "Your scouts have seen raiders"}, ${off(s + 40)}.`, act: men ? ["Your soldiers", "army"] : null } : null; }
   const C = R.centre && R.centre() || [L[0].x, L[0].y], n = L.length, chief = L.find((m) => m.u === "chief"), sort = L.some((m) => m.far) ? "stranger" : "raider", name = chief && R.foe && R.foe.name, them = name ? n > 1 ? `${Cap(name)} and ${many(n - 1, sort)}` : Cap(name) : Cap(many(n, sort)), are = n === 1 ? "is" : "are";
   const flee = L.filter((m) => m.leave), rob = L.filter((m) => m.busy > 0), gate = L.filter((m) => m.act === "swing" && !m.aim && !m.busy), war = L.filter((m) => m.aim && m.st === "hunt"), took = {}; for (const m of flee) for (const r in m.took || {}) took[r] = (took[r] || 0) + m.took[r]; const has = list(took), near = L.slice().sort((a, b) => hyp(a.x - C[0], a.y - C[1]) - hyp(b.x - C[0], b.y - C[1]))[0], x = L.reduce((a, m) => a + m.x / n, 0) - C[0], y = L.reduce((a, m) => a + m.y / n, 0) - C[1];
   const o = { k: "raid", id: "raid" + R.raid.n, tone: "bad", icon: "raid", act: ["See it", "see"], go: near }, all = R.siege && R.siege.n > n ? R.siege.n : 0, still = all ? `${Cap(say(n))} of ${say(all)} ${sort}s ${are} left` : "";
-  if (rob.length) return { ...o, at: "in", rank: 95, stage: 2, go: rob[0], text: `${Cap(sort)}s are in your stores${has ? `, and have ${has} already` : ""}.` };
-  if (gate.length) return { ...o, at: "gate", rank: 92, stage: 1, go: gate[0], text: `${them} ${are} breaking down your gate.` };
-  if (war.length) return { ...o, at: "fight", rank: 88, stage: 0, go: war[0], text: still ? `${still}, and still fighting.` : `${them} ${are} fighting ${men ? "your soldiers" : "your people"}.` };
-  if (flee.length && flee.length === n) return { ...o, at: "leave", rank: 86, stage: 2, go: flee[0], text: has ? `${n === 1 ? `One ${sort} is` : `${Cap(sort)}s are`} getting away with ${has}.` : `The last of the ${sort}s ${n === 1 ? "is" : "are"} running.` };
-  const open = R.forced && Object.values(R.forced).some((t) => t > R.t), go = L.filter((m) => !m.leave), s = Math.min(...go.map((m) => (m.path ? left(m) : hyp(m.x - C[0], m.y - C[1]) * 1.2) / (m.v || .9))); if (open) return { ...o, at: "forced", rank: 93, stage: 1, text: `${them} ${n === 1 ? "has" : "have"} forced your gate.` };
-  return { ...o, at: "come", rank: s < 60 ? 85 : 80, stage: 0, text: `${them} ${are} coming from the ${toward(x, y)}, ${off(s)}.` };
+  if (rob.length) return { ...o, at: "in", rank: 95, stage: 3, go: rob[0], text: `${Cap(sort)}s are in your stores${has ? `, and have ${has} already` : ""}.` };
+  if (gate.length) return { ...o, at: "gate", rank: 92, stage: 2, go: gate[0], text: `${them} ${are} breaking down your gate.` };
+  if (war.length) return { ...o, at: "fight", rank: 88, stage: 1, go: war[0], text: still ? `${still}, and still fighting.` : `${them} ${are} fighting ${men ? "your soldiers" : "your people"}.` };
+  if (flee.length && flee.length === n) return { ...o, at: "leave", rank: 86, stage: 3, go: flee[0], text: has ? `${n === 1 ? `One ${sort} is` : `${Cap(sort)}s are`} getting away with ${has}.` : `The last of the ${sort}s ${n === 1 ? "is" : "are"} running.` };
+  const open = R.forced && Object.values(R.forced).some((t) => t > R.t), go = L.filter((m) => !m.leave), s = Math.min(...go.map((m) => (m.path ? left(m) : hyp(m.x - C[0], m.y - C[1]) * 1.2) / (m.v || .9))); if (open) return { ...o, at: "forced", rank: 93, stage: 2, text: `${them} ${n === 1 ? "has" : "have"} forced your gate.` };
+  return { ...o, at: "come", rank: s < 60 ? 85 : 80, stage: 1, text: `${them} ${are} coming from the ${toward(x, y)}, ${off(s)}.` };
 }
 /* ---------- fire ---------- */
 export function fireOf(R) { const F = R.fires, f = F && F.on; if (!f) return null; const what = (TYPES[f.b.type] ? TYPES[f.b.type].label : f.b.type).toLowerCase(), who = F.about ? F.about(f.b).replace(/^It's on fire! ?/, "") : ""; return { k: "fire", id: "fire" + F.seen, at: f.bell ? "bell" : "new", rank: f.bell ? 70 : 90, stage: 0, tone: "bad", icon: "fire", text: `Fire at the ${what}. ${who}`.trim(), act: f.bell ? ["See it", "fire"] : ["Ring the bell", "fire"] }; }
@@ -79,7 +79,7 @@ export class Queue {
   show(m, now) { this.on = { ...m, from: now, until: now + m.ms }; this.told.set(m.t, now); if (this.told.size > 60) for (const [k, t] of this.told) if (now - t > AGAIN) this.told.delete(k); }
   /* goes on to the next when this one has had its time. Returns when to look again, or 0 */
   next(now) { const c = this.on; if (c) { const end = this.L.length ? Math.min(c.until, c.from + least(c.t)) : c.until; if (now < end) return end; this.on = null; } this.L = this.L.filter((q) => now - (q.came || now) < (q.rank > 1 ? 90000 : 25000)); /* while he is setting something down, news waits */ if (this.L.length && this.hold && this.hold()) return now + 500; const m = this.L.shift(); if (m) this.show(m, now); return this.on ? this.next(now) : 0; }
-  /* he has opened something: answers and small news go, the rest stays */ hush() { if (this.on && (this.on.rank === 3 || this.on.rank === 0)) this.on = null; }
+  /* he has opened something else: an old answer and small news go, the rest stays. An answer to the very tap that opened it stays too */ hush(now) { const c = this.on; if (c && (c.rank === 3 || c.rank === 0) && now - c.from > 500) this.on = null; }
 }
 
 /* ---------- where things lie ---------- boxes: { left, top, right, bottom }, as the page measures them */
@@ -105,7 +105,7 @@ export class Voice {
   say(t, ms = 3200, label, fn) { if (this.mute || !t) return; const now = performance.now(), mine = this.test || !this.about && now - this.touched < 1200, m = { t, ms, label, fn, rank: mine ? 3 : ms >= 8000 ? 2 : ms >= 4000 ? 1 : 0 }; if (this.Q.add(m, now)) this.tick(); }
   /* while f runs, whatever is said is news about this */ tell(k, f, mute = false) { const was = [this.about, this.mute]; this.about = k; this.mute = mute; try { return f(); } finally { [this.about, this.mute] = was; } }
   tick() { const e = this.$("#toast"), Q = this.Q, now = performance.now(); if (Q.on && Q.on === this.up && !e.classList.contains("on")) Q.on = null; /* somebody took it off the screen */ const at = Q.next(now); clearTimeout(this.T); if (Q.on !== this.up) { this.up = Q.on; if (!Q.on) e.classList.remove("on"); else { const m = Q.on; e.replaceChildren(m.t, ...(m.label ? [this.el("button", { type: "button", onclick: () => { e.classList.remove("on"); this.tick(); m.fn(); } }, m.label)] : [])); e.classList.add("on"); this.perch(); } } if (at) this.T = setTimeout(() => this.tick(), Math.max(60, at - now)); }
-  hush() { this.Q.hush(); this.tick(); requestAnimationFrame(() => this.perch()); }
+  hush() { this.Q.hush(this.test ? 1e15 : performance.now()); this.tick(); requestAnimationFrame(() => this.perch()); }
   /* it finds its place anew whenever something opens or closes under it */
   perch() { const e = this.$("#toast"), d = over(), home = d || document.body; if (e.parentNode !== home) { d ? d.append(e) : this.$("#card").after(e); } if (!e.classList.contains("on")) return; if (d) { e.dataset.at = "page"; return; } const r = e.getBoundingClientRect(); if (!r.width) { e.dataset.at = ""; return; } const B = this.boxes(), q = roost(r.width, r.height, innerWidth, innerHeight, B.filter(([k]) => ["#card", "#tray", "#dock", "#army"].includes(k)).map((b) => b[1]), B.filter(([k]) => ["#warn", "#stores"].includes(k)).map((b) => b[1])); if (e.dataset.at !== q.at) e.dataset.at = q.at; const up = q.at === "above" ? q.up + "px" : ""; if (e.style.getPropertyValue("--up") !== up) e.style.setProperty("--up", up); }
 }
