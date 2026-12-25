@@ -1,3 +1,15 @@
+## [2026-12-25] Duet · The Fort: played as he plays it (fort75)
+
+FD-23, with Muse's `FM-5_findings.json` (22 old findings, 15 new ones), each tried first; Joseph's four came first.
+- **His four.** 1. The raid warning: `js/warn.js`, a strip under the stores, never behind the goal, with "See it" and a close button; other news stands in a line and waits its turn. 2. A new town: `js/anew.js` and the page about his fort. It says what goes, gives him the file first, sets the old town aside in the browser (the last six are kept) and only then clears the land. If it can be kept nowhere, nothing is changed. A town can have a name (26 letters). The backup file holds everything now, people and book too. 3. The hour: `js/hours.js`. A chosen hour goes on from there in the game's own time, "Stands still" is a choice of its own, and the slider shows the hour on the land. 4. The build menu: `js/menu.js`, thirteen groups of at most thirteen, a search that knows other words ("bla", "beer", "sleep"), a name under every price and what is still missing with about how long it takes.
+- **The rest.** `js/map.js`: the big map with names, distances and a tap that goes there, and `#way`, the button that points home. Walls, roads and fields show count and price while they are drawn (`menu.tell` with `sum` and `undo`). `js/account.js` and `foreman.js`: why the stores move, how many beds there are, why the builders wait. The shown spot for a new building is in his town and beside something (`openGround`). After a goal's building is placed he is back to looking at his town. "Beat a raid" waits aside until one is less than four minutes off (`later` in the save).
+- **Faces.** The cards of the townspeople, their kin, Lord Joseph and the guests show the person themself, painted from the figure in the game and seen as one looks at a person (`bust` in `js/army.js`, `studio(…, low)`). No new faces.
+- **Light.** A storm takes away less at night, when there is little left to take (`js/storm.js`): the same town at midnight in a full storm is a quarter lighter.
+- **Green and gold**: the banner in the settlers' camp and the fourth tent were red.
+- **To photograph it**: `tools/fort/look.html?do=<scene>` puts the real page into a state (a raid, the menu, the map, a card) on a town of `weeks.mjs`; the lists for the visual review are `tools/fort/looks23a.json` to `looks23d.json`.
+- **Tests**: `mythos-fort-menu`, `-warn`, `-anew` and `-map.test.mjs` (new), one more in `-realm`, and three steps of FORT-1 (`menu`, `warn`, `own`).
+- **Left alone, on purpose**: the start is as rich as it was (Joseph has not asked for less); his soldiers still wear crimson and get green and gold with the great battle (FD-26).
+
 ## [2026-12-25] Duet · The Fort: seven more old buildings, built again for the year 1300 (fort74)
 
 FD-24, third part: Joseph's list of 24 December, 23:13 (warehouse, greenhouse, bank, barracks, range, clocktower, lighthouse), "the same way" as the twelve, and "the year is 1300: no courthouse columns on the bank, no glass dome on the greenhouse, no red and white stripes on the lighthouse".
