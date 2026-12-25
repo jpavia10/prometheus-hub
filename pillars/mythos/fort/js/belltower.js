@@ -9,7 +9,7 @@ import { prism, onface, ogive, peak, doorway, rim, buttress, parapet } from "./w
 const PI = Math.PI, HP = PI / 2, TAU = PI * 2, sin = Math.sin, cos = Math.cos, pick = (l, ...a) => a[Math.min(a.length, l) - 1], PK = (c, ao = 1) => ({ m: M.PLANK, c, ao }), ME = (c, ao = 1) => ({ m: M.METAL, c, ao }), ST = (c, ao = 1) => ({ m: M.MARBLE, c, ao }), CL = (c, ao = 1) => ({ m: M.CLOTH, c, ao });
 const EMBER = { m: M.GLOW, c: "#6b3f16", ao: 1 }, CANDLE = { m: M.GLOW, c: "#9a6426", ao: 1 }, FE = ME("#3a3835"), GILT = ME("#e0b54a"), BRASS = ME("#b98a3a"), SERP = CL("#2b5545"), COPPER = ME("#5f9f8c"), DARK = "#1c140e", OLD = "#6d5036", HEMP = "#96805a", HEWN = { m: M.ROCK, c: "#8d8f94", ao: 1 };
 /* The stone of the last two, warm gray and the color of honey: both from the quarry whose stone is as light or as dark as it is painted (glsl.js, cut). CUT is laid in courses, DR is dressed and smooth. k: how light */
-const H4 = [168, 141, 95], H5 = [190, 154, 97], CUT = (c, k = 1, ao = 1) => ({ m: M.ASHLAR, c: tone(c, k), ao }), DR = (c, k = 1, ao = 1) => ({ m: M.MARBLE, c: tone(c, k), ao }), LAMP = (c) => ({ m: M.GLOW, c, ao: 1 });
+const H4 = [166, 143, 95], H5 = [190, 154, 97], CUT = (c, k = 1, ao = 1) => ({ m: M.ASHLAR, c: tone(c, k), ao }), DR = (c, k = 1, ao = 1) => ({ m: M.MARBLE, c: tone(c, k), ao }), LAMP = (c) => ({ m: M.GLOW, c, ao: 1 });
 /* the ground step is .12 high; the middle of the dials, by level */
 const TY = .12, YD = (l) => 2.41 + .24 * l;
 const four = (B, fn, K = [0, 1, 2, 3]) => { for (const k of K) B.at(0, 0, 0, k * HP, () => fn(k)); };
