@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-fort-beacon-light-20261225-1125",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/51777239620",
+   "before": {
+    "ref": "main",
+    "commit": "fb0b5837af9c2299d6663ea29503d076e2f2617e"
+   },
+   "after": {
+    "ref": "duet/fort-beacon-light",
+    "commit": "c23021b79a12515779c637afa37ec6f29b7264da"
+   },
+   "taken": "2026-12-25T11:29:32Z"
+  },
+  {
    "label": "duet-fort-fd-35-20261225-1116",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/51773548085",
