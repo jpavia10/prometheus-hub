@@ -109,7 +109,39 @@
       delivered: all.filter((t) => t.status === "delivered").length, items: open.reduce((s, t) => s + (t.items || 0), 0), done: all.filter((t) => t.status === "done").length,
       done7: base.done7 || 0, sc, n: sc.length, avg: sc.length ? sc.reduce((s, x) => s + x.score, 0) / sc.length : null, recent: r10.length ? r10.reduce((s, x) => s + x.score, 0) / r10.length : null, last: sc[sc.length - 1] };
   };
-  window.FORGE = { load, STATES, AIS, ago, data: () => ({ ...D, snapshot: snap, snapState, per: AIS.map(per), assignments: S.list("assignments"), tasks: allTasks() }) };
+  /* 23 Dec 2026 (speed): the painting asks for this every frame; it used to sift all 1,400 tasks and every score ten times a frame.
+     Now it is worked out once and kept until something changes (a save on this device, or the board read again). */
+  let memo = null;
+  const forget = () => { memo = null; };
+  addEventListener("pk:store", forget);
+  window.FORGE = { load, STATES, AIS, ago, data: () => memo || (memo = { ...D, snapshot: snap, snapState, per: AIS.map(per), assignments: S.list("assignments"), tasks: allTasks(), looked: lookedAt() }) };
+
+  /* The hand-out in the room (22 Dec 2026, second room). A task from the board can't be changed from here (the board is built from the
+     AIs' own lists), so the one thing you do with it is your own mark, "I've looked at it", kept on this device in `prometheus.forge.looked` (a map of task to the day you looked): it moves the
+     gold card on to the next one and dims its light, and the board keeps it as delivered (or to do) until it is scored. Your own
+     hand-outs step on as before (back, scored, off your list). Every step hands back an Undo that restores exactly what was there. */
+  const keyOf = (t) => `${t.src}:${t.id}`;
+  const lookedAt = () => { const m = S.get("looked", {}); return m && typeof m === "object" && !Array.isArray(m) ? m : {}; };
+  const putLooked = (k, v) => { const m = { ...lookedAt() }; if (v) m[k] = v; else delete m[k]; S.set("looked", m); paintAll(); };
+  function markLooked(t) { const k = keyOf(t), was = lookedAt()[k] || null; putLooked(k, { on: day(), ai: t.ai }); return () => putLooked(k, was); }
+  function unmarkLooked(t) { const k = keyOf(t), was = lookedAt()[k] || null; if (!was) return () => {}; putLooked(k, null); return () => putLooked(k, was); }
+  function stepOwn(a, score) {
+    const was = { state: a.state, score: a.score, reviewed: a.reviewed, cleared: a.cleared };
+    if (a.state === "reviewed") { S.update("assignments", a.id, { cleared: day() }); if (window.PB) PB.deadlines.unpublish("forge", a.id); }
+    else {
+      const next = STEP[a.state], patch = { state: next };
+      if (next === "reviewed") { patch.score = Math.max(0, Math.min(10, Math.round(score))); patch.reviewed = day(); if (window.PB) PB.deadlines.unpublish("forge", a.id); }
+      S.update("assignments", a.id, patch); if (window.PB && PB.events) PB.events.publish({ type: next === "reviewed" ? "forge.reviewed" : "forge.back", pillar: "forge", ref: a.id, title: a.title });
+    }
+    paintAll();
+    return () => { S.update("assignments", a.id, was); if (window.PB && a.due && was.state !== "reviewed") PB.deadlines.publish({ title: `Back from ${a.ai}: ${a.title}`, date: a.due, source: "forge", kind: "homework", ref: a.id }); paintAll(); };
+  }
+  function unHand(a) {
+    S.remove("assignments", a.id); if (window.PB) PB.deadlines.unpublish("forge", a.id); paintAll();
+  }
+  /* the list, opened on one AI and one state (from the hand-out in the room) */
+  function showIn(state, ai) { F.state = state || "todo"; F.ai = ai || "all"; F.src = "all"; F.where = "all"; F.q = ""; paintFilters(); paintTasks(); toTasks(); }
+  Object.assign(window.FORGE, { keyOf, markLooked, unmarkLooked, stepOwn, unHand, showIn, rel: (d) => rel(d), task: (k) => allTasks().find((t) => keyOf(t) === k) || null });
 
   const F = { ai: Q.get("ai") || "all", src: "all", where: "all", state: "todo", q: "" };
   const QF = { view: "ai", ai: "all", pillar: "all" };
@@ -117,22 +149,24 @@
     <section class="grid">
       <div class="glass span-12"><h2>Workload</h2><p class="sub f-fresh" id="f-src"></p><div id="f-warn"></div><div id="f-load"></div></div>
       <div class="glass span-12"><h2>Tasks</h2><div id="f-filters"></div><div id="f-tasks"></div></div>
-      <div class="glass span-12"><h2>Pillars</h2><p class="sub">To do per place and AI, and what is delivered but not checked. There are no minimums to fill since 12 Dec; a red cell shows only where a minimum is still set in pillars.json.</p><div id="f-matrix"></div></div>
+      <div class="glass span-12"><h2>Pillars</h2><p class="sub">What's to do in each place and who has it, and what has come back but isn't checked yet. Tap a place for its tasks.</p><div id="f-matrix"></div></div>
       <div class="glass span-12"><h2>Scores</h2><p class="sub" id="f-sstate"></p><div id="f-scores"></div></div>
       <div class="glass span-12"><h2>Quality</h2><p class="sub" id="f-qstate"></p><div id="f-qfilters"></div><div id="f-quality"></div></div>
       <div class="glass span-12"><h2>Hand out work</h2>
         <form class="form" id="f-form"><label class="f">To<select name="ai">${AIS.filter((a) => a !== "Gemini API").map((a) => `<option value="${a}">${a}${ROLE_TAG[a] ? " (" + ROLE_TAG[a] + ")" : ""}</option>`).join("")}</select></label>
           <label class="f wide">The task<input name="title" required maxlength="160" placeholder="What exactly, what file back, how you will check it"></label>
-          <label class="f">Due back<input name="due" type="date"></label><label class="f">Pillar<input name="pillar" maxlength="40" placeholder="Titan, Kairos…"></label>
-          <label class="f">Branch<input name="branch" maxlength="60" placeholder="antigravity/d16-foundations"></label>
-          <label class="f">Commit SHA<input name="commitSha" maxlength="40" placeholder="short SHA or pending"></label>
-          <label class="f wide">Deliverable / Evidence<input name="deliverable" maxlength="160" placeholder="tests, screenshot paths, REVIEW.md"></label>
+          <label class="f">Due back<input name="due" type="date"></label>
+          <details class="f-more wide"><summary>More: the place, a branch, what comes back</summary>
+            <label class="f">Place<input name="pillar" maxlength="40" placeholder="Titan, Kairos…"></label>
+            <label class="f">Branch<input name="branch" maxlength="60" placeholder="the branch it builds on"></label>
+            <label class="f">Commit<input name="commitSha" maxlength="40" placeholder="short code, or pending"></label>
+            <label class="f wide">What comes back<input name="deliverable" maxlength="160" placeholder="tests, pictures, a review"></label></details>
           <button class="btn" type="submit">Hand it out</button></form>
-        <p class="note">Your hand-outs stay on this device and count in the workload above. Forge never sends anything to an AI.</p>
+        <p class="note">Your hand-outs stay on this phone and count on the anvils above. Forge never sends anything to an AI: you give it to them yourself.</p>
         <div id="f-mine"></div></div>
     </section>`;
 
-  const rel = (d) => { if (!d) return ""; const n = days(today, d); return n < 0 ? `${-n} d late` : n === 0 ? "due today" : n === 1 ? "due tomorrow" : `due in ${n} d`; };
+  const rel = (d) => { if (!d) return ""; const n = days(today, d); return n === -1 ? "1 day late" : n < 0 ? `${-n} days late` : n === 0 ? "due today" : n === 1 ? "due tomorrow" : `due in ${n} days`; };
   const chip = (txt, cls = "") => h("span.pill" + (cls ? "." + cls : ""), null, txt);
   function seg(label, opts, cur, set, onChange) { return h("div.seg", { role: "group", "aria-label": label }, ...opts.map(([v, t]) => h("button.segb" + (v === cur ? ".on" : ""), { type: "button", "aria-pressed": String(v === cur), onclick: () => { set(v); if (onChange) onChange(); else { paintTasks(); paintFilters(); } } }, t))); }
 
@@ -141,10 +175,11 @@
     if (!snap) { el.textContent = snapState === "loading" ? "Reading the Forge's data…" : `The Forge's data file did not load (${snapState}). Nothing below is current.`; el.dataset.state = snapState === "loading" ? "loading" : "bad"; warn.replaceChildren(); return; }
     const checkedH = (Date.now() - Date.parse(snap.checked)) / 36e5, st = snap.sources;
     el.dataset.state = checkedH > 4 ? "stale" : "ok";
-    el.textContent = `As of ${when(snap.built)} (${ago(snap.built)}) · checked ${ago(snap.checked)} · ${st.queues.read}/${st.queues.of} queues, Titan loop ${st.titan_loop.read}/${st.titan_loop.of}, Titan projects ${st.titan_projects ? "read" : "missing"}, workboard ${st.workboard ? "read" : "missing"}, ledger ${st.ledger.entries} entries`
-      + (checkedH > 4 ? `. The builder has not run for ${Math.round(checkedH)} h: these numbers may be old.` : "");
+    const missed = [st.queues.of - st.queues.read ? `${st.queues.of - st.queues.read} of ${st.queues.of} lists` : "", st.titan_loop.of - st.titan_loop.read ? `${st.titan_loop.of - st.titan_loop.read} of Titan's ${st.titan_loop.of}` : "", st.titan_projects ? "" : "Titan's projects", st.workboard ? "" : "the workboard"].filter(Boolean);
+    el.textContent = `As of ${when(snap.built)} (${ago(snap.built)})` + (missed.length ? ` · not read: ${missed.join(", ")}` : " · every list read")
+      + (checkedH > 4 ? `. Not refreshed for ${Math.round(checkedH)} h: these numbers may be old.` : "");
     const w = snap.warnings || [];
-    warn.replaceChildren(...(w.length ? [h("details.f-warnings", null, h("summary", null, `${w.length} thing${w.length === 1 ? "" : "s"} the builder could not place`), h("ul", null, ...w.map((x) => h("li", null, x))))] : []));
+    warn.replaceChildren(...(w.length ? [h("details.f-warnings", null, h("summary", null, `${w.length} thing${w.length === 1 ? "" : "s"} that couldn't be placed`), h("ul", null, ...w.map((x) => h("li", null, x))))] : []));
   }
   function paintLoad() {
     const P = AIS.map(per).filter((p) => p.open.length || p.floor || p.delivered);
@@ -178,33 +213,52 @@
     requestAnimationFrame(() => { const f = document.getElementById("f-filters"); if (f && f.offsetParent) f.scrollIntoView({ behavior: "smooth", block: "start" }); });
   }
   const inState = (t, s) => s === "todo" ? isTodo(t) : s === "late" ? isTodo(t) && t.late : s === "week" ? isTodo(t) && t.due && t.due >= today && days(today, t.due) <= 7 : t.status === s;
+  /* The list (22 Dec 2026, second room): grouped by who has it, the most pressing three of each AI shown and the rest one tap away, so a
+     phone reads it in a few screens instead of a wall of 41. What to show and a search sit on top; AI, source and place are under "Narrow
+     it". A row says what it is, where and when in plain words; open it for the brief, the links and "Open it in the room". */
+  const OPEN = new Set();          /* the AIs whose whole list you asked to see */
+  let narrowOpen = false;
   function paintFilters() {
     const ais = ["all", ...AIS.filter((a) => allTasks().some((t) => t.ai === a && t.status !== "withdrawn" && t.status !== "suspended"))];
     const wh = ["all", ...new Set([...Object.keys((snap && snap.places) || {}), ...allTasks().map((t) => t.where), ...(F.where !== "all" ? [F.where] : [])])].sort((a, b) => (a === "all" ? -1 : b === "all" ? 1 : a.localeCompare(b)));   // trial 4 #12
-    const sel = h("select.fsel", { "aria-label": "Place", onchange: (e) => { F.where = e.target.value; paintTasks(); } }, ...wh.map((w) => h("option", { value: w, selected: w === F.where }, w === "all" ? "Every place" : w)));
+    const sel = h("select.fsel", { "aria-label": "Place", onchange: (e) => { F.where = e.target.value; paintTasks(); paintFilters(); } }, ...wh.map((w) => h("option", { value: w, selected: w === F.where }, w === "all" ? "Every place" : w)));
+    const st = h("select.fsel.fstate", { "aria-label": "Show", onchange: (e) => { F.state = e.target.value; paintTasks(); } },
+      ...[["todo", "To do"], ["late", "Late"], ["week", "Due this week"], ["delivered", "Back, not checked yet"], ["queued", "Later"], ["done", "Done"], ["withdrawn", "Withdrawn"], ["suspended", "Set aside"]].map(([v, t]) => h("option", { value: v, selected: v === F.state }, t)));
     const q = h("input.fq", { type: "search", placeholder: "Search tasks", "aria-label": "Search tasks", value: F.q, oninput: (e) => { F.q = e.target.value; paintTasks(); } });
-    $("#f-filters").replaceChildren(
-      seg("AI", ais.map((a) => [a, a === "all" ? "All" : a]), F.ai, (v) => (F.ai = v)),
-      seg("Source", [["all", "All"], ...Object.keys(SRC).map((k) => [k, SRC_SHORT[k]])], F.src, (v) => (F.src = v)),
-      seg("State", [["todo", "To do"], ["late", "Late"], ["week", "This week"], ["delivered", "Delivered"], ["queued", "Later"], ["done", "Done"], ["withdrawn", "Withdrawn"], ["suspended", "Suspended"]], F.state, (v) => (F.state = v)),
-      h("div.frow2", null, sel, q));
+    const narrowed = F.ai !== "all" || F.src !== "all" || F.where !== "all";
+    const more = h("details.f-narrow", { open: narrowOpen || narrowed }, h("summary", null, narrowed ? `Narrowed to ${[F.ai !== "all" ? F.ai : "", F.src !== "all" ? SRC_SHORT[F.src] : "", F.where !== "all" ? F.where : ""].filter(Boolean).join(" · ")}` : "Narrow it: one AI, a source or a place"),
+      seg("AI", ais.map((a) => [a, a === "all" ? "Every AI" : a]), F.ai, (v) => (F.ai = v)),
+      seg("Source", [["all", "Every source"], ...Object.keys(SRC).map((k) => [k, SRC_SHORT[k]])], F.src, (v) => (F.src = v)),
+      sel, narrowed ? h("button.btn.quiet.small", { type: "button", onclick: () => { F.ai = "all"; F.src = "all"; F.where = "all"; paintFilters(); paintTasks(); } }, "Show everyone again") : null);
+    more.addEventListener("toggle", () => { narrowOpen = more.open; });
+    $("#f-filters").replaceChildren(h("div.frow2", null, st, q), more);
   }
+  const urg = (t) => (t.status === "delivered" ? 0 : t.late ? 1 : !t.due ? 4 : days(today, t.due) <= 7 ? 2 : 3);
   function paintTasks() {
     const qq = F.q.trim().toLowerCase();
     const L = allTasks().filter((t) => (F.ai === "all" || t.ai === F.ai) && (F.src === "all" || t.src === F.src) && (F.where === "all" || t.where === F.where) && inState(t, F.state)
       && (!qq || (t.title + " " + t.id + " " + t.where + " " + t.ai).toLowerCase().includes(qq)));
-    L.sort((a, b) => (a.due ? 0 : 1) - (b.due ? 0 : 1) || String(a.due).localeCompare(String(b.due)) || a.ai.localeCompare(b.ai));
+    const closed = !(F.state === "todo" || F.state === "late" || F.state === "week" || F.state === "delivered");
+    L.sort((a, b) => (closed ? String(b.closed || b.due || "").localeCompare(String(a.closed || a.due || "")) : urg(a) - urg(b) || (a.due ? 0 : 1) - (b.due ? 0 : 1) || String(a.due).localeCompare(String(b.due))) || a.title.localeCompare(b.title));
     const head = h("p.sub", null, `${L.length} ${L.length === 1 ? "task" : "tasks"} · ${STATES[F.state].toLowerCase()}${F.ai !== "all" ? " · " + F.ai : ""}${F.where !== "all" ? " · " + F.where : ""}`);
-    const shown = L.slice(0, 160);
-    /* to-do work is grouped by urgency, each group with its count (2026-11-24 upgrade: a flat list of 76 read as one long wall) */
-    const grp = (t) => !t.due ? "No date" : t.late ? "Late" : days(today, t.due) <= 7 ? "Due this week" : "Later";
-    const counts = {}; for (const t of shown) counts[grp(t)] = (counts[grp(t)] || 0) + 1;
-    const ORDER = ["Late", "Due this week", "Later", "No date"]; if (F.state === "todo" || F.state === "week" || F.state === "late") shown.sort((a, b) => ORDER.indexOf(grp(a)) - ORDER.indexOf(grp(b)));
-    let lastG = null;
-    $("#f-tasks").replaceChildren(head, ...shown.flatMap((t) => { const g = grp(t), hd = (F.state === "todo" || F.state === "week" || F.state === "late") && g !== lastG ? h("h3.tgroup" + (g === "Late" ? ".bad" : ""), null, g, h("span", null, String(counts[g]))) : null; lastG = g; return [hd, taskRow(t)].filter(Boolean); }), ...(L.length > shown.length ? [h("p.sub", null, `${L.length - shown.length} more: narrow it with the filters.`)] : []));
+    const by = new Map(); for (const t of L) { if (!by.has(t.ai)) by.set(t.ai, []); by.get(t.ai).push(t); }
+    const groups = [...by.entries()].sort((a, b) => b[1].filter((t) => t.late).length - a[1].filter((t) => t.late).length || b[1].length - a[1].length || a[0].localeCompare(b[0]));
+    const single = groups.length === 1, per0 = single ? 20 : qq ? 6 : 3;
+    const out = [];
+    for (const [ai, ts] of groups) {
+      const late = ts.filter((t) => t.late).length, lim = OPEN.has(ai) ? ts.length : per0;
+      out.push(h("h3.tgroup" + (late ? ".bad" : ""), null, h("b", null, ai), h("span", null, `${ts.length}${late ? ` · ${late} late` : ""}`)));
+      for (const t of ts.slice(0, lim)) out.push(taskRow(t));
+      if (ts.length > lim) out.push(h("button.btn.quiet.small.f-showmore", { type: "button", onclick: () => { OPEN.add(ai); paintTasks(); } }, `Show more: ${ts.length - lim} more of ${ai}'s`));
+      else if (OPEN.has(ai) && ts.length > per0) out.push(h("button.btn.quiet.small.f-showmore", { type: "button", onclick: () => { OPEN.delete(ai); paintTasks(); } }, `Show fewer of ${ai}'s`));
+    }
+    $("#f-tasks").replaceChildren(head, ...out, ...(L.length ? [] : [h("p.sub.f-none", null, F.q ? "Nothing matches that search." : "Nothing here.")]));
   }
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const short = (iso) => { const m = String(iso || "").match(/(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[3]} ${MON[+m[2] - 1]}` : ""; };
+  const stateWords = (t) => t.status === "todo" ? (t.due ? rel(t.due) : "to do, no date") : t.status === "delivered" ? `back${t.delivered && t.delivered.ts ? " " + short(t.delivered.ts) : ""}, not checked yet` : t.status === "queued" ? "for later" : t.status === "done" ? `done${t.closed ? " " + short(t.closed) : ""}` : t.status === "suspended" ? "set aside" : t.status;
   function taskRow(t) {
-      const d = t.detail || {}, dv = t.delivered;
+      const d = t.detail || {}, dv = t.delivered, seen = lookedAt()[keyOf(t)];
       /* 2026-11-20: a row's details are built the first time it is opened. 160 closed rows each carried their whole body
          (steps, links, review), ~3,000 elements laid out on every tab switch for text nobody had opened. */
       const body = () => h("div.tbody", null,
@@ -212,16 +266,17 @@
         d.steps && d.steps.length ? h("ol", null, ...d.steps.map((s) => h("li", null, s))) : null,
         d.make ? h("p", null, h("b", null, "Make: "), d.make) : null, d.folder ? h("p", null, h("b", null, "Save in: "), d.folder) : null, d.shape ? h("p.mono", null, d.shape) : null,
         d.done ? h("p", null, h("b", null, "Done when: "), d.done) : null,
-        dv ? h("p", null, h("b", null, "Delivered: "), `${dv.what || "the file"} · ${String(dv.ts || "").slice(0, 10)} · not checked yet`) : null, t.review ? h("p.review", null, t.review) : null,
-        h("p.links", null, d.link ? h("a", { href: d.link, target: "_blank", rel: "noopener" }, "The AI's page") : null, d.sheet ? h("a", { href: d.sheet, target: "_blank", rel: "noopener" }, "Answer sheet") : null,
+        dv ? h("p", null, h("b", null, "Came back: "), `${dv.what || "the file"} · ${short(dv.ts)} · not checked yet`) : null, t.review ? h("p.review", null, t.review) : null,
+        h("p.f-tid", null, h("b", null, "Its name on the list: "), t.id),
+        h("p.links", null, window.FORGE.open ? h("button.btn.small", { type: "button", onclick: () => window.FORGE.open(keyOf(t)) }, "Open it in the room") : null,
+          d.link ? h("a", { href: d.link, target: "_blank", rel: "noopener" }, `${t.ai}'s list ↗`) : null, d.sheet ? h("a", { href: d.sheet, target: "_blank", rel: "noopener" }, "Answer sheet ↗") : null,
           t.own ? h("button.btn.quiet.small", { type: "button", onclick: () => advance(t.own) }, t.own.state === "out" ? "It's back" : t.own.state === "back" ? "Score it" : "Clear") : null));
-      const label = t.status === "todo" ? (rel(t.due) || "to do") : t.status === "delivered" ? "delivered" : t.status === "queued" ? "later" : t.status;
-      const row = h("details.trow.s-" + t.src + (t.late ? ".late" : "") + (t.status === "todo" || t.status === "delivered" ? "" : ".closed"), null,
-        h("summary", null, h("span.tmain", null, h("b", null, t.title), h("span.stat-s", null, `${t.ai} · ${t.where} · ${t.id}`)),
-          h("span.tside", null, t.reopened ? chip("sent back", "warn") : null, chip(label, t.late ? "bad" : t.status === "delivered" ? "warn" : t.status === "todo" ? "hot" : ""))));
+      const row = h("details.trow.s-" + t.src + (t.late ? ".late" : "") + (t.status === "todo" || t.status === "delivered" ? "" : ".closed") + (seen ? ".seen" : ""), { "data-task": keyOf(t) },
+        h("summary", null, h("span.tmain", null, h("b", null, t.title), h("span.stat-s", null, `${t.ai} · ${t.where}`),
+          h("span.tstate" + (t.late ? ".bad" : t.status === "delivered" ? ".warn" : ""), null, stateWords(t), t.reopened ? " · sent back once" : "", seen ? ` · you looked ${short(seen.on)}` : ""))));
       row.addEventListener("toggle", () => { if (row.open && !row.__built) { row.__built = true; row.appendChild(body()); } });
       return row;
-  }   // trial 4 #16: a null "more" line printed "null"; the list above keeps that guard
+  }
   function paintMatrix() {
     const cols = AIS.filter((a) => allTasks().some((t) => t.ai === a && isTodo(t)));
     const cell = (w, a) => allTasks().filter((t) => isTodo(t) && t.where === w && (!a || t.ai === a)).length;
@@ -426,7 +481,12 @@
       ...mine.map((a) => h("div.kv.arow.s-" + a.state, null, h("span", null, h("b", null, a.title), h("br"), h("span.stat-s", null, `${a.ai}${a.pillar ? " · " + a.pillar : ""}${a.due ? " · " + rel(a.due) : ""}${a.score != null ? " · " + a.score + "/10" : ""}`)),
         h("button.btn.quiet.small", { type: "button", onclick: () => advance(a) }, a.state === "out" ? "It's back" : a.state === "back" ? "Score it" : "Clear"))));
   }
-  function paintAll() { paintFresh(); paintLoad(); paintFilters(); paintTasks(); paintMatrix(); paintScores(); paintQuality(); paintMine(); }
+  /* 23 Dec 2026 (speed): the first screen is the room; the pillar table, the scores and the quality tab are drawn when the page is idle,
+     not in the same breath as the board arrives (they held the phone for over a second as it opened). */
+  let laterId = 0;
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  function paintLater() { if (laterId) return; laterId = 1; idle(() => { paintMatrix(); idle(() => { paintScores(); idle(() => { laterId = 0; paintQuality(); }, { timeout: 400 }); }, { timeout: 400 }); }, { timeout: 400 }); }
+  function paintAll() { memo = null; paintFresh(); paintLoad(); paintFilters(); paintTasks(); paintMine(); paintLater(); }
 
   $("#f-form").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target;
     if (!f.title.value.trim()) return need(f.title, "Write the task first: what exactly, what file back");
@@ -434,7 +494,8 @@
     if (f.due.value && f.due.value > `${new Date().getFullYear() + 2}-12-31`) return need(f.due, "That due date is more than two years out: check the year");
     const a = S.add("assignments", { ai: f.ai.value, title: f.title.value.trim(), due: f.due.value, pillar: f.pillar.value.trim(), branch: f.branch.value.trim(), commitSha: f.commitSha.value.trim(), deliverable: f.deliverable.value.trim(), state: "out", given: day() });
     if (window.PB && a.due) PB.deadlines.publish({ title: `Back from ${a.ai}: ${a.title}`, date: a.due, source: "forge", kind: "homework", ref: a.id });
-    if (window.PB && PB.events) PB.events.publish({ type: "forge.out", pillar: "forge", ref: a.id, title: a.title }); f.reset(); toast("Handed out"); paintAll(); });
+    if (window.PB && PB.events) PB.events.publish({ type: "forge.out", pillar: "forge", ref: a.id, title: a.title }); f.reset(); const more = f.querySelector(".f-more"); if (more) more.open = false; paintAll();
+    if (window.FORGE.onHanded) window.FORGE.onHanded(a); else toast("Handed out"); });
   try {
     const raw = sessionStorage.getItem("prometheus.handoff");
     if (raw) { const handoff = JSON.parse(raw); if (handoff && handoff.pillar === "forge") { sessionStorage.removeItem("prometheus.handoff"); const f = $("#f-form"); f.title.value = String(handoff.title || "").slice(0, 160); f.pillar.value = "Athenaeum"; toast("Idea routed from Athenaeum into Forge assignment"); } }
@@ -448,11 +509,11 @@
     const host = $("#app");
     if (!host || typeof host.appendChild !== "function" || $("#f-val-v2")) return;
     const sec = h("section.glass", { id: "f-val-v2", style: "margin-top:14px" });
-    sec.innerHTML = `<h2>Instant AI Drop &amp; Citation Validator</h2>
-      <p class="stat-s">Paste or drop a JSON/JSONL AI delivery before merging: verifies valid syntax, source URL + quote citations, and zero placeholder tokens (TODO / TBD / example.com).</p>
-      <textarea class="ta" id="fv-in" rows="4" placeholder='[{"item":"Example","url":"https://...","quote":"Exact supporting text"}]'></textarea>
+    sec.innerHTML = `<h2>Check a delivery</h2>
+      <p class="stat-s">Paste what an AI handed back before you use it. This checks that it reads at all, that every row carries a link and the words it quotes, and that nothing is left as a placeholder (TODO, TBD, example.com).</p>
+      <textarea class="ta" id="fv-in" rows="4" aria-label="The delivery" placeholder="Paste the delivery here"></textarea>
       <div class="row-actions" style="margin-top:8px;gap:8px;align-items:center">
-        <button type="button" class="btn quiet small" id="fv-run">Validate Delivery</button>
+        <button type="button" class="btn quiet small" id="fv-run">Check it</button>
         <span id="fv-out" class="stat-s"></span>
       </div>`;
     sec.classList.add("span-12"); const grid = host.querySelector(":scope > section.grid");
@@ -460,21 +521,21 @@
     sec.querySelector("#fv-run").onclick = () => {
       const raw = sec.querySelector("#fv-in").value.trim();
       const out = sec.querySelector("#fv-out");
-      if (!raw) { out.textContent = "Paste JSON or JSONL above first."; return; }
+      if (!raw) { out.textContent = "Paste the delivery above first."; return; }
       let rows = [];
       try {
         if (raw.startsWith("[") || raw.startsWith("{")) {
           const p = JSON.parse(raw); rows = Array.isArray(p) ? p : (p.rows || p.items || [p]);
         } else rows = raw.split(/\r?\n/).filter((l) => l.trim()).map((l) => JSON.parse(l));
       } catch (err) {
-        out.innerHTML = `<span class="pill over">INVALID JSON</span> ${err.message}`; return;
+        out.innerHTML = `<span class="pill over">Doesn't read</span> it isn't in a form this can read (${err.message})`; return;
       }
       const badPlaceholder = /\b(TODO|TBD|lorem ipsum|example\.com)\b/i.test(raw);
       const cited = rows.filter((r) => r && (r.url || r.source_url || r.docs_url) && (r.quote || r.source_quote || r.fact || r.checks || r.means)).length;
       if (badPlaceholder || (rows.length && !cited)) {
-        out.innerHTML = `<span class="pill over">NEEDS FIX</span> ${rows.length} row(s), ${cited} cited${badPlaceholder ? " · contains placeholder text" : " · missing url+quote"}`;
+        out.innerHTML = `<span class="pill over">Needs fixing</span> ${rows.length} row${rows.length === 1 ? "" : "s"}, ${cited} with a link and a quote${badPlaceholder ? " · placeholder text left in" : " · links or quotes missing"}`;
       } else {
-        out.innerHTML = `<span class="pill">DELIVERY CLEAN</span> ${rows.length} row(s) parsed · ${cited}/${rows.length} carry verified URL + quote.`;
+        out.innerHTML = `<span class="pill">Looks clean</span> ${rows.length} row${rows.length === 1 ? "" : "s"} · ${cited} of ${rows.length} carry a link and a quote.`;
       }
     };
   })();

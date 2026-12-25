@@ -14,6 +14,7 @@
   const d12 = (s) => new Date(s + "T12:00:00"), monY = (s) => { const d = d12(s); return `${MON[d.getMonth()]} ${d.getFullYear()}`; };
   const today = PK.day(), plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
   /* a tool can sit in a section a phone hides until it is picked (kit/kit.js): open its section, then bring it to the top */
+  const fileTrip = () => (O.fileTrip ? O.fileTrip() : scrollTo("#o-form"));   /* the filing sheet over the room (app.js) */
   const scrollTo = (sel) => { const el = document.querySelector(sel); if (!el) return; if (PK.reveal) PK.reveal(el); else el.scrollIntoView({ block: "start" }); };
 
   /* ---------- the painted window, the suitcase and the little house (painting px, traced 22 Dec 2026) ---------- */
@@ -73,7 +74,7 @@
     tap(x, y, S) {
       if (overHouse(x, y, S)) return scrollTo("#o-home");
       if (overGlass(x, y, S)) { const t = trip(), p = photo(); if (t) O.openTrip(t.id, p && p.id); return; }
-      if (overCase(x, y, S)) return scrollTo("#o-form");
+      if (overCase(x, y, S)) return fileTrip();
     },
     draw(g, S) {
       const p = photo(); if (!p) return; const im = img(p), t = S.t;
@@ -104,11 +105,11 @@
   function ahead() { return O.trips().filter((t) => t.end >= today).sort((a, b) => a.start.localeCompare(b.start))[0] || null; }
   function now() {
     const nx = ahead(), tr = trip();
-    const file = { label: "File a trip", go: () => scrollTo("#o-form") };
+    const file = { label: "File a trip", go: () => fileTrip() };
     if (nx && nx.start <= today) { const d = Math.round((d12(today) - d12(nx.start)) / 864e5) + 1; return { kicker: "You're away", title: nx.name, sub: `Day ${d} of ${O.nights(nx) + 1} · home ${O.longDate(nx.end)}`, progress: d / (O.nights(nx) + 1), action: "Open the trip file", go: () => O.openTrip(nx.id) }; }
     if (nx) { const n = Math.round((d12(nx.start) - d12(today)) / 864e5); return { kicker: "Your next trip", title: nx.name, sub: `Leaves ${O.longDate(nx.start)} · ${n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days"} · ${plural(O.nights(nx), "night")}`, action: "Get ready to go", go: () => O.openTrip(nx.id), also: file }; }
     if (tr) { const n = O.photos(tr.id).length; return { kicker: "In the window", title: tr.name, sub: `${O.span(tr)} · ${plural(O.nights(tr) + 1, "day")} · ${plural(n, "photo")}`, action: "Open this trip", go: () => { const p = photo(); O.openTrip(tr.id, p && p.id); }, also: file }; }
-    return { kicker: "Nowhere yet", title: "File your first trip", sub: "Dates, where to, and who's coming. Odyssey writes the packing list and the house checks.", action: "File a trip", go: () => scrollTo("#o-form") };
+    return { kicker: "Nowhere yet", title: "File your first trip", sub: "Dates, where to, and who's coming. Odyssey writes the packing list and the house checks.", action: "File a trip", go: () => fileTrip() };
   }
 
   /* ---------- the shelves ---------- */
@@ -146,7 +147,7 @@
       trips.length ? { id: "trips", title: "Trips you've taken", note: "Your own photos, newest first", shape: "wide", items: trips.map((t) => ({ id: t.id, title: t.name.split(/ — | – /)[0], sub: `${monY(t.start)} · ${plural(O.nights(t) + 1, "day")}`, art: { src: "photos/t/" + O.photos(t.id)[0].id + ".webp" }, open: () => O.openTrip(t.id) })) } : null,
       best.length ? { id: "photos", title: "A photo from each trip", note: "Different ones every day", shape: "square", items: best.map(({ t, p }) => ({ id: p.id, title: p.cap, sub: t.name.split(/ — | – /)[0], art: { src: "photos/t/" + p.id + ".webp" }, open: () => O.openTrip(t.id, p.id) })) } : null,
       OD && OD.routes && OD.routes.length ? { id: "routes", title: "Close to home", note: "The runs you make from the mountain", shape: "wide", items: OD.routes.map((r) => ({ id: r.dest, title: r.dest, sub: r.inferred ? "Worked out from your notes" : "Your route", art: { sig: "r" + r.dest + r.miles, draw: (g, w, ht) => road(g, w, ht, r) }, open: () => scrollTo("#o-routes") })) } : null,
-      { id: "tools", title: "Before you go", shape: "square", items: TOOLS.map(([id, t, s, sel, d]) => ({ id, title: t, sub: s, art: { sig: "d" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => scrollTo(sel) })) },
+      { id: "tools", title: "Before you go", shape: "square", items: TOOLS.map(([id, t, s, sel, d]) => ({ id, title: t, sub: s, art: { sig: "d" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => (id === "form" ? fileTrip() : scrollTo(sel)) })) },
     ];
   }
 

@@ -1,5 +1,6 @@
-"""Ludus's main task, walked by tools/review/place_probe.py: swipe along the cabinets, tap one (the monitor shows the game in his
-words), tap again for its title journal."""
+"""Ludus's main task, walked by tools/review/place_probe.py: swipe along the cabinets, tap one (the monitor shows the game in your
+words), tap again for its journal, write an entry, take it back with Undo, write it again, reload and find it still there and on the
+room's gold card (22 Dec 2026, second room)."""
 
 
 def walk(pg, out, dev, log, shot):
@@ -13,6 +14,22 @@ def walk(pg, out, dev, log, shot):
     log["chosen"] = pg.evaluate("({ sel: window.__ludusRoom.sel(), kicker: document.querySelector('.place-kicker').textContent, title: document.querySelector('.place-title').textContent, go: document.querySelector('.place-go').textContent })")
     log["shots"].append(shot(pg, out, f"{dev}-04-cabinet"))
     pg.mouse.click(a["x"], a["y"]); pg.wait_for_timeout(1000)
-    log["journal"] = pg.evaluate("() => { const d = document.getElementById('gd-title-dialog'); return d ? { open: d.open, title: (document.getElementById('gd-title') || {}).textContent } : null; }")
+    J = "() => { const d = document.getElementById('gd-journal'); return d ? { open: !d.hidden, title: (document.getElementById('gd-title') || {}).textContent, entries: [...d.querySelectorAll('.gd-entry .gd-text')].map((e) => e.textContent), status: (document.getElementById('gd-status') || {}).textContent, field_top: Math.round(document.getElementById('gd-new').getBoundingClientRect().top), hash: location.hash, page_screens: +(document.documentElement.scrollHeight / innerHeight).toFixed(1) } : null; }"
+    log["journal"] = pg.evaluate(J)
     log["shots"].append(shot(pg, out, f"{dev}-05-journal"))
+    if not (log["journal"] and log["journal"]["open"]):
+        return
+    pg.fill("#gd-new", "Probe: Albion harbour next, then the copper mine")
+    pg.click("#gd-add button[type=submit]"); pg.wait_for_timeout(700)
+    log["added"] = pg.evaluate(J)
+    log["shots"].append(shot(pg, out, f"{dev}-06-added"))
+    pg.click("#gd-status .gd-undo"); pg.wait_for_timeout(700)
+    log["undone"] = pg.evaluate(J)
+    log["undone_box"] = pg.evaluate("document.getElementById('gd-new').value")
+    pg.click("#gd-add button[type=submit]"); pg.wait_for_timeout(700)
+    pg.reload(); pg.wait_for_function("window.__ludusRoom && window.LUDUS", timeout=20000); pg.wait_for_timeout(1200)
+    log["after_reload"] = pg.evaluate(J)
+    pg.click("#gd-close"); pg.wait_for_timeout(800)
+    log["back_in_room"] = pg.evaluate("({ hash: location.hash, journal_hidden: document.getElementById('gd-journal').hidden, card: document.querySelector('.place-sub') && document.querySelector('.place-sub').textContent })")
+    log["shots"].append(shot(pg, out, f"{dev}-07-room"))
     log["marquee"] = pg.evaluate("({ title: document.querySelector('.cd-title').textContent, live_hidden: document.querySelector('.cd-live').hidden })")

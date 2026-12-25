@@ -4,7 +4,9 @@
    asserted: the drafts themselves say condition is unknown until photos and facts arrive.
    Channel rule from the drafts: Facebook Marketplace, SHIPPING ONLY, no local pickup
    (Frazier Park, CA 93225). Goal context: the $20,000 payoff target; the Citi Flex payment of
-   $952.19/mo is shown for pace only. */
+   $952.19/mo is shown for pace only.
+   ready (22 Dec 2026, second room): what you confirm, in the room, to take an item off hold; each line is the blocker above, turned
+   into a check. */
 window.SELLING_PIPELINE = {
   goal: {
     target: 20000,
@@ -24,6 +26,7 @@ window.SELLING_PIPELINE = {
       low: 110,
       state: "blocked",
       blocker: "Drives must be wiped before any listing. Unit count, brands/models and boot test still unknown.",
+      ready: ["The drives are wiped", "Each laptop boots", "You know how many there are, and the brand and model of each"],
     },
     {
       sku: "MLT-002",
@@ -33,6 +36,7 @@ window.SELLING_PIPELINE = {
       low: 15,
       state: "blocked",
       blocker: "Pieces, brands and sizes unidentified. A helmet with any crash history is never listed — safety, not just policy.",
+      ready: ["Every piece is identified: brand and size", "No helmet with any crash history is in it"],
     },
     {
       sku: "MLT-003",
@@ -42,6 +46,7 @@ window.SELLING_PIPELINE = {
       low: 60,
       state: "blocked",
       blocker: "Brand, lock type and keys unverified; confirm it opens reliably and ships (under ~70 lbs).",
+      ready: ["You know the brand and the lock type", "You have the keys or the code, and it opens every time", "Boxed, it weighs under about 70 lb"],
     },
     {
       sku: "MLT-004",
@@ -51,6 +56,7 @@ window.SELLING_PIPELINE = {
       low: 0,
       state: "parked",
       blocker: "PARKED — a full-size safe is not shippable under the shipping-only rule. Weigh it: it can ship only if under ~70 lbs, otherwise it stays out of this lane.",
+      ready: ["Weighed: boxed, it is under about 70 lb, so it can ship"],
     },
   ],
 };

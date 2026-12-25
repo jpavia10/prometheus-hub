@@ -26,7 +26,7 @@
         h("thead", null, h("tr", null, ...["Month", "High", "Low", "Rain (in)", "Snow (in)", "Frost nights", "Days ≥ 50°"].map((t) => h("th", { scope: "col" }, t)))),
         h("tbody", null, ...rows),
         h("tfoot", null, h("tr", null, h("th", { scope: "row" }, "Year"), h("td", null, ""), h("td", null, ""), h("td", null, f1(sum("prcp_in"))), h("td", null, f1(sn.annual_snow_in)), h("td", null, f1(sum("days_min_le_32"))), h("td", null, f1(sum("paint_ok_days"))))))),
-      h("p.stat-s", null, "Frost nights: low at or below 32°. Days ≥ 50°: the high reaches 50°, warm enough for most exterior paint and sealant. From Gemini (AET-GEM-08); all 84 numbers checked against NOAA's own file by Claude, 2026-11-21. ",
+      h("p.stat-s", null, "Frost nights: low at or below 32°. Days ≥ 50°: the high reaches 50°, warm enough for most exterior paint and sealant. Every number checked against NOAA's own file, 21 Nov 2026. ",
         st.csv_url ? h("a", { href: st.csv_url, rel: "noopener", target: "_blank" }, "NOAA data") : null));
     grid.appendChild(panel);
   }
@@ -38,9 +38,9 @@
       rows, group: (r) => (String(r.off).slice(0, 4).match(/^\d{4}$/) ? String(r.off).slice(0, 4) : "none found"),
       title: (r) => `${r.event} · ${r.circuit}`,
       value: (r) => (r.off && r.off !== "none found" ? `Off ${r.off}, back ${r.on}` : "No de-energization found"),
-      meta: (r) => [r.community, r.customers ? `${r.customers} customers` : "", r.page, "not second-read"].filter(Boolean),
+      meta: (r) => [r.community, r.customers ? `${r.customers} customers` : "", r.page].filter(Boolean),
       url: (r) => r.url, quote: (r) => r.quote,
-      note: "From Gemini's AET-GEM-10 (2026-11-20). Not second-read yet: Muse checks it against the CPUC copies; until then treat each row as one reader's.",
+      note: "From SCE's reports, gathered 20 Nov 2026 and not yet checked a second time: open the report before relying on a row.",
     });
   }
 

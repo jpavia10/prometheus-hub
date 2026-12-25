@@ -9,7 +9,7 @@
       const parts = Object.entries(sc).map(([name, list]) => ({ name, total: list.length, done: list.filter((e) => checks[name] && checks[name][e]).length }));
       const soon = items.filter((it) => it.expiry && I.days(today, it.expiry) <= 60);
       return { parts, items, soon, overall: parts.length ? Math.round(parts.reduce((s, p) => s + p.done / (p.total || 1), 0) / parts.length * 100) : 0, weight: window.BASTION && items.length ? BASTION.fmtWeight(BASTION.totalWeight(items).totalOz) : "" }; },
-    readouts(D) { return [{ v: D.overall + "%", k: "Ready, all scenarios", tone: D.overall >= 80 ? "good" : D.overall < 40 ? "warn" : "" }, { v: D.items.length, k: "Items stored" + (D.weight ? " · " + D.weight : "") }, { v: D.soon.length, k: "Expire within 60 days", tone: D.soon.length ? "warn" : "" }]; },
+    readouts(D) { return [{ v: D.overall + "%", k: "Ticked, every list", tone: D.overall >= 80 ? "good" : D.overall < 40 ? "warn" : "" }, { v: D.items.length, k: "Things logged" + (D.weight ? " · " + D.weight : "") }, { v: D.soon.length, k: "Run out within 60 days", tone: D.soon.length ? "warn" : "" }]; },
     draw(g, S, I) {
       const D = S.data, cx = S.w / 2, cy = S.h / 2 + 4, R = Math.min(S.w, S.h) * 0.4, A = S.accent, B = S.accent2, n = Math.max(1, D.parts.length), hex = (r) => { g.beginPath(); for (let k = 0; k < 6; k++) { const a = -Math.PI / 2 + k * Math.PI / 3; k ? g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r) : g.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); } g.closePath(); };
       I.halo(g, cx, cy, R * 1.7, A, 0.2);

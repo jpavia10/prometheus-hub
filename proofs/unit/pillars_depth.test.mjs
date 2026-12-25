@@ -571,7 +571,7 @@ test("observatory: scan() hardens HTTP 500, malformed JSON, HTML, offline & time
 
   const filterBar = doc.getElementById("o-filter");
   assert.ok(filterBar, "filter toggle bar rendered");
-  assert.deepEqual(filterBar.querySelectorAll("button").map((b) => b.textContent), ["All", "Unverified Signals", "Verified Notes"]);
+  assert.deepEqual(filterBar.querySelectorAll("button").map((b) => b.textContent), ["All", "Headlines only", "Facts you checked"]);
 
   const onlyUnverified = env.OBSERVATORY.filterView("unverified");
   assert.equal(onlyUnverified.signals.length, 3);
@@ -663,7 +663,7 @@ test("garage: preserves DOM IDs & calc math, estimates trips (EPA + logged MPG),
   assert.equal(syncBtns.length, 3);
   const tireSyncBtn = syncBtns.find((b) => b.dataset.sync === "svc-tire");
   assert.ok(tireSyncBtn, "Sync to Kairos button exists on tire row");
-  assert.equal(tireSyncBtn.textContent, "Sync to Kairos");
+  assert.equal(tireSyncBtn.textContent, "Add to calendar");   // plain words, 22 Dec 2026 (second room)
   tireSyncBtn.click();
 
   // the deadline names its record (docs/architecture/RECORDS.md), so Kairos and the hub can open the exact schedule item

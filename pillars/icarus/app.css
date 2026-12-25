@@ -77,3 +77,62 @@ body[data-place] #icarus-market :is(.mk-tape-y, .mk-tape-n, .mk-wd) { font-size:
 body[data-place] :is(.btn.small, .btn.quiet, #app .tab, #app select, #app textarea, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn) { min-height: 44px; }
 body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
 .ic-stage-frame canvas { display: block; width: 100%; height: 260px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #2a1a3a, #07050d 72%); }
+
+/* ——— The logbook (22 Dec 2026, second room): the gold button opens it, under the card. Night blue like the sky over the clouds, cream
+   ink, gold rim; five boxes and kept-or-broke, the rest under More. ——— */
+.ic-log { margin: 14px 0 6px; scroll-margin-top: 64px; }
+.ic-book { max-width: 620px; padding: 16px 16px 12px; border-radius: 18px; color: var(--p-cream); background: radial-gradient(120% 90% at 80% 0%, rgba(255, 150, 110, .16), transparent 55%), linear-gradient(#141c2e, #0a0f1a 75%); border: 1px solid var(--p-rim-2); box-shadow: 0 22px 40px -24px #000, inset 0 1px 0 rgba(255, 236, 200, .12); }
+.ic-head { display: grid; gap: 2px; }
+.ic-title { margin: 0; font: italic 400 23px/1.2 var(--p-serif); color: var(--p-cream); }
+.ic-sub, .ic-step { margin: 0; font-size: 14px; line-height: 1.45; color: var(--p-soft); }
+.ic-step { margin: 10px 0 0; }
+.ic-row { display: flex; gap: 8px; align-items: stretch; margin: 12px 0 0; }
+.ic-row > .ic-cell { flex: 1 1 auto; }
+.ic-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 0; }
+.ic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ic-grid .ic-wide { grid-column: 1 / -1; }
+.ic-cell { display: grid; gap: 2px; min-width: 0; padding: 8px 10px 6px; border: 1.5px solid var(--p-rim); border-radius: 12px; background: rgba(255, 244, 220, .05); cursor: text; }
+.ic-cell:focus-within { border-color: var(--p-gold); background: rgba(255, 244, 220, .09); }
+.ic-cell-k { font: 600 14px/1.2 var(--p-serif); color: var(--p-gold); }
+.ic-cell-u { font-size: 13px; color: var(--p-soft); }
+body[data-place] .ic-book .ic-cell :is(input, textarea) { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; outline: 0; font: 400 24px/1.1 var(--p-serif); color: var(--p-cream); font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+body[data-place] .ic-book .ic-cell textarea { font: 400 16px/1.4 var(--sans, system-ui); resize: vertical; }
+body[data-place] .ic-book .ic-cell input[type=date] { -webkit-appearance: none; appearance: none; display: block; font: 400 16px var(--sans, system-ui); color-scheme: dark; text-align: left; }
+body[data-place] .ic-book .ic-cell input::-webkit-outer-spin-button, body[data-place] .ic-book .ic-cell input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.ic-seg { display: flex; flex: 0 0 auto; border: 1.5px solid var(--p-rim); border-radius: 12px; overflow: hidden; margin: 0; }
+.ic-trade > .ic-seg { margin: 8px 0 0; }
+.ic-seg label { flex: 1 1 0; display: flex; }
+.ic-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.ic-seg span { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 14px; font: 600 15px var(--sans, system-ui); color: var(--p-soft); cursor: pointer; white-space: nowrap; }
+.ic-seg input:checked + span { color: #1d1405; background: linear-gradient(#f8dfab, #e6bd72); }
+.ic-seg input[value=no]:checked + span { color: #fff2f2; background: linear-gradient(#b8404c, #8a2633); }
+.ic-seg input:focus-visible + span { outline: 2px solid var(--p-gold); outline-offset: -3px; }
+.ic-read { min-height: 0; margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--p-soft); }
+.ic-read:empty { display: none; }
+.ic-save, .ic-undo, .ic-link { min-height: 48px; border-radius: 12px; font: 600 15.5px var(--sans, system-ui); cursor: pointer; transition: transform .15s; }
+.ic-save:active, .ic-link:active { transform: scale(.97); }
+.ic-save { flex: 0 0 auto; padding: 0 20px; border: 0; color: #1d1405; background: linear-gradient(#f8dfab, #e6bd72); box-shadow: 0 8px 18px -12px rgba(244, 212, 148, .9), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.ic-wide-save { display: block; width: 100%; margin: 12px 0 0; }
+.ic-link { min-height: 44px; margin: 10px 0 0; padding: 0 12px; border: 1px solid var(--p-rim); color: var(--p-cream); background: transparent; font-weight: 500; font-size: 14px; }
+.ic-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 6px; }
+.ic-said { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 0; padding: 8px 10px; border-radius: 10px; font-size: 14.5px; line-height: 1.4; color: var(--p-cream); background: rgba(244, 212, 148, .12); border: 1px solid var(--p-rim); overflow-wrap: anywhere; }
+.ic-said[hidden], .ic-bank[hidden], .ic-trade[hidden] { display: none; }
+.ic-said > span { flex: 1 1 auto; min-width: 0; }
+.ic-undo { flex: none; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--p-gold); color: var(--p-gold); background: none; }
+.ic-more { margin: 12px 0 0; border-top: 1px solid var(--p-rim); }
+.ic-more > summary { list-style: none; cursor: pointer; min-height: 48px; display: flex; align-items: center; font: italic 16px/1.3 var(--p-serif); color: var(--p-gold); }
+.ic-more > summary::-webkit-details-marker { display: none; }
+.ic-more > summary::after { content: "›"; margin-left: 8px; font-style: normal; transition: transform .2s; }
+.ic-more[open] > summary::after { transform: rotate(90deg); }
+.ic-book :focus-visible { outline: 2px solid var(--p-gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ic-save, .ic-link { transition: none; } }
+@media (min-width: 860px) { .ic-book { padding: 20px 22px 14px; } .ic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* five short tabs that all fit on a phone: none cut off at the edge */
+body[data-place] #app .tabs { flex-wrap: wrap; overflow: visible; }
+body[data-place] #app .tabs .tab { flex: 1 1 auto; padding-left: 10px; padding-right: 10px; }
+body[data-place] #app .row-actions .btn { white-space: normal; text-align: center; }
+body[data-place] .ic-book .ic-cell input:not([type=date]):not([type=radio]) { border-bottom: 1.5px dashed var(--p-rim-2) !important; }
+body[data-place] .ic-book .ic-cell:focus-within input { border-bottom-color: var(--p-gold) !important; }
+.ic-row { align-items: end; }
+.ic-row > .ic-save { min-height: 56px; }
+.ic-row > .ic-seg { align-self: stretch; }

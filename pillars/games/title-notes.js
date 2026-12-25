@@ -8,7 +8,7 @@ const TITLES=Object.freeze({
  "wow":"World of Warcraft","anno117":"Anno 117: Pax Romana","anno1602":"Anno 1602 A.D.","fortnite":"Fortnite",
  "cities2":"Cities: Skylines II","runescape":"RuneScape","dragonwilds":"RuneScape: Dragonwilds","gta6":"GTA VI","gta5":"GTA V",
  "cities1":"Cities: Skylines","planet-coaster":"Planet Coaster","ai-dungeon":"AI Dungeon","rdr3":"Red Dead Redemption 3",
- "watch-dogs":"Watch Dogs","assassins-creed":"Assassin's Creed","story-engine":"The Story Engine — his own AI fiction"
+ "watch-dogs":"Watch Dogs","assassins-creed":"Assassin's Creed","story-engine":"The Story Engine — your own AI fiction"
 });
 const validRef=ref=>typeof ref==="string"&&Object.hasOwn(TITLES,ref);
 const refFor=title=>Object.keys(TITLES).find(k=>TITLES[k]===title)||null;
@@ -37,6 +37,13 @@ function propose(rows,cmd){
   }
   if(!existing||JSON.stringify(existing)!==cmd.expectedRow)throw Error("Note changed or was removed. Reopen before editing.");
   let next;
+  /* Undo (22 Dec 2026): "remove" takes back a note just added; "revert" puts back the exact row a change replaced. Both need the row
+     to be exactly as the change left it, so an undo never touches a note edited since. */
+  if(cmd.kind==="remove")return {ok:true,rows:rows.filter((_,k)=>k!==i)};
+  if(cmd.kind==="revert"){
+   if(!validRow(cmd.row)||cmd.row.id!==existing.id)throw Error("Nothing to undo.");
+   const out=rows.slice();out[i]=cmd.row;return {ok:true,rows:out};
+  }
   if(cmd.kind==="attach"){
    if(existing.archived||!validRef(cmd.gameRef)||existing.gameRef)throw Error("Only an unlinked note may be explicitly attached.");
    next={...existing,gameRef:cmd.gameRef};

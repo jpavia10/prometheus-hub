@@ -2,7 +2,10 @@
    on strings all round. The newest photos on this device lie as prints on the light table, in its perspective; tap one and it rises
    into the lens, magnified, with its grade and whether it looks like a duplicate. Tap the lens to open the photo in the album's viewer,
    the bare table to add photos (cleaned of metadata here). While the passcode lock is closed nothing of his is drawn. Reads
-   window.ARGUS; deleting, adding and cleaning all go through the page's own forms. */
+   window.ARGUS; deleting, adding and cleaning all go through the page's own code (app.js).
+   The light table (22 Dec 2026, second room): under the gold button, a lit glass panel. Choose photos, say what they are if you like
+   (which app and a pair wait under More), add. They are cleaned by ARGUS.add, land as prints on the painted table with the first one
+   rising into the lens, and the gold card says what was added with an Undo that takes exactly those photos away again. */
 (function () {
   "use strict";
   const PK = window.PK, A = window.ARGUS; if (!PK || !PK.place || !A || !A.photos) return;
@@ -30,6 +33,11 @@
   }
   const newest = () => (allowed() ? A.photos().slice().sort((a, b) => String(b.at || "").localeCompare(String(a.at || ""))) : []);
   const ok = (im) => im && im.complete && im.naturalWidth;
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const day = (at) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(at || "")); return m ? `${+m[3]} ${MON[+m[2] - 1]} ${m[1]}` : ""; };   // "23 Dec 2026"
+  const app = (p) => (p.pillar && p.pillar !== "Other" ? p.pillar : "");   // "Other" means no app in particular: say nothing
+  const named = (p) => String(p.caption || "").replace(/\.(jpe?g|png|webp|heic|heif|gif|tiff?)$/i, "");   // a photo added without words keeps its file's name: show it without the ending
+  const coin = (p) => p.grade != null && /^(obverse|reverse)$/.test(p.pairRole || p.role || "");   // the coin checks only mean something on a coin photo
 
   let PL = null, sel = null, rise = 1, flash = -9;
   let covers = [], coverAt = -9;
@@ -43,8 +51,8 @@
     tap(x, y, S) {
       const h = hit(x, y, S); if (!h) return;
       if (h.print) { if (sel === h.print.id) return A.open(sel); sel = h.print.id; rise = 0; flash = S.t; if (PL) PL.refresh(); return; }
-      if (h.lens) { const p = cur(); if (p) return A.open(p.id); return tab("t-add", "#g-form"); }
-      if (h.table) return tab("t-add", "#g-form");
+      if (h.lens) { const p = cur(); if (p) return A.open(p.id); return pick(); }
+      if (h.table) return pick();
     },
     draw(g, S) {
       const list = newest(), dups = A.dups(), t = S.t, p = cur(list);
@@ -68,13 +76,13 @@
           g.save(); g.globalAlpha = (0.25 + 0.7 * rise) * S.fade; g.beginPath(); g.arc(c[0], c[1], R, 0, Math.PI * 2); g.clip(); g.drawImage(im, c[0] - (im.naturalWidth * s) / 2, c[1] - (im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s);
           const v = g.createRadialGradient(c[0], c[1], R * 0.55, c[0], c[1], R); v.addColorStop(0, "rgba(0,20,20,0)"); v.addColorStop(1, "rgba(0,20,20,.55)"); g.fillStyle = v; g.fillRect(c[0] - R, c[1] - R, R * 2, R * 2); g.restore(); }
         /* its label under the lens */
-        const dup = dups.has(p.id), l1 = p.caption || p.pillar || "Photo", l2 = [p.pillar, p.grade != null ? `optical grade ${p.grade}%` : null, dup ? "looks like a duplicate" : null].filter(Boolean).join(" · ");
+        const dup = dups.has(p.id), l1 = named(p) || app(p) || "Your photo", l2 = [day(p.at) ? "Added " + day(p.at) : null, dup ? "looks like another photo" : null].filter(Boolean).join(" · ") || "Location and camera details removed";
         g.save(); g.globalAlpha = S.fade; g.font = `600 15px ${SERIF}`; const w1 = g.measureText(l1).width; g.font = `500 13px ${SANS}`; const w2 = g.measureText(l2).width, bw = Math.min(S.w - 16, Math.max(w1, w2) + 24), x = clamp(c[0] - bw / 2, 8, S.w - bw - 8); let y = c[1] + R + 16; if (covered(S, x, y, bw, 46)) y = Math.max(58, c[1] - R - 62);   /* above the lens when the page's words sit under it */
-        g.fillStyle = "rgba(4,16,16,.8)"; g.beginPath(); g.roundRect(x, y, bw, 46, 12); g.fill(); g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = "#fbf1dd"; g.font = `600 15px ${SERIF}`; g.fillText(l1, x + 12, y + 15, bw - 24); g.fillStyle = dup ? "#ffaa9a" : "#a8f0e0"; g.font = `500 13px ${SANS}`; g.fillText(l2, x + 12, y + 33, bw - 24); g.restore();
+        g.fillStyle = "rgba(4,16,16,.8)"; g.beginPath(); g.roundRect(x, y, bw, 46, 12); g.fill(); g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = "#fbf1dd"; g.font = `600 15px ${SERIF}`; g.fillText(l1, x + 12, y + 15, bw - 24); g.fillStyle = dup ? "#f4d494" : "#cfe9e2"; g.font = `500 13px ${SANS}`; g.fillText(l2, x + 12, y + 33, bw - 24); g.restore();
       } else {
         /* an empty lens breathes, and says what it is for */
         g.save(); g.globalCompositeOperation = "lighter"; const k = S.still ? 0.6 : 0.5 + 0.2 * Math.sin(t * 0.9); const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], R); gr.addColorStop(0, `rgba(140,255,230,${0.18 * k * S.fade})`); gr.addColorStop(1, "rgba(140,255,230,0)"); g.fillStyle = gr; g.fillRect(c[0] - R, c[1] - R, R * 2, R * 2); g.restore();
-        const msg = allowed() ? (A.ready ? "No photos on this device yet" : "Opening the album…") : "The album is locked";
+        const msg = allowed() ? (A.ready ? "Tap the table to add photos" : "Opening the album…") : "The album is locked";
         g.save(); g.globalAlpha = S.fade; g.font = `500 14px ${SANS}`; const w = g.measureText(msg).width + 24, x = clamp(c[0] - w / 2, 8, S.w - w - 8), y = c[1] + R + 16; g.fillStyle = "rgba(4,16,16,.8)"; g.beginPath(); g.roundRect(x, y, w, 32, 16); g.fill(); g.fillStyle = "#fbf1dd"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(msg, x + 12, y + 16); g.restore();
       }
       /* the table glows a little brighter under a finger's choice */
@@ -98,14 +106,17 @@
 
   /* ---------- the next thing ---------- */
   function now() {
-    if (!allowed()) return { kicker: "Argus", title: "The album is locked", sub: "Open the passcode lock to see your photos here.", action: "Scrub a photo to share", go: () => { const el = document.getElementById("ar-scrub-v2"); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); } };
-    const list = newest(), dups = A.dups(), p = sel && list.find((x) => x.id === sel);
-    const add = { label: "Add photos", go: () => tab("t-add", "#g-form") };
-    if (p) return { kicker: `${p.pillar}${p.pairId ? " · " + p.pairId : ""}${dups.has(p.id) ? " · looks like a duplicate" : ""}`, title: p.caption || "Photo", sub: [String(p.at || "").slice(0, 10), p.grade != null ? `optical grade ${p.grade}%` : null, p.width ? `${p.width}×${p.height}` : null, "metadata stripped"].filter(Boolean).join(" · "), action: "Open it", go: () => A.open(p.id), also: dups.has(p.id) ? { label: "Show the duplicates", go: () => { A.showDups(); tab("t-all", "#g-grid"); } } : add };
-    if (!list.length) return { kicker: "The lens room", title: A.ready ? "Add your first photos" : "Opening the album", sub: "Each one is redrawn here to strip GPS and camera details, fingerprinted to catch duplicates and graded. Nothing leaves this device.", action: "Add photos", go: () => tab("t-add", "#g-form"), also: { label: "Scrub a photo to share", go: () => { const el = document.getElementById("ar-scrub-v2"); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); } } };
-    if (dups.size) return { kicker: `${list.length} photos on this device`, title: `${dups.size} look like duplicates`, sub: "Same picture, near enough, by fingerprint. Look before you delete either.", action: "Show the duplicates", go: () => { A.showDups(); tab("t-all", "#g-grid"); }, also: add };
+    const scrub = { label: "Copy without location", go: () => { const el = document.getElementById("ar-scrub-v2"); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); } };
+    if (!allowed()) return { kicker: "Argus", title: "The album is locked", sub: "Open the passcode lock to see your photos here.", action: "Copy a photo without location", go: scrub.go };
+    const list = newest(), dups = A.dups(), p = sel && list.find((x) => x.id === sel), f = fresh(); if (album$) album$.hidden = scrub$.hidden = !list.length;   /* with no photos the gold card already offers the copy */
+    const add = { label: "Add photos", go: pick }, undo = f && f.ids ? { label: "Undo", go: () => undoAdd(f) } : null;
+    if (f && f.ids) { const n = f.ids.length, look = f.ids.filter((id) => dups.has(id)).length;
+      return { kicker: "Just added", title: `${n} photo${n === 1 ? "" : "s"} on the table`, sub: [ "Location and camera details removed.", look ? `${look === n ? (n === 1 ? "It looks" : "They look") : look + " of them look" + (look === 1 ? "s" : "")} like another photo here.` : "Tap a print to look closer.", f.fails ? `${f.fails} couldn't be read.` : null].filter(Boolean).join(" "), action: "Open it", go: () => A.open(sel || f.ids[0]), also: undo }; }
+    if (p) return { kicker: [app(p), p.pairId, dups.has(p.id) ? "looks like another photo" : null].filter(Boolean).join(" · ") || "Under the lens", title: named(p) || "Your photo", sub: [day(p.at) ? `Added ${day(p.at)}.` : null, coin(p) ? `It passes ${p.grade}% of the coin photo checks.` : null, "Location and camera details removed."].filter(Boolean).join(" "), action: "Open it", go: () => A.open(p.id), also: dups.has(p.id) ? { label: "Look-alikes", go: () => { A.showDups(); tab("t-all", "#g-grid"); } } : add };
+    if (!list.length) return { kicker: "The lens room", title: A.ready ? "Add your first photos" : "Opening the album", sub: f ? f.text : "They lie on the light table up there, and the one you tap rises into the lens.", action: "Add photos", go: pick, also: scrub };
+    if (dups.size) return { kicker: `${list.length} photos on this phone`, title: `${dups.size} look like each other`, sub: f ? f.text : "Same picture, near enough. Look before you delete either.", action: "Show them", go: () => { A.showDups(); tab("t-all", "#g-grid"); }, also: add };
     const n = list[0];
-    return { kicker: `${list.length} photo${list.length === 1 ? "" : "s"} on this device`, title: n.caption || "Your newest photo", sub: `Added ${String(n.at || "").slice(0, 10)}. Tap a print on the table to look closer.`, action: "Open it", go: () => A.open(n.id), also: add };
+    return { kicker: `${list.length} photo${list.length === 1 ? "" : "s"} on this phone`, title: named(n) || "Your newest photo", sub: f ? f.text : `${day(n.at) ? "Added " + day(n.at) + ". " : ""}Tap a print on the table to look closer.`, action: "Open it", go: () => A.open(n.id), also: add };
   }
 
   /* ---------- the shelves ---------- */
@@ -114,13 +125,13 @@
     g.strokeStyle = "#a8f0e0"; g.lineWidth = 7; g.lineCap = "round"; g.lineJoin = "round"; g.save(); g.translate(w / 2, ht / 2); g.scale(w / 140, w / 140); g.stroke(new Path2D(d)); g.restore();
   }
   const TOOLS = [
-    ["add", "Add photos", "Metadata stripped, here only", "t-add", "#g-form", "M0 -30v60 M-30 0h60"],
-    ["album", "The album", "Search, pairs, duplicates", "t-all", "#g-grid", "M-30 -24h60v48h-60z M-30 10l18 -14l14 10l12 -8l16 12"],
-    ["exif", "EXIF forensics", "What a photo gives away", "t-exif", "#argus-exif", "M0 0m-24 0a24 24 0 1 0 48 0a24 24 0 1 0 -48 0 M18 18l16 16"],
-    ["coin", "Coin photo check", "Twenty optical rules", "t-coin", "#qc-summary", "M0 0m-28 0a28 28 0 1 0 56 0a28 28 0 1 0 -56 0 M0 0m-18 0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0"],
-    ["cmp", "Before and after", "Hearth pairs, side by side", "t-cmp", "#cmp-box", "M-30 -24h60v48h-60z M0 -30v60"],
-    ["corpus", "Corpus binder", "The duplicate queue and the vault", "t-corpus", "#c-dup", "M-24 -30h48v60h-48z M-24 -14h48 M-24 2h48"],
-    ["scrub", "Scrub to share", "A clean copy to download", null, "#ar-scrub-v2", "M-26 -26l52 52 M-30 20l50 -50"],
+    ["add", "Add photos", "Location and camera details removed", "t-add", "#g-form", "M0 -30v60 M-30 0h60"],
+    ["album", "The album", "Search, pairs, look-alikes", "t-all", "#g-grid", "M-30 -24h60v48h-60z M-30 10l18 -14l14 10l12 -8l16 12"],
+    ["cmp", "Before and after", "Two photos, one line to drag", "t-cmp", "#cmp-box", "M-30 -24h60v48h-60z M0 -30v60"],
+    ["scrub", "Copy a photo without location", "To share or sell; saved to your downloads", null, "#ar-scrub-v2", "M-26 -26l52 52 M-30 20l50 -50"],
+    ["coin", "Coin photo check", "Twenty rules for a good coin photo", "t-coin", "#qc-summary", "M0 0m-28 0a28 28 0 1 0 56 0a28 28 0 1 0 -56 0 M0 0m-18 0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0"],
+    ["exif", "What a photo gives away", "Read the details inside one", "t-exif", "#argus-exif", "M0 0m-24 0a24 24 0 1 0 48 0a24 24 0 1 0 -48 0 M18 18l16 16"],
+    ["corpus", "The review queue", "Look-alikes waiting in Drive", "t-corpus", "#c-dup", "M-24 -30h48v60h-48z M-24 -14h48 M-24 2h48"],
   ];
   /* the sourced reference panels this pillar carries (kit/refs.js), each one tap away: real things to open on a fresh device */
   function refShelf() {
@@ -131,9 +142,9 @@
   function shelves() {
     const list = newest().slice(0, 18);
     return [
-      list.length ? { id: "photos", title: "Your newest photos", note: "On this device only", shape: "square", items: list.map((p) => ({ id: String(p.id), title: p.caption || p.pillar, sub: `${p.pillar}${p.grade != null ? " · " + p.grade + "%" : ""}`, art: { sig: "p" + p.id + (ok(img(p)) ? "y" : "n"), draw: (g, w, ht) => { g.fillStyle = "#0b1414"; g.fillRect(0, 0, w, ht); const im = img(p); if (ok(im)) { const s = Math.max(w / im.naturalWidth, ht / im.naturalHeight); g.drawImage(im, (w - im.naturalWidth * s) / 2, (ht - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s); } } }, open: () => { sel = p.id; rise = 0; if (PL) PL.refresh(); scrollTo({ top: 0, behavior: "smooth" }); } })) } : null,
+      list.length ? { id: "photos", title: "Your newest photos", note: "On this phone only", shape: "square", items: list.map((p) => ({ id: String(p.id), title: named(p) || app(p) || "Your photo", sub: [day(p.at), app(p)].filter(Boolean).join(" · ") || "On this phone", art: { sig: "p" + p.id + (ok(img(p)) ? "y" : "n"), draw: (g, w, ht) => { g.fillStyle = "#0b1414"; g.fillRect(0, 0, w, ht); const im = img(p); if (ok(im)) { const s = Math.max(w / im.naturalWidth, ht / im.naturalHeight); g.drawImage(im, (w - im.naturalWidth * s) / 2, (ht - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s); } } }, open: () => { sel = p.id; rise = 0; if (PL) PL.refresh(); scrollTo({ top: 0, behavior: "smooth" }); } })) } : null,
       refShelf(),
-      { id: "tools", title: "The lens room", shape: "square", items: TOOLS.map(([id, t, s, tb, q, d]) => ({ id, title: t, sub: s, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => (tb ? tab(tb, q) : (() => { const el = document.querySelector(q); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); })()) })) },
+      { id: "tools", title: "In the lens room", shape: "square", items: TOOLS.map(([id, t, s, tb, q, d]) => ({ id, title: t, sub: s, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => (tb ? tab(tb, q) : (() => { const el = document.querySelector(q); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); })()) })) },
     ];
   }
 
@@ -142,8 +153,87 @@
   const pane = document.getElementById("p-all"); if (pane) pane.append(box);
   window.ARGUS_STAGE_MOUNT = (o) => PK.inset(box.querySelector(".a-stage-frame"), o);
 
-  PL = PK.place({ scene, now, shelves, desk: { title: "The lens room's tools", note: "Adding photos, the album, forensics, the coin check, compare, the corpus binder" } });
+  /* ---------- the light table: add photos in the room ---------- */
+  const TRAY = document.querySelector("[data-add-tray]"), h = PK.h, STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const KINDS = [["single", "Just a photo"], ["before", "Before"], ["after", "After"], ["obverse", "Coin, front"], ["reverse", "Coin, back"]];
+  let said = null, chosen = [], thumbs = [], busy = false;
+  const fresh = () => (said && Date.now() - said.at < 30000 ? said : null);
+  let album$, scrub$, file$, pickBox$, ready$, prints$, cap$, for$, kind$, pair$, add$, busy$, said$, more$;
+  function pick() {
+    if (!TRAY || !file$) return tab("t-add", "#g-form");
+    if (PK.reveal) PK.reveal(TRAY); else TRAY.scrollIntoView({ block: "start" });
+    if (!busy && !chosen.length) file$.click();   // the phone's own picker opens straight away; Cancel there leaves the table as it was
+  }
+  if (TRAY) {
+    file$ = h("input.a-l-file", { type: "file", accept: "image/*", multiple: true, "aria-label": "Choose photos" });
+    pickBox$ = h("div.a-l-pick", null, h("label.a-l-choose", null, file$, h("span", null, "Choose photos")), h("p.a-l-hint", null, "From your gallery or the camera. Several at once is fine."));
+    prints$ = h("ul.a-l-prints", { "aria-label": "Ready to add" });
+    cap$ = h("input", { type: "text", maxlength: "140", autocomplete: "off", placeholder: "Bathroom before the demo" });
+    for$ = h("select", null, ...(A.pillars || ["Hearth", "Apollo", "Hermes", "Kairos", "Icarus", "Mythos", "Other"]).map((x) => h("option", { value: x }, x === "Other" ? "Nothing in particular" : x)));
+    for$.value = "Other";
+    kind$ = h("select", null, ...KINDS.map(([v, t]) => h("option", { value: v }, t)));
+    pair$ = h("input", { type: "text", maxlength: "40", autocomplete: "off", placeholder: "deck-east" });
+    more$ = h("details.a-l-more", null, h("summary", null, "More: which app, before and after, coin sides"),
+      h("div.a-l-grid", null,
+        h("label.a-l-field", null, h("span", null, "For"), for$),
+        h("label.a-l-field", null, h("span", null, "Kind"), kind$),
+        h("label.a-l-field.a-l-wide", null, h("span", null, "Pair name (the same on a before and its after)"), pair$)));
+    add$ = h("button.a-l-add", { type: "submit" }, "Add");
+    ready$ = h("form.a-l-ready", { hidden: true, novalidate: true }, prints$,
+      h("label.a-l-field.a-l-wide", null, h("span", null, "What are they? (you can leave it)"), cap$), more$,
+      h("div.a-l-acts", null, add$, h("button.a-l-cancel", { type: "button", onclick: () => clearChosen() }, "Cancel")));
+    busy$ = h("p.a-l-busy", { role: "status", hidden: true });
+    said$ = h("p.a-l-said", { role: "status", hidden: true });
+    TRAY.replaceChildren(h("div.a-light", null,
+      h("header.a-l-head", null, h("h2.a-l-title", null, "Lay new photos on the table"), h("p.a-l-sub", null, "Each one is redrawn here without its location and camera details, and stays on this phone.")),
+      said$, pickBox$, ready$, busy$,
+      h("div.a-l-links", null,
+        (album$ = h("button.a-l-link", { type: "button", hidden: true, onclick: () => tab("t-all", "#g-grid") }, "The whole album")),
+        (scrub$ = h("button.a-l-link", { type: "button", hidden: true, onclick: () => { const el = document.getElementById("ar-scrub-v2"); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView()); } }, "Copy a photo without location")))));
+    file$.addEventListener("change", () => { const fs = [...(file$.files || [])]; if (fs.length) choose(fs); });
+    ready$.addEventListener("submit", (e) => { e.preventDefault(); addChosen(); });
+  }
+  function choose(fs) {
+    clearThumbs(); chosen = fs; ready$.hidden = false; pickBox$.hidden = true;
+    const show = fs.slice(0, 6); thumbs = show.map((f) => URL.createObjectURL(f));
+    prints$.replaceChildren(...show.map((f, i) => h("li", { style: `--tilt:${((i * 37) % 9) - 4}deg` }, h("img", { src: thumbs[i], alt: f.name, decoding: "async" }))), ...(fs.length > 6 ? [h("li.a-l-plus", null, `+${fs.length - 6}`)] : []));
+    add$.textContent = `Add ${fs.length} photo${fs.length === 1 ? "" : "s"}`;
+    paintSaid(); setTimeout(() => (PK.reveal ? PK.reveal(TRAY) : TRAY.scrollIntoView({ block: "start" })), 60);
+  }
+  function clearThumbs() { thumbs.forEach((u) => URL.revokeObjectURL(u)); thumbs = []; }
+  function clearChosen() { clearThumbs(); chosen = []; if (file$) file$.value = ""; if (ready$) { ready$.hidden = true; prints$.replaceChildren(); cap$.value = ""; pair$.value = ""; kind$.value = "single"; more$.open = false; } if (pickBox$) pickBox$.hidden = false; }
+  function paintSaid() {
+    if (!said$) return; const f = fresh(); said$.hidden = !f || chosen.length > 0; if (said$.hidden) return said$.replaceChildren();
+    said$.replaceChildren(h("span", null, f.text), f.ids ? h("button.a-l-undo", { type: "button", onclick: () => undoAdd(f) }, "Undo") : "");
+  }
+  function tell(text, ids, fails) {
+    const me = { text, ids: ids || null, fails: fails || 0, at: Date.now() }; said = me; paintSaid(); if (PL) PL.refresh();
+    setTimeout(() => { if (said === me) { said = null; paintSaid(); if (PL) PL.refresh(); } }, 30500);
+  }
+  async function addChosen() {
+    if (busy || !chosen.length) return; busy = true;
+    const files = chosen.slice(), meta = { pillar: for$.value, role: kind$.value, pairId: pair$.value, caption: cap$.value };
+    ready$.hidden = true; busy$.hidden = false;
+    let out;
+    try { out = await A.add(files, { ...meta, step: (k, n) => { busy$.textContent = n > 1 ? `Cleaning ${k} of ${n}…` : "Cleaning it…"; } }); }
+    catch (e) { out = { made: [], fails: [e.message] }; }
+    busy = false; busy$.hidden = true; clearChosen();
+    const n = out.made.length;
+    if (!n) { tell(out.fails[0] || "That photo couldn't be read."); return; }
+    sel = out.made[0]; rise = 0; flash = PL && PL.scene ? PL.scene.S.t : 0;
+    tell(`Added ${n} photo${n === 1 ? "" : "s"}, without location or camera details.${out.fails.length ? ` ${out.fails.length} couldn't be read: ${out.fails[0]}` : ""}`, out.made, out.fails.length);
+    /* the result in the room: back up to the table, where they lie as prints and the first rises into the lens */
+    if (document.activeElement && TRAY.contains(document.activeElement)) document.activeElement.blur();
+    scrollTo({ top: 0, behavior: STILL ? "auto" : "smooth" });
+  }
+  async function undoAdd(f) {
+    if (said !== f || !f.ids) return; said = null;
+    const n = await A.remove(f.ids); sel = null;
+    tell(`Taken off the table: ${n} photo${n === 1 ? "" : "s"}. The album is as it was.`);
+  }
+
+  PL = PK.place({ scene, now, shelves, desk: { title: "Everything in the lens room", note: "The album, adding photos, before and after, coin photos, photo details, the review queue" } });
   addEventListener("argus:photos", () => { const ids = new Set(A.photos().map((p) => p.id)); for (const [id, im] of imgs) if (!ids.has(id)) { if (im.src.startsWith("blob:")) URL.revokeObjectURL(im.src); imgs.delete(id); } if (sel && !ids.has(sel)) sel = null; if (PL) PL.refresh(); });
   addEventListener("pk:store", () => PL && PL.refresh()); addEventListener("pk:lock", () => PL && PL.refresh());
-  window.__argusRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), slot: (k) => { const [u, v] = SLOTS[k]; return onTable(u + 0.11, v + 0.15); }, lens: LENS, sel: () => sel };
+  window.__argusRoom = { said: () => (fresh() ? fresh().text : null), pick, at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), slot: (k) => { const [u, v] = SLOTS[k]; return onTable(u + 0.11, v + 0.15); }, lens: LENS, sel: () => sel };
 })();

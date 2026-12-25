@@ -78,10 +78,11 @@ def verify(browser,url,w,h):
     assert q.url.endswith("#questions") and item['title'] not in q.url
     q.locator(".qd-pin").click()
     q.locator(".qd-editor").click()
-    q.wait_for_selector('[aria-label="A refinement"]')
-    q.locator('[aria-label="A refinement"]').fill("Track the light at the equinox.")
+    # 22 Dec 2026 (the second room): the idea page asks "Write more about this idea" and keeps it with "Keep it"
+    q.wait_for_selector('[aria-label="Write more about this idea"]')
+    q.locator('[aria-label="Write more about this idea"]').fill("Track the light at the equinox.")
     q.locator('[aria-label="This changes my mind"]').check()
-    q.get_by_role("button",name="Append",exact=True).click()
+    q.locator(".ath-add").filter(has=q.locator("textarea")).get_by_role("button",name="Keep it",exact=True).click()
     q.go_back()
     q.wait_for_selector(".qd-release")
     assert field.input_value()==item['title']

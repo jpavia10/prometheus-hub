@@ -30,6 +30,8 @@
   const inside = (x, y, Q) => { let c = false; for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) { const a = Q[i], b = Q[j]; if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
   const grow = (Q, k) => { const cx = Q.reduce((a, p) => a + p[0], 0) / Q.length, cy = Q.reduce((a, p) => a + p[1], 0) / Q.length; return Q.map(([x, y]) => [cx + (x - cx) * k, cy + (y - cy) * k]); };
   const reveal = (sel) => requestAnimationFrame(() => { const el = document.querySelector(sel); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView({ block: "start" })); });
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const nice = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(String(iso || "")) ? `${MON[+iso.slice(5, 7) - 1]} ${+iso.slice(8, 10)}, ${iso.slice(0, 4)}` : String(iso || ""));
   const when = (c) => (c.flag === "none" ? "no date filed" : c.days < 0 ? `${-c.days} day${c.days === -1 ? "" : "s"} overdue` : c.days === 0 ? "due today" : c.days === 1 ? "due tomorrow" : `due in ${c.days} days`);
 
   /* the page's own words sit over the bottom of the painting on a phone; nothing is drawn under them (checked twice a second) */
@@ -50,7 +52,17 @@
     return { t, docs: docs.sort(ord), by, worst };
   }
   let PL = null, sel = null, flash = -9;
+  /* the last change made here (a paper filed or renewed), shown on the card with Undo until you move on: { kind, id, prev?, linkId? } */
+  let just = null;
+  function justDoc(X) {
+    if (!just) return null;
+    const x = X.docs.find((y) => y.d.id === just.id);
+    /* undone from a toast or elsewhere: the paper is gone, or its date is back where it was */
+    if (!x || (just.kind === "renewed" && just.prev && x.d.due === just.prev.due)) { just = null; return null; }
+    return x;
+  }
   function shown(X) {
+    const j = justDoc(X); if (j) return j;
     const pool = sel ? X.by[sel] : X.docs;
     return pool.find((x) => ["overdue", "urgent", "soon"].includes(x.c.flag)) || pool.find((x) => x.c.flag === "ok") || pool[0] || null;
   }
@@ -59,14 +71,18 @@
     label: "The archive at night. Each open drawer is one kind of paper and glows in the colour of its most pressing date; light runs to the floating page from a drawer with something overdue or due soon. Tap a drawer to open that kind in the register, the page to open the paper that needs you next, the scanner to file a new one.",
     hover(x, y, S) { S.canvas.style.cursor = hit(x, y, S) ? "pointer" : "default"; },
     tap(x, y, S) {
-      const h = hit(x, y, S); if (!h) { if (sel) { sel = null; A.search(""); if (PL) PL.refresh(); } return; }
+      const h = hit(x, y, S); if (!h) { if (sel) { sel = null; just = null; A.search(""); if (PL) PL.refresh(); } return; }
       flash = S.t;
-      if (h.cat) { sel = sel === h.cat ? null : h.cat; A.search(sel || ""); if (PL) PL.refresh(); return; }
-      if (h.what === "page") { const s = shown(read()); if (s) A.open(s.d.id); else reveal("#r-form"); return; }
-      if (h.what === "scanner") reveal("#r-form");
+      if (h.cat) { just = null; sel = sel === h.cat ? null : h.cat; A.search(sel || ""); if (PL) PL.refresh(); return; }
+      if (h.what === "page") { const s = shown(read()); if (s) A.open(s.d.id); else fileOne(); return; }
+      if (h.what === "scanner") fileOne();
     },
     draw(g, S) {
       const X = read(), t = S.t, top = shown(X), pc = scr(S, PAGE_C);
+      /* on a phone the paper's name sits on a tag over the page; the drawer names it would cover step aside for it */
+      const pq0 = PAGE.map((p) => scr(S, p)), pw0 = Math.hypot(pq0[1][0] - pq0[0][0], pq0[1][1] - pq0[0][1]);
+      let tagBox = null;
+      if (top && pw0 < 110) { g.save(); g.font = `600 13px ${SANS}`; const w = Math.min(S.w - 16, g.measureText(`${top.d.title} · ${when(top.c)}`).width + 20); g.restore(); const x = clamp(pc[0] - w / 2, 8, S.w - w - 8), y = Math.min(pq0[0][1], pq0[1][1]) - 40; tagBox = [x - 4, y - 8, x + w + 4, y + 36]; }
       /* the threads: light runs from a drawer that holds something pressing to the page */
       DRAWERS.forEach((dr, i) => {
         const f = X.worst(dr.cat), hot = f === "overdue" || f === "urgent" || f === "soon", on = sel === dr.cat; if (!hot && !on) return;
@@ -91,7 +107,8 @@
         const lab = n ? `${dr.cat} · ${n}` : dr.cat;
         g.save(); g.globalAlpha = S.fade; g.font = `${on ? 600 : 500} 13px ${SANS}`; const w = g.measureText(lab).width + 16, hgt = 24;
         const x = clamp(dr.side < 0 ? Math.max(q[1][0], q[2][0]) + 6 : Math.min(q[0][0], q[3][0]) - w - 6, 4, S.w - w - 4), y = cy - hgt / 2;
-        if (!covered(S, x, y, w, hgt)) { g.fillStyle = on ? "rgba(40,30,14,.9)" : "rgba(6,10,18,.74)"; g.beginPath(); g.roundRect(x, y, w, hgt, 12); g.fill(); g.fillStyle = n ? `rgb(${c.join(",")})` : "#aab3c6"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, y + hgt / 2 + 0.5); }
+        const underTag = tagBox && x < tagBox[2] && x + w > tagBox[0] && y < tagBox[3] && y + hgt > tagBox[1];
+        if (!covered(S, x, y, w, hgt) && !underTag) { g.fillStyle = on ? "rgba(40,30,14,.9)" : "rgba(6,10,18,.74)"; g.beginPath(); g.roundRect(x, y, w, hgt, 12); g.fill(); g.fillStyle = n ? `rgb(${c.join(",")})` : "#aab3c6"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, y + hgt / 2 + 0.5); }
         g.restore();
       });
       /* the page: it lifts and glows in the colour of the paper on it, and carries that paper's name */
@@ -124,15 +141,38 @@
   }
 
   /* ---------- the next thing ---------- */
+  /* filing goes to the short form with its first box ready; the drawer you are looking at is chosen for you */
+  function fileOne(cat) {
+    just = null; const f = document.getElementById("r-form");
+    if (f && cat && f.elements.category) f.elements.category.value = cat;
+    reveal("#r-form");
+    setTimeout(() => { try { f.elements.title.focus({ preventScroll: true }); } catch (_) {} }, 450);
+  }
+  const up = () => { try { scrollTo({ top: 0, behavior: "smooth" }); } catch (_) { scrollTo(0, 0); } };
+  /* a paper just filed or renewed: its drawer lights, the page over the scanner carries it, the card says what changed (app.js events) */
+  addEventListener("records:filed", (e) => { const d = e.detail; if (!d || !d.id) return; const x = read().docs.find((y) => y.d.id === d.id); if (!x) return; d.shown = true; just = { kind: "filed", id: d.id, linkId: d.linkId }; sel = DRAWERS.some((r) => r.cat === x.d.category) ? x.d.category : "other"; A.search(""); flash = PL && PL.scene ? PL.scene.S.t : flash; if (PL) PL.refresh(); up(); });
+  addEventListener("records:renewed", (e) => { const d = e.detail; if (!d || !d.id || !d.prev) return; d.shown = true; just = { kind: "renewed", id: d.id, prev: d.prev }; flash = PL && PL.scene ? PL.scene.S.t : flash; if (PL) PL.refresh(); up(); });
+  const sayWhen = (c, due) => (due ? `${when(c)} (${nice(due)})` : "no date filed");
   function now() {
-    const X = read(), s = shown(X), drawer = sel ? `${sel[0].toUpperCase() + sel.slice(1)} drawer` : null;
-    if (!X.docs.length) return { kicker: "The archive", title: "File the first paper", sub: "A title, where the original lives and when it renews. The paper itself stays with you; only its details are kept here.", action: "File a paper", go: () => reveal("#r-form"), also: { label: "Deadline templates", go: () => reveal("#r-tpls") } };
-    if (!s) return { kicker: drawer || "The archive", title: `Nothing filed under ${sel}`, sub: `${X.docs.length} paper${X.docs.length === 1 ? "" : "s"} in the other drawers.`, action: "File one here", go: () => { const f = document.getElementById("r-form"); if (f && f.category) f.category.value = sel; reveal("#r-form"); }, also: { label: "All drawers", go: () => { sel = null; A.search(""); PL.refresh(); } } };
-    const d = s.d, c = s.c, pressing = ["overdue", "urgent", "soon"].includes(c.flag);
-    const sub = [d.due ? `${when(c)} (${d.due})` : "no date filed", d.where ? `original: ${d.where}` : null].filter(Boolean).join(" · ");
-    const kick = [drawer || (c.flag === "overdue" ? "Overdue" : c.flag === "urgent" ? "School, inside a week" : c.flag === "soon" ? "Renews within 30 days" : "Next on file"), d.category].filter((v, i, a) => v && a.indexOf(v) === i).join(" · ");
-    if (pressing && d.due) return { kicker: kick, title: d.title, sub, action: "I renewed it", go: () => A.renew(d.id), also: { label: "Open it", go: () => A.open(d.id) } };
-    return { kicker: kick, title: d.title, sub, action: "Open it", go: () => A.open(d.id), also: { label: "File a paper", go: () => reveal("#r-form") } };
+    const X = read(), j = justDoc(X);
+    if (j && just.kind === "filed") {
+      const d = j.d, id = d.id, linkId = just.linkId;
+      return { kicker: `Filed in the ${d.category || "other"} drawer`, title: d.title, sub: [sayWhen(j.c, d.due), d.where ? `original: ${d.where}` : null].filter(Boolean).join(" · "), action: "File another", go: () => { sel = null; fileOne(); if (PL) PL.refresh(); },
+        also: { label: "Undo", go: () => { just = null; sel = null; A.unfile(id, linkId); if (PL) PL.refresh(); } } };
+    }
+    if (j && just.kind === "renewed") {
+      const d = j.d, prev = just.prev;
+      return { kicker: "Renewed", title: d.title, sub: `Next due ${nice(d.due)} (${when(j.c)}), a year on. It was ${nice(prev.due)}.`, action: "Change the date", go: () => { just = null; A.renew(d.id); if (PL) PL.refresh(); },
+        also: { label: "Undo", go: () => { just = null; A.restore(prev); if (PL) PL.refresh(); } } };
+    }
+    const s = shown(X), drawer = sel ? `${sel[0].toUpperCase() + sel.slice(1)} drawer` : null;
+    if (!X.docs.length) return { kicker: "The archive", title: "File your first paper", sub: "What it is, which drawer, and the date that matters. The paper itself stays with you; only its details are kept here.", action: "File a paper", go: () => fileOne(), also: { label: "Ready-made dates", go: () => reveal("#r-tpls") } };
+    if (!s) return { kicker: drawer || "The archive", title: `Nothing filed under ${sel}`, sub: `${X.docs.length} paper${X.docs.length === 1 ? "" : "s"} in the other drawers.`, action: "File one here", go: () => fileOne(sel), also: { label: "All drawers", go: () => { sel = null; A.search(""); PL.refresh(); } } };
+    const d = s.d, c = s.c, pressing = ["overdue", "urgent", "soon"].includes(c.flag), more = X.docs.filter((x) => ["overdue", "urgent", "soon"].includes(x.c.flag)).length - (pressing ? 1 : 0);
+    const sub = [d.due ? sayWhen(c, d.due) : "no date filed", d.where ? `original: ${d.where}` : null, !sel && more > 0 ? `${more} more need${more === 1 ? "s" : ""} you` : null].filter(Boolean).join(" · ");
+    const kick = [drawer || (c.flag === "overdue" ? "Overdue" : c.flag === "urgent" ? "School, this week" : c.flag === "soon" ? "Due within 30 days" : "Next on file"), d.category].filter((v, i, a) => v && a.indexOf(v) === i).join(" · ");
+    if (pressing && d.due) return { kicker: kick, title: d.title, sub, action: "I renewed it", go: () => A.renewNow(d.id), also: { label: "Open it", go: () => A.open(d.id) } };
+    return { kicker: kick, title: d.title, sub, action: "File a paper", go: () => fileOne(sel), also: { label: "Open it", go: () => A.open(d.id) } };
   }
 
   /* ---------- the shelves ---------- */
@@ -148,10 +188,10 @@
     g.strokeStyle = "#9fd4e6"; g.lineWidth = 7; g.lineCap = "round"; g.lineJoin = "round"; g.save(); g.translate(w / 2, ht / 2); g.scale(w / 140, w / 140); g.stroke(new Path2D(d)); g.restore();
   }
   const TOOLS = [
-    ["file", "File a paper", "Title, place, renewal date", "#r-form", "M-22 -30h32l12 12v48h-44z M10 -30v12h12 M-10 6h22 M-10 18h16"],
-    ["find", "Find a serial", "Search everything on file", "#r-q", "M-8 -8m-18 0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0 M6 6l20 20"],
-    ["tpl", "Deadline templates", "Taxes, property tax, school", "#r-tpls", "M-26 -24h52v48h-52z M-26 -10h52 M-14 -34v14 M14 -34v14"],
-    ["register", "The register", "Every paper, by drawer", "#r-list", "M-26 -28h52v56h-52z M-26 -8h52 M-26 12h52 M-6 -18h12 M-6 2h12 M-6 22h12"],
+    ["file", "File a paper", "What it is, its drawer, its date", "#r-form", "M-22 -30h32l12 12v48h-44z M10 -30v12h12 M-10 6h22 M-10 18h16"],
+    ["find", "Find a paper", "By name, number or place", "#r-q", "M-8 -8m-18 0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0 M6 6l20 20"],
+    ["tpl", "Ready-made dates", "Taxes, property tax, school", "#r-tpls", "M-26 -24h52v48h-52z M-26 -10h52 M-14 -34v14 M14 -34v14"],
+    ["register", "Every paper", "Drawer by drawer", "#r-list", "M-26 -28h52v56h-52z M-26 -8h52 M-26 12h52 M-6 -18h12 M-6 2h12 M-6 22h12"],
     ["passport", "Passport validity", "The six-month mark", "#r-pass-v2", "M-20 -30h40v60h-40z M0 -4m-10 0a10 10 0 1 0 20 0a10 10 0 1 0 -20 0 M-10 20h20"],
   ];
   /* the sourced reference panels this pillar carries (kit/refs.js), each one tap away: real things to open on a fresh device */
@@ -167,7 +207,7 @@
       pressing.length ? { id: "due", title: "Needs you", note: "Overdue and due soon", shape: "square", items: pressing.map(item) } : null,
       dated.length ? { id: "ahead", title: "Further out", note: "The next dates on file", shape: "square", items: dated.map(item) } : null,
       refShelf(),
-      { id: "tools", title: "The archive", shape: "square", items: TOOLS.map(([id, t, sb, q, d]) => ({ id, title: t, sub: sb, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => reveal(q) })) },
+      { id: "tools", title: "The archive", shape: "square", items: TOOLS.map(([id, t, sb, q, d]) => ({ id, title: t, sub: sb, art: { sig: "o" + id, draw: (g, w, ht) => door(g, w, ht, d) }, open: () => (id === "file" ? fileOne() : reveal(q)) })) },
     ];
   }
 
@@ -176,7 +216,7 @@
   const docket = document.querySelector(".docket-panel"); if (docket) docket.after(holder);
   window.RECORDS_STAGE_MOUNT = (o) => PK.inset(holder.querySelector(".r-stage-frame"), o);
 
-  PL = PK.place({ scene, now, shelves, desk: { title: "The archive's tools", note: "Filing, search, deadline templates, the register and passport validity" } });
+  PL = PK.place({ scene, now, shelves, desk: { title: "Your papers", note: "What needs you, filing, every paper and the dates that come round each year" } });
   addEventListener("pk:store", () => PL && PL.refresh());
   window.__recordsRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), drawers: DRAWERS, page: PAGE, sel: () => sel, shown: () => { const s = shown(read()); return s ? s.d.id : null; } };
 })();

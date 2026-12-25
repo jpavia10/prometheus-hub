@@ -97,3 +97,26 @@ body[data-place] :is(.dstamp small, .desk-plate .dp-l, .desk-plate .dp-r, .dwhen
 body[data-place] :is(.btn.small, .btn.quiet, #app .tab, #app select, #app textarea, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn) { min-height: 44px; }
 body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
 .h-stage-frame canvas { display: block; width: 100%; height: 260px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #16304a, #05080e 72%); }
+
+/* The second room (22 Dec 2026): logging an item looks like part of the post room, not a dashboard form. What it is (four chips), from
+   whom, what, by when; the amount only for a bill; where it came under More. Night navy, cream, gold, a serif title. */
+body[data-place] #app .h-log { background: linear-gradient(180deg, rgba(20, 35, 50, .96), rgba(9, 19, 27, .96)); border: 1px solid var(--p-rim); }
+body[data-place] #app .h-log > h2 { font: 400 24px/1.2 var(--p-serif); margin-bottom: 2px; }
+body[data-place] #app .h-log > .sub { margin: 0 0 12px; font-size: 14.5px; color: var(--p-soft); }
+.h-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.h-kinds legend { padding: 0; margin-bottom: 6px; font-size: 14px; color: var(--p-soft, #cfc6b4); }
+.h-kind-chip { position: relative; display: block; cursor: pointer; }
+.h-kind-chip input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.h-kind-chip span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 10px; border: 1px solid var(--p-rim, rgba(219, 190, 131, .3)); border-radius: 14px; font: 500 15px/1.2 var(--sans, system-ui, sans-serif); text-align: center; color: var(--p-cream, #fbf1dd); background: rgba(244, 212, 148, .05); transition: background .15s, border-color .15s; }
+.h-kind-chip input:checked + span { border-color: var(--p-gold, #f4d494); background: rgba(244, 212, 148, .18); color: #fff7e6; box-shadow: inset 0 0 0 1px var(--p-gold, #f4d494); }
+.h-kind-chip input:focus-visible + span { outline: 2px solid var(--p-gold, #f4d494); outline-offset: 2px; }
+.h-more { grid-column: 1 / -1; margin-top: 2px; }
+.h-more > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 500 15px var(--sans, system-ui, sans-serif); color: var(--p-gold, #f4d494); }
+.h-more > .f, .h-more > .note, .h-more > .btn { margin-top: 6px; }
+.h-more > .f { display: block; max-width: 320px; }
+body[data-place] #app .h-log .form > .btn.wide { grid-column: 1 / -1; min-height: 50px; border-radius: 14px; border: 0; font: 600 16px var(--sans, system-ui, sans-serif); color: #1d1405; background: linear-gradient(#f8dfab, #e6bd72); }
+.h-amt[hidden] { display: none; }
+/* an empty board says what to do, not rows of zeros */
+#p-board.h-empty .h-stat, #p-board.h-empty .h-kind, #p-board.h-empty .desk-plate, .h-kind[hidden] { display: none; }
+.h-none { display: grid; gap: 12px; justify-items: start; }
+.h-none p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--p-soft, #cfc6b4); }

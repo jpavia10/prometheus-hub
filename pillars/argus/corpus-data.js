@@ -16,7 +16,7 @@ window.ARGUS_CORPUS = {
     countNote: "Last count in Joseph's records (the queue went 980 -> 970 pairs when Batch 7 was executed). The queue lives on Drive and can't be read from here — treat this as a snapshot, not a live total.",
     flow: [
       "Joseph opens the review app and taps through the first 10 pairs in the queue.",
-      "He copies the decision code the app gives him back into chat.",
+      "You copy the decision code the app gives you back into chat.",
       "Sebastian verifies the decision-code hash against the queue before touching anything.",
       "The batch executes as one grouped trash (protocol below) and the reviewed pairs are removed from the queue.",
       "New pairs are appended to the same queue file — never per-batch files.",
@@ -32,7 +32,7 @@ window.ARGUS_CORPUS = {
       "Grouped delete: the 10 losers move into one staging folder under Sebastian/ (e.g. “Batch 7 staging - trash me”), then that folder is trashed — one approval card per batch, never file-by-file.",
       "Before staging, verify Joseph owns each loser: parentless “Shared with me” orphans (canTrash = false) are excluded from the batch.",
       "At delete time, each KEEP file is also relocated to its correct Vault location if it isn't already there (see the Vault scheme).",
-      "Trash actions may silently not execute while Joseph is away — if so, everything stays staged and he taps the trash when he's back.",
+      "Trash actions may silently not execute while you are away — if so, everything stays staged and you tap the trash when you're back.",
     ],
   },
   vault: {

@@ -12,7 +12,10 @@
   let backlogWriter;try{backlogWriter=N.writer(localStorage,navigator.locks);}catch(_){}
   const backlogState=()=>backlogWriter?backlogWriter.read():{ok:false,rows:[],error:"Backlog unavailable."};
   let backlogBusy=false;
-  async function updateBacklog(snapshot,command){if(backlogBusy||!snapshot.ok||!backlogWriter)return false;backlogBusy=true;try{const r=await backlogWriter.apply(snapshot.raw,command);if(!r.ok){toast(r.error);return false;}paintNext();toast("Backlog saved and verified.");return true;}finally{backlogBusy=false;}}
+  async function updateBacklog(snapshot,command,said,undo){if(backlogBusy||!snapshot.ok||!backlogWriter)return false;backlogBusy=true;try{const r=await backlogWriter.apply(snapshot.raw,command);if(!r.ok){toast(r.error);return false;}paintNext();try{window.dispatchEvent(new Event("pk:store"));}catch(_){}toast(said||"Saved.",8000,undo);return true;}finally{backlogBusy=false;}}
+  /* Undo (22 Dec 2026): put back exactly the row a change replaced, or take back a row just added, if nothing has touched it since */
+  const undoTo=(rowId,before)=>async()=>{const s=backlogState(),now=s.ok&&s.rows.find(x=>x.id===rowId);if(!now)return toast("That has already changed.");await updateBacklog(s,before?{kind:"revert",id:rowId,expectedRow:JSON.stringify(now),row:before}:{kind:"remove",id:rowId,expectedRow:JSON.stringify(now)},before?"Put back.":"Taken back.");};
+  const shownTitle=(n)=>N.validRef(n.gameRef)?N.TITLES[n.gameRef]:n.title;
   const freshId=()=>typeof crypto.randomUUID==="function"?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
   const D = window.GAMES_DATA || { games: [], takes: [], now: {} };
   field({ count: 500, at: [0.8, 0.3], scale: 0.2, glyph: (n) => [...G.ring(Math.round(n * 0.5), 1), ...G.line(Math.round(n * 0.5), -0.7, 0.7, 0.7, -0.7)] });
@@ -22,6 +25,12 @@
   const artStyle = (g) => `background: linear-gradient(135deg, hsl(${hueOf(g.title)} 62% 36%), hsl(${(hueOf(g.title) + 48) % 360} 68% 15%))`;
 
   try { if (window.PB) PB.deadlines.publish({ source: "games", ref: "gta-vi", title: "GTA VI — playable on PS5", date: (D.now.countdown || {}).date || "2026-11-18" }); } catch (e) { /* bus is optional */ }
+
+  /* ---- your queue first (22 Dec 2026, second room: your things before the library and the facts) ---- */
+  const queueSec = h("section.g-queue", { id: "g-queue", "aria-labelledby": "g-queue-h" }, h("h2", { id: "g-queue-h" }, "Your queue"));
+  app.append(queueSec);
+  const fold = (title, sub, id) => h("details.place-more.g-fold", id ? { id } : null, h("summary", null, h("b", null, title), sub ? h("span", null, sub) : null));
+  const LIB_SHOW = 6, TAKES_SHOW = 4;
 
   /* ---- countdown marquee ---- */
   const cd = D.now.countdown || { title: "GTA VI", date: "2026-11-18", detail: "" };
@@ -36,11 +45,11 @@
      the game was out. */
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const outSince = () => `out since ${MON[target.getMonth()]} ${target.getDate()}, ${target.getFullYear()}`;
-  let cdTitle = null, cdLive = null, cdMeter = null;
+  let cdTitle = null, cdLive = null, cdMeter = null, countSec = null, cdDetail = null;
   const tickClock = () => {
     const ms = target - new Date();
     if (ms <= 0) {
-      clockEl.textContent = "Playable now"; meterFill.style.width = "100%"; meterPct.textContent = "Unlocked";
+      clockEl.textContent = "Playable now"; meterFill.style.width = "100%"; meterPct.textContent = "Unlocked"; if (countSec) countSec.classList.add("is-out"); if (cdDetail) cdDetail.textContent = cd.detail;
       if (cdTitle) cdTitle.textContent = `${cd.title}, ${outSince()}`; if (cdLive) cdLive.hidden = true; if (cdMeter) cdMeter.hidden = true;
       return;
     }
@@ -63,9 +72,14 @@
         h("b", null, g.title),
         h("span.g-nowmeta", null, `${ST[g.status]}${g.coopDad ? " · with Dad" : ""}${(g.platforms || []).length ? " · " + g.platforms.join(", ") : ""}`),
         extra || null,
-        N?.refFor(g.title)?h("button.btn.quiet.small",{type:"button",onclick:()=>LudusTitleDesk.open(N.refFor(g.title))},"Title journal"):null));
-  app.append(
-    h("section.g-count", null,
+        N?.refFor(g.title)?h("button.btn.quiet.small",{type:"button",onclick:()=>LudusTitleDesk.open(N.refFor(g.title))},"Journal"):null));
+  /* Round 2 (23 Dec 2026, fresh eyes: the room was 8 screens long): GTA VI, what you're playing, the library and your words fold
+     under one line each, so the arcade's tools fit in about two screens; the shelves and the gold button open them (PK.reveal). */
+  const gtaFold = fold(cd.title, `${target - new Date() <= 0 ? outSince().replace(/^o/, "O") : "Unlocks " + cd.date}: the day it came, and the facts`, "g-gta-fold");
+  const nowFold = fold("Now playing", `${nowGames.length} games you're on right now, each with its journal`, "g-now-fold");
+  app.append(gtaFold, nowFold);
+  gtaFold.append(
+    countSec = h("section.g-count", null,
       h("span.cd-ghost", { "aria-hidden": "true" }, ghostTxt),
       h("div.cd-top", null,
         cdTitle = h("div.cd-title", null, `${cd.title} — the countdown`),
@@ -73,21 +87,21 @@
       h("div.cd-game", null, cd.title),
       clockEl,
       cdMeter = h("div.cd-meter", null, h("div.meter", null, meterFill), meterPct),
-      h("div.cd-detail", null, `${cd.detail} · unlocks ${cd.date}`),
+      cdDetail = h("div.cd-detail", null, `${cd.detail} · unlocks ${cd.date}`),
       cdGame ? h("div.cd-badges", null,
         ...(cdGame.platforms || []).map((p) => h("span.chip.cd-badge", null, p)),
-        cdGame.status === "preloaded" ? h("span.chip.cd-badge.hot", null, "Preloaded on the console") : null) : null),
-    h("h2", null, "Now playing"),
-    h("div.g-now", null, ...nowGames.map((g) => nowCard(g)))
-  );
+        cdGame.status === "preloaded" ? h("span.chip.cd-badge.hot", null, "Preloaded on the console") : null) : null));
+  nowFold.append(h("div.g-now", null, ...nowGames.map((g) => nowCard(g))));
 
   tickClock();
 
   /* ---- library ---- */
-  app.append(h("h2", null, `The library — ${D.games.length} games`));
+  const libFold = fold("The whole library", `${D.games.length} games: filter, search, open a journal`, "g-lib-fold");
+  app.append(libFold);
   const statuses = ["all", ...Object.keys(ST).filter((s) => D.games.some((g) => g.status === s))];
   const platforms = ["all", ...new Set(D.games.flatMap((g) => g.platforms || []))];
-  let fStatus = "all", fPlatform = "all", fQ = "";
+  let fStatus = "all", fPlatform = "all", fQ = "", libAll = false;
+  const take = (g) => (g.hisTake && !g.takePrivate ? g.hisTake : null);   // a remark you kept to yourself stays inside its journal
   const grid = h("div.g-grid", null);
   const countEl = h("p.g-meta", null, "");
   const chipRow = h("div.g-filters", null,
@@ -95,63 +109,68 @@
     h("select", { onchange: (e) => { fPlatform = e.target.value; paint(); }, "aria-label": "Platform" },
       ...platforms.map((p) => h("option", { value: p }, p === "all" ? "Any platform" : p))),
     h("input", { type: "search", placeholder: "Search title, take, note…", oninput: (e) => { fQ = e.target.value.toLowerCase(); paint(); }, "aria-label": "Search the library" }));
-  app.append(chipRow, countEl, grid);
+  libFold.append(chipRow, countEl, grid);
   function paint() {
     const list = D.games.filter((g) =>
       (fStatus === "all" || g.status === fStatus) &&
       (fPlatform === "all" || (g.platforms || []).includes(fPlatform)) &&
-      (!fQ || (g.title + " " + (g.hisTake || "") + " " + (g.note || "")).toLowerCase().includes(fQ)));
-    countEl.textContent = `${list.length} of ${D.games.length} shown`;
-    grid.replaceChildren(...list.map((g) =>
+      (!fQ || (g.title + " " + (take(g) || "") + " " + (g.note || "")).toLowerCase().includes(fQ)));
+    const shown = libAll || fQ || fStatus !== "all" || fPlatform !== "all" ? list : list.slice(0, LIB_SHOW);
+    countEl.textContent = shown.length < list.length ? `${shown.length} of ${list.length}` : `${list.length} of ${D.games.length} shown`;
+    grid.replaceChildren(...shown.map((g) =>
       h("article.g-tile", null,
         h("div.g-art art-" + g.status, { style: artStyle(g), "data-status": ST[g.status] || g.status },
           h("span.g-art-mono", { "aria-hidden": "true" }, mono(g.title)),
           h("span.g-art-title", null, g.title)),
         h("div.g-body", null,
           h("h3", null, g.title),
-          h("div.g-meta", null, `${g.firstMention || ""}${g.lastMention && g.lastMention !== g.firstMention ? " → " + g.lastMention : ""} · ${g.mentions || 0} messages`),
-          g.hisTake ? h("p.g-take", null, `“${g.hisTake}”`) : null,
+          h("div.g-meta", null, `${g.firstMention || ""}${g.lastMention && g.lastMention !== g.firstMention ? " → " + g.lastMention : ""}`),
+          take(g) ? h("p.g-take", null, `“${take(g)}”`) : null,
           g.note ? h("p.g-note", null, g.note) : null,
           h("div.g-tags", null,
             h("span.chip.st-" + g.status, null, ST[g.status] || g.status),
             ...(g.platforms || []).map((p) => h("span.chip", null, p)),
             g.coopDad ? h("span.chip.dad", null, "with Dad") : null,
             g.genre ? h("span.chip", null, g.genre) : null),
-          N?.refFor(g.title)?h("button.btn.quiet.small",{type:"button",onclick:()=>LudusTitleDesk.open(N.refFor(g.title))},"Title journal"):null))));
-    if (!list.length) grid.append(h("p.empty", null, "Nothing matches — loosen the filters."));
+          N?.refFor(g.title)?h("button.btn.quiet.small",{type:"button",onclick:()=>LudusTitleDesk.open(N.refFor(g.title))},"Open its journal"):null))));
+    if (!list.length) grid.append(h("p.empty", null, "Nothing matches. Try fewer filters."));
+    if (shown.length < list.length) grid.append(h("button.btn.quiet.g-more", { type: "button", onclick: () => { libAll = true; paint(); } }, `Show all ${list.length} games`));
   }
   paint();
 
   /* ---- co-op with Dad ---- */
   const coop = D.games.filter((g) => g.coopDad);
-  if (coop.length) app.append(
+  if (coop.length) app.append(fold("Co-op with Dad", coop.map((g) => g.title).join(" and ") + ": your PC, Dad's PS5", "g-coop-fold"));
+  if (coop.length) app.querySelector("#g-coop-fold").append(
     h("section.g-coop", null,
-      h("h2", null, "Co-op with Dad"),
-      h("p.g-coop-sub", null, "The cross-play shelf — his PC, Dad's PS5, one shared world at a time."),
+      h("p.g-coop-sub", null, "Cross-play: your PC, Dad's PS5, one shared world at a time."),
       h("div.g-now g-coop-grid", null, ...coop.map((g) => nowCard(g, g.note ? h("p.g-coop-note", null, g.note) : null)))));
 
-  /* ---- his takes ---- */
+  /* ---- your words ---- */
   const takes = [...(D.takes || [])].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-  if (takes.length) app.append(h("h2", null, "His takes"), h("div.g-takes", null, ...takes.map((t) => h("div.g-take-row", null, h("time", { style: `--th:${hueOf(t.game || t.quote || "")}` }, t.date || ""), h("p", null, `“${t.quote}”`, t.game ? h("span.g-meta", null, ` — ${t.game}`) : null)))));
+  const takeRow = (t) => h("div.g-take-row", null, h("time", { style: `--th:${hueOf(t.game || t.quote || "")}` }, t.date || ""), h("p", null, `“${t.quote}”`, t.game ? h("span.g-meta", null, ` — ${t.game}`) : null));
+  if (takes.length) { const box = h("div.g-takes", null, ...takes.slice(0, TAKES_SHOW).map(takeRow));
+    if (takes.length > TAKES_SHOW) box.append(h("button.btn.quiet.g-more", { type: "button", onclick: (e) => { e.target.replaceWith(...takes.slice(TAKES_SHOW).map(takeRow)); } }, `Show ${takes.length - TAKES_SHOW} more`));
+    app.append(fold("In your own words", `${takes.length} things you said about games, newest first`, "g-takes-fold")); app.querySelector("#g-takes-fold").append(box); }
 
   /* ---- next up + personal backlog ---- */
-  app.append(h("h2", null, "Next up"));
   const nextList = h("ul.g-backlog", null);
   const paintNext=()=>{
     const snapshot=backlogState();const mine=snapshot.rows||[];
-    nextList.replaceChildren(...(D.now.nextUp||[]).map(n=>h("li",null,h("b",null,n.title),n.note?" — "+n.note:"")));
+    nextList.replaceChildren(...(D.now.nextUp||[]).filter(n=>!(target-new Date()<=0&&/day one/i.test(n.title))).map(n=>h("li",null,h("b",null,n.title),n.note?" · "+n.note:"")));
     if(!snapshot.ok){nextList.append(h("li",null,snapshot.error));return;}
-    for(const n of mine.filter(x=>!x.archived))nextList.append(h("li",null,h("b",null,n.title),n.note?" — "+n.note:"",n.progress?h("span.g-meta",null," · "+n.progress):null,
+    for(const n of mine.filter(x=>!x.archived))nextList.append(h("li",null,h("b",null,shownTitle(n)),n.note?" · "+n.note:"",n.progress?h("span.g-meta",null," · "+n.progress):null,
       N.validRef(n.gameRef)?h("button.btn.quiet.small",{type:"button",onclick:()=>LudusTitleDesk.open(n.gameRef)},"Journal"):null,
-      h("button.btn.quiet.small",{type:"button",disabled:!navigator.locks,onclick:()=>updateBacklog(snapshot,{kind:"archive",id:n.id,expectedRow:JSON.stringify(n)})},"Archive")));
+      h("button.btn.quiet.small",{type:"button",disabled:!navigator.locks,onclick:()=>updateBacklog(snapshot,{kind:"archive",id:n.id,expectedRow:JSON.stringify(n)},"Put away.",undoTo(n.id,n))},"Put away")));
     const archived=mine.filter(x=>x.archived);
-    if(archived.length)nextList.append(h("li",null,h("details",null,h("summary",null,archived.length+" archived notes"),...archived.map(n=>h("div",null,n.title," ",h("button.btn.quiet.small",{type:"button",onclick:()=>updateBacklog(snapshot,{kind:"restore",id:n.id,expectedRow:JSON.stringify(n)})},"Restore"))))));
+    if(archived.length)nextList.append(h("li",null,h("details",null,h("summary",null,archived.length+" put away"),...archived.map(n=>h("div",null,shownTitle(n)," ",h("button.btn.quiet.small",{type:"button",onclick:()=>updateBacklog(snapshot,{kind:"restore",id:n.id,expectedRow:JSON.stringify(n)},"Back in your queue.",undoTo(n.id,n))},"Bring back"))))));
   };
-  paintNext();app.append(nextList);
+  paintNext();queueSec.append(nextList);
   const tIn=h("input",{type:"text",placeholder:"Add a game to your queue…",maxlength:"120","aria-label":"Add a game to your queue"});
   const nIn=h("input",{type:"text",placeholder:"Note (optional)",maxlength:"200","aria-label":"Note (optional)"});
-  app.append(h("form.g-add",{onsubmit:async e=>{e.preventDefault();const title=tIn.value.trim();if(!title)return;const snapshot=backlogState();if(!snapshot.ok)return toast(snapshot.error);if(await updateBacklog(snapshot,{kind:"add",id:freshId(),title,note:nIn.value.trim(),at:new Date().toISOString(),gameRef:null})){tIn.value="";nIn.value="";}}},tIn,nIn,h("button.btn.small",{type:"submit",disabled:!navigator.locks},"Add")));
-  if(!navigator.locks)app.append(h("p.g-meta",null,"This browser cannot serialize backlog writes; notes remain read-only."));
+  const nMore=h("details.g-add-more",null,h("summary",null,"Add a note"),nIn);
+  queueSec.append(h("form.g-add",{onsubmit:async e=>{e.preventDefault();const title=tIn.value.trim();if(!title)return;const snapshot=backlogState();if(!snapshot.ok)return toast(snapshot.error);const nid=freshId();if(await updateBacklog(snapshot,{kind:"add",id:nid,title,note:nIn.value.trim(),at:new Date().toISOString(),gameRef:null},`Added ${title} to your queue.`,undoTo(nid,null))){tIn.value="";nIn.value="";nMore.open=false;}}},tIn,h("button.btn.small",{type:"submit",disabled:!navigator.locks},"Add"),nMore));
+  if(!navigator.locks)queueSec.append(h("p.g-meta",null,"This browser can't save your queue safely, so it's read-only here."));
   window.LudusTitleDesk?.connect(paintNext,backlogWriter);
 
   /* for the painted arcade (room.js, 22 Dec 2026): the library, what is next, a title's journal */
@@ -159,7 +178,7 @@
     journal: (title) => { const ref = N && N.refFor(title); if (ref && window.LudusTitleDesk) { LudusTitleDesk.open(ref); return true; } return false; }, ST, mono, hueOf };
 
   /* ---- provenance ---- */
-  if (D.meta) app.append(h("p.g-meta", null, `Dataset built ${D.meta.built} — ${D.meta.source}`));
+  if (D.meta) app.append(h("p.g-meta.g-source", null, `${D.meta.source} Put together ${D.meta.built}.`));
 
   $("#export").onclick=()=>{const s=backlogState();if(!s.ok)return toast(s.error);download("ludus-backlog.json",{backlog:s.rows});};
   $("#import").onclick=async()=>{
@@ -173,24 +192,24 @@
     const rd = () => { try { return JSON.parse(localStorage.getItem(RE_KEY) || "[]") || []; } catch (_) { return []; } };
     const wr = (v) => { try { localStorage.setItem(RE_KEY, JSON.stringify(v)); } catch (_) {} };
 
-    const sec = h("section.glass", { id: "g-arcade-v2", style: "margin-top:16px;padding:14px" });
-    sec.innerHTML = `<h2>"Where Was I?" Re-Entry Cards, Vector Micro-Arcade &amp; Gamepad Drift Check</h2>
-      <p class="stat-s">Save your exact quest/objective + controls before pausing an RPG, test controller thumbstick deadzones via HTML5 Gamepad API, or play a 60-second vector round offline.</p>
+    const sec = h("section", { id: "g-arcade-v2" });
+    sec.innerHTML = `<h3>Where was I?</h3>
+      <p class="stat-s">Before you put a game down, note the quest you're on and any controls you'll forget.</p>
       <form class="g-add" id="g-re-form" style="margin-top:8px">
-        <input name="game" required maxlength="80" placeholder="Game title (e.g. Baldur's Gate 3)">
-        <input name="note" required maxlength="180" placeholder="Current quest + keybind reminder">
-        <button class="btn small" type="submit">Save Checkpoint</button>
+        <input name="game" required maxlength="80" placeholder="Which game">
+        <input name="note" required maxlength="180" placeholder="Your quest, and keys to remember">
+        <button class="btn small" type="submit">Save</button>
       </form>
       <div id="g-re-list" style="margin-top:8px;display:grid;gap:6px"></div>
       <div style="margin-top:12px;display:grid;gap:8px">
         <div class="row-actions" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <b>Micro-Arcade: Vector Starfield Dodge (← / → or Tap Sides)</b>
-          <span class="row-actions"><span class="pill" id="ga-score">Score: 0</span><button type="button" class="btn quiet small" id="ga-play">Play</button><button type="button" class="btn quiet small" id="ga-pad">Check Gamepad Drift</button></span>
+          <b>A one-minute game: dodge the rocks (← / → or tap either side)</b>
+          <span class="row-actions"><span class="pill" id="ga-score">Score: 0</span><button type="button" class="btn quiet small" id="ga-play">Play</button><button type="button" class="btn quiet small" id="ga-pad">Check my controller</button></span>
         </div>
         <canvas id="ga-cv" width="560" height="170" style="width:100%;max-width:560px;height:150px;background:#070a12;border-radius:10px;border:1px solid rgba(255,255,255,.12)"></canvas>
         <div id="ga-pad-out" class="stat-s"></div>
       </div>`;
-    app.append(sec);
+    const more = fold("Play and check", "Where you left off, a one-minute game, a controller check", "g-more"); more.append(sec); app.append(more);
 
     function renderRe() {
       const list = rd();
@@ -202,7 +221,7 @@
     sec.querySelector("#g-re-form").onsubmit = (e) => {
       e.preventDefault(); const f = e.target, n = rd();
       n.unshift({ game: f.game.value.trim(), note: f.note.value.trim(), at: new Date().toISOString().slice(0, 10) });
-      wr(n); f.reset(); renderRe(); toast("Saved re-entry checkpoint");
+      wr(n); f.reset(); renderRe(); toast("Saved.");
     };
     renderRe();
 

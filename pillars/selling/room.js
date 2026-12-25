@@ -41,6 +41,7 @@
   function stamp(it) {
     const b = A.blockerOf(it);
     if (it.stage === "sold") return { word: it.shipBy ? "Ship by " + nice(it.shipBy) : "Sold", tone: "gold" };
+    if (it.stage === "shipped") return { word: "Shipped · payout to come", tone: "teal" };
     if (it.stage === "listed") { const d = A.listedFor(it); return { word: d >= 7 ? `Listed ${d} days` : d === 0 ? "Listed today" : `Listed ${d} day${d === 1 ? "" : "s"}`, tone: d >= 7 ? "amber" : "teal" }; }
     if (b) return { word: b.state === "parked" ? "Parked" : "On hold", tone: "red" };
     return { word: "To list", tone: "kraft" };
@@ -49,7 +50,7 @@
 
   let sel = null, PL = null, swing = 1, lampTo = LAMP;
   const slotOf = (id) => { const i = onFloor().findIndex((x) => x.id === id); return i >= 0 && i < BOXES.length ? BOXES[i] : null; };
-  function choose(id, S) { sel = id; swing = 0; const b = slotOf(id); if (b) { const f = b.face; lampTo = uv(((f[0][0] + f[2][0]) / 2) * W, ((f[0][1] + f[2][1]) / 2) * HT); } if (PL) PL.refresh(); }
+  function choose(id, S) { if (last && last.id !== id) last = null; if (sel !== id && !stepEl.hidden) closeStep(); sel = id; swing = 0; const b = slotOf(id); if (b) { const f = b.face; lampTo = uv(((f[0][0] + f[2][0]) / 2) * W, ((f[0][1] + f[2][1]) / 2) * HT); } if (PL) PL.refresh(); }
 
   function label(g, S, Q, it, on) {
     const q = scr(S, Q), x0 = Math.min(q[0][0], q[3][0]), x1 = Math.max(q[1][0], q[2][0]), y0 = Math.min(q[0][1], q[1][1]), y1 = Math.max(q[2][1], q[3][1]);
@@ -85,7 +86,7 @@
       const h = hit(x, y, S); if (!h) return;
       if (h.item) return choose(h.item.id, S);   /* a tap picks the box; marking it sold or shipped is the card's gold button, never a second tap */
       if (h.what === "van") return reveal(inVan().length ? "#s-list" : "#s-sum");
-      if (h.what === "scale") return reveal("#s-comp-v2");
+      if (h.what === "scale") { const it = pick(); if (it && it.price > 0) A.feeCheck(it.price); return reveal("#s-comp-v2"); }
       if (h.what === "desk") return reveal("#s-form");
     },
     draw(g, S) {
@@ -98,7 +99,7 @@
       const lm = S.at(LAMP[0], LAMP[1]), mr = S.per(0.05) * (1 + (S.still ? 0 : 0.06 * Math.sin(t * 1.3)));
       g.save(); g.globalCompositeOperation = "lighter"; const lg = g.createRadialGradient(lm[0], lm[1], 0, lm[0], lm[1], mr); lg.addColorStop(0, `rgba(255,214,150,${0.5 * S.fade})`); lg.addColorStop(1, "rgba(255,200,130,0)"); g.fillStyle = lg; g.fillRect(lm[0] - mr, lm[1] - mr, mr * 2, mr * 2); g.restore();
       /* the labels */
-      const all = open(), shown = (sel && all.find((x) => x.id === sel)) || all.find((x) => !A.blockerOf(x)) || all[0];   /* the one the card is about */
+      const shown = pick();   /* the one the card is about */
       floor.slice(0, BOXES.length).forEach((it, i) => label(g, S, BOXES[i].face, it, !!shown && it.id === shown.id));
       /* the van: lights on when something shipped is waiting on its payout */
       if (van.length) { g.save(); g.globalCompositeOperation = "lighter"; const k = S.still ? 0.8 : 0.6 + 0.4 * Math.sin(t * 2.2); for (const v of VLIGHTS) { const p = S.at(v[0], v[1]), r = S.per(0.045); const gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); gr.addColorStop(0, `rgba(255,170,90,${0.7 * k * S.fade})`); gr.addColorStop(1, "rgba(255,150,70,0)"); g.fillStyle = gr; g.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); } g.restore();
@@ -121,20 +122,129 @@
     return null;
   }
 
+  /* ---------- one step, in the room (22 Dec 2026, second room) ----------
+     The gold button does the step here, under the painting: a short card with the fewest fields (the rest under "More"), then the box's
+     label changes, the card says what changed, and Undo puts back exactly what was there. Every write goes through window.AGORA. */
+  const h = PK.h, body = document.body, toast = PK.toast;
+  const stepEl = h("section.ag-step", { "aria-label": "One step", hidden: true });
+  const nowEl = document.querySelector("[data-place-now]"); if (nowEl) nowEl.after(stepEl);
+  let last = null;   // what was just done: { id, title, sub, rec }
+  const plus = (d, n) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };
+  const fieldOf = (label, input, hint) => h("label.ag-f", null, h("span", null, label), input, hint ? h("small", null, hint) : null);
+  const num = (name, value, req) => h("input", { name, type: "number", inputmode: "decimal", step: "0.01", min: "0", value: value == null ? "" : String(value), required: !!req });
+  const more = (label, ...kids) => h("details.ag-more", null, h("summary", null, label), h("div.ag-more-in", null, ...kids));
+  function closeStep() { stepEl.hidden = true; stepEl.replaceChildren(); body.classList.remove("ag-stepping"); }
+  function showStep(kicker, title, nodes, saveLabel, save) {
+    last = null;
+    const msg = h("p.ag-msg", { role: "status" });
+    const ok = h("button.place-go", { type: "submit" }, saveLabel);
+    const no = h("button.place-also", { type: "button", onclick: () => { closeStep(); if (PL) PL.refresh(); } }, "Cancel");
+    const form = h("form.place-card.ag-card", { novalidate: true }, h("p.place-kicker", null, kicker), h("h2.place-title", null, title), ...nodes, msg, h("div.place-acts", null, ok, no));
+    form.addEventListener("submit", async (e) => { e.preventDefault(); if (ok.disabled) return; ok.disabled = true; msg.textContent = ""; try { await save(form, msg); } catch (err) { msg.textContent = (err && err.message) || "That didn't save. Nothing changed."; } ok.disabled = false; });
+    stepEl.replaceChildren(form); stepEl.hidden = false; body.classList.add("ag-stepping");
+    requestAnimationFrame(() => { try { stepEl.scrollIntoView({ block: "start" }); } catch (_) { stepEl.scrollIntoView(); } });
+  }
+  function undo(rec) {
+    if (!rec || rec.undone) return; rec.undone = true;
+    A.undo(rec).then(() => { if (last && last.rec === rec) last = null; A.paint(); if (PL) PL.refresh(); toast("Put back as it was."); })
+      .catch((e) => { rec.undone = false; toast(e.message); });
+  }
+  function done(rec, title, sub) {
+    closeStep(); A.paint();
+    last = { id: rec.before.id, title, sub, rec };
+    choose(rec.before.id);
+    /* the card under the painting says what changed and carries Undo; no second Undo in a toast to linger over the next step */
+    window.scrollTo({ top: 0, behavior: PL && PL.scene && PL.scene.S && PL.scene.S.still ? "auto" : "smooth" });
+  }
+  const oneTap = (p, title, sub) => p.then((rec) => done(rec, title, typeof sub === "function" ? sub(rec) : sub)).catch((e) => toast(e.message));
+
+  function holdStep(it) {
+    const b = A.blockerOf(it), sku = A.skuOf(it), checks = A.readyList(it), needPrice = !(+it.price > 0);
+    const boxes = (checks.length ? checks : ["It's ready to list"]).map((c) => h("label.ag-check", null, h("input", { type: "checkbox", value: c }), h("span", null, c)));
+    const name = h("input", { name: "name", maxlength: "120", value: A.cleanTitle(it), autocomplete: "off", required: true });
+    const band = sku && sku.band && sku.band !== "no draft price" ? `Your draft range: ${sku.band}` : null;
+    const price = num("price", needPrice ? "" : it.price, needPrice);
+    const note = h("textarea", { name: "note", rows: "3", maxlength: "600", placeholder: "Condition, what's included, any marks" });
+    showStep(b.state === "parked" ? "Parked · " + (it.batch || "") : "On hold · " + (it.batch || ""), `Take ${A.cleanTitle(it)} off hold`, [
+      h("p.ag-hold", null, b.text),
+      h("fieldset.ag-checks", null, h("legend", null, "Tick each one once it's true"), ...boxes),
+      fieldOf("The name you'll list it under", name),
+      needPrice ? fieldOf("Asking price ($)", price, band) : null,
+      more("More: asking price, a note for buyers", needPrice ? null : fieldOf("Asking price ($)", price, band), fieldOf("What a buyer should know (goes in the listing text)", note)),
+    ], "Take it off hold", (form) => {
+      const ticked = boxes.map((l) => l.querySelector("input")), missing = ticked.filter((x) => !x.checked);
+      if (missing.length) { missing[0].focus(); throw Error(`Tick ${missing.length === ticked.length ? "each one" : "the rest"} once it's true. Until then it stays on hold.`); }
+      const nm = name.value.trim();
+      return A.clearHold(it, { name: nm, checks: ticked.map((x) => x.value), note: note.value, price: price.value }).then((rec) =>
+        done(rec, `${nm} is off hold`, `Ready to list at ${money(rec.after.price)}. ${ticked.map((x) => x.value).join(". ")}.`));
+    });
+  }
+  function listStep(it) {
+    const text = h("textarea", { name: "text", rows: "7", "aria-label": "Listing text" }); text.value = A.listingText(it);
+    const copy = h("button.place-also.ag-copy", { type: "button" }, "Copy the text");
+    const gapAt = () => text.value.indexOf("[What you've checked");
+    copy.addEventListener("click", async () => {
+      const g = gapAt(); if (g >= 0) { text.focus(); text.setSelectionRange(g, text.value.indexOf("]", g) + 1); toast("Fill in what you have checked first"); return; }
+      const box = document.getElementById("s-copy-box"); if (box) box.value = text.value;
+      try { await navigator.clipboard.writeText(text.value); toast("Copied. Paste it into Facebook Marketplace."); } catch (_) { text.select(); document.execCommand("copy"); toast("Copied."); }
+    });
+    showStep(`To list · ${money(it.price)}`, `List ${A.cleanTitle(it)}`, [
+      fieldOf("Your listing text: fill in the brackets, then copy it", text),
+      copy,
+      h("p.ag-note", null, "Once it's up on Facebook Marketplace, tap It's listed."),
+    ], "It's listed", () => A.list(it).then((rec) => done(rec, `Listed: ${A.cleanTitle(it)}`, `Up today at ${money(it.price)}. The room counts the days.`)));
+  }
+  function soldStep(it) {
+    const t = PK.day(), price = num("price", it.price, true);
+    const on = h("input", { name: "saleDate", type: "date", value: t, max: t, required: true }), by = h("input", { name: "shipBy", type: "date", value: plus(t, 3), required: true });
+    showStep(`Listed · ${money(it.price)}`, `${A.cleanTitle(it)} sold`, [
+      fieldOf("What it sold for ($)", price),
+      more("More: the day it sold, ship by", fieldOf("Sold on", on), fieldOf("Ship by", by, "Set to three days from today; change it to what the buyer was promised.")),
+    ], "It sold", () => A.sell(it, { price: price.value.trim(), saleDate: on.value, shipBy: by.value }).then((rec) =>
+      done(rec, `Sold: ${A.cleanTitle(it)}`, `For ${money(rec.after.soldPrice)}. Ship it by ${nice(rec.after.shipBy)}; it's on your deadlines.`)));
+  }
+  function shipStep(it) {
+    const t = PK.day(), post = num("shipping", null, true), pack = num("packaging", it.packaging > 0 ? it.packaging : null, true);
+    const fee = num("fee", A.feeGuess(it, it.soldPrice), true), on = h("input", { name: "shipDate", type: "date", value: t, max: t, required: true });
+    const track = h("input", { name: "tracking", maxlength: "100", autocomplete: "off", value: it.tracking || "" });
+    showStep(`Sold · ${money(it.soldPrice)}`, `Ship ${A.cleanTitle(it)}`, [
+      fieldOf("Postage ($)", post),
+      fieldOf("Packaging ($)", pack, "What the box, tape and padding cost. 0 if you had them."),
+      more("More: the marketplace fee, the day, tracking", fieldOf("Marketplace fee ($)", fee, "Worked out from the fee you set when you staged it."), fieldOf("Shipped on", on), fieldOf("Tracking number (optional)", track)),
+    ], "Shipped", () => A.ship(it, { shipping: post.value.trim(), packaging: pack.value.trim(), fee: fee.value.trim(), shipDate: on.value, tracking: track.value }).then((rec) =>
+      done(rec, `Shipped: ${A.cleanTitle(it)}`, `You keep ${money(SEL.actual(rec.after))} once the payout lands.`)));
+  }
+
   /* ---------- the next step for one item ---------- */
   function step(it) {
     const b = A.blockerOf(it), name = A.cleanTitle(it);
-    if (it.stage === "sold") return { title: `Ship ${name}`, sub: [it.shipBy ? "Ship by " + nice(it.shipBy) : null, it.soldPrice != null ? "sold for " + money(it.soldPrice) : null].filter(Boolean).join(" · "), action: "Mark it shipped", go: () => A.advance(it, "shipped") };
-    if (it.stage === "shipped") return { title: `Confirm the payout for ${name}`, sub: "Once the money has arrived. It goes on the money bus, nothing is moved.", action: it.orderVersion === 1 ? "Confirm payout" : "Open the pipeline", go: () => (it.orderVersion === 1 ? A.recordPayout(it) : reveal("#s-list")) };
-    if (it.stage === "listed") { const d = A.listedFor(it); return { title: d >= 7 ? `${name} has been up ${d} days` : `${name} is listed`, sub: d >= 7 ? "Relist it, or lower the price, to bring it back to the top." : `Listed ${d === 0 ? "today" : d + " day" + (d === 1 ? "" : "s") + " ago"} at ${money(it.price)}.`, action: d >= 7 ? "I relisted it" : "Mark it sold", go: () => (d >= 7 ? A.relist(it) : A.advance(it, "sold")) }; }
-    if (b) return { title: b.state === "parked" ? `${name} is parked` : `Before listing ${name}`, sub: b.text, action: "Write the listing text", go: () => { A.copy(it); reveal("#s-copy-box"); } };
-    return { title: `List ${name}`, sub: `Asking ${money(it.price)}${SEL.predicted(it) != null ? ", you keep about " + money(SEL.predicted(it)) : ""}.`, action: "Write the listing text", go: () => { A.copy(it); reveal("#s-copy-box"); } };
+    if (it.stage === "sold") return { title: `Ship ${name}`, sub: [it.shipBy ? "Ship by " + nice(it.shipBy) : null, it.soldPrice != null ? "sold for " + money(it.soldPrice) : null].filter(Boolean).join(" · "), action: "Mark it shipped", go: () => shipStep(it) };
+    if (it.stage === "shipped") {
+      const plan = A.payoutPlan(it);
+      return it.orderVersion === 1 && plan.ok
+        ? { title: `Confirm the payout for ${name}`, sub: `Once ${money(plan.amount)} is in your account. Nothing is moved from here.`, action: "The payout arrived", go: () => oneTap(A.payout(it), `Payout recorded: ${money(plan.amount)}`, `${name} is done. It counts with your other money in Prometheus.`) }
+        : { title: `Check the payout for ${name}`, sub: plan.error || "An older sale: check its payout by hand.", action: "Open it", go: () => reveal("#s-list") };
+    }
+    if (it.stage === "listed") { const d = A.listedFor(it); return { title: d >= 7 ? `${name} has been up ${d} days` : `${name} is listed`, sub: d >= 7 ? "Relist it, or lower the price, to bring it back to the top." : `Listed ${d === 0 ? "today" : d + " day" + (d === 1 ? "" : "s") + " ago"} at ${money(it.price)}.`, action: d >= 7 ? "I relisted it" : "It sold", go: () => (d >= 7 ? oneTap(A.relist(it), `Relisted: ${name}`, "The room counts from today.") : soldStep(it)) }; }
+    if (b) return { title: b.state === "parked" ? `${name} is parked` : `Before listing ${name}`, sub: b.text, action: "Clear the hold", go: () => holdStep(it) };
+    return { title: `List ${name}`, sub: `Asking ${money(it.price)}${SEL.predicted(it) != null ? ", you keep about " + money(SEL.predicted(it)) : ""}.`, action: "Write the listing text", go: () => listStep(it) };
   }
+  function pick() { const all = open(); return (sel && all.find((x) => x.id === sel)) || all.find((x) => !A.blockerOf(x)) || all[0]; }
   function now() {
-    const all = open(), it = (sel && all.find((x) => x.id === sel)) || all.find((x) => !A.blockerOf(x)) || all[0];
+    const all = open();
+    if (last) {
+      const it = A.items().find((x) => x.id === last.id), still = it && all.find((x) => x.id === it.id), next = still ? step(it) : null, other = !still && all.find((x) => !A.blockerOf(x)) || all[0];
+      return { kicker: "Done" + (still ? " · " + stamp(it).word : ""), title: last.title, sub: last.sub,
+        action: next ? next.action : other ? `Next: ${A.cleanTitle(other)}` : "Stage an item",
+        go: () => { if (next) { last = null; next.go(); } else if (other) choose(other.id); else { last = null; if (PL) PL.refresh(); reveal("#s-form"); } },
+        also: { label: "Undo", go: () => undo(last && last.rec) } };
+    }
+    const it = pick();
     if (!it) return { kicker: "The packing room", title: "Stage the first thing to sell", sub: "Shipping only. Each item gets a box here once it is staged.", action: "Stage an item", go: () => reveal("#s-form") };
     const s = step(it), st = stamp(it);
-    const alt = it.stage === "staged" && !A.blockerOf(it) ? { label: "Mark it listed", go: () => A.advance(it, "listed") } : { label: "Stage another", go: () => reveal("#s-form") };
+    const alt = it.stage === "staged" && !A.blockerOf(it) ? { label: "It's listed", go: () => oneTap(A.list(it), `Listed: ${A.cleanTitle(it)}`, `Up today at ${money(it.price)}. The room counts the days.`) }
+      : it.stage === "listed" && A.listedFor(it) >= 7 ? { label: "It sold", go: () => soldStep(it) }
+      : { label: "Stage another", go: () => reveal("#s-form") };
     return { kicker: `${st.word} · ${it.batch || "the pipeline"}`, ...s, also: alt };
   }
 
@@ -169,12 +279,19 @@
 
   /* the old picture (stage.js: the pipeline from staged to closed) lives with the tools now */
   const box = PK.h("section.glass.s-stagebox", { id: "s-stagebox", "aria-label": "The pipeline" }, PK.h("h2", null, "The pipeline, staged to closed"), PK.h("div.s-stage-frame"));
-  const app = document.getElementById("app"); if (app) { const list = document.getElementById("s-list"); const at = list && list.closest(".glass"); if (at) at.before(box); else app.append(box); }
+  const app = document.getElementById("app"); if (app) { const list = document.getElementById("s-list"); const at = list && list.closest(".glass"); if (at) at.after(box); else app.append(box); }
   window.AGORA_STAGE_MOUNT = (o) => PK.inset(box.querySelector(".s-stage-frame"), o);
 
   PL = PK.place({ scene, now, shelves, desk: { title: "The packing room's tools", note: "Staging, listing text, totals, the relist radar, fees, supplies and batches" } });
   /* an item just staged comes to the front: its box is chosen and the card gives its next step */
   let known = new Set(A.items().map((x) => x.id));
   addEventListener("pk:store", () => { const ids = A.items().map((x) => x.id), fresh = ids.filter((id) => !known.has(id)); known = new Set(ids); if (fresh.length) choose(fresh[fresh.length - 1]); else if (PL) PL.refresh(); });
-  window.__agoraRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), boxes: BOXES, sel: () => sel, floor: () => onFloor().map((x) => x.id), choose };
+  /* the list in the tools below opens the same step here, in the room */
+  function openStep(id, kind) {
+    const it = A.items().find((x) => x.id === id); if (!it) return;
+    choose(id);
+    if (kind === "listed" && it.stage === "staged" && !A.blockerOf(it)) return oneTap(A.list(it), `Listed: ${A.cleanTitle(it)}`, `Up today at ${money(it.price)}. The room counts the days.`);
+    step(it).go();
+  }
+  window.__agoraRoom = { at: (u, v) => (PL && PL.scene ? PL.scene.S.at(u, v) : null), boxes: BOXES, sel: () => sel, floor: () => onFloor().map((x) => x.id), choose, open: openStep, step: () => (stepEl.hidden ? null : stepEl.querySelector(".place-title").textContent), last: () => last && last.title };
 })();

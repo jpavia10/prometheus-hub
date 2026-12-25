@@ -37,29 +37,31 @@
   let tab = "watches";
   app.innerHTML = `
     <div class="tabs" role="tablist" aria-label="Polis views">
-      <button class="tab" type="button" role="tab" data-tab="watches" aria-selected="true">Ordinances &amp; Protections</button>
-      <button class="tab" type="button" role="tab" data-tab="rules" aria-selected="false">Kern County Rules</button>
-      <button class="tab" type="button" role="tab" data-tab="ballot" aria-selected="false">Ballot &amp; Policy Notes</button>
-      <button class="tab" type="button" role="tab" data-tab="dir" aria-selected="false">Civic Directory</button>
+      <button class="tab" type="button" role="tab" data-tab="watches" aria-selected="true">Your watches</button>
+      <button class="tab" type="button" role="tab" data-tab="rules" aria-selected="false">County rules</button>
+      <button class="tab" type="button" role="tab" data-tab="ballot" aria-selected="false">Ballot notes</button>
+      <button class="tab" type="button" role="tab" data-tab="dir" aria-selected="false">Who to call</button>
     </div>
     <section id="po-pane-watches" class="grid">
       <div class="glass span-6">
-        <h2>Add Permit, Rule or Consumer Watch</h2>
+        <h2>Add a watch</h2>
         <form class="form" id="po-wform">
-          <label class="f">Jurisdiction<select name="jurisdiction"><option>Local</option><option>County</option><option>State</option><option>Federal</option></select></label>
-          <label class="f wide">Title<input name="title" required maxlength="120" placeholder="Permit check, HOA/CC&amp;R rule, lemon-law / CSLB note..."></label>
-          <label class="f">Due / Hearing Date<input name="due" type="date"></label>
-          <label class="f wide">Rule / Action Summary<input name="rule" maxlength="200" placeholder="Statutory threshold, inspection item, or protection rule"></label>
-          <button class="btn" type="submit">Track Rule</button>
+          <label class="f wide">What to watch<input name="title" required maxlength="120" placeholder="A permit, a county rule, a contractor check…"></label>
+          <label class="f">Date<input name="due" type="date"></label>
+          <details class="po-more wide"><summary>More</summary>
+            <label class="f">Who it's with<select name="jurisdiction"><option>Local</option><option>County</option><option>State</option><option>Federal</option></select></label>
+            <label class="f wide">What it asks of you<input name="rule" maxlength="200" placeholder="The rule, the inspection item or the deadline"></label>
+          </details>
+          <button class="btn" type="submit">Watch it</button>
         </form>
       </div>
-      <div class="glass lit span-6">
-        <h2>Jurisdiction &amp; Urgency Matrix</h2>
-        <p class="sub">Distribution across Local, County, State, and Federal watches highlighting urgent action items.</p>
+      <details class="glass lit span-6 po-chartbox" id="po-chartbox">
+        <summary><h2>Local to federal, at a glance</h2></summary>
+        <p class="sub">How many watches you have at each level, and how many need action.</p>
         <canvas id="po-chart" style="width:100%;height:190px;display:block;margin-top:8px"></canvas>
-      </div>
+      </details>
       <div class="glass span-12">
-        <h2>Active Civic &amp; Statutory Watchlist</h2>
+        <h2>Your watchlist</h2>
         <div id="po-plate" class="po-plate"></div>
         <div id="po-watches" style="margin-top:8px"></div>
       </div>
@@ -67,20 +69,20 @@
     <section id="po-pane-rules" class="grid" hidden>
       <div class="glass span-12">
         <h2>Kern County rules a homeowner runs into</h2>
-        <p class="sub">Each rule with the source's own words and a link to it. Checked by a second reader (POL-GEM-04, 8/10); rows the check could not back are left out.</p>
+        <p class="sub">Each rule in the county's own words, with a link to where it says so.</p>
         <label class="f wide" style="display:block;margin:6px 0 10px">Search<input id="po-rq" type="search" placeholder="fence, deck, June 1, dogs, permit…"></label>
         <div id="po-rules"></div>
       </div>
     </section>
     <section id="po-pane-ballot" class="grid" hidden>
       <div class="glass span-12">
-        <h2>Ballot Measures &amp; Public Hearing Notebook</h2>
-        <p class="sub">Separate verified statutory/text facts from open research questions.</p>
+        <h2>Your ballot and hearing notebook</h2>
+        <p class="sub">Keep what you've checked apart from what you still want to find out.</p>
         <form class="form" id="po-nform">
           <label class="f">Measure / Topic<input name="topic" required maxlength="80" placeholder="Kern Bond, CA Prop, FPPUD Rate Hearing..."></label>
           <label class="f">Classification<select name="kind"><option value="verified-fact">Verified Fact</option><option value="fiscal-impact">Fiscal Impact</option><option value="open-question">Open Question</option></select></label>
           <label class="f wide">Note<input name="text" required maxlength="240" placeholder="Key language, effective date, or fiscal summary"></label>
-          <button class="btn" type="submit">Keep Note</button>
+          <button class="btn" type="submit">Keep note</button>
         </form>
         <p id="po-noteplate" class="po-noteplate"></p>
         <div id="po-notes" style="margin-top:12px"></div>
@@ -129,7 +131,16 @@
     if (act === "unpublish") PB.deadlines.unpublish("polis", w.id);
     else if (act === "publish") PB.deadlines.publish({ title: `Polis: ${w.title}`, date: w.due, source: "polis", kind: "civic", ref: w.id });
   }
+  /* The room's one verb (22 Dec 2026, second room): change one watch, keep the shared calendar in step, and hand back an Undo that puts the
+     whole list back exactly as it was. */
+  window.POLIS.save = (id, patch) => {
+    const before = S.list("watches"), w = before.find((x) => x && x.id === id); if (!w) return null;
+    const was = publishedRefs().has(id) || !!w.published, next = { ...w, ...patch, ...(was ? { published: true } : {}) };
+    S.update("watches", id, next); syncBus(next, was); paint(); emitStore();
+    return () => { S.set("watches", before); syncBus(w, was); paint(); emitStore(); };
+  };
   const PILL = { watching: "pill", "action-needed": "pill hot", resolved: "pill good" };
+  const SAY_STATUS = { watching: "watching", "action-needed": "needs action", resolved: "done" };
 
   function paint() {
     const D = window.POLIS.data();
@@ -173,23 +184,23 @@
       h("div.po-cell", null, h("span.po-num.date", null, nx ? nx.w.due : "—"), h("span.po-lab", null, `Next date · ${nxDist}`))
     );
     $("#po-watches").replaceChildren(...(watches.length ? watches.map((w) => h("div.kv.po-wrow.st-" + (w.status || "watching"), null,
-      h("span", null, h("b", null, w.title), " ", h("span." + (PILL[w.status] || "pill"), null, w.status), h("br"),
+      h("span", null, h("b", null, w.title), " ", h("span." + (PILL[w.status] || "pill"), null, SAY_STATUS[w.status] || "watching"), h("br"),
         h("span.stat-s", null, `${w.jurisdiction}${w.due ? " · due " + w.due : ""}${w.rule ? " · " + w.rule : ""}`)),
       h("span", { style: "display:flex;gap:6px;flex-wrap:wrap" },
-        h("a.btn.quiet.small", {href:"chronology/?watch="+encodeURIComponent(w.id)}, "Chronology"),
-        h("button.btn.quiet.small", { type: "button", onclick: () => { const was = publishedRefs().has(w.id) || !!w.published, next = { ...w, status: NEXT_STATUS[w.status] || "watching" }; S.update("watches", w.id, { status: next.status, ...(was ? { published: true } : {}) }); syncBus(next, was); paint(); emitStore(); } }, "Cycle State"),
-        w.due ? h("button.btn.quiet.small", { type: "button", onclick: () => { if (window.PB) PB.deadlines.publish({ title: `Polis: ${w.title}`, date: w.due, source: "polis", kind: "civic", ref: w.id }); toast("Published to shared calendar"); } }, "Calendar") : null,
+        h("a.btn.quiet.small", {href:"chronology/?watch="+encodeURIComponent(w.id)}, "History"),
+        h("button.btn.quiet.small", { type: "button", onclick: () => { const was = publishedRefs().has(w.id) || !!w.published, next = { ...w, status: NEXT_STATUS[w.status] || "watching" }; S.update("watches", w.id, { status: next.status, ...(was ? { published: true } : {}) }); syncBus(next, was); paint(); emitStore(); } }, "Change state"),
+        w.due ? h("button.btn.quiet.small", { type: "button", onclick: () => { if (window.PB) PB.deadlines.publish({ title: `Polis: ${w.title}`, date: w.due, source: "polis", kind: "civic", ref: w.id }); toast("On your calendar now"); } }, "Calendar") : null,
         h("button.btn.quiet.small", { type: "button", onclick: () => { S.remove("watches", w.id); if (window.PB) PB.deadlines.unpublish("polis", w.id); paint(); emitStore(); } }, "Remove"))
-    )) : [h("p.empty", null, "No civic or legal watches tracked yet.")]));
+    )) : [h("p.empty", null, "Nothing on your watchlist. Add a permit, a rule or a check above.")]));
 
     const notes = [...D.notes].sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
     const kindLab = [["verified-fact", "Verified fact"], ["fiscal-impact", "Fiscal impact"], ["open-question", "Open question"]];
     $("#po-noteplate").textContent = [`${notes.length} on file`,
       ...kindLab.filter(([k]) => notes.some((n) => n.kind === k)).map(([k, lab]) => `${lab} ${notes.filter((n) => n.kind === k).length}`)].join(" · ");
     $("#po-notes").replaceChildren(...(notes.length ? notes.map((n) => h("div.kv.po-nrow", null,
-      h("span", null, h("b", null, n.topic), " ", h("span.pill.nk-" + n.kind, null, n.kind), h("br"), h("span.stat-s", null, n.text)),
+      h("span", null, h("b", null, n.topic), " ", h("span.pill.nk-" + n.kind, null, ({ "verified-fact": "checked", "fiscal-impact": "money", "open-question": "open question" })[n.kind] || n.kind), h("br"), h("span.stat-s", null, n.text)),
       h("button.btn.quiet.small", { type: "button", onclick: () => { S.remove("notes", n.id); paint(); emitStore(); } }, "Remove")
-    )) : [h("p.empty", null, "No ballot or policy research notes yet.")]));
+    )) : [h("p.empty", null, "No notes yet.")]));
 
     const dirKids = [];
     ["Local", "County", "State", "Federal"].forEach((lv) => {
@@ -216,15 +227,17 @@
   function paintRules() {
     const box = $("#po-rules"); if (!box || !window.POLIS_KERN_RULES) return;
     const q = ($("#po-rq").value || "").toLowerCase();
-    const rows = window.POLIS_KERN_RULES.filter((r) => !q || (r.topic + " " + r.rule + " " + r.code_section + " " + r.quote).toLowerCase().includes(q));
-    box.replaceChildren(h("p.stat-s", null, `${rows.length} of ${window.POLIS_KERN_RULES.length} rules`), ...rows.map((r) => h("div.kv.po-drow", null,
+    const all = window.POLIS_KERN_RULES.filter((r) => !q || (r.topic + " " + r.rule + " " + r.code_section + " " + r.quote).toLowerCase().includes(q));
+    /* a page of eight, then Show more: the whole list ran to about nine phone screens (22 Dec 2026) */
+    const rows = q || paintRules.all ? all : all.slice(0, 8), more = all.length - rows.length;
+    box.replaceChildren(h("p.stat-s", null, `${all.length} of ${window.POLIS_KERN_RULES.length} rules`), ...rows.map((r) => h("div.kv.po-drow", null,
       h("span", null, h("b", null, r.topic), " ", h("span.pill", null, r.code_section), h("br"), r.rule, h("br"),
         h("q.stat-s", { style: "display:block;margin:4px 0;font-style:italic" }, r.quote), r.note ? h("span.stat-s", { style: "display:block" }, "Note: " + r.note) : null,
         h("a.stat-s", { href: r.url, target: "_blank", rel: "noopener" }, "source ↗")),
       h("button.btn.quiet.small", { type: "button", onclick: () => {
         S.add("watches", { jurisdiction: "County", title: r.topic, rule: r.rule.slice(0, 200), due: "", status: "watching" });
         toast(`Watching: ${r.topic}`); paint(); emitStore();
-      } }, "Watch"))));
+      } }, "Watch"))), more > 0 ? h("button.btn.quiet.po-showmore", { type: "button", onclick: () => { paintRules.all = true; paintRules(); } }, `Show ${more} more`) : null);
   }
   if ($("#po-rq")) { $("#po-rq").addEventListener("input", paintRules); paintRules(); }
 
@@ -234,7 +247,7 @@
     const w = S.add("watches", { jurisdiction: f.jurisdiction.value, title: f.title.value.trim(), due: f.due.value, rule: f.rule.value.trim(), status: "watching" });
     if (w.due && window.PB && PB.deadlines) PB.deadlines.publish({ title: `Polis: ${w.title}`, date: w.due, source: "polis", kind: "civic", ref: w.id });
     f.reset();
-    toast("Civic watch saved");
+    toast(w.due ? `Watching “${w.title}”, ${w.due}` : `Watching “${w.title}”`);
     paint();
     emitStore();
   });
@@ -253,6 +266,7 @@
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); emitStore(); } catch (e) { toast(e.message); } };
 
   paint();
+  const chartBox = $("#po-chartbox"); if (chartBox) chartBox.addEventListener("toggle", () => { if (chartBox.open) paint(); });
 
   /* California PRC §4291 Mountain WUI Defensible-Space Self-Audit */
   (function mountPolisWui() {
@@ -277,10 +291,10 @@
       const done = ITEMS.filter(([k]) => !!st[k]).length;
       const pct = Math.round((done / ITEMS.length) * 100);
       sec.innerHTML = `<div class="row-actions" style="justify-content:space-between;align-items:center">
-          <h2 style="margin:0">PRC §4291 WUI Defensible-Space Self-Audit</h2>
-          <span class="pill${pct < 80 ? " soon" : ""}">${pct}% ready (${done}/${ITEMS.length})</span>
+          <h2 style="margin:0">Your defensible-space self-audit</h2>
+          <span class="pill${pct < 80 ? " soon" : ""}">${done} of ${ITEMS.length} done</span>
         </div>
-        <p class="stat-s" style="margin:6px 0 10px">California Public Resources Code §4291 &amp; Kern County Fire Department inspection items, ahead of the June 1 clearance deadline (Kern County Ordinance Code 8.46, in the Kern County Rules tab).</p>
+        <p class="stat-s" style="margin:6px 0 10px">California Public Resources Code §4291 &amp; Kern County Fire Department inspection items, ahead of the June 1 clearance deadline (Kern County Ordinance Code 8.46, under County rules).</p>
         <div style="display:grid;gap:6px">${ITEMS.map(([k, l]) => `<label class="check"><input type="checkbox" data-wui="${k}" ${st[k] ? "checked" : ""}> ${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</label>`).join("")}</div>`;
       sec.querySelectorAll("[data-wui]").forEach((cb) => {
         cb.onchange = () => { const cur = read(); cur[cb.dataset.wui] = cb.checked; write(cur); render(); };

@@ -18,7 +18,8 @@
   const get = (k) => { if (mem.has(k)) return mem.get(k); try { const ls = LS(); return ls ? ls.getItem(k) : null; } catch (_) { return null; } };
   const set = (k, v) => { try { const ls = LS(); if (ls) { ls.setItem(k, v); mem.delete(k); } else mem.set(k, v); } catch (_) { mem.set(k, v); } };
   const read = (k, dflt) => { const v = get(k); if (v == null) return dflt; try { return JSON.parse(v); } catch (_) { return dflt; } };
-  const write = (k, v) => set(k, JSON.stringify(v));
+  /* a write tells the page (22 Dec 2026: a deadline marked done in Kairos left its room's card stale); "pk:bus", not "pk:store", so a pillar that republishes on pk:store cannot loop */
+  const write = (k, v) => { set(k, JSON.stringify(v)); try { window.dispatchEvent(new CustomEvent("pk:bus", { detail: { k } })); } catch (_) { /* an old browser */ } };
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const pad = (n) => String(n).padStart(2, "0");
   const dayOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;

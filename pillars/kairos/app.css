@@ -52,32 +52,43 @@
 @media (max-width: 900px) { .wstrip { grid-template-columns: repeat(5, minmax(0, 1fr)); } .wcell { min-height: 94px; } }
 @media (max-width: 420px) { .wstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wc-i { font-size: 12px; -webkit-line-clamp: 3; } }   /* 1.4.10 / 1.4.4 (fix queue #13) */
 
-/* ——— Every Deadline: the ruled distance rail ——— */
-.trail { position: relative; margin-top: 6px; }
-.trail::before { content: ""; position: absolute; left: 114px; top: 10px; bottom: 10px; width: 1px; background: var(--line-strong); }
-.trail-row { position: relative; display: flex; align-items: center; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); }
-.trail-row:last-child { border-bottom: none; }
-.trail-dist { flex: 0 0 96px; display: flex; flex-direction: column; text-align: right; }
-.trail-d { font-size: 21px; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
-.trail-dl { font-size: 9.5px; letter-spacing: 0.18em; color: var(--muted); margin-top: 3px; }
-.trail-node { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted); z-index: 1; }
-.trail-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.trail-date { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; letter-spacing: 0.1em; color: var(--muted); }
-.trail-title { font-size: 15px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.trail-src { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
-.trail-row[data-state="overdue"] .trail-d, .trail-row[data-state="overdue"] .trail-dl { color: var(--bad); }
-.trail-row[data-state="overdue"] .trail-date { color: var(--bad); }
-.trail-row[data-state="overdue"] .trail-node { border-color: var(--bad); background: var(--bad); box-shadow: 0 0 10px color-mix(in srgb, var(--bad) 55%, transparent); }
-.trail-row[data-state="today"] .trail-d { color: var(--accent); }
-.trail-row[data-state="today"] .trail-node { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent); }
-.trail-row[data-state="soon"] .trail-d { color: var(--warn); }
-.trail-row[data-state="soon"] .trail-node { border-color: var(--warn); }
-@media (max-width: 700px) {
-  .trail::before { left: 84px; }
-  .trail-dist { flex-basis: 66px; }
-  .trail-d { font-size: 17px; }
-  .trail-title { white-space: normal; }
-}
+/* ——— Everything coming up (22 Dec 2026, second room): a list a phone can read. The date and how long is left on one line, the title on
+   its own full-width line in the room's serif, where it comes from and what a late one costs under it, then the one thing to do.
+   Months are headed in gold; a plain date (a holiday) is quieter than something to do. ——— */
+.k-due-sub { margin: 2px 0 6px; }
+.trail { margin-top: 4px; }
+.trail-row[hidden], .trail-month[hidden] { display: none !important; }
+body[data-place] #k-all .trail-month, #k-all .trail-month { font: 400 19px/1.3 var(--p-serif, Georgia, serif); color: var(--p-gold, #f4d494); margin: 22px 0 2px; padding: 0 0 6px; border-bottom: 1px solid var(--p-rim, rgba(219, 190, 131, .3)); }
+body[data-place] #k-all .trail-month:first-child, #k-all .trail-month:first-child { margin-top: 6px; }
+.trail-row { display: grid; gap: 5px; margin: 10px 0 0; padding: 12px 4px 14px 14px; border-left: 3px solid var(--p-rim-2, rgba(219, 190, 131, .55)); border-bottom: 1px solid rgba(219, 190, 131, .12); scroll-margin-top: calc(130px + env(safe-area-inset-top, 0px)); scroll-margin-bottom: 120px; }
+.trail-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+#k-all .trail-date { font: 500 14px/1.35 var(--sans, system-ui, sans-serif); letter-spacing: 0; text-transform: none; color: var(--p-soft, #cfc6b4); }
+#k-all .trail-d { font: 600 14px/1.35 var(--sans, system-ui, sans-serif); color: var(--p-cream, #fbf1dd); white-space: nowrap; }
+#k-all .trail-title { font: 400 20px/1.28 var(--p-serif, Georgia, serif); color: var(--p-cream, #fbf1dd); white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+#k-all :is(.trail-src, .trail-pen) { display: block; font: 400 14px/1.45 var(--sans, system-ui, sans-serif); letter-spacing: 0; text-transform: none; color: var(--p-soft, #cfc6b4); overflow-wrap: anywhere; }
+#k-all .trail-pen b { font-weight: 600; color: var(--p-cream, #fbf1dd); }
+#k-all a.trail-src, #k-all .trail-pen a { color: var(--p-gold, #f4d494); text-decoration: underline; text-underline-offset: 3px; min-height: 0; }
+#k-all a.trail-src { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; }
+.trail-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.trail-acts .btn { min-height: 44px; padding: 0 18px; }
+.trail-row[data-kind="reference"] { border-left-color: rgba(191, 168, 255, .35); }
+#k-all .trail-row[data-kind="reference"] .trail-title { font-size: 17px; color: var(--p-soft, #cfc6b4); }
+.trail-row[data-state="overdue"] { border-left-color: var(--bad, #ff8a80); }
+#k-all .trail-row[data-state="overdue"] :is(.trail-d, .trail-date) { color: var(--bad, #ff8a80); }
+.trail-row[data-state="today"] { border-left-color: var(--p-gold, #f4d494); }
+#k-all .trail-row[data-state="today"] .trail-d, #k-all .trail-row[data-state="soon"] .trail-d { color: var(--p-gold, #f4d494); }
+.trail-more { display: block; width: 100%; min-height: 48px; margin-top: 16px; }
+
+/* the Add form: the two things it needs, the rest folded */
+.k-more { grid-column: 1 / -1; }
+.k-more > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 500 15px var(--sans, system-ui, sans-serif); color: var(--p-gold, #f4d494); }
+.k-more > .form { margin-top: 8px; }
+#k-form .btn.wide, #k-form .f.wide { grid-column: 1 / -1; }
+
+#k-today .k-today-none { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: var(--p-soft, #cfc6b4); }
+
+/* on the place the painted clock and its gold card already say today and what is next: the old dial is not repeated */
+body[data-place] #p-now .chrono { display: none; }
 
 /* ——— Risk radar: state-railed readout cards ——— */
 .risk-card { border-left: 3px solid var(--line-strong); padding-left: 12px; }
@@ -116,7 +127,41 @@
 
 /* The room (22 Dec 2026, docs/architecture/PLACE.md): every label at 13 px or more in plain case; controls at least 44 px; the old
    picture of the day sits with the day's tools. */
-body[data-place] :is(.chrono-eyebrow, .chrono-next-eyebrow, .chrono-iso, .chrono-next-meta, .trow .today-chip, .cycle-cap, .wc-dow, .wc-mon, .wc-i, .wc-more, .wc-none, .trail-dl, .trail-date, .trail-src, .k-kicker, .k-date-rail span, .stat-s) { font-size: 13px; letter-spacing: .03em; text-transform: none; }
+body[data-place] :is(.chrono-eyebrow, .chrono-next-eyebrow, .chrono-iso, .chrono-next-meta, .trow .today-chip, .cycle-cap, .wc-dow, .wc-mon, .wc-i, .wc-more, .wc-none, .k-kicker, .k-date-rail span, .stat-s) { font-size: 13px; letter-spacing: .03em; text-transform: none; }
 body[data-place] :is(.btn.small, .btn.quiet, #app .tab, #app select, #app input:not([type=range]):not([type=checkbox]):not([type=radio]), #app .form .btn) { min-height: 44px; }
 body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 400; color: var(--p-cream); text-transform: none; letter-spacing: 0; }
 .k-stage-frame canvas { display: block; width: 100%; height: 280px; border-radius: 14px; background: radial-gradient(ellipse at 50% 50%, #241a44, #07060e 72%); }
+
+/* ——— What's coming (23 Dec 2026, fresh-eyes review): the short list in the room, right under the gold card. The clock's own night
+   navy and gold, a date set like a small dial, the title said plainly, how long is left, and the one thing to do. ——— */
+.k-soon { margin: -6px 0 30px; scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px)); }
+.k-soon:empty { min-height: 420px; }
+html.is-embed .k-soon { display: none; }
+.k-soon-in { max-width: 620px; padding: 16px 16px 8px; border: 1px solid var(--p-rim); border-radius: 18px; background: radial-gradient(120% 80% at 50% 0%, rgba(58, 44, 96, .55), rgba(13, 18, 32, .96) 70%), var(--p-panel); box-shadow: 0 18px 40px -22px #000, inset 0 1px 0 rgba(244, 212, 148, .12); }
+.k-s-head { display: grid; gap: 2px; }
+body[data-place] .k-s-head h2 { margin: 0; font: italic 400 22px/1.2 var(--p-serif); color: var(--p-cream); }
+.k-s-head p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--p-soft); }
+.k-s-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.k-s-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid rgba(219, 190, 131, .14); }
+.k-s-row:first-child { border-top: 0; }
+.k-s-dial { display: grid; place-items: center; align-content: center; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgba(191, 168, 255, .4); background: radial-gradient(circle at 50% 35%, rgba(191, 168, 255, .16), rgba(10, 8, 24, .7)); }
+.k-s-dial b { font: 400 21px/1 var(--p-serif); color: #d9c7ff; }
+.k-s-dial small { font: 600 13px/1.1 var(--sans); color: var(--p-soft); }
+.k-s-row[data-mine] .k-s-dial { border-color: rgba(244, 212, 148, .7); background: radial-gradient(circle at 50% 35%, rgba(244, 212, 148, .2), rgba(10, 8, 24, .7)); box-shadow: 0 0 16px -4px rgba(244, 212, 148, .45); }
+.k-s-row[data-mine] .k-s-dial b { color: var(--p-gold); }
+.k-s-body { display: grid; gap: 3px; min-width: 0; }
+.k-s-title { font: 400 18px/1.3 var(--p-serif); color: var(--p-cream); overflow-wrap: anywhere; }
+.k-s-row:not([data-mine]) .k-s-title { font-size: 16.5px; color: var(--p-soft); }
+.k-s-meta, .k-s-pen { font-size: 14px; line-height: 1.4; color: var(--p-soft); overflow-wrap: anywhere; }
+.k-s-pen { color: #e8dcc4; }
+.k-s-act { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 0 18px; border: 1px solid var(--p-rim-2); border-radius: 12px; font: 600 15px var(--sans); color: var(--p-cream); background: rgba(244, 212, 148, .08); text-decoration: none; cursor: pointer; transition: transform .15s; }
+.k-s-act:active, .k-s-all:active, .k-s-add:active { transform: scale(.97); }
+.k-s-foot { display: flex; gap: 10px; padding: 12px 0 8px; border-top: 1px solid rgba(219, 190, 131, .14); }
+.k-s-all, .k-s-add { min-height: 48px; border-radius: 12px; font: 600 15.5px var(--sans); cursor: pointer; transition: transform .15s; }
+.k-s-all { flex: 1 1 auto; border: 0; color: #1d1405; background: linear-gradient(#f8dfab, #e6bd72); box-shadow: 0 8px 18px -12px rgba(244, 212, 148, .8), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.k-s-add { flex: 0 0 auto; padding: 0 16px; border: 1px solid var(--p-rim-2); color: var(--p-cream); background: rgba(244, 212, 148, .07); }
+.k-soon-in :focus-visible { outline: 2px solid var(--p-gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .k-s-act, .k-s-all, .k-s-add { transition: none; } }
+@media (min-width: 860px) { .k-soon { margin-top: -20px; } .k-soon-in { padding: 20px 22px 10px; } }
+/* a row the page brought into view gets a soft wash, not a ring round it like a stray focus outline */
+body[data-place] #k-all .trail-row.pk-hit { outline: 0; background: linear-gradient(90deg, rgba(244, 212, 148, .1), transparent 80%); }

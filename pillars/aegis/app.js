@@ -25,35 +25,13 @@
 
   app.innerHTML = `
     <section class="grid">
-      <div class="glass lit span-12"><h2>Your cover</h2><div id="g-cover"></div></div>
+      <div class="glass lit span-12"><h2>Cover</h2><div id="g-cover"></div></div>
       <div class="glass span-12"><h2>Policies</h2><div id="g-pols"></div>
-        <form class="form" id="g-pol" style="margin-top:12px">
-          <label class="f">Kind<select name="kind">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label>
-          <label class="f">Insurer<input name="carrier" maxlength="40" placeholder="the company"></label>
-          <label class="f wide">What it covers<input name="covers" maxlength="80" placeholder="the house, the Sorento, the family…"></label>
-          <label class="f">Premium $<input name="premium" type="number" min="0" step="0.01" inputmode="decimal" required></label>
-          <label class="f">Billed<select name="every">${Object.entries(BILLED).map(([k, v]) => `<option value="${k}"${k === "month" ? " selected" : ""}>${v}</option>`).join("")}</select></label>
-          <label class="f">Deductible $<input name="deductible" type="number" min="0" step="1" inputmode="decimal"></label>
-          <label class="f">Renews<input name="renews" type="date"></label>
-          <label class="f">Term<select name="term"><option value="12">12 months</option><option value="6">6 months</option></select></label>
-          <label class="f" data-home>Dwelling limit $<input name="dwelling" type="number" min="0" step="1" inputmode="decimal"></label>
-          <label class="f" data-home>Personal property limit $<input name="contents" type="number" min="0" step="1" inputmode="decimal" placeholder="Coverage C on the declarations"></label>
-          <label class="f">Liability limit $<input name="liability" type="number" min="0" step="1" inputmode="decimal"></label>
-          <label class="f">Declarations page kept<input name="where" maxlength="60" placeholder="Records, Drive, the file box…"></label>
-          <label class="f check"><input name="autopay" type="checkbox"> Paid automatically</label>
-          <button class="btn" type="submit">Add the policy</button>
-        </form></div>
+        <div class="row-actions g-adds"><button class="btn" type="button" data-desk="policy">Add a policy</button></div></div>
       <div class="glass span-12"><h2>Claims</h2><div id="g-claims"></div>
-        <form class="form" id="g-claim" style="margin-top:12px">
-          <label class="f">Policy<select name="policy"></select></label>
-          <label class="f">Date of loss<input name="date" type="date" required></label>
-          <label class="f wide">What happened<input name="what" required maxlength="120" placeholder="windshield, water in the crawlspace…"></label>
-          <label class="f">Claimed $<input name="amount" type="number" min="0" step="0.01" inputmode="decimal"></label>
-          <label class="f">State<select name="status">${STATUS.map((s) => `<option>${s}</option>`).join("")}</select></label>
-          <button class="btn quiet" type="submit">Add the claim</button>
-        </form></div>
-      <div class="glass span-12"><h2>Warranties</h2><p class="sub">From Hearth (an item's warranty date) and Records (warranty papers). Edit them there; Aegis only reads.</p><div id="g-war"></div></div>
-      <div class="glass span-12"><h2>What the other pillars see</h2><div id="g-share"></div></div>
+        <div class="row-actions g-adds"><button class="btn quiet" type="button" data-desk="claim">Log a claim</button></div></div>
+      <div class="glass span-12"><h2>Warranties</h2><p class="sub">From Hearth (an item's warranty date) and Records (warranty papers). Change them there; this only reads them.</p><div id="g-war"></div></div>
+      <div class="glass span-12"><h2>Shared</h2><div id="g-share"></div></div>
     </section>`;
 
   function publish(D) {
@@ -102,17 +80,17 @@
     if (ct.policy && ct.limit != null && ct.worth != null) checks.push(h("p" + (ct.gap ? ".g-bad" : ".g-ok"), null, ct.gap
       ? `The house's contents in Hearth are worth ${usd(ct.worth)}, ${usd(ct.gap)} more than the ${usd(ct.limit)} personal-property limit. Raise the limit, or check whether the policy pays replacement cost.`
       : `Hearth's contents (${usd(ct.worth)}) sit inside the ${usd(ct.limit)} personal-property limit: ${Math.round(ct.ratio * 100)}% of it used.`));
-    else if (ct.policy && ct.limit == null) checks.push(h("p.sub", null, "Add the personal-property limit (Coverage C on the declarations page) to the home policy and Aegis checks it against Hearth."));
+    else if (ct.policy && ct.limit == null) checks.push(h("p.sub", null, "Add the personal-property limit (Coverage C on the declarations page) to your home policy, under More, and the shield checks it against what Hearth says the house holds."));
     else if (!ct.policy && ct.worth) checks.push(h("p.g-bad", null, `Hearth records ${usd(ct.worth)} of contents and no home or renters policy is here.`));
     const dd = R.deductible;
-    if (dd.max != null) checks.push(h("p.sub", null, `Largest deductible: ${usd(dd.max)} (${kindName(dd.policy)}). Cash floor unknown; Midas is a separate protected application. Check available cash there manually.`));
+    if (dd.max != null) checks.push(h("p.sub", null, `Largest deductible: ${usd(dd.max)} (${kindName(dd.policy)}). Cash floor unknown here: your cash stays behind Midas's own lock, so check there that you could pay it.`));
     put($("#g-cover"), 
       h("div.g-stats", null,
         stat("Premiums a month", D.policies.length ? usd(R.month, 2) : "—"), stat("A year", D.policies.length ? usd(R.year) : "—"),
         stat("Next renewal", R.next ? `${R.next.r.days} d` : "—", R.next && R.next.r.days <= 30 ? "warn" : ""), stat("Open claims", String(R.openClaims), R.openClaims ? "warn" : "")),
       R.next ? h("p.sub", null, `${kindName(R.next.p)} renews ${nice(R.next.r.date)}: compare quotes in the month before.`) : null,
       ...checks,
-      D.policies.length ? null : h("p.empty", null, "No policies yet. Add each one from its declarations page: premium, deductible, limits and the renewal date."));
+      D.policies.length ? null : h("p.empty", null, "No policies yet. Add each one from its declarations page: what it covers, the insurer, the renewal date and the premium are enough to start."));
     /* policies */
     put($("#g-pols"), ...R.list.slice().sort((a, b) => ((a.r && a.r.date) || "9").localeCompare((b.r && b.r.date) || "9")).map(({ p, c, r }) => h("article.g-pol", null,
       h("div.g-pol-head", null, h("b", null, kindName(p)), h("span.g-pill", null, c.month != null ? usd(c.month, 2) + "/mo" : "—")),
@@ -122,10 +100,8 @@
       [p.dwelling, p.contents, p.liability].some((x) => x != null) ? h("p.stat-s", null, [p.dwelling != null ? `dwelling ${usd(p.dwelling)}` : "", p.contents != null ? `personal property ${usd(p.contents)}` : "", p.liability != null ? `liability ${usd(p.liability)}` : ""].filter(Boolean).join(" · ")) : null,
       r ? h("p.stat-s" + (r.days <= 30 ? ".g-warnt" : ""), null, `Renews ${nice(r.date)} · in ${r.days} days · ${r.term}-month term`) : h("p.stat-s", null, "Add the renewal date"),
       p.where ? h("p.stat-s", null, "Declarations: " + p.where) : null,
-      h("div.row-actions", null, h("button.btn.quiet.small", { type: "button", onclick: () => renewed(p) }, "Renewed"), h("button.btn.quiet.small", { type: "button", "aria-label": "Remove " + kindName(p), onclick: () => { if (!confirm("Remove " + kindName(p) + "?")) return; S.remove("policies", p.id); if (window.PB) PB.deadlines.unpublish("aegis", p.id); paint(); } }, "Remove")))));
+      h("div.row-actions", null, h("button.btn.quiet.small", { type: "button", onclick: () => renewed(p) }, "Renewed"), h("button.btn.quiet.small", { type: "button", "data-change": p.id, onclick: () => window.AEGIS.openDesk && window.AEGIS.openDesk("policy", p.id) }, "Change"), h("button.btn.quiet.small", { type: "button", "aria-label": "Remove " + kindName(p), onclick: () => { const keep = { ...p }, at = S.list("policies").findIndex((x) => x.id === p.id); S.remove("policies", p.id); if (window.PB) PB.deadlines.unpublish("aegis", p.id); paint(); toast("Removed " + kindName(p), 8000, () => { const l = S.list("policies"); l.splice(Math.max(0, at), 0, keep); S.set("policies", l); paint(); }); } }, "Remove")))));
     /* claims */
-    const cf = $("#g-claim");
-    cf.policy.replaceChildren(h("option", { value: "" }, "not listed"), ...D.policies.map((p) => h("option", { value: p.id }, kindName(p))));
     const claims = D.claims.slice().sort((a, b) => b.date.localeCompare(a.date));
     put($("#g-claims"), ...(claims.length ? claims.map((c) => { const p = D.policies.find((x) => x.id === c.policy);
       return h("div.kv", null, h("span", null, h("b", null, c.what), h("br"), h("span.stat-s", null, [nice(c.date), p ? kindName(p) : "", c.amount != null ? "claimed " + usd(c.amount, 2) : "", c.paid != null ? "paid " + usd(c.paid, 2) : ""].filter(Boolean).join(" · "))),
@@ -133,7 +109,7 @@
           h("select", { "aria-label": "State of the claim " + c.what, onchange: (e) => { const st = e.target.value; const patch = { status: st }; if (st === "paid" && c.paid == null) { const v = prompt("Amount paid ($):", c.amount ?? ""); if (v !== null) patch.paid = num(v); } S.update("claims", c.id, patch); paint(); } },
             ...STATUS.map((s) => h("option", s === c.status ? { selected: true } : null, s))),
           h("button.btn.quiet.small", { type: "button", "aria-label": "Remove the claim " + c.what, onclick: () => { const keep = { ...c }; S.remove("claims", c.id); paint(); toast("Claim removed", 6000, () => { const { id, ...rest } = keep; S.add("claims", rest); paint(); }); } }, "×"))); })
-      : [h("p.empty", null, "No claims. When one is filed, log it here and move it along to paid.")]));
+      : [h("p.empty", null, "No claims. When you file one, log it here and move it along to paid.")]));
     /* warranties */
     put($("#g-war"), ...(D.war.length ? D.war.map((w) => h("div.kv" + (w.days < 0 ? ".g-past" : ""), null,
       h("span", null, h("b", null, w.name), h("br"), h("span.stat-s", null, `${w.from} · ends ${nice(w.end)} · ${w.days < 0 ? "ended" : w.days === 0 ? "today" : "in " + w.days + " days"}`)),
@@ -141,11 +117,10 @@
     /* shared */
     const sum = publish(D);
     put($("#g-share"), 
-      h("div.kv", null, h("span", null, h("b", null, "Midas"), h("br"), h("span.stat-s", null, "Open the protected ledger separately. Aegis does not read its financial records.")), h("a.btn.quiet.small", { href: "../../../midas-ledger/" }, "Midas →")),
-      h("div.kv", null, h("span", null, h("b", null, "Hearth"), h("br"), h("span.stat-s", null, D.hearth ? `${D.hearth.items || 0} items worth ${usd(D.hearth.contentsValue)} checked against the cover.` : "Record what each room holds in Hearth and Aegis checks it against the cover.")), h("a.btn.quiet.small", { href: "../hearth/" }, "Hearth →")),
+      h("div.kv", null, h("span", null, h("b", null, "Midas"), h("br"), h("span.stat-s", null, "Your money stays behind Midas's own lock; nothing here reads it. Midas sees only the totals below.")), h("a.btn.quiet.small", { href: "../../../midas-ledger/" }, "Midas →")),
+      h("div.kv", null, h("span", null, h("b", null, "Hearth"), h("br"), h("span.stat-s", null, D.hearth ? `${D.hearth.items || 0} items worth ${usd(D.hearth.contentsValue)} checked against your cover.` : "Record what each room holds in Hearth and the shield checks it against your cover.")), h("a.btn.quiet.small", { href: "../hearth/" }, "Hearth →")),
       h("div.kv", null, h("span", null, h("b", null, "Time"), h("br"), h("span.stat-s", null, "Each renewal is on the shared calendar.")), h("a.btn.quiet.small", { href: "../../#/time" }, "Time →")),
       h("p.sub", null, "Shared on this device only: totals, the next renewal, the contents cover and its gap, the largest deductible, open claims. Insurers, limits and claims stay here."));
-    homeFields();
   }
   /* Renewed (22 Dec 2026): a policy could not be changed once added, so the new premium and deductible a renewal brings meant
      removing the policy and typing it all in again (its links to Hearth's items went with it). Renewed takes the new premium,
@@ -169,15 +144,21 @@
     document.body.append(dialog); dialog.addEventListener("close", () => dialog.remove(), { once: true }); dialog.showModal(); try { prem.focus(); } catch (_) {}
   }
   window.AEGIS.renewed = (id) => { const p = S.list("policies").find((x) => x.id === id); if (p) renewed(p); };
-  function homeFields() { const f = $("#g-pol"), on = ["home", "renters", "condo"].includes(f.kind.value); f.querySelectorAll("[data-home]").forEach((x) => { x.hidden = !on; }); f.dwelling.closest("label").hidden = !(on && f.kind.value !== "renters"); }
-  $("#g-pol").kind.addEventListener("change", homeFields);
-  $("#g-pol").addEventListener("submit", (e) => {
-    e.preventDefault(); const f = e.target;
-    S.add("policies", { kind: f.kind.value, carrier: f.carrier.value.trim(), covers: f.covers.value.trim(), premium: num(f.premium.value), every: f.every.value, deductible: num(f.deductible.value), renews: f.renews.value || null, term: +f.term.value,
-      dwelling: num(f.dwelling.value), contents: num(f.contents.value), liability: num(f.liability.value), where: f.where.value.trim(), autopay: f.autopay.checked });
-    f.reset(); toast("Policy added"); paint();
+  /* The desk under the gold button (room.js) writes through these, so the list, the summary and the calendar move with it. Each gives
+     back what was there before, for Undo. Same records and fields as the old forms (kind, carrier, covers, premium, every, deductible,
+     renews, term, dwelling, contents, liability, where, autopay; a claim's policy, date, what, amount, status, paid). */
+  Object.assign(window.AEGIS, {
+    paint: () => paint(),
+    policy: (id) => S.list("policies").find((x) => x.id === id) || null,
+    addPolicy(rec) { const r = S.add("policies", rec); paint(); return r; },
+    putPolicy(id, rec) { const l = S.list("policies"), i = l.findIndex((x) => x.id === id); if (i < 0) return null; const was = l[i]; l[i] = { ...was, ...rec, id: was.id, at: was.at }; S.set("policies", l); paint(); return was; },
+    restorePolicy(id, was) { const l = S.list("policies"), i = l.findIndex((x) => x.id === id); if (i >= 0) l[i] = was; else l.push(was); S.set("policies", l); paint(); },
+    dropPolicy(id) { S.remove("policies", id); if (window.PB) PB.deadlines.unpublish("aegis", id); paint(); },
+    addClaim(rec) { const r = S.add("claims", { paid: null, ...rec }); paint(); return r; },
+    dropClaim(id) { S.remove("claims", id); paint(); },
+    kinds: KINDS, billed: BILLED, states: STATUS,
   });
-  $("#g-claim").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target; S.add("claims", { policy: f.policy.value, date: f.date.value, what: f.what.value.trim(), amount: num(f.amount.value), status: f.status.value, paid: null }); f.reset(); toast("Claim added"); paint(); });
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-desk]"); if (b && window.AEGIS.openDesk) window.AEGIS.openDesk(b.dataset.desk); });
   window.addEventListener("storage", (e) => { if (e.key && /^prometheus\.(hearth\.(summary|assets)|records\.docs)$/.test(e.key)) paint(); });
   $("#export").onclick = () => download(`aegis_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (err) { toast(err.message); } };
@@ -187,14 +168,15 @@
   (function mountAegisSplitModel() {
     const host = $("#app");
     if (!host || typeof host.appendChild !== "function" || $("#ag-fair-v2")) return;
-    const sec = h("section.glass", { id: "ag-fair-v2", style: "margin-top:14px" });
-    sec.innerHTML = `<h2>California FAIR Plan + DIC Wildfire Split-Policy Modeler</h2>
-      <p class="stat-s">Models mountain WUI split coverage: CA FAIR Plan (fire, lightning, smoke) paired with a Difference-in-Conditions (DIC) wraparound policy (water damage, personal liability, theft).</p>
+    /* folded (22 Dec 2026, second room): closed until wanted, in plain words */
+    const sec = h("details.glass.g-fold", { id: "ag-fair-v2", style: "margin-top:14px" });
+    sec.innerHTML = `<summary>Wildfire: the FAIR Plan and the policy that wraps it</summary>
+      <p class="stat-s">In the hills many homes carry two policies: the California FAIR Plan for fire, lightning and smoke, and a wraparound (difference in conditions) policy for water, theft and liability. Put in your own numbers to see whether the fire side would rebuild the house.</p>
       <div class="form" style="margin-top:8px">
-        <label class="f">Rebuild Target (USD)<input id="agf-need" type="number" min="0" step="5000" placeholder="Enter rebuild estimate"></label>
-        <label class="f">FAIR Dwelling Limit<input id="agf-fair" type="number" min="0" step="5000" placeholder="From FAIR declarations"></label>
-        <label class="f">DIC Liability Limit<input id="agf-dic" type="number" min="0" step="25000" placeholder="Optional DIC limit"></label>
-        <label class="f">Wildfire Deductible (pct)<input id="agf-ded" type="number" min="0" step="0.5" placeholder="Optional %"></label>
+        <label class="f">What a rebuild costs $<input id="agf-need" type="number" min="0" step="5000" inputmode="decimal" placeholder="your rebuild estimate"></label>
+        <label class="f">FAIR Plan dwelling limit $<input id="agf-fair" type="number" min="0" step="5000" inputmode="decimal" placeholder="from its declarations page"></label>
+        <label class="f">Wraparound liability limit $<input id="agf-dic" type="number" min="0" step="25000" inputmode="decimal" placeholder="if you have one"></label>
+        <label class="f">Wildfire deductible %<input id="agf-ded" type="number" min="0" step="0.5" inputmode="decimal" placeholder="if it has one"></label>
       </div>
       <div id="agf-out" class="stat-s" style="margin-top:8px"></div>`;
     host.appendChild(sec);
@@ -202,7 +184,7 @@
       const needRaw = $("#agf-need").value.trim();
       const fairRaw = $("#agf-fair").value.trim();
       if (!needRaw || !fairRaw) {
-        $("#agf-out").innerHTML = `<span class="pill">No coverage recorded yet</span> · Enter your rebuild target and FAIR dwelling limit above to model a gap.`;
+        $("#agf-out").innerHTML = `Put in what a rebuild costs and the FAIR Plan's dwelling limit to see the gap.`;
         return;
       }
       const need = Math.max(0, +needRaw || 0);
@@ -210,12 +192,12 @@
       const dicRaw = $("#agf-dic").value.trim();
       const pctRaw = $("#agf-ded").value.trim();
       const gap = Math.max(0, need - fair);
-      const parts = [`<span class="pill${gap > 0 ? " soon" : ""}">${gap > 0 ? "Rebuild Gap: " + PK.money(gap) : "Rebuild Fully Covered"}</span>`];
+      const parts = [`<span class="pill${gap > 0 ? " soon" : ""}">${gap > 0 ? "Short of a rebuild by " + PK.money(gap) : "Enough to rebuild"}</span>`];
       if (pctRaw) {
         const pct = Math.max(0, +pctRaw || 0);
-        parts.push(`Out-of-pocket wildfire deductible: <b>${PK.money(Math.round(fair * (pct / 100)))}</b> (${pct} pct of FAIR dwelling)`);
+        parts.push(`You would pay the first <b>${PK.money(Math.round(fair * (pct / 100)))}</b> of a wildfire (${pct}% of the dwelling limit)`);
       }
-      if (dicRaw) parts.push(`DIC wrap liability: <b>${PK.money(Math.max(0, +dicRaw || 0))}</b>`);
+      if (dicRaw) parts.push(`wraparound liability <b>${PK.money(Math.max(0, +dicRaw || 0))}</b>`);
       $("#agf-out").innerHTML = parts.join(" · ") + ".";
     }
     ["agf-need", "agf-fair", "agf-dic", "agf-ded"].forEach((id) => $("#" + id).addEventListener("input", upd));

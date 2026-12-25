@@ -38,6 +38,7 @@
     const three = new Promise((done) => {
       if (window.THREE) return done();
       addEventListener("hearth:three", () => done(), { once: true });
+      import("./js/three-global.js").catch(() => done());   // fetched only when the house is about to show (22 Dec 2026: 690 KB that every visit loaded up front)
       setTimeout(done, 8000);   // no Three.js after 8 s: the viewer draws its 2D plan instead
     });
     const config = fetch("./data/house-config.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);

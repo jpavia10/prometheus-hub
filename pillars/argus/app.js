@@ -32,62 +32,62 @@
   const PILLARS = ["Hearth", "Apollo", "Hermes", "Kairos", "Icarus", "Mythos", "Other"];
   app.innerHTML = `
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="t-all" aria-controls="p-all">Album & Clusters</button>
-      <button class="tab" role="tab" id="t-corpus" aria-controls="p-corpus">Corpus Binder</button>
-      <button class="tab" role="tab" id="t-add" aria-controls="p-add">Ingest & Scrub</button>
-      <button class="tab" role="tab" id="t-exif" aria-controls="p-exif">EXIF Forensics</button>
-      <button class="tab" role="tab" id="t-coin" aria-controls="p-coin">Coin 20-Rule QC</button>
-      <button class="tab" role="tab" id="t-cmp" aria-controls="p-cmp">Hearth Compare</button>
+      <button class="tab" role="tab" id="t-all" aria-controls="p-all">Album</button>
+      <button class="tab" role="tab" id="t-add" aria-controls="p-add">Add photos</button>
+      <button class="tab" role="tab" id="t-cmp" aria-controls="p-cmp">Before and after</button>
+      <button class="tab" role="tab" id="t-coin" aria-controls="p-coin">Coin photos</button>
+      <button class="tab" role="tab" id="t-exif" aria-controls="p-exif">Photo details</button>
+      <button class="tab" role="tab" id="t-corpus" aria-controls="p-corpus">Review queue</button>
     </div>
     <section id="p-all" role="tabpanel">
-      <div class="grid" style="margin-bottom:14px">
-        <div class="glass lit span-4"><div class="stat-k">Photos</div><div class="stat-v big" id="g-n">—</div><div class="stat-s" id="g-n-s"></div></div>
-        <div class="glass span-8"><h2>Look through · Pair · Dedup</h2><div class="tabs" id="g-pill"></div>
-          <input id="g-q" type="search" placeholder="Search caption, pair ID or word" aria-label="Search the album"><div class="tabs" id="g-sub" style="margin-top:10px"></div>
-          <div class="row-actions" style="margin-top:8px"><button class="btn quiet small" id="g-dup-toggle" type="button">Filter duplicates only (0)</button></div>
+      <div class="grid" id="g-top" style="margin-bottom:14px">
+        <div class="glass lit span-4"><div class="stat-k">Photos on this phone</div><div class="stat-v big" id="g-n">—</div><div class="stat-s" id="g-n-s"></div></div>
+        <div class="glass span-8"><h2>Find a photo</h2><div class="tabs" id="g-pill"></div>
+          <input id="g-q" type="search" placeholder="Search a caption or a pair's name" aria-label="Search the album"><div class="tabs" id="g-sub" style="margin-top:10px"></div>
+          <div class="row-actions" style="margin-top:8px"><button class="btn quiet small" id="g-dup-toggle" type="button">Only the look-alikes (0)</button></div>
         </div>
       </div>
-      <div id="g-grid" class="album"></div><p class="note" id="g-src"></p>
+      <div id="g-grid" class="album"></div><div class="row-actions" id="g-more-row" hidden><button class="btn quiet" id="g-more" type="button">Show more</button></div><p class="note" id="g-src"></p>
     </section>
     <section id="p-corpus" role="tabpanel">
       <div class="grid">
-        <div class="glass lit span-5"><h2>Duplicate review — the queue</h2><div id="c-dup"></div></div>
-        <div class="glass span-7"><h2>Batch protocol (strict, set 2026-09-25)</h2><div id="c-protocol"></div></div>
-        <div class="glass span-6"><h2>The Vault — where keepers land</h2><div id="c-vault"></div></div>
-        <div class="glass span-6"><h2>Cleanup boundaries</h2><div id="c-bounds"></div></div>
-        <div class="glass span-12"><h2>Protected collection · open in owner app</h2><div id="c-titan"></div></div>
-        <div class="glass span-12"><h2>Review batches logged on this device</h2>
+        <div class="glass lit span-5"><h2>The look-alike review</h2><div id="c-dup"></div></div>
+        <details class="glass span-12 a-fold"><summary>How a batch runs (set 25 Sep 2026)</summary><div id="c-protocol"></div></details>
+        <details class="glass span-12 a-fold"><summary>Where the keepers go</summary><div id="c-vault"></div></details>
+        <details class="glass span-12 a-fold"><summary>What a clean-up never touches</summary><div id="c-bounds"></div></details>
+        <div class="glass span-12"><h2>Coin collection photos</h2><div id="c-titan"></div></div>
+        <div class="glass span-12"><h2>Batches you logged on this phone</h2>
           <form class="form" id="c-batch-form">
             <label class="f">Date<input name="date" type="date" required></label>
-            <label class="f">Pairs reviewed<input name="pairs" type="number" min="1" max="10" required></label>
-            <label class="f wide">Note<input name="note" maxlength="120" placeholder="Decision code verified · staging folder trashed · keeps relocated"></label>
+            <label class="f">Pairs looked at<input name="pairs" type="number" min="1" max="10" required></label>
+            <label class="f wide">Note<input name="note" maxlength="120" placeholder="Code checked, staging folder emptied"></label>
             <button class="btn" type="submit">Log batch</button>
           </form>
           <div id="c-batches" style="margin-top:10px"></div>
-          <p class="note">This log lives on this device and doesn't change the Drive queue — Sebastian executes the grouped trash from the decision code in chat, per the protocol above.</p>
+          <p class="note">This log stays on this phone and doesn't change the queue in Drive. Sebastian empties the grouped trash from the decision code in chat, as the steps above say.</p>
         </div>
       </div>
     </section>
-    <section id="p-add" role="tabpanel" class="grid"><div class="glass span-12"><h2>Add & strip metadata locally</h2>
+    <section id="p-add" role="tabpanel" class="grid"><div class="glass span-12"><h2>Add photos as a pair or a group</h2><p class="stat-s">The quick way is the light table at the top of the page. Here you can also say which app a photo is for and pair a before with its after, or a coin's two sides.</p>
       <form class="form" id="g-form">
-        <label class="f">Pillar<select name="pillar">${PILLARS.filter((p) => p !== "Titan").map((p) => `<option>${p}</option>`).join("")}</select></label>
-        <label class="f">Pair Role<select name="role"><option value="single">Single photo</option><option value="obverse">Coin Obverse</option><option value="reverse">Coin Reverse</option><option value="before">Hearth Before</option><option value="after">Hearth After</option></select></label>
-        <label class="f">Pair / Group ID<input name="pairId" maxlength="40" placeholder="deck-east, morgan-1889"></label>
-        <label class="f wide">Caption<input name="caption" maxlength="140" placeholder="Bathroom before demo, 1889 Morgan obverse"></label>
+        <label class="f">For<select name="pillar">${PILLARS.filter((p) => p !== "Titan").map((p) => `<option>${p}</option>`).join("")}</select></label>
+        <label class="f">Kind<select name="role"><option value="single">Just a photo</option><option value="obverse">Coin, front</option><option value="reverse">Coin, back</option><option value="before">Before</option><option value="after">After</option></select></label>
+        <label class="f">Pair name<input name="pairId" maxlength="40" placeholder="deck-east"></label>
+        <label class="f wide">Caption<input name="caption" maxlength="140" placeholder="Bathroom before the demo"></label>
         <label class="f wide">Photos<input name="files" type="file" accept="image/*" multiple required></label>
-        <button class="btn" type="submit">Clean EXIF & Add to Album</button>
+        <button class="btn" type="submit">Add to the album</button>
       </form>
-      <p class="note">Every upload is decoded and redrawn onto an offscreen canvas (stripping GPS, camera serials, thumbnails & IPTC), fingerprinted with a 64-bit dHash, scored against 20 optical checks, and stored strictly on this device.</p></div></section>
+      <p class="note">Each photo is redrawn here, which leaves its location, camera serial number and hidden thumbnail behind. It gets a fingerprint to catch look-alikes and a coin-photo grade, and it stays on this phone.</p></div></section>
     <section id="p-exif" role="tabpanel" class="grid"><div id="argus-exif" class="span-12"></div></section>
-    <section id="p-coin" role="tabpanel" class="grid"><div class="glass span-12"><h2>20-Rule Numismatic Photo Quality Grader</h2>
-      <p class="note">Drop or pick any coin photo (or score local uploads automatically). Inspects resolution, framing center, glare/highlight clipping, shadow crush, tonal contrast, edge acutance & color neutrality in the browser.</p>
-      <form class="form"><label class="f wide">Test image<input id="qc-file" type="file" accept="image/*"></label></form>
+    <section id="p-coin" role="tabpanel" class="grid"><div class="glass span-12"><h2>Is this coin photo good enough?</h2>
+      <p class="note">Pick a coin photo and it is checked against twenty rules: size, framing, glare, dark shadows, contrast, sharpness and colour cast. Photos you add get this grade by themselves.</p>
+      <form class="form"><label class="f wide">A coin photo<input id="qc-file" type="file" accept="image/*"></label></form>
       <div id="qc-summary" style="margin-top:10px"></div>
       <div id="qc-rules" class="qc-grid"></div>
     </div></section>
-    <section id="p-cmp" role="tabpanel" class="grid"><div class="glass span-12"><h2>Hearth Before / After Split Compare</h2>
-      <p class="note">Compares photos you added on this device (Ingest &amp; Scrub, pair roles Before / After). There are no demo images — an empty album shows an empty compare.</p>
-      <form class="form"><label class="f">Left (Before)<select id="cmp-a"></select></label><label class="f">Right (After)<select id="cmp-b"></select></label></form>
+    <section id="p-cmp" role="tabpanel" class="grid"><div class="glass span-12"><h2>Before and after</h2>
+      <p class="note">Pick two of your photos and drag the line between them. Photos added as Before or After are easiest to find here.</p>
+      <form class="form"><label class="f">Before<select id="cmp-a"></select></label><label class="f">After<select id="cmp-b"></select></label></form>
       <div class="cmp-wrap" id="cmp-box"><canvas id="cmp-ca"></canvas><canvas id="cmp-cb" class="cmp-after"></canvas><div class="cmp-line"></div><span class="cmp-label left">BEFORE</span><span class="cmp-label right">AFTER</span></div>
       <input id="cmp-range" type="range" min="0" max="100" value="50" style="width:100%" aria-label="Before and after split position">
     </div></section>
@@ -219,7 +219,7 @@
     return { blob, dhash, grade: qc.score, width: cv.width, height: cv.height };
   }
 
-  let local = [], urls = [], pill = "", sub = "", dupOnly = false, compareEpoch = 0;
+  let local = [], urls = [], pill = "", sub = "", dupOnly = false, compareEpoch = 0, cap = 24;   // the album shows 24 photos, then Show more (about five phone screens)
 
   function findDupSet() {
     const dups = new Set();
@@ -232,38 +232,44 @@
   function render() {
     urls.forEach(URL.revokeObjectURL); urls = [];
     const dups = findDupSet();
-    $("#g-dup-toggle").textContent = `${dupOnly ? "Show all" : "Filter duplicates only"} (${dups.size})`;
+    $("#g-dup-toggle").textContent = dupOnly ? `Show every photo` : `Only the look-alikes (${dups.size})`;
+    /* with nothing in the album, no counts of nothing: one calm line and a way to add (round 2, fresh eyes) */
+    $("#g-top").hidden = !local.length; const sb = document.getElementById("a-stagebox"); if (sb) sb.hidden = !local.length;
+    $("#g-dup-toggle").hidden = !dups.size && !dupOnly;
     const items = local.map((p) => {
       return { blob: p.blob, pillar: p.pillar, title: p.caption || p.pillar, sub: String(p.at || "").slice(0, 10), group: p.pairId || p.pillar, id: p.id, local: true, dup: dups.has(p.id), grade: p.grade, role: p.pairRole, pairId: p.pairId };
     });
     $("#g-n").textContent = items.length;
-    $("#g-n-s").textContent = (PILLARS.map((p) => [p, items.filter((i) => i.pillar === p).length]).filter((x) => x[1]).map((x) => `${x[0]} ${x[1]}`).join(" · ") || "No photos yet.") + (dups.size ? ` · ${dups.size} near-dups` : "");
+    $("#g-n-s").textContent = (PILLARS.map((p) => [p, items.filter((i) => i.pillar === p).length]).filter((x) => x[1]).map((x) => `${x[0]} ${x[1]}`).join(" · ") || "No photos yet.") + (dups.size ? ` · ${dups.size} look-alikes` : "");
     const gp = $("#g-pill"); gp.innerHTML = "";
-    ["", ...PILLARS.filter((p) => items.some((i) => i.pillar === p))].forEach((p) => gp.append(h("button.chip" + (p === pill ? ".on" : ""), { type: "button", onclick: () => { pill = p; sub = ""; render(); } }, p || "Every pillar")));
+    const here = PILLARS.filter((p) => items.some((i) => i.pillar === p)); gp.hidden = here.length < 2 && !pill;   // one app only: no lone "Every app" chip
+    ["", ...here].forEach((p) => gp.append(h("button.chip" + (p === pill ? ".on" : ""), { type: "button", onclick: () => { pill = p; sub = ""; cap = 24; render(); } }, p || "Every app")));
     const inP = items.filter((i) => (!pill || i.pillar === pill) && (!dupOnly || i.dup)), groups = [...new Set(inP.map((i) => i.group))].sort();
     const gs = $("#g-sub"); gs.innerHTML = "";
-    if (pill && groups.length > 1) ["", ...groups].forEach((g) => gs.append(h("button.chip" + (g === sub ? ".on" : ""), { type: "button", onclick: () => { sub = g; render(); } }, g || "All")));
+    if (pill && groups.length > 1) ["", ...groups].forEach((g) => gs.append(h("button.chip" + (g === sub ? ".on" : ""), { type: "button", onclick: () => { sub = g; cap = 24; render(); } }, g || "All")));
     const q = $("#g-q").value.trim().toLowerCase();
     const shown = inP.filter((i) => (!sub || i.group === sub) && (!q || `${i.title} ${i.sub} ${i.id} ${i.group} ${i.pairId || ""} ${i.role || ""}`.toLowerCase().includes(q)));
     const grid = $("#g-grid"); grid.innerHTML = "";
-    if (!shown.length) grid.append(h("p.empty", null, dupOnly ? "No duplicate photos detected." : "No photos match."));
-    shown.slice(0, 400).forEach((i) => {
+    if (!shown.length) grid.append(local.length ? h("p.empty.a-none", null, dupOnly ? "No look-alikes." : "No photos match.")
+      : h("div.a-none", null, h("p", null, "No photos on this phone yet."), h("button.btn", { type: "button", onclick: () => (window.__argusRoom ? window.__argusRoom.pick() : $("#t-add").click()) }, "Add photos")));
+    shown.slice(0, cap).forEach((i) => {
       if (i.local && i.blob instanceof Blob) { i.src = URL.createObjectURL(i.blob); urls.push(i.src); }
       grid.append(h("button.ph", { type: "button", title: i.title, onclick: () => open(i) },
       h("img", { src: i.src, alt: i.title, loading: "lazy", decoding: "async", onerror: i.fallback ? (e) => { const im = e.currentTarget || e.target; if (im && im.src !== i.fallback) { im.src = i.fallback; i.src = i.fallback; } } : null }),
-      i.dup ? h("b.ph-dup", null, "DUP") : null,
+      i.dup ? h("b.ph-dup", null, "Look-alike") : null,
       i.grade != null ? h("b.ph-badge", null, `${i.role && i.role !== "single" ? i.role[0].toUpperCase() + " · " : ""}${i.grade}%`) : null,
       h("span", null, i.title, h("small", null, `${i.pillar}${i.pairId ? " · " + i.pairId : ""} · ${i.sub}`))));
     });
-    if (shown.length > 400) grid.append(h("p.note", null, `Showing 400 of ${shown.length}. Search to narrow it, or `, h("a", {href:"gallery/"}, "browse the paged local archive.")));
+    const more = $("#g-more-row"), left = shown.length - Math.min(cap, shown.length); more.hidden = left <= 0;
+    if (left > 0) more.replaceChildren(h("button.btn.quiet", { id: "g-more", type: "button", onclick: () => { cap += 48; render(); } }, `Show ${Math.min(48, left)} more`), h("span.stat-s", null, `${left} more here, or `, h("a", { href: "gallery/" }, "page through the whole archive")));
     syncCompareOptions();
   }
 
   function open(i) {
     const d = $("#g-view"); d.querySelector("img").src = i.src || ""; d.querySelector("img").alt = i.title;
-    d.querySelector(".cap").textContent = `${i.title} · ${i.sub} · ${i.pillar}${i.pairId ? ` · pair ${i.pairId}` : ""}${i.grade != null ? ` · QC ${i.grade}%` : ""}`;
+    d.querySelector(".cap").textContent = `${i.title} · ${i.sub} · ${i.pillar}${i.pairId ? ` · pair ${i.pairId}` : ""}${i.grade != null ? ` · coin-photo grade ${i.grade}%` : ""}`;
     const a = $("#g-view-acts"); a.innerHTML = "";
-    if (i.local) a.append(h("a.btn.quiet.small",{href:"gallery/#rec="+encodeURIComponent("argus/photo/"+encodeURIComponent(String(i.id)))},"Inspect in local archive"));
+    if (i.local) a.append(h("a.btn.quiet.small",{href:"gallery/#rec="+encodeURIComponent("argus/photo/"+encodeURIComponent(String(i.id)))},"Open in the photo archive"));
     if (i.local) a.append(h("button.btn.quiet.small", { type: "button", onclick: async () => { if (!confirm("Remove this photo from the album?")) return; await tx("readwrite", (s) => s.delete(i.id)); d.close(); local = await allLocal(); syncIdbMirror(local); render(); dispatchEvent(new CustomEvent("argus:photos")); toast("Removed"); } }, "Delete"));
     d.showModal();
   }
@@ -278,8 +284,8 @@
     g.fillStyle = "#dfe6f5"; g.font = "600 19px Outfit, sans-serif";
     g.fillText("No photos on this device yet", 320, 182);
     g.font = "400 14px Outfit, sans-serif"; g.fillStyle = "rgba(223,230,245,.72)";
-    g.fillText("Add a real before / after pair in Ingest & Scrub,", 320, 212);
-    g.fillText("then pick the pair here to compare it.", 320, 234);
+    g.fillText("Add a before and an after photo,", 320, 212);
+    g.fillText("then pick them here to compare.", 320, 234);
     g.textAlign = "left";
   }
 
@@ -326,18 +332,18 @@
 
   $("#cmp-range").addEventListener("input", (e) => $("#cmp-box").style.setProperty("--pos", e.target.value + "%"));
   $("#cmp-a").addEventListener("change", drawCompare); $("#cmp-b").addEventListener("change", drawCompare);
-  $("#g-dup-toggle").addEventListener("click", () => { dupOnly = !dupOnly; render(); });
+  $("#g-dup-toggle").addEventListener("click", () => { dupOnly = !dupOnly; cap = 24; render(); });
 
   $("#qc-file").addEventListener("change", async (e) => {
     const f = e.target.files[0]; if (!f) return;
     let bmp; try { bmp = await createImageBitmap(f, { imageOrientation: "from-image" }); } catch (err) { toast(`${f.name} is not a picture this browser can read: pick a photo`); e.target.value = ""; return; }   // was silent (Muse, 12 Dec 2026)
     const cv = document.createElement("canvas"); cv.width = bmp.width; cv.height = bmp.height; cv.getContext("2d").drawImage(bmp, 0, 0);
     const res = evaluateCoinQC(cv);
-    $("#qc-summary").innerHTML = `<div class="kv"><span>Optical Grade (${f.name} · ${cv.width}×${cv.height})</span><b>${res.score}% (${res.rules.filter((r) => r[1]).length}/20 passed)</b></div>`;
-    $("#qc-rules").innerHTML = res.rules.map(([label, ok, val]) => `<div class="qc-item ${ok ? "pass" : "fail"}"><b>${ok ? "PASS" : "WARN"}</b> · ${label}<div class="stat-s">${val}</div></div>`).join("");
+    $("#qc-summary").innerHTML = `<div class="kv"><span>Grade (${esc(f.name)} · ${cv.width}×${cv.height})</span><b>${res.score}% (${res.rules.filter((r) => r[1]).length} of 20 good)</b></div>`;
+    $("#qc-rules").innerHTML = res.rules.map(([label, ok, val]) => `<div class="qc-item ${ok ? "pass" : "fail"}"><b>${ok ? "Good" : "Check"}</b> · ${label}<div class="stat-s">${val}</div></div>`).join("");
   });
 
-  $("#g-q").addEventListener("input", render);
+  $("#g-q").addEventListener("input", () => { cap = 24; render(); });
   /* Photos asked for by another pillar (Hearth: "Add photos in Argus" on a renovation or an item): the form opens filled in, and the
      photos saved from it are linked to that record (docs/architecture/RECORDS.md). Nothing is stored until Add is pressed. */
   let pendingShow = null;
@@ -355,20 +361,35 @@
     setTimeout(() => { if (PK.reveal) PK.reveal(f); }, 150);
   }
 
-  $("#g-form").addEventListener("submit", async (e) => {
-    e.preventDefault(); const f = e.target, files = [...f.files.files]; let n = 0; const made = [];
-    if(!PILLARS.includes(f.pillar.value))return toast("Protected collection photos stay in their owner app.");
-    if (!files.length) return PK.need(f.files, "Pick a photo first");   // Muse, 12 Dec 2026: an empty Add read as a dead button
-    for (const file of files) {
+  /* One way in for every photo (22 Dec 2026): the light table in the room (room.js, ARGUS.add) and this form both clean each file, store
+     it in this device's album and return the new ids, so the room can show them and Undo can take exactly those away again. */
+  async function addFiles(files, meta, step) {
+    const made = [], fails = [];
+    for (let k = 0; k < files.length; k++) {
+      const file = files[k]; if (step) step(k + 1, files.length);
       try {
         const res = await clean(file);
         const pid = Date.now() + "-" + Math.random().toString(36).slice(2, 6); made.push(pid);
-        await tx("readwrite", (s) => s.put({ id: pid, pillar: f.pillar.value, pairRole: f.role.value, pairId: f.pairId.value.trim(), caption: f.caption.value.trim() || file.name, at: new Date().toISOString(), blob: res.blob, dhash: res.dhash, grade: res.grade, width: res.width, height: res.height }));
-        n++;
-      } catch (err) { toast(err.message); }
+        await tx("readwrite", (s) => s.put({ id: pid, pillar: meta.pillar, pairRole: meta.role || "single", pairId: String(meta.pairId || "").trim(), caption: String(meta.caption || "").trim() || file.name, at: new Date(Date.now() + k).toISOString(), blob: res.blob, dhash: res.dhash, grade: res.grade, width: res.width, height: res.height }));
+      } catch (err) { fails.push(err.message); }
     }
-    f.files.value = "";
     local = await allLocal(); syncIdbMirror(local); render(); dispatchEvent(new CustomEvent("argus:photos"));
+    return { made, fails };
+  }
+  async function removeIds(ids) {
+    const gone = new Set(ids.map(String)); if (!gone.size) return 0;
+    await tx("readwrite", (s) => { for (const id of gone) s.delete(id); });
+    local = await allLocal(); syncIdbMirror(local); render(); dispatchEvent(new CustomEvent("argus:photos"));
+    return gone.size;
+  }
+
+  $("#g-form").addEventListener("submit", async (e) => {
+    e.preventDefault(); const f = e.target, files = [...f.files.files];
+    if(!PILLARS.includes(f.pillar.value))return toast("Protected collection photos stay in their owner app.");
+    if (!files.length) return PK.need(f.files, "Pick a photo first");   // Muse, 12 Dec 2026: an empty Add read as a dead button
+    const { made, fails } = await addFiles(files, { pillar: f.pillar.value, role: f.role.value, pairId: f.pairId.value, caption: f.caption.value }), n = made.length;
+    fails.forEach((m) => toast(m));
+    f.files.value = "";
     if (pendingShow && n && window.PLinks && window.PRec) {
       for (const pid of made) if (local.some((x) => x.id === pid)) PLinks.linkRefs(PRec.ref("argus", "photo", pid), pendingShow.to, { kind: pendingShow.kind || "shows", label: pendingShow.label || pendingShow.title, basis: "user" });
       const note = $("#g-for"); if (note) { note.replaceChildren(`Linked to ${pendingShow.title}. `, pendingShow.back ? h("a", { href: pendingShow.back }, `Back to it in ${pendingShow.pillar[0].toUpperCase() + pendingShow.pillar.slice(1)}`) : ""); note.id = "g-filed"; }
@@ -378,9 +399,12 @@
 
   /* Auditor's-console renderers for the Corpus Binder: numbered rails, a directory tree,
      audit lists and step flows. Presentation only — every string comes from corpus-data.js. */
-  const railRows = (arr) => `<ol class="rail">${arr.map((x, i) => `<li><span class="rail-n">${String(i + 1).padStart(2, "0")}</span><span class="rail-t">${esc(x)}</span></li>`).join("")}</ol>`;
+  /* spoken to you: the two protocol lines a device seeded before 22 Dec 2026 still keeps in the third person read as the shipped file now does (display only) */
+  const SAID = [["He copies the decision code the app gives him back into chat.", "You copy the decision code the app gives you back into chat."], ["while Joseph is away — if so, everything stays staged and he taps the trash when he's back.", "while you are away — if so, everything stays staged and you tap the trash when you're back."]];
+  const you = (x) => SAID.reduce((t, [o, n]) => t.split(o).join(n), String(x ?? ""));
+  const railRows = (arr) => `<ol class="rail">${arr.map((x, i) => `<li><span class="rail-n">${String(i + 1).padStart(2, "0")}</span><span class="rail-t">${esc(you(x))}</span></li>`).join("")}</ol>`;
   const flowSteps = (arr) => `<ol class="flow">${arr.map((x, i) => `<li><span class="flow-n">Step ${i + 1}</span><span class="flow-t">${esc(x)}</span></li>`).join("")}</ol>`;
-  const auditList = (arr, cls) => `<ul class="audit ${cls}">${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const auditList = (arr, cls) => `<ul class="audit ${cls}">${arr.map((x) => `<li>${esc(you(x))}</li>`).join("")}</ul>`;
 
   function paintCorpus() {
     const C = corpus(); if (!C) return;
@@ -456,11 +480,11 @@
     const host = $("#app");
     if (!host || typeof host.appendChild !== "function" || $("#ar-scrub-v2")) return;
     const sec = h("section.glass", { id: "ar-scrub-v2", style: "margin-top:14px" });
-    sec.innerHTML = `<h2>Offline Clean-WebP EXIF &amp; GPS Scrubber</h2>
-      <p class="stat-s">Drop or select photos before listing on Agora or sharing publicly: re-encodes via local HTML5 Canvas to strip embedded GPS coordinates and camera EXIF serials without uploading a byte.</p>
+    sec.innerHTML = `<h2>Copy a photo without location</h2>
+      <p class="stat-s">Before you list something on Agora or post a photo, pick it here: you get a copy without its location and camera details, saved to your downloads. Nothing is uploaded, and it isn't added to the album.</p>
       <div class="row-actions" style="gap:8px;align-items:center;margin-top:8px">
         <input type="file" id="ar-scrub-in" accept="image/*" multiple>
-        <span class="stat-s" id="ar-scrub-msg">Ready — 100% browser-local</span>
+        <span class="stat-s" id="ar-scrub-msg">Works offline, on this phone</span>
       </div>`;
     host.appendChild(sec);
     sec.querySelector("#ar-scrub-in").onchange = async (e) => {
@@ -482,9 +506,9 @@
           done++;
         }
       }
-      sec.querySelector("#ar-scrub-msg").textContent = `Scrubbed & downloaded ${done} clean WebP file(s) (camera and location details removed).`;
+      sec.querySelector("#ar-scrub-msg").textContent = `Saved ${done} clean ${done === 1 ? "copy" : "copies"} to your downloads (location and camera details removed).`;
       if (window.PB && PB.events) PB.events.publish({ type: "argus.photo.cleaned", pillar: "argus", title: `Scrubbed EXIF on ${done} photo(s)` });
-      toast(`Scrubbed EXIF from ${done} photo(s)`);
+      toast(`${done} clean ${done === 1 ? "copy" : "copies"} saved`);
     };
   })();
 
@@ -492,7 +516,10 @@
   window.ARGUS = {
     photos: () => local, dups: () => findDupSet(), ready: false,
     open: (id) => { const p = local.find((x) => String(x.id) === String(id)); if (!p) return; const src = p.blob instanceof Blob ? URL.createObjectURL(p.blob) : ""; if (src) urls.push(src); open({ src, title: p.caption || p.pillar, sub: String(p.at || "").slice(0, 10), pillar: p.pillar, pairId: p.pairId, grade: p.grade, local: true, id: p.id }); },
-    showDups: () => { if (!dupOnly) { dupOnly = true; render(); } },
+    showDups: () => { if (!dupOnly) { dupOnly = true; cap = 24; render(); } },
+    add: (files, meta) => addFiles([...files], { pillar: PILLARS.includes(meta && meta.pillar) ? meta.pillar : "Other", role: meta && meta.role, pairId: meta && meta.pairId, caption: meta && meta.caption }, meta && meta.step),
+    remove: (ids) => removeIds(ids || []),
+    pillars: PILLARS.slice(),
   };
   tabs(app, () => requestAnimationFrame(render));
   allLocal().then((r) => { local = r; syncIdbMirror(local); render(); window.ARGUS.ready = true; dispatchEvent(new CustomEvent("argus:photos")); });
