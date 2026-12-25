@@ -1,3 +1,13 @@
+## [2026-12-25] Duet · The Fort: the market, built again (fort72)
+
+FD-24, first part. Joseph wants the market out by itself (24 Dec, 22:46 his time); the other eleven follow from `duet/fort-fd-24`.
+- **`js/market.js`** (new): five levels after Gemini's sheet GA-10, in Joseph's green and gold with a flame and a sword. Stalls under sagging cloth with cheeses, casks, baskets and pots, a balance on a post, a butter cross, a hall with a long room above, a stone cross with four spouts. **`js/frame.js`** (new): a kit for houses (walls with their timbers, jetties, roofs of straw, shingle, tile and slate, gables, open gateways) for the ones that follow.
+- **Kept**: the name, three by three, both floors of the look inside, and every place where people stand.
+- **Weight**, triangles at levels 1 to 5: close 6,353 to 14,000 (was 4,748 to 7,146), middle 1,755 to 4,013 (2,449 to 3,691), far 170 to 691 (528 to 704). A town of sixty buildings with all twelve new ones draws within one part in a hundred of the old one.
+- **Copper** in the shader (`glsl.js`) is red-brown and green now, not yellow; gold and iron as before.
+- **Cost**: stone and wood are measured from the models (`tools/fort/bills.mjs`): 30 stone and 70 wood for the first level instead of 185 and 355, 340 and 530 for the fifth instead of 320 and 290. Markets that stand keep their level and lose nothing.
+- **Tests**: `mythos-fort-market.test.mjs` (8, new) and a step of FORT-1: put down at its first and fifth level, opened up, and seen at night.
+
 ## [2026-12-25] Duet · The Fort: a grown town that holds up for four weeks, and hats off in the tubs (fort71)
 
 FD-22. The numbers of FD-10, 11, 12 and 16 were guesses; now they are weighed and tried.
