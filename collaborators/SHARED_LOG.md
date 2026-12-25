@@ -1,3 +1,16 @@
+## [2026-12-25] Duet · The Fort: oak, pine, ash and yew (fort68)
+
+FD-16. The rules are in one new file, `js/timber.js`; the trees stay in `js/woods.js` and the woodcutters in `js/fellers.js`. Timber stays the one count that everything is paid with, and beside it the town knows how much of it is of each kind. The rest is birch, poplar and willow, or nobody can tell any more.
+- **Better, never needed.** Ten beams out of oak are eleven, and so are ten planks out of pine. The smith puts ash handles on three tools for 3 timber more, and those last a fifth longer. A bow takes 5 yew if there is some, and hits 15 in a hundred harder; the best bows are handed out first. Without the right wood everything goes on as before.
+- **The woodcutters go for the kind that is short**, if one stands no more than 18 tiles farther off than the nearest tree, and only for a kind somebody in the town can use. Their card says what they look out for and how many of each stand in reach.
+- **What is burned, sold or built with** is the plain wood first, then oak and pine, then ash, and yew last.
+- **You can see it.** Ash has a light round crown on a thin grey trunk and turns yellow in autumn; yew is small and dark, with a red-brown trunk, and stays green. Each has its own trunk behind the oxen, its own logs on carts, shoulders and piles, and its own heartwood at the cut end.
+- **Old giants** are half as large again as any other oak, bees fly round the bee trees on warm days, and nobody fells either.
+- Mended on the way: carriers on the way to a workshop always had a log on the shoulder, whatever they carried; now it is the thing itself. Snow lay on the trees in little squares. The foot of a trunk looked like a pale stone.
+- An old save opens with none of its timber sorted.
+- **Tests**: `proofs/unit/mythos-fort-timber.test.mjs` (18), and FORT-1's step `timber`. `weeks.mjs` builds the rules in and says how much of each kind lies there at the end.
+- Not checked: a real phone. How much each kind should bring is a guess until FD-22 weighs the grown town.
+
 ## [2026-12-25] Duet · The Fort: rings and books (fort67)
 
 FD-12. Two workshops of three tiles by three, five levels each, drawn from new files (`js/goldsmith.js`, `js/scriptorium.js`) after Gemini's sheets GA-3. One new good, jewels; books were there already, from the traders. The rules are in `js/finery.js`, what goes in and out in `js/trades.js`.

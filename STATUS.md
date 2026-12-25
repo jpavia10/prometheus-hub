@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 25 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): four kinds of wood. Oak, pine, ash and yew look different standing, felled and stacked, and each is better for something; timber is still one count. Old giants and trees with bees in them are left alone. Unit-tested number by number, looked at in summer, autumn and winter on a stand-in page, and its step in the browser proof was tried there first. Not checked: a real phone. How much a kind should bring is a guess until the grown town is weighed (FD-22).
+
 > 25 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): a goldsmith and a scriptorium. Couples wear rings, traders buy jewels, a strongroom keeps half the gold from robbers, and people learn to read from books written in town. Unit-tested number by number, looked at in the game by day and at night on a stand-in page, and its step in the browser proof was tried there first. Not checked: a real phone. How much rings and reading should bring is a guess until the grown town is weighed (FD-22).
 
 > 25 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): a smokehouse, a dairy with goats, and a saltworks. Winter food that keeps, milk for the children, cheese, and salt without a mine. Unit-tested number by number, looked at in the game at every level by day and at night on a stand-in page, and its step in the browser proof was tried there first. Not checked: a real phone. How much of the winter's food should come from the smoke is a guess until the grown town is weighed (FD-22).
