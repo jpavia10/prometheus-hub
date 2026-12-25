@@ -14,7 +14,7 @@ const bell = (B, p, r, bone, c = BRASS) => { gild(B, () => { B.ball(p[0], p[1] -
 
 /* ---------- what they hold ---------- */
 /* the lamplighter's pole: ash, worn pale where his hands go, a hook to open the lantern and a little fire in an iron basket */
-const POLE = { up: .585, down: .525 };
+const POLE = { up: 1.40, down: .455 };
 const pole = (B, i) => { const g = grip(i), b = held(i), [x, y] = g, z1 = POLE.up; haft(B, g, b, -POLE.down, z1, .0088, 0x8a6a44, 8); wound(B, g, b, -.050, .050, .0098, 5, 0x6a4a2e); hoopOn(B, g, b, -POLE.down + .010, .0100, .022); hoopOn(B, g, b, z1 - .010, .0100, .030);
   metal(B, () => { /* the hook */ twig(B, [[x, y, z1 - .020], [x + .016, y, z1 + .004], [x + .036, y, z1 + .012], [x + .046, y, z1 - .004], [x + .040, y, z1 - .020]], [.0036, .0036, .0034, .0030, .0014], 5, 0x3c3e42, b, [0, 1, 0]); for (let k = 0; k < 5; k++) { const a = k / 5 * P * 2, s = Math.sin(a), c = Math.cos(a); twig(B, [[x + s * .006, y + c * .006, z1 - .002], [x + s * .019, y + c * .019, z1 + .018], [x + s * .021, y + c * .021, z1 + .042], [x + s * .024, y + c * .024, z1 + .050]], [.0024, .0024, .0022, .0014], 4, 0x3c3e42, b, [0, 0, 1]); } surf(B, 10, 1, (u, v) => { const a = u * P * 2; return [x + Math.sin(a) * .0212, y + Math.cos(a) * .0212, z1 + .030 + .006 * v]; }, 0x4a4c50, b, { loop: 1 }); });
   glow(B, () => { for (const [r, h, z, c, q] of [[.0150, .030, .034, 0xe0641c, 0], [.0105, .042, .046, 0xf29a34, .6], [.0062, .046, .056, 0xffd884, 1.1]]) surf(B, 7, 4, (u, v) => { const a = u * P * 2, k = Math.sin(P * clamp(.18 + v * .82, 0, 1)) ** .8; return [x + Math.sin(a) * r * k + .004 * v * v * Math.sin(q * 3), y + Math.cos(a) * r * k + .003 * v * v * Math.cos(q * 5), z1 + z - h * .5 + h * v]; }, c, b, { loop: 1, flip: 1 }); }); };

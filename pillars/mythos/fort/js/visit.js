@@ -1,5 +1,5 @@
 /* The cards of the three heroes and of the raiders' chief when he comes to ask (24 Dec 2026): who it is, what he is doing at this moment, and what he is good for. The rules are in companions.js and nemesis.js. */
-import { WHO, IDS, counsel } from "./companions.js"; import { U } from "./realm.js";
+import { WHO, IDS, counsel } from "./companions.js"; import { WHO as ENVOY } from "./envoys.js"; import { U } from "./realm.js";
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 export class Visit {
   /* o: { C, S, el, $, faces, act, closeX, toast, goTo, choose, setMode, wake } */
@@ -11,6 +11,11 @@ export class Visit {
     const { C, el, act, S } = this, R = C.R, m = this.man(id); if (!m) return false; if (m.asks) return this.offer(); this.choose(null); const c = this.$("#card"); this.on = id; const k = U[id], L = asked ? counsel(R) : [];
     const tell = id === "sebastian" ? asked ? L.length ? [el("div", { class: "counsel" }, ...L.map((q) => el("div", {}, el("p", {}, q.t), q.at ? act("Show me", () => { this.choose(null); this.goTo(q.at[0], q.at[1], Math.max(24, Math.min(S.cam.z, 46)), 1.2); }) : "")))] : [el("p", {}, "\u201cI have looked, and I found nothing to worry about. Go for a walk.\u201d")] : [el("p", {}, WHO.sebastian.is)] : [el("p", {}, id === "captain" ? k.say : WHO[id].is), ...(id === "sylade" && R.trio.trees ? [el("p", { class: "none" }, `${R.trio.trees.toLocaleString("en-US")} ${R.trio.trees === 1 ? "tree has" : "trees have"} come back since he came.`)] : [])];
     c.replaceChildren(el("div", { class: "r" }, this.faces.bust(C.T, U[id].body), el("div", {}, el("h3", {}, this.name(id)), el("p", { class: "doing", "data-who": id }, `${this.doing(id)}.`)), this.closeX(() => this.choose(null))), ...tell, el("div", { class: "meters" }, el("div", { class: "meter" + (m.hp < m.max * .5 ? " mid" : "") }, el("span", {}, "Strength"), el("i", {}, el("u", { style: `width:${Math.round(100 * m.hp / m.max)}%` })), el("b", {}, m.hp >= m.max * .9 ? "Whole" : m.hp < m.max * .42 ? "Badly hurt" : "Hurt"))), el("p", { class: "none" }, "He can be killed, and then he is gone for good."), el("div", { class: "acts" }, id === "sebastian" ? act(asked ? "Ask him again" : "Ask what the town lacks", () => this.open(id, true), "go") : "", act("Go to him", () => { this.choose(null); this.to(m, .02); }, id === "sebastian" ? "" : "go"), act("Send him", () => { this.choose(null); this.setMode("army"); C.pick([m.id]); this.toast("Tap where he should go."); }))); c.hidden = false; this.wake(1500); return true;
+  }
+  /* one of the five from the other towns: who it is, what he or she is doing, and what they have to say; asked again they say something else. see: go there first */
+  envoy(w, see = false, n = 0) {
+    const { C, el, act } = this, V = C.R.envoys, F = ENVOY[w], q = V && V.where(w); if (!q) return false; this.choose(null); this.on = null; this.env = w; const c = this.$("#card"), her = F.she ? "her" : "him"; if (see) this.to({ x: q.x, y: q.y }, innerWidth < 760 ? .19 : .02);
+    c.replaceChildren(el("div", { class: "r" }, this.faces.bust(C.T, w), el("div", {}, el("h3", {}, F.name), el("p", { class: "doing" }, `${F.trade} of ${F.of}`), el("p", { class: "doing", "data-env": w }, `${q.doing}.`)), this.closeX(() => this.choose(null))), el("p", {}, q.in ? F.is : `\u201c${V.says(w, n, q)}\u201d`), q.in || n ? "" : el("p", { class: "none" }, F.is), el("div", { class: "acts" }, q.in ? "" : act("Go on listening", () => this.envoy(w, false, n + 1), "go"), act(`Go to ${her}`, () => { this.choose(null); const p = V.where(w); if (p) this.to({ x: p.x, y: p.y }, .02); }))); c.hidden = false; this.wake(1500); return true;
   }
   /* to where he stands; high on the screen, so that a card doesn't lie over him */
   to(m, low = innerWidth < 760 ? .19 : 0) { const S = this.S, z = Math.max(S.cam.z, 96), d = innerHeight * low / z / S.sp; this.goTo((m.rx ?? m.x) - S.fwd[0] * d, (m.ry ?? m.y) - S.fwd[2] * d, z, 1.3); }
@@ -31,7 +36,7 @@ export class Visit {
   /* the stone under his finger */
   stoneAt(p) { const G = this.C.R.graves, S = this.S; if (!G || S.cam.z < 16) return null; let b = null, bd = clamp(S.cam.z * .16, 12, 26); for (const g of G.L) { const s = S.project(g.x, S.land.heightAt(g.x, g.y) + .06, g.y), d = Math.hypot(s[0] - p[0], s[1] - p[1]); if (d < bd) { bd = d; b = g; } } return b; }
   /* the line about what he is doing, kept true while the card is open */
-  frame() { if (!this.on) return; const d = document.querySelector("#card .doing[data-who]"); if (!d || !this.man(this.on) || this.$("#card").hidden) { this.on = null; return; } const t = `${this.doing(this.on)}.`; if (d.textContent !== t && this.$("#card h3").textContent === this.name(this.on)) d.textContent = t; }
+  frame() { if (this.env) { const d = document.querySelector("#card [data-env]"), q = d && !this.$("#card").hidden && d.dataset.env === this.env && this.C.R.envoys.where(this.env); if (!q) this.env = null; else if (d.textContent !== `${q.doing}.`) d.textContent = `${q.doing}.`; } if (!this.on) return; const d = document.querySelector("#card .doing[data-who]"); if (!d || !this.man(this.on) || this.$("#card").hidden) { this.on = null; return; } const t = `${this.doing(this.on)}.`; if (d.textContent !== t && this.$("#card h3").textContent === this.name(this.on)) d.textContent = t; }
   /* what happens to them is said once */
   heard(e) {
     const { C, toast } = this, see = (m, id) => () => { this.to(m); setTimeout(() => this.open(id), 1500); };
