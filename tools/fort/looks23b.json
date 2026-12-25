@@ -3,7 +3,7 @@
   "id": "fort-anew",
   "path": "tools/fort/look.html?do=anew",
   "wait": "body.done",
-  "settle": 16000,
+  "settle": 20000,
   "title": "fort-anew",
   "steps": []
  },
@@ -11,7 +11,7 @@
   "id": "fort-stores",
   "path": "tools/fort/look.html?do=stores",
   "wait": "body.done",
-  "settle": 16000,
+  "settle": 20000,
   "title": "fort-stores",
   "steps": []
  },
@@ -19,40 +19,24 @@
   "id": "fort-works",
   "path": "tools/fort/look.html?do=works",
   "wait": "body.done",
-  "settle": 16000,
+  "settle": 20000,
   "title": "fort-works",
   "steps": []
  },
  {
-  "id": "fort-find",
-  "path": "tools/fort/look.html?do=find&word=bla",
+  "id": "fort-map",
+  "path": "tools/fort/look.html?do=map",
   "wait": "body.done",
-  "settle": 16000,
-  "title": "fort-find",
+  "settle": 20000,
+  "title": "fort-map",
   "steps": []
  },
  {
-  "id": "fort-card",
-  "path": "tools/fort/look.html?do=card&piece=tavern",
+  "id": "fort-line",
+  "path": "tools/fort/look.html?do=line",
   "wait": "body.done",
-  "settle": 16000,
-  "title": "fort-card",
-  "steps": []
- },
- {
-  "id": "fort-tools",
-  "path": "tools/fort/look.html?do=tools",
-  "wait": "body.done",
-  "settle": 16000,
-  "title": "fort-tools",
-  "steps": []
- },
- {
-  "id": "fort-low",
-  "path": "tools/fort/look.html?do=low",
-  "wait": "body.done",
-  "settle": 16000,
-  "title": "fort-low",
+  "settle": 20000,
+  "title": "fort-line",
   "steps": []
  }
 ]
