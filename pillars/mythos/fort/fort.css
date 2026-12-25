@@ -234,3 +234,5 @@ body:is([data-show],[data-stroll],[data-plan]) #way{visibility:hidden!important}
 /* the round buttons say what they do: beside them while the column is open on a phone, and beside the one under the mouse */
 #side .ib{position:relative}#side .ib::after{content:attr(data-n);position:absolute;right:calc(100% + 6px);top:50%;transform:translateY(-50%);padding:5px 10px 6px;border-radius:8px;background:#1b140df0;color:var(--paper);font-size:14px;line-height:1.2;white-space:nowrap;display:none}
 @media(max-width:759px){#side[data-open] .ib::after{display:block}}@media(hover:hover) and (min-width:760px){#side .ib:is(:hover,:focus-visible)::after{display:block}}
+/* somebody's own face on their card, and beside each of their kin */
+#card .r>canvas.mp{width:78px;height:91px;margin:-4px 0 -4px -4px;border-radius:12px;background:radial-gradient(circle at 50% 35%,#ffffff1f,#ffffff08)}#card .chip canvas.mp{width:36px;height:42px;margin:0;border-radius:9px;background:#ffffff12}

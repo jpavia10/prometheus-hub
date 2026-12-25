@@ -29,7 +29,8 @@ export class Faces {
     return this.el("span", { class: "bill" + (o.plus ? " plus" : "") + (L.length > 4 ? " many" : "") + (o.names ? " named" : ""), role: "img", "aria-label": L.map((g) => `${n(g)} ${CALL[g]}`).join(", ") + (W.length > 1 ? `: ${all} wood in all` : "") }, ...K);
   }
   /* one of his soldiers. T: the army's drawing (army.js), which knows how he is dressed */
-  bust(T, u) { return this.ask(this.el("canvas", { width: 96, height: 112, class: "mp", "aria-hidden": "true" }), "bust:" + u, () => T.bust(u)); }
+  /* cloth: the colour he wears, for one of the townspeople */
+  bust(T, u, cloth) { return this.ask(this.el("canvas", { width: 96, height: 112, class: "mp", "aria-hidden": "true" }), "bust:" + u + (cloth ? ":" + cloth.map((v) => Math.round(v * 99)).join() : ""), () => T.bust(u, 96, 112, { cloth, .../* he looks over his shoulder; the picture is taken from where he looks */ (u === "lord" ? { turn: .62, wide: .115 } : {}) })); }
   man(T, u) { return this.ask(this.el("canvas", { width: 88, height: 104, class: "mp", "aria-hidden": "true" }), "man:" + u, () => T.portrait(u, 88, 104)); }
   /* his house in one of the shapes. It takes a moment to build, so they come one after another and the card never waits for them */
   shape(type, level, face, plan) { return this.ask(this.el("canvas", { width: 152, height: 136, class: "hp", "aria-hidden": "true" }), [type, level, face, plan].join(":"), () => this.S.photo(type, level, face, 152, 136, planFoot(plan, 0, 0, face))); }
