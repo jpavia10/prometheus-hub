@@ -149,10 +149,11 @@ export class Menu {
     const g = next ? groupOf(next) : ""; for (const b of this.cats.children) if (b.classList.contains("goal") !== (b.dataset.c === g)) b.classList.toggle("goal", b.dataset.c === g); this.poor();
   }
   poor() { const R = this.realm(); for (const e of this.cost.querySelectorAll(".g")) { const r = WOOD.includes(e.dataset.g) ? "wood" : e.dataset.g; e.classList.toggle("short", !R.free && (this.owes || {})[r] > R.res[r]); } }
-  /* the piece in his hand: its name, what it is for, and what it takes. word: something else to say just now. how: the ground it takes, or how it is drawn. goods: its price; ghost: it is shown on the land before it is built */
-  tell(t, { word: say, how, goods, ghost }) {
-    const { el } = this, R = this.realm(); this.hint.replaceChildren(el("b", {}, TYPES[t].label), " ", el("small", {}, how || ""), el("span", { class: say ? "news" : null }, say || forWhat(t))); this.put1.hidden = !ghost; this.put1.setAttribute("aria-label", `Place it: show the ${TYPES[t].label.toLowerCase()} on open ground`); this.owes = goods ? asCost(goods) : null;
-    const wood = ghost && goods ? woodSay(goods) : "", each = !ghost && (TYPES[t].paint || TYPES[t].link) && t !== "gate" && t !== "tower" ? " a tile" : ""; this.cost.classList.toggle("side", !ghost); this.cost.replaceChildren(...(R.free ? [] : !goods ? [el("p", {}, "Free")] : [this.faces.bill(ghost ? goods : this.owes, { names: (g) => CALL[g] + each, apart: 1 }), wood ? el("p", {}, wood) : null].filter(Boolean))); this.poor();
+  /* the piece in his hand: its name, what it is for, and what it takes. word: something else to say just now. how: the ground it takes, or how it is drawn. goods: its price; ghost: it is shown on the land before it is built.
+     sum: he is drawing a line or a field, and goods is the price of that many pieces together. undo: takes the last stroke back */
+  tell(t, { word: say, how, goods, ghost, sum, undo }) {
+    const { el } = this, R = this.realm(); this.hint.replaceChildren(el("b", {}, TYPES[t].label), " ", el("small", {}, how || ""), el("span", { class: say ? "news" : null }, say || forWhat(t)), undo ? el("button", { type: "button", class: "undo", onclick: undo }, "Undo") : ""); this.put1.hidden = !ghost; this.put1.setAttribute("aria-label", `Place it: show the ${TYPES[t].label.toLowerCase()} on open ground`); this.owes = goods ? asCost(goods) : null;
+    const wood = ghost && goods ? woodSay(goods) : "", each = !sum && !ghost && (TYPES[t].paint || TYPES[t].link) && t !== "gate" && t !== "tower" ? " a tile" : ""; this.cost.classList.toggle("side", !ghost); this.cost.replaceChildren(...(R.free ? [] : !goods ? [el("p", {}, "Free")] : [this.faces.bill(ghost ? goods : this.owes, { names: (g) => CALL[g] + each, apart: 1 }), wood ? el("p", {}, wood) : null, sum ? el("p", {}, sum > 1 ? `for all ${sum} together` : "for this one") : null].filter(Boolean))); this.poor();
   }
   /* ---- the search ---- */
   async look(on, quiet) {
