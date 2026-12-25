@@ -5,7 +5,7 @@
      - everything else is a line above whatever is open at the bottom. One after the other, the same one not twice in a minute, and small news makes way for greater (Queue, Voice)
      - raiders out of sight: a mark that keeps clear of all of it (markAt)
    The first half knows nothing of the page and is for the tests. */
-import { TYPES } from "./pieces.js"; import { toward } from "./lair.js"; import { say, Cap, many } from "./foreman.js";
+import { TYPES } from "./pieces.js"; import { toward } from "./lair.js"; import { say, Cap, many } from "./foreman.js"; import { FIVE, holds } from "./account.js";
 const hyp = Math.hypot, clamp = (v, a, b) => v < a ? a : v > b ? b : v, big = (n) => Math.round(n).toLocaleString("en-US");
 /* so many seconds away, in words that don't change with every second */
 export const off = (s) => (s < 25 ? "almost here" : s < 50 ? "less than a minute off" : s < 90 ? "about a minute off" : `about ${say(Math.round(s / 60))} minutes off`);
@@ -124,8 +124,10 @@ export class Strip {
     const t = performance.now(); if (!now && t - (this.t || 0) < 240) return; this.t = t; if (this.live) this.live(); if (this.quiet) { this.voice.tick(); this.voice.perch(); return; } const { show: w, more } = this.W.look(this.C.R, t), b = this.box, d = over(), body = document.body;
     if (b.parentNode !== (d || body)) { if (!d) this.$("#stores").after(b); else if (d.querySelector(":scope>header")) d.querySelector(":scope>header").after(b); else d.append(b); }
     if (w) { if (b.dataset.k !== w.k) b.dataset.k = w.k; if (b.dataset.tone !== w.tone) b.dataset.tone = w.tone; if (this.pic !== w.icon) { this.pic = w.icon; this.sign.innerHTML = svg(ICONS[w.icon]); } if (this.text.textContent !== w.text) this.text.textContent = w.text; const g = w.act ? w.act[0] : "", m = more ? `and ${more} more` : ""; if (this.go.textContent !== g) this.go.textContent = g; this.go.hidden = !g; if (this.more.textContent !== m) { this.more.textContent = m; this.more.setAttribute("aria-label", more ? `${Cap(say(more))} more ${more === 1 ? "warning" : "warnings"}. Show the next` : ""); } this.more.hidden = !m; }
-    if (w && (!this.shown || w.id !== this.shown.id) && !w.end && navigator.vibrate) navigator.vibrate(w.rank > 70 ? [30, 60, 30] : 14); this.shown = w; if (b.hidden === !!w) b.hidden = !w; const k = w ? w.k : ""; if ((body.dataset.warn || "") !== k) k ? body.dataset.warn = k : delete body.dataset.warn; this.room(); this.voice.tick(); this.voice.perch();
+    if (w && (!this.shown || w.id !== this.shown.id) && !w.end && navigator.vibrate) navigator.vibrate(w.rank > 70 ? [30, 60, 30] : 14); this.shown = w; if (b.hidden === !!w) b.hidden = !w; const k = w ? w.k : ""; if ((body.dataset.warn || "") !== k) k ? body.dataset.warn = k : delete body.dataset.warn; this.room(); this.brim(); this.voice.tick(); this.voice.perch();
   }
+  /* a store that has just become full is said once, with what would hold more. Not again before it has been well under it */
+  brim() { const R = this.C.R, was = this.full = this.full || {}; if (R.free || !R.any) return; for (const r of FIVE) { const on = R.res[r] >= R.cap[r] * .999; if (on && was[r] === false) this.voice.tell("full", () => this.voice.say(`Your ${r === "gold" ? "treasury" : r + " store"} is full. ${holds(R, r)}`, 4200, "Your stores", () => this.C.ledger())); if (on || was[r] === undefined) was[r] = on; else if (R.res[r] < R.cap[r] * .9) was[r] = false; } }
   /* how far down the strip reaches: a tall card stops under it. And when a card is so tall that it reaches the line of pills, they step aside */
   room() { const body = document.body, r = this.shown && !over() ? this.box.getBoundingClientRect() : null, v = r && r.height ? Math.round(r.bottom + 8) + "px" : ""; if (this.v !== v) { this.v = v; v ? body.style.setProperty("--warned", v) : body.style.removeProperty("--warned"); } const c = this.$("#card"), p = this.pills.getBoundingClientRect(), q = !c.hidden && c.getBoundingClientRect(), tall = !!q && q.height > 0 && p.height > 0 && hits(q, p.left, p.top, p.right, p.bottom - 1); if (tall !== !!body.dataset.tall) tall ? body.dataset.tall = "1" : delete body.dataset.tall; }
 }
