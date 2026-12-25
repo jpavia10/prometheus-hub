@@ -63,7 +63,7 @@ export class Glow {
   draw(T, R) {
     const S = this.S, A = R && R.arts; this.rib.n = this.mote.n = 0; this.lights = []; for (const p of this.lies.values()) p.used = 0; if (A && S.cam.z > 7) { this.z = .262 * clamp(36 / S.cam.z, 1, 1.4); for (const c of A.casts) { if (c.x < S.cam.x - 60 || c.x > S.cam.x + 60) continue; const m = R.by(c.by); if (this[c.art]) this[c.art](c, m, R, T); } this.mending(R, T); for (const m of R.men) if (m.u === "lamp" && m.hp > 0 && !m.inn && m.rx !== undefined) this.lantern(m, A); }
     if (R && R.spells) { quicken(this, R); if (R.spells.sky) tempest(this, R); }
-    if (R && R.trio && S.cam.z > 7) heroglow(this, R, T); if (R && R.fires && S.cam.z > 5) blaze(this, R);
+    if (R && R.trio && S.cam.z > 7) heroglow(this, R, T); if (R && R.fires && S.cam.z > 5) blaze(this, R); if (T && T.envoys && S.cam.z > 10) T.envoys.shine(this);
     for (const [k, p] of this.lies) if (!p.used) { p.m.visible = false; p.for = 0; this.lies.delete(k); }
     for (const b of [this.rib, this.mote]) { b.m.visible = b.n > 0; if (b.n) { b.g.instanceCount = b.n; for (const a of b.d) { a.clearUpdateRanges(); a.addUpdateRange(0, b.n * 4); a.needsUpdate = true; } } }
     const U = S.U, n = Math.min(4, this.lights.length); U.uSpellN.value = n; if (n) { this.lights.sort((a, b) => b[5] * b[3] - a[5] * a[3]); for (let i = 0; i < n; i++) { const [x, y, z, r, c, k] = this.lights[i]; U.uSpell.value[i].set(x, y, z, r); U.uSpellC.value[i].set(c[0] * k, c[1] * k, c[2] * k); } }
