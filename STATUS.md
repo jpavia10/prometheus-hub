@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 25 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): a smokehouse, a dairy with goats, and a saltworks. Winter food that keeps, milk for the children, cheese, and salt without a mine. Unit-tested number by number, looked at in the game at every level by day and at night on a stand-in page, and its step in the browser proof was tried there first. Not checked: a real phone. How much of the winter's food should come from the smoke is a guess until the grown town is weighed (FD-22).
+
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): a bathhouse with a fire and real guests, a graveyard with a stone for each of his dead, a falconry and kennels. Unit-tested number by number, looked at in the game at every level on a stand-in page, and its step in the browser proof was tried there first. Not checked: a real phone. How much a bath, a hawk and a hound should bring is a guess until the grown town is weighed (FD-22).
 
 > 24 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): faster again, above all from far off, when a building is finished, and when the game opens. Compared picture by picture with the version before it, unit-tested, and its step in the browser proof was tried on a stand-in page first. The gain was measured on a computer without a graphics card only. Not checked: a real phone, turning the view, and rain.

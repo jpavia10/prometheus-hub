@@ -1,3 +1,17 @@
+## [2026-12-25] Duet · The Fort: smoke, cheese and salt (fort66)
+
+FD-11. Three workshops of three tiles by three, five levels each, drawn from new files (`js/smokehouse.js`, `js/dairy.js`, `js/saltworks.js`) after Gemini's sheets GA-2. Three new goods: smoked fish and meat, milk, cheese. Their rules are in `js/cellars.js`, what goes in and out in `js/trades.js`.
+- **The smokehouse** takes 14 fish or meat (fish, venison, ham, mutton), 2 salt and 4 firewood and gives 12 smoked; without salt 9. One smoked piece feeds as many as one and a half fresh ones. It takes nothing while the granary holds less than six minutes of eating, and stops when enough hangs there.
+- **In the cold a quarter of what the town eats comes out of the smoke**, so the granary lasts longer. When the granary is empty, smoked food is eaten first and cheese after it, and only then is anybody hungry.
+- **The dairy** keeps two to four goats of its own (a little grain, a little milk). Once there is a dairy the pastures give milk too, carried on a yoke with two pails. Every child drinks some. What stands turns sour, so the rest becomes cheese: 5 from 10 milk, 6 with a little salt. Cheese is on every table all year and counts as one more kind of food.
+- **The saltworks** boils salt from brine: 8 firewood, or 3 coal, for 8 or 9 salt. Before this only a mine of level 5 reached any.
+- What the pastures put on the table is called mutton now, because cheese is made at the dairy. Old saves keep the cheese they have until it is eaten.
+- Mended on the way: the goal for the glassworks had the same name as the candlemaker's, so tapping it offered a candlemaker. And the falconry's feathers never came in; that mend went into FD-10 with a test. Also in FD-10: the court's test about the camp's family failed on every day but 24 December, because the answer was written down by the real clock and not by the court's own (`js/court.js`).
+- The picture of the goods (`art/goods.webp`) was drawn afresh with the three new ones, all 69. `tools/fort/goods_sheet.py` needs playwright, which Duet doesn't have, so the same drawing code ran on a stand-in page.
+- Three new things to do in Next: hang forty smoked fish and hams, give the children milk, put salt on every table.
+- **Tests**: `proofs/unit/mythos-fort-cellars.test.mjs` (15), the three in the workshops' own nine, and FORT-1's step `keeps`.
+- Not checked: a real phone. The shares above are guesses until FD-22 weighs the grown town.
+
 ## [2026-12-24] Duet · The Fort: hot water, a graveyard, hawks and hounds (fort65)
 
 FD-10. Four places of three tiles by three, each with five levels, workers, and things they carry. All of it is drawn from new files (`js/bathhouse.js`, `js/graveyard.js`, `js/falconry.js`, `js/kennels.js`); the old bathhouse is gone from `js/big.js`.

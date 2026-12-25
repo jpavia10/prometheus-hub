@@ -119,7 +119,7 @@ export const GOALS = [
   { id: "clean", say: "Heat a bathhouse, and let half your people bathe", ok: (h, R) => h.bathhouse && (!R.baths || R.baths.clean >= .5), gift: c(60, 40, 40, 0, 80) },
   { id: "hunt", say: "Build a hunter's lodge, kennels and a falconry", ok: (h) => h.hunter && h.kennels && h.falconry, gift: c(60, 20, 120, 10, 80) },
   { id: "rest", say: "Give your dead a graveyard", ok: (h) => h.graveyard, gift: c(40, 80, 40, 0, 60) },
-  { id: "store", say: "Build a smokehouse, and hang forty smoked fish and hams for a bad day", n: 40, count: (h, R) => (!h.smokehouse ? 0 : R.res ? Math.floor(R.res.smoked || 0) : 40), gift: c(60, 40, 80, 0, 80) },
+  { id: "smoke", say: "Build a smokehouse, and hang forty smoked fish and hams for a bad day", n: 40, count: (h, R) => (!h.smokehouse ? 0 : R.res ? Math.floor(R.res.smoked || 0) : 40), gift: c(60, 40, 80, 0, 80) },
   { id: "cheese", say: "Build a dairy, and give your children milk", ok: (h, R) => h.dairy && (!R.cellars || R.cellars.milky > .5), gift: c(60, 40, 80, 0, 80) },
   { id: "salt", say: "Build a saltworks, and put salt on every table", ok: (h, R) => h.saltworks && (!R.comforts || R.comforts.salty > .5), gift: c(60, 60, 40, 10, 100) }
 ];
