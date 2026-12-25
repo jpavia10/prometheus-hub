@@ -18,7 +18,7 @@ async function look() {
   const raid = async () => { R.peace = false; R.raid = { ...R.raid, n: 5, at: R.t + .2, said: 1 }; run(4); home(30); await wait(1200); draw(2); };
   const pick = (kind) => towns.middle.find((o) => o[0] === kind);
   const D = {
-    async town() { await lay("middle"); home(); },
+    async town() { await lay("middle"); home(+(q.get("z") || 34)); },
     async empty() { home(40); },
     async raid() { await lay("middle"); await raid(); },
     async raidcard() { await lay("middle"); await raid(); const b = pick("barracks"); F.choose({ x: b[1], y: b[2] }); await wait(300); draw(2); },
@@ -39,7 +39,9 @@ async function look() {
     async tools() { await lay("middle"); home(); const m = $("#more"); if (m && W().getComputedStyle(m).display !== "none") m.click(); await wait(400); draw(2); },
     async lord() { await lay("small"); F.goTo(R.hero.x, R.hero.y, 90); draw(3); F.lord(); await wait(600); draw(2); },
     async villager() { await lay("middle"); run(3); home(60); const p = R.people.L[+(q.get("n") || 6)]; if (C.folk.open) C.folk.open(p.id); await wait(600); draw(2); },
-    async line() { await lay("small"); home(); $('[data-m="build"]').click(); F.pick("wall"); await wait(300); draw(2); },
+    async map() { await lay("middle"); home(); $("#mapwrap").click(); await wait(1500); },
+    async lost() { await lay("middle"); home(); $("#mapwrap").click(); await wait(1200); $("#sheet").close(); F.goTo(2760, 2440, 34); draw(3); await wait(300); draw(2); },
+    async line() { await lay("small"); home(); $('[data-m="build"]').click(); F.pick("wall"); await wait(300); draw(2); const cv = $("#view"), P = (X, Y) => S.project(X, F.W.land.heightAt(X, Y), Y), ev = (t, p) => cv.dispatchEvent(new (W().PointerEvent)(t, { bubbles: true, clientX: p[0], clientY: p[1], pointerId: 1, pointerType: "touch", button: 0, buttons: 1, isPrimary: true })), a = [2500, 2516], b = [2511, 2516]; try { cv.setPointerCapture = () => {}; } catch (e) { log(e.message); } ev("pointerdown", P(...a)); for (let i = 1; i <= 10; i++) ev("pointermove", P(a[0] + (b[0] - a[0]) * i / 10, a[1])); ev("pointerup", P(...b)); await wait(300); draw(2); },
   };
   await D[what](); if (q.get("wait")) await wait(+q.get("wait")); draw(1, .1);
 }
