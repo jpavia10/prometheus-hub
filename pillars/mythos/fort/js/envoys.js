@@ -3,8 +3,8 @@
    Rook is the fool of Grok's town, which is an empty field, so he is most of its people as well.
    Where each of them is comes from the clock and from what really stands in their town, so it is the same whoever looks, and goes on while he is away. When their town sends its goods they walk beside the first cart,
    stay for part of an hour in his own town, and walk home. envoyfolk.js: what they look like. envoycamp.js: what two of them live in. visit.js: their card. */
-/* !!! They are new faces: Joseph sees them first. This one line lets them in when he has said yes. !!! */
-export let NEW_FACES = false; export const letIn = (v) => { NEW_FACES = v; };
+/* Joseph has seen their faces. 24 Dec 2026: "YES to all five." This one line lets them in; with false nothing of them is drawn and every lamp burns as it did before them. */
+export let NEW_FACES = true; export const letIn = (v) => { NEW_FACES = v; };
 import { NAMES, IDX, PLOT } from "./land.js"; import { along } from "./routes.js"; import { placeOf } from "./caravan.js"; import { PACE, UNLOAD } from "./journeys.js";
 const PI = Math.PI, hyp = Math.hypot, clamp = (v, a, b) => (v < a ? a : v > b ? b : v), h1 = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); }, KEY = (x, y) => y * 5000 + x;
 /* how long they stay at Joseph's, seconds; between which hours the lamps are lit and put out, and how much faster he is at putting out; how long he takes at a lamp, and when in that time it catches; how far from the heart of the town he goes. PACK: how long before the carts leave they go indoors to get ready, and as long do they rest when they are back, seconds */
