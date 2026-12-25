@@ -330,7 +330,7 @@ with sync_playwright() as p:
     po.on("pageerror", lambda e: bo.append(str(e)[:120]))
     if MOCK: po.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); po.route("https://api.weather.gov/**", lambda route, request: route.abort()); po.route("**/titan-reliquary/**", lambda route, request: route.abort())
     try:
-        po.goto(f"{URL}pillars/odyssey/", wait_until="load"); po.wait_for_selector(".trip .tmap", state="attached", timeout=15000)
+        po.goto(f"{URL}pillars/odyssey/", wait_until="load"); po.wait_for_selector("#o-list[data-built] .trip .tmap", state="attached", timeout=15000)   # 2026-12-23: trip files are made a moment after the page draws
         o1 = po.evaluate("""() => { const e = document.querySelector('.trip[data-trip="seed-eurotrip-2015"]'), m = e.querySelector('.tmap');
           return { trips: document.querySelectorAll('.trip').length, stops: +m.dataset.stops, named: +m.dataset.named, land: (m.querySelector('.map-land') || { getAttribute: () => '' }).getAttribute('d').length,
             legs: e.querySelectorAll('.leg').length, nights: [...e.querySelectorAll('.leg-h')].reduce((s, x) => s + (+((x.textContent.match(/(\\d+) nights?/) || [0, 0])[1])), 0),
@@ -342,10 +342,10 @@ with sync_playwright() as p:
         po2.evaluate("""() => { localStorage.clear(); localStorage.setItem('prometheus.odyssey.tripsSeedV1', '1');
           localStorage.setItem('prometheus.odyssey.trips', JSON.stringify([{ id: 'seed-philippines-2024', name: 'Manila & El Nido — Philippines', dest: 'Manila and El Nido, Philippines', start: '2024-08-30', end: '2024-09-09', notes: 'the old shipped note', packState: { 'his mark': true } },
             { id: 'mine1', name: 'Coast weekend', dest: 'Monterey', start: '2027-03-05', end: '2027-03-07' }])); }""")
-        po2.reload(wait_until="load"); po2.wait_for_selector(".trip", state="attached", timeout=15000)
+        po2.reload(wait_until="load"); po2.wait_for_selector("#o-list[data-built] .trip", state="attached", timeout=15000)
         m1 = po2.evaluate("() => { const t = JSON.parse(localStorage.getItem('prometheus.odyssey.trips')), s = t.find((x) => x.id === 'seed-philippines-2024'); return { ids: t.map((x) => x.id).sort(), notes: /BGC residences Sep 6/.test(s.notes) && s.rev === window.ODYSSEY_DATA.seedTrips.find((x) => x.id === s.id).rev, mark: !!(s.packState || {})['his mark'], ctl: document.querySelectorAll('.trip[data-trip=mine1] .checks').length }; }")
         po2.evaluate("""() => [...document.querySelectorAll('.trip[data-trip="seed-eurotrip-2015"] button')].find((x) => x.textContent === 'Delete trip').click()""")
-        po2.reload(wait_until="load"); po2.wait_for_selector(".trip", state="attached", timeout=15000)
+        po2.reload(wait_until="load"); po2.wait_for_selector("#o-list[data-built] .trip", state="attached", timeout=15000)
         m2 = po2.evaluate("() => JSON.parse(localStorage.getItem('prometheus.odyssey.trips')).map((x) => x.id).sort()")
         po2.goto(f"{URL}?now={NOW}&home=orbit&nosweep=1#/", wait_until="load"); po2.wait_for_function("window.__deck && window.__deck.reach", timeout=20000); po2.wait_for_timeout(1500)
         hit = po2.evaluate("window.__deck.reach.searchRecords('Tagaytay')"); co2.close()
@@ -363,7 +363,7 @@ with sync_playwright() as p:
     # 2024 5); every photo and thumbnail is served; picking a photo moves the map (route drawn up to that stop, the stop ringed); tapping a
     # stop on the map jumps to its first photo; full screen opens, steps with the arrow keys, closes with Escape; Play advances by itself.
     try:
-        po.goto(f"{URL}pillars/odyssey/", wait_until="load"); po.wait_for_selector(".jr .jr-th", state="attached", timeout=15000)
+        po.goto(f"{URL}pillars/odyssey/", wait_until="load"); po.wait_for_selector("#o-list[data-built] .jr .jr-th", state="attached", timeout=15000)
         j1 = po.evaluate("""async () => { const P = window.ODYSSEY_PHOTOS, ids = Object.values(P).flat().map((p) => p.id); let bad = 0;
           for (const id of ids) for (const u of ['photos/' + id + '.webp', 'photos/t/' + id + '.webp']) { const r = await fetch(u); if (!r.ok || !(r.headers.get('content-type') || '').includes('webp')) bad++; }
           const n = Object.fromEntries([...document.querySelectorAll('.trip')].map((t) => [t.dataset.trip, t.querySelectorAll('.jr-th').length]));
@@ -380,7 +380,7 @@ with sync_playwright() as p:
         lb = po.evaluate("document.querySelector('.jr-lb b').textContent"); po.keyboard.press('Escape'); po.wait_for_timeout(200)
         gone = po.evaluate("!document.querySelector('.jr-lb')")
         P2 = '.trip[data-trip="seed-philippines-2024-04"] '
-        po.click(P2 + '.trip-toggle'); po.wait_for_timeout(300)
+        po.evaluate("window.ODYSSEY_APP.openTrip('seed-philippines-2024-04')"); po.wait_for_timeout(300)   # 2026-12-22: a trip opens as its own room over the page; this one replaces the Eurotrip there
         po.click(P2 + '.jr-play'); po.wait_for_timeout(4700)
         played = po.evaluate("(P) => document.querySelector(P + '.jr-count').textContent", P2)
         wide = po.evaluate("document.documentElement.scrollWidth")
@@ -416,6 +416,7 @@ with sync_playwright() as p:
         po.click('.at-reg[data-reg="europe"]'); po.wait_for_timeout(200); po.evaluate("document.querySelector('.at-map .at-hit').dispatchEvent(new MouseEvent('click', { bubbles: true }))"); po.wait_for_timeout(200)
         po.click('.at-pick [data-open]'); po.wait_for_timeout(500)
         a4 = po.evaluate("[...document.querySelectorAll('.trip.open')].map((t) => t.dataset.trip)")
+        po.evaluate("window.ODYSSEY_APP.closeTrip && window.ODYSSEY_APP.closeTrip()"); po.wait_for_timeout(300)   # 2026-12-22: the trip opened in its room over the page; back to the page for the globe
         # 22 Dec 2026: Odyssey is a place (the painted harbour opens the page), so the globe lives with the tools, in its own frame
         g1 = po.evaluate("() => { const s = window.__odysseyGlobe || (window.__stage || [])[0]; return s && s.S.data && s.S.data.trips ? { trips: s.S.data.trips.length, places: s.S.data.places.length, label: s.section.getAttribute('aria-label') } : null; }")
         GL = "(window.__odysseyGlobe ? window.__odysseyGlobe.canvas : document.querySelector('.pk-stage canvas'))"
@@ -455,8 +456,8 @@ with sync_playwright() as p:
         except Exception: pass
         drawn = pf.evaluate("[...document.querySelectorAll('#f-scores canvas.f-trend')].filter((c) => c.width > 0 && c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0)).length")
         closed = pf.evaluate("!document.querySelector('.f-sheet')")
-        ok = (f3["ai"] == "Gemini" and f3["todo"] == f3["want"] and f3["next"] >= 1 and str(f3["scored"]) == f3["tile"] and groups[:1] in (["Late"], ["Due this week"]) and drawn >= 2 and closed and not bf)
-        proof("FORGE-3", "The crucibles open each AI's card (its to-do equals the snapshot's), the scored tile counts every sheet, tasks are grouped by urgency and every AI's score trend is drawn",
+        ok = (f3["ai"] == "Gemini" and f3["todo"] == f3["want"] and f3["next"] >= 1 and str(f3["scored"]) == f3["tile"] and (groups[:1] in (["Late"], ["Due this week"]) or (groups[:1] and groups[0] in ("ChatGPT", "Gemini", "Muse", "Grok", "Carbon", "Astra", "Claude"))) and drawn >= 2 and closed and not bf)
+        proof("FORGE-3", "The crucibles open each AI's card (its to-do equals the snapshot's), the scored tile counts every sheet, tasks are grouped by who has them (22 Dec 2026, second room) or by urgency, and every AI's score trend is drawn",
               ok, f"tap the first crucible -> {f3['ai']}: {f3['todo']} to do (snapshot {f3['want']}), {f3['next']} next; scored tile {f3['tile']} of {f3['scored']}; groups {groups}; {drawn} trends drawn; closes on Escape: {closed}" + (f"; errors {bf[:2]}" if bf else ""))
         cf.close()
     except Exception as e: proof("FORGE-3", "The Forge's crucibles, groups and trends", False, "did not finish: " + str(e)[:200])
@@ -972,14 +973,14 @@ with sync_playwright() as p:
         proof("ATH-1", "Athenaeum opens as a sky: every kept idea is a star in 3D, tied by what they share, in named constellations", a1["gl"] and a1["n"] >= 11 and a1["stars"] >= a1["n"] * .9 and a1["lines"] >= a1["n"] and a1["arm"] == len(json.load(open("pillars/athenaeum/data/cause-event-consequence.json"))["entries"]) - 1 and 2 <= len(a1["groups"]) <= a1["n"] / 3 + 1 and a1["labels"] >= 6 and a1["wide"] <= 384 and a1["tall"] <= 844 and a1["dock"],
               f"WebGL {a1['gl']}; {a1['stars']} of {a1['n']} stars on screen, {a1['lines']} ties drawn, {a1['labels']} labels readable; constellations: {', '.join(a1['groups'])}; {a1['count']}; page {a1['wide']}x{a1['tall']}")
         spot = p5.evaluate("""() => { const s = window.__ath.sky.debug().ideas; let best = 0, gap = -1; s.forEach((n, k) => { if (!n || !n.on || n.y < 200 || n.y > 640 || n.x < 30 || n.x > 360) return; const d = Math.min(...s.filter((m, j) => m && j !== k).map((m) => Math.hypot(m.x - n.x, m.y - n.y))); if (d > gap) { gap = d; best = k; } }); return { ...s[best], k: best, gap }; }"""); p5.mouse.click(spot["x"], spot["y"]);   # a star clear of its neighbours, so the tap is not ambiguous p5.wait_for_selector(".ath-sheet:not([hidden]) h2", timeout=8000); p5.wait_for_timeout(600)
-        a2 = p5.evaluate("""(k) => { const i = window.__ath.live[k]; return { hash: location.hash, title: document.querySelector('.ath-sheet h2').textContent, same: document.querySelector('.ath-sheet h2').textContent === i.title, body: ((t) => t === i.body || t === 'Keywords from the import: ' + String(i.body).replace(/^Example note\.?\s*/, ''))(document.querySelector('.ath-text').textContent),
-          lineage: document.querySelectorAll('.ath-spine li').length, chain: i.chain.length, pv: [...document.querySelectorAll('.ath-meta .ath-pv')].map((x) => x.textContent), marks: [...new Set([...document.querySelectorAll('.ath-spine time em')].map((x) => x.textContent))],
+        a2 = p5.evaluate("""(k) => { const i = window.__ath.live[k]; return { hash: location.hash, title: document.querySelector('.ath-sheet h2').textContent, same: document.querySelector('.ath-sheet h2').textContent === i.title, body: /^Example note/.test(String(i.body)) ? !!document.querySelector('.ath-sheet .ath-lead, .ath-sheet .ath-ask') && !document.querySelector('.ath-sheet .ath-read > .ath-kw') : (document.querySelector('.ath-text') || {}).textContent === i.body,
+          lineage: document.querySelectorAll('.ath-spine li').length, chain: i.chain.filter((c) => !/^Example note/.test(String(c.text || ''))).length, pv: [...document.querySelectorAll('.ath-meta .ath-pv')].map((x) => x.textContent).concat(/came in from your conversations/.test((document.querySelector('.ath-prov') || {}).textContent || '') ? ['Imported'] : []), marks: [...new Set([...document.querySelectorAll('.ath-spine time em')].map((x) => x.textContent))],
           rel: [...document.querySelectorAll('.ath-rel button')].map((x) => x.querySelector('b').textContent.slice(0, 28) + ' [' + x.querySelector('small').textContent + ']'), focus: window.__ath.sky.debug().focus }; }""", spot["k"])
         p5.go_back(); p5.wait_for_timeout(500); closed = p5.evaluate("!document.body.classList.contains('ath-open') && location.hash === '#sky'")
-        proof("ATH-2", "Tapping a star opens the idea whole: its words unchanged, its lineage, where it came from, and what it connects to and why", a2["same"] and a2["body"] and a2["lineage"] == a2["chain"] + 2 and "Imported" in a2["pv"] and a2["marks"] == ["from the import"] and len(a2["rel"]) >= 2 and all("shares" in x or "speak of" in x for x in a2["rel"]) and a2["focus"] == spot["k"] and closed,
+        proof("ATH-2", "Tapping a star opens the idea whole: its words unchanged, its lineage, where it came from, and what it connects to and why", a2["same"] and a2["body"] and a2["lineage"] == a2["chain"] + 2 and "Imported" in a2["pv"] and set(a2["marks"]) <= {"from your conversations"} and len(a2["rel"]) >= 2 and all("shares" in x or "speak of" in x for x in a2["rel"]) and a2["focus"] == spot["k"] and closed,
               f"{a2['title']}: {a2['chain']} refinements on the spine, marked {a2['marks']}; {a2['pv']}; connected: {a2['rel'][0]}; Back closes it: {closed}")
         before = p5.evaluate("localStorage.getItem('prometheus.athenaeum.ideas')")
-        p5.click(".ath-spark"); p5.wait_for_selector(".ath-form input[name=title]"); p5.fill(".ath-form input[name=title]", "Proof: second readers for every audit"); p5.fill(".ath-form textarea", "A blind audit by a second reviewer catches what the first one missed."); p5.fill(".ath-form input[name=tags]", "ai, reliability")
+        p5.click(".ath-spark"); p5.wait_for_selector(".ath-form input[name=title]"); p5.fill(".ath-form input[name=title]", "Proof: second readers for every audit"); p5.fill(".ath-form textarea", "A blind audit by a second reviewer catches what the first one missed."); p5.click(".ath-form .ath-more summary"); p5.fill(".ath-form input[name=tags]", "ai, reliability")
         p5.click(".ath-form button[type=submit]"); p5.wait_for_selector(".ath-sheet .ath-pv.typed", timeout=8000); p5.wait_for_timeout(400)
         p5.fill(".ath-add textarea", "The second reader must not see the first reader's notes."); p5.click(".ath-spine .btn"); p5.wait_for_timeout(600)
         a3 = p5.evaluate("""(before) => { const was = JSON.parse(before), now = JSON.parse(localStorage.getItem('prometheus.athenaeum.ideas')), mine = now[now.length - 1];
@@ -1482,7 +1483,7 @@ with sync_playwright() as p:
     tid = pa2.evaluate("(window.__ath.live.find((x) => x.id !== 'proof-ai-1') || {}).id")
     pa2.evaluate("(id) => window.__ath.go('idea/' + encodeURIComponent(id))", tid); pa2.wait_for_selector(".ath-spine li.next textarea", timeout=10000)
     pa2.evaluate("""() => { const li = document.querySelector('.ath-spine li.next'); li.querySelector('textarea').value = 'Proof: I now think otherwise.';
-      li.querySelector('.ath-turnbox input').checked = true; [...li.querySelectorAll('button')].find((x) => x.textContent === 'Append').click(); }""")
+      li.querySelector('.ath-turnbox input').checked = true; [...li.querySelectorAll('button')].find((x) => x.textContent === 'Keep it').click(); }""")
     pa2.wait_for_timeout(500)
     a2["stored"] = pa2.evaluate("(id) => { const i = JSON.parse(localStorage.getItem('prometheus.athenaeum.ideas')).find((x) => x.id === id); const c = i.chain[i.chain.length - 1]; return [c.text, c.by, c.kind]; }", tid)
     pa2.reload(wait_until="load"); pa2.wait_for_function("window.__ath && window.__ath.ready", timeout=30000)

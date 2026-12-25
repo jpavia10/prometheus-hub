@@ -67,6 +67,7 @@
     toast(`${name}: ${f.validationMessage || "needs a value"}`);
   }, true);
   function toast(msg, ms = 6000, undo) {
+    document.querySelectorAll("body > .toast").forEach((o) => o.remove());   // one at a time: a second used to land on top of the first (fresh-eyes review, 22 Dec 2026)
     const t = h("div.toast", { role: "status" });
     t.append(document.createTextNode(msg));
     if (typeof undo === "function") {
@@ -557,7 +558,7 @@
   function holder(node) { if (!made) return -1; var top = node; while (top && top.parentElement !== made.grid) top = top.parentElement; var k = -1, c = top; while (c && k < 0) { k = made.panels.indexOf(c); c = c.previousElementSibling; } return k; }
   function wanted() { if (!want || performance.now() - want.t > 4000) return -1; if (!want.n.isConnected && want.again) want.n = document.querySelector(want.again) || want.n; return want.n.isConnected ? holder(want.n) : -1; }
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (t) { window.addEventListener(t, function () { want = null; }, { passive: true, capture: true }); });
-  function keepInView() { var w = want; [500, 1100, 2000, 3200].forEach(function (ms) { setTimeout(function () { if (!w || want !== w) return; if (!w.n.isConnected && w.again) w.n = document.querySelector(w.again) || w.n; var k = holder(w.n); if (k >= 0 && k !== active) show(k, false); var r = w.n.getBoundingClientRect(); if (r.height && (r.bottom < 60 || r.top > innerHeight - 60)) try { w.n.scrollIntoView({ block: r.height > innerHeight * .8 ? "start" : "center" }); } catch (e) { /* an old browser */ } }, ms); }); }
+  function keepInView() { var w = want; [500, 1100, 2000, 3200].forEach(function (ms) { setTimeout(function () { if (!w || want !== w) return; if (!w.n.isConnected && w.again) w.n = document.querySelector(w.again) || w.n; var k = holder(w.n); if (k >= 0 && k !== active) show(k, false); var r = w.n.getBoundingClientRect(); if (r.height && (r.bottom < 60 || r.top > innerHeight - 60)) try { w.n.scrollIntoView({ block: r.height > innerHeight * .45 ? "start" : "center" }); } catch (e) { /* an old browser */ } }, ms); }); }
   /* Open the tab that holds a node (the record a link or a deadline points at), bring it into view and mark it for a moment
      (Claude, 10 Dec 2026; docs/architecture/RECORDS.md: a reference opens the record itself, not just its pillar). */
   if (window.PK) window.PK.reveal = function (node) {
@@ -571,7 +572,10 @@
     if (!node.isConnected && again) node = document.querySelector(again) || node;   // opening a tab can repaint it and replace the node
     want = { n: node, again: again, t: performance.now() }; keepInView();
     var k = holder(node); if (k >= 0 && k !== active) show(k, false);
-    try { node.scrollIntoView({ block: "center" }); } catch (e) { node.scrollIntoView(); }      // a jump: a smooth scroll is cancelled by the tab that just opened
+    /* a form or panel taller than half the screen lands with its title at the top, under the bars, not cut in half (22 Dec 2026: Records'
+       gold button put the form's first field under the tab bar); a row lands in the middle */
+    var tall = function (n) { var r = n.getBoundingClientRect(); return r.height > innerHeight * 0.45; };
+    try { node.scrollIntoView({ block: tall(node) ? "start" : "center" }); } catch (e) { node.scrollIntoView(); }      // a jump: a smooth scroll is cancelled by the tab that just opened
     node.classList.add("pk-hit");
     // A pillar may repaint just after (a tab switch, a store event) and rebuild the row: until the person does something, each change
     // to the page puts the mark, and the view, back on the record. A mutation observer runs right after the repaint; a timer can be
@@ -583,7 +587,7 @@
       var n = (!node.isConnected && again) ? document.querySelector(again) : node;
       if (!node.isConnected && n) node = n;
       if (n && !n.classList.contains("pk-hit")) n.classList.add("pk-hit");
-      if (n && n !== seen) { seen = n; try { n.scrollIntoView({ block: "center" }); } catch (e) { /* fine */ } }
+      if (n && n !== seen) { seen = n; try { n.scrollIntoView({ block: tall(n) ? "start" : "center" }); } catch (e) { /* fine */ } }
     });
     var end = function () {
       if (done) return; done = true; mo.disconnect(); acts.forEach(function (t) { window.removeEventListener(t, end, true); });

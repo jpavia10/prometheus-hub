@@ -101,3 +101,42 @@ body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 40
 .pill.good { border-color: rgba(125,255,192,.55); color: #7dffc0; }
 .pill.soon { border-color: rgba(255,214,162,.6); color: #ffd6a2; }
 .qm-stage-frame canvas { display: block; width: 100%; height: 240px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #12302a, #050a09 72%); }
+
+/* One step in the room (22 Dec 2026, second room): the gold button opens it in place of the card under the painting, in the room's own
+   night navy, cream and gold; what you need and where in town first, the rest under More. */
+body.qm-stepping .place-now { display: none; }
+.qm-step { margin: 0 0 22px; scroll-margin-top: 64px; }
+.qm-step[hidden] { display: none; }
+.qm-card { display: grid; gap: 14px; }
+.qm-card .place-title { -webkit-line-clamp: 3; }
+.qm-f { display: grid; gap: 6px; min-width: 0; font-size: 14px; color: var(--p-soft); }
+body .qm-step .qm-f input { display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; min-height: 48px; margin: 0; padding: 10px 12px; border: 1px solid var(--p-rim); border-radius: 12px; background: rgba(4, 8, 12, .55); color: var(--p-cream); font: 16px/1.4 var(--sans); outline: none; box-shadow: none; }
+body .qm-step .qm-f input:focus { border-color: var(--p-gold); }
+body .qm-step .qm-f input[type=date] { -webkit-appearance: none; appearance: none; text-align: left; }
+.qm-f small { font-size: 13px; line-height: 1.4; color: var(--p-soft); opacity: .85; }
+.qm-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.qm-chips legend { padding: 0; margin-bottom: 6px; font-size: 14px; color: var(--p-soft); }
+.qm-chip { position: relative; display: inline-flex; cursor: pointer; }
+.qm-chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.qm-chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--p-rim); border-radius: 12px; background: rgba(4, 8, 12, .45); color: var(--p-cream); font-size: 15px; line-height: 1.25; }
+.qm-chip input:checked + span { background: var(--p-gold); border-color: var(--p-gold); color: #1b1206; font-weight: 600; }
+.qm-chip input:focus-visible + span { outline: 2px solid var(--p-gold); outline-offset: 2px; }
+.qm-smore { min-width: 0; }
+.qm-smore summary, .qm-more-f summary { display: flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--p-gold); cursor: pointer; }
+.qm-smore-in { display: grid; gap: 14px; padding-top: 6px; }
+.qm-msg { margin: 0; font-size: 14.5px; color: #f2b8a0; } .qm-msg:empty { display: none; }
+
+/* the errands tab: the list first, then one short form each; extras under More */
+.qm-kpis:empty { display: none; }
+.qm-copy-row { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.qm-copy-row[hidden] { display: none; }
+.qm-more-f { grid-column: 1 / -1; min-width: 0; }
+.qm-more-f > .qm-form-grid, .qm-more-f > label { margin-top: 6px; }
+.qm-more-f > label { display: grid; }
+.qm-submit { display: flex; align-items: end; }
+body[data-place] #app .qm-corridor .kv { flex-wrap: wrap; row-gap: 6px; }
+body[data-place] #app .qm-corridor .kv > span:first-child { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+#qm-more { margin-top: 4px; }
+#qm-more-in { margin-top: 8px; }
+body[data-place] #app .kv[hidden] { display: none; }
+.qm-fold { margin-top: 10px; }

@@ -8,7 +8,7 @@ const room = readFileSync(new URL("../../pillars/quartermaster/room.js", import.
 const html = readFileSync(new URL("../../pillars/quartermaster/index.html", import.meta.url), "utf8");
 
 test("Ran it closes the corridor's open stops, marks the run and takes it off the calendar, with an undo", () => {
-  const src = app.match(/function ranIt\(id\) \{[\s\S]*?\n  \}\n/)[0];
+  const src = app.match(/function ranIt\(id, quiet\) \{[\s\S]*?\n  \}\n/)[0];
   const rows = { runs: [{ id: "r1", corridor: "bakersfield", date: "2026-12-20" }], stops: [
     { id: "a", corridor: "bakersfield", done: false }, { id: "b", corridor: "bakersfield", done: false }, { id: "c", corridor: "valencia", done: false }, { id: "d", corridor: "bakersfield", done: true },
   ] };
@@ -35,7 +35,7 @@ test("a run whose day has come offers Ran it", () => {
 
 test("the room reads the page's own queue and is wired as a place", () => {
   assert.match(room, /Q\.stops\(\)/);
-  assert.match(room, /Q\.ranIt\(r\.id\)/);
+  assert.match(room, /Q\.ranIt\(r\.id, true\)/);
   assert.match(html, /data-place\b/);
   assert.ok(html.indexOf("kit/place.js") < html.indexOf('src="room.js"') && html.indexOf('src="room.js"') < html.indexOf('src="stage.js"'));
 });
@@ -46,9 +46,9 @@ test("when shipping is cheaper the gold button says so instead of planning a dri
   assert.match(room, /action: ship \? "Compare shipping" : "Plan the run"/);
 });
 
-test("a fresh device shows the corridors: named on the map and a shelf of them", async () => {
+test("a fresh device shows the routes: named on the map and a shelf of them", async () => {
   const { readFileSync } = await import("node:fs");
   const room = readFileSync(new URL("../../pillars/quartermaster/room.js", import.meta.url), "utf8");
-  assert.match(room, /id: "corridors", title: "The corridors"/);
+  assert.match(room, /id: "corridors", title: "The routes"/);
   assert.match(room, /an empty corridor still names where it goes/);
 });

@@ -78,8 +78,8 @@ body[data-place].pk-world-peek .shell::before { opacity: 0; } body[data-place] .
 /* your things: the pillar's own tools in the same materials */
 .place-desk { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 0 6px; padding-top: 22px; border-top: 1px solid var(--p-rim); scroll-margin-top: 60px; }
 body[data-place].pk-v2 .glass { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--p-panel); box-shadow: none; } body[data-place] .glass::after, body[data-place] .glass::before { display: none; }
-body[data-place].pk-v2 .glass > h2, body[data-place] #app h2 { font: 400 19px/1.3 var(--p-serif); letter-spacing: 0; text-transform: none; color: var(--p-cream); } body[data-place].pk-v2 .glass > h2::before { display: none; }
-body[data-place].pk-v2 .glass > h3, body[data-place] #app h3 { font: 600 16px/1.35 var(--sans); letter-spacing: 0; text-transform: none; color: var(--p-cream); }
+body[data-place].pk-v2 .glass > h2, :where(body[data-place] #app) h2 { font: 400 19px/1.3 var(--p-serif); letter-spacing: 0; text-transform: none; color: var(--p-cream); } body[data-place].pk-v2 .glass > h2::before { display: none; }
+body[data-place].pk-v2 .glass > h3, :where(body[data-place] #app) h3 { font: 600 16px/1.35 var(--sans); letter-spacing: 0; text-transform: none; color: var(--p-cream); }
 body[data-place] #app .kicker { font: 500 13px var(--sans); letter-spacing: 0; text-transform: none; color: var(--p-gold); text-shadow: none; }
 body[data-place].pk-v2 label.f, body[data-place] label.f { font: 500 14px var(--sans); letter-spacing: 0; text-transform: none; color: var(--p-soft); }
 body[data-place].pk-v2 .tabs { top: calc(52px + env(safe-area-inset-top, 0px)); padding: 0; margin: 4px 0 14px; gap: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: var(--p-ground); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; z-index: 6; }
@@ -119,3 +119,53 @@ body[data-place] .pk-ref-btn { min-height: 44px; display: inline-flex; align-ite
 .pk-inset-reads { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; padding: 10px 0 2px; }
 .pk-inset-reads:empty { display: none; }
 .pk-inset-reads .pk-read span { font-size: 13px; letter-spacing: 0; text-transform: none; }
+
+/* "Look it up" (kit/refs.js, 22 Dec 2026): one calm section per pillar, a search box over every sourced answer, then the topics, closed */
+.pk-lookup .sub { margin: 4px 0 10px; }
+.pk-lookup-q { display: block; } .pk-lookup-q input { width: 100%; min-height: 50px; font-size: 16px; }
+.pk-lookup-count { margin: 8px 2px 0; font-size: 14px; color: var(--p-soft, #cfc6b4); } .pk-lookup-count:empty { display: none; }
+.pk-lookup-hits { display: grid; gap: 6px; margin-top: 8px; } .pk-lookup-hits:empty { display: none; } .pk-lookup-hits > .btn { justify-self: start; }
+.pk-lookup.is-searching .pk-lookup-topics { display: none; }
+.pk-lookup-topics { display: grid; gap: 0; margin-top: 10px; border-top: 1px solid var(--line, rgba(219, 190, 131, .2)); }
+.pk-topic { border-bottom: 1px solid var(--line, rgba(219, 190, 131, .2)); min-width: 0; }
+.pk-topic > summary { list-style: none; cursor: pointer; display: grid; gap: 2px; min-height: 56px; padding: 10px 30px 10px 2px; position: relative; overflow-wrap: anywhere; }
+.pk-topic > summary::-webkit-details-marker { display: none; }
+.pk-topic > summary::after { content: "›"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--p-gold, #f4d494); transition: transform .2s; }
+.pk-topic[open] > summary::after { transform: translateY(-50%) rotate(90deg); }
+.pk-topic > summary b { font: 500 15.5px/1.35 var(--sans); color: var(--p-cream, #fbf1dd); }
+.pk-topic > summary span { font-size: 14px; line-height: 1.4; color: var(--p-soft, #cfc6b4); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pk-topic[open] > summary span { -webkit-line-clamp: unset; display: block; }
+.pk-topic > .pk-refs-list { display: grid; gap: 6px; padding: 0 0 6px; }
+.pk-topic > summary:focus-visible { outline: 2px solid var(--p-gold, #f4d494); outline-offset: -2px; border-radius: 8px; }
+.pk-lookup .pk-ref > summary span.pk-ref-topic { font-size: 13px; color: var(--p-gold, #f4d494); opacity: .9; }
+.pk-lookup .pk-refs-foot { font-size: 13px; opacity: .8; }
+
+/* Arriving and forms (22 Dec 2026, second-room brief). What the gold button opens lands under the bar and the tabs, not behind them. */
+body[data-place] #app :is(section, form, fieldset, .glass, [id]) { scroll-margin-top: calc(118px + env(safe-area-inset-top, 0px)); }
+body[data-place] .pk-hit { outline: 2px solid rgba(244, 212, 148, .6); outline-offset: 3px; }
+body[data-place] :is(form, fieldset, section, .glass, .form, main, [role="tabpanel"]).pk-hit { outline: 0; }
+/* a field never runs past its form or over the next one: a phone's date, time and month boxes have a wide built-in width */
+body[data-place] #app :is(.form, form, fieldset, .row, label.f) > * { min-width: 0; }
+body[data-place] #app :is(input, select, textarea) { min-width: 0; max-width: 100%; box-sizing: border-box; }
+body[data-place] #app input:is([type="date"], [type="time"], [type="month"], [type="datetime-local"], [type="week"]) { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-height: 48px; line-height: 1.2; text-align: left; }
+body[data-place] #app input::-webkit-date-and-time-value { text-align: left; }
+body[data-place] #app .form { grid-template-columns: repeat(auto-fill, minmax(min(100%, 156px), 1fr)); }
+/* "Try the numbers": the older model decks, folded at the end of the tools */
+.place-more { margin: 18px 0 0; border-top: 1px solid var(--p-rim); }
+.place-more > summary { list-style: none; cursor: pointer; display: grid; gap: 2px; min-height: 56px; padding: 12px 30px 12px 2px; position: relative; }
+.place-more > summary::-webkit-details-marker { display: none; }
+.place-more > summary::after { content: "›"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--p-gold); transition: transform .2s; }
+.place-more[open] > summary::after { transform: translateY(-50%) rotate(90deg); }
+.place-more > summary b { font: 400 19px/1.3 var(--p-serif); color: var(--p-cream); } .place-more > summary span { font-size: 14px; color: var(--p-soft); }
+.place-more > .pk-cockpit-deck { margin: 8px 0 14px; }
+/* lists: a row's words get the room; its buttons drop under them on a phone instead of squeezing them into a narrow column */
+@media (max-width: 600px) {
+  body[data-place] #app .list li { flex-wrap: wrap; row-gap: 6px; }
+  body[data-place] #app .list li > :first-child { flex: 1 1 200px; min-width: 0; }
+  body[data-place] #app .list li > .row-actions, body[data-place] #app .kv .row-actions { flex: 1 1 100%; justify-content: flex-start; margin-left: 0; }
+}
+.pk-lookup-wait { margin: 12px 2px; font-size: 14px; color: var(--p-soft, #cfc6b4); }
+/* fresh-eyes review (22 Dec 2026): the sticky tabs are solid and above a field's own layers; a big block reached by the gold button gets no box round it; toasts' Undo is a full finger */
+body[data-place] .tabs, body[data-place] .tabs .pk-tablist { background: var(--p-ground) !important; } body[data-place] .tabs { z-index: 20 !important; }
+body[data-place] #app .pk-hit:has(input, select, textarea) { outline: 0; }
+body[data-place] .toast button { min-height: 44px; }

@@ -24,29 +24,30 @@
   <div class="shell">
     <header class="bar">
       <span class="mark" aria-hidden="true"></span>
-      <span class="name">Aether · Atmospheric &amp; Field Lab</span>
+      <span class="name">Aether · Sky &amp; Passes</span>
       <span class="spacer"></span>
       <a class="back" href="../../">Prometheus</a>
     </header>
     <section class="hero">
       <p class="kicker">Aether · the station above the pass · Sanctum</p>
       <h1>The sky, the passes and your power</h1>
-      <p class="lede">The station's cups spin at the last wind reading, the sky follows the real twilight at home and the moon its phase. The road is lit by what you last logged on each pass, which is what Bastion reads. Solar budgeting for the power station and the outage log are below.</p>
+      <p class="lede">Tap a stretch of road to say how that pass is before you drive; it lights in the colour you log. The cups spin at the last wind reading, the sky follows tonight's real twilight and the moon its phase. Your power and your outage log are below.</p>
     </section>
     <section class="pk-stage" data-stage-slot aria-hidden="true"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
     <section class="place-now" data-place-now aria-label="Next"></section>
+    <section class="ae-dash" data-ae-log aria-label="Log a pass"></section>
     <section class="place-shelves" data-place-shelves aria-label="The shelves"></section>
-    <section class="glass" id="ae-world-status" aria-labelledby="ae-world-heading" style="margin:16px 0;padding:18px">
-      <p class="kicker">Shared living world · read-only input</p>
-      <h2 id="ae-world-heading">Atmospheric source</h2>
+    <section class="ae-room ae-worldbox" id="ae-world-status" aria-labelledby="ae-world-heading">
+      <p class="kicker">The painting's weather</p>
+      <h2 id="ae-world-heading">What the sky in the painting uses</h2>
       <p id="ae-world-condition" role="status">Reading the saved Hub observation…</p>
-      <p class="sub" id="ae-world-detail">Presentation conditions are independent of field telemetry and artistic weather controls.</p>
+      <p class="sub" id="ae-world-detail">The painting only shows the weather; it never decides whether a pass is safe.</p>
       <button class="btn quiet" id="ae-world-refresh" type="button">Refresh saved observation</button>
-      <p class="sub">Uses the existing Hub weather cache. No additional provider request or location transmission is made here. Artistic preview belongs to the shared world director.</p>
+      <p class="sub">It reuses the hub's last weather reading and asks nothing new of any weather service.</p>
     </section>
     <main id="app"></main>
     <footer class="foot">
-      <span>Telemetry and energy budgets stay in this browser. Live Open-Meteo sync only runs when you press Fetch Telemetry.</span>
+      <span>Your logs stay on this phone. The weather is read only when you press Read the weather now.</span>
       <button class="btn quiet small" id="export" type="button">Export</button>
       <button class="btn quiet small" id="import" type="button">Import</button>
       <a href="../../#/pillars">All pillars</a>
@@ -58,7 +59,6 @@
   <script src="stations-data.js"></script>
   <script src="app.js"></script>
   <script type="module" src="world-status.mjs"></script>
-  <script src="../../kit/homestead-cockpit.js"></script>
   <script src="../../kit/ref.js"></script>
   <script src="light.js"></script>
   <script src="climate-data.js"></script>
@@ -68,9 +68,9 @@
   <script src="room.js"></script>
   <script src="stage.js"></script>
   <script src="../../kit/refs.js"></script>
-  <script src="research-r11.js"></script>
-  <script src="research-r9.js"></script>
-  <script src="research-r7.js"></script>
-  <script src="research-r6.js"></script>
+  <script type="text/x-pk-refs" data-src="research-r11.js"></script>
+  <script type="text/x-pk-refs" data-src="research-r9.js"></script>
+  <script type="text/x-pk-refs" data-src="research-r7.js"></script>
+  <script type="text/x-pk-refs" data-src="research-r6.js"></script>
 </body>
 </html>

@@ -386,8 +386,8 @@
     const grid = document.querySelector("#app section.grid"); if (!grid || !PK.ref) return;
     PK.ref(PK.refPanel(grid, { title: "Where to buy the music", sub: "A licensed book or sheet for each of the 24 bossa tunes, with the page and key when the publisher gives them." }), {
       rows: R, group: (r) => r.tune, title: (r) => r.tune, value: (r) => r.source,
-      meta: (r) => [r.page && r.page !== "not stated" ? `p. ${r.page}` : "", r.key && r.key !== "not stated" ? `key ${r.key}` : "", "not second-read"].filter(Boolean), url: (r) => r.url,
-      note: "Gemini PIA-GEM-05 (2026-11-20). Not second-read yet.",
+      meta: (r) => [r.page && r.page !== "not stated" ? `p. ${r.page}` : "", r.key && r.key !== "not stated" ? `key ${r.key}` : "", "not checked twice"].filter(Boolean), url: (r) => r.url,
+      note: "Each from the publisher's own page, 20 Nov 2026. Not checked a second time yet: look at the page before you buy.",
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

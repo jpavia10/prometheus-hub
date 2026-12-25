@@ -177,3 +177,64 @@ body[data-place] #app .glass > h2 { font-family: var(--p-serif); font-weight: 40
 .f-stage-frame { margin: 4px 0 12px; }
 .f-stage-frame canvas { display: block; width: 100%; height: 260px; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #22161a, #07050a 72%); }
 body[data-place] #app summary { font-size: 13px; min-height: 44px; display: flex; align-items: center; }
+
+/* 22 Dec 2026, second room: the hand-out on a slip of paper under the gold card (room.js), the list grouped by who has it. */
+.f-case { margin: -8px 0 30px; scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px)); }
+html.is-embed .f-case { display: none; }
+/* 23 Dec 2026, round 2: the hand-out is a night panel of the room (it was a bright cream slip that shouted over the painting) */
+.f-case-card { max-width: 620px; padding: 18px 18px 14px; border: 1px solid var(--p-rim-2); border-left: 3px solid var(--p-gold-2); border-radius: 8px 18px 18px 8px; color: var(--p-cream); background: var(--p-panel); box-shadow: 0 22px 40px -24px #000; }
+.f-case-kicker { margin: 0; font: 600 13px var(--sans, system-ui); letter-spacing: .02em; color: var(--p-gold); }
+.f-case-kicker.late { color: #ffb4a4; }
+.f-case-title { margin: 4px 0 0; font: 400 22px/1.25 var(--p-serif); color: var(--p-cream); overflow-wrap: anywhere; }
+.f-case-when, .f-case-back, .f-case-why, .f-case-seen { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: var(--p-soft); overflow-wrap: anywhere; }
+.f-case-back b { color: var(--p-cream); font-weight: 600; }
+.f-case-why { color: var(--p-soft); }
+.f-case-seen { color: #b9e3c0; font-weight: 600; }
+.f-case-links { display: flex; flex-direction: column; align-items: flex-start; margin: 8px 0 0; }
+.f-case-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--p-gold); text-decoration: underline; text-decoration-color: rgba(244, 212, 148, .45); text-underline-offset: 3px; }
+.f-case-said { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(244, 212, 148, .35); background: rgba(244, 212, 148, .08); font-size: 15px; line-height: 1.4; color: var(--p-cream); }
+.f-case-said button { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--p-rim-2); background: rgba(244, 212, 148, .1); color: var(--p-gold); font: 600 15px var(--sans, system-ui); cursor: pointer; }
+.f-case-acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+.f-case-go { flex: 1 1 auto; min-height: 50px; padding: 0 18px; border: 0; border-radius: 14px; color: #1d1405; background: linear-gradient(#f8dfab, #e6bd72); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 8px 18px -12px #000; font: 600 16px var(--sans, system-ui); cursor: pointer; }
+.f-case-close { flex: 0 0 auto; min-height: 50px; padding: 0 20px; border-radius: 14px; border: 1px solid var(--p-rim-2); background: rgba(244, 212, 148, .07); color: var(--p-cream); font: 600 16px var(--sans, system-ui); cursor: pointer; }
+.f-case-score { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin: 0; }
+.f-case-score label { display: grid; gap: 4px; flex: 0 1 120px; min-width: 0; font-size: 14px; color: var(--p-soft); }
+.f-case-score input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 50px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--p-rim-2); background: #0a131b; color: var(--p-cream); font: 600 18px var(--sans, system-ui); }
+.f-case-more { margin: 12px 0 0; border-top: 1px solid var(--p-rim); font-size: 14.5px; line-height: 1.45; color: var(--p-soft); }
+body[data-place] .f-case-more > summary { list-style: none; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding: 0 14px; border: 1px solid var(--p-rim); border-radius: 12px; background: rgba(244, 212, 148, .05); font: 600 15px var(--sans, system-ui); color: var(--p-gold); cursor: pointer; }
+.f-case-more > summary::-webkit-details-marker { display: none; }
+.f-case-more > summary::after { content: ""; width: 9px; height: 9px; margin-right: 4px; border-right: 2px solid var(--p-gold); border-bottom: 2px solid var(--p-gold); transform: rotate(45deg) translateY(-3px); transition: transform .2s; }
+.f-case-more[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+.f-case-more > summary .f-case-more-n { margin-left: auto; font-weight: 500; font-size: 13px; color: var(--p-soft); }
+.f-case-more p { margin: 6px 0; overflow-wrap: anywhere; } .f-case-more b { color: var(--p-cream); font-weight: 600; }
+.f-case-steps { margin: 4px 0 8px; padding-left: 20px; display: grid; gap: 4px; }
+.f-case-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+.f-case-row button { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--p-rim-2); background: rgba(244, 212, 148, .07); color: var(--p-cream); font: 600 15px var(--sans, system-ui); cursor: pointer; }
+.f-case-card button:focus-visible, .f-case-card a:focus-visible, .f-case-card input:focus-visible, .f-case-card summary:focus-visible { outline: 2px solid var(--p-gold); outline-offset: 2px; }
+
+/* the list: a group per AI, rows that read on a phone (title, where, when), the rest of a group one tap away */
+body[data-place] #f-tasks .tgroup { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 22px 0 4px; padding-bottom: 4px; border-bottom: 1px solid var(--p-rim, var(--line)); font: 400 19px/1.3 var(--p-serif); letter-spacing: 0; text-transform: none; color: var(--p-cream, var(--ink)); }
+body[data-place] #f-tasks .tgroup b { font-weight: 400; }
+body[data-place] #f-tasks .tgroup span { font: 500 13px var(--sans); color: var(--p-soft, var(--muted)); }
+body[data-place] #f-tasks .tgroup.bad span { color: #ffb0a0; }
+body[data-place] details.trow summary { padding: 12px 2px; min-height: 44px; }
+body[data-place] .tmain { gap: 3px; } body[data-place] .tmain b { font: 500 15px/1.35 var(--sans); color: var(--p-cream, var(--ink)); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+body[data-place] details.trow[open] .tmain b { -webkit-line-clamp: unset; display: block; }
+body[data-place] details.trow.late .tmain b { color: var(--p-cream, var(--ink)); }
+.tstate { font-size: 13.5px; color: var(--p-gold, var(--accent)); } .tstate.bad { color: #ffb0a0; } .tstate.warn { color: #ffe2a6; }
+details.trow.seen { opacity: .72; }
+details.trow { contain-intrinsic-size: auto 92px; }
+.f-showmore { width: 100%; margin: 6px 0 2px; }
+.f-tid { font-size: 13px; }
+.tbody .links .btn { min-height: 44px; }
+.tbody .links a { display: inline-flex; align-items: center; min-height: 44px; }
+.f-narrow { margin: 0 0 6px; } .f-narrow > summary { color: var(--p-gold, var(--accent)); cursor: pointer; }
+.f-narrow[open] > summary { margin-bottom: 8px; }
+.f-narrow .fsel { margin: 2px 0 8px; }
+body[data-place] .frow2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+@media (max-width: 520px) { body[data-place] .frow2 { grid-template-columns: 1fr 1fr; } .lname small { display: none; } }
+.f-more { grid-column: 1 / -1; } .f-more > summary { color: var(--p-gold, var(--accent)); cursor: pointer; }
+.f-more[open] { display: grid; gap: 10px; } .f-more label.f { display: grid; gap: 4px; }
+.f-none { margin-top: 12px; }
+/* 23 Dec 2026, round 2: seven tabs don't fit a phone; the strip scrolls, so its right edge fades out instead of cutting a word in half */
+@media (max-width: 700px) { body[data-place].pk-v2 .tabs { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); } body[data-place].pk-v2 .tabs .pk-tablist::after { content: ""; flex: 0 0 36px; } }

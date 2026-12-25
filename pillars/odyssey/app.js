@@ -35,7 +35,9 @@
     cur = cur.map((t) => {
       const sd = OD.seedTrips.find((x) => x.id === t.id);
       if (!sd || (t.rev || 1) >= (sd.rev || 1)) return t;
-      changed = true; return { ...t, ...shipped(sd) };
+      changed = true;
+      const mine = t.edited ? Object.fromEntries(["name", "dest", "start", "end"].filter((k) => k in t).map((k) => [k, t[k]])) : {};   /* changed by hand in the trip (22 Dec 2026): his words win */
+      return { ...t, ...shipped(sd), ...mine };
     });
     if (changed) S.set("trips", cur);
   }
@@ -74,7 +76,7 @@
       if (missing.length) {
         if (awayWarnedFor !== trip.id) {
           awayWarnedFor = trip.id;
-          toast(`Away gate: ${missing.length} critical check${missing.length === 1 ? "" : "s"} unticked — ${missing.slice(0, 2).map((c) => c.task.slice(0, 42)).join("; ")}${missing.length > 2 ? "…" : ""} Click Set Away again to override.`, 6000);
+          toast(`${missing.length} important house check${missing.length === 1 ? " isn't" : "s aren't"} ticked yet: ${missing.slice(0, 2).map((c) => c.task.slice(0, 42)).join("; ")}${missing.length > 2 ? "…" : ""} Tap Set away mode again to go anyway.`, 6000);
           return;
         }
       }
@@ -88,29 +90,26 @@
     } catch (_) {}
   }
 
+  const CTX = [["cold", "Cold"], ["rain", "Rain"], ["beach", "Beach"], ["work", "Work"], ["car", "Driving"], ["kids", "Violet coming"]];
+  const ctxHTML = (t) => CTX.map(([k, w]) => `<label class="check"><input type="checkbox" name="${k}"${t && t[k] ? " checked" : ""}> ${w}</label>`).join("");
   app.innerHTML = `
     <section class="grid">
       <div class="span-12" id="o-board"></div>
       <div class="glass lit span-12"><h2>Home base — the anchor</h2><div id="o-home"></div></div>
-      <div class="glass span-12"><h2>Trip files — the board</h2><div id="o-list"></div></div>
+      <div class="glass span-12"><h2>Your trips — every one, newest first</h2><div id="o-list"></div></div>
       <div class="glass span-12"><h2>Regular routes — distances from home</h2><div id="o-routes"></div></div>
       <div class="glass span-12"><h2>Atlas — every place you have been</h2><div id="o-atlas"></div><h3 class="at-h3">Notes on the places</h3><div id="o-places"></div></div>
       <div class="glass span-12"><h2>File a new trip</h2>
         <form class="form" id="o-form">
-          <label class="f wide">Trip name<input name="name" required maxlength="100" placeholder="Bakersfield run, coast weekend…"></label>
-          <label class="f wide">Destination<input name="dest" maxlength="100" placeholder="Monterey, Kern, Pasadena…"></label>
-          <label class="f">Depart<input name="start" type="date" required></label>
-          <label class="f">Return<input name="end" type="date" required></label>
-          <label class="f">Context</label>
-          <div class="row-actions">
-            <label class="check"><input type="checkbox" name="cold"> Cold</label>
-            <label class="check"><input type="checkbox" name="rain"> Rain</label>
-            <label class="check"><input type="checkbox" name="beach"> Beach</label>
-            <label class="check"><input type="checkbox" name="work"> Work</label>
-            <label class="check"><input type="checkbox" name="car"> Driving</label>
-            <label class="check"><input type="checkbox" name="kids"> Violet coming</label>
-          </div>
-          <button class="btn" type="submit">Create trip file</button>
+          <label class="f wide">Trip name<input name="name" required maxlength="100" placeholder="Coast weekend, Bakersfield run…"></label>
+          <label class="f">Leaving<input name="start" type="date" required></label>
+          <label class="f">Back<input name="end" type="date" required></label>
+          <details class="o-more wide"><summary>More: where, the weather, who's coming</summary>
+            <label class="f wide">Destination<input name="dest" maxlength="100" placeholder="Monterey, Kern, Pasadena…"></label>
+            <p class="o-why">These shape the packing list.</p>
+            <div class="row-actions">${ctxHTML(null)}</div>
+          </details>
+          <button class="btn wide" type="submit">File this trip</button>
         </form>
       </div>
     </section>`;
@@ -374,7 +373,7 @@
     const ms = LMS.filter((m) => m.trips.includes(t.id)); if (!ms.length) return "";
     return `<details class="lms"><summary>Landmarks in your photos <span class="stat-s">${ms.length}</span></summary><div class="lm-list">${ms.map((m) =>
       `<div class="lm"><div class="lm-h"><b>${esc(m.name)}</b><span class="stat-s">${esc(m.city)}${m.year ? " · " + esc(/^\d/.test(m.year) ? "since " + m.year : m.year) : ""}${m.unesco ? " · UNESCO" : ""}</span></div><p>${esc(m.fact)}</p><a class="stat-s" href="${esc(m.url)}" target="_blank" rel="noopener">official page ↗</a></div>`).join("")}</div>
-      <p class="stat-s lm-src">Facts from each place's official page, gathered by Gemini from your photos (Nov 21); not second-read yet.</p></details>`;
+      <p class="stat-s lm-src">Facts from each place's official page, matched to your photos (21 Nov 2026).</p></details>`;
   }
 
   /* The index (2026-11-23): every trip at a glance, newest first after anything ahead, each row opening its file below. A trip
@@ -402,17 +401,155 @@
     if (on) { open.add(id); if (card._jr && !card._jr.started) { card._jr.started = true; card._jr.start(); card._jr.bindMap(); } } else open.delete(id);
   }
 
+  /* ---------- changing a trip, with Undo (22 Dec 2026) ---------- */
+  let justChanged = null, said = null;
+  /* what was just done, shown in the trip where it happened, with Undo (round 2, 23 Dec 2026: a toast covered the house checks and
+     "Add a stop"); it shows for one drawing, so the next change or a tick elsewhere takes it away */
+  function saidEl(t, where) {
+    if (!said || said.id !== t.id || said.where !== where) return null;
+    const s = said;
+    return h("div.oy-said", { role: "status" }, h("span", null, s.msg),
+      h("button.btn.quiet.small", { type: "button", onclick: () => { said = null; s.undo(); } }, "Undo"));
+  }
+  function change(id, fn, msg) {
+    const prev = S.list("trips"), next = prev.map((x) => (x.id === id ? fn({ ...x }) : x));
+    S.set("trips", next); const t = next.find((x) => x.id === id); if (t) publishTrip(t);
+    said = { id, where: "acts", msg, undo: () => { S.set("trips", prev); const o = prev.find((x) => x.id === id); if (o) publishTrip(o); justChanged = id; paint(); } };
+    justChanged = id; paint();
+  }
+  function editForm(t) {
+    const f = h("form.form.oy-form", { hidden: true, "aria-label": "Change this trip" });
+    f.innerHTML = `<label class="f wide">Trip name<input name="name" required maxlength="100"></label>
+      <label class="f">Leaving<input name="start" type="date" required></label>
+      <label class="f">Back<input name="end" type="date" required></label>
+      <details class="o-more wide"><summary>More: where, the weather, who's coming</summary>
+        <label class="f wide">Destination<input name="dest" maxlength="100"></label>
+        <div class="row-actions">${ctxHTML(t)}</div></details>
+      <div class="oy-fbtns wide"><button class="btn small" type="submit">Save</button><button class="btn quiet small" type="button" data-x>Cancel</button></div>`;
+    f.name.value = t.name || ""; f.start.value = t.start || ""; f.end.value = t.end || ""; f.dest.value = t.dest || "";
+    f.querySelector("[data-x]").onclick = () => { f.reset(); f.name.value = t.name || ""; f.start.value = t.start || ""; f.end.value = t.end || ""; f.dest.value = t.dest || ""; f.hidden = true; };
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const bad = TRIP.checkDates(f.start.value, f.end.value); if (bad) return PK.need ? PK.need(f.end, bad) : toast(bad);
+      const v = { name: f.name.value.trim() || t.name, dest: f.dest.value.trim(), start: f.start.value, end: f.end.value };
+      CTX.forEach(([k]) => { v[k] = f[k].checked; });
+      const said = [v.name !== t.name ? "the name" : "", v.start !== t.start || v.end !== t.end ? "the dates" : "", v.dest !== (t.dest || "") ? "the place" : ""].filter(Boolean);
+      change(t.id, (x) => ({ ...x, ...v, edited: true }), said.length ? `Saved ${said.join(" and ")}.` : "Saved.");
+    });
+    return f;
+  }
+  /* stops you add yourself sit beside the ones on record (t.myStops), never inside them */
+  function stopForm(t) {
+    const f = h("form.form.oy-form", { hidden: true, "aria-label": "Add a stop" });
+    f.innerHTML = `<label class="f wide">Place<input name="name" required maxlength="80" placeholder="Tagaytay, Big Sur, a friend's house…"></label>
+      <label class="f">Day<input name="at" type="date" min="${esc(t.start)}" max="${esc(t.end)}"></label>
+      <details class="o-more wide"><summary>More: a note</summary><label class="f wide">Note<input name="note" maxlength="140" placeholder="Where you stayed, who you saw"></label></details>
+      <div class="oy-fbtns wide"><button class="btn small" type="submit">Add this stop</button><button class="btn quiet small" type="button" data-x>Cancel</button></div>`;
+    f.querySelector("[data-x]").onclick = () => { f.reset(); f.hidden = true; };
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const at = f.at.value || t.start;
+      if (at < t.start || at > t.end) return PK.need ? PK.need(f.at, `Pick a day between ${dlabel(t.start)} and ${dlabel(t.end)}.`) : toast("Pick a day on the trip.");
+      const s = { id: "s" + Date.now().toString(36), name: f.name.value.trim(), at, note: f.note.value.trim() };
+      if (!s.name) return;
+      change(t.id, (x) => ({ ...x, myStops: [...(x.myStops || []), s].sort((a, b) => a.at.localeCompare(b.at)) }), `${s.name} added to the trip.`);
+    });
+    return f;
+  }
+  function myStopsEl(t) {
+    const mine = t.myStops || []; if (!mine.length) return h("span", { hidden: true });
+    return h("div.oy-mine", null, h("h4.oy-h", null, "Stops you added"),
+      ...mine.map((s) => h("div.oy-stop", null,
+        h("span.leg-date", null, dlabel(s.at)),
+        h("span.oy-stop-b", null, h("b", null, s.name), s.note ? h("span.stat-s", null, s.note) : null),
+        h("button.btn.quiet.small", { type: "button", "aria-label": "Remove " + s.name, onclick: () => change(t.id, (x) => ({ ...x, myStops: (x.myStops || []).filter((y) => y.id !== s.id) }), `${s.name} taken off the trip.`) }, "Remove"))));
+  }
+
+  /* ---------- a trip opens as its own room (22 Dec 2026) ----------
+     The gold button, the window, the shelves and the list all open the trip here, over the page: its photos first, where you went,
+     getting ready, the rest under More. "Back to the room" (or the phone's Back, or Escape) returns to where you were. #trip/<id> opens it. */
+  const room = h("section.oy-room", { role: "dialog", "aria-modal": "true", "aria-label": "A trip", hidden: true, tabindex: "-1" });
+  room.innerHTML = `<header class="oy-top"><button class="oy-back" type="button">‹ Back to the room</button><b class="oy-name"></b></header><div class="oy-in"></div>`;
+  document.body.append(room);
+  const roomIn = room.querySelector(".oy-in");
+  let inRoom = null, pushed = false, keepY = 0;
+  function quiet() { timers.forEach((x) => clearInterval(x)); timers.clear(); room.querySelectorAll(".jr-play").forEach((b) => { b.textContent = "▶ Play the trip"; b.setAttribute("aria-pressed", "false"); }); }
+  function adopt(id, photoId) {
+    const card = $("#o-list").querySelector(`.trip[data-trip="${CSS.escape(id)}"]`); if (!card) return false;
+    if (card._build) card._build();
+    roomIn.replaceChildren(card); card.classList.add("in-room"); toggle(id, true);
+    if (photoId && card._jr && card._jr._go) card._jr._go(photoId);
+    room.querySelector(".oy-name").textContent = card.querySelector("h3").textContent;
+    room.setAttribute("aria-label", card.querySelector("h3").textContent);
+    if (justChanged === id) { card.classList.add("oy-flash"); setTimeout(() => card.classList.remove("oy-flash"), 2400); }
+    return true;
+  }
+  function putBack() { const c = roomIn.querySelector(".trip"); if (c) { c.classList.remove("in-room"); $("#o-list").append(c); toggle(c.dataset.trip, false); } roomIn.replaceChildren(); }
+  function enter(id, photoId) {
+    const was = inRoom;
+    if (!was) keepY = scrollY;
+    quiet(); if (was) putBack();
+    if (!adopt(id, photoId)) { if (was) leave(); return; }
+    inRoom = id; room.hidden = false; document.body.classList.add("oy-open");
+    const want = "#trip/" + encodeURIComponent(id);
+    if (location.hash !== want) { if (was || pushed) history.replaceState({ oyTrip: id }, "", want); else { history.pushState({ oyTrip: id }, "", want); pushed = true; } }
+    room.scrollTop = 0; room.focus({ preventScroll: true });
+  }
+  function leave(fromHistory) {
+    if (!inRoom) return;
+    inRoom = null; quiet(); putBack(); room.hidden = true; document.body.classList.remove("oy-open");
+    if (!fromHistory) { if (pushed) history.back(); else if (/^#trip\//.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); }
+    pushed = false;
+    const y = keepY; scrollTo(0, y); setTimeout(() => scrollTo(0, y), 80);
+  }
+  room.querySelector(".oy-back").onclick = () => leave();
+  room.addEventListener("scroll", () => room.classList.toggle("scrolled", room.scrollTop > 120), { passive: true });   /* the name shows in the bar once the title has gone up */
+  addEventListener("popstate", () => {
+    if (sheetOn && location.hash !== "#new-trip") closeSheet(true);
+    const m = location.hash.match(/^#trip\/(.+)$/);
+    if (inRoom && !m) leave(true); else if (m && decodeURIComponent(m[1]) !== inRoom) enter(decodeURIComponent(m[1]));
+    else if (location.hash === "#new-trip" && !sheetOn) openSheet(true);
+  });
+  document.addEventListener("keydown", (e) => { if (e.key !== "Escape" || document.querySelector(".jr-lb")) return; if (sheetOn) closeSheet(); else if (inRoom) leave(); });
+
+  /* ---------- filing a trip opens over the room too (round 2, 23 Dec 2026) ----------
+     The gold button's "File a trip", the suitcase and the shelf open this sheet: the suitcase from the painting, the name and two
+     dates, the rest under More. The form is the same one the tools hold (#o-form); it moves into the sheet while the sheet is open and
+     goes back when it closes. Filed, the new trip opens in its own room in the sheet's place. #new-trip opens it. */
+  const sheet = h("section.oy-room.oy-sheet", { role: "dialog", "aria-modal": "true", "aria-label": "File a trip", hidden: true, tabindex: "-1" });
+  sheet.innerHTML = `<header class="oy-top"><button class="oy-back" type="button">‹ Back to the room</button></header>
+    <div class="oy-in"><div class="oy-case" aria-hidden="true"></div><p class="oy-kick">A new trip</p><h2 class="oy-sh">Where to next?</h2>
+    <p class="oy-lede">A name and the two days. The packing list and the house checks are made from them, and you can add the place, the weather and who's coming under More.</p></div>`;
+  document.body.append(sheet);
+  const form = $("#o-form"), formHome = form.parentNode;
+  let sheetOn = false, sheetPushed = false, sheetY = 0;
+  function openSheet(fromHistory) {
+    if (sheetOn || inRoom) return;
+    sheetOn = true; sheetY = scrollY; sheet.querySelector(".oy-in").append(form);
+    sheet.hidden = false; document.body.classList.add("oy-open");
+    if (!fromHistory && location.hash !== "#new-trip") { history.pushState({ oySheet: 1 }, "", "#new-trip"); sheetPushed = true; }
+    sheet.scrollTop = 0; sheet.focus({ preventScroll: true });
+    if (matchMedia("(pointer: fine)").matches) form.name.focus({ preventScroll: true });   /* a phone's keyboard waits for a tap */
+  }
+  function closeSheet(fromHistory, keepPlace) {
+    if (!sheetOn) return;
+    sheetOn = false; sheet.hidden = true; formHome.append(form);
+    if (!inRoom) document.body.classList.remove("oy-open");
+    if (!fromHistory && !keepPlace) { if (sheetPushed) history.back(); else if (location.hash === "#new-trip") history.replaceState(null, "", location.pathname + location.search); }
+    sheetPushed = false;
+    if (!keepPlace) { const y = sheetY; scrollTo(0, y); setTimeout(() => scrollTo(0, y), 80); }
+  }
+  sheet.querySelector(".oy-back").onclick = () => closeSheet();
+
+  let paints = 0;
   function paint() {
     timers.forEach((x) => clearInterval(x)); timers.clear();
+    const stay = inRoom, roomY = room.scrollTop; if (stay) roomIn.replaceChildren();   /* the open trip is drawn again, in its room */
     const all = S.list("trips");
     const trips = [...all.filter((t) => !isPast(t)).sort((a, b) => a.start.localeCompare(b.start)), ...all.filter(isPast).sort((a, b) => b.start.localeCompare(a.start))];
     const el = $("#o-list");
     el.innerHTML = trips.length ? indexHTML(trips) : `<p class="empty">No trips yet.</p>`;
-    el.querySelectorAll(".ix-row").forEach((b) => b.addEventListener("click", () => {
-      toggle(b.dataset.open, true);
-      const c = document.querySelector(`.trip[data-trip="${CSS.escape(b.dataset.open)}"]`);
-      if (c) c.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
-    }));
+    el.querySelectorAll(".ix-row").forEach((b) => b.addEventListener("click", () => enter(b.dataset.open)));
     const health = readPillarHealth();
     const awayMeta = window.PB && PB.meta.get("away");
 
@@ -434,62 +571,102 @@
       const isAway = !!(awayMeta && awayMeta.tripId === t.id);
       const past = isPast(t), seed = seedOf(t), from = fromOf(t);
       const roadNote = t.car && !past   // a trip on record needs no packing count
-        ? `Bastion car kit: ${health.carItems} item(s) packed · Vehicle services due <=500 mi: ${health.sDue}`
+        ? `in the car kit: ${health.carItems} ${health.carItems === 1 ? "thing" : "things"} · car services due within 500 miles: ${health.sDue}`
         : "";
+      const days0 = Math.round((dparse(t.start) - dparse(TODAY)) / 864e5);
+      const when = past ? "" : t.start <= TODAY ? `You're away · day ${Math.round((dparse(TODAY) - dparse(t.start)) / 864e5) + 1} of ${nights(t) + 1}` : days0 === 0 ? "Leaves today" : days0 === 1 ? "Leaves tomorrow" : `Leaves in ${days0} days`;
       const card = h("div.trip" + (past ? ".past" : ""), { "data-trip": t.id },
         h("div.trip-head", null,
-          h("div.trip-route", null,
-            h("span.trip-from", null, from.name.toUpperCase()),
+          t.dest ? h("div.trip-route", null,   /* only where it says where to: with no place it only said the name again */
+            h("span.trip-from", null, from.name),
             h("span.trip-arrow", null, "⟶"),
-            h("span.trip-to", null, (t.dest || t.name || "").toUpperCase())
-          ),
-          isAway ? h("span.pill.soon", null, "Away mode on · Home screen prioritized") : past ? h("span.pill.rec", null, "On record · " + t.start.slice(0, 4)) : null
+            h("span.trip-to", null, t.dest)
+          ) : null,
+          isAway ? h("span.pill.soon", null, "Away mode on") : past ? h("span.pill.rec", null, "On record · " + t.start.slice(0, 4)) : when ? h("span.pill.soon", null, when) : null
         ),
         h("h3", null, t.name),
-        h("div.stat-s", null, `${t.dest ? esc(t.dest) + " · " : ""}${span(t)}${roadNote ? " · " + roadNote : ""}`),
-        h("button.btn.quiet.small.trip-toggle", { type: "button", "aria-expanded": "false", onclick: () => toggle(t.id) }, "Open trip file")
+        h("div.stat-s", null, `${span(t)} · ${nights(t) + 1} ${nights(t) ? "days" : "day"}${roadNote ? " · " + roadNote : ""}`),   /* the place is in the line above; the title said it once already */
+        saidEl(t, "top"),
+        h("button.btn.quiet.small.trip-toggle", { type: "button", "aria-expanded": "false", onclick: () => enter(t.id) }, "Open trip file")
       );
+      el.append(card);
+      /* the inside of a trip is made when it is first opened, or a moment after the page is drawn (round 2, 23 Dec 2026: nineteen
+         trip files with their maps and photo strips were built before the page could answer, 1.7 s on a phone) */
+      card._build = () => {
+      card._build = null;
       const body = h("div.trip-body", null);
+      /* the trip as a place (22 Dec 2026): its photos first, then where you went, then getting ready; the rest under More */
       const jr = journey(t, card); if (jr) body.append(jr);
-      const arc = h("div.journey", null); arc.innerHTML = mapSVG(t) || arcSVG(t); body.append(arc);
       card._jr = jr;
-      if (t.notes && past) body.append(h("p.trip-notes", null, t.notes));          // a trip on record: what it was, then its log
-      const tl = h("div", null); tl.innerHTML = timelineHTML(t) + daysHTML(t) + landmarksHTML(t); body.append(tl);
-      card.append(body);
-      if (t.notes && !past) body.append(h("p.trip-notes", null, t.notes));
-      if (seed && seed.budget) { const b = h("div", null); b.innerHTML = budgetHTML(seed.budget, legsOf(t)); body.append(b); }
-      if (seed && seed.plans) {
-        const d = h("details.plans", null, h("summary", null, `Planning notes from the sheet (${seed.plans.length})`));
-        for (const p of seed.plans) d.append(h("p", null, h("b", null, p.at), " · ", p.text));
-        body.append(d);
+      const route = h("section.oy-part.oy-route", null, h("h4.oy-h", null, past ? "Where you went" : "Where you're going"));
+      const arc = h("div.journey", null); arc.innerHTML = mapSVG(t) || arcSVG(t); route.append(arc);
+      const tl = h("div", null); tl.innerHTML = timelineHTML(t); route.append(tl);
+      const legBox = tl.querySelector(".legs"), legN = legBox ? legBox.children.length : 0;
+      if (legN > 6) {   /* a long trip: the first stops, then the rest on asking (a phone page stays short) */
+        legBox.classList.add("folded");
+        route.append(h("button.btn.quiet.small.oy-showall", { type: "button", onclick: (e) => { legBox.classList.remove("folded"); e.target.remove(); } }, `Show all ${legN} stops`));
       }
-      if (seed && seed.source) body.append(h("p.stat-s.trip-src", null, "Source: " + seed.source));
-      if (!past) body.append(h("div.checks", null,
-        h("div.check-col", null,
-          h("h4", null, "Packing — generated from this trip"),
-          ...TRIP.packingList(t).map((p) => h("label.check", null,
-            h("input", { type: "checkbox", ...(packs[p] ? { checked: "" } : {}), onchange: (ev) => { t.packState = t.packState || {}; t.packState[p] = ev.target.checked; S.set("trips", trips); } }),
-            " ", p
-          ))
-        ),
-        h("div.check-col", null,
-          h("h4", null, "Before you leave — the house (winter countdown)"),
-          ...[7, 5, 4, 3, 2, 1, 0].flatMap((d) => {
-            const group = TRIP.HOME_CHECKS.filter((c) => c.daysBefore === d);
-            if (!group.length) return [];
-            return [h("p.stat-s", { style: "margin:8px 0 2px;font-weight:700" }, d === 0 ? "Departure day" : `${d} day${d === 1 ? "" : "s"} before`),
-              ...group.map((c) => h("label.check", null,
-                h("input", { type: "checkbox", ...((t.homeState || {})[c.task] ? { checked: "" } : {}), onchange: (ev) => { t.homeState = t.homeState || {}; t.homeState[c.task] = ev.target.checked; S.set("trips", trips); } }),
-                " ", c.task, c.critical ? h("span.pill over", null, " critical") : null,
-                c.url ? h("a", { href: c.url, target: "_blank", rel: "noopener", class: "stat-s" }, " source ↗") : null
-              ))];
-          })
-        )
-      ));
-      body.append(h("div.row-actions", { style: "margin-top:8px" },
+      route.append(myStopsEl(t));
+      body.append(route);
+      if (t.notes) body.append(h("p.trip-notes", null, t.notes));
+      if (!past) {
+        const home = TRIP.HOME_CHECKS, ticked = home.filter((c) => (t.homeState || {})[c.task]).length, list = TRIP.packingList(t), packed = list.filter((p) => packs[p]).length;
+        /* counts only once something is ticked: "0 of 50" counted nothing (round 2, 23 Dec 2026) */
+        const houseWords = () => { const n = home.filter((c) => (t.homeState || {})[c.task]).length; return n ? `The house before you leave · ${n} of ${home.length} done` : "The house before you leave"; };
+        const packWords = () => { const n = list.filter((p) => (t.packState || {})[p]).length; return n ? `Packing, made from this trip · ${n} of ${list.length} packed` : `Packing, made from this trip · ${list.length} ${list.length === 1 ? "thing" : "things"}`; };
+        const houseH = h("h4.oy-h", null, houseWords()), packH = h("h4.oy-h", null, packWords());
+        const tally = () => { houseH.textContent = houseWords(); packH.textContent = packWords(); };
+        /* the first five checks, in the order they come due, and the rest on asking (fifty was four phone screens of boxes) */
+        const SHOW = 5, firstBox = h("div.oy-first"), restBox = h("div.oy-rest", { hidden: true });
+        let shown = 0;
+        for (const d of [7, 5, 4, 3, 2, 1, 0]) {
+          const group = home.filter((c) => c.daysBefore === d); if (!group.length) continue;
+          let into = shown < SHOW ? firstBox : restBox, head = null;
+          const title = () => h("p.stat-s.oy-when", null, d === 0 ? "The day you leave" : `${d} day${d === 1 ? "" : "s"} before`);
+          for (const c of group) {
+            const box = shown < SHOW ? firstBox : restBox;
+            if (box !== into || !head) { into = box; head = title(); into.append(head); }
+            into.append(h("label.check", null,
+              h("input", { type: "checkbox", ...((t.homeState || {})[c.task] ? { checked: "" } : {}), onchange: (ev) => { t.homeState = t.homeState || {}; t.homeState[c.task] = ev.target.checked; S.set("trips", trips); tally(); } }),
+              " ", c.task, c.critical ? h("span.pill over", null, " important") : null,
+              c.url ? h("a", { href: c.url, target: "_blank", rel: "noopener", class: "stat-s" }, " source ↗") : null));
+            shown++;
+          }
+        }
+        const others = home.length - Math.min(SHOW, home.length);
+        const houseBox = h("section.oy-house", null, houseH, firstBox, restBox,
+          others ? h("button.btn.quiet.small.oy-showall", { type: "button", "aria-expanded": "false", onclick: (e) => { const on = restBox.hidden; restBox.hidden = !on; e.target.setAttribute("aria-expanded", String(on)); e.target.textContent = on ? "Show fewer" : `Show the other ${others} checks`; } }, `Show the other ${others} checks`) : null);
+        body.append(h("section.oy-part.checks", null,
+          h("div.check-col", null,
+            packH,
+            ...list.map((p) => h("label.check", null,
+              h("input", { type: "checkbox", ...(packs[p] ? { checked: "" } : {}), onchange: (ev) => { t.packState = t.packState || {}; t.packState[p] = ev.target.checked; S.set("trips", trips); tally(); } }),
+              " ", p
+            ))
+          ),
+          h("div.check-col", null, houseBox)
+        ));
+      }
+      const edit = editForm(t), addStop = stopForm(t);
+      const open1 = (f) => { [edit, addStop].forEach((x) => { if (x !== f) x.hidden = true; }); f.hidden = !f.hidden; if (!f.hidden) { const i = f.querySelector("input"); if (i) i.focus(); f.scrollIntoView({ block: "nearest" }); } };
+      const sayActs = saidEl(t, "acts"); if (sayActs) body.append(sayActs);
+      body.append(h("div.row-actions.oy-acts", null,
         isAway
-          ? h("button.btn.quiet.small", { type: "button", onclick: () => { setAway(null); paint(); } }, "End away mode")
-          : past ? null : h("button.btn.small", { type: "button", onclick: () => { setAway(t); toast("Away mode ON — Hub Picture panel switched"); paint(); } }, "Set away mode"),
+          ? h("button.btn.quiet.small", { type: "button", onclick: () => { setAway(null); said = { id: t.id, where: "acts", msg: "Away mode is off.", undo: () => { setAway(t, true); paint(); } }; paint(); } }, "End away mode")
+          : past ? null : h("button.btn.small", { type: "button", onclick: () => { setAway(t); if (awayWarnedFor) return; said = { id: t.id, where: "acts", msg: "Away mode is on: the city shows this trip until you're back.", undo: () => { setAway(null); paint(); } }; paint(); } }, "Set away mode"),
+        h("button.btn.quiet.small", { type: "button", "aria-expanded": "false", onclick: (e) => { open1(edit); e.target.setAttribute("aria-expanded", String(!edit.hidden)); } }, "Change name or dates"),
+        h("button.btn.quiet.small", { type: "button", onclick: () => open1(addStop) }, "Add a stop")
+      ), edit, addStop);
+      const more = h("details.oy-more", null, h("summary", null, "More about this trip"));
+      const extra = h("div", null); extra.innerHTML = daysHTML(t) + landmarksHTML(t); more.append(extra);
+      if (seed && seed.budget) { const b = h("div", null); b.innerHTML = budgetHTML(seed.budget, legsOf(t)); more.append(b); }
+      if (seed && seed.plans) {
+        const d = h("details.plans", null, h("summary", null, `Your planning notes (${seed.plans.length})`));
+        for (const p of seed.plans) d.append(h("p", null, h("b", null, p.at), " · ", p.text));
+        more.append(d);
+      }
+      if (seed && seed.source) more.append(h("p.stat-s.trip-src", null, "Source: " + seed.source));
+      more.append(h("div.row-actions", { style: "margin-top:12px" },
         h("button.btn.quiet.small", {
           type: "button",
           onclick: () => {
@@ -497,14 +674,26 @@
             if (window.PB) { PB.deadlines.unpublish("odyssey", t.id + ":out"); PB.deadlines.unpublish("odyssey", t.id + ":back"); }
             if (isAway) setAway(null);
             S.remove("trips", t.id); paint();
-            toast("Trip deleted", 6000, () => { S.set("trips", prev); prev.forEach((x) => publishTrip(x)); paint(); });
+            toast(`${t.name} deleted.`, 8000, () => { S.set("trips", prev); prev.forEach((x) => publishTrip(x)); paint(); });
           },
         }, "Delete trip")
       ));
-      el.append(card);
-      if (open.has(t.id) || (!past && !open.size)) toggle(t.id, true);
+      body.append(more);
+      card.append(body);
+      };
     }
-    if (typeof paintAtlas === "function" && atlasReady) paintAtlas();
+    const gen = ++paints; delete el.dataset.built;
+    if (stay) { if (adopt(stay)) room.scrollTop = roomY; else leave(); }
+    justChanged = null; said = null;
+    /* the rest, one trip at a time while the phone is idle; #o-list[data-built] once every trip file is made */
+    const idle = window.requestIdleCallback || ((f) => setTimeout(() => f({ timeRemaining: () => 8 }), 30));
+    const step = (dl) => {
+      if (gen !== paints) return;
+      let c; do { c = [...document.querySelectorAll(".trip[data-trip]")].find((x) => x._build); if (c) c._build(); } while (c && dl.timeRemaining() > 6);
+      if (c) idle(step, { timeout: 400 }); else el.dataset.built = "1";
+    };
+    idle(step, { timeout: 400 });
+    if (typeof paintAtlas === "function" && atlasReady) idle(() => { if (gen === paints) paintAtlas(); }, { timeout: 600 });   /* the atlas sits in a closed section: drawn once the page has answered */
   }
 
   /* Shipped dataset panels (odyssey-data.js): read-only — his record, rendered as an
@@ -676,7 +865,7 @@
     if (b.dataset.reg) { at.reg = b.dataset.reg; at.trip = null; at.pl = null; }
     else if (b.dataset.trip != null && b.matches("[data-trip]")) { at.trip = b.dataset.trip || null; at.pl = null; }
     else if (b.dataset.pl) at.pl = at.pl === b.dataset.pl ? null : b.dataset.pl;
-    else if (b.dataset.open) { const id = b.dataset.open; toggle(id, true); const c = document.querySelector(`.trip[data-trip="${CSS.escape(id)}"]`); if (c) c.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); return; }
+    else if (b.dataset.open) { enter(b.dataset.open); return; }   /* a place's visit opens that trip in its room */
     paintAtlas();
   });
 
@@ -693,7 +882,16 @@
     e.preventDefault(); const f = e.target;
     const bad = TRIP.checkDates(f.start.value, f.end.value); if (bad) return PK.need ? PK.need(f.end, bad) : toast(bad);   // a return before the departure was filed as a 0-night trip (22 Dec 2026)
     const t = S.add("trips", { name: f.name.value.trim(), dest: f.dest.value.trim(), start: f.start.value, end: f.end.value, cold: f.cold.checked, rain: f.rain.checked, beach: f.beach.checked, work: f.work.checked, car: f.car.checked, kids: f.kids.checked });
-    publishTrip(t); f.reset(); toast("Trip filed"); paint();
+    publishTrip(t); f.reset(); justChanged = t.id;
+    /* filed: the new trip opens as its room, in the sheet's place in the history, and says so at its top with Undo (no toast over it) */
+    said = { id: t.id, where: "top", msg: `Filed. ${TRIP.packingList(t).length} things to pack and the house checks are below.`, undo: () => {
+      if (window.PB) { PB.deadlines.unpublish("odyssey", t.id + ":out"); PB.deadlines.unpublish("odyssey", t.id + ":back"); }
+      S.remove("trips", t.id); paint(); toast("The trip is taken back.");
+    } };
+    paint();   /* the trip's top line, with the note, is drawn here */
+    document.querySelectorAll("body > .toast").forEach((o) => o.remove());   /* an earlier "pick a day" is answered now */
+    if (sheetOn) { const wasPushed = sheetPushed; closeSheet(false, true); if (wasPushed) pushed = true; else if (location.hash === "#new-trip") history.replaceState(null, "", location.pathname + location.search); }
+    enter(t.id);
   });
   $("#export").onclick = () => download(`odyssey_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); for (const t of S.list("trips")) publishTrip(t); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
@@ -706,14 +904,11 @@
     trips: () => S.list("trips").filter((t) => t.start),
     photos: (id) => PH[id] || [],
     isPast, nights, span, longDate, seedOf,
-    openTrip(id, photoId) {
-      toggle(id, true); const c = document.querySelector(`.trip[data-trip="${CSS.escape(id)}"]`); if (!c) return;
-      if (photoId && c._jr && c._jr._go) c._jr._go(photoId);
-      /* on a phone the page's panels are sections one at a time: open the one that holds the trip first */
-      if (PK.reveal) { PK.reveal(c); requestAnimationFrame(() => { c.scrollIntoView({ block: "start" }); const b = document.querySelector(".bar"); scrollBy(0, -((b ? b.getBoundingClientRect().bottom : 60) + 64)); }); }
-      else c.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
-    },
+    openTrip(id, photoId) { enter(id, photoId); },
+    closeTrip: () => leave(),
+    fileTrip: () => openSheet(),
   };
+  { const m = location.hash.match(/^#trip\/(.+)$/); if (m) enter(decodeURIComponent(m[1])); else if (location.hash === "#new-trip" || location.hash === "#o-form") openSheet(true); }   /* a link to one trip opens it; a link to the form opens the sheet */
 
   /* Mountain Departure Lockup & Return Thaw Checklist */
   (function mountOdysseyLockup() {
@@ -736,10 +931,10 @@
       const st = read();
       const done = ITEMS.filter(([k]) => !!st[k]).length;
       box.innerHTML = `<div class="row-actions" style="justify-content:space-between;align-items:center">
-          <h2 style="margin:0">Mountain House Departure Lockup &amp; Return Thaw</h2>
-          <span class="pill">${done} / ${ITEMS.length} checked</span>
+          <h2 style="margin:0">Leaving the house, and coming home</h2>
+          ${done ? `<span class="pill">${done} / ${ITEMS.length} checked</span>` : ""}
         </div>
-        <p class="stat-s" style="margin:6px 0 10px">Pre-trip freeze, water, pet and return checklist for leaving the mountain house empty in winter.</p>
+        <p class="stat-s" style="margin:6px 0 10px">Water, heat, pets and mail before the house sits empty in winter, and the water back on when you're home.</p>
         <div style="display:grid;gap:6px">${ITEMS.map(([k, label]) =>
           `<label class="check"><input type="checkbox" data-lk="${k}" ${st[k] ? "checked" : ""}> ${esc(label)}</label>`
         ).join("")}</div>

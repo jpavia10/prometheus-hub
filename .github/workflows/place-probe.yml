@@ -14,7 +14,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: place-probe-${{ github.event.inputs.ref || github.ref_name }}
+  group: place-probe-${{ github.event.inputs.ref || github.ref_name }}-${{ github.event.inputs.pillar }}
   cancel-in-progress: true
 jobs:
   probe:
@@ -25,7 +25,7 @@ jobs:
         id: s
         run: |
           REF="${{ github.event.inputs.ref || github.ref_name }}"
-          P="${{ github.event.inputs.pillar }}"; [ -z "$P" ] && P="${REF#duet/}"; P="$(echo "$P" | tr -cd 'a-z0-9_-')"
+          P="${{ github.event.inputs.pillar }}"; [ -z "$P" ] && P="${REF#duet/}" && P="${P#r2-}"; P="$(echo "$P" | tr -cd 'a-z0-9_-')"
           echo "ref=$REF" >> $GITHUB_OUTPUT; echo "pillar=$P" >> $GITHUB_OUTPUT
       - uses: actions/checkout@v4
         with: { ref: "${{ steps.s.outputs.ref }}", path: after }
@@ -54,9 +54,10 @@ jobs:
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # many probes publish at once: retry with a random wait so they do not keep colliding
           for i in $(seq 1 12); do
-            rm -rf pub; git clone -q --depth 1 --branch review-shots "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pub || exit 1
-            rm -rf "pub/$D"; mkdir -p "pub/$D"; cp -r out/* "pub/$D/"
-            cd pub; git add -A; git commit -q -m "probe: ${{ steps.s.outputs.pillar }} $SHA"
+            rm -rf pub; git clone -q --depth 1 --filter=blob:none --sparse --branch review-shots "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pub || exit 1
+            # only this run's folder is checked out: the branch holds thousands of pictures and a full clone took 20+ minutes (22 Dec 2026)
+            git -C pub sparse-checkout set "$D"; rm -rf "pub/$D"; mkdir -p "pub/$D"; cp -r out/* "pub/$D/"
+            cd pub; git add -A "$D"; git commit -q -m "probe: ${{ steps.s.outputs.pillar }} $SHA"
             if git push -q origin HEAD:review-shots; then exit 0; fi
             cd ..; sleep $(( (RANDOM % 15) + i * 3 ))
           done

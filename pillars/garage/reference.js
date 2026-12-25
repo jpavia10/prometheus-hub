@@ -55,7 +55,7 @@
   function start() {
     const grid = document.querySelector("#app section.grid"); if (!grid) return;
     baseline(grid);
-    PK.ref(PK.refPanel(grid, { title: "From the owner's manuals", sub: "Oil, fluids, capacities, pressures and torques, each with its manual page and the manual's own line." }), {
+    PK.ref(PK.refPanel(grid, { title: "From the manuals", sub: "Oil, fluids, capacities, pressures and torques, each with its manual page and the manual's own line." }), {
       rows: R.specs, group: (r) => (/Kia/.test(r.vehicle) ? "Sorento Hybrid" : "MT-07"),
       title: (r) => r.item.charAt(0).toUpperCase() + r.item.slice(1), value: (r) => r.value,
       meta: (r) => [/Kia/.test(r.vehicle) ? "2025 Sorento Hybrid" : "2021 MT-07", `p. ${r.page}`], url: (r) => r.url, quote: (r) => r.quote,

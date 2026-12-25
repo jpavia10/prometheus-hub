@@ -18,60 +18,71 @@
     ["water", "Water", "cups", "1"],
     ["mood", "Mood", "1-5", "1"]
   ];
-  const GOALS = { weight: null, sleep: 7.5, steps: 8000, train: 30, calories: 2200, protein: 150, water: 8, mood: 4 };
-  if (!S.get("goals")) S.set("goals", GOALS);
+  /* Targets are yours or nothing (22 Dec 2026, second room): the page used to write 7.5 h, 8,000 steps, 30 min, 2,200 kcal, 150 g,
+     8 cups and mood 4 into your targets the first time it opened, and the arches, rings and radar measured you against them. Now an
+     empty target stays empty. A stored set that is exactly that old starting set is put aside under "goals_seeded" (kept, exported,
+     one tap brings it back from Your targets); anything you changed yourself stays as it is. */
+  const GOALS = { weight: null, sleep: null, steps: null, train: null, calories: null, protein: null, water: null, mood: null };
+  const SEEDED = { weight: null, sleep: 7.5, steps: 8000, train: 30, calories: 2200, protein: 150, water: 8, mood: 4 };
+  (function putAsideSeed() {
+    const g = S.get("goals"); if (!g || typeof g !== "object") return;
+    const keys = Object.keys(SEEDED); if (Object.keys(g).length !== keys.length || !keys.every((k) => (g[k] ?? null) === SEEDED[k])) return;
+    if (S.get("goals_seeded") == null) S.set("goals_seeded", g);
+    try { localStorage.removeItem("prometheus.apollo.goals"); } catch (_) { /* stays as it was */ }
+  })();
 
   app.innerHTML = `
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="t-today" aria-controls="p-today">Today &amp; Radar</button>
-      <button class="tab" role="tab" id="t-trend" aria-controls="p-trend">Review &amp; Trends</button>
-      <button class="tab" role="tab" id="t-data" aria-controls="p-data">Foods &amp; 40 Labs</button>
-      <button class="tab" role="tab" id="t-hist" aria-controls="p-hist">History &amp; Goals</button>
+      <button class="tab" role="tab" id="t-today" aria-controls="p-today">Today</button>
+      <button class="tab" role="tab" id="t-trend" aria-controls="p-trend">Trends</button>
+      <button class="tab" role="tab" id="t-data" aria-controls="p-data">Foods and labs</button>
+      <button class="tab" role="tab" id="t-hist" aria-controls="p-hist">History</button>
     </div>
 
     <section id="p-today" role="tabpanel" class="grid">
-      <div class="glass lit span-4"><div class="stat-k">Logging Streak</div><div class="stat-v big" id="a-streak">0</div><div class="stat-s" id="a-streak-s">days logged in a row</div></div>
-      <div class="glass span-4"><h2>7-Axis Biometric Radar</h2><canvas id="a-radar" style="width:100%;height:220px;display:block"></canvas></div>
-      <div class="glass span-4"><h2>This Week vs Targets</h2><div id="a-goalbars"></div></div>
+      <div class="glass lit span-4"><div class="stat-k">Days in a row</div><div class="stat-v big" id="a-streak">0</div><div class="stat-s" id="a-streak-s">days logged in a row</div></div>
+      <div class="glass span-4"><h2>Your week against your targets</h2><div id="a-goalbars"></div></div>
+      <details class="glass span-4 a-fold"><summary>Your week as one shape</summary><canvas id="a-radar" style="width:100%;height:220px;display:block"></canvas></details>
 
-      <div class="glass span-12">
-        <h2>Log a Day — Quick Actions</h2>
+      <details class="glass span-12 a-fold a-every">
+        <summary>Every field, any day</summary>
         <div class="row-actions" style="flex-wrap:wrap;gap:8px;margin:8px 0 12px">
-          <button class="btn quiet small" id="aq-copy" type="button">Carry Forward Yesterday</button>
-          <button class="btn quiet small" id="aq-water" type="button">+2 Cups Water</button>
-          <button class="btn quiet small" id="aq-steps" type="button">+2,000 Steps</button>
+          <button class="btn quiet small" id="aq-copy" type="button">Same as yesterday</button>
+          <button class="btn quiet small" id="aq-water" type="button">+2 cups water</button>
+          <button class="btn quiet small" id="aq-steps" type="button">+2,000 steps</button>
         </div>
         <form class="form" id="a-form">
           <label class="f">Day<input name="date" type="date" required></label>
           ${FIELDS.map(([k, l, u, st]) => `<label class="f">${l}${u ? " (" + u + ")" : ""}<input name="${k}" type="number" step="${st}" min="0" ${k === "mood" ? 'max="5"' : ""}></label>`).join("")}
-          <label class="f wide">Training / food note<input name="what" maxlength="120" placeholder="Upper push + 800ml water + high-protein breakfast"></label>
+          <label class="f wide">What you did or ate<input name="what" maxlength="120"></label>
           <div class="wide row-actions"><button class="btn" type="submit">Save day</button></div>
         </form>
-      </div>
+      </details>
     </section>
 
     <section id="p-trend" role="tabpanel" class="grid">
-      <div class="glass lit span-6"><h2>Weekly Clinical &amp; Habit Review (7d vs 30d)</h2><div id="a-review"></div></div>
-      <div class="glass span-6"><h2>Import Health Connect / Apple Health JSON</h2>
-        <p class="sub">Paste or load JSON array/object of dated vitals ({date, steps, sleep, weight, calories, protein}). Merged safely on this device.</p>
+      <div class="glass lit span-6"><h2>This week against the last thirty days</h2><div id="a-review"></div></div>
+      <details class="glass span-6 a-fold"><summary>Bring in days from your phone</summary>
+        <p class="sub">Paste what your phone's health app exported, or pick the file: one entry per day with its date and any of steps, sleep, weight, calories and protein. It adds to the days you have here and keeps what it doesn't mention.</p>
         <form class="form" id="a-hc-form">
-          <label class="f wide"><textarea id="a-hc-json" rows="4" aria-label="Health Connect JSON" placeholder='[{"date":"2026-11-12","steps":9400,"sleep":7.8,"weight":181.5}]'></textarea></label>
-          <div class="wide row-actions"><button class="btn small" type="submit">Merge JSON</button><button class="btn quiet small" id="a-hc-file" type="button">Load JSON file</button></div>
+          <label class="f wide"><textarea id="a-hc-json" rows="4" aria-label="What your phone exported"></textarea></label>
+          <div class="wide row-actions"><button class="btn small" type="submit">Add these days</button><button class="btn quiet small" id="a-hc-file" type="button">Pick the file</button></div>
         </form>
-      </div>
+      </details>
       ${["weight", "sleep", "steps", "train", "protein", "calories"].map((k) => `<div class="glass span-4"><div class="stat-k">${FIELDS.find((f) => f[0] === k)[1]}</div><div class="stat-v" id="at-${k}-v">—</div><div class="stat-s" id="at-${k}-s"></div><canvas class="spark" id="at-${k}" style="width:100%;height:70px;display:block"></canvas></div>`).join("")}
     </section>
 
     <section id="p-data" role="tabpanel" class="grid">
       <div id="apollo-data" class="span-12"></div>
-      <div id="apollo-biomarkers" class="glass span-12"></div>
+      <details class="glass span-12 a-fold"><summary>Lab markers and their ranges</summary><div id="apollo-biomarkers"></div></details>
     </section>
 
     <section id="p-hist" role="tabpanel" class="grid">
-      <div class="glass span-8 scroll-x"><h2>Logged Days</h2>
+      <div class="glass span-8 scroll-x"><h2>Every day you logged</h2>
         <table class="t"><thead><tr><th>Day</th>${FIELDS.map((f) => `<th>${f[1]}</th>`).join("")}<th></th></tr></thead><tbody id="a-rows"></tbody></table>
       </div>
-      <div class="glass span-4"><h2>Your Targets</h2>
+      <div class="glass span-4" id="a-targets"><h2>Your targets</h2>
+        <p class="stat-s" id="a-goals-note">Set the ones you want; the arches fill toward them. Leave one empty and nothing is assumed.</p>
         <form class="form" id="a-goals">${Object.keys(GOALS).map((k) => `<label class="f">${FIELDS.find((f) => f[0] === k)?.[1] || k}<input name="${k}" type="number" step="0.1" min="0"></label>`).join("")}
           <div class="wide row-actions"><button class="btn" type="submit">Save targets</button></div>
         </form>
@@ -134,6 +145,15 @@
       return { days: d, goals: { ...GOALS, ...S.get("goals", GOALS) }, streak: streak(d), review: computeReview(d, day()), labs: S.get("labs", {}), meals: S.list("meals") };
     },
     computeReview,
+    fields: FIELDS,
+    /* the room's own log (room.js): put one day, give back exactly what was there before so Undo can restore it */
+    put(date, rec) {
+      const x = days(), was = x[date] ? { ...x[date] } : null;
+      if (rec && Object.keys(rec).length) x[date] = rec; else delete x[date];
+      S.set("days", x);
+      if (rec && Object.keys(rec).length && window.PB && PB.events) PB.events.publish({ type: "apollo.day.logged", pillar: "apollo", title: `${date}${rec.what ? " · " + rec.what : ""}` });
+      if (F.date.value === date) fill(); paint(); notify(); return was;
+    },
   };
   if (typeof window !== "undefined") window.APOLLO = APOLLO_API;
   if (typeof globalThis !== "undefined") globalThis.APOLLO = APOLLO_API;
@@ -146,15 +166,10 @@
     const c = cv.getContext ? cv.getContext("2d") : null; if (!c) return;
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, W, H);
-    const axes = [
-      ["Sleep", avg(lastN(d, "sleep", 7)), g.sleep || 7.5],
-      ["Steps", avg(lastN(d, "steps", 7)), g.steps || 8000],
-      ["Train", avg(lastN(d, "train", 7)), g.train || 30],
-      ["Protein", avg(lastN(d, "protein", 7)), g.protein || 150],
-      ["Water", avg(lastN(d, "water", 7)), g.water || 8],
-      ["Kcal", avg(lastN(d, "calories", 7)), g.calories || 2200],
-      ["Mood", avg(lastN(d, "mood", 7)), g.mood || 4]
-    ];
+    /* only the measures you set a target for: a shape against made-up targets said nothing about you (22 Dec 2026) */
+    const axes = [["Sleep", "sleep"], ["Steps", "steps"], ["Training", "train"], ["Protein", "protein"], ["Water", "water"], ["Calories", "calories"], ["Mood", "mood"]]
+      .filter(([, k]) => g[k] > 0).map(([n, k]) => [n, avg(lastN(d, k, 7)), g[k]]);
+    if (axes.length < 3) { c.font = "14px system-ui, sans-serif"; c.fillStyle = "#cfc6b4"; c.textAlign = "center"; c.fillText("Set three targets or more", W / 2, H / 2 - 8); c.fillText("and your week takes a shape here.", W / 2, H / 2 + 14); return; }
     const cx = W / 2, cy = H / 2 + 4, R = Math.min(W, H) * 0.34;
     const cs = typeof getComputedStyle === "function" ? getComputedStyle(document.body) : { getPropertyValue: () => "" };
     const ac = cs.getPropertyValue("--accent").trim() || "#ff9d5c", ac2 = cs.getPropertyValue("--accent-2").trim() || "#4de8ff";
@@ -168,7 +183,7 @@
       });
       c.closePath(); c.stroke();
     });
-    c.font = "10px system-ui, sans-serif"; c.fillStyle = "#b8c4de"; c.textAlign = "center";
+    c.font = "13px system-ui, sans-serif"; c.fillStyle = "#cfc6b4"; c.textAlign = "center";
     axes.forEach(([label], i) => {
       const a = -Math.PI / 2 + (i / axes.length) * Math.PI * 2;
       c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); c.stroke();
@@ -188,14 +203,18 @@
     const d = days(), g = { ...GOALS, ...S.get("goals", GOALS) };
     const st = streak(d);
     $("#a-streak").textContent = st;
-    $("#a-streak-s").textContent = Object.keys(d).length + " total days captured";
+    $("#a-streak-s").textContent = Object.keys(d).length + " days logged in all";
     $("#a-goalbars").innerHTML = ["sleep", "steps", "train", "protein", "water"].map((k) => {
       const a = avg(lastN(d, k, 7)), goal = g[k], f = FIELDS.find((x) => x[0] === k);
       if (!goal || !f) return "";
       const pct = a == null ? 0 : Math.min(100, (a / goal) * 100);
       return `<div class="gb"><div class="gb-h"><span>${f[1]}</span><span class="meta">${a == null ? "—" : num(a, k === "sleep" ? 1 : 0)} / ${goal} ${f[2]}</span></div><div class="gb-t"><div class="gb-f" style="width:${pct}%"></div></div></div>`;
-    }).join("");
+    }).join("") || `<p class="stat-s">No targets yet. Set them under History, and this shows your week against them.</p>`;
     drawRadar(d, g);
+    const seed = S.get("goals_seeded"), note = $("#a-goals-note");
+    if (note) { note.replaceChildren(document.createTextNode("Set the ones you want; the arches fill toward them. Leave one empty and nothing is assumed."));
+      if (seed && !S.get("goals")) { const b = h("button.btn.quiet.small", { type: "button" }, "Use the starting targets"); b.onclick = () => { S.set("goals", seed); toast("Starting targets in use", 8000, () => { try { localStorage.removeItem("prometheus.apollo.goals"); } catch (_) {} paint(); notify(); }); paint(); notify(); };
+        note.append(document.createElement("br"), document.createTextNode("The page once filled in starting targets for you (7.5 h sleep, 8,000 steps, 30 min training, 8 cups water and more). They are put aside, not lost. "), b); } }
 
     const rev = computeReview(d, day());
     const revRows = REVIEW_KEYS.map((k) => {
@@ -257,7 +276,7 @@
   function mergeHealthJson(rawText) {
     const parsed = JSON.parse(rawText);
     const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.days) ? parsed.days : Object.entries(parsed).map(([date, obj]) => ({ date, ...(obj || {}) })));
-    const cur = days(); let count = 0;
+    const cur = days(), before = JSON.stringify(cur); let count = 0;
     for (const row of list) {
       const dt = String(row.date || row.day || "").slice(0, 10);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dt)) continue;
@@ -267,16 +286,16 @@
       if (row.stepCount != null) next.steps = +row.stepCount;
       cur[dt] = next; count++;
     }
-    S.set("days", cur); toast(`Merged ${count} health days`); fill(); paint(); notify();
+    S.set("days", cur); toast(`Added ${count} days from your phone`, 10000, () => { S.set("days", JSON.parse(before)); fill(); paint(); notify(); toast("Put back as it was"); }); fill(); paint(); notify();
   }
   $("#a-hc-form").addEventListener("submit", (e) => {
     e.preventDefault();
     try { mergeHealthJson($("#a-hc-json").value); $("#a-hc-json").value = ""; }
-    catch (err) { toast("Invalid JSON: " + err.message); }
+    catch (err) { toast("That text could not be read as days: " + err.message); }
   });
   $("#a-hc-file").onclick = async () => {
     const f = await pickFile(); if (!f) return;
-    try { mergeHealthJson(await f.text()); } catch (err) { toast("Import error: " + err.message); }
+    try { mergeHealthJson(await f.text()); } catch (err) { toast("That file could not be read: " + err.message); }
   };
 
   $("#a-goals").addEventListener("submit", (e) => {
@@ -291,17 +310,18 @@
   tabs(app, (id) => { if (id === "p-today" || id === "p-trend") { fill(); paint(); } });
   paint();
 
-  /* 4,632 ft Mountain Hydration & Zone-2 Aerobic Heart-Rate Calculator */
+  /* Water and easy-pace heart rate: two rules of thumb */
   (function mountApolloAltitude() {
     const host = $("#app");
     if (!host || typeof host.appendChild !== "function" || $("#ap-alt-v2")) return;
-    const sec = h("section.glass", { id: "ap-alt-v2", style: "margin-top:14px" });
-    sec.innerHTML = `<h2>High-Elevation Hydration &amp; Zone-2 Aerobic Target</h2>
-      <p class="stat-s">Dry air above 4,000 ft increases respiratory water loss (~16 oz/day baseline); pair hydration with Karvonen/Maffetone Zone-2 aerobic pacing.</p>
+    /* folded (22 Dec 2026): two rules of thumb, said as rules of thumb, closed until you want them */
+    const sec = h("details.glass.a-fold", { id: "ap-alt-v2", style: "margin-top:14px" });
+    sec.innerHTML = `<summary>Water and easy-pace heart rate</summary>
+      <p class="stat-s">Rules of thumb, not measurements: half your weight in ounces of water a day, 12 oz more for each half hour of training and 16 oz more for dry mountain air; for an easy aerobic pace, 180 minus your age, and up to ten beats under it.</p>
       <div class="form" style="margin-top:8px">
-        <label class="f">Body Weight (lb)<input id="apa-wt" type="number" min="80" max="400" placeholder="lb"></label>
+        <label class="f">Weight (lb)<input id="apa-wt" type="number" min="80" max="400" placeholder="lb"></label>
         <label class="f">Training (min)<input id="apa-min" type="number" min="0" max="300" placeholder="min"></label>
-        <label class="f">Age (yrs)<input id="apa-age" type="number" min="15" max="95" placeholder="yrs"></label>
+        <label class="f">Age (years)<input id="apa-age" type="number" min="15" max="95" placeholder="yrs"></label>
       </div>
       <div id="apa-out" class="stat-s" style="margin-top:8px"></div>`;
     host.appendChild(sec);
@@ -319,14 +339,14 @@
       const parts = [];
       if (wt != null) {
         const oz = Math.round(wt * 0.5) + Math.round((mins / 30) * 12) + 16;
-        parts.push(`<span class="pill">Hydration: ${oz} oz / day (${(oz * 0.0296).toFixed(1)} L)</span> incl. +16 oz mountain altitude buffer`);
+        parts.push(`<span class="pill">Water: ${oz} oz a day (${(oz * 0.0296).toFixed(1)} L)</span> with the 16 oz for mountain air`);
       }
       if (age != null) {
         const z2Hi = 180 - age, z2Lo = z2Hi - 10;
-        parts.push(`<span class="pill">Zone-2 Aerobic Band: ${z2Lo}–${z2Hi} bpm</span>`);
+        parts.push(`<span class="pill">Easy pace: ${z2Lo}–${z2Hi} beats a minute</span>`);
       }
       if (!parts.length) {
-        $("#apa-out").textContent = "Enter your body weight and age above (or log a day in Apollo) to calculate altitude hydration and Zone-2 heart-rate targets.";
+        $("#apa-out").textContent = "Type your weight and age (or log your weight today) to see both.";
         return;
       }
       $("#apa-out").innerHTML = parts.join(" · ");
