@@ -8,14 +8,14 @@
    hits(x, y) says whether a spot is in the light at this moment: the raiders are seen by it (wonder.js). */
 import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js"; import { IDX, PLOT } from "./land.js"; import { D8 } from "./walls.js";
 /* seconds for one turn; how far the light goes and from where on it grows weaker, in tiles; */ export const TURN = 40, REACH = 90, WANE = 60;
-/* half an arm, as the sine of its angle: nothing beyond the first, all of it within the second (it is half as bright 4.5 degrees from its middle). And the fire itself is no point: so many tiles more on each side */ export const EDGE = .135, CORE = .02, BROAD = .35;
+/* half an arm, as the sine of its angle: nothing beyond the first, all of it at the second, and softly less between (it is half as bright 4.5 degrees from its middle). And the fire itself is no point: so many tiles more on each side */ export const EDGE = .157, CORE = 0, BROAD = .35;
 /* directions, distances, and how long one distance is */ export const WAYS = 1024, STEPS = 256, STEP = (REACH + 2) / STEPS;
 /* how much light there is before the sky is dark: 0 by day, 1 at night. glow: how the windows shine at this hour (sky.js) */ export const darkness = (glow) => { const t = Math.min(1, Math.max(0, (glow - .55) / .43)); return t * t * (3 - 2 * t); };
 const TAU = Math.PI * 2, CHUNK = 15, WILD = 40, CELL = .25, HALF = Math.ceil((REACH + 3) / CELL), SIDE = HALF * 2, GRID = 2, GN = Math.ceil((REACH + 4) / GRID) * 2 + 1, NONE = -1e6;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 /* which way one arm points at a moment, in radians from south (+y) toward east (+x); the other points the opposite way. t: seconds */ export const angleAt = (t) => ((t % TURN + TURN) % TURN) / TURN * TAU;
 /* how much of an arm falls on a spot dx, dy from the fire, with nothing in the way: 0 to 1 */
-export function armOn(dx, dy, a) { const r = Math.hypot(dx, dy); if (r >= REACH) return 0; const w = Math.max(0, Math.abs(dx * Math.cos(a) - dy * Math.sin(a)) - BROAD) / Math.max(r, .01); return w >= EDGE ? 0 : (1 - smooth(CORE, EDGE, w)) * (1 - smooth(WANE, REACH, r)) * smooth(2, 15, r); }
+export function armOn(dx, dy, a) { const r = Math.hypot(dx, dy); if (r >= REACH) return 0; const w = Math.max(0, Math.abs(dx * Math.cos(a) - dy * Math.sin(a)) - BROAD) / Math.max(r, .01); return w >= EDGE ? 0 : (1 - smooth(CORE, EDGE, w)) * (1 - smooth(WANE, REACH, r)) * smooth(3, 18, r); }
 /* what a model looks like from above: how high it is over each fifth of a tile. From the model as it is drawn from afar */
 export function relief(g) {
   if (g.userData.relief !== undefined) return g.userData.relief; const P = g.attributes.position.array, I = g.index.array, s = .2; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, top = -1e9; for (let i = 0; i < P.length; i += 3) { x0 = Math.min(x0, P[i]); x1 = Math.max(x1, P[i]); z0 = Math.min(z0, P[i + 2]); z1 = Math.max(z1, P[i + 2]); top = Math.max(top, P[i + 1]); }
@@ -25,7 +25,7 @@ export function relief(g) {
   return (g.userData.relief = { H, w, d, x0, z0, s, r: Math.hypot(Math.max(-x0, x1), Math.max(-z0, z1)) });
 }
 /* no shadow of their own: too thin, too low, or drawn another way (walls, towers and gates come from the land's own list; the Beacon does not stand in its own light) */
-const SKIP = /^(wall|stairs|stairFoot|tower|gate|fenceArm|hedgeArm|palisadeArm|aqueductArm|lantern|slab|vines|lily|reeds|sails|wheel|rings|hand|big_beacon|beacon|bridge|core_beacon)/;
+const SKIP = /beacon|^(wall|stairs|stairFoot|tower|gate|fenceArm|hedgeArm|palisadeArm|aqueductArm|lantern|slab|vines|lily|reeds|sails|wheel|rings|hand|bridge)/;
 
 /* the table of one fire */
 class Table {
@@ -57,8 +57,8 @@ class Table {
   }
   /* the trees of one square, or of one piece of the wild wood */
   grove(k, l) { const was = this.woods.get(k), o = []; if (l) for (let i = 0; i < l.n; i++) { const q = i * 4, x = l.A[q], y = l.A[q + 1], z = l.A[q + 2], s = l.A[q + 3], r = Math.hypot(x - this.x, z - this.y); if (r > 3 && r < REACH && s > .5) o.push(x, z, y, s); } if (!o.length && !was || was && was.length === o.length && was.every((v, i) => v === o[i])) return; for (const list of [was, o]) if (list && list.length) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < list.length; i += 4) { a = Math.min(a, list[i]); c = Math.max(c, list[i]); b = Math.min(b, list[i + 1]); d = Math.max(d, list[i + 1]); } this.spoil(a - 1, b - 1, c + 1, d + 1); } if (o.length) this.woods.set(k, o); else this.woods.delete(k); this.trees = null; }
-  /* which trees lie in which direction: how far, and how steep the line to the top of the crown, lower toward its sides */
-  plant() { const T = this.trees = Array.from({ length: WAYS }, () => null); for (const o of this.woods.values()) for (let i = 0; i < o.length; i += 4) { const dx = o[i] - this.x, dz = o[i + 1] - this.y, y = o[i + 2], s = o[i + 3], r = Math.hypot(dx, dz), half = .34 * s, m = Math.atan2(dx, dz) / TAU * WAYS, w = half / r / TAU * WAYS, j = Math.ceil((r + .45 * s + .2) / STEP); if (j >= STEPS) continue; for (let a = Math.ceil(m - w - .5); a <= Math.floor(m + w - .5); a++) { const e = (a + .5 - m) / w, k = ((a % WAYS) + WAYS) % WAYS; (T[k] = T[k] || []).push(j, (y + .92 * s * Math.sqrt(Math.max(0, 1 - .75 * e * e)) - this.fire) / r); } } }
+  /* which trees lie in which direction: how far, and how steep the line to the top of the crown, lower toward its sides; and nearer to the trunk the lower half of it */
+  plant() { const T = this.trees = Array.from({ length: WAYS }, () => null); for (const o of this.woods.values()) for (let i = 0; i < o.length; i += 4) { const dx = o[i] - this.x, dz = o[i + 1] - this.y, y = o[i + 2], s = o[i + 3], r = Math.hypot(dx, dz), m = Math.atan2(dx, dz) / TAU * WAYS; for (const [wide, off, up] of [[.19, .12, .42], [.34, .40, .82]]) { const w = wide * s / r / TAU * WAYS, j = Math.ceil((r + off * s + .15) / STEP); if (j >= STEPS) continue; for (let a = Math.ceil(m - w - .5); a <= Math.floor(m + w - .5); a++) { const e = (a + .5 - m) / w, k = ((a % WAYS) + WAYS) % WAYS; (T[k] = T[k] || []).push(j, (y + up * s * Math.sqrt(Math.max(0, 1 - .75 * e * e)) - this.fire) / r); } } } } }
   /* the height of the land, a little below what it is, so that no field lies in its own shadow */
   landAt(x, y) { const u = clamp((x - this.gx) / GRID, 0, GN - 1.001), v = clamp((y - this.gy) / GRID, 0, GN - 1.001), i = u | 0, j = v | 0, a = u - i, b = v - j, q = j * GN + i, G = this.ground; return (G[q] * (1 - a) + G[q + 1] * a) * (1 - b) + (G[q + GN] * (1 - a) + G[q + GN + 1] * a) * b; }
   /* one direction, from the fire outwards */
@@ -92,7 +92,7 @@ export class Lantern {
   /* once a frame, from the scene: which way it points, how dark it is, and a little work on the table. By day, or without a Beacon, there is nothing to do */
   tick(S, ms = .7) {
     const U = S.U; this.time = S.time % 3600; if (!this.list.length) { if (U.uArmOn.value) U.uArmOn.value = 0; return; } this.night = darkness(S.sky.glow); const c = S.cam; let n = this.list[0]; if (this.list.length > 1) for (const o of this.list) if (Math.hypot(o.x - c.x, o.y - c.y) < Math.hypot(n.x - c.x, n.y - c.y)) n = o;
-    const a = this.angle(); U.uArmOn.value = S.under ? 0 : this.night * n.on; U.uArm.value.set(n.x, n.fire, n.y); U.uArmD.value.set(Math.sin(a), Math.cos(a)); if (this.night <= 0) return; if (n !== this.near) { this.near = n; if (this.tex) this.tex.dispose(); const t = this.tex = new THREE.DataTexture(n.half, STEPS, WAYS, THREE.RedFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true; U.tArm.value = t; n.sent.length = 0; }
+    const a = this.angle(); U.uArmOn.value = S.under ? 0 : this.night * n.on * (.965 + .035 * Math.sin(this.time * 7.1) * Math.sin(this.time * 4.3)); U.uArm.value.set(n.x, n.fire, n.y); U.uArmD.value.set(Math.sin(a), Math.cos(a)); if (this.night <= 0) return; if (n !== this.near) { this.near = n; if (this.tex) this.tex.dispose(); const t = this.tex = new THREE.DataTexture(n.half, STEPS, WAYS, THREE.RedFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true; U.tArm.value = t; n.sent.length = 0; }
     n.work(S, n.todo > WAYS / 2 ? ms * 3 : ms, a); if (n.sent.length) this.send(S.renderer, n);
   }
   /* the directions that were reckoned go to the graphics card, and only they */
