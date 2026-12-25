@@ -1,0 +1,42 @@
+[
+ {
+  "id": "fort-raidcard",
+  "path": "tools/fort/look.html?do=raidcard",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-raidcard",
+  "steps": []
+ },
+ {
+  "id": "fort-people",
+  "path": "tools/fort/look.html?do=people",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-people",
+  "steps": []
+ },
+ {
+  "id": "fort-army",
+  "path": "tools/fort/look.html?do=army",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-army",
+  "steps": []
+ },
+ {
+  "id": "fort-towns",
+  "path": "tools/fort/look.html?do=towns",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-towns",
+  "steps": []
+ },
+ {
+  "id": "fort-tools",
+  "path": "tools/fort/look.html?do=tools",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-tools",
+  "steps": []
+ }
+]
