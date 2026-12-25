@@ -1,11 +1,12 @@
 /* The parts of his two pages that say why (homework FD-23): under each store where it came from and where it went, how many beds there are for how many people, and the page of everything that is being built. The words come from
    account.js and foreman.js; this only lays them out, and keeps the building works true while the page is open. */
-import { fullSay } from "./account.js"; import { crew, crewCount, crewSay, carriers, stateOf, beds, bedsLine, bedsSay, many, say, Cap } from "./foreman.js";
+import { fullSay, holds } from "./account.js"; import { crew, crewCount, crewSay, carriers, stateOf, beds, bedsLine, bedsSay, many, say, Cap } from "./foreman.js";
 const big = (n) => Math.abs(Math.round(n)).toLocaleString("en-US");
-/* one store: what a minute brings, whether it is full and what then, and the two or three reasons it has risen or fallen lately */
-export function storeSays(el, R, r) {
-  const v = R.rate[r], over = R.res[r] - R.cap[r], L = R.books ? R.books.told(r) : [], m = R.books ? R.books.minutes() : 0, full = over > 1 ? `${big(over)} more than your stores hold, so no more is kept.` : fullSay(R, r);
-  return [el("span", {}, Math.abs(v) < .05 ? "Nothing coming in" : `About ${v > 0 ? "+" : "−"}${Math.abs(v) < 10 ? Math.abs(v).toFixed(1) : big(v)} a minute`), full ? el("span", { class: "full" }, full) : null, L.length ? el("span", { class: "why" }, el("i", {}, m > 1 ? `Last ${say(m)} minutes` : "Last minute"), ...L.map(([t, n]) => el("span", { class: n > 0 ? "up" : "down" }, el("b", {}, `${n > 0 ? "+" : "−"}${big(n)}`), " " + t))) : null].filter(Boolean);
+/* one store: what a minute brings, beside its name */ export const storeRate = (R, r) => { const v = R.rate[r]; return Math.abs(v) < .05 ? "Nothing coming in" : `About ${v > 0 ? "+" : "−"}${Math.abs(v) < 10 ? Math.abs(v).toFixed(1) : big(v)} a minute`; };
+/* and under it, across the page: whether it is full and what then, and the two or three reasons it has risen or fallen lately */
+export function storeWhy(el, R, r) {
+  const over = R.res[r] - R.cap[r], L = R.books ? R.books.told(r) : [], m = R.books ? R.books.minutes() : 0, full = over > 1 ? `${big(over)} more than your stores hold, so no more is kept. ${holds(R, r)}` : fullSay(R, r); if (!full && !L.length) return [];
+  return [el("div", { class: "why" }, full ? el("p", { class: "full" }, full) : null, L.length ? el("i", {}, m > 1 ? `In the last ${say(m)} minutes` : "In the last minute") : null, ...L.map(([t, n]) => el("span", { class: n > 0 ? "up" : "down" }, el("b", {}, `${n > 0 ? "+" : "−"}${big(n)}`), " " + t)))];
 }
 /* the people and their beds, with a bar that is red beyond the last bed */
 export function bedsRow(el, R) { const b = beds(R), full = b.n > b.all, i = el("i", { role: "img", "aria-label": bedsLine(R) }); i.style.setProperty("--w", Math.round(100 * Math.min(1, b.n / Math.max(1, full ? b.n : b.all))) + "%"); i.style.setProperty("--f", Math.round(100 * Math.min(1, b.all / Math.max(1, full ? b.n : b.all))) + "%"); return el("div", { class: "beds" + (b.out ? " out" : "") }, el("b", {}, bedsLine(R)), i, el("p", {}, bedsSay(R))); }
