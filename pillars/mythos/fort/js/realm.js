@@ -4,7 +4,7 @@
 import { BRISK } from "./lair.js"; import { REACHES } from "./spells.js"; import { BOLTS } from "./skies.js"; import { RECIPE, give } from "./trades.js"; import { bite } from "./kit.js"; import { REACH } from "./deep.js"; import { SETTERS, ROAMS } from "./woods.js"; import { BETTER, gradeOf, learn } from "./veterans.js"; import { rank } from "./grades.js"; import { TYPES, isSurface, isWater, tilesOf, plainPlan, homely } from "./pieces.js"; import { sizeOf, stepOf } from "./plan.js"; import { helps, VIEW } from "./adds.js"; import { purse, goodsOf, sum, WOOD, GOODS, WARES, WARE } from "./goods.js"; import { BILLS } from "./bills.js"; import { bedsIn, MEND as CURE } from "./ward.js";
 export const SAVE = "prometheus.mythos.fort.realm.v1", RES = ["wood", "stone", "food", "iron", "gold"];
 /* what is made at a place and carried in from there: gold is not, it is paid */
-const OUT = ["wood", "stone", "clay", "sand", "food", "iron", "grapes", "wool", "hides"], /* what a mine's iron weighs while it is still ore */ ORE = 1.5;
+const OUT = ["wood", "stone", "clay", "sand", "food", "iron", "grapes", "wool", "hides", "feathers"], /* what a mine's iron weighs while it is still ore */ ORE = 1.5;
 /* wood, stone and iron are counted finely: one log, beam, stack of planks or block that is seen is ten (Joseph, 23 Dec: "6 stone for a building isn't correct").
    Everything written below in the old, coarser count goes through c(), which makes four of each one. Prices, stores, what is made and what he had all grew alike */
 export const FINE = 4, fine = (r) => (r === "wood" || r === "stone" || r === "iron" ? FINE : 1);
