@@ -1,0 +1,58 @@
+[
+ {
+  "id": "fort-raid",
+  "path": "tools/fort/look.html?do=raid",
+  "wait": "body.done",
+  "settle": 16000,
+  "title": "fort-raid",
+  "steps": []
+ },
+ {
+  "id": "fort-raidcard",
+  "path": "tools/fort/look.html?do=raidcard",
+  "wait": "body.done",
+  "settle": 16000,
+  "title": "fort-raidcard",
+  "steps": []
+ },
+ {
+  "id": "fort-menu",
+  "path": "tools/fort/look.html?do=menu&group=town",
+  "wait": "body.done",
+  "settle": 16000,
+  "title": "fort-menu",
+  "steps": []
+ },
+ {
+  "id": "fort-chosen",
+  "path": "tools/fort/look.html?do=chosen&piece=tavern",
+  "wait": "body.done",
+  "settle": 16000,
+  "title": "fort-chosen",
+  "steps": []
+ },
+ {
+  "id": "fort-ghost",
+  "path": "tools/fort/look.html?do=ghost&piece=barracks",
+  "wait": "body.done",
+  "settle": 16000,
+  "title": "fort-ghost",
+  "steps": []
+ },
+ {
+  "id": "fort-hour",
+  "path": "tools/fort/look.html?do=hour",
+  "wait": "body.done",
+  "settle": 16000,
+  "title": "fort-hour",
+  "steps": []
+ },
+ {
+  "id": "fort-fort",
+  "path": "tools/fort/look.html?do=fort",
+  "wait": "body.done",
+  "settle": 16000,
+  "title": "fort-fort",
+  "steps": []
+ }
+]
