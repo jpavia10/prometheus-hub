@@ -7,7 +7,7 @@
    No drawing here: beacon.js is the building, lantern.js the light. */
 import { sum, CALL, USE, WOOD } from "./goods.js";
 export const LAST = 10, wonder = (type) => type === "beacon", /* how high a piece can go */ topOf = (type) => (wonder(type) ? LAST : 5);
-export const MAN = 20, CART = 160, /* what a man and a cart take (haul.js) */ HEAP = 1440, /* what may lie beside the site: nine cartloads */ LEAN = 320, /* and what lies there when he comes back from somewhere: two, so that the carts roll while he is looking */ GANG = 4, /* so many find room on the scaffold */ ONFOOT = 4;
+export const MAN = 20, CART = 160, /* what a man and a cart take (haul.js) */ HEAP = 1920, /* what may lie beside the site: twelve cartloads */ LEAN = 320, /* and what lies there when he comes back from somewhere: two, so that the carts roll while he is looking */ GANG = 4, /* so many find room on the scaffold */ ONFOOT = 2, CARTS = 2; /* no more than this are on the way to it at once, so that the streets stay clear and a cart is there for whoever else needs one */
 /* the ten stages. name: on the card. now: what they are doing. did: what the town's book says when it stands. talk: what people say meanwhile. goods: what goes into it */
 const S = (name, now, did, talk, goods) => ({ name, now, did, talk, goods });
 export const STAGES = [null,
@@ -33,7 +33,7 @@ export const BOWL = 240, BURNS = 8, LOW = 120, BRING = 80;
 /* the light. h: how high the fire is above the ground, until the model says so itself */
 export const TURN = 40, REACH = 90, FULL = 60, HALF = 4.5 * Math.PI / 180, SOFT = 1.6 * Math.PI / 180, HIGH = 13.5; const TAU = Math.PI * 2, hyp = Math.hypot, clamp = (v, a, b) => (v < a ? a : v > b ? b : v), smooth = (v) => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
 /* raiders in the dark: they set out this many seconds before the raid, creep, and stay seen this long after the light has gone on. Archers and towers reach this much farther at somebody they can see */
-export const AHEAD = 240, CREEP = .16, SEEN = 7, FARTHER = 2.5;
+export const AHEAD = 240, CREEP = .10, SEEN = 7, FARTHER = 2.5, /* so little light is enough to be seen by */ GLIMPSE = .15;
 /* where the arm points, and whether a spot lies in one of the two. The same sums as lantern.js, without its shadows */
 export const angle = (t) => (t / TURN * TAU) % TAU;
 export function plain(o, x, y, t) { const dx = x - o.x, dy = y - o.y, d = hyp(dx, dy); if (d > REACH || !(o.on > 0)) return 0; if (d < 1) return o.on; let a = Math.abs(Math.atan2(dx, dy) - angle(t)) % Math.PI; a = Math.min(a, Math.PI - a); return o.on * (1 - smooth((a - HALF + SOFT) / (2 * SOFT))) * (1 - smooth((d - FULL) / (REACH - FULL))); }
@@ -58,7 +58,7 @@ export class Wonder {
   /* a workshop that could make it, good enough for it */
   makes(g) { const m = MAKER[g]; if (!m) return true; const R = this.R; return R.w.town().some((b) => b.type === m[0] && (b.level || 1) >= m[1] && !(R.works[b.id] && R.works[b.id].k === "up") && !(R.stopped && R.stopped[b.id])); }
   /* what nobody here makes and nobody has brought: the masons do it another way, with more of what there is. all: this one, however it is; most: only so much of it */
-  fit(w, all = "", most = 1e9) { for (const g of Object.keys(w.need)) { const n = Math.min(most, w.need[g] - (w.ord[g] || 0)), I = INSTEAD[g]; if (!I || n < .5 || g !== all && (all || this.makes(g) || this.spare(g) >= MAN)) continue; w.need[g] -= n; if (w.need[g] < .5) delete w.need[g]; const m = Math.round(n * I[1]); w.need[I[0]] = (w.need[I[0]] || 0) + m; if (I[0] === "iron" && !all && !this.makes("iron")) this.fit(w); } return w; }
+  fit(w, all = "", most = 1e9) { for (const g of Object.keys(w.need)) { const n = Math.min(most, w.need[g] - (w.ord[g] || 0)), I = INSTEAD[g]; if (!I || !(n >= .5) || g !== all && (all || this.makes(g) || this.spare(g) >= MAN)) continue; w.need[g] -= n; if (w.need[g] < .5) delete w.need[g]; const m = Math.round(n * I[1]); w.need[I[0]] = (w.need[I[0]] || 0) + m; if (I[0] === "iron" && !all && !this.makes("iron")) this.fit(w); } return w; }
 
   /* ---- what the town can spare ---- */
   /* the floor: what stays in the stores whatever the masons say */
@@ -73,7 +73,7 @@ export class Wonder {
   take(w, g, n) { const R = this.R, go = () => { if (!R.free) R.res[g] -= n; }; R.books ? R.books.as("beacon", go) : go(); w.ord[g] = (w.ord[g] || 0) + n; this.loads += n / CART; this.dry = 0; }
   /* ---- somebody has nothing to do ---- (haul.js, pick) */
   pick(h) {
-    const R = this.R, H = R.haul, w = this.w, b = this.b; if (!w || w.held || !H) return false; if (!h.cart && H.hands.filter((q) => q.w === b.id && !q.cart && !q.of).length >= ONFOOT) return false; const room = HEAP - sum(H.lies(w)) - sum(H.coming(b.id)), cap = Math.min(h.cart ? CART : MAN, room); if (cap < MAN) return false;
+    const R = this.R, H = R.haul, w = this.w, b = this.b; if (!w || w.held || !H) return false; if (H.hands.filter((q) => q.w === b.id && !q.of && !!q.cart === !!h.cart).length >= (h.cart ? CARTS : ONFOOT)) return false; const room = HEAP - sum(H.lies(w)) - sum(H.coming(b.id)), cap = Math.min(h.cart ? CART : MAN, room); if (cap < MAN) return false;
     const had = H.left(b.id, w); let g = USE.find((k) => had[k] > .01), n = 0; if (g) n = Math.min(cap, had[g]); else { g = this.next(w); if (!g) return false; n = Math.min(cap, w.need[g] - (w.ord[g] || 0), this.spare(g)); if (n < w.need[g] - (w.ord[g] || 0)) n = Math.floor(n / 10) * 10; if (n < .5 || h.cart && n < MAN * 2 && this.spare(g) < CART && this.next(w, CART)) return false; this.take(w, g, n); }
     const y = H.yard(b.id, w, b), from = H.depot(g, y[0], y[1]); h.w = b.id; h.load = { [g]: n }; h.from = from; if (hyp(h.x - from[0], h.y - from[1]) < .35) { h.st = "load"; h.t = h.cart ? 2.4 : 1.1; } else H.go(h, "go", from[0], from[1]); return true;
   }
@@ -83,7 +83,7 @@ export class Wonder {
   pace(n) { return Math.pow(clamp(n, 1, GANG) / GANG, .8); }
   second() {
     const R = this.R, b = this.b; if (!b) return; const w = this.w, n = Math.floor(R.t); if (w && !w.held && !R.free) { if (n % 30 === 0) this.fit(w); /* everything but one thing has come, and that isn't to be had: after a quarter of an hour they find another way for a load of it */ if (!this.next(w) && w.wait) { this.dry++; if (this.dry > 900) { this.dry = 600; const g = this.lacks(w).find((k) => INSTEAD[k]); if (g) this.fit(w, g, CART); } } }
-    if (!R.works[b.id] && this.stage() < LAST && this.lift && !R.instant && R.haul) this.lift(b, this.stage() + 1); this.feed(1 / 60);
+    if (!R.works[b.id] && b.id !== this.gone && this.stage() < LAST && this.lift && !R.instant && R.haul) this.lift(b, this.stage() + 1); this.feed(1 / 60);
   }
   /* while he was away: the same work at half pace, load by load, out of what was made in that time. The last stone of a stage waits for him */
   away(mins) {
@@ -91,7 +91,7 @@ export class Wonder {
     /* four parts in ten of the time were night */ this.feed(mins * .5 * .42, true);
   }
   /* a stage stands (realm.js, raise) */
-  stood(b, k) { if (k !== "up" && k !== "grow") return; const l = clamp(b.level || 1, 1, LAST); this.R.say("stage", { b, l, x: b.x, y: b.y }); }
+  stood(b, k) { if (k === "down") { this.gone = b.id; this.bowl = this.loads = 0; this.off = false; return; } if (k !== "up" && k !== "grow") return; const l = clamp(b.level || 1, 1, LAST); this.R.say("stage", { b, l, x: b.x, y: b.y }); }
   /* he stops it, or lets it go on; and it stays that way through the stages */
   hold(v) { this.off = !!v; const w = this.w; if (w) w.held = v ? 1 : 0; }
 
@@ -109,21 +109,21 @@ export class Wonder {
   middle() { const b = this.b, f = b.foot || [6, 6, 13, 13]; return [b.x - f[0] + f[2] / 2, b.y - f[1] + f[3] / 2]; }
   /* how bright it is now, 0 to 1; only the finished one has mirrors, and only by night */
   on() { return this.stage() >= LAST && this.burning() ? dark(this.R.hour ?? 12) : 0; }
-  /* for lantern.js: the places a light goes round from */
-  lamps() { const on = this.on(); if (!(on > 0)) return []; const [x, y] = this.middle(); return [{ x, y: this.R.w.h ? this.R.w.h(x, y) : 0, h: this.fire, on, at: [x, y] }]; }
-  /* is this spot in the light just now */
-  hits(x, y, t = this.R.t) { const on = this.on(); if (!(on > 0)) return 0; const L = this.R.lantern; if (L && L.hits) return L.hits(x, y, t); const [a, c] = this.middle(); return plain({ x: a, y: c, on }, x, y, t); }
+  /* for lantern.js: where a fire burns between its mirrors. When night falls it knows by itself */
+  lamps() { if (this.stage() < LAST || !this.burning()) return []; const [x, y] = this.middle(); return [{ x, y, h: this.fire, on: 1 }]; }
+  /* is this spot in the light just now: as he sees it, with everything that stands in its way, when there is a picture (R.lantern), and otherwise by the plain sums */
+  hits(x, y, t = this.R.t) { const on = this.on(); if (!(on > 0)) return 0; const L = this.R.lantern; if (L && L.hits) return L.hits(x, y); const [a, c] = this.middle(); return plain({ x: a, y: c, on }, x, y, t); }
   step(dt) { this.sw += dt; if (this.sw < .2) return; this.sw = 0; const R = this.R; if (!this.b || this.stage() < LAST) return; if (!(this.on() > .2)) return; this.sweep(); }
   /* five times a second: who is in the light */
   sweep() {
     const R = this.R, L = R.men.filter((m) => m.side && m.raid && !m.lair && m.hp > 0); if (!L.length) { this.ahead(); return; }
-    let any = null; for (const m of L) if (!m.leave && this.hits(m.x, m.y) > .3) { m.lit = R.t + SEEN; any = any || m; } /* one that creeps and is struck at runs, and so do the rest */ if (L.some((m) => m.creep > R.t && (m.aim || m.hp < m.max))) for (const m of L) m.creep = 0;
+    let any = null; for (const m of L) if (!m.leave && this.hits(m.x, m.y) > GLIMPSE) { m.lit = R.t + SEEN; any = any || m; } /* one that creeps and is struck at runs, and so do the rest */ if (L.some((m) => m.creep > R.t && (m.aim || m.hp < m.max))) for (const m of L) m.creep = 0;
     if (any && R.raid.lit !== any.raid) { R.raid.lit = any.raid; this.catch(L, any); }
   }
   catch(L, m) { const R = this.R, C = R.centre() || this.middle(), n = L.filter((q) => !q.leave).length; for (const q of L) if (!q.leave && hyp(q.x - m.x, q.y - m.y) < 6) q.lit = R.t + SEEN; this.last = { n, side: sideOf(m.x - C[0], m.y - C[1]), t: R.t }; R.say("caught", { n, x: m.x, y: m.y, side: this.last.side, text: caught(n, this.last.side) }); }
   /* a raid that hasn't come yet: for the last four minutes they creep along their road without a torch. If the light passes over them they are there, and everybody knows it */
   ahead() {
-    const R = this.R, Q = R.raid; if (R.peace || R.free && !R.army) return; const left = Q.at - R.t; if (left > AHEAD || left < 4) return; const C = R.centre(); if (!C || C[2] < 12) return; if (!Q.plan || Q.plan.n !== Q.n + 1) { const at = R.raidRoad(C); Q.plan = { n: Q.n + 1, at, ver: R.ver || 0 }; } if (!Q.plan.at) return; const p = this.behind(Q.plan.at, C, left * CREEP); if (this.hits(p[0], p[1]) > .3) { R.raidNow(C, p, left); R.raid.lit = R.raid.n; const L = R.men.filter((m) => m.raid === R.raid.n && m.hp > 0); if (L.length) this.catch(L, L[0]); }
+    const R = this.R, Q = R.raid; if (R.peace || R.free && !R.army) return; const left = Q.at - R.t; if (left > AHEAD || left < 4) return; const C = R.centre(); if (!C || C[2] < 12) return; if (!Q.plan || Q.plan.n !== Q.n + 1) { const at = R.raidRoad(C); Q.plan = { n: Q.n + 1, at, ver: R.ver || 0 }; } if (!Q.plan.at) return; const p = this.behind(Q.plan.at, C, left * CREEP); if (this.hits(p[0], p[1]) > GLIMPSE) { R.raidNow(C, p, left); R.raid.lit = R.raid.n; const L = R.men.filter((m) => m.raid === R.raid.n && m.hp > 0); if (L.length) this.catch(L, L[0]); }
   }
   /* where they are when they still have s tiles to creep: back along the way they come, or straight away from the town */
   behind(at, C, s) { const R = this.R, w = at.way; if (w && w.length > 1) { const P = [...w].reverse(); let k = s; for (let i = 0; i < P.length - 1; i++) { const d = hyp(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); if (d >= k) return [P[i][0] + (P[i + 1][0] - P[i][0]) * k / (d || 1), P[i][1] + (P[i + 1][1] - P[i][1]) * k / (d || 1)]; k -= d; } return P[P.length - 1].slice(0, 2); } const d = hyp(at[0] - C[0], at[1] - C[1]) || 1; for (let k = s; k > 0; k -= 2) { const x = at[0] + (at[0] - C[0]) / d * k, y = at[1] + (at[1] - C[1]) / d * k, q = R.q(x, y); if (q >= 0 && R.map()[q] === 0) return [x, y]; } return at.slice(0, 2); }
@@ -140,6 +140,8 @@ export class Wonder {
     if (!sum(w.got) && !w.hands) return { k: "load", badge: "Waits for a load", line: Q.now, more: "The builders start when the first load is there.", pct }; if (!w.hands) return { k: "line", badge: "Builders elsewhere", line: Q.now, more: team, pct };
     return { k: "work", badge: `${pct}%`, line: Q.now, more: `${team}${ready ? " Everything they need has come." : lack.length && lack.length <= 3 ? ` There is no ${and(lack.slice(0, 2).map((g) => CALL[g]))} to spare just now, so they go on with the rest.` : ""}`, pct };
   }
+  /* for the page of what feeds what (chainmap.js) */
+  wants(g) { const w = this.w, n = w && w.need[g] ? w.need[g] - (w.ord[g] || 0) : 0; return n >= 1 ? `The masons at the Beacon want ${big(n)} more for this stage, and get what your town can spare.` : ""; }
   why(g) { const r = WOOD.includes(g) ? "wood" : g; if (this.lent[r] > this.R.t) return `You needed ${CALL[r] || r} for something else, so the Beacon leaves it alone for a while.`; const n = Math.round(this.floor(g)); if (r === "gold") return `Your town keeps ${big(n)} gold for itself and gives the Beacon what is over. A market and a tavern bring more.`; if (this.makes(g) || r === "wood" || r === "stone") return `Your town keeps ${big(n)} of it for itself, and gives the Beacon what is over.${r === "stone" ? " A quarry brings more." : r === "wood" ? " A lumber camp brings more." : ""}`; return "Nobody in your town makes it."; }
   /* how much of the whole has been carried there so far, in cartloads */
   count() { return Math.round(this.loads); }
@@ -148,6 +150,6 @@ export class Wonder {
   /* the light, on its card */
   light() { const R = this.R, l = this.stage(); if (l < 9) return ""; const h = R.hour ?? 12, night = dark(h) > .02; if (!this.burning()) return `The fire is out. It burns wood, and your town has none to spare${R.chill > .1 ? " while the homes need it" : ""}.`; if (l < LAST) return night ? "The fire is burning. Without its mirrors it only shows where the town lies." : "The fire is lit at dusk."; const L = this.last; return night ? (L && R.t - L.t < 90 ? `${caught(L.n, L.side)}.` : "The light is going round. It sees raiders on every road, as far as ninety tiles out.") : "At dusk the fire is lit and the mirrors turn. At night no raider comes near without being seen."; }
   /* what somebody in the street says about it, or nothing */
-  talk(id, hour) { const l = this.stage(), w = this.w, L = w ? STAGES[clamp(this.b.level || 1, 1, LAST)].talk : l ? STAGES[l].talk : null; return L && (id * 5 + Math.floor(hour / 2)) % 4 === 0 ? L[(id + Math.floor(hour / 2)) % L.length] : ""; }
+  talk(id, hour) { const l = this.stage(), w = this.w, L = w ? STAGES[clamp(this.b.level || 1, 1, LAST)].talk : l ? STAGES[l].talk : null; return L && (id * 5 + Math.floor(hour / 2)) % 4 === 0 ? L[Math.floor((id + hour / 2) / 4) % L.length] : ""; }
 }
 export const caught = (n, side) => `The Beacon has caught ${n === 1 ? "a man" : `${say(n)} men`} on the ${side} road`;

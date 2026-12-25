@@ -184,7 +184,7 @@ export class Realm {
       if ((w.men || w.won) && w.hands !== want(w)) { const d = Math.max(-w.hands + 1, Math.min(spare, want(w) - w.hands)); w.hands += d; spare -= d; }
       let step = dt * Math.pow(w.hands / this.hands(w.T), .8); if (H && w.need) { const max = H.reach(w) * w.T - w.t; w.wait = max < step && H.reach(w) < 1; if (w.wait) { step = Math.max(0, max); w.still = (w.still || 0) + dt; /* nothing left to build with, and somebody else has: they go there */ if (w.still > 5 && spare <= 0 && L.some(([i, o]) => o !== w && !o.hands && !o.held && ready(i, o) && !(o.need && (!sum(o.got) && sum(o.need) || H.reach(o) * o.T - o.t < 1)))) { spare += w.hands; w.hands = 0; this.crewAt = [b.x, b.y]; continue; } } else w.still = 0; } w.t += step;
       if (H && w.salv) { const p = Math.min(1, w.t / w.T), g = {}; let any = 0; for (const k in w.salv) { const n = Math.floor(w.salv[k] * p / 10) * 10 - (w.gave && w.gave[k] || 0); if (n > 0) { g[k] = n; any = 1; } } if (any || p >= 1) { w.gave = w.gave || {}; if (p >= 1) for (const k in w.salv) g[k] = w.salv[k] - (w.gave[k] || 0); for (const k in g) w.gave[k] = (w.gave[k] || 0) + g[k]; const y = H.yard(id, w, b); H.heap(y[0], y[1], g); } }
-      if (w.t < w.T) continue; this.crewAt = [b.x, b.y]; delete this.works[id]; this.census(); this.say("built", { id, b, k: w.k, to: w.to, hands: w.hands, was: w.was, tiles: w.tiles, yard: w.yard }); if (w.won && this.wonder) this.wonder.stood(b, w.k);
+      if (w.t < w.T) continue; this.crewAt = [b.x, b.y]; delete this.works[id]; this.census(); this.say("built", { id, b, k: w.k, to: w.to, hands: w.hands, was: w.was, tiles: w.tiles, yard: w.yard }); if (this.wonder && wonder(b.type)) this.wonder.stood(b, w.k);
     }
   }
   census() {
