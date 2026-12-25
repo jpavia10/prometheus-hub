@@ -8,7 +8,7 @@ const LINEN = 0xb9b09a, CREAM = 0xc4bba6, TIN = 0x8a8f94, SILVER = 0xc2c8cf, hel
 /* a star of so many points, flat on a garment or on a head: at(x, y) gives the place, out how it looks */
 const star = (B, at, r, c, bone, n = 5, k = .42) => { const b = B.p.length / 3, m = at(0, 0), o = at(.001, 0), q = at(0, .001), U = o.map((v, i) => v - m[i]), V = q.map((v, i) => v - m[i]), N = [U[1] * V[2] - U[2] * V[1], U[2] * V[0] - U[0] * V[2], U[0] * V[1] - U[1] * V[0]], l = hyp(...N) || 1, nn = N.map((v) => v / l), up = m.map((v, i) => v + nn[i] * .0018), w = typeof bone === "function" ? bone(0, 0, m) : bone; B.v(up, nn, [0, 0], shade(c, 1.2), w); for (let i = 0; i < n * 2; i++) { const a = i / n * P, R = i % 2 ? r * k : r; B.v(at(Math.sin(a) * R, Math.cos(a) * R), nn, [0, 0], i % 2 ? shade(c, .7) : c, w); } for (let i = 0; i < n * 2; i++) B.i.push(b, b + 1 + (i + 1) % (n * 2), b + 1 + i); };
 const starOn = (B, W, a, y, r, c, n) => star(B, (x, z) => W.at(a + x / .11, y + z, .0040), r, c, GARB, n);
-const GARB = (u, v, p) => (p[1] > .440 ? HIP : (p[1] < .238 ? SHIN : LEG)[p[0] > .004 ? 1 : 0]);
+const GARB = (u, v, p) => (p[1] > .480 ? HIP : 13);
 /* a small bell, or a bead, hanging at a point */
 const bell = (B, p, r, bone, c = BRASS) => { gild(B, () => { B.ball(p[0], p[1] - r, p[2], r, r * 1.05, r, c, bone, { n: 7, m: 5 }); B.ball(p[0], p[1] - r * 1.75, p[2] + r * .3, r * .42, r * .20, r * .42, 0x3a2a10, bone, { n: 4, m: 2 }); }); };
 
