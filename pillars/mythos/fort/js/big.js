@@ -89,15 +89,6 @@ export const BIG = {
     wing(B, l, { x: 2.35, z: .5, w: 1.7, d: .8, n: l > 3 ? 2 : 1, turned: 1, W: hall, R: TILE(l, "#8a4a34"), doors: [{ s: "n", u: 0, w: .24, h: .27, c: "#6b4a2f" }], chimneys: [[.3, 0]] });
     B.mid(() => { well(B, -.95, 1.25); rack(B, 1.45, 2.1, 7, .3); dummy(B, 1.05, 1.5); dummy(B, 1.4, 1.35); cart(B, -1.45, 2.2, 1.2, "hay"); for (const [x, z] of [[-1.7, 2.6], [-1.58, 2.62], [2.2, 2.55], [2.32, 2.5]]) barrel(B, x, z); crate(B, 2.1, 2.36); crate(B, 2.2, 1.95, 0, .12, .4); horse(B, 1.75, -.35, -1.2, "#6b4a33"); }); B.light(-1.2, .3, 1.6, 2.6, .7);
   },
-  /* 4 by 3: two storeys of bunks round a drill yard */
-  barracks(B, l) {
-    const W = WAR(l), R = TILE(l, "#6a4638"), n = l > 1 ? 2 : 1, V = { w: .07, h: .15, kind: l > 3 ? 1 : 0, every: .25 }; floor(B, 3.86, 2.86, { m: M.SOIL, c: "#8a7354" });
-    wing(B, l, { x: 0, z: -.92, w: 3.6, d: .92, n, W, R, win: V, doors: [{ u: -.75, c: "#5a2a22" }, { u: .75, c: "#5a2a22" }], chimneys: [[-.36, 0], [0, 0], [.36, 0]], dormers: l > 2 ? { n: 6 } : null });
-    wing(B, l, { x: -1.42, z: .1, w: 1.5, d: .78, n: l > 3 ? 2 : 1, turned: 1, W, R, win: V, doors: [{ s: "s", u: 0, c: "#5a2a22" }], chimneys: [[.1, 0]] });
-    if (l > 2) tower(B, l, { x: 1.5, z: -.95, w: .72, h: 1.35 + l * .14, W, top: l > 3 ? "hip" : "crown", R: SLATE(l), flag: RED });
-    yard(B, 3.8, 2.8, .34, .12, l === 1 ? { m: M.LOG, c: "#7d5f40" } : W, { s: "s", u: .35, w: .55 }, { sides: "sew" }); for (const s of [-1, 1]) { B.box(.35 + s * .34, 0, 1.34, .17, .52, .17, W); B.mid(() => { B.box(.35 + s * .34, .52, 1.34, .21, .03, .21, { ...S1, ao: 1 }); B.flame(.35 + s * .34, .6, 1.34, .5); }); } B.light(.35, .5, 1.5, 2.6, .8);
-    B.mid(() => { for (let i = 0; i < 4; i++) dummy(B, -.5 + i * .3, .1); rack(B, 1.55, .3, 8, -PI / 2); rack(B, 1.55, .85, 6, -PI / 2); target(B, -.6, .95, .5); for (const [x, z] of [[-.3, 1.2], [-.18, 1.22], [-.24, 1.1]]) barrel(B, x, z); crate(B, 1.5, -.25); for (const u of [-1.2, -.3, .3, 1.2]) banner(B, u, n * ST + .05, -.44, 0, RED, .1, .28); });
-  },
   manor(B, l) {
     const W = HOME(l), R = TILE(l, "#7a4a3c"), n = l > 2 ? 3 : 2, V = { w: .1, h: .16, every: .26, shut: l === 2 || l === 3 ? "#4f6a5a" : null, kind: 0 }; floor(B, 2.9, 2.9, { m: M.SOIL, c: "#6d7a48" }); B.box(0, 0, 1, .36, .035, .84, { m: M.FLAG, c: "#a89e8c" });
     wing(B, l, { x: 0, z: -.62, w: 2.3, d: .82, n, W, R, win: V, chimneys: [[-.3, -.1], [.3, -.1], [0, .1]], dormers: { n: 4 } }); for (const s of [-1, 1]) wing(B, l, { x: s * .86, z: -.4, w: 1.35, d: .66, n, turned: 1, W, R, win: V, chimneys: [[.2, 0]] });
