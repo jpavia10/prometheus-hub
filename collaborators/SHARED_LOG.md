@@ -1,3 +1,15 @@
+## [2026-12-25] Duet · The Fort: the other eleven weakest buildings, built again (fort73)
+
+FD-24, second part. The market went out alone as fort72; Joseph then asked for two fixes before these eleven (24 Dec, 23:13 his time), and both are in.
+- **The mine's hill** (`js/delve.js`) had grass on single triangles, which looked like loose flaps. It is one bank now: rock in beds where it is steep, earth where it is flat enough to hold some, two seams of ore running slanting through it. For that the shader (`glsl.js`) knows two more paints on gray rock: green is earth, violet is ore, and both fade from corner to corner.
+- **The granary's yard** (`js/mills.js`) was bare, above all in his own town, where the yard is kept clear for his stores. Along the wall and beside the house there are sacks, one of them burst with its grain on the ground, sparrows after it, a bushel and its strike, a sieve, empty sacks with a ginger cat on them, a broom, and the cart that brought it all.
+- **The eleven**: `js/mills.js` (granary, windmill, bakery), `js/woodyard.js` (lumber yard, workshop), `js/hearths.js` (forge, brewery), `js/horses.js` (stable), `js/minster.js` (chapel), `js/bookhouse.js` (library), `js/delve.js` (mine), after Gemini's sheets GA-9 to GA-12, in Joseph's green and gold with a flame and a sword. `js/wonderkit.js` (columns, portals, arches) is in the game now through the chapel and the library; the three wonders are still not wired.
+- **Kept**: names, sizes, rooms, doors, stalls and the places where people stand. The old drawings are out of `js/big.js` (79 to 59 KB).
+- **Weight**: at most 14,000 triangles close by, never more than a tenth over the old ones from the town's height. A town of sixty buildings and 148 people by day, one picture on the stand-in page: 194, 200 and 224 ms before, 200, 196 and 227 after.
+- **Cost**: stone and wood measured again (`tools/fort/bills.mjs`); buildings that stand lose nothing. What only lies there to be used or sold (`B.wares` in `build.js`), like the trunks in the lumber yard, is no longer paid for with the building.
+- **What stays** when a building is made bigger (`site.js`) counts two blades of grass in one place as two; nothing about the building work itself changed.
+- **Tests**: `mythos-fort-twelve.test.mjs` (13, new) and a step of FORT-1 with all twelve: put down, drawn, three of them opened up, and night.
+
 ## [2026-12-25] Duet · The Fort: the market, built again (fort72)
 
 FD-24, first part. Joseph wants the market out by itself (24 Dec, 22:46 his time); the other eleven follow from `duet/fort-fd-24`.
