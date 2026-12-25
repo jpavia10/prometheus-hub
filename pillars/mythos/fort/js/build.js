@@ -30,7 +30,7 @@ export class Mesh {
   flame(x, y, z, k = 1) { this.flames.push([...this.pt([x, y, z]), k]); return this; }
   /* a planar polygon, counter-clockwise from outside. o: {m, c, uv, ao, st (stretch per vertex 0..1), n (normals), cloth} */
   poly(pts, o) {
-    const base = this.p.length / 3, P = pts.map((v) => this.pt(v)); const col = hex(o.c || "#999"); const st = o.st, w = o.win || 0; /* a stretched face is measured at its real height, or its normal would point inward */ const S = st ? pts.map((v, i) => [v[0], v[1] + st[i] * 1.2, v[2]]) : pts; let nn = o.n ? null : norm(cross(sub(S[1], S[0]), sub(S[2], S[0])));
+    const base = this.p.length / 3, P = pts.map((v) => this.pt(v)); const col = hex(o.c || "#999"); const st = o.st, w = o.win || 0; /* a stretched face is measured at its real height, or its normal would point inward */ const S = st ? pts.map((v, i) => [v[0], v[1] + st[i] * 1.2, v[2]]) : pts; let nn = o.n ? null : cross(sub(S[1], S[0]), sub(S[2], S[0])); if (nn) { /* a shape whose first three corners lie on one line (a door leaf with a point half way up its side) is measured all the way round, or it would have no light at all */ if (nn[0] * nn[0] + nn[1] * nn[1] + nn[2] * nn[2] < 1e-14) { nn = [0, 0, 0]; for (let i = 1; i < S.length - 1; i++) { const c = cross(sub(S[i], S[0]), sub(S[i + 1], S[0])); nn[0] += c[0]; nn[1] += c[1]; nn[2] += c[2]; } } nn = norm(nn); }
     for (let i = 0; i < pts.length; i++) {
       this.p.push(P[i][0], P[i][1], P[i][2]); const N = this.dir(nn || norm(o.n[i])); this.n.push(N[0] * 127, N[1] * 127, N[2] * 127, (o.cloth ? o.cloth[i] : 0) * 127);
       const uv = o.uv ? o.uv[i] : !nn ? [pts[i][0] + pts[i][2], pts[i][1]] : Math.abs(nn[1]) > .7 ? [pts[i][0], pts[i][2]] : Math.abs(nn[2]) > .6 ? [pts[i][0], pts[i][1]] : [pts[i][2], pts[i][1]]; /* laid on as it lies, when nobody has said how */ this.u.push(uv[0], uv[1]); const y = pts[i][1], s = st ? st[i] : 0;
@@ -82,7 +82,7 @@ export class Mesh {
     for (let k = 0; k < prof.length - 1; k++) { const [r0, y0] = prof[k], [r1, y1] = prof[k + 1]; const L = Math.hypot(r1 - r0, y1 - y0), sl = (r0 - r1) / (L || 1), cy = (y1 - y0) / (L || 1);
       for (let i = 0; i < n; i++) { const A = a0 + arc * i / n, B = a0 + arc * (i + 1) / n; const ca = Math.sin(A), sa = Math.cos(A), cb = Math.sin(B), sb = Math.cos(B); const na = [ca * cy, sl, sa * cy], nb = [cb * cy, sl, sb * cy]; const R = Math.max(r0, r1) * arc * per;
         const pts = [[x + ca * r0, y0, z + sa * r0], [x + cb * r0, y0, z + sb * r0], [x + cb * r1, y1, z + sb * r1], [x + ca * r1, y1, z + sa * r1]]; const U0 = R * i / n, U1 = R * (i + 1) / n, uv = o.m === M.LOG ? [[v, U0], [v, U1], [v + L, U1], [v + L, U0]] : [[U0, v], [U1, v], [U1, v + L], [U0, v + L]], ns = [na, nb, nb, na];
-        const st = o.st ? [o.st[k], o.st[k], o.st[k + 1], o.st[k + 1]] : null; const ao = o.ao ? [o.ao[k], o.ao[k], o.ao[k + 1], o.ao[k + 1]] : null;
+        const st = o.st ? [o.st[k], o.st[k], o.st[k + 1], o.st[k + 1]] : null; const ao = o.ao ? (typeof o.ao === "number" ? [o.ao, o.ao, o.ao, o.ao] : ((a, b) => [a, a, b, b])(o.ao[Math.min(k, o.ao.length - 1)], o.ao[Math.min(k + 1, o.ao.length - 1)])) : null;
         if (r1 < 1e-4) { pts.pop(); uv.pop(); ns.pop(); st && st.pop(); ao && ao.pop(); } this.poly(pts, { m: o.m, c: o.c, uv, n: ns, st, ao, anim: o.anim }); } v += L; }
     return this;
   }
