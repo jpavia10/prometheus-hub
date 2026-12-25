@@ -1,3 +1,14 @@
+## [2026-12-25] Duet · The Fort: three wonders to choose from (pictures only, still fort68)
+
+FD-19. The greatest thing he will ever build, thirteen tiles by thirteen. Each is modeled in full at stage 10 and roughly at stage 5; Joseph picks one, and only then is it wired. Until that day nothing in the game imports them (a unit test holds that), they are not in `sw.js`, and nothing has to be downloaded for them.
+- **`js/greatclock.js`, the Great Clock**: a tower with a dial on all four sides. The sun, the moon and the stars go round on it (`dial(B, R, hour, day, moon)`), twelve figures come out under it on the hour (`parade`), bronze men strike the bell, and the heavens turn on the dome.
+- **`js/beacon.js`, the Beacon**: a lighthouse on a fort of stone, a stair winding round it, and a fire between mirrors. `LIGHT` says where the light stands and how far it reaches; `BEACON(B, stage, { turn })` turns the mirrors.
+- **`js/rose.js`, the Rose**: a cathedral with flying buttresses. `colors(B, az, low)` lays the light that falls through the round window on the square, pane by pane, for wherever the sun stands.
+- **`js/wonderkit.js`** is the masons' kit they share: pointed arches, tracery, glass in lead, buttresses, pinnacles, statues, scaffolds and cranes. FD-21 and FD-24 can use it for other buildings.
+- Triangles near, middle and far: clock 55,700, 23,900, 12,400; Beacon 27,400, 15,500, 5,600; Rose 110,200, 26,900, 8,200. There will be one of it in the whole land.
+- **Tests**: `proofs/unit/mythos-fort-wonders.test.mjs` (10).
+- Still to do for the one he picks: stages 1 to 4 and 6 to 9, costs, rules, words, sounds, and in the game the moving parts and the Beacon's light, which on the picture is painted over the game's own.
+
 ## [2026-12-25] Duet · The Fort: oak, pine, ash and yew (fort68)
 
 FD-16. The rules are in one new file, `js/timber.js`; the trees stay in `js/woods.js` and the woodcutters in `js/fellers.js`. Timber stays the one count that everything is paid with, and beside it the town knows how much of it is of each kind. The rest is birch, poplar and willow, or nobody can tell any more.
