@@ -1,6 +1,6 @@
-## [2026-12-25] Duet · The Fort: one named person for every other town, switched off until Joseph's yes, and a better walk for everybody (fort69)
+## [2026-12-25] Duet · The Fort: one named person for every other town, and a better walk for everybody (fort69)
 
-FD-18. New faces go live only when Joseph has said yes to them. Everything is wired, and one line in `js/envoys.js`, `NEW_FACES = false`, keeps it out: with it off nothing is drawn, nobody is on a list, and the lamps burn as they always did (a unit test and FORT-1 hold that).
+FD-18. New faces go live only when Joseph has said yes to them, and he has. One line in `js/envoys.js`, `NEW_FACES`, can take them out again: with it at false nothing is drawn, nobody is on a list, and the lamps burn as they always did (a unit test and FORT-1 hold that).
 - **`js/envoyfolk.js`**: Barnaby Wick, lamplighter of Claude's town; Maud Applegarth, beekeeper of Sebastian's; Isaura Vey, harbor pilot of Gemini's; Master Aldous Quill, surveyor of ChatGPT's; Rook, fool of Grok's. Each once with what they carry and once with free hands.
 - **`js/envoys.js`**: where they are. It comes from the clock and from what stands in their town, so it is the same whoever looks and goes on while he is away: a day of six to ten parts each, ways found over streets and grass, never through a house or into water. `lampRound` goes to every lamp that can be walked to within 74 tiles of the middle (110 of them, 55 minutes), a little in each frame so nothing stutters. When their town sends its goods they pack, walk beside the first cart, look at his market and tavern for 26 minutes, and walk home.
 - **`js/envoycamp.js`**: a stool, a table with the plan of a town on it, pegs and string for its first house, two tents.
@@ -8,7 +8,7 @@ FD-18. New faces go live only when Joseph has said yes to them. Everything is wi
 - A tap on one of them opens a card with their portrait, what they are doing, and two or three things they say; Towns has a line for each; walking about as Lord Joseph their name comes up.
 - **For everybody** (`js/army-gl.js`): the knee that bends is now the one of the leg that swings forward; before, it was the other. Skirts, gowns and robes hang from the hip on a part of their own (13) and are pushed out only by a leg that is in the way, so no hem is pulled into a point and no knee comes through.
 - **Tests**: `proofs/unit/mythos-fort-envoys.test.mjs` (16), `mythos-fort-walk.test.mjs` (6), and one step in FORT-1.
-- To let them in after his yes: `NEW_FACES = true`, and turn round the first test and the first and last answers of the step in FORT-1.
+- Joseph, the evening of 24 December: "YES to all five." They are in. His one fix first: from the game's camera Maud's hat hid her whole face, so its brim is shorter and turned up in front, and her eyes show; the lamplighter's is lifted a little for the same reason.
 
 ## [2026-12-25] Duet · The Fort: three wonders to choose from (pictures only, still fort68)
 
