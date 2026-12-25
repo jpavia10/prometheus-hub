@@ -1,8 +1,8 @@
 {
- "built": "2026-12-25T07:07:53Z",
- "checked": "2026-12-25T07:07:53Z",
+ "built": "2026-12-25T10:59:23Z",
+ "checked": "2026-12-25T10:59:23Z",
  "version": 2,
- "today": "2026-12-24",
+ "today": "2026-12-25",
  "sources": {
   "queues": {
    "read": 41,
@@ -25,7 +25,7 @@
  "totals": {
   "todo": 41,
   "late": 20,
-  "due7": 15,
+  "due7": 17,
   "delivered": 3,
   "queued": 17,
   "withdrawn": 174,
@@ -71,7 +71,7 @@
   "Grok": {
    "todo": 4,
    "late": 2,
-   "due7": 1,
+   "due7": 2,
    "delivered": 0,
    "queued": 0,
    "done7": 1,
@@ -143,7 +143,7 @@
   "ChatGPT": {
    "todo": 7,
    "late": 5,
-   "due7": 1,
+   "due7": 2,
    "delivered": 0,
    "queued": 2,
    "done7": 0,
