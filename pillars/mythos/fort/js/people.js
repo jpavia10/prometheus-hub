@@ -1,6 +1,6 @@
 /* The people of the Fort, from Highwater, their tools and their beasts. A person is .92 tall (1.84 m), stands facing +z, and is jointed: every part
    is marked with the bone that carries it (gl.js, FOLK_VERT). Colour slots: 1 their cloth, 2 hair, 3 skin, 4 a horse's coat, 5 their dark cloth. */
-import { Mesh } from "./limbs.js"; const P = Math.PI;
+import { Mesh } from "./limbs.js"; import { carried } from "./lamps.js"; const P = Math.PI;
 const BONE = { hip: 0, head: 1, armL: 2, armR: 3, foreL: 4, foreR: 5, legL: 6, legR: 7, shinL: 8, shinR: 9, handR: 10, handL: 11, cape: 12 };
 const W = 0xffffff, part = (B, slot, kind, f) => { const a = B.dk, b = B.dx; B.dk = slot; B.dx = kind || 0; f(); B.dk = a; B.dx = b; };
 function body(B, o = {}) {
@@ -15,7 +15,7 @@ const beard = (B, k = 1) => part(B, 2, 0, () => B.ball(0, .822, .038, .042 * k, 
 const cape = (B, c, hem = .2) => part(B, 5, 0, () => { const m = 5, g = []; for (let j = 0; j <= m; j++) for (let i = 0; i <= 4; i++) { const u = (i / 4 - .5) * 2, v = j / m; g.push(B.v([u * (.085 + .075 * v), .765 - v * (.765 - hem), -.075 - .045 * v - (1 - u * u) * .02], [0, 0, -1], [0, 0], c, BONE.cape, .7 + .3 * (1 - v))); } for (let j = 0; j < m; j++) for (let i = 0; i < 4; i++) { const a = g[0] + j * 5 + i; B.i.push(a, a + 1, a + 5, a + 1, a + 6, a + 5, a, a + 5, a + 1, a + 1, a + 5, a + 6); } });
 const done = (f) => () => { const B = new Mesh(); f(B); const o = B.done(); return { p: o.p, n: o.n, c: o.c, m: o.m, i: o.i }; };
 /* where the flame of the lantern is, before any joint moves */
-export const LAMP = [.125, 1.065, .253];
+export const LAMP = [.125, 1.061, .253];
 export const FOLK = {
   man: done((B) => { body(B, {}); hair(B); }),
   bearded: done((B) => { body(B, { girth: 1.12, sleeve: 0, sleeveC: 0xd8ccb4 }); hair(B); beard(B); part(B, 0, 0, () => B.box(-.07, .32, .062, .14, .34, .02, 0x7a5a3c, BONE.hip)); }),
@@ -67,7 +67,7 @@ export const GEAR = {
   staff: done((B) => { B.beam([.125, .02, .015], [.125, 1.10, .015], .011, 0x7a5a3c, 10); for (let i = 0; i < 3; i++) { const a = i * 2.09; B.beam([.125, 1.09, .015], [.125 + Math.sin(a) * .045, 1.18, .015 + Math.cos(a) * .045], .007, 0x7a5a3c, 10); } part(B, 0, 2, () => B.ball(.125, 1.17, .015, .032, .042, .032, 0x7ad8ff, 10, { n: 6, m: 5 })); }),
   satchel: done((B) => { part(B, 0, 0, () => { B.beam([-.085, .76, .050], [.118, .47, .070], .010, 0x6e4a2c, BONE.hip); B.beam([-.085, .76, -.055], [.118, .47, -.050], .010, 0x6e4a2c, BONE.hip); B.box(.098, .37, -.062, .050, .115, .125, 0x8a5e38, BONE.hip); B.box(.101, .445, -.066, .053, .046, .133, 0x74492a, BONE.hip); B.box(.150, .430, -.010, .008, .024, .020, 0xd8b450, BONE.hip); for (let i = 0; i < 5; i++) { const z = -.045 + i * .022; B.beam([.122, .47, z], [.128 + (i % 2) * .018, .555 + (i % 3) * .016, z + (i - 2) * .008], .005, 0x6f9450, BONE.hip); B.ball(.129 + (i % 2) * .018, .56 + (i % 3) * .016, z + (i - 2) * .008, .012, .014, .012, [0xf4e6b0, 0xa88cd8, 0x8fb86a][i % 3], BONE.hip, { n: 5, m: 4 }); } }); }),
   /* it leans forward a little in the hand, so that it stands straight when his arm hangs. The flame is at LAMP */
-  lantern: done((B) => { B.beam([.125, .02, -.072], [.125, 1.13, .130], .011, 0x6a4a30, 10); let a = [.125, 1.13, .130]; for (let i = 1; i <= 7; i++) { const t = i / 7 * 2.6, p = [.125, 1.13 + Math.sin(t) * .075, .130 + (1 - Math.cos(t)) * .066]; B.beam(a, p, .010 - i * .0005, 0x6a4a30, 10); a = p; } part(B, 0, 1, () => { B.beam(a, [a[0], a[1] - .035, a[2]], .0035, 0xc8a048, 10); B.turn(a[0], a[1] - .062, a[2], [[.036, 0], [.012, .024], [0, .03]], 6, 0xc8a048, 10); B.turn(a[0], a[1] - .158, a[2], [[.032, 0], [.034, .012], [.028, .016]], 6, 0xc8a048, 10); for (let i = 0; i < 6; i++) { const g = i * 1.0472; B.beam([a[0] + Math.cos(g) * .030, a[1] - .146, a[2] + Math.sin(g) * .030], [a[0] + Math.cos(g) * .031, a[1] - .060, a[2] + Math.sin(g) * .031], .0035, 0xd8b450, 10); } }); part(B, 0, 2, () => B.turn(a[0], a[1] - .144, a[2], [[.020, 0], [.026, .03], [.022, .07], [0, .082]], 6, 0xffc65a, 10)); }),
+  lantern: done((B) => { B.beam([.125, .02, -.072], [.125, 1.13, .130], .011, 0x6a4a30, 10); let a = [.125, 1.13, .130]; for (let i = 1; i <= 7; i++) { const t = i / 7 * 2.6, p = [.125, 1.13 + Math.sin(t) * .075, .130 + (1 - Math.cos(t)) * .066]; B.beam(a, p, .010 - i * .0005, 0x6a4a30, 10); a = p; } carried(B, a[0], a[1] - .012, a[2], 10, { k: 1.18, c: 0xb8923e, dark: 0x8a6a2c }); }),
   carrylog: done((B) => { B.at(.10, .80, -.02, .06, (q) => q.at(0, 0, -.42, 0, (k) => k.turn(0, 0, 0, [[0, 0], [.055, .001], [.058, .84], [0, .841]], 8, 0x8a6a4a, 0), 1, P / 2)); }),
   carrybeam: done((B) => { B.box(.045, .775, -.02, .09, .09, .94, 0xc09a66, 0); B.box(.05, .866, -.02, .075, .006, .94, 0xd2b07e, 0); }),
   carryplank: done((B) => { for (let i = 0; i < 4; i++) B.box(.012 + (i % 2) * .006, .765 + i * .026, -.02 + (i % 3) * .03, .16, .022, .84, [0xd6b684, 0xc8a672, 0xdcbf90, 0xceae7a][i], 0); }),
