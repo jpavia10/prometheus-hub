@@ -1,0 +1,116 @@
+{
+ "label": "duet/fort-fd-23",
+ "commit": "bfbbd1eab8e2d7c6690a00e1d9d9f95ee99b924c",
+ "taken": "2026-12-25T11:10:53Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "route": "fort-raid",
+   "title": "fort-raid",
+   "path": "tools/fort/look.html?do=raid",
+   "device": "desktop",
+   "file": "fort-raid-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-menu",
+   "title": "fort-menu",
+   "path": "tools/fort/look.html?do=menu&group=town",
+   "device": "desktop",
+   "file": "fort-menu-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-chosen",
+   "title": "fort-chosen",
+   "path": "tools/fort/look.html?do=chosen&piece=tavern",
+   "device": "desktop",
+   "file": null,
+   "ready": false,
+   "errors": [
+    "capture failed: Page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+   ]
+  },
+  {
+   "route": "fort-hour",
+   "title": "fort-hour",
+   "path": "tools/fort/look.html?do=hour",
+   "device": "desktop",
+   "file": null,
+   "ready": false,
+   "errors": [
+    "capture failed: Page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+   ]
+  },
+  {
+   "route": "fort-fort",
+   "title": "fort-fort",
+   "path": "tools/fort/look.html?do=fort",
+   "device": "desktop",
+   "file": "fort-fort-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-raid",
+   "title": "fort-raid",
+   "path": "tools/fort/look.html?do=raid",
+   "device": "phone",
+   "file": null,
+   "ready": false,
+   "errors": [
+    "capture failed: Page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+   ]
+  },
+  {
+   "route": "fort-menu",
+   "title": "fort-menu",
+   "path": "tools/fort/look.html?do=menu&group=town",
+   "device": "phone",
+   "file": "fort-menu-phone.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-chosen",
+   "title": "fort-chosen",
+   "path": "tools/fort/look.html?do=chosen&piece=tavern",
+   "device": "phone",
+   "file": "fort-chosen-phone.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-hour",
+   "title": "fort-hour",
+   "path": "tools/fort/look.html?do=hour",
+   "device": "phone",
+   "file": null,
+   "ready": false,
+   "errors": [
+    "capture failed: Page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+   ]
+  },
+  {
+   "route": "fort-fort",
+   "title": "fort-fort",
+   "path": "tools/fort/look.html?do=fort",
+   "device": "phone",
+   "file": "fort-fort-phone.png",
+   "ready": false,
+   "errors": []
+  }
+ ]
+}

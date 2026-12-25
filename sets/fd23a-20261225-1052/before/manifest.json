@@ -1,0 +1,110 @@
+{
+ "label": "duet/fort-fd-23-before",
+ "commit": "6a3d07610c1dddae7468fbd50d49b18e24a7fa0d",
+ "taken": "2026-12-25T11:01:01Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "route": "fort-raid",
+   "title": "fort-raid",
+   "path": "tools/fort/look.html?do=raid",
+   "device": "desktop",
+   "file": "fort-raid-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-menu",
+   "title": "fort-menu",
+   "path": "tools/fort/look.html?do=menu&group=town",
+   "device": "desktop",
+   "file": "fort-menu-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-chosen",
+   "title": "fort-chosen",
+   "path": "tools/fort/look.html?do=chosen&piece=tavern",
+   "device": "desktop",
+   "file": null,
+   "ready": false,
+   "errors": [
+    "capture failed: Page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+   ]
+  },
+  {
+   "route": "fort-hour",
+   "title": "fort-hour",
+   "path": "tools/fort/look.html?do=hour",
+   "device": "desktop",
+   "file": "fort-hour-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-fort",
+   "title": "fort-fort",
+   "path": "tools/fort/look.html?do=fort",
+   "device": "desktop",
+   "file": "fort-fort-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-raid",
+   "title": "fort-raid",
+   "path": "tools/fort/look.html?do=raid",
+   "device": "phone",
+   "file": "fort-raid-phone.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-menu",
+   "title": "fort-menu",
+   "path": "tools/fort/look.html?do=menu&group=town",
+   "device": "phone",
+   "file": "fort-menu-phone.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-chosen",
+   "title": "fort-chosen",
+   "path": "tools/fort/look.html?do=chosen&piece=tavern",
+   "device": "phone",
+   "file": "fort-chosen-phone.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-hour",
+   "title": "fort-hour",
+   "path": "tools/fort/look.html?do=hour",
+   "device": "phone",
+   "file": "fort-hour-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "fort-fort",
+   "title": "fort-fort",
+   "path": "tools/fort/look.html?do=fort",
+   "device": "phone",
+   "file": "fort-fort-phone.png",
+   "ready": false,
+   "errors": []
+  }
+ ]
+}
