@@ -66,8 +66,13 @@ jobs:
             exit 1
           fi
   browser-proofs:
+    # Two halves beside each other (proofs/part.py): the Fort alone takes about as long as everything else.
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [fort, rest]
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -96,7 +101,7 @@ jobs:
             sleep 0.2
           done
           curl -sf -o /dev/null http://127.0.0.1:8377/ || { echo "server did not start"; cat /tmp/http-server.log; exit 1; }
-          python3 proofs/run.py http://prometheus.test:8377/ --mock-weather --out proofs-ci.json
+          python3 proofs/part.py ${{ matrix.part }} http://prometheus.test:8377/ --mock-weather --out proofs-ci.json
   atlas-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 20

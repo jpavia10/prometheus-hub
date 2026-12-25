@@ -1,3 +1,594 @@
+## [2026-12-25] Duet · The Fort: one named person for every other town, switched off until Joseph's yes, and a better walk for everybody (fort69)
+
+FD-18. New faces go live only when Joseph has said yes to them. Everything is wired, and one line in `js/envoys.js`, `NEW_FACES = false`, keeps it out: with it off nothing is drawn, nobody is on a list, and the lamps burn as they always did (a unit test and FORT-1 hold that).
+- **`js/envoyfolk.js`**: Barnaby Wick, lamplighter of Claude's town; Maud Applegarth, beekeeper of Sebastian's; Isaura Vey, harbor pilot of Gemini's; Master Aldous Quill, surveyor of ChatGPT's; Rook, fool of Grok's. Each once with what they carry and once with free hands.
+- **`js/envoys.js`**: where they are. It comes from the clock and from what stands in their town, so it is the same whoever looks and goes on while he is away: a day of six to ten parts each, ways found over streets and grass, never through a house or into water. `lampRound` goes to every lamp that can be walked to within 74 tiles of the middle (110 of them, 55 minutes), a little in each frame so nothing stutters. When their town sends its goods they pack, walk beside the first cart, look at his market and tavern for 26 minutes, and walk home.
+- **`js/envoycamp.js`**: a stool, a table with the plan of a town on it, pegs and string for its first house, two tents.
+- **The lamps** (`js/glsl.js`, `js/scene.js`): the shader has one new number of four parts, `uWick`; a street lamp carries the second at which he comes by. Unlit glass is dark, and a lit one has a glow about it, in every town, also with the five switched off.
+- A tap on one of them opens a card with their portrait, what they are doing, and two or three things they say; Towns has a line for each; walking about as Lord Joseph their name comes up.
+- **For everybody** (`js/army-gl.js`): the knee that bends is now the one of the leg that swings forward; before, it was the other. Skirts, gowns and robes hang from the hip on a part of their own (13) and are pushed out only by a leg that is in the way, so no hem is pulled into a point and no knee comes through.
+- **Tests**: `proofs/unit/mythos-fort-envoys.test.mjs` (16), `mythos-fort-walk.test.mjs` (6), and one step in FORT-1.
+- To let them in after his yes: `NEW_FACES = true`, and turn round the first test and the first and last answers of the step in FORT-1.
+
+## [2026-12-25] Duet · The Fort: three wonders to choose from (pictures only, still fort68)
+
+FD-19. The greatest thing he will ever build, thirteen tiles by thirteen. Each is modeled in full at stage 10 and roughly at stage 5; Joseph picks one, and only then is it wired. Until that day nothing in the game imports them (a unit test holds that), they are not in `sw.js`, and nothing has to be downloaded for them.
+- **`js/greatclock.js`, the Great Clock**: a tower with a dial on all four sides. The sun, the moon and the stars go round on it (`dial(B, R, hour, day, moon)`), twelve figures come out under it on the hour (`parade`), bronze men strike the bell, and the heavens turn on the dome.
+- **`js/beacon.js`, the Beacon**: a lighthouse on a fort of stone, a stair winding round it, and a fire between mirrors. `LIGHT` says where the light stands and how far it reaches; `BEACON(B, stage, { turn })` turns the mirrors.
+- **`js/rose.js`, the Rose**: a cathedral with flying buttresses. `colors(B, az, low)` lays the light that falls through the round window on the square, pane by pane, for wherever the sun stands.
+- **`js/wonderkit.js`** is the masons' kit they share: pointed arches, tracery, glass in lead, buttresses, pinnacles, statues, scaffolds and cranes. FD-21 and FD-24 can use it for other buildings.
+- Triangles near, middle and far: clock 55,700, 23,900, 12,400; Beacon 27,400, 15,500, 5,600; Rose 110,200, 26,900, 8,200. There will be one of it in the whole land.
+- **Tests**: `proofs/unit/mythos-fort-wonders.test.mjs` (10).
+- Still to do for the one he picks: stages 1 to 4 and 6 to 9, costs, rules, words, sounds, and in the game the moving parts and the Beacon's light, which on the picture is painted over the game's own.
+
+## [2026-12-25] Duet · The Fort: oak, pine, ash and yew (fort68)
+
+FD-16. The rules are in one new file, `js/timber.js`; the trees stay in `js/woods.js` and the woodcutters in `js/fellers.js`. Timber stays the one count that everything is paid with, and beside it the town knows how much of it is of each kind. The rest is birch, poplar and willow, or nobody can tell any more.
+- **Better, never needed.** Ten beams out of oak are eleven, and so are ten planks out of pine. The smith puts ash handles on three tools for 3 timber more, and those last a fifth longer. A bow takes 5 yew if there is some, and hits 15 in a hundred harder; the best bows are handed out first. Without the right wood everything goes on as before.
+- **The woodcutters go for the kind that is short**, if one stands no more than 18 tiles farther off than the nearest tree, and only for a kind somebody in the town can use. Their card says what they look out for and how many of each stand in reach.
+- **What is burned, sold or built with** is the plain wood first, then oak and pine, then ash, and yew last.
+- **You can see it.** Ash has a light round crown on a thin grey trunk and turns yellow in autumn; yew is small and dark, with a red-brown trunk, and stays green. Each has its own trunk behind the oxen, its own logs on carts, shoulders and piles, and its own heartwood at the cut end.
+- **Old giants** are half as large again as any other oak, bees fly round the bee trees on warm days, and nobody fells either.
+- Mended on the way: carriers on the way to a workshop always had a log on the shoulder, whatever they carried; now it is the thing itself. Snow lay on the trees in little squares. The foot of a trunk looked like a pale stone.
+- An old save opens with none of its timber sorted.
+- **Tests**: `proofs/unit/mythos-fort-timber.test.mjs` (18), and FORT-1's step `timber`. `weeks.mjs` builds the rules in and says how much of each kind lies there at the end.
+- Not checked: a real phone. How much each kind should bring is a guess until FD-22 weighs the grown town.
+
+## [2026-12-25] Duet · The Fort: rings and books (fort67)
+
+FD-12. Two workshops of three tiles by three, five levels each, drawn from new files (`js/goldsmith.js`, `js/scriptorium.js`) after Gemini's sheets GA-3. One new good, jewels; books were there already, from the traders. The rules are in `js/finery.js`, what goes in and out in `js/trades.js`.
+- **The goldsmith** makes 2 caskets of jewels from 4 silver and 10 gold, or 1 from 24 gold when there is no silver. He leaves the last 240 gold alone and stops when there are enough.
+- **Rings**: one casket is enough for four couples, one couple a minute, and both of a pair wear them or neither. All three peoples of traders buy the rest, at 26 to 29 gold.
+- **A strongroom from level 4** holds 400 more gold, 900 at level 5, and robbers get away with half as much.
+- **The scriptorium** makes 2 books from 2 hides, 1 load of feathers and 4 gold, or 1 book without feathers. Eight hides are always left for the shoemaker. With the papermaker who stayed it makes 3.
+- **Reading**: with a school or a library and a book on the shelf, six in ten of the grown learn to read within two and a half hours, and forget it six times slower when the books are gone. Clerks who read bring in more gold: up to a fifth more in the town hall and the bank, 15 in a hundred in the embassy, 10 at the market.
+- The page of what feeds what no longer says that a bank is missing when a workshop wants coins, because coins come in at every market and inn.
+- Two new things to do in Next: ten couples in new rings, ten books on the shelf.
+- The picture of the goods (`art/goods.webp`) was drawn afresh with the casket, all 70.
+- **Tests**: `proofs/unit/mythos-fort-finery.test.mjs` (16), the two in the workshops' own nine, and FORT-1's step `finery`.
+- Not checked: a real phone. How much rings and reading bring is a guess until FD-22 weighs the grown town.
+
+## [2026-12-25] Duet · The Fort: smoke, cheese and salt (fort66)
+
+FD-11. Three workshops of three tiles by three, five levels each, drawn from new files (`js/smokehouse.js`, `js/dairy.js`, `js/saltworks.js`) after Gemini's sheets GA-2. Three new goods: smoked fish and meat, milk, cheese. Their rules are in `js/cellars.js`, what goes in and out in `js/trades.js`.
+- **The smokehouse** takes 14 fish or meat (fish, venison, ham, mutton), 2 salt and 4 firewood and gives 12 smoked; without salt 9. One smoked piece feeds as many as one and a half fresh ones. It takes nothing while the granary holds less than six minutes of eating, and stops when enough hangs there.
+- **In the cold a quarter of what the town eats comes out of the smoke**, so the granary lasts longer. When the granary is empty, smoked food is eaten first and cheese after it, and only then is anybody hungry.
+- **The dairy** keeps two to four goats of its own (a little grain, a little milk). Once there is a dairy the pastures give milk too, carried on a yoke with two pails. Every child drinks some. What stands turns sour, so the rest becomes cheese: 5 from 10 milk, 6 with a little salt. Cheese is on every table all year and counts as one more kind of food.
+- **The saltworks** boils salt from brine: 8 firewood, or 3 coal, for 8 or 9 salt. Before this only a mine of level 5 reached any.
+- What the pastures put on the table is called mutton now, because cheese is made at the dairy. Old saves keep the cheese they have until it is eaten.
+- Mended on the way: the goal for the glassworks had the same name as the candlemaker's, so tapping it offered a candlemaker. And the falconry's feathers never came in; that mend went into FD-10 with a test. Also in FD-10: the court's test about the camp's family failed on every day but 24 December, because the answer was written down by the real clock and not by the court's own (`js/court.js`).
+- The picture of the goods (`art/goods.webp`) was drawn afresh with the three new ones, all 69. `tools/fort/goods_sheet.py` needs playwright, which Duet doesn't have, so the same drawing code ran on a stand-in page.
+- Three new things to do in Next: hang forty smoked fish and hams, give the children milk, put salt on every table.
+- **Tests**: `proofs/unit/mythos-fort-cellars.test.mjs` (15), the three in the workshops' own nine, and FORT-1's step `keeps`.
+- Not checked: a real phone. The shares above are guesses until FD-22 weighs the grown town.
+
+## [2026-12-24] Duet · The Fort: hot water, a graveyard, hawks and hounds (fort65)
+
+FD-10. Four places of three tiles by three, each with five levels, workers, and things they carry. All of it is drawn from new files (`js/bathhouse.js`, `js/graveyard.js`, `js/falconry.js`, `js/kennels.js`); the old bathhouse is gone from `js/big.js`.
+- **The bathhouse works now** (`js/baths.js`). It wants 4 logs or 4 armfuls of firewood for 40 seconds of hot water. Twenty people can bathe at level 1, more at each higher level. Who has bathed gets 3 in a hundred more done, 4 in the cold, and can be a little healthier. It lasts 24 minutes after the fire is out. Before this it was only good for company, so a town that has one starts using wood for it: 80 logs are always left for building.
+- **The graveyard** (`js/graves.js`). Whoever dies gets a place of their own: 8 at level 1, then 13, 18, 23 and 28. Twelve kinds of stones and crosses. On the first day a wooden cross stands there, then the stone. The family mourns for two days instead of four when there is a grave to go to. Whoever lay at the edge of town, far from a chapel, is brought in, one at a time. A grave next to a chapel stays where it is.
+- **The falconry** (`js/hunt.js`): small game and feathers, and by day the hawks see raiders 90 to 150 seconds ahead, where the scouts give 60. One hawk flies its round over the roofs; a test holds it out of every wall.
+- **The kennels**: hunters bring 15 to 60 in a hundred more, and at night the hounds smell raiders 90 to 150 seconds ahead. They want a little grain; hungry hounds do nothing.
+- New for everybody: four-legged animals can sit (act 19), and trees have an old yew that stays green in winter.
+- Three new things to do in Next: a bathhouse half the town uses, kennels and a falconry, a graveyard.
+- **Tests**: `proofs/unit/mythos-fort-yards.test.mjs` (16) and FORT-1's step `yards`.
+- Not checked: a real phone. The numbers above are guesses until FD-22 weighs the grown town.
+
+## [2026-12-24] Duet · The Fort: faster again (fort64)
+
+FD-15 (Joseph: "The performance is better, but it still could improve more."). No rule of the game changed.
+- **The ground is kept** (`js/turf.js`). It was painted again with every picture. Now only what comes into view is painted, and the rest in turns, so that the clouds and the lamps' light go on.
+- **Goods that lie still are in the picture** (`js/laid.js`). In a town of sixty buildings the sacks and planks in the yards cost more than all the people. A heap somebody is at is still drawn piece by piece.
+- **Small people are plain.** Under eight dots high a figure is one block for each part of the body, a tenth of the triangles, and looks the same (`js/lighter.js`).
+- **Models are made on other threads** (`js/maker.js`, `js/maker-worker.js`), and those of his town are asked for before anything else when the game opens. For that everything that is worn, carried or driven moved out of `js/army.js` into `js/wardrobe.js`: **a new workshop's things now go in there.**
+- **What is finished is painted where it stands**, not the whole view again. The builders' days are worked out on the site's own thread.
+- **The whole screen goes through a plain shader** when there is nothing to work out (`JUST`, `js/still.js`).
+- Mended on the way: a dark striped patch on the market's awnings, which Claude saw on FD-14's sheet. An awning and its lining hang a thousandth of a tile apart, and far out on his land a graphics card can't tell places that near from each other. Places are now reckoned from the middle of the view (`uMid`, `js/glsl.js`). Cloth in the wind no longer lies in its own shadow either.
+- Mended too: Lord Joseph could be stuck. When a house went up where he stood and he then walked his town ("Walk as him"), he could not take a step. He now steps out of it first (`outOf`, `js/stroll.js`). GitHub's check found it: which place he stood on was chance.
+- FORT-1's tap on a villager missed in one run of two: when a soldier stood under the first tap, the page went over to his soldiers' tools and the next five taps chose soldiers as well. Each try now starts from looking about.
+- CORE-1 (the hub's town, not the Fort) failed in one run of two of the same commit: it measured 900 ms after the page was there, and on a slow machine the opening was still moving. It now waits until the town has come to rest, 8 seconds at most.
+- **Numbers** (`tools/fort/FD-15_numbers.json`; 60 buildings, 148 people, a computer without a graphics card): a picture takes 0.20 to 0.27 of the time from far off, 0.30 to 0.40 at middle distance, 0.45 to 0.74 close by. The aim was 0.67. It is missed in one of eighteen: close by, at night, standing still (0.74). The longest stop when a building is finished was 1582 ms and is 70 (two of 64 kinds are still over 50: the keep and the workshop). The first picture comes 3 seconds sooner (8.8 to 5.7).
+- Not checked: a real phone, turning the view, rain. People and the goods in the yards come a moment after the first picture, when their models are there.
+
+## [2026-12-24] Duet · The Fort: peace with the camp (fort63)
+
+FD-14 (Joseph: "make a way to make them not attack like peacefully"). The rules are in `js/peace.js`; the words are help, neighbors and trust.
+- **Trust, 0 to 100, on the camp's card**, with one sentence under the bar. He sends food, firewood and clothes, or a healer with medicine. The goods leave his stores, his carriers bring them to a cart, and two of his people go there and back with a white cloth on a pole. If more than five of them have died and trust is under ten, the first cart is turned back with everything on it.
+- **What changes:** from 25 raids come half as often. From 50 that camp doesn't raid, nobody of either side starts a fight, the roads are quieter, and only strangers from farther off come, about a third as often. They are told apart: their chief isn't one of the camp, what they take doesn't lie there, and the camp doesn't grow by them. When trust goes up or down, a raid that is due moves with it.
+- **What he sees:** at 25 the stakes at the way in are gone; at 50 washing on a line, a few rows of greens, children playing, and their chief at his gate with bread and salt; at 80 two of them with furs and game at his market.
+- One raider in three who goes down is only hurt: his people fetch him on a litter, the healer mends him, he walks home. A family from the camp can come before his court and ask to live in the town. "Keep sending what they need" lets the steward send a cart a day when trust is under 60 and the stores can spare it, also while he is away.
+- An attack on people who are at peace with him takes two taps, and soldiers can't be sent into the camp by a stray tap.
+- Older saves open with trust 10. Checked: 28 new unit tests, nothing bare, money guard, the balance tool, and a new step "peace" in FORT-1. Not checked: a real phone. The chief who comes to the gate has the figure from FD-4, which Joseph approved; there are no new faces.
+
+## [2026-12-24] Duet · The Fort: the raiders have faces, and their camp grows (fort62)
+
+FD-9, the first round Duet finished itself: models, rules, words, tests and papers.
+- **Seven raiders** (`js/bandits.js`), up to 8,000 triangles each: a big one with a club, an old soldier, a young one with a shield made from a door, a man in mail, two archers and a scout. Joseph saw them and said "They're right". They carry their own weapons, so `raider` and `hunter` have no `gear` any more. Whoever sits, carries or builds has empty hands.
+- **The camp in three sizes.** Three tents; after four raids two of them raise a wall, twenty seconds a piece and only while nobody troubles them; after eight they move to an old watchtower over the border with all they took. He is told once each time, the chronicle writes it down, and the camp's card says what stands there. An older save opens with three tents and goes on from there.
+- **The wall is real.** Its squares are closed on the map (`realm.js`, look), so soldiers go in by the gate. Fighting there counts 15% more for them in the odds on the card. One archer stands up on the lookout.
+- Checked: 1,905 unit tests, nothing bare, money guard, the balance tool, and a new step "bandits" in FORT-1. Not checked: a real phone. The chief still has the figure from FD-4.
+
+## [2026-12-24] Claude and Duet · The Fort: four houses, twenty-four faces, and the bandits off his land
+
+- **Four houses, modeled by Duet (FD-8), put into the game by Claude.** The cooper makes barrels from planks; a dozen people need one, and in good barrels beer, cider, mead and wine no longer go sour (a quarter less is used up). The joiner makes chairs, tables and beds, one set for each home, and the people like it. The gaming house is a new pleasure under "His people": shut, small stakes or high stakes; the town has its share, and at high stakes some lose their wages. With a firehouse fires break out about half as often and the water comes faster.
+- **Twenty-four townspeople by Duet (FD-7), approved by Joseph on 24 Dec.** Each of his people has one of these faces, always the same one, and it changes as they grow up and grow old.
+- **The raiders' camp stands outside his land** (Joseph: it "shouldn't be on my territory"; Duet's patch). A camp that already stands on it is struck and set up over the border with all they took. Raiders are seen where their road comes near the town. Soldiers march there at twice the pace while no raider is in sight.
+- From FD-9 on Duet finishes whole rounds itself (its homework page says how); Claude checks and merges.
+- Checked: 1,885 unit tests and a new step "houses" in FORT-1. The towns of the balance tool have none of the four houses yet, so how barrels and furniture run over weeks is not known.
+
+## [2026-12-24] Claude · The Fort: fire, and the line of buckets
+
+"Fire + bucket line" (docs/FORT-GOODS.md, approved by Joseph on 23 Dec).
+
+- `js/fires.js`: now and then a spark finds straw, at the baker's, at the forge, in a kitchen in winter. People run to the nearest well, stand in a line and pass buckets from hand to hand; children run back with the empty ones; the last one throws.
+- One button rings the bell and goes there. With the bell the soldiers come too, and it is out sooner. Rain helps. Without a well near by they beat it out with sacks, which takes longest.
+- Nothing of his is lost: what has burnt is shut for two to five minutes, smokes a while, and is mended. Never in a raid or in the rain, and never in a hamlet. There are none while he is away. Thatch burns more easily than tile, and slate hardly at all.
+- About once in forty minutes to an hour and a half of his own time.
+- Checked: 8 unit tests and a step in FORT-1.
+
+## [2026-12-24] Claude · The Fort: easier to read
+
+From Muse's playtest (FM-1, 24 Dec): what was still open of the 22 findings and could be put right at once.
+
+- The season and the hour stand under the small map; a tap opens what sets them.
+- Somebody's card shows the one thing they miss most. The rest is behind "2 more wishes".
+- The save line says where the town is kept: on this phone, on this computer, or on all your devices.
+- On a computer the stores have their names beside the numbers, and every round button says what it does when the mouse rests on it.
+- Already right before this round: the menu opens where the next goal is, Enter builds, costs are shown good by good.
+- Checked: FORT-1, and by eye at 384 by 832 and 1280 by 832.
+
+## [2026-12-24] Claude · The Fort: the glassworks
+
+"Glass (windows)" (docs/FORT-GOODS.md, approved by Joseph on 23 Dec).
+
+- `js/glassworks.js`, 3 by 3, five levels: a round furnace with three glowing mouths; a shed of shakes over it; a cooling oven and a rack of green panes; walls, tiles and the glazier's table; a tall brick cone and a great window in colored glass. Up to six people work there.
+- Sand is dug at the quarries once there is a glassworks. Sand and firewood, timber or coal make glass.
+- Glass goes into the windows of the homes, a lot for each table; it lasts about four days. A home with glass burns nearly a third less firewood, and its people like the light.
+- Checked: the nine workshop tests, two more for glass, and FORT-1.
+
+## [2026-12-24] Claude · The Fort: winter and firewood
+
+"Firewood byproduct from cutting timber or also explicitly selected for faster gains" (Joseph, 24 Dec). Both.
+
+- `js/winter.js`: the seasons go round with the town's year, which is a real week: snow from Sunday morning to Monday evening, his time. In the hour and season panel he can still keep one season, or take the real one.
+- Every tree felled for timber brings its branches home as firewood, on the men's shoulders. Each lumber camp has a switch: mostly timber, half and half, or firewood only. On firewood only the whole tree is split where it fell and comes home on a sledge. A timber camp cuts firewood by itself while the stores can hold no more timber.
+- Hearths burn it when it is cold. Without it a house is cold: the people say so, get less done and are worn down, but nobody dies of it. Sebastian warns in the autumn when there is too little. Kilns, vats, the forge and charcoal burners burn it before good timber, and leave the last 160 for the homes.
+- Winter looks different: snow with depth to it and blue shadows under a low sun, bare patches on steep roofs, slush on the paths, and smoke over every warm house (`js/glsl.js`, `scene.js`).
+- `js/firewood.js`: billets, the stack, the sledge and the bundle. `tools/fort/weeks.mjs` now plays the seasons too.
+- While he is away only as many trees come down as the stores can take and the hearths burn. Before, a camp went on felling for timber that was thrown away.
+- Checked: 11 unit tests, a step in FORT-1, and eight days of a small, a middle and a large town.
+
+## [2026-12-24] Claude · The Fort: generations, and a level of detail for the street
+
+"Generations. A game year is a real week. A child learns a parent's trade and takes it over; the old die and are buried, and their families remember them." (approved by Joseph, 23 Dec)
+
+- `js/graves.js`: from about 52 on people may die in their sleep, sooner when they are weak, later where there is a healer. A grown child without work takes over the parent's place. While he is away they die no faster.
+- The dead lie by the chapel, or at the edge of town where there is none, each under a stone or a cross with their own name; whoever fell for the town has a helmet on a spear. The family stands there for some minutes, and mourns for some days.
+- A tap on a stone says who it was; the chapel's card has the whole list; on foot he reads the name when he stands beside it. If he builds there, the stone moves.
+- In the street everything is drawn afresh in every picture, so it now finds its own level of detail and remembers it, apart from the map's (`js/main.js`, `D.street`).
+- Until Duet's graveyard (FD-10) is there the stones are Claude's own small ones.
+- Checked: 9 unit tests and a step in FORT-1.
+
+## [2026-12-24] Claude · The Fort: Lord Joseph's court
+
+"Now and then somebody brings him a quarrel or a wish; he decides, and it is remembered. The steward settles it when he is away, so it is never a chore." (approved by Joseph, 23 Dec)
+
+- `js/court.js`: every twenty to thirty minutes, by day and never in a raid, somebody stands before his door, and he goes to hear them. A wedding, a quarrel between neighbors, a family that lacks a well or a chapel, a child who would rather learn another trade, somebody whose husband or wife fell fighting, a child with a question.
+- Whoever comes is one of his people, and what they say of themselves is so. What he decides is done: they marry and move in together, the apprentice changes workshops, the money is paid. A promise has a week; kept or broken, they remember it.
+- They are glad of it or not for some days: it counts in how happy they are, it stands on their card, they say so in the street, and the chronicle has it.
+- If he doesn't come, the steward settles it after twelve minutes in the mildest way.
+- Checked: 13 unit tests and a step in FORT-1.
+
+## [2026-12-24] Claude · The Fort: Sebastian, Sylade, Prometheus, and a chief with a name
+
+Joseph, 24 Dec: "Approved", of all six faces.
+
+- `js/companions.js`: each of the three comes on foot once there is something in the town he cares for (Sebastian: a hall, a library, a school; Sylade: a forester, the mages, hunters; Prometheus: a forge, a smithy, a kiln), greets Lord Joseph, and stays. Left alone each goes about his own work, and it counts:
+  - **Sylade** stands among the stumps, and about once a minute one tree comes back there. In a fight roots hold every raider near him.
+  - **Prometheus** feeds a workshop's fire, and that workshop makes half as much again while he is there. What he strikes burns.
+  - **Sebastian** sits with the unhappiest families, who are happier for a while. Asked, he says what the town lacks: at most three things, reckoned from the same needs as everybody's cards, each with "Show me".
+- They are nobody's soldiers and can be sent. Badly hurt they get away by themselves. Killed, they are dead.
+- `js/nemesis.js`: the raiders' chief is one man with a name. He runs when a raid goes badly, remembers what beat him, and his men come ready for it. Beaten three times and still alive, he comes alone to Lord Joseph's door and asks for a captain's pay. Taken in, he fights for him and raids are a third smaller. Sent off, he is a raider again. Killed, he is dead, and after an hour and a half another man leads them.
+- The chronicle, the street and the Army's buttons know them. `js/visit.js` has their cards, `js/heroglow.js` their light and Sylade's roots.
+- The models are Claude Duet's (`js/heroes.js`, PR #212), from Gemini's sheets.
+- Numbers (a tree in 50 seconds, half as much again, 150 gold) are guesses until Joseph has lived with them.
+- Checked: 17 unit tests, a step in FORT-1, and raids played through to his offer.
+
+## [2026-12-24] Claude · The Fort: faster, and the mages have their own faces
+
+Joseph, 24 Dec: "The performance is better, but it still could improve more, I'm sure."
+
+- **Rain** used to be drawn whole in every frame, because puddles mirror the town. The mirror is now made once for each picture and the picture slides like any other (`js/still.js`, `js/storm.js`).
+- **Zooming** used to paint a whole new picture in one frame, several times in every zoom. It is now painted a few strips a frame, at the size he will have come to. When a flight's end is known, the last picture is painted for exactly that.
+- Lightning and a spell's light no longer throw the picture away: they are laid over it (`lamps` in `still.js`).
+- 16 strips instead of 12, and fewer of them a frame while he stands still or is far up.
+- **Figures** that are small on the screen are drawn with fewer triangles (`js/lighter.js`). Lord Joseph had 20,870 from however far away. From the street, who is far off is lighter and who is behind him isn't drawn.
+- While he turns the view, the whole scene is drawn with fewer pixels until he stops.
+- Finer models are built a few at a time instead of all in the frame in which he came close.
+- `tools/fort/speed.py` measures the moments that matter, always the same ones. The live version and this one on the same machine (no graphics card, so a fifth more or less from one run to the next), a town of 366 pieces, ms a frame, middle and worst: standing 190/222 and 150/203; going along 204/287 and 159/242; zooming out worst 1,406 and 711; zooming in worst 1,309 and 495; rain 1,490/2,081 and 331/379. Walking in the street gained little, and turning only gains on a sharp screen. **Not measured on his phone.**
+- The master and the apprentice at the mages' tower have the faces Joseph said yes to, and hold their book and their scrolls.
+
+## [2026-12-24] Claude · The Fort: people speak to him in the street
+
+- When Lord Joseph stops beside somebody on his walk, they say something (`js/talk.js`). What they complain of is so: it is what `villagers.js` reckons they lack most (a well close by, a healer, new clothes, guards). Whoever lacks nothing much talks of the work they do.
+- At a door with rooms behind it a button offers to look inside.
+- A button beside the map walks him, so he needn't be found first.
+- Not yet: finer faces for the townspeople, now that they are seen from an arm's length. Gemini's drawings for them are in Drive (GA-8).
+- Checked: 4 unit tests, and seen on a phone-sized screen.
+
+## [2026-12-24] Claude · The Fort: walking the town as Lord Joseph
+
+"Walking the town at street level as Lord Joseph" (approved by Joseph, 23 Dec).
+
+- On Lord Joseph's card: **Walk as him**. The view comes down behind him. On a phone the left thumb walks (pushed all the way he runs) and the right one looks round; on a computer W A S D or the arrows walk, Shift runs, the mouse looks, the wheel sets the distance, Esc goes back up.
+- `js/stroll.js`: he is the same man who is on the map. He goes along a wall and not through it, raiders see him, the people he meets are named with their trade, and back on the map he stands where he walked to.
+- `js/eye.js`: the second camera. The models were always whole, so nothing had to be made again: near squares are drawn whole, farther ones simpler, and the distance goes into haze. A sky of its own, with the sun where it really is, clouds that move, a dull one in the rain, and stars. The ground is as fine as the scans allow under his feet, and short grass grows there.
+- Not yet: doors that open, and trees that were pictured from the ground.
+- Checked: 6 unit tests and a step in FORT-1 that walks him in four directions and back. Speed on a real phone hasn't been measured.
+
+## [2026-12-24] Claude · The Fort: the town's chronicle
+
+"The chronicle. A scribe in the library writes down what really happened, and only that" (approved by Joseph, 23 Dec).
+
+- `js/annals.js` puts it down as it happens: the first building of every kind, the great ones when they are finished, every raid with who fell in it, the raiders' camp found and burned, traders and how they were received, craftsmen who stayed, how deep the miners are and what they found, what the mages did, hungry nights. Births and arrivals are counted and told once a year. A year of the town is a real week.
+- A town that is older than the book gets its first pages from the dates its pieces carry. Nothing else about those days is known, so nothing else is written.
+- `js/book.js` binds it: parchment, a book hand (Cormorant Garamond, OFL, from Kin), the day in red, paragraph marks in red and blue by turns, a great first letter, a vine over every year, and small pictures on a gold ground, which are his own buildings photographed by the engine. Leaves turn by a tap, a swipe or the arrow keys; two side by side on a computer.
+- It opens from the library's card and from Your people. Whoever works at the library is named as the one who writes it.
+- Also: ballistas and catapults are wound with rope and are ready a sixth sooner while there is some.
+- Checked: 9 unit tests and a step in FORT-1.
+
+## [2026-12-24] Claude · The Fort: rain and lightning
+
+"There's gonna be spells" (Joseph, 23 Dec). Two more from the mages' tower, after Muse's notes on "Storm" (FM-2).
+
+- **Lightning** (tower level 3): while raiders are on their way a button says "Call down lightning". It brings him to where most of them are, a ring lies on the ground, and a tap moves it. The light gathers in the tower and goes up as a pillar, small sparks run about in the ring, and 6, 9 or 13 bolts fall, each on a raider and those close to him. Every bolt burns its own branching figure into the ground, which glows, smokes and fades. Nobody of his is touched. 150 gold and 6 candles.
+- **Rain** (level 2): real rain for about three minutes, with wet ground and puddles. Fields already came on by a third in the rain, so now he can bring it. 60 gold and 4 candles.
+- Between two calls the mages rest, and they do one thing at a time. The bolts come at most twice a second, and only the ground close by is lit brightly: the whole picture is not flashed.
+- `js/skies.js` has the rules, `js/tempest.js` the drawing, `js/storm.js` the sky.
+- Checked: 5 unit tests and a step in FORT-1 that brings raiders, strikes them and calls rain.
+
+## [2026-12-24] Claude and Claude Duet · The Fort: a kiln, a lime kiln, a masons' yard, dyers and an apothecary
+
+Five workshops of 3 by 3 (Duet, FD-6, after Gemini's sheets GA-1), wired in with rules of their own.
+
+- **The brick kiln** (`js/kiln.js`) takes clay, which the quarries dig as soon as there is a kiln, and fires what there is least of: pots, bricks, and roof tiles from level 3. Pots stand in every kitchen, food keeps in them, and one breaks after about two days.
+- **The lime kiln** (`js/limekiln.js`) burns stone with coal or timber. Builders with mortar finish a big job a fifth sooner.
+- **The masons' yard** (`js/masonry.js`) squares rough stone: three blocks do the work of four. From level 3 a building is raised with blocks, bricks and tiles in place of some of the stone and planks, and what they replace goes back to the stores.
+- **The dyers** (`js/dyehouse.js`) boil blue, red and yellow, the one there is least of; the traders' indigo gives twice as much blue. New clothes are dyed while there is color, people walk about in it, and it cheers them.
+- **The apothecary** (`js/apothecary.js`) steeps herbs in honey or wine. With medicine a soldier in bed is up half as soon again, and the sickest of the townspeople gets a dose every minute.
+- **From Muse's playtest (FM-1):** the loading screen shows how far it is; the top bar has its pictures at once (`art/goods.webp`, photographed from the models by `tools/fort/goods_sheet.py`); and over every building site hangs a small sign with how far it has come, or what it waits for. A touch opens its card.
+- Not yet: fields of woad, madder, weld and herbs; glazed windows; tiles on roofs he already has.
+- Checked: 9 unit tests of the rules, Duet's of the models, and a step in FORT-1 that runs all five.
+
+## [2026-12-24] Claude and Gemini · The Fort: rope, flax and bows, and the Red Lantern
+
+"Bowstrings are often made from flax ... for a siege, likely would need a rope. Carts and ships would need ropes and rigging ... add the crop flax and an artisan to craft bowstrings" (Joseph, 24 Dec).
+
+- **The ropewalk** (`js/ropery.js`, 5 by 2, after Gemini's sheet GA-33): a wheel with hooks at one end, somebody walking backwards from it paying out hemp, and a grooved top that lays three strands into one. From the fourth level tar is boiled for ships. Mines, quarries, lumber camps and docks get 12 to 15 in a hundred more done while they have rope, and use it up.
+- **Flax**, a new crop: blue flowers for a week, then gold. The weaver spins it into linen thread where there is a bowyer to want it.
+- **The bowyer** (2 by 2): bows of yew and ash, and strings twisted from linen thread, whichever the archers are shorter of. An archer takes a bow with a string on it, then a spare; with a spare he shoots an eighth faster until one snaps. No rope in a bow. Where there is no bowyer the blacksmith arms the archers as before.
+- Not yet: rope for cranes, ships' rigging, ballistas and catapults.
+- **The Red Lantern** (`js/vices.js`, 3 by 2; Joseph, 24 Dec: "Add a brothel"): opens at dusk, with lamps, a gallery and a walled yard. Nobody under 25 is ever given work there, only grown-ups go, and nothing explicit is shown: looking inside shows the parlor. Under Your stores he says how freely: shut, quiet evenings, or open all night. It cheers the town and brings coins, some at home mind, and now and then somebody needs the healer. While it is open he hears of a raid two and a half minutes ahead instead of one.
+- Woods seen from far off no longer look like a tortoise shell.
+- Checked: 16 unit tests and two steps in FORT-1.
+
+## [2026-12-24] Claude and Claude Duet · The Fort: the mages' tower, and the first spell
+
+"Let's get the building set to where they're gonna come from. But there's gonna be spells" · "increase the growth speed of a forest for a certain region with a cool animation" (Joseph, 23 Dec).
+
+- **The mages' tower** (`js/magery.js`, Duet, FD-5, after Gemini's sheets FG-3): 4 by 4, five levels, each with the one before it still inside: a scholar's house with a court to practise in, an oriel, a library with a platform for the stars, an observatory on flying buttresses, a lantern of open stone with a small star in it. Seven floors of rooms to look into. Stones float and turn.
+- **Waking a wood** (`js/spells.js` the rules, `js/quicken.js` the light, `glsl.js` the trees): tap a wood to see what stands and what has been felled. With a tower, its mages wake every stump and sapling in reach: a light goes from the top of the tower into the ground, roots of light run out and fork, and the trees come up where they have passed. 5 gold a tree and a candle for every five. Only what was felled comes back.
+- Duet's master and apprentice have new faces, so they wait for Joseph; until then scholars he knows stand in the court (`FACES.seen` in `magery.js`). The heroes' file is here too, for its joints; none of them is in the game.
+- News no longer comes in over the buttons of an open card (Muse, FM-1).
+- Checked: 23 unit tests of the tower, 6 of the spell, and a step in FORT-1 that fells a wood and wakes it. How fast it runs on his phone hasn't been measured.
+
+## [2026-12-24] Claude and Muse · The Fort: beasts and workshops that can be heard
+
+- **44 real recordings**, found on freesound.org by Muse (FM-3), each with its page and licence in `audio/fort/CREDITS.md`: pigs, hens, goats, cows, donkeys, dogs, camels, ox carts, an anvil, bellows, quenching, a chisel, a loom, and five that go on and on: a water mill, a tavern, a market, a fire, carts on stones.
+- **What is heard is what is there** (`js/hearing.js`): the nearest one in view sets how loud it is. An idle shop is silent, hammers rest at night, a tavern fills up in the evening, a market lives by day, and the camels are heard when the traders are.
+- **From Muse's playtest (FM-1):** the build menu opens at what the next goal asks for instead of at Defense, and on a computer Enter builds what is shown on the ground.
+- Checked: 4 unit tests (every sound has its file and its credit), and a busy town listened through in the browser, place by place. Claude cannot hear: how they sound together is for Joseph to say.
+
+## [2026-12-24] Claude · The Fort: traders from the East, the South and the Northwest, and a caravanserai to host them
+
+"One that comes from the east ... another one that comes from the south, and another one that comes from like the northwest" · "I'm gonna host them, you know, like welcome, you know, free food" (Joseph, 23 Dec).
+
+- **Three peoples come by road** (`js/traders.js` the rules, `js/guests.js` what is seen): from the Silk Road with Bactrian camels, from the empire of Mali with dromedaries, from the North with furs and pack horses. The first come within ten minutes, then each about every seventeen hours. If he was away they wait for him.
+- **The caravanserai** (`js/serai.js`, 4 by 4, five levels): the beasts go in at the gate and are tied up in the court, the goods are laid out on rugs, there is a long table under an awning, a kitchen and rooms to sleep in; later a second storey, a bathhouse, a garden and a blue dome. Without one they pitch their own tents by the road.
+- **He bargains face to face** (`js/bazaar.js`): Lord Joseph walks over. How well he feeds them (bread, a good table, a feast) comes out of his stores and decides how long they stay, what they ask, what they pay and how soon they are back. A friend may stay for good: a papermaker, a goldsmith, a shipbuilder.
+- **Ten rare goods**, and each does something: silk, spice, tea, porcelain, indigo cloth, kola, ivory, manuscripts, furs, amber. People really wear the blue and the silk.
+- **The three leaders** are modelled as closely as Lord Joseph (`js/masters.js`), after he turned down the first one.
+- Checked: 13 unit tests of the rules and the drawings; FORT-1 meets them in camp and in the court, buys, sells, feeds them and sees them off.
+
+## [2026-12-24] Claude and Claude Duet · The Fort: much less to draw, what feeds what, and homes for a household
+
+"It's still too laggy" · "the house capacity is way too high" (Joseph, 24 Dec, 01:22).
+
+- **What stands still is drawn once and slid** (`js/still.js`, Duet, FD-2). Claude then closed three gaps: while he **zooms** the last picture is stretched, with the tilt of the view worked in, and painted sharp again when he stops (every frame of a zoom used to be drawn whole); when something is built the picture is painted afresh in that one frame and not drawn whole for seven; and it no longer stands aside in rain unless the puddles mirror the town. A busy town of 80 homes on a machine without a graphics card: zooming 1,224 ms a frame to 291, standing among six building sites 685 to 415. **Not measured on a real phone.** A third setting, Middle.
+- **What feeds what** (`js/chainmap.js`, Duet, FD-3): from Your stores. Every good, what he has of it, what a day makes and uses; touch one and its chain lights up, and a missing building can be put in his hand from there.
+- **Homes hold a household** (`js/realm.js`, `lodges`): a small house 3, one of two floors and four tiles 10, the largest that can be dragged out 21, twice that at its finest. It was 4, 38 and 198, up to 714. Barracks are as before. Existing towns shrink to their beds.
+- **The economy over four weeks** (`tools/fort/weeks.mjs`, Duet, FD-1), and its six proposals, now in the game: every absence goes by one rule (before, a closed game stopped the workshops while people used everything up); no store ends up holding more than it can; a full granary takes a new kind of food in place of what there is most of; a field shares out what an absence brought among its crops; a full granary no longer stops the lard and the feathers; hemp gives more tops. After them, only fruit and honey run low, in the middle town.
+- Also: coal is black.
+- Checked: unit tests of the new rules, FORT-1 opens the page of goods and compares a picture that was slid with one drawn whole. Heroes (FD-4) wait for Joseph.
+
+## [2026-12-23] Claude · The Fort: the mine goes down
+
+"The mine one is very interesting ... when you're mining, stone should be a byproduct of mining as well" (Joseph, 23 Dec).
+
+- **The miners dig on their own** (`js/deep.js`), one gallery after another, in a plan that is different for every mine and stays the same for that mine. Each gallery takes a little timber for props. A better mine may go deeper: one level, then two, three and four.
+- **Look inside** cuts the rock open: the daylight goes, and there are lanterns, props, rails and carts, veins in the walls, a wheel that lifts the water, ladders between the levels, and his miners at the faces.
+- **What comes up** changes with the depth: ore and stone always, then coal (the forge gets the most iron with it), silver (the bank strikes coins of it) and salt (meat and fish keep, so less food is wasted).
+- **Once in every mine they find something old.** What it is differs from mine to mine. Joseph hasn't been told what they are.
+- Checked: 7 unit tests, over 240 different mines at every level, and a step in FORT-1 that digs to the bottom and looks.
+
+## [2026-12-23] Claude · The Fort: pigs, hens, a tannery and a candlemaker
+
+"Pigs, chickens" · "make sure everything you said, add it" (Joseph, 23 Dec).
+
+- **Pigsty** (2 by 2): real pigs in the mud, a trough, a smokehouse from level 3. Ham, lard and hides. With a wood near by they live on acorns and cost nothing; otherwise barley, grain or windfalls.
+- **Henhouse** (2 by 1): hens in a run of woven hazel, eggs in the nest boxes, doves from level 3. Eggs and feathers.
+- **Tannery** (3 by 2): hides and oak bark in pits that darken, frames to dry on, a loft. Leather, boots, and saddles from level 3.
+- **Candlemaker** (2 by 2): wicks dipped in lard or beeswax and hung in rows.
+- **Wool** from the pastures; the weaver takes it as well as hemp. The hunter and the pastures send hides.
+- **All of it is used** (`js/comforts.js`, `js/kit.js`): boots make people walk and carry up to 14% faster and wear out; a candle burns on every table of an evening; riders in a saddle strike harder; the blacksmith fletches arrows with the feathers, and archers shoot them away.
+- Also mended: a workshop could stand idle because the stores held less than its people would have liked to carry, or because the first thing it could make lacked something. They now carry what there is and see to the next job.
+- Checked: 11 unit tests of the rules, and FORT-1 fattens, tans, dips and shoes.
+
+## [2026-12-23] Claude · The Fort: look inside
+
+Approved by Joseph on 23 Dec: "See inside. A tap lifts the roof: real rooms with the people who live and work there."
+
+- **Look inside** is on the card of every building that has an inside. The roof and the walls above head height come off, the view moves in, and he can go from floor to floor. A tap on anyone in there opens who it is.
+- **The rooms are the building's own** (`js/inside.js`): every wing says where it stands, and homes of his own shape are read from their plan, room by room with doorways between. What stands in a room follows from what the building is, and is the same every time: hearth and table, beds, looms, vats, bunks, books, pews before the altar, the great hall with his chair and two long tables, millstones, a telescope.
+- **The people are the real ones** (`js/peek.js`): whoever lives there at meals and at night, whoever works there by day, guests at the tavern. Nobody is drawn inside while they are out in the street.
+- Not yet: the roundhouse, and open-sided places where there is no roof to lift.
+- Checked: 6 unit tests over every building, level and floor, and a step in FORT-1 that lifts a roof, finds the family at supper, goes upstairs and puts it back.
+
+## [2026-12-23] Claude · The Fort: Lord Joseph
+
+"Whenever I boot into the game, it should always zoom in to wherever he is" (Joseph, 23 Dec, with two pictures "For my hero").
+
+- **The figure** (`js/lord.js`): a dark green velvet cloak with a deep hood and a leather clasp, cream tunic, russet trousers, tall laced boots, dark swept hair, short beard, a longsword. About 21,000 triangles, so he holds up when the view is close. The pictures were only looked at; nothing of them is in the repository.
+- **A life in town** (`js/hero.js`): he walks his rounds. He watches a building go up, looks at the fields and the smith's fire, stands at the well, drinks at the tavern in the evening, is at home at night, puts his hood up in rain and cold, and goes to the wall when raiders come. People near him turn and wave.
+- **The game opens on him**, wherever he is and whatever he is doing, and his card says what that is. The Army panel has a chip that goes to him.
+- **He goes where he is sent**, and fights if he is sent to a fight. He cannot die: a blow that would kill anyone else leaves him spent for a while.
+- Paving and flagstones are drawn smaller, in scale with a person.
+- Also mended: with one armed soldier chosen, the Army panel grew over the ground he would tap next (caught by the browser proof before it was released).
+- Checked: 8 unit tests of his day and his rules, and FORT-1 opens on him.
+
+## [2026-12-23] Claude · The Fort: a blacksmith, charcoal, and a master smith
+
+"We definitely need a blacksmith, like a deep." (Joseph, 23 Dec).
+
+- **Ore is not iron.** With a forge in town the mine sends up ore, and the forge smelts it. With **charcoal** (new: the charcoal burner, 2 by 2, timber smoldering under earth) it gets more iron from the same ore. With no forge the mine gives iron as it always has.
+- **The blacksmith** (new, 3 by 3, `js/smith.js`): a forge floor open to the yard, hammers going, sparks at every blow. Tools first, then weapons and the farrier with a horse at his rail, then armor and a second fire. It makes what the town lacks most, and rests when nobody lacks anything.
+- **Used, not only stored** (`js/kit.js`): people with a trade work faster with a good tool, which wears out in a day; each soldier takes one weapon and one suit of armor for life, and hits harder and stands more; shod horses and carts go faster. Nothing is handed out while there is fighting.
+- **A master smith.** Whoever has made most is the master, by name, and rises from apprentice to grand master. The better he is, the better what he makes. Now and then he makes something that gets a name, and the most tried soldier carries it. If that soldier falls it comes home, and goes to the next.
+- Also mended: a saved town where people smoked or drank could not open (caught by the browser proof before it was released; now a unit test).
+- Checked: 9 unit tests of the rules, and FORT-1 mines, burns, smelts and forges.
+
+## [2026-12-23] Claude · The Fort: bread, beer, cider, mead and wine
+
+"We also need wine and other vices." (Joseph, 23 Dec), and the goods agreed that evening (`docs/FORT-GOODS.md`).
+
+- **Bread is made now.** A mill fetches wheat, rye or oats and grinds flour; a baker bakes it, and a sack of flour feeds more people than the grain did. A baker with no mill in town grinds by hand, for less. A mill with no baker helps the fields as it always has. The oven has a proper brick mouth.
+- **The brewery** makes beer of barley, cider of apples and mead of honey, whichever there is least of. The **press house** (new, 3 by 2) makes wine: vineyards give grapes as well as their gold, two people tread them in a vat, a beam presses the skins, and the wine lies in great casks.
+- **The tavern** fills in the evening, mugs in hand, at the tables in front. He sets how freely it pours: nobody, an evening mug, as they like. They pay for it and are happier; as they like means some weave their way home and the morning goes slowly.
+- A workshop can now have more than one way to do its work, and use grain, barley, apples or honey out of the larder (`js/trades.js`). `js/cellar.js` holds the press house, the casks and who is seen.
+- Checked: 9 unit tests of the rules; FORT-1 grinds, bakes, brews, presses and changes the setting.
+
+## [2026-12-23] Claude · The Fort: hemp, cloth, clothes and smokeleaf
+
+"I would like to have a hemp aspect with detailed hemp crops that basically look like weed. And I want it to be able to make like tunics and stuff like that, like clothes, and then also like in RimWorld they call it smoke leaf, and you can just smoke it." (Joseph, 23 Dec).
+
+- **Hemp** is an eighth crop (`js/crops.js`, `fields.js`): five ages, seven-fingered leaves with teeth, taller than a man, heavy tops when ripe. It gives no food: it gives stalks and tops, carried in like anything else.
+- **Three workshops** (`js/cloth.js`): the **weaver** (3 by 2: looms under a porch, a soaking trough, dye vats, cloth drying in rows), the **tailor** (2 by 2: a shop front, finished tunics and cloaks on forms) and the **curing barn** (2 by 2: hemp hanging in rows). Each works through `trades.js`, seen, with real counts.
+- **Used, not only stored** (`js/comforts.js`): people put new clothes on, wear their colours, and need another set in a day of the clock. In winter those without are cold. Nothing is held against a town that never made any.
+- **Smokeleaf**: he sets how freely (not at all, now and then, every evening). In the evening some sit by their door with a pipe. It cheers them, and the next morning's work goes slower. Children never.
+- **Your stores** shows what the town makes under the five main numbers: where each comes from and who uses it. Two new next steps lead to it.
+- Checked: 8 unit tests of the rules, and FORT-1 weaves, sews, dries and changes the setting by touch.
+
+## [2026-12-23] Claude · The Fort: trees that fall, oxen, a saw pit and a forester
+
+"Implement all of that stuff you talked about for the forestry chain, and then a little bit more detail on top of it, because it's a big aspect of these type of games." (Joseph, 23 Dec). Until now no tree was ever felled: timber appeared at the lumber camp and turned into beams and planks inside the stores, unseen.
+
+- **Real trees** (`js/woods.js`, `js/fellers.js`): nine woods stand round his land. Two woodcutters walk out, choose a tree on the open side, notch it, chop, shout, and it comes down away from them; they trim it, hitch an ox and drag the trunk home. Timber counts when it arrives, not before. A stump stays, then rots.
+- **The woods run out.** A camp with no wood in reach makes nothing and says so. Cut ground comes back by itself in 24 days of the game, or in 9 when a **forester** plants there (new building, 2 by 2).
+- **The sawmill** (new, 3 by 2): people fetch timber, one man stands on the log and one in the pit, sawdust falls, boards dry under the roof. It makes whichever is short, beams or planks. Two pits at level 3, a water wheel at level 5. `js/trades.js` is the workshop behind it, one line for each trade, and the weaver, the mill, the brewery and the smith will use it too.
+- Without a sawmill a little is still hewn by hand, so nobody is stuck. Sounds for the axe, the crack and the fall.
+- Checked: 12 unit tests of the rules, and FORT-1 fells a tree, brings it home and saws it. Not done yet: firewood, charcoal, bark, and different woods for different uses.
+
+## [2026-12-23] Claude · The Fort: nothing left bare, one level of detail, hunters, and things to set out
+
+"The chimney is a super basic geometry with no textures ... that piece of timber running across the top of the roof has absolutely no textures. Stuff like that is unacceptable." And, of the game on his phone: "it's pretty laggy ... maybe you could work on the level of detail settings ... there's probably different variables we could combine" (Joseph, 23 Dec).
+
+- **Mended at the source** (`js/build.js`), so in every building in every town: a face with no material gets the one its colour says it is; a thatch has thick ends and a scalloped ridge pinned with hazel rods; a chimney has stepped courses, a stone cap, clay pots and soot; logs are round, with rings at their ends; the grain of the wood runs along every beam and board (the shader laid it by the compass before). Crates have battens, sacks are tied, cloth is woven when seen close. `tools/fort/bare.mjs` lists anything bare, and a unit test keeps that list empty.
+- **One level of detail** (`js/detail.js`), 1 to 7, moves pixels, ground, shadows and grass together. It steps down within seconds when pictures come late, up slowly when there is room, and **remembers** for each device. It aims at a steady 60: a screen of 120 was being asked for twice the work, and the old rule sharpened the picture until the phone could not keep up, then forgot it all at the next opening.
+- **The ground cost three quarters of the drawing** (measured in a software renderer, a test town at zoom 22: 538 of 696 ms). What can't be seen from where he looks is no longer worked out: about a fifth to a third less, the same picture. Its own round later: draw the ground once and slide it.
+- **Hunters**: a hunter's lodge; herds of deer along the woods; a man walks out, creeps up, shoots, and carries it home. How much game there is depends on the woods and how built-up the place is.
+- **Sixteen decorations** under Decor: brazier, flowers, planter, rose arch, pergola, rose garden, The Rider, bench, sundial, signpost, barrels, crates, woodpile, weapon rack, practice dummies, scarecrow.
+- The weather touches people, fields and carts. The plan for goods, trades, vices, traders, mages and the rest is `docs/FORT-GOODS.md`.
+- Not done: measured on a real phone. Nobody here has one.
+
+## [2026-12-23] Claude · One tap from the city to the Fort
+
+"Can you make a button on the Prometheus Hub homepage that brings me through the transitions ... So I can not have to click all these buttons every time I want to open the game." And: "the button that says Open Mythos, when you click the fort, doesn't really make sense" (Joseph, 23 Dec).
+
+- **Play the Fort** stands at the foot of the city (`city-atlas/viewer.js`, `toFort`). It takes the steps he would take: Theatre District, the storyteller's arch, inside, a look at the table, over to the Fort, in. About nine seconds. A tap on the way goes straight in; with less motion set it opens at once.
+- The room does the last two steps (`interiors/room.mjs`, `way=fort`) and forgets the way at once, so coming back to the room doesn't set off again.
+- In the storyteller's room the button now says where it leads: **Enter the Fort**, **Open the Living Table**. A room's object can name its own (`registry.mjs`, a sixth entry).
+
+## [2026-12-23] Claude · The Fort: the raiders' camp, and an order to attack
+
+Raiders came from nowhere and what they took was gone. Now they come from somewhere (`js/lair.js`).
+
+- After the first raid scouts find their camp, out on open ground beyond his town: hide tents, sharpened stakes, a fire with them round it, the ram's skull they fight under. It is on the small map and in Towns.
+- Raids set out from it, and **what raiders and bandits carry off lies there in a heap**, the same stacks as at home.
+- Its card says who is there, what they took and how a fight would go. "Attack with everyone", or he picks who goes and taps the camp. When it falls all of it is his, with their own gold and iron; his people go and fetch it; no raids for 45 minutes of play and quieter roads. In time another band sets up elsewhere.
+- They only defend it, and nothing happens to it while he is away.
+- **Attack** is a new order in Army: everyone goes at the pace of the slowest and fights whoever they meet, then goes on. An ordinary order is still not turned aside, so he can pull them out.
+
+## [2026-12-23] Claude · The Fort: his own caravans, bandits, and guards worth sending
+
+"[Escorts] aren't mandatory, but if you're sending out 10,000 gold, maybe you'll want to add them, because something could happen. But generally speaking, I'm sending 100 wood, low risk ... But there needs to be some sort of incentive" (Joseph, 23 Dec).
+
+- **Send a caravan** (Towns, or a market's card): sell what he has, buy what a town makes, or give gold so the town grows and its tribute with it for good (500 gold a quarter more, 10,000 a little over twice). A town pays most for what it lacks, less after it has had a lot. As many carts as he has at home: one, and one more for each level of warehouse; a cart takes 160 of anything, or 2,000 gold in coffers.
+- **It is really loaded.** His carriers bring it from the stores to the end of his road; the guards walk there; then it goes the real road in real time, trades at their gates and comes home, whether he is there or not.
+- **Danger** follows what the load is worth and falls with who guards it, and he is told both before he sends it. 100 wood is beneath a bandit's notice. Nobody has to be sent.
+- **What guards are good for:** they put bandits off, and when they beat them they bring back the bandits' iron and gold, gain a rank, and the road is quiet for two days, for which its town adds a tenth to its tribute. A mender along halves the wounds. Unguarded, a third is taken, never all. Nobody dies on the road.
+- **Ranks** (`js/veterans.js`): Seasoned, Veteran, Champion, by 10, 22 and 40 percent. Raiders beaten at home count too.
+- It can be followed all the way, and a fight is there to be watched. "Raiders" off means no bandits either.
+
+## [2026-12-23] Claude · The Fort: rain, a town in the puddles, and a film of it
+
+"better lighting, lights reflected in puddles, weather" (Joseph, 22 Dec) · "I want you to build me something that's jaw-dropping" (23 Dec).
+
+- **Weather** (`js/storm.js`). Clouds come over, take the sun and light the lamps; it rains, harder or softer; the ground wets in under a minute and dries in about four. By the clock it is wet about a fifth of the time; in winter that falls as snow. Hour and season has a choice: as it comes, clear, rain, storm.
+- **Wet ground.** Water stands in the low places of roads, earth, yards and squares, and what stands in it is the town itself: the picture is drawn a second time upside down about the ground, at half size, only while it is wet and near enough to see. Drops break it up. Roofs shine.
+- **Lightning** is a bolt from above the picture to the land, with branches, and it lights the whole town with its shadows. The thunder comes after it, the farther the later. Rain and thunder are the Hub's own recordings.
+- **Show my town** (`js/show.js`, the camera button): a minute and a half through his own fort, from the golden hour into a storm at night and out into the morning, with music. It picks the grandest buildings that stand; with little built it visits the league's towns too, by name. A tap ends it and everything is as it was.
+- On Lightest pictures there is no mirrored town, only the wet shine.
+
+Seen in software graphics. How fast it runs on a real phone is not checked: the second drawing is the thing to watch.
+
+## [2026-12-23] Claude · The Fort: tribute comes down the road
+
+"It could have a tribute system, whereas the other AIs have to give me resources" · "it should all load up on carts" (Joseph, 22 Dec).
+
+- Every town that has built something sends Joseph what it makes, about every 21 hours each, three to five open carts with a banner, drivers and spearmen. What it pays follows from what stands in it (`dues` in `js/journeys.js`); ChatGPT and Grok have built nothing yet and pay nothing.
+- The carts travel the real highway by the clock, a little over an hour's drive, also while he is away. At the end of his road they are unloaded one by one into a heap, and his own people carry it in: it counts when it is in the stores. What came while he was away is already in, and he is told.
+- Towns lists each caravan with its load and when it arrives. Tap one, there or on the road, and follow it.
+- One record for every journey, so tax, traders, escorts and expeditions can use it.
+
+No danger on the road yet, and no tax to the emperor: both wait for Joseph's ideas.
+
+## [2026-12-23] Claude · The Fort: every building can be made bigger, towers have doors, and animals live in the town
+
+"Same requirements for variable building sizes for all buildings including barracks and towers" · "when you increase the size of it, it doesn't mean that the windmill itself has to be bigger, but there could be a ancillary building or accessory dwelling unit or a garden" · "when a wall meets a tower at the level of the soldier is walking, there should be like a door" (Joseph, 23 Dec).
+
+- **Size, for 46 kinds of building.** The building keeps its shape. What Joseph pulls out of it is his choice of a wing (one to three floors) or open ground that belongs to it: a miller's cottage and a garden, a bunkhouse and a drill yard, a keeper's house and a boat yard. The flag puts up to three floors under it. A plan is still one short text (`js/plan.js`: c to f are the building, g is open ground); what goes with what is in `js/adds.js`, how it looks in `js/estate.js`. Four new ways of building wings in `js/homes.js`.
+- **It does something.** More room, homes, output, beds, builders or training speed in proportion; a floor lets archers shoot 0.9 tiles farther; a garden cheers people. The card shows before and after. Price rises a little faster than size.
+- **Builders** put up each piece by itself, from carried materials, and leave the building alone: over 99.5% of what stood is untouched (tested), and a windmill keeps turning while its cottage goes up. Exception: a floor goes *under* a building, so that one is taken down and set up again on top.
+- **Wall towers** grow by whole floors and take a guardhouse or a stockade. A tower has a door at the height of each wall that meets it and one at its foot, and soldiers use them.
+- **Animals** (`js/pets.js`): real horses in every stable's stalls and yard, hens in gardens and by some doors, dogs and cats on rounds over open ground, and one raccoon in the whole town, somewhere else each day, about at night. Joseph's granaries show the food he really has, by kind.
+- `world/validate_world.py` reads these plans, and a unit test keeps its list in step.
+
+Seen in software graphics and tried by touch at phone size there. Speed on a real phone is not checked. Joseph's stable and granary change their look; no piece of his moves.
+
+## [2026-12-23] Claude · The Fort: healers who go with the army
+
+"create a new unit to cast ranged or close up healing spells and skills with advanced animations like what i keep sending to muse for curation" (Joseph, 23 Dec). The reels he sends are on Instagram and were not seen; these are Claude's own designs.
+
+- Two units at the healer's house. The **Mender** (level 1) kneels by one man, or draws a ring of herbs round everyone near her. The **Lightbearer** (level 2 on the card) sends a thread of lantern light 5 tiles, which leaps to two more men, or raises a little dawn over a group. `js/arts.js`, pure and tested.
+- They choose for themselves, the worst hurt first, stand behind the others in every formation, never strike, and give ground when a raider comes at them. An order comes first. The great art is also a button in Army. It costs strength that comes back in about 40 seconds. The dead stay dead.
+- `js/glow.js`: every light has a place in the world, goes behind walls and people, and lights the ground, walls and men round it. The herbs are models and grow out of the ground as the line passes. The sun comes up through the grass. Healed men are lit from the feet up; the bar over a man shows what is still on its way.
+- Sound: single strikes from the Hub's recorded wind chimes.
+- Weighed in the unit engine: eight soldiers lose to 18 raiders alone, and win with two healers.
+
+Seen in software graphics only. Speed on a real phone and the sound by ear are not checked.
+
+## [2026-12-23] Claude · The Fort: fields that are farmed, and animals with bones in them
+
+"you build a plot and then you select what crop you want there" · "like 5 different stages of growth" · "you could see it disappear" · "also the option for a barren field" · granary by kind (Joseph, 22 Dec) · "make the horses and other animal models more detailed" (23 Dec).
+
+- `js/fields.js` (pure, tested): tiles of field that touch are one field. It is ploughed, sown, grows through five looks, is reaped, and what is cut lies at its edge until it is carried home; nobody has to be told. Wheat, rye, barley, oats, beans, greens or rest. Soil tires and mends; taking turns (beans after corn, rest when worn out) is on from the start and can be switched off. A field that is enlarged or cut in two stays the field it was. Fields that stood already are in the middle of their year.
+- `js/crops.js`: every crop stalk by stalk, on its own furrows, with fewer and broader stalks from afar or when there is a lot of it. The ground is turned, sown, green, gold, cut or at rest (`surf` in `js/glsl.js`), tile by tile behind the plough and the scythe.
+- `js/farmhands.js`: an ox team and ploughman, a sower, reapers side by side with scythes, women binding sheaves, hoers between, sheep on land at rest. All of them are his villagers.
+- The card of a field: how far it is, how good the soil is, what the harvest will be, and what to grow. He can have a crop ploughed in.
+- Food has kinds (`Realm.larder`): bread, wheat, fish, apples and so on, shown under Your stores. Variety cheers people and makes them work a little better. One number stays on top.
+- `js/beasts.js`: horse, saddle horse, barded warhorse, plough horse, ox, cow, sheep, ram, goat, pig, deer, wolf, dog, hen and cock, each a skin over the same bones the moves drive.
+
+About as much food as before from the same fields. Drawn in 1.5 ms or less here for six fields; not tried on a real phone. Not yet: hunting, fishing huts, hens and dogs about the houses, a granary that shows its grain.
+
+## [2026-12-23] Claude · The Fort: controls made of what a building site is made of
+
+"the ui is less impressive than the building animation and outline" (Joseph, 23 Dec).
+
+- `js/setout.js`: a building is set out on its ground with pegs and cord and a line of lime, the way it was done. What he pulls is an arrow of lime cut into the turf; floors are a flag on a banded rod; the cord stretches with his finger. Red ochre where it can't stand. The outline follows the real shape (`ringsOf` in `js/plan.js`, tested), courts and all. The round buttons are gone.
+- `js/faces.js`: every picture on the controls is taken by the engine. Shapes are his own house in each shape, soldiers wear their own kit, prices are the stacks his people carry, red where he is short. In the running game they are read back without stopping it.
+- Cards: half the height while building; the next level shows what it will look like, what it brings and what it takes. On a PC they stand at the side.
+- Colours of oak, lime and straw; names in Grenze Gotisch (OFL, `pillars/mythos/fort/fonts/`).
+- Found on the way: a wholly opaque bar along the bottom made Chrome leave out a strip at the top of the picture, so the bar lets a little through (said in `fort.css`).
+- `tools/review/interior_app_journey.py` waits 45 s for a slow page, not 15: Foundry at 3440 wide failed four times only because GitHub's machine was busy.
+
+Played by touch at phone size and looked at on a PC screen, by day and at night. Not tried on a real phone.
+
+## [2026-12-23] Claude · The Fort: what the town makes is carried too, and the stores show what is in them
+
+The last two of the four Joseph approved ("1 through 4 approved"). What a lumber camp, a quarry, a field or a workshop makes lies where it was made until its own people have carried it to the nearest store, and it counts when it is set down; a store close by is worth having. `Realm.places()` keeps the piles, `Haul.staff()` the carriers; a raid, a save or a demolished camp loses none of it. In front of each warehouse stands its share of all he has, a hundred to a stack and the odd ones singly; before the first warehouse it stands beside the settlers' wagons. Logs are sawn into beams and planks as time goes by, more of them with a lumber camp. Coins still arrive by themselves.
+
+Not yet: a sawmill of its own, a granary that shows its grain.
+
+## [2026-12-23] Claude · The Fort: the healer's house works
+
+"I want thr healer to function. I want to be able to garrison injured troops in order to heal them" · "Idle troops should automatically transport injured troops to a healer" (Joseph). `js/ward.js`: three beds at first, six and ten when it is upgraded. A hurt soldier who can walk goes in by himself; one who can't is carried on a litter by two idle soldiers, once no enemy is near; everyone goes back to where he stood. He can choose soldiers and tap the house, or press Bring in the wounded on its card, which shows who is in which bed and for how long. An order takes a man out again. Nobody in bed can be struck; the dead stay dead. Without a healer, rest mends a man to three fifths and no further.
+
+Next for it: a healer who goes with the troops, with spells close and far.
+
+## [2026-12-23] Claude · The Fort: walls and palisades have grades, and work sounds like work
+
+"Also all buildings need to be upgradable including walls and Palisades. Not all buildings require 5 levels" · "I need music and sound added" · "Just make real recordings" (Joseph).
+
+- `js/grades.js`: how far each piece goes. Wall four (rough stone, dressed, cut blocks, great wall), palisade three, great houses five, workshops, taverns, mills, towers and gates three, wells two, lamps and stairs one. A whole stretch is bettered at once, carried and laid like anything else, and a palisade can be rebuilt in stone. Better walls take more off a blow from below and keep part of a raid at home. Levels keep their numbers, so nothing he has moved or lost a level; walls that stood count as dressed stone, which is how they looked.
+- Recorded sounds from 0 A.D. (CC BY-SA 3.0, credited): hammers, stone set down, axes, picks, hoes, bows, swords, spears, hooves, sheep; places of work are heard when you are near them. `tools/audio/fort_sounds.py` packs them (0.6 MB). The horn, the drum and water are still made.
+
+Measured, not heard by ear; not tried on a real phone.
+
+## [2026-12-23] Claude · The Fort: everything is carried, and nothing is built at once
+
+"I want all resources used in all construction and upgrades to require transport visually from the source to the destination" · "accurate in visual representation" · "I want to confirm no building are built instantly. I want the walls ..." · "raw timber plus processed planks" · "6 stone for a building isnt correct" · "a build priority like in farthest frontier" (Joseph, 23 Dec).
+
+- `js/haul.js` (pure, tested): what is paid for is promised to the site and lies in the store until someone comes for it. People carry 20, carts 160, over ground they can cross, faster on roads. It counts when it is set down, and builders can use only what has come. What is saved from a building lies in a heap and is carried home. A test adds up stores, backs, sites and heaps at every tick: nothing is made or lost.
+- `js/goods.js`, `js/bills.js`: wood is timber, beams and planks. One log, beam, stack of planks or block that is seen is ten, on a shoulder, a cart or a site. Prices are never less than what the models show (`tools/fort/bills.mjs` counts them); wood, stone and iron are counted four times as finely, and what a town had grew by the same.
+- Walls, palisades, gates, towers, stairs, fields, paving, lamps: laid by people, in stretches of up to eight tiles, from the pieces of the real model (`Scene.standing`, `placed` in `js/draw.js`), with rubble between the faces of a wall. They are his when the stretch stands. Undo, calling off and taking down give the goods back the same way.
+- The card of a site shows what has come, what is on its way and what is missing; Do this first, Set aside, fewer or more builders. "N being built" at the top opens the whole list.
+
+Not yet: walls and palisades have no grades to upgrade to, some pieces still have five levels that need fewer, what the town makes is not carried yet, warehouses do not show their stock, no sawmill. Not tried on a real phone.
+
+## [2026-12-23] Claude · The Fort: a raid at a shut gate no longer freezes the game
+
+`realm.js` asks the page how strong the gate is (`w.get`), and `army.js` never connected it, so the first blow on a shut gate stopped every frame after it. Found while wiring something else, confirmed in the running page, fixed, and tested: a unit test now reads every question the engine asks and checks that the page answers it.
+
+## [2026-12-23] Claude · The Fort: music
+
+"I need music and sound added. Start with music", then "Just make real recordings" (Joseph). Seventeen recorded pieces from the soundtrack of the free game 0 A.D. (Wildfire Games, CC BY-SA 3.0; credits and changes in `audio/fort/CREDITS.md`, and in the game's Music and sound sheet). `js/music.js` picks by what is happening: six by day, one at dawn, two in the evening, two at night, winter's own, one low one when raiders are on the road, drums in the fight, a trumpet when they are beaten. A calm piece plays once and the land is quiet for a while. The speaker button turns on music and sounds, then opens their switches and volumes. Nothing is fetched before that, and tracks are streamed, never kept for offline (30 MB in all).
+
+Checked by measuring the output in each state, by touch, at phone size; not heard by ear. The building and battle sounds are still the made ones; real ones are next.
+
+## [2026-12-23] Claude · The Fort: placing a keep no longer stops the picture
+
+Working out a keep's ten thousand pieces held the screen for 0.7 s on the test machine. It is done on a background thread now (`js/site-worker.js`; `js/draw.js` names the models without three.js), and the hand-over takes 0.02 s. Until the answer is back the outline stands there. No background thread, or it fails: the same sums are done where they were, only slower; both were tried. The pictures match.
+
+## [2026-12-23] Claude · The Fort: the people have names
+
+"I should be able to tap all the different villagers too ... how do I know anything about these people?" (Joseph). `js/villagers.js` keeps one person for each one the town counts: name, age, family, home, trade, a habit, health. They are saved with his realm and stay the same people; a year for them is a week for him. **No figure in his town is an extra:** walkers, shopkeepers, carriers and builders are each one of them, one place at a time (`part()` in `js/crowd.js`), and a soldier is the villager who was trained. Tapping one opens a card with happiness, health and what is missing in plain words ("There is no well near here"), and family, home and work to tap on to; Follow goes with them (`js/townsfolk.js`). Homes list who lives there, workplaces who works there, Your stores opens everyone and the town's chronicle. What they feel comes only from what is so in the town, and it moves how fast all work goes, on top of what wells and chapels already promised.
+
+Not yet: hunger lowers health but nobody dies of it, old age does nothing, and children count as hands in the town's sums as they did before. AI towns keep nameless figures.
+
+## [2026-12-23] Claude · The Fort: every building is built from its own pieces
+
+"Maybe improve baseline before continuing to other buildings" (Joseph). So the baseline is now for all of them. `js/crafted.js` listens while a model is drawn and breaks each face into what a crew would put it up from: stone walls into stones, boarding into boards, plaster into posts, woven sticks and clay, roofs into rafters, laths and courses. **No model says anything about being built, and a new one needs no extra work:** draw it with the kit in `js/build.js` and it can be raised, upgraded and taken down. Scaffolding stands where the walls are, climbs as they climb, and goes when the work up there is done. An upgrade leaves what doesn't change: a warehouse keeps its yard and its lower walls, loses its roof, grows and is roofed again. Tested on all 93 models at three levels: no surface is lost, no roof is laid before its rafters, nothing of the site is left.
+
+## [2026-12-23] Claude · The Fort: shapes by name, and walls that are really built
+
+Joseph held the last release: "Theres no way to build t l u or c shapes on the houses so id say not approved". He was right. It could be done, but only by tapping a part of the roof the arrows covered, and the hint went away as he started. **My checks had called the code instead of tapping, and a tap that missed was blamed on a slow machine.** Now the card has the shapes by name (Line, L, T, U, Z, Cross, Court; again turns it), a switch between the whole house and one piece of it, arrows that also work with a tap and never lie on each other or on the house, and the picked piece is lit. FORT-1 makes each shape with real taps.
+
+He also said "The walls building animation just slides up ... I dont want to set the bar so low". A wall is now stakes, sticks woven through them from the bottom up, clay put on by the handful, dark until it dries, and limewash brushed over; a stone or brick one is laid stone by stone with its real thickness, a cottage's in forkfuls of earth. Floors, footings, joists and boards come one at a time; a storey is finished before the next; scaffolding stands only while there is work up there. Taking down runs it backwards.
+
+## [2026-12-23] Claude · The Fort: cottages and townhouses sized too, and wagons that bring the materials
+
+The Cottage and the Townhouse are made of parts and dragged to size like the House, each in its own dress (`LOOKS` in `js/homes.js`): a cottage has limewashed earth walls under deep thatch with flowers round it; a townhouse starts with an upper floor and turns its gable to the street. `SIZED` in `js/plan.js` says which pieces can be sized and what each is to begin with. A wagon brings what a job needs, unloads and leaves. The plan rule for `foot` in the README holds for all three.
+
+## [2026-12-23] Claude · The Fort: houses dragged to any size, and builders who raise them part by part
+
+Every house in every town is a new model: posts, beams, braces, panels set back between them, windows with sills and shutters, roofs laid in courses. Joseph can drag his to size: arrows on the sides and the roof, and a tap on one part to pull only that part, so an L, T, U, Z, H, cross or closed court comes from where he pulls. Nothing is stretched: `js/plan.js` holds the plan ("111/100", a digit for the floors on each tile), `js/homes.js` cuts it into wings, solves the roofs and builds it from its parts in the order a crew would, and `js/sizing.js` has the handles. A block keeps its plan as a sixth value in `foot`; **the shared world and the fold accept it, so an AI town may use it too** (see the Fort's README).
+
+**Builders:** nothing appears by itself any more. A new building is an outline until builders reach it. A house then goes up from its own parts: pegs and string, footing, posts, rafters, panels, the roof in courses, with scaffolding, a heap that shrinks and people at the piece being placed. A new wing opens only the wall and roof where it joins. A moved building stands and works until they get to it. There are two builders, two more for each workshop level, and jobs queue (`works` in `js/realm.js`; `js/site.js` plans a job, `js/sites.js` draws it). The other buildings go up in courses behind scaffolding until they are made of parts too.
+
+## [2026-12-23] Claude · The Fort: what Joseph found by playing it
+
+He played it and wrote down what was wrong. **Upgrades matter now:** each card shows what the building does now and what the next level does (a warehouse holds 900, then 1,620), and a store's number changes colour as it fills, with its limit on hover or a tap. **Soldiers:** seven new kinds, one at each barracks level and more at the range and stable, with their numbers on the card. **Raids:** what a raider carries comes back when he falls; before, it was lost even when all of them died. Archer towers, ballistas and catapults did nothing in a raid; they shoot now. **Building:** a building turns only while it is being placed, by a button beside it; taking one down saves part of it. **Sync:** one fort on every device through his private repository, with a key he makes himself (`js/cloud.js`); tested here against a stand-in for GitHub, not yet with a real key. Next: sizing buildings by dragging, with builders. The plan is in `docs/FORT-PLAN.md`.
+
 ## [2026-12-22] Claude · The Fort: patrols, and the plan for the whole game
 
 Soldiers can patrol: pick them, tap Patrol, tap the far end. They keep their formation, break off for a raider, take it up again, and are still walking next time. One soldier chosen shows his health, blow and armor. Joseph set out the whole game tonight; the plan, his rules, the percentages and the order are in `docs/FORT-PLAN.md`. **Every AI with a town: read its rules before you build; budgets, tribute and heroes are coming.**

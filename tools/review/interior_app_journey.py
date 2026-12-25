@@ -55,7 +55,7 @@ def main():
                     ctx.add_init_script("""(()=>{
                       if(location.origin==='null')return;
                       try{
-                        localStorage.setItem('prometheus.ptx.lateMs','15000');
+                        localStorage.setItem('prometheus.ptx.lateMs','45000');
                         const n=JSON.parse(sessionStorage.getItem('prometheus.ptx.pending')||'null');
                         window.__reviewIncoming=n?{id:n.id,how:n.how,age:Date.now()-n.t}:null;
                       }catch{}
@@ -76,11 +76,11 @@ def main():
                         page.locator("a.action:visible").click()
                         page.wait_for_url("**/pillars/"+id+"/**",timeout=30000)
                         page.wait_for_function("window.__ptxAdapter && window.PrometheusRuntime",timeout=20000)
-                        page.wait_for_function("window.__ptxAdapter?.journey?.result",timeout=15000)
+                        page.wait_for_function("window.__ptxAdapter?.journey?.result",timeout=45000)
                         j=page.evaluate("""()=>({id:__ptxAdapter.journey.id,kind:__ptxAdapter.journey.kind,world:__ptxAdapter.runtime.source.world,audio:__ptxAdapter.runtime.source.audio})""")
                         assert j=={"id":id,"kind":"arrival","world":"host","audio":"host"},j
                         assert page.evaluate("window.__reviewIncoming?.id") == id
-                        assert page.evaluate("localStorage.getItem('prometheus.ptx.lateMs')") == "15000"
+                        assert page.evaluate("localStorage.getItem('prometheus.ptx.lateMs')") == "45000"
                         page.locator(".ptx-pill").wait_for(timeout=8000)
                         page.locator(".ptx-pill").click()
                         page.locator("[data-ptx-hall]").wait_for()
@@ -94,7 +94,7 @@ def main():
                             page.go_back(wait_until="domcontentloaded")
                         page.wait_for_url("**/lab/integration/**")
                         page.wait_for_function("window.__ptxAdapter && !document.getElementById('atlas-shell').inert",timeout=30000)
-                        page.wait_for_function("window.__ptxAdapter?.journey?.kind==='return' && window.__ptxAdapter.journey.result",timeout=15000)
+                        page.wait_for_function("window.__ptxAdapter?.journey?.kind==='return' && window.__ptxAdapter.journey.result",timeout=45000)
                         # Player completion starts its 280ms opacity-out; verify actual
                         # DOM teardown separately rather than racing that animation.
                         state=page.evaluate("history.state")

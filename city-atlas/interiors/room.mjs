@@ -55,7 +55,7 @@ function choose(i,focus=false){
   if(focus)zoom=Math.max(1.22,zoom);
   const link=actionHref(place,item[4]);
   $("open").hidden=!link;
-  if(link){$("open").href=link;$("open").textContent="Open "+place.name;}
+  if(link){$("open").href=link;/* an object that leads somewhere of its own says where */$("open").textContent=item[5]||"Open "+place.name;}
   else $("open").removeAttribute("href");
   $("subject").textContent=item[2];
   $("line").textContent=item[3];
@@ -348,6 +348,22 @@ async function start(){
   choose(/^[1-9]\d?$/.test(n)&&Number(n)<=room.objects.length?Number(n)-1:0);
   art.alt=room.foreground+" · "+room.distance;
   if(permitted()&&!stopped)showPicture();
+  if(query.get("way")==="fort"&&id==="mythos")theWay();
+}
+/* the last steps of the city's one-tap way to the Fort (viewer.js): a look at the table, over to the Fort on it, and in. The way is
+   forgotten at once, so coming back to the room doesn't set off again; a tap, a key or a drag leaves him here to look round */
+function theWay(){
+  rememberSelection();
+  const ctrl=new AbortController(),fort=room.objects.findIndex(o=>o[4]==="#fort"),wait=ms=>new Promise(r=>setTimeout(r,ms));
+  for(const t of ["pointerdown","keydown","wheel"])addEventListener(t,()=>ctrl.abort(),{capture:true,signal:ctrl.signal});
+  addEventListener("pagehide",()=>ctrl.abort(),{once:true});
+  (async()=>{
+    if(bridge)await Promise.race([new Promise(r=>bridge.whenClear(r)),wait(4000)]);
+    await wait(isStill()?0:700);if(ctrl.signal.aborted||!permitted())return;
+    choose(fort,true);
+    await wait(isStill()?300:1500);if(ctrl.signal.aborted||!permitted()||$("open").hidden)return;
+    ctrl.abort();$("open").click();
+  })();
 }
 function releasePicture(){
   clearEntry();
