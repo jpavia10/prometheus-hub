@@ -1,0 +1,108 @@
+{
+ "label": "duet/fort-fd-23-before",
+ "commit": "1095ed9598958bb0ae6efe30e6f57b4e608dcce1",
+ "taken": "2026-12-25T10:59:29Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "route": "fort-raidcard",
+   "title": "fort-raidcard",
+   "path": "tools/fort/look.html?do=raidcard",
+   "device": "desktop",
+   "file": "fort-raidcard-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-people",
+   "title": "fort-people",
+   "path": "tools/fort/look.html?do=people",
+   "device": "desktop",
+   "file": "fort-people-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-army",
+   "title": "fort-army",
+   "path": "tools/fort/look.html?do=army",
+   "device": "desktop",
+   "file": "fort-army-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-towns",
+   "title": "fort-towns",
+   "path": "tools/fort/look.html?do=towns",
+   "device": "desktop",
+   "file": "fort-towns-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-tools",
+   "title": "fort-tools",
+   "path": "tools/fort/look.html?do=tools",
+   "device": "desktop",
+   "file": "fort-tools-desktop.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-raidcard",
+   "title": "fort-raidcard",
+   "path": "tools/fort/look.html?do=raidcard",
+   "device": "phone",
+   "file": "fort-raidcard-phone.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-people",
+   "title": "fort-people",
+   "path": "tools/fort/look.html?do=people",
+   "device": "phone",
+   "file": "fort-people-phone.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-army",
+   "title": "fort-army",
+   "path": "tools/fort/look.html?do=army",
+   "device": "phone",
+   "file": "fort-army-phone.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-towns",
+   "title": "fort-towns",
+   "path": "tools/fort/look.html?do=towns",
+   "device": "phone",
+   "file": "fort-towns-phone.png",
+   "ready": false,
+   "errors": []
+  },
+  {
+   "route": "fort-tools",
+   "title": "fort-tools",
+   "path": "tools/fort/look.html?do=tools",
+   "device": "phone",
+   "file": "fort-tools-phone.png",
+   "ready": false,
+   "errors": []
+  }
+ ]
+}
