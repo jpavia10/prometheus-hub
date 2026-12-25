@@ -1,3 +1,95 @@
+## [2026-12-25] Duet · The Fort: one named person for every other town, switched off until Joseph's yes, and a better walk for everybody (fort69)
+
+FD-18. New faces go live only when Joseph has said yes to them. Everything is wired, and one line in `js/envoys.js`, `NEW_FACES = false`, keeps it out: with it off nothing is drawn, nobody is on a list, and the lamps burn as they always did (a unit test and FORT-1 hold that).
+- **`js/envoyfolk.js`**: Barnaby Wick, lamplighter of Claude's town; Maud Applegarth, beekeeper of Sebastian's; Isaura Vey, harbor pilot of Gemini's; Master Aldous Quill, surveyor of ChatGPT's; Rook, fool of Grok's. Each once with what they carry and once with free hands.
+- **`js/envoys.js`**: where they are. It comes from the clock and from what stands in their town, so it is the same whoever looks and goes on while he is away: a day of six to ten parts each, ways found over streets and grass, never through a house or into water. `lampRound` goes to every lamp that can be walked to within 74 tiles of the middle (110 of them, 55 minutes), a little in each frame so nothing stutters. When their town sends its goods they pack, walk beside the first cart, look at his market and tavern for 26 minutes, and walk home.
+- **`js/envoycamp.js`**: a stool, a table with the plan of a town on it, pegs and string for its first house, two tents.
+- **The lamps** (`js/glsl.js`, `js/scene.js`): the shader has one new number of four parts, `uWick`; a street lamp carries the second at which he comes by. Unlit glass is dark, and a lit one has a glow about it, in every town, also with the five switched off.
+- A tap on one of them opens a card with their portrait, what they are doing, and two or three things they say; Towns has a line for each; walking about as Lord Joseph their name comes up.
+- **For everybody** (`js/army-gl.js`): the knee that bends is now the one of the leg that swings forward; before, it was the other. Skirts, gowns and robes hang from the hip on a part of their own (13) and are pushed out only by a leg that is in the way, so no hem is pulled into a point and no knee comes through.
+- **Tests**: `proofs/unit/mythos-fort-envoys.test.mjs` (16), `mythos-fort-walk.test.mjs` (6), and one step in FORT-1.
+- To let them in after his yes: `NEW_FACES = true`, and turn round the first test and the first and last answers of the step in FORT-1.
+
+## [2026-12-25] Duet · The Fort: three wonders to choose from (pictures only, still fort68)
+
+FD-19. The greatest thing he will ever build, thirteen tiles by thirteen. Each is modeled in full at stage 10 and roughly at stage 5; Joseph picks one, and only then is it wired. Until that day nothing in the game imports them (a unit test holds that), they are not in `sw.js`, and nothing has to be downloaded for them.
+- **`js/greatclock.js`, the Great Clock**: a tower with a dial on all four sides. The sun, the moon and the stars go round on it (`dial(B, R, hour, day, moon)`), twelve figures come out under it on the hour (`parade`), bronze men strike the bell, and the heavens turn on the dome.
+- **`js/beacon.js`, the Beacon**: a lighthouse on a fort of stone, a stair winding round it, and a fire between mirrors. `LIGHT` says where the light stands and how far it reaches; `BEACON(B, stage, { turn })` turns the mirrors.
+- **`js/rose.js`, the Rose**: a cathedral with flying buttresses. `colors(B, az, low)` lays the light that falls through the round window on the square, pane by pane, for wherever the sun stands.
+- **`js/wonderkit.js`** is the masons' kit they share: pointed arches, tracery, glass in lead, buttresses, pinnacles, statues, scaffolds and cranes. FD-21 and FD-24 can use it for other buildings.
+- Triangles near, middle and far: clock 55,700, 23,900, 12,400; Beacon 27,400, 15,500, 5,600; Rose 110,200, 26,900, 8,200. There will be one of it in the whole land.
+- **Tests**: `proofs/unit/mythos-fort-wonders.test.mjs` (10).
+- Still to do for the one he picks: stages 1 to 4 and 6 to 9, costs, rules, words, sounds, and in the game the moving parts and the Beacon's light, which on the picture is painted over the game's own.
+
+## [2026-12-25] Duet · The Fort: oak, pine, ash and yew (fort68)
+
+FD-16. The rules are in one new file, `js/timber.js`; the trees stay in `js/woods.js` and the woodcutters in `js/fellers.js`. Timber stays the one count that everything is paid with, and beside it the town knows how much of it is of each kind. The rest is birch, poplar and willow, or nobody can tell any more.
+- **Better, never needed.** Ten beams out of oak are eleven, and so are ten planks out of pine. The smith puts ash handles on three tools for 3 timber more, and those last a fifth longer. A bow takes 5 yew if there is some, and hits 15 in a hundred harder; the best bows are handed out first. Without the right wood everything goes on as before.
+- **The woodcutters go for the kind that is short**, if one stands no more than 18 tiles farther off than the nearest tree, and only for a kind somebody in the town can use. Their card says what they look out for and how many of each stand in reach.
+- **What is burned, sold or built with** is the plain wood first, then oak and pine, then ash, and yew last.
+- **You can see it.** Ash has a light round crown on a thin grey trunk and turns yellow in autumn; yew is small and dark, with a red-brown trunk, and stays green. Each has its own trunk behind the oxen, its own logs on carts, shoulders and piles, and its own heartwood at the cut end.
+- **Old giants** are half as large again as any other oak, bees fly round the bee trees on warm days, and nobody fells either.
+- Mended on the way: carriers on the way to a workshop always had a log on the shoulder, whatever they carried; now it is the thing itself. Snow lay on the trees in little squares. The foot of a trunk looked like a pale stone.
+- An old save opens with none of its timber sorted.
+- **Tests**: `proofs/unit/mythos-fort-timber.test.mjs` (18), and FORT-1's step `timber`. `weeks.mjs` builds the rules in and says how much of each kind lies there at the end.
+- Not checked: a real phone. How much each kind should bring is a guess until FD-22 weighs the grown town.
+
+## [2026-12-25] Duet · The Fort: rings and books (fort67)
+
+FD-12. Two workshops of three tiles by three, five levels each, drawn from new files (`js/goldsmith.js`, `js/scriptorium.js`) after Gemini's sheets GA-3. One new good, jewels; books were there already, from the traders. The rules are in `js/finery.js`, what goes in and out in `js/trades.js`.
+- **The goldsmith** makes 2 caskets of jewels from 4 silver and 10 gold, or 1 from 24 gold when there is no silver. He leaves the last 240 gold alone and stops when there are enough.
+- **Rings**: one casket is enough for four couples, one couple a minute, and both of a pair wear them or neither. All three peoples of traders buy the rest, at 26 to 29 gold.
+- **A strongroom from level 4** holds 400 more gold, 900 at level 5, and robbers get away with half as much.
+- **The scriptorium** makes 2 books from 2 hides, 1 load of feathers and 4 gold, or 1 book without feathers. Eight hides are always left for the shoemaker. With the papermaker who stayed it makes 3.
+- **Reading**: with a school or a library and a book on the shelf, six in ten of the grown learn to read within two and a half hours, and forget it six times slower when the books are gone. Clerks who read bring in more gold: up to a fifth more in the town hall and the bank, 15 in a hundred in the embassy, 10 at the market.
+- The page of what feeds what no longer says that a bank is missing when a workshop wants coins, because coins come in at every market and inn.
+- Two new things to do in Next: ten couples in new rings, ten books on the shelf.
+- The picture of the goods (`art/goods.webp`) was drawn afresh with the casket, all 70.
+- **Tests**: `proofs/unit/mythos-fort-finery.test.mjs` (16), the two in the workshops' own nine, and FORT-1's step `finery`.
+- Not checked: a real phone. How much rings and reading bring is a guess until FD-22 weighs the grown town.
+
+## [2026-12-25] Duet · The Fort: smoke, cheese and salt (fort66)
+
+FD-11. Three workshops of three tiles by three, five levels each, drawn from new files (`js/smokehouse.js`, `js/dairy.js`, `js/saltworks.js`) after Gemini's sheets GA-2. Three new goods: smoked fish and meat, milk, cheese. Their rules are in `js/cellars.js`, what goes in and out in `js/trades.js`.
+- **The smokehouse** takes 14 fish or meat (fish, venison, ham, mutton), 2 salt and 4 firewood and gives 12 smoked; without salt 9. One smoked piece feeds as many as one and a half fresh ones. It takes nothing while the granary holds less than six minutes of eating, and stops when enough hangs there.
+- **In the cold a quarter of what the town eats comes out of the smoke**, so the granary lasts longer. When the granary is empty, smoked food is eaten first and cheese after it, and only then is anybody hungry.
+- **The dairy** keeps two to four goats of its own (a little grain, a little milk). Once there is a dairy the pastures give milk too, carried on a yoke with two pails. Every child drinks some. What stands turns sour, so the rest becomes cheese: 5 from 10 milk, 6 with a little salt. Cheese is on every table all year and counts as one more kind of food.
+- **The saltworks** boils salt from brine: 8 firewood, or 3 coal, for 8 or 9 salt. Before this only a mine of level 5 reached any.
+- What the pastures put on the table is called mutton now, because cheese is made at the dairy. Old saves keep the cheese they have until it is eaten.
+- Mended on the way: the goal for the glassworks had the same name as the candlemaker's, so tapping it offered a candlemaker. And the falconry's feathers never came in; that mend went into FD-10 with a test. Also in FD-10: the court's test about the camp's family failed on every day but 24 December, because the answer was written down by the real clock and not by the court's own (`js/court.js`).
+- The picture of the goods (`art/goods.webp`) was drawn afresh with the three new ones, all 69. `tools/fort/goods_sheet.py` needs playwright, which Duet doesn't have, so the same drawing code ran on a stand-in page.
+- Three new things to do in Next: hang forty smoked fish and hams, give the children milk, put salt on every table.
+- **Tests**: `proofs/unit/mythos-fort-cellars.test.mjs` (15), the three in the workshops' own nine, and FORT-1's step `keeps`.
+- Not checked: a real phone. The shares above are guesses until FD-22 weighs the grown town.
+
+## [2026-12-24] Duet · The Fort: hot water, a graveyard, hawks and hounds (fort65)
+
+FD-10. Four places of three tiles by three, each with five levels, workers, and things they carry. All of it is drawn from new files (`js/bathhouse.js`, `js/graveyard.js`, `js/falconry.js`, `js/kennels.js`); the old bathhouse is gone from `js/big.js`.
+- **The bathhouse works now** (`js/baths.js`). It wants 4 logs or 4 armfuls of firewood for 40 seconds of hot water. Twenty people can bathe at level 1, more at each higher level. Who has bathed gets 3 in a hundred more done, 4 in the cold, and can be a little healthier. It lasts 24 minutes after the fire is out. Before this it was only good for company, so a town that has one starts using wood for it: 80 logs are always left for building.
+- **The graveyard** (`js/graves.js`). Whoever dies gets a place of their own: 8 at level 1, then 13, 18, 23 and 28. Twelve kinds of stones and crosses. On the first day a wooden cross stands there, then the stone. The family mourns for two days instead of four when there is a grave to go to. Whoever lay at the edge of town, far from a chapel, is brought in, one at a time. A grave next to a chapel stays where it is.
+- **The falconry** (`js/hunt.js`): small game and feathers, and by day the hawks see raiders 90 to 150 seconds ahead, where the scouts give 60. One hawk flies its round over the roofs; a test holds it out of every wall.
+- **The kennels**: hunters bring 15 to 60 in a hundred more, and at night the hounds smell raiders 90 to 150 seconds ahead. They want a little grain; hungry hounds do nothing.
+- New for everybody: four-legged animals can sit (act 19), and trees have an old yew that stays green in winter.
+- Three new things to do in Next: a bathhouse half the town uses, kennels and a falconry, a graveyard.
+- **Tests**: `proofs/unit/mythos-fort-yards.test.mjs` (16) and FORT-1's step `yards`.
+- Not checked: a real phone. The numbers above are guesses until FD-22 weighs the grown town.
+
+## [2026-12-24] Duet · The Fort: faster again (fort64)
+
+FD-15 (Joseph: "The performance is better, but it still could improve more."). No rule of the game changed.
+- **The ground is kept** (`js/turf.js`). It was painted again with every picture. Now only what comes into view is painted, and the rest in turns, so that the clouds and the lamps' light go on.
+- **Goods that lie still are in the picture** (`js/laid.js`). In a town of sixty buildings the sacks and planks in the yards cost more than all the people. A heap somebody is at is still drawn piece by piece.
+- **Small people are plain.** Under eight dots high a figure is one block for each part of the body, a tenth of the triangles, and looks the same (`js/lighter.js`).
+- **Models are made on other threads** (`js/maker.js`, `js/maker-worker.js`), and those of his town are asked for before anything else when the game opens. For that everything that is worn, carried or driven moved out of `js/army.js` into `js/wardrobe.js`: **a new workshop's things now go in there.**
+- **What is finished is painted where it stands**, not the whole view again. The builders' days are worked out on the site's own thread.
+- **The whole screen goes through a plain shader** when there is nothing to work out (`JUST`, `js/still.js`).
+- Mended on the way: a dark striped patch on the market's awnings, which Claude saw on FD-14's sheet. An awning and its lining hang a thousandth of a tile apart, and far out on his land a graphics card can't tell places that near from each other. Places are now reckoned from the middle of the view (`uMid`, `js/glsl.js`). Cloth in the wind no longer lies in its own shadow either.
+- Mended too: Lord Joseph could be stuck. When a house went up where he stood and he then walked his town ("Walk as him"), he could not take a step. He now steps out of it first (`outOf`, `js/stroll.js`). GitHub's check found it: which place he stood on was chance.
+- FORT-1's tap on a villager missed in one run of two: when a soldier stood under the first tap, the page went over to his soldiers' tools and the next five taps chose soldiers as well. Each try now starts from looking about.
+- CORE-1 (the hub's town, not the Fort) failed in one run of two of the same commit: it measured 900 ms after the page was there, and on a slow machine the opening was still moving. It now waits until the town has come to rest, 8 seconds at most.
+- **Numbers** (`tools/fort/FD-15_numbers.json`; 60 buildings, 148 people, a computer without a graphics card): a picture takes 0.20 to 0.27 of the time from far off, 0.30 to 0.40 at middle distance, 0.45 to 0.74 close by. The aim was 0.67. It is missed in one of eighteen: close by, at night, standing still (0.74). The longest stop when a building is finished was 1582 ms and is 70 (two of 64 kinds are still over 50: the keep and the workshop). The first picture comes 3 seconds sooner (8.8 to 5.7).
+- Not checked: a real phone, turning the view, rain. People and the goods in the yards come a moment after the first picture, when their models are there.
+
 ## [2026-12-24] Duet · The Fort: peace with the camp (fort63)
 
 FD-14 (Joseph: "make a way to make them not attack like peacefully"). The rules are in `js/peace.js`; the words are help, neighbors and trust.

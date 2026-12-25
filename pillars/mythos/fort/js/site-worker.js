@@ -1,3 +1,7 @@
-/* Working out a building site off the screen's own thread: a keep is ten thousand pieces, and the picture must not stop while they are counted (sites.js asks) */
-import { plot, pack } from "./site.js";
-self.onmessage = (e) => { const { n, now, was, secs, shut } = e.data, S = new Set(shut); try { const [m, move] = pack(plot(now, was, secs, (x, y) => !S.has(x + "," + y))); self.postMessage({ n, m }, move); } catch (err) { self.postMessage({ n, bad: String(err && err.message || err) }); } };
+/* Working out a building site off the screen's own thread: a keep is ten thousand pieces, and the picture must not stop while they are counted (sites.js asks). The builders' day, who walks where and when, is worked out here
+   too: for a keep it took a whole second (homework FD-15) */
+import { plot, pack, dayOf } from "./site.js"; const jobs = new Map();
+/* one builder after another. J: the job; k: how many they are */
+const days = (n, J, k) => { if (k) self.postMessage({ n, k, days: Array.from({ length: k }, (_, i) => dayOf(J, i, k)) }); };
+self.onmessage = (e) => { const { n, now, was, secs, shut, hands, gone } = e.data; if (gone) { jobs.delete(n); return; } if (!shut) { const J = jobs.get(n); if (J) days(n, J, hands); return; }
+  const S = new Set(shut); try { const J = plot(now, was, secs, (x, y) => !S.has(x + "," + y)), keep = { cues: J.cues, yard: J.yard, secs: J.secs, inside: J.inside }; jobs.set(n, keep); const [m, move] = pack(J); self.postMessage({ n, m }, move); days(n, keep, hands); } catch (err) { self.postMessage({ n, bad: String(err && err.message || err) }); } };
