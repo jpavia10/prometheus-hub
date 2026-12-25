@@ -17,6 +17,8 @@ const norm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] 
 
 export class Mesh {
   constructor(lod = 0) { this.lod = lod; this.p = []; this.n = []; this.u = []; this.c = []; this.m = []; this.idx = []; this.T = { c: 1, s: 0, x: 0, y: 0, z: 0, k: 1 }; this.lights = []; this.smokes = []; this.flames = []; this.win = 0; this.spin = 0; }
+  /* what lies there to be used or sold: it is drawn, but nobody pays for it with the building (tools/fort/bills.mjs) */
+  wares(fn) { const was = this.ware; this.ware = 1; fn(this); this.ware = was; return this; }
   at(x, y, z, yaw, fn, k = 1) { const o = this.T, c = Math.cos(yaw || 0), s = Math.sin(yaw || 0); const q = this.pt([x, y, z]); this.T = { c: o.c * c - o.s * s, s: o.s * c + o.c * s, x: q[0], y: q[1], z: q[2], k: o.k * k }; fn(this); this.T = o; return this; }
   pt(v) { const t = this.T; return [t.x + (v[0] * t.c + v[2] * t.s) * t.k, t.y + v[1] * t.k, t.z + (-v[0] * t.s + v[2] * t.c) * t.k]; }
   dir(v) { const t = this.T; return [v[0] * t.c + v[2] * t.s, v[1], -v[0] * t.s + v[2] * t.c]; }
