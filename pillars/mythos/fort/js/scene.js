@@ -3,7 +3,7 @@
    hundred calls whether the world holds ten thousand pieces or a hundred thousand. */
 import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js";
 import { COMMON, LIGHT, CAST, OBJ_VERT, OBJ_FRAG, OBJ_DEPTH, SITE_VERT, SITE_FRAG, GROUND_VERT, GROUND_FRAG, TREE_VERT, TREE_FRAG, TREE_DEPTH, TUFT_VERT, TUFT_FRAG, LAMP_VERT, LAMP_FRAG, SPRITE_VERT, SPRITE_FRAG, WEATHER_VERT, WEATHER_FRAG, FOLK_VERT, BEAM_VERT, BEAM_FRAG } from "./glsl.js";
-import { Mesh } from "./build.js"; import { Maker, about } from "./maker.js";
+import { Mesh } from "./build.js"; import { Maker, about } from "./maker.js"; import { topOf } from "./wonder.js";
 import { PARTS } from "./models.js"; import { model } from "./draw.js"; import { SIZED, coreOf } from "./plan.js"; import { coreKey, CORE_K } from "./estate.js"; import { FLOOR } from "./homes.js";
 /* a home he sized himself is named by its plan and the side its door is on: "home_111/100_0" */
 export { model };
@@ -33,7 +33,7 @@ export function toGeometry(B) { const g = new THREE.InstancedBufferGeometry(); g
 export function geometryOf(o) { const g = new THREE.InstancedBufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(o.p, 3)); g.setAttribute("nrm", new THREE.BufferAttribute(o.n, 4, true)); g.setAttribute("uv", new THREE.BufferAttribute(o.u, 2)); g.setAttribute("col", new THREE.BufferAttribute(o.c, 4, true)); g.setAttribute("mtl", new THREE.BufferAttribute(o.m, 4, false)); g.setIndex(new THREE.BufferAttribute(o.i, 1)); return g; }
 
 /* the names of the models a building of his is drawn with. No drawing here: it is asked while the land is still loading */
-export function drawnWith(b, land) { const n = b.type, lv = clamp(b.level || 1, 1, 5), f = b.foot, names = new Set(); if (n === "tower" || !TYPES[n]) return names; if (f) { const o = { names, land, piece: Scene.prototype.piece }; Scene.prototype.stand.call(o, null, n, lv, b.x, b.y, f, 0); } else if (isBuilding(n)) names.add(SIZED.has(n) ? `home_${SIZED.get(n)}_${(b.rotation || 0) & 3}_0.0_${n}:${lv}` : n + ":" + lv); return names; }
+export function drawnWith(b, land) { const n = b.type, lv = clamp(b.level || 1, 1, topOf(n)), f = b.foot, names = new Set(); if (n === "tower" || !TYPES[n]) return names; if (f) { const o = { names, land, piece: Scene.prototype.piece }; Scene.prototype.stand.call(o, null, n, lv, b.x, b.y, f, 0); } else if (isBuilding(n)) names.add(SIZED.has(n) ? `home_${SIZED.get(n)}_${(b.rotation || 0) & 3}_0.0_${n}:${lv}` : n + ":" + lv); return names; }
 
 export class Scene {
   constructor(canvas, land, opts = {}) {

@@ -26,7 +26,7 @@ export function raidOf(R, by = "") {
   if (gate.length) return { ...o, at: "gate", rank: 92, stage: 2, go: gate[0], text: `${them} ${are} breaking down your gate.` };
   if (war.length) return { ...o, at: "fight", rank: 88, stage: 1, go: war[0], text: still ? `${still}, and still fighting.` : `${them} ${are} fighting ${men ? "your soldiers" : "your people"}.` };
   if (flee.length && flee.length === n) return { ...o, at: "leave", rank: 86, stage: 3, go: flee[0], text: has ? `${n === 1 ? `One ${sort} is` : `${Cap(sort)}s are`} getting away with ${has}.` : `The last of the ${sort}s ${n === 1 ? "is" : "are"} running.` };
-  const open = R.forced && Object.values(R.forced).some((t) => t > R.t), go = L.filter((m) => !m.leave), s = Math.min(...go.map((m) => (m.path ? left(m) : hyp(m.x - C[0], m.y - C[1]) * 1.2) / (m.v || .9))); if (open) return { ...o, at: "forced", rank: 93, stage: 2, text: `${them} ${n === 1 ? "has" : "have"} forced your gate.` };
+  const open = R.forced && Object.values(R.forced).some((t) => t > R.t), go = L.filter((m) => !m.leave), /* while they still creep it takes them longer */ s = Math.min(...go.map((m) => { const v = m.v || .9, d = m.path ? left(m) : hyp(m.x - C[0], m.y - C[1]) * 1.2, c = m.creep > R.t ? m.creep - R.t : 0; return c + Math.max(0, d - c * v * (m.crawl || 1)) / v; })); if (open) return { ...o, at: "forced", rank: 93, stage: 2, text: `${them} ${n === 1 ? "has" : "have"} forced your gate.` };
   return { ...o, at: "come", rank: s < 60 ? 85 : 80, stage: 1, text: `${them} ${are} coming from the ${toward(x, y)}, ${off(s)}.` };
 }
 /* ---------- fire ---------- */
@@ -47,7 +47,7 @@ export class Watch {
   constructor() { this.by = ""; this.off = new Map(); this.done = []; this.was = {}; this.turn = 0; this.key = ""; this.tale = null; }
   /* what the realm says as it happens. Returns true when the strip tells it, so that nobody says it a second time */
   hear(e, now) {
-    if (e.type === "scouts") { this.by = e.by || ""; return true; } if (e.type === "raid") { this.tale = e.word ? { t: e.word, until: now + 9000 } : null; return true; } if (["robbed", "forced", "fire", "hungry"].includes(e.type)) return true;
+    if (e.type === "scouts") { this.by = e.by || ""; return true; } if (e.type === "raid") { this.tale = e.word ? { t: e.word, until: now + 9000 } : null; return true; } /* the light has found them (wonder.js) */ if (e.type === "caught") { this.tale = { t: `${e.text}.`, until: now + 9000 }; return true; } if (["robbed", "forced", "fire", "hungry"].includes(e.type)) return true;
     if (e.type === "over") { const got = list(e.took || {}), ran = e.n - e.down; this.ends({ k: "raid", tone: e.won ? "good" : "warn", icon: e.won ? "done" : "raid", text: `${e.won ? "You beat the raid." : "The raid is over."} ${Cap(say(e.down))} of ${say(e.n)} fell${got ? `, and ${ran > 1 ? `${say(ran)} got away` : "one got away"} with ${got}` : ", and you lost nothing"}.` }); return true; }
     if (e.type === "fireout") { this.ends({ k: "fire", tone: "good", icon: "done", text: `The fire at the ${(TYPES[e.b.type] ? TYPES[e.b.type].label : e.b.type).toLowerCase()} is out. It will be mended in ${e.mins < 2 ? "a minute" : `${say(e.mins)} minutes`}.` }); return true; } return false;
   }

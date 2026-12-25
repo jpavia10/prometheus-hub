@@ -5,7 +5,7 @@ import { TYPES } from "./pieces.js"; import { sum, USE, CALL } from "./goods.js"
 const WORDS = "no one two three four five six seven eight nine ten eleven twelve".split(" "), big = (n) => Math.round(n).toLocaleString("en-US");
 /* a small number is a word, a large one is digits */ export const say = (n) => (n >= 0 && n <= 12 && Number.isInteger(n) ? WORDS[n] : big(n)), Cap = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t), many = (n, w) => `${say(n)} ${w}${n === 1 ? "" : "s"}`, and = (L) => (L.length > 1 ? `${L.slice(0, -1).join(", ")} and ${L[L.length - 1]}` : L[0] || "");
 /* all of them, as he would say it */ export const all = (n, w = "builder") => (n === 1 ? `your ${w}` : n === 2 ? `both ${w}s` : `all ${say(n)} ${w}s`);
-const label = (type) => (TYPES[type] ? TYPES[type].label : type || "").toLowerCase(), LOTS = { farm: "the fields", quarry: "the quarry", road: "the road", street: "the street" };
+const label = (type) => (type === "beacon" ? "Beacon" : (TYPES[type] ? TYPES[type].label : type || "").toLowerCase()), LOTS = { farm: "the fields", quarry: "the quarry", road: "the road", street: "the street" };
 /* what a job is called in a sentence */ export function called(R, id, w = R.works[id]) { const b = R.about(id, w); return b ? LOTS[b.type] || `the ${label(b.type)}` : "the site"; }
 /* seconds, in words he can wait by. Under twenty there is no point in counting */ export const soon = (s) => (s < 20 ? "in a moment" : s < 90 ? `in about ${Math.max(20, Math.round(s / 10) * 10)} seconds` : `in about ${say(Math.round(s / 60))} minutes`);
 const lasts = (s) => (s < 90 ? `about ${Math.max(5, Math.round(s / 5) * 5)} seconds` : `about ${say(Math.round(s / 60))} minutes`);
@@ -42,6 +42,7 @@ const FALL = { up: "Going up", grow: "Being changed", down: "Coming down", move:
 export function stateOf(R, id, w = R.works[id], brief = false) {
   const H = R.haul, need = w.need || {}, missing = H ? lacks(w) : "", pct = Math.floor(Math.max(0, Math.min(1, w.t / Math.max(1, w.T))) * 100), started = !H || !w.need || H.started(id, w), name = Cap(called(R, id, w)), o = { id, k: "work", pct, name, badge: `${pct}%`, line: "", more: "", men: w.hands || 0, left: 0, good: missing, doing: FALL[w.k] || "Going up" };
   const team = w.hands > 0 ? `${Cap(many(w.hands, "builder"))} ${w.hands === 1 ? "is" : "are"} at it.` : "";
+  /* the Beacon has words of its own */ if (w.won && R.wonder && R.wonder.w === w) return { ...o, ...R.wonder.words(w) };
   if (brief) return { ...o, ...(w.held ? { k: "held", badge: "Set aside" } : !w.hands && started ? { k: "line", badge: "Next in line" } : w.hands && w.eta > 0 ? { k: "walk", badge: "Builders coming" } : !w.hands || w.wait ? { k: w.hands ? "short" : "load", badge: missing ? `Waits for ${CALL[missing]}` : "Waits for a load" } : {}) };
   if (w.held) return { ...o, k: "held", badge: "Set aside", line: "Set aside. Nobody works on it until you say so." };
   if (!w.hands && started) return { ...o, k: "line", badge: "Next in line", line: `Waiting its turn. ${crewSay(R)}` };
