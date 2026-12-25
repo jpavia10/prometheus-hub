@@ -1,58 +1,42 @@
 [
  {
-  "id": "fort-map",
-  "path": "tools/fort/look.html?do=map",
+  "id": "fort-raidcard",
+  "path": "tools/fort/look.html?do=raidcard",
   "wait": "body.done",
-  "settle": 16000,
-  "title": "fort-map",
+  "settle": 20000,
+  "title": "fort-raidcard",
   "steps": []
  },
  {
-  "id": "fort-lost",
-  "path": "tools/fort/look.html?do=lost",
+  "id": "fort-people",
+  "path": "tools/fort/look.html?do=people",
   "wait": "body.done",
-  "settle": 16000,
-  "title": "fort-lost",
+  "settle": 20000,
+  "title": "fort-people",
   "steps": []
  },
  {
-  "id": "fort-line",
-  "path": "tools/fort/look.html?do=line",
+  "id": "fort-army",
+  "path": "tools/fort/look.html?do=army",
   "wait": "body.done",
-  "settle": 16000,
-  "title": "fort-line",
+  "settle": 20000,
+  "title": "fort-army",
   "steps": []
  },
  {
-  "id": "fort-chosen2",
-  "path": "tools/fort/look.html?do=chosen&piece=barracks",
+  "id": "fort-towns",
+  "path": "tools/fort/look.html?do=towns",
   "wait": "body.done",
-  "settle": 16000,
-  "title": "fort-chosen2",
+  "settle": 20000,
+  "title": "fort-towns",
   "steps": []
  },
  {
-  "id": "fort-fortsheet",
-  "path": "tools/fort/look.html?do=fort",
+  "id": "fort-tools",
+  "path": "tools/fort/look.html?do=tools",
   "wait": "body.done",
-  "settle": 16000,
-  "title": "fort-fortsheet",
-  "steps": []
- },
- {
-  "id": "fort-card2",
-  "path": "tools/fort/look.html?do=card&piece=house",
-  "wait": "body.done",
-  "settle": 16000,
-  "title": "fort-card2",
-  "steps": []
- },
- {
-  "id": "fort-far",
-  "path": "tools/fort/look.html?do=town&z=3",
-  "wait": "body.done",
-  "settle": 16000,
-  "title": "fort-far",
+  "settle": 20000,
+  "title": "fort-tools",
   "steps": []
  }
 ]
