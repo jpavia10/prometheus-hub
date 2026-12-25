@@ -16,7 +16,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: visual-review-publish
+  group: visual-review-${{ github.event.inputs.label || 'publish' }}
   cancel-in-progress: false
 jobs:
   shoot:
