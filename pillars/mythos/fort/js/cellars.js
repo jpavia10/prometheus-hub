@@ -2,7 +2,7 @@
    what the town eats comes off those rails, so the granary lasts longer; and when the granary is empty they are eaten before anybody goes hungry, and the cheese after them. Nothing here needs him. No drawing
    (dairy.js, smokehouse.js, saltworks.js). */
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-export const WORTH = { smoked: 1.5, cheese: 1.5 }, /* how much fresh food one of it stands for */ WINTER = .25, /* of all that is eaten in the cold comes from the smoke */ WEDGE = .08, /* and this much is cheese, all year */ CUPFUL = 1 / 20, /* milk a minute for each child */ SOUR = 1 / 90, /* of the milk that stands, a minute */ CHILD = 14, GLAD = { milk: 1, cheese: 1, smoked: 1 }, KEEP = 6; /* minutes of eating the granary keeps back from the smokehouse */
+export const WORTH = { smoked: 1.5, cheese: 1.5 }, /* how much fresh food one of it stands for */ WINTER = .25, /* of all that is eaten in the cold comes from the smoke */ WEDGE = .08, /* and this much is cheese, all year */ CUPFUL = 1 / 20, /* milk a minute for each child */ SOUR = 1 / 90, /* of the milk that stands, a minute */ CHILD = 14, GLAD = { milk: 1, cheese: 1, smoked: 2 }, KEEP = 6; /* minutes of eating the granary keeps back from the smokehouse */
 export class Cellars {
   constructor(R, save) { this.R = R; R.cellars = this; this.milky = 0; this.cheesy = 0; this.hung = 0; this.ate = 0; if (save && typeof save === "object") { const n = (v) => (Number.isFinite(v) ? clamp(v, 0, 1) : 0); this.milky = n(save.m); this.cheesy = n(save.c); this.hung = n(save.s); } }
   heads() { const R = this.R; return R.people ? R.people.L.length : R.folk || 0; }

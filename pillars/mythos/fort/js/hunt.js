@@ -1,7 +1,7 @@
 /* Hawks and hounds (homework FD-10): what they are good for. A hawk sees farther than any man, so by day raiders are noticed sooner; hounds smell them in the dark. With hounds the hunters bring home more, and the
    hounds want feeding: somebody carries grain to them (trades.js). No drawing here (falconry.js, kennels.js). */
 const best = (L) => Math.max(0, ...L);
-export const MORE_GAME = [0, .15, .25, .35, .45, .60], /* how much more a hunter brings, by the kennels' level */ SEEN = [0, 90, 105, 120, 135, 150], /* seconds ahead of them: by day the hawks, at night the hounds. Without either it is 60 */ FULLUP = 4; /* minutes a hound works on one meal */
+export const MORE_GAME = [0, .40, .55, .70, .85, 1], /* how much more a hunter brings, by the kennels' level */ SEEN = [0, 90, 105, 120, 135, 150], /* seconds ahead of them: by day the hawks, at night the hounds. Without either it is 60 */ FULLUP = 4; /* minutes a hound works on one meal */
 export const PACKS = [0, 3, 4, 5, 7, 9];
 export class Hunt {
   constructor(R, save) { this.R = R; R.hunt = this; this.fed = save && Number.isFinite(save.f) ? Math.max(0, Math.min(FULLUP, save.f)) : FULLUP; }

@@ -1,7 +1,7 @@
 /* Hot water (homework FD-10). The bathhouse was only good for company; now it has a fire that somebody feeds with wood he carries there (trades.js), and while that burns his people bathe, by turns.
    Who is clean gets more done, more so in winter, and stays in better health. When the fire goes out nothing bad happens at once: they are as they were after a day. No drawing here (bathhouse.js). */
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-export const SEATS = 20, /* people a bathhouse of level 1 can wash in turn; a higher one as much more as any workshop does */ TURN = 6, /* minutes until everybody has had one */ LASTS = 24, /* minutes it lasts without a fire */ GLAD = [3, 4], /* what it gives, in percent, and in the cold */ WELL = 4; /* and how much healthier they are at best */
+export const SEATS = 40, /* people a bathhouse of level 1 can wash in turn; a higher one as much more as any workshop does */ TURN = 6, /* minutes until everybody has had one */ LASTS = 24, /* minutes it lasts without a fire */ GLAD = [4, 6], /* what it gives, in percent, and in the cold */ WELL = 4; /* and how much healthier they are at best */
 export class Baths {
   constructor(R, save) { this.R = R; R.baths = this; this.clean = 0; this.heat = 0; if (save && typeof save === "object") { if (Number.isFinite(save.c)) this.clean = clamp(save.c, 0, 1); if (Number.isFinite(save.h)) this.heat = clamp(save.h, 0, 1); } }
   yards() { const R = this.R, o = []; if (R.yards) for (const y of R.yards.values()) if (y.b.type === "bathhouse") o.push(y); return o; }
