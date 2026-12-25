@@ -1,0 +1,58 @@
+[
+ {
+  "id": "fort-anew2",
+  "path": "tools/fort/look.html?do=anew&two=1",
+  "wait": "body.done",
+  "settle": 16000,
+  "title": "fort-anew2",
+  "steps": []
+ },
+ {
+  "id": "fort-people",
+  "path": "tools/fort/look.html?do=people",
+  "wait": "body.done",
+  "settle": 16000,
+  "title": "fort-people",
+  "steps": []
+ },
+ {
+  "id": "fort-army",
+  "path": "tools/fort/look.html?do=army",
+  "wait": "body.done",
+  "settle": 16000,
+  "title": "fort-army",
+  "steps": []
+ },
+ {
+  "id": "fort-towns",
+  "path": "tools/fort/look.html?do=towns",
+  "wait": "body.done",
+  "settle": 16000,
+  "title": "fort-towns",
+  "steps": []
+ },
+ {
+  "id": "fort-lord",
+  "path": "tools/fort/look.html?do=lord",
+  "wait": "body.done",
+  "settle": 16000,
+  "title": "fort-lord",
+  "steps": []
+ },
+ {
+  "id": "fort-villager",
+  "path": "tools/fort/look.html?do=villager",
+  "wait": "body.done",
+  "settle": 16000,
+  "title": "fort-villager",
+  "steps": []
+ },
+ {
+  "id": "fort-night",
+  "path": "tools/fort/look.html?do=town&hour=0",
+  "wait": "body.done",
+  "settle": 16000,
+  "title": "fort-night",
+  "steps": []
+ }
+]
