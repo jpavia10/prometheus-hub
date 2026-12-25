@@ -1,5 +1,5 @@
 /* What the three wonders are built from (homework FD-19, js/greatclock.js, js/beacon.js, js/rose.js): masons' work of about 1300. Pointed arches with a rim of cut stone, windows of colored glass in lead, round windows with
-   tracery, buttresses that step back and arches that fly, pinnacles, parapets, statues in their niches, and what stands about while such a thing is still being built. Nothing in the game uses any of it yet: Joseph picks one first. */
+   tracery, buttresses that step back and arches that fly, pinnacles, parapets, statues in their niches, and what stands about while such a thing is still being built. The chapel and the library are built with it too (js/minster.js, js/bookhouse.js). Of the wonders Joseph has picked the Beacon; the Great Clock and the Rose stay here, not wired. */
 import { MAT as M, tone, mix } from "./build.js"; import { lamp as small } from "./lamps.js";
 export const PI = Math.PI, TAU = PI * 2, h2 = (i, j) => { const v = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453; return v - Math.floor(v); };
 export const GOLD = { m: M.METAL, c: "#d9a93f", ao: 1 }, IRON = { m: M.METAL, c: "#3d3a37", ao: 1 }, OAK = { m: M.PLANK, c: "#6d4e33" }, ROPE = { m: M.CLOTH, c: "#b49a68", ao: 1 };

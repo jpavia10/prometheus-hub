@@ -1,3 +1,48 @@
+## [2026-12-25] Duet · The Fort: played as he plays it (fort75)
+
+FD-23, with Muse's `FM-5_findings.json` (22 old findings, 15 new ones), each tried first; Joseph's four came first.
+- **His four.** 1. The raid warning: `js/warn.js`, a strip under the stores, never behind the goal, with "See it" and a close button; other news stands in a line and waits its turn. 2. A new town: `js/anew.js` and the page about his fort. It says what goes, gives him the file first, sets the old town aside in the browser (the last six are kept) and only then clears the land. If it can be kept nowhere, nothing is changed. A town can have a name (26 letters). The backup file holds everything now, people and book too. 3. The hour: `js/hours.js`. A chosen hour goes on from there in the game's own time, "Stands still" is a choice of its own, and the slider shows the hour on the land. 4. The build menu: `js/menu.js`, thirteen groups of at most thirteen, a search that knows other words ("bla", "beer", "sleep"), a name under every price and what is still missing with about how long it takes.
+- **The rest.** `js/map.js`: the big map with names, distances and a tap that goes there, and `#way`, the button that points home. Walls, roads and fields show count and price while they are drawn (`menu.tell` with `sum` and `undo`). `js/account.js` and `foreman.js`: why the stores move, how many beds there are, why the builders wait. The shown spot for a new building is in his town and beside something (`openGround`). After a goal's building is placed he is back to looking at his town. "Beat a raid" waits aside until one is less than four minutes off (`later` in the save).
+- **Faces.** The cards of the townspeople, their kin, Lord Joseph and the guests show the person themself, painted from the figure in the game and seen as one looks at a person (`bust` in `js/army.js`, `studio(…, low)`). No new faces.
+- **Light.** A storm takes away less at night, when there is little left to take (`js/storm.js`): the same town at midnight in a full storm is a quarter lighter.
+- **Green and gold**: the banner in the settlers' camp and the fourth tent were red.
+- **To photograph it**: `tools/fort/look.html?do=<scene>` puts the real page into a state (a raid, the menu, the map, a card) on a town of `weeks.mjs`; the lists for the visual review are `tools/fort/looks23a.json` to `looks23d.json`.
+- **Tests**: `mythos-fort-menu`, `-warn`, `-anew` and `-map.test.mjs` (new), one more in `-realm`, and three steps of FORT-1 (`menu`, `warn`, `own`).
+- **Left alone, on purpose**: the start is as rich as it was (Joseph has not asked for less); his soldiers still wear crimson and get green and gold with the great battle (FD-26).
+
+## [2026-12-25] Duet · The Fort: seven more old buildings, built again for the year 1300 (fort74)
+
+FD-24, third part: Joseph's list of 24 December, 23:13 (warehouse, greenhouse, bank, barracks, range, clocktower, lighthouse), "the same way" as the twelve, and "the year is 1300: no courthouse columns on the bank, no glass dome on the greenhouse, no red and white stripes on the lighthouse".
+- **The seven**, each in a file of its own: `js/storehouse.js` (warehouse, and the clear yard his own one has), `js/glasshouse.js` (greenhouse), `js/countinghouse.js` (bank), `js/muster.js` (barracks), `js/butts.js` (range), `js/belltower.js` (clock tower), `js/pharos.js` (lighthouse). The old drawings are out of `js/big.js`.
+- **Kept**: names, sizes, rooms, doors, the places where people stand, the clock's four working dials at their old height, the lighthouse's two arms of light (they start in the fire now, a little lower than before) and the lights at the doors. At the fifth level the keeper's house is a hand narrower, because the tower's foot is square there.
+- **Doors and pots that were drawn too dark, mended at the root** (`js/build.js`): a face whose first three corners lie on one line had no direction and was drawn black (the doors of the chapel and the library, parts of the kilns, the forge and the mine), and a turned shape whose shading was given as one number lost it on one side (the library's dome, small goods in the goldsmith's, the chandler's, the ropewalk, the market and others). It shows close by; from the town's height hardly at all. Both are right now everywhere, with a test over all seven and six older ones.
+- **After a second look** the clock tower's levels 4 and 5 lost their brick, their pale corners and their round white dials, which looked like the 1850s: cut stone now, with painted dials like those of the 14th century (blue sky, gilt stars and sun, a green ring of hours, a gilt sword and flame for hands; a sixth number 2 in `B.clocks` asks for them). The lighthouse's two arms of light are a soft cone in the haze instead of a hard line, and gone well before the edge of the picture. `glsl.js`: cut stone painted honey yellow keeps the shade it is painted in.
+- **Weight**: at most 14,000 triangles close by, never more than a tenth over the old ones from the town's height.
+- **Cost**: measured again (`tools/fort/bills.mjs`). A first warehouse takes much less stone and more wood than before, a second barracks much more wood; buildings that stand lose nothing.
+- **Tests**: `mythos-fort-seven.test.mjs` (15, new; it also looks for red on the lighthouse, a dome on the greenhouse and four dials on the tower) and a step of FORT-1 with all seven: put down, drawn, three of them opened up, and night.
+
+## [2026-12-25] Duet · The Fort: the other eleven weakest buildings, built again (fort73)
+
+FD-24, second part. The market went out alone as fort72; Joseph then asked for two fixes before these eleven (24 Dec, 23:13 his time), and both are in.
+- **The mine's hill** (`js/delve.js`) had grass on single triangles, which looked like loose flaps. It is one bank now: rock in beds where it is steep, earth where it is flat enough to hold some, two seams of ore running slanting through it. For that the shader (`glsl.js`) knows two more paints on gray rock: green is earth, violet is ore, and both fade from corner to corner.
+- **The granary's yard** (`js/mills.js`) was bare, above all in his own town, where the yard is kept clear for his stores. Along the wall and beside the house there are sacks, one of them burst with its grain on the ground, sparrows after it, a bushel and its strike, a sieve, empty sacks, a broom, a black and white cat on the edge of the yard, and the cart that brought it all.
+- **The eleven**: `js/mills.js` (granary, windmill, bakery), `js/woodyard.js` (lumber yard, workshop), `js/hearths.js` (forge, brewery), `js/horses.js` (stable), `js/minster.js` (chapel), `js/bookhouse.js` (library), `js/delve.js` (mine), after Gemini's sheets GA-9 to GA-12, in Joseph's green and gold with a flame and a sword. `js/wonderkit.js` (columns, portals, arches) is in the game now through the chapel and the library; the three wonders are still not wired.
+- **Kept**: names, sizes, rooms, doors, stalls and the places where people stand. The old drawings are out of `js/big.js` (79 to 59 KB).
+- **Weight**: at most 14,000 triangles close by, never more than a tenth over the old ones from the town's height. A town of sixty buildings and 148 people by day, one picture on the stand-in page: 194, 200 and 224 ms before, 200, 196 and 227 after.
+- **Cost**: stone and wood measured again (`tools/fort/bills.mjs`); buildings that stand lose nothing. What only lies there to be used or sold (`B.wares` in `build.js`), like the trunks in the lumber yard, is no longer paid for with the building.
+- **What stays** when a building is made bigger (`site.js`) counts two blades of grass in one place as two; nothing about the building work itself changed.
+- **Tests**: `mythos-fort-twelve.test.mjs` (13, new) and a step of FORT-1 with all twelve: put down, drawn, three of them opened up, and night.
+
+## [2026-12-25] Duet · The Fort: the market, built again (fort72)
+
+FD-24, first part. Joseph wants the market out by itself (24 Dec, 22:46 his time); the other eleven follow from `duet/fort-fd-24`.
+- **`js/market.js`** (new): five levels after Gemini's sheet GA-10, in Joseph's green and gold with a flame and a sword. Stalls under sagging cloth with cheeses, casks, baskets and pots, a balance on a post, a butter cross, a hall with a long room above, a stone cross with four spouts. **`js/frame.js`** (new): a kit for houses (walls with their timbers, jetties, roofs of straw, shingle, tile and slate, gables, open gateways) for the ones that follow.
+- **Kept**: the name, three by three, both floors of the look inside, and every place where people stand.
+- **Weight**, triangles at levels 1 to 5: close 6,353 to 14,000 (was 4,748 to 7,146), middle 1,755 to 4,013 (2,449 to 3,691), far 170 to 691 (528 to 704). A town of sixty buildings with all twelve new ones draws within one part in a hundred of the old one.
+- **Copper** in the shader (`glsl.js`) is red-brown and green now, not yellow; gold and iron as before.
+- **Cost**: stone and wood are measured from the models (`tools/fort/bills.mjs`): 30 stone and 70 wood for the first level instead of 185 and 355, 340 and 530 for the fifth instead of 320 and 290. Markets that stand keep their level and lose nothing.
+- **Tests**: `mythos-fort-market.test.mjs` (8, new) and a step of FORT-1: put down at its first and fifth level, opened up, and seen at night.
+
 ## [2026-12-25] Duet · The Fort: a grown town that holds up for four weeks, and hats off in the tubs (fort71)
 
 FD-22. The numbers of FD-10, 11, 12 and 16 were guesses; now they are weighed and tried.
