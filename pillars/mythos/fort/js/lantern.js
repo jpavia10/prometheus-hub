@@ -91,8 +91,8 @@ export class Lantern {
   /* does it burn at all tonight */ get lit() { return this.list.length > 0 && this.night > .002; }
   /* once a frame, from the scene: which way it points, how dark it is, and a little work on the table. By day, or without a Beacon, there is nothing to do */
   tick(S, ms = .7) {
-    const U = S.U; this.time = S.time % 3600; if (!this.list.length) { if (U.uArmOn.value) U.uArmOn.value = 0; return; } this.night = S.under ? 0 : darkness(S.sky.glow); const c = S.cam; let n = this.list[0]; if (this.list.length > 1) for (const o of this.list) if (Math.hypot(o.x - c.x, o.y - c.y) < Math.hypot(n.x - c.x, n.y - c.y)) n = o;
-    const a = this.angle(); U.uArmOn.value = this.night * n.on; U.uArm.value.set(n.x, n.fire, n.y); U.uArmD.value.set(Math.sin(a), Math.cos(a)); if (this.night <= 0) return; if (n !== this.near) { this.near = n; if (this.tex) this.tex.dispose(); const t = this.tex = new THREE.DataTexture(n.half, STEPS, WAYS, THREE.RedFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true; U.tArm.value = t; n.sent.length = 0; }
+    const U = S.U; this.time = S.time % 3600; if (!this.list.length) { if (U.uArmOn.value) U.uArmOn.value = 0; return; } this.night = darkness(S.sky.glow); const c = S.cam; let n = this.list[0]; if (this.list.length > 1) for (const o of this.list) if (Math.hypot(o.x - c.x, o.y - c.y) < Math.hypot(n.x - c.x, n.y - c.y)) n = o;
+    const a = this.angle(); U.uArmOn.value = S.under ? 0 : this.night * n.on; U.uArm.value.set(n.x, n.fire, n.y); U.uArmD.value.set(Math.sin(a), Math.cos(a)); if (this.night <= 0) return; if (n !== this.near) { this.near = n; if (this.tex) this.tex.dispose(); const t = this.tex = new THREE.DataTexture(n.half, STEPS, WAYS, THREE.RedFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true; U.tArm.value = t; n.sent.length = 0; }
     n.work(S, n.todo > WAYS / 2 ? ms * 3 : ms, a); if (n.sent.length) this.send(S.renderer, n);
   }
   /* the directions that were reckoned go to the graphics card, and only they */
