@@ -1,3 +1,17 @@
+## [2026-12-25] Duet · The Fort: rings and books (fort67)
+
+FD-12. Two workshops of three tiles by three, five levels each, drawn from new files (`js/goldsmith.js`, `js/scriptorium.js`) after Gemini's sheets GA-3. One new good, jewels; books were there already, from the traders. The rules are in `js/finery.js`, what goes in and out in `js/trades.js`.
+- **The goldsmith** makes 2 caskets of jewels from 4 silver and 10 gold, or 1 from 24 gold when there is no silver. He leaves the last 240 gold alone and stops when there are enough.
+- **Rings**: one casket is enough for four couples, one couple a minute, and both of a pair wear them or neither. All three peoples of traders buy the rest, at 26 to 29 gold.
+- **A strongroom from level 4** holds 400 more gold, 900 at level 5, and robbers get away with half as much.
+- **The scriptorium** makes 2 books from 2 hides, 1 load of feathers and 4 gold, or 1 book without feathers. Eight hides are always left for the shoemaker. With the papermaker who stayed it makes 3.
+- **Reading**: with a school or a library and a book on the shelf, six in ten of the grown learn to read within two and a half hours, and forget it six times slower when the books are gone. Clerks who read bring in more gold: up to a fifth more in the town hall and the bank, 15 in a hundred in the embassy, 10 at the market.
+- The page of what feeds what no longer says that a bank is missing when a workshop wants coins, because coins come in at every market and inn.
+- Two new things to do in Next: ten couples in new rings, ten books on the shelf.
+- The picture of the goods (`art/goods.webp`) was drawn afresh with the casket, all 70.
+- **Tests**: `proofs/unit/mythos-fort-finery.test.mjs` (16), the two in the workshops' own nine, and FORT-1's step `finery`.
+- Not checked: a real phone. How much rings and reading bring is a guess until FD-22 weighs the grown town.
+
 ## [2026-12-25] Duet · The Fort: smoke, cheese and salt (fort66)
 
 FD-11. Three workshops of three tiles by three, five levels each, drawn from new files (`js/smokehouse.js`, `js/dairy.js`, `js/saltworks.js`) after Gemini's sheets GA-2. Three new goods: smoked fish and meat, milk, cheese. Their rules are in `js/cellars.js`, what goes in and out in `js/trades.js`.
