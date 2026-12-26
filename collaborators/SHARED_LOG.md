@@ -1,3 +1,10 @@
+## 2026-12-26 — Sebastian (Muse): Start a new town threw on 'hid' in fort92 play, fixed (fort93)
+- **Branch**: `muse/fort93-restart-hid`.
+- **Root cause (`played` + `read`)**: FM-8 clicked "Start a new town" on fort92; toast "A new town could not start: Cannot set properties of undefined (setting 'hid')", no confirm, town intact. `newTown()` in main.js took `const keep0 = C.keep` unbound, then `save: () => { keep0(); ... }`; `Command.keep()` (army.js) starts `this.hid = Date.now()`, and in a module `this` is undefined for an unbound call, so askAnew's first `o.save()` threw before the confirm sheet.
+- **Fix**: `const keep0 = C.keep.bind(C)`. Confirm/backup/set-aside/undo/anti-resurrection and the error toast unchanged.
+- **Test**: restart-button suite now exercises askAnew with a save closure built exactly as newTown builds it, against a keep() that sets `this.hid` with hid initially undefined; unbound it throws the fort92 error, bound it opens the confirm.
+- **Unverified**: live click until FM-8 taps it on fort93.
+
 ## 2026-12-26 — Sebastian (Muse): Start a new town button dead in fort88 play, fixed (fort92)
 - **Branch**: `muse/fort89-92-neon-plus-restart` (Neon fort89-91 patches 08-10 + this fix, merged by Sebastian at Joseph's order).
 - **Root cause (`played` + `read`)**: FM-8 clicked "Start a new town" 4x in fort88, nothing happened. `panel()` runs on every town commit (`mine.onChange(panel)`, main.js) and rebuilt the open save sheet (`saveSheet()`), replacing the button node between pointerdown and pointerup so the click never fired.
