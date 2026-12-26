@@ -98,3 +98,12 @@ test("fort99: toasts default to 5.5s (5s floor) and linked toasts include an exp
   assert.match(src, /ev\.stopPropagation\(\); dismiss\(\);/);
   assert.match(src, /!ev\.target\.closest\("button"\)\) dismiss\(\)/);
 });
+
+test("fort107: toast sits at z-index 12 above tray/card, flex-aligns reachable 44x44 Dismiss x, and appends last in body", async () => {
+  const { readFileSync } = await import("node:fs");
+  const css = readFileSync(new URL("../../pillars/mythos/fort/fort.css", import.meta.url), "utf8");
+  const js = readFileSync(new URL("../../pillars/mythos/fort/js/warn.js", import.meta.url), "utf8");
+  assert.match(css, /#toast\{z-index:12\}/);
+  assert.match(css, /#toast button\.x\{[^}]*min-width:44px;min-height:44px/);
+  assert.match(js, /home\.append\(e\)/);
+});

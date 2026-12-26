@@ -1,3 +1,55 @@
+## 2026-12-26 (14:55 PST) — Neon Stack `fort106`–`fort111` + `GA-48` Artwork + AI Budgets/Tribute Proposal
+
+- **Base**: `origin/main` = `bd9def2` (`fort105` live, PR #256 `5dd215f`)
+- **Branch**: `neon/fort-106` (branch-and-PR handoff bundle; **never merged to `main`**)
+- **Honest Status Labels**: `read` (full source audit) / `tested` (Node 18 unit suite green) / `saw-live: none` (sandbox Chromium blocks `localhost` via `ERR_BLOCKED_BY_ADMINISTRATOR` — Sebastian to click-verify in FM-8 play after merge)
+- **Self-Grade**: **2/10** on Joseph's **3/10** ceiling (no live browser click-verify from sandbox; geometry/cart/stockyard rendering parked for Claude until Wed 2026-12-30)
+
+### Shipped Commits (`fort106`–`fort111`, sequential full `DEPLOY_STAMP.txt` + `sw.js` + `SHARED_LOG.md`)
+1. **`fort106` (`d4c4997`) — Build Queue `"Current goal: undefined"` fix**:
+   - Exported `goalText(R)` in `pillars/mythos/fort/js/ledger.js` reading `g.say || g.t` + progress `· ${g.now || 0} of ${g.n}`.
+   - Click-path audit: read-only text in `#sheet`; `worksLive()` updates `.goalsay` text in-place without rebuilding action buttons; guards missing `R.goal()`.
+2. **`fort107` (`1b45882`) — Toast layer & Dismiss `×` reachability**:
+   - `pillars/mythos/fort/fort.css`: `#toast{z-index:12}` above `#tray`/`#card`/`#store-pop`, flex row layout, `44×44` `button.x` touch target.
+   - `pillars/mythos/fort/js/warn.js`: `perch()` appends `#toast` last in `document.body` when no dialog is open and schedules `requestAnimationFrame` re-perch when `r.width === 0` on first paint.
+   - Click-path audit: `#toast` sits at `z-index: 12` above tray/card; Dismiss `×` and action link are sibling flex children with `44×44` hit box and never rebuilt mid-click.
+3. **`fort108` (`a22f3e3`) — Stores hover AND phone tap breakdown for EVERY resource**:
+   - Exported `storeBreakdown(R, r)` in `ledger.js`: covers `wood` (`timber`, `beams`, `planks`, `firewood` + cap), `food` (larder kinds), `stone`/`iron`/`gold`, cap + status (`near cap`/`full`), rate/min, and last-5m ledger (`R.books.told(r)`).
+   - `fort.css`: multi-line hover tooltip (`white-space: pre-line`, `pointer-events: none`, `z-index: 10`) on `#stores [data-r]` + `#store-pop` (`z-index: 9`, `44×44` close `×`).
+   - `army.js`: `#stores` uses `<div role="group" tabindex="-1">` with `<button data-r>` cells (valid HTML, preserves `$("#stores").focus()`). Tapping any resource opens `#store-pop` without diving into the full ledger, includes a `"Your stores"` button, and `count()` updates `#store-pop` text nodes in-place without rebuilding Close `×` or `"Your stores"`.
+4. **`fort109` (`7c5f07d`) — Build menu & placement detail L1 production rates**:
+   - Exported `rateLine(t)` in `menu.js` strictly from `MAKES[t]` (`realm.js`) and `RECIPE[t]` (`trades.js`) — L1 output/min, inputs, and workers (zero invented constants).
+   - Wired in `Menu.tell()` (`menu.js`) and `planAt()` (`main.js`). Pure read-only `<small class="rate">` / `<p class="rate">` text; zero tap interception or z-index impact.
+5. **`fort110` (`35a359d`) — Goal chain teaches Granary early right after fields**:
+   - Inserted `{ id: "granary", say: "Build a granary", ok: (h) => h.granary, gift: c(40, 20, 60) }` in `GOALS` (`realm.js`) immediately after `fields`, and mapped `granary: "granary"` in `NEXT` (`main.js`).
+   - **Zero economy constants changed**: `BASE.food = 700` STAYS per Joseph's ruling; `HOLDS.granary.food = 900` unchanged.
+6. **`fort111` (`f3e61a6`) — Sound FM-3 triggers, mute/volume, no autoplay pre-tap, attribution**:
+   - Added `Sound.cue(kind)` (`sound.js`) strictly gated on `this.on && this.ac?.state === "running"` with 250ms per-cue throttle; added procedural fallback for `"fall"` (casualty) so casualties are audible even before `fall.webm` decodes.
+   - Wired all 6 FM-3 triggers: `build` (`main.js` `sound.build`), `raid` (`army.js` `play("horn")`), `casualty` (`army.js` `play("fall")`), `toast` (`main.js` `sound.cue("toast")`), `caravan` (`army.js` `traders.news` -> `sound.cue("caravan")`), `season` (`main.js` `turnSeason` -> `sound.cue("season")`).
+   - Updated `soundSheet()` attribution to credit `0 A.D.` by Wildfire Games under `CC BY-SA 3.0` for both music and sound effects.
+
+### 2g. AI Budgets & Tribute Proposal (PROPOSE-ONLY — zero constants or `world.json` changed; awaiting Joseph)
+1. **Neighbor AI Town Budgets (caps per town per game-day)**:
+   - *Option A (Conservative)*: Each AI neighbor town gets a soft treasury cap of `400 gold` and `300` of each staple (`wood`/`stone`/`food`), regenerating at `50%` of player L1 base rates so neighbors stay alive without flooding caravan trade.
+   - *Option B (Tiered by town size)*: Small hamlet `250g`, market town `600g`, fortified keep `1,200g`, scaling caravan lot sizes (`1x` / `1.5x` / `2x`).
+2. **Tribute Schedule (for allied/vassalized camps or neighbor pacts)**:
+   - *Option A (Seasonal)*: Once per season change (`turnSeason`), allied neighbor/camp sends a single tribute cart (`10%` of surplus, capped at `80 wood / 60 food / 40 gold`) — visible in `Your stores` last-5m ledger and triggers `sound.cue("caravan")`.
+   - *Option B (Demand-driven)*: Player requests tribute on a 10-minute cooldown with trust cost (`-5` trust per demand, `0` cost if trust >= 80).
+3. **Existing Economy Proposals Still Awaiting Joseph**:
+   - Food cap `700` **CLOSED / STAYS** per Joseph's 2026-12-26 ruling.
+   - Market spread (`2.25x -> 1.75x`) and gold choke (`market 6 -> 9/min` or keep/hall `-25%`) remain **propose-only**; untouched in code.
+
+### 2h. Blocked / Deferred Items (Honest Accounting)
+- **Market `Size` button / building sizing flow**: **BLOCKED** — requires live browser click-verify (sandbox Chromium blocks `localhost`) and intersects with geometry/layout sizing parked for Claude (returns Wed 2026-12-30).
+- **Town-visit freeze**: **BLOCKED** — cannot reproduce in sandbox without live WebGL/localhost browser; needs Sebastian's FM-8 play stack trace / console log before patching blindly.
+- **Geometry / cart animation / stockyard literal piles**: **PARKED FOR CLAUDE** (returns Wed 2026-12-30).
+
+### Lane 1 Artwork Queue
+- **`GA-48` (What They Eat, 4/4)**: **DONE & UPLOADED** to Drive `From Gemini` (`GA-48_1..4.png`, `GA-48_1..4.json`, `DONE_GA-48.json`).
+- **Remaining Queue**: `GA-49`–`GA-62` (14 groups).
+
+---
+
 <!-- doc-status: current; normative: no (agent audit & delivery log) -->
 # FEEDBACK from Neon (Gemini): Fort fort104–fort105 Stack & Open-Item Audit
 

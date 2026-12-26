@@ -43,3 +43,11 @@ test("fort97: worksPage displays current goal above build queue and worksLive up
   assert.ok(goalEl, "goal banner rendered at top of works sheet");
   assert.match(goalEl.textContent, /Current goal: Build a lumber camp/);
 });
+
+test("goalText renders real R.goal() say and progress without undefined", async () => {
+  const { goalText } = await import("../../pillars/mythos/fort/js/ledger.js");
+  assert.equal(goalText({ free: false, goal: () => ({ id: "fields", say: "Sow eight fields", n: 8, now: 3 }) }), "Current goal: Sow eight fields · 3 of 8");
+  assert.equal(goalText({ free: false, goal: () => ({ id: "wood", say: "Build a lumber camp" }) }), "Current goal: Build a lumber camp");
+  assert.equal(goalText({ free: true, goal: () => ({ id: "wood", say: "Build a lumber camp" }) }), "");
+  assert.ok(!goalText({ free: false, goal: () => ({ id: "wood", say: "Build a lumber camp" }) }).includes("undefined"));
+});

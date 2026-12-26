@@ -1,7 +1,7 @@
 /* The build menu (Joseph, 24 Dec 2026: "The build menu for the town has about 26 items, cut-off tabs and no labels on the costs"; homework FD-23). Thirteen groups a person thinks in, none with more than thirteen things, a price that
    says what it is made of, and a search that knows what each thing makes and what it is for.
    The first half is only rules and words, for the page and the tests alike; Menu below is what he sees. main.js holds the piece in his hand and puts it on the land. */
-import { TYPES, FOOT, coreFor, plainPlan } from "./pieces.js"; import { WOOD, CALL, asCost } from "./goods.js"; import { RES, TRAINS, U, costOf, facts, lodges } from "./realm.js"; import { ASFOOD, SAYS } from "./trades.js"; import { readPlan, pull, planFoot, YARD } from "./plan.js"; import { addOf } from "./adds.js";
+import { TYPES, FOOT, coreFor, plainPlan } from "./pieces.js"; import { WOOD, CALL, WARE, WARES, asCost } from "./goods.js"; import { RES, TRAINS, U, MAKES, costOf, facts, lodges } from "./realm.js"; import { ASFOOD, SAYS, RECIPE } from "./trades.js"; import { readPlan, pull, planFoot, YARD } from "./plan.js"; import { addOf } from "./adds.js";
 const num = (n) => Math.round(n).toLocaleString("en-US"), cap = (s) => s[0].toUpperCase() + s.slice(1), and = (L, w = "and") => (L.length > 1 ? `${L.slice(0, -1).join(", ")} ${w} ${L[L.length - 1]}` : L[0] || ""), COUNT = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"], word = (n) => COUNT[n] || num(n);
 
 /* ---------- the groups ---------- */
@@ -44,6 +44,33 @@ export const PURPOSE = {
   statue: "People like to look at it, and all work goes a little faster.", shrine: "A quiet place to pray.", lighthouse: "A light over the water, seen from far away.", observatory: "For those who watch the stars.",
 };
 export const forWhat = (t) => { const p = PURPOSE[t]; return (typeof p === "function" ? p() : p) || (TYPES[t] && TYPES[t].say) || ""; };
+const fmtRate = (v) => (v >= 20 ? Math.round(v) : Math.round(v * 100) / 100).toLocaleString("en-US");
+/* L1 production rate, inputs, and workers strictly from realm.js MAKES and trades.js RECIPE */
+export function rateLine(t) {
+  const m = MAKES[t], rec = RECIPE[t];
+  if (!m && !rec) return "";
+  const outs = [];
+  if (m) {
+    for (const r of RES) if (m[r] > 0) outs.push(`${fmtRate(m[r])} ${r}/min`);
+    for (const w of WARES) if (m[w] > 0) outs.push(`${fmtRate(m[w])} ${WARE[w].call}/min`);
+  }
+  if (rec && rec.tells && rec.secs > 0) {
+    const perMin = Math.round((60 / rec.secs) * rec.tells[1] * 10) / 10;
+    const label = rec.tells[0].replace(/ a minute/i, "").toLowerCase();
+    outs.push(`${fmtRate(perMin)}/min ${label}`);
+  }
+  const parts = [];
+  if (outs.length) parts.push(`L1: ${outs.join(", ")}`);
+  if (rec) {
+    if (rec.need && Object.keys(rec.need).length) {
+      parts.push(`takes ${Object.entries(rec.need).map(([g, n]) => `${n} ${CALL[g] || g}`).join(" + ")} / ${rec.secs}s`);
+    } else if (rec.waits) {
+      parts.push(`takes ${rec.waits}`);
+    }
+  }
+  if (m && m.hands > 0) parts.push(`${fmtRate(m.hands)} ${m.hands === 1 ? "worker" : "workers"}`);
+  return parts.join(" · ");
+}
 /* the ground it stands on */
 export const groundOf = (t) => (FOOT[t] ? `${FOOT[t][0]} by ${FOOT[t][1]} tiles` : "1 tile");
 /* a very big one says so before it is put down. A small house is one tile */
@@ -152,7 +179,7 @@ export class Menu {
   /* the piece in his hand: its name, what it is for, and what it takes. word: something else to say just now. how: the ground it takes, or how it is drawn. goods: its price; ghost: it is shown on the land before it is built.
      sum: he is drawing a line or a field, and goods is the price of that many pieces together. undo: takes the last stroke back */
   tell(t, { word: say, how, goods, ghost, sum, undo }) {
-    const { el } = this, R = this.realm(); this.hint.replaceChildren(el("b", {}, TYPES[t].label), " ", el("small", {}, how || ""), el("span", { class: say ? "news" : null }, say || forWhat(t)), undo ? el("button", { type: "button", class: "undo", onclick: undo }, "Undo") : ""); this.put1.hidden = !ghost; this.put1.setAttribute("aria-label", `Place it: show the ${TYPES[t].label.toLowerCase()} on open ground`); this.owes = goods ? asCost(goods) : null;
+    const { el } = this, R = this.realm(); const rl = rateLine(t); this.hint.replaceChildren(el("b", {}, TYPES[t].label), " ", el("small", {}, how || ""), el("span", { class: say ? "news" : null }, say || forWhat(t)), rl ? el("small", { class: "rate" }, rl) : "", undo ? el("button", { type: "button", class: "undo", onclick: undo }, "Undo") : ""); this.put1.hidden = !ghost; this.put1.setAttribute("aria-label", `Place it: show the ${TYPES[t].label.toLowerCase()} on open ground`); this.owes = goods ? asCost(goods) : null;
     const wood = ghost && goods ? woodSay(goods) : "", each = !sum && !ghost && (TYPES[t].paint || TYPES[t].link) && t !== "gate" && t !== "tower" ? " a tile" : ""; this.cost.classList.toggle("side", !ghost); this.cost.replaceChildren(...(R.free ? [] : !goods ? [el("p", {}, "Free")] : [this.faces.bill(ghost ? goods : this.owes, { names: (g) => CALL[g] + each, apart: 1 }), wood ? el("p", {}, wood) : null, sum ? el("p", {}, sum > 1 ? `for all ${sum} together` : "for this one") : null].filter(Boolean))); this.poor();
   }
   /* ---- the search ---- */

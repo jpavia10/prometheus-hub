@@ -2137,3 +2137,9 @@ Worlds #3 at `9c418a20616433ba864a7837ef7a817b307d7d5b` adds the v2 map without 
 - fort103 (Sebastian): #card:has([data-sure]) z-index 8 so paint/ring confirm sits above build tray (was z3, tray later in DOM, --tray unset); test mythos-fort-confirm-layer. Neon fort94-102 merged with it.
 - **2026-12-26 (Neon / fort104)**: The Fort — Stores panel promotes Rules and town habit toggles above wares and How it works.
 - **2026-12-26 (Neon / fort105)**: The Fort — watermill placement requires adjacent river, pond or moat and explains dry ground.
+- **2026-12-26 (Neon / fort106)**: The Fort — build queue renders real goal.say and progress instead of Current goal: undefined.
+- **2026-12-26 (Neon / fort107)**: The Fort — toast layer z12 above tray/card with 44x44 reachable Dismiss x and post-paint perch.
+- **2026-12-26 (Neon / fort108)**: The Fort — stores hover and phone tap breakdown for every resource (timber/beams/planks/firewood, food kinds, stone/iron/gold, cap, rate/min, last-5m).
+- **2026-12-26 (Neon / fort109)**: The Fort — build menu and placement detail show L1 production rates, inputs, and workers from realm constants.
+- **2026-12-26 (Neon / fort110)**: The Fort — goal chain teaches granary early right after fields (food cap 700 unchanged per Joseph ruling).
+- **2026-12-26 (Neon / fort111)**: The Fort — wire FM-3 sound cues (build/raid/casualty/toast/caravan/season), mute/volume, no autoplay pre-tap, fall fallback, and 0 A.D. CC BY-SA 3.0 attribution.

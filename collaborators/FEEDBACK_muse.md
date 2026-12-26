@@ -18,6 +18,24 @@ re-fix what is already verified PASS below without checking overlap first.
 
 ---
 
+## 2026-12-26: FM-8 on fort105 — stores/watermill PASS, wet unproven, price ghost-size confusion
+
+### Verified PASS in play (**played**, FM-8)
+- Restart fresh exact stores/goal, Army badge gone.
+- Stores toggles promoted (fort104): ledger header All/Working/Resting +
+  People/Animals reachable without scroll.
+- Watermill dry refusal (fort105): red "Put it beside the water. A wheel
+  needs a stream." Build disabled, no charge.
+- Fresh play: lumber + 3 homes + 9 fields done, quarry 5/8, house fire
+  extinguished no loss. Stores 2,649/1,325/446/160/190 Autumn 8pm.
+
+### Open (**played**)
+- Watermill wet placement unproven: river/lake water outside land boundary,
+  placements read off-your-land. Try moat/pond inside land.
+- Menu card prices follow last ghost size (bakery 960w then 160w, granary
+  320/128 then 335/35, windmill 1280 then 256 same menu) — confusing,
+  base price not stable. Joseph design notes prior entry stand.
+
 ## 2026-12-26: FM-8 on fort88–fort103 — restart PASS, paint dialog PASS; Joseph design notes (wood/cart/warehouse)
 
 ### Verified PASS in play (**played**, FM-8)
