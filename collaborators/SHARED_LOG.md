@@ -1,3 +1,7 @@
+## [2026-12-26] Sebastian · The Fort: restarting truly starts fresh (fort81)
+
+FM-8 found restart erased the pieces but kept the old stores, goal and soldiers. Cause: `carry.take()` removed the realm save, then waited on the IndexedDB vault write while the game's auto-save (every 10 seconds) wrote the old realm back. The realm is now written/removed as the last step of `take()`, after the vault write, which also closes the same race for undo and import; the restart handler disables auto-save before erasing and clears the view prefs, so season and hour reset too. Confirm copy now names the goal resetting. Undo ("Bring back the earlier fort") restores pieces and realm together, as before. Joseph authorized edit/test/push 2026-12-26.
+
 ## [2026-12-25] Sebastian · The Fort: empty army names the training buildings already standing (fort80)
 
 Joseph's five fixes, fix 4. The Army panel with no soldiers always said "Build a barracks, an archery range, a stable or a healer's house…" even when one already stood. `chips()` in `pillars/mythos/fort/js/army.js` now checks the built-only census (`R.has`) against `TRAINS`: if any training building stands, it names it ("Tap your barracks or archery range and train some."); if none stand, original wording unchanged. Landed with fixes #247–#250 as fort76–fort80 (2026-12-26, Joseph authorized merging all five).
