@@ -1,3 +1,7 @@
+## [2026-12-25] Sebastian · The Fort: restart town (fort75)
+
+Joseph asked for a way to start fresh. The save panel gains "Start fresh / Restart town…" with a two-step confirmation: backup offered first, plain warning, then the current fort is set aside (so "Bring back the earlier fort" undoes it), a fresh save removes his shared-world pieces locally, stores/soldiers/people are cleared, and the page reloads on empty land. Sync on: the fresh start is pushed to the other device (or syncs on next open). Only the fort's own keys are touched; other towns and the shared world are unchanged until a removal is sent and folded in like any change. On branch `muse/fort-restart` for review; not merged.
+
 ## [2026-12-25] Duet · The Fort: seven more old buildings, built again for the year 1300 (fort74)
 
 FD-24, third part: Joseph's list of 24 December, 23:13 (warehouse, greenhouse, bank, barracks, range, clocktower, lighthouse), "the same way" as the twelve, and "the year is 1300: no courthouse columns on the bank, no glass dome on the greenhouse, no red and white stripes on the lighthouse".
