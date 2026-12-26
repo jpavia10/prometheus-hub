@@ -1,3 +1,7 @@
+## [2026-12-25] Sebastian · The Fort: Build says what is missing (fort76)
+
+Tapping "Build it here" with too few resources looked dead: the refusal toast fired, but `body[data-plan] #toast{display:none}` hid every toast while a building is being placed. The toast now takes a `keep` flag; the build refusal (`Command.lacks`) uses it, so it shows above the card for 6 seconds with a "Your stores" button, and `Realm.lack` now names each missing resource with the shortfall and what he has of what it takes ("200 more wood (you have 160 of 360)"). News toasts still stay hidden while placing. No economy, save, or world changes. Branch `muse/fort-build-refusal-feedback` for review; not merged. Note: several fort fixes are landing in parallel from fort75, so the fort76 stamp may collide — merge order decides who renumbers.
+
 ## [2026-12-25] Sebastian · The Fort: restart town (fort75)
 
 Joseph asked for a way to start fresh. The save panel gains "Start fresh / Restart town…" with a two-step confirmation: backup offered first, plain warning, then the current fort is set aside (so "Bring back the earlier fort" undoes it), a fresh save removes his shared-world pieces locally, stores/soldiers/people are cleared, and the page reloads on empty land. Sync on: the fresh start is pushed to the other device (or syncs on next open). Only the fort's own keys are touched; other towns and the shared world are unchanged until a removal is sent and folded in like any change. On branch `muse/fort-restart` for review; not merged.
