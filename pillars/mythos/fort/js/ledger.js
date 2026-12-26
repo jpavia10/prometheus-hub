@@ -15,12 +15,14 @@ export const crewLine = (R) => (R.free ? crewSay(R) : `${crewSay(R)}${R.has && R
 /* ---------- everything that is being built ---------- */
 const head = (R) => { const c = carriers(R); return R.free ? crewSay(R) : `${crewCount(R)} ${crew(R).jobs ? crewSay(R) : ""}`.trim() + (c.n ? ` ${Cap(many(c.n, "carrier"))} and ${c.carts === 1 ? "one cart" : `${say(c.carts)} carts`} fetch what is needed.` : ""); };
 /* o: { el, R, order: () => [[id, w]], go: (b) => he wants to see it, first: (id, w) => do this one first, name: (id, w) => what it is called in a list } */
+const goalText = (R) => { const g = !R.free && R.goal && R.goal(); return g ? `Current goal: ${g.t}${g.why ? ` — ${g.why}` : ""}` : ""; };
 export function worksPage({ el, R, order, go, first, name }) {
-  const L = order(); if (!L.length) return [el("p", {}, "Nothing is being built."), el("p", {}, crewLine(R))];
-  return [el("p", { class: "crewsay" }, head(R)), el("p", { class: "fine" }, "A workshop brings builders, and a warehouse brings carts."), ...L.map(([id, w], i) => { const s = stateOf(R, id, w), bar = el("i"); bar.style.setProperty("--w", s.pct + "%"); return el("div", { class: "row work", "data-id": id }, el("button", { type: "button", class: "go", onclick: () => go(R.about(id, w)) }, el("b", {}, name(id, w), el("em", {}, s.badge)), bar, el("small", {}, s.line), el("small", { class: "but" }, s.more)), el("button", { type: "button", class: "first", disabled: i === 0, "aria-label": `Do ${name(id, w)} first`, onclick: () => first(id, w) }, i === 0 ? "First" : "Do first")); })];
+  const L = order(), g = goalText(R), goalNode = g ? [el("p", { class: "goalsay" }, g)] : [];
+  if (!L.length) return [...goalNode, el("p", {}, "Nothing is being built."), el("p", {}, crewLine(R))];
+  return [...goalNode, el("p", { class: "crewsay" }, head(R)), el("p", { class: "fine" }, "A workshop brings builders, and a warehouse brings carts."), ...L.map(([id, w], i) => { const s = stateOf(R, id, w), bar = el("i"); bar.style.setProperty("--w", s.pct + "%"); return el("div", { class: "row work", "data-id": id }, el("button", { type: "button", class: "go", onclick: () => go(R.about(id, w)) }, el("b", {}, name(id, w), el("em", {}, s.badge)), bar, el("small", {}, s.line), el("small", { class: "but" }, s.more)), el("button", { type: "button", class: "first", disabled: i === 0, "aria-label": `Do ${name(id, w)} first`, onclick: () => first(id, w) }, i === 0 ? "First" : "Do first")); })];
 }
 /* while the page is open. Returns false when it has to be laid out afresh, because something was finished or begun */
 export function worksLive(root, R, order) {
-  const rows = [...root.querySelectorAll(".row.work[data-id]")], L = order(); if (rows.length !== L.length || rows.some((q, i) => q.dataset.id !== L[i][0])) return false; const put = (e, t) => { if (e && e.textContent !== t) e.textContent = t; }; put(root.querySelector(".crewsay"), head(R));
+  const rows = [...root.querySelectorAll(".row.work[data-id]")], L = order(); if (rows.length !== L.length || rows.some((q, i) => q.dataset.id !== L[i][0])) return false; const put = (e, t) => { if (e && e.textContent !== t) e.textContent = t; }; put(root.querySelector(".goalsay"), goalText(R)); put(root.querySelector(".crewsay"), head(R));
   rows.forEach((q, i) => { const s = stateOf(R, L[i][0], L[i][1]), t = q.querySelectorAll("small"); put(q.querySelector("em"), s.badge); put(t[0], s.line); put(t[1], s.more); q.querySelector("i").style.setProperty("--w", s.pct + "%"); }); return true;
 }

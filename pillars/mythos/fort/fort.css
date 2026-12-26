@@ -14,6 +14,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 body.drag #view{cursor:grabbing}body[data-mode=build] #view,body[data-mode=remove] #view{cursor:crosshair}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 52%,#04080c59 100%)}
 #top,#side,#dock,#tray,#card,#labels{z-index:3}
+#card:has([data-sure]){z-index:8}/* fort103: bulk-build confirm above build tray */
 #top{position:fixed;left:0;right:0;top:0;padding:calc(10px + var(--safe-t)) 10px 0;display:flex;align-items:flex-start;gap:8px;pointer-events:none}
 #top>*{pointer-events:auto}
 .ib{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--brass);}
@@ -53,7 +54,7 @@ body[data-mode=build] #side{gap:6px}
 #toast{position:fixed;left:50%;transform:translate(-50%,12px);bottom:calc(92px + var(--safe-b));max-width:min(92vw,440px);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center;box-shadow:0 6px 26px #0008}
 /* News sits above every other control (goal pill, build tray, dock, alarm, warn strip): a tap on it must never fall through to the land and place a piece. It stays below the boot screen (9) and the film (40). */
 #toast{z-index:8}
-#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}#toast button{pointer-events:auto;color:var(--brass);font-weight:600;min-height:44px;padding:6px 12px;margin:-10px -10px -10px 4px}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}#toast button{pointer-events:auto;color:var(--brass);font-weight:600;min-height:44px;padding:6px 12px;margin:-10px -10px -10px 4px}#toast button.x{color:var(--dim);min-width:36px;padding:0 4px;margin-left:2px;font-size:18px;line-height:1}
 body[data-mode=build] #toast,body[data-mode=build] #card{bottom:calc(var(--tray,310px) + 10px)}
 #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 #signs{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}#signs button{position:absolute;left:0;top:0;display:grid;gap:3px;justify-items:center;padding:3px 8px 5px;min-width:46px;border:0;border-radius:8px;background:rgba(24,18,13,.8);color:#f0ead8;font-size:12px;line-height:1.1;font-weight:600;white-space:nowrap;pointer-events:auto}#signs button[hidden]{display:none}#signs s{order:2;position:relative;width:100%;height:3px;border-radius:2px;background:#f0ead833;overflow:hidden}#signs s::after{content:"";position:absolute;inset:0;background:#e9b15a;transform-origin:0 50%;transform:scaleX(var(--k,0))}
@@ -213,7 +214,7 @@ body:is([data-show],[data-stroll]) :is(#lordtag,#eye,#foe,#top,#side,#dock,#tray
 #warn>i{display:block;height:24px;margin-top:-1px;color:#ffb39c}#warn[data-tone=warn]>i{color:var(--warn)}#warn[data-tone=good]>i{color:var(--good)}#warn>i svg{width:24px;height:24px}#warn p{margin:0;font-size:14.5px;line-height:1.3;font-weight:500}
 #warn .do{grid-column:1/-1;display:flex;align-items:center;gap:3px;margin-top:7px}#warn .do .act{flex:1 1 auto;min-height:44px;padding:0 6px}#warn .more{flex:none;min-height:44px;min-width:44px;padding:0 5px;font-size:13px;color:var(--paper);text-decoration:underline;text-decoration-color:#f1ecdc66;text-underline-offset:4px}#warn .x{flex:none;width:44px;height:44px;margin-left:auto;background:transparent;border-color:transparent;color:var(--paper)}
 @media(min-width:760px){#warn{display:flex;align-items:center;width:auto;max-width:min(680px,calc(100vw - 230px));padding:5px 6px 5px 14px}#warn>i{margin:0;flex:none}#warn p{flex:1 1 auto}#warn .do{margin:0 0 0 6px;gap:6px}#warn .do .act{padding:0 16px}}
-body[data-warn] :is(#goal,#works),body[data-warn=fire] #alarm{display:none}body[data-warn] #pills{top:var(--warned,calc(249px + var(--safe-t)))}body[data-tall] #pills{visibility:hidden}body[data-show] #warn{visibility:hidden!important}
+body[data-warn=fire] #alarm{display:none}body[data-warn] #pills{top:var(--warned,calc(249px + var(--safe-t)))}body[data-tall] #pills{visibility:hidden}body[data-show] #warn{visibility:hidden!important}
 /* a tall card ends under it */ @media(max-width:759px){body[data-warn] #card{max-height:calc(100dvh - var(--warned,249px) - 84px - var(--safe-b))}}
 /* a page that is open over the town takes it in: nothing outside of it could be seen or tapped */ #sheet>#warn{position:sticky;top:62px;left:auto;width:auto;max-width:none;margin:0 14px 10px;z-index:1}#chains>#warn{position:relative;left:auto;top:auto;width:auto;max-width:none;flex:none;margin:0 14px 8px}#book>#warn{left:10px;right:10px;top:calc(66px + var(--safe-t));width:auto;max-width:560px;margin:0 auto}@media(min-width:760px){#sheet>#warn{display:grid;padding:10px 8px 7px 12px}#sheet>#warn .do{margin:7px 0 0}}
 /* one line of news at a time, above whatever is open at the bottom; where a card leaves no room over it, along the very top (roost) */

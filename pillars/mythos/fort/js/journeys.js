@@ -37,4 +37,4 @@ export class Journeys {
   save() { const o = {}; for (const t of this.towns) { const r = this.runs[t.owner]; o[t.owner] = [Math.round(r.at), r.k, r.off, r.carts]; } return o; }
 }
 /* in words: "in 23 minutes", "in 5 hours" */
-export const inTime = (ms) => { const m = Math.max(1, Math.round(ms / 6e4)); return m < 60 ? `in ${m} ${m === 1 ? "minute" : "minutes"}` : ((h) => `in ${h} ${h === 1 ? "hour" : "hours"}`)(Math.round(m / 60)); };
+export const inTime = (ms) => { const m = Math.max(1, Math.round((Number.isFinite(ms) ? ms : 0) / 6e4)); if (m < 60) return `in ${m} ${m === 1 ? "minute" : "minutes"}`; const h = Math.floor(m / 60), rem = m % 60; if (h < 24) return rem >= 5 ? `in ${h} ${h === 1 ? "hour" : "hours"} ${rem} min` : `in ${h} ${h === 1 ? "hour" : "hours"}`; const d = Math.floor(h / 24), rh = h % 24; return rh ? `in ${d} ${d === 1 ? "day" : "days"} ${rh} ${rh === 1 ? "hour" : "hours"}` : `in ${d} ${d === 1 ? "day" : "days"}`; };

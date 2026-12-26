@@ -37,7 +37,38 @@ export class Mine {
   redo() { const st = this.redoStack.pop(); if (!st) return null; const back = this.commit(st, { silent: true }); this.undoStack.push(back); return st; }
   /* another tab may have saved since: take its save first, then add this change to it. Neither side is lost */
   adopt() { try { const t = this.storage.getItem(KEY); if (!t) return false; const o = decode(t); if (o.rev > this.s.rev) { const seq = Math.max(o.seq, this.s.seq); this.s = o; this.s.seq = seq; return true; } } catch (_) { /* unreadable: ours is the good one */ } return false; }
-  write(quiet) { this.s.rev++; this.s.at = this.now(); const t = encode(this.s); this.problem = ""; try { this.storage.setItem(KEY, t); if (this.storage.getItem(KEY) !== t) throw new Error("the browser did not keep it"); this.bytes = t.length; } catch (e) { this.problem = "This phone refused the main save (" + (e && e.name === "QuotaExceededError" ? "storage is full" : e.message) + ")."; } if (this.vault) { const day = this.s.at.slice(0, 10); this.vaultDone = Promise.all([this.vault.put("joseph", t), this.vault.put("day-" + day, t)]).then(() => { this.second = true; }, () => { this.second = false; if (this.problem) this.problem += " The second copy failed too: save a backup file now."; if (!quiet) this.tell(); }); } return !this.problem; }
+  async pruneVault(keepDays = 7) {
+    if (!this.vault || !this.vault.keys || !this.vault.drop) return;
+    try {
+      const keys = (await this.vault.keys()).filter((k) => typeof k === "string" && k.startsWith("day-")).sort();
+      const drop = keepDays <= 0 ? keys : keys.slice(0, Math.max(0, keys.length - keepDays));
+      for (const k of drop) await this.vault.drop(k);
+    } catch (_) { /* best effort */ }
+  }
+  write(quiet) {
+    this.s.rev++; this.s.at = this.now(); const t = encode(this.s); this.problem = "";
+    try { this.storage.setItem(KEY, t); if (this.storage.getItem(KEY) !== t) throw new Error("the browser did not keep it"); this.bytes = t.length; } catch (e) { this.problem = "This phone refused the main save (" + (e && e.name === "QuotaExceededError" ? "storage is full" : e.message) + ")."; }
+    if (this.vault) {
+      const day = this.s.at.slice(0, 10);
+      this.vaultDone = (async () => {
+        try {
+          await this.vault.put("joseph", t);
+        } catch (err) {
+          await this.pruneVault(0);
+          try { await this.vault.put("joseph", t); } catch (e2) {
+            this.second = false;
+            this.secondError = (e2 && (e2.name === "QuotaExceededError" ? "storage is full" : e2.message)) || (err && err.message) || "unavailable";
+            if (this.problem) this.problem += " The second copy failed too: save a backup file now.";
+            if (!quiet) this.tell();
+            return;
+          }
+        }
+        this.second = true; this.secondError = "";
+        try { await this.vault.put("day-" + day, t); await this.pruneVault(7); } catch (_) { /* daily snapshot is best-effort; primary second copy succeeded */ }
+      })();
+    }
+    return !this.problem;
+  }
 
   /* ---------- to the shared world ---------- */
   changeFile(world = {}) { const c = { format: FORMAT, version: 1, owner: "joseph", made_at: this.now(), from: this.s.dev, rev: this.s.rev, world: world.hash || null, set: [...this.s.up.values()].map((b) => ({ ...b })), remove: [...this.s.del] }; return c; }
