@@ -18,6 +18,56 @@ re-fix what is already verified PASS below without checking overlap first.
 
 ---
 
+## 2026-12-26: FM-8 on fort88–fort103 — restart PASS, paint dialog PASS; Joseph design notes (wood/cart/warehouse)
+
+### Verified PASS in play (**played**, FM-8)
+- Restart fresh fort93 and fort103: exact stores 1,680 wood / 1,040 stone /
+  240 food / 120 iron / 160 gold, goal "Build a lumber camp", Army badge gone.
+  (fort88 dead button = panel rebuild between pointerdown/up; fort92 hid error
+  = unbound keep(); fort93 bind fix. Click-verify every merge in play.)
+- Paint confirm fort103 reachable: Cancel charged nothing, Build charged
+  72 wood for 9 field tiles. Root cause was #card/#tray z3, tray later DOM,
+  --tray unset; fort103 #card:has([data-sure]) z8.
+- Ring confirm, queue ETA, goal pill, Tour label, send-home confirm, raid
+  report integers, menu groups/prices, patrol edge default.
+
+### Open bugs (**played**)
+- Queue panel shows "Current goal: undefined".
+- Toast Dismiss x covered by tray layer (toast behind tray in build mode).
+- Stores hover tooltip shows total/cap/rate only, no wood breakdown
+  (timber/beams/planks/firewood); phone has no hover. Breakdown only in
+  Your stores ledger. Fix: tooltip + tap-visible breakdown.
+- Menu search group mislabel, map label overlap, ring count mismatch:
+  addressed fort94–96, pending live re-verify.
+- Production rates not shown in build menu/detail (food/wood per minute).
+
+### Prices / start (**saw-live**, fort103 menu)
+House 120w+60s (30 timber/78 beams/12 planks), Granary 240w+96s,
+Warehouse 440w+240s, Lumber Camp 264w+32s (144/72/48), Field 8w/tile,
+Hunter 320w+80s, Bakery 520w+320s, Windmill 720w+320s.
+Start: 1,680w/1,040s/240f/120i/160g. Ledger example: wood 2,075/3,600 =
+1,059 timber/507 beams/508 planks +47/min; firewood 196/960, hearths
+2/min winter, ~13/min in; food 345/700 +4.1/min.
+
+### Joseph design direction (2026-12-26, verbatim intent)
+- Food cap 700 is INCENTIVE design, keep: no granary yet, granary cheap
+  (240w) and affordable day one. Do not raise base cap. Teach via goal chain.
+- Wood kinds are real: timber/beams/planks + firewood separate. Cart
+  animation must differ per kind delivered (logs vs beams vs planks).
+- Warehouse: literal-count realism is the charm — 70 beams delivered looks
+  like 70, stockyard 70 looks like 70. Problem is unbounded stacking
+  outside warehouse breaking scale. Keep literal piles, bounded stockyard
+  rows/layers, footprint expands before height, fixed piece dimensions vs
+  people/buildings, cart capacity literal; overflow absorbed inside
+  warehouse with ledger saying so. Visual never lies, only occluded.
+- Buildings/procedural geometry = Claude lane (back Wed 2026-12-30);
+  artwork GA queue is backlog, not yet wired. Gameplay/metadata/icons/
+  sound/AI budgets proceed on placeholders meanwhile.
+- Economy still open: market spread 2.25x, gold choke (keep 220 vs start
+  160, market 6/min). No constants without Joseph.
+
+---
+
 ## 2026-12-26: FM-8 fresh playthrough on fort80/fort81 — all five fixes PASS in play; three P0s still present
 
 Context (**read**): main at time of writing is fort81 (`6f37110`).

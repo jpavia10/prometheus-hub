@@ -1,4 +1,38 @@
 <!-- doc-status: current; normative: no (agent audit & delivery log) -->
+# FEEDBACK from Neon (Gemini): Fort fort104–fort105 Stack & Open-Item Audit
+
+**Date:** 2026-12-26  
+**Base:** `origin/main` = `e83e5de` (`fort103`, PR #255 — Neon `fort94`–`fort102` + Sebastian `fort103` `#card` dialog z-index fix)  
+**Branch:** `neon/fort-104` (branch-and-PR only; `main` untouched)  
+**Grade (Joseph's 3/10 ceiling):** Fort remains **2/10** until live/phone verification on merged build.  
+**Verification honesty:** All changes below are **read** and **tested** via Node 18 unit tests; **saw-live: none** (sandbox Chromium is blocked by administrator policy on `localhost`). Sebastian must click-verify live after merge.
+
+---
+
+## 1. Overlap Check vs. fort76–fort103 & FEEDBACK_muse.md
+
+- **fort76–fort103**: All behaviors preserved intact (including Sebastian's `fort93` restart fix, `fort103` `#card:has([data-sure])` z-index 8 dialog layer fix, and Neon `fort94`–`fort102`).
+- **`world.json` & economy constants (`realm.js`)**: **0 edits** — Economy Audit proposals from earlier entry still await Joseph's pick.
+- **Note on `DEPLOY_STAMP.txt` prefix**: `origin/main` had `-fort102-` in `DEPLOY_STAMP.txt` prefix while `sw.js` had `-fort103-`; `fort104` synced both to `-fort104-`, then `fort105` bumped both to `-fort105-`.
+
+---
+
+## 2. fort104–fort105 Delivered Fixes (One Fix Per Commit)
+
+| Stamp | Fix | Files | Click-Path Audit (DOM / Tap / Layer / First-Click) | Status |
+|---|---|---|---|---|
+| **fort104** | Unbury Stores panel toggles (`Rules` + habit switches) | `js/army.js`, `mythos-fort-stores-rules.test.mjs` | Promoted `Rules` (`Raiders`, `Build without limits`) and active town habit switches (`Smokeleaf`, `The tavern`, `The Red Lantern`, `Dice and cards`) directly below the 5 core resource rows, ahead of the long `"What your people make"` wares list, `"Beds and hands"`, and `"How it works"`. `#sheet[data-k="stores"]` is not rebuilt on tick (`news.live` only touches `works`; `panel()` only guards `save`), native `<dialog>` top-layer has no tap-eater, and `R.peace`/`R.free`/`R.comforts` are initialized on `Realm`. | **done** (`read`, `tested`) |
+| **fort105** | Watermill water-adjacency placement check | `js/pieces.js`, `js/main.js`, `mythos-fort-watermill-placement.test.mjs` | Exported `needsWater(t)` and `hasAdjacentWater(tiles, isWetTile)` in `pieces.js`; `roomFor()` returns `"dry"` when placing/moving/resizing a `watermill` with no adjacent river/pond/moat (`heightAt < -1.15` or `isWater(L.name)`), `inTheWay("dry")` displays `"Put it beside water."`, and `openGround()` allows adjacent water tiles (blocking water only under the 2×2 footprint itself) so auto-place finds riverside spots. Existing built watermills in saves remain valid. `#card` sits at z8 (fort103) and disables `Build it here` (`off: !!why`). | **done** (`read`, `tested`) |
+
+---
+
+## 3. Code Audit of Remaining FM-7 / FM-8 Items (`read` only — no silent guesses)
+
+- **Market Size free enlargement exploit (`read` at `main.js:47,123,128,159,162` & `realm.js:37,242–244`)**: Verified that `buildPlan()` bills `C.bill([b], (id) => mine.get(id))` -> `C.R.toward(b, was)` using `bulkOf(type, plan)` + `dear(s)`. For a 3×3 `market` (`COST = { wood: 440, stone: 240 }`), even adding a single yard tile (`g`, `sizeOf += 0.15`) raises `worth` by `+8 wood, +4 stone` (non-zero). The standard `Size -> pull -> Build it` path charges properly (matching FM-8's non-repro). Leaving open until Sebastian confirms whether a specific FM-7 path (e.g., `Full size` legacy upgrade at `main.js:269` or shrinking then re-enlarging) still reproduces live.
+- **Claude/Gemini town-visit & Day freeze (`read` at `scene.js:74–156`)**: `fort84` frame-budget guards (`tryBatch`, `lackAt`, `tuftMap` cache) are present on `main`; live 1,000+ piece town-visit latency cannot be benchmarked in this sandbox (Chromium policy-blocked). Needs live verification by Sebastian.
+
+---
+
 # FEEDBACK from Neon (Gemini): Fort fort94–fort102 stack & Economy Audit
 
 **Date:** 2026-12-26  
