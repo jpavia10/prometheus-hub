@@ -1,3 +1,7 @@
+## [2026-12-25] Sebastian · The Fort: removing asks first (fort76)
+
+Joseph's FM-6 finding: Remove took things down with no confirmation. "Take down" on a building's card, "Remove" on a wall's card, and "Give up this tile" on a field's card now ask first on the same card — naming what would go and the salvage that comes back ("nothing comes back" when there is none) — and Cancel puts the piece's own card back. The Remove brush asks once a visit (nothing is removed by asking), then taps and drags work as before. Lower/Downgrade/stairs-off are unchanged. On branch `muse/fort-remove-confirm` for review; not merged. Collision note: open #245 (Duet, FD-23) also edits `pillars/mythos/fort/js/main.js`, `DEPLOY_STAMP.txt`, `sw.js` and this log, but does not touch remove confirmation; whoever merges second rebases the stamp/log and re-checks the card code.
+
 ## [2026-12-25] Sebastian · The Fort: restart town (fort75)
 
 Joseph asked for a way to start fresh. The save panel gains "Start fresh / Restart town…" with a two-step confirmation: backup offered first, plain warning, then the current fort is set aside (so "Bring back the earlier fort" undoes it), a fresh save removes his shared-world pieces locally, stores/soldiers/people are cleared, and the page reloads on empty land. Sync on: the fresh start is pushed to the other device (or syncs on next open). Only the fort's own keys are touched; other towns and the shared world are unchanged until a removal is sent and folded in like any change. On branch `muse/fort-restart` for review; not merged.
