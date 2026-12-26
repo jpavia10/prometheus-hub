@@ -1,0 +1,42 @@
+[
+ {
+  "id": "fort-anew",
+  "path": "tools/fort/look.html?do=anew",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-anew",
+  "steps": []
+ },
+ {
+  "id": "fort-stores",
+  "path": "tools/fort/look.html?do=stores",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-stores",
+  "steps": []
+ },
+ {
+  "id": "fort-works",
+  "path": "tools/fort/look.html?do=works",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-works",
+  "steps": []
+ },
+ {
+  "id": "fort-map",
+  "path": "tools/fort/look.html?do=map",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-map",
+  "steps": []
+ },
+ {
+  "id": "fort-line",
+  "path": "tools/fort/look.html?do=line",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-line",
+  "steps": []
+ }
+]

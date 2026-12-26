@@ -1,0 +1,42 @@
+[
+ {
+  "id": "fort-card",
+  "path": "tools/fort/look.html?do=card&piece=tavern",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-card",
+  "steps": []
+ },
+ {
+  "id": "fort-low",
+  "path": "tools/fort/look.html?do=low",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-low",
+  "steps": []
+ },
+ {
+  "id": "fort-anew2",
+  "path": "tools/fort/look.html?do=anew&two=1",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-anew2",
+  "steps": []
+ },
+ {
+  "id": "fort-night",
+  "path": "tools/fort/look.html?do=town&hour=0",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-night",
+  "steps": []
+ },
+ {
+  "id": "fort-far",
+  "path": "tools/fort/look.html?do=town&z=3",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-far",
+  "steps": []
+ }
+]

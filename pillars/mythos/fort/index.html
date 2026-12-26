@@ -24,24 +24,25 @@
   <div id="signs" aria-hidden="true"></div>
   <button id="alarm" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1.500 1.500 0 0 1 1.500 1.500v.6A5.500 5.500 0 0 1 17.500 10.500V15l2 2.500h-15L6.500 15v-4.500a5.500 5.500 0 0 1 4-5.400v-.6A1.500 1.500 0 0 1 12 3zM10 19h4a2 2 0 0 1-4 0z"/></svg><span>Fire! Ring the bell</span></button>
   <button id="storm" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13.500h5.500L9 22l9-12.500h-6z"/></svg>Call down lightning</button>
+  <button id="way" type="button" aria-label="Go back to your town" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg><span>Your town</span></button>
   <div id="lordtag" aria-hidden="true" hidden>Lord Joseph</div>
   <header id="top">
     <a id="back" class="ib" href="../" aria-label="Back to Mythos"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
     <button id="saved" type="button" aria-haspopup="dialog"><b>The Fort</b><span id="saveline">Opening…</span></button>
-    <div id="mapwrap"><canvas id="mini" width="208" height="208" aria-label="Map of the land. Tap to go there."></canvas></div>
+    <button id="mapwrap" type="button" aria-label="Map of the land"><canvas id="mini" width="208" height="208" aria-hidden="true"></canvas><i>Map</i></button>
     <button id="when" type="button" aria-label="Hour and season"></button>
   </header>
   <nav id="side" aria-label="View">
-    <button class="ib" id="home" type="button" aria-label="Go to Lord Joseph; again for the middle of my land"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
-    <button class="ib" id="walk" type="button" aria-label="Walk the town as Lord Joseph"><svg viewBox="0 0 24 24"><circle cx="13" cy="4.500" r="1.9"/><path d="M12 8.500l-3.500 2.500-.5 3.500M12 8.500l1 5.500-3 6.500M13 14l3.500 2.500 1 4M12 8.500l3 3 3 .5"/></svg></button>
-    <button class="ib" id="more" type="button" aria-label="View tools" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
-    <button class="ib" id="turn" type="button" aria-label="Turn the view"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/></svg></button>
-    <button class="ib" id="sky" type="button" aria-label="Hour and season"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6L7 7m10 10l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg></button>
-    <button class="ib" id="sound" type="button" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5m0-5l-5 5"/></svg></button>
-    <button class="ib" id="zin" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-    <button class="ib" id="zout" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-    <button class="ib" id="show" type="button" aria-label="Show my town"><svg viewBox="0 0 24 24"><path d="M4 7h11v10H4zM15 11l5-3v8l-5-3z"/></svg></button>
-    <button class="ib" id="fit" type="button" aria-label="See the whole land"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="ib" data-n="Lord Joseph" id="home" type="button" aria-label="Go to Lord Joseph; again for the middle of my land"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+    <button class="ib" data-n="Walk" id="walk" type="button" aria-label="Walk the town as Lord Joseph"><svg viewBox="0 0 24 24"><circle cx="13" cy="4.500" r="1.9"/><path d="M12 8.500l-3.500 2.500-.5 3.500M12 8.500l1 5.500-3 6.500M13 14l3.500 2.500 1 4M12 8.500l3 3 3 .5"/></svg></button>
+    <button class="ib" data-n="Close" id="more" type="button" aria-label="View tools" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+    <button class="ib" data-n="Turn" id="turn" type="button" aria-label="Turn the view"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/></svg></button>
+    <button class="ib" data-n="Hour, weather" id="sky" type="button" aria-label="Hour and season"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6L7 7m10 10l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg></button>
+    <button class="ib" data-n="Sound" id="sound" type="button" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5m0-5l-5 5"/></svg></button>
+    <button class="ib" data-n="Closer" id="zin" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="ib" data-n="Farther" id="zout" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button class="ib" data-n="Watch it" id="show" type="button" aria-label="Show my town"><svg viewBox="0 0 24 24"><path d="M4 7h11v10H4zM15 11l5-3v8l-5-3z"/></svg></button>
+    <button class="ib" data-n="All of it" id="fit" type="button" aria-label="See the whole land"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </nav>
   <div id="card" role="dialog" aria-label="Chosen piece" hidden></div>
   <div id="toast" role="status" aria-live="polite"></div>

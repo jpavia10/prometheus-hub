@@ -1,0 +1,92 @@
+[
+ {
+  "id": "fort-open",
+  "path": "pillars/mythos/fort/",
+  "wait": "#stores",
+  "settle": 22000,
+  "title": "The Fort: a new town, as it opens",
+  "steps": []
+ },
+ {
+  "id": "fort-next",
+  "path": "pillars/mythos/fort/",
+  "wait": "#stores",
+  "settle": 22000,
+  "title": "The Fort: Next is pressed",
+  "steps": [
+   {
+    "click": "#goal",
+    "wait": 9000,
+    "timeout": 20000
+   }
+  ]
+ },
+ {
+  "id": "fort-first",
+  "path": "pillars/mythos/fort/",
+  "wait": "#stores",
+  "settle": 22000,
+  "title": "The Fort: the first building is ordered",
+  "steps": [
+   {
+    "click": "#goal",
+    "wait": 7000,
+    "timeout": 20000
+   },
+   {
+    "click": "#tool .go, #tool button.pay, .pay",
+    "wait": 12000,
+    "timeout": 15000
+   }
+  ]
+ },
+ {
+  "id": "fort-stores",
+  "path": "pillars/mythos/fort/",
+  "wait": "#stores",
+  "settle": 22000,
+  "title": "The Fort: Your stores",
+  "steps": [
+   {
+    "click": "#stores",
+    "wait": 5000,
+    "timeout": 20000
+   }
+  ]
+ },
+ {
+  "id": "fort-lord",
+  "path": "pillars/mythos/fort/",
+  "wait": "#stores",
+  "settle": 22000,
+  "title": "The Fort: Lord Joseph, close",
+  "steps": [
+   {
+    "click": "#home",
+    "wait": 9000,
+    "timeout": 20000
+   },
+   {
+    "tap": [
+     0.5,
+     0.5
+    ],
+    "wait": 6000
+   }
+  ]
+ },
+ {
+  "id": "fort-tools",
+  "path": "pillars/mythos/fort/",
+  "wait": "#stores",
+  "settle": 22000,
+  "title": "The Fort: the tools at the side",
+  "steps": [
+   {
+    "click": "#more",
+    "wait": 3000,
+    "timeout": 20000
+   }
+  ]
+ }
+]

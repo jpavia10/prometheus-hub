@@ -28,8 +28,11 @@ export class Eye {
   lod(x, z) { const dx = x - this.at[0], dz = z - this.at[2], d = Math.max(0, hyp(dx, dz) - CHUNK * .6); return dx * this.f[0] + dz * this.f[2] < -CHUNK * .8 ? -1 : d < PLAIN[0] ? 0 : d < PLAIN[1] ? 1 : 2; }
   /* short grass about his feet, finer than the map ever shows: in patches, not on roads or floors, always in the same places */
   grass() {
-    const S = this.S, L = S.land, o = S.B.tuft.list, st = .27, n = Math.ceil(NEARBY / st), cx = Math.floor((this.at[0] + this.f[0] * 3) / st), cz = Math.floor((this.at[2] + this.f[2] * 3) / st), h = (a, b, k) => { const v = Math.sin(a * 127.1 + b * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); };
-    for (let j = cz - n; j <= cz + n; j++) for (let i = cx - n; i <= cx + n; i++) { const a = h(i, j, 1), x = (i + h(i, j, 2)) * st, z = (j + h(i, j, 3)) * st, X = Math.floor(x), Z = Math.floor(z); if (hyp(i - cx, j - cz) > n || a > .14 + .75 * Math.pow(h(X >> 1, Z >> 1, 5), 1.6)) continue; const p = L.plotAt(X, Z), t = p ? p.type[(Z - p.y0) * PLOT + X - p.x0] : 0; if (t && !SOFT.has(NAMES[t - 1]) || S.roadAt(x, z) < 1.8) continue; const g = L.heightAt(x, z); if (g < -.4) continue; o.push(x, g, z, .15 + .15 * h(i, j, 6), a > .97 ? 4 : a > .4 ? 7 : 0, h(i, j, 7), 0, 0); }
+    const S = this.S, L = S.land, o = S.B.tuft.list, st = .27, n = Math.ceil(NEARBY / st), cx = Math.floor((this.at[0] + this.f[0] * 3) / st), cz = Math.floor((this.at[2] + this.f[2] * 3) / st), gk = `${cx >> 1},${cz >> 1}`;
+    if (this._gk === gk && this._ga) { o.add(this._ga, this._gb); return; }
+    const h = (a, b, k) => { const v = Math.sin(a * 127.1 + b * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); }, A = [], B = [];
+    for (let j = cz - n; j <= cz + n; j++) for (let i = cx - n; i <= cx + n; i++) { const a = h(i, j, 1), x = (i + h(i, j, 2)) * st, z = (j + h(i, j, 3)) * st, X = Math.floor(x), Z = Math.floor(z); if (hyp(i - cx, j - cz) > n || a > .14 + .75 * Math.pow(h(X >> 1, Z >> 1, 5), 1.6)) continue; const p = L.plotAt(X, Z), t = p ? p.type[(Z - p.y0) * PLOT + X - p.x0] : 0; if (t && !SOFT.has(NAMES[t - 1]) || S.roadAt(x, z) < 1.8) continue; const g = L.heightAt(x, z); if (g < -.4) continue; A.push(x, g, z, .15 + .15 * h(i, j, 6)); B.push(a > .97 ? 4 : a > .4 ? 7 : 0, h(i, j, 7), 0, 0); }
+    this._gk = gk; this._ga = new Float32Array(A); this._gb = new Float32Array(B); o.add(this._ga, this._gb);
   }
   turned(v, move, turn) { if (!v) return true; const d = Math.abs(((this.yaw - v.yaw + Math.PI) % 6.28319 + 6.28319) % 6.28319 - Math.PI); return d > turn || hyp(this.at[0] - v.x, this.at[2] - v.z) > move; }
   prepare() {

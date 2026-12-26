@@ -1,0 +1,26 @@
+/* The parts of his two pages that say why (homework FD-23): under each store where it came from and where it went, how many beds there are for how many people, and the page of everything that is being built. The words come from
+   account.js and foreman.js; this only lays them out, and keeps the building works true while the page is open. */
+import { fullSay, holds } from "./account.js"; import { crew, crewCount, crewSay, carriers, stateOf, beds, bedsLine, bedsSay, many, say, Cap } from "./foreman.js";
+const big = (n) => Math.abs(Math.round(n)).toLocaleString("en-US");
+/* one store: what a minute brings, beside its name */ export const storeRate = (R, r) => { const v = R.rate[r]; return Math.abs(v) < .05 ? "Nothing coming in" : `About ${v > 0 ? "+" : "−"}${Math.abs(v) < 10 ? Math.abs(v).toFixed(1) : big(v)} a minute`; };
+/* and under it, across the page: whether it is full and what then, and the two or three reasons it has risen or fallen lately */
+export function storeWhy(el, R, r) {
+  const over = R.res[r] - R.cap[r], L = R.books ? R.books.told(r) : [], m = R.books ? R.books.minutes() : 0, full = over > 1 ? `${big(over)} more than your stores hold, so no more is kept. ${holds(R, r)}` : fullSay(R, r); if (!full && !L.length) return [];
+  return [el("div", { class: "why" }, full ? el("p", { class: "full" }, full) : null, L.length ? el("i", {}, m > 1 ? `In the last ${say(m)} minutes` : "In the last minute") : null, ...L.map(([t, n]) => el("span", { class: n > 0 ? "up" : "down" }, el("b", {}, `${n > 0 ? "+" : "−"}${big(n)}`), " " + t)))];
+}
+/* the people and their beds, with a bar that is red beyond the last bed */
+export function bedsRow(el, R) { const b = beds(R), full = b.n > b.all, i = el("i", { role: "img", "aria-label": bedsLine(R) }); i.style.setProperty("--w", Math.round(100 * Math.min(1, b.n / Math.max(1, full ? b.n : b.all))) + "%"); i.style.setProperty("--f", Math.round(100 * Math.min(1, b.all / Math.max(1, full ? b.n : b.all))) + "%"); return el("div", { class: "beds" + (b.out ? " out" : "") }, el("b", {}, bedsLine(R)), i, el("p", {}, bedsSay(R))); }
+export const crewLine = (R) => (R.free ? crewSay(R) : `${crewSay(R)}${R.has && R.has.workshop ? "" : " A workshop brings two more."}`);
+
+/* ---------- everything that is being built ---------- */
+const head = (R) => { const c = carriers(R); return R.free ? crewSay(R) : `${crewCount(R)} ${crew(R).jobs ? crewSay(R) : ""}`.trim() + (c.n ? ` ${Cap(many(c.n, "carrier"))} and ${c.carts === 1 ? "one cart" : `${say(c.carts)} carts`} fetch what is needed.` : ""); };
+/* o: { el, R, order: () => [[id, w]], go: (b) => he wants to see it, first: (id, w) => do this one first, name: (id, w) => what it is called in a list } */
+export function worksPage({ el, R, order, go, first, name }) {
+  const L = order(); if (!L.length) return [el("p", {}, "Nothing is being built."), el("p", {}, crewLine(R))];
+  return [el("p", { class: "crewsay" }, head(R)), el("p", { class: "fine" }, "A workshop brings builders, and a warehouse brings carts."), ...L.map(([id, w], i) => { const s = stateOf(R, id, w), bar = el("i"); bar.style.setProperty("--w", s.pct + "%"); return el("div", { class: "row work", "data-id": id }, el("button", { type: "button", class: "go", onclick: () => go(R.about(id, w)) }, el("b", {}, name(id, w), el("em", {}, s.badge)), bar, el("small", {}, s.line), el("small", { class: "but" }, s.more)), el("button", { type: "button", class: "first", disabled: i === 0, "aria-label": `Do ${name(id, w)} first`, onclick: () => first(id, w) }, i === 0 ? "First" : "Do first")); })];
+}
+/* while the page is open. Returns false when it has to be laid out afresh, because something was finished or begun */
+export function worksLive(root, R, order) {
+  const rows = [...root.querySelectorAll(".row.work[data-id]")], L = order(); if (rows.length !== L.length || rows.some((q, i) => q.dataset.id !== L[i][0])) return false; const put = (e, t) => { if (e && e.textContent !== t) e.textContent = t; }; put(root.querySelector(".crewsay"), head(R));
+  rows.forEach((q, i) => { const s = stateOf(R, L[i][0], L[i][1]), t = q.querySelectorAll("small"); put(q.querySelector("em"), s.badge); put(t[0], s.line); put(t[1], s.more); q.querySelector("i").style.setProperty("--w", s.pct + "%"); }); return true;
+}
