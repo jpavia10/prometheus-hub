@@ -33,7 +33,7 @@ test("a goal is met once, pays once, and is remembered; every goal can be met wi
 });
 test("a raid ends with a count of who fell and what they took, and counts as won when half of them fall", () => {
   const T = Array.from({ length: 14 }, (_, i) => B("house", 2494 + i % 7 * 2, 2495 + (i / 7 | 0) * 2)), r = new Realm(world(T)); for (let i = 0; i < 12; i++) r.man(i < 7 ? "knight" : "bow", 0, 2496 + i * .5, 2499); r.raid.at = 5; let over = null; for (let i = 0; i < 9000 && !over; i++) { r.step(.1); for (const e of r.events.splice(0)) if (e.type === "over") over = e; } assert.ok(over, "the raid never ended"); assert.ok(over.down <= over.n); assert.equal(r.wins, over.won ? 1 : 0); assert.equal(r.siege, null);
-  assert.equal(new Realm(world(T)).lack({ wood: 500 * FINE, stone: 300 * FINE, gold: 10 }), "320 more wood and 160 more stone");
+  assert.equal(new Realm(world(T)).lack({ wood: 500 * FINE, stone: 300 * FINE, gold: 10 }), "320 more wood (you have 1,680 of 2,000) and 160 more stone (you have 1,040 of 1,200)");
 });
 test("ships keep to open water the whole way, wagons turn back at what he built, and nobody jumps", () => {
   const bays = JSON.parse(readFileSync(new URL("../../pillars/mythos/fort/world/index.json", import.meta.url))).landforms.filter((f) => f.kind === "bay"); const T = heights(readFileSync(new URL("../../pillars/mythos/fort/world/terrain.bin.gz", import.meta.url))), H = (x, y) => T[Math.min(1023, y / 5000 * 1024 | 0) * 1024 + Math.min(1023, x / 5000 * 1024 | 0)];
