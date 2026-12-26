@@ -2135,3 +2135,5 @@ Worlds #3 at `9c418a20616433ba864a7837ef7a817b307d7d5b` adds the v2 map without 
 - **2026-12-26 (Neon / fort101)**: The Fort — second-copy save prunes old daily snapshots, retries on quota, and decouples daily copy from primary backup.
 - **2026-12-26 (Neon / fort102)**: The Fort — caravan timers show sub-minute/hour+min/day formatting, return ETA at gates, and planned load while loading.
 - fort103 (Sebastian): #card:has([data-sure]) z-index 8 so paint/ring confirm sits above build tray (was z3, tray later in DOM, --tray unset); test mythos-fort-confirm-layer. Neon fort94-102 merged with it.
+- **2026-12-26 (Neon / fort104)**: The Fort — Stores panel promotes Rules and town habit toggles above wares and How it works.
+- **2026-12-26 (Neon / fort105)**: The Fort — watermill placement requires adjacent river, pond or moat and explains dry ground.
