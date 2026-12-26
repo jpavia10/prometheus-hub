@@ -1,8 +1,8 @@
 {
- "built": "2026-12-26T04:55:56Z",
- "checked": "2026-12-26T04:55:56Z",
+ "built": "2026-12-26T11:29:14Z",
+ "checked": "2026-12-26T11:29:14Z",
  "version": 2,
- "today": "2026-12-25",
+ "today": "2026-12-26",
  "sources": {
   "queues": {
    "read": 41,
@@ -25,7 +25,7 @@
  "totals": {
   "todo": 41,
   "late": 20,
-  "due7": 16,
+  "due7": 17,
   "delivered": 3,
   "queued": 17,
   "withdrawn": 174,
@@ -35,7 +35,7 @@
   "Gemini": {
    "todo": 15,
    "late": 6,
-   "due7": 8,
+   "due7": 9,
    "delivered": 0,
    "queued": 9,
    "done7": 2,
