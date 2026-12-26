@@ -16,10 +16,47 @@ export function places({ town, lord, others = [], camp }) {
   for (const o of others) L.push({ id: o.id, name: o.name, at: o.at, ...(o.bare ? { bare: true } : {}) }); if (camp) L.push({ id: "camp", name: camp.calm ? "The camp, at peace" : "The raiders' camp", at: camp.at, foe: !camp.calm }); return L;
 }
 
+/* de-overlap map labels in normalized [0,1] map coordinates so nearby towns, lord, and raiders' camp never collide */
+export function layoutLabels(list, yaw, k, side = 5000) {
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const H = .052, GAP = .012;
+  const boxOf = (u, v, s, name) => {
+    const w = Math.min(.38, .036 + String(name || "").length * .0145);
+    return s === "l" ? [u - w - GAP, v - H / 2, u - GAP, v + H / 2] : [u + GAP, v - H / 2, u + GAP + w, v + H / 2];
+  };
+  const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  const placed = [];
+  return list.map((p) => {
+    const [u0, v0] = onMap(...p.at, yaw, k, side);
+    let s = u0 > .62 ? "l" : "r", v = clamp(v0, .05, .95);
+    const fits = (sideTry, vTry) => {
+      const b = boxOf(u0, vTry, sideTry, p.name);
+      return b[0] >= .01 && b[2] <= .99 && !placed.some((q) => hit(b, q));
+    };
+    if (!fits(s, v)) {
+      const alt = s === "l" ? "r" : "l";
+      if (fits(alt, v)) {
+        s = alt;
+      } else {
+        let found = false;
+        for (let step = 1; step <= 8 && !found; step++) {
+          for (const dir of [-1, 1]) {
+            const vt = clamp(v0 + dir * step * (H + .008), .05, .95);
+            if (fits(s, vt)) { v = vt; found = true; break; }
+            if (fits(alt, vt)) { s = alt; v = vt; found = true; break; }
+          }
+        }
+      }
+    }
+    placed.push(boxOf(u0, v, s, p.name));
+    return { p, u: u0, v, side: s };
+  });
+}
+
 /* the sheet's contents. draw(canvas) paints the land into it; yaw and k as in onMap; go(x, y, near) flies there */
 export function mapNodes({ el, list, draw, yaw, k, go, lost }) {
   const c = el("canvas", { width: 720, height: 720, "aria-label": "Map of the land. Tap to go there." }), home = list[0].at; draw(c);
-  const box = el("div", { class: "bigmap" }, c, ...list.map((p) => { const [u, v] = onMap(...p.at, yaw, k), side = u > .62 ? "l" : "r"; return el("span", { class: `${side}${p.own ? " own" : ""}${p.foe ? " foe" : ""}${p.bare ? " bare" : ""}`, "aria-hidden": "true", style: `left:${(u * 100).toFixed(1)}%;top:${(v * 100).toFixed(1)}%` }, p.name); }));
+  const box = el("div", { class: "bigmap" }, c, ...layoutLabels(list, yaw, k).map(({ p, u, v, side }) => el("span", { class: `${side}${p.own ? " own" : ""}${p.foe ? " foe" : ""}${p.bare ? " bare" : ""}`, "aria-hidden": "true", style: `left:${(u * 100).toFixed(1)}%;top:${(v * 100).toFixed(1)}%` }, p.name)));
   c.onclick = (e) => { const r = c.getBoundingClientRect(); go(...offMap((e.clientX - r.left) / (r.width || 1), (e.clientY - r.top) / (r.height || 1), yaw, k)); };
   return [box, el("p", {}, lost ? "The white frame is what you were looking at. Tap anywhere to go there." : "The white frame is what you see now. Tap anywhere to go there."), el("div", { class: "goes" }, ...list.filter((p) => !p.bare).map((p) => el("button", { type: "button", "data-go": p.id, onclick: () => go(...p.at, true) }, el("b", {}, p.name), el("small", {}, p.own ? "The middle of it" : lies(home, p.at, yaw)))))];
 }

@@ -2125,3 +2125,13 @@ Retained Athenaeum's native store, provenance and append-only editor. Added read
 ### 16 December 2026 · Astra · Theatre and fictional sky
 
 Worlds #3 at `9c418a20616433ba864a7837ef7a817b307d7d5b` adds the v2 map without changing any image. The held #127 fixture exercises R33's real stage in a disposable profile. The Mythos app, vault and owner release gates stay separate.
+- **2026-12-26 (Neon / fort94)**: The Fort — ring/shape confirm count matches actual buildable tiles and blocks.
+- **2026-12-26 (Neon / fort95)**: The Fort — menu search updates list aria-label and labels hits with their true group.
+- **2026-12-26 (Neon / fort96)**: The Fort — big map labels de-overlap nearby towns, lord, and raiders' camp.
+- **2026-12-26 (Neon / fort97)**: The Fort — build queue shows ETA on queued sites and keeps current goal visible.
+- **2026-12-26 (Neon / fort98)**: The Fort — goal and works pills stay visible below warning strip during raids.
+- **2026-12-26 (Neon / fort99)**: The Fort — toast expiry raised to 5.5s (5s floor) with explicit Dismiss button on linked toasts.
+- **2026-12-26 (Neon / fort100)**: The Fort — Tour this town label and showTown title reflect current browser town name.
+- **2026-12-26 (Neon / fort101)**: The Fort — second-copy save prunes old daily snapshots, retries on quota, and decouples daily copy from primary backup.
+- **2026-12-26 (Neon / fort102)**: The Fort — caravan timers show sub-minute/hour+min/day formatting, return ETA at gates, and planned load while loading.
+- fort103 (Sebastian): #card:has([data-sure]) z-index 8 so paint/ring confirm sits above build tray (was z3, tray later in DOM, --tray unset); test mythos-fort-confirm-layer. Neon fort94-102 merged with it.

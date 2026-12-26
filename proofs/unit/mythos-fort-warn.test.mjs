@@ -80,3 +80,21 @@ test("the badge, the line under the stores and the page say the same thing, and 
 test("beds are counted, and it says who sleeps where and what to build", () => {
   const P = (n, out) => Array.from({ length: n }, (_, i) => ({ h: i < out ? null : "x" })), R = (beds, n, out) => ({ beds, people: { L: P(n, out) } }); assert.equal(F.bedsLine(R(20, 14, 0)), "Beds 14 of 20"); assert.equal(F.bedsSay(R(20, 14, 0)), "Everyone has a bed at home, and there is room for six more."); assert.equal(F.bedsSay(R(20, 20, 6)), "Six sleep in the settlers' camp. Two more houses give them a roof."); assert.equal(F.bedsLine(R(20, 26, 12)), "20 beds for 26 people"); assert.equal(F.bedsSay(R(20, 26, 12)), "Six sleep in the settlers' camp, and six have to lie down by the fire. Four more houses give them a roof."); assert.equal(F.bedsSay(R(9, 9, 1)), "One sleeps in the settlers' camp. One more house gives them a roof.");
 });
+
+test("fort98: goal and works pills stay visible below #warn via #pills top offset during raids/warnings instead of display:none", async () => {
+  const fs = await import("node:fs");
+  const css = fs.readFileSync("pillars/mythos/fort/fort.css", "utf8");
+  assert.doesNotMatch(css, /body\[data-warn\]\s*:is\(#goal,#works\)/);
+  assert.match(css, /body\[data-warn\]\s*#pills\{top:var\(--warned/);
+  assert.match(css, /body\[data-warn=fire\]\s*#alarm\{display:none\}/);
+});
+
+test("fort99: toasts default to 5.5s (5s floor) and linked toasts include an explicit Dismiss button that does not trigger the link", async () => {
+  const fs = await import("node:fs");
+  const src = fs.readFileSync("pillars/mythos/fort/js/warn.js", "utf8");
+  assert.match(src, /say\(t, ms = 5500, label, fn, keep\)/);
+  assert.match(src, /showMs = this\.test \? ms : Math\.max\(ms, 5000\)/);
+  assert.match(src, /"aria-label": "Dismiss"/);
+  assert.match(src, /ev\.stopPropagation\(\); dismiss\(\);/);
+  assert.match(src, /!ev\.target\.closest\("button"\)\) dismiss\(\)/);
+});
