@@ -1,3 +1,7 @@
+## [2026-12-25] Sebastian · The Fort: a bulk trade asks first (fort76)
+
+At the guests' table (`pillars/mythos/fort/js/bazaar.js`) the "All" button dealt instantly — a whole stock (e.g. 1,000 wood for 85 gold) changed hands on one tap, with no way back. Now a deal past the small lot of 5, or 50 gold and up, asks first on the same sheet: "Buy 1,000 wood for 85 gold?" with "Buy them" / "Not now". Backing out returns to the table and changes nothing; small lots under 50 gold still deal at once. Prices, saves and the world are untouched. Collision note: based on main 0ebaf35 (fort75); open PRs checked before pushing — only #245 (FD-23, fort75) and #137 (Astra) were open, neither touches market confirmation; #245 was not touched, but whichever merges second may need the fort stamp number bumped again. On branch `muse/fort-market-confirm` for review; not merged.
+
 ## [2026-12-25] Sebastian · The Fort: restart town (fort75)
 
 Joseph asked for a way to start fresh. The save panel gains "Start fresh / Restart town…" with a two-step confirmation: backup offered first, plain warning, then the current fort is set aside (so "Bring back the earlier fort" undoes it), a fresh save removes his shared-world pieces locally, stores/soldiers/people are cleared, and the page reloads on empty land. Sync on: the fresh start is pushed to the other device (or syncs on next open). Only the fort's own keys are touched; other towns and the shared world are unchanged until a removal is sent and folded in like any change. On branch `muse/fort-restart` for review; not merged.
