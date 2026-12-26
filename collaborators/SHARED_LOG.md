@@ -1,3 +1,42 @@
+## 2026-12-26 — Gemini Neon: fix raid plunder float leak and harden resource display rounding (fort88)
+- **Branch**: `neon/fort-88-float-rounding` (stacked on `fort87`, not merged to `main`).
+- **Root cause (`read`)**: `realm.js:358` computed `Math.min(this.res[r], Math.floor(...))`, which returned raw unrounded floats (e.g. `0.1253085118228099` gold) whenever `this.res[r]` was a fractional value below the plunder cap; `army.js:160` then interpolated raw `${n} ${r}` into the `Raiders took ...` toast.
+- **Fix**: Wrapped `plunder()` amount in `Math.floor(...)` in `realm.js:358`, routed `robbed` toast through `words(e.took)` with `Math.floor(n) > 0` filtering in `army.js`, and hardened `tribute`, `welcome`, and `raidReportSheet` display sites.
+- **Scope**: Zero changes to economy numbers, save keys, or `world.json`.
+
+## 2026-12-26 — Gemini Neon: confirm bulk shape-builds and multi-tile paint/field strokes before charging (fort87)
+- **Branch**: `neon/fort-87-bulk-build-confirm` (stacked on `fort86`, not merged to `main`).
+- **Before (`read`)**: `main.js:187` (`layShape`) charged ring/line/square shapes immediately on pointerup with no confirmation; `main.js:190` (`strokeTo`) called `step()` per tile mid-drag for paint/fields with no total confirmation.
+- **Fix**: Added `confirmBulkBuild(up, tileList, sayLabel)` and `commitBulk()` in `main.js`. Freehand build strokes (`strokeTo`) now preview tiles live without charging mid-drag, and both shape-builds (`layShape`) and multi-tile paint/field strokes show a confirmation card naming tile count and total resource cost before charging (Cancel clears ghost and charges 0; single-tile and free builds stay instant; Remove `brushAsk` untouched).
+- **Scope**: Zero changes to economy numbers, save keys, or `world.json`.
+
+## 2026-12-26 — Gemini Neon: confirm Send home (soldier dismissal) with count, refund, and toast (fort86)
+- **Branch**: `neon/fort-86-dismiss-confirm` (stacked on `fort85`, not merged to `main`).
+- **Before (`read`)**: `army.js:131` called `R.dismiss(...)` on a single tap with no confirmation dialog and no toast, vanishing selected soldiers (e.g., 4 spearmen) silently.
+- **Fix**: Added exported `dismissSummary(R, ids)` and `Command.confirmDismiss(ids)` in `army.js` showing exact soldier count/types and honest 25% refund (or nothing when free), with Cancel leaving all soldiers intact and confirm toasting the result; disabled when only heroes/Lord Joseph are selected.
+- **Scope**: Zero changes to economy numbers, refund rate (still 25%), save keys, or `world.json`.
+
+## 2026-12-26 — Gemini Neon: idle-soldier raid interception & default perimeter patrol (fort85)
+- **Branch**: `neon/fort-85-raid-intercept` (stacked on `fort84`, not merged to `main`).
+- **Root cause (`read`)**: `realm.js:64` sets knight `sight: 6` (5–7 across player units), `realm.js:328` scanned only `Math.max(k.sight, reach)` even during active raids, `realm.js:331` leashed defenders back at `k.sight * 1.6` (~9.6 tiles), and `realm.js:288` left newly trained soldiers idle at the door with no `m.beat` patrol.
+- **Fix**: Town-wide raid interception in `realm.js` (`foeOf(m, 999, true)` when `this.siege` is active, no `k.sight * 1.6` leash on `e.raid`), default `perimeter(m)` patrol on `drill()` when no rally flag is set, and a no-patrol prompt + one-tap `Patrol edge` button in `army.js`.
+- **Scope**: Zero changes to economy numbers, combat stats, save keys, or `world.json`.
+
+## [2026-12-26] Neon · The Fort: rendering and visibility fixes (fort84)
+
+Stacked on `fort83`: (1) prevented town-visit/Walk main-thread stalls via `lackAt` chunk-rebuild dedupe, non-blocking `tryBatch()` in `gather()`, `!this.late()` guards on `streets()`/`beats()`, and quantized tile caching on Walk-mode `Eye.grass()`; (2) skipped snow coating on ghosts and deepened ghost tint/mix on snow in `OBJ_FRAG`/`TREE_FRAG` (summer unchanged); (3) lifted midnight moonlight/sky/bounce/fog/exposure marks in `sky.js` (daytime unchanged); (4) added 6-sample mountain ray-clearance pitch lift in `Scene.view()` so minimap jumps never clip inside ridges.
+
+## [2026-12-26] Neon · The Fort: post-raid report (fort83)
+
+Added a post-raid report (`realm.js`, `warn.js`, `army.js`, `main.js`) with zero economy, combat-balance, or save-key changes: tracks fallen player soldiers (`siege.lost`), robbed buildings with itemized losses (`siege.hit`), and entry point (`siege.from`); stores `R.lastRaid` in memory; preserves `act` in `Watch.ends()` so the raid-over `#warn` strip and `#toast` offer a "Report" button, alongside a "Last raid" button in the Army panel with "Show me" jumps.
+
+## [2026-12-26] Neon · The Fort: PR #245 (FD-23) integrated onto main (fort82)
+
+Integrated PR #245 (`duet/fort-fd-23`) cleanly onto `main` (`6f37110`, `fort81`), preserving every `fort76–fort81` playtest fix (bazaar bulk-trade confirm, build-refusal resource counts, topmost tappable `#toast`, remove confirmation + brush-ask, empty-army training hall check, and `fort81`'s `carry.js`/`C.keep`/`VIEW` fresh-restart anti-resurrection fix).
+- **Deduplicated new-town/restart into ONE control**: kept Duet's `js/anew.js` in the Save panel (mandatory full-town backup download, 6-slot set-aside shelf + `BEFORE` hash check, IndexedDB overwrite + `rev` bump), dropped Sebastian's duplicate `restartSheet()` UI and Duet's duplicate `townSheet()` button, and carried `fort81`'s `C.keep = () => {}`, `await cloud.push()`, and `VIEW`/`fort-view` reset into `cleared()`/`newTown()`.
+- **Toast + warn alignment**: kept `#toast` at `z-index: 8` with `pointer-events: auto`, tap-to-dismiss, `keep` flag passthrough for build refusals while placing a building, and `#goal`/`#works`/`#alarm`/`#storm` avoidance in `Voice.perch()`.
+- **Stamp & SW**: bumped `DEPLOY_STAMP.txt` and `sw.js` `CACHE` to `fort82` (all 8 new FD-23 modules precached).
+
 ## [2026-12-26] Sebastian · The Fort: restarting truly starts fresh (fort81)
 
 FM-8 found restart erased the pieces but kept the old stores, goal and soldiers. Cause: `carry.take()` removed the realm save, then waited on the IndexedDB vault write while the game's auto-save (every 10 seconds) wrote the old realm back. The realm is now written/removed as the last step of `take()`, after the vault write, which also closes the same race for undo and import; the restart handler disables auto-save before erasing and clears the view prefs, so season and hour reset too. Confirm copy now names the goal resetting. Undo ("Bring back the earlier fort") restores pieces and realm together, as before. Joseph authorized edit/test/push 2026-12-26.
@@ -25,6 +64,18 @@ At the guests' table (`pillars/mythos/fort/js/bazaar.js`) the "All" button dealt
 ## [2026-12-25] Sebastian · The Fort: restart town (fort75)
 
 Joseph asked for a way to start fresh. The save panel gains "Start fresh / Restart town…" with a two-step confirmation: backup offered first, plain warning, then the current fort is set aside (so "Bring back the earlier fort" undoes it), a fresh save removes his shared-world pieces locally, stores/soldiers/people are cleared, and the page reloads on empty land. Sync on: the fresh start is pushed to the other device (or syncs on next open). Only the fort's own keys are touched; other towns and the shared world are unchanged until a removal is sent and folded in like any change. On branch `muse/fort-restart` for review; not merged.
+
+## [2026-12-25] Duet · The Fort: played as he plays it (fort75)
+
+FD-23, with Muse's `FM-5_findings.json` (22 old findings, 15 new ones), each tried first; Joseph's four came first.
+- **His four.** 1. The raid warning: `js/warn.js`, a strip under the stores, never behind the goal, with "See it" and a close button; other news stands in a line and waits its turn. 2. A new town: `js/anew.js` and the page about his fort. It says what goes, gives him the file first, sets the old town aside in the browser (the last six are kept) and only then clears the land. If it can be kept nowhere, nothing is changed. A town can have a name (26 letters). The backup file holds everything now, people and book too. 3. The hour: `js/hours.js`. A chosen hour goes on from there in the game's own time, "Stands still" is a choice of its own, and the slider shows the hour on the land. 4. The build menu: `js/menu.js`, thirteen groups of at most thirteen, a search that knows other words ("bla", "beer", "sleep"), a name under every price and what is still missing with about how long it takes.
+- **The rest.** `js/map.js`: the big map with names, distances and a tap that goes there, and `#way`, the button that points home. Walls, roads and fields show count and price while they are drawn (`menu.tell` with `sum` and `undo`). `js/account.js` and `foreman.js`: why the stores move, how many beds there are, why the builders wait. The shown spot for a new building is in his town and beside something (`openGround`). After a goal's building is placed he is back to looking at his town. "Beat a raid" waits aside until one is less than four minutes off (`later` in the save).
+- **Faces.** The cards of the townspeople, their kin, Lord Joseph and the guests show the person themself, painted from the figure in the game and seen as one looks at a person (`bust` in `js/army.js`, `studio(…, low)`). No new faces.
+- **Light.** A storm takes away less at night, when there is little left to take (`js/storm.js`): the same town at midnight in a full storm is a quarter lighter.
+- **Green and gold**: the banner in the settlers' camp and the fourth tent were red.
+- **To photograph it**: `tools/fort/look.html?do=<scene>` puts the real page into a state (a raid, the menu, the map, a card) on a town of `weeks.mjs`; the lists for the visual review are `tools/fort/looks23a.json` to `looks23d.json`.
+- **Tests**: `mythos-fort-menu`, `-warn`, `-anew` and `-map.test.mjs` (new), one more in `-realm`, and three steps of FORT-1 (`menu`, `warn`, `own`).
+- **Left alone, on purpose**: the start is as rich as it was (Joseph has not asked for less); his soldiers still wear crimson and get green and gold with the great battle (FD-26).
 
 ## [2026-12-25] Duet · The Fort: seven more old buildings, built again for the year 1300 (fort74)
 

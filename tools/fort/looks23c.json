@@ -1,0 +1,42 @@
+[
+ {
+  "id": "fort-ghost",
+  "path": "tools/fort/look.html?do=ghost&piece=barracks",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-ghost",
+  "steps": []
+ },
+ {
+  "id": "fort-lord",
+  "path": "tools/fort/look.html?do=lord",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-lord",
+  "steps": []
+ },
+ {
+  "id": "fort-villager",
+  "path": "tools/fort/look.html?do=villager",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-villager",
+  "steps": []
+ },
+ {
+  "id": "fort-find",
+  "path": "tools/fort/look.html?do=find&word=bla",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-find",
+  "steps": []
+ },
+ {
+  "id": "fort-lost",
+  "path": "tools/fort/look.html?do=lost",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-lost",
+  "steps": []
+ }
+]
