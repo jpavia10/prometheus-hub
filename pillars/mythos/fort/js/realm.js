@@ -89,6 +89,7 @@ export const GOALS = [
   { id: "wood", say: "Build a lumber camp", ok: (h) => h.lumber, gift: c(50) },
   { id: "homes", say: "Build three homes", n: 3, count: (h) => (h.house || 0) + (h.cottage || 0) + (h.townhouse || 0) + (h.roundhouse || 0) + (h.manor || 0), gift: c(35, 25) },
   { id: "fields", say: "Sow eight fields", n: 8, count: (h) => (h.farm || 0) + (h.orchard || 0) + (h.pasture || 0), gift: c(0, 0, 70) },
+  { id: "granary", say: "Build a granary", ok: (h) => h.granary, gift: c(40, 20, 60) },
   { id: "stone", say: "Lay eight tiles of quarry", n: 8, count: (h) => h.quarry || 0, gift: c(0, 70) },
   { id: "barracks", say: "Build a barracks", ok: (h) => h.barracks, gift: c(0, 0, 35, 20, 35) },
   { id: "four", say: "Train four soldiers", n: 4, count: (h, R) => R.mine().length, gift: c(35, 35, 35) },

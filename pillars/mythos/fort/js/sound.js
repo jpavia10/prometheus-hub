@@ -48,7 +48,24 @@ export class Sound {
     else if (kind === "loose") this.hit(t, { f: 1500 * r, q: 1.1, len: .09, v: .10 * near, low: 210 * r, lowTo: 120, lowLen: .07, lowV: .12 * near });
     else if (kind === "knock") this.hit(t, { f: 1150 * r, q: 2.8, len: .045, v: .13 * near, low: 310 * r, lowTo: 190, lowLen: .06, lowV: .10 * near }); else if (kind === "anvil") for (const [d, f, v] of [[0, 2350, .16], [.004, 3560, .10], [.34, 2350, .09], [.344, 3560, .05]]) this.hit(t + d, { f: f * r, q: 26, len: .5, v: v * near, low: 1180 * r, lowTo: 1170, lowLen: .28, lowV: .035 * near * (d < .1 ? 1 : .5) }); else if (kind === "set") this.hit(t, { f: 1500 * r, q: 1.5, len: .06, v: .12 * near, low: 130 * r, lowTo: 62, lowLen: .1, lowV: .16 * near });
     else if (kind === "gate") this.hit(t, { f: 520 * r, q: 1.4, len: .14, v: .30 * near, low: 88 * r, lowTo: 48, lowLen: .2, lowV: .4 * near });
+    else if (kind === "fall") this.hit(t, { f: 340 * r, q: 1.0, len: .16, v: .22 * near, type: "lowpass", low: 112 * r, lowTo: 46, lowLen: .22, lowV: .28 * near });
     else if (kind === "drum") for (const [d, v] of [[0, 1], [.16, .7], [.32, 1]]) this.hit(t + d, { f: 320, q: .8, len: .08, v: .12 * v, type: "lowpass", low: 118, lowTo: 64, lowLen: .2, lowV: .32 * v });
     else if (kind === "horn") for (const [d, f, len] of [[0, 174.6, .55], [.6, 233.1, 1.25]]) { /* a long low call: two reeds a hair apart, opening as he blows */ const F = A.createBiquadFilter(), g = A.createGain(); F.type = "lowpass"; F.Q.value = 1.4; F.frequency.setValueAtTime(260, t + d); F.frequency.linearRampToValueAtTime(1250, t + d + .22); F.frequency.linearRampToValueAtTime(520, t + d + len); g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.17, t + d + .09); g.gain.setValueAtTime(.17, t + d + len * .6); g.gain.exponentialRampToValueAtTime(.0008, t + d + len); for (const q of [.997, 1.004]) { const o = A.createOscillator(); o.type = "sawtooth"; o.frequency.setValueAtTime(f * q * .97, t + d); o.frequency.linearRampToValueAtTime(f * q, t + d + .08); o.connect(F); o.start(t + d); o.stop(t + d + len + .05); } F.connect(g); g.connect(this.out); }
+  }
+  /* FM-3 UI & world cues: toast, caravan, season, plus build/raid/casualty aliases. Never autoplays pre-tap or while muted. */
+  cue(kind) {
+    if (!this.on || !this.ac || this.ac.state !== "running") return false;
+    if (kind === "build") { this.build("wood", 1); return true; }
+    if (kind === "raid") { this.war("horn", 1); return true; }
+    if (kind === "casualty") { this.war("fall", 1); return true; }
+    const A = this.ac, t = A.currentTime + .005;
+    this.cued = this.cued || {};
+    if (t < (this.cued[kind] || 0)) return false;
+    this.cued[kind] = t + .25;
+    const tone = (f, d, len, v, type = "triangle") => { const o = A.createOscillator(), g = A.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(v, t + d + .008); g.gain.exponentialRampToValueAtTime(.0008, t + d + len); o.connect(g); g.connect(this.out); o.start(t + d); o.stop(t + d + len + .02); };
+    if (kind === "toast") { tone(523.25, 0, .09, .08); tone(659.25, .045, .11, .06); return true; }
+    if (kind === "caravan") { tone(587.33, 0, .18, .10); tone(783.99, .14, .26, .11); return true; }
+    if (kind === "season") { tone(392, 0, .45, .08, "sine"); tone(493.88, .14, .45, .07, "sine"); tone(587.33, .28, .55, .07, "sine"); return true; }
+    return false;
   }
 }

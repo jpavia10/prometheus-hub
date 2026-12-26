@@ -2,7 +2,29 @@
    account.js and foreman.js; this only lays them out, and keeps the building works true while the page is open. */
 import { fullSay, holds } from "./account.js"; import { crew, crewCount, crewSay, carriers, stateOf, beds, bedsLine, bedsSay, many, say, Cap } from "./foreman.js";
 const big = (n) => Math.abs(Math.round(n)).toLocaleString("en-US");
-/* one store: what a minute brings, beside its name */ export const storeRate = (R, r) => { const v = R.rate[r]; return Math.abs(v) < .05 ? "Nothing coming in" : `About ${v > 0 ? "+" : "−"}${Math.abs(v) < 10 ? Math.abs(v).toFixed(1) : big(v)} a minute`; };
+/* one store: what a minute brings, beside its name */ export const storeRate = (R, r) => { const v = (R.rate && R.rate[r]) || 0; return Math.abs(v) < .05 ? "Nothing coming in" : `About ${v > 0 ? "+" : "−"}${Math.abs(v) < 10 ? Math.abs(v).toFixed(1) : big(v)} a minute`; };
+const DISH_NAME = { fruit: "apples", bread: "bread" };
+/* full single-resource breakdown for hover tooltip and phone tap popover: cap, kinds, rate/min, last-5m */
+export function storeBreakdown(R, r) {
+  const res = R.res || {}, cap = R.cap || {}, n = Math.floor(res[r] || 0), c = Math.floor(cap[r] || 0);
+  const title = r[0].toUpperCase() + r.slice(1);
+  const state = c > 0 && n >= c ? " (full)" : c > 0 && n >= c * 0.8 ? " (near cap)" : "";
+  const summary = `${n.toLocaleString("en-US")} of ${c.toLocaleString("en-US")} ${r}${state}`;
+  let kinds = "";
+  if (r === "wood") {
+    const fw = Math.floor(res.firewood || 0), fwCap = Math.floor(cap.firewood || 0);
+    kinds = `${Math.floor(res.logs || 0).toLocaleString("en-US")} timber, ${Math.floor(res.beams || 0).toLocaleString("en-US")} beams, ${Math.floor(res.planks || 0).toLocaleString("en-US")} planks, ${fw.toLocaleString("en-US")} firewood${fwCap ? ` (of ${fwCap.toLocaleString("en-US")})` : ""}`;
+  } else if (r === "food") {
+    if (R.pantry) R.pantry();
+    const L = Object.entries(R.larder || {}).filter(([, v]) => v >= 1).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${Math.floor(v).toLocaleString("en-US")} ${DISH_NAME[k] || k}`);
+    kinds = L.length ? L.join(", ") : "No food in the larder";
+  }
+  const rate = storeRate(R, r);
+  const L = R.books ? R.books.told(r) : [], m = R.books ? R.books.minutes() : 0;
+  const recent = L.length ? `Last ${m > 1 ? `${m}m` : "1m"}: ${L.map(([t, v]) => `${v > 0 ? "+" : "−"}${big(v)} ${t}`).join(", ")}` : "Last 5m: no change yet";
+  const lines = [summary, ...(kinds ? [kinds] : []), rate, recent];
+  return { title, summary, kinds, rate, recent, lines, text: lines.join("\n") };
+}
 /* and under it, across the page: whether it is full and what then, and the two or three reasons it has risen or fallen lately */
 export function storeWhy(el, R, r) {
   const over = R.res[r] - R.cap[r], L = R.books ? R.books.told(r) : [], m = R.books ? R.books.minutes() : 0, full = over > 1 ? `${big(over)} more than your stores hold, so no more is kept. ${holds(R, r)}` : fullSay(R, r); if (!full && !L.length) return [];
@@ -15,7 +37,7 @@ export const crewLine = (R) => (R.free ? crewSay(R) : `${crewSay(R)}${R.has && R
 /* ---------- everything that is being built ---------- */
 const head = (R) => { const c = carriers(R); return R.free ? crewSay(R) : `${crewCount(R)} ${crew(R).jobs ? crewSay(R) : ""}`.trim() + (c.n ? ` ${Cap(many(c.n, "carrier"))} and ${c.carts === 1 ? "one cart" : `${say(c.carts)} carts`} fetch what is needed.` : ""); };
 /* o: { el, R, order: () => [[id, w]], go: (b) => he wants to see it, first: (id, w) => do this one first, name: (id, w) => what it is called in a list } */
-const goalText = (R) => { const g = !R.free && R.goal && R.goal(); return g ? `Current goal: ${g.t}${g.why ? ` — ${g.why}` : ""}` : ""; };
+export const goalText = (R) => { const g = !R.free && R.goal && R.goal(); const label = g && (g.say || g.t); if (!label) return ""; const prog = g.n ? ` · ${g.now || 0} of ${g.n}` : ""; return `Current goal: ${label}${prog}${g.why ? ` — ${g.why}` : ""}`; };
 export function worksPage({ el, R, order, go, first, name }) {
   const L = order(), g = goalText(R), goalNode = g ? [el("p", { class: "goalsay" }, g)] : [];
   if (!L.length) return [...goalNode, el("p", {}, "Nothing is being built."), el("p", {}, crewLine(R))];
