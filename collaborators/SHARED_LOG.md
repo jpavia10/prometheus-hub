@@ -1,3 +1,27 @@
+## 2026-12-26 — Sebastian (Muse): Start a new town button dead in fort88 play, fixed (fort92)
+- **Branch**: `muse/fort89-92-neon-plus-restart` (Neon fort89-91 patches 08-10 + this fix, merged by Sebastian at Joseph's order).
+- **Root cause (`played` + `read`)**: FM-8 clicked "Start a new town" 4x in fort88, nothing happened. `panel()` runs on every town commit (`mine.onChange(panel)`, main.js) and rebuilt the open save sheet (`saveSheet()`), replacing the button node between pointerdown and pointerup so the click never fired.
+- **Fix**: `panel()` no longer rebuilds the open save sheet (refreshes on open/own actions); `newTown()` wrapped so any failure toasts instead of silence. Test: `proofs/unit/mythos-fort-restart-button.test.mjs`.
+- **Scope**: Zero changes to economy numbers, save keys, or `world.json`. Anti-resurrection/backup/set-aside/undo unchanged.
+
+## 2026-12-26 — Gemini Neon: render seasonal terrain palette on minimap and land map (fort91)
+- **Branch**: `neon/fort-91-seasonal-minimap` (stacked on `fort90`, not merged to `main`).
+- **Root cause (`read`)**: `main.js:383` (`landPic`) hardcoded summer green terrain once at boot and never re-rendered `miniBase` or `bigBase` when `S.seasonTo` changed, so winter play showed a green summer minimap (FM-7).
+- **Fix**: Added pure `seasonTint(r, e, b, h, f, season)` in `map.js` for winter snow, autumn foliage, and spring green; wired `landPic(N, season)` in `main.js` and refreshed `miniBase` / cleared `bigBase` automatically in `miniView()` whenever `S.seasonTo` changes.
+- **Scope**: Zero changes to economy numbers, save keys, or `world.json`.
+
+## 2026-12-26 — Gemini Neon: separate home beds from camp spots in Stores bedsLine (fort90)
+- **Branch**: `neon/fort-90-beds-honesty` (stacked on `fort89`, not merged to `main`).
+- **Root cause (`read`)**: `foreman.js:73` (`bedsLine`) counted `R.beds` (which includes `CAMP = 6`) and displayed `"Beds 9 of 9"` even when `b.out === 6` people had no home (`!p.h`), contradicting People's `"Home: 6 people go short"` (FM-7).
+- **Fix**: Updated `bedsLine(R)` in `foreman.js` so when `b.out > 0` and `b.n <= b.all`, it displays home beds vs total people and explicitly notes how many are in camp (e.g., `"3 home beds for 9 people (6 in camp)"`), while preserving existing housed and over-capacity formats.
+- **Scope**: Zero changes to economy numbers, save keys, or `world.json`.
+
+## 2026-12-26 — Gemini Neon: alert on soldier casualties and army wipe with See it jump (fort89)
+- **Branch**: `neon/fort-89-casualty-alerts` (stacked on `fort88`, not merged to `main`).
+- **Root cause (`read`)**: `army.js:192` handled `e.type === "died" && !e.m.side` only by playing `"fall"` and refreshing chips — zero toast, zero camera jump, and zero army-wipe alert when soldiers died at the raider camp or defending town (FM-7 P0).
+- **Fix**: Added exported `casualtyNotice(R, m)` in `army.js` naming the fallen soldier/unit and remaining army count (`severe: true` when 0 remain), wired `heard(e)` to toast with `"See it"` panning to `(m.x, m.y)` and record `R.lastLoss`, and added a `"Last casualty"` jump button in the empty Army panel.
+- **Scope**: Zero changes to economy numbers, save keys, or `world.json`.
+
 ## 2026-12-26 — Gemini Neon: fix raid plunder float leak and harden resource display rounding (fort88)
 - **Branch**: `neon/fort-88-float-rounding` (stacked on `fort87`, not merged to `main`).
 - **Root cause (`read`)**: `realm.js:358` computed `Math.min(this.res[r], Math.floor(...))`, which returned raw unrounded floats (e.g. `0.1253085118228099` gold) whenever `this.res[r]` was a fractional value below the plunder cap; `army.js:160` then interpolated raw `${n} ${r}` into the `Raiders took ...` toast.

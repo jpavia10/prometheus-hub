@@ -30,3 +30,16 @@ export function wayHome({ box, cam, project, w, h, pad = [150, 62, 170] }) {
   if (!box) return null; const at = [Math.max(box[0], Math.min(box[2] + 1, cam[0])), Math.max(box[1], Math.min(box[3] + 1, cam[1]))], p = project(...at), m = 14; if (p[0] > m && p[0] < w - m && p[1] > m && p[1] < h - m) return null;
   const cx = w / 2, cy = (pad[0] + h - pad[2]) / 2, dx = p[0] - cx, dy = p[1] - cy, d = Math.hypot(dx, dy) || 1, kx = (w / 2 - pad[1]) / Math.abs(dx || 1e-6), ky = (h - pad[0] - pad[2]) / 2 / Math.abs(dy || 1e-6), q = Math.min(kx, ky, 1); return { x: cx + dx * q, y: cy + dy * q, turn: Math.atan2(dx / d, -dy / d), far: Math.hypot(at[0] - cam[0], at[1] - cam[1]) };
 }
+
+/* seasonal palette tint for the minimap and land map so winter shows snow, autumn shows amber/russet foliage, and spring lifts greens */
+export function seasonTint(r, e, b, h, f, season) {
+  if (season === "winter") {
+    if (h < -1.2) return [r + (108 - r) * .22, e + (128 - e) * .22, b + (146 - b) * .22];
+    const w = Math.max(.42, .82 - f * .38);
+    return [r + (222 - r) * w, e + (228 - e) * w, b + (242 - b) * w];
+  }
+  if (h < -1.2) return [r, e, b];
+  if (season === "autumn") return [r + (166 - r) * (.22 + f * .35), e + (118 - e) * (.18 + f * .22), b + (62 - b) * (.18 + f * .2)];
+  if (season === "spring") return [r + (104 - r) * .12, e + (144 - e) * .18, b + (76 - b) * .12];
+  return [r, e, b];
+}
