@@ -82,7 +82,7 @@ export class Command {
 
   /* ---- paying for what he builds ---- */
   bill(up, was) { const c = {}; for (const b of up) { const k = this.R.toward(b, was(b.id)); for (const r in k) c[r] = (c[r] || 0) + k[r]; } return c; }
-  lacks(c) { const s = this.R.short(c); if (!s) return false; this.toast(`You need ${this.R.lack(c)}.`, 4200, "Your stores", () => this.ledger()); this.flash(s.r); return true; }
+  lacks(c) { const s = this.R.short(c); if (!s) return false; this.toast(`Not enough to build it. You need ${this.R.lack(c)}.`, 6000, "Your stores", () => this.ledger(), true); this.flash(s.r); return true; }
   priceTo(b, was) { if (this.R.free) return ""; return words(this.R.toward(b, was)) || "free"; }
   price(type, level = 1) { if (this.R.free) return ""; const k = costOf(type, level); return k && Object.keys(k).length ? Object.entries(k).map(([r, n]) => `${n.toLocaleString("en-US")} ${r}`).join(", ") : "free"; }
 

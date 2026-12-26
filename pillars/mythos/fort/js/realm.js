@@ -222,7 +222,7 @@ export class Realm {
   swap(kind, n) { if (!(n > .01)) return; this.pantry(); n = Math.min(n, this.res.food); this.even(n); this.larder[kind] = (this.larder[kind] || 0) + n; }
   short(cost, times = 1) { if (this.free || !cost) return null; for (const r of RES) if (cost[r] && this.res[r] < cost[r] * times) return { r, n: Math.ceil(cost[r] * times - this.res[r]) }; return null; }
   /* everything he's still missing for something, in words */
-  lack(cost) { if (this.free || !cost) return ""; const L = RES.filter((r) => cost[r] && this.res[r] < cost[r]).map((r) => `${Math.ceil(cost[r] - this.res[r]).toLocaleString("en-US")} more ${r}`); return L.length ? L.slice(0, -1).join(", ") + (L.length > 1 ? " and " : "") + L[L.length - 1] : ""; }
+  lack(cost) { if (this.free || !cost) return ""; const L = RES.filter((r) => cost[r] && this.res[r] < cost[r]).map((r) => `${Math.ceil(cost[r] - this.res[r]).toLocaleString("en-US")} more ${r} (you have ${Math.floor(this.res[r]).toLocaleString("en-US")} of ${Math.ceil(cost[r]).toLocaleString("en-US")})`); return L.length ? L.slice(0, -1).join(", ") + (L.length > 1 ? " and " : "") + L[L.length - 1] : ""; }
   /* the market's prices for one lot, for the best market he has */
   prices(r) { const l = this.fair || 0; return l && WORTH[r] ? deal(r, l) : null; }
   /* dir 1 buys a lot, -1 sells one. Returns what stood in the way, or nothing */
