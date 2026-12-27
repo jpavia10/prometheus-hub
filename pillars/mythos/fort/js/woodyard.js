@@ -33,10 +33,10 @@ BIG.lumber = (B, l) => {
   /* boarded at the back */ if (l > 2) { const n = 1; for (const f of [1, -1]) { const z = sz - sd / 2 + .040 + f * .006, V = [[sx - sw / 2 + .05, .03, z], [sx + sw / 2 - .05, .03, z], [sx + sw / 2 - .05, H - .02, z], [sx - sw / 2 + .05, H - .02, z]]; B.poly(f > 0 ? V : V.reverse(), { m: M.SIDING, c: "#86684a", ao: f > 0 ? .7 : .95 }); } void n; }
   /* a trunk on the bench and the long saw two men pull through it */ const bz = -.06; B.mid(() => { for (const x of [-.10, .56]) for (const q of [-1, 1]) B.bar([x - .05 * q, .02, bz + q * .085], [x + .03 * q, .245, bz - q * .055], .028, PK(TIM)); /* the blade runs in the gap between the two dogs */
     trunk(B, .013, .225, bz, .565, .050, 1); trunk(B, .527, .225, bz, .445, .050, 1);
-    for(const x of [-.10,.56])for(const sign of [-1,1]) {
+    B.fine(()=>{for(const x of [-.10,.56])for(const sign of [-1,1]) {
       B.box(x,.198,bz+sign*.05,.023,.063,.012,ME("#514936"));
       B.box(x,.25,bz+sign*.043,.023,.012,.026,ME("#726958"));
-    }
+    }});
     chips(B, .30, bz + .02, .15, 14, 21); }); pile(B, -.56, sz - .06, .62, 3, 0, { k: 5 }); if (l > 1) planks(B, .36, sz - .02, .66, .22, 5, 0, 1);
   /* the piles: trunks as they came from the wood */ pile(B, -1.22, -.40, 1.02, pick(l, 3, 4, 4, 5, 5), HP, { n: pick(l, 3, 4, 4, 4, 4), k: 3 }); pile(B, -.56, .84, .84, pick(l, 1, 2, 2, 2, 3), 0, { n: 3, k: 8, r: .036 }); if (l < 3) { trunk(B, .72, .062, .82, .56, .038, 3, .12); if (l < 2) trunk(B, .80, .062, .70, .48, .034, 1, -.2); } if (l > 1) planks(B, 1.06, .78, .66, .22, pick(l, 0, 4, 6, 7, 8), 0, 0); if (l > 3) planks(B, .40, .86, .50, .16, 5, 0, 2);
   block(B, -.92, .50, .3); block(B, -.04, .62, 1.7); grinder(B, .76, .29, 0); B.fine(() => { if (l === 1) block(B, 1.18, .44, .4, 1); });

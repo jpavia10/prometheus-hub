@@ -17,7 +17,7 @@ export const WORK = {
   barracks: [[-.35, .30, E, 7, "sword", "swordg", "shield"], [-.05, .30, W, 7, "sword", "swordg", "shield"], [.55, .62, E, 7, "spear", "swordg", "shield"], [.86, .62, W, 7, "sword", "swordg", "shield"], [.25, .92, N, 11, "sword"], [-.45, .95, E, 0, "spear", "spearg"], [1.45, .25, W, 0, "spear", "spearg"]],
   range: [[-1.2, .08, S, 8, "bow", "bowg"], [-.45, .02, S, 8, "bow", "bowg"], [.4, .06, S, 8, "bow", "bowg"], [1.15, .02, S, 8, "bow", "bowg"], [0, -.3, S, 0, "bearded"]],
   stable: [[.5, .45, W, 5, "man"], [-.6, .55, E, 0, "farmer"]],
-  lumber: [[BENCH.x, BENCH.z, 0, 27, "bearded"], [-.92, .5, E, 3, "man", "axe"]],
+  lumber: [[BENCH.x, BENCH.z+.230, 0, 27, "bearded"], [-1.10, .5, E, 3, "man", "axe"]],
   mine: [[-.7, .35, N, 3, "man", "pick"], [.65, .3, N + .4, 3, "bearded", "pick"], [.1, .85, E, 5, "man"]],
   forge: [[.5, .1, N, 4, "bearded", "hammer"], [.05, .62, E, 0, "man"]],
   market: [[-.95, 1.22, E, 0, "woman"], [-.72, 1.25, W, 11, "man"], [-.1, 1.28, N, 0, "farmer"], [.12, 1.2, N, 0, "woman"], [.62, 1.3, N + .5, 0, "man", "carrysack"], [1.15, .95, W, 0, "bearded"], [1.22, .2, S, 0, "woman"], [-1.25, .1, N, 0, "man"], [.36, 1.02, N, 11, "bearded"]],
@@ -59,8 +59,8 @@ export class Crowd {
     if (this.seen !== V.gathered) { this.seen = V.gathered; this.look(); }
     const quick = night > .6, rising = (V.news || []).filter((v) => V.time < v.t0 + v.len + .4); for (const [x, h, y, a, act, who, gear, sd, place] of this.spots) { let man = null; const guard = who === "spear" && act === 0; if (rising.length && rising.some((v) => Math.abs(x - v.x) < v.w / 2 && Math.abs(y - v.z) < v.d / 2) || V.cuts && V.cuts.some((v) => Math.abs(x - v.x) < v.w / 2 && Math.abs(y - v.z) < v.d / 2)) continue; if (quick && !guard && who !== "man") continue; if (!dry && !guard && (act === 0 || act === 11)) continue; /* nobody stands about and talks in the rain */ if (!shown(V.project(x, h, y))) continue; if (V0 && this.owner(x, y) === "joseph") { const at = (p) => p.w && p.w !== "crew" && V0.block(p.w)?.type === place, sex = who === "woman"; man = ["spear", "sword", "bow", "knight"].includes(who) ? this.part(`s${x * 8 | 0},${y * 8 | 0}`, (p) => p.m === -1) : this.part(`s${x * 8 | 0},${y * 8 | 0}`, (p) => at(p) && !!p.s === sex, at, ...(MEET.has(place) ? [(p) => idle(p) && !!p.s === sex, grown] : [idle])); if (!man) continue; } if(act===27){
       const second=man?this.part("pull"+x+","+y,p=>p.w&&V0.block(p.w)?.type==="lumber",idle):undefined;
-      if(second!==null)workBench(T,put,x,h,y,a,t,sd,[man,second]);
-      else put(who,x,y+.22,h,a,0,t,sd,CLOTH[0],null,1,man);
+      if(second!==null)workBench(T,put,x-.230*Math.sin(a),h,y-.230*Math.cos(a),a,t,sd,[second,man]);
+      else put(who,x,y,h,a,0,t,sd,CLOTH[0],null,1,man);
       continue;
     } let c = act, ph = t * (act === 3 ? 3.3 : act === 4 ? 6.5 : act === 5 ? 2.4 : 2.1) + sd * 40; if (act === 7) { const q = fr(t / 1.5 + sd * 3); c = q < .62 ? 7 : 0; ph = q / .62; } else if (act === 8) { const q = fr(t / 3.1 + sd * 5); c = q < .55 ? 8 : 0; ph = q / .55; } else if (act === 11) { const q = fr(t / 7 + sd); c = q < .45 ? 11 : 0; } const col = ["sword", "spear", "bow", "knight"].includes(who) ? LIVERY[this.owner(x, y)] || LIVERY.grok : CLOTH[Math.floor(fr(sd * 23.9 + x * 3.7) * CLOTH.length)]; put(who, x, y, h, a, c, ph, sd, col, gear, 1, man && man.m !== -1 ? man : null); if (man && man.m === -1) V.hits.push([man, x, h, y, 1]); }
     if (this.realm && this.realm.fields && z > 12) fieldwork(this, T, t, size, big, night, put, shown);
