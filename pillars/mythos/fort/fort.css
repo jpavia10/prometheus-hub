@@ -340,3 +340,22 @@ body:is([data-show],[data-stroll],[data-plan]) #way{visibility:hidden!important}
 .site-tally small{display:block;font-size:12px;color:var(--dim);text-transform:none}
 .site-tally td:nth-child(3){color:#f9cd84}
 .site-tally td.none{color:#b1a79680}
+/* fort144: Unified Building / Person / Site / Catalog Detail Panel */
+#card{pointer-events:auto}
+#card[data-catalog="1"]{z-index:7}
+#card .dp-art-wrap{flex:none;width:92px;height:82px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.12),rgba(255,255,255,.03));margin:-6px 0 -2px -4px}
+#card .dp-art-wrap>canvas{width:92px;height:82px;margin:0}
+#card .dp-art{width:100%;height:100%;object-fit:cover;display:block}
+#card .dp-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#card .dp-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:12px;line-height:1.35;color:var(--paper);background:rgba(255,255,255,.07);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+#card .dp-pill-warn{color:var(--brass);border-color:rgba(233,201,138,.45);background:rgba(233,201,138,.12)}
+#card .dp-purpose{margin:8px 0 0;font-size:13.5px;color:var(--paper);line-height:1.38}
+#card .dp-sec{margin-top:9px;padding-top:7px;border-top:1px solid var(--line);display:grid;gap:3px}
+#card .dp-sec h4{margin:0 0 2px;font:600 12px/1.2 Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+#card .dp-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;line-height:1.35}
+#card .dp-row span{color:var(--dim)}
+#card .dp-row b{font-weight:600;color:var(--paper);text-align:right;font-variant-numeric:tabular-nums}
+#card .dp-row-warn b{color:var(--brass)}
+#tray.menu #tool{grid-template-columns:minmax(0,1fr) auto auto}
+#inspect-piece{min-width:44px;min-height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--oak);color:var(--paper);display:grid;place-items:center}
+@media(min-width:760px){#card[data-catalog="1"]{left:auto;right:74px;bottom:100px;width:min(400px,44vw)}}
