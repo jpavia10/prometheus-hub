@@ -1,7 +1,7 @@
 /* What the builders are doing, and what each building works waits for (Joseph's homework FD-23, from Muse's round of 24 Dec 2026: "Waiting, 11%", a time that didn't fit, "Both builders busy" when he had asked for three,
    "0 builders" at night with no reason). Every word about them comes from here: the badge over a site, the line under the stores, the page of everything being built, the card, and what he hears when he gives the word.
    So they can't say different things. Only words and numbers, for the tests; nothing here changes a rule. */
-import { TYPES } from "./pieces.js"; import { sum, USE, CALL } from "./goods.js";
+import { TYPES } from "./pieces.js"; import { sequence } from "./raising.js"; import { sum, CALL } from "./goods.js";
 const WORDS = "no one two three four five six seven eight nine ten eleven twelve".split(" "), big = (n) => Math.round(n).toLocaleString("en-US");
 /* a small number is a word, a large one is digits */ export const say = (n) => (n >= 0 && n <= 12 && Number.isInteger(n) ? WORDS[n] : big(n)), Cap = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t), many = (n, w) => `${say(n)} ${w}${n === 1 ? "" : "s"}`, and = (L) => (L.length > 1 ? `${L.slice(0, -1).join(", ")} and ${L[L.length - 1]}` : L[0] || "");
 /* all of them, as he would say it */ export const all = (n, w = "builder") => (n === 1 ? `your ${w}` : n === 2 ? `both ${w}s` : `all ${say(n)} ${w}s`);
@@ -35,7 +35,7 @@ export function carriers(R) { const H = R.haul; if (!H) return { n: 0, carts: 0,
 const who = (L) => { const c = L.filter((h) => h.cart).length, n = L.length - c; return and([...(n ? [n === 1 ? "one carrier" : `${say(n)} carriers`] : []), ...(c ? [c === 1 ? "a cart" : `${say(c)} carts`] : [])]); };
 
 /* ---------- a building works ---------- */
-/* the first good that is missing: they use them in this order, so it is what they stop for */ export const lacks = (w) => USE.find((g) => (w.need && w.need[g] || 0) - (w.got && w.got[g] || 0) > .5) || "";
+/* the first good that is missing: they use them in this order, so it is what they stop for */ export const lacks = (w) => sequence(w).find((g) => (w.need && w.need[g] || 0) - (w.got && w.got[g] || 0) > .5) || "";
 const FALL = { up: "Going up", grow: "Being changed", down: "Coming down", move: "Being taken down, to go up again where you want it", lay: "Being laid", pull: "Being taken up" };
 /* everything there is to say about one: k says which kind of waiting it is (held, line, load, walk, short, work), badge is the word over the site, line the sentence on the card and the page, more what else he may want to know,
    men who is at it, and left the seconds of work, only when they can be known: when nothing is missing and somebody is at it. brief: only the badge is wanted, and there may be hundreds */

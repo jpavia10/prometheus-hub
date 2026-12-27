@@ -35,7 +35,7 @@ export class Sites {
     for (const id of [...this.jobs.keys()]) if (!seen.has(id)) this.drop(id, true);
   }
   make(id, w, b, sig) {
-    const H = this.R.haul, yard = (q) => { if (q && H) { q.carried = 1; if (w.need || w.salv) { const y = H.yard(id, w, b); q.yard = { x: y[0], y: y[1], a: y[2], b: y[3] }; } } return q; }; if (w.tiles) return this.lays(id, w, b, sig, yard);
+    const H = this.R.haul, yard = (q) => { if (q && H) { q.carried = 1; if(w.k==="up" && w.need){q.bill=w.need;q.bond=w.bond;} if (w.need || w.salv) { const y = H.yard(id, w, b); q.yard = { x: y[0], y: y[1], a: y[2], b: y[3] }; } } return q; }; if (w.tiles) return this.lays(id, w, b, sig, yard);
     const S = this.S, now = w.k === "up" || w.k === "grow" ? this.spec(b) : null, was = w.k === "grow" ? this.spec(w.was) : w.k === "down" || w.k === "move" ? this.spec(b) : null, free = (x, y) => bare(this.L.name(x, y));
     const j = { id, w, b, sig, job: null, meshes: [], days: null, born: S.time, n: ++this.n, still: this.same(w, b, now, was), ask: [yard(now), yard(was), w.T, free] };
     /* the house it will be, faint, for as long as it waits; and where a moved one is going */

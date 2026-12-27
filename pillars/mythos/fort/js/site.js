@@ -3,13 +3,14 @@
    Nothing here is an effect laid over a finished house. homes.js hands over the parts of the house he asked for and of the one that stands there. A part in
    both stays. One only in the old house is taken down, last up first down. One only in the new house is put up, in a crew's order. So a new wing opens the
    wall and the roof where it joins and leaves the rest alone. Each part has a moment, a way of moving, and someone at it (cues). realm.js keeps the time. */
+import { matchBill, platesFor } from "./raising.js";
 import { Mesh, MAT as M, tone } from "./build.js"; import { home, STAGES, FLOOR } from "./homes.js"; import { Crafted } from "./crafted.js"; import { model, placed } from "./draw.js"; import { piecesOf } from "./estate.js"; import { readPlan, cellsOf, doorIn, D4, sizeOf, yardOf } from "./plan.js";
 const PI = Math.PI, HP = PI / 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v, hyp = Math.hypot, fr = (v) => v - Math.floor(v), ease = (k) => 1 - (1 - k) ** 3;
-const ST = Object.fromEntries(STAGES.map((s, i) => [s, i])), HOW = { sink: 0, drop: 1, lower: 2, tilt: 3, lift: 4, swing: 5, daub: 6, slide: 7, set: 8, lay: 9, cob: 10, weave: 11 };
+const ST = Object.fromEntries(STAGES.map((s, i) => [s, i])), HOW = { sink: 0, drop: 1, lower: 2, tilt: 3, lift: 4, swing: 5, daub: 6, slide: 7, set: 8, lay: 9, cob: 10, weave: 11, tackle: 12, sling: 13 };
 /* how long each kind of work takes, one against another */
 const TOIL = { ground: 1.4, footing: 1.1, sill: 1, frame: .62, floor: .7, rafters: .42, stakes: .7, wattle: 2.6, panels: 3.2, roof: .5, ridge: .3, chimney: 2.2, joinery: .8, dressing: .7 };
 /* the model kit, noting which corners belong to which part */
-class Kit extends Mesh { constructor() { super(0); this.parts = []; this.now = null; } part(stage, key, how, o = {}) { const v = this.p.length / 3, i = this.idx.length; if (this.now) { this.now.v1 = v; this.now.i1 = i; if (v > this.now.v0) this.parts.push(this.now); this.now = null; } if (stage >= 0) this.now = { stage, key, how, w: o.w ?? 1, lift: o.lift || 0, row: o.row || 0, run: o.run || 0, at: o.at, v0: v, i0: i }; } }
+class Kit extends Mesh { constructor() { super(0); this.parts = []; this.now = null; } part(stage, key, how, o = {}) { const v = this.p.length / 3, i = this.idx.length; if (this.now) { this.now.v1 = v; this.now.i1 = i; if (v > this.now.v0) this.parts.push(this.now); this.now = null; } if (stage >= 0) this.now = { stage, key, how, plate:o.plate, w: o.w ?? 1, lift: o.lift || 0, row: o.row || 0, run: o.run || 0, at: o.at, v0: v, i0: i }; } }
 /* a house as parts: spec { plan, face, level, x0, y0 } with its corner on the land */
 function partsOf(q) {
   /* the other buildings are drawn as they always are, and crafted.js breaks what is drawn into stones, boards and courses. plain: { key, yaw, k } says which one, how it is turned and how large; or { draw } */
@@ -65,9 +66,24 @@ export function plot(now, was, secs, free = () => true) {
     t.ord ??= order(t);
     if (t.g !== undefined) t.ord = [t.g, ...t.ord];
   }
+  const raises = !was ? platesFor(N,up,secs) : [];
   up.sort(by); down.sort((a, b) => by(b, a));
   const work = (t) => TOIL[STAGES[t.stage]] * (t.w ?? 1), toil = (L, k) => L.reduce((a, t) => a + work(t) * k, 0), D = toil(down, now ? .32 : 1), U = toil(up, 1), all = Math.max(.01, D + U), fetch = now && !box.carried ? Math.min(5.5, secs * .13) / secs : 0, lead = now ? fetch + .03 : .03, tail = .035, span = 1 - lead - tail; /* the site is marked out first and cleared last */ const slow = Math.max(.004, .85 / secs), long = (t) => t.how === "daub" ? slow * 4.5 : t.how === "lay" || t.how === "weave" ? slow * .72 : slow; let c = 0;
   for (const t of down) { t.out0 = lead + span * c / all; c += work(t) * (now ? .32 : 1); t.out1 = Math.min(1 - tail, Math.max(lead + span * c / all, t.out0 + long(t))); t.in0 = -2; t.in1 = -1; } for (const t of up) { t.in0 = lead + span * c / all; c += work(t); t.in1 = Math.min(1 - tail * .4, Math.max(lead + span * c / all, t.in0 + long(t))); t.out0 = 9; t.out1 = 10; }
+  if(now&&!was)matchBill(up,ST,box,1-tail);
+  // One plate gets a clear working interval per floor. Take that time
+  // from the other framing operations on the same floor, never from
+  // another material or an already-complete section.
+  for (const {t} of raises) {
+    const i=up.indexOf(t), end=up[i+1]?.in0??1-tail;
+    let k=i;
+    while(k>0 && up[k-1].stage===t.stage && up[k-1].g===t.g)k--;
+    const start=up[k].in0, duration=Math.min(2.65/secs,(end-start)*.4);
+    if(k===i)continue;
+    const ratio=(end-duration-start)/Math.max(1e-9,t.in0-start);
+    for(let j=k;j<i;j++)up[j].in0=start+(up[j].in0-start)*ratio;
+    t.in0=end-duration;
+  }
   // A quick crew may place several stones concurrently. No upper layer
   // starts before the bed has settled. Reserve time inside each run instead
   // of extending hundreds of animations over the next stage of a short job.
@@ -75,7 +91,7 @@ export function plot(now, was, secs, free = () => true) {
   for (const [parts, start, end, stop] of [[down, "out0", "out1", up[0]?.in0 ?? 1-tail], [up, "in0", "in1", 1-tail]]) {
     for (let i=0, j; i<parts.length; i=j) {
       const first = parts[i], a = first[start];
-      const course = t => t.how === "lay" || t.how === "cob" || t.stage === ST.roof ? t.row : t.lift;
+      const course = t => t.how === "tackle" ? -1 : t.how === "lay" || t.how === "cob" || t.stage === ST.roof ? t.row : t.lift;
       for (j=i+1; j<parts.length; j++) {
         const t=parts[j];
         if (t.g !== first.g || t.stage !== first.stage || course(t) !== course(first)) break;
@@ -106,6 +122,50 @@ export function plot(now, was, secs, free = () => true) {
   const thing = (a, b, how, ang, fn, quick = slow) => { const v0 = G.p.length / 3; fn(G); let x = 0, y = 1e9, z = 0; const n = G.p.length / 3 - v0; for (let v = v0; v < v0 + n; v++) { x += G.p[v * 3] / n; z += G.p[v * 3 + 2] / n; y = Math.min(y, G.p[v * 3 + 1]); } for (let v = v0; v < v0 + n; v++) { T.push(a, a < 0 ? a + .5 : a + quick, b, b + quick); V.push(x, y, z, HOW[how] + clamp(fr(ang / (2 * PI) + 1), 0, .998)); } };
   /* a pole, a bearer, a rung: three faces are plenty for something this thin */
   const stick = (B, a, b, w, c) => { const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = hyp(...d) || 1, up = Math.abs(d[1]) > l * .9 ? [1, 0, 0] : [0, 1, 0]; let s = [d[1] * up[2] - d[2] * up[1], d[2] * up[0] - d[0] * up[2], d[0] * up[1] - d[1] * up[0]]; const m = hyp(...s) || 1; s = s.map((v) => v / m); const t = [(s[1] * d[2] - s[2] * d[1]) / l, (s[2] * d[0] - s[0] * d[2]) / l, (s[0] * d[1] - s[1] * d[0]) / l], R = w * .62, at = (p, k) => { const g = k * 2.0944 + .5236, x = Math.cos(g) * R, y = Math.sin(g) * R; return [p[0] + s[0] * x + t[0] * y, p[1] + s[1] * x + t[1] * y, p[2] + s[2] * x + t[2] * y]; }; for (let k = 0; k < 3; k++) B.poly([at(a, k + 1), at(a, k), at(b, k), at(b, k + 1)].reverse(), { c, ao: 1 }); };
+  // A pair of shear legs, cross-head and two tackles. Both standing ends
+  // stay at the sheaves. Moving ends and the actual plate share one motion
+  // in SITE_VERT, including while reversing or holding the work clock.
+  const lifts=[];
+  for (const {t,a,b,len} of raises) {
+    const x=t.x-ox,z=t.z-oz,h=t.y,turn=t.ang, span=Math.min(.47,len*.39);
+    const pace=Math.min(.48/secs,t.in0/5,(1-t.in1)/5);
+    const p=(u,d,y)=>[x+b*u+a*d,y,z-a*u+b*d];
+    const off=t.in1+pace*.78, top=h+.219;
+    const beam={m:M.PLANK,c:"#765033",ao:1}, iron={m:M.METAL,c:"#574936",ao:1};
+    for (const s of [-1,1]) {
+      const u=s*span;
+      thing(t.in0-pace*3,off+pace,"tilt",turn,B=>{
+        B.bar(p(u,.329,0),p(u,.119,top),.024,beam);
+        B.bar(p(u,.048,0),p(u,.119,top),.021,beam);
+        B.bar(p(u,.059,.045),p(u,.32,.045),.016,beam);
+        stick(B,p(u,.32,.018),p(s*span*.38,.122,top),.007,ROPE.c);
+      },pace);
+    }
+    thing(t.in0-pace*2,off,"lower",turn,B=>{
+      B.bar(p(-span-.064,.119,top),p(span+.064,.119,top),.033,beam);
+      for(const s of [-1,1]){
+        const u=s*span*.69;
+        B.bar(p(u,.119,top),p(u,.119,top-.06),.022,iron);
+        B.bar(p(u-.018,.119,top-.044),p(u+.018,.119,top-.044),.029,beam);
+        stick(B,p(u,.119,top-.049),p(s*span,.326,.084),.005,ROPE.c);
+      }
+    },pace);
+    const cable=(A,D,w)=>{
+      const i=G.p.length/3;
+      stick(G,A,D,w,ROPE.c);
+      for(let v=i;v<G.p.length/3;v++){
+        T.push(t.in0,t.in1,t.in1+.04*pace,off);
+        V.push(x,h,z,HOW.sling+clamp(fr(turn/(2*PI)+1),0,.998));
+      }
+    };
+    for(const s of [-1,1]){
+      const u=s*span*.69;
+      cable(p(u,.119,top-.04),p(u,0,h+.046),.005);
+      for(const d of [-.024,.024])cable(p(u,0,h+.046),p(u,d,h-.018),.005);
+      cable(p(u,-.024,h-.018),p(u,.024,h-.018),.005);
+    }
+    lifts.push({a:t.in0,b:t.in1,x:t.x,z:t.z,y:h,len,turn});
+  }
   /* marking out: a peg at every corner, string between them */
   const L = (x, z) => [x - ox, z - oz], grow = up.length > 0, first = up.find((t) => box.plain ? t.stage !== ST.ground : t.stage > ST.footing), strung = first ? first.in0 : .1;
   if (grow) for (const e of edges) { if (!(N && N.p.at(e.i - now.x0, e.j - now.y0))) continue; const tx = Math.abs(e.b), tz = Math.abs(e.a), o = .52, A = L(e.i + .5 + e.a * o - tx * .5, e.j + .5 + e.b * o - tz * .5), Q = L(e.i + .5 + e.a * o + tx * .5, e.j + .5 + e.b * o + tz * .5); thing(-1, strung, "drop", 0, (B) => { for (const [x, z] of [A, Q]) B.box(x, 0, z, .018, .10, .018, { ...POLE, taper: .003 }); B.bar([A[0], .075, A[1]], [Q[0], .075, Q[1]], .005, ROPE); }); }
@@ -138,7 +198,7 @@ export function plot(now, was, secs, free = () => true) {
   const LOAD = { footing: "carrystone", chimney: "carrystone", sill: "carrylog", frame: "carrylog", floor: "carrylog", rafters: "carrylog", roof: soft(box) ? "carrywheat" : "carrystone", ridge: soft(box) ? "carrywheat" : "carrystone", stakes: "carrylog", wattle: "carrylog", panels: "carrysack", joinery: "carrylog", dressing: "carrybasket", ground: null }, ACT = { ground: [5, "hoe"], footing: [4, "hammer"], sill: [4, "hammer"], frame: [4, "hammer"], floor: [4, "hammer"], rafters: [4, "hammer"], stakes: [4, "hammer"], wattle: [5, null], panels: [5, null], roof: [4, "hammer"], ridge: [4, "hammer"], chimney: [5, null], joinery: [4, "hammer"], dressing: [5, null] };
   const deckAt = (e, t, y) => { let d = null; for (const b of decks) if (b.e.k === e.k && t >= b.a - 3 / secs && t <= b.b) for (const q of b.lifts) if (q.y <= y - .02 && t >= q.a) d = q; return d; };
   for (const c of cues) { const e = c.e, m = Math.max(.02, e.len / 2 - .1), u = clamp((c.x - e.x) * e.tx + (c.z - e.z) * e.tz, -m, m), v = Math.min(.34, e.len / 2 - .04), dk = c.y > .3 ? deckAt(e, c.a, c.y) : null, at = (o, w) => [e.x + e.a * o + e.tx * w, e.z + e.b * o + e.tz * w]; c.face = Math.atan2(-e.a, -e.b); c.load = c.how === "lay" ? "carrystone" : c.how === "cob" ? "carrysack" : LOAD[c.name]; [c.act, c.gear] = ACT[c.name]; if (dk) { const [gx, gz] = at(.36, v), [tx, tz] = at(.13, v); c.foot = [gx, gz]; c.top = [tx, dk.y + .02, tz]; if (c.roof && c.y > dk.y + .3) { c.x += e.a * .05; c.z += e.b * .05; c.spot = [c.x + e.a * .10, c.y + .03, c.z + e.b * .10]; } else { const [x, z] = at(.12, u); c.spot = [x, dk.y + .02, z]; } } else { const [x, z] = at(.27, u); c.spot = [x, 0, z]; } }
-  return { mesh: G, T, V, phases, cues, cart, yard: [yard.x, yard.z], ox, oz, secs, wall, inside: within(wall), edges, box, unseen, stays: W ? W.parts.filter((t) => kept.has(t.sig)).length / W.parts.length : 0 };
+  return { mesh: G, T, V, phases, lifts, cues, cart, yard: [yard.x, yard.z], ox, oz, secs, wall, inside: within(wall), edges, box, unseen, stays: W ? W.parts.filter((t) => kept.has(t.sig)).length / W.parts.length : 0 };
 }
 /* is a spot inside a wall */
 const within = ({ k, set }) => (x, z) => set.has(Math.floor(x * k) + "," + Math.floor(z * k));
