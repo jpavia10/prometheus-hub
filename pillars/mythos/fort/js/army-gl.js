@@ -31,6 +31,19 @@ void main(){ vec3 p=position*1., n=nrm.xyz; int b=int(mtl.x+.5), a=int(iB.x+.5);
     else if(a==23){ float u=smoothstep(0.,.75,t)*(1.-smoothstep(1.5,2.,t)), s=sin(uTime*11.)*.012*u; aR=vec2(2.62*u+s,.06); eR=mix(.18,.12,u); wp=mix(0.,-2.74,u); aL=vec2(2.35*u-s,.30*u); eL=.2; lean=-.10*u; hd=.40*u; bob=.018*u; lL=.14*u; lR=-.16*u; }
     /* the lamplighter (envoys.js): up on his toes, the pole held up to the lamp, t 0 to 2, and down again; and the fool with three balls in the air: his hands go up and down by turns */
     else if(a==24){ float u=smoothstep(0.,.45,t)*(1.-smoothstep(1.55,2.,t)); aR=vec2(mix(.12,2.36,u),.05+.05*u); eR=mix(.26,.10,u); lean=mix(.04,-.07,u); wp=lean+.18-aR.x-eR-.26*u; aL=vec2(.18-.30*u,.12*u); eL=.35; hd=.52*u; bob=.022*u; tw=.08*u; }
+    /* Reciprocal crosscut pull and vertical pit saw, both hands on the haft. */
+    else if(a==27){
+      float phase=abs(t)-1., beat=phase/6.283185, returning=smoothstep(8.,9.,beat);
+      float depth=beat<8.?(beat-sin(phase)/6.283185)/8.:1.-returning;
+      float reach=.065-(beat<8.?sign(t)*.034*sin(phase):0.);
+      // Upper arm and forearm aim at the crossbar. Lean into the long reach.
+      lean=.045+.37*smoothstep(.032,.098,reach); hd=-.12; lL=.20; lR=-.21; kR=.15; kL=.13;
+      float y=(.245-.104*depth)/iB.w-.46-.285*cos(lean), z=reach/iB.w-.285*sin(lean);
+      float elbow=acos(clamp((y*y+z*z-.145*.145-.12*.12)/(.29*.12),-.98,.999));
+      aL=aR=vec2(atan(z,-y)-atan(.12*sin(elbow),.145+.12*cos(elbow))+lean,-.04);
+      eL=eR=elbow;
+    }
+    else if(a==28){aL=aR=vec2(1.05+.67*S,.02);eL=eR=.63-.16*S;lean=.19-.13*S;hd=-.13; lL=.20;lR=-.18;kL=.12;kR=.14;}
     else if(a==26){ aL=vec2(.30+.16*S,.10); aR=vec2(.30-.16*S,.10); eL=1.08+.20*S; eR=1.08-.20*S; hd=.24+.05*sin(t*2.); hy=.10*C; lean=-.05; lL=.10; lR=-.06; }
     bool L=b==2||b==4||b==6||b==8||b==11; float sx=L?-1.:1.;
     if(b==10){ vec3 h=vec3(sx*.125,.48,.03); p-=h; p=rx(p,-wp); n=rx(n,-wp); p+=h; } if(b==4||b==5||b==10||b==11){ vec3 e=vec3(sx*.125,.60,0.); float q=L?eL:eR; p-=e; p=rx(p,-q); n=rx(n,-q); p+=e; } if(b==2||b==3||b==4||b==5||b==10||b==11){ vec3 s=vec3(sx*.115,.745,0.); vec2 q=L?aL:aR; p-=s; p=rx(p,-q.x); n=rx(n,-q.x); p=rz(p,sx*q.y); n=rz(n,sx*q.y); p+=s; }

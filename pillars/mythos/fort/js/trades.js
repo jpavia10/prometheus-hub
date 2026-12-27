@@ -1,3 +1,4 @@
+import { crossSaw,sawChip } from "./bench.js";
 /* Making one thing out of another (Joseph, 23 Dec 2026: "raw timber plus processed planks", and on 23 Dec at night a whole web of goods). A workshop has a tray for what it needs. Its people fetch that from
    the stores on their shoulders, work it, and lay what they made by the door, from where it is carried in like anything else. Nothing turns into something else out of sight. Every trade is one line in RECIPE.
    The first part is only rules; sawing() below shows the saw pit at work. */
@@ -104,6 +105,7 @@ export class Trades {
 
 /* ---------- seen ---------- */
 export const SAW = {
+  crossSaw, sawChip,
   /* a squared log on the trestles, .92 long about its middle, lines snapped along it with a chalked string */
   sawlog(B) { B.log([-.46, 0, 0], [.46, 0, 0], .056, { c: "#8a6545" }); B.fine(() => { for (const z of [-.022, .022]) B.box(0, .054, z, .90, .003, .004, { m: M.PLANK, c: "#e9dcc0", ao: 1, skip: "b" }); }); },
   /* the pit saw: a tall blade, a handle across at the top and another below */
@@ -117,9 +119,12 @@ export function sawing(c, T, t, size, big, night, put, shown) {
   for (const y of Q.yards()) {
     const b = y.b, f = b.foot; if (!f || b.type !== "sawmill") continue; const X0 = b.x - f[0], Y0 = b.y - f[1], core = y.core || [X0 + f[2] / 2, Y0 + f[3] / 2]; if (!shown(S.project(core[0], L.heightAt(...core), core[1]), 3 * S.cam.z)) continue; const yaw = (f[4] || 0) * PI / 2, C = Math.cos(yaw), D = Math.sin(yaw), h0 = L.heightAt(...core) + .027, l = b.level || 1, at = (u, v) => [core[0] + C * u + D * v, core[1] - D * u + C * v], k = y.run ? clamp(y.run.t / y.run.T, 0, 1) : 0;
     PITS(l).forEach(([px, pz], i) => {
-      const on = !!y.run && (i === 0 || true), w = fr(k * PITS(l).length + i * .5), ph = t * (l > 4 ? 5.2 : 3.4) + i * 1.7, bob = on ? Math.sin(ph) * .062 : 0, u = .30 - .60 * (on ? w : .5), have = on || (y.tray.logs || 0) > 0; if (have) { const [x, z] = at(px, pz); T.push(T.kit("sawlog"), [x, h0 + DECK + .012, z, yaw], [0, .5, 0, 1]); } if (!on) return; const [sx, sz] = at(px + u, pz); T.push(T.kit("pitsaw"), [sx, h0 + DECK - .02 + bob, sz, yaw], [0, .5, 0, 1]);
-      /* sawdust falls */ for (let q = 0; q < 3; q++) { const e = fr(t * .8 + q / 3 + i * .2); T.push(T.under, [sx + (hash2(q, i, 2) - .5) * .06, h0 + DECK * (1 - e), sz + (hash2(q, i, 3) - .5) * .06, .05 + .08 * e], [0, -.34 * (1 - e), 0, 0]); }
-      if (l > 4 || night > .8) return; const m = (j) => c.part(`${b.id}/saw${i}${j}`, (p) => p.w === b.id, (p) => !p.w && R.people.age(p) >= 16); const top = m(0), low = m(1); const [ax, az] = at(px + u - .15, pz), [bx, bz] = at(px + u - .17, pz + .02); if (top !== null) put("bearded", ax, az, h0 + DECK + .062, yaw + PI / 2, 3, ph + 1.6, .3 + i * .2, [.20, .135, .045], null, 1, top || null); if (low !== null) put("man", bx, bz, h0 - .012, yaw + PI / 2, 3, ph + 1.6, .6 + i * .2, [.075, .10, .045], null, .94, low || null);
+      const on = !!y.run, cycles = 12 + l*2, ph = k * cycles * PI * 2 + i*PI,
+        bob = on ? Math.sin(ph)*.061 : 0,
+        feed = k - (Math.sin(ph)-Math.sin(i*PI))/(cycles * PI * 2),
+        u = .412 - .824 * (on ? feed : .5), have = on || (y.tray.logs || 0) > 0; if (have) { const [x, z] = at(px, pz); T.push(T.kit("sawlog"), [x, h0 + DECK + .012, z, yaw], [0, .5, 0, 1]); } if (!on) return; const [sx, sz] = at(px + u, pz); T.push(T.kit("pitsaw"), [sx, h0 + DECK - .02 + bob, sz, yaw], [0, .5, 0, 1]);
+      /* Sawdust leaves the teeth on the downstroke. */ if (Math.cos(ph)<0) for (let q = 0; q < 3; q++) { const e = fr(t * .8 + q / 3 + i * .2); T.push(T.under, [sx + (hash2(q, i, 2) - .5) * .06, h0 + DECK * (1 - e), sz + (hash2(q, i, 3) - .5) * .06, .05 + .08 * e], [0, -.34 * (1 - e), 0, 0]); }
+      if (l > 4 || night > .8) return; const m = (j) => c.part(`${b.id}/saw${i}${j}`, (p) => p.w === b.id, (p) => !p.w && R.people.age(p) >= 16); const top = m(0), low = m(1); const [ax, az] = at(px + u - .15, pz), [bx, bz] = at(px + u - .17, pz + .02); if (top !== null) put("bearded", ax, az, h0 + DECK + .062, yaw + PI / 2, 28, ph, .3 + i * .2, [.20, .135, .045], null, 1, top || null); if (low !== null) put("man", bx, bz, h0 - .012, yaw + PI / 2, 28, ph, .6 + i * .2, [.075, .10, .045], null, .94, low || null);
     });
   }
 }
