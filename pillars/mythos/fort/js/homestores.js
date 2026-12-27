@@ -6,6 +6,15 @@ import { BEDS } from "./realm.js";
 
 export const HOME_GOODS = Object.freeze(["food", "firewood", "clothes", "water", "tools", "blankets"]);
 
+export const HOME_ICONS = Object.freeze({
+  food: "M4 13c0-4 3.5-7 8-7s8 3 8 7H4zm1 2h14v2a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-2z",
+  firewood: "M12 3c2 3 5 5.2 5 9a5 5 0 1 1-10 0c0-2 .8-3.8 2-5.2 0 1.6.9 2.7 2 3.2C10.5 7.4 11 5.2 12 3z",
+  clothes: "M8 4l4 2 4-2 4 3-2 4-2-1v10H8V10l-2 1-2-4 4-3z",
+  water: "M12 3.5C9 8 6.5 11 6.5 14a5.5 5.5 0 1 0 11 0c0-3-2.5-6-5.5-10.5z",
+  tools: "M14.7 6.3a4 4 0 0 0-5.4 5.4l-5 5a1.5 1.5 0 1 0 2.1 2.1l5-5a4 4 0 0 0 5.4-5.4l-2.2 2.2-2.1-2.1 2.2-2.2z",
+  blankets: "M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7zm0 4h16M4 15h16",
+});
+
 export const HOME_LABELS = Object.freeze({
   food: "Food",
   firewood: "Firewood",

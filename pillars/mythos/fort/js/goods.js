@@ -1,7 +1,7 @@
 /* What the town is made of, as things that can be picked up (Joseph, 23 Dec 2026: "raw timber plus processed planks. Some are beams some are planks").
    Wood is three goods: logs as they are felled, and beams and planks sawn from them. The top bar still says wood: that is the three together. */
 import { BILLS } from "./bills.js"; import { RARE } from "./traders.js";
-export const WOOD = ["logs", "beams", "planks"], GOODS = [...WOOD, "stone", "food", "iron", "gold"], CALL = { logs: "timber", beams: "beams", planks: "planks", stone: "stone", food: "food", iron: "iron", gold: "gold", wood: "wood" };
+export const WOOD = ["logs", "beams", "planks"], GOODS = [...WOOD, "stone", "food", "iron", "gold"], CALL = { logs: "timber", beams: "beams", planks: "planks", stone: "stone", food: "food", iron: "iron", gold: "gold", wood: "wood", water: "water", blankets: "blankets" };
 /* what else the town makes (Joseph, 23 Dec 2026: "I would like to have a hemp aspect ... make like tunics ... and you can just smoke it"; "expand more other resources"). These are counted one by one; the top bar keeps to its five.
    from: where it comes from. to: who uses it and what for. Nothing is here that nobody uses */
 export const WARE = {
