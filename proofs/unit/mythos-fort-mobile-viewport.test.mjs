@@ -29,3 +29,13 @@ test("fort125: main.js size() tracks visualViewport dimensions and orientationch
   assert.match(main, /function size\(\)\s*\{\s*const vv = window\.visualViewport/, "size() reads window.visualViewport");
   assert.match(main, /addEventListener\("orientationchange"/, "orientationchange triggers canvas resize");
 });
+test("browser full screen is opt-in and tracks the device exit button",async()=>{
+ const source=await import('node:fs/promises');
+ const base=new URL('../../pillars/mythos/fort/',import.meta.url);
+ const [html,js]=await Promise.all(['index.html','js/main.js'].map(n=>source.readFile(new URL(n,base),'utf8')));
+ assert.match(html,/button hidden[^>]+id="fullscreen"/);
+ assert.match(js,/document\.fullscreenEnabled/);
+ assert.match(js,/full\.onclick[\s\S]*root\.requestFullscreen\(\)/);
+ assert.match(js,/fullscreenchange",syncFull/);
+ assert.match(js,/await document\.exitFullscreen\(\)/);
+});

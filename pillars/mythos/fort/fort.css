@@ -304,3 +304,20 @@ body:is([data-show],[data-stroll],[data-plan]) #way{visibility:hidden!important}
 @keyframes benchDust{to{background-position-x:-272px}}
 @media(prefers-reduced-motion:reduce){#card .craft.working:before,#card .blaze:before{animation:none;background-position-x:-102px}}
 @media(max-height:485px){#plates{padding:8px 16px}#plates header{float:right;margin-left:8px}#plates strong{display:none}#plates select{width:calc(100% - 96px);margin:0 0 6px}#plates .plate-image{width:min(100%,calc((92dvh - 130px)*1.6875))}}
+/* Keep view tools reachable below browser chrome and in short landscape tabs. */
+#side[data-open]{z-index:13}
+@media(max-width:759px) and (orientation:portrait){
+ #side[data-open]{max-height:calc(100dvh - 236px - var(--safe-t) - var(--safe-b));overflow:auto;overscroll-behavior:contain;align-items:flex-end;width:170px;padding:6px;background:var(--solid);border:1px solid var(--line);border-radius:16px}
+ #side .ib{flex:none}
+ #card{max-height:min(49dvh,calc(100dvh - 190px));overscroll-behavior:contain}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #side{top:calc(8px + var(--safe-t));right:112px;gap:4px;max-width:calc(100vw - 320px);flex-wrap:wrap;justify-content:flex-end}
+ #side[data-open]{width:min(360px,calc(100vw - 130px));max-width:none;background:var(--solid);border-radius:15px;padding:6px}
+ #side[data-open] .ib::after{display:none}
+ #card,body[data-mode=build][data-plan] #card{left:10px;right:auto;bottom:calc(76px + var(--safe-b));width:min(46vw,430px);max-height:calc(100dvh - 145px - var(--safe-b) - var(--safe-t));overflow-y:auto}
+ #dock{bottom:var(--safe-b)}
+}
+@media(max-height:740px) and (min-width:760px) and (min-height:561px){
+ #side{max-height:calc(100dvh - 212px);flex-wrap:wrap-reverse}
+}
