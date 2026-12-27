@@ -257,10 +257,25 @@ body:is([data-show],[data-stroll],[data-plan]) #way{visibility:hidden!important}
   #pills{left:calc(8px + var(--safe-l));top:calc(94px + var(--safe-t))}
   body[data-mode=build] #pills{display:none}
   #dock{padding:3px calc(6px + var(--safe-r)) calc(4px + var(--safe-b)) calc(6px + var(--safe-l))}
-  #dock button{min-height:44px;gap:1px;font-size:11.5px}
+  #dock button{min-height:44px;gap:1px;font-size:12px}
   #tray{bottom:calc(52px + var(--safe-b));padding:4px 0}
   #tray.menu{height:min(196px,36dvh)}
   #tray.menu #tool{padding:3px 10px 0}
   #tray.menu #hint{min-height:30px}
   #card{bottom:calc(60px + var(--safe-b));max-height:calc(100dvh - 116px - var(--safe-t) - var(--safe-b));overflow:auto}
 }
+/* The plan is scrollable separately from the confirmation. */
+#card .shapes .pick-floors{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#c4a05b18;border:1px solid #c4a05b66;min-width:64px;min-height:48px}
+.pick-floors b{font:600 24px/1.2 Georgia,serif;color:var(--brass)}
+.floor-edit{display:flex;align-items:center;gap:12px;margin:10px 0}
+.floor-edit>div+div{flex:1;min-width:100px}
+.floor-edit p{font-size:13px;line-height:1.32;margin:3px 0}
+.floor-edit .tog{min-height:44px}
+.levels{display:grid;max-width:60%;min-width:50px;overflow:auto;gap:3px;max-height:min(196px,22dvh);overscroll-behavior:contain;padding:3px}
+.levels button,.levels span{height:44px;display:grid;place-items:center;border-radius:7px;padding:0;font-size:16px;font-weight:700}
+.levels button{color:#fff2d4;background:#715334;border:1px solid #debe7c88;box-shadow:inset 0 -3px 0 #0004}
+.levels button[data-h="2"]{background:#21625c;box-shadow:inset 0 -6px 0 #0004}
+.levels button[data-h="3"]{background:#785036;box-shadow:inset 0 -9px 0 #0005}
+.levels button:focus-visible{outline:2px solid #ffe0a2;outline-offset:0}
+.levels .garden{background:#45633c66;color:#a5c36a}
+#card .craft{color:var(--brass);margin-top:4px}

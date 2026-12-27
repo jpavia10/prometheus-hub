@@ -147,6 +147,28 @@ export function home(B, text, l, face = 0, site = false, own = [0, 0], style = "
       /* rafters: all of them while it is going up, only their feet once it is covered */
       if (L0 || site) { /* at the same places on the land however long it is, so the ones that stand can stay */ const A = [r.a0]; for (let u = Math.ceil((r.a0 + .05) * 8) / 8; u < r.a1 - .05; u += .125) A.push(u); A.push(r.a1); for (const [k, a] of A.entries()) { const [x, z] = pt(a, r.mid + s * (r.half + .02)); if (solved.hidden(r, x, z, r.y - .02)) continue; part("rafters", key + k + (s > 0 ? .1 : 0), "swing", () => { const [x1, z1] = pt(a, r.mid + s * (site ? .004 : r.half - .03)), [x0, z0] = pt(a, r.mid + s * (reach - .012)); B.bar([x0, Y(x0, z0) - .012, z0], [x1, Y(x1, z1) - .012, z1], .02, oak); }); } }
     }
+    // A lower roof dies into the upper wall. Dress both abutments with
+    // overlapping weather boards on thatch, folded metal on a tiled roof.
+    if (L1) r.end.forEach((other, end) => {
+      if (!other || other.g.k <= r.g.k) return;
+      const f = end ? 1 : -1, inset = S.inset(other.g.k);
+      const u = (end?r.a1:r.a0) + f*(S.inset(r.g.k)+inset-.019);
+      const strip = soft ? oak : {m:M.METAL,c:"#826e56",ao:1};
+      for (const side of [-1,1]) {
+        const point = (v, dx, dy) => {
+          const [x,z]=pt(u-f*dx, r.mid+side*v);
+          return [x,r.y+r.rise-m*v+th+.003+dy,z];
+        };
+        // Only dress the actual common length, never bridge an open return.
+        const lo = ax?other.x0:other.z0, hi=ax?other.x1:other.z1;
+        const a=Math.max(0,side>0?lo-r.mid:r.mid-hi), b=Math.min(reach,side>0?hi-r.mid:r.mid-lo);
+        if (b-a < .03) continue;
+        part("ridge",key+7+end,"set",()=>{
+          B.bar(point(a,0,.014),point(b,0,.014),.026,strip);
+          B.bar(point(a,.022,.004),point(b,.022,.004),.020,strip);
+        },{w:.28});
+      }
+    });
     /* the gable walls */
     r.end.forEach((o, e) => { if (o) return; const a = e ? r.a1 : r.a0, yaw = ax ? e ? 0 : PI : e ? HP : -HP, [x, z] = pt(a, r.mid), W = r.half, Hh = r.rise, tall = Hh > .7; B.at(x, r.y, z, yaw, () => {
       part("panels", key + 60 + e, "daub", () => B.poly([[-W, 0, -IN], [W, 0, -IN], [0, Hh, -IN]], { ...(K.solid || (K.stone && l === 5 && r.g.k === 1 ? K.stone : plaster)), uv: [[-W, 0], [W, 0], [0, Hh]], ao: [1, 1, .8] }));
