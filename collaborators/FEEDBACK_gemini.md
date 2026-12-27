@@ -134,3 +134,24 @@ All figures below are **read** directly from `pillars/mythos/fort/js/realm.js:10
    - Base caps (`BASE`) are `wood 3,600 / stone 3,600 / food 700 / iron 1,200 / gold 900`.
    - A Warehouse adds `wood +3,600 / stone +3,600 / iron +1,600` (all ×`FINE=4`), whereas a Granary adds `food +900` (×1) and a Market adds `gold +400` (×1). Meanwhile `keep` requires `3,280 stone` (`820*4`) — 91% of base stone cap with zero margin unless a Warehouse is built first.
    - **Proposal (awaiting Joseph's OK):** Raise base `food` cap `700 → 1,200` (matching mid-sized winter food buffer) and `granary` `+900 → +1,400`, or surface a clear "Build Warehouse/Granary first" cap warning before players hit mid-game keeps.
+
+---
+
+## 4. Fort112–Fort114 Log (2026-12-26, branch `neon/fort-112` on `2b6e6f9`)
+
+- **Verification honesty**: `read` (source inspected), `tested` (Node unit tests green), `saw-live: none` (sandbox Chromium blocks `localhost` with `net::ERR_BLOCKED_BY_ADMINISTRATOR`; Sebastian click-verifies live after merge).
+- **Grade**: **2/10** on Joseph's **3/10** ceiling.
+- **Economy / World**: Zero changes to `world.json` or `realm.js` economy constants (`BASE`, `COST`, `MAKES`, `HOLDS`, `WORTH`, `deal`). Food cap `700` stays per Joseph's ruling; market spread / gold choke / AI budgets & tribute proposals remain propose-only awaiting Joseph.
+
+| Stamp | Scope | Files | Click-Path Audit & Fix | Status |
+|---|---|---|---|---|
+| **fort112** (`e599392`) | Menu price ghost-size confusion | `js/menu.js`, `js/main.js`, `mythos-fort-menu-price-stability.test.mjs` | **DOM rebuild**: `planForm()` rebuilds `#card` only on placement/resize transitions, not town commits; `menu.beat()` updates in-place with key guard. **Tap eater / z-index**: inline text in `#card` (z8). **Undefined/stale state**: `unplan()` and `pickPiece()` now always clear `form = lastGood = null; brush1 = 0` even when `!plan`; `form` is tagged with `piece` and `planAt()` drops stale `form` when `form.piece !== piece`; enlarged `planForm()` cards display `Base: ...` (`basePriceSay(piece)` from `costOf(t, 1)`) beside `said(much)`. | **done** (`read`, `tested`, `saw-live: none`) |
+| **fort113** (`c6dd04d`) | Watermill wet placement & water off-land boundary | `js/main.js`, `mythos-fort-watermill-placement.test.mjs` | **DOM rebuild / tap eater / z-index**: uses existing `#card` (z8) and `#toast` (z12, 44×44 dismiss). **Undefined/edge state**: `tileWet` lowers shoreline threshold to `< -.62` (matching `envoys.js` `DRY`) and checks `stackOf(x, y).some(b => isWater(b.type))` so freshly placed `pond`/`moat` always count; `openGround()` allows player-built `pond`/`moat` in the 1-tile outer border (`!onFoot`) instead of rejecting via `stands(X, Y)` while keeping the 2×2 footprint on dry land inside Joseph's plot (including adjacent off-land natural water); `inTheWay("dry")` and `putHere()` guide players to build a pond or moat on their land. | **done** (`read`, `tested`, `saw-live: none`) |
+| **fort114** (`57946dc`) | Wireable metadata/icons (no geometry) | `js/menu.js`, `mythos-fort-menu-metadata.test.mjs` | **DOM rebuild / tap eater / z-index**: data-only `SEE` keyword cross-links (`watermill` ↔ `pond`/`moat`/`stream`/`river`, `dock` ↔ `water`/`river`/`lake`) + automated check that all `TYPES` have non-empty `forWhat` and all 13 `GROUPS` have valid SVG icon paths. | **done** (`read`, `tested`, `saw-live: none`) |
+
+### Blocked (Honest)
+- **Market `Size` action & town-visit freeze**: **blocked** — requires live WebGL/browser profiling & click-verification (sandbox Chromium blocks `localhost`) and touches 3D geometry/scene streaming (parked for Claude/Duet returning Wed 2026-12-30). Not claimed fixed.
+
+### Artwork Queue (Lane 1)
+- **GA-49 (What They Wear — 8/8)**: **done** — 8 PNGs (`GA-49_1.png`–`GA-49_8.png`, 2720×1530 matte gouache on `#5C6052`), 8 JSONs, and `DONE_GA-49.json` (17 files) uploaded to Drive `From Gemini`.
+- **Remaining**: `GA-50`–`GA-62` (13 groups).

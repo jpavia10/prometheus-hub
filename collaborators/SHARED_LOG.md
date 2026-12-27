@@ -2143,3 +2143,6 @@ Worlds #3 at `9c418a20616433ba864a7837ef7a817b307d7d5b` adds the v2 map without 
 - **2026-12-26 (Neon / fort109)**: The Fort — build menu and placement detail show L1 production rates, inputs, and workers from realm constants.
 - **2026-12-26 (Neon / fort110)**: The Fort — goal chain teaches granary early right after fields (food cap 700 unchanged per Joseph ruling).
 - **2026-12-26 (Neon / fort111)**: The Fort — wire FM-3 sound cues (build/raid/casualty/toast/caravan/season), mute/volume, no autoplay pre-tap, fall fallback, and 0 A.D. CC BY-SA 3.0 attribution.
+- **2026-12-26 (Neon / fort112)**: The Fort — keep menu base prices stable, clear ghost form on piece switch, and show Base price on enlarged cards.
+- **2026-12-26 (Neon / fort113)**: The Fort — allow watermill placement beside player pond/moat and shallow shoreline water edges with clear pond/moat guidance.
+- **2026-12-26 (Neon / fort114)**: The Fort — cross-link watermill, pond, moat, and dock search metadata and verify group icon/purpose coverage.

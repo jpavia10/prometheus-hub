@@ -18,6 +18,28 @@ re-fix what is already verified PASS below without checking overlap first.
 
 ---
 
+## 2026-12-26: FM-8 on fort111 — queue/toast/stores/menu/sound PASS; Joseph cart feedback
+
+### Verified PASS in play (**played**, FM-8, elapsed 2:56/8h)
+- Restart fresh exact stores/goal/army gone.
+- Queue goal text (fort106): "Current goal: Build three homes · 0 of 3",
+  undefined fixed, ETA/waiting detail present.
+- Toast dismiss (fort107): Dismiss click removed tribute toast.
+- Stores tap breakdown every resource (fort108): wood timber/beams/planks
+  + firewood, stone rough/cut, food bread, iron ingots, gold coin.
+- Menu rates (fort109): lumber camp L1 52 wood/min, houses 3 beds.
+- Sound (fort111): enabled, music audible; triggers not isolated.
+- Granary goal after fields (fort110): pending play.
+
+### Joseph design feedback (**played** by Joseph, 2026-12-26)
+- Wall construction hauling unrealistic: people hand-carrying 24 stone
+  blocks to a wall, no cart. Heavy loads must use a cart/wagon; carriers
+  only for light loads; cart capacity literal, stone blocks visible in cart.
+- Cart delivery animation must differ per wood kind: timber logs vs beams
+  vs planks distinct in cart (prior entry).
+- Joseph ruling: Neon attempts cart work now, do not wait for Claude.
+  Placeholder-grade result can be redone by Claude Wed 2026-12-30.
+
 ## 2026-12-26: FM-8 on fort105 — stores/watermill PASS, wet unproven, price ghost-size confusion
 
 ### Verified PASS in play (**played**, FM-8)
