@@ -155,3 +155,23 @@ All figures below are **read** directly from `pillars/mythos/fort/js/realm.js:10
 ### Artwork Queue (Lane 1)
 - **GA-49 (What They Wear — 8/8)**: **done** — 8 PNGs (`GA-49_1.png`–`GA-49_8.png`, 2720×1530 matte gouache on `#5C6052`), 8 JSONs, and `DONE_GA-49.json` (17 files) uploaded to Drive `From Gemini`.
 - **Remaining**: `GA-50`–`GA-62` (13 groups).
+
+## 2026-12-26 — Gemini Neon (`fort115`–`fort116`, branch `neon/fort-115` on `6c3c281`) + `GA-52` Artwork
+
+### Lane 1 — Artwork (`GA-52` Lord Joseph and the Heroes in Action)
+- **DONE (12/12)**: Generated and uploaded 25 files (12 × 2720×1530 PNG + 12 JSON metadata with `story` & 3 `look_for` items + `DONE_GA-52.json`) to Drive `From Gemini`.
+- **Remaining queue**: `GA-53`–`GA-62` (10 groups).
+
+### Lane 2 — Joseph Cart Lane (`fort115`–`fort116`)
+- **`fort115` (`844ded4`) — Heavy-load cart dispatch & light-only hand-carry (`haul.js`)**:
+  - Root cause: `haul.js:50` blocked carts whenever `n < MAN * 3` (60), so single wall tiles (`24` stone) and short wall stretches (`48` stone) were refused by carts and hand-carried by foot porters (`MAN = 20` stone each).
+  - Fix: Exported `HEAVY = Set(["stone","logs","beams","planks","iron"])`, `HEAVY_CART = 12`, `HEAVY_HAND = 10`. Carts now dispatch for any job or salvage heap with `>= 12` heavy units and haul up to full `CART = 160`. Foot porters skip heavy goods `>= 12` and only carry light goods (`<= MAN`) or small heavy remainders (`< 12`, capped at `HEAVY_HAND = 10`).
+  - Tests: `proofs/unit/mythos-fort-cart-hauling.test.mjs` (4/4 pass) + `proofs/unit/mythos-fort-haul.test.mjs` (14/14 pass).
+- **`fort116` (`72fd2b0`) — Literal cart load visuals & per-wood-kind delivery animation (`goods.js`, `traffic.js`, `sites.js`)**:
+  - Fixed off-center stone block placement on cart bed (`aboard()` now centers 2×5 masonry rows at `±0.048` with running-bond stagger on upper courses).
+  - Made wood-kind stacks on the cart bed distinct: `logs` stack in a 4-3-2-1 pyramid cradle overhanging the tail (`z = -0.02`), `beams` stack in a crisp 5-wide squared grid (`p_beams` refined to `.032×.032×.44`), and `planks` stack in 2 wide flat staggered columns.
+  - Added pure helper `cartPiecePose()` in `goods.js` wired into `sites.js` so cart loading/unloading differs per material (`logs` roll off the side, `beams` slide straight off the rear tailboard, `planks` lift vertically and fan sideways, `stone` hefts and lowers off the bed).
+  - Tests: `proofs/unit/mythos-fort-cart-visuals.test.mjs` (4/4 pass).
+- **Guardrails verified**: Zero `world.json` or economy constant changes (food cap `700` untouched; market spread/gold choke/AI budget proposals remain propose-only); stockyard literal bounded rendering remains parked for Claude; `DEPLOY_STAMP.txt` + `sw.js` synced at `fort116`.
+- **Verification**: `read` (`haul.js`, `goods.js`, `traffic.js`, `sites.js`, `mythos-fort-haul.test.mjs`, `FEEDBACK_muse.md`), `tested` (all listed unit tests green in Node), `saw-live: none` (sandbox Chromium blocks localhost; needs Sebastian live click-verify after merge).
+- **Fort grade**: **2/10** (on Joseph's 3/10 ceiling).
