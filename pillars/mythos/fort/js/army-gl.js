@@ -44,6 +44,39 @@ void main(){ vec3 p=position*1., n=nrm.xyz; int b=int(mtl.x+.5), a=int(iB.x+.5);
       eL=eR=elbow;
     }
     else if(a==28){aL=aR=vec2(1.05+.67*S,.02);eL=eR=.63-.16*S;lean=.19-.13*S;hd=-.13; lL=.20;lR=-.18;kL=.12;kR=.14;}
+    // Brace on both legs, tap the block level with the free hand beside it.
+    else if(a==29){
+      float f=fract(t/6.2831853);
+      float lift=smoothstep(.06,.58,f)*(1.-smoothstep(.58,.76,f));
+      float recoil=.12*max(0.,1.-abs(f-.82)*16.);
+      aR=vec2(.82+.74*lift+recoil,.09);eR=.49+.45*lift;wp=.27-.22*lift;
+      aL=vec2(.89,-.10);eL=.32;lean=.80-.26*lift;tw=.06-.16*lift;
+      lL=.98;lR=.38;kL=1.28;kR=1.41;drop=.12;hd=.18;
+    }
+    // Hand over hand on the two falls. Lean back under the suspended load.
+    else if(a==30){
+      float take=.5+.5*S;
+      aL=vec2(1.06+.89*take,-.08);aR=vec2(1.95-.89*take,-.08);
+      eL=.38+.42*(1.-take);eR=.38+.42*take;
+      lean=-.10-.12*abs(C);tw=.14*S;hd=-.29;
+      lL=.38;lR=-.15;kL=.44;kR=.18;drop=.025+.022*abs(C);
+    }
+    // Ascend and descend facing the rungs. Opposite foot and hand advance.
+    else if(a==31){
+      aL=vec2(1.82+.39*S,.04);aR=vec2(1.82-.39*S,.04);
+      eL=.56-.35*S;eR=.56+.35*S;
+      lL=.68-.44*S;lR=.68+.44*S;kL=.80-.44*S;kR=.80+.44*S;
+      tw=.08*S;lean=.14;hd=-.24;
+    }
+    // Timber mallet. Long backswing, quick strike and a short rebound.
+    else if(a==32){
+      float f=fract(t/6.2831853);
+      float lift=smoothstep(.04,.59,f)*(1.-smoothstep(.59,.76,f));
+      float recoil=.17*max(0.,1.-abs(f-.83)*14.);
+      aR=vec2(.84+.99*lift+recoil,.13);eR=.56+.57*lift;wp=.32-.48*lift;
+      aL=vec2(.97,-.08);eL=.39;lean=.34-.29*lift;
+      tw=.16-.34*lift;hd=.10;lL=.24;lR=-.11;kL=.24+.12*(1.-lift);kR=.15;
+    }
     else if(a==26){ aL=vec2(.30+.16*S,.10); aR=vec2(.30-.16*S,.10); eL=1.08+.20*S; eR=1.08-.20*S; hd=.24+.05*sin(t*2.); hy=.10*C; lean=-.05; lL=.10; lR=-.06; }
     bool L=b==2||b==4||b==6||b==8||b==11; float sx=L?-1.:1.;
     if(b==10){ vec3 h=vec3(sx*.125,.48,.03); p-=h; p=rx(p,-wp); n=rx(n,-wp); p+=h; } if(b==4||b==5||b==10||b==11){ vec3 e=vec3(sx*.125,.60,0.); float q=L?eL:eR; p-=e; p=rx(p,-q); n=rx(n,-q); p+=e; } if(b==2||b==3||b==4||b==5||b==10||b==11){ vec3 s=vec3(sx*.115,.745,0.); vec2 q=L?aL:aR; p-=s; p=rx(p,-q.x); n=rx(n,-q.x); p=rz(p,sx*q.y); n=rz(n,sx*q.y); p+=s; }

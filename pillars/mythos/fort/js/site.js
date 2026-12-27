@@ -195,9 +195,9 @@ export function plot(now, was, secs, free = () => true) {
 
   /* ---- cues: who has to be where, and when ---- */
   const cues = [], least = 2.3 / secs; let q = null; for (const t of [...down, ...up]) { const gone = t.in0 < 0, a = gone ? t.out0 : t.in0, b = gone ? t.out1 : t.in1, name = STAGES[t.stage], e = edgeAt(t.x, t.z, t.nx / 127, t.nz / 127), roof = ["roof", "ridge", "rafters", "chimney"].includes(name) && t.y > .3, k = e.k; if (q && q.gone === gone && (q.name === name && q.k === k && b - q.a < least * 2.6 || b - q.a < least)) { if (q.k !== k || q.name !== name) { q.b = Math.max(q.b, b); continue; } q.b = Math.max(q.b, b); q.n++; q.x += (t.x - q.x) / q.n; q.z += (t.z - q.z) / q.n; q.y += (t.y - q.y) / q.n; continue; } q = { k, a, b, n: 1, name, how:t.how, gone, e, x: t.x, z: t.z, y: t.y, roof }; cues.push(q); }
-  const LOAD = { footing: "carrystone", chimney: "carrystone", sill: "carrylog", frame: "carrylog", floor: "carrylog", rafters: "carrylog", roof: soft(box) ? "carrywheat" : "carrystone", ridge: soft(box) ? "carrywheat" : "carrystone", stakes: "carrylog", wattle: "carrylog", panels: "carrysack", joinery: "carrylog", dressing: "carrybasket", ground: null }, ACT = { ground: [5, "hoe"], footing: [4, "hammer"], sill: [4, "hammer"], frame: [4, "hammer"], floor: [4, "hammer"], rafters: [4, "hammer"], stakes: [4, "hammer"], wattle: [5, null], panels: [5, null], roof: [4, "hammer"], ridge: [4, "hammer"], chimney: [5, null], joinery: [4, "hammer"], dressing: [5, null] };
-  const deckAt = (e, t, y) => { let d = null; for (const b of decks) if (b.e.k === e.k && t >= b.a - 3 / secs && t <= b.b) for (const q of b.lifts) if (q.y <= y - .02 && t >= q.a) d = q; return d; };
-  for (const c of cues) { const e = c.e, m = Math.max(.02, e.len / 2 - .1), u = clamp((c.x - e.x) * e.tx + (c.z - e.z) * e.tz, -m, m), v = Math.min(.34, e.len / 2 - .04), dk = c.y > .3 ? deckAt(e, c.a, c.y) : null, at = (o, w) => [e.x + e.a * o + e.tx * w, e.z + e.b * o + e.tz * w]; c.face = Math.atan2(-e.a, -e.b); c.load = c.how === "lay" ? "carrystone" : c.how === "cob" ? "carrysack" : LOAD[c.name]; [c.act, c.gear] = ACT[c.name]; if (dk) { const [gx, gz] = at(.36, v), [tx, tz] = at(.13, v); c.foot = [gx, gz]; c.top = [tx, dk.y + .02, tz]; if (c.roof && c.y > dk.y + .3) { c.x += e.a * .05; c.z += e.b * .05; c.spot = [c.x + e.a * .10, c.y + .03, c.z + e.b * .10]; } else { const [x, z] = at(.12, u); c.spot = [x, dk.y + .02, z]; } } else { const [x, z] = at(.27, u); c.spot = [x, 0, z]; } }
+  const LOAD = { footing: "carrystone", chimney: "carrystone", sill: "carryplank", frame: "carryplank", floor: "carryplank", rafters: "carryplank", roof: soft(box) ? "carrywheat" : "carrystone", ridge: soft(box) ? "carrywheat" : "carrystone", stakes: "carryplank", wattle: "carryplank", panels: "carrysack", joinery: "carryplank", dressing: "carrybasket", ground: null }, ACT = { ground: [5, "hoe"], footing: [29, "hammer"], sill: [32, "hammer"], frame: [32, "hammer"], floor: [32, "hammer"], rafters: [32, "hammer"], stakes: [32, "hammer"], wattle: [5, null], panels: [5, null], roof: [32, "hammer"], ridge: [32, "hammer"], chimney: [29, "hammer"], joinery: [32, "hammer"], dressing: [5, null] };
+  const deckAt = (e, t, y) => { let d = null; for (const b of decks) if (b.e.k === e.k && t >= b.a - 3 / secs && t <= b.b) for (const q of b.lifts) if (q.y <= y - .02 && t >= q.a) d = {...q,off:b.b}; return d; };
+  for (const c of cues) { const e = c.e, m = Math.max(.02, e.len / 2 - .1), u = clamp((c.x - e.x) * e.tx + (c.z - e.z) * e.tz, -m, m), v = Math.min(.34, e.len / 2 - .04), dk = c.y > .3 ? deckAt(e, c.a, c.y) : null, at = (o, w) => [e.x + e.a * o + e.tx * w, e.z + e.b * o + e.tz * w]; c.face = Math.atan2(-e.a, -e.b); c.load = c.how === "lay" ? "carrystone" : c.how === "cob" ? "carrysack" : LOAD[c.name]; [c.act, c.gear] = c.how==="lay" ? [29,"hammer"] : ACT[c.name]; if (dk) { c.off=dk.off; const [gx, gz] = at(.36, v), [tx, tz] = at(.13, v); c.foot = [gx, gz]; c.top = [tx, dk.y + .02, tz]; if (c.roof && c.y > dk.y + .3) { c.x += e.a * .05; c.z += e.b * .05; c.spot = [c.x + e.a * .10, c.y + .03, c.z + e.b * .10]; } else { const [x, z] = at(.12, u); c.spot = [x, dk.y + .02, z]; } } else { const [x, z] = at(.27, u); c.spot = [x, 0, z]; } }
   return { mesh: G, T, V, phases, lifts, cues, cart, yard: [yard.x, yard.z], ox, oz, secs, wall, inside: within(wall), edges, box, unseen, stays: W ? W.parts.filter((t) => kept.has(t.sig)).length / W.parts.length : 0 };
 }
 /* is a spot inside a wall */
@@ -213,16 +213,82 @@ export function around(a, b, inside) {
   const R = 4, x0 = Math.floor(Math.min(a[0], b[0])) - 5, z0 = Math.floor(Math.min(a[1], b[1])) - 5, w = (Math.ceil(Math.max(a[0], b[0])) + 5 - x0) * R, d = (Math.ceil(Math.max(a[1], b[1])) + 5 - z0) * R, id = (p) => clamp(Math.round((p[0] - x0) * R), 0, w - 1) + clamp(Math.round((p[1] - z0) * R), 0, d - 1) * w, pos = (k) => [x0 + (k % w) / R, z0 + Math.floor(k / w) / R]; const from = new Int32Array(w * d).fill(-2), Q = [id(a)], goal = id(b); from[Q[0]] = -1; for (let h = 0; h < Q.length; h++) { const k = Q[h]; if (k === goal) break; const x = k % w, z = Math.floor(k / w); for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { const X = x + i, Z = z + j, n = X + Z * w; if (X < 0 || Z < 0 || X >= w || Z >= d || from[n] !== -2) continue; const p = pos(n); if (n !== goal && (inside(p[0] + .06, p[1] + .06) || inside(p[0] - .06, p[1] - .06))) continue; from[n] = k; Q.push(n); } }
   if (from[goal] === -2) return [a, b]; const L = []; for (let k = goal; k >= 0; k = from[k]) L.push(pos(k)); L.reverse(); L[0] = a; L[L.length - 1] = b; const o = [a]; for (let i = 0; i < L.length - 1;) { let j = L.length - 1; while (j > i + 1 && hit(L[i], L[j])) j--; o.push(L[j]); i = j; } return o;
 }
-/* one builder's day: for each of his cues the walk to it, by way of the heap, then the work. Times in seconds of the job */
+/* Fit each builder's journeys into the same clock used by the mesh. A
+   long job can afford a fetch. A short job needs a crew on the platform
+   handing off pieces. Never run a backlog of gestures after the work. */
 export function dayOf(job, j, n) {
-  const mine = job.cues.filter((_, i) => i % n === j), out = []; let here = [job.yard[0] + (j - (n - 1) / 2) * .22, 0, job.yard[1] + .1]; const start = here, V = .62, legs = (P) => { let l = 0; const L = P.map((p, i) => { if (i) l += hyp(p[0] - P[i - 1][0], p[1] - P[i - 1][1], p[2] - P[i - 1][2]); return l; }); return { P, L, len: l }; }; const flat = (a, b) => around([a[0], a[2]], [b[0], b[2]], job.inside).map((p) => [p[0], 0, p[1]]); let t = 0;
-  const climb = (c, back) => { const P = c.top ? [[c.foot[0], 0, c.foot[1]], c.top, c.spot] : [c.spot]; return back ? [...P].reverse() : P; }; let last = null;
-  for (const c of mine) { const a = c.a * job.secs, b = c.b * job.secs, heap = [job.yard[0], 0, job.yard[1]]; const go = c.load && !c.gone, P = []; if (last) P.push(...climb(last, 1)); else P.push(here); const g = P[P.length - 1]; let w1 = null; if (go) { P.push(...flat(g, heap).slice(1)); w1 = legs(P); } const Q = [go ? heap : g]; if (go || !last || true) { const C = climb(c), f = go ? P : null; void f; Q.push(...flat(Q[0], C[0]).slice(1), ...C.slice(1)); } const w2 = legs(go ? Q : [...P.slice(0, -1), ...Q]); const need = ((w1 ? w1.len : 0) + w2.len) / V, room = Math.max(.4, a - t), hurry = Math.max(1, need / Math.max(room, need * .45)), dur = need / hurry, leave = Math.max(t, a - dur); if (w1) out.push({ kind: "walk", t0: leave, t1: leave + w1.len / V / hurry, w: w1 }); const m = leave + (w1 ? w1.len / V / hurry : 0); out.push({ kind: "walk", t0: m, t1: m + w2.len / V / hurry, w: w2, load: go ? c.load : null }); const s = m + w2.len / V / hurry; out.push({ kind: "work", t0: s, t1: Math.max(b, s + .3), c }); t = Math.max(b, s + .3); last = c; here = c.spot; }
-  return { L: out, start };
+  const heap=[job.yard[0],0,job.yard[1]];
+  const start=[heap[0]+(j-(n-1)/2)*.17,0,heap[2]+.08];
+  const legs=P=>{
+    let len=0;
+    const L=P.map((p,i)=>{
+      if(i)len+=hyp(p[0]-P[i-1][0],p[1]-P[i-1][1],p[2]-P[i-1][2]);
+      return len;
+    });
+    return {P,L,len};
+  };
+  const flat=(a,b)=>around([a[0],a[2]],[b[0],b[2]],job.inside).slice(1).map(p=>[p[0],0,p[1]]);
+  const climb=c=>c.top?[[c.foot[0],0,c.foot[1]],c.top,c.spot]:[c.spot];
+  const journey=(from,to,fetch=false)=>{
+    const A=from?climb(from).reverse():[start], B=climb(to);
+    const g=A[A.length-1];
+    return fetch ? [legs([...A,...flat(g,heap)]),legs([heap,...flat(heap,B[0]),...B.slice(1)])]
+      : [legs([...A,...flat(g,B[0]),...B.slice(1)])];
+  };
+  // The two falls are worked from under opposite ends of the crosshead.
+  const pulls=j<2?(job.lifts||[]).map(l=>{
+    const a=Math.sin(l.turn),b=Math.cos(l.turn),u=(j?1:-1)*Math.min(.47,l.len*.39);
+    return {a:l.a,b:l.b,act:30,face:l.turn+PI,name:"tackle",
+      spot:[l.x+a*.390+b*u,0,l.z+b*.390-a*u]};
+  }):[];
+  const mine=job.cues.filter((_,i)=>i%n===j);
+  const out=[], speed=1.10, sec=job.secs;
+  let last=null,t=0;
+  for(const c of [...mine,...pulls].sort((a,b)=>a.a-b.a || b.act-a.act)){
+    const pulling=c.act===30;
+    const a=c.a*sec;
+    let b=c.b*sec;
+    if(!pulling){
+      if(pulls.some(l=>l.a<=c.a&&c.a<l.b))continue;
+      const next=pulls.find(l=>l.a>c.a);
+      if(next && (next.a-c.b)*sec<12)
+        b=Math.min(b,next.a*sec-journey(c,next)[0].len/speed-.06);
+    }
+    // A platform can be struck before the building is complete. Reserve
+    // a real way down, even when this is the last task for this builder.
+    const exit=c.top?legs(climb(c).reverse()):null;
+    if(exit)b=Math.min(b,c.off*sec-exit.len/speed);
+    const hold=pulling ? .08 : Math.min(.42,(c.b-c.a)*sec*.52);
+    if(b-Math.max(t,a)<hold)continue;
+    let route=journey(last,c),distance=route[0].len;
+    if(t+distance/speed>b-hold)continue;
+    if(c.load&&!c.gone&&!pulling&&!c.top&&(!last?.top||a-t>2)){
+      const via=journey(last,c,true),d=via[0].len+via[1].len;
+      if(t+d/speed<=b-hold&&d<=distance+Math.max(1.5,(a-t)*.82)){
+        route=via;distance=d;
+      }
+    }
+    const pace=clamp(distance/Math.max(.01,a-t),.64,speed);
+    t=Math.max(t,a-distance/pace);
+    for(let i=0;i<route.length;i++){
+      const w=route[i],duration=w.len/pace;
+      if(duration>.00001)out.push({kind:"walk",t0:t,t1:t+duration,w,load:i?c.load:null});
+      t+=duration;
+    }
+    out.push({kind:"work",t0:t,t1:b,c});
+    t=b;last=c;
+    if(exit){
+      const ground=exit.P.at(-1);
+      out.push({kind:"walk",t0:t,t1:t+exit.len/speed,w:exit});
+      t+=exit.len/speed;
+      last={spot:ground};
+    }
+  }
+  return {L:out,start};
 }
 /* where he is at a moment */
 export function whereIs(day, t) {
-  const L = day.L; let k = L.length - 1; while (k > 0 && L[k].t0 > t) k--; const s = L[k]; if (!s || t < L[0].t0) return { p: day.start, a: null, act: 0, gear: null }; if (s.kind === "work") { const c = s.c; if (t > s.t1 + .2) return { p: c.spot, a: c.face, act: 0, gear: null, up: !!c.top }; return { p: c.spot, a: c.face, act: c.act, gear: c.gear ? [c.gear] : null, up: !!c.top }; }
-  const q = clamp((t - s.t0) / Math.max(.01, s.t1 - s.t0), 0, 1) * s.w.len, { P, L: D } = s.w; let i = 1; while (i < P.length - 1 && D[i] < q) i++; const a = P[i - 1], b = P[i] || a, l = (D[i] || 0) - D[i - 1] || 1, f = clamp((q - D[i - 1]) / l, 0, 1), dx = (b[0] - a[0]), dz = (b[2] - a[2]), steep = Math.abs(b[1] - a[1]) > hyp(dx, dz); return { p: [a[0] + dx * f, a[1] + (b[1] - a[1]) * f, a[2] + dz * f], a: hyp(dx, dz) > .001 ? Math.atan2(dx, dz) + (steep && b[1] < a[1] ? PI : 0) : null, act: steep ? 4 : t > s.t1 ? 0 : s.load ? 6 : 1, walked: q, climb: steep, gear: s.load && !steep ? [s.load] : null };
+  const L = day.L; let k = L.length - 1; while (k > 0 && L[k].t0 > t) k--; const s = L[k]; if (!s || t < L[0].t0) return { p: day.start, a: null, act: 0, gear: null }; if (s.kind === "work") { const c = s.c; if (t > s.t1) return { p: c.spot, a: c.face, act: 0, gear: null, up: !!c.top }; return { p: c.spot, a: c.face, act: c.act, elapsed:t-s.t0, gear: c.gear ? [c.gear] : null, up: !!c.top }; }
+  const q = clamp((t - s.t0) / Math.max(.01, s.t1 - s.t0), 0, 1) * s.w.len, { P, L: D } = s.w; let i = 1; while (i < P.length - 1 && D[i] < q) i++; const a = P[i - 1], b = P[i] || a, l = (D[i] || 0) - D[i - 1] || 1, f = clamp((q - D[i - 1]) / l, 0, 1), dx = (b[0] - a[0]), dz = (b[2] - a[2]), steep = Math.abs(b[1] - a[1]) > hyp(dx, dz); return { p: [a[0] + dx * f, a[1] + (b[1] - a[1]) * f, a[2] + dz * f], a: hyp(dx, dz) > .001 ? Math.atan2(dx, dz) + (steep && b[1] < a[1] ? PI : 0) : null, act: t > s.t1 ? 0 : steep ? 31 : s.load ? 6 : 1, walked: q, climb: steep && t<=s.t1, gear: s.load && !steep && t<=s.t1 ? [s.load] : null };
 }
 void ease; void sizeOf;

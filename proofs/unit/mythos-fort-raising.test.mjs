@@ -57,3 +57,26 @@ test('an existing house keeps its members and has no new lifting frame',()=>{
   const j=plot(home,home,105);
   assert.equal(j.stays,1); assert.equal(j.lifts.length,0);
 });
+
+import { dayOf, whereIs } from '../../pillars/mythos/fort/js/site.js';
+test('a solo builder and paired hands reach both tackles in time and keep to the clock',()=>{
+  for(let crew=1;crew<=4;crew++)for(let i=0;i<crew;i++){
+    const day=dayOf(job,i,crew);
+    assert.equal(whereIs(day,job.secs).p[1],0);
+    let end=0;
+    for(const s of day.L){
+      assert.ok(s.t0>=end-1e-9&&s.t1>=s.t0);
+      assert.ok(s.t1<=job.secs);
+      if(s.w)assert.ok(s.w.len/(s.t1-s.t0)<=1.101);
+      else assert.ok(s.t1<=s.c.b*job.secs+1e-6);
+      assert.notEqual(s.load,'carrylog');
+      end=s.t1;
+    }
+    if(i<2)for(const l of job.lifts){
+      const p=whereIs(day,(l.a+l.b)/2*job.secs);
+      assert.equal(p.act,30);assert.equal(p.gear,null);
+      assert.equal(p.p[1],0);assert.ok(!job.inside(p.p[0],p.p[2]));
+      assert.deepEqual(p,whereIs(day,(l.a+l.b)/2*job.secs));
+    }
+  }
+});
