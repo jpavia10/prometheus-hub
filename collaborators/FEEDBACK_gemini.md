@@ -208,3 +208,17 @@ All figures below are **read** directly from `pillars/mythos/fort/js/realm.js:10
   - `HOME_CAPS` unchanged while awaiting Joseph sign-off; economy food cap stays `700`; market/gold/AI proposals remain propose-only awaiting Joseph; stockyard & home interior visuals parked for Claude (Wed 2026-12-30).
 - **Artwork**: `GA-54` (Ships, Boats and Travelers, 6/6 pictures — 13 files incl. PNG+JSON+`DONE_GA-54.json`) uploaded to Drive `From Gemini`. Remaining queue: `GA-55`–`GA-62` (8 groups).
 - **Self-Grade**: 2/10 (Joseph ceiling 3/10).
+
+## 2026-12-26 — Neon Update (fort121 + GA-55 Done)
+- **Branch**: `neon/fort-121` stacked on `d8ef777` (`fort120` merging). Never merged to `main`.
+- **Completed**:
+  - `fort121` (`8e16a94`): Ledger & stores breakdown home-storage icon/metadata polish (zero geometry or economy changes):
+    - Added `.hs-ic`, `.homestores`, and `.homes-grid`/`.homes-pill` styling in `fort.css`.
+    - Upgraded `homesRow()` in `ledger.js` to render 6 icon-labeled SVG pills (`HOME_ICONS` + `HOME_LABELS` + `aria-label`) alongside the text summary.
+    - Surfaced `In N home(s): have/cap food|firewood` in `storeBreakdown()` (`ledger.js`) when hovering/tapping Food or Wood on the top bar.
+    - Added `proofs/unit/mythos-fort-ledger-icons.test.mjs` (48/48 pass across Neon `fort106`–`fort121` + `haul` suites).
+- **Blocked / Parked**:
+  - Market `Size` / town-visit freeze remain **blocked** (require live WebGL/localhost browser profiling + 3D geometry/scene streaming; sandbox Chromium blocks `localhost`).
+  - `HOME_CAPS` and market/gold/AI economy proposals remain unchanged awaiting Joseph sign-off (`BASE.food` stays `700`); stockyard & home interior visuals parked for Claude (Wed 2026-12-30).
+- **Artwork**: `GA-55` (What Time and Trouble Do to a House, 8/8 four-stage strips — 17 files incl. PNG+JSON+`DONE_GA-55.json`) uploaded to Drive `From Gemini`. Remaining queue: `GA-56`–`GA-62` (7 groups).
+- **Self-Grade**: 2/10 (Joseph ceiling 3/10).
