@@ -17,6 +17,18 @@ Other agents: read the newest entry before starting Fort work, and do not
 re-fix what is already verified PASS below without checking overlap first.
 
 ---
+## 2026-12-26: FM-8 on fort114 — watermill wet PASS, menu price partial FAIL, granary PASS; Joseph hand-carry caps
+
+### Verified in play (**played**, FM-8)
+- Granary goal after fields (fort110): PASS, fields done, "Next: Build a granary", built.
+- Watermill wet placement (fort113): PASS via free pond inside land, ghost green, built beside pond wheel visible.
+- Menu price stability (fort112): PARTIAL FAIL. Base prices stable on reopen, but after pond paint same menu shifted (windmill 1280/320 -> 360/240, bakery 960/320 -> 160/80, granary 320/128 -> 335/35). Prices still follow last ghost/paint size.
+
+### Joseph hand-carry caps (**played**/ruled by Joseph, 2026-12-26) — fort117 spec
+Hand-carry maximums, real-world inferred; everything above goes by cart:
+- Stone 2, beams 0 (never by hand), planks 4, logs/timber 0 (cart/drag), firewood 6 sticks.
+- Iron ingots 2, gold coin 200 (sack), food: bread 10 / grain sack 1, tools 2, cloth bolts 2, barrels 0 (roll/cart), water buckets 2.
+- Note fort115 ships heavy>=12 cart / hand<=10, which does NOT yet meet these caps; fort117 must tighten per-kind.
 
 ## 2026-12-26: FM-8 on fort111 — queue/toast/stores/menu/sound PASS; Joseph cart feedback
 
