@@ -1,8 +1,8 @@
-/* fort115: Heavy loads (e.g. 24-stone wall) must use a cart/wagon; foot porters carry light loads only. */
+/* fort115 + fort117: Heavy/over-cap loads use carts; only loads within Joseph's per-good HAND_CAP are hand-carried. */
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Realm, costOf } from "../../pillars/mythos/fort/js/realm.js";
-import { Haul, MAN, CART, HEAVY, HEAVY_CART, HEAVY_HAND } from "../../pillars/mythos/fort/js/haul.js";
+import { Haul, MAN, CART, HEAVY_CART, HAND_CAP, handCap } from "../../pillars/mythos/fort/js/haul.js";
 import { footFor, tilesOf } from "../../pillars/mythos/fort/js/pieces.js";
 import { sum } from "../../pillars/mythos/fort/js/goods.js";
 
@@ -123,36 +123,31 @@ test("fort115: multi-tile wall stretch (96 stone) uses carts and never exceeds C
   assert.equal(footHeavy, 0, "no foot porter carried heavy stone load");
 });
 
-test("fort115: light loads (lantern / farm) are hand-carried by porters without dispatching carts", () => {
-  const [r, h, w] = town([B("warehouse", 2512, 2500)]);
-  const lamp = B("lantern", 2500, 2510);
-  assert.ok(r.pay(costOf("lantern"), 1, "lantern"));
-  const [id] = r.lay([{ up: lamp }]);
+test("fort115/fort117: hand-eligible light load (4 planks) is hand-carried without dispatching a cart", () => {
+  const [r, h] = town([B("warehouse", 2512, 2500)]);
+  const job = (h.loads["light:1"] = {
+    load: true, x: 2500, y: 2510, yard: [2500, 2510, 1, 1],
+    need: { planks: HAND_CAP.planks },
+    got: {},
+  });
 
   let cartDispatched = 0;
   let footCarried = 0;
   run(r, 120, () => {
     for (const q of h.hands) {
-      if (q.w !== id || !q.load) continue;
+      if (q.w !== "light:1" || !q.load) continue;
       if (q.cart) cartDispatched++;
       else {
         footCarried++;
         for (const [g, amt] of Object.entries(q.load)) {
-          if (HEAVY.has(g)) assert.ok(amt <= HEAVY_HAND, `hand-carried ${g}=${amt} exceeds HEAVY_HAND`);
+          assert.ok(amt <= handCap(g), `hand-carried ${g}=${amt} exceeds handCap(${g})=${handCap(g)}`);
         }
-      }
-    }
-    for (const e of r.events.splice(0)) {
-      if (e.type === "built") {
-        const up = e.tiles.flatMap((t) => t.up);
-        w.list = [...w.list, ...up];
-        r.changed(up);
       }
     }
   });
 
-  assert.equal(r.works[id], undefined, "lantern finished");
-  assert.equal(cartDispatched, 0, "light lantern job did not dispatch a cart");
+  assert.equal(job.got.planks, HAND_CAP.planks, "light planks load delivered");
+  assert.equal(cartDispatched, 0, "hand-eligible load did not dispatch a cart");
   assert.ok(footCarried > 0, "foot porters carried the light load");
 });
 

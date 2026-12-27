@@ -175,3 +175,22 @@ All figures below are **read** directly from `pillars/mythos/fort/js/realm.js:10
 - **Guardrails verified**: Zero `world.json` or economy constant changes (food cap `700` untouched; market spread/gold choke/AI budget proposals remain propose-only); stockyard literal bounded rendering remains parked for Claude; `DEPLOY_STAMP.txt` + `sw.js` synced at `fort116`.
 - **Verification**: `read` (`haul.js`, `goods.js`, `traffic.js`, `sites.js`, `mythos-fort-haul.test.mjs`, `FEEDBACK_muse.md`), `tested` (all listed unit tests green in Node), `saw-live: none` (sandbox Chromium blocks localhost; needs Sebastian live click-verify after merge).
 - **Fort grade**: **2/10** (on Joseph's 3/10 ceiling).
+
+## 2026-12-26 — Neon Update (fort117–fort119 + GA-53 Done)
+- **Branch**: `neon/fort-117` stacked on `ce6279a` (`fort115`–`fort116` cart stack). Never merged to `main`.
+- **Completed**:
+  - `fort117` (`1dc7f8d`): Joseph per-good hand-carry caps in `haul.js` (`HAND_CAP`: `stone:2, beams:0, logs:0, planks:4, gold:200, firewood:6, iron:2, food/bread/grain/flour:10, tools:2, cloth/clothes:2, barrels:0, water:2, blankets:2`). Carts haul everything over cap or 0-cap. Updated `mythos-fort-cart-hauling.test.mjs` + added `mythos-fort-hand-caps.test.mjs`.
+  - `fort118` (`f7eb253`): Fixed menu price partial FAIL after paint (`main.js` `commitBulk()` passed `talOf(up)` into `hintLine`, leaving `.m-cost` stuck on the multi-tile stroke total instead of restoring base price per tile). Passes `null` sum on commit while preserving Undo. Added `mythos-fort-menu-price-paint.test.mjs`.
+  - `fort119` (`c9b958b`): Per-home storage (`homestores.js`, wired into `realm.js`, `winter.js`, `comforts.js`, `haul.js`, `ledger.js`, `army.js`, `main.js`). Every home stores `food`, `firewood`, `clothes` (spare clothes) + inferred `water`, `tools`, `blankets`; consumption draws from homes first before town stores; low homes (<40%) queue real `haul.loads["home:<id>"]` cart/hand replenishment jobs; visible on home building card and ledger (`Home storage`); safe migration for old saves without `homes`. Added `mythos-fort-home-storage.test.mjs`. Zero changes to town `BASE`/`HOLDS`/`START` economy constants (`BASE.food` stays `700`).
+- **Proposed Per-Home Caps (awaiting Joseph sign-off / tuning)**:
+  - `cottage` L1: food 18, firewood 14, spare clothes 3, water 6, tools 2, blankets 3
+  - `house` L1: food 24, firewood 18, spare clothes 4, water 8, tools 2, blankets 4
+  - `townhouse` L1: food 36, firewood 24, spare clothes 6, water 12, tools 3, blankets 6
+  - `manor` L1: food 60, firewood 40, spare clothes 10, water 20, tools 4, blankets 10
+  - Level scaling: `round(base * (1 + 0.35 * (level - 1)))`.
+- **Parked / Blocked**:
+  - Home interior visuals and literal bounded stockyard rendering remain parked for Claude (Wed 2026-12-30).
+  - Economy proposals (market spread, gold choke, AI budgets) remain propose-only awaiting Joseph; town food cap stays 700.
+  - Sandbox Chromium blocks `localhost` (`saw-live: none`; Sebastian FM-8 click-verifies live).
+- **Artwork**: `GA-53` (The Other Towns, 14/14 pictures — 29 files incl. PNG+JSON+`DONE_GA-53.json`) uploaded to Drive `From Gemini`. Remaining queue: `GA-54`–`GA-62` (9 groups).
+- **Self-Grade**: 2/10 (Joseph ceiling 3/10).

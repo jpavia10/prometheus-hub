@@ -2148,3 +2148,6 @@ Worlds #3 at `9c418a20616433ba864a7837ef7a817b307d7d5b` adds the v2 map without 
 - **2026-12-26 (Neon / fort114)**: The Fort — cross-link watermill, pond, moat, and dock search metadata and verify group icon/purpose coverage.
 - **2026-12-26 (Neon / fort115)**: The Fort — fort115: heavy loads (>=12 stone/logs/beams/planks/iron) dispatch carts instead of hand-carrying; porters carry light loads only.
 - **2026-12-26 (Neon / fort116)**: The Fort — fort116: literal centered stone blocks on carts, distinct logs/beams/planks bed stacks, and per-wood-kind cart delivery animation.
+- **2026-12-26 (Neon / fort117)**: The Fort — fort117: Joseph per-good hand-carry caps in haul.js (stone 2, beams 0, logs 0, planks 4, gold 200, firewood 6, iron 2, food/bread/grain 10, tools 2, cloth 2, barrels 0, water 2); carts haul the rest.
+- **2026-12-26 (Neon / fort118)**: The Fort — fort118: restore base per-tile menu price immediately after paint commit in main.js (fixes post-paint price shift).
+- **2026-12-26 (Neon / fort119)**: The Fort — fort119: per-home storage (food/firewood/spare clothes + water/tools/blankets), home-first consumption, cart/hand replenishment jobs, home card & ledger visibility, safe save migration.
