@@ -337,6 +337,6 @@ body:is([data-show],[data-stroll],[data-plan]) #way{visibility:hidden!important}
 .site-tally th:first-child{text-align:left}
 .site-tally tbody th{display:flex;gap:5px;align-items:center;text-transform:capitalize;overflow-wrap:anywhere}
 .site-tally tbody th>span{min-width:0}
-.site-tally small{display:block;font-size:11px;color:var(--dim);text-transform:none}
+.site-tally small{display:block;font-size:12px;color:var(--dim);text-transform:none}
 .site-tally td:nth-child(3){color:#f9cd84}
 .site-tally td.none{color:#b1a79680}
