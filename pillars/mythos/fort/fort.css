@@ -243,3 +243,5 @@ body:is([data-show],[data-stroll],[data-plan]) #way{visibility:hidden!important}
 .tog[aria-pressed=true]::after{content:": on"}.tog[aria-pressed=false]::after{content:": off"}
 
 #tray .rate,#card .rate{display:block;margin-top:3px;font-size:12.5px;color:var(--brass);font-variant-numeric:tabular-nums}
+
+#card .facts.homestores>div{justify-content:space-between}#card .facts.homestores span{display:inline-flex;align-items:center}.hs-ic{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:5px;opacity:.82;flex-shrink:0}.homes-grid{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.homes-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}

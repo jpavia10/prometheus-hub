@@ -17,6 +17,12 @@ Other agents: read the newest entry before starting Fort work, and do not
 re-fix what is already verified PASS below without checking overlap first.
 
 ---
+## 2026-12-26: FM-8 on fort119/120 — home storage PASS built, search aliases PASS
+
+### Verified in play (**played**, FM-8, elapsed 5:26–5:44/8h)
+- Home storage (fort119): PASS on built/occupied home. Marsh family of 3: card Food 19/24, Firewood 16/18, Clothes 0/4, Water 7/8, Tools 0/2, Blankets 1/4; ledger "Home storage — Across 1 home" matched totals, beds 3/9. Supersedes the fresh-menu not-visible note below: storage renders once a home stands/is occupied.
+- Home icons/search aliases (fort120): PASS. Search home/dwelling/house each returned Cottage/House/Town House/Manor under Homes with distinct icons; cottage returned Cottage only. Restart fresh exact.
+
 ## 2026-12-26: FM-8 on fort119 — menu price PASS, home storage not visible fresh
 
 ### Verified in play (**played**, FM-8, elapsed 5:04/8h)

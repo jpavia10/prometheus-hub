@@ -1,6 +1,6 @@
 /* The parts of his two pages that say why (homework FD-23): under each store where it came from and where it went, how many beds there are for how many people, and the page of everything that is being built. The words come from
    account.js and foreman.js; this only lays them out, and keeps the building works true while the page is open. */
-import { fullSay, holds } from "./account.js"; import { HOME_ICONS } from "./homestores.js"; import { crew, crewCount, crewSay, carriers, stateOf, beds, bedsLine, bedsSay, many, say, Cap } from "./foreman.js";
+import { fullSay, holds } from "./account.js"; import { HOME_GOODS, HOME_ICONS, HOME_LABELS } from "./homestores.js"; import { crew, crewCount, crewSay, carriers, stateOf, beds, bedsLine, bedsSay, many, say, Cap } from "./foreman.js";
 const big = (n) => Math.abs(Math.round(n)).toLocaleString("en-US");
 /* one store: what a minute brings, beside its name */ export const storeRate = (R, r) => { const v = (R.rate && R.rate[r]) || 0; return Math.abs(v) < .05 ? "Nothing coming in" : `About ${v > 0 ? "+" : "−"}${Math.abs(v) < 10 ? Math.abs(v).toFixed(1) : big(v)} a minute`; };
 const DISH_NAME = { fruit: "apples", bread: "bread" };
@@ -22,7 +22,15 @@ export function storeBreakdown(R, r) {
   const rate = storeRate(R, r);
   const L = R.books ? R.books.told(r) : [], m = R.books ? R.books.minutes() : 0;
   const recent = L.length ? `Last ${m > 1 ? `${m}m` : "1m"}: ${L.map(([t, v]) => `${v > 0 ? "+" : "−"}${big(v)} ${t}`).join(", ")}` : "Last 5m: no change yet";
-  const lines = [summary, ...(kinds ? [kinds] : []), rate, recent];
+  let inHomes = "";
+  if (R.homes && (r === "food" || r === "wood")) {
+    const t = R.homes.totals();
+    if (t.count > 0) {
+      const k = r === "food" ? "food" : "firewood", lbl = r === "food" ? "food" : "firewood";
+      inHomes = `In ${t.count} ${t.count === 1 ? "home" : "homes"}: ${Math.floor(t.have[k] || 0).toLocaleString("en-US")}/${Math.floor(t.cap[k] || 0).toLocaleString("en-US")} ${lbl}`;
+    }
+  }
+  const lines = [summary, ...(kinds ? [kinds] : []), ...(inHomes ? [inHomes] : []), rate, recent];
   return { title, summary, kinds, rate, recent, lines, text: lines.join("\n") };
 }
 /* and under it, across the page: whether it is full and what then, and the two or three reasons it has risen or fallen lately */
@@ -55,9 +63,15 @@ export function homesRow(el, R) {
   const t = R.homes.totals();
   if (!t.count) return [];
   const fmt = (g) => `${Math.floor(t.have[g] || 0).toLocaleString("en-US")}/${Math.floor(t.cap[g] || 0).toLocaleString("en-US")}`;
+  const ic = (g) => HOME_ICONS[g]
+    ? el("svg", { class: "hs-ic", viewBox: "0 0 24 24", width: "14", height: "14", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "aria-hidden": "true" }, el("path", { d: HOME_ICONS[g] }))
+    : null;
   return [
     el("h3", {}, "Home storage"),
     el("p", { class: "homesay" }, `Across ${t.count} ${t.count === 1 ? "home" : "homes"}: Food ${fmt("food")}, Firewood ${fmt("firewood")}, Spare clothes ${fmt("clothes")}, Water ${fmt("water")}, Tools ${fmt("tools")}, Blankets ${fmt("blankets")}.`),
+    el("div", { class: "homes-grid", role: "list", "aria-label": "Home storage totals" },
+      ...HOME_GOODS.map((g) => el("span", { class: "homes-pill", role: "listitem", "data-good": g, "aria-label": `${HOME_LABELS[g]} ${fmt(g)}` },
+        ic(g), el("span", {}, HOME_LABELS[g]), el("b", {}, fmt(g))))),
   ];
 }
 export function homeCardBlock(el, homes, b) {
