@@ -2151,3 +2151,4 @@ Worlds #3 at `9c418a20616433ba864a7837ef7a817b307d7d5b` adds the v2 map without 
 - **2026-12-26 (Neon / fort117)**: The Fort — fort117: Joseph per-good hand-carry caps in haul.js (stone 2, beams 0, logs 0, planks 4, gold 200, firewood 6, iron 2, food/bread/grain 10, tools 2, cloth 2, barrels 0, water 2); carts haul the rest.
 - **2026-12-26 (Neon / fort118)**: The Fort — fort118: restore base per-tile menu price immediately after paint commit in main.js (fixes post-paint price shift).
 - **2026-12-26 (Neon / fort119)**: The Fort — fort119: per-home storage (food/firewood/spare clothes + water/tools/blankets), home-first consumption, cart/hand replenishment jobs, home card & ledger visibility, safe save migration.
+- **2026-12-26 (Neon / fort120)**: The Fort — fort120: wire home-storage SVG icons (HOME_ICONS in homestores.js/ledger.js), water/blankets CALL metadata, and cart/pantry/blankets/bucket menu search aliases.

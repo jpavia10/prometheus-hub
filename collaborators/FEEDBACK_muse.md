@@ -17,6 +17,14 @@ Other agents: read the newest entry before starting Fort work, and do not
 re-fix what is already verified PASS below without checking overlap first.
 
 ---
+## 2026-12-26: FM-8 on fort119 — menu price PASS, home storage not visible fresh
+
+### Verified in play (**played**, FM-8, elapsed 5:04/8h)
+- Restart fresh exact.
+- Menu price restore (fort118): PASS base prices (lumber 220/26, quarry 8, field 8, hunter 320/80, bakery 160/80, windmill 256/160, watermill 320/240, granary 320/128, house 120/60).
+- Home storage (fort119): NOT VISIBLE on fresh menu house card ("Three people live in it", no storage amount) or ledger (beds/camp only, no home-storage line). Pending check on a built/occupied home before calling FAIL — storage may only render once a home stands/is occupied.
+- Hand caps (fort117): fresh hand gathering +9.6 wood/min, +4.3 stone/min observed; per-good caps not yet isolated in play.
+
 ## 2026-12-26: FM-8 on fort116 — cart wall-stone PASS
 
 ### Verified in play (**played**, FM-8, elapsed 4:54/8h)

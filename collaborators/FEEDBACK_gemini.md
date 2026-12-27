@@ -194,3 +194,17 @@ All figures below are **read** directly from `pillars/mythos/fort/js/realm.js:10
   - Sandbox Chromium blocks `localhost` (`saw-live: none`; Sebastian FM-8 click-verifies live).
 - **Artwork**: `GA-53` (The Other Towns, 14/14 pictures — 29 files incl. PNG+JSON+`DONE_GA-53.json`) uploaded to Drive `From Gemini`. Remaining queue: `GA-54`–`GA-62` (9 groups).
 - **Self-Grade**: 2/10 (Joseph ceiling 3/10).
+
+## 2026-12-26 — Neon Update (fort120 + GA-54 Done)
+- **Branch**: `neon/fort-120` stacked on `ecc4544` (`fort119` live via PR #260). Never merged to `main`.
+- **Completed**:
+  - `fort120` (`a836b47`): Wireable metadata & icons (no geometry, no economy/HOME_CAPS edits):
+    - Exported `HOME_ICONS` (16x16 SVG paths for all 6 `HOME_GOODS`) in `homestores.js` and wired inline `<svg class="hs-ic" aria-hidden="true">` icons into `homeCardBlock()` in `ledger.js`.
+    - Added `water: "water"` and `blankets: "blankets"` to `CALL` in `goods.js` so bill/tooltip lookups never return `undefined`.
+    - Added menu search metadata aliases (`SEE` in `menu.js`) for `cart`/`carts`/`wagon` (`warehouse`), `pantry` (`house`/`cottage`/`townhouse`/`manor`), `blankets` (`weaver`/`tailor`), and `bucket`/`buckets` (`well`).
+    - Added `proofs/unit/mythos-fort-icons-metadata.test.mjs` (45/45 pass across Neon `fort106`–`fort120` + `haul` suites).
+- **Blocked / Parked**:
+  - Market `Size` / town-visit freeze remain **blocked** (require live WebGL/localhost browser profiling + 3D geometry/scene streaming; sandbox Chromium blocks `localhost`).
+  - `HOME_CAPS` unchanged while awaiting Joseph sign-off; economy food cap stays `700`; market/gold/AI proposals remain propose-only awaiting Joseph; stockyard & home interior visuals parked for Claude (Wed 2026-12-30).
+- **Artwork**: `GA-54` (Ships, Boats and Travelers, 6/6 pictures — 13 files incl. PNG+JSON+`DONE_GA-54.json`) uploaded to Drive `From Gemini`. Remaining queue: `GA-55`–`GA-62` (8 groups).
+- **Self-Grade**: 2/10 (Joseph ceiling 3/10).
