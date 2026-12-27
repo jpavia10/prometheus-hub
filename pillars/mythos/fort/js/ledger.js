@@ -46,15 +46,36 @@ export const crewLine = (R) => (R.free ? crewSay(R) : `${crewSay(R)}${R.has && R
 const head = (R) => { const c = carriers(R); return R.free ? crewSay(R) : `${crewCount(R)} ${crew(R).jobs ? crewSay(R) : ""}`.trim() + (c.n ? ` ${Cap(many(c.n, "carrier"))} and ${c.carts === 1 ? "one cart" : `${say(c.carts)} carts`} fetch what is needed.` : ""); };
 /* o: { el, R, order: () => [[id, w]], go: (b) => he wants to see it, first: (id, w) => do this one first, name: (id, w) => what it is called in a list } */
 export const goalText = (R) => { const g = !R.free && R.goal && R.goal(); const label = g && (g.say || g.t); if (!label) return ""; const prog = g.n ? ` · ${g.now || 0} of ${g.n}` : ""; return `Current goal: ${label}${prog}${g.why ? ` — ${g.why}` : ""}`; };
-export function worksPage({ el, R, order, go, first, name }) {
+export function worksPage({ el, R, order, go, first, hold, name }) {
   const L = order(), g = goalText(R), goalNode = g ? [el("p", { class: "goalsay" }, g)] : [];
   if (!L.length) return [...goalNode, el("p", {}, "Nothing is being built."), el("p", {}, crewLine(R))];
-  return [...goalNode, el("p", { class: "crewsay" }, head(R)), el("p", { class: "fine" }, "A workshop brings builders, and a warehouse brings carts."), ...L.map(([id, w], i) => { const s = stateOf(R, id, w), bar = el("i"); bar.style.setProperty("--w", s.pct + "%"); return el("div", { class: "row work", "data-id": id }, el("button", { type: "button", class: "go", onclick: () => go(R.about(id, w)) }, el("b", {}, name(id, w), el("em", {}, s.badge)), bar, el("small", {}, s.line), el("small", { class: "but" }, s.more)), el("button", { type: "button", class: "first", disabled: i === 0, "aria-label": `Do ${name(id, w)} first`, onclick: () => first(id, w) }, i === 0 ? "First" : "Do first")); })];
+  return [...goalNode, el("p", { class: "crewsay" }, head(R)), el("p", { class: "fine" }, "A workshop brings builders, and a warehouse brings carts."), ...L.map(([id, w], i) => {
+    const s = stateOf(R, id, w), bar = el("i"), label = name(id, w);
+    bar.style.setProperty("--w", s.pct + "%");
+    const rankCls = "q-rank" + (w.held ? " held" : w.pri ? " pri" : "");
+    const acts = [
+      el("button", { type: "button", class: "first", disabled: i === 0 && !w.held, "aria-label": `Do ${label} first`, onclick: () => first(id, w) }, i === 0 && !w.held ? "First" : "Do first"),
+      ...(hold ? [el("button", { type: "button", class: "hold", "aria-pressed": String(!!w.held), "aria-label": `${w.held ? "Resume" : "Pause"} ${label}`, onclick: () => hold(id, w) }, w.held ? "Resume" : "Pause")] : []),
+    ];
+    return el("div", { class: "row work" + (w.held ? " is-held" : w.pri ? " is-pri" : ""), "data-id": id, "data-rank": String(i + 1) },
+      el("button", { type: "button", class: "go", onclick: () => go(R.about(id, w)) },
+        el("b", {}, el("span", { class: rankCls }, `#${i + 1}`), label, el("em", {}, s.badge)),
+        bar, el("small", {}, s.line), el("small", { class: "but" }, s.more)),
+      el("div", { class: "q-acts" }, ...acts));
+  })];
 }
 /* while the page is open. Returns false when it has to be laid out afresh, because something was finished or begun */
 export function worksLive(root, R, order) {
   const rows = [...root.querySelectorAll(".row.work[data-id]")], L = order(); if (rows.length !== L.length || rows.some((q, i) => q.dataset.id !== L[i][0])) return false; const put = (e, t) => { if (e && e.textContent !== t) e.textContent = t; }; put(root.querySelector(".goalsay"), goalText(R)); put(root.querySelector(".crewsay"), head(R));
-  rows.forEach((q, i) => { const s = stateOf(R, L[i][0], L[i][1]), t = q.querySelectorAll("small"); put(q.querySelector("em"), s.badge); put(t[0], s.line); put(t[1], s.more); q.querySelector("i").style.setProperty("--w", s.pct + "%"); }); return true;
+  rows.forEach((q, i) => {
+    const [id, w] = L[i], s = stateOf(R, id, w), t = q.querySelectorAll("small");
+    put(q.querySelector(".q-rank"), `#${i + 1}`);
+    put(q.querySelector("em"), s.badge);
+    put(t[0], s.line); put(t[1], s.more);
+    const bar = q.querySelector("i"); if (bar) bar.style.setProperty("--w", s.pct + "%");
+    const hb = q.querySelector(".hold"); if (hb) { put(hb, w.held ? "Resume" : "Pause"); hb.setAttribute("aria-pressed", String(!!w.held)); }
+  });
+  return true;
 }
 
 /* fort119: Home storage summary for ledger sheet and per-home card */

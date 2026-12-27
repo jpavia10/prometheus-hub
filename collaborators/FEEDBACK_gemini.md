@@ -237,3 +237,69 @@ All figures below are **read** directly from `pillars/mythos/fort/js/realm.js:10
   - `HOME_CAPS` and market/gold/AI economy proposals remain unchanged awaiting Joseph sign-off (`BASE.food` stays `700`); stockyard & home interior visuals parked for Claude (Wed 2026-12-30).
 - **Artwork**: `GA-56` (FIRE, SMOKE, LIGHT, WEATHER — 8/8 eight-frame strips on pure black; 17 files incl. PNG+JSON+`DONE_GA-56.json`) uploaded to Drive `From Gemini`. Remaining queue: `GA-57`–`GA-62` (6 groups).
 - **Self-Grade**: 2/10 (Joseph ceiling 3/10).
+
+---
+
+## 2026-12-26 — Neon Update (`fort123`–`fort125`, branch `neon/fort-123`)
+
+- **Artwork Lane**: Complete (`GA-01` through `GA-62` all uploaded to Drive `From Gemini`). No artwork lane active.
+- **Fort Grade**: **2/10** (ceiling 3/10). `saw-live: none` (sandbox headless Chromium blocks `localhost`); Sebastian FM-8 click-verifies live.
+
+### 1. Cart & Builder Bottleneck Audit + `fort123` Fix (`b359584`)
+- **Pre-`fort123` Audit (`haul.js`, `realm.js`, `foreman.js`)**:
+  - **Cart count**: Started at `1` cart; each completed `warehouse` added `+level`, capped at `9` (`free` mode min `5`).
+  - **Porter count**: `Math.max(2, Math.min(22, 2 + Math.floor((R.spare || 0) * 0.7)))`.
+  - **Speed & load/drop**: `WHEEL = 1.05` (`×1.12` kit carts, `×1.7` paved road, `×(1 - 0.3*mud)` off-road, `×0.92` loaded / `×1.12` empty); `PACE = 1.15`; cart load `2.4s`, drop `2.0s`.
+  - **Bottleneck #1 (Dispatch throttle)**: `haul.js:69` dispatched at most `n < 1` carrier every `0.42s`, starving multi-cart fleets.
+  - **Bottleneck #2 (Single-site half-empty carts)**: `haul.js:60` bound a cart (`CART = 160`) to a single site (`h.w = id`). Four 24-stone wall stretches triggered 4 separate 15%-full round trips.
+  - **Bottleneck #3 (Idle villager pool / serial builders)**: `realm.js:183` assigned all `want(w)` builders to site #1 while ready site #2 sat at 0 hands, and idle villagers (`R.spare`) gave no active-site build assist.
+- **`fort123` Code Changes (zero economy constants changed)**:
+  - Unthrottled parallel dispatch in `haul.js` (`look = 0.32s`, dispatches all idle carts then all idle porters in parallel).
+  - Cart batching & multi-drop staging (`h.drops = [{ id, load, yard }, ...]`): fills up to `CART = 160` across queued sites sharing the same depot (respecting priority order first, then nearest-next stop routing), shrinks `h.load` per drop for literal `sites.js` cart rendering, updates `foreman.js` `bring()`/`taken()` for downstream stops, and guarantees 100% resource conservation if a mid-route stop is cancelled.
+  - Idle villager hauler/builder pool: raised porter utilization (`floor(spare * 0.85)`, cap `24`), split free builders across ready non-prioritized sites in parallel when `Haul` is active (preserving legacy non-`Haul` builder test), and added non-hauling idle villager assist (`helperBoost` up to `+50%`).
+
+### 2. Permanent Fleet Cap Proposal (Propose-Only for Joseph — No Constants Changed)
+Currently cart fleet cap is warehouse-only (`1 + sum(warehouse.level)`, max `9`). Proposed permanent fleet expansion for Joseph sign-off:
+- **Option A — Workshop Cart Bay (extends existing `workshop`)**:
+  - Each `workshop` level adds `+1 cart` (and raises max fleet cap from `9` → `14`), no new building required.
+- **Option B — Dedicated Stable / Wainhouse (recommended for Stronghold feel)**:
+  - **L1 Wainhouse / Stable** (`160 wood [40 logs, 60 beams, 60 planks], 80 stone, 60 gold`): `+2 carts`, raises fleet cap to `12`.
+  - **L2 Heavy Stables** (`240 wood, 140 stone, 120 gold`, requires Blacksmith horseshoes): `+2 carts` (cap `16`) and upgrades new carts to 2-horse wagons (`CART = 320`).
+  - **L3 Royal Stables**: `+2 carts` (cap `20`), `+15%` road speed.
+- Awaiting Joseph's sign-off before adding any building cost or cap constants.
+
+### 3. Resource Framework Audit & Proposal (Propose-Only for Joseph — No Constants Changed)
+- **Audited Current State (`goods.js`, `realm.js`, `homestores.js`, `traders.js`)**:
+  - **5 Top-Bar Core Resources**: `wood` (`logs` + `beams` + `planks`), `stone`, `food` (larder kinds: `bread`, `grain`, `beans`, `greens`, `fruit`, `fish`, `mutton`, `venison`, `ham`, `eggs`, `honey`), `iron`, `gold`.
+  - **53 Local Wares (`WARE`) + Trader `RARE` goods**: full craft chains already exist in `goods.js` (`firewood`, `hemp`/`cloth`/`clothes`/`leaf`, `flour`, `beer`/`cider`/`mead`/`wine`, `ore`/`coal`/`silver`/`salt`/`jewels`, `milk`/`cheese`/`smoked`/`charcoal`, `tools`/`arms`/`shoes`/`arrows`/`mail`, `wool`/`hides`/`leather`/`boots`/`saddles`, `lard`/`candles`/`feathers`, `clay`/`sand`/`glass`/`barrels`/`furniture`/`pots`/`brick`/`rooftile`/`lime`/`ashlar`, `bluedye`/`reddye`/`yellowdye`, `medicine`, `flax`/`linen`/`strings`/`bows`/`rope`).
+  - **Home Storage (`homestores.js`)**: 6 household goods (`food`, `firewood`, `clothes`, `water`, `tools`, `blankets`).
+- **Proposed Framework & Progression Tiers (awaiting Joseph)**:
+  - **Tier 1 (Camp)**: `logs`, `stone`, `firewood`, `food`, `water`.
+  - **Tier 2 (Town Crafts)**: `beams`, `planks`, `flour`/`bread`, `hemp`/`cloth`/`clothes`, `iron`, `tools`, `rope`, `barrels`, `blankets`.
+  - **Tier 3 (Masonry & Comfort)**: `ashlar`, `brick`, `rooftile`, `lime`, `glass`, `furniture`, `candles`, `cheese`, `smoked`, `arms`, `bows`, `arrows`, `boots`, `shoes`.
+  - **Tier 4 (Citadel & Trade)**: `coal`, `silver`, `jewels`, `mail`, `saddles`, `medicine`, dyes, trader `RARE`.
+  - **New Resource Gap**: `water` and `blankets` exist in `HOME_GOODS` (`homestores.js`) but are not yet town-level `WARE` items with explicit well/weaver production & bucket/cart hauling. Propose adding `water` (wells/aqueducts) and `blankets` (weaver from `wool`/`cloth`) once Joseph approves.
+  - **3-Role Storage Split + Stronghold Literal Piles Spec (Claude Geometry)**:
+    1. **Open Stockpile / Yard**: bounded outdoor pad for bulk construction goods (`logs`, `beams`, `planks`, `stone`, `ashlar`, `brick`, `rooftile`, `iron`, `ore`, `coal`, `firewood`). Literal 1-to-1 piece count (`70 beams` looks like `70 beams`), fill footprint before stacking height, overflow stated in ledger.
+    2. **Granary**: food-only vault (`BASE.food = 700` stays).
+    3. **Warehouse → Home Storage**: enclosed craft/wares store feeding per-home buffers (consumed from home first).
+
+### 4. Priority Queue UI & Click-Path Audit (`fort124`, `70dbe97`)
+- **Click-Path Findings**:
+  - `main.js:32` (`C.after`) previously called `j.replaceWith(workCard(id))` every `400ms` unconditionally, destroying DOM under an active finger tap on `"Do this first"`, `"Set aside"`, `−`, `+`, or `"Call it off"`.
+  - `main.js:32` (`news.live`) could rebuild `#sheet-b` via `worksSheet()` while the user was pressing a queue button.
+- **Fixes**:
+  - Guarded both `#card .job` and `#sheet-b` live updates with `!matches(":active")`.
+  - Added `#1/#2/...` rank badges (color-coded for priority/paused), `Pause`/`Resume` toggle alongside `Do first` (44×44 touch targets) in `ledger.js`/`main.js`/`fort.css`, auto-unhold on promote, and in-place `worksLive()` updates without DOM rebuilds.
+
+### 5. Phone Fullscreen & Responsive Thin-Strip Fix (`fort125`, `40257f1`)
+- **Root Causes**:
+  - `fort.css` used `height: 100%` instead of `100dvh`, lacked `--safe-l`/`--safe-r` landscape notch insets, and had `@media(min-width:760px) and (max-height:560px){#tray.menu{height:min(264px,calc(100dvh - 110px))}}`, which squeezed the 3D canvas to a 0–58px thin strip on phone landscape (`<= 560px` tall) and left only ~21% open viewport on compact portrait phones (`<= 740px`).
+  - `main.js` `size()` read `innerWidth`/`innerHeight` instead of `window.visualViewport` and did not listen to `orientationchange`.
+- **Fixes**:
+  - `100dvh`/`100vw` canvas + `--safe-l`/`--safe-r` insets, PWA fullscreen meta tags in `index.html`, `visualViewport` + `orientationchange` tracking in `main.js`, `#tray.menu` capped to `min(196px, 36dvh)` on `max-height: 560px` and `min(260px, 38dvh)` on compact portrait (`<= 740px`), compact `#dock` (`44px`), and `#pills` hidden during build mode on short viewports.
+
+### 6. Still Blocked / Parked / Awaiting
+- **Awaiting Joseph**: `HOME_CAPS`, permanent cart fleet cap (Workshop/Stable), resource framework progression/new resources, market spread/gold choke, AI budgets/tribute. (`BASE.food = 700` untouched.)
+- **Parked for Claude (Wed 2026-12-30)**: buildings, per-tile floors, Stronghold literal stockpile rendering, home interiors, animations, character neck. Astra 5% hold.
+- **Blocked Honest**: market `Size`/town freeze (no code change without root-cause repro).
