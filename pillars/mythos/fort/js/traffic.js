@@ -16,8 +16,18 @@ export const RIGS = {
   /* an open cart for what the builders need: the load is put on it piece by piece (haul.js says how much), so what is seen is what is there */
   // Side frames bolt onto the common chassis. The bed stays clear for
   // fort116's independently animated loads during each stop.
+  stage_skid(B) {
+    const timber={m:M.PLANK,c:"#845832",ao:1};
+    for(const z of [-.177,-.058,.058,.177]) B.box(0,0,z,.374,.021,.024,timber);
+    for(const x of [-.188,.188]) for(const z of [-.154,.154]){
+      B.box(x,0,z,.013,.098,.016,{...timber,c:"#684121"});
+      B.box(x,.073,z,.015,.011,.018,{m:M.METAL,c:"#625846",ao:1});
+    }
+  },
   bolster(B) {
     RIGS.cart(B);
+    for (const z of [-.181,-.055,.055,.181])
+      B.box(0,.106,z,.18,.047,.024,{m:M.PLANK,c:"#92623b",ao:1});
     for(const d of [-1,1])for(const s of [-1,1]){
       B.box(s*.102,.13,d*.145,.014,.163,.018,{m:M.PLANK,c:"#805434",ao:1});
       B.box(s*.102,.245,d*.145,.017,.018,.021,{m:M.METAL,c:"#514a40",ao:1});

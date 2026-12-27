@@ -25,6 +25,9 @@ export const yardModels = {
   yard_brick(B) { B.box(0,0,0,.034,.018,.05,{c:"#b35936",ao:1,taper:.001}); },
   yard_ashlar(B) { B.box(0,0,0,.048,.028,.071,{c:"#c3bca6",ao:1,taper:.002}); }
 };
+const measures = new Map(racks.map(([g,,pitch,,rise,,,scale]) =>
+  [g,{pitch,rise,scale,kit:yardModels["yard_"+g]?"yard_"+g:"p_"+g}]));
+export const gauge = g => measures.get(g);
 export function depots(R) {
   return R.w.town().filter(b=>{
     if(b.type!=="warehouse"||!b.foot)return false;
@@ -69,15 +72,16 @@ export function placeRack(bay,covered,timber,emit) {
     if(i===shown)return;
     const x=centre+(col-(cols-1)/2)*pitch;
     const z=origin+(row-(depth-1)/2)*.492/depth;
-    const kit=yardModels["yard_"+g]?"yard_"+g:"p_"+g;
+    const {kit}=gauge(g);
     const kind=g==="logs"&&timber?sortAt(timber.stock,offset+i+.5,logs):"";
     emit(kit+kind,x,rise*level,z,scale,i++);
   }
 }
-export function paintStock(sites,floor) {
+export function paintStock(sites,floor,delta={}) {
   const {R,S,L}=sites;
   if(R.free)return;
   const buildings=depots(R), have=R.haul.kept(), camp=R.w.camp;
+  for(const g in delta)have[g]=Math.max(0,(have[g]||0)+delta[g]);
   const open=camp&&!L.name(Math.floor(camp[0]),Math.floor(camp[1]))?camp:null;
   for(const {x,z,b,yaw,up,bays} of yardShares(have,buildings,open)){
     const [u,v]=S.project(x,L.heightAt(x,z),z), margin=Math.max(200,2.2*S.cam.z);

@@ -63,7 +63,7 @@ export const WARE = {
 export const WARES = Object.keys(WARE), ALL = [...GOODS, ...WARES]; for (const g of WARES) CALL[g] = WARE[g].call;
 /* the order things are used in on a site, and so the order they are brought */
 export const USE = ["stone", "logs", "beams", "planks", "iron", "gold", "food", ...WARES];
-/* one drawn log, beam, stack of planks or block is this much, wherever it is seen: on a shoulder, a cart, in a yard or at a site */
+/* Trade convoys, harvest bundles and salvage use packs. Building deliveries use individual pieces in freight.js. */
 export const PIECE = 10;
 /* the stores: the three woods are kept apart, and .wood is their sum. More wood comes in as logs; less goes out of all three alike */
 export function purse(o = {}) {

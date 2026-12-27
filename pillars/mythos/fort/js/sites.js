@@ -1,6 +1,7 @@
 /* The building sites on the screen: for every job in realm.works, its mesh with the parts where they are at this moment, the faint house it will be while it
    waits, the builders at it, the dust, and the sound of it. What happens when is worked out once, in site.js. */
-import { HEAP } from "./lair.js"; import { sortAt, KINDS } from "./timber.js"; import { PILES } from "./crops.js"; import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js"; import { plot, unpack, around, dayOf, whereIs } from "./site.js"; import { toGeometry, Batch } from "./scene.js"; import { Laid } from "./laid.js"; import { bare, coreOf } from "./plan.js"; import { footFor, shows, TYPES, homely, plainPlan, planOf } from "./pieces.js"; import { coreKey, CORE_K } from "./estate.js"; import { FLOOR } from "./homes.js"; import { hash2 } from "./land.js"; import { placed, model } from "./draw.js"; import { Mesh } from "./build.js"; import { boxOf } from "./haul.js"; import { USE, PIECE, ARMS, lie, aboard, cartFrame, cartPiecePose, goodsOf } from "./goods.js";
+import { HEAP } from "./lair.js"; import { sortAt, KINDS } from "./timber.js"; import { PILES } from "./crops.js"; import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js"; import { plot, unpack, around, dayOf, whereIs } from "./site.js"; import { toGeometry, Batch } from "./scene.js"; import { Laid } from "./laid.js"; import { bare, coreOf } from "./plan.js"; import { footFor, shows, TYPES, homely, plainPlan, planOf } from "./pieces.js"; import { coreKey, CORE_K } from "./estate.js"; import { FLOOR } from "./homes.js"; import { hash2 } from "./land.js"; import { placed, model } from "./draw.js"; import { Mesh } from "./build.js"; import { boxOf } from "./haul.js"; import { USE, PIECE, ARMS, lie, cartFrame, cartPiecePose, goodsOf } from "./goods.js";
+import { freight, handoffs, pads, slot, stage } from "./freight.js";
 import { paintStock } from "./stockyard.js";
 import { ROOM, bulk } from "./realm.js";
 /* what each kind of food is kept in at the granary; the rest is in sacks */
@@ -68,19 +69,60 @@ export class Sites {
     this.sync(); const S = this.S; let moving = false; for (const j of this.jobs.values()) { const p = this.progress(j); if (j.job && j.p !== p) { j.p = p; j.B.array[2] = p; j.B.needsUpdate = true; moving = true; } if (j.plan) { const show = j.w.k === "move" || !j.job || p < .10; /* until the first stones are down, so there is always something there */ j.plan.visible = show; } }
     if (moving && S.time - (this.shaded || 0) > .2) { this.shaded = S.time; S.shadowDirty = true; } return moving || !!this.R.haul && this.R.haul.hands.some((h) => h.st !== "idle" || h.t < 3);
   }
-  /* everything on its way and everything set down: ten to a piece, on shoulders, on carts, at the sites and in the heaps. What is seen is what is there */
+  /* everything on its way and everything set down: whole construction materials and packaged wares, on shoulders, on carts, at the sites and in the heaps. What is seen is what is there */
   carry(T, size, big) {
     const S = this.S, L = this.L, H = this.R.haul, R = this.R, Q = S.laid, near = (x, y, r = 150) => { const c = S.project(x, L.heightAt(x, y), y); return c[0] > -r && c[1] > -r && c[0] < S.w + r && c[1] < S.h + r + 40; };
     Q.begin(); /* a harvest, by kind: sheaves laid ears inward, layer on layer; baskets side by side */
     const rick = (id, y) => { if (!near(y.x, y.y)) return; Q.heap(id, Object.entries(y.kinds).map(([c, v]) => c + Math.min(108, Math.ceil(v / PIECE - .05))).join() + "@" + y.x + "," + y.y, (add) => { let u = 0; for (const c in y.kinds) { const n = Math.min(108, Math.ceil(y.kinds[c] / PIECE - .05)), kit = PILES[c], sh = kit === "p_sheaf", per = sh ? 12 : 10; if (!n) continue; for (let k = 0; k < n; k++) { const i = k % per, l = Math.floor(k / per), X = y.x + u + (i % (per / 2) - (per / 2 - 1) / 2) * (sh ? .078 : .084), Y = y.y + (i < per / 2 ? -.062 : .062), q = hash2(k, y.x * 8 | 0, 3); add(kit, X, L.heightAt(X, Y) + l * (sh ? .044 : .040) + .004, Y, (i < per / 2 ? 0 : Math.PI) + (q - .5) * .16, q); } u += .56; } }); };
     const pile = (id, goods, x, y, a, b, W = null) => { if (!near(x, y)) return; const N = USE.map((g) => Math.min(120, Math.ceil((goods[g] || 0) / PIECE - .05))), wood = (k) => (W ? sortAt(W, k * PIECE + PIECE / 2, goods.logs || 0) : ""); Q.heap(id, N.join() + (W ? "w" + KINDS.map((k) => Math.round((W[k] || 0) / PIECE)).join() : "") + "@" + x + "," + y, (add) => { const yaw = Math.atan2(a, b); for (const [w, g] of USE.entries()) { const n = N[w]; for (let k = 0; k < n; k++) { const [u, o, h, long] = lie(g, k), q = hash2(k, x * 8 | 0, 3), X = x + b * u + a * (o - .10), Y = y - a * u + b * (o - .10); add("p_" + g + (g === "logs" ? wood(k) : ""), X, L.heightAt(X, Y) + h + .004, Y, yaw + (long ? (q - .5) * .05 : (q - .5) * .22), q); } } }); };
-    for (const id in R.works) { const w = R.works[id], b = R.about(id, w); if (!b || !w.need) continue; const y = H.yard(id, w, b); pile("w" + id, H.lies(w), y[0], y[1], y[2], y[3]); if (w.src) pile("s" + id, H.left(id, w), w.src[0], w.src[1], w.src[2] || 0, w.src[3] ?? 1); }
+    const flow = handoffs(H), landing = new Map();
+    for (const id in R.works) {
+      const w=R.works[id], b=R.about(id,w);
+      if (!b || !w.need) continue;
+      const y=H.yard(id,w,b), [x,z,a,c]=y, goods=H.lies(w), yaw=Math.atan2(a,c);
+      const base=L.heightAt(x,z)+.007;
+      landing.set(id,{x,z,a,c,base,yaw,goods:{...goods}});
+      for (const [g,n] of Object.entries(flow.at.get(id)||{})) goods[g]=(goods[g]||0)+n;
+      if (near(x,z,Math.max(150,S.cam.z))) {
+        const loose = {}, runs = [];
+        for (const g in goods) {
+          if (!pads[g]) loose[g]=goods[g];
+          else if (goods[g]>=1) runs.push(g+Math.floor(goods[g]+1e-7));
+        }
+        if (runs.length) Q.heap("skids/"+id,[x,z,yaw,base,...runs].join(),add=>{
+          const place=(name,u,v,h,k,i)=>add(name,x+c*u+a*v,base+h,z-a*u+c*v,yaw,fr(i*.618),k);
+          for (const g of ["stone","logs","beams","planks"]) {
+            if (goods[g]>=1) place("stage_skid",pads[g][0],pads[g][1],0,1,0);
+          }
+          stage(goods,place);
+        });
+        if (Object.keys(loose).length) pile("w"+id,loose,x,z,a,c);
+      }
+      if (w.src) pile("s"+id,H.left(id,w),w.src[0],w.src[1],w.src[2]||0,w.src[3]??1);
+    }
     for (const id in R.works) { const w = R.works[id]; if (w.k !== "move" || w.eta > 0 || !w.hands) continue; const b = R.about(id, w), y = H.yard(id, w, b), all = goodsOf(R.worth(b), b.type, b.level || 1), o = {}; for (const g in all) o[g] = all[g] * w.t / w.T; pile("m" + id, o, y[0], y[1], y[2], y[3]); } for (const h of H.heaps) pile("h" + h.x + "," + h.y, h.goods, h.x, h.y, 0, 1); /* what the raiders have carried off lies in their camp */ if (R.lair && R.lair.on) pile("lair", R.lair.hoard, R.lair.x + HEAP[0], R.lair.y + HEAP[1], 0, 1); if (R.yards) for (const [k, y] of R.yards) if (y.kinds) rick("y" + k, y); else if (y.b.foot) pile("y" + k, y.goods, y.x + .42, y.y - .12, 0, 1, y.woods); else pile("y" + k, y.goods, y.x, y.y, 0, 1, y.woods);
-    if (!paintStock(this, FLOOR)) this.grain(); Q.end(T); /* which wood somebody has on his shoulder or on the cart: what lies where it came from */ let every = -1; const shoulder = (h) => { const Z = R.timber; if (!Z) return ""; const y = h.of && R.yards && R.yards.get(h.of), r = fr(h.id * .618 + .3); if (y && y.woods) return sortAt(y.woods, r * Math.max(1, y.goods.logs || 0), y.goods.logs || 0); if (every < 0) every = Z.all(); return sortAt(Z.stock, r * every, every); };
+    if (!paintStock(this, FLOOR, flow.stores)) this.grain(); Q.end(T); /* which wood somebody has on his shoulder or on the cart: what lies where it came from */ let every = -1; const shoulder = (h) => { const Z = R.timber; if (!Z) return ""; const y = h.of && R.yards && R.yards.get(h.of), r = fr(h.id * .618 + .3); if (y && y.woods) return sortAt(y.woods, r * Math.max(1, y.goods.logs || 0), y.goods.logs || 0); if (every < 0) every = Z.all(); return sortAt(Z.stock, r * every, every); };
     for (const h of H.hands) { if (h.st === "idle" && (h.of || h.t > 2.6) || !near(h.x, h.y)) continue; const full = ["carry", "drop", "back", "put"].includes(h.st), going = ["go", "carry", "take", "back"].includes(h.st), sd = fr(h.id * .377 + .11), man = T.town && T.town.part ? T.town.part("h" + h.id, (p) => !!h.of && p.w === (R.yards && R.yards.get(h.of) || { b: {} }).b.id, (p) => !p.w && R.people.age(p) >= 14, (p) => p.w !== "crew" && R.people.age(p) >= 14) : null, o = man ? R.people.look(man) : null, who = o ? o.who : h.id % 3 === 1 ? "bearded" : "man", col = [...CLOTH[(o ? o.coat : h.id) % CLOTH.length], 0];
       if (!h.cart) { const g = USE.find((k) => h.load && h.load[k] > 0), side = .07, x = h.x - Math.cos(h.a) * side * (h.id & 1 ? 1 : -1) * .8, y = h.y + Math.sin(h.a) * side * (h.id & 1 ? 1 : -1) * .8, A = [x, L.heightAt(x, y) + .02, y, h.a], B = [going ? full ? 6 : 1 : h.st === "idle" ? 0 : 5, going ? h.walked * 26 : S.time * 2.4 + sd * 40, sd, size * (.94 + .1 * sd)]; T.push(T.crew(who), A, B, col); if (man) S.hits.push([man, x, A[1], y, 1]); if (full && g) T.push(T.crew(g === "food" && PILES[h.kind] ? PILES[h.kind] === "p_sheaf" ? "carrywheat" : "basketg" : ARMS[g] + (g === "logs" ? shoulder(h) : "")), A, B, col); T.push(T.under, [x, A[1], y, .095 * big], [.3, 0, 0, 0]); continue; }
       const x = h.x, y = h.y, bx = x + (h.bx - x) * big, by = y + (h.by - y) * big, yaw = Math.atan2(x - bx, y - by), gh = L.heightAt(bx, by) + .01, c = Math.cos(yaw), s = Math.sin(yaw); T.push(T.kit(cartFrame(h.load)), [bx, gh, by, yaw], [0, sd, 0, big]); T.push(T.under, [bx, gh, by, .30 * big], [.42, 0, 0, 0]); T.push(T.crew("horse"), [x, L.heightAt(x, y) + .01, y, yaw], [going ? 13 : 12, going ? h.walked * 24 : S.time * .8 + sd * 9, sd, size * .97], [[.2, .1, .05, 0], [.11, .06, .035, 0], [.30, .24, .17, 0]][h.id % 3]); T.push(T.under, [x, L.heightAt(x, y) + .01, y, .15 * big], [.4, 0, 0, 0]);
-      /* loading and unloading go piece by piece, with distinct motion per material (logs roll, beams slide, planks lift/fan, stone hefts) */ if (h.load && (full || h.st === "load" || h.st === "lift")) { const P = aboard(h.load), loading = h.st === "load" || h.st === "lift", long = loading ? 2.4 : 2, k = full && going ? 1 : loading ? 1 - h.t / long : h.t / long, prog = P.length * Math.max(0, Math.min(1, k)), count = Math.ceil(prog), side = h.id & 1 ? 1 : -1; for (let i = 0; i < count; i++) { const [g, ox, oz, oh] = P[i], active = !(full && going) && i === count - 1, frac = prog - Math.floor(prog), animF = active ? 1 - (frac || 1) : 0, [px, pz, ph, pyaw] = active && animF > .001 ? cartPiecePose(g, ox, oz, oh, yaw, animF, side) : [ox, oz, oh, yaw]; T.push(T.kit("p_" + g + (g === "logs" ? shoulder(h) : "")), [bx + (px * c + pz * s) * big, gh + ph * big, by + (-px * s + pz * c) * big, pyaw], [0, fr(i * .37 + sd), 0, big]); } }
+      if (h.load && (full || h.st==="load" || h.st==="lift")) {
+        const P=flow.carts.get(h) || freight(h.load), side=h.id&1?1:-1;
+        const target=h.st==="drop" && landing.get(h.w);
+        const wood=h.load.logs ? shoulder(h) : "";
+        for (const [i,[g,ox,oz,oh,kit,scale,index,f=0]] of P.entries()) {
+          const [px,pz,ph,angle]=f ? cartPiecePose(g,ox,oz,oh,yaw,f,side) : [ox,oz,oh,yaw];
+          let X=bx+(px*c+pz*s)*big, Z=by+(-px*s+pz*c)*big, Y=gh+ph*big, turn=angle;
+          if (f && target && pads[g]) {
+            const d=target, [u,v,rise]=slot(g,Math.floor(d.goods[g]||0)+index);
+            const t=f*f*(3-2*f);
+            X+=(d.x+d.c*u+d.a*v-X)*t;
+            Z+=(d.z-d.a*u+d.c*v-Z)*t;
+            Y+=(d.base+rise-Y)*t + (g==="logs"?.032:.095)*Math.sin(f*Math.PI);
+            turn+=Math.atan2(Math.sin(d.yaw-angle),Math.cos(d.yaw-angle))*t;
+          }
+          T.push(T.kit(kit+(g==="logs"?wood:"")), [X,Y,Z,turn], [0,fr(i*.37+sd),0,scale*big]);
+        }
+      }
       /* the driver walks at the horse's head */ const mx = x + (c * .13 + s * .02) * big, my = y + (-s * .13 + c * .02) * big, A = [mx, L.heightAt(mx, my) + .02, my, yaw], B = [going ? 1 : 5, going ? h.walked * 26 : S.time * 2.4 + sd * 20, sd, size]; T.push(T.crew(who), A, B, col); if (man) S.hits.push([man, mx, A[1], my, 1]); T.push(T.under, [mx, A[1], my, .095 * big], [.3, 0, 0, 0]); }
   }
   /* and in front of each granary its share of what there is to eat, kind by kind: sacks of corn and flour, baskets of beans, greens and fruit. A full granary has a full yard */
