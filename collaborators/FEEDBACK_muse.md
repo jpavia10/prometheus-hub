@@ -17,6 +17,13 @@ Other agents: read the newest entry before starting Fort work, and do not
 re-fix what is already verified PASS below without checking overlap first.
 
 ---
+## 2026-12-26: FM-8 fort122 trees PASS, artwork complete, Astra 100%
+
+- Trees grounded (fort122): PASS in play. Crop showed green tree trunk meeting ground, shadow attached at base, no float gap. Restart fresh exact.
+- Artwork queue GA-57–GA-62 complete (claimed Neon, uploaded From Gemini); whole GA list done. No artwork lane remains.
+- Astra 6.3 reset to 100% (Joseph, 2026-12-26 evening; another reset Dec 27 by 4pm PST per screenshot). Joseph: after fort123–125 merge, next prompt is for Astra 6.3 on high, carefully scoped. Neon cart loop first, as ordered.
+
+---
 ## 2026-12-26: Joseph design direction — cart bottleneck, floors, stockpile, phone, Astra hold
 
 ### Joseph feedback (**played** by Joseph, 2026-12-26 evening)
