@@ -39,3 +39,15 @@ test('a quarter turn rotates the piles with the loading apron',()=>{
   }
  }
 });
+test("a partial load grows upwards and the last stone keeps its own supported slot",()=>{
+ const [{bays}]=yardShares({beams:70,stone:8000},[house()]);
+ for(const bay of bays){
+  const slots=new Set();let top=0;
+  placeRack(bay,true,null,(_,x,h,z)=>{
+   const layer=Math.round(h/bay.rack[4]);top=Math.max(layer,top);
+   if(layer)assert.ok(slots.has([x,layer-1,z].join()));
+   slots.add([x,layer,z].join());
+  });
+  assert.equal(slots.size,bay.shown);assert.ok(top>=6);
+ }
+});

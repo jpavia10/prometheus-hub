@@ -56,13 +56,22 @@ export function placeRack(bay,covered,timber,emit) {
   const {g,shown,rack,offset}=bay, [,centre,pitch,depth,rise,cols,,scale]=rack;
   const origin=covered ? .723 : racks.indexOf(rack)<outdoor ? -.26 : .26;
   const logs=g==="logs"&&timber?timber.all():0;
-  for(let i=0;i<shown;i++){
-    const col=i%cols, row=Math.floor(i/cols)%depth, level=Math.floor(i/(cols*depth));
+  // Build one rick to working height before laying the next. Spreading a
+  // partial shipment across the whole apron made the loose goods look tiled.
+  const wide=Math.min(5,cols),deep=Math.min(4,depth), first=Math.min(7,rack[6]);
+  let i=0;
+  for(let lift=0;lift<rack[6];lift+=first)
+  for(let across=0;across<cols;across+=wide)
+  for(let back=0;back<depth;back+=deep)
+  for(let level=lift;level<Math.min(lift+first,rack[6]);level++)
+  for(let row=back;row<Math.min(depth,back+deep);row++)
+  for(let col=across;col<Math.min(cols,across+wide);col++){
+    if(i===shown)return;
     const x=centre+(col-(cols-1)/2)*pitch;
     const z=origin+(row-(depth-1)/2)*.492/depth;
     const kit=yardModels["yard_"+g]?"yard_"+g:"p_"+g;
     const kind=g==="logs"&&timber?sortAt(timber.stock,offset+i+.5,logs):"";
-    emit(kit+kind,x,rise*level,z,scale,i);
+    emit(kit+kind,x,rise*level,z,scale,i++);
   }
 }
 export function paintStock(sites,floor) {
