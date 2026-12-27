@@ -48,3 +48,26 @@ export function worksLive(root, R, order) {
   const rows = [...root.querySelectorAll(".row.work[data-id]")], L = order(); if (rows.length !== L.length || rows.some((q, i) => q.dataset.id !== L[i][0])) return false; const put = (e, t) => { if (e && e.textContent !== t) e.textContent = t; }; put(root.querySelector(".goalsay"), goalText(R)); put(root.querySelector(".crewsay"), head(R));
   rows.forEach((q, i) => { const s = stateOf(R, L[i][0], L[i][1]), t = q.querySelectorAll("small"); put(q.querySelector("em"), s.badge); put(t[0], s.line); put(t[1], s.more); q.querySelector("i").style.setProperty("--w", s.pct + "%"); }); return true;
 }
+
+/* fort119: Home storage summary for ledger sheet and per-home card */
+export function homesRow(el, R) {
+  if (!R || !R.homes) return [];
+  const t = R.homes.totals();
+  if (!t.count) return [];
+  const fmt = (g) => `${Math.floor(t.have[g] || 0).toLocaleString("en-US")}/${Math.floor(t.cap[g] || 0).toLocaleString("en-US")}`;
+  return [
+    el("h3", {}, "Home storage"),
+    el("p", { class: "homesay" }, `Across ${t.count} ${t.count === 1 ? "home" : "homes"}: Food ${fmt("food")}, Firewood ${fmt("firewood")}, Spare clothes ${fmt("clothes")}, Water ${fmt("water")}, Tools ${fmt("tools")}, Blankets ${fmt("blankets")}.`),
+  ];
+}
+export function homeCardBlock(el, homes, b) {
+  if (!homes || !b) return [];
+  const rows = homes.cardRows(b);
+  if (!rows.length) return [];
+  return [
+    el("div", { class: "facts homestores", "data-home-stores": b.id },
+      ...rows.map((r) => el("div", {},
+        el("span", {}, r.label),
+        el("b", {}, `${r.have}/${r.cap}${r.incoming ? ` (+${r.incoming} coming)` : ""}`))))
+  ];
+}

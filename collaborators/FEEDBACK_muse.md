@@ -17,6 +17,12 @@ Other agents: read the newest entry before starting Fort work, and do not
 re-fix what is already verified PASS below without checking overlap first.
 
 ---
+## 2026-12-26: FM-8 on fort116 — cart wall-stone PASS
+
+### Verified in play (**played**, FM-8, elapsed 4:54/8h)
+- Restart fresh exact.
+- Carts haul wall stone distinct (fort115/116): PASS. Built 8 wall tiles (192 stone); zoom crop showed cart beside wall with pale rectangular stone-block load, distinct from wood/log carts and tribute carts. Joseph's hand-carried 24-stone wall complaint addressed at dispatch/visual level; per-good hand caps tighten in fort117.
+
 ## 2026-12-26: FM-8 on fort114 — watermill wet PASS, menu price partial FAIL, granary PASS; Joseph hand-carry caps
 
 ### Verified in play (**played**, FM-8)
