@@ -1,0 +1,7706 @@
+{
+  "version": 2,
+  "stamp": "fort144",
+  "generatedAt": "2026-12-27T18:27:00Z",
+  "totalTypes": 138,
+  "totalLevelPlates": 393,
+  "readyPlateCount": 393,
+  "missingPlateCount": 0,
+  "readyArtCount": 138,
+  "missingArtCount": 0,
+  "counts": {
+    "buildings": 112,
+    "surfaces": 14,
+    "flora": 5,
+    "other": 7,
+    "withInterior": 51,
+    "withoutInterior": 61,
+    "clickableEntities": 21
+  },
+  "readyPlates": [
+    "wall-lv1",
+    "wall-lv2",
+    "wall-lv3",
+    "wall-lv4",
+    "gate-lv1",
+    "gate-lv3",
+    "gate-lv5",
+    "tower-lv1",
+    "tower-lv3",
+    "tower-lv5",
+    "stairs-lv1",
+    "palisade-lv1",
+    "palisade-lv3",
+    "palisade-lv5",
+    "keep-lv1",
+    "keep-lv2",
+    "keep-lv3",
+    "keep-lv4",
+    "keep-lv5",
+    "barracks-lv1",
+    "barracks-lv2",
+    "barracks-lv3",
+    "barracks-lv4",
+    "barracks-lv5",
+    "range-lv1",
+    "range-lv2",
+    "range-lv3",
+    "range-lv4",
+    "range-lv5",
+    "archer-lv1",
+    "archer-lv3",
+    "archer-lv5",
+    "watchfire-lv1",
+    "watchfire-lv3",
+    "watchfire-lv5",
+    "ballista-lv1",
+    "ballista-lv3",
+    "ballista-lv5",
+    "catapult-lv1",
+    "catapult-lv3",
+    "catapult-lv5",
+    "moat-lv1",
+    "moat-lv3",
+    "moat-lv5",
+    "bridge-lv1",
+    "bridge-lv4",
+    "house-lv1",
+    "house-lv2",
+    "house-lv3",
+    "house-lv4",
+    "house-lv5",
+    "cottage-lv1",
+    "cottage-lv2",
+    "cottage-lv3",
+    "cottage-lv4",
+    "cottage-lv5",
+    "townhouse-lv1",
+    "townhouse-lv2",
+    "townhouse-lv3",
+    "townhouse-lv4",
+    "townhouse-lv5",
+    "roundhouse-lv1",
+    "roundhouse-lv3",
+    "roundhouse-lv5",
+    "manor-lv1",
+    "manor-lv2",
+    "manor-lv3",
+    "manor-lv4",
+    "manor-lv5",
+    "inn-lv1",
+    "inn-lv3",
+    "inn-lv5",
+    "farm-lv1",
+    "farm-lv3",
+    "farm-lv5",
+    "orchard-lv1",
+    "orchard-lv3",
+    "orchard-lv5",
+    "pasture-lv1",
+    "pasture-lv3",
+    "pasture-lv5",
+    "vineyard-lv1",
+    "vineyard-lv4",
+    "lumber-lv1",
+    "lumber-lv3",
+    "lumber-lv5",
+    "mine-lv1",
+    "mine-lv3",
+    "mine-lv5",
+    "quarry-lv1",
+    "quarry-lv3",
+    "quarry-lv5",
+    "well-lv1",
+    "well-lv4",
+    "windmill-lv1",
+    "windmill-lv3",
+    "windmill-lv5",
+    "watermill-lv1",
+    "watermill-lv3",
+    "watermill-lv5",
+    "greenhouse-lv1",
+    "greenhouse-lv3",
+    "greenhouse-lv5",
+    "sawmill-lv1",
+    "sawmill-lv3",
+    "sawmill-lv5",
+    "forester-lv1",
+    "forester-lv3",
+    "forester-lv5",
+    "winery-lv1",
+    "winery-lv3",
+    "winery-lv5",
+    "curing-lv1",
+    "curing-lv3",
+    "curing-lv5",
+    "weaver-lv1",
+    "weaver-lv3",
+    "weaver-lv5",
+    "tailor-lv1",
+    "tailor-lv3",
+    "tailor-lv5",
+    "hunter-lv1",
+    "hunter-lv3",
+    "hunter-lv5",
+    "falconry-lv1",
+    "falconry-lv3",
+    "falconry-lv5",
+    "kennels-lv1",
+    "kennels-lv3",
+    "kennels-lv5",
+    "dairy-lv1",
+    "dairy-lv3",
+    "dairy-lv5",
+    "smokehouse-lv1",
+    "smokehouse-lv3",
+    "smokehouse-lv5",
+    "saltworks-lv1",
+    "saltworks-lv3",
+    "saltworks-lv5",
+    "goldsmith-lv1",
+    "goldsmith-lv3",
+    "goldsmith-lv5",
+    "scriptorium-lv1",
+    "scriptorium-lv3",
+    "scriptorium-lv5",
+    "beehive-lv1",
+    "haystack-lv1",
+    "dock-lv1",
+    "dock-lv4",
+    "market-lv1",
+    "market-lv2",
+    "market-lv3",
+    "market-lv4",
+    "market-lv5",
+    "forge-lv1",
+    "forge-lv3",
+    "forge-lv5",
+    "kiln-lv1",
+    "kiln-lv3",
+    "kiln-lv5",
+    "cooper-lv1",
+    "cooper-lv3",
+    "cooper-lv5",
+    "joiner-lv1",
+    "joiner-lv3",
+    "joiner-lv5",
+    "gaming-lv1",
+    "gaming-lv3",
+    "gaming-lv5",
+    "firehouse-lv1",
+    "firehouse-lv3",
+    "firehouse-lv5",
+    "glassworks-lv1",
+    "glassworks-lv3",
+    "glassworks-lv5",
+    "limekiln-lv1",
+    "limekiln-lv3",
+    "limekiln-lv5",
+    "masonry-lv1",
+    "masonry-lv3",
+    "masonry-lv5",
+    "dyehouse-lv1",
+    "dyehouse-lv3",
+    "dyehouse-lv5",
+    "apothecary-lv1",
+    "apothecary-lv3",
+    "apothecary-lv5",
+    "smithy-lv1",
+    "smithy-lv3",
+    "smithy-lv5",
+    "serai-lv1",
+    "serai-lv3",
+    "serai-lv5",
+    "sty-lv1",
+    "sty-lv3",
+    "sty-lv5",
+    "coop-lv1",
+    "coop-lv3",
+    "coop-lv5",
+    "tannery-lv1",
+    "tannery-lv3",
+    "tannery-lv5",
+    "redlantern-lv1",
+    "redlantern-lv3",
+    "redlantern-lv5",
+    "ropewalk-lv1",
+    "ropewalk-lv3",
+    "ropewalk-lv5",
+    "bowyer-lv1",
+    "bowyer-lv3",
+    "bowyer-lv5",
+    "chandler-lv1",
+    "chandler-lv3",
+    "chandler-lv5",
+    "charcoal-lv1",
+    "charcoal-lv3",
+    "charcoal-lv5",
+    "granary-lv1",
+    "granary-lv2",
+    "granary-lv3",
+    "granary-lv4",
+    "granary-lv5",
+    "stable-lv1",
+    "stable-lv2",
+    "stable-lv3",
+    "stable-lv4",
+    "stable-lv5",
+    "library-lv1",
+    "library-lv3",
+    "library-lv5",
+    "townhall-lv1",
+    "townhall-lv2",
+    "townhall-lv3",
+    "townhall-lv4",
+    "townhall-lv5",
+    "clocktower-lv1",
+    "clocktower-lv3",
+    "clocktower-lv5",
+    "chapel-lv1",
+    "chapel-lv3",
+    "chapel-lv5",
+    "workshop-lv1",
+    "workshop-lv3",
+    "workshop-lv5",
+    "warehouse-lv1",
+    "warehouse-lv2",
+    "warehouse-lv3",
+    "warehouse-lv4",
+    "warehouse-lv5",
+    "tavern-lv1",
+    "tavern-lv3",
+    "tavern-lv5",
+    "bakery-lv1",
+    "bakery-lv3",
+    "bakery-lv5",
+    "brewery-lv1",
+    "brewery-lv3",
+    "brewery-lv5",
+    "healer-lv1",
+    "healer-lv3",
+    "healer-lv5",
+    "school-lv1",
+    "school-lv3",
+    "school-lv5",
+    "bank-lv1",
+    "bank-lv3",
+    "bank-lv5",
+    "embassy-lv1",
+    "embassy-lv3",
+    "embassy-lv5",
+    "bathhouse-lv1",
+    "bathhouse-lv3",
+    "bathhouse-lv5",
+    "graveyard-lv1",
+    "graveyard-lv3",
+    "graveyard-lv5",
+    "road-lv1",
+    "road-lv3",
+    "road-lv5",
+    "street-lv1",
+    "street-lv3",
+    "street-lv5",
+    "plaza-lv1",
+    "plaza-lv3",
+    "plaza-lv5",
+    "garden-lv1",
+    "garden-lv3",
+    "garden-lv5",
+    "pond-lv1",
+    "pond-lv3",
+    "pond-lv5",
+    "fence-lv1",
+    "hedge-lv1",
+    "arch-lv1",
+    "torch-lv1",
+    "lantern-lv1",
+    "fountain-lv1",
+    "fountain-lv4",
+    "statue-lv1",
+    "statue-lv4",
+    "banner-lv1",
+    "tree-lv1",
+    "tree-lv2",
+    "tree-lv3",
+    "tree-lv4",
+    "tree-lv5",
+    "pine-lv1",
+    "pine-lv2",
+    "pine-lv3",
+    "pine-lv4",
+    "pine-lv5",
+    "birch-lv1",
+    "birch-lv2",
+    "birch-lv3",
+    "birch-lv4",
+    "birch-lv5",
+    "willow-lv1",
+    "willow-lv2",
+    "willow-lv3",
+    "willow-lv4",
+    "willow-lv5",
+    "blossom-lv1",
+    "blossom-lv2",
+    "blossom-lv3",
+    "blossom-lv4",
+    "blossom-lv5",
+    "boulder-lv1",
+    "boulder-lv3",
+    "boulder-lv5",
+    "reeds-lv1",
+    "reeds-lv3",
+    "reeds-lv5",
+    "meadow-lv1",
+    "meadow-lv3",
+    "meadow-lv5",
+    "lavender-lv1",
+    "lavender-lv3",
+    "lavender-lv5",
+    "stall-lv1",
+    "cart-lv1",
+    "campfire-lv1",
+    "tent-lv1",
+    "brazier-lv1",
+    "brazier-lv3",
+    "brazier-lv5",
+    "flowers-lv1",
+    "planter-lv1",
+    "planter-lv3",
+    "planter-lv5",
+    "rosearch-lv1",
+    "pergola-lv1",
+    "pergola-lv3",
+    "pergola-lv5",
+    "rosegarden-lv1",
+    "rosegarden-lv3",
+    "rosegarden-lv5",
+    "rider-lv1",
+    "rider-lv3",
+    "rider-lv5",
+    "bench-lv1",
+    "sundial-lv1",
+    "signpost-lv1",
+    "barrels-lv1",
+    "crates-lv1",
+    "woodpile-lv1",
+    "weapons-lv1",
+    "target-lv1",
+    "scarecrow-lv1",
+    "theater-lv1",
+    "theater-lv3",
+    "theater-lv5",
+    "observatory-lv1",
+    "observatory-lv3",
+    "observatory-lv5",
+    "shrine-lv1",
+    "shrine-lv3",
+    "shrine-lv5",
+    "lighthouse-lv1",
+    "lighthouse-lv3",
+    "lighthouse-lv5",
+    "eldertree-lv1",
+    "eldertree-lv3",
+    "eldertree-lv5",
+    "aqueduct-lv1",
+    "magetower-lv1",
+    "magetower-lv3",
+    "magetower-lv5",
+    "orrery-lv1",
+    "orrery-lv3",
+    "orrery-lv5",
+    "cascade-lv1",
+    "cascade-lv3",
+    "cascade-lv5"
+  ],
+  "missingPlates": [],
+  "clickableEntities": [
+    {
+      "id": "lord_joseph",
+      "artPath": "art/detail/entity-lord_joseph.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "villager_worker",
+      "artPath": "art/detail/entity-villager_worker.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "villager_farmer",
+      "artPath": "art/detail/entity-villager_farmer.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "villager_builder",
+      "artPath": "art/detail/entity-villager_builder.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "villager_child",
+      "artPath": "art/detail/entity-villager_child.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_militia",
+      "artPath": "art/detail/entity-unit_militia.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_swordsman",
+      "artPath": "art/detail/entity-unit_swordsman.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_archer",
+      "artPath": "art/detail/entity-unit_archer.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_knight",
+      "artPath": "art/detail/entity-unit_knight.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_raider",
+      "artPath": "art/detail/entity-unit_raider.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "haul_cart",
+      "artPath": "art/detail/entity-haul_cart.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "trade_caravan",
+      "artPath": "art/detail/entity-trade_caravan.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "trade_ship",
+      "artPath": "art/detail/entity-trade_ship.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "construction_site",
+      "artPath": "art/detail/entity-construction_site.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "raider_camp",
+      "artPath": "art/detail/entity-raider_camp.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "wood_grove",
+      "artPath": "art/detail/entity-wood_grove.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "crop_wheat",
+      "artPath": "art/detail/entity-crop_wheat.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "crop_barley",
+      "artPath": "art/detail/entity-crop_barley.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "crop_hemp",
+      "artPath": "art/detail/entity-crop_hemp.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "crop_flax",
+      "artPath": "art/detail/entity-crop_flax.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "crop_beans",
+      "artPath": "art/detail/entity-crop_beans.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "hero_sebastian",
+      "label": "Sebastian",
+      "category": "hero",
+      "artPath": "art/detail/entity-hero_sebastian.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "hero_sylade",
+      "label": "Sylade",
+      "category": "hero",
+      "artPath": "art/detail/entity-hero_sylade.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "hero_prometheus",
+      "label": "Prometheus",
+      "category": "hero",
+      "artPath": "art/detail/entity-hero_prometheus.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "hero_captain",
+      "label": "The Captain",
+      "category": "hero",
+      "artPath": "art/detail/entity-hero_captain.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_spear",
+      "label": "Spearman",
+      "category": "unit",
+      "artPath": "art/detail/entity-unit_spear.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_axe",
+      "label": "Axeman",
+      "category": "unit",
+      "artPath": "art/detail/entity-unit_axe.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_pike",
+      "label": "Pikeman",
+      "category": "unit",
+      "artPath": "art/detail/entity-unit_pike.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_heavy",
+      "label": "Man-at-Arms",
+      "category": "unit",
+      "artPath": "art/detail/entity-unit_heavy.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_guard",
+      "label": "King's Guard",
+      "category": "unit",
+      "artPath": "art/detail/entity-unit_guard.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_cross",
+      "label": "Crossbowman",
+      "category": "unit",
+      "artPath": "art/detail/entity-unit_cross.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_long",
+      "label": "Longbowman",
+      "category": "unit",
+      "artPath": "art/detail/entity-unit_long.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_rider",
+      "label": "Rider",
+      "category": "unit",
+      "artPath": "art/detail/entity-unit_rider.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_harch",
+      "label": "Horse Archer",
+      "category": "unit",
+      "artPath": "art/detail/entity-unit_harch.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_mender",
+      "label": "Mender",
+      "category": "unit",
+      "artPath": "art/detail/entity-unit_mender.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_lamp",
+      "label": "Lightbearer",
+      "category": "unit",
+      "artPath": "art/detail/entity-unit_lamp.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_hunter",
+      "label": "Raider Archer",
+      "category": "unit",
+      "artPath": "art/detail/entity-unit_hunter.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "unit_chief",
+      "label": "Raider Chief",
+      "category": "unit",
+      "artPath": "art/detail/entity-unit_chief.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "crop_rye",
+      "label": "Rye",
+      "category": "crop",
+      "artPath": "art/detail/entity-crop_rye.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "crop_oats",
+      "label": "Oats",
+      "category": "crop",
+      "artPath": "art/detail/entity-crop_oats.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "crop_greens",
+      "label": "Greens",
+      "category": "crop",
+      "artPath": "art/detail/entity-crop_greens.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "crop_rest",
+      "label": "Fallow Pasture",
+      "category": "crop",
+      "artPath": "art/detail/entity-crop_rest.svg",
+      "artStatus": "ready"
+    }
+  ],
+  "astraGaps": {
+    "buildingsWithoutExplicitFootprint": [
+      "stairs",
+      "archer",
+      "watchfire",
+      "ballista",
+      "catapult",
+      "house",
+      "cottage",
+      "townhouse",
+      "roundhouse",
+      "well",
+      "hunter",
+      "beehive",
+      "haystack",
+      "dock",
+      "bakery",
+      "arch",
+      "torch",
+      "lantern",
+      "statue",
+      "banner",
+      "boulder",
+      "reeds",
+      "stall",
+      "cart",
+      "campfire",
+      "tent",
+      "brazier",
+      "flowers",
+      "planter",
+      "rosearch",
+      "bench",
+      "sundial",
+      "signpost",
+      "barrels",
+      "crates",
+      "woodpile",
+      "weapons",
+      "target",
+      "scarecrow",
+      "cascade"
+    ],
+    "buildingsWithoutModelEntry": [
+      "stairs"
+    ],
+    "buildingsWithoutInteriorLayout": [
+      "stairs",
+      "archer",
+      "watchfire",
+      "ballista",
+      "catapult",
+      "roundhouse",
+      "lumber",
+      "mine",
+      "well",
+      "greenhouse",
+      "sawmill",
+      "curing",
+      "dairy",
+      "smokehouse",
+      "saltworks",
+      "beehive",
+      "haystack",
+      "dock",
+      "market",
+      "kiln",
+      "glassworks",
+      "limekiln",
+      "masonry",
+      "dyehouse",
+      "sty",
+      "coop",
+      "ropewalk",
+      "charcoal",
+      "graveyard",
+      "arch",
+      "torch",
+      "lantern",
+      "fountain",
+      "statue",
+      "banner",
+      "boulder",
+      "reeds",
+      "stall",
+      "cart",
+      "campfire",
+      "tent",
+      "brazier",
+      "flowers",
+      "planter",
+      "rosearch",
+      "pergola",
+      "rosegarden",
+      "rider",
+      "bench",
+      "sundial",
+      "signpost",
+      "barrels",
+      "crates",
+      "woodpile",
+      "weapons",
+      "target",
+      "scarecrow",
+      "shrine",
+      "eldertree",
+      "orrery",
+      "cascade"
+    ]
+  },
+  "items": {
+    "wall": {
+      "type": "wall",
+      "label": "Wall",
+      "group": "defense",
+      "category": "other",
+      "purpose": "Joins on every side, slants too. Tap it later to raise it.",
+      "artPath": "art/detail/wall.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/wall-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/wall-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/wall-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/wall-lv4.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 4,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": true
+      }
+    },
+    "gate": {
+      "type": "gate",
+      "label": "Gate",
+      "group": "defense",
+      "category": "other",
+      "purpose": "Always open. The road runs through.",
+      "artPath": "art/detail/gate.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/gate-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/gate-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/gate-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": true
+      }
+    },
+    "tower": {
+      "type": "tower",
+      "label": "Tower",
+      "group": "defense",
+      "category": "other",
+      "purpose": "Stands in the wall. Archers on it shoot farther.",
+      "artPath": "art/detail/tower.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/tower-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/tower-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/tower-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": true
+      }
+    },
+    "stairs": {
+      "type": "stairs",
+      "label": "Stairs",
+      "group": "defense",
+      "category": "building",
+      "purpose": "Up to the wall beside it. On top of a wall, up to a higher one.",
+      "artPath": "art/detail/stairs.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/stairs-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": false
+      }
+    },
+    "palisade": {
+      "type": "palisade",
+      "label": "Palisade",
+      "group": "defense",
+      "category": "other",
+      "purpose": "Sharpened logs in a row. It joins itself.",
+      "artPath": "art/detail/palisade.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/palisade-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/palisade-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/palisade-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": true
+      }
+    },
+    "keep": {
+      "type": "keep",
+      "label": "Keep",
+      "group": "defense",
+      "category": "building",
+      "purpose": "The last strong house. It stores everything, and 20 people live there.",
+      "artPath": "art/detail/keep.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/keep-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/keep-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/keep-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/keep-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/keep-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 5,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": true,
+        "beds": true,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "barracks": {
+      "type": "barracks",
+      "label": "Barracks",
+      "group": "defense",
+      "category": "building",
+      "purpose": "Trains swordsmen and spearmen. Ten people sleep there.",
+      "artPath": "art/detail/barracks.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/barracks-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/barracks-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/barracks-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/barracks-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/barracks-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 5,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": true,
+        "homeStorage": false,
+        "trains": true,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "range": {
+      "type": "range",
+      "label": "Archery Range",
+      "group": "defense",
+      "category": "building",
+      "purpose": "Trains archers.",
+      "artPath": "art/detail/range.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/range-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/range-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/range-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/range-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/range-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 5,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": true,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "archer": {
+      "type": "archer",
+      "label": "Archer Post",
+      "group": "defense",
+      "category": "building",
+      "purpose": "Shoots at raiders by itself.",
+      "artPath": "art/detail/archer.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/archer-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/archer-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/archer-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "watchfire": {
+      "type": "watchfire",
+      "label": "Watchfire",
+      "group": "streets",
+      "category": "building",
+      "purpose": "An iron basket that burns all night.",
+      "artPath": "art/detail/watchfire.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/watchfire-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/watchfire-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/watchfire-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "ballista": {
+      "type": "ballista",
+      "label": "Ballista",
+      "group": "defense",
+      "category": "building",
+      "purpose": "Shoots heavy bolts at raiders by itself, hard and far.",
+      "artPath": "art/detail/ballista.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/ballista-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/ballista-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/ballista-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "catapult": {
+      "type": "catapult",
+      "label": "Catapult",
+      "group": "defense",
+      "category": "building",
+      "purpose": "Throws stones at raiders by itself, the farthest of all.",
+      "artPath": "art/detail/catapult.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/catapult-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/catapult-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/catapult-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "moat": {
+      "type": "moat",
+      "label": "Moat",
+      "group": "defense",
+      "category": "surface",
+      "purpose": "Water that raiders can't cross.",
+      "artPath": "art/detail/moat.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/moat-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/moat-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/moat-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": false
+      }
+    },
+    "bridge": {
+      "type": "bridge",
+      "label": "Bridge",
+      "group": "streets",
+      "category": "surface",
+      "purpose": "Lay it across water.",
+      "artPath": "art/detail/bridge.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        4
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/bridge-lv1.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/bridge-lv4.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 2,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": false
+      }
+    },
+    "house": {
+      "type": "house",
+      "label": "House",
+      "group": "homes",
+      "category": "building",
+      "purpose": "Three people live in it. Make it bigger, and more of them do.",
+      "artPath": "art/detail/house.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/house-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/house-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/house-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/house-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/house-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 5,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": true,
+        "homeStorage": true,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "cottage": {
+      "type": "cottage",
+      "label": "Cottage",
+      "group": "homes",
+      "category": "building",
+      "purpose": "Two people live in it. The cheapest of the houses.",
+      "artPath": "art/detail/cottage.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/cottage-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/cottage-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/cottage-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/cottage-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/cottage-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 5,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": true,
+        "homeStorage": true,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "townhouse": {
+      "type": "townhouse",
+      "label": "Townhouse",
+      "group": "homes",
+      "category": "building",
+      "purpose": "Five people on one tile. A row of them makes a street.",
+      "artPath": "art/detail/townhouse.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/townhouse-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/townhouse-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/townhouse-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/townhouse-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/townhouse-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 5,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": true,
+        "homeStorage": true,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "roundhouse": {
+      "type": "roundhouse",
+      "label": "Roundhouse",
+      "group": "homes",
+      "category": "building",
+      "purpose": "Three people live in it. Built of wood alone.",
+      "artPath": "art/detail/roundhouse.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/roundhouse-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/roundhouse-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/roundhouse-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": true,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "manor": {
+      "type": "manor",
+      "label": "Manor",
+      "group": "homes",
+      "category": "building",
+      "purpose": "A great house. Twelve people live in it.",
+      "artPath": "art/detail/manor.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/manor-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/manor-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/manor-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/manor-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/manor-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 5,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": true,
+        "homeStorage": true,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "inn": {
+      "type": "inn",
+      "label": "Inn",
+      "group": "pleasure",
+      "category": "building",
+      "purpose": "Travelers sleep here and pay for it, and four of your people live there.",
+      "artPath": "art/detail/inn.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/inn-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/inn-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/inn-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": true,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "farm": {
+      "type": "farm",
+      "label": "Farm Field",
+      "group": "farm",
+      "category": "surface",
+      "purpose": "Food. Once it is sown, tap it to choose what grows there.",
+      "artPath": "art/detail/farm.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/farm-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/farm-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/farm-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": false
+      }
+    },
+    "orchard": {
+      "type": "orchard",
+      "label": "Orchard",
+      "group": "farm",
+      "category": "surface",
+      "purpose": "Apples, to eat and for cider.",
+      "artPath": "art/detail/orchard.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/orchard-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/orchard-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/orchard-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": false
+      }
+    },
+    "pasture": {
+      "type": "pasture",
+      "label": "Pasture",
+      "group": "farm",
+      "category": "surface",
+      "purpose": "Sheep: mutton, wool, milk and hides.",
+      "artPath": "art/detail/pasture.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/pasture-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/pasture-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/pasture-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": false
+      }
+    },
+    "vineyard": {
+      "type": "vineyard",
+      "label": "Vineyard",
+      "group": "farm",
+      "category": "surface",
+      "purpose": "Grapes. The press house makes wine of them.",
+      "artPath": "art/detail/vineyard.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        4
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/vineyard-lv1.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/vineyard-lv4.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 2,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": false
+      }
+    },
+    "lumber": {
+      "type": "lumber",
+      "label": "Lumber Camp",
+      "group": "materials",
+      "category": "building",
+      "purpose": "Woodcutters fell trees in the woods near by, and oxen bring the timber.",
+      "artPath": "art/detail/lumber.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/lumber-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/lumber-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/lumber-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "mine": {
+      "type": "mine",
+      "label": "Mine",
+      "group": "materials",
+      "category": "building",
+      "purpose": "Iron and stone. Deeper down there is coal, silver and salt.",
+      "artPath": "art/detail/mine.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/mine-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/mine-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/mine-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "quarry": {
+      "type": "quarry",
+      "label": "Quarry",
+      "group": "materials",
+      "category": "surface",
+      "purpose": "Stone to build with, and clay and sand for the kilns.",
+      "artPath": "art/detail/quarry.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/quarry-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/quarry-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/quarry-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": false
+      }
+    },
+    "well": {
+      "type": "well",
+      "label": "Well",
+      "group": "town",
+      "category": "building",
+      "purpose": "Water close by. All work goes a little faster.",
+      "artPath": "art/detail/well.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        4
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/well-lv1.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/well-lv4.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 2,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "windmill": {
+      "type": "windmill",
+      "label": "Windmill",
+      "group": "food",
+      "category": "building",
+      "purpose": "Grinds grain into flour for the bakery.",
+      "artPath": "art/detail/windmill.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/windmill-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/windmill-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/windmill-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "watermill": {
+      "type": "watermill",
+      "label": "Watermill",
+      "group": "food",
+      "category": "building",
+      "purpose": "Grinds grain into flour, like a windmill. Put it by the water.",
+      "artPath": "art/detail/watermill.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/watermill-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/watermill-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/watermill-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "greenhouse": {
+      "type": "greenhouse",
+      "label": "Greenhouse",
+      "group": "farm",
+      "category": "building",
+      "purpose": "Vegetables, grown under glass.",
+      "artPath": "art/detail/greenhouse.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/greenhouse-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/greenhouse-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/greenhouse-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "sawmill": {
+      "type": "sawmill",
+      "label": "Sawmill",
+      "group": "materials",
+      "category": "building",
+      "purpose": "Timber goes in, beams and planks come out.",
+      "artPath": "art/detail/sawmill.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/sawmill-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/sawmill-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/sawmill-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "forester": {
+      "type": "forester",
+      "label": "Forester",
+      "group": "materials",
+      "category": "building",
+      "purpose": "Sets a sapling by every stump, so the woods come back.",
+      "artPath": "art/detail/forester.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/forester-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/forester-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/forester-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "winery": {
+      "type": "winery",
+      "label": "Press House",
+      "group": "food",
+      "category": "building",
+      "purpose": "Wine, pressed from the grapes of your vineyards.",
+      "artPath": "art/detail/winery.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/winery-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/winery-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/winery-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "curing": {
+      "type": "curing",
+      "label": "Curing Barn",
+      "group": "pleasure",
+      "category": "building",
+      "purpose": "Hemp tops dry here and become smokeleaf, for a pipe of an evening.",
+      "artPath": "art/detail/curing.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/curing-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/curing-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/curing-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "weaver": {
+      "type": "weaver",
+      "label": "Weaver",
+      "group": "crafts",
+      "category": "building",
+      "purpose": "Hemp is soaked, spun, woven and dyed: cloth.",
+      "artPath": "art/detail/weaver.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/weaver-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/weaver-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/weaver-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "tailor": {
+      "type": "tailor",
+      "label": "Tailor",
+      "group": "crafts",
+      "category": "building",
+      "purpose": "Cloth becomes tunics and cloaks your people wear.",
+      "artPath": "art/detail/tailor.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/tailor-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/tailor-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/tailor-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "hunter": {
+      "type": "hunter",
+      "label": "Hunter's Lodge",
+      "group": "farm",
+      "category": "building",
+      "purpose": "Venison and hides. Put it by the woods, where the deer are.",
+      "artPath": "art/detail/hunter.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/hunter-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/hunter-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/hunter-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "falconry": {
+      "type": "falconry",
+      "label": "Falconry",
+      "group": "farm",
+      "category": "building",
+      "purpose": "Hawks bring small game and feathers, and see raiders first by day.",
+      "artPath": "art/detail/falconry.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/falconry-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/falconry-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/falconry-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "kennels": {
+      "type": "kennels",
+      "label": "Kennels",
+      "group": "farm",
+      "category": "building",
+      "purpose": "Hounds. Hunters bring home more, and raiders are smelled at night.",
+      "artPath": "art/detail/kennels.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/kennels-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/kennels-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/kennels-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "dairy": {
+      "type": "dairy",
+      "label": "Dairy",
+      "group": "food",
+      "category": "building",
+      "purpose": "Milk for the children, and cheese, which keeps.",
+      "artPath": "art/detail/dairy.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/dairy-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/dairy-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/dairy-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "smokehouse": {
+      "type": "smokehouse",
+      "label": "Smokehouse",
+      "group": "food",
+      "category": "building",
+      "purpose": "Fish and meat hang in the smoke and keep all winter.",
+      "artPath": "art/detail/smokehouse.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/smokehouse-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/smokehouse-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/smokehouse-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "saltworks": {
+      "type": "saltworks",
+      "label": "Saltworks",
+      "group": "food",
+      "category": "building",
+      "purpose": "Salt, boiled from brine. Meat, fish and cheese keep with it.",
+      "artPath": "art/detail/saltworks.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/saltworks-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/saltworks-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/saltworks-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "goldsmith": {
+      "type": "goldsmith",
+      "label": "Goldsmith",
+      "group": "crafts",
+      "category": "building",
+      "purpose": "Cups, chains and rings. Traders pay well for them.",
+      "artPath": "art/detail/goldsmith.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/goldsmith-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/goldsmith-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/goldsmith-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "scriptorium": {
+      "type": "scriptorium",
+      "label": "Scriptorium",
+      "group": "town",
+      "category": "building",
+      "purpose": "Books, written by hand. A school or a library teaches people to read them.",
+      "artPath": "art/detail/scriptorium.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/scriptorium-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/scriptorium-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/scriptorium-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "beehive": {
+      "type": "beehive",
+      "label": "Beehive",
+      "group": "farm",
+      "category": "building",
+      "purpose": "Honey, for mead, candles and medicine.",
+      "artPath": "art/detail/beehive.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/beehive-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "haystack": {
+      "type": "haystack",
+      "label": "Haystack",
+      "group": "decor",
+      "category": "building",
+      "purpose": "Only to look at.",
+      "artPath": "art/detail/haystack.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/haystack-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "dock": {
+      "type": "dock",
+      "label": "Dock",
+      "group": "farm",
+      "category": "building",
+      "purpose": "Fish, every day. Put it by the water.",
+      "artPath": "art/detail/dock.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        4
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/dock-lv1.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/dock-lv4.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 2,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "market": {
+      "type": "market",
+      "label": "Market",
+      "group": "trade",
+      "category": "building",
+      "purpose": "Buy, sell and send caravans. It brings in gold too.",
+      "artPath": "art/detail/market.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/market-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/market-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/market-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/market-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/market-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 5,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": true,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "forge": {
+      "type": "forge",
+      "label": "Forge",
+      "group": "materials",
+      "category": "building",
+      "purpose": "Ore from the mine is smelted into iron here.",
+      "artPath": "art/detail/forge.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/forge-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/forge-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/forge-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "kiln": {
+      "type": "kiln",
+      "label": "Brick kiln",
+      "group": "materials",
+      "category": "building",
+      "purpose": "Clay is fired into bricks, roof tiles and pots here.",
+      "artPath": "art/detail/kiln.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/kiln-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/kiln-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/kiln-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "cooper": {
+      "type": "cooper",
+      "label": "Cooper",
+      "group": "crafts",
+      "category": "building",
+      "purpose": "Planks are bent over a fire into barrels here.",
+      "artPath": "art/detail/cooper.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/cooper-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/cooper-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/cooper-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "joiner": {
+      "type": "joiner",
+      "label": "Joiner",
+      "group": "crafts",
+      "category": "building",
+      "purpose": "Planks are made into chairs, tables and beds here.",
+      "artPath": "art/detail/joiner.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/joiner-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/joiner-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/joiner-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "gaming": {
+      "type": "gaming",
+      "label": "Gaming house",
+      "group": "pleasure",
+      "category": "building",
+      "purpose": "Dice, cards and, from level 3, a cockfight ring in the yard.",
+      "artPath": "art/detail/gaming.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/gaming-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/gaming-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/gaming-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "firehouse": {
+      "type": "firehouse",
+      "label": "Firehouse",
+      "group": "town",
+      "category": "building",
+      "purpose": "Buckets, ladders and a water cart. Fires are rarer, and sooner out.",
+      "artPath": "art/detail/firehouse.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/firehouse-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/firehouse-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/firehouse-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "glassworks": {
+      "type": "glassworks",
+      "label": "Glassworks",
+      "group": "materials",
+      "category": "building",
+      "purpose": "Sand is melted and blown into glass here, for the windows of your town.",
+      "artPath": "art/detail/glassworks.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/glassworks-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/glassworks-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/glassworks-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "limekiln": {
+      "type": "limekiln",
+      "label": "Lime kiln",
+      "group": "materials",
+      "category": "building",
+      "purpose": "Limestone is burnt to lime here, for mortar and plaster.",
+      "artPath": "art/detail/limekiln.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/limekiln-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/limekiln-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/limekiln-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "masonry": {
+      "type": "masonry",
+      "label": "Masons' yard",
+      "group": "materials",
+      "category": "building",
+      "purpose": "Rough stone goes in and squared blocks come out.",
+      "artPath": "art/detail/masonry.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/masonry-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/masonry-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/masonry-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "dyehouse": {
+      "type": "dyehouse",
+      "label": "Dyers",
+      "group": "crafts",
+      "category": "building",
+      "purpose": "Blue, red and yellow dye, from woad, madder and weld.",
+      "artPath": "art/detail/dyehouse.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/dyehouse-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/dyehouse-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/dyehouse-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "apothecary": {
+      "type": "apothecary",
+      "label": "Apothecary",
+      "group": "town",
+      "category": "building",
+      "purpose": "Herbs from the garden are made into medicine.",
+      "artPath": "art/detail/apothecary.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/apothecary-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/apothecary-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/apothecary-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "smithy": {
+      "type": "smithy",
+      "label": "Blacksmith",
+      "group": "crafts",
+      "category": "building",
+      "purpose": "Tools for every trade. Later weapons, horseshoes and armor.",
+      "artPath": "art/detail/smithy.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/smithy-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/smithy-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/smithy-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "serai": {
+      "type": "serai",
+      "label": "Caravanserai",
+      "group": "trade",
+      "category": "building",
+      "purpose": "Traders from far away stay here. Well looked after, they ask less.",
+      "artPath": "art/detail/serai.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/serai-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/serai-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/serai-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "sty": {
+      "type": "sty",
+      "label": "Pigsty",
+      "group": "farm",
+      "category": "building",
+      "purpose": "Ham, lard and hides. Near a wood the pigs live on acorns.",
+      "artPath": "art/detail/sty.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/sty-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/sty-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/sty-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "coop": {
+      "type": "coop",
+      "label": "Henhouse",
+      "group": "farm",
+      "category": "building",
+      "purpose": "Eggs every day for a handful of grain, and feathers for arrows.",
+      "artPath": "art/detail/coop.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/coop-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/coop-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/coop-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "tannery": {
+      "type": "tannery",
+      "label": "Tannery",
+      "group": "crafts",
+      "category": "building",
+      "purpose": "Hides become leather, and leather becomes boots and saddles.",
+      "artPath": "art/detail/tannery.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/tannery-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/tannery-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/tannery-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "redlantern": {
+      "type": "redlantern",
+      "label": "The Red Lantern",
+      "group": "pleasure",
+      "category": "building",
+      "purpose": "Opens at dusk, for grown men and women. Good for mood and purse.",
+      "artPath": "art/detail/redlantern.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/redlantern-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/redlantern-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/redlantern-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "ropewalk": {
+      "type": "ropewalk",
+      "label": "Ropewalk",
+      "group": "crafts",
+      "category": "building",
+      "purpose": "Rope from hemp. Mines, quarries, docks and builders haul with it.",
+      "artPath": "art/detail/ropewalk.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/ropewalk-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/ropewalk-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/ropewalk-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "bowyer": {
+      "type": "bowyer",
+      "label": "Bowyer",
+      "group": "crafts",
+      "category": "building",
+      "purpose": "Bows, and strings for them. For your archers.",
+      "artPath": "art/detail/bowyer.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/bowyer-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/bowyer-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/bowyer-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "chandler": {
+      "type": "chandler",
+      "label": "Candlemaker",
+      "group": "crafts",
+      "category": "building",
+      "purpose": "Candles from lard or beeswax, one for every table.",
+      "artPath": "art/detail/chandler.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/chandler-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/chandler-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/chandler-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "charcoal": {
+      "type": "charcoal",
+      "label": "Charcoal Burner",
+      "group": "materials",
+      "category": "building",
+      "purpose": "Timber smolders into charcoal, which gets more iron from the ore.",
+      "artPath": "art/detail/charcoal.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/charcoal-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/charcoal-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/charcoal-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "granary": {
+      "type": "granary",
+      "label": "Granary",
+      "group": "food",
+      "category": "building",
+      "purpose": "Room for 900 more food.",
+      "artPath": "art/detail/granary.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/granary-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/granary-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/granary-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/granary-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/granary-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 5,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": true,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "stable": {
+      "type": "stable",
+      "label": "Stable",
+      "group": "defense",
+      "category": "building",
+      "purpose": "Trains riders and knights.",
+      "artPath": "art/detail/stable.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/stable-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/stable-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/stable-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/stable-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/stable-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 5,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": true,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "library": {
+      "type": "library",
+      "label": "Library",
+      "group": "town",
+      "category": "building",
+      "purpose": "Books to read, and the chronicle of your town.",
+      "artPath": "art/detail/library.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/library-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/library-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/library-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "townhall": {
+      "type": "townhall",
+      "label": "Town Hall",
+      "group": "town",
+      "category": "building",
+      "purpose": "Brings in gold, and has room for 800 more of it.",
+      "artPath": "art/detail/townhall.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/townhall-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/townhall-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/townhall-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/townhall-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/townhall-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 5,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": true,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "clocktower": {
+      "type": "clocktower",
+      "label": "Clock Tower",
+      "group": "town",
+      "category": "building",
+      "purpose": "Its hands keep the real time.",
+      "artPath": "art/detail/clocktower.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/clocktower-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/clocktower-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/clocktower-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "chapel": {
+      "type": "chapel",
+      "label": "Chapel",
+      "group": "town",
+      "category": "building",
+      "purpose": "For prayers, and its bell. All work goes a little faster.",
+      "artPath": "art/detail/chapel.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/chapel-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/chapel-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/chapel-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "workshop": {
+      "type": "workshop",
+      "label": "Workshop",
+      "group": "crafts",
+      "category": "building",
+      "purpose": "Two more builders, so more is built at once.",
+      "artPath": "art/detail/workshop.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/workshop-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/workshop-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/workshop-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "warehouse": {
+      "type": "warehouse",
+      "label": "Warehouse",
+      "group": "trade",
+      "category": "building",
+      "purpose": "Room for 3,600 more wood and stone, and 1,600 more iron.",
+      "artPath": "art/detail/warehouse.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/warehouse-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/warehouse-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/warehouse-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/warehouse-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/warehouse-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 5,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": true,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "tavern": {
+      "type": "tavern",
+      "label": "Tavern",
+      "group": "pleasure",
+      "category": "building",
+      "purpose": "Beer, cider, mead and wine of an evening. It cheers people, and they pay.",
+      "artPath": "art/detail/tavern.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/tavern-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/tavern-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/tavern-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "bakery": {
+      "type": "bakery",
+      "label": "Bakery",
+      "group": "food",
+      "category": "building",
+      "purpose": "Bread. A sack of flour feeds more people than a sack of grain.",
+      "artPath": "art/detail/bakery.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/bakery-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/bakery-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/bakery-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "brewery": {
+      "type": "brewery",
+      "label": "Brewery",
+      "group": "food",
+      "category": "building",
+      "purpose": "Beer, cider and mead for the tavern, from barley, apples and honey.",
+      "artPath": "art/detail/brewery.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/brewery-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/brewery-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/brewery-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "healer": {
+      "type": "healer",
+      "label": "Healer",
+      "group": "town",
+      "category": "building",
+      "purpose": "The wounded get better here, and menders are trained.",
+      "artPath": "art/detail/healer.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/healer-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/healer-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/healer-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": true,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "school": {
+      "type": "school",
+      "label": "School",
+      "group": "town",
+      "category": "building",
+      "purpose": "With books, people learn to read here. All work goes a little faster.",
+      "artPath": "art/detail/school.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/school-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/school-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/school-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "bank": {
+      "type": "bank",
+      "label": "Bank",
+      "group": "trade",
+      "category": "building",
+      "purpose": "Room for 2,000 more gold. It strikes silver into coins.",
+      "artPath": "art/detail/bank.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/bank-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/bank-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/bank-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": true,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "embassy": {
+      "type": "embassy",
+      "label": "Embassy",
+      "group": "trade",
+      "category": "building",
+      "purpose": "Clerks and visitors, who bring in gold.",
+      "artPath": "art/detail/embassy.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/embassy-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/embassy-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/embassy-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "bathhouse": {
+      "type": "bathhouse",
+      "label": "Bathhouse",
+      "group": "town",
+      "category": "building",
+      "purpose": "Your people wash in hot water here. It wants firewood.",
+      "artPath": "art/detail/bathhouse.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/bathhouse-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/bathhouse-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/bathhouse-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": true,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "graveyard": {
+      "type": "graveyard",
+      "label": "Graveyard",
+      "group": "town",
+      "category": "building",
+      "purpose": "Your dead lie here, each under a stone with their name.",
+      "artPath": "art/detail/graveyard.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/graveyard-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/graveyard-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/graveyard-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "road": {
+      "type": "road",
+      "label": "Road",
+      "group": "streets",
+      "category": "surface",
+      "purpose": "Beaten earth. Carts and carriers go faster on it.",
+      "artPath": "art/detail/road.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/road-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/road-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/road-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": false
+      }
+    },
+    "street": {
+      "type": "street",
+      "label": "Cobble Street",
+      "group": "streets",
+      "category": "surface",
+      "purpose": "Paved. Carts and carriers go faster on it.",
+      "artPath": "art/detail/street.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/street-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/street-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/street-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": false
+      }
+    },
+    "plaza": {
+      "type": "plaza",
+      "label": "Plaza",
+      "group": "streets",
+      "category": "surface",
+      "purpose": "Paved ground, for an open square.",
+      "artPath": "art/detail/plaza.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/plaza-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/plaza-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/plaza-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": false
+      }
+    },
+    "garden": {
+      "type": "garden",
+      "label": "Garden",
+      "group": "nature",
+      "category": "surface",
+      "purpose": "Beds of flowers. All work goes a little faster.",
+      "artPath": "art/detail/garden.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/garden-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/garden-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/garden-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": false
+      }
+    },
+    "pond": {
+      "type": "pond",
+      "label": "Pond",
+      "group": "nature",
+      "category": "surface",
+      "purpose": "Still water. Nobody can walk through it.",
+      "artPath": "art/detail/pond.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/pond-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/pond-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/pond-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": false
+      }
+    },
+    "fence": {
+      "type": "fence",
+      "label": "Fence",
+      "group": "streets",
+      "category": "other",
+      "purpose": "A rail fence. It joins itself.",
+      "artPath": "art/detail/fence.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/fence-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": true
+      }
+    },
+    "hedge": {
+      "type": "hedge",
+      "label": "Hedge",
+      "group": "nature",
+      "category": "other",
+      "purpose": "Clipped green. It joins itself.",
+      "artPath": "art/detail/hedge.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/hedge-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": true
+      }
+    },
+    "arch": {
+      "type": "arch",
+      "label": "Archway",
+      "group": "streets",
+      "category": "building",
+      "purpose": "An archway to walk through. Only to look at.",
+      "artPath": "art/detail/arch.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/arch-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "torch": {
+      "type": "torch",
+      "label": "Torch",
+      "group": "streets",
+      "category": "building",
+      "purpose": "Light at night.",
+      "artPath": "art/detail/torch.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/torch-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "lantern": {
+      "type": "lantern",
+      "label": "Street Lantern",
+      "group": "streets",
+      "category": "building",
+      "purpose": "Light at night.",
+      "artPath": "art/detail/lantern.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/lantern-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "fountain": {
+      "type": "fountain",
+      "label": "Fountain",
+      "group": "town",
+      "category": "building",
+      "purpose": "Pretty, and all work goes a little faster.",
+      "artPath": "art/detail/fountain.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        4
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/fountain-lv1.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/fountain-lv4.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 2,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "statue": {
+      "type": "statue",
+      "label": "Statue",
+      "group": "wonders",
+      "category": "building",
+      "purpose": "People like to look at it, and all work goes a little faster.",
+      "artPath": "art/detail/statue.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        4
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/statue-lv1.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/statue-lv4.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 2,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "banner": {
+      "type": "banner",
+      "label": "Banner",
+      "group": "decor",
+      "category": "building",
+      "purpose": "Your colors on a pole.",
+      "artPath": "art/detail/banner.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/banner-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "tree": {
+      "type": "tree",
+      "label": "Tree",
+      "group": "nature",
+      "category": "flora",
+      "purpose": "An oak. Nobody fells what you plant.",
+      "artPath": "art/detail/tree.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/tree-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/tree-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/tree-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/tree-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/tree-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 5,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "pine": {
+      "type": "pine",
+      "label": "Pine",
+      "group": "nature",
+      "category": "flora",
+      "purpose": "Green all winter.",
+      "artPath": "art/detail/pine.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/pine-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/pine-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/pine-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/pine-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/pine-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 5,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "birch": {
+      "type": "birch",
+      "label": "Birch",
+      "group": "nature",
+      "category": "flora",
+      "purpose": "White bark, and yellow in autumn.",
+      "artPath": "art/detail/birch.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/birch-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/birch-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/birch-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/birch-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/birch-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 5,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "willow": {
+      "type": "willow",
+      "label": "Willow",
+      "group": "nature",
+      "category": "flora",
+      "purpose": "It likes to stand by the water.",
+      "artPath": "art/detail/willow.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/willow-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/willow-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/willow-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/willow-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/willow-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 5,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "blossom": {
+      "type": "blossom",
+      "label": "Blossom Tree",
+      "group": "nature",
+      "category": "flora",
+      "purpose": "Pink in spring.",
+      "artPath": "art/detail/blossom.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/blossom-lv1.svg",
+          "artStatus": "ready"
+        },
+        "2": {
+          "artPath": "art/detail/blossom-lv2.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/blossom-lv3.svg",
+          "artStatus": "ready"
+        },
+        "4": {
+          "artPath": "art/detail/blossom-lv4.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/blossom-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 5,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "boulder": {
+      "type": "boulder",
+      "label": "Boulder",
+      "group": "nature",
+      "category": "building",
+      "purpose": "Only to look at.",
+      "artPath": "art/detail/boulder.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/boulder-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/boulder-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/boulder-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "reeds": {
+      "type": "reeds",
+      "label": "Reeds",
+      "group": "nature",
+      "category": "building",
+      "purpose": "For the edge of the water.",
+      "artPath": "art/detail/reeds.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/reeds-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/reeds-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/reeds-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "meadow": {
+      "type": "meadow",
+      "label": "Wildflowers",
+      "group": "nature",
+      "category": "surface",
+      "purpose": "Flowers in the grass.",
+      "artPath": "art/detail/meadow.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/meadow-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/meadow-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/meadow-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": false
+      }
+    },
+    "lavender": {
+      "type": "lavender",
+      "label": "Lavender",
+      "group": "nature",
+      "category": "surface",
+      "purpose": "Purple rows. They bring in a little gold.",
+      "artPath": "art/detail/lavender.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/lavender-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/lavender-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/lavender-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": false
+      }
+    },
+    "stall": {
+      "type": "stall",
+      "label": "Market Stall",
+      "group": "trade",
+      "category": "building",
+      "purpose": "A small stall. It brings in a little gold.",
+      "artPath": "art/detail/stall.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/stall-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "cart": {
+      "type": "cart",
+      "label": "Cart",
+      "group": "trade",
+      "category": "building",
+      "purpose": "Only to look at.",
+      "artPath": "art/detail/cart.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/cart-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "campfire": {
+      "type": "campfire",
+      "label": "Campfire",
+      "group": "streets",
+      "category": "building",
+      "purpose": "A small fire to sit round.",
+      "artPath": "art/detail/campfire.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/campfire-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "tent": {
+      "type": "tent",
+      "label": "Tent",
+      "group": "homes",
+      "category": "building",
+      "purpose": "Shelter for two, until there is a house.",
+      "artPath": "art/detail/tent.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/tent-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": true,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "brazier": {
+      "type": "brazier",
+      "label": "Brazier",
+      "group": "streets",
+      "category": "building",
+      "purpose": "A basket of fire. Light at night.",
+      "artPath": "art/detail/brazier.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/brazier-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/brazier-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/brazier-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "flowers": {
+      "type": "flowers",
+      "label": "Flower Bed",
+      "group": "decor",
+      "category": "building",
+      "purpose": "Only to look at.",
+      "artPath": "art/detail/flowers.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/flowers-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "planter": {
+      "type": "planter",
+      "label": "Potted Tree",
+      "group": "decor",
+      "category": "building",
+      "purpose": "Only to look at.",
+      "artPath": "art/detail/planter.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/planter-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/planter-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/planter-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "rosearch": {
+      "type": "rosearch",
+      "label": "Rose Arch",
+      "group": "decor",
+      "category": "building",
+      "purpose": "Only to look at.",
+      "artPath": "art/detail/rosearch.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/rosearch-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "pergola": {
+      "type": "pergola",
+      "label": "Pergola",
+      "group": "decor",
+      "category": "building",
+      "purpose": "Shade under climbing green. Only to look at.",
+      "artPath": "art/detail/pergola.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/pergola-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/pergola-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/pergola-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "rosegarden": {
+      "type": "rosegarden",
+      "label": "Rose Garden",
+      "group": "decor",
+      "category": "building",
+      "purpose": "Roses round a middle. Only to look at.",
+      "artPath": "art/detail/rosegarden.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/rosegarden-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/rosegarden-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/rosegarden-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "rider": {
+      "type": "rider",
+      "label": "The Rider",
+      "group": "wonders",
+      "category": "building",
+      "purpose": "Lord Joseph on his horse. Stone, then bronze, then gold.",
+      "artPath": "art/detail/rider.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/rider-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/rider-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/rider-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "bench": {
+      "type": "bench",
+      "label": "Bench",
+      "group": "decor",
+      "category": "building",
+      "purpose": "Only to look at.",
+      "artPath": "art/detail/bench.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/bench-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "sundial": {
+      "type": "sundial",
+      "label": "Sundial",
+      "group": "decor",
+      "category": "building",
+      "purpose": "Only to look at.",
+      "artPath": "art/detail/sundial.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/sundial-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "signpost": {
+      "type": "signpost",
+      "label": "Signpost",
+      "group": "streets",
+      "category": "building",
+      "purpose": "Only to look at.",
+      "artPath": "art/detail/signpost.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/signpost-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "barrels": {
+      "type": "barrels",
+      "label": "Barrels",
+      "group": "trade",
+      "category": "building",
+      "purpose": "Only to look at.",
+      "artPath": "art/detail/barrels.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/barrels-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "crates": {
+      "type": "crates",
+      "label": "Crates",
+      "group": "trade",
+      "category": "building",
+      "purpose": "Only to look at.",
+      "artPath": "art/detail/crates.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/crates-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "woodpile": {
+      "type": "woodpile",
+      "label": "Firewood",
+      "group": "decor",
+      "category": "building",
+      "purpose": "Split wood to look at. What people burn is in your stores.",
+      "artPath": "art/detail/woodpile.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/woodpile-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "weapons": {
+      "type": "weapons",
+      "label": "Weapon Rack",
+      "group": "decor",
+      "category": "building",
+      "purpose": "Only to look at.",
+      "artPath": "art/detail/weapons.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/weapons-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "target": {
+      "type": "target",
+      "label": "Training Dummies",
+      "group": "decor",
+      "category": "building",
+      "purpose": "Straw men. Only to look at.",
+      "artPath": "art/detail/target.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/target-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "scarecrow": {
+      "type": "scarecrow",
+      "label": "Scarecrow",
+      "group": "decor",
+      "category": "building",
+      "purpose": "Only to look at.",
+      "artPath": "art/detail/scarecrow.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/scarecrow-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "theater": {
+      "type": "theater",
+      "label": "Theater",
+      "group": "pleasure",
+      "category": "building",
+      "purpose": "Plays. They cheer people, and they pay to see them.",
+      "artPath": "art/detail/theater.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/theater-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/theater-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/theater-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": true,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "observatory": {
+      "type": "observatory",
+      "label": "Observatory",
+      "group": "wonders",
+      "category": "building",
+      "purpose": "For those who watch the stars.",
+      "artPath": "art/detail/observatory.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/observatory-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/observatory-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/observatory-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "shrine": {
+      "type": "shrine",
+      "label": "Shrine",
+      "group": "wonders",
+      "category": "building",
+      "purpose": "A quiet place to pray.",
+      "artPath": "art/detail/shrine.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/shrine-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/shrine-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/shrine-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "lighthouse": {
+      "type": "lighthouse",
+      "label": "Lighthouse",
+      "group": "wonders",
+      "category": "building",
+      "purpose": "A light over the water, seen from far away.",
+      "artPath": "art/detail/lighthouse.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/lighthouse-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/lighthouse-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/lighthouse-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "eldertree": {
+      "type": "eldertree",
+      "label": "Elder Tree",
+      "group": "wonders",
+      "category": "building",
+      "purpose": "Old before the first wall.",
+      "artPath": "art/detail/eldertree.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/eldertree-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/eldertree-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/eldertree-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    },
+    "aqueduct": {
+      "type": "aqueduct",
+      "label": "Aqueduct",
+      "group": "wonders",
+      "category": "other",
+      "purpose": "Arches that carry water. Joins itself.",
+      "artPath": "art/detail/aqueduct.svg",
+      "artStatus": "ready",
+      "levels": [
+        1
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/aqueduct-lv1.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 1,
+      "hasModel": false,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": true,
+        "link": true
+      }
+    },
+    "magetower": {
+      "type": "magetower",
+      "label": "Mages' tower",
+      "group": "wonders",
+      "category": "building",
+      "purpose": "They study what can be learned, and a little of what can't.",
+      "artPath": "art/detail/magetower.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/magetower-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/magetower-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/magetower-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": true,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "orrery": {
+      "type": "orrery",
+      "label": "Orrery",
+      "group": "wonders",
+      "category": "building",
+      "purpose": "Brass rings that never stop turning.",
+      "artPath": "art/detail/orrery.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/orrery-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/orrery-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/orrery-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "explicit": true
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": true,
+        "paint": false,
+        "link": false
+      }
+    },
+    "cascade": {
+      "type": "cascade",
+      "label": "Cascade",
+      "group": "wonders",
+      "category": "building",
+      "purpose": "Water falling over stone.",
+      "artPath": "art/detail/cascade.svg",
+      "artStatus": "ready",
+      "levels": [
+        1,
+        3,
+        5
+      ],
+      "levelArt": {
+        "1": {
+          "artPath": "art/detail/cascade-lv1.svg",
+          "artStatus": "ready"
+        },
+        "3": {
+          "artPath": "art/detail/cascade-lv3.svg",
+          "artStatus": "ready"
+        },
+        "5": {
+          "artPath": "art/detail/cascade-lv5.svg",
+          "artStatus": "ready"
+        }
+      },
+      "fallback": "canvas_thumb",
+      "footprint": {
+        "w": 1,
+        "d": 1,
+        "explicit": false
+      },
+      "maxLevel": 3,
+      "hasModel": true,
+      "hasInterior": false,
+      "flags": {
+        "makes": false,
+        "recipe": false,
+        "holds": false,
+        "beds": false,
+        "homeStorage": false,
+        "trains": false,
+        "sizable": false,
+        "paint": false,
+        "link": false
+      }
+    }
+  },
+  "readyEntityCount": 42,
+  "missingEntityCount": 0,
+  "totalPlates": 512,
+  "totalReadyPlates": 512,
+  "goods": [
+    {
+      "id": "wood",
+      "label": "Wood",
+      "category": "resource",
+      "artPath": "art/detail/good-wood.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "stone",
+      "label": "Stone",
+      "category": "resource",
+      "artPath": "art/detail/good-stone.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "food",
+      "label": "Food",
+      "category": "resource",
+      "artPath": "art/detail/good-food.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "iron",
+      "label": "Iron",
+      "category": "resource",
+      "artPath": "art/detail/good-iron.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "gold",
+      "label": "Gold",
+      "category": "resource",
+      "artPath": "art/detail/good-gold.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "logs",
+      "label": "Logs",
+      "category": "timber",
+      "artPath": "art/detail/good-logs.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "beams",
+      "label": "Beams",
+      "category": "timber",
+      "artPath": "art/detail/good-beams.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "planks",
+      "label": "Planks",
+      "category": "timber",
+      "artPath": "art/detail/good-planks.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "water",
+      "label": "Water",
+      "category": "essential",
+      "artPath": "art/detail/good-water.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "blankets",
+      "label": "Blankets",
+      "category": "essential",
+      "artPath": "art/detail/good-blankets.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "firewood",
+      "label": "Firewood",
+      "category": "ware",
+      "artPath": "art/detail/good-firewood.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "hemp",
+      "label": "Hemp",
+      "category": "ware",
+      "artPath": "art/detail/good-hemp.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "tops",
+      "label": "Hemp Tops",
+      "category": "ware",
+      "artPath": "art/detail/good-tops.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "cloth",
+      "label": "Cloth",
+      "category": "ware",
+      "artPath": "art/detail/good-cloth.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "clothes",
+      "label": "Clothes",
+      "category": "ware",
+      "artPath": "art/detail/good-clothes.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "leaf",
+      "label": "Tobacco Leaf",
+      "category": "ware",
+      "artPath": "art/detail/good-leaf.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "flour",
+      "label": "Flour",
+      "category": "ware",
+      "artPath": "art/detail/good-flour.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "grapes",
+      "label": "Grapes",
+      "category": "ware",
+      "artPath": "art/detail/good-grapes.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "beer",
+      "label": "Beer",
+      "category": "ware",
+      "artPath": "art/detail/good-beer.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "cider",
+      "label": "Cider",
+      "category": "ware",
+      "artPath": "art/detail/good-cider.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "mead",
+      "label": "Mead",
+      "category": "ware",
+      "artPath": "art/detail/good-mead.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "wine",
+      "label": "Wine",
+      "category": "ware",
+      "artPath": "art/detail/good-wine.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "ore",
+      "label": "Iron Ore",
+      "category": "ware",
+      "artPath": "art/detail/good-ore.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "coal",
+      "label": "Coal",
+      "category": "ware",
+      "artPath": "art/detail/good-coal.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "silver",
+      "label": "Silver",
+      "category": "ware",
+      "artPath": "art/detail/good-silver.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "salt",
+      "label": "Salt",
+      "category": "ware",
+      "artPath": "art/detail/good-salt.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "jewels",
+      "label": "Jewels",
+      "category": "ware",
+      "artPath": "art/detail/good-jewels.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "milk",
+      "label": "Milk",
+      "category": "ware",
+      "artPath": "art/detail/good-milk.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "cheese",
+      "label": "Cheese",
+      "category": "ware",
+      "artPath": "art/detail/good-cheese.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "smoked",
+      "label": "Smoked Meat",
+      "category": "ware",
+      "artPath": "art/detail/good-smoked.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "charcoal",
+      "label": "Charcoal",
+      "category": "ware",
+      "artPath": "art/detail/good-charcoal.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "tools",
+      "label": "Tools",
+      "category": "ware",
+      "artPath": "art/detail/good-tools.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "arms",
+      "label": "Weapons",
+      "category": "ware",
+      "artPath": "art/detail/good-arms.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "shoes",
+      "label": "Horseshoes",
+      "category": "ware",
+      "artPath": "art/detail/good-shoes.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "wool",
+      "label": "Wool",
+      "category": "ware",
+      "artPath": "art/detail/good-wool.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "hides",
+      "label": "Hides",
+      "category": "ware",
+      "artPath": "art/detail/good-hides.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "leather",
+      "label": "Leather",
+      "category": "ware",
+      "artPath": "art/detail/good-leather.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "boots",
+      "label": "Boots",
+      "category": "ware",
+      "artPath": "art/detail/good-boots.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "saddles",
+      "label": "Saddles",
+      "category": "ware",
+      "artPath": "art/detail/good-saddles.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "lard",
+      "label": "Lard",
+      "category": "ware",
+      "artPath": "art/detail/good-lard.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "candles",
+      "label": "Candles",
+      "category": "ware",
+      "artPath": "art/detail/good-candles.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "feathers",
+      "label": "Feathers",
+      "category": "ware",
+      "artPath": "art/detail/good-feathers.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "arrows",
+      "label": "Arrows",
+      "category": "ware",
+      "artPath": "art/detail/good-arrows.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "clay",
+      "label": "Clay",
+      "category": "ware",
+      "artPath": "art/detail/good-clay.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "sand",
+      "label": "Sand",
+      "category": "ware",
+      "artPath": "art/detail/good-sand.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "glass",
+      "label": "Glass",
+      "category": "ware",
+      "artPath": "art/detail/good-glass.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "barrels",
+      "label": "Barrels",
+      "category": "ware",
+      "artPath": "art/detail/good-barrels.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "furniture",
+      "label": "Furniture",
+      "category": "ware",
+      "artPath": "art/detail/good-furniture.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "pots",
+      "label": "Pottery",
+      "category": "ware",
+      "artPath": "art/detail/good-pots.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "brick",
+      "label": "Brick",
+      "category": "ware",
+      "artPath": "art/detail/good-brick.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "rooftile",
+      "label": "Roof Tile",
+      "category": "ware",
+      "artPath": "art/detail/good-rooftile.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "lime",
+      "label": "Lime",
+      "category": "ware",
+      "artPath": "art/detail/good-lime.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "ashlar",
+      "label": "Cut Stone",
+      "category": "ware",
+      "artPath": "art/detail/good-ashlar.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "bluedye",
+      "label": "Blue Dye",
+      "category": "ware",
+      "artPath": "art/detail/good-bluedye.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "reddye",
+      "label": "Red Dye",
+      "category": "ware",
+      "artPath": "art/detail/good-reddye.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "yellowdye",
+      "label": "Yellow Dye",
+      "category": "ware",
+      "artPath": "art/detail/good-yellowdye.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "medicine",
+      "label": "Medicine",
+      "category": "ware",
+      "artPath": "art/detail/good-medicine.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "flax",
+      "label": "Flax",
+      "category": "ware",
+      "artPath": "art/detail/good-flax.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "linen",
+      "label": "Linen",
+      "category": "ware",
+      "artPath": "art/detail/good-linen.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "strings",
+      "label": "Bowstrings",
+      "category": "ware",
+      "artPath": "art/detail/good-strings.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "bows",
+      "label": "Bows",
+      "category": "ware",
+      "artPath": "art/detail/good-bows.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "rope",
+      "label": "Rope",
+      "category": "ware",
+      "artPath": "art/detail/good-rope.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "mail",
+      "label": "Armor",
+      "category": "ware",
+      "artPath": "art/detail/good-mail.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "silk",
+      "label": "Silk",
+      "category": "ware",
+      "artPath": "art/detail/good-silk.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "spice",
+      "label": "Spice",
+      "category": "ware",
+      "artPath": "art/detail/good-spice.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "tea",
+      "label": "Tea",
+      "category": "ware",
+      "artPath": "art/detail/good-tea.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "porcelain",
+      "label": "Porcelain",
+      "category": "ware",
+      "artPath": "art/detail/good-porcelain.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "indigo",
+      "label": "Indigo",
+      "category": "ware",
+      "artPath": "art/detail/good-indigo.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "kola",
+      "label": "Kola Nuts",
+      "category": "ware",
+      "artPath": "art/detail/good-kola.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "ivory",
+      "label": "Ivory",
+      "category": "ware",
+      "artPath": "art/detail/good-ivory.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "books",
+      "label": "Books",
+      "category": "ware",
+      "artPath": "art/detail/good-books.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "furs",
+      "label": "Furs",
+      "category": "ware",
+      "artPath": "art/detail/good-furs.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "amber",
+      "label": "Amber",
+      "category": "ware",
+      "artPath": "art/detail/good-amber.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "grain",
+      "label": "Grain",
+      "category": "staple",
+      "artPath": "art/detail/good-grain.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "fruit",
+      "label": "Fruit",
+      "category": "staple",
+      "artPath": "art/detail/good-fruit.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "honey",
+      "label": "Honey",
+      "category": "staple",
+      "artPath": "art/detail/good-honey.svg",
+      "artStatus": "ready"
+    },
+    {
+      "id": "meat",
+      "label": "Meat & Fish",
+      "category": "staple",
+      "artPath": "art/detail/good-meat.svg",
+      "artStatus": "ready"
+    }
+  ],
+  "totalGoodCount": 77,
+  "readyGoodCount": 77,
+  "missingGoodCount": 0,
+  "readyTypeCount": 138
+}
