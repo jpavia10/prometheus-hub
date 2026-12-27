@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort139-materials-and-construction-20261227-1409",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52120283546",
+   "before": {
+    "ref": "main",
+    "commit": "dc5abe53714f83261d656427846d935c00c3eb49"
+   },
+   "after": {
+    "ref": "astra/fort139-materials-and-construction",
+    "commit": "c64686a26f6648d4d41e6dcdaf246aa3dcbfb969"
+   },
+   "taken": "2026-12-27T14:13:57Z"
+  },
+  {
    "label": "astra-fort139-materials-and-construction-20261227-1359",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52118948324",
