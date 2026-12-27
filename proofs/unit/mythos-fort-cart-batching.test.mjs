@@ -131,3 +131,29 @@ test("fort123: builders split across ready sites in parallel when Haul is active
   assert.equal(R.works[id1].hands, 1, "builder 1 assigned to site 1");
   assert.equal(R.works[id2].hands, 1, "builder 2 assigned in parallel to site 2");
 });
+
+test("a wall queued during loading joins the outgoing cart, a held wall stays at the store",()=>{
+  const R=new Realm(makeWorld()), H=new Haul(R);
+  R.res.stone=600;
+  const queue=i=>{ R.res.stone-=24; return R.lay([{up:piece("late"+i,"wall",2504+i*2,2500)}])[0]; };
+  const first=queue(0);
+  H.step(.1);
+  const cart=H.hands.find(h=>h.cart);
+  assert.equal(cart.st,"load");assert.equal(sum(cart.load),24);
+  const more=queue(1), hold=queue(2);
+  R.works[hold].held=1;
+  for(let i=0; i<40&&cart.st==="load";i++)H.step(.1);
+  assert.equal(cart.st,"carry");
+  assert.deepEqual(cart.drops.map(d=>d.id),[first,more]);
+  assert.equal(sum(cart.load),48);
+  assert.equal(H.coming(more).stone,24);
+  assert.equal(sum(H.coming(hold)),0);
+  assert.equal(H.kept().stone,552);
+});
+test("a nearly full site reserves just the remaining headroom",()=>{
+ const R=new Realm(makeWorld()),H=new Haul(R);
+ R.res.stone=1000;
+ const id=R.lay([{up:piece("heavy","wall",2504,2500)}])[0];
+ const w=R.works[id];w.need={stone:900};w.got={stone:550};
+ H.step(.1);assert.equal(H.coming(id).stone,10);
+});
