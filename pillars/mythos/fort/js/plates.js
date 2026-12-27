@@ -64,24 +64,29 @@ async function openBook(el,type,view){
 const marks={
   logs:[1,0],beams:[1,1],planks:[1,2],charcoal:[1,3],stone:[1,4],ashlar:[1,5],
   brick:[1,6],rooftile:[1,7],ore:[1,8],iron:[1,9],coal:[1,10],silver:[1,11],
+  gold:[2,0],salt:[2,1],lime:[2,2],glass:[2,3],tools:[2,4],arms:[2,5],mail:[2,6],shoes:[2,7],
+  hemp:[2,8],leaf:[2,9],cloth:[2,10],linen:[2,10],clothes:[2,11],blankets:[2,10],firewood:[1,0],
   wool:[3,0],hides:[3,1],leather:[3,2],boots:[3,3],saddles:[3,4],feathers:[3,5],
   arrows:[3,6],food:[3,8],flour:[3,9],bread:[3,10],cheese:[3,11],
   smoked:[4,0],eggs:[4,2],beer:[4,4],barrels:[4,5],wine:[4,7],glass:[4,11]
 };
 const tiles=new Map();
+export const hasPainting=g=>!!marks[g];
 export function paintedGood(g,c){
   if(!marks[g]||typeof Image==="undefined"||!c.getContext)return;
   const [sheet,cell]=marks[g];
   if(!tiles.has(sheet)){
-    const img=new Image();img.src=new URL("31_"+sheet+".webp",ROOT);
+    const img=new Image();img.src=new URL(sheet===2?"31-0.webp":"31_"+sheet+".webp",ROOT);
     tiles.set(sheet,img.decode().then(()=>img).catch(()=>null));
   }
   tiles.get(sheet).then(img=>{
     if(!img)return;
     const ctx=c.getContext("2d");if(!ctx)return;
-    const w=img.width/4,h=img.height/3;
+    // The second 4:3 sheet is centred in its 540×320 atlas cell.
+    const h=sheet===2?img.height/9:img.height/3, w=sheet===2?h:img.width/4;
+    const left=sheet===2?(img.width-4*w)/2:0;
     ctx.save();ctx.clearRect(0,0,c.width,c.height);
     ctx.beginPath();ctx.arc(c.width/2,c.height/2,c.width/2,0,Math.PI*2);ctx.clip();
-    ctx.drawImage(img,cell%4*w,Math.floor(cell/4)*h,w,h,0,0,c.width,c.height);ctx.restore();
+    ctx.drawImage(img,left+cell%4*w,Math.floor(cell/4)*h,w,h,0,0,c.width,c.height);ctx.restore();
   });
 }

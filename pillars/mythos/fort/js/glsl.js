@@ -76,6 +76,16 @@ export const SITE_VERT = OBJ_VERT.replace("in vec4 iA;", "in vec4 aT; in vec4 aP
         p=pv+q+o*(.115*(1.-smoothstep(0.,.76,k)));
         p.y+=.046*r+.059*arc;
       }
+      // A wall plate comes up alongside the posts, clears their heads,
+      // swings in and seats. Keep the upper attachment of each fall fixed.
+      else if(how==12||how==13){
+        float hoist=smoothstep(.035,.70,ki), swing=smoothstep(.60,.91,ki);
+        float seat=smoothstep(.88,1.,ki);
+        float freeEnd=how==13 ? 1.-smoothstep(.048,.174,q.y) : 1.;
+        float away=(1.-swing)*(.192+.016*sin(ki*9.));
+        float height=(.082-pv.y)*(1.-hoist)+.066*(hoist-seat);
+        p+=freeEnd*(o*away+vec3(0.,height+.122*ko,0.));
+      }
       /* a forkful of wet earth: it falls, and flattens */
       else if(how==10){ p.y=pv.y+q.y*(1.+.55*r)+r*.10; p.xz=pv.xz+q.xz*(1.-.35*r); }
       /* a stick threaded in from one end and pushed down on the one below */

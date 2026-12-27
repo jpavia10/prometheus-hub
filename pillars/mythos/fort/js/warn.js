@@ -85,7 +85,19 @@ export class Queue {
 /* ---------- where things lie ---------- boxes: { left, top, right, bottom }, as the page measures them */
 const hits = (b, x0, y0, x1, y1) => x1 > b.left && x0 < b.right && y1 > b.top && y0 < b.bottom;
 /* a line of w by h: over whatever is open at the bottom, and where there is no room left over that, along the very top. low: what is open at the bottom; high: what hangs at the top. Returns { at, up } */
-export function roost(w, h, W, H, low = [], high = []) { const x0 = (W - w) / 2, x1 = (W + w) / 2, over = (b) => b.right > x0 && b.left < x1, floor = Math.min(H - 14, ...low.filter(over).map((b) => b.top)), roof = Math.max(0, ...high.filter(over).map((b) => b.bottom)); return floor - 10 - h >= roof + 6 ? { at: "above", up: Math.round(H - floor + 10) } : { at: "top", up: 0 }; }
+export function roost(w,h,W,H,low=[],high=[],placing=false){
+  const x0=(W-w)/2,x1=(W+w)/2, over=b=>b.right>x0&&b.left<x1;
+  const floor=Math.min(H-14,...low.filter(over).map(b=>b.top));
+  const roof=Math.max(0,...high.filter(over).map(b=>b.bottom));
+  if(floor-10-h<roof+6)return {at:"top",up:0};
+  // On phones a tall tray puts news directly on the tile at the
+  // centre of the map. Keep the message and its dismiss link reachable.
+  if(placing && floor-10-h<H/2+46 && floor-10>H/2-46){
+    if(roof+8+h>H/2-46)return {at:"top",up:0};
+    return {at:"above",up:Math.round(H-roof-8-h)};
+  }
+  return {at:"above",up:Math.round(H-floor+10)};
+}
 /* the mark for raiders he can't see. p: where they are on the screen, or off it; r: half its size. It goes from the open middle towards them until something is in its way, and turns towards them: [x, y, angle] */
 export function markAt(p, W, H, boxes = [], r = 31) {
   const free = (x, y) => !boxes.some((b) => hits(b, x - r, y - r, x + r, y + r)), mid = boxes.filter((b) => b.right > W / 2 - r && b.left < W / 2 + r), y0 = Math.max(r, ...mid.filter((b) => (b.top + b.bottom) / 2 < H / 2 && b.top < H * .4).map((b) => b.bottom)), y1 = Math.min(H - r, ...mid.filter((b) => (b.top + b.bottom) / 2 >= H / 2).map((b) => b.top)), cx = W / 2, cy = y1 > y0 ? (y0 + y1) / 2 : H / 2, dx = p[0] - cx, dy = p[1] - cy, d = hyp(dx, dy) || 1;
@@ -107,7 +119,7 @@ export class Voice {
   tick() { const e = this.$("#toast"), Q = this.Q, now = performance.now(); if (Q.on && Q.on === this.up && !e.classList.contains("on")) Q.on = null; /* somebody took it off the screen */ const at = Q.next(now); clearTimeout(this.T); if (Q.on !== this.up) { this.up = Q.on; if (!Q.on) { e.classList.remove("on", "keep"); } else { const m = Q.on; const dismiss = () => { e.classList.remove("on", "keep"); this.tick(); }; e.onclick = (ev) => { if (!ev.target || !ev.target.closest || !ev.target.closest("button")) dismiss(); }; e.replaceChildren(this.el("span", { class: "msg" }, m.t), ...(m.label ? [this.el("button", { type: "button", class: "go", onclick: (ev) => { ev.stopPropagation(); dismiss(); m.fn(); } }, m.label), this.el("button", { type: "button", class: "x", "aria-label": "Dismiss", onclick: (ev) => { ev.stopPropagation(); dismiss(); } }, "×")] : [])); e.classList.toggle("keep", !!m.keep); e.classList.add("on"); this.perch(); } } if (at) this.T = setTimeout(() => this.tick(), Math.max(60, at - now)); }
   hush() { this.Q.hush(this.test ? 1e15 : performance.now()); this.tick(); requestAnimationFrame(() => this.perch()); }
   /* it finds its place anew whenever something opens or closes under it */
-  perch() { const e = this.$("#toast"), d = over(), home = d || document.body; if (e.parentNode !== home || (!d && e.nextElementSibling)) { home.append(e); } if (!e.classList.contains("on")) return; if (d) { e.dataset.at = "page"; return; } const r = e.getBoundingClientRect(); if (!r.width) { e.dataset.at = ""; if (typeof requestAnimationFrame === "function" && !this._raf) { this._raf = true; requestAnimationFrame(() => { this._raf = false; this.perch(); }); } return; } const B = this.boxes(), q = roost(r.width, r.height, innerWidth, innerHeight, B.filter(([k]) => ["#card", "#tray", "#dock", "#army"].includes(k)).map((b) => b[1]), B.filter(([k]) => ["#warn", "#stores", "#goal", "#works", "#alarm", "#storm"].includes(k)).map((b) => b[1])); if (e.dataset.at !== q.at) e.dataset.at = q.at; const up = q.at === "above" ? q.up + "px" : ""; if (e.style.getPropertyValue("--up") !== up) e.style.setProperty("--up", up); }
+  perch() { const e = this.$("#toast"), d = over(), home = d || document.body; if (e.parentNode !== home || (!d && e.nextElementSibling)) { home.append(e); } if (!e.classList.contains("on")) return; if (d) { e.dataset.at = "page"; return; } const r = e.getBoundingClientRect(); if (!r.width) { e.dataset.at = ""; if (typeof requestAnimationFrame === "function" && !this._raf) { this._raf = true; requestAnimationFrame(() => { this._raf = false; this.perch(); }); } return; } const B = this.boxes(), q = roost(r.width, r.height, innerWidth, innerHeight, B.filter(([k]) => ["#card", "#tray", "#dock", "#army"].includes(k)).map((b) => b[1]), B.filter(([k]) => ["#warn", "#stores", "#goal", "#works", "#alarm", "#storm"].includes(k)).map((b) => b[1]),document.body.dataset.mode==="build"); if (e.dataset.at !== q.at) e.dataset.at = q.at; const up = q.at === "above" ? q.up + "px" : ""; if (e.style.getPropertyValue("--up") !== up) e.style.setProperty("--up", up); }
 }
 export class Strip {
   /* o: { C, $, el, voice, goTo, does: { name: (w) => … }, leave: () => out of the street, test } */

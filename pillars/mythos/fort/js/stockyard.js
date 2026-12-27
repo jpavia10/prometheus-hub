@@ -1,6 +1,7 @@
-/* Inventory, unlike a cart load, is counted in individual units. Each rack
+/* Inventory and local construction loads count individual units. Each rack
    reserves its own footprint. A count change cannot move its neighbours.
    The account keeps any excess, independently of the space in the picture. */
+import { MAT } from "./build.js";
 import { coreOf } from "./plan.js";
 import { KINDS, sortAt } from "./timber.js";
 
@@ -19,12 +20,32 @@ const racks = [
   ["brick", .632, .035, 8, .019, 12, 10, 1],
   ["ashlar", 1.128, .049, 6, .029, 11, 9, 1]
 ];
+// Keep all three .28-wide doorways open. At the right end of the yard
+// the old exposed iron stack gives way to four short masonry and ore bins.
+// The final two fields give the local depth centre and occupied length.
+const apron = [
+  ...racks.slice(0,4),
+  ["brick",1.192,.035,4,.019,4,11,1,.592,.215],
+  ["ashlar",1.378,.049,3,.029,3,8,1,.592,.216],
+  ["ore",1.192,.038,6,.027,4,8,1,.849,.241],
+  ["coal",1.378,.038,6,.027,4,8,1,.849,.241]
+];
+export const outside = new Set(apron.map(r=>r[0]));
+function rubble(B,c) {
+  B.box(0,0,0,.035,.026,.036,{m:MAT.RUBBLE,c,ao:1,taper:.007});
+  B.fine(()=>B.box(.004,.022,.003,.015,.006,.016,{m:MAT.RUBBLE,c,ao:.8,taper:.003}));
+}
 export const yardModels = {
+  yard_ore(B) { rubble(B,"#8a5743"); },
+  yard_coal(B) { rubble(B,"#403d39"); },
   yard_planks(B) { B.box(0,0,0,.027,.0096,.237,{c:"#e5b77b",ao:1}); },
   yard_firewood(B) { B.box(0,0,0,.022,.018,.131,{c:"#714829",ao:1,taper:.003}); },
   yard_brick(B) { B.box(0,0,0,.034,.018,.05,{c:"#b35936",ao:1,taper:.001}); },
   yard_ashlar(B) { B.box(0,0,0,.048,.028,.071,{c:"#c3bca6",ao:1,taper:.002}); }
 };
+const measures = new Map([...racks,...apron].map(([g,,pitch,,rise,,,scale]) =>
+  [g,{pitch,rise,scale,kit:yardModels["yard_"+g]?"yard_"+g:"p_"+g}]));
+export const gauge = g => measures.get(g);
 export function depots(R) {
   return R.w.town().filter(b=>{
     if(b.type!=="warehouse"||!b.foot)return false;
@@ -41,20 +62,27 @@ export function yardShares(have, houses, camp) {
     const x=b?b.x-f[0]+(k?k.i+k.w/2:f[2]/2):camp[0];
     const z=b?b.y-f[1]+(k?k.j+k.d/2:f[3]/2):camp[1];
     const bays=[];
-    for(const rack of racks){
+    for(const rack of b?apron:racks){
       const [g,,,,,cols,layers]=rack;
-      if(b&&racks.indexOf(rack)>=outdoor)break;
+
       const n=Math.max(0,Math.floor(have[g]||0));
       const offset=Math.floor(n*prev/total), count=Math.floor(n*end/total)-offset;
       if(count)bays.push({g,count,shown:Math.min(count,cols*rack[3]*layers),offset,rack});
     }
+    const inside = {};
+    if(b) for(const [g,v] of Object.entries(have)) {
+      if(outside.has(g)||!(v>=1)) continue;
+      const n=Math.floor(v);
+      const amount=Math.floor(n*end/total)-Math.floor(n*prev/total);
+      if(amount)inside[g]=amount;
+    }
     prev=end;
-    return {b,x,z,up:k?.up||0,yaw:(f?.[4]||0)*Math.PI/2,bays};
+    return {b,x,z,up:k?.up||0,yaw:(f?.[4]||0)*Math.PI/2,bays,inside};
   });
 }
 export function placeRack(bay,covered,timber,emit) {
   const {g,shown,rack,offset}=bay, [,centre,pitch,depth,rise,cols,,scale]=rack;
-  const origin=covered ? .723 : racks.indexOf(rack)<outdoor ? -.26 : .26;
+  const origin=covered ? (rack[8]??.723) : racks.indexOf(rack)<outdoor ? -.26 : .26;
   const logs=g==="logs"&&timber?timber.all():0;
   // Build one rick to working height before laying the next. Spreading a
   // partial shipment across the whole apron made the loose goods look tiled.
@@ -68,17 +96,36 @@ export function placeRack(bay,covered,timber,emit) {
   for(let col=across;col<Math.min(cols,across+wide);col++){
     if(i===shown)return;
     const x=centre+(col-(cols-1)/2)*pitch;
-    const z=origin+(row-(depth-1)/2)*.492/depth;
-    const kit=yardModels["yard_"+g]?"yard_"+g:"p_"+g;
+    const z=origin+(row-(depth-1)/2)*(rack[9]??.492)/depth;
+    const {kit}=gauge(g);
     const kind=g==="logs"&&timber?sortAt(timber.stock,offset+i+.5,logs):"";
     emit(kit+kind,x,rise*level,z,scale,i++);
   }
 }
-export function paintStock(sites,floor) {
+function openGround(camp,L){
+  if(!camp)return null;
+  // Re-site the racks together if the player has built on part of the
+  // starting ground. Check the corners too, not just the centre tent.
+  for(const [u,v] of [[0,0],[0,2],[0,-2],[3,0],[-3,0],[3,2],[-3,2],[3,-2],[-3,-2]]){
+    const x=camp[0]+u,z=camp[1]+v;
+    let clear=true;
+    for(let X=Math.floor(x-1.48);X<=Math.floor(x+1.48);X++)
+      for(let Z=Math.floor(z-.505);Z<=Math.floor(z+.505);Z++)
+        if(L.name(X,Z))clear=false;
+    if(clear)return [x,z];
+  }
+  return null;
+}
+function grainStored(R){
+  return R.w.town().some(b=>b.type==="granary"&&b.foot&&!["up","move"].includes(R.works[b.id]?.k));
+}
+export function paintStock(sites,floor,delta={}) {
   const {R,S,L}=sites;
   if(R.free)return;
-  const buildings=depots(R), have=R.haul.kept(), camp=R.w.camp;
-  const open=camp&&!L.name(Math.floor(camp[0]),Math.floor(camp[1]))?camp:null;
+  const buildings=depots(R), have={...R.haul.kept()}, camp=R.w.camp;
+  for(const g in delta)have[g]=Math.max(0,(have[g]||0)+delta[g]);
+  const open=buildings.length?null:openGround(camp,L);
+  if(!buildings.length && grainStored(R))delete have.food;
   for(const {x,z,b,yaw,up,bays} of yardShares(have,buildings,open)){
     const [u,v]=S.project(x,L.heightAt(x,z),z), margin=Math.max(200,2.2*S.cam.z);
     if(u < -margin||v < -margin||u>S.w+margin||v>S.h+margin)continue;
@@ -99,11 +146,13 @@ export function paintStock(sites,floor) {
 }
 export function yardLine(R) {
   if(R.free||!R.haul?.kept)return "";
-  const buildings=depots(R), yards=yardShares(R.haul.kept(),buildings,R.w.camp);
+  const buildings=depots(R), held={...R.haul.kept()};
+  if(!buildings.length && grainStored(R))delete held.food;
+  const yards=yardShares(held,buildings,R.w.camp);
   const totals=new Map();
   for(const q of yards) for(const {g,count,shown} of q.bays){
     const t=totals.get(g)||[0,0]; t[0]+=shown;t[1]+=count;totals.set(g,t);
   }
-  return (buildings.length?"Warehouse yards · food and finished wares inside":"Open camp")+
+  return (buildings.length?"Warehouse yards · sheltered beams and planks · iron, food and finished wares inside":"Open camp")+
     " · "+Array.from(totals,([g,[shown,total]])=>shown+" "+g+(total>shown?" (+"+(total-shown)+" in reserve)":"")).join(" · ");
 }

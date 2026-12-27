@@ -107,3 +107,12 @@ test("fort107: toast sits at z-index 12 above tray/card, flex-aligns reachable 4
   assert.match(css, /#toast button\.x\{[^}]*min-width:44px;min-height:44px/);
   assert.match(js, /home\.append\(e\)/);
 });
+
+test('placement on a phone keeps the centre tile clear of a live announcement',()=>{
+  const tray=[{left:0,right:384,top:467}],status=[{left:8,right:334,bottom:221}];
+  const old=roost(256,60,384,832,tray,status);
+  assert.ok(832-old.up>426&&832-old.up-60<426);
+  const q=roost(256,60,384,832,tray,status,true);
+  assert.equal(q.at,'above');assert.ok(832-q.up<370&&832-q.up-60>221);
+  assert.equal(roost(256,150,384,832,tray,status,true).at,'top');
+});
