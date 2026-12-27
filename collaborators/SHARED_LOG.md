@@ -2153,3 +2153,4 @@ Worlds #3 at `9c418a20616433ba864a7837ef7a817b307d7d5b` adds the v2 map without 
 - **2026-12-26 (Neon / fort119)**: The Fort — fort119: per-home storage (food/firewood/spare clothes + water/tools/blankets), home-first consumption, cart/hand replenishment jobs, home card & ledger visibility, safe save migration.
 - **2026-12-26 (Neon / fort120)**: The Fort — fort120: wire home-storage SVG icons (HOME_ICONS in homestores.js/ledger.js), water/blankets CALL metadata, and cart/pantry/blankets/bucket menu search aliases.
 - **2026-12-26 (Neon / fort121)**: The Fort — fort121: style home-storage SVG icons in fort.css, add icon pills to ledger homesRow, and surface in-homes food/firewood line in storeBreakdown.
+- **2026-12-26 (Neon / fort122)**: The Fort — fort122: ground floating trees via per-cell scanned-atlas trunk foot offsets (`TREE_FOOT_PH`/`TREE_FOOT[16]`), street-view ortho lift guard (`uEye.w > 0`), and slope-aware `treeSink()` embed.

@@ -222,3 +222,18 @@ All figures below are **read** directly from `pillars/mythos/fort/js/realm.js:10
   - `HOME_CAPS` and market/gold/AI economy proposals remain unchanged awaiting Joseph sign-off (`BASE.food` stays `700`); stockyard & home interior visuals parked for Claude (Wed 2026-12-30).
 - **Artwork**: `GA-55` (What Time and Trouble Do to a House, 8/8 four-stage strips — 17 files incl. PNG+JSON+`DONE_GA-55.json`) uploaded to Drive `From Gemini`. Remaining queue: `GA-56`–`GA-62` (7 groups).
 - **Self-Grade**: 2/10 (Joseph ceiling 3/10).
+
+## 2026-12-26 — Neon Update (fort122 + GA-56 Done)
+- **Branch**: `neon/fort-122` stacked on `8c5a849` (`fort121` live). Never merged to `main`.
+- **Completed**:
+  - `fort122` (`fb259ef`): Tree grounding investigation and 3 code-side fixes (zero `world.json` or economy changes):
+    1. **Scanned tree atlas (`art/trees-n.webp`) per-cell trunk foot**: Pixel-alpha inspection (`alpha >= 0.42`, WebGL `flipY=true`) found 5 cells whose lowest opaque trunk pixel sat above the hardcoded `0.20` UV foot: `ash` cell 2 (`0.277`), `willow` cell 6 (`0.205`), `bare` cells 11/12 (`0.254`), `barebirch` cell 13 (`0.279`), plus `pine4` cell 4 (`0.197`). Exported `TREE_FOOT_PH` in `flora.js` and added `uniform float uTreePh` + `const float TREE_FOOT[16]` in `TREE_VERT` (`glsl.js`) so photo-atlas trees use their per-cell foot while procedural trees retain `0.20`.
+    2. **Street View (`eye.js`, `uEye.w > 0.`) ortho lift bug**: `scene.js` kept `uTanP = tan(0.66)` and `uCosP = cos(0.66)` active during perspective Street View, so `TREE_VERT` lifted trees by `fr * uTanP` (~0.60 tiles / ~4.8m). Guarded `TREE_VERT` so `uEye.w > 0.` sets `fr = 0.`, `cosP = 1.`, `tanP = 0.`, and clamped `max(uCosP, .18)` in ortho.
+    3. **Slope-aware grounding embed**: Exported `treeSink(land, x, y, s)` in `woods.js` (`0.04 + Math.min(0.18, dh)`) and applied it in `treesIn()` (replacing flat `h - .03`), and bumped `scene.js` `tree()` embed from `.03` to `.04`.
+    - Added `proofs/unit/mythos-fort-tree-grounding.test.mjs` (73/73 pass across Neon `fort106`–`fort122` + `woods` + `haul` suites; `saw-live: none`).
+    - **Claude geometry note**: Billboard cards on steep cliffs or close-up 3D roots/trunks remain a Claude geometry lane (Wed 2026-12-30) if FM-8 still sees billboard edge lift on extreme slopes.
+- **Blocked / Parked**:
+  - Market `Size` / town-visit freeze remain **blocked** (require live WebGL/localhost browser profiling + 3D geometry/scene streaming; sandbox Chromium blocks `localhost`).
+  - `HOME_CAPS` and market/gold/AI economy proposals remain unchanged awaiting Joseph sign-off (`BASE.food` stays `700`); stockyard & home interior visuals parked for Claude (Wed 2026-12-30).
+- **Artwork**: `GA-56` (FIRE, SMOKE, LIGHT, WEATHER — 8/8 eight-frame strips on pure black; 17 files incl. PNG+JSON+`DONE_GA-56.json`) uploaded to Drive `From Gemini`. Remaining queue: `GA-57`–`GA-62` (6 groups).
+- **Self-Grade**: 2/10 (Joseph ceiling 3/10).

@@ -3,6 +3,8 @@
 import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js";
 import { COMMON, LEAF_VERT, LEAF_FRAG } from "./glsl.js";
 import { hash2 } from "./land.js"; import { treesIn } from "./woods.js";
+/* per-cell trunk base vUv.y in scanned art/trees-n.webp so ash, willow, and bare winter cells sit on the ground (fort122) */
+export const TREE_FOOT_PH = [.20, .20, .285, .20, .206, .20, .214, .20, .20, .20, .20, .262, .262, .287, .20, .20];
 export const KIND = { oak: 0, pine: 1, birch: 2, willow: 3, blossom: 4, apple: 5, shrub: 6, poplar: 7, /* an old yew: the crown of an oak, dark as a pine and green all winter, on a trunk that is a model of its own (graveyard.js) */ yew: 1.3, /* and one that grows in the wood, trunk and all */ wildyew: 1.2, ash: 8 };
 const CELLS = { ash: [2, 5], wildyew: [1, 10], oak: [0, 1], pine: [3, 4, 15], birch: [5], willow: [6], blossom: [7], apple: [8], shrub: [9], poplar: [10], yew: [1] }, BARE = { ash: [13], wildyew: [1, 10], oak: [11, 12], birch: [13], willow: [14], blossom: [12], apple: [12], shrub: [12], poplar: [13], pine: [3], yew: [1] };
 export const cellOf = (k, r) => { const c = CELLS[k]; return c[Math.floor(r * c.length) % c.length]; };

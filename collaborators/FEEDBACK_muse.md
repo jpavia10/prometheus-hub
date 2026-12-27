@@ -17,6 +17,20 @@ Other agents: read the newest entry before starting Fort work, and do not
 re-fix what is already verified PASS below without checking overlap first.
 
 ---
+## 2026-12-26: Joseph design direction — cart bottleneck, floors, stockpile, phone, Astra hold
+
+### Joseph feedback (**played** by Joseph, 2026-12-26 evening)
+- Cart/delivery bottleneck is the top frustration (Sebastian FM-8 agrees: homes waiting stone serially). Carts seen hauling ~2 stone per trip is absurd. Spec fort123+: audit cart spawn/count/speed/queue exact; idle villagers as builder/hauler pool with parallel haul jobs; permanent cart fleet capped by workshop/stable (costs propose-only, Joseph sign-off); cart batching fill to capacity or total queued need; multi-drop staging at multiple build sites/stockpiles, builders consume later; priority queue UI. Neon logic before Wed; Claude visuals polish.
+- Per-tile floor height: e.g. L-shaped house, one tile two-story, rest single-story. Building-dependent. Claude geometry lane (Wed 2026-12-30).
+- Lumber yard animation unrealistic (random up/down, cheesy in first-person). Realistic saw/log-feed animation needed; Claude/Neon attempt.
+- Warehouse/stockpile major rework, Stronghold Crusader style: literal beam-for-beam piles visibly accumulating, satisfying. Adjust building requirements / add new resources for progression and realism. Open-air storage early is fine; warehouse hides perishables, stone etc stays outside visible. No resource degradation for unhoused goods at this point. Neon resource/requirement spec + data model; Claude pile/warehouse rendering.
+- Resource framework not set: kinds, requirement progression, home/warehouse/stockpile storage, hand/cart caps, production chains. Neon audit + propose table; Joseph sign-off before constants.
+- Phone browser (non-installed) cuts off play area to a thin strip, near-unplayable; fullscreen/responsive fix needed. Two-story implementation disliked, revisit with per-tile floors.
+- Character model has no neck, looks weird. Visual backlog.
+- Trees float (Joseph; FM-8 saw trunk/shadow detached) — fort122 grounding fix to verify in play.
+- Astra 6.3: Joseph has ~5% left; do NOT spend yet. Let Neon cook several loops, wrap loose ends, reevaluate current state, then decide best Astra spend (carefully worded, ducks in a row) alongside Claude's Wednesday return (buildings/assets/animations).
+
+---
 ## 2026-12-26: FM-8 on fort119/120 — home storage PASS built, search aliases PASS
 
 ### Verified in play (**played**, FM-8, elapsed 5:26–5:44/8h)
