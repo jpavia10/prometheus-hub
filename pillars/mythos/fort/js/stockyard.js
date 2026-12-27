@@ -1,0 +1,100 @@
+/* Inventory, unlike a cart load, is counted in individual units. Each rack
+   reserves its own footprint. A count change cannot move its neighbours.
+   The account keeps any excess, independently of the space in the picture. */
+import { coreOf } from "./plan.js";
+import { KINDS, sortAt } from "./timber.js";
+
+const outdoor=5;
+const racks = [
+  // material, centre X, column pitch, rows deep, layer height, columns, layers, model scale
+  ["logs", -1.285, .023, 2, .021, 15, 17, .49],
+  ["beams", -.593, .018, 2, .0176, 16, 20, .55],
+  ["planks", -.294, .028, 2, .010, 10, 34, 1],
+  ["stone", .445, .036, 10, .024, 16, 14, .51],
+  ["iron", 1.285, .022, 9, .012, 15, 12, .6],
+  // These racks are only used in the open camp.
+  ["food", -.89, .046, 9, .036, 19, 6, .59],
+  ["gold", -.246, .034, 16, .027, 10, 6, .6],
+  ["firewood", .206, .023, 3, .019, 16, 12, 1],
+  ["brick", .632, .035, 8, .019, 12, 10, 1],
+  ["ashlar", 1.128, .049, 6, .029, 11, 9, 1]
+];
+export const yardModels = {
+  yard_planks(B) { B.box(0,0,0,.027,.0096,.237,{c:"#e5b77b",ao:1}); },
+  yard_firewood(B) { B.box(0,0,0,.022,.018,.131,{c:"#714829",ao:1,taper:.003}); },
+  yard_brick(B) { B.box(0,0,0,.034,.018,.05,{c:"#b35936",ao:1,taper:.001}); },
+  yard_ashlar(B) { B.box(0,0,0,.048,.028,.071,{c:"#c3bca6",ao:1,taper:.002}); }
+};
+export function depots(R) {
+  return R.w.town().filter(b=>{
+    if(b.type!=="warehouse"||!b.foot)return false;
+    const w=R.works[b.id];
+    return !(w&&(w.k==="up"||w.hands&&!w.eta));
+  });
+}
+export function yardShares(have, houses, camp) {
+  const list=houses.length?houses:camp?[null]:[];
+  const total=list.reduce((n,b)=>n+(b?.level||1),0);
+  let prev=0;
+  return list.map(b=>{
+    const end=prev+(b?.level||1), f=b?.foot, k=f?.[5]&&coreOf(f[5]);
+    const x=b?b.x-f[0]+(k?k.i+k.w/2:f[2]/2):camp[0];
+    const z=b?b.y-f[1]+(k?k.j+k.d/2:f[3]/2):camp[1];
+    const bays=[];
+    for(const rack of racks){
+      const [g,,,,,cols,layers]=rack;
+      if(b&&racks.indexOf(rack)>=outdoor)break;
+      const n=Math.max(0,Math.floor(have[g]||0));
+      const offset=Math.floor(n*prev/total), count=Math.floor(n*end/total)-offset;
+      if(count)bays.push({g,count,shown:Math.min(count,cols*rack[3]*layers),offset,rack});
+    }
+    prev=end;
+    return {b,x,z,up:k?.up||0,yaw:(f?.[4]||0)*Math.PI/2,bays};
+  });
+}
+export function placeRack(bay,covered,timber,emit) {
+  const {g,shown,rack,offset}=bay, [,centre,pitch,depth,rise,cols,,scale]=rack;
+  const origin=covered ? .723 : racks.indexOf(rack)<outdoor ? -.26 : .26;
+  const logs=g==="logs"&&timber?timber.all():0;
+  for(let i=0;i<shown;i++){
+    const col=i%cols, row=Math.floor(i/cols)%depth, level=Math.floor(i/(cols*depth));
+    const x=centre+(col-(cols-1)/2)*pitch;
+    const z=origin+(row-(depth-1)/2)*.492/depth;
+    const kit=yardModels["yard_"+g]?"yard_"+g:"p_"+g;
+    const kind=g==="logs"&&timber?sortAt(timber.stock,offset+i+.5,logs):"";
+    emit(kit+kind,x,rise*level,z,scale,i);
+  }
+}
+export function paintStock(sites,floor) {
+  const {R,S,L}=sites;
+  if(R.free)return;
+  const buildings=depots(R), have=R.haul.kept(), camp=R.w.camp;
+  const open=camp&&!L.name(Math.floor(camp[0]),Math.floor(camp[1]))?camp:null;
+  for(const {x,z,b,yaw,up,bays} of yardShares(have,buildings,open)){
+    const [u,v]=S.project(x,L.heightAt(x,z),z), margin=Math.max(200,2.2*S.cam.z);
+    if(u < -margin||v < -margin||u>S.w+margin||v>S.h+margin)continue;
+    const c=Math.cos(yaw),s=Math.sin(yaw), f=b?.foot;
+    const ground=b?sites.ground({x0:b.x-f[0],y0:b.y-f[1],plan:f[5]||Array(f[3]).fill("1".repeat(f[2])).join("/")})+.03+up*floor:null;
+    for(const bay of bays){
+      const wood=bay.g==="logs"&&R.timber?KINDS.map(k=>Math.floor(R.timber.stock[k]||0)).join():"";
+      const sig=[x,z,yaw,ground,bay.shown,bay.offset,wood].join("/");
+      S.laid.heap("rack/"+(b?.id||"camp")+"/"+bay.g,sig,add=>{
+        placeRack(bay,!!b,R.timber,(kit,a,h,d,scale,i)=>{
+          const X=x+c*a+s*d, Z=z-s*a+c*d;
+          add(kit,X,(ground??L.heightAt(X,Z)+.006)+h,Z,yaw,i*.618%1,scale);
+        });
+      },true);
+    }
+  }
+  return buildings.length;
+}
+export function yardLine(R) {
+  if(R.free||!R.haul?.kept)return "";
+  const buildings=depots(R), yards=yardShares(R.haul.kept(),buildings,R.w.camp);
+  const totals=new Map();
+  for(const q of yards) for(const {g,count,shown} of q.bays){
+    const t=totals.get(g)||[0,0]; t[0]+=shown;t[1]+=count;totals.set(g,t);
+  }
+  return (buildings.length?"Warehouse yards · food and finished wares inside":"Open camp")+
+    " · "+Array.from(totals,([g,[shown,total]])=>shown+" "+g+(total>shown?" (+"+(total-shown)+" in reserve)":"")).join(" · ");
+}

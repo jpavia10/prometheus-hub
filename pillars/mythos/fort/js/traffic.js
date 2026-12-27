@@ -4,7 +4,9 @@ const PI = Math.PI, OAK = "#6b4b30", PALE = "#a07a50";
 const h1 = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 
 const pennon = (B, c, d) => { B.bar([0, 0, 0], [0, .60, 0], .011, { m: M.PLANK, c: "#5b412b" }); B.box(0, .592, 0, .018, .026, .018, { m: M.METAL, c: "#c79a3c", ao: 1 }); B.bar([-.085, .565, .010], [.085, .565, .010], .008, { m: M.PLANK, c: "#6b4b30" }); const P = [[-.08, .562], [.08, .562], [.08, .34], [0, .285], [-.08, .34]]; for (const [z, q] of [[.015, 1], [.012, -1]]) { const f = P.map(([x, y]) => [x, y, z]); B.poly(q > 0 ? f.slice().reverse() : f, { m: M.CLOTH, c, ao: 1, uv: P.map(([x, y]) => [x * 4 + 2, y * 4]) }); const e = [[0, .52], [.036, .455], [0, .39], [-.036, .455]].map(([x, y]) => [x, y, z + q * .002]); B.poly(q > 0 ? e.slice().reverse() : e, { m: M.CLOTH, c: d, ao: 1, uv: [[2, 2], [3, 2], [3, 3], [2, 3]] }); } };
+import { yardModels } from "./stockyard.js";
 export const RIGS = {
+  ...yardModels,
   /* a carrier's wagon, about four metres, its canvas over four hoops; the horses are the army's own, walking in front */
   wagon(B) {
     const P = { m: M.PLANK, c: "#8a6442", ao: 1 }; B.box(0, .085, 0, .19, .022, .44, { ...P, bottom: 1 }); for (const s of [1, -1]) { B.box(s * .095, .105, 0, .014, .07, .44, { ...P, c: "#7a5636" }); for (const z of [.14, -.14]) { B.at(s * .112, .078, z, PI / 2, () => { B.ring(0, 0, 0, .066, .009, 14, { m: M.PLANK, c: "#5b412b", up: 1 }); for (let k = 0; k < 4; k++) { const a = k * PI / 4; B.bar([Math.cos(a) * .062, Math.sin(a) * .062, 0], [-Math.cos(a) * .062, -Math.sin(a) * .062, 0], .009, { m: M.PLANK, c: "#5b412b" }); } B.box(0, -.012, 0, .024, .024, .03, { m: M.METAL, c: "#403b37", ao: 1 }); }); } }
