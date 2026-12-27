@@ -40,9 +40,58 @@ const POLE = { c: "#a98b5c", ao: 1 }, ROPE = { c: "#d8c8a0", ao: 1 };
 export function plot(now, was, secs, free = () => true) {
   const N = now && partsOf(now), W = was && partsOf(was), box = now || was, P = readPlan(box.plan), ox = box.x0 + P.w / 2, oz = box.y0 + P.d / 2; const have = new Map(); if (W) for (const t of W.parts) have.set(t.sig, t); const kept = new Set(); if (N && W) for (const t of N.parts) if (have.has(t.sig)) { t.kept = 1; kept.add(t.sig); }
   const up = N ? N.parts.filter((t) => !t.kept) : [], down = W ? W.parts.filter((t) => !kept.has(t.sig)) : []; /* wing by wing in a big house, stage by stage; within a stage they work round the walls, or along one slope and then the other, from the bottom up */
-  /* a storey is finished, floor and all, before the next is begun; then the roof timbers, then the walls are filled in */ const place = (t) => { const s = Math.floor(t.key % 100 / 10); return t.stage >= ST.sill && t.stage <= ST.floor ? [ST.sill, s, t.stage] : [t.stage, t.stage === ST.roof || t.stage === ST.ridge ? t.wing : s, 0]; }; const many = N && cellsOf(now.plan).length > 4, turn = (t) => { const high = t.stage === ST.roof || t.stage === ST.ridge || t.stage === ST.rafters, a = high && Math.hypot(t.nx, t.nz) > 6 ? Math.atan2(t.nx, t.nz) : t.at ? Math.atan2(t.at[0] - ox, t.at[1] - oz) : Math.atan2(t.x - ox, t.z - oz); return high ? Math.round(a / HP) + (t.stage === ST.roof ? 0 : 0) : a; }, order = (t) => [t.stage >= ST.dressing ? 1e6 : many ? t.wing : 0, ...place(t), t.lift, Math.round(turn(t) * 100), t.stage === ST.roof ? Math.round(t.y * 40) : t.row, t.run, t.x + t.z], by = (a, b) => { const p = a.ord, q = b.ord; for (let i = 0; i < p.length; i++) if (p[i] !== q[i]) return p[i] - q[i]; return 0; }; for (const t of [...up, ...down]) { if (!t.ord) t.ord = order(t); if (t.g !== undefined) t.ord = [t.g, ...t.ord]; } up.sort(by); down.sort((a, b) => by(b, a));
+  // GA-12. Complete the supporting structure across the entire footprint before
+  // starting the next storey. A long L must not have a roof over an undug return.
+  // Keep the model-specific order from Crafted for mills, keeps and workshops.
+  const order = t => {
+    const stage = t.stage, storey = Math.floor(t.key % 100 / 10);
+    const floor = stage >= ST.sill && stage <= ST.floor;
+    const rank = stage === ST.chimney ? ST.rafters - .5 : floor ? ST.sill : stage;
+    const pitch = stage === ST.roof || stage === ST.rafters;
+    const side = pitch && hyp(t.nx, t.nz) > 6 ? Math.atan2(t.nx, t.nz)
+      : Math.atan2((t.at?.[0] ?? t.x) - ox, (t.at?.[1] ?? t.z) - oz);
+    const course = stage === ST.roof ? Math.round(t.y * 40) : t.row;
+    const lift = stage === ST.frame && t.how === "lift" ? 8 : t.lift;
+    return [rank, floor ? storey : 0, stage, lift, stage === ST.chimney ? t.lo : course,
+      t.wing, pitch ? Math.round(side / HP) : Math.round(side * 100), t.run, t.x + t.z];
+  };
+  function by(a, b) {
+    for (let i = 0; i < a.ord.length; i++) {
+      const d = a.ord[i] - b.ord[i]; if (d) return d;
+    }
+    return 0;
+  }
+  for (const t of [...up, ...down]) {
+    t.ord ??= order(t);
+    if (t.g !== undefined) t.ord = [t.g, ...t.ord];
+  }
+  up.sort(by); down.sort((a, b) => by(b, a));
   const work = (t) => TOIL[STAGES[t.stage]] * (t.w ?? 1), toil = (L, k) => L.reduce((a, t) => a + work(t) * k, 0), D = toil(down, now ? .32 : 1), U = toil(up, 1), all = Math.max(.01, D + U), fetch = now && !box.carried ? Math.min(5.5, secs * .13) / secs : 0, lead = now ? fetch + .03 : .03, tail = .035, span = 1 - lead - tail; /* the site is marked out first and cleared last */ const slow = Math.max(.004, .85 / secs), long = (t) => t.how === "daub" ? slow * 4.5 : t.how === "lay" || t.how === "weave" ? slow * .72 : slow; let c = 0;
   for (const t of down) { t.out0 = lead + span * c / all; c += work(t) * (now ? .32 : 1); t.out1 = Math.min(1 - tail, Math.max(lead + span * c / all, t.out0 + long(t))); t.in0 = -2; t.in1 = -1; } for (const t of up) { t.in0 = lead + span * c / all; c += work(t); t.in1 = Math.min(1 - tail * .4, Math.max(lead + span * c / all, t.in0 + long(t))); t.out0 = 9; t.out1 = 10; }
+  // A quick crew may place several stones concurrently. No upper layer
+  // starts before the bed has settled. Reserve time inside each run instead
+  // of extending hundreds of animations over the next stage of a short job.
+  const phases = [];
+  for (const [parts, start, end, stop] of [[down, "out0", "out1", up[0]?.in0 ?? 1-tail], [up, "in0", "in1", 1-tail]]) {
+    for (let i=0, j; i<parts.length; i=j) {
+      const first = parts[i], a = first[start];
+      const course = t => t.how === "lay" || t.how === "cob" || t.stage === ST.roof ? t.row : t.lift;
+      for (j=i+1; j<parts.length; j++) {
+        const t=parts[j];
+        if (t.g !== first.g || t.stage !== first.stage || course(t) !== course(first)) break;
+      }
+      const b = parts[j]?.[start] ?? stop, room = b-a;
+      for (let k=i; k<j; k++) {
+        const t = parts[k], duration = Math.min(room*.48, long(t));
+        const next = parts[k+1]?.[start] ?? stop;
+        t[start] = a+(t[start]-a)*(1-duration/Math.max(room,1e-8));
+        t[end] = Math.min(b, Math.max(next, t[start]+duration));
+      }
+      const name=STAGES[first.stage], last=phases.at(-1);
+      if(last && last.name===name && last.removing===(parts===down)) { last.end=b; last.count+=j-i; }
+      else phases.push({name, start:a, end:b, count:j-i, removing:parts===down});
+    }
+  }
   /* the walls' edges on the ground, outside: where people stand, and which way is out */
   const cells = new Set(); for (const o of [N, W]) if (o) for (const [i, j] of cellsOf(o.q.plan)) cells.add((o.q.x0 + i) + "," + (o.q.y0 + j)); let wall = { k: 1, set: cells }; const edges = []; for (const k of cells) { const [i, j] = k.split(",").map(Number); D4.forEach(([a, b], f) => { if (!cells.has((i + a) + "," + (j + b))) edges.push({ i, j, f, k: [i, j, f].join(), x: i + .5 + a * .4, z: j + .5 + b * .4, a, b, tx: Math.abs(b), tz: Math.abs(a), len: 1 }); }); }
   /* a house fills its tiles. Other buildings have walls where they have them, so people go to those, and round them */
@@ -85,11 +134,11 @@ export function plot(now, was, secs, free = () => true) {
   }
 
   /* ---- cues: who has to be where, and when ---- */
-  const cues = [], least = 2.3 / secs; let q = null; for (const t of [...down, ...up]) { const gone = t.in0 < 0, a = gone ? t.out0 : t.in0, b = gone ? t.out1 : t.in1, name = STAGES[t.stage], e = edgeAt(t.x, t.z, t.nx / 127, t.nz / 127), roof = ["roof", "ridge", "rafters", "chimney"].includes(name) && t.y > .3, k = e.k; if (q && q.gone === gone && (q.name === name && q.k === k && b - q.a < least * 2.6 || b - q.a < least)) { if (q.k !== k || q.name !== name) { q.b = Math.max(q.b, b); continue; } q.b = Math.max(q.b, b); q.n++; q.x += (t.x - q.x) / q.n; q.z += (t.z - q.z) / q.n; q.y += (t.y - q.y) / q.n; continue; } q = { k, a, b, n: 1, name, gone, e, x: t.x, z: t.z, y: t.y, roof }; cues.push(q); }
+  const cues = [], least = 2.3 / secs; let q = null; for (const t of [...down, ...up]) { const gone = t.in0 < 0, a = gone ? t.out0 : t.in0, b = gone ? t.out1 : t.in1, name = STAGES[t.stage], e = edgeAt(t.x, t.z, t.nx / 127, t.nz / 127), roof = ["roof", "ridge", "rafters", "chimney"].includes(name) && t.y > .3, k = e.k; if (q && q.gone === gone && (q.name === name && q.k === k && b - q.a < least * 2.6 || b - q.a < least)) { if (q.k !== k || q.name !== name) { q.b = Math.max(q.b, b); continue; } q.b = Math.max(q.b, b); q.n++; q.x += (t.x - q.x) / q.n; q.z += (t.z - q.z) / q.n; q.y += (t.y - q.y) / q.n; continue; } q = { k, a, b, n: 1, name, how:t.how, gone, e, x: t.x, z: t.z, y: t.y, roof }; cues.push(q); }
   const LOAD = { footing: "carrystone", chimney: "carrystone", sill: "carrylog", frame: "carrylog", floor: "carrylog", rafters: "carrylog", roof: soft(box) ? "carrywheat" : "carrystone", ridge: soft(box) ? "carrywheat" : "carrystone", stakes: "carrylog", wattle: "carrylog", panels: "carrysack", joinery: "carrylog", dressing: "carrybasket", ground: null }, ACT = { ground: [5, "hoe"], footing: [4, "hammer"], sill: [4, "hammer"], frame: [4, "hammer"], floor: [4, "hammer"], rafters: [4, "hammer"], stakes: [4, "hammer"], wattle: [5, null], panels: [5, null], roof: [4, "hammer"], ridge: [4, "hammer"], chimney: [5, null], joinery: [4, "hammer"], dressing: [5, null] };
   const deckAt = (e, t, y) => { let d = null; for (const b of decks) if (b.e.k === e.k && t >= b.a - 3 / secs && t <= b.b) for (const q of b.lifts) if (q.y <= y - .02 && t >= q.a) d = q; return d; };
-  for (const c of cues) { const e = c.e, m = Math.max(.02, e.len / 2 - .1), u = clamp((c.x - e.x) * e.tx + (c.z - e.z) * e.tz, -m, m), v = Math.min(.34, e.len / 2 - .04), dk = c.y > .3 ? deckAt(e, c.a, c.y) : null, at = (o, w) => [e.x + e.a * o + e.tx * w, e.z + e.b * o + e.tz * w]; c.face = Math.atan2(-e.a, -e.b); c.load = LOAD[c.name]; [c.act, c.gear] = ACT[c.name]; if (dk) { const [gx, gz] = at(.36, v), [tx, tz] = at(.13, v); c.foot = [gx, gz]; c.top = [tx, dk.y + .02, tz]; if (c.roof && c.y > dk.y + .3) { c.x += e.a * .05; c.z += e.b * .05; c.spot = [c.x + e.a * .10, c.y + .03, c.z + e.b * .10]; } else { const [x, z] = at(.12, u); c.spot = [x, dk.y + .02, z]; } } else { const [x, z] = at(.27, u); c.spot = [x, 0, z]; } }
-  return { mesh: G, T, V, cues, cart, yard: [yard.x, yard.z], ox, oz, secs, wall, inside: within(wall), edges, box, unseen, stays: W ? W.parts.filter((t) => kept.has(t.sig)).length / W.parts.length : 0 };
+  for (const c of cues) { const e = c.e, m = Math.max(.02, e.len / 2 - .1), u = clamp((c.x - e.x) * e.tx + (c.z - e.z) * e.tz, -m, m), v = Math.min(.34, e.len / 2 - .04), dk = c.y > .3 ? deckAt(e, c.a, c.y) : null, at = (o, w) => [e.x + e.a * o + e.tx * w, e.z + e.b * o + e.tz * w]; c.face = Math.atan2(-e.a, -e.b); c.load = c.how === "lay" ? "carrystone" : c.how === "cob" ? "carrysack" : LOAD[c.name]; [c.act, c.gear] = ACT[c.name]; if (dk) { const [gx, gz] = at(.36, v), [tx, tz] = at(.13, v); c.foot = [gx, gz]; c.top = [tx, dk.y + .02, tz]; if (c.roof && c.y > dk.y + .3) { c.x += e.a * .05; c.z += e.b * .05; c.spot = [c.x + e.a * .10, c.y + .03, c.z + e.b * .10]; } else { const [x, z] = at(.12, u); c.spot = [x, dk.y + .02, z]; } } else { const [x, z] = at(.27, u); c.spot = [x, 0, z]; } }
+  return { mesh: G, T, V, phases, cues, cart, yard: [yard.x, yard.z], ox, oz, secs, wall, inside: within(wall), edges, box, unseen, stays: W ? W.parts.filter((t) => kept.has(t.sig)).length / W.parts.length : 0 };
 }
 /* is a spot inside a wall */
 const within = ({ k, set }) => (x, z) => set.has(Math.floor(x * k) + "," + Math.floor(z * k));
