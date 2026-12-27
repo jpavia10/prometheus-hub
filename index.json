@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort126-craft-and-stores-20261227-0547",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52064706490",
+   "before": {
+    "ref": "main",
+    "commit": "96477bceb93fdb8ca334443becd0628dbd41eea5"
+   },
+   "after": {
+    "ref": "astra/fort126-craft-and-stores",
+    "commit": "b6c3d29fd426caf9dfa10e0ca8700d930c8ba882"
+   },
+   "taken": "2026-12-27T05:52:12Z"
+  },
+  {
    "label": "astra-fort126-craft-and-stores-20261227-0534",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52063430906",
