@@ -2,7 +2,7 @@
    and the coat hang inside. The hair is wet: a man's lies back from the forehead, a woman's is pinned up in a knot. The men are bare down to the linen round the waist, the women wear a bathing shift of thin linen on two straps, as they did.
    Nothing is made below the water. bathhouse.js seats them, crowd.js asks bather() who they are. */
 import { Mesh } from "./limbs.js"; import { P, HIP, HEAD, clamp, mix, ease, h1, tint, shade, surf } from "./heroes.js";
-import { HEADS, HAIR, G, step, face, mane, whiskers, curls, fringe, garment, wear, palm, armed, quad, cut, MAN, LADY, done } from "./neighbors.js";
+import { adultFit, throat, HEADS, HAIR, G, step, face, mane, whiskers, curls, fringe, garment, wear, palm, armed, quad, cut, MAN, LADY, done } from "./neighbors.js";
 const { BROWN, BLACK, FAIR, RED, WHITE, GRIZZLE, SANDY } = HAIR, LINEN = 0xd8d0bc, AUBURN = [0x8a5430, 0x744424, 0x9a643c, 0x804c2a], GREY = [0x77736c, 0x55504a, 0x8a867e, 0x666159];
 /* wet hair is darker, and lies close */
 const wet = (C) => C.map((c) => shade(c, .66));
@@ -29,7 +29,7 @@ const shift = (B, k, SK) => { const old = /^old/.test(k), wide = { woman1: 1.14,
   wear(B, W, (u, v, y) => tint(shade(SK, 1.02 - .08 * G(0, y - .8000, 1, .010)), 0xb0563c, .10 * step(.745, .795, y) + .04), { y1: .700, edge: 0, bone: HIP });
   /* the shift: thin and wet, so the skin shows through it a little; a hem along the top, and two straps */ const L = tint(LINEN, SK, .16); surf(B, 22, 7, (u, v) => { const a = (u + .5 / 22) * P * 2, y = mix(rim(a), .540, ease(v) * .5 + v * .5); return V.at(a, y, .0010); }, (u, v) => { const a = (u + .5 / 22) * P * 2; return shade(L, (v < .01 ? .80 : 1.04) - .16 * Math.max(0, Math.sin(a * 7 + 2)) * v - .10 * G(Math.abs(front(a)) - .46, v - .55, .5, .12)); }, HIP, { loop: 1 }); for (const s of [-1, 1]) for (const b of [0, 1]) surf(B, 1, 8, (u, v) => { const a = s * mix(.60, P / 2, v ** 1.3), A = (b ? s * P - a : a) + (u - .5) * mix(.10, .17, v), y = mix(rim(A) - .004, .7935, Math.min(1, v * 1.35) ** .9); return W.at(A, y, .0034 + .0016 * Math.sin(P * v)); }, (u, v) => shade(L, .98), HIP);
   wear(B, V, LINEN, { y0: .545, y1: .465, bone: () => HIP }); limbsOf(B, SK, .82 * wide ** .7); };
-const body = (k) => (B) => { const q = HEADS[k], SK = q.face.skin, man = !/woman/.test(k), H0 = (b) => { const H = face(b, { ...q.face, ears: undefined, bare: q.face.bare }); HEADED[k](b, H); }; if (man) chest(B, k, SK, { oldman0: 0x9a9690, oldman1: 0xa09c94, oldman2: 0x6a665e, man1: 0x18120e, man2: 0x6a3c20 }[k] || 0x33241a); else shift(B, k, SK); B.at(0, .80 * (1 - 1.20), 0, 0, () => H0(B), 1.20); };
+const body = (k) => (B) => { const q = HEADS[k], SK = q.face.skin, man = !/woman/.test(k), H0 = (b) => { const H = face(b, { ...q.face, ears: undefined, bare: q.face.bare }); HEADED[k](b, H); }; if (man) chest(B, k, SK, { oldman0: 0x9a9690, oldman1: 0xa09c94, oldman2: 0x6a665e, man1: 0x18120e, man2: 0x6a3c20 }[k] || 0x33241a); else shift(B, k, SK); throat(B, SK); B.at(0, .80 * (1 - adultFit.scale) + adultFit.lift, 0, 0, () => H0(B), adultFit.scale); };
 export const BATHERS = Object.fromEntries(Object.keys(HEADED).map((k) => ["tub" + k, done(body(k))]));
 /* the same man, in the tub */
 export const bather = (who) => BATHERS["tub" + who] ? "tub" + who : who;
