@@ -180,3 +180,20 @@ test("fort119: safe save migration for old saves without homes and exact round-t
   assert.equal(homes2.get(house).firewood, 7);
   assert.equal(homes2.get(house).blankets, 3);
 });
+
+test("each garden tile yields one pantry food per day, including across saves and time away",async()=>{
+ const {DAY}=await import("../../pillars/mythos/fort/js/hours.js");
+ const house=B("house",2500,2500,{foot:[0,0,2,2,0,"1g/gg"]});
+ const R=new Realm(world([house]));const H=new HomeStores(R);
+ H.get(house).food=3;
+ const food=R.res.food;
+ H.pass(DAY/120);assert.equal(H.get(house).food,3);
+ const next=new HomeStores(R,H.save());next.away(DAY/120);
+ assert.equal(next.get(house).food,6);
+ next.get(house).food=23;next.away(DAY/60);
+ assert.equal(next.get(house).food,24);assert.equal(R.res.food,food);assert.equal(R.cap.food,700);
+ next.get(house).food=21;
+ R.haul={loads:{["home:"+house.id]:{homeId:house.id,need:{food:3},got:{}}}};
+ next.pass(DAY/60);assert.equal(next.get(house).food,21);
+ house.foot[5]="10/11";next.pass(DAY/60);assert.equal(next.get(house).food,21);
+});
