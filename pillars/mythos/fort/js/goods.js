@@ -148,3 +148,11 @@ export function stocked(have, w = 2.7, d = .46) {
   const o = [], wide = { logs: .19, beams: .17, planks: .17, stone: .20, iron: .15 }, high = { logs: .15, beams: .058, planks: .095, stone: .10, iron: .045 }, L = []; for (const g of WARES) { wide[g] = .17; high[g] = .20; } for (const g of ["logs", "beams", "planks", "stone", "iron", ...WARES]) { const n = Math.floor((have[g] || 0) / (PIECE * 10) + .02), odd = Math.floor(((have[g] || 0) - n * PIECE * 10) / PIECE); if (n || odd) L.push({ g, n, odd }); }
   /* as high as they must be to fit side by side, and no higher */ const rows = (g) => (g === "stone" || g === "iron" ? Math.max(1, Math.floor(d / .19)) : 1); let up = 2; const need = () => L.reduce((a, q) => a + (Math.ceil(q.n / (up * rows(q.g))) + (q.odd ? .7 : 0)) * wide[q.g] + .05, 0); while (up < 14 && need() > w) up++; let u = -w / 2; for (const { g, n, odd } of L) { const r = rows(g), W = wide[g]; for (let k = 0; k < n; k++) { const c = Math.floor(k / (up * r)), q = k % (up * r); o.push([g, 1, u + (c + .5) * W, r > 1 ? (Math.floor(q / up) - (r - 1) / 2) * .19 : 0, (q % up) * high[g]]); } u += Math.ceil(n / (up * r)) * W; if (odd) { for (let k = 0; k < odd; k++) o.push([g, 0, u + .035 + (k % 2) * .06, g === "stone" || g === "iron" ? -.12 + (Math.floor(k / 2) % 3) * .09 : 0, Math.floor(k / (g === "stone" || g === "iron" ? 6 : 2)) * .037]); u += .7 * W; } u += .05; if (u > w / 2) break; } return o;
 }
+
+// The most prominent cargo determines the frame. Empty returns use the low bed.
+export function cartFrame(load) {
+  if(!load)return "cart";
+  if(WOOD.some(k=>load[k]>0))return "bolster";
+  if(["stone","ore","ashlar","brick","iron"].some(k=>load[k]>0))return "tipper";
+  return Object.values(load).some(n=>n>0)?"pannier":"cart";
+}

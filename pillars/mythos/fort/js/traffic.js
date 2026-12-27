@@ -4,7 +4,9 @@ const PI = Math.PI, OAK = "#6b4b30", PALE = "#a07a50";
 const h1 = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 
 const pennon = (B, c, d) => { B.bar([0, 0, 0], [0, .60, 0], .011, { m: M.PLANK, c: "#5b412b" }); B.box(0, .592, 0, .018, .026, .018, { m: M.METAL, c: "#c79a3c", ao: 1 }); B.bar([-.085, .565, .010], [.085, .565, .010], .008, { m: M.PLANK, c: "#6b4b30" }); const P = [[-.08, .562], [.08, .562], [.08, .34], [0, .285], [-.08, .34]]; for (const [z, q] of [[.015, 1], [.012, -1]]) { const f = P.map(([x, y]) => [x, y, z]); B.poly(q > 0 ? f.slice().reverse() : f, { m: M.CLOTH, c, ao: 1, uv: P.map(([x, y]) => [x * 4 + 2, y * 4]) }); const e = [[0, .52], [.036, .455], [0, .39], [-.036, .455]].map(([x, y]) => [x, y, z + q * .002]); B.poly(q > 0 ? e.slice().reverse() : e, { m: M.CLOTH, c: d, ao: 1, uv: [[2, 2], [3, 2], [3, 3], [2, 3]] }); } };
+import { yardModels } from "./stockyard.js";
 export const RIGS = {
+  ...yardModels,
   /* a carrier's wagon, about four metres, its canvas over four hoops; the horses are the army's own, walking in front */
   wagon(B) {
     const P = { m: M.PLANK, c: "#8a6442", ao: 1 }; B.box(0, .085, 0, .19, .022, .44, { ...P, bottom: 1 }); for (const s of [1, -1]) { B.box(s * .095, .105, 0, .014, .07, .44, { ...P, c: "#7a5636" }); for (const z of [.14, -.14]) { B.at(s * .112, .078, z, PI / 2, () => { B.ring(0, 0, 0, .066, .009, 14, { m: M.PLANK, c: "#5b412b", up: 1 }); for (let k = 0; k < 4; k++) { const a = k * PI / 4; B.bar([Math.cos(a) * .062, Math.sin(a) * .062, 0], [-Math.cos(a) * .062, -Math.sin(a) * .062, 0], .009, { m: M.PLANK, c: "#5b412b" }); } B.box(0, -.012, 0, .024, .024, .03, { m: M.METAL, c: "#403b37", ao: 1 }); }); } }
@@ -12,6 +14,30 @@ export const RIGS = {
     { const e = []; for (let i = 0; i <= n; i++) e.push(C(i, -.229)); B.poly(e.slice().reverse(), { m: M.CLOTH, c: "#c4b591", ao: .85, uv: e.map(() => [2, 2]) }); } B.box(0, .15, .17, .17, .014, .06, P); B.bar([0, .09, .22], [0, .10, .60], .014, { m: M.PLANK, c: "#5b412b" }); for (const [x, z, c] of [[-.05, .12, "#8a6442"], [.045, .1, "#a77f52"]]) B.box(x, .107, z, .06, .06, .06, { m: M.PLANK, c, ao: 1 });
   },
   /* an open cart for what the builders need: the load is put on it piece by piece (haul.js says how much), so what is seen is what is there */
+  // Side frames bolt onto the common chassis. The bed stays clear for
+  // fort116's independently animated loads during each stop.
+  bolster(B) {
+    RIGS.cart(B);
+    for(const d of [-1,1])for(const s of [-1,1]){
+      B.box(s*.102,.13,d*.145,.014,.163,.018,{m:M.PLANK,c:"#805434",ao:1});
+      B.box(s*.102,.245,d*.145,.017,.018,.021,{m:M.METAL,c:"#514a40",ao:1});
+    }
+  },
+  tipper(B) {
+    RIGS.cart(B);
+    for(const s of [-1,1]){
+      for(const h of [.145,.177]) B.box(s*.103,h,0,.014,.030,.44,{m:M.PLANK,c:"#856345",ao:1});
+      for(const z of [-.185,.185])B.box(s*.112,.128,z,.008,.072,.025,{m:M.METAL,c:"#4a4844",ao:1});
+      B.box(0,.132,s*.224,.20,.061,.014,{m:M.PLANK,c:"#614734",ao:1});
+    }
+  },
+  pannier(B) {
+    RIGS.cart(B);
+    for(const s of [-1,1]){
+      for(let i=0;i<5;i++)B.box(s*.103,.136+i*.015,0,.013,.012,.44,{m:M.PLANK,c:i%2?"#c09758":"#ae7942",ao:1});
+      for(let i=-2;i<=2;i++)B.box(s*.11,.123,i*.102,.008,.092,.012,{c:"#76512d",ao:1});
+    }
+  },
   cart(B) {
     const P = { m: M.PLANK, c: "#8f6a47", ao: 1 }; B.box(0, .088, 0, .20, .018, .46, { ...P, bottom: 1 }); for (const s of [1, -1]) { B.box(s * .101, .100, 0, .012, .040, .46, { ...P, c: "#7a5636" }); for (const z of [-.20, -.07, .07, .20]) B.box(s * .110, .080, z, .010, .085, .016, { ...P, c: "#6a4a30" }); B.at(s * .126, .092, -.02, PI / 2, () => { B.ring(0, 0, 0, .088, .010, 16, { m: M.PLANK, c: "#5b412b", up: 1 }); for (let k = 0; k < 5; k++) { const a = k * PI / 5; B.bar([Math.cos(a) * .084, Math.sin(a) * .084, 0], [-Math.cos(a) * .084, -Math.sin(a) * .084, 0], .009, { m: M.PLANK, c: "#6a4c33" }); } B.box(0, -.014, 0, .028, .028, .034, { m: M.METAL, c: "#403b37", ao: 1 }); }); B.bar([s * .055, .095, .20], [s * .055, .125, .66], .012, { m: M.PLANK, c: "#5b412b" }); }
     B.box(0, .100, -.232, .20, .035, .012, { ...P, c: "#7a5636" }); B.box(0, .100, .232, .20, .05, .012, { ...P, c: "#7a5636" }); B.bar([-.125, .092, -.02], [.125, .092, -.02], .014, { m: M.METAL, c: "#403b37" });

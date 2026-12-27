@@ -147,6 +147,28 @@ export function home(B, text, l, face = 0, site = false, own = [0, 0], style = "
       /* rafters: all of them while it is going up, only their feet once it is covered */
       if (L0 || site) { /* at the same places on the land however long it is, so the ones that stand can stay */ const A = [r.a0]; for (let u = Math.ceil((r.a0 + .05) * 8) / 8; u < r.a1 - .05; u += .125) A.push(u); A.push(r.a1); for (const [k, a] of A.entries()) { const [x, z] = pt(a, r.mid + s * (r.half + .02)); if (solved.hidden(r, x, z, r.y - .02)) continue; part("rafters", key + k + (s > 0 ? .1 : 0), "swing", () => { const [x1, z1] = pt(a, r.mid + s * (site ? .004 : r.half - .03)), [x0, z0] = pt(a, r.mid + s * (reach - .012)); B.bar([x0, Y(x0, z0) - .012, z0], [x1, Y(x1, z1) - .012, z1], .02, oak); }); } }
     }
+    // A lower roof dies into the upper wall. Dress both abutments with
+    // overlapping weather boards on thatch, folded metal on a tiled roof.
+    if (L1) r.end.forEach((other, end) => {
+      if (!other || other.g.k <= r.g.k) return;
+      const f = end ? 1 : -1, inset = S.inset(other.g.k);
+      const u = (end?r.a1:r.a0) + f*(S.inset(r.g.k)+inset-.019);
+      const strip = soft ? oak : {m:M.METAL,c:"#826e56",ao:1};
+      for (const side of [-1,1]) {
+        const point = (v, dx, dy) => {
+          const [x,z]=pt(u-f*dx, r.mid+side*v);
+          return [x,r.y+r.rise-m*v+th+.003+dy,z];
+        };
+        // Only dress the actual common length, never bridge an open return.
+        const lo = ax?other.x0:other.z0, hi=ax?other.x1:other.z1;
+        const a=Math.max(0,side>0?lo-r.mid:r.mid-hi), b=Math.min(reach,side>0?hi-r.mid:r.mid-lo);
+        if (b-a < .03) continue;
+        part("ridge",key+7+end,"set",()=>{
+          B.bar(point(a,0,.014),point(b,0,.014),.026,strip);
+          B.bar(point(a,.022,.004),point(b,.022,.004),.020,strip);
+        },{w:.28});
+      }
+    });
     /* the gable walls */
     r.end.forEach((o, e) => { if (o) return; const a = e ? r.a1 : r.a0, yaw = ax ? e ? 0 : PI : e ? HP : -HP, [x, z] = pt(a, r.mid), W = r.half, Hh = r.rise, tall = Hh > .7; B.at(x, r.y, z, yaw, () => {
       part("panels", key + 60 + e, "daub", () => B.poly([[-W, 0, -IN], [W, 0, -IN], [0, Hh, -IN]], { ...(K.solid || (K.stone && l === 5 && r.g.k === 1 ? K.stone : plaster)), uv: [[-W, 0], [W, 0], [0, Hh]], ao: [1, 1, .8] }));
@@ -161,7 +183,13 @@ export function home(B, text, l, face = 0, site = false, own = [0, 0], style = "
 
   /* ---- chimneys: one to a wing at first, more as it grows ---- */
   const CH = K.brick ? K.brick : l < 3 ? { m: M.RUBBLE, c: "#9a9080" } : l < 5 ? { m: M.BRICK, c: "#9a5b43" } : { m: M.ASHLAR, c: "#c3b699" }; let left = size >= 3 ? 1 + Math.floor(size / 3) : 1, smokes = 0;
-  const stackAt = (x, z, y0, y1, w, key) => { part("chimney", key, "drop", () => { const n = L0 ? 3 : 1; for (let k = 0; k < n; k++) B.box(x, y0 + (y1 - y0) * k / n, z, w, (y1 - y0) / n, w, { ...CH, ao: 1, skip: k ? "b" : "b" }); B.mid(() => { B.box(x, y1 - .05, z, w + .018, .018, w + .018, { ...CH, c: tone(CH.c, .85), bottom: 1 }); B.box(x, y1, z, w + .026, .022, w + .026, { ...CH, c: tone(CH.c, .9), bottom: 1 }); for (const q of l > 2 ? [-1, 1] : [0]) B.cyl(x + q * w * .24, y1 + .02, z, .016, .05, 8, { m: M.TILE, c: "#a65f3f", r2: .013, top: { c: "#1c1512" } }); }); if (smokes++ < 2) B.smoke(x, y1 + .08, z, 1); }); };
+  const stackAt = (x, z, y0, y1, w, key) => {
+    const n = site ? Math.max(2, Math.ceil((y1-y0)/.055)) : L0 ? 3 : 1;
+    const h=(y1-y0)/n;
+    for (let k=0; k<n; k++) part("chimney", key+k*.001, "lower", () => {
+      B.box(x,y0+k*h,z,w,h,w,{...CH, c:tone(CH.c, 1-(k%3)*.036),ao:1});
+    }, {row:k, w:.75/n});
+    part("chimney", key+.1, "lower", () => { B.mid(() => { B.box(x, y1 - .05, z, w + .018, .018, w + .018, { ...CH, c: tone(CH.c, .85), bottom: 1 }); B.box(x, y1, z, w + .026, .022, w + .026, { ...CH, c: tone(CH.c, .9), bottom: 1 }); for (const q of l > 2 ? [-1, 1] : [0]) B.cyl(x + q * w * .24, y1 + .02, z, .016, .05, 8, { m: M.TILE, c: "#a65f3f", r2: .013, top: { c: "#1c1512" } }); }); if (smokes++ < 2) B.smoke(x, y1 + .08, z, 1); }, {row:n,w:.25}); };
   for (const r of R) { if (left <= 0) break; const ends = r.end.map((o, e) => o ? null : e).filter((e) => e !== null), ax = r.g.axis; const long = r.a1 - r.a0;
     if (K.stack && ends.length && r.g.n < 2 && long > .9) { /* a great stack against the gable, stepping in as it climbs */ const e = ends.find((q) => !(door && door.f === (ax ? q ? 0 : 2 : q ? 1 : 3))) ?? -1; if (e >= 0) { const a = (e ? r.a1 : r.a0) + (e ? 1 : -1) * .035, [x, z] = ax ? [r.mid, a] : [a, r.mid], w = ax ? [.27, .09] : [.09, .27]; part("chimney", r.g.n * 100, "drop", () => { let y = -.3; for (const [h, k] of [[.3 + BASE + FLOOR * .75, 1], [.05, .84], [Math.max(.12, r.g.k * FLOOR - FLOOR * .75 + r.rise * .3), .66], [.05, .54]]) { B.box(x, y, z, ax ? w[0] * k : w[0], h, ax ? w[1] : w[1] * k, { ...CH, ao: 1, skip: "b" }); y += h; } B.mid(() => B.box(x, 0, z, (ax ? w[0] : w[0]) + .02, .06, w[1] + .02, { ...CH, c: tone(CH.c, .8) })); }); stackAt(x, z, BASE + r.g.k * FLOOR + r.rise * .3, r.y + r.rise + .15, .11, r.g.n * 100 + 1); left--; if (left <= 0) break; if (long < 1.6) continue; } }
     for (const t of long > 1.9 ? ends.length === 1 && ends[0] ? [.76, .27] : [.24, .73] : [ends.length === 1 ? ends[0] ? .72 : .28 : .27]) { if (left <= 0) break; const a = r.a0 + long * t, off = r.half * .24, [x, z] = ax ? [r.mid - off, a] : [a, r.mid - off]; if (solved.hidden(r, x, z, r.y + r.rise * .7)) continue; stackAt(x, z, r.y + r.rise * .5, r.y + r.rise + .13, .1, r.g.n * 100 + 5 + t); left--; } }

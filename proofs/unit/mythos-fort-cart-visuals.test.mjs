@@ -76,3 +76,11 @@ test("fort116: sites.js wires cartPiecePose and traffic.js keeps distinct p_logs
     assert.ok(trafficSrc.includes(rig), `traffic.js defines ${rig}`);
   }
 });
+test("frames clear the shared cart bed and are registered at all distances",async()=>{
+ const {cartFrame}=await import("../../pillars/mythos/fort/js/goods.js");
+ const {rig}=await import("../../pillars/mythos/fort/js/traffic.js");
+ for(const [load,name] of [[null,"cart"],[{food:2},"pannier"],[{stone:12},"tipper"],[{planks:2,stone:12},"bolster"],[{beams:8},"bolster"]]){
+   assert.equal(cartFrame(load),name);
+   for(const n of [0,1,2])assert.ok(rig(name,n));
+ }
+});

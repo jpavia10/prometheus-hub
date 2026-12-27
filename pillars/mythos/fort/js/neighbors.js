@@ -248,7 +248,16 @@ const BODY = {
 /* the edge of a sheepskin: a lumpy white roll */
 const fleecy = (B, line, r, m, C, bone, x0 = 0) => surf(B, 4, m, (u, v) => { const p = line(v), a = line(Math.min(1, v + .01)), b = line(Math.max(0, v - .01)), d = [0, 1, 2].map((k) => a[k] - b[k]), l = hyp(...d) || 1, e = d.map((k) => k / l), o = [p[0] - x0, 0, p[2]], ol = hyp(...o) || 1, N0 = o.map((k) => k / ol), dn = N0[0] * e[0] + N0[1] * e[1] + N0[2] * e[2], N = N0.map((k, i) => k - e[i] * dn), S = [e[1] * N[2] - e[2] * N[1], e[2] * N[0] - e[0] * N[2], e[0] * N[1] - e[1] * N[0]], A = u * P * 2, R = r * (.72 + .55 * h1(Math.round(u * 4) % 4 * 3.1 + Math.round(v * m) * 7.7)); return [0, 1, 2].map((k) => p[k] + (S[k] * Math.cos(A) * 1.15 + N[k] * Math.sin(A)) * R); }, (u, v) => shade(C[Math.round(v * m) % 2], .74 + .40 * h1(Math.round(u * 4) % 4 * 5.3 + Math.round(v * m) * 3.7)), bone, { loop: 1 });
 const sewnTo = (B, pts, w, c) => quad(B, pts, w, c, HIP);
-const small = (k) => /^(girl|boy)/.test(k), body = (k) => (B) => { BODY[k](B, HEADS[k].face.skin); headed(B, k, small(k) ? 1.42 : 1.20); };
+export const adultFit={scale:1.085,lift:.019};
+export function throat(B,sk){
+  cloth(B,0,-.006,[[.027,.838],[.026,.818],[.035,.790]],9,2,sk,HIP,{oval:.87});
+}
+const small = (k) => /^(girl|boy)/.test(k), body = (k) => (B) => { const sk=HEADS[k].face.skin, child=small(k);
+  BODY[k](B, sk);
+  // Leave a span of skin above the facing. Its base stays with the chest
+  // while the jaw turns about the original joint, including during work.
+  throat(B,sk);
+  headed(B,k,child?1.34:adultFit.scale,child ? .012 : adultFit.lift); };
 const done = (f) => () => { const B = new Mesh(); f(B); const o = B.done(); return { p: o.p, n: o.n, c: o.c, m: o.m, i: o.i }; };
 export const NEIGHBORS = Object.fromEntries(Object.keys(HEADS).map((k) => [k, done(body(k))]));
 /* which of them a villager is, from what villagers.js knows of him (s: a woman, his age, his number), and how large he is drawn: the game's own .52 + .030 a year of a grown one's height. A child's model has the grown one's

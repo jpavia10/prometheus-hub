@@ -1,6 +1,6 @@
 /* The parts of his two pages that say why (homework FD-23): under each store where it came from and where it went, how many beds there are for how many people, and the page of everything that is being built. The words come from
    account.js and foreman.js; this only lays them out, and keeps the building works true while the page is open. */
-import { fullSay, holds } from "./account.js"; import { HOME_GOODS, HOME_ICONS, HOME_LABELS } from "./homestores.js"; import { crew, crewCount, crewSay, carriers, stateOf, beds, bedsLine, bedsSay, many, say, Cap } from "./foreman.js";
+import { fullSay, holds } from "./account.js"; import { gardenTiles, HOME_GOODS, HOME_ICONS, HOME_LABELS } from "./homestores.js"; import { crew, crewCount, crewSay, carriers, stateOf, beds, bedsLine, bedsSay, many, say, Cap } from "./foreman.js";
 const big = (n) => Math.abs(Math.round(n)).toLocaleString("en-US");
 /* one store: what a minute brings, beside its name */ export const storeRate = (R, r) => { const v = (R.rate && R.rate[r]) || 0; return Math.abs(v) < .05 ? "Nothing coming in" : `About ${v > 0 ? "+" : "−"}${Math.abs(v) < 10 ? Math.abs(v).toFixed(1) : big(v)} a minute`; };
 const DISH_NAME = { fruit: "apples", bread: "bread" };
@@ -102,7 +102,9 @@ export function homeCardBlock(el, homes, b) {
   const ic = (g) => HOME_ICONS[g]
     ? el("svg", { class: "hs-ic", viewBox: "0 0 24 24", width: "14", height: "14", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "aria-hidden": "true" }, el("path", { d: HOME_ICONS[g] }))
     : null;
+  const beds=gardenTiles(b);
   return [
+    ...(beds?[el("p",{class:"garden-yield"},beds+" garden "+(beds===1?"tile":"tiles")+" · "+beds+" food per day when the pantry has room")]:[]),
     el("div", { class: "facts homestores", "data-home-stores": b.id },
       ...rows.map((r) => el("div", { "data-good": r.g },
         el("span", {}, ic(r.g), r.label),

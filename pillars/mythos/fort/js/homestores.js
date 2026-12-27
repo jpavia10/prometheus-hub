@@ -2,6 +2,8 @@
    plus inferred water, tools, and blankets. Consumption draws from homes first before town stores;
    replenishment dispatches real cart/hand jobs via haul.loads (obeying fort117 HAND_CAP).
    Zero changes to town BASE/HOLDS/START economy constants; interior visuals parked for Claude. */
+import { DAY } from "./hours.js";
+import { ADD } from "./adds.js";
 import { BEDS } from "./realm.js";
 
 export const HOME_GOODS = Object.freeze(["food", "firewood", "clothes", "water", "tools", "blankets"]);
@@ -46,6 +48,12 @@ export function isHome(b) {
   return !!(b && BEDS[b.type]);
 }
 
+// Joseph, 26 Dec. A garden tile yields one food per simulation day.
+// A courtyard, a paddock or an empty hole in an L does not grow food.
+export function gardenTiles(b) {
+  if (!isHome(b) || !["kitchen","flowers"].includes(ADD[b.type]?.ground)) return 0;
+  return (b.foot?.[5]?.match(/g/g)||[]).length;
+}
 export function homeCapFor(b) {
   const base = HOME_CAPS[b && b.type] || HOME_CAPS.house;
   const lv = Math.max(1, (b && b.level) || 1);
@@ -215,13 +223,25 @@ export class HomeStores {
   }
 
   /* Gentle household upkeep for inferred goods (water, tools, blankets) */
-  pass(mins) {
+  pass(mins, elapsed=mins*60) {
     if (!(mins > 0)) return;
     const homes = this.sync(0.5);
     if (!homes.length) return;
     const cold = this.R.chill > 0.15 ? 2 : 1;
     for (const b of homes) {
       const st = this.byId.get(b.id);
+      const tiles=gardenTiles(b);
+      if(!tiles)delete st.crop;
+      else if(!this.R.free&&!this.R.works?.[b.id]){
+        const span=(st.crop||0)+elapsed, days=Math.floor(span/DAY);
+        st.crop=span%DAY;
+        if(days){
+          const job=this.R.haul?.loads?.["home:"+b.id];
+          const incoming=Math.max(0,(job?.need?.food||0)-(job?.banked?.food||0));
+          const space=Math.max(0,Math.floor(homeCapFor(b).food-st.food-incoming));
+          st.food+=Math.min(space,tiles*days);
+        }
+      }
       st.water = Math.max(0, (st.water || 0) - 0.15 * mins);
       st.tools = Math.max(0, (st.tools || 0) - 0.01 * mins);
       st.blankets = Math.max(0, (st.blankets || 0) - 0.012 * cold * mins);
@@ -240,7 +260,7 @@ export class HomeStores {
 
   away(mins) {
     this.collect();
-    this.pass(mins * 0.5);
+    this.pass(mins * 0.5, mins*60);
   }
 
   /* Aggregate totals across all homes for ledger summary */
@@ -279,6 +299,7 @@ export class HomeStores {
     for (const [id, st] of this.byId.entries()) {
       const rec = {};
       for (const g of HOME_GOODS) if (st[g] > 0.01) rec[g] = r2(st[g]);
+      if(st.crop>0)rec.crop=st.crop;
       out[id] = rec;
     }
     return { v: 1, byId: out };
@@ -297,6 +318,7 @@ export class HomeStores {
       if (!raw || typeof raw !== "object") continue;
       const st = {};
       for (const g of HOME_GOODS) st[g] = Number.isFinite(+raw[g]) && +raw[g] >= 0 ? +raw[g] : 0;
+      if(Number.isFinite(raw.crop)&&raw.crop>0&&raw.crop<DAY)st.crop=raw.crop;
       this.byId.set(id, st);
     }
     this.sync(0.5);

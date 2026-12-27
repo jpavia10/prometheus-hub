@@ -58,17 +58,24 @@ void main(){ float st=mtl.y/255.; vec3 p=position; if(uSeg>.5){ float t=clamp(p.
    How far the work has got is the third number of iB */
 export const SITE_VERT = OBJ_VERT.replace("in vec4 iA;", "in vec4 aT; in vec4 aP; flat out vec4 vJob; out vec2 vLoc; in vec4 iA;").replace("vec3 n=nrm.xyz;", `vec3 n=nrm.xyz;
   { float pr=iB.z, ki=clamp((pr-aT.x)/max(aT.y-aT.x,1e-4),0.,1.), ko=clamp((pr-aT.z)/max(aT.w-aT.z,1e-4),0.,1.), k=ki*(1.-ko); int how=int(floor(aP.w)); vJob=vec4(float(how),k,aT.x<0.?1.:max(pr-aT.y,0.),aT.x<0.?0.:1.-smoothstep(.70,.98,pr)); { float an=fract(aP.w)*6.28318; vLoc=vec2(dot(p-aP.xyz,vec3(cos(an),0.,-sin(an))),p.y-aP.y); } if(k<=.002){ gl_Position=vec4(3.,3.,3.,1.); vN=vec3(0.,1.,0.); vW=vec3(0.); vUv=uv; vC=col; vM=mtl.xzw; vSeed=0.; vY=0.; vCut=1e3; return; }
-    if(k<1.){ float an=fract(aP.w)*6.28318, e=1.-(1.-k)*(1.-k)*(1.-k), r=1.-e; vec3 o=vec3(sin(an),0.,cos(an)), pv=aP.xyz, q=p-pv, al=vec3(o.z,0.,-o.x);
+    if(k<1.){ float an=fract(aP.w)*6.28318, e=k*k*(3.-2.*k), r=1.-e, arc=4.*e*r; vec3 o=vec3(sin(an),0.,cos(an)), pv=aP.xyz, q=p-pv, al=vec3(o.z,0.,-o.x);
       if(how==0) p.y=mix(pv.y,p.y,k);
-      else if(how==1){ p.y+=r*.17; p+=o*r*.03; }
-      else if(how==2){ float s=r*.35, c1=cos(s), s1=sin(s); q.xz=mat2(c1,s1,-s1,c1)*q.xz; p=pv+q; p.y+=r*.24; }
+      else if(how==1){ p.y+=r*.075+arc*.024; p+=o*r*.04; }
+      else if(how==2){ float s=r*.13, c1=cos(s), s1=sin(s); mat2 yaw=mat2(c1,s1,-s1,c1); q.xz=yaw*q.xz; n.xz=yaw*n.xz; p=pv+q+o*r*.085; p.y+=r*.09+arc*.035; }
       else if(how==3||how==5){ float w=r*(how==3?1.5:1.25), c1=cos(w), s1=sin(w); float d=dot(q,o); vec3 t=q-o*d; p=pv+t*vec3(1.,0.,1.)+o*(d*c1+q.y*s1)+vec3(0.,q.y*c1-d*s1,0.); float dn=dot(n,o); vec3 tn=n-o*dn; n=vec3(tn.x,0.,tn.z)+o*(dn*c1+n.y*s1)+vec3(0.,n.y*c1-dn*s1,0.); }
-      else if(how==4){ p.y-=r*max(pv.y-.06,0.)*.85; p+=o*r*.16; }
+      else if(how==4){ p+=o*r*.145; p.y+=.054*arc-.155*r; }
       else if(how==6){}
-      else if(how==7){ p+=o*r*.16; p.y+=r*.10-r*.02; }
+      else if(how==7){ p+=o*r*.072; p.y+=r*.045+arc*.028; }
       else if(how==8){ p+=o*r*.17; p.y-=r*.05; }
       /* a stone is swung in from outside and let down on its bed */
-      else if(how==9){ p+=o*r*.075; p.y+=.085*(r-r*r*.35); q=p-pv; float s=r*.5, c1=cos(s), s1=sin(s); float a=dot(p-pv,al), b=dot(p-pv,o); p+=al*(a*(c1-1.)-b*s1)+o*(a*s1+b*(c1-1.)); }
+      else if(how==9){
+        // Approach from the mason's side, clear the last course, seat in mortar.
+        float yaw=.14*r, c1=cos(yaw), s1=sin(yaw);
+        mat2 turn=mat2(c1,s1,-s1,c1);
+        q.xz=turn*q.xz; n.xz=turn*n.xz;
+        p=pv+q+o*(.115*(1.-smoothstep(0.,.76,k)));
+        p.y+=.046*r+.059*arc;
+      }
       /* a forkful of wet earth: it falls, and flattens */
       else if(how==10){ p.y=pv.y+q.y*(1.+.55*r)+r*.10; p.xz=pv.xz+q.xz*(1.-.35*r); }
       /* a stick threaded in from one end and pushed down on the one below */

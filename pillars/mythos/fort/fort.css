@@ -257,10 +257,67 @@ body:is([data-show],[data-stroll],[data-plan]) #way{visibility:hidden!important}
   #pills{left:calc(8px + var(--safe-l));top:calc(94px + var(--safe-t))}
   body[data-mode=build] #pills{display:none}
   #dock{padding:3px calc(6px + var(--safe-r)) calc(4px + var(--safe-b)) calc(6px + var(--safe-l))}
-  #dock button{min-height:44px;gap:1px;font-size:11.5px}
+  #dock button{min-height:44px;gap:1px;font-size:12px}
   #tray{bottom:calc(52px + var(--safe-b));padding:4px 0}
   #tray.menu{height:min(196px,36dvh)}
   #tray.menu #tool{padding:3px 10px 0}
   #tray.menu #hint{min-height:30px}
   #card{bottom:calc(60px + var(--safe-b));max-height:calc(100dvh - 116px - var(--safe-t) - var(--safe-b));overflow:auto}
+}
+/* The plan is scrollable separately from the confirmation. */
+#card .shapes .pick-floors{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#c4a05b18;border:1px solid #c4a05b66;min-width:64px;min-height:48px}
+.pick-floors b{font:600 24px/1.2 Georgia,serif;color:var(--brass)}
+.floor-edit{display:flex;align-items:center;gap:12px;margin:10px 0}
+.floor-edit>div+div{flex:1;min-width:100px}
+.floor-edit p{font-size:13px;line-height:1.32;margin:3px 0}
+.floor-edit .tog{min-height:44px}
+.levels{display:grid;max-width:60%;min-width:50px;overflow:auto;gap:3px;max-height:min(196px,22dvh);overscroll-behavior:contain;padding:3px}
+.levels button,.levels span{height:44px;display:grid;place-items:center;border-radius:7px;padding:0;font-size:16px;font-weight:700}
+.levels button{color:#fff2d4;background:#715334;border:1px solid #debe7c88;box-shadow:inset 0 -3px 0 #0004}
+.levels button[data-h="2"]{background:#21625c;box-shadow:inset 0 -6px 0 #0004}
+.levels button[data-h="3"]{background:#785036;box-shadow:inset 0 -9px 0 #0005}
+.levels button:focus-visible{outline:2px solid #ffe0a2;outline-offset:0}
+.levels .garden{background:#45633c66;color:#a5c36a}
+#card .craft{color:var(--brass);margin-top:4px}
+/* The workshop book. No atlas loads until the reader opens a plate. */
+#boot{background:linear-gradient(#15120c14,#170f0899),url(art/gemini/59_title.webp) center / cover,#231d16}
+@media(orientation:portrait){#boot{background-image:linear-gradient(#15120c14,#170f0899),url(art/gemini/59_title_phone.webp)}}
+#boot div{border-radius:15px;background:radial-gradient(ellipse,#160e08ed,#170e07a3 68%,transparent);text-shadow:0 2px 4px #000;padding:34px}
+#boot span{color:var(--paper)}
+#card .plate-link{color:var(--brass);font-size:14px;min-height:44px}
+#sheet .plate-cover{background:linear-gradient(90deg,#171109ed,#17110982 65%,#17110914),url(art/gemini/61_harvest.webp) center 57% / cover;min-height:88px;padding:16px;border-radius:10px;margin:12px 0}
+#sheet .plate-cover b{font:600 24px/1.2 var(--name)}
+#sheet .plate-cover small{color:var(--paper);text-shadow:0 1px 3px #000}
+#plates{margin:auto;padding:clamp(12px,3vw,24px);width:min(94vw,890px);max-height:94dvh;overflow:auto;border:1px solid #ba9a64;border-radius:13px;color:var(--paper);background:linear-gradient(155deg,#372b1d,#1a130d);box-shadow:0 12px 64px #0009}
+#plates::backdrop{background:#100d09b3}
+#plates header,#plates footer{display:flex;gap:10px;align-items:center;justify-content:space-between}
+#plates strong{font:600 clamp(21px,5vw,32px)/1.08 var(--name)}
+#plates select{display:block;font:inherit;margin:10px 0;padding:0 8px;width:100%;min-height:44px;color:var(--brass);background:#201a12;border:1px solid var(--line);border-radius:7px}
+#plates .plate-image{margin:auto;background:#24221d no-repeat;width:min(100%,max(320px,calc((92dvh - 216px)*1.6875)));aspect-ratio:27/16;outline:1px solid var(--line)}
+#plates footer{margin-top:10px;font-size:14px}
+#plates p{margin:0;text-align:center;text-wrap:balance}
+#plates button{min-height:44px;padding:0 12px}
+#card .foreman:before,.yard-count:before{content:"";display:inline-block;vertical-align:middle;width:37px;height:34px;margin-right:8px;border-radius:50%;background:url(art/gemini/50_11.webp) 0 0 / 400% 300%;box-shadow:0 0 0 1px #b49a69}
+.yard-count:before{background-position:33.333% 0}
+#card .craft.working:before,#card .blaze:before{content:"";display:inline-block;width:34px;height:32px;vertical-align:middle;background:url(art/gemini/56_dust.webp) 0 50% / 800% auto no-repeat;mix-blend-mode:screen;animation:benchDust 1.1s steps(8) infinite}
+#card .blaze:before{background-image:url(art/gemini/56_campfire.webp);animation-duration:.76s}
+@keyframes benchDust{to{background-position-x:-272px}}
+@media(prefers-reduced-motion:reduce){#card .craft.working:before,#card .blaze:before{animation:none;background-position-x:-102px}}
+@media(max-height:485px){#plates{padding:8px 16px}#plates header{float:right;margin-left:8px}#plates strong{display:none}#plates select{width:calc(100% - 96px);margin:0 0 6px}#plates .plate-image{width:min(100%,calc((92dvh - 130px)*1.6875))}}
+/* Keep view tools reachable below browser chrome and in short landscape tabs. */
+#side[data-open]{z-index:13}
+@media(max-width:759px) and (orientation:portrait){
+ #side[data-open]{max-height:calc(100dvh - 236px - var(--safe-t) - var(--safe-b));overflow:auto;overscroll-behavior:contain;align-items:flex-end;width:170px;padding:6px;background:var(--solid);border:1px solid var(--line);border-radius:16px}
+ #side .ib{flex:none}
+ #card{max-height:min(49dvh,calc(100dvh - 190px));overscroll-behavior:contain}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #side{top:calc(8px + var(--safe-t));right:112px;gap:4px;max-width:calc(100vw - 320px);flex-wrap:wrap;justify-content:flex-end}
+ #side[data-open]{width:min(360px,calc(100vw - 130px));max-width:none;background:var(--solid);border-radius:15px;padding:6px}
+ #side[data-open] .ib::after{display:none}
+ #card,body[data-mode=build][data-plan] #card{left:10px;right:auto;bottom:calc(76px + var(--safe-b));width:min(46vw,430px);max-height:calc(100dvh - 145px - var(--safe-b) - var(--safe-t));overflow-y:auto}
+ #dock{bottom:var(--safe-b)}
+}
+@media(max-height:740px) and (min-width:760px) and (min-height:561px){
+ #side{max-height:calc(100dvh - 212px);flex-wrap:wrap-reverse}
 }
