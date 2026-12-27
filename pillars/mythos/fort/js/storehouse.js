@@ -79,7 +79,7 @@ const ground = (B, l) => { if (l < 3) { yardof(B, 2.9, 1.9, { c: l < 2 ? "#84704
 /* a wall of split boards set on end, no two alike. hi(u): how high it may go there */
 const palings = (B, len, hi, c, o = {}) => { if (B.lod) { const n = o.peak ? 3 : 2, P = [[-len / 2, 0, 0], [len / 2, 0, 0], [len / 2, hi(len / 2), 0]]; if (o.peak) P.push([0, hi(0), 0]); P.push([-len / 2, hi(-len / 2), 0]); void n; B.poly(P, { m: M.PLANK, c, ao: 1 }); return; } const n = Math.round(len / .080); for (let i = 0; i < n; i++) { const w = len / n, u = -len / 2 + (i + .5) * w, h = Math.min(hi(u - w / 2), hi(u + w / 2)) - .004 - .018 * h1(i * 7 + len), e = .003 + .008 * h1(i * 3 + len); if (o.gap && Math.abs(u - o.gap[0]) < o.gap[1]) continue; B.box(u, .012 * h1(i * 5), e, w - .004 - .005 * h1(i), h - .012 * h1(i * 5), .012, { ...PK(tone(c, .80 + .34 * h1(i * 11 + len * 3))), skip: "b" }); } B.fine(() => { for (const v of o.rails || [.14, .36]) B.bar([-len / 2 + .01, v, -.010], [len / 2 - .01, v + .008, -.010], .024, LG("#6d5036")); }); };
 const lash = (B, x, y, z, r) => B.fine(() => B.lathe(x, z, [[r, y - .018], [r * 1.12, y], [r, y + .018]], 7, HEMP));
-const barn = (B) => { const P = ["#7d5d3f", "#6d5036", "#86664a"], e = .52, RL = { x: .4325, y: .50, z: Z, w: 1.815, h: .45, d: 1.24, e: .075 }, XG = -.905, WG = .86, HG = .60;
+const barn = (B, clear) => { const P = ["#7d5d3f", "#6d5036", "#86664a"], e = .52, RL = { x: .4325, y: .50, z: Z, w: 1.815, h: .45, d: 1.24, e: .075 }, XG = -.905, WG = .86, HG = .60;
   /* the long roof over two bays, and the gable of the third across it */ roofed(B, RL, { ...THATCH, c: "#a8925a" }, null, {}); { const xw = -.545, xi = -.845, q = [on(RL, 1, 0, 0), on(RL, 1, 1, 0)], T = { m: M.THATCH, c: "#a8925a", ao: 1 }; for (const s of [1, -1]) { const zz = (z) => Z + s * Math.abs(z - Z), V = [[xw + .02, q[0][1], zz(q[0][2])], [xw + .02, q[1][1] + (B.lod ? 0 : .012), Z], [xi, q[1][1] + (B.lod ? 0 : .012), Z]], uv = V.map(([x, y]) => [x, y * 1.7]); B.poly(s > 0 ? V : V.reverse(), { ...T, uv: s > 0 ? uv : uv.reverse() }); } } B.at(XG, 0, Z - .01, HP, () => roofed(B, { x: 0, y: e, z: 0, w: 1.27, h: HG, d: WG, e: .072 }, { ...THATCH, c: "#b39c60" }, null, {}));
   if (B.lod === 2) { B.box(-.02, 0, ZB + .34, 2.62, .50, .60, { m: M.PLANK, c: "#6b543c", skip: "tb" }); B.poly([[XG - WG / 2, .30, ZF - .1], [XG + WG / 2, .30, ZF - .1], [XG + WG / 2, e, ZF - .1], [XG, e + HG, ZF - .1], [XG - WG / 2, e, ZF - .1]], PK("#6b543c")); B.poly([[1.34, 0, ZF], [1.34, 0, ZB], [1.34, .50, ZB], [1.34, .95, Z], [1.34, .50, ZF]], PK("#7a5f44")); return; }
   /* where it was mended last summer: new straw, brighter */ B.fine(() => { const G = RL, C = { m: M.HAY, c: "#c08a2c", ao: 1 }; for (const [u, w, t0, t1] of [[.42, .30, .24, .60], [.66, .20, .16, .44]]) { const n = 5, V = []; for (let i = 0; i <= n; i++) V.push(on(G, 1, t0 + (i % 2 ? .035 : 0) + .02 * h1(i + u * 9), u - w / 2 + w * i / n, .012)); V.push(on(G, 1, t1, u + w / 2 * .94, .008), on(G, 1, t1, u - w / 2 * .94, .008)); { const a = on(G, 1, .3, 0, 0), b = on(G, 1, .3, 0, 1), N = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; B.poly(V, { ...C, n: V.map(() => N), uv: V.map((p) => [p[0], (p[1] - G.y) * 1.8]) }); } for (const t of [t0 + .10, t1 - .04]) B.bar(on(G, 1, t, u - w / 2 - .01, .016), on(G, 1, t + .006, u + w / 2 + .01, .016), .009, LG("#7f6040")); } });
@@ -91,14 +91,15 @@ const barn = (B) => { const P = ["#7d5d3f", "#6d5036", "#86664a"], e = .52, RL =
   /* the rope over it, with a sack half way up */ B.fine(() => { const zr = ZF + .150, yt = e + HG - .034; for (const q of [-.006, .006]) B.at(0, 0, zr + q, 0, () => B.ring(XG, yt - .020, 0, .022, .0045, 8, { ...HEMP, up: 1 })); B.bar([XG + .020, yt - .02, zr], [XG + .035, .56, zr - .008], .006, HEMP); B.bar([XG - .021, yt - .02, zr], [XG - .10, .56, .30], .005, HEMP); tied(B, XG + .035, .466, zr - .008, 1, 1, .4); });
   /* up there: hay for the winter, sacks, a basket */ B.mid(() => { hay(B, XG - .20, LY + .012, .03, .15); B.fine(() => { for (let i = 0; i < 9; i++) { const a = i * .7; B.bar([XG - .20 + cos(a) * .10, LY + .05, .06 + sin(a) * .07], [XG - .20 + cos(a) * .165, LY + .020 + .03 * h1(i), .07 + sin(a) * .11], .005, { m: M.THATCH, c: "#dcc070" }); } }); }); for (const [u, z, a, j] of [[.06, .22, .1, 0], [.20, .20, -.1, 0], [.06, .13, .2, 0], [.20, .11, 0, 0], [.13, .19, .05, 1]]) if (!B.lod || j) pillow(B, XG + u + .02, LY + .014 + j * .043, z, HP + a, .95, Math.round(u * 40)); B.fine(() => basket(B, XG + .335, .22, LY + .014, .045, .055, null));
   ladder(B, [XG - .24, .028, ZF + .050], [XG - .24, LY + .13, ZF - .055], [1, 0, 0], .105, 7);
-  /* under it and under the long roof */ lying(B, XG - .16, .14, 0, 3, 1); B.mid(() => { B.at(XG + .27, 0, .20, .1, () => { box(B, 0, 0, .110, 0); box(B, .040, 0, .085, .5, .119); }); }); sacks(B, -.30, .17, .1, 3, .025, 0); sacks(B, .27, .15, -.08, 3, .025, 2); B.mid(() => { tied(B, .19, .025, .31, 1.05, 1); gaping(B, .335, .025, .325, "#c9a45a", 0); }); lying(B, .62, .13, 0, 2, 1); B.mid(() => { bale(B, 1.16, .026, .10, .05, 1.1, 0); bale(B, 1.16, .026, .235, -.06, 1.1, 1); bale(B, 1.15, .118, .16, .12, 1.05, 2); butt(B, .53, .305, .046, .105, 1); }); B.fine(() => { ingots(B, 1.17, .026, .345, .1, 2, 4); });
+  /* under it and under the long roof */ if(!clear) { lying(B, XG - .16, .14, 0, 3, 1); B.mid(() => { B.at(XG + .27, 0, .20, .1, () => { box(B, 0, 0, .110, 0); box(B, .040, 0, .085, .5, .119); }); }); sacks(B, -.30, .17, .1, 3, .025, 0); sacks(B, .27, .15, -.08, 3, .025, 2); B.mid(() => { tied(B, .19, .025, .31, 1.05, 1); gaping(B, .335, .025, .325, "#c9a45a", 0); }); lying(B, .62, .13, 0, 2, 1); B.mid(() => { bale(B, 1.16, .026, .10, .05, 1.1, 0); bale(B, 1.16, .026, .235, -.06, 1.1, 1); bale(B, 1.15, .118, .16, .12, 1.05, 2); butt(B, .53, .305, .046, .105, 1); }); B.fine(() => { ingots(B, 1.17, .026, .345, .1, 2, 4); });
+  }
   /* tools on the poles, and a lamp at each of the two in the middle */ B.fine(() => { B.at(.44, .315, zf + .034, 0, () => { B.ring(0, -.030, 0, .034, .006, 8, { ...HEMP, up: 1 }); B.ring(.006, -.036, .008, .034, .006, 8, { ...HEMP, up: 1 }); }); B.bar([1.31, .03, zf + .060], [1.315, .30, zf + .034], .011, PK("#a9834f")); B.box(1.314, .29, zf + .034, .060, .020, .016, ME("#878c94")); }); B.at(-.485, .40, zf + .028, 0, () => tally(B, .070, .085, 2)); for (const x of [-.46, .46]) { B.fine(() => { B.bar([x, .420, zf], [x, .424, zf + .082], .010, PK(TIM)); B.bar([x, .370, zf + .010], [x, .418, zf + .060], .008, PK(TIM)); }); lantern(B, x, .420, zf + .076, 1.1, .030); } B.fine(() => lantern(B, XG + .10, LY - .052, za + .012, 1, .010)); B.light(XG, .28, .30, 1.1, .4); B.light(.60, .30, .10, 1.2, .35); };
 /* two crates and a smaller one on top */
 const crateup = (B, x, z, a, k = 0, y = .025) => B.at(x, 0, z, a, () => { box(B, 0, 0, .110, 0, y); if (B.lod) return; box(B, .118, .012, .098, .12, y); box(B, .040, 0, .085, .4 + k * .2, y + .094); });
 
 /* ---------- what the four houses share ---------- */
 /* what one sees through an open gate: each bay has its own ware */
-const ware = (B, i, y, z = .20) => B.fine(() => B.wares(() => { if (i === 0) { lying(B, BAY[0], z, 0, 3, 1, .050, .12, y); } else if (i === 1) { for (const s of [-1, 1]) sacks(B, s * .175, z + .02, s * .06, 3, y, s + 1); tied(B, -.085, y, z + .125, 1, 1); } else { bale(B, BAY[2] - .085, y, z + .08, .04, 1.1, 0); bale(B, BAY[2] + .075, y, z + .08, -.03, 1.1, 1); bale(B, BAY[2] - .01, y + .092, z + .07, .05, 1.1, 2); ingots(B, BAY[2] + .10, y, z + .185, .1, 2, 3); } }));
+const ware = (B, i, y, z = .20) => !B.ownDepot && B.fine(() => B.wares(() => { if (i === 0) { lying(B, BAY[0], z, 0, 3, 1, .050, .12, y); } else if (i === 1) { for (const s of [-1, 1]) sacks(B, s * .175, z + .02, s * .06, 3, y, s + 1); tied(B, -.085, y, z + .125, 1, 1); } else { bale(B, BAY[2] - .085, y, z + .08, .04, 1.1, 0); bale(B, BAY[2] + .075, y, z + .08, -.03, 1.1, 1); bale(B, BAY[2] - .01, y + .092, z + .07, .05, 1.1, 2); ingots(B, BAY[2] + .10, y, z + .185, .1, 2, 3); } }));
 /* a pair of leaves for a gate w wide: how each of the two stands. 0 shut, 1 folded back on the wall, anything between: ajar */
 const pair = (B, x, y, w, h, c, L, R, o = {}) => B.at(x, y, ZF, 0, () => { for (const [s, k] of [[-1, L], [1, R]]) { if (B.lod === 2) continue; if (k === 1) B.at(s * (w / 2 + .012), 0, .007, 0, () => gateleaf(B, w / 2 - .004, h, s, c, o)); else B.at(s * w / 2, 0, k ? .004 : -.022, s * k * 1.9, () => gateleaf(B, w / 2 - .002, h, -s, c, o)); } });
 /* a stone before a gate, worn down where the wheels go over it */
@@ -236,6 +237,62 @@ const yardgoods = (B, l) => { B.mid(() => { crateup(B, -1.24, .60, .05, 0); sack
   /* a handcart being loaded */ if (l > 1) { B.fine(() => wagonette(B, -.30, .84, -HP - .06, () => { if (l < 3) { pillow(B, 0, .027, -.05, 0, 1, 1); pillow(B, 0, .027, .04, .1, 1, 2); pillow(B, 0, .068, -.005, .1, 1, 0); } else { bale(B, 0, .027, -.070, 0, .95, 0); bale(B, 0, .027, .030, .05, .95, 2); bale(B, 0, .107, -.020, .1, .85, 1); } })); if (B.lod === 1) { B.box(-.30, .11, .84, .27, .070, .17, { ...PK(OAK), bottom: 1 }); B.box(-.30, .025, .84, .15, .15, .22, { ...PK("#6b4e33"), skip: "b" }); } }
   /* the hand truck, the scales on their post, weights and the day's count */ if (l > 2) { B.fine(() => { truck(B, l > 3 ? .70 : 1.02, l > 3 ? .54 : .70, l > 3 ? .5 : -.6, .40, () => { bale(B, 0, 0, .040, 0, .72, 1); }); }); B.at(l > 3 ? .255 : .30, 0, l > 3 ? .66 : .80, .15, () => { B.mid(() => { B.box(0, .02, 0, .17, .022, .085, { ...PK("#7a5a3a"), skip: "b" }); B.box(0, .04, 0, .024, .27, .024, { ...PK(TIM), skip: "b" }); }); B.fine(() => { for (const s of [-1, 1]) B.bar([s * .065, .040, 0], [0, .13, 0], .014, PK(TIM2)); B.bar([0, .300, -.010], [0, .306, .070], .018, PK(TIM)); balance(B, 0, .298, .062, .20, 0, .07, 1); for (const [x, k] of [[-.055, 1], [-.030, .8], [.050, 1.2]]) B.lathe(x, .030, [[.011 * k, .042], [.011 * k, .058 * (.6 + .4 * k)], [.004 * k, .062 * (.6 + .4 * k)], [0, .070]], 6, ME("#6d6a66")); }); }); } if (l > 3) { if (l < 5) B.fine(() => coil(B, .335, .025, .54, .040, 1, undefined, 2)); B.mid(() => { box(B, .70, .86, .115, .25); B.fine(() => box(B, .705, .855, .085, .6, .123)); }); } };
 
+/* A drying shed over the joined timber, skids for the log rack and
+   separate bins for fuel, ore and fired masonry. All three ways stay clear.
+   The roof lifts with the main building. Goods are placed by stockyard.js. */
+function receiving(B,l) {
+  const dark=PK(l>2?"#503629":"#694128"),light=PK("#98643b"),strap=ME("#4b4137");
+  const roof={m:l<3?M.PLANK:M.SLATE,c:l<3?"#966541":"#58636d",ao:1};
+  const height=z=>.565-(z-.407)*.219;
+  const x=-.445, edge=.324;
+  // Open sides admit air and expose the ends of the timbers to the road.
+  for(const s of [-1,1]){
+    const u=x+s*.309;
+    B.box(u,.018,.932,.025,.396,.026,dark);
+    B.bar([u,height(.405)-.023,.405],[u,height(.962)-.023,.962],.024,light);
+  }
+  const plane=(lo,hi,a,b,y,mat)=>{
+    B.poly([[lo,height(a)+y,a],[lo,height(b)+y,b],[hi,height(b)+y,b],[hi,height(a)+y,a]],mat);
+  };
+  plane(x-edge,x+edge,.39,.983,0,roof);
+  B.box(x,height(.963)-.028,.959,.65,.032,.023,dark);
+  if(B.lod===2)return;
+  for(const s of [-1,1]){
+    const u=x+s*.309;
+    B.box(u,.012,.932,.042,.054,.044,ST("#918677"));
+    B.bar([u,.304,.932],[u,.445,.816],.016,dark);
+    B.bar([u,.31,.932],[u-s*.092,.418,.932],.015,dark);
+    B.box(u,.37,.932,.028,.014,.029,strap);
+    // Log cheeks and splits between the four bins.
+    B.box(-1.285+s*.178,.019,.723,.012,.115,.48,dark);
+    for(const z of [.548,.896])B.box(-1.285+s*.178,.02,z,.016,.206,.022,light);
+    if (s===1) for(const z of [.477,.721,.968])B.box(1.285,.022,z,.366,.07,.011,dark);
+    B.box(1.285+s*.179,.022,.723,.011,.072,.492,light);
+  }
+  B.box(1.285,.021,.723,.011,.076,.492,dark);
+  B.fine(()=>{
+    // Overlapping courses with short split ends and a painted fascia.
+    for(let j=0;j<7;j++){
+      const z=.393+.082*j;
+      for(let i=0;i<8;i++){
+        const a=x-edge+i*.081;
+        plane(a+.001,a+.080,z,z+.087+h1(37*j+i)*.007,.004+.001*(7-j),
+          {...roof,c:tone(roof.c,.83+.25*h1(j*17+i))});
+      }
+    }
+    B.box(x,.402,.976,.65,.026,.014,{...light,c:l>=3?"#335754":"#6e3730"});
+    for(let i=-3;i<4;i++){
+      B.box(x+i*.091,.393,.937,.020,.026,.070,dark);
+      B.box(x+i*.091,.41,.984,.005,.005,.004,ME(GOLD));
+    }
+    for (const x0 of [-1.46,-1.107,1.106,1.285,1.46])for(const z of [.48,.964])
+      B.box(x0,.021,z,.014,.118,.016,strap);
+    // Gaps in the kerb mark the cart approaches.
+    for(const x0 of BAY)for(const s of [-1,1])
+      B.box(x0+s*.107,.022,.755,.022,.008,.39,ST("#c4b392"));
+  });
+}
+
 /* ---------- the house ---------- */
-BIG.warehouse = (B, l, clear) => { for (const x of BAY) B.room({ x, z: Z, w: .86, d: D, n: l > 3 ? 3 : l > 1 ? 2 : 1, base: .08, st: .34, doors: [[0, 0, .28]] }); ground(B, l); [barn, boards, jibhouse, cranehouse, emporium][l - 1](B, clear); if (!clear) B.wares(() => yardgoods(B, l)); B.light(0, .3, .8, 2.4, .6); };
+BIG.warehouse = (B, l, clear) => { for (const x of BAY) B.room({ x, z: Z, w: .86, d: D, n: l > 3 ? 3 : l > 1 ? 2 : 1, base: .08, st: .34, doors: [[0, 0, .28]] }); ground(B, l); B.ownDepot=clear; [barn, boards, jibhouse, cranehouse, emporium][l - 1](B, clear); B.ownDepot=false; if (clear) receiving(B,l); else B.wares(() => yardgoods(B, l)); B.light(0, .3, .8, 2.4, .6); };
 BIG.warehouseyard = (B, l) => BIG.warehouse(B, l, true);
