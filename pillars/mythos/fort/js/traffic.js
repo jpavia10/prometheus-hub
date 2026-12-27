@@ -14,6 +14,30 @@ export const RIGS = {
     { const e = []; for (let i = 0; i <= n; i++) e.push(C(i, -.229)); B.poly(e.slice().reverse(), { m: M.CLOTH, c: "#c4b591", ao: .85, uv: e.map(() => [2, 2]) }); } B.box(0, .15, .17, .17, .014, .06, P); B.bar([0, .09, .22], [0, .10, .60], .014, { m: M.PLANK, c: "#5b412b" }); for (const [x, z, c] of [[-.05, .12, "#8a6442"], [.045, .1, "#a77f52"]]) B.box(x, .107, z, .06, .06, .06, { m: M.PLANK, c, ao: 1 });
   },
   /* an open cart for what the builders need: the load is put on it piece by piece (haul.js says how much), so what is seen is what is there */
+  // Side frames bolt onto the common chassis. The bed stays clear for
+  // fort116's independently animated loads during each stop.
+  bolster(B) {
+    RIGS.cart(B);
+    for(const d of [-1,1])for(const s of [-1,1]){
+      B.box(s*.102,.13,d*.145,.014,.163,.018,{m:M.PLANK,c:"#805434",ao:1});
+      B.box(s*.102,.245,d*.145,.017,.018,.021,{m:M.METAL,c:"#514a40",ao:1});
+    }
+  },
+  tipper(B) {
+    RIGS.cart(B);
+    for(const s of [-1,1]){
+      for(const h of [.145,.177]) B.box(s*.103,h,0,.014,.030,.44,{m:M.PLANK,c:"#856345",ao:1});
+      for(const z of [-.185,.185])B.box(s*.112,.128,z,.008,.072,.025,{m:M.METAL,c:"#4a4844",ao:1});
+      B.box(0,.132,s*.224,.20,.061,.014,{m:M.PLANK,c:"#614734",ao:1});
+    }
+  },
+  pannier(B) {
+    RIGS.cart(B);
+    for(const s of [-1,1]){
+      for(let i=0;i<5;i++)B.box(s*.103,.136+i*.015,0,.013,.012,.44,{m:M.PLANK,c:i%2?"#c09758":"#ae7942",ao:1});
+      for(let i=-2;i<=2;i++)B.box(s*.11,.123,i*.102,.008,.092,.012,{c:"#76512d",ao:1});
+    }
+  },
   cart(B) {
     const P = { m: M.PLANK, c: "#8f6a47", ao: 1 }; B.box(0, .088, 0, .20, .018, .46, { ...P, bottom: 1 }); for (const s of [1, -1]) { B.box(s * .101, .100, 0, .012, .040, .46, { ...P, c: "#7a5636" }); for (const z of [-.20, -.07, .07, .20]) B.box(s * .110, .080, z, .010, .085, .016, { ...P, c: "#6a4a30" }); B.at(s * .126, .092, -.02, PI / 2, () => { B.ring(0, 0, 0, .088, .010, 16, { m: M.PLANK, c: "#5b412b", up: 1 }); for (let k = 0; k < 5; k++) { const a = k * PI / 5; B.bar([Math.cos(a) * .084, Math.sin(a) * .084, 0], [-Math.cos(a) * .084, -Math.sin(a) * .084, 0], .009, { m: M.PLANK, c: "#6a4c33" }); } B.box(0, -.014, 0, .028, .028, .034, { m: M.METAL, c: "#403b37", ao: 1 }); }); B.bar([s * .055, .095, .20], [s * .055, .125, .66], .012, { m: M.PLANK, c: "#5b412b" }); }
     B.box(0, .100, -.232, .20, .035, .012, { ...P, c: "#7a5636" }); B.box(0, .100, .232, .20, .05, .012, { ...P, c: "#7a5636" }); B.bar([-.125, .092, -.02], [.125, .092, -.02], .014, { m: M.METAL, c: "#403b37" });
