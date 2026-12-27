@@ -23,3 +23,11 @@ test("each approved illustration appears once in GA-01 to GA-62 with its packed 
  assert.equal(seen.size,671);
  assert.equal(seen.size,Object.keys(allow).length);
 });
+import {entry} from '../../pillars/mythos/fort/js/plates.js';
+test("the book opens to the chosen building and view",()=>{
+ for(const [type,view,g,name] of [["warehouse","levels",10,"warehouse_levels"],["house","inside",15,"poor_house"],["manor","inside",15,"rich_manor"],["lumber","build",11,"lumber_build"],["market","levels",10,"market_levels"]]){
+   const [chapter,n]=entry(sheets,type,view);
+   assert.equal(chapter,g);
+   assert.equal(sheets[g][n],name);
+ }
+});
