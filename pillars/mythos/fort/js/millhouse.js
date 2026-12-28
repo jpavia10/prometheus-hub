@@ -67,11 +67,13 @@ function rack(B,l){
   // Gabled lantern over the pinion bay. Copper finial, louvres and ridge.
   B.box(.445,top+.184,-.52,.538,.302,.415,wall);
   for(const x of [.21,.68])B.box(x,top+.18,-.307,.045,.318,.047,timber);
-  for(let i=0;i<4;i++)B.box(.445,top+.245+i*.061,-.281,.404,.033,.038,bright);
+  B.mid(()=>{for(let i=0;i<4;i++)B.box(.445,top+.245+i*.061,-.281,.404,.033,.038,bright);});
   roof(B,.445,top+.49,-.52,.562,.191,.47,slate);
-  B.cyl(.445,top+.68,-.52,.014,.194,7,iron);
-  B.cone(.445,top+.834,-.52,.032,.07,7,gold);
-  B.mid(()=>B.box(.506,top+.747,-.52,.117,.049,.013,gold));
+  B.mid(()=>{
+    B.cyl(.445,top+.68,-.52,.014,.194,7,iron);
+    B.cone(.445,top+.834,-.52,.032,.07,7,gold);
+    B.box(.506,top+.747,-.52,.117,.049,.013,gold);
+  });
 }
 function headrig(B){
   // Flume and wheel pit. The older mill already had a raised leat.
@@ -93,7 +95,7 @@ function headrig(B){
   for(const z of [.237,.754]){
     for(const x of [D.crank-.075,D.crank+.075]){
       B.box(x,.024,z,.053,.83,.05,oak);
-      for(const h of [.074,.548,.795])B.box(x,h,z,.069,.035,.065,iron);
+      B.mid(()=>{for(const h of [.074,.548,.795])B.box(x,h,z,.069,.035,.065,iron);});
     }
     B.box(D.crank,.85,z,.262,.036,.082,timber);
     B.mid(()=>B.bar([D.crank-.105,.867,z],[D.crank-.105,1.052,-.092],.03,timber));
