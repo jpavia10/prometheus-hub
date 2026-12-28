@@ -1,0 +1,124 @@
+/* Camera-only view of the actual plot. Never step the realm, move a worker,
+   or fabricate a job for the sake of the close-up. */
+import { timberOrigin } from "./milldrive.js";
+import { GANGS } from "./woods.js";
+import { rank } from "./grades.js";
+import { RECIPE } from "./trades.js";
+
+const job = {out:"Heading into the woods", chop:"Chopping", fall:"Tree falling", trim:"Trimming branches",
+  split:"Splitting firewood", hitch:"Hitching the team", drag:"Hauling home", stack:"Unloading", rest:"Resting at camp"};
+const waits = {still:"Waiting for workers",full:"Waiting for pickup",enough:"Plenty in stock",warm:"Firewood stocked",
+  wait:"Waiting for logs",none:"No tree in reach"};
+const counts = x => Math.max(0,Math.floor(x||0)).toLocaleString("en-US");
+
+export function watchLabel(R,b,g){
+  const y=R.yards?.get(b.id), paused=R.stopped?.[b.id], run=y?.run;
+  const closed=paused?"Production paused":R.fires?.shut(b.id)?"Closed by fire":"";
+  if(b.type==="sawmill"){
+    const n=RECIPE.sawmill.need.logs;
+    const idle=!y || R.trades.pace(y)<=0 ? "Waiting for workers" : "";
+    const pct=run?Math.min(100,Math.floor(100*run.t/run.T)):0;
+    const doing=run?"Sawing "+run.need.logs+" logs · "+pct+"%":waits[y?.why] ||
+      (y?.tray?.logs>=n?"Logs ready":"Waiting for logs");
+    return [closed||idle||doing, counts(y?.tray?.logs)+" logs ready   ·   "+counts(y?.goods?.beams)+" beams   ·   "+counts(y?.goods?.planks)+" planks"];
+  }
+  const species=g?.tree?.k;
+  const type=g?.job==="split"?"firewood":species;
+  const load=type && ["chop","trim","drag","stack"].includes(g.st)?" · "+type:"";
+  const action=g ? (g.st==="rest"&&waits[g.why] || job[g.st] || "On duty")+load : "Waiting for the crew";
+  return [closed||action,counts(y?.goods?.logs)+" logs in yard   ·   "+counts(y?.goods?.firewood)+" firewood"];
+}
+
+export function watchTimber({R,S,b,el,wake,done,testDraw,perch}){
+  const mill=b.type==="sawmill", [level]=rank(b.type,b.level||1);
+  const titles=mill?["Saw pit","Twin saw pits","Frame saw"]:["Woodcutters’ camp","Timber yard","Hoist yard"];
+  const origin=timberOrigin(b,S.land);
+  const cam=S.cam, previous={x:cam.x,y:cam.y,z:cam.z,yaw:cam.yaw};
+  const button=(name,fn)=>el("button",{type:"button",onclick:fn},name);
+  const status=el("b"),stock=el("span");
+  const exit=button("Back to map",()=>view.close());
+  const tabs=el("div",{class:"wt-tabs",role:"group","aria-label":"View"});
+  const title=el("div",{class:"wt-heading"},el("small",{},(mill?"Sawmill":"Lumber camp")+"   ·   Level "+level),
+    el("strong",{},titles[level-1]));
+  const view=el("dialog",{id:"wood-watch","aria-label":"Watch work"},
+    el("header",{},title,exit),
+    el("section",{},el("div",{class:"wt-readout"},status,stock),tabs));
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const crews=()=>R.fellers?.gangs.filter(g=>g.id===b.id)||[];
+  let focus=0,side=0,lastUpdate=0;
+  function select(i){
+    focus=i;
+    for(const [k,tab] of [...tabs.children].entries())tab.setAttribute("aria-pressed",String(k===i));
+    frame(0,true);testDraw?.();wake(500);
+  }
+  tabs.append(button(mill?"Mill":"Yard",()=>select(0)));
+  if(mill)tabs.append(button("Saw",()=>select(1)));
+  else {
+    // An unstaffed or just-built camp can have no gang until the next tick.
+    const n=GANGS(b.level||1);
+    for(let j=1;j<=n;j++)tabs.append(button(n===1?"Follow crew":"Crew "+j,()=>select(j)));
+  }
+  const turn=button("Turn",()=>{side=(side+1)%4;frame(0,true);testDraw?.();wake(500)});
+  view.firstChild.insertBefore(turn,exit);
+  function frame(dt,force=false){
+    if(!view.open)return;
+    if(!R.blocks().has(b.id)){view.close();return}
+    const team=mill?[]:crews(), g=team[focus-1]||team.find(a=>a.st!=="rest")||team[0];
+    const follow=!mill && focus>0 && g && g.st!=="stack" && g.st!=="rest";
+    // Look back from the camp side so the trunk does not mask the cutters.
+    // A single bearing per trip keeps the camera steady around bends.
+    const yard=R.yards.get(b.id);
+    const look=follow&&g.tree&&yard ? Math.atan2(yard.x-g.tree.x,yard.y-g.tree.y)+.18 : origin.yaw-.24;
+    const yaw=look+side*Math.PI/2;
+    const X=Math.sin(yaw), Z=Math.cos(yaw);
+    const high=level===3&&mill;
+    let x=origin.x,z=origin.z;
+    let wide=3.85,tall=high?3.12:2.59, lift=high?.58:.38;
+    if(follow){
+      const byTree=g.tree&&["chop","fall","trim","split","hitch"].includes(g.st);
+      x=byTree?g.tree.x:g.x;
+      z=byTree?g.tree.y:g.y;
+      if(g.st==="drag"){x=(x+g.bx)/2;z=(z+g.by)/2;}
+      if(byTree){
+        const size=Math.max(1.5,g.tree.s*(g.tree.g||1));
+        const room=g.dir*size*(g.st==="chop"?.06:.16);
+        x+=Z*room;z-=X*room;
+        wide=Math.max(2.65,size*1.42);tall=size*1.18;lift=.28*size;
+      } else {
+        wide=3.2;tall=2.46;lift=.35;
+      }
+    }else if(mill && focus===1){
+      const offset=level===1?.02:high?.37:.13;
+      x+=Math.cos(origin.yaw)*offset+Math.sin(origin.yaw)*.47;
+      z+=Math.cos(origin.yaw)*.47-Math.sin(origin.yaw)*offset;
+      wide=high?1.71:level===1?1.51:2.55;tall=high?1.58:1.38;lift=high?.51:.28;
+    }
+    const zoom=Math.min(380,innerWidth/wide,Math.max(80,innerHeight-144)/tall);
+    if(!follow)lift+=origin.h-S.land.heightAt(x,z);
+    const fraction=force||reduce?1:1-Math.exp(-dt*8);
+    cam.yaw=yaw;cam.z+=(zoom-cam.z)*fraction;
+    // Leave room above the stock strip on a short screen.
+    const back=lift*1.22-8/zoom;
+    cam.x+=(x-X*back-cam.x)*fraction;
+    cam.y+=(z-Z*back-cam.y)*fraction;
+    lastUpdate-=dt;
+    if(force||lastUpdate<=0){
+      const [activity,amount]=watchLabel(R,b,g);
+      if(status.textContent!==activity)status.textContent=activity;
+      if(stock.textContent!==amount)stock.textContent=amount;
+      lastUpdate=.16;
+    }
+    S.view();
+  }
+  view.addEventListener("close",()=>{
+    // Voice puts the shared toast in the foremost dialog. Return it to its
+    // parent before removing this temporary view, even on Escape/back.
+    delete document.body.dataset.wood;
+    perch();
+    Object.assign(cam,previous);S.view();view.remove();done();wake(700);
+  },{once:true});
+  document.body.append(view);
+  document.body.dataset.wood="";
+  view.showModal(); select(0);
+  return {frame};
+}
