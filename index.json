@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort148-quarry-20261228-1540",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52326454725",
+   "before": {
+    "ref": "main",
+    "commit": "24e14dadf14576fad64e206c106817110fe39a5b"
+   },
+   "after": {
+    "ref": "astra/fort148-quarry",
+    "commit": "f1592ef02d122051446e19a8d335965488ec15cb"
+   },
+   "taken": "2026-12-28T15:44:20Z"
+  },
+  {
    "label": "astra-fort148-quarry-20261228-1527",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52325873432",
