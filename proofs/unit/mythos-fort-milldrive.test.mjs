@@ -68,3 +68,47 @@ test('Shaft and bearings turn with the plot, on the same high ground as the buil
     near(v[2][2],1.23);
   }
 });
+
+import { unloading, LANDING_PARTS, campStock, campWork, landLoad } from '../../pillars/mythos/fort/js/woodlanding.js';
+
+test('The lifted load starts in place behind the oxen and settles between the skids at all rotations',()=>{
+  for(const level of [1,3,5]) for(const side of [0,1,2,3]){
+    const b={x:8,y:8,foot:footFor('lumber',side),level};
+    const land={heightAt:()=>.5}, origin=timberOrigin(b,land);
+    const g={b,x:8,y:9,bx:8,by:10,sd:.3};
+    const first=unloading(g,origin,1,.5,0),last=unloading(g,origin,1,.5,1),mid=unloading(g,origin,1,.5,.5);
+    near(first.x,8);near(first.z,10+.38);near(first.h,.56);
+    near(last.h,.666);near(last.length,.88);
+    near(Math.cos(last.a-origin.yaw),0);
+    if(level>1)assert.ok(mid.h>last.h+.16);
+    const calls=[];
+    landLoad({push:(...a)=>calls.push(a),kit:k=>k},land,g,'trunk_oak',1,.5);
+    assert.equal(calls.length,level===1?1:3);
+    for(const [key,a,params] of calls){
+      assert.ok(RIGS[key]);assert.ok([...a,...params].every(Number.isFinite));
+    }
+  }
+});
+test('Camp stock belongs to this yard, including species, with no free log on an empty bench',()=>{
+  const stock=(logs,woods)=>{const result=[];campStock(k=>result.push(k),{goods:{logs},woods});return result};
+  assert.deepEqual(stock(0),[]);
+  assert.deepEqual(stock(1),['yardBench']);
+  const pile=stock(96,{pine:42,ash:54});
+  assert.ok(pile.includes('yardBolt_pine')&&pile.includes('yardBolt_ash'));
+  assert.equal(stock(10000).length,21);
+  for(const l of [1,3,5])for(const lod of [0,1,2]){
+    const m=new Mesh(lod);MODELS[coreKey("lumber",true)](m,l);
+    assert.ok(m.p.length>0 && m.p.every(Number.isFinite));
+  }
+  for(const k in LANDING_PARTS){
+    const m=new Mesh(0);RIGS[k](m);assert.ok(m.p.length&&m.p.every(Number.isFinite),k);
+  }
+});
+test('Two crew members work one camp bench only while it has timber and staff',()=>{
+  const b={id:'a',type:'lumber',foot:footFor('lumber',0),level:1,x:3,y:8};
+  const y={b,goods:{logs:40},sawTime:.3}, R={yards:new Map([['a',y]]),work:1};
+  const c={S:{cam:{z:30},project:()=>[0,0]},L:{heightAt:()=>1},realm:R,part:()=>({})};
+  const actors=()=>{let n=0;campWork(c,{kit:k=>k,push:()=>{}},()=>n++,()=>true,2.6);return n};
+  assert.equal(actors(),2); R.work=0;assert.equal(actors(),0);R.work=1;
+  y.goods.logs=0;assert.equal(actors(),0); y.goods.logs=40;c.part=()=>null;assert.equal(actors(),0);
+});
