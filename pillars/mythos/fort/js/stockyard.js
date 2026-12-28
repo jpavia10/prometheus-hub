@@ -67,7 +67,7 @@ export function yardShares(have, houses, camp) {
 
       const n=Math.max(0,Math.floor(have[g]||0));
       const offset=Math.floor(n*prev/total), count=Math.floor(n*end/total)-offset;
-      if(count)bays.push({g,count,shown:Math.min(count,cols*rack[3]*layers),offset,rack});
+      if(count)bays.push({g,count,total:n,shown:Math.min(count,cols*rack[3]*layers),offset,rack});
     }
     const inside = {};
     if(b) for(const [g,v] of Object.entries(have)) {
@@ -83,7 +83,9 @@ export function yardShares(have, houses, camp) {
 export function placeRack(bay,covered,timber,emit) {
   const {g,shown,rack,offset}=bay, [,centre,pitch,depth,rise,cols,,scale]=rack;
   const origin=covered ? (rack[8]??.723) : racks.indexOf(rack)<outdoor ? -.26 : .26;
-  const logs=g==="logs"&&timber?timber.all():0;
+  // Timber.all also counts the mill tray and loads on the way back.
+  // This index covers only logs in the stores, across all warehouse bays.
+  const logs=g==="logs"&&timber?(bay.total??timber.all()):0;
   // Build one rick to working height before laying the next. Spreading a
   // partial shipment across the whole apron made the loose goods look tiled.
   const wide=Math.min(5,cols),deep=Math.min(4,depth), first=Math.min(7,rack[6]);
@@ -133,7 +135,7 @@ export function paintStock(sites,floor,delta={}) {
     const ground=b?sites.ground({x0:b.x-f[0],y0:b.y-f[1],plan:f[5]||Array(f[3]).fill("1".repeat(f[2])).join("/")})+.03+up*floor:null;
     for(const bay of bays){
       const wood=bay.g==="logs"&&R.timber?KINDS.map(k=>Math.floor(R.timber.stock[k]||0)).join():"";
-      const sig=[x,z,yaw,ground,bay.shown,bay.offset,wood].join("/");
+      const sig=[x,z,yaw,ground,bay.shown,bay.offset,wood,wood?bay.total:0].join("/");
       S.laid.heap("rack/"+(b?.id||"camp")+"/"+bay.g,sig,add=>{
         placeRack(bay,!!b,R.timber,(kit,a,h,d,scale,i)=>{
           const X=x+c*a+s*d, Z=z-s*a+c*d;

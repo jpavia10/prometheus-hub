@@ -246,7 +246,10 @@ test("Fort 146 · home deliveries alternate with ordinary supply runs and never 
 });
 
 test("Fort 146 · workshop state distinguishes products, blocked doors and the next pickup", () => {
-  for (const [type, action, product] of [["sty", "Fattening pigs", "ham"], ["coop", "Laying eggs", "eggs"]]) {
+  for (const [type, action, product] of [
+    ["sty", "Fattening pigs", "ham"],
+    ["coop", "Laying eggs", "eggs"],
+  ]) {
     const b = { id: "stall", type };
     const y = { b, tray: {}, goods: { food: 4 }, run: { out: { food: 4 } } };
     const trades = new Trades({ yards: new Map([[b.id, y]]) });
@@ -259,4 +262,68 @@ test("Fort 146 · workshop state distinguishes products, blocked doors and the n
     y.why = "still";
     assert.match(trades.say(b), /Waiting for workers/);
   }
+});
+
+test("Fort 146 · calculating a path cannot erase or turn a building payment into a number", () => {
+  const world = {
+    plot: { x0: 2125, y0: 2125 },
+    town: () => [],
+    camp: [2504.6, 2502.6],
+    name: () => null,
+    get: () => [],
+    bigAt: () => null,
+    stack: () => 1,
+    steps: () => 0,
+    h: () => 0,
+    top: () => 1,
+    climb: () => 0,
+    wet: () => false,
+    steep: () => false,
+  };
+  const R = new Realm(world, null, 1e12);
+  new Haul(R);
+  const hall = { id: "hall", type: "townhall", level: 4, x: 2501, y: 2503, rotation: 0 };
+  Object.assign(R.res, {
+    stone: R.worth(hall).stone,
+    planks: 9000,
+    beams: 9000,
+    logs: 9000,
+    iron: 9000,
+    gold: 9000,
+    ashlar: 150,
+    lime: 60,
+  });
+  assert.ok(R.pay(R.worth(hall), 1, hall.type));
+  const bill = { ...R.spent };
+  assert.ok(bill.stone > 40);
+  assert.ok(R.route(2501.5, 2505.5, 2511.5, 2506.5, 0, 0, 0));
+  assert.ok(R.routeCost > 0);
+  assert.deepEqual(R.spent, bill);
+  R.serve();
+  assert.equal(R.routeCost, 0);
+  assert.deepEqual(R.spent, bill);
+  const job = R.job(hall, "up");
+  assert.ok(job.need.ashlar > 0 && job.need.lime > 0);
+  assert.equal(R.res.ashlar + job.need.ashlar, 150);
+  assert.equal(R.res.lime + job.need.lime, 60);
+});
+
+test("Fort 146 · extra workshop logs do not push a wood species out of the visible warehouse stock", async () => {
+  const { yardShares, placeRack } = await import("../../pillars/mythos/fort/js/stockyard.js");
+  const timber = { stock: { oak: 120, pine: 120, ash: 120, yew: 120 }, all: () => 660 };
+  const stores = [1, 2].map((level, i) => ({
+    type: "warehouse",
+    x: 2500 + i * 6,
+    y: 2500,
+    level,
+    foot: [0, 0, 3, 2],
+  }));
+  const counts = {};
+  for (const { bays } of yardShares({ logs: 480 }, stores, null)) {
+    placeRack(bays[0], true, timber, (key) => {
+      const kind = key.replace(/^[ps]_logs_/, "");
+      counts[kind] = (counts[kind] || 0) + 1;
+    });
+  }
+  assert.deepEqual(counts, timber.stock);
 });

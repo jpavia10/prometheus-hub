@@ -269,7 +269,7 @@ export class Realm {
         if (hi) { if (t === 3 || t === 4) { if (!this.level(q, k)) continue; m = k + NN; } else if (t === 2 && i < 4) { m = k; e = 1.8; } else if (!side && i < 4 && t === 0 && this.foot(q) === k) { m = k; e = 2.6; } else continue; }
         else { if (this.open(k, side)) { if (i > 3 && (!this.open(y * N + X, side) || !this.open(Y * N + x, side))) continue; m = k; if (t === 0 && !side) { const nm = this.road && this.road[k]; if (nm) e *= .8; } } else if ((t === 3) && i < 4 && (A[q] === 2 || !side && this.foot(k) === q)) { m = k + NN; e = A[q] === 2 ? 1.8 : 2.6; } else continue; }
         const ng = g[n] + e; if (M[m] !== run || ng < g[m]) { M[m] = run; g[m] = ng; F[m] = n; push(ng + H(m), m); } } }
-    this.spent = (this.spent || 0) + spent; if (hit < 0) { if (up1 && wall || near === S) return null; hit = near; } const P = []; for (let n = hit; n >= 0; n = F[n]) { const hi = n >= NN, q = hi ? n - NN : n; P.push([this.x0 + q % N + .5, this.y0 + (q / N | 0) + .5, hi ? 1 : 0]); } P.reverse(); if (hit === E) P[P.length - 1] = [tx, ty, P[P.length - 1][2]];
+    this.routeCost = (this.routeCost || 0) + spent; if (hit < 0) { if (up1 && wall || near === S) return null; hit = near; } const P = []; for (let n = hit; n >= 0; n = F[n]) { const hi = n >= NN, q = hi ? n - NN : n; P.push([this.x0 + q % N + .5, this.y0 + (q / N | 0) + .5, hi ? 1 : 0]); } P.reverse(); if (hit === E) P[P.length - 1] = [tx, ty, P[P.length - 1][2]];
     /* walk straight where nothing is in the way */ const o = [P[0]]; let i = 0; while (i < P.length - 1) { let j = Math.min(P.length - 1, i + 24); while (j > i + 1 && !this.clear(P[i], P[j], side, P, i, j)) j--; o.push(P[j]); i = j; } o.shift(); return o;
   }
   /* two stretches of wall walk are one floor when they are near the same height, or a stair stands between them */
@@ -301,7 +301,8 @@ export class Realm {
   beside(x, y, m) { for (let i = 0; i < 60; i++) { const a = i * 2.4, d = .5 + Math.sqrt(i) * .34, X = x + Math.cos(a) * d, Y = y + Math.sin(a) * d, q = this.q(X, Y); if (q < 0 || this.map()[q] !== 0) continue; if (!this.men.some((o) => o !== m && o.hp > 0 && hyp((o.path ? o.gx : o.x) - X, (o.path ? o.gy : o.y) - Y) < .3)) return [X, Y]; } return null; }
   /* ---- orders ---- */
   go(m, x, y, up = 0, then = null) { m.gx = x; m.gy = y; m.gu = up; m.then = then; m.path = null; m.stale = 0; if (!m.asked) { m.asked = 1; this.waiting.push(m); } m.st = "move"; }
-  serve() { this.spent = 0; while (this.waiting.length && this.spent < 24000) { const m = this.waiting.shift(); m.asked = 0; if (m.hp <= 0) continue; m.path = this.route(m.x, m.y, m.gx, m.gy, m.side, m.up, m.gu); m.pi = 0; if (!m.path) { m.st = "stand"; m.px = m.x; m.py = m.y; if (!m.side) this.say("noway", { m }); } } }
+  // The routing budget is independent of the materials paid for a site.
+  serve() { this.routeCost = 0; while (this.waiting.length && this.routeCost < 24000) { const m = this.waiting.shift(); m.asked = 0; if (m.hp <= 0) continue; m.path = this.route(m.x, m.y, m.gx, m.gy, m.side, m.up, m.gu); m.pi = 0; if (!m.path) { m.st = "stand"; m.px = m.x; m.py = m.y; if (!m.side) this.say("noway", { m }); } } }
   /* places in rows for a group: horses to the sides, blades in front, bows behind, facing the way they go */
   /* where each of them stands. form: block, line, wedge or ring, facing dir (radians, x to y); along: a line he drew, [[x, y], [x, y]]. Blades in front, bows behind or inside. Nobody crosses the whole group to get to his place: in each row they keep their order from left to right. */
   ranks(ms, x, y, dir, form = "block", along = null) {
