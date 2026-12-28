@@ -100,6 +100,17 @@ export function installInspection(C, repositionNotice=()=>{}) {
     if(back)links.unshift(button(backText,back));
     show(goodsName(g),"Town stores",m=>goodArtUrlFor(g,m),[notes[g],WARE[g]?.from,WARE[g]?.to].filter(Boolean).join(" "),stockFacts(R,g),links);
   };
+  C.inspectHeap=(heap)=>{
+    const entries=Object.entries(heap?.goods||{}).filter(([,n])=>n>0.01).sort((a,b)=>b[1]-a[1]);
+    if(!entries.length)return false;
+    const [top]=entries[0];
+    const rows=entries.map(([g,n])=>[goodsName(g)+" in this stack",number(n)]);
+    rows.push(["Total pieces",number(entries.reduce((a,[,n])=>a+n,0))]);
+    const links=entries.map(([g,n])=>button(goodsName(g)+" · "+number(n),()=>C.inspectGood(g,()=>C.inspectHeap(heap),"This stack")));
+    show(goodsName(top)+" stack","On the ground",m=>goodArtUrlFor(top,m),
+      [notes[top],WARE[top]?.from,WARE[top]?.to].filter(Boolean).join(" ")+" Haulers will carry this to the stores or a building site.",rows,links);
+    return true;
+  };
   C.allGoods=async()=>{
     const manifest=await loadDetailManifest();
     if(!manifest?.goods)return C.toast("The goods list didn't load. Reopen it to retry.");

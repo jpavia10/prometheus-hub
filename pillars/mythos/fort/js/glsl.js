@@ -48,7 +48,7 @@ uniform vec3 uMid; uniform mat4 projectionMatrix, viewMatrix; uniform float uSpi
 in vec3 position; in vec4 nrm; in vec2 uv; in vec4 col; in vec4 mtl; in vec4 iA; in vec4 iB;
 out vec3 vN, vW; out vec2 vUv; out vec4 vC; flat out vec3 vM; flat out float vSeed; out float vY, vWarm;
 void main(){ float st=mtl.y/255.; vec3 p=position; if(uSeg>.5){ float t=clamp(p.z,0.,1.); p.z=p.z*iB.y; if(uSeg<1.5) p.z+=p.x*mix(iB.z,iB.w,t); } else p*=iB.w; p.y+=st*iB.x; vec3 n=nrm.xyz; float cloth=nrm.w;
-  if(uSpin>.5){ float a=uSpin>3.5?-uClock.y:uSpin>2.5?-uClock.x:uTime*uSpeed+iB.y*6.28; float c=cos(a), s=sin(a); if(uSpin<1.5||uSpin>2.5){ p.xy=mat2(c,s,-s,c)*p.xy; n.xy=mat2(c,s,-s,c)*n.xy; } else { p.xz=mat2(c,s,-s,c)*p.xz; n.xz=mat2(c,s,-s,c)*n.xz; float b=a*.37; c=cos(b); s=sin(b); p.xy=mat2(c,s,-s,c)*p.xy; n.xy=mat2(c,s,-s,c)*n.xy; } }
+  if(uSpin>.5){ float a=uSpin>4.5?iB.z:uSpin>3.5?-uClock.y:uSpin>2.5?-uClock.x:uTime*uSpeed+iB.y*6.28; float c=cos(a), s=sin(a); if(uSpin<1.5||uSpin>2.5){ p.xy=mat2(c,s,-s,c)*p.xy; n.xy=mat2(c,s,-s,c)*n.xy; } else { p.xz=mat2(c,s,-s,c)*p.xz; n.xz=mat2(c,s,-s,c)*n.xz; float b=a*.37; c=cos(b); s=sin(b); p.xy=mat2(c,s,-s,c)*p.xy; n.xy=mat2(c,s,-s,c)*n.xy; } }
   float cy=cos(iA.w), sy=sin(iA.w); mat3 R=mat3(cy,0.,-sy, 0.,1.,0., sy,0.,cy); vec3 r=R*p, w=r+iA.xyz; n=R*n; /* where it hangs when there is no wind. Its shadow is cast from there and falls there: the map of shadows is older than this frame, and cloth that has moved since would lie in its own (a dark patch on the market's awnings, 24 Dec 2026) */ vW=w;
 #ifndef CAST
   if(cloth>.01){ float f=sin(uTime*3.1+w.x*7.+w.z*5.+iB.y*9.)*cloth*(.6+uWind); vec3 fly=vec3(uRight.x,.25,uRight.z)*f*.045; w+=fly; r+=fly; n+=vec3(uRight.x,0.,uRight.z)*f*.5; }

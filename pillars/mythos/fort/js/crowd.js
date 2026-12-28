@@ -41,7 +41,33 @@ export class Crowd {
   constructor(S, L) { this.S = S; this.L = L; this.spots = []; this.seen = null; }
   /* Nobody in Joseph's town is an extra: every figure is one of his people (villagers.js). A part to play goes to the one it suits best, and he keeps it until
      the town changes. likes: who it suits, best first. Nobody left for it, and it isn't played: null. Not his town: undefined */
-  part(role, ...likes) { const V = this.realm && this.realm.people; if (!V) return undefined; if (this.cast === undefined || this.castOf !== V.stamp) { const old = this.cast; this.castOf = V.stamp; this.cast = new Map(); this.free = new Set(V.L.filter((p) => p.m <= 0 && V.age(p) >= 4)); if (old) for (const [r, p] of old) if (p && this.free.has(p)) { this.cast.set(r, p); this.free.delete(p); this.kept = true; } } let p = this.cast.get(role); if (p) return p; for (const f of likes) for (const q of this.free) if (f(q)) { this.free.delete(q); this.cast.set(role, q); return q; } return null; }
+  part(role, ...likes) {
+    const V=this.realm && this.realm.people;
+    if(!V)return undefined;
+    if(this.cast===undefined || this.castOf!==V.stamp){
+      const old=this.cast, jobs=this.castJobs;
+      this.castOf=V.stamp;
+      this.cast=new Map();
+      this.free=new Set(V.L.filter(p=>p.m<=0 && V.age(p)>=4));
+      // A villager is the same object after a job change. An old part must
+      // not keep the woodcutter from appearing at the mill after a transfer.
+      this.castJobs=new Map();
+      for(const p of this.free)this.castJobs.set(p,p.w);
+      if(old)for(const [r,p] of old){
+        if(!this.free.has(p) || jobs?.get(p)!==p.w)continue;
+        this.cast.set(r,p);
+        this.free.delete(p);
+        this.kept=true;
+      }
+    }
+    if(this.cast.has(role))return this.cast.get(role);
+    for(const f of likes)for(const p of this.free)if(f(p)){
+      this.free.delete(p);
+      this.cast.set(role,p);
+      return p;
+    }
+    return null;
+  }
   owner(x, y) { const p = plotOf(this.L.plots, x, y); return p ? p.owner : "joseph"; }
   /* who works where, over what is on the screen: only when the view has moved */
   /* what colour somebody wears: rare cloth, dyed cloth or homespun */

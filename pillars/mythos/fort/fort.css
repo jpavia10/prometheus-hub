@@ -163,7 +163,7 @@ body:is([data-mode=army],[data-mode=build]) :is(#sky,#sound,#fit){display:none}
 /* tribute on the road (journeys.js) */
 .row.van{align-items:flex-start;padding:10px 0}.row.van .dot{margin-top:7px}.row.van .bill{margin-top:6px}.row.van:disabled{opacity:1;cursor:default}#card .load{justify-content:flex-start}#sheet .row.van em{margin-top:3px;flex:none;white-space:nowrap}
 /* Show my town (show.js): everything but the picture steps aside */
-body:is([data-show],[data-stroll]) :is(#lordtag,#eye,#foe,#top,#side,#dock,#tray,#card,#toast,#labels,#signs,#storm,#alarm,#when,#stores,#store-pop,#goal,#works,#mapwrap,#grips,#spin,#army){visibility:hidden!important}
+body:is([data-show],[data-stroll],[data-wood]) :is(#lordtag,#eye,#foe,#top,#side,#dock,#tray,#card,#toast,#labels,#signs,#storm,#alarm,#when,#stores,#store-pop,#goal,#works,#mapwrap,#grips,#spin,#army){visibility:hidden!important}
 #film{position:fixed;inset:0;z-index:40;border:0;padding:0;background:none;cursor:pointer;color:#f6efdf;display:block;width:100%;text-align:center;-webkit-tap-highlight-color:transparent}
 #film i{position:absolute;left:0;right:0;pointer-events:none}#film .bar{top:0;height:7vh;background:#000}#film .bar.low{top:auto;bottom:0}#film .dark{inset:0;background:#000;opacity:0;transition:opacity .42s}#film.dim .dark{opacity:1}#film.cut:not(.dim) .dark{animation:film-in .9s ease-out both}@keyframes film-in{from{opacity:1}to{opacity:0}}
 #film b,#film span{position:absolute;left:6vw;right:6vw;opacity:0;text-shadow:0 2px 26px #000c,0 1px 3px #000}#film.on b,#film.on span{animation:film-say 7s ease both .7s}@keyframes film-say{0%{opacity:0;transform:translateY(8px)}18%,72%{opacity:1;transform:none}100%{opacity:0}}
@@ -420,3 +420,46 @@ button.bin-row {width:100%;text-align:left}
 #card .dp-art-wrap[role=button]::after {z-index:2}
 #militia-art {width:100%;margin-top:10px;color:var(--brass)}
 #militia-art:hover {color:var(--ink)}
+
+
+/* Watch the timber yard. The live map canvas stays in place beneath the dialog. */
+#card .watch-work {display:flex;gap:10px;align-items:center;justify-content:center;width:100%;margin:12px 0 5px;
+ color:var(--paper);background:#46321d;border:1px solid #b48b4a;border-radius:9px;font-weight:550}
+#card .watch-work:before{content:"";border:6px solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--brass)}
+body[data-wood] :is(#way,#pills,#warn,#news,#works,#foe,#speed){visibility:hidden!important}
+#wood-watch::backdrop{background:transparent}
+#wood-watch {position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;
+ color:var(--paper);background:linear-gradient(180deg,#171008ab,transparent 21%,transparent 72%,#110c0590);
+ touch-action:manipulation;overflow:hidden}
+#wood-watch[open]{display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+ padding:calc(14px + var(--safe-t)) calc(14px + var(--safe-r)) calc(17px + var(--safe-b)) calc(14px + var(--safe-l))}
+#wood-watch header,#wood-watch section,#wood-watch .wt-tabs{display:flex;align-items:center;gap:7px}
+#wood-watch header{width:100%;background:none;position:static;justify-content:flex-end;padding:0;border:0}
+#wood-watch .wt-heading{margin-right:auto;text-shadow:0 2px 6px #140c05,0 1px 12px #140c05}
+#wood-watch small{display:block;text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:600;color:#ffda92}
+#wood-watch strong{display:block;font:400 clamp(25px,4.8vw,43px)/1.08 var(--name)}
+#wood-watch button{border-radius:10px;padding:0 14px;background:#1f1812ed;color:var(--paper);font:500 14px Outfit,sans-serif;
+ border:1px solid #f5e4bd4a;min-height:44px;min-width:44px;cursor:pointer;white-space:nowrap}
+#wood-watch button:focus-visible,#wood-watch button:hover{outline:2px solid var(--brass);outline-offset:2px}
+#wood-watch section{max-width:100%;justify-content:space-between;gap:24px;padding:9px 10px 9px 17px;
+ border:1px solid #f6c97965;background:#20170ff5;box-shadow:0 6px 32px #140b0470;border-radius:16px}
+#wood-watch .wt-tabs button{flex:1 1 auto;background:#3c2e20;border-color:transparent}
+#wood-watch button[aria-pressed=true]{background:#ecbd66;color:#241706}
+#wood-watch .wt-readout{font-variant-numeric:tabular-nums}
+#wood-watch .wt-readout b{font-size:16px;font-weight:550}
+#wood-watch .wt-readout span{display:block;color:#d6c9ae;font-size:13px;margin-top:3px;white-space:pre-wrap}
+@media(max-width:700px){
+ #wood-watch section{width:min(440px,100%);flex-direction:column;gap:10px;text-align:center;padding:12px 8px 8px}
+ #wood-watch .wt-tabs{width:100%;gap:4px}
+ #wood-watch button{padding:0 10px;font-size:13px}
+ #wood-watch .wt-tabs button{padding:0 5px}
+ #wood-watch small{font-size:10px;letter-spacing:.08em}
+}
+@media(max-height:490px){
+ #wood-watch section{flex-direction:row;padding:6px 7px 6px 12px;gap:10px;width:auto}
+ #wood-watch .wt-readout{min-width:165px;text-align:left}
+ #wood-watch .wt-tabs{width:auto;gap:4px}
+ #wood-watch .wt-tabs button{padding:0 8px;font-size:13px}
+ #wood-watch strong{font-size:24px}
+ #wood-watch .wt-readout span{font-size:12px;white-space:normal}
+}

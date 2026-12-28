@@ -1802,7 +1802,31 @@ with sync_playwright() as p:
           R.job(R.blocks().get(id), 'move', { to: { ...b, x: x + 1 } }); o.push(F.W.towns.joseph.find((v) => v.id === id).x === x, R.promised(x + 1, y)); for (let k = 0; k < 40 && Object.keys(R.works).length; k++) go(8); o.push(F.W.towns.joseph.find((v) => v.id === id).x === x + 1, Object.keys(R.works).length); if (Object.keys(R.works).length) o.push(JSON.stringify(R.works));
           F.mine.commit({ del: [id, ...walls.map((w) => w.id)] }); H.heaps = []; H.hands = []; F.lay([]); R.instant = true; return o; }""", [fx + 30, fy + 26])
         # 2026-12-22 (Joseph: "I want the troops to be able to be controlled individually or group them together"): a barracks trains, a tap picks a man, a tap sends him, a group holds
-        pf.evaluate("([x, y]) => { const F = window.__fort; F.placeAt('barracks', x, y); }", [fx - 8, fy + 8]); pf.tap("#card .act.go"); pf.tap("#dock [data-m=look]"); pf.evaluate("([x, y]) => { window.__fort.goTo(x, y, 40); window.__fort.draw(9); }", [fx - 8, fy + 8]); q = at(fx - 8, fy + 8); pf.touchscreen.tap(q[0], q[1])
+        def tap_barracks(x, y, control):
+            # The centre tile may have a resident or a newly trained soldier in front.
+            # Look gives those hits priority. Tap visible masonry in the same footprint.
+            point = pf.evaluate("""async ([x,y]) => {
+              const {tilesOf} = await import('./js/pieces.js'), F = window.__fort;
+              const b = F.W.towns.joseph.find(b => b.type === 'barracks' && b.x === x && b.y === y);
+              if (!b) throw Error('No barracks at ' + x + ',' + y);
+              return tilesOf(b).map(([i,j]) => F.tileScreen(i,j)).find(p =>
+                document.elementFromPoint(p[0],p[1])?.tagName === 'CANVAS' &&
+                !F.C.folk.under(p) && !F.C.under(p,0));
+            }""", [x, y])
+            if not point: raise AssertionError("No exposed tile on the barracks")
+            pf.touchscreen.tap(*point[:2])
+            pf.locator(control).first.wait_for(state="visible")
+
+        # The crew fixture leaves the camera across town. Bring the intended plot
+        # back on screen and allow the software renderer to settle before tapping.
+        pf.evaluate("""([x,y]) => {
+          const F = window.__fort;
+          F.goTo(x,y,40); F.draw(9); F.placeAt('barracks',x,y); F.draw(.1);
+        }""", [fx - 8, fy + 8])
+        pf.locator("#card .act.go").tap(timeout=75000)
+        pf.tap("#dock [data-m=look]")
+        pf.evaluate("() => window.__fort.draw(9)")
+        tap_barracks(fx - 8, fy + 8, "#card [data-k=axe] small")
         # 2026-12-23 (Joseph: "Troops don't really like have any clear stats", "it should unlock new troops"): the card names each soldier with his numbers, and what the next level brings
         ft["levels"] = pf.evaluate("() => [document.querySelectorAll('#card .stats > div').length, document.querySelector('#card [data-k=axe] small').textContent, [...document.querySelectorAll('#card .facts > div')].pop().textContent].join('|')") == "6|Level 2|New soldierAxeman"
         for u in ("sword", "spear", "sword"): pf.tap(f"#card [data-k={u}]"); pf.tap(f"#card [data-u={u}]")
@@ -1822,7 +1846,7 @@ with sync_playwright() as p:
         sp.append(pf.evaluate("() => { const F = window.__fort, R = F.C.R, A = R.arts, l = R.mine().find((q) => q.u === 'lamp'), h = window.__hurt[0], m = R.mine().find((q) => q.u === 'mender'); m.mp = 0; l.mp = 40; Object.assign(h, { x: l.x + 4, y: l.y, hp: h.max * .3, path: null }); for (const q of window.__hurt.slice(1)) q.hp = q.max; A.t = 0; let ribs = 0; const x = l.x; for (let i = 0; i < 30; i++) { R.step(.1); F.S.time += .1; F.goTo(l.x + 2, l.y, 60); F.C.T.draw(R, .1); ribs = Math.max(ribs, F.C.T.glow.rib.n); } const r = [A.n > 1, ribs > 1, h.hp > h.max * .3 + 20, Math.abs(l.x - x) < .01]; for (const q of [l, m]) q.hp = 0; R.men = R.men.filter((q) => q !== l && q !== m); R.census(); F.C.pick(R.mine().map((q) => q.id)); return r; }")); ft["healers"] = sp
         pf.evaluate("() => { window.__fort.C.keep(); }")
         # 2026-12-22: a building of his can be moved, free: a tap on it, Move, a tap on another spot, set it down
-        spot = [fx - 8, fy + 13]; BAR = "() => { const b = window.__fort.W.towns.joseph.filter((b) => b.type === 'barracks'); return b.length === 1 && [b[0].x, b[0].y, b[0].level || 1]; }"; pf.tap("#dock [data-m=look]"); pf.evaluate("([x, y]) => { window.__fort.goTo(x, y, 34); window.__fort.draw(9); }", [fx - 8, fy + 10]); ft["bar0"] = pf.evaluate(BAR); q = at(fx - 8, fy + 8); pf.touchscreen.tap(q[0], q[1]); stock0 = pf.evaluate("() => JSON.stringify(window.__fort.C.R.res)"); pf.get_by_role("button", name="Move", exact=True).tap(); q = at(*spot); pf.touchscreen.tap(q[0], q[1]); pf.tap("#card .act.go"); ft["moved"] = pf.evaluate(BAR) == [*spot, ft["bar0"][2]] and pf.evaluate("() => JSON.stringify(window.__fort.C.R.res)") == stock0; ft["one_tile"] = pf.evaluate("() => Object.entries(window.__fort.W.towns).filter(([k]) => k !== 'joseph').flatMap(([, v]) => [...v]).filter((b) => !b.foot && ['keep','barracks','manor','workshop','tavern','lumber','healer','temple','cathedral','stable'].includes(b.type)).length")
+        spot = [fx - 8, fy + 13]; BAR = "() => { const b = window.__fort.W.towns.joseph.filter((b) => b.type === 'barracks'); return b.length === 1 && [b[0].x, b[0].y, b[0].level || 1]; }"; pf.tap("#dock [data-m=look]"); pf.evaluate("([x, y]) => { window.__fort.goTo(x, y, 34); window.__fort.draw(9); }", [fx - 8, fy + 10]); ft["bar0"] = pf.evaluate(BAR); tap_barracks(fx - 8, fy + 8, "#card .act"); stock0 = pf.evaluate("() => JSON.stringify(window.__fort.C.R.res)"); pf.get_by_role("button", name="Move", exact=True).tap(); q = at(*spot); pf.touchscreen.tap(q[0], q[1]); pf.tap("#card .act.go"); ft["moved"] = pf.evaluate(BAR) == [*spot, ft["bar0"][2]] and pf.evaluate("() => JSON.stringify(window.__fort.C.R.res)") == stock0; ft["one_tile"] = pf.evaluate("() => Object.entries(window.__fort.W.towns).filter(([k]) => k !== 'joseph').flatMap(([, v]) => [...v]).filter((b) => !b.foot && ['keep','barracks','manor','workshop','tavern','lumber','healer','temple','cathedral','stable'].includes(b.type)).length")
         # 2026-12-22: his people carry what they make: a lumber camp and a market, and someone is on the way with a log
         pf.evaluate("([x, y]) => { const F = window.__fort; F.C.R.free = true; for (const [t, i, j] of [['lumber', 6, 14], ['market', 12, 14], ['house', 4, 18]]) { F.placeAt(t, x + i, y + j); const c = document.querySelector('#card'); if (!c.hidden) c.querySelector('.act.go')?.click(); } F.C.R.free = false; F.setMode('look'); F.goTo(x + 8, y + 14, 34); Object.assign(F.C.T.town, { trips: null, town0: null }); F.draw(9); F.draw(.1); }", [fx, fy]); ft["errands"] = pf.evaluate("() => (window.__fort.C.T.town.trips || []).map((e) => e.load || 'visit').join()")
         built = pf.evaluate(MINE)

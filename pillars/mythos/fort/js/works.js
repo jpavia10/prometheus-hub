@@ -1,5 +1,6 @@
 /* The workshops where one thing is made into another, each on its own ground (Joseph, 23 Dec 2026: "Keep working on building all these buildings that we need to the standards that we've already set").
    Front to +z. What moves in them (the saw, the log on its trestles) is in trades.js. */
+import { millHouse } from "./millhouse.js";
 import { MAT as M, tone } from "./build.js"; import { BIG, wing, barrel, crate, sack, lamp, post, tree, bush, logs, cart, floor } from "./big.js";
 const PI = Math.PI, HP = PI / 2, WOOD = "#8a6442", DARKW = "#5b412b", STONE = "#b3a895", IRON = "#4c4744", h1 = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 /* boards laid up to dry, each layer on thin battens so that the air goes through. n layers, w wide, along x */
@@ -31,4 +32,5 @@ export const WORKS = {
     barrel(B, .24, -.62, 0, .07, .16); if (l > 3) barrel(B, .26, -.80, 0, .06, .14); B.mid(() => { /* a barrow */ B.at(-.72, 0, .30, .5, () => { B.box(0, .07, 0, .15, .07, .20, { m: M.PLANK, c: WOOD, taper: -.015 }); B.at(0, .05, .17, HP, () => B.ring(0, 0, 0, .045, .010, 10, { m: M.PLANK, c: DARKW, up: 1 })); for (const s of [-1, 1]) B.bar([s * .05, .08, .15], [s * .07, .12, -.26], .014, { m: M.PLANK, c: "#7a5a3c" }); }); for (const [x, a] of [[-.86, .1], [-.90, -.06]]) B.bar([x, 0, -.02], [x + a * .3, .32, -.08], .011, { m: M.PLANK, c: WOOD }); }); if (l > 2) tree(B, -.80, .72, .5, .75); B.light(-.2, .3, .1, 1.8, .5); lamp(B, .10, -.02, .18);
   },
 };
+BIG.sawmillyard = (B, l) => millHouse(B, l, PITS(l), pit);
 for (const n in WORKS) BIG[n] = WORKS[n]; void tone; void crate; void sack; void bush;
