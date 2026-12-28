@@ -17,3 +17,39 @@ test("it stops when there are beams and planks enough, and leaves the builders s
 test("while he is away the trees that made his timber are down, and foresters have been round", () => { const { R, F, W } = town([B("lumber", X, Y), B("warehouse", X - 8, Y), B("forester", X, Y - 6), ...HOMES]); run(R, 2); F.away(120, 1200); const n = W.cut.size; assert.ok(n > 10 && n < 60, String(n)); assert.ok([...W.cut.values()].some((c) => c.p)); });
 test("a saved town keeps what lies in trays and yards", () => { const { R, T } = town([B("sawmill", X, Y), B("warehouse", X - 6, Y), ...HOMES]); Object.assign(R.res, { logs: 700, beams: 0, planks: 0 }); run(R, 30); const s = R.save(), y = T.yards()[0]; assert.ok((y.tray.logs || 0) > 0 || y.run); let held = R.res.wood; const o = T.owed(); for (const k in o) held += o[k]; for (const q of R.yards.values()) for (const k of ["logs", "beams", "planks"]) held += q.goods[k] || 0; assert.ok(Math.abs(s.res.wood - held) < 1); assert.equal(typeof s.woods, "string"); });
 test("a trunk's timber follows its size", () => { assert.ok(logsOf({ k: "oak", s: 3 }) > logsOf({ k: "oak", s: 2 })); assert.equal(logsOf({ k: "shrub", s: 2 }), 0); });
+
+test("Pausing a sawmill keeps its paid batch on the carriage and resumes just once", () => {
+  const mill=B("sawmill",X,Y,5), {R,T}=town([mill,...HOMES]);
+  const y=R.yards.get(mill.id);
+  Object.assign(R.res,{logs:600,beams:0,planks:0});
+  y.tray.logs=40;
+  T.look=1000;
+  T.step(.2);
+  const paid=y.run;
+  assert.ok(paid && paid.t>0);
+  const before=paid.t, count=T.owed().logs;
+  assert.equal(count,40);
+  R.stopped[mill.id]=1;
+  R.census(); T.step(5);
+  assert.equal(T.owed().logs,count);
+  assert.equal(R.yards.get(mill.id).run,paid);
+  assert.equal(paid.t,before);
+  delete R.stopped[mill.id];
+  R.census();
+  T.step(30);
+  assert.deepEqual(R.yards.get(mill.id).goods,paid.out);
+  assert.equal(T.made,1);
+  assert.equal(T.owed().logs||0,0);
+});
+
+test("Removing a mill during a cut returns the tray and unprocessed input once",()=>{
+  const mill=B("sawmill",X,Y), {R,T,list}=town([mill,...HOMES]);
+  const y=R.yards.get(mill.id);
+  Object.assign(R.res,{logs:600,beams:0,planks:0});
+  y.tray.logs=51;
+  T.look=1000; T.step(.2);
+  assert.equal(y.tray.logs,11);
+  list.shift();R.census();R.census();
+  assert.equal(R.res.logs,651);
+  assert.equal(R.yards.has(mill.id),false);
+});
