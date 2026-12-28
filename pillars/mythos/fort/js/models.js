@@ -1,3 +1,4 @@
+import { quarryFace, quarryPreview } from "./quarrykit.js";
 /* What every piece looks like, at every level. Each model is a function (B, l): B is the kit in build.js, l the level 1..5.
    A level changes what a building IS (material, wings, roof, ornament), never only its height.
    Fronts face +z. Keep roofs inside about 0.96 of a tile so neighbours never touch. */
@@ -25,6 +26,7 @@ function hall(B, l, o) {
 }
 
 export const MODELS = {
+  quarryFace, quarryPreview,
   /* what is only for show */ ...DECOR,
   /* ---------- housing ---------- */
   house(B, l) {

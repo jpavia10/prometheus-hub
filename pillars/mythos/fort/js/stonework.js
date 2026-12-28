@@ -2,7 +2,7 @@
    how much stone was credited. Its receipts, not time or remaining stock,
    drive these temporary poses. Loading a town starts the machinery at rest. */
 export const quarryKey = b => 'quarry|'+(b.x>>2)+'|'+(b.y>>2);
-export const QUARRY_NAMES = ['Splitting floor','Gantry quarry','Slewing crane'];
+export const QUARRY_NAMES = ['Splitting floor','Travelling gantry','Slewing crane'];
 export const quarryGrade = b => b.level>=5?3:b.level>=3?2:1;
 // The chips and lifted block represent a larger cut at a better yard.
 export const lotSize = b => quarryGrade(b)+1;

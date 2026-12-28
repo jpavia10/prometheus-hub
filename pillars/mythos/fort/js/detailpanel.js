@@ -412,7 +412,8 @@ export function renderDetailSections(el, data, { skipStorage = false, skipProduc
     pills.push(el("span", { class: "dp-pill" }, `${data.floors} floors`));
   }
   if (data.workers) {
-    const wText = data.isCatalog
+    const wText = data.type === "quarry" && data.workers.required === .5
+      ? "1 worker per 2 tiles" : data.isCatalog
       ? `${data.workers.required} ${data.workers.required === 1 ? "worker" : "workers"}`
       : `Workers ${data.workers.assigned}/${data.workers.required}`;
     pills.push(el("span", { class: "dp-pill" }, wText));

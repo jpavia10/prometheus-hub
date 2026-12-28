@@ -1,3 +1,4 @@
+import { quarryOrigin, quarryKey, quarryPose, quarryGrade, QUARRY_NAMES } from "./stonework.js";
 /* Camera-only view of the actual plot. Never step the realm, move a worker,
    or fabricate a job for the sake of the close-up. */
 import { timberOrigin } from "./milldrive.js";
@@ -14,6 +15,13 @@ const counts = x => Math.max(0,Math.floor(x||0)).toLocaleString("en-US");
 export function watchLabel(R,b,g){
   const y=R.yards?.get(b.id), paused=R.stopped?.[b.id], run=y?.run;
   const closed=paused?"Production paused":R.fires?.shut(b.id)?"Closed by fire":"";
+  if(b.type==="quarry"){
+    const q=R.quarries?.get(b.id), yard=R.yards?.get(quarryKey(b));
+    const doing=closed||R.quarryWait(q);
+    const stage=doing||quarryPose(quarryGrade(b),q.turn).stage;
+    const rate=doing?0:q.rate;
+    return [stage,rate.toFixed(1)+" stone/min here   ·   "+counts(yard?.goods.stone)+" awaiting pickup in yard"];
+  }
   if(b.type==="sawmill"){
     const n=RECIPE.sawmill.need.logs;
     const idle=!y || R.trades.pace(y)<=0 ? "Waiting for workers" : "";
@@ -30,15 +38,15 @@ export function watchLabel(R,b,g){
 }
 
 export function watchTimber({R,S,b,el,wake,done,testDraw,perch}){
-  const mill=b.type==="sawmill", [level]=rank(b.type,b.level||1);
-  const titles=mill?["Saw pit","Twin saw pits","Frame saw"]:["Woodcutters’ camp","Timber yard","Hoist yard"];
-  const origin=timberOrigin(b,S.land);
+  const quarry=b.type==="quarry", mill=b.type==="sawmill", [level]=rank(b.type,b.level||1);
+  const titles=quarry?QUARRY_NAMES:mill?["Saw pit","Twin saw pits","Frame saw"]:["Woodcutters’ camp","Timber yard","Hoist yard"];
+  const origin=quarry?quarryOrigin(b,S.land):timberOrigin(b,S.land);
   const cam=S.cam, previous={x:cam.x,y:cam.y,z:cam.z,yaw:cam.yaw};
   const button=(name,fn)=>el("button",{type:"button",onclick:fn},name);
   const status=el("b"),stock=el("span");
   const exit=button("Back to map",()=>view.close());
   const tabs=el("div",{class:"wt-tabs",role:"group","aria-label":"View"});
-  const title=el("div",{class:"wt-heading"},el("small",{},(mill?"Sawmill":"Lumber camp")+"   ·   Level "+level),
+  const title=el("div",{class:"wt-heading"},el("small",{},(quarry?"Quarry":mill?"Sawmill":"Lumber camp")+"   ·   Level "+level),
     el("strong",{},titles[level-1]));
   const view=el("dialog",{id:"wood-watch","aria-label":"Watch work"},
     el("header",{},title,exit),
@@ -51,8 +59,9 @@ export function watchTimber({R,S,b,el,wake,done,testDraw,perch}){
     for(const [k,tab] of [...tabs.children].entries())tab.setAttribute("aria-pressed",String(k===i));
     frame(0,true);testDraw?.();wake(500);
   }
-  tabs.append(button(mill?"Mill":"Yard",()=>select(0)));
-  if(mill)tabs.append(button("Saw",()=>select(1)));
+  tabs.append(button(quarry?"Site":mill?"Mill":"Yard",()=>select(0)));
+  if(quarry)tabs.append(button(level===1?"Skids":"Hoist",()=>select(1)));
+  else if(mill)tabs.append(button("Saw",()=>select(1)));
   else {
     // An unstaffed or just-built camp can have no gang until the next tick.
     const n=GANGS(b.level||1);
@@ -63,7 +72,7 @@ export function watchTimber({R,S,b,el,wake,done,testDraw,perch}){
   function frame(dt,force=false){
     if(!view.open)return;
     if(!R.blocks().has(b.id)){view.close();return}
-    const team=mill?[]:crews(), g=team[focus-1]||team.find(a=>a.st!=="rest")||team[0];
+    const team=mill||quarry?[]:crews(), g=team[focus-1]||team.find(a=>a.st!=="rest")||team[0];
     const follow=!mill && focus>0 && g && g.st!=="stack" && g.st!=="rest";
     // Look back from the camp side so the trunk does not mask the cutters.
     // A single bearing per trip keeps the camera steady around bends.
@@ -74,7 +83,13 @@ export function watchTimber({R,S,b,el,wake,done,testDraw,perch}){
     const high=level===3&&mill;
     let x=origin.x,z=origin.z;
     let wide=3.85,tall=high?3.12:2.59, lift=high?.58:.38;
-    if(follow){
+    if(quarry){
+      const close=focus===1;
+      wide=close?1.24:2.32;
+      tall=(level===3?1.53:level===2?1.26:.91)*(close?1:1.5);
+      lift=(level===3?.312:level===2?.226:.09)-(close?.012:0);
+      if(close)z+=.048;
+    }else if(follow){
       const byTree=g.tree&&["chop","fall","trim","split","hitch"].includes(g.st);
       x=byTree?g.tree.x:g.x;
       z=byTree?g.tree.y:g.y;
