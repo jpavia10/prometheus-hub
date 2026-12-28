@@ -112,3 +112,23 @@ test('Two crew members work one camp bench only while it has timber and staff',(
   assert.equal(actors(),2); R.work=0;assert.equal(actors(),0);R.work=1;
   y.goods.logs=0;assert.equal(actors(),0); y.goods.logs=40;c.part=()=>null;assert.equal(actors(),0);
 });
+
+import { Crowd } from '../../pillars/mythos/fort/js/crowd.js';
+
+test('the same villagers can take the handles after leaving the logging gang', () => {
+  const town=new Crowd(), people=[{w:'camp',m:0},{w:'camp',m:0},{w:'farm',m:0}];
+  const V={stamp:1,L:people,age:()=>30};
+  town.realm={people:V};
+  const hire=(key,work)=>town.part(key,p=>p.w===work);
+  const farmer=hire('farm-field','farm');
+  const a=hire('camp:0/0','camp'), b=hire('camp:0/1','camp');
+  assert.ok(a && b && a!==b);
+  a.w=b.w='mill';
+  V.stamp++;
+  assert.equal(hire('mill/saw00','mill'),a);
+  assert.equal(hire('mill/saw01','mill'),b);
+  assert.equal(hire('camp:0/0','camp'),null);
+  assert.equal(hire('farm-field','farm'),farmer);
+  assert.equal(hire('mill/saw10','mill'),null);
+  assert.equal(new Set(town.cast.values()).size,town.cast.size);
+});

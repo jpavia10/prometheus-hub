@@ -26,7 +26,9 @@ def verify(root, base):
     files += [FORT / f for f in ("index.html", "fort.css", "art/detail-art-manifest.json")]
     files += sorted(FORT / "js" / f.name for f in (root / FORT / "js").glob("*.js")
                     if f.stem in {"main", "army", "inspect", "haul", "detailpanel", "store", "stockyard",
-                                  "stores", "menu", "realm", "warn", "anew", "bazaar", "trades"})
+                                  "stores", "menu", "realm", "warn", "anew", "bazaar", "trades",
+                                  "crowd", "estate", "fellers", "glsl", "milldrive", "millhouse", "milliron",
+                                  "scene", "sites", "woodlanding", "woodwatch", "woodyard", "works"})
     art = sorted(FORT / "art/detail" / f.name for f in (root / FORT / "art/detail").glob("*.svg"))
     if len(art) != 512:
         raise ValueError(f"Expected a checkout with 512 illustrations, found {len(art)}")
