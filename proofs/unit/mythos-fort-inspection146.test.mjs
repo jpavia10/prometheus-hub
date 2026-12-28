@@ -1,3 +1,4 @@
+import { Trades } from "../../pillars/mythos/fort/js/trades.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -242,4 +243,20 @@ test("Fort 146 · home deliveries alternate with ordinary supply runs and never 
   assert.deepEqual(order(), ["urgent", "site", "basket"]);
   h.homeTurn = true;
   assert.deepEqual(order(), ["urgent", "basket", "site"]);
+});
+
+test("Fort 146 · workshop state distinguishes products, blocked doors and the next pickup", () => {
+  for (const [type, action, product] of [["sty", "Fattening pigs", "ham"], ["coop", "Laying eggs", "eggs"]]) {
+    const b = { id: "stall", type };
+    const y = { b, tray: {}, goods: { food: 4 }, run: { out: { food: 4 } } };
+    const trades = new Trades({ yards: new Map([[b.id, y]]) });
+    assert.ok(trades.say(b).includes(action));
+    assert.doesNotMatch(trades.say(b), /bread/);
+    y.run = null;
+    assert.ok(trades.say(b).includes("Waiting for pickup · 4 " + product));
+    y.why = "full";
+    assert.match(trades.say(b), /no more room/);
+    y.why = "still";
+    assert.match(trades.say(b), /Waiting for workers/);
+  }
 });
