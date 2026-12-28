@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort146-playtest-20261228-0043",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52195737147",
+   "before": {
+    "ref": "main",
+    "commit": "ba5845cbd32502c07e6772ab04d9ef33acedd876"
+   },
+   "after": {
+    "ref": "astra/fort146-playtest",
+    "commit": "8ebb0cbe3df3335590c3b424ee026999ce61e297"
+   },
+   "taken": "2026-12-28T00:47:16Z"
+  },
+  {
    "label": "astra-fort146-playtest-20261228-0031",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52194599684",
