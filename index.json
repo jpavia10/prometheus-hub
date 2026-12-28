@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort147-timber-20261228-0558",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52235096740",
+   "before": {
+    "ref": "main",
+    "commit": "6a25a7ef3684b0896e11eec634707e91d9afeded"
+   },
+   "after": {
+    "ref": "astra/fort147-timber",
+    "commit": "66bf1eadbf9b7ba897adc5cb457a863281d382b3"
+   },
+   "taken": "2026-12-28T06:02:21Z"
+  },
+  {
    "label": "astra-fort147-timber-20261228-0550",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52234036371",
