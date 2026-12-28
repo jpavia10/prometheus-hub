@@ -53,7 +53,7 @@ export class Haul {
   drop(id, w, b) { if (!w.need) return; for (const h of this.hands) { if (h.st === "go" || h.st === "load") { if (h.drops && h.drops.length) { const idx = h.drops.findIndex((d) => d.id === id); if (idx >= 0) { h.drops.splice(idx, 1); if (!h.drops.length) this.rest(h); else { h.w = h.drops[0].id; h.load = this.combineDrops(h.drops); } } } else if (h.w === id) this.rest(h); } } const back = this.left(id, w); if (!this.R.free) for (const g in back) this.R.res[g] += back[g]; const y = this.yard(id, w, b); this.heap(y[0], y[1], this.lies(w)); const u = used(w.need, w.t / w.T,w), rest = {}; for (const g in w.got) { const n = Math.min(w.got[g], u[g] || 0); if (n > .01) rest[g] = n; } this.heap(y[0], y[1], rest); for (const h of this.hands) { if (h.drops && h.drops.length && (h.st === "carry" || h.st === "drop")) { const idx = h.drops.findIndex((d) => d.id === id); if (idx >= 0) { const wasFirst = idx === 0; h.drops.splice(idx, 1); if (!h.drops.length) this.home(h); else if (wasFirst) { const nx = h.drops[0]; h.w = nx.id; this.go(h, "carry", nx.yard[0], nx.yard[1]); } } } else if (h.w === id) this.home(h); } }
 
   /* ---- the carriers ---- */
-  rest(h) { h.st = "idle"; h.why = null; h.yard = null; h.w = null; h.drops = null; h.from = null; h.load = null; h.path = null; h.t = 0; }
+  rest(h) { if (h.cart) h.of = null; h.st = "idle"; h.why = null; h.yard = null; h.w = null; h.drops = null; h.from = null; h.load = null; h.path = null; h.t = 0; }
   go(h, st, x, y) { h.st = st; h.path = this.way([h.x, h.y], [x, y]); h.s = 0; h.t = 0; }
   home(h) { const g = Object.keys(h.load || {})[0]; if (!g) return this.rest(h); const d = this.depot(g, h.x, h.y); h.w = null; h.drops = null; h.from = null; h.store = d[2]; this.go(h, "back", d[0], d[1]); }
   /* he is given something to fetch: first what the first job in line needs, in the order it is used; then whatever lies about */
@@ -107,12 +107,53 @@ export class Haul {
     cap = h.cart ? CART : MAN; for (const p of this.heaps) { const left = { ...p.goods }; for (const q of this.hands) if (q.heap === p.id && !q.of && q.load && q.st !== "back") for (const g in q.load) left[g] -= q.load[g]; const cartJob = needsCart(left), g = USE.find((k) => left[k] > .01 && (h.cart || byHand(k, left[k]))); if (!g || h.cart && !cartJob && sum(left) < MAN * 2) continue; const load = {}; let room = h.cart ? cap : Math.min(cap, handCap(g)); for (const k of USE) { if (!(left[k] > .01) || room <= 0) continue; if (!h.cart && !byHand(k, left[k])) continue; const n = Math.min(room, left[k]); load[k] = n; room -= n; if (!h.cart) break; } if (!sum(load)) continue; h.heap = p.id; h.load = load; this.go(h, "take", p.x, p.y); return true; } return false;
   }
   /* the people of a workplace bring what they made to the nearest store, by themselves: one of them, and more when it piles up */
-  staff() { const Y = this.R.yards; if (!Y || this.R.instant) return; for (const y of Y.values()) { const n = sum(y.goods), want = n < MAN && !(n > 4 && (y.old || 0) > 40) ? 0 : Math.min(4, 1 + Math.floor(n / 90)); y.old = n < 4 ? 0 : (y.old || 0) + .42; let on = 0; for (const h of this.hands) if (h.of === y.k && h.st !== "idle") { on++; if (["take", "lift"].includes(h.st) && on > want) break; } if (on >= want) continue; let h = this.hands.find((q) => q.of === y.k && q.st === "idle"); if (!h) this.hands.push(h = { id: ++this.n, cart: false, of: y.k, x: y.x, y: y.y, a: 0, st: "idle", w: null, load: null, t: 0, s: 0, walked: 0 }); const left = { ...y.goods }; for (const q of this.hands) if (q.yard === y.k && q.load) for (const g in q.load) left[g] = (left[g] || 0) - q.load[g]; const g = USE.find((k) => left[k] >= Math.min(MAN, 4)); if (!g) continue; h.load = { [g]: Math.min(BACK, left[g]) }; h.yard = y.k; y.old = 0; this.go(h, "take", y.x, y.y); } }
+  staff(overdue = false) {
+    const Y = this.R.yards;
+    if (!Y || this.R.instant) return;
+    // Let the longest-waiting workplace claim the next free cart. A modest
+    // surplus goes by hand. A single last piece must eventually move too.
+    for (const y of [...Y.values()].sort((a,b)=>(b.old||0)-(a.old||0))) {
+      if (overdue && y.old<30) continue;
+      const n = sum(y.goods);
+      if (!overdue) y.old = n < 1 ? 0 : (y.old || 0) + .4;
+      if (n < MAN && y.old < 12 && !(n >= 4 && y.old >= 6)) continue;
+      const left = { ...y.goods };
+      let on = 0;
+      for (const h of this.hands) {
+        if ((h.of === y.k || h.yard === y.k) && h.st !== "idle") on++;
+        if (h.yard === y.k && h.load) for (const g in h.load) left[g] = (left[g] || 0) - h.load[g];
+      }
+      if (on >= 4) continue;
+      const g = USE.find(k=>left[k]>=1 && handCap(k)>0) || USE.find(k=>left[k]>=1);
+      if (!g) continue;
+      const limit = handCap(g);
+      let h;
+      if (!limit || left[g] >= MAN) {
+        h = this.hands.find(q=>q.cart && !q.of && q.st==="idle");
+        if (!h && limit===0) {
+          this.crew();
+          h = this.hands.find(q=>q.cart && !q.of && q.st==="idle");
+          if (!h) continue;
+        }
+      }
+      if (!h) {
+        h = this.hands.find(q=>q.of===y.k && q.st==="idle");
+        if (!h) this.hands.push(h = {id:++this.n,cart:false,of:y.k,x:y.x,y:y.y,a:0,st:"idle",w:null,load:null,t:0,s:0,walked:0});
+      }
+      h.load = { [g]: Math.min(h.cart ? BACK : limit, left[g]) };
+      h.yard = h.of = y.k;
+      y.old = 0;
+      this.go(h,"take",y.x,y.y);
+      if (overdue) return;
+    }
+  }
   /* the jobs, the ones he wants first at the front, then as they were given */
   order() { const L = [...Object.entries(this.R.works), ...Object.entries(this.loads)]; return L.map((e, i) => [e, i]).sort((a, b) => (b[0][1].pri || (b[0][1].load ? .5 : 0)) - (a[0][1].pri || (a[0][1].load ? .5 : 0)) || a[1] - b[1]).map((e) => e[0]); }
-  crew() { for (const [cart, want] of [[false, this.porters()], [true, this.carts()]]) { let n = 0; for (const h of this.hands) if (h.cart === cart && !h.of) n++; const c = this.R.w.camp || this.R.centre() || [0, 0]; for (; n < want; n++) this.hands.push({ id: ++this.n, cart, x: c[0], y: c[1], a: 0, bx: c[0], by: c[1] - TOW, st: "idle", w: null, load: null, t: 99, s: 0, walked: 0 }); if (n > want) { const spare = this.hands.filter((h) => h.cart === cart && !h.of && h.st === "idle").slice(0, n - want); this.hands = this.hands.filter((h) => !spare.includes(h)); } } }
+  crew() { for (const [cart, want] of [[false, this.porters()], [true, this.carts()]]) { let n = 0; for (const h of this.hands) if (h.cart === cart && (!h.of || h.cart)) n++; const c = this.R.w.camp || this.R.centre() || [0, 0]; for (; n < want; n++) this.hands.push({ id: ++this.n, cart, x: c[0], y: c[1], a: 0, bx: c[0], by: c[1] - TOW, st: "idle", w: null, load: null, t: 99, s: 0, walked: 0 }); if (n > want) { const spare = this.hands.filter((h) => h.cart === cart && !h.of && h.st === "idle").slice(0, n - want); this.hands = this.hands.filter((h) => !spare.includes(h)); } } }
   step(dt) {
-    const R = this.R; this.look = (this.look || 0) - dt; if (this.look <= 0) { this.look = .32; if (Object.keys(R.works).length || Object.keys(this.loads).length || this.heaps.length || this.hands.some((h) => h.st !== "idle")) this.crew(); else if (this.hands.length && this.hands.every((h) => h.of || h.t > 6)) this.hands = this.hands.filter((h) => h.of); /* fort123: dispatch idle carts and porters in parallel instead of throttling to 1 per tick */ for (const cart of [true, false]) for (const h of this.hands) if (h.cart === cart && !h.of && h.st === "idle") this.pick(h); this.staff(); if (this.hands.some((h) => h.of && h.st === "idle" && h.t > 30)) this.hands = this.hands.filter((h) => !(h.of && h.st === "idle" && h.t > 30)); }
+    const R = this.R; this.look = (this.look || 0) - dt; if (this.look <= 0) { this.look = .32; if (Object.keys(R.works).length || Object.keys(this.loads).length || this.heaps.length || this.hands.some((h) => h.st !== "idle")) this.crew(); else if (this.hands.length && this.hands.every((h) => h.of || h.t > 6)) this.hands = this.hands.filter((h) => h.of); // Reserve one returning cart for a starved workplace before the next construction trip.
+      if (R.yards && [...R.yards.values()].some(y=>y.old>=30)) this.staff(true);
+      /* fort123: dispatch idle carts and porters in parallel instead of throttling to 1 per tick */ for (const cart of [true, false]) for (const h of this.hands) if (h.cart === cart && !h.of && h.st === "idle") this.pick(h); this.staff(); if (this.hands.some((h) => h.of && h.st === "idle" && h.t > 30)) this.hands = this.hands.filter((h) => !(h.of && h.st === "idle" && h.t > 30)); }
     for (const h of this.hands) { if (h.st === "idle") { h.t += dt; continue; } const w = h.w ? R.works[h.w] || this.loads[h.w] : null; if (h.w && !w) { if (h.drops && h.drops.length) { h.drops = h.drops.filter((d) => R.works[d.id] || this.loads[d.id]); if (h.drops.length) { const nx = h.drops[0]; h.w = nx.id; if (h.st === "carry" || h.st === "drop") this.go(h, "carry", nx.yard[0], nx.yard[1]); else h.load = this.combineDrops(h.drops); continue; } } h.st === "carry" || h.st === "drop" ? this.home(h) : this.rest(h); continue; }
       if (h.st === "load" || h.st === "drop" || h.st === "lift" || h.st === "put") { h.t -= dt; if (h.t > 0) continue; if (h.st === "load") { this.fillRoute(h); const y = this.yard(h.w, w, w.load ? w : R.about(h.w, w)); this.go(h, "carry", y[0], y[1]); } else if (h.st === "drop") { const d = h.drops && h.drops.length ? h.drops.shift() : { id: h.w, load: { ...h.load } }, delivered = d.load || {}; for (const g in delivered) { w.got[g] = (w.got[g] || 0) + delivered[g]; if (h.load && h.load[g] !== undefined) { h.load[g] -= delivered[g]; if (h.load[g] <= .01) delete h.load[g]; } } R.say("brought", { id: d.id, load: delivered, x: h.x, y: h.y }); let next = null; while (h.drops && h.drops.length) { const cand = h.drops[0]; if (R.works[cand.id] || this.loads[cand.id]) { next = cand; break; } h.drops.shift(); } if (next) { h.w = next.id; this.go(h, "carry", next.yard[0], next.yard[1]); } else if (h.load && sum(h.load) > .01) this.home(h); else this.rest(h); } else if (h.st === "lift") { const p = h.yard ? R.yards && R.yards.get(h.yard) : this.heaps.find((q) => q.id === h.heap); /* where it is from, for the account (account.js) */ h.why = h.yard ? p && p.b && "make:" + p.b.type : p && p.why; h.heap = null; h.yard = null; if (!p) { this.rest(h); continue; } for (const g in h.load) { const n = Math.min(h.load[g], p.goods[g] || 0); h.load[g] = n; p.goods[g] = (p.goods[g] || 0) - n; if (p.goods[g] < .01) delete p.goods[g]; if (n <= 0) delete h.load[g]; } h.kind = null; if (h.load.food) { const K = p.kinds; if (K) { const k = Object.keys(K).sort((a, b) => K[b] - K[a])[0]; if (k) { h.kind = k; for (let n = h.load.food; n > 0.001;) { const q = Object.keys(K).sort((a, b) => (b === k) - (a === k))[0]; if (!q) break; const t = Math.min(n, K[q]); K[q] -= t; n -= t; if (K[q] < .01) delete K[q]; } } } else h.kind = p.b && KIND[p.b.type] || null; } if (!p.make && !sum(p.goods)) this.heaps = this.heaps.filter((q) => q !== p); this.home(h); } else { const B = R.books, was = B && B.why; if (B) B.why = h.why || "back"; if (!R.free) for (const g in h.load) { const r = res(g), n = Math.max(0, Math.min(h.load[g], Math.max(R.cap[r], R.res[r]) - R.res[r])); if (g === "food") R.pantry && R.pantry(); R.res[g] += n; if (g === "food" && h.kind && R.shelve) { R.shelve(h.kind, n); if (R.swap) R.swap(h.kind, h.load[g] - n); } } if (B) B.why = was; R.say("stored", { load: h.load, x: h.x, y: h.y }); this.rest(h); } continue; }
       /* on the way */ const P = h.path, road = R.w.paved && R.w.paved(h.x, h.y), v = (h.cart ? WHEEL * (R.kit && R.kit.carts > 0 ? 1.12 : 1) * (road ? 1.7 : /* wheels sink in wet earth, and not on a road */ 1 - .3 * (R.mud || 0)) : PACE * (road ? 1.35 : 1) * (R.comforts ? R.comforts.stride() : 1)) * (h.st === "carry" || h.st === "back" ? .92 : 1.12); h.s += v * dt; h.walked += v * dt; let i = h.i && h.i < P.D.length && P.D[h.i - 1] <= h.s ? h.i : 1; while (i < P.D.length - 1 && P.D[i] < h.s) i++; h.i = i; const a = P.P[i - 1] || P.P[0], b = P.P[i] || a, d = P.D[i] - P.D[i - 1] || 1, k = Math.max(0, Math.min(1, (h.s - P.D[i - 1]) / d)); h.x = a[0] + (b[0] - a[0]) * k; h.y = a[1] + (b[1] - a[1]) * k; if (b !== a && hyp(b[0] - a[0], b[1] - a[1]) > .01) h.a = Math.atan2(b[0] - a[0], b[1] - a[1]); if (h.cart) { const dx = h.x - h.bx, dy = h.y - h.by, d = hyp(dx, dy); if (d > TOW) { h.bx += dx / d * (d - TOW); h.by += dy / d * (d - TOW); } } if (h.s < P.L) continue; h.i = 0;
@@ -124,7 +165,14 @@ export class Haul {
   settle() { const S = this.R.res, was = { wood: S.wood }; for (const g of ALL) was[g] = S[g]; this.gather(); if (!this.R.free) this.fit(was); }
   /* and no store ends up holding more than it can, unless it did before */
   fit(was) { const R = this.R, p = R.res, top = (g) => Math.max(R.cap[g] ?? 1e9, was[g] || 0), w = p.wood; if (w > top("wood")) { const k = top("wood") / w; for (const g of WOOD) p[g] *= k; } for (const g of ALL) if (!WOOD.includes(g) && p[g] > top(g)) { if (g === "food" && R.even) { R.pantry(); R.even(p.food - top("food")); } p[g] = top(g); } }
-  gather() { for (const id in this.loads) this.loads[id].got = { ...this.loads[id].need }; for (const id in this.R.works) { const w = this.R.works[id]; if (w.need) w.got = { ...w.need }; } for (const p of this.heaps) if (!this.R.free) for (const g in p.goods) this.R.res[g] += p.goods[g]; this.heaps = []; this.hands = []; if (this.R.yards) for (const y of this.R.yards.values()) { for (const g in y.goods) { this.R.res[g] += y.goods[g]; if (g === "food" && this.R.shelve) { if (y.kinds) for (const k in y.kinds) this.R.shelve(k, y.kinds[k]); else if (KIND[y.b.type]) this.R.shelve(KIND[y.b.type], y.goods[g]); } } y.goods = {}; if (y.kinds) y.kinds = {}; } }
+  gather() { for (const id in this.loads) this.loads[id].got = { ...this.loads[id].need }; for (const id in this.R.works) { const w = this.R.works[id]; if (w.need && !w.held) w.got = { ...w.need }; } for (const p of this.heaps) if (!this.R.free) for (const g in p.goods) this.R.res[g] += p.goods[g]; // Pickup has already removed these loads from the yard or heap.
+    for (const h of this.hands) if (!this.R.free && (h.st==="back" || h.st==="put")) {
+      for (const [g,n] of Object.entries(h.load || {})) {
+        this.R.res[g] += n;
+        if (g==="food" && h.kind) this.R.shelve?.(h.kind,n);
+      }
+    }
+    this.heaps = []; this.hands = []; if (this.R.yards) for (const y of this.R.yards.values()) { for (const g in y.goods) { this.R.res[g] += y.goods[g]; if (g === "food" && this.R.shelve) { if (y.kinds) for (const k in y.kinds) this.R.shelve(k, y.kinds[k]); else if (KIND[y.b.type]) this.R.shelve(KIND[y.b.type], y.goods[g]); } } y.goods = {}; if (y.kinds) y.kinds = {}; } }
   /* what is on someone's back is written down where it came from */
   save() { const r = (o) => Object.fromEntries(Object.entries(o).filter((e) => e[1] > .01).map(([k, v]) => [k, Math.round(v * 100) / 100])), L = this.heaps.map((h) => [Math.round(h.x * 100) / 100, Math.round(h.y * 100) / 100, r(h.goods)]); for (const h of this.hands) if (h.load && (h.st === "back" || h.st === "put")) L.push([Math.round(h.x * 100) / 100, Math.round(h.y * 100) / 100, r(h.load)]); return L; }
 }

@@ -359,3 +359,59 @@ body:is([data-show],[data-stroll],[data-plan]) #way{visibility:hidden!important}
 #tray.menu #tool{grid-template-columns:minmax(0,1fr) auto auto}
 #inspect-piece{min-width:44px;min-height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--oak);color:var(--paper);display:grid;place-items:center}
 @media(min-width:760px){#card[data-catalog="1"]{left:auto;right:74px;bottom:100px;width:min(400px,44vw)}}
+
+/* Full plate and reference lists. A nested dialog keeps the town and ledger inert. */
+#plate-view {
+  margin:auto; width:min(510px,94vw); max-height:calc(94dvh - var(--safe-t) - var(--safe-b));
+  padding:0; border:1px solid #ba9157; border-radius:16px;
+  background:#231b14; color:var(--paper); box-shadow:0 16px 54px #0009;
+  overflow:auto; overscroll-behavior:contain; font:400 15px/1.4 Outfit,sans-serif
+}
+#plate-view::backdrop {background:#0d0907b3}
+.plate-picture img {display:block;width:100%;height:auto;max-height:52dvh;object-fit:contain;background:#19120c}
+#plate-view .plate-close {
+  position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:1;
+  width:44px;height:44px;border:1px solid #ffffff40;border-radius:50%;background:#160e09e8;
+  color:var(--brass);font:400 26px/1 Outfit,sans-serif
+}
+.plate-copy {padding:16px 18px 19px}
+.plate-copy h2 {margin:2px 34px 8px 0;font:600 31px/1.05 var(--name)}
+.plate-copy small {color:var(--brass);letter-spacing:.1em;text-transform:uppercase}
+.plate-copy p {margin:8px 0;color:#e0d6c4}
+.plate-copy dl {margin:10px 0 0;display:grid;grid-template-columns:auto auto;font-variant-numeric:tabular-nums}
+.plate-copy :is(dt,dd) {padding:6px 0;margin:0;border-top:1px solid var(--line)}
+.plate-copy dt {color:var(--dim)}
+.plate-copy dd {padding-left:12px;font-weight:600;text-align:right}
+.plate-links {display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.plate-action,.inspect-good,.inspect-unit,#unit-list,button.bin-row {
+  min-height:44px;min-width:44px;border-radius:9px;background:var(--oak);border:1px solid var(--line);
+  font:500 14px/1.25 Outfit,sans-serif;color:var(--paper);padding:6px 11px
+}
+.plate-action[aria-pressed=true],.plate-action:hover,.inspect-unit:hover {background:var(--brass);color:var(--ink)}
+.plate-copy input {width:100%;padding:10px 12px;min-height:44px;font:400 16px Outfit,sans-serif;color:var(--paper);border:1px solid var(--line);border-radius:10px;background:#17100b}
+.plate-list {display:grid;gap:5px;margin-top:10px}
+.plate-list button {display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+.plate-list b {font-weight:400;opacity:.85}
+#sheet .inspect-good {display:grid;place-items:center;padding:1px;flex:none}
+#sheet .store>.inspect-good+div {flex:1 1 0;min-width:0}
+#store-pop {max-height:calc(100dvh - 128px - var(--safe-t));overflow:auto}
+#store-pop .inspect-unit {margin-left:auto}
+button.bin-row {width:100%;text-align:left}
+#army .one .inspect-unit {margin-bottom:6px}
+#card .dp-art-wrap[role=button] {cursor:zoom-in;position:relative;width:104px;height:78px}
+#card .dp-art-wrap[role=button]::after {content:"⤢";position:absolute;bottom:0;right:0;padding:2px 6px;background:#191109dd;color:var(--paper);border-radius:8px 0 0;font:17px/1.2 sans-serif}
+#card .r>div {min-width:0}
+#card[data-catalog="1"] {background:#261e16fa;overscroll-behavior:contain}
+#card[data-catalog="1"] .acts {position:sticky;bottom:0;background:#261e16;padding-top:5px}
+#tray.menu {height:auto;min-height:min(300px,43dvh);max-height:calc(100dvh - 126px - var(--safe-t) - var(--safe-b));overflow:auto}
+#tray.menu #pieces {flex:1 0 119px;min-height:68px}
+@media(max-width:759px),(max-height:560px){
+  #tray.menu #hint>span:not(.news),#tray.menu .m-cost:not(.side) .bill+p {display:none}
+  body:has(#card[data-catalog="1"]:not([hidden])) #tray {visibility:hidden}
+  body[data-mode=build] #card[data-catalog="1"] {bottom:calc(78px + var(--safe-b));max-height:calc(100dvh - 156px - var(--safe-t) - var(--safe-b));overflow:auto}
+}
+@media(max-height:560px){
+  #tray.menu #pieces {flex-basis:68px}
+  #tray.menu {min-height:0}
+  #plate-view .plate-copy {padding:9px 14px 12px}
+}

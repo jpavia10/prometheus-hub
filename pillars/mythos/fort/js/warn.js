@@ -6,6 +6,12 @@
      - raiders out of sight: a mark that keeps clear of all of it (markAt)
    The first half knows nothing of the page and is for the tests. */
 import { TYPES } from "./pieces.js"; import { toward } from "./lair.js"; import { say, Cap, many } from "./foreman.js"; import { FIVE, holds } from "./account.js";
+export function raidOutcome(e) {
+  const got = list(e.took || {}), ran = Math.max(0,e.ran ?? e.n-e.down), lost = e.lost?.length || 0;
+  const theft = got ? (ran ? ", and "+say(ran)+" got away with "+got : ". Supplies lost · "+got) : ". No supplies were lost";
+  const loss = lost ? " You lost "+say(lost)+(lost===1?" defender.":" defenders.") : "";
+  return (e.won ? "You beat the raid. " : "The raid is over. ")+Cap(say(e.down))+" of "+say(e.n)+" fell"+theft+"."+loss;
+}
 const hyp = Math.hypot, clamp = (v, a, b) => v < a ? a : v > b ? b : v, big = (n) => Math.round(n).toLocaleString("en-US");
 /* so many seconds away, in words that don't change with every second */
 export const off = (s) => (s < 25 ? "almost here" : s < 50 ? "less than a minute off" : s < 90 ? "about a minute off" : `about ${say(Math.round(s / 60))} minutes off`);
@@ -48,7 +54,7 @@ export class Watch {
   /* what the realm says as it happens. Returns true when the strip tells it, so that nobody says it a second time */
   hear(e, now) {
     if (e.type === "scouts") { this.by = e.by || ""; return true; } if (e.type === "raid") { this.tale = e.word ? { t: e.word, until: now + 9000 } : null; return true; } if (["robbed", "forced", "fire", "hungry"].includes(e.type)) return true;
-    if (e.type === "over") { const got = list(e.took || {}), ran = e.n - e.down; this.ends({ k: "raid", tone: e.won ? "good" : "warn", icon: e.won ? "done" : "raid", act: ["Report", "report"], text: `${e.won ? "You beat the raid." : "The raid is over."} ${Cap(say(e.down))} of ${say(e.n)} fell${got ? `, and ${ran > 1 ? `${say(ran)} got away` : "one got away"} with ${got}` : ", and you lost nothing"}.` }); return true; }
+    if (e.type === "over") { this.ends({ k: "raid", tone: e.won ? "good" : "warn", icon: e.won ? "done" : "raid", act: ["Report", "report"], text: raidOutcome(e) }); return true; }
     if (e.type === "fireout") { this.ends({ k: "fire", tone: "good", icon: "done", text: `The fire at the ${(TYPES[e.b.type] ? TYPES[e.b.type].label : e.b.type).toLowerCase()} is out. It will be mended in ${e.mins < 2 ? "a minute" : `${say(e.mins)} minutes`}.` }); return true; } return false;
   }
   /* how it ended: it shows for ten seconds, once nothing graver is in the way */

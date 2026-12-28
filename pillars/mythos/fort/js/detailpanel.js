@@ -2,7 +2,7 @@
    Data pipeline + manifest-driven Gemini art slot + structured sections shared by
    placed buildings, construction sites, fields, people, and catalog/search previews. */
 import { TYPES, isBuilding, isSurface, FOOT, sizable } from "./pieces.js";
-import { MAKES, HOLDS, BEDS, ROOM, MORE, TRAINS, bulk, lodges, planned, costOf, facts } from "./realm.js";
+import { MAKES, HOLDS, BEDS, ROOM, MORE, TRAINS, bulk, grown, lodges, planned, costOf, facts } from "./realm.js";
 import { RECIPE, waysOf, SAYS } from "./trades.js";
 import { stepsOf, rank, NAMED } from "./grades.js";
 import { CALL, USE, goodsOf } from "./goods.js";
@@ -23,7 +23,7 @@ export function loadDetailManifest(fetchImpl = typeof fetch === "function" ? fet
   _manifestPromise = fetchImpl("./art/detail-art-manifest.json")
     .then((r) => (r && r.ok ? r.json() : null))
     .then((j) => { _manifest = j || null; return _manifest; })
-    .catch(() => null);
+    .catch(() => null).finally(() => { _manifestPromise = null; });
   return _manifestPromise;
 }
 
@@ -39,7 +39,11 @@ export function artUrlFor(type, manifest = _manifest, level = 1) {
     const exact = item.levelArt[String(level)];
     if (exact && exact.artStatus === "ready" && exact.artPath) return exact.artPath;
   }
-  if (item.artStatus === "ready" && item.artPath) return item.artPath;
+  if (item.levelArt) {
+    const near=Object.entries(item.levelArt).filter(([,a])=>a.artStatus==="ready" && a.artPath)
+      .sort(([a],[b])=>Math.abs(a-level)-Math.abs(b-level));
+    if(near.length) return near[0][1].artPath;
+  } else if (item.artStatus === "ready" && item.artPath) return item.artPath;
   return null;
 }
 
@@ -111,6 +115,13 @@ export function detailArtNode(el, { type, entity, good, level = 1, label = "", m
   if (entity) attrs["data-art-entity"] = entity;
   if (good) attrs["data-art-good"] = good;
   const wrap = el("div", attrs);
+  if (!manifest && typeof window!=="undefined") {
+    if(fallbackNode) wrap.append(fallbackNode);
+    loadDetailManifest().then(m=>{
+      if(m && wrap.isConnected) wrap.replaceWith(detailArtNode(el,{type,entity,good,level,label,manifest:m,fallbackNode}));
+    });
+    return wrap;
+  }
   const url = (good ? goodArtUrlFor(good, manifest) : null)
     || (entity ? entityArtUrlFor(entity, manifest) : null)
     || artUrlFor(type, manifest, level);
@@ -124,9 +135,15 @@ export function detailArtNode(el, { type, entity, good, level = 1, label = "", m
     });
     img.onerror = () => {
       wrap.classList.add("dp-art-fallback");
+      wrap.removeAttribute?.("aria-label"); wrap.removeAttribute?.("tabindex"); wrap.removeAttribute?.("role");
+      wrap.onkeydown=null;
       if (fallbackNode) wrap.replaceChildren(fallbackNode);
       else img.remove();
     };
+    wrap.setAttribute?.("role","button");
+    wrap.setAttribute?.("tabindex","0");
+    wrap.setAttribute?.("aria-label","Enlarge "+img.alt);
+    wrap.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();wrap.click();} };
     wrap.append(img);
   } else {
     wrap.classList.add("dp-art-fallback");
@@ -184,7 +201,7 @@ export function productionFor({ R, b, type, level = 1 } = {}) {
   const paused = Boolean(R && b && R.stopped && R.stopped[b.id]);
   const inputs = [];
   const outputs = [];
-  const scale = MORE[level] || 1;
+  const scale = MORE(level) * grown(bulk(b));
 
   if (m) {
     for (const r of ["wood", "stone", "food", "iron", "gold"]) {
@@ -209,7 +226,7 @@ export function productionFor({ R, b, type, level = 1 } = {}) {
       }
     }
     if (!outputs.length && rec.tells) {
-      outputs.push({ key: type, label: rec.tells[0], perMin: Math.round(rec.tells[1] * scale * 10) / 10 });
+      outputs.push({ key: type, label: rec.tells[0].replace(/ a minute| per minute/gi, ""), perMin: Math.round(rec.tells[1] * scale * 10) / 10 });
     }
   }
 
@@ -234,7 +251,7 @@ export function storageFor({ R, b, type, level = 1 } = {}) {
   const holds = [];
   const h = HOLDS[type];
   if (h) {
-    const mult = ROOM(level) * (b ? Math.pow(Math.max(1, bulk(b)), 0.85) : 1);
+    const mult = ROOM(level) * (b ? grown(bulk(b)) : 1);
     for (const [r, base] of Object.entries(h)) {
       const share = Math.round(base * mult);
       const have = R && R.res ? Math.round(R.res[r] || 0) : null;
@@ -382,7 +399,7 @@ export function renderDetailSections(el, data, { skipStorage = false, skipProduc
 
   // 1. Metadata pill strip (Footprint, Floors, Workers, Residents, Status)
   const pills = [];
-  if (data.groupName) pills.push(el("span", { class: "dp-pill" }, data.groupName));
+  if (!data.isCatalog && data.groupName) pills.push(el("span", { class: "dp-pill" }, data.groupName));
   if (data.isBuilding || data.footprint.w > 1 || data.footprint.d > 1) {
     pills.push(el("span", { class: "dp-pill" }, `${data.footprint.text} tiles`));
   }
@@ -432,7 +449,7 @@ export function renderDetailSections(el, data, { skipStorage = false, skipProduc
     }
     if (rows.length) {
       out.push(el("div", { class: "dp-sec", "data-sec": "production" },
-        el("h4", {}, "Production"),
+        el("h4", {}, "Production at base rate"),
         ...rows));
     }
   }
@@ -441,7 +458,7 @@ export function renderDetailSections(el, data, { skipStorage = false, skipProduc
   if (!skipStorage && data.storage) {
     const rows = [];
     for (const h of data.storage.holds) {
-      const val = h.have !== null && h.cap !== null
+      const val = !data.isCatalog && h.have !== null && h.cap !== null
         ? `${fmtNum(h.have)} / ${fmtNum(h.cap)} (+${fmtNum(h.share)})`
         : `+${fmtNum(h.share)} cap`;
       rows.push(el("div", { class: "dp-row" }, el("span", {}, h.label), el("b", {}, val)));
@@ -451,7 +468,7 @@ export function renderDetailSections(el, data, { skipStorage = false, skipProduc
     }
     if (rows.length) {
       out.push(el("div", { class: "dp-sec", "data-sec": "storage" },
-        el("h4", {}, "Storage"),
+        el("h4", {}, data.isCatalog ? "Storage added" : "Storage · town total and building share"),
         ...rows));
     }
   }
