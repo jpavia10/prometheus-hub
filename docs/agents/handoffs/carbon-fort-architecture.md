@@ -8,7 +8,7 @@
 - **Production:** https://jpavia10.github.io/prometheus-hub/
 - **Development Branch:** `carbon/fort-residential-architecture`
 - **Base Commit (`main`):** `935640b15828ca2b338bfe2cb84b9afd7d17bab3`
-- **Last Updated (UTC):** 2026-12-28T23:21:00Z
+- **Last Updated (UTC):** 2026-12-28T23:31:00Z
 - **Scope:** Residential and complementary hospitality architecture in Mythos Fort (`pillars/mythos/fort/js/`), built strictly with existing Fort rendering, construction decomposition (`Crafted` / `site.js`), interior room registration (`B.room`), and grade rules. Shared engine/simulation/persistence files (`build.js`, `scene.js`, `site.js`, `crafted.js`, `realm.js`, `store.js`, `pieces.js`, `grades.js`, `plan.js`) and all 512 SVG plates in `pillars/mythos/fort/art/detail/` remain untouched.
 
 ## Status Vocabulary
@@ -26,8 +26,8 @@
 
 | Package ID | Building ID(s) | Grades | Status | Latest Commit | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CF-ARCH-01` | `roundhouse` | `1, 3, 5` (renders `1..5`) | In progress | _pending_ | Replaces 2-line stub in `models.js`; closes `inside.js` interior gap |
-| `CF-ARCH-02` | `cottage`, `house` | `1, 2, 3, 4, 5` | Not started | _none_ | Upgrades `homes.js` (where `SIZED` homes actually render) + helper `cottages.js` |
+| `CF-ARCH-01` | `roundhouse` | `1, 3, 5` (renders `1..5`) | Ready for integration | `86a1cb7` | Replaces 2-line stub in `models.js`; closes `inside.js` interior gap; WebGL verified |
+| `CF-ARCH-02` | `cottage`, `house` | `1, 2, 3, 4, 5` | In progress | _pending_ | Upgrades `homes.js` (where `SIZED` homes actually render) + helper `cottages.js` |
 | `CF-ARCH-03` | `manor` | `1, 2, 3, 4, 5` | Not started | _none_ | Dedicated `manor.js` replacing `BIG.manor` / `MODELS.manor` 3x3 silhouette |
 | `CF-ARCH-04` | `tavern`, `inn` | `1, 3, 5` (renders `1..5`) | Not started | _none_ | Optional follow-on hospitality package after `CF-ARCH-03` is published |
 
@@ -39,27 +39,48 @@
 
 - **Package Identifier:** `CF-ARCH-01`
 - **Building ID and Upgrade Grade:** `roundhouse` — supported steps `[1, 3, 5]` (transitional grades `2, 4` also supported cleanly for legacy saves)
-- **Exact Status:** `In progress`
+- **Exact Status:** `Ready for integration`
 - **Source File Paths:**
-  - `pillars/mythos/fort/js/roundhouse.js` (to create)
-  - `pillars/mythos/fort/js/models.js` (import & delegate `MODELS.roundhouse`)
-  - `proofs/unit/mythos-fort-residential-arch.test.mjs` (to create)
+  - `pillars/mythos/fort/js/roundhouse.js` (created)
+  - `pillars/mythos/fort/js/models.js` (imported `ROUNDHOUSE`, delegated `MODELS.roundhouse` via `...ROUNDHOUSE,`)
+  - `proofs/unit/mythos-fort-residential-arch.test.mjs` (created)
 - **Runtime Asset Paths:** Pure procedural geometry via existing Fort WebGL material atlas (`art/surfaces.webp`, `art/relief.webp`); zero new texture files required.
 - **Original Artwork References:**
   - `pillars/mythos/fort/art/detail/roundhouse-lv1.svg`
   - `pillars/mythos/fort/art/detail/roundhouse-lv3.svg`
   - `pillars/mythos/fort/art/detail/roundhouse-lv5.svg`
-- **GitHub Commit SHA:** _pending first implementation commit_
+- **GitHub Commit SHA:** `86a1cb7d71612a3b8cc7841e2b2ecb818b81a861` (`86a1cb7`)
 - **Branch and Pull Request Links:**
   - Branch: https://github.com/jpavia10/prometheus-hub/tree/carbon/fort-residential-architecture
+  - Commit: https://github.com/jpavia10/prometheus-hub/commit/86a1cb7d71612a3b8cc7841e2b2ecb818b81a861
   - PR: _not yet opened_
-- **Dependencies:** Existing `build.js`, `models.js`, `frame.js`/`gaming.js` (optional), `inside.js` (`inside.js:106` already defines `roundhouse` interior furniture rules), `crafted.js`/`site.js`. Zero shared-system changes.
-- **Integration Instructions:** Review `pillars/mythos/fort/js/roundhouse.js` and `models.js` diff, confirm `mythos-fort-residential-arch.test.mjs` + `bare.mjs` + WebGL screenshots, then cherry-pick or merge into `main` without touching protected files.
-- **Tests Actually Performed:** Baseline before edits: `node tools/registry/validate.mjs` passed (`40/40 complete`); `node --test proofs/unit/mythos-fort-homes.test.mjs proofs/unit/mythos-fort-inside.test.mjs proofs/unit/mythos-fort-builders.test.mjs` passed (`33/33`).
-- **Screenshots or Recordings:** _pending (`artifacts/screenshots/fort-residential/cf-arch-01/`)_
-- **Known Defects:** Baseline `roundhouse` stub lacks `B.room(...)` interior registration (`fort-art-architecture-inventory.md` lists `roundhouse` as missing interior layout), lacks pitched dormers, timber porch, clerestory tier, and yard props.
-- **Remaining Work:** Implement `roundhouse.js`, wire into `models.js`, add unit tests, verify `bare.mjs` & `Crafted`/`site.js` decomposition, capture WebGL screenshots, commit and push.
-- **Continuation Instructions:** Read `pillars/mythos/fort/art/detail/roundhouse-lv{1,3,5}.svg`, implement `ROUNDHOUSE.roundhouse(B, l)` inside `|x|, |z| <= 0.47` with explicit materials (`M.*`), LOD 0/1/2 gating (`<= 5000 / 1600 / 350` tris), and `B.room(...)`, then run `node --test proofs/unit/mythos-fort-residential-arch.test.mjs` and `node tools/fort/bare.mjs`.
+- **Dependencies:** Existing `build.js`, `models.js`, `lamps.js`, `inside.js` (`inside.js:106` already defines `roundhouse` interior furniture rules), `crafted.js`/`site.js`. Zero shared-system changes.
+- **Integration Instructions:** Review `pillars/mythos/fort/js/roundhouse.js` and `models.js` diff, confirm `mythos-fort-residential-arch.test.mjs` + `bare.mjs` + WebGL captures in `artifacts/screenshots/fort-residential/cf-arch-01/`, then cherry-pick or merge into `main`. Preserve all 512 SVGs untouched.
+- **Tests Actually Performed:**
+  - `node --check pillars/mythos/fort/js/roundhouse.js pillars/mythos/fort/js/models.js proofs/unit/mythos-fort-residential-arch.test.mjs` — PASS.
+  - `node --test proofs/unit/mythos-fort-residential-arch.test.mjs` — PASS (`2/2`, 1.24s):
+    - `l=1`: tris `[1485, 604, 118]`, `maxXZ=0.4320`, `bare=0`, `degen=0`, `smokes=1`, `lights=1`, `floors=1`, `Crafted` 100% preserved (`shown=3.443/3.443`).
+    - `l=2`: tris `[1949, 678, 118]`, `maxXZ=0.4440`, `bare=0`, `degen=0`, `smokes=1`, `lights=1`, `floors=1`, `Crafted` 100% preserved.
+    - `l=3`: tris `[2117, 783, 224]`, `maxXZ=0.4570`, `bare=0`, `degen=0`, `smokes=1`, `lights=3`, `floors=1`, `Crafted` 100% preserved.
+    - `l=4`: tris `[2512, 934, 224]`, `maxXZ=0.4570`, `bare=0`, `degen=0`, `smokes=1`, `lights=3`, `floors=1`, `Crafted` 100% preserved.
+    - `l=5`: tris `[4264, 1450, 293]`, `maxXZ=0.4580`, `bare=0`, `degen=0`, `smokes=1`, `lights=5`, `flames=2`, `floors=2`, `Crafted` 100% preserved.
+  - `node tools/fort/bare.mjs 0.01` — PASS (`roundhouse bare: NONE`).
+  - Live headless Chromium WebGL (`1440x900`, SwiftShader) — `ERRORS: 0`, visually inspected gameplay lineup, close-ups of lv 1/3/5, rotations, and placement preview ghost + card.
+- **Screenshots or Recordings:**
+  - `artifacts/screenshots/fort-residential/cf-arch-01/roundhouse-lineup-gameplay.webp`
+  - `artifacts/screenshots/fort-residential/cf-arch-01/roundhouse-lineup-mid.webp`
+  - `artifacts/screenshots/fort-residential/cf-arch-01/roundhouse-lv1-closeup.webp`
+  - `artifacts/screenshots/fort-residential/cf-arch-01/roundhouse-lv3-closeup.webp`
+  - `artifacts/screenshots/fort-residential/cf-arch-01/roundhouse-lv5-closeup.webp`
+  - `artifacts/screenshots/fort-residential/cf-arch-01/roundhouse-lv5-rotations.webp`
+  - `artifacts/screenshots/fort-residential/cf-arch-01/roundhouse-placement-preview.webp`
+  - `artifacts/screenshots/fort-residential/cf-arch-01/manifest.json`
+- **Known Defects:**
+  - Night lighting (`hour=21.5`) was not captured in dark sky because the live Fort clock resets `S.hour` inside `draw()` unless set via URL/UI button (`#when`); night emissive `win` IDs and brazier flames/lights are wired and tested statically, pending Muse runtime night visual confirmation.
+  - Grade 5 slate roof reads slightly greener/more ribbed than the darker charcoal slate in `roundhouse-lv5.svg` due to prominent verdigris copper seam ribs.
+  - Mobile (`390x844`) capture and mid-construction animation video were not yet run; frame rate on physical mobile hardware was not measured.
+- **Remaining Work:** None for code/geometry; Muse may verify night sky render, mobile viewport, and merge `86a1cb7`.
+- **Continuation Instructions:** To verify night sky rendering, load `pillars/mythos/fort/?keep=1&crew=1&hour=21.5` (or click `#when` -> Night) and inspect glowing leaded windows + brazier flames on Grade 5. To tweak Grade 5 roof tone, adjust the rib color/width in `buildGrandHall` inside `pillars/mythos/fort/js/roundhouse.js`.
 
 ---
 
@@ -67,7 +88,7 @@
 
 - **Package Identifier:** `CF-ARCH-02`
 - **Building ID and Upgrade Grade:** `cottage` and `house` — grades `[1, 2, 3, 4, 5]` (sizable `SIZED` plans rendered via `homes.js`)
-- **Exact Status:** `Not started`
+- **Exact Status:** `In progress`
 - **Source File Paths:**
   - `pillars/mythos/fort/js/cottages.js` (planned)
   - `pillars/mythos/fort/js/homes.js` (planned)
