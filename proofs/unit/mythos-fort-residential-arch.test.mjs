@@ -92,3 +92,36 @@ test("roundhouse: interior rooms exist across all grades and Crafted/site.js con
     assert.ok(job.cues.length > 5 && job.cues.every((c) => c.spot.every(Number.isFinite)), `roundhouse lv${l}: bad construction cues`);
   }
 });
+
+test("cottage, house, townhouse: grades 1..5 progress cleanly, stay within 1x1 envelope, zero bare area, and match MODELS delegation", async () => {
+  const { home } = await import(J + "homes.js");
+  const { SIZED } = await import(J + "plan.js");
+  const caps = [8000, 1500, 400];
+  for (const style of ["cottage", "house", "townhouse"]) {
+    const plan = SIZED.get(style);
+    const tris0 = [];
+    for (let l = 1; l <= 5; l++) {
+      for (let lod = 0; lod <= 2; lod++) {
+        const B = new Mesh(lod);
+        home(B, plan, l, 0, false, [0, 0], style);
+        const tris = B.idx.length / 3;
+        assert.ok(B.p.every(Number.isFinite) && B.n.every(Number.isFinite) && B.u.every(Number.isFinite), `${style} lv${l} lod${lod}: non-finite`);
+        assert.ok(tris > 0 && tris <= caps[lod], `${style} lv${l} lod${lod}: ${tris} > ${caps[lod]}`);
+        let maxXZ = 0;
+        for (let i = 0; i < B.p.length / 3; i++) {
+          const [x, , z] = corner(B, i);
+          maxXZ = Math.max(maxXZ, Math.abs(x), Math.abs(z));
+        }
+        assert.ok(maxXZ <= 0.50, `${style} lv${l} lod${lod}: maxXZ ${maxXZ.toFixed(4)} > 0.50`);
+        if (lod === 0) {
+          assert.equal(bareArea(B), 0, `${style} lv${l}: bare area ${bareArea(B).toFixed(5)}`);
+          tris0.push(tris);
+          const Bm = new Mesh(0);
+          MODELS[style](Bm, l);
+          assert.equal(Bm.idx.length, B.idx.length, `${style} lv${l}: MODELS delegation mismatch`);
+        }
+      }
+    }
+    assert.ok(tris0[0] < tris0[2] && tris0[2] < tris0[4], `${style} LOD0 tris(1<3<5) broken: ${tris0.join(", ")}`);
+  }
+});
