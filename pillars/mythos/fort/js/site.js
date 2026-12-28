@@ -3,7 +3,7 @@
    Nothing here is an effect laid over a finished house. homes.js hands over the parts of the house he asked for and of the one that stands there. A part in
    both stays. One only in the old house is taken down, last up first down. One only in the new house is put up, in a crew's order. So a new wing opens the
    wall and the roof where it joins and leaves the rest alone. Each part has a moment, a way of moving, and someone at it (cues). realm.js keeps the time. */
-import { matchBill, platesFor } from "./raising.js";
+import { matchBill, platesFor, yardFrame, openBays, orderFrame, yardLift, timeFrame } from "./raising.js";
 import { Mesh, MAT as M, tone } from "./build.js"; import { home, STAGES, FLOOR } from "./homes.js"; import { Crafted } from "./crafted.js"; import { model, placed } from "./draw.js"; import { piecesOf } from "./estate.js"; import { readPlan, cellsOf, doorIn, D4, sizeOf, yardOf } from "./plan.js";
 const PI = Math.PI, HP = PI / 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v, hyp = Math.hypot, fr = (v) => v - Math.floor(v), ease = (k) => 1 - (1 - k) ** 3;
 const ST = Object.fromEntries(STAGES.map((s, i) => [s, i])), HOW = { sink: 0, drop: 1, lower: 2, tilt: 3, lift: 4, swing: 5, daub: 6, slide: 7, set: 8, lay: 9, cob: 10, weave: 11, tackle: 12, sling: 13 };
@@ -14,7 +14,7 @@ class Kit extends Mesh { constructor() { super(0); this.parts = []; this.now = n
 /* a house as parts: spec { plan, face, level, x0, y0 } with its corner on the land */
 function partsOf(q) {
   /* the other buildings are drawn as they always are, and crafted.js breaks what is drawn into stones, boards and courses. plain: { key, yaw, k } says which one, how it is turned and how large; or { draw } */
-  if (q.plain) { const p = readPlan(q.plan), C = new Crafted(); q.plain.draw ? q.plain.draw(C) : q.plain.list ? laidOut(C, q) : C.at(0, 0, 0, q.plain.yaw, () => model(C, q.plain.key), q.plain.k); const B = C.finish(), ox = q.x0 + p.w / 2, oz = q.y0 + p.d / 2; for (const t of B.parts) { t.stage = ST[t.stage]; middle(B, t, ox, oz); t.wing = 0; } q.straw = B.straw; const feet = B.feet.map((e, i) => ({ ...e, x: e.x + ox, z: e.z + oz, k: "f" + i })); return { B, ox, oz, parts: B.parts, q, p, feet }; }
+  if (q.plain) { const p = readPlan(q.plan), C = new Crafted(yardFrame(q)); q.plain.draw ? q.plain.draw(C) : q.plain.list ? laidOut(C, q) : C.at(0, 0, 0, q.plain.yaw, () => model(C, q.plain.key), q.plain.k); const B = C.finish(), ox = q.x0 + p.w / 2, oz = q.y0 + p.d / 2; for (const t of B.parts) { t.stage = ST[t.stage]; middle(B, t, ox, oz); t.wing = 0; } q.straw = B.straw; const feet = B.feet.map((e, i) => ({ ...e, x: e.x + ox, z: e.z + oz, k: "f" + i })); return { B, ox, oz, parts: B.parts, q, p, feet }; }
   if (/[a-z]/.test(q.plan)) return whole(q); const B = new Kit(), p = readPlan(q.plan); home(B, q.plan, q.level, q.face, true, q.own || [0, 0], q.style); const ox = q.x0 + p.w / 2, oz = q.y0 + p.d / 2;
   for (const t of B.parts) { if (t.at) t.at = [t.at[0] + ox, t.at[1] + oz]; middle(B, t, ox, oz); t.wing = Math.floor(t.key / 100); }
   return { B, ox, oz, parts: B.parts, q, p };
@@ -66,15 +66,19 @@ export function plot(now, was, secs, free = () => true) {
     t.ord ??= order(t);
     if (t.g !== undefined) t.ord = [t.g, ...t.ord];
   }
-  const raises = !was ? platesFor(N,up,secs) : [];
+  const yardBuild=yardFrame(now);
+  if(yardBuild){openBays(N);orderFrame(up,ST,now.plain.yaw);}
+  if(yardFrame(was)){openBays(W);orderFrame(down,ST,was.plain.yaw);}
+  const raises=yardBuild ? yardLift(N,up,secs,free) : !was ? platesFor(N,up,secs) : [];
   up.sort(by); down.sort((a, b) => by(b, a));
   const work = (t) => TOIL[STAGES[t.stage]] * (t.w ?? 1), toil = (L, k) => L.reduce((a, t) => a + work(t) * k, 0), D = toil(down, now ? .32 : 1), U = toil(up, 1), all = Math.max(.01, D + U), fetch = now && !box.carried ? Math.min(5.5, secs * .13) / secs : 0, lead = now ? fetch + .03 : .03, tail = .035, span = 1 - lead - tail; /* the site is marked out first and cleared last */ const slow = Math.max(.004, .85 / secs), long = (t) => t.how === "daub" ? slow * 4.5 : t.how === "lay" || t.how === "weave" ? slow * .72 : slow; let c = 0;
   for (const t of down) { t.out0 = lead + span * c / all; c += work(t) * (now ? .32 : 1); t.out1 = Math.min(1 - tail, Math.max(lead + span * c / all, t.out0 + long(t))); t.in0 = -2; t.in1 = -1; } for (const t of up) { t.in0 = lead + span * c / all; c += work(t); t.in1 = Math.min(1 - tail * .4, Math.max(lead + span * c / all, t.in0 + long(t))); t.out0 = 9; t.out1 = 10; }
-  if(now&&!was)matchBill(up,ST,box,1-tail);
+  if(yardBuild)timeFrame(up,ST,box,1-tail,secs);
+  else if(now&&!was)matchBill(up,ST,box,1-tail);
   // One plate gets a clear working interval per floor. Take that time
   // from the other framing operations on the same floor, never from
   // another material or an already-complete section.
-  for (const {t} of raises) {
+  if (!yardBuild) for (const {t} of raises) {
     const i=up.indexOf(t), end=up[i+1]?.in0??1-tail;
     let k=i;
     while(k>0 && up[k-1].stage===t.stage && up[k-1].g===t.g)k--;
@@ -127,7 +131,9 @@ export function plot(now, was, secs, free = () => true) {
   // in SITE_VERT, including while reversing or holding the work clock.
   const lifts=[];
   for (const {t,a,b,len} of raises) {
-    const x=t.x-ox,z=t.z-oz,h=t.y,turn=t.ang, span=Math.min(.47,len*.39);
+    const x=t.x-ox,z=t.z-oz,h=t.y,turn=t.ang, span=Math.min(yardBuild ? .96 : .47,len*.39);
+    const heel=yardBuild ? t.lo-.004 : h-.018;
+    const ropeWidth=yardBuild ? .008 : .005;
     const pace=Math.min(.48/secs,t.in0/5,(1-t.in1)/5);
     const p=(u,d,y)=>[x+b*u+a*d,y,z-a*u+b*d];
     const off=t.in1+pace*.78, top=h+.219;
@@ -160,17 +166,18 @@ export function plot(now, was, secs, free = () => true) {
     };
     for(const s of [-1,1]){
       const u=s*span*.69;
-      cable(p(u,.119,top-.04),p(u,0,h+.046),.005);
-      for(const d of [-.024,.024])cable(p(u,0,h+.046),p(u,d,h-.018),.005);
-      cable(p(u,-.024,h-.018),p(u,.024,h-.018),.005);
+      const half=yardBuild ? .041 : .024;
+      cable(p(u,.119,top-.04),p(u,0,h+.046),ropeWidth);
+      for(const d of [-half,half])cable(p(u,0,h+.046),p(u,d,heel),ropeWidth);
+      cable(p(u,-half,heel),p(u,half,heel),ropeWidth);
     }
-    lifts.push({a:t.in0,b:t.in1,x:t.x,z:t.z,y:h,len,turn});
+    lifts.push({a:t.in0,b:t.in1,x:t.x,z:t.z,y:h,len,turn,span});
   }
   /* marking out: a peg at every corner, string between them */
   const L = (x, z) => [x - ox, z - oz], grow = up.length > 0, first = up.find((t) => box.plain ? t.stage !== ST.ground : t.stage > ST.footing), strung = first ? first.in0 : .1;
   if (grow) for (const e of edges) { if (!(N && N.p.at(e.i - now.x0, e.j - now.y0))) continue; const tx = Math.abs(e.b), tz = Math.abs(e.a), o = .52, A = L(e.i + .5 + e.a * o - tx * .5, e.j + .5 + e.b * o - tz * .5), Q = L(e.i + .5 + e.a * o + tx * .5, e.j + .5 + e.b * o + tz * .5); thing(-1, strung, "drop", 0, (B) => { for (const [x, z] of [A, Q]) B.box(x, 0, z, .018, .10, .018, { ...POLE, taper: .003 }); B.bar([A[0], .075, A[1]], [Q[0], .075, Q[1]], .005, ROPE); }); }
   /* scaffolding, only where and while there is work above a man's reach. It climbs as the wall climbs: another lift of it when they need one */
-  const high = [...down, ...up].filter((t) => t.y > .385 && t.stage < ST.dressing && (t.stage !== ST.floor || box.plain)), bays = new Map(), gap = 7 / secs; for (const t of high) { const e = edgeAt(t.x, t.z, t.nx / 127, t.nz / 127), a = t.in0 >= 0 ? t.in0 : t.out0, z = t.in0 >= 0 ? t.in1 : t.out1; if (box.plain && hyp(t.x - e.px, t.z - e.pz) > .75) continue; let n = 0, k = e.k + "|"; /* it stands only while there is work up there: between two spells of it, it is gone */ while (bays.has(k + n) && a > bays.get(k + n).b + gap) n++; k += n; const b = bays.get(k) || { e, a: 9, b: -9, h: 0, L: [] }; b.a = Math.min(b.a, a); b.b = Math.max(b.b, z); const y = t.eave !== undefined ? t.eave + .03 : Math.min(t.y, box.plain ? 9 : (Math.max(N ? N.p.at(e.i - now.x0, e.j - now.y0) : 0, W ? W.p.at(e.i - was.x0, e.j - was.y0) : 0) || 1) * FLOOR + .05); b.h = Math.max(b.h, y); b.L.push([y, a]); bays.set(k, b); }
+  const high = [...down, ...up].filter((t) => t.y > .385 && t.stage < ST.dressing && (t.stage !== ST.floor || box.plain)), bays = new Map(), gap = 7 / secs; for (const t of high) { const e = edgeAt(t.x, t.z, t.nx / 127, t.nz / 127), a = t.in0 >= 0 ? t.in0 : t.out0, z = t.in0 >= 0 ? t.in1 : t.out1; if (box.plain && (hyp(t.x - e.px, t.z - e.pz) > .75 || yardBuild && e.len<.15)) continue; let n = 0, k = e.k + "|"; /* it stands only while there is work up there: between two spells of it, it is gone */ while (bays.has(k + n) && a > bays.get(k + n).b + gap) n++; k += n; const b = bays.get(k) || { e, a: 9, b: -9, h: 0, L: [] }; b.a = Math.min(b.a, a); b.b = Math.max(b.b, z); const y = t.eave !== undefined ? t.eave + .03 : Math.min(t.y, box.plain ? 9 : (Math.max(N ? N.p.at(e.i - now.x0, e.j - now.y0) : 0, W ? W.p.at(e.i - was.x0, e.j - was.y0) : 0) || 1) * FLOOR + .05); b.h = Math.max(b.h, y); b.L.push([y, a]); bays.set(k, b); }
   const decks = [...bays.values()].filter((b) => b.b > b.a).map((b) => { const lifts = []; for (let y = .23; !lifts.length || y <= b.h - .15 + .02; y += FLOOR) { let a = 9; for (const q of b.L) if (!lifts.length || q[0] > y + .10) a = Math.min(a, q[1]); if (a > 8) break; lifts.push({ y: Math.min(y, Math.max(.2, b.h - .13)), a: Math.max(.004, a - 2.4 / secs) }); } return { ...b, lifts, b: Math.min(1 - slow * (1.6 + .3 * lifts.length), b.b + 1 / secs) }; });
   let nth = 0; for (const b of decks) { nth++; const { e } = b, at = (u, o) => L(e.x + e.a * o + e.tx * u, e.z + e.b * o + e.tz * u), ang = Math.atan2(e.a, e.b), h = e.len / 2, end = Math.max(.02, h - .03), few = e.len < .45;
     b.lifts.forEach((q, k) => { const y = q.y, y0 = k ? b.lifts[k - 1].y : 0, off = b.b + (b.lifts.length - 1 - k) * .3 * slow, C = POLE.c, P = (u, o, h) => { const [x, z] = at(u, o); return [x, h, z]; };
@@ -237,7 +244,7 @@ export function dayOf(job, j, n) {
   };
   // The two falls are worked from under opposite ends of the crosshead.
   const pulls=j<2?(job.lifts||[]).map(l=>{
-    const a=Math.sin(l.turn),b=Math.cos(l.turn),u=(j?1:-1)*Math.min(.47,l.len*.39);
+    const a=Math.sin(l.turn),b=Math.cos(l.turn),u=(j?1:-1)*(l.span??Math.min(.47,l.len*.39));
     return {a:l.a,b:l.b,act:30,face:l.turn+PI,name:"tackle",
       spot:[l.x+a*.390+b*u,0,l.z+b*.390-a*u]};
   }):[];

@@ -84,8 +84,8 @@ const barn = (B, clear) => { const P = ["#7d5d3f", "#6d5036", "#86664a"], e = .5
   if (B.lod === 2) { B.box(-.02, 0, ZB + .34, 2.62, .50, .60, { m: M.PLANK, c: "#6b543c", skip: "tb" }); B.poly([[XG - WG / 2, .30, ZF - .1], [XG + WG / 2, .30, ZF - .1], [XG + WG / 2, e, ZF - .1], [XG, e + HG, ZF - .1], [XG - WG / 2, e, ZF - .1]], PK("#6b543c")); B.poly([[1.34, 0, ZF], [1.34, 0, ZB], [1.34, .50, ZB], [1.34, .95, Z], [1.34, .50, ZF]], PK("#7a5f44")); return; }
   /* where it was mended last summer: new straw, brighter */ B.fine(() => { const G = RL, C = { m: M.HAY, c: "#c08a2c", ao: 1 }; for (const [u, w, t0, t1] of [[.42, .30, .24, .60], [.66, .20, .16, .44]]) { const n = 5, V = []; for (let i = 0; i <= n; i++) V.push(on(G, 1, t0 + (i % 2 ? .035 : 0) + .02 * h1(i + u * 9), u - w / 2 + w * i / n, .012)); V.push(on(G, 1, t1, u + w / 2 * .94, .008), on(G, 1, t1, u - w / 2 * .94, .008)); { const a = on(G, 1, .3, 0, 0), b = on(G, 1, .3, 0, 1), N = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; B.poly(V, { ...C, n: V.map(() => N), uv: V.map((p) => [p[0], (p[1] - G.y) * 1.8]) }); } for (const t of [t0 + .10, t1 - .04]) B.bar(on(G, 1, t, u - w / 2 - .01, .016), on(G, 1, t + .006, u + w / 2 + .01, .016), .009, LG("#7f6040")); } });
   /* its back and its two sides */ B.at(0, .018, ZB + .012, PI, () => palings(B, 2.66, (u) => (u > .49 ? e - .05 + HG * Math.max(0, 1 - Math.abs(u + XG) / (WG / 2)) * .95 : .465), "#a48a66")); B.poly([[-.475, .40, ZB + .030], [-1.33, .40, ZB + .030], [-1.33, e, ZB + .030], [XG, e + HG - .03, ZB + .030], [-.475, e, ZB + .030]], { m: M.CLOTH, c: "#2a1e14", ao: .7 }); B.at(-1.325, .018, Z, -HP, () => { palings(B, 1.22, () => .46, "#a98d68"); B.at(.16, .20, .010, 0, () => B.window(.10, .115, { shut: "#6d5036" })); }); B.at(1.325, .018, Z, HP, () => { palings(B, 1.22, (u) => .46 + .44 * (1 - Math.abs(u) / .62), "#a08560", { peak: 1 }); B.at(-.20, .20, .010, 0, () => B.window(.10, .115, { shut: "#6d5036" })); B.at(.16, .20, .010, 0, () => B.window(.10, .115, { shut: "#6d5036" })); B.at(0, .66, .012, 0, () => B.window(.075, .085, { sill: 0 })); });
-  /* the poles, each on its stone, forked at the top where the plate lies; and what holds them square */ const pole = (x, z, h, k, r = .026) => { B.log([x + (h1(k) - .5) * .02, .02, z], [x, h, z + (h1(k + 3) - .5) * .02], r, LG(P[k % 3])); B.fine(() => { B.box(x, .010, z, .085, .030, .080, { ...ST("#948a78"), taper: .008, skip: "b" }); lash(B, x, h - .030, z, r * 1.08); }); };
-  const zf = ZF - .035; [[-1.31, .47], [-.485, .50], [.44, .46], [1.31, .46]].forEach(([x, h], i) => { pole(x, zf, h, i, i === 1 ? .030 : .026); B.fine(() => { for (const s of [-1, 1]) if (Math.abs(x + s * .1) < 1.33) B.bar([x + s * .010, h - .16, zf], [x + s * .115, h - .018, zf], .022, LG(P[(i + 2) % 3])); }); }); B.log([-.50, .455, zf], [1.36, .460, zf], .023, LG(P[1])); B.log([-1.35, .478, zf + .010], [-.46, .484, zf + .010], .025, LG(P[2])); B.fine(() => { for (const x of [.44, 1.27]) B.log([x, .440, zf + .02], [x, .435, ZB + .06], .020, LG(P[0])); });
+  /* the poles, each on its stone, forked at the top where the plate lies; and what holds them square */ const pole = (x, z, h, k, r = .026) => { B.log([x + (h1(k) - .5) * .02, .02, z], [x, h, z + (h1(k + 3) - .5) * .02], r, {...LG(P[k % 3]),erect:"post"}); B.fine(() => { B.box(x, .010, z, .085, .030, .080, { ...ST("#948a78"), erect:"pad", taper: .008, skip: "b" }); lash(B, x, h - .030, z, r * 1.08); }); };
+  const zf = ZF - .035; [[-1.31, .47], [-.485, .50], [.44, .46], [1.31, .46]].forEach(([x, h], i) => { pole(x, zf, h, i, i === 1 ? .030 : .026); B.fine(() => { for (const s of [-1, 1]) if (Math.abs(x + s * .1) < 1.33) B.bar([x + s * .010, h - .16, zf], [x + s * .115, h - .018, zf], .022, {...LG(P[(i + 2) % 3]),erect:"brace"}); }); }); B.log([-.50, .455, zf], [1.36, .460, zf], .023, {...LG(P[1]),erect:"bearer"}); B.log([-1.35, .478, zf + .010], [-.46, .484, zf + .010], .025, {...LG(P[2]),erect:"tie"}); B.fine(() => { for (const x of [.44, 1.27]) B.log([x, .440, zf + .02], [x, .435, ZB + .06], .020, LG(P[0])); });
   /* the gable: a king pole, a crossed pair, and in it the loft */ const LY = .335, za = ZF - .060; B.poly([[XG - WG / 2 + .03, .41, -.12], [XG + WG / 2 - .03, .41, -.12], [XG + WG / 2 - .03, e, -.12], [XG, e + HG - .05, -.12], [XG - WG / 2 + .03, e, -.12]], { m: M.CLOTH, c: "#2a1e14", ao: .7 }); B.box(XG, LY, .105, WG - .05, .014, .46, { ...PK("#8d6d49"), bottom: 1, skip: "n" }); B.fine(() => { for (let i = 0; i < 6; i++) { const x = XG - .36 + i * .144; B.log([x, LY - .016, -.10], [x, LY - .014, ZF + .008 + .010 * h1(i)], .016, LG(P[i % 3])); } }); B.log([XG - WG / 2 + .01, LY - .042, za], [XG + WG / 2 - .01, LY - .040, za], .022, LG(P[1]));
   B.mid(() => { for (const s of [-1, 1]) B.bar([XG + s * (WG / 2 + .045), e - .055, ZF + .030], [XG - s * .035, e + HG + .040, ZF + .036], .026, LG(P[s > 0 ? 0 : 2])); B.bar([XG - .215, e + HG * .44, ZF + .010], [XG + .215, e + HG * .44, ZF + .010], .024, LG(P[1])); B.log([XG, e + HG - .062, -.10], [XG, e + HG - .052, ZF + .175], .019, LG(P[0])); });
   /* the rope over it, with a sack half way up */ B.fine(() => { const zr = ZF + .150, yt = e + HG - .034; for (const q of [-.006, .006]) B.at(0, 0, zr + q, 0, () => B.ring(XG, yt - .020, 0, .022, .0045, 8, { ...HEMP, up: 1 })); B.bar([XG + .020, yt - .02, zr], [XG + .035, .56, zr - .008], .006, HEMP); B.bar([XG - .021, yt - .02, zr], [XG - .10, .56, .30], .005, HEMP); tied(B, XG + .035, .466, zr - .008, 1, 1, .4); });
@@ -248,20 +248,20 @@ function receiving(B,l) {
   // Open sides admit air and expose the ends of the timbers to the road.
   for(const s of [-1,1]){
     const u=x+s*.309;
-    B.box(u,.018,.932,.025,.396,.026,dark);
-    B.bar([u,height(.405)-.023,.405],[u,height(.962)-.023,.962],.024,light);
+    B.box(u,.018,.932,.025,.396,.026,{...dark,erect:"post"});
+    B.bar([u,height(.405)-.023,.405],[u,height(.962)-.023,.962],.024,{...light,erect:"rafter"});
   }
   const plane=(lo,hi,a,b,y,mat)=>{
-    B.poly([[lo,height(a)+y,a],[lo,height(b)+y,b],[hi,height(b)+y,b],[hi,height(a)+y,a]],mat);
+    B.poly([[lo,height(a)+y,a],[lo,height(b)+y,b],[hi,height(b)+y,b],[hi,height(a)+y,a]],{...mat,erect:"canopy"});
   };
   plane(x-edge,x+edge,.39,.983,0,roof);
-  B.box(x,height(.963)-.028,.959,.65,.032,.023,dark);
+  B.box(x,height(.963)-.028,.959,.65,.032,.023,{...dark,erect:l===1?"tie":"bearer"});
   if(B.lod===2)return;
   for(const s of [-1,1]){
     const u=x+s*.309;
-    B.box(u,.012,.932,.042,.054,.044,ST("#918677"));
-    B.bar([u,.304,.932],[u,.445,.816],.016,dark);
-    B.bar([u,.31,.932],[u-s*.092,.418,.932],.015,dark);
+    B.box(u,.012,.932,.042,.054,.044,{...ST("#918677"),erect:"pad"});
+    B.bar([u,.304,.932],[u,.445,.816],.016,{...dark,erect:"brace"});
+    B.bar([u,.31,.932],[u-s*.092,.418,.932],.015,{...dark,erect:"brace"});
     B.box(u,.37,.932,.028,.014,.029,strap);
     // Log cheeks and splits between the four bins.
     B.box(-1.285+s*.178,.019,.723,.012,.115,.48,dark);
