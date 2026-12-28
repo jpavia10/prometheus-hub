@@ -12,3 +12,7 @@ The [merge run](https://github.com/jpavia10/prometheus-hub/actions/runs/52243593
 - The other browser job reported missing Forge trends on the merge snapshot. That snapshot held zero score rows. Main has since rebuilt the snapshot with 204 rows. No Forge or Titan data edited here.
 
 A local result cannot establish deployment. After integration run the delivery check on a checkout matching the deployed revision. Use disposable browser storage for gameplay tests.
+
+## 2. Read quarry production
+
+`stonework.js` listens to actual credited stone. Each active painted tile receives its own share of the animation according to its output, even when it shares a carrier pickup point with higher grades. The existing yard is the sole owner of the goods. A visual cut represents two, three or four units by stage. Taking stone away never rewinds the machine. No new save fields or changes to rates. Three tests passed in `proofs/unit/mythos-fort-quarry.test.mjs`, including 3,003 sampled positions over three paths. This checkpoint adds the motion calculations. The visible structures follow separately.
