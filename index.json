@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort-yard-construction-20261228-2059",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52384051225",
+   "before": {
+    "ref": "main",
+    "commit": "935640b15828ca2b338bfe2cb84b9afd7d17bab3"
+   },
+   "after": {
+    "ref": "astra/fort-yard-construction",
+    "commit": "706ab510730ac5f96a6c461f230c1600fb861730"
+   },
+   "taken": "2026-12-28T21:03:58Z"
+  },
+  {
    "label": "astra-fort-yard-construction-20261228-2049",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52382667636",
