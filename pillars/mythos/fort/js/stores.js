@@ -121,7 +121,7 @@ export function furnish(R,o,anchors,T) {
   }
 }
 
-export function stockList(el,store){
+export function stockList(el,store,inspect){
   const parts=[[],[],[],[],[]],reserve=[];
   for (const {g,shown,count} of store.bays) {
     parts[g==="beams"||g==="planks"?1:0].push([g,shown]);
@@ -133,7 +133,7 @@ export function stockList(el,store){
   const row=([g,n])=>{
     const mark=hasPainting(g)?el("canvas",{width:56,height:56,"aria-hidden":"true"}):"";
     if(mark)paintedGood(g,mark);
-    return el("div",{class:"bin-row"},mark,el("span",{},CALL[g]||g),el("b",{},String(n)));
+    return el(inspect ? "button" : "div",{class:"bin-row",...(inspect?{type:"button",onclick:()=>inspect(g)}:{})},mark,el("span",{},CALL[g]||g),el("b",{},String(n)));
   };
   return [
     el("p",{},"This warehouse’s share of town stores, including orders awaiting pickup. Counts are in units. Sacks, bales and cases hold up to ten each. Gold travels in hundreds."),

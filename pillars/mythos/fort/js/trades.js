@@ -100,7 +100,26 @@ export class Trades {
   away(mins, rest = {}) { const R = this.R; for (const h of this.hands) if (h.n && !R.free) give(R, h.g, h.n); this.hands = []; if (R.free) return; for (const y of this.yards()) { const r = RECIPE[y.b.type]; const all = mins * 60 * this.pace(y) / r.secs + (rest[y.b.id] || 0); let n = Math.floor(all); rest[y.b.id] = all - n; if (y.run) for (const g in y.run.need) give(R, g, y.run.need[g]); y.run = null; for (; n > 0; n--) { let did = false; for (const w of waysOf(R, y.b.type, y)) { const out = w.make(R, y); if (!out || Object.keys(w.need).some((g) => have(R, g) - ((r.spare || {})[g] || 0) < w.need[g])) continue; for (const g in w.need) take(R, g, w.need[g]); if (R.timber) R.timber.began(y.b.type, w.need, out); for (const g in out) R.res[g] += out[g]; if (y.b.type === "smithy" && R.kit) R.kit.made(out); did = true; break; } if (!did) break; } } }
   /* what lies in the trays and is being worked belongs to him too: for the saved copy */
   owed() { const o = {}, add = (g, n) => { if (!(n > 0)) return; const k = ASFOOD[g] ? "food" : g; o[k] = (o[k] || 0) + n; }; for (const y of this.yards()) { for (const g in y.tray) add(g, y.tray[g]); if (y.run) for (const g in y.run.need) add(g, y.run.need[g]); } for (const h of this.hands) add(h.g, h.n); return o; }
-  say(b) { const y = this.yards().find((q) => q.b.id === b.id); if (!y) return ""; const r = RECIPE[b.type], and = (L) => L.length > 1 ? `${L.slice(0, -1).join(", ")} and ${L[L.length - 1]}` : L[0] || "", list = (o) => and(Object.entries(o).filter(([, n]) => n >= 1).map(([g, n]) => `${Math.floor(n)} ${g === "food" ? { sty: "ham", coop: "eggs" }[y.b.type] || "bread" : named(g)}`)), lies = list(y.goods), t = list(y.tray), out = y.run && and(Object.keys(y.run.out).map((g) => (g === "food" ? "bread" : named(g)))); return `${y.run ? `${r.at}${r.at === "Drying" ? " hemp tops" : out ? " " + out : ""}. ` : y.why === "enough" ? (typeof r.full === "function" ? r.full(this.R) : r.full) + " " : y.why === "wait" ? `Waiting for ${r.waits}. ` : y.why === "full" ? "What is made waits to be carried in. " : ""}${t ? `Ready to use: ${t}.` : ""}${lies ? ` Done: ${lies}.` : ""}`.trim(); }
+  say(b) {
+    const y = this.yards().find(q => q.b.id === b.id);
+    if (!y) return "";
+    const r = RECIPE[b.type];
+    const and = L => L.length > 1 ? `${L.slice(0,-1).join(", ")} and ${L[L.length-1]}` : L[0] || "";
+    const good = g => g === "food" ? ({sty:"ham",coop:"eggs"}[b.type] || "bread") : named(g);
+    const list = o => and(Object.entries(o).filter(([,n])=>n>=1).map(([g,n])=>`${Math.floor(n)} ${good(g)}`));
+    const output = list(y.goods), tray = list(y.tray), lines = [];
+    if (y.run) {
+      const doing = b.type === "sty" ? "pigs" : b.type === "coop" ? "eggs" : r.at === "Drying" ? "hemp tops" : and(Object.keys(y.run.out).map(good));
+      lines.push(`${r.at}${doing ? " "+doing : ""}.`);
+    } else if (y.why === "enough") lines.push(typeof r.full === "function" ? r.full(this.R) : r.full);
+    else if (y.why === "wait") lines.push(`Waiting for ${r.waits}.`);
+    else if (y.why === "still") lines.push("Waiting for workers.");
+    else if (y.why === "full") lines.push("The workshop has no more room.");
+    if (tray) lines.push(`Ready to use · ${tray}.`);
+    // A finished batch can sit by the door between ticks, before the next order starts.
+    if (output) lines.push(`Waiting for pickup · ${output}.`);
+    return lines.join(" ");
+  }
 }
 
 /* ---------- seen ---------- */
