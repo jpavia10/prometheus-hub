@@ -494,20 +494,20 @@ unit,unit_raider,,art/detail/entity-unit_raider.svg,Army > Unit guide > Raider,6
 unit,unit_hunter,,art/detail/entity-unit_hunter.svg,Army > Unit guide > Raider archer,640x480
 unit,unit_chief,,art/detail/entity-unit_chief.svg,Army > Unit guide > Raider chief,640x480
 reference only,unit_militia,,art/detail/entity-unit_militia.svg,Unit guide > Militia illustration (no trainable unit),640x480
-world,construction_site,,art/detail/entity-construction_site.svg,World detail renderer (fixture),640x480
-world,wood_grove,,art/detail/entity-wood_grove.svg,World detail renderer (fixture),640x480
-world,trade_caravan,,art/detail/entity-trade_caravan.svg,World detail renderer (fixture),640x480
-world,raider_camp,,art/detail/entity-raider_camp.svg,World detail renderer (fixture),640x480
-world,crop_wheat,,art/detail/entity-crop_wheat.svg,World detail renderer (fixture),640x480
-world,crop_rye,,art/detail/entity-crop_rye.svg,World detail renderer (fixture),640x480
-world,crop_barley,,art/detail/entity-crop_barley.svg,World detail renderer (fixture),640x480
-world,crop_oats,,art/detail/entity-crop_oats.svg,World detail renderer (fixture),640x480
-world,crop_beans,,art/detail/entity-crop_beans.svg,World detail renderer (fixture),640x480
-world,crop_greens,,art/detail/entity-crop_greens.svg,World detail renderer (fixture),640x480
-world,crop_hemp,,art/detail/entity-crop_hemp.svg,World detail renderer (fixture),640x480
-world,crop_flax,,art/detail/entity-crop_flax.svg,World detail renderer (fixture),640x480
-world,crop_rest,,art/detail/entity-crop_rest.svg,World detail renderer (fixture),640x480
-world,villager_child,,art/detail/entity-villager_child.svg,World detail renderer (fixture),640x480
-world,villager_farmer,,art/detail/entity-villager_farmer.svg,World detail renderer (fixture),640x480
-world,villager_builder,,art/detail/entity-villager_builder.svg,World detail renderer (fixture),640x480
-world,villager_worker,,art/detail/entity-villager_worker.svg,World detail renderer (fixture),640x480
+world,crop_wheat,,art/detail/entity-crop_wheat.svg,Look > field > wheat > illustration (staged world state),640x480
+world,crop_rye,,art/detail/entity-crop_rye.svg,Look > field > rye > illustration (staged world state),640x480
+world,crop_barley,,art/detail/entity-crop_barley.svg,Look > field > barley > illustration (staged world state),640x480
+world,crop_oats,,art/detail/entity-crop_oats.svg,Look > field > oats > illustration (staged world state),640x480
+world,crop_beans,,art/detail/entity-crop_beans.svg,Look > field > beans > illustration (staged world state),640x480
+world,crop_greens,,art/detail/entity-crop_greens.svg,Look > field > greens > illustration (staged world state),640x480
+world,crop_hemp,,art/detail/entity-crop_hemp.svg,Look > field > hemp > illustration (staged world state),640x480
+world,crop_flax,,art/detail/entity-crop_flax.svg,Look > field > flax > illustration (staged world state),640x480
+world,crop_rest,,art/detail/entity-crop_rest.svg,Look > field > rest > illustration (staged world state),640x480
+world,villager_worker,,art/detail/entity-villager_worker.svg,Look > resident > worker > illustration (staged world state),640x480
+world,villager_builder,,art/detail/entity-villager_builder.svg,Look > resident > builder > illustration (staged world state),640x480
+world,villager_farmer,,art/detail/entity-villager_farmer.svg,Look > resident > farmer > illustration (staged world state),640x480
+world,villager_child,,art/detail/entity-villager_child.svg,Look > resident > child > illustration (staged world state),640x480
+world,wood_grove,,art/detail/entity-wood_grove.svg,Look > wood > illustration (staged world state),640x480
+world,construction_site,,art/detail/entity-construction_site.svg,Look > unfinished wall stretch > illustration (staged world state),640x480
+world,raider_camp,,art/detail/entity-raider_camp.svg,Look > raiders’ camp > illustration (staged world state),640x480
+world,trade_caravan,,art/detail/entity-trade_caravan.svg,Towns > incoming tribute > illustration (staged world state),640x480

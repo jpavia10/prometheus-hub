@@ -38,13 +38,17 @@ export function stockFacts(R,g) {
     Number.isFinite(R.rate?.[g]) && ["Estimated rate",R.rate[g].toLocaleString("en-US",{maximumFractionDigits:1,signDisplay:"exceptZero"})+" / min"]
   ].filter(Boolean);
 }
-export function installInspection(C) {
+export function installInspection(C, repositionNotice=()=>{}) {
   const {el,R}=C;
   const modal=el("dialog",{id:"plate-view","aria-labelledby":"plate-name"});
+  // The shared status element can move into any open dialog. Replace only
+  // this section so changing an illustration never removes that element.
+  const section=el("section",{});
+  modal.append(section);
   document.body.append(modal);
   const close=()=>modal.close();
   let turn=0;
-  modal.addEventListener("close",()=>{if (!modal.open) { turn++; modal.replaceChildren(); }});
+  modal.addEventListener("close",()=>{if (!modal.open) { turn++; section.replaceChildren(); repositionNotice(); }});
   modal.addEventListener("click",e=>{if(e.target===modal)close();});
   modal.addEventListener("keydown",e=>e.stopPropagation());
   const button=(text,onclick,attrs={})=>el("button",{type:"button",class:"plate-action",onclick,...attrs},text);
@@ -61,11 +65,11 @@ export function installInspection(C) {
     if(typeof image==="function")loadDetailManifest().then(m=>render(image(m)));
     else render(image);
     const back=button("×",close,{class:"plate-close","aria-label":"Close details"});
-    modal.replaceChildren(el("section",{},back,art,el("div",{class:"plate-copy"},
+    section.replaceChildren(back,art,el("div",{class:"plate-copy"},
       el("small",{},kind),el("h2",{id:"plate-name"},name),copy?el("p",{},copy):null,
       rows.length?el("dl",{},...rows.flatMap(([k,v])=>[el("dt",{},k),el("dd",{},v)])):null,
-      links.length?el("div",{class:"plate-links"},...links):null,body)));
-    if(!modal.open) modal.showModal();
+      links.length?el("div",{class:"plate-links"},...links):null,body));
+    if(!modal.open) { modal.showModal(); repositionNotice(); }
     modal.scrollTop=0;
     back.focus({preventScroll:true});
   }
