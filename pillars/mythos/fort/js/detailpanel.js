@@ -133,6 +133,11 @@ export function detailArtNode(el, { type, entity, good, level = 1, label = "", m
       loading: "lazy",
       decoding: "async",
     });
+    // Keep the live portrait visible while the selected illustration decodes.
+    if (fallbackNode && typeof window!=="undefined") {
+      wrap.append(fallbackNode);
+      img.onload=()=>fallbackNode.remove();
+    }
     img.onerror = () => {
       wrap.classList.add("dp-art-fallback");
       wrap.removeAttribute?.("aria-label"); wrap.removeAttribute?.("tabindex"); wrap.removeAttribute?.("role");
@@ -204,7 +209,7 @@ export function productionFor({ R, b, type, level = 1 } = {}) {
   const scale = MORE(level) * grown(bulk(b));
 
   if (m) {
-    for (const r of ["wood", "stone", "food", "iron", "gold"]) {
+    for (const r of ["wood", "stone", "food", "iron", "gold", "clay", "sand"]) {
       if (m[r] > 0) {
         outputs.push({ key: r, label: goodLabel(r), perMin: Math.round(m[r] * scale * 10) / 10 });
       }
@@ -254,7 +259,7 @@ export function storageFor({ R, b, type, level = 1 } = {}) {
     const mult = ROOM(level) * (b ? grown(bulk(b)) : 1);
     for (const [r, base] of Object.entries(h)) {
       const share = Math.round(base * mult);
-      const have = R && R.res ? Math.round(R.res[r] || 0) : null;
+      const have = R && R.res ? Math.floor(R.res[r] || 0) : null;
       const cap = R && R.cap ? Math.round(R.cap[r] || 0) : null;
       holds.push({ key: r, label: goodLabel(r), share, have, cap });
     }
@@ -265,7 +270,7 @@ export function storageFor({ R, b, type, level = 1 } = {}) {
     const y = R.yards.get(b.id);
     if (y && y.goods) {
       for (const [g, amt] of Object.entries(y.goods)) {
-        if (amt >= 0.5) yard.push({ key: g, label: goodLabel(g), amount: Math.round(amt) });
+        if (amt >= 1) yard.push({ key: g, label: goodLabel(g), amount: Math.floor(amt) });
       }
     }
   }
@@ -297,7 +302,7 @@ export function detailData({
   const V = R && R.people ? R.people : null;
   const staffList = V && b ? V.staff(b.id) : [];
   const homeList = V && b ? V.home(b.id) : [];
-  const reqHands = MAKES[type] && MAKES[type].hands ? MAKES[type].hands : 0;
+  const reqHands = Math.round((MAKES[type]?.hands || 0) * grown(bulk(b)) * 2) / 2;
   const bedCap = BEDS[type] ? lodges(type, level, b ? bulk(b) : 1) : 0;
 
   const production = productionFor({ R, b, type, level });

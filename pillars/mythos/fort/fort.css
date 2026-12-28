@@ -411,7 +411,12 @@ button.bin-row {width:100%;text-align:left}
   body[data-mode=build] #card[data-catalog="1"] {bottom:calc(78px + var(--safe-b));max-height:calc(100dvh - 156px - var(--safe-t) - var(--safe-b));overflow:auto}
 }
 @media(max-height:560px){
-  #tray.menu #pieces {flex-basis:68px}
-  #tray.menu {min-height:0}
+  #tray.menu #pieces {flex-basis:92px}
+  #tray.menu {min-height:0;max-height:calc(100dvh - 76px - var(--safe-t) - var(--safe-b))}
   #plate-view .plate-copy {padding:9px 14px 12px}
 }
+#card .dp-art-wrap>img {grid-area:1 / 1;position:relative;z-index:1}
+#card .dp-art-wrap>canvas {grid-area:1 / 1}
+#card .dp-art-wrap[role=button]::after {z-index:2}
+#militia-art {width:100%;margin-top:10px;color:var(--brass)}
+#militia-art:hover {color:var(--ink)}

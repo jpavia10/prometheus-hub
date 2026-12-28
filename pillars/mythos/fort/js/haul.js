@@ -100,6 +100,8 @@ export class Haul {
   pick(h) {
     const R = this.R, byHand = (g, amt) => { const c = handCap(g); return c > 0 && amt > .01 && amt <= c; };
     let cap = h.cart ? CART : MAN; const ordered = this.order(); for (const [id, w] of ordered) { if (!w.need || w.held) continue; const b = w.load ? w : R.about(id, w); /* gold weighs little for what it is worth */ cap = w.load && w.need.gold ? (h.cart ? 2000 : HAND_CAP.gold) : h.cart ? CART : MAN; if (!b) continue; const left = this.left(id, w), n = sum(left), cartJob = needsCart(left); if (!n || h.cart && !cartJob && n < MAN * 3) continue; const space = w.load ? cap : LIE - sum(this.lies(w)) - sum(this.coming(id)); if (space <= .01) continue; const keys = w.load ? [...USE, ...Object.keys(left).filter((k) => !USE.includes(k))] : sequence(w); const y = this.yard(id, w, b), first = keys.find((g) => left[g] > .01 && (h.cart || byHand(g, left[g]))); if (!first) continue; const from = w.src || this.depot(first, y[0], y[1]), load = {}; /* carts take literal heavy/bulk loads up to CART; foot porters obey per-good HAND_CAP */ let room = Math.min(space, h.cart ? cap : Math.min(cap, handCap(first))); for (const g of keys) { if (!(left[g] > .01) || room <= 0) continue; if (!h.cart && !byHand(g, left[g])) continue; if (g !== first && !w.src) { const d = this.depot(g, y[0], y[1]); if (d[0] !== from[0] || d[1] !== from[1]) continue; } const k = Math.min(room, left[g]); load[g] = k; room -= k; if (!h.cart) break; } if (!sum(load)) continue;
+      // A long stream of household refills must not monopolize the only wagon.
+      if (h.cart && (!w.load || w.homeId)) this.homeTurn = !w.homeId;
       h.from = from; h.w = id; h.load = load;
       h.drops = h.cart && !w.load && !w.src ? [{ id, load: { ...load }, yard: y }] : null;
       if (h.drops && sum(load)<CART) this.fillRoute(h,ordered);
@@ -124,23 +126,25 @@ export class Haul {
         if (h.yard === y.k && h.load) for (const g in h.load) left[g] = (left[g] || 0) - h.load[g];
       }
       if (on >= 4) continue;
-      const g = USE.find(k=>left[k]>=1 && handCap(k)>0) || USE.find(k=>left[k]>=1);
-      if (!g) continue;
-      const limit = handCap(g);
+      const ready = USE.filter(k=>left[k]>=1);
+      if (!ready.length) continue;
       let h;
-      if (!limit || left[g] >= MAN) {
+      if (ready.some(k=>!handCap(k) || left[k]>=MAN)) {
+        if (!this.hands.some(q=>q.cart)) this.crew();
         h = this.hands.find(q=>q.cart && !q.of && q.st==="idle");
-        if (!h && limit===0) {
-          this.crew();
-          h = this.hands.find(q=>q.cart && !q.of && q.st==="idle");
-          if (!h) continue;
-        }
       }
+      const g = h ? ready.find(k=>!handCap(k)) || ready[0] : ready.find(k=>handCap(k)>0);
+      if (!g) continue;
       if (!h) {
         h = this.hands.find(q=>q.of===y.k && q.st==="idle");
         if (!h) this.hands.push(h = {id:++this.n,cart:false,of:y.k,x:y.x,y:y.y,a:0,st:"idle",w:null,load:null,t:0,s:0,walked:0});
       }
-      h.load = { [g]: Math.min(h.cart ? BACK : limit, left[g]) };
+      h.load = { [g]: Math.min(h.cart ? BACK : handCap(g), left[g]) };
+      // A sawmill ships beams and planks from the same door to the same store.
+      if (h.cart && WOOD.includes(g)) for (const k of WOOD) {
+        const room = BACK - sum(h.load);
+        if (k!==g && left[k]>=1 && room>.01) h.load[k] = Math.min(room,left[k]);
+      }
       h.yard = h.of = y.k;
       y.old = 0;
       this.go(h,"take",y.x,y.y);
@@ -148,7 +152,23 @@ export class Haul {
     }
   }
   /* the jobs, the ones he wants first at the front, then as they were given */
-  order() { const L = [...Object.entries(this.R.works), ...Object.entries(this.loads)]; return L.map((e, i) => [e, i]).sort((a, b) => (b[0][1].pri || (b[0][1].load ? .5 : 0)) - (a[0][1].pri || (a[0][1].load ? .5 : 0)) || a[1] - b[1]).map((e) => e[0]); }
+  order() {
+    const jobs = Object.entries(this.R.works);
+    const all = [...jobs,...Object.entries(this.loads)];
+    // For a single wagon, spread partial loads across equally urgent foundations.
+    // With two or more wagons the first already travels while the second is loading.
+    const spread = jobs.length>=3 && this.carts()===1 && jobs.every(([,w])=>w.k==="up" && !w.src);
+    // Keep serving the original head until supplied, without holding every other
+    // foundation behind one site. Normal priority and pause controls still win.
+    if (!spread) this.lead = null;
+    else this.lead ||= jobs[0][0];
+    return all.map(([id,w],i)=>{
+      const priority = w.pri || (w.homeId ? (this.homeTurn ? .5 : -.5) : w.load ? .5 : 0);
+      const progress = spread && id!==this.lead && w.k==="up" && w.need && !w.src
+        ? (sum(w.got) + sum(this.coming(id))) / (sum(w.need)||1) : 0;
+      return {id,w,i,priority,progress};
+    }).sort((a,b)=>b.priority-a.priority || a.progress-b.progress || a.i-b.i).map(({id,w})=>[id,w]);
+  }
   crew() { for (const [cart, want] of [[false, this.porters()], [true, this.carts()]]) { let n = 0; for (const h of this.hands) if (h.cart === cart && (!h.of || h.cart)) n++; const c = this.R.w.camp || this.R.centre() || [0, 0]; for (; n < want; n++) this.hands.push({ id: ++this.n, cart, x: c[0], y: c[1], a: 0, bx: c[0], by: c[1] - TOW, st: "idle", w: null, load: null, t: 99, s: 0, walked: 0 }); if (n > want) { const spare = this.hands.filter((h) => h.cart === cart && !h.of && h.st === "idle").slice(0, n - want); this.hands = this.hands.filter((h) => !spare.includes(h)); } } }
   step(dt) {
     const R = this.R; this.look = (this.look || 0) - dt; if (this.look <= 0) { this.look = .32; if (Object.keys(R.works).length || Object.keys(this.loads).length || this.heaps.length || this.hands.some((h) => h.st !== "idle")) this.crew(); else if (this.hands.length && this.hands.every((h) => h.of || h.t > 6)) this.hands = this.hands.filter((h) => h.of); // Reserve one returning cart for a starved workplace before the next construction trip.

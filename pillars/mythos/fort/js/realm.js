@@ -219,7 +219,7 @@ export class Realm {
       // Use the same material limit as a visible site and leave completion to its live callback.
       const reach = w.need && this.haul ? this.haul.reach(w) : 1;
       const hands = Math.min(this.crew, w.men || this.hands(w.T));
-      const work = mins * 30 * Math.pow(hands / this.hands(w.T), .8);
+      const work = !this.haul ? left : mins * 30 * Math.pow(hands / this.hands(w.T), .8);
       const k = Math.min(left, work, w.T - w.t - .5, reach*w.T-w.t); if (k > 0) { w.t += k; left -= k; } if (left <= 0) break; } } this.last = now; if (mins < 2 || !this.any) return null; const was = Object.fromEntries(RES.map((r) => [r, this.res[r]])); const k = use ? Math.max(1, Math.ceil(mins / 20)) : 1, part = mins / k, rest = {}; for (let i = 0; i < k; i++) { this.rate.food = Math.max(0, this.rate.food); this.asleep = true; const hadLogs = this.fellers ? this.fellers.piles() : 0; this.gain(part * .5); if (this.fellers) this.fellers.away(part, this.fellers.piles() - hadLogs, now - (k - 1 - i) * part * 6e4); if (this.trades) this.trades.away(part * .5, rest); this.asleep = false; if (this.fields) this.fields.away(part * .5); if (this.haul && !this.instant) this.haul.settle(); if (use) use(part); } this.census(); const got = {}; for (const r of RES) if (this.res[r] - was[r] >= 1) got[r] = Math.floor(this.res[r] - was[r]); this.back = Object.keys(got).length ? { mins: Math.round(mins), got } : null; return this.back; }
   /* every absence goes by one rule, whether he closed the game or only looked away: the town works, and its people wear out, burn, drink and dig as they do when he watches. Before, a closed game stood the workshops
      still while everything was used up, and a page left open did the reverse (tools/fort/weeks.mjs, FD-1) */
@@ -241,7 +241,9 @@ export class Realm {
   /* what is paid leaves the stores as it lies there: beams for beams, planks for planks. When there aren't enough of one kind, another kind stands in for it and is hewn on the spot, which takes longer.
      spent: the goods that went out, for the carriers */
   pay(cost, times = 1, type, goods) { this.spent = null; if (this.free || !cost) return true; if (this.short(cost, times)) return false; const all = {}; for (const r in cost) all[r] = cost[r] * times; this.spent = this.draw(goods || goodsOf(all, type)); return true; }
-  draw(goods) { const out = {}, p = this.res; let miss = 0; for (const g in goods) { const n = goods[g]; if (!WOOD.includes(g)) { p[g] -= n; out[g] = n; continue; } const k = Math.min(n, p[g]); p[g] -= k; if (k > 0) out[g] = (out[g] || 0) + k; miss += n - k; } for (const w of WOOD) { if (miss <= 0) break; const k = Math.min(miss, p[w]); p[w] -= k; if (k > 0) out[w] = (out[w] || 0) + k; miss -= k; } return out; }
+  // Preview uses a copy so the confirmation can name the same timbers as the paid bill.
+  preview(goods) { return this.draw(goods, {...this.res}); }
+  draw(goods, p = this.res) { const out = {}; let miss = 0; for (const g in goods) { const n = goods[g]; if (!WOOD.includes(g)) { p[g] -= n; out[g] = n; continue; } const k = Math.min(n, p[g]); p[g] -= k; if (k > 0) out[g] = (out[g] || 0) + k; miss += n - k; } for (const w of WOOD) { if (miss <= 0) break; const k = Math.min(miss, p[w]); p[w] -= k; if (k > 0) out[w] = (out[w] || 0) + k; miss -= k; } return out; }
   /* what can be picked out of the remains (Joseph, 23 Dec: "you don't get all the resources back. It's kind of like scavenging"). Dressed stone lasts, timber splits, and what was paid in gold and food is gone */
   salvage(cost) { const o = {}; for (const r in cost) { const n = Math.floor(cost[r] * (SCRAP[r] || 0)); if (n) o[r] = n; } return o; }
   refund(cost, part = .5) { if (this.free || !cost) return; for (const r in cost) this.res[r] = Math.min(Math.max(this.cap[r], this.res[r]), this.res[r] + Math.floor(cost[r] * part)); }

@@ -44,7 +44,7 @@ export function installInspection(C) {
   document.body.append(modal);
   const close=()=>modal.close();
   let turn=0;
-  modal.addEventListener("close",()=>{turn++;modal.replaceChildren();});
+  modal.addEventListener("close",()=>{if (!modal.open) { turn++; modal.replaceChildren(); }});
   modal.addEventListener("click",e=>{if(e.target===modal)close();});
   modal.addEventListener("keydown",e=>e.stopPropagation());
   const button=(text,onclick,attrs={})=>el("button",{type:"button",class:"plate-action",onclick,...attrs},text);
@@ -69,14 +69,14 @@ export function installInspection(C) {
     modal.scrollTop=0;
     back.focus({preventScroll:true});
   }
-  function index(items,head,kind,inspect) {
+  function index(items,head,kind,inspect,extra=null) {
     const search=el("input",{type:"search",placeholder:"Search "+kind.toLowerCase(),"aria-label":"Search "+kind.toLowerCase()});
     const list=el("div",{class:"plate-list"});
     const filter=()=>{
       const q=search.value.trim().toLowerCase();
       const matches=items.filter(([key,label])=>(label+" "+key).toLowerCase().includes(q));
-      list.replaceChildren(...matches.map(([key,label,value])=>button(label,()=>inspect(key,filterBack),{"data-entry":key})));
-      matches.forEach(([,label,value],i)=>{if(value!=null)list.children[i].append(el("b",{},value));});
+      list.replaceChildren(...matches.map(([key,label])=>button(label,()=>inspect(key,filterBack),{"data-entry":key})));
+      matches.forEach(([,,value],i)=>{if(value!=null)list.children[i].append(el("b",{},value));});
       if(!matches.length) list.append(el("p",{},"No match. Try a shorter name."));
     };
     let scroll=0;
@@ -85,18 +85,17 @@ export function installInspection(C) {
       modal.scrollTop=scroll;
       search.focus({preventScroll:true});
     }
-    const body=el("div",{},search,list);
+    const body=el("div",{},search,extra ? extra(filterBack) : null,list);
     list.addEventListener("click",()=>{scroll=modal.scrollTop;},true);
     search.oninput=filter;
     filter();filterBack();
   }
-  C.inspectGood=(g,back)=>{
+  C.inspectGood=(g,back,backText="All goods")=>{
     const related=g==="wood"?WOOD:WOOD.includes(g)?["wood",...WOOD.filter(k=>k!==g)]:[];
-    const links=related.map(k=>button(goodsName(k)+" · "+number(available(R,k)),()=>C.inspectGood(k,back)));
-    if(back)links.unshift(button("All goods",back));
+    const links=related.map(k=>button(goodsName(k)+" · "+number(available(R,k)),()=>C.inspectGood(k,back,backText)));
+    if(back)links.unshift(button(backText,back));
     show(goodsName(g),"Town stores",m=>goodArtUrlFor(g,m),[notes[g],WARE[g]?.from,WARE[g]?.to].filter(Boolean).join(" "),stockFacts(R,g),links);
   };
-  C.goodButton=(g,icon)=>button(icon,()=>C.inspectGood(g),{class:"inspect-good","data-stock":g,"aria-label":"Inspect "+goodsName(g)});
   C.allGoods=async()=>{
     const manifest=await loadDetailManifest();
     if(!manifest?.goods)return C.toast("The goods list didn't load. Reopen it to retry.");
@@ -109,15 +108,20 @@ export function installInspection(C) {
     if(k.at)stats.push(["Trains at",TYPES[k.at]?.label||title(k.at)]);
     for(const [key,label] of [["hp","Base health"],["dmg","Attack"],["arm","Armour"],["reach","Reach"],["v","Speed"]])
       if(Number.isFinite(k[key]))stats.push([label,String(k[key])]);
+    if(k.time) stats.push(["Training time",k.time+" s"]);
+    if(k.cost) stats.push(["Training cost",Object.entries(k.cost).filter(([,n])=>n>0).map(([g,n])=>number(n)+" "+goodsName(g).toLowerCase()).join(", ")]);
     const actions=back?[button("All units",back)]:[];
+    if(k.gear?.length && !k.foe && !k.hero && !k.lord) actions.push(button("Weapons",()=>C.inspectGood("arms",()=>C.inspectUnit(u,m,back),"Unit details")));
     show(k.name,k.hero||k.lord?"Heroes":k.foe?"Opponents":"Army",a=>entityArtUrlFor(unitEntityId(u),a),k.say,stats,actions);
   };
   C.unitButton=(u,m)=>button("Inspect "+U[u].name,()=>C.inspectUnit(u,m),{class:"inspect-unit","data-unit":u});
   C.allUnits=()=>index(Object.entries(U).map(([u,k])=>[u,k.name,k.hero||k.lord?"Hero":k.foe?"Foe":TYPES[k.at]?.label]),
-    "Units and heroes","Units",(u,back)=>C.inspectUnit(u,null,back));
+    "Units and heroes","Units",(u,back)=>C.inspectUnit(u,null,back),
+    back=>button("Militia illustration",()=>show("Militia","Army reference",a=>entityArtUrlFor("unit_militia",a),
+      "An illustration of the town guard. Militia has no separate training order in this town.",[],[button("Unit guide",back)]),{id:"militia-art"}));
   C.haulDetails=()=>{
-    const H=R.haul, carts=H.hands.filter(h=>h.cart && h.st!=="idle");
-    const rows=[["Carts working",carts.length+" / "+H.carts()]];
+    const H=R.haul, carts=(H?.hands || []).filter(h=>h.cart && h.st!=="idle");
+    const rows=[["Carts working",carts.length+" / "+(H?.carts()||0)]];
     for (const h of carts) rows.push([({go:"Fetching",load:"Loading",carry:"Delivering",drop:"Unloading",take:"Collecting",lift:"Loading",back:"Returning",put:"Unloading"})[h.st]||"On route",
       Object.entries(h.load||{}).map(([g,n])=>number(n)+" "+goodsName(g).toLowerCase()).join(", ")||"Empty"]);
     show("Hauling","Building works",a=>entityArtUrlFor("haul_cart",a),"Cart loads and destinations are assigned as sites become ready.",rows);
