@@ -105,3 +105,107 @@ test('hewn stock, replacements and short or obstructed jobs respect the original
     assert.equal(yardFrame({...q,...override}),false);
   assert.equal(plot({...q,bond:0},null,32).lifts.length,0);
 });
+
+import { Realm } from '../../pillars/mythos/fort/js/realm.js';
+import { footFor, tilesOf } from '../../pillars/mythos/fort/js/pieces.js';
+import { buildReadout, craftAt, incomingLoad } from '../../pillars/mythos/fort/js/foreman.js';
+import { goodsOf } from '../../pillars/mythos/fort/js/goods.js';
+
+// Disposable camp with real payment, hands, stock reservations and hauling.
+function camp(list=[],save=null){
+  const world={
+    plot:{x0:2125,y0:2125,center:[2500,2500]},camp:[2504.6,2502.6],town:()=>list,
+    name:(x,y)=>world.get(Math.floor(x),Math.floor(y))[0]?.type||null,
+    get:(x,y)=>list.filter(b=>tilesOf(b).some(([i,j])=>i===x&&j===y)),
+    bigAt:()=>null,stack:()=>1,steps:()=>0,h:()=>0,top:()=>1,climb:()=>0,
+    wet:()=>false,steep:()=>false
+  };
+  const r=new Realm(world,save,1e12);
+  new Haul(r,save?.heaps);
+  r.raid.at=1e9;
+  if(!save)Object.assign(r.res,{logs:850,beams:650,planks:650,stone:850});
+  return r;
+}
+function pay(r,type,x){
+  const b={id:type,type,x,y:2501,foot:footFor(type),rotation:0,level:1,owner:'joseph'};
+  const cost=r.toward(b), goods=goodsOf(cost,type,1), before={...r.res};
+  assert.equal(r.pay(cost,1,null,goods),true);
+  r.w.town().push(b);
+  r.changed([b]);
+  const w=r.job(b,'up');
+  for(const [g,n] of Object.entries(w.need))close(before[g]-r.res[g],n);
+  assert.equal(w.bond,1);
+  return w;
+}
+
+test('the readout and rig survive a real set-aside, save, reload and second site',()=>{
+  const r=camp(), w=pay(r,'sawmill',2494),other=pay(r,'warehouse',2499);
+  const j=plot(spec('sawmill',1,0,w.need),null,w.T);
+  const [l]=j.lifts;
+  assert.ok(l);
+  for(let i=0;i<3000 && w.t/w.T<(l.a+l.b)*.5;i++){
+    r.step(.1);
+    for(const site of [w,other]){
+      const worked=used(site.need,site.t/site.T,site);
+      for(const k in worked)assert.ok(worked[k]<=(site.got[k]||0)+.01);
+    }
+  }
+  assert.ok(l.a<w.t/w.T && w.t/w.T<l.b);
+  assert.match(craftAt(w,j),/drying rack/);
+  const stopped=w.t;
+  w.held=1;
+  for(let i=0;i<50;i++)r.step(.1);
+  close(w.t,stopped);
+  assert.equal(w.hands,0);
+  assert.equal(buildReadout(r,'sawmill',j)[0],'Set aside');
+  const save=JSON.parse(JSON.stringify(r.save(1e12)));
+  const restored=camp(r.w.town(),save), fresh=restored.works.sawmill;
+  assert.ok(Math.abs(fresh.t-stopped)<.012);
+  assert.deepEqual(fresh.need,w.need);
+  const next=plot(spec('sawmill',1,0,fresh.need),null,fresh.T);
+  assert.deepEqual(next.lifts,j.lifts);
+  fresh.held=0;
+  for(let i=0;i<4000 && Object.keys(restored.works).length;i++)restored.step(.1);
+  assert.deepEqual(restored.works,{});
+  assert.deepEqual(buildReadout(restored,'sawmill'),['Construction complete','100%']);
+});
+
+test('a suspended load reports the shortage and a call-off returns its paid materials',()=>{
+  // Start with sawn wood above the automatic hand-hewing thresholds.
+  const r=camp();
+  Object.assign(r.res,{logs:500,beams:900,planks:650});
+  // An empty control camp earns the same passive resources over these ticks.
+  const control=camp();
+  Object.assign(control.res,r.res);
+  const tick=dt=>{r.step(dt);control.step(dt);};
+  const w=pay(r,'warehouse',2494);
+  const j=plot(spec('warehouse',1,0,w.need),null,w.T);
+  const at=j.lifts[0];
+  for(let i=0;i<3000 && w.t/w.T<at.a+.005;i++)tick(.05);
+  assert.ok(w.t/w.T<at.b && w.t/w.T>at.a);
+  const stock=JSON.stringify([r.res,w]);
+  buildReadout(r,'warehouse',j);
+  assert.equal(JSON.stringify([r.res,w]),stock);
+  r.cancel('warehouse');
+  const b=r.w.town().pop();r.changed([b]);
+  for(let i=0;i<1600;i++)tick(.1);
+  assert.equal(r.works.warehouse,undefined);
+  assert.equal(r.haul.heaps.length,0);
+  for(const k in w.need)close(control.res[k],r.res[k]);
+});
+
+test('the camera follows only the active delivery and never books its cargo twice',()=>{
+  const need=bills.warehouse, got={stone:120,logs:180,beams:20};
+  const w={k:'up',t:37*reach(need,got),T:37,wait:true,hands:2,need,got,bond:1,eta:0};
+  const cart={cart:true,st:'carry',w:'site',load:{beams:100,planks:60}};
+  const haul={started:()=>true,hands:[{w:'other',st:'drop',drops:[{id:'site'}]},cart]};
+  const R={works:{site:w},haul,about:()=>({type:'warehouse'})};
+  const j=plot(spec('warehouse'),null,w.T),snap=JSON.stringify(R);
+  assert.match(craftAt(w,j),/Holding/);
+  assert.deepEqual(buildReadout(R,'site',j),['Waits for beams','63% · 20 of 120 beams delivered']);
+  assert.equal(incomingLoad(haul,'site'),cart);
+  assert.deepEqual(buildReadout(R,'site',j,cart),['Cart on the way','63% · 20 of 120 beams delivered']);
+  assert.equal(JSON.stringify(R),snap);
+  cart.st='idle';
+  assert.equal(incomingLoad(haul,'site'),undefined);
+});

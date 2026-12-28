@@ -77,3 +77,52 @@ export function bedsSay(R, per = 3) {
   const b = beds(R); if (!b.n) return ""; if (!b.out) return b.all > b.n ? `Everyone has a bed at home, and there is room for ${say(Math.max(1, b.all - b.n))} more.` : "Everyone has a bed at home."; const more = Math.max(1, Math.ceil(b.out / per)), help = `${more === 1 ? "One more house gives" : `${Cap(say(more))} more houses give`} them a roof.`;
   return `${b.open ? `${Cap(say(b.camp))} sleep in the settlers' camp, and ${say(b.open)} ${b.open === 1 ? "has" : "have"} to lie down by the fire.` : `${b.out === 1 ? "One sleeps" : `${Cap(say(b.out))} sleep`} in the settlers' camp.`} ${help}`;
 }
+
+
+// Site cards and the construction camera name the same operation.
+const craft = {
+  ground:"Preparing the ground", footing:"Laying footings", sill:"Bedding the sill",
+  frame:"Building the walls", floor:"Laying the floor", rafters:"Raising the roof frame",
+  stakes:"Setting stakes", wattle:"Weaving wattle", panels:"Plastering",
+  roof:"Covering the roof", ridge:"Capping the ridge", chimney:"Building the chimney",
+  joinery:"Fitting doors and windows", dressing:"Finishing the yard"
+};
+
+export function craftAt(w,job){
+  if(!w?.hands || w.held || w.eta>0 || !job)return "";
+  const p=w.t/w.T;
+  const phase=job.phases.find(f=>f.start<=p && p<f.end);
+  if(!phase)return "";
+  if(phase.removing)return "Dismantling · "+phase.name;
+  const model=job.box.plain?.key||"";
+  if(job.lifts?.some(l=>l.a<=p && p<l.b)){
+    if(w.wait)return "Holding the beam in place";
+    if(model.startsWith("big_lumberyard:"))return "Hoisting the shed beam";
+    if(model.startsWith("big_sawmillyard:"))return /:[34]$/.test(model)?"Hoisting the pit rail":"Hoisting the drying rack beam";
+    if(model.startsWith("big_warehouseyard:"))return "Hoisting the loading bay beam";
+    return "Hoisting the wall plate";
+  }
+  return phase.name==="frame" && job.lifts?.length && model ? "Raising the timber frame" : craft[phase.name];
+}
+
+// The current stop owns a cart in motion. Its other drops cannot be
+// counted as receipts, or used to steer a different site's camera.
+export function incomingLoad(H,id){
+  return H?.hands.find(h=>h.w===id && h.st==="drop") ||
+    H?.hands.find(h=>h.w===id && h.st==="carry") ||
+    H?.hands.find(h=>h.w===id && h.st==="load") ||
+    H?.hands.find(h=>h.w===id && h.st==="go");
+}
+
+export function buildReadout(R,id,job,carrier){
+  const w=R.works[id];
+  if(!w)return ["Construction complete","100%"];
+  const s=stateOf(R,id,w,true);
+  const trip=carrier && (carrier.cart?"Cart":"Porter")+
+    ({go:" going to the stores",load:" loading",carry:" on the way",drop:" unloading"})[carrier.st];
+  const action=trip&&!w.held ? trip : s.k==="work" ? craftAt(w,job) || (s.pct>=96?"Clearing the site":"Setting out the site") : s.badge;
+  const missing=lacks(w);
+  const amount=missing ? big(w.got?.[missing]||0)+" of "+big(w.need[missing])+" "+CALL[missing]+" delivered"
+    : w.need?"Materials delivered":"";
+  return [action,[s.pct+"%",amount].filter(Boolean).join(" · ")];
+}
