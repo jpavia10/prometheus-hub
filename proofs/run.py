@@ -1616,7 +1616,11 @@ with sync_playwright() as p:
         pf.goto(FORT, wait_until="load"); pf.wait_for_function("window.__fortReady === true", timeout=90000); pf.wait_for_timeout(500)
         ft["towns"] = pf.evaluate("() => Object.fromEntries(Object.entries(window.__fort.W.towns).map(([k, v]) => [k, v.length || v.n || v.count || 0]))")
         # 2026-12-22: his people wait in tents until there is a home; "Next" puts the right building in his hand and finds it a place; the view tools fold into one button
-        ft["camp"] = pf.evaluate("() => { const F = window.__fort; F.goTo(2504.7, 2502.9, 60); F.draw(9); F.draw(.1); return F.S.camp === true && F.W.towns.joseph.length === 0 && F.S.batches.get('tent:2|0')?.list.n === 1; }"); pf.tap("#goal"); ft["next"] = "Lumber" in pf.inner_text("#card h3") and pf.is_enabled("#card .act.go"); pf.tap("#card .x"); pf.tap("#dock [data-m=look]"); shut = pf.is_visible("#zin"); pf.tap("#more"); ft["tools"] = [shut, pf.is_visible("#zin"), pf.is_visible("#sky")]; pf.tap("#more")
+        ft["camp"] = pf.evaluate("() => { const F = window.__fort; F.goTo(2504.7, 2502.9, 60); F.draw(9); F.draw(.1); return F.S.camp === true && F.W.towns.joseph.length === 0 && F.S.batches.get('tent:2|0')?.list.n === 1; }")
+        # The first use of the building card also warms the model thumbnails
+        # on SwiftShader. Keep the same startup allowance and test the tap.
+        pf.tap("#goal", timeout=90000)
+        ft["next"] = "Lumber" in pf.inner_text("#card h3") and pf.is_enabled("#card .act.go"); pf.tap("#card .x"); pf.tap("#dock [data-m=look]"); shut = pf.is_visible("#zin"); pf.tap("#more"); ft["tools"] = [shut, pf.is_visible("#zin"), pf.is_visible("#sky")]; pf.tap("#more")
         pf.evaluate("() => { window.__fort.goTo(2500, 2500, 15); window.__fort.pick('wall'); window.__fort.draw(9); }")
         pf.click("#dock [data-m=build]"); pf.evaluate("() => window.__fort.draw(9)"); ft["draw"] = pf.evaluate("() => ({ calls: window.__fort.S.stats.calls, tris: window.__fort.S.stats.tris })")
         fx, fy = pf.evaluate("() => [Math.floor(window.__fort.S.cam.x), Math.floor(window.__fort.S.cam.y)]")
@@ -1823,11 +1827,29 @@ with sync_playwright() as p:
           const F = window.__fort;
           F.goTo(x,y,40); F.placeAt('barracks',x,y); F.draw(.1);
         }""", [fx - 8, fy + 8])
-        # Drain the prior WebGL fixture before timing the physical tap. The
-        # barracks placement card still has to be visible, stable and enabled.
-        pf.evaluate("""() => new Promise(resolve => requestAnimationFrame(() =>
-          requestAnimationFrame(() => resolve(true))))""")
-        pf.locator("#card .act.go").tap(timeout=75000)
+        # As with the building itself, send a real touch to an exposed point.
+        # On software WebGL, RAF-based locator stability can stall here after
+        # the crew scene. Check two matching hit tests on the page clock.
+        def barracks_button():
+            return pf.evaluate("""() => {
+              const e = document.querySelector('#card .act.go');
+              if (!e || !e.checkVisibility({checkOpacity:true, checkVisibilityCSS:true}) ||
+                  e.matches(':disabled') || e.closest('[inert],[aria-disabled=true]')) return null;
+              const r=e.getBoundingClientRect(), x=r.x+r.width/2, y=r.y+r.height/2;
+              return e.contains(document.elementFromPoint(x,y)) ? [x,y,r.width,r.height] : null;
+            }""")
+        target = barracks_button()
+        for attempt in range(50):
+            pf.wait_for_timeout(100)
+            point = barracks_button()
+            if point and point == target:
+                break
+            target = point
+        else:
+            raise AssertionError("Barracks build control hidden, disabled, moving or covered")
+        pf.touchscreen.tap(*point[:2])
+        pf.wait_for_function("([x,y]) => window.__fort.W.towns.joseph.some(b => b.type === 'barracks' && b.x === x && b.y === y)",
+                             arg=[fx - 8, fy + 8], polling=100)
         pf.tap("#dock [data-m=look]")
         pf.evaluate("() => window.__fort.draw(9)")
         tap_barracks(fx - 8, fy + 8, "#card [data-k=axe] small")

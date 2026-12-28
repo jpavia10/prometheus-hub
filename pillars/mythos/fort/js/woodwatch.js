@@ -78,7 +78,9 @@ export function watchTimber({R,S,b,el,wake,done,testDraw,perch}){
     // A single bearing per trip keeps the camera steady around bends.
     const yard=R.yards.get(b.id);
     const look=follow&&g.tree&&yard ? Math.atan2(yard.x-g.tree.x,yard.y-g.tree.y)+.18 : origin.yaw-.24;
-    const yaw=look+side*Math.PI/2;
+    // Face the winding wheel when the crane is selected. Looking down the
+    // jib hides its swing behind the mast for much of the cut.
+    const yaw=look+side*Math.PI/2+(quarry&&level===3?1.39:0);
     const X=Math.sin(yaw), Z=Math.cos(yaw);
     const high=level===3&&mill;
     let x=origin.x,z=origin.z;

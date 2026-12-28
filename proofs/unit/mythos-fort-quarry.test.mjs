@@ -24,10 +24,10 @@ test('Each tile follows only its own share of real stone receipts, even after pi
   close(a.turn*2,a.rate*.05); close(b.turn*3,b.rate*.05);close(c.turn*4,c.rate*.05);
   close(y.goods.stone,2*a.turn+3*b.turn);
   const t=b.turn; y.goods.stone=0;
-  R.stopped[a.b.id]=true;R.census();R.gain(.025);
+  R.pauseProduction(a.b.id,true);R.gain(.025);
   close(a.turn*2,m*.05);close(b.turn,t+b.rate*.025/3);
   close(y.goods.stone,b.rate*.025);close(a.rate,0);
-  delete R.stopped[a.b.id];R.census();R.gain(.1);
+  R.pauseProduction(a.b.id,false);R.gain(.1);
   close(a.turn*2,m*.05+a.rate*.1);
   L.splice(0,1);R.census();assert.ok(!R.quarries.has(a.b.id));
 });
@@ -100,4 +100,23 @@ test('Cable, sling and block remain aligned in all four directions, including on
       assert.equal(parts.has('stoneJib'),grade===3);
     }
   }
+});
+
+test('Pausing the last face stops receipts now and leaves its rack for a porter',()=>{
+  const b=pit(2500,5),L=[b],R=town(L),q=R.quarries.get(b.id),key=quarryKey(b);
+  R.gain(.07);
+  const y=R.yards.get(key), cut=q.turn, goods=y.goods.stone, before=R.res.stone;
+  R.pauseProduction(b.id,true);
+  close(R.res.stone,before);
+  assert.equal(R.yards.get(key),y);
+  assert.equal(R.quarryWait(q),'Work paused');
+  close(q.rate,0);
+  R.gain(.08);
+  close(y.goods.stone,goods);close(q.turn,cut);
+  R.pauseProduction(b.id,false);
+  R.gain(.03);
+  close(y.goods.stone,goods+q.rate*.03);close(q.turn,(cut+q.rate*.03/4)%1);
+  R.pauseProduction(b.id,true);
+  L.length=0;R.census();
+  assert.equal(R.quarries.size,0);assert.equal(R.yards.size,0);
 });

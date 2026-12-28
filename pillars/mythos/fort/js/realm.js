@@ -189,6 +189,12 @@ export class Realm {
       if (w.t < w.T) continue; this.crewAt = [b.x, b.y]; delete this.works[id]; this.census(); this.say("built", { id, b, k: w.k, to: w.to, hands: w.hands, was: w.was, tiles: w.tiles, yard: w.yard });
     }
   }
+  pauseProduction(id,paused) {
+    if(paused)this.stopped[id]=1;
+    else delete this.stopped[id];
+    // The HUD only displays rates. Reassign work before the next receipt.
+    this.census();
+  }
   census() {
     const T = this.w.town(), cap = { ...BASE }, make = { wood: 0, stone: 0, food: 0, iron: 0, gold: 0 }; let beds = 6, want = 0, mills = 0, joy = 0, heals = 0; this.fair = 0; this.guns = []; const old = this.gunTime = this.gunTime || {}; const has = this.has = {}, farms = { n: 0 }; const rooms = [], slots = []; let yard = 0, vault = 0; for (const b0 of T) { let b = b0; const wk = this.works[b.id]; if (wk) { if (wk.k === "up") continue; if (wk.k === "grow") b = wk.was; else if (wk.hands && !wk.eta) continue; } const l = b.level || 1, s = bulk(b), k = MORE(l) * grown(s) * (b.type === "hunter" ? (this.w.game ? this.w.game(b, T) : 1) * (this.hunt ? this.hunt.help() : 1) : b.type === "falconry" && this.w.game ? .5 + .5 * this.w.game(b, T) : b.type === "lumber" && this.fellers ? this.fellers.yieldOf(b) : 1), x = helps(b.type, planned(b)); if (b.type === "workshop") yard += crewOf(l, s); joy += x.joy; has[b.type] = (has[b.type] || 0) + 1; if (b.type === "market") this.fair = Math.max(this.fair, l); if (BEDS[b.type]) { const n = lodges(b.type, l, bulk(b)); beds += n; rooms.push({ b: b0, n }); } else if (x.beds) { const n = Math.round(x.beds * LODGE(l)); if (n) { beds += n; rooms.push({ b: b0, n }); } } if (HOLDS[b.type]) for (const r in HOLDS[b.type]) cap[r] += Math.round(HOLDS[b.type][r] * ROOM(l) * grown(s)); if (b.type === "goldsmith") vault = Math.max(vault, VAULT[l] || 0); const m = MAKES[b.type]; if (m && !this.stopped[b.id] && !(this.fires && this.fires.shut(b0.id))) { const hands = Math.round(m.hands * grown(s) * 2) / 2; want += hands; slots.push({ b: b0, n: hands, l: k }); for (const r of RES) if (m[r]) make[r] += m[r] * k * (b.type === "lumber" && this.hearths ? this.hearths.timber(b) : 1) * (r === "gold" && this.finery ? this.finery.clerks(b.type) : 1); if (b.type === "farm") { if (this.fields) make.food -= m.food * k; else farms.n += m.food * k; } } if (b.type === "windmill" || b.type === "watermill") mills += k; if (CHEER[b.type]) joy += CHEER[b.type] * k; if (b.type === "healer") heals += k; const g = GUNS[b.type]; if (g) { const f = b.foot || [0, 0, 1, 1]; if (old[b.id] === undefined) old[b.id] = 0; this.guns.push({ id: b.id, g, x: b.x - f[0] + f[2] / 2, y: b.y - f[1] + f[3] / 2, dmg: g.dmg * MORE(l) * x.guns, reach: g.reach + .5 * (l - 1) + x.reach, h: (b.type === "archer" ? 1.1 : .4) + x.reach / VIEW * .5 }); } }
     joy += Math.min(6, Math.max(0, this.kinds() - 1) * 1.2); if (this.comforts) joy += this.comforts.joy(); if (this.baths) joy += this.baths.joy(); if (this.cellars) joy += this.cellars.joy(); if (this.finery) joy += this.finery.joy(); if (this.hearths) joy += this.hearths.joy(); if (this.kit) joy += this.kit.joy(); if (this.traders) joy += this.traders.joy(); /* more than one thing to eat */
@@ -206,6 +212,13 @@ export class Realm {
     for (const b of this.w.town()) if (b.type === "sawmill" && !Y.has(b.id) && this.works[b.id]?.k !== "up") {
       const y = old.get(b.id), [x,z] = this.door(b);
       Y.set(b.id, y ? Object.assign(y, { b, x, y:z }) : { k:b.id, b, make:{}, goods:{}, tray:{}, x, y:z });
+    }
+    // Pausing the last active face must not teleport the rack to storage.
+    // An existing yard stays available to porters while production is off.
+    if(this.has?.quarry) for (const b of this.w.town()) {
+      if(b.type!=="quarry" || this.works[b.id]?.k==="up")continue;
+      const k=quarryKey(b), y=old.get(k);
+      if(!Y.has(k) && y)Y.set(k,Object.assign(y,{b,make:{}}));
     }
     for (const [k, o] of old) if (!Y.has(k)) {
       if (o.b.type === "sawmill" && o.run) for (const g in o.run.need) give(this,g,o.run.need[g]);
