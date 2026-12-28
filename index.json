@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "carbon-fort-residential-architecture-20261228-2322",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52407528543",
+   "before": {
+    "ref": "main",
+    "commit": "935640b15828ca2b338bfe2cb84b9afd7d17bab3"
+   },
+   "after": {
+    "ref": "carbon/fort-residential-architecture",
+    "commit": "066496b81acd02c6523b76528826291a5788ba4c"
+   },
+   "taken": "2026-12-28T23:27:00Z"
+  },
+  {
    "label": "astra-fort-yard-construction-20261228-2059",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52384051225",
