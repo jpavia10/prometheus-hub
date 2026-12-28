@@ -13,3 +13,7 @@ Sebastian can recover this work from `astra/fort147-timber` in jpavia10/promethe
 Production 146 matched 19 release files and 512 distinct 640 × 480 WebPs against the checkout at the base. Local tests passed for the bench, estate, woods and timber (46) and the four new drive tests. Chromium drew all three upgraded mill designs with controlled stock. Final visuals and the full suite still need review. Test the drive with `node --test proofs/unit/mythos-fort-milldrive.test.mjs`. Raw logs, beams and planks are drawn as bounded bundles. Exact balances stay in the ledger.
 
 Run `python3 proofs/part.py fort http://127.0.0.1:8000/ --mock-weather` with the checkout served from its root. Use fresh browser storage. Never infer a production pass from a branch screenshot.
+
+### Real-time mill sequence
+
+[Watch the frame saw](../../../artifacts/screenshots/fort147/frame-saw.mp4). This is the game canvas in Chromium with a controlled mill and camera. The tray started with 80 logs. The trade engine took 40 and produced 20 beams and 20 planks, bringing the two output stacks from 12 to 32 each. The camera recorded the engine at fixed intervals of 1/18 simulated second with full staff at the highest grade. Playback does not measure hardware frame rate. The existing water supply is visual. No river restriction or free resources were added.
