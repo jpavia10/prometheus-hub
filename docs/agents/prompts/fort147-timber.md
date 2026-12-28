@@ -6,6 +6,9 @@ Sebastian can recover this work from `astra/fort147-timber` in jpavia10/promethe
 | Checkpoint | Status and dependencies |
 |---|---|
 | Browser proof | Independent test change. The merged [Fort 146 job](https://github.com/jpavia10/prometheus-hub/actions/runs/52208454668/job/161446386696) completed the crew test and timed out on the barracks placement tap. Reframe after the cross-town crew fixture, check the real button, then tap exposed tiles in the correct barracks to inspect and move. Assertions retained. Full rerun pending. |
-| First playable loop | Next up are a working camp and sawmill, three selectable grades each, using the existing tree crews, yards, trade batches and deliveries. |
+| Mill architecture and motion | Independently usable on Fort 146. Player model `big_sawmillyard` has a thatched hand pit, twin pits with a drying loft, then a masonry bed and wheeled frame saw. `millhouse.js` builds it. `milldrive.js` aligns the mechanism with the site and solves each stroke. `milliron.js` supplies the shared moving meshes. `trades.js` reads each real batch and input/output stocks. The existing decorative town models are separate. |
+| Next | Connect the lumber yard to each returning crew and make the machinery easy to watch on a phone. |
+
+Production 146 matched 19 release files and 512 distinct 640 × 480 WebPs against the checkout at the base. Local tests passed for the bench, estate, woods and timber (46) and the four new drive tests. Chromium drew all three upgraded mill designs with controlled stock. Final visuals and the full suite still need review. Test the drive with `node --test proofs/unit/mythos-fort-milldrive.test.mjs`. Raw logs, beams and planks are drawn as bounded bundles. Exact balances stay in the ledger.
 
 Run `python3 proofs/part.py fort http://127.0.0.1:8000/ --mock-weather` with the checkout served from its root. Use fresh browser storage. Never infer a production pass from a branch screenshot.
