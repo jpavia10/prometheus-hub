@@ -125,3 +125,46 @@ test("cottage, house, townhouse: grades 1..5 progress cleanly, stay within 1x1 e
     assert.ok(tris0[0] < tris0[2] && tris0[2] < tris0[4], `${style} LOD0 tris(1<3<5) broken: ${tris0.join(", ")}`);
   }
 });
+
+test("manor: grades 1..5 stay within 3x3 envelope, LOD budgets, zero bare area, grow monotonically, expose interiors, and construct cleanly", async () => {
+  const { BIG } = await import(J + "big.js");
+  const caps = [13500, 6000, 880];
+  const tris0 = [];
+  for (let l = 1; l <= 5; l++) {
+    for (let lod = 0; lod <= 2; lod++) {
+      const B = new Mesh(lod);
+      BIG.manor(B, l);
+      const tris = B.idx.length / 3;
+      assert.ok(B.p.every(Number.isFinite) && B.n.every(Number.isFinite) && B.u.every(Number.isFinite), `manor lv${l} lod${lod}: non-finite`);
+      assert.ok(tris > 0 && tris <= caps[lod], `manor lv${l} lod${lod}: ${tris} > ${caps[lod]}`);
+      let maxXZ = 0;
+      for (let i = 0; i < B.p.length / 3; i++) {
+        const [x, , z] = corner(B, i);
+        maxXZ = Math.max(maxXZ, Math.abs(x), Math.abs(z));
+      }
+      assert.ok(maxXZ <= 1.48, `manor lv${l} lod${lod}: maxXZ ${maxXZ.toFixed(4)} > 1.48`);
+      assert.ok(B.smokes.length >= 1, `manor lv${l} lod${lod}: missing smoke plume`);
+      if (lod === 0) {
+        assert.equal(bareArea(B), 0, `manor lv${l}: bare area ${bareArea(B).toFixed(5)}`);
+        tris0.push(tris);
+        const Bm = new Mesh(0);
+        MODELS.manor(Bm, l);
+        let lMaxXZ = 0;
+        for (let i = 0; i < Bm.p.length / 3; i++) {
+          const [x, , z] = corner(Bm, i);
+          lMaxXZ = Math.max(lMaxXZ, Math.abs(x), Math.abs(z));
+        }
+        assert.ok(lMaxXZ <= 0.48, `MODELS.manor lv${l}: maxXZ ${lMaxXZ.toFixed(4)} > 0.48`);
+        assert.equal(Bm.idx.length, B.idx.length, `MODELS.manor lv${l} delegation mismatch`);
+      }
+    }
+    const I = insideOf(`big_manor:${l}`, "manor", model, 7);
+    assert.ok(I && I.floors >= 2, `manor lv${l} expected >= 2 floors, got ${I && I.floors}`);
+  }
+  assert.ok(tris0[0] < tris0[1] && tris0[1] < tris0[2] && tris0[2] < tris0[3] && tris0[3] < tris0[4], `manor LOD0 strict progression broken: ${tris0.join(", ")}`);
+  const C = new Crafted();
+  BIG.manor(C, 3);
+  const crafted = C.finish();
+  const job = plot({ plan: "111/111/111", face: 0, level: 3, x0: 2500, y0: 2500, plain: { key: "big_manor:3", yaw: 0, k: 1 } }, null, 150);
+  assert.equal(seenAt(job, 1.0), crafted.p.length / 3, "manor lv3 construction vertex mismatch");
+});
