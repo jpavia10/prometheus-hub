@@ -28,7 +28,8 @@ def verify(root, base):
                     if f.stem in {"main", "army", "inspect", "haul", "detailpanel", "store", "stockyard",
                                   "stores", "menu", "realm", "warn", "anew", "bazaar", "trades",
                                   "crowd", "estate", "fellers", "glsl", "milldrive", "millhouse", "milliron",
-                                  "scene", "sites", "woodlanding", "woodwatch", "woodyard", "works"})
+                                  "scene", "sites", "woodlanding", "woodwatch", "woodyard", "works",
+                                  "models", "wardrobe", "stonework", "quarrykit", "grades"})
     art = sorted(FORT / "art/detail" / f.name for f in (root / FORT / "art/detail").glob("*.svg"))
     if len(art) != 512:
         raise ValueError(f"Expected a checkout with 512 illustrations, found {len(art)}")

@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 28 Dec 2026 · [Fort 148 quarry tests and release notes](docs/agents/prompts/fort148-quarry.md) on [#271](https://github.com/jpavia10/prometheus-hub/pull/271). Fort 147 was served with all 512 illustrations after #270. This branch adds two paid upgrades to a quarry tile, a production camera and immediate pause and resume.
+
 > 27 Dec 2026 · [Fort 146 review and reproduction](docs/agents/prompts/fort146-handoff.md) on [#269](https://github.com/jpavia10/prometheus-hub/pull/269). Fort 139–144 merged in #267. Fort 145 served all 512 illustrations. The branch adds in-game stock and army inspection, corrects grade calculations, protects saves and improves deliveries. Production verification of these changes remains open.
 
 > 27 Dec 2026 · [Fort construction and logistics](docs/agents/prompts/fort-next.md), fort139–144 on PR #267. Local WebGL checks cover warehouse floors and inventory, working hoists, a paid site tally, and a phone notice that intercepted placement. [Review the captured frames](artifacts/screenshots/fort144/). Check Pages for release status.

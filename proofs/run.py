@@ -1616,7 +1616,11 @@ with sync_playwright() as p:
         pf.goto(FORT, wait_until="load"); pf.wait_for_function("window.__fortReady === true", timeout=90000); pf.wait_for_timeout(500)
         ft["towns"] = pf.evaluate("() => Object.fromEntries(Object.entries(window.__fort.W.towns).map(([k, v]) => [k, v.length || v.n || v.count || 0]))")
         # 2026-12-22: his people wait in tents until there is a home; "Next" puts the right building in his hand and finds it a place; the view tools fold into one button
-        ft["camp"] = pf.evaluate("() => { const F = window.__fort; F.goTo(2504.7, 2502.9, 60); F.draw(9); F.draw(.1); return F.S.camp === true && F.W.towns.joseph.length === 0 && F.S.batches.get('tent:2|0')?.list.n === 1; }"); pf.tap("#goal"); ft["next"] = "Lumber" in pf.inner_text("#card h3") and pf.is_enabled("#card .act.go"); pf.tap("#card .x"); pf.tap("#dock [data-m=look]"); shut = pf.is_visible("#zin"); pf.tap("#more"); ft["tools"] = [shut, pf.is_visible("#zin"), pf.is_visible("#sky")]; pf.tap("#more")
+        ft["camp"] = pf.evaluate("() => { const F = window.__fort; F.goTo(2504.7, 2502.9, 60); F.draw(9); F.draw(.1); return F.S.camp === true && F.W.towns.joseph.length === 0 && F.S.batches.get('tent:2|0')?.list.n === 1; }")
+        # The first use of the building card also warms the model thumbnails
+        # on SwiftShader. Keep the same startup allowance and test the tap.
+        pf.tap("#goal", timeout=90000)
+        ft["next"] = "Lumber" in pf.inner_text("#card h3") and pf.is_enabled("#card .act.go"); pf.tap("#card .x"); pf.tap("#dock [data-m=look]"); shut = pf.is_visible("#zin"); pf.tap("#more"); ft["tools"] = [shut, pf.is_visible("#zin"), pf.is_visible("#sky")]; pf.tap("#more")
         pf.evaluate("() => { window.__fort.goTo(2500, 2500, 15); window.__fort.pick('wall'); window.__fort.draw(9); }")
         pf.click("#dock [data-m=build]"); pf.evaluate("() => window.__fort.draw(9)"); ft["draw"] = pf.evaluate("() => ({ calls: window.__fort.S.stats.calls, tris: window.__fort.S.stats.tris })")
         fx, fy = pf.evaluate("() => [Math.floor(window.__fort.S.cam.x), Math.floor(window.__fort.S.cam.y)]")
@@ -1821,9 +1825,31 @@ with sync_playwright() as p:
         # back on screen and allow the software renderer to settle before tapping.
         pf.evaluate("""([x,y]) => {
           const F = window.__fort;
-          F.goTo(x,y,40); F.draw(9); F.placeAt('barracks',x,y); F.draw(.1);
+          F.goTo(x,y,40); F.placeAt('barracks',x,y); F.draw(.1);
         }""", [fx - 8, fy + 8])
-        pf.locator("#card .act.go").tap(timeout=75000)
+        # As with the building itself, send a real touch to an exposed point.
+        # On software WebGL, RAF-based locator stability can stall here after
+        # the crew scene. Check two matching hit tests on the page clock.
+        def barracks_button():
+            return pf.evaluate("""() => {
+              const e = document.querySelector('#card .act.go');
+              if (!e || !e.checkVisibility({checkOpacity:true, checkVisibilityCSS:true}) ||
+                  e.matches(':disabled') || e.closest('[inert],[aria-disabled=true]')) return null;
+              const r=e.getBoundingClientRect(), x=r.x+r.width/2, y=r.y+r.height/2;
+              return e.contains(document.elementFromPoint(x,y)) ? [x,y,r.width,r.height] : null;
+            }""")
+        target = barracks_button()
+        for attempt in range(50):
+            pf.wait_for_timeout(100)
+            point = barracks_button()
+            if point and point == target:
+                break
+            target = point
+        else:
+            raise AssertionError("Barracks build control hidden, disabled, moving or covered")
+        pf.touchscreen.tap(*point[:2])
+        pf.wait_for_function("([x,y]) => window.__fort.W.towns.joseph.some(b => b.type === 'barracks' && b.x === x && b.y === y)",
+                             arg=[fx - 8, fy + 8], polling=100)
         pf.tap("#dock [data-m=look]")
         pf.evaluate("() => window.__fort.draw(9)")
         tap_barracks(fx - 8, fy + 8, "#card [data-k=axe] small")
@@ -1877,7 +1903,7 @@ with sync_playwright() as p:
         # 2026-12-25 (FD-24): the twelve weakest buildings, built again. Each is put down and drawn, three are opened up, and night falls on them
         ft["twelve"] = pf.evaluate("""async ([x, y]) => { const F = window.__fort, C = F.C, R = C.R, S = F.S, { footFor } = await import('./js/pieces.js'), o = [], T = ['market', 'granary', 'windmill', 'bakery', 'lumber', 'workshop', 'forge', 'brewery', 'stable', 'chapel', 'library', 'mine']; const ok = (a, b, w, d) => { for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) if (S.land.heightAt(a + i + .5, b + j + .5) < -.6 || S.land.stackAt(a + i, b + j) || S.roadAt(a + i, b + j) < 1.6) return false; return true; }, L = [], used = new Set(), put = (type, level) => { const f = footFor(type, 0), w = f ? f[2] : 1, d = f ? f[3] : 1; for (let r = 2; r < 60; r++) for (let k = 0; k < r * 6; k++) { const q = k / r / 6 * 6.28319, a = Math.round(x + Math.cos(q) * r), b = Math.round(y + Math.sin(q) * r); let free = ok(a, b, w, d); for (let j = 0; free && j < d; j++) for (let i = 0; i < w; i++) if (used.has((a + i) + ',' + (b + j))) free = false; if (!free) continue; for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) used.add((a + i) + ',' + (b + j)); L.push({ id: 'twelve' + L.length, owner: 'joseph', type, x: a + (f ? f[0] : 0), y: b + (f ? f[1] : 0), rotation: 0, level, placed_by: 'joseph', placed_at: '2026-12-25T00:00:00.000Z', ...(f ? { foot: f } : {}) }); return; } };
   T.forEach((t, i) => { put(t, 5); if (i % 3 === 0) put(t, 1); }); R.free = true; await F.lay(L); R.works = {}; R.census(); o.push(L.length === 16); F.goTo(x, y, 14); F.draw(3); F.draw(4);
-  /* each of them is drawn from the new files, at both ends of what it can be */ const keys = [...S.batches].filter(([, b]) => b.list.n > 0).map(([k]) => k); o.push(L.every((b) => b.type === 'bakery' ? keys.some((k) => /bakery/.test(k)) : keys.some((k) => k.replace('granaryyard', 'granary').startsWith('big_' + b.type + ':' + b.level))));
+  /* each of them is drawn from the new files, at both ends of what it can be */ const keys = [...S.batches].filter(([, b]) => b.list.n > 0).map(([k]) => k); o.push(L.every((b) => b.type === 'bakery' ? keys.some((k) => /bakery/.test(k)) : keys.some((k) => k.startsWith('big_' + (['granary','lumber'].includes(b.type) ? b.type + 'yard' : b.type) + ':' + b.level))));
   /* three of them opened up: the hall of the market, the chapel's pews, the reading room */ let seen = 0; for (const t of ['market', 'chapel', 'library']) { const b = L.find((q) => q.type === t && q.level === 5), k = C.peek.look(b); if (k && k.floors === { market: 2, chapel: 1, library: 2 }[t] && C.peek.open(b, 0)) { F.draw(5 + seen); seen++; } C.peek.close(); } o.push(seen === 3);
   /* and at night there is light in them */ F.hold(22.5); F.draw(9); o.push(S.batches.size > 12); F.hold(14); F.draw(10); return o; }""", [fx, fy])
         # 2026-12-25 (Joseph: "There's no way to start a new town", "the slider shows the wrong hour"; FD-23): the slider says the hour that is on the land, the map has names and goes where they say, a button leads back to the town, a new town asks first and changes nothing on "Keep my town", and on a copy of the stores the old town is set aside and comes back whole

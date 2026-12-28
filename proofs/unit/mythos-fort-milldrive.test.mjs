@@ -132,3 +132,18 @@ test('the same villagers can take the handles after leaving the logging gang', (
   assert.equal(hire('mill/saw10','mill'),null);
   assert.equal(new Set(town.cast.values()).size,town.cast.size);
 });
+
+test('Both player timber yards respect their plot and common triangle limits, including legacy grades',()=>{
+  for(const type of ['lumber','sawmill']){
+    const [,,width,depth]=footFor(type);
+    for(const level of [1,2,3,4,5])for(const lod of [0,1,2]){
+      const m=new Mesh(lod), label=type+' grade '+level+' detail '+lod;
+      MODELS[coreKey(type,true)](m,level);
+      assert.ok(m.n.every(Number.isFinite) && m.p.length && m.p.every(Number.isFinite),label);
+      assert.ok(m.idx.length/3<=[14000,6500,900][lod],label+' triangles '+m.idx.length/3);
+      for(let i=0;i<m.p.length;i+=3){
+        assert.ok(Math.abs(m.p[i])<width/2+.3 && Math.abs(m.p[i+2])<depth/2+.3,label);
+      }
+    }
+  }
+});

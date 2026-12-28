@@ -436,7 +436,7 @@ body[data-wood] :is(#way,#pills,#warn,#news,#works,#foe,#speed){visibility:hidde
 #wood-watch header,#wood-watch section,#wood-watch .wt-tabs{display:flex;align-items:center;gap:7px}
 #wood-watch header{width:100%;background:none;position:static;justify-content:flex-end;padding:0;border:0}
 #wood-watch .wt-heading{margin-right:auto;text-shadow:0 2px 6px #140c05,0 1px 12px #140c05}
-#wood-watch small{display:block;text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:600;color:#ffda92}
+#wood-watch small{display:block;text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:600;color:#ffda92}
 #wood-watch strong{display:block;font:400 clamp(25px,4.8vw,43px)/1.08 var(--name)}
 #wood-watch button{border-radius:10px;padding:0 14px;background:#1f1812ed;color:var(--paper);font:500 14px Outfit,sans-serif;
  border:1px solid #f5e4bd4a;min-height:44px;min-width:44px;cursor:pointer;white-space:nowrap}
@@ -453,7 +453,7 @@ body[data-wood] :is(#way,#pills,#warn,#news,#works,#foe,#speed){visibility:hidde
  #wood-watch .wt-tabs{width:100%;gap:4px}
  #wood-watch button{padding:0 10px;font-size:13px}
  #wood-watch .wt-tabs button{padding:0 5px}
- #wood-watch small{font-size:10px;letter-spacing:.08em}
+ #wood-watch small{font-size:12px;letter-spacing:.035em}
 }
 @media(max-height:490px){
  #wood-watch section{flex-direction:row;padding:6px 7px 6px 12px;gap:10px;width:auto}

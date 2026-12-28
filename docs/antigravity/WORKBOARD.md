@@ -1,6 +1,8 @@
 <!-- doc-status: historical; normative: no (superseded 12 Dec 2026 by docs/strategy/DESIGN-FIRST.md and docs/agents/queues.json; kept as a record) -->
 # Prometheus Hub — Antigravity Workboard (Argon + Hydrogen)
 
+> 28 Dec 2026 · Historical cross-reference for [Fort 148](../agents/prompts/fort148-quarry.md), PR #271. The Fort 147 timber release and new stone yard have separate delivery checks.
+
 > 27 Dec 2026 · Historical cross-reference for [Fort 146](../agents/prompts/fort146-handoff.md), PR #269. Sebastian owns the release check after the Fort 145 production baseline.
 
 > 27 Dec 2026 · Historical cross-reference to [Fort construction and warehouse verification](../agents/prompts/fort-next.md), PR #267. Review evidence is in the PR.
