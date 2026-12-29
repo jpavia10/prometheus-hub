@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "carbon-fort-civic-healer-20261229-1036",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52501660107",
+   "before": {
+    "ref": "main",
+    "commit": "50cc8780ed2f4432c3e3fbfb0a85f2c39c496057"
+   },
+   "after": {
+    "ref": "carbon/fort-civic-healer",
+    "commit": "8678e5c5dc66d7bbf96b42ec61705df88e42828a"
+   },
+   "taken": "2026-12-29T10:40:40Z"
+  },
+  {
    "label": "astra-fort-mill-to-loaf-20261229-1022",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52500147650",
