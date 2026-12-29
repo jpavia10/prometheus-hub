@@ -80,6 +80,13 @@ export function burnYard(B,l,earth){
     B.box(cx,.359,-.643,w,.033,.436,oak);
     B.gable(cx,.386,-.643,w,.174,.433,{...(l<5?{m:M.THATCH,c:"#93804b"}:clay),gable:oak,e:.049});
   }
+  if(l===4){
+    // Charging gallery between the twin kilns, added at grade 4.
+    for(const u of [-.62,.62])B.box(u,.027,-.30,.06,.52,.07,trim);
+    B.box(0,.52,-.30,1.35,.04,.20,oak);
+    B.mid(()=>{for(let i=0;i<=5;i++)B.box(-.62+i*.248,.60,-.38,.02,.14,.02,trim);
+      B.box(0,.70,-.38,1.30,.02,.02,trim);});
+  }
   if(l===5){
     // Side access to the tops of the two flues. The railing sits behind the caps.
     for(const u of [-.829,.79]){
