@@ -1,0 +1,20 @@
+{
+  "building": "theater",
+  "shots": [
+    "artifacts/screenshots/fort-civic/theater/theater-lineup.webp",
+    "artifacts/screenshots/fort-civic/theater/theater-lv1.webp",
+    "artifacts/screenshots/fort-civic/theater/theater-lv3.webp",
+    "artifacts/screenshots/fort-civic/theater/theater-lv5.webp",
+    "artifacts/screenshots/fort-civic/theater/theater-construction.webp",
+    "artifacts/screenshots/fort-civic/theater/theater-night.webp",
+    "artifacts/screenshots/fort-civic/theater/theater-phone-day.webp",
+    "artifacts/screenshots/fort-civic/theater/theater-phone-night.webp"
+  ],
+  "meta": {
+    "desktopNightLabel": "Summer10 pm",
+    "phoneDayScrollW": 390,
+    "phoneNightScrollW": 390,
+    "phoneNightLabel": "Summer10 pm"
+  },
+  "errors": []
+}
