@@ -1,3 +1,4 @@
+fort151 cheap fixes (Muse): toast z30 above side rail + roost obstacle; casualty age/role in raid report, fell toast, widow hearing; person card states Child/Adult (ADULT=14); census grants nothing to unfinished buildings; gain() cannot push stores past cap (over-cap stock drains, never grows). Stamp fort151-places9-highwater3.
 ## 2026-12-26 — Sebastian (Muse): Start a new town threw on 'hid' in fort92 play, fixed (fort93)
 - **Branch**: `muse/fort93-restart-hid`.
 - **Root cause (`played` + `read`)**: FM-8 clicked "Start a new town" on fort92; toast "A new town could not start: Cannot set properties of undefined (setting 'hid')", no confirm, town intact. `newTown()` in main.js took `const keep0 = C.keep` unbound, then `save: () => { keep0(); ... }`; `Command.keep()` (army.js) starts `this.hid = Date.now()`, and in a module `this` is undefined for an unbound call, so askAnew's first `o.save()` threw before the confirm sheet.

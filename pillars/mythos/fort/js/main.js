@@ -628,7 +628,7 @@ function raidReportSheet(rep) {
     ? rep.hit.map((h) => { const what = TYPES[h.type] ? TYPES[h.type].label : "Store"; const bits = Object.entries(h.took || {}).map(([r, n]) => [r, Math.floor(n)]).filter(([, n]) => n > 0).map(([r, n]) => `${n.toLocaleString("en-US")} ${r}`).join(", "); return el("button", { type: "button", class: "row", onclick: () => { $("#sheet").close(); goTo(h.x + .5, h.y + .5, Math.max(S.cam.z, 40), .9); } }, el("span", {}, el("b", {}, what), el("small", {}, bits || "Raided")), el("em", {}, "Show me")); })
     : [el("p", {}, "No buildings were robbed.")];
   const lostRows = (rep.lost || []).length
-    ? rep.lost.map((m) => el("button", { type: "button", class: "row", onclick: () => { $("#sheet").close(); goTo(m.x + .5, m.y + .5, Math.max(S.cam.z, 40), .9); } }, el("span", {}, el("b", {}, m.name), el("small", {}, "Fell in the raid")), el("em", {}, "Show me")))
+    ? rep.lost.map((m) => el("button", { type: "button", class: "row", onclick: () => { $("#sheet").close(); goTo(m.x + .5, m.y + .5, Math.max(S.cam.z, 40), .9); } }, el("span", {}, el("b", {}, m.name), el("small", {}, `${m.age != null ? `Age ${m.age} · ` : ""}${m.role || "Soldier"} · Fell in the raid`)), el("em", {}, "Show me")))
     : [el("p", {}, "None of your soldiers fell.")];
   sheet("raid", rep.won ? "Raid beaten" : "Raid report",
     el("p", {}, `${rep.down} of ${rep.n} raiders fell${rep.ran ? `, ${rep.ran} got away` : ""}.${rep.gold ? ` Bounty: ${Math.floor(rep.gold).toLocaleString("en-US")} gold.` : ""}`),
