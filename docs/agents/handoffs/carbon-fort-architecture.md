@@ -264,3 +264,32 @@
 - **Known Defects:** None blocking.
 - **Remaining Work:** Muse review/merge + `sw.js` `SHELL` entry (`./pillars/mythos/fort/js/school.js`) & `DEPLOY_STAMP.txt` / `CACHE` bump.
 - **Continuation Instructions:** Next building in lane is `CF-CIVIC-03` (`healer`, `2×2`, `carbon/fort-civic-healer`).
+
+### `CF-CIVIC-09` — `firehouse` (`3×3`, Grades 1..5; `firehouse.js`)
+- **Package Identifier:** `CF-CIVIC-09`
+- **Building ID and Upgrade Grade:** `firehouse` — all grades `1..5` supported (`FOOT.firehouse = [3, 3]`)
+- **Exact Status:** Ready for integration (PR open on `carbon/fort-civic-firehouse`; pending Muse merge).
+- **Source File Paths:**
+  - `pillars/mythos/fort/js/firehouse.js` (added 100% `B.fine`-gated LOD 0 craft: L1–L2 front-eave timber rain-gutter + wall-mounted crimson-handled fireman's axe + brass spigot on first water butt; L3–L5 carved crimson-and-brass fire-watch crest shield on front spandrel + twin glowing red-amber watch lanterns on wrought-iron brackets clear of leaning ladder + grounded timber fire-hose reel stand beside west wall; L5 brass-and-crimson yard standpipe hydrant at `[.24, .022, .34]` + glowing iron watch-cresset beacon brazier with `B.flame` mounted flush on front belfry parapet)
+  - `tools/fort/check_delivery.py` (adds `"firehouse"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-firehouse.test.mjs` (new building regression test)
+- **Original Artwork References:** `pillars/mythos/fort/art/detail/firehouse-lv1.svg`, `firehouse-lv3.svg`, `firehouse-lv5.svg` (all 512 SVGs untouched)
+- **Branch and Pull Request Links:** Branch `carbon/fort-civic-firehouse` off `origin/main` (`50cc878`); PR opened immediately after push.
+- **Dependencies:** `build.js`, `big.js`, `models.js` (`MODELS.firehouse` already delegated). Zero changes to `models.js`, `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, or any detail SVGs.
+- **Triangle Counts (LOD 0 / 1 / 2 — zero LOD 1/2 growth):**
+  - L1: `6,155 / 2,280 / 397` | L2: `7,772 / 2,932 / 529` | L3: `10,535 / 4,044 / 651` | L4: `11,767 / 4,128 / 649` | L5: `12,427 / 4,417 / 697`
+- **Tests Actually Performed:**
+  - `node tools/registry/validate.mjs` — `REGISTRY_OK` (`40/40 complete`)
+  - `node tools/fort/bare.mjs 0.01` — zero `firehouse` bare surfaces
+  - `node --check pillars/mythos/fort/js/firehouse.js` & `python3 -m py_compile tools/fort/check_delivery.py` — passed
+  - `node --test proofs/unit/mythos-fort-civic-firehouse.test.mjs proofs/unit/mythos-fort-houses.test.mjs` — `14/14` passed (`FIRERIG, FIREGEAR, watching, cartAt`, `I.floors === (l > 2 ? 2 : 1)`, `>84%` voxel overlap, `<3` worker collisions)
+  - `node --test proofs/unit/mythos-fort*.test.mjs proofs/unit/expedition-integrity.test.mjs proofs/unit/kin-resilience.test.mjs` — `1026/1026` passed, `0` failed, `0` skipped
+- **Screenshots (real headless Chromium WebGL, `1440×900`, `.webp`, `0` errors):**
+  - `artifacts/screenshots/fort-civic/firehouse/firehouse-lineup.webp`
+  - `artifacts/screenshots/fort-civic/firehouse/firehouse-lv1.webp`, `firehouse-lv3.webp`, `firehouse-lv5.webp`
+  - `artifacts/screenshots/fort-civic/firehouse/firehouse-construction.webp` (48% active open-shed framing + joists)
+  - `artifacts/screenshots/fort-civic/firehouse/firehouse-night.webp` (`Summer 10 pm` dark-sky night glow with belfry watch-cresset & watch lanterns)
+- **Known Defects:** None blocking.
+- **Remaining Work:** Muse review/merge + `DEPLOY_STAMP.txt` / `sw.js` `CACHE` bump.
+- **Continuation Instructions:** All 9 civic architecture lane packages (`CF-CIVIC-01..09`) are published!
+
