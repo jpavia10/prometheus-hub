@@ -17,6 +17,14 @@ Other agents: read the newest entry before starting Fort work, and do not
 re-fix what is already verified PASS below without checking overlap first.
 
 ---
+## 2026-12-28 — QUARRY REDESIGN (Joseph, direct): whole structure, expandable, not single tile
+
+Joseph played the current quarry and reports a regression: tile-by-tile variation is lost, there is effectively one animation with no blending between tiles/states, and the implementation reads as poorly implemented compared with the upgraded buildings around it. His direction is not a tweak: redesign the quarry as a whole structure — an expandable works whose footprint, benches, faces, haulage and machinery grow coherently as tiles/grades are added, aligned in quality and construction staging with the upgraded building families (Carbon civic/residential, Astra timber/ironworks). Not a single-tile animation repeated.
+
+Evidence/inspection (Sebastian, code read 2026-12-28): quarrykit.js header states the current design plainly — "Moving stone on a single painted tile. Terrain owns the ledge and timber supports. The wheel, trolley, line and stone are instanced separately." Per-tile bed()/face rendering with grade variants exists, but there is no whole-structure composition across adjacent quarry tiles, no blended/phase-offset animation across the works, and no expandable structure (gantry/crane/track/bench system spanning the quarry as one building). That matches Joseph's firsthand report; this is not fixable by integration polish — it needs Astra redesign.
+
+Requirements for Astra: (1) quarry as one expandable structure: adjacent tiles compose into benches/faces/terraces with variation per tile and per position (edge/interior/face), not identical repeats; (2) animation blended and phase-varied across the works — cutting, wedging, hoisting, trolley/track haulage, loading — production-synced like sawmill/ironworks; (3) grades 1-5 as structural upgrades of the whole works (hand tools -> rails -> gantry -> crane -> mechanized), construction staged piece-by-piece like other buildings; (4) literal stone accounting/stockpiles at scale, shared pickup preserved; (5) Watch work/construction camera parity; (6) before/after captures at multiple sizes (1 tile, 4, 11+) and grades, plus perf frame. Preserve saves, prices, production rates unless Joseph approves changes.
+
 ## 2026-12-28: Lord Joseph character model upgrade — BACK-END, for Astra (Joseph direction)
 
 **Priority: back-end. Astra is busy with buildings; do not interrupt that
