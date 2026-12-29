@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "carbon-fort-civic-townhall-20261229-0459",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52452862631",
+   "before": {
+    "ref": "main",
+    "commit": "965361ca75ab4af601046d05b4b9b87ffe3af2ce"
+   },
+   "after": {
+    "ref": "carbon/fort-civic-townhall",
+    "commit": "362280d0b578142b69fe01b028983abf65cd0e9e"
+   },
+   "taken": "2026-12-29T05:03:57Z"
+  },
+  {
    "label": "carbon-fort-residential-architecture-20261229-0101",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52421585792",
