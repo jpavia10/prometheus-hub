@@ -182,7 +182,8 @@ function town(type,withMill=false){
 
 for(const [type,input,n,out,count] of [
   ["windmill","grain",20,"flour",20],["watermill","grain",20,"flour",20],
-  ["bakery","flour",10,"food",17],["bakery","grain",10,"food",12]
+  ["bakery","flour",10,"food",17],["bakery","grain",10,"food",12],
+  ["winery","grapes",14,"wine",9]
 ]){
   test(type+" keeps its paid "+input+" through pause and credits once",()=>{
     const {R,T,b,site}=town(type,input==="flour");

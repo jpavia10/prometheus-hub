@@ -137,7 +137,7 @@ export const SCRAP = { stone: .5, iron: .4, wood: .3 };
 export const COVER = [1, .5, .42, .34, .26], SCARE = .0025;
 // These yards own their paid materials until receipt or demolition.
 // Keep them at zero pace when the job drops out of the staffing list.
-const paidYards = new Set(["sawmill","charcoal","forge","smithy","windmill","watermill","bakery"]);
+const paidYards = new Set(["sawmill","charcoal","forge","smithy","windmill","watermill","bakery","winery"]);
 const keepsBatch = type => paidYards.has(type);
 export class Realm {
   /* world: { plot, town() -> blocks, name(x, y) -> piece on a tile, bigAt(x, y), stack(x, y), steps(x, y), h(x, y) ground, top(x, y) height of a wall's walk, wet(x, y), steep(x, y) } */

@@ -1,3 +1,4 @@
+import { pressLabel, pressCamera } from "./presshouse.js";
 import { fieldView, fieldLabel, fieldCarrier } from "./harvest.js";
 import { CROPS } from "./fields.js";
 import { foodShop, FOOD_WORK, foodOrigin, foodLabel, foodStock, foodAngle, stoneFloor } from "./grist.js";
@@ -26,6 +27,7 @@ export function watchLabel(R,b,g){
     const {pose,good,rate,why}=mineState(R,b);
     return [why||pose.stage,rate.toFixed(1)+" "+good+"/min   ·   "+counts(y?.goods[good])+" awaiting pickup"];
   }
+  if(b.type==="winery")return y?pressLabel(R,y):[closed||"Waiting for workers",""];
   if(foodShop(b.type))return y?foodLabel(R,y):[closed||"Waiting for workers",""];
   if(metalShop(b.type))return y?metalLabel(R,y):[closed||"Waiting for workers",""];
   if(b.type==="quarry"){
@@ -53,7 +55,8 @@ export function watchLabel(R,b,g){
 export function watchTimber({R,S,peek,b,el,wake,done,testDraw,perch,setPaused,construction=false}){
   const field=!construction && b.type==="farm" && R.fields?.at(b.x,b.y);
   const quarry=b.type==="quarry", mill=b.type==="sawmill", [level]=rank(b.type,b.level||1);
-  const food=!construction&&foodShop(b.type)&&FOOD_WORK[b.type], oven=b.type==="bakery";
+  const press=!construction&&b.type==="winery";
+  const food=press?["Press House","Press","Vineyard press","Cellar press","Estate press"]:!construction&&foodShop(b.type)&&FOOD_WORK[b.type], oven=b.type==="bakery";
   const mine=b.type==="mine",smith=!construction&&(mine||metalShop(b.type));
   const metal=smith&&({mine:["Mine","Shaft"],forge:["Forge","Bellows"],smithy:["Smithy","Anvil"],charcoal:["Burner","Clamp"]})[b.type];
   const titles=food?food.slice(2):mine&&!construction?["Pit windlass","Winding tower","Deep mine"]:smith?SHOPS[b.type]:quarry?QUARRY_NAMES:mill?["Saw pit","Twin saw pits","Frame saw"]:["Woodcutters’ camp","Timber yard","Hoist yard"];
@@ -83,7 +86,7 @@ export function watchTimber({R,S,peek,b,el,wake,done,testDraw,perch,setPaused,co
     cut=null;
   }
   function select(i){
-    if(food&&!oven){
+    if(food&&!oven&&!press){
       if(i!==1)lowerRoof();
       else if(!cut){
         if(!peek?.open(b,stoneFloor(b.type)))return;
@@ -149,7 +152,8 @@ export function watchTimber({R,S,peek,b,el,wake,done,testDraw,perch,setPaused,co
     // jib hides its swing behind the mast for much of the cut.
     if(field)cropHand=focus===3?fieldCarrier(R,field,cropHand):null;
     const plot=field&&fieldView(R.fields,field,focus,side,cropHand);
-    const yaw=plot?plot.yaw:food?origin.yaw+foodAngle(b.type,focus,side):look+side*Math.PI/2+(quarry&&level===3?1.39:mine&&focus===1?-.26:0);
+    const angle=press&&pressCamera(focus,side);
+    const yaw=plot?plot.yaw:press?origin.yaw+angle.yaw:food?origin.yaw+foodAngle(b.type,focus,side):look+side*Math.PI/2+(quarry&&level===3?1.39:mine&&focus===1?-.26:0);
     const X=Math.sin(yaw), Z=Math.cos(yaw);
     const high=level===3&&mill;
     let x=origin.x,z=origin.z;
@@ -183,6 +187,10 @@ export function watchTimber({R,S,peek,b,el,wake,done,testDraw,perch,setPaused,co
       }
     }else if(plot){
       ({x,z,wide,tall,lift}=plot);
+    }else if(press){
+      x+=Math.cos(origin.yaw)*angle.u+Math.sin(origin.yaw)*angle.v;
+      z+=Math.cos(origin.yaw)*angle.v-Math.sin(origin.yaw)*angle.u;
+      ({wide,tall,lift}=angle);
     }else if(food){
       const water=b.type==="watermill", k=origin.k||1;
       if(focus){
@@ -259,7 +267,7 @@ export function watchTimber({R,S,peek,b,el,wake,done,testDraw,perch,setPaused,co
         }
       }
       if(field && crop.textContent!==CROPS[field.crop].name)crop.textContent=CROPS[field.crop].name;
-      const [activity,amount]=field?fieldLabel(R,field,focus,cropHand):food&&focus===2&&yard?foodStock(R,yard):construction?buildReadout(R,b.id,work,carrier):watchLabel(R,b,g);
+      const [activity,amount]=field?fieldLabel(R,field,focus,cropHand):food&&focus===2&&yard?(press?pressLabel(R,yard,true):foodStock(R,yard)):construction?buildReadout(R,b.id,work,carrier):watchLabel(R,b,g);
       if(status.textContent!==activity)status.textContent=activity;
       if(stock.textContent!==amount)stock.textContent=amount;
       lastUpdate=.16;

@@ -1,3 +1,6 @@
+## 2026-12-29 — Astra · Press House and vineyard supply candidate
+Follows #283 and #293. [Press House evidence and integration notes](../docs/agents/handoffs/astra-press.md) cover the live production clock, stock, controls and actual vineyard supply. The integration branch should preserve the Argus token from #285 along with all later cache entries. No changes to crop balance or the save format.
+
 ## 2026-12-29 — Astra · field work and harvest delivery candidate
 Depends on the mill and bakery package #283. [Gameplay evidence and compatibility notes](../docs/agents/handoffs/astra-harvest.md) include the optional crop breakdown in saved transport heaps. The harvest view uses the existing field clock. The delivery test follows 19 wheat, 11 rye and 10 oats to the granary. Reconcile the Fort cache number with any intervening civic release.
 

@@ -118,7 +118,7 @@ test("big buildings: both checkers know the same sizes, and each one has a model
   // Working yards replace decorative supplies with real stock. Each variant
   // must fit the same lot and the same mesh budgets as its public model.
   const lots = { ...FOOT };
-  for (const type of ["warehouse", "granary", "sawmill", "lumber", "windmill", "watermill"])
+  for (const type of ["warehouse", "granary", "sawmill", "lumber", "windmill", "watermill", "winery"])
     lots[type + "yard"] = FOOT[type];
   assert.deepEqual(Object.keys(BIG).sort(), Object.keys(lots).sort());
   for (const [n, [w, d]] of Object.entries(lots)) { const seen = new Set(), levels = looks(n in FOOT ? n : n.slice(0, -4)); for (const l of levels) for (const lod of [0, 1, 2]) { const B = new Mesh(lod); BIG[n](B, l); assert.ok(B.p.every(Number.isFinite) && B.n.every(Number.isFinite), `${n} ${l} has a broken vertex`); for (let i = 0; i < B.p.length; i += 3) assert.ok(Math.abs(B.p[i]) < w / 2 + .3 && Math.abs(B.p[i + 2]) < d / 2 + .3, `${n} level ${l} reaches off its ground`); assert.ok(B.idx.length / 3 <= [14000, 6500, 900][lod], `${n} level ${l} is heavy: ${B.idx.length / 3}`); if (!lod) seen.add(createHash("md5").update(JSON.stringify([B.p, B.c, B.m, B.crown3 || 0, B.sails || 0, B.rings || 0])).digest("hex")); } assert.equal(seen.size, levels.length, `${n}: two levels look the same`); }
