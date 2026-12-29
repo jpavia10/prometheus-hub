@@ -1,6 +1,7 @@
 import { MAT as M } from "./build.js";
 import { breadWork, foodOrigin, foodShop } from "./grist.js";
 import { localRig } from "./milldrive.js";
+import { parcelKit } from "./granary.js";
 import { PIECE } from "./goods.js";
 
 const oak={m:M.PLANK,c:"#854920",ao:1}, maple={...oak,c:"#cca46d"}, iron={m:M.METAL,c:"#50392c",ao:1};
@@ -19,9 +20,11 @@ export function bakePose(p,l) {
     pressing:Math.sin(Math.PI*8*clamp(p/.18))};
 }
 function bun(B,k){
-  const c=["#f4deac","#f1c282","#e3a552","#ba6d27","#974c16"][k];
-  B.lathe(0,0,[[.008,0],[.009,.004],[.008,.008],[.005,.011],[0,.012]],9,{m:M.HAY,c,ao:1});
-  for(const a of [-.003,.003])B.bar([a-.001,.010,-.004],[a+.001,.011,.004],.0017,{c:k>1?"#ffce80":"#fff2c9",ao:1});
+  // Smooth proofed dough, a darker foot and two pale cuts through the crust.
+  const c=["#ffe8b5","#ffda95","#ffbc68","#ec963d","#d87729"][k];
+  B.lathe(0,0,[[.007,0],[.009,.003],[.0085,.007],[.006,.010],[0,.011]],9,{m:M.PLAIN,c,ao:1});
+  B.lathe(0,0,[[.0071,0],[.0091,.003]],9,{c:k>2?"#9d4a18":"#dba872",ao:1});
+  for(const a of [-.0028,.0028])B.bar([a-.0015,.0102,-.004],[a+.0015,.0104,.004],.0018,{c:k>1?"#ffdc92":"#fff2c9",ao:1});
 }
 export const BAKE_PARTS={
   ...Object.fromEntries([0,1,2,3,4].map(k=>["loaf"+k,B=>bun(B,k)])),
@@ -75,10 +78,15 @@ export function baking(c,T,y,night,put,shown){
   }
 }
 
+const whole=n=>Math.max(0,Math.floor(n||0));
+// A three-by-three landing with four courses fits the ordinary pickup
+// ceiling, including the final 20 flour. Older excess stays in the pile.
+export const millLanding=n=>Math.min(36*PIECE,whole(n));
 export const onBoard=n=>Math.min(36,Math.max(0,Math.floor(n||0)));
 export function bakeryLeft(y){
-  const n=onBoard(y.goods.food);
-  return n?{...y.goods,food:y.goods.food-n}:y.goods;
+  const oven=y.b.type==="bakery", g=oven?"food":"flour";
+  const n=oven?onBoard(y.goods[g]):millLanding(y.goods[g]);
+  return n?{...y.goods,[g]:y.goods[g]-n}:y.goods;
 }
 
 // Stationary supplies use the existing laid-goods cache. An input tray has
@@ -91,15 +99,25 @@ export function kitchenStock(S,y) {
   const [u,v]=S.project(o.x,o.h,o.z), margin=S.cam.z*1.7+80;
   if(u< -margin||v< -margin||u>S.w+margin||v>S.h+margin)return true;
   const oven=b.type==="bakery", k=o.k||1, c=Math.cos(o.yaw),s=Math.sin(o.yaw);
-  const fl=Math.ceil((y.tray?.flour||0)/PIECE), wheat=Math.ceil((y.tray?.grain||0)/PIECE);
-  const rolls=oven?onBoard(y.goods.food):0;
-  if(fl||wheat||rolls)S.laid.heap("pantry/"+b.id,[o.x,o.z,o.h,o.yaw,k,fl,wheat,rolls].join("/"),add=>{
+  const fl=whole(y.tray?.flour), grain=whole(y.tray?.grain);
+  const rolls=oven?onBoard(y.goods.food):0, finished=oven?0:millLanding(y.goods.flour);
+  if(fl||grain||rolls||finished)S.laid.heap("pantry/"+b.id,[b.type,o.x,o.z,o.h,o.yaw,k,fl,grain,rolls,finished].join("/"),add=>{
     const place=(name,x,h,z,a=0,scale=1)=>add(name,o.x+k*(c*x+s*z),o.h+h*k,o.z+k*(c*z-s*x),o.yaw+a,.38,k*scale);
-    for(let i=0;i<fl+wheat;i++){
-      const name=i<fl?"p_flour":"bin_sack";
-      if(oven)place(name,-.44,.014+.068*Math.floor(i/3),.33-.078*(i%3));
-      else if(b.type==="windmill")place(name,.78+.084*(i%2),.025+.068*Math.floor(i/6),.13+.085*(Math.floor(i/2)%3));
-      else place(name,-.08+.08*(i%3),.023+.068*Math.floor(i/6),.56+.08*(Math.floor(i/3)%2));
+    // Share the filled and part-filled sacks with the granary. Each
+    // stack has its own base so a half sack never supports a full one.
+    const wind=b.type==="windmill";
+    for(const [g,n] of [["flour",fl],["grain",grain]]){
+      for(let j=0;j<Math.min(36,Math.ceil(n/PIECE));j++){
+        const name=parcelKit(g,Math.min(PIECE,n-j*PIECE));
+        if(oven)place(name,-.445,.016+.058*Math.floor(j/3),.43-.074*(j%3)-(g==="grain"&&fl?.222:0));
+        else if(wind)place(name,.775+.078*(j%2),.025+.058*Math.floor(j/6),.12+.08*(Math.floor(j/2)%3));
+        else place(name,-.125+.08*(j%3),.023+.058*Math.floor(j/6),.54+.08*(Math.floor(j/3)%2));
+      }
+    }
+    for(let j=0;j<Math.ceil(finished/PIECE);j++){
+      const col=j%3, row=Math.floor(j/3)%3;
+      place(parcelKit("flour",Math.min(PIECE,finished-j*PIECE)),
+        (wind?.693:.17)+col*.078,.026+.058*Math.floor(j/9),(wind?.428:.484)+row*.078);
     }
     for(let i=0;i<rolls;i++){
       const front=i<18, j=i%18;

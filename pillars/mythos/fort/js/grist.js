@@ -34,10 +34,37 @@ export function breadWork(R,y){
 }
 export function foodLabel(R,y){
   const q=breadWork(R,y), oven=y.b.type==="bakery", g=oven?"food":"flour";
-  const ready=Math.floor(y.goods?.[g]||0), batch=q.output+(oven?" food":" flour");
+  const ready=Math.floor(y.goods?.[g]||0), batch=q.output+(oven?" rolls":" flour");
   const detail=y.run?q.charge+" "+q.input+" → "+batch+" · "+Math.floor(q.p*100)+"%":
     Object.entries(y.tray||{}).filter(([,n])=>n>=1).map(([k,n])=>Math.floor(n)+" "+k).join(" · ");
   return [q.stage,(detail?detail+" · ":"")+ready+" awaiting pickup"];
+}
+
+// The porter only has a load after take(). A request is not a delivery.
+// Trays exclude paid inputs. A batch has no finished output until receipt.
+export function foodStock(R,y){
+  const oven=y.b.type==="bakery", output=oven?"food":"flour";
+  const inbound={};
+  for(const h of R.trades?.hands||[]){
+    if(h.y!==y.k || (h.st!=="bring"&&h.st!=="tip") || !(h.n>0))continue;
+    inbound[h.g]=(inbound[h.g]||0)+h.n;
+  }
+  const amount=goods=>["grain","flour"].filter(g=>goods?.[g]>=1)
+    .map(g=>Math.floor(goods[g])+" "+g).join(" + ");
+  const ready=Math.floor(y.goods?.[output]||0), supplies=amount(y.tray);
+  const incoming=amount(inbound), reserved=amount(y.run?.need);
+  return [ready+" "+(oven?(ready===1?"roll":"rolls"):"flour")+" awaiting pickup",
+    [supplies?supplies+" on hand":"Tray empty",reserved&&reserved+" in use",incoming&&incoming+" inbound"].filter(Boolean).join(" · ")];
+}
+
+// Focus on the working face. The machinery cannot be seen through the
+// water wheel or through the back of the oven. Full rotations stay in Yard.
+export function foodAngle(type,focus,side) {
+  if(!focus)return -.24+side*Math.PI/2;
+  if(type==="bakery")return (focus===1?[.57,1.14,-.43,.06]:[-.52,.03,.63,-1.05])[side];
+  if(focus===2)return (type==="windmill"?[.94,1.42,.33,1.91]:[.18,-.46,.71,-.93])[side];
+  if(type==="watermill")return [-.33,-1.31,-2.35,3.12][side];
+  return -.38+side*Math.PI/2;
 }
 
 // Tooth centres share a pitch. The pinion starts in the opposite gap.

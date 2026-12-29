@@ -1,4 +1,4 @@
-import { foodShop, FOOD_WORK, foodOrigin, foodLabel, stoneFloor } from "./grist.js";
+import { foodShop, FOOD_WORK, foodOrigin, foodLabel, foodStock, foodAngle, stoneFloor } from "./grist.js";
 import { mineState } from "./winding.js";
 import { SHOPS, metalShop, metalLabel } from "./ironwork.js";
 import { quarryOrigin, quarryKey, quarryPose, quarryGrade, QUARRY_NAMES } from "./stonework.js";
@@ -48,7 +48,7 @@ export function watchLabel(R,b,g){
   return [closed||action,counts(y?.goods?.logs)+" logs in yard   ·   "+counts(y?.goods?.firewood)+" firewood"];
 }
 
-export function watchTimber({R,S,peek,b,el,wake,done,testDraw,perch,construction=false}){
+export function watchTimber({R,S,peek,b,el,wake,done,testDraw,perch,setPaused,construction=false}){
   const quarry=b.type==="quarry", mill=b.type==="sawmill", [level]=rank(b.type,b.level||1);
   const food=!construction&&foodShop(b.type)&&FOOD_WORK[b.type], oven=b.type==="bakery";
   const mine=b.type==="mine",smith=!construction&&(mine||metalShop(b.type));
@@ -80,12 +80,13 @@ export function watchTimber({R,S,peek,b,el,wake,done,testDraw,perch,construction
   }
   function select(i){
     if(food&&!oven){
-      if(!i)lowerRoof();
+      if(i!==1)lowerRoof();
       else if(!cut){
         if(!peek?.open(b,stoneFloor(b.type)))return;
         cut=peek.on;
       }
     }
+    if(food)side=0;
     focus=i;
     for(const [k,tab] of [...tabs.children].entries())tab.setAttribute("aria-pressed",String(k===i));
     frame(0,true);testDraw?.();wake(500);
@@ -96,7 +97,7 @@ export function watchTimber({R,S,peek,b,el,wake,done,testDraw,perch,construction
     tabs.append(button("Delivery",()=>select(1)),hoist);
     hoist.hidden=true;
   }
-  else if(food)tabs.append(button(food[1],()=>select(1)));
+  else if(food)tabs.append(button(food[1],()=>select(1)),button("Stock",()=>select(2)));
   else if(smith)tabs.append(button(metal[1],()=>select(1)));
   else if(quarry)tabs.append(button(level===1?"Skids":"Hoist",()=>select(1)));
   else if(mill)tabs.append(button("Saw",()=>select(1)));
@@ -107,6 +108,17 @@ export function watchTimber({R,S,peek,b,el,wake,done,testDraw,perch,construction
   }
   // Saved grade 2 already has rails even though the card still shows step 1.
   if(!construction&&mine&&b.level>1)tabs.append(button("Cart",()=>select(2)));
+  let control;
+  if(food&&setPaused&&!R.free&&!R.instant){
+    control=button("Pause",()=>{
+      if(!R.blocks().has(b.id))return;
+      setPaused(!R.stopped?.[b.id]);
+      frame(0,true);testDraw?.();wake(500);
+    });
+    control.setAttribute("aria-label","Pause production");
+    tabs.after(control);
+    view.classList.add("food-watch");
+  }
   const turn=button("Turn",()=>{side=(side+1)%4;frame(0,true);testDraw?.();wake(500)});
   view.firstChild.insertBefore(turn,exit);
   function frame(dt,force=false){
@@ -130,7 +142,7 @@ export function watchTimber({R,S,peek,b,el,wake,done,testDraw,perch,construction
     const look=construction && focus===2 ? beam.turn-.16 : follow&&g.tree&&yard ? Math.atan2(yard.x-g.tree.x,yard.y-g.tree.y)+.18 : origin.yaw-.24;
     // Face the winding wheel when the crane is selected. Looking down the
     // jib hides its swing behind the mast for much of the cut.
-    const yaw=look+side*Math.PI/2+(quarry&&level===3?1.39:mine&&focus===1?-.26:0);
+    const yaw=food?origin.yaw+foodAngle(b.type,focus,side):look+side*Math.PI/2+(quarry&&level===3?1.39:mine&&focus===1?-.26:0);
     const X=Math.sin(yaw), Z=Math.cos(yaw);
     const high=level===3&&mill;
     let x=origin.x,z=origin.z;
@@ -165,13 +177,14 @@ export function watchTimber({R,S,peek,b,el,wake,done,testDraw,perch,construction
     }else if(food){
       const water=b.type==="watermill", k=origin.k||1;
       if(focus){
-        const m=cut?.I.main;
-        const u=oven?.216*k:m.x,v=oven?.268*k:m.z;
-        x+=Math.cos(origin.yaw)*u+Math.sin(origin.yaw)*v;
-        z+=Math.cos(origin.yaw)*v-Math.sin(origin.yaw)*u;
-        wide=oven?.635*k:.86;
-        tall=oven?.68*k:.8;
-        lift=oven?.165*k:m.base+cut.f*m.st+.095;
+        const stock=focus===2, m=cut?.I.main;
+        const [u,v]=stock ? (oven?[-.14,.33]:water?[.085,.56]:[.795,.355]) :
+          oven?[b.level>3 ? .222 : .276,.319]:[m.x,m.z+.03];
+        x+=k*(Math.cos(origin.yaw)*u+Math.sin(origin.yaw)*v);
+        z+=k*(Math.cos(origin.yaw)*v-Math.sin(origin.yaw)*u);
+        wide=(stock ? (oven ? .85 : .82) : oven ? .58 : .74)*k;
+        tall=(stock ? .59 : oven ? .63 : .69)*k;
+        lift=stock ? .113*k : oven ? .129*k : m.base+cut.f*m.st+.095;
       }else{
         wide=oven?1.65*k:water?2.86:3.02;
         tall=oven?1.92*k:water?2.75:3.9;
@@ -229,7 +242,14 @@ export function watchTimber({R,S,peek,b,el,wake,done,testDraw,perch,construction
     cam.y+=(z-Z*back-cam.y)*fraction;
     lastUpdate-=dt;
     if(force||lastUpdate<=0){
-      const [activity,amount]=construction?buildReadout(R,b.id,work,carrier):watchLabel(R,b,g);
+      if(control){
+        const action=R.stopped?.[b.id]?"Resume":"Pause";
+        if(control.textContent!==action){
+          control.textContent=action;
+          control.setAttribute("aria-label",action+" production");
+        }
+      }
+      const [activity,amount]=food&&focus===2&&yard?foodStock(R,yard):construction?buildReadout(R,b.id,work,carrier):watchLabel(R,b,g);
       if(status.textContent!==activity)status.textContent=activity;
       if(stock.textContent!==amount)stock.textContent=amount;
       lastUpdate=.16;

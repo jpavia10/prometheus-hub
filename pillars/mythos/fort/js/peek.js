@@ -1,5 +1,6 @@
 /* Looking inside a building: the roof comes off, the rooms are there, and whoever is in them (inside.js has the rooms; Joseph, 23 Dec 2026: "A tap lifts the roof"). One building at a time. */
-import { drawStones } from "./grist.js";
+import { coreKey } from "./estate.js";
+import { drawStones, foodOrigin } from "./grist.js";
 import { furnish } from "./stores.js";
 import { RIGS } from "./traffic.js"; import { model } from "./draw.js"; import { insideOf, HEAD } from "./inside.js"; import { SIZED } from "./plan.js"; import { Mesh } from "./build.js";
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, fr = (v) => v - Math.floor(v), LIFT = 1.0, YARD = new Set(["winery", "lumber", "watermill"]);
@@ -9,7 +10,15 @@ export class Peek {
   pieces(b) { const f = b.foot || [0, 0, 1, 1], x0 = b.x - f[0], y0 = b.y - f[1], o = []; for (const [k, q] of this.S.batches) { const key = k.slice(0, k.lastIndexOf("|")); if (!(/^(home|rest)_/.test(key) || key.startsWith("big_") || key.startsWith("core_") || key.startsWith(b.type + ":")) || !key.includes(b.type)) continue; const A = q.list.A, B = q.list.B; for (let i = 0; i < q.list.n; i++) { const x = A[i * 4], y = A[i * 4 + 1], z = A[i * 4 + 2]; if (x > x0 && x < x0 + f[2] && z > y0 && z < y0 + f[3] && !o.some((p) => p[0] === key)) o.push([key, x, y, z, A[i * 4 + 3], B[i * 4 + 3] || 1]); } } return o; }
   /* whether there is anything to see: asked by the card before it offers it */
   look(b) { if (b.type === "mine") return this.R.deep && this.R.works && !this.R.free ? this.R.deep.inside(b) : null; const plan = b.foot && b.foot[5], key = (plan && SIZED.has(b.type) ? `home_${plan}_${b.foot[4]}_${b.foot[0]}.${b.foot[1]}_${b.type}:${b.level || 1}` : SIZED.has(b.type) ? `home_${SIZED.get(b.type)}_${b.rotation || 0}_0.0_${b.type}:${b.level || 1}` : (b.foot ? "big_" : "") + b.type + ":" + (b.level || 1)); if (!this.can.has(key)) this.can.set(key, insideOf(key, b.type, model, 1 + (b.x * 7 + b.y * 13) % 89)); return this.can.get(key); }
-  open(b, floor = 0) { const L = this.pieces(b); if (!L.length) return false; const main = L.find((p) => /^home_/.test(p[0])) || L.find((p) => p[0].startsWith("big_") || p[0].startsWith("core_")) || L.find((p) => /^rest_/.test(p[0])) || L[0]; const id = main[0] + (b.x * 7 + b.y * 13) % 89, pit = b.type === "mine" ? this.look(b) : null; if (b.type === "mine" && !pit) return false; if (pit) this.can.set(id, pit); if (!this.can.has(id)) this.can.set(id, insideOf(main[0], b.type, model, 1 + (b.x * 7 + b.y * 13) % 89)); const I = this.can.get(id); if (!I) return false; this.on = { b, I, f: clamp(floor, 0, I.floors - 1), L, at: main.slice(1, 5), k: main[5], t0: this.S.time, from: (I.base + I.floors * I.storey + 1.1) * main[5], h: 0, shut: 0 }; this.S.open = (B) => this.lit(B); this.S.dirty = this.S.shadowDirty = true; return true; }
+  open(b, floor = 0) {
+    const L = this.pieces(b);
+    // With the mesh worker the plot can be selectable one frame before it
+    // appears in Scene.batches. Use the same fitted core as Scene.stand.
+    if ((b.type === "windmill" || b.type === "watermill") && b.foot && !L.some(p=>p[0].startsWith("big_"))) {
+      const o = foodOrigin(b, this.S);
+      if (o) L.unshift([coreKey(b.type, true)+":"+(b.level||1), o.x, o.h, o.z, o.yaw, 1]);
+    }
+    if (!L.length) return false; const main = L.find((p) => /^home_/.test(p[0])) || L.find((p) => p[0].startsWith("big_") || p[0].startsWith("core_")) || L.find((p) => /^rest_/.test(p[0])) || L[0]; const id = main[0] + (b.x * 7 + b.y * 13) % 89, pit = b.type === "mine" ? this.look(b) : null; if (b.type === "mine" && !pit) return false; if (pit) this.can.set(id, pit); if (!this.can.has(id)) this.can.set(id, insideOf(main[0], b.type, model, 1 + (b.x * 7 + b.y * 13) % 89)); const I = this.can.get(id); if (!I) return false; this.on = { b, I, f: clamp(floor, 0, I.floors - 1), L, at: main.slice(1, 5), k: main[5], t0: this.S.time, from: (I.base + I.floors * I.storey + 1.1) * main[5], h: 0, shut: 0 }; this.S.open = (B) => this.lit(B); this.S.dirty = this.S.shadowDirty = true; return true; }
   /* what the view should hold: the whole of a small building, the main house of one with a yard round it */ frameOn() { const o = this.on, f = o.b.foot || [0, 0, 1, 1], m = o.I.main, [x, , z, a] = o.at, all = Math.max(f[2], f[3]); if (!m || all < 4) return [o.b.x - f[0] + f[2] / 2, o.b.y - f[1] + f[3] / 2, all]; const c = Math.cos(a), s = Math.sin(a); return [x + m.x * c + m.z * s, z - m.x * s + m.z * c, Math.min(all, Math.max(m.w, m.d) + .5)]; }
   floor(f) { const o = this.on; if (!o) return; this.S.dirty = true; o.from = o.h; o.t0 = this.S.time; o.f = clamp(f, 0, o.I.floors - 1); }
   close() { const o = this.on; if (!o || o.shut) return; this.S.dirty = true; o.shut = 1; o.from = o.h; o.t0 = this.S.time; }

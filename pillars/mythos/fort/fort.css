@@ -448,6 +448,15 @@ body[data-wood] :is(#way,#pills,#warn,#news,#works,#foe,#speed){visibility:hidde
 #wood-watch .wt-readout{font-variant-numeric:tabular-nums}
 #wood-watch .wt-readout b{font-size:16px;font-weight:550}
 #wood-watch .wt-readout span{display:block;color:#d6c9ae;font-size:13px;margin-top:3px;white-space:pre-wrap}
+#wood-watch.food-watch section{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+#wood-watch.food-watch .wt-readout{max-width:28em;margin-right:10px}
+#wood-watch.food-watch section>button{border-color:#edc98780;color:#ffdc99;min-width:76px}
+@media(max-width:760px){
+ #wood-watch.food-watch section{grid-template-columns:minmax(0,1fr) auto;width:min(440px,100%);text-align:center;padding:9px}
+ #wood-watch.food-watch .wt-readout{grid-column:1/-1;margin:0;max-width:none}
+ #wood-watch.food-watch .wt-tabs{width:100%;gap:4px}
+ #wood-watch.food-watch .wt-tabs button{padding:0 4px}
+}
 @media(max-width:700px){
  #wood-watch section{width:min(440px,100%);flex-direction:column;gap:10px;text-align:center;padding:12px 8px 8px}
  #wood-watch .wt-tabs{width:100%;gap:4px}

@@ -16,7 +16,7 @@ function register(names,form,bay,units=PIECE) {
   for (const g of names.split(" ")) forms.set(g,{form,bay,units});
 }
 register("food reserved flour salt","sack",0);
-register("wheat rye barley oats beans","grain",0);
+register("grain wheat rye barley oats beans","grain",0);
 register("fruit greens grapes eggs bread","tray",0);
 register("venison mutton ham fish smoked","cool",0);
 register("honey lard medicine","jar",0);

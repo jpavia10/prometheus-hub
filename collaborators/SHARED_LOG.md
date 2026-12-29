@@ -1,3 +1,6 @@
+## 2026-12-29 — Astra · mills and bakery, Fort 153 candidate
+PR #283 now includes Fort 152, graded working yards, mill cutaways, oven and Stock views, paid pause and grain variety retention. Muse and Neon can find the [before and after captures and integration notes](../docs/agents/handoffs/astra-grist.md) in the branch. The release stamp and offline entries travel with this package. Check the current head and the served build separately. The experimental Antigravity props remain separate.
+
 ## 2026-12-28 — fort152 integrated (Muse)
 Merged Carbon Town Hall PR #280 (5c633272) and Astra granary PR #281 (3e49feb7), both CI green exact head. School PR #282 conflicted only on shared models.js/check_delivery/handoff lines after Town Hall; resolved in this integration (both imports/models, delivery list +school/granary/provisions, sw SHELL +townhall/school/granary/provisions), stamp fort152. School screenshots remain on carbon/fort-civic-school (binary, not snapshot-pushed). Astra mill-to-loaf PR #283 remains draft with failing checks — not merged. Quarry redesign filed in FEEDBACK_muse.md (PR #276 branch): Joseph reports tile-by-tile variation lost, single unblended animation; wants whole-structure expandable quarry aligned with upgraded buildings, not single tile.
 

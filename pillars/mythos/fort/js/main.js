@@ -337,7 +337,9 @@ function watchWork(b,construction=false){
   fly=null; trail=null; withHim=false; vel=[0,0]; keysDown.clear();
   S.turnTo=undefined;
   choose(null);
-  timberWatch=watchTimber({R:C.R,S,peek:C.peek,b,el,wake,construction,perch:()=>voice.perch(),testDraw:TEST?()=>draw():null,done:()=>{
+  timberWatch=watchTimber({R:C.R,S,peek:C.peek,b,el,wake,construction,
+    setPaused:paused=>{C.R.pauseProduction(b.id,paused);C.count();C.keep();},
+    perch:()=>voice.perch(),testDraw:TEST?()=>draw():null,done:()=>{
     timberWatch=null;
     if(C.R.blocks().has(b.id))choose({x:b.x,y:b.y});
     if(TEST)draw();
