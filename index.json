@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "carbon-fort-civic-chapel-20261229-1048",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52503762375",
+   "before": {
+    "ref": "main",
+    "commit": "50cc8780ed2f4432c3e3fbfb0a85f2c39c496057"
+   },
+   "after": {
+    "ref": "carbon/fort-civic-chapel",
+    "commit": "fd040ab347a48cc408ed235538d18bfac5b21037"
+   },
+   "taken": "2026-12-29T10:52:56Z"
+  },
+  {
    "label": "carbon-fort-civic-healer-20261229-1036",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52501660107",
