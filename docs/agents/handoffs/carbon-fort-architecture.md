@@ -8,7 +8,7 @@
 - **Production:** https://jpavia10.github.io/prometheus-hub/
 - **Development Branch:** `carbon/fort-residential-architecture`
 - **Base Commit (`main`):** `935640b15828ca2b338bfe2cb84b9afd7d17bab3`
-- **Last Updated (UTC):** 2026-12-28T23:43:00Z
+- **Last Updated (UTC):** 2026-12-29T00:00:00Z
 - **Scope:** Residential and complementary hospitality architecture in Mythos Fort (`pillars/mythos/fort/js/`), built strictly with existing Fort rendering, construction decomposition (`Crafted` / `site.js`), interior room registration (`B.room`), and grade rules. Shared engine/simulation/persistence files (`build.js`, `scene.js`, `site.js`, `crafted.js`, `realm.js`, `store.js`, `pieces.js`, `grades.js`, `plan.js`) and all 512 SVG plates in `pillars/mythos/fort/art/detail/` remain untouched.
 
 ## Status Vocabulary
@@ -26,10 +26,10 @@
 
 | Package ID | Building ID(s) | Grades | Status | Latest Commit | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `CF-ARCH-01` | `roundhouse` | `1, 3, 5` (renders `1..5`) | Ready for integration | `86a1cb7` | Replaces 2-line stub in `models.js`; closes `inside.js` interior gap; WebGL verified |
-| `CF-ARCH-02` | `cottage`, `house` | `1, 2, 3, 4, 5` | Ready for integration | `a3bea94` | Upgrades `homes.js` + `cottages.js`; syncs `MODELS.{cottage,house,townhouse}`; WebGL verified |
-| `CF-ARCH-03` | `manor` | `1, 2, 3, 4, 5` | In progress | _pending_ | Dedicated `manor.js` replacing `BIG.manor` / `MODELS.manor` 3x3 silhouette |
-| `CF-ARCH-04` | `tavern`, `inn` | `1, 3, 5` (renders `1..5`) | Not started | _none_ | Optional follow-on hospitality package after `CF-ARCH-03` is published |
+| `CF-ARCH-01` | `roundhouse` | `1, 3, 5` (renders `1..5`) | Ready for integration | `86a1cb7` | Replaces 2-line stub in `models.js`; closes `inside.js` interior gap; day + night WebGL verified |
+| `CF-ARCH-02` | `cottage`, `house` | `1, 2, 3, 4, 5` | Ready for integration | `a3bea94` | Upgrades `homes.js` + `cottages.js`; syncs `MODELS.{cottage,house,townhouse}`; day + night WebGL verified |
+| `CF-ARCH-03` | `manor` | `1, 2, 3, 4, 5` | Ready for integration | `5fd70eb` | Dedicated `manor.js` replacing `BIG.manor` / `MODELS.manor` 3x3 silhouette; day + night WebGL verified |
+| `CF-ARCH-04` | `tavern`, `inn` | `1, 3, 5` (renders `1..5`) | Not started | _none_ | Recommended next package after `CF-ARCH-03` |
 
 ---
 
@@ -136,24 +136,49 @@
 ### `CF-ARCH-03` — `manor` Complete Advanced Residential Family
 
 - **Package Identifier:** `CF-ARCH-03`
-- **Building ID and Upgrade Grade:** `manor` — grades `[1, 2, 3, 4, 5]` (`FOOT.manor = [3, 3]`)
-- **Exact Status:** `In progress`
+- **Building ID and Upgrade Grade:** `manor` — grades `[1, 2, 3, 4, 5]` (`FOOT.manor = [3, 3]`, plus `MODELS.manor` `.32`-scale legacy delegation)
+- **Exact Status:** `Ready for integration`
 - **Source File Paths:**
-  - `pillars/mythos/fort/js/manor.js` (to create)
-  - `pillars/mythos/fort/js/models.js` (to import `./manor.js` and delegate `MODELS.manor` at `.32` scale)
-  - `proofs/unit/mythos-fort-residential-arch.test.mjs` (to extend)
-- **Runtime Asset Paths:** Existing Fort procedural atlas; zero new image assets required.
+  - `pillars/mythos/fort/js/manor.js` (created)
+  - `pillars/mythos/fort/js/models.js` (imported `./manor.js`, removed legacy inline `manor` stub, delegated `MODELS.manor` at `.32` scale)
+  - `proofs/unit/mythos-fort-residential-arch.test.mjs` (extended)
+- **Runtime Asset Paths:** Pure procedural geometry via existing Fort WebGL material atlas (`art/surfaces.webp`, `art/relief.webp`); zero new texture files required.
 - **Original Artwork References:**
   - `pillars/mythos/fort/art/detail/manor-lv1.svg` .. `manor-lv5.svg`
-- **GitHub Commit SHA:** _pending_
-- **Branch and Pull Request Links:** Branch `carbon/fort-residential-architecture`; PR _none_
-- **Dependencies:** Follows `CF-ARCH-02` (`a3bea94`). Must preserve `B.rooms` registration (`floors >= 2`) and `Crafted` decomposition (`seen(j, 1.0) === o.p.length / 3`).
-- **Integration Instructions:** _TBD upon implementation._
-- **Tests Actually Performed:** Baseline tests only.
-- **Screenshots or Recordings:** _pending (`artifacts/screenshots/fort-residential/cf-arch-03/`)_
-- **Known Defects:** Existing `BIG.manor` (`big.js:92-97`) shares one static massing with minor wing/portico toggles across grades 1–5; lacks grade-distinct L-hall cart shelter & kitchen garden (lv 1), fortified corner bartizan courtyard (lv 2), octagonal stair turret & pergola fountain court (lv 3), twin-tower arcaded château (lv 4), and twin-spire horseshoe-perron limestone château (lv 5).
-- **Remaining Work:** Implement `manor.js`, wire into `models.js`, add unit tests, verify `bare.mjs`, `insideOf`, `Crafted`, capture WebGL daylight + night screenshots, commit and push.
-- **Continuation Instructions:** Read `/tmp/manor-lv{1..5}.webp`, implement `MANOR.manor(B, l)` inside `[-1.48, 1.48]`, budgets `LOD 0 <= 13500`, `LOD 1 <= 6000`, `LOD 2 <= 880`, zero bare faces, `B.rooms` registered cleanly.
+- **GitHub Commit SHA:** `5fd70eba055b56a5f437bc165d7990d0ca3f58ef` (`5fd70eb`)
+- **Branch and Pull Request Links:**
+  - Branch: https://github.com/jpavia10/prometheus-hub/tree/carbon/fort-residential-architecture
+  - Commit: https://github.com/jpavia10/prometheus-hub/commit/5fd70eba055b56a5f437bc165d7990d0ca3f58ef
+  - PR: _not yet opened_
+- **Dependencies:** Follows `CF-ARCH-02` (`a3bea94`). Zero shared-system changes.
+- **Integration Instructions:** Review `pillars/mythos/fort/js/manor.js` and `models.js` diff; confirm `mythos-fort-residential-arch.test.mjs`, `mythos-fort-inside.test.mjs`, `mythos-fort-builders.test.mjs`, `bare.mjs`, and captures under `artifacts/screenshots/fort-residential/cf-arch-03/`.
+- **Tests Actually Performed:**
+  - `node --check pillars/mythos/fort/js/manor.js pillars/mythos/fort/js/models.js proofs/unit/mythos-fort-residential-arch.test.mjs` — PASS.
+  - `node tools/fort/bare.mjs 0.01 | grep -i manor` — PASS (`manor bare: NONE`).
+  - `node --test proofs/unit/mythos-fort-inside.test.mjs proofs/unit/mythos-fort-builders.test.mjs` — PASS (`20/20`, 0 failures).
+  - `node --test proofs/unit/mythos-fort-residential-arch.test.mjs` — PASS (`4/4`, 2.51s):
+    - `lv1`: LOD0 `4567`, LOD1 `1780`, LOD2 `378`, `maxXZ=1.465`, legacy `maxXZ=0.4688`, `floors=2`, `smokes=1`, `lights=1`, `bare=0`.
+    - `lv2`: LOD0 `5716`, LOD1 `1749`, LOD2 `425`, `maxXZ=1.460`, legacy `maxXZ=0.4672`, `floors=2`, `smokes=2`, `lights=7`, `bare=0`.
+    - `lv3`: LOD0 `7707`, LOD1 `2785`, LOD2 `608`, `maxXZ=1.470`, legacy `maxXZ=0.4704`, `floors=3`, `smokes=2`, `lights=4`, `bare=0`, `Crafted plot`: `seen1=100353/100353`, `T/4=120993`, `cues=72`, `badRoof=0`.
+    - `lv4`: LOD0 `8709`, LOD1 `3343`, LOD2 `378`, `maxXZ=1.470`, legacy `maxXZ=0.4704`, `floors=3`, `smokes=4`, `lights=4`, `bare=0`.
+    - `lv5`: LOD0 `11897`, LOD1 `4439`, LOD2 `375`, `maxXZ=1.460`, legacy `maxXZ=0.4672`, `floors=3`, `smokes=2`, `lights=5`, `bare=0`.
+  - Live headless Chromium WebGL (`1440x900`, SwiftShader) — `ERRORS: 0`, visually inspected gameplay lineup (`manor` lv 1–5), front close-ups of all 5 grades, rear view of lv 5, AND dark-sky night shot (`10:00 pm` via `#when` -> `Night`) showing `roundhouse` lv 5, `cottage` lv 5, `house` lv 5, `manor` lv 3 & lv 5 illuminated together.
+- **Screenshots or Recordings:**
+  - `artifacts/screenshots/fort-residential/cf-arch-03/manor-all-gameplay.webp`
+  - `artifacts/screenshots/fort-residential/cf-arch-03/manor-lv1-closeup.webp`
+  - `artifacts/screenshots/fort-residential/cf-arch-03/manor-lv2-closeup.webp`
+  - `artifacts/screenshots/fort-residential/cf-arch-03/manor-lv3-closeup.webp`
+  - `artifacts/screenshots/fort-residential/cf-arch-03/manor-lv4-closeup.webp`
+  - `artifacts/screenshots/fort-residential/cf-arch-03/manor-lv5-closeup.webp`
+  - `artifacts/screenshots/fort-residential/cf-arch-03/manor-lv5-rear.webp`
+  - `artifacts/screenshots/fort-residential/cf-arch-03/residential-night-glow.webp` (also closes night-sky visual check for `CF-ARCH-01` and `CF-ARCH-02`)
+  - `artifacts/screenshots/fort-residential/cf-arch-03/manifest.json`
+- **Known Defects:**
+  - `manor-lv5-rear.webp` shows a plain rear (`-z`) limestone main-block facade without rear windows (unlike Grades 2 and 4). Recommended polish if desired: add rear window bays and string-course trim to `buildGrade5` in `manor.js`.
+  - `manor-lv4-closeup.webp` renders high-contrast mottled masonry blocks from the `M.ASHLAR` Poly Haven atlas layer, reading slightly busier/speckled than Grade 3's warm ashlar tone.
+  - Mobile (`390x844`) capture, active video recording, and physical device frame rate were not measured.
+- **Remaining Work:** None required for integration; optional rear-window polish on Grade 5 or material smoothing on Grade 4 noted above.
+- **Continuation Instructions:** Ready for Muse review/merge on branch `carbon/fort-residential-architecture`. Recommended next package is `CF-ARCH-04` (`tavern` & `inn`).
 
 ---
 
