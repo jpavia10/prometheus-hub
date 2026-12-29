@@ -1,7 +1,13 @@
 <!-- doc-status: current; normative: no -->
 # Fort continuation for Astra and Muse
 
-Read the newest Fort entries in collaborators/FEEDBACK_muse.md, FEEDBACK_gemini.md, FEEDBACK_astra.md and SHARED_LOG.md. Check the published DEPLOY_STAMP and open PRs before numbering a new build. Joseph authorized Astra to merge tested Fort batches during this run only. In a later run default to branch and PR with Sebastian merging unless Joseph changes that instruction. Preserve the save and avoid world.json, private data and real user saves. Keep full DEPLOY_STAMP and service worker identifiers in sequence. No new prices, production, capacity or resource rules without Joseph. Garden income is one food per garden tile per game day within existing limits.
+## Start every Fort session here
+
+1. Read the latest Fort entries in [SHARED_LOG](../../../collaborators/SHARED_LOG.md) and the [Muse playtest file](../../../collaborators/FEEDBACK_muse.md). Also read the current heads of open feedback and handoff branches. A PR summary can describe an interim report even when the file contains a later owner directive. Compare the file itself against main.
+2. Check all other relevant [collaborator feedback](../../../collaborators), [current handoffs](../handoffs), open PR comments, the tested SHA and any available Drive intake notes. Read new feedback end to end, including corrections and earlier unresolved observations. Keep owner instructions distinct from playtest reports, agent proposals and results proven in the current build.
+3. Reconcile overlaps before coding. Check the deployed build stamp before assigning release numbers. Preserve the latest owner direction and record remaining verification in the handoff. For the December 28 review use [the full Muse report on #276](https://github.com/jpavia10/prometheus-hub/blob/ddcc050f638ffc239214bc5db4094ff78ff05626/collaborators/FEEDBACK_muse.md) and [the follow-up list](../handoffs/fort-feedback-20261229.md).
+
+Astra and Carbon publish review branches. Muse owns integration and deployment unless Joseph changes the assignment. Preserve the save and avoid world.json, private data and real user saves. Keep full DEPLOY_STAMP and service worker identifiers in sequence. No new prices, production, capacity or resource rules without Joseph. Garden income is one food per garden tile per game day within existing limits.
 
 ## Click pass
 

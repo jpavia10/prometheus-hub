@@ -14,7 +14,7 @@ export class Peek {
     const L = this.pieces(b);
     // With the mesh worker the plot can be selectable one frame before it
     // appears in Scene.batches. Use the same fitted core as Scene.stand.
-    if ((b.type === "windmill" || b.type === "watermill") && b.foot && !L.some(p=>p[0].startsWith("big_"))) {
+    if (["windmill","watermill","granary","warehouse"].includes(b.type) && b.foot && !L.some(p=>p[0].startsWith("big_"))) {
       const o = foodOrigin(b, this.S);
       if (o) L.unshift([coreKey(b.type, true)+":"+(b.level||1), o.x, o.h, o.z, o.yaw, 1]);
     }

@@ -3,6 +3,7 @@
 import { townStores } from "./stockyard.js";
 import { parcelFor, sumStock } from "./provisions.js";
 import { pantryModels, parcelKit, rackPlan, placeLots, shelfBoards } from "./granary.js";
+import { warehouseManifest } from "./inventory.js";
 import { CALL } from "./goods.js";
 import { MAT as M } from "./build.js";
 import { hasPainting, paintedGood } from "./plates.js";
@@ -50,12 +51,69 @@ export const storeModels={
     B.box(0,.021,0,.004,.002,.022,{...oak,c:"#ffe29f"});
   }
 };
-export function storeRack(B) {
+// The painted rail and threshold identify the same room from either side.
+// All sellable items are added later from the allocation, even at level 5.
+const rail = ["#934536","#26635f","#395578"];
+const gilt = {m:M.METAL,c:"#daa356"};
+export function storeRack(B,k,bay=0) {
   for (const y of [.012,.1]) B.box(0,y,0,.68,.012,.11,oak);
   for (const x of [-.344,.344]) for(const z of [-.05,.05])
     B.box(x,0,z,.014,.187,.015,dark);
   B.bar([-.344,.025,-.05],[.344,.173,-.05],.009,dark);
   B.box(0,.174,-.05,.697,.014,.012,oak);
+  if(B.lod===2)return;
+  const trim={...oak,c:rail[bay]};
+  B.box(0,.093,.055,.70,.019,.008,trim);
+  for(const side of [-1,1]){
+    const x=side*.339;
+    B.box(x,0,.056,.019,.203,.016,trim);
+    for(const y of [.021,.104,.189])B.box(x,y,.065,.021,.013,.004,gilt);
+    B.bar([x,.04,-.048],[x,.178,.05],.009,dark);
+  }
+  if(!B.lod)for(let i=-3;i<=3;i++)
+    B.box(i*.094,.098,.059,.028,.008,.004,{c:"#e0c282"});
+}
+// A clear receiving lane, dressed threshold and distinct fittings. There
+// is a real opening between the low rails, wide enough for a loaded porter.
+export function receivingLane(B,bay,grade,floor) {
+  const trim={m:M.PLANK,c:rail[bay]};
+  const metal={m:M.METAL,c:"#493e31"};
+  B.box(0,.001,.03,.266,.004,.734,{...oak,c:grade>2?"#926439":"#856344"});
+  for(const side of [-1,1]){
+    B.box(.121*side,.005,.03,.019,.003,.734,trim);
+    B.box(.142*side,.001,.03,.009,.009,.734,dark);
+    B.box(side*.201,0,.393,.023,.132,.025,dark);
+    B.box(side*.201,.124,.393,.028,.014,.031,gilt);
+    B.box(side*.201,.06,.432,.017,.02,.097,trim);
+  }
+  B.box(0,.001,.488,.27,.006,.075,trim);
+  for(let i=0;i<=bay;i++)B.box(.033*(i-bay/2),.007,.488,.013,.003,.045,gilt);
+  if(B.lod===2)return;
+  for(let i=0;i<11;i++)B.box(0,.005,-.28+i*.064,.223,.0015,.002,dark);
+  // Counter for the tally clerk. Each room has its own tools.
+  if(floor)return;
+  B.box(.179,.001,-.323,.084,.09,.151,dark);
+  B.box(.179,.091,-.323,.105,.011,.163,trim);
+  if (bay===1) {
+    // Brass beam balance with suspended pans in the strongroom.
+    B.box(.179,.097,-.323,.014,.102,.014,gilt);
+    B.box(.179,.189,-.323,.01,.01,.152,gilt);
+    for(const s of [-1,1]){
+      const z=-.323+s*.057;
+      B.lathe(.179,z,[[.002,.128],[.03,.138],[.03,.142],[0,.139]],10,gilt);
+      for(const a of [-1,1])B.bar([.179,.19,z],[.179+a*.027,.141,z],.0027,metal);
+    }
+  } else if (bay===0) {
+    // Open inspection sieve on the provisions counter.
+    B.lathe(.18,-.321,[[0,.105],[.034,.105],[.043,.13],[.039,.13],[.032,.109],[0,.109]],12,oak);
+    B.box(.18,.118,-.386,.013,.009,.061,dark);
+  } else {
+    // Winding frame for cloth and rope.
+    for (const z of [-.377,-.269])B.box(.178,.099,z,.011,.069,.011,oak);
+    B.box(.178,.151,-.323,.012,.012,.157,metal);
+    for(const a of [0,Math.PI/2])B.bar([.178-.043*Math.cos(a),.158-.043*Math.sin(a),-.254],
+      [.178+.043*Math.cos(a),.158+.043*Math.sin(a),-.254],.007,gilt);
+  }
 }
 export function cupboard(B){
   for (const y of [.01,.076,.14]) B.box(0,y,0,.25,.009,.076,oak);
@@ -84,11 +142,14 @@ export function warehouseShelves(inside,floors) {
 }
 export function fillBays(inside,anchors,floor,emit) {
   const rows=warehouseShelves(inside,floor+1),visited={};
+  const pairs=anchors.reduce((n,p)=>{n[p.bay]=(n[p.bay]||0)+1;return n;},{});
   for(const p of anchors) {
     const room=p.bay;
     if (room==null)continue;
-    let i=visited[room]??floor*28;
-    for(let j=0;j<14;j++,i++) {
+    // Fill opposing racks in pairs. A light load can be seen from either doorpost.
+    const rack=visited[room]||0, stride=pairs[room];
+    for(let j=0;j<14;j++) {
+      const i=floor*28+rack+j*stride;
       const entry=rows[room][i];
       if(!entry)break;
       const [g,n]=entry, u=(j%7-3)*.094, h=j>=7?.112:.024;
@@ -97,7 +158,7 @@ export function fillBays(inside,anchors,floor,emit) {
           emit(p,"p_iron",u+(k%3-1)*.022,h+Math.floor(k/6)*.012,Math.floor(k/3)%2?.022:-.022,.6);
       } else emit(p,parcelKit(g,n),u,h,0,1);
     }
-    visited[room]=i;
+    visited[room]=rack+1;
   }
 }
 export function fillHome(stock,p,emit) {
@@ -135,14 +196,14 @@ export function furnish(R,o,anchors,T) {
 
 const names={fruit:"apples",food:"mixed food",reserved:"awaiting pickup",greens:"greens"};
 const units=n=>n.toLocaleString("en-US");
-function stockGroup(el,label,part,inspect){
+function stockGroup(el,label,part,inspect,pooled=false){
   if(!part.length)return [];
   const row=([g,n])=>{
     const plate=hasPainting(g);
     const mark=plate?el("canvas",{width:56,height:56,"aria-hidden":"true"}):"";
     if(mark)paintedGood(g,mark);
     const action=inspect&&plate;
-    return el(action?"button":"div",{class:"bin-row",...(action?{type:"button",onclick:()=>inspect(g)}:{})},mark,el("span",{},names[g]||CALL[g]||g),el("b",{},units(n)));
+    return el(action?"button":"div",{class:"bin-row",...(action?{type:"button",onclick:()=>inspect(g)}:{})},mark,el("span",{},pooled&&g==="food"?"Food":names[g]||CALL[g]||g),el("b",{},units(n)));
   };
   return [el("h3",{},label),el("div",{class:"bin-grid"},...part.map(row))];
 }
@@ -159,10 +220,10 @@ function grainList(el,q,inspect) {
     .filter(([n])=>n).map(([n,label])=>units(n)+" "+label);
   return [
     el("h3",{},units(q.count)+" of "+units(q.cap)+" food"),
-    el("p",{},"This granary’s share of town stores. Each container holds up to ten units. The last can be partly full."),
+    el("p",{},"Whole units stored here. Each container holds up to ten units. Mixed food includes portions of different foods."),
     ...section("Loading skids",q.yard), ...section("Receiving floor",q.rows[0]), ...section("Loft",q.rows[1]),
     ...stockGroup(el,"Bulk reserve",Object.entries(q.reserve),inspect),
-    el("p",{},"Town stores · "+units(p.count)+" whole units"+(more.length?" · "+more.join(" · "):"")),
+    el("p",{},"Town stores · "+units(p.count)+" whole units"+(p.loose>=.01?" + "+units(Math.floor(p.loose*100)/100)+" loose":"")+(more.length?" · "+more.join(" · "):"")),
     el("p",{},"Harvests awaiting collection and goods on the road are counted at their destination only after delivery. Flour and cellar goods are stored separately.")
   ];
 }
@@ -173,7 +234,7 @@ export function stockList(el,store,inspect){
     parts[g==="beams"||g==="planks"?1:0].push([g,shown]);
     if(count>shown)reserve.push([g,count-shown]);
   }
-  const l=store.b?.level||1, shown={};
+  const l=store.share?.level||store.b?.level||1, shown={};
   for(const row of warehouseShelves(store.inside,l>3?3:l>1?2:1)){
     for(const [g,n] of row)shown[g]=(shown[g]||0)+n;
   }
@@ -184,7 +245,78 @@ export function stockList(el,store,inspect){
   parts.push(reserve);
   const labels=["Open yard","Drying shed",...titles,"Bulk reserve"];
   return [
-    el("p",{},"This warehouse’s share of town stores, including orders awaiting pickup. Containers hold up to ten units. Gold travels in hundreds. Food held in granaries is counted there."),
+    ...warehouseCapacity(el,store),
+    el("p",{},"Includes paid orders until pickup. Reserve covers goods beyond the visible racks."),
     ...parts.flatMap((part,i)=>stockGroup(el,labels[i],part,inspect))
   ];
+}
+
+export function bayCapacity({share}){
+  if(!share)return [];
+  const {goods,capacity}=share;
+  const wood=["logs","beams","planks"].reduce((n,g)=>n+(goods[g]||0),0);
+  return [["Wood",wood,capacity.res.wood],["Stone",goods.stone||0,capacity.res.stone],
+    ["Iron",goods.iron||0,capacity.res.iron]].filter(row=>row[2]>0);
+}
+function warehouseCapacity(el,store){
+  const base=sumStock(store.share?.shelter||{});
+  return [el("h3",{},"Storage used"),
+    ...bayCapacity(store).map(([label,qty,max])=>el("div",{class:"bay-cap"},el("span",{},label),
+      el("meter",{min:0,max,value:qty,"aria-label":label+" stored"}),el("b",{},units(qty)+" / "+units(max)))),
+    ...(base?[el("p",{},units(base)+" of the camp’s food units are sheltered here.")]:[])];
+}
+
+// Town figures describe distinct stages. Over-cap stock is a warning
+// about existing goods, never another quantity added to the total.
+export function stockSheet(el,store,inspect,R) {
+  const body=el("div",{});
+  const local=()=>{
+    const s=storeFor(R,store.b);
+    if(!s){body.replaceChildren(el("p",{},"This store has closed."));return;}
+    const m=warehouseManifest(R,s.plan.allocation).byId.get(s.b.id);
+    const items=stockList(el,s,inspect);
+    if(m){
+      const cargo=list=>{
+        const t={};
+        for(const q of list)t[q.commodity]=(t[q.commodity]||0)+q.quantity;
+        return Object.entries(t);
+      };
+      const inbound=cargo(m.incoming),outbound=cargo(m.outgoing);
+      items.push(...stockGroup(el,"Arriving here",inbound,inspect,true),
+        ...stockGroup(el,"Collected here",outbound,inspect,true),
+        ...stockGroup(el,"Awaiting pickup · included in stock",Object.entries(m.reserved),inspect,true));
+    }
+    body.replaceChildren(...items);
+  };
+  local();
+  const read=()=>{
+    const {audit:a,buildings}=warehouseManifest(R);
+    const section=(key,label)=>{
+      const entries=Object.entries(a[key]).filter(([,n])=>n>=.01)
+        .map(([g,n])=>[g,Math.round(n*100)/100]);
+      return stockGroup(el,label,entries,inspect,true);
+    };
+    body.replaceChildren(el("div",{class:"bay-caption"},el("h3",{},"Across town"),
+      el("button",{type:"button",onclick:read},"Refresh")),
+      el("p",{},"Snapshot of town goods. Reserved orders remain in storage until a carrier collects them."),
+      ...section("overflow","Above capacity · included below"),
+      ...section("reserved","Reserved for pickup"),
+      ...section("inTransit","On the road"),
+      ...section("staged","Delivered to building sites"),
+      ...section("production","At fields and workplaces"),
+      ...section("heaps","On the ground"),
+      ...section("stored","Available to spend"),
+      ...buildings.filter(b=>b.id==="camp" || b.capacity.res.gold).flatMap(b=>
+        stockGroup(el,(b.type==="camp"?"Camp":b.type==="townhall"?"Town hall":b.type[0].toUpperCase()+b.type.slice(1))+" · included in stores",Object.entries(b.stored),inspect,true)));
+  };
+  const tab=(name,open)=>el("button",{type:"button",onclick:()=>show(open),"aria-pressed":String(!open)},name);
+  const here=tab(store.b.type==="granary"?"This granary":"This warehouse",false);
+  const town=tab("Town deliveries",true);
+  function show(open){
+    here.setAttribute("aria-pressed",String(!open));
+    town.setAttribute("aria-pressed",String(open));
+    if(open)read();
+    else local();
+  }
+  return [el("div",{class:"bay-switch",role:"group","aria-label":"Stock view"},here,town),body];
 }

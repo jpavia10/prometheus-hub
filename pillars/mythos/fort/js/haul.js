@@ -53,7 +53,7 @@ export class Haul {
   reach(w) { const all = sum(w.need || {}); if (!all) return 1; let n = 0; for (const g of sequence(w)) { const k = w.need[g]; if (!k) continue; const have = w.got[g] || 0; n += Math.min(have, k); if (have < k - .01) break; } return n >= all - .01 ? 1 : .04 + .96 * n / all; }
   /* worth going to: something is there, or nearly there */
   started(id, w) { return !sum(w.need || {}) || sum(w.got) > 0 || this.hands.some((h) => h.w === id && h.st === "carry" && h.path && h.path.L - h.s < 9); }
-  heap(x, y, goods) { if (sum(goods) < .5) return null; let h = this.heaps.find((q) => hyp(q.x - x, q.y - y) < .3); if (!h) this.heaps.push(h = { id: "h" + ++this.n, x, y, goods: {} }); for (const g in goods) h.goods[g] = (h.goods[g] || 0) + goods[g]; return h; }
+  heap(x, y, goods) { if (!(sum(goods)>0)) return null; let h = this.heaps.find((q) => hyp(q.x - x, q.y - y) < .3); if (!h) this.heaps.push(h = { id: "h" + ++this.n, x, y, goods: {} }); for (const g in goods) h.goods[g] = (h.goods[g] || 0) + goods[g]; return h; }
   /* he called it off: what never left the stores is his again at once, and what had come is carried home */
   drop(id, w, b) { if (!w.need) return; for (const h of this.hands) { if (h.st === "go" || h.st === "load") { if (h.drops && h.drops.length) { const idx = h.drops.findIndex((d) => d.id === id); if (idx >= 0) { h.drops.splice(idx, 1); if (!h.drops.length) this.rest(h); else { h.w = h.drops[0].id; h.load = this.combineDrops(h.drops); } } } else if (h.w === id) this.rest(h); } } const back = this.left(id, w); if (!this.R.free) storeGoods(this.R, back, { mode: "keep" }); const y = this.yard(id, w, b); this.heap(y[0], y[1], this.lies(w)); const u = used(w.need, w.t / w.T,w), rest = {}; for (const g in w.got) { const n = Math.min(w.got[g], u[g] || 0); if (n > .01) rest[g] = n; } this.heap(y[0], y[1], rest); for (const h of this.hands) { if (h.drops && h.drops.length && (h.st === "carry" || h.st === "drop")) { const idx = h.drops.findIndex((d) => d.id === id); if (idx >= 0) { const wasFirst = idx === 0; h.drops.splice(idx, 1); if (!h.drops.length) this.home(h); else if (wasFirst) { const nx = h.drops[0]; h.w = nx.id; this.go(h, "carry", nx.yard[0], nx.yard[1]); } } } else if (h.w === id) this.home(h); } }
 
@@ -187,15 +187,13 @@ export class Haul {
             h.kind = Object.keys(h.cropLoad)[0] || null;
           } else h.kind = p.b && KIND[p.b.type] || null;
         }
-        if (!p.make && !sum(p.goods)) this.heaps = this.heaps.filter((q) => q !== p); this.home(h); } else { const B = R.books, was = B && B.why; if (B) B.why = h.why || "back"; if (!R.free) for (const g in h.load) { if (!(g === "food" && h.kind)) { storeGoods(R, { [g]: h.load[g] }, { mode: "heap", x: h.x, y: h.y }); continue; } const r = res(g), n = Math.max(0, Math.min(h.load[g], Math.max(R.cap[r], R.res[r]) - R.res[r])); if (g === "food") R.pantry && R.pantry(); R.res[g] += n; if (g === "food" && h.kind && R.shelve) {
-          let space=n;
-          for(const [kind,count] of Object.entries(h.cropLoad || {[h.kind]:h.load[g]})){
-            const stored=Math.min(space,count);
-            if(stored>0)R.shelve(kind,stored);
-            if(count>stored)R.swap?.(kind,count-stored);
-            space-=stored;
-          }
-        } } if (B) B.why = was; R.say("stored", { load: h.load, x: h.x, y: h.y }); this.rest(h); } continue; }
+        if (!p.make && !sum(p.goods)) this.heaps = this.heaps.filter((q) => q !== p); this.home(h); } else { const B = R.books, was = B && B.why; if (B) B.why = h.why || "back"; if (!R.free) {
+          const accepted=this.receive(h.load,h.cropLoad,h.kind,h.x,h.y);
+          if (sum(accepted)>0) R.say("stored", { load:accepted, x:h.x, y:h.y });
+        }
+        if (B) B.why = was;
+        this.rest(h);
+      } continue; }
       /* on the way */ const P = h.path, road = R.w.paved && R.w.paved(h.x, h.y), v = (h.cart ? WHEEL * (R.kit && R.kit.carts > 0 ? 1.12 : 1) * (road ? 1.7 : /* wheels sink in wet earth, and not on a road */ 1 - .3 * (R.mud || 0)) : PACE * (road ? 1.35 : 1) * (R.comforts ? R.comforts.stride() : 1)) * (h.st === "carry" || h.st === "back" ? .92 : 1.12); h.s += v * dt; h.walked += v * dt; let i = h.i && h.i < P.D.length && P.D[h.i - 1] <= h.s ? h.i : 1; while (i < P.D.length - 1 && P.D[i] < h.s) i++; h.i = i; const a = P.P[i - 1] || P.P[0], b = P.P[i] || a, d = P.D[i] - P.D[i - 1] || 1, k = Math.max(0, Math.min(1, (h.s - P.D[i - 1]) / d)); h.x = a[0] + (b[0] - a[0]) * k; h.y = a[1] + (b[1] - a[1]) * k; if (b !== a && hyp(b[0] - a[0], b[1] - a[1]) > .01) h.a = Math.atan2(b[0] - a[0], b[1] - a[1]); if (h.cart) { const dx = h.x - h.bx, dy = h.y - h.by, d = hyp(dx, dy); if (d > TOW) { h.bx += dx / d * (d - TOW); h.by += dy / d * (d - TOW); } } if (h.s < P.L) continue; h.i = 0;
       if (h.st === "go") { h.st = "load"; h.t = h.cart ? 2.4 : 1.1; } else if (h.st === "carry") { h.st = "drop"; h.t = h.cart ? 2 : .8; } else if (h.st === "take") { h.st = "lift"; h.t = h.cart ? 2.4 : 1; } else if (h.st === "back") { h.st = "put"; h.t = h.cart ? 2 : .8; } }
   }
@@ -205,57 +203,59 @@ export class Haul {
   settle() { this.gather(); }
   /* and no store ends up holding more than it can, unless it did before */
   fit(was) { const R = this.R, p = R.res, top = (g) => Math.max(R.cap[g] ?? 1e9, was[g] || 0), w = p.wood; if (w > top("wood")) { const k = top("wood") / w; for (const g of WOOD) p[g] *= k; } for (const g of ALL) if (!WOOD.includes(g) && p[g] > top(g)) { if (g === "food" && R.even) { R.pantry(); R.even(p.food - top("food")); } p[g] = top(g); } }
+  // Keep labels with only the fraction accepted at this stop. A returning
+  // mixed load at a full store must never turn into a single kind of food.
+  receive(goods, kinds, kind, x, y) {
+    const R=this.R;
+    const {accepted,overflow}=storeGoods(R,goods);
+    if(accepted.food && R.shelve){
+      if(kinds){
+        const labels=cropShares(kinds,accepted.food,true);
+        for(const [k,n] of Object.entries(labels))R.shelve(k,n);
+      }else if(kind)R.shelve(kind,accepted.food);
+    }
+    if(sum(overflow)>0){
+      if(overflow.food && kind && !kinds && R.swap){
+        R.swap(kind,overflow.food);
+        delete overflow.food;
+      }
+      const p=this.heap(x,y,overflow);
+      if(p && overflow.food && kinds)addCrops(p.kinds??={},kinds,overflow.food);
+    }
+    return accepted;
+  }
   gather() {
-    const R = this.R;
+    const R=this.R;
     for (const id in this.loads) this.loads[id].got = { ...this.loads[id].need };
     for (const id in R.works) { const w = R.works[id]; if (w.need && !w.held) w.got = { ...w.need }; }
-    const keptHeaps = [];
-    for (const p of this.heaps) {
-      if (R.free) continue;
-      const { accepted, overflow } = storeGoods(R, p.goods, { mode: "strict" });
-      if (p.kinds && R.larder && accepted.food) addCrops(R.larder, p.kinds, accepted.food);
-      if (sum(overflow) > .01) keptHeaps.push({ ...p, goods: overflow, ...(p.kinds && overflow.food ? { kinds: cropShares(p.kinds, overflow.food) } : {}) });
-    }
-    this.heaps = keptHeaps;
-    for (const h of this.hands) if (!R.free && (h.st === "back" || h.st === "put")) {
-      for (const [g, n] of Object.entries(h.load || {})) {
-        if (g === "food" && h.cropLoad) { /* mixed load: shelve/swap each variety in its own share */
-          const { accepted } = storeGoods(R, { food: n }, { mode: "strict" });
-          let space = accepted.food || 0;
-          for (const [kind, count] of Object.entries(h.cropLoad)) {
-            const stored = Math.min(space, count);
-            if (stored > 0) R.shelve?.(kind, stored);
-            if (count > stored) R.swap?.(kind, count - stored);
-            space -= stored;
-          }
-        } else storeGoods(R, { [g]: n }, { mode: g === "food" && h.kind ? "foodSwap" : "heap", kind: g === "food" ? h.kind : null, x: h.x, y: h.y });
+    const old=this.heaps;
+    this.heaps=[];
+    for(const p of old){
+      if(R.free)continue;
+      const {accepted,overflow}=storeGoods(R,p.goods);
+      if(accepted.food && p.kinds){
+        const got=cropShares(p.kinds,accepted.food,true);
+        for(const [k,n] of Object.entries(got))R.shelve?.(k,n);
       }
+      if(sum(overflow)>0)this.heaps.push({...p,goods:overflow});
     }
-    this.hands = [];
-    if (R.yards) for (const y of R.yards.values()) {
-      const rem = {};
-      for (const g in y.goods) {
-        if (g === "food") {
-          const { accepted, overflow } = storeGoods(R, { food: y.goods[g] }, { mode: "strict" });
-          const taken = accepted.food || 0;
-          if (taken > 0 && R.shelve) {
-            if (y.kinds) {
-              const totK = Object.values(y.kinds).reduce((a, v) => a + v, 0) || 1;
-              for (const k in y.kinds) R.shelve(k, y.kinds[k] * (taken / totK));
-            } else if (KIND[y.b.type]) R.shelve(KIND[y.b.type], taken);
-          }
-          if (overflow.food > .01 && R.swap) {
-            const k = (y.kinds && Object.keys(y.kinds)[0]) || KIND[y.b.type];
-            if (k) R.swap(k, overflow.food);
-            else rem.food = overflow.food;
-          }
-        } else {
-          const { overflow } = storeGoods(R, { [g]: y.goods[g] }, { mode: "strict" });
-          if (overflow[g] > .01) rem[g] = overflow[g];
-        }
+    for(const h of this.hands)if(!R.free && (h.st==="back"||h.st==="put"))
+      this.receive(h.load,h.cropLoad,h.kind,h.x,h.y);
+    this.hands=[];
+    if(R.yards)for(const y of R.yards.values()){
+      const {accepted,overflow:rem}=storeGoods(R,y.goods);
+      if(accepted.food && R.shelve){
+        if(y.kinds){
+          const got=cropShares(y.kinds,accepted.food,true);
+          for(const [k,n] of Object.entries(got))R.shelve(k,n);
+        }else if(KIND[y.b.type])R.shelve(KIND[y.b.type],accepted.food);
+      }
+      if(rem.food && !y.kinds && KIND[y.b.type] && R.swap){
+        R.swap(KIND[y.b.type],rem.food);
+        delete rem.food;
       }
       y.goods = rem;
-      if (y.kinds) y.kinds = {};
+      if(y.kinds&&!rem.food)y.kinds={};
     }
   }
   /* what is on someone's back is written down where it came from */

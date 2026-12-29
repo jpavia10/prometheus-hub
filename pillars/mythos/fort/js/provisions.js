@@ -2,6 +2,7 @@
    Haul.kept() includes paid orders still waiting for pickup. It excludes
    production piles, the mill tray and freight already on the road. Never
    add those back, and never call the mutating Realm.pantry() from a draw. */
+import { effectiveBuilding } from "./inventory.js";
 import { PIECE } from "./goods.js";
 import { HOLDS, ROOM, bulk, grown } from "./realm.js";
 
@@ -33,13 +34,7 @@ export const parcelFor = g => forms.get(g)||other;
 
 // The census counts the old building during an upgrade. A plot under
 // construction and a removed or moving store cannot receive a share.
-export function usable(R,b) {
-  const job=R.works?.[b.id];
-  if(!job)return b;
-  if(job.k==="grow")return job.was;
-  if(job.k==="up"||job.k==="move"||job.k==="down"||job.hands&&!job.eta)return null;
-  return b;
-}
+export const usable = (R,b) => effectiveBuilding(R,b);
 export function capacity(b,kind) {
   return Math.round((HOLDS[b.type]?.[kind]||0)*ROOM(b.level||1)*grown(bulk(b)));
 }
@@ -66,7 +61,7 @@ export function foodLots(R,kept) {
 
 // Divide finite lots by cumulative quotas. Each site has an integer limit,
 // even with mixed last sacks. A unit can never fall between two sites.
-function divide(lots,sinks) {
+export function divide(lots,sinks) {
   let left=sumStock(lots);
   const rest={...lots};
   for(const site of sinks){
@@ -90,7 +85,6 @@ export function provisionPlan(R,kept,town=R.w.town()) {
     if(!b)continue;
     const cap=capacity(b,"food");
     if(b.type==="keep"){keepSpace+=cap;continue;}
-    if(!b.foot)continue;
     granaries.push({b:site,level:b.level||1,cap});
     capacityHere+=cap;
   }
