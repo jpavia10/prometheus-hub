@@ -242,3 +242,25 @@
 - **Remaining Work:** Muse review/merge + `sw.js`/`DEPLOY_STAMP.txt` release bump.
 - **Continuation Instructions:** Next building in lane is `CF-CIVIC-02` (`school`, `3×2`, `carbon/fort-civic-school`).
 
+<!-- School CF-CIVIC-02 lines merged at fort152 integration -->
+### `CF-CIVIC-02` — `school` (`3×2`, Grades 1..5; canonical steps `[1, 3, 5]`)
+- **Package Identifier:** `CF-CIVIC-02`
+- **Building ID and Upgrade Grade:** `school` — canonical steps `[1, 3, 5]` (all grades `1..5` implemented, `FOOT.school = [3, 2]`)
+  - `pillars/mythos/fort/js/school.js` (new dedicated module overriding `BIG.school`, exporting `SCHOOL` and `school`)
+  - `pillars/mythos/fort/js/models.js` (imports `./school.js` and delegates `MODELS.school` -> scaled `BIG.school` at `0.32`)
+  - `tools/fort/check_delivery.py` (adds `"school"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-school.test.mjs` (new building regression test)
+  - `pillars/mythos/fort/art/detail/school-lv1.svg`, `school-lv3.svg`, `school-lv5.svg`
+- **Branch and Pull Request Links:** Branch `carbon/fort-civic-school` off `origin/main` (`965361c`); PR opened immediately after push.
+- **Dependencies:** `build.js`, `big.js`, `lamps.js`, `wonderkit.js`, `gaming.js`. Zero changes to `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, or any of the 512 detail SVGs.
+  - L1: `3,333 / 1,625 / 401` | L2: `5,014 / 2,256 / 668` | L3: `6,504 / 3,939 / 544` | L4: `8,841 / 4,657 / 672` | L5: `12,986 / 4,124 / 790`
+- **Fixes Applied During Carbon Verification:**
+  - Connected `bell()` clapper bar to bell crown apex (`y + r * 1.46`), raised L1 bell-cote bell to `y = 0.232` / pull-rope to `0.24`, and added `bottom: 1` to the overhanging L4 sundial slab so `looseCount === 0` across all 5 grades.
+- **Screenshots (real headless Chromium WebGL, `1440×900`, `.webp`, `0` errors):**
+  - `artifacts/screenshots/fort-civic/school/school-lineup.webp`
+  - `artifacts/screenshots/fort-civic/school/school-lv1.webp`, `school-lv3.webp`, `school-lv5.webp`
+  - `artifacts/screenshots/fort-civic/school/school-construction.webp` (48% active brick wings + framing)
+  - `artifacts/screenshots/fort-civic/school/school-night.webp` (`Summer 10 pm` dark-sky night glow)
+- **Known Defects:** None blocking.
+- **Remaining Work:** Muse review/merge + `sw.js` `SHELL` entry (`./pillars/mythos/fort/js/school.js`) & `DEPLOY_STAMP.txt` / `CACHE` bump.
+- **Continuation Instructions:** Next building in lane is `CF-CIVIC-03` (`healer`, `2×2`, `carbon/fort-civic-healer`).
