@@ -264,3 +264,34 @@
 - **Known Defects:** None blocking.
 - **Remaining Work:** Muse review/merge + `sw.js` `SHELL` entry (`./pillars/mythos/fort/js/school.js`) & `DEPLOY_STAMP.txt` / `CACHE` bump.
 - **Continuation Instructions:** Next building in lane is `CF-CIVIC-03` (`healer`, `2×2`, `carbon/fort-civic-healer`).
+
+### `CF-CIVIC-08` — `bathhouse` (`3×3`, Grades 1..5; `bathhouse.js`)
+- **Package Identifier:** `CF-CIVIC-08`
+- **Building ID and Upgrade Grade:** `bathhouse` — all grades `1..5` supported (`FOOT.bathhouse = [3, 3]`)
+- **Exact Status:** Ready for integration (PR open on `carbon/fort-civic-bathhouse`; pending Muse merge).
+- **Source File Paths:**
+  - `pillars/mythos/fort/js/bathhouse.js` (added 100% `B.fine`-gated LOD 0 craft: L1–L2 hanging warm brass gable lantern + wall-mounted timber towel shelf with folded linen stacks; L3–L5 carved limestone & gilded lion-head water-spout medallion relief above portal + wrought-iron scroll bracket hanging copper ewer-and-basin guild sign + glowing brass west doorway sconce; L5 twin carved stone corner fire-braziers with `B.flame` at `[x - .19, .020, zf + .38]` and `[x + .32, .020, zf + .38]` clear of `bathing()` paths)
+  - `tools/fort/check_delivery.py` (adds `"bathhouse"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-bathhouse.test.mjs` (new building regression test)
+- **Original Artwork References:** `pillars/mythos/fort/art/detail/bathhouse-lv1.svg`, `bathhouse-lv3.svg`, `bathhouse-lv5.svg` (all 512 SVGs untouched)
+- **Branch and Pull Request Links:** Branch `carbon/fort-civic-bathhouse` off `origin/main` (`50cc878`); PR opened immediately after push.
+- **Dependencies:** `build.js`, `big.js`, `models.js` (`MODELS.bathhouse` already delegated). Zero changes to `models.js`, `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, any detail SVGs, or line 103 (`/const sit = .*"bather"\)/`).
+- **Triangle Counts (LOD 0 / 1 / 2 — zero LOD 1/2 growth, L5 LOD 2 preserved at `860/900`):**
+  - L1: `5,279 / 1,603 / 270` | L2: `5,538 / 1,743 / 394` | L3: `6,486 / 2,100 / 429` | L4: `7,731 / 2,730 / 731` | L5: `11,544 / 3,666 / 860`
+- **Voxel Continuity (0.06m vs origin/main baseline):**
+  - `L1->L2: 87.2%` (base `87.0%`) | `L2->L3: 70.9%` (base `70.7%`) | `L3->L4: 89.5%` (base `89.6%`) | `L4->L5: 90.3%` (base `89.9%`)
+- **Tests Actually Performed:**
+  - `node tools/registry/validate.mjs` — `REGISTRY_OK` (`40/40 complete`)
+  - `node tools/fort/bare.mjs 0.01` — zero `bathhouse` bare surfaces
+  - `node --check pillars/mythos/fort/js/bathhouse.js` & `python3 -m py_compile tools/fort/check_delivery.py` — passed
+  - `node --test proofs/unit/mythos-fort-civic-bathhouse.test.mjs proofs/unit/mythos-fort-bathers.test.mjs proofs/unit/mythos-fort-yards.test.mjs proofs/unit/mythos-fort-inside.test.mjs` — `29/29` passed (zero hits along front doorway & L5 brazier pass-by corridors)
+  - `node --test proofs/unit/mythos-fort*.test.mjs proofs/unit/expedition-integrity.test.mjs proofs/unit/kin-resilience.test.mjs` — `1026/1026` passed, `0` failed, `0` skipped
+- **Screenshots (real headless Chromium WebGL, `1440×900`, `.webp`, `0` errors):**
+  - `artifacts/screenshots/fort-civic/bathhouse/bathhouse-lineup.webp`
+  - `artifacts/screenshots/fort-civic/bathhouse/bathhouse-lv1.webp`, `bathhouse-lv3.webp`, `bathhouse-lv5.webp`
+  - `artifacts/screenshots/fort-civic/bathhouse/bathhouse-construction.webp` (48% active stone walls + boiler block)
+  - `artifacts/screenshots/fort-civic/bathhouse/bathhouse-night.webp` (`Summer 10 pm` dark-sky night glow with porch braziers & furnace)
+- **Known Defects:** None blocking (pre-existing origin/main `TUBS[2]`/`TROUGH` mesh overlaps unchanged).
+- **Remaining Work:** Muse review/merge + `DEPLOY_STAMP.txt` / `sw.js` `CACHE` bump.
+- **Continuation Instructions:** Next building in lane is `CF-CIVIC-09` (`firehouse`, `3×3`, `carbon/fort-civic-firehouse`).
+
