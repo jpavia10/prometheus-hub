@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Produce component lineup: renders the gravity/fort-produce-crate modules with
+     Fort's own Mesh (build.js) and a minimal WebGL viewer. Front row part-full,
+     back row full. Open via any static server from the repo root. -->
+<meta charset="utf-8"><title>Fort produce lineup</title>
+<style>html,body{margin:0;background:#cfd8cf;font:13px system-ui}canvas{display:block;width:100vw;height:100vh}#t{position:fixed;left:12px;top:10px;color:#223}</style>
+<div id="t">Mythos Fort produce components: crate, sacks, casks, amphorae + jars, basket, timber, stone + ingots. Front row: part-full. Back row: full.</div>
+<canvas id="c"></canvas>
+<script type="module">
+import { Mesh } from "../../../pillars/mythos/fort/js/build.js";
+import { produceCrate } from "../../../pillars/mythos/fort/js/producecrate.js";
+import { sackRow } from "../../../pillars/mythos/fort/js/producesack.js";
+import { caskStack, openCask } from "../../../pillars/mythos/fort/js/producecask.js";
+import { jarRow, storageJar } from "../../../pillars/mythos/fort/js/producejar.js";
+import { produceBasket } from "../../../pillars/mythos/fort/js/producebasket.js";
+import { timberStack } from "../../../pillars/mythos/fort/js/timberstack.js";
+import { ingotStack } from "../../../pillars/mythos/fort/js/ingotstack.js";
+const B = new Mesh(0);
+B.box(.2, -.004, 0, 3.6, .004, 1.1, { c: "#8f9a72", ao: 1 });
+const row = (z, f) => {
+  const at = (x, fn) => B.at(x, 0, z, 0, fn);
+  at(-1.3, () => produceCrate(B, { good: "fruit", quantity: 10 * f, capacity: 10, size: .14 }));
+  at(-1.05, () => produceCrate(B, { good: "grain", quantity: 10 * f, capacity: 10, size: .14 }));
+  at(-.72, () => sackRow(B, { good: "flour", quantity: 40 * f, capacity: 40, per: 10 }));
+  at(-.3, () => caskStack(B, { good: "wine", quantity: 75 * f, capacity: 80, per: 10 }));
+  at(.05, () => openCask(B, { good: "beer", quantity: 10 * f, capacity: 10 }));
+  at(.3, () => jarRow(B, { good: "oil", quantity: 40 * f, capacity: 40, per: 10 }));
+  at(.55, () => storageJar(B, { form: "jar", good: "honey", quantity: 10 * f, capacity: 10 }));
+  at(.72, () => produceBasket(B, { good: "grapes", quantity: 10 * f, capacity: 10, handle: true }));
+  at(.95, () => timberStack(B, { good: "logs", quantity: 100 * f, capacity: 100, per: 5 }));
+  at(1.2, () => timberStack(B, { good: "planks", quantity: 100 * f, capacity: 100, per: 5 }));
+  at(1.45, () => ingotStack(B, { good: "stone", quantity: 100 * f, capacity: 100, per: 5 }));
+  at(1.7, () => ingotStack(B, { good: "iron", quantity: 100 * f, capacity: 100, per: 5 }));
+};
+row(.2, .45); row(-.2, 1);
+const cv = document.getElementById("c"), gl = cv.getContext("webgl", { antialias: true, preserveDrawingBuffer: true });
+cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; gl.viewport(0, 0, cv.width, cv.height);
+const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+const pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec3 p;attribute vec3 n;attribute vec4 c;uniform mat4 M;varying vec3 vn;varying vec4 vc;void main(){gl_Position=M*vec4(p,1.);vn=n;vc=c;}"));
+gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, "precision mediump float;varying vec3 vn;varying vec4 vc;void main(){vec3 N=normalize(vn+1e-5);float d=abs(dot(N,normalize(vec3(.4,.9,.5))));gl_FragColor=vec4(vc.rgb*(.42+.62*d)*(.55+.45*vc.a),1.);}"));
+gl.linkProgram(pr); gl.useProgram(pr);
+const buf = (data, name, n, type, norm) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); const l = gl.getAttribLocation(pr, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, type, norm, n === 4 && name === "n" ? 16 : 0, 0); };
+buf(new Float32Array(B.p), "p", 3, gl.FLOAT, false);
+const N = new Float32Array(B.p.length); for (let i = 0, j = 0; i < B.n.length; i += 4) { N[j++] = B.n[i] / 127; N[j++] = B.n[i + 1] / 127; N[j++] = B.n[i + 2] / 127; }
+buf(N, "n", 3, gl.FLOAT, false);
+buf(new Uint8Array(B.c), "c", 4, gl.UNSIGNED_BYTE, true);
+const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+gl.getExtension("OES_element_index_uint"); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(B.idx), gl.STATIC_DRAW);
+/* camera: look at the lineup from the front, raised */
+const asp = cv.width / cv.height, f = 1 / Math.tan(.42 / 2), nr = .05, fr = 20;
+const P = [f / asp, 0, 0, 0, 0, f, 0, 0, 0, 0, (fr + nr) / (nr - fr), -1, 0, 0, 2 * fr * nr / (nr - fr), 0];
+const eye = [.2, 1.5, 4.4 / Math.min(1.6, asp)], tg = [.2, .02, 0];
+const sub = (a, b) => a.map((v, i) => v - b[i]), nm = (a) => { const l = Math.hypot(...a); return a.map((v) => v / l); }, cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dt = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const zz = nm(sub(eye, tg)), xx = nm(cr([0, 1, 0], zz)), yy = cr(zz, xx);
+const V = [xx[0], yy[0], zz[0], 0, xx[1], yy[1], zz[1], 0, xx[2], yy[2], zz[2], 0, -dt(xx, eye), -dt(yy, eye), -dt(zz, eye), 1];
+const mul = (a, b) => { const o = new Array(16).fill(0); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[j * 4 + i] += a[k * 4 + i] * b[j * 4 + k]; return o; };
+gl.uniformMatrix4fv(gl.getUniformLocation(pr, "M"), false, new Float32Array(mul(P, V)));
+gl.clearColor(.81, .85, .81, 1); gl.enable(gl.DEPTH_TEST); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+gl.drawElements(gl.TRIANGLES, B.idx.length, gl.UNSIGNED_INT, 0);
+document.title = "ready " + B.idx.length / 3;
+</script>
