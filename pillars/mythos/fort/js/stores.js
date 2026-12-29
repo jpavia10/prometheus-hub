@@ -1,24 +1,28 @@
 // The physical store is a view of paid-for town inventory. A closed crate
 // represents a package, never a second source of resources.
-import { depots, yardShares } from "./stockyard.js";
+import { townStores } from "./stockyard.js";
+import { parcelFor, sumStock } from "./provisions.js";
+import { pantryModels, parcelKit, rackPlan, placeLots, shelfBoards } from "./granary.js";
 import { CALL } from "./goods.js";
 import { MAT as M } from "./build.js";
 import { hasPainting, paintedGood } from "./plates.js";
 
-const provision = new Set("food flour grapes beer cider mead wine salt milk cheese smoked lard medicine".split(" "));
-const valuables = new Set("iron gold silver jewels tools arms arrows mail bows shoes".split(" "));
-const drink = new Set(["beer","wine","mead","cider","milk","barrels","water"]);
-const woven = new Set("cloth clothes wool flax leather linen hides blankets hemp rope".split(" "));
 const titles = ["Provisions","Tools and valuables","Dry wares"];
-export const roomFor = g => provision.has(g) ? 0 : valuables.has(g) ? 1 : 2;
+export const roomFor = g => parcelFor(g).bay;
 export function storeFor(R,b) {
-  if (!b || b.type!=="warehouse" || R.free || !R.haul?.kept) return null;
-  const yards=yardShares(R.haul.kept(),depots(R),R.w.camp);
-  return yards.find(y=>y.b?.id===b.id);
+  if (!b || !["warehouse","granary"].includes(b.type) || R.free || !R.haul?.kept) return null;
+  const plan=townStores(R);
+  if(b.type==="granary"){
+    const q=plan.granaries.find(q=>q.b.id===b.id);
+    return q&&{...q,...rackPlan(q),plan};
+  }
+  const site=plan.yards.find(y=>y.b?.id===b.id);
+  return site&&{...site,plan};
 }
 const oak={m:M.PLANK,c:"#845a38",ao:1}, dark={...oak,c:"#533621"};
 const band={m:M.METAL,c:"#50473d",ao:1}, linen={m:M.CLOTH,c:"#c9ad7f",ao:1};
 export const storeModels={
+  ...pantryModels,
   bin_sack(B){
     B.lathe(0,0,[[.026,0],[.038,.014],[.037,.039],[.016,.058],[.012,.060],[.019,.067],[0,.066]],9,linen);
     B.lathe(0,0,[[.016,.056],[.016,.061]],9,dark);
@@ -62,9 +66,6 @@ export function cupboard(B){
 // The room fitter picks clear walls and records their coordinates. A
 // warehouse rack has 7 places on each of 2 shelves. Dense iron stacks
 // use the same individual ingots as a cart. Other wares travel in packages.
-const packageSize = g => g==="gold"?100:g==="iron"?30:10;
-const parcel = g => drink.has(g)?"bin_cask":woven.has(g)?"bin_bale":
-  ["gold","silver","jewels"].includes(g)?"bin_lock":provision.has(g)?"bin_sack":"bin_case";
 export function fillBays(inside,anchors,floor,emit) {
   const rows = [[],[],[]], visited = {};
   const items=Object.keys(inside).filter(g=>inside[g]>0).sort();
@@ -73,7 +74,7 @@ export function fillBays(inside,anchors,floor,emit) {
   for(let pass=0;pass<(floor+1)*28;pass++) {
     let full=true;
     for(const g of items){
-      const group=rows[roomFor(g)], unit=packageSize(g), n=inside[g]-pass*unit;
+      const group=rows[roomFor(g)], unit=parcelFor(g).units, n=inside[g]-pass*unit;
       if (n<=0 || group.length>=(floor+1)*28)continue;
       full=false;group.push([g,Math.min(unit,n)]);
     }
@@ -90,7 +91,7 @@ export function fillBays(inside,anchors,floor,emit) {
       if(g==="iron"){
         for(let k=0;k<n;k++)
           emit(p,"p_iron",u+(k%3-1)*.022,h+Math.floor(k/6)*.012,Math.floor(k/3)%2?.022:-.022,.6);
-      } else emit(p,parcel(g),u,h,0,1);
+      } else emit(p,parcelKit(g,n),u,h,0,1);
     }
     visited[room]=i;
   }
@@ -112,7 +113,14 @@ export function furnish(R,o,anchors,T) {
     const X=p.x+Math.cos(p.a)*u+Math.sin(p.a)*v, Z=p.z-Math.sin(p.a)*u+Math.cos(p.a)*v;
     T.push(T.kit(name),[x+k*(c*X+s*Z),y+k*(p.y+h),z+k*(c*Z-s*X),a+p.a],[0,.43,0,k*scale]);
   }
-  if(o.b.type==="warehouse") {
+  if(o.b.type==="granary"){
+    const q=storeFor(R,o.b);
+    if(q){
+      const add=(name,u,h,v)=>put(anchors[0],name,u,h,v,1);
+      shelfBoards(q.rows[o.f],add);
+      placeLots(q.rows[o.f],false,add);
+    }
+  } else if(o.b.type==="warehouse") {
     const q=storeFor(R,o.b);
     if(q)fillBays(q.inside,anchors,o.f,put);
   } else if(o.f===0) {
@@ -121,7 +129,41 @@ export function furnish(R,o,anchors,T) {
   }
 }
 
+const names={fruit:"apples",food:"mixed food",reserved:"awaiting pickup",greens:"greens"};
+const units=n=>n.toLocaleString("en-US");
+function stockGroup(el,label,part,inspect){
+  if(!part.length)return [];
+  const row=([g,n])=>{
+    const plate=hasPainting(g);
+    const mark=plate?el("canvas",{width:56,height:56,"aria-hidden":"true"}):"";
+    if(mark)paintedGood(g,mark);
+    const action=inspect&&plate;
+    return el(action?"button":"div",{class:"bin-row",...(action?{type:"button",onclick:()=>inspect(g)}:{})},mark,el("span",{},names[g]||CALL[g]||g),el("b",{},units(n)));
+  };
+  return [el("h3",{},label),el("div",{class:"bin-grid"},...part.map(row))];
+}
+function grainList(el,q,inspect) {
+  const {plan:p}=q;
+  const section=(name,entries)=>{
+    const tally={};
+    for(const {g,n} of entries)tally[g]=(tally[g]||0)+n;
+    return stockGroup(el,name+" · "+units(sumStock(tally)),Object.entries(tally),inspect);
+  };
+  const elsewhere=p.count-q.count-p.keep.count-p.base.count-p.excess.count;
+  const more=[[elsewhere,"in other granaries"],[p.base.count,"in base stores"],[p.keep.count,"in the keep"],
+    [p.excess.count,"over capacity"],[p.reserved,"of the town total awaiting pickup"]]
+    .filter(([n])=>n).map(([n,label])=>units(n)+" "+label);
+  return [
+    el("h3",{},units(q.count)+" of "+units(q.cap)+" food"),
+    el("p",{},"This granary’s share of town stores. Each container holds up to ten units. The last can be partly full."),
+    ...section("Loading skids",q.yard), ...section("Receiving floor",q.rows[0]), ...section("Loft",q.rows[1]),
+    ...stockGroup(el,"Bulk reserve",Object.entries(q.reserve),inspect),
+    el("p",{},"Town stores · "+units(p.count)+" whole units"+(more.length?" · "+more.join(" · "):"")),
+    el("p",{},"Harvests awaiting collection and goods on the road are counted at their destination only after delivery. Flour and cellar goods are stored separately.")
+  ];
+}
 export function stockList(el,store,inspect){
+  if(store.b?.type==="granary")return grainList(el,store,inspect);
   const parts=[[],[],[],[],[]],reserve=[];
   for (const {g,shown,count} of store.bays) {
     parts[g==="beams"||g==="planks"?1:0].push([g,shown]);
@@ -130,13 +172,8 @@ export function stockList(el,store,inspect){
   for(const [g,n] of Object.entries(store.inside)) parts[2+roomFor(g)].push([g,n]);
   parts.push(reserve);
   const labels=["Open yard","Drying shed",...titles,"Bulk reserve"];
-  const row=([g,n])=>{
-    const mark=hasPainting(g)?el("canvas",{width:56,height:56,"aria-hidden":"true"}):"";
-    if(mark)paintedGood(g,mark);
-    return el(inspect ? "button" : "div",{class:"bin-row",...(inspect?{type:"button",onclick:()=>inspect(g)}:{})},mark,el("span",{},CALL[g]||g),el("b",{},String(n)));
-  };
   return [
-    el("p",{},"This warehouse’s share of town stores, including orders awaiting pickup. Counts are in units. Sacks, bales and cases hold up to ten each. Gold travels in hundreds."),
-    ...parts.flatMap((part,i)=>part.length?[el("h3",{},labels[i]),el("div",{class:"bin-grid"},...part.map(row))]:[])
+    el("p",{},"This warehouse’s share of town stores, including orders awaiting pickup. Containers hold up to ten units. Gold travels in hundreds. Food held in granaries is counted there."),
+    ...parts.flatMap((part,i)=>stockGroup(el,labels[i],part,inspect))
   ];
 }

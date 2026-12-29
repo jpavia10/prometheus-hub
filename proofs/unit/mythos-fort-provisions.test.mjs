@@ -63,3 +63,79 @@ test("old grade during upgrade, no benefit from foundations or moving, partial u
     assert.equal(parcelFor(g).units,PIECE);
   assert.equal(parcelFor("gold").units,100);
 });
+
+import {storeFor, furnish} from '../../pillars/mythos/fort/js/stores.js';
+import {rackPlan,placeLots} from '../../pillars/mythos/fort/js/granary.js';
+import {paintStock,townStores} from '../../pillars/mythos/fort/js/stockyard.js';
+import {model} from '../../pillars/mythos/fort/js/draw.js';
+import {rig} from '../../pillars/mythos/fort/js/traffic.js';
+import {insideOf} from '../../pillars/mythos/fort/js/inside.js';
+import {Mesh} from '../../pillars/mythos/fort/js/build.js';
+
+const mixed={wheat:209,rye:60,barley:81,beans:74,fruit:51,honey:39,bread:80,greens:34};
+const attach=R=>{R.haul={kept:()=>({...R.res,flour:23,cheese:11,smoked:18,milk:12})};return R;};
+test("each grade holds its full advertised stock in unique supported slots, including partial crates",()=>{
+ for(let l=1;l<=5;l++){
+   const b=site("g",l), cap=capacity(b,"food");
+   const I=insideOf("big_granaryyard:"+l,"granary",model,6);
+   assert.equal(I.floors,l>3?2:1);
+   const rooms=Array.from({length:I.floors},(_,f)=>I.draw(new Mesh(0),f).anchors);
+   for(const goods of [{},{beans:1},{honey:9},mixed,{...mixed,wheat:cap-sumStock(mixed)+mixed.wheat},{bread:cap}]){
+     const R=attach(town([b],goods)), q=storeFor(R,b);
+     const sums={},positions=new Set();
+     assert.deepEqual(q.reserve,{});
+     for(const [i,lots] of [q.yard,...q.rows].entries()){
+       placeLots(lots,!i,(kit,x,y,z,g,n)=>{
+         const key=[i,x,y,z].join();
+         assert.ok(!positions.has(key)); positions.add(key);
+         assert.ok(n<=PIECE&&n>0);
+         sums[g]=(sums[g]||0)+n;
+         assert.ok(Math.abs(x)>.18 && Math.abs(x)<(i?.66:.82));
+         assert.ok(i?Math.abs(z)<.43:z>.59&&z<.89);
+         assert.ok(y>=0&&y<.16);
+       });
+       if(!i||i>I.floors)continue;
+       let count=0;
+       furnish(R,{b,f:i-1,at:[3,0,3,0],k:1},rooms[i-1],{kit:k=>k,push:(k,t)=>{
+         if(k!=="lot_slat")assert.equal(k,lots[count++].kit);
+         assert.ok(t.every(Number.isFinite));
+       }});
+       assert.equal(count,lots.length);
+     }
+     assert.deepEqual(sums,goods);
+   }
+ }
+});
+test("a warehouse no longer swallows the granary. Rotated skids, stock list and shelves share the same parcels",()=>{
+ const w=site("w",2,"warehouse");
+ for(let r=0;r<4;r++){
+   const b=site("g",5,"granary",r),R=attach(town([w,b],mixed));
+   const q=storeFor(R,b),s=storeFor(R,w);
+   assert.deepEqual(s.inside,{flour:23,cheese:11,smoked:18,milk:12});
+   assert.deepEqual(q.stock,mixed);
+   const L={heightAt:()=>0}, seen=[];
+   const S={cam:{z:130},project:()=>[5,5],w:390,h:844,laid:{heap:(id,sig,draw)=>{if(id==="gg")draw((...args)=>seen.push(args))}}};
+   paintStock({S,L,R,ground:()=>0},.34);
+   assert.deepEqual(seen.map(a=>a[0]),q.yard.map(p=>p.kit));
+   for(const [,x,h,z,yaw] of seen){
+     assert.equal(yaw,r*Math.PI/2);
+     assert.ok((x-13)*Math.sin(yaw)+(z-13)*Math.cos(yaw)>.60);
+   }
+   R.res.food=0;
+   assert.equal(storeFor(R,b).count,0);
+   R.res.food=sumStock(mixed);R.works.g={k:"up"};R.cap.food=700;
+   assert.equal(townStores(R).granaries.length,0);
+   assert.equal(storeFor(R,w).inside.wheat,209);
+ }
+});
+test("all containers can be instanced. Unusual extensions retain their off-rack reserve",()=>{
+ const stock={wheat:9,rye:8,barley:7,beans:5,fruit:4,honey:3,bread:2,greens:1,eggs:2,fish:5,ham:9,mutton:3,venison:1,cheese:4,smoked:6,food:7,flour:5};
+ const p=rackPlan({stock,level:1});
+ for(const {kit} of p.rows[0]){
+   const B=rig(kit);
+   assert.ok(B.idx.length&&B.p.every(Number.isFinite),kit);
+ }
+ const big=rackPlan({stock:{wheat:1e8},level:5});
+ const shown=[...big.yard,...big.rows.flat()].reduce((n,p)=>n+p.n,0);
+ assert.equal(shown+big.reserve.wheat,1e8);
+});
