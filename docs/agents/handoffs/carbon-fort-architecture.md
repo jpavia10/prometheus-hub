@@ -460,4 +460,28 @@
 - **Known Defects:** None blocking.
 - **Remaining Work:** Muse review/merge + `DEPLOY_STAMP.txt` / `sw.js` `CACHE` bump.
 - **Continuation Instructions:** All 9 civic architecture lane packages (`CF-CIVIC-01..09`) are published!
+### `CF-CIVIC-10` — `theater` (`5×5`, Grades 1..5; canonical steps `[1, 3, 5]`)
+- **Package Identifier:** `CF-CIVIC-10`
+- **Building ID and Upgrade Grade:** `theater` — canonical steps `[1, 3, 5]` (all grades `1..5` implemented, `FOOT.theater = [5, 5]`)
+- **Exact Status:** `Ready for integration`
+- **Source File Paths:**
+  - `pillars/mythos/fort/js/theater.js` (new dedicated module overriding `BIG.theater`)
+  - `pillars/mythos/fort/js/models.js` (imports `./theater.js` and delegates `MODELS.theater` -> scaled `BIG.theater` at `0.19`)
+  - `tools/fort/check_delivery.py` (adds `"theater"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-theater.test.mjs` (new building regression proof)
+- **Original Artwork References (unchanged):**
+  - `pillars/mythos/fort/art/detail/theater-lv1.svg`, `theater-lv3.svg`, `theater-lv5.svg`
+- **Branch:** `carbon/fort-civic-theater` off `origin/main` (`44f14ec`)
+- **Triangle Metrics (LOD 0 / LOD 1 / LOD 2):**
+  - L1: `2,941 / 1,425 / 544` | L2: `3,569 / 1,789 / 834` | L3: `4,101 / 1,444 / 800` | L4: `4,304 / 1,693 / 856` | L5: `5,827 / 1,743 / 809`
+- **Tests Actually Performed:**
+  - Full `node --test proofs/unit/mythos-fort*.test.mjs` — `1019/1019` passed (`0` failures, `0` skipped) prior to L5 `M.GLASS` polish; `mythos-fort-civic-theater.test.mjs` (`3/3`), `validate.mjs`, `bare.mjs 0.01`, `node --check`, and `py_compile` all green after final edit.
+- **Screenshots (real headless Chromium WebGL, `0` errors, `phoneScrollW = 390`):**
+  - Desktop Day (`1440×900`): `theater-lineup.webp`, `theater-lv1.webp`, `theater-lv3.webp`, `theater-lv5.webp`, `theater-construction.webp`
+  - Desktop Night (`1440×900`, `Summer 10 pm`): `theater-night.webp`
+  - Phone Day (`390×844`, DPR 2): `theater-phone-day.webp`
+  - Phone Night (`390×844`, DPR 2, `Summer 10 pm`): `theater-phone-night.webp`
+- **Mechanical & Functional Highlights:**
+  - Backdrop roller-winch with spoked handwheel & pulley sheaves (L1–L2), cantilevered stage-hoist cranes with counterweight blocks & trapdoor windlass (L3–L4), and exposed brass fly-rigging capstans (L5); `WORK.theater` actors clear on open pit/forecourt (`y <= 0.052`); `B.room` 1-floor / 2-floor cutaway interior; `Crafted` / `site.js` staged construction verified.
+- **Dependencies & Merge Notes:** Zero changes to `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, or any of the 512 detail SVGs. Muse may add `fort/js/theater.js` to `sw.js` `SHELL` and bump release stamp on merge.
 
