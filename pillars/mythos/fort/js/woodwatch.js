@@ -1,3 +1,5 @@
+import { mineState } from "./winding.js";
+import { SHOPS, metalShop, metalLabel } from "./ironwork.js";
 import { quarryOrigin, quarryKey, quarryPose, quarryGrade, QUARRY_NAMES } from "./stonework.js";
 /* Camera-only view of the actual plot. Never step the realm, move a worker,
    or fabricate a job for the sake of the close-up. */
@@ -17,6 +19,11 @@ const counts = x => Math.max(0,Math.floor(x||0)).toLocaleString("en-US");
 export function watchLabel(R,b,g){
   const y=R.yards?.get(b.id), paused=R.stopped?.[b.id], run=y?.run;
   const closed=paused?"Production paused":R.fires?.shut(b.id)?"Closed by fire":"";
+  if(b.type==="mine"){
+    const {pose,good,rate,why}=mineState(R,b);
+    return [why||pose.stage,rate.toFixed(1)+" "+good+"/min   ·   "+counts(y?.goods[good])+" awaiting pickup"];
+  }
+  if(metalShop(b.type))return y?metalLabel(R,y):[closed||"Waiting for workers",""];
   if(b.type==="quarry"){
     const q=R.quarries?.get(b.id), yard=R.yards?.get(quarryKey(b));
     const doing=closed||R.quarryWait(q);
@@ -41,7 +48,9 @@ export function watchLabel(R,b,g){
 
 export function watchTimber({R,S,b,el,wake,done,testDraw,perch,construction=false}){
   const quarry=b.type==="quarry", mill=b.type==="sawmill", [level]=rank(b.type,b.level||1);
-  const titles=quarry?QUARRY_NAMES:mill?["Saw pit","Twin saw pits","Frame saw"]:["Woodcutters’ camp","Timber yard","Hoist yard"];
+  const mine=b.type==="mine",smith=!construction&&(mine||metalShop(b.type));
+  const metal=smith&&({mine:["Mine","Shaft"],forge:["Forge","Bellows"],smithy:["Smithy","Anvil"],charcoal:["Burner","Clamp"]})[b.type];
+  const titles=mine&&!construction?["Pit windlass","Winding tower","Deep mine"]:smith?SHOPS[b.type]:quarry?QUARRY_NAMES:mill?["Saw pit","Twin saw pits","Frame saw"]:["Woodcutters’ camp","Timber yard","Hoist yard"];
   const site=()=>S.sites?.jobs.get(b.id);
   const [i,j,w,d,face]=b.foot||[];
   const origin=construction ? {
@@ -53,7 +62,7 @@ export function watchTimber({R,S,b,el,wake,done,testDraw,perch,construction=fals
   const status=el("b"),stock=el("span");
   const exit=button("Back to map",()=>view.close());
   const tabs=el("div",{class:"wt-tabs",role:"group","aria-label":"View"});
-  const title=el("div",{class:"wt-heading"},el("small",{},(construction?"Build":quarry?"Quarry":mill?"Sawmill":"Lumber camp")+"   ·   Level "+level),
+  const title=el("div",{class:"wt-heading"},el("small",{},(construction?"Build":smith?metal[0]:quarry?"Quarry":mill?"Sawmill":"Lumber camp")+"   ·   Level "+level),
     el("strong",{},construction?TYPES[b.type].label:titles[level-1]));
   const view=el("dialog",{id:"wood-watch","aria-label":construction?"Watch construction":"Watch work"},
     el("header",{},title,exit),
@@ -72,6 +81,7 @@ export function watchTimber({R,S,b,el,wake,done,testDraw,perch,construction=fals
     tabs.append(button("Delivery",()=>select(1)),hoist);
     hoist.hidden=true;
   }
+  else if(smith)tabs.append(button(metal[1],()=>select(1)));
   else if(quarry)tabs.append(button(level===1?"Skids":"Hoist",()=>select(1)));
   else if(mill)tabs.append(button("Saw",()=>select(1)));
   else {
@@ -79,6 +89,8 @@ export function watchTimber({R,S,b,el,wake,done,testDraw,perch,construction=fals
     const n=GANGS(b.level||1);
     for(let j=1;j<=n;j++)tabs.append(button(n===1?"Follow crew":"Crew "+j,()=>select(j)));
   }
+  // Saved grade 2 already has rails even though the card still shows step 1.
+  if(!construction&&mine&&b.level>1)tabs.append(button("Cart",()=>select(2)));
   const turn=button("Turn",()=>{side=(side+1)%4;frame(0,true);testDraw?.();wake(500)});
   view.firstChild.insertBefore(turn,exit);
   function frame(dt,force=false){
@@ -94,7 +106,7 @@ export function watchTimber({R,S,b,el,wake,done,testDraw,perch,construction=fals
       if(focus && tabs.children[focus].hidden){select(0);return;}
     }
     const carrier=construction && focus===1 && task && incomingLoad(R.haul,b.id);
-    const team=construction||mill||quarry?[]:crews(), g=team[focus-1]||team.find(a=>a.st!=="rest")||team[0];
+    const team=construction||mill||quarry||smith?[]:crews(), g=team[focus-1]||team.find(a=>a.st!=="rest")||team[0];
     const follow=!mill && focus>0 && g && g.st!=="stack" && g.st!=="rest";
     // Look back from the camp side so the trunk does not mask the cutters.
     // A single bearing per trip keeps the camera steady around bends.
@@ -102,7 +114,7 @@ export function watchTimber({R,S,b,el,wake,done,testDraw,perch,construction=fals
     const look=construction && focus===2 ? beam.turn-.16 : follow&&g.tree&&yard ? Math.atan2(yard.x-g.tree.x,yard.y-g.tree.y)+.18 : origin.yaw-.24;
     // Face the winding wheel when the crane is selected. Looking down the
     // jib hides its swing behind the mast for much of the cut.
-    const yaw=look+side*Math.PI/2+(quarry&&level===3?1.39:0);
+    const yaw=look+side*Math.PI/2+(quarry&&level===3?1.39:mine&&focus===1?-.26:0);
     const X=Math.sin(yaw), Z=Math.cos(yaw);
     const high=level===3&&mill;
     let x=origin.x,z=origin.z;
@@ -134,6 +146,23 @@ export function watchTimber({R,S,b,el,wake,done,testDraw,perch,construction=fals
         tall=beam.y+.88+(side%2?beam.len*.65:0);
         lift=beam.y*.5+.1;
       }
+    }else if(mine){
+      const shaft=focus===1, cart=focus===2;
+      const u=shaft?.93:0,v=shaft?.50:cart?.75:0;
+      x+=u*Math.cos(origin.yaw)+v*Math.sin(origin.yaw);
+      z+=v*Math.cos(origin.yaw)-u*Math.sin(origin.yaw);
+      wide=shaft?1.39:cart?1.27:4.15;
+      tall=shaft?(level===1?1.18:level===2?1.58:1.92):cart?1.45:3.15;
+      lift=shaft?(level===1?.30:level===2?.59:.74):cart?.16:.50;
+    }else if(smith){
+      const close=focus===1, forge=b.type==="forge", shop=b.type==="smithy";
+      const u=close?(forge?-.32:shop?.34:.22):0;
+      const v=close?(forge?.37:shop?.40:.25):0;
+      x+=u*Math.cos(origin.yaw)+v*Math.sin(origin.yaw);
+      z+=v*Math.cos(origin.yaw)-u*Math.sin(origin.yaw);
+      wide=close?(forge?1.47:shop?1.06:1.35):shop?3.94:2.69;
+      tall=close?(forge?1.29:shop?.86:1.48):shop?2.97:2.35;
+      lift=close?(forge?.22:shop?.19:.31):.32;
     }else if(quarry){
       const close=focus===1;
       wide=close?1.24:2.32;
@@ -159,7 +188,7 @@ export function watchTimber({R,S,b,el,wake,done,testDraw,perch,construction=fals
       z+=Math.cos(origin.yaw)*.47-Math.sin(origin.yaw)*offset;
       wide=high?1.71:level===1?1.51:2.55;tall=high?1.58:1.38;lift=high?.51:.28;
     }
-    const zoom=Math.min(380,innerWidth/wide,Math.max(80,innerHeight-144)/tall);
+    const zoom=Math.min(smith&&focus>0?760:380,innerWidth/wide,Math.max(80,innerHeight-144)/tall);
     if(!follow && !(construction && focus===1))lift+=origin.h-S.land.heightAt(x,z);
     const fraction=force||reduce?1:1-Math.exp(-dt*8);
     cam.yaw=yaw;cam.z+=(zoom-cam.z)*fraction;

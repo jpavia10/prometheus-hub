@@ -2219,3 +2219,7 @@ Fort 147 merged in [#270](https://github.com/jpavia10/prometheus-hub/pull/270). 
 
 Carbon CF-ARCH-01–03 (`721cf91`): roundhouse, cottage, house, townhouse and manor families grades 1–5 with interiors, integrated onto fort149. Residential+homes+inside tests 23/23 locally. Stamp `fort150-places9-highwater3`; delivery check covers cottages/homes/manor/roundhouse plus 512 plates. Screenshot webps remain on `carbon/fort-residential-architecture` (text-only connector push).
 
+## Fort 151 — Ironworks (Sebastian, 28 Dec 2026)
+
+Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150 Carbon: single woodwatch dialog/camera, construction first choice, mine/charcoal/forge/smithy in completed-building Watch work, legacy grade-2 mine Cart. Combined local tests: ironworks+yard-raising+residential 35/35; full Fort unit suite 973/973. Stamp `fort151-places9-highwater3`; delivery check covers ironworks modules plus 512 plates. Captures/video remain on `astra/fort-ironworks`.
+
