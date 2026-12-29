@@ -6,6 +6,7 @@ import { placeLots, rackPlan } from "./granary.js";
 import { MAT } from "./build.js";
 import { coreOf } from "./plan.js";
 import { KINDS, sortAt } from "./timber.js";
+import { effectiveBuilding } from "./inventory.js";
 
 const outdoor=5;
 const racks = [
@@ -144,6 +145,9 @@ function paintGranary(sites,q,floor) {
   S.laid.heap("g"+b.id,[x,z,ground,yaw,...yard.map(p=>p.kit)].join("/"),add=>{
     placeLots(yard,true,(kit,a,h,d)=>add(kit,x+c*a+s*d,ground+h,z-s*a+c*d,yaw,.42,1));
   });
+}
+function grainStored(R){
+  return R.w.town().some(b=>b.type==="granary"&&b.foot&&!!effectiveBuilding(R, b));
 }
 export function paintStock(sites,floor,delta={}) {
   const {R,S,L}=sites;

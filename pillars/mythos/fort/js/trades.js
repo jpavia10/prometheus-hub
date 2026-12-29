@@ -1,6 +1,7 @@
 import { timberOrigin,localRig } from "./milldrive.js";
 import { MILL_PARTS,driveMill,millStock } from "./milliron.js";
 import { crossSaw,sawChip } from "./bench.js";
+import { storeGoods, pendingInflow } from "./inventory.js";
 /* Making one thing out of another (Joseph, 23 Dec 2026: "raw timber plus processed planks", and on 23 Dec at night a whole web of goods). A workshop has a tray for what it needs. Its people fetch that from
    the stores on their shoulders, work it, and lay what they made by the door, from where it is carried in like anything else. Nothing turns into something else out of sight. Every trade is one line in RECIPE.
    The first part is only rules; sawing() below shows the saw pit at work. */
@@ -62,8 +63,28 @@ export const waysOf = (R, t, y) => { const r = RECIPE[t], L = typeof r.ways === 
 /* what is kept with the food, and which kinds of it will do */
 export const ASFOOD = { grain: ["wheat", "rye", "oats"], barley: ["barley"], fruit: ["fruit"], honey: ["honey"], meat: ["fish", "venison", "ham", "mutton"] }, SAYS = { grain: "grain", barley: "barley", fruit: "apples", honey: "honey", meat: "fish and meat" }; const named = (g) => CALL[g] || SAYS[g] || g;
 export const have = (R, g) => { if (!ASFOOD[g]) return R.res[g] || 0; if (R.pantry) R.pantry(); const L = R.larder || {}; return Math.min(R.res.food, ASFOOD[g].reduce((a, k) => a + (L[k] || 0), 0)); };
-export const take = (R, g, n) => { if (!ASFOOD[g]) { n = Math.min(n, Math.max(0, R.res[g] || 0)); R.res[g] -= n; return n; } n = Math.min(n, have(R, g)); let left = n; for (const k of ASFOOD[g].slice().sort((a, b) => (R.larder[b] || 0) - (R.larder[a] || 0))) { const q = Math.min(left, R.larder[k] || 0); if (q > 0) { R.larder[k] -= q; left -= q; if (R.larder[k] < .05) delete R.larder[k]; } } R.res.food -= n; return n; };
-export const give = (R, g, n) => { if (!(n > 0)) return; if (!ASFOOD[g]) { R.res[g] = (R.res[g] || 0) + n; return; } if (R.pantry) R.pantry(); R.res.food += n; if (R.larder) R.larder[ASFOOD[g][0]] = (R.larder[ASFOOD[g][0]] || 0) + n; };
+// A recipe groups varieties, but the larder must get back the same food if
+// a porter turns back, the building comes down, or a save folds in a batch.
+// Kinds only describe the existing quantity. They are never added to it.
+function describe(to, kind, n) {
+  if (to && n > 0) to[kind] = (to[kind] || 0) + n;
+}
+function varieties(g, n, from, to, move = false) {
+  const kinds = ASFOOD[g];
+  if (!to || !kinds || !(n > 0)) return;
+  for (const kind of kinds) {
+    const q = Math.min(n, from?.[kind] || 0);
+    if (q > 0) {
+      describe(to, kind, q);
+      if (move) from[kind] -= q;
+      n -= q;
+    }
+  }
+  // Untagged supplies (e.g. free building mode) follow give's old default.
+  describe(to, kinds[0], n);
+}
+export const take = (R, g, n, kinds) => { if (!ASFOOD[g]) { n = Math.min(n, Math.max(0, R.res[g] || 0)); R.res[g] -= n; return n; } n = Math.min(n, have(R, g)); let left = n; for (const k of ASFOOD[g].slice().sort((a, b) => (R.larder[b] || 0) - (R.larder[a] || 0))) { const q = Math.min(left, R.larder[k] || 0); if (q > 0) { describe(kinds, k, q); R.larder[k] -= q; left -= q; if (R.larder[k] < .05) delete R.larder[k]; } } R.res.food -= n; return n; };
+export const give = (R, g, n, kinds) => { if (!(n > 0)) return; if (!ASFOOD[g]) { R.res[g] = (R.res[g] || 0) + n; return; } if (R.pantry) R.pantry(); R.res.food += n; varieties(g, n, kinds, R.larder); };
 /* n of one thing, unless there is enough of it already */
 /* a granary that is nearly full while only a little of it is still grain: that is left for whoever feeds beasts with it */
 const plenty = (R) => !!R.cap && R.res.food > R.cap.food * .85 && have(R, "grain") < 240;
@@ -73,7 +94,7 @@ export const SHARE = { beams: .36, planks: .26 };
 export function boards(R, n) { const p = R.res, all = p.wood + coming(R, "beams") + coming(R, "planks") + coming(R, "logs"), want = {}, o = {}; let miss = 0; for (const g in SHARE) { want[g] = Math.max(0, all * SHARE[g] - p[g] - coming(R, g)); miss += want[g]; } if (miss < n * .5) return null; const b = Math.round(n * want.beams / miss / 10) * 10; if (b) o.beams = b; if (n - b) o.planks = n - b; return o; }
 /* a beast gives several things at once: what there is enough of is left out, and it rests only when nothing of it is wanted. So a full granary no longer stops the lard and the feathers */
 const PLENTY = { lard: () => 200, hides: (R) => R.cap.hides ?? 400, feathers: (R) => R.cap.feathers ?? 400 }, wanted = (R, out) => { const o = {}; for (const g in out) if (R.res[g] + coming(R, g) < (g === "food" ? R.cap.food : PLENTY[g](R))) o[g] = out[g]; return Object.keys(o).length ? o : null; };
-const coming = (R, g) => { let n = 0; if (R.yards) for (const y of R.yards.values()) { n += y.goods[g] || 0; if (y.run && y.run.out) n += y.run.out[g] || 0; } return n; };
+const coming = (R, g) => pendingInflow(R, g);
 export const FULL = 260, CARRY = 40, WALK = 1.15;
 export class Trades {
   constructor(R) { this.R = R; R.trades = this; this.hands = []; this.n = 0; }
@@ -83,7 +104,9 @@ export class Trades {
   held(y, g) { let n = y.tray[g] || 0; for (const h of this.hands) if (h.y === y.k && h.g === g) n += h.st === "fetch" || h.st === "take" ? h.want : h.n; return n; }
   step(dt) {
     const R = this.R; this.look = (this.look || 0) - dt; const Y = this.yards(); if (this.look <= 0) { this.look = .5; for (const y of Y) this.send(y); }
-    for (const y of Y) { const r = RECIPE[y.b.type], v = this.pace(y); if (!y.run) { y.why = ""; if (!(v > 0)) y.why = "still"; else if (sum(y.goods) >= FULL) y.why = "full"; else { let any = false; for (const w of waysOf(R, y.b.type, y)) { const out = w.make(R, y); if (!out) continue; any = true; if (Object.keys(w.need).some((g) => (y.tray[g] || 0) < w.need[g] - .01)) continue; for (const g in w.need) y.tray[g] -= w.need[g]; if (R.timber) R.timber.began(y.b.type, w.need, out); y.run = { t: 0, T: r.secs, out, need: w.need }; break; } if (!y.run) y.why = any ? "wait" : "enough"; } } if (y.run) { y.run.t += dt * v; if (y.run.t >= y.run.T) { for (const g in y.run.out) { y.goods[g] = (y.goods[g] || 0) + y.run.out[g]; } this.made = (this.made || 0) + 1; if (y.b.type === "smithy" && R.kit) R.kit.made(y.run.out); y.run = null; } } }
+    for (const y of Y) { const r = RECIPE[y.b.type], v = this.pace(y); if (!y.run) { y.why = ""; if (!(v > 0)) y.why = "still"; else if (sum(y.goods) >= FULL) y.why = "full"; else { let any = false; for (const w of waysOf(R, y.b.type, y)) { const out = w.make(R, y); if (!out) continue; any = true; if (Object.keys(w.need).some((g) => (y.tray[g] || 0) < w.need[g] - .01)) continue; for (const g in w.need) y.tray[g] -= w.need[g]; if (R.timber) R.timber.began(y.b.type, w.need, out); y.run = { t: 0, T: r.secs, out, need: w.need };
+      for (const g in w.need) if (ASFOOD[g]) varieties(g, w.need[g], y.inputKinds, y.run.inputKinds ??= {}, true);
+      break; } if (!y.run) y.why = any ? "wait" : "enough"; } } if (y.run) { y.run.t += dt * v; if (y.run.t >= y.run.T) { for (const g in y.run.out) { y.goods[g] = (y.goods[g] || 0) + y.run.out[g]; } this.made = (this.made || 0) + 1; if (y.b.type === "smithy" && R.kit) R.kit.made(y.run.out); y.run = null; } } }
     for (const h of this.hands) this.carry(h, dt); this.hands = this.hands.filter((h) => h.st !== "done");
   }
   /* somebody goes for more before the tray is empty */
@@ -92,16 +115,29 @@ export class Trades {
     for (const w of waysOf(R, y.b.type, y)) { if (!w.make(R, y) || Object.keys(w.need).some((g) => free(g) + this.held(y, g) < w.need[g])) continue; let sent = 0, short = false; for (const g in w.need) { const miss = w.need[g] * 3 * Math.max(1, Math.round(MORE[y.b.level || 1] * .6)) - this.held(y, g), least = Math.min(r.load || 10, w.need[g]); if (miss < least) continue; /* what there is, if there isn't as much as they would like */ const want = Math.min(CARRY, miss, Math.floor(free(g))); if (want < least) { if (this.held(y, g) < w.need[g]) short = true; continue; } const d = R.haul.depot(g, y.x, y.y); if (d[2] === y.b.id) continue; const h = { id: "t" + ++this.n, y: y.k, b: y.b.id, g, want, n: 0, x: y.x, y0: 0, px: y.x, py: y.y, a: 0, st: "fetch", t: 0, s: 0, walked: 0 }; h.path = R.haul.way([y.x, y.y], [d[0], d[1]]); this.hands.push(h); sent++; if (on + sent >= Math.min(4, 1 + Math.ceil(MORE[y.b.level || 1] * .7))) return; } /* nothing to be had for this one: they see to the next */ if (sent || !short) return; }
   }
   carry(h, dt) {
-    const R = this.R, y = R.yards && R.yards.get(h.y); if (!y) { if (h.n && !R.free) give(R, h.g, h.n); h.st = "done"; return; }
-    if (h.st === "take") { h.t -= dt; if (h.t > 0) return; const n = R.free ? h.want : have(R, h.g) < 1 ? 0 : take(R, h.g, h.want); if (n < 1) { h.st = "done"; return; } h.n = n; h.path = R.haul.way([h.px, h.py], [y.x, y.y]); h.s = 0; h.st = "bring"; return; }
-    if (h.st === "tip") { h.t -= dt; if (h.t > 0) return; y.tray[h.g] = (y.tray[h.g] || 0) + h.n; h.st = "done"; return; }
+    const R = this.R, y = R.yards && R.yards.get(h.y); if (!y) { if (h.n && !R.free) give(R, h.g, h.n, h.inputKinds); h.st = "done"; return; }
+    if (h.st === "take") { h.t -= dt; if (h.t > 0) return; const n = R.free ? h.want : have(R, h.g) < 1 ? 0 : take(R, h.g, h.want, ASFOOD[h.g] ? (h.inputKinds = {}) : undefined); if (n < 1) { h.st = "done"; return; } h.n = n; h.path = R.haul.way([h.px, h.py], [y.x, y.y]); h.s = 0; h.st = "bring"; return; }
+    if (h.st === "tip") { h.t -= dt; if (h.t > 0) return; y.tray[h.g] = (y.tray[h.g] || 0) + h.n; if (ASFOOD[h.g]) varieties(h.g, h.n, h.inputKinds, y.inputKinds ??= {}); h.st = "done"; return; }
     const P = h.path, v = WALK * (h.n ? .92 : 1.12) * (R.comforts ? R.comforts.stride() : 1) * dt; h.s += v; h.walked += v; let i = 1; while (i < P.D.length - 1 && P.D[i] < h.s) i++; const a = P.P[i - 1] || P.P[0], b = P.P[i] || a, L = P.D[i] - P.D[i - 1] || 1, k = clamp((h.s - P.D[i - 1]) / L, 0, 1); h.px = a[0] + (b[0] - a[0]) * k; h.py = a[1] + (b[1] - a[1]) * k; if (hyp(b[0] - a[0], b[1] - a[1]) > .01) h.a = Math.atan2(b[0] - a[0], b[1] - a[1]); if (h.s >= P.L) { h.t = h.st === "fetch" ? 1.1 : .8; h.st = h.st === "fetch" ? "take" : "tip"; }
   }
   /* he was away for so many minutes: the work went on out of the stores */
   /* rest: what is left of a round when the time is up, so that short times one after another come to as much as one long one */
-  away(mins, rest = {}) { const R = this.R; for (const h of this.hands) if (h.n && !R.free) give(R, h.g, h.n); this.hands = []; if (R.free) return; for (const y of this.yards()) { const r = RECIPE[y.b.type]; const all = mins * 60 * this.pace(y) / r.secs + (rest[y.b.id] || 0); let n = Math.floor(all); rest[y.b.id] = all - n; if (y.run) for (const g in y.run.need) give(R, g, y.run.need[g]); y.run = null; for (; n > 0; n--) { let did = false; for (const w of waysOf(R, y.b.type, y)) { const out = w.make(R, y); if (!out || Object.keys(w.need).some((g) => have(R, g) - ((r.spare || {})[g] || 0) < w.need[g])) continue; for (const g in w.need) take(R, g, w.need[g]); if (R.timber) R.timber.began(y.b.type, w.need, out); for (const g in out) R.res[g] += out[g]; if (y.b.type === "smithy" && R.kit) R.kit.made(out); did = true; break; } if (!did) break; } } }
+  away(mins, rest = {}) { const R = this.R; for (const h of this.hands) if (h.n && !R.free) give(R, h.g, h.n, h.inputKinds); this.hands = []; if (R.free) return; for (const y of this.yards()) { const r = RECIPE[y.b.type]; const all = mins * 60 * this.pace(y) / r.secs + (rest[y.b.id] || 0); let n = Math.floor(all); rest[y.b.id] = all - n; if (y.run) for (const g in y.run.need) give(R, g, y.run.need[g], y.run.inputKinds); y.run = null; for (; n > 0; n--) { let did = false; for (const w of waysOf(R, y.b.type, y)) { const out = w.make(R, y); if (!out || Object.keys(w.need).some((g) => have(R, g) - ((r.spare || {})[g] || 0) < w.need[g])) continue; for (const g in w.need) take(R, g, w.need[g]); if (R.timber) R.timber.began(y.b.type, w.need, out); storeGoods(R, out, { mode: "strict" }); if (y.b.type === "smithy" && R.kit) R.kit.made(out); did = true; break; } if (!did) break; } } }
   /* what lies in the trays and is being worked belongs to him too: for the saved copy */
-  owed() { const o = {}, add = (g, n) => { if (!(n > 0)) return; const k = ASFOOD[g] ? "food" : g; o[k] = (o[k] || 0) + n; }; for (const y of this.yards()) { for (const g in y.tray) add(g, y.tray[g]); if (y.run) for (const g in y.run.need) add(g, y.run.need[g]); } for (const h of this.hands) add(h.g, h.n); return o; }
+  owed(larder) {
+    const o = {}, add = (g, n, kinds) => {
+      if (!(n > 0)) return;
+      const k = ASFOOD[g] ? "food" : g;
+      o[k] = (o[k] || 0) + n;
+      varieties(g, n, kinds, larder);
+    };
+    for (const y of this.yards()) {
+      for (const g in y.tray) add(g, y.tray[g], y.inputKinds);
+      if (y.run) for (const g in y.run.need) add(g, y.run.need[g], y.run.inputKinds);
+    }
+    for (const h of this.hands) add(h.g, h.n, h.inputKinds);
+    return o;
+  }
   say(b) {
     const y = this.yards().find(q => q.b.id === b.id);
     if (!y) return "";

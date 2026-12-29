@@ -69,6 +69,51 @@ export const SCRIPTORIA = {
     /* skins, lime, colours */ stretched(B, ...FRAMES[0], 1); if (l > 1) stretched(B, ...FRAMES[1], 0); limetub(B, TUB[0], TUB[1]); if (l > 2) limetub(B, 1.18, .78, .105); paints(B, -.06, zf + .115, .50); pail(B, .92, .025, .70, 1); lamp(B, x - .60, .40, zf + .010); B.mid(() => { /* hides as they come, in a heap */ for (let i = 0; i < 5; i++) B.at(-1.08 + .012 * h1(i), .024 + i * .019, .92 + .012 * h1(i + 4), .35 + .16 * (h1(i + 9) - .5), () => { const c = ["#8a5f3a", "#a5774a", "#6d4a30", "#b98d5e", "#c9b083"][i]; B.box(0, 0, 0, .215 - .012 * h1(i), .018, .155, { ...CL(c), taper: .004, bottom: 1 }); B.box(-.106, .003, 0, .010, .012, .150, CL(tone(c, .82))); }); B.at(-1.08, .024, .92, .35, () => { for (const u of [-.05, .05]) { B.box(u, .0, 0, .007, .0975, .163, CL("#d9c9a2")); } }); });
     if (l > 3) { B.on(x, z, w, d, "e", ARCH.u[1], 0, () => { if (!top) leanto(B, .72, .590, .455, .46, { m: M.PLANK, c: "#7d6850" }, { n: 3 }); else { leanto(B, .72, .655, .470, .46, SL, { n: 3 }); cloister(B, .72, .46, .60, .470); } }); binder(B, BINDER[0], BINDER[1], l); }
     if (l > 2) done(B, -.60, 1.14, l);
+    /* ---------- CF-CIVIC-07 plate-matched close-up architectural craft (LOD 0 only, zero LOD 1/2 cost) ---------- */
+    B.fine(() => {
+      /* warm glowing brass lantern sconce beside the front doorway (all levels; ~30 tris) */
+      B.box(x - .23, .268, zf + .018, .012, .012, .042, { ...FE, bottom: 1 });
+      B.box(x - .23, .248, zf + .032, .024, .032, .024, { m: M.GLOW, c: "#ffae48", bottom: 1 });
+      B.box(x - .23, .280, zf + .032, .032, .009, .032, { ...FE, bottom: 1 });
+      if (l >= 3) {
+        /* carved gilded open-codex crest plaque flush above the stone portal (~40 tris -> L5 stays <=13,980) */
+        const py = top ? .595 : .565;
+        B.box(x - .42, py, zf + .004, .125, .058, .014, { ...ST("#b9ae9a"), bottom: 1 });
+        B.box(x - .444, py + .012, zf + .013, .040, .034, .007, { ...GOLD, bottom: 1 });
+        B.box(x - .396, py + .012, zf + .013, .040, .034, .007, { ...GOLD, bottom: 1 });
+        B.box(x - .42, py + .010, zf + .014, .008, .038, .009, { ...CL("#5a3224"), bottom: 1 });
+        if (l < 5) {
+          /* hanging illuminated-codex guild sign on wrought-iron bracket (L3-L4 headroom) */
+          const sx = x + .60, sy = .56;
+          B.box(sx, sy, zf + .062, .014, .014, .140, { ...FE, bottom: 1 });
+          B.bar([sx, sy - .048, zf - .002], [sx, sy + .004, zf + .106], .008, FE);
+          B.box(sx, sy - .030, zf + .118, .008, .036, .008, { ...FE, bottom: 1 });
+          B.box(sx, sy - .088, zf + .118, .014, .062, .092, { ...CL("#2c4664"), bottom: 1 });
+          B.box(sx, sy - .076, zf + .118, .018, .036, .060, { ...GOLD, bottom: 1 });
+          /* stone-base outdoor folio display lectern beside steps (scriptorium-lv3 plate) */
+          B.at(-1.02, .024, zf + .085, .28, () => {
+            B.box(0, 0, 0, .085, .045, .085, { ...ST("#b5ab98"), skip: "b" });
+            B.box(0, .045, 0, .038, .125, .038, PK(DARK));
+            B.box(0, .165, 0, .125, .018, .095, { ...PK("#8a6442"), bottom: 1 });
+            B.box(0, .182, 0, .096, .012, .072, { ...CL("#efe6cd"), bottom: 1 });
+          });
+        }
+      } else {
+        /* timber doorway lectern & front parchment-scroll crate (scriptorium-lv1 plate) */
+        B.at(-1.02, .024, zf + .085, .24, () => {
+          B.box(0, 0, 0, .068, .018, .068, { ...PK(DARK), skip: "b" });
+          B.box(0, .018, 0, .028, .145, .028, PK(DARK));
+          B.box(0, .160, 0, .118, .016, .088, { ...PK("#8d6a45"), bottom: 1 });
+          B.box(0, .175, 0, .090, .011, .068, { ...CL("#efe6cd"), bottom: 1 });
+        });
+        B.at(-.48, .024, zf + .090, -.16, () => {
+          B.box(0, 0, 0, .115, .062, .088, { ...PK("#7d5a3b"), skip: "b" });
+          for (const [rx, rz] of [[-.028, -.006], [.004, .008], [.032, -.004]]) {
+            B.cyl(rx, .056, rz, .013, .064, 6, CL("#efe6cd"));
+          }
+        });
+      }
+    });
   },
 };
 for (const n in SCRIPTORIA) BIG[n] = SCRIPTORIA[n];

@@ -8,7 +8,7 @@ import { PIECE } from "./goods.js";
 const plank={m:M.PLANK,c:"#925c32",ao:1}, oak={...plank,c:"#59351e"},
   brass={m:M.METAL,c:"#d7a245",ao:1}, ink={...brass,c:"#413c32"},
   flax={m:M.CLOTH,c:"#cba374",ao:1};
-const grain={wheat:"#f1bd55",rye:"#ab7348",oats:"#f2dfa4",barley:"#d9943a",beans:"#933a23",flour:"#fff5d8",salt:"#eeeada"};
+const grain={grain:"#e3ae50",wheat:"#f1bd55",rye:"#ab7348",oats:"#f2dfa4",barley:"#d9943a",beans:"#933a23",flour:"#fff5d8",salt:"#eeeada"};
 const orchard={greens:"#609343",fruit:"#b8391b",eggs:"#ffedbd",grapes:"#684061",bread:"#d98e38"};
 const cool={fish:"#789da0",venison:"#903820",ham:"#c15b46",mutton:"#c87f6f",smoked:"#7d3920"};
 

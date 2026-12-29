@@ -264,3 +264,200 @@
 - **Known Defects:** None blocking.
 - **Remaining Work:** Muse review/merge + `sw.js` `SHELL` entry (`./pillars/mythos/fort/js/school.js`) & `DEPLOY_STAMP.txt` / `CACHE` bump.
 - **Continuation Instructions:** Next building in lane is `CF-CIVIC-03` (`healer`, `2×2`, `carbon/fort-civic-healer`).
+
+---
+
+### `CF-CIVIC-03` — `healer` (`2×2`, Grades 1..5; canonical steps `[1, 3, 5]`)
+
+- **Package Identifier:** `CF-CIVIC-03`
+- **Building ID and Upgrade Grade:** `healer` — canonical steps `[1, 3, 5]` (all grades `1..5` implemented, `FOOT.healer = [2, 2]`)
+- **Exact Status:** `Ready for integration`
+- **Source File Paths:**
+  - `pillars/mythos/fort/js/healer.js` (new dedicated module overriding `BIG.healer`, exporting `HEALER` and `healer`)
+  - `pillars/mythos/fort/js/models.js` (imports `./healer.js` and delegates `MODELS.healer` -> scaled `BIG.healer` at `0.46`)
+  - `tools/fort/check_delivery.py` (adds `"healer"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-healer.test.mjs` (new building regression test)
+- **Runtime Asset Paths:** Existing Fort procedural atlas; zero new external textures.
+- **Original Artwork References (unchanged):**
+  - `pillars/mythos/fort/art/detail/healer-lv1.svg`, `healer-lv3.svg`, `healer-lv5.svg`
+- **Branch and Pull Request Links:** Branch `carbon/fort-civic-healer` off `origin/main` (`50cc878`); PR opened immediately after push.
+- **Dependencies:** `build.js`, `big.js`, `lamps.js`, `wonderkit.js`, `gaming.js`. Zero changes to `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, or any of the 512 detail SVGs.
+- **Triangle Metrics (LOD 0 / LOD 1 / LOD 2):**
+  - L1: `3,116 / 1,536 / 354` | L2: `4,066 / 2,001 / 466` | L3: `6,579 / 3,408 / 645` | L4: `7,914 / 3,874 / 718` | L5: `9,765 / 5,511 / 781`
+- **Fixes Applied During Carbon Verification:**
+  - Enriched `healerL4` with loggia benches, climbing wall ivy, carved marble courtyard balustrades, and SE herb hand-cart (all clear of `WORK.healer`) for strict monotonic growth across all three LODs (`6,579 < 7,914 < 9,765`).
+- **Tests Actually Performed:**
+  - `node tools/registry/validate.mjs`, `node tools/fort/bare.mjs 0.01` (zero `healer` bare surfaces), `node --check`, `py_compile`, and `node --test proofs/unit/mythos-fort*.test.mjs proofs/unit/expedition-integrity.test.mjs proofs/unit/kin-resilience.test.mjs` (`1027/1027` passed, `0` failed, `0` skipped).
+- **Screenshots (real headless Chromium WebGL, `1440×900`, `.webp`, `0` errors):**
+  - `artifacts/screenshots/fort-civic/healer/healer-lineup.webp`
+  - `artifacts/screenshots/fort-civic/healer/healer-lv1.webp`, `healer-lv3.webp`, `healer-lv5.webp`
+  - `artifacts/screenshots/fort-civic/healer/healer-construction.webp` (48% active masonry + scaffolding)
+  - `artifacts/screenshots/fort-civic/healer/healer-night.webp` (`Summer 10 pm` dark-sky night glow)
+- **Known Defects:** None blocking.
+- **Remaining Work:** Muse review/merge + `sw.js` `SHELL` entry (`./pillars/mythos/fort/js/healer.js`) & `DEPLOY_STAMP.txt` / `CACHE` bump.
+- **Continuation Instructions:** Tier A complete (`townhall`, `school`, `healer`). Begin Tier B with `CF-CIVIC-04` (`chapel`, `pillars/mythos/fort/js/minster.js`, `carbon/fort-civic-chapel`).
+### `CF-CIVIC-04` — `chapel` (`3×2`, `pillars/mythos/fort/js/minster.js`)
+
+- **Package Identifier:** `CF-CIVIC-04`
+- **Building ID and Upgrade Grade:** `chapel` — canonical steps `[1, 3, 5]` (all grades `1..5` elevated, `FOOT.chapel = [3, 2]`)
+- **Exact Status:** `Ready for integration`
+- **Source File Paths:**
+  - `pillars/mythos/fort/js/minster.js` (additive `B.fine` LOD 0 craft; preserves `{ light, pin, portal, porch, flying }`, `ROOMS.chapel`, and `WORK.chapel`)
+  - `pillars/mythos/fort/js/models.js` (delegates `MODELS.chapel` -> scaled `BIG.chapel` at `0.32`, removing stale 1-tile stub preview)
+  - `tools/fort/check_delivery.py` (adds `"minster"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-chapel.test.mjs` (new building regression test)
+- **Original Artwork References (unchanged):**
+  - `pillars/mythos/fort/art/detail/chapel-lv1.svg`, `chapel-lv3.svg`, `chapel-lv5.svg`
+- **Branch and Pull Request Links:** Branch `carbon/fort-civic-chapel` off `origin/main` (`50cc878`); PR opened immediately after push.
+- **Dependencies:** Zero changes to `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, or any of the 512 detail SVGs.
+- **Triangle Metrics (LOD 0 / LOD 1 / LOD 2 — zero LOD 1/2 growth):**
+  - L1: `5,639 / 435 / 79` | L2: `5,816 / 504 / 78` | L3: `8,705 / 582 / 93` | L4: `10,803 / 657 / 93` | L5: `12,738 / 685 / 93`
+- **Elevations Applied (`B.fine` LOD 0 only):**
+  - L1–L2: wooden churchyard rain trough (`chapel-lv1` plate)
+  - L3–L5: gabled roofed lych-gate shelter across the south stone piers (`chapel-lv3` plate) + warm sanctuary lantern sconces mounted at `y = 0.245..0.288` flanking the south porch (clear of `WORK.chapel` at `r = 0.05`)
+  - L4–L5: wrought-iron / gilded nave ridge cresting + delicate slate-and-gilt crossing flèche on L5 (`chapel-lv5` plate)
+- **Tests Actually Performed:**
+  - `node tools/registry/validate.mjs`, `node tools/fort/bare.mjs 0.01`, `node --check`, `py_compile`, and `node --test proofs/unit/mythos-fort*.test.mjs proofs/unit/expedition-integrity.test.mjs proofs/unit/kin-resilience.test.mjs` (`1026/1026` passed, `0` failed, `0` skipped).
+- **Screenshots (real headless Chromium WebGL, `1440×900`, `.webp`, `0` errors):**
+  - `artifacts/screenshots/fort-civic/chapel/chapel-lineup.webp`, `chapel-lv1.webp`, `chapel-lv3.webp`, `chapel-lv5.webp`, `chapel-construction.webp` (48%), `chapel-night.webp` (`Summer 10 pm`).
+- **Known Defects:** None blocking.
+- **Continuation Instructions:** Next building in lane is `CF-CIVIC-05` (`library`, `pillars/mythos/fort/js/bookhouse.js`, `carbon/fort-civic-library`).
+### `CF-CIVIC-05` — `library` (`3×3`, Grades 1..5; `bookhouse.js`)
+- **Package Identifier:** `CF-CIVIC-05`
+- **Building ID and Upgrade Grade:** `library` — all grades `1..5` supported (`FOOT.library = [3, 3]`)
+- **Exact Status:** Ready for integration (PR open on `carbon/fort-civic-library`; pending Muse merge).
+- **Source File Paths:**
+  - `pillars/mythos/fort/js/bookhouse.js` (added `B.fine`-only LOD 0 craft: L3–L5 carved gilded book-crest plaque flush on the stone porch gable + twin glowing bronze terrace fire braziers with `B.flame` at `[±0.76, TY, 0.58]` clear of `WORK.library`; L3–L4 SE sundial/globe pedestal; L1–L2 timber book-crate beside front porch steps)
+  - `pillars/mythos/fort/js/models.js` (delegates `MODELS.library` -> scaled `BIG.library` at `0.32`)
+  - `tools/fort/check_delivery.py` (adds `"bookhouse"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-library.test.mjs` (new building regression test)
+- **Original Artwork References:** `pillars/mythos/fort/art/detail/library-lv1.svg`, `library-lv3.svg`, `library-lv5.svg` (all 512 SVGs untouched)
+- **Branch and Pull Request Links:** Branch `carbon/fort-civic-library` off `origin/main` (`50cc878`); PR opened immediately after push.
+- **Dependencies:** `build.js`, `big.js`, `models.js`. Zero changes to `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, or any detail SVGs.
+- **Triangle Counts (LOD 0 / 1 / 2 — zero LOD 1/2 growth):**
+  - L1: `5,683 / 479 / 80` | L2: `7,022 / 663 / 124` | L3: `8,131 / 651 / 104` | L4: `9,570 / 740 / 104` | L5: `13,878 / 1,088 / 180`
+- **Tests Actually Performed:**
+  - `node tools/registry/validate.mjs` — `REGISTRY_OK` (`40/40 complete`)
+  - `node tools/fort/bare.mjs 0.01` — zero `library` / `bookhouse` bare surfaces
+  - `node --check pillars/mythos/fort/js/bookhouse.js pillars/mythos/fort/js/models.js` & `python3 -m py_compile tools/fort/check_delivery.py` — passed
+  - `node --test proofs/unit/mythos-fort*.test.mjs proofs/unit/expedition-integrity.test.mjs proofs/unit/kin-resilience.test.mjs` — `1026/1026` passed, `0` failed, `0` skipped
+  - Confirmed `MODELS.library` matches `BIG.library`, `bare < 0.01`, `loose === 0`, `WORK.library` clearance `<3` hits, `insideOf` floors >= 1, strict monotonic LOD 0 triangle growth.
+- **Screenshots (real headless Chromium WebGL, `1440×900`, `.webp`, `0` errors):**
+  - `artifacts/screenshots/fort-civic/library/library-lineup.webp`
+  - `artifacts/screenshots/fort-civic/library/library-lv1.webp`, `library-lv3.webp`, `library-lv5.webp`
+  - `artifacts/screenshots/fort-civic/library/library-construction.webp` (48% active octagonal walls + porch rafters)
+  - `artifacts/screenshots/fort-civic/library/library-night.webp` (`Summer 10 pm` dark-sky night glow with terrace braziers)
+- **Known Defects:** None blocking.
+- **Remaining Work:** Muse review/merge + `DEPLOY_STAMP.txt` / `sw.js` `CACHE` bump.
+- **Continuation Instructions:** Next building in lane is `CF-CIVIC-06` (`apothecary`, `3×3`, `carbon/fort-civic-apothecary`).
+### `CF-CIVIC-06` — `apothecary` (`3×3`, Grades 1..5; `apothecary.js`)
+- **Package Identifier:** `CF-CIVIC-06`
+- **Building ID and Upgrade Grade:** `apothecary` — all grades `1..5` supported (`FOOT.apothecary = [3, 3]`)
+- **Exact Status:** Ready for integration (PR open on `carbon/fort-civic-apothecary`; pending Muse merge).
+- **Source File Paths:**
+  - `pillars/mythos/fort/js/apothecary.js` (added `B.fine`-only LOD 0 craft: L3–L5 wrought-iron scroll bracket + hanging gilded mortar-and-pestle guild sign above doorway + twin glowing brass doorway sconces; L3–L4 copper front-eave gutter/downspout + ground herb planter box; L1–L2 wooden window-ledge potion shelf + timber downspout to rain barrel)
+  - `tools/fort/check_delivery.py` (adds `"apothecary"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-apothecary.test.mjs` (new building regression test)
+- **Original Artwork References:** `pillars/mythos/fort/art/detail/apothecary-lv1.svg`, `apothecary-lv3.svg`, `apothecary-lv5.svg` (all 512 SVGs untouched)
+- **Branch and Pull Request Links:** Branch `carbon/fort-civic-apothecary` off `origin/main` (`50cc878`); PR opened immediately after push.
+- **Dependencies:** `build.js`, `big.js`, `models.js` (`MODELS.apothecary` already delegated). Zero changes to `models.js`, `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, or any detail SVGs.
+- **Triangle Counts (LOD 0 / 1 / 2 — zero LOD 1/2 growth):**
+  - L1: `5,172 / 1,904 / 194` | L2: `7,913 / 3,318 / 392` | L3: `9,050 / 3,788 / 438` | L4: `11,824 / 5,244 / 476` | L5: `13,925 / 6,343 / 810`
+- **Tests Actually Performed:**
+  - `node --test proofs/unit/mythos-fort-civic-apothecary.test.mjs proofs/unit/mythos-fort-workshops.test.mjs` — `10/10` passed (`>84%` voxel overlap, `<3` worker collisions, `PHYSICK, healing, PHYSIC, PHYSICGEAR` preserved, `loose === 0`, `bare < 0.01`, `insideOf` valid)
+  - `node tools/registry/validate.mjs` — `REGISTRY_OK` (`40/40 complete`)
+  - `node tools/fort/bare.mjs 0.01` — zero `apothecary` bare surfaces
+  - `node --check pillars/mythos/fort/js/apothecary.js` & `python3 -m py_compile tools/fort/check_delivery.py` — passed
+  - `node --test proofs/unit/mythos-fort*.test.mjs proofs/unit/expedition-integrity.test.mjs proofs/unit/kin-resilience.test.mjs` — `1026/1026` passed, `0` failed, `0` skipped
+- **Screenshots (real headless Chromium WebGL, `1440×900`, `.webp`, `0` errors):**
+  - `artifacts/screenshots/fort-civic/apothecary/apothecary-lineup.webp`
+  - `artifacts/screenshots/fort-civic/apothecary/apothecary-lv1.webp`, `apothecary-lv3.webp`, `apothecary-lv5.webp`
+  - `artifacts/screenshots/fort-civic/apothecary/apothecary-construction.webp` (48% active rafters + drying porch frame + low wall)
+  - `artifacts/screenshots/fort-civic/apothecary/apothecary-night.webp` (`Summer 10 pm` dark-sky night glow with sconces & alembic furnace)
+- **Known Defects:** None blocking.
+- **Remaining Work:** Muse review/merge + `DEPLOY_STAMP.txt` / `sw.js` `CACHE` bump.
+- **Continuation Instructions:** Next building in lane is `CF-CIVIC-07` (`scriptorium`, `3×3`, `carbon/fort-civic-scriptorium`).
+### `CF-CIVIC-07` — `scriptorium` (`3×3`, Grades 1..5; `scriptorium.js`)
+- **Package Identifier:** `CF-CIVIC-07`
+- **Building ID and Upgrade Grade:** `scriptorium` — all grades `1..5` supported (`FOOT.scriptorium = [3, 3]`)
+- **Exact Status:** Ready for integration (PR open on `carbon/fort-civic-scriptorium`; pending Muse merge).
+- **Source File Paths:**
+  - `pillars/mythos/fort/js/scriptorium.js` (added `B.fine`-only LOD 0 craft: warm glowing brass doorway lantern sconce on all levels; L3–L5 carved gilded open-codex portal crest plaque flush above stone portal; L3–L4 wrought-iron bracket hanging blue-and-gold illuminated-codex guild sign + stone-base outdoor folio lectern; L1–L2 timber doorway lectern + parchment-scroll crate)
+  - `tools/fort/check_delivery.py` (adds `"scriptorium"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-scriptorium.test.mjs` (new building regression test)
+- **Original Artwork References:** `pillars/mythos/fort/art/detail/scriptorium-lv1.svg`, `scriptorium-lv3.svg`, `scriptorium-lv5.svg` (all 512 SVGs untouched)
+- **Branch and Pull Request Links:** Branch `carbon/fort-civic-scriptorium` off `origin/main` (`50cc878`); PR opened immediately after push.
+- **Dependencies:** `build.js`, `big.js`, `models.js` (`MODELS.scriptorium` already delegated). Zero changes to `models.js`, `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, or any detail SVGs.
+- **Triangle Counts (LOD 0 / 1 / 2 — zero LOD 1/2 growth):**
+  - L1: `5,153 / 2,150 / 318` | L2: `5,266 / 2,528 / 374` | L3: `7,282 / 3,630 / 523` | L4: `8,980 / 4,432 / 617` | L5: `13,978 / 5,981 / 769`
+- **Tests Actually Performed:**
+  - `node tools/registry/validate.mjs` — `REGISTRY_OK` (`40/40 complete`)
+  - `node tools/fort/bare.mjs 0.01` — zero `scriptorium` bare surfaces
+  - `node --check pillars/mythos/fort/js/scriptorium.js` & `python3 -m py_compile tools/fort/check_delivery.py` — passed
+  - `node --test proofs/unit/mythos-fort-civic-scriptorium.test.mjs proofs/unit/mythos-fort-workshops.test.mjs` — `10/10` passed (`>84%` voxel overlap, `<3` worker collisions, `SCRIPTORIA, writing, SCRIBEGEAR` preserved)
+  - `node --test proofs/unit/mythos-fort*.test.mjs proofs/unit/expedition-integrity.test.mjs proofs/unit/kin-resilience.test.mjs` — `1026/1026` passed, `0` failed, `0` skipped
+- **Screenshots (real headless Chromium WebGL, `1440×900`, `.webp`, `0` errors):**
+  - `artifacts/screenshots/fort-civic/scriptorium/scriptorium-lineup.webp`
+  - `artifacts/screenshots/fort-civic/scriptorium/scriptorium-lv1.webp`, `scriptorium-lv3.webp`, `scriptorium-lv5.webp`
+  - `artifacts/screenshots/fort-civic/scriptorium/scriptorium-construction.webp` (48% active stone walls + scaffold)
+  - `artifacts/screenshots/fort-civic/scriptorium/scriptorium-night.webp` (`Summer 10 pm` dark-sky night glow)
+- **Known Defects:** None blocking.
+- **Remaining Work:** Muse review/merge + `DEPLOY_STAMP.txt` / `sw.js` `CACHE` bump.
+- **Continuation Instructions:** Next building in lane is `CF-CIVIC-08` (`bathhouse`, `3×3`, `carbon/fort-civic-bathhouse`).
+### `CF-CIVIC-08` — `bathhouse` (`3×3`, Grades 1..5; `bathhouse.js`)
+- **Package Identifier:** `CF-CIVIC-08`
+- **Building ID and Upgrade Grade:** `bathhouse` — all grades `1..5` supported (`FOOT.bathhouse = [3, 3]`)
+- **Exact Status:** Ready for integration (PR open on `carbon/fort-civic-bathhouse`; pending Muse merge).
+- **Source File Paths:**
+  - `pillars/mythos/fort/js/bathhouse.js` (added 100% `B.fine`-gated LOD 0 craft: L1–L2 hanging warm brass gable lantern + wall-mounted timber towel shelf with folded linen stacks; L3–L5 carved limestone & gilded lion-head water-spout medallion relief above portal + wrought-iron scroll bracket hanging copper ewer-and-basin guild sign + glowing brass west doorway sconce; L5 twin carved stone corner fire-braziers with `B.flame` at `[x - .19, .020, zf + .38]` and `[x + .32, .020, zf + .38]` clear of `bathing()` paths)
+  - `tools/fort/check_delivery.py` (adds `"bathhouse"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-bathhouse.test.mjs` (new building regression test)
+- **Original Artwork References:** `pillars/mythos/fort/art/detail/bathhouse-lv1.svg`, `bathhouse-lv3.svg`, `bathhouse-lv5.svg` (all 512 SVGs untouched)
+- **Branch and Pull Request Links:** Branch `carbon/fort-civic-bathhouse` off `origin/main` (`50cc878`); PR opened immediately after push.
+- **Dependencies:** `build.js`, `big.js`, `models.js` (`MODELS.bathhouse` already delegated). Zero changes to `models.js`, `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, any detail SVGs, or line 103 (`/const sit = .*"bather"\)/`).
+- **Triangle Counts (LOD 0 / 1 / 2 — zero LOD 1/2 growth, L5 LOD 2 preserved at `860/900`):**
+  - L1: `5,279 / 1,603 / 270` | L2: `5,538 / 1,743 / 394` | L3: `6,486 / 2,100 / 429` | L4: `7,731 / 2,730 / 731` | L5: `11,544 / 3,666 / 860`
+- **Voxel Continuity (0.06m vs origin/main baseline):**
+  - `L1->L2: 87.2%` (base `87.0%`) | `L2->L3: 70.9%` (base `70.7%`) | `L3->L4: 89.5%` (base `89.6%`) | `L4->L5: 90.3%` (base `89.9%`)
+- **Tests Actually Performed:**
+  - `node tools/registry/validate.mjs` — `REGISTRY_OK` (`40/40 complete`)
+  - `node tools/fort/bare.mjs 0.01` — zero `bathhouse` bare surfaces
+  - `node --check pillars/mythos/fort/js/bathhouse.js` & `python3 -m py_compile tools/fort/check_delivery.py` — passed
+  - `node --test proofs/unit/mythos-fort-civic-bathhouse.test.mjs proofs/unit/mythos-fort-bathers.test.mjs proofs/unit/mythos-fort-yards.test.mjs proofs/unit/mythos-fort-inside.test.mjs` — `29/29` passed (zero hits along front doorway & L5 brazier pass-by corridors)
+  - `node --test proofs/unit/mythos-fort*.test.mjs proofs/unit/expedition-integrity.test.mjs proofs/unit/kin-resilience.test.mjs` — `1026/1026` passed, `0` failed, `0` skipped
+- **Screenshots (real headless Chromium WebGL, `1440×900`, `.webp`, `0` errors):**
+  - `artifacts/screenshots/fort-civic/bathhouse/bathhouse-lineup.webp`
+  - `artifacts/screenshots/fort-civic/bathhouse/bathhouse-lv1.webp`, `bathhouse-lv3.webp`, `bathhouse-lv5.webp`
+  - `artifacts/screenshots/fort-civic/bathhouse/bathhouse-construction.webp` (48% active stone walls + boiler block)
+  - `artifacts/screenshots/fort-civic/bathhouse/bathhouse-night.webp` (`Summer 10 pm` dark-sky night glow with porch braziers & furnace)
+- **Known Defects:** None blocking (pre-existing origin/main `TUBS[2]`/`TROUGH` mesh overlaps unchanged).
+- **Remaining Work:** Muse review/merge + `DEPLOY_STAMP.txt` / `sw.js` `CACHE` bump.
+- **Continuation Instructions:** Next building in lane is `CF-CIVIC-09` (`firehouse`, `3×3`, `carbon/fort-civic-firehouse`).
+### `CF-CIVIC-09` — `firehouse` (`3×3`, Grades 1..5; `firehouse.js`)
+- **Package Identifier:** `CF-CIVIC-09`
+- **Building ID and Upgrade Grade:** `firehouse` — all grades `1..5` supported (`FOOT.firehouse = [3, 3]`)
+- **Exact Status:** Ready for integration (PR open on `carbon/fort-civic-firehouse`; pending Muse merge).
+- **Source File Paths:**
+  - `pillars/mythos/fort/js/firehouse.js` (added 100% `B.fine`-gated LOD 0 craft: L1–L2 front-eave timber rain-gutter + wall-mounted crimson-handled fireman's axe + brass spigot on first water butt; L3–L5 carved crimson-and-brass fire-watch crest shield on front spandrel + twin glowing red-amber watch lanterns on wrought-iron brackets clear of leaning ladder + grounded timber fire-hose reel stand beside west wall; L5 brass-and-crimson yard standpipe hydrant at `[.24, .022, .34]` + glowing iron watch-cresset beacon brazier with `B.flame` mounted flush on front belfry parapet)
+  - `tools/fort/check_delivery.py` (adds `"firehouse"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-firehouse.test.mjs` (new building regression test)
+- **Original Artwork References:** `pillars/mythos/fort/art/detail/firehouse-lv1.svg`, `firehouse-lv3.svg`, `firehouse-lv5.svg` (all 512 SVGs untouched)
+- **Branch and Pull Request Links:** Branch `carbon/fort-civic-firehouse` off `origin/main` (`50cc878`); PR opened immediately after push.
+- **Dependencies:** `build.js`, `big.js`, `models.js` (`MODELS.firehouse` already delegated). Zero changes to `models.js`, `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, or any detail SVGs.
+- **Triangle Counts (LOD 0 / 1 / 2 — zero LOD 1/2 growth):**
+  - L1: `6,155 / 2,280 / 397` | L2: `7,772 / 2,932 / 529` | L3: `10,535 / 4,044 / 651` | L4: `11,767 / 4,128 / 649` | L5: `12,427 / 4,417 / 697`
+- **Tests Actually Performed:**
+  - `node tools/registry/validate.mjs` — `REGISTRY_OK` (`40/40 complete`)
+  - `node tools/fort/bare.mjs 0.01` — zero `firehouse` bare surfaces
+  - `node --check pillars/mythos/fort/js/firehouse.js` & `python3 -m py_compile tools/fort/check_delivery.py` — passed
+  - `node --test proofs/unit/mythos-fort-civic-firehouse.test.mjs proofs/unit/mythos-fort-houses.test.mjs` — `14/14` passed (`FIRERIG, FIREGEAR, watching, cartAt`, `I.floors === (l > 2 ? 2 : 1)`, `>84%` voxel overlap, `<3` worker collisions)
+  - `node --test proofs/unit/mythos-fort*.test.mjs proofs/unit/expedition-integrity.test.mjs proofs/unit/kin-resilience.test.mjs` — `1026/1026` passed, `0` failed, `0` skipped
+- **Screenshots (real headless Chromium WebGL, `1440×900`, `.webp`, `0` errors):**
+  - `artifacts/screenshots/fort-civic/firehouse/firehouse-lineup.webp`
+  - `artifacts/screenshots/fort-civic/firehouse/firehouse-lv1.webp`, `firehouse-lv3.webp`, `firehouse-lv5.webp`
+  - `artifacts/screenshots/fort-civic/firehouse/firehouse-construction.webp` (48% active open-shed framing + joists)
+  - `artifacts/screenshots/fort-civic/firehouse/firehouse-night.webp` (`Summer 10 pm` dark-sky night glow with belfry watch-cresset & watch lanterns)
+- **Known Defects:** None blocking.
+- **Remaining Work:** Muse review/merge + `DEPLOY_STAMP.txt` / `sw.js` `CACHE` bump.
+- **Continuation Instructions:** All 9 civic architecture lane packages (`CF-CIVIC-01..09`) are published!
+
