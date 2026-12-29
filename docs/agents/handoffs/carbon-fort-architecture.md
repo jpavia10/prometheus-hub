@@ -201,3 +201,44 @@
 - **Known Defects:** Current `BIG.tavern` and `BIG.inn` use minimal `big.js` hall templates.
 - **Remaining Work:** Entire package.
 - **Continuation Instructions:** Begin only if session resources comfortably permit after `CF-ARCH-03` is published; otherwise pick up in the next commission run.
+
+---
+
+## Civic Architecture Lane (`CF-CIVIC-01..09`) — One Building per Branch/PR
+
+> **Operating rule:** Each building ships on its own branch `carbon/fort-civic-<id>` off freshly fetched `origin/main` without touching `DEPLOY_STAMP.txt`, `sw.js` `CACHE`, `big.js`, or any of the 512 detail SVGs. Leave stamp bumps to Muse's integration merge commit.
+
+### `CF-CIVIC-01` — `townhall` (`5×4`, Grades 1..5)
+
+- **Package Identifier:** `CF-CIVIC-01`
+- **Building ID and Upgrade Grade:** `townhall` — canonical steps `[1, 2, 3, 4, 5]` (`FOOT.townhall = [5, 4]`)
+- **Exact Status:** `Ready for integration`
+- **Source File Paths:**
+  - `pillars/mythos/fort/js/townhall.js` (new dedicated module overriding `BIG.townhall`, exporting `TOWNHALL` and `townhall`)
+  - `pillars/mythos/fort/js/models.js` (imports `./townhall.js` and delegates `MODELS.townhall` -> scaled `BIG.townhall` at `0.19`)
+  - `tools/fort/check_delivery.py` (adds `"townhall"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-townhall.test.mjs` (new building regression test)
+- **Runtime Asset Paths:** Existing Fort procedural atlas; zero new external textures.
+- **Original Artwork References (unchanged):**
+  - `pillars/mythos/fort/art/detail/townhall-lv1.svg` through `townhall-lv5.svg`
+- **GitHub Commit SHA:** _recorded on branch `carbon/fort-civic-townhall`_
+- **Branch and Pull Request Links:** Branch `carbon/fort-civic-townhall` off `origin/main` (`7290e1c`); PR opened immediately after push.
+- **Dependencies:** `build.js`, `big.js`, `lamps.js`, `wonderkit.js`, `gaming.js`. Zero changes to `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, or economy/capacity/save schemas. Muse should add `fort/js/townhall.js` to `sw.js` `SHELL` (if offline precaching is desired) and bump `DEPLOY_STAMP.txt` / `sw.js` `CACHE` in the merge release commit.
+- **Triangle Metrics (LOD 0 / LOD 1 / LOD 2):**
+  - L1: `4,337 / 1,485 / 364` | L2: `6,749 / 2,189 / 372` | L3: `8,092 / 2,888 / 536` | L4: `10,762 / 4,180 / 442` | L5: `12,724 / 5,460 / 665`
+- **Tests Actually Performed:**
+  - `node tools/registry/validate.mjs` — `REGISTRY_OK` (`40/40 complete`)
+  - `node tools/fort/bare.mjs 0.01` — zero `townhall` bare surfaces (only 3 unrelated pre-existing `0.023–0.024` entries: `outstakes:5`, `hunter:5`, `stall:3`)
+  - `node --check pillars/mythos/fort/js/townhall.js pillars/mythos/fort/js/models.js` — passed
+  - `python3 -m py_compile tools/fort/check_delivery.py` — passed
+  - `node --test proofs/unit/mythos-fort*.test.mjs proofs/unit/expedition-integrity.test.mjs proofs/unit/kin-resilience.test.mjs` — `1015/1015` passed, `0` failed, `0` skipped
+  - Confirmed `bare = 0`, `badN = 0`, `loose = 0`, `|x| <= 2.44`, `|z| <= 1.94`, `B.clocks` active on L2–L5, `WORK.townhall` clearance `0` hits, `insideOf` 2/3 floors valid, `Crafted` + `plot()` rafter-before-roof construction conservation.
+- **Screenshots (real headless Chromium WebGL, `1440×900`, `.webp`):**
+  - `artifacts/screenshots/fort-civic/townhall/townhall-lineup.webp`
+  - `artifacts/screenshots/fort-civic/townhall/townhall-lv1.webp` .. `townhall-lv5.webp`
+  - `artifacts/screenshots/fort-civic/townhall/townhall-construction.webp` (48% active rafters + masonry + builders' camp, `0` errors)
+  - `artifacts/screenshots/fort-civic/townhall/townhall-night.webp` (`Summer 10 pm` dark-sky night glow)
+- **Known Defects:** None blocking; mobile (`390×844`) capture not performed in this run.
+- **Remaining Work:** Muse review/merge + `sw.js`/`DEPLOY_STAMP.txt` release bump.
+- **Continuation Instructions:** Next building in lane is `CF-CIVIC-02` (`school`, `3×2`, `carbon/fort-civic-school`).
+
