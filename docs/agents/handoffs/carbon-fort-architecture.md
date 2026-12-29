@@ -264,3 +264,32 @@
 - **Known Defects:** None blocking.
 - **Remaining Work:** Muse review/merge + `sw.js` `SHELL` entry (`./pillars/mythos/fort/js/school.js`) & `DEPLOY_STAMP.txt` / `CACHE` bump.
 - **Continuation Instructions:** Next building in lane is `CF-CIVIC-03` (`healer`, `2×2`, `carbon/fort-civic-healer`).
+
+### `CF-CIVIC-07` — `scriptorium` (`3×3`, Grades 1..5; `scriptorium.js`)
+- **Package Identifier:** `CF-CIVIC-07`
+- **Building ID and Upgrade Grade:** `scriptorium` — all grades `1..5` supported (`FOOT.scriptorium = [3, 3]`)
+- **Exact Status:** Ready for integration (PR open on `carbon/fort-civic-scriptorium`; pending Muse merge).
+- **Source File Paths:**
+  - `pillars/mythos/fort/js/scriptorium.js` (added `B.fine`-only LOD 0 craft: warm glowing brass doorway lantern sconce on all levels; L3–L5 carved gilded open-codex portal crest plaque flush above stone portal; L3–L4 wrought-iron bracket hanging blue-and-gold illuminated-codex guild sign + stone-base outdoor folio lectern; L1–L2 timber doorway lectern + parchment-scroll crate)
+  - `tools/fort/check_delivery.py` (adds `"scriptorium"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-scriptorium.test.mjs` (new building regression test)
+- **Original Artwork References:** `pillars/mythos/fort/art/detail/scriptorium-lv1.svg`, `scriptorium-lv3.svg`, `scriptorium-lv5.svg` (all 512 SVGs untouched)
+- **Branch and Pull Request Links:** Branch `carbon/fort-civic-scriptorium` off `origin/main` (`50cc878`); PR opened immediately after push.
+- **Dependencies:** `build.js`, `big.js`, `models.js` (`MODELS.scriptorium` already delegated). Zero changes to `models.js`, `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, or any detail SVGs.
+- **Triangle Counts (LOD 0 / 1 / 2 — zero LOD 1/2 growth):**
+  - L1: `5,153 / 2,150 / 318` | L2: `5,266 / 2,528 / 374` | L3: `7,282 / 3,630 / 523` | L4: `8,980 / 4,432 / 617` | L5: `13,978 / 5,981 / 769`
+- **Tests Actually Performed:**
+  - `node tools/registry/validate.mjs` — `REGISTRY_OK` (`40/40 complete`)
+  - `node tools/fort/bare.mjs 0.01` — zero `scriptorium` bare surfaces
+  - `node --check pillars/mythos/fort/js/scriptorium.js` & `python3 -m py_compile tools/fort/check_delivery.py` — passed
+  - `node --test proofs/unit/mythos-fort-civic-scriptorium.test.mjs proofs/unit/mythos-fort-workshops.test.mjs` — `10/10` passed (`>84%` voxel overlap, `<3` worker collisions, `SCRIPTORIA, writing, SCRIBEGEAR` preserved)
+  - `node --test proofs/unit/mythos-fort*.test.mjs proofs/unit/expedition-integrity.test.mjs proofs/unit/kin-resilience.test.mjs` — `1026/1026` passed, `0` failed, `0` skipped
+- **Screenshots (real headless Chromium WebGL, `1440×900`, `.webp`, `0` errors):**
+  - `artifacts/screenshots/fort-civic/scriptorium/scriptorium-lineup.webp`
+  - `artifacts/screenshots/fort-civic/scriptorium/scriptorium-lv1.webp`, `scriptorium-lv3.webp`, `scriptorium-lv5.webp`
+  - `artifacts/screenshots/fort-civic/scriptorium/scriptorium-construction.webp` (48% active stone walls + scaffold)
+  - `artifacts/screenshots/fort-civic/scriptorium/scriptorium-night.webp` (`Summer 10 pm` dark-sky night glow)
+- **Known Defects:** None blocking.
+- **Remaining Work:** Muse review/merge + `DEPLOY_STAMP.txt` / `sw.js` `CACHE` bump.
+- **Continuation Instructions:** Next building in lane is `CF-CIVIC-08` (`bathhouse`, `3×3`, `carbon/fort-civic-bathhouse`).
+
