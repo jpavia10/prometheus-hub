@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort-granary-20261229-0535",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52456998373",
+   "before": {
+    "ref": "main",
+    "commit": "5077a79415f585340e96efe38407e6aa443315b3"
+   },
+   "after": {
+    "ref": "astra/fort-granary",
+    "commit": "13d0314be50a90e6d321fa730690100e40b609f0"
+   },
+   "taken": "2026-12-29T05:39:36Z"
+  },
+  {
    "label": "astra-fort-granary-20261229-0520",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52455675292",
