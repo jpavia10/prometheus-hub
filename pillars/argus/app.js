@@ -29,7 +29,7 @@
     ...G.ring(Math.round(n * 0.3), 1.1, 0, 0.62, -Math.PI * 0.79, -Math.PI * 0.21), ...G.ring(Math.round(n * 0.3), 1.1, 0, -0.62, Math.PI * 0.21, Math.PI * 0.79),
     ...G.ring(Math.round(n * 0.24), 0.3), ...G.ring(Math.round(n * 0.08), 0.1)] });
 
-  const PILLARS = ["Hearth", "Apollo", "Hermes", "Kairos", "Icarus", "Mythos", "Other"];
+  const PILLARS = ["Hearth", "Apollo", "Hermes", "Kairos", "Icarus", "Mythos", "Titan", "Other"];
   app.innerHTML = `
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="t-all" aria-controls="p-all">Album</button>
@@ -70,7 +70,7 @@
     </section>
     <section id="p-add" role="tabpanel" class="grid"><div class="glass span-12"><h2>Add photos as a pair or a group</h2><p class="stat-s">The quick way is the light table at the top of the page. Here you can also say which app a photo is for and pair a before with its after, or a coin's two sides.</p>
       <form class="form" id="g-form">
-        <label class="f">For<select name="pillar">${PILLARS.filter((p) => p !== "Titan").map((p) => `<option>${p}</option>`).join("")}</select></label>
+        <label class="f">For<select name="pillar">${PILLARS.map((p) => `<option>${p}</option>`).join("")}</select></label>
         <label class="f">Kind<select name="role"><option value="single">Just a photo</option><option value="obverse">Coin, front</option><option value="reverse">Coin, back</option><option value="before">Before</option><option value="after">After</option></select></label>
         <label class="f">Pair name<input name="pairId" maxlength="40" placeholder="deck-east"></label>
         <label class="f wide">Caption<input name="caption" maxlength="140" placeholder="Bathroom before the demo"></label>
@@ -385,7 +385,7 @@
 
   $("#g-form").addEventListener("submit", async (e) => {
     e.preventDefault(); const f = e.target, files = [...f.files.files];
-    if(!PILLARS.includes(f.pillar.value))return toast("Protected collection photos stay in their owner app.");
+    if(!PILLARS.includes(f.pillar.value))return toast("Midas photos stay protected in their owner app.");
     if (!files.length) return PK.need(f.files, "Pick a photo first");   // Muse, 12 Dec 2026: an empty Add read as a dead button
     const { made, fails } = await addFiles(files, { pillar: f.pillar.value, role: f.role.value, pairId: f.pairId.value, caption: f.caption.value }), n = made.length;
     fails.forEach((m) => toast(m));
@@ -405,6 +405,43 @@
   const railRows = (arr) => `<ol class="rail">${arr.map((x, i) => `<li><span class="rail-n">${String(i + 1).padStart(2, "0")}</span><span class="rail-t">${esc(you(x))}</span></li>`).join("")}</ol>`;
   const flowSteps = (arr) => `<ol class="flow">${arr.map((x, i) => `<li><span class="flow-n">Step ${i + 1}</span><span class="flow-t">${esc(x)}</span></li>`).join("")}</ol>`;
   const auditList = (arr, cls) => `<ul class="audit ${cls}">${arr.map((x) => `<li>${esc(you(x))}</li>`).join("")}</ul>`;
+
+
+  let titanCoins=null;
+  async function paintTitanCoins(){
+    const box=$("#c-titan"); if(!box)return;
+    if(!titanCoins){
+      box.replaceChildren(h("p.note",null,"Loading Titan coin photos…"));
+      try{
+        const r=await fetch("https://jpavia10.github.io/titan-reliquary/data/index.json");
+        if(!r.ok)throw new Error("HTTP "+r.status);
+        const idx=await r.json(); titanCoins=[];
+        for(const k of ["flips","bullion","tokens","sets","stamps","albums","coins"]){
+          for(const c of (Array.isArray(idx[k])?idx[k]:[])){
+            if(c&&typeof c.thumb==="string"&&c.thumb)titanCoins.push(c);
+          }
+        }
+      }catch(e){ box.replaceChildren(h("p.note",null,"Titan coin photos could not load: "+e.message),h("a.btn.quiet",{href:"https://jpavia10.github.io/titan-reliquary/",rel:"noopener noreferrer"},"Open Titan")); return; }
+    }
+    const q=h("input",{type:"search",placeholder:"Search scan, country, year, denomination","aria-label":"Search Titan coin photos"});
+    const status=h("p.note"); const grid=h("div.album"); const more=h("button.btn.quiet",{type:"button"},"Show more");
+    let cap=60;
+    const draw=()=>{
+      const terms=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const rows=titanCoins.filter(c=>{const hay=[c.scan,c.ser,c.country,c.year,c.denom,c.label,c.kind].join(" ").toLowerCase();return terms.every(t=>hay.includes(t));});
+      status.textContent=rows.length+" Titan coin photos · read live from Titan · Midas remains protected";
+      grid.replaceChildren(...rows.slice(0,cap).map(c=>{
+        const fig=h("figure"); const img=h("img",{src:"https://jpavia10.github.io/titan-reliquary/"+c.thumb.replace(/^\//,""),alt:c.label||c.scan||"Titan coin",loading:"lazy",decoding:"async"});
+        fig.append(img,h("figcaption",null,(c.scan?c.scan+" · ":"")+(c.label||[c.country,c.year,c.denom].filter(Boolean).join(" · "))));
+        return fig;
+      }));
+      more.hidden=rows.length<=cap;
+    };
+    q.addEventListener("input",()=>{cap=60;draw();});
+    more.onclick=()=>{cap+=60;draw();};
+    box.replaceChildren(q,status,grid,more,h("a.btn.quiet",{href:"catalog/?source=titan",rel:"noopener"},"Open in asset catalog"),h("a.btn.quiet",{href:"https://jpavia10.github.io/titan-reliquary/",rel:"noopener noreferrer"},"Open Titan"));
+    draw();
+  }
 
   function paintCorpus() {
     const C = corpus(); if (!C) return;
@@ -437,7 +474,7 @@
     $("#c-bounds").innerHTML = `<h3 class="sub-h bad-h">Never target</h3>${auditList(C.boundaries.never, "never")}`
       + `<h3 class="sub-h good-h">Hunt first</h3>${auditList(C.boundaries.hunt, "hunt")}`
       + `<h3 class="sub-h">Standing rules</h3>${auditList(C.boundaries.rules, "rules")}`;
-    $("#c-titan").replaceChildren(h("p.note",null,"Collection photos and workflow records remain in Titan. Argus does not fetch or preview them."),h("a.btn.quiet",{href:"https://jpavia10.github.io/titan-reliquary/",rel:"noopener noreferrer"},"Open Titan"));
+    paintTitanCoins();
     paintBatches();
   }
 
@@ -523,5 +560,5 @@
   };
   tabs(app, () => requestAnimationFrame(render));
   allLocal().then((r) => { local = r; syncIdbMirror(local); render(); window.ARGUS.ready = true; dispatchEvent(new CustomEvent("argus:photos")); });
-  $("#g-src").replaceChildren(h("span",null,"Local Argus photos only. "),h("a",{href:"https://jpavia10.github.io/titan-reliquary/",rel:"noopener noreferrer"},"Open Titan separately"),h("span",null," for collection photography."));
+  $("#g-src").replaceChildren(h("span",null,"Local Argus photos plus Titan coin photos in Review queue and the "),h("a",{href:"catalog/"},"asset catalog (512 Fort plates + Titan coins)"),h("span",null,". Midas remains protected."));
 })();
