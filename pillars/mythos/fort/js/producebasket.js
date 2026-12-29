@@ -49,13 +49,13 @@ export function produceBasket(B, { good = "fruit", quantity = 0, capacity = 0, r
     return { fill, pieces: 0 };
   }
   /* hidden bed under the top layer */
-  const pr = Math.min(r0, r / 3), bed = Math.max(.001, top - pr * 1.6);
+  const pr = Math.min(r0, r / 4), bed = Math.max(.001, top - pr * 1.6);
   B.disc(0, bed, 0, rad(bed) - wall, 11, { ...M, c: rgb(tone(c, .65)) });
   /* top layer in rings out to the wall at that height; a full basket crowns with a second, smaller ring */
   let pieces = 0;
   const layer = (y, R) => {
     if (R < pr) { B.blob(0, y + pr, 0, pr, M); pieces++; return; }
-    for (let q = 0; q <= R - pr * .9; q += pr * 1.9) {
+    for (let q = 0; q <= R - pr * .5; q += pr * 1.9) {
       const n = q ? Math.floor(2 * Math.PI * q / (pr * 2)) : 1;
       for (let k = 0; k < n; k++) {
         const a = k / n * Math.PI * 2 + q * 7, x = Math.cos(a) * q, z = Math.sin(a) * q, tint = rgb(tone(c, .9 + (pieces * 37 % 20) / 100));
