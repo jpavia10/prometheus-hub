@@ -66,7 +66,7 @@ export class Fields {
   choose(f, crop, now) { f.want = crop; f.rk = null; if (f.crop === crop) return true; const young = f.ph === "plough" || f.ph === "sow" || f.ph === "rest" || f.ph === "grow" && f.t < CROPS[f.crop].grow * .1; if (!young && !now) return false; this.start(f, crop); return true; }
   start(f, crop) { const g = f.ph === "plough" ? f.was : f.ph === "sow" ? GROUND.turned : this.ground(f, f.tiles[0]); if (crop === "rest") { f.crop = crop; f.ph = "rest"; f.t = 0; f.was = GROUND.rest; } else if (f.ph === "plough" || f.ph === "sow") { f.crop = crop; } else { f.crop = crop; f.was = g; f.ph = "plough"; f.t = 0; } f.i = 0; f.plan = null; }
   /* where its harvest is stacked: the tile nearest a store */
-  yard(f) { const v = this.R.ver || 0; if (f.yd && f.yv === v && f.yn === f.tiles.length) return f.yd; const H = this.R.haul, m = f.tiles[f.tiles.length >> 1], d = H ? H.depot("food", m[0] + .5, m[1] + .5) : [m[0], m[1]]; let best = m, bd = 1e9; for (const t of f.tiles) { const q = Math.hypot(t[0] + .5 - d[0], t[1] + .5 - d[1]); if (q < bd) { bd = q; best = t; } } f.yv = v; f.yn = f.tiles.length; f.yd = [best[0] + .5, best[1] + .5]; return f.yd; }
+  yard(f) { const v = this.R.ver || 0; if (f.yd && f.yv === v && f.yn === f.tiles.length) return f.yd; const H = this.R.haul, m = f.tiles[f.tiles.length >> 1], d = H ? H.depot(CROPS[f.crop].ware ? Object.keys(CROPS[f.crop].ware)[0] : "food", m[0] + .5, m[1] + .5, true) : [m[0], m[1]]; let best = m, bd = 1e9; for (const t of f.tiles) { const q = Math.hypot(t[0] + .5 - d[0], t[1] + .5 - d[1]); if (q < bd) { bd = q; best = t; } } f.yv = v; f.yn = f.tiles.length; f.yd = [best[0] + .5, best[1] + .5]; return f.yd; }
   /* secs of the town's time. A tile that is reaped is food at the edge of the field */
   step(secs, one) {
     const k = Math.max(.25, Math.min(1, this.R.work || 0)); for (const f of one ? [one] : this.L) { const n = f.tiles.length; if (f.ph === "grow" || f.ph === "rest") { /* rain brings it on by a third */ f.t += secs / 60 * (f.ph === "grow" && !this.quiet ? 1 + .34 * (this.R.rain || 0) : 1); if (f.t < CROPS[f.crop].grow) continue; if (f.ph === "grow") { f.ph = "reap"; f.t = 0; f.i = 0; f.plan = null; if (!this.quiet) this.R.say("ripe", { x: f.tiles[0][0], y: f.tiles[0][1], crop: f.crop }); } else { f.soil = clamp(f.soil + CROPS.rest.soil, 0, 1); f.crop = f.want === "rest" ? "rest" : f.want; if (f.want === "rest") { f.t = 0; continue; } f.was = GROUND.rest; f.ph = "plough"; f.t = 0; f.i = 0; f.plan = null; } continue; }
@@ -84,4 +84,29 @@ export class Fields {
   /* while he was away: they worked on, and what was brought in is counted at the town's half pace (realm.js, away). Nothing is lost and nothing rots */
   away(mins) { for (const f of this.L) { if (CROPS[f.want].ware && f.crop === f.want) this.bale(f, f.tiles.length * mins / this.round(f) * .8); else this.heap(f, this.rate(f) * mins); let m = mins; for (let i = 0; i < 40 && m > 0; i++) { const all = f.ph === "grow" || f.ph === "rest" ? CROPS[f.crop].grow - f.t : (this.plan(f).W - f.t) * TAKES[f.ph] / this.crew(f) / 60 / Math.max(.25, this.R.work || 0); if (all > m) { f.t += f.ph === "grow" || f.ph === "rest" ? m : m * 60 * Math.max(.25, this.R.work || 0) * this.crew(f) / TAKES[f.ph]; break; } m -= all; this.quiet = true; this.step(all * 60 + .01, f); this.quiet = false; } } }
   save() { const r = (v) => Math.round(v * 1000) / 1000; return this.L.map((f) => [f.id, f.crop, f.want, f.turn ? 1 : 0, f.ph, r(f.t), r(f.soil), f.was, f.last || ""]); }
+}
+
+// Only actual edible crops may label a mixed field load. Cap all labels
+// against the one food quantity, including on older or damaged saves.
+export function cropShares(kinds, amount, take = false) {
+  let left = Number.isFinite(amount) ? amount : 0;
+  const picked = {};
+  if (!kinds || !(left > 0)) return picked;
+  for (const k of Object.keys(kinds).sort((a,b) => kinds[b]-kinds[a])) {
+    if (!Object.hasOwn(CROPS,k) || !CROPS[k].get || !Number.isFinite(kinds[k])) continue;
+    const q = Math.min(left, kinds[k]);
+    if (!(q > 0)) continue;
+    picked[k] = q;
+    left -= q;
+    if (take) {
+      kinds[k] -= q;
+      if (kinds[k] < 1e-8) delete kinds[k];
+    }
+    if (left <= 0) break;
+  }
+  return picked;
+}
+
+export function addCrops(to, kinds, amount) {
+  for (const [k,q] of Object.entries(cropShares(kinds,amount))) to[k]=(to[k]||0)+q;
 }

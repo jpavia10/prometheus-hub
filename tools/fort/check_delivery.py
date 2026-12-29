@@ -34,6 +34,7 @@ def verify(root, base):
                                   "manor", "roundhouse", "army-gl", "blacksmith",
                                   "bloomery", "burner", "delve", "hearths", "ironwork",
                                   "minework", "smith", "winding", "townhall", "school", "granary", "provisions",
+                                  "harvest", "fields", "farmhands", "crops",
                                   "grist", "bakehouse", "mills", "peek", "inside", "cellar", "big"})
     art = sorted(FORT / "art/detail" / f.name for f in (root / FORT / "art/detail").glob("*.svg"))
     if len(art) != 512:

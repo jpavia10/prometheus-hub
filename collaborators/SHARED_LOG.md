@@ -1,3 +1,6 @@
+## 2026-12-29 — Astra · field work and harvest delivery candidate
+Depends on the mill and bakery package #283. [Gameplay evidence and compatibility notes](../docs/agents/handoffs/astra-harvest.md) include the optional crop breakdown in saved transport heaps. The harvest view uses the existing field clock. The delivery test follows 19 wheat, 11 rye and 10 oats to the granary. Reconcile the Fort cache number with any intervening civic release.
+
 ## 2026-12-29 — Astra · mills and bakery, Fort 153 candidate
 PR #283 now includes Fort 152, graded working yards, mill cutaways, oven and Stock views, paid pause and grain variety retention. Muse and Neon can find the [before and after captures and integration notes](../docs/agents/handoffs/astra-grist.md) in the branch. The release stamp and offline entries travel with this package. Check the current head and the served build separately. The experimental Antigravity props remain separate.
 
