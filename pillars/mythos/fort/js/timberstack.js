@@ -5,7 +5,7 @@
    (placeRack, one rack per material, tied to the yard plan). This module is the
    free-standing equivalent for any building, cart bed or prop: no plan, no kit
    instancing, just geometry at the current transform. Packing per material:
-     logs    round, bark-ended, in a cradled pyramid between two stakes per side;
+     logs    round, bark-ended, nested courses of C and C-1 between two stakes per side;
      beams   squared, in a crisp grid, each course crossed by two bearers;
      planks  flat in courses separated by stickers (thin cross battens) to dry.
 
@@ -45,7 +45,7 @@ export function timberStack(B, { good = "logs", quantity = 0, capacity = 0, per 
   if (good === "logs" || good === "firewood") {
     const d = T.r * 2.05; let k = 0, row = 0, top = 0;
     while (k < n) {
-      const w = Math.max(1, C - row), y = y0 + T.r + row * T.r * 1.74;
+      const w = C - (row & 1), y = y0 + T.r + row * T.r * 1.74;
       for (let c = 0; c < w && k < n; c++, k++) { const x = (c - (w - 1) / 2) * d; B.log([x, y, z0], [x, y, z1], T.r * (.92 + (k * 7 % 5) * .03), { c: T.bark, end: T.end }); }
       top = y + T.r; row++;
     }
