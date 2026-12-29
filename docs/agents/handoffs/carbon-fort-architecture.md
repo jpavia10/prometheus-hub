@@ -264,3 +264,36 @@
 - **Known Defects:** None blocking.
 - **Remaining Work:** Muse review/merge + `sw.js` `SHELL` entry (`./pillars/mythos/fort/js/school.js`) & `DEPLOY_STAMP.txt` / `CACHE` bump.
 - **Continuation Instructions:** Next building in lane is `CF-CIVIC-03` (`healer`, `2×2`, `carbon/fort-civic-healer`).
+
+---
+
+### `CF-CIVIC-03` — `healer` (`2×2`, Grades 1..5; canonical steps `[1, 3, 5]`)
+
+- **Package Identifier:** `CF-CIVIC-03`
+- **Building ID and Upgrade Grade:** `healer` — canonical steps `[1, 3, 5]` (all grades `1..5` implemented, `FOOT.healer = [2, 2]`)
+- **Exact Status:** `Ready for integration`
+- **Source File Paths:**
+  - `pillars/mythos/fort/js/healer.js` (new dedicated module overriding `BIG.healer`, exporting `HEALER` and `healer`)
+  - `pillars/mythos/fort/js/models.js` (imports `./healer.js` and delegates `MODELS.healer` -> scaled `BIG.healer` at `0.46`)
+  - `tools/fort/check_delivery.py` (adds `"healer"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-healer.test.mjs` (new building regression test)
+- **Runtime Asset Paths:** Existing Fort procedural atlas; zero new external textures.
+- **Original Artwork References (unchanged):**
+  - `pillars/mythos/fort/art/detail/healer-lv1.svg`, `healer-lv3.svg`, `healer-lv5.svg`
+- **Branch and Pull Request Links:** Branch `carbon/fort-civic-healer` off `origin/main` (`50cc878`); PR opened immediately after push.
+- **Dependencies:** `build.js`, `big.js`, `lamps.js`, `wonderkit.js`, `gaming.js`. Zero changes to `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, or any of the 512 detail SVGs.
+- **Triangle Metrics (LOD 0 / LOD 1 / LOD 2):**
+  - L1: `3,116 / 1,536 / 354` | L2: `4,066 / 2,001 / 466` | L3: `6,579 / 3,408 / 645` | L4: `7,914 / 3,874 / 718` | L5: `9,765 / 5,511 / 781`
+- **Fixes Applied During Carbon Verification:**
+  - Enriched `healerL4` with loggia benches, climbing wall ivy, carved marble courtyard balustrades, and SE herb hand-cart (all clear of `WORK.healer`) for strict monotonic growth across all three LODs (`6,579 < 7,914 < 9,765`).
+- **Tests Actually Performed:**
+  - `node tools/registry/validate.mjs`, `node tools/fort/bare.mjs 0.01` (zero `healer` bare surfaces), `node --check`, `py_compile`, and `node --test proofs/unit/mythos-fort*.test.mjs proofs/unit/expedition-integrity.test.mjs proofs/unit/kin-resilience.test.mjs` (`1027/1027` passed, `0` failed, `0` skipped).
+- **Screenshots (real headless Chromium WebGL, `1440×900`, `.webp`, `0` errors):**
+  - `artifacts/screenshots/fort-civic/healer/healer-lineup.webp`
+  - `artifacts/screenshots/fort-civic/healer/healer-lv1.webp`, `healer-lv3.webp`, `healer-lv5.webp`
+  - `artifacts/screenshots/fort-civic/healer/healer-construction.webp` (48% active masonry + scaffolding)
+  - `artifacts/screenshots/fort-civic/healer/healer-night.webp` (`Summer 10 pm` dark-sky night glow)
+- **Known Defects:** None blocking.
+- **Remaining Work:** Muse review/merge + `sw.js` `SHELL` entry (`./pillars/mythos/fort/js/healer.js`) & `DEPLOY_STAMP.txt` / `CACHE` bump.
+- **Continuation Instructions:** Tier A complete (`townhall`, `school`, `healer`). Begin Tier B with `CF-CIVIC-04` (`chapel`, `pillars/mythos/fort/js/minster.js`, `carbon/fort-civic-chapel`).
+
