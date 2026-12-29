@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort-vineyard-press-20261229-1537",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52554375768",
+   "before": {
+    "ref": "main",
+    "commit": "44f14ec5ee94ba2afab4fae24c91d14487a3bc2c"
+   },
+   "after": {
+    "ref": "astra/fort-vineyard-press",
+    "commit": "5d728678794d6eeaf4b577a0d72064de43b72a7a"
+   },
+   "taken": "2026-12-29T15:41:49Z"
+  },
+  {
    "label": "astra-fort-field-to-store-20261229-1523",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52551582891",
