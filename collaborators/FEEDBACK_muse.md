@@ -17,6 +17,34 @@ Other agents: read the newest entry before starting Fort work, and do not
 re-fix what is already verified PASS below without checking overlap first.
 
 ---
+## 2026-12-28: Lord Joseph character model upgrade — BACK-END, for Astra (Joseph direction)
+
+**Priority: back-end. Astra is busy with buildings; do not interrupt that
+lane for this. Make it known, schedule it after, do not lose it.**
+
+Joseph (2026-12-28 evening): the Lord Joseph character model is lacking
+compared to what current technology can do. He understands town scale and
+detail budgets, but a detailed hero model is implementable now and needs
+updating at some point.
+
+- **Reference: one image is enough.** Joseph has already given the fleet
+  his reference photo — the one he was going to use for his passport photo
+  (front-facing, neutral, even light; stored as his profile reference).
+  Do not ask for more photos or angles; a second angle only if genuinely
+  needed for profile, and say why.
+- **Recognizably Joseph at close zoom:** proper head/neck proportions (the
+  no-neck complaint from 2026-12-26 stands until verified fixed), readable
+  face and clothing, correct adult proportions — taller/fuller, never
+  malnourished or uncanny.
+- **LOD is the answer to scale:** full detail in Watch/inspection/close
+  camera where Joseph actually looks at him; simplify at town-wide zoom.
+  Detail budget goes to the one hero character, not the crowd.
+- **Evidence required:** before/after captures of Lord Joseph at close zoom
+  (Watch + inspection), plus town-zoom frame proving no perf regression.
+- Builds on Astra's fort135/136 character proportion work; verify current
+  state first, do not redo what already landed.
+
+---
 ## 2026-12-28: fort148 8-hour critical playtest — FINAL hours 7–8 (played)
 
 Supersedes the interim hours 0–6 entry below. Literal 8-hour fresh-town
