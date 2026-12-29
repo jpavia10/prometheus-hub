@@ -96,7 +96,7 @@ export function unloading(g,origin,length,ground,k) {
   };
 }
 
-function line(T,from,to){
+export function line(T,from,to){
   const [x,y,z]=from, dx=to[0]-x, dy=to[1]-y, dz=to[2]-z;
   const d=Math.hypot(dx,dy,dz);
   if(d>.001)T.push(T.kit("millSpinCable"),[x,y,z,Math.atan2(-dz,dx)],
