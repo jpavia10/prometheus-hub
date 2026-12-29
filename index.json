@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort-ironworks-20261229-0034",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52417864631",
+   "before": {
+    "ref": "main",
+    "commit": "935640b15828ca2b338bfe2cb84b9afd7d17bab3"
+   },
+   "after": {
+    "ref": "astra/fort-ironworks",
+    "commit": "49241341f4d5ba1c6b7d8f8e27c2dd9dfd9142f1"
+   },
+   "taken": "2026-12-29T00:38:01Z"
+  },
+  {
    "label": "astra-fort-ironworks-20261229-0022",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52415574547",
