@@ -30,14 +30,15 @@ function editStock(row,input){
   if(Object.hasOwn(row,"procurement"))throw Error("This row has a procurement journal. Use a reconciled journal movement, not a legacy count adjustment.");
   if(!str(input.id,96)||!str(input.at,64)||!str(input.reason,300)||!count(input.count)||(input.unit!==null&&!str(input.unit,60)))throw Error("Enter an observed count or leave it unknown, a unit or unknown, and a reason.");
   const audit=validateAudit(row);
+  const unit=input.unit===null?null:input.unit.trim();
   const previous=audit.find(e=>e.id===input.id);
   if(previous){
-   if(previous.after!==input.count||previous.reason!==input.reason.trim()||previous.unit!==input.unit||previous.at!==input.at)throw Error("Observation identity reused with different values.");
+   if(previous.after!==input.count||previous.reason!==input.reason.trim()||previous.unit!==unit||previous.at!==input.at)throw Error("Observation identity reused with different values.");
    return {ok:true,row,replayed:true};
   }
   if(audit.length>=500)throw Error("Observation history is full. Export for review first.");
-  const entry={id:input.id,at:input.at,reason:input.reason.trim(),before:known(row.onHand),after:input.count,unit:input.unit};
-  return {ok:true,row:{...row,onHand:input.count,unit:input.unit,source:"owner-observation",observedAt:input.count===null?null:input.at,stockAudit:[...audit,entry]}};
+  const entry={id:input.id,at:input.at,reason:input.reason.trim(),before:known(row.onHand),after:input.count,unit};
+  return {ok:true,row:{...row,onHand:input.count,unit,source:"owner-observation",observedAt:input.count===null?null:input.at,stockAudit:[...audit,entry]}};
  }catch(e){return {ok:false,error:e.message};}
 }
 export {registerStock,editStock,validateAudit,known};

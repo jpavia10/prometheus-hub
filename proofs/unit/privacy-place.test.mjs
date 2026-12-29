@@ -46,3 +46,9 @@ test("links: the state, the three bureaus, or a page already on file; nothing is
   assert.match(room, /kept \? `Recorded: \$\{name\} is frozen, as you said\.` : "This browser didn’t save that/);
   assert.ok(page.indexOf("kit/refs.js") < page.indexOf("s24-ref.js"), "the freeze tracker needs the source kit first"); for (const f of ["panes.js", "scene.js", "room.js", "shelf.webp"]) assert.ok(existsSync(new URL("../../pillars/privacy/" + f, import.meta.url)), f);
 });
+test("leaving confirmed-removed clears recheck date and unpublishes the stale deadline, DROP dates are escaped, and blank broker names are refused", () => {
+  assert.match(app, /else if \(state !== "confirmed removed"\) \{[\s\S]*b\.recheck = null;[\s\S]*PB\.deadlines\.unpublish\("privacy", b\.id\);/);
+  assert.match(app, /esc\(d\.submitted\)/);
+  assert.match(app, /esc\(d\.checked\)/);
+  assert.match(app, /const name = e\.target\.name\.value\.trim\(\); if \(!name\) return;/);
+});

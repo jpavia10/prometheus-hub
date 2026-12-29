@@ -231,7 +231,7 @@
     const cur = S.list("mail").find((x) => x.id === m.id) || m, before = {};
     for (const k of ITEM_KEYS) before[k] = Object.prototype.hasOwnProperty.call(cur, k) ? cur[k] : undefined;
     let rec = null;
-    if (paid && window.PB && m.amount) rec = PB.money.add({ kind: "bill", amount: -Math.abs(+m.amount), date: day(), source: "hermes", label: "Hermes bill payment" });
+    if (paid && !cur.paidLogged && window.PB && m.amount) rec = PB.money.add({ kind: "bill", amount: -Math.abs(+m.amount), date: day(), source: "hermes", label: "Hermes bill payment" });
     S.update("mail", m.id, paid ? { done: day(), paidLogged: true } : { done: day() });
     paint();
     const undo = () => {
@@ -295,7 +295,7 @@
       ),
       h("span.acts", null,
         h("button.btn.quiet.small", {type:"button",onclick:()=>{if(!window.HermesReplyDesk)return toast("Reply desk unavailable.");HermesReplyDesk.open(m.id,()=>HermesReplyCore.readRows(localStorage));}}, "Prepare reply"),
-        m.kind === "pay" && m.amount > 0 ? h("button.btn.quiet.small", { type: "button", title: "Record that you paid it (nothing is paid from here)", onclick: () => sendPaidToBus(m) }, "I paid it") : null,
+        m.kind === "pay" && m.amount > 0 && !m.paidLogged ? h("button.btn.quiet.small", { type: "button", title: "Record that you paid it (nothing is paid from here)", onclick: () => sendPaidToBus(m) }, "I paid it") : null,
         h("button.btn.quiet.small", { type: "button", title: "Put this sender on your Privacy opt-out list", onclick: () => queuePrivacyOptOut(m) }, "Opt-out"),
         h("button.btn.quiet.small", { type: "button", onclick: () => markDone(m) }, "Done"),
         h("button.btn.quiet.small", { type: "button", "aria-label": "Delete", onclick: () => removeItem(m) }, "×")

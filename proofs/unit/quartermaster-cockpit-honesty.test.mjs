@@ -161,3 +161,26 @@ test('Quartermaster bundled verdict fits a 384 px phone canvas without cutting f
   assert.ok(joined.includes('$' + expectedEv.bundleSavings.toFixed(2)), `bundle savings must not be cut: ${joined}`);
   assert.match(joined, /est\./, `estimated figures must stay labeled est.: ${joined}`);
 });
+
+test('QM_CALC honors explicit zero wearPerMile and guards non-numeric inputs against NaN', () => {
+  const sandbox = { globalThis: {} };
+  sandbox.globalThis.globalThis = sandbox.globalThis;
+  runInNewContext(calcSrc, sandbox);
+  const C = sandbox.globalThis.QM_CALC;
+
+  const zeroWear = C.evaluateRun({ corridorId: 'bakersfield', mpg: 36, gasPrice: 4.85, wearPerMile: 0, shippingFee: 12.99, stopCount: 1 });
+  assert.equal(zeroWear.wearCost, 0, 'explicit wearPerMile: 0 must not fall back to 0.14');
+  assert.equal(zeroWear.tripCost, zeroWear.fuelCost);
+
+  const fit = C.lumberFitCheck({ lengthFt: 10, qty: 40, lbsEach: 25, occupantLbs: -200, payloadCapLbs: 'bad' });
+  assert.equal(fit.payloadCapLbs, 1140);
+  assert.equal(fit.totalLbs, 1000);
+  assert.equal(fit.tripsNeeded, 1);
+
+  const wp = C.waterAndPowerAutonomy({ gallons: '', bankWh: 'bad', dailyLoadWh: 'bad' });
+  assert.ok(Number.isFinite(wp.waterDays) && Number.isFinite(wp.usableWh) && Number.isFinite(wp.powerHours) && Number.isFinite(wp.powerDays));
+  const psi = C.coldTirePsiAdjust({ valleyTempF: 'bad', mountainTempF: '' });
+  assert.ok(Number.isFinite(psi.expectedColdPsi) && Number.isFinite(psi.setAtWarmPsi));
+  const ice = C.blackIceRisk({ tempF: 'bad', dewPointF: '' });
+  assert.ok(Number.isFinite(ice.spreadF));
+});

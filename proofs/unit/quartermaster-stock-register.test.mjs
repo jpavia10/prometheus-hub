@@ -40,3 +40,14 @@ test("an initialized procurement row refuses legacy adjustment and legacy import
  assert.equal((await f.writer.transaction({kind:"adjust",stockId:"a",expectedRaw:before,input:{id:"o",at,reason:"count",count:1,unit:"each"}})).ok,false);
  assert.equal((await f.writer.replaceLegacy(before,[])).ok,false);assert.equal(f.raw,before);
 });
+test("editStock trims unit consistently with registerStock and accepts trimmed replay",async()=>{
+ const f=fixture();await add(f,"a",{onHand:4,unit:" each "});
+ assert.equal(f.writer.read().rows[0].unit,"each");
+ const base=f.raw;
+ const op={kind:"adjust",stockId:"a",expectedRaw:base,input:{id:"ob-trim",at,reason:"Recounted",count:6,unit:" box "}};
+ assert.equal((await f.writer.transaction(op)).ok,true);
+ const row=f.writer.read().rows[0];
+ assert.equal(row.unit,"box");
+ assert.equal(row.stockAudit[0].unit,"box");
+ assert.equal((await f.writer.transaction({...op,input:{...op.input,unit:"box"}})).replayed,true);
+});

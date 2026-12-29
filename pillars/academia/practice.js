@@ -93,7 +93,7 @@
       .map((ex) => ({ ex, blanks: [...st.get(ex.id)].filter(([, v]) => v === "missed").map(([i]) => i) })).filter((x) => x.blanks.length);
   }
   /* the export envelope and an import plan: new exercises and attempts by id, nothing replaced */
-  function valid(ex) { return !!ex && typeof ex.id === "string" && typeof ex.text === "string" && ex.text.length <= LIMIT.text && Array.isArray(ex.blanks) && ex.blanks.every(Number.isInteger) && !!ex.cite && typeof ex.cite.title === "string"; }
+  function valid(ex) { return !!ex && typeof ex.id === "string" && !!ex.id.trim() && typeof ex.text === "string" && ex.text.length <= LIMIT.text && Array.isArray(ex.blanks) && ex.blanks.length > 0 && ex.blanks.length <= LIMIT.blanks && ex.blanks.every((i) => Number.isInteger(i) && i >= 0) && !!ex.cite && ["calliope", "athenaeum", "typed"].includes(ex.cite.from) && typeof ex.cite.title === "string" && !!ex.cite.title.trim(); }
   function plan(here, file) {
     if (!file || file.schema !== "academia-practice/1" || !Array.isArray(file.exercises) || !Array.isArray(file.attempts)) return { error: "That isn't an Academia practice file." };
     if (!file.exercises.every(valid) || !file.attempts.every((a) => a && typeof a.exId === "string" && typeof a.at === "string" && Array.isArray(a.right) && Array.isArray(a.missed))) return { error: "Something in that file isn't complete, so nothing was imported." };

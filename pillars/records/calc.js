@@ -9,7 +9,16 @@
    NEVER "safe to shred" (§H). */
 (function () {
   "use strict";
-  const daysUntil = (date, today) => Math.round((new Date(date + "T12:00:00") - new Date(today + "T12:00:00")) / 864e5);
+  const ISO = /^\d{4}-\d{2}-\d{2}$/;
+  const isValidIso = (s) => { if (!ISO.test(String(s || ""))) return false; const d = new Date(s + "T12:00:00Z"); return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s; };
+  const addYears = (iso, years) => {
+    const [y, mo, day] = String(iso).split("-").map(Number);
+    const t = new Date(Date.UTC(y + Number(years), mo - 1, 1));
+    const maxDay = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
+    t.setUTCDate(Math.min(day, maxDay));
+    return t.toISOString().slice(0, 10);
+  };
+  const daysUntil = (date, today) => Math.round((new Date(date + "T12:00:00Z") - new Date(today + "T12:00:00Z")) / 864e5);
   const WINDOWS = { timekeeper: 5, school: 7 };
   function classify(doc, today) {
     const specShape = !!(doc && (doc.expires != null || doc.kind != null) && doc.due == null);
@@ -46,9 +55,8 @@
     if (!rule) return { canShred: false, keepUntilLabel: "No keep-for rule matches this paper", rule: null };
     if (rule.keep_years == null) return { canShred: false, keepUntilLabel: `Keep: ${rule.keep}`, rule };
     const base = doc && (doc.date || doc.due);
-    if (!base) return { canShred: false, keepUntilLabel: `Keep ${rule.keep_years} years from ${rule.starts_from || "the document date"} (no date filed)`, rule };
-    const until = new Date(base + "T12:00:00"); until.setFullYear(until.getFullYear() + Number(rule.keep_years));
-    const untilIso = until.toISOString().slice(0, 10);
+    if (!base || !isValidIso(base)) return { canShred: false, keepUntilLabel: `Keep ${rule.keep_years} years from ${rule.starts_from || "the document date"} (no date filed)`, rule };
+    const untilIso = addYears(base, Number(rule.keep_years));
     return { canShred: daysUntil(untilIso, today) < 0, keepUntilLabel: `Keep until ${untilIso} (${rule.keep_years} years from ${rule.starts_from || "the date on the paper"})`, rule };
   }
 function rankDocs(docs,q,related=()=>[]){const query=String(q||"").trim().toLowerCase();if(!query)return [...docs];const terms=query.split(/\s+/);return docs.map((d,index)=>{const title=String(d.title||"").toLowerCase(),serial=String(d.serial||"").toLowerCase(),hay=[title,d.issuer,d.serial,d.where,d.category,d.date,d.due,...(Array.isArray(d.tags)?d.tags:[]),...related(d)].join(" ").toLowerCase();return {d,index,score:serial&&serial===query?0:title===query?0:title.startsWith(query)?1:title.includes(query)?2:terms.every(t=>hay.includes(t))?3:Infinity};}).filter(x=>Number.isFinite(x.score)).sort((a,b)=>a.score-b.score||a.index-b.index).map(x=>x.d);}
@@ -58,9 +66,8 @@ function editDoc(rows,original,patch){if(!Array.isArray(rows)||!original||typeof
 /* Renewing a document (22 Dec 2026). The due date could not be changed once filed: the edit form kept only title, place and notes,
    so a renewed registration stayed "Overdue" for good and the shared calendar kept the old date. renew() moves the due date and
    keeps what it was in the record's own history; nextDue() suggests a year on from the old date (from today if that is still past). */
-const ISO=/^\d{4}-\d{2}-\d{2}$/;
-function nextDue(due,today){if(!ISO.test(String(due||"")))return "";const step=(iso)=>{const d=new Date(iso+"T12:00:00");d.setFullYear(d.getFullYear()+1);return d.toISOString().slice(0,10);};let n=step(due);if(today&&ISO.test(today)&&daysUntil(n,today)<0)n=step(today);return n;}
-function renew(rows,original,next,at){if(!Array.isArray(rows)||!original||typeof original.id!=="string")throw Error("Unreadable catalogue.");const hits=rows.filter(x=>x?.id===original.id);if(hits.length!==1||JSON.stringify(hits[0])!==JSON.stringify(original))throw Error("Document changed; reopen its current record.");if(!ISO.test(String(next||""))||Number.isNaN(new Date(next+"T12:00:00").getTime()))throw Error("Choose the new due date.");if(next===original.due)throw Error("That is the date already on file.");return rows.map(x=>x.id===original.id?{...x,due:next,renewals:[...(Array.isArray(x.renewals)?x.renewals:[]),{was:x.due||"",now:next,at:String(at||"")}].slice(-20),revision:(Number.isSafeInteger(x.revision)&&x.revision>=0?x.revision:0)+1}:x);}
+function nextDue(due,today){if(!isValidIso(due))return "";let n=addYears(due,1);if(today&&isValidIso(today)&&daysUntil(n,today)<0)n=addYears(today,1);return n;}
+function renew(rows,original,next,at){if(!Array.isArray(rows)||!original||typeof original.id!=="string")throw Error("Unreadable catalogue.");const hits=rows.filter(x=>x?.id===original.id);if(hits.length!==1||JSON.stringify(hits[0])!==JSON.stringify(original))throw Error("Document changed; reopen its current record.");if(!isValidIso(next))throw Error("Choose the new due date.");if(next===original.due)throw Error("That is the date already on file.");return rows.map(x=>x.id===original.id?{...x,due:next,renewals:[...(Array.isArray(x.renewals)?x.renewals:[]),{was:x.due||"",now:next,at:String(at||"")}].slice(-20),revision:(Number.isSafeInteger(x.revision)&&x.revision>=0?x.revision:0)+1}:x);}
   const R = { classify, daysUntil, shredStatus, rankDocs, fileKind, sameAttachment, editDoc, renew, nextDue };
   if (typeof window !== "undefined") window.RECORDS = R;
   if (typeof globalThis !== "undefined") globalThis.RECORDS = R;

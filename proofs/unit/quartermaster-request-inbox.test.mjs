@@ -19,3 +19,10 @@ test("Garage due occurrences distinct; invalid ref, zero/negative quantity, corr
  for(const x of [req("x",{qty:0}),req("x",{qty:-2}),req("x",{sourceRef:"titan/coin/x"}),req("x",{sourceRef:"garage/schedule/x"})])assert.equal(Q.proposal([],x,"a",at).ok,false);
  assert.equal(Q.proposal([a.row,a.row],g,"b",at).ok,false);
 });
+test("missing or non-string sourceRef returns clean validation error instead of TypeError",()=>{
+ for(const bad of [undefined,null,123,"   "]){
+  const r=Q.proposal([],req("x",{sourceRef:bad}),"a",at);
+  assert.equal(r.ok,false);
+  assert.equal(r.error,"Missing supported source record reference.");
+ }
+});

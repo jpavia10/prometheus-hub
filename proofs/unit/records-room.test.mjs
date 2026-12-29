@@ -54,3 +54,24 @@ test("the archive room reads the page's own papers and is wired as a place", () 
   assert.match(html, /data-place\b/);
   assert.ok(html.indexOf("kit/place.js") < html.indexOf('src="room.js"') && html.indexOf('src="room.js"') < html.indexOf('src="stage.js"'));
 });
+
+test("renew rejects nonexistent calendar dates and nextDue/shredStatus clamp leap days without overflow", () => {
+  const rows = [{ id: "reg", title: "Registration", category: "vehicle", due: "2026-06-30", revision: 1 }];
+  for (const bad of ["2026-02-30", "2026-04-31", "2026-13-01"]) {
+    assert.throws(() => R.renew(rows, rows[0], bad, "2026-12-28"), /new due date/);
+  }
+  assert.equal(R.nextDue("2024-02-29", "2024-12-22"), "2025-02-28");
+  assert.equal(R.nextDue("2026-02-30", "2026-12-28"), "");
+  const prevRules = globalThis.RECORDS_RETENTION;
+  globalThis.RECORDS_RETENTION = [{ document: "Federal tax return W2", keep_years: 3, starts_from: "filing date" }];
+  try {
+    const leap = R.shredStatus({ title: "Federal tax return W2", date: "2024-02-29" }, "2027-02-28");
+    assert.equal(leap.canShred, false);
+    assert.match(leap.keepUntilLabel, /2027-02-28/);
+    const badDate = R.shredStatus({ title: "Federal tax return W2", date: "2024-02-30" }, "2027-02-28");
+    assert.equal(badDate.canShred, false);
+    assert.match(badDate.keepUntilLabel, /no date filed/);
+  } finally {
+    globalThis.RECORDS_RETENTION = prevRules;
+  }
+});

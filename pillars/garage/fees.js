@@ -144,9 +144,9 @@
   function start() {
     const grid = document.querySelector("#app section.grid"); if (!grid || !PK.ref) return;
     PK.ref(PK.refPanel(grid, { title: "What California charges each year", sub: "Registration, smog, the vehicle license fee and the Kern add-ons for both vehicles, each from the agency's own page." }), {
-      rows: R, group: (r) => (/Kia/.test(r.vehicle) ? "Sorento Hybrid" : "MT-07"),
+      rows: R, group: (r) => (r.vehicle === "both" ? "Both vehicles" : /Kia/.test(r.vehicle) ? "Sorento Hybrid" : "MT-07"),
       title: (r) => r.item, value: (r) => r.amount, detail: (r) => r.rule,
-      meta: (r) => [/Kia/.test(r.vehicle) ? "2025 Sorento Hybrid" : "2021 MT-07", "not second-read"], url: (r) => r.url, quote: (r) => r.quote,
+      meta: (r) => [r.vehicle === "both" ? "Both vehicles" : /Kia/.test(r.vehicle) ? "2025 Sorento Hybrid" : "2021 MT-07", "not second-read"], url: (r) => r.url, quote: (r) => r.quote,
       note: "Gemini GAR-GEM-12 (2026-11-20). Not second-read yet; DMV changes some amounts each January.",
     });
   }

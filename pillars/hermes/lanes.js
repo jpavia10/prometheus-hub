@@ -12,11 +12,11 @@
     return [from, subj ? `(${subj})` : ""].filter(Boolean).join(" OR ");
   };
   const LANES = [
-    { name: "Bills & statements", q: 'subject:(statement OR "payment due" OR "amount due" OR "your bill") -label:read', why: "Everything asking for money, unread first." },
+    { name: "Bills & statements", q: 'subject:(statement OR "payment due" OR "amount due" OR "your bill") is:unread', why: "Everything asking for money, unread first." },
     { name: "Receipts & orders", q: 'subject:(receipt OR "order confirmation" OR "your order" OR shipped OR "tracking")', why: "Proof of purchase, in one pile." },
     { name: "Security & account alerts", q: 'subject:(security OR "sign-in" OR "verification" OR "password" OR alert) from:(google.com OR apple.com OR microsoft.com OR chase.com OR americanexpress.com)', why: "The lane to read before all others." },
     { name: "Travel", q: 'subject:(itinerary OR "booking confirmation" OR "flight" OR "check-in") has:attachment', why: "Trips, with their documents attached." },
-    { name: "Old newsletters to clear out", q: "label:promotions OR category:promotions older_than:90d", why: "Bulk mail over 90 days old. Look before you clear anything; nothing is deleted from here." },
+    { name: "Old newsletters to clear out", q: "(label:promotions OR category:promotions) older_than:90d", why: "Bulk mail over 90 days old. Look before you clear anything; nothing is deleted from here." },
   ];
   root.innerHTML = `<div class="glass" style="margin-top:14px"><h2>Find a bill in your Gmail</h2>
     <form class="form"><label class="f wide">Biller<select id="hl-biller">${BILLERS.map((b, i) => `<option value="${i}">${esc(b.b)} (${esc(b.k.replace(/_/g, " "))})</option>`).join("")}</select></label></form>
@@ -46,5 +46,5 @@
   const sync = () => { const query = billerQuery(BILLERS[Number(sel.value)]); q.textContent = query; a.href = open(query); };
   sel.addEventListener("change", sync); sync();
   root.querySelectorAll("[data-bi]").forEach((btn) => (btn.onclick = () => { sel.value = btn.dataset.bi; sync(); sel.scrollIntoView({ block: "nearest", behavior: "smooth" }); }));
-  root.querySelector("#hl-copy").onclick = async () => { try { await navigator.clipboard.writeText(q.textContent); } catch (_) { /* clipboard unavailable */ } };
+  root.querySelector("#hl-copy").onclick = async () => { try { await navigator.clipboard.writeText(q.textContent); if (window.PK && PK.toast) PK.toast("Copied"); } catch (_) { if (window.PK && PK.toast) PK.toast("Clipboard unavailable"); } };
 })();

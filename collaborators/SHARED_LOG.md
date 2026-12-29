@@ -1,3 +1,8 @@
+## 2026-12-28 — Sebastian (Muse): Gemini Cycles 35-44 integrated (deck d195)
+- Ten queued Gemini honesty patches from the Drive drop folder applied oldest-to-newest on `muse/gemini-cycles-35-44`, one commit each: Bastion town name (35), Academia import/export (36), Garage fees/dates/mpg (37), Hermes Gmail lanes + paid-bill double-post guard (38), Argus EXIF bounds/escaping/tag lookup (39), Records date validation (40), Privacy broker cleanup (41), Quartermaster calc guards (42), Bastion calc (43), Selling fee guards (44).
+- Every SHA-256 verified against the commission before `git apply --check`; all ten applied cleanly against main 7290e1c8 (fort151), none skipped or conflicted. Cycle 35 was not superseded.
+- Targeted unit suites pass; `node tools/guard/money.mjs` GUARD_OK. Feedback for Gemini's next cycles left in the drop folder (visual before/after evidence, ambition, creative direction flagged for Joseph).
+
 ## 2026-12-26 — Sebastian (Muse): Start a new town threw on 'hid' in fort92 play, fixed (fort93)
 - **Branch**: `muse/fort93-restart-hid`.
 - **Root cause (`played` + `read`)**: FM-8 clicked "Start a new town" on fort92; toast "A new town could not start: Cannot set properties of undefined (setting 'hid')", no confirm, town intact. `newTown()` in main.js took `const keep0 = C.keep` unbound, then `save: () => { keep0(); ... }`; `Command.keep()` (army.js) starts `this.hid = Date.now()`, and in a module `this` is undefined for an unbound call, so askAnew's first `o.save()` threw before the confirm sheet.

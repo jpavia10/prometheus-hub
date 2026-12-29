@@ -32,7 +32,7 @@
       return (await lp).open({ kind: "lesson", lesson: id, title: l.title, ids: ids.slice(0, 20), intro: first }, el);
     } catch (e) { console.error(e); PK.toast("That lesson didn't load. Check the connection and try again."); }
   };
-  A.after = (s) => { const kids = !!(s.lesson && byId.get(s.lesson).kids), d = due().filter((k) => kid(k) === kids); if (s.lesson && seen(s.lesson) < byId.get(s.lesson).n) return { id: s.lesson, label: "A few more" }; if (d.length) return { id: kids ? lessonOf(d[0]) : "today", label: "Go over what's due" }; const n = kids ? LIST.find((l) => l.kids && !seen(l.id)) : fresh(); return n ? { id: n.id, label: "Another lesson" } : null; };
+  A.after = (s) => { const L = s.lesson ? byId.get(s.lesson) : null, kids = !!(L && L.kids), d = due().filter((k) => kid(k) === kids); if (L && seen(s.lesson) < L.n) return { id: s.lesson, label: "A few more" }; if (d.length) return { id: kids ? lessonOf(d[0]) : "today", label: "Go over what's due" }; const n = kids ? LIST.find((l) => l.kids && !seen(l.id)) : fresh(); return n ? { id: n.id, label: "Another lesson" } : null; };
 
   /* ---------- what the painted bridge shows: this sitting ---------- */
   A.bridge = () => { const s = sitting(); return s ? { n: Math.min(22, s.all), have: s.queue.length ? Math.min(Math.min(22, s.all) - 1, s.done) : Math.min(22, s.all) } : { n: 12, have: 0 }; };

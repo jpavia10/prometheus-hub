@@ -30,13 +30,19 @@
     return miles / gals;
   }
 
+  function numOr(v, fallback) {
+    if (v === "" || v === null || v === undefined) return fallback;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : fallback;
+  }
+
   function evaluateRun({ corridorId = "bakersfield", mpg = 36, gasPrice = 4.85, wearPerMile = 0.14, shippingFee = 12.99, stopCount = 1, piggybackTrip = false } = {}) {
     const cor = CORRIDORS.find((c) => c.id === corridorId) || CORRIDORS[0];
-    const cleanMpg = Math.max(8, Number(mpg) || 36);
-    const cleanGas = Math.max(1, Number(gasPrice) || 4.85);
-    const cleanWear = Math.max(0, Number(wearPerMile) || 0.14);
-    const cleanShip = Math.max(0, Number(shippingFee) || 0);
-    const stops = Math.max(1, Math.round(Number(stopCount) || 1));
+    const cleanMpg = Math.max(8, numOr(mpg, 36));
+    const cleanGas = Math.max(1, numOr(gasPrice, 4.85));
+    const cleanWear = Math.max(0, numOr(wearPerMile, 0.14));
+    const cleanShip = Math.max(0, numOr(shippingFee, 0));
+    const stops = Math.max(1, Math.round(numOr(stopCount, 1)));
 
     const effectiveMiles = piggybackTrip ? Math.min(cor.roundTripMiles, 6) : cor.roundTripMiles;
     const gallons = effectiveMiles / cleanMpg;
@@ -90,12 +96,14 @@
 
   /** 2025 Kia Sorento Hybrid lumber cabin-fit & payload check (max payload ~1,140 lb including occupants). */
   function lumberFitCheck({ lengthFt = 12, qty = 10, lbsEach = 26, occupantLbs = 200, payloadCapLbs = 1140 } = {}) {
-    const len = Math.max(1, Number(lengthFt) || 8);
-    const count = Math.max(1, Math.round(Number(qty) || 1));
-    const unitLb = Math.max(0, Number(lbsEach) || 0);
+    const len = Math.max(1, numOr(lengthFt, 8));
+    const count = Math.max(1, Math.round(numOr(qty, 1)));
+    const unitLb = Math.max(0, numOr(lbsEach, 0));
+    const occ = Math.max(0, numOr(occupantLbs, 0));
+    const cap = Math.max(200, numOr(payloadCapLbs, 1140));
     const cargoLbs = Math.round(count * unitLb);
-    const totalLbs = cargoLbs + Math.max(0, Number(occupantLbs) || 0);
-    const tripsNeeded = Math.max(1, Math.ceil(cargoLbs / Math.max(200, payloadCapLbs - (Number(occupantLbs) || 0))));
+    const totalLbs = cargoLbs + occ;
+    const tripsNeeded = Math.max(1, Math.ceil(cargoLbs / Math.max(200, cap - occ)));
 
     let fitMode = "cabin-flat";
     let note = "Fits flat inside Sorento with 2nd & 3rd rows folded, tailgate latched.";
@@ -111,14 +119,14 @@
       redFlagRequired = true;
       note = "14–16 ft stock requires lumber delivery or trailer; CVC §24604 mandates a 12x12 red flag / red lamp if load extends >= 4 ft past rear.";
     }
-    return { lengthFt: len, qty: count, cargoLbs, totalLbs, payloadCapLbs, overPayload: totalLbs > payloadCapLbs, tripsNeeded, fitMode, redFlagRequired, note };
+    return { lengthFt: len, qty: count, cargoLbs, totalLbs, payloadCapLbs: cap, overPayload: totalLbs > cap, tripsNeeded, fitMode, redFlagRequired, note };
   }
 
   /** Mountain cold-weather tire pressure drop (~1 PSI per 10°F ambient drop). */
   function coldTirePsiAdjust({ specPsi = 35, valleyTempF = 68, mountainTempF = 24 } = {}) {
-    const base = Math.max(15, Number(specPsi) || 35);
-    const tWarm = Number(valleyTempF);
-    const tCold = Number(mountainTempF);
+    const base = Math.max(15, numOr(specPsi, 35));
+    const tWarm = numOr(valleyTempF, 68);
+    const tCold = numOr(mountainTempF, 24);
     const dropF = tWarm - tCold;
     const psiDelta = -(dropF * 0.1);
     const expectedColdPsi = +(base + psiDelta).toFixed(1);
@@ -129,19 +137,20 @@
 
   /** Household + Pet (Wolfgang + 4 cats) potable water & LiFePO4 battery autonomy. */
   function waterAndPowerAutonomy({ gallons = 30, people = 3, dogs = 1, cats = 4, bankWh = 2048, dailyLoadWh = 1400, usableDod = 0.85 } = {}) {
-    const dailyGal = Math.max(0.5, Number(people) * 1.0 + Number(dogs) * 0.5 + Number(cats) * 0.15);
-    const waterDays = +(Math.max(0, Number(gallons)) / dailyGal).toFixed(1);
-    const usableWh = Math.round(Math.max(0, Number(bankWh)) * Math.max(0.5, Math.min(1, Number(usableDod) || 0.85)));
-    const loadW = Math.max(1, Number(dailyLoadWh)) / 24;
+    const dailyGal = Math.max(0.5, Math.max(0, numOr(people, 3)) * 1.0 + Math.max(0, numOr(dogs, 1)) * 0.5 + Math.max(0, numOr(cats, 4)) * 0.15);
+    const waterDays = +(Math.max(0, numOr(gallons, 30)) / dailyGal).toFixed(1);
+    const usableWh = Math.round(Math.max(0, numOr(bankWh, 2048)) * Math.max(0.5, Math.min(1, numOr(usableDod, 0.85))));
+    const dailyWh = Math.max(1, numOr(dailyLoadWh, 1400));
+    const loadW = dailyWh / 24;
     const powerHours = +(usableWh / loadW).toFixed(1);
-    const powerDays = +(usableWh / Math.max(1, Number(dailyLoadWh))).toFixed(2);
+    const powerDays = +(usableWh / dailyWh).toFixed(2);
     return { dailyGal: +dailyGal.toFixed(2), waterDays, usableWh, powerHours, powerDays };
   }
 
   /** Mountain pass black-ice & radiative frost risk estimator (I-5 Tejon / Mil Potrero). */
   function blackIceRisk({ tempF = 34, dewPointF = 31, windMph = 12, precipRecent = false, elevationFt = 4632 } = {}) {
-    const t = Number(tempF);
-    const dp = Number(dewPointF);
+    const t = numOr(tempF, 34);
+    const dp = numOr(dewPointF, 31);
     const spread = Math.max(0, t - dp);
     const wet = !!precipRecent || spread <= 3.5;
     let level = "low";

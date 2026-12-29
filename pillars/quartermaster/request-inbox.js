@@ -12,6 +12,7 @@ function proposal(stops,request,id,at){
  try{
   if(!Array.isArray(stops)||stops.some(r=>!r||typeof r!=="object"||!text(r.id,512))||new Set(stops.map(r=>r.id)).size!==stops.length)throw Error("Stop ledger is damaged; nothing changed.");
   if(!request||!text(request.item,1000)||!text(request.store,300)||!text(request.corridor,100)||!text(request.source,30)||!text(id,512)||!text(at,64))throw Error("Incomplete request.");
+  if(!text(request.sourceRef,512))throw Error("Missing supported source record reference.");
   if(!request.sourceRef.startsWith(request.source+"/"))throw Error("Source owner mismatch.");
   const requestKey=sourceKey(request.sourceRef,request.occurrence||"");
   if(request.qty!==null&&!(typeof request.qty==="number"&&Number.isFinite(request.qty)&&request.qty>0))throw Error("Quantity must be positive or explicitly unknown.");

@@ -76,4 +76,7 @@ test("import plan adds by id, never replaces, and refuses a damaged file whole",
   assert.match(P.plan(here, { schema: "other", exercises: [], attempts: [] }).error, /isn't/);
   assert.match(P.plan(here, { schema: "academia-practice/1", exercises: [{ ...e2, blanks: ["x"] }], attempts: [] }).error, /complete/);
   assert.match(P.plan(here, { schema: "academia-practice/1", exercises: [e2, e2], attempts: [] }).error, /share an id/);
+  assert.match(P.plan(here, { schema: "academia-practice/1", exercises: [{ ...e2, cite: { from: "unknown", title: "B" } }], attempts: [] }).error, /complete/);
+  assert.match(P.plan(here, { schema: "academia-practice/1", exercises: [{ ...e2, blanks: [] }], attempts: [] }).error, /complete/);
+  assert.match(P.plan(here, { schema: "academia-practice/1", exercises: [{ ...e2, blanks: [-1] }], attempts: [] }).error, /complete/);
 });

@@ -42,3 +42,12 @@ test("a fresh device still has real things on the shelves: the dated scam adviso
   assert.match(room, /id: "lures", title: "Scams going round"/);
   assert.match(room, /String\(b\.published \|\| ""\)\.localeCompare/);
 });
+
+test("ready-made Gmail lanes use valid unread operator and grouped age filter, and reopened paid bills never double-post to PB.money", () => {
+  const lanes = read("pillars/hermes/lanes.js"), app = read("pillars/hermes/app.js");
+  assert.doesNotMatch(lanes, /-label:read/);
+  assert.match(lanes, /is:unread/);
+  assert.match(lanes, /\(label:promotions OR category:promotions\) older_than:90d/);
+  assert.match(app, /if \(paid && !cur\.paidLogged && window\.PB && m\.amount\)/);
+  assert.match(app, /m\.kind === "pay" && m\.amount > 0 && !m\.paidLogged/);
+});

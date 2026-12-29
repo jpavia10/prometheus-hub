@@ -28,3 +28,37 @@ test("a one-time service is done once logged and never falls due again", async (
   assert.equal(G.dueStatus({ name: "Engine oil - change", miles: 4000, months: 6 }, last, now).state, "ok");
   assert.equal(G.dueStatus({ name: "Break-in (initial) service", miles: 600, months: 1 }, null, now).state, "unknown");
 });
+
+test("addMonths clamps month-end dates without overflow and fuelStats returns null MPG on zero-mile span", async () => {
+  const vm = await import("node:vm"), ctx = {}; ctx.globalThis = ctx; vm.runInNewContext(read("pillars/garage/calc.js"), ctx);
+  const G = ctx.GARAGE;
+  assert.equal(G.addMonths("2026-08-31", 6), "2027-02-28");
+  assert.equal(G.addMonths("2026-01-31", 1), "2026-02-28");
+  assert.equal(G.addMonths("2027-08-31", 6), "2028-02-29");
+  assert.equal(G.addMonths("2026-12-15", 6), "2027-06-15");
+  const zero = G.fuelStats([{ date: "2026-12-01", odometer: 5000, gallons: 10, cost: 45 }, { date: "2026-12-02", odometer: 5000, gallons: 5, cost: 22.5 }]);
+  assert.equal(zero.mpg, null);
+  assert.equal(zero.costPerMile, null);
+});
+
+test("California fee rows marked 'both' group and label under 'Both vehicles', not MT-07", async () => {
+  const vm = await import("node:vm");
+  let captured = null;
+  const ctx = {
+    window: { PK: { refPanel: () => ({}), ref: (_p, opts) => { captured = opts; } } },
+    document: { readyState: "complete", querySelector: () => ({}) },
+  };
+  ctx.globalThis = ctx;
+  vm.runInNewContext(read("pillars/garage/fees.js"), ctx);
+  assert.ok(captured && Array.isArray(captured.rows) && captured.rows.length === 15);
+  const bothRows = captured.rows.filter((r) => r.vehicle === "both");
+  assert.equal(bothRows.length, 6);
+  for (const r of bothRows) {
+    assert.equal(captured.group(r), "Both vehicles");
+    assert.equal(captured.meta(r)[0], "Both vehicles");
+  }
+  const kiaRow = captured.rows.find((r) => /Kia/.test(r.vehicle));
+  const mtRow = captured.rows.find((r) => /MT-07/.test(r.vehicle));
+  assert.equal(captured.group(kiaRow), "Sorento Hybrid");
+  assert.equal(captured.group(mtRow), "MT-07");
+});

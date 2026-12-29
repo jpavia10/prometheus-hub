@@ -11,17 +11,24 @@
     let off = 2, tiff = -1;
     while (off + 4 <= dv.byteLength) {
       const marker = dv.getUint16(off);
-      if (marker === 0xFFDA) break;
+      if (marker === 0xFFDA || marker === 0xFFD9) break;
       const len = dv.getUint16(off + 2);
-      if (marker === 0xFFE1 && dv.getUint32(off + 4) === 0x45786966 && dv.getUint16(off + 8) === 0) { tiff = off + 10; break; }
+      if (len < 2 || off + 2 + len > dv.byteLength) break;
+      if (marker === 0xFFE1 && off + 10 <= dv.byteLength && dv.getUint32(off + 4) === 0x45786966 && dv.getUint16(off + 8) === 0) { tiff = off + 10; break; }
       off += 2 + len;
     }
-    if (tiff < 0) return { found: false, tags: [] };
-    const le = dv.getUint16(tiff) === 0x4949;
+    if (tiff < 0 || tiff + 8 > dv.byteLength) return { found: false, tags: [] };
+    const order = dv.getUint16(tiff);
+    if (order !== 0x4949 && order !== 0x4D4D) return { found: false, tags: [] };
+    const le = order === 0x4949;
     const u16 = (o) => dv.getUint16(o, le), u32 = (o) => dv.getUint32(o, le);
+    if (u16(tiff + 2) !== 42) return { found: false, tags: [] };
     const types = (o, type, count) => {
-      const size = (TSIZE[type] || 1) * count;
+      const unit = TSIZE[type] || 1;
+      const size = unit * count;
+      if (count > 4096 || size < 0) return null;
       const at = size <= 4 ? o : tiff + u32(o);
+      if (at < 0 || at + size > dv.byteLength) return null;
       const vals = [];
       for (let i = 0; i < count; i++) {
         if (type === 2) vals.push(String.fromCharCode(dv.getUint8(at + i)));
@@ -54,13 +61,18 @@
     const gps = lat != null && lon != null ? { lat: (get("GPS", 0x0001) === "S" ? -lat : lat), lon: (get("GPS", 0x0003) === "W" ? -lon : lon) } : null;
     return { found: true, tags, gps };
   }
-  const E = { parse };
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  /* tags.js files both IFD0 and Exif sub-IFD tags under "EXIF" while GPS stays "GPS". Normalize group lookup so all 19 non-GPS EXIF tags resolve. */
+  const lookupTag = (group, id, table) => {
+    const g = group === "IFD0" || group === "Exif" ? "EXIF" : group;
+    return (table || []).find((t) => t && t.id && t.group === g && parseInt(t.id, 16) === id) || null;
+  };
+  const E = { parse, lookupTag, esc };
   if (typeof window !== "undefined") window.EXIF = E;
   if (typeof globalThis !== "undefined") globalThis.EXIF = E;
   if (typeof document === "undefined") return;
   const sec = document.getElementById("argus-exif"); if (!sec) return;
-  const NAMES = {}; for (const t of window.EXIF_TAGS || []) NAMES[t.group + ":" + parseInt(t.id, 16)] = t;
-  const fmt = (v) => Array.isArray(v) ? (v.length > 4 ? v.slice(0, 4).join(", ") + "…" : v.join(", ")) : String(v);
+  const fmt = (v) => v == null ? "—" : Array.isArray(v) ? (v.length > 4 ? v.slice(0, 4).join(", ") + "…" : v.join(", ")) : String(v);
   sec.innerHTML = `<div class="glass" style="margin-top:14px"><h2>EXIF inspector — what a photo gives away</h2>
     <p class="note">Pick a JPEG from this device. It is read here, in the browser — never uploaded, never modified. Before you post a photo anywhere (a Marketplace listing, say), this is what travels with it.</p>
     <input type="file" id="ax-file" accept="image/jpeg,.jpg,.jpeg">
@@ -71,8 +83,8 @@
       const r = E.parse(await f.arrayBuffer());
       if (!r.found) { out.innerHTML = `<div class="bill">No EXIF block in this file — nothing to leak.</div>`; return; }
       out.innerHTML = (r.gps ? `<div class="bill"><div class="bill-when">GPS location embedded</div><p style="margin:2px 0">${r.gps.lat.toFixed(5)}, ${r.gps.lon.toFixed(5)} — anyone who gets this file can map where it was taken.</p></div>` : "")
-        + r.tags.map((t) => { const meta = NAMES[t.group + ":" + t.id];
-            return `<div class="bill"><span class="bill-when">${t.group} · ${meta ? meta.name : "tag 0x" + t.id.toString(16)}</span> — ${fmt(t.value)}${meta ? `<br><span>Leaks: ${meta.leaks}</span>` : ""}</div>`; }).join("");
-    } catch (err) { out.innerHTML = `<div class="bill">${err.message}</div>`; }
+        + r.tags.map((t) => { const meta = lookupTag(t.group, t.id, window.EXIF_TAGS);
+            return `<div class="bill"><span class="bill-when">${esc(t.group)} · ${esc(meta ? meta.name : "tag 0x" + t.id.toString(16))}</span> — ${esc(fmt(t.value))}${meta ? `<br><span>Leaks: ${esc(meta.leaks)}</span>` : ""}</div>`; }).join("");
+    } catch (err) { out.innerHTML = `<div class="bill">${esc(err.message)}</div>`; }
   });
 })();

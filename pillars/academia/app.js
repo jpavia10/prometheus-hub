@@ -183,8 +183,9 @@
 
   /* ---------- export and import ---------- */
   $("#ac-export").addEventListener("click", () => {
-    const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify({ schema: "academia-practice/1", exported: new Date().toISOString(), exercises: exs(), attempts: atts(), review: S.get("review", {}) || {} }, null, 1)], { type: "application/json" })), download: `academia-practice-${new Date().toISOString().slice(0, 10)}.json` });
-    document.body.append(a); a.click(); a.remove();
+    const url = URL.createObjectURL(new Blob([JSON.stringify({ schema: "academia-practice/1", exported: new Date().toISOString(), exercises: exs(), attempts: atts(), review: S.get("review", {}) || {} }, null, 1)], { type: "application/json" }));
+    const a = h("a", { href: url, download: `academia-practice-${new Date().toISOString().slice(0, 10)}.json` });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   $("#ac-import").addEventListener("click", async () => {
     const f = await PK.pickFile(); if (!f) return;
@@ -192,7 +193,8 @@
     const p = P.plan({ exercises: exs(), attempts: atts() }, file);
     if (p.error) { toast(p.error); return; }
     /* what the lessons know: for each question, whichever was seen last */
-    const here = S.get("review", {}) || {}, news = Object.entries(file.review && typeof file.review === "object" ? file.review : {}).filter(([k, v]) => /^[a-z]+:[\w-]+$/.test(k) && v && /^\d{4}-\d{2}-\d{2}$/.test(v.due) && [v.n, v.i, v.e].every(Number.isFinite) && (!here[k] || String(v.at) > String(here[k].at)));
+    const rawHere = S.get("review", {}), here = rawHere && typeof rawHere === "object" && !Array.isArray(rawHere) ? rawHere : {};
+    const news = window.ACADEMIA_REVIEW ? window.ACADEMIA_REVIEW.merge(here, file.review) : [];
     if (!p.addEx.length && !p.addAt.length && !news.length) { toast("Everything in that file is already here."); return; }
     if (!confirm(`Add ${p.addEx.length} exercises and ${p.addAt.length} attempts${news.length ? `, and what you know of ${news.length} lesson questions` : ""}? The ${p.kept} exercises already here are kept as they are.`)) return;
     S.set("exercises", exs().concat(p.addEx)); S.set("attempts", atts().concat(p.addAt)); if (news.length) S.set("review", { ...here, ...Object.fromEntries(news) }); paint(); toast("Imported. Nothing already here was replaced.");

@@ -29,3 +29,26 @@ test("Import restores the review batches and, when there is none, the corpus bin
   assert.ok(importPlan({ pillar: "hermes" }, [], null).error);
   assert.doesNotMatch(app, /toast\(`Read \$\{obj\.meta/);              // the old import that kept nothing is gone
 });
+
+test("EXIF inspector resolves IFD0/Exif tags against tags.js, escapes HTML, and handles malformed JPEGs safely", async () => {
+  const vm = await import("node:vm");
+  const ctx = { window: {} };
+  ctx.globalThis = ctx;
+  vm.runInNewContext(read("pillars/argus/tags.js"), ctx);
+  vm.runInNewContext(read("pillars/argus/exif.js"), ctx);
+  const { EXIF } = ctx;
+  // IFD0 Make (0x010f) and Exif DateTimeOriginal (0x9003) both resolve to tags.js "EXIF" rows
+  assert.equal(EXIF.lookupTag("IFD0", 0x010f, ctx.window.EXIF_TAGS)?.name, "Make");
+  assert.equal(EXIF.lookupTag("Exif", 0x9003, ctx.window.EXIF_TAGS)?.name, "DateTimeOriginal");
+  assert.equal(EXIF.lookupTag("GPS", 0x0002, ctx.window.EXIF_TAGS)?.name, "GPSLatitude");
+  // HTML escaping prevents untrusted EXIF strings from injecting markup
+  assert.equal(EXIF.esc('<img src=x onerror="alert(1)">'), "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;");
+  // Malformed JPEG with zero-length segment terminates cleanly without hanging or throwing RangeError
+  const badLen = new Uint8Array([0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x00, 0xFF, 0xD9]).buffer;
+  const rBadLen = EXIF.parse(badLen);
+  assert.equal(rBadLen.found, false); assert.equal(rBadLen.tags.length, 0);
+  // Truncated APP1 / invalid TIFF byte order returns found:false cleanly
+  const badTiff = new Uint8Array([0xFF, 0xD8, 0xFF, 0xE1, 0x00, 0x10, 0x45, 0x78, 0x69, 0x66, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]).buffer;
+  const rBadTiff = EXIF.parse(badTiff);
+  assert.equal(rBadTiff.found, false); assert.equal(rBadTiff.tags.length, 0);
+});

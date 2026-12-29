@@ -43,5 +43,24 @@
     else if (card.t === "match") { if (!Array.isArray(card.a) || card.a.length < 3 || new Set(card.a.map((p) => p[0])).size !== card.a.length || new Set(card.a.map((p) => p[1])).size !== card.a.length) bad.push("pairs"); } else if (card.t === "tap") { if (!Array.isArray(card.a) || !card.a.length || !card.pic) bad.push("tap"); } else bad.push("kind");
     return bad;
   }
-  return Object.freeze({ card, next, due, plan, right, answer, shuffle, check, addDays, plain, START, FLOOR });
+  /* merge(here, incoming) -> [id, state] entries from an import file that are well-formed and newer than what is already stored */
+  const isDay = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+  function merge(here, incoming) {
+    const base = here && typeof here === "object" && !Array.isArray(here) ? here : {};
+    if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) return [];
+    const out = [];
+    for (const [k, v] of Object.entries(incoming)) {
+      if (!/^[a-z]+:[\w-]+$/.test(k) || !v || typeof v !== "object" || Array.isArray(v)) continue;
+      if (!isDay(v.due) || !isDay(v.at)) continue;
+      if (!Number.isInteger(v.n) || v.n < 0 || !Number.isFinite(v.i) || v.i < 0 || !Number.isFinite(v.e) || v.e < FLOOR) continue;
+      if (v.l !== undefined && (!Number.isInteger(v.l) || v.l < 0)) continue;
+      const cur = base[k];
+      if (cur && isDay(cur.at) && v.at <= cur.at) continue;
+      const entry = { n: v.n, i: v.i, e: v.e, due: v.due, at: v.at };
+      if (v.l !== undefined) entry.l = v.l;
+      out.push([k, entry]);
+    }
+    return out;
+  }
+  return Object.freeze({ card, next, due, plan, right, answer, shuffle, check, merge, addDays, plain, START, FLOOR });
 });

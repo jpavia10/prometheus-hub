@@ -36,6 +36,20 @@ test("today: what has waited longest first, then something new, and never a pile
 test("typed answers forgive case, accents and a leading article, not a wrong word", () => {
   const c = { t: "type", a: ["a la izquierda"] }; assert.ok(R.right(c, " A la Izquierda. ".replace(".", ""))); assert.ok(!R.right(c, "a la derecha")); assert.ok(R.right({ t: "type", a: ["bowline"] }, "The Bowline")); assert.ok(!R.right({ t: "type", a: ["5"] }, "")); assert.deepEqual(R.shuffle([1, 2, 3, 4], "x"), R.shuffle([1, 2, 3, 4], "x"));
 });
+test("review merge validates imported records and never lets an undated entry overwrite a newer one", () => {
+  const here = { "sky:polaris": { n: 2, i: 6, e: 2.5, due: "2027-01-03", at: "2026-12-28", l: 0 } };
+  const merged = R.merge(here, {
+    "sky:polaris": { n: 1, i: 1, e: 2.5, due: "2026-12-20" }, // missing at: must NOT overwrite
+    "sky:vega": { n: 1, i: 1, e: 2.5, due: "2026-12-29", at: "2026-12-28" },
+    "sky:bad-ease": { n: 1, i: 1, e: 1.0, due: "2026-12-29", at: "2026-12-28" },
+    "sky:neg": { n: -1, i: 1, e: 2.5, due: "2026-12-29", at: "2026-12-28" },
+    "not-a-key": { n: 1, i: 1, e: 2.5, due: "2026-12-29", at: "2026-12-28" },
+  });
+  assert.deepEqual(merged.map(([k]) => k), ["sky:vega"]);
+  assert.deepEqual(R.merge(here, ["bad"]), []);
+  const newer = R.merge(here, { "sky:polaris": { n: 3, i: 15, e: 2.5, due: "2027-01-13", at: "2026-12-29", l: 0 } });
+  assert.deepEqual(newer.map(([k, v]) => [k, v.n]), [["sky:polaris", 3]]);
+});
 test("the lesson player never keeps the pictures from the moment it loads: they may arrive after it", () => {
   const js = rd("learn.js"), top = js.slice(0, js.indexOf("const figure")); assert.ok(!/ACADEMIA_PICTURES\s*[,;]/.test(js) && !/=\s*window\.ACADEMIA_PICTURES/.test(js) && !/ACADEMIA_PICTURES\b(?!\.make)/.test(top), "looked up when drawn"); assert.match(js, /window\.ACADEMIA_PICTURES\.make\(pic\)/);
 });

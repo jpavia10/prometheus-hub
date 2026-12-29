@@ -101,6 +101,9 @@
     if (state === "confirmed removed" && window.PB) {
       b.recheck = PB.addDays(day(), 182);
       PB.deadlines.publish({ title: "Look again: is your name still off " + b.name + "?", date: b.recheck, source: "privacy", kind: "recheck", ref: b.id });
+    } else if (state !== "confirmed removed") {
+      b.recheck = null;
+      if (window.PB && PB.deadlines && PB.deadlines.unpublish) PB.deadlines.unpublish("privacy", b.id);
     }
     S.set("brokers", bs); paint(); return true;
   }
@@ -124,9 +127,9 @@
     }
     const stampCls = d.status === "complete" ? "stamp ok" : (d.status === "submitted" || d.status === "processing") ? "stamp pend" : "stamp open";
     $("#v-drop").innerHTML = `<div class="kv drow"><span>Status</span><span class="${stampCls}">${esc(d.status)}</span></div>`
-      + (d.submitted ? `<div class="kv drow"><span>Submitted</span><b class="mono">${d.submitted}</b></div>` : "")
+      + (d.submitted ? `<div class="kv drow"><span>Submitted</span><b class="mono">${esc(d.submitted)}</b></div>` : "")
       + clockStr
-      + (d.checked ? `<div class="kv drow"><span>Last checked</span><b class="mono">${d.checked}</b></div>` : "");
+      + (d.checked ? `<div class="kv drow"><span>Last checked</span><b class="mono">${esc(d.checked)}</b></div>` : "");
 
     const f = $("#v-drop-form");
     f.status.value = d.status; f.submitted.value = d.submitted || ""; f.checked.value = d.checked || "";
@@ -222,7 +225,7 @@
 
   $("#v-drop-form").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target; S.set("drop", { status: f.status.value, submitted: f.submitted.value, checked: f.checked.value }); toast("Saved"); paint(); });
   $("#v-bfilter").addEventListener("change", () => paint());
-  $("#v-broker-form").addEventListener("submit", (e) => { e.preventDefault(); const bs = S.get("brokers", []); bs.push({ id: Math.random().toString(36).slice(2, 8), name: e.target.name.value.trim(), state: "not started", recheck: null }); S.set("brokers", bs); e.target.reset(); paint(); });
+  $("#v-broker-form").addEventListener("submit", (e) => { e.preventDefault(); const name = e.target.name.value.trim(); if (!name) return; const bs = S.get("brokers", []); bs.push({ id: Math.random().toString(36).slice(2, 8), name, state: "not started", recheck: null }); S.set("brokers", bs); e.target.reset(); paint(); });
   $("#v-acct-form").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target; S.add("accounts", { service: f.service.value.trim(), email: f.email.value.trim(), tfa: f.tfa.value, rotated: f.rotated.value, status: f.status.value }); f.reset(); paint(); });
   $("#export").onclick = () => download(`privacy_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const fl = await pickFile(); if (!fl) return; try { S.load(JSON.parse(await fl.text())); toast("Imported"); paint(); } catch (e) { toast(e.message); } };

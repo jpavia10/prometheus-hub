@@ -19,7 +19,8 @@
     swappa: { label: "Swappa", pct: 6.49, fixed: 0.49, url: "https://swappa.com/fees", asOf: "2026-11-16", note: "Swappa sale fee + PayPal goods-and-services fee, combined seller cost" },
   };
   function feeFor(rule, price) {
-    const p = price || 0;
+    const p = Number(price);
+    if (!rule || !Number.isFinite(p) || p <= 0) return 0;
     if (rule.under15Flat != null && p < 15) return cents(rule.under15Flat);
     let fee = rule.capUsd != null && p > rule.capUsd
       ? rule.capUsd * rule.pct / 100 + (p - rule.capUsd) * (rule.aboveCapPct != null ? rule.aboveCapPct : rule.pct) / 100
@@ -35,8 +36,10 @@
     return Number.isFinite(n) && n >= 0 ? n : null;
   }
   function net(o) {
-    const pct = o.fee != null || o.rule || (o.feeRule && FEES[o.feeRule]) ? null : parseFeePct(o.feePct);
-    const fee = o.fee != null ? o.fee
+    if (!o) return { fee: null, net: null };
+    const explicitFee = parseFeePct(o.fee);
+    const pct = explicitFee != null || o.rule || (o.feeRule && FEES[o.feeRule]) ? null : parseFeePct(o.feePct);
+    const fee = explicitFee != null ? explicitFee
       : o.rule ? feeFor(o.rule, o.price || 0)
       : o.feeRule && FEES[o.feeRule] ? feeFor(FEES[o.feeRule], o.price || 0)
       : pct != null ? cents((o.price || 0) * pct / 100)
@@ -81,10 +84,11 @@ function nextStage(s){return ({staged:"listed",listed:"sold",sold:"shipped",ship
 function orderTransition(item,action,fields,today){
  const fail=error=>({ok:false,error});
  if(!item||typeof item.id!=="string"||!item.id||!validDate(today)||nextStage(item.stage)!==action)return fail("This transition is no longer available.");
+ const f=fields&&typeof fields==="object"?fields:{};
  let patch={stage:action};
  if(action==="listed")patch.listedDate=today;
- if(action==="sold"){const price=minor(fields.price);if(price===null||!validDate(fields.saleDate)||fields.saleDate>today||!validDate(fields.shipBy)||fields.shipBy<fields.saleDate)return fail("Enter actual sale price, sale date and valid ship-by date.");patch={...patch,soldPrice:price/100,saleDate:fields.saleDate,shipBy:fields.shipBy,orderId:"order:"+item.id,orderVersion:1};}
- if(action==="shipped"){const fee=minor(fields.fee),shipping=minor(fields.shipping),pack=minor(fields.packaging);if(fee===null||shipping===null||pack===null||!validDate(fields.shipDate)||fields.shipDate>today||(item.saleDate&&fields.shipDate<item.saleDate)||minor(item.soldPrice)===null)return fail("Enter actual costs and a valid shipment date. Unknown costs cannot be treated as zero.");const tracking=String(fields.tracking||"").trim();if(tracking.length>100)return fail("Tracking locator must be at most 100 characters.");patch={...patch,feeActual:fee/100,shipActual:shipping/100,packagingActual:pack/100,shipDate:fields.shipDate,tracking};}
+ if(action==="sold"){const price=minor(f.price);if(price===null||!validDate(f.saleDate)||f.saleDate>today||!validDate(f.shipBy)||f.shipBy<f.saleDate)return fail("Enter actual sale price, sale date and valid ship-by date.");patch={...patch,soldPrice:price/100,saleDate:f.saleDate,shipBy:f.shipBy,orderId:"order:"+item.id,orderVersion:1};}
+ if(action==="shipped"){const fee=minor(f.fee),shipping=minor(f.shipping),pack=minor(f.packaging);if(fee===null||shipping===null||pack===null||!validDate(f.shipDate)||f.shipDate>today||(item.saleDate&&f.shipDate<item.saleDate)||minor(item.soldPrice)===null)return fail("Enter actual costs and a valid shipment date. Unknown costs cannot be treated as zero.");const tracking=String(f.tracking||"").trim();if(tracking.length>100)return fail("Tracking locator must be at most 100 characters.");patch={...patch,feeActual:fee/100,shipActual:shipping/100,packagingActual:pack/100,shipDate:f.shipDate,tracking};}
  if(action==="closed"&&!item.busRecorded)return fail("Confirm the payout first; closing does not create a payment.");
  const history=Array.isArray(item.orderHistory)?item.orderHistory:[];
  return {ok:true,patch:{...patch,orderHistory:[...history,{from:item.stage,to:action,date:today,revision:history.length+1}]}};
@@ -98,6 +102,7 @@ function payoutPlan(item,bus){
  if(nums.some(v=>v===null))return fail("Actual proceeds and costs are incomplete.");
  const amount=(nums[0]-nums[1]-nums[2]-nums[3])/100;
  const ref=item.orderId,id="selling-payout:"+ref;
+ if(!Array.isArray(bus))return fail("Payout ledger is unavailable.");
  const matches=bus.filter(x=>x&&((x.source==="selling"&&x.ref===ref)||x.id===id));
  if(matches.length>1||matches.some(x=>x.id!==id||x.source!=="selling"||x.ref!==ref||x.kind!=="sale"||x.amount!==amount))return fail("Existing receipt conflicts; no additional payout was posted.");
  return {ok:true,amount,ref,id,existing:matches.length===1};

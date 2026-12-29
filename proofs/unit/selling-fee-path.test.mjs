@@ -190,3 +190,25 @@ test("blank fee does not fabricate preview net or submit; explicit 0% works; res
   assert.equal(presetSelect.value, "");
   assert.equal(nodes["#s-preview"].innerHTML, "");
 });
+
+test("feeFor returns 0 on non-positive prices, net rejects blank actual fees, and transitions guard missing fields/bus", () => {
+  const { SELLING } = mountSellingApp();
+  for (const key of ["ebay", "mercari", "facebook", "poshmark", "swappa"]) {
+    assert.equal(SELLING.feeFor(SELLING.FEES[key], 0), 0, `${key} must not charge a fee on $0`);
+    assert.equal(SELLING.feeFor(SELLING.FEES[key], -5), 0, `${key} must not charge a fee on negative price`);
+  }
+  const blankActual = SELLING.net({ price: 100, fee: "", shipping: 0, packaging: 0 });
+  assert.equal(blankActual.fee, null);
+  assert.equal(blankActual.net, null);
+  const zeroActual = SELLING.net({ price: 100, fee: 0, shipping: 5, packaging: 0 });
+  assert.equal(zeroActual.fee, 0);
+  assert.equal(zeroActual.net, 95);
+
+  const soldErr = SELLING.orderTransition({ id: "i1", stage: "listed" }, "sold", null, "2026-12-28");
+  assert.equal(soldErr.ok, false);
+  const shipErr = SELLING.orderTransition({ id: "i1", stage: "sold", soldPrice: 50 }, "shipped", undefined, "2026-12-28");
+  assert.equal(shipErr.ok, false);
+  const busErr = SELLING.payoutPlan({ id: "i1", stage: "shipped", orderVersion: 1, orderId: "order:i1", soldPrice: 50, feeActual: 5, shipActual: 4, packagingActual: 1 }, null);
+  assert.equal(busErr.ok, false);
+  assert.equal(busErr.error, "Payout ledger is unavailable.");
+});

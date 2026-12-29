@@ -121,7 +121,7 @@
     if (prev && prev.date === date && prev.title === title && prev.kind === "service" && (prev.needs || null) === (nd ? nd.text : null) && (prev.needsSrc || null) === (nd ? nd.src : null)) return;
     pb.deadlines.publish({ title, date, source: "garage", kind: "service", ref, ...(nd ? { needs: nd.text, needsSrc: nd.src } : {}), ...(prev && prev.date !== date ? { done: false } : {}) });
   }
-  const fallbackAddMonths = (ds, m) => { const d = new Date(ds + "T12:00:00"); d.setMonth(d.getMonth() + m); return d.toISOString().slice(0, 10); };
+  const fallbackAddMonths = (ds, m) => { const [y, mo, day] = String(ds).split("-").map(Number); const t = new Date(Date.UTC(y, mo - 1 + m, 1)); const maxDay = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate(); t.setUTCDate(Math.min(day, maxDay)); return t.toISOString().slice(0, 10); };
   const getGarageMath = () => (typeof window !== "undefined" && window.GARAGE) || (typeof globalThis !== "undefined" && globalThis.GARAGE) || {};
   const getPB = () => (typeof window !== "undefined" && window.PB) || (typeof globalThis !== "undefined" && globalThis.PB) || null;
 

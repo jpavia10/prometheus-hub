@@ -964,7 +964,7 @@
     { name: "Records · Paper Killer", sub: "Warranties, TK school expiry & serial vault", href: "../records/", k: "documents serial receipt expiry" },
     { name: "Bossa Piano Studio", sub: "16-step comping sequencer, BPM ladder & staff", href: "../piano/", k: "music jazz bossa chords sightread" },
     { name: "Marketplace", sub: "The marketplace: FB Marketplace shipping-only copy & profit ledger", href: "../selling/", k: "sales inventory shipping profit" },
-    { name: "Bastion · Mountain Prep", sub: "Big Bear storm & outage readiness", href: "../bastion/", k: "emergency battery mountain prep" },
+    { name: "Bastion · Mountain Prep", sub: "Frazier Park storm & outage readiness", href: "../bastion/", k: "emergency battery mountain prep" },
     { name: "Athenaeum", sub: "Ideas, notes & cross-pillar handoff", href: "../athenaeum/", k: "notes writing ideas handoff" },
     { name: "Forge", sub: "3D & physical fabrication queue", href: "../forge/", k: "print 3d projects hardware" },
     { name: "Foundry", sub: "Software builds, shipped tools & repos", href: "../foundry/", k: "code dev software builds" },
