@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort-warehouse-deliveries-20261229-2034",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52608300360",
+   "before": {
+    "ref": "main",
+    "commit": "116c8c97057d0ebb2ef3e6fe6a2da37d90ce0a90"
+   },
+   "after": {
+    "ref": "astra/fort-warehouse-deliveries",
+    "commit": "726719778429df949fd4d1ca2c128d6bdb1349a3"
+   },
+   "taken": "2026-12-29T20:39:34Z"
+  },
+  {
    "label": "carbon-fort-civic-theater-20261229-1559",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52558393023",
