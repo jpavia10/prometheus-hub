@@ -119,16 +119,26 @@ def check(browser, base, shop, width, coarse, out):
     panel.wait_for(state="detached")
     # The save format folds remaining stocks and work in progress back
     # into town stores. The elapsed production timer is transient.
+    # Finished rolls are included in res.food immediately on save and
+    # assigned to bread on pantry reconciliation. Compare the aggregate,
+    # all labelled grains and the implied bread balance after that step.
     saved = page.evaluate("""()=>{
       const {R,C,b}=A;C.keep();if(C.bad)throw Error("Save failed");
-      const s=R.save();return [b.id,s.res.flour||0,s.larder];
+      const s=R.save(), {bread,...other}=s.larder;
+      const rolls=Object.values(other).reduce((n,v)=>n-v,s.res.food);
+      if (rolls+.03<(bread||0)+(A.y().goods.food||0))throw Error("Missing bread");
+      return [b.id,s.res.flour||0,s.res.food,other,rolls];
     }""")
     page.reload()
     page.wait_for_function("window.__fortReady===true")
     checked = page.evaluate("""id=>{
-      const {R}=__fort.C,s=R.save();return [R.blocks().has(id),s.res.flour||0,s.larder];
+      const {R}=__fort.C; R.pantry();
+      const s=R.save(), {bread,...other}=s.larder;
+      return [R.blocks().has(id),s.res.flour||0,s.res.food,other,bread||0];
     }""", saved[0])
-    assert checked == [True, *saved[1:]], (checked, saved)
+    assert checked[:4] == [True, *saved[1:4]], (checked, saved)
+    # Stored quantities are individually rounded to hundredths.
+    assert abs(checked[4] - saved[4]) <= .03, (checked, saved)
     assert not errors, errors
     page.close()
     print(label, batch["need"], "->", goods, "pass", flush=True)
