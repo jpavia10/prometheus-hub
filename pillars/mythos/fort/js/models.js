@@ -240,3 +240,5 @@ MODELS.school = (B, l) => { B.at(0, 0, 0, 0, () => BIG.school(B, l), .32); };
 MODELS.healer = (B, l) => { B.at(0, 0, 0, 0, () => BIG.healer(B, l), .46); };
 MODELS.chapel = (B, l) => { B.at(0, 0, 0, 0, () => BIG.chapel(B, l), .32); };
 MODELS.library = (B, l) => { B.at(0, 0, 0, 0, () => BIG.library(B, l), .32); };
+import "./theater.js";
+MODELS.theater = (B, l) => { B.at(0, 0, 0, 0, () => BIG.theater(B, l), .19); };

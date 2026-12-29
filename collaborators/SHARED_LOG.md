@@ -1,3 +1,6 @@
+## 2026-12-29 — Fort 156 Carbon Theater (Muse integration)
+PR #296 Theater (CF-CIVIC-10) integrated cumulatively onto fort155; stamp/SW bumped fort156, Argus identity preserved.
+
 ## 2026-12-29 — Fort backlog integration (Muse, Joseph commission)
 Integrated onto fort152+Argus main (44f14ec): Astra #283 Fort 153 mills/bakery, #293 Fort 154 harvest, #294 Fort 155 Press House; Carbon civic #286 Healer, #287 Chapel, #288 Library, #289 Apothecary, #290 Scriptorium, #291 Bathhouse, #292 Firehouse (cumulative, every building preserved); #278 cheap fixes reconciled with Neon Drive FIX-01..08 + P0 shared inventory contract (event history/recovery, construction transparency, binding caps/conservation, population/casualty ledger, state-aware objectives, winter/market, enclosure); #276 fort148 feedback filed. #282 superseded by #284 School in main (screenshots remain on its branch); #245 FD-23 superseded, all modules already in main. Argus cache identity (arguscatalog1-argustitan1) preserved; stamp/SW reconciled once to fort155. Astra accountable stores remain the physical projection (townStores/provisionPlan); Neon inventory.js is the accounting contract — no double inventory.
 
