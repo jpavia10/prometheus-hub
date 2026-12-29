@@ -237,3 +237,4 @@ for (const [n, k] of [["pergola", .46], ["rider", .46], ["rosegarden", .32], ["s
 MODELS.range = (B, l) => { B.at(0, 0, 0, 0, () => BIG.range(B, l), .24); };
 MODELS.townhall = (B, l) => { B.at(0, 0, 0, 0, () => BIG.townhall(B, l), .19); };
 MODELS.school = (B, l) => { B.at(0, 0, 0, 0, () => BIG.school(B, l), .32); };
+MODELS.library = (B, l) => { B.at(0, 0, 0, 0, () => BIG.library(B, l), .32); };

@@ -264,3 +264,33 @@
 - **Known Defects:** None blocking.
 - **Remaining Work:** Muse review/merge + `sw.js` `SHELL` entry (`./pillars/mythos/fort/js/school.js`) & `DEPLOY_STAMP.txt` / `CACHE` bump.
 - **Continuation Instructions:** Next building in lane is `CF-CIVIC-03` (`healer`, `2×2`, `carbon/fort-civic-healer`).
+
+### `CF-CIVIC-05` — `library` (`3×3`, Grades 1..5; `bookhouse.js`)
+- **Package Identifier:** `CF-CIVIC-05`
+- **Building ID and Upgrade Grade:** `library` — all grades `1..5` supported (`FOOT.library = [3, 3]`)
+- **Exact Status:** Ready for integration (PR open on `carbon/fort-civic-library`; pending Muse merge).
+- **Source File Paths:**
+  - `pillars/mythos/fort/js/bookhouse.js` (added `B.fine`-only LOD 0 craft: L3–L5 carved gilded book-crest plaque flush on the stone porch gable + twin glowing bronze terrace fire braziers with `B.flame` at `[±0.76, TY, 0.58]` clear of `WORK.library`; L3–L4 SE sundial/globe pedestal; L1–L2 timber book-crate beside front porch steps)
+  - `pillars/mythos/fort/js/models.js` (delegates `MODELS.library` -> scaled `BIG.library` at `0.32`)
+  - `tools/fort/check_delivery.py` (adds `"bookhouse"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-library.test.mjs` (new building regression test)
+- **Original Artwork References:** `pillars/mythos/fort/art/detail/library-lv1.svg`, `library-lv3.svg`, `library-lv5.svg` (all 512 SVGs untouched)
+- **Branch and Pull Request Links:** Branch `carbon/fort-civic-library` off `origin/main` (`50cc878`); PR opened immediately after push.
+- **Dependencies:** `build.js`, `big.js`, `models.js`. Zero changes to `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, or any detail SVGs.
+- **Triangle Counts (LOD 0 / 1 / 2 — zero LOD 1/2 growth):**
+  - L1: `5,683 / 479 / 80` | L2: `7,022 / 663 / 124` | L3: `8,131 / 651 / 104` | L4: `9,570 / 740 / 104` | L5: `13,878 / 1,088 / 180`
+- **Tests Actually Performed:**
+  - `node tools/registry/validate.mjs` — `REGISTRY_OK` (`40/40 complete`)
+  - `node tools/fort/bare.mjs 0.01` — zero `library` / `bookhouse` bare surfaces
+  - `node --check pillars/mythos/fort/js/bookhouse.js pillars/mythos/fort/js/models.js` & `python3 -m py_compile tools/fort/check_delivery.py` — passed
+  - `node --test proofs/unit/mythos-fort*.test.mjs proofs/unit/expedition-integrity.test.mjs proofs/unit/kin-resilience.test.mjs` — `1026/1026` passed, `0` failed, `0` skipped
+  - Confirmed `MODELS.library` matches `BIG.library`, `bare < 0.01`, `loose === 0`, `WORK.library` clearance `<3` hits, `insideOf` floors >= 1, strict monotonic LOD 0 triangle growth.
+- **Screenshots (real headless Chromium WebGL, `1440×900`, `.webp`, `0` errors):**
+  - `artifacts/screenshots/fort-civic/library/library-lineup.webp`
+  - `artifacts/screenshots/fort-civic/library/library-lv1.webp`, `library-lv3.webp`, `library-lv5.webp`
+  - `artifacts/screenshots/fort-civic/library/library-construction.webp` (48% active octagonal walls + porch rafters)
+  - `artifacts/screenshots/fort-civic/library/library-night.webp` (`Summer 10 pm` dark-sky night glow with terrace braziers)
+- **Known Defects:** None blocking.
+- **Remaining Work:** Muse review/merge + `DEPLOY_STAMP.txt` / `sw.js` `CACHE` bump.
+- **Continuation Instructions:** Next building in lane is `CF-CIVIC-06` (`apothecary`, `3×3`, `carbon/fort-civic-apothecary`).
+
