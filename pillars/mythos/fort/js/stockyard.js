@@ -1,12 +1,11 @@
 /* Inventory and local construction loads count individual units. Each rack
    reserves its own footprint. A count change cannot move its neighbours.
    The account keeps any excess, independently of the space in the picture. */
-import { provisionPlan, usable, capacity } from "./provisions.js";
 import { placeLots, rackPlan } from "./granary.js";
 import { MAT } from "./build.js";
 import { coreOf } from "./plan.js";
 import { KINDS, sortAt } from "./timber.js";
-import { effectiveBuilding } from "./inventory.js";
+import { effectiveBuilding, allocateStorage } from "./inventory.js";
 
 const outdoor=5;
 const racks = [
@@ -50,13 +49,15 @@ const measures = new Map([...racks,...apron].map(([g,,pitch,,rise,,,scale]) =>
   [g,{pitch,rise,scale,kit:yardModels["yard_"+g]?"yard_"+g:"p_"+g}]));
 export const gauge = g => measures.get(g);
 export function depots(R,town=R.w.town()) {
-  return town.filter(b=>b.type==="warehouse"&&b.foot&&usable(R,b));
+  return town.filter(b=>b.type==="warehouse"&&b.foot&&effectiveBuilding(R,b));
 }
-export function yardShares(have, houses, camp, weight=b=>b?.level||1) {
+export function yardShares(have, houses, camp, weight=b=>b?.level||1, allocated=null) {
   const list=houses.length?houses:camp?[null]:[];
   const total=list.reduce((n,b)=>n+weight(b),0);
   let prev=0;
-  return list.map(b=>{
+  const offsets={};
+  return list.map((b,i)=>{
+    const share=allocated?.[i];
     const end=prev+weight(b), f=b?.foot, k=f?.[5]&&coreOf(f[5]);
     const x=b?b.x-f[0]+(k?k.i+k.w/2:f[2]/2):camp[0];
     const z=b?b.y-f[1]+(k?k.j+k.d/2:f[3]/2):camp[1];
@@ -65,18 +66,20 @@ export function yardShares(have, houses, camp, weight=b=>b?.level||1) {
       const [g,,,,,cols,layers]=rack;
 
       const n=Math.max(0,Math.floor(have[g]||0));
-      const offset=Math.floor(n*prev/total), count=Math.floor(n*end/total)-offset;
+      const offset=share?(offsets[g]||0):Math.floor(n*prev/total);
+      const count=share?(share.goods[g]||0):Math.floor(n*end/total)-offset;
+      offsets[g]=offset+count;
       if(count)bays.push({g,count,total:n,shown:Math.min(count,cols*rack[3]*layers),offset,rack});
     }
-    const inside = {};
-    if(b) for(const [g,v] of Object.entries(have)) {
+    const inside = {...share?.shelter};
+    if(b) for(const [g,v] of Object.entries(share?.goods||have)) {
       if(outside.has(g)||!(v>=1)) continue;
       const n=Math.floor(v);
-      const amount=Math.floor(n*end/total)-Math.floor(n*prev/total);
-      if(amount)inside[g]=amount;
+      const amount=share?n:Math.floor(n*end/total)-Math.floor(n*prev/total);
+      if(amount)inside[g]=(inside[g]||0)+amount;
     }
     prev=end;
-    return {b,x,z,up:k?.up||0,yaw:(f?.[4]||0)*Math.PI/2,bays,inside};
+    return {b,x,z,up:k?.up||0,yaw:(f?.[4]||0)*Math.PI/2,bays,inside,share};
   });
 }
 export function placeRack(bay,covered,timber,emit) {
@@ -122,18 +125,17 @@ function openGround(camp,L){
 export function townStores(R,delta={},L) {
   const town=R.w.town(), houses=depots(R,town), held={...R.haul.kept()};
   for(const g in delta)held[g]=Math.max(0,(held[g]||0)+delta[g]);
-  const plan=provisionPlan(R,held,town);
+  const allocation=allocateStorage(R,{town,held,pack:false});
   const open=houses.length?null:L?openGround(R.w.camp,L):R.w.camp;
-  delete held.food;
-  if(houses.length)Object.assign(held,plan.base.stock);
-  else held.food=plan.base.count;
-  const yards=yardShares(held,houses,open,b=>b?capacity(usable(R,b),"wood"):1);
-  return {...plan,yards,warehouses:houses.length};
+  const shares=new Map(allocation.warehouses.map(s=>[s.id,s]));
+  const yards=houses.length ? yardShares(held,houses,null,undefined,houses.map(b=>shares.get(b.id)))
+    : yardShares(allocation.camp.goods,[],open);
+  return {...allocation.food,yards,warehouses:houses.length,allocation};
 }
 
 function paintGranary(sites,q,floor) {
-  const {S,L}=sites, {b}=q, f=b.foot, k=f[5]&&coreOf(f[5]);
-  if(!q.count||!Number.isFinite(b.x)||!Number.isFinite(b.y))return;
+  const {S,L}=sites, {b}=q, f=b.foot, k=f?.[5]&&coreOf(f[5]);
+  if(!b.foot||!q.count||!Number.isFinite(b.x)||!Number.isFinite(b.y))return;
   const x=b.x-f[0]+(k?k.i+k.w/2:f[2]/2),z=b.y-f[1]+(k?k.j+k.d/2:f[3]/2);
   const [u,v]=S.project(x,L.heightAt(x,z),z), margin=Math.max(200,2*S.cam.z);
   if(u < -margin||v < -margin||u>S.w+margin||v>S.h+margin)return;
@@ -145,9 +147,6 @@ function paintGranary(sites,q,floor) {
   S.laid.heap("g"+b.id,[x,z,ground,yaw,...yard.map(p=>p.kit)].join("/"),add=>{
     placeLots(yard,true,(kit,a,h,d)=>add(kit,x+c*a+s*d,ground+h,z-s*a+c*d,yaw,.42,1));
   });
-}
-function grainStored(R){
-  return R.w.town().some(b=>b.type==="granary"&&b.foot&&!!effectiveBuilding(R, b));
 }
 export function paintStock(sites,floor,delta={}) {
   const {R,S,L}=sites;

@@ -330,6 +330,24 @@ body:is([data-show],[data-stroll],[data-plan]) #way{visibility:hidden!important}
 .bin-row span{overflow-wrap:anywhere}
 .bin-row span:first-letter{text-transform:uppercase}
 
+.seg.bay-map button{min-width:0;min-height:44px;padding:5px 3px;font-size:13px}
+.seg.bay-map button:nth-child(2){box-shadow:inset 0 -3px #b85d46}
+.seg.bay-map button:nth-child(3){box-shadow:inset 0 -3px #449888}
+.seg.bay-map button:nth-child(4){box-shadow:inset 0 -3px #6187be}
+.bay-switch{display:flex;gap:5px;margin:.2rem 0 .9rem;padding:3px;background:#100e0b75;border-radius:12px}
+.bay-switch button{flex:1;min-height:44px;border:0;background:transparent;color:inherit;border-radius:9px;font-weight:600}
+.bay-switch [aria-pressed=true]{background:#efbd69;color:#2a1a0c}
+.bay-cap{display:grid;grid-template-columns:minmax(58px,auto) minmax(38px,1fr) auto;gap:9px;align-items:center;font-size:14px;margin-bottom:8px}
+.bay-cap b{font-variant-numeric:tabular-nums;font-size:13px;color:#f5cf94}
+.bay-cap meter{appearance:none;width:100%;height:7px;border:none;background:#ffffff19;border-radius:5px}
+.bay-cap meter::-webkit-meter-bar{border:0;border-radius:5px;background:#ffffff0d}
+.bay-cap meter::-webkit-meter-optimum-value{background:#deb16c;border-radius:5px}
+.bay-cap meter::-moz-meter-bar{background:#deb16c;border-radius:5px}
+.bay-caption{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.bay-caption button{min-height:44px;padding:0 14px;font-size:14px}
+#sheet[data-k=stock-bays] .bin-row{min-height:44px}
+#sheet[data-k=stock-bays] .bin-row canvas{flex:none}
+
 /* The paid bill follows the pieces from the store to the building. */
 .site-tally{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
 .site-tally :is(th,td){font-weight:500;padding:3px 2px;text-align:right;border-bottom:1px solid #cda46722}

@@ -378,3 +378,7 @@ Local preview only. From the Athenaeum room, the third object opens the question
 ### 16 December 2026 · Astra · Theatre and fictional sky
 
 Preview only. Gallery → Story sky in Mythos and revised Theatre masks use the same shared compositor. No held application is enabled by this change.
+
+## Fort 158 candidate · 29 December
+
+[Warehouse inspection and two-load cargo verification](docs/agents/handoffs/astra-warehouse.md) passed locally on 116c8c9 plus the branch changes. Integration and live checks are pending.

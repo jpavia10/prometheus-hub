@@ -3,7 +3,7 @@ import { stoneBed } from "./grist.js";
    floor he looks at, and the rooms are really there: thick walls, floors, hearths, beds, tables, and whoever is at home. The walls are the building's own: every wing that is drawn says where it stands (big.js and
    models.js, B.rooms), and a home of his own shape is read from its plan (plan.js). What stands in a room follows from what the building is, and is the same every time. */
 import { granaryFit } from "./granary.js";
-import { storeRack, cupboard } from "./stores.js";
+import { storeRack, cupboard, receivingLane } from "./stores.js";
 import { MAT as M, Mesh, tone } from "./build.js"; import { readPlan, cellsOf, doorIn, D4 } from "./plan.js"; import { DYES } from "./cloth.js"; import { CHAMBERS, FLOORS } from "./magery.js";
 const PI = Math.PI, HP = PI / 2, WOOD = "#8a6442", DARKW = "#5b412b", PALE = "#a98455", STONE = "#b3a895", IRON = "#4c4744", h1 = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); }, clamp = (v, a, b) => v < a ? a : v > b ? b : v, fr = (v) => v - Math.floor(v);
 export const HEAD = .215, STOREY = { big: .34, home: .33 }, BASE = { big: .08, home: .05 }; /* how much of the walls is left standing above the floor he looks at, and how high floors are */
@@ -91,7 +91,8 @@ function storeRoom(r){
   // stairs, never across the centre aisle or the .28-wide receiving door.
   const x=(r.x0+r.x1)/2;
   for (const side of [-1,1])
-    r.put("storeRack",x+side*.316,r.z0+.684,-side*HP);
+    r.put("storeRack",x+side*.316,r.z0+.684,-side*HP,undefined,r.bay);
+  r.B.at(x,r.y,r.z0+.60,0,()=>receivingLane(r.B,r.bay,r.grade,r.f));
   if(r.f)r.put("well",x,r.z0+(r.f%2?.072:.213),0);
   if(r.f+1<r.floors)r.put("stairs",x,r.z0+(r.f%2?.213:.072),0);
   if(!r.f)r.put("desk",x-.073,r.z0+.235,0);

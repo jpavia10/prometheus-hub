@@ -190,8 +190,18 @@ test("binding caps prevent overflow from gain, goals, market sales, and offline 
   assert.match(r.trade("stone", -1), /gold store is full/);
   assert.equal(r.res.gold, r.cap.gold);
   r.res.gold = r.cap.gold - 1;
-  assert.equal(r.trade("stone", -1), "");
-  assert.equal(r.res.gold, r.cap.gold, "market sell caps at gold capacity");
+  const price = r.prices("stone"), stock = r.res.stone;
+  assert.match(r.trade("stone", -1), /Make room/);
+  assert.equal(r.res.stone, stock);
+  assert.equal(r.res.gold, r.cap.gold-1);
+  r.res.gold = r.cap.gold-price.sell;
+  assert.equal(r.trade("stone",-1), "");
+  assert.equal(r.res.stone, stock-price.n);
+  assert.equal(r.res.gold, r.cap.gold);
+  r.res.stone += 1;
+  assert.match(r.trade("stone",1), /Make room/);
+  assert.equal(r.res.gold, r.cap.gold);
+  assert.equal(r.res.stone, stock-price.n+1);
 
   // Save/restore preserves over-cap legacy stock without silent deletion
   const saved = JSON.parse(JSON.stringify(r.save(1e12)));
@@ -308,4 +318,106 @@ test("allocateStorage partitions goods and food varieties deterministically acro
   assert.equal(totalHoney, 80);
   assert.equal(alloc.granaries[0].containers.wheat.container, "bin");
   assert.equal(alloc.granaries[0].containers.honey.container, "barrel");
+});
+
+test("looking at mismatched or fractional stores is read-only, including the mixed reservation", () => {
+  const w = B("warehouse",2505,2500), g = B("granary",2512,2500);
+  const r = new Realm(world([w,g]));
+  new Haul(r);
+  r.census();
+  r.res.food = 48.9;
+  r.larder = {wheat:29,rye:18,oats:12};
+  r.works.awaiting = {need:{food:6},got:{}};
+  const snapshot = () => JSON.stringify([r.res,r.larder,r.haul.kept(),r.works]);
+  const before = snapshot();
+  r.pantry = () => assert.fail("reading a shelf must not adjust the larder");
+  const loc = r.storage();
+  assert.equal(loc.food.count,54);
+  assert.equal(loc.granaries[0].larder.reserved,6);
+  assert.equal(sum(loc.granaries[0].larder),54);
+  assert.equal(r.audit().reserved.food,6);
+  assert.deepEqual(r.storage(),loc);
+  assert.equal(snapshot(),before);
+});
+
+test("partial collection and a full granary preserve the exact remaining crop varieties", () => {
+  const r = new Realm(world([]));
+  const h = new Haul(r);
+  r.census();
+  r.res.food = r.cap.food-21;
+  r.larder = {bread:r.res.food};
+  const kept = r.res.food;
+  const crops = {wheat:19,rye:11,oats:10};
+  assert.equal(h.receive({food:40},crops,null,2503,2500).food,21);
+  assert.deepEqual(r.larder,{bread:kept,wheat:19,rye:2});
+  assert.deepEqual(h.heaps[0].kinds,{rye:9,oats:10});
+  assert.equal(r.audit().total.food,kept+40);
+  h.settle();
+  assert.equal(r.res.food,r.cap.food);
+  assert.equal(h.heaps[0].goods.food,19);
+  r.res.food -= 19;
+  r.larder.bread -= 19;
+  h.settle();
+  assert.deepEqual(r.larder,{bread:kept-19,wheat:19,rye:11,oats:10});
+  assert.equal(h.heaps.length,0);
+});
+
+test("multiple producers cannot overbook a last fraction of space, including cargo on its way back", () => {
+  const r = new Realm(world([]));
+  const h = new Haul(r);
+  r.census();
+  r.res.stone = r.cap.stone-4.25;
+  h.hands.push({st:"back",load:{stone:3}});
+  h.heap(2504,2500,{stone:1});
+  r.yards = new Map([1,2,3,4].map(id=>[id,{b:{id,type:"quarry"},make:{stone:5},goods:{}}]));
+  r.made.stone = r.rate.stone = 20;
+  r.gain(1);
+  assert.equal(pendingInflow(r,"stone"),4.25);
+  assert.equal(r.audit().production.stone,.25);
+  r.gain(1);
+  assert.equal(r.audit().total.stone,r.cap.stone);
+});
+
+test("the last warehouse slot cannot be allocated once to each kind of wood", () => {
+  const a=B("warehouse",2504,2500), b=B("warehouse",2512,2500);
+  const r = new Realm(world([a,b]));
+  new Haul(r);
+  r.census();
+  const limit = buildingCapacity(a).res.wood;
+  r.res.logs = 1;
+  r.res.beams = 1;
+  r.res.planks = 2*limit-2;
+  const locations = r.storage();
+  for(const s of locations.warehouses)
+    assert.equal(WOOD.reduce((n,g)=>n+(s.goods[g]||0),0),limit);
+  for(const g of WOOD)
+    assert.equal(locations.warehouses.reduce((n,s)=>n+(s.goods[g]||0),0),r.res[g]);
+});
+
+test("live store manifests track the reserved, collected and returning parts of an order once", async()=>{
+  const {warehouseManifest,snapshotEconomy}=await import("../../pillars/mythos/fort/js/inventory.js");
+  const w=B("warehouse",2503,2500), r=new Realm(world([w])),h=new Haul(r);
+  r.census();
+  r.res.stone=400;
+  r.res.cloth=15;
+  r.works.order={need:{stone:35},got:{},t:0,T:60};
+  const wagon={id:18,cart:true,w:"order",st:"load",load:{stone:35},from:[2503,2500,w.id]};
+  h.hands.push(wagon);
+  const at=()=>warehouseManifest(r).byId.get(w.id);
+  const before=snapshotEconomy(r);
+  assert.equal(before.buckets.reserved.stone,35);
+  assert.equal(at().reserved.stone,35);
+  assert.deepEqual(at().outgoing,[]);
+  const cloth=Object.values(at().bays).flat().find(g=>g.commodity==="cloth");
+  assert.equal(cloth.totalContainers,2);
+  assert.equal(cloth.partialUnits,3);
+  wagon.st="carry";
+  assert.equal(at().outgoing[0].quantity,35);
+  assert.equal(at().reserved.stone,undefined);
+  assert.deepEqual(snapshotEconomy(r).total,before.total);
+  delete r.works.order;
+  Object.assign(wagon,{w:null,st:"back",store:w.id});
+  assert.equal(at().incoming[0].quantity,35);
+  assert.equal(at().outgoing.length,0);
+  assert.deepEqual(snapshotEconomy(r).total,before.total);
 });

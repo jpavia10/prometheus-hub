@@ -254,7 +254,27 @@ export class Realm {
     const y=this.yards.get(quarryKey(q.b));
     return !y || Object.values(y.goods).reduce((a,n)=>a+n,0)>=PILE ? "Waiting for pickup" : "";
   }
-  gain(mins) { const own = this.haul && !this.instant && this.yards && this.yards.size ? this.made : null; /* no tree is felled while he is away for timber that the stores couldn't hold */ let room = this.asleep && this.cap ? Math.max(0, this.cap.wood - this.res.wood) : Infinity; if (own) for (const y of this.yards.values()) for (const r in y.make) { /* timber is what the oxen have brought (fellers.js), unless nobody was looking */ if (this.fellers && !this.asleep && y.b.type === "lumber") continue; const g = r === "wood" ? "logs" : r; if (!this.pileFull(y) && (this.res[r] + pendingInflow(this, r) < this.cap[r] || r === "food" && this.asleep)) { /* fish, mutton and game come in while he is away too, and in a full granary they take the place of what there is most of */ const n = r === "wood" ? Math.min(room, y.make[r] * mins) : y.make[r] * mins; if (r === "wood") room -= n; y.goods[g] = (y.goods[g] || 0) + n; if(r==="stone" && y.faces && !this.asleep)quarryReceipt(y,n); if(y.b?.type==="mine" && !this.asleep)oreReceipt(y,g,n,this.t); } } const homeFed = this.homes && this.eaten > 0 ? this.homes.consume("food", this.eaten * mins).taken : 0; for (const r of RES) { const had = this.res[r], extra = r === "food" ? homeFed : 0, net = (this.rate[r] - (own ? own[r] || 0 : 0)) * mins + extra, cap = Math.max(this.cap[r], had + Math.min(0, net)); this.res[r] = clamp(had + net, 0, cap); } this.saw(mins); this.pantry(); const h = this.res.food <= 0 && this.rate.food < 0 && homeFed < this.eaten * mins * .99 && !(this.cellars && this.cellars.feed(-this.rate.food * mins)); if (h !== !!this.hungry) { this.hungry = h; this.census(); if (h) this.say("hungry"); } }
+  gain(mins) { const own = this.haul && !this.instant && this.yards && this.yards.size ? this.made : null;
+    // One inflow scan per resource, even if many faces are cutting stone.
+    // Reserve each receipt immediately so a large tick cannot overbook space.
+    if (own) {
+      const remaining = Object.create(null);
+      for (const y of this.yards.values()) for (const r in y.make) {
+        if (this.fellers && !this.asleep && y.b.type === "lumber") continue;
+        if (this.pileFull(y)) continue;
+        // Away from town, a hunter's fresh catch can replace existing food.
+        const room = remaining[r] ??= r === "food" && this.asleep ? Infinity
+          : Math.max(0, (this.cap[r] ?? Infinity) - (this.res[r] || 0) - pendingInflow(this,r));
+        const n = Math.min(room,y.make[r]*mins);
+        if (!(n>0)) continue;
+        remaining[r] -= n;
+        const g = r === "wood" ? "logs" : r;
+        y.goods[g] = (y.goods[g] || 0) + n;
+        if (r==="stone" && y.faces && !this.asleep) quarryReceipt(y,n);
+        if (y.b?.type==="mine" && !this.asleep) oreReceipt(y,g,n,this.t);
+      }
+    }
+    const homeFed = this.homes && this.eaten > 0 ? this.homes.consume("food", this.eaten * mins).taken : 0; for (const r of RES) { const had = this.res[r], extra = r === "food" ? homeFed : 0, net = (this.rate[r] - (own ? own[r] || 0 : 0)) * mins + extra, cap = Math.max(this.cap[r], had + Math.min(0, net)); this.res[r] = clamp(had + net, 0, cap); } this.saw(mins); this.pantry(); const h = this.res.food <= 0 && this.rate.food < 0 && homeFed < this.eaten * mins * .99 && !(this.cellars && this.cellars.feed(-this.rate.food * mins)); if (h !== !!this.hungry) { this.hungry = h; this.census(); if (h) this.say("hungry"); } }
   /* what the food in the stores is: so much wheat, so many beans, fish, apples. What nobody can say the kind of is bread. All of it is eaten alike */
   pantry() { const L = this.larder = this.larder || {}; let n = 0; for (const k in L) n += L[k]; const d = this.res.food - n; if (d > .001) L.bread = (L.bread || 0) + d; else if (d < -.001) { const q = n > 0 ? Math.max(0, this.res.food) / n : 0; for (const k in L) { L[k] *= q; if (L[k] < .05) delete L[k]; } } }
   /* food of one kind has been brought in */
@@ -285,7 +305,27 @@ export class Realm {
   /* the market's prices for one lot, for the best market he has */
   prices(r) { const l = this.fair || 0; return l && WORTH[r] ? deal(r, l) : null; }
   /* dir 1 buys a lot, -1 sells one. Returns what stood in the way, or nothing */
-  trade(r, dir) { const p = this.prices(r); if (!p) return "Build a market to trade."; this.deeds = (this.deeds || 0) + 1; if (dir > 0) { if (this.res.gold < p.buy) return `You need ${p.buy - Math.floor(this.res.gold)} more gold.`; if (this.res[r] >= this.cap[r]) return `Your ${r} store is full.`; this.res.gold -= p.buy; this.res[r] = Math.min(Math.max(this.cap[r], this.res[r]), this.res[r] + p.n); } else { if (this.res[r] < p.n) return `You have less than ${p.n} ${r}.`; if (this.res.gold >= this.cap.gold) return "Your gold store is full."; this.res[r] -= p.n; this.res.gold = Math.min(this.cap.gold, this.res.gold + p.sell); } this.say("traded"); return ""; }
+  trade(r, dir) {
+    const p = this.prices(r);
+    if (!p) return "Build a market to trade.";
+    // The button quotes one lot. Both sides must fit before either is debited.
+    if (dir > 0) {
+      if (this.res.gold < p.buy) return `You need ${p.buy - Math.floor(this.res.gold)} more gold.`;
+      if (this.res[r] >= this.cap[r]) return `Your ${r} store is full.`;
+      if (this.res[r] + p.n > this.cap[r]) return `Make room for ${p.n} ${r} before buying this lot.`;
+      this.res.gold -= p.buy;
+      this.res[r] += p.n;
+    } else {
+      if (this.res[r] < p.n) return `You have less than ${p.n} ${r}.`;
+      if (this.res.gold >= this.cap.gold) return "Your gold store is full.";
+      if (this.res.gold + p.sell > this.cap.gold) return `Make room for ${p.sell} gold before selling this lot.`;
+      this.res[r] -= p.n;
+      this.res.gold += p.sell;
+    }
+    this.deeds = (this.deeds || 0) + 1;
+    this.say("traded");
+    return "";
+  }
   /* NEON-FIX-08: validate actual wall enclosure around town core and functional gate placement */
   wallDefense() {
     const T = this.w && this.w.town ? this.w.town() : [];

@@ -4,7 +4,7 @@ import { watchTimber } from "./woodwatch.js";
 import { timberOrigin } from "./milldrive.js";
 import { installInspection } from "./inspect.js";
 import { sequence } from "./raising.js";
-import { storeFor, stockList } from "./stores.js";
+import { storeFor, stockSheet } from "./stores.js";
 import { bookButton } from "./plates.js";
 import {floorsLabel, floorEditor} from "./floors.js";
 /* The Fort: opening, touch, building, and every panel. The world is in world.js, his saves in store.js, the picture in scene.js. */
@@ -390,9 +390,23 @@ let stroll = null, enteringWalk = false; async function walkHim() { if (film || 
 function lordCard() { choose(null); const H = C.R.hero, m = H.m, c = $("#card"), show = () => { const on = withHim; c.replaceChildren(el("div", { class: "r" }, detailArtNode(el, { entity: "lord_joseph", label: "Lord Joseph", manifest: getLoadedManifest(), fallbackNode: faces.bust(C.T, "lord") }), el("div", {}, el("h3", {}, "Lord Joseph"), el("p", { class: "doing" }, (H.doing || "Looking over his land") + ".")), closeX(() => { choose(null); })), el("div", { class: "meters" }, el("div", { class: "meter" + (m.hp < m.max * .5 ? " mid" : "") }, el("span", {}, "Strength"), el("i", {}, el("u", { style: `width:${Math.round(100 * m.hp / m.max)}%` })), el("b", {}, m.spent > 0 ? "Worn down" : m.hp >= m.max * .9 ? "Whole" : "Hurt"))), el("p", { class: "none" }, "Nothing can kill him. Left alone he goes about his day; send him somewhere and he stays a while, and he goes to meet raiders by himself."), el("div", { class: "acts" }, act(on ? "Stop following" : "Follow", () => { if (withHim) withHim = false; else toLord(Math.max(S.cam.z, 60)); show(); }, "go"), ...(C.R.court && C.R.court.on ? [act("Hear who has come", () => visit.court(), "go")] : []), act("Walk as him", walkHim, C.R.court && C.R.court.on ? "" : "go"), act("Send him", () => { choose(null); setMode("army"); C.pick([m.id]); toast("Tap where he should go."); }))); }; show(); c.hidden = false; wake(1500); }
 /* looking inside: the roof comes off, and a tap takes him from floor to floor */
 function lookIn(b) { if (mode === "army") setMode("look"); if (!C.peek.open(b)) { toast("There's nothing to see in there yet."); return; } choose(null); const [cx, cy, wide] = C.peek.frameOn(), z = clamp(b.type==="granary"?Math.min(innerWidth*.88,innerHeight*.98)/2:b.type==="warehouse"?Math.min(innerWidth*.93,1050)/(wide*1.2):Math.min(innerWidth * .84, 780) / (wide * 1.36), 60, 420), low = innerWidth < 760 ? innerHeight * .10 / z / S.sp : 0; goTo(cx - S.fwd[0] * low, cy - S.fwd[2] * low, z, 1.1); peekCard(); wake(4000); }
-function peekCard() { const o = C.peek.on, c = $("#card"), I = o.I, names = I.names || ["Ground floor", "Upstairs", "Top floor", "Attic"]; if (folk) folk.close(); c.replaceChildren(el("div", { class: "r" }, el("div", {}, el("h3", {}, TYPES[o.b.type].label), el("p", {}, I.say || (o.b.type==="granary"&&!C.R.free?"Each full container holds ten units.":o.b.type==="warehouse"?"Provisions, tools and dry wares. The three doors lead to separate bays.":"The roof is off. Tap anyone to see who it is."))), closeX(() => { C.peek.close(); c.hidden = true; wake(2500); })), I.floors > 1 ? el("div", { class: "seg", role: "group", "aria-label": "Floor" }, ...Array.from({ length: I.floors }, (_, i) => el("button", { type: "button", "aria-pressed": String(i === o.f), onclick: () => { C.peek.floor(i); peekCard(); wake(2500); } }, names[i] || `Floor ${i + 1}`))) : "", el("div", { class: "acts" }, ...(["warehouse","granary"].includes(o.b.type) && !C.R.free ? [act("Stock by bay",()=>{
+function focusStore(o,bay) {
+  const [x,,z,a]=o.at, k=o.k, local=bay<0?0:(bay-1)*.92*k;
+  const wide=bay<0?3.6:1.75, small=innerWidth<760;
+  const zoom=clamp(Math.min(innerWidth*.93,1050)/wide,60,420);
+  const lift=(o.I.base+o.I.storey*o.f+.095)*k;
+  const low=((small?innerHeight*.138:0)/zoom-lift*Math.sqrt(Math.max(0,1-S.sp*S.sp)))/S.sp;
+  o.bay=bay;
+  goTo(x+Math.cos(a)*local-Math.sin(a)*.25*k-S.fwd[0]*low,
+       z-Math.sin(a)*local-Math.cos(a)*.25*k-S.fwd[2]*low,zoom,.55);
+}
+function peekCard() { const o = C.peek.on, c = $("#card"), I = o.I, names = I.names || ["Ground floor", "Upstairs", "Top floor", "Attic"]; if (folk) folk.close(); c.replaceChildren(el("div", { class: "r" }, el("div", {}, el("h3", {}, TYPES[o.b.type].label), el("p", {}, I.say || (o.b.type==="granary"&&!C.R.free?"Each full container holds ten units.":o.b.type==="warehouse"?"Provisions, tools and dry wares. The three doors lead to separate bays.":"The roof is off. Tap anyone to see who it is."))), closeX(() => { C.peek.close(); c.hidden = true; wake(2500); })), I.floors > 1 ? el("div", { class: "seg", role: "group", "aria-label": "Floor" }, ...Array.from({ length: I.floors }, (_, i) => el("button", { type: "button", "aria-pressed": String(i === o.f), onclick: () => { C.peek.floor(i); if(o.b.type==="warehouse")focusStore(o,o.bay??-1); peekCard(); wake(2500); } }, names[i] || `Floor ${i + 1}`))) : "",
+    o.b.type==="warehouse"?el("div",{class:"seg bay-map",role:"group","aria-label":"Inspect bay"},
+      ...["All bays","Food","Tools","Wares"].map((title,i)=>el("button",{type:"button","aria-pressed":String((o.bay??-1)===i-1),
+        onclick:()=>{focusStore(o,i-1);peekCard();wake(2200);}},title))):"",
+    el("div", { class: "acts" }, ...(["warehouse","granary"].includes(o.b.type) && !C.R.free ? [act("Stock by bay",()=>{
     const q=storeFor(C.R,o.b);
-    if(q) sheet("stock-bays","Stock by bay",...stockList(el,q,C.inspectGood));
+    if(q) sheet("stock-bays","Stock by bay",...stockSheet(el,q,C.inspectGood,C.R));
     else toast("This store is not taking deliveries yet.");
   })] : []),bookButton(el,o.b.type,"inside"), act(I.back || "Put the roof back", () => { C.peek.close(); c.hidden = true; wake(2500); }, "go"))); c.hidden = false; }
 /* a wood: what stands, what has been felled, and what the mages could do about it (spells.js). The ring on the ground shows how far */

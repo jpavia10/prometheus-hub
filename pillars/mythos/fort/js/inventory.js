@@ -6,9 +6,10 @@
      | staged (delivered at build sites, unconsumed) | production (workplace goods + trays + active runs) | heaps (ground salvage).
    Over-capacity legacy saves are tracked explicitly in overflow and drain naturally without silent deletion. */
 
-import { ALL, WOOD, GOODS, WARES, WARE, sum } from "./goods.js";
+import { ALL, WOOD, GOODS, WARES, WARE } from "./goods.js";
 import { HOLDS, ROOM, RES, grown, bulk } from "./realm.js";
 import { ASFOOD } from "./trades.js";
+import { provisionPlan, divide, sumStock } from "./provisions.js";
 import { coreOf } from "./plan.js";
 
 export const CONTRACT_VERSION = "1.1.0";
@@ -249,7 +250,7 @@ export function effectiveBuilding(R, b) {
   /* A building marked to come down or move still stands and works until
      the crew actually gets to it (Astra census semantics, builders test).
      Every other unfinished job grants nothing. */
-  if ((wk.k === "down" || wk.k === "move") && !(wk.hands && !wk.eta)) return b;
+  if ((wk.k === "down" || wk.k === "move") && wk.t === 0 && (!wk.hands || wk.eta > 0)) return b;
   return null;
 }
 
@@ -274,8 +275,7 @@ export function buildingCapacity(b) {
 }
 
 /* Returns all active storage buildings of the requested type(s). */
-export function storageBuildings(R, types = null) {
-  const town = R && R.w && typeof R.w.town === "function" ? R.w.town() : [];
+export function storageBuildings(R, types = null, town = R?.w?.town?.() || []) {
   const allowed = types ? new Set(Array.isArray(types) ? types : [types]) : null;
   const out = [];
   for (const b0 of town) {
@@ -344,7 +344,7 @@ export function storeGoods(R, goods, opts = {}) {
       if (g === "food" && kind && R.shelve) R.shelve(kind, take);
       accepted[g] = take;
     }
-    if (rem > 0.001) {
+    if (rem > 0) {
       if (g === "food" && mode === "foodSwap" && kind && R.swap) {
         R.swap(kind, rem);
       } else if (mode === "heap" && R.haul && Number.isFinite(opts.x) && Number.isFinite(opts.y)) {
@@ -499,6 +499,7 @@ export function inventoryAudit(R) {
 
   return {
     contractVersion: CONTRACT_VERSION,
+    buckets: { stored, reserved, inTransit, staged, production, heaps },
     stored,
     reserved,
     inTransit,
@@ -535,162 +536,93 @@ function partitionInt(totalInt, weights) {
    camp base storage, and explicit overflow — guaranteeing exact integer conservation:
      sum(buildings[i].goods[g]) + camp.goods[g] + overflow[g] === Math.floor(kept[g])
    for every commodity g. Granaries also receive exact per-variety larder breakdowns and container counts. */
-export function allocateStorage(R) {
-  const kept = R && R.haul && typeof R.haul.kept === "function"
-    ? R.haul.kept()
-    : Object.fromEntries(ALL.map((g) => [g, (R && R.res && R.res[g]) || 0]));
-
-  const warehouses = storageBuildings(R, "warehouse");
-  const granaries = storageBuildings(R, "granary");
-  const vaults = storageBuildings(R, ["bank", "keep", "townhall", "market"]);
-  const campPos = (R && R.w && R.w.camp) || (R && typeof R.centre === "function" && R.centre()) || [0, 0];
-
-  const makeSlot = (entry) => {
-    const b = entry.live;
-    const f = b.foot;
-    const k = f && f[5] && coreOf(f[5]);
-    const x = f ? b.x - f[0] + (k ? k.i + k.w / 2 : f[2] / 2) : b.x;
-    const z = f ? b.y - f[1] + (k ? k.j + k.d / 2 : f[3] / 2) : b.y;
-    return {
-      id: b.id,
-      type: b.type,
-      level: entry.effective.level || 1,
-      x,
-      z,
-      up: (k && k.up) || 0,
-      yaw: ((f && f[4]) || 0) * Math.PI / 2,
-      capacity: entry.cap,
-      goods: {},
-      larder: {},
-      containers: {}
-    };
+export function allocateStorage(R, {town=R?.w?.town?.() || [], held, pack=true}={}) {
+  const kept=held || R?.haul?.kept?.() || {...R?.res};
+  const food=provisionPlan(R,kept,town);
+  const makeSlot=({live:b,effective,cap})=>{
+    const f=b.foot,k=f?.[5] && coreOf(f[5]);
+    return {id:b.id,type:b.type,level:effective.level||1,
+      x:f?b.x-f[0]+(k?k.i+k.w/2:f[2]/2):b.x,
+      z:f?b.y-f[1]+(k?k.j+k.d/2:f[3]/2):b.y,
+      up:k?.up||0,yaw:(f?.[4]||0)*Math.PI/2,capacity:cap,goods:{},larder:{},containers:{}};
   };
-
-  const warehouseSlots = warehouses.map(makeSlot);
-  const granarySlots = granaries.map(makeSlot);
-  const vaultSlots = vaults.map(makeSlot);
-  const camp = {
-    id: "camp",
-    type: "camp",
-    level: 1,
-    x: campPos[0],
-    z: campPos[1],
-    goods: {},
-    larder: {},
-    containers: {}
+  const buildings=storageBuildings(R,null,town);
+  const slots=buildings.map(makeSlot), index=new Map(slots.map(b=>[b.id,b]));
+  const warehouses=buildings.filter(e=>e.live.type==="warehouse").map(e=>index.get(e.live.id));
+  const granaries=food.granaries.map(q=>index.get(q.b.id));
+  const vaults=slots.filter(s=>s.capacity.res.gold>0);
+  const keeps=vaults.filter(s=>s.type==="keep");
+  const [x,z]=R?.w?.camp||[0,0];
+  const camp={id:"camp",type:"camp",level:1,x,z,goods:{},larder:{},containers:{}};
+  const overflow={};
+  const whole=n=>Number.isFinite(n)?Math.max(0,Math.floor(n)):0;
+  const place=(to,key,n)=>{if(n>0)to[key]=(to[key]||0)+n;};
+  // Capacity is shared among the timber types. Rounding each species
+  // independently can allocate several last beams to the same final slot.
+  const allocate=(key,kinds,targets,weight)=>{
+    const lots=Object.fromEntries(kinds.map(g=>[g,whole(kept[g])]));
+    const n=sumStock(lots);
+    if(!n)return;
+    const limit=Number.isFinite(R?.cap?.[key])?whole(R.cap[key]):n;
+    let left=Math.min(n,limit);
+    const sinks=[];
+    for(const group of targets){
+      if(!left||!group.length)continue;
+      const caps=group.map(weight);
+      const room=Math.min(left,caps.reduce((a,b)=>a+b,0));
+      const shares=partitionInt(room,caps);
+      group.forEach((s,i)=>{if(shares[i])sinks.push({count:shares[i],target:s.goods});});
+      left-=room;
+    }
+    sinks.push({count:left,target:camp.goods},{count:n-Math.min(n,limit),target:overflow});
+    divide(lots,sinks);
+    for(const q of sinks)for(const [g,v] of Object.entries(q.stock))place(q.target,g,v);
   };
-  const overflow = {};
-
-  const assignTo = (slots, g, qtyInt, capFn) => {
-    if (qtyInt <= 0) return;
-    if (!slots.length) {
-      camp.goods[g] = (camp.goods[g] || 0) + qtyInt;
-      return;
-    }
-    const caps = slots.map((s) => Math.max(0, capFn(s)));
-    const totalCap = caps.reduce((a, c) => a + c, 0);
-    const fits = totalCap > 0 ? Math.min(qtyInt, totalCap) : qtyInt;
-    const rem = qtyInt - fits;
-    const weights = totalCap > 0 ? caps : slots.map((s) => s.level || 1);
-    const shares = partitionInt(fits, weights);
-    for (let i = 0; i < slots.length; i++) {
-      if (shares[i] > 0) slots[i].goods[g] = (slots[i].goods[g] || 0) + shares[i];
-    }
-    if (rem > 0) {
-      // Remaining base-camp capacity absorbs before marking overflow
-      const r = resourceOf(g);
-      const totalRealmCap = R && R.cap && Number.isFinite(R.cap[r]) ? R.cap[r] : Infinity;
-      const baseAllowance = Math.max(0, Math.floor(totalRealmCap - totalCap));
-      const toCamp = Math.min(rem, baseAllowance);
-      const toOver = rem - toCamp;
-      if (toCamp > 0) camp.goods[g] = (camp.goods[g] || 0) + toCamp;
-      if (toOver > 0) overflow[g] = (overflow[g] || 0) + toOver;
-    }
+  allocate("wood",WOOD,[warehouses,keeps],s=>s.capacity.res.wood||0);
+  for(const g of ["stone","iron"])allocate(g,[g],[warehouses,keeps],s=>s.capacity.res[g]||0);
+  allocate("gold",["gold"],[vaults],s=>s.capacity.res.gold||0);
+  for(const g of WARES){
+    if(!(kept[g]>=1))continue;
+    const secure=commoditySpec(g).storageClass==="vault"&&vaults.length;
+    allocate(g,[g],secure?[vaults]:[warehouses],s=>secure?s.capacity.res.gold:s.capacity.wareCap*(g==="firewood"?4:1));
+  }
+  // A second, independent division of the varieties used to round some
+  // sites past their food quota. Read the same bounded lots as the renderer.
+  const provision=(s,q)=>{
+    place(s.goods,"food",q.count);
+    s.larder={...q.stock};
   };
-
-  // Allocate wood subtypes (logs, beams, planks) proportionally across warehouses using combined wood cap
-  const totalWoodInt = WOOD.reduce((a, w) => a + Math.max(0, Math.floor(kept[w] || 0)), 0);
-  if (totalWoodInt > 0) {
-    for (const w of WOOD) {
-      const q = Math.max(0, Math.floor(kept[w] || 0));
-      if (!q) continue;
-      assignTo(warehouseSlots, w, q, (s) => Math.ceil((s.capacity.res.wood || 0) * (q / totalWoodInt)));
+  food.granaries.forEach((q,i)=>provision(granaries[i],q));
+  provision(camp,food.base);
+  if(food.keep.count){
+    const counts=partitionInt(food.keep.count,keeps.map(k=>k.capacity.res.food));
+    const stores=counts.map(count=>({count}));
+    divide(food.keep.stock,stores);
+    stores.forEach((q,i)=>provision(keeps[i],q));
+  }
+  place(overflow,"food",food.excess.count);
+  // Camp provisions may be sheltered in completed warehouses, but do
+  // not increase the food cap. Their location is distinct from ownership.
+  const shelter=partitionInt(food.base.count,warehouses.map(s=>s.capacity.res.wood)).map(count=>({count}));
+  divide(food.base.stock,shelter);
+  warehouses.forEach((s,i)=>{s.shelter=shelter[i].stock;});
+  if(pack)for(const slot of [...warehouses,...granaries,...vaults,camp]){
+    for(const [g,qty] of Object.entries(slot.goods)){
+      if(g!=="food")slot.containers[g]=packIntoContainers(g,qty);
+    }
+    for(const [kind,qty] of Object.entries(slot.larder)){
+      slot.containers[kind]=packIntoContainers(kind,qty);
     }
   }
-
-  // Allocate stone & iron to warehouses
-  for (const g of ["stone", "iron"]) {
-    const q = Math.max(0, Math.floor(kept[g] || 0));
-    if (q > 0) assignTo(warehouseSlots, g, q, (s) => s.capacity.res[g] || 0);
-  }
-
-  // Allocate food to granaries (with exact larder variety partition)
-  const foodInt = Math.max(0, Math.floor(kept.food || 0));
-  if (foodInt > 0) {
-    assignTo(granarySlots, "food", foodInt, (s) => s.capacity.res.food || 0);
-    // Partition larder varieties proportionally across granaries + camp
-    if (R && R.pantry) R.pantry();
-    const larder = (R && R.larder) || {};
-    const foodHolders = [...granarySlots.filter((s) => (s.goods.food || 0) > 0), ...(camp.goods.food > 0 ? [camp] : [])];
-    const holderWeights = foodHolders.map((s) => s.goods.food || 0);
-    if (foodHolders.length) {
-      for (const [variety, vQty] of Object.entries(larder)) {
-        const vInt = Math.floor(vQty || 0);
-        if (vInt <= 0) continue;
-        const shares = partitionInt(vInt, holderWeights);
-        for (let i = 0; i < foodHolders.length; i++) {
-          if (shares[i] > 0) {
-            foodHolders[i].larder[variety] = shares[i];
-            foodHolders[i].containers[variety] = packIntoContainers(variety, shares[i]);
-          }
-        }
-      }
-    }
-  }
-
-  // Allocate gold to vaults
-  const goldInt = Math.max(0, Math.floor(kept.gold || 0));
-  if (goldInt > 0) {
-    assignTo(vaultSlots, "gold", goldInt, (s) => s.capacity.res.gold || 0);
-  }
-
-  // Allocate WARES to warehouses (or vaults for silver/jewels/rare vault goods)
-  for (const g of WARES) {
-    const q = Math.max(0, Math.floor(kept[g] || 0));
-    if (q <= 0) continue;
-    const spec = commoditySpec(g);
-    if (spec.storageClass === "vault" && vaultSlots.length) {
-      assignTo(vaultSlots, g, q, (s) => s.capacity.res.gold || 240);
-    } else {
-      assignTo(warehouseSlots, g, q, (s) => g === "firewood" ? (s.capacity.wareCap || 0) * 4 : (s.capacity.wareCap || 0));
-    }
-  }
-
-  // Attach container counts for all allocated goods on every building and camp
-  for (const slot of [...warehouseSlots, ...granarySlots, ...vaultSlots, camp]) {
-    for (const [g, qty] of Object.entries(slot.goods)) {
-      if (g === "food" && Object.keys(slot.larder).length) continue;
-      slot.containers[g] = packIntoContainers(g, qty);
-    }
-  }
-
-  return {
-    contractVersion: CONTRACT_VERSION,
-    warehouses: warehouseSlots,
-    granaries: granarySlots,
-    vaults: vaultSlots,
-    camp,
-    overflow,
-    kept
-  };
+  return {contractVersion:CONTRACT_VERSION,warehouses,granaries,vaults,camp,overflow,kept,
+    food,overflowLarder:food.excess.stock};
 }
 
 /* Deterministic per-warehouse/granary/vault manifest for Astra's physical interiors,
    shelving, crates, barrels, sacks, and material stacks (Contract v1.1.0).
    Exposes stored, reserved, incoming, outgoing, overflow, and bay-grouped containers
    without mutating Realm state. */
-export function warehouseManifest(R) {
-  const alloc = allocateStorage(R);
+export function warehouseManifest(R, alloc = allocateStorage(R, {pack:false})) {
   const audit = inventoryAudit(R);
   const allSlots = [...alloc.warehouses, ...alloc.granaries, ...alloc.vaults, alloc.camp];
   const byId = new Map();
@@ -731,7 +663,7 @@ export function warehouseManifest(R) {
   }
 
   // Attribute reserved goods (paid construction orders & workshop batches still awaiting pickup)
-  const reservedBucket = (audit && audit.buckets && audit.buckets.reserved) || {};
+  const reservedBucket = audit.reserved;
   for (const [g, qty] of Object.entries(reservedBucket)) {
     const qInt = Math.floor(qty || 0);
     if (qInt <= 0) continue;
@@ -750,8 +682,31 @@ export function warehouseManifest(R) {
     }
   }
 
-  // Attribute active incoming and outgoing deliveries from R.haul.jobs (if active)
-  const jobs = (R && R.haul && Array.isArray(R.haul.jobs)) ? R.haul.jobs : [];
+  // Active carriers retain the exact dispatch depot in from[2], or store
+  // for return trips. A cart at the loading board is still reserved.
+  // Never infer a different depot from the carrier's current position.
+  const hands = R.haul?.hands;
+  for (const h of hands || []) {
+    if (!h.load) continue;
+    const returning = h.st==="back" || h.st==="put";
+    if (!returning && h.st!=="carry" && h.st!=="drop") continue;
+    const id = returning ? h.store : h.from?.[2];
+    const rec = byId.get(id === "" ? "camp" : id);
+    if (!rec) continue; // a non-store endpoint, e.g. moving a building
+    const cargo = (load, endpoint) => {
+      for (const [commodity, quantity] of Object.entries(load)) {
+        if (!(quantity > 0)) continue;
+        const item = {commodity,quantity,carrier:h.cart ? "cart" : "porter",carrierId:h.id};
+        if (returning) rec.incoming.push({...item,from:h.harvestFrom || h.heap || "yard"});
+        else rec.outgoing.push({...item,to:endpoint});
+      }
+    };
+    if (!returning && h.drops?.length) {
+      for (const d of h.drops) cargo(d.load,d.id);
+    } else cargo(h.load,h.w);
+  }
+  // Older callers may supply jobs instead of the live hands array.
+  const jobs = !hands && Array.isArray(R.haul?.jobs) ? R.haul.jobs : [];
   for (const j of jobs) {
     if (!j || !j.g || !(j.n > 0)) continue;
     const g = j.g;
@@ -805,8 +760,8 @@ export function warehouseManifest(R) {
         bay,
         unitsPerContainer: packed.unitsPer,
         fullContainers: packed.full,
-        partialUnits: packed.partial,
-        totalContainers: packed.total,
+        partialUnits: packed.remainder,
+        totalContainers: packed.totalContainers,
         capacityCost: spec.capacityCost ?? 1,
         capacityUsed: Math.round(qty * (spec.capacityCost ?? 1) * 100) / 100
       });

@@ -1,4 +1,4 @@
-# Mythos Fort — Shared Physical Inventory Contract (v1.0.0)
+# Mythos Fort — Shared Physical Inventory Contract (v1.1.0)
 
 **Owner (Authoritative Accounting):** Neon  
 **Primary Consumer (Physical Representation, Architecture & Logistics Visualization):** Astra  
@@ -45,7 +45,7 @@ total[g] === stored[g] + reserved[g] + inTransit[g] + staged[g] + production[g] 
 
 - Completed building (no entry in `R.works[b.id]`): **active** at current `b.level`.
 - Upgrading building (`R.works[b.id].k === "grow"`): **active at previous state `wk.was`** until the upgrade finishes.
-- Any other unfinished job (`"up"`, `"down"`, `"move"`, `"lay"`, `"pull"`): **inactive** (grants zero capacity, zero beds, zero carts, zero production, zero physical storage).
+- New construction and work in progress grant no additional storage. A standing store remains in use while a removal crew travels to it.
 
 `buildingCapacity(b)` returns `{ res, wareCap }` matching `HOLDS[b.type] * ROOM(level) * grown(bulk(b))` and `240 * ROOM(level)` for warehouse wares (`4x` for `firewood`).
 
@@ -110,3 +110,13 @@ Added in `pillars/mythos/fort/js/inventory.js` (`CONTRACT_VERSION = "1.1.0"`):
   - Exposes active `incoming` and `outgoing` transit jobs from `R.haul.jobs`, paid `reserved` goods awaiting pickup, and explicit `overflow` without silently deleting resources.
 - **Conservation Verification (`snapshotEconomy(R)` / `verifyConservation(before, after, expectedDelta)`)**:
   - Verifies zero unauthorized creation or disappearance across construction (`pay`), upgrades (`grow`), demolition (`salvage`/`refund`), and `save()`/`restore()` while preserving `logs`/`beams`/`planks`, `larder` varieties, and `WARES` identities.
+
+### Physical display and transfer rules · Fort 158
+
+Use the same integer allocation for the town view, the open building and the stock sheet. Projecting stock must never call `pantry()` or alter an order. The UI shows the whole units placed on racks separately from the loose part of the food total. Shelf parcels use `parcelFor` (usually 10 units, 30 for iron, 100 for coins). The bulk packaging estimates in `packIntoContainers` describe larger transport containers, such as a 60-unit grain bin. They never create inventory.
+
+A warehouse can shelter the base food ration. The camp account already owns that ration. Summing the shelter entry with camp stock would count that ration twice. A keep can hold food as well as construction materials. The timber types share one quota. Orders for goods still in a store appear in its total until a cart or porter collects them. The building share is proportional to capacity, while the carrier's actual route determines the dispatch and receiving location. A paid order has no specific depot until assigned.
+
+In the running game dispatch comes from `haul.hands`, including multi-stop `drops`. The optional `jobs` format remains available for older adapters. A carrier in the load phase still has a reservation. Outbound cargo starts at departure, and returning cargo remains in transit until it reaches the store. The six audit buckets are also available under `snapshotEconomy(R).buckets`. Above-capacity amounts describe existing goods. Never add them again.
+
+A move or removal scheduled with zero elapsed work preserves the old building while the crew is still on its way. A crew already at work disables it. An incomplete legacy job with no clock grants no additional capacity. Accepted and rejected parts of mixed freight keep separate crop labels. A full store can leave a labeled heap for later collection. A market lot requires enough room on both sides before payment.
