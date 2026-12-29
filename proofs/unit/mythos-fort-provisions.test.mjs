@@ -139,3 +139,51 @@ test("all containers can be instanced. Unusual extensions retain their off-rack 
  const shown=[...big.yard,...big.rows.flat()].reduce((n,p)=>n+p.n,0);
  assert.equal(shown+big.reserve.wheat,1e8);
 });
+
+import {Realm} from '../../pillars/mythos/fort/js/realm.js';
+import {Trades} from '../../pillars/mythos/fort/js/trades.js';
+import {Fields} from '../../pillars/mythos/fort/js/fields.js';
+
+test("live town steps move grain through the mill, the warehouse and the bakery, then back into the granary",()=>{
+ const X=2500,Y=2500;
+ const block=(type,dx,dy)=>({...site(type+dx+"_"+dy,1,type),x:X+dx,y:Y+dy,owner:"joseph",rotation:0});
+ const g=block("granary",-6,5), w=block("warehouse",-6,0);
+ const mill=block("windmill",0,0), baker=block("bakery",4,0);
+ const buildings=[w,g,mill,baker,...[0,1,2].map(j=>block("house",-14,2*j-18)),
+   ...Array.from({length:12},(_,j)=>block("farm",6+j%4,3+Math.floor(j/4)))];
+ const blank=()=>0, world={
+   plot:{x0:2125,y0:2125,center:[X,Y]},town:()=>buildings,get:()=>[],stack:()=>[],
+   name:(x,y)=>buildings.find(b=>{
+     const [i,j,a,d]=b.foot||[0,0,1,1];
+     return x>=b.x-i&&x<b.x-i+a&&y>=b.y-j&&y<b.y-j+d;
+   })?.type||0,
+   loft:blank,steps:blank,h:blank,top:blank,foot:blank,climb:blank,wet:blank,steep:blank
+ };
+ const R=new Realm(world,null);
+ new Haul(R);new Trades(R);new Fields(R,null);
+ R.peace=true;R.census();R.res.food=365;R.larder={wheat:240,bread:125};
+ const seen=new Set();
+ for(let t=0;t<2500;t++){
+   R.step(.1); R.events.length=0;
+   if(!(t%5)){
+     const p=townStores(R), stock=p.granaries[0].stock;
+     assert.equal(sumStock(stock),Math.floor(R.haul.kept().food));
+     if(stock.wheat<210)seen.add("withdrawal");
+     if(R.yards.get(mill.id)?.run?.out.flour===20)seen.add("grinding");
+     if(p.yards[0].inside.flour>0)seen.add("flour");
+     if(R.yards.get(baker.id)?.run?.out.food===17)seen.add("baking");
+     if(stock.bread>140)seen.add("bread");
+     if(stock.beans>0)seen.add("harvest");
+   }
+ }
+ assert.deepEqual([...seen].sort(),["baking","bread","flour","grinding","harvest","withdrawal"]);
+ // Pausing a view and reopening a save never create a second inventory.
+ const saved=R.save(1234), count=storeFor(R,g).count;
+ for(let i=0;i<6;i++)assert.equal(storeFor(R,g).count,count);
+ assert.deepEqual(R.save(1234),saved);
+ const copy=new Realm(world,JSON.parse(JSON.stringify(saved)));
+ new Haul(copy);copy.census();
+ const after=townStores(copy);
+ assert.equal(after.count,Math.floor(copy.haul.kept().food));
+ assert.equal(after.count,after.granaries[0].count+after.base.count+after.excess.count);
+});
