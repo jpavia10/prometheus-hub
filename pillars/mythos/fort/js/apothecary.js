@@ -47,6 +47,42 @@ export const PHYSICK = {
     /* the fifth: the great still on its furnace; a pergola; the basin */ if (l > 4) { const [sx, sz] = STILL; B.box(sx, .02, sz, .32, .165, .27, { m: M.BRICK, c: "#a4523a", skip: "b" }); B.box(sx, .185, sz, .345, .024, .295, { m: M.FLAG, c: "#b0a797", ao: 1, bottom: 1 }); if (B.lod === 2) { B.box(sx, .06, sz + .137, .11, .07, .01, { m: M.GLOW, c: "#ff7a26" }); B.lathe(sx, sz, [[.12, .21], [.12, .32], [.06, .40], [.02, .50]], 14, { m: M.CLOTH, c: COPPER }); } else { B.at(sx, 0, sz, 0, () => { mouth(B, .150, .110, .13, .150, .030, { m: M.BRICK, c: "#b3603f" }, { y: .035, back: .137 }); B.blob(0, .045, .142, .040, { m: M.GLOW, c: "#ff7a26", sq: .6, half: 1, seed: 2, tiny: 1 }); }); still(B, sx, .200, sz, 1.22, .10); /* what comes over is caught in a tall jar */ B.lathe(sx + .285, sz - .028, [[.045, .025], [.062, .10], [.058, .20], [.034, .255], [.040, .275], [.030, .272]], 10, { m: M.CLOTH, c: COPPER, ao: [.7, 1, 1, 1, 1, .6] }); B.fine(() => B.lathe(sx + .285, sz - .028, [[.0635, .115], [.0625, .130]], 10, { m: M.METAL, c: "#b98f3a", ao: 1 })); } B.flame(sx, .09, sz + .15, .40); B.light(sx, .14, sz + .28, 2.2, .85, 2); B.smoke(sx + .28, .34, sz - .03, .7);
       B.at(-.38, .02, .46, 0, () => { const S = { m: M.MARBLE, c: "#d8cfbc" }, q = B.lod ? 9 : 16; B.lathe(0, 0, [[.215, 0], [.215, .022], [.185, .024]], 8, { m: M.FLAG, c: "#b0a797", ao: 1 }); B.lathe(0, 0, [[.165, .022], [.175, .085], [.185, .105], [.160, .105], [.150, .060]], q, { ...S, ao: [.7, 1, 1, .9, .6] }); B.disc(0, .088, 0, .154, 14, { m: M.WATER, c: "#6f9fb0" }); B.lathe(0, 0, [[.034, .080], [.022, .12], [.026, .185]], 9, S); B.lathe(0, 0, [[.026, .180], [.078, .205], [.082, .218], [.066, .216]], q, S); B.disc(0, .212, 0, .068, 11, { m: M.WATER, c: "#7faab8" }); B.lathe(0, 0, [[.012, .21], [.018, .250], [0, .272]], 7, S); B.fine(() => { for (let i = 0; i < 6; i++) { const a = i / 6 * TAU, P = [[.079, .213], [.098, .190], [.108, .150], [.112, .092]]; for (let j = 0; j < 3; j++) B.bar([sin(a) * P[j][0], P[j][1], cos(a) * P[j][0]], [sin(a) * P[j + 1][0], P[j + 1][1], cos(a) * P[j + 1][0]], .0055, { m: M.CLOTH, c: "#c3d6da" }); } }); }); }
     B.light(-.3, .35, -.3, 1.8, .4);
+    /* ---------- CF-CIVIC-06 plate-matched close-up architectural craft (LOD 0 only, zero LOD 1/2 cost) ---------- */
+    B.fine(() => {
+      const IRON_M = { m: M.METAL, c: IRON }, BRASS = { m: M.METAL, c: "#c99a3a" };
+      if (l >= 3) {
+        /* hanging gilded mortar-and-pestle guild sign on wrought-iron bracket (apothecary-lv3/5 plates) */
+        const sx = -.35, sy = l > 3 ? .66 : .39, sz = hz + hd / 2;
+        B.box(sx, sy, sz + .065, .016, .016, .155, { ...IRON_M, bottom: 1 });
+        B.bar([sx, sy - .055, sz - .002], [sx, sy + .004, sz + .115], .009, IRON_M);
+        B.box(sx, sy - .030, sz + .125, .009, .036, .009, { ...IRON_M, bottom: 1 });
+        B.lathe(sx, sz + .125, [[.018, sy - .078], [.032, sy - .040], [.026, sy - .038]], 6, BRASS);
+        B.bar([sx - .008, sy - .062, sz + .125], [sx + .020, sy - .020, sz + .125], .008, BRASS);
+        /* twin glowing brass wall sconces flanking the doorway (apothecary-lv5 plate) */
+        for (const q of [-1, 1]) {
+          const lx = -.346 + q * .135;
+          B.box(lx, .245, sz + .020, .012, .012, .048, { ...IRON_M, bottom: 1 });
+          B.box(lx, .232, sz + .038, .026, .034, .026, { m: M.GLOW, c: "#ffae48", bottom: 1 });
+          B.box(lx, .266, sz + .038, .034, .010, .034, { ...IRON_M, bottom: 1 });
+        }
+        if (l < 5) {
+          /* copper eave rain-gutter + downspout & front herb planter (L3-L4 headroom) */
+          B.box(hx, .405, sz + .046, hw - .04, .018, .026, { m: M.CLOTH, c: COPPER, bottom: 1 });
+          B.box(hx - hw / 2 + .02, .115, sz + .046, .020, .295, .020, { m: M.CLOTH, c: COPPER, bottom: 1 });
+          B.box(-.58, .020, sz + .065, .17, .062, .095, { m: M.PLANK, c: OAK, skip: "b" });
+          B.box(-.58, .078, sz + .065, .15, .012, .075, { m: M.SOIL, c: "#43321f", bottom: 1 });
+          for (let i = 0; i < 3; i++) HERB[["lavender", "marigold", "sage"][i]](B, -.625 + i * .045, .088, sz + .065, i + l);
+        }
+      } else {
+        /* wooden window-ledge potion shelf & timber downspout into rain barrel (apothecary-lv1 plate) */
+        const sz = hz + hd / 2;
+        B.box(-.80, .185, sz + .026, .24, .016, .058, { m: M.PLANK, c: OAK, bottom: 1 });
+        B.box(-.86, .200, sz + .028, .026, .042, .026, { m: M.GLOW, c: "#ffb054", bottom: 1 });
+        B.box(-.79, .200, sz + .028, .024, .034, .024, { m: M.CLOTH, c: "#5a9a7f", bottom: 1 });
+        B.box(-.73, .200, sz + .028, .022, .038, .022, { m: M.CLOTH, c: "#7d63a8", bottom: 1 });
+        B.bar([-1.14, .375, sz + .02], [-1.24, .145, -.42], .014, { m: M.PLANK, c: DARK });
+      }
+    });
   },
 };
 for (const n in PHYSICK) BIG[n] = PHYSICK[n];

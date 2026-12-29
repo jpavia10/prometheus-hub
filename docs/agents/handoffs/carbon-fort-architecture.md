@@ -264,3 +264,32 @@
 - **Known Defects:** None blocking.
 - **Remaining Work:** Muse review/merge + `sw.js` `SHELL` entry (`./pillars/mythos/fort/js/school.js`) & `DEPLOY_STAMP.txt` / `CACHE` bump.
 - **Continuation Instructions:** Next building in lane is `CF-CIVIC-03` (`healer`, `2×2`, `carbon/fort-civic-healer`).
+
+### `CF-CIVIC-06` — `apothecary` (`3×3`, Grades 1..5; `apothecary.js`)
+- **Package Identifier:** `CF-CIVIC-06`
+- **Building ID and Upgrade Grade:** `apothecary` — all grades `1..5` supported (`FOOT.apothecary = [3, 3]`)
+- **Exact Status:** Ready for integration (PR open on `carbon/fort-civic-apothecary`; pending Muse merge).
+- **Source File Paths:**
+  - `pillars/mythos/fort/js/apothecary.js` (added `B.fine`-only LOD 0 craft: L3–L5 wrought-iron scroll bracket + hanging gilded mortar-and-pestle guild sign above doorway + twin glowing brass doorway sconces; L3–L4 copper front-eave gutter/downspout + ground herb planter box; L1–L2 wooden window-ledge potion shelf + timber downspout to rain barrel)
+  - `tools/fort/check_delivery.py` (adds `"apothecary"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-apothecary.test.mjs` (new building regression test)
+- **Original Artwork References:** `pillars/mythos/fort/art/detail/apothecary-lv1.svg`, `apothecary-lv3.svg`, `apothecary-lv5.svg` (all 512 SVGs untouched)
+- **Branch and Pull Request Links:** Branch `carbon/fort-civic-apothecary` off `origin/main` (`50cc878`); PR opened immediately after push.
+- **Dependencies:** `build.js`, `big.js`, `models.js` (`MODELS.apothecary` already delegated). Zero changes to `models.js`, `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, or any detail SVGs.
+- **Triangle Counts (LOD 0 / 1 / 2 — zero LOD 1/2 growth):**
+  - L1: `5,172 / 1,904 / 194` | L2: `7,913 / 3,318 / 392` | L3: `9,050 / 3,788 / 438` | L4: `11,824 / 5,244 / 476` | L5: `13,925 / 6,343 / 810`
+- **Tests Actually Performed:**
+  - `node --test proofs/unit/mythos-fort-civic-apothecary.test.mjs proofs/unit/mythos-fort-workshops.test.mjs` — `10/10` passed (`>84%` voxel overlap, `<3` worker collisions, `PHYSICK, healing, PHYSIC, PHYSICGEAR` preserved, `loose === 0`, `bare < 0.01`, `insideOf` valid)
+  - `node tools/registry/validate.mjs` — `REGISTRY_OK` (`40/40 complete`)
+  - `node tools/fort/bare.mjs 0.01` — zero `apothecary` bare surfaces
+  - `node --check pillars/mythos/fort/js/apothecary.js` & `python3 -m py_compile tools/fort/check_delivery.py` — passed
+  - `node --test proofs/unit/mythos-fort*.test.mjs proofs/unit/expedition-integrity.test.mjs proofs/unit/kin-resilience.test.mjs` — `1026/1026` passed, `0` failed, `0` skipped
+- **Screenshots (real headless Chromium WebGL, `1440×900`, `.webp`, `0` errors):**
+  - `artifacts/screenshots/fort-civic/apothecary/apothecary-lineup.webp`
+  - `artifacts/screenshots/fort-civic/apothecary/apothecary-lv1.webp`, `apothecary-lv3.webp`, `apothecary-lv5.webp`
+  - `artifacts/screenshots/fort-civic/apothecary/apothecary-construction.webp` (48% active rafters + drying porch frame + low wall)
+  - `artifacts/screenshots/fort-civic/apothecary/apothecary-night.webp` (`Summer 10 pm` dark-sky night glow with sconces & alembic furnace)
+- **Known Defects:** None blocking.
+- **Remaining Work:** Muse review/merge + `DEPLOY_STAMP.txt` / `sw.js` `CACHE` bump.
+- **Continuation Instructions:** Next building in lane is `CF-CIVIC-07` (`scriptorium`, `3×3`, `carbon/fort-civic-scriptorium`).
+
