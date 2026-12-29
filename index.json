@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "carbon-fort-civic-theater-20261229-1559",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52558393023",
+   "before": {
+    "ref": "main",
+    "commit": "44f14ec5ee94ba2afab4fae24c91d14487a3bc2c"
+   },
+   "after": {
+    "ref": "carbon/fort-civic-theater",
+    "commit": "277100f600a0046df3208a605c8dd2247eae4432"
+   },
+   "taken": "2026-12-29T16:07:09Z"
+  },
+  {
    "label": "astra-fort-vineyard-press-20261229-1537",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52554375768",
