@@ -72,3 +72,97 @@ for(const [type,stock,out] of recipes){
       assert.equal(R.res[g],(stock[g]||0)+(g==="iron"?3:g==="charcoal"?2:0));
   });
 }
+
+import { heatOf } from "../../pillars/mythos/fort/js/ironwork.js";
+test("the lift, contact and rebound all come from one blow, even after a long pause",()=>{
+  const {R,y,b}=workshop("smithy",{iron:12});
+  const pose=q=>{y.run.t=y.run.T*(.13+.59*(4+q)/12);return heatOf(R,y)};
+  assert.equal(pose(.57).lift,1);
+  assert.equal(pose(.75).impact,-1);
+  const strike=pose(.761);
+  assert.ok(strike.lift<.001&&strike.impact>=0);
+  R.pauseProduction(b.id,true);
+  const held=heatOf(R,y);
+  assert.equal(held.lift,strike.lift);
+  assert.equal(held.impact,-1);
+  assert.equal(held.stage,"Production paused");
+  R.pauseProduction(b.id,false);
+  assert.deepEqual(heatOf(R,y),strike);
+  assert.ok(pose(.83).lift>.10);
+});
+test("clock sampling is bounded, repeatable and leaves reservations unchanged",()=>{
+  for(const [type,stock] of recipes){
+    const {R,y}=workshop(type,stock);
+    for(let i=-2;i<105;i++){
+      y.run.t=i/100*y.run.T;
+      const before=JSON.stringify([y.run,y.goods,y.tray]);
+      const p=heatOf(R,y);
+      assert.ok(p.progress>=0&&p.progress<=1);
+      assert.deepEqual(heatOf(R,y),p);
+      if(type==="forge"){
+        assert.equal(p.fuel,Object.keys(stock)[1]);
+        assert.ok(p.pump>=.09&&p.pump<=.281);
+        assert.equal(p.draw>0,p.progress>.78);
+      }
+      assert.equal(JSON.stringify([y.run,y.goods,y.tray]),before);
+    }
+  }
+});
+
+import { FURNACE_PARTS,drawBloomery } from "../../pillars/mythos/fort/js/bloomery.js";
+import { FURNACE } from "../../pillars/mythos/fort/js/ironwork.js";
+import { Mesh } from "../../pillars/mythos/fort/js/build.js";
+import { RIGS } from "../../pillars/mythos/fort/js/wardrobe.js";
+import { MODELS } from "../../pillars/mythos/fort/js/models.js";
+import { localRig,timberOrigin } from "../../pillars/mythos/fort/js/milldrive.js";
+import { watchLabel } from "../../pillars/mythos/fort/js/woodwatch.js";
+test("forge stages use real steel yield, fuel and physical inventory",()=>{
+  const {R,y,b}=workshop("forge",{ore:20,charcoal:5});
+  y.run.t=12;
+  const label=watchLabel(R,b);
+  assert.match(label[0],/Working the bellows/);
+  assert.match(label[1],/20 ore · 5 charcoal → 20 iron/);
+  const emission=()=>{
+    const parts=[],crew=[];
+    drawBloomery((...args)=>parts.push(args),y,heatOf(R,y),(...args)=>crew.push(args),true);
+    return {parts,crew};
+  };
+  const {parts,crew}=emission();
+  assert.equal(crew.length,1);
+  const lid=parts.find(([k])=>k==="millSpinLid");
+  assert.equal(lid[4],crew[0][4]);
+  assert.equal(lid[1],FURNACE.hinge);
+  assert.equal(parts.filter(([k])=>k==="millSpinFold").length,4);
+  assert.ok(!parts.some(([k])=>["ironBillet","fireCoal","redOre"].includes(k)));
+  R.pauseProduction(b.id,true); R.trades.step(5);
+  const frozen=emission().parts;
+  assert.deepEqual(frozen.filter(([k])=>k.startsWith("millSpin")),parts.filter(([k])=>k.startsWith("millSpin")));
+  assert.ok(!frozen.some(([k])=>k==="coalSpark"));
+  assert.match(watchLabel(R,b)[0],/Production paused/);
+  R.pauseProduction(b.id,false);R.trades.step(60);
+  assert.ok(emission().parts.some(([k])=>k==="ironBillet"));
+  assert.match(watchLabel(R,b)[1],/Pickup · 20 iron/);
+});
+test("forge meshes at every detail and grade have finite coordinates, registered in the worker kit",()=>{
+  for(let d=0;d<3;d++){
+    for(let l=1;l<=5;l++){
+      const m=new Mesh(d);MODELS.big_forge(m,l);
+      assert.ok(m.p.length && m.p.every(Number.isFinite));
+    }
+    for(const [name,build] of Object.entries(FURNACE_PARTS)){
+      assert.equal(RIGS[name],build);
+      const m=new Mesh(d);build(m);assert.ok(m.p.length&&m.p.every(Number.isFinite),name);
+    }
+  }
+});
+test("bellows pivot follows the true workshop floor through four quarter turns",()=>{
+  for(let side=0;side<4;side++){
+    const b={type:"forge",x:2,y:4,foot:footFor("forge",side)};
+    const o=timberOrigin(b,{heightAt:()=>3});
+    const out=[],rig=localRig({kit:k=>k,push:(...a)=>out.push(a)},o);
+    rig("millSpinLid",FURNACE.hinge,FURNACE.base,FURNACE.z,.23);
+    const [,A,B]=out[0];
+    assert.deepEqual([A[1],A[3],B[2]],[3+FURNACE.base,side*Math.PI/2,.23]);
+    assert.ok(Math.abs(Math.hypot(A[0]-3,A[2]-5)-Math.hypot(FURNACE.hinge,FURNACE.z))<1e-6);
+  }
+});

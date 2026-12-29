@@ -1,3 +1,6 @@
+import { FURNACE_PARTS, drawBloomery } from "./bloomery.js";
+import { heatOf } from "./ironwork.js";
+import { localRig, timberOrigin } from "./milldrive.js";
 /* The blacksmith (Joseph, 23 Dec 2026: "we definitely need a blacksmith, like a deep"): charcoal from the burner's clamp, ore smelted at the forge, and a smithy with a bench for every kind of work: tools, weapons,
    horseshoes, armor. Front to +z. What it is all for, and the master smith, are in kit.js; who makes what of what in trades.js. */
 import { MAT as M, tone } from "./build.js"; import { BIG, wing, barrel, crate, lamp, post, table, floor, logs } from "./big.js"; import { beast } from "./farmhands.js";
@@ -45,6 +48,7 @@ export const heap = (B, n, r, s, c) => { for (let i = 0; i < n; i++) { const a =
 export const hammer = (B, x, y, z, a) => B.at(x, y, z, a, () => { B.bar([0, .008, -.055], [0, .008, .045], .009, { m: M.PLANK, c: "#a07a4c" }); B.box(0, 0, .045, .036, .018, .020, { m: M.METAL, c: STEEL, ao: 1 }); });
 export const shoe = (B, x, y, z, a) => B.at(x, y, z, a, () => { const P = [[-.018, -.022], [-.024, .002], [-.014, .020], [.014, .020], [.024, .002], [.018, -.022]]; for (let i = 0; i < 5; i++) B.bar([P[i][0], .006, P[i][1]], [P[i + 1][0], .006, P[i + 1][1]], .010, { m: M.METAL, c: STEEL }); });
 export const SMITHY = {
+  ...FURNACE_PARTS,
   p_ore: (B) => heap(B, 5, .026, .016, ORE), s_ore: (B) => heap(B, 26, .082, .022, ORE), p_charcoal: (B) => heap(B, 5, .026, .015, COAL), s_charcoal: (B) => heap(B, 28, .084, .021, COAL),
   p_tools: (B) => { hammer(B, -.016, 0, 0, .1); hammer(B, .018, 0, .004, -.12); }, s_tools: (B) => { B.box(0, 0, 0, .15, .035, .11, { m: M.PLANK, c: WOOD, ao: 1 }); for (let i = 0; i < 9; i++) hammer(B, (i % 3 - 1) * .044, .036 + (i / 3 | 0) * .018, 0, (i % 2 ? 0 : PI) + .1 * (i % 3 - 1)); },
   p_arms: (B) => { for (const s of [-1, 1]) sword(B, [s * .014, .010, -.075], [s * .014, .010, .085]); }, s_arms: (B) => { B.box(0, 0, 0, .15, .030, .05, { m: M.PLANK, c: DARKW, ao: 1 }); for (let i = 0; i < 7; i++) sword(B, [-.060 + i * .020, .16, .004], [-.060 + i * .020, .012, .010]); shield(B, 0, .075, .034, .046, "#7a2f2a"); },
@@ -53,13 +57,38 @@ export const SMITHY = {
   /* a bar straight from the fire; one spark */ hot: (B) => B.box(0, 0, 0, .020, .012, .13, { m: M.GLOW, c: "#ff8a34", ao: 1 }), spark: (B) => B.box(0, 0, 0, .009, .009, .009, { m: M.GLOW, c: "#ffc060", ao: 1 }),
 };
 /* ---------- seen ---------- */
+// Only a villager actually assigned to this building can play its smith.
+// Use the same origin for people and machinery, including rotated plan cores.
+function workAt(c,T,y,put,shown,night){
+  const {b}=y, R=c.realm, S=c.S;
+  if(R.works?.[b.id])return;
+  const o=timberOrigin(b,c.L);
+  if(!o||!shown(S.project(o.x,o.h,o.z),3*S.cam.z))return;
+  const rig=localRig(T,o), p=heatOf(R,y);
+  // Reserve one real operator before porters can claim the entire shop.
+  // Reuse this identity between tasks. A census releases a reassigned adult.
+  const operator=R.people && night<=.9 && !R.stopped?.[b.id] && !R.fires?.shut(b.id)
+    && c.part(b.id+"/operator",w=>w.w===b.id && R.people.age(w)>=16);
+  const man=(u,v,a,act,phase,gear=null)=>{
+    if(!p.active||!R.people||night>.9)return false;
+    const worker=operator;
+    if(!worker)return false;
+    const k=Math.cos(o.yaw),s=Math.sin(o.yaw);
+    put("bearded",o.x+k*u+s*v,o.z+k*v-s*u,o.h+.026,o.yaw+a,
+      act,phase,.60,[.13,.09,.055],gear,1,worker);
+    return true;
+  };
+  drawBloomery(rig,y,p,man,S.cam.z>46);
+}
+
 const JOB = { tools: 0, arms: 1, mail: 2, shoes: 3 };
 export function smithing(c, T, t, size, big, night, put, shown) {
   const S = c.S, L = c.L, R = c.realm, Q = R && R.trades; if (!Q || S.cam.z < 11) return;
-  for (const y of Q.yards()) { const b = y.b, f = b.foot; if (!f || !["smithy", "charcoal", "forge"].includes(b.type) || night > .9) continue; const core = y.core || [b.x - f[0] + f[2] / 2, b.y - f[1] + f[3] / 2]; if (!shown(S.project(core[0], L.heightAt(...core), core[1]), 3 * S.cam.z)) continue; const yaw = (f[4] || 0) * HP, C = Math.cos(yaw), D = Math.sin(yaw), h0 = L.heightAt(...core) + .027, l = b.level || 1, at = (u, v) => [core[0] + C * u + D * v, core[1] - D * u + C * v], on = !!y.run;
+  for (const y of Q.yards()) {
+    if(y.b.type==="forge"){workAt(c,T,y,put,shown,night);continue}
+    const b = y.b, f = b.foot; if (!f || !["smithy", "charcoal"].includes(b.type) || night > .9) continue; const core = y.core || [b.x - f[0] + f[2] / 2, b.y - f[1] + f[3] / 2]; if (!shown(S.project(core[0], L.heightAt(...core), core[1]), 3 * S.cam.z)) continue; const yaw = (f[4] || 0) * HP, C = Math.cos(yaw), D = Math.sin(yaw), h0 = L.heightAt(...core) + .027, l = b.level || 1, at = (u, v) => [core[0] + C * u + D * v, core[1] - D * u + C * v], on = !!y.run;
     const man = (i, u, v, a, act, pace, gear = null, who = "bearded") => { const m = c.part(`${b.id}/m${i}`, (p) => p.w === b.id && !p.s, (p) => p.w === b.id, (p) => !p.w && R.people.age(p) >= 16); if (m === null) return; const [x, z] = at(u, v); put(who, x, z, h0, yaw + a, act, t * pace + i * 1.7, fr(i * .37 + b.x * .11), [.13, .09, .055], gear, 1, m || null); };
     if (b.type === "charcoal") { man(0, .84, .30, -HP, on ? 5 : 0, on ? 1.2 : .7, null, "man"); if (on && l > 1) man(1, -.10, .82, 2.4, 5, 1.1, null, "man"); continue; }
-    if (b.type === "forge") { if (on) man(1, .30, -.10, .9, 5, 1.7); continue; } /* one at the anvil is there already (crowd.js) */
     const blows = (u, v, k) => { /* sparks at the top of every blow */ const ph = fr(t * k / (PI * 2)); for (let i = 0; i < 9; i++) { const e = fr(ph + .42) * 1.6; if (e > 1) return; const a = i * 2.4 + Math.floor(t * k / (PI * 2)) * 1.3, r = e * (.10 + .10 * h1(i)), [x, z] = at(u + Math.cos(a) * r, v + Math.sin(a) * r); T.push(T.kit("spark"), [x, h0 + .20 + e * (.16 + .10 * h1(i + 3)) - e * e * .30, z, a], [0, .5, 0, Math.max(.1, 1 - e)]); } };
     const [ax, az0] = ANVIL, az = az0 + .26, what = y.run ? JOB[Object.keys(y.run.out)[0]] ?? 0 : -1; if (on) { const [x, z] = at(ax + .02, az); T.push(T.kit("hot"), [x, h0 + .190, z, yaw + 1.2], [0, .5, 0, 1]); blows(ax, az, 5.2); }
     man(0, ax - .02, az + .16, PI, on ? 4 : 0, on ? 5.2 : .6, ["hammer"]); if (!on) continue; man(1, 1.30, .10, -HP, 5, 2.2, null, "man"); if (l > 2) { const [bx, bz] = [ANVIL2[0], ANVIL2[1] + .34], [x, z] = at(bx, bz); T.push(T.kit("hot"), [x, h0 + .190, z, yaw + .4], [0, .5, 0, 1]); blows(bx, bz, 4.7); man(2, bx - .14, bz + .10, 2.2, 4, 4.7, ["hammer"], "man"); }
