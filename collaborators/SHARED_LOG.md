@@ -1,3 +1,6 @@
+## 2026-12-29 — Fort 157 Neon three packages (Muse integration, Joseph approved)
+Neon warehouse inventory v2 (orig 7c69ced), connected extraction sites (orig b96dee1), Pareto fixes (orig 48f8b33) applied with Neon authorship preserved onto fort156 main 116e61f. Inventory contract v1.1.0: warehouseManifest()/warehouseView(), bay containers, reservations/transit/overflow, snapshotEconomy/verifyConservation conservation auditing — Astra warehouse redevelopment builds against this; Astra accountable stores remain physical projection, no double inventory. extraction.js connectedSites()/siteFor() (EXTRACTION_CONTRACT_VERSION 1.0.0) is the engine for Astra's whole-structure expandable quarry redesign — engine only, NOT a completed visual quarry redesign. extraction.js added to SW shell + delivery module inventory; stamp/SW fort157, Argus identity preserved. Pareto: hero rank-up copy, recruitment ages 16-49 stated, safe multi-dismiss/hero protection, boot stale-text cleanup, fresh-camp status.
+
 ## 2026-12-29 — Fort 156 Carbon Theater (Muse integration)
 PR #296 Theater (CF-CIVIC-10) integrated cumulatively onto fort155; stamp/SW bumped fort156, Argus identity preserved.
 

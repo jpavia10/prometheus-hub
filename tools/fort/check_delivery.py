@@ -35,7 +35,7 @@ def verify(root, base):
                                   "bloomery", "burner", "delve", "hearths", "ironwork",
                                   "minework", "smith", "winding", "townhall", "school", "granary", "provisions",
                                   "harvest", "fields", "farmhands", "crops",
-                                  "grist", "bakehouse", "mills", "peek", "inside", "cellar", "big", "healer" , "minster" , "bookhouse" , "apothecary" , "scriptorium" , "bathhouse" , "firehouse" , "presshouse", "inventory" , "theater" })
+                                  "grist", "bakehouse", "mills", "peek", "inside", "cellar", "big", "healer" , "minster" , "bookhouse" , "apothecary" , "scriptorium" , "bathhouse" , "firehouse" , "presshouse", "inventory" , "theater" , "extraction" })
     art = sorted(FORT / "art/detail" / f.name for f in (root / FORT / "art/detail").glob("*.svg"))
     if len(art) != 512:
         raise ValueError(f"Expected a checkout with 512 illustrations, found {len(art)}")
