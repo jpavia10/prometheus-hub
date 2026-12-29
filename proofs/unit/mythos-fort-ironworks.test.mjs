@@ -210,3 +210,36 @@ test("smithy and additions build all three detail levels including old grades",(
     assert.ok(m.p.length&&m.p.every(Number.isFinite));
   }
 });
+
+import { drawBurner,BURNER_PARTS } from "../../pillars/mythos/fort/js/burner.js";
+test("kiln dampers, smoke, loading, raking and fuel stacks all follow the same order",()=>{
+  const {R,y,b}=workshop("charcoal",{logs:20});
+  for(const [key,part] of Object.entries(BURNER_PARTS))assert.equal(RIGS[key],part);
+  const frame=progress=>{
+    y.run.t=progress*y.run.T;
+    const parts=[],smoke=[];
+    drawBurner((...a)=>parts.push(a),y,heatOf(R,y),()=>true,true,(...a)=>smoke.push(a));
+    for(const [name,...v] of parts){
+      assert.ok(v.every(Number.isFinite));
+      const m=new Mesh();RIGS[name](m);assert.ok(m.p.length&&m.p.every(Number.isFinite));
+    }
+    return {parts,smoke};
+  };
+  for(let l=1;l<=5;l++){
+    y.b.level=l;
+    for(let d=0;d<3;d++){
+      const m=new Mesh(d);MODELS.big_charcoal(m,l);
+      assert.ok(m.p.length&&m.p.every(Number.isFinite));
+    }
+    assert.ok(frame(.04).parts.some(([k])=>k==="splitLog"));
+    const burning=frame(.4);
+    assert.ok(burning.smoke.length);
+    assert.ok(!burning.parts.some(([k])=>k==="splitLog"||k==="fireCoal"));
+    R.pauseProduction(b.id,true);
+    assert.ok(!frame(.4).smoke.length);
+    assert.deepEqual(frame(.4).parts,burning.parts);
+    R.pauseProduction(b.id,false);
+    assert.ok(frame(.94).parts.some(([k])=>k==="millSpinCoalRake"));
+    assert.equal(frame(.94).smoke.length,0);
+  }
+});

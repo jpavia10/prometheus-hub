@@ -1,11 +1,12 @@
+import { burnYard, BURNER_PARTS, drawBurner } from "./burner.js";
 import { beast } from "./farmhands.js";
 import { guild, grindstand, SMITH_PARTS, drawSmith } from "./blacksmith.js";
 import { FURNACE_PARTS, drawBloomery } from "./bloomery.js";
-import { heatOf } from "./ironwork.js";
+import { heatOf, metalShop } from "./ironwork.js";
 import { localRig, timberOrigin } from "./milldrive.js";
 /* The blacksmith (Joseph, 23 Dec 2026: "we definitely need a blacksmith, like a deep"): charcoal from the burner's clamp, ore smelted at the forge, and a smithy with a bench for every kind of work: tools, weapons,
    horseshoes, armor. Front to +z. What it is all for, and the master smith, are in kit.js; who makes what of what in trades.js. */
-import { MAT as M, tone } from "./build.js"; import { BIG, wing, barrel, crate, lamp, post, table, floor, logs } from "./big.js";
+import { MAT as M, tone } from "./build.js"; import { BIG, wing, barrel, crate, lamp, post, table, floor } from "./big.js";
 const PI = Math.PI, HP = PI / 2, WOOD = "#8a6442", DARKW = "#5b412b", STONE = "#a79c88", IRON = "#4c4744", STEEL = "#8d939a", h1 = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); }, fr = (v) => v - Math.floor(v);
 export const anvil = (B, x, z, a = 0) => B.at(x, 0, z, a, () => { B.cyl(0, 0, 0, .062, .115, B.lod ? 7 : 11, { m: M.LOG, c: "#6b4e33", top: { m: M.PLANK, c: "#a07c52" } }); const I = { m: M.METAL, c: "#6a6e74", ao: 1 }; B.box(0, .115, 0, .075, .018, .055, I); B.box(0, .133, 0, .040, .022, .036, I); B.box(0, .155, 0, .115, .034, .052, I); B.mid(() => { B.bar([.055, .176, 0], [.118, .180, 0], .026, I); B.box(-.068, .160, 0, .024, .020, .040, I); }); });
 /* a raised hearth of stone with coals in it, a hood over it and the flue going up. The bellows stand beside */
@@ -33,14 +34,10 @@ function armourTrim(B,s){
 const mail = (B, x, z, s = 1, a = 0, helm = 1) => B.at(x, 0, z, a, () => { if (B.lod === 2) { B.box(0, 0, 0, .10 * s, .44 * s, .07 * s, { m: M.METAL, c: "#7f858c", ao: 1, skip: "b" }); return; } B.box(0, 0, 0, .10 * s, .014, .10 * s, { m: M.PLANK, c: DARKW }); B.bar([0, 0, 0], [0, .18 * s, 0], .018 * s, { m: M.LOG, c: "#6b4e33" }); const n = B.lod ? 6 : 11, C = { m: M.METAL, c: "#7f858c", ao: 1 }; B.lathe(0, 0, [[.066 * s, .14 * s], [.060 * s, .20 * s], [.046 * s, .255 * s], [.060 * s, .32 * s], [.062 * s, .362 * s], [.026 * s, .388 * s]], n, C); B.mid(() => { for (const q of [-1, 1]) B.bar([q * .048 * s, .362 * s, 0], [q * .092 * s, .27 * s, .01], .036 * s, C); B.lathe(0, 0, [[.0485 * s, .248 * s], [.0485 * s, .264 * s]], n, { m: M.CLOTH, c: "#5a3b26", ao: 1 }); }); if (helm) { B.fine(()=>armourTrim(B,s)); B.lathe(0, 0, [[.036 * s, .395 * s], [.038 * s, .435 * s], [.028 * s, .465 * s], [0, .485 * s]], n, { m: M.METAL, c: "#9a9fa6", ao: 1 }); B.fine(() => B.box(0, .400 * s, .036 * s, .010 * s, .045 * s, .008, { m: M.METAL, c: "#8a8f96", ao: 1 })); } });
 const bench = (B, x, z, w, a, on) => B.at(x, 0, z, a, () => { if (B.lod === 2) { B.box(0, 0, 0, w, .147, .15, { m: M.PLANK, c: "#7a5a3c", skip: "b" }); return; } B.box(0, .125, 0, w, .022, .15, { m: M.PLANK, c: "#8a6442", ao: 1, bottom: 1 }); for (const s of [-1, 1]) for (const q of [-1, 1]) B.box(s * (w / 2 - .03), 0, q * .05, .030, .125, .030, { m: M.PLANK, c: DARKW }); B.mid(() => { B.box(0, .045, 0, w - .06, .012, .11, { m: M.PLANK, c: "#7a5a3c", ao: 1 }); on(.147); }); });
 export const FIRE = [.30, -.40], ANVIL = [.30, .10], ANVIL2 = [-.24, .16];
-const clamp1 = (B, x, z, r, k) => { /* the clamp: wood stacked on end, turfed over and earthed up, breathing smoke through holes near the foot */ B.blob(x, -.02, z, r, { m: M.SOIL, c: "#4a3a2b", sq: .78, half: 1, bump: .10, seed: k }); B.mid(() => { for (let i = 0; i < 7; i++) { const a = i / 7 * PI * 2 + k; B.blob(x + Math.cos(a) * r * .62, r * .42, z + Math.sin(a) * r * .62, r * .26, { m: M.LEAF, c: ["#5d6b38", "#6b7440", "#4f5c32"][i % 3], sq: .45, seed: i + k, tiny: 1 }); } for (let i = 0; i < 5; i++) { const a = i / 5 * PI * 2 + .4 + k; B.box(x + Math.cos(a) * r * .93, .045, z + Math.sin(a) * r * .93, .05, .04, .05, { m: M.SOIL, c: "#15100c", ao: .5 }); } /* the foot of the stack shows: billets leaning in all round, the earth sliding down between them */ const n = Math.round(r * (B.lod ? 40 : 74)); for (let i = 0; i < n; i++) { const a = i / n * PI * 2, q = h1(i + k * 7), R1 = r * (1.03 + .03 * q), R2 = r * (.84 + .04 * q); B.bar([x + Math.cos(a) * R1, -.01, z + Math.sin(a) * R1], [x + Math.cos(a) * R2, r * (.36 + .08 * q), z + Math.sin(a) * R2], (B.lod ? .062 : .036) * (.85 + .3 * q), { m: M.LOG, c: ["#4a382a", "#5a4532", "#3d2f24"][i % 3] }); } B.disc(x, r * .775, z, r * .14, 8, { m: M.SOIL, c: "#1a120d", ao: .6 }); }); B.smoke(x, r * .80, z, 2.0); B.smoke(x + r * .8, .10, z + r * .3, .8); };
+const clamp1 = (B, x, z, r, k) => { /* the clamp: wood stacked on end, turfed over and earthed up, breathing smoke through holes near the foot */ B.blob(x, -.02, z, r, { m: M.SOIL, c: "#4a3a2b", sq: .78, half: 1, bump: .10, seed: k }); B.mid(() => { for (let i = 0; i < 7; i++) { const a = i / 7 * PI * 2 + k; B.blob(x + Math.cos(a) * r * .62, r * .42, z + Math.sin(a) * r * .62, r * .26, { m: M.LEAF, c: ["#5d6b38", "#6b7440", "#4f5c32"][i % 3], sq: .45, seed: i + k, tiny: 1 }); } for (let i = 0; i < 5; i++) { const a = i / 5 * PI * 2 + .4 + k; B.box(x + Math.cos(a) * r * .93, .045, z + Math.sin(a) * r * .93, .05, .04, .05, { m: M.SOIL, c: "#15100c", ao: .5 }); } /* the foot of the stack shows: billets leaning in all round, the earth sliding down between them */ const n = Math.round(r * (B.lod ? 40 : 74)); for (let i = 0; i < n; i++) { const a = i / n * PI * 2, q = h1(i + k * 7), R1 = r * (1.03 + .03 * q), R2 = r * (.84 + .04 * q); B.bar([x + Math.cos(a) * R1, -.01, z + Math.sin(a) * R1], [x + Math.cos(a) * R2, r * (.36 + .08 * q), z + Math.sin(a) * R2], (B.lod ? .062 : .036) * (.85 + .3 * q), { m: M.LOG, c: ["#4a382a", "#5a4532", "#3d2f24"][i % 3] }); } B.disc(x, r * .775, z, r * .14, 8, { m: M.SOIL, c: "#1a120d", ao: .6 }); }); };
 export const SMITHS = {
   /* 2 by 2, out where the smoke troubles nobody. Wood is stacked, covered with turf and earth, and smoulders for days without ever burning */
-  charcoal(B, l) {
-    floor(B, 1.88, 1.88, { m: M.SOIL, c: "#5a4a3a" }); clamp1(B, .28, .24, l > 2 ? .40 : .44, 1); if (l > 2) clamp1(B, -.44, .46, .30, 4);
-    /* the burner's hut: poles leaning together, turf over them */ B.at(-.50, 0, l > 2 ? -.44 : -.30, .5, () => { B.cone(0, 0, 0, .34, .58, B.lod ? 7 : 11, { m: M.THATCH, c: "#7d7a4c" }); B.mid(() => { for (let i = 0; i < 9; i++) { const a = i / 9 * PI * 2 + .2; B.bar([Math.cos(a) * .37, 0, Math.sin(a) * .37], [-Math.cos(a) * .03, .66, -Math.sin(a) * .03], .018, { m: M.LOG, c: "#6b5236" }); } B.poly([[-.075, .0, .315], [.075, .0, .315], [.055, .25, .200], [-.055, .25, .200]], { m: M.CLOTH, c: "#6d5a42", ao: .8 }); }); });
-    logs(B, .30, -.66, .66, 3, 0); if (l > 1) logs(B, .78, -.20, .52, l > 3 ? 3 : 2, HP); if (l > 3) { for (let i = 0; i < 3; i++) B.box(-.80, i * .10, -.02 + i * .01, .20, .095, .26, { m: M.THATCH, c: "#7a6a44", ao: 1 }); } B.mid(() => { for (let i = 0; i < 9; i++) { const q = h1(i), Q = h1(i + 20); B.blob(.70 + q * .18, .015, .70 + Q * .16, .032, { m: M.CLOTH, c: "#1c1816", facet: 1, seed: i, tiny: 1 }); } B.at(.52, 0, .80, .3, () => { B.lathe(0, 0, [[.055, 0], [.078, .09], [.072, .092], [.04, .07]], 10, { m: M.THATCH, c: "#9a7848" }); for (let i = 0; i < 6; i++) B.blob(Math.cos(i * 2.4) * .034, .092, Math.sin(i * 2.4) * .034, .026, { m: M.CLOTH, c: "#1c1816", facet: 1, seed: i, tiny: 1 }); }); /* a rake and a ladder to mend the earth with */ B.bar([.74, 0, .30], [.60, .40, .22], .012, { m: M.PLANK, c: WOOD }); for (const s of [-.03, .03]) B.bar([-.04 + s, 0, .56], [.10 + s, .36, .34], .013, { m: M.PLANK, c: "#7a5a3c" }); for (let i = 1; i < 5; i++) B.bar([-.07 + i * .028, i * .07, .56 - i * .043], [-.01 + i * .028, i * .07, .56 - i * .043], .010, { m: M.PLANK, c: "#7a5a3c" }); }); if (l > 4) { B.dome(-.10, 0, -.62, .22, .30, B.lod ? 8 : 12, { m: M.BRICK, c: "#96563f" }); B.smoke(-.10, .32, -.62, 1.4); } B.light(.3, .3, .6, 1.5, .35);
-  },
+  charcoal(B, l) { burnYard(B,l,clamp1); },
   /* 3 by 3. A forge floor open to the yard under one great roof, and a house behind. The first bench is for tools; then come weapons and the farrier; the last has armor and two fires */
   smithy(B, l) {
     const R = l < 2 ? { m: M.THATCH, c: "#8d7c50" } : l < 4 ? { m: M.SLATE, c: "#565c66" } : { m: M.SLATE, c: "#454c5a" }, W = l < 2 ? { m: M.LOG, c: "#7a5a3c" } : l < 4 ? { m: M.RUBBLE, c: "#a99e89" } : { m: M.ASHLAR, c: "#aaa08e" }, H = .66, w = 1.86, x0 = .22, zb = -1.06, zf = -.10; floor(B, 2.88, 2.88, { m: M.FLAG, c: "#8d8375" });
@@ -70,7 +67,7 @@ export const heap = (B, n, r, s, c) => { for (let i = 0; i < n; i++) { const a =
 export const hammer = (B, x, y, z, a) => B.at(x, y, z, a, () => { B.bar([0, .008, -.055], [0, .008, .045], .009, { m: M.PLANK, c: "#a07a4c" }); B.box(0, 0, .045, .036, .018, .020, { m: M.METAL, c: STEEL, ao: 1 }); });
 export const shoe = (B, x, y, z, a) => B.at(x, y, z, a, () => { const P = [[-.018, -.022], [-.024, .002], [-.014, .020], [.014, .020], [.024, .002], [.018, -.022]]; for (let i = 0; i < 5; i++) B.bar([P[i][0], .006, P[i][1]], [P[i + 1][0], .006, P[i + 1][1]], .010, { m: M.METAL, c: STEEL }); });
 export const SMITHY = {
-  ...FURNACE_PARTS, ...SMITH_PARTS,
+  ...FURNACE_PARTS, ...SMITH_PARTS, ...BURNER_PARTS,
   p_ore: (B) => heap(B, 5, .026, .016, ORE), s_ore: (B) => heap(B, 26, .082, .022, ORE), p_charcoal: (B) => heap(B, 5, .026, .015, COAL), s_charcoal: (B) => heap(B, 28, .084, .021, COAL),
   p_tools: (B) => { hammer(B, -.016, 0, 0, .1); hammer(B, .018, 0, .004, -.12); }, s_tools: (B) => { B.box(0, 0, 0, .15, .035, .11, { m: M.PLANK, c: WOOD, ao: 1 }); for (let i = 0; i < 9; i++) hammer(B, (i % 3 - 1) * .044, .036 + (i / 3 | 0) * .018, 0, (i % 2 ? 0 : PI) + .1 * (i % 3 - 1)); },
   p_arms: (B) => { for (const s of [-1, 1]) sword(B, [s * .014, .010, -.075], [s * .014, .010, .085]); }, s_arms: (B) => { B.box(0, 0, 0, .15, .030, .05, { m: M.PLANK, c: DARKW, ao: 1 }); for (let i = 0; i < 7; i++) sword(B, [-.060 + i * .020, .16, .004], [-.060 + i * .020, .012, .010]); shield(B, 0, .075, .034, .046, "#7a2f2a"); },
@@ -103,7 +100,7 @@ function workAt(c,T,y,put,shown,night){
     const k=Math.cos(o.yaw),s=Math.sin(o.yaw);
     T.push(T.under,[o.x+k*u+s*v,o.h+h,o.z+k*v-s*u,r],[0,-1-opacity,0,0]);
   };
-  const draw=b.type==="forge"?drawBloomery:drawSmith;
+  const draw=b.type==="forge"?drawBloomery:b.type==="charcoal"?drawBurner:drawSmith;
   draw(rig,y,p,man,S.cam.z>46,vapour);
   if(p.product==="shoes" && b.level>1 && night<.9){
     const co=Math.cos(o.yaw),si=Math.sin(o.yaw);
@@ -115,16 +112,5 @@ function workAt(c,T,y,put,shown,night){
 export function smithing(c,T,t,size,big,night,put,shown){
   const R=c.realm,Q=R?.trades;
   if(!Q||c.S.cam.z<11)return;
-  for(const y of Q.yards()){
-    if(y.b.type==="forge"||y.b.type==="smithy")workAt(c,T,y,put,shown,night);
-    if(y.b.type==="charcoal"&&y.run&&Q.pace(y)>0){
-      const b=y.b,o=timberOrigin(b,c.L);
-      if(!o||!shown(c.S.project(o.x,o.h,o.z),3*c.S.cam.z))continue;
-      const w=c.part(b.id+"/operator",p=>p.w===b.id);
-      if(!w)continue;
-      const co=Math.cos(o.yaw),si=Math.sin(o.yaw);
-      put("man",o.x+co*.84+si*.30,o.z+co*.30-si*.84,o.h+.026,o.yaw-HP,5,
-        y.run.t*1.2,.4,[.13,.09,.055],null,1,w);
-    }
-  }
+  for(const y of Q.yards())if(metalShop(y.b.type))workAt(c,T,y,put,shown,night);
 }

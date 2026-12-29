@@ -97,8 +97,8 @@ export function watchTimber({R,S,b,el,wake,done,testDraw,perch}){
       x+=u*Math.cos(origin.yaw)+v*Math.sin(origin.yaw);
       z+=v*Math.cos(origin.yaw)-u*Math.sin(origin.yaw);
       wide=close?(forge?1.47:shop?1.06:1.35):shop?3.94:2.69;
-      tall=close?(forge?1.29:.86):shop?2.97:2.35;
-      lift=close?(forge?.22:shop?.19:.18):.32;
+      tall=close?(forge?1.29:shop?.86:1.48):shop?2.97:2.35;
+      lift=close?(forge?.22:shop?.19:.31):.32;
     }else if(quarry){
       const close=focus===1;
       wide=close?1.24:2.32;

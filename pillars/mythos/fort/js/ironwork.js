@@ -5,11 +5,11 @@ const unit=x=>Math.max(0,Math.min(1,x));
 const smooth=x=>unit(x)**2*(3-2*unit(x));
 const tau=Math.PI*2;
 export const SHOPS={
-  charcoal:["Earth clamp","Twin clamps","Charcoal yard"],
+  charcoal:["Earth clamp","Twin kilns","Charcoal yard"],
   forge:["Clay bloomery","Stone bloomery","Ironworks"],
   smithy:["Tool smith","Bladesmith","Armourer"]
 };
-export const metalShop=type=>type==="forge"||type==="smithy";
+export const metalShop=type=>Object.hasOwn(SHOPS,type);
 export const FUELS=["coal","charcoal","firewood","logs"];
 const tasks={tools:"tool heads",arms:"blades",mail:"mail rings",shoes:"horseshoes",arrows:"arrowheads"};
 const waits={still:"Waiting for workers",full:"Waiting for pickup",enough:"Demand met",wait:"Waiting for supplies"};
