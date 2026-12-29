@@ -15,11 +15,15 @@ const lerp = (a, b, t) => { const o = new Array(a.length); for (let i = 0; i < a
 const clip = (P, f) => { const v = P.map(f); let all = true; for (const x of v) if (x < -1e-6) { all = false; break; } if (all) return P; const o = []; for (let i = 0; i < P.length; i++) { const j = (i + 1) % P.length, a = v[i], b = v[j]; if (a >= -1e-6) o.push(P[i]); if (a > 1e-6 && b < -1e-6 || a < -1e-6 && b > 1e-6) o.push(mixV(P[i], P[j], a / (a - b))); } return o.length > 2 ? o : null; };
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 export class Crafted extends Mesh {
-  constructor() { super(0); this.faces = []; this.kinds = ["loose"]; this.deep = 0; }
-  poly(pts, o) { const v0 = this.p.length / 3; if (!this.deep) this.kinds.push("poly"); super.poly(pts, o); const V = []; for (let v = v0; v < this.p.length / 3; v++) V.push({ p: this.p.slice(v * 3, v * 3 + 3), n: this.n.slice(v * 4, v * 4 + 4), u: this.u.slice(v * 2, v * 2 + 2), c: this.c.slice(v * 4, v * 4 + 4), m: this.m.slice(v * 4, v * 4 + 4) }); if (this.bend) V.forEach(this.bend); this.faces.push({ g: this.kinds.length - 1, V, m: o.m || 0, ware: this.ware }); return this; }
+  constructor(frame = false) { super(0); if (frame) this.members = new Map(); this.faces = []; this.kinds = ["loose"]; this.deep = 0; }
+  begin(kind,options) {
+    const g=this.kinds.push(kind)-1;
+    if(this.members && options?.erect) this.members.set(g,options.erect);
+  }
+  poly(pts, o) { const v0 = this.p.length / 3; if (!this.deep) this.begin("poly",o); super.poly(pts, o); const V = []; for (let v = v0; v < this.p.length / 3; v++) V.push({ p: this.p.slice(v * 3, v * 3 + 3), n: this.n.slice(v * 4, v * 4 + 4), u: this.u.slice(v * 2, v * 2 + 2), c: this.c.slice(v * 4, v * 4 + 4), m: this.m.slice(v * 4, v * 4 + 4) }); if (this.bend) V.forEach(this.bend); this.faces.push({ g: this.kinds.length - 1, V, m: o.m || 0, ware: this.ware }); return this; }
   finish() {
     const out = new Mesh(0), parts = [], walls = [], groups = new Map(), feet = []; let laid = 0, tiled = 0, shown = 0;
-    for (const f of this.faces) { const { V } = f; let nx = 0, ny = 0, nz = 0; for (let i = 0; i < V.length; i++) { const a = V[i].p, b = V[(i + 1) % V.length].p; nx += (a[1] - b[1]) * (a[2] + b[2]); ny += (a[2] - b[2]) * (a[0] + b[0]); nz += (a[0] - b[0]) * (a[1] + b[1]); } const L = hyp(nx, ny, nz) || 1; f.area = L / 2; f.N = [nx / L, ny / L, nz / L]; f.lo = Math.min(...V.map((v) => v.p[1])); f.hi = Math.max(...V.map((v) => v.p[1])); const whole = WHOLE.has(this.kinds[f.g]) || V.some((v) => v.m[1] || v.m[3] || v.n[3]), flat = Math.abs(f.N[1]), h = hyp(f.N[0], f.N[2]) || 1; f.t = flat > .85 ? [1, 0, 0] : [f.N[2] / h, 0, -f.N[0] / h]; f.up = flat > .85 ? [0, 0, -1] : [-f.N[0] * f.N[1] / h, h, -f.N[2] * f.N[1] / h]; const s = V.map((v) => dot(v.p, f.t)); f.s0 = Math.min(...s); f.s1 = Math.max(...s); const w = f.s1 - f.s0, H = f.hi - f.lo;
+    for (const f of this.faces) { const { V } = f; let nx = 0, ny = 0, nz = 0; for (let i = 0; i < V.length; i++) { const a = V[i].p, b = V[(i + 1) % V.length].p; nx += (a[1] - b[1]) * (a[2] + b[2]); ny += (a[2] - b[2]) * (a[0] + b[0]); nz += (a[0] - b[0]) * (a[1] + b[1]); } const L = hyp(nx, ny, nz) || 1; f.area = L / 2; f.N = [nx / L, ny / L, nz / L]; f.lo = Math.min(...V.map((v) => v.p[1])); f.hi = Math.max(...V.map((v) => v.p[1])); const whole = this.members?.has(f.g) || WHOLE.has(this.kinds[f.g]) || V.some((v) => v.m[1] || v.m[3] || v.n[3]), flat = Math.abs(f.N[1]), h = hyp(f.N[0], f.N[2]) || 1; f.t = flat > .85 ? [1, 0, 0] : [f.N[2] / h, 0, -f.N[0] / h]; f.up = flat > .85 ? [0, 0, -1] : [-f.N[0] * f.N[1] / h, h, -f.N[2] * f.N[1] / h]; const s = V.map((v) => dot(v.p, f.t)); f.s0 = Math.min(...s); f.s1 = Math.max(...s); const w = f.s1 - f.s0, H = f.hi - f.lo;
       f.kind = "bit"; if (!whole) { if (flat < .35 && H > .085 && w > .085 && (LAID[f.m] || CLAY.has(f.m))) f.kind = "wall"; else if (f.N[1] > .2 && flat < .97 && (ROOF[f.m] || LAID[f.m]) && f.area > .015) f.kind = "roof"; else if (f.N[1] > .85 && f.area > .04) f.kind = "flat"; }
       if (f.kind === "wall") { if (LAID[f.m]) laid += f.area * (f.hi - Math.max(f.lo, 0)) / H / (Math.min(LAID[f.m][0], H) * LAID[f.m][1]); else laid += f.area * 60; if (f.lo < .16 && f.hi > .25 && w > .09) feet.push(f); } if (f.kind === "roof") tiled += f.area / ((ROOF[f.m] || [.1])[0] * .24); }
     /* bigger pieces in a great building, so that there are never more than can be drawn */
@@ -50,7 +54,18 @@ export class Crafted extends Mesh {
       } else if (f.kind === "flat") { const low = f.hi < .13, z = V.map((v) => v.p[2]), z0 = Math.min(...z), z1 = Math.max(...z), step = .3 * Math.max(1, Math.sqrt(f.area / 12)), nx = Math.max(1, Math.round((f.s1 - f.s0) / step)), nz = Math.max(1, Math.round((z1 - z0) / step)); for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = f.s0 + (f.s1 - f.s0) * i / nx, b = f.s0 + (f.s1 - f.s0) * (i + 1) / nx, c = z0 + (z1 - z0) * j / nz, d = z0 + (z1 - z0) * (j + 1) / nz; let P = clip(V, (v) => v.p[0] - a + 1e-5); P = P && clip(P, (v) => b - v.p[0] + 1e-5); P = P && clip(P, (v) => v.p[2] - c + 1e-5); P = P && clip(P, (v) => d - v.p[2] + 1e-5); if (!P) continue; open(low ? "ground" : "floor", low ? "lay" : "drop", low ? f.hi - .4 : f.hi + .03, { side: 0, run: j * 40 + (j & 1 ? 39 - i : i), w: (b - a) * (d - c) * (low ? 1.6 : 6) }); slab(P, N, .02, { k: .8 }, false); shut(); }
       } else { const L = groups.get(f.g) || []; L.push(f); groups.set(f.g, L); } }
     /* what is left goes on whole: a window once the wall is up round it, what hangs or stands about at the very end */
-    for (const [g, L] of groups) { const lo = Math.min(...L.map((f) => f.lo)), hi = Math.max(...L.map((f) => f.hi)), area = L.reduce((a, f) => a + f.area, 0), kind = this.kinds[g], cloth = L.some((f) => f.m === M.STRIPE || f.m === M.CLOTH || f.m === M.GLOW || f.m === M.LEAF || f.m === M.WATER), loose = cloth || lo < .10 && hi < .55 && kind !== "door" && kind !== "window", mid = [0, 2].map((i) => L.reduce((a, f) => a + f.V.reduce((x, v) => x + v.p[i], 0) / f.V.length, 0) / L.length); open(kind === "chimney" ? "chimney" : kind === "window" || kind === "door" ? "joinery" : loose ? "dressing" : kind === "flag" || kind === "hang" || kind === "finial" ? "dressing" : "ridge", kind === "bar" ? "tilt" : kind === "window" || kind === "door" || kind === "hang" ? "set" : "drop", loose ? 90 + g * .0001 : kind === "window" || kind === "door" ? hi + .30 : hi + .15, { side: Math.round((Math.atan2(mid[0], mid[1]) + Math.PI) * 50), w: kind === "chimney" ? .8 : clamp(.05 + Math.sqrt(area) * .7, .05, .9) }); for (const f of L) { put(f.V); shown += f.area; } shut(); }
+    for (const [g, L] of groups) {
+      // A bearing timber travels as one piece. A wide face on a box must
+      // never become a floor panel detached from the rest of that beam.
+      const member = this.members?.get(g);
+      if (member) {
+        const [stage,how,w] = MEMBERS[member];
+        open(stage,how,g,{member,w});
+        for (const f of L) { put(f.V); shown += f.area; }
+        shut();
+        continue;
+      }
+      const lo = Math.min(...L.map((f) => f.lo)), hi = Math.max(...L.map((f) => f.hi)), area = L.reduce((a, f) => a + f.area, 0), kind = this.kinds[g], cloth = L.some((f) => f.m === M.STRIPE || f.m === M.CLOTH || f.m === M.GLOW || f.m === M.LEAF || f.m === M.WATER), loose = cloth || lo < .10 && hi < .55 && kind !== "door" && kind !== "window", mid = [0, 2].map((i) => L.reduce((a, f) => a + f.V.reduce((x, v) => x + v.p[i], 0) / f.V.length, 0) / L.length); open(kind === "chimney" ? "chimney" : kind === "window" || kind === "door" ? "joinery" : loose ? "dressing" : kind === "flag" || kind === "hang" || kind === "finial" ? "dressing" : "ridge", kind === "bar" ? "tilt" : kind === "window" || kind === "door" || kind === "hang" ? "set" : "drop", loose ? 90 + g * .0001 : kind === "window" || kind === "door" ? hi + .30 : hi + .15, { side: Math.round((Math.atan2(mid[0], mid[1]) + Math.PI) * 50), w: kind === "chimney" ? .8 : clamp(.05 + Math.sqrt(area) * .7, .05, .9) }); for (const f of L) { put(f.V); shown += f.area; } shut(); }
     /* bare ground is soon levelled, however much of it there is, and no one spends longer on the trimmings than on the walls */
     { const sum = (q) => parts.reduce((a, t) => a + (q(t.stage) ? t.w : 0), 0), rest = Math.max(1, sum((k) => k !== "ground" && k !== "ridge" && k !== "dressing" && k !== "floor")), up = this.faces.filter((f) => f.lo > .1 || f.hi > .3), bits = up.reduce((a, f) => a + (f.kind === "bit" ? f.area : 0), 0) / Math.max(.1, up.reduce((a, f) => a + f.area, 0)); /* a greenhouse is mostly glass: then the glass is most of the work */ if (bits > .4) { const v = sum((k) => k === "ridge"), m = rest * bits / (1 - Math.min(.8, bits)); if (v && v < m) for (const t of parts) if (t.stage === "ridge") t.w *= m / v; } for (const [q, most] of [["ground", .07], ["floor", .12], ["ridge", bits > .4 ? 9 : .12], ["dressing", .06]]) { const v = sum((k) => k === q), m = rest * most; if (v > m) for (const t of parts) if (t.stage === q) t.w *= m / v; } }
     /* the walls' feet: where people stand and scaffolding goes, in lengths no longer than a tile */
@@ -58,6 +73,14 @@ export class Crafted extends Mesh {
     out.parts = parts; out.feet = walls; out.shown = shown; /* how much of what was drawn has been put somewhere: all of it (tested) */ out.straw = this.faces.some((f) => f.kind === "roof" && f.m === M.THATCH); return out;
   }
 }
+// The yard models annotate only structural pieces. Ordinary drawing,
+// bill estimation, custom estates and the rest of the catalogue ignore this.
+const MEMBERS = {
+  pad:["footing","lay",1.35], post:["frame","tilt",3],
+  brace:["frame","set",.72], tie:["frame","lower",1.7],
+  bearer:["frame","lower",6], rafter:["rafters","swing",1.1],
+  cap:["ridge","lower",1.1], canopy:["roof","slide",.46]
+};
 /* everything drawn by one call belongs together, unless it is broken up above */
-for (const k of ["box", "gable", "hip", "lathe", "cyl", "disc", "cone", "dome", "blob", "bar", "log", "ring", "window", "door", "chimney", "finial", "flag", "hang"]) { const f = Mesh.prototype[k]; Crafted.prototype[k] = function (...a) { if (!this.deep) this.kinds.push(k); this.deep++; try { return f.apply(this, a); } finally { this.deep--; } }; }
+for (const k of ["box", "gable", "hip", "lathe", "cyl", "disc", "cone", "dome", "blob", "bar", "log", "ring", "window", "door", "chimney", "finial", "flag", "hang"]) { const f = Mesh.prototype[k]; Crafted.prototype[k] = function (...a) { if (!this.deep) this.begin(k,a.at(-1)); this.deep++; try { return f.apply(this, a); } finally { this.deep--; } }; }
 void HP;

@@ -11,20 +11,20 @@ const wall={m:M.SIDING,c:"#8c5d3d"}, bright={m:M.PLANK,c:"#dfac6a"};
 const gold={m:M.METAL,c:"#d39c50"};
 const roof=(B,x,h,z,w,rise,d,o)=>{
   B.gable(x,h,z,w,rise,d,{...o,gable:wall,e:.055});
-  B.box(x,h+rise-.012,z,w+.13,.036,.055,timber);
+  B.box(x,h+rise-.012,z,w+.13,.036,.055,{...timber,erect:"cap"});
   B.mid(()=>{
     for(const s of [-1,1]){
       B.box(x,h-.059,z+s*(d/2+.045),w+.11,.043,.033,timber);
       for(const u of [-1,1]) B.bar([x+u*(w/2+.052),h+rise,z],
-        [x+u*(w/2+.052),h-.048,z+s*(d/2+.064)],.037,oak);
+        [x+u*(w/2+.052),h-.048,z+s*(d/2+.064)],.037,{...oak,erect:"rafter"});
     }
   });
 };
 const foot=(B,x,z,H,lv)=>{
-  if(lv>1) B.box(x,.022,z,.128,.102,.133,stone);
-  B.box(x,.02,z,.069,H-.02,.078,lv===1?oak:timber);
+  B.box(x,.022,z,.128,lv>1?.102:.052,.133,{...stone,erect:"pad"});
+  B.box(x,.02,z,.069,H-.02,.078,{...(lv===1?oak:timber),erect:"post"});
   B.mid(()=>{
-    for(const s of [-1,1])B.bar([x,H-.20,z],[x+s*.166,H-.045,z],.031,oak);
+    for(const s of [-1,1])B.bar([x,H-.20,z],[x+s*.166,H-.045,z],.031,{...oak,erect:"brace"});
     if(lv>1) B.box(x,.128,z,.078,.037,.089,iron);
   });
 };
@@ -36,17 +36,20 @@ function rack(B,l){
   }
   const h=l<3?.56:l<5?.76:.98;
   for(const z of [-.848,-.16]){
-    B.box(0,h-.063,z,2.68,.077,.064,timber);
+    // The open front receives the long plate. The two-pit mill
+    // instead needs the lifting frame for its taller travelling rail.
+    const lifted=z===-.16 && (l<3 || l===5);
+    B.box(0,h-.063,z,2.68,.077,.064,{...timber,erect:lifted?"bearer":"tie"});
     for(const x of [-1.26,-.403,.49,1.31])foot(B,x,z,h,l);
   }
   B.box(.02,.055,-.853,2.57,h-.14,.032,l===1?oak:wall);
   B.mid(()=>{
-    for(const x of [-1.26,-.403,.49,1.31])B.box(x,h-.04,-.50,.063,.051,.82,oak);
+    for(const x of [-1.26,-.403,.49,1.31])B.box(x,h-.04,-.50,.063,.051,.82,{...oak,erect:"tie"});
     for(let i=0;i<11;i++)B.box(-1.22+i*.244,h-.066,-.075,.047,.064,.12,oak);
   });
   if(l===1) {
     roof(B,.02,h,-.5,2.67,.27,.78,straw);
-    for(let i=0;i<8;i++)B.bar([-1.27+i*.36,h+.284,-.5],[-1.27+i*.36,h-.027,-.067],.019,oak);
+    for(let i=0;i<8;i++)B.bar([-1.27+i*.36,h+.284,-.5],[-1.27+i*.36,h-.027,-.067],.019,{...oak,erect:"rafter"});
     return;
   }
   // Half-timbered drying loft with individual vent slats and hoist doors.
@@ -121,7 +124,7 @@ export function millHouse(B,l,pits,pit){
     for(const [x,z] of pits)pit(B,x,z);
     if(l>2){
       for(const x of [-1.31,1.31])foot(B,x,.013,1.04,l);
-      B.box(0,1.015,.013,2.77,.06,.07,timber);
+      B.box(0,1.015,.013,2.77,.06,.07,{...timber,erect:"bearer"});
       B.mid(()=>{
         for(const x of [-1.31,1.31])B.bar([x,1.04,.013],[x,.789,-.12],.054,oak);
         for(const x of [-.63,.63]) {
