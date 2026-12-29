@@ -187,3 +187,16 @@ test("live town steps move grain through the mill, the warehouse and the bakery,
  assert.equal(after.count,Math.floor(copy.haul.kept().food));
  assert.equal(after.count,after.granaries[0].count+after.base.count+after.excess.count);
 });
+
+import {warehouseShelves} from '../../pillars/mythos/fort/js/stores.js';
+test("the warehouse stock list shares the same finite shelves and reserve as the draw",()=>{
+ const inside={iron:4800,flour:827,cheese:40,smoked:12,tools:14,cloth:1};
+ const rows=warehouseShelves(inside,2);
+ assert.deepEqual(rows.map(r=>r.length),[56,56,1]);
+ const seen={};
+ for(const [g,n] of rows.flat())seen[g]=(seen[g]||0)+n;
+ assert.deepEqual(seen,{cheese:40,smoked:12,flour:500,iron:1620,tools:14,cloth:1});
+ const grand=rackPlan({level:5,stock:{bread:4950}});
+ assert.equal(grand.rows[0].length,288);
+ assert.equal(grand.rows[1].length,207);
+});

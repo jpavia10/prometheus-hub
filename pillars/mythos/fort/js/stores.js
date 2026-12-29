@@ -66,20 +66,24 @@ export function cupboard(B){
 // The room fitter picks clear walls and records their coordinates. A
 // warehouse rack has 7 places on each of 2 shelves. Dense iron stacks
 // use the same individual ingots as a cart. Other wares travel in packages.
-export function fillBays(inside,anchors,floor,emit) {
-  const rows = [[],[],[]], visited = {};
+export function warehouseShelves(inside,floors) {
+  const rows = [[],[],[]];
   const items=Object.keys(inside).filter(g=>inside[g]>0).sort();
   // One place per kind on the first circuit keeps a big grain delivery
   // from hiding the town's entire supply of flour or milk.
-  for(let pass=0;pass<(floor+1)*28;pass++) {
+  for(let pass=0;pass<floors*28;pass++) {
     let full=true;
     for(const g of items){
       const group=rows[roomFor(g)], unit=parcelFor(g).units, n=inside[g]-pass*unit;
-      if (n<=0 || group.length>=(floor+1)*28)continue;
+      if (n<=0 || group.length>=floors*28)continue;
       full=false;group.push([g,Math.min(unit,n)]);
     }
     if(full)break;
   }
+  return rows;
+}
+export function fillBays(inside,anchors,floor,emit) {
+  const rows=warehouseShelves(inside,floor+1),visited={};
   for(const p of anchors) {
     const room=p.bay;
     if (room==null)continue;
@@ -169,7 +173,14 @@ export function stockList(el,store,inspect){
     parts[g==="beams"||g==="planks"?1:0].push([g,shown]);
     if(count>shown)reserve.push([g,count-shown]);
   }
-  for(const [g,n] of Object.entries(store.inside)) parts[2+roomFor(g)].push([g,n]);
+  const l=store.b?.level||1, shown={};
+  for(const row of warehouseShelves(store.inside,l>3?3:l>1?2:1)){
+    for(const [g,n] of row)shown[g]=(shown[g]||0)+n;
+  }
+  for(const [g,n] of Object.entries(store.inside)){
+    if(shown[g])parts[2+roomFor(g)].push([g,shown[g]]);
+    if(n>(shown[g]||0))reserve.push([g,n-(shown[g]||0)]);
+  }
   parts.push(reserve);
   const labels=["Open yard","Drying shed",...titles,"Bulk reserve"];
   return [
