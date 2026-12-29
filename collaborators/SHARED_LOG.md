@@ -2218,3 +2218,4 @@ Fort 147 merged in [#270](https://github.com/jpavia10/prometheus-hub/pull/270). 
 ## Fort 150 — Carbon residential families (Sebastian, 28 Dec 2026)
 
 Carbon CF-ARCH-01–03 (`721cf91`): roundhouse, cottage, house, townhouse and manor families grades 1–5 with interiors, integrated onto fort149. Residential+homes+inside tests 23/23 locally. Stamp `fort150-places9-highwater3`; delivery check covers cottages/homes/manor/roundhouse plus 512 plates. Screenshot webps remain on `carbon/fort-residential-architecture` (text-only connector push).
+
