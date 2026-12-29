@@ -14,7 +14,22 @@ const top=l=>[0,.46,.5,.64,.76,.88][l];
 export function bloomery(B,l){
   const {x,z,hinge,base}=D,h=top(l),stone=l<3?{m:M.PLASTER,c:"#995432"}:
     l<5?{m:M.RUBBLE,c:"#83766a"}:{m:M.BRICK,c:"#9e4f39"};
-  const n=B.lod===2?7:B.lod?10:16;
+  // At town height keep the taper and the dark mouth legible. The close
+  // view supplies the ironwork, feed gallery, tongs and stock cradles.
+  if(B.lod===2){
+    B.lathe(x,z,[[.203,.024],[.10,h],[0,h]],6,stone);
+    return;
+  }
+  if(B.lod===1){
+    B.lathe(x,z,[[.205,.024],[.177,.257],[.103,h],[.056,h]],8,stone);
+    B.disc(x,h-.014,z,.059,8,inside);
+    B.box(x,.04,z+.183,.175,.146,.058,inside);
+    B.box(hinge+.163,.026,z,.321,base-.026,.147,dark);
+    B.lathe(x,z,[[.20,.161],[.196,.19]],8,iron);
+    if(l>=4)B.box(x,h-.036,z-.21,.593,.036,.17,oak);
+    return;
+  }
+  const n=16;
   B.at(x,0,z,0,()=>{
     B.box(0,.024,.037,.45,.043,.49,ash);
     B.lathe(0,0,[[.206,.066],[.192,.21],[.134,.358],[.097,h-.07],
@@ -36,6 +51,11 @@ export function bloomery(B,l){
         B.box(0,h-.039,.111,.016,.016,.008,brass);
         if(l>=3)B.box(0,h-.005,.086,.061,.027,.047,stone);
       });
+      // The first upgrade straps both lower courses. Keep the door clear.
+      if(l>=2)for(const [radius,y] of [[.203,.174],[.15,.354]])
+        for(let i=2;i<=14;i+=1)B.at(0,0,0,i*Math.PI/8,()=>{
+          B.box(0,y,radius,.014,.015,.01,iron);
+        });
       if(l>=3)for(const s of [-1,1]){
         B.box(s*.201,.06,-.083,.052,.36,.048,dark);
         B.bar([s*.201,.08,.181],[s*.201,.39,-.083],.031,oak);
