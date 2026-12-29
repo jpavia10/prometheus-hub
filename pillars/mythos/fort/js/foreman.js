@@ -1,7 +1,7 @@
 /* What the builders are doing, and what each building works waits for (Joseph's homework FD-23, from Muse's round of 24 Dec 2026: "Waiting, 11%", a time that didn't fit, "Both builders busy" when he had asked for three,
    "0 builders" at night with no reason). Every word about them comes from here: the badge over a site, the line under the stores, the page of everything being built, the card, and what he hears when he gives the word.
    So they can't say different things. Only words and numbers, for the tests; nothing here changes a rule. */
-import { TYPES } from "./pieces.js"; import { sequence } from "./raising.js"; import { sum, CALL } from "./goods.js";
+import { TYPES } from "./pieces.js"; import { sequence } from "./raising.js"; import { sum, CALL } from "./goods.js"; import { used as usedGoods } from "./haul.js";
 const WORDS = "no one two three four five six seven eight nine ten eleven twelve".split(" "), big = (n) => Math.round(n).toLocaleString("en-US");
 /* a small number is a word, a large one is digits */ export const say = (n) => (n >= 0 && n <= 12 && Number.isInteger(n) ? WORDS[n] : big(n)), Cap = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t), many = (n, w) => `${say(n)} ${w}${n === 1 ? "" : "s"}`, and = (L) => (L.length > 1 ? `${L.slice(0, -1).join(", ")} and ${L[L.length - 1]}` : L[0] || "");
 /* all of them, as he would say it */ export const all = (n, w = "builder") => (n === 1 ? `your ${w}` : n === 2 ? `both ${w}s` : `all ${say(n)} ${w}s`);
@@ -125,4 +125,140 @@ export function buildReadout(R,id,job,carrier){
   const amount=missing ? big(w.got?.[missing]||0)+" of "+big(w.need[missing])+" "+CALL[missing]+" delivered"
     : w.need?"Materials delivered":"";
   return [action,[s.pct+"%",amount].filter(Boolean).join(" · ")];
+}
+
+/* Structured construction delay & logistics transparency report (NEON-FIX-03).
+   Exposes missing materials, assigned vs required workers, pending deliveries, cargo in transit,
+   staged quantities, and remaining requirements without altering Astra's animations or observation cameras. */
+export function constructionReport(R, id, w = R.works && R.works[id]) {
+  if (!w) {
+    return {
+      id,
+      name: Cap(called(R, id, w)),
+      status: "done",
+      pct: 100,
+      reason: "Construction complete.",
+      workers: { assigned: 0, required: 0, totalCrew: R.crew || 0, freeCrew: crew(R).free, walking: false, etaSeconds: 0 },
+      materials: [],
+      deliveries: [],
+      missingMaterials: [],
+      summaryLine: "Construction complete."
+    };
+  }
+  const H = R.haul;
+  const c = crew(R);
+  const name = Cap(called(R, id, w));
+  const pct = Math.floor(Math.max(0, Math.min(1, w.t / Math.max(1, w.T))) * 100);
+  const need = w.need || {};
+  const got = w.got || {};
+  const p = w.T > 0 ? Math.max(0, Math.min(1, w.t / w.T)) : 0;
+  const consumed = w.need ? usedGoods(need, p, w) : {};
+  const coming = H && w.need ? H.coming(id) : {};
+  const leftInStore = H && w.need ? H.left(id, w) : {};
+
+  // Active deliveries assigned to this site
+  const deliveries = [];
+  if (H && H.hands) {
+    const stateMap = { go: "going_to_store", load: "loading", carry: "in_transit", drop: "unloading" };
+    for (const h of H.hands) {
+      let load = null;
+      if (h.drops && h.drops.length) {
+        const drop = h.drops.find((d) => d.id === id);
+        if (drop) load = { ...drop.load };
+      } else if (h.w === id && h.load) {
+        load = { ...h.load };
+      }
+      if (!load || !sum(load)) continue;
+      const eta = h.st === "drop" || h.st === "load" || !h.path
+        ? Math.ceil(h.t || 0)
+        : Math.ceil(Math.max(0, (h.path.L - h.s) / (h.cart ? 1.05 : 1.15)));
+      deliveries.push({
+        id: h.id,
+        carrierType: h.cart ? "cart" : "porter",
+        state: stateMap[h.st] || h.st,
+        load,
+        etaSeconds: eta
+      });
+    }
+  }
+
+  // Per-material accounting
+  const materials = [];
+  const missingMaterials = [];
+  for (const g of sequence(w)) {
+    const req = need[g] || 0;
+    if (!(req > 0.01)) continue;
+    const deliv = got[g] || 0;
+    const used = Math.min(deliv, consumed[g] || 0);
+    const staged = Math.max(0, deliv - used);
+    const inTransit = coming[g] || 0;
+    const pendingPickup = leftInStore[g] || 0;
+    const remaining = Math.max(0, req - deliv);
+    const item = {
+      good: g,
+      label: CALL[g] || g,
+      required: Math.round(req * 100) / 100,
+      delivered: Math.round(deliv * 100) / 100,
+      used: Math.round(used * 100) / 100,
+      staged: Math.round(staged * 100) / 100,
+      inTransit: Math.round(inTransit * 100) / 100,
+      pendingPickup: Math.round(pendingPickup * 100) / 100,
+      remaining: Math.round(remaining * 100) / 100
+    };
+    materials.push(item);
+    if (remaining > 0.5) missingMaterials.push(item);
+  }
+
+  const assigned = w.hands || 0;
+  const requiredWorkers = R.hands ? R.hands(w.T) : 1;
+  const walking = assigned > 0 && (w.eta || 0) > 0;
+  const started = !H || !w.need || H.started(id, w);
+  const firstMissing = missingMaterials[0] || null;
+  let status = "work";
+  let reason = `${FALL[w.k] || "Going up"} (${pct}%), ${assigned} of ${requiredWorkers} builders assigned.`;
+
+  if (w.held) {
+    status = "held";
+    reason = "Paused by player (set aside).";
+  } else if (!assigned && started) {
+    status = "line";
+    reason = `Waiting for builders (${crewSay(R)})`;
+  } else if (walking) {
+    status = "walk";
+    reason = `${Cap(many(assigned, "builder"))} walking to site (${soon(w.eta)}).`;
+  } else if (!assigned || w.wait) {
+    status = assigned ? "short" : "load";
+    if (firstMissing) {
+      const detail = bring(R, id, w, firstMissing.good);
+      reason = `Waiting for ${big(Math.ceil(firstMissing.remaining))} ${firstMissing.label}. ${detail}`.trim();
+    } else {
+      reason = "Waiting for next material delivery.";
+    }
+  } else if (firstMissing) {
+    reason = `${FALL[w.k] || "Going up"} (${pct}%), ${big(Math.ceil(firstMissing.remaining))} ${firstMissing.label} still to arrive.`;
+  }
+
+  const parts = [reason];
+  if (deliveries.length) {
+    parts.push(`${deliveries.length} ${deliveries.length === 1 ? "delivery" : "deliveries"} active`);
+  }
+  return {
+    id,
+    name,
+    status,
+    pct,
+    reason,
+    workers: {
+      assigned,
+      required: requiredWorkers,
+      totalCrew: c.n,
+      freeCrew: c.free,
+      walking,
+      etaSeconds: Math.ceil(w.eta || 0)
+    },
+    materials,
+    deliveries,
+    missingMaterials,
+    summaryLine: parts.join(" · ")
+  };
 }

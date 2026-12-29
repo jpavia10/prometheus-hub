@@ -1,0 +1,12 @@
+{
+  "building": "apothecary",
+  "shots": [
+    "artifacts/screenshots/fort-civic/apothecary/apothecary-lineup.webp",
+    "artifacts/screenshots/fort-civic/apothecary/apothecary-lv1.webp",
+    "artifacts/screenshots/fort-civic/apothecary/apothecary-lv3.webp",
+    "artifacts/screenshots/fort-civic/apothecary/apothecary-lv5.webp",
+    "artifacts/screenshots/fort-civic/apothecary/apothecary-construction.webp",
+    "artifacts/screenshots/fort-civic/apothecary/apothecary-night.webp"
+  ],
+  "errors": []
+}

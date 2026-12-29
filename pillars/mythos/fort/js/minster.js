@@ -65,4 +65,55 @@ BIG.chapel = (B, l) => {
   /* ---------- the yard ---------- */ for (const [i, [x, z, k]] of [[-1.28, .46, 1], [-1.10, .50, .9], [-.92, .44, 1.1], [-1.30, .70, 1], [-1.12, .76, 1.15], [-.92, .74, .9], [.92, .78, 1], [.76, .80, .9]].entries()) headstone(B, x, z, k, i + l); if (l > 1) headstone(B, -1.28, .24, 1, 11);
   B.at(.52, 0, l > 2 ? .765 : .62, 0, () => { if (l < 3) { cross(B, 0, .02, 0, .30, .022, PK(TIM)); B.fine(() => { for (let i = 0; i < 6; i++) B.blob(sin(i * 1.05) * .05, .032, cos(i * 1.05) * .04, .022, { ...ST("#a59b86"), sq: .7, tiny: 1, seed: i }); }); return; } B.box(0, .02, 0, .17, .026, .17, { ...dress, skip: "b" }); B.fine(() => { B.box(0, .046, 0, .115, .028, .115, { ...dress, skip: "b" }); B.box(0, .074, 0, .062, .040, .062, { ...dress, taper: .012, skip: "b" }); }); B.lathe(0, 0, [[.017, B.lod ? .04 : .11], [.012, .30]], B.lod ? 4 : 8, dress); cross(B, 0, .295, 0, .115, .017, l > 4 ? GILT : dress); B.fine(() => { B.ring(0, .295 + .115 * .60 + .008, 0, .026, .005, 12, { ...(l > 4 ? GILT : dress), up: 1 }); for (let i = 0; i < 5; i++) { const a = -.8 + i * .4; B.lathe(sin(a) * .066, cos(a) * .066, [[.006, .046 + .028 * 0], [.006, .078 + .012 * h1(i)], [0, .080 + .012 * h1(i)]], 5, { m: M.CLOTH, c: "#efe6cf" }); B.blob(sin(a) * .066, .091 + .012 * h1(i), cos(a) * .066, .005, { m: M.GLOW, c: "#ffc766", tiny: 1, seed: i }); } }); });
   /* a bench by the wall, a board with the hours, flowers at the foot of the walls */ B.fine(() => { const z = l > 2 ? .575 : .335; B.at(.68, .02, z, 0, () => { for (const s of [-1, 1]) B.box(s * .10, 0, 0, .020, .052, .046, l > 2 ? dress : PK(TIM)); B.box(0, .052, 0, .26, .014, .060, { ...(l > 2 ? dress : PK(OAK)), bottom: 1 }); }); for (const [x, w] of [[.02, .20], [.34, .22], [1.02, .18]]) for (let i = 0; i < 4; i++) B.blob(x - w / 2 + (i + .5) * w / 4, .036, z - .005 + (h1(i + x) - .5) * .02, .024, { m: M.LEAF, c: ["#5d7a3c", "#c65a6a", "#5d7a3c", "#e0c04a", "#e8e0c8"][(i + Math.round(x * 10)) % 5], sq: .8, tiny: 1, seed: i + x * 9 }); }); tufts(B, [[-1.36, .60], [-1.0, .62], [-.80, .82], [1.36, .3], [1.34, -.6], [-1.34, -.7], [.28, .84], [1.02, .82], [-.55, .84]], l);
+  /* ---------- CF-CIVIC-04 plate-matched close-up architectural craft (LOD 0 only, zero LOD 1/2 cost) ---------- */
+  B.fine(() => {
+    if (l < 3) {
+      /* small wooden rain trough & bell-frame knee braces (chapel-lv1 plate) */
+      B.at(.78, .02, .62, 0, () => {
+        B.box(0, 0, 0, .20, .062, .095, { ...PK("#6d5036"), bottom: 1 });
+        B.box(0, .054, 0, .165, .012, .062, { m: M.WATER, c: "#4f7f96", ao: .95 });
+        for (const s of [-1, 1]) B.box(s * .078, 0, 0, .022, .072, .105, PK("#543b25"));
+      });
+    } else {
+      /* gabled roofed lych-gate shelter across the existing south stone piers (chapel-lv3 plate) */
+      B.at(-.10, .016, .895, 0, () => {
+        for (const s of [-1, 1]) {
+          B.box(s * .165, .20, 0, .042, .095, .042, { ...PK(TIM), skip: "b" });
+          B.bar([s * .165, .20, 0], [s * .11, .285, 0], .014, PK(TIM2));
+        }
+        B.box(0, .282, 0, .40, .020, .060, { ...PK(TIM), bottom: 1 });
+        for (const s of [-1, 1]) {
+          const V = [[-.22, .295, s * .105], [.22, .295, s * .105], [.22, .382, 0], [-.22, .382, 0]];
+          B.poly(s > 0 ? V : V.slice().reverse(), { m: R.m, c: R.c, ao: 1 });
+          B.poly(s > 0 ? [[-.22, .295, .105], [-.22, .295, -.105], [-.22, .382, 0]] : [[.22, .295, -.105], [.22, .295, .105], [.22, .382, 0]], PK(TIM));
+        }
+        B.box(0, .378, 0, .45, .016, .018, { ...(l > 4 ? GILT : PK(TIM2)), bottom: 1 });
+      });
+      /* sanctuary lantern sconces flanking the south porch entrance */
+      for (const s of [-1, 1]) {
+        const sx = -.25 + s * .140, sz = Z + .62 + .18;
+        B.box(sx, .285, sz - .055, .016, .016, .072, { ...ME(IRON), bottom: 1 });
+        B.box(sx, .245, sz - .026, .028, .044, .028, { m: M.GLOW, c: "#ffcf76", bottom: 1 });
+        B.box(sx, .288, sz - .026, .036, .014, .036, { ...ME(IRON), bottom: 1 });
+      }
+      /* gilded ridge cresting along the nave roof crest & delicate crossing fleche (chapel-lv5 plate) */
+      if (l >= 4) {
+        const ry = H + rise - .008, nC = l === 5 ? 11 : 7;
+        B.box(X, ry, Z, L - .16, .022, .018, { ...(l === 5 ? GILT : ME(IRON)), bottom: 1 });
+        for (let i = 0; i < nC; i++) {
+          const cx = x0 + .14 + i * (L - .28) / (nC - 1);
+          B.box(cx, ry + .018, Z, .012, .026, .012, { ...(l === 5 ? GILT : ME(IRON)), skip: "b" });
+          B.at(cx, 0, Z, 0, () => prism(B, 4, [[.016, ry + .020], [0, ry + (l === 5 ? .068 : .052)]], l === 5 ? GILT : ME(IRON)));
+        }
+        if (l === 5) {
+          B.at(x1 - .36, ry - .06, Z, 0, () => {
+            B.box(0, -.04, 0, .14, .12, .14, { ...dress, skip: "b" });
+            prism(B, 8, [[.066, .08], [.066, .24]], dress);
+            prism(B, 8, [[.078, .238], [0, .56]], { m: M.SLATE, c: "#435568", ao: 1 });
+            cross(B, 0, .55, 0, .11, .011, GILT);
+          });
+        }
+      }
+    }
+  });
   (B.crown3 = B.crown3 || []).push([1.22, 0, .68, 1.06, "birch"]); B.light(-.25, .3, .75, 2.2, .7); };

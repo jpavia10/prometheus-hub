@@ -1,0 +1,12 @@
+{
+  "building": "healer",
+  "shots": [
+    "artifacts/screenshots/fort-civic/healer/healer-lineup.webp",
+    "artifacts/screenshots/fort-civic/healer/healer-lv1.webp",
+    "artifacts/screenshots/fort-civic/healer/healer-lv3.webp",
+    "artifacts/screenshots/fort-civic/healer/healer-lv5.webp",
+    "artifacts/screenshots/fort-civic/healer/healer-construction.webp",
+    "artifacts/screenshots/fort-civic/healer/healer-night.webp"
+  ],
+  "errors": []
+}

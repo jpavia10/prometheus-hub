@@ -1,0 +1,12 @@
+{
+  "building": "chapel",
+  "shots": [
+    "artifacts/screenshots/fort-civic/chapel/chapel-lineup.webp",
+    "artifacts/screenshots/fort-civic/chapel/chapel-lv1.webp",
+    "artifacts/screenshots/fort-civic/chapel/chapel-lv3.webp",
+    "artifacts/screenshots/fort-civic/chapel/chapel-lv5.webp",
+    "artifacts/screenshots/fort-civic/chapel/chapel-construction.webp",
+    "artifacts/screenshots/fort-civic/chapel/chapel-night.webp"
+  ],
+  "errors": []
+}

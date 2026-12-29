@@ -1,0 +1,192 @@
+/* NEON-FIX-01 (Event Accessibility & Persistent History) and NEON-FIX-03 (Construction Transparency) regression tests. */
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { Realm, costOf } from "../../pillars/mythos/fort/js/realm.js";
+import { Haul } from "../../pillars/mythos/fort/js/haul.js";
+import { Villagers } from "../../pillars/mythos/fort/js/villagers.js";
+import { Court } from "../../pillars/mythos/fort/js/court.js";
+import { Voice, roost } from "../../pillars/mythos/fort/js/warn.js";
+import { constructionReport, buildReadout } from "../../pillars/mythos/fort/js/foreman.js";
+import { goodsOf } from "../../pillars/mythos/fort/js/goods.js";
+import { FOOT, footFor, tilesOf } from "../../pillars/mythos/fort/js/pieces.js";
+
+let seq = 0;
+const B = (type, x, y, o = {}) => ({
+  id: "ec" + seq++,
+  owner: "joseph",
+  type,
+  x,
+  y,
+  rotation: 0,
+  level: 1,
+  ...(FOOT[type] ? { foot: footFor(type, o.rotation || 0) } : {}),
+  ...o
+});
+
+function world(blocks) {
+  const w = {
+    list: blocks,
+    plot: { x0: 2125, y0: 2125 },
+    camp: [2500, 2500],
+    town: () => w.list,
+    at: null,
+    index() {
+      const m = new Map();
+      for (const b of w.list) {
+        for (const [x, y] of tilesOf(b)) {
+          const k = x + "," + y;
+          const s = m.get(k);
+          s ? s.push(b) : m.set(k, [b]);
+        }
+      }
+      w.at = m;
+      w.of = w.list;
+    },
+    get(x, y) {
+      if (w.of !== w.list) w.index();
+      return w.at.get(Math.floor(x) + "," + Math.floor(y)) || [];
+    },
+    name: (x, y) => {
+      const s = w.get(x, y);
+      return s.length ? s[s.length - 1].type : "";
+    },
+    wet: () => false,
+    steep: () => false
+  };
+  return w;
+}
+
+test("NEON-FIX-01: toast layer sits above open side toolbar in CSS and perch avoids #side", () => {
+  const css = readFileSync(new URL("../../pillars/mythos/fort/fort.css", import.meta.url), "utf8");
+  const warnSrc = readFileSync(new URL("../../pillars/mythos/fort/js/warn.js", import.meta.url), "utf8");
+  const toastMatches = [...css.matchAll(/#toast\{z-index:(\d+)\}/g)].map((m) => Number(m[1]));
+  const sideMatch = css.match(/#side\[data-open\]\{z-index:(\d+)\}/);
+  assert.ok(toastMatches.length >= 1 && sideMatch);
+  const effectiveToastZ = toastMatches[toastMatches.length - 1];
+  const sideZ = Number(sideMatch[1]);
+  assert.ok(effectiveToastZ > sideZ, `toast z-index (${effectiveToastZ}) must exceed #side[data-open] (${sideZ})`);
+  assert.match(warnSrc, /"#side"/, "perch() must include #side as an obstacle");
+
+  // Mobile roost keeps toast clear of overlapping top & bottom chrome
+  const q = roost(300, 52, 390, 844, [{ left: 0, right: 390, top: 680, bottom: 844 }], [{ left: 0, right: 390, top: 0, bottom: 160 }], false);
+  assert.equal(q.at, "above");
+  assert.ok(q.up >= 844 - 680 + 10);
+});
+
+test("NEON-FIX-01: Voice maintains persistent event history and recovers missed actionable events", () => {
+  const origAdd = globalThis.addEventListener;
+  globalThis.addEventListener = () => {};
+  try {
+    let triggered = 0;
+    const fakeToast = {
+      classList: {
+        _s: new Set(),
+        contains(k) { return this._s.has(k); },
+        add(...ks) { ks.forEach((k) => this._s.add(k)); },
+        remove(...ks) { ks.forEach((k) => this._s.delete(k)); },
+        toggle(k, v) { v ? this._s.add(k) : this._s.delete(k); }
+      },
+      style: { _p: {}, getPropertyValue(k) { return this._p[k] || ""; }, setProperty(k, v) { this._p[k] = v; } },
+      dataset: {},
+      replaceChildren() {},
+      getBoundingClientRect() { return { width: 200, height: 48 }; },
+      parentNode: null
+    };
+    const v = new Voice({
+      $: () => fakeToast,
+      el: (tag, attrs, ...kids) => ({ tag, attrs, kids }),
+      boxes: () => [],
+      test: true
+    });
+    v.perch = () => {};
+    v.say("A family asks for a well.", 5500, "Hear them", () => { triggered++; });
+    v.say("Timber shipment stored.", 4000);
+
+    const hist = v.history();
+    assert.equal(hist.length, 2);
+    assert.equal(hist[0].text, "Timber shipment stored.");
+    assert.equal(hist[1].text, "A family asks for a well.");
+    assert.equal(hist[1].hasAction, true);
+
+    const pending = v.pendingActions();
+    assert.equal(pending.length, 1);
+    assert.equal(v.triggerEvent(pending[0].id), true);
+    assert.equal(triggered, 1);
+    assert.equal(v.pendingActions().length, 0, "triggered event no longer pending");
+  } finally {
+    globalThis.addEventListener = origAdd;
+  }
+});
+
+test("NEON-FIX-01: Court persists event history and clear outcomes across save/restore and exposes pending()", () => {
+  const blocks = [
+    B("house", 2500, 2500), B("house", 2504, 2500), B("house", 2508, 2500),
+    B("house", 2512, 2500), B("house", 2516, 2500), B("well", 2506, 2504)
+  ];
+  const w = world(blocks);
+  const r = new Realm(w);
+  r.people = new Villagers(r, null, 1e12);
+  r.census();
+  const court = new Court(r, null, 1e12);
+  const opened = court.open("quarrel") || court.open();
+  assert.ok(opened, "court case opened");
+  assert.equal(court.pending().k, opened.k);
+
+  const choiceKey = opened.opts[opened.opts.length - 1].k;
+  const err = court.decide(choiceKey);
+  assert.equal(err, "");
+  assert.equal(court.pending(), null);
+  assert.equal(court.history.length, 1);
+  assert.equal(court.history[0].k, opened.k);
+  assert.ok(court.history[0].outcome.length > 0);
+
+  const saved = JSON.parse(JSON.stringify(court.save()));
+  const court2 = new Court(r, saved, 1e12 + 5000);
+  assert.equal(court2.history.length, 1);
+  assert.equal(court2.history[0].outcome, court.history[0].outcome);
+});
+
+test("NEON-FIX-03: constructionReport exposes missing materials, assigned workers, active deliveries, and delay reasons while preserving buildReadout", () => {
+  const wh = B("warehouse", 2504, 2500, { level: 1 });
+  const hs = B("house", 2516, 2500, { level: 1 });
+  const w = world([wh, hs]);
+  const r = new Realm(w);
+  const haul = new Haul(r);
+  r.census();
+
+  const cost = costOf("house", 1);
+  assert.ok(r.pay(cost, 1, "house"));
+  const wk = (r.works[hs.id] = { k: "up", t: 0, T: 60, hands: 1, eta: 0, wait: 1 });
+  haul.bill(wk, goodsOf(cost, "house"));
+  wk.got.stone = 20;
+
+  // Add an active cart in transit with 40 stone
+  haul.hands.push({
+    id: 7, cart: true, x: 2510, y: 2500, a: 0, st: "carry",
+    w: hs.id, load: { stone: 40 }, drops: [{ id: hs.id, load: { stone: 40 }, yard: [2516, 2500] }],
+    path: { P: [[2510, 2500], [2516, 2500]], D: [0, 6], L: 6 }, s: 1, t: 0, walked: 1
+  });
+
+  const rep = constructionReport(r, hs.id, wk);
+  assert.equal(rep.status, "short");
+  assert.equal(rep.workers.assigned, 1);
+  assert.ok(rep.workers.required >= 1);
+  assert.equal(rep.deliveries.length, 1);
+  assert.equal(rep.deliveries[0].carrierType, "cart");
+  assert.equal(rep.deliveries[0].state, "in_transit");
+  assert.equal(rep.deliveries[0].load.stone, 40);
+  assert.ok(rep.deliveries[0].etaSeconds > 0);
+
+  const stoneMat = rep.materials.find((m) => m.good === "stone");
+  assert.ok(stoneMat);
+  assert.equal(stoneMat.delivered, 20);
+  assert.equal(stoneMat.inTransit, 40);
+  assert.equal(stoneMat.remaining, stoneMat.required - 20);
+  assert.match(rep.reason, /Waiting for/);
+
+  // Existing Astra buildReadout still works intact
+  const readout = buildReadout(r, hs.id, null, haul.hands[0]);
+  assert.equal(readout.length, 2);
+  assert.match(readout[0], /Cart on the way/);
+});
