@@ -209,20 +209,20 @@ export class Realm {
     const F = this.work * this.joy, slow = this.hungry ? .5 : 1, old = this.yards || new Map(), Y = new Map(); this.made = {}; for (const f of this.fields ? this.fields.L : []) { const k = "field|" + f.id, o = old.get(k), at = this.fields.yard(f), v = this.fields.rate(f) * this.joy; Y.set(k, o ? Object.assign(o, { x: at[0], y: at[1] }) : { k, b: f.b, make: {}, goods: {}, kinds: {}, x: at[0], y: at[1] }); this.made.food = (this.made.food || 0) + v; }
     for (const s of this.slots) { if (this.fields && s.b.type === "farm") continue; const b = s.b, m = MAKES[b.type], k = isSurface(b.type) || !b.foot ? `${b.type}|${b.x >> 2}|${b.y >> 2}` : b.id; let y = Y.get(k); for (const r of OUT) { if (!m[r] || r === "clay" && !(this.has && this.has.kiln) || r === "sand" && !(this.has && this.has.glassworks) || r === "milk" && !(this.has && this.has.dairy)) continue; if (!y) { const o = old.get(k); Y.set(k, y = o ? Object.assign(o, { make: {}, fells: 0, b }) : { k, b, make: {}, goods: {} }); if (!o) { const d = k === b.id ? this.door(b) : [b.x + .5, b.y + .5]; y.x = d[0]; y.y = d[1]; } } const up = r === "iron" && this.smelt > 0, q = up ? "ore" : r; let v = m[r] * s.l * F * (b.type === "dock" && this.traders && this.traders.crafts.north ? 1.5 : 1) * (this.kit && this.kit.roped && HAULS[b.type] ? HAULS[b.type] : 1) * (r === "food" ? 1 : slow) * (up ? ORE : 1); if (b.type === "lumber" && this.hearths) { y.fells = (y.fells || 0) + v; v *= this.hearths.timber(b); } y.make[q] = (y.make[q] || 0) + v; this.made[q] = (this.made[q] || 0) + v; } /* and what comes from deeper down (deep.js) */ if (y && b.type === "mine" && this.deep) for (const [g, q] of this.deep.yields(b)) { const v = m.iron * s.l * F * slow * q; y.make[g] = (y.make[g] || 0) + v; this.made[g] = (this.made[g] || 0) + v; } } if (this.smelt > 0) this.made.iron = this.smelt * F * slow;
     for (const s of this.slots) if (RECIPE[s.b.type]) { const b = s.b, o = old.get(b.id), d = this.door(b); if (o && o.tray) Y.set(b.id, Object.assign(o, { b, make: {}, big: s.l / MORE(b.level || 1) })); else Y.set(b.id, { k: b.id, b, make: {}, goods: {}, tray: {}, big: s.l / MORE(b.level || 1), x: d[0], y: d[1] }); }
-    // A closed workshop loses its work slot, not its already paid batch. Keep
-    // the yard mounted at zero pace. A reload accounts for inputs in Trades.owed.
-    for (const b of this.w.town()) if (keepsBatch(b.type) && !Y.has(b.id) && this.works[b.id]?.k !== "up") {
-      const y = old.get(b.id), [x,z] = this.door(b);
-      Y.set(b.id, y ? Object.assign(y, { b, x, y:z }) : { k:b.id, b, make:{}, goods:{}, tray:{}, x, y:z });
-    }
-    // Leave the actual ore on the mine apron during stoppages. No income
-    // without an active slot. Porters can finish their existing collection.
-    for(const y of old.values())if(y.b?.type==="mine"&&y.k===y.b.id){
-      const active=Y.has(y.k);
-      if(!active && this.has.mine && this.w.town().some(b=>b.id===y.k&&b.type==="mine")){
-        y.make={}; Y.set(y.k,y);
+    // Keep the idle yards on the same pass through the town. Porters can
+    // still collect the stock. Only a staffed mine receives fresh ore.
+    for (const b of this.w.town()) {
+      if (b.type === "mine" && b.foot) {
+        const y = old.get(b.id);
+        if (!y) continue;
+        const active = Y.has(b.id);
+        if (!active) Y.set(b.id, Object.assign(y, { b, make:{} }));
+        holdHoist(y, this.t, !active);
+      } else if (keepsBatch(b.type) && !Y.has(b.id) && this.works[b.id]?.k !== "up") {
+        // Keep a paid batch at zero pace. Trades.owed handles a reload.
+        const y = old.get(b.id), [x,z] = this.door(b);
+        Y.set(b.id, y ? Object.assign(y, { b, x, y:z }) : { k:b.id, b, make:{}, goods:{}, tray:{}, x, y:z });
       }
-      holdHoist(y,this.t,!active);
     }
     // Pausing the last active face must not teleport the rack to storage.
     // An existing yard stays available to porters while production is off.

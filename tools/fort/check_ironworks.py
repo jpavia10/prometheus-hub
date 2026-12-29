@@ -172,8 +172,11 @@ def chain(browser, root, folder, level):
     if level == 5:
         result = page.evaluate(OUTPUT)
         print("Zero ore and iron to tools", result, flush=True)
-        assert result["orders"]["forge"]["need"]["ore"] == 20
-        assert result["orders"]["smithy"]["need"]["iron"] == 12
+        assert result["orders"] == {
+            "charcoal": {"need": {"logs": 20}, "out": {"charcoal": 12}},
+            "forge": {"need": {"ore": 20, "charcoal": 5}, "out": {"iron": 20}},
+            "smithy": {"need": {"iron": 12}, "out": {"tools": 3}},
+        }, result
         assert result["receipt"]["tools"] == 3
     assert not errors, errors
     page.close()
@@ -192,7 +195,9 @@ if __name__ == "__main__":
         browser = p.chromium.launch(executable_path=opts.chromium, args=[
             "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
         for i, shop in enumerate([opts.shop] if opts.shop else ["forge", "smithy", "charcoal", "mine"]):
-            for j, level in enumerate([1, 3, 5]):
+            # Legacy grade 2 mines already have rails and must offer the Cart view.
+            levels = (1, 2, 3, 5) if shop == 'mine' else (1, 3, 5)
+            for j, level in enumerate(levels):
                 if shop == "mine":
                     chain(browser, opts.root, opts.shots, level)
                 else:

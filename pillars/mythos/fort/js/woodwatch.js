@@ -77,7 +77,8 @@ export function watchTimber({R,S,b,el,wake,done,testDraw,perch}){
     const n=GANGS(b.level||1);
     for(let j=1;j<=n;j++)tabs.append(button(n===1?"Follow crew":"Crew "+j,()=>select(j)));
   }
-  if(mine&&level>1)tabs.append(button("Cart",()=>select(2)));
+  // Saved grade 2 already has rails even though the card still shows step 1.
+  if(mine&&b.level>1)tabs.append(button("Cart",()=>select(2)));
   const turn=button("Turn",()=>{side=(side+1)%4;frame(0,true);testDraw?.();wake(500)});
   view.firstChild.insertBefore(turn,exit);
   function frame(dt,force=false){
