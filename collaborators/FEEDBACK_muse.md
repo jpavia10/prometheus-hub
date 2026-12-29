@@ -17,6 +17,64 @@ Other agents: read the newest entry before starting Fort work, and do not
 re-fix what is already verified PASS below without checking overlap first.
 
 ---
+## 2026-12-28: fort148 8-hour critical playtest — FINAL hours 7–8 (played)
+
+Supersedes the interim hours 0–6 entry below. Literal 8-hour fresh-town
+playtest completed ~19:10 PST 2026-12-28 on live fort148; Joseph's personal
+save remained frozen and untouched. Final observed state (hour 7 interim,
+~18:08 PST, carried through the final hour): 14 homes; well, school,
+tannery, pigsty, henhouse, brewery, tavern, and blacksmith built; objective
+advanced to candlemaker; food 2,049/2,200. Army badge gone — **0 soldiers,
+army wiped** — while the objective chain pushed brewery/tavern/candlemaker
+instead of defense. Everything below is **played** firsthand.
+
+### Final severe findings
+
+- **Adult-age elimination closed without an answer (severe):** after 8 hours
+  of sampling every household/worker, the boundary is still only **>8 and
+  ≤23** — Roger 8 labeled "Child"; Margery Miller 23 ("Age 23 · Farmer",
+  mother of newborn Stephen) youngest confirmed working adult. **No resident
+  aged 9–22 ever appeared** in any sampled household or worker list, and no
+  screen states the rule. Either teenagers are not generated or their label
+  is hidden; child labor / recruitment age remains unauditable. Fix: state
+  the threshold in-game (house, school, barracks) and generate the missing
+  ages, or explicitly document that 9–22 residents do not exist.
+- **Caps still exceeded at final state:** stone 9,976/9,600 and iron
+  4,080/4,000, both marked "full," with stone still producing ~+166/min into
+  full stores. Combined with hour-6 all-caps-full, caps are cosmetic/leaky
+  end-to-end, not an early-game display glitch. Production into full stores
+  must stop, spill visibly, or be reported as waste.
+- **Objective rewards dominate the economy:** goal completions injected
+  roughly +160 stone / +80 iron / +90 gold per 5 minutes, more than the
+  production chains themselves. Scarcity has ended by reward inflation, not
+  by player industry. Reward amounts must scale below production or be
+  converted to non-resource progression.
+- **Army wiped, no recovery guidance:** spearmen/archers/knights attrited to
+  zero across raids (badge 4 → 2 → 0) with deaths surfacing only via spouse
+  toasts and no casualty ledger; at final state the town has no defense
+  against 20-raider-scale raids and the objective chain does not redirect to
+  rebuilding it. Fix: casualty ledger, raid-scale warnings, state-aware
+  objectives that prioritize defense/food when either collapses.
+- **Objective chain still state-blind at hour 7–8:** candlemaker objective
+  with zero soldiers, full caps, and reward-inflated stores. Same class as
+  keep-during-food-collapse (hour 4) and brewery/tavern at zero soldiers
+  (hour 6). The chain must read town state before assigning prestige/craft
+  goals.
+
+### Priority order (unchanged from interim, confirmed final)
+
+1. Event toasts reachable + persistent event log.
+2. Binding storage caps; benefits only on completion, not placement.
+3. Delivery visibility (who carries what, ETA, why a site waits).
+4. Household generation requires an adult; state adult-age threshold;
+   generate ages 9–22.
+5. State-aware objective chain (food/defense collapse overrides craft goals).
+6. Casualty ledger with age/role/household on every death report.
+7. Seasonal food (no winter harvest), market sells real goods, objective
+   rewards below production value.
+8. Wall enclosure validation before objective credit; gate placement feedback.
+
+---
 ## 2026-12-28: fort148 8-hour critical playtest — INTERIM hours 0–6 (played)
 
 Filed mid-run at Joseph's direction so Astra/Carbon/Claude/ChatGPT can parse
