@@ -1,3 +1,4 @@
+import { GRADE } from "./kit.js";
 /* Presentation only. A pose is a sample of the reserved batch in Trades.
    Never advance the job here, even for a worker, a close-up or a spark. */
 const unit=x=>Math.max(0,Math.min(1,x));
@@ -8,7 +9,7 @@ export const SHOPS={
   forge:["Clay bloomery","Stone bloomery","Ironworks"],
   smithy:["Tool smith","Bladesmith","Armourer"]
 };
-export const metalShop=type=>type==="forge";
+export const metalShop=type=>type==="forge"||type==="smithy";
 export const FUELS=["coal","charcoal","firewood","logs"];
 const tasks={tools:"tool heads",arms:"blades",mail:"mail rings",shoes:"horseshoes",arrows:"arrowheads"};
 const waits={still:"Waiting for workers",full:"Waiting for pickup",enough:"Demand met",wait:"Waiting for supplies"};
@@ -48,7 +49,7 @@ export function heatOf(R,y){
     p.impact=active&&p.strike&&f>=BLOW ? (f-BLOW)/(1-BLOW) : -1;
     p.finish=smooth((progress-.72)/.10);
     p.grind=product==="arms"&&y.b.level>1;
-    p.wheel=p.grind?7*tau*unit((progress-.82)/.12):0;
+    p.wheel=p.grind?3*tau*unit((progress-.82)/.12):0;
     p.quench=smooth((progress-(p.grind?.94:.82))/(p.grind?.06:.18));
     p.stage ||= progress<.13?"Heating the iron":progress<.72?"Hammering "+tasks[product]:
       p.grind&&progress<.94?"Grinding the edge":"Quenching "+tasks[product];
@@ -63,5 +64,8 @@ export function metalLabel(R,y){
   const basket=goods(y.goods);
   const batch=run?goods(run.need)+" → "+goods(run.out):
     goods(y.tray)?"On hand · "+goods(y.tray):"";
-  return [title,[batch,basket&&"Pickup · "+basket].filter(Boolean).join("   |   ")||"Tray empty"];
+  const master=y.b.type==="smithy"&&R.kit?.master();
+  const credit=master&&master.w===y.b.id?
+    GRADE[R.kit.grade()]+" "+R.people.name(master)+" · "+Math.floor(R.kit.skill.get(master.id)||0)+" made":"";
+  return [title,[batch,basket&&"Pickup · "+basket,credit].filter(Boolean).join("   |   ")||"Tray empty"];
 }

@@ -166,3 +166,47 @@ test("bellows pivot follows the true workshop floor through four quarter turns",
     assert.ok(Math.abs(Math.hypot(A[0]-3,A[2]-5)-Math.hypot(FURNACE.hinge,FURNACE.z))<1e-6);
   }
 });
+
+import { SMITH_PARTS,drawSmith } from "../../pillars/mythos/fort/js/blacksmith.js";
+import { WORKS_IRON } from "../../pillars/mythos/fort/js/trades.js";
+test("the five actual smithy products get distinct blanks and only a blade turns the hone",()=>{
+  const {R,y}=workshop("smithy",{iron:12}), distinct=new Set();
+  y.b.level=5;
+  for(const [name,part] of Object.entries(SMITH_PARTS)){
+    assert.equal(RIGS[name],part);
+    const m=new Mesh(0);part(m);assert.ok(m.p.length&&m.p.every(Number.isFinite),name);
+  }
+  for(const [product,recipe] of Object.entries(WORKS_IRON)){
+    const out=recipe.make();
+    const frame=progress=>{
+      y.run={need:recipe.need,out,t:progress*24,T:24};
+      const parts=[],crew=[],steam=[];
+      drawSmith((...a)=>parts.push(a),y,heatOf(R,y),(...a)=>crew.push(a),true,(...a)=>steam.push(a));
+      for(const [, ...coords] of parts)assert.ok(coords.every(Number.isFinite));
+      assert.equal(crew.length,1);
+      return {parts,crew,steam};
+    };
+    const hit=frame(.13+.59*4.78/12);
+    assert.ok(hit.parts.some(([k])=>k==="coalSpark"));
+    assert.equal(hit.crew[0][3],33);
+    assert.ok(hit.crew[0][4]<.04);
+    const blank=hit.parts.find(([k])=>k.startsWith("hot"));
+    distinct.add(blank[0]);
+    assert.equal(blank[2],.189);
+    const up=frame(.13+.59*4.57/12);
+    assert.equal(up.crew[0][4],1);
+    assert.ok(!up.parts.some(([k])=>k==="coalSpark"));
+    const finish=frame(.86);
+    assert.equal(finish.parts.find(([k])=>k==="millSpinHone")[4]!==0,product==="arms");
+    const cool=frame(.995);
+    assert.ok(cool.steam.length);
+    assert.ok(cool.parts.some(([k])=>k===blank[0]+"Cold"));
+  }
+  assert.equal(distinct.size,5);
+});
+test("smithy and additions build all three detail levels including old grades",()=>{
+  for(let d=0;d<3;d++)for(let l=1;l<=5;l++){
+    const m=new Mesh(d);MODELS.big_smithy(m,l);
+    assert.ok(m.p.length&&m.p.every(Number.isFinite));
+  }
+});

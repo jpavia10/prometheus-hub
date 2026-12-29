@@ -77,6 +77,13 @@ void main(){ vec3 p=position*1., n=nrm.xyz; int b=int(mtl.x+.5), a=int(iB.x+.5);
       aL=vec2(.97,-.08);eL=.39;lean=.34-.29*lift;
       tw=.16-.34*lift;hd=.10;lL=.24;lR=-.11;kL=.24+.12*(1.-lift);kR=.15;
     }
+    // Forge hammer. At t=0 the face lies level on the work. The wrist
+    // rolls back as the elbow lifts. The left hand stays on the tongs.
+    else if(a==33){
+      lean=.29; hd=-.13; lL=.21; lR=-.19; kL=.23; kR=.14;
+      aL=vec2(1.25,0.); eL=.70;
+      aR=vec2(1.335+.90*t,0.); eR=.95+.18*t; wp=-1.995+.52*t;
+    }
     // Bellows crossbar. t is the actual board angle in radians.
     else if(a==34){
       lean=.22+.22*(.28-t)/.19; hd=-.12; lL=.21; lR=-.22; kR=.14; kL=.20;
@@ -92,6 +99,14 @@ void main(){ vec3 p=position*1., n=nrm.xyz; int b=int(mtl.x+.5), a=int(iB.x+.5);
       float elbow=acos(clamp((y*y+z*z-.145*.145-.1256*.1256)/(.29*.1256),-.99,.999));
       aL=aR=vec2(atan(z,-y)-atan(.1256*sin(elbow),.145+.1256*cos(elbow))+lean,0.);
       eL=eR=elbow-.241;
+    }
+    else if(a==36){ // In transit t is the height of the steel in the tongs.
+      lean=.28+.38*(1.-smoothstep(.11,.23,t));hd=-.12;
+      float y=(t+.004-.026)/iB.w-.46-.285*cos(lean), z=.0845/iB.w-.285*sin(lean);
+      float elbow=acos(clamp((y*y+z*z-.145*.145-.1256*.1256)/(.29*.1256),-.99,.999));
+      aL=vec2(atan(z,-y)-atan(.1256*sin(elbow),.145+.1256*cos(elbow))+lean,0.);
+      eL=elbow-.241;aR=vec2(.46,.17);eR=.39;
+      lL=.28*sin(t*88.);lR=-lL;kL=.19;kR=.16;
     }
     else if(a==26){ aL=vec2(.30+.16*S,.10); aR=vec2(.30-.16*S,.10); eL=1.08+.20*S; eR=1.08-.20*S; hd=.24+.05*sin(t*2.); hy=.10*C; lean=-.05; lL=.10; lR=-.06; }
     bool L=b==2||b==4||b==6||b==8||b==11; float sx=L?-1.:1.;
