@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "carbon-fort-civic-scriptorium-20261229-1123",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52509052212",
+   "before": {
+    "ref": "main",
+    "commit": "50cc8780ed2f4432c3e3fbfb0a85f2c39c496057"
+   },
+   "after": {
+    "ref": "carbon/fort-civic-scriptorium",
+    "commit": "ffbb6aa5f65c21ec6aeafeb9e81c6aea57394fa6"
+   },
+   "taken": "2026-12-29T11:27:33Z"
+  },
+  {
    "label": "carbon-fort-civic-apothecary-20261229-1112",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52507383300",
