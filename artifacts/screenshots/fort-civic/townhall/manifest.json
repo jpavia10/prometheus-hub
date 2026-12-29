@@ -1,0 +1,15 @@
+{
+  "building": "townhall",
+  "shots": [
+    "artifacts/screenshots/fort-civic/townhall/townhall-lineup.webp",
+    "artifacts/screenshots/fort-civic/townhall/townhall-lv1.webp",
+    "artifacts/screenshots/fort-civic/townhall/townhall-lv2.webp",
+    "artifacts/screenshots/fort-civic/townhall/townhall-lv3.webp",
+    "artifacts/screenshots/fort-civic/townhall/townhall-lv4.webp",
+    "artifacts/screenshots/fort-civic/townhall/townhall-lv5.webp",
+    "artifacts/screenshots/fort-civic/townhall/townhall-construction.webp",
+    "artifacts/screenshots/fort-civic/townhall/townhall-night.webp"
+  ],
+  "errors": [],
+  "notes": "townhall-construction.webp re-captured cleanly at 48% progress with rafters and builders camp visible (0 errors); night shot confirmed at Summer 10 pm."
+}
