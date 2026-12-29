@@ -34,12 +34,12 @@ export function cutting(run) {
 
 // Use precisely the ground samples, elevation and core of Scene.stand.
 // The exit tile of an enlarged workshop can be a long way from its saw.
-export function timberOrigin(b, land) {
+export function timberOrigin(b, land, allowSmall=false) {
   const f = b.foot;
   if (!f) return null;
   const [i,j,w,d,side,plan] = f;
   const core = plan && coreOf(plan);
-  if (plan && (!core || core.n === 1)) return null;
+  if (plan && (!core || (core.n === 1 && !allowSmall))) return null;
   const x = b.x - i, z = b.y - j;
   let h = -9;
   for (const [u,v] of [[0,0],[1,0],[0,1],[1,1],[.5,.5]])

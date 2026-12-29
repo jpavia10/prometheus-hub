@@ -1,3 +1,5 @@
+import { baking } from "./bakehouse.js";
+import { foodOrigin } from "./grist.js";
 /* What people eat and drink besides what grows: bread from a mill and an oven, beer, cider and mead from the brewery, and wine from the press house (Joseph, 23 Dec 2026: "We also need wine and other vices").
    The rules are in trades.js (who makes what of what) and comforts.js (who drinks it, and what the morning is like). Here is what is seen of it. */
 import { MAT as M, tone } from "./build.js"; import { BIG, wing, barrel, lamp, post, table, floor, tree } from "./big.js";
@@ -39,7 +41,11 @@ const HANDS = {
 };
 export function brewing(c, T, t, size, big, night, put, shown) {
   const S = c.S, L = c.L, R = c.realm, Q = R && R.trades; if (!Q || S.cam.z < 11 || night > .85) return;
-  for (const y of Q.yards()) { const b = y.b, f = b.foot || [0, 0, 1, 1, b.rotation || 0], H = HANDS[b.type]; if (!H) continue; const core = y.core || [b.x - f[0] + f[2] / 2, b.y - f[1] + f[3] / 2]; if (!shown(S.project(core[0], L.heightAt(...core), core[1]), 3 * S.cam.z)) continue; const yaw = (f[4] || 0) * HP, C = Math.cos(yaw), D = Math.sin(yaw), h0 = L.heightAt(...core) + .027, at = (u, v) => [core[0] + C * u + D * v, core[1] - D * u + C * v];
+  for (const y of Q.yards()) {
+    const b=y.b;
+    if(b.type==="bakery" && foodOrigin(b,S)){baking(c,T,y,night,put,shown);continue;}
+    if(c.peek?.on?.b.id===b.id && (b.type==="windmill"||b.type==="watermill"))continue;
+    const f = b.foot || [0, 0, 1, 1, b.rotation || 0], H = HANDS[b.type]; if (!H) continue; const core = y.core || [b.x - f[0] + f[2] / 2, b.y - f[1] + f[3] / 2]; if (!shown(S.project(core[0], L.heightAt(...core), core[1]), 3 * S.cam.z)) continue; const yaw = (f[4] || 0) * HP, C = Math.cos(yaw), D = Math.sin(yaw), h0 = L.heightAt(...core) + .027, at = (u, v) => [core[0] + C * u + D * v, core[1] - D * u + C * v];
     H(b.level || 1).forEach(([u, v, a, act, who, pace, gear, up], i) => { if (!y.run && i || !y.run && up) return; const m = c.part(`${b.id}/h${i}`, (p) => p.w === b.id && (who === "woman") === !!p.s, (p) => p.w === b.id, (p) => !p.w && R.people.age(p) >= 14); if (m === null) return; const [x, z] = at(u, v), sway = up ? Math.sin(t * 1.1 + i * 2) * .03 : 0; put(who, x + sway, z, h0 + (up || 0), yaw + a + (up ? Math.sin(t * .5 + i) * .8 : 0), y.run ? act : 0, t * (y.run ? pace : 1) + i, fr(i * .37 + b.x * .11), [.16, .10, .05], y.run && gear ? [gear] : null, 1, m || null); }); }
 }
 /* the tables in front of a tavern (big.js), and who sits at them of an evening with a mug in his hand */

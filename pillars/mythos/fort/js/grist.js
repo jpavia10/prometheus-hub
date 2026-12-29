@@ -1,6 +1,7 @@
 /* Mill and bakehouse work samples a batch already paid for by Trades.
    No frame timer, synthetic inventory, recipe constants or save fields. */
 import { MAT as M, tone } from "./build.js";
+import { CORE_K } from "./estate.js";
 import { localRig, timberOrigin } from "./milldrive.js";
 
 
@@ -161,7 +162,12 @@ export function drawStones(R,o,T) {
 
 // Match the bakery's fitted orientation and scale, including tighter streets.
 export function foodOrigin(b,S){
-  if(b.foot)return b.type==="bakery"?null:timberOrigin(b,S.land);
+  if(b.foot){
+    const small=b.type==="bakery";
+    const o=timberOrigin(b,S.land,small);
+    if(small&&o)o.k=CORE_K;
+    return o;
+  }
   const plot=S.land.plots.find(p=>p.owner==="joseph");
   if(!plot||b.type!=="bakery")return null;
   const x=b.x+.5,z=b.y+.5;

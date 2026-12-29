@@ -169,8 +169,8 @@ export function watchTimber({R,S,peek,b,el,wake,done,testDraw,perch,construction
         const u=oven?.216*k:m.x,v=oven?.268*k:m.z;
         x+=Math.cos(origin.yaw)*u+Math.sin(origin.yaw)*v;
         z+=Math.cos(origin.yaw)*v-Math.sin(origin.yaw)*u;
-        wide=oven?.75*k:.86;
-        tall=oven?.78*k:.8;
+        wide=oven?.635*k:.86;
+        tall=oven?.68*k:.8;
         lift=oven?.165*k:m.base+cut.f*m.st+.095;
       }else{
         wide=oven?1.65*k:water?2.86:3.02;

@@ -4,8 +4,8 @@ import { MAT as M, tone } from "./build.js"; import { MODELS } from "./models.js
 import { barrel, crate, sack, lamp, post, tree, bush, bed, dummy, rack, target, logs, table, cart, stall } from "./big.js";
 const PI = Math.PI, HP = PI / 2, fr = (v) => v - Math.floor(v), h2 = (a, b, c = 0) => fr(Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453), WOOD = "#8a6442", DARKW = "#5b412b";
 /* the building itself: which model, and how large it stands on its ground */
-const YARDED = new Set(["warehouse", "granary", "sawmill", "lumber"]); /* his own are drawn with a clear yard: what lies there is what he really has (sites.js) */
-export const coreKey = (type, big) => (big ? "big_" + (YARDED.has(type) ? type + "yard" : type) : type);
+const YARDED = new Set(["warehouse", "granary", "sawmill", "lumber", "windmill", "watermill"]); /* his own are drawn with a clear yard: what lies there is what he really has (sites.js) */
+export const coreKey = (type, big) => (big ? "big_" + (YARDED.has(type) ? type + "yard" : type) : type==="bakery"?"core_bakery":type);
 export const CORE_K = 1.12;
 /* everything but the building itself. K: its ground in the plan, or null for a home. own: the tile the small choices are counted from, so that what stands keeps its look as he adds to it */
 export function rest(B, plan, l, face, own, type) { for (const g of piecesOf(plan, l, face, own, type)) if (g.what !== "core") g.draw(B); }
