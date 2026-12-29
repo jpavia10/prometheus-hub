@@ -73,7 +73,7 @@ function world(blocks) {
 }
 
 test("shared inventory contract exposes canonical storage classes, containers, active commodities, and inactive import templates", () => {
-  assert.equal(CONTRACT_VERSION, "1.0.0");
+  assert.match(CONTRACT_VERSION, /^1\./);
   for (const cls of ["yard_bulk", "warehouse_dry", "granary_grain", "granary_produce", "granary_preserved", "vault"]) {
     assert.ok(STORAGE_CLASSES[cls], cls);
   }

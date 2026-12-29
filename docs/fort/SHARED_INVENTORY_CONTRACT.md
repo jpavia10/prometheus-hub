@@ -91,3 +91,22 @@ const alloc = allocateStorage(R);
 sum(warehouses[i].goods[g] + granaries[i].goods[g] + vaults[i].goods[g]) + camp.goods[g] + (overflow[g] || 0) === Math.floor(kept[g])
 ```
 Granary `larder` varieties (`wheat`, `rye`, `oats`, `barley`, `bread`, `fruit`, `greens`, `fish`, `venison`, `ham`, `mutton`, `honey`, `eggs`, etc.) are partitioned proportionally across completed granaries (and camp when no granary exists) with ready-to-render container counts in `slot.containers[variety]`.
+
+---
+
+## Contract v1.1.0 — Deterministic Warehouse & Bay Manifest (Astra Integration)
+
+Added in `pillars/mythos/fort/js/inventory.js` (`CONTRACT_VERSION = "1.1.0"`):
+
+- **Authoritative Commodity Metadata (`commoditySpec(id)`)**: Every registered commodity (including `RES`, `WOOD`, `WARES`, `LARDER_VARIETIES`, and inactive `IMPORT_TEMPLATES`) now carries:
+  - `storageClass`: `yard_bulk` | `warehouse_dry` | `granary_grain` | `granary_produce` | `granary_preserved` | `vault`
+  - `container`: calibrated physical container (`log_rick`, `beam_stack`, `plank_stack`, `stone_block`, `brick_stack`, `ore_bin`, `bin`, `sack`, `crate`, `barrel`, `amphora`, `bale`, `rack`, `chest`, `coffer`)
+  - `parcelForm`: 1:1 aligned with `provisions.js` (`sack`, `grain`, `tray`, `cool`, `jar`, `wheel`, `cask`, `lock`, `ingots`, `case`, `bale`, or outdoor stack id)
+  - `bay`: deterministic interior/apron bay index (`0` provisions, `1` tools/metal/valuables, `2` dry wares/textiles/bulk, `3` outdoor apron/yard)
+  - `unitsPerContainer` & `capacityCost` (`0.25` for firewood, `1` default)
+- **Per-Building Manifest (`warehouseManifest(R)` / `warehouseView(R, buildingId)`)**:
+  - Returns `{ id, type, level, x, z, up, yaw, capacity, stored, larder, reserved, incoming, outgoing, overflow, bays }`.
+  - `bays[0..3]` contains deterministically sorted `{ commodity, label, quantity, storageClass, container, parcelForm, bay, unitsPerContainer, fullContainers, partialUnits, totalContainers, capacityCost, capacityUsed }` entries for direct consumption by Astra's shelf/crate/barrel/sack/material-stack renderer.
+  - Exposes active `incoming` and `outgoing` transit jobs from `R.haul.jobs`, paid `reserved` goods awaiting pickup, and explicit `overflow` without silently deleting resources.
+- **Conservation Verification (`snapshotEconomy(R)` / `verifyConservation(before, after, expectedDelta)`)**:
+  - Verifies zero unauthorized creation or disappearance across construction (`pay`), upgrades (`grow`), demolition (`salvage`/`refund`), and `save()`/`restore()` while preserving `logs`/`beams`/`planks`, `larder` varieties, and `WARES` identities.

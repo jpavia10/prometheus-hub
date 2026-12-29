@@ -11,7 +11,7 @@ import { HOLDS, ROOM, RES, grown, bulk } from "./realm.js";
 import { ASFOOD } from "./trades.js";
 import { coreOf } from "./plan.js";
 
-export const CONTRACT_VERSION = "1.0.0";
+export const CONTRACT_VERSION = "1.1.0";
 
 /* Canonical storage classes governing where commodities physically belong. */
 export const STORAGE_CLASSES = Object.freeze({
@@ -134,14 +134,35 @@ function defaultSpec(id) {
   }
 
   const c = CONTAINERS[container] || CONTAINERS.crate;
+  const outdoor = OUTDOOR_BULK.has(id);
+  const parcelForm = outdoor ? c.id
+    : GRAIN_KINDS.has(id) ? (id === "flour" ? "sack" : "grain")
+    : ["fruit", "greens", "grapes", "eggs", "bread"].includes(id) ? "tray"
+    : ["venison", "mutton", "ham", "fish", "smoked"].includes(id) ? "cool"
+    : ["honey", "lard", "medicine", "oils"].includes(id) ? "jar"
+    : id === "cheese" ? "wheel"
+    : ["beer", "cider", "mead", "wine", "milk", "barrels", "water"].includes(id) ? "cask"
+    : ["gold", "silver", "jewels"].includes(id) ? "lock"
+    : id === "iron" ? "ingots"
+    : BALE_KINDS.has(id) || id === "rope" ? "bale"
+    : id === "food" || id === "salt" ? "sack"
+    : "case";
+  const bay = outdoor ? 3
+    : (storageClass === "granary_grain" || storageClass === "granary_produce" || storageClass === "granary_preserved") ? 0
+    : (storageClass === "vault" || RACK_KINDS.has(id) || id === "iron") ? 1
+    : 2;
+  const capacityCost = id === "firewood" ? 0.25 : 1;
   return Object.freeze({
     id,
     label: (WARE[id] && WARE[id].call) || id,
     resource,
     storageClass,
     container: c.id,
+    parcelForm,
+    bay,
     unitsPerContainer: c.unitsPer,
-    outdoor: OUTDOOR_BULK.has(id),
+    capacityCost,
+    outdoor,
     perishable,
     imported: false,
     active: true
@@ -151,13 +172,13 @@ function defaultSpec(id) {
 /* Schema-only extensibility descriptors for future imported commodities.
    Explicitly inactive (active: false): no trade routes, prices, or availability are invented here. */
 export const IMPORT_TEMPLATES = Object.freeze({
-  dried_fruit:  Object.freeze({ id: "dried_fruit",  label: "dried fruit",  resource: "food",        storageClass: "granary_produce",   container: "crate",   unitsPerContainer: 16,  outdoor: false, perishable: false, imported: true, active: false }),
-  dates:        Object.freeze({ id: "dates",        label: "dates",        resource: "food",        storageClass: "granary_produce",   container: "sack",    unitsPerContainer: 20,  outdoor: false, perishable: false, imported: true, active: false }),
-  legumes:      Object.freeze({ id: "legumes",      label: "legumes",      resource: "food",        storageClass: "granary_produce",   container: "sack",    unitsPerContainer: 20,  outdoor: false, perishable: false, imported: true, active: false }),
-  oils:         Object.freeze({ id: "oils",         label: "oils",         resource: "oils",        storageClass: "granary_preserved", container: "amphora", unitsPerContainer: 12,  outdoor: false, perishable: false, imported: true, active: false }),
-  spices:       Object.freeze({ id: "spices",       label: "spices",       resource: "spices",      storageClass: "vault",             container: "chest",   unitsPerContainer: 10,  outdoor: false, perishable: false, imported: true, active: false }),
-  textiles:     Object.freeze({ id: "textiles",     label: "textiles",     resource: "textiles",    storageClass: "warehouse_dry",     container: "bale",    unitsPerContainer: 12,  outdoor: false, perishable: false, imported: true, active: false }),
-  luxury_goods: Object.freeze({ id: "luxury_goods", label: "luxury goods", resource: "luxury_goods", storageClass: "vault",            container: "coffer",  unitsPerContainer: 100, outdoor: false, perishable: false, imported: true, active: false })
+  dried_fruit:  Object.freeze({ id: "dried_fruit",  label: "dried fruit",  resource: "food",        storageClass: "granary_produce",   container: "crate",   parcelForm: "tray",  bay: 0, unitsPerContainer: 16,  capacityCost: 1, outdoor: false, perishable: false, imported: true, active: false }),
+  dates:        Object.freeze({ id: "dates",        label: "dates",        resource: "food",        storageClass: "granary_produce",   container: "sack",    parcelForm: "sack",  bay: 0, unitsPerContainer: 20,  capacityCost: 1, outdoor: false, perishable: false, imported: true, active: false }),
+  legumes:      Object.freeze({ id: "legumes",      label: "legumes",      resource: "food",        storageClass: "granary_produce",   container: "sack",    parcelForm: "grain", bay: 0, unitsPerContainer: 20,  capacityCost: 1, outdoor: false, perishable: false, imported: true, active: false }),
+  oils:         Object.freeze({ id: "oils",         label: "oils",         resource: "oils",        storageClass: "granary_preserved", container: "amphora", parcelForm: "jar",   bay: 0, unitsPerContainer: 12,  capacityCost: 1, outdoor: false, perishable: false, imported: true, active: false }),
+  spices:       Object.freeze({ id: "spices",       label: "spices",       resource: "spices",      storageClass: "vault",             container: "chest",   parcelForm: "case",  bay: 1, unitsPerContainer: 10,  capacityCost: 1, outdoor: false, perishable: false, imported: true, active: false }),
+  textiles:     Object.freeze({ id: "textiles",     label: "textiles",     resource: "textiles",    storageClass: "warehouse_dry",     container: "bale",    parcelForm: "bale",  bay: 2, unitsPerContainer: 12,  capacityCost: 1, outdoor: false, perishable: false, imported: true, active: false }),
+  luxury_goods: Object.freeze({ id: "luxury_goods", label: "luxury goods", resource: "luxury_goods", storageClass: "vault",            container: "coffer",  parcelForm: "lock",  bay: 1, unitsPerContainer: 100, capacityCost: 1, outdoor: false, perishable: false, imported: true, active: false })
 });
 
 const LARDER_VARIETIES = ["wheat", "rye", "oats", "barley", "bread", "fruit", "greens", "beans", "peas", "fish", "venison", "ham", "mutton", "honey", "eggs"];
@@ -662,4 +683,182 @@ export function allocateStorage(R) {
     overflow,
     kept
   };
+}
+
+/* Deterministic per-warehouse/granary/vault manifest for Astra's physical interiors,
+   shelving, crates, barrels, sacks, and material stacks (Contract v1.1.0).
+   Exposes stored, reserved, incoming, outgoing, overflow, and bay-grouped containers
+   without mutating Realm state. */
+export function warehouseManifest(R) {
+  const alloc = allocateStorage(R);
+  const audit = inventoryAudit(R);
+  const allSlots = [...alloc.warehouses, ...alloc.granaries, ...alloc.vaults, alloc.camp];
+  const byId = new Map();
+
+  const nearestSlot = (x, y, g) => {
+    const spec = commoditySpec(g);
+    const pool = spec.storageClass.startsWith("granary_") && alloc.granaries.length
+      ? alloc.granaries
+      : spec.storageClass === "vault" && alloc.vaults.length
+        ? alloc.vaults
+        : alloc.warehouses.length ? alloc.warehouses : [alloc.camp];
+    let best = pool[0], bd = Infinity;
+    for (const sl of pool) {
+      const d = Math.hypot((sl.x || 0) - (x || 0), (sl.z || 0) - (y || 0));
+      if (d < bd) { bd = d; best = sl; }
+    }
+    return best || alloc.camp;
+  };
+
+  for (const sl of allSlots) {
+    byId.set(sl.id, {
+      id: sl.id,
+      type: sl.type,
+      level: sl.level,
+      x: sl.x,
+      z: sl.z,
+      up: sl.up || 0,
+      yaw: sl.yaw || 0,
+      capacity: sl.capacity || { res: {}, wareCap: 0 },
+      stored: { ...sl.goods },
+      larder: { ...sl.larder },
+      reserved: {},
+      incoming: [],
+      outgoing: [],
+      overflow: {},
+      bays: { 0: [], 1: [], 2: [], 3: [] }
+    });
+  }
+
+  // Attribute reserved goods (paid construction orders & workshop batches still awaiting pickup)
+  const reservedBucket = (audit && audit.buckets && audit.buckets.reserved) || {};
+  for (const [g, qty] of Object.entries(reservedBucket)) {
+    const qInt = Math.floor(qty || 0);
+    if (qInt <= 0) continue;
+    const holders = allSlots.filter((sl) => (sl.goods[g] || 0) > 0);
+    if (holders.length) {
+      const shares = partitionInt(qInt, holders.map((sl) => sl.goods[g] || 1));
+      for (let i = 0; i < holders.length; i++) {
+        if (shares[i] > 0) {
+          const rec = byId.get(holders[i].id);
+          rec.reserved[g] = (rec.reserved[g] || 0) + shares[i];
+        }
+      }
+    } else {
+      const rec = byId.get("camp");
+      rec.reserved[g] = (rec.reserved[g] || 0) + qInt;
+    }
+  }
+
+  // Attribute active incoming and outgoing deliveries from R.haul.jobs (if active)
+  const jobs = (R && R.haul && Array.isArray(R.haul.jobs)) ? R.haul.jobs : [];
+  for (const j of jobs) {
+    if (!j || !j.g || !(j.n > 0)) continue;
+    const g = j.g;
+    const qty = Math.round(j.n * 100) / 100;
+    const toStore = j.to && (j.to.type === "warehouse" || j.to.type === "granary" || j.to.type === "bank" || j.to.type === "keep" || j.k === "in" || j.k === "store");
+    const fromStore = j.from && (j.from.type === "warehouse" || j.from.type === "granary" || j.from.type === "bank" || j.from.type === "keep" || j.k === "out" || j.k === "site" || j.k === "build");
+    if (toStore) {
+      const target = (j.to && j.to.id && byId.get(j.to.id)) || byId.get(nearestSlot(j.tx ?? j.x, j.ty ?? j.y, g).id);
+      if (target) target.incoming.push({ commodity: g, quantity: qty, carrier: j.cart ? "cart" : "porter", from: j.from?.id || j.src || "yard" });
+    }
+    if (fromStore) {
+      const src = (j.from && j.from.id && byId.get(j.from.id)) || byId.get(nearestSlot(j.fx ?? j.x, j.fy ?? j.y, g).id);
+      if (src) src.outgoing.push({ commodity: g, quantity: qty, carrier: j.cart ? "cart" : "porter", to: j.to?.id || j.site || "site" });
+    }
+  }
+
+  // Attribute physical overflow deterministically to camp (or first matching store if camp absent)
+  for (const [g, qty] of Object.entries(alloc.overflow || {})) {
+    const qInt = Math.floor(qty || 0);
+    if (qInt <= 0) continue;
+    const rec = byId.get("camp");
+    if (rec) rec.overflow[g] = (rec.overflow[g] || 0) + qInt;
+  }
+
+  // Build deterministic bay-grouped container layout for Astra's renderer
+  for (const rec of byId.values()) {
+    const entries = [];
+    const hasLarder = Object.keys(rec.larder).length > 0;
+    for (const [g, qty] of Object.entries(rec.stored)) {
+      if (qty <= 0) continue;
+      if (g === "food" && hasLarder) continue;
+      entries.push([g, qty]);
+    }
+    if (hasLarder) {
+      for (const [variety, qty] of Object.entries(rec.larder)) {
+        if (qty > 0) entries.push([variety, qty]);
+      }
+    }
+    entries.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    for (const [g, qty] of entries) {
+      const spec = commoditySpec(g);
+      const packed = packIntoContainers(g, qty);
+      const bay = spec.bay ?? (spec.outdoor ? 3 : 2);
+      rec.bays[bay].push({
+        commodity: g,
+        label: spec.label,
+        quantity: qty,
+        storageClass: spec.storageClass,
+        container: packed.container,
+        parcelForm: spec.parcelForm || packed.container,
+        bay,
+        unitsPerContainer: packed.unitsPer,
+        fullContainers: packed.full,
+        partialUnits: packed.partial,
+        totalContainers: packed.total,
+        capacityCost: spec.capacityCost ?? 1,
+        capacityUsed: Math.round(qty * (spec.capacityCost ?? 1) * 100) / 100
+      });
+    }
+  }
+
+  return {
+    contractVersion: CONTRACT_VERSION,
+    buildings: [...byId.values()],
+    byId,
+    overflow: alloc.overflow,
+    kept: alloc.kept,
+    audit
+  };
+}
+
+export function warehouseView(R, buildingId) {
+  const m = warehouseManifest(R);
+  return m.byId.get(buildingId) || null;
+}
+
+/* Snapshot & conservation verifier for construction, upgrades, demolition, and save/reload. */
+export function snapshotEconomy(R) {
+  const a = inventoryAudit(R);
+  return { total: { ...a.total }, buckets: a.buckets, larder: { ...(R && R.larder || {}) }, wood: { logs: (R && R.res && R.res.logs) || 0, beams: (R && R.res && R.res.beams) || 0, planks: (R && R.res && R.res.planks) || 0 } };
+}
+
+export function verifyConservation(before, after, expectedDelta = {}, eps = 1e-4) {
+  const aggWood = expectedDelta && ("wood" in expectedDelta) && !WOOD.some((w) => w in expectedDelta);
+  const keys = new Set([...Object.keys(before.total || {}), ...Object.keys(after.total || {}), ...Object.keys(expectedDelta || {})]);
+  const diffs = {};
+  let ok = true;
+  if (aggWood) {
+    const bw = WOOD.reduce((s, w) => s + (before.total[w] || 0), 0);
+    const aw = WOOD.reduce((s, w) => s + (after.total[w] || 0), 0);
+    const exp = expectedDelta.wood || 0;
+    const err = (aw - bw) - exp;
+    if (Math.abs(err) > eps) {
+      ok = false;
+      diffs.wood = { before: bw, after: aw, expectedDelta: exp, drift: Math.round(err * 10000) / 10000 };
+    }
+  }
+  for (const k of keys) {
+    if (aggWood && (k === "wood" || WOOD.includes(k))) continue;
+    const b = before.total[k] || 0;
+    const a = after.total[k] || 0;
+    const exp = expectedDelta[k] || 0;
+    const err = (a - b) - exp;
+    if (Math.abs(err) > eps) {
+      ok = false;
+      diffs[k] = { before: b, after: a, expectedDelta: exp, drift: Math.round(err * 10000) / 10000 };
+    }
+  }
+  return { ok, diffs };
 }
