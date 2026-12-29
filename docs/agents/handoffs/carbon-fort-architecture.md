@@ -264,3 +264,33 @@
 - **Known Defects:** None blocking.
 - **Remaining Work:** Muse review/merge + `sw.js` `SHELL` entry (`./pillars/mythos/fort/js/school.js`) & `DEPLOY_STAMP.txt` / `CACHE` bump.
 - **Continuation Instructions:** Next building in lane is `CF-CIVIC-03` (`healer`, `2×2`, `carbon/fort-civic-healer`).
+
+---
+
+### `CF-CIVIC-04` — `chapel` (`3×2`, `pillars/mythos/fort/js/minster.js`)
+
+- **Package Identifier:** `CF-CIVIC-04`
+- **Building ID and Upgrade Grade:** `chapel` — canonical steps `[1, 3, 5]` (all grades `1..5` elevated, `FOOT.chapel = [3, 2]`)
+- **Exact Status:** `Ready for integration`
+- **Source File Paths:**
+  - `pillars/mythos/fort/js/minster.js` (additive `B.fine` LOD 0 craft; preserves `{ light, pin, portal, porch, flying }`, `ROOMS.chapel`, and `WORK.chapel`)
+  - `pillars/mythos/fort/js/models.js` (delegates `MODELS.chapel` -> scaled `BIG.chapel` at `0.32`, removing stale 1-tile stub preview)
+  - `tools/fort/check_delivery.py` (adds `"minster"` to `verify()` stem allowlist)
+  - `proofs/unit/mythos-fort-civic-chapel.test.mjs` (new building regression test)
+- **Original Artwork References (unchanged):**
+  - `pillars/mythos/fort/art/detail/chapel-lv1.svg`, `chapel-lv3.svg`, `chapel-lv5.svg`
+- **Branch and Pull Request Links:** Branch `carbon/fort-civic-chapel` off `origin/main` (`50cc878`); PR opened immediately after push.
+- **Dependencies:** Zero changes to `DEPLOY_STAMP.txt`, `sw.js`, `big.js`, or any of the 512 detail SVGs.
+- **Triangle Metrics (LOD 0 / LOD 1 / LOD 2 — zero LOD 1/2 growth):**
+  - L1: `5,639 / 435 / 79` | L2: `5,816 / 504 / 78` | L3: `8,705 / 582 / 93` | L4: `10,803 / 657 / 93` | L5: `12,738 / 685 / 93`
+- **Elevations Applied (`B.fine` LOD 0 only):**
+  - L1–L2: wooden churchyard rain trough (`chapel-lv1` plate)
+  - L3–L5: gabled roofed lych-gate shelter across the south stone piers (`chapel-lv3` plate) + warm sanctuary lantern sconces mounted at `y = 0.245..0.288` flanking the south porch (clear of `WORK.chapel` at `r = 0.05`)
+  - L4–L5: wrought-iron / gilded nave ridge cresting + delicate slate-and-gilt crossing flèche on L5 (`chapel-lv5` plate)
+- **Tests Actually Performed:**
+  - `node tools/registry/validate.mjs`, `node tools/fort/bare.mjs 0.01`, `node --check`, `py_compile`, and `node --test proofs/unit/mythos-fort*.test.mjs proofs/unit/expedition-integrity.test.mjs proofs/unit/kin-resilience.test.mjs` (`1026/1026` passed, `0` failed, `0` skipped).
+- **Screenshots (real headless Chromium WebGL, `1440×900`, `.webp`, `0` errors):**
+  - `artifacts/screenshots/fort-civic/chapel/chapel-lineup.webp`, `chapel-lv1.webp`, `chapel-lv3.webp`, `chapel-lv5.webp`, `chapel-construction.webp` (48%), `chapel-night.webp` (`Summer 10 pm`).
+- **Known Defects:** None blocking.
+- **Continuation Instructions:** Next building in lane is `CF-CIVIC-05` (`library`, `pillars/mythos/fort/js/bookhouse.js`, `carbon/fort-civic-library`).
+
