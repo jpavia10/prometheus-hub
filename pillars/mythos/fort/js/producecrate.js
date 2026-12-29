@@ -9,7 +9,8 @@
                     "salt", "coal", "ore", "cheese", ...). Unknown keys fall back
                     to a neutral sack-brown heap.
      opts.quantity  units held (ledger units, not pieces). Default 0.
-     opts.capacity  units the crate holds when level-full. Default 10 * PIECE.
+     opts.capacity  units the crate holds when level-full. Required: there is no canonical
+                    storage scale (Astra provisions come in ten-unit parcels). Missing or 0 draws empty.
      opts.size      outer width/depth in tile units. Default .1.
      opts.wood      slat colour. Default the stall-crate brown used in models.js.
    Returns { fill, pieces } — fill in [0, 1], pieces actually drawn.
@@ -18,9 +19,8 @@
    CRATE_LOOKS                    per-commodity look table: [colour, shape, piece radius].
 
    Purely visual: reads nothing from and writes nothing to the economy or ledger.
-   Geometry reuses Mesh.box / blob / cyl / fine and goods.js PIECE. */
+   Geometry reuses Mesh.box / blob / cyl / fine. */
 import { MAT, tone } from "./build.js";
-import { PIECE } from "./goods.js";
 
 const rgb = (a) => "#" + a.map((v) => v.toString(16).padStart(2, "0")).join("");
 
@@ -43,7 +43,7 @@ export const crateFill = (quantity, capacity) => {
   return c > 0 ? Math.max(0, Math.min(1, q / c)) : 0;
 };
 
-export function produceCrate(B, { good = "food", quantity = 0, capacity = 10 * PIECE, size = .1, wood = "#a77f52" } = {}) {
+export function produceCrate(B, { good = "food", quantity = 0, capacity = 0, size = .1, wood = "#a77f52" } = {}) {
   const s = size, h = s * .72, t = s * .07, floor = t * .8, fill = crateFill(quantity, capacity);
   const W = { m: MAT.PLANK, c: wood, ao: 1 }, dark = rgb(tone(wood, .72));
   /* floor, four corner posts and two slats per side with a gap so contents show through */
