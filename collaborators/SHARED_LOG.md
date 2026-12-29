@@ -2214,3 +2214,8 @@ Fort 147 merged in [#270](https://github.com/jpavia10/prometheus-hub/pull/270). 
 ## Fort 149 — Raising the yards (Sebastian, 28 Dec 2026)
 
 [#272](https://github.com/jpavia10/prometheus-hub/pull/272) from `706ab510`: lumber camp, sawmill and warehouse raise load-bearing timbers on the paid clock; Watch construction follows the site, delivery or hoist and returns to the prior camera. Local evidence: yard-raising unit tests 9/9; `check_construction.py --shots` exit 0 with warehouse hoist waiting at 20/120 beams, delivery resume, paid sawmill twin-pit upgrade, set-aside/resume and camera return asserted. Delivery check extended to crafted/foreman/raising/site/storehouse/woodyard plus 512 illustrations. Stamp `fort149-places9-highwater3`. No prices, rates, save format or economy changes. FORGE-3 zero-trend failure in run 52384358518 preserved and rerun on the integrated head. Details in the [Fort 149 handoff](../docs/agents/prompts/fort149-construction.md).
+
+## Fort 150 — Carbon residential families (Sebastian, 28 Dec 2026)
+
+Carbon CF-ARCH-01–03 (`721cf91`): roundhouse, cottage, house, townhouse and manor families grades 1–5 with interiors, integrated onto fort149. Residential+homes+inside tests 23/23 locally. Stamp `fort150-places9-highwater3`; delivery check covers cottages/homes/manor/roundhouse plus 512 plates. Screenshot webps remain on `carbon/fort-residential-architecture` (text-only connector push).
+

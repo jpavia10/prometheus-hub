@@ -1,0 +1,15 @@
+{
+  "package": "cf-arch-03",
+  "shots": [
+    "artifacts/screenshots/fort-residential/cf-arch-03/manor-all-gameplay.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-03/manor-lv1-closeup.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-03/manor-lv2-closeup.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-03/manor-lv3-closeup.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-03/manor-lv4-closeup.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-03/manor-lv5-closeup.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-03/manor-lv5-rear.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-03/residential-night-glow.webp"
+  ],
+  "errors": [],
+  "note": "Headless Chromium WebGL (1440x900, SwiftShader). Daylight renders of manor lv 1-5 plus real dark-sky night shot (10:00 pm via #when -> Night) showing roundhouse lv5, cottage lv5, house lv5, and manor lv3 & lv5 illumination."
+}

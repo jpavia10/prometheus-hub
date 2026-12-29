@@ -30,7 +30,8 @@ def verify(root, base):
                                   "crowd", "estate", "fellers", "glsl", "milldrive", "millhouse", "milliron",
                                   "scene", "sites", "woodlanding", "woodwatch", "woodyard", "works",
                                   "models", "wardrobe", "stonework", "quarrykit", "grades", "crafted", "foreman",
-                                  "raising", "site", "storehouse"})
+                                  "raising", "site", "storehouse", "cottages", "homes",
+                                  "manor", "roundhouse"})
     art = sorted(FORT / "art/detail" / f.name for f in (root / FORT / "art/detail").glob("*.svg"))
     if len(art) != 512:
         raise ValueError(f"Expected a checkout with 512 illustrations, found {len(art)}")
