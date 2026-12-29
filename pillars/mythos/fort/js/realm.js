@@ -1,3 +1,4 @@
+import { oreReceipt,holdHoist } from "./winding.js";
 import { quarryFaces, quarryReceipt, quarryKey } from "./stonework.js";
 /* Joseph's realm: what things cost, what his town makes, and the soldiers he trains and leads. No drawing here (army.js draws and listens).
    Everything is in tiles of his fort. The town itself stays in store.js; this keeps only stores, soldiers and raiders, in a save of its own.
@@ -214,6 +215,15 @@ export class Realm {
       const y = old.get(b.id), [x,z] = this.door(b);
       Y.set(b.id, y ? Object.assign(y, { b, x, y:z }) : { k:b.id, b, make:{}, goods:{}, tray:{}, x, y:z });
     }
+    // Leave the actual ore on the mine apron during stoppages. No income
+    // without an active slot. Porters can finish their existing collection.
+    for(const y of old.values())if(y.b?.type==="mine"&&y.k===y.b.id){
+      const active=Y.has(y.k);
+      if(!active && this.has.mine && this.w.town().some(b=>b.id===y.k&&b.type==="mine")){
+        y.make={}; Y.set(y.k,y);
+      }
+      holdHoist(y,this.t,!active);
+    }
     // Pausing the last active face must not teleport the rack to storage.
     // An existing yard stays available to porters while production is off.
     if(this.has?.quarry) for (const b of this.w.town()) {
@@ -226,6 +236,7 @@ export class Realm {
       if (o.tray) for (const g in o.tray) give(this, g, o.tray[g]); for (const g in o.goods) this.res[g] += o.goods[g]; } /* the place is gone: what lay there is taken in */ this.yards = Y;
     if(this.has?.quarry || this.quarries?.size)quarryFaces(this);
   }
+  pileFull(y) { return Object.values(y.goods).reduce((a,n)=>a+n,0)>=PILE; }
   quarryWait(q) {
     if(!q)return "Waiting for work";
     if(this.stopped[q.b.id])return "Work paused";
@@ -236,7 +247,7 @@ export class Realm {
     const y=this.yards.get(quarryKey(q.b));
     return !y || Object.values(y.goods).reduce((a,n)=>a+n,0)>=PILE ? "Waiting for pickup" : "";
   }
-  gain(mins) { const own = this.haul && !this.instant && this.yards && this.yards.size ? this.made : null; /* no tree is felled while he is away for timber that the stores couldn't hold */ let room = this.asleep && this.cap ? Math.max(0, this.cap.wood - this.res.wood) : Infinity; if (own) for (const y of this.yards.values()) for (const r in y.make) { /* timber is what the oxen have brought (fellers.js), unless nobody was looking */ if (this.fellers && !this.asleep && y.b.type === "lumber") continue; const g = r === "wood" ? "logs" : r; if (Object.values(y.goods).reduce((a, v) => a + v, 0) < PILE && (this.res[r] < this.cap[r] || r === "food" && this.asleep)) { /* fish, mutton and game come in while he is away too, and in a full granary they take the place of what there is most of */ const n = r === "wood" ? Math.min(room, y.make[r] * mins) : y.make[r] * mins; if (r === "wood") room -= n; y.goods[g] = (y.goods[g] || 0) + n; if(r==="stone" && y.faces && !this.asleep)quarryReceipt(y,n); } } const homeFed = this.homes && this.eaten > 0 ? this.homes.consume("food", this.eaten * mins).taken : 0; for (const r of RES) { const had = this.res[r], cap = Math.max(this.cap[r], had), extra = r === "food" ? homeFed : 0; this.res[r] = clamp(had + (this.rate[r] - (own ? own[r] || 0 : 0)) * mins + extra, 0, cap); } this.saw(mins); this.pantry(); const h = this.res.food <= 0 && this.rate.food < 0 && homeFed < this.eaten * mins * .99 && !(this.cellars && this.cellars.feed(-this.rate.food * mins)); if (h !== !!this.hungry) { this.hungry = h; this.census(); if (h) this.say("hungry"); } }
+  gain(mins) { const own = this.haul && !this.instant && this.yards && this.yards.size ? this.made : null; /* no tree is felled while he is away for timber that the stores couldn't hold */ let room = this.asleep && this.cap ? Math.max(0, this.cap.wood - this.res.wood) : Infinity; if (own) for (const y of this.yards.values()) for (const r in y.make) { /* timber is what the oxen have brought (fellers.js), unless nobody was looking */ if (this.fellers && !this.asleep && y.b.type === "lumber") continue; const g = r === "wood" ? "logs" : r; if (!this.pileFull(y) && (this.res[r] < this.cap[r] || r === "food" && this.asleep)) { /* fish, mutton and game come in while he is away too, and in a full granary they take the place of what there is most of */ const n = r === "wood" ? Math.min(room, y.make[r] * mins) : y.make[r] * mins; if (r === "wood") room -= n; y.goods[g] = (y.goods[g] || 0) + n; if(r==="stone" && y.faces && !this.asleep)quarryReceipt(y,n); if(y.b?.type==="mine" && !this.asleep)oreReceipt(y,g,n,this.t); } } const homeFed = this.homes && this.eaten > 0 ? this.homes.consume("food", this.eaten * mins).taken : 0; for (const r of RES) { const had = this.res[r], cap = Math.max(this.cap[r], had), extra = r === "food" ? homeFed : 0; this.res[r] = clamp(had + (this.rate[r] - (own ? own[r] || 0 : 0)) * mins + extra, 0, cap); } this.saw(mins); this.pantry(); const h = this.res.food <= 0 && this.rate.food < 0 && homeFed < this.eaten * mins * .99 && !(this.cellars && this.cellars.feed(-this.rate.food * mins)); if (h !== !!this.hungry) { this.hungry = h; this.census(); if (h) this.say("hungry"); } }
   /* what the food in the stores is: so much wheat, so many beans, fish, apples. What nobody can say the kind of is bread. All of it is eaten alike */
   pantry() { const L = this.larder = this.larder || {}; let n = 0; for (const k in L) n += L[k]; const d = this.res.food - n; if (d > .001) L.bread = (L.bread || 0) + d; else if (d < -.001) { const q = n > 0 ? Math.max(0, this.res.food) / n : 0; for (const k in L) { L[k] *= q; if (L[k] < .05) delete L[k]; } } }
   /* food of one kind has been brought in */

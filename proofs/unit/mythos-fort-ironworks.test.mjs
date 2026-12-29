@@ -243,3 +243,73 @@ test("kiln dampers, smoke, loading, raking and fuel stacks all follow the same o
     assert.equal(frame(.94).smoke.length,0);
   }
 });
+
+import { mineState,windingAt,pitMotion,headHeight,pulleyRadius } from "../../pillars/mythos/fort/js/winding.js";
+import { mineGear } from "../../pillars/mythos/fort/js/minework.js";
+import { PIT_PARTS } from "../../pillars/mythos/fort/js/delve.js";
+test("mine wheels interpolate credited iron, survive a stop, and ignore unrelated receipts",()=>{
+  const {R,y,b,list}=workshop("forge",{ore:20,coal:5});
+  list.pop();
+  const rock={...b,type:"mine",id:"shaft",foot:footFor("mine")};
+  list.push(rock); R.census();
+  const yard=R.yards.get(rock.id);
+  assert.equal(mineState(R,rock).good,"iron");
+  const start=R.t;
+  R.gain(1/60);
+  assert.ok(yard.goods.iron>0);
+  assert.equal(yard.winding.g,"iron");
+  assert.equal(windingAt(yard,start),0);
+  R.t+=.43;
+  const t=mineState(R,rock).turn;
+  assert.ok(t>0);
+  R.pauseProduction(rock.id,true);
+  const stock={...yard.goods};
+  R.t+=15;R.gain(1/60);R.census();
+  assert.equal(mineState(R,rock).turn,t);
+  assert.match(watchLabel(R,rock)[0],/paused/);
+  assert.equal(yard,R.yards.get(rock.id));
+  assert.deepEqual(yard.goods,stock);
+  R.pauseProduction(rock.id,false);
+  assert.ok(Math.abs(mineState(R,rock).turn-t)<1e-8);
+  R.t+=2;R.gain(1/60);R.t+=1;
+  assert.ok(mineState(R,rock).turn>t);
+  // A stocked store can still take stone byproduct. That cannot raise the bucket.
+  R.res.iron=R.cap.iron;
+  const old=mineState(R,rock).turn;
+  R.gain(1/60);R.t+=1;
+  assert.equal(mineState(R,rock).turn,old);
+  assert.match(watchLabel(R,rock)[0],/full/);
+  // Change to ore when a smelter starts accepting it.
+  list.push({...b,x:b.x+6}); R.census();
+  R.gain(1/60);R.t+=1;
+  assert.equal(mineState(R,rock).good,"ore");
+  assert.equal(yard.winding.g,"ore");
+  assert.ok(yard.goods.ore>0);
+  const paid=mineState(R,rock).turn;
+  R.asleep=true;R.gain(1);R.t+=3;R.asleep=false;
+  assert.equal(mineState(R,rock).turn,paid);
+  assert.notEqual(R.yards.get(b.id),y);
+});
+test("pit wheel travel, tip and return travel stay on the line and rails at all grades",()=>{
+  for(const [key,part] of Object.entries(PIT_PARTS)){
+    assert.equal(RIGS[key],part);
+    const m=new Mesh(0);part(m);assert.ok(m.p.length&&m.p.every(Number.isFinite),key);
+  }
+  for(let l=1;l<=5;l++){
+    for(let d=0;d<3;d++){
+      const m=new Mesh(d);MODELS.big_mine(m,l);assert.ok(m.p.length&&m.p.every(Number.isFinite));
+    }
+    const o=timberOrigin({type:"mine",x:9,y:12,foot:footFor("mine",l%4)},{heightAt:()=>1});
+    for(let i=0;i<101;i++){
+      const p=pitMotion(l,i/100),parts=[];
+      mineGear({kit:k=>k,push:(...a)=>parts.push(a)},o,l,p,true);
+      assert.ok(p.height+.15<headHeight(l));
+      assert.ok(Math.abs(p.wheel*pulleyRadius(l)-p.height+.046)<1e-7);
+      assert.ok(p.cart>=.17&&p.cart<1.2);
+      if(p.dump>0)assert.equal(p.cart,pitMotion(l,.62).cart);
+      for(const [key,A,B] of parts)assert.ok(RIGS[key]&&A.every(Number.isFinite)&&B.every(Number.isFinite),key);
+      assert.equal(parts.filter(([k])=>k==="millSpinCable").length,1);
+      assert.equal(parts.filter(([k])=>k==="millSpinTruck").length,l>1?2:0);
+    }
+  }
+});

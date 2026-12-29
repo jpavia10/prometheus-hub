@@ -1,3 +1,4 @@
+import { mineState } from "./winding.js";
 import { SHOPS, metalShop, metalLabel } from "./ironwork.js";
 import { quarryOrigin, quarryKey, quarryPose, quarryGrade, QUARRY_NAMES } from "./stonework.js";
 /* Camera-only view of the actual plot. Never step the realm, move a worker,
@@ -16,6 +17,10 @@ const counts = x => Math.max(0,Math.floor(x||0)).toLocaleString("en-US");
 export function watchLabel(R,b,g){
   const y=R.yards?.get(b.id), paused=R.stopped?.[b.id], run=y?.run;
   const closed=paused?"Production paused":R.fires?.shut(b.id)?"Closed by fire":"";
+  if(b.type==="mine"){
+    const {pose,good,rate,why}=mineState(R,b);
+    return [why||pose.stage,rate.toFixed(1)+" "+good+"/min   ·   "+counts(y?.goods[good])+" awaiting pickup"];
+  }
   if(metalShop(b.type))return y?metalLabel(R,y):[closed||"Waiting for workers",""];
   if(b.type==="quarry"){
     const q=R.quarries?.get(b.id), yard=R.yards?.get(quarryKey(b));
@@ -41,9 +46,9 @@ export function watchLabel(R,b,g){
 
 export function watchTimber({R,S,b,el,wake,done,testDraw,perch}){
   const quarry=b.type==="quarry", mill=b.type==="sawmill", [level]=rank(b.type,b.level||1);
-  const smith=metalShop(b.type);
-  const metal=smith&&({forge:["Forge","Bellows"],smithy:["Smithy","Anvil"],charcoal:["Burner","Clamp"]})[b.type];
-  const titles=smith?SHOPS[b.type]:quarry?QUARRY_NAMES:mill?["Saw pit","Twin saw pits","Frame saw"]:["Woodcutters’ camp","Timber yard","Hoist yard"];
+  const mine=b.type==="mine",smith=mine||metalShop(b.type);
+  const metal=smith&&({mine:["Mine","Shaft"],forge:["Forge","Bellows"],smithy:["Smithy","Anvil"],charcoal:["Burner","Clamp"]})[b.type];
+  const titles=mine?["Pit windlass","Winding tower","Deep mine"]:smith?SHOPS[b.type]:quarry?QUARRY_NAMES:mill?["Saw pit","Twin saw pits","Frame saw"]:["Woodcutters’ camp","Timber yard","Hoist yard"];
   const origin=quarry?quarryOrigin(b,S.land):timberOrigin(b,S.land);
   const cam=S.cam, previous={x:cam.x,y:cam.y,z:cam.z,yaw:cam.yaw};
   const button=(name,fn)=>el("button",{type:"button",onclick:fn},name);
@@ -72,6 +77,7 @@ export function watchTimber({R,S,b,el,wake,done,testDraw,perch}){
     const n=GANGS(b.level||1);
     for(let j=1;j<=n;j++)tabs.append(button(n===1?"Follow crew":"Crew "+j,()=>select(j)));
   }
+  if(mine&&level>1)tabs.append(button("Cart",()=>select(2)));
   const turn=button("Turn",()=>{side=(side+1)%4;frame(0,true);testDraw?.();wake(500)});
   view.firstChild.insertBefore(turn,exit);
   function frame(dt,force=false){
@@ -85,12 +91,20 @@ export function watchTimber({R,S,b,el,wake,done,testDraw,perch}){
     const look=follow&&g.tree&&yard ? Math.atan2(yard.x-g.tree.x,yard.y-g.tree.y)+.18 : origin.yaw-.24;
     // Face the winding wheel when the crane is selected. Looking down the
     // jib hides its swing behind the mast for much of the cut.
-    const yaw=look+side*Math.PI/2+(quarry&&level===3?1.39:0);
+    const yaw=look+side*Math.PI/2+(quarry&&level===3?1.39:mine&&focus===1?-.26:0);
     const X=Math.sin(yaw), Z=Math.cos(yaw);
     const high=level===3&&mill;
     let x=origin.x,z=origin.z;
     let wide=3.85,tall=high?3.12:2.59, lift=high?.58:.38;
-    if(smith){
+    if(mine){
+      const shaft=focus===1, cart=focus===2;
+      const u=shaft?.93:0,v=shaft?.50:cart?.75:0;
+      x+=u*Math.cos(origin.yaw)+v*Math.sin(origin.yaw);
+      z+=v*Math.cos(origin.yaw)-u*Math.sin(origin.yaw);
+      wide=shaft?1.39:cart?1.27:4.15;
+      tall=shaft?(level===1?1.18:level===2?1.58:1.92):cart?1.45:3.15;
+      lift=shaft?(level===1?.30:level===2?.59:.74):cart?.16:.50;
+    }else if(smith){
       const close=focus===1, forge=b.type==="forge", shop=b.type==="smithy";
       const u=close?(forge?-.32:shop?.34:.22):0;
       const v=close?(forge?.37:shop?.40:.25):0;
@@ -124,7 +138,7 @@ export function watchTimber({R,S,b,el,wake,done,testDraw,perch}){
       z+=Math.cos(origin.yaw)*.47-Math.sin(origin.yaw)*offset;
       wide=high?1.71:level===1?1.51:2.55;tall=high?1.58:1.38;lift=high?.51:.28;
     }
-    const zoom=Math.min(smith&&focus===1?760:380,innerWidth/wide,Math.max(80,innerHeight-144)/tall);
+    const zoom=Math.min(smith&&focus>0?760:380,innerWidth/wide,Math.max(80,innerHeight-144)/tall);
     if(!follow)lift+=origin.h-S.land.heightAt(x,z);
     const fraction=force||reduce?1:1-Math.exp(-dt*8);
     cam.yaw=yaw;cam.z+=(zoom-cam.z)*fraction;
