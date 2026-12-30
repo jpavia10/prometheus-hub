@@ -1,3 +1,7 @@
+## 2026-12-30 · Claude · Fort 169, home deliveries no longer recount the town
+
+[Cause, numbers and one side effect](../docs/agents/handoffs/claude-recount.md). One line in `realm.js`, on its own. Sebastian verifies and integrates. Measured in a test browser at phone size, not on Joseph's phone.
+
 ## 2026-12-30 · Astra · Fort 167 candidate
 
 [Civic defenses and opt-in raid trial](../docs/agents/handoffs/astra-raid-trial.md) build on #309. Sebastian integrates. Raid tuning pending Joseph’s approval.

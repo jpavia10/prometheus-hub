@@ -195,6 +195,7 @@ export class Realm {
   raise(dt) {
     const H = this.haul; let spare = this.free ? 99 : this.crew - this.atWork(); const L = H ? H.order() : Object.entries(this.works), want = (w) => Math.max(1, Math.min(8, w.men || this.hands(w.T))), ready = (id, w) => !H || !w.need || H.started(id, w); let readyIdle = L.filter(([id, w]) => !w.held && !w.hands && ready(id, w)).length; const busyPorters = H ? H.hands.filter((h) => !h.of && !h.cart && h.st !== "idle").length : 0, helperBoost = this.free ? 1 : 1 + Math.min(.5, Math.max(0, (this.spare || 0) - busyPorters) * .08);
     for (const [id, w] of L) {
+      if (w.load) continue; /* a delivery to a home or a caravan (haul.js): the carriers see to it, and there is nothing here to build */
       const b = this.about(id, w); if (!b) { delete this.works[id]; this.census(); continue; } if (w.held) { w.hands = 0; continue; }
       if (!w.hands) { if (spare <= 0 || !ready(id, w)) continue; const share = H && !this.free && !w.men && !w.pri && readyIdle > 1 ? Math.max(1, Math.floor(spare / readyIdle)) : want(w); w.hands = Math.min(spare, want(w), share); spare -= w.hands; readyIdle = Math.max(0, readyIdle - 1); w.still = 0; const from = this.crewAt || this.centre() || [b.x, b.y]; w.eta = this.free && !H ? .4 : Math.max(1.5, Math.min(12, hyp(from[0] - b.x, from[1] - b.y) / 1.6)); w.from = [from[0], from[1]]; continue; }
       if (w.eta > 0) { w.eta = Math.max(0, w.eta - dt); if (!w.eta) { this.census(); this.say("started", { id, b }); } continue; }
