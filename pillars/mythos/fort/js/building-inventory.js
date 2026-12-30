@@ -1,3 +1,4 @@
+import { outputYard } from "./production.js";
 /* Fort163 Deliverable 1 — Building Inventory Inspect Panel.
    Makes every producing and storage building legible at a glance:
    stored goods (with fort162 sub-resource icons), capacity & fill bar,
@@ -7,8 +8,8 @@
    labeling contract-derived fallbacks honestly when Astra's fields are absent. */
 
 import { TYPES } from "./pieces.js";
-import { HOLDS, MAKES, ROOM, grown, bulk } from "./realm.js";
-import { RECIPE, SAYS } from "./trades.js";
+import { HOLDS, MAKES, ROOM, grown, bulk, producesGoods } from "./realm.js";
+import { RECIPE, SAYS, WALK } from "./trades.js";
 import { CALL, WOOD } from "./goods.js";
 import { allocateStorage, buildingCapacity, effectiveBuilding } from "./inventory.js";
 import { haulSpeed } from "./haul.js";
@@ -63,7 +64,7 @@ const STORAGE_TYPES = new Set(["warehouse", "granary", "bank", "keep", "townhall
 
 export function hasBuildingInventory(type) {
   if (!type) return false;
-  return Boolean(MAKES[type] || RECIPE[type] || HOLDS[type] || STORAGE_TYPES.has(type));
+  return Boolean(producesGoods(type) || HOLDS[type] || STORAGE_TYPES.has(type));
 }
 
 const titleCase = (s) => (s ? s[0].toUpperCase() + s.slice(1) : "");
@@ -121,18 +122,18 @@ function nearBuilding(b, x, y, radius = 3.2) {
 
 /**
  * Pure read-only inventory snapshot for any producing or storage building.
- * Coordinates with Neon's inventory contract and Astra's upcoming per-building fields.
+ * Reads the same physical yard as the collecting porter.
  */
 export function buildingInventoryData(R, b) {
   if (!R || !b || !hasBuildingInventory(b.type)) return null;
   const type = b.type;
   const T = TYPES[type] || { label: titleCase(type) };
   const isStorage = Boolean(HOLDS[type]);
-  const isProducer = Boolean(MAKES[type] || RECIPE[type]);
+  const isProducer = producesGoods(type);
   const eff = effectiveBuilding(R, b);
   const underConstruction = !eff;
 
-  const yard = R.yards && typeof R.yards.get === "function" ? R.yards.get(b.id) : null;
+  const yard = outputYard(R,b);
   const astraStore = b.internalStore || yard?.internalStore || null;
 
   // 1. Collect stored goods & capacity
@@ -219,10 +220,11 @@ export function buildingInventoryData(R, b) {
     .filter((i) => i.amount > 0)
     .sort((a, b2) => b2.amount - a.amount);
 
-  const used = items.reduce((a, i) => a + i.amount, 0);
-  const pct = capacity > 0 ? Math.min(100, Math.round((used / capacity) * 100)) : 0;
+  const used = astraStore ? Math.floor(Object.values(astraStore.goods || astraStore.stored || {}).reduce((a,n)=>a+(Number(n)||0),0)+1e-8)
+    : items.reduce((a, i) => a + i.amount, 0);
+  const pct = capacity > 0 ? Math.min(100, Math.floor((used / capacity) * 100)) : 0;
   const isFull = Boolean(
-    astraStore?.full || astraStore?.halted || yard?.full || yard?.halted || (capacity > 0 && used >= capacity)
+    astraStore?.full || yard?.full || (capacity > 0 && used >= capacity)
   );
 
   // 2. Inbound & Outbound Carriers with ETAs
@@ -240,7 +242,8 @@ export function buildingInventoryData(R, b) {
     const etaText = formatEta(etaSec);
 
     // Check outbound: collecting from this building or carrying away from its door/yard
-    const isOut = Boolean(
+    const pickup = ["take","lift","back","put"].includes(h.st) && (h.yard || h.of);
+    const isOut = pickup ? pickup===yard?.k : Boolean(
       h.harvestFrom === b.id ||
       h.fromId === b.id ||
       (Array.isArray(h.from) && nearBuilding(b, h.from[0], h.from[1])) ||
@@ -249,10 +252,10 @@ export function buildingInventoryData(R, b) {
     // Check inbound: delivering to this building or returning goods to this store
     const dropMatch = Array.isArray(h.drops) && h.drops.some((d) => d && d.id === b.id);
     const isIn = Boolean(
-      h.store === b.id ||
+      (!pickup && h.store === b.id) ||
       h.w === b.id ||
       dropMatch ||
-      (h.st === "back" && h.store === b.id)
+      ((h.st === "back" || h.st === "put") && h.store === b.id)
     );
 
     if (isOut && !isIn) {
@@ -276,6 +279,14 @@ export function buildingInventoryData(R, b) {
         etaText,
       });
     }
+  }
+
+  // Ingredients are real loads only once picked up. Their tray does not
+  // occupy the finished-goods rack and must not count twice.
+  if (yard?.tray) for(const h of R.trades?.hands || []) {
+    if(h.y!==yard.k || !h.n || !["bring","tip"].includes(h.st))continue;
+    const etaSec=h.st==="tip" ? h.t : Math.max(0,h.path.L-h.s)/(WALK*.92*(R.comforts?.stride()||1))+.8;
+    inbound.push({id:h.id,who:"Workshop porter",cart:false,state:h.st,goods:summarizeLoad({[h.g]:h.n}),etaSec,etaText:formatEta(etaSec)});
   }
 
   // Merge Astra's explicit carrier lists if present on astraStore
@@ -334,13 +345,19 @@ export function buildingInventoryData(R, b) {
   } else if (isFull && isStorage) {
     status = "Full — carriers must offload elsewhere or expand storage.";
     statusTone = "warn";
+  } else if (R.fires?.shut?.(b.id)) {
+    status="Closed by fire.";
+    statusTone="bad";
   } else if (yard?.waitingOn) {
     status = `Waiting on ${goodLabel(yard.waitingOn).toLowerCase()}.`;
     statusTone = "warn";
+  } else if (yard?.make?.food && yard.tray) {
+    status="Grinding grain for the pantry.";
+    statusTone="ok";
   } else if (/wait(s|ing)?\s+(for|on)\s+/i.test(tradeSay)) {
     status = tradeSay.replace(/\.$/, "") + ".";
     statusTone = "warn";
-  } else if (reqHands > 0 && staff.length === 0 && R.people) {
+  } else if (reqHands > 0 && staff.length === 0 && R.people && !R.slots?.some(s=>s.b.id===b.id)) {
     status = "Idle — no workers assigned.";
     statusTone = "warn";
   } else if (tradeSay) {
@@ -371,6 +388,8 @@ export function buildingInventoryData(R, b) {
     capacity,
     pct,
     isFull,
+    halted: !!(astraStore?.halted || stopped || yard?.halted),
+    inputs: yard?.tray ? summarizeLoad(yard.tray) : [],
     items,
     inbound,
     outbound,
@@ -443,10 +462,12 @@ export function renderBuildingInventory(el, faces, data) {
     );
   };
 
-  const outList = renderCarrierList("Carrying out", data.outbound, "out");
+  const booked = c=>c.state==="take" || c.state==="lift";
+  const bookings = renderCarrierList("Coming to collect", data.outbound.filter(booked), "pickup");
+  const outList = renderCarrierList("Carrying out", data.outbound.filter(c=>!booked(c)), "out");
   const inList = renderCarrierList("Carrying in", data.inbound, "in");
-  const carrierWrap = (outList || inList)
-    ? el("div", { class: "bi-logistics" }, outList, inList)
+  const carrierWrap = (bookings || outList || inList)
+    ? el("div", { class: "bi-logistics" }, outList, bookings, inList)
     : el("p", { class: "bi-empty bi-no-carriers" }, "No carriers currently assigned to this building.");
 
   return el("section", { class: "dp-sec bi-panel", "data-sec": "building-inventory", "data-source": data.sourceKind },
@@ -454,6 +475,7 @@ export function renderBuildingInventory(el, faces, data) {
     bar,
     statusLine,
     goodsGrid,
+    data.inputs?.length ? el("p",{class:"bi-empty"},"Inputs on hand · "+data.inputs.map(i=>i.amount+" "+i.label.toLowerCase()).join(", ")) : null,
     carrierWrap
   );
 }

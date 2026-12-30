@@ -10,6 +10,12 @@ Implementation alone is NOT owner acceptance.
 
 ## Joseph — Direct feedback
 
+### 2026-12-29 · Internal storage and physical collection (direct)
+- Lumber camps, sawmills and every other producer need visible stock, physical
+  collection and a real stop when the rack cannot hold the next load.
+  [Implemented and locally verified in the Fort 165 candidate](astra-producer-storage.md).
+  Live tap-through and owner acceptance pending.
+
 ### 2026-12-29 · Raid design (direct, verbatim substance)
 - Hidden defense-rating metric drives raid size ceiling AND frequency. Rating
   starts ~0–1 (Lord Joseph himself counts as an army). First raid triggered by

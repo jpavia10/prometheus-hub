@@ -614,3 +614,26 @@ body[data-wood] :is(#way,#pills,#warn,#news,#works,#foe,#speed){visibility:hidde
 .rr-empty { margin: 4px 0 8px; font-size: 12.5px; color: rgba(241,236,220,0.64); }
 .rr-steps { margin: 4px 0 10px 18px; padding: 0; font-size: 12.5px; color: rgba(241,236,220,0.86); display: flex; flex-direction: column; gap: 4px; }
 .rr-hist { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+
+/* Town news remains reachable after a notice leaves the screen. */
+#towns[data-waiting]::after {
+  content:attr(data-waiting);position:absolute;top:2px;right:calc(50% - 26px);
+  background:var(--brass);color:#211405;min-width:18px;padding:0 4px;
+  line-height:18px;font-weight:700;font-size:12px;border-radius:10px;
+}
+#town-news,.news-visit,.news-nav {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+}
+#town-news,.news-visit {
+  padding:14px;background:#382918;color:var(--paper);text-align:left;
+  border:1px solid #966e40;border-radius:13px;min-height:52px;margin:7px 0;
+}
+#town-news span,.news-visit span,.news-nav button,.news-decision span{color:var(--brass)}
+#town-news span,.news-visit span{flex:none;font-size:14px}
+#town-news strong,.news-visit strong,.news-decision strong{font-weight:600;line-height:1.35}
+.news-nav button{min-height:44px;padding:0 6px}
+.news-note,.news-decision {border-top:1px solid var(--line);padding:11px 0 5px;overflow-wrap:anywhere}
+.news-note small,.news-decision small{font-size:13px;color:var(--dim)}
+.news-decision :is(strong,span){display:block;margin-top:5px}
+.news-book{width:100%;min-height:46px}
+@media(max-width:440px){.news-visit{flex-direction:column;align-items:flex-start;gap:7px}}

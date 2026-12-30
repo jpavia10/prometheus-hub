@@ -1,3 +1,9 @@
+## 2026-12-30 — Astra · Physical producer stores
+[Pickup checks and save recovery](../docs/agents/handoffs/astra-producer-storage.md) over #308. Sebastian integrates. Preserve the winter relief rule.
+
+## 2026-12-30 — Astra · Town news
+[Pending requests and phone raid controls](../docs/agents/handoffs/astra-town-news.md). Includes the Fort 163 report test update. Verify in the integrated build.
+
 ## 2026-12-29 — Astra · partial cart returns and winter fuel
 Follow #301 with [the recovery checks](../docs/agents/handoffs/astra-cart-returns.md). Cancel a paid stop while the cart is on the road and reload before the next stop. Keep the full-store pickup tests.
 

@@ -1,3 +1,5 @@
+import { FULL, roomForOutput } from "./production.js";
+export { FULL };
 import { timberOrigin,localRig } from "./milldrive.js";
 import { MILL_PARTS,driveMill,millStock } from "./milliron.js";
 import { crossSaw,sawChip } from "./bench.js";
@@ -5,7 +7,7 @@ import { storeGoods, pendingInflow } from "./inventory.js";
 /* Making one thing out of another (Joseph, 23 Dec 2026: "raw timber plus processed planks", and on 23 Dec at night a whole web of goods). A workshop has a tray for what it needs. Its people fetch that from
    the stores on their shoulders, work it, and lay what they made by the door, from where it is carried in like anything else. Nothing turns into something else out of sight. Every trade is one line in RECIPE.
    The first part is only rules; sawing() below shows the saw pit at work. */
-import { WARM } from "./companions.js"; import { MAT as M } from "./build.js"; import { hash2 } from "./land.js"; import { sum, CALL, ARMS } from "./goods.js"; import { sortAt } from "./timber.js"; import { PITS, DECK } from "./works.js";
+import { WARM } from "./companions.js"; import { MAT as M } from "./build.js"; import { hash2 } from "./land.js"; import { ALL, sum, CALL, ARMS } from "./goods.js"; import { sortAt } from "./timber.js"; import { PITS, DECK } from "./works.js";
 const PI = Math.PI, hyp = Math.hypot, clamp = (v, a, b) => v < a ? a : v > b ? b : v, fr = (v) => v - Math.floor(v), MORE = [0, 1, 1.6, 2.3, 3.1, 4];
 /* need: what one piece of work takes. make(R): what it becomes, or null when there is enough of it. secs: how long, with all hands at level 1. spare: what is always left in the stores for the builders and the
    table. ways: more than one way to do it, the first that can be done is done. tells: what the card says it makes in a minute. at, waits, full: how the card says it works, waits, and rests */
@@ -95,24 +97,61 @@ export function boards(R, n) { const p = R.res, all = p.wood + coming(R, "beams"
 /* a beast gives several things at once: what there is enough of is left out, and it rests only when nothing of it is wanted. So a full granary no longer stops the lard and the feathers */
 const PLENTY = { lard: () => 200, hides: (R) => R.cap.hides ?? 400, feathers: (R) => R.cap.feathers ?? 400 }, wanted = (R, out) => { const o = {}; for (const g in out) if (R.res[g] + coming(R, g) < (g === "food" ? R.cap.food : PLENTY[g](R))) o[g] = out[g]; return Object.keys(o).length ? o : null; };
 const coming = (R, g) => pendingInflow(R, g);
-export const FULL = 260, CARRY = 40, WALK = 1.15;
+export const CARRY = 40, WALK = 1.15;
 export class Trades {
-  constructor(R) { this.R = R; R.trades = this; this.hands = []; this.n = 0; }
+  constructor(R) { this.R = R; R.trades = this; this.hands = []; this.n = 0; this.restoreBatches(); }
   /* how much of it lies finished, or is being finished */ lying(g) { return coming(this.R, g); }
   yards() { const R = this.R, o = []; if (R.yards) for (const y of R.yards.values()) if (y.tray && RECIPE[y.b.type]) o.push(y); return o; }
   pace(y) { const R = this.R, l = y.b.level || 1, s = R.slots && R.slots.find((q) => q.b.id === y.b.id); return s ? MORE[l] * (y.big || 1) * clamp(R.work ?? 1, 0, 1) * (R.joy || 1) * (R.hungry ? .5 : 1) * (R.trio && R.trio.warm(y.b.id) ? WARM : 1) : 0; }
   held(y, g) { let n = y.tray[g] || 0; for (const h of this.hands) if (h.y === y.k && h.g === g) n += h.st === "fetch" || h.st === "take" ? h.want : h.n; return n; }
   step(dt) {
     const R = this.R; this.look = (this.look || 0) - dt; const Y = this.yards(); if (this.look <= 0) { this.look = .5; for (const y of Y) this.send(y); }
-    for (const y of Y) { const r = RECIPE[y.b.type], v = this.pace(y); if (!y.run) { y.why = ""; if (!(v > 0)) y.why = "still"; else if (sum(y.goods) >= FULL) y.why = "full"; else { let any = false; for (const w of waysOf(R, y.b.type, y)) { const out = w.make(R, y); if (!out) continue; any = true; if (Object.keys(w.need).some((g) => (y.tray[g] || 0) < w.need[g] - .01)) continue; for (const g in w.need) y.tray[g] -= w.need[g]; if (R.timber) R.timber.began(y.b.type, w.need, out); y.run = { t: 0, T: r.secs, out, need: w.need };
-      for (const g in w.need) if (ASFOOD[g]) varieties(g, w.need[g], y.inputKinds, y.run.inputKinds ??= {}, true);
-      break; } if (!y.run) y.why = any ? "wait" : "enough"; } } if (y.run) { y.run.t += dt * v; if (y.run.t >= y.run.T) { for (const g in y.run.out) { y.goods[g] = (y.goods[g] || 0) + y.run.out[g]; } this.made = (this.made || 0) + 1; if (y.b.type === "smithy" && R.kit) R.kit.made(y.run.out); y.run = null; } } }
+    for (const y of Y) {
+      const r=RECIPE[y.b.type], v=this.pace(y), room=roomForOutput(y);
+      y.nextLoad=0;
+      if (!y.run) {
+        y.why="";
+        if (!(v>0)) y.why="still";
+        else if (!room) y.why="full";
+        else {
+          // A batch is indivisible. Check all co-products before paying
+          // and still allow an alternative recipe that fits.
+          let canFit=false, smallest=Infinity;
+          for (const w of waysOf(R,y.b.type,y)) {
+            const out=w.make(R,y);
+            if (!out) continue;
+            const size=sum(out);
+            if(size>room+1e-8){smallest=Math.min(smallest,size);continue}
+            canFit=true;
+            if(Object.keys(w.need).some(g=>(y.tray[g]||0)<w.need[g]-.01))continue;
+            for(const g in w.need)y.tray[g]-=w.need[g];
+            if(R.timber)R.timber.began(y.b.type,w.need,out);
+            y.run={t:0,T:r.secs,out,need:w.need};
+            for(const g in w.need)if(ASFOOD[g])varieties(g,w.need[g],y.inputKinds,y.run.inputKinds ??= {},true);
+            break;
+          }
+          if(!y.run){
+            if(!canFit && smallest<Infinity)y.nextLoad=smallest;
+            y.why=y.nextLoad ? "full" : canFit ? "wait" : "enough";
+          }
+        }
+      }
+      if(!y.run)continue;
+      if(sum(y.run.out)>room+1e-8){y.nextLoad=sum(y.run.out);y.why="full";continue}
+      y.why="";
+      y.run.t+=dt*v;
+      if(y.run.t<y.run.T)continue;
+      for(const g in y.run.out)y.goods[g]=(y.goods[g]||0)+y.run.out[g];
+      this.made=(this.made||0)+1;
+      if(y.b.type==="smithy" && R.kit)R.kit.made(y.run.out);
+      y.run=null;
+    }
     for (const h of this.hands) this.carry(h, dt); this.hands = this.hands.filter((h) => h.st !== "done");
   }
   /* somebody goes for more before the tray is empty */
   send(y) {
-    const R = this.R, r = RECIPE[y.b.type]; if (!R.haul || !this.pace(y) || y.why === "enough") return; const on = this.hands.filter((h) => h.y === y.k).length; if (on >= Math.min(4, 1 + Math.ceil(MORE[y.b.level || 1] * .7))) return; const free = (g) => (R.free ? 1e9 : have(R, g) - ((r.spare || {})[g] || 0));
-    for (const w of waysOf(R, y.b.type, y)) { if (!w.make(R, y) || Object.keys(w.need).some((g) => free(g) + this.held(y, g) < w.need[g])) continue; let sent = 0, short = false; for (const g in w.need) { const miss = w.need[g] * 3 * Math.max(1, Math.round(MORE[y.b.level || 1] * .6)) - this.held(y, g), least = Math.min(r.load || 10, w.need[g]); if (miss < least) continue; /* what there is, if there isn't as much as they would like */ const want = Math.min(CARRY, miss, Math.floor(free(g))); if (want < least) { if (this.held(y, g) < w.need[g]) short = true; continue; } const d = R.haul.depot(g, y.x, y.y); if (d[2] === y.b.id) continue; const h = { id: "t" + ++this.n, y: y.k, b: y.b.id, g, want, n: 0, x: y.x, y0: 0, px: y.x, py: y.y, a: 0, st: "fetch", t: 0, s: 0, walked: 0 }; h.path = R.haul.way([y.x, y.y], [d[0], d[1]]); this.hands.push(h); sent++; if (on + sent >= Math.min(4, 1 + Math.ceil(MORE[y.b.level || 1] * .7))) return; } /* nothing to be had for this one: they see to the next */ if (sent || !short) return; }
+    const R = this.R, r = RECIPE[y.b.type]; if (!R.haul || !this.pace(y) || !roomForOutput(y) || y.why === "enough") return; const on = this.hands.filter((h) => h.y === y.k).length; if (on >= Math.min(4, 1 + Math.ceil(MORE[y.b.level || 1] * .7))) return; const free = (g) => (R.free ? 1e9 : have(R, g) - ((r.spare || {})[g] || 0));
+    for (const w of waysOf(R, y.b.type, y)) { const batch=w.make(R,y); if (!batch || sum(batch)>roomForOutput(y)+1e-8 || Object.keys(w.need).some((g) => free(g) + this.held(y, g) < w.need[g])) continue; let sent = 0, short = false; for (const g in w.need) { const miss = w.need[g] * 3 * Math.max(1, Math.round(MORE[y.b.level || 1] * .6)) - this.held(y, g), least = Math.min(r.load || 10, w.need[g]); if (miss < least) continue; /* what there is, if there isn't as much as they would like */ const want = Math.min(CARRY, miss, Math.floor(free(g))); if (want < least) { if (this.held(y, g) < w.need[g]) short = true; continue; } const d = R.haul.depot(g, y.x, y.y); if (d[2] === y.b.id) continue; const h = { id: "t" + ++this.n, y: y.k, b: y.b.id, g, want, n: 0, x: y.x, y0: 0, px: y.x, py: y.y, a: 0, st: "fetch", t: 0, s: 0, walked: 0 }; h.path = R.haul.way([y.x, y.y], [d[0], d[1]]); this.hands.push(h); sent++; if (on + sent >= Math.min(4, 1 + Math.ceil(MORE[y.b.level || 1] * .7))) return; } /* nothing to be had for this one: they see to the next */ if (sent || !short) return; }
   }
   carry(h, dt) {
     const R = this.R, y = R.yards && R.yards.get(h.y); if (!y) { if (h.n && !R.free) give(R, h.g, h.n, h.inputKinds); h.st = "done"; return; }
@@ -122,8 +161,62 @@ export class Trades {
   }
   /* he was away for so many minutes: the work went on out of the stores */
   /* rest: what is left of a round when the time is up, so that short times one after another come to as much as one long one */
-  away(mins, rest = {}) { const R = this.R; for (const h of this.hands) if (h.n && !R.free) give(R, h.g, h.n, h.inputKinds); this.hands = []; if (R.free) return; for (const y of this.yards()) { const r = RECIPE[y.b.type]; const all = mins * 60 * this.pace(y) / r.secs + (rest[y.b.id] || 0); let n = Math.floor(all); rest[y.b.id] = all - n; if (y.run) for (const g in y.run.need) give(R, g, y.run.need[g], y.run.inputKinds); y.run = null; for (; n > 0; n--) { let did = false; for (const w of waysOf(R, y.b.type, y)) { const out = w.make(R, y); if (!out || Object.keys(w.need).some((g) => have(R, g) - ((r.spare || {})[g] || 0) < w.need[g])) continue; for (const g in w.need) take(R, g, w.need[g]); if (R.timber) R.timber.began(y.b.type, w.need, out); storeGoods(R, out, { mode: "strict" }); if (y.b.type === "smithy" && R.kit) R.kit.made(out); did = true; break; } if (!did) break; } } }
+  away(mins, rest = {}) { const R = this.R; for (const h of this.hands) if (h.n && !R.free) give(R, h.g, h.n, h.inputKinds); this.hands = []; if (R.free) return; for (const y of this.yards()) { if(!roomForOutput(y))continue; const r = RECIPE[y.b.type]; const all = mins * 60 * this.pace(y) / r.secs + (rest[y.b.id] || 0); let n = Math.floor(all); rest[y.b.id] = all - n; if (y.run) for (const g in y.run.need) give(R, g, y.run.need[g], y.run.inputKinds); y.run = null; for (; n > 0; n--) { let did = false; for (const w of waysOf(R, y.b.type, y)) { const out = w.make(R, y); if (!out || sum(out)>roomForOutput(y)+1e-8 || Object.keys(w.need).some((g) => have(R, g) - ((r.spare || {})[g] || 0) < w.need[g])) continue; for (const g in w.need) take(R, g, w.need[g]); if (R.timber) R.timber.began(y.b.type, w.need, out); storeGoods(R, out, { mode: "strict" }); if (y.b.type === "smithy" && R.kit) R.kit.made(out); did = true; break; } if (!did) break; } } }
   /* what lies in the trays and is being worked belongs to him too: for the saved copy */
+  // Restore exactly the paid materials folded into the legacy totals.
+  // Restore the running batch only if it can be paid in full. Never replay
+  // timber.began or make a fresh recipe choice during a reload.
+  batches() {
+    return this.yards().filter(y=>y.run || sum(y.tray)>0).map(y=>[
+      y.k,y.b.type,{...y.tray},{...y.inputKinds},
+      y.run ? {...y.run,need:{...y.run.need},out:{...y.run.out},inputKinds:{...y.run.inputKinds}} : null
+    ]);
+  }
+  restoreBatches() {
+    const R=this.R;
+    if(!R.savedBatches || !R.yards)return;
+    const seen=new Set();
+    const valid=(bag,input)=>bag && typeof bag==="object" &&
+      Object.entries(bag).every(([g,n])=>(ALL.includes(g) || input && Object.hasOwn(ASFOOD,g)) && Number.isFinite(n) && n>=0);
+    function reclaim(bag,kinds){
+      const paid={},tags={};
+      for(const [g,n] of Object.entries(bag)){
+        if(!n)continue;
+        if(!ASFOOD[g]){
+          if(R.res[g]<n)return null;
+          paid[g]=n;
+        }else{
+          let left=n;
+          for(const k of ASFOOD[g]){
+            const amount=Math.min(left,Number.isFinite(kinds?.[k]) ? kinds[k] : 0,R.larder?.[k]||0);
+            if(amount>0){tags[k]=amount;left-=amount}
+          }
+          if(left>1e-6)return null;
+        }
+      }
+      const food=sum(tags);
+      if(R.res.food<food)return null;
+      for(const g in paid)R.res[g]-=paid[g];
+      for(const k in tags)R.larder[k]-=tags[k];
+      R.res.food-=food;
+      return tags;
+    }
+    for(const row of R.savedBatches){
+      if(!Array.isArray(row))continue;
+      const [key,type,tray,kinds,run]=row,y=R.yards.get(key);
+      if(!y?.tray || y.b.type!==type || seen.has(key))continue;
+      seen.add(key);
+      if(run && valid(run.need,true) && valid(run.out,false) && sum(run.need)>0 &&
+         sum(run.out)<=FULL && run.T===RECIPE[type].secs && run.t>=0 && run.t<run.T && Number.isFinite(run.t)){
+        const tags=reclaim(run.need,run.inputKinds);
+        if(tags)y.run={t:run.t,T:run.T,need:{...run.need},out:{...run.out},inputKinds:tags};
+      }
+      if(!valid(tray,true))continue;
+      const tags=reclaim(tray,kinds);
+      if(tags){y.tray={...tray};y.inputKinds=tags}
+    }
+    R.savedBatches=null;
+  }
   owed(larder) {
     const o = {}, add = (g, n, kinds) => {
       if (!(n > 0)) return;

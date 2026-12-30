@@ -131,7 +131,7 @@ export class Voice {
   say(t, ms = 5500, label, fn, keep) { if (this.mute || !t) return; const now = performance.now(), hasAct = typeof fn === "function" && !!label, mine = !!keep || this.test || !this.about && now - this.touched < 1200, showMs = this.test ? ms : Math.max(ms, 5000), effMs = !this.test && hasAct ? Math.max(showMs, 8000) : showMs, id = ++this._seq, entry = { id, at: Date.now(), text: String(t), label: label || "", category: this.about || "general", hasAction: hasAct, fn: hasAct ? fn : null, acted: false, dismissed: false, reachable: false }; this.log.push(entry); if (this.log.length > 60) this.log.shift(); const m = { id, entry, t, ms: effMs, label, fn, keep: !!keep, rank: mine ? 3 : hasAct || ms >= 8000 ? 2 : ms >= 4000 ? 1 : 0 }; if (this.Q.add(m, now)) this.tick(); }
   history(limit = 30) { return this.log.slice(-limit).reverse().map(({ fn, ...rest }) => rest); }
   pendingActions() { return this.log.filter((e) => e.hasAction && !e.acted).slice(-10).reverse(); }
-  triggerEvent(id) { const e = this.log.find((q) => q.id === id); if (!e || !e.fn) return false; e.acted = true; e.fn(); return true; }
+  triggerEvent(id) { const e = this.log.find((q) => q.id === id); if (!e || e.acted || !e.fn) return false; e.acted = true; e.fn(); return true; }
   /* while f runs, whatever is said is news about this */ tell(k, f, mute = false) { const was = [this.about, this.mute]; this.about = k; this.mute = mute; try { return f(); } finally { [this.about, this.mute] = was; } }
   tick() { const e = this.$("#toast"), Q = this.Q, now = performance.now(); if (Q.on && Q.on === this.up && !e.classList.contains("on")) Q.on = null; /* somebody took it off the screen */ const at = Q.next(now); clearTimeout(this.T); if (Q.on !== this.up) { this.up = Q.on; if (!Q.on) { e.classList.remove("on", "keep"); } else { const m = Q.on; const dismiss = () => { if (m.entry && !m.entry.acted) m.entry.dismissed = true; e.classList.remove("on", "keep"); this.tick(); }; e.onclick = (ev) => { if (!ev.target || !ev.target.closest || !ev.target.closest("button")) dismiss(); }; e.replaceChildren(this.el("span", { class: "msg" }, m.t), ...(m.label ? [this.el("button", { type: "button", class: "go", onclick: (ev) => { ev.stopPropagation(); if (m.entry) m.entry.acted = true; dismiss(); m.fn(); } }, m.label), this.el("button", { type: "button", class: "x", "aria-label": "Dismiss", onclick: (ev) => { ev.stopPropagation(); dismiss(); } }, "×")] : [])); e.classList.toggle("keep", !!m.keep); e.classList.add("on"); this.perch(); } } if (at) this.T = setTimeout(() => this.tick(), Math.max(60, at - now)); }
   hush() { this.Q.hush(this.test ? 1e15 : performance.now()); this.tick(); requestAnimationFrame(() => this.perch()); }
@@ -186,7 +186,7 @@ export class Voice {
       const cx = Math.min(W - 1, Math.max(0, r.left + r.width / 2));
       const cy = Math.min(H - 1, Math.max(0, r.top + r.height / 2));
       const hit = document.elementFromPoint(cx, cy);
-      if (hit && hit !== btn && hit !== e && !e.contains(hit)) return false;
+      if (!hit || (hit !== btn && !btn.contains(hit))) return false;
     }
     return true;
   }
