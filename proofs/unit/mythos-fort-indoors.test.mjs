@@ -45,7 +45,7 @@ test("walls stand from the floor to the ceiling, not only as high as a shoulder"
 });
 
 test("the windows are the ones he sees from the street", () => {
-  let n = 0; for (const { key, S, q } of ALL) for (const w of q.windows) { n++; assert.ok(S.windows.some((o) => Math.hypot(o.x - w.x, o.z - w.z) < .13 && o.nx * w.nx + o.nz * w.nz > .9), `${key}: a window that the house doesn't have`); assert.ok(w.y >= q.y && w.y + w.h <= q.y + q.rooms[w.room].H, key); }
+  let n = 0; for (const { key, S, q } of ALL) for (const w of q.windows) { n++; assert.ok(S.windows.some((o) => { const dx = o.x - w.x, dz = o.z - w.z, out = dx * w.nx + dz * w.nz; /* right before it, at most an arm's length further out */ return Math.abs(dx * w.nz - dz * w.nx) < .10 && out > -.13 && out < .42 && o.nx * w.nx + o.nz * w.nz > .9; }), `${key}: a window that the house doesn't have`); assert.ok(w.y >= q.y && w.y + w.h <= q.y + q.rooms[w.room].H, key); }
   assert.ok(n > 1200, `${n} windows`);
   /* a home whose walls stand further in than its rooms end has them too */ assert.ok(ALL.find((a) => a.key.endsWith("_house:3") && !a.f).q.windows.length >= 6);
 });
@@ -177,6 +177,34 @@ test("the other thread is asked once, a slow one is not waited for, and a dead o
 test("a house that isn't drawn yet is asked again, and one without rooms isn't", () => {
   const b = { id: "k", type: "cottage", x: 0, y: 0, level: 1, rotation: 0, seed: 1 }; let n = 0, asked = 0; const V = Object.assign(Object.create(Visit.prototype), { model, kept: new Map(), none: new Set(), asks: new Map(), crew: null, doors: [], id: null, b: null, job: null, W: { on: null, leave() {} }, pieces: () => { asked++; return n > 40 ? [[keyOf("cottage", 1), 0, 0, 0, 0, 1]] : []; }, foot: () => [1, 1], show(e) { this.e = e; } });
   for (; n < 90 && !V.e; n++) V.frame(.05, 0, 1.2, [0, 1.5], 0, [b]); assert.ok(V.e && V.e.Q.doors.length, "it never opened"); assert.equal(V.none.size, 0); assert.ok(asked > 3 && asked < 20, `asked ${asked} times`);
+});
+
+/* the stairs: in every building of more than one floor they reach the next one, and from them its rooms are reached (not those of the keep's two side houses, which stand by themselves) */
+test("every floor can be reached by stairs that fit", () => {
+  let n = 0; const lost = []; for (const t of Object.keys(TYPES)) { if (TYPES[t].surface || TYPES[t].link || TYPES[t].flora) continue; for (const l of [3, 5]) {
+    const key = keyOf(t, l), I = insideOf(key, t, model, 3); if (!I || I.floors < 2) continue; const S = survey(key, model), ft = footFor(t, 0), foot = ft ? [ft[2], ft[3]] : [1, 1]; let below = null; if (l === 5 && t !== "magetower" && t !== "granary") { const k3 = insideOf(keyOf(t, 3), t, model, 3); if (k3 && k3.floors === I.floors) continue; }
+    for (let f = 0; f < I.floors; f++) {
+      const Q = new Floor(I, S, f, false, below), G = new Ground(Q, key, model, foot); let free = 0, got = 0, step = 0, on = 0; for (let e = 0; e < G.n; e++) { if (G.kind[e] === 4 && !G.shut[e]) { step++; if (G.seen[e]) on++; } else if (G.kind[e] === 2 && G.fits(e)) { free++; if (G.seen[e]) got++; } }
+      assert.ok(Q.mesh.p.every(Number.isFinite), key); if (step) { assert.ok(on > step * .97, `${key} floor ${f}: he comes only ${on} of ${step} squares up the stairs`); assert.ok(got > free * (t === "granary" ? .3 : t === "keep" ? .6 : .7), `${key} floor ${f}: he reaches ${got} of ${free}`); }
+      if (Q.down) { const p = Q.down; assert.ok(Math.abs(p.y + p.rise - Q.y) < 1e-6, `${key} floor ${f}: the stairs end on it`); }
+      if (f < I.floors - 1) { if (!Q.up) { lost.push(key); break; } assert.ok(Math.atan(Q.up.rise / Q.up.L) < 1.2, `${key}: a ladder, not a wall`); n++; } below = Q.up;
+    } } }
+  assert.deepEqual(lost, ["roundhouse:5"], "the lock-up is too small for stairs, and no other"); assert.ok(n > 45, String(n));
+});
+
+test("he goes up to the top of the house, step by step, and down and out again", () => {
+  for (const [t, l] of [["keep", 3], ["inn", 3], ["windmill", 3], ["lighthouse", 3], ["magetower", 5], ["warehouse", 3], ["library", 3], ["townhouse", 3]]) {
+    const key = keyOf(t, l), ft = footFor(t, 0), foot = ft ? [ft[2], ft[3]] : [1, 1], S = scene(), b = { id: key, type: t, level: l, x: 2500, y: 2500 }, v = new Visit({ S, Batch: Pile, toGeometry: () => ({ dispose() {} }), model, pieces: () => [[key, 2500, 1, 2500, Math.PI / 2, 1]], foot: () => foot });
+    let X = 2500, Z = 2500 + Math.max(...foot) / 2 + .8, high = 0, most = 0; for (let k = 0; k < 60 && !v.W.on; k++) v.frame(.05, X, Z, [X, Z], 0, [b]); assert.ok(v.W.on, key); const floors = insideOf(key, t, model, 1).floors;
+    const go = (u, w) => { const [a, c] = v.W.world(u, w), dx = a - X, dz = c - Z, d = Math.hypot(dx, dz); if (d < .012) return true; const m = v.step(X, Z, dx, dz); if (!m && d < .035) return true; assert.ok(m, `${key}: he is stuck on floor ${v.f} at ${v.W.local(X, Z).map((n) => n.toFixed(3))} on his way to ${[u, w].map((n) => n.toFixed(3))}`); const k = Math.min(.02, d) / Math.max(.3, Math.hypot(...m)); X += m[0] * k; Z += m[1] * k; v.frame(.05, X, Z, [X, Z], 0, [b]); const h = v.height(X, Z); most = Math.max(most, Math.abs(h - high)); high = h; return false; };
+    /* the way there over the squares of the floor he is on */ const to = (goal) => { const G = v.G, a = G.at(...v.W.local(X, Z)), back = new Int32Array(G.n).fill(-2), L = [a]; back[a] = -1; let e = -1; for (let i = 0; i < L.length && e < 0; i++) { if (goal(L[i])) { e = L[i]; break; } for (const x of G.next(L[i])) if (x >= 0 && G.seen[x] && back[x] === -2 && G.level(L[i], x)) { back[x] = L[i]; L.push(x); } } assert.ok(e >= 0, `${key}: no way on floor ${v.f}`); const P = []; for (let x = e; x >= 0; x = back[x]) P.push(G.mid(x)); for (const p of P.reverse()) for (let k = 0; k < 12 && !go(...p); k++); };
+    { const o = v.e.G.outs.find((o) => v.e.G.seen[o.q]); [X, Z] = v.W.world(...v.e.G.mid(o.q)); high = v.height(X, Z) ?? 1; const { d } = o; to((q) => { const [x, z] = v.G.mid(q); return v.G.kind[q] === 2 && (d.x - x) * d.nx + (d.z - z) * d.nz > .12; }); } assert.ok(v.inside, `${key}: in`); high = v.height(X, Z); most = 0;
+    const along = (F, u) => { const c = Math.cos(F.a), s = Math.sin(F.a); return [F.x + u * c, F.z - u * s]; };
+    for (let f = 0; f < floors - 1; f++) { assert.equal(v.f, f); const F = v.Q.up; for (let k = 0; k < 90 && !v.e.fl[f + 1]; k++) v.frame(.05, X, Z, [X, Z], 0, [b]); assert.ok(v.e.fl[f + 1], `${key}: floor ${f + 1} is made`); const foot = v.G.at(...along(F, -F.L / 2 - .048)); to((q) => q === foot); for (let k = 0; k < 90 && !go(...along(F, F.L / 2 + .05)); k++); assert.equal(v.f, f + 1, `${key}: he is up`); assert.ok(Math.abs(v.height(X, Z) - 1 - v.Q.y) < .02, `${key}: he stands on floor ${f + 1}`); assert.equal(v.W.on.fl[f + 1].rooms.meshes[0].visible, true); assert.ok(!v.W.on.fl[f - 1] || !v.W.on.fl[f - 1].rooms.meshes[0].visible, `${key}: two floors down is not drawn`); }
+    assert.ok(most < .1, `${key}: he went up ${most.toFixed(3)} at one step`); { const p = v.out(X, Z); assert.ok(p && !v.e.G.indoors(...v.W.local(...p)), `${key}: from up there the map puts him before the door`); }
+    for (let f = floors - 1; f > 0; f--) { const F = v.Q.down, top = v.G.at(...along(F, F.L / 2 + .048)); to((q) => q === top); for (let k = 0; k < 90 && !go(...along(F, -F.L / 2 - .05)); k++); assert.equal(v.f, f - 1, `${key}: he is down`); }
+    to((q) => v.G.kind[q] === 3 && v.G.edge(q)); assert.equal(v.inside, false, `${key}: out`); v.frame(.05, 2540, 2500, [2540, 2500], 0, [b]); assert.equal(S.main.L.size + S.shade.L.size, 0, `${key}: nothing of it is left in the scene`);
+  }
 });
 
 test("small sums", () => {
