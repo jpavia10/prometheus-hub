@@ -169,3 +169,226 @@ enclosure rings, recruitment, dismissal refunds, conservation (trees
 - Genuine blockers: physical handset/installed-app click-through and
   existing-save verification owed; browser-proofs (fort) CI failure
   pre-existing since before #299, cause not isolated (logs need admin).
+
+---
+
+# Fort feedback ledger — audit additions · 2026-12-30
+
+Audit scope: Joseph's direct Fort gameplay criticism, feature requests, visual
+complaints and design preferences in conversation 2026-12-23 → 2026-12-30,
+compared against `docs/agents/handoffs/fort-feedback-ledger-20261229.md`
+as merged at fort161 (PR #303) and still unchanged on main at fort167.
+Items below were MISSING from that ledger (or present only in diluted form).
+Substance preserved unsanitized. Status: outstanding / assigned / implemented /
+verified / owner-accepted. Implementation alone is NOT owner acceptance.
+Nothing below is owner-accepted unless explicitly stated.
+
+Already in ledger and NOT repeated here: raid defense-rating design + story
+raids + wealth pull + enemy spellcasters + wipe recovery; quarry whole-structure
+redesign; Lord Joseph model; warehouse build animation; physical-truth-first;
+town-center/AI-towns/long-roads; food cap 700; AI towns never charged; hand
+caps; no unapproved economy/transport constants; cart/delivery frustration;
+45/30/15/10 priorities; findings filed same hour.
+
+## Joseph — Direct feedback (missed items)
+
+### 2026-12-29 evening / 2026-12-30 · Production storage, capacity, visible idleness
+- Every producing building (lumber camp and sawmill first thing he builds):
+  "I should be able to see the inventory of whatever's produced… watch it be
+  transported to the warehouse once the internal storage capacity of that
+  building reaches capacity then it should stop production until enough is
+  physically transported out of that building into the other warehouse.
+  There's a layer of realism that's missing and there's also tweaks needed
+  for every building in that case."
+  [implemented in part: Neon fort163 inventory panels read Astra fields with
+  labeled contract-cap stub; Astra fort165 producer-storage halt merged in
+  #311 stack — NOT owner-accepted; Joseph tap-through owed]
+- 2026-12-30 refinement (the detail that triggered this audit): capacity
+  halts BOTH ends of the chain. A storage facility at capacity cannot accept
+  more; same for the production facility itself. Example (numbers explicitly
+  NOT to be used exactly): a lumber camp that can hold 40 logs takes no more
+  logs out of the forest until logs are picked up and taken to the sawmill.
+  Applies to everything. [assigned: Astra simulation / Neon legibility]
+- With realistic visible stockpiles in production buildings you can tell if a
+  building is idle from the world itself, "without a cheesy way to look at
+  it" — full yard + no carriers = halted, empty = starved, flowing = healthy.
+  Do not substitute status-icon cheese for physical stockpiles.
+  [assigned: Astra/Neon; NOT owner-accepted]
+
+### 2026-12-29 evening · Defensive buildings
+- Town hall must have defensive features like an archer tower: light arrows
+  if a raider gets close. Keep gets something heavier — cannon or barrage.
+  Add a couple more towers, including a mage/magic tower that casts spells.
+  All feed the defense rating. [implemented in part: fort167 civic defenses
+  in #311 stack — NOT owner-accepted; mage tower existence/acceptance owed]
+
+### 2026-12-29 evening · Performance and resource UI (Joseph playing fort161)
+- "Occasionally there's random black flashes like frame drops… especially at
+  the beginning of the experience." [outstanding — assigned: Neon profiling /
+  shader-texture warm-up]
+- Phone speed test 2026-12-29 21:16 PT (411×839, detail 1/7): 60 fps
+  headline everywhere but slowest-5% frames 17 ms whole land + both Gemini
+  views, 100 ms Claude whole town, 216 ms Claude close, 83 ms Woods,
+  233 ms Home. Close-zoom hitches are the experience; headline fps is not.
+  [outstanding — assigned: Neon/Astra; report worst-5%, not headline]
+- Top-bar resource dropdowns: clicking wood separates planks/beams/etc. but
+  there are no icons for the different things "and the way that it's laid
+  out now overall for all of them is poor." [implemented fort162 dropdowns
+  with sub-resource icons/where-it-is — NOT owner-accepted]
+
+### 2026-12-29 · Construction animation standard (Notre-Dame reel)
+- Built3D Notre-Dame construction reel is "a very good example of the
+  construction that almost is the same animation style"; Sebastian to use it
+  as Astra inspiration with zero Joseph relay work. Brief merged PR #304.
+  [assigned: Astra — staged construction, visible load paths, materials
+  prepared before lift; NOT owner-accepted]
+
+### 2026-12-29 · Spells explicitly ordered / designated
+- Celestial Judgment: Seven Elements — "I want this spell in the game"
+  (first spell explicitly ordered, not just inspiration; seven sigil rings
+  stacking, white beam). Spec filed; initiator, beam effect, cooldown still
+  Joseph's calls. [outstanding — assigned: Astra/magic lane]
+- Necromancer summon designated by Joseph himself: "skeletons or zombie
+  spawn or demon etc." Summoning school enters roster. [outstanding]
+- Earlier magic roster/open decisions still Joseph's (Dec 21–28, 44 pieces):
+  cast at each other vs own-town spectacle; signature school per town;
+  Judgment Joseph-only?; Primary Fear castable or forbidden; no spell deletes
+  another town's blocks without Joseph's rule; big spells telegraph/wind-up
+  before firing (Exu static-before-bloom). Nothing relayed automatically —
+  Joseph stays human API. [outstanding — Joseph decisions owed]
+
+### 2026-12-27/28 · Building quality, detail panel, piles
+- Multi-level town center and school were stone levels/pedestal under the
+  same building, not true floors. Check ALL buildings against the new
+  quality and building-animation standards. [assigned: Astra/Carbon;
+  civic pedestal identity NOT owner-accepted]
+- Building detail panel: clicking a building opens bottom-bar/side UI with
+  building info, hyper-detailed pre-generated art asset and metadata.
+  Ambitious Neon lane; Joseph can keep saying continue.
+  [implemented fort145 512 plates + panels — NOT owner-accepted in full;
+  blemishes: toast overlap, clipped resident chip, non-sticky header/X,
+  empty-ground tap does not dismiss]
+- Clicking a resource pile on the ground should show its picture, detail
+  and stack count. [implemented fort147 pile-click — live click-path owed,
+  NOT owner-accepted]
+- Acceptance is a working, accessible, persistent, visibly improved live
+  Fort on Joseph's Galaxy S24 Ultra viewport — not uploads, not passing
+  tests. [binding constraint]
+
+### 2026-12-26 · Resource realism specifics (voice, direct)
+- Per-tile floor height for certain buildings: L-shaped house with one tile
+  two-story, rest single-story. [implemented in part fort127 — NOT
+  owner-accepted]
+- Lumber-yard animation unrealistic/cheesy in first person.
+  [implemented in part fort134/147 — NOT owner-accepted]
+- Stronghold Crusader-style stockpile: resources visibly pile up
+  beam-for-beam, deeply satisfying, wanted even if building requirements
+  and resources must be adjusted or new resources added. Literal count
+  realism (70 beams stored looks like 70) with bounded, physically plausible
+  stacking — current unbounded stacking outside is unrealistic.
+  Warehouse/stockpiling may need major adjustments; resource framework is
+  not really set yet. [assigned: Astra; NOT owner-accepted]
+- Wood as distinct physical forms (timber/beams/planks/firewood); hover/tap
+  breakdown for EVERY resource, not just wood, without diving into ledger;
+  delivery animation must visually distinguish timber, beams and planks in
+  the cart. [implemented in part fort106/162 — NOT owner-accepted]
+- Wall construction hauling unrealistic: people hand-carrying 24 stone
+  blocks with no cart. Heavy loads go by cart; do not wait for Claude
+  unless necessary. [implemented in part fort115/116/123–125]
+- Delivery wait core frustration specifics: carts making tiny trips (~2
+  stone) instead of filling to capacity and multi-dropping; idle villagers
+  haul/build; stage materials at multiple buildings for builders later;
+  permanent cart fleet hybrid approved into Neon prompt.
+  [implemented in part — 1-cart bottleneck still observed fort157 playtest]
+- Every home stores a level of key resources: food, firewood, spare clothes
+  (+ water/tools/blankets). HOME_CAPS values await Joseph sign-off.
+  [implemented fort117–120 — caps NOT owner-approved]
+- Trees float. [implemented fort122 grounding — NOT owner-accepted]
+- Lord Joseph character model has no neck — "ridiculous."
+  (In ledger under Lord Joseph; Dec 26 origin preserved here.)
+- Phone browser non-fullscreen leaves only a thin strip, effectively
+  unplayable (friend, same phone). [implemented in part fort123–125/133]
+- Garden added to a house should account for a small amount of food
+  production; garden placement must not default to/block the front door —
+  side placement, player customizability is the point.
+  [implemented fort138 1 food/tile/day — placement NOT owner-accepted]
+- Look-only decorative cart that mimics the haul system is a confusion trap;
+  delete placed one so builders' time is not wasted.
+- Site lumber camps by zooming out to find trees; do not place on treeless
+  mud / walk character around to scout.
+- Placeholder/compartmentalized development affirmed: gameplay, metadata,
+  icons, resource depth continue while artwork/buildings are placeholders;
+  all Claude-specified artwork keeps generating in parallel; do NOT ask Neon
+  for procedural building geometry (capability gap, Claude's lane).
+- Astra has full authority to redo anything poorly implemented however he
+  thinks correct, without maintaining Sebastian/Joseph bias. Next Astra
+  priorities after fort138: unused Gemini artwork into actual gameplay,
+  expand selectable building catalog, functional furnished interiors,
+  occupational animations/industrial production, architecture/construction.
+  [assigned: Astra; furnished interiors + unused-art-in-gameplay outstanding]
+- Claude's Wednesday work should mostly be finishing assets, buildings and
+  animations. [assigned: Claude polisher lane]
+
+### 2026-12-23 → 25 · Fairness, restart, environment, voice
+- Sebastian wipe own fort base and start fresh to be fair after Claude's
+  updates (no unlooted/free resources); AI towns never charged while Joseph
+  is — AI budgets + tribute remain propose-only, Joseph's call.
+  [outstanding — Sebastian wipe staged, never live; budgets unapproved]
+- In-game restart/start-fresh required (no clearing site data): backup
+  offered, current town set aside and bring-back-able, old town cannot
+  resurrect. [implemented fort75/81/93 — restart regression broke once and
+  was repaired; click-the-actual-control rule stands]
+- No merge is done until the actual named control is clicked live in play;
+  unit tests necessary, not sufficient. Hearing something broke is
+  discouraging. [binding process rule]
+- three.js environmental techniques to Astra with Joseph's three additions:
+  shared reusable environmental engine (not per-district hardcoding);
+  spatial accuracy via depth/occlusion/environmental masks; measured
+  performance budget adapting resolution/particle density/effects before
+  sacrificing visual quality, real S24 Ultra vs desktop emulation.
+  [assigned: Astra]
+- Future Warcraft-style unit voice barks (lumberjack "ready to work") via
+  ElevenLabs; Sebastian built-in voice test was terrible. Account/key ahead
+  of need, vault storage. [outstanding — setup unconfirmed]
+- Adult-age threshold: determine empirically, do not report unverifiable.
+  (Resolved in code: work 14, soldiers 16+, marriage 18+.)
+- Argus is cross-project asset viewer: Fort 512 plates filterable alongside
+  Titan coin photos; Titan override explicit, Midas stays protected.
+  [implemented PR #285 — rendered-grid tap-through owed]
+
+### Process rules affecting development agents (direct, binding)
+- Findings filed same hour, never session end (already in ledger) AND:
+  forward ALL Joseph direct feedback unsanitized, separate categories,
+  tracked to owner-accepted; constantly update the ledger — new detail is
+  not "already in there" until verified in the file. (2026-12-30 correction)
+- Summaries substantive, framed around what is left to develop; ultra-brief
+  reads dismissive. Handoffs detailed/blunt with repro evidence.
+- Fresh updated prompts given ready to paste; Joseph never edits manually.
+  Ambitious prompts, not easy ones; he can keep saying continue.
+- Neon does not need to push; Sebastian checking his work before main is
+  better. Neon rated 9/10 for assigned code/UI/logic (not geometry);
+  invented-default numbers need audit.
+- Gemini hourly loop: Sebastian checks drop folder + leaves feedback every
+  hour or loop stagnates; before/after screenshots every cycle; creative
+  direction needs Joseph; brief summary per cycle.
+- Rate the work itself; stop invoking 2/10–3/10 ceiling framing.
+
+## Status corrections to ledger Muse-findings section (stale at fort161)
+- Event toasts unreachable/auto-settle: implemented fort162 (z-index/clamp,
+  44px targets, anti-auto-settle guard) — NOT owner-accepted.
+- Enclosure stuck 29/30 / square corners: implemented fort162 deterministic
+  enclosure, gate mending, full-perimeter square mode — NOT owner-accepted.
+- Last-raid camera empty/no counts: implemented fort163 post-raid report +
+  persistent event history — NOT owner-accepted.
+- Building inventory visibility: implemented fort163 panels (stub-labeled)
+  + fort165 producer halt merged #311 — NOT owner-accepted.
+- Raid scaling: fort167 proportional-raid trial + civic defenses merged
+  #311 — trial numbers/behavior may change after Joseph playtest; do not
+  hard-code into Beacon. NOT owner-accepted.
+- Cap waste, winter food warning/caravan latency, black flashes/worst-frame:
+  still outstanding (Neon prompt ready 2026-12-30).
+- Integration state superseded: fort162 #305, fort163 #306, Astra handoff
+  #307, Astra stack #308 fort164 + #309 fort165 + #311 fort167 merged;
+  Duet Beacon #310 frozen pending Astra hooks + Sebastian integration;
+  Carbon out 5–6 days, Clocktower/Bank/Graveyard uncreated; mage tower
+  uncreated as standalone building.
