@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-fort-indoors-20261230-2047",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52836926448",
+   "before": {
+    "ref": "main",
+    "commit": "b37fbf9dd1d9fcf1e8bc21ec812321db931df36c"
+   },
+   "after": {
+    "ref": "duet/fort-indoors",
+    "commit": "4d8cdf55d3763b3b31f00b6a8feee1ae7c4201f1"
+   },
+   "taken": "2026-12-30T20:52:25Z"
+  },
+  {
    "label": "duet-fort-indoors-20261230-2025",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52833164010",
