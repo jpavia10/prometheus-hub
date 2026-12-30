@@ -156,6 +156,12 @@ test("a churchyard wall is a wall, and its gate is a gate", () => {
   const key = keyOf("chapel", 3), f = footFor("chapel", 0), Q = indoors(key, "chapel", model, 3), G = new Ground(Q, key, model, [f[2], f[3]]); let gate = 0, wall = 0; const z = f[3] / 2 - .07; for (let x = -f[2] / 2 + .1; x < f[2] / 2 - .1; x += CELL) if (G.may(x, z)) gate++; else wall++; assert.ok(gate >= 1 && gate < 14, `${gate} squares of gate`); assert.ok(wall > 60, `${wall} of wall`);
 });
 
+/* in the game the models are made on another thread: a house may stand there for him before it is drawn */
+test("a house that isn't drawn yet is asked again, and one without rooms isn't", () => {
+  const b = { id: "k", type: "cottage", x: 0, y: 0, level: 1, rotation: 0, seed: 1 }; let n = 0, asked = 0; const V = Object.assign(Object.create(Visit.prototype), { model, kept: new Map(), none: new Set(), asks: new Map(), crew: null, doors: [], id: null, b: null, job: null, W: { on: null, leave() {} }, pieces: () => { asked++; return n > 40 ? [[keyOf("cottage", 1), 0, 0, 0, 0, 1]] : []; }, foot: () => [1, 1], show(e) { this.e = e; } });
+  for (; n < 90 && !V.e; n++) V.frame(.05, 0, 1.2, [0, 1.5], 0, [b]); assert.ok(V.e && V.e.Q.doors.length, "it never opened"); assert.equal(V.none.size, 0); assert.ok(asked > 3 && asked < 20, `asked ${asked} times`);
+});
+
 test("small sums", () => {
   assert.deepEqual(rest({ x0: 0, x1: 1, z0: 0, z1: 1 }, []), [[0, 1, 0, 1]]); assert.equal(rest({ x0: 0, x1: 1, z0: 0, z1: 1 }, [{ x0: -1, x1: 2, z0: -1, z1: 2 }]).length, 0);
   const left = rest({ x0: 0, x1: 2, z0: 0, z1: 1 }, [{ x0: 1, x1: 3, z0: 0, z1: 1 }]); assert.deepEqual(left, [[0, 1, 0, 1]]);

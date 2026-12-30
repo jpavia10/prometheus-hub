@@ -637,20 +637,21 @@ export class Visit {
   name(b) { return b.id + ":" + b.type + ":" + (b.level || 1) + ":" + (b.rotation || 0); }
   /* a house is made in small steps, one a frame, so that he never stands still while it is done */
   *make(b) {
-    const P = this.pieces(b), q = P.find((p) => /^(home_|big_|core_)/.test(p[0])) || P[0]; if (!q) return null; const [key, x, y, z, yaw, k] = q, I = insideOf(key, b.type, this.model, (b.seed || 1)); if (!I) return null; yield; const S = survey(key, this.model); yield; const Q = new Floor(I, S, 0, true); yield* Q.work; if (!Q.rooms.length || !Q.doors.length) return null; yield; const H = new Shell(Q, key, this.model); yield;
+    const P = this.pieces(b), q = P.find((p) => /^(home_|big_|core_)/.test(p[0])) || P[0]; if (!q) return undefined; /* it isn't drawn yet */ const [key, x, y, z, yaw, k] = q, I = insideOf(key, b.type, this.model, (b.seed || 1)); if (!I) return null; yield; const S = survey(key, this.model); yield; const Q = new Floor(I, S, 0, true); yield* Q.work; if (!Q.rooms.length || !Q.doors.length) return null; yield; const H = new Shell(Q, key, this.model); yield;
     const G = new Ground(Q, key, this.model, this.foot(b), true); yield* G.work; return { Q, H, G, at: [x, y, z, yaw, k] };
   }
   /* how far he is from the walls of a house */
   far(e, X, Z) { const [x, , z, yaw, k] = e.at, c = Math.cos(yaw), s = Math.sin(yaw), u = ((X - x) * c - (Z - z) * s) / k, v = ((X - x) * s + (Z - z) * c) / k; let d = 1e9; for (const r of e.Q.rooms) d = Math.min(d, hyp(Math.max(r.x0 - u, 0, u - r.x1), Math.max(r.z0 - v, 0, v - r.z1)) * k); return d; }
   /* X, Z: where he stands. town: the buildings near him. Which of them is his for now: the one he is in, or the nearest */
   choose(X, Z, town) {
-    if (this.b && this.inside) return this.b; let best = null, bd = NEAR; for (const b of town) { const id = this.name(b), e = this.kept.get(id); if (this.none.has(id)) continue; const f = this.foot(b), d = e ? this.far(e, X, Z) : Math.max(0, hyp(b.x - X, b.y - Z) - Math.max(f[0], f[1]) / 2) + .2; if (d - (b === this.b ? .35 : 0) < bd) { bd = d - (b === this.b ? .35 : 0); best = b; } } return best;
+    if (this.b && this.inside) return this.b; let best = null, bd = NEAR; for (const b of town) { const id = this.name(b), e = this.kept.get(id); if (this.none.has(id) || this.later && this.later.id === id) continue; const f = this.foot(b), d = e ? this.far(e, X, Z) : Math.max(0, hyp(b.x - X, b.y - Z) - Math.max(f[0], f[1]) / 2) + .2; if (d - (b === this.b ? .35 : 0) < bd) { bd = d - (b === this.b ? .35 : 0); best = b; } } return best;
   }
   /* eye: [x, z] the camera; night: 0 by day, 1 when the lamps are lit */
   frame(dt, X, Z, eye, night, town) {
+    /* a house whose model is still being made has nothing to go by yet: it is asked again in a moment */ if (this.later && (this.later.t -= dt) <= 0) this.later = null;
     const W = this.W, b = this.choose(X, Z, town), id = b && this.name(b);
     if (id !== this.id) { this.job = null; this.leave(); if (b) { this.id = id; this.b = b; const e = this.kept.get(id); if (e) this.show(e); else this.job = this.make(b); } }
-    else if (this.job) { let r; try { r = this.job.next(); } catch (_) { r = { done: true, value: null }; } if (r.done) { this.job = null; if (r.value) { this.kept.set(id, r.value); if (this.kept.size > 5) this.kept.delete(this.kept.keys().next().value); this.show(r.value); } else { this.none.add(id); this.leave(); } } }
+    else if (this.job) { let r; try { r = this.job.next(); } catch (_) { r = { done: true, value: null }; } if (r.done) { this.job = null; if (r.value) { this.kept.set(id, r.value); if (this.kept.size > 5) this.kept.delete(this.kept.keys().next().value); this.show(r.value); } else { if (r.value === undefined) this.later = { id, t: .3 }; else this.none.add(id); this.leave(); } } }
     if (!W.on) return; const e = this.e, [x, z] = W.local(X, Z), [ex, ez] = W.local(...eye); this.inside = e.G.indoors(x, z); W.turn(e.G.indoors(ex, ez));
     e.Q.doors.forEach((d, i) => { const q = this.doors[i], n = hyp(d.x + d.nx * d.deep - x, d.z + d.nz * d.deep - z) * W.on.k; if (n < OPENS) q.to = 1; else if (n > SHUTS) q.to = 0; if (q.a !== q.to) { const was = q.a; q.a = q.to ? Math.min(1, q.a + dt / SWING) : Math.max(0, q.a - dt / SWING); W.swing(i, ease(q.a)); if (this.heard && (was === 0 || q.a === 0)) this.heard(q.to ? "open" : "shut", d); } });
     W.light(eye[0], eye[1], night);
