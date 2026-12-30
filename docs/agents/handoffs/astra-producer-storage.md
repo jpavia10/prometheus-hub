@@ -38,3 +38,14 @@ An earlier attempt refreshed hidden panels and replaced icons for fractional ETA
 ### Winter follow-up
 
 The GitHub Fort run stalled while waiting for a splitter. A local four-crew case reproduced the problem at 419 blocked logs. Waiting for exactly 420 made a whole tree impossible to admit. The exception now checks the incoming tree as well, still allowing just one load of the other product. A second regression checks that this load stays outside on reload. Repeat FORT-1 on the revised commit.
+
+A second pass found a different bottleneck. Four porters, each booking six
+units of firewood, could keep the last berth occupied and reset the cart
+queue on every pickup while timber was blocked. The full Fort scenario
+timed out after 600 simulated seconds. A large movable load beside blocked
+stock now keeps one of the four spaces open for the next available cart
+and retains its place in the queue. A cart still takes 40 units and the
+other three porters keep their normal trips. The added dispatch regression
+failed before this change. All 42 targeted tests passed afterward. In the
+browser replay a cart reserved 40 and the crew reached the split animation
+after 151.3 simulated seconds. Verify again in an established winter town.

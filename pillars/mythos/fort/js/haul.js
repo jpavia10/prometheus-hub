@@ -143,6 +143,12 @@ export class Haul {
       if (on >= 4) continue;
       const ready = USE.filter(k=>left[k]>=1 && (this.R.free || k==="food" || (this.R.res?.[res(k)]||0) < (this.R.cap?.[res(k)] ?? Infinity)));
       if (!ready.length) continue;
+      // A full timber store leaves winter fuel as the only movable stack.
+      // A succession of small porter reservations used to reset its age and
+      // occupy every pickup slot before a cart could return. Keep one berth
+      // open while a cart-sized run waits behind a blocked product.
+      const relief = ready.some(k=>left[k]>=MAN) &&
+        USE.some(k=>left[k]>=1 && !ready.includes(k));
       let h;
       if (ready.some(k=>!handCap(k) || left[k]>=MAN)) {
         if (!this.hands.some(q=>q.cart)) this.crew();
@@ -150,7 +156,7 @@ export class Haul {
       }
       // The reserved run is for a cart. The ordinary pass below still
       // dispatches porters, including at the oldest yard.
-      if (overdue && !h) continue;
+      if (!h && (overdue || relief && on>=3)) continue;
       const g = h ? ready.find(k=>!handCap(k)) || ready[0] : ready.find(k=>handCap(k)>0);
       if (!g) continue;
       if (!h) {
@@ -165,7 +171,7 @@ export class Haul {
       }
       if(h.cart)this.outboundRuns=0;
       h.yard = h.of = y.k;
-      y.old = 0;
+      if (h.cart || !relief) y.old = 0;
       this.go(h,"take",y.x,y.y);
       if (overdue) return;
     }
