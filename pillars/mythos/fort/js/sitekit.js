@@ -48,8 +48,11 @@ export const faceOn = (y, du, dv) => Math.atan2(y.b * du + y.a * dv, -y.a * du +
 export function bay(g) {
   const q = pads[g];
   if (q) { const { pitch } = gauge(g); return { u: q[0], v: q[1], w: q[2] * pitch / 2, d: q[3] * q[4] / 2 }; }
-  const [a, v] = lie(g, 0), [b] = lie(g, 4); return g === "gold" || g === "food" ? null : { u: (a + b) / 2, v: v - .10, w: Math.abs(b - a) / 2 + .045, d: .062 };
+  /* the coffers for a great hall have a place to themselves, four by four, so that they are a low stack and not a tower */ if (g === "gold") return { u: .525, v: .62, w: .132, d: .112 };
+  const [a, v] = lie(g, 0), [b] = lie(g, 4); return g === "food" ? null : { u: (a + b) / 2, v: v - .20, w: Math.abs(b - a) / 2 + .045, d: .155 };
 }
+/* and what is counted by tens lies in it five wide and three deep, so that seven hundred tiles are a low stack and not a pillar */
+export const looseSlot = (g, k) => { const q = bay(g); if (g === "gold") return [q.u + (k % 4 - 1.5) * .060, q.v + (1.5 - (k >> 2) % 4) * .050, (k >> 4) * .045]; return [q.u + (k % 5 - 2) * .082, q.v + (1 - Math.floor(k / 5) % 3) * .098, Math.floor(k / 15) * .044]; };
 /* where he stands to take from it (across, out), and which way he looks. The middle of the yard is full of brick, so it is taken from the open end */
 function standAt(g) {
   const q = bay(g); if (!q) return [0, .60, 0, -1];
