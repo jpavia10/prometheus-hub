@@ -9,7 +9,7 @@ import { SIZED } from "../../pillars/mythos/fort/js/plan.js";
 import { insideOf, HEAD } from "../../pillars/mythos/fort/js/inside.js";
 import { OBJ_FRAG, LIGHT } from "../../pillars/mythos/fort/js/glsl.js";
 import { MAN_VERT, MAN_FRAG } from "../../pillars/mythos/fort/js/army-gl.js";
-import { indoors, survey, hear, Floor, Cover, strips, rest, along, spot, sideOf, inShader, OUT, Ground, CELL, turned, Shell, pierce, Visit, OPENS, making, pack, unpack, Far, Folk, folkShader, present, placed, figure } from "../../pillars/mythos/fort/js/indoors.js";
+import { indoors, survey, hear, Floor, Cover, strips, rest, along, spot, sideOf, inShader, OUT, Ground, CELL, turned, Shell, pierce, Visit, OPENS, making, pack, unpack, Far, Folk, folkShader, present, placed, figure, CRAFT, CRAFTS } from "../../pillars/mythos/fort/js/indoors.js";
 
 const keyOf = (t, l) => (SIZED.has(t) ? `home_${SIZED.get(t)}_0_0.0_${t}:${l}` : (footFor(t, 0) ? "big_" : "") + t + ":" + l);
 /* every floor of every building at three levels; what inside.js itself can't draw is that file's own matter (mythos-fort-look-inside) */
@@ -18,7 +18,7 @@ for (const t of Object.keys(TYPES)) {
   if (TYPES[t].surface || TYPES[t].link || TYPES[t].flora) continue;
   for (const l of [1, 3, 5]) {
     const key = keyOf(t, l), I = insideOf(key, t, model, 3); if (!I) continue; const S = survey(key, model);
-    for (let f = 0; f < I.floors; f++) { let q; try { q = new Floor(I, S, f); } catch { mute++; continue; } if (q.rooms.length) ALL.push({ t, l, f, key, I, S, q }); }
+    I.type = t; for (let f = 0; f < I.floors; f++) { let q; try { q = new Floor(I, S, f); } catch { mute++; continue; } if (q.rooms.length) ALL.push({ t, l, f, key, I, S, q }); }
   }
 }
 
@@ -237,6 +237,16 @@ test("whoever brings the cups round goes from table to table and back, over open
 });
 test("a figure is a townsman the game has already, and one it hasn't is nobody", async () => { const o = await figure("man1"); assert.ok(o.p.length > 900 && o.i.length > 900 && o.n.length === o.c.length); assert.equal(await figure("nobody"), null); });
 
+test("every workshop has the tools of its trade, with room to walk round them and somebody to work at them", async () => {
+  for (const [t, L] of Object.entries(CRAFTS)) for (const n of L.flat()) assert.ok(CRAFT[n], `${t}: ${n}`); const tools = new Set(Object.values(CRAFT).flatMap((c) => (c.at || []).map((a) => a[4])).filter(Boolean)); for (const g of tools) assert.ok(await figure(g), `nobody can hold ${g}`);
+  const some = new Set(), none = []; let work = 0, all = 0; for (const { t, f, key, q } of ALL) { if (!CRAFTS[t]) { assert.ok(!q.kit, key); continue; } if (f) { assert.ok(!q.kit, `${key} floor ${f}`); continue; } if (!CRAFTS[t].length) continue; all++; if (!q.kit.length) { none.push(key); continue; } assert.ok(q.gone <= 3, key);
+    for (const e of q.kit) { const c = CRAFT[e.name], [w, d] = c.size, co = Math.cos(e.a), si = Math.sin(e.a), r = q.rooms.find((r) => e.x > r.x0 && e.x < r.x1 && e.z > r.z0 && e.z < r.z1), say = `${key}: ${e.name}`; some.add(e.name); assert.ok(r, `${say} is in no room`);
+      for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const x = e.x + u * w / 2 * co + v * d / 2 * si, z = e.z - u * w / 2 * si + v * d / 2 * co; assert.ok(x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1, `${say} sticks into the wall`); } for (const o of q.doors) assert.ok(Math.hypot(o.x - e.x, o.z - e.z) > .17, `${say} is in the door`);
+    }
+    for (const u of q.uses) if (u[6] !== undefined) { work++; assert.ok(!q.cover.at(u[0], u[1]) || u[3] === 10, `${key}: ${u[6] || "somebody"} at work stands in something`); }
+  }
+  assert.ok(some.size > 40, `${some.size} of ${Object.keys(CRAFT).length} are to be seen somewhere`); assert.ok(work > 45, String(work)); assert.ok(none.length < all * .15, none.join());
+});
 test("a flame of the street's doesn't hang in the air of a room, and burns again when he is gone", () => {
   let there = 0; for (const [t, l] of [["goldsmith", 3], ["forge", 3], ["keep", 3]]) {
     const key = keyOf(t, l), ft = footFor(t, 0), foot = ft ? [ft[2], ft[3]] : [1, 1], S = scene(), b = { id: key, type: t, level: l, x: 2500, y: 2500 }, Z = 2500 + Math.max(...foot) / 2 + .8; class Flame { constructor() { this.list = { A: new Float32Array(64), B: new Float32Array(64), n: 0 }; this.drawn = 0; } commit() { this.drawn = this.list.n; } }
