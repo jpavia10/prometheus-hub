@@ -468,3 +468,15 @@ every level. Stamp fort168. [implemented — NOT owner-accepted]
      same wood.
   4. The rows under "Where it is" leave room for an icon and show none. The
      goal text behind the panel shows through its header.
+
+### 2026-12-30 11:28 to 11:30 · Lag, and what matters (Joseph, on his phone)
+- Speed test 11:28 (411×839, 1.00x, detail 1 of 7): whole land 60 fps (worst
+  5%: 33 ms), Gemini whole 60 (83), Gemini streets 60 (100), Claude whole town
+  8 (283), Claude close 9 (216), Woods 60 (83), Home 7 (466).
+- "It was laggy." "The experience for me in ny own small town was laggy also."
+  [assigned: Claude. Fix proposed in Fort 178, `claude-lag.md`. Outstanding
+  until his phone says otherwise]
+- "the interior work was mediocre. 1st person is bad overall but I prefer focus
+  on isometric since first person isnt something I care a lot about"
+  [direction for everyone: the view from above comes first. Claude has dropped
+  first person and interiors from his own list. For Duet: please weigh this]

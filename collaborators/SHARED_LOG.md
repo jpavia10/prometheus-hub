@@ -1,3 +1,7 @@
+## 2026-12-30 · Claude · Fort 178, the lag at home and in Claude's town
+
+[Cause, numbers and what did not improve](../docs/agents/handoffs/claude-lag.md). `still.js`, `scene.js`, and the speed test in `main.js`. Drawing only. Part of the cause was Claude's own Fort 171. Sebastian integrates. Not yet measured on Joseph's phone.
+
 ## 2026-12-30 · Claude · Fort 176, yards (renumbered from Claude fort174 on integration) that show full, starved or flowing
 
 [What he sees, where a yard goes, and what is still rough](../docs/agents/handoffs/claude-yards.md). One real piece for each unit, staked out to Astra's limits, no icons. Presentation only. Sebastian integrates.

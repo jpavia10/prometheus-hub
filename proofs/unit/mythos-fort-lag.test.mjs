@@ -1,4 +1,4 @@
-/* fort175: the lag Joseph measured on 30 Dec 2026 (7 frames a second at home, 8 to 9 in Claude's town; in his own small town too). Drawing the whole scene is the dearest thing his phone does, and since fort171 a town with
+/* fort178: the lag Joseph measured on 30 Dec 2026 (7 frames a second at home, 8 to 9 in Claude's town; in his own small town too). Drawing the whole scene is the dearest thing his phone does, and since fort171 a town with
    a building site did it in every frame: the picture that is slid was begun, and begun again, and never done. Told here with stand-ins; measured in docs/agents/handoffs/claude-lag.md. */
 import test from "node:test";
 import assert from "node:assert/strict";
