@@ -6,7 +6,10 @@
    When he goes faster than the strips can follow, the picture he is leaving is copied along and only the two edges that come into view are painted.
    While he zooms, the last picture is stretched or shrunk, as a map does, and people and water are drawn sharp on top; a new one is painted when it no longer covers the view or has grown too coarse, and again when he stops
    (Claude, 24 Dec 2026: every frame of a zoom used to be drawn whole, and the game opens with one). When something is built or taken down that part of the picture is painted afresh in that same frame; when it is too much of it, the scene is
-   drawn as it is for a few frames while a new picture is painted. No frame paints a whole one any more (30 Dec 2026).
+   drawn as it is for a few frames while a new picture is painted.
+   That is right where drawing the scene is cheap. On Joseph's phone it is the dearest thing there is, a tenth of a second and more, and those few frames in a row were what he saw as lag, 7 frames a second at home, in a small town too
+   (30 Dec 2026, fort171 to fort173). So it is measured now (dear): where a frame of the whole scene comes late, none is drawn as long as there is any other way. A picture is painted at once, which costs one such frame and not
+   a dozen, and is then slid; land that is still being laid out fills in, picture by picture, while the one before it is shown.
    While he zooms on, the next picture is painted a few strips a frame too, at the size he will have come to (it used to be painted all at once, a dozen frames' work in one, several times in every zoom).
    Rain slides as well: the town is drawn upside down once for each picture, for its puddles, and a new picture every third of a second makes them shiver. Lightning and a spell's light come and go too fast for that, so they are laid
    over the picture as it is shown; what is painted is always the town without them.
@@ -14,11 +17,13 @@
 import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js"; import { Turf } from "./turf.js";
 export const STRIPS = 16; const hyp = Math.hypot, clamp = (v, a, b) => (v < a ? a : v > b ? b : v), even = (v) => 2 * Math.round(v / 2); /* some glass is a fine chequer of whole pixels, and must fall on the same ones */
 /* how many strips of a first picture are painted in one frame, beside the scene itself */ export const GROW = 2;
+/* a frame of the whole scene that takes longer than this, in ms, is one too many */ export const DEAR = 30;
+/* land that is being laid out: after so many ms at the latest, what is there by then is put into a picture, which is painted in as many again. In time and not in frames: the slower the device, the fewer there are */ const WAVE = 260;
 /* room to slide in, in the page's pixels, sideways and up and down */
 export const ROOM = [40, 64];
 /* how many strips a frame. fast: how much of that room he goes in one frame. A picture must be done, and shown for as long again, before he has left it; when he hardly moves there is no hurry, and few are painted: low */
 export const pace = (fast, low = 1) => clamp(STRIPS / Math.max(2, Math.floor((1.94 / Math.max(fast, 1e-4) - 1) / 2)), low, STRIPS / 2);
-/* how much a picture may be stretched while he zooms */ const SOFT = 1.5;
+/* how much a picture may be stretched while he zooms; and where a new one is dear */ const SOFT = 1.5, SOFTER = 3;
 /* how far the shadows reach beyond the view, sideways and up and down: as far as a picture may lie */
 const shade = (S) => [S.w, S.h].map((n, i) => Math.max(1.18, 1.06 + ROOM[i] * 2 / n));
 /* what moves by itself inside a model: water, a fall, embers, and a flag or a sheet that hangs free */
@@ -62,7 +67,7 @@ const twin = (g, index) => { const c = new THREE.InstancedBufferGeometry(); for 
 export class Still {
   /* S: the scene. Batch, matOf: its own; own: models that turn, which are never part of the picture; ground: the ground's two halves */
   constructor(S, { Batch, matOf, own, vert, frag, mk }) {
-    const known = new Map(), how = (k) => { let m = known.get(k); if (m === undefined) known.set(k, m = matOf(k.slice(0, k.lastIndexOf("|")))); return m; }; Object.assign(this, { S, Batch, how, own }); this.on = !S.opts.keep; this.pics = []; this.now = this.was = this.job = this.next = null; this.vz = 0; this.key = ""; this.same = 0; this.z0 = 0; this.n = 0; this.v = [0, 0]; this.slabs = Array.from({ length: STRIPS }, () => ({ scene: this.scene(), B: new Map(), stamp: "" })); this.bands = []; this.patches = []; this.flags = new Map(); this.stats = { slid: 0, whole: 0, hops: 0 };
+    const known = new Map(), how = (k) => { let m = known.get(k); if (m === undefined) known.set(k, m = matOf(k.slice(0, k.lastIndexOf("|")))); return m; }; Object.assign(this, { S, Batch, how, own }); this.on = !S.opts.keep; this.pics = []; this.now = this.was = this.job = this.next = null; this.vz = 0; this.key = ""; this.same = 0; this.z0 = 0; this.n = 0; this.v = [0, 0]; this.slabs = Array.from({ length: STRIPS }, () => ({ scene: this.scene(), B: new Map(), stamp: "" })); this.bands = []; this.patches = []; this.flags = new Map(); this.stats = { slid: 0, whole: 0, hops: 0 }; this.redone = -9; this.wave = 0;
     const wet = "outC=vec4(r,isW?0.:1.); }", seen = frag.lastIndexOf("outC=vec4(r,1.); }"); this.can = seen > 0 && /bool isW/.test(frag); /* the ground's own words have changed: then nothing is slid */ if (!this.can) return;
     this.earth = mk(vert, frag.slice(0, seen) + wet + frag.slice(seen + 18)); this.water = mk(vert, frag, { p: { polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4 } }); this.turf = new Turf(this, mk, vert);
     const U = this.U = { tA: { value: null }, tB: { value: null }, tD: { value: null }, uA: { value: new THREE.Vector2() }, uB: { value: new THREE.Vector2() }, uK: { value: 0 }, uZ: { value: 0 }, uG: { value: new THREE.Vector2(1, 1) }, uD: { value: 1 }, uE: { value: 0 }, uFog: S.U.uFog, uPhoto: S.U.uPhoto, uExpo: S.U.uExpo, uHaze: { value: 0 }, uSee: { value: new THREE.Vector4() }, uHazeAt: { value: new THREE.Vector3() }, uLay: { value: [0, 1, 2, 3].map(() => new THREE.Vector3()) }, uLayK: { value: new THREE.Vector4() }, uSpellN: S.U.uSpellN, uSpell: S.U.uSpell, uSpellC: S.U.uSpellC, uBolt: { value: new THREE.Vector3() }, uSunD: S.U.uSun, uDay: { value: 1 } }; const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); this.copy = this.scene(); this.ways = [JUST(false), JUST(true), COPY_FRAG].map((f) => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: COPY_VERT, fragmentShader: f, uniforms: U, depthFunc: THREE.AlwaysDepth })); const m = new THREE.Mesh(g, this.ways[2]); m.frustumCulled = false; this.copy.add(m);
@@ -70,26 +75,43 @@ export class Still {
   }
   scene() { const s = new THREE.Scene(); s.matrixWorldAutoUpdate = false; return s; }
   /* is there anything about this moment that has to be drawn whole */
-  still() { const S = this.S, U = S.U; return this.on && this.can && !S.open && !S.under && !(U.uCutBox.value.z > 0) && !S.rising && !S.changing && S.w > 0; }
+  still() { const S = this.S, U = S.U; return this.on && this.can && !S.open && !S.under && !(U.uCutBox.value.z > 0) && (!S.rising || this.dear) && !S.changing && S.w > 0; }
   /* everything that, changed, makes the picture wrong and not only a little late */
   sign() { const S = this.S, c = S.cam, U = S.U, s = U.uSel.value, z = U.uSelS.value; return [S.canvas.width, S.canvas.height, S.w, S.h, c.yaw, U.uFine.value, U.uPhoto.value, U.uTreePh.value, S.quality, S.shadowSize, U.uBuild.value.x, ...(U.uBuild.value.x > .01 ? [s.x, s.y, s.z, s.w, z.x, z.y] : [])].join(); }
+  /* whether this device has to be spared the whole scene. What it took the last times is measured (step); before that, its level of detail says enough */
+  get dear() { return this.cost === undefined ? (this.S.every || 1) < 1 : this.cost > DEAR; }
+  /* how long the last frame took, if it drew everything */
+  gauge(now = performance.now()) { const gap = now - (this.at || now); this.at = now; if (gap < 1000) this.gap = this.gap === undefined ? gap : this.gap * .7 + gap * .3; if (this.wholly && gap > 4 && gap < 500) this.cost = this.cost === undefined ? gap : this.cost * .6 + gap * .4; this.wholly = false; }
   drop() { this.now = this.was = this.job = this.next = null; this.same = 0; this.vz = 0; }
   sizes() { const S = this.S; this.mx = even(ROOM[0] * S.canvas.width / S.w); this.my = even(ROOM[1] * S.canvas.height / S.h); }
   /* called once a frame, when the view is known. True: what stands still will come from the picture */
   step() {
-    const S = this.S, A = S.aimed, q = this.last || A, z = S.cam.z; this.last = A; this.n++; const k = this.sign(), d = [A.su - q.su, A.sv - q.sv], same = k === this.key && z === this.z0; this.v = same ? [this.v[0] * .6 + d[0] * .4, this.v[1] * .6 + d[1] * .4] : [0, 0];
+    this.gauge(); const S = this.S, A = S.aimed, q = this.last || A, z = S.cam.z; this.last = A; this.n++; const k = this.sign(), d = [A.su - q.su, A.sv - q.sv], same = k === this.key && z === this.z0; this.v = same ? [this.v[0] * .6 + d[0] * .4, this.v[1] * .6 + d[1] * .4] : [0, 0];
     if (!this.still()) { this.drop(); this.key = ""; return this.count(false); } if (k !== this.key) { this.drop(); this.key = k; this.z0 = z; return this.count(false); }
-    /* land he has not seen before is laid out over several frames: until it all lies there it is drawn whole */ if (S.dirty && S.more) { this.drop(); this.same = 2; this.z0 = z; return this.count(false); }
-    this.sizes(); const anew = S.dirty && !S.soft; if (z !== this.z0) { const d = Math.log(z / this.z0); this.z0 = z; this.same = 0; return this.count(this.zoom(anew, d)); } this.next = null; this.vz = 0; if (this.job && this.job.z !== z) this.job = null;
-    this.same++; if (!this.now && this.same < 3) return this.count(false); const mx = this.mx, my = this.my, fast = Math.max(Math.abs(this.v[0]) / mx, Math.abs(this.v[1]) / my);
-    if (anew && this.now && S.spots.length && this.fits(this.now) && this.patch(this.now, S.spots.slice())) { this.was = this.job = null; this.fade = 0; return this.count(true); } if (anew) { this.turf.drop(); this.now = this.was = this.job = this.next = null; this.same = 1; this.sharp = this.n + 16; return this.count(false); } if (!this.now) return this.count(this.grow());
+    /* land he has not seen before is laid out over several frames: until it all lies there it is drawn whole, or, where that is dear, shown as far as it has come */ const dear = this.dear, partly = dear && S.partly; if (S.dirty && S.more && !partly) { this.drop(); this.same = 2; this.z0 = z; return this.count(false); }
+    this.sizes(); const anew = S.dirty && !S.soft && !partly; if (z !== this.z0) { const d = Math.log(z / this.z0); this.z0 = z; this.same = 0; return this.count(this.zoom(anew, d)); } this.next = null; this.vz = 0; if (this.job && this.job.z !== z) this.job = null;
+    this.same++; if (!this.now && this.same < (dear ? 1 : 3)) return this.count(false); const mx = this.mx, my = this.my, fast = Math.max(Math.abs(this.v[0]) / mx, Math.abs(this.v[1]) / my);
+    if (anew && this.now && S.spots.length && this.fits(this.now) && this.patch(this.now, S.spots.slice())) { this.was = this.job = null; this.fade = 0; return this.count(true); } if (dear && (anew || !this.now)) { if (anew) this.turf.drop(); return this.count(this.redo()); }
+    if (anew) { this.turf.drop(); this.now = this.was = this.job = this.next = null; this.same = 1; this.sharp = this.n + 16; return this.count(false); } if (!this.now) return this.count(this.grow());
+    if (partly && this.fits(this.now)) return this.count(this.fillIn());
+    if (S.rising || this.rose) this.rise();
     /* the faster he goes, the more strips a frame, so that a picture is done before he has left it; faster still, and the last one is taken along */ let each = pace(fast, this.slow()); const other = this.now.z !== z; if (other) each = Math.max(each, STRIPS / 4); /* he has just stopped zooming, and it is not sharp yet */ this.each = each;
     if (fast > .39 && !other) this.job = null; else { if (!this.job) { this.owe = -each; this.begin(); } this.some(each); }
-    if (!this.fits(this.now) && !this.hop()) { this.fade = 0; return this.count(this.covers(this.now)); } this.now.age++; this.fade = this.fits(this.was) ? clamp(1 - this.now.age / Math.max(2, Math.ceil(STRIPS / each)), 0, 1) : 0; return this.count(true);
+    if (!this.fits(this.now) && !this.hop()) { this.fade = 0; return this.count(dear && !this.covers(this.now) ? this.redo() : this.covers(this.now)); } this.now.age++; this.fade = this.fits(this.was) ? clamp(1 - this.now.age / Math.max(2, Math.ceil(STRIPS / each)), 0, 1) : 0; return this.count(true);
   }
   /* there is no picture, or what it showed has changed: the scene is drawn as it is while the new one is painted, a few strips a frame. It used to be painted all at once, and that was the heaviest frame there was: seven hundred
      pieces of work for the graphics card and hundreds of new lists in one go, where an ordinary frame has a hundred (Claude, 30 Dec 2026; Joseph's phone: one frame in twenty took 100 to 233 ms) */
-  grow() { this.was = null; this.fade = 0; if (!this.job) { this.each = GROW; this.owe = 0; this.begin(); return false; } this.some(GROW); return !!this.now && this.fits(this.now); }
+  grow() { this.was = null; this.fade = 0; if (!this.job) { /* begun again and again, because the shadows of a building site move on before it is done: then it is painted at once, or the whole scene would be drawn for as long as anybody builds */ if (this.n - (this.tried || -99) < 40 && ++this.tries > 2) { this.tries = 0; return this.redo(); } if (this.n - (this.tried || -99) >= 40) this.tries = 0; this.tried = this.n; this.each = GROW; this.owe = 0; this.begin(); return false; } this.some(GROW); return !!this.now && this.fits(this.now); }
+  /* a whole picture at once, here and now: as dear as one frame of the whole scene, and then there is no need for another. k: at how much of this size, so that it lasts while he goes on zooming the same way */
+  redo(k = 1) { const was = this.each; this.was = null; this.fade = 0; this.job = this.next = null; this.each = STRIPS; this.owe = 0; this.now = null; this.begin(this.S.cam.z * k); while (this.job) this.strip(); this.each = was; this.redone = this.n; this.wave = 0; this.stats.redo = (this.stats.redo || 0) + 1; return this.covers(this.now); }
+  /* not all of the land that can be seen is laid out yet. What there is of it is shown, more is laid out beside it, and now and then a new picture takes in what has come */
+  fillIn() {
+    const S = this.S; this.was = null; this.fade = 0; const gap = this.gap || 16, each = this.each = clamp(Math.ceil(STRIPS * gap / WAVE), GROW, STRIPS); if (this.job) { S.fillIn(clamp(gap * .12, 3, 24)); this.some(each); } else { const done = S.fillIn(clamp(gap * .12, 3, 24)); this.wave += gap; if (done || this.wave > WAVE) { this.wave = 0; this.owe = 0; this.begin(); if (each >= STRIPS) this.some(each); } } this.now.age++; return true;
+  }
+  /* a building goes up. Where the whole scene is dear only the place it stands on is painted, and not in every frame; once more when it is up */
+  rise() {
+    const S = this.S; if (S.rising && this.n % 3) return; this.rose = S.rising; if (!this.fits(this.now)) return; const L = (S.news || []).filter((v) => S.time < v.t0 + v.len + .5 && S.time >= v.t0 - .1); if (!L.length) return; const p = this.now, t = p.time; p.time = S.time; this.patch(p, L.map((v) => [v.x - v.w / 2, v.z - v.d / 2, v.w, v.d, v.H + .5])); p.time = t; this.job = null;
+  }
   /* the least that is painted, when he stands still: enough for leaves and lamps to move by. From far off nobody sees them move */
   slow() { const S = this.S, z = S.cam.z; return (z < 9 ? .4 : z < 26 ? .6 : .8) * (S.every || 1); }
   some(each) { for (this.owe += each + 1e-6; this.owe >= 1 && this.job; this.owe--) this.strip(); }
@@ -105,14 +127,15 @@ export class Still {
   /* while he zooms: the last picture at another size, and the next one painted meanwhile, for where he will be when it is done. d: how much nearer he came in this frame */
   zoom(anew, d) {
     const S = this.S, z = S.cam.z, out = d < 0; this.vz = this.vz * d > 0 ? this.vz * .6 + d * .4 : d; this.was = null; this.fade = 0; if (anew) this.job = this.next = null; if (this.job && (out ? this.job.z >= z : this.job.z <= z)) this.job = null; /* it was for where he comes from */ if (this.next && this.covers(this.next)) { this.now = this.next; this.next = null; } const p = this.now;
-    if (!anew && p && z / p.z < (this.next || this.job ? SOFT * 1.3 : SOFT) && this.covers(p)) { /* a little more, while the one that takes its place is ready or nearly so */
-      /* for how many frames it will still do */ const w = Math.max(Math.abs(this.vz), .001), room = Math.min(p.w / S.canvas.width, p.h / S.canvas.height), last = Math.floor(Math.log(out ? z / p.z * room : SOFT * p.z / z) / w) - 2;
+    const dear = this.dear, soft = dear ? SOFTER : SOFT; if (!anew && p && z / p.z < (this.next || this.job ? soft * 1.3 : soft) && this.covers(p)) { /* a little more, while the one that takes its place is ready or nearly so */
+      /* for how many frames it will still do */ const w = Math.max(Math.abs(this.vz), .001), room = Math.min(p.w / S.canvas.width, p.h / S.canvas.height), last = Math.floor(Math.log(out ? z / p.z * room : soft * p.z / z) / w) - 2;
       if (this.job) { const left = STRIPS - this.job.i; this.some(Math.min(STRIPS / 2, Math.max(this.each, left / Math.max(1, last)))); }
       else if (!this.next && last < STRIPS + 2) { const n = clamp(last, 2, STRIPS); this.each = STRIPS / n; this.owe = 0; let to = out ? z * Math.exp(-w * (n + 1)) * .82 : z * Math.min(1.35, Math.exp(w * (n + 1)) * 1.05); const g = S.toZ; if (g && (out ? g < z && g > to : g > z && g < to)) to = g; this.begin(to); }
       return true;
     }
     /* none will do. The scene is drawn as it is, and one is begun for where he will be in a few frames. When he goes so fast that it would be of no use by then, none is begun: they used to be painted all the same, whole, one after
-       another, twenty in a single flight across the land */
+       another, twenty in a single flight across the land. Where the scene itself is as dear as a picture, a picture it is, and one that lasts: going out, for as far as he is going or three times as far off */
+    if (dear && this.n - this.redone > 2) { const g = S.toZ, to = out ? Math.max(z / SOFTER, g && g < z ? g : z / Math.min(SOFTER, Math.exp(Math.abs(this.vz) * 12) * 1.1)) : z * 1.08; return this.redo(to / z); }
     this.now = this.next = null; const w = Math.abs(this.vz), n = w < .04 ? 4 : w < .07 ? 3 : 2, on = Math.exp(w * (n + 1)); if (on > 1.42) { this.job = null; return false; } if (this.job) { this.some(this.each); return !!this.now && this.covers(this.now); }
     this.each = STRIPS / n; this.owe = 0; this.begin(out ? z / on * .86 : z * Math.min(1.35, on * 1.05)); return false;
   }
@@ -124,7 +147,7 @@ export class Still {
   }
   covers(p) { if (!p) return false; const q = this.lie(p), S = this.S; return q.x >= 0 && q.y >= 0 && q.x + q.gx * S.canvas.width <= p.w && q.y + q.gy * S.canvas.height <= p.h; }
   fits(p) { const A = this.S.aimed; return !!p && p.z === this.S.cam.z && Math.abs(A.su - p.su) <= p.mx && Math.abs(A.sv - p.sv) <= p.my; }
-  count(yes) { this.stats[yes ? "slid" : "whole"]++; return yes; }
+  count(yes) { this.stats[yes ? "slid" : "whole"]++; this.wholly = !yes; return yes; }
   /* three pictures: the one shown, the one before it that it fades from, and the one being painted */
   sheet() {
     const S = this.S, r = S.renderer, w = S.canvas.width + this.mx * 2, h = S.canvas.height + this.my * 2, sh = 2 * Math.ceil(h / STRIPS / 2), make = (W, H, samples) => { const t = new THREE.WebGLRenderTarget(W, H, { samples, type: THREE.UnsignedByteType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true, depthTexture: new THREE.DepthTexture(W, H, THREE.UnsignedIntType) }); r.initRenderTarget(t); return t; };
