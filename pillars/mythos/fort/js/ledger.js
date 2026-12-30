@@ -93,10 +93,31 @@ export const LOC_ICONS = Object.freeze({
 export function subResourceIcon(el, faces, key, cls = "sp-ic") {
   if (faces && typeof faces.good === "function" && SHEET.includes(key)) {
     const c = faces.good(key, cls);
-    if (c && c.dataset) c.dataset.good = key;
-    return c;
+    if (c) {
+      if (c.dataset) c.dataset.good = key;
+      return c;
+    }
   }
   const spec = SUB_ICONS[key] || SUB_ICONS.food;
+  if (typeof document !== "undefined" && typeof document.createElementNS === "function") {
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", cls + " sp-svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "26");
+    svg.setAttribute("height", "26");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", spec.c);
+    svg.setAttribute("stroke-width", "1.8");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("data-good", key);
+    const path = document.createElementNS(NS, "path");
+    path.setAttribute("d", spec.d);
+    svg.appendChild(path);
+    return svg;
+  }
   const svg = el("svg", { class: cls + " sp-svg", viewBox: "0 0 24 24", width: "26", height: "26", fill: "none", stroke: spec.c, "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", "data-good": key },
     el("path", { d: spec.d }));
   return svg;
