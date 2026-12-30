@@ -58,7 +58,9 @@ export class Sites {
     return this.count(j);
   }
   /* where the stacks of a site lie, how much lower or higher that is than the building, and which tiles round it are roads: nothing is set up on those */
-  ground4(q, y) { const way = []; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const x = Math.floor(y[0]) + i, z = Math.floor(y[1]) + j, n = this.L.name(x, z); if (n && n !== "grass" && n !== "meadow") way.push(x + "," + z); } return { x: y[0], y: y[1], a: y[2], b: y[3], h: this.L.heightAt(y[0], y[1]) + .007 - this.ground(q), way }; }
+  ground4(q, y) { const way = []; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const x = Math.floor(y[0]) + i, z = Math.floor(y[1]) + j, n = this.L.name(x, z); if (n && n !== "grass" && n !== "meadow" || this.worn(x, z)) way.push(x + "," + z); } return { x: y[0], y: y[1], a: y[2], b: y[3], h: this.L.heightAt(y[0], y[1]) + .007 - this.ground(q), way }; }
+  /* the old roads across the land have no pieces of their own: they are only where the ground is worn (scene.js) */
+  worn(x, z) { return !!this.S.roadAt && this.S.roadAt(x + .5, z + .5) < 1.5; }
   /* walls, fields, lamps: the stretch marked out as it will be, and then laid piece by piece like any building */
   lays(id, w, b, sig, yard) {
     const S = this.S, { now, was, old } = this.stretch(w), free = (x, y) => bare(this.L.name(x, y)), j = { id, w, b, sig, job: null, meshes: [], days: null, born: S.time, n: ++this.n, ask: [yard(now), yard(was), w.T, free], tiles: w.tiles, hide: old };
