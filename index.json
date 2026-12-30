@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort-cart-recovery-20261230-0212",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52660778188",
+   "before": {
+    "ref": "main",
+    "commit": "f2fd230e33f76156b98ad59439cf0623bc0b92ee"
+   },
+   "after": {
+    "ref": "astra/fort-cart-recovery",
+    "commit": "1591f9f89d02c75b55d745d4619419db39eae5f6"
+   },
+   "taken": "2026-12-30T02:16:53Z"
+  },
+  {
    "label": "astra-fort-connected-quarries-20261230-0150",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52657888657",
