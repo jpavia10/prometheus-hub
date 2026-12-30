@@ -57,18 +57,19 @@ function standAt(g) {
   if (pads[g]) { const s = Math.sign(q.u); return [q.u + s * (q.w + .105), q.v, -s, 0]; }
   return [q.u, q.v + q.d + .12, 0, -1];
 }
-/* the whole of it for one site. yard: { x, z, a, b, h (how much higher or lower than the building it lies) }; open(x, y): ground where something may be put down.
+/* the whole of it for one site. yard: { x, z, a, b, h (how much higher or lower than the building it lies) }; open(x, y): ground where something may be put down; built(x, y): the building's own tiles.
    Everything in it is plain numbers: it goes from the background thread to the picture and back */
-export function staging(yard, need, job, open) {
+export function staging(yard, need, job, open, built = () => false) {
   const S = spans(need, job), goods = {}, rects = [];
   for (const g in S) {
     const [u, v, du, dv] = standAt(g), q = bay(g); goods[g] = { span: S[g], at: onYard(yard, u, v), face: faceOn(yard, du, dv), bay: q };
     if (q) rects.push([q.u - q.w, q.v - q.d, q.u + q.w, q.v + q.d]);
   }
   /* the benches: on open ground to one side of the stacks, never on a road, never where something stands. No such ground, no benches */
-  let prep = null; const tile = (u, v) => { const [x, z] = onYard(yard, u, v); return open(Math.floor(x), Math.floor(z)); };
-  for (const [s, v] of [[1, 0], [-1, 0], [1, .95], [-1, .95]]) {
-    if (![.90, 1.34].every((u) => [-.30, .36].every((w) => tile(u * s, v + w)))) continue;
+  let prep = null; const tile = (u, v, is = open) => { const [x, z] = onYard(yard, u, v); return is(Math.floor(x), Math.floor(z)); };
+  for (const [s, v0] of [[1, 0], [-1, 0], [1, .95], [-1, .95]]) {
+    /* where the wall goes on behind them there will be a scaffold: they keep clear of it */ const v = v0 || (tile(s, -1, built) ? .34 : 0);
+    if (![.90, 1.34].every((u) => [-.30, .40].every((w) => tile(u * s, v + w)))) continue;
     const at = (u, w, du, dw) => ({ at: onYard(yard, s * u, v + w), face: faceOn(yard, s * du, dw) });
     prep = { s, v, saw: at(1.00, -.10, 1, 0), bank: at(.97, .30, 1, 0), mix: at(1.24, .15, 0, 1) }; break;
   }
@@ -140,7 +141,7 @@ export class Ways {
   /* how to get from one spot to every other */
   flood(p) {
     const id = this.key(p); let f = this.F.get(id); if (f) return f; const { w, d, B } = this, n = w * d, from = new Int32Array(n).fill(-1), cost = new Int32Array(n).fill(1e9), rings = [[id]]; cost[id] = 0; from[id] = id;
-    for (let c = 0; c < rings.length; c++) { const L = rings[c]; if (!L) continue; for (let h = 0; h < L.length; h++) { const k = L[h]; if (cost[k] !== c) continue; const x = k % w, y = (k - x) / w; for (let e = 0; e < 8; e++) { const X = x + DX[e], Y = y + DY[e]; if (X < 0 || Y < 0 || X >= w || Y >= d) continue; const q = X + Y * w, b = B[q]; if (e > 3 && (B[x + Y * w] === 1 || B[X + y * w] === 1)) continue; const v = c + (e > 3 ? 7 : 5) * (b === 1 ? 24 : b === 2 ? 7 : 1); if (v < cost[q]) { cost[q] = v; from[q] = k; (rings[v] || (rings[v] = [])).push(q); } } } rings[c] = null; }
+    for (let c = 0; c < rings.length; c++) { const L = rings[c]; if (!L) continue; for (let h = 0; h < L.length; h++) { const k = L[h]; if (cost[k] !== c) continue; const x = k % w, y = (k - x) / w; for (let e = 0; e < 8; e++) { const X = x + DX[e], Y = y + DY[e]; if (X < 0 || Y < 0 || X >= w || Y >= d) continue; const q = X + Y * w, b = B[q]; if (e > 3 && (B[x + Y * w] === 1 || B[X + y * w] === 1)) continue; const v = c + (e > 3 ? 7 : 5) * (b === 1 ? 60 : b === 2 ? 7 : 1); if (v < cost[q]) { cost[q] = v; from[q] = k; (rings[v] || (rings[v] = [])).push(q); } } } rings[c] = null; }
     f = { id, from }; if (this.F.size > 60) this.F.clear(); this.F.set(id, f); return f;
   }
   /* the way from a to b as corners, a and b with it. Two that are the same way are the same way back */

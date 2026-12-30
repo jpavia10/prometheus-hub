@@ -163,26 +163,28 @@ export class Sites {
   route(a, b) { try { const P = this.R.haul.way([a[0], a[1]], [b[0], b[1]]).P; return P.length > 1 ? P.slice(1).map((p) => [p[0], 0, p[1]]) : [[b[0], 0, b[1]]]; } catch (_) { return [[b[0], 0, b[1]]]; } }
   /* up to the edge of the site by the town's ways, and the last steps between its stacks */
   way4(j, a, to) { const { job } = j, P = this.route(a, job.yard), near = (p) => hyp(p[0] - job.yard[0], p[2] - job.yard[1]) < 1.5; while (P.length && near(P[P.length - 1])) P.pop(); const g = P.length ? P[P.length - 1] : [a[0], 0, a[1]]; return [...P, ...waysOf(job).go([g[0], g[2]], [to[0], to[2]]).slice(1).map((p) => [p[0], 0, p[1]])]; }
+  come(j, m, to) { const P = down(m.p, m.c), g = P.length ? P[P.length - 1] : m.p; m.send([...P, ...this.way4(j, [g[0], g[2]], to)], "come", m.load); }
   crew(j, n, days) {
     const { w, job } = j, M = j.mates || (j.mates = new Mates()), first = j.seen === undefined, from = w.from || job.yard;
     while (M.size > n) this.send(j, M.L.pop(), false);
     while (M.size < n) {
       const i = M.size, d = days[i], k = this.off.findIndex((m) => m.from === j.id || w.from && m.x0 === w.from[0] && m.y0 === w.from[1]); let m;
       /* whoever is still walking away from the last job is the man who comes to this one */
-      if (k >= 0) { m = this.off.splice(k, 1)[0]; m.i = i; m.lay = 0; M.L.push(m); m.mode = "back"; m.aim = undefined; m.path = null; m.c = null; if (m.p[1] > .02) m.p[1] = 0; }
+      if (k >= 0) { m = this.off.splice(k, 1)[0]; m.i = i; m.lay = 0; M.L.push(m); m.mode = "back"; m.aim = undefined; m.path = null; }
       else if (w.eta > 0 || !first) m = M.add([from[0] + (i - 1) * .12, 0, from[1] + (i % 2) * .12], { role: `b${j.id}:${i}`, mode: "back" });
       else m = M.add(d ? whereIs(d, w.t).p : [job.yard[0] + (i - 1) * .16, 0, job.yard[1] + .7], { role: `b${j.id}:${i}` });
       m.te = w.t;
-      if (w.eta > 0) { const to = d ? d.start : [job.yard[0] + (i - 1) * .16, 0, job.yard[1] + .7]; m.send(this.way4(j, [m.p[0], m.p[2]], to), "come", m.load); const end = m.D[m.D.length - 1], all = this.R.free ? .4 : Math.max(1.5, Math.min(12, end / 1.6)); if (k < 0 && first && w.eta < all - .5) m.step(1, end * (1 - w.eta / all)); }
+      if (w.eta > 0) { const to = d ? d.start : [job.yard[0] + (i - 1) * .16, 0, job.yard[1] + .7]; this.come(j, m, to); const end = m.D[m.D.length - 1], all = this.R.free ? .4 : Math.max(1.5, Math.min(12, end / 1.6)); if (k < 0 && first && w.eta < all - .5) m.step(1, end * (1 - w.eta / all)); }
     }
     return M;
   }
   builders(j, T, size, big) {
     const S = this.S, { w, job } = j, n = this.hands(w), days = this.days(j, n), M = this.crew(j, n, days), dt = j.seen === undefined ? 1e9 : S.time - j.seen; j.seen = S.time;
     const gone = dt < 1.4 && dt > 0 ? (w.t - (j.last ?? w.t)) / dt : 1; j.last = w.t; j.rate = (j.rate ?? 1) * .8 + clamp(gone, 0, 3) * .2;
-    const stopped = !!(w.wait || w.held), o = { t: w.t, dt: dt > 1e8 ? 9 : dt, stopped, good: stopped ? lacks(w) : "", rate: j.rate };
+    /* a handful of stones is not worth getting up for: they go back to it when there is work for a while */
+    const H = this.R.haul, stopped = !!(w.wait || w.held) || w.eta <= 0 && !!H && !!w.need && M.L.some((m) => m.mode === "wait") && H.reach(w) < 1 && H.reach(w) * w.T - w.t < 1.8, o = { t: w.t, dt: dt > 1e8 ? 9 : dt, stopped, good: stopped ? lacks(w) : "", rate: j.rate };
     M.L.forEach((m, i) => { const d = days[i]; let q;
-      if (w.eta > 0) { if (m.mode !== "come") m.send(this.way4(j, [m.p[0], m.p[2]], d ? d.start : [job.yard[0], 0, job.yard[1] + .7]), "come", m.load); const left = m.D[m.D.length - 1] - m.s, v = clamp(left / Math.max(.05, w.eta), 0, 3.4); if (left > .02 && dt < 9) { m.step(dt, v); q = m.walking(); if (v > 2.1 && !m.load) q.act = 2; if (!m.load) q.gear = ["hammer"]; } else q = { p: m.p, a: m.a, act: 0, gear: ["hammer"] }; m.te = w.t; }
+      if (w.eta > 0) { if (m.mode !== "come") this.come(j, m, d ? d.start : [job.yard[0], 0, job.yard[1] + .7]); const left = m.D[m.D.length - 1] - m.s, v = clamp(left / Math.max(.05, w.eta), 0, 3.4); if (left > .02 && dt < 9) { m.step(dt, v); q = m.walking(); if (v > 2.1 && !m.load) q.act = 2; if (!m.load) q.gear = ["hammer"]; } else q = { p: m.p, a: m.a, act: 0, gear: ["hammer"] }; m.te = w.t; }
       else if (!d) q = { p: m.p, a: m.a, act: 59, ph: S.time + i, gear: null, waits: 1 };
       else { if (m.mode === "come") { m.mode = "back"; m.path = null; m.load = null; m.aim = undefined; } q = M.pose(job, d, m, i, o, whereIs); }
       this.person(j, T, m, q, size, big, d, stopped);
