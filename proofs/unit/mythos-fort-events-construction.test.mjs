@@ -3,11 +3,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { Realm, costOf } from "../../pillars/mythos/fort/js/realm.js";
-import { Haul } from "../../pillars/mythos/fort/js/haul.js";
+import { Haul, haulSpeed } from "../../pillars/mythos/fort/js/haul.js";
 import { Villagers } from "../../pillars/mythos/fort/js/villagers.js";
 import { Court } from "../../pillars/mythos/fort/js/court.js";
 import { Voice, roost } from "../../pillars/mythos/fort/js/warn.js";
-import { constructionReport, buildReadout } from "../../pillars/mythos/fort/js/foreman.js";
+import { constructionReport, buildReadout, deliveryLine, bring } from "../../pillars/mythos/fort/js/foreman.js";
 import { goodsOf } from "../../pillars/mythos/fort/js/goods.js";
 import { FOOT, footFor, tilesOf } from "../../pillars/mythos/fort/js/pieces.js";
 
@@ -189,4 +189,59 @@ test("NEON-FIX-03: constructionReport exposes missing materials, assigned worker
   const readout = buildReadout(r, hs.id, null, haul.hands[0]);
   assert.equal(readout.length, 2);
   assert.match(readout[0], /Cart on the way/);
+});
+
+test("The selected site shows only its own goods and never quotes a different unloading stop",()=>{
+  const a=B("house",2511,2503),b=B("house",2515,2503);
+  const r=new Realm(world([a,b])),H=new Haul(r);
+  r.census();
+  for(const t of [a,b]){
+    const job=r.works[t.id]={k:"up",t:0,T:30,hands:1,men:3,wait:1};
+    H.bill(job,{stone:60});
+  }
+  const h={id:31,cart:true,st:"go",w:a.id,x:2501,y:2501,s:3,t:1.6,
+    load:{stone:45},path:{L:17},drops:[{id:a.id,load:{stone:25}},{id:b.id,load:{stone:20}}]};
+  H.hands.push(h);
+  const read=()=>constructionReport(r,b.id),item=x=>x.materials.find(m=>m.good==="stone");
+  for(const st of ["go","load","carry","drop"]){
+    h.st=st;
+    const pre=JSON.stringify([r.works,h,r.res]);
+    const report=read(),d=report.deliveries[0],m=item(report),row=deliveryLine(d);
+    assert.equal(report.workers.required,3);
+    assert.deepEqual(d.load,{stone:20});
+    assert.equal(d.etaSeconds,null);
+    assert.equal(d.stopsAhead,1);
+    assert.equal(row.carrier,"Cart 31");
+    assert.match(row.cargo,/20 stone/);
+    assert.doesNotMatch(row.phase,/to site|Unloading/);
+    assert.equal(m.delivered+m.inTransit+m.pendingPickup+m.booked,60);
+    if(st==="go"||st==="load"){
+      assert.equal(m.inTransit,0);
+      assert.equal(m.booked,20);
+    }else{
+      assert.equal(m.inTransit,20);
+      assert.equal(m.booked,0);
+      assert.match(row.phase,/1 stop first/);
+      assert.match(bring(r,b.id,r.works[b.id],"stone"),/after earlier stops/);
+    }
+    assert.equal(JSON.stringify([r.works,h,r.res]),pre);
+  }
+  h.drops.shift();h.w=b.id;h.st="carry";h.load={stone:20};
+  const direct=read().deliveries[0];
+  assert.equal(direct.etaSeconds,Math.ceil(14/haulSpeed(r,h)));
+  assert.match(deliveryLine(direct).phase,/to site/);
+  h.st="drop";
+  assert.equal(deliveryLine(read().deliveries[0]).phase,"Unloading · 2s left");
+  h.st="back";
+  assert.equal(read().deliveries.length,0);
+});
+
+test("Delivery estimates use the movement multipliers for paved roads, rain, boots and improved carts",()=>{
+  const R={w:{paved:()=>false},mud:.8,kit:{carts:1},comforts:{stride:()=>1.1}};
+  const h={st:"carry",cart:true};
+  const close=n=>assert.ok(Math.abs(haulSpeed(R,h)-n)<1e-9);
+  close(1.05*1.12*.76*.92);
+  R.w.paved=()=>true; close(1.05*1.12*1.7*.92);
+  h.cart=false; close(1.15*1.35*1.1*.92);
+  h.st="go";close(1.15*1.35*1.1*1.12);
 });

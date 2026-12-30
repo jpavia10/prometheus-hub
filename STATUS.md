@@ -382,3 +382,7 @@ Preview only. Gallery → Story sky in Mythos and revised Theatre masks use the 
 ## Fort 158 candidate · 29 December
 
 [Warehouse inspection and two-load cargo verification](docs/agents/handoffs/astra-warehouse.md) passed locally on 116c8c9 plus the branch changes. Integration and live checks are pending.
+
+## Fort 159 candidate · 29 December
+
+[Single-wagon dispatch and site delivery evidence](docs/agents/handoffs/astra-dispatch.md) follows #299. The branch needs the full Fort browser check before release.

@@ -19,6 +19,15 @@ export const HAND_CAP = Object.freeze({
 export const handCap = (g) => (Object.prototype.hasOwnProperty.call(HAND_CAP, g) ? HAND_CAP[g] : MAN);
 export const needsCart = (left) => { for (const k in left) if (left[k] > .01 && left[k] > handCap(k)) return true; return false; };
 const PACE = 1.15, WHEEL = 1.05, TOW = .62, hyp = Math.hypot, res = (g) => (WOOD.includes(g) ? "wood" : g);
+// Used by both the carrier and the estimate on the selected building.
+// Only the current leg and surface are known, so never quote an entire tour.
+export function haulSpeed(R,h){
+  const road=R.w?.paved?.(h.x,h.y);
+  const pace=h.cart
+    ? WHEEL*(R.kit?.carts>0?1.12:1)*(road?1.7:1-.3*(R.mud||0))
+    : PACE*(road?1.35:1)*(R.comforts?.stride?.()??1);
+  return pace * ((h.st==="carry" || h.st==="back") ? .92 : 1.12);
+}
 /* how much has been used at progress p, good by good, in the order a crew uses them */
 export function used(need = {}, p, job) { const o = {}; let n = sum(need) * Math.max(0, Math.min(1, (p - .04) / .96)); for (const g of sequence(job)) if (need[g]) { const k = Math.min(need[g], n); o[g] = k; n -= k; } return o; }
 /* the ground a job stands on, as yardOf wants it */
@@ -107,6 +116,7 @@ export class Haul {
     let cap = h.cart ? CART : MAN; const ordered = this.order(); for (const [id, w] of ordered) { if (!w.need || w.held) continue; const b = w.load ? w : R.about(id, w); /* gold weighs little for what it is worth */ cap = w.load && w.need.gold ? (h.cart ? 2000 : HAND_CAP.gold) : h.cart ? CART : MAN; if (!b) continue; const left = this.left(id, w), n = sum(left), cartJob = needsCart(left); if (!n || h.cart && !cartJob && n < MAN * 3) continue; const space = w.load ? cap : LIE - sum(this.lies(w)) - sum(this.coming(id)); if (space <= .01) continue; const keys = w.load ? [...USE, ...Object.keys(left).filter((k) => !USE.includes(k))] : sequence(w); const y = this.yard(id, w, b), first = keys.find((g) => left[g] > .01 && (h.cart || byHand(g, left[g]))); if (!first) continue; const from = w.src || this.depot(first, y[0], y[1]), load = {}; /* carts take literal heavy/bulk loads up to CART; foot porters obey per-good HAND_CAP */ let room = Math.min(space, h.cart ? cap : Math.min(cap, handCap(first))); for (const g of keys) { if (!(left[g] > .01) || room <= 0) continue; if (!h.cart && !byHand(g, left[g])) continue; if (g !== first && !w.src) { const d = this.depot(g, y[0], y[1]); if (d[0] !== from[0] || d[1] !== from[1]) continue; } const k = Math.min(room, left[g]); load[g] = k; room -= k; if (!h.cart) break; } if (!sum(load)) continue;
       // A long stream of household refills must not monopolize the only wagon.
       if (h.cart && (!w.load || w.homeId)) this.homeTurn = !w.homeId;
+      if(h.cart)this.outboundRuns=Math.min(2,(this.outboundRuns||0)+1);
       h.from = from; h.w = id; h.load = load;
       h.drops = h.cart && !w.load && !w.src ? [{ id, load: { ...load }, yard: y }] : null;
       if (h.drops && sum(load)<CART) this.fillRoute(h,ordered);
@@ -120,7 +130,7 @@ export class Haul {
     // Let the longest-waiting workplace claim the next free cart. A modest
     // surplus goes by hand. A single last piece must eventually move too.
     for (const y of [...Y.values()].sort((a,b)=>(b.old||0)-(a.old||0))) {
-      if (overdue && y.old<30) continue;
+      if (overdue && (y.old||0)<30) continue;
       const n = sum(y.goods);
       if (!overdue) y.old = n < 1 ? 0 : (y.old || 0) + .4;
       if (n < MAN && y.old < 12 && !(n >= 4 && y.old >= 6)) continue;
@@ -138,6 +148,9 @@ export class Haul {
         if (!this.hands.some(q=>q.cart)) this.crew();
         h = this.hands.find(q=>q.cart && !q.of && q.st==="idle");
       }
+      // The reserved run is for a cart. The ordinary pass below still
+      // dispatches porters, including at the oldest yard.
+      if (overdue && !h) continue;
       const g = h ? ready.find(k=>!handCap(k)) || ready[0] : ready.find(k=>handCap(k)>0);
       if (!g) continue;
       if (!h) {
@@ -150,6 +163,7 @@ export class Haul {
         const room = BACK - sum(h.load);
         if (k!==g && left[k]>=1 && room>.01) h.load[k] = Math.min(room,left[k]);
       }
+      if(h.cart)this.outboundRuns=0;
       h.yard = h.of = y.k;
       y.old = 0;
       this.go(h,"take",y.x,y.y);
@@ -176,8 +190,14 @@ export class Haul {
   }
   crew() { for (const [cart, want] of [[false, this.porters()], [true, this.carts()]]) { let n = 0; for (const h of this.hands) if (h.cart === cart && (!h.of || h.cart)) n++; const c = this.R.w.camp || this.R.centre() || [0, 0]; for (; n < want; n++) this.hands.push({ id: ++this.n, cart, x: c[0], y: c[1], a: 0, bx: c[0], by: c[1] - TOW, st: "idle", w: null, load: null, t: 99, s: 0, walked: 0 }); if (n > want) { const spare = this.hands.filter((h) => h.cart === cart && !h.of && h.st === "idle").slice(0, n - want); this.hands = this.hands.filter((h) => !spare.includes(h)); } } }
   step(dt) {
-    const R = this.R; this.look = (this.look || 0) - dt; if (this.look <= 0) { this.look = .32; if (Object.keys(R.works).length || Object.keys(this.loads).length || this.heaps.length || this.hands.some((h) => h.st !== "idle")) this.crew(); else if (this.hands.length && this.hands.every((h) => h.of || h.t > 6)) this.hands = this.hands.filter((h) => h.of); // Reserve one returning cart for a starved workplace before the next construction trip.
-      if (R.yards && [...R.yards.values()].some(y=>y.old>=30)) this.staff(true);
+    const R = this.R; this.look = (this.look || 0) - dt; if (this.look <= 0) { this.look = .32; if (Object.keys(R.works).length || Object.keys(this.loads).length || this.heaps.length || this.hands.some((h) => h.st !== "idle")) this.crew(); else if (this.hands.length && this.hands.every((h) => h.of || h.t > 6)) this.hands = this.hands.filter((h) => h.of);
+      // Three or more distant yards can all age past 30 seconds during a
+      // single round trip. Unconditional first refusal then blocks every
+      // paid order, including beams that cannot be carried by hand. Give a
+      // waiting yard the next cart after two outbound trips. Unclaimed carts
+      // still take ordinary pickups on this very pass.
+      if (this.outboundRuns>=2 && this.hands.some(h=>h.cart && !h.of && h.st==="idle"))
+        this.staff(true);
       /* fort123: dispatch idle carts and porters in parallel instead of throttling to 1 per tick */ for (const cart of [true, false]) for (const h of this.hands) if (h.cart === cart && !h.of && h.st === "idle") this.pick(h); this.staff(); if (this.hands.some((h) => h.of && h.st === "idle" && h.t > 30)) this.hands = this.hands.filter((h) => !(h.of && h.st === "idle" && h.t > 30)); }
     for (const h of this.hands) { if (h.st === "idle") { h.t += dt; continue; } const w = h.w ? R.works[h.w] || this.loads[h.w] : null; if (h.w && !w) { if (h.drops && h.drops.length) { h.drops = h.drops.filter((d) => R.works[d.id] || this.loads[d.id]); if (h.drops.length) { const nx = h.drops[0]; h.w = nx.id; if (h.st === "carry" || h.st === "drop") this.go(h, "carry", nx.yard[0], nx.yard[1]); else h.load = this.combineDrops(h.drops); continue; } } h.st === "carry" || h.st === "drop" ? this.home(h) : this.rest(h); continue; }
       if (h.st === "load" || h.st === "drop" || h.st === "lift" || h.st === "put") { h.t -= dt; if (h.t > 0) continue; if (h.st === "load") { this.fillRoute(h); const y = this.yard(h.w, w, w.load ? w : R.about(h.w, w)); this.go(h, "carry", y[0], y[1]); } else if (h.st === "drop") { const d = h.drops && h.drops.length ? h.drops.shift() : { id: h.w, load: { ...h.load } }, delivered = d.load || {}; for (const g in delivered) { w.got[g] = (w.got[g] || 0) + delivered[g]; if (h.load && h.load[g] !== undefined) { h.load[g] -= delivered[g]; if (h.load[g] <= .01) delete h.load[g]; } } R.say("brought", { id: d.id, load: delivered, x: h.x, y: h.y }); let next = null; while (h.drops && h.drops.length) { const cand = h.drops[0]; if (R.works[cand.id] || this.loads[cand.id]) { next = cand; break; } h.drops.shift(); } if (next) { h.w = next.id; this.go(h, "carry", next.yard[0], next.yard[1]); } else if (h.load && sum(h.load) > .01) this.home(h); else this.rest(h); } else if (h.st === "lift") { const p = h.yard ? R.yards && R.yards.get(h.yard) : this.heaps.find((q) => q.id === h.heap); /* where it is from, for the account (account.js) */ h.why = h.yard ? p && p.b && "make:" + p.b.type : p && p.why; h.harvestFrom = p?.kinds ? h.yard : null; h.heap = null; h.yard = null; if (!p) { this.rest(h); continue; } for (const g in h.load) { const n = Math.min(h.load[g], p.goods[g] || 0); h.load[g] = n; p.goods[g] = (p.goods[g] || 0) - n; if (p.goods[g] < .01) delete p.goods[g]; if (n <= 0) delete h.load[g]; } h.kind = null; h.cropLoad = null;
@@ -194,7 +214,7 @@ export class Haul {
         if (B) B.why = was;
         this.rest(h);
       } continue; }
-      /* on the way */ const P = h.path, road = R.w.paved && R.w.paved(h.x, h.y), v = (h.cart ? WHEEL * (R.kit && R.kit.carts > 0 ? 1.12 : 1) * (road ? 1.7 : /* wheels sink in wet earth, and not on a road */ 1 - .3 * (R.mud || 0)) : PACE * (road ? 1.35 : 1) * (R.comforts ? R.comforts.stride() : 1)) * (h.st === "carry" || h.st === "back" ? .92 : 1.12); h.s += v * dt; h.walked += v * dt; let i = h.i && h.i < P.D.length && P.D[h.i - 1] <= h.s ? h.i : 1; while (i < P.D.length - 1 && P.D[i] < h.s) i++; h.i = i; const a = P.P[i - 1] || P.P[0], b = P.P[i] || a, d = P.D[i] - P.D[i - 1] || 1, k = Math.max(0, Math.min(1, (h.s - P.D[i - 1]) / d)); h.x = a[0] + (b[0] - a[0]) * k; h.y = a[1] + (b[1] - a[1]) * k; if (b !== a && hyp(b[0] - a[0], b[1] - a[1]) > .01) h.a = Math.atan2(b[0] - a[0], b[1] - a[1]); if (h.cart) { const dx = h.x - h.bx, dy = h.y - h.by, d = hyp(dx, dy); if (d > TOW) { h.bx += dx / d * (d - TOW); h.by += dy / d * (d - TOW); } } if (h.s < P.L) continue; h.i = 0;
+      /* on the way */ const P = h.path, v = haulSpeed(R, h); h.s += v * dt; h.walked += v * dt; let i = h.i && h.i < P.D.length && P.D[h.i - 1] <= h.s ? h.i : 1; while (i < P.D.length - 1 && P.D[i] < h.s) i++; h.i = i; const a = P.P[i - 1] || P.P[0], b = P.P[i] || a, d = P.D[i] - P.D[i - 1] || 1, k = Math.max(0, Math.min(1, (h.s - P.D[i - 1]) / d)); h.x = a[0] + (b[0] - a[0]) * k; h.y = a[1] + (b[1] - a[1]) * k; if (b !== a && hyp(b[0] - a[0], b[1] - a[1]) > .01) h.a = Math.atan2(b[0] - a[0], b[1] - a[1]); if (h.cart) { const dx = h.x - h.bx, dy = h.y - h.by, d = hyp(dx, dy); if (d > TOW) { h.bx += dx / d * (d - TOW); h.by += dy / d * (d - TOW); } } if (h.s < P.L) continue; h.i = 0;
       if (h.st === "go") { h.st = "load"; h.t = h.cart ? 2.4 : 1.1; } else if (h.st === "carry") { h.st = "drop"; h.t = h.cart ? 2 : .8; } else if (h.st === "take") { h.st = "lift"; h.t = h.cart ? 2.4 : 1; } else if (h.st === "back") { h.st = "put"; h.t = h.cart ? 2 : .8; } }
   }
   /* what really lies in the stores: his to spend, and what is promised and not yet fetched */

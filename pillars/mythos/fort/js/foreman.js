@@ -1,7 +1,7 @@
 /* What the builders are doing, and what each building works waits for (Joseph's homework FD-23, from Muse's round of 24 Dec 2026: "Waiting, 11%", a time that didn't fit, "Both builders busy" when he had asked for three,
    "0 builders" at night with no reason). Every word about them comes from here: the badge over a site, the line under the stores, the page of everything being built, the card, and what he hears when he gives the word.
    So they can't say different things. Only words and numbers, for the tests; nothing here changes a rule. */
-import { TYPES } from "./pieces.js"; import { sequence } from "./raising.js"; import { sum, CALL } from "./goods.js"; import { used as usedGoods } from "./haul.js";
+import { TYPES } from "./pieces.js"; import { sequence } from "./raising.js"; import { sum, CALL } from "./goods.js"; import { used as usedGoods, haulSpeed } from "./haul.js";
 const WORDS = "no one two three four five six seven eight nine ten eleven twelve".split(" "), big = (n) => Math.round(n).toLocaleString("en-US");
 /* a small number is a word, a large one is digits */ export const say = (n) => (n >= 0 && n <= 12 && Number.isInteger(n) ? WORDS[n] : big(n)), Cap = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t), many = (n, w) => `${say(n)} ${w}${n === 1 ? "" : "s"}`, and = (L) => (L.length > 1 ? `${L.slice(0, -1).join(", ")} and ${L[L.length - 1]}` : L[0] || "");
 /* all of them, as he would say it */ export const all = (n, w = "builder") => (n === 1 ? `your ${w}` : n === 2 ? `both ${w}s` : `all ${say(n)} ${w}s`);
@@ -52,10 +52,23 @@ export function stateOf(R, id, w = R.works[id], brief = false) {
 }
 /* what keeps the carriers busy: worked out once for a moment, however many sites ask */
 function taken(R) { const H = R.haul; if (H.asked && H.asked.t === R.t) return H.asked; const on = new Set(); for (const h of H.hands) { if (h.w) on.add(h.w); if (h.drops) for (const d of h.drops) on.add(d.id); } return (H.asked = { t: R.t, c: carriers(R), first: H.order().find(([i, q]) => !q.held && on.has(i)) }); }
+// The path ends at the current stop. Neither a walk to collect a load nor
+// time spent unloading somewhere else is an ETA for this building.
+function arrival(R,h,id){
+  if((h.drops?.[0]?.id??h.w)!==id)return null;
+  if(h.st==="drop")return Math.ceil(Math.max(0,h.t||0));
+  if(h.st!=="carry" || !Number.isFinite(h.path?.L))return null;
+  return Math.ceil(Math.max(0,h.path.L-(h.s||0))/haulSpeed(R,h));
+}
 /* who is on the way with it, and when they get there if that can be known; or why nobody is */
 export function bring(R, id, w, g) {
   const H = R.haul; if (!H || !g) return ""; const amt = (h) => (h.drops && h.drops.length ? h.drops.reduce((a, d) => a + (d.id === id ? d.load[g] || 0 : 0), 0) : h.w === id && h.load ? h.load[g] || 0 : 0), L = H.hands.filter((h) => amt(h) > 0), on = L.filter((h) => h.st === "carry" || h.st === "drop"), off = L.filter((h) => h.st === "go" || h.st === "load"), n = (Q) => Math.round(Q.reduce((a, h) => a + amt(h), 0));
-  if (on.length) { const t = Math.min(...on.map((h) => (h.st === "drop" || !h.path ? h.t || 0 : (h.path.L - h.s) / (h.cart ? 1.05 : 1.15)))); return `${Cap(who(on))} ${on.length === 1 ? "is" : "are"} bringing ${big(n(on))}, there ${soon(t)}.`; }
+  if (on.length) {
+    const times=on.map(h=>arrival(R,h,id)).filter(Number.isFinite);
+    const when=times.length?(", first arrival "+soon(Math.min(...times))):
+      on.every(h=>h.drops?.length&&h.drops[0].id!==id)?", after earlier stops":"";
+    return `${Cap(who(on))} ${on.length===1?"is":"are"} bringing ${big(n(on))}${when}.`;
+  }
   if (off.length) return `${Cap(who(off))} ${off.length === 1 ? "is" : "are"} fetching ${big(n(off))} from the stores.`;
   if (sum(H.lies(w)) + sum(H.coming(id)) > 520) return "There is no more room beside the site until they have used some."; const { c, first } = taken(R); if (c.busy >= c.n) { return `${Cap(all(c.n, "carrier"))} ${c.n === 1 ? "is" : "are"} busy${first && !first[1].load ? ` with ${called(R, first[0], first[1])}` : first ? " loading a cart" : ""}.`; } return "Somebody is about to fetch it.";
 }
@@ -161,23 +174,20 @@ export function constructionReport(R, id, w = R.works && R.works[id]) {
   if (H && H.hands) {
     const stateMap = { go: "going_to_store", load: "loading", carry: "in_transit", drop: "unloading" };
     for (const h of H.hands) {
-      let load = null;
-      if (h.drops && h.drops.length) {
-        const drop = h.drops.find((d) => d.id === id);
-        if (drop) load = { ...drop.load };
-      } else if (h.w === id && h.load) {
-        load = { ...h.load };
+      if(!Object.hasOwn(stateMap,h.st))continue;
+      const stops=h.drops?.length?h.drops:[{id:h.w,load:h.load}];
+      const at=stops.findIndex(d=>d.id===id);
+      if(at<0)continue;
+      const load={};
+      for(const d of stops)if(d.id===id && d.load){
+        for(const [g,n] of Object.entries(d.load))if(n>0)load[g]=(load[g]||0)+n;
       }
-      if (!load || !sum(load)) continue;
-      const eta = h.st === "drop" || h.st === "load" || !h.path
-        ? Math.ceil(h.t || 0)
-        : Math.ceil(Math.max(0, (h.path.L - h.s) / (h.cart ? 1.05 : 1.15)));
+      if(!sum(load))continue;
+      const collected=h.st==="carry"||h.st==="drop";
       deliveries.push({
-        id: h.id,
-        carrierType: h.cart ? "cart" : "porter",
-        state: stateMap[h.st] || h.st,
-        load,
-        etaSeconds: eta
+        id:h.id, carrierType:h.cart?"cart":"porter",
+        state:collected && at>0?"in_transit":stateMap[h.st],
+        load, collected, stopsAhead:at, etaSeconds:arrival(R,h,id)
       });
     }
   }
@@ -191,7 +201,8 @@ export function constructionReport(R, id, w = R.works && R.works[id]) {
     const deliv = got[g] || 0;
     const used = Math.min(deliv, consumed[g] || 0);
     const staged = Math.max(0, deliv - used);
-    const inTransit = coming[g] || 0;
+    const inTransit = deliveries.reduce((n,d)=>n+(d.collected?(d.load[g]||0):0),0);
+    const booked = Math.max(0,(coming[g]||0)-inTransit);
     const pendingPickup = leftInStore[g] || 0;
     const remaining = Math.max(0, req - deliv);
     const item = {
@@ -202,6 +213,7 @@ export function constructionReport(R, id, w = R.works && R.works[id]) {
       used: Math.round(used * 100) / 100,
       staged: Math.round(staged * 100) / 100,
       inTransit: Math.round(inTransit * 100) / 100,
+      booked: Math.round(booked * 100) / 100,
       pendingPickup: Math.round(pendingPickup * 100) / 100,
       remaining: Math.round(remaining * 100) / 100
     };
@@ -210,7 +222,7 @@ export function constructionReport(R, id, w = R.works && R.works[id]) {
   }
 
   const assigned = w.hands || 0;
-  const requiredWorkers = R.hands ? R.hands(w.T) : 1;
+  const requiredWorkers = Math.max(1,Math.min(8,w.men || R.hands?.(w.T) || 1));
   const walking = assigned > 0 && (w.eta || 0) > 0;
   const started = !H || !w.need || H.started(id, w);
   const firstMissing = missingMaterials[0] || null;
@@ -261,4 +273,17 @@ export function constructionReport(R, id, w = R.works && R.works[id]) {
     missingMaterials,
     summaryLine: parts.join(" · ")
   };
+}
+
+
+// Short text for one site. Never include another site's share of a cart.
+export function deliveryLine(d){
+  const label=d.carrierType==="cart"?"Cart":"Porter";
+  const cargo=Object.entries(d.load).map(([g,n])=>big(n)+" "+(CALL[g]||g)).join(", ");
+  const stop=d.stopsAhead>0?d.stopsAhead+" stop"+(d.stopsAhead===1?"":"s")+" first":"";
+  const phase=d.state==="going_to_store"?"Fetching":d.state==="loading"?"Loading":
+    d.state==="unloading"?"Unloading":stop||"On the way";
+  const eta=d.etaSeconds==null?"":d.state==="unloading"?
+    " · "+d.etaSeconds+"s left":" · ~"+d.etaSeconds+"s to site";
+  return {carrier:label+" "+d.id,phase:phase+eta,cargo};
 }
