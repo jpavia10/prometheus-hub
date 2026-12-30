@@ -34,8 +34,8 @@ export const KEEPS = { ashlar: 90, brick: 70, rooftile: 60, lime: 60, rope: 60, 
 export const BOWL = 240, BURNS = 8, LOW = 120, BRING = 80;
 /* the light. h: how high the fire is above the ground, until the model says so itself */
 export const TURN = 40, REACH = 90, FULL = 60, HALF = 4.5 * Math.PI / 180, SOFT = 1.6 * Math.PI / 180, HIGH = 13.5; const TAU = Math.PI * 2, hyp = Math.hypot, clamp = (v, a, b) => (v < a ? a : v > b ? b : v), smooth = (v) => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
-/* raiders in the dark: they set out this many seconds before the raid, creep, and stay seen this long after the light has gone on. Archers and towers reach this much farther at somebody they can see */
-export const AHEAD = 240, CREEP = .10, SEEN = 7, FARTHER = 2.5, /* so little light is enough to be seen by */ GLIMPSE = .15;
+/* raiders in the dark: they set out this many seconds before the raid, creep, and stay seen this long after the light has gone on. The light shows them and no more: how many come, how strong they are and how far anybody shoots is not the Beacon's business */
+export const AHEAD = 240, CREEP = .10, SEEN = 7, /* so little light is enough to be seen by */ GLIMPSE = .15;
 /* where the arm points, and whether a spot lies in one of the two. The same sums as lantern.js, without its shadows */
 export const angle = (t) => (t / TURN * TAU) % TAU;
 export function plain(o, x, y, t) { const dx = x - o.x, dy = y - o.y, d = hyp(dx, dy); if (d > REACH || !(o.on > 0)) return 0; if (d < 1) return o.on; let a = Math.abs(Math.atan2(dx, dy) - angle(t)) % Math.PI; a = Math.min(a, Math.PI - a); return o.on * (1 - smooth((a - HALF + SOFT) / (2 * SOFT))) * (1 - smooth((d - FULL) / (REACH - FULL))); }
