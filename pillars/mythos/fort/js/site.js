@@ -71,7 +71,8 @@ export function plot(now, was, secs, free = () => true) {
   const taken = new Set(); for (const o of [N, W]) if (o) for (const [i, j] of cellsOf(o.q.plan)) taken.add((o.q.x0 + i) + "," + (o.q.y0 + j));
   const rank = box.yard || yardOf(box, free), yard = { x: rank.x, z: rank.y, a: Math.atan2(rank.a, rank.b) }, roads = new Set(rank.way || []);
   const open = (x, z) => free(x, z) && !taken.has(x + "," + z) && !roads.has(x + "," + z);
-  const stage = now && box.carried && box.need && box.yard ? staging({ x: rank.x, z: rank.y, a: rank.a, b: rank.b, h: rank.h || 0 }, box.need, { bond: box.tie }, open, (x, z) => taken.has(x + "," + z)) : null;
+  /* the benches keep off the ground the cart needs, if there is other ground for them */ const lay = (is) => staging({ x: rank.x, z: rank.y, a: rank.a, b: rank.b, h: rank.h || 0 }, box.need, { bond: box.tie }, is, (x, z) => taken.has(x + "," + z)), stop = new Set(rank.stop || []);
+  let stage = now && box.carried && box.need && box.yard ? lay((x, z) => open(x, z) && !stop.has(x + "," + z)) : null; if (stage && !stage.prep && stop.size) stage = lay(open);
   const yardBuild=yardFrame(now);
   if(yardBuild){openBays(N);orderFrame(up,ST,now.plain.yaw);}
   if(yardFrame(was)){openBays(W);orderFrame(down,ST,was.plain.yaw);}
@@ -309,26 +310,29 @@ function crewDays(job, n) {
   const emit = (out, S, c, t0, a, b) => { let q = t0; const spare = Math.max(0, Math.min(2.6, a - t0 - span(S))); for (const s of S) { let d = s.w ? s.w.len / speed : s.dur; if (s.stretch) d += spare; if (s.last) d = Math.max(q, Math.min(a - .08, b - .8)) - q + s.dur; if (d > .00001) out.push({ ...s, c, t0: q, t1: q + d }); q += d; } return q; };
   /* the two falls of a tackle are worked from under opposite ends of its crosshead, by the first two of them */
   const pulls = (j) => j < 2 ? (job.lifts || []).map((l) => { const a = Math.sin(l.turn), b = Math.cos(l.turn), u = (j ? 1 : -1) * (l.span ?? Math.min(.47, l.len * .39)); return { a: l.a, b: l.b, act: 30, face: l.turn + PI, name: "tackle", spot: [l.x + a * .390 + b * u, 0, l.z + b * .390 - a * u] }; }).sort((p, q) => p.a - q.a) : [];
+  /* when he can set out at the earliest, so that what he goes to fetch is what the work has come to by then: before that it may not even have been brought */
+  const due = (S, t0) => { let t = 0; for (const s of S) { if (s.kind === "take" && s.g) { const q = st && st.goods[s.g]; return q && q.span[0] > .041 ? Math.max(t0, q.span[0] * sec + .02 - t) : t0; } t += s.w ? s.w.len / speed : s.dur; } return t0; };
   const men = Array.from({ length: n }, (_, j) => { const start = startOf(j); return { j, t: 0, last: { spot: start }, start, L: [], dry: 0, pulls: pulls(j) }; }), cues = job.cues, had = new Uint8Array(cues.length), wide = job.span ? Math.max(job.span[2] - job.span[0], job.span[3] - job.span[1]) : 3, ahead = 8 + wide, most = 8 + Math.round(wide * .6); let head = 0;
   /* until when he can stay at c: until it is done, until the platform is struck, until he has to be at the rope */
   const until = (m, c) => { let b = c.b * sec; if (c.top) b = Math.min(b, c.off * sec - legs(climb(c)).len / speed); const p = m.pulls[0]; return p ? Math.min(b, p.a * sec - span(direct(c, p)) - .06) : b; };
   for (let turns = 0; turns < cues.length * 6 + 400; turns++) {
     const m = men.reduce((a, b) => b.t < a.t ? b : a); if (m.t >= sec - .3) break; while (head < cues.length && (had[head] || cues[head].b * sec < m.t + .3)) head++;
-    let best = null, near = null; for (let i = head, seen = 0; i < cues.length && seen < most; i++) {
-      if (had[i]) continue; const c = cues[i], a = c.a * sec, b = until(m, c), hold = Math.min(.42, (c.b - c.a) * sec * .52); if (c.a * sec > m.t + ahead) break; seen++; if (b - Math.max(m.t, a) < hold) continue;
-      let S; for (const plain of c.mortar || c.bench ? [0, 1] : [1]) { S = trip(m.last, c, m.t, plain); if (!S) continue; const t0 = a - span(S); if (t0 > m.t + .3) S = trip(m.last, c, t0, plain) || S; if (m.t + span(S) <= b - Math.min(hold, .3)) { best = { i, c, S, a, b, full: 1 }; break; } } if (best) break;
+    let best = null, near = null; /* where there are three of them, the last sees to the rope as long as there is something for it */ const roper = n > 2 && m.j === n - 1 && !m.pulls.length;
+    for (const rope of roper ? [1, 0] : [0]) { if (best) break; near = null; for (let i = head, seen = 0; i < cues.length && seen < most * (1 + rope); i++) {
+      if (had[i]) continue; const c = cues[i]; if (rope && (c.gone || !c.hoist)) { if (c.a * sec > m.t + ahead + 14) break; continue; } const a = c.a * sec, b = until(m, c), hold = Math.min(.42, (c.b - c.a) * sec * .52); if (c.a * sec > m.t + ahead + rope * 14) break; seen++; if (b - Math.max(m.t, a) < hold) continue;
+      let S; for (const plain of c.mortar || c.bench ? [0, 1] : [1]) { S = trip(m.last, c, m.t, plain); if (!S) continue; const t0 = a - span(S); if (t0 > m.t + .3) S = trip(m.last, c, t0, plain) || S; const at = due(S, Math.max(m.t, a - span(S))); if (at + span(S) <= b - Math.min(hold, .3)) { best = { i, c, S, a, b, at, full: 1 }; break; } } if (best) break;
       if (!near) { S = direct(m.last, c); if (m.t + span(S) <= b - hold) { near = { i, c, S, a, b }; if (!c.load || c.gone) break; } }
-    }
+    } }
     /* a part that goes up now is not left alone for the sake of one much later */
     if (near && (!best || m.dry < 1 && near.a < m.t + 1.5 && best.i > near.i + 1)) best = near;
     const p = m.pulls[0], rope = p ? p.a * sec : 1e9;
     /* a good while until then: a piece is prepared meanwhile */
-    const free = Math.min(best ? best.a - span(best.S) : m.t + 6, p ? rope - 1.2 : 1e9) - m.t; if (free > 2.2 || !best || !best.full && m.dry > 1) { const S = toBench(m.last, m.t); if (S && m.t + span(S) + (p ? span(direct({ spot: S[S.length - 1].p }, p)) + .06 : 0) < Math.min(rope, sec * .985) && (!best || !best.full && m.dry > 1 || free > span(S) * .55)) { const q = emit(m.L, S, { spot: S[S.length - 1].p, b: 1, face: S[S.length - 1].face }, m.t, m.t + span(S) + (best ? 0 : 1.1), 1e9); m.t = q; m.last = { spot: S[S.length - 1].p }; m.dry = 0; continue; } }
+    const free = Math.min(best ? best.a - span(best.S) : m.t + 6, p ? rope - 1.2 : 1e9) - m.t; if (free > 2.2 || !best || !best.full && m.dry > 1) { const S = toBench(m.last, m.t); if (S && due(S, m.t) === m.t && m.t + span(S) + (p ? span(direct({ spot: S[S.length - 1].p }, p)) + .06 : 0) < Math.min(rope, sec * .985) && (!best || !best.full && m.dry > 1 || free > span(S) * .55)) { const q = emit(m.L, S, { spot: S[S.length - 1].p, b: 1, face: S[S.length - 1].face }, m.t, m.t + span(S) + (best ? 0 : 1.1), 1e9); m.t = q; m.last = { spot: S[S.length - 1].p }; m.dry = 0; continue; } }
     if (!best) {
       if (p && (rope - m.t < 7 || p.a * sec - span(direct(m.last, p)) < m.t + 1)) { m.pulls.shift(); const S = direct(m.last, p), t0 = Math.max(m.t, rope - span(S)); if (t0 + span(S) > p.b * sec - .08) continue; const q = emit(m.L, S, p, t0, rope, 1e9); m.L.push({ kind: "work", t0: q, t1: p.b * sec, c: p }); m.t = p.b * sec; m.last = p; m.dry = 0; continue; }
       m.t += .5; continue;
     }
-    const { i, c, S, a, b, full } = best; had[i] = 1; m.dry = full ? 0 : m.dry + 1; const t = emit(m.L, S, c, Math.max(m.t, a - span(S)), a, b); m.L.push({ kind: "work", t0: t, t1: b, c }); m.t = b; m.last = c;
+    const { i, c, S, a, b, at, full } = best; had[i] = 1; m.dry = full ? 0 : m.dry + 1; const t = emit(m.L, S, c, at ?? Math.max(m.t, a - span(S)), a, b); m.L.push({ kind: "work", t0: t, t1: b, c }); m.t = b; m.last = c;
     /* what comes off the old house is carried to the heap */
     if (c.gone && c.load) { const A = climb(c).reverse(), w = walk([...A, ...flat(end(A), heap, true)], c.load === "carrylog" ? "carrybeam" : c.load), need = .85 + w.w.len / speed; if ((!c.top || m.t + .4 + w.w.len / speed < c.off * sec) && m.t + need < Math.min(sec * .985, rope - 3)) { m.t = emit(m.L, [{ kind: "take", dur: .4, load: w.load, p: c.spot, face: c.face }, w, { kind: "set", dur: .45, load: w.load, p: heap, face: null }], c, m.t, 0, 1e9); m.last = { spot: heap }; continue; } }
     /* a platform can be struck before the building is complete: he is down in time, even when this is the last thing he does */

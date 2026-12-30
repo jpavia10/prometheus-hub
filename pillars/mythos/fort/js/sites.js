@@ -10,7 +10,7 @@ import { paintStock } from "./stockyard.js";
 import { Yards, NO_YARD } from "./yardstock.js";
 import { isBuilding } from "./pieces.js";
 import { dockHeap } from "./quarrykit.js";
-import { Mates, waysOf, down, onYard, PIECE_OF, bay, looseSlot } from "./sitekit.js";
+import { Mates, waysOf, down, onYard, PIECE_OF, bay, looseSlot, groundFor } from "./sitekit.js";
 import { lacks } from "./foreman.js";
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, fr = (v) => v - Math.floor(v), hyp = Math.hypot, S0 = (d) => d > 1.4;
 /* what lies in the outer row of a staging ground, a step beyond its own tile */ const OUTER = ["rooftile", "lime", "gold"];
@@ -58,20 +58,16 @@ export class Sites {
     const to = w.k === "move" ? w.to : w.k === "up" || w.k === "grow" ? b : null; if (to) { const q = this.spec(to), own = !q.plain, key = own ? `${/[a-z]/.test(q.plan) ? "estate" : "home"}_${q.plan}_${q.face}_${q.own.join(".")}_${q.style}:${q.level}` : q.plain.key, p = q.plan.split("/"), show = (src) => { if (j.plan || this.jobs.get(id) !== j && j.shown) return; const c = new THREE.InstancedBufferGeometry(); for (const [n, a] of Object.entries(src.attributes)) if (n !== "iA" && n !== "iB") c.setAttribute(n, a); c.setIndex(src.index); c.setAttribute("iA", new THREE.InstancedBufferAttribute(new Float32Array([q.x0 + p[0].length / 2, this.ground(q), q.y0 + p.length / 2, own ? 0 : q.plain.yaw]), 4)); c.setAttribute("iB", new THREE.InstancedBufferAttribute(new Float32Array([0, .4, 0, own ? 1 : q.plain.k]), 4)); c.instanceCount = 1; const m = new THREE.Mesh(c, S.M.plan); m.frustumCulled = false; m.matrixAutoUpdate = false; m.renderOrder = 30; S.main.add(m); j.plan = m; }; if (q.core) show(toGeometry(((B) => { placed(B, q.core); model(B, key); return B; })(new Mesh(0)))); else S.when(key, 1, show); j.shown = 1; /* and what will stand there in the end is made while they build */ S.ready(to); }
     return this.count(j);
   }
-  /* The ground the stacks have to themselves: open ground beside the site, a step from where the cart stops, never a road and never a place somebody has plans for. Worked out once for
-     a site. Where there is none they lie where the cart stops, as they did. The carriers know nothing of it: where they stop, and how far that is, stays with haul.js */
+  /* The ground the stacks have to themselves (groundFor, sitekit.js), worked out once for a site. The carriers know nothing of it: where they stop, and how far that is, stays with haul.js */
   place(id, w, b) {
-    const y = this.R.haul.yard(id, w, b), P = this.grounds || (this.grounds = new Map()), was = P.get(id); if (was && was.y === y) return was.at;
-    const q = boxOf(w, b), rows = q.plan.split("/"), own = (x, z) => { const c = (rows[z - q.y0] || "")[x - q.x0]; return !!c && c !== "0"; }, clear = (x, z) => { const n = this.L.name(x, z); return (!n || n === "grass" || n === "meadow") && !this.worn(x, z) && !own(x, z) && !this.R.promised(x, z, id); };
-    let at = y, best = 9; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) {
-      const X = Math.floor(y[0]) + i, Z = Math.floor(y[1]) + j, d = hyp(X + .5 - y[0], Z + .5 - y[1]); if (d > 1.7 || !clear(X, Z)) continue; const side = [[y[2], y[3]], [0, 1], [1, 0], [0, -1], [-1, 0]].find(([a, c]) => own(X - a, Z - c));
-      /* not in front of the neighbours, not in a corner between two scaffolds, not behind the house where he can't see it, and what lies in the outer row not on a road either */ const by = [[0, 1], [1, 0], [0, -1], [-1, 0]].filter(([a, c]) => own(X + a, Z + c) ? a !== -(side || y.slice(2))[0] || c !== -(side || y.slice(2))[1] : !bare(this.L.name(X + a, Z + c))).length;
-      const [a, c] = side || [y[2], y[3]], v = d * .2 + (d < .6 ? 1.4 : 0) + (side ? 0 : .9) + (a === y[2] && c === y[3] ? 0 : .25) + (a < 0 || c < 0 ? .6 : 0) + by * .6 + (OUTER.some((g) => w.need && w.need[g] > 0) && !clear(X + a, Z + c) ? .6 : 0); if (v < best) { best = v; at = [X + .5 - a * .02, Z + .5 - c * .02, a, c]; }
-    }
+    const H = this.R.haul, y = H.yard(id, w, b), P = this.grounds || (this.grounds = new Map()), was = P.get(id); if (was && was.y === y) return was.at;
+    const q = boxOf(w, b), rows = q.plan.split("/"), own = (x, z) => { const c = (rows[Math.floor(z) - q.y0] || "")[Math.floor(x) - q.x0]; return !!c && c !== "0"; };
+    let way = []; try { const g = USE.find((k) => w.need && w.need[k] > 0), d = w.src || H.depot(g, y[0], y[1]); way = H.way([d[0], d[1]], [y[0], y[1]]).P; } catch (_) { /* no way there yet: any side will do */ }
+    const at = groundFor(y, way, own, (x, z) => { const X = Math.floor(x), Z = Math.floor(z), n = this.L.name(X, Z); return (!n || n === "grass" || n === "meadow") && !own(x, z) && !this.worn(X, Z) && !this.R.promised(X, Z, id); }, (x, z) => !own(x, z) && !bare(this.L.name(Math.floor(x), Math.floor(z))), OUTER.some((g) => w.need && w.need[g] > 0));
     P.set(id, { y, at }); return at;
   }
   /* where the stacks of a site lie, how much lower or higher that is than the building, and which tiles round it are roads: nothing is set up on those */
-  ground4(q, y) { const way = []; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const x = Math.floor(y[0]) + i, z = Math.floor(y[1]) + j, n = this.L.name(x, z); if (n && n !== "grass" && n !== "meadow" || this.worn(x, z)) way.push(x + "," + z); } return { x: y[0], y: y[1], a: y[2], b: y[3], h: this.L.heightAt(y[0], y[1]) + .007 - this.ground(q), way }; }
+  ground4(q, y) { const way = []; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const x = Math.floor(y[0]) + i, z = Math.floor(y[1]) + j, n = this.L.name(x, z); if (n && n !== "grass" && n !== "meadow" || this.worn(x, z)) way.push(x + "," + z); } return { x: y[0], y: y[1], a: y[2], b: y[3], h: this.L.heightAt(y[0], y[1]) + .007 - this.ground(q), way, stop: y[4] || null }; }
   /* the old roads across the land have no pieces of their own: they are only where the ground is worn (scene.js) */
   worn(x, z) { return !!this.S.roadAt && this.S.roadAt(x + .5, z + .5) < 1.5; }
   /* walls, fields, lamps: the stretch marked out as it will be, and then laid piece by piece like any building */

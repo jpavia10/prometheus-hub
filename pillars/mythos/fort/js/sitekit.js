@@ -91,6 +91,27 @@ export function waitAt(st, g, i) {
   return { at: onYard(y, q.u + s * u, q.v + v), face: faceOn(y, s * du, dv), sit: i % 4 === 0 };
 }
 
+/* The ground the stacks have to themselves, beside the place where the cart stops, so that what is on it is handed across and not thrown: off the road, off the way the cart comes, clear of the
+   scaffold and of the neighbours, and where he can see it from above. yard: where the carriers stop (haul.js); way: the way they come; own, clear, other: is a spot in the building, open ground,
+   in somebody else's; outer: is there anything for the third row. Where there is no such ground the stacks lie where the cart stops.
+   -> [x, z, and the way out from the wall as in yard, the tiles the cart needs] */
+export function groundFor(yard, way, own, clear, other, outer) {
+  const [X, Z, a, b] = yard, at = (u, v) => [X + b * u + a * v, Z - a * u + b * v], last = []; let left = 2.2;
+  for (let i = way.length - 1; i > 0 && left > 0; i--) { const p = way[i], q = way[i - 1], L = hyp(q[0] - p[0], q[1] - p[1]) || 1e-6; for (let s = 0; s < Math.min(L, left); s += .12) last.push([p[0] + (q[0] - p[0]) * s / L, p[1] + (q[1] - p[1]) * s / L]); left -= L; }
+  if (!last.length) last.push([X, Z]); const bed = last[Math.min(last.length - 1, 5)], F = outer ? .79 : .47, stop = [...new Set(last.slice(0, 10).map(([x, z]) => Math.floor(x) + "," + Math.floor(z)))];
+  /* every spot of a rectangle round (u, v), grown by g */
+  const all = (u, v, g, is) => { for (let j = -.47 - g; j < F + g + .2; j += .3) for (let i = -.47 - g; i < .47 + g + .2; i += .3) if (!is(...at(u + Math.min(i, .47 + g), v + Math.min(j, F + g)))) return false; return true; };
+  for (const [gap, lane] of [[.37, .15], [.10, .15], [.37, -1], [.02, -1]]) {
+    let best = null, bv = 1e9; for (const v of [.65, .95, 1.3, -.45, -.98, .35]) for (const u of [0, .4, -.4, .75, -.75, 1.05, -1.05, 1.4, -1.4]) {
+      if (!all(u, v, 0, clear) || !all(u, v, gap, (x, z) => !own(x, z))) continue;
+      if (lane > 0 && last.some(([x, z]) => { const dx = x - X, dz = z - Z, U = b * dx - a * dz - u, W = a * dx + b * dz - v; return Math.abs(U) < .47 + lane && W > -.47 - lane && W < F + lane; })) continue;
+      const [x, z] = at(u, v), c = hyp(x - bed[0], z - bed[1]) + .5 * hyp(x - X, z - Z) + (all(u, v, .3, (x, z) => !other(x, z)) ? 0 : .6) + ([.6, 1, 1.4].some((k) => own(x + k, z + k)) ? .9 : 0) + .15 * Math.max(0, 1 - Math.abs(u)); if (c < bv) { bv = c; best = [x, z, a, b, stop]; }
+    }
+    if (best) return best;
+  }
+  return yard;
+}
+
 /* ---------- what is set up on it ---------- */
 const OAK = { m: M.PLANK, c: "#7a5638", ao: 1 }, PALE = { m: M.PLANK, c: "#c39a62", ao: 1 }, EARTH = { m: M.SOIL, c: "#6a553c", ao: 1 };
 /* one place, staked out before anything comes: beaten earth between boards on edge. Empty, it says what is missing. In its own middle */
