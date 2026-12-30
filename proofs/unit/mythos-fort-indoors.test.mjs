@@ -8,7 +8,7 @@ import { TYPES, footFor } from "../../pillars/mythos/fort/js/pieces.js";
 import { SIZED } from "../../pillars/mythos/fort/js/plan.js";
 import { insideOf, HEAD } from "../../pillars/mythos/fort/js/inside.js";
 import { OBJ_FRAG, LIGHT } from "../../pillars/mythos/fort/js/glsl.js";
-import { indoors, survey, hear, Floor, Cover, strips, rest, along, spot, sideOf, inShader, OUT, Ground, CELL, turned, Shell, pierce, Visit, OPENS } from "../../pillars/mythos/fort/js/indoors.js";
+import { indoors, survey, hear, Floor, Cover, strips, rest, along, spot, sideOf, inShader, OUT, Ground, CELL, turned, Shell, pierce, Visit, OPENS, making, pack, unpack, Far } from "../../pillars/mythos/fort/js/indoors.js";
 
 const keyOf = (t, l) => (SIZED.has(t) ? `home_${SIZED.get(t)}_0_0.0_${t}:${l}` : (footFor(t, 0) ? "big_" : "") + t + ":" + l);
 /* every floor of every building at three levels; what inside.js itself can't draw is that file's own matter (mythos-fort-look-inside) */
@@ -154,6 +154,23 @@ test("he comes over the low border of a yard, straight up to the door", () => {
 /* and what is taller than that still stops him */
 test("a churchyard wall is a wall, and its gate is a gate", () => {
   const key = keyOf("chapel", 3), f = footFor("chapel", 0), Q = indoors(key, "chapel", model, 3), G = new Ground(Q, key, model, [f[2], f[3]]); let gate = 0, wall = 0; const z = f[3] / 2 - .07; for (let x = -f[2] / 2 + .1; x < f[2] / 2 - .1; x += CELL) if (G.may(x, z)) gate++; else wall++; assert.ok(gate >= 1 && gate < 14, `${gate} squares of gate`); assert.ok(wall > 60, `${wall} of wall`);
+});
+
+/* a large house is made on another thread; what comes over is the same house */
+test("a house comes back from the other thread as it left", () => {
+  for (const [t, l] of [["keep", 3], ["chapel", 3], ["cottage", 1], ["windmill", 3]].filter(([t]) => TYPES[t])) {
+    const key = keyOf(t, l), f = footFor(t, 0), foot = f ? [f[2], f[3]] : [1, 1], q = { key, type: t, seed: 3, foot }, run = () => { const g = making(q, model); let r = g.next(); while (!r.done) r = g.next(); return r.value; };
+    const a = run(), [d, T] = pack(run()), b = unpack(structuredClone(d, { transfer: T })); assert.ok(T.length >= 20, key); assert.ok(T.every((x) => x.byteLength === 0), `${key}: something was copied that could have been handed over`);
+    assert.equal(b.Q.doors.length, a.Q.doors.length); assert.equal(b.Q.mesh.idx.length, a.Q.mesh.idx.length); assert.deepEqual(b.Q.mesh.lamps, a.Q.mesh.lamps); assert.deepEqual([...b.H.low.idx.slice(0, 99)], a.H.low.idx.slice(0, 99)); assert.equal(b.H.leaves.length, a.H.leaves.length);
+    for (let x = -foot[0] / 2; x < foot[0] / 2; x += .07) for (let z = -foot[1] / 2; z < foot[1] / 2; z += .07) { assert.equal(b.G.may(x, z), a.G.may(x, z)); assert.equal(b.G.indoors(x, z), a.G.indoors(x, z)); }
+  }
+});
+/* and he never waits for it: it is asked for once, and if the other thread is no good the house is made here */
+test("the other thread is asked once, a slow one is not waited for, and a dead one is done without", () => {
+  const b = { id: "k", type: "keep", x: 0, y: 0, level: 3, rotation: 0, seed: 1 }, posts = [], w = { postMessage: (m) => posts.push(m), terminate() { this.gone = true; } }, F = new Far(w), V = Object.assign(Object.create(Visit.prototype), { model, asks: new Map(), crew: F, pieces: () => [["big_keep:3", 0, 0, 0, 0, 1]], foot: () => [7, 7] });
+  const g = V.wait(b, "k:1"); assert.equal(g.next().done, false); assert.equal(g.next().done, false); assert.equal(posts.filter((p) => p.n > 0).length, 1); const again = V.wait(b, "k:1"); again.next(); assert.equal(posts.filter((p) => p.n > 0).length, 1, "asked twice");
+  const m = making({ key: "big_keep:3", type: "keep", seed: 1, foot: [7, 7] }, model); let r = m.next(); while (!r.done) r = m.next(); const [d, T] = pack(r.value); w.onmessage({ data: { n: posts.at(-1).n, d: structuredClone(d, { transfer: T }) } }); const got = g.next(); assert.ok(got.done && got.value.Q.doors.length > 0 && got.value.at.length === 5);
+  const h = V.wait({ ...b, id: "l" }, "l:1"); h.next(); w.onerror(); assert.equal(F.ok, false); assert.ok(w.gone); let s = h.next(), n = 0; while (!s.done && n++ < 200) s = h.next(); assert.ok(s.done && s.value.Q.doors.length > 0, "made here after all"); assert.ok(n > 3, "in small steps"); clearTimeout(F.nap);
 });
 
 /* in the game the models are made on another thread: a house may stand there for him before it is drawn */

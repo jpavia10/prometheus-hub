@@ -471,7 +471,7 @@ export class Ground {
   /* Q: a ground floor; key, model: the building, for what stands in its yard; foot: how wide and deep its ground is, in its own measure */
   constructor(Q, key, model, foot = [1, 1], slow = false) {
     const R = Q.rooms; this.Q = Q; this.x0 = Math.min(-foot[0] / 2, ...R.map((r) => r.x0)) - CELL; this.z0 = Math.min(-foot[1] / 2, ...R.map((r) => r.z0)) - CELL; this.w = Math.ceil((Math.max(foot[0] / 2, ...R.map((r) => r.x1)) + CELL - this.x0) / CELL); this.d = Math.ceil((Math.max(foot[1] / 2, ...R.map((r) => r.z1)) + CELL - this.z0) / CELL);
-    const n = this.n = this.w * this.d; this.kind = new Uint8Array(n).fill(YARD); this.shut = new Uint8Array(n); this.high = new Float32Array(n); this.foot = foot; this.cleared = 0;
+    const n = this.n = this.w * this.d; this.kind = new Uint8Array(n).fill(YARD); this.shut = new Uint8Array(n); this.tall = new Uint8Array(n); this.high = new Float32Array(n); this.foot = foot; this.cleared = 0;
     this.work = this.steps(key, model); if (!slow) while (!this.work.next().done);
   }
   *steps(key, model) { this.house(); yield; this.yard(key, model); yield; this.lanes(); yield; this.reach(); }
@@ -490,7 +490,7 @@ export class Ground {
     }
     /* the openings between rooms, as deep as the walls on both sides */
     for (const r of Q.rooms) if (!r.round) for (let s = 0; s < 4; s++) for (const [a, b, c, , what] of Q.holes(r, s)) if (c < .01 && what !== "door") this.stretch(r, s, a + .006, b - .006, -.12, r.to[s] + .01, (q) => { const [x, z] = this.mid(q); if (kind[q] === WALL || Q.rooms.some((o) => o !== r && x > o.x0 - .12 && x < o.x1 + .12 && z > o.z0 - .12 && z < o.z1 + .12)) { kind[q] = FLOOR; high[q] = y; } });
-    for (let q = 0; q < this.n; q++) if (kind[q] === FLOOR) { const [x, z] = this.mid(q); if (Q.cover.at(x, z)) shut[q] = 1; }
+    for (let q = 0; q < this.n; q++) if (kind[q] === FLOOR) { const [x, z] = this.mid(q); if (Q.cover.at(x, z)) shut[q] = 1; if (Q.cover.tall(x, z)) this.tall[q] = 1; }
   }
   /* what stands in the yard between his shins and his chin. The house itself is there too, and a yard is no place to walk under its eaves' posts */
   yard(key, model) {
@@ -632,13 +632,42 @@ const ease = (t) => t * t * (3 - 2 * t);
 /* What walking the town (stroll.js) needs of all this. Each frame it is told where he is and where he is seen from, and it answers whether he may step
    somewhere (step), how high the floor is under him (height), and whether the camera has room (clear). Wherever a house isn't his business it says undefined, and the town's own rules hold.
    o: { S, Batch, toGeometry, model, pieces(b): what a building is drawn with (peek.js), foot(b): [width, depth] of its ground } */
+/* ---------- made out of sight ---------- */
+/* A house in small steps: everything about it that can be known without a screen */
+export function* making({ key, type, seed, foot }, model) {
+  const I = insideOf(key, type, model, seed); if (!I) return null; yield; const S = survey(key, model); yield; const Q = new Floor(I, S, 0, true); yield* Q.work; if (!Q.rooms.length || !Q.doors.length) return null; yield; const H = new Shell(Q, key, model); yield;
+  const G = new Ground(Q, key, model, foot, true); yield* G.work; return { Q, H, G };
+}
+/* a house as plain numbers, to be handed from one thread to another without copying; and what it was again */
+const flat = (B, T) => { const o = { p: new Float32Array(B.p), n: new Int8Array(B.n), u: new Float32Array(B.u), c: new Uint8Array(B.c), m: new Uint8Array(B.m), idx: new Uint32Array(B.idx) }; for (const k in o) T.push(o[k].buffer); if (B.lamps) o.lamps = B.lamps; return o; };
+export function pack({ Q, H, G }) {
+  const T = [], { x0, z0, w, d, n, kind, shut, high, seen, tall, foot, outs, cleared } = G; for (const a of [kind, shut, high, seen, tall]) T.push(a.buffer);
+  return [{ Q: { f: Q.f, y: Q.y, H: Q.H, rooms: Q.rooms, doors: Q.doors, windows: Q.windows.map((q) => ({ ...q })), mesh: flat(Q.mesh, T), loft: flat(Q.loft, T) }, H: { key: H.key, low: flat(H.low, T), top: flat(H.top, T), leaves: H.leaves.map((l) => ({ ...l, mesh: flat(l.mesh, T) })) }, G: { x0, z0, w, d, n, kind, shut, high, seen, tall, foot, outs, cleared } }, T];
+}
+export function unpack(d) { const as = (K, o) => Object.assign(Object.create(K.prototype), o), Q = as(Floor, d.Q); return { Q, H: as(Shell, d.H), G: as(Ground, { ...d.G, Q }) }; }
+/* The drawing of a large house takes a tenth of a second, and he would stand still for as long. So another thread does it (this same file, see its end), as maker.js has the models of the town made. It is hired when he goes for a walk and sent home when it has had nothing to do for a while */
+export class Far {
+  static one = null; static hire() { if (typeof Worker === "undefined" || typeof document === "undefined") return null; if (!Far.one || !Far.one.ok) { try { Far.one = new Far(new Worker(new URL("./indoors.js", import.meta.url), { type: "module" })); } catch (_) { return null; } } return Far.one; }
+  constructor(w) { this.w = w; this.ok = true; this.n = 0; this.asked = new Map(); this.answers = 0; w.onmessage = (e) => { const { n, d, bad } = e.data, t = this.asked.get(n); this.answers++; this.asked.delete(n); if (t) t.got = bad ? null : d ? unpack(d) : null; if (t && bad) this.stop(); this.rest(); }; w.onerror = () => this.stop(); w.postMessage({ n: 0 }); this.rest(); }
+  ask(q) { const n = ++this.n, t0 = Date.now(), t = { n, got: undefined, late: () => Date.now() - t0 > 6000 }; this.asked.set(n, t); this.w.postMessage({ n, key: q.key, type: q.type, seed: q.seed, foot: q.foot }); this.rest(); return t; }
+  forget(t) { if (this.asked.delete(t.n) && this.ok) this.w.postMessage({ drop: t.n }); }
+  rest() { clearTimeout(this.nap); this.nap = setTimeout(() => { if (!this.asked.size) { this.slept = true; this.stop(); } }, 120000); }
+  /* whoever still waits makes it himself */ stop() { this.ok = false; clearTimeout(this.nap); for (const t of this.asked.values()) t.late = () => true; this.asked.clear(); try { this.w.terminate(); } catch (_) { /* it is gone already */ } if (Far.one === this) Far.one = null; }
+}
+
 export class Visit {
-  constructor(o) { Object.assign(this, o); this.W = new Within(o.S, o.Batch, o.toGeometry); this.kept = new Map(); this.b = null; this.job = null; this.none = new Set(); this.doors = []; }
+  constructor(o) { Object.assign(this, o); this.W = new Within(o.S, o.Batch, o.toGeometry); this.kept = new Map(); this.b = null; this.job = null; this.none = new Set(); this.doors = []; this.asks = new Map(); this.crew = o.crew === undefined ? Far.hire() : o.crew; }
   name(b) { return b.id + ":" + b.type + ":" + (b.level || 1) + ":" + (b.rotation || 0); }
   /* a house is made in small steps, one a frame, so that he never stands still while it is done */
   *make(b) {
-    const P = this.pieces(b), q = P.find((p) => /^(home_|big_|core_)/.test(p[0])) || P[0]; if (!q) return undefined; /* it isn't drawn yet */ const [key, x, y, z, yaw, k] = q, I = insideOf(key, b.type, this.model, (b.seed || 1)); if (!I) return null; yield; const S = survey(key, this.model); yield; const Q = new Floor(I, S, 0, true); yield* Q.work; if (!Q.rooms.length || !Q.doors.length) return null; yield; const H = new Shell(Q, key, this.model); yield;
-    const G = new Ground(Q, key, this.model, this.foot(b), true); yield* G.work; return { Q, H, G, at: [x, y, z, yaw, k] };
+    const w = this.want(b); if (!w) return undefined; const e = yield* making(w, this.model); return e && { ...e, at: w.at };
+  }
+  /* what has to be known of a house to make it, and where it stands */
+  want(b) { const P = this.pieces(b), q = P.find((p) => /^(home_|big_|core_)/.test(p[0])) || P[0]; if (!q) return undefined; /* it isn't drawn yet */ const [key, x, y, z, yaw, k] = q; return { key, type: b.type, seed: b.seed || 1, foot: this.foot(b), at: [x, y, z, yaw, k] }; }
+  /* the same, made out of sight: it only looks whether the house has come. If it doesn't come, it is made here after all */
+  *wait(b, id) {
+    const w = this.want(b); if (!w) return undefined; /* he may have gone past and come back */ const t = this.asks.get(id) || this.crew.ask(w); this.asks.set(id, t); if (this.asks.size > 3) { const [k, o] = this.asks.entries().next().value; this.crew.forget(o); this.asks.delete(k); }
+    for (;;) { const e = t.got; if (e !== undefined) { this.asks.delete(id); return e && { ...e, at: w.at }; } if (!this.crew.ok || t.late()) { this.crew.forget(t); this.asks.delete(id); return yield* this.make(b); } yield; }
   }
   /* how far he is from the walls of a house */
   far(e, X, Z) { const [x, , z, yaw, k] = e.at, c = Math.cos(yaw), s = Math.sin(yaw), u = ((X - x) * c - (Z - z) * s) / k, v = ((X - x) * s + (Z - z) * c) / k; let d = 1e9; for (const r of e.Q.rooms) d = Math.min(d, hyp(Math.max(r.x0 - u, 0, u - r.x1), Math.max(r.z0 - v, 0, v - r.z1)) * k); return d; }
@@ -650,7 +679,7 @@ export class Visit {
   frame(dt, X, Z, eye, night, town) {
     /* a house whose model is still being made has nothing to go by yet: it is asked again in a moment */ if (this.later && (this.later.t -= dt) <= 0) this.later = null;
     const W = this.W, b = this.choose(X, Z, town), id = b && this.name(b);
-    if (id !== this.id) { this.job = null; this.leave(); if (b) { this.id = id; this.b = b; const e = this.kept.get(id); if (e) this.show(e); else this.job = this.make(b); } }
+    if (id !== this.id) { if (this.crew && this.crew.slept) this.crew = Far.hire(); this.job = null; this.leave(); if (b) { this.id = id; this.b = b; const e = this.kept.get(id); if (e) this.show(e); else this.job = this.crew && this.crew.ok ? this.wait(b, id) : this.make(b); } }
     else if (this.job) { let r; try { r = this.job.next(); } catch (_) { r = { done: true, value: null }; } if (r.done) { this.job = null; if (r.value) { this.kept.set(id, r.value); if (this.kept.size > 5) this.kept.delete(this.kept.keys().next().value); this.show(r.value); } else { if (r.value === undefined) this.later = { id, t: .3 }; else this.none.add(id); this.leave(); } } }
     if (!W.on) return; const e = this.e, [x, z] = W.local(X, Z), [ex, ez] = W.local(...eye); this.inside = e.G.indoors(x, z); W.turn(e.G.indoors(ex, ez));
     e.Q.doors.forEach((d, i) => { const q = this.doors[i], n = hyp(d.x + d.nx * d.deep - x, d.z + d.nz * d.deep - z) * W.on.k; if (n < OPENS) q.to = 1; else if (n > SHUTS) q.to = 0; if (q.a !== q.to) { const was = q.a; q.a = q.to ? Math.min(1, q.a + dt / SWING) : Math.max(0, q.a - dt / SWING); W.swing(i, ease(q.a)); if (this.heard && (was === 0 || q.a === 0)) this.heard(q.to ? "open" : "shut", d); } });
@@ -678,5 +707,12 @@ export class Visit {
   /* how high he stands, over the sea like every height in the game; undefined where the land says it */
   height(X, Z) { const o = this.W.on; if (!o) return undefined; const [x, z] = this.W.local(X, Z), q = this.e.G.at(x, z); if (q < 0 || !this.e.G.seen[q] || this.e.G.high[q] <= 0) return undefined; return o.y + this.e.G.high[q] * o.k; }
   /* is there room for the camera at X, Z: a hand's breadth of it on every side */
-  clear(X, Z) { if (!this.W.on) return undefined; const G = this.e.G, [x, z] = this.W.local(X, Z), q0 = G.at(x, z); if (q0 < 0) return undefined; for (const [a, b] of [[0, 0], [.035, 0], [-.035, 0], [0, .035], [0, -.035]]) { const q = G.at(x + a, z + b); if (q >= 0 && (G.kind[q] === 1 || G.kind[q] === 2 && this.e.Q.cover.tall(x + a, z + b))) return false; } return true; }
+  clear(X, Z) { if (!this.W.on) return undefined; const G = this.e.G, [x, z] = this.W.local(X, Z), q0 = G.at(x, z); if (q0 < 0) return undefined; for (const [a, b] of [[0, 0], [.035, 0], [-.035, 0], [0, .035], [0, -.035]]) { const q = G.at(x + a, z + b); if (q >= 0 && (G.kind[q] === 1 || G.kind[q] === 2 && G.tall[q])) return false; } return true; }
+}
+
+/* this file as the other thread's own (Far): asked for a house, it makes one and hands it over */
+if (typeof document === "undefined" && typeof self !== "undefined" && typeof self.postMessage === "function") {
+  const draw = import("./draw.js"), line = []; let busy = false; const breath = () => new Promise((go) => setTimeout(go, 0));
+  const work = async () => { if (busy) return; busy = true; const { model } = await draw; for (await breath(); line.length; await breath()) { const q = line.shift(), { n } = q; try { const g = making(q, model); let r = g.next(); while (!r.done) r = g.next(); if (r.value) { const [d, T] = pack(r.value); self.postMessage({ n, d }, T); } else self.postMessage({ n, d: null }); } catch (err) { self.postMessage({ n, bad: String(err && err.message || err) }); } } busy = false; };
+  self.onmessage = ({ data: q }) => { if (q.drop) { const i = line.findIndex((e) => e.n === q.drop); if (i >= 0) line.splice(i, 1); } else if (q.n) { line.push(q); work(); } };
 }
