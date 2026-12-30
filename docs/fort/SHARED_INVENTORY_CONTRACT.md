@@ -120,3 +120,11 @@ A warehouse can shelter the base food ration. The camp account already owns that
 In the running game dispatch comes from `haul.hands`, including multi-stop `drops`. The optional `jobs` format remains available for older adapters. A carrier in the load phase still has a reservation. Outbound cargo starts at departure, and returning cargo remains in transit until it reaches the store. The six audit buckets are also available under `snapshotEconomy(R).buckets`. Above-capacity amounts describe existing goods. Never add them again.
 
 A move or removal scheduled with zero elapsed work preserves the old building while the crew is still on its way. A crew already at work disables it. An incomplete legacy job with no clock grants no additional capacity. Accepted and rejected parts of mixed freight keep separate crop labels. A full store can leave a labeled heap for later collection. A market lot requires enough room on both sides before payment.
+
+### Partial route cancellations · Fort 161
+
+A loaded cart can carry a paid order and a return at once. For each commodity, subtract the remaining stops from the physical load. Only the difference is due back. While other deliveries are pending, the manifest lists that amount with `from: "return"` at the depot predicted from the last stop. Once on the way home the cart has an assigned store. A refund takes up incoming capacity and becomes spendable at receipt. Excess waits for pickup.
+
+The save already includes the remaining orders. Save only the return as an ordinary heap at the cart's current position. Restored carriers can pick it up without new save fields. A cancellation during loading releases the selected reservation before departure. It leaves no ground pile.
+
+The lumber landing normally stops accepting new work at its existing threshold. When one store is full, one crew may use the sledge for the other product if none of it is waiting for pickup. The other crews wait. No stored goods are exchanged and the town capacity stays the same.

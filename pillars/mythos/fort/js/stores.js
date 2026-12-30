@@ -281,8 +281,10 @@ export function stockSheet(el,store,inspect,R) {
         for(const q of list)t[q.commodity]=(t[q.commodity]||0)+q.quantity;
         return Object.entries(t);
       };
-      const inbound=cargo(m.incoming),outbound=cargo(m.outgoing);
-      items.push(...stockGroup(el,"Arriving here",inbound,inspect,true),
+      const inbound=cargo(m.incoming.filter(q=>q.from!=="return")),outbound=cargo(m.outgoing);
+      const refunds=cargo(m.incoming.filter(q=>q.from==="return"));
+      items.push(...stockGroup(el,"Returning after deliveries",refunds,inspect,true),
+        ...stockGroup(el,"Arriving here",inbound,inspect,true),
         ...stockGroup(el,"Collected here",outbound,inspect,true),
         ...stockGroup(el,"Awaiting pickup · included in stock",Object.entries(m.reserved),inspect,true));
     }

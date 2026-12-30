@@ -6,7 +6,7 @@ import { cropShares, addCrops } from "./fields.js";
    a building that comes down lies in a heap and is carried home the same way. No drawing here: sites.js shows each of them where this says they are.
    A town without this (a test, an old page) builds as before. */
 import { sequence } from "./raising.js";
-import { effectiveBuilding, storeGoods } from "./inventory.js";
+import { effectiveBuilding, returnCargo, storeGoods } from "./inventory.js";
 import { ALL, WOOD, WARE, USE, sum } from "./goods.js"; import { ASFOOD } from "./trades.js"; import { HOLDS, MAKES } from "./realm.js"; import { yardOf, bare } from "./plan.js"; import { footFor, homely, plainPlan } from "./pieces.js";
 export const MAN = 20, BACK = 40, CART = 160, LIE = 560, HEAVY_CART = 12, HEAVY_HAND = 10; /* what a man and a cart can take, and how much may lie at one site before they wait with the rest */
 export const HEAVY = new Set(["stone", "logs", "beams", "planks", "iron", "barrels"]);
@@ -259,8 +259,10 @@ export class Haul {
       }
       if(sum(overflow)>0)this.heaps.push({...p,goods:overflow});
     }
-    for(const h of this.hands)if(!R.free && (h.st==="back"||h.st==="put"))
-      this.receive(h.load,h.cropLoad,h.kind,h.x,h.y);
+    if(!R.free)for(const h of this.hands){
+      const cargo=returnCargo(h);
+      if(cargo)this.receive(cargo,h.cropLoad,h.kind,h.x,h.y);
+    }
     this.hands=[];
     if(R.yards)for(const y of R.yards.values()){
       const {accepted,overflow:rem}=storeGoods(R,y.goods);
@@ -289,7 +291,10 @@ export class Haul {
       return record;
     };
     const L=this.heaps.map(h=>row(h,h.goods,h.kinds));
-    for(const h of this.hands)if(h.load && (h.st==="back" || h.st==="put"))L.push(row(h,h.load,h.cropLoad));
+    for(const h of this.hands){
+      const cargo=returnCargo(h);
+      if(cargo)L.push(row(h,cargo,h.cropLoad));
+    }
     return L;
   }
 }

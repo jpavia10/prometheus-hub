@@ -16,7 +16,7 @@ import { RECIPE } from "./trades.js";
 
 const job = {out:"Heading into the woods", chop:"Chopping", fall:"Tree falling", trim:"Trimming branches",
   split:"Splitting firewood", hitch:"Hitching the team", drag:"Hauling home", stack:"Unloading", rest:"Resting at camp"};
-const waits = {still:"Waiting for workers",full:"Waiting for pickup",enough:"Plenty in stock",warm:"Firewood stocked",
+const waits = {still:"Waiting for workers",pickup:"Waiting for pickup",full:"Waiting for pickup",enough:"Plenty in stock",warm:"Firewood stocked",
   wait:"Waiting for logs",none:"No tree in reach"};
 const counts = x => Math.max(0,Math.floor(x||0)).toLocaleString("en-US");
 
@@ -57,7 +57,8 @@ export function watchLabel(R,b,g){
   const species=g?.tree?.k;
   const type=g?.job==="split"?"firewood":species;
   const load=type && ["chop","trim","drag","stack"].includes(g.st)?" · "+type:"";
-  const action=g ? (g.st==="rest"&&waits[g.why] || job[g.st] || "On duty")+load : "Waiting for the crew";
+  const reason=g?.why==="full"?"Timber stores full":waits[g?.why];
+  const action=g ? (g.st==="rest"&&reason || job[g.st] || "On duty")+load : "Waiting for the crew";
   return [closed||action,counts(y?.goods?.logs)+" logs in yard   ·   "+counts(y?.goods?.firewood)+" firewood"];
 }
 

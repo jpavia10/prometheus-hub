@@ -366,6 +366,22 @@ const addTo = (bag, g, n) => {
   bag[k] = (bag[k] || 0) + n;
 };
 
+// When a stop is canceled after pickup, its goods stay aboard until the
+// last delivery. Only the remaining orders are already covered by saved
+// work. Compute the difference per commodity without mutating the route.
+export function returnCargo(h) {
+  if (!h.load) return null;
+  if (h.st==="back" || h.st==="put") return h.load;
+  if ((h.st!=="carry" && h.st!=="drop") || !h.drops?.length) return null;
+  let extra=null;
+  for (const g in h.load) {
+    let n=h.load[g];
+    for (const d of h.drops) n-=d.load[g] || 0;
+    if (n>.0001) (extra ??= {})[g]=n;
+  }
+  return extra;
+}
+
 /* Computes total pending goods headed for storage (workplace outputs + returning carriers + ground heaps)
    so producers stop before overflowing storage. */
 export function pendingInflow(R, g) {
@@ -382,9 +398,8 @@ export function pendingInflow(R, g) {
   }
   if (R.haul) {
     for (const h of R.haul.hands || []) {
-      if ((h.st === "back" || h.st === "put") && h.load) {
-        for (const k in h.load) if (match(k)) n += h.load[k] || 0;
-      }
+      const cargo=returnCargo(h);
+      for (const k in cargo) if (match(k)) n += cargo[k];
     }
     for (const p of R.haul.heaps || []) {
       for (const k in p.goods) if (match(k)) n += p.goods[k] || 0;
@@ -690,20 +705,28 @@ export function warehouseManifest(R, alloc = allocateStorage(R, {pack:false})) {
     if (!h.load) continue;
     const returning = h.st==="back" || h.st==="put";
     if (!returning && h.st!=="carry" && h.st!=="drop") continue;
-    const id = returning ? h.store : h.from?.[2];
-    const rec = byId.get(id === "" ? "camp" : id);
-    if (!rec) continue; // a non-store endpoint, e.g. moving a building
-    const cargo = (load, endpoint) => {
+    const cargo = (id, load, incoming, endpoint) => {
+      const rec = byId.get(id === "" ? "camp" : id);
+      if (!rec) return; // a non-store endpoint, e.g. moving a building
       for (const [commodity, quantity] of Object.entries(load)) {
         if (!(quantity > 0)) continue;
         const item = {commodity,quantity,carrier:h.cart ? "cart" : "porter",carrierId:h.id};
-        if (returning) rec.incoming.push({...item,from:h.harvestFrom || h.heap || "yard"});
+        if (incoming) rec.incoming.push({...item,from:endpoint});
         else rec.outgoing.push({...item,to:endpoint});
       }
     };
-    if (!returning && h.drops?.length) {
-      for (const d of h.drops) cargo(d.load,d.id);
-    } else cargo(h.load,h.w);
+    if (returning) {
+      cargo(h.store,h.load,true,h.harvestFrom || h.heap || "yard");
+    } else if (h.drops?.length) {
+      for (const d of h.drops) cargo(h.from?.[2],d.load,false,d.id);
+      const refund=returnCargo(h);
+      if (refund) {
+        // Predict home() from the final stop. Once homebound, h.store wins.
+        const [x,y]=h.drops.at(-1).yard || [h.x,h.y];
+        const dest=R.haul.depot?.(Object.keys(refund)[0],x,y);
+        cargo(dest?.[2] ?? h.from?.[2],refund,true,"return");
+      }
+    } else cargo(h.from?.[2],h.load,false,h.w);
   }
   // Older callers may supply jobs instead of the live hands array.
   const jobs = !hands && Array.isArray(R.haul?.jobs) ? R.haul.jobs : [];
