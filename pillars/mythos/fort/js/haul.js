@@ -56,15 +56,15 @@ export class Haul {
   combineDrops(drops) { const o = {}; for (const d of drops || []) for (const g in d.load) o[g] = (o[g] || 0) + d.load[g]; return o; }
   coming(id) { const o = {}; for (const h of this.hands) { if (h.drops && h.drops.length) { for (const d of h.drops) if (d.id === id) for (const g in d.load) o[g] = (o[g] || 0) + d.load[g]; } else if (h.w === id && h.load) for (const g in h.load) o[g] = (o[g] || 0) + h.load[g]; } return o; }
   /* what is still in the stores for it */
-  left(id, w) { const c = this.coming(id), o = {}; for (const g in w.need) { const n = w.need[g] - (w.got[g] || 0) - (c[g] || 0); if (n > .01) o[g] = n; } return o; }
-  lies(w) { if (!w.need) return {}; const u = used(w.need, w.t / w.T,w), o = {}; for (const g in w.got) { const n = w.got[g] - (u[g] || 0); if (n > .01) o[g] = n; } return o; }
+  left(id, w) { const c = this.coming(id), o = {}, N = w.won ? w.ord || {} : w.need; /* for the Beacon only what has been set aside for it so far (wonder.js) */ for (const g in N) { const n = N[g] - (w.got[g] || 0) - (c[g] || 0); if (n > .01) o[g] = n; } return o; }
+  lies(w) { if (!w.need) return {}; if (w.won) { /* the masons use a little of everything */ const all = sum(w.need), n = sum(w.got), k = n > 0 ? 1 - Math.min(1, w.t / w.T * all / n) : 0, o = {}; for (const g in w.got) if (w.got[g] * k > .01) o[g] = w.got[g] * k; return o; } const u = used(w.need, w.t / w.T,w), o = {}; for (const g in w.got) { const n = w.got[g] - (u[g] || 0); if (n > .01) o[g] = n; } return o; }
   /* how far the work can go with what has come: the first of each good they need runs out where it runs out */
-  reach(w) { const all = sum(w.need || {}); if (!all) return 1; let n = 0; for (const g of sequence(w)) { const k = w.need[g]; if (!k) continue; const have = w.got[g] || 0; n += Math.min(have, k); if (have < k - .01) break; } return n >= all - .01 ? 1 : .04 + .96 * n / all; }
+  reach(w) { const all = sum(w.need || {}); if (!all) return 1; let n = 0; if (w.won) { for (const g in w.need) n += Math.min(w.need[g], w.got[g] || 0); return n >= all - .5 ? 1 : n / all; } for (const g of sequence(w)) { const k = w.need[g]; if (!k) continue; const have = w.got[g] || 0; n += Math.min(have, k); if (have < k - .01) break; } return n >= all - .01 ? 1 : .04 + .96 * n / all; }
   /* worth going to: something is there, or nearly there */
   started(id, w) { return !sum(w.need || {}) || sum(w.got) > 0 || this.hands.some((h) => h.w === id && h.st === "carry" && h.path && h.path.L - h.s < 9); }
   heap(x, y, goods) { if (!(sum(goods)>0)) return null; let h = this.heaps.find((q) => hyp(q.x - x, q.y - y) < .3); if (!h) this.heaps.push(h = { id: "h" + ++this.n, x, y, goods: {} }); for (const g in goods) h.goods[g] = (h.goods[g] || 0) + goods[g]; return h; }
   /* he called it off: what never left the stores is his again at once, and what had come is carried home */
-  drop(id, w, b) { if (!w.need) return; for (const h of this.hands) { if (h.st === "go" || h.st === "load") { if (h.drops && h.drops.length) { const idx = h.drops.findIndex((d) => d.id === id); if (idx >= 0) { h.drops.splice(idx, 1); if (!h.drops.length) this.rest(h); else { h.w = h.drops[0].id; h.load = this.combineDrops(h.drops); } } } else if (h.w === id) this.rest(h); } } const back = this.left(id, w); if (!this.R.free) storeGoods(this.R, back, { mode: "keep" }); const y = this.yard(id, w, b); this.heap(y[0], y[1], this.lies(w)); const u = used(w.need, w.t / w.T,w), rest = {}; for (const g in w.got) { const n = Math.min(w.got[g], u[g] || 0); if (n > .01) rest[g] = n; } this.heap(y[0], y[1], rest); for (const h of this.hands) { if (h.drops && h.drops.length && (h.st === "carry" || h.st === "drop")) { const idx = h.drops.findIndex((d) => d.id === id); if (idx >= 0) { const wasFirst = idx === 0; h.drops.splice(idx, 1); if (!h.drops.length) this.home(h); else if (wasFirst) { const nx = h.drops[0]; h.w = nx.id; this.go(h, "carry", nx.yard[0], nx.yard[1]); } } } else if (h.w === id) this.home(h); } }
+  drop(id, w, b) { if (!w.need) return; for (const h of this.hands) { if (h.st === "go" || h.st === "load") { if (h.drops && h.drops.length) { const idx = h.drops.findIndex((d) => d.id === id); if (idx >= 0) { h.drops.splice(idx, 1); if (!h.drops.length) this.rest(h); else { h.w = h.drops[0].id; h.load = this.combineDrops(h.drops); } } } else if (h.w === id) this.rest(h); } } const back = this.left(id, w); if (!this.R.free) storeGoods(this.R, back, { mode: "keep" }); const y = this.yard(id, w, b); this.heap(y[0], y[1], this.lies(w)); const u = used(w.need, w.t / w.T,w), rest = {}; for (const g in w.got) { const n = Math.min(w.got[g], w.won ? 0 /* what the masons have set stays set */ : u[g] || 0); if (n > .01) rest[g] = n; } this.heap(y[0], y[1], rest); for (const h of this.hands) { if (h.drops && h.drops.length && (h.st === "carry" || h.st === "drop")) { const idx = h.drops.findIndex((d) => d.id === id); if (idx >= 0) { const wasFirst = idx === 0; h.drops.splice(idx, 1); if (!h.drops.length) this.home(h); else if (wasFirst) { const nx = h.drops[0]; h.w = nx.id; this.go(h, "carry", nx.yard[0], nx.yard[1]); } } } else if (h.w === id) this.home(h); } }
 
   /* ---- the carriers ---- */
   rest(h) { h.harvestFrom=null; h.cropLoad=null; h.kind=null; if (h.cart) h.of = null; h.st = "idle"; h.why = null; h.yard = null; h.w = null; h.drops = null; h.from = null; h.load = null; h.path = null; h.t = 0; }
@@ -113,7 +113,7 @@ export class Haul {
   }
   pick(h) {
     const R = this.R, byHand = (g, amt) => { const c = handCap(g); return c > 0 && amt > .01 && amt <= c; };
-    let cap = h.cart ? CART : MAN; const ordered = this.order(); for (const [id, w] of ordered) { if (!w.need || w.held) continue; const b = w.load ? w : R.about(id, w); /* gold weighs little for what it is worth */ cap = w.load && w.need.gold ? (h.cart ? 2000 : HAND_CAP.gold) : h.cart ? CART : MAN; if (!b) continue; const left = this.left(id, w), n = sum(left), cartJob = needsCart(left); if (!n || h.cart && !cartJob && n < MAN * 3) continue; const space = w.load ? cap : LIE - sum(this.lies(w)) - sum(this.coming(id)); if (space <= .01) continue; const keys = w.load ? [...USE, ...Object.keys(left).filter((k) => !USE.includes(k))] : sequence(w); const y = this.yard(id, w, b), first = keys.find((g) => left[g] > .01 && (h.cart || byHand(g, left[g]))); if (!first) continue; const from = w.src || this.depot(first, y[0], y[1]), load = {}; /* carts take literal heavy/bulk loads up to CART; foot porters obey per-good HAND_CAP */ let room = Math.min(space, h.cart ? cap : Math.min(cap, handCap(first))); for (const g of keys) { if (!(left[g] > .01) || room <= 0) continue; if (!h.cart && !byHand(g, left[g])) continue; if (g !== first && !w.src) { const d = this.depot(g, y[0], y[1]); if (d[0] !== from[0] || d[1] !== from[1]) continue; } const k = Math.min(room, left[g]); load[g] = k; room -= k; if (!h.cart) break; } if (!sum(load)) continue;
+    let cap = h.cart ? CART : MAN; const ordered = this.order(); for (const [id, w] of ordered) { if (!w.need || w.held || w.won) continue; const b = w.load ? w : R.about(id, w); /* gold weighs little for what it is worth */ cap = w.load && w.need.gold ? (h.cart ? 2000 : HAND_CAP.gold) : h.cart ? CART : MAN; if (!b) continue; const left = this.left(id, w), n = sum(left), cartJob = needsCart(left); if (!n || h.cart && !cartJob && n < MAN * 3) continue; const space = w.load ? cap : LIE - sum(this.lies(w)) - sum(this.coming(id)); if (space <= .01) continue; const keys = w.load ? [...USE, ...Object.keys(left).filter((k) => !USE.includes(k))] : sequence(w); const y = this.yard(id, w, b), first = keys.find((g) => left[g] > .01 && (h.cart || byHand(g, left[g]))); if (!first) continue; const from = w.src || this.depot(first, y[0], y[1]), load = {}; /* carts take literal heavy/bulk loads up to CART; foot porters obey per-good HAND_CAP */ let room = Math.min(space, h.cart ? cap : Math.min(cap, handCap(first))); for (const g of keys) { if (!(left[g] > .01) || room <= 0) continue; if (!h.cart && !byHand(g, left[g])) continue; if (g !== first && !w.src) { const d = this.depot(g, y[0], y[1]); if (d[0] !== from[0] || d[1] !== from[1]) continue; } const k = Math.min(room, left[g]); load[g] = k; room -= k; if (!h.cart) break; } if (!sum(load)) continue;
       // A long stream of household refills must not monopolize the only wagon.
       if (h.cart && (!w.load || w.homeId)) this.homeTurn = !w.homeId;
       if(h.cart)this.outboundRuns=Math.min(2,(this.outboundRuns||0)+1);
@@ -121,7 +121,7 @@ export class Haul {
       h.drops = h.cart && !w.load && !w.src ? [{ id, load: { ...load }, yard: y }] : null;
       if (h.drops && sum(load)<CART) this.fillRoute(h,ordered);
       if (hyp(h.x - from[0], h.y - from[1]) < .35) { h.st = "load"; h.t = h.cart ? 2.4 : 1.1; } else this.go(h, "go", from[0], from[1]); return true; }
-    cap = h.cart ? CART : MAN; for (const p of this.heaps) { const left = { ...p.goods }; for (const q of this.hands) if (q.heap === p.id && !q.of && q.load && q.st !== "back") for (const g in q.load) left[g] -= q.load[g]; const fits = (k) => R.free || (R.res[res(k)] || 0) < (R.cap && R.cap[res(k)] != null ? R.cap[res(k)] : Infinity); const cartJob = needsCart(left), g = USE.find((k) => left[k] > .01 && fits(k) && (h.cart || byHand(k, left[k]))); if (!g || h.cart && !cartJob && sum(left) < MAN * 2) continue; const load = {}; let room = h.cart ? cap : Math.min(cap, handCap(g)); for (const k of USE) { if (!(left[k] > .01) || !fits(k) || room <= 0) continue; if (!h.cart && !byHand(k, left[k])) continue; const n = Math.min(room, left[k]); load[k] = n; room -= n; if (!h.cart) break; } if (!sum(load)) continue; h.heap = p.id; h.load = load; this.go(h, "take", p.x, p.y); return true; } return false;
+    cap = h.cart ? CART : MAN; for (const p of this.heaps) { const left = { ...p.goods }; for (const q of this.hands) if (q.heap === p.id && !q.of && q.load && q.st !== "back") for (const g in q.load) left[g] -= q.load[g]; const fits = (k) => R.free || (R.res[res(k)] || 0) < (R.cap && R.cap[res(k)] != null ? R.cap[res(k)] : Infinity); const cartJob = needsCart(left), g = USE.find((k) => left[k] > .01 && fits(k) && (h.cart || byHand(k, left[k]))); if (!g || h.cart && !cartJob && sum(left) < MAN * 2) continue; const load = {}; let room = h.cart ? cap : Math.min(cap, handCap(g)); for (const k of USE) { if (!(left[k] > .01) || !fits(k) || room <= 0) continue; if (!h.cart && !byHand(k, left[k])) continue; const n = Math.min(room, left[k]); load[k] = n; room -= n; if (!h.cart) break; } if (!sum(load)) continue; h.heap = p.id; h.load = load; this.go(h, "take", p.x, p.y); return true; } /* and when there is nothing else to do, the Beacon */ return R.wonder ? R.wonder.pick(h) : false;
   }
   /* the people of a workplace bring what they made to the nearest store, by themselves: one of them, and more when it piles up */
   staff(overdue = false) {
@@ -176,13 +176,13 @@ export class Haul {
     const all = [...jobs,...Object.entries(this.loads)];
     // For a single wagon, spread partial loads across equally urgent foundations.
     // With two or more wagons the first already travels while the second is loading.
-    const spread = jobs.length>=3 && this.carts()===1 && jobs.every(([,w])=>w.k==="up" && !w.src);
+    const own = jobs.filter(([,w])=>!w.won), spread = own.length>=3 && this.carts()===1 && own.every(([,w])=>w.k==="up" && !w.src);
     // Keep serving the original head until supplied, without holding every other
     // foundation behind one site. Normal priority and pause controls still win.
     if (!spread) this.lead = null;
-    else this.lead ||= jobs[0][0];
+    else this.lead ||= own[0][0];
     return all.map(([id,w],i)=>{
-      const priority = w.pri || (w.homeId ? (this.homeTurn ? .5 : -.5) : w.load ? .5 : 0);
+      /* the Beacon takes what is over, so everything else goes first (wonder.js) */ const priority = w.won ? -1 : w.pri || (w.homeId ? (this.homeTurn ? .5 : -.5) : w.load ? .5 : 0);
       const progress = spread && id!==this.lead && w.k==="up" && w.need && !w.src
         ? (sum(w.got) + sum(this.coming(id))) / (sum(w.need)||1) : 0;
       return {id,w,i,priority,progress};
@@ -247,7 +247,7 @@ export class Haul {
   gather() {
     const R=this.R;
     for (const id in this.loads) this.loads[id].got = { ...this.loads[id].need };
-    for (const id in R.works) { const w = R.works[id]; if (w.need && !w.held) w.got = { ...w.need }; }
+    for (const id in R.works) { const w = R.works[id]; if (w.need && !w.held) w.got = { ...(w.won ? w.ord : w.need) }; }
     const old=this.heaps;
     this.heaps=[];
     for(const p of old){

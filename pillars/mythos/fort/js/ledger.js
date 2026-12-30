@@ -447,7 +447,7 @@ export const goalText = (R) => { const g = !R.free && R.goal && R.goal(); const 
 export function worksPage({ el, R, order, go, first, hold, name }) {
   const L = order(), g = goalText(R), goalNode = g ? [el("p", { class: "goalsay" }, g)] : [];
   if (!L.length) return [...goalNode, el("p", {}, "Nothing is being built."), el("p", {}, crewLine(R))];
-  return [...goalNode, el("p", { class: "crewsay" }, head(R)), el("p", { class: "fine" }, "A workshop brings builders, and a warehouse brings carts."), ...L.map(([id, w], i) => {
+  return [...goalNode, el("p", { class: "crewsay" }, head(R)), el("p", { class: "fine" }, "A workshop brings builders, and a warehouse brings carts."), ...L.map(([id, w], i) => { /* the Beacon takes what is over, so there is nothing to put first */
     const s = stateOf(R, id, w), bar = el("i"), label = name(id, w);
     bar.style.setProperty("--w", s.pct + "%");
     const rankCls = "q-rank" + (w.held ? " held" : w.pri ? " pri" : "");
@@ -459,7 +459,7 @@ export function worksPage({ el, R, order, go, first, hold, name }) {
       el("button", { type: "button", class: "go", onclick: () => go(R.about(id, w)) },
         el("b", {}, el("span", { class: rankCls }, `#${i + 1}`), label, el("em", {}, s.badge)),
         bar, el("small", {}, s.line), el("small", { class: "but" }, s.more)),
-      el("div", { class: "q-acts" }, ...acts));
+      ...(w.won ? [] : [el("div", { class: "q-acts" }, ...acts)]));
   })];
 }
 /* while the page is open. Returns false when it has to be laid out afresh, because something was finished or begun */
