@@ -1,4 +1,4 @@
-# Fort 168 · Home deliveries no longer recount the town
+# Fort 169 · Home deliveries no longer recount the town
 
 One line in `realm.js`, for Sebastian to verify and integrate. It does not wait on Astra or Duet.
 

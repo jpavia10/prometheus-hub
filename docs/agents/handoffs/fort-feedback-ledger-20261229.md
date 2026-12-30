@@ -162,7 +162,8 @@ enclosure rings, recruitment, dismissal refunds, conservation (trees
 - Astra developing persistent civic hearings + interactive Town news —
   check for subsequent PR; do not duplicate.
 - Carbon out 5–6 days (from Dec 29); no new Carbon civic PRs; Clocktower/
-  Bank/Graveyard not yet delivered. Neon: no new Drive deliveries since
+  Bank/Graveyard not yet delivered. [CORRECTED 2026-12-30: all three
+  already exist in the game catalog — see correction at end of file.] Neon: no new Drive deliveries since
   fort157 packages. Gravity: gravity/fort-produce-crate branch (produce
   components, unwired, no PR/handoff) — not validated, not integrated.
   Gemini Drive cycles 57–66 atmosphere patches await Joseph visual judgment.
@@ -390,5 +391,36 @@ caps; no unapproved economy/transport constants; cart/delivery frustration;
 - Integration state superseded: fort162 #305, fort163 #306, Astra handoff
   #307, Astra stack #308 fort164 + #309 fort165 + #311 fort167 merged;
   Duet Beacon #310 frozen pending Astra hooks + Sebastian integration;
-  Carbon out 5–6 days, Clocktower/Bank/Graveyard uncreated; mage tower
-  uncreated as standalone building.
+  Carbon out 5–6 days. [CORRECTED 2026-12-30: Clocktower, Bank,
+  Graveyard and the mage tower all already exist in the game catalog —
+  see correction at end of file. Do not rebuild them.]
+
+## Catalog correction · 2026-12-30 (Duet catch, verified by Sebastian)
+
+Duet flagged that this ledger said the clock tower, bank and graveyard do
+not exist yet. He was right that the ledger was wrong: all three are in
+the game on current main, verified in the building catalog, not inferred:
+
+- Clock Tower: `clocktower` type in `pillars/mythos/fort/js/pieces.js`
+  ("Its hands keep the real time"), Town build menu (`menu.js`), cost in
+  `realm.js`, material bill in `bills.js`, model in `belltower.js`.
+- Bank: `bank` type in `pieces.js`, gold storage in `realm.js` HOLDS,
+  material bill in `bills.js`, model in `countinghouse.js`, rooms in
+  `inside.js`.
+- Graveyard: `graveyard` type in `pieces.js`, Town build menu, material
+  bill in `bills.js`, model in `graveyard.js`, burial plots in
+  `graves.js`.
+- Mage tower likewise exists as a standalone building: `magetower` type
+  in `pieces.js` ("Mages' tower"); fort167 added its frost-shot defense.
+
+The stale lines came from carrying forward "Carbon's civic packages not
+delivered" as "buildings uncreated" without checking the catalog. Carbon
+being out does not make existing buildings missing. Nobody should rebuild
+any of these four; remaining work on them is polish/acceptance only, and
+owner acceptance is still Joseph's tap-through, not this correction.
+
+Also integrated with this correction: Duet's look-inside freeze fix
+(`duet/fort-look-inside-fix`, e8f125ca) — bench size missing in
+`inside.js` froze Look inside on the bowyer and Red Lantern at every
+level; regression test covers every building with rooms, every floor,
+every level. Stamp fort168. [implemented — NOT owner-accepted]

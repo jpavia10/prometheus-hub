@@ -1,4 +1,4 @@
-/* fort168: a cart on its way to a home is not a building that has gone. raise() walks the haulers' own list, which holds deliveries
+/* fort169: a cart on its way to a home is not a building that has gone. raise() walks the haulers' own list, which holds deliveries
    (haul.js, loads) beside the building sites; each of them used to make the whole town be counted again, on every step of the clock. */
 import test from "node:test";
 import assert from "node:assert/strict";
