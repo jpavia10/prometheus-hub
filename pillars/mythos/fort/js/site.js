@@ -4,6 +4,7 @@
    both stays. One only in the old house is taken down, last up first down. One only in the new house is put up, in a crew's order. So a new wing opens the
    wall and the roof where it joins and leaves the rest alone. Each part has a moment, a way of moving, and someone at it (cues). realm.js keeps the time. */
 import { matchBill, platesFor, yardFrame, openBays, orderFrame, yardLift, timeFrame } from "./raising.js";
+import { staging, onStacks, drawBay, drawTrestles, drawBanker, drawTrough, drawReady, goodAt, fits, wet, armful, benchOf, HEAVY, waysOf } from "./sitekit.js";
 import { Mesh, MAT as M, tone } from "./build.js"; import { home, STAGES, FLOOR } from "./homes.js"; import { Crafted } from "./crafted.js"; import { model, placed } from "./draw.js"; import { piecesOf } from "./estate.js"; import { readPlan, cellsOf, doorIn, D4, sizeOf, yardOf } from "./plan.js";
 const PI = Math.PI, HP = PI / 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v, hyp = Math.hypot, fr = (v) => v - Math.floor(v), ease = (k) => 1 - (1 - k) ** 3;
 const ST = Object.fromEntries(STAGES.map((s, i) => [s, i])), HOW = { sink: 0, drop: 1, lower: 2, tilt: 3, lift: 4, swing: 5, daub: 6, slide: 7, set: 8, lay: 9, cob: 10, weave: 11, tackle: 12, sling: 13 };
@@ -66,10 +67,15 @@ export function plot(now, was, secs, free = () => true) {
     t.ord ??= order(t);
     if (t.g !== undefined) t.ord = [t.g, ...t.ord];
   }
+  /* what of the ground beside it is spoken for (sitekit.js): known before anything is put up, so that nothing is put up in it */
+  const taken = new Set(); for (const o of [N, W]) if (o) for (const [i, j] of cellsOf(o.q.plan)) taken.add((o.q.x0 + i) + "," + (o.q.y0 + j));
+  const rank = box.yard || yardOf(box, free), yard = { x: rank.x, z: rank.y, a: Math.atan2(rank.a, rank.b) }, roads = new Set(rank.way || []);
+  const open = (x, z) => free(x, z) && !taken.has(x + "," + z) && !roads.has(x + "," + z);
+  const stage = now && box.carried && box.need && box.yard ? staging({ x: rank.x, z: rank.y, a: rank.a, b: rank.b, h: rank.h || 0 }, box.need, { bond: box.tie }, open) : null;
   const yardBuild=yardFrame(now);
   if(yardBuild){openBays(N);orderFrame(up,ST,now.plain.yaw);}
   if(yardFrame(was)){openBays(W);orderFrame(down,ST,was.plain.yaw);}
-  const raises=yardBuild ? yardLift(N,up,secs,free) : !was ? platesFor(N,up,secs) : [];
+  const raises=yardBuild ? yardLift(N,up,secs,free) : !was ? platesFor(N,up,secs,stage ? (x,z)=>onStacks(stage,x,z,.04) : undefined) : [];
   up.sort(by); down.sort((a, b) => by(b, a));
   const work = (t) => TOIL[STAGES[t.stage]] * (t.w ?? 1), toil = (L, k) => L.reduce((a, t) => a + work(t) * k, 0), D = toil(down, now ? .32 : 1), U = toil(up, 1), all = Math.max(.01, D + U), fetch = now && !box.carried ? Math.min(5.5, secs * .13) / secs : 0, lead = now ? fetch + .03 : .03, tail = .035, span = 1 - lead - tail; /* the site is marked out first and cleared last */ const slow = Math.max(.004, .85 / secs), long = (t) => t.how === "daub" ? slow * 4.5 : t.how === "lay" || t.how === "weave" ? slow * .72 : slow; let c = 0;
   for (const t of down) { t.out0 = lead + span * c / all; c += work(t) * (now ? .32 : 1); t.out1 = Math.min(1 - tail, Math.max(lead + span * c / all, t.out0 + long(t))); t.in0 = -2; t.in1 = -1; } for (const t of up) { t.in0 = lead + span * c / all; c += work(t); t.in1 = Math.min(1 - tail * .4, Math.max(lead + span * c / all, t.in0 + long(t))); t.out0 = 9; t.out1 = 10; }
@@ -176,19 +182,31 @@ export function plot(now, was, secs, free = () => true) {
   /* marking out: a peg at every corner, string between them */
   const L = (x, z) => [x - ox, z - oz], grow = up.length > 0, first = up.find((t) => box.plain ? t.stage !== ST.ground : t.stage > ST.footing), strung = first ? first.in0 : .1;
   if (grow) for (const e of edges) { if (!(N && N.p.at(e.i - now.x0, e.j - now.y0))) continue; const tx = Math.abs(e.b), tz = Math.abs(e.a), o = .52, A = L(e.i + .5 + e.a * o - tx * .5, e.j + .5 + e.b * o - tz * .5), Q = L(e.i + .5 + e.a * o + tx * .5, e.j + .5 + e.b * o + tz * .5); thing(-1, strung, "drop", 0, (B) => { for (const [x, z] of [A, Q]) B.box(x, 0, z, .018, .10, .018, { ...POLE, taper: .003 }); B.bar([A[0], .075, A[1]], [Q[0], .075, Q[1]], .005, ROPE); }); }
+  /* the yard: where the stuff lies. On open ground beside the door if there is some. */
+  const ground = [Math.min(...edges.map((e) => e.i)), Math.min(...edges.map((e) => e.j)), Math.max(...edges.map((e) => e.i)) + 1, Math.max(...edges.map((e) => e.j)) + 1], near2 = []; if (box.carried) for (let z = Math.min(ground[1], Math.floor(rank.y)) - 2; z < Math.max(ground[3], rank.y) + 2; z++) for (let x = Math.min(ground[0], Math.floor(rank.x)) - 2; x < Math.max(ground[2], rank.x) + 2; x++) if (!cells.has(x + "," + z) && !free(x, z)) near2.push(x + "," + z);
   /* scaffolding, only where and while there is work above a man's reach. It climbs as the wall climbs: another lift of it when they need one */
   const high = [...down, ...up].filter((t) => t.y > .385 && t.stage < ST.dressing && (t.stage !== ST.floor || box.plain)), bays = new Map(), gap = 7 / secs; for (const t of high) { const e = edgeAt(t.x, t.z, t.nx / 127, t.nz / 127), a = t.in0 >= 0 ? t.in0 : t.out0, z = t.in0 >= 0 ? t.in1 : t.out1; if (box.plain && (hyp(t.x - e.px, t.z - e.pz) > .75 || yardBuild && e.len<.15)) continue; let n = 0, k = e.k + "|"; /* it stands only while there is work up there: between two spells of it, it is gone */ while (bays.has(k + n) && a > bays.get(k + n).b + gap) n++; k += n; const b = bays.get(k) || { e, a: 9, b: -9, h: 0, L: [] }; b.a = Math.min(b.a, a); b.b = Math.max(b.b, z); const y = t.eave !== undefined ? t.eave + .03 : Math.min(t.y, box.plain ? 9 : (Math.max(N ? N.p.at(e.i - now.x0, e.j - now.y0) : 0, W ? W.p.at(e.i - was.x0, e.j - was.y0) : 0) || 1) * FLOOR + .05); b.h = Math.max(b.h, y); b.L.push([y, a]); bays.set(k, b); }
   const decks = [...bays.values()].filter((b) => b.b > b.a).map((b) => { const lifts = []; for (let y = .23; !lifts.length || y <= b.h - .15 + .02; y += FLOOR) { let a = 9; for (const q of b.L) if (!lifts.length || q[0] > y + .10) a = Math.min(a, q[1]); if (a > 8) break; lifts.push({ y: Math.min(y, Math.max(.2, b.h - .13)), a: Math.max(.004, a - 2.4 / secs) }); } return { ...b, lifts, b: Math.min(1 - slow * (1.6 + .3 * lifts.length), b.b + 1 / secs) }; });
+  /* where its poles or its ladder would stand in the stacks, a bay is carried by struts from the wall, and its ladder leans on the end of it, beside them */
+  if (stage) for (const b of decks) {
+    const { e } = b, h = e.len / 2, end = Math.max(.02, h - .03), P = (u, o) => [e.x + e.a * o + e.tx * u, e.z + e.b * o + e.tz * u];
+    if (![[-end, .19], [0, .19], [end, .19], [0, .36], [Math.min(.34, end), .36]].some(([u, o]) => onStacks(stage, ...P(u, o), .03))) continue;
+    const mid = (yard.x - e.x) * e.tx + (yard.z - e.z) * e.tz, ok = (s) => { const [x, z] = P(mid + s * .72, .15), k = Math.floor(x) + "," + Math.floor(z); return !cells.has(k) && free(Math.floor(x), Math.floor(z)); };
+    b.side = ok(1) ? 1 : ok(-1) ? -1 : 1; if (stage.prep && ok(-b.side) && onStacks(stage, ...P(mid + b.side * .72, .15), .06)) b.side = -b.side; b.mid = mid;
+  }
   let nth = 0; for (const b of decks) { nth++; const { e } = b, at = (u, o) => L(e.x + e.a * o + e.tx * u, e.z + e.b * o + e.tz * u), ang = Math.atan2(e.a, e.b), h = e.len / 2, end = Math.max(.02, h - .03), few = e.len < .45;
     b.lifts.forEach((q, k) => { const y = q.y, y0 = k ? b.lifts[k - 1].y : 0, off = b.b + (b.lifts.length - 1 - k) * .3 * slow, C = POLE.c, P = (u, o, h) => { const [x, z] = at(u, o); return [x, h, z]; };
-      /* one row of poles, and the bearers run back into the wall, as masons did it */ for (const u of few ? [-end] : [-end, end]) thing(q.a, off, k ? "lift" : "tilt", ang, (B) => stick(B, P(u, .19, k ? y0 + .1 : -.02), P(u, .19, y + .17), .019, C));
+      /* one row of poles, and the bearers run back into the wall, as masons did it */ for (const u of few ? [-end] : [-end, end]) thing(q.a, off, k || b.side ? "lift" : "tilt", ang, (B) => { stick(B, P(u, .19, k ? y0 + .1 : b.side ? y - .03 : -.02), P(u, .19, y + .17), .019, C); if (b.side && !k) stick(B, P(u, -.01, Math.max(.03, y - .20)), P(u, .19, y - .012), .017, C); });
       for (const u of few ? [0] : [-end, 0, end]) thing(q.a + slow, off, "lift", ang, (B) => stick(B, P(u, -.02, y - .013), P(u, .22, y - .013), .013, C));
       thing(q.a + slow * 1.6, off, "lift", ang, (B) => { for (const o of [.098, .146]) { const p = at(0, o); B.at(p[0], 0, p[1], ang, () => B.box(0, y - .006, 0, e.len + .02, .012, .040, { c: o > .1 ? "#c4a570" : "#b39360", ao: 1, skip: "n" })); } });
-      if (!few) thing(q.a + slow, off, "lift", ang, (B) => { const s = k & 1 ? -1 : 1; stick(B, P(-end * s, .2, y0 + .02), P(end * s, .2, y), .011, C); });
-      /* a ladder to it, at every bay of a house and every third of something bigger */ if (e.len > .3 && (!box.plain || nth % 3 === 0)) thing(q.a + slow * 2, off, "tilt", ang, (B) => { const m = Math.min(.30, h - .12), o0 = k ? .19 : .34, o1 = k ? .13 : .20, H = y - y0 + .12, n = Math.round(H / .045); for (const x of [m, m + .08]) stick(B, P(x, o0, y0), P(x, o1, y0 + H), .012, C); for (let i = 1; i <= n; i++) { const v = i / (n + 1), o = o0 + (o1 - o0) * v, r = y0 + H * v; B.poly([P(m, o, r - .006), P(m + .08, o, r - .006), P(m + .08, o - .004, r + .006), P(m, o - .004, r + .006)], { c: "#c0a06c", ao: 1 }); } }); }); }
+      if (!few && !(b.side && !k)) thing(q.a + slow, off, "lift", ang, (B) => { const s = k & 1 ? -1 : 1; stick(B, P(-end * s, .2, y0 + .02), P(end * s, .2, y), .011, C); });
+      /* a ladder to it, at every bay of a house and every third of something bigger */ if (b.side && !k) thing(q.a + slow * 2, off, "lift", ang, (B) => {
+        const u0 = b.mid + b.side * .72, u1 = b.mid + b.side * .53, H = y + .13, n = Math.round(H / .045), gone = b.side > 0 ? u1 - end : -end - u1;
+        for (const o of [.085, .165]) stick(B, P(u0, o, 0), P(u1, o, H), .012, C);
+        for (let i = 1; i <= n; i++) { const v = i / (n + 1), u = u0 + (u1 - u0) * v, r = H * v; stick(B, P(u, .085, r), P(u, .165, r), .010, "#c0a06c"); }
+        if (gone > .03) for (const o of [.098, .146]) { const p = at((u1 + b.side * end) / 2, o); B.at(p[0], 0, p[1], ang, () => B.box(0, y - .006, 0, gone + .03, .012, .040, { c: o > .1 ? "#c4a570" : "#b39360", ao: 1, skip: "n" })); }
+      }); else if (e.len > .3 && (!box.plain || nth % 3 === 0)) thing(q.a + slow * 2, off, "tilt", ang, (B) => { const m = Math.min(.30, h - .12), o0 = k ? .19 : .34, o1 = k ? .13 : .20, H = y - y0 + .12, n = Math.round(H / .045); for (const x of [m, m + .08]) stick(B, P(x, o0, y0), P(x, o1, y0 + H), .012, C); for (let i = 1; i <= n; i++) { const v = i / (n + 1), o = o0 + (o1 - o0) * v, r = y0 + H * v; B.poly([P(m, o, r - .006), P(m + .08, o, r - .006), P(m + .08, o - .004, r + .006), P(m, o - .004, r + .006)], { c: "#c0a06c", ao: 1 }); } }); }); }
 
-  /* the yard: where the stuff lies. On open ground beside the door if there is some */
-  const rank = box.yard || yardOf(box, free), yard = { x: rank.x, z: rank.y, a: Math.atan2(rank.a, rank.b) };
   /* the wagon that brings it: in from the open, unloaded, and away again. No room for one, and the builders have carried it here themselves */
   let run = 0; for (let k = 1; k <= 6; k++) { if (!free(Math.floor(yard.x + rank.a * k), Math.floor(yard.z + rank.b * k))) break; run = k; } const cart = now && !box.quiet && !box.carried && run >= 2 ? { x: yard.x + rank.a * .62, z: yard.z + rank.b * .62, a: rank.a, b: rank.b, run, there: fetch, off: fetch + Math.min(.2, 4 / secs) } : null;
   { const ax = Math.abs(rank.b), az = Math.abs(rank.a), spot = (u, o) => L(yard.x + ax * u + rank.a * o, yard.z + az * u + rank.b * o); const mine = (S) => up.filter((t) => S.includes(STAGES[t.stage])), lvl = box.level, straw = soft(box);
@@ -197,15 +215,33 @@ export function plot(now, was, secs, free = () => true) {
     /* where everything is carried (haul.js), what lies here is what has really come, and sites.js draws it */ const big = clamp(Math.round(4 + (U + D) / 9), 6, 20); if (!box.carried) { heap(["sill", "frame", "floor", "rafters"], big, (B, k) => { const row = k % 5, lay = Math.floor(k / 5), p = spot(-.40 + row * .036 + (lay % 2) * .018, -.02); B.at(p[0], .018 + lay * .034, p[1], ax ? 0 : HP, () => B.box(0, 0, 0, .032, .032, .46, { c: tone("#b8925c", .84 + .3 * fr(k * .37)), ao: 1 })); });
     heap(["footing", "chimney"].concat(lvl > 3 ? ["frame"] : []), Math.round(big * .7), (B, k) => { const a = k % 4, b = Math.floor(k / 4) % 2, y = Math.floor(k / 8), p = spot(-.02 + a * .062, -.05 + b * .075); B.box(p[0], y * .046, p[1], .056, .044, .062, { m: M.RUBBLE, c: tone("#b3a893", .85 + .3 * fr(k * .61)), ao: 1 }); });
     heap(["roof", "ridge"], Math.round(big * .8), (B, k) => { const a = k % 3, y = Math.floor(k / 3), p = spot(.30 + a * .07, -.03); straw ? B.at(p[0], .03 + y * .05, p[1], ax ? 0 : HP, () => B.blob(0, 0, 0, .042, { m: M.HAY, c: "#d2b160", sq: .62, seed: k, tiny: 1 })) : B.box(p[0], y * .03, p[1], .06, .028, .09, { m: M.TILE, c: lvl === 5 ? "#5d6470" : "#94583c", ao: 1 }); }); }
-    if (mine(["panels"]).length) thing(fetch + .02, mine(["panels"]).slice(-1)[0].in1, "drop", 0, (B) => { const p = spot(.12, .2); B.box(p[0], 0, p[1], .2, .035, .13, { m: M.PLANK, c: "#7a5c3c", ao: 1 }); B.box(p[0], .026, p[1], .17, .014, .10, { m: M.PLASTER, c: "#cbb68f", ao: 1 }); }); /* the trough the daub is mixed in */
+    if (!stage && mine(["panels"]).length) thing(fetch + .02, mine(["panels"]).slice(-1)[0].in1, "drop", 0, (B) => { const p = spot(.12, .2); B.box(p[0], 0, p[1], .2, .035, .13, { m: M.PLANK, c: "#7a5c3c", ao: 1 }); B.box(p[0], .026, p[1], .17, .014, .10, { m: M.PLASTER, c: "#cbb68f", ao: 1 }); }); /* the trough the daub is mixed in */
   }
+
+  /* ---- what is set up on that ground: a place staked out for each material, the benches, the next pieces for the wall, and the jibs ---- */
+  const spanOf = stage ? Object.fromEntries(Object.entries(stage.goods).map(([g, q]) => [g, q.span])) : {};
+  const furnish = () => {
+    const Y = stage.yard, turn = Math.atan2(Y.a, Y.b), y0 = Y.h, on = (B, x, z, yaw, fn) => { const p = L(x, z); B.at(p[0], y0, p[1], yaw, () => fn(B)); }, at = (u, v) => [Y.x + Y.b * u + Y.a * v, Y.z - Y.a * u + Y.b * v];
+    for (const g in stage.goods) { const q = stage.goods[g], b = q.bay; if (b) thing(-1, Math.min(.972, q.span[1] + .004), "drop", turn, (B) => on(B, ...at(b.u, b.v), turn, (B) => drawBay(B, b, b.w > .1 && b.d > .1))); }
+    const P = stage.prep; if (!P) return; const while_ = (T) => { let a = 9, b = -9; for (const g in stage.goods) if (T.includes(g)) { a = Math.min(a, stage.goods[g].span[0]); b = Math.max(b, stage.goods[g].span[1]); } return b > a ? [Math.max(.006, a - 3 / secs), Math.min(.968, b)] : null; }, s = P.s, v = P.v, put = (t, u, w, fn, how = "drop") => t && thing(t[0], t[1], how, turn, (B) => on(B, ...at(s * u, v + w), turn, fn));
+    put(while_(["logs", "beams", "planks"]), 1.16, -.10, drawTrestles); put(while_(["stone", "ashlar", "brick"]), 1.09, .30, drawBanker);
+    const clay = cues.filter((c) => wet(c) && !c.gone), mud = while_(["lime", "brick", "stone", "ashlar"]) || [1, 0]; if (clay.length) { mud[0] = Math.min(mud[0], Math.max(.006, clay[0].a - 3 / secs)); mud[1] = Math.max(mud[1], clay[clay.length - 1].b); } if (mud[1] > mud[0]) put(mud, 1.24, .32, (B) => drawTrough(B, clay.length > 0));
+    /* the next three pieces, squared and dressed, lie at the foot of the ladder until their turn comes. They have left the stack and are not in the wall yet */
+    let n = 0; for (const c of cues) { const g = goodAt(spanOf, c.a); if (c.gone || !fits(c, g) || wet(c)) continue; const i = n++ % 3; const from = Math.max(.012, c.a - 6.2 / secs); if (c.a - from > .4 / secs) thing(from, c.a, "lift", turn + PI, (B) => on(B, ...at(s * (.86 + i * .085), v - .40), turn, (B) => drawReady(B, g))); }
+    for (const b of decks) if (b.rope) for (const [y, r] of b.rope) {
+      const { e } = b, q = (o, h, u = r.w) => { const p = L(e.x + e.a * o + e.tx * u, e.z + e.b * o + e.tz * u); return [p[0], h, p[1]]; }, top = y + .30, off = b.b;
+      thing(Math.max(.004, r.a - 3 / secs), off, "lift", Math.atan2(e.a, e.b), (B) => { stick(B, q(.19, y - .02), q(.19, top + .03), .021, POLE.c); B.bar(q(.03, top), q(.335, top), .022, { m: M.PLANK, c: "#765033", ao: 1 }); stick(B, q(.19, y + .14), q(.30, top - .01), .012, POLE.c); B.bar(q(.31, top - .035, r.w - .012), q(.31, top - .035, r.w + .012), .034, { m: M.PLANK, c: "#5b412b", ao: 1 }); stick(B, q(.302, top - .03), q(.302, .02), .006, ROPE.c); stick(B, q(.322, top - .03), b.side ? q(.31, .03) : q(.45, .10), .006, ROPE.c); });
+    }
+  };
 
   /* ---- cues: who has to be where, and when ---- */
   const cues = [], least = 2.3 / secs; let q = null; for (const t of [...down, ...up]) { const gone = t.in0 < 0, a = gone ? t.out0 : t.in0, b = gone ? t.out1 : t.in1, name = STAGES[t.stage], e = edgeAt(t.x, t.z, t.nx / 127, t.nz / 127), roof = ["roof", "ridge", "rafters", "chimney"].includes(name) && t.y > .3, k = e.k; if (q && q.gone === gone && (q.name === name && q.k === k && b - q.a < least * 2.6 || b - q.a < least)) { if (q.k !== k || q.name !== name) { q.b = Math.max(q.b, b); continue; } q.b = Math.max(q.b, b); q.n++; q.x += (t.x - q.x) / q.n; q.z += (t.z - q.z) / q.n; q.y += (t.y - q.y) / q.n; continue; } q = { k, a, b, n: 1, name, how:t.how, gone, e, x: t.x, z: t.z, y: t.y, roof }; cues.push(q); }
-  const LOAD = { footing: "carrystone", chimney: "carrystone", sill: "carryplank", frame: "carryplank", floor: "carryplank", rafters: "carryplank", roof: soft(box) ? "carrywheat" : "carrystone", ridge: soft(box) ? "carrywheat" : "carrystone", stakes: "carryplank", wattle: "carryplank", panels: "carrysack", joinery: "carryplank", dressing: "carrybasket", ground: null }, ACT = { ground: [5, "hoe"], footing: [29, "hammer"], sill: [32, "hammer"], frame: [32, "hammer"], floor: [32, "hammer"], rafters: [32, "hammer"], stakes: [32, "hammer"], wattle: [5, null], panels: [5, null], roof: [32, "hammer"], ridge: [32, "hammer"], chimney: [29, "hammer"], joinery: [32, "hammer"], dressing: [5, null] };
-  const deckAt = (e, t, y) => { let d = null; for (const b of decks) if (b.e.k === e.k && t >= b.a - 3 / secs && t <= b.b) for (const q of b.lifts) if (q.y <= y - .02 && t >= q.a) d = {...q,off:b.b}; return d; };
-  for (const c of cues) { const e = c.e, m = Math.max(.02, e.len / 2 - .1), u = clamp((c.x - e.x) * e.tx + (c.z - e.z) * e.tz, -m, m), v = Math.min(.34, e.len / 2 - .04), dk = c.y > .3 ? deckAt(e, c.a, c.y) : null, at = (o, w) => [e.x + e.a * o + e.tx * w, e.z + e.b * o + e.tz * w]; c.face = Math.atan2(-e.a, -e.b); c.load = c.how === "lay" ? "carrystone" : c.how === "cob" ? "carrysack" : LOAD[c.name]; [c.act, c.gear] = c.how==="lay" ? [29,"hammer"] : ACT[c.name]; if (dk) { c.off=dk.off; const [gx, gz] = at(.36, v), [tx, tz] = at(.13, v); c.foot = [gx, gz]; c.top = [tx, dk.y + .02, tz]; if (c.roof && c.y > dk.y + .3) { c.x += e.a * .05; c.z += e.b * .05; c.spot = [c.x + e.a * .10, c.y + .03, c.z + e.b * .10]; } else { const [x, z] = at(.12, u); c.spot = [x, dk.y + .02, z]; } } else { const [x, z] = at(.27, u); c.spot = [x, 0, z]; } }
-  return { mesh: G, T, V, phases, lifts, cues, cart, yard: [yard.x, yard.z], ox, oz, secs, wall, inside: within(wall), edges, box, unseen, stays: W ? W.parts.filter((t) => kept.has(t.sig)).length / W.parts.length : 0 };
+  const LOAD = { footing: "carrystone", chimney: "carrystone", sill: "carryplank", frame: "carryplank", floor: "carryplank", rafters: "carryplank", roof: soft(box) ? "carrywheat" : "carrystone", ridge: soft(box) ? "carrywheat" : "carrystone", stakes: "carryplank", wattle: "carryplank", panels: "carrysack", joinery: "carryplank", dressing: "carrybasket", ground: null }, ACT = { ground: [5, "hoe"], footing: [29, "hammer"], sill: [32, "hammer"], frame: [32, "hammer"], floor: [32, "hammer"], rafters: [32, "hammer"], stakes: [32, "hammer"], wattle: [58, null], panels: [58, null], roof: [32, "hammer"], ridge: [32, "hammer"], chimney: [29, "hammer"], joinery: [32, "hammer"], dressing: [5, null] };
+  const deckAt = (e, t, y) => { let d = null; for (const b of decks) if (b.e.k === e.k && t >= b.a - 3 / secs && t <= b.b) for (const q of b.lifts) if (q.y <= y - .02 && t >= q.a) d = {...q,off:b.b,bay:b}; return d; };
+  for (const c of cues) { const e = c.e, m = Math.max(.02, e.len / 2 - .1), u = clamp((c.x - e.x) * e.tx + (c.z - e.z) * e.tz, -m, m), v = Math.min(.34, e.len / 2 - .04), dk = c.y > .3 ? deckAt(e, c.a, c.y) : null, at = (o, w) => [e.x + e.a * o + e.tx * w, e.z + e.b * o + e.tz * w]; c.face = Math.atan2(-e.a, -e.b); c.load = c.how === "lay" ? "carrystone" : c.how === "cob" ? "carrysack" : LOAD[c.name]; [c.act, c.gear] = c.how==="lay" ? [29,"hammer"] : c.how==="cob" ? [58, null] : ACT[c.name]; if (dk) { c.off=dk.off; const [gx, gz] = at(.36, v), [tx, tz] = at(.13, v); c.foot = [gx, gz]; c.top = [tx, dk.y + .02, tz]; const B = dk.bay; if (B.side) { c.foot = at(.125, B.mid + B.side * .74); const p = at(.125, B.mid + B.side * .53); c.top = [p[0], dk.y + .02, p[1]]; }
+      /* what is too heavy for a ladder goes up on a rope, from a jib on the scaffold */ if (stage && dk.y > .3) { const g = goodAt(spanOf, c.a); if ((HEAVY.has(g) || dk.y > .6) && fits(c, g)) { const w = -Math.sign(v || 1) * Math.max(.02, e.len / 2 - .09), p = at(.31, w), f = B.side ? c.foot : at(.50, w), l = at(.13, w); c.hoist = { at: p, foot: [f[0], f[1]], from: [l[0], dk.y + .02, l[1]], y: dk.y }; (B.rope || (B.rope = new Map())).set(dk.y, { w, a: Math.min(B.rope.get(dk.y)?.a ?? 9, c.a) }); } } if (c.roof && c.y > dk.y + .3) { c.x += e.a * .05; c.z += e.b * .05; c.spot = [c.x + e.a * .10, c.y + .03, c.z + e.b * .10]; } else { const [x, z] = at(.12, u); c.spot = [x, dk.y + .02, z]; } } else { /* he stands where his hand is on the work: close to the wall, and only farther off when the scaffold is in his way */ const busy = decks.some((b) => b.e.k === e.k && !b.side && b.a < c.b && b.b > c.a); let [x, z] = at(busy || !stage ? .27 : .16, u); if (stage && onStacks(stage, x, z, .03)) [x, z] = at(.095, u); c.spot = [x, 0, z]; } }
+  if (stage) furnish();
+  return { mesh: G, T, V, phases, lifts, cues, cart, yard: [yard.x, yard.z], stage, span: ground, near: near2, ox, oz, secs, wall, inside: within(wall), edges, box, unseen, stays: W ? W.parts.filter((t) => kept.has(t.sig)).length / W.parts.length : 0 };
 }
 /* is a spot inside a wall */
 const within = ({ k, set }) => (x, z) => set.has(Math.floor(x * k) + "," + Math.floor(z * k));
@@ -220,82 +256,100 @@ export function around(a, b, inside) {
   const R = 4, x0 = Math.floor(Math.min(a[0], b[0])) - 5, z0 = Math.floor(Math.min(a[1], b[1])) - 5, w = (Math.ceil(Math.max(a[0], b[0])) + 5 - x0) * R, d = (Math.ceil(Math.max(a[1], b[1])) + 5 - z0) * R, id = (p) => clamp(Math.round((p[0] - x0) * R), 0, w - 1) + clamp(Math.round((p[1] - z0) * R), 0, d - 1) * w, pos = (k) => [x0 + (k % w) / R, z0 + Math.floor(k / w) / R]; const from = new Int32Array(w * d).fill(-2), Q = [id(a)], goal = id(b); from[Q[0]] = -1; for (let h = 0; h < Q.length; h++) { const k = Q[h]; if (k === goal) break; const x = k % w, z = Math.floor(k / w); for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { const X = x + i, Z = z + j, n = X + Z * w; if (X < 0 || Z < 0 || X >= w || Z >= d || from[n] !== -2) continue; const p = pos(n); if (n !== goal && (inside(p[0] + .06, p[1] + .06) || inside(p[0] - .06, p[1] - .06))) continue; from[n] = k; Q.push(n); } }
   if (from[goal] === -2) return [a, b]; const L = []; for (let k = goal; k >= 0; k = from[k]) L.push(pos(k)); L.reverse(); L[0] = a; L[L.length - 1] = b; const o = [a]; for (let i = 0; i < L.length - 1;) { let j = L.length - 1; while (j > i + 1 && hit(L[i], L[j])) j--; o.push(L[j]); i = j; } return o;
 }
-/* Fit each builder's journeys into the same clock used by the mesh. A
-   long job can afford a fetch. A short job needs a crew on the platform
-   handing off pieces. Never run a backlog of gestures after the work. */
-export function dayOf(job, j, n) {
-  const heap=[job.yard[0],0,job.yard[1]];
-  const start=[heap[0]+(j-(n-1)/2)*.17,0,heap[2]+.08];
-  const legs=P=>{
-    let len=0;
-    const L=P.map((p,i)=>{
-      if(i)len+=hyp(p[0]-P[i-1][0],p[1]-P[i-1][1],p[2]-P[i-1][2]);
-      return len;
-    });
-    return {P,L,len};
+/* The day of a whole crew: every trip from the stack to the wall and back, fitted into the same clock that sets the parts. Whoever is free first takes the next
+   piece of wall he can still be in time for. He goes to the stack the work is drawing on, takes a piece, carries it to the wall or to the ladder, hands it up or
+   hauls it up when it is too heavy to climb with, sets it, and works on it until it is fast. What no wall is ready for he prepares at the bench. When there is
+   no time for all that he goes straight to the next place, and after two of those to the bench if he can. Nobody is given work after the clock has passed it.
+   L: [{ kind, t0, t1, c, ... }] kind: walk, take, hew, set, lift (up to the platform), pull (on the rope), prep, work */
+export function dayOf(job, j, n) { let D = DAYS.get(job); if (!D) DAYS.set(job, D = new Map()); if (!D.has(n)) D.set(n, crewDays(job, n)); const d = D.get(n)[j]; return { L: d.L, start: d.start }; }
+const DAYS = new WeakMap();
+function crewDays(job, n) {
+  const st = job.stage, sec = job.secs, speed = 1.10, ways = waysOf(job);
+  const heap = [job.yard[0], 0, job.yard[1]], V3 = (p) => [p[0], 0, p[1]];
+  const startOf = (j) => st ? V3([st.yard.x + st.yard.b * (j - (n - 1) / 2) * .19 + st.yard.a * .66, st.yard.z - st.yard.a * (j - (n - 1) / 2) * .19 + st.yard.b * .66]) : [heap[0] + (j - (n - 1) / 2) * .17, 0, heap[2] + .08];
+  const legs = (P) => { let len = 0; const L = P.map((p, i) => { if (i) len += hyp(p[0] - P[i - 1][0], p[1] - P[i - 1][1], p[2] - P[i - 1][2]); return len; }); return { P, L, len }; };
+  /* along the ground. home: b is the place that many ways lead to */
+  const flat = (a, b, home) => ways.go([a[0], a[2]], [b[0], b[2]], home).slice(1).map(V3);
+  const climb = (c) => c.top ? [V3(c.foot), c.top, c.spot] : [c.spot];
+  const walk = (P, load) => ({ kind: "walk", w: legs(P), load: load || null });
+  const long = (S) => S.reduce((q, s) => { s.w ? q.len += s.w.len : q.dur += s.dur; return q; }, { len: 0, dur: 0 });
+  /* from where he is: back down first if he is up */
+  const off = (last) => climb(last).reverse(), end = (S) => { const P = S[S.length - 1]; return P; };
+  const direct = (last, c) => { const A = off(last), B = climb(c); return [walk([...A, ...flat(end(A), B[0]), ...B.slice(1)])]; };
+  /* with something in his arms from p to c, and up if it is up there */
+  const bring = (p, c, load, heavy) => {
+    const S = [], set = { kind: "set", dur: .5, load, p: c.spot, face: c.face, last: 1 }, F = (q) => [p, ...flat(p, V3(q), true)]; if (!c.top) return [walk([p, ...flat(p, c.spot, true)], load), set];
+    if (c.hoist) { const h = c.hoist; S.push(walk(F(h.foot), load), { kind: "set", dur: .42, load, p: V3(h.foot), face: c.face }, { kind: "pull", dur: .4 + h.y / .32, p: V3(h.foot), face: c.face, air: [h.at[0], h.at[1], .03, h.y + .09] }, { ...walk([V3(h.foot), ...flat(V3(h.foot), V3(c.foot)), c.top, h.from]), air: [h.at[0], h.at[1], h.y + .09, h.y + .09] }, { kind: "take", dur: .38, load, p: h.from, face: c.face }, walk([h.from, c.spot], load), set); return S; }
+    if (heavy) { const up = [c.top[0], c.top[1] + .012, c.top[2]]; S.push(walk(F(c.foot), load), { kind: "lift", dur: .6, p: V3(c.foot), face: Math.atan2(c.top[0] - c.foot[0], c.top[2] - c.foot[1]), pass: [c.foot[0], c.foot[1], .19, up[0], up[2], up[1]] }, { ...walk([V3(c.foot), c.top]), air: [up[0], up[2], up[1], up[1]], lies: 1 }, { kind: "take", dur: .34, load, p: c.top, face: c.face }, walk([c.top, c.spot], load), set); return S; }
+    S.push(walk([...F(c.foot), c.top, c.spot], load), set); return S;
   };
-  const flat=(a,b)=>around([a[0],a[2]],[b[0],b[2]],job.inside).slice(1).map(p=>[p[0],0,p[1]]);
-  const climb=c=>c.top?[[c.foot[0],0,c.foot[1]],c.top,c.spot]:[c.spot];
-  const journey=(from,to,fetch=false)=>{
-    const A=from?climb(from).reverse():[start], B=climb(to);
-    const g=A[A.length-1];
-    return fetch ? [legs([...A,...flat(g,heap)]),legs([heap,...flat(heap,B[0]),...B.slice(1)])]
-      : [legs([...A,...flat(g,B[0]),...B.slice(1)])];
+  /* the whole of it for one cue, at the moment he would set out */
+  const trip = (last, c, t) => {
+    if (c.gone || !c.load) return null; const A = off(last), g0 = end(A), to = (q) => [...A, ...flat(g0, V3(q.at))];
+    if (!st) { const load = c.load === "carrylog" ? "carrybeam" : c.load; return [walk([...A, ...flat(g0, heap)]), { kind: "take", dur: .5, load, p: heap, face: job.face ?? null }, ...bring(heap, c, load, false)]; }
+    if (wet(c)) { if (!st.prep) return null; const q = st.prep.mix; return [walk(to(q)), { kind: "prep", dur: .9, what: "mix", p: V3(q.at), face: q.face }, { kind: "take", dur: .4, load: "pailg", p: V3(q.at), face: q.face }, ...bring(V3(q.at), c, "pailg", false)]; }
+    let g = goodOf(st, t / sec); const far = st.goods[g]; if (!far) return null; g = goodOf(st, (t + hyp(g0[0] - far.at[0], g0[2] - far.at[1]) / speed) / sec); const q = st.goods[g], load = armful(g), fit = fits(c, g), what = benchOf(g); if (!fit && (!what || !st.prep)) return null;
+    const S = [walk(to(q))]; if (g === "logs" && fit) S.push({ kind: "hew", dur: 1.05, p: V3(q.at), face: q.face, g }); S.push({ kind: "take", dur: .5, load, p: V3(q.at), face: q.face, g });
+    if (fit) return S.concat(bring(V3(q.at), c, load, HEAVY.has(g)).map((s) => ({ ...s, g })));
+    const b = st.prep[what], B = climb(c); S.push({ ...walk([V3(q.at), ...flat(V3(q.at), V3(b.at), true)], load), g }, { kind: "set", dur: .45, load, p: V3(b.at), face: b.face, g }, { kind: "prep", dur: 1.1, what, p: V3(b.at), face: b.face, g, stretch: 1 }, walk([V3(b.at), ...flat(V3(b.at), B[0]), ...B.slice(1)])); return S;
   };
-  // The two falls are worked from under opposite ends of the crosshead.
-  const pulls=j<2?(job.lifts||[]).map(l=>{
-    const a=Math.sin(l.turn),b=Math.cos(l.turn),u=(j?1:-1)*(l.span??Math.min(.47,l.len*.39));
-    return {a:l.a,b:l.b,act:30,face:l.turn+PI,name:"tackle",
-      spot:[l.x+a*.390+b*u,0,l.z+b*.390-a*u]};
-  }):[];
-  const mine=job.cues.filter((_,i)=>i%n===j);
-  const out=[], speed=1.10, sec=job.secs;
-  let last=null,t=0;
-  for(const c of [...mine,...pulls].sort((a,b)=>a.a-b.a || b.act-a.act)){
-    const pulling=c.act===30;
-    const a=c.a*sec;
-    let b=c.b*sec;
-    if(!pulling){
-      if(pulls.some(l=>l.a<=c.a&&c.a<l.b))continue;
-      const next=pulls.find(l=>l.a>c.a);
-      if(next && (next.a-c.b)*sec<12)
-        b=Math.min(b,next.a*sec-journey(c,next)[0].len/speed-.06);
+  /* the same as far as the bench, when no wall can use it yet */
+  const toBench = (last, t) => {
+    if (!st || !st.prep) return null; const A = off(last), g0 = end(A); let g = goodOf(st, t / sec); if (!g) return null; g = goodOf(st, (t + hyp(g0[0] - st.goods[g].at[0], g0[2] - st.goods[g].at[1]) / speed) / sec); const q = st.goods[g], what = benchOf(g), load = armful(g), at = V3(q.at); if (!what) return null; const b = st.prep[what];
+    return [walk([...A, ...flat(g0, at)]), { kind: "take", dur: .5, load, p: at, face: q.face, g }, { ...walk([at, ...flat(at, V3(b.at), true)], load), g }, { kind: "set", dur: .45, load, p: V3(b.at), face: b.face, g }, { kind: "prep", dur: .9, what, p: V3(b.at), face: b.face, g, stretch: 1 }];
+  };
+  const span = (S) => { const q = long(S); return q.dur + q.len / speed; };
+  /* lays the steps out from t0. The one that can be drawn out takes up what time is left before a; nothing is set before its bed is ready */
+  const emit = (out, S, c, t0, a, b) => { let q = t0; const spare = Math.max(0, Math.min(2.6, a - t0 - span(S))); for (const s of S) { let d = s.w ? s.w.len / speed : s.dur; if (s.stretch) d += spare; if (s.last) d = Math.max(q, Math.min(a - .08, b - .8)) - q + s.dur; if (d > .00001) out.push({ ...s, c, t0: q, t1: q + d }); q += d; } return q; };
+  /* the two falls of a tackle are worked from under opposite ends of its crosshead, by the first two of them */
+  const pulls = (j) => j < 2 ? (job.lifts || []).map((l) => { const a = Math.sin(l.turn), b = Math.cos(l.turn), u = (j ? 1 : -1) * (l.span ?? Math.min(.47, l.len * .39)); return { a: l.a, b: l.b, act: 30, face: l.turn + PI, name: "tackle", spot: [l.x + a * .390 + b * u, 0, l.z + b * .390 - a * u] }; }).sort((p, q) => p.a - q.a) : [];
+  const men = Array.from({ length: n }, (_, j) => { const start = startOf(j); return { j, t: 0, last: { spot: start }, start, L: [], dry: 0, pulls: pulls(j) }; }), cues = job.cues, had = new Uint8Array(cues.length), wide = job.span ? Math.max(job.span[2] - job.span[0], job.span[3] - job.span[1]) : 3, ahead = 8 + wide, most = 8 + Math.round(wide * .6); let head = 0;
+  /* until when he can stay at c: until it is done, until the platform is struck, until he has to be at the rope */
+  const until = (m, c) => { let b = c.b * sec; if (c.top) b = Math.min(b, c.off * sec - legs(climb(c)).len / speed); const p = m.pulls[0]; return p ? Math.min(b, p.a * sec - span(direct(c, p)) - .06) : b; };
+  for (let turns = 0; turns < cues.length * 6 + 400; turns++) {
+    const m = men.reduce((a, b) => b.t < a.t ? b : a); if (m.t >= sec - .3) break; while (head < cues.length && (had[head] || cues[head].b * sec < m.t + .3)) head++;
+    let best = null, near = null; for (let i = head, seen = 0; i < cues.length && seen < most; i++) {
+      if (had[i]) continue; const c = cues[i], a = c.a * sec, b = until(m, c), hold = Math.min(.42, (c.b - c.a) * sec * .52); if (c.a * sec > m.t + ahead) break; seen++; if (b - Math.max(m.t, a) < hold) continue;
+      let S = trip(m.last, c, m.t); if (S) { const t0 = a - span(S); if (t0 > m.t + .3) S = trip(m.last, c, t0) || S; if (m.t + span(S) <= b - Math.min(hold, .3)) { best = { i, c, S, a, b, full: 1 }; break; } }
+      if (!near) { S = direct(m.last, c); if (m.t + span(S) <= b - hold) { near = { i, c, S, a, b }; if (!c.load || c.gone) break; } }
     }
-    // A platform can be struck before the building is complete. Reserve
-    // a real way down, even when this is the last task for this builder.
-    const exit=c.top?legs(climb(c).reverse()):null;
-    if(exit)b=Math.min(b,c.off*sec-exit.len/speed);
-    const hold=pulling ? .08 : Math.min(.42,(c.b-c.a)*sec*.52);
-    if(b-Math.max(t,a)<hold)continue;
-    let route=journey(last,c),distance=route[0].len;
-    if(t+distance/speed>b-hold)continue;
-    if(c.load&&!c.gone&&!pulling&&!c.top&&(!last?.top||a-t>2)){
-      const via=journey(last,c,true),d=via[0].len+via[1].len;
-      if(t+d/speed<=b-hold&&d<=distance+Math.max(1.5,(a-t)*.82)){
-        route=via;distance=d;
-      }
+    /* a part that goes up now is not left alone for the sake of one much later */
+    if (near && (!best || m.dry < 1 && near.a < m.t + 1.5 && best.i > near.i + 1)) best = near;
+    const p = m.pulls[0], rope = p ? p.a * sec : 1e9;
+    /* a good while until then: a piece is prepared meanwhile */
+    const free = Math.min(best ? best.a - span(best.S) : m.t + 6, p ? rope - 1.2 : 1e9) - m.t; if (free > 2.2 || !best || !best.full && m.dry > 1) { const S = toBench(m.last, m.t); if (S && m.t + span(S) + (p ? span(direct({ spot: S[S.length - 1].p }, p)) + .06 : 0) < Math.min(rope, sec * .985) && (!best || !best.full && m.dry > 1 || free > span(S) * .55)) { const q = emit(m.L, S, { spot: S[S.length - 1].p, b: 1, face: S[S.length - 1].face }, m.t, m.t + span(S) + (best ? 0 : 1.1), 1e9); m.t = q; m.last = { spot: S[S.length - 1].p }; m.dry = 0; continue; } }
+    if (!best) {
+      if (p && (rope - m.t < 7 || p.a * sec - span(direct(m.last, p)) < m.t + 1)) { m.pulls.shift(); const S = direct(m.last, p), t0 = Math.max(m.t, rope - span(S)); if (t0 + span(S) > p.b * sec - .08) continue; const q = emit(m.L, S, p, t0, rope, 1e9); m.L.push({ kind: "work", t0: q, t1: p.b * sec, c: p }); m.t = p.b * sec; m.last = p; m.dry = 0; continue; }
+      m.t += .5; continue;
     }
-    const pace=clamp(distance/Math.max(.01,a-t),.64,speed);
-    t=Math.max(t,a-distance/pace);
-    for(let i=0;i<route.length;i++){
-      const w=route[i],duration=w.len/pace;
-      if(duration>.00001)out.push({kind:"walk",t0:t,t1:t+duration,w,load:i?c.load:null});
-      t+=duration;
-    }
-    out.push({kind:"work",t0:t,t1:b,c});
-    t=b;last=c;
-    if(exit){
-      const ground=exit.P.at(-1);
-      out.push({kind:"walk",t0:t,t1:t+exit.len/speed,w:exit});
-      t+=exit.len/speed;
-      last={spot:ground};
-    }
+    const { i, c, S, a, b, full } = best; had[i] = 1; m.dry = full ? 0 : m.dry + 1; const t = emit(m.L, S, c, Math.max(m.t, a - span(S)), a, b); m.L.push({ kind: "work", t0: t, t1: b, c }); m.t = b; m.last = c;
+    /* what comes off the old house is carried to the heap */
+    if (c.gone && c.load) { const A = climb(c).reverse(), w = walk([...A, ...flat(end(A), heap, true)], c.load === "carrylog" ? "carrybeam" : c.load), need = .85 + w.w.len / speed; if ((!c.top || m.t + .4 + w.w.len / speed < c.off * sec) && m.t + need < Math.min(sec * .985, rope - 3)) { m.t = emit(m.L, [{ kind: "take", dur: .4, load: w.load, p: c.spot, face: c.face }, w, { kind: "set", dur: .45, load: w.load, p: heap, face: null }], c, m.t, 0, 1e9); m.last = { spot: heap }; continue; } }
+    /* a platform can be struck before the building is complete: he is down in time, even when this is the last thing he does */
+    if (c.top) { const e = legs(climb(c).reverse()); m.L.push({ kind: "walk", t0: m.t, t1: m.t + e.len / speed, w: e, c }); m.t += e.len / speed; m.last = { spot: e.P[e.P.length - 1] }; }
   }
-  return {L:out,start};
+  return men;
 }
-/* where he is at a moment */
+const goodOf = (st, p) => { let last = ""; for (const g in st.goods) { last = g; if (p < st.goods[g].span[1] - 1e-9) return g; } return last; };
+/* what is seen of the piece that is not in his hands: on the rope, on the edge of the platform, on the bench */
+const piece = (s, f) => s.pass ? { g: s.g, at: [s.pass[0] + (s.pass[3] - s.pass[0]) * f * f, s.pass[2] + (s.pass[5] - s.pass[2]) * f + .05 * Math.sin(f * PI), s.pass[1] + (s.pass[4] - s.pass[1]) * f * f], a: s.c.face } : s.air ? { g: s.g, at: [s.air[0], s.air[2] + (s.air[3] - s.air[2]) * f, s.air[1]], a: s.c.face, hung: !s.lies } : null;
+/* where he is at a moment, what he does there and what he has in his hands. ph: how far through it he is, when it is done once and not over and over */
 export function whereIs(day, t) {
-  const L = day.L; let k = L.length - 1; while (k > 0 && L[k].t0 > t) k--; const s = L[k]; if (!s || t < L[0].t0) return { p: day.start, a: null, act: 0, gear: null }; if (s.kind === "work") { const c = s.c; if (t > s.t1) return { p: c.spot, a: c.face, act: 0, gear: null, up: !!c.top }; return { p: c.spot, a: c.face, act: c.act, elapsed:t-s.t0, gear: c.gear ? [c.gear] : null, up: !!c.top }; }
-  const q = clamp((t - s.t0) / Math.max(.01, s.t1 - s.t0), 0, 1) * s.w.len, { P, L: D } = s.w; let i = 1; while (i < P.length - 1 && D[i] < q) i++; const a = P[i - 1], b = P[i] || a, l = (D[i] || 0) - D[i - 1] || 1, f = clamp((q - D[i - 1]) / l, 0, 1), dx = (b[0] - a[0]), dz = (b[2] - a[2]), steep = Math.abs(b[1] - a[1]) > hyp(dx, dz); return { p: [a[0] + dx * f, a[1] + (b[1] - a[1]) * f, a[2] + dz * f], a: hyp(dx, dz) > .001 ? Math.atan2(dx, dz) + (steep && b[1] < a[1] ? PI : 0) : null, act: t > s.t1 ? 0 : steep ? 31 : s.load ? 6 : 1, walked: q, climb: steep && t<=s.t1, gear: s.load && !steep && t<=s.t1 ? [s.load] : null };
+  const L = day.L; let k = L.length - 1; while (k > 0 && L[k].t0 > t) k--; const s = L[k]; if (!s || t < s.t0) return { p: day.start, a: null, act: 59, ph: t, gear: null, idle: 1 };
+  const c = s.c, over = t > s.t1;
+  if (s.kind === "work") return over ? { p: c.spot, a: c.face, act: 59, ph: t - s.t1, gear: null, up: !!c.top, c, idle: 1 } : { p: c.spot, a: c.face, act: c.act, elapsed: t - s.t0, gear: c.gear ? [c.gear] : null, up: !!c.top, c };
+  if (s.kind !== "walk") {
+    const o = { p: s.p, a: s.face ?? null, c, up: s.p[1] > .02, g: s.g, kind: s.kind }, f = clamp((t - s.t0) / Math.max(.01, s.t1 - s.t0), 0, 1), left = s.t1 - t; if (over) return { ...o, act: 59, ph: t - s.t1, gear: null, idle: 1 };
+    if (s.kind === "take") return { ...o, act: 55, ph: f, gear: f > .46 ? [s.load] : null };
+    /* he may have to wait with it in his arms until the bed is ready */
+    if (s.kind === "set") { const d = Math.min(.5, s.t1 - s.t0), q = 1 - left / d; return q < 0 ? { ...o, act: 6, ph: 0, gear: [s.load] } : { ...o, act: 57, ph: q, gear: q < .54 ? [s.load] : null }; }
+    if (s.kind === "lift") return { ...o, act: 57, ph: 1 + f, gear: null, piece: piece(s, f) };
+    if (s.kind === "pull") return { ...o, act: 30, elapsed: t - s.t0, gear: null, piece: piece(s, f * f * (3 - 2 * f)) };
+    if (s.kind === "hew") return { ...o, act: 3, elapsed: t - s.t0, gear: ["axe"] };
+    return { ...o, act: s.what === "bank" ? 29 : 5, elapsed: t - s.t0, gear: [s.what === "bank" ? "hammer" : s.what === "saw" ? "sawg" : "hoe"], bench: s.what === "mix" ? null : s.g };
+  }
+  const q = clamp((t - s.t0) / Math.max(.01, s.t1 - s.t0), 0, 1) * s.w.len, { P, L: D } = s.w; let i = 1; while (i < P.length - 1 && D[i] < q) i++; const a = P[i - 1], b = P[i] || a, l = (D[i] || 0) - D[i - 1] || 1, f = clamp((q - D[i - 1]) / l, 0, 1), dx = b[0] - a[0], dz = b[2] - a[2], steep = Math.abs(b[1] - a[1]) > hyp(dx, dz);
+  /* he looks along the wall he climbs, not where he came from */
+  return { p: [a[0] + dx * f, a[1] + (b[1] - a[1]) * f, a[2] + dz * f], a: hyp(dx, dz) > .001 ? Math.atan2(dx, dz) + (steep && b[1] < a[1] ? PI : 0) : null, act: over ? 0 : steep ? s.load ? 56 : 31 : s.load ? 6 : 1, walked: q, climb: steep && !over, gear: s.load && !over ? [s.load] : null, piece: over ? null : piece(s, f), c, g: s.g };
 }
 void ease; void sizeOf;
