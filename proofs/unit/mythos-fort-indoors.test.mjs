@@ -8,7 +8,7 @@ import { TYPES, footFor } from "../../pillars/mythos/fort/js/pieces.js";
 import { SIZED } from "../../pillars/mythos/fort/js/plan.js";
 import { insideOf, HEAD } from "../../pillars/mythos/fort/js/inside.js";
 import { OBJ_FRAG, LIGHT } from "../../pillars/mythos/fort/js/glsl.js";
-import { indoors, survey, hear, Floor, Cover, strips, rest, along, spot, sideOf, inShader, OUT, Ground, CELL } from "../../pillars/mythos/fort/js/indoors.js";
+import { indoors, survey, hear, Floor, Cover, strips, rest, along, spot, sideOf, inShader, OUT, Ground, CELL, turned } from "../../pillars/mythos/fort/js/indoors.js";
 
 const keyOf = (t, l) => (SIZED.has(t) ? `home_${SIZED.get(t)}_0_0.0_${t}:${l}` : (footFor(t, 0) ? "big_" : "") + t + ":" + l);
 /* every floor of every building at three levels; what inside.js itself can't draw is that file's own matter (mythos-fort-look-inside) */
@@ -84,6 +84,19 @@ test("a wall and a table stop him, and he never gets stuck: from wherever he is 
 
 test("the floor under him goes up to the door without a jump", () => {
   for (const { key, q, G } of GROUND) for (const o of G.outs) { let was = null; for (let u = o.end; u > -.10; u -= CELL * .5) { const h = G.height(o.d.x + o.d.nx * u, o.d.z + o.d.nz * u); if (was !== null) assert.ok(Math.abs(h - was) < .10, `${key}: ${was.toFixed(3)} to ${h.toFixed(3)} at ${u.toFixed(2)}`); was = h; } assert.ok(Math.abs(was - q.y) < .002, `${key}: ${was} and the floor is ${q.y}`); }
+});
+
+test("no room is without a flame of its own at night, and each hangs or stands inside the room", () => {
+  for (const { key, f, q } of ALL) {
+    for (const { q: p, k } of q.mesh.lamps) assert.ok(k > 0 && p.every(Number.isFinite) && q.rooms.some((r) => p[0] > r.x0 - .05 && p[0] < r.x1 + .05 && p[2] > r.z0 - .05 && p[2] < r.z1 + .05), `${key} floor ${f}: a flame outside the house`);
+    for (const r of q.rooms) if (!r.round) assert.ok(q.mesh.lamps.some(({ q: p }) => p[0] > r.x0 && p[0] < r.x1 && p[2] > r.z0 && p[2] < r.z1), `${key} floor ${f}: a room in the dark`);
+  }
+});
+
+test("a jug is rounder than it was drawn, no wider, and as high; and a floor stays light enough for a phone", () => {
+  const jug = [[.009, .114], [.013, .124], [.010, .142], [.012, .146]], t = turned(jug); assert.ok(t.length > jug.length * 2); assert.deepEqual(t[0], jug[0]); assert.deepEqual(t[t.length - 1], jug[3]);
+  for (let i = 1; i < t.length; i++) assert.ok(t[i][1] >= t[i - 1][1] - 1e-6 && t[i][0] > .008 && t[i][0] < .0145, String(t[i])); const lid = turned([[.036, 0], [.044, .035], [.044, .07], [.036, .1], [0, .1]]); assert.equal(Math.max(...lid.map((q) => q[1])), .1);
+  for (const { key, f, q } of ALL) { const n = q.mesh.idx.length / 3; assert.ok(n < 60000, `${key} floor ${f}: ${n} triangles`); assert.ok(q.mesh.p.every(Number.isFinite), key); }
 });
 
 test("the light under a roof finds its places in the game's shader", () => {

@@ -60,16 +60,71 @@ export function survey(key, model) {
   return { doors, windows };
 }
 
+/* ---------- made to be seen from close by ---------- */
+/* inside.js draws its things small, to be looked at from over the roof. Whoever stands beside them sees more, so the same calls are answered
+   here with more: a wall of a hearth is laid stone by stone, a jug is turned on a wheel, and on a plate there is something to eat */
+const h1 = (n) => { const x = Math.sin(n * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
+/* kinds of plain color with a skin of its own (see inShader): hewn stone, glazed clay, bread */ const HEWN = 1, CLAY = 2, CRUST = 3;
+/* a box of masonry: every stone by itself, with a hollow joint round it, the courses of unequal height, black with soot round a mouth of fire. soot: how high the blackest place is; 0: none */
+export function stones(B, x, y, z, w, h, d, c, soot = 0) {
+  const skin = .0035; B.plain++; B.box(x, y, z, w - skin * 2, h, d - skin * 2, { m: 0, win: HEWN, c: tone(c, .42), ao: .8 }); B.plain--;
+  const seed = x * 31 + z * 17 + w * 7; let v = y, row = 0;
+  while (v < y + h - .004) {
+    let t = .020 + .013 * h1(seed + row * 3.1); if (y + h - v - t < .014) t = y + h - v; const shift = h1(seed + row * 5.7);
+    for (let s = 0; s < 4; s++) {
+      const L = s & 1 ? d : w, D = (s & 1 ? w : d) / 2; if (L < .02) continue; let u = -L / 2, k = 0;
+      while (u < L / 2 - .003) {
+        let q = k ? .026 + .030 * h1(seed + row * 7.3 + k * 1.9 + s * 11) : .016 + .030 * shift; if (L / 2 - u - q < .016) q = L / 2 - u; const g = .0016, b = Math.min(.0042, t * .2), u0 = u + (k ? g : 0), u1 = u + q - (u + q < L / 2 - .001 ? g : 0), a0 = v + g, a1 = v + t - g, id = seed + row * 19 + k * 3 + s * 41, out = skin * (.35 + .65 * h1(id + .5));
+        const at = (p, a, o) => (s === 0 ? [x + p, a, z + D - skin + o] : s === 1 ? [x + D - skin + o, a, z - p] : s === 2 ? [x - p, a, z - D + skin - o] : [x - D + skin - o, a, z + p]), m = (a0 + a1) / 2, P = at((u0 + u1) / 2, m, 0);
+        /* the smoke has gone over it: most just over the flames, on what looks at them */ let k0 = .80 + .36 * h1(id); if (soot) { const e = hyp(P[0] * .9, (P[1] - soot) * (P[1] > soot ? .55 : 1.2), Math.max(0, P[2] - .03) * 1.6); k0 *= 1 - .86 * clamp((s === 2 || Math.abs(P[0]) < .001 ? .150 : .128) / (e + .02) - .72, 0, 1); }
+        const warm = h1(id + 7) - .5, C = tone(c, k0).map((n, i) => clamp(Math.round(n * (1 + warm * [.10, .02, -.12][i])), 0, 255)), o = { m: 0, win: HEWN, c: C, ao: .95 }, E = { ...o, c: tone(C, .80), ao: .85 }, A = [at(u0, a0, 0), at(u1, a0, 0), at(u1, a1, 0), at(u0, a1, 0)], j = (n) => b * (.6 + .8 * h1(id + n)), F = [at(u0 + j(1), a0 + j(2), out), at(u1 - j(3), a0 + j(4), out), at(u1 - j(5), a1 - j(6), out), at(u0 + j(7), a1 - j(8), out)];
+        B.poly(F, o); for (let i = 0; i < 4; i++) B.poly([A[i], A[(i + 1) % 4], F[(i + 1) % 4], F[i]], i === 2 ? o : E); u += q; k++;
+      }
+    }
+    v += t; row++;
+  }
+  return B;
+}
+/* the same outline with its bends rounded where a potter's hand would round them, and its edges left sharp */
+export function turned(prof) {
+  const n = prof.length, D = prof.slice(1).map((q, i) => { const x = q[0] - prof[i][0], y = q[1] - prof[i][1], l = hyp(x, y) || 1; return [x / l, y / l, l]; }), out = [prof[0]];
+  const bend = (i) => i > 0 && i < n - 1 && D[i - 1][0] * D[i][0] + D[i - 1][1] * D[i][1] > .45, tan = (i, side) => { if (!bend(i)) return D[side]; const x = D[i - 1][0] + D[i][0], y = D[i - 1][1] + D[i][1], l = hyp(x, y) || 1; return [x / l, y / l]; };
+  for (let i = 0; i < n - 1; i++) { const a = prof[i], b = prof[i + 1], L = D[i][2], t0 = tan(i, i), t1 = tan(i + 1, i), k = bend(i) || bend(i + 1) ? 3 : 1; for (let j = 1; j <= k; j++) { const t = j / k, u = t * t, v = u * t, f = [2 * v - 3 * u + 1, v - 2 * u + t, -2 * v + 3 * u, v - u]; out.push(j === k ? b : [Math.max(0, f[0] * a[0] + f[1] * L * t0[0] + f[2] * b[0] + f[3] * L * t1[0]), f[0] * a[1] + f[1] * L * t0[1] + f[2] * b[1] + f[3] * L * t1[1]]); } }
+  return out;
+}
+/* what is on the plate: a loaf with its cuts, cheese, two apples, a leg of fowl, or stew. r: how much room there is */
+function food(B, x, y, z, r, id) {
+  const a = id * 40, co = Math.cos(a), si = Math.sin(a), at = (u, v) => [x + u * co - v * si, z + u * si + v * co], ball = (u, v, h, R, o) => { const [X, Z] = at(u, v); B.blob(X, y + h, Z, R, { m: 0, win: CRUST, bump: .05, seed: id * 9 + u, ...o }); }, k = Math.floor(id * 5);
+  if (k === 0) { ball(0, 0, r * .10, r * .86, { sq: .78, half: 1, c: "#b0742f" }); for (const u of [-.3, 0, .3]) { const [p, q] = [at(u * r, -r * .42), at(u * r, r * .42)]; B.bar([p[0], y + r * .74 - Math.abs(u) * r * .18, p[1]], [q[0], y + r * .74 - Math.abs(u) * r * .18, q[1]], .0018, { m: 0, win: CRUST, c: "#e6c384" }); } }
+  else if (k === 1) { const P = [at(-r * .8, -r * .45), at(r * .8, 0), at(-r * .8, r * .45)], h = r * .62; B.poly([2, 1, 0].map((i) => [P[i][0], y + h, P[i][1]]), { m: 0, win: CRUST, c: "#e8c25a", ao: 1 }); for (let i = 0; i < 3; i++) { const [p, q] = [P[i], P[(i + 1) % 3]]; B.poly([[q[0], y, q[1]], [p[0], y, p[1]], [p[0], y + h, p[1]], [q[0], y + h, q[1]]], { m: 0, win: CRUST, c: i === 2 ? "#c98f3a" : "#efd078", ao: [.7, .7, 1, 1] }); } ball(-r * .1, r * .72, r * .22, r * .26, { c: "#b0742f" }); }
+  else if (k === 2) { ball(-r * .34, 0, r * .42, r * .44, { c: "#a8332a", sq: .92 }); ball(r * .42, r * .18, r * .38, r * .40, { c: "#b9a03a", sq: .92 }); for (const [u, v] of [[-.34, 0], [.42, .18]]) { const [X, Z] = at(u * r, v * r); B.bar([X, y + r * .76, Z], [X + .001, y + r * 1.02, Z], .0013, { m: 0, c: "#4a3423" }); } }
+  else if (k === 3) { ball(-r * .22, 0, r * .36, r * .56, { c: "#9a5a26", sq: .72 }); ball(r * .24, 0, r * .30, r * .30, { c: "#a86a30", sq: .8 }); const [p, q] = [at(r * .2, 0), at(r * .98, 0)]; B.bar([p[0], y + r * .30, p[1]], [q[0], y + r * .36, q[1]], .0032, { m: 0, c: "#e9dfc6" }); ball(-r * .1, r * .66, r * .10, r * .22, { c: "#7a9a48" }); }
+  else { B.disc(x, y + r * .10, z, r * .98, 16, { m: 0, win: CRUST, c: "#8a5426" }); for (const [u, v, c] of [[-.4, .2, "#c9772e"], [.3, .4, "#d9b878"], [.1, -.4, "#c9772e"], [.5, -.2, "#7a4322"]]) ball(u * r, v * r, r * .10, r * .20, { c, sq: .6 }); }
+}
+/* a fire that burns: logs across one another with the glow between them, and flames that end in points */
+function blaze(B, x, y, z, seed) {
+  B.plain++; for (let i = 0; i < 9; i++) { const a = h1(seed + i) * PI * 2, q = .010 + .032 * h1(seed + i * 2.3); B.blob(x + Math.cos(a) * q, y + .002, z + Math.sin(a) * q * .7, .006 + .005 * h1(seed + i * 5), { m: M.GLOW, c: ["#c8401a", "#e8641e", "#8a2a14"][i % 3], sq: .6, half: 1, seed: i, tiny: 1 }); }
+  for (const [u, v, r, h, c, lean] of [[-0.034, 0.002, 0.006, 0.03, "#ff7a10", -0.004], [-0.022, -0.004, 0.0075, 0.052, "#ff8412", -0.005], [-0.01, 0.004, 0.008, 0.066, "#ff8c16", -0.002], [0.003, -0.006, 0.009, 0.086, "#ff9018", 0.002], [0.014, 0.003, 0.008, 0.07, "#ff8612", 0.003], [0.025, -0.003, 0.007, 0.046, "#ff7e10", 0.005], [0.036, 0.002, 0.0055, 0.028, "#ff760e", 0.004], [-0.016, 0.008, 0.0045, 0.036, "#ffc23c", -0.002], [-0.002, 0.007, 0.0052, 0.048, "#ffd052", 0.001], [0.01, 0.009, 0.0045, 0.038, "#ffc642", 0.002], [0.021, 0.006, 0.0036, 0.024, "#ffba34", 0.002]]) {
+    const n = 8, K = [[.55, 0], [1, .18], [.80, .42], [.40, .72], [0, 1]]; for (let k = 0; k < 4; k++) for (let i = 0; i < n; i++) { const P = (k, i) => { const [q, t] = K[k], a = PI * 2 * i / n + t * 1.2; return [x + u + lean * t * t * 3 + Math.sin(a) * q * r, y + .006 + t * h, z + v + Math.cos(a) * q * r]; }, L = [P(k, i), P(k, i + 1), P(k + 1, i + 1), P(k + 1, i)]; if (k === 3) L.pop(); B.poly(L, { m: M.GLOW, c, ao: 1 }); }
+  }
+  B.plain--;
+}
+
 /* A mesh that keeps the furniture and only writes down the slabs and the low walls. inside.js draws both straight on the floor and
    everything else set down somewhere (Mesh.at), and nothing else there is as high as HEAD or as thin as a slab */
 class Listener extends Mesh {
-  constructor(y) { super(0); this.y = y; this.deep = 0; this.rooms = undefined; this.plan = []; this.pieces = []; }
+  constructor(y) { super(0); this.y = y; this.deep = 0; this.rooms = undefined; this.plan = []; this.pieces = []; this.fires = []; this.tops = []; this.wicks = []; this.plain = 0; }
   /* every piece of furniture is remembered by itself, so that one that would block a doorway can be left out */
   at(...a) {
-    const from = this.idx.length; this.deep++; try { return super.at(...a); } finally { if (!--this.deep && this.idx.length > from) this.pieces.push([from, this.idx.length]); }
+    const from = this.idx.length; let T; this.deep++; const fn = a[4]; a[4] = (B) => { T = this.T; return fn(B); }; try { return super.at(...a); } finally { if (!--this.deep && this.idx.length > from) this.pieces.push([from, this.idx.length, T]); }
   }
   box(x, y, z, w, h, d, o) {
-    if (this.deep) return super.box(x, y, z, w, h, d, o);
+    if (this.deep) {
+      if (this.plain) return super.box(x, y, z, w, h, d, o);
+      if (o.m === M.RUBBLE && h > .15) { if (z < 0 && y === 0) this.fires.push({ T: this.T, w }); return stones(this, x, y, z, w, h, d, o.c, .13); }
+      /* a table's top: on it there is a candle at night */ if (h === .014 && y === .100) this.tops.push({ T: this.T, w, d });
+      return super.box(x, y, z, w, h, d, o);
+    }
     if (h === .0125) this.plan.push({ x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2, floor: o.m, sides: [0, 1, 2, 3].map(() => ({ segs: [], part: false })) });
     else if (h === HEAD && y === this.y && this.plan.length) { this.wall(this.plan[this.plan.length - 1], x, z, w, d, o); return this; }
     else if (h === HEAD + .003 && y === this.y) return this; /* the posts beside a door */
@@ -87,13 +142,33 @@ class Listener extends Mesh {
     if (!this.deep && y === this.y) this.plan.push({ x0: x - r, x1: x + r, z0: z - r, z1: z + r, round: r, floor: o.m, sides: [0, 1, 2, 3].map(() => ({ segs: [], part: false })) });
     return super.disc(x, y, z, r, n, o);
   }
+  /* what is small and round, seen from an arm's length away */
   lathe(x, z, prof, n, o) {
+    if (this.deep && !this.plain && prof.every((q) => q[0] < .2)) { const clay = o.m === M.SOIL, r = Math.max(...prof.map((q) => q[0])); super.lathe(x, z, prof.length > 3 ? turned(prof) : prof, Math.max(n, r > .06 ? 22 : 16), clay ? { ...o, m: 0, win: CLAY, ao: .95 } : o); if (clay && prof.length > 3 && prof[prof.length - 1][1] - prof[0][1] > .024 && r < .03) this.ear(x, z, prof, o); return this; }
     const r = this.plan[this.plan.length - 1]; if (this.deep || !r || !r.round) return super.lathe(x, z, prof, n, o);
     r.wall = { m: o.m, c: o.c }; r.gap = o.a0 || 0; return this;
   }
+  /* the handle of a jug, and the dark of its mouth */
+  ear(x, z, prof, o) {
+    const y0 = prof[0][1], y1 = prof[prof.length - 1][1], h = y1 - y0, at = (y) => { for (let i = 0; i < prof.length - 1; i++) if (y <= prof[i + 1][1]) { const [a, b] = [prof[i], prof[i + 1]], t = (y - a[1]) / (b[1] - a[1] || 1); return a[0] + (b[0] - a[0]) * t; } return prof[prof.length - 1][0]; }, a = h1(x * 91 + z * 57 + 3) * PI * 2, dx = Math.cos(a), dz = Math.sin(a);
+    const P = [[at(y0 + h * .86) - .001, y0 + h * .86], [at(y0 + h * .86) + .007, y0 + h * .84], [at(y0 + h * .5) + .008, y0 + h * .60], [at(y0 + h * .34) - .001, y0 + h * .36]].map(([r, y]) => [x + dx * r, y, z + dz * r]); for (let i = 0; i < 3; i++) this.bar(P[i], P[i + 1], .0036, { m: 0, c: o.c });
+    super.disc(x, y1 - .002, z, prof[prof.length - 1][0] * .86, 14, { m: 0, c: tone(o.c, .22), ao: .6 });
+  }
+  /* a plate with something on it, or a mug */
+  cyl(x, y, z, r, h, n, o) {
+    if (!this.deep || this.plain || !o.top || o.top.m !== M.HAY || r > .022 || y < .05) return super.cyl(x, y, z, r, h, n, o); const id = h1(this.p.length * .37 + x * 13); this.plain++;
+    const ware = o.m === M.SOIL ? { m: 0, win: CLAY, c: o.c } : o;
+    if (h > r) { /* a mug: staves and two hoops, beer to the brim */ const wood = o.m === M.PLANK; super.lathe(x, z, [[r, y], [r * .97, y + h], [r * .78, y + h], [r * .76, y + h * .86]], 14, wood ? { m: M.PLANK, c: tone(o.c, .9), ao: .95 } : ware); super.disc(x, y + h * .87, z, r * .77, 14, { m: 0, win: CRUST, c: "#e8dcc0" }); if (wood) for (const v of [.18, .74]) super.lathe(x, z, [[r * 1.04, y + h * v], [r * 1.03, y + h * (v + .10)]], 14, { m: M.METAL, c: "#6a655c", ao: 1 }); const a = id * PI * 2, dx = Math.cos(a), dz = Math.sin(a), H = (o, v) => [x + dx * o, y + h * v, z + dz * o]; for (const [p, q] of [[H(r * .9, .80), H(r * 1.65, .76)], [H(r * 1.65, .80), H(r * 1.65, .26)], [H(r * 1.65, .28), H(r * .95, .24)]]) this.bar(p, q, .0036, { m: M.PLANK, c: tone(o.c, .8) }); }
+    else { super.lathe(x, z, [[r * .62, y], [r * 1.10, y + h * .85], [r * 1.10, y + h], [r * .74, y + h * .45], [0, y + h * .42]], 18, { ...ware, ao: 1 }); food(this, x, y + h * .45, z, r * .72, id); }
+    this.plain--; return this;
+  }
+  blob(x, y, z, r, o) {
+    if (!this.deep || this.plain) return super.blob(x, y, z, r, o); if (o.m === M.HAY && r < .035 && !o.half) { this.plain++; food(this, x, y - r * .7, z, r * 1.25, .01 + .18 * h1(x * 7 + z * 3 + r)); this.plain--; return this; } if (o.m !== M.GLOW) return super.blob(x, y, z, r, { ...o, tiny: 0, bump: .08, ...(r < .035 && (o.m === M.HAY || o.m === M.PLASTER) ? { m: 0, win: CRUST } : {}) });
+    if (r < .01) { this.wicks.push(this.pt([x, y, z])); return super.lathe(x, z, [[.0008, y - r * 1.9], [r * .62, y - r * .9], [r * .55, y + r * .1], [r * .22, y + r * 1.5], [0, y + r * 2.4]], 8, { m: M.GLOW, c: "#ffd889", ao: 1 }); }
+    /* the fire on a hearth is drawn once, by its larger glow */ if (r > .03) blaze(this, x, y, z, o.seed || 1); return this;
+  }
 }
 
-/* one floor, listened to: { rooms, mesh: the furniture, y, uses } */
 export function hear(I, f) {
   const y = I.base + f * I.storey + .012, B = new Listener(y), uses = I.draw(B, f), rooms = [];
   for (const q of B.plan) {
@@ -197,7 +272,7 @@ export function clearWays(B, rooms, y) {
       for (let i = i0; i < i1 && !in_; i++) { const v = B.idx[i] * 3, h = p[v + 1] - y; if (h < .045 || h > .23) continue; const [u, off] = along(r, d.s, p[v], p[v + 2]); in_ = off < -r.t[d.s] + .004 && off > -.17 && Math.abs(u - d.u) < Math.min(d.w / 2 - .02, .07); }
       if (in_) hit.add(k);
     }
-    for (const k of [...hit].sort((a, b) => b - a)) { const [i0, i1] = B.pieces[k], c = i1 - i0; B.idx.splice(i0, c); for (const q of B.pieces) if (q[0] >= i1) { q[0] -= c; q[1] -= c; } B.pieces[k] = [i0, i0]; n++; }
+    for (const k of [...hit].sort((a, b) => b - a)) { const [i0, i1] = B.pieces[k], c = i1 - i0; B.idx.splice(i0, c); for (const q of B.pieces) if (q[0] >= i1) { q[0] -= c; q[1] -= c; } B.pieces[k] = [i0, i0, B.pieces[k][2]]; n++; }
   }
   return n;
 }
@@ -210,8 +285,23 @@ export class Floor {
   constructor(I, S, f = 0) {
     const q = hear(I, f); this.f = f; this.y = q.y; /* a low hut has nothing over it but its roof: there he may stand up straight */ this.H = Math.max(I.storey - .016, f + 1 < I.floors ? 0 : .30); this.S = S; this.uses = q.uses; this.mesh = q.mesh; this.doors = []; this.ways = []; this.windows = [];
     /* the rooms over it: where there is none there is the roof */ const over = f + 1 < I.floors ? hear(I, f + 1).rooms : [], under = (r) => { const x = (r.x0 + r.x1) / 2, z = (r.z0 + r.z1) / 2; return over.some((o) => x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1); };
-    this.rooms = join(q.rooms, S, new Cover(q.mesh, q.y), !f); this.left = clearWays(q.mesh, this.rooms, q.y); this.cover = new Cover(q.mesh, q.y); this.mesh.deep = 1; /* from here on it draws like any other */
+    this.rooms = join(q.rooms, S, new Cover(q.mesh, q.y), !f); this.left = clearWays(q.mesh, this.rooms, q.y); this.cover = new Cover(q.mesh, q.y); this.finish(I);
     const done = []; this.rooms.forEach((r) => { r.flat = under(r) || !!I.say; r.at = done.length; this.depth(r); if (r.round) this.tower(r); else this.room(r); this.ceiling(r, done.filter((o) => !o.round)); done.push(r); });
+  }
+  /* what a man who stands here sees and one who looks in from above doesn't: a breast of stone from the mantel up to the ceiling, a candle on every table, and in a room without either a lantern under the beams. Then the mesh draws like any other */
+  finish() {
+    const B = this.mesh, H = this.H, kept = (T) => B.pieces.some((q) => q[1] > q[0] && q[2] === T), as = (T, fn) => { const o = B.T; B.T = T; fn(); B.T = o; }; B.deep = 1; B.lamps = [];
+    for (const { T, w } of B.fires) if (kept(T)) as(T, () => { const m = .158; stones(B, 0, HEAD + .010, .0275, w, H - HEAD - .010, .100, "#a89a80"); stones(B, 0, m + .020, .0675, w - .084, HEAD - m - .010, .020, "#a89a80", .15); B.plain++; B.box(0, m, .0720, w + .010, .021, .032, { m: M.PLANK, c: "#4a3423", bottom: 1 }); B.box(0, m + .021, .0760, w + .030, .006, .044, { m: M.PLANK, c: OLD, bottom: 1 }); B.plain--; B.lamps.push({ q: B.pt([0, .070, .060]), k: .85, w: 1 }); });
+    for (const { T, w, d } of B.tops) if (kept(T) && w > .16) as(T, () => { const L = []; if (w > .4) for (let x = -Math.floor((w - .2) / .34) * .17; x <= w / 2 - .06; x += .34) L.push([x + .025, 0]); else L.push([w / 2 - .022, -d / 2 + .022]); for (const [x, z] of L) { const p = B.pt([x, .15, z]); if (B.wicks.some((q) => hyp(q[0] - p[0], q[2] - p[2]) < .16)) continue; B.cyl(x, .114, z, .011, .0025, 12, { m: M.METAL, c: "#b08a3e" }); const t = .013 + .008 * h1(p[0] * 7 + p[2] * 5); B.cyl(x, .1165, z, .0034, t, 9, { m: 0, win: CLAY, c: "#efe6cc" }); B.blob(x, .1165 + t + .0075, z, .0038, { m: M.GLOW, c: "#ffd070" }); } });
+    for (const q of B.wicks) B.lamps.push({ q, k: .15, w: 0 });
+    /* in a great hall a wheel of iron with eight candles hangs over the middle of it, or two */
+    for (const r of this.rooms) { const w = r.x1 - r.x0, d = r.z1 - r.z0, n = r.round || w * d < 2.2 ? 0 : Math.min(3, Math.round(w * d / 2.4)); for (let i = 0; i < n; i++) { const t = (i + .5) / n - .5, x = (r.x0 + r.x1) / 2 + (w > d ? t * w : 0), z = (r.z0 + r.z1) / 2 + (w > d ? 0 : t * d), y = this.y + Math.max(.268, H - .058), I = { m: M.METAL, c: "#3a3633", ao: 1 };
+      B.ring(x, y, z, .062, .0028, 28, I); for (let j = 0; j < 4; j++) { const a = j * HP, u = x + Math.cos(a) * .062, v = z + Math.sin(a) * .062; B.bar([u, y, v], [x, y + .034, z], .002, I); B.bar([x, y, z], [u, y, v], .0026, I); } B.bar([x, y + .034, z], [x, this.y + H + .01, z], .003, I);
+      for (let j = 0; j < 8; j++) { const a = (j + .5) * PI / 4, u = x + Math.cos(a) * .062, v = z + Math.sin(a) * .062, h = .010 + .005 * h1(j + x * 9 + z); B.cyl(u, y + .002, v, .0030, h, 8, { m: 0, win: CLAY, c: "#efe6cc" }); B.lathe(u, v, [[.0006, y + h + .003], [.0022, y + h + .006], [.0008, y + h + .011], [0, y + h + .014]], 6, { m: M.GLOW, c: "#ffd070", ao: 1 }); } B.lamps.push({ q: [x, y - .012, z], k: .80, w: .7 }); } }
+    /* a lantern: iron, four small panes, on a hook in the beam */
+    for (const r of this.rooms) { const x = (r.x0 + r.x1) / 2, z = (r.z0 + r.z1) / 2; if (r.round && r.round < .2 || B.lamps.some(({ q }) => q[0] > r.x0 && q[0] < r.x1 && q[2] > r.z0 && q[2] < r.z1)) continue;
+      const y = this.y + Math.max(.262, H - .058), I = { m: M.METAL, c: "#3a3633", ao: 1 }; B.bar([x, y + .038, z], [x, this.y + H + .01, z], .0025, I); B.lathe(x, z, [[.0135, y], [.0145, y + .003], [.0125, y + .004]], 8, { ...I, m: M.METAL }); B.lathe(x, z, [[.0145, y + .027], [.0060, y + .036], [.0020, y + .040]], 8, I); for (let i = 0; i < 4; i++) { const a = PI / 4 + i * HP, u = x + Math.cos(a) * .0118, v = z + Math.sin(a) * .0118; B.bar([u, y + .003, v], [u, y + .028, v], .0018, I); }
+      B.blob(x, y + .015, z, .0036, { m: M.GLOW, c: "#ffd070", seed: 1, tiny: 1 }); B.lamps.push({ q: [x, y + .012, z], k: .55, w: .5 }); }
   }
   /* The walls of the model aren't always where the rooms end (a cottage's stand a hand further in). A wall fills what lies between the
      two, or its windows would hang behind it: from: how far in from the room's edge it begins; to: where the room begins */
@@ -389,14 +479,18 @@ vec3 litIn(vec3 alb, vec3 N, vec3 P, float ao, float wrap){
     float s=dot(uSun,n); if(s>.03&&uInWB[i].w>.0){ float t=way/s; vec3 q=P+uSun*t-uInWA[i].xyz; float a=dot(q,vec3(-n.z,0.,n.x)), e=.003+t*.010, k=smoothstep(hw+e,hw-e,abs(a))*smoothstep(hh+e,hh-e,abs(q.y)); if(k>.01){ /* the shadow of the bars, softer the farther it falls */ vec2 g=abs(fract(vec2(a,q.y)/vec2(.026,.034))-.5); k*=mix(.72,.34+.66*smoothstep(.5,.5-.09-e*6.,max(g.x,g.y)),smoothstep(.030,.006,e)); k*=shadowAt(uInWA[i].xyz+n*.16,n); sun=max(sun,k); } } }
   l+=uSunCol*(sun*clamp((dot(N,uSun)+wrap)/(1.+wrap),0.,1.)*cloudShade(P.xz));
   /* a flame is never still: it leans, so the light and the shade of a beam move on the wall */
-  for(int i=0;i<${MAXL};i++){ if(i>=uInLN) break; float ph=float(i)*7.31; vec2 w=texture(tNoise,vec2(uTime*.31+ph,ph*.37)).rg-.5; vec3 d=uInL[i].xyz+vec3(w.x,abs(w.y)*.5,w.y)*.050-P; float r2=dot(d,d), fl=.86+.14*sin(uTime*7.9+ph)*sin(uTime*5.3+ph*1.7)+w.x*.55; l+=uInC[i].rgb*(uInL[i].w*fl*(max(dot(N,d*inversesqrt(max(r2,1e-5))),0.)*.86+.14)/(1.+r2*uInC[i].w))*(ao*.6+.4); }
+  for(int i=0;i<${MAXL};i++){ if(i>=uInLN) break; float ph=float(i)*7.31; vec2 w=texture(tNoise,vec2(uTime*.31+ph,ph*.37)).rg-.5; vec3 d=uInL[i].xyz+vec3(w.x,abs(w.y)*.5,w.y)*.050-P; float r2=dot(d,d), fl=.86+.14*sin(uTime*7.9+ph)*sin(uTime*5.3+ph*1.7)+w.x*.55; l+=uInC[i].rgb*(uInL[i].w*fl*(max(dot(N,d*inversesqrt(max(r2,1e-5))),0.)*.92+.08)/(1.+r2*uInC[i].w))*(ao*.6+.4); }
   return alb*l; }
 `;
 const CALL = "vec3 lit(vec3 alb, vec3 N, vec3 P, float ao, float hgt, float wrap){";
 const PLACES = [
   /* light */ [CALL, LIGHTS + CALL + " return litIn(alb,N,P,ao,wrap);"],
   /* nothing rains on a wall in here: no damp at its foot and no moss */ ["c*=mix(1.,.62,smoothstep(.22,.0,vY)*.7);", ""],
-  /* and it is whitewashed: less of the stains that the photograph of an old outer wall has */ ["c=scan(l,at,sc,bu,N,hg);", "c=scan(m==4?5:l,at,sc,bu,N,hg); if(m==4) c=mix(vec3(.40,.38,.34),c,.42);"],
+  /* plain color with a skin of its own: stone as hewn, clay under its glaze, bread. And everything is as large as it is beside a man: a board as wide as his foot is long, a flag as long as his pace */ ["if(real){ vec2 w=", `if(m==0&&uPhoto>.5&&vM.y>.5){ int k=int(vM.y+.5); vec2 w=abs(N.y)>.7?vW.xz:vec2(abs(N.x)>abs(N.z)?vW.z:vW.x,vW.y); vec4 g=texture(tNoise,w*(k==2?2.3:7.)+vM.y*.3); if(k==1){ float hg; vec3 t=scan(24,w,3.4,1.0,N,hg); float a=dot(textureLod(tPh,vec3(.5,.5,24.),9.).rgb,vec3(.33)); a*=a; c*=mix(1.,clamp(dot(t,vec3(.33))/max(a,.01),.35,1.9),.62)*(.82+.36*g.g); } else if(k==2){ c*=.86+.26*g.g; vec3 V=uEye.w>0.?normalize(uEye.xyz-vW):uViewDir; float r=1.-abs(dot(N,V)); spec=.05*r*r+.03*smoothstep(.55,.95,N.y*.5+.5); } else { c*=mix(.66,1.22,g.b)*(.92+.2*nz.a); } }
+  if(real){ vec2 w=`],
+  /* a flame is as bright as it is and no brighter: over a table at night it would be a white hole. And what shines, shines with the light of the room, not with a sun that isn't in it */ ["mix(.05,1.,wick(vSeed-100.)):1.); c*=.35; ao=1.; }", "1.:1.); em*=vec3(.80,.60,.34); c*=.02; ao=1.; }"], ["N.y*.5+.5)*uSky*.9; }", "N.y*.5+.5)*uInAir*2.2; }"],
+  ["vec3 r=lit(c,N,vW,ao,max(vY,0.),wrap)+em+spec*uSunCol*.35*shadowAt(vW,N);", "vec3 li=lit(vec3(1.),N,vW,ao,max(vY,0.),wrap), r=c*li+em+spec*li*.55;"],
+  /* and it is whitewashed: less of the stains that the photograph of an old outer wall has */ ["c=scan(l,at,sc,bu,N,hg);", "if(m==2) sc=2.6; else if(m==6) sc=3.3; else if(m==7) sc=2.4; else if(m==4) sc=1.3; else if(m==1&&!cut) sc=1.9; else if(m==3||foot) sc=2.5; else if(m==19) sc=2.3; else if(m==22) sc=1.8; else if(m==15) sc=1.6; c=scan(m==4?5:l,at,sc,bu,N,hg); if(m==4) c=mix(vec3(.40,.38,.34),c,.42);"],
 ];
 /* the game's text for buildings, for use under a roof; and how many of the places it changes were found */
 export function inShader(text) { let found = 0; for (const [a, b] of PLACES) if (text.includes(a)) { text = text.replace(a, () => b); found++; } return { text, found, all: PLACES.length }; }
@@ -427,13 +521,14 @@ export class Within {
   }
   /* the windows and fires nearest to x, z (the land's measure), as many as the shader has room for; the last of them fade, so that none goes out with a jump. night: 0 by day, 1 when the lamps are lit */
   light(X, Z, night = 0) {
-    const o = this.on; if (!o) return; const { Q, k, y } = o, u = this.u, sky = this.S.U.uSky.value, sunny = this.S.U.uSunCol.value, near = (L, max) => { const D = L.map((q) => { const [a, b] = this.world(q.x, q.z); return { q, a, b, d: hyp(a - X, b - Z) }; }).sort((a, b) => a.d - b.d), far = D[max] ? D[max].d : 1e9; return D.slice(0, max).map((e) => ({ ...e, f: clamp((far - e.d) / .35, 0, 1) })); };
-    const L = [...Q.windows, ...Q.doors.map((d, i) => ({ ...d, gap: this.open.get(i) || 0 })).filter((d) => d.gap > .02)], W = near(L, MAXW), turn = (nx, nz) => [(nx * o.c + nz * o.s) / k, (-nx * o.s + nz * o.c) / k]; u.uInWN.value = W.length;
-    W.forEach(({ q, a, b, f }, i) => { const [nx, nz] = turn(q.nx, q.nz); u.uInWA.value[i].set(a, y + (q.y + q.h / 2) * k, b, q.w / 2 * k * (q.gap || 1)); u.uInWB.value[i].set(nx, nz, q.h / 2 * k, f); });
+    const o = this.on; if (!o) return; const { Q, k, y } = o, u = this.u, sky = this.S.U.uSky.value, sunny = this.S.U.uSunCol.value, near = (L, max, by = (q, d) => d) => { const D = L.map((q) => { const [a, b] = this.world(q.x, q.z); return { q, a, b, d: by(q, hyp(a - X, b - Z)) }; }).sort((a, b) => a.d - b.d), far = D[max] ? D[max].d : 1e9; return D.slice(0, max).map((e) => ({ ...e, f: clamp((far - e.d) / .35, 0, 1) })); };
+    const L = [...Q.windows, ...Q.doors.map((d, i) => ({ ...d, gap: this.open.get(i) || 0 })).filter((d) => d.gap > .02)], W = near(L, MAXW), /* the game's night sky is lighter than any real one, so that he can find his way in the streets. In here it would be as light as day: a little of it is enough */ dusk = 1 - .78 * night, turn = (nx, nz) => [(nx * o.c + nz * o.s) / k, (-nx * o.s + nz * o.c) / k]; u.uInWN.value = W.length;
+    W.forEach(({ q, a, b, f }, i) => { const [nx, nz] = turn(q.nx, q.nz); u.uInWA.value[i].set(a, y + (q.y + q.h / 2) * k, b, q.w / 2 * k * (q.gap || 1)); u.uInWB.value[i].set(nx, nz, q.h / 2 * k, f * dusk); });
     /* the more window the room has, the lighter it is where none is seen; and where there is little of it a candle burns by day too */
-    const [lx, lz] = this.local(X, Z), R = Q.rooms.find((r) => lx > r.x0 && lx < r.x1 && lz > r.z0 && lz < r.z1) || Q.rooms[0], size = (R.x1 - R.x0) * (R.z1 - R.z0), pane = Q.windows.reduce((n, w) => n + (w.room === R.at ? w.w * w.h : 0), 0) + Q.doors.reduce((n, d, i) => n + (d.room === R.at ? d.w * d.h * (this.open.get(i) || 0) : 0), 0), share = pane / size, lit = Math.max(night, clamp(1.15 - share * 24, 0, .8)), air = clamp(share * 5, .16, .55);
-    u.uInAir.value.set(sky.x * air + sunny.x * air * .22 + .036 * lit, sky.y * air + sunny.y * air * .18 + .021 * lit, sky.z * air + sunny.z * air * .12 + .010 * lit);
-    /* a hearth burns all day */ const fire = (q) => Q.mesh.flames.some((e) => hyp(e[0] - q[0], e[2] - q[2]) < .12) || q[1] - Q.y < .10, F = near(Q.mesh.lights.map((q) => ({ x: q[0], z: q[2], q, s: fire(q) ? .5 + .5 * lit : lit * .8 })).filter((e) => e.s > .02), MAXL); u.uInLN.value = F.length;
-    F.forEach(({ q, a, b, f }, i) => { u.uInL.value[i].set(a, y + (q.q[1] + .02) * k, b, q.s * f * clamp(q.q[3] * .45, .6, 1.1)); u.uInC.value[i].set(1.25, .62, .24, 22 / clamp(q.q[3] * q.q[3], .7, 4)); });
+    const [lx, lz] = this.local(X, Z), R = Q.rooms.find((r) => lx > r.x0 && lx < r.x1 && lz > r.z0 && lz < r.z1) || Q.rooms[0], size = (R.x1 - R.x0) * (R.z1 - R.z0), pane = Q.windows.reduce((n, w) => n + (w.room === R.at ? w.w * w.h : 0), 0) + Q.doors.reduce((n, d, i) => n + (d.room === R.at ? d.w * d.h * (this.open.get(i) || 0) : 0), 0), share = pane / size, lit = Math.max(night, clamp(1.15 - share * 24, 0, .8)), air = clamp(share * 5, .16, .55) * dusk * (1 - .4 * night);
+    /* what all the flames of the room together leave on walls they don't look at; and in a great hall the eye gets used to the dark, so each of them reaches farther */ const all = Q.mesh.lamps.reduce((n, { q, k }) => n + (q[0] > R.x0 && q[0] < R.x1 && q[2] > R.z0 && q[2] < R.z1 ? k : 0), 0), warm = (.004 + .010 * clamp(all / size, 0, 1.6)) * lit, wide = clamp(size, 1, 3.6);
+    u.uInAir.value.set(sky.x * air + sunny.x * air * .22 + warm, sky.y * air + sunny.y * air * .18 + warm * .58, sky.z * air + sunny.z * air * .12 + warm * .30);
+    /* a hearth burns all day */ const F = near(Q.mesh.lamps.map(({ q, k, w }) => ({ x: q[0], z: q[2], q, w, s: k * (w === 1 ? .5 + .5 * lit : lit) })).filter((e) => e.s > .01), MAXL, (q, d) => d / (q.w ? 2.4 : 1)); u.uInLN.value = F.length;
+    F.forEach(({ q, a, b, f }, i) => { const w = q.w; u.uInL.value[i].set(a, y + (q.q[1] + .02) * k, b, q.s * f); /* a fire reaches across a room, a candle across a table */ u.uInC.value[i].set(1.30, .60, .21, (w === 1 ? 13 : w ? 9 : 34) / (w === .7 ? 1 : wide)); });
   }
 }
