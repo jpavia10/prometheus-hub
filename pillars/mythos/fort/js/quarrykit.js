@@ -2,6 +2,7 @@
    Keep the individual shop preview available outside the player town. */
 import { MAT as M } from './build.js';
 import { localRig } from './milldrive.js';
+import { PILE } from './production.js';
 import { PIT_GAUGE, PIT_AXLE, PIT_STUB, PIT_LEAD, PIT_ARC, railPoint, quarryGrade, quarryOrigin, quarryPose, pitStage, pitStock, pitCart, pitCargo, TRACK, BED, LOAD, REACH, MAST, FACE } from './stonework.js';
 
 const timber={m:M.PLANK,c:'#67381d'}, oak={m:M.LOG,c:'#a86838'}, end={m:M.LOG,c:'#be8954'};
@@ -263,7 +264,7 @@ function pitDrill(B){
 }
 
 export const STONE_PARTS={
-  pitTruck, pitDrill,
+  pitTruck, pitDockWide, pitDrill,
   stoneJib(B){
     // Origin at the turntable. Axle is at y=.545 in plot space.
     B.box(0,.302,0,.085,.594,.083,timber);
@@ -379,13 +380,42 @@ export function drawStone(T,o,grade,t,active){
   }
 }
 
-// Every visible stock block has the warehouse's stone gauge. The counter
-// keeps the rest, including fractions. A working load is a pose, not stock.
-function landing(T,o,site){
-  const rig=localRig(T,{...o,yaw:o.yaw+site.dock.dockYaw});
-  const stock=Math.min(240,Math.floor(pitStock(site)))-pitCargo(site);
-  for(let i=0;i<stock;i++)
-    rig("p_stone",(i%10-4.5)*.036,.064+Math.floor(i/50)*.024,.18+(Math.floor(i/10)%5)*.045,0,.51);
+// Every visible stock block has the warehouse's stone gauge, one for one. The
+// dock is measured for one yard: four hundred and twenty blocks reach its top
+// rail, and there the cutting stops. A pit that spreads over several yards
+// brings it all to the same dock, so that one is laid out twice as wide. A
+// working load is a pose, not stock.
+export const DOCK={cols:10,rows:5,pitch:.0385,step:.0455,rise:.0236,h:.064,z:.186};
+export function dockRoom(site){
+  const room=site.yards.reduce((n,y)=>n+(y.capacity||PILE),0)||PILE, wide=room>PILE;
+  return {room,wide,cols:wide?DOCK.cols*2:DOCK.cols};
+}
+export const dockCount=site=>Math.max(0,Math.floor(pitStock(site))-pitCargo(site));
+export function dockHeap(Q,L,site,near){
+  const c=site.dock;
+  if(!c || c.dockYaw===undefined)return;
+  const x=c.x+.5,z=c.y+.5;
+  if(!near(x,z))return;
+  const n=dockCount(site),yaw=(site.cells.length>1?0:((c.face?.b?.rotation||0)&3)*Math.PI/2)+c.dockYaw;
+  const s=Math.sin(yaw),k=Math.cos(yaw),h=L.heightAt(x,z),{rows,pitch,step,rise}=DOCK,{cols,wide,room}=dockRoom(site);
+  if(!n && !wide)return;
+  Q.heap("dock/"+c.x+","+c.y,[x,z,yaw,n,room].join("/"),add=>{
+    const half=cols/2;
+    if(wide)add("pitDockWide",x,h,z,yaw,0,1);
+    for(let i=0;i<n;i++){
+      // One half of a wide dock is filled before the other is begun.
+      const full=half*rows*Math.ceil(room/(cols*rows)), side=wide&&i>=full?1:0, q=i-side*full, w=wide?half:cols;
+      const a=q%w,b=Math.floor(q/w)%rows,l=Math.floor(q/(w*rows));
+      const u=(a+side*half-(cols-1)/2)*pitch,v=DOCK.z+b*step;
+      add("p_stone",x+k*u+s*v,h+DOCK.h+l*rise,z-s*u+k*v,yaw,i*.618%1,.51);
+    }
+  },true);
+}
+// Bearers and end stakes for the part of a wide dock beyond its deck.
+function pitDockWide(B){
+  for(const z of [.19,.36])B.box(0,.034,z,.80,.028,.032,{...timber});
+  for(const s of [-1,1])for(const z of [.165,.392])B.box(s*.398,.02,z,.024,.34,.024,{...oak});
+  for(const s of [-1,1])B.box(s*.398,.33,.278,.022,.022,.25,{...timber});
 }
 function shuttle(T,L,site){
   const cart=pitCart(site,L);
@@ -407,7 +437,6 @@ export function quarryWork(c,T,put,shown){
     const o=quarryOrigin(b,L),site=cell.site,live=!R.quarryWait(q),t=pitStage(q);
     if(site.cells.length>1)o.yaw=0;
     visible.add(site);
-    if(cell.landing)landing(T,o,site);
     if(!cell.head&&cell.landing)continue;
     if(!cell.head)o.yaw=cell.cutYaw;
     else if(cell.headYaw!=null)o.yaw=cell.headYaw;
