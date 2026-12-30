@@ -637,3 +637,46 @@ body[data-wood] :is(#way,#pills,#warn,#news,#works,#foe,#speed){visibility:hidde
 .news-decision :is(strong,span){display:block;margin-top:5px}
 .news-book{width:100%;min-height:46px}
 @media(max-width:440px){.news-visit{flex-direction:column;align-items:flex-start;gap:7px}}
+
+/* fort169: cap waste & winter food forecast alerts, side-by-side defense calibration, phone-legible town news. */
+.sp-alert { margin-top: 8px; padding: 9px 10px; border-radius: 11px; background: rgba(224,160,58,0.12); border: 1px solid rgba(224,160,58,0.34); display: flex; flex-direction: column; gap: 4px; }
+.sp-alert-bad { background: rgba(217,76,61,0.16); border-color: rgba(235,102,84,0.44); }
+.sp-alert-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sp-alert-head b { font-size: 13px; color: #fff6e0; line-height: 1.25; }
+.sp-alert-tag { font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(224,160,58,0.22); color: #f6d07a; white-space: nowrap; }
+.sp-alert-bad .sp-alert-tag { background: rgba(235,102,84,0.26); color: #ffb9ae; }
+.sp-alert-body { margin: 0; font-size: 12.5px; line-height: 1.35; color: #efe7d4; }
+.sp-alert-tip { margin: 0; font-size: 12px; line-height: 1.35; color: #f4d38b; }
+.sp-alert-bad .sp-alert-tip { color: #ffc5bc; }
+
+.dr-compare { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dr-col-neon { background: rgba(114,185,222,0.12); border-color: rgba(114,185,222,0.34); }
+.dr-col-neon small { color: #9fd7f4; }
+.dr-bench { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 10px; padding: 8px; border-radius: 12px; background: rgba(255,255,255,0.035); border: 1px solid rgba(241,236,220,0.10); }
+.dr-brow { display: grid; grid-template-columns: 1.15fr 1fr 1fr 0.75fr; gap: 6px; align-items: center; padding: 5px 6px; border-radius: 8px; font-size: 12px; color: rgba(241,236,220,0.86); }
+.dr-bhead { font-weight: 700; color: rgba(241,236,220,0.68); border-bottom: 1px solid rgba(241,236,220,0.12); padding-bottom: 6px; }
+.dr-bcur { background: rgba(224,160,58,0.14); border: 1px solid rgba(224,160,58,0.30); color: #fff7e6; font-weight: 600; }
+@media (max-width: 440px) {
+  .dr-compare { grid-template-columns: 1fr; }
+  .dr-brow { grid-template-columns: 1fr 1fr 1fr 0.65fr; font-size: 12px; }
+}
+
+#town-news[data-waiting] { border-color: var(--brass); background: linear-gradient(180deg, rgba(224,160,58,0.16), rgba(56,41,24,0.96)); }
+.news-pill { padding: 4px 10px; border-radius: 999px; background: var(--brass); color: #211405 !important; font-weight: 700; font-size: 13px; }
+.news-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 0 6px; }
+.news-count { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(255,255,255,0.08); color: rgba(241,236,220,0.78); }
+.news-count.has-wait { background: var(--brass); color: #211405; }
+.news-nav { flex-wrap: wrap; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.news-nav button { min-height: 44px; padding: 6px 12px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(241,236,220,0.14); font-size: 13px; font-weight: 600; }
+.news-status { margin: 8px 0; padding: 8px 10px; border-radius: 10px; background: rgba(224,160,58,0.14); border: 1px solid rgba(224,160,58,0.30); font-size: 13px; color: #f6d58b; }
+.news-visit-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.news-kind { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--dim); }
+.news-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 12px; border-radius: 999px; background: rgba(224,160,58,0.18); border: 1px solid rgba(224,160,58,0.44); font-weight: 700; }
+.news-empty { font-size: 13px; color: var(--dim); margin: 4px 0 8px; }
+.news-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.news-actions .act { width: 100%; min-height: 46px; font-size: 13px; }
+@media (max-width: 440px) {
+  .news-visit { flex-direction: column; align-items: stretch; gap: 9px; padding: 13px; }
+  .news-cta { width: 100%; min-height: 44px; font-size: 14px; }
+  .news-actions { grid-template-columns: 1fr; }
+}

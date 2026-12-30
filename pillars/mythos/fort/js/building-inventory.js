@@ -1,4 +1,4 @@
-import { outputYard } from "./production.js";
+import { outputYard, FULL, PILE } from "./production.js";
 /* Fort163 Deliverable 1 — Building Inventory Inspect Panel.
    Makes every producing and storage building legible at a glance:
    stored goods (with fort162 sub-resource icons), capacity & fill bar,
@@ -196,12 +196,18 @@ export function buildingInventoryData(R, b) {
     }
   }
 
-  // Capacity for non-storage producers: prefer Astra's explicit field; otherwise contract preview cap (labeled honestly)
+  // Capacity for non-storage producers: prefer Astra's explicit field; under-construction
+  // producers use live fort165 rack limits (FULL/PILE) without showing a stub badge;
+  // only legacy built mocks lacking live fields fall back to the labeled contract stub.
   if (!astraStore && !isStorage) {
     const liveCap = Number(yard?.capacity ?? yard?.cap ?? b.internalCap ?? 0);
     if (liveCap > 0) {
       capacity = liveCap;
       sourceKind = "astra-live";
+    } else if (underConstruction && isProducer) {
+      capacity = RECIPE[type] ? FULL : PILE;
+      contractStub = false;
+      sourceKind = "astra-pending";
     } else {
       const base = PRODUCER_CONTRACT_CAP[type] || 100;
       const scale = ROOM(b.level || 1) * grown(bulk(b));
@@ -388,7 +394,8 @@ export function buildingInventoryData(R, b) {
     capacity,
     pct,
     isFull,
-    halted: !!(astraStore?.halted || stopped || yard?.halted),
+    waiting: Boolean(yard?.waitingOn || /wait(s|ing)?\s+(for|on)\s+/i.test(tradeSay)),
+    halted: Boolean(astraStore?.halted || stopped || yard?.halted || (isFull && isProducer) || R.fires?.shut?.(b.id)),
     inputs: yard?.tray ? summarizeLoad(yard.tray) : [],
     items,
     inbound,
