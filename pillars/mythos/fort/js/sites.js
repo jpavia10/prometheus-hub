@@ -10,6 +10,7 @@ import { paintStock } from "./stockyard.js";
 import { Yards, NO_YARD } from "./yardstock.js";
 import { isBuilding } from "./pieces.js";
 import { dockHeap } from "./quarrykit.js";
+import { glide, porter } from "./gait.js";
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, fr = (v) => v - Math.floor(v), hyp = Math.hypot;
 const CLOTH = [[.16, .055, .035], [.045, .085, .13], [.20, .135, .045], [.075, .10, .045], [.12, .075, .04]];
 /* what the ground of a piece is made of, when there is no more to it than ground */
@@ -131,13 +132,13 @@ export class Sites {
       if(Object.values(other).some(n=>n>0))pile("y"+k,other,y.x,y.y,0,1,y.woods);
     } else pile("y" + k, y.goods, y.x, y.y, 0, 1, y.woods);
     this.yards.forget(yards); paintStock(this, FLOOR, flow.stores); Q.end(T); /* which wood somebody has on his shoulder or on the cart: what lies where it came from */ let every = -1; const shoulder = (h) => { const Z = R.timber; if (!Z) return ""; const y = h.of && R.yards && R.yards.get(h.of), r = fr(h.id * .618 + .3); if (y && y.woods) return sortAt(y.woods, r * Math.max(1, y.goods.logs || 0), y.goods.logs || 0); if (every < 0) every = Z.all(); return sortAt(Z.stock, r * every, every); };
-    for (const h of H.hands) { if (h.st === "idle" && (h.of || h.t > 2.6) || !near(h.x, h.y)) continue; const full = ["carry", "drop", "back", "put"].includes(h.st), going = ["go", "carry", "take", "back"].includes(h.st), sd = fr(h.id * .377 + .11), man = T.town && T.town.part ? T.town.part("h" + h.id, (p) => !!h.of && p.w === (R.yards && R.yards.get(h.of) || { b: {} }).b.id, (p) => !p.w && R.people.age(p) >= 14, (p) => p.w !== "crew" && R.people.age(p) >= 14) : null, o = man ? R.people.look(man) : null, who = o ? o.who : h.id % 3 === 1 ? "bearded" : "man", col = [...CLOTH[(o ? o.coat : h.id) % CLOTH.length], 0];
-      if (!h.cart) { const g = USE.find((k) => h.load && h.load[k] > 0), side = .07, x = h.x - Math.cos(h.a) * side * (h.id & 1 ? 1 : -1) * .8, y = h.y + Math.sin(h.a) * side * (h.id & 1 ? 1 : -1) * .8, A = [x, L.heightAt(x, y) + .02, y, h.a], B = [going ? full ? 6 : 1 : h.st === "idle" ? 0 : 5, going ? h.walked * 26 : S.time * 2.4 + sd * 40, sd, size * (.94 + .1 * sd)]; T.push(T.crew(who), A, B, col); if (man) S.hits.push([man, x, A[1], y, 1]); if (full && g) T.push(T.crew(g === "food" && PILES[h.kind] ? PILES[h.kind] === "p_sheaf" ? "carrywheat" : "basketg" : ARMS[g] + (g === "logs" ? shoulder(h) : "")), A, B, col); T.push(T.under, [x, A[1], y, .095 * big], [.3, 0, 0, 0]); continue; }
+    for (const h0 of H.hands) { /* between two steps of the town (gait.js): h is where he is now, h0 is he himself */ const h = glide(h0, R); if (h.st === "idle" && (h.of || h.t > 2.6) || !near(h.x, h.y)) continue; const full = ["carry", "drop", "back", "put"].includes(h.st), going = ["go", "carry", "take", "back"].includes(h.st), sd = fr(h.id * .377 + .11), man = T.town && T.town.part ? T.town.part("h" + h.id, (p) => !!h.of && p.w === (R.yards && R.yards.get(h.of) || { b: {} }).b.id, (p) => !p.w && R.people.age(p) >= 14, (p) => p.w !== "crew" && R.people.age(p) >= 14) : null, o = man ? R.people.look(man) : null, who = o ? o.who : h.id % 3 === 1 ? "bearded" : "man", col = [...CLOTH[(o ? o.coat : h.id) % CLOTH.length], 0];
+      if (!h.cart) { const g = USE.find((k) => h.load && h.load[k] > 0), side = .056 * (h.id & 1 ? 1 : -1), x = h.x - Math.cos(h.a) * side, y = h.y + Math.sin(h.a) * side, P = porter(h, going, full); T.town.begin(T, size / big, big); T.town.put(who, x, y, L.heightAt(x, y) + .02, h.a, P.act, P.ph, sd, col, P.has && g ? [g === "food" && PILES[h.kind] ? PILES[h.kind] === "p_sheaf" ? "carrywheat" : "basketg" : ARMS[g] + (g === "logs" ? shoulder(h0) : "")] : null, 1, man || null, man || h0); continue; }
       const x = h.x, y = h.y, bx = x + (h.bx - x) * big, by = y + (h.by - y) * big, yaw = Math.atan2(x - bx, y - by), gh = L.heightAt(bx, by) + .01, c = Math.cos(yaw), s = Math.sin(yaw); T.push(T.kit(cartFrame(h.load)), [bx, gh, by, yaw], [0, sd, 0, big]); T.push(T.under, [bx, gh, by, .30 * big], [.42, 0, 0, 0]); T.push(T.crew("horse"), [x, L.heightAt(x, y) + .01, y, yaw], [going ? 13 : 12, going ? h.walked * 24 : S.time * .8 + sd * 9, sd, size * .97], [[.2, .1, .05, 0], [.11, .06, .035, 0], [.30, .24, .17, 0]][h.id % 3]); T.push(T.under, [x, L.heightAt(x, y) + .01, y, .15 * big], [.4, 0, 0, 0]);
       if (h.load && (full || h.st==="load" || h.st==="lift")) {
-        const P=(h.st==="lift"&&R.yards?.get(h.yard)?.kinds?[]:cropCart(h)) || flow.carts.get(h) || freight(h.load), side=h.id&1?1:-1;
+        const P=(h.st==="lift"&&R.yards?.get(h.yard)?.kinds?[]:cropCart(h)) || flow.carts.get(h0) || freight(h.load), side=h.id&1?1:-1;
         const target=h.st==="drop" && landing.get(h.w);
-        const wood=h.load.logs ? shoulder(h) : "";
+        const wood=h.load.logs ? shoulder(h0) : "";
         for (const [i,[g,ox,oz,oh,kit,scale,index,f=0]] of P.entries()) {
           const [px,pz,ph,angle]=f ? cartPiecePose(g,ox,oz,oh,yaw,f,side) : [ox,oz,oh,yaw];
           let X=bx+(px*c+pz*s)*big, Z=by+(-px*s+pz*c)*big, Y=gh+ph*big, turn=angle;
@@ -152,7 +153,7 @@ export class Sites {
           T.push(T.kit(kit+(g==="logs"?wood:"")), [X,Y,Z,turn], [0,fr(i*.37+sd),0,scale*big]);
         }
       }
-      /* the driver walks at the horse's head */ const mx = x + (c * .13 + s * .02) * big, my = y + (-s * .13 + c * .02) * big, A = [mx, L.heightAt(mx, my) + .02, my, yaw], B = [going ? 1 : 5, going ? h.walked * 26 : S.time * 2.4 + sd * 20, sd, size]; T.push(T.crew(who), A, B, col); if (man) S.hits.push([man, mx, A[1], my, 1]); T.push(T.under, [mx, A[1], my, .095 * big], [.3, 0, 0, 0]); }
+      /* the driver walks at the horse's head */ const mx = x + (c * .13 + s * .02) * big, my = y + (-s * .13 + c * .02) * big; T.town.begin(T, size / big, big); T.town.put(who, mx, my, L.heightAt(mx, my) + .02, yaw, going ? 1 : 0, h.walked * 26, sd, col, null, 1, man || null, man || h0); }
   }
   /* the builders: drawn by army.js with everyone else */
   draw(T, K, big) {

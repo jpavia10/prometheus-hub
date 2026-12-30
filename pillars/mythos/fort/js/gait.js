@@ -60,9 +60,17 @@ export function gait(v, tall, load = 0, old = 0, o = {}) {
   o.amp = Math.asin(clamp(L / LEG, 0, .78)); o.per = TAU / (L * tall); /* what a tile adds to the phase */ o.run = p > 2.3; return o;
 }
 
+/* ---------- picking up and setting down ---------- */
+/* a porter (haul.js) at a heap or a landing: he stoops, takes hold and comes up with it, or the same the other way round, once, in just the time the town gives him for it. h.t runs from the whole of it down to nothing */
+const DOES = { load: 1.1, lift: 1, drop: .8, put: .8 }, UP = .84, HELD = .36, HANDS = { act: 0, ph: 0, has: false };
+export function porter(h, going, full, o = HANDS) {
+  const T = DOES[h.st]; if (going || !T) { o.act = going ? full ? 6 : 1 : 0; o.ph = h.walked * 26; o.has = !!(going && full); return o; }
+  const k = clamp(1 - h.t / T, 0, 1), f = UP * (h.st === "load" || h.st === "lift" ? k : 1 - k); o.act = LIFT; o.ph = f * TAU; o.has = f > HELD; return o;
+}
+
 /* ---------- one person, from picture to picture ---------- */
 export const WALKS = (a) => a === 1 || a === 2 || a === 6 || a === 41 || a === 42;
-const IN = .28, OUT = .22;
+const IN = .28, OUT = .22, LIFT = 44;
 /* a person as he was last drawn. seed: what is his own */
 export function person(seed = 0) { return { x: 0, y: 0, h: 0, a: 0, tx: 0, ty: 0, act: 0, ph: seed * TAU, amp: 0, w: 1, v: 0, seen: -9, vis: 1, way: 0, turning: 0, was: 0, last: 0, fast: false, gear: null, seed }; }
 const G = {};
@@ -84,8 +92,9 @@ export function follow(q, x, y, h, a, act, ph, gear, o) {
   if (!still && !fresh) { const v = Math.min(4, d / dt); q.v = q.v ? q.v + (v - q.v) * (1 - Math.exp(-9 * dt)) : v; }
   /* one pose at a time */ const mine = WALKS(q.act);
   if (mine && walk) { if (q.act !== act) { q.act = act; q.gear = gear; } gait(q.v, o.tall, o.load, o.old, G); if (q.v > .02) q.ph += d * G.per; const to = q.v > .02 ? G.amp : 0; if (q.amp < 0) q.amp = fresh ? -1 : to; else q.amp += clamp(to - q.amp, -3.2 * dt, 3.2 * dt); q.w = 1; q.gear = gear; }
-  else if (mine) { /* he stops: the feet come together */ q.amp = Math.max(0, q.amp) - 3 * dt; if (q.amp <= .03 || still) { q.act = act; q.amp = 0; q.w = still ? 1 : 0; q.gear = gear; } }
+  else if (mine) { /* he stops: the feet come together */ q.amp = Math.max(0, q.amp) - 3 * dt; if (q.amp <= .03 || still) { /* whoever stops with a load in his arms still has it there when he begins to set it down */ q.w = still || act === LIFT && q.act !== 1 && q.act !== 2 ? 1 : 0; q.act = act; q.amp = 0; q.gear = gear; } }
   else if (q.act === act) { q.w = Math.min(1, q.w + dt / .20); q.gear = gear; }
+  else if (q.act === LIFT && walk) { /* he has it up, or has put it down: from there he steps off */ q.act = act; q.w = 1; q.amp = 0; q.gear = gear; }
   else { q.w -= dt / .13; if (q.w <= 0 || still) { q.act = act; q.w = still ? 1 : 0; q.amp = walk && still ? -1 : 0; q.gear = gear; } }
   if (q.act === act) q.last = ph; const p = q.v / o.tall; q.fast = p > (q.fast ? 2 : 2.5); return q;
 }
