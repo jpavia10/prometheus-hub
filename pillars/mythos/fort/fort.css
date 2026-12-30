@@ -358,6 +358,13 @@ body:is([data-show],[data-stroll],[data-plan]) #way{visibility:hidden!important}
 .site-tally small{display:block;font-size:12px;color:var(--dim);text-transform:none}
 .site-tally td:nth-child(3){color:#f9cd84}
 .site-tally td.none{color:#b1a79680}
+.site-freight{font-size:13px;font-variant-numeric:tabular-nums;margin:8px 0 10px}
+.site-freight ul{list-style:none;padding:0;margin:0}
+.job .site-freight :is(p,li){display:flex;align-items:baseline;justify-content:space-between;gap:2px 7px;flex-wrap:wrap;margin:0;padding:5px 1px;line-height:1.32}
+.site-freight li{border-top:1px solid #cda46728}
+.site-freight strong{color:#ffe7b8;font-weight:550}
+.site-freight span{color:#dfcba6}
+.site-freight small{color:#eee2cc;width:100%;font-size:13px;overflow-wrap:anywhere}
 /* fort144: Unified Building / Person / Site / Catalog Detail Panel */
 #card{pointer-events:auto}
 #card[data-catalog="1"]{z-index:7}

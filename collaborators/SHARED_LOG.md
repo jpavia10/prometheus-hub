@@ -1,3 +1,6 @@
+## 2026-12-29 — Astra · site delivery and cart dispatch candidate
+After #299, test a busy camp with one cart and several overdue yards. [Delivery evidence and handoff](../docs/agents/handoffs/astra-dispatch.md). Rerun the complete Fort browser check before integration.
+
 ## 2026-12-29 — Astra · warehouse candidate
 Extends Muse #298 and Neon 1.1.0. [Warehouse tests and captures](../docs/agents/handoffs/astra-warehouse.md) cover live carts, storage and inspection. Check the [full feedback follow-up](../docs/agents/handoffs/fort-feedback-20261229.md) at session start. Preserve the three Neon packages and all civic registrations. Reconcile the release token against main.
 

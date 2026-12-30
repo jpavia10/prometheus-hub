@@ -60,3 +60,7 @@ Open for integration and independent art review. See docs/architecture/V41-LIVIN
 
 ## 2026-12-29 · Astra warehouse review
 The [branch handoff](../agents/handoffs/astra-warehouse.md) covers bay inspection and freight accounting after #298. Muse owns release verification.
+
+## 2026-12-29 · Dispatch cross-reference
+
+[Site reports and a regression test for cart starvation](../agents/handoffs/astra-dispatch.md). Integration stays with Muse.

@@ -157,3 +157,31 @@ test("a nearly full site reserves just the remaining headroom",()=>{
  const w=R.works[id];w.need={stone:900};w.got={stone:550};
  H.step(.1);assert.equal(H.coming(id).stone,10);
 });
+
+test("The only cart serves a funded build despite a continuous backlog of overdue yard pickups", () => {
+  const house=piece("north","house",2529,2527);
+  const R=new Realm(makeWorld([house]));
+  const H=new Haul(R);
+  R.peace=true;
+  R.census();
+  R.res.logs=0;
+  const w=R.works[house.id]={k:"up",t:0,T:30,hands:0};
+  H.bill(w,{logs:30,beams:78,planks:12,stone:60});
+  // Three busy lumber yards, each more than half a minute's drive from camp.
+  // Even after the first returns, at least one other pickup is overdue.
+  for(let i=0;i<3;i++){
+    const k="supply"+i;
+    R.yards.set(k,{k,b:piece(k,"lumber",2465+i,2501),make:{},goods:{logs:350},x:2465+i,y:2501,old:31});
+  }
+  let picked=false,completed=false;
+  for(let i=0;i<6000;i++){
+    H.step(.1);
+    assert.equal(H.hands.filter(h=>h.cart).length,1);
+    if(H.hands.some(h=>h.cart&&h.of))picked=true;
+    if(!sum(H.left(house.id,w))&&sum(w.got)===180)completed=true;
+    if(completed&&picked)break;
+  }
+  assert.ok(picked,"the workplace queue must also receive service");
+  assert.ok(completed,"the works must receive both loads despite older pickups");
+  assert.deepEqual(w.got,w.need);
+});
