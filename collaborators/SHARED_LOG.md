@@ -1,3 +1,6 @@
+## 2026-12-29 — Astra · partial cart returns and winter fuel
+Follow #301 with [the recovery checks](../docs/agents/handoffs/astra-cart-returns.md). Cancel a paid stop while the cart is on the road and reload before the next stop. Keep the full-store pickup tests.
+
 ## 2026-12-29 — Astra · connected quarry candidate
 After #300, [quarry controls, captures and measured costs](../docs/agents/handoffs/astra-quarries.md). Keep direct owner feedback from conversations and independent playtests distinct in the [Fort handoff](../docs/agents/prompts/fort-next.md).
 

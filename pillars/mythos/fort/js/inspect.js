@@ -3,6 +3,7 @@ import { CALL, WARE, WOOD } from "./goods.js";
 import { TYPES } from "./pieces.js";
 import { ASFOOD } from "./trades.js";
 import { U } from "./realm.js";
+import { returnCargo } from "./inventory.js";
 import { handCap } from "./haul.js";
 import { artUrlFor, entityArtUrlFor, goodArtUrlFor, loadDetailManifest, unitEntityId } from "./detailpanel.js";
 
@@ -137,9 +138,29 @@ export function installInspection(C, repositionNotice=()=>{}) {
   C.haulDetails=()=>{
     const H=R.haul, carts=(H?.hands || []).filter(h=>h.cart && h.st!=="idle");
     const rows=[["Carts working",carts.length+" / "+(H?.carts()||0)]];
-    for (const h of carts) rows.push([({go:"Fetching",load:"Loading",carry:"Delivering",drop:"Unloading",take:"Collecting",lift:"Loading",back:"Returning",put:"Unloading"})[h.st]||"On route",
-      Object.entries(h.load||{}).map(([g,n])=>number(n)+" "+goodsName(g).toLowerCase()).join(", ")||"Empty"]);
-    show("Hauling","Building works",a=>entityArtUrlFor("haul_cart",a),"Cart loads and destinations are assigned as sites become ready.",rows);
+    let hasRefund=false;
+    const list=o=>Object.entries(o||{}).map(([g,n])=>number(n)+" "+goodsName(g).toLowerCase()).join(", ")||"Empty";
+    for (const h of carts) {
+      const phase=({go:"Fetching",load:"Loading",carry:"Delivering",drop:"Unloading",take:"Collecting",lift:"Loading",back:"Returning",put:"Unloading"})[h.st]||"On route";
+      const prefix=carts.length>1?"Cart "+h.id+" · ":"";
+      if (!h.drops?.length) {
+        rows.push([prefix+phase,list(h.load)]);
+        continue;
+      }
+      for (const [i,d] of h.drops.entries()) {
+        const b=R.about(d.id,R.works[d.id]);
+        const name=TYPES[b?.type]?.label || "Site";
+        rows.push([prefix+(i?"Next":phase)+" · "+name,list(d.load)]);
+      }
+      const refund=returnCargo(h);
+      if(refund){
+        hasRefund=true;
+        rows.push([prefix+"Back to storage",list(refund)]);
+      }
+    }
+    const copy=hasRefund?"The cart finishes its deliveries first. You can use the returned goods once there’s room to store them."
+      : carts.length?"Loads are listed in stop order.":"The carts are waiting for a load.";
+    show("Hauling","Building works",a=>entityArtUrlFor("haul_cart",a),copy,rows);
   };
   C.shipDetails=()=>show("Trading ship","Waterways",a=>entityArtUrlFor("trade_ship",a),"Ships pass along the waterways. The town’s own shipments are listed under caravans.");
   // Image buttons are separate from build, trade and recruitment actions.

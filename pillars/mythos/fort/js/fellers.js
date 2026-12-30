@@ -22,7 +22,17 @@ export class Fellers {
   }
   go(g, st, x, y) { const p = this.R.haul ? this.R.haul.way([g.x, g.y], [x, y]) : { P: [[g.x, g.y], [x, y]], D: [0, hyp(x - g.x, y - g.y)], L: hyp(x - g.x, y - g.y) }; g.path = p; g.s = 0; g.e = 1; g.st = st; }
   walk(g, d) { const p = g.path; g.s += d; g.walked += d; let i = g.e && g.e < p.D.length && p.D[g.e - 1] <= g.s ? g.e : 1; while (i < p.D.length - 1 && p.D[i] < g.s) i++; g.e = i; const a = p.P[i - 1] || p.P[0], b = p.P[i] || a, L = p.D[i] - p.D[i - 1] || 1, k = clamp((g.s - p.D[i - 1]) / L, 0, 1); g.x = a[0] + (b[0] - a[0]) * k; g.y = a[1] + (b[1] - a[1]) * k; if (b !== a && hyp(b[0] - a[0], b[1] - a[1]) > .01) { const w = Math.atan2(b[0] - a[0], b[1] - a[1]); let q = w - g.a; q = Math.atan2(Math.sin(q), Math.cos(q)); g.a += clamp(q, -.16, .16); } const dx = g.x - g.bx, dy = g.y - g.by, D = hyp(dx, dy); if (D > .62) { g.bx += dx / D * (D - .62); g.by += dy / D * (D - .62); } return g.s >= p.L; }
-  full(g) { const R = this.R; return !R.free && !!R.cap && R.res.wood >= R.cap.wood || this.heaped(g); } heaped(g) { const y = this.R.yards && this.R.yards.get(g.id); return !!y && sum(y.goods) >= HEAP; }
+  full(g) { const R = this.R; return !R.free && !!R.cap && R.res.wood >= R.cap.wood || this.heaped(g); }
+  heaped(g, job) {
+    const y=this.R.yards?.get(g.id);
+    if(!y || sum(y.goods)<HEAP)return false;
+    // A blocked stack of logs must not lock out winter fuel (or vice
+    // versa). Admit one tree of the other kind and wait for its pickup.
+    const split=job==="split",other=split?"timber":"firewood";
+    if(!job || !this.R.hearths?.full(other))return true;
+    if((y.goods[split?"firewood":"logs"]||0)>=1)return true;
+    return this.gangs.some(q=>q.id===g.id && q.st!=="rest");
+  }
   drop(g) { if (g.tree) this.taken.delete(g.tree.key); g.tree = null; }
   step(dt) {
     this.look -= dt; if (this.look <= 0) { this.look = .7; this.muster(); } const now = Date.now(); for (const g of this.gangs) {
@@ -33,7 +43,11 @@ export class Fellers {
         if(y) y.sawTime=y.goods.logs>0 ? ((y.sawTime||0)+dt*g.pace)%(9/1.14) : 0;
       }
       const u = dt * g.pace, brisk = dt * clamp(g.pace, .55, 1.25); if (!g.pace && g.st === "rest") { g.why = "still"; continue; }
-      if (g.st === "rest") { g.t -= dt; if (g.t > 0) continue; const p = this.gate(g.b); g.x = g.x || p[0]; g.y = g.y || p[1]; if (g.kind === "fell") { if (this.heaped(g)) { g.why = "full"; g.t = 4; continue; } const H = this.R.hearths, job = H ? H.next(g.b, g.turn || 0) : this.full(g) ? null : "timber"; if (!job) { g.why = H && H.mode(g.b) === 2 ? "warm" : "full"; g.t = 4; continue; } g.job = job; const Q = this.R.timber, want = Q && job === "timber" ? Q.short(g.turn || 0) : null, t = this.W.choose(p[0], p[1], this.taken, now, want, want ? ASIDE[want] : 0); if (!t) { g.why = "none"; g.t = 9; continue; } g.want = want; g.why = ""; g.tree = t; this.taken.add(t.key); g.dir = hash2(t.key % 9973, 3, 8) < .5 ? 1 : -1; const k = STAND / (t.d || 1); this.go(g, "out", t.x + (p[0] - t.x) * k, t.y + (p[1] - t.y) * k); } else if (!this.next(g, p)) { g.why = "none"; g.t = 12; } continue; }
+      if (g.st === "rest") { g.t -= dt; if (g.t > 0) continue; const p = this.gate(g.b); g.x = g.x || p[0]; g.y = g.y || p[1]; if (g.kind === "fell") {
+        const H=this.R.hearths, job=H ? H.next(g.b,g.turn || 0) : this.full(g) ? null : "timber";
+        if(!job){ g.why=H && H.mode(g.b)===2 ? "warm" : "full"; g.t=4; continue; }
+        if(this.heaped(g,job)){ g.why="pickup"; g.t=4; continue; }
+        g.job = job; const Q = this.R.timber, want = Q && job === "timber" ? Q.short(g.turn || 0) : null, t = this.W.choose(p[0], p[1], this.taken, now, want, want ? ASIDE[want] : 0); if (!t) { g.why = "none"; g.t = 9; continue; } g.want = want; g.why = ""; g.tree = t; this.taken.add(t.key); g.dir = hash2(t.key % 9973, 3, 8) < .5 ? 1 : -1; const k = STAND / (t.d || 1); this.go(g, "out", t.x + (p[0] - t.x) * k, t.y + (p[1] - t.y) * k); } else if (!this.next(g, p)) { g.why = "none"; g.t = 12; } continue; }
       if (g.st === "out") { if (this.walk(g, OUT * brisk)) { g.st = g.kind === "fell" ? "chop" : "set"; g.t = 0; g.a = Math.atan2(g.tree.x - g.x, g.tree.y - g.y); } continue; }
       if (g.st === "chop") { g.t += u; const beat = Math.floor(g.t / 1.9); if (beat !== g.beat) { g.beat = beat; this.R.say && this.R.say("chop", { x: g.tree.x, y: g.tree.y }); } if (g.t >= T_CHOP * (.75 + .1 * g.tree.s * (g.tree.g || 1))) { g.st = "fall"; g.t = 0; this.R.say && this.R.say("timber", { x: g.tree.x, y: g.tree.y }); } continue; }
       if (g.st === "fall") { g.t += dt; if (g.t >= T_FALL) { this.R.say && this.R.say("down", { x: g.tree.x, y: g.tree.y }); g.st = "trim"; g.t = 0; } continue; }
@@ -61,7 +75,7 @@ export class Fellers {
   say(b) {
     const p = this.gate(b), c = this.W.count(p[0], p[1]), G = this.gangs.filter((g) => g.id === b.id), n = (v, one, many) => `${v.toLocaleString("en-US")} ${v === 1 ? one : many}`; if (b.type === "forester") { const q = this.W.cut.size - [...this.W.cut.values()].filter((v) => v.p).length; return !this.W.cut.size ? "No stumps to plant by yet. When your woodcutters have been at work there will be." : q ? `Planting by the stumps, ${n(q, "is", "are")} still bare. A sapling is a tree in nine days.` : "Every stump has its sapling."; }
     const g = G.find((q) => q.st !== "rest") || G[0]; if (!c.stand) return `The wood within reach is cut down.${c.young ? ` ${n(c.young, "tree is", "trees are")} coming on.` : ""} ${this.blocks("forester").length ? "The foresters are planting." : "A forester would bring it back sooner."}`;
-    const what = !g ? "" : g.why === "full" ? "The stores are full of wood, so they rest. " : g.why === "warm" ? "There is firewood enough for now, so they rest. " : { out: "On their way to a tree. ", chop: "Chopping. ", fall: "It's coming down! ", trim: "Striking off the branches. ", split: "Splitting it for firewood. ", hitch: g.job === "split" ? "Loading the sledge. " : "Chaining up the trunk. ", drag: g.job === "split" ? `The oxen are bringing ${g.fire} firewood home. ` : `The oxen are bringing ${g.load} timber home${g.fire ? `, and the men ${g.fire} firewood` : ""}. `, stack: g.job === "split" ? "Stacking the firewood. " : "Stacking the timber. " }[g.st] || ""; return `${what}${this.R.timber && this.R.timber.short() ? `They look out for ${this.R.timber.short()}, because there is little of it. ` : ""}${n(c.stand, "tree stands", "trees stand")} within reach${kindsOf(c.kinds)}, the nearest ${Math.max(1, Math.round(c.first))} tiles away${c.first > 34 ? ", which is a long haul" : ""}.${c.young ? ` ${n(c.young, "is", "are")} growing again.` : ""}`;
+    const what = !g ? "" : g.why === "pickup" ? "The yard is waiting for pickup. " : g.why === "full" ? "The stores are full of wood, so they rest. " : g.why === "warm" ? "There is firewood enough for now, so they rest. " : { out: "On their way to a tree. ", chop: "Chopping. ", fall: "It's coming down! ", trim: "Striking off the branches. ", split: "Splitting it for firewood. ", hitch: g.job === "split" ? "Loading the sledge. " : "Chaining up the trunk. ", drag: g.job === "split" ? `The oxen are bringing ${g.fire} firewood home. ` : `The oxen are bringing ${g.load} timber home${g.fire ? `, and the men ${g.fire} firewood` : ""}. `, stack: g.job === "split" ? "Stacking the firewood. " : "Stacking the timber. " }[g.st] || ""; return `${what}${this.R.timber && this.R.timber.short() ? `They look out for ${this.R.timber.short()}, because there is little of it. ` : ""}${n(c.stand, "tree stands", "trees stand")} within reach${kindsOf(c.kinds)}, the nearest ${Math.max(1, Math.round(c.first))} tiles away${c.first > 34 ? ", which is a long haul" : ""}.${c.young ? ` ${n(c.young, "is", "are")} growing again.` : ""}`;
   }
 }
 

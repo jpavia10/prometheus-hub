@@ -390,3 +390,7 @@ Preview only. Gallery → Story sky in Mythos and revised Theatre masks use the 
 ## Fort 160 candidate · 29 December
 
 [Connected quarry, paid construction and cart camera](docs/agents/handoffs/astra-quarries.md) follow the delivery changes in #300. Physical phone performance and production checks remain open.
+
+## Fort 161 candidate · 29 December
+
+[Partial cart refunds and winter fuel](docs/agents/handoffs/astra-cart-returns.md) follows the quarry changes in #301. The run uses isolated browser profiles.

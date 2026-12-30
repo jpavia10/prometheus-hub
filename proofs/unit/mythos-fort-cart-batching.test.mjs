@@ -6,6 +6,7 @@ import { Haul, CART } from "../../pillars/mythos/fort/js/haul.js";
 import { sum } from "../../pillars/mythos/fort/js/goods.js";
 import { FOOT, footFor } from "../../pillars/mythos/fort/js/pieces.js";
 import { bring } from "../../pillars/mythos/fort/js/foreman.js";
+import { inventoryAudit, pendingInflow, warehouseManifest } from "../../pillars/mythos/fort/js/inventory.js";
 
 function makeWorld(list = []) {
   const w = {
@@ -184,4 +185,133 @@ test("The only cart serves a funded build despite a continuous backlog of overdu
   assert.ok(picked,"the workplace queue must also receive service");
   assert.ok(completed,"the works must receive both loads despite older pickups");
   assert.deepEqual(w.got,w.need);
+});
+
+const now = 1e12;
+function batchedWalls(state, count=2) {
+  const R=new Realm(makeWorld(),null,now), H=new Haul(R);
+  R.res.stone=400;
+  const ids=Array.from({length:count},(_,i)=>{
+    const wall=piece("paid"+i,"wall",2506+i*2,2500);
+    R.pay(R.worth(wall));
+    return R.lay([{up:wall}])[0];
+  });
+  H.step(.1);
+  const c=H.hands.find(h=>h.cart);
+  for(let i=0;i<600&&c.st!==state;i++)H.step(.1);
+  assert.equal(c.st,state);
+  assert.equal(c.drops.length,count);
+  return {R,H,c,ids};
+}
+const reload = R=>{
+  const save=JSON.parse(JSON.stringify(R.save(now)));
+  const town=new Realm(makeWorld(),save,now);
+  new Haul(town,save.heaps);
+  return town;
+};
+const stone = R=>inventoryAudit(R).total.stone;
+
+for (const phase of ["carry","drop"]) for (const ix of [0,1]) {
+  test(`Cancel stop ${ix+1} during ${phase}, save and reload without losing a refund or cloning an order`,()=>{
+    const {R,H,c,ids}=batchedWalls(phase);
+    R.cancel(ids[ix]);
+    const live=ids[1-ix];
+    assert.equal(stone(R),400);
+    const before=JSON.stringify([c.load,c.drops,c.st,R.res,R.works]);
+    const reopened=reload(R);
+    assert.equal(stone(reopened),400);
+    assert.equal(reopened.res.stone,352);
+    assert.equal(reopened.haul.heaps.length,1);
+    assert.equal(reopened.haul.heaps[0].goods.stone,24);
+    assert.deepEqual(Object.keys(reopened.works),[live]);
+    assert.equal(pendingInflow(R,"stone"),24);
+    const m=warehouseManifest(R).byId.get("camp");
+    assert.deepEqual(m.outgoing.map(q=>[q.to,q.quantity]),[[live,24]]);
+    assert.deepEqual(m.incoming.map(q=>[q.from,q.quantity]),[["return",24]]);
+    assert.equal(JSON.stringify([c.load,c.drops,c.st,R.res,R.works]),before);
+    for(const town of [R,reopened,reload(reopened)]){
+      for(let i=0;i<1200&&(!town.works[live].got.stone||town.res.stone<376);i++)town.haul.step(.1);
+      assert.equal(town.works[live].got.stone,24);
+      assert.equal(town.res.stone,376);
+      assert.equal(pendingInflow(town,"stone"),0);
+      assert.equal(stone(town),400);
+    }
+  });
+}
+
+test("Gather at a full store preserves two canceled loads on the ground and the one surviving order at its site",()=>{
+  const {R,H,ids}=batchedWalls("carry",3);
+  R.cancel(ids[0]);R.cancel(ids[2]);
+  R.cap.stone=R.res.stone+5;
+  H.gather();H.gather();
+  assert.equal(stone(R),400);
+  assert.equal(R.res.stone,333);
+  assert.equal(R.works[ids[1]].got.stone,24);
+  assert.equal(H.heaps[0].goods.stone,43);
+  assert.equal(stone(reload(R)),400);
+  for(let i=0;i<100;i++)H.step(.1);
+  assert.ok(H.hands.every(h=>h.st==="idle"),"leave the overflow until a store has space");
+  R.cap.stone+=43;
+  for(let i=0;i<800&&R.res.stone<376;i++)H.step(.1);
+  assert.equal(R.res.stone,376);
+  assert.equal(H.heaps.length,0);
+  assert.equal(stone(R),400);
+});
+
+test("Cancel before pickup or cancel every stop on a loaded wagon without a double refund",()=>{
+  for(const phase of ["load","carry"]){
+    const {R,H,ids,c}=batchedWalls(phase);
+    R.cancel(ids[1]);
+    if(phase==="load")assert.deepEqual(H.save(),[]);
+    R.cancel(ids[0]);
+    assert.equal(c.st,phase==="load"?"idle":"back");
+    assert.equal(stone(reload(R)),400);
+    assert.equal(pendingInflow(R,"stone"),phase==="load"?0:48);
+    H.gather();H.gather();
+    assert.equal(R.res.stone,400);
+    assert.equal(stone(R),400);
+  }
+});
+
+test("A canceled palisade keeps its three timber types after the first stone drop, through reload and offline settlement",()=>{
+  const R=new Realm(makeWorld(),null,now), H=new Haul(R);
+  R.res.stone=400;
+  const initial=inventoryAudit(R).total;
+  const ids=["wall","palisade","wall"].map((k,i)=>{
+    const b=piece("mixed"+i,k,2506+2*i,2500);
+    R.pay(R.worth(b));
+    return R.lay([{up:b}])[0];
+  });
+  for(let i=0;i<500&&!R.works[ids[0]].got.stone;i++)H.step(.1);
+  const c=H.hands.find(h=>h.cart);
+  assert.deepEqual(c.drops.map(d=>d.id),ids.slice(1));
+  const refund={logs:4,beams:10,planks:6};
+  R.cancel(ids[1]);
+  assert.deepEqual(H.save().map(row=>row[2]),[refund]);
+  assert.equal(pendingInflow(R,"wood"),20);
+  assert.equal(pendingInflow(R,"stone"),0);
+  assert.deepEqual(H.coming(ids[2]),{stone:24});
+  const resumed=reload(R);
+  for(const town of [R,resumed]){
+    town.haul.settle();
+    assert.deepEqual(inventoryAudit(town).total,initial);
+    for(const k of Object.keys(refund))assert.equal(town.res[k],initial[k]);
+    assert.equal(town.works[ids[2]].got.stone,24);
+  }
+});
+
+test("A full store keeps a returning load after its final delivery, through unloading and a second save",()=>{
+  const {R,H,c,ids}=batchedWalls("carry");
+  R.cancel(ids[1]);
+  R.cap.stone=R.res.stone;
+  for(const state of ["back","put","idle"]){
+    for(let i=0;i<500&&c.st!==state;i++)H.step(.1);
+    assert.equal(c.st,state);
+    assert.equal(R.works[ids[0]].got.stone,24);
+    assert.equal(H.kept().stone,352);
+    assert.equal(pendingInflow(R,"stone"),24);
+    assert.deepEqual(H.save().map(row=>row[2]),[{stone:24}]);
+    assert.equal(stone(reload(R)),400);
+  }
+  assert.equal(H.heaps[0].goods.stone,24);
 });
