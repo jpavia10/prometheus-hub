@@ -1,3 +1,7 @@
+## 2026-12-30 · Astra · Fort 167 candidate
+
+[Civic defenses and opt-in raid trial](../docs/agents/handoffs/astra-raid-trial.md) build on #309. Sebastian integrates. Raid tuning pending Joseph’s approval.
+
 ## 2026-12-30 — Astra · Physical producer stores
 [Pickup checks and save recovery](../docs/agents/handoffs/astra-producer-storage.md) over #308. Sebastian integrates. Preserve the winter relief rule.
 

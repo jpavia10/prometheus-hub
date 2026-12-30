@@ -74,6 +74,8 @@ export function buildRaidReportData(R, rep) {
   const guidance = rep.guidance || (R && typeof R.recoveryGuidance === "function" ? R.recoveryGuidance() : null);
 
   return {
+    story: ({wizard:"Fire mage",revolt:"Camp revolt",bandits:"Bandits"})[rep.story] || "",
+    respite: Number.isFinite(rep.recoveryUntil) ? Math.max(0,Math.ceil((rep.recoveryUntil-R.t)/60)) : 0,
     raidNum: rep.raidNum || null,
     won: Boolean(rep.won),
     title: rep.won ? "Raid beaten" : "Raid report",
@@ -109,6 +111,8 @@ export function renderRaidReport(el, faces, data, { goTo, close, history = [], o
   const subline = el("p", { class: "rr-sub" },
     [
       data.raidNum ? `Raid #${data.raidNum}` : null,
+      data.story || null,
+      data.respite ? "Rebuilding · "+data.respite+" min protected" : null,
       data.atText || null,
       data.gold > 0 ? `Bounty: ${data.gold.toLocaleString("en-US")} gold` : null,
     ].filter(Boolean).join(" · ")

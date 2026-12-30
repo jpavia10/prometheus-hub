@@ -25,7 +25,7 @@ def verify(root, base):
     files = [Path("DEPLOY_STAMP.txt"), Path("sw.js")]
     files += [FORT / f for f in ("index.html", "fort.css", "art/detail-art-manifest.json")]
     files += sorted(FORT / "js" / f.name for f in (root / FORT / "js").glob("*.js")
-                    if f.stem in {"main", "army", "building-inventory", "raid-report", "defense-rating", "townnews", "production", "court", "visit", "inspect", "haul", "detailpanel", "store", "stockyard",
+                    if f.stem in {"main", "army", "building-inventory", "raid-report", "defense-rating", "townnews", "production", "raid-trial", "court", "visit", "inspect", "haul", "detailpanel", "store", "stockyard",
                                   "stores", "menu", "realm", "warn", "anew", "bazaar", "trades",
                                   "crowd", "estate", "fellers", "glsl", "milldrive", "millhouse", "milliron",
                                   "scene", "sites", "woodlanding", "woodwatch", "woodyard", "works",

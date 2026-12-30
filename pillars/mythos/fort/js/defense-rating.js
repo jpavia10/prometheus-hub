@@ -5,6 +5,8 @@
    and displays proposed raid ceiling & cadence alongside current live raid math.
    PROPOSAL ONLY — zero live raid constants in realm.js are modified. */
 
+import { tilesOf } from "./pieces.js";
+import { limits } from "./raid-trial.js";
 import { U, SCARE } from "./realm.js";
 import { effectiveBuilding } from "./inventory.js";
 
@@ -14,6 +16,7 @@ export const PROPOSED_WEIGHTS = Object.freeze({
   wallBase: 1.5,          // per stone wall tile, scaled by grade (1..4) and height
   palisadeBase: 0.75,     // per wooden palisade tile, scaled by grade
   gateBase: 4.0,          // per intact gate, scaled by grade
+  barracksBase: 12,
   towerBase: 14.0,        // per archer tower, scaled by grade
   ballistaBase: 18.0,     // per ballista battery
   catapultBase: 24.0,     // per catapult battery
@@ -55,6 +58,7 @@ export function computeDefenseRating(R) {
   const town = (R && R.w && typeof R.w.town === "function") ? R.w.town() : [];
   const active = town.map((b) => effectiveBuilding(R, b)).filter(Boolean);
 
+  let barracksCount=0,barracksScore=0;
   let wallTiles = 0, wallScore = 0;
   let palisadeTiles = 0, palisadeScore = 0;
   let gateCount = 0, gateScore = 0;
@@ -74,9 +78,13 @@ export function computeDefenseRating(R) {
       palisadeTiles++;
       palisadeScore += PROPOSED_WEIGHTS.palisadeBase * lvMult;
     } else if (b.type === "gate") {
+      if(R.forced && R.q && tilesOf(b).some(([x,y])=>R.forced[R.q(x,y)]>R.t))continue;
       gateCount++;
       gateScore += PROPOSED_WEIGHTS.gateBase * lvMult;
-    } else if (b.type === "tower") {
+    } else if (b.type==="barracks") {
+      barracksCount++;
+      barracksScore+=PROPOSED_WEIGHTS.barracksBase*lvMult;
+    } else if (b.type === "tower" || b.type === "archer") {
       towerCount++;
       towerScore += PROPOSED_WEIGHTS.towerBase * lvMult;
     } else if (b.type === "ballista") {
@@ -107,7 +115,7 @@ export function computeDefenseRating(R) {
     try {
       const wd = R.wallDefense();
       enclosed = Boolean(wd && wd.enclosed);
-      breachedGates = wd && Array.isArray(wd.breachedGates) ? wd.breachedGates.length : 0;
+      breachedGates = Array.isArray(wd?.breachedGates) ? wd.breachedGates.length : Number(wd?.breachedGates)||0;
     } catch (_) { /* ignore */ }
   }
   const enclosureScore = enclosed && breachedGates === 0 ? PROPOSED_WEIGHTS.enclosureBonus : 0;
@@ -117,13 +125,13 @@ export function computeDefenseRating(R) {
   let soldierCount = 0, soldierScore = 0;
   let heroCount = 0, heroScore = 0;
   for (const m of men) {
-    if (!m || m.side || !(m.hp > 0)) continue;
+    if (!m || m.side || m.inn || m.spent>0 || !(m.hp > 0)) continue;
     const spec = U[m.u];
     if (!spec) continue;
     if (spec.own) {
       if (COMBAT_HEROES.has(m.u)) {
         heroCount++;
-        heroScore += PROPOSED_WEIGHTS.heroWeight;
+        heroScore += m.u==="lord" ? 1 : PROPOSED_WEIGHTS.heroWeight;
       }
       continue;
     }
@@ -153,7 +161,7 @@ export function computeDefenseRating(R) {
 
   const defenseScore = Math.round((
     wallScore + palisadeScore + gateScore + enclosureScore +
-    towerScore + siegeScore + soldierScore + heroScore +
+    towerScore + siegeScore + soldierScore + heroScore + barracksScore +
     townhallScore + keepScore + magetowerScore
   ) * 10) / 10;
 
@@ -166,13 +174,8 @@ export function computeDefenseRating(R) {
     combinedRating < 220 ? "Fortified Town" :
     combinedRating < 380 ? "Stronghold" : "Citadel";
 
-  const proposedMinRaiders = Math.max(2, Math.min(24, Math.round(2 + combinedRating / 28)));
-  const proposedCeiling = Math.max(proposedMinRaiders + 2, Math.min(34, Math.round(4 + combinedRating / 16)));
-  // Higher defense slows opportunistic raids slightly; high wealth pull tightens cadence
-  const baseCadenceMin = 14 - Math.min(4.5, wealthPull / 14) + Math.min(4.0, defenseScore / 120);
-  const proposedCadenceMin = Math.round(Math.max(8, Math.min(22, baseCadenceMin)) * 10) / 10;
-  const chiefLikely = combinedRating >= 120;
-
+  const proposed=limits(defenseScore,wealthPull,R?.t,R?.raid?.recoveryUntil);
+  const trial=!!R?.raidTrial;
   // Current live realm.js raid formula (read-only snapshot for side-by-side comparison)
   const buildingCount = active.length;
   const nextRaidNum = ((R && R.raid && R.raid.n) || 0) + 1;
@@ -184,7 +187,7 @@ export function computeDefenseRating(R) {
     : null;
 
   return {
-    proposalNotice: "PROPOSAL FOR JOSEPH'S APPROVAL — LIVE RAID CONSTANTS UNCHANGED",
+    proposalNotice: trial ? "RAID TRIAL · TAB COPY · PROPOSED BALANCE" : "PROPOSAL FOR JOSEPH'S APPROVAL — LIVE RAID CONSTANTS UNCHANGED",
     defenseScore,
     wealthPull,
     combinedRating,
@@ -193,8 +196,9 @@ export function computeDefenseRating(R) {
       { id: "walls", label: "Walls & gates", count: wallTiles + palisadeTiles + gateCount, detail: `${wallTiles} stone · ${palisadeTiles} palisade · ${gateCount} gate${gateCount === 1 ? "" : "s"}${enclosed ? (breachedGates ? ` (${breachedGates} breached)` : " · enclosed +25") : ""}`, score: Math.round((wallScore + palisadeScore + gateScore + enclosureScore) * 10) / 10 },
       { id: "towers", label: "Towers & batteries", count: towerCount + siegeCount, detail: `${towerCount} tower${towerCount === 1 ? "" : "s"} · ${siegeCount} siege`, score: Math.round((towerScore + siegeScore) * 10) / 10 },
       { id: "soldiers", label: "Trained soldiers", count: soldierCount, detail: `${soldierCount} active${heroCount ? ` + ${heroCount} hero${heroCount === 1 ? "" : "es"}` : ""}`, score: Math.round((soldierScore + heroScore) * 10) / 10 },
+      { id:"barracks", label:"Barracks", count:barracksCount, detail:barracksCount+" standing", score:Math.round(barracksScore*10)/10 },
       { id: "townhall", label: "Town Hall", count: townhallCount, detail: townhallCount ? `${townhallCount} standing (L${townhallLevel})` : "Not yet built", score: Math.round(townhallScore * 10) / 10 },
-      { id: "keep", label: "Keep", count: keepCount, detail: keepCount ? `${keepCount} standing (L${keepLevel})` : "Not yet built (ready for Astra)", score: Math.round(keepScore * 10) / 10 },
+      { id: "keep", label: "Keep", count: keepCount, detail: keepCount ? `${keepCount} standing (L${keepLevel})` : "Not yet built", score: Math.round(keepScore * 10) / 10 },
       { id: "magetower", label: "Mage Tower", count: magetowerCount, detail: magetowerCount ? `${magetowerCount} standing (L${magetowerLevel})` : "Not yet built", score: Math.round(magetowerScore * 10) / 10 },
     ],
     wealth: {
@@ -203,12 +207,7 @@ export function computeDefenseRating(R) {
       pull: wealthPull,
       cap: PROPOSED_WEIGHTS.wealthPullCap,
     },
-    proposed: {
-      minRaiders: proposedMinRaiders,
-      ceiling: proposedCeiling,
-      cadenceMin: proposedCadenceMin,
-      chiefLikely,
-    },
+    proposed, trial,
     live: {
       nextRaidNum,
       size: liveSize,
@@ -263,13 +262,13 @@ export function renderDefenseRatingSheet(el, data, { onRefresh, onClose } = {}) 
 
   const raidBox = el("div", { class: "dr-compare" },
     el("div", { class: "dr-col" },
-      el("small", {}, "PROPOSED MODEL"),
+      el("small", {}, data.trial ? "RUNNING IN THIS TAB" : "PROPOSED MODEL"),
       el("b", {}, `${data.proposed.minRaiders}–${data.proposed.ceiling} raiders`),
       el("span", {}, `Cadence ~${data.proposed.cadenceMin} min`),
       el("span", {}, data.proposed.chiefLikely ? "Chief raids unlocked" : "No chief yet")
     ),
     el("div", { class: "dr-col dr-col-live" },
-      el("small", {}, "LIVE REALM.JS (UNCHANGED)"),
+      el("small", {}, "LIVE REALM.JS (STANDARD GAME)"),
       el("b", {}, `${data.live.size} raiders (raid #${data.live.nextRaidNum})`),
       el("span", {}, `Cadence ${data.live.cadenceRange}`),
       el("span", {}, `Wall deterrence -${data.live.wallDeterrencePct}%${data.live.peace ? " · Peace on" : ""}`)
@@ -289,6 +288,9 @@ export function renderDefenseRatingSheet(el, data, { onRefresh, onClose } = {}) 
     wealthBox,
     el("h3", {}, "Implied raid ceiling & cadence"),
     raidBox,
+    ...(data.trial ? [el("p",{class:"hint"},data.proposed.recoverySec ?
+      "Rebuilding after a wipe · "+Math.ceil(data.proposed.recoverySec/60)+" min protected." :
+      "The first raid follows the clock or a defense of 45. Rare attacks reach the ceiling. Trial changes stay in this tab.")] : []),
     acts,
   ];
 }

@@ -402,3 +402,7 @@ Preview only. Gallery → Story sky in Mythos and revised Theatre masks use the 
 ## 2026-12-30 · Fort 165 candidate
 
 [Physical producer storage](docs/agents/handoffs/astra-producer-storage.md) passed local pickup checks. Pending integration and phone playtest.
+
+## 2026-12-30 · Astra · Fort 167 candidate
+
+[Civic defenses and opt-in raid trial](docs/agents/handoffs/astra-raid-trial.md) build on #309. Sebastian integrates. Raid tuning pending Joseph’s approval.
