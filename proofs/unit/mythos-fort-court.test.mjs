@@ -22,3 +22,50 @@ test("what they remember is saved, and what is spoiled is left out; old memories
 test("in the street they say so", () => { const [r, c, P] = made(), p = P.L.find((q) => P.age(q) > 20 && !q.m); c.mark("p" + p.id, .2, 5, "x"); const L = Array.from({ length: 24 }, (_, h) => says(r, p, h)); assert.ok(L.some((s) => /haven't forgotten/.test(s))); assert.ok(L.some((s) => !/haven't forgotten/.test(s))); void YEAR; });
 /* 24 Dec 2026: a family from the camp (js/peace.js) */
 const { Peace } = await import(J + "peace.js"), { Lair } = await import(J + "lair.js"); test("a family from the camp asks to live in his town only when they are good neighbors; let in, there are three more people and it is written down; put off by the steward, nobody minds", () => { const settle = (trust) => (r, c) => { r.raid.n = 5; const d = new Lair(r); d.second(); assert.equal(d.on, true); new Peace(r, null, T0).trust = trust; c.now = T0; }, [r, c, P, o] = find("kin", settle(85)), n = P.L.length, a = P.by(o.who[0]); assert.match(o.t, /family from the camp/); assert.ok(o.say.startsWith(P.name(a))); assert.equal(c.decide("yes"), ""); assert.equal(r.pact.trust, 89); assert.equal(P.L.length, n + 3); assert.match(c.memory(a), /family from the camp under the same roof/); assert.match(r.annals.L.at(-1).s, /came to live in the town/); assert.equal(c.cases().kin, undefined, "one a day"); const s = JSON.parse(JSON.stringify(r.save(T0))); assert.deepEqual(s.pact.kin, [[a.h, 3]]); const [r2, c2] = find("kin", settle(85)); assert.equal(c2.decide("no", "steward"), ""); assert.equal(r2.pact.trust, 85); for (let k = 3; k < 20; k++) { const [q, e] = made(null, TOWN(), k * 97); settle(79)(q, e); assert.equal(e.cases().kin, undefined); } });
+
+test("A quick reload keeps the same hearing, people, prices and remaining game time",()=>{
+  for(const kind of ["quarrel","wed","lack","trade"]){
+    const [r,c]=find(kind);
+    r.t+=550;
+    const old=JSON.parse(JSON.stringify(c.on)),[,again]=made(JSON.parse(JSON.stringify(r.save(T0))));
+    assert.deepEqual(again.pending(),old);
+    assert.ok(again.place.every(Number.isFinite));
+    assert.equal(again.R.t-again.on.t0,550);
+    again.R.t+=171;
+    again.second();
+    assert.equal(again.on,null);
+    assert.equal(again.history.length,1);
+    assert.equal(again.history[0].by,"steward");
+    assert.equal(again.history[0].title,old.t);
+    const [,last]=made(JSON.parse(JSON.stringify(again.R.save(T0))));
+    assert.equal(last.pending(),null);
+    assert.deepEqual(last.history,again.history);
+  }
+});
+
+test("Returning after a longer absence settles once and uses the town’s prices",()=>{
+  const [r]=find("quarrel");
+  const save=JSON.parse(JSON.stringify(r.save(T0)));
+  save.court.pending.opts=[{k:"both",cost:{gold:-45}}];
+  save.court.pending.mild="a";
+  const [town,c]=made(save),was=town.res.gold;
+  c.away(2);
+  assert.equal(c.on.k,"quarrel");
+  c.away(4);c.away(5);
+  assert.equal(town.res.gold,was-12);
+  assert.equal(c.pending(),null);
+  assert.equal(c.history.length,1);
+  assert.equal(c.history[0].by,"steward");
+});
+
+test("Discard stale or malformed petitions without changing older save data",()=>{
+  const [r]=find("wed"),save=JSON.parse(JSON.stringify(r.save(T0))),good=save.court.pending;
+  for(const bad of [undefined,{}, {k:"constructor"}, {k:"unknown"}, {labels:[]}, {t0:1e6}, {who:[good.who[0]]}, {who:[1e9,12]}, {who:[good.who[0],good.who[0]]}]){
+    save.court.pending=bad===undefined?undefined:{...good,...bad};
+    if(bad && !Object.keys(bad).length)save.court.pending={};
+    const [town,c]=made(save);
+    assert.equal(c.pending(),null);
+    assert.equal(town.res.gold,900);
+    assert.equal(c.history.length,0);
+  }
+});

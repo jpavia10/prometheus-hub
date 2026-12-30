@@ -310,12 +310,13 @@ test("fort163 D3: post-raid report tracks fell (with kin), mended, looted, wonBa
   assert.match(histText, /Traders arrived/);
 });
 
-test("fort163 release hygiene: DEPLOY_STAMP.txt and sw.js bumped to fort163 and precache new modules", () => {
+test("fort163 release hygiene: the same release, at least 163, with all three modules precached", () => {
   const root = path.resolve(process.cwd());
   const stamp = fs.readFileSync(path.join(root, "DEPLOY_STAMP.txt"), "utf8");
   const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-  assert.match(stamp, /fort163-places9/);
-  assert.match(sw, /fort163-places9/);
+  const release = stamp.match(/fort(\d+)-places9/);
+  assert.ok(Number(release?.[1]) >= 163);
+  assert.equal(sw.match(/fort\d+-places9/)?.[0],release[0]);
   assert.match(sw, /building-inventory\.js/);
   assert.match(sw, /defense-rating\.js/);
   assert.match(sw, /raid-report\.js/);

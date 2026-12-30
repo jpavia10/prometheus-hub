@@ -72,3 +72,7 @@ The [branch handoff](../agents/handoffs/astra-warehouse.md) covers bay inspectio
 ## 2026-12-29 · Cart returns and woodcutters
 
 [Warehouse, reload and blocked-yard checks](../agents/handoffs/astra-cart-returns.md). Muse integrates after #300 and #301.
+
+## 2026-12-30 · Fort 164
+
+[Reopen live requests and preserve the court record](../agents/handoffs/astra-town-news.md). Sebastian to integrate and verify.

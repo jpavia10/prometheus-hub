@@ -394,3 +394,7 @@ Preview only. Gallery → Story sky in Mythos and revised Theatre masks use the 
 ## Fort 161 candidate · 29 December
 
 [Partial cart refunds and winter fuel](docs/agents/handoffs/astra-cart-returns.md) follows the quarry changes in #301. The run uses isolated browser profiles.
+
+## 2026-12-30 · Fort 164
+
+[Town news, reload and phone warning checks](docs/agents/handoffs/astra-town-news.md) are ready for integration over Fort 163. Owner playtest pending.

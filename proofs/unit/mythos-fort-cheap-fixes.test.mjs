@@ -8,7 +8,11 @@ test("toast sits above side rail and roost treats side as obstacle", () => {
 test("casualty records carry age and role; adult threshold 14 is stated on person card", async () => {
   const { ADULT } = await import(J + "villagers.js"); assert.equal(ADULT, 14);
   assert.match(read("pillars/mythos/fort/js/realm.js"), /age: who \? V\.age\(who\) : null, role: who \? V\.trade\(who\)/);
-  assert.match(read("pillars/mythos/fort/js/main.js"), /Age \$\{m\.age\}.*m\.role.*Fell in the raid/);
+  // Fort 163 moved these details into the shared live and saved report.
+  const { buildRaidReportData, renderRaidReport } = await import(J + "raid-report.js");
+  const report = buildRaidReportData({}, { lost: [{ name: "Alice", age: 23, role: "Miller" }] });
+  const rows = renderRaidReport((tag, attrs, ...parts) => parts.flat().join(" "), null, report);
+  assert.match(rows.join(" "), /Who fell Alice Age 23 · Miller/);
   assert.match(read("pillars/mythos/fort/js/townsfolk.js"), /age < 14 \? "Child" : "Adult"/);
 });
 test("unfinished buildings grant no cap and production cannot exceed cap", async () => {
