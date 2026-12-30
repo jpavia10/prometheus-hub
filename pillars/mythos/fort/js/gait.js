@@ -54,9 +54,9 @@ export function stroll(w, t, o = {}) {
 /* ---------- how somebody of his size goes at that speed ---------- */
 /* v: tiles a second, tall: how tall he is on the picture, in tiles. A foot stays where it was put down, and with the legs the model has one round of both then takes him 2 × sin(amp) × his scale further (the test works it out from the joints). So the swing of the
    thigh (amp) follows from how fast he goes and how often he steps. Faster is longer steps first and quicker ones after. load: shorter and quicker; old: shorter still. */
-export const LEG = 2 / .92;
+export const LEG = 2 / .92; const MOST = LEG * .78; /* no longer than his legs reach: beyond that he has to step quicker */
 export function gait(v, tall, load = 0, old = 0, o = {}) {
-  const p = v / tall, f = Math.min(2.7, (.80 + .30 * p) * (1 + .14 * load + .16 * old)), L = Math.max(.12, p / f); /* how far in one round, in his own heights */
+  const p = v / tall, f = Math.min(2.7, Math.max(p / MOST, (.80 + .30 * p) * (1 + .14 * load + .16 * old))), L = Math.max(.12, p / f); /* how far in one round, in his own heights */
   o.amp = Math.asin(clamp(L / LEG, 0, .78)); o.per = TAU / (L * tall); /* what a tile adds to the phase */ o.run = p > 2.3; return o;
 }
 
@@ -96,13 +96,13 @@ const G = {};
    here and comes up there. Whoever moves as he should is left exactly where the town has him.
    o: { n: which picture this is, dt, calm: false when the view itself has jumped (then all are simply there), tall, load, old, open(x0, y0, x1, y1), high(x, y), from: the door he comes out of if he was not on the picture until now, there: true and he does not come at all, but is simply there (at the edge of the picture, say) } */
 export function follow(q, x, y, h, a, act, ph, gear, o) {
-  const dt = o.dt, fresh = q.seen < 0 || !o.calm; if (!fresh && STROKES.has(act)) { q.idle = Math.abs(ph - q.was) < 1e-5 ? q.idle + dt : 0; if (q.idle > .25) act = gear ? 0 : 40; } let walk = WALKS(act); /* no time has gone by: whatever is new is simply so */ const still = dt <= 0;
+  const dt = o.dt, fresh = q.seen < 0 || !o.calm; if (!fresh && STROKES.has(act)) { q.idle = Math.abs(ph - q.was) < 1e-5 ? q.idle + dt : 0; if (q.idle > .25) act = gear ? 0 : 40; } let walk = WALKS(act), hop = false; /* no time has gone by: whatever is new is simply so */ const still = dt <= 0;
   if (fresh) { q.x = q.tx = x; q.y = q.ty = y; q.h = h; q.a = a; q.act = act; q.was = ph; q.w = 1; q.v = 0; q.amp = walk ? -1 : 0; q.way = q.turning = 0; q.vis = o.calm && !still && !o.there ? 0 : 1; q.gear = gear; q.last = ph; if (o.calm && !still && o.from) { q.x = o.from[0]; q.y = o.from[1]; q.h = o.high ? o.high(q.x, q.y) : h; q.a = Math.atan2(x - q.x, y - q.y); q.way = 1; q.act = walk ? act : 1; q.amp = 0; q.gear = walk ? gear : null; } }
-  else if (hyp(x - q.tx, y - q.ty) > .06 + 3.4 * dt) { /* somewhere else all at once: a step or two he takes in any case */ const e = hyp(x - q.x, y - q.y); q.way = still ? 0 : e < .95 || e < 2.6 && o.open && o.open(q.x, q.y, x, y) ? 1 : 2; }
-  /* how fast the place he is wanted at goes on itself */ const goes = still || fresh ? 0 : Math.min(2.4, hyp(x - q.tx, y - q.ty) / dt); q.seen = o.n; q.tx = x; q.ty = y; const x0 = q.x, y0 = q.y;
+  else if (hyp(x - q.tx, y - q.ty) > .06 + 3.4 * dt) { /* somewhere else all at once: a step or two he takes in any case */ hop = true; const e = hyp(x - q.x, y - q.y); q.way = still ? 0 : e < .95 || e < 2.6 && o.open && o.open(q.x, q.y, x, y) ? 1 : 2; }
+  /* how fast the place he is wanted at goes on itself */ let goes = still || fresh ? 0 : Math.min(2.4, hyp(x - q.tx, y - q.ty) / dt); q.seen = o.n; q.tx = x; q.ty = y; const x0 = q.x, y0 = q.y;
   if (q.way === 2) { /* gone here ... */ q.vis -= dt / OUT; if (q.vis > 0) return q; q.vis = 0; q.way = 0; q.x = x; q.y = y; q.h = h; q.a = a; q.act = act; q.gear = gear; q.w = 1; q.amp = walk ? -1 : 0; q.was = q.last = ph; return q; }
   if (q.vis < 1) q.vis = Math.min(1, q.vis + dt / IN);
-  if (q.way === 1) { /* he walks over */ const dx = x - q.x, dy = y - q.y, d = hyp(dx, dy), s = Math.min(2.7, Math.min(1.1, (o.pace || .55) + d * .4) + goes) * dt; if (d <= s + .004) { q.way = 0; q.x = x; q.y = y; q.h = h; } else { q.x += dx / d * s; q.y += dy / d * s; q.h = o.high ? o.high(q.x, q.y) : h; a = Math.atan2(dx, dy); act = WALKS(act) ? act : 1; walk = true; } }
+  if (hop) goes = 0; if (q.way === 1) { /* he walks over */ const dx = x - q.x, dy = y - q.y, d = hyp(dx, dy), s = Math.min(2.7, Math.min(1.1, (o.pace || .55) + d * .4) + goes) * dt; if (d <= s + .004) { q.way = 0; q.x = x; q.y = y; q.h = h; } else { q.x += dx / d * s; q.y += dy / d * s; q.h = o.high ? o.high(q.x, q.y) : h; a = Math.atan2(dx, dy); act = WALKS(act) ? act : 1; walk = true; } }
   else { q.x = x; q.y = y; q.h = h; }
   /* which way he faces: as he is told, unless it is all at once */ const da = round(a, q.a); if (Math.abs(da) > .45 + 2 * dt && !still) q.turning = 1; if (q.turning && !still) { const s = clamp(da * (1 - Math.exp(-11 * dt)), -9 * dt, 9 * dt); if (Math.abs(da) < .03) { q.a = a; q.turning = 0; } else q.a += s; } else if (!q.turning) q.a = a;
   /* how fast he really goes. Some walk where they are, in a wheel or at a mill: their phase says so */ let d = hyp(q.x - x0, q.y - y0); if (walk && d < 1e-5 && !fresh) { const e = Math.abs(ph - q.was); if (e < 2.5) d = e / 26; } q.was = ph;
