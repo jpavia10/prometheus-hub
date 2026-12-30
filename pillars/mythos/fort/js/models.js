@@ -1,4 +1,4 @@
-import { quarryFace, quarryPreview } from "./quarrykit.js";
+import { pitFloor, pitLedge, pitRail, pitCut, pitHead, pitDock, quarryFace, quarryPreview } from "./quarrykit.js";
 import { home } from "./homes.js";
 import { SIZED } from "./plan.js";
 /* What every piece looks like, at every level. Each model is a function (B, l): B is the kit in build.js, l the level 1..5.
@@ -28,7 +28,7 @@ function hall(B, l, o) {
 }
 
 export const MODELS = {
-  quarryFace, quarryPreview,
+  pitFloor, pitLedge, pitRail, pitCut, pitHead, pitDock, quarryFace, quarryPreview,
   /* what is only for show */ ...DECOR,
   /* ---------- housing (delegated to sizable homes.js renderer so MODELS and home_... never diverge) ---------- */
   house(B, l) { return home(B, SIZED.get("house"), l, 0, false, [0, 0], "house"); },

@@ -226,13 +226,15 @@ function siteWaitingOutput(R, comp, type) {
   const waiting = {};
   let totalWaiting = 0;
   if (!R || !R.yards) return { waiting, totalWaiting };
-  const visitedYards = new Set();
+  const visitedYards = new Set(), members = new Set(comp.map(b=>b.id));
   for (const b of comp) {
     const yardKeys = [b.id, `${type}|${b.x >> 2}|${b.y >> 2}`];
     for (const yk of yardKeys) {
       if (visitedYards.has(yk)) continue;
       const y = R.yards.get(yk);
       if (!y || !y.goods) continue;
+      // One collection cell can straddle two disconnected cuts.
+      if (type==="quarry" && y.b?.id!=null && !members.has(y.b.id)) continue;
       visitedYards.add(yk);
       for (const [g, qty] of Object.entries(y.goods)) {
         if (!(qty > 0)) continue;
@@ -381,4 +383,93 @@ export function siteFor(R, blockOrId) {
   if (!id) return null;
   const type = typeof blockOrId === "object" && blockOrId && blockOrId.type ? [blockOrId.type] : null;
   return connectedSites(R, type).find((s) => s.tiles.some((t) => t.id === id)) || null;
+}
+
+// One graph per footprint. Reuse the extraction engine's edge masks, depth
+// tiers and equipment allotment. No site or animation fields enter a save.
+export const PIT_DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
+export const pitXY=(x,y)=>x+","+y;
+export function pitLayout(tiles,camp) {
+  const grid=new Map();
+  const input=tiles.map(t=>({...t,type:"quarry",id:t.id??pitXY(t.x,t.y)}));
+  const sites=connectedSites({w:{town:()=>input,camp}}, "quarry");
+  for(const site of sites){
+    const at=new Map(), list=[];
+    const anchors=new Set(site.equipment.anchors.map(a=>a.tileId));
+    // An unmechanised floor still needs one set of rollers.
+    const landing=site.staging.tileId;
+    if(!anchors.size)anchors.add(landing);
+    const faces=[...site.tiles].sort((a,b)=>a.y-b.y||a.x-b.x);
+    for(const t of faces){
+      const head=anchors.has(t.id);
+      const machine=head?(site.grade>=4?3:site.grade>=3?2:1):0;
+      const cell={...t,site,head,machine,landing:t.id===landing,rails:0,
+        variant:Math.floor(t.phaseOffset*997)%4,
+        offset:faces.length===1?0:(t.phaseOffset*.28+list.length*.381966)%1};
+      at.set(t.id,cell);list.push(cell);grid.set(pitXY(t.x,t.y),cell);
+    }
+    const dock=at.get(landing), equipment=list.filter(t=>t.head);
+    // An apron needs open land in front of it, even on the inside of an L.
+    // Keep the single tile's orientation under the player's control.
+    const [cx,cy]=camp||[dock.x+.5,dock.y+2];
+    const facing=i=>{
+      const [dx,dy]=PIT_DIRS[i];
+      return (cx-dock.x-.5)*dx+(cy-dock.y-.5)*dy;
+    };
+    dock.exit=faces.length===1?2:[2,1,3,0].filter(i=>!(dock.mask&(1<<i)))
+      .sort((a,b)=>facing(b)-facing(a))[0];
+    dock.dockYaw=(2-dock.exit)*Math.PI/2;
+    // Route only over face-adjacent tiles. Stop the rails at the edge
+    // of a concave site and never bridge the unowned gap of a U.
+    const queue=[dock];dock.distance=0;
+    for(let i=0;i<queue.length;i++){
+      const t=queue[i];
+      for(let j=0;j<4;j++){
+        if(!(t.mask&(1<<j)))continue;
+        const [dx,dy]=PIT_DIRS[j],n=grid.get(pitXY(t.x+dx,t.y+dy));
+        if(!n||n.distance!==undefined)continue;
+        n.distance=t.distance+1;n.next=t;
+        t.rails|=1<<j;n.rails|=1<<((j+2)%4);
+        queue.push(n);
+      }
+    }
+    // Start the shuttle at a remote bench and end on the shared apron.
+    const route=[];
+    for(let t=queue.at(-1);t;t=t.next)route.push(t);
+    Object.assign(site,{cells:list,dock,heads:equipment,route,yards:[],transport:0});
+    for(const t of list){
+      // Cut into an outer stratum when possible. Interior bays take their
+      // bearings from a free side of the track. Leave the apron clear.
+      const sides=[0,1,2,3].map(i=>(i+t.variant)%4);
+      const edge=sides.find(i=>!(t.mask&(1<<i)))??sides.find(i=>!(t.rails&(1<<i)))??sides[0];
+      t.cutYaw=-edge*Math.PI/2;
+      t.signature=[t.mask,t.variant,t.rails,t.depthTier,t.machine,t.exit,site.grade].join("/");
+    }
+  }
+  return {grid,sites};
+}
+
+export function linkPits(R,faces) {
+  const blocks=Array.from(faces.values(),q=>q.b);
+  const key=[R.w.camp,...blocks.map(b=>[b.id,b.x,b.y,b.level||1,b.rotation||0].join("/"))].join("|");
+  if(R.pitPlan?.key!==key)R.pitPlan={...pitLayout(blocks,R.w.camp),key};
+  for(const [id,q] of faces){
+    q.cell=R.pitPlan.grid.get(pitXY(q.b.x,q.b.y));
+    q.cell.face=q;
+  }
+  // Preserve the original shared yard keys. When two separate pits use
+  // the same carrier yard, only its current owner displays the pile.
+  for(const site of R.pitPlan.sites)site.yards=[];
+  for(const [key,y] of R.yards){
+    if(typeof key!=="string" || !key.startsWith("quarry|"))continue;
+    const host=faces.get(y.b.id)?.cell;
+    if(!host)continue;
+    const {site}=host,{dock}=site;
+    site.yards.push(y);
+    // The haul queue still owns every key and quantity. Porters assigned
+    // to different collection cells now approach the same loading deck.
+    const yaw=site.cells.length===1?(dock.face.b.rotation||0)*Math.PI/2:dock.dockYaw;
+    y.x=dock.x+.5+.34*Math.sin(yaw);
+    y.y=dock.y+.5+.34*Math.cos(yaw);
+  }
 }

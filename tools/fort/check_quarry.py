@@ -113,9 +113,27 @@ def exercise(page, shots, desktop):
         bill = [a - b for a, b in zip(before, page.evaluate("testPit.bag()"))]
         print("Debited timber, beams, planks", bill)
         assert all(abs(x - n * y) < 1e-6 for x, y in zip(bill, [30, 18, 12])), bill
+        progress = page.evaluate("""() => {
+          const {F,R,b,select}=testPit, id=R.layAt(b.x,b.y), w=R.works[id];
+          if(!w)throw Error('No paid job to inspect');
+          for(let i=0;i<6400 && w.t<w.T*.54;i++){
+            R.step(.1);
+            for (const e of R.events.splice(0)) F.C.heard(e);
+          }
+          F.C.count(); select(); F.draw(24.3);
+          return w.t/w.T;
+        }""")
+        assert .5 < progress < 1, progress
+        card.get_by_role("button", name="Watch construction",exact=True).tap()
+        view.wait_for(state="visible")
+        page.evaluate("testPit.F.draw(24.4)")
+        print("Building",n,round(progress,2),view.inner_text()[:130],flush=True)
+        assert "Quarry" in view.inner_text()
+        shot(f"building-{n}")
+        back()
         steps, built, output = page.evaluate(BUILD)
         assert built == level + 2 and output > rate
-        print("Crew finished after", steps, "simulation steps")
+        print("Crew finished in", steps, "further simulation steps")
 
     stock = "testPit.R.yards.get('quarry|623|627').goods.stone"
     waiting = page.evaluate(stock)
@@ -157,7 +175,7 @@ if __name__ == "__main__":
                                 is_mobile=True, service_workers="block")
         page.set_default_timeout(180000)
         errors = []
-        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("pageerror", lambda e: (print(e,flush=True),errors.append(str(e))))
         page.goto(args.base.rstrip("/") + "/pillars/mythos/fort/?keep=1&crew=1&hour=14")
         page.wait_for_function("window.__fortReady===true")
         exercise(page, args.shots, args.desktop)

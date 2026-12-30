@@ -1,3 +1,4 @@
+import { pitLayout, pitXY } from "./extraction.js";
 /* The renderer. The camera never tilts out of its isometric family, so detail, culling and shadows can all be decided once per
    view: the visible squares are gathered, their pieces copied into one instance list per model, and everything is drawn in a few
    hundred calls whether the world holds ten thousand pieces or a hundred thousand. */
@@ -95,7 +96,26 @@ ready(b, L = [0, 1]) { const M = this.maker; if (!M) return; for (const key of d
     const foot = p.feet.get(q); if (foot) { out.count++; this.stand(out, n, lv, x, y, foot, sd); return; }
     out.count++; const near = (i) => L.tile(x + DIRS[i][0], y + DIRS[i][1]);
     if (T.surface) { if (n === "orchard") this.tree(out, "apple", cx + (hash2(x, y, 1) - .5) * .22, g, cz + (hash2(x, y, 2) - .5) * .22, .98 + .16 * sd + lv * .03, sd); else if (n === "vineyard") this.piece(out, "vines:" + lv + ":p", cx, g, cz, 0, 0, sd); else if (n === "bridge") { const s = (i) => { const o = near(i); return o === IDX.bridge ? 2 : o === IDX.road || o === IDX.gate || o === IDX.street || o === IDX.plaza ? 3 : 0; }; const z = s(0) + s(2), h = s(1) + s(3), yaw = z === h ? rot * HP : z > h ? 0 : HP; this.piece(out, "bridgeDeck:" + lv + ":p", cx, g, cz, yaw, 0, sd); const side = yaw ? [0, 2] : [1, 3]; for (const i of side) if (near(i) !== IDX.bridge) this.piece(out, "bridgeRail:" + lv + ":p", cx, g, cz, (i - 1) * HP, 0, sd); } else if (n === "quarry" && p.owner === "joseph") {
-      this.piece(out,"quarryFace:"+lv,cx,g,cz,rot*HP,0,sd);
+      const cell=(this.pitPreview || this.sites?.R?.pitPlan?.grid)?.get(pitXY(x,y));
+      if(!cell) this.piece(out,"quarryFace:"+lv,cx,g,cz,rot*HP,0,sd);
+      else {
+        const grade=cell.site.grade, single=cell.site.cells.length===1;
+        const angle=single?rot*HP:0;
+        const part=(what,style,yaw=angle)=>this.piece(out,what+":"+style,cx,g,cz,yaw,0,sd);
+        part("pitFloor",cell.depthTier?2:1,cell.cutYaw);
+        for(let i=0;i<4;i++){
+          // Tall stepped cut on the back, low front lip. Open the downhill
+          // approach at the landing instead of boxing the wagon into a pit.
+          if(!(cell.mask&(1<<i)) && i!==cell.exit){
+            const high=i===0 || (i===3&&!cell.landing);
+            part("pitLedge",1+(cell.variant+i)%2+(high?2:0),angle-i*HP);
+          }
+          if(grade>=2 && cell.rails&(1<<i))part("pitRail",grade,-i*HP);
+        }
+        if(cell.head)part("pitHead",grade);
+        else if(!cell.landing)part("pitCut",1+cell.variant%2,cell.cutYaw);
+        if(cell.landing)part("pitDock",grade,angle+cell.dockYaw);
+      }
     } else if (n === "quarry") { const h = hash2(x, y, 3); if (h < .5) this.piece(out, "cut:" + (1 + (h * 10 | 0)) + ":p", cx, g, cz, (h * 97 | 0) * HP, 0, sd); } else if (n === "pasture") { if (sd < .085) (sd < .06 ? out.sheep : out.cow).push(x + .1, y + .1, x + .9, y + .9, g, hash2(x, y, 5), 1, 1); } else if (n === "garden" && sd < .16) this.tree(out, "shrub", cx + (sd - .08) * 3, g, cz + .1, .46 + sd, sd * 6); else if (n === "pond" && sd < .10) { let e = 0; for (let i = 0; i < 4; i++) if (!TYPES[NAMES[near(i) - 1]]?.water) e = 1; if (e) this.piece(out, "reeds:" + (1 + (sd * 40 | 0) % 3), cx, g - .26, cz, sd * 60, 0, sd, .8); else this.piece(out, "lily:1:p", cx, g - .235, cz, sd * 60, 0, sd); } return; }
     if (T.flora) { const jx = (hash2(x, y, 1) - .5) * .26, jz = (hash2(x, y, 2) - .5) * .26; const base = { oak: 1.42, pine: 1.55, birch: 1.42, willow: 1.50, blossom: 1.40 }[T.flora]; let k = T.flora; if (n === "tree" && hash2(x, y, 6) < .16) k = hash2(x, y, 8) < .5 ? "poplar" : "birch"; this.tree(out, k, cx + jx, g, cz + jz, base * (.80 + .075 * lv + .16 * sd), sd); return; }
     const R = this.runs; if (n === "wall") { R.drawWall(this, out, x, y, g, sd); return; }
@@ -220,7 +240,19 @@ ready(b, L = [0, 1]) { const M = this.maker; if (!M) return; for (const key of d
   /* how a few tiles of Joseph's stand, or would stand: their models, each placed as the picture places it (draw.js, placed). tiles: [{ x, y, type, level, rot, stack, steps }]; without a type, as it is now */
   standing(tiles, around = []) {
     const L = this.land, p = L.plots.find((q) => q.owner === "joseph"), A = ["type", "level", "rot", "stack", "steps"], keep = [], feet = [], out = blankOut(), me = { ...p, auto: false }, held = this.sites; for (const t of [...around, ...tiles]) { if (t.type === undefined) continue; const q = (t.y - p.y0) * PLOT + t.x - p.x0; keep.push([q, ...A.map((n) => p[n][q])]); p.type[q] = t.type ? IDX[t.type] : 0; p.level[q] = t.level || 1; p.rot[q] = t.rot || 0; p.stack[q] = t.stack || 0; p.steps[q] = t.steps || 0; if (t.foot) { feet.push([q, p.feet.get(q)]); p.feet.set(q, t.foot); } }
-    this.runs.clear(); this.sites = null; try { for (const t of tiles) this.tile(out, me, t.x, t.y); } finally { this.sites = held; for (const k of keep.reverse()) A.forEach((n, i) => { p[n][k[0]] = k[i + 1]; }); for (const [q, f] of feet) f ? p.feet.set(q, f) : p.feet.delete(q); this.runs.clear(); }
+    // During a paid paint/upgrade the live footprint is still the old one.
+    // Compile the at-completion benches and supports into the actual job.
+    const prev=this.pitPreview;
+    if(tiles.some(t=>t.type==="quarry")){
+      const patch=new Map((held?.R?.w?.town?.()||[]).filter(b=>b.type==="quarry").map(b=>[pitXY(b.x,b.y),b]));
+      for(const t of [...around,...tiles]){
+        const key=pitXY(t.x,t.y);
+        if(t.type==="quarry")patch.set(key,{...t,id:key});
+        else if(t.type!==undefined)patch.delete(key);
+      }
+      this.pitPreview=pitLayout([...patch.values()],held?.R?.w?.camp).grid;
+    }
+    this.runs.clear(); this.sites = null; try { for (const t of tiles) this.tile(out, me, t.x, t.y); } finally { this.pitPreview=prev; this.sites = held; for (const k of keep.reverse()) A.forEach((n, i) => { p[n][k[0]] = k[i + 1]; }); for (const [q, f] of feet) f ? p.feet.set(q, f) : p.feet.delete(q); this.runs.clear(); }
     const list = []; for (const [key, l] of out.items) { const m = matOf(key), how = m === "seg" ? 1 : m === "arm" ? 2 : m === "obj" ? 0 : -1; if (how < 0) continue; for (let i = 0; i < l.n; i++) list.push([key, how, [...l.A.subarray(i * 4, i * 4 + 4)], [...l.B.subarray(i * 4, i * 4 + 4)]]); } return list;
   }
   /* a picture of one piece, taken with the same light as the land: returns ImageData */

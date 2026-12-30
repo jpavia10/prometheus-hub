@@ -64,3 +64,7 @@ The [branch handoff](../agents/handoffs/astra-warehouse.md) covers bay inspectio
 ## 2026-12-29 · Dispatch cross-reference
 
 [Site reports and a regression test for cart starvation](../agents/handoffs/astra-dispatch.md). Integration stays with Muse.
+
+## 2026-12-29 · Connected quarry cross-reference
+
+[Connected works and evidence](../agents/handoffs/astra-quarries.md) after #300. See [session handoff guidance](../agents/prompts/fort-next.md) for direct owner feedback and separate playtest reports.

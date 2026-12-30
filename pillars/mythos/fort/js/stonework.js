@@ -40,7 +40,12 @@ export function quarryFaces(R){
 
 export function quarryReceipt(y,amount){
   if(!(amount>0 && y.weight>0))return;
-  for(const q of y.faces) q.turn=(q.turn+amount*q.weight/y.weight/lotSize(q.b))%1;
+  for(const q of y.faces){
+    const credit=amount*q.weight/y.weight;
+    q.turn=(q.turn+credit/lotSize(q.b))%1;
+    const site=q.cell?.site;
+    if(site)site.transport=((site.transport||0)+credit/(site.cells.length*Math.max(5,site.route.length*.7)))%1;
+  }
 }
 
 const ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
@@ -69,4 +74,35 @@ export function quarryPose(grade,t){
     t<.82?'Lowering onto the skids':t<.88?'Releasing the sling':'Returning the hook';
   return {tilt,x,z,top,hook,line,stage,loaded,rise,blockX:loaded?x:FACE,
     blockZ:loaded?z:TRACK,drum:(hook-BED-LOAD-BRIDLE)/.036,stroke:t/.30*Math.PI*8};
+}
+
+export function pitStock(site){
+  return site.yards.reduce((n,y)=>n+(y.goods.stone||0),0);
+}
+export function pitStage(q){
+  const c=q?.cell;
+  if(!c || c.site.cells.length===1)return q?.turn||0;
+  return (q.turn+c.offset)%1;
+}
+
+// The shuttle and its follow camera share this pose. At a junction, round
+// off just the last handspan instead of snapping the cart through 90 degrees.
+export function pitCargo(site){
+  return site.grade>=2 && site.route.length>1 && site.transport<.5 ?
+    Math.min(6,Math.floor(pitStock(site))) : 0;
+}
+export function pitCart(site,L){
+  const {route,transport}=site;
+  if(site.grade<2 || route.length<2)return null;
+  const last=route.length-1, p=(.5-.5*Math.cos(transport*2*Math.PI))*last;
+  const sample=d=>{
+    d=Math.max(0,Math.min(last,d));
+    const j=Math.min(last-1,Math.floor(d)),a=route[j],b=route[j+1];
+    return [a.x+.5+(b.x-a.x)*(d-j),a.y+.5+(b.y-a.y)*(d-j)];
+  };
+  const [x0,z0]=sample(p-.105),[x1,z1]=sample(p+.105),[x2,z2]=sample(p);
+  const x=p<.105||p>last-.105?x2:(x0+2*x2+x1)/4;
+  const z=p<.105||p>last-.105?z2:(z0+2*z2+z1)/4;
+  const h=L.heightAt(x,z)+.067;
+  return {x,z,h,yaw:Math.atan2(x1-x0,z1-z0),load:pitCargo(site)};
 }

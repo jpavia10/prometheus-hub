@@ -32,6 +32,15 @@ export class Sites {
   still(x, y) { for (const j of this.jobs.values()) if (j.still && j.b.x === x && j.b.y === y) return j.still; return null; }
   same(w, b, now, was) { if (w.k !== "grow" || !now || !was || homely(b.type) || b.type === "tower" || (w.was.level || 1) !== (b.level || 1)) return null; const at = (q, o) => { const K = coreOf(planOf(o)); return K && [q.x0 + K.i, q.y0 + K.j, K.up, q.face, K.n, K.w, K.d].join(); }; if (at(now, b) !== at(was, w.was)) return null; const K = coreOf(planOf(b)), big = K.n > 1; return { key: coreKey(b.type, big) + ":" + (b.level || 1), x: now.x0 + K.i + K.w / 2, y: this.ground(now) + K.up * FLOOR, z: now.y0 + K.j + K.d / 2, yaw: now.face * Math.PI / 2, k: big ? 1 : CORE_K }; }
   sync() {
+    // Extending a long cut can relocate a shared hoist several chunks away.
+    // Invalidate changed geometry only, never on a receipt or camera pan.
+    const plan=this.R.pitPlan;
+    if(plan!==this.pits){
+      for(const [key,tile] of plan?.grid||[]){
+        if(this.pits?.grid.get(key)?.signature!==tile.signature)this.S.touch(tile.x,tile.y);
+      }
+      this.pits=plan;
+    }
     const R = this.R, seen = new Set(); let made = 0; for (const id in R.works) { const w = R.works[id], b = R.about(id, w); if (!b) continue; seen.add(id); let j = this.jobs.get(id); const sig = [w.k, w.T, b.x, b.y, b.level, b.foot].join(); if (j && j.sig === sig) { j.w = w; j.b = b; continue; } if (made) continue; made++; if (j) this.drop(id); this.jobs.set(id, j = this.make(id, w, b, sig)); this.rehide(); }
     for (const id of [...this.jobs.keys()]) if (!seen.has(id)) this.drop(id, true);
   }
