@@ -73,6 +73,48 @@ export const BATHS = {
     if (stone) { whisk(B, [xe + .035, .36, .10], [xe + .12, .035, .16], 1); whisk(B, [xe + .035, .33, .00], [xe + .10, .03, .03], 2); if (two) for (let i = 0; i < 3; i++) whisk(B, [xe + .06 + i * .10, .36, .14 + .02 * i], [xe + .065 + i * .10, .20, .14 + .02 * i], i + 3); lamp(B, x + (great ? .24 : .20), .36, zf + .055); }
     /* a trough cut from one stone, for those who come out red */ if (two) B.at(TROUGH[0] - .72, .025, TROUGH[1] + .02, .03, () => { const L = .52, D = .20, H = .125, S = ST("#a9a293"); for (const s of [-1, 1]) { B.box(0, .018, s * (D / 2 - .016), L, H, .032, S); B.box(s * (L / 2 - .016), .018, 0, .032, H, D - .064, S); B.box(s * (L / 2 - .07), 0, 0, .07, .020, D - .02, ST("#8f8878")); } B.poly([[-L / 2 + .03, .118, D / 2 - .03], [L / 2 - .03, .118, D / 2 - .03], [L / 2 - .03, .118, -D / 2 + .03], [-L / 2 + .03, .118, -D / 2 + .03]], { m: M.WATER, c: "#5f8f9e", ao: 1 }); B.fine(() => { for (let i = 0; i < 6; i++) { const u = (i - 2.5) * .080, A = []; for (let j = 0; j < 7; j++) { const a = j / 7 * TAU; A.push([u + cos(a) * .022, .080 + sin(a) * .026, D / 2 + .0012]); } B.poly(A, ST(i % 2 ? "#8f8878" : "#bfb7a6")); } }); });
     if (great) { B.at(x - .20, 0, zf + .20, 0, () => { tub(B, -.22, .026, .02, .135, .13, 1, .5); }); for (const s of [-1, 1]) hanging(B, x + s * .30, .40, zf + .34, .9, .05); pail(B, x + .40, .026, zf + .26, 1, { up: 1 }); airing(B, 1.24, .30, HP, .40, 3, 1); } else if (two) hanging(B, xe + .30, .36, .30, .9, .05);
+    /* ---------- CF-CIVIC-08 plate-matched close-up architectural craft (LOD 0 only, zero LOD 1/2 cost) ---------- */
+    B.fine(() => {
+      const FE = { m: M.METAL, c: IRON }, BRASS = { m: M.METAL, c: "#d4a442" };
+      if (!stone) {
+        /* hanging warm brass gable lantern under front ridge apex (bathhouse-lv1 plate) */
+        B.bar([x, .72, zf - .004], [x, .72, zf + .046], .009, FE);
+        B.box(x, .690, zf + .038, .008, .034, .008, { ...FE, bottom: 1 });
+        B.box(x, .654, zf + .038, .028, .038, .028, { m: M.GLOW, c: "#ffb04e", bottom: 1 });
+        B.box(x, .692, zf + .038, .036, .009, .036, { ...FE, bottom: 1 });
+        /* wall-mounted timber towel shelf with folded linen stacks */
+        B.box(x + .30, .25, zf + .022, .17, .014, .048, { ...PK(OAK), bottom: 1 });
+        B.box(x + .26, .264, zf + .022, .052, .026, .038, { m: M.CLOTH, c: LINEN, bottom: 1 });
+        B.box(x + .33, .264, zf + .022, .050, .020, .038, { m: M.CLOTH, c: "#5a7490", bottom: 1 });
+      } else {
+        /* carved limestone & gilded lion-head medallion relief above the portal (bathhouse-lv3/5 plates) */
+        const my = great ? .625 : two ? .585 : .475;
+        B.box(x, my, zf + .008, .125, .092, .018, { ...ST("#ded3ba"), bottom: 1 });
+        B.lathe(x, zf + .022, [[.018, my + .026], [.032, my + .046], [.018, my + .066]], 8, BRASS);
+        /* wrought-iron scroll bracket + hanging copper ewer-and-basin guild sign */
+        const sx = x - .42, sy = two ? .68 : .46;
+        B.box(sx, sy, zf + .062, .014, .014, .142, { ...FE, bottom: 1 });
+        B.bar([sx, sy - .048, zf - .004], [sx, sy + .004, zf + .108], .008, FE);
+        B.box(sx, sy - .030, zf + .120, .008, .034, .008, { ...FE, bottom: 1 });
+        B.lathe(sx, zf + .120, [[.028, sy - .072], [.040, sy - .050], [.016, sy - .048]], 8, CU("#b4643c"));
+        B.box(sx, sy - .090, zf + .120, .030, .022, .030, { ...CU("#c9764a"), bottom: 1 });
+        /* matching glowing brass wall sconce on west side of the portal */
+        B.box(x - .22, .368, zf + .018, .012, .012, .042, { ...FE, bottom: 1 });
+        B.box(x - .22, .336, zf + .034, .024, .034, .024, { m: M.GLOW, c: "#ffae48", bottom: 1 });
+        B.box(x - .22, .370, zf + .034, .032, .009, .032, { ...FE, bottom: 1 });
+        if (great) {
+          /* twin carved stone fire-braziers flanking front porch (bathhouse-lv5 plate, clear of bathing() paths) */
+          for (const bx of [x - .19, x + .32]) {
+            const bz = zf + .38;
+            B.box(bx, .020, bz, .105, .072, .105, { ...ST("#ded3ba"), skip: "b" });
+            B.box(bx, .090, bz, .125, .018, .125, { ...ST("#cfc5b1"), bottom: 1 });
+            B.lathe(bx, bz, [[.030, .106], [.054, .142], [.056, .154], [.036, .150]], 6, BRASS);
+            B.box(bx, .144, bz, .048, .012, .048, { m: M.GLOW, c: "#ff8c38", bottom: 1 });
+            B.flame(bx, .178, bz, .38);
+          }
+        }
+      }
+    });
     B.room({ x, z, w: w - .10, d: d - .10, n: two ? 2 : 1, base: .03, st: .43, doors: [[0, .26, .40]] }); B.light(x, .3, zf + .1, 1.4, .3);
   },
 };

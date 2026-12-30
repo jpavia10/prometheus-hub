@@ -1,7 +1,7 @@
 /* What the town is made of, as things that can be picked up (Joseph, 23 Dec 2026: "raw timber plus processed planks. Some are beams some are planks").
    Wood is three goods: logs as they are felled, and beams and planks sawn from them. The top bar still says wood: that is the three together. */
 import { BILLS } from "./bills.js"; import { RARE } from "./traders.js";
-export const WOOD = ["logs", "beams", "planks"], GOODS = [...WOOD, "stone", "food", "iron", "gold"], CALL = { logs: "timber", beams: "beams", planks: "planks", stone: "stone", food: "food", iron: "iron", gold: "gold", wood: "wood" };
+export const WOOD = ["logs", "beams", "planks"], GOODS = [...WOOD, "stone", "food", "iron", "gold"], CALL = { logs: "timber", beams: "beams", planks: "planks", stone: "stone", food: "food", iron: "iron", gold: "gold", wood: "wood", water: "water", blankets: "blankets" };
 /* what else the town makes (Joseph, 23 Dec 2026: "I would like to have a hemp aspect ... make like tunics ... and you can just smoke it"; "expand more other resources"). These are counted one by one; the top bar keeps to its five.
    from: where it comes from. to: who uses it and what for. Nothing is here that nobody uses */
 export const WARE = {
@@ -63,7 +63,7 @@ export const WARE = {
 export const WARES = Object.keys(WARE), ALL = [...GOODS, ...WARES]; for (const g of WARES) CALL[g] = WARE[g].call;
 /* the order things are used in on a site, and so the order they are brought */
 export const USE = ["stone", "logs", "beams", "planks", "iron", "gold", "food", ...WARES];
-/* one drawn log, beam, stack of planks or block is this much, wherever it is seen: on a shoulder, a cart, in a yard or at a site */
+/* Trade convoys, harvest bundles and salvage use packs. Building deliveries use individual pieces in freight.js. */
 export const PIECE = 10;
 /* the stores: the three woods are kept apart, and .wood is their sum. More wood comes in as logs; less goes out of all three alike */
 export function purse(o = {}) {
@@ -89,12 +89,70 @@ export function lie(g, k) {
   if (g === "gold") { const [c, h] = row(k, 4); return [-.16 + c * .058, .42, h * .045, 0]; }
   const [c, h] = row(k, 5), w = WARES.indexOf(g); return w < 0 ? [.10 + c * .075, .42, h * .05, 0] : [-.45 + (w % 2) * .46 + c * .082, .56 + ((w % 6) >> 1) * .13, h * .042, 1];
 }
-/* a cart's load, layer on layer: a list of [good, x, z, h] */
-export function aboard(load) { const o = []; let h = .106; for (const g of USE) { if (g === "gold" && load.gold > 160) { /* a lot of gold goes in coffers, a hundred in each */ const m = Math.ceil(load.gold / 100 - .05); for (let k = 0; k < m; k++) o.push(["coffer", ((k % 6) % 2 - .5) * .082, -.135 + Math.floor((k % 6) / 2) * .135, h + Math.floor(k / 6) * .062]); h += Math.ceil(m / 6) * .062; continue; } const n = Math.ceil((load[g] || 0) / PIECE - .05); if (!n) continue; const long = g === "logs" || g === "beams" || g === "planks", per = g === "logs" ? 4 : g === "beams" ? 6 : g === "planks" ? 2 : g === "stone" ? 10 : 12, t = { logs: .037, beams: .029, planks: .019, stone: .047, iron: .021, gold: .045, food: .05 }[g] || .042; for (let k = 0; k < n; k++) { const c = k % per, l = Math.floor(k / per); long ? o.push([g, (c - (per - 1) / 2) * (g === "logs" ? .043 : g === "beams" ? .031 : .078), 0, h + l * t]) : o.push([g, -.066 + (c % (g === "stone" ? 2 : 3)) * (g === "stone" ? .10 : .062), -.17 + Math.floor(c / (g === "stone" ? 2 : 3)) * .085, h + l * t]); } h += Math.ceil(n / per) * t; } return o; }
+/* a cart's load, layer on layer: a list of [good, x, z, h] with distinct layouts for stone, logs (pyramid), beams (squared grid), and planks (wide flat stacks) */
+export function aboard(load) {
+  const o = []; let h = .106;
+  for (const g of USE) {
+    if (g === "gold" && load.gold > 160) { /* a lot of gold goes in coffers, a hundred in each */ const m = Math.ceil(load.gold / 100 - .05); for (let k = 0; k < m; k++) o.push(["coffer", ((k % 6) % 2 - .5) * .082, -.135 + Math.floor((k % 6) / 2) * .135, h + Math.floor(k / 6) * .062]); h += Math.ceil(m / 6) * .062; continue; }
+    const n = Math.ceil((load[g] || 0) / PIECE - .05); if (!n) continue;
+    if (g === "logs") {
+      /* round felled timber stacks in a 4-3-2-1 pyramid cradle, slightly overhanging the tail */
+      const rows = [4, 3, 2, 1]; let k = 0, layers = 0;
+      while (k < n) {
+        for (let r = 0; r < rows.length && k < n; r++) {
+          const w = rows[r];
+          for (let c = 0; c < w && k < n; c++, k++) o.push([g, (c - (w - 1) / 2) * .044, -.02, h + layers * .036]);
+          layers++;
+        }
+      }
+      h += layers * .036; continue;
+    }
+    if (g === "beams") {
+      /* squared hewn beams stack in a crisp 5-wide rectangular grid */
+      const per = 5, t = .033;
+      for (let k = 0; k < n; k++) { const c = k % per, l = Math.floor(k / per); o.push([g, (c - (per - 1) / 2) * .035, 0, h + l * t]); }
+      h += Math.ceil(n / per) * t; continue;
+    }
+    if (g === "planks") {
+      /* wide sawn planks lie in two flat staggered columns inside the rails */
+      const per = 2, t = .019;
+      for (let k = 0; k < n; k++) { const c = k % per, l = Math.floor(k / per); o.push([g, (c - .5) * .084, l & 1 ? .012 : -.012, h + l * t]); }
+      h += Math.ceil(n / per) * t; continue;
+    }
+    if (g === "stone") {
+      /* masonry blocks sit symmetrically centered in 2x5 rows with subtle running-bond stagger on upper courses */
+      const per = 10, t = .047;
+      for (let k = 0; k < n; k++) { const c = k % per, l = Math.floor(k / per); o.push([g, (c % 2 - .5) * .096, -.17 + Math.floor(c / 2) * .085 + (l & 1 ? .012 : 0), h + l * t]); }
+      h += Math.ceil(n / per) * t; continue;
+    }
+    const per = 12, t = { iron: .021, gold: .045, food: .05 }[g] || .042;
+    for (let k = 0; k < n; k++) { const c = k % per, l = Math.floor(k / per); o.push([g, -.062 + (c % 3) * .062, -.17 + Math.floor(c / 3) * .085, h + l * t]); }
+    h += Math.ceil(n / per) * t;
+  }
+  return o;
+}
+/* per-material cart loading/unloading motion: f=0 seated on bed, f=1 departing/arriving */
+export function cartPiecePose(g, px, pz, ph, yaw, f, side = 1) {
+  const t = Math.max(0, Math.min(1, f));
+  if (t <= 0) return [px, pz, ph, yaw];
+  if (g === "logs") return [px + side * t * .14, pz, ph - t * .035, yaw + side * t * .18];
+  if (g === "beams") return [px, pz - t * .22, ph + Math.sin(t * Math.PI) * .025, yaw];
+  if (g === "planks") return [px + side * t * .09, pz + t * .03, ph + Math.sin(t * Math.PI) * .075, yaw + side * t * .24];
+  if (g === "stone") return [px + side * t * .04, pz - t * .11, ph + Math.sin(t * Math.PI) * .05, yaw];
+  return [px, pz, ph + Math.sin(t * Math.PI) * .04, yaw];
+}
 /* what a man has on his shoulder or in his arms */
 export const ARMS = { logs: "carrylog", firewood: "carryfirewood", beams: "carrybeam", planks: "carryplank", stone: "carrystone", iron: "carryiron", food: "carrysack", gold: "carrysack", hemp: "carryhemp", tops: "baskethemp", cloth: "carrycloth", clothes: "carrycloth", leaf: "baskethemp", flour: "carrysack", grapes: "basketgrape", beer: "carrykeg", cider: "carrykeg", mead: "carrykeg", wine: "carrykeg", grain: "carrysack", barley: "carrysack", fruit: "carrybasket", honey: "carrykeg", ore: "carryiron", charcoal: "carrycoal", coal: "carrycoal", silk: "carrycloth", spice: "carrysack", tea: "carrysack", porcelain: "carrybasket", indigo: "carrycloth", kola: "carrysack", ivory: "carrybasket", books: "carrybooks", furs: "carrycloth", amber: "carrybasket", silver: "carryiron", salt: "carrysalt", jewels: "carryjewels", milk: "carrymilk", cheese: "carrycheese", smoked: "carrysmoked", tools: "carryiron", arms: "carryarms", brick: "carrybrick", rooftile: "carrytile", pots: "carrypots", lime: "carrylime", ashlar: "carryashlar", bluedye: "carrybluedye", reddye: "carryreddye", yellowdye: "carryyellowdye", medicine: "carrymedicine", mail: "carryiron", shoes: "carryiron", wool: "carrysack", hides: "carrycloth", leather: "carrycloth", boots: "carrybasket", saddles: "carrybasket", lard: "carrykeg", candles: "carrybasket", feathers: "carrysack", arrows: "carryarms", clay: "carrybasket", sand: "carrysand", barrels: "carrybarrels", furniture: "carryfurniture", glass: "carryglass", flax: "carrywheat", linen: "carrybasket", strings: "carrybasket", bows: "carryarms", rope: "carrybasket" };
 /* a store shows what it holds: stacks of ten pieces, a hundred to a stack, and the odd ones singly. Along a front of w tiles, d deep: [[good, stack or single, u, o, h]] */
 export function stocked(have, w = 2.7, d = .46) {
   const o = [], wide = { logs: .19, beams: .17, planks: .17, stone: .20, iron: .15 }, high = { logs: .15, beams: .058, planks: .095, stone: .10, iron: .045 }, L = []; for (const g of WARES) { wide[g] = .17; high[g] = .20; } for (const g of ["logs", "beams", "planks", "stone", "iron", ...WARES]) { const n = Math.floor((have[g] || 0) / (PIECE * 10) + .02), odd = Math.floor(((have[g] || 0) - n * PIECE * 10) / PIECE); if (n || odd) L.push({ g, n, odd }); }
   /* as high as they must be to fit side by side, and no higher */ const rows = (g) => (g === "stone" || g === "iron" ? Math.max(1, Math.floor(d / .19)) : 1); let up = 2; const need = () => L.reduce((a, q) => a + (Math.ceil(q.n / (up * rows(q.g))) + (q.odd ? .7 : 0)) * wide[q.g] + .05, 0); while (up < 14 && need() > w) up++; let u = -w / 2; for (const { g, n, odd } of L) { const r = rows(g), W = wide[g]; for (let k = 0; k < n; k++) { const c = Math.floor(k / (up * r)), q = k % (up * r); o.push([g, 1, u + (c + .5) * W, r > 1 ? (Math.floor(q / up) - (r - 1) / 2) * .19 : 0, (q % up) * high[g]]); } u += Math.ceil(n / (up * r)) * W; if (odd) { for (let k = 0; k < odd; k++) o.push([g, 0, u + .035 + (k % 2) * .06, g === "stone" || g === "iron" ? -.12 + (Math.floor(k / 2) % 3) * .09 : 0, Math.floor(k / (g === "stone" || g === "iron" ? 6 : 2)) * .037]); u += .7 * W; } u += .05; if (u > w / 2) break; } return o;
+}
+
+// The most prominent cargo determines the frame. Empty returns use the low bed.
+export function cartFrame(load) {
+  if(!load)return "cart";
+  if(WOOD.some(k=>load[k]>0))return "bolster";
+  if(["stone","ore","ashlar","brick","iron"].some(k=>load[k]>0))return "tipper";
+  return Object.values(load).some(n=>n>0)?"pannier":"cart";
 }

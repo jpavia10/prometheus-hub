@@ -1,0 +1,12 @@
+{
+  "building": "library",
+  "shots": [
+    "artifacts/screenshots/fort-civic/library/library-lineup.webp",
+    "artifacts/screenshots/fort-civic/library/library-lv1.webp",
+    "artifacts/screenshots/fort-civic/library/library-lv3.webp",
+    "artifacts/screenshots/fort-civic/library/library-lv5.webp",
+    "artifacts/screenshots/fort-civic/library/library-construction.webp",
+    "artifacts/screenshots/fort-civic/library/library-night.webp"
+  ],
+  "errors": []
+}

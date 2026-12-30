@@ -80,3 +80,39 @@ test("the badge, the line under the stores and the page say the same thing, and 
 test("beds are counted, and it says who sleeps where and what to build", () => {
   const P = (n, out) => Array.from({ length: n }, (_, i) => ({ h: i < out ? null : "x" })), R = (beds, n, out) => ({ beds, people: { L: P(n, out) } }); assert.equal(F.bedsLine(R(20, 14, 0)), "Beds 14 of 20"); assert.equal(F.bedsSay(R(20, 14, 0)), "Everyone has a bed at home, and there is room for six more."); assert.equal(F.bedsSay(R(20, 20, 6)), "Six sleep in the settlers' camp. Two more houses give them a roof."); assert.equal(F.bedsLine(R(20, 26, 12)), "20 beds for 26 people"); assert.equal(F.bedsSay(R(20, 26, 12)), "Six sleep in the settlers' camp, and six have to lie down by the fire. Four more houses give them a roof."); assert.equal(F.bedsSay(R(9, 9, 1)), "One sleeps in the settlers' camp. One more house gives them a roof.");
 });
+
+test("fort98: goal and works pills stay visible below #warn via #pills top offset during raids/warnings instead of display:none", async () => {
+  const fs = await import("node:fs");
+  const css = fs.readFileSync("pillars/mythos/fort/fort.css", "utf8");
+  assert.doesNotMatch(css, /body\[data-warn\]\s*:is\(#goal,#works\)/);
+  assert.match(css, /body\[data-warn\]\s*#pills\{top:var\(--warned/);
+  assert.match(css, /body\[data-warn=fire\]\s*#alarm\{display:none\}/);
+});
+
+test("fort99: toasts default to 5.5s (5s floor) and linked toasts include an explicit Dismiss button that does not trigger the link", async () => {
+  const fs = await import("node:fs");
+  const src = fs.readFileSync("pillars/mythos/fort/js/warn.js", "utf8");
+  assert.match(src, /say\(t, ms = 5500, label, fn, keep\)/);
+  assert.match(src, /showMs = this\.test \? ms : Math\.max\(ms, 5000\)/);
+  assert.match(src, /"aria-label": "Dismiss"/);
+  assert.match(src, /ev\.stopPropagation\(\); dismiss\(\);/);
+  assert.match(src, /!ev\.target\.closest\("button"\)\) dismiss\(\)/);
+});
+
+test("fort107: toast sits at z-index 30 above tray/card, flex-aligns reachable 44x44 Dismiss x, and appends last in body", async () => {
+  const { readFileSync } = await import("node:fs");
+  const css = readFileSync(new URL("../../pillars/mythos/fort/fort.css", import.meta.url), "utf8");
+  const js = readFileSync(new URL("../../pillars/mythos/fort/js/warn.js", import.meta.url), "utf8");
+  assert.match(css, /#toast\{z-index:30\}/);
+  assert.match(css, /#toast button\.x\{[^}]*min-width:44px;min-height:44px/);
+  assert.match(js, /home\.append\(e\)/);
+});
+
+test('placement on a phone keeps the centre tile clear of a live announcement',()=>{
+  const tray=[{left:0,right:384,top:467}],status=[{left:8,right:334,bottom:221}];
+  const old=roost(256,60,384,832,tray,status);
+  assert.ok(832-old.up>426&&832-old.up-60<426);
+  const q=roost(256,60,384,832,tray,status,true);
+  assert.equal(q.at,'above');assert.ok(832-q.up<370&&832-q.up-60>221);
+  assert.equal(roost(256,150,384,832,tray,status,true).at,'top');
+});

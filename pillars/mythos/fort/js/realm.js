@@ -1,3 +1,8 @@
+import { linkPits } from "./extraction.js";
+import { addCrops } from "./fields.js";
+import { oreReceipt,holdHoist } from "./winding.js";
+import { quarryFaces, quarryReceipt, quarryKey } from "./stonework.js";
+import { effectiveBuilding, storeGoods, pendingInflow, inventoryAudit, allocateStorage } from "./inventory.js";
 /* Joseph's realm: what things cost, what his town makes, and the soldiers he trains and leads. No drawing here (army.js draws and listens).
    Everything is in tiles of his fort. The town itself stays in store.js; this keeps only stores, soldiers and raiders, in a save of its own.
    Nothing here ever takes one of his pieces away: raiders steal from the stores and force gates, they don't knock his town down. */
@@ -34,7 +39,7 @@ export const MAKES = finely({
 const lift = (T) => (l) => T[Math.max(1, Math.min(5, l || 1))]; export const MORE = lift([0, 1, 1.6, 2.3, 3.1, 4]), ROOM = lift([0, 1, 1.8, 2.8, 4, 5.5]), LODGE = lift([0, 1, 1.5, 2.1, 2.8, 3.6]), CHEER = { well: 1, fountain: 1, statue: 1, chapel: 1, tavern: 1, theater: 1, bathhouse: 1, library: 1.5, school: 1.5, clocktower: 1, garden: .1 };
 /* a building he sized himself: what it costs climbs a little faster than its size, and so does what it gives. For a home a tile is a tile. A tower on one tile isn't doubled by a cottage at its foot, so anything
    smaller than three tiles counts as three (adds.js says what else a wing, a garden and a floor bring) */
-export const bulkOf = (type, t) => { const s = sizeOf(plainPlan(type)), o = homely(type) ? 0 : Math.max(0, 3 - s); return (sizeOf(t) + o) / (s + o); }, planned = (b) => b && b.foot && b.foot[5] || "", bulk = (b) => b && b.foot && b.foot[5] ? bulkOf(b.type, b.foot[5]) : 1; const dear = (s) => s * (1 + .06 * (s - 1)), good = (s) => s * (1 + .05 * (s - 1)), grown = (s) => 1 + .85 * (s - 1); /* what a bigger one trains, mends and builds faster climbs slowly */ const quick = (s) => 1 + .3 * (s - 1);
+export const bulkOf = (type, t) => { const s = sizeOf(plainPlan(type)), o = homely(type) ? 0 : Math.max(0, 3 - s); return (sizeOf(t) + o) / (s + o); }, planned = (b) => b && b.foot && b.foot[5] || "", bulk = (b) => b && b.foot && b.foot[5] ? bulkOf(b.type, b.foot[5]) : 1; const dear = (s) => s * (1 + .06 * (s - 1)), good = (s) => s * (1 + .05 * (s - 1)), grown = (s) => 1 + .85 * (s - 1); export { grown }; /* what a bigger one trains, mends and builds faster climbs slowly */ const quick = (s) => 1 + .3 * (s - 1);
 export const BEDS = { cottage: 2, house: 3, roundhouse: 3, townhouse: 5, manor: 12, inn: 4, keep: 20, tent: 2, barracks: 10 };
 /* how many live in one (Joseph, 24 Dec: "the house capacity is way too high"; a house dragged to its largest held 714). A household grows more slowly than its house, and a finer house is better lived in more than it is fuller:
    3 in a small house, about ten in one of two floors and four tiles, twenty in the largest, and twice that when it is at its finest. Soldiers sleep close together, so a barracks fills as before */
@@ -89,12 +94,13 @@ export const GOALS = [
   { id: "wood", say: "Build a lumber camp", ok: (h) => h.lumber, gift: c(50) },
   { id: "homes", say: "Build three homes", n: 3, count: (h) => (h.house || 0) + (h.cottage || 0) + (h.townhouse || 0) + (h.roundhouse || 0) + (h.manor || 0), gift: c(35, 25) },
   { id: "fields", say: "Sow eight fields", n: 8, count: (h) => (h.farm || 0) + (h.orchard || 0) + (h.pasture || 0), gift: c(0, 0, 70) },
+  { id: "granary", say: "Build a granary", ok: (h) => h.granary, gift: c(40, 20, 60) },
   { id: "stone", say: "Lay eight tiles of quarry", n: 8, count: (h) => h.quarry || 0, gift: c(0, 70) },
   { id: "barracks", say: "Build a barracks", ok: (h) => h.barracks, gift: c(0, 0, 35, 20, 35) },
   { id: "four", say: "Train four soldiers", n: 4, count: (h, R) => R.mine().length, gift: c(35, 35, 35) },
   { id: "market", say: "Open a market", ok: (h) => h.market, gift: c(0, 0, 0, 0, 70) },
-  { id: "wall", say: "Raise thirty lengths of wall", n: 30, count: (h) => h.wall || 0, gift: c(0, 160) },
-  { id: "gate", say: "Give the wall a gate", ok: (h) => h.gate, gift: c(35, 35, 0, 10) },
+  { id: "wall", say: "Raise thirty lengths of wall enclosing the town", n: 30, count: (h, R) => (R && typeof R.wallDefense === "function" ? (R.wallDefense().enclosed ? (h.wall || 0) : Math.min(29, h.wall || 0)) : (h.wall || 0)), gift: c(0, 160) },
+  { id: "gate", say: "Give the enclosing wall a working gate", ok: (h, R) => (R && typeof R.wallDefense === "function" ? R.wallDefense().functionalGate : !!h.gate), gift: c(35, 35, 0, 10) },
   { id: "range", say: "Build an archery range", ok: (h) => h.range, gift: c(60, 0, 25) },
   { id: "bows", say: "Train four archers", n: 4, count: (h, R) => R.mine().filter((m) => m.u === "bow").length, gift: c(50, 0, 35, 0, 25) },
   /* nobody can beat a raid that isn't coming: until one is near, this waits aside and the next goal shows. wait: not now */ { id: "win", say: "Beat a raid", wait: (R) => !R.siege && (R.peace || !!(R.pact && R.pact.still && R.pact.still()) || R.raid.at - R.t > 240), ok: (h, R) => R.wins > 0, gift: c(70, 70, 50, 25, 70) },
@@ -131,10 +137,14 @@ const PILE = 420; /* what may lie at one place of work before they stop for want
 export const SCRAP = { stone: .5, iron: .4, wood: .3 };
 /* what reaches a man on a wall from below, by the wall's grade; and how many raiders think better of it for each tile and step */
 export const COVER = [1, .5, .42, .34, .26], SCARE = .0025;
+// These yards own their paid materials until receipt or demolition.
+// Keep them at zero pace when the job drops out of the staffing list.
+const paidYards = new Set(["sawmill","charcoal","forge","smithy","windmill","watermill","bakery","winery"]);
+const keepsBatch = type => paidYards.has(type);
 export class Realm {
   /* world: { plot, town() -> blocks, name(x, y) -> piece on a tile, bigAt(x, y), stack(x, y), steps(x, y), h(x, y) ground, top(x, y) height of a wall's walk, wet(x, y), steep(x, y) } */
   constructor(world, save, now = Date.now()) {
-    this.w = world; const p = world.plot; this.x0 = p.x0 - FAR; this.y0 = p.y0 - FAR; this.N = 750 + FAR * 2; this.res = purse(START); this.spent = null; this.men = []; this.queue = {}; this.shots = []; this.events = []; this.id = 1; this.t = 0; this.acc = 0; this.free = false; this.peace = false; this.wins = 0; this.next = 0; this.siege = null; this.raid = { at: 900, n: 0 }; this.forced = {}; this.gates = {}; this.seed = 11; this.camps = []; this.stopped = {}; this.works = {}; this.crew = 2; this.instant = false; this.last = now;
+    this.w = world; const p = world.plot; this.x0 = p.x0 - FAR; this.y0 = p.y0 - FAR; this.N = 750 + FAR * 2; this.res = purse(START); this.spent = null; this.men = []; this.queue = {}; this.shots = []; this.events = []; this.id = 1; this.t = 0; this.acc = 0; this.free = false; this.peace = false; this.wins = 0; this.next = 0; this.siege = null; this.casualties = []; this.raidHistory = []; this.raid = { at: 900, n: 0 }; this.forced = {}; this.gates = {}; this.seed = 11; this.camps = []; this.stopped = {}; this.works = {}; this.crew = 2; this.instant = false; this.last = now;
     const n = this.N * this.N; this.nav = null; this.g = new Float32Array(n * 2); this.from = new Int32Array(n * 2); this.mark = new Uint32Array(n * 2); this.run = 0; this.waiting = [];
     if (save) this.restore(save); this.census(); if (save) this.away(now);
   }
@@ -155,7 +165,7 @@ export class Realm {
   about(id, w = this.works[id]) { return w && w.tiles ? w.tiles[0].up[0] || w.tiles[0].was[0] : this.blocks().get(id); }
   job(b, k, o = {}) {
     const H = this.haul, T = this.toil(b, k === "grow" ? o.was : null), w = this.works[b.id] = { k, t: 0, T: this.free && !H ? Math.min(7, T) : k === "down" ? Math.round(T * .55) : k === "move" ? Math.round(T * .45) : T, hands: o.hands || 0, eta: 0, ...(o.was ? { was: o.was } : {}), ...(o.to ? { to: o.to } : {}) }; if (k === "up" && o.moved) { w.T = Math.round(w.T * .7) || 5; w.moved = 1; }
-    if (H && !this.instant) { if (k === "up" || k === "grow") { if (o.src) w.src = o.src; if (o.moved) this.spent = null; H.bill(w, goodsOf(k === "grow" ? this.toward(b, o.was) : this.worth(b), b.type, b.level || 1)); if (w.hewn) w.T = Math.round(w.T * (1 + .4 * w.hewn / Math.max(1, WOOD.reduce((a, g) => a + (w.need[g] || 0), 0)))); if (!o.moved && !o.src) this.finer(w, b.level || 1); } if (k === "grow") { const g = goodsOf(this.salvage(this.toward(o.was, b)), b.type, 1); if (sum(g)) w.salv = g; } if (k === "down") w.salv = goodsOf(this.salvage(this.worth(b)), b.type, b.level || 1); }
+    if (H && !this.instant) { if (k === "up" || k === "grow") { if (o.src) w.src = o.src; if (o.moved) this.spent = null; H.bill(w, goodsOf(k === "grow" ? this.toward(b, o.was) : this.worth(b), b.type, b.level || 1)); if (w.hewn) w.T = Math.round(w.T * (1 + .4 * w.hewn / Math.max(1, WOOD.reduce((a, g) => a + (w.need[g] || 0), 0)))); if (!o.moved && !o.src) this.finer(w, b.level || 1); w.bond=1; } if (k === "grow") { const g = goodsOf(this.salvage(this.toward(o.was, b)), b.type, 1); if (sum(g)) w.salv = g; } if (k === "down") w.salv = goodsOf(this.salvage(this.worth(b)), b.type, b.level || 1); }
     this.deeds = (this.deeds || 0) + 1; this.census(); return w;
   }
   /* fine work: from level 3 the builders put squared blocks, bricks and roof tiles in place of stone and planks he has paid for already, which go back to the stores; and with mortar they are quicker. In whole pieces */
@@ -176,32 +186,99 @@ export class Realm {
   /* the job that is to lay this tile */
   layAt(x, y) { for (const id in this.works) if (this.works[id].tiles && this.works[id].tiles.some((q) => q.x === x && q.y === y)) return id; return ""; }
   raise(dt) {
-    const H = this.haul; let spare = this.free ? 99 : this.crew - this.atWork(); const L = H ? H.order() : Object.entries(this.works), want = (w) => Math.max(1, Math.min(8, w.men || this.hands(w.T))), ready = (id, w) => !H || !w.need || H.started(id, w);
+    const H = this.haul; let spare = this.free ? 99 : this.crew - this.atWork(); const L = H ? H.order() : Object.entries(this.works), want = (w) => Math.max(1, Math.min(8, w.men || this.hands(w.T))), ready = (id, w) => !H || !w.need || H.started(id, w); let readyIdle = L.filter(([id, w]) => !w.held && !w.hands && ready(id, w)).length; const busyPorters = H ? H.hands.filter((h) => !h.of && !h.cart && h.st !== "idle").length : 0, helperBoost = this.free ? 1 : 1 + Math.min(.5, Math.max(0, (this.spare || 0) - busyPorters) * .08);
     for (const [id, w] of L) {
       const b = this.about(id, w); if (!b) { delete this.works[id]; this.census(); continue; } if (w.held) { w.hands = 0; continue; }
-      if (!w.hands) { if (spare <= 0 || !ready(id, w)) continue; w.hands = Math.min(spare, want(w)); spare -= w.hands; w.still = 0; const from = this.crewAt || this.centre() || [b.x, b.y]; w.eta = this.free && !H ? .4 : Math.max(1.5, Math.min(12, hyp(from[0] - b.x, from[1] - b.y) / 1.6)); w.from = [from[0], from[1]]; continue; }
+      if (!w.hands) { if (spare <= 0 || !ready(id, w)) continue; const share = H && !this.free && !w.men && !w.pri && readyIdle > 1 ? Math.max(1, Math.floor(spare / readyIdle)) : want(w); w.hands = Math.min(spare, want(w), share); spare -= w.hands; readyIdle = Math.max(0, readyIdle - 1); w.still = 0; const from = this.crewAt || this.centre() || [b.x, b.y]; w.eta = this.free && !H ? .4 : Math.max(1.5, Math.min(12, hyp(from[0] - b.x, from[1] - b.y) / 1.6)); w.from = [from[0], from[1]]; continue; }
       if (w.eta > 0) { w.eta = Math.max(0, w.eta - dt); if (!w.eta) { this.census(); this.say("started", { id, b }); } continue; }
       if (w.men && w.hands !== want(w)) { const d = Math.max(-w.hands + 1, Math.min(spare, want(w) - w.hands)); w.hands += d; spare -= d; }
-      let step = dt * Math.pow(w.hands / this.hands(w.T), .8); if (H && w.need) { const max = H.reach(w) * w.T - w.t; w.wait = max < step && H.reach(w) < 1; if (w.wait) { step = Math.max(0, max); w.still = (w.still || 0) + dt; /* nothing left to build with, and somebody else has: they go there */ if (w.still > 5 && spare <= 0 && L.some(([i, o]) => o !== w && !o.hands && !o.held && ready(i, o) && !(o.need && (!sum(o.got) && sum(o.need) || H.reach(o) * o.T - o.t < 1)))) { spare += w.hands; w.hands = 0; this.crewAt = [b.x, b.y]; continue; } } else w.still = 0; } w.t += step;
+      let step = dt * Math.pow(w.hands / this.hands(w.T), .8) * helperBoost; if (H && w.need) { const max = H.reach(w) * w.T - w.t; w.wait = max < step && H.reach(w) < 1; if (w.wait) { step = Math.max(0, max); w.still = (w.still || 0) + dt; /* nothing left to build with, and somebody else has: they go there */ if (w.still > 5 && spare <= 0 && L.some(([i, o]) => o !== w && !o.hands && !o.held && ready(i, o) && !(o.need && (!sum(o.got) && sum(o.need) || H.reach(o) * o.T - o.t < 1)))) { spare += w.hands; w.hands = 0; this.crewAt = [b.x, b.y]; continue; } } else w.still = 0; } w.t += step;
       if (H && w.salv) { const p = Math.min(1, w.t / w.T), g = {}; let any = 0; for (const k in w.salv) { const n = Math.floor(w.salv[k] * p / 10) * 10 - (w.gave && w.gave[k] || 0); if (n > 0) { g[k] = n; any = 1; } } if (any || p >= 1) { w.gave = w.gave || {}; if (p >= 1) for (const k in w.salv) g[k] = w.salv[k] - (w.gave[k] || 0); for (const k in g) w.gave[k] = (w.gave[k] || 0) + g[k]; const y = H.yard(id, w, b); H.heap(y[0], y[1], g); } }
       if (w.t < w.T) continue; this.crewAt = [b.x, b.y]; delete this.works[id]; this.census(); this.say("built", { id, b, k: w.k, to: w.to, hands: w.hands, was: w.was, tiles: w.tiles, yard: w.yard });
     }
   }
+  pauseProduction(id,paused) {
+    if(paused)this.stopped[id]=1;
+    else delete this.stopped[id];
+    // The HUD only displays rates. Reassign work before the next receipt.
+    this.census();
+  }
   census() {
-    const T = this.w.town(), cap = { ...BASE }, make = { wood: 0, stone: 0, food: 0, iron: 0, gold: 0 }; let beds = 6, want = 0, mills = 0, joy = 0, heals = 0; this.fair = 0; this.guns = []; const old = this.gunTime = this.gunTime || {}; const has = this.has = {}, farms = { n: 0 }; const rooms = [], slots = []; let yard = 0, vault = 0; for (const b0 of T) { let b = b0; const wk = this.works[b.id]; if (wk) { if (wk.k === "up") continue; if (wk.k === "grow") b = wk.was; else if (wk.hands && !wk.eta) continue; } const l = b.level || 1, s = bulk(b), k = MORE(l) * grown(s) * (b.type === "hunter" ? (this.w.game ? this.w.game(b, T) : 1) * (this.hunt ? this.hunt.help() : 1) : b.type === "falconry" && this.w.game ? .5 + .5 * this.w.game(b, T) : b.type === "lumber" && this.fellers ? this.fellers.yieldOf(b) : 1), x = helps(b.type, planned(b)); if (b.type === "workshop") yard += crewOf(l, s); joy += x.joy; has[b.type] = (has[b.type] || 0) + 1; if (b.type === "market") this.fair = Math.max(this.fair, l); if (BEDS[b.type]) { const n = lodges(b.type, l, bulk(b)); beds += n; rooms.push({ b: b0, n }); } else if (x.beds) { const n = Math.round(x.beds * LODGE(l)); if (n) { beds += n; rooms.push({ b: b0, n }); } } if (HOLDS[b.type]) for (const r in HOLDS[b.type]) cap[r] += Math.round(HOLDS[b.type][r] * ROOM(l) * grown(s)); if (b.type === "goldsmith") vault = Math.max(vault, VAULT[l] || 0); const m = MAKES[b.type]; if (m && !this.stopped[b.id] && !(this.fires && this.fires.shut(b0.id))) { const hands = Math.round(m.hands * grown(s) * 2) / 2; want += hands; slots.push({ b: b0, n: hands, l: k }); for (const r of RES) if (m[r]) make[r] += m[r] * k * (b.type === "lumber" && this.hearths ? this.hearths.timber(b) : 1) * (r === "gold" && this.finery ? this.finery.clerks(b.type) : 1); if (b.type === "farm") { if (this.fields) make.food -= m.food * k; else farms.n += m.food * k; } } if (b.type === "windmill" || b.type === "watermill") mills += k; if (CHEER[b.type]) joy += CHEER[b.type] * k; if (b.type === "healer") heals += k; const g = GUNS[b.type]; if (g) { const f = b.foot || [0, 0, 1, 1]; if (old[b.id] === undefined) old[b.id] = 0; this.guns.push({ id: b.id, g, x: b.x - f[0] + f[2] / 2, y: b.y - f[1] + f[3] / 2, dmg: g.dmg * MORE(l) * x.guns, reach: g.reach + .5 * (l - 1) + x.reach, h: (b.type === "archer" ? 1.1 : .4) + x.reach / VIEW * .5 }); } }
+    const T = this.w.town(), cap = { ...BASE }, make = { wood: 0, stone: 0, food: 0, iron: 0, gold: 0 }; let beds = 6, want = 0, mills = 0, joy = 0, heals = 0; this.fair = 0; this.guns = []; const old = this.gunTime = this.gunTime || {}; const has = this.has = {}, farms = { n: 0 }; const rooms = [], slots = []; let yard = 0, vault = 0; for (const b0 of T) { const b = effectiveBuilding(this, b0); if (!b) continue; const l = b.level || 1, s = bulk(b), k = MORE(l) * grown(s) * (b.type === "hunter" ? (this.w.game ? this.w.game(b, T) : 1) * (this.hunt ? this.hunt.help() : 1) : b.type === "falconry" && this.w.game ? .5 + .5 * this.w.game(b, T) : b.type === "lumber" && this.fellers ? this.fellers.yieldOf(b) : 1), x = helps(b.type, planned(b)); if (b.type === "workshop") yard += crewOf(l, s); joy += x.joy; has[b.type] = (has[b.type] || 0) + 1; if (b.type === "market") this.fair = Math.max(this.fair, l); if (BEDS[b.type]) { const n = lodges(b.type, l, bulk(b)); beds += n; rooms.push({ b: b0, n }); } else if (x.beds) { const n = Math.round(x.beds * LODGE(l)); if (n) { beds += n; rooms.push({ b: b0, n }); } } if (HOLDS[b.type]) for (const r in HOLDS[b.type]) cap[r] += Math.round(HOLDS[b.type][r] * ROOM(l) * grown(s)); if (b.type === "goldsmith") vault = Math.max(vault, VAULT[l] || 0); const m = MAKES[b.type]; const marketStock = b.type !== "market" || this.free || ((this.res.wood || 0) + (this.res.stone || 0) + (this.res.food || 0) + (this.res.iron || 0) + WARES.reduce((a, g) => a + (this.res[g] || 0), 0)) > 0; if (m && !this.stopped[b.id] && !(this.fires && this.fires.shut(b0.id))) { const hands = Math.round(m.hands * grown(s) * 2) / 2; want += hands; slots.push({ b: b0, n: hands, l: k }); for (const r of RES) if (m[r] && (r !== "gold" || marketStock)) make[r] += m[r] * k * (b.type === "lumber" && this.hearths ? this.hearths.timber(b) : 1) * (r === "gold" && this.finery ? this.finery.clerks(b.type) : 1); if (b.type === "farm") { if (this.fields) make.food -= m.food * k; else farms.n += m.food * k; } } if (b.type === "windmill" || b.type === "watermill") mills += k; if (CHEER[b.type]) joy += CHEER[b.type] * k; if (b.type === "healer") heals += k; const g = GUNS[b.type]; if (g) { const f = b.foot || [0, 0, 1, 1]; if (old[b.id] === undefined) old[b.id] = 0; this.guns.push({ id: b.id, g, x: b.x - f[0] + f[2] / 2, y: b.y - f[1] + f[3] / 2, dmg: g.dmg * MORE(l) * x.guns, reach: g.reach + .5 * (l - 1) + x.reach, h: (b.type === "archer" ? 1.1 : .4) + x.reach / VIEW * .5 }); } }
     joy += Math.min(6, Math.max(0, this.kinds() - 1) * 1.2); if (this.comforts) joy += this.comforts.joy(); if (this.baths) joy += this.baths.joy(); if (this.cellars) joy += this.cellars.joy(); if (this.finery) joy += this.finery.joy(); if (this.hearths) joy += this.hearths.joy(); if (this.kit) joy += this.kit.joy(); if (this.traders) joy += this.traders.joy(); /* more than one thing to eat */
     if (this.fields) { this.fields.look(); for (const f of this.fields.L) { const v = this.fields.rate(f) / Math.max(.25, this.work || 0); farms.n += v; make.food += v; } }
     /* with a forge in town the miners send up ore, and iron is what the forge makes of it: this is what may be looked for */ this.smelt = 0; if (has.forge && this.trades && make.iron) make.iron = this.smelt = Math.min(make.iron * ORE, slots.reduce((a, s) => a + (s.b.type === "forge" ? s.l : 0), 0) * 33) * .85;
-    if (!has.bakery) make.food += Math.min(farms.n * .5, mills * 14); /* with a baker in town the mill's flour is bread, and he can see it (trades.js) */ const army = this.men.filter((m) => !m.side && m.hp > 0 && !U[m.u].own).length + (this.far ? this.far.length : 0) + Object.values(this.queue).reduce((a, q) => a + q.length, 0); /* families from the camp share the roof of whoever spoke for them (peace.js) */ if (this.pact) beds += this.pact.lodge(rooms); this.crew = 2 + yard; this.beds = beds; this.heals = heals; this.army = army; const folk = this.folk = Math.max(Math.round(beds * .35), beds - army) /* an army camps before a town stands empty */, k = want > 0 ? Math.min(1, folk / want) : 1; const spare = this.spare = Math.max(0, folk - want); /* whoever has no work picks up fallen wood and loose stone, so nobody is ever stuck */ this.want = Math.ceil(want); this.work = k; this.any = T.length > 0; this.rooms = rooms; this.slots = slots; if (this.people) this.people.settle(); /* what the cards of wells and chapels promise, and on top of it how his people feel: well looked after, they get more done (villagers.js) */ this.joy = Math.max(.8, 1 + Math.min(.25, joy * .01) + (this.people ? this.people.lift : 0)); this.rate = {}; /* with nothing to eat they still tend the fields, but the rest slows */ for (const r of RES) this.rate[r] = make[r] * k * this.joy * (this.hungry && r !== "food" ? .5 : 1); { const eats = (folk * .32 + army * .7) * (this.comforts ? this.comforts.thrift() : 1); /* some of it is cheese, and in the cold a quarter comes from the smoke (cellars.js) */ this.eaten = eats * (this.cellars ? this.cellars.eats(eats) : 1); this.rate.food -= this.eaten; } this.rate.wood += spare * .4 * FINE; this.rate.stone += spare * .18 * FINE; if (!T.length) this.rate.food = this.eaten = 0; { /* what a store holds of each of the other goods */ let k = 240; for (const b of T) if (b.type === "warehouse" && !(this.works[b.id] && this.works[b.id].k === "up")) k += 240 * ROOM(b.level || 1); for (const g of WARES) cap[g] = Math.round(g === "firewood" ? k * 4 : k); /* there is a lot of it, and it lies in stacks out of doors */ } cap.gold += vault; this.cap = cap; this.any = T.length > 0; if (this.haul) this.places(); return this.rate;
+    if (!has.bakery) make.food += Math.min(farms.n * .5, mills * 14); /* with a baker in town the mill's flour is bread, and he can see it (trades.js) */ const army = this.men.filter((m) => !m.side && m.hp > 0 && !U[m.u].own).length + (this.far ? this.far.length : 0) + Object.values(this.queue).reduce((a, q) => a + q.length, 0); /* families from the camp share the roof of whoever spoke for them (peace.js) */ if (this.pact) beds += this.pact.lodge(rooms); this.crew = 2 + yard; this.beds = beds; this.heals = heals; this.army = army; const folk = this.folk = Math.max(Math.round(beds * .35), beds - army) /* an army camps before a town stands empty */, k = want > 0 ? Math.min(1, folk / want) : 1; const spare = this.spare = Math.max(0, folk - want); /* whoever has no work picks up fallen wood and loose stone, so nobody is ever stuck */ this.want = Math.ceil(want); this.work = k; this.any = T.length > 0; this.rooms = rooms; this.slots = slots; if (this.people) this.people.settle(); /* what the cards of wells and chapels promise, and on top of it how his people feel: well looked after, they get more done (villagers.js) */ this.joy = Math.max(.8, 1 + Math.min(.25, joy * .01) + (this.people ? this.people.lift : 0)); this.rate = {}; /* with nothing to eat they still tend the fields, but the rest slows */ for (const r of RES) this.rate[r] = make[r] * k * this.joy * (this.hungry && r !== "food" ? .5 : 1); { const eats = (folk * .32 + army * .7) * (this.comforts ? this.comforts.thrift() : 1); /* some of it is cheese, and in the cold a quarter comes from the smoke (cellars.js) */ this.eaten = eats * (this.cellars ? this.cellars.eats(eats) : 1); this.rate.food -= this.eaten; } this.rate.wood += spare * .4 * FINE; this.rate.stone += spare * .18 * FINE; if (!T.length) this.rate.food = this.eaten = 0; { /* what a store holds of each of the other goods */ let k = 240; for (const b0 of T) { const b = effectiveBuilding(this, b0); if (b && b.type === "warehouse") k += 240 * ROOM(b.level || 1); } for (const g of WARES) cap[g] = Math.round(g === "firewood" ? k * 4 : k); /* there is a lot of it, and it lies in stacks out of doors */ } cap.gold += vault; this.cap = cap; this.any = T.length > 0; if (this.haul) this.places(); return this.rate;
   }
   /* where what is made lies until it is fetched: at each workshop, and for fields and pits one place for every few tiles that touch. Coins need no carrier */
   places() {
     const F = this.work * this.joy, slow = this.hungry ? .5 : 1, old = this.yards || new Map(), Y = new Map(); this.made = {}; for (const f of this.fields ? this.fields.L : []) { const k = "field|" + f.id, o = old.get(k), at = this.fields.yard(f), v = this.fields.rate(f) * this.joy; Y.set(k, o ? Object.assign(o, { x: at[0], y: at[1] }) : { k, b: f.b, make: {}, goods: {}, kinds: {}, x: at[0], y: at[1] }); this.made.food = (this.made.food || 0) + v; }
     for (const s of this.slots) { if (this.fields && s.b.type === "farm") continue; const b = s.b, m = MAKES[b.type], k = isSurface(b.type) || !b.foot ? `${b.type}|${b.x >> 2}|${b.y >> 2}` : b.id; let y = Y.get(k); for (const r of OUT) { if (!m[r] || r === "clay" && !(this.has && this.has.kiln) || r === "sand" && !(this.has && this.has.glassworks) || r === "milk" && !(this.has && this.has.dairy)) continue; if (!y) { const o = old.get(k); Y.set(k, y = o ? Object.assign(o, { make: {}, fells: 0, b }) : { k, b, make: {}, goods: {} }); if (!o) { const d = k === b.id ? this.door(b) : [b.x + .5, b.y + .5]; y.x = d[0]; y.y = d[1]; } } const up = r === "iron" && this.smelt > 0, q = up ? "ore" : r; let v = m[r] * s.l * F * (b.type === "dock" && this.traders && this.traders.crafts.north ? 1.5 : 1) * (this.kit && this.kit.roped && HAULS[b.type] ? HAULS[b.type] : 1) * (r === "food" ? 1 : slow) * (up ? ORE : 1); if (b.type === "lumber" && this.hearths) { y.fells = (y.fells || 0) + v; v *= this.hearths.timber(b); } y.make[q] = (y.make[q] || 0) + v; this.made[q] = (this.made[q] || 0) + v; } /* and what comes from deeper down (deep.js) */ if (y && b.type === "mine" && this.deep) for (const [g, q] of this.deep.yields(b)) { const v = m.iron * s.l * F * slow * q; y.make[g] = (y.make[g] || 0) + v; this.made[g] = (this.made[g] || 0) + v; } } if (this.smelt > 0) this.made.iron = this.smelt * F * slow;
     for (const s of this.slots) if (RECIPE[s.b.type]) { const b = s.b, o = old.get(b.id), d = this.door(b); if (o && o.tray) Y.set(b.id, Object.assign(o, { b, make: {}, big: s.l / MORE(b.level || 1) })); else Y.set(b.id, { k: b.id, b, make: {}, goods: {}, tray: {}, big: s.l / MORE(b.level || 1), x: d[0], y: d[1] }); }
-    for (const [k, o] of old) if (!Y.has(k)) { if (o.tray) for (const g in o.tray) give(this, g, o.tray[g]); for (const g in o.goods) this.res[g] += o.goods[g]; } /* the place is gone: what lay there is taken in */ this.yards = Y;
+    // Keep the idle yards on the same pass through the town. Porters can
+    // still collect the stock. Only a staffed mine receives fresh ore.
+    for (const b of this.w.town()) {
+      if (b.type === "mine" && b.foot) {
+        const y = old.get(b.id);
+        if (!y) continue;
+        const active = Y.has(b.id);
+        if (!active) Y.set(b.id, Object.assign(y, { b, make:{} }));
+        holdHoist(y, this.t, !active);
+      } else if (keepsBatch(b.type) && !Y.has(b.id) && this.works[b.id]?.k !== "up") {
+        // Keep a paid batch at zero pace. Trades.owed handles a reload.
+        const y = old.get(b.id), [x,z] = this.door(b);
+        Y.set(b.id, y ? Object.assign(y, { b, x, y:z }) : { k:b.id, b, make:{}, goods:{}, tray:{}, x, y:z });
+      }
+    }
+    // Pausing the last active face must not teleport the rack to storage.
+    // An existing yard stays available to porters while production is off.
+    if(this.has?.quarry) for (const b of this.w.town()) {
+      if(b.type!=="quarry" || this.works[b.id]?.k==="up")continue;
+      const k=quarryKey(b), y=old.get(k);
+      if(!Y.has(k) && y)Y.set(k,Object.assign(y,{b,make:{}}));
+    }
+    for (const [k, o] of old) if (!Y.has(k)) {
+      if (keepsBatch(o.b.type) && o.run) for (const g in o.run.need) give(this,g,o.run.need[g],o.run.inputKinds);
+      if (o.tray) for (const g in o.tray) give(this, g, o.tray[g], o.inputKinds); storeGoods(this, o.goods, { mode: "keep" });
+      if (o.kinds && this.larder) addCrops(this.larder,o.kinds,o.goods.food);
+    } /* the place is gone: what lay there is taken in */ this.yards = Y;
+    if(this.has?.quarry || this.quarries?.size){
+      quarryFaces(this);
+      linkPits(this,this.quarries);
+    }
   }
-  gain(mins) { const own = this.haul && !this.instant && this.yards && this.yards.size ? this.made : null; /* no tree is felled while he is away for timber that the stores couldn't hold */ let room = this.asleep && this.cap ? Math.max(0, this.cap.wood - this.res.wood) : Infinity; if (own) for (const y of this.yards.values()) for (const r in y.make) { /* timber is what the oxen have brought (fellers.js), unless nobody was looking */ if (this.fellers && !this.asleep && y.b.type === "lumber") continue; const g = r === "wood" ? "logs" : r; if (Object.values(y.goods).reduce((a, v) => a + v, 0) < PILE && (this.res[r] < this.cap[r] || r === "food" && this.asleep)) { /* fish, mutton and game come in while he is away too, and in a full granary they take the place of what there is most of */ const n = r === "wood" ? Math.min(room, y.make[r] * mins) : y.make[r] * mins; if (r === "wood") room -= n; y.goods[g] = (y.goods[g] || 0) + n; } } for (const r of RES) { const had = this.res[r], cap = Math.max(this.cap[r], had); this.res[r] = clamp(had + (this.rate[r] - (own ? own[r] || 0 : 0)) * mins, 0, cap); } this.saw(mins); this.pantry(); const h = this.res.food <= 0 && this.rate.food < 0 && !(this.cellars && this.cellars.feed(-this.rate.food * mins)); if (h !== !!this.hungry) { this.hungry = h; this.census(); if (h) this.say("hungry"); } }
+  pileFull(y) { return Object.values(y.goods).reduce((a,n)=>a+n,0)>=PILE; }
+  quarryWait(q) {
+    if(!q)return "Waiting for work";
+    if(this.stopped[q.b.id])return "Work paused";
+    if(this.fires?.shut(q.b.id))return "Closed by fire";
+    if(this.instant)return "Instant building";
+    if(!(q.rate>0))return "Waiting for workers";
+    if(this.res.stone>=this.cap.stone)return "Stone stores full";
+    const y=this.yards.get(quarryKey(q.b));
+    return !y || Object.values(y.goods).reduce((a,n)=>a+n,0)>=PILE ? "Waiting for pickup" : "";
+  }
+  gain(mins) { const own = this.haul && !this.instant && this.yards && this.yards.size ? this.made : null;
+    // One inflow scan per resource, even if many faces are cutting stone.
+    // Reserve each receipt immediately so a large tick cannot overbook space.
+    if (own) {
+      const remaining = Object.create(null);
+      for (const y of this.yards.values()) for (const r in y.make) {
+        if (this.fellers && !this.asleep && y.b.type === "lumber") continue;
+        if (this.pileFull(y)) continue;
+        // Away from town, a hunter's fresh catch can replace existing food.
+        const room = remaining[r] ??= r === "food" && this.asleep ? Infinity
+          : Math.max(0, (this.cap[r] ?? Infinity) - (this.res[r] || 0) - pendingInflow(this,r));
+        const n = Math.min(room,y.make[r]*mins);
+        if (!(n>0)) continue;
+        remaining[r] -= n;
+        const g = r === "wood" ? "logs" : r;
+        y.goods[g] = (y.goods[g] || 0) + n;
+        if (r==="stone" && y.faces && !this.asleep) quarryReceipt(y,n);
+        if (y.b?.type==="mine" && !this.asleep) oreReceipt(y,g,n,this.t);
+      }
+    }
+    const homeFed = this.homes && this.eaten > 0 ? this.homes.consume("food", this.eaten * mins).taken : 0; for (const r of RES) { const had = this.res[r], extra = r === "food" ? homeFed : 0, net = (this.rate[r] - (own ? own[r] || 0 : 0)) * mins + extra, cap = Math.max(this.cap[r], had + Math.min(0, net)); this.res[r] = clamp(had + net, 0, cap); } this.saw(mins); this.pantry(); const h = this.res.food <= 0 && this.rate.food < 0 && homeFed < this.eaten * mins * .99 && !(this.cellars && this.cellars.feed(-this.rate.food * mins)); if (h !== !!this.hungry) { this.hungry = h; this.census(); if (h) this.say("hungry"); } }
   /* what the food in the stores is: so much wheat, so many beans, fish, apples. What nobody can say the kind of is bread. All of it is eaten alike */
   pantry() { const L = this.larder = this.larder || {}; let n = 0; for (const k in L) n += L[k]; const d = this.res.food - n; if (d > .001) L.bread = (L.bread || 0) + d; else if (d < -.001) { const q = n > 0 ? Math.max(0, this.res.food) / n : 0; for (const k in L) { L[k] *= q; if (L[k] < .05) delete L[k]; } } }
   /* food of one kind has been brought in */
@@ -213,31 +290,234 @@ export class Realm {
   /* while he was away the town worked on, up to eight hours, at half pace; nobody raids an empty chair */
   /* use(minutes): what the town wears out, burns and eats in that time. It is taken a third of an hour at a time, in turn with what the fields give and the workshops make, so that a long absence leaves the shelves as they are on any other day. Before, eight hours of work were
      stopped by a full shelf, then eight hours of use emptied it, and the barley for the ale came in after that: every time he came back there was no ale, no candle and no salt (tools/fort/weeks.mjs, FD-22) */
-  away(now, use = null) { this.gone = now - this.last; if (this.haul && now - this.last > 6e4) this.haul.settle(); if (this.ward && now - this.last > 5e3) this.ward.settle((now - this.last) / 1e3); const mins = clamp((now - this.last) / 6e4, 0, 480); { /* the builders go on with it */ let left = clamp((now - this.last) / 1e3, 0, 28800) * this.crew / 2; for (const id in this.works) { const w = this.works[id], k = Math.min(left, w.T - w.t - .5); if (k > 0) { w.t += k; left -= k; } if (left <= 0) break; } } this.last = now; if (mins < 2 || !this.any) return null; const was = Object.fromEntries(RES.map((r) => [r, this.res[r]])); const k = use ? Math.max(1, Math.ceil(mins / 20)) : 1, part = mins / k, rest = {}; for (let i = 0; i < k; i++) { this.rate.food = Math.max(0, this.rate.food); this.asleep = true; const hadLogs = this.fellers ? this.fellers.piles() : 0; this.gain(part * .5); if (this.fellers) this.fellers.away(part, this.fellers.piles() - hadLogs, now - (k - 1 - i) * part * 6e4); if (this.trades) this.trades.away(part * .5, rest); this.asleep = false; if (this.fields) this.fields.away(part * .5); if (this.haul && !this.instant) this.haul.settle(); if (use) use(part); } this.census(); const got = {}; for (const r of RES) if (this.res[r] - was[r] >= 1) got[r] = Math.floor(this.res[r] - was[r]); this.back = Object.keys(got).length ? { mins: Math.round(mins), got } : null; return this.back; }
+  away(now, use = null) { this.gone = now - this.last; if (this.haul && now - this.last > 6e4) this.haul.settle(); if (this.ward && now - this.last > 5e3) this.ward.settle((now - this.last) / 1e3); const mins = clamp((now - this.last) / 6e4, 0, 480); { /* the builders go on with it */ let left = clamp((now - this.last) / 1e3, 0, 28800) * this.crew / 2; for (const id in this.works) { const w = this.works[id];
+      if (w.held) continue;
+      // Use the same material limit as a visible site and leave completion to its live callback.
+      const reach = w.need && this.haul ? this.haul.reach(w) : 1;
+      const hands = Math.min(this.crew, w.men || this.hands(w.T));
+      const work = !this.haul ? left : mins * 30 * Math.pow(hands / this.hands(w.T), .8);
+      const k = Math.min(left, work, w.T - w.t - .5, reach*w.T-w.t); if (k > 0) { w.t += k; left -= k; } if (left <= 0) break; } } this.last = now; if (mins < 2 || !this.any) return null; const was = Object.fromEntries(RES.map((r) => [r, this.res[r]])); const k = use ? Math.max(1, Math.ceil(mins / 20)) : 1, part = mins / k, rest = {}; for (let i = 0; i < k; i++) { this.rate.food = Math.max(0, this.rate.food); this.asleep = true; const hadLogs = this.fellers ? this.fellers.piles() : 0; this.gain(part * .5); if (this.fellers) this.fellers.away(part, this.fellers.piles() - hadLogs, now - (k - 1 - i) * part * 6e4); if (this.trades) this.trades.away(part * .5, rest); this.asleep = false; if (this.fields) this.fields.away(part * .5); if (this.haul && !this.instant) this.haul.settle(); if (use) use(part); } this.census(); const got = {}; for (const r of RES) if (this.res[r] - was[r] >= 1) got[r] = Math.floor(this.res[r] - was[r]); this.back = Object.keys(got).length ? { mins: Math.round(mins), got } : null; return this.back; }
   /* every absence goes by one rule, whether he closed the game or only looked away: the town works, and its people wear out, burn, drink and dig as they do when he watches. Before, a closed game stood the workshops
      still while everything was used up, and a page left open did the reverse (tools/fort/weeks.mjs, FD-1) */
-  absent(from, now = Date.now()) { this.last = Math.min(from, now); const m = Math.min(480, (now - from) / 6e4), b = this.away(now, m > 2 ? (q) => { if (this.deep) this.deep.away(q * .5); if (this.comforts) this.comforts.away(q); if (this.baths) this.baths.away(q); if (this.cellars) this.cellars.away(q * .5); /* he is not there to see it, and they eat half as much, from the granary and from the smoke */ if (this.finery) this.finery.away(q); if (this.hunt) this.hunt.away(q); if (this.hearths) this.hearths.away(q, now); if (this.kit) this.kit.away(q); } : null); if (m > 2) { if (this.fires) this.fires.away(m); if (this.traders) this.traders.tick(now, true); if (this.trio) this.trio.gone(m); if (this.court) this.court.away(m); if (this.graves) { if (this.people) this.people.now = now; this.graves.pass(now); this.graves.fresh = null; } } return b; }
+  absent(from, now = Date.now()) { this.last = Math.min(from, now); const m = Math.min(480, (now - from) / 6e4), b = this.away(now, m > 2 ? (q) => { if (this.deep) this.deep.away(q * .5); if (this.comforts) this.comforts.away(q); if (this.baths) this.baths.away(q); if (this.cellars) this.cellars.away(q * .5); /* he is not there to see it, and they eat half as much, from the granary and from the smoke */ if (this.finery) this.finery.away(q); if (this.hunt) this.hunt.away(q); if (this.hearths) this.hearths.away(q, now); if (this.homes) this.homes.away(q); if (this.kit) this.kit.away(q); } : null); if (m > 2) { if (this.fires) this.fires.away(m); if (this.traders) this.traders.tick(now, true); if (this.trio) this.trio.gone(m); if (this.court) this.court.away(m); if (this.graves) { if (this.people) this.people.now = now; this.graves.pass(now); this.graves.fresh = null; } } return b; }
   /* a full granary: what is brought in takes the place of what there is most of, so that there is some of everything. Even: brought down evenly, the fullest bins first */
   even(over) { const L = this.larder; for (let k = 0; over > .01 && k < 400; k++) { const A = Object.keys(L).sort((a, b) => L[b] - L[a]); if (!A.length) return; const top = L[A[0]], same = A.filter((g) => top - L[g] < .01), next = A[same.length] ? L[A[same.length]] : 0, cut = Math.min(over, Math.max(.01, top - next) * same.length); for (const g of same) L[g] = Math.max(0, L[g] - cut / same.length); over -= cut; } }
   swap(kind, n) { if (!(n > .01)) return; this.pantry(); n = Math.min(n, this.res.food); this.even(n); this.larder[kind] = (this.larder[kind] || 0) + n; }
   short(cost, times = 1) { if (this.free || !cost) return null; for (const r of RES) if (cost[r] && this.res[r] < cost[r] * times) return { r, n: Math.ceil(cost[r] * times - this.res[r]) }; return null; }
   /* everything he's still missing for something, in words */
-  lack(cost) { if (this.free || !cost) return ""; const L = RES.filter((r) => cost[r] && this.res[r] < cost[r]).map((r) => `${Math.ceil(cost[r] - this.res[r]).toLocaleString("en-US")} more ${r}`); return L.length ? L.slice(0, -1).join(", ") + (L.length > 1 ? " and " : "") + L[L.length - 1] : ""; }
+  lack(cost) { if (this.free || !cost) return ""; const L = RES.filter((r) => cost[r] && this.res[r] < cost[r]).map((r) => `${Math.ceil(cost[r] - this.res[r]).toLocaleString("en-US")} more ${r} (you have ${Math.floor(this.res[r]).toLocaleString("en-US")} of ${Math.ceil(cost[r]).toLocaleString("en-US")})`); return L.length ? L.slice(0, -1).join(", ") + (L.length > 1 ? " and " : "") + L[L.length - 1] : ""; }
   /* the market's prices for one lot, for the best market he has */
   prices(r) { const l = this.fair || 0; return l && WORTH[r] ? deal(r, l) : null; }
   /* dir 1 buys a lot, -1 sells one. Returns what stood in the way, or nothing */
-  trade(r, dir) { const p = this.prices(r); if (!p) return "Build a market to trade."; this.deeds = (this.deeds || 0) + 1; if (dir > 0) { if (this.res.gold < p.buy) return `You need ${p.buy - Math.floor(this.res.gold)} more gold.`; if (this.res[r] >= this.cap[r]) return `Your ${r} store is full.`; this.res.gold -= p.buy; this.res[r] = Math.min(Math.max(this.cap[r], this.res[r]), this.res[r] + p.n); } else { if (this.res[r] < p.n) return `You have less than ${p.n} ${r}.`; this.res[r] -= p.n; this.res.gold += p.sell; } this.say("traded"); return ""; }
-  goal() { const late = (this.later || []).map((id) => GOALS.find((q) => q.id === id)).find((q) => q && !q.wait(this)), g = late || GOALS[this.next || 0]; return g ? this.goalNow(g) : null; }
-  goalNow(g) { const n = g.count ? Math.min(g.n, g.count(this.has, this)) : 0; return { ...g, now: n, done: g.count ? n >= g.n : !!g.ok(this.has, this) }; }
-  goals() { let g; const L = [], pay = (q) => { for (const r of RES) this.res[r] += q.gift[r]; L.push(q); }; for (const id of (this.later || []).slice()) { const q = GOALS.find((v) => v.id === id), n = q && this.goalNow(q); if (!q || n.done) { this.later = this.later.filter((v) => v !== id); if (q) pay(n); } }
+  trade(r, dir) {
+    const p = this.prices(r);
+    if (!p) return "Build a market to trade.";
+    // The button quotes one lot. Both sides must fit before either is debited.
+    if (dir > 0) {
+      if (this.res.gold < p.buy) return `You need ${p.buy - Math.floor(this.res.gold)} more gold.`;
+      if (this.res[r] >= this.cap[r]) return `Your ${r} store is full.`;
+      if (this.res[r] + p.n > this.cap[r]) return `Make room for ${p.n} ${r} before buying this lot.`;
+      this.res.gold -= p.buy;
+      this.res[r] += p.n;
+    } else {
+      if (this.res[r] < p.n) return `You have less than ${p.n} ${r}.`;
+      if (this.res.gold >= this.cap.gold) return "Your gold store is full.";
+      if (this.res.gold + p.sell > this.cap.gold) return `Make room for ${p.sell} gold before selling this lot.`;
+      this.res[r] -= p.n;
+      this.res.gold += p.sell;
+    }
+    this.deeds = (this.deeds || 0) + 1;
+    this.say("traded");
+    return "";
+  }
+  /* NEON-FIX-08 (fort162): deterministic wall enclosure around town core, multi-tile footprints, tight wall bbox, and honest raid-damage/mending tracking */
+  wallDefense() {
+    const T = this.w && this.w.town ? this.w.town() : [];
+    const walls = new Set(), intactGates = [], breachedGates = [], allGates = [], cores = [];
+    const CORE = new Set(["house", "cottage", "townhouse", "roundhouse", "manor", "keep", "warehouse", "granary", "townhall", "barracks"]);
+    const WALL = new Set(["wall", "palisade", "tower", "archer"]);
+    const wallTileKeys = new Set();
+    let wallCount = 0, minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, mendingIn = 0;
+    const key = (x, y) => `${x},${y}`;
+    const expandBox = (x, y) => { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; };
+    const gateForcedUntil = (b) => {
+      if (!this.forced) return 0;
+      let until = 0;
+      for (const [tx, ty] of tilesOf(b)) {
+        const q = this.q(tx, ty);
+        if (q >= 0 && this.forced[q] > this.t) until = Math.max(until, this.forced[q]);
+      }
+      return until;
+    };
+    for (const b of T) {
+      if (this.works && this.works[b.id] && this.works[b.id].k === "up") continue;
+      if (b.type === "wall") wallCount++;
+      if (WALL.has(b.type)) {
+        for (const [tx, ty] of tilesOf(b)) {
+          const k = key(tx, ty);
+          walls.add(k);
+          if (b.type === "wall") wallTileKeys.add(k);
+          expandBox(tx, ty);
+        }
+      } else if (b.type === "gate") {
+        allGates.push(b);
+        const until = gateForcedUntil(b);
+        if (until > this.t) {
+          breachedGates.push(b);
+          mendingIn = Math.max(mendingIn, Math.ceil(until - this.t));
+        } else {
+          intactGates.push(b);
+        }
+        for (const [tx, ty] of tilesOf(b)) expandBox(tx, ty);
+      } else if (CORE.has(b.type)) {
+        cores.push(b);
+      }
+    }
+    const intactGateSet = new Set();
+    for (const g of intactGates) for (const [tx, ty] of tilesOf(g)) intactGateSet.add(key(tx, ty));
+    const solid = new Set([...walls, ...intactGateSet]);
+    let gateInWall = false;
+    for (const g of intactGates) {
+      let adj = 0;
+      const seen = new Set();
+      for (const [gx, gy] of tilesOf(g)) {
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+          const nk = key(gx + dx, gy + dy);
+          if (walls.has(nk) && !seen.has(nk)) { seen.add(nk); adj++; }
+        }
+      }
+      if (adj >= 2) gateInWall = true;
+    }
+    let enclosed = false, functionalGate = false;
+    if (walls.size >= 4 && Number.isFinite(minX)) {
+      const x0 = minX - 2, x1 = maxX + 2, y0 = minY - 2, y1 = maxY + 2;
+      const W = x1 - x0 + 1, H = y1 - y0 + 1;
+      if (W * H <= 120000) {
+        const grid = new Uint8Array(W * H); /* 0=unvisited, 1=solid, 2=outside */
+        for (const k of solid) {
+          const sep = k.indexOf(",");
+          const sx = +k.slice(0, sep), sy = +k.slice(sep + 1);
+          if (sx >= x0 && sx <= x1 && sy >= y0 && sy <= y1) grid[(sy - y0) * W + (sx - x0)] = 1;
+        }
+        const qx = new Int32Array(W * H), qy = new Int32Array(W * H);
+        let qh = 0, qt = 0;
+        grid[0] = 2; qx[qt] = x0; qy[qt] = y0; qt++;
+        while (qh < qt) {
+          const cx = qx[qh], cy = qy[qh]; qh++;
+          const idx0 = (cy - y0) * W + (cx - x0);
+          if (cx + 1 <= x1 && grid[idx0 + 1] === 0) { grid[idx0 + 1] = 2; qx[qt] = cx + 1; qy[qt] = cy; qt++; }
+          if (cx - 1 >= x0 && grid[idx0 - 1] === 0) { grid[idx0 - 1] = 2; qx[qt] = cx - 1; qy[qt] = cy; qt++; }
+          if (cy + 1 <= y1 && grid[idx0 + W] === 0) { grid[idx0 + W] = 2; qx[qt] = cx; qy[qt] = cy + 1; qt++; }
+          if (cy - 1 >= y0 && grid[idx0 - W] === 0) { grid[idx0 - W] = 2; qx[qt] = cx; qy[qt] = cy - 1; qt++; }
+        }
+        const isOutside = (x, y) => {
+          if (x < x0 || x > x1 || y < y0 || y > y1) return true;
+          return grid[(y - y0) * W + (x - x0)] === 2;
+        };
+        const isSolid = (x, y) => {
+          if (x < x0 || x > x1 || y < y0 || y > y1) return false;
+          return grid[(y - y0) * W + (x - x0)] === 1;
+        };
+        if (cores.length) {
+          enclosed = cores.some((c) => tilesOf(c).some(([cx, cy]) => !isOutside(cx, cy) && !isSolid(cx, cy)));
+        } else {
+          for (let y = y0 + 1; y < y1 && !enclosed; y++) {
+            for (let x = x0 + 1; x < x1; x++) {
+              if (grid[(y - y0) * W + (x - x0)] === 0) { enclosed = true; break; }
+            }
+          }
+        }
+        if (enclosed && gateInWall) {
+          for (const g of intactGates) {
+            let touchesOut = false, touchesIn = false;
+            for (const [gx, gy] of tilesOf(g)) {
+              for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+                const nx = gx + dx, ny = gy + dy;
+                if (isSolid(nx, ny)) continue;
+                if (isOutside(nx, ny)) touchesOut = true; else touchesIn = true;
+              }
+            }
+            if (touchesOut && touchesIn) { functionalGate = true; break; }
+          }
+        }
+      }
+    }
+    const feedback = breachedGates.length
+      ? `${breachedGates.length === 1 ? "A gate was" : `${breachedGates.length} gates were`} forced by raiders and ${breachedGates.length === 1 ? "is" : "are"} being mended (${mendingIn}s left).`
+      : wallCount < 30 && !enclosed ? `Build ${Math.max(0, 30 - wallCount)} more wall tiles and close the perimeter around your town.`
+      : !enclosed ? "Walls do not yet enclose the town — close the open gap in your perimeter."
+      : !allGates.length ? "Add a gate along the enclosing wall so townsfolk and defenders can pass."
+      : !gateInWall ? "Place the gate inside the wall line (touching walls on both sides), not standing alone."
+      : !functionalGate ? "Ensure the gate connects the enclosed interior to the outside."
+      : "Perimeter enclosed with a functional gate.";
+    return { wallCount, wallTiles: wallTileKeys.size, gateCount: allGates.length, intactGates: intactGates.length, breachedGates: breachedGates.length, mendingIn, enclosed, gateInWall, functionalGate, feedback };
+  }
+  /* Automatic post-raid gate mending: damaged and forced gates mend steadily once raiders are cleared */
+  mendGates(dt = 1) {
+    if (!this.forced) this.forced = {};
+    if (!this.gates) this.gates = {};
+    const pace = this.siege ? 0 : (3 + Math.min(4, this.crew || 2)) * dt;
+    for (const qStr of Object.keys(this.forced)) {
+      const q = +qStr;
+      if (!this.siege && this.forced[q] > this.t) this.forced[q] -= dt; /* 2x faster mending once raid ends */
+      if (this.forced[q] <= this.t) {
+        delete this.forced[q];
+        const gx = this.x0 + (q % this.N), gy = this.y0 + ((q / this.N) | 0);
+        const gateB = this.w && this.w.get ? this.w.get(gx, gy).find((b) => b.type === "gate") : null;
+        if (gateB) this.gates[q] = { hp: GATE * MORE(gateB.level) };
+        this.say("gatemended", { x: gx, y: gy });
+      }
+    }
+    if (pace > 0) {
+      for (const qStr of Object.keys(this.gates)) {
+        const q = +qStr, g = this.gates[q];
+        if (!g) continue;
+        const gx = this.x0 + (q % this.N), gy = this.y0 + ((q / this.N) | 0);
+        const gateB = this.w && this.w.get ? this.w.get(gx, gy).find((b) => b.type === "gate") : null;
+        const maxHp = GATE * MORE(gateB && gateB.level);
+        if (g.hp < maxHp) g.hp = Math.min(maxHp, g.hp + pace);
+      }
+    }
+  }
+  /* NEON-FIX-05: state-aware emergency objective prioritization */
+  urgentGoal() {
+    if (this.hungry || (this.folk > 0 && this.rate && this.rate.food < -.5 && this.res.food < Math.max(20, (this.eaten || 1) * 15))) {
+      return { id: "urgent_food", urgent: true, priority: 1, say: "Resolve food shortage — sow fields, add pastures, or build a granary", reason: this.hungry ? "Townsfolk are starving." : "Food stores are critically low.", now: 0, done: false, gift: c(0) };
+    }
+    if (this.folk > 0 && this.beds > 0 && (this.folk + (this.army || 0)) > this.beds) {
+      return { id: "urgent_housing", urgent: true, priority: 2, say: "Build housing — settlers lack beds", reason: `${this.folk + (this.army || 0) - this.beds} people lack a roof.`, now: 0, done: false, gift: c(0) };
+    }
+    if (!this.peace && (this.folk || 0) >= 12 && (this.mine ? this.mine().length : (this.army || 0)) === 0 && (this.siege || (this.raid && this.raid.at - this.t < 300))) {
+      return { id: "urgent_defense", urgent: true, priority: 3, say: this.has && this.has.barracks ? "Train defenders before the raid arrives" : "Build a barracks and train defenders", reason: "No active garrison while raiders threaten the town.", now: 0, done: false, gift: c(0) };
+    }
+    if (!this.free && this.any && this.res.wood < 5 && this.res.stone < 5 && this.res.gold < 10 && (this.rate && this.rate.wood || 0) <= .1) {
+      return { id: "urgent_economy", urgent: true, priority: 4, say: "Restore basic material production (lumber camp or quarry)", reason: "Timber, stone, and gold are exhausted.", now: 0, done: false, gift: c(0) };
+    }
+    return null;
+  }
+  goal() {
+    const late = (this.later || []).map((id) => GOALS.find((q) => q.id === id)).find((q) => q && !q.wait(this)), g = late || GOALS[this.next || 0];
+    const urg = this.urgentGoal();
+    if (urg) {
+      const covered = g && ((urg.id === "urgent_food" && (g.id === "fields" || g.id === "granary")) || (urg.id === "urgent_housing" && g.id === "homes") || (urg.id === "urgent_defense" && ["barracks", "four", "bows", "knights", "win"].includes(g.id)) || (urg.id === "urgent_economy" && (g.id === "wood" || g.id === "stone")));
+      if (!covered) return { ...urg, nextGoal: g ? g.id : null };
+    }
+    return g ? this.goalNow(g) : null;
+  }
+  goalNow(g) { const n = g.count ? Math.min(g.n, g.count(this.has, this)) : 0, done = g.count ? n >= g.n : !!g.ok(this.has, this); const hint = !done && (g.id === "wall" || g.id === "gate") ? this.wallDefense().feedback : undefined; return { ...g, now: n, done, ...(hint ? { hint } : {}) }; }
+  goals() { let g; const L = [], pay = (q) => { storeGoods(this, q.gift, { mode: "strict" }); L.push(q); }; for (const id of new Set(this.later || [])) { const q = GOALS.find((v) => v.id === id), n = q && this.goalNow(q); if (!q || n.done) { this.later = this.later.filter((v) => v !== id); if (q) pay(n); } }
     while ((g = GOALS[this.next || 0]) && ((g = this.goalNow(g)).done || g.wait && g.wait(this))) { this.next = (this.next || 0) + 1; if (g.done) pay(g); else (this.later = this.later || []).push(g.id); } if (L.length) this.say("goal", { L }); return L; }
   /* what is paid leaves the stores as it lies there: beams for beams, planks for planks. When there aren't enough of one kind, another kind stands in for it and is hewn on the spot, which takes longer.
      spent: the goods that went out, for the carriers */
   pay(cost, times = 1, type, goods) { this.spent = null; if (this.free || !cost) return true; if (this.short(cost, times)) return false; const all = {}; for (const r in cost) all[r] = cost[r] * times; this.spent = this.draw(goods || goodsOf(all, type)); return true; }
-  draw(goods) { const out = {}, p = this.res; let miss = 0; for (const g in goods) { const n = goods[g]; if (!WOOD.includes(g)) { p[g] -= n; out[g] = n; continue; } const k = Math.min(n, p[g]); p[g] -= k; if (k > 0) out[g] = (out[g] || 0) + k; miss += n - k; } for (const w of WOOD) { if (miss <= 0) break; const k = Math.min(miss, p[w]); p[w] -= k; if (k > 0) out[w] = (out[w] || 0) + k; miss -= k; } return out; }
+  // Preview uses a copy so the confirmation can name the same timbers as the paid bill.
+  preview(goods) { return this.draw(goods, {...this.res}); }
+  draw(goods, p = this.res) { const out = {}; let miss = 0; for (const g in goods) { const n = goods[g]; if (!WOOD.includes(g)) { p[g] -= n; out[g] = n; continue; } const k = Math.min(n, p[g]); p[g] -= k; if (k > 0) out[g] = (out[g] || 0) + k; miss += n - k; } for (const w of WOOD) { if (miss <= 0) break; const k = Math.min(miss, p[w]); p[w] -= k; if (k > 0) out[w] = (out[w] || 0) + k; miss -= k; } return out; }
   /* what can be picked out of the remains (Joseph, 23 Dec: "you don't get all the resources back. It's kind of like scavenging"). Dressed stone lasts, timber splits, and what was paid in gold and food is gone */
   salvage(cost) { const o = {}; for (const r in cost) { const n = Math.floor(cost[r] * (SCRAP[r] || 0)); if (n) o[r] = n; } return o; }
-  refund(cost, part = .5) { if (this.free || !cost) return; for (const r in cost) this.res[r] = Math.min(Math.max(this.cap[r], this.res[r]), this.res[r] + Math.floor(cost[r] * part)); }
+  refund(cost, part = .5) { if (this.free || !cost) return; const o = {}; for (const r in cost) { const n = Math.floor(cost[r] * part); if (n > 0) o[r] = n; } storeGoods(this, o, { mode: "keep" }); }
+  audit() { return inventoryAudit(this); }
+  storage() { return allocateStorage(this); }
   /* what he already spent to raise a piece to its level */
   worth(b) { const o = {}; for (let l = 1; l <= (b.level || 1); l++) { const k = costOf(b.type, l); if (k) for (const r in k) o[r] = (o[r] || 0) + k[r]; } const s = bulk(b); if (s !== 1) for (const r in o) o[r] = Math.round(o[r] * dear(s)); return o; }
   /* what it takes to get from what stands there to what he wants; nothing for what gets smaller */
@@ -260,7 +540,7 @@ export class Realm {
         if (hi) { if (t === 3 || t === 4) { if (!this.level(q, k)) continue; m = k + NN; } else if (t === 2 && i < 4) { m = k; e = 1.8; } else if (!side && i < 4 && t === 0 && this.foot(q) === k) { m = k; e = 2.6; } else continue; }
         else { if (this.open(k, side)) { if (i > 3 && (!this.open(y * N + X, side) || !this.open(Y * N + x, side))) continue; m = k; if (t === 0 && !side) { const nm = this.road && this.road[k]; if (nm) e *= .8; } } else if ((t === 3) && i < 4 && (A[q] === 2 || !side && this.foot(k) === q)) { m = k + NN; e = A[q] === 2 ? 1.8 : 2.6; } else continue; }
         const ng = g[n] + e; if (M[m] !== run || ng < g[m]) { M[m] = run; g[m] = ng; F[m] = n; push(ng + H(m), m); } } }
-    this.spent = (this.spent || 0) + spent; if (hit < 0) { if (up1 && wall || near === S) return null; hit = near; } const P = []; for (let n = hit; n >= 0; n = F[n]) { const hi = n >= NN, q = hi ? n - NN : n; P.push([this.x0 + q % N + .5, this.y0 + (q / N | 0) + .5, hi ? 1 : 0]); } P.reverse(); if (hit === E) P[P.length - 1] = [tx, ty, P[P.length - 1][2]];
+    this.routeCost = (this.routeCost || 0) + spent; if (hit < 0) { if (up1 && wall || near === S) return null; hit = near; } const P = []; for (let n = hit; n >= 0; n = F[n]) { const hi = n >= NN, q = hi ? n - NN : n; P.push([this.x0 + q % N + .5, this.y0 + (q / N | 0) + .5, hi ? 1 : 0]); } P.reverse(); if (hit === E) P[P.length - 1] = [tx, ty, P[P.length - 1][2]];
     /* walk straight where nothing is in the way */ const o = [P[0]]; let i = 0; while (i < P.length - 1) { let j = Math.min(P.length - 1, i + 24); while (j > i + 1 && !this.clear(P[i], P[j], side, P, i, j)) j--; o.push(P[j]); i = j; } o.shift(); return o;
   }
   /* two stretches of wall walk are one floor when they are near the same height, or a stair stands between them */
@@ -285,14 +565,15 @@ export class Realm {
   canTrain(b, u) { const k = U[u]; if (!k || k.at !== b.type) return "Not here."; if (this.works[b.id]) return "The builders haven't finished it."; if ((b.level || 1) < (k.lv || 1)) return `Upgrade to level ${rank(b.type, k.lv)[0]}.`; if (k.needs && !this.has[k.needs]) return `Build a ${k.needs} first.`; const L = this.queue[b.id] || []; if (L.length >= 8) return "Eight at a time."; if (!this.free && this.folk < 1) return "Everyone has work. Build more homes first."; const s = this.short(k.cost); return s ? `${s.n} more ${s.r} needed.` : ""; }
   train(b, u) { const why = this.canTrain(b, u); if (why) return why; this.deeds = (this.deeds || 0) + 1; this.pay(U[u].cost); (this.queue[b.id] = this.queue[b.id] || []).push({ u, left: U[u].time / ((1 + .25 * ((b.level || 1) - 1)) * quick(bulk(b))) }); this.census(); return ""; }
   untrain(b) { const L = this.queue[b.id]; if (!L || !L.length) return; const q = L.pop(); this.refund(U[q.u].cost, 1); if (!L.length) delete this.queue[b.id]; this.census(); }
-  drill(dt) { for (const id in this.queue) { const L = this.queue[id], b = this.blocks().get(id); if (!b) { for (const q of L) this.refund(U[q.u].cost, 1); delete this.queue[id]; this.census(); continue; } L[0].left -= dt; if (L[0].left > 0) continue; const q = L.shift(); if (!L.length) delete this.queue[id]; const [x, y] = this.door(b), m = this.man(q.u, 0, x, y); m.yaw = this.face(b); this.say("trained", { m, b }); const f = this.flag && this.flag[id]; const spot = f || this.beside(x, y, m); if (spot) this.go(m, spot[0], spot[1]); this.census(); } }
+  drill(dt) { for (const id in this.queue) { const L = this.queue[id], b = this.blocks().get(id); if (!b) { for (const q of L) this.refund(U[q.u].cost, 1); delete this.queue[id]; this.census(); continue; } L[0].left -= dt; if (L[0].left > 0) continue; const q = L.shift(); if (!L.length) delete this.queue[id]; const [x, y] = this.door(b), m = this.man(q.u, 0, x, y); m.yaw = this.face(b); this.say("trained", { m, b }); const f = this.flag && this.flag[id]; if (f) this.go(m, f[0], f[1]); else { const edge = this.perimeter(m); if (edge) { m.beat = edge; m.leg = 1; m.rest = 0; this.go(m, edge[1][0], edge[1][1]); } else { const spot = this.beside(x, y, m); if (spot) this.go(m, spot[0], spot[1]); } } this.census(); } }
   blocks() { const T = this.w.town(); if (this.bt !== T) { this.bt = T; this.bm = new Map(T.map((b) => [b.id, b])); } return this.bm; }
   face(b) { const f = b.foot ? b.foot[4] : b.rotation || 0; return f * Math.PI / 2; }
   door(b) { if (b.foot && b.foot[5]) return stepOf(b); const f = b.foot || [0, 0, 1, 1, b.rotation || 0], x0 = b.x - f[0], y0 = b.y - f[1], cx = x0 + f[2] / 2, cy = y0 + f[3] / 2; for (let k = 0; k < 4; k++) { const r = (f[4] + k) % 4, x = r === 1 ? x0 + f[2] + .5 : r === 3 ? x0 - .5 : cx, y = r === 0 ? y0 + f[3] + .5 : r === 2 ? y0 - .5 : cy, q = this.q(x, y); if (q >= 0 && this.open(q, 0)) return [x, y]; } return [cx, y0 + f[3] + .5]; }
   beside(x, y, m) { for (let i = 0; i < 60; i++) { const a = i * 2.4, d = .5 + Math.sqrt(i) * .34, X = x + Math.cos(a) * d, Y = y + Math.sin(a) * d, q = this.q(X, Y); if (q < 0 || this.map()[q] !== 0) continue; if (!this.men.some((o) => o !== m && o.hp > 0 && hyp((o.path ? o.gx : o.x) - X, (o.path ? o.gy : o.y) - Y) < .3)) return [X, Y]; } return null; }
   /* ---- orders ---- */
   go(m, x, y, up = 0, then = null) { m.gx = x; m.gy = y; m.gu = up; m.then = then; m.path = null; m.stale = 0; if (!m.asked) { m.asked = 1; this.waiting.push(m); } m.st = "move"; }
-  serve() { this.spent = 0; while (this.waiting.length && this.spent < 24000) { const m = this.waiting.shift(); m.asked = 0; if (m.hp <= 0) continue; m.path = this.route(m.x, m.y, m.gx, m.gy, m.side, m.up, m.gu); m.pi = 0; if (!m.path) { m.st = "stand"; m.px = m.x; m.py = m.y; if (!m.side) this.say("noway", { m }); } } }
+  // The routing budget is independent of the materials paid for a site.
+  serve() { this.routeCost = 0; while (this.waiting.length && this.routeCost < 24000) { const m = this.waiting.shift(); m.asked = 0; if (m.hp <= 0) continue; m.path = this.route(m.x, m.y, m.gx, m.gy, m.side, m.up, m.gu); m.pi = 0; if (!m.path) { m.st = "stand"; m.px = m.x; m.py = m.y; if (!m.side) this.say("noway", { m }); } } }
   /* places in rows for a group: horses to the sides, blades in front, bows behind, facing the way they go */
   /* where each of them stands. form: block, line, wedge or ring, facing dir (radians, x to y); along: a line he drew, [[x, y], [x, y]]. Blades in front, bows behind or inside. Nobody crosses the whole group to get to his place: in each row they keep their order from left to right. */
   ranks(ms, x, y, dir, form = "block", along = null) {
@@ -313,26 +594,40 @@ export class Realm {
     const n = ms.length, cx = ms.reduce((a, m) => a + m.x / n, 0), cy = ms.reduce((a, m) => a + m.y / n, 0), [x, y] = o.beat, dir = Math.atan2(y - cy, x - cx), A = this.ranks(ms, cx, cy, dir, o.form), B = this.ranks(ms, x, y, dir, o.form), clear = (p, m) => { const q = this.q(p[0], p[1]); return q >= 0 && this.open(q, 0) ? [p[0], p[1]] : this.beside(p[0], p[1], m); };
     let k = 0; ms.forEach((m, i) => { const a = clear(A[i], m), z = clear(B[i], m); if (!a || !z) return; m.aim = 0; m.set = 0; m.beat = [a, z]; m.leg = 1; m.rest = 0; m.face = undefined; this.go(m, z[0], z[1]); k++; }); this.spots = B; return k;
   }
+  /* default perimeter patrol around the town's outer edge for newly trained or unpatrolled soldiers */
+  perimeter(m) {
+    const C = this.centre(); if (!C) return null;
+    let far = 4; for (const b of this.w.town()) far = Math.max(far, hyp(b.x - C[0], b.y - C[1]));
+    const r = Math.min(far + 2.5, 48), base = Math.atan2(m.y - C[1], m.x - C[0]);
+    const pick = (ang) => { for (const dr of [0, -2, 2, -4, 4]) { const R = Math.max(2, r + dr), x = C[0] + Math.cos(ang) * R, y = C[1] + Math.sin(ang) * R, q = this.q(x, y); if (q >= 0 && this.open(q, 0)) return [x, y]; const b = this.beside(x, y, m); if (b) return b; } return null; };
+    const a = pick(base), b = pick(base + Math.PI * .75) || pick(base - Math.PI * .75) || pick(base + Math.PI);
+    return a && b && hyp(a[0] - b[0], a[1] - b[1]) >= 2 ? [a, b] : null;
+  }
+  patrolEdge(ids) {
+    const ms = ids.map((i) => this.by(i)).filter((m) => m && !m.side && m.hp > 0 && !U[m.u].own && !m.asks && !m.goes);
+    let k = 0; for (const m of ms) { const edge = this.perimeter(m); if (!edge) continue; m.aim = 0; m.set = 0; m.keen = null; m.beat = edge; m.leg = 1; m.rest = 0; m.face = undefined; this.go(m, edge[1][0], edge[1][1]); k++; }
+    return k;
+  }
   /* the nearest places to stand along a wall, one for each soldier */
   posts(x, y, n) { const N = this.N, A = this.map(), s = this.q(x, y), o = [], seen = new Set([s]), Q = [s]; while (Q.length && o.length < Math.max(n, 1)) { const q = Q.shift(), X = this.x0 + q % N, Y = this.y0 + (q / N | 0); o.push([X, Y]); for (const [dx, dy] of D8) { const k = q + dy * N + dx; if (!seen.has(k) && (A[k] === 3 || A[k] === 4) && this.level(q, k)) { seen.add(k); Q.push(k); } } } return o; }
   stop(ids) { for (const i of ids) { const m = this.by(i); if (m) { m.path = null; m.aim = 0; m.beat = null; m.keen = null; m.st = "stand"; m.px = m.x; m.py = m.y; } } }
-  dismiss(ids) { this.deeds = (this.deeds || 0) + 1; const S = new Set(ids); if (this.people) this.people.freed = S; for (const m of this.men) if (S.has(m.id) && !m.side && m.hp > 0) this.refund(U[m.u].cost, .25); this.men = this.men.filter((m) => !(S.has(m.id) && !m.side)); this.census(); }
+  dismiss(ids) { this.deeds = (this.deeds || 0) + 1; const req = new Set(ids), S = new Set(); for (const m of this.men) if (req.has(m.id) && !m.side && m.hp > 0 && !U[m.u]?.own) { S.add(m.id); this.refund(U[m.u].cost, .25); } if (this.people && S.size) { if (this.people.freed) { for (const id of S) this.people.freed.add(id); } else this.people.freed = new Set(S); } this.men = this.men.filter((m) => !(S.has(m.id) && !m.side)); this.census(); }
 
   /* ---- fighting ---- */
-  foeOf(m, r) { let best = null, bd = r * r; const calm = this.pact && this.pact.still(); if (calm && m.lair) return null; for (const o of this.men) { if (o.side === m.side || o.hp <= 0 || o.inn || o.spent > 0 || m.spent > 0 || calm && o.lair) continue; const dx = o.x - m.x, dy = o.y - m.y, d = dx * dx + dy * dy; if (d < bd && (U[m.u].shot || !!o.up === !!m.up)) { bd = d; best = o; } } return best; }
+  foeOf(m, r, raidOnly = false) { let best = null, bd = r * r; const calm = this.pact && this.pact.still(); if (calm && m.lair) return null; for (const o of this.men) { if (o.side === m.side || o.hp <= 0 || o.inn || o.spent > 0 || m.spent > 0 || calm && o.lair || raidOnly && (!o.raid || o.lair)) continue; const dx = o.x - m.x, dy = o.y - m.y, d = dx * dx + dy * dy; if (d < bd && (U[m.u].shot || !!o.up === !!m.up)) { bd = d; best = o; } } return best; }
   think(m, dt) {
     /* a bolt fell beside him (skies.js) */ if (m.stun > 0) { m.stun -= dt; m.cd = Math.max(m.cd, .3); return; }
     if (this.ward && this.ward.holds(m)) { m.cd -= dt; return; } if (m.cast && this.arts && this.arts.castOf(m)) { m.eyes = undefined; return; } /* she is gathering: nothing else until it is done */
     const k = U[m.u]; m.cd -= dt; if (m.hit > 0) m.hit -= dt; const moving = m.path && m.pi < m.path.length;
     m.eye = (m.eye || 0) - dt; let e = m.aim ? this.by(m.aim) : null; if (e && e.hp <= 0) { e = null; m.aim = 0; m.set = 0; } const reach = k.reach + (m.up && k.shot ? 1.6 + (this.w.loft ? this.w.loft(Math.floor(m.x), Math.floor(m.y)) : 0) : 0);
-    if (!e && m.eye <= 0 && !k.art && !m.boss && !m.asks && !m.goes && (m.st !== "move" || m.side || m.beat || m.keen)) { m.eye = .35 + this.rnd() * .2; e = this.foeOf(m, m.up && !k.shot ? 2.4 : Math.max(k.sight, reach)); if (e) { m.aim = e.id; if (m.st !== "hunt") { m.px = m.x; m.py = m.y; } m.st = "hunt"; } }
+    if (!e && m.eye <= 0 && !k.art && !m.boss && !m.asks && !m.goes && (m.st !== "move" || m.side || m.beat || m.keen)) { m.eye = .35 + this.rnd() * .2; e = this.foeOf(m, m.up && !k.shot ? 2.4 : Math.max(k.sight, reach)); if (!e && !m.side && !m.up && !k.own && this.siege) e = this.foeOf(m, 999, true); if (e) { m.aim = e.id; if (m.st !== "hunt") { m.px = m.x; m.py = m.y; } m.st = "hunt"; } }
     if (m.lair && m.st === "hunt" && hyp(m.x - m.hx, m.y - m.hy) > 15) { m.aim = 0; m.eye = 3; m.path = null; this.go(m, m.hx, m.hy); return; }
     if (m.st === "hunt" && e) { const d = hyp(e.x - m.x, e.y - m.y), own = m.up && !k.shot ? 2.2 : reach; if (d <= own) { m.path = null; m.yaw = turn(m.yaw, Math.atan2(e.x - m.x, e.y - m.y), dt * 10); if (m.cd <= 0) { m.cd = k.cd * (.92 + .16 * this.rnd()) * (m.str && k.shot ? .88 : 1); if (m.str && k.shot && this.rnd() < 1 / 60) m.str = 0; /* it snapped */ m.sw = 0; m.act = k.shot ? "shoot" : "swing"; const throws = m.up && !k.shot; if (k.shot || throws) { const good = k.shot && m.quiver > 0; if (good) m.quiver--; this.shots.push({ x0: m.x, y0: m.y, h0: this.high(m) + .18, x: e.x, y: e.y, to: e.id, t: 0, T: Math.max(.2, d / 9), dmg: throws ? 7 : k.dmg * (good ? 1.15 : 1), by: m.id, side: m.side }); } else m.blow = { to: e.id, at: k.cd * .38 }; } return; }
-      if (m.up) { if (!m.set) { m.aim = 0; m.st = "stand"; } return; } if (!m.side && !m.set && !m.keen && hyp(m.x - m.px, m.y - m.py) > k.sight * 1.6) { m.aim = 0; this.go(m, m.px, m.py); return; } m.re = (m.re || 0) - dt; if (!moving || m.re <= 0) { m.re = .7 + this.rnd() * .4; const q = this.q(e.x, e.y); if (d < 6 && q >= 0 && !e.up && this.clear([m.x, m.y, 0], [e.x, e.y, 0], m.side, [], 1, 0)) { m.path = [[e.x, e.y, 0]]; m.pi = 0; } else if (!m.asked) { m.gx = e.x; m.gy = e.y; m.gu = 0; m.asked = 1; this.waiting.push(m); } } this.walk(m, dt); return; }
+      if (m.up) { if (!m.set) { m.aim = 0; m.st = "stand"; } return; } if (!m.side && !m.set && !m.keen && !e.raid && hyp(m.x - m.px, m.y - m.py) > k.sight * 1.6) { m.aim = 0; this.go(m, m.px, m.py); return; } m.re = (m.re || 0) - dt; if (!moving || m.re <= 0) { m.re = .7 + this.rnd() * .4; const q = this.q(e.x, e.y); if (d < 6 && q >= 0 && !e.up && this.clear([m.x, m.y, 0], [e.x, e.y, 0], m.side, [], 1, 0)) { m.path = [[e.x, e.y, 0]]; m.pi = 0; } else if (!m.asked) { m.gx = e.x; m.gy = e.y; m.gu = 0; m.asked = 1; this.waiting.push(m); } } this.walk(m, dt); return; }
     if (m.st === "hunt") { m.st = "stand"; if (m.keen) this.go(m, m.keen[0], m.keen[1]); else if (!m.side && !m.up && hyp(m.x - m.px, m.y - m.py) > .6) this.go(m, m.px, m.py); if (m.side) this.prowl(m); } if (m.path) { if (m.stale) { m.stale = 0; if (!m.asked) { m.asked = 1; this.waiting.push(m); } } if (this.walk(m, dt)) { m.path = null; m.st = "stand"; m.keen = null; m.eyes = m.lair ? m.home : m.face; m.px = m.x; m.py = m.y; if (m.then) { const f = m.then; m.then = null; f(m); } } } else if (!m.asked && m.st === "move") m.st = "stand"; else if (m.beat && m.st === "stand" && !m.asked && (m.rest = (m.rest || 0) + dt) > 2.4) { m.rest = 0; m.leg = m.leg ? 0 : 1; this.go(m, m.beat[m.leg][0], m.beat[m.leg][1]); } else if (m.eyes !== undefined && m.st === "stand") { m.yaw = turn(m.yaw, m.eyes, dt * 6); if (Math.abs((m.yaw - m.eyes) % 6.28319) < .02) m.eyes = undefined; }
   }
   walk(m, dt) { if (!m.path) return false; const t = m.path[m.pi]; if (!t) return true; const dx = t[0] - m.x, dy = t[1] - m.y, d = hyp(dx, dy), v = (m.keen && m.pace ? Math.min(m.v, m.pace) : m.v) * (m.stroll ? .5 : m.brisk ? BRISK : 1) * dt * (m.slow ? .62 : m.sick && m.hp < m.max * .45 ? .4 : 1) * (m.up || this.map()[this.q(m.x, m.y)] === 2 ? .7 : 1); m.yaw = turn(m.yaw, Math.atan2(dx, dy), dt * 9); m.ph += v * 26; m.gone = 1; if (m.side && d > .001 && this.gateway(m, dx / d, dy / d)) return false; if (d <= v) { m.x = t[0]; m.y = t[1]; m.up = t[2]; m.pi++; return m.pi >= m.path.length; } if (t[2] !== m.up && d < .55) m.up = t[2]; m.x += dx / d * v; m.y += dy / d * v; return false; }
-  hurt(e, d, by, magic) { const k = U[e.u], b = by && U[by.u]; if (this.foe) d = this.foe.blow(e, d, by, b, magic); if (by && by.u === "prometheus" && this.trio) this.trio.struck(e); if (by && by.xp) d *= BETTER[gradeOf(by.xp)]; if (by && by.arm) d *= bite(by.arm); if (by && by.yew > 1) d *= HITS; if (by && by.sad) d *= 1.10; if (b) { if (k.horse && b.horseman) d += b.horseman; if (k.shot && b.bowman) d += b.bowman; } if (e.up && by && !by.up) d *= COVER[Math.max(1, Math.min(4, this.w.grade ? this.w.grade(e.x, e.y) : 1))]; e.hp -= Math.max(1.5, d - Math.max(0, k.arm - (b && b.pierce || 0))); e.hit = .3; if (!e.aim && by && !k.art && !e.boss && (e.st !== "move" || e.keen)) { e.aim = by.id; e.st = "hunt"; } if (e.lair && by && this.lair) this.lair.alarm(by); if (e.lair && this.pact && !(by && by.side)) this.pact.struck(); if (k.lord && e.hp < 1) { e.hp = 1; if (!(e.spent > 0) && this.hero) this.hero.fallBack(); return; } if (e.hp <= 0) { if (e.side && by && !by.side && by.hp > 0 && learn(by, e.u === "chief" ? 1 : .25)) this.say("better", { m: by }); if (!e.side) this.deeds = (this.deeds || 0) + 1; e.hp = 0; e.dead = 0; e.path = null; e.st = "dead"; this.say("died", { m: e }); if (e.side && e.took) { /* he falls with it still on him: it comes back */ for (const r in e.took) { this.res[r] = Math.min(Math.max(this.cap[r], this.res[r]), this.res[r] + e.took[r]); if (this.siege) this.siege.took[r] = Math.max(0, (this.siege.took[r] || 0) - e.took[r]); } this.say("saved", { took: e.took }); e.took = null; } if (e.side) { if (this.siege && e.raid) { this.siege.down++; this.siege.gold += e.u === "chief" ? 30 : 4; } this.res.gold = Math.min(Math.max(this.cap.gold, this.res.gold), this.res.gold + (e.u === "chief" ? 30 : 4)); } this.census(); } }
+  hurt(e, d, by, magic) { const k = U[e.u], b = by && U[by.u]; if (this.foe) d = this.foe.blow(e, d, by, b, magic); if (by && by.u === "prometheus" && this.trio) this.trio.struck(e); if (by && by.xp) d *= BETTER[gradeOf(by.xp)]; if (by && by.arm) d *= bite(by.arm); if (by && by.yew > 1) d *= HITS; if (by && by.sad) d *= 1.10; if (b) { if (k.horse && b.horseman) d += b.horseman; if (k.shot && b.bowman) d += b.bowman; } if (e.up && by && !by.up) d *= COVER[Math.max(1, Math.min(4, this.w.grade ? this.w.grade(e.x, e.y) : 1))]; e.hp -= Math.max(1.5, d - Math.max(0, k.arm - (b && b.pierce || 0))); e.hit = .3; if (!e.aim && by && !k.art && !e.boss && (e.st !== "move" || e.keen)) { e.aim = by.id; e.st = "hunt"; } if (e.lair && by && this.lair) this.lair.alarm(by); if (e.lair && this.pact && !(by && by.side)) this.pact.struck(); if (k.lord && e.hp < 1) { e.hp = 1; if (!(e.spent > 0) && this.hero) this.hero.fallBack(); return; } if (e.hp <= 0) { if (e.side && by && !by.side && by.hp > 0 && learn(by, e.u === "chief" ? 1 : .25)) this.say("better", { m: by }); if (!e.side) { this.deeds = (this.deeds || 0) + 1; const rec = this.recordCasualty(e, this.siege ? "raid" : "skirmish"); if (this.siege) (this.siege.lost = this.siege.lost || []).push({ u: e.u, name: rec.name, age: rec.age, role: rec.role, kin: rec.kin, x: rec.x, y: rec.y }); } e.hp = 0; e.dead = 0; e.path = null; e.st = "dead"; this.say("died", { m: e }); if (e.side && e.took) { /* he falls with it still on him: it comes back */ for (const r in e.took) { this.res[r] = Math.min(Math.max(this.cap[r], this.res[r]), this.res[r] + e.took[r]); if (this.siege) { this.siege.took[r] = Math.max(0, (this.siege.took[r] || 0) - e.took[r]); this.siege.wonBack = this.siege.wonBack || {}; this.siege.wonBack[r] = (this.siege.wonBack[r] || 0) + e.took[r]; } } this.say("saved", { took: e.took }); e.took = null; } if (e.side) { if (this.siege && e.raid) { this.siege.down++; this.siege.gold += e.u === "chief" ? 30 : 4; } this.res.gold = Math.min(Math.max(this.cap.gold, this.res.gold), this.res.gold + (e.u === "chief" ? 30 : 4)); } this.census(); } }
   /* the archer towers, ballistas and catapults look after themselves */
   battery(dt) { const foes = this.men.some((m) => m.side && m.hp > 0); for (const g of this.guns) { const w = this.gunTime[g.id] = Math.max(0, (this.gunTime[g.id] || 0) - dt); if (w || !foes) continue; let e = null, bd = g.reach * g.reach; for (const m of this.men) if (m.side && m.hp > 0) { const d = (m.x - g.x) ** 2 + (m.y - g.y) ** 2; if (d < bd) { bd = d; e = m; } } if (!e) continue; const d = Math.sqrt(bd); /* a ballista and a catapult are wound with rope: a sound one and they are ready a sixth sooner, and thirty shots wear it out */ const cord = g.g.cd > 4 && this.res.rope >= 1 / 30; if (cord && !this.free) this.res.rope -= 1 / 30; this.gunTime[g.id] = g.g.cd * (cord ? .84 : 1) * (.92 + .16 * this.rnd()); this.shots.push({ x0: g.x, y0: g.y, h0: g.h, x: e.x, y: e.y, to: e.id, t: 0, T: Math.max(.2, d / 9), dmg: g.dmg, side: 0, boom: g.g.boom || 0 }); } }
   flights(dt) { for (let i = this.shots.length - 1; i >= 0; i--) { const s = this.shots[i]; s.t += dt / s.T; if (s.t < 1) continue; this.shots.splice(i, 1); if (s.boom) { for (const m of this.men) if (m.side && m.hp > 0) { const d = hyp(m.x - s.x, m.y - s.y); if (d < s.boom) this.hurt(m, s.dmg * (1 - .5 * d / s.boom)); } continue; } const e = this.by(s.to); if (e && e.hp > 0 && hyp(e.x - s.x, e.y - s.y) < .7) this.hurt(e, s.dmg, this.by(s.by)); } for (const m of this.men) { if (m.act) { m.sw = (m.sw || 0) + dt / Math.min(.8, U[m.u].cd * .7); if (m.blow && m.sw > .45) { const e = this.by(m.blow.to); m.blow = null; if (e && e.hp > 0 && hyp(e.x - m.x, e.y - m.y) < U[m.u].reach + .35) this.hurt(e, U[m.u].dmg, m); } if (m.sw >= 1) m.act = null; } } }
@@ -345,23 +640,91 @@ export class Realm {
   strong() { let n = 0; for (const b of this.w.town()) if (b.type === "wall") n += (b.level || 1) - 1; else if (b.type === "palisade") n += ((b.level || 1) - 1) / 2; return Math.min(.35, n * SCARE); }
   centre() { const T = this.w.town(); let x = 0, y = 0, n = 0; for (const b of T) if (!isSurface(b.type) && !TYPES[b.type].flora) { x += b.x; y += b.y; n++; } return n ? [x / n, y / n, n] : null; }
   /* how a raid went, once the last of them is down or gone */
-  settle() { const g = this.siege; if (!g || this.men.some((m) => m.side && !m.lair && m.hp > 0)) return; this.siege = null; const won = g.down * 2 >= g.n; if (won) this.wins++; this.say("over", { won, down: g.down, n: g.n, took: g.took, gold: g.gold }); }
+  recordCasualty(e, cause = "raid") {
+    const V = this.people, who = V && V.L.find((q) => q.m === e.id);
+    const home = who && who.h && V.block ? V.block(who.h) : null;
+    const kin = who && V.kin ? V.kin(who).slice(0, 6).map(([q, rel]) => ({ id: q.id, name: V.name(q), rel })) : [];
+    const rec = { id: e.id, personId: who ? who.id : null, unit: e.u, unitName: U[e.u] ? U[e.u].name : e.u, name: who ? V.name(who) : (U[e.u] ? U[e.u].name : "Soldier"), age: who ? V.age(who) : null, role: who ? V.trade(who) : (U[e.u] ? U[e.u].name : "Soldier"), homeId: who ? who.h || null : null, homeType: home ? home.type : null, kin, cause, raid: this.raid ? this.raid.n : 0, at: Date.now(), x: Math.round(e.x), y: Math.round(e.y) };
+    this.casualties = this.casualties || [];
+    this.casualties.push(rec);
+    if (this.casualties.length > 200) this.casualties.shift();
+    return rec;
+  }
+  recoveryGuidance() {
+    const steps = [], army = this.mine ? this.mine().length : (this.army || 0), folk = this.folk || 0, beds = this.beds || 0, has = this.has || {};
+    const recentLosses = this.lastRaid && this.lastRaid.lost ? this.lastRaid.lost.length : 0;
+    const severity = army === 0 && recentLosses > 0 ? "critical" : recentLosses >= 3 || (this.lastRaid && !this.lastRaid.won) ? "high" : recentLosses > 0 ? "moderate" : "calm";
+    if (this.hungry || (this.res && this.res.food < Math.max(15, folk * 1.5))) steps.push("Stabilize food first (farms, pastures, or granary) so surviving folk recover health.");
+    if (army === 0) steps.push(has.barracks ? "Train a fresh garrison at your barracks before the next raid." : "Build a barracks and train at least 4 soldiers to defend the town.");
+    else if (army < Math.max(4, Math.ceil(folk / 10))) steps.push(`Reinforce your garrison (${army} active): train additional ${has.range ? "archers or soldiers" : "soldiers"}.`);
+    if (!has.healer && (recentLosses > 0 || this.men.some((m) => !m.side && m.hp > 0 && m.hp < m.max))) steps.push("Build a healer's house to treat wounded defenders between raids.");
+    if (folk + army > beds) steps.push("Add housing so new settlers and families can replace fallen townsfolk.");
+    if (!has.wall || (has.wall || 0) < 20) steps.push("Extend perimeter walls and add a defended gate to slow future raiders.");
+    const summary = severity === "critical" ? "Garrison wiped out — rebuild defenses immediately." : severity === "high" ? "Heavy losses sustained — prioritize recovery before expansion." : severity === "moderate" ? "Town survived with casualties — reinforce garrison and care for the wounded." : "Garrison intact.";
+    return { severity, summary, recentLosses, totalCasualties: (this.casualties || []).length, steps };
+  }
+  recordMended(m, b, status = "Mended") {
+    if (!m || m.side) return null;
+    const target = this.siege || (this.lastRaid && (Date.now() - (this.lastRaid.at || 0) < 300000) ? this.lastRaid : null);
+    if (!target) return null;
+    const V = this.people, who = V && V.L.find((q) => q.m === m.id);
+    const entry = {
+      id: m.id,
+      u: m.u,
+      name: who ? V.name(who) : (U[m.u] ? U[m.u].name : "Defender"),
+      age: who ? V.age(who) : null,
+      role: who ? V.trade(who) : (U[m.u] ? U[m.u].name : "Soldier"),
+      healer: b && TYPES[b.type] ? TYPES[b.type].label : "Healer's house",
+      status,
+      x: Math.round(b ? b.x : m.x),
+      y: Math.round(b ? b.y : m.y),
+    };
+    target.mended = target.mended || [];
+    const idx = target.mended.findIndex((q) => q.id === entry.id || (q.name === entry.name && q.role === entry.role));
+    if (idx >= 0) target.mended[idx] = entry;
+    else target.mended.push(entry);
+    return entry;
+  }
+  settle() {
+    const g = this.siege; if (!g || this.men.some((m) => m.side && !m.lair && m.hp > 0)) return;
+    this.siege = null;
+    const won = g.down * 2 >= g.n; if (won) this.wins++;
+    const mended = (g.mended || []).slice();
+    for (const m of this.men) {
+      if (!m.side && m.hp > 0 && m.inn && !mended.some((q) => q.id === m.id)) {
+        const V = this.people, who = V && V.L.find((q) => q.m === m.id);
+        mended.push({ id: m.id, u: m.u, name: who ? V.name(who) : (U[m.u] ? U[m.u].name : "Defender"), age: who ? V.age(who) : null, role: who ? V.trade(who) : (U[m.u] ? U[m.u].name : "Soldier"), healer: "Healer's house", status: "In healer's care", x: Math.round(m.x), y: Math.round(m.y) });
+      }
+    }
+    const rep = { raidNum: g.raidNum || (this.raid ? this.raid.n : 0), won, down: g.down, n: g.n, ran: Math.max(0, g.n - g.down), took: { ...(g.took || {}) }, wonBack: { ...(g.wonBack || {}) }, gold: g.gold || 0, lost: (g.lost || []).slice(), mended, hit: (g.hit || []).map((h) => ({ ...h, took: { ...h.took } })), from: g.from || null, at: Date.now() };
+    this.lastRaid = rep;
+    this.raidHistory = this.raidHistory || [];
+    this.raidHistory.unshift(rep);
+    if (this.raidHistory.length > 10) this.raidHistory.length = 10;
+    rep.guidance = this.recoveryGuidance();
+    this.say("over", rep);
+  }
   /* who tells him first that raiders are on their way, and how many seconds ahead: the scouts, somebody who heard it at the Red Lantern, or his hawks and hounds (hunt.js) */
   warned() { const w = this.hunt ? this.hunt.watch() : { by: "", in: 60 }; return this.has && this.has.redlantern && this.comforts && this.comforts.night && w.in < 150 ? { by: "lantern", in: 150 } : w; }
-  raids() { this.settle(); if (this.peace || this.free && !this.army) return; const C = this.centre(); if (!C || C[2] < 12) { this.raid.at = Math.max(this.raid.at, this.t + 420); return; } const live = this.men.some((m) => m.side && m.hp > 0 && m.raid); if (live || this.t < this.raid.at) { if (!live && !this.raid.said && this.raid.at - this.t < this.warned().in) { this.raid.said = 1; this.say("scouts", { in: Math.ceil(this.raid.at - this.t), by: this.warned().by }); } return; } const n = ++this.raid.n, size = Math.max(2, Math.round(Math.min(26, 2 + n + Math.floor(C[2] / 60)) * (1 - this.strong()) * (this.foe ? this.foe.fewer() : 1))); /* with peace in the camp these are strangers from farther off (peace.js) */ const far0 = this.pact && this.pact.lair && this.pact.still(); if (far0) this.pact.strange++; this.raid.at = this.t + (660 + this.rnd() * 300) * (this.pact && this.pact.lair ? this.pact.slow() : 1); this.raid.said = 0; let far = 0; for (const b of this.w.town()) far = Math.max(far, hyp(b.x - C[0], b.y - C[1])); let at = null; /* they come from their camp, if it stands (lair.js). It lies over his border, minutes away on foot, so the raid begins where their road comes near the town */ if (this.lair && this.lair.on && !far0) at = this.nearing(this.route(this.lair.x + 5, this.lair.y, C[0], C[1], 1, 0, 0), C, Math.min(far + 34, 330)); for (let k = 0; k < 40 && !at; k++) { const a = this.rnd() * 6.28, d = Math.min(far + 34, 330), x = C[0] + Math.cos(a) * d, y = C[1] + Math.sin(a) * d, q = this.q(x, y); if (q >= 0 && this.map()[q] === 0 && this.route(x, y, C[0], C[1], 1, 0, 0)) at = [x, y]; } if (!at) { /* walled in all round with no gate: they give up and look elsewhere */ this.raid.at = this.t + 420; return; } const led = far0 ? false : this.foe ? this.foe.rides(n) : n % 4 === 0; if (this.foe) this.foe.start(led); if (led && this.lair && this.lair.on) this.men = this.men.filter((m) => !(m.lair && m.u === "chief")); /* he can only be in one place */ for (let i = 0; i < size; i++) { const u = i === 0 && led ? "chief" : i % (led && this.foe && this.foe.trick === "blades" ? 2 : 3) === (led && this.foe && this.foe.trick === "blades" ? 1 : 2) ? "hunter" : "raider", m = this.man(u, 1, at[0] + (this.rnd() - .5) * 3, at[1] + (this.rnd() - .5) * 3); m.raid = n; if (far0) m.far = 1; this.prowl(m); } this.siege = { n: size, down: 0, took: {}, gold: 0 }; this.say("raid", { n: size, x: at[0], y: at[1], ...(far0 ? { far: 1 } : {}), ...(led && this.foe ? { chief: this.foe.name, word: this.foe.word(size) } : {}) }); }
+  raids() { this.settle(); if (this.peace || this.free && !this.army) return; const C = this.centre(); if (!C || C[2] < 12) { this.raid.at = Math.max(this.raid.at, this.t + 420); return; } const live = this.men.some((m) => m.side && m.hp > 0 && m.raid); if (live || this.t < this.raid.at) { if (!live && !this.raid.said && this.raid.at - this.t < this.warned().in) { this.raid.said = 1; this.say("scouts", { in: Math.ceil(this.raid.at - this.t), by: this.warned().by }); } return; } const n = ++this.raid.n, size = Math.max(2, Math.round(Math.min(26, 2 + n + Math.floor(C[2] / 60)) * (1 - this.strong()) * (this.foe ? this.foe.fewer() : 1))); /* with peace in the camp these are strangers from farther off (peace.js) */ const far0 = this.pact && this.pact.lair && this.pact.still(); if (far0) this.pact.strange++; this.raid.at = this.t + (660 + this.rnd() * 300) * (this.pact && this.pact.lair ? this.pact.slow() : 1); this.raid.said = 0; let far = 0; for (const b of this.w.town()) far = Math.max(far, hyp(b.x - C[0], b.y - C[1])); let at = null; /* they come from their camp, if it stands (lair.js). It lies over his border, minutes away on foot, so the raid begins where their road comes near the town */ if (this.lair && this.lair.on && !far0) at = this.nearing(this.route(this.lair.x + 5, this.lair.y, C[0], C[1], 1, 0, 0), C, Math.min(far + 34, 330)); for (let k = 0; k < 40 && !at; k++) { const a = this.rnd() * 6.28, d = Math.min(far + 34, 330), x = C[0] + Math.cos(a) * d, y = C[1] + Math.sin(a) * d, q = this.q(x, y); if (q >= 0 && this.map()[q] === 0 && this.route(x, y, C[0], C[1], 1, 0, 0)) at = [x, y]; } if (!at) { /* walled in all round with no gate: they give up and look elsewhere */ this.raid.at = this.t + 420; return; } const led = far0 ? false : this.foe ? this.foe.rides(n) : n % 4 === 0; if (this.foe) this.foe.start(led); if (led && this.lair && this.lair.on) this.men = this.men.filter((m) => !(m.lair && m.u === "chief")); /* he can only be in one place */ for (let i = 0; i < size; i++) { const u = i === 0 && led ? "chief" : i % (led && this.foe && this.foe.trick === "blades" ? 2 : 3) === (led && this.foe && this.foe.trick === "blades" ? 1 : 2) ? "hunter" : "raider", m = this.man(u, 1, at[0] + (this.rnd() - .5) * 3, at[1] + (this.rnd() - .5) * 3); m.raid = n; if (far0) m.far = 1; this.prowl(m); } this.siege = { raidNum: n, n: size, down: 0, took: {}, wonBack: {}, gold: 0, lost: [], mended: [], hit: [], from: [Math.round(at[0]), Math.round(at[1])] }; this.say("raid", { n: size, x: at[0], y: at[1], ...(far0 ? { far: 1 } : {}), ...(led && this.foe ? { chief: this.foe.name, word: this.foe.word(size) } : {}) }); }
   /* the first place on a way that is no further than d from C */
   nearing(way, C, d) { if (!way) return null; let a = [this.lair.x + 5, this.lair.y]; for (const b of way) { const L = hyp(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(L)); for (let i = 0; i <= n; i++) { const x = a[0] + (b[0] - a[0]) * i / n, y = a[1] + (b[1] - a[1]) * i / n; if (hyp(x - C[0], y - C[1]) <= d) return [x, y]; } a = b; } return a.slice(0, 2); }
   /* where a raider heads: a store to rob, or home with what they took */
   prowl(m) { if (m.leave) { m.st = "move"; if (!m.asked && !m.path) this.go(m, m.hx, m.hy); m.then = (q) => { q.hp = 0; q.fled = 1; if (this.lair && q.took && !q.far) this.lair.add(q.took); }; return; } if (m.lair) { if (hyp(m.x - m.hx, m.y - m.hy) > .3) this.go(m, m.hx, m.hy); return; } if (m.hx === undefined) { m.hx = m.x; m.hy = m.y; } const T = this.w.town().filter((b) => HOLDS[b.type] || b.type === "house" || b.type === "cottage" || b.type === "townhouse" || b.type === "market"); let best = null, bd = 1e9; for (const b of T) { const d = hyp(b.x - m.x, b.y - m.y) * (HOLDS[b.type] ? .6 : 1) * (.8 + .4 * this.rnd()); if (d < bd) { bd = d; best = b; } } if (!best) return; const [x, y] = this.door(best); this.go(m, x, y, 0, (q) => { q.busy = 3; q.loot = best.id; }); }
   /* a shut gate in the way: they hammer at it, and it gives after a while */
   gateway(m, ux, uy) { let q = -1; for (const f of [.3, .6, .9]) { const k = this.q(m.x + ux * f, m.y + uy * f); if (k >= 0 && this.map()[k] === 4 && !(this.forced[k] > this.t)) { q = k; break; } } if (q < 0 || this.map()[this.q(m.x, m.y)] === 4) return false; const g = this.gates[q] = this.gates[q] || { hp: GATE * MORE((this.w.get(this.x0 + q % this.N, this.y0 + (q / this.N | 0)).find((b) => b.type === "gate") || {}).level) }; if (m.cd <= 0) { m.cd = U[m.u].cd; m.sw = 0; m.act = "swing"; g.hp -= U[m.u].dmg; if (g.hp <= 0) { this.forced[q] = this.t + 75; delete this.gates[q]; this.say("forced", { x: this.x0 + q % this.N, y: this.y0 + (q / this.N | 0) }); } } return true; }
-  plunder(m, dt) { if (!m.busy) return; m.busy -= dt; if (m.busy > 0) return; m.busy = 0; const took = {}; for (const r of ["food", "gold", "wood"]) { const n = Math.min(this.res[r], Math.floor((Math.floor(this.res[r] * .03) + 6 * fine(r)) * (r === "gold" && this.finery ? this.finery.loses() : 1))); this.res[r] -= n; took[r] = n; if (this.siege) this.siege.took[r] = (this.siege.took[r] || 0) + n; } m.took = took; this.say("robbed", { m, took }); m.leave = 1; this.prowl(m); }
+  plunder(m, dt) { if (!m.busy) return; m.busy -= dt; if (m.busy > 0) return; m.busy = 0; const took = {}; for (const r of ["food", "gold", "wood"]) { const n = Math.floor(Math.min(this.res[r], Math.floor((Math.floor(this.res[r] * .03) + 6 * fine(r)) * (r === "gold" && this.finery ? this.finery.loses() : 1)))); this.res[r] -= n; took[r] = n; if (this.siege) this.siege.took[r] = (this.siege.took[r] || 0) + n; } if (this.siege && Object.values(took).some((v) => v > 0)) { let near = null, best = 9; for (const b of (this.w.town ? this.w.town() : [])) { const d = hyp(b.x - m.x, b.y - m.y) * (HOLDS[b.type] ? .6 : 1); if (d < best) { best = d; near = b; } } const key = near ? near.id : `${Math.round(m.x)},${Math.round(m.y)}`, list = this.siege.hit = this.siege.hit || []; let rec = list.find((h) => h.id === key); if (!rec) { rec = { id: key, type: near ? near.type : "store", x: near ? near.x : Math.round(m.x), y: near ? near.y : Math.round(m.y), took: {} }; list.push(rec); } for (const r in took) if (took[r] > 0) rec.took[r] = (rec.took[r] || 0) + took[r]; } m.took = took; this.say("robbed", { m, took }); m.leave = 1; this.prowl(m); }
 
-  step(dt) { this.t += dt; if (this.annals) this.annals.step(dt); if (this.spells) this.spells.step(dt); if (this.hero) this.hero.step(dt); if (this.trio) this.trio.step(dt); if (this.fires) this.fires.step(dt); this.serve(); for (const m of this.men) { if (m.hp <= 0) { m.dead = (m.dead || 0) + dt; continue; } if (m.busy) { this.plunder(m, dt); m.eye -= dt; if (m.eye <= 0) { const e = this.foeOf(m, 2); m.eye = .4; if (e) { m.busy = 0; m.aim = e.id; m.st = "hunt"; } } continue; } this.think(m, dt); } if (this.guns.length) this.battery(dt); this.flights(dt); this.pt = (this.pt || 0) + dt; if (this.pt > .11) { this.pt = 0; this.part(); } this.drill(dt); if (this.haul) this.haul.step(dt); if (this.fellers && !this.instant) this.fellers.step(dt); if (this.trades && !this.instant) this.trades.step(dt); if (this.ward) this.ward.step(dt); if (this.arts) this.arts.step(dt); this.raise(dt); if (this.men.some((m) => m.hp <= 0 && (m.dead > 14 || m.fled))) this.men = this.men.filter((m) => m.hp > 0 || !m.fled && m.dead <= 14); const s = Math.floor(this.t); if (this.fields) { this.ft = (this.ft || 0) + dt; if (this.ft >= .2) { this.fields.step(this.ft); this.ft = 0; } } if (s !== this.sec) { this.sec = s; this.gain(1 / 60); this.raids(); if (this.lair) this.lair.second(); if (this.foe) this.foe.second(); if (this.pact) this.pact.second(); if (this.trio) this.trio.second(); if (this.court) this.court.second(); if (this.graves) this.graves.second(); if (this.comforts) this.comforts.second(); if (this.baths) this.baths.second(); if (this.cellars) this.cellars.second(); if (this.finery) this.finery.second(); if (this.timber) this.timber.second(); if (this.hunt) this.hunt.second(); if (this.hearths) this.hearths.second(); if (this.fires) this.fires.second(); if (this.kit) this.kit.second(); if (this.deep) this.deep.second(); if (this.traders) this.traders.tick(); if (this.people) { this.people.tick(1, Date.now()); /* someone enlisted, came home or fell */ const n = this.men.reduce((a, m) => a + (!m.side && m.hp > 0 && !U[m.u].own ? m.id * 7 + 1 : 0), 0) + Object.values(this.queue).reduce((a, q) => a + q.length, 0) * 1e6; if (n !== this.muster) { this.muster = n; this.census(); } } /* rest closes a scratch, and no more than that; the rest is the healer's work (ward.js) */ if (this.ward) { for (const m of this.men) if (!m.side && m.hp > 0 && m.hp < m.max * .6 && m.st === "stand") m.hp = Math.min(m.max * .6, m.hp + .12); } else if (this.has.healer) for (const m of this.men) if (!m.side && m.hp > 0 && m.hp < m.max && m.st === "stand") m.hp = Math.min(m.max, m.hp + 1.5 * Math.min(8, this.heals)); } }
-  advance(dt) { this.acc += Math.min(dt, .5); let n = 0; while (this.acc >= STEP && n < 6) { this.step(STEP); this.acc -= STEP; n++; } if (n === 6) this.acc = 0; return this.acc / STEP; }
+  step(dt) { this.t += dt; if (this.annals) this.annals.step(dt); if (this.spells) this.spells.step(dt); if (this.hero) this.hero.step(dt); if (this.trio) this.trio.step(dt); if (this.fires) this.fires.step(dt); this.serve(); for (const m of this.men) { if (m.hp <= 0) { m.dead = (m.dead || 0) + dt; continue; } if (m.busy) { this.plunder(m, dt); m.eye -= dt; if (m.eye <= 0) { const e = this.foeOf(m, 2); m.eye = .4; if (e) { m.busy = 0; m.aim = e.id; m.st = "hunt"; } } continue; } this.think(m, dt); } if (this.guns.length) this.battery(dt); this.flights(dt); this.pt = (this.pt || 0) + dt; if (this.pt > .11) { this.pt = 0; this.part(); } this.drill(dt); if (this.haul) this.haul.step(dt); if (this.fellers && !this.instant) this.fellers.step(dt); if (this.trades && !this.instant) this.trades.step(dt); if (this.ward) this.ward.step(dt); if (this.arts) this.arts.step(dt); this.raise(dt); if (this.men.some((m) => m.hp <= 0 && (m.dead > 14 || m.fled))) this.men = this.men.filter((m) => m.hp > 0 || !m.fled && m.dead <= 14); const s = Math.floor(this.t); if (this.fields) { this.ft = (this.ft || 0) + dt; if (this.ft >= .2) { this.fields.step(this.ft); this.ft = 0; } } if (s !== this.sec) { this.sec = s; this.gain(1 / 60); this.raids(); this.mendGates(1); if (this.lair) this.lair.second(); if (this.foe) this.foe.second(); if (this.pact) this.pact.second(); if (this.trio) this.trio.second(); if (this.court) this.court.second(); if (this.graves) this.graves.second(); if (this.comforts) this.comforts.second(); if (this.baths) this.baths.second(); if (this.cellars) this.cellars.second(); if (this.finery) this.finery.second(); if (this.timber) this.timber.second(); if (this.hunt) this.hunt.second(); if (this.hearths) this.hearths.second(); if (this.homes) this.homes.second(); if (this.fires) this.fires.second(); if (this.kit) this.kit.second(); if (this.deep) this.deep.second(); if (this.traders) this.traders.tick(); if (this.people) { this.people.tick(1, Date.now()); /* someone enlisted, came home or fell */ const n = this.men.reduce((a, m) => a + (!m.side && m.hp > 0 && !U[m.u].own ? m.id * 7 + 1 : 0), 0) + Object.values(this.queue).reduce((a, q) => a + q.length, 0) * 1e6; if (n !== this.muster) { this.muster = n; this.census(); } } /* rest closes a scratch, and no more than that; the rest is the healer's work (ward.js) */ if (this.ward) { for (const m of this.men) if (!m.side && m.hp > 0 && m.hp < m.max * .6 && m.st === "stand") m.hp = Math.min(m.max * .6, m.hp + .12); } else if (this.has.healer) for (const m of this.men) if (!m.side && m.hp > 0 && m.hp < m.max && m.st === "stand") m.hp = Math.min(m.max, m.hp + 1.5 * Math.min(8, this.heals)); } }
+  advance(dt) { this.acc += clamp(dt, 0, 1.5); let n = 0; while (this.acc + 1e-9 >= STEP && n < 15) { this.step(STEP); this.acc -= STEP; n++; } this.acc = Math.max(0,this.acc); return this.acc / STEP; }
 
   /* ---- keeping ---- */
-  save(now = Date.now()) { const r = (v) => Math.round(v * 100) / 100, due = this.trades ? this.trades.owed() : {}, lies = (g) => (this.yards ? [...this.yards.values()].reduce((a, y) => a + (y.goods[g] || 0), 0) : 0) + (due[g] || 0); return { v: 1, fine: FINE, ...(this.called ? { called: this.called } : {}), walls: this.graded ? 1 : 0, at: now, res: { ...Object.fromEntries(RES.map((k) => [k, r(k === "wood" ? this.res.wood + lies("logs") + lies("beams") + lies("planks") : this.res[k] + lies(k))])), beams: r(this.res.beams + lies("beams")), planks: r(this.res.planks + lies("planks")), ...Object.fromEntries(WARES.map((g) => [g, r(this.res[g] + lies(g))]).filter((e) => e[1] > 0)) }, free: this.free ? 1 : 0, peace: this.peace ? 1 : 0, t: r(this.t), raid: this.raid, id: this.id, men: this.men.filter((m) => !m.side && m.hp > 0).map((m) => [m.id, m.u, r(m.x), r(m.y), r(m.hp), m.up, m.band, r(m.yaw), ...(m.beat || m.inn || m.post || m.xp ? [m.beat ? m.beat.flat().map(r) : 0] : []), ...(m.inn || m.post || m.xp ? [[m.inn || 0, m.post ? m.post.map((v) => r(+v || 0)) : 0]] : []), ...(m.xp ? [r(m.xp)] : [])]), queue: this.queue, stopped: this.stopped, flag: this.flag || {}, next: this.next, ...(this.later && this.later.length ? { later: this.later } : {}), wins: this.wins, form: this.form || "block", ...(this.people ? { people: this.people.save() } : {}), deeds: this.deeds || 0, works: Object.entries(this.works).map(([id, w]) => [id, w.k, r(w.t), w.T, w.was || 0, w.to || 0, ...(w.need || w.tiles || w.salv ? [Object.fromEntries(["need", "got", "salv", "gave", "pri", "men", "held", "src", "tiles", "moved"].filter((k) => w[k]).map((k) => [k, w[k]]))] : [])]), ...(this.haul ? { heaps: this.haul.save() } : {}), ...(this.fellers ? { woods: this.fellers.W.save() } : {}), ...(this.comforts ? { comforts: this.comforts.save() } : {}), ...(this.baths ? { baths: this.baths.save() } : {}), ...(this.cellars ? { cellars: this.cellars.save() } : {}), ...(this.finery ? { finery: this.finery.save() } : {}), ...(this.timber ? { timber: this.timber.save() } : {}), ...(this.hunt ? { hunt: this.hunt.save() } : {}), ...(this.hearths ? { hearths: this.hearths.save() } : {}), ...(this.fires ? { fires: this.fires.save() } : {}), ...(this.kit ? { kit: this.kit.save() } : {}), ...(this.deep ? { deep: this.deep.save() } : {}), ...(this.traders ? { traders: this.traders.save() } : {}), ...(this.lair ? { lair: this.lair.save() } : {}), ...(this.trio ? { trio: this.trio.save() } : {}), ...(this.foe ? { foe: this.foe.save() } : {}), ...(this.pact ? { pact: this.pact.save() } : {}), ...(this.court ? { court: this.court.save() } : {}), ...(this.graves ? { graves: this.graves.save() } : {}), ...(this.fields ? { fields: this.fields.save() } : {}), ...(this.larder ? { larder: Object.fromEntries(Object.entries(this.larder).map(([k, v]) => [k, r(v)])) } : {}) }; }
-  restore(s) { if (!s || s.v !== 1) return; /* a town from before the finer count: what he had grew as the prices did, and nothing is lost */ this.graded = !!s.walls; /* what he calls his town */ this.called = typeof s.called === "string" ? s.called.slice(0, 26) : ""; const up = s.fine ? 1 : FINE; { const q = s.res || {}, n = (k) => (Number.isFinite(q[k]) ? Math.max(0, q[k]) * (fine(k) > 1 ? up : 1) : null), w = n("wood"), o = {}; for (const k of ["stone", "food", "iron", "gold"]) o[k] = n(k) ?? this.res[k]; for (const g of WARES) if (q[g] > 0) o[g] = +q[g]; this.res = purse(o); if (w === null) this.res.wood = START.wood; else if (Number.isFinite(q.beams) && Number.isFinite(q.planks)) { this.res.beams = Math.max(0, q.beams); this.res.planks = Math.max(0, q.planks); this.res.logs = Math.max(0, w - q.beams - q.planks); } else Object.assign(this.res, { logs: w * .4, beams: w * .35, planks: w * .25 }); } if (s.larder && typeof s.larder === "object") { this.larder = {}; for (const k in s.larder) if (/^[a-z]+$/.test(k) && s.larder[k] > 0) this.larder[k] = +s.larder[k]; } this.free = !!s.free; this.peace = !!s.peace; this.t = +s.t || 0; this.raid = s.raid && Number.isFinite(s.raid.at) ? { at: Math.max(s.raid.at, this.t + 240), n: s.raid.n | 0 } : this.raid; for (const a of s.men || []) { if (!U[a[1]] || U[a[1]].foe) continue; const m = this.man(a[1], 0, a[2], a[3]); m.id = a[0]; if (a[10] > 0) { m.xp = +a[10]; m.max = Math.round(m.max * BETTER[gradeOf(m.xp)] * 10) / 10; } m.hp = clamp(a[4], 1, m.max); m.up = a[5] ? 1 : 0; m.band = a[6] | 0; m.yaw = a[7] || 0; if (Array.isArray(a[8]) && a[8].length === 4 && a[8].every(Number.isFinite)) m.beat = [a[8].slice(0, 2), a[8].slice(2)]; if (Array.isArray(a[9])) { if (typeof a[9][0] === "string" && a[9][0]) { m.inn = a[9][0]; m.st = "inn"; } if (Array.isArray(a[9][1]) && a[9][1].every(Number.isFinite)) m.post = a[9][1]; } } this.id = Math.max(this.id, s.id | 0, ...this.men.map((m) => m.id + 1), 1); this.queue = s.queue && typeof s.queue === "object" ? s.queue : {}; for (const k in this.queue) { this.queue[k] = (this.queue[k] || []).filter((q) => q && U[q.u] && !U[q.u].foe && Number.isFinite(q.left)); if (!this.queue[k].length) delete this.queue[k]; } this.stopped = s.stopped || {}; this.flag = s.flag || {}; this.next = clamp(s.next | 0, 0, GOALS.length); this.later = Array.isArray(s.later) ? s.later.filter((id) => GOALS.some((g) => g.id === id && g.wait)) : []; this.wins = s.wins | 0; if (["block", "line", "wedge", "ring"].includes(s.form)) this.form = s.form; this.deeds = s.deeds | 0; this.last = +s.at || this.last;  for (const w of Array.isArray(s.works) ? s.works : []) if (Array.isArray(w) && typeof w[0] === "string" && ["up", "grow", "down", "move", "lay", "pull"].includes(w[1]) && (!["lay", "pull"].includes(w[1]) || w[6] && Array.isArray(w[6].tiles) && w[6].tiles.length && w[6].tiles.every((t) => Array.isArray(t.up) && Array.isArray(t.was) && t.up.length + t.was.length)) && w[2] >= 0 && w[3] > 0) this.works[w[0]] = { k: w[1], t: +w[2], T: +w[3], hands: 0, eta: 0, ...(w[4] ? { was: w[4] } : {}), ...(w[5] ? { to: w[5] } : {}), ...(w[6] && typeof w[6] === "object" ? w[6] : {}) }; }
+  save(now = Date.now()) {
+    const r = (v) => Math.round(v * 100) / 100, larder = { ...this.larder };
+    // Uncollected harvest is already included in lies("food"). Preserve
+    // its varieties here without touching the live pantry or transit.
+    for (const y of this.yards?.values() || []) if(y.kinds) addCrops(larder,y.kinds,y.goods.food);
+    const due = this.trades ? this.trades.owed(larder) : {}, lies = (g) => (this.yards ? [...this.yards.values()].reduce((a, y) => a + (y.goods[g] || 0), 0) : 0) + (due[g] || 0); return { v: 1, fine: FINE, ...(this.called ? { called: this.called } : {}), walls: this.graded ? 1 : 0, at: now, res: { ...Object.fromEntries(RES.map((k) => [k, r(k === "wood" ? this.res.wood + lies("logs") + lies("beams") + lies("planks") : this.res[k] + lies(k))])), beams: r(this.res.beams + lies("beams")), planks: r(this.res.planks + lies("planks")), ...Object.fromEntries(WARES.map((g) => [g, r(this.res[g] + lies(g))]).filter((e) => e[1] > 0)) }, free: this.free ? 1 : 0, peace: this.peace ? 1 : 0, t: r(this.t), raid: this.raid, id: this.id, men: this.men.filter((m) => !m.side && m.hp > 0).map((m) => [m.id, m.u, r(m.x), r(m.y), r(m.hp), m.up, m.band, r(m.yaw), ...(m.beat || m.inn || m.post || m.xp ? [m.beat ? m.beat.flat().map(r) : 0] : []), ...(m.inn || m.post || m.xp ? [[m.inn || 0, m.post ? m.post.map((v) => r(+v || 0)) : 0]] : []), ...(m.xp ? [r(m.xp)] : [])]), queue: this.queue, stopped: this.stopped, flag: this.flag || {}, next: this.next, ...(this.later && this.later.length ? { later: this.later } : {}), wins: this.wins, form: this.form || "block", ...(this.people ? { people: this.people.save() } : {}), deeds: this.deeds || 0, works: Object.entries(this.works).map(([id, w]) => [id, w.k, r(w.t), w.T, w.was || 0, w.to || 0, ...(w.need || w.tiles || w.salv ? [Object.fromEntries(["need", "got", "bond", "salv", "gave", "pri", "men", "held", "src", "tiles", "moved"].filter((k) => w[k]).map((k) => [k, w[k]]))] : [])]), ...(this.haul ? { heaps: this.haul.save() } : {}), ...(this.fellers ? { woods: this.fellers.W.save() } : {}), ...(this.comforts ? { comforts: this.comforts.save() } : {}), ...(this.baths ? { baths: this.baths.save() } : {}), ...(this.cellars ? { cellars: this.cellars.save() } : {}), ...(this.finery ? { finery: this.finery.save() } : {}), ...(this.timber ? { timber: this.timber.save() } : {}), ...(this.hunt ? { hunt: this.hunt.save() } : {}), ...(this.hearths ? { hearths: this.hearths.save() } : {}), ...(this.homes ? { homes: this.homes.save() } : {}), ...(this.fires ? { fires: this.fires.save() } : {}), ...(this.kit ? { kit: this.kit.save() } : {}), ...(this.deep ? { deep: this.deep.save() } : {}), ...(this.traders ? { traders: this.traders.save() } : {}), ...(this.lair ? { lair: this.lair.save() } : {}), ...(this.trio ? { trio: this.trio.save() } : {}), ...(this.foe ? { foe: this.foe.save() } : {}), ...(this.pact ? { pact: this.pact.save() } : {}), ...(this.court ? { court: this.court.save() } : {}), ...(this.graves ? { graves: this.graves.save() } : {}), ...(this.fields ? { fields: this.fields.save() } : {}), ...(this.larder || Object.keys(larder).length ? { larder: Object.fromEntries(Object.entries(larder).map(([k, v]) => [k, r(v)])) } : {}), ...(this.casualties && this.casualties.length ? { casualties: this.casualties.slice(-200) } : {}), ...(this.raidHistory && this.raidHistory.length ? { raidHistory: this.raidHistory.slice(0, 10) } : {}) }; }
+  restore(s) { if (!s || s.v !== 1) return; /* a town from before the finer count: what he had grew as the prices did, and nothing is lost */ this.graded = !!s.walls; /* what he calls his town */ this.called = typeof s.called === "string" ? s.called.slice(0, 26) : ""; const up = s.fine ? 1 : FINE; { const q = s.res || {}, n = (k) => (Number.isFinite(q[k]) ? Math.max(0, q[k]) * (fine(k) > 1 ? up : 1) : null), w = n("wood"), o = {}; for (const k of ["stone", "food", "iron", "gold"]) o[k] = n(k) ?? this.res[k]; for (const g of WARES) if (q[g] > 0) o[g] = +q[g]; this.res = purse(o); if (w === null) this.res.wood = START.wood; else if (Number.isFinite(q.beams) && Number.isFinite(q.planks)) { this.res.beams = Math.max(0, q.beams); this.res.planks = Math.max(0, q.planks); this.res.logs = Math.max(0, w - q.beams - q.planks); } else Object.assign(this.res, { logs: w * .4, beams: w * .35, planks: w * .25 }); } if (s.larder && typeof s.larder === "object") { this.larder = {}; for (const k in s.larder) if (/^[a-z]+$/.test(k) && s.larder[k] > 0) this.larder[k] = +s.larder[k]; } this.free = !!s.free; this.peace = !!s.peace; this.t = +s.t || 0; this.raid = s.raid && Number.isFinite(s.raid.at) ? { at: Math.max(s.raid.at, this.t + 240), n: s.raid.n | 0 } : this.raid; for (const a of s.men || []) { if (!U[a[1]] || U[a[1]].foe) continue; const m = this.man(a[1], 0, a[2], a[3]); m.id = a[0]; if (a[10] > 0) { m.xp = +a[10]; m.max = Math.round(m.max * BETTER[gradeOf(m.xp)] * 10) / 10; } m.hp = clamp(a[4], 1, m.max); m.up = a[5] ? 1 : 0; m.band = a[6] | 0; m.yaw = a[7] || 0; if (Array.isArray(a[8]) && a[8].length === 4 && a[8].every(Number.isFinite)) m.beat = [a[8].slice(0, 2), a[8].slice(2)]; if (Array.isArray(a[9])) { if (typeof a[9][0] === "string" && a[9][0]) { m.inn = a[9][0]; m.st = "inn"; } if (Array.isArray(a[9][1]) && a[9][1].every(Number.isFinite)) m.post = a[9][1]; } } this.id = Math.max(this.id, s.id | 0, ...this.men.map((m) => m.id + 1), 1); this.queue = s.queue && typeof s.queue === "object" ? s.queue : {}; for (const k in this.queue) { this.queue[k] = (this.queue[k] || []).filter((q) => q && U[q.u] && !U[q.u].foe && Number.isFinite(q.left)); if (!this.queue[k].length) delete this.queue[k]; } this.stopped = s.stopped || {}; this.flag = s.flag || {}; this.next = clamp(s.next | 0, 0, GOALS.length); this.later = Array.isArray(s.later) ? s.later.filter((id) => GOALS.some((g) => g.id === id && g.wait)) : []; this.wins = s.wins | 0; if (["block", "line", "wedge", "ring"].includes(s.form)) this.form = s.form; this.deeds = s.deeds | 0; this.last = +s.at || this.last; this.casualties = Array.isArray(s.casualties) ? s.casualties.slice(-200).filter((c) => c && typeof c.name === "string").map((c) => ({ ...c, kin: Array.isArray(c.kin) ? c.kin.slice(0, 6) : [] })) : []; this.raidHistory = Array.isArray(s.raidHistory) ? s.raidHistory.slice(0, 10).filter((r) => r && typeof r === "object") : []; this.lastRaid = this.raidHistory[0] || null;  for (const w of Array.isArray(s.works) ? s.works : []) if (Array.isArray(w) && typeof w[0] === "string" && ["up", "grow", "down", "move", "lay", "pull"].includes(w[1]) && (!["lay", "pull"].includes(w[1]) || w[6] && Array.isArray(w[6].tiles) && w[6].tiles.length && w[6].tiles.every((t) => Array.isArray(t.up) && Array.isArray(t.was) && t.up.length + t.was.length)) && w[2] >= 0 && w[3] > 0) this.works[w[0]] = { k: w[1], t: +w[2], T: +w[3], hands: 0, eta: 0, ...(w[4] ? { was: w[4] } : {}), ...(w[5] ? { to: w[5] } : {}), ...(w[6] && typeof w[6] === "object" ? w[6] : {}) }; }
 }
 const turn = (a, b, k) => { let d = (b - a) % 6.28319; if (d > Math.PI) d -= 6.28319; if (d < -Math.PI) d += 6.28319; return a + clamp(d, -k, k); };

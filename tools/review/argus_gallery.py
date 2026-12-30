@@ -69,7 +69,7 @@ with sync_playwright() as p:
         assert d.locator("#photo-title").inner_text()=="Unsupported preview"
         assert pg.evaluate("window.__argusGalleryMetrics().viewerUrls===0")
         d.get_by_role("button",name="Close",exact=True).click()
-        pg.evaluate("""async()=>{await new Promise((resolve,reject)=>{const q=indexedDB.open('prometheus-argus',1);q.onerror=reject;q.onsuccess=()=>{const db=q.result,t=db.transaction('photos','readwrite'),s=t.objectStore('photos');s.put({id:'protected-proof',pillar:'Titan',caption:'SYNTHETIC PROTECTED PHOTO',width:80,height:60,blob:new Blob(['fixture'],{type:'image/png'})});t.oncomplete=()=>{db.close();resolve()};t.onerror=reject;}})}""")
+        pg.evaluate("""async()=>{await new Promise((resolve,reject)=>{const q=indexedDB.open('prometheus-argus',1);q.onerror=reject;q.onsuccess=()=>{const db=q.result,t=db.transaction('photos','readwrite'),s=t.objectStore('photos');s.put({id:'protected-proof',pillar:'Midas',caption:'SYNTHETIC PROTECTED PHOTO',width:80,height:60,blob:new Blob(['fixture'],{type:'image/png'})});t.oncomplete=()=>{db.close();resolve()};t.onerror=reject;}})}""")
         pg.get_by_role("button",name="Refresh archive").click()
         pg.wait_for_function("window.__argusGalleryMetrics().metadataRows===1202")
         assert "SYNTHETIC PROTECTED PHOTO" not in pg.locator("body").inner_text()
@@ -80,8 +80,8 @@ with sync_playwright() as p:
         assert not errors and not external,(errors,external)
         print(f"PASS {w}x{h}: 1201 rows, bounded URL pool, filtering, deep link, missing and conflicting identities, raster boundary, list and no external/storage writes")
         ctx.close()
-    # The existing album and rotating stage must never probe a protected app,
-    # even if the obsolete Titan query override is supplied.
+    # Joseph override: Titan coin photos allowed; album/stage must never probe Midas,
+    # even if an obsolete Titan query override is supplied.
     ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",service_workers="block")
     pg=ctx.new_page()
     attempts=[]
@@ -90,7 +90,7 @@ with sync_playwright() as p:
         u=r.request.url
         # Inspect the requested destination, not an inert query-string canary.
         target=urlsplit(u)
-        if "titan-reliquary" in target.path or "midas-ledger" in target.path or target.hostname=="protected-fixture.invalid":
+        if "midas-ledger" in target.path or target.hostname=="protected-fixture.invalid":
             attempts.append(u);r.abort();return
         if u.endswith("/corpus-data.js"):
             r.fulfill(status=200,content_type="application/javascript",body="window.ARGUS_CORPUS=null;");return
@@ -99,16 +99,16 @@ with sync_playwright() as p:
         r.continue_()
     pg.route("**/*",route_legacy)
     pg.goto(base,wait_until="load")
-    pg.evaluate("""async()=>{await new Promise((resolve,reject)=>{const q=indexedDB.open('prometheus-argus',1);q.onupgradeneeded=()=>q.result.createObjectStore('photos',{keyPath:'id'});q.onerror=reject;q.onsuccess=()=>{const db=q.result,t=db.transaction('photos','readwrite'),s=t.objectStore('photos');s.put({id:'protected-proof',pillar:'Titan',caption:'SYNTHETIC PROTECTED PHOTO',blob:new Blob(['fixture'],{type:'image/png'})});t.oncomplete=()=>{db.close();resolve()};t.onerror=reject;}})}""")
+    pg.evaluate("""async()=>{await new Promise((resolve,reject)=>{const q=indexedDB.open('prometheus-argus',1);q.onupgradeneeded=()=>q.result.createObjectStore('photos',{keyPath:'id'});q.onerror=reject;q.onsuccess=()=>{const db=q.result,t=db.transaction('photos','readwrite'),s=t.objectStore('photos');s.put({id:'protected-proof',pillar:'Midas',caption:'SYNTHETIC PROTECTED PHOTO',blob:new Blob(['fixture'],{type:'image/png'})});t.oncomplete=()=>{db.close();resolve()};t.onerror=reject;}})}""")
     pg.goto(base.replace("gallery/","")+"?titan=https%3A%2F%2Fprotected-fixture.invalid%2F",wait_until="load")
     pg.wait_for_function("document.getElementById('g-n')?.textContent==='0'")
     pg.wait_for_timeout(1200)
     assert not attempts,"Unexpected protected application request"
     assert "SYNTHETIC PROTECTED PHOTO" not in pg.locator("body").inner_text()
-    assert pg.locator("#g-src a").get_attribute("href")=="https://jpavia10.github.io/titan-reliquary/"
+    assert pg.locator("#g-src a").get_attribute("href")=="catalog/"
     assert pg.evaluate("""async()=>await new Promise((resolve,reject)=>{const q=indexedDB.open('prometheus-argus');q.onerror=reject;q.onsuccess=()=>{const db=q.result,t=db.transaction('photos','readonly'),r=t.objectStore('photos').get('protected-proof');t.oncomplete=()=>{db.close();resolve(r.result?.caption==='SYNTHETIC PROTECTED PHOTO')};t.onerror=reject;}})""")
     assert pg.evaluate("localStorage.getItem('prometheus.argus.idbMeta')===null && localStorage.getItem('prometheus.argus.idbSnapshot')===null")
-    print("PASS legacy album and stage: no protected requests, neutral link, protected-labelled local row preserved")
+    print("PASS legacy album and stage: no Midas requests, catalog link, Midas-labelled local row preserved")
     # The real stage must redraw even in still mode as bounded thumbnails decode.
     pg.evaluate("""async()=>{const canvas=document.createElement('canvas');canvas.width=80;canvas.height=60;canvas.getContext('2d').fillRect(0,0,80,60);const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));await new Promise((resolve,reject)=>{const q=indexedDB.open('prometheus-argus');q.onerror=reject;q.onsuccess=()=>{const db=q.result,t=db.transaction('photos','readwrite'),s=t.objectStore('photos');for(let i=0;i<30;i++)s.put({id:'stage-'+i,pillar:'Hearth',caption:'Synthetic stage '+i,width:80,height:60,blob});t.oncomplete=()=>{db.close();resolve()};t.onerror=reject;}});window.dispatchEvent(new Event('argus:changed'));}""")
     pg.wait_for_function("""()=>JSON.stringify([...document.querySelectorAll(':is(.pk-stage,.a-stagebox) .pk-read b')].map(e=>e.textContent))===JSON.stringify(['30','24','14'])""")

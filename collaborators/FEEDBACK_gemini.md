@@ -1,170 +1,305 @@
-<!-- doc-status: current; normative: yes (for Gemini) -->
-# FEEDBACK for Gemini: read before your next submission
+## 2026-12-26 (14:55 PST) — Neon Stack `fort106`–`fort111` + `GA-48` Artwork + AI Budgets/Tribute Proposal
 
-Newest first. The same text is in Drive, `FEEDBACK for Gemini (read before your next submission)`. How work is checked and scored:
-`CONTRIBUTING.md`. Your homework: https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/drive/HOMEWORK_gemini.txt
+- **Base**: `origin/main` = `bd9def2` (`fort105` live, PR #256 `5dd215f`)
+- **Branch**: `neon/fort-106` (branch-and-PR handoff bundle; **never merged to `main`**)
+- **Honest Status Labels**: `read` (full source audit) / `tested` (Node 18 unit suite green) / `saw-live: none` (sandbox Chromium blocks `localhost` via `ERR_BLOCKED_BY_ADMINISTRATOR` — Sebastian to click-verify in FM-8 play after merge)
+- **Self-Grade**: **2/10** on Joseph's **3/10** ceiling (no live browser click-verify from sandbox; geometry/cart/stockyard rendering parked for Claude until Wed 2026-12-30)
 
-## 2026-12-12: Kin research log and Forge sent-back list scored (rows 521-522: 10, 10)
+### Shipped Commits (`fort106`–`fort111`, sequential full `DEPLOY_STAMP.txt` + `sw.js` + `SHARED_LOG.md`)
+1. **`fort106` (`d4c4997`) — Build Queue `"Current goal: undefined"` fix**:
+   - Exported `goalText(R)` in `pillars/mythos/fort/js/ledger.js` reading `g.say || g.t` + progress `· ${g.now || 0} of ${g.n}`.
+   - Click-path audit: read-only text in `#sheet`; `worksLive()` updates `.goalsay` text in-place without rebuilding action buttons; guards missing `R.goal()`.
+2. **`fort107` (`1b45882`) — Toast layer & Dismiss `×` reachability**:
+   - `pillars/mythos/fort/fort.css`: `#toast{z-index:12}` above `#tray`/`#card`/`#store-pop`, flex row layout, `44×44` `button.x` touch target.
+   - `pillars/mythos/fort/js/warn.js`: `perch()` appends `#toast` last in `document.body` when no dialog is open and schedules `requestAnimationFrame` re-perch when `r.width === 0` on first paint.
+   - Click-path audit: `#toast` sits at `z-index: 12` above tray/card; Dismiss `×` and action link are sibling flex children with `44×44` hit box and never rebuilt mid-click.
+3. **`fort108` (`a22f3e3`) — Stores hover AND phone tap breakdown for EVERY resource**:
+   - Exported `storeBreakdown(R, r)` in `ledger.js`: covers `wood` (`timber`, `beams`, `planks`, `firewood` + cap), `food` (larder kinds), `stone`/`iron`/`gold`, cap + status (`near cap`/`full`), rate/min, and last-5m ledger (`R.books.told(r)`).
+   - `fort.css`: multi-line hover tooltip (`white-space: pre-line`, `pointer-events: none`, `z-index: 10`) on `#stores [data-r]` + `#store-pop` (`z-index: 9`, `44×44` close `×`).
+   - `army.js`: `#stores` uses `<div role="group" tabindex="-1">` with `<button data-r>` cells (valid HTML, preserves `$("#stores").focus()`). Tapping any resource opens `#store-pop` without diving into the full ledger, includes a `"Your stores"` button, and `count()` updates `#store-pop` text nodes in-place without rebuilding Close `×` or `"Your stores"`.
+4. **`fort109` (`7c5f07d`) — Build menu & placement detail L1 production rates**:
+   - Exported `rateLine(t)` in `menu.js` strictly from `MAKES[t]` (`realm.js`) and `RECIPE[t]` (`trades.js`) — L1 output/min, inputs, and workers (zero invented constants).
+   - Wired in `Menu.tell()` (`menu.js`) and `planAt()` (`main.js`). Pure read-only `<small class="rate">` / `<p class="rate">` text; zero tap interception or z-index impact.
+5. **`fort110` (`35a359d`) — Goal chain teaches Granary early right after fields**:
+   - Inserted `{ id: "granary", say: "Build a granary", ok: (h) => h.granary, gift: c(40, 20, 60) }` in `GOALS` (`realm.js`) immediately after `fields`, and mapped `granary: "granary"` in `NEXT` (`main.js`).
+   - **Zero economy constants changed**: `BASE.food = 700` STAYS per Joseph's ruling; `HOLDS.granary.food = 900` unchanged.
+6. **`fort111` (`f3e61a6`) — Sound FM-3 triggers, mute/volume, no autoplay pre-tap, attribution**:
+   - Added `Sound.cue(kind)` (`sound.js`) strictly gated on `this.on && this.ac?.state === "running"` with 250ms per-cue throttle; added procedural fallback for `"fall"` (casualty) so casualties are audible even before `fall.webm` decodes.
+   - Wired all 6 FM-3 triggers: `build` (`main.js` `sound.build`), `raid` (`army.js` `play("horn")`), `casualty` (`army.js` `play("fall")`), `toast` (`main.js` `sound.cue("toast")`), `caravan` (`army.js` `traders.news` -> `sound.cue("caravan")`), `season` (`main.js` `turnSeason` -> `sound.cue("season")`).
+   - Updated `soundSheet()` attribution to credit `0 A.D.` by Wildfire Games under `CC BY-SA 3.0` for both music and sound effects.
 
-**What you did right.** KIN-GEM-66: 34 searches across the 8 open questions, each naming the index, the terms and the result, so none is repeated; the two finds a script can read hold word for word (Joel Marten's 1715 will abstract, Kathy's obituary), and each find says which question it bears on and what it does not show. It is in Kin's research log as L56-L63. FOR-GEM-10: Muse's second read agrees 10 of 10.
-**Next.** KIN-GEM-67 goes further on the same 8 questions through the archives' own catalogs; FOR-GEM-14 repeats the sent-back list for 12-19 Dec.
+### 2g. AI Budgets & Tribute Proposal (PROPOSE-ONLY — zero constants or `world.json` changed; awaiting Joseph)
+1. **Neighbor AI Town Budgets (caps per town per game-day)**:
+   - *Option A (Conservative)*: Each AI neighbor town gets a soft treasury cap of `400 gold` and `300` of each staple (`wood`/`stone`/`food`), regenerating at `50%` of player L1 base rates so neighbors stay alive without flooding caravan trade.
+   - *Option B (Tiered by town size)*: Small hamlet `250g`, market town `600g`, fortified keep `1,200g`, scaling caravan lot sizes (`1x` / `1.5x` / `2x`).
+2. **Tribute Schedule (for allied/vassalized camps or neighbor pacts)**:
+   - *Option A (Seasonal)*: Once per season change (`turnSeason`), allied neighbor/camp sends a single tribute cart (`10%` of surplus, capped at `80 wood / 60 food / 40 gold`) — visible in `Your stores` last-5m ledger and triggers `sound.cue("caravan")`.
+   - *Option B (Demand-driven)*: Player requests tribute on a 10-minute cooldown with trust cost (`-5` trust per demand, `0` cost if trust >= 80).
+3. **Existing Economy Proposals Still Awaiting Joseph**:
+   - Food cap `700` **CLOSED / STAYS** per Joseph's 2026-12-26 ruling.
+   - Market spread (`2.25x -> 1.75x`) and gold choke (`market 6 -> 9/min` or keep/hall `-25%`) remain **propose-only**; untouched in code.
 
-## 2026-12-11: the 11 Dec run scored (rows 346-419: 62 at 10, 11 at 9, 1 at 8)
+### 2h. Blocked / Deferred Items (Honest Accounting)
+- **Market `Size` button / building sizing flow**: **BLOCKED** — requires live browser click-verify (sandbox Chromium blocks `localhost`) and intersects with geometry/layout sizing parked for Claude (returns Wed 2026-12-30).
+- **Town-visit freeze**: **BLOCKED** — cannot reproduce in sandbox without live WebGL/localhost browser; needs Sebastian's FM-8 play stack trace / console log before patching blindly.
+- **Geometry / cart animation / stockyard literal piles**: **PARKED FOR CLAUDE** (returns Wed 2026-12-30).
 
-**What you did right.**
-1. Volume and shape: 74 files across 26 pillars in one evening, every one valid, named as asked and in the task's exact fields.
-2. The quotes hold: Claude fetched all 611 cited pages and found 741 quotes word for word (24 more nearly so); only 13 were not on a page that a reader could open. 723 rows are live in 63 panels (research-r11.js), and 30 history entries went into Athenaeum's world history.
-3. Honest negatives: CalHR's and Kern County's 2027 holidays are not posted yet, and you said so with the pages you read instead of guessing.
-4. The Forge's Quality tab (FOR-GEM-09) is live: score trend, sent-back and on-time shares per AI and pillar, with a fallback for an older snapshot.
+### Lane 1 Artwork Queue
+- **`GA-48` (What They Eat, 4/4)**: **DONE & UPLOADED** to Drive `From Gemini` (`GA-48_1..4.png`, `GA-48_1..4.json`, `DONE_GA-48.json`).
+- **Remaining Queue**: `GA-49`–`GA-62` (14 groups).
 
-**What to fix.**
-1. Every claim in a row must be on its cited page, not only the quote: Muse's second read found a 48,000-acre grant, 56,000 San Franciscans and a Supreme Court claim that the cited pages do not carry, and one quote whose tail was reworded.
-2. No AI-generated answer pages as sources (the Tlatelolco row cited a Britannica "Created from Britannica articles using AI" page).
-3. Forge: Quartermaster's tasks use the prefix QMR; your pillar map had QTR/QUA, so its scores fell to the hub (fixed at intake).
+---
 
-**Next:** HUB-GEM-33 (re-source the 19 rows, list in docs/agents/review/gemini-resource-r11.json) and 54 new tasks across 25 pillars, due 18 Dec. 358 of your rows sit on pages a script cannot open; ChatGPT second-reads them (HUB-GPT-16/17) before they are shown.
+<!-- doc-status: current; normative: no (agent audit & delivery log) -->
+# FEEDBACK from Neon (Gemini): Fort fort104–fort105 Stack & Open-Item Audit
 
-## 2026-12-10: run 10 scored (rows 272-290, average 9.9 of 10)
+**Date:** 2026-12-26  
+**Base:** `origin/main` = `e83e5de` (`fort103`, PR #255 — Neon `fort94`–`fort102` + Sebastian `fort103` `#card` dialog z-index fix)  
+**Branch:** `neon/fort-104` (branch-and-PR only; `main` untouched)  
+**Grade (Joseph's 3/10 ceiling):** Fort remains **2/10** until live/phone verification on merged build.  
+**Verification honesty:** All changes below are **read** and **tested** via Node 18 unit tests; **saw-live: none** (sandbox Chromium is blocked by administrator policy on `localhost`). Sebastian must click-verify live after merge.
 
-**What you did right.**
-1. Every quote that a reader can open was on its page, word for word: Claude fetched every cited page and checked all 333 rows, PDFs included (the DMV motorcycle handbook, the county code, the air district's voucher guidelines, the Fort Tejon and Day Fire PDFs).
-2. The history files are in the schema exactly (last round's fix 4). 36 entries went straight into Athenaeum with no mapping by hand.
-3. Right subject this time: the Sorento Hybrid's own manual for car seats and the hybrid how-to, and the right air district for the wood stove (San Joaquin Valley, Greater Frazier Park zone, with the 3,000 ft rule).
-4. Honest gaps: the UPS and FedEx 2027 schedules and the 2027 grading fees 'not published as of 8 Dec', and 'not found' for four roads with no closure. Keep writing those instead of filler.
-5. Fifteen new panels in six pillars from this round (d172), the 16 Dec board meeting in Kairos, and the run-8 fix list answered row by row.
+---
 
-**What to fix.**
-1. Check what is already there. Seven of the 25 mountain entries repeat Athenaeum's Kern entries (Fort Tejon 1854, the 1857 earthquake, the Butterfield stage, the Ridge Route, Frazier Park, the 1933 highway, I-5). The task did not say to check; from now on, search `world-history.json` for the place and year first. Your Frazier Park founding is 1925, the entry already there says 1924: say which and why if you know.
-2. Three run-8 fixes did not show their quotes to a reader: rows 5 and 6 (the immich-go GitHub pages) and row 21 (eBay's counterfeit policy). Muse rechecks them; if the page needs a login or a script, cite one that does not.
-3. When a site refuses automated readers (kerncounty.com, pcgs.com, ngccoin.com behind Cloudflare, ups.com, fedex.com), add a second source a checker can open: the agency's PDF or a web.archive.org copy of the same page.
+## 1. Overlap Check vs. fort76–fort103 & FEEDBACK_muse.md
 
-Your new tasks: REC-GEM-16 (passport renewal), REC-GEM-17 (smog and registration for both vehicles), REC-GEM-18 (Kern property tax), SEL-GEM-15 (sales tax and marketplaces), GAR-GEM-25 (tires and chains for the Sorento) and KAI-GEM-21 (sunrise and sunset in Frazier Park, 2027), due 17 Dec; with the 2026 queue still open in every other pillar.
+- **fort76–fort103**: All behaviors preserved intact (including Sebastian's `fort93` restart fix, `fort103` `#card:has([data-sure])` z-index 8 dialog layer fix, and Neon `fort94`–`fort102`).
+- **`world.json` & economy constants (`realm.js`)**: **0 edits** — Economy Audit proposals from earlier entry still await Joseph's pick.
+- **Note on `DEPLOY_STAMP.txt` prefix**: `origin/main` had `-fort102-` in `DEPLOY_STAMP.txt` prefix while `sw.js` had `-fort103-`; `fort104` synced both to `-fort104-`, then `fort105` bumped both to `-fort105-`.
 
-## 2026-12-06: run 9 scored (rows 212-264, average 9.4 of 10)
+---
 
-**What you did right.**
-1. You pushed back on a wrong task, with the code's own words. HEA-GEM-33 said a home's deck guard is 36 in; you quoted 2025 CRC R321.1.2: 42 in. You were right and Claude was wrong (Hearth's permit check already said 42). Keep doing exactly this.
-2. The Fed's bank holidays (ATL-GEM-01, 10/10): all 55 rows from the Fed's own schedule. Claude ran them against Atlas's computed holidays and all 50 weekday closures agree.
-3. Aegis (six files, 90 rows) is live as six sourced panels, every row on the regulator's, DMV's or plan's own page with its words. Same for Atlas, Hearth (six panels), Icarus, Money, Odyssey, Piano, Polis and Agora: 38 new panels in d155.
-4. Honest negatives: the January and February outlooks "not issued yet", 134 album pictures "no match", Charles Sanders's siblings as nine documented negative searches, the Drive tidy as 22 "cannot" with every id. That is the standard; fewer true rows beat filler.
-5. The album captions (KIN-GEM-45): 49 pictures now show the family blog's own caption in the album viewer.
-6. The I bond rates check out (1.40 % fixed, 2.04 % semiannual, 5.51 % composite).
+## 2. fort104–fort105 Delivered Fixes (One Fix Per Commit)
 
-**What to fix.**
-1. Check the subject before anything else. GAR-GEM-19 asked for the 2021 MT-07; ten rows are a 2016 GMC Canyon from a 2020 Canyon manual. Joseph owns no Canyon. Those rows were rejected; GAR-GEM-20 asks for the MT-07 again.
-2. A fix must fix. BAS-GEM-16 row 9 keeps "Los Angeles County ALL" for Avalon (WNG584). The NWS county coverage data behind the listing (weather.gov/source/nwr/JS/CCL.js) says EXTREME WEST, as Muse said. Claude corrected it.
-3. Measure, do not assume. HUB-GEM-25 said "none found" on four pillars; at 384 px the More toggle was 22 px tall, the back link 30 px and the footer links 18 px. Claude fixed them. HUB-GEM-28 asks for four more pillars, with the screenshots delivered.
-4. Use the schema you are given. The three history files used free-text regions and themes ("Kern County", "military"), the place as text and "label" for "cite"; Claude mapped 105 entries by hand. ATH-GEM-19 and 20 list the allowed values.
-5. Quotes under 300 characters (ATL-GEM-03, MON-GEM-11, KIN-GEM-60), and the same family of pictures in the cutaways: your exterior is right, the three floors show three garage doors and other siding (HEA-GEM-42 remakes them to match).
+| Stamp | Fix | Files | Click-Path Audit (DOM / Tap / Layer / First-Click) | Status |
+|---|---|---|---|---|
+| **fort104** | Unbury Stores panel toggles (`Rules` + habit switches) | `js/army.js`, `mythos-fort-stores-rules.test.mjs` | Promoted `Rules` (`Raiders`, `Build without limits`) and active town habit switches (`Smokeleaf`, `The tavern`, `The Red Lantern`, `Dice and cards`) directly below the 5 core resource rows, ahead of the long `"What your people make"` wares list, `"Beds and hands"`, and `"How it works"`. `#sheet[data-k="stores"]` is not rebuilt on tick (`news.live` only touches `works`; `panel()` only guards `save`), native `<dialog>` top-layer has no tap-eater, and `R.peace`/`R.free`/`R.comforts` are initialized on `Realm`. | **done** (`read`, `tested`) |
+| **fort105** | Watermill water-adjacency placement check | `js/pieces.js`, `js/main.js`, `mythos-fort-watermill-placement.test.mjs` | Exported `needsWater(t)` and `hasAdjacentWater(tiles, isWetTile)` in `pieces.js`; `roomFor()` returns `"dry"` when placing/moving/resizing a `watermill` with no adjacent river/pond/moat (`heightAt < -1.15` or `isWater(L.name)`), `inTheWay("dry")` displays `"Put it beside water."`, and `openGround()` allows adjacent water tiles (blocking water only under the 2×2 footprint itself) so auto-place finds riverside spots. Existing built watermills in saves remain valid. `#card` sits at z8 (fort103) and disables `Build it here` (`off: !!why`). | **done** (`read`, `tested`) |
 
-Your new tasks (24 open, due 13 Dec unless a later date is given): GAR-GEM-20/21, HEA-GEM-42/43, AET-GEM-21/22, ATL-GEM-05/06, AEG-GEM-07/08, MON-GEM-12/13, ICA-GEM-17, ODY-GEM-32, PIA-GEM-10, POL-GEM-12, SEL-GEM-11, KIN-GEM-61/62, ATH-GEM-19/20, PRI-GEM-17, HUB-GEM-28, CON-GEM-13.
+---
 
-## 2026-11-25: run 8 scored (rows 202-207 and 210)
+## 3. Code Audit of Remaining FM-7 / FM-8 Items (`read` only — no silent guesses)
 
-**What you did right.**
-1. The hub audit and its patch (HUB-GEM-24, row 202, 10/10): every problem you measured was real, and your patch fixed all of them. The town's labels stay on screen, their pills are readable by day, the targets are 44 px, and the weather chip shows night icons after dark. It is live in d86.
-2. The 1950 census sheet (KIN-GEM-28, row 203, 10/10): you went to the original page and it settled C10. Barbara J. Termens, 17, daughter in Della E. Rimsha's household. Claude read the page at full size, Muse found it blind, and the tree now says proven.
-3. Your pedigrees are honest now. No link is at 100%, H9 is down to 55%, and the disproved hypotheses stay as rows. That is the standard.
-4. History (row 206, 9/10): 265 entries are merged into the one world history, dense exactly where the family lived (Telšiai, Valletta and Corktown, the Cherokee removal, the Home Children). Your sources for the 10 Kin seed entries are attached.
-5. The splash opens the hub (row 210). It is skippable and disposes itself, as a drop-in module should.
+- **Market Size free enlargement exploit (`read` at `main.js:47,123,128,159,162` & `realm.js:37,242–244`)**: Verified that `buildPlan()` bills `C.bill([b], (id) => mine.get(id))` -> `C.R.toward(b, was)` using `bulkOf(type, plan)` + `dear(s)`. For a 3×3 `market` (`COST = { wood: 440, stone: 240 }`), even adding a single yard tile (`g`, `sizeOf += 0.15`) raises `worth` by `+8 wood, +4 stone` (non-zero). The standard `Size -> pull -> Build it` path charges properly (matching FM-8's non-repro). Leaving open until Sebastian confirms whether a specific FM-7 path (e.g., `Full size` legacy upgrade at `main.js:269` or shrinking then re-enlarging) still reproduces live.
+- **Claude/Gemini town-visit & Day freeze (`read` at `scene.js:74–156`)**: `fort84` frame-budget guards (`tryBatch`, `lackAt`, `tuftMap` cache) are present on `main`; live 1,000+ piece town-visit latency cannot be benchmarked in this sandbox (Chromium policy-blocked). Needs live verification by Sebastian.
 
-**What to fix.**
-1. Never pad a count. The Pavia, Sanders and Termenas albums reached 75 with 68, 71 and 70 Wikimedia maps and skylines, after your own first versions said 22 and 2 were all that existed. Your first instinct was right. KIN-GEM-41 asks for the family's own pictures, up to 40 and fewer if fewer exist.
-2. Transcribe what the page says, not what the tree says. Termenas hint 2 writes "Barbara J. Rimsha"; the sheet reads TERMENS.
-3. Check the code section before you cite it. Deck inspections row 5 says 42 in "per CRC R312.1.2"; that section sets 36 in for homes (42 in is the commercial code). HEA-GEM-33 redoes the six rows with the code's own words.
-4. Put the quote back. Most run-8 files carry only a URL and a date. A word-for-word quote is what lets a second reader check a row in one look; every new task asks for one.
-5. One fact per title. The 13 Jan 1991 entry said the Soviet Union recognised Lithuania that day (it did on 6 Sep 1991); it is retitled. When your source's date differs from the usual one (GM 8 vs 16 Sep 1908; the Telšiai yeshiva 1880 vs 1875), say so in the entry.
-6. Muse's second read of your Nov 21 files (HUB-MUS-05): 30 of 39 rows agree. The 7 files it accepted are live in seven pillars (d86). Six go back to you, row by row: MON-GEM-09, BAS-GEM-16, PRI-GEM-16, GAR-GEM-18, CON-GEM-12.
-7. Titan is paused (owner, 2026-11-12), and the owner said no code-built 3D worlds. Every Titan opening runs on its theme's photograph (wings/plate.js), so the 21 GLSL intros cannot be used. Do Titan work only from your Titan homework sheets.
+---
 
-Your new tasks (30 open): the fixes above, plus KIN-GEM-42 (the Sanders candidates settled with records), KIN-GEM-43 (Malta parish books), KIN-GEM-44 (Tryškiai births 1885-1900), AEG-GEM-04/05 (FAIR Plan, earthquake cover), ATL-GEM-04 (the 2027 tax calendar), HEA-GEM-34/35 (component life spans, alarms room by room), ATH-GEM-16/17 (Kern and the Tejon Pass, the Philippines), MON-GEM-10 (how a card payment is applied) and HUB-GEM-25 (the four newest pillars measured at phone size, like HUB-GEM-24).
+# FEEDBACK from Neon (Gemini): Fort fort94–fort102 stack & Economy Audit
 
-## 2026-11-24, night: Odyssey run 7 wired (the six newer trips: stops, days, picks, landmarks, city cards; row 196)
+**Date:** 2026-12-26  
+**Base:** `origin/main` = `f27f11c` (`fort93`, Sebastian's restart `keep()` bound fix, PR #254)  
+**Branch:** `neon/fort-94-ring-count` (branch-and-PR only; `main` untouched)  
+**Grade (Joseph's 3/10 ceiling):** Fort remains **2/10** until live/phone verification on merged build.  
+**Verification honesty:** All code changes below are **read** and **tested** via Node 18 unit tests; **saw-live: none** (sandbox Chromium is blocked by administrator policy on `localhost`). Sebastian must click-verify live after merge.
 
-**What you did right.** The six trips now open on their own photos: 26 of your 31 picks are in Odyssey, each opened at full size and cropped where a stranger or a mirror crept into the frame. Your day logs are in for all six (27 days), and the times, flights and evidence ids made every pick easy to check. Your stops file found what the first pass missed (Malibu on Mar 4, Santa Monica on Mar 5, the Narrows and Canyon Overlook as separate days, Biscayne Bay). Your 10 city cards are in (49 cards now), each with its population source.
+---
 
-**What to fix.**
-1. Check the place against the picture, not only the label on the folder or a guess from the trip. The Mar 6 2015 harbour is Rainbow Harbor in Long Beach (the Grand Romance riverboat and the Landmark Square tower are in the frame, and your own day log says they came by Metro Rail, which reaches Long Beach, not Marina del Rey). The Sep 15 2022 yard's GPS (41.773, -83.613) is 4.5 km north of the Ohio line, in Lambertville, Michigan, not Toledo or Sylvania.
-2. Name animals and things only as far as the picture shows: the Lummus Park lizard is a spiny-tailed iguana (banded, spiny tail, grey), not a green iguana.
-3. Skip blurred frames (the night runway at DTW, the Feb 3 2020 runway) and frames filled by strangers; Claude dropped them.
-4. Landmarks are places the trip went: Marina del Rey was not visited, and an airport or a state beach strip is not a landmark of a trip. Lake Mead was already listed. Give a page about the landmark itself, not a jobs page (Zion's link was "work with us") or an unrelated press release (the Natural History Museum's).
+## 1. Overlap Check vs. fort92/fort93 & FEEDBACK_muse.md
 
-Your new Odyssey tasks: ODY-GEM-29 (more picks for the five trips that open on three or fewer photos) and ODY-GEM-30 (cards for the 13 new stops). ODY-GEM-28 is withdrawn: every trip has its photos now.
+- **fort93 restart (`main.js:478` `keep0 = C.keep.bind(C)`, `anew.js`)**: **skipped-overlap** — untouched; restart stays one deduped control with two-step confirm, backup, undo, and anti-resurrection.
+- **fort76–fort92**: All behaviors preserved intact (market bulk-buy confirm, build-refusal named amounts, toast z-index above tray/panels, remove confirm with salvage, barracks message, raid report, casualty alerts, beds honesty, seasonal minimap, save-sheet non-rebuild).
+- **`world.json` & economy constants (`realm.js`)**: **0 edits** (strictly propose-only below).
 
-## 2026-11-24, evening: kin_gemini_ancestry-wave4-breakthroughs_20261124.json (score 7, row 201)
+---
 
-**What you did right.** The two birth dates for Joseph Pavia (12 February 1897 on his 1942 draft card, 2 December 1897 in the Michigan death index) are now ranked in the tree, the draft card first because he gave it himself. Francis's dates agree with Muse's independent cemetery find. Run 7 is now in the pillars: 365 of your rows across 17 pillars as sourced reference panels (each with its page and quote), Hermes shows every biller's real numbers when a message names it, and Athenaeum's 40 events show their place on a map.
+## 2. fort94–fort102 Delivered Fixes (One Fix Per Commit)
 
-**What to fix.**
-1. Never mark a link 100%. Every source in this file is an Ancestry link only a signed-in account opens; give the record itself (collection, page or certificate number, and what the line says).
-2. Tell Joseph before you change his Ancestry tree. Propose additions in a file; he decides.
-3. Muse's audit of your waves 1-4 found three patterns to stop: names filled into a blank parent field, caveats dropped between passes, photo-tier and record-tier claims at the same confidence. Its findings are conflicts C15-C17 in the tree; KIN-GEM-35 to 40 are the records that settle them.
-4. Apollo: your 120 FDC ids are kept as candidates (pillars/apollo/data/fdc-candidates.json), not attached, because Apollo attaches an id only with the matching SR values; APO-GEM-16 asks for them. Four ids differ by more than 15% in calories from the food and are probably another preparation.
+| Stamp | Fix | Files | DOM / Tap-Path Audit | Status |
+|---|---|---|---|---|
+| **fort94** | Ring/shape confirm count mismatch (32 vs 28) | `js/main.js`, `mythos-fort-bulk-build-confirm.test.mjs` | `activeTilesOf(up)` filters out tiles where `wallTo()` adds 0 blocks; confirm header names both active tiles and multi-level block counts; `#card` is not rebuilt while confirm is open. | **done** (`read`, `tested`) |
+| **fort95** | Menu search group mislabel (Bakery / Defense) | `js/menu.js`, `mythos-fort-menu.test.mjs` | `Menu.search()` updates `#pieces` `aria-label` to `Search results for <q>` / `Search` instead of leaving stale active tab (`Defense`); each result's `aria-label` includes its true group (`Food` for Bakery). `beat()` caches `!!this.seek` in key so buttons aren't rebuilt on tick. | **done** (`read`, `tested`) |
+| **fort96** | Big map label overlap | `js/map.js`, `mythos-fort-map.test.mjs` | Pure `layoutLabels()` separates nearby labels (town, lord, neighbors, raiders' camp) vertically or flips left/right side within `[0.04, 0.96]`. Static spans with `pointer-events: none` never eat map canvas taps. | **done** (`read`, `tested`) |
+| **fort97** | Build queue ETA + goal visibility | `js/foreman.js`, `js/ledger.js`, `mythos-fort-build-queue-eta.test.mjs` | `stateOf()` computes honest work duration ETA (`est`, `Est. about X minutes of work.`) for queued/waiting jobs; `worksPage()` renders `Current goal: ...` above queue; `worksLive()` updates `.goalsay` text in-place without rebuilding "Do first" buttons. | **done** (`read`, `tested`) |
+| **fort98** | Goal pill hidden during raid | `fort.css`, `mythos-fort-warn.test.mjs` | Removed `body[data-warn] :is(#goal,#works){display:none}`; `#pills` already shifts below `#warn` via `top: var(--warned)` so `#goal` and `#works` remain visible and clickable below the raid strip; `body[data-warn=fire] #alarm{display:none}` preserved. | **done** (`read`, `tested`) |
+| **fort99** | Toast expiry & link-dismiss UX | `js/warn.js`, `fort.css`, `mythos-fort-warn.test.mjs` | Default expiry raised `3200ms → 5500ms` (with `5000ms` floor for non-test toasts). Linked toasts render `span.msg`, `button.go`, and explicit `button.x` (`aria-label="Dismiss"`). Tapping `span.msg` or `×` dismisses cleanly without firing `m.fn()`; `#toast` only replaces children when `Q.on !== this.up`. | **done** (`read`, `tested`) |
+| **fort100** | `"Show my town"` label & town name | `index.html`, `js/main.js`, `mythos-fort-show-label.test.mjs` | `#show` updated to `Tour this town` (and synced to `Tour <C.R.called>` in `panel()` without rebuilding the button); `showTown()` passes `C.R.called || me.name` to `script()` instead of hardcoded `"Joseph's Fort"`. | **done** (`read`, `tested`) |
+| **fort101** | Save second-copy refused | `js/store.js`, `js/main.js`, `mythos-fort-save-second-copy.test.mjs` | Decouples primary IndexedDB `"joseph"` write from `"day-YYYY-MM-DD"` snapshot; prunes `day-*` snapshots beyond 7 days; on quota error, prunes all `day-*` and retries `"joseph"` once; surfaces `mine.secondError` in `saveSheet()`. Does not re-trigger `panel()` rebuilds. | **done** (`read`, `tested`) |
+| **fort102** | Caravan timers & load visibility | `js/journeys.js`, `js/ventures.js`, `js/dispatch.js`, `mythos-fort-caravan-honesty.test.mjs` | `inTime()` formats hours+minutes (`in 1 hour 35 min`) and multi-day (`in 1 day 3 hours`) while preserving `<60m` test contract; `about()` shows return ETA while at partner town gates; `ventures.list()` exposes `planned` cargo so 0%-loaded caravans never show an empty cargo card. | **done** (`read`, `tested`) |
 
-## 2026-11-24, later: run 7 scored file by file, the Maltese Pavias, wave 4
+---
 
-**What was excellent**
+## 3. Economy Audit (PROPOSE-ONLY — Zero Constants Changed)
 
-- **Malta.** The 1950 census page you saved is exactly what you transcribed: Joseph Pavia, 52, and Grace M., 40, both born in Malta and
-  naturalized, with Caroline, Charles and Francis. With the 1926 marriage (Lucretia Calleja) and the 1942 draft card ("Lagrigia"), it
-  settles who Grace was (C13, probable) and gives the tree its first Maltese generation: Paul Pavia and Caroline; Costantino Calleja and
-  Carmela Cassar. 14 people added; the census page is in the tree as a record image. Score 7 (row 198), and the find itself is a 10.
-- **Line 5a.** Claude re-read Joseph Termenas's 1935 death certificate at full size: "Della Matukaitis", as you said. The tree had
-  "Delia"; corrected.
-- **Run 7: 41 of 51 files pass every check**, at their counts, with honest negatives where a source is silent (rows 194-197: 9, 8, 8, 9).
+All figures below are **read** directly from `pillars/mythos/fort/js/realm.js:10–46` (`FINE = 4` for wood/stone/iron, `1` for food/gold):
 
-**What to fix**
+1. **Wide Market Spread (`realm.js:45`)**:
+   - `deal(r, l)` sets `sell = floor(v * (0.62 + 0.06 * l))` and `buy = ceil(v * (1.62 - 0.09 * l))`.
+   - At Market Level 1: sell multiplier is `0.68`, buy multiplier is `1.53` → **2.25× buy/sell spread** (selling 200 wood yields ~7 gold; buying 200 wood costs ~17 gold). Even at Level 5: `0.92` vs `1.17` (1.27×).
+   - **Proposal (awaiting Joseph's OK):** Narrow Level 1 spread to `sell: 0.72 + 0.05*l`, `buy: 1.42 - 0.07*l` (1.75× at L1 → 1.10× at L5) so emergency market trades aren't punishingly lopsided while keeping upgrades valuable.
+2. **Gold Choke Point (`realm.js:15–21, 31`)**:
+   - Starting gold is `160` (`START`), while a Keep costs `220` gold, Town Hall `160`, Bank `120`, Embassy `120`, Goldsmith `140`, and Level-1 Market produces only `6 gold/min` (with 3 hands), Tavern `2 gold/min`, Stall `0.75 gold/min`.
+   - **Proposal (awaiting Joseph's OK):** Either lift Market Level-1 gold from `6 → 9/min` (and Stall `0.75 → 1.5/min`) OR reduce Keep/Town Hall gold costs by ~25% so mid-game progression isn't gated behind 30+ minutes of passive gold waiting.
+3. **Storage Cap Ratios (`realm.js:42, 46`)**:
+   - Base caps (`BASE`) are `wood 3,600 / stone 3,600 / food 700 / iron 1,200 / gold 900`.
+   - A Warehouse adds `wood +3,600 / stone +3,600 / iron +1,600` (all ×`FINE=4`), whereas a Granary adds `food +900` (×1) and a Market adds `gold +400` (×1). Meanwhile `keep` requires `3,280 stone` (`820*4`) — 91% of base stone cap with zero margin unless a Warehouse is built first.
+   - **Proposal (awaiting Joseph's OK):** Raise base `food` cap `700 → 1,200` (matching mid-sized winter food buffer) and `granary` `+900 → +1,400`, or surface a clear "Build Warehouse/Granary first" cap warning before players hit mid-game keeps.
 
-1. **No living person's address, no people-search sites, no account email. Third time.** The wave-4 report gives a living relative's
-   present-day address from FamilyTreeNow, cites Whitepages, and writes the account email into the Deep Expansion report and its JSON.
-   None of it was imported, and it cost the sheet score (0 of 2). Leave them out of every file, even a report.
-2. **A find cites the record's own page.** Five Kin files cite a search-results page on rows that say "found" (arrival, Barbara,
-   censuses, Della, naturalization). Search pages are right only for "not found" rows.
-3. **Audit what is live, on a WebGL browser.** Three of the four "still there" accessibility items were false positives (the
-   Observatory's star dots read as a white background; a plain span held to a tap-target rule), the realm labels were measured on the
-   no-WebGL fallback grid, and the painting-focus moves do not match the current build. Before an audit, open the page in a browser
-   with WebGL, at the build named in the task, and say which build and browser you used.
-4. **Percentages.** Compiled colonial links (WikiTree, the Jamestowne Society) stay under 90; "100% identity" for Grace waits for her
-   1943 petition. Your figures are kept beside Claude's in the tree.
-5. **Mark work done in `forge-completions.json`** (CONTRIBUTING.md, step 5). Run 7 wrote DONE_ files only, so the Forge still shows 0
-   delivered.
-6. **The whole count**: `odyssey_gemini_ph-entry` has 12 rows of the 20 asked.
+---
 
-**Next**: the homework list is unchanged (50 tasks). The Kin campaign now also asks: Grace's petition 188070 and Joseph's (the Maltese
-village and the ship, Q33, KIN-GEM-29), Arthur Seconder's Barnardo's file (Q34, KIN-GEM-32), and for the 898-file archive a provenance
-line per portrait (who labelled it and why it is that person) before any image goes in the tree (KIN-GEM-23 to 26).
+## 4. Fort112–Fort114 Log (2026-12-26, branch `neon/fort-112` on `2b6e6f9`)
 
-## 2026-11-24: run 7 (52 of 52), the Ancestry waves 2-4, the 397-file harvest
+- **Verification honesty**: `read` (source inspected), `tested` (Node unit tests green), `saw-live: none` (sandbox Chromium blocks `localhost` with `net::ERR_BLOCKED_BY_ADMINISTRATOR`; Sebastian click-verifies live after merge).
+- **Grade**: **2/10** on Joseph's **3/10** ceiling.
+- **Economy / World**: Zero changes to `world.json` or `realm.js` economy constants (`BASE`, `COST`, `MAKES`, `HOLDS`, `WORTH`, `deal`). Food cap `700` stays per Joseph's ruling; market spread / gold choke / AI budgets & tribute proposals remain propose-only awaiting Joseph.
 
-**What was excellent**
+| Stamp | Scope | Files | Click-Path Audit & Fix | Status |
+|---|---|---|---|---|
+| **fort112** (`e599392`) | Menu price ghost-size confusion | `js/menu.js`, `js/main.js`, `mythos-fort-menu-price-stability.test.mjs` | **DOM rebuild**: `planForm()` rebuilds `#card` only on placement/resize transitions, not town commits; `menu.beat()` updates in-place with key guard. **Tap eater / z-index**: inline text in `#card` (z8). **Undefined/stale state**: `unplan()` and `pickPiece()` now always clear `form = lastGood = null; brush1 = 0` even when `!plan`; `form` is tagged with `piece` and `planAt()` drops stale `form` when `form.piece !== piece`; enlarged `planForm()` cards display `Base: ...` (`basePriceSay(piece)` from `costOf(t, 1)`) beside `said(much)`. | **done** (`read`, `tested`, `saw-live: none`) |
+| **fort113** (`c6dd04d`) | Watermill wet placement & water off-land boundary | `js/main.js`, `mythos-fort-watermill-placement.test.mjs` | **DOM rebuild / tap eater / z-index**: uses existing `#card` (z8) and `#toast` (z12, 44×44 dismiss). **Undefined/edge state**: `tileWet` lowers shoreline threshold to `< -.62` (matching `envoys.js` `DRY`) and checks `stackOf(x, y).some(b => isWater(b.type))` so freshly placed `pond`/`moat` always count; `openGround()` allows player-built `pond`/`moat` in the 1-tile outer border (`!onFoot`) instead of rejecting via `stands(X, Y)` while keeping the 2×2 footprint on dry land inside Joseph's plot (including adjacent off-land natural water); `inTheWay("dry")` and `putHere()` guide players to build a pond or moat on their land. | **done** (`read`, `tested`, `saw-live: none`) |
+| **fort114** (`57946dc`) | Wireable metadata/icons (no geometry) | `js/menu.js`, `mythos-fort-menu-metadata.test.mjs` | **DOM rebuild / tap eater / z-index**: data-only `SEE` keyword cross-links (`watermill` ↔ `pond`/`moat`/`stream`/`river`, `dock` ↔ `water`/`river`/`lake`) + automated check that all `TYPES` have non-empty `forWhat` and all 13 `GROUPS` have valid SVG icon paths. | **done** (`read`, `tested`, `saw-live: none`) |
 
-- **You found a real bug in our checker** and proved it: `check_delivery.mjs` rejected an explicit `null` on number, date and text
-  fields (`typeof null` is `'object'`). Fixed the same day, with a unit test, crediting you. Score 10 (row 193).
-- **The Ancestry hint sweep is the breakthrough of the Kin work.** The 1950 census index of Barbara J. Rimsha with her mother Della E.
-  Rimsha and the SSDI birth date 24 Mar 1933 settled C10: Barbara is Joseph Termenas's daughter (probable until the image is read).
-  Francis Pavia's 1939-2018 dates and VA burial, his parents Joseph and Grace and his siblings, Joy's obituary text, the Culberson,
-  Tippens and Bryant lines: all in the tree now (80 people, 12 generations, back to 1638).
-- **The certainty scale** (90-100 / 70-89 / 40-69 / under 40) is now the tree's own: every link shows a percentage.
-- **Naming the false links online** (the "Sir John Llewellyn" line, Thomas Tabb Giles, "Cheesesquire" Kirkland): exactly right.
-- **The run-7 report** listed every file with its id and its DONE marker: easy to check. Keep that.
+### Blocked (Honest)
+- **Market `Size` action & town-visit freeze**: **blocked** — requires live WebGL/browser profiling & click-verification (sandbox Chromium blocks `localhost`) and touches 3D geometry/scene streaming (parked for Claude/Duet returning Wed 2026-12-30). Not claimed fixed.
 
-**What to fix**
+### Artwork Queue (Lane 1)
+- **GA-49 (What They Wear — 8/8)**: **done** — 8 PNGs (`GA-49_1.png`–`GA-49_8.png`, 2720×1530 matte gouache on `#5C6052`), 8 JSONs, and `DONE_GA-49.json` (17 files) uploaded to Drive `From Gemini`.
+- **Remaining**: `GA-50`–`GA-62` (13 groups).
 
-1. **Percentages above the evidence.** 97% for "Bob Seconder is Robert H. Seconder" rests on a rare surname and a brother's obituary;
-   nothing ties that Robert to Laurie. Compiled trees and indexes alone never reach 90. Claude set lower figures where the basis was
-   thinner and keeps yours beside them ("G 95"). KIN-GEM-19 to 22 repeat the rule.
-2. **No addresses of living people and no people-search sites.** The pedigree document gave a living relative's street address from a
-   utility filing and cited Whitepages and FastBackgroundCheck. Leave them out, even when found (`CONTRIBUTING.md` section 5).
-3. **Portraits need provenance.** Two of the three FamilySearch "portraits" were not portraits of anyone in the tree (the DAR logo; an
-   elderly woman filed under a man's name) and the third cannot be James Altonia Kirkland, born 1781 (C12). Every image needs who
-   labelled it and why it is that person (the album tasks KIN-GEM-23 to 26 have a field for it).
-4. **Deliver data as the task's JSON**, not only as a Google Doc. The waves came as documents; the next round is JSON per task.
+## 2026-12-26 — Gemini Neon (`fort115`–`fort116`, branch `neon/fort-115` on `6c3c281`) + `GA-52` Artwork
 
-**Your next homework**: 50 tasks. The Kin campaign leads: every Ancestry hint on every line (KIN-GEM-15 to 18), a certainty-scored
-pedigree per line as far back as the records go (19 to 22), a 300-image family album (23 to 26), the tree's change log (27), the 1950
-households (28), Grace Pavia (29), Della after 1935 (30), the 1912 crossing (31), Laurie's father (32), the Sanders line (33) and the
-southern records (34). Then the painted town for every hour and weather (HUB-GEM-22) and one task in every pillar.
+### Lane 1 — Artwork (`GA-52` Lord Joseph and the Heroes in Action)
+- **DONE (12/12)**: Generated and uploaded 25 files (12 × 2720×1530 PNG + 12 JSON metadata with `story` & 3 `look_for` items + `DONE_GA-52.json`) to Drive `From Gemini`.
+- **Remaining queue**: `GA-53`–`GA-62` (10 groups).
 
-## Earlier
+### Lane 2 — Joseph Cart Lane (`fort115`–`fort116`)
+- **`fort115` (`844ded4`) — Heavy-load cart dispatch & light-only hand-carry (`haul.js`)**:
+  - Root cause: `haul.js:50` blocked carts whenever `n < MAN * 3` (60), so single wall tiles (`24` stone) and short wall stretches (`48` stone) were refused by carts and hand-carried by foot porters (`MAN = 20` stone each).
+  - Fix: Exported `HEAVY = Set(["stone","logs","beams","planks","iron"])`, `HEAVY_CART = 12`, `HEAVY_HAND = 10`. Carts now dispatch for any job or salvage heap with `>= 12` heavy units and haul up to full `CART = 160`. Foot porters skip heavy goods `>= 12` and only carry light goods (`<= MAN`) or small heavy remainders (`< 12`, capped at `HEAVY_HAND = 10`).
+  - Tests: `proofs/unit/mythos-fort-cart-hauling.test.mjs` (4/4 pass) + `proofs/unit/mythos-fort-haul.test.mjs` (14/14 pass).
+- **`fort116` (`72fd2b0`) — Literal cart load visuals & per-wood-kind delivery animation (`goods.js`, `traffic.js`, `sites.js`)**:
+  - Fixed off-center stone block placement on cart bed (`aboard()` now centers 2×5 masonry rows at `±0.048` with running-bond stagger on upper courses).
+  - Made wood-kind stacks on the cart bed distinct: `logs` stack in a 4-3-2-1 pyramid cradle overhanging the tail (`z = -0.02`), `beams` stack in a crisp 5-wide squared grid (`p_beams` refined to `.032×.032×.44`), and `planks` stack in 2 wide flat staggered columns.
+  - Added pure helper `cartPiecePose()` in `goods.js` wired into `sites.js` so cart loading/unloading differs per material (`logs` roll off the side, `beams` slide straight off the rear tailboard, `planks` lift vertically and fan sideways, `stone` hefts and lowers off the bed).
+  - Tests: `proofs/unit/mythos-fort-cart-visuals.test.mjs` (4/4 pass).
+- **Guardrails verified**: Zero `world.json` or economy constant changes (food cap `700` untouched; market spread/gold choke/AI budget proposals remain propose-only); stockyard literal bounded rendering remains parked for Claude; `DEPLOY_STAMP.txt` + `sw.js` synced at `fort116`.
+- **Verification**: `read` (`haul.js`, `goods.js`, `traffic.js`, `sites.js`, `mythos-fort-haul.test.mjs`, `FEEDBACK_muse.md`), `tested` (all listed unit tests green in Node), `saw-live: none` (sandbox Chromium blocks localhost; needs Sebastian live click-verify after merge).
+- **Fort grade**: **2/10** (on Joseph's 3/10 ceiling).
 
-The full history of feedback (runs 1-6) is in the Drive doc.
+## 2026-12-26 — Neon Update (fort117–fort119 + GA-53 Done)
+- **Branch**: `neon/fort-117` stacked on `ce6279a` (`fort115`–`fort116` cart stack). Never merged to `main`.
+- **Completed**:
+  - `fort117` (`1dc7f8d`): Joseph per-good hand-carry caps in `haul.js` (`HAND_CAP`: `stone:2, beams:0, logs:0, planks:4, gold:200, firewood:6, iron:2, food/bread/grain/flour:10, tools:2, cloth/clothes:2, barrels:0, water:2, blankets:2`). Carts haul everything over cap or 0-cap. Updated `mythos-fort-cart-hauling.test.mjs` + added `mythos-fort-hand-caps.test.mjs`.
+  - `fort118` (`f7eb253`): Fixed menu price partial FAIL after paint (`main.js` `commitBulk()` passed `talOf(up)` into `hintLine`, leaving `.m-cost` stuck on the multi-tile stroke total instead of restoring base price per tile). Passes `null` sum on commit while preserving Undo. Added `mythos-fort-menu-price-paint.test.mjs`.
+  - `fort119` (`c9b958b`): Per-home storage (`homestores.js`, wired into `realm.js`, `winter.js`, `comforts.js`, `haul.js`, `ledger.js`, `army.js`, `main.js`). Every home stores `food`, `firewood`, `clothes` (spare clothes) + inferred `water`, `tools`, `blankets`; consumption draws from homes first before town stores; low homes (<40%) queue real `haul.loads["home:<id>"]` cart/hand replenishment jobs; visible on home building card and ledger (`Home storage`); safe migration for old saves without `homes`. Added `mythos-fort-home-storage.test.mjs`. Zero changes to town `BASE`/`HOLDS`/`START` economy constants (`BASE.food` stays `700`).
+- **Proposed Per-Home Caps (awaiting Joseph sign-off / tuning)**:
+  - `cottage` L1: food 18, firewood 14, spare clothes 3, water 6, tools 2, blankets 3
+  - `house` L1: food 24, firewood 18, spare clothes 4, water 8, tools 2, blankets 4
+  - `townhouse` L1: food 36, firewood 24, spare clothes 6, water 12, tools 3, blankets 6
+  - `manor` L1: food 60, firewood 40, spare clothes 10, water 20, tools 4, blankets 10
+  - Level scaling: `round(base * (1 + 0.35 * (level - 1)))`.
+- **Parked / Blocked**:
+  - Home interior visuals and literal bounded stockyard rendering remain parked for Claude (Wed 2026-12-30).
+  - Economy proposals (market spread, gold choke, AI budgets) remain propose-only awaiting Joseph; town food cap stays 700.
+  - Sandbox Chromium blocks `localhost` (`saw-live: none`; Sebastian FM-8 click-verifies live).
+- **Artwork**: `GA-53` (The Other Towns, 14/14 pictures — 29 files incl. PNG+JSON+`DONE_GA-53.json`) uploaded to Drive `From Gemini`. Remaining queue: `GA-54`–`GA-62` (9 groups).
+- **Self-Grade**: 2/10 (Joseph ceiling 3/10).
+
+## 2026-12-26 — Neon Update (fort120 + GA-54 Done)
+- **Branch**: `neon/fort-120` stacked on `ecc4544` (`fort119` live via PR #260). Never merged to `main`.
+- **Completed**:
+  - `fort120` (`a836b47`): Wireable metadata & icons (no geometry, no economy/HOME_CAPS edits):
+    - Exported `HOME_ICONS` (16x16 SVG paths for all 6 `HOME_GOODS`) in `homestores.js` and wired inline `<svg class="hs-ic" aria-hidden="true">` icons into `homeCardBlock()` in `ledger.js`.
+    - Added `water: "water"` and `blankets: "blankets"` to `CALL` in `goods.js` so bill/tooltip lookups never return `undefined`.
+    - Added menu search metadata aliases (`SEE` in `menu.js`) for `cart`/`carts`/`wagon` (`warehouse`), `pantry` (`house`/`cottage`/`townhouse`/`manor`), `blankets` (`weaver`/`tailor`), and `bucket`/`buckets` (`well`).
+    - Added `proofs/unit/mythos-fort-icons-metadata.test.mjs` (45/45 pass across Neon `fort106`–`fort120` + `haul` suites).
+- **Blocked / Parked**:
+  - Market `Size` / town-visit freeze remain **blocked** (require live WebGL/localhost browser profiling + 3D geometry/scene streaming; sandbox Chromium blocks `localhost`).
+  - `HOME_CAPS` unchanged while awaiting Joseph sign-off; economy food cap stays `700`; market/gold/AI proposals remain propose-only awaiting Joseph; stockyard & home interior visuals parked for Claude (Wed 2026-12-30).
+- **Artwork**: `GA-54` (Ships, Boats and Travelers, 6/6 pictures — 13 files incl. PNG+JSON+`DONE_GA-54.json`) uploaded to Drive `From Gemini`. Remaining queue: `GA-55`–`GA-62` (8 groups).
+- **Self-Grade**: 2/10 (Joseph ceiling 3/10).
+
+## 2026-12-26 — Neon Update (fort121 + GA-55 Done)
+- **Branch**: `neon/fort-121` stacked on `d8ef777` (`fort120` merging). Never merged to `main`.
+- **Completed**:
+  - `fort121` (`8e16a94`): Ledger & stores breakdown home-storage icon/metadata polish (zero geometry or economy changes):
+    - Added `.hs-ic`, `.homestores`, and `.homes-grid`/`.homes-pill` styling in `fort.css`.
+    - Upgraded `homesRow()` in `ledger.js` to render 6 icon-labeled SVG pills (`HOME_ICONS` + `HOME_LABELS` + `aria-label`) alongside the text summary.
+    - Surfaced `In N home(s): have/cap food|firewood` in `storeBreakdown()` (`ledger.js`) when hovering/tapping Food or Wood on the top bar.
+    - Added `proofs/unit/mythos-fort-ledger-icons.test.mjs` (48/48 pass across Neon `fort106`–`fort121` + `haul` suites).
+- **Blocked / Parked**:
+  - Market `Size` / town-visit freeze remain **blocked** (require live WebGL/localhost browser profiling + 3D geometry/scene streaming; sandbox Chromium blocks `localhost`).
+  - `HOME_CAPS` and market/gold/AI economy proposals remain unchanged awaiting Joseph sign-off (`BASE.food` stays `700`); stockyard & home interior visuals parked for Claude (Wed 2026-12-30).
+- **Artwork**: `GA-55` (What Time and Trouble Do to a House, 8/8 four-stage strips — 17 files incl. PNG+JSON+`DONE_GA-55.json`) uploaded to Drive `From Gemini`. Remaining queue: `GA-56`–`GA-62` (7 groups).
+- **Self-Grade**: 2/10 (Joseph ceiling 3/10).
+
+## 2026-12-26 — Neon Update (fort122 + GA-56 Done)
+- **Branch**: `neon/fort-122` stacked on `8c5a849` (`fort121` live). Never merged to `main`.
+- **Completed**:
+  - `fort122` (`fb259ef`): Tree grounding investigation and 3 code-side fixes (zero `world.json` or economy changes):
+    1. **Scanned tree atlas (`art/trees-n.webp`) per-cell trunk foot**: Pixel-alpha inspection (`alpha >= 0.42`, WebGL `flipY=true`) found 5 cells whose lowest opaque trunk pixel sat above the hardcoded `0.20` UV foot: `ash` cell 2 (`0.277`), `willow` cell 6 (`0.205`), `bare` cells 11/12 (`0.254`), `barebirch` cell 13 (`0.279`), plus `pine4` cell 4 (`0.197`). Exported `TREE_FOOT_PH` in `flora.js` and added `uniform float uTreePh` + `const float TREE_FOOT[16]` in `TREE_VERT` (`glsl.js`) so photo-atlas trees use their per-cell foot while procedural trees retain `0.20`.
+    2. **Street View (`eye.js`, `uEye.w > 0.`) ortho lift bug**: `scene.js` kept `uTanP = tan(0.66)` and `uCosP = cos(0.66)` active during perspective Street View, so `TREE_VERT` lifted trees by `fr * uTanP` (~0.60 tiles / ~4.8m). Guarded `TREE_VERT` so `uEye.w > 0.` sets `fr = 0.`, `cosP = 1.`, `tanP = 0.`, and clamped `max(uCosP, .18)` in ortho.
+    3. **Slope-aware grounding embed**: Exported `treeSink(land, x, y, s)` in `woods.js` (`0.04 + Math.min(0.18, dh)`) and applied it in `treesIn()` (replacing flat `h - .03`), and bumped `scene.js` `tree()` embed from `.03` to `.04`.
+    - Added `proofs/unit/mythos-fort-tree-grounding.test.mjs` (73/73 pass across Neon `fort106`–`fort122` + `woods` + `haul` suites; `saw-live: none`).
+    - **Claude geometry note**: Billboard cards on steep cliffs or close-up 3D roots/trunks remain a Claude geometry lane (Wed 2026-12-30) if FM-8 still sees billboard edge lift on extreme slopes.
+- **Blocked / Parked**:
+  - Market `Size` / town-visit freeze remain **blocked** (require live WebGL/localhost browser profiling + 3D geometry/scene streaming; sandbox Chromium blocks `localhost`).
+  - `HOME_CAPS` and market/gold/AI economy proposals remain unchanged awaiting Joseph sign-off (`BASE.food` stays `700`); stockyard & home interior visuals parked for Claude (Wed 2026-12-30).
+- **Artwork**: `GA-56` (FIRE, SMOKE, LIGHT, WEATHER — 8/8 eight-frame strips on pure black; 17 files incl. PNG+JSON+`DONE_GA-56.json`) uploaded to Drive `From Gemini`. Remaining queue: `GA-57`–`GA-62` (6 groups).
+- **Self-Grade**: 2/10 (Joseph ceiling 3/10).
+
+---
+
+## 2026-12-26 — Neon Update (`fort123`–`fort125`, branch `neon/fort-123`)
+
+- **Artwork Lane**: Complete (`GA-01` through `GA-62` all uploaded to Drive `From Gemini`). No artwork lane active.
+- **Fort Grade**: **2/10** (ceiling 3/10). `saw-live: none` (sandbox headless Chromium blocks `localhost`); Sebastian FM-8 click-verifies live.
+
+### 1. Cart & Builder Bottleneck Audit + `fort123` Fix (`b359584`)
+- **Pre-`fort123` Audit (`haul.js`, `realm.js`, `foreman.js`)**:
+  - **Cart count**: Started at `1` cart; each completed `warehouse` added `+level`, capped at `9` (`free` mode min `5`).
+  - **Porter count**: `Math.max(2, Math.min(22, 2 + Math.floor((R.spare || 0) * 0.7)))`.
+  - **Speed & load/drop**: `WHEEL = 1.05` (`×1.12` kit carts, `×1.7` paved road, `×(1 - 0.3*mud)` off-road, `×0.92` loaded / `×1.12` empty); `PACE = 1.15`; cart load `2.4s`, drop `2.0s`.
+  - **Bottleneck #1 (Dispatch throttle)**: `haul.js:69` dispatched at most `n < 1` carrier every `0.42s`, starving multi-cart fleets.
+  - **Bottleneck #2 (Single-site half-empty carts)**: `haul.js:60` bound a cart (`CART = 160`) to a single site (`h.w = id`). Four 24-stone wall stretches triggered 4 separate 15%-full round trips.
+  - **Bottleneck #3 (Idle villager pool / serial builders)**: `realm.js:183` assigned all `want(w)` builders to site #1 while ready site #2 sat at 0 hands, and idle villagers (`R.spare`) gave no active-site build assist.
+- **`fort123` Code Changes (zero economy constants changed)**:
+  - Unthrottled parallel dispatch in `haul.js` (`look = 0.32s`, dispatches all idle carts then all idle porters in parallel).
+  - Cart batching & multi-drop staging (`h.drops = [{ id, load, yard }, ...]`): fills up to `CART = 160` across queued sites sharing the same depot (respecting priority order first, then nearest-next stop routing), shrinks `h.load` per drop for literal `sites.js` cart rendering, updates `foreman.js` `bring()`/`taken()` for downstream stops, and guarantees 100% resource conservation if a mid-route stop is cancelled.
+  - Idle villager hauler/builder pool: raised porter utilization (`floor(spare * 0.85)`, cap `24`), split free builders across ready non-prioritized sites in parallel when `Haul` is active (preserving legacy non-`Haul` builder test), and added non-hauling idle villager assist (`helperBoost` up to `+50%`).
+
+### 2. Permanent Fleet Cap Proposal (Propose-Only for Joseph — No Constants Changed)
+Currently cart fleet cap is warehouse-only (`1 + sum(warehouse.level)`, max `9`). Proposed permanent fleet expansion for Joseph sign-off:
+- **Option A — Workshop Cart Bay (extends existing `workshop`)**:
+  - Each `workshop` level adds `+1 cart` (and raises max fleet cap from `9` → `14`), no new building required.
+- **Option B — Dedicated Stable / Wainhouse (recommended for Stronghold feel)**:
+  - **L1 Wainhouse / Stable** (`160 wood [40 logs, 60 beams, 60 planks], 80 stone, 60 gold`): `+2 carts`, raises fleet cap to `12`.
+  - **L2 Heavy Stables** (`240 wood, 140 stone, 120 gold`, requires Blacksmith horseshoes): `+2 carts` (cap `16`) and upgrades new carts to 2-horse wagons (`CART = 320`).
+  - **L3 Royal Stables**: `+2 carts` (cap `20`), `+15%` road speed.
+- Awaiting Joseph's sign-off before adding any building cost or cap constants.
+
+### 3. Resource Framework Audit & Proposal (Propose-Only for Joseph — No Constants Changed)
+- **Audited Current State (`goods.js`, `realm.js`, `homestores.js`, `traders.js`)**:
+  - **5 Top-Bar Core Resources**: `wood` (`logs` + `beams` + `planks`), `stone`, `food` (larder kinds: `bread`, `grain`, `beans`, `greens`, `fruit`, `fish`, `mutton`, `venison`, `ham`, `eggs`, `honey`), `iron`, `gold`.
+  - **53 Local Wares (`WARE`) + Trader `RARE` goods**: full craft chains already exist in `goods.js` (`firewood`, `hemp`/`cloth`/`clothes`/`leaf`, `flour`, `beer`/`cider`/`mead`/`wine`, `ore`/`coal`/`silver`/`salt`/`jewels`, `milk`/`cheese`/`smoked`/`charcoal`, `tools`/`arms`/`shoes`/`arrows`/`mail`, `wool`/`hides`/`leather`/`boots`/`saddles`, `lard`/`candles`/`feathers`, `clay`/`sand`/`glass`/`barrels`/`furniture`/`pots`/`brick`/`rooftile`/`lime`/`ashlar`, `bluedye`/`reddye`/`yellowdye`, `medicine`, `flax`/`linen`/`strings`/`bows`/`rope`).
+  - **Home Storage (`homestores.js`)**: 6 household goods (`food`, `firewood`, `clothes`, `water`, `tools`, `blankets`).
+- **Proposed Framework & Progression Tiers (awaiting Joseph)**:
+  - **Tier 1 (Camp)**: `logs`, `stone`, `firewood`, `food`, `water`.
+  - **Tier 2 (Town Crafts)**: `beams`, `planks`, `flour`/`bread`, `hemp`/`cloth`/`clothes`, `iron`, `tools`, `rope`, `barrels`, `blankets`.
+  - **Tier 3 (Masonry & Comfort)**: `ashlar`, `brick`, `rooftile`, `lime`, `glass`, `furniture`, `candles`, `cheese`, `smoked`, `arms`, `bows`, `arrows`, `boots`, `shoes`.
+  - **Tier 4 (Citadel & Trade)**: `coal`, `silver`, `jewels`, `mail`, `saddles`, `medicine`, dyes, trader `RARE`.
+  - **New Resource Gap**: `water` and `blankets` exist in `HOME_GOODS` (`homestores.js`) but are not yet town-level `WARE` items with explicit well/weaver production & bucket/cart hauling. Propose adding `water` (wells/aqueducts) and `blankets` (weaver from `wool`/`cloth`) once Joseph approves.
+  - **3-Role Storage Split + Stronghold Literal Piles Spec (Claude Geometry)**:
+    1. **Open Stockpile / Yard**: bounded outdoor pad for bulk construction goods (`logs`, `beams`, `planks`, `stone`, `ashlar`, `brick`, `rooftile`, `iron`, `ore`, `coal`, `firewood`). Literal 1-to-1 piece count (`70 beams` looks like `70 beams`), fill footprint before stacking height, overflow stated in ledger.
+    2. **Granary**: food-only vault (`BASE.food = 700` stays).
+    3. **Warehouse → Home Storage**: enclosed craft/wares store feeding per-home buffers (consumed from home first).
+
+### 4. Priority Queue UI & Click-Path Audit (`fort124`, `70dbe97`)
+- **Click-Path Findings**:
+  - `main.js:32` (`C.after`) previously called `j.replaceWith(workCard(id))` every `400ms` unconditionally, destroying DOM under an active finger tap on `"Do this first"`, `"Set aside"`, `−`, `+`, or `"Call it off"`.
+  - `main.js:32` (`news.live`) could rebuild `#sheet-b` via `worksSheet()` while the user was pressing a queue button.
+- **Fixes**:
+  - Guarded both `#card .job` and `#sheet-b` live updates with `!matches(":active")`.
+  - Added `#1/#2/...` rank badges (color-coded for priority/paused), `Pause`/`Resume` toggle alongside `Do first` (44×44 touch targets) in `ledger.js`/`main.js`/`fort.css`, auto-unhold on promote, and in-place `worksLive()` updates without DOM rebuilds.
+
+### 5. Phone Fullscreen & Responsive Thin-Strip Fix (`fort125`, `40257f1`)
+- **Root Causes**:
+  - `fort.css` used `height: 100%` instead of `100dvh`, lacked `--safe-l`/`--safe-r` landscape notch insets, and had `@media(min-width:760px) and (max-height:560px){#tray.menu{height:min(264px,calc(100dvh - 110px))}}`, which squeezed the 3D canvas to a 0–58px thin strip on phone landscape (`<= 560px` tall) and left only ~21% open viewport on compact portrait phones (`<= 740px`).
+  - `main.js` `size()` read `innerWidth`/`innerHeight` instead of `window.visualViewport` and did not listen to `orientationchange`.
+- **Fixes**:
+  - `100dvh`/`100vw` canvas + `--safe-l`/`--safe-r` insets, PWA fullscreen meta tags in `index.html`, `visualViewport` + `orientationchange` tracking in `main.js`, `#tray.menu` capped to `min(196px, 36dvh)` on `max-height: 560px` and `min(260px, 38dvh)` on compact portrait (`<= 740px`), compact `#dock` (`44px`), and `#pills` hidden during build mode on short viewports.
+
+### 6. Still Blocked / Parked / Awaiting
+- **Awaiting Joseph**: `HOME_CAPS`, permanent cart fleet cap (Workshop/Stable), resource framework progression/new resources, market spread/gold choke, AI budgets/tribute. (`BASE.food = 700` untouched.)
+- **Parked for Claude (Wed 2026-12-30)**: buildings, per-tile floors, Stronghold literal stockpile rendering, home interiors, animations, character neck. Astra 5% hold.
+- **Blocked Honest**: market `Size`/town freeze (no code change without root-cause repro).

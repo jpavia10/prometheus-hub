@@ -1,0 +1,12 @@
+{
+  "building": "bathhouse",
+  "shots": [
+    "artifacts/screenshots/fort-civic/bathhouse/bathhouse-lineup.webp",
+    "artifacts/screenshots/fort-civic/bathhouse/bathhouse-lv1.webp",
+    "artifacts/screenshots/fort-civic/bathhouse/bathhouse-lv3.webp",
+    "artifacts/screenshots/fort-civic/bathhouse/bathhouse-lv5.webp",
+    "artifacts/screenshots/fort-civic/bathhouse/bathhouse-construction.webp",
+    "artifacts/screenshots/fort-civic/bathhouse/bathhouse-night.webp"
+  ],
+  "errors": []
+}

@@ -1,0 +1,16 @@
+{
+  "package": "cf-arch-02",
+  "shots": [
+    "artifacts/screenshots/fort-residential/cf-arch-02/cottage-house-lineup-gameplay.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-02/cottage-lv1-closeup.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-02/cottage-lv3-closeup.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-02/cottage-lv5-closeup.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-02/house-lv1-closeup.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-02/house-lv3-closeup.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-02/house-lv5-closeup.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-02/shaped-homes-closeup.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-02/cottage-house-mid.webp"
+  ],
+  "errors": [],
+  "note": "Headless Chromium WebGL (1440x900, SwiftShader). Daylight renders (2 pm). Night clock override remains for Muse follow-up validation."
+}

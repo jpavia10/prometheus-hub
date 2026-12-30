@@ -16,8 +16,8 @@ const blank = () => ({ rev: 0, dev: Math.random().toString(36).slice(2, 6), seq:
 
 export class Mine {
   /* storage: a localStorage; vault: {get, put} for the second copy (may be null); plot: Joseph's plot; now(): ISO time */
-  constructor({ storage, vault = null, plot, now = () => new Date().toISOString() }) { Object.assign(this, { storage, vault, plot, now }); this.shared = new Map(); this.s = blank(); this.undoStack = []; this.redoStack = []; this.problem = ""; this.note = ""; this.listeners = []; }
-  static async open(o) { const m = new Mine(o); let a = null, b = null, raw = null; try { raw = o.storage.getItem(KEY); if (raw) a = decode(raw); } catch (e) { m.note = "The save on this phone could not be read."; try { o.storage.setItem(KEY + ".unreadable", raw); } catch (_) { /* kept in the second copy only */ } } if (o.vault) { try { const t = await o.vault.get("joseph"); if (t) b = decode(t); } catch (_) { /* the second copy is a bonus */ } } if (b && (!a || b.rev > a.rev)) { m.s = b; m.note = a ? "Your newest changes came back from the second copy on this phone." : "Your fort was restored from the second copy on this phone."; m.write(true); } else if (a) m.s = a; return m; }
+  constructor({ storage, vault = null, plot, now = () => new Date().toISOString() }) { Object.assign(this, { storage, vault, plot, now }); this.shared = new Map(); this.s = blank(); this.undoStack = []; this.redoStack = []; this.problem = ""; this.note = ""; this.listeners = []; this.replica = 0; this.second = vault ? null : false; }
+  static async open(o) { const m = new Mine(o); let a = null, b = null, raw = null; try { raw = o.storage.getItem(KEY); if (raw) a = decode(raw); } catch (e) { m.note = "The save on this phone could not be read."; try { o.storage.setItem(KEY + ".unreadable", raw); } catch (_) { /* kept in the second copy only */ } } if (o.vault) { try { const t = await o.vault.get("joseph"); if (t) { b = decode(t); m.second = !a || b.rev === a.rev && t === raw; } } catch (err) { m.second = false; m.secondError = err.message; } } if (b && (!a || b.rev > a.rev)) { m.s = b; m.note = a ? "Your newest changes came back from the second copy on this phone." : "Your fort was restored from the second copy on this phone."; m.write(true); } else if (a) m.s = a; return m; }
   onChange(f) { this.listeners.push(f); } tell() { for (const f of this.listeners) f(this); }
   /* the shared world's version of Joseph's town; returns what he should see */
   merge(sharedBlocks) { this.shared = new Map(sharedBlocks.map((b) => [b.id, b])); let caught = 0; for (const [id, b] of this.s.up) if (same(b, this.shared.get(id))) { this.s.up.delete(id); caught++; } for (const id of [...this.s.del]) if (!this.shared.has(id)) { this.s.del.delete(id); caught++; } /* one tile, two builders: what he did on this phone stands, and the change file says so */ const taken = new Map(); for (const b of this.s.up.values()) for (const [x, y] of tilesOf(b)) if (b.foot || !taken.has(x + "," + y)) taken.set(x + "," + y, b); for (const b of this.shared.values()) { if (this.s.up.has(b.id) || this.s.del.has(b.id)) continue; for (const [x, y] of tilesOf(b)) { const o = taken.get(x + "," + y); if (o && o.id !== b.id && !share(o.type, b.type) && !(o.foot && !b.foot && gives(b.type)) && !(b.foot && !o.foot && gives(o.type))) { this.s.del.add(b.id); break; } } } this.caught = caught; if (caught) { if (!this.pending().n) this.s.sent = null; this.write(); } return this.blocks(); }
@@ -37,7 +37,49 @@ export class Mine {
   redo() { const st = this.redoStack.pop(); if (!st) return null; const back = this.commit(st, { silent: true }); this.undoStack.push(back); return st; }
   /* another tab may have saved since: take its save first, then add this change to it. Neither side is lost */
   adopt() { try { const t = this.storage.getItem(KEY); if (!t) return false; const o = decode(t); if (o.rev > this.s.rev) { const seq = Math.max(o.seq, this.s.seq); this.s = o; this.s.seq = seq; return true; } } catch (_) { /* unreadable: ours is the good one */ } return false; }
-  write(quiet) { this.s.rev++; this.s.at = this.now(); const t = encode(this.s); this.problem = ""; try { this.storage.setItem(KEY, t); if (this.storage.getItem(KEY) !== t) throw new Error("the browser did not keep it"); this.bytes = t.length; } catch (e) { this.problem = "This phone refused the main save (" + (e && e.name === "QuotaExceededError" ? "storage is full" : e.message) + ")."; } if (this.vault) { const day = this.s.at.slice(0, 10); this.vaultDone = Promise.all([this.vault.put("joseph", t), this.vault.put("day-" + day, t)]).then(() => { this.second = true; }, () => { this.second = false; if (this.problem) this.problem += " The second copy failed too: save a backup file now."; if (!quiet) this.tell(); }); } return !this.problem; }
+  async pruneVault(keepDays = 7) {
+    if (!this.vault || !this.vault.keys || !this.vault.drop) return;
+    try {
+      const keys = (await this.vault.keys()).filter((k) => typeof k === "string" && k.startsWith("day-")).sort();
+      const drop = keepDays <= 0 ? keys : keys.slice(0, Math.max(0, keys.length - keepDays));
+      for (const k of drop) await this.vault.drop(k);
+    } catch (_) { /* best effort */ }
+  }
+  write(quiet) {
+    this.s.rev++; this.s.at = this.now(); const t = encode(this.s); this.problem = "";
+    try { this.storage.setItem(KEY, t); if (this.storage.getItem(KEY) !== t) throw new Error("the browser did not keep it"); this.bytes = t.length; } catch (e) { this.problem = "This phone refused the main save (" + (e && e.name === "QuotaExceededError" ? "storage is full" : e.message) + ")."; }
+    if (this.vault) {
+      const day = this.s.at.slice(0, 10);
+      // Only the newest queued revision may follow the write already in flight.
+      const token = ++this.replica;
+      this.second = null;
+      this.vaultDone = Promise.resolve(this.vaultDone).then(async () => {
+        if (token !== this.replica) return;
+        try {
+          try { await this.vault.put("joseph", t); }
+          catch (err) {
+            if (token !== this.replica) return;
+            if (err?.name !== "QuotaExceededError" || this.problem) throw err;
+            await this.pruneVault(0);
+            if (token !== this.replica) return;
+            await this.vault.put("joseph", t);
+          }
+          if (await this.vault.get("joseph") !== t) throw new Error("verification failed");
+        } catch (err) {
+          if (token !== this.replica) return;
+          this.second = false;
+          this.secondError = err?.name === "QuotaExceededError" ? "storage is full" : err?.message || "unavailable";
+          if (this.problem) this.problem += " The second copy failed too. Save a backup file now.";
+          if (!quiet) this.tell();
+          return;
+        }
+        if (token !== this.replica) return;
+        this.second = true; this.secondError = "";
+        try { await this.vault.put("day-" + day, t); await this.pruneVault(7); } catch (_) { /* daily snapshot is best-effort */ }
+      });
+    }
+    return !this.problem;
+  }
 
   /* ---------- to the shared world ---------- */
   changeFile(world = {}) { const c = { format: FORMAT, version: 1, owner: "joseph", made_at: this.now(), from: this.s.dev, rev: this.s.rev, world: world.hash || null, set: [...this.s.up.values()].map((b) => ({ ...b })), remove: [...this.s.del] }; return c; }
@@ -47,7 +89,55 @@ export class Mine {
   importFile(o) { const list = Array.isArray(o.blocks) ? o.blocks : Array.isArray(o.set) ? o.set : null; if (!list) throw new Error("There are no blocks in that file."); const used = new Map(), flights = new Map(), up = [], dels = new Set(Array.isArray(o.remove) ? o.remove.filter((id) => this.get(id)) : []); let skipped = 0, foreign = 0; const lay = (b) => { for (const [x, y] of tilesOf(b)) { const k = x + "," + y, o = used.get(k); if (!o || !(o.foot && !b.foot)) used.set(k, b); } }; for (const b of this.blocks()) if (!dels.has(b.id)) { lay(b); if (b.type === "stairs") flights.set(b.x + "," + b.y, b.id); } for (const b of list.slice(0, LIMIT)) { if (!b || b.owner !== "joseph") { foreign++; continue; } const l = b.level === undefined ? 1 : b.level, k = b.x + "," + b.y, o2 = used.get(k), foot = Array.isArray(b.foot) ? b.foot.slice(0, 6) : null; if (!Object.hasOwn(TYPES, b.type) || !Number.isInteger(b.x) || !Number.isInteger(b.y) || plotOf([this.plot], b.x, b.y) !== this.plot || !(l >= 1 && l <= 5) || !goodFoot({ type: b.type, foot }) || foot && tilesOf({ ...b, foot }).some(([x, y]) => { const o = used.get(x + "," + y); return plotOf([this.plot], x, y) !== this.plot || o && o.id !== b.id && (o.foot || !gives(o.type)); })) { skipped++; continue; } if (o2 && o2.id !== b.id && !foot && !share(o2.type, b.type) && !(o2.foot && gives(b.type)) || b.type === "stairs" && flights.has(k) && flights.get(k) !== b.id) { skipped++; continue; } if (b.type === "stairs") flights.set(k, b.id); if (b.id && same(this.get(b.id), b)) continue; const q = { id: typeof b.id === "string" && b.id.length < 80 ? b.id : this.newId(), owner: "joseph", type: b.type, x: b.x, y: b.y, rotation: (b.rotation | 0) & 3, level: l, placed_by: "joseph", placed_at: Number.isFinite(Date.parse(b.placed_at)) ? new Date(b.placed_at).toISOString() : this.now(), ...(foot ? { foot } : {}) }; up.push(q); lay(q); } if (up.length || dels.size) this.commit({ up, del: [...dels] }); return { added: up.length, removed: dels.size, skipped, foreign }; }
 }
 /* the second copy */
-export function openVault(name = "prometheus-mythos-fort") { if (typeof indexedDB === "undefined") return null; const db = new Promise((ok, no) => { const r = indexedDB.open(name, 1); r.onupgradeneeded = () => r.result.createObjectStore("saves"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); const run = (mode, f) => db.then((d) => new Promise((ok, no) => { const t = d.transaction("saves", mode), q = f(t.objectStore("saves")); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); })); return { get: (k) => run("readonly", (s) => s.get(k)), put: (k, v) => run("readwrite", (s) => s.put(v, k)), keys: () => run("readonly", (s) => s.getAllKeys()), drop: (k) => run("readwrite", (s) => s.delete(k)) }; }
+export function openVault(name = "prometheus-mythos-fort") {
+  let factory, db;
+  try { factory = globalThis.indexedDB; } catch (_) { return null; }
+  if (!factory) return null;
+  const connect = () => db ||= new Promise((ok, no) => {
+    let expired = false;
+    const fail = e => { expired = true; clearTimeout(timer); no(e); };
+    const timer = setTimeout(() => fail(new Error("storage timed out")), 5000);
+    try {
+      // Open the current version. Legacy clients can have an existing newer database.
+      const r = factory.open(name);
+      r.onupgradeneeded = () => r.result.createObjectStore("saves");
+      r.onsuccess = () => {
+        clearTimeout(timer);
+        const d = r.result;
+        if (expired) return d.close();
+        d.onversionchange = () => { d.close(); db = null; };
+        d.onclose = () => { db = null; };
+        ok(d);
+      };
+      r.onerror = () => fail(r.error);
+      r.onblocked = () => fail(new Error("another window is holding storage open"));
+    } catch (e) { fail(e); }
+  }).catch(err => { db = null; throw err; });
+  const run = (mode, f) => connect().then(d => new Promise((ok, no) => {
+    const t = d.transaction("saves", mode), q = f(t.objectStore("saves"));
+    const timer = setTimeout(() => { try { t.abort(); } catch (_) {} no(new Error("save timed out")); }, 7000);
+    t.oncomplete = () => { clearTimeout(timer); ok(q.result); };
+    t.onerror = t.onabort = () => { clearTimeout(timer); no(t.error || q.error || new Error("save failed")); };
+  }));
+  return { get:k=>run("readonly",s=>s.get(k)), put:(k,v)=>run("readwrite",s=>s.put(v,k)),
+    keys:()=>run("readonly",s=>s.getAllKeys()), drop:k=>run("readwrite",s=>s.delete(k)) };
+}
+
+// One writer owns both the map and simulation until its page goes away.
+// On browsers without Web Locks the existing storage-event reconciliation still runs.
+export function claimTown(locks, page) {
+  if (!locks?.request) return Promise.resolve(true);
+  return new Promise((resolve, reject) => {
+    locks.request("prometheus.mythos.fort.writer", { ifAvailable:true }, lock => {
+      if (!lock) { resolve(false); return; }
+      return new Promise(release => {
+        page.addEventListener("pagehide", () => release(), { once:true });
+        page.addEventListener("pageshow", e => { if (e.persisted) page.location.reload(); });
+        resolve(true);
+      });
+    }).catch(reject);
+  });
+}
 
 /* ---------- a change small enough to travel inside a link ---------- */
 const b64 = (u) => { let s = ""; for (const c of u) s += String.fromCharCode(c); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };

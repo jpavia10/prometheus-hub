@@ -4,7 +4,10 @@ const PI = Math.PI, OAK = "#6b4b30", PALE = "#a07a50";
 const h1 = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 
 const pennon = (B, c, d) => { B.bar([0, 0, 0], [0, .60, 0], .011, { m: M.PLANK, c: "#5b412b" }); B.box(0, .592, 0, .018, .026, .018, { m: M.METAL, c: "#c79a3c", ao: 1 }); B.bar([-.085, .565, .010], [.085, .565, .010], .008, { m: M.PLANK, c: "#6b4b30" }); const P = [[-.08, .562], [.08, .562], [.08, .34], [0, .285], [-.08, .34]]; for (const [z, q] of [[.015, 1], [.012, -1]]) { const f = P.map(([x, y]) => [x, y, z]); B.poly(q > 0 ? f.slice().reverse() : f, { m: M.CLOTH, c, ao: 1, uv: P.map(([x, y]) => [x * 4 + 2, y * 4]) }); const e = [[0, .52], [.036, .455], [0, .39], [-.036, .455]].map(([x, y]) => [x, y, z + q * .002]); B.poly(q > 0 ? e.slice().reverse() : e, { m: M.CLOTH, c: d, ao: 1, uv: [[2, 2], [3, 2], [3, 3], [2, 3]] }); } };
+import { storeModels } from "./stores.js";
+import { yardModels } from "./stockyard.js";
 export const RIGS = {
+  ...yardModels, ...storeModels,
   /* a carrier's wagon, about four metres, its canvas over four hoops; the horses are the army's own, walking in front */
   wagon(B) {
     const P = { m: M.PLANK, c: "#8a6442", ao: 1 }; B.box(0, .085, 0, .19, .022, .44, { ...P, bottom: 1 }); for (const s of [1, -1]) { B.box(s * .095, .105, 0, .014, .07, .44, { ...P, c: "#7a5636" }); for (const z of [.14, -.14]) { B.at(s * .112, .078, z, PI / 2, () => { B.ring(0, 0, 0, .066, .009, 14, { m: M.PLANK, c: "#5b412b", up: 1 }); for (let k = 0; k < 4; k++) { const a = k * PI / 4; B.bar([Math.cos(a) * .062, Math.sin(a) * .062, 0], [-Math.cos(a) * .062, -Math.sin(a) * .062, 0], .009, { m: M.PLANK, c: "#5b412b" }); } B.box(0, -.012, 0, .024, .024, .03, { m: M.METAL, c: "#403b37", ao: 1 }); }); } }
@@ -12,6 +15,40 @@ export const RIGS = {
     { const e = []; for (let i = 0; i <= n; i++) e.push(C(i, -.229)); B.poly(e.slice().reverse(), { m: M.CLOTH, c: "#c4b591", ao: .85, uv: e.map(() => [2, 2]) }); } B.box(0, .15, .17, .17, .014, .06, P); B.bar([0, .09, .22], [0, .10, .60], .014, { m: M.PLANK, c: "#5b412b" }); for (const [x, z, c] of [[-.05, .12, "#8a6442"], [.045, .1, "#a77f52"]]) B.box(x, .107, z, .06, .06, .06, { m: M.PLANK, c, ao: 1 });
   },
   /* an open cart for what the builders need: the load is put on it piece by piece (haul.js says how much), so what is seen is what is there */
+  // Side frames bolt onto the common chassis. The bed stays clear for
+  // fort116's independently animated loads during each stop.
+  stage_skid(B) {
+    const timber={m:M.PLANK,c:"#845832",ao:1};
+    for(const z of [-.177,-.058,.058,.177]) B.box(0,0,z,.374,.021,.024,timber);
+    for(const x of [-.188,.188]) for(const z of [-.154,.154]){
+      B.box(x,0,z,.013,.098,.016,{...timber,c:"#684121"});
+      B.box(x,.073,z,.015,.011,.018,{m:M.METAL,c:"#625846",ao:1});
+    }
+  },
+  bolster(B) {
+    RIGS.cart(B);
+    for (const z of [-.181,-.055,.055,.181])
+      B.box(0,.106,z,.18,.047,.024,{m:M.PLANK,c:"#92623b",ao:1});
+    for(const d of [-1,1])for(const s of [-1,1]){
+      B.box(s*.102,.13,d*.145,.014,.163,.018,{m:M.PLANK,c:"#805434",ao:1});
+      B.box(s*.102,.245,d*.145,.017,.018,.021,{m:M.METAL,c:"#514a40",ao:1});
+    }
+  },
+  tipper(B) {
+    RIGS.cart(B);
+    for(const s of [-1,1]){
+      for(const h of [.145,.177]) B.box(s*.103,h,0,.014,.030,.44,{m:M.PLANK,c:"#856345",ao:1});
+      for(const z of [-.185,.185])B.box(s*.112,.128,z,.008,.072,.025,{m:M.METAL,c:"#4a4844",ao:1});
+      B.box(0,.132,s*.224,.20,.061,.014,{m:M.PLANK,c:"#614734",ao:1});
+    }
+  },
+  pannier(B) {
+    RIGS.cart(B);
+    for(const s of [-1,1]){
+      for(let i=0;i<5;i++)B.box(s*.103,.136+i*.015,0,.013,.012,.44,{m:M.PLANK,c:i%2?"#c09758":"#ae7942",ao:1});
+      for(let i=-2;i<=2;i++)B.box(s*.11,.123,i*.102,.008,.092,.012,{c:"#76512d",ao:1});
+    }
+  },
   cart(B) {
     const P = { m: M.PLANK, c: "#8f6a47", ao: 1 }; B.box(0, .088, 0, .20, .018, .46, { ...P, bottom: 1 }); for (const s of [1, -1]) { B.box(s * .101, .100, 0, .012, .040, .46, { ...P, c: "#7a5636" }); for (const z of [-.20, -.07, .07, .20]) B.box(s * .110, .080, z, .010, .085, .016, { ...P, c: "#6a4a30" }); B.at(s * .126, .092, -.02, PI / 2, () => { B.ring(0, 0, 0, .088, .010, 16, { m: M.PLANK, c: "#5b412b", up: 1 }); for (let k = 0; k < 5; k++) { const a = k * PI / 5; B.bar([Math.cos(a) * .084, Math.sin(a) * .084, 0], [-Math.cos(a) * .084, -Math.sin(a) * .084, 0], .009, { m: M.PLANK, c: "#6a4c33" }); } B.box(0, -.014, 0, .028, .028, .034, { m: M.METAL, c: "#403b37", ao: 1 }); }); B.bar([s * .055, .095, .20], [s * .055, .125, .66], .012, { m: M.PLANK, c: "#5b412b" }); }
     B.box(0, .100, -.232, .20, .035, .012, { ...P, c: "#7a5636" }); B.box(0, .100, .232, .20, .05, .012, { ...P, c: "#7a5636" }); B.bar([-.125, .092, -.02], [.125, .092, -.02], .014, { m: M.METAL, c: "#403b37" });
@@ -24,7 +61,7 @@ export const RIGS = {
   game(B) { const C = "#94683f", D = "#7a5434", P = "#cbb089"; B.at(0, 0, 0, 0, () => { const seg = (a, b, r, c) => B.bar(a, b, r, { m: M.BARE, c, ao: 1 }); seg([0, .11, -.40], [0, .13, -.14], .25, C); seg([0, .12, -.16], [0, .13, .16], .26, C); seg([0, .13, .14], [0, .12, .34], .22, C); seg([0, .125, .32], [.05, .11, .52], .12, D); seg([.05, .11, .50], [.10, .07, .68], .105, C); seg([.09, .075, .66], [.115, .05, .76], .06, D); seg([.02, .07, -.30], [.02, .07, .24], .20, P); for (const [z, x] of [[-.32, .36], [-.24, .40], [.18, .38], [.26, .34]]) { seg([.08, .07, z], [x, .035, z + .06], .055, C); seg([x, .035, z + .06], [x + .20, .02, z - .02], .034, D); } for (const s of [0, 1]) { seg([.055 + s * .03, .14, .60], [.02 + s * .07, .22, .54], .018, "#d6c8a4"); seg([.02 + s * .07, .22, .54], [.03 + s * .10, .30, .60], .014, "#d6c8a4"); } seg([0, .14, -.40], [-.02, .11, -.48], .05, "#eadfca"); }); },
   /* one piece of each good, lying lengthwise along z, its foot at 0. A piece is ten, wherever it is seen (goods.js) */
   p_logs(B) { B.at(0, .021, -.21, 0, () => { const n = 7; for (let i = 0; i < n; i++) { const a = i / n * 2 * PI, b = (i + 1) / n * 2 * PI, p = (t, z) => [Math.cos(t) * .021, Math.sin(t) * .021, z]; B.poly([p(a, 0), p(b, 0), p(b, .42), p(a, .42)].reverse(), { m: M.LOG, c: "#77583c", ao: 1, uv: [[0, 0], [.1, 0], [.1, 1], [0, 1]], n: [a, b, b, a].map((t) => [Math.cos(t), Math.sin(t), 0]).reverse() }); } for (const [z, d] of [[0, -1], [.42, 1]]) { const P = []; for (let i = 0; i < n; i++) { const a = d * i / n * 2 * PI; P.push([Math.cos(a) * .021, Math.sin(a) * .021, z]); } B.poly(P, { c: "#cfa671", ao: 1 }); } }); },
-  p_beams(B) { B.box(0, 0, 0, .028, .028, .42, { c: "#c09a66", ao: 1 }); },
+  p_beams(B) { B.box(0, 0, 0, .032, .032, .44, { c: "#b88a4e", ao: 1 }); },
   p_planks(B) { for (let i = 0; i < 2; i++) B.box((i ? .003 : -.002), i * .009, i ? .008 : 0, .072, .0085, .40, { c: i ? "#dcbf90" : "#cba974", ao: 1 }); },
   p_stone(B) { B.box(0, 0, 0, .066, .046, .078, { m: M.RUBBLE, c: "#b9ae99", ao: 1, taper: .003 }); },
   /* ten of each, stacked as they are kept */

@@ -17,3 +17,55 @@ test("kilns and vats burn it before good timber, but never the last of it", () =
 test("the firewood, the sledge and the bundle are modeled, and nothing in them is bare", () => { for (const k in FUEL) for (const lod of [0, 1, 2]) { const m = new Mesh(lod); FUEL[k](m); assert.ok(m.idx.length > 90, k); if (!lod) for (let i = 0; i < m.m.length; i += 4) assert.notEqual(m.m[i], 0, k); } const b = FUELGEAR.carryfirewood(); assert.ok(b.i.length > 300); });
 test("glass from sand and fire: sand is dug once there is a glassworks, and there is as much glass as there are windows", () => { const R = town([STORE, B("glassworks", X, Y), ...HOMES]).R, w = waysOf(R, "glassworks"); assert.deepEqual(w.map((q) => Object.keys(q.need).sort().join()), ["coal,sand", "firewood,sand", "logs,sand"]); assert.ok(w[0].make(R).glass > w[1].make(R).glass); R.comforts.glazed = R.comforts.tables(); R.res.glass = 40; assert.equal(w[1].make(R), null); const pit = B("quarry", X + 9, Y), dug = (list) => [...town(list).R.yards.values()].some((y) => y.make.sand > 0); assert.ok(!dug([STORE, pit, ...HOMES])); assert.ok(dug([STORE, pit, B("glassworks", X, Y), ...HOMES])); });
 test("glass goes into the windows, keeps the wind out, and breaks in time", () => { const { R, K, H } = town([STORE, ...HOMES]), n = K.tables(), p = R.people.L[0]; R.spare = 0; assert.equal(K.panes(), 0); assert.ok(!R.people.needs(p).some((q) => q.k === "Windows")); const bare = H.burns(1), joy = K.joy(); R.res.glass = n + 3; K.pass(.1); assert.equal(K.glazed, n); assert.ok(R.res.glass >= 2 && R.res.glass <= 3); assert.equal(K.panes(), 1); assert.ok(Math.abs(H.burns(1) / bare - .7) < 1e-6); assert.ok(K.joy() > joy + 1); assert.equal(R.people.needs(p).find((q) => q.k === "Windows").v, 1); R.res.glass = 0; for (let i = 0; i < 48; i++) K.pass(60); assert.ok(K.glazed < n && K.glazed > n * .3, String(K.glazed)); const save = JSON.parse(JSON.stringify(K.save())), again = new Comforts(R, save); assert.equal(again.glazed, K.glazed); });
+
+test("A timber backlog cannot block orders for firewood at winter camp",()=>{
+  const {R,H,F}=town([CAMP,STORE,...HOMES]);
+  R.res.logs=R.cap.wood-R.res.beams-R.res.planks;
+  R.res.firewood=0;
+  H.set(CAMP,2);
+  const y=R.yards.get(CAMP.id);
+  y.goods.logs=425;
+  let split=false,carried=false;
+  // Isolate the camp and delivery crews so trade and passive income
+  // cannot clear space in the full timber store during the check.
+  for(let i=0;i<4200;i++){
+    F.step(.1);R.haul.step(.1);
+    if(F.gangs.some(g=>g.st==="split"))split=true;
+    if(R.haul.hands.some(h=>h.of===CAMP.id&&h.st==="back"&&h.load.firewood>0))carried=true;
+    if(carried && R.res.firewood>10)break;
+  }
+  assert.ok(split && carried,"firewood from a whole tree actually left the yard");
+  assert.ok(R.res.firewood>10);
+  assert.equal(y.goods.logs,425);
+  assert.equal(F.brought,0);
+});
+
+test("With one product blocked, four gangs can stage only one load of the other before pickup",()=>{
+  for(const fire of [true,false]){
+    const camp={...CAMP,level:5};
+    const {R,H,F,W}=town([camp,STORE,...HOMES]);
+    H.set(camp,fire?2:0);
+    R.res.logs=fire?R.cap.wood-R.res.beams-R.res.planks:0;
+    R.res.firewood=fire?0:R.cap.firewood;
+    const y=R.yards.get(camp.id),blocked=fire?"logs":"firewood",wanted=fire?"firewood":"logs";
+    y.goods[blocked]=425;
+    // Keep hauling stopped deliberately while four gangs compete for the landing.
+    const advance=()=>{for(let i=0;i<4500;i++)F.step(.1);};
+    advance();
+    assert.equal(F.gangs.length,4);
+    assert.equal(W.cut.size,1);
+    assert.equal(y.goods[blocked],425);
+    assert.ok(y.goods[wanted]>0);
+    assert.equal(F.gangs.filter(g=>g.st!=="rest").length,0);
+    assert.match(F.say(camp),/pickup/i);
+    y.goods[wanted]=0;
+    advance();
+    assert.equal(W.cut.size,2);
+    assert.ok(y.goods[wanted]>0);
+    y.goods[wanted]=0;
+    R.res.firewood=R.cap.firewood;
+    R.res.logs=R.cap.wood;
+    advance();
+    assert.equal(W.cut.size,2,"no new tree with both stores full");
+  }
+});

@@ -1,0 +1,12 @@
+{
+  "building": "school",
+  "shots": [
+    "artifacts/screenshots/fort-civic/school/school-lineup.webp",
+    "artifacts/screenshots/fort-civic/school/school-lv1.webp",
+    "artifacts/screenshots/fort-civic/school/school-lv3.webp",
+    "artifacts/screenshots/fort-civic/school/school-lv5.webp",
+    "artifacts/screenshots/fort-civic/school/school-construction.webp",
+    "artifacts/screenshots/fort-civic/school/school-night.webp"
+  ],
+  "errors": []
+}

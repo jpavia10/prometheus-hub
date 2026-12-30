@@ -53,6 +53,49 @@ export const WATCHES = {
     /* the bell, and its rope down the roof and over the eave to where a hand can reach it */ const top = belfry(B, G, .0, l < 3 ? 1 : l < 5 ? 2 : 3, R), eave = on(G, 1, .0, .02, .012); { const O = { m: M.CLOTH, c: ROPE }, s0 = on(G, 1, .74, .02, .012), foot = [eave[0], .20, eave[2] + .012]; B.bar(top, s0, .0065, O); B.bar(s0, eave, .0065, O); B.bar(eave, foot, .0065, O); B.mid(() => { B.lathe(foot[0], foot[2], [[.004, .185], [.012, .195], [.012, .215], [.005, .228]], 7, { m: M.CLOTH, c: ROPE, ao: 1 }); }); }
     if (up) { lamp(B, x, .36, zf + .055); signed(B, x - W2 / 2 + .06, y1 + .24, z + D2 / 2 + .010, 0, l > 4 ? .20 : .17, flamesign, stone); } if (stone && B.lod < 2) hanging(B, x - .32, y1 - .012, z + .05, .9, .06);
     /* the fifth */ if (l > 4) { B.at(x + .34, y1 + .040, z + D2 / 2, 0, () => oriel(B, .34, .27, .100, R, { rise: .10 })); for (const s of [-1, 1]) spire(B, x + s * (W2 / 2 + .06), y2 + G.h, z, .17); lamp(B, RACK[0] + .24, .30, RACK[1]); B.mid(() => { B.box(RACK[0] + .24, .02, RACK[1] - .06, .024, .36, .024, PK(TIM)); }); }
+    /* ---------- CF-CIVIC-09 plate-matched close-up architectural craft (LOD 0 only, zero LOD 1/2 cost) ---------- */
+    B.fine(() => {
+      const FE = { m: M.METAL, c: IRON }, BRASS = { m: M.METAL, c: BRONZE }, CRIM = { m: M.CLOTH, c: "#9a2a24" };
+      if (!up) {
+        /* front-eave timber rain-gutter + wall-mounted fire axe + brass spigot on water butt (firehouse-lv1 plate) */
+        B.box(x, .505, zf + .030, w, .018, .028, { ...PK(TIM2), bottom: 1 });
+        B.box(x - w / 2 + .035, .28, zf + .018, .014, .175, .014, { ...CRIM, bottom: 1 });
+        B.box(x - w / 2 + .055, .405, zf + .022, .042, .048, .012, { m: M.METAL, c: STEEL, bottom: 1 });
+        B.box(BUTTS[0][0], .082, BUTTS[0][1] + .078, .014, .014, .036, { ...BRASS, bottom: 1 });
+      } else {
+        /* carved crimson-and-brass fire-watch crest shield on front spandrel (firehouse-lv3/5 plates) */
+        B.box(x, y1 + .075, zf + .014, .145, .115, .018, { ...CRIM, bottom: 1 });
+        B.box(x, y1 + .092, zf + .024, .105, .080, .010, { ...BRASS, bottom: 1 });
+        B.box(x, y1 + .108, zf + .030, .042, .048, .008, { m: M.GLOW, c: "#ff8c38", bottom: 1 });
+        /* twin glowing red-amber watch lanterns on wrought-iron brackets (clear of leaning ladder at xe - .10) */
+        for (const lx of [x - w / 2 + .05, x + w / 2 - .24]) {
+          B.box(lx, .392, zf + .020, .012, .012, .048, { ...FE, bottom: 1 });
+          B.box(lx, .358, zf + .038, .026, .034, .026, { m: M.GLOW, c: "#ff6634", bottom: 1 });
+          B.box(lx, .392, zf + .038, .034, .010, .034, { ...FE, bottom: 1 });
+        }
+        /* grounded timber fire-hose reel stand beside the west wall (clear of BINS/BUTTS/crew) */
+        B.at(-1.22, .025, .10, .35, () => {
+          for (const s of [-1, 1]) B.box(s * .055, 0, 0, .016, .135, .062, { ...PK(TIM), skip: "b" });
+          B.at(0, .095, 0, HP, () => B.cyl(0, -.045, 0, .048, .090, 8, { m: M.CLOTH, c: "#b5a07a" }));
+          B.box(0, .042, 0, .128, .014, .014, { ...FE, bottom: 1 });
+        });
+        if (l > 4) {
+          /* yard brass-and-iron standpipe hydrant (clear of V=.80 drill lane and RACK=[.60,-.02]) */
+          const hx = .24, hz = .34;
+          B.box(hx, .022, hz, .088, .028, .088, { ...FE, skip: "b" });
+          B.lathe(hx, hz, [[.034, .048], [.032, .165], [.044, .185], [.026, .210]], 8, CRIM);
+          B.box(hx, .135, hz, .102, .022, .022, { ...BRASS, bottom: 1 });
+          B.lathe(hx, hz, [[.024, .206], [.012, .225], [0, .228]], 6, BRASS);
+          /* glowing iron watch-cresset beacon brazier mounted flush on front belfry parapet (firehouse-lv5 plate) */
+          const by = G.y + G.h + .068, bz = G.z + .125;
+          B.box(G.x, by, bz + .035, .020, .018, .086, { ...FE, bottom: 1 });
+          B.bar([G.x, by - .052, bz - .004], [G.x, by + .004, bz + .064], .010, FE);
+          B.lathe(G.x, bz + .068, [[.024, by + .012], [.046, by + .046], [.048, by + .058], [.030, by + .054]], 6, FE);
+          B.box(G.x, by + .048, bz + .068, .042, .012, .042, { m: M.GLOW, c: "#ff8c38", bottom: 1 });
+          B.flame(G.x, by + .082, bz + .068, .44);
+        }
+      }
+    });
     B.room({ x, z, w: w - .10, d: d - .10, n: up ? 2 : 1, base: .03, st: .43, doors: [[0, .32, .40]] }); B.light(-.2, .3, .3, 1.6, .3);
   },
 };

@@ -43,3 +43,13 @@ test("a slip of the finger still offers the nearest", () => { const I = indexOf(
 test("the page uses it: the old list of kinds is gone, prices on buttons name their goods, and nothing in the menu is under 12 px or a control under 44", () => {
   const m = src("main.js"), css = readFileSync(new URL(J + "../fort.css", import.meta.url), "utf8"), mine = css.slice(css.indexOf("/* FD-23, 24 Dec: the build menu")); assert.doesNotMatch(m, /\bCATS\b/); assert.match(m, /names: true/); assert.match(m, /pinch\(C\.R, owes\)/); assert.ok(mine.length > 3000); for (const [, n] of mine.matchAll(/font(?:-size)?:[^;}]*?([\d.]+)px/g)) assert.ok(+n >= 12, n); assert.match(mine, /#tray\.menu\{[^}]*height:min\(300px,42dvh\)/); for (const w of ["min-height:52px", "height:48px", "width:44px;height:44px"]) assert.ok(mine.includes(w), w); assert.ok(isBuilding("tavern"));
 });
+
+test("fort95: search updates list aria-label and labels each hit with its true group instead of stale active tab", async () => {
+  const fs = await import("node:fs");
+  const src = fs.readFileSync("pillars/mythos/fort/js/menu.js", "utf8");
+  assert.match(src, /this\.list\.setAttribute\("aria-label", q \? `Search results for \$\{q\}` : "Search"\)/);
+  assert.match(src, /const grpName = this\.seek \? \(GROUPS\.find\(\(g\) => g\.id === groupOf\(t\)\) \|\| \{\}\)\.name \|\| "" : ""/);
+  // Verify bakery belongs to Food, never Defense
+  assert.equal(groupOf("bakery"), "food");
+  assert.equal(GROUPS.find((g) => g.id === groupOf("bakery")).name, "Food");
+});

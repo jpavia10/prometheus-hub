@@ -31,6 +31,91 @@ void main(){ vec3 p=position*1., n=nrm.xyz; int b=int(mtl.x+.5), a=int(iB.x+.5);
     else if(a==23){ float u=smoothstep(0.,.75,t)*(1.-smoothstep(1.5,2.,t)), s=sin(uTime*11.)*.012*u; aR=vec2(2.62*u+s,.06); eR=mix(.18,.12,u); wp=mix(0.,-2.74,u); aL=vec2(2.35*u-s,.30*u); eL=.2; lean=-.10*u; hd=.40*u; bob=.018*u; lL=.14*u; lR=-.16*u; }
     /* the lamplighter (envoys.js): up on his toes, the pole held up to the lamp, t 0 to 2, and down again; and the fool with three balls in the air: his hands go up and down by turns */
     else if(a==24){ float u=smoothstep(0.,.45,t)*(1.-smoothstep(1.55,2.,t)); aR=vec2(mix(.12,2.36,u),.05+.05*u); eR=mix(.26,.10,u); lean=mix(.04,-.07,u); wp=lean+.18-aR.x-eR-.26*u; aL=vec2(.18-.30*u,.12*u); eL=.35; hd=.52*u; bob=.022*u; tw=.08*u; }
+    /* Reciprocal crosscut pull and vertical pit saw, both hands on the haft. */
+    else if(a==27){
+      float phase=abs(t)-1., beat=phase/6.283185, returning=smoothstep(8.,9.,beat);
+      float depth=beat<8.?(beat-sin(phase)/6.283185)/8.:1.-returning;
+      float reach=.065-(beat<8.?sign(t)*.034*sin(phase):0.);
+      // Upper arm and forearm aim at the crossbar. Lean into the long reach.
+      lean=.045+.37*smoothstep(.032,.098,reach); hd=-.12; lL=.20; lR=-.21; kR=.15; kL=.13;
+      float y=(.245-.104*depth)/iB.w-.46-.285*cos(lean), z=reach/iB.w-.285*sin(lean);
+      float elbow=acos(clamp((y*y+z*z-.145*.145-.12*.12)/(.29*.12),-.98,.999));
+      aL=aR=vec2(atan(z,-y)-atan(.12*sin(elbow),.145+.12*cos(elbow))+lean,-.04);
+      eL=eR=elbow;
+    }
+    else if(a==28){aL=aR=vec2(1.05+.67*S,.02);eL=eR=.63-.16*S;lean=.19-.13*S;hd=-.13; lL=.20;lR=-.18;kL=.12;kR=.14;}
+    // Brace on both legs, tap the block level with the free hand beside it.
+    else if(a==29){
+      float f=fract(t/6.2831853);
+      float lift=smoothstep(.06,.58,f)*(1.-smoothstep(.58,.76,f));
+      float recoil=.12*max(0.,1.-abs(f-.82)*16.);
+      aR=vec2(.82+.74*lift+recoil,.09);eR=.49+.45*lift;wp=.27-.22*lift;
+      aL=vec2(.89,-.10);eL=.32;lean=.80-.26*lift;tw=.06-.16*lift;
+      lL=.98;lR=.38;kL=1.28;kR=1.41;drop=.12;hd=.18;
+    }
+    // Hand over hand on the two falls. Lean back under the suspended load.
+    else if(a==30){
+      float take=.5+.5*S;
+      aL=vec2(1.06+.89*take,-.08);aR=vec2(1.95-.89*take,-.08);
+      eL=.38+.42*(1.-take);eR=.38+.42*take;
+      lean=-.10-.12*abs(C);tw=.14*S;hd=-.29;
+      lL=.38;lR=-.15;kL=.44;kR=.18;drop=.025+.022*abs(C);
+    }
+    // Ascend and descend facing the rungs. Opposite foot and hand advance.
+    else if(a==31){
+      aL=vec2(1.82+.39*S,.04);aR=vec2(1.82-.39*S,.04);
+      eL=.56-.35*S;eR=.56+.35*S;
+      lL=.68-.44*S;lR=.68+.44*S;kL=.80-.44*S;kR=.80+.44*S;
+      tw=.08*S;lean=.14;hd=-.24;
+    }
+    // Timber mallet. Long backswing, quick strike and a short rebound.
+    else if(a==32){
+      float f=fract(t/6.2831853);
+      float lift=smoothstep(.04,.59,f)*(1.-smoothstep(.59,.76,f));
+      float recoil=.17*max(0.,1.-abs(f-.83)*14.);
+      aR=vec2(.84+.99*lift+recoil,.13);eR=.56+.57*lift;wp=.32-.48*lift;
+      aL=vec2(.97,-.08);eL=.39;lean=.34-.29*lift;
+      tw=.16-.34*lift;hd=.10;lL=.24;lR=-.11;kL=.24+.12*(1.-lift);kR=.15;
+    }
+    // Forge hammer. At t=0 the face lies level on the work. The wrist
+    // rolls back as the elbow lifts. The left hand stays on the tongs.
+    else if(a==33){
+      lean=.29; hd=-.13; lL=.21; lR=-.19; kL=.23; kR=.14;
+      aL=vec2(1.25,0.); eL=.70;
+      aR=vec2(1.335+.90*t,0.); eR=.95+.18*t; wp=-1.995+.52*t;
+    }
+    // Bellows crossbar. t is the actual board angle in radians.
+    else if(a==34){
+      lean=.22+.22*(.28-t)/.19; hd=-.12; lL=.21; lR=-.22; kR=.14; kL=.20;
+      float y=(.137+.40*sin(t)-.026)/iB.w-.46-.285*cos(lean);
+      float z=(.45-.40*cos(t))/iB.w-.285*sin(lean);
+      float elbow=acos(clamp((y*y+z*z-.145*.145-.1256*.1256)/(.29*.1256),-.99,.999));
+      aL=aR=vec2(atan(z,-y)-atan(.1256*sin(elbow),.145+.1256*cos(elbow))+lean,0.);
+      eL=eR=elbow-.241;
+    }
+    else if(a==35){ // Tongs grip at the end of the bloom bed.
+      lean=.50; lL=.23;lR=-.13;kL=.26;kR=.18;hd=-.14;
+      float y=(.149-.026)/iB.w-.46-.285*cos(lean), z=.062/iB.w-.285*sin(lean);
+      float elbow=acos(clamp((y*y+z*z-.145*.145-.1256*.1256)/(.29*.1256),-.99,.999));
+      aL=aR=vec2(atan(z,-y)-atan(.1256*sin(elbow),.145+.1256*cos(elbow))+lean,0.);
+      eL=eR=elbow-.241;
+    }
+    else if(a==36){ // In transit t is the height of the steel in the tongs.
+      lean=.28+.38*(1.-smoothstep(.11,.23,t));hd=-.12;
+      float y=(t+.004-.026)/iB.w-.46-.285*cos(lean), z=.0845/iB.w-.285*sin(lean);
+      float elbow=acos(clamp((y*y+z*z-.145*.145-.1256*.1256)/(.29*.1256),-.99,.999));
+      aL=vec2(atan(z,-y)-atan(.1256*sin(elbow),.145+.1256*cos(elbow))+lean,0.);
+      eL=elbow-.241;aR=vec2(.46,.17);eR=.39;
+      lL=.28*sin(t*88.);lR=-lL;kL=.19;kR=.16;
+    }
+    else if(a==37){ // The blade rides on the hearth. Both hands follow the cross-grip.
+      float level=smoothstep(.095,.164,t);
+      lean=.60-.31*level; hd=-.12; lL=.31;lR=-.21;kL=.23;kR=.13;
+      float y=t/iB.w-.46-.285*cos(lean), z=.067/iB.w-.285*sin(lean);
+      float elbow=acos(clamp((y*y+z*z-.145*.145-.1256*.1256)/(.29*.1256),-.99,.999));
+      aL=aR=vec2(atan(z,-y)-atan(.1256*sin(elbow),.145+.1256*cos(elbow))+lean,0.);
+      eL=eR=elbow-.241;
+    }
     else if(a==26){ aL=vec2(.30+.16*S,.10); aR=vec2(.30-.16*S,.10); eL=1.08+.20*S; eR=1.08-.20*S; hd=.24+.05*sin(t*2.); hy=.10*C; lean=-.05; lL=.10; lR=-.06; }
     bool L=b==2||b==4||b==6||b==8||b==11; float sx=L?-1.:1.;
     if(b==10){ vec3 h=vec3(sx*.125,.48,.03); p-=h; p=rx(p,-wp); n=rx(n,-wp); p+=h; } if(b==4||b==5||b==10||b==11){ vec3 e=vec3(sx*.125,.60,0.); float q=L?eL:eR; p-=e; p=rx(p,-q); n=rx(n,-q); p+=e; } if(b==2||b==3||b==4||b==5||b==10||b==11){ vec3 s=vec3(sx*.115,.745,0.); vec2 q=L?aL:aR; p-=s; p=rx(p,-q.x); n=rx(n,-q.x); p=rz(p,sx*q.y); n=rz(n,sx*q.y); p+=s; }

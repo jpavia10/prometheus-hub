@@ -1,3 +1,4 @@
+import { paintedGood } from "./plates.js";
 /* The pictures on the controls (Joseph, 23 Dec 2026: "the ui is less impressive than the building animation"). Nothing here is drawn by hand: a shape is his own house built in
    that shape, and a price is the very stacks his people carry, all photographed by the engine in the same afternoon light as the land. */
 import { RIGS } from "./traffic.js"; import { MAT as M } from "./build.js"; import { USE, CALL, WARES, WOOD } from "./goods.js"; import { planFoot } from "./plan.js"; import { Crops } from "./crops.js"; import { SHEET } from "./goodsheet.js";
@@ -11,7 +12,7 @@ export class Faces {
   constructor({ S, el, later }) { this.S = S; this.el = el; this.later = !!later; this.made = new Map(); this.line = []; this.ready = false;
     /* every good, photographed once by tools/fort/goods_sheet.py, so that a price has its picture the moment it is shown. Without that file they are taken here, one by one */
     this.wait = []; if (typeof Image === "function") { const im = this.sheet = new Image(); im.onload = () => { for (const [c, i] of this.wait.splice(0)) this.stamp(c, i); }; im.onerror = () => { this.sheet = null; for (const [c, i] of this.wait.splice(0)) this.good(SHEET[i], "", c); }; im.src = new URL("../art/goods.webp", import.meta.url).href; } }
-  stamp(c, i) { c.getContext("2d").drawImage(this.sheet, (i % 8) * 96, (i >> 3) * 96, 96, 96, 0, 0, 96, 96); c.dataset.on = "1"; return c; }
+  stamp(c, i) { c.getContext("2d").drawImage(this.sheet, (i % 8) * 96, (i >> 3) * 96, 96, 96, 0, 0, 96, 96); c.dataset.on = "1"; paintedGood(SHEET[i],c); return c; }
   paint(c, im) { c.getContext("2d").putImageData(im, 0, 0); c.dataset.on = "1"; return c; }
   /* the picture called k, painted on c: at once if it has been made. make(): takes it. In the running game that is one at a time, and read back without holding anything up */
   ask(c, k, make, first) { const got = this.made.get(k); if (got) return this.paint(c, got); const q = { c, k, make }; if (this.ready && !this.later) this.take(q); else if (first) this.line.unshift(q); else this.line.push(q); return c; }

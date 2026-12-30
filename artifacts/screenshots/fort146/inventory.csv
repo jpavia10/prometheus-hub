@@ -1,0 +1,513 @@
+kind,id,art_level,path,verified_by,decoded
+piece,cottage,1,art/detail/cottage-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,cottage,2,art/detail/cottage-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,cottage,3,art/detail/cottage-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,cottage,4,art/detail/cottage-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,cottage,5,art/detail/cottage-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,house,1,art/detail/house-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,house,2,art/detail/house-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,house,3,art/detail/house-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,house,4,art/detail/house-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,house,5,art/detail/house-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,townhouse,1,art/detail/townhouse-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,townhouse,2,art/detail/townhouse-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,townhouse,3,art/detail/townhouse-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,townhouse,4,art/detail/townhouse-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,townhouse,5,art/detail/townhouse-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,roundhouse,1,art/detail/roundhouse-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,roundhouse,3,art/detail/roundhouse-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,roundhouse,5,art/detail/roundhouse-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,manor,1,art/detail/manor-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,manor,2,art/detail/manor-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,manor,3,art/detail/manor-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,manor,4,art/detail/manor-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,manor,5,art/detail/manor-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,tent,1,art/detail/tent-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,farm,1,art/detail/farm-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,farm,3,art/detail/farm-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,farm,5,art/detail/farm-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,orchard,1,art/detail/orchard-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,orchard,3,art/detail/orchard-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,orchard,5,art/detail/orchard-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,pasture,1,art/detail/pasture-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,pasture,3,art/detail/pasture-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,pasture,5,art/detail/pasture-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,vineyard,1,art/detail/vineyard-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,vineyard,4,art/detail/vineyard-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,greenhouse,1,art/detail/greenhouse-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,greenhouse,3,art/detail/greenhouse-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,greenhouse,5,art/detail/greenhouse-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,sty,1,art/detail/sty-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,sty,3,art/detail/sty-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,sty,5,art/detail/sty-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,coop,1,art/detail/coop-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,coop,3,art/detail/coop-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,coop,5,art/detail/coop-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,beehive,1,art/detail/beehive-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,hunter,1,art/detail/hunter-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,hunter,3,art/detail/hunter-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,hunter,5,art/detail/hunter-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,dock,1,art/detail/dock-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,dock,4,art/detail/dock-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,kennels,1,art/detail/kennels-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,kennels,3,art/detail/kennels-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,kennels,5,art/detail/kennels-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,falconry,1,art/detail/falconry-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,falconry,3,art/detail/falconry-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,falconry,5,art/detail/falconry-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,windmill,1,art/detail/windmill-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,windmill,3,art/detail/windmill-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,windmill,5,art/detail/windmill-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,watermill,1,art/detail/watermill-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,watermill,3,art/detail/watermill-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,watermill,5,art/detail/watermill-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,bakery,1,art/detail/bakery-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,bakery,3,art/detail/bakery-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,bakery,5,art/detail/bakery-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,granary,1,art/detail/granary-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,granary,2,art/detail/granary-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,granary,3,art/detail/granary-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,granary,4,art/detail/granary-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,granary,5,art/detail/granary-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,brewery,1,art/detail/brewery-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,brewery,3,art/detail/brewery-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,brewery,5,art/detail/brewery-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,winery,1,art/detail/winery-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,winery,3,art/detail/winery-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,winery,5,art/detail/winery-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,dairy,1,art/detail/dairy-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,dairy,3,art/detail/dairy-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,dairy,5,art/detail/dairy-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,smokehouse,1,art/detail/smokehouse-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,smokehouse,3,art/detail/smokehouse-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,smokehouse,5,art/detail/smokehouse-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,saltworks,1,art/detail/saltworks-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,saltworks,3,art/detail/saltworks-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,saltworks,5,art/detail/saltworks-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,lumber,1,art/detail/lumber-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,lumber,3,art/detail/lumber-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,lumber,5,art/detail/lumber-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,quarry,1,art/detail/quarry-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,quarry,3,art/detail/quarry-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,quarry,5,art/detail/quarry-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,mine,1,art/detail/mine-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,mine,3,art/detail/mine-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,mine,5,art/detail/mine-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,sawmill,1,art/detail/sawmill-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,sawmill,3,art/detail/sawmill-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,sawmill,5,art/detail/sawmill-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,forester,1,art/detail/forester-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,forester,3,art/detail/forester-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,forester,5,art/detail/forester-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,charcoal,1,art/detail/charcoal-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,charcoal,3,art/detail/charcoal-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,charcoal,5,art/detail/charcoal-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,forge,1,art/detail/forge-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,forge,3,art/detail/forge-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,forge,5,art/detail/forge-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,masonry,1,art/detail/masonry-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,masonry,3,art/detail/masonry-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,masonry,5,art/detail/masonry-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,limekiln,1,art/detail/limekiln-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,limekiln,3,art/detail/limekiln-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,limekiln,5,art/detail/limekiln-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,kiln,1,art/detail/kiln-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,kiln,3,art/detail/kiln-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,kiln,5,art/detail/kiln-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,glassworks,1,art/detail/glassworks-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,glassworks,3,art/detail/glassworks-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,glassworks,5,art/detail/glassworks-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,workshop,1,art/detail/workshop-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,workshop,3,art/detail/workshop-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,workshop,5,art/detail/workshop-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,smithy,1,art/detail/smithy-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,smithy,3,art/detail/smithy-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,smithy,5,art/detail/smithy-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,joiner,1,art/detail/joiner-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,joiner,3,art/detail/joiner-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,joiner,5,art/detail/joiner-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,cooper,1,art/detail/cooper-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,cooper,3,art/detail/cooper-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,cooper,5,art/detail/cooper-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,weaver,1,art/detail/weaver-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,weaver,3,art/detail/weaver-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,weaver,5,art/detail/weaver-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,tailor,1,art/detail/tailor-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,tailor,3,art/detail/tailor-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,tailor,5,art/detail/tailor-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,dyehouse,1,art/detail/dyehouse-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,dyehouse,3,art/detail/dyehouse-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,dyehouse,5,art/detail/dyehouse-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,tannery,1,art/detail/tannery-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,tannery,3,art/detail/tannery-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,tannery,5,art/detail/tannery-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,ropewalk,1,art/detail/ropewalk-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,ropewalk,3,art/detail/ropewalk-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,ropewalk,5,art/detail/ropewalk-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,bowyer,1,art/detail/bowyer-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,bowyer,3,art/detail/bowyer-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,bowyer,5,art/detail/bowyer-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,chandler,1,art/detail/chandler-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,chandler,3,art/detail/chandler-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,chandler,5,art/detail/chandler-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,goldsmith,1,art/detail/goldsmith-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,goldsmith,3,art/detail/goldsmith-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,goldsmith,5,art/detail/goldsmith-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,well,1,art/detail/well-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,well,4,art/detail/well-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,healer,1,art/detail/healer-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,healer,3,art/detail/healer-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,healer,5,art/detail/healer-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,chapel,1,art/detail/chapel-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,chapel,3,art/detail/chapel-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,chapel,5,art/detail/chapel-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,townhall,1,art/detail/townhall-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,townhall,2,art/detail/townhall-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,townhall,3,art/detail/townhall-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,townhall,4,art/detail/townhall-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,townhall,5,art/detail/townhall-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,school,1,art/detail/school-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,school,3,art/detail/school-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,school,5,art/detail/school-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,library,1,art/detail/library-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,library,3,art/detail/library-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,library,5,art/detail/library-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,scriptorium,1,art/detail/scriptorium-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,scriptorium,3,art/detail/scriptorium-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,scriptorium,5,art/detail/scriptorium-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,apothecary,1,art/detail/apothecary-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,apothecary,3,art/detail/apothecary-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,apothecary,5,art/detail/apothecary-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,bathhouse,1,art/detail/bathhouse-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,bathhouse,3,art/detail/bathhouse-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,bathhouse,5,art/detail/bathhouse-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,firehouse,1,art/detail/firehouse-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,firehouse,3,art/detail/firehouse-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,firehouse,5,art/detail/firehouse-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,clocktower,1,art/detail/clocktower-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,clocktower,3,art/detail/clocktower-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,clocktower,5,art/detail/clocktower-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,fountain,1,art/detail/fountain-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,fountain,4,art/detail/fountain-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,graveyard,1,art/detail/graveyard-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,graveyard,3,art/detail/graveyard-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,graveyard,5,art/detail/graveyard-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,market,1,art/detail/market-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,market,2,art/detail/market-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,market,3,art/detail/market-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,market,4,art/detail/market-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,market,5,art/detail/market-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,stall,1,art/detail/stall-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,warehouse,1,art/detail/warehouse-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,warehouse,2,art/detail/warehouse-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,warehouse,3,art/detail/warehouse-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,warehouse,4,art/detail/warehouse-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,warehouse,5,art/detail/warehouse-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,bank,1,art/detail/bank-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,bank,3,art/detail/bank-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,bank,5,art/detail/bank-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,serai,1,art/detail/serai-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,serai,3,art/detail/serai-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,serai,5,art/detail/serai-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,embassy,1,art/detail/embassy-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,embassy,3,art/detail/embassy-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,embassy,5,art/detail/embassy-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,cart,1,art/detail/cart-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,barrels,1,art/detail/barrels-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,crates,1,art/detail/crates-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,tavern,1,art/detail/tavern-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,tavern,3,art/detail/tavern-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,tavern,5,art/detail/tavern-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,inn,1,art/detail/inn-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,inn,3,art/detail/inn-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,inn,5,art/detail/inn-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,theater,1,art/detail/theater-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,theater,3,art/detail/theater-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,theater,5,art/detail/theater-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,gaming,1,art/detail/gaming-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,gaming,3,art/detail/gaming-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,gaming,5,art/detail/gaming-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,redlantern,1,art/detail/redlantern-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,redlantern,3,art/detail/redlantern-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,redlantern,5,art/detail/redlantern-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,curing,1,art/detail/curing-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,curing,3,art/detail/curing-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,curing,5,art/detail/curing-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,wall,1,art/detail/wall-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,wall,2,art/detail/wall-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,wall,3,art/detail/wall-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,wall,4,art/detail/wall-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,gate,1,art/detail/gate-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,gate,3,art/detail/gate-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,gate,5,art/detail/gate-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,tower,1,art/detail/tower-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,tower,3,art/detail/tower-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,tower,5,art/detail/tower-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,stairs,1,art/detail/stairs-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,palisade,1,art/detail/palisade-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,palisade,3,art/detail/palisade-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,palisade,5,art/detail/palisade-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,moat,1,art/detail/moat-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,moat,3,art/detail/moat-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,moat,5,art/detail/moat-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,barracks,1,art/detail/barracks-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,barracks,2,art/detail/barracks-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,barracks,3,art/detail/barracks-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,barracks,4,art/detail/barracks-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,barracks,5,art/detail/barracks-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,range,1,art/detail/range-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,range,2,art/detail/range-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,range,3,art/detail/range-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,range,4,art/detail/range-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,range,5,art/detail/range-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,stable,1,art/detail/stable-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,stable,2,art/detail/stable-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,stable,3,art/detail/stable-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,stable,4,art/detail/stable-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,stable,5,art/detail/stable-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,keep,1,art/detail/keep-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,keep,2,art/detail/keep-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,keep,3,art/detail/keep-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,keep,4,art/detail/keep-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,keep,5,art/detail/keep-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,archer,1,art/detail/archer-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,archer,3,art/detail/archer-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,archer,5,art/detail/archer-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,ballista,1,art/detail/ballista-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,ballista,3,art/detail/ballista-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,ballista,5,art/detail/ballista-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,catapult,1,art/detail/catapult-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,catapult,3,art/detail/catapult-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,catapult,5,art/detail/catapult-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,road,1,art/detail/road-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,road,3,art/detail/road-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,road,5,art/detail/road-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,street,1,art/detail/street-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,street,3,art/detail/street-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,street,5,art/detail/street-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,plaza,1,art/detail/plaza-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,plaza,3,art/detail/plaza-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,plaza,5,art/detail/plaza-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,bridge,1,art/detail/bridge-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,bridge,4,art/detail/bridge-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,fence,1,art/detail/fence-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,arch,1,art/detail/arch-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,signpost,1,art/detail/signpost-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,lantern,1,art/detail/lantern-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,torch,1,art/detail/torch-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,brazier,1,art/detail/brazier-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,brazier,3,art/detail/brazier-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,brazier,5,art/detail/brazier-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,campfire,1,art/detail/campfire-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,watchfire,1,art/detail/watchfire-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,watchfire,3,art/detail/watchfire-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,watchfire,5,art/detail/watchfire-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,tree,1,art/detail/tree-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,tree,2,art/detail/tree-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,tree,3,art/detail/tree-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,tree,4,art/detail/tree-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,tree,5,art/detail/tree-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,pine,1,art/detail/pine-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,pine,2,art/detail/pine-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,pine,3,art/detail/pine-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,pine,4,art/detail/pine-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,pine,5,art/detail/pine-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,birch,1,art/detail/birch-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,birch,2,art/detail/birch-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,birch,3,art/detail/birch-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,birch,4,art/detail/birch-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,birch,5,art/detail/birch-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,willow,1,art/detail/willow-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,willow,2,art/detail/willow-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,willow,3,art/detail/willow-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,willow,4,art/detail/willow-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,willow,5,art/detail/willow-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,blossom,1,art/detail/blossom-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,blossom,2,art/detail/blossom-lv2.svg,Build > Details > illustration > artwork level,640x480
+piece,blossom,3,art/detail/blossom-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,blossom,4,art/detail/blossom-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,blossom,5,art/detail/blossom-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,meadow,1,art/detail/meadow-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,meadow,3,art/detail/meadow-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,meadow,5,art/detail/meadow-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,lavender,1,art/detail/lavender-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,lavender,3,art/detail/lavender-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,lavender,5,art/detail/lavender-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,garden,1,art/detail/garden-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,garden,3,art/detail/garden-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,garden,5,art/detail/garden-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,hedge,1,art/detail/hedge-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,pond,1,art/detail/pond-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,pond,3,art/detail/pond-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,pond,5,art/detail/pond-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,reeds,1,art/detail/reeds-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,reeds,3,art/detail/reeds-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,reeds,5,art/detail/reeds-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,boulder,1,art/detail/boulder-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,boulder,3,art/detail/boulder-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,boulder,5,art/detail/boulder-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,bench,1,art/detail/bench-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,banner,1,art/detail/banner-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,flowers,1,art/detail/flowers-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,planter,1,art/detail/planter-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,planter,3,art/detail/planter-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,planter,5,art/detail/planter-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,rosearch,1,art/detail/rosearch-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,pergola,1,art/detail/pergola-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,pergola,3,art/detail/pergola-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,pergola,5,art/detail/pergola-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,rosegarden,1,art/detail/rosegarden-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,rosegarden,3,art/detail/rosegarden-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,rosegarden,5,art/detail/rosegarden-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,sundial,1,art/detail/sundial-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,haystack,1,art/detail/haystack-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,woodpile,1,art/detail/woodpile-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,scarecrow,1,art/detail/scarecrow-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,weapons,1,art/detail/weapons-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,target,1,art/detail/target-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,statue,1,art/detail/statue-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,statue,4,art/detail/statue-lv4.svg,Build > Details > illustration > artwork level,640x480
+piece,rider,1,art/detail/rider-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,rider,3,art/detail/rider-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,rider,5,art/detail/rider-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,shrine,1,art/detail/shrine-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,shrine,3,art/detail/shrine-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,shrine,5,art/detail/shrine-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,eldertree,1,art/detail/eldertree-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,eldertree,3,art/detail/eldertree-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,eldertree,5,art/detail/eldertree-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,cascade,1,art/detail/cascade-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,cascade,3,art/detail/cascade-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,cascade,5,art/detail/cascade-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,aqueduct,1,art/detail/aqueduct-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,lighthouse,1,art/detail/lighthouse-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,lighthouse,3,art/detail/lighthouse-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,lighthouse,5,art/detail/lighthouse-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,observatory,1,art/detail/observatory-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,observatory,3,art/detail/observatory-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,observatory,5,art/detail/observatory-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,orrery,1,art/detail/orrery-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,orrery,3,art/detail/orrery-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,orrery,5,art/detail/orrery-lv5.svg,Build > Details > illustration > artwork level,640x480
+piece,magetower,1,art/detail/magetower-lv1.svg,Build > Details > illustration > artwork level,640x480
+piece,magetower,3,art/detail/magetower-lv3.svg,Build > Details > illustration > artwork level,640x480
+piece,magetower,5,art/detail/magetower-lv5.svg,Build > Details > illustration > artwork level,640x480
+good,wood,,art/detail/good-wood.svg,Your stores > All goods,640x480
+good,stone,,art/detail/good-stone.svg,Your stores > All goods,640x480
+good,food,,art/detail/good-food.svg,Your stores > All goods,640x480
+good,iron,,art/detail/good-iron.svg,Your stores > All goods,640x480
+good,gold,,art/detail/good-gold.svg,Your stores > All goods,640x480
+good,logs,,art/detail/good-logs.svg,Your stores > All goods,640x480
+good,beams,,art/detail/good-beams.svg,Your stores > All goods,640x480
+good,planks,,art/detail/good-planks.svg,Your stores > All goods,640x480
+good,water,,art/detail/good-water.svg,Your stores > All goods,640x480
+good,blankets,,art/detail/good-blankets.svg,Your stores > All goods,640x480
+good,firewood,,art/detail/good-firewood.svg,Your stores > All goods,640x480
+good,hemp,,art/detail/good-hemp.svg,Your stores > All goods,640x480
+good,tops,,art/detail/good-tops.svg,Your stores > All goods,640x480
+good,cloth,,art/detail/good-cloth.svg,Your stores > All goods,640x480
+good,clothes,,art/detail/good-clothes.svg,Your stores > All goods,640x480
+good,leaf,,art/detail/good-leaf.svg,Your stores > All goods,640x480
+good,flour,,art/detail/good-flour.svg,Your stores > All goods,640x480
+good,grapes,,art/detail/good-grapes.svg,Your stores > All goods,640x480
+good,beer,,art/detail/good-beer.svg,Your stores > All goods,640x480
+good,cider,,art/detail/good-cider.svg,Your stores > All goods,640x480
+good,mead,,art/detail/good-mead.svg,Your stores > All goods,640x480
+good,wine,,art/detail/good-wine.svg,Your stores > All goods,640x480
+good,ore,,art/detail/good-ore.svg,Your stores > All goods,640x480
+good,coal,,art/detail/good-coal.svg,Your stores > All goods,640x480
+good,silver,,art/detail/good-silver.svg,Your stores > All goods,640x480
+good,salt,,art/detail/good-salt.svg,Your stores > All goods,640x480
+good,jewels,,art/detail/good-jewels.svg,Your stores > All goods,640x480
+good,milk,,art/detail/good-milk.svg,Your stores > All goods,640x480
+good,cheese,,art/detail/good-cheese.svg,Your stores > All goods,640x480
+good,smoked,,art/detail/good-smoked.svg,Your stores > All goods,640x480
+good,charcoal,,art/detail/good-charcoal.svg,Your stores > All goods,640x480
+good,tools,,art/detail/good-tools.svg,Your stores > All goods,640x480
+good,arms,,art/detail/good-arms.svg,Your stores > All goods,640x480
+good,shoes,,art/detail/good-shoes.svg,Your stores > All goods,640x480
+good,wool,,art/detail/good-wool.svg,Your stores > All goods,640x480
+good,hides,,art/detail/good-hides.svg,Your stores > All goods,640x480
+good,leather,,art/detail/good-leather.svg,Your stores > All goods,640x480
+good,boots,,art/detail/good-boots.svg,Your stores > All goods,640x480
+good,saddles,,art/detail/good-saddles.svg,Your stores > All goods,640x480
+good,lard,,art/detail/good-lard.svg,Your stores > All goods,640x480
+good,candles,,art/detail/good-candles.svg,Your stores > All goods,640x480
+good,feathers,,art/detail/good-feathers.svg,Your stores > All goods,640x480
+good,arrows,,art/detail/good-arrows.svg,Your stores > All goods,640x480
+good,clay,,art/detail/good-clay.svg,Your stores > All goods,640x480
+good,sand,,art/detail/good-sand.svg,Your stores > All goods,640x480
+good,glass,,art/detail/good-glass.svg,Your stores > All goods,640x480
+good,barrels,,art/detail/good-barrels.svg,Your stores > All goods,640x480
+good,furniture,,art/detail/good-furniture.svg,Your stores > All goods,640x480
+good,pots,,art/detail/good-pots.svg,Your stores > All goods,640x480
+good,brick,,art/detail/good-brick.svg,Your stores > All goods,640x480
+good,rooftile,,art/detail/good-rooftile.svg,Your stores > All goods,640x480
+good,lime,,art/detail/good-lime.svg,Your stores > All goods,640x480
+good,ashlar,,art/detail/good-ashlar.svg,Your stores > All goods,640x480
+good,bluedye,,art/detail/good-bluedye.svg,Your stores > All goods,640x480
+good,reddye,,art/detail/good-reddye.svg,Your stores > All goods,640x480
+good,yellowdye,,art/detail/good-yellowdye.svg,Your stores > All goods,640x480
+good,medicine,,art/detail/good-medicine.svg,Your stores > All goods,640x480
+good,flax,,art/detail/good-flax.svg,Your stores > All goods,640x480
+good,linen,,art/detail/good-linen.svg,Your stores > All goods,640x480
+good,strings,,art/detail/good-strings.svg,Your stores > All goods,640x480
+good,bows,,art/detail/good-bows.svg,Your stores > All goods,640x480
+good,rope,,art/detail/good-rope.svg,Your stores > All goods,640x480
+good,mail,,art/detail/good-mail.svg,Your stores > All goods,640x480
+good,silk,,art/detail/good-silk.svg,Your stores > All goods,640x480
+good,spice,,art/detail/good-spice.svg,Your stores > All goods,640x480
+good,tea,,art/detail/good-tea.svg,Your stores > All goods,640x480
+good,porcelain,,art/detail/good-porcelain.svg,Your stores > All goods,640x480
+good,indigo,,art/detail/good-indigo.svg,Your stores > All goods,640x480
+good,kola,,art/detail/good-kola.svg,Your stores > All goods,640x480
+good,ivory,,art/detail/good-ivory.svg,Your stores > All goods,640x480
+good,books,,art/detail/good-books.svg,Your stores > All goods,640x480
+good,furs,,art/detail/good-furs.svg,Your stores > All goods,640x480
+good,amber,,art/detail/good-amber.svg,Your stores > All goods,640x480
+good,grain,,art/detail/good-grain.svg,Your stores > All goods,640x480
+good,fruit,,art/detail/good-fruit.svg,Your stores > All goods,640x480
+good,honey,,art/detail/good-honey.svg,Your stores > All goods,640x480
+good,meat,,art/detail/good-meat.svg,Your stores > All goods,640x480
+transport,haul_cart,,art/detail/entity-haul_cart.svg,Your stores > Hauling,640x480
+transport,trade_ship,,art/detail/entity-trade_ship.svg,Your stores > Ships,640x480
+unit,lord_joseph,,art/detail/entity-lord_joseph.svg,Army > Unit guide > Lord Joseph,640x480
+unit,hero_sebastian,,art/detail/entity-hero_sebastian.svg,Army > Unit guide > Sebastian,640x480
+unit,hero_sylade,,art/detail/entity-hero_sylade.svg,Army > Unit guide > Sylade,640x480
+unit,hero_prometheus,,art/detail/entity-hero_prometheus.svg,Army > Unit guide > Prometheus,640x480
+unit,hero_captain,,art/detail/entity-hero_captain.svg,Army > Unit guide > The captain,640x480
+unit,unit_swordsman,,art/detail/entity-unit_swordsman.svg,Army > Unit guide > Swordsman,640x480
+unit,unit_spear,,art/detail/entity-unit_spear.svg,Army > Unit guide > Spearman,640x480
+unit,unit_archer,,art/detail/entity-unit_archer.svg,Army > Unit guide > Archer,640x480
+unit,unit_axe,,art/detail/entity-unit_axe.svg,Army > Unit guide > Axeman,640x480
+unit,unit_pike,,art/detail/entity-unit_pike.svg,Army > Unit guide > Pikeman,640x480
+unit,unit_heavy,,art/detail/entity-unit_heavy.svg,Army > Unit guide > Man-at-arms,640x480
+unit,unit_guard,,art/detail/entity-unit_guard.svg,Army > Unit guide > King's guard,640x480
+unit,unit_cross,,art/detail/entity-unit_cross.svg,Army > Unit guide > Crossbowman,640x480
+unit,unit_long,,art/detail/entity-unit_long.svg,Army > Unit guide > Longbowman,640x480
+unit,unit_rider,,art/detail/entity-unit_rider.svg,Army > Unit guide > Rider,640x480
+unit,unit_knight,,art/detail/entity-unit_knight.svg,Army > Unit guide > Knight,640x480
+unit,unit_harch,,art/detail/entity-unit_harch.svg,Army > Unit guide > Horse archer,640x480
+unit,unit_mender,,art/detail/entity-unit_mender.svg,Army > Unit guide > Mender,640x480
+unit,unit_lamp,,art/detail/entity-unit_lamp.svg,Army > Unit guide > Lightbearer,640x480
+unit,unit_raider,,art/detail/entity-unit_raider.svg,Army > Unit guide > Raider,640x480
+unit,unit_hunter,,art/detail/entity-unit_hunter.svg,Army > Unit guide > Raider archer,640x480
+unit,unit_chief,,art/detail/entity-unit_chief.svg,Army > Unit guide > Raider chief,640x480
+reference only,unit_militia,,art/detail/entity-unit_militia.svg,Unit guide > Militia illustration (no trainable unit),640x480
+world,crop_wheat,,art/detail/entity-crop_wheat.svg,Look > field > wheat > illustration (staged world state),640x480
+world,crop_rye,,art/detail/entity-crop_rye.svg,Look > field > rye > illustration (staged world state),640x480
+world,crop_barley,,art/detail/entity-crop_barley.svg,Look > field > barley > illustration (staged world state),640x480
+world,crop_oats,,art/detail/entity-crop_oats.svg,Look > field > oats > illustration (staged world state),640x480
+world,crop_beans,,art/detail/entity-crop_beans.svg,Look > field > beans > illustration (staged world state),640x480
+world,crop_greens,,art/detail/entity-crop_greens.svg,Look > field > greens > illustration (staged world state),640x480
+world,crop_hemp,,art/detail/entity-crop_hemp.svg,Look > field > hemp > illustration (staged world state),640x480
+world,crop_flax,,art/detail/entity-crop_flax.svg,Look > field > flax > illustration (staged world state),640x480
+world,crop_rest,,art/detail/entity-crop_rest.svg,Look > field > rest > illustration (staged world state),640x480
+world,villager_worker,,art/detail/entity-villager_worker.svg,Look > resident > worker > illustration (staged world state),640x480
+world,villager_builder,,art/detail/entity-villager_builder.svg,Look > resident > builder > illustration (staged world state),640x480
+world,villager_farmer,,art/detail/entity-villager_farmer.svg,Look > resident > farmer > illustration (staged world state),640x480
+world,villager_child,,art/detail/entity-villager_child.svg,Look > resident > child > illustration (staged world state),640x480
+world,wood_grove,,art/detail/entity-wood_grove.svg,Look > wood > illustration (staged world state),640x480
+world,construction_site,,art/detail/entity-construction_site.svg,Look > unfinished wall stretch > illustration (staged world state),640x480
+world,raider_camp,,art/detail/entity-raider_camp.svg,Look > raiders’ camp > illustration (staged world state),640x480
+world,trade_caravan,,art/detail/entity-trade_caravan.svg,Towns > incoming tribute > illustration (staged world state),640x480

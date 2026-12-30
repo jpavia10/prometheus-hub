@@ -50,4 +50,40 @@ BIG.library = (B, l) => {
     dome(B, y2 + .030, r1 - .020, .46); B.fine(() => prism(B, 8, [[r1 - .06, y2 + .004], [r1 - .04, y2 + .030]], D)); lightwell(B, y2 + .030 + .46 * .992 + .012, .115, .20, .17, l); onface(B, 8, 1, r1, y1 + .055, () => bay(B, .34, .27, .135, l, R)); });
   /* ---------- the yard: what is done here ---------- */ hide(B, 1.02, .98, -.35); if (l > 1) hide(B, 1.30, .86, -.55); desk(B, .86, 1.24, -.25); lectern(B, -.86, 1.02, .5); B.fine(() => { B.at(-1.16, .018, 1.20, .35, () => { for (const s of [-1, 1]) B.box(s * .12, 0, 0, .020, .062, .058, l > 2 ? D : PK(TIM)); B.box(0, .062, 0, .32, .016, .072, { ...(l > 2 ? D : PK("#8a6442")), bottom: 1 }); }); }); heap(B, -1.08, .096, 1.17, 3, 4); openbook(B, -1.22, .098, 1.22, .5); if (l > 1) bookcart(B, .36, 1.30, .25); B.fine(() => { butt(B, 1.36, .60, .046, .110, 1); }); if (l > 2) { herbs(B, -1.06, .82, .50, .13, 1); herbs(B, 1.36, 1.22, .16, .42, 2); } if (l < 3) tufts(B, [[-1.4, .3], [-1.38, .9], [1.4, .2], [1.40, 1.34], [-.62, 1.36], [-1.36, 1.40], [1.36, -.9], [-1.38, -.8]], l);
   if (l > 3) for (const s of [-1, 1]) { const x = s * 1.05, z = .52; B.mid(() => B.box(x, TY, z, .13, .13, .13, { ...D, skip: "b" })); B.fine(() => { B.box(x, TY + .13, z, .155, .018, .155, { ...D, c: tone(D.c, 1.06), bottom: 1 }); statue(B, x, TY + .148, z, .72, { ...(l > 4 ? ME("#a8783c") : D), n: 8 }, s > 0 ? "book" : "scales"); }); }
+  /* ---------- CF-CIVIC-05 plate-matched close-up architectural craft (LOD 0 only, zero LOD 1/2 cost) ---------- */
+  B.fine(() => {
+    if (l >= 3) {
+      /* carved gilded book-crest plaque flush on the stone porch gable (library-lv3/5 plates) */
+      const pz = Z + A + (l > 4 ? .23 : .22), py = TY + (l > 4 ? .375 : .335);
+      B.box(0, py, pz - .002, .135, .072, .016, { ...D, bottom: 1 });
+      B.box(-.026, py + .016, pz + .007, .044, .042, .009, { ...GILT, bottom: 1 });
+      B.box(.026, py + .016, pz + .007, .044, .042, .009, { ...GILT, bottom: 1 });
+      B.box(0, py + .014, pz + .009, .010, .046, .011, { ...ME("#6e4f28"), bottom: 1 });
+      /* twin terrace fire braziers matching library-lv5 plate (clear of WORK.library) */
+      for (const s of [-1, 1]) {
+        const bx = s * .76, bz = .58;
+        B.box(bx, TY - .002, bz, .11, .075, .11, { ...D, skip: "b" });
+        B.box(bx, TY + .071, bz, .13, .018, .13, { ...D, bottom: 1 });
+        B.lathe(bx, bz, [[.032, TY + .088], [.056, TY + .126], [.060, TY + .138], [.038, TY + .134]], 6, ME("#9c7034"));
+        B.box(bx, TY + .128, bz, .052, .012, .052, { m: M.GLOW, c: "#ff8c38", bottom: 1 });
+        B.flame(bx, TY + .162, bz, .42);
+      }
+      if (l < 5) {
+        /* compact sundial / globe pedestal on SE terrace corner (library-lv3 plate) */
+        const gx = 1.06, gz = .18;
+        B.box(gx, TY - .002, gz, .095, .095, .095, { ...D, skip: "b" });
+        B.box(gx, TY + .091, gz, .112, .016, .112, { ...D, bottom: 1 });
+        B.ring(gx, TY + .156, gz, .048, .006, 10, { ...GILT, up: 1 });
+        B.bar([gx, TY + .105, gz], [gx, TY + .204, gz], .006, GILT);
+      }
+    } else {
+      /* timber book-crate beside front porch steps (library-lv1 plate) */
+      B.at(.36, TY - .002, .56, -.22, () => {
+        B.box(0, 0, 0, .14, .062, .10, { ...PK("#7a5636"), bottom: 1 });
+        B.box(-.032, .060, 0, .036, .042, .072, { m: M.CLOTH, c: "#7a2f2a", bottom: 1 });
+        B.box(.006, .060, 0, .032, .048, .072, { m: M.CLOTH, c: "#2f5d3a", bottom: 1 });
+        B.box(.038, .060, 0, .028, .038, .072, { m: M.CLOTH, c: "#3a4a6a", bottom: 1 });
+      });
+    }
+  });
   (B.crown3 = B.crown3 || []).push([-1.26, 0, .50, .92, "birch"]); };

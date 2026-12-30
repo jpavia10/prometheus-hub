@@ -35,8 +35,10 @@ export class Hearths {
   /* what is burnt in a minute, this cold */ burns(c = this.chill()) { const K = this.R.comforts; return this.tables() * BURN * c * (K && K.panes ? 1 - .3 * K.panes() : 1); } /* glass keeps the wind out */
   /* so many minutes go by. Awake, the wood comes in with the oxen; away, it comes in and burns at the same half pace as the rest of the town */
   pass(m, c = this.chill(), pace = 1, come = 0) {
-    const R = this.R, p = R.res, room = Math.max(p.firewood || 0, R.cap && R.cap.firewood || 0), need = this.burns(c) * m * pace, had = (p.firewood || 0) + this.gather() * m * pace, took = clamp(need + room - had, 0, come * m * pace), have = had + took; if (have >= 1) this.known = true;
-    const got = Math.min(have, need), k = need > 0 ? got / need : 1; p.firewood = Math.min(room, have - got); this.warm += (k - this.warm) * Math.min(1, m / 3); return took;
+    const R = this.R, p = R.res, room = Math.max(p.firewood || 0, R.cap && R.cap.firewood || 0), need = this.burns(c) * m * pace;
+    const fromHome = R.homes ? R.homes.consume("firewood", need) : { taken: 0, remain: need };
+    const rem = fromHome.remain, had = (p.firewood || 0) + this.gather() * m * pace, took = clamp(rem + room - had, 0, come * m * pace), have = had + took; if (have >= 1 || fromHome.taken >= 1) this.known = true;
+    const gotTown = Math.min(have, rem), got = fromHome.taken + gotTown, k = need > 0 ? got / need : 1; p.firewood = Math.min(room, have - gotTown); this.warm += (k - this.warm) * Math.min(1, m / 3); return took;
   }
   second() { const R = this.R, now = Date.now(); this.at = this.at || now; const m = clamp((now - this.at) / 6e4, 0, 2); this.at = now; if (R.free) { this.warm = 1; return; } const was = this.key(); this.pass(m); if (this.key() !== was) R.census(); }
   away(mins, now = Date.now()) { this.at = Date.now(); if (this.R.free) return; const come = this.income(); let took = 0; for (let left = mins; left > 0; left -= 10) { const m = Math.min(10, left); took += this.pass(m, this.chill(now - left * 6e4), .5, come); }

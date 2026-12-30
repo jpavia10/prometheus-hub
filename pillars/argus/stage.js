@@ -1,5 +1,5 @@
 /* Argus signature: an orbit of explicitly local, allowed photographs.
-   External protected applications remain link-only. */
+   Titan coin photos allowed by Joseph override; Midas remains link-only/protected. */
 (function () {
   let pics=[],local=null,partial=false,status="opening",epoch=0,ended=false,corePromise;
   const ready=()=>pics.filter(p=>p.im.complete&&p.im.naturalWidth);

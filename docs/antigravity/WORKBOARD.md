@@ -1,6 +1,12 @@
 <!-- doc-status: historical; normative: no (superseded 12 Dec 2026 by docs/strategy/DESIGN-FIRST.md and docs/agents/queues.json; kept as a record) -->
 # Prometheus Hub — Antigravity Workboard (Argon + Hydrogen)
 
+> 28 Dec 2026 · Historical cross-reference for [Fort 148](../agents/prompts/fort148-quarry.md), PR #271. The Fort 147 timber release and new stone yard have separate delivery checks.
+
+> 27 Dec 2026 · Historical cross-reference for [Fort 146](../agents/prompts/fort146-handoff.md), PR #269. Sebastian owns the release check after the Fort 145 production baseline.
+
+> 27 Dec 2026 · Historical cross-reference to [Fort construction and warehouse verification](../agents/prompts/fort-next.md), PR #267. Review evidence is in the PR.
+
 > 21 Dec 2026 · [Atlas flight checks](../../tools/review/atlas_flights.py) exercise both directions, the final camera and browser Back. See the [browser report](../../tools/review/painted/README.md) for scope and limitations.
 
 > 21 Dec 2026 · [Room entry regression checks](../../tools/review/interior_handoff.py) accompany the painted atlas. This board remains historical.
@@ -51,3 +57,18 @@ Open for integration and independent art review. See docs/architecture/V41-LIVIN
 ### 20 December 2026 · Branch cross-reference
 
 [Astra IV pilot evidence](../../tools/review/painted/README.md) belongs to draft #137. This historical board assigns no new work.
+
+## 2026-12-29 · Astra warehouse review
+The [branch handoff](../agents/handoffs/astra-warehouse.md) covers bay inspection and freight accounting after #298. Muse owns release verification.
+
+## 2026-12-29 · Dispatch cross-reference
+
+[Site reports and a regression test for cart starvation](../agents/handoffs/astra-dispatch.md). Integration stays with Muse.
+
+## 2026-12-29 · Connected quarry cross-reference
+
+[Connected works and evidence](../agents/handoffs/astra-quarries.md) after #300. See [session handoff guidance](../agents/prompts/fort-next.md) for direct owner feedback and separate playtest reports.
+
+## 2026-12-29 · Cart returns and woodcutters
+
+[Warehouse, reload and blocked-yard checks](../agents/handoffs/astra-cart-returns.md). Muse integrates after #300 and #301.

@@ -1,0 +1,14 @@
+{
+  "package": "cf-arch-01",
+  "shots": [
+    "artifacts/screenshots/fort-residential/cf-arch-01/roundhouse-lineup-gameplay.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-01/roundhouse-lv1-closeup.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-01/roundhouse-lv3-closeup.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-01/roundhouse-lv5-closeup.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-01/roundhouse-lineup-mid.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-01/roundhouse-lv5-rotations.webp",
+    "artifacts/screenshots/fort-residential/cf-arch-01/roundhouse-placement-preview.webp"
+  ],
+  "errors": [],
+  "note": "Headless Chromium WebGL (1440x900, SwiftShader). Daylight renders (2 pm). Night clock override and active build-site mid-animation remain for Muse follow-up validation."
+}

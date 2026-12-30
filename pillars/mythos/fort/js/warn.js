@@ -6,6 +6,12 @@
      - raiders out of sight: a mark that keeps clear of all of it (markAt)
    The first half knows nothing of the page and is for the tests. */
 import { TYPES } from "./pieces.js"; import { toward } from "./lair.js"; import { say, Cap, many } from "./foreman.js"; import { FIVE, holds } from "./account.js";
+export function raidOutcome(e) {
+  const got = list(e.took || {}), ran = Math.max(0,e.ran ?? e.n-e.down), lost = e.lost?.length || 0;
+  const theft = got ? (ran ? ", and "+say(ran)+" got away with "+got : ". Supplies lost · "+got) : ". No supplies were lost";
+  const loss = lost ? " You lost "+say(lost)+(lost===1?" defender.":" defenders.") : "";
+  return (e.won ? "You beat the raid. " : "The raid is over. ")+Cap(say(e.down))+" of "+say(e.n)+" fell"+theft+"."+loss;
+}
 const hyp = Math.hypot, clamp = (v, a, b) => v < a ? a : v > b ? b : v, big = (n) => Math.round(n).toLocaleString("en-US");
 /* so many seconds away, in words that don't change with every second */
 export const off = (s) => (s < 25 ? "almost here" : s < 50 ? "less than a minute off" : s < 90 ? "about a minute off" : `about ${say(Math.round(s / 60))} minutes off`);
@@ -48,11 +54,11 @@ export class Watch {
   /* what the realm says as it happens. Returns true when the strip tells it, so that nobody says it a second time */
   hear(e, now) {
     if (e.type === "scouts") { this.by = e.by || ""; return true; } if (e.type === "raid") { this.tale = e.word ? { t: e.word, until: now + 9000 } : null; return true; } if (["robbed", "forced", "fire", "hungry"].includes(e.type)) return true;
-    if (e.type === "over") { const got = list(e.took || {}), ran = e.n - e.down; this.ends({ k: "raid", tone: e.won ? "good" : "warn", icon: e.won ? "done" : "raid", text: `${e.won ? "You beat the raid." : "The raid is over."} ${Cap(say(e.down))} of ${say(e.n)} fell${got ? `, and ${ran > 1 ? `${say(ran)} got away` : "one got away"} with ${got}` : ", and you lost nothing"}.` }); return true; }
+    if (e.type === "over") { this.ends({ k: "raid", tone: e.won ? "good" : "warn", icon: e.won ? "done" : "raid", act: ["Report", "report"], text: raidOutcome(e) }); return true; }
     if (e.type === "fireout") { this.ends({ k: "fire", tone: "good", icon: "done", text: `The fire at the ${(TYPES[e.b.type] ? TYPES[e.b.type].label : e.b.type).toLowerCase()} is out. It will be mended in ${e.mins < 2 ? "a minute" : `${say(e.mins)} minutes`}.` }); return true; } return false;
   }
   /* how it ended: it shows for ten seconds, once nothing graver is in the way */
-  ends(o) { this.done = this.done.filter((d) => d.k !== o.k); this.done.push({ ...o, id: "end:" + o.k, at: "end", rank: 45, stage: 0, act: null, end: 1, left: 10000 }); }
+  ends(o) { this.done = this.done.filter((d) => d.k !== o.k); this.done.push({ ...o, id: "end:" + o.k, at: "end", rank: 45, stage: 0, act: o.act || null, end: 1, left: 10000 }); }
   /* everything there is, the gravest first, without what he has put away. Something he has put away comes back only when it has become worse */
   list(R, now) {
     const L = [raidOf(R, this.by), fireOf(R), foodOf(R, this.was.food), coldOf(R, this.was.cold)].filter(Boolean); this.was = Object.fromEntries(L.map((w) => [w.k, true])); if (!L.some((w) => w.k === "raid")) this.tale = null; if (this.tale) { const w = L.find((w) => w.k === "raid"); if (now > this.tale.until || w.at !== "come") this.tale = null; else w.text = this.tale.t; }
@@ -85,7 +91,27 @@ export class Queue {
 /* ---------- where things lie ---------- boxes: { left, top, right, bottom }, as the page measures them */
 const hits = (b, x0, y0, x1, y1) => x1 > b.left && x0 < b.right && y1 > b.top && y0 < b.bottom;
 /* a line of w by h: over whatever is open at the bottom, and where there is no room left over that, along the very top. low: what is open at the bottom; high: what hangs at the top. Returns { at, up } */
-export function roost(w, h, W, H, low = [], high = []) { const x0 = (W - w) / 2, x1 = (W + w) / 2, over = (b) => b.right > x0 && b.left < x1, floor = Math.min(H - 14, ...low.filter(over).map((b) => b.top)), roof = Math.max(0, ...high.filter(over).map((b) => b.bottom)); return floor - 10 - h >= roof + 6 ? { at: "above", up: Math.round(H - floor + 10) } : { at: "top", up: 0 }; }
+export function roost(w,h,W,H,low=[],high=[],placing=false){
+  const safeTop=10, safeBot=14;
+  const x0=Math.max(0,(W-w)/2), x1=Math.min(W,(W+w)/2);
+  const horiz=b=>b && Number.isFinite(b.left) && Number.isFinite(b.right) && (b.right-b.left)>1 && b.right>x0 && b.left<x1;
+  const lowTops=low.filter(b=>horiz(b) && Number.isFinite(b.top) && (b.bottom===undefined || (b.bottom-b.top)>1 && b.bottom>0)).map(b=>b.top).filter(t=>t>safeTop && t<=H);
+  const highBots=high.filter(b=>horiz(b) && Number.isFinite(b.bottom) && (b.top===undefined || (b.bottom-b.top)>1 && b.top<H)).map(b=>b.bottom).filter(bt=>bt>=0 && bt<H-safeBot);
+  const floor=Math.min(H-safeBot, ...lowTops);
+  const roof=Math.max(safeTop, ...highBots);
+  const maxUp=Math.max(safeBot, Math.round(H-safeTop-h));
+  const clampUp=u=>clamp(Math.round(u), safeBot, maxUp);
+  if(floor-10-h<roof+6) return {at:"top",up:0};
+  // On phones a tall tray puts news directly on the tile at the
+  // centre of the map. Keep the message and its dismiss link reachable.
+  if(placing && floor-10-h<H/2+46 && floor-10>H/2-46){
+    if(roof+8+h>H/2-46 || roof+8+h>H-safeBot) return {at:"top",up:0};
+    return {at:"above",up:clampUp(H-roof-8-h)};
+  }
+  const up=clampUp(H-floor+10);
+  if(H-up-h<safeTop) return {at:"top",up:0};
+  return {at:"above",up};
+}
 /* the mark for raiders he can't see. p: where they are on the screen, or off it; r: half its size. It goes from the open middle towards them until something is in its way, and turns towards them: [x, y, angle] */
 export function markAt(p, W, H, boxes = [], r = 31) {
   const free = (x, y) => !boxes.some((b) => hits(b, x - r, y - r, x + r, y + r)), mid = boxes.filter((b) => b.right > W / 2 - r && b.left < W / 2 + r), y0 = Math.max(r, ...mid.filter((b) => (b.top + b.bottom) / 2 < H / 2 && b.top < H * .4).map((b) => b.bottom)), y1 = Math.min(H - r, ...mid.filter((b) => (b.top + b.bottom) / 2 >= H / 2).map((b) => b.top)), cx = W / 2, cy = y1 > y0 ? (y0 + y1) / 2 : H / 2, dx = p[0] - cx, dy = p[1] - cy, d = hyp(dx, dy) || 1;
@@ -100,14 +126,70 @@ const ICONS = { raid: "M12 3l7 2.500v5.500c0 5-3 8-7 10-4-2-7-5-7-10V5.500zM9 9l
 const over = () => { const L = document.querySelectorAll("dialog[open]"); return L[L.length - 1] || null; };
 export class Voice {
   /* o: { $, el, boxes: () => [[selector, box]], test } */
-  constructor(o) { Object.assign(this, o); this.Q = new Queue(); this.about = ""; this.mute = false; this.touched = -1e9; for (const t of ["pointerdown", "pointerup", "keydown"]) addEventListener(t, () => { this.touched = performance.now(); }, true); }
+  constructor(o) { Object.assign(this, o); this.Q = new Queue(); this.about = ""; this.mute = false; this.touched = -1e9; this.log = []; this._seq = 0; for (const t of ["pointerdown", "pointerup", "keydown"]) addEventListener(t, () => { this.touched = performance.now(); }, true); if (typeof addEventListener === "function") { addEventListener("resize", () => this.perch()); if (typeof visualViewport !== "undefined" && visualViewport) visualViewport.addEventListener("resize", () => this.perch()); } }
   /* a line from anywhere in the game. What he has just asked for is answered at once; what happens by itself waits its turn, the greater before the smaller. How long somebody wanted it to be there says how great it is */
-  say(t, ms = 3200, label, fn) { if (this.mute || !t) return; const now = performance.now(), mine = this.test || !this.about && now - this.touched < 1200, m = { t, ms, label, fn, rank: mine ? 3 : ms >= 8000 ? 2 : ms >= 4000 ? 1 : 0 }; if (this.Q.add(m, now)) this.tick(); }
+  say(t, ms = 5500, label, fn, keep) { if (this.mute || !t) return; const now = performance.now(), hasAct = typeof fn === "function" && !!label, mine = !!keep || this.test || !this.about && now - this.touched < 1200, showMs = this.test ? ms : Math.max(ms, 5000), effMs = !this.test && hasAct ? Math.max(showMs, 8000) : showMs, id = ++this._seq, entry = { id, at: Date.now(), text: String(t), label: label || "", category: this.about || "general", hasAction: hasAct, fn: hasAct ? fn : null, acted: false, dismissed: false, reachable: false }; this.log.push(entry); if (this.log.length > 60) this.log.shift(); const m = { id, entry, t, ms: effMs, label, fn, keep: !!keep, rank: mine ? 3 : hasAct || ms >= 8000 ? 2 : ms >= 4000 ? 1 : 0 }; if (this.Q.add(m, now)) this.tick(); }
+  history(limit = 30) { return this.log.slice(-limit).reverse().map(({ fn, ...rest }) => rest); }
+  pendingActions() { return this.log.filter((e) => e.hasAction && !e.acted).slice(-10).reverse(); }
+  triggerEvent(id) { const e = this.log.find((q) => q.id === id); if (!e || !e.fn) return false; e.acted = true; e.fn(); return true; }
   /* while f runs, whatever is said is news about this */ tell(k, f, mute = false) { const was = [this.about, this.mute]; this.about = k; this.mute = mute; try { return f(); } finally { [this.about, this.mute] = was; } }
-  tick() { const e = this.$("#toast"), Q = this.Q, now = performance.now(); if (Q.on && Q.on === this.up && !e.classList.contains("on")) Q.on = null; /* somebody took it off the screen */ const at = Q.next(now); clearTimeout(this.T); if (Q.on !== this.up) { this.up = Q.on; if (!Q.on) e.classList.remove("on"); else { const m = Q.on; e.replaceChildren(m.t, ...(m.label ? [this.el("button", { type: "button", onclick: () => { e.classList.remove("on"); this.tick(); m.fn(); } }, m.label)] : [])); e.classList.add("on"); this.perch(); } } if (at) this.T = setTimeout(() => this.tick(), Math.max(60, at - now)); }
+  tick() { const e = this.$("#toast"), Q = this.Q, now = performance.now(); if (Q.on && Q.on === this.up && !e.classList.contains("on")) Q.on = null; /* somebody took it off the screen */ const at = Q.next(now); clearTimeout(this.T); if (Q.on !== this.up) { this.up = Q.on; if (!Q.on) { e.classList.remove("on", "keep"); } else { const m = Q.on; const dismiss = () => { if (m.entry && !m.entry.acted) m.entry.dismissed = true; e.classList.remove("on", "keep"); this.tick(); }; e.onclick = (ev) => { if (!ev.target || !ev.target.closest || !ev.target.closest("button")) dismiss(); }; e.replaceChildren(this.el("span", { class: "msg" }, m.t), ...(m.label ? [this.el("button", { type: "button", class: "go", onclick: (ev) => { ev.stopPropagation(); if (m.entry) m.entry.acted = true; dismiss(); m.fn(); } }, m.label), this.el("button", { type: "button", class: "x", "aria-label": "Dismiss", onclick: (ev) => { ev.stopPropagation(); dismiss(); } }, "×")] : [])); e.classList.toggle("keep", !!m.keep); e.classList.add("on"); this.perch(); } } if (at) this.T = setTimeout(() => this.tick(), Math.max(60, at - now)); }
   hush() { this.Q.hush(this.test ? 1e15 : performance.now()); this.tick(); requestAnimationFrame(() => this.perch()); }
   /* it finds its place anew whenever something opens or closes under it */
-  perch() { const e = this.$("#toast"), d = over(), home = d || document.body; if (e.parentNode !== home) { d ? d.append(e) : this.$("#card").after(e); } if (!e.classList.contains("on")) return; if (d) { e.dataset.at = "page"; return; } const r = e.getBoundingClientRect(); if (!r.width) { e.dataset.at = ""; return; } const B = this.boxes(), q = roost(r.width, r.height, innerWidth, innerHeight, B.filter(([k]) => ["#card", "#tray", "#dock", "#army"].includes(k)).map((b) => b[1]), B.filter(([k]) => ["#warn", "#stores"].includes(k)).map((b) => b[1])); if (e.dataset.at !== q.at) e.dataset.at = q.at; const up = q.at === "above" ? q.up + "px" : ""; if (e.style.getPropertyValue("--up") !== up) e.style.setProperty("--up", up); }
+  perch() {
+    const e = this.$("#toast"); if (!e) return;
+    const d = over(), home = d || document.body;
+    if (e.parentNode !== home || (!d && e.nextElementSibling)) home.append(e);
+    if (!e.classList.contains("on")) return;
+    if (d) { e.dataset.at = "page"; this._markReachable(e); return; }
+    const r = e.getBoundingClientRect();
+    if (!r.width) { e.dataset.at = ""; if (typeof requestAnimationFrame === "function" && !this._raf) { this._raf = true; requestAnimationFrame(() => { this._raf = false; this.perch(); }); } return; }
+    const B = this.boxes(true);
+    const low = B.filter(([k]) => ["#card", "#tray", "#dock", "#army", "#side"].includes(k)).map((b) => b[1]);
+    const high = B.filter(([k]) => ["#warn", "#stores", "#store-pop", "#pills", "#goal", "#works", "#alarm", "#storm", "#top", "#saved"].includes(k)).map((b) => b[1]);
+    const q = roost(r.width, r.height, innerWidth, innerHeight, low, high, document.body.dataset.mode === "build");
+    if (e.dataset.at !== q.at) e.dataset.at = q.at;
+    const up = q.at === "above" ? q.up + "px" : "";
+    if (e.style.getPropertyValue("--up") !== up) e.style.setProperty("--up", up);
+    const after = e.getBoundingClientRect();
+    if (after.height > 0 && (after.bottom > innerHeight - 4 || after.top < 4)) {
+      e.dataset.at = "top";
+      e.style.setProperty("--up", "");
+    }
+    this._markReachable(e);
+  }
+  _markReachable(e) {
+    if (!this.up || !this.up.entry || !this.up.entry.hasAction) return;
+    if (this.isActionReachable()) this.up.entry.reachable = true;
+  }
+  isActionReachable(kind = "") {
+    if (typeof document === "undefined") return true;
+    const card = this.$("#card");
+    if (kind === "court" && card && !card.hidden && card.querySelector && card.querySelector(".judge")) return "open";
+    const dlg = over();
+    if (kind === "traders" && dlg && dlg.dataset && dlg.dataset.k === "bazaar") return "open";
+    const e = this.$("#toast");
+    if (!e || !e.classList.contains("on")) return false;
+    if (kind && this.up) {
+      const cat = (this.up.entry && this.up.entry.category) || "";
+      const lbl = this.up.label || "";
+      if (kind === "court" && cat !== "court" && !/^Hear (them|him|her)$/i.test(lbl)) return false;
+      if (kind === "traders" && cat !== "tell" && !/^Meet them$/i.test(lbl)) return false;
+    }
+    const btn = e.querySelector && e.querySelector("button.go");
+    if (!btn) return false;
+    const r = btn.getBoundingClientRect();
+    const W = typeof innerWidth === "number" ? innerWidth : 9999;
+    const H = typeof innerHeight === "number" ? innerHeight : 9999;
+    if (!(r.width >= 20 && r.height >= 20 && r.left >= 0 && r.top >= 0 && r.right <= W && r.bottom <= H)) return false;
+    if (typeof document.elementFromPoint === "function") {
+      const cx = Math.min(W - 1, Math.max(0, r.left + r.width / 2));
+      const cy = Math.min(H - 1, Math.max(0, r.top + r.height / 2));
+      const hit = document.elementFromPoint(cx, cy);
+      if (hit && hit !== btn && hit !== e && !e.contains(hit)) return false;
+    }
+    return true;
+  }
 }
 export class Strip {
   /* o: { C, $, el, voice, goTo, does: { name: (w) => … }, leave: () => out of the street, test } */

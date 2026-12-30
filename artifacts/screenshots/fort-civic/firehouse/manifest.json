@@ -1,0 +1,12 @@
+{
+  "building": "firehouse",
+  "shots": [
+    "artifacts/screenshots/fort-civic/firehouse/firehouse-lineup.webp",
+    "artifacts/screenshots/fort-civic/firehouse/firehouse-lv1.webp",
+    "artifacts/screenshots/fort-civic/firehouse/firehouse-lv3.webp",
+    "artifacts/screenshots/fort-civic/firehouse/firehouse-lv5.webp",
+    "artifacts/screenshots/fort-civic/firehouse/firehouse-construction.webp",
+    "artifacts/screenshots/fort-civic/firehouse/firehouse-night.webp"
+  ],
+  "errors": []
+}

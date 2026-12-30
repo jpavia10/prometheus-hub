@@ -1,0 +1,8003 @@
+{
+ "generated": "2026-12-28",
+ "fortVersion": "fort148",
+ "mergeCommit": "78e1d9517bbde726aef1caad125491d8e5277353",
+ "note": "Neon plates are inspection illustrations (SVG wrappers embedding WebP), not textures/geometry/animation. Gemini atlases under art/ are packed sheets (fort129).",
+ "counts": {
+  "types": 138,
+  "neonPlatesTotal": 512,
+  "buildingLevelPlates": 393,
+  "goods": 77,
+  "clickableEntities": 42,
+  "manifestCounts": {
+   "buildings": 112,
+   "surfaces": 14,
+   "flora": 5,
+   "other": 7,
+   "withInterior": 51,
+   "withoutInterior": 61,
+   "clickableEntities": 21
+  }
+ },
+ "astraGaps": {
+  "buildingsWithoutExplicitFootprint": [
+   "stairs",
+   "archer",
+   "watchfire",
+   "ballista",
+   "catapult",
+   "house",
+   "cottage",
+   "townhouse",
+   "roundhouse",
+   "well",
+   "hunter",
+   "beehive",
+   "haystack",
+   "dock",
+   "bakery",
+   "arch",
+   "torch",
+   "lantern",
+   "statue",
+   "banner",
+   "boulder",
+   "reeds",
+   "stall",
+   "cart",
+   "campfire",
+   "tent",
+   "brazier",
+   "flowers",
+   "planter",
+   "rosearch",
+   "bench",
+   "sundial",
+   "signpost",
+   "barrels",
+   "crates",
+   "woodpile",
+   "weapons",
+   "target",
+   "scarecrow",
+   "cascade"
+  ],
+  "buildingsWithoutModelEntry": [
+   "stairs"
+  ],
+  "buildingsWithoutInteriorLayout": [
+   "stairs",
+   "archer",
+   "watchfire",
+   "ballista",
+   "catapult",
+   "roundhouse",
+   "lumber",
+   "mine",
+   "well",
+   "greenhouse",
+   "sawmill",
+   "curing",
+   "dairy",
+   "smokehouse",
+   "saltworks",
+   "beehive",
+   "haystack",
+   "dock",
+   "market",
+   "kiln",
+   "glassworks",
+   "limekiln",
+   "masonry",
+   "dyehouse",
+   "sty",
+   "coop",
+   "ropewalk",
+   "charcoal",
+   "graveyard",
+   "arch",
+   "torch",
+   "lantern",
+   "fountain",
+   "statue",
+   "banner",
+   "boulder",
+   "reeds",
+   "stall",
+   "cart",
+   "campfire",
+   "tent",
+   "brazier",
+   "flowers",
+   "planter",
+   "rosearch",
+   "pergola",
+   "rosegarden",
+   "rider",
+   "bench",
+   "sundial",
+   "signpost",
+   "barrels",
+   "crates",
+   "woodpile",
+   "weapons",
+   "target",
+   "scarecrow",
+   "shrine",
+   "eldertree",
+   "orrery",
+   "cascade"
+  ]
+ },
+ "reusableComponents": {
+  "timber": "millhouse.js/milldrive.js/milliron.js batch-driven machinery; woodyard.js/woodlanding inventory stock; woodwatch.js Watch work camera",
+  "quarry": "quarrykit.js + stonework.js gantry/crane, shared stone pickup accounting, pause/resume conservation",
+  "inspection": "detailpanel.js + inspect.js non-mutating routes; inspectHeap ground-stack pattern",
+  "construction": "sites.js/site.js staged parts, hoists, freight staging (warehouse-specific choreography still missing)",
+  "definitions": "pieces.js TYPES/FOOT canonical; realm.js costs/production; goods.js/bills.js wares and itemized bills",
+  "geometry": "models.js MODELS (B,l) + big.js/decor.js + per-building modules on build.js kit; inside.js roof-lift interiors"
+ },
+ "buildings": [
+  {
+   "id": "wall",
+   "label": "Wall",
+   "group": "defense",
+   "category": "other",
+   "purpose": "Joins on every side, slants too. Tap it later to raise it.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 4,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "neonPlates": [
+    "art/detail/wall-lv1.svg",
+    "art/detail/wall-lv2.svg",
+    "art/detail/wall-lv3.svg",
+    "art/detail/wall-lv4.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": true
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/apothecary.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bandits.js",
+    "pillars/mythos/fort/js/belltower.js",
+    "pillars/mythos/fort/js/build.js",
+    "pillars/mythos/fort/js/butts.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "gate",
+   "label": "Gate",
+   "group": "defense",
+   "category": "other",
+   "purpose": "Always open. The road runs through.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/gate-lv1.svg",
+    "art/detail/gate-lv3.svg",
+    "art/detail/gate-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": true
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bandits.js",
+    "pillars/mythos/fort/js/belltower.js",
+    "pillars/mythos/fort/js/dairy.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/estate.js",
+    "pillars/mythos/fort/js/fellers.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "tower",
+   "label": "Tower",
+   "group": "defense",
+   "category": "other",
+   "purpose": "Stands in the wall. Archers on it shoot farther.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/tower-lv1.svg",
+    "art/detail/tower-lv3.svg",
+    "art/detail/tower-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": true
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bandits.js",
+    "pillars/mythos/fort/js/belltower.js",
+    "pillars/mythos/fort/js/butts.js",
+    "pillars/mythos/fort/js/envoyfolk.js",
+    "pillars/mythos/fort/js/envoys.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "stairs",
+   "label": "Stairs",
+   "group": "defense",
+   "category": "building",
+   "purpose": "Up to the wall beside it. On top of a wall, up to a higher one.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/stairs-lv1.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/belltower.js",
+    "pillars/mythos/fort/js/build.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pharos.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "palisade",
+   "label": "Palisade",
+   "group": "defense",
+   "category": "other",
+   "purpose": "Sharpened logs in a row. It joins itself.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/palisade-lv1.svg",
+    "art/detail/palisade-lv3.svg",
+    "art/detail/palisade-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": true
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "keep",
+   "label": "Keep",
+   "group": "defense",
+   "category": "building",
+   "purpose": "The last strong house. It stores everything, and 20 people live there.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/keep-lv1.svg",
+    "art/detail/keep-lv2.svg",
+    "art/detail/keep-lv3.svg",
+    "art/detail/keep-lv4.svg",
+    "art/detail/keep-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": true,
+    "beds": true,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bandits.js",
+    "pillars/mythos/fort/js/belltower.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/book.js",
+    "pillars/mythos/fort/js/butts.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "barracks",
+   "label": "Barracks",
+   "group": "defense",
+   "category": "building",
+   "purpose": "Trains swordsmen and spearmen. Ten people sleep there.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/barracks-lv1.svg",
+    "art/detail/barracks-lv2.svg",
+    "art/detail/barracks-lv3.svg",
+    "art/detail/barracks-lv4.svg",
+    "art/detail/barracks-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": true,
+    "homeStorage": false,
+    "trains": true,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/main.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "range",
+   "label": "Archery Range",
+   "group": "defense",
+   "category": "building",
+   "purpose": "Trains archers.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/range-lv1.svg",
+    "art/detail/range-lv2.svg",
+    "art/detail/range-lv3.svg",
+    "art/detail/range-lv4.svg",
+    "art/detail/range-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": true,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/butts.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/inside.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "archer",
+   "label": "Archer Post",
+   "group": "defense",
+   "category": "building",
+   "purpose": "Shoots at raiders by itself.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/archer-lv1.svg",
+    "art/detail/archer-lv3.svg",
+    "art/detail/archer-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js",
+    "pillars/mythos/fort/js/trades.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "watchfire",
+   "label": "Watchfire",
+   "group": "streets",
+   "category": "building",
+   "purpose": "An iron basket that burns all night.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/watchfire-lv1.svg",
+    "art/detail/watchfire-lv3.svg",
+    "art/detail/watchfire-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "ballista",
+   "label": "Ballista",
+   "group": "defense",
+   "category": "building",
+   "purpose": "Shoots heavy bolts at raiders by itself, hard and far.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/ballista-lv1.svg",
+    "art/detail/ballista-lv3.svg",
+    "art/detail/ballista-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "catapult",
+   "label": "Catapult",
+   "group": "defense",
+   "category": "building",
+   "purpose": "Throws stones at raiders by itself, the farthest of all.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/catapult-lv1.svg",
+    "art/detail/catapult-lv3.svg",
+    "art/detail/catapult-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "moat",
+   "label": "Moat",
+   "group": "defense",
+   "category": "surface",
+   "purpose": "Water that raiders can't cross.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/moat-lv1.svg",
+    "art/detail/moat-lv3.svg",
+    "art/detail/moat-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js",
+    "pillars/mythos/fort/js/scene.js",
+    "pillars/mythos/fort/js/sites.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "bridge",
+   "label": "Bridge",
+   "group": "streets",
+   "category": "surface",
+   "purpose": "Lay it across water.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 2,
+   "levelsWithPlates": [
+    1,
+    4
+   ],
+   "neonPlates": [
+    "art/detail/bridge-lv1.svg",
+    "art/detail/bridge-lv4.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/heroes.js",
+    "pillars/mythos/fort/js/homes.js",
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "house",
+   "label": "House",
+   "group": "homes",
+   "category": "building",
+   "purpose": "Three people live in it. Make it bigger, and more of them do.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/house-lv1.svg",
+    "art/detail/house-lv2.svg",
+    "art/detail/house-lv3.svg",
+    "art/detail/house-lv4.svg",
+    "art/detail/house-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": true,
+    "homeStorage": true,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/apothecary.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/arts.js",
+    "pillars/mythos/fort/js/bathhouse.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/book.js"
+   ],
+   "gaps": [
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "cottage",
+   "label": "Cottage",
+   "group": "homes",
+   "category": "building",
+   "purpose": "Two people live in it. The cheapest of the houses.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/cottage-lv1.svg",
+    "art/detail/cottage-lv2.svg",
+    "art/detail/cottage-lv3.svg",
+    "art/detail/cottage-lv4.svg",
+    "art/detail/cottage-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": true,
+    "homeStorage": true,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/homes.js"
+   ],
+   "gaps": [
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "townhouse",
+   "label": "Townhouse",
+   "group": "homes",
+   "category": "building",
+   "purpose": "Five people on one tile. A row of them makes a street.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/townhouse-lv1.svg",
+    "art/detail/townhouse-lv2.svg",
+    "art/detail/townhouse-lv3.svg",
+    "art/detail/townhouse-lv4.svg",
+    "art/detail/townhouse-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": true,
+    "homeStorage": true,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/homes.js"
+   ],
+   "gaps": [
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "roundhouse",
+   "label": "Roundhouse",
+   "group": "homes",
+   "category": "building",
+   "purpose": "Three people live in it. Built of wood alone.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/roundhouse-lv1.svg",
+    "art/detail/roundhouse-lv3.svg",
+    "art/detail/roundhouse-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": true,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/inside.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "manor",
+   "label": "Manor",
+   "group": "homes",
+   "category": "building",
+   "purpose": "A great house. Twelve people live in it.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/manor-lv1.svg",
+    "art/detail/manor-lv2.svg",
+    "art/detail/manor-lv3.svg",
+    "art/detail/manor-lv4.svg",
+    "art/detail/manor-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": true,
+    "homeStorage": true,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/book.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/inside.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "inn",
+   "label": "Inn",
+   "group": "pleasure",
+   "category": "building",
+   "purpose": "Travelers sleep here and pay for it, and four of your people live there.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/inn-lv1.svg",
+    "art/detail/inn-lv3.svg",
+    "art/detail/inn-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": true,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/arts.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/chainmap.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/delve.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "farm",
+   "label": "Farm Field",
+   "group": "farm",
+   "category": "surface",
+   "purpose": "Food. Once it is sown, tap it to choose what grows there.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/farm-lv1.svg",
+    "art/detail/farm-lv3.svg",
+    "art/detail/farm-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bandits.js",
+    "pillars/mythos/fort/js/chainmap.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/farmhands.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/hearing.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "orchard",
+   "label": "Orchard",
+   "group": "farm",
+   "category": "surface",
+   "purpose": "Apples, to eat and for cider.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/orchard-lv1.svg",
+    "art/detail/orchard-lv3.svg",
+    "art/detail/orchard-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/chainmap.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/haul.js",
+    "pillars/mythos/fort/js/hearing.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "pasture",
+   "label": "Pasture",
+   "group": "farm",
+   "category": "surface",
+   "purpose": "Sheep: mutton, wool, milk and hides.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/pasture-lv1.svg",
+    "art/detail/pasture-lv3.svg",
+    "art/detail/pasture-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/haul.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/main.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "vineyard",
+   "label": "Vineyard",
+   "group": "farm",
+   "category": "surface",
+   "purpose": "Grapes. The press house makes wine of them.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 2,
+   "levelsWithPlates": [
+    1,
+    4
+   ],
+   "neonPlates": [
+    "art/detail/vineyard-lv1.svg",
+    "art/detail/vineyard-lv4.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pets.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "lumber",
+   "label": "Lumber Camp",
+   "group": "materials",
+   "category": "building",
+   "purpose": "Woodcutters fell trees in the woods near by, and oxen bring the timber.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/lumber-lv1.svg",
+    "art/detail/lumber-lv3.svg",
+    "art/detail/lumber-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/chainmap.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/estate.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "mine",
+   "label": "Mine",
+   "group": "materials",
+   "category": "building",
+   "purpose": "Iron and stone. Deeper down there is coal, silver and salt.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/mine-lv1.svg",
+    "art/detail/mine-lv3.svg",
+    "art/detail/mine-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/caravan.js",
+    "pillars/mythos/fort/js/chainmap.js",
+    "pillars/mythos/fort/js/crowd.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "quarry",
+   "label": "Quarry",
+   "group": "materials",
+   "category": "surface",
+   "purpose": "Stone to build with, and clay and sand for the kilns.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/quarry-lv1.svg",
+    "art/detail/quarry-lv3.svg",
+    "art/detail/quarry-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/belltower.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/glsl.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/main.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "well",
+   "label": "Well",
+   "group": "town",
+   "category": "building",
+   "purpose": "Water close by. All work goes a little faster.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 2,
+   "levelsWithPlates": [
+    1,
+    4
+   ],
+   "neonPlates": [
+    "art/detail/well-lv1.svg",
+    "art/detail/well-lv4.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/decor.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/apothecary.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bandits.js",
+    "pillars/mythos/fort/js/beasts.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "windmill",
+   "label": "Windmill",
+   "group": "food",
+   "category": "building",
+   "purpose": "Grinds grain into flour for the bakery.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/windmill-lv1.svg",
+    "art/detail/windmill-lv3.svg",
+    "art/detail/windmill-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/cellar.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/envoys.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "watermill",
+   "label": "Watermill",
+   "group": "food",
+   "category": "building",
+   "purpose": "Grinds grain into flour, like a windmill. Put it by the water.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/watermill-lv1.svg",
+    "art/detail/watermill-lv3.svg",
+    "art/detail/watermill-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/cellar.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/hearing.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "greenhouse",
+   "label": "Greenhouse",
+   "group": "farm",
+   "category": "building",
+   "purpose": "Vegetables, grown under glass.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/greenhouse-lv1.svg",
+    "art/detail/greenhouse-lv3.svg",
+    "art/detail/greenhouse-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/crafted.js",
+    "pillars/mythos/fort/js/glasshouse.js",
+    "pillars/mythos/fort/js/haul.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "sawmill",
+   "label": "Sawmill",
+   "group": "materials",
+   "category": "building",
+   "purpose": "Timber goes in, beams and planks come out.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/sawmill-lv1.svg",
+    "art/detail/sawmill-lv3.svg",
+    "art/detail/sawmill-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/estate.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/haul.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/hero.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "forester",
+   "label": "Forester",
+   "group": "materials",
+   "category": "building",
+   "purpose": "Sets a sapling by every stump, so the woods come back.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/forester-lv1.svg",
+    "art/detail/forester-lv3.svg",
+    "art/detail/forester-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/fellers.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/inside.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "winery",
+   "label": "Press House",
+   "group": "food",
+   "category": "building",
+   "purpose": "Wine, pressed from the grapes of your vineyards.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/winery-lv1.svg",
+    "art/detail/winery-lv3.svg",
+    "art/detail/winery-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/cellar.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/menu.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "curing",
+   "label": "Curing Barn",
+   "group": "pleasure",
+   "category": "building",
+   "purpose": "Hemp tops dry here and become smokeleaf, for a pipe of an evening.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/curing-lv1.svg",
+    "art/detail/curing-lv3.svg",
+    "art/detail/curing-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/cloth.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/menu.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "weaver",
+   "label": "Weaver",
+   "group": "crafts",
+   "category": "building",
+   "purpose": "Hemp is soaked, spun, woven and dyed: cloth.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/weaver-lv1.svg",
+    "art/detail/weaver-lv3.svg",
+    "art/detail/weaver-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/cloth.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/hearing.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "tailor",
+   "label": "Tailor",
+   "group": "crafts",
+   "category": "building",
+   "purpose": "Cloth becomes tunics and cloaks your people wear.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/tailor-lv1.svg",
+    "art/detail/tailor-lv3.svg",
+    "art/detail/tailor-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/cloth.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/hero.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "hunter",
+   "label": "Hunter's Lodge",
+   "group": "farm",
+   "category": "building",
+   "purpose": "Venison and hides. Put it by the woods, where the deer are.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/hunter-lv1.svg",
+    "art/detail/hunter-lv3.svg",
+    "art/detail/hunter-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bandits.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/caravan.js",
+    "pillars/mythos/fort/js/chainmap.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/goods.js"
+   ],
+   "gaps": [
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "falconry",
+   "label": "Falconry",
+   "group": "farm",
+   "category": "building",
+   "purpose": "Hawks bring small game and feathers, and see raiders first by day.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/falconry-lv1.svg",
+    "art/detail/falconry-lv3.svg",
+    "art/detail/falconry-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/falconry.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/dairy.js",
+    "pillars/mythos/fort/js/falconry.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/hunt.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "kennels",
+   "label": "Kennels",
+   "group": "farm",
+   "category": "building",
+   "purpose": "Hounds. Hunters bring home more, and raiders are smelled at night.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/kennels-lv1.svg",
+    "art/detail/kennels-lv3.svg",
+    "art/detail/kennels-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/kennels.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/beasts.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/hunt.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "dairy",
+   "label": "Dairy",
+   "group": "food",
+   "category": "building",
+   "purpose": "Milk for the children, and cheese, which keeps.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/dairy-lv1.svg",
+    "art/detail/dairy-lv3.svg",
+    "art/detail/dairy-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/dairy.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/dairy.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/hero.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "smokehouse",
+   "label": "Smokehouse",
+   "group": "food",
+   "category": "building",
+   "purpose": "Fish and meat hang in the smoke and keep all winter.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/smokehouse-lv1.svg",
+    "art/detail/smokehouse-lv3.svg",
+    "art/detail/smokehouse-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js",
+    "pillars/mythos/fort/js/smokehouse.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/hearing.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "saltworks",
+   "label": "Saltworks",
+   "group": "food",
+   "category": "building",
+   "purpose": "Salt, boiled from brine. Meat, fish and cheese keep with it.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/saltworks-lv1.svg",
+    "art/detail/saltworks-lv3.svg",
+    "art/detail/saltworks-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js",
+    "pillars/mythos/fort/js/saltworks.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/hearing.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "goldsmith",
+   "label": "Goldsmith",
+   "group": "crafts",
+   "category": "building",
+   "purpose": "Cups, chains and rings. Traders pay well for them.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/goldsmith-lv1.svg",
+    "art/detail/goldsmith-lv3.svg",
+    "art/detail/goldsmith-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/goldsmith.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/goldsmith.js",
+    "pillars/mythos/fort/js/goods.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "scriptorium",
+   "label": "Scriptorium",
+   "group": "town",
+   "category": "building",
+   "purpose": "Books, written by hand. A school or a library teaches people to read them.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/scriptorium-lv1.svg",
+    "art/detail/scriptorium-lv3.svg",
+    "art/detail/scriptorium-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js",
+    "pillars/mythos/fort/js/scriptorium.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/inside.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "beehive",
+   "label": "Beehive",
+   "group": "farm",
+   "category": "building",
+   "purpose": "Honey, for mead, candles and medicine.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/beehive-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/chainmap.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/haul.js",
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "haystack",
+   "label": "Haystack",
+   "group": "decor",
+   "category": "building",
+   "purpose": "Only to look at.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/haystack-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "dock",
+   "label": "Dock",
+   "group": "farm",
+   "category": "building",
+   "purpose": "Fish, every day. Put it by the water.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 2,
+   "levelsWithPlates": [
+    1,
+    4
+   ],
+   "neonPlates": [
+    "art/detail/dock-lv1.svg",
+    "art/detail/dock-lv4.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/haul.js",
+    "pillars/mythos/fort/js/hero.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "market",
+   "label": "Market",
+   "group": "trade",
+   "category": "building",
+   "purpose": "Buy, sell and send caravans. It brings in gold too.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/market-lv1.svg",
+    "art/detail/market-lv2.svg",
+    "art/detail/market-lv3.svg",
+    "art/detail/market-lv4.svg",
+    "art/detail/market-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": true,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/market.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/belltower.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/book.js",
+    "pillars/mythos/fort/js/butts.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "forge",
+   "label": "Forge",
+   "group": "materials",
+   "category": "building",
+   "purpose": "Ore from the mine is smelted into iron here.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/forge-lv1.svg",
+    "art/detail/forge-lv3.svg",
+    "art/detail/forge-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/chainmap.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/fires.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "kiln",
+   "label": "Brick kiln",
+   "group": "materials",
+   "category": "building",
+   "purpose": "Clay is fired into bricks, roof tiles and pots here.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/kiln-lv1.svg",
+    "art/detail/kiln-lv3.svg",
+    "art/detail/kiln-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/kiln.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/apothecary.js",
+    "pillars/mythos/fort/js/bathhouse.js",
+    "pillars/mythos/fort/js/belltower.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/butts.js",
+    "pillars/mythos/fort/js/companions.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "cooper",
+   "label": "Cooper",
+   "group": "crafts",
+   "category": "building",
+   "purpose": "Planks are bent over a fire into barrels here.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/cooper-lv1.svg",
+    "art/detail/cooper-lv3.svg",
+    "art/detail/cooper-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/cooper.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bathhouse.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/cooper.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/firehouse.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "joiner",
+   "label": "Joiner",
+   "group": "crafts",
+   "category": "building",
+   "purpose": "Planks are made into chairs, tables and beds here.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/joiner-lv1.svg",
+    "art/detail/joiner-lv3.svg",
+    "art/detail/joiner-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/joiner.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/gaming.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/inside.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming house",
+   "group": "pleasure",
+   "category": "building",
+   "purpose": "Dice, cards and, from level 3, a cockfight ring in the yard.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/gaming-lv1.svg",
+    "art/detail/gaming-lv3.svg",
+    "art/detail/gaming-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/gaming.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bathhouse.js",
+    "pillars/mythos/fort/js/belltower.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/butts.js",
+    "pillars/mythos/fort/js/cooper.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "firehouse",
+   "label": "Firehouse",
+   "group": "town",
+   "category": "building",
+   "purpose": "Buckets, ladders and a water cart. Fires are rarer, and sooner out.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/firehouse-lv1.svg",
+    "art/detail/firehouse-lv3.svg",
+    "art/detail/firehouse-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/firehouse.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/firehouse.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/gaming.js",
+    "pillars/mythos/fort/js/hero.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "glassworks",
+   "label": "Glassworks",
+   "group": "materials",
+   "category": "building",
+   "purpose": "Sand is melted and blown into glass here, for the windows of your town.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/glassworks-lv1.svg",
+    "art/detail/glassworks-lv3.svg",
+    "art/detail/glassworks-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/glassworks.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/glassworks.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "limekiln",
+   "label": "Lime kiln",
+   "group": "materials",
+   "category": "building",
+   "purpose": "Limestone is burnt to lime here, for mortar and plaster.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/limekiln-lv1.svg",
+    "art/detail/limekiln-lv3.svg",
+    "art/detail/limekiln-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/limekiln.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/hero.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "masonry",
+   "label": "Masons' yard",
+   "group": "materials",
+   "category": "building",
+   "purpose": "Rough stone goes in and squared blocks come out.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/masonry-lv1.svg",
+    "art/detail/masonry-lv3.svg",
+    "art/detail/masonry-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/masonry.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/hero.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "dyehouse",
+   "label": "Dyers",
+   "group": "crafts",
+   "category": "building",
+   "purpose": "Blue, red and yellow dye, from woad, madder and weld.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/dyehouse-lv1.svg",
+    "art/detail/dyehouse-lv3.svg",
+    "art/detail/dyehouse-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/dyehouse.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/dyehouse.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/inside.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "apothecary",
+   "label": "Apothecary",
+   "group": "town",
+   "category": "building",
+   "purpose": "Herbs from the garden are made into medicine.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/apothecary-lv1.svg",
+    "art/detail/apothecary-lv3.svg",
+    "art/detail/apothecary-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/apothecary.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/apothecary.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/hero.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "smithy",
+   "label": "Blacksmith",
+   "group": "crafts",
+   "category": "building",
+   "purpose": "Tools for every trade. Later weapons, horseshoes and armor.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/smithy-lv1.svg",
+    "art/detail/smithy-lv3.svg",
+    "art/detail/smithy-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/hero.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "serai",
+   "label": "Caravanserai",
+   "group": "trade",
+   "category": "building",
+   "purpose": "Traders from far away stay here. Well looked after, they ask less.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/serai-lv1.svg",
+    "art/detail/serai-lv3.svg",
+    "art/detail/serai-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js",
+    "pillars/mythos/fort/js/serai.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/book.js",
+    "pillars/mythos/fort/js/guests.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/main.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "sty",
+   "label": "Pigsty",
+   "group": "farm",
+   "category": "building",
+   "purpose": "Ham, lard and hides. Near a wood the pigs live on acorns.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/sty-lv1.svg",
+    "art/detail/sty-lv3.svg",
+    "art/detail/sty-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/haul.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/husbandry.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "coop",
+   "label": "Henhouse",
+   "group": "farm",
+   "category": "building",
+   "purpose": "Eggs every day for a handful of grain, and feathers for arrows.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/coop-lv1.svg",
+    "art/detail/coop-lv3.svg",
+    "art/detail/coop-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/haul.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/husbandry.js",
+    "pillars/mythos/fort/js/main.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "tannery",
+   "label": "Tannery",
+   "group": "crafts",
+   "category": "building",
+   "purpose": "Hides become leather, and leather becomes boots and saddles.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/tannery-lv1.svg",
+    "art/detail/tannery-lv3.svg",
+    "art/detail/tannery-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/chainmap.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/husbandry.js",
+    "pillars/mythos/fort/js/inside.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "redlantern",
+   "label": "The Red Lantern",
+   "group": "pleasure",
+   "category": "building",
+   "purpose": "Opens at dusk, for grown men and women. Good for mood and purse.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/redlantern-lv1.svg",
+    "art/detail/redlantern-lv3.svg",
+    "art/detail/redlantern-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/inside.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "ropewalk",
+   "label": "Ropewalk",
+   "group": "crafts",
+   "category": "building",
+   "purpose": "Rope from hemp. Mines, quarries, docks and builders haul with it.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/ropewalk-lv1.svg",
+    "art/detail/ropewalk-lv3.svg",
+    "art/detail/ropewalk-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/inside.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "bowyer",
+   "label": "Bowyer",
+   "group": "crafts",
+   "category": "building",
+   "purpose": "Bows, and strings for them. For your archers.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/bowyer-lv1.svg",
+    "art/detail/bowyer-lv3.svg",
+    "art/detail/bowyer-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/main.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "chandler",
+   "label": "Candlemaker",
+   "group": "crafts",
+   "category": "building",
+   "purpose": "Candles from lard or beeswax, one for every table.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/chandler-lv1.svg",
+    "art/detail/chandler-lv3.svg",
+    "art/detail/chandler-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/husbandry.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "charcoal",
+   "label": "Charcoal Burner",
+   "group": "materials",
+   "category": "building",
+   "purpose": "Timber smolders into charcoal, which gets more iron from the ore.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/charcoal-lv1.svg",
+    "art/detail/charcoal-lv3.svg",
+    "art/detail/charcoal-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/goldsmith.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/hearing.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "granary",
+   "label": "Granary",
+   "group": "food",
+   "category": "building",
+   "purpose": "Room for 900 more food.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/granary-lv1.svg",
+    "art/detail/granary-lv2.svg",
+    "art/detail/granary-lv3.svg",
+    "art/detail/granary-lv4.svg",
+    "art/detail/granary-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": true,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/estate.js",
+    "pillars/mythos/fort/js/goods.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "stable",
+   "label": "Stable",
+   "group": "defense",
+   "category": "building",
+   "purpose": "Trains riders and knights.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/stable-lv1.svg",
+    "art/detail/stable-lv2.svg",
+    "art/detail/stable-lv3.svg",
+    "art/detail/stable-lv4.svg",
+    "art/detail/stable-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": true,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/freight.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "library",
+   "label": "Library",
+   "group": "town",
+   "category": "building",
+   "purpose": "Books to read, and the chronicle of your town.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/library-lv1.svg",
+    "art/detail/library-lv3.svg",
+    "art/detail/library-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/book.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/inside.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "townhall",
+   "label": "Town Hall",
+   "group": "town",
+   "category": "building",
+   "purpose": "Brings in gold, and has room for 800 more of it.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/townhall-lv1.svg",
+    "art/detail/townhall-lv2.svg",
+    "art/detail/townhall-lv3.svg",
+    "art/detail/townhall-lv4.svg",
+    "art/detail/townhall-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": true,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/book.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/hero.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "clocktower",
+   "label": "Clock Tower",
+   "group": "town",
+   "category": "building",
+   "purpose": "Its hands keep the real time.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/clocktower-lv1.svg",
+    "art/detail/clocktower-lv3.svg",
+    "art/detail/clocktower-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/belltower.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/book.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "chapel",
+   "label": "Chapel",
+   "group": "town",
+   "category": "building",
+   "purpose": "For prayers, and its bell. All work goes a little faster.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/chapel-lv1.svg",
+    "art/detail/chapel-lv3.svg",
+    "art/detail/chapel-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/book.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/glassworks.js",
+    "pillars/mythos/fort/js/hero.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "workshop",
+   "label": "Workshop",
+   "group": "crafts",
+   "category": "building",
+   "purpose": "Two more builders, so more is built at once.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/workshop-lv1.svg",
+    "art/detail/workshop-lv3.svg",
+    "art/detail/workshop-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/chainmap.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/gaming.js",
+    "pillars/mythos/fort/js/hearing.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "warehouse",
+   "label": "Warehouse",
+   "group": "trade",
+   "category": "building",
+   "purpose": "Room for 3,600 more wood and stone, and 1,600 more iron.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/warehouse-lv1.svg",
+    "art/detail/warehouse-lv2.svg",
+    "art/detail/warehouse-lv3.svg",
+    "art/detail/warehouse-lv4.svg",
+    "art/detail/warehouse-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": true,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/estate.js",
+    "pillars/mythos/fort/js/haul.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "tavern",
+   "label": "Tavern",
+   "group": "pleasure",
+   "category": "building",
+   "purpose": "Beer, cider, mead and wine of an evening. It cheers people, and they pay.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/tavern-lv1.svg",
+    "art/detail/tavern-lv3.svg",
+    "art/detail/tavern-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/book.js",
+    "pillars/mythos/fort/js/cellar.js",
+    "pillars/mythos/fort/js/companions.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "bakery",
+   "label": "Bakery",
+   "group": "food",
+   "category": "building",
+   "purpose": "Bread. A sack of flour feeds more people than a sack of grain.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/bakery-lv1.svg",
+    "art/detail/bakery-lv3.svg",
+    "art/detail/bakery-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/cellar.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/fires.js"
+   ],
+   "gaps": [
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "brewery",
+   "label": "Brewery",
+   "group": "food",
+   "category": "building",
+   "purpose": "Beer, cider and mead for the tavern, from barley, apples and honey.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/brewery-lv1.svg",
+    "art/detail/brewery-lv3.svg",
+    "art/detail/brewery-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/cellar.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/envoys.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "healer",
+   "label": "Healer",
+   "group": "town",
+   "category": "building",
+   "purpose": "The wounded get better here, and menders are trained.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/healer-lv1.svg",
+    "art/detail/healer-lv3.svg",
+    "art/detail/healer-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": true,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/arts.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/envoys.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "school",
+   "label": "School",
+   "group": "town",
+   "category": "building",
+   "purpose": "With books, people learn to read here. All work goes a little faster.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/school-lv1.svg",
+    "art/detail/school-lv3.svg",
+    "art/detail/school-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/menu.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "bank",
+   "label": "Bank",
+   "group": "trade",
+   "category": "building",
+   "purpose": "Room for 2,000 more gold. It strikes silver into coins.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/bank-lv1.svg",
+    "art/detail/bank-lv3.svg",
+    "art/detail/bank-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": true,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/butts.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/dairy.js",
+    "pillars/mythos/fort/js/delve.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "embassy",
+   "label": "Embassy",
+   "group": "trade",
+   "category": "building",
+   "purpose": "Clerks and visitors, who bring in gold.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/embassy-lv1.svg",
+    "art/detail/embassy-lv3.svg",
+    "art/detail/embassy-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "bathhouse",
+   "label": "Bathhouse",
+   "group": "town",
+   "category": "building",
+   "purpose": "Your people wash in hot water here. It wants firewood.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/bathhouse-lv1.svg",
+    "art/detail/bathhouse-lv3.svg",
+    "art/detail/bathhouse-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": true,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/bathhouse.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bathhouse.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/dairy.js",
+    "pillars/mythos/fort/js/fires.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "graveyard",
+   "label": "Graveyard",
+   "group": "town",
+   "category": "building",
+   "purpose": "Your dead lie here, each under a stone with their name.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/graveyard-lv1.svg",
+    "art/detail/graveyard-lv3.svg",
+    "art/detail/graveyard-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/graveyard.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/flora.js",
+    "pillars/mythos/fort/js/graveyard.js",
+    "pillars/mythos/fort/js/hearing.js",
+    "pillars/mythos/fort/js/hero.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "road",
+   "label": "Road",
+   "group": "streets",
+   "category": "surface",
+   "purpose": "Beaten earth. Carts and carriers go faster on it.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/road-lv1.svg",
+    "art/detail/road-lv3.svg",
+    "art/detail/road-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/caravan.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/falconry.js",
+    "pillars/mythos/fort/js/glsl.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "street",
+   "label": "Cobble Street",
+   "group": "streets",
+   "category": "surface",
+   "purpose": "Paved. Carts and carriers go faster on it.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/street-lv1.svg",
+    "art/detail/street-lv3.svg",
+    "art/detail/street-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/butts.js",
+    "pillars/mythos/fort/js/cloth.js",
+    "pillars/mythos/fort/js/envoyfolk.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/gaming.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "plaza",
+   "label": "Plaza",
+   "group": "streets",
+   "category": "surface",
+   "purpose": "Paved ground, for an open square.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/plaza-lv1.svg",
+    "art/detail/plaza-lv3.svg",
+    "art/detail/plaza-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/plan.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "garden",
+   "label": "Garden",
+   "group": "nature",
+   "category": "surface",
+   "purpose": "Beds of flowers. All work goes a little faster.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/garden-lv1.svg",
+    "art/detail/garden-lv3.svg",
+    "art/detail/garden-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/decor.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/apothecary.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/floors.js",
+    "pillars/mythos/fort/js/glasshouse.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/main.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "pond",
+   "label": "Pond",
+   "group": "nature",
+   "category": "surface",
+   "purpose": "Still water. Nobody can walk through it.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/pond-lv1.svg",
+    "art/detail/pond-lv3.svg",
+    "art/detail/pond-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/scene.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "fence",
+   "label": "Fence",
+   "group": "streets",
+   "category": "other",
+   "purpose": "A rail fence. It joins itself.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/fence-lv1.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": true
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/estate.js",
+    "pillars/mythos/fort/js/falconry.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/graveyard.js",
+    "pillars/mythos/fort/js/kennels.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "hedge",
+   "label": "Hedge",
+   "group": "nature",
+   "category": "other",
+   "purpose": "Clipped green. It joins itself.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/hedge-lv1.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": true
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/estate.js",
+    "pillars/mythos/fort/js/glasshouse.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "arch",
+   "label": "Archway",
+   "group": "streets",
+   "category": "building",
+   "purpose": "An archway to walk through. Only to look at.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/arch-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/bandits.js",
+    "pillars/mythos/fort/js/belltower.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/butts.js",
+    "pillars/mythos/fort/js/cooper.js",
+    "pillars/mythos/fort/js/dairy.js",
+    "pillars/mythos/fort/js/estate.js",
+    "pillars/mythos/fort/js/gaming.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "torch",
+   "label": "Torch",
+   "group": "streets",
+   "category": "building",
+   "purpose": "Light at night.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/torch-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/bandits.js",
+    "pillars/mythos/fort/js/butts.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/glsl.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/muster.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "lantern",
+   "label": "Street Lantern",
+   "group": "streets",
+   "category": "building",
+   "purpose": "Light at night.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/lantern-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/army-gl.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/arts.js",
+    "pillars/mythos/fort/js/belltower.js",
+    "pillars/mythos/fort/js/butts.js",
+    "pillars/mythos/fort/js/delve.js",
+    "pillars/mythos/fort/js/envoyfolk.js",
+    "pillars/mythos/fort/js/envoys.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "fountain",
+   "label": "Fountain",
+   "group": "town",
+   "category": "building",
+   "purpose": "Pretty, and all work goes a little faster.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 2,
+   "levelsWithPlates": [
+    1,
+    4
+   ],
+   "neonPlates": [
+    "art/detail/fountain-lv1.svg",
+    "art/detail/fountain-lv4.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/fires.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "statue",
+   "label": "Statue",
+   "group": "wonders",
+   "category": "building",
+   "purpose": "People like to look at it, and all work goes a little faster.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 2,
+   "levelsWithPlates": [
+    1,
+    4
+   ],
+   "neonPlates": [
+    "art/detail/statue-lv1.svg",
+    "art/detail/statue-lv4.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/butts.js",
+    "pillars/mythos/fort/js/greatclock.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "banner",
+   "label": "Banner",
+   "group": "decor",
+   "category": "building",
+   "purpose": "Your colors on a pole.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/banner-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/caravan.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pharos.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js",
+    "pillars/mythos/fort/js/traffic.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "tree",
+   "label": "Tree",
+   "group": "nature",
+   "category": "flora",
+   "purpose": "An oak. Nobody fells what you plant.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/tree-lv1.svg",
+    "art/detail/tree-lv2.svg",
+    "art/detail/tree-lv3.svg",
+    "art/detail/tree-lv4.svg",
+    "art/detail/tree-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/decor.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/cellar.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/estate.js",
+    "pillars/mythos/fort/js/fellers.js",
+    "pillars/mythos/fort/js/firewood.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "pine",
+   "label": "Pine",
+   "group": "nature",
+   "category": "flora",
+   "purpose": "Green all winter.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/pine-lv1.svg",
+    "art/detail/pine-lv2.svg",
+    "art/detail/pine-lv3.svg",
+    "art/detail/pine-lv4.svg",
+    "art/detail/pine-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/fellers.js",
+    "pillars/mythos/fort/js/flora.js",
+    "pillars/mythos/fort/js/graveyard.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/scene.js",
+    "pillars/mythos/fort/js/talk.js",
+    "pillars/mythos/fort/js/timber.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "birch",
+   "label": "Birch",
+   "group": "nature",
+   "category": "flora",
+   "purpose": "White bark, and yellow in autumn.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/birch-lv1.svg",
+    "art/detail/birch-lv2.svg",
+    "art/detail/birch-lv3.svg",
+    "art/detail/birch-lv4.svg",
+    "art/detail/birch-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/bathhouse.js",
+    "pillars/mythos/fort/js/fellers.js",
+    "pillars/mythos/fort/js/flora.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/scene.js",
+    "pillars/mythos/fort/js/timber.js",
+    "pillars/mythos/fort/js/woodlanding.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "willow",
+   "label": "Willow",
+   "group": "nature",
+   "category": "flora",
+   "purpose": "It likes to stand by the water.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/willow-lv1.svg",
+    "art/detail/willow-lv2.svg",
+    "art/detail/willow-lv3.svg",
+    "art/detail/willow-lv4.svg",
+    "art/detail/willow-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/flora.js",
+    "pillars/mythos/fort/js/glasshouse.js",
+    "pillars/mythos/fort/js/kiln.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pharos.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/scene.js",
+    "pillars/mythos/fort/js/timber.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "blossom",
+   "label": "Blossom Tree",
+   "group": "nature",
+   "category": "flora",
+   "purpose": "Pink in spring.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 5,
+   "levelsWithPlates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/blossom-lv1.svg",
+    "art/detail/blossom-lv2.svg",
+    "art/detail/blossom-lv3.svg",
+    "art/detail/blossom-lv4.svg",
+    "art/detail/blossom-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/flora.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/scene.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "boulder",
+   "label": "Boulder",
+   "group": "nature",
+   "category": "building",
+   "purpose": "Only to look at.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/boulder-lv1.svg",
+    "art/detail/boulder-lv3.svg",
+    "art/detail/boulder-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/bandits.js",
+    "pillars/mythos/fort/js/delve.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/scene.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "reeds",
+   "label": "Reeds",
+   "group": "nature",
+   "category": "building",
+   "purpose": "For the edge of the water.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/reeds-lv1.svg",
+    "art/detail/reeds-lv3.svg",
+    "art/detail/reeds-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js",
+    "pillars/mythos/fort/js/scene.js",
+    "pillars/mythos/fort/js/sound.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "meadow",
+   "label": "Wildflowers",
+   "group": "nature",
+   "category": "surface",
+   "purpose": "Flowers in the grass.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/meadow-lv1.svg",
+    "art/detail/meadow-lv3.svg",
+    "art/detail/meadow-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/plan.js",
+    "pillars/mythos/fort/js/scene.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "lavender",
+   "label": "Lavender",
+   "group": "nature",
+   "category": "surface",
+   "purpose": "Purple rows. They bring in a little gold.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/lavender-lv1.svg",
+    "art/detail/lavender-lv3.svg",
+    "art/detail/lavender-lv5.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/apothecary.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/flora.js",
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "stall",
+   "label": "Market Stall",
+   "group": "trade",
+   "category": "building",
+   "purpose": "A small stall. It brings in a little gold.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/stall-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/estate.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pets.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "cart",
+   "label": "Cart",
+   "group": "trade",
+   "category": "building",
+   "purpose": "Only to look at.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/cart-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/bandits.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/caravan.js",
+    "pillars/mythos/fort/js/cellar.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/estate.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "campfire",
+   "label": "Campfire",
+   "group": "streets",
+   "category": "building",
+   "purpose": "A small fire to sit round.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/campfire-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/muster.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js",
+    "pillars/mythos/fort/js/scene.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "tent",
+   "label": "Tent",
+   "group": "homes",
+   "category": "building",
+   "purpose": "Shelter for two, until there is a house.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/tent-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": true,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/bandits.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/guests.js",
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pharos.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "brazier",
+   "label": "Brazier",
+   "group": "streets",
+   "category": "building",
+   "purpose": "A basket of fire. Light at night.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/brazier-lv1.svg",
+    "art/detail/brazier-lv3.svg",
+    "art/detail/brazier-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/decor.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js",
+    "pillars/mythos/fort/js/vices.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "flowers",
+   "label": "Flower Bed",
+   "group": "decor",
+   "category": "building",
+   "purpose": "Only to look at.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/flowers-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/decor.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/estate.js",
+    "pillars/mythos/fort/js/glsl.js",
+    "pillars/mythos/fort/js/graveyard.js",
+    "pillars/mythos/fort/js/homes.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "planter",
+   "label": "Potted Tree",
+   "group": "decor",
+   "category": "building",
+   "purpose": "Only to look at.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/planter-lv1.svg",
+    "art/detail/planter-lv3.svg",
+    "art/detail/planter-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/decor.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "rosearch",
+   "label": "Rose Arch",
+   "group": "decor",
+   "category": "building",
+   "purpose": "Only to look at.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/rosearch-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/decor.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "pergola",
+   "label": "Pergola",
+   "group": "decor",
+   "category": "building",
+   "purpose": "Shade under climbing green. Only to look at.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/pergola-lv1.svg",
+    "art/detail/pergola-lv3.svg",
+    "art/detail/pergola-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/decor.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/apothecary.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "rosegarden",
+   "label": "Rose Garden",
+   "group": "decor",
+   "category": "building",
+   "purpose": "Roses round a middle. Only to look at.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/rosegarden-lv1.svg",
+    "art/detail/rosegarden-lv3.svg",
+    "art/detail/rosegarden-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/decor.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/hero.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "rider",
+   "label": "The Rider",
+   "group": "wonders",
+   "category": "building",
+   "purpose": "Lord Joseph on his horse. Stone, then bronze, then gold.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/rider-lv1.svg",
+    "art/detail/rider-lv3.svg",
+    "art/detail/rider-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/decor.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "bench",
+   "label": "Bench",
+   "group": "decor",
+   "category": "building",
+   "purpose": "Only to look at.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/bench-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/decor.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/apothecary.js",
+    "pillars/mythos/fort/js/bathhouse.js",
+    "pillars/mythos/fort/js/belltower.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/butts.js",
+    "pillars/mythos/fort/js/cloth.js",
+    "pillars/mythos/fort/js/cooper.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "sundial",
+   "label": "Sundial",
+   "group": "decor",
+   "category": "building",
+   "purpose": "Only to look at.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/sundial-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/decor.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/belltower.js",
+    "pillars/mythos/fort/js/greatclock.js",
+    "pillars/mythos/fort/js/magery.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "signpost",
+   "label": "Signpost",
+   "group": "streets",
+   "category": "building",
+   "purpose": "Only to look at.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/signpost-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/decor.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "barrels",
+   "label": "Barrels",
+   "group": "trade",
+   "category": "building",
+   "purpose": "Only to look at.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/barrels-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/decor.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/cooper.js",
+    "pillars/mythos/fort/js/estate.js",
+    "pillars/mythos/fort/js/glassworks.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/haul.js",
+    "pillars/mythos/fort/js/menu.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "crates",
+   "label": "Crates",
+   "group": "trade",
+   "category": "building",
+   "purpose": "Only to look at.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/crates-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/decor.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/estate.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js",
+    "pillars/mythos/fort/js/storehouse.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "woodpile",
+   "label": "Firewood",
+   "group": "decor",
+   "category": "building",
+   "purpose": "Split wood to look at. What people burn is in your stores.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/woodpile-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/decor.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/homes.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "weapons",
+   "label": "Weapon Rack",
+   "group": "decor",
+   "category": "building",
+   "purpose": "Only to look at.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/weapons-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/decor.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/account.js",
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/inspect.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js",
+    "pillars/mythos/fort/js/smith.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "target",
+   "label": "Training Dummies",
+   "group": "decor",
+   "category": "building",
+   "purpose": "Straw men. Only to look at.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/target-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/decor.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/army.js",
+    "pillars/mythos/fort/js/book.js",
+    "pillars/mythos/fort/js/chainmap.js",
+    "pillars/mythos/fort/js/estate.js",
+    "pillars/mythos/fort/js/inspect.js",
+    "pillars/mythos/fort/js/main.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "scarecrow",
+   "label": "Scarecrow",
+   "group": "decor",
+   "category": "building",
+   "purpose": "Only to look at.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/scarecrow-lv1.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/decor.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "theater",
+   "label": "Theater",
+   "group": "pleasure",
+   "category": "building",
+   "purpose": "Plays. They cheer people, and they pay to see them.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/theater-lv1.svg",
+    "art/detail/theater-lv3.svg",
+    "art/detail/theater-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": true,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/crowd.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "observatory",
+   "label": "Observatory",
+   "group": "wonders",
+   "category": "building",
+   "purpose": "For those who watch the stars.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/observatory-lv1.svg",
+    "art/detail/observatory-lv3.svg",
+    "art/detail/observatory-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/magery.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "shrine",
+   "label": "Shrine",
+   "group": "wonders",
+   "category": "building",
+   "purpose": "A quiet place to pray.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/shrine-lv1.svg",
+    "art/detail/shrine-lv3.svg",
+    "art/detail/shrine-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/homes.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js",
+    "pillars/mythos/fort/js/villagers.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "lighthouse",
+   "label": "Lighthouse",
+   "group": "wonders",
+   "category": "building",
+   "purpose": "A light over the water, seen from far away.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/lighthouse-lv1.svg",
+    "art/detail/lighthouse-lv3.svg",
+    "art/detail/lighthouse-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/envoys.js",
+    "pillars/mythos/fort/js/glsl.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pets.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "eldertree",
+   "label": "Elder Tree",
+   "group": "wonders",
+   "category": "building",
+   "purpose": "Old before the first wall.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/eldertree-lv1.svg",
+    "art/detail/eldertree-lv3.svg",
+    "art/detail/eldertree-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "aqueduct",
+   "label": "Aqueduct",
+   "group": "wonders",
+   "category": "other",
+   "purpose": "Arches that carry water. Joins itself.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 1,
+   "levelsWithPlates": [
+    1
+   ],
+   "neonPlates": [
+    "art/detail/aqueduct-lv1.svg"
+   ],
+   "hasModelEntry": false,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": true,
+    "link": true
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no model entry",
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  },
+  {
+   "id": "magetower",
+   "label": "Mages' tower",
+   "group": "wonders",
+   "category": "building",
+   "purpose": "They study what can be learned, and a little of what can't.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/magetower-lv1.svg",
+    "art/detail/magetower-lv3.svg",
+    "art/detail/magetower-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": true,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/book.js",
+    "pillars/mythos/fort/js/companions.js",
+    "pillars/mythos/fort/js/inside.js",
+    "pillars/mythos/fort/js/magery.js",
+    "pillars/mythos/fort/js/main.js"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "orrery",
+   "label": "Orrery",
+   "group": "wonders",
+   "category": "building",
+   "purpose": "Brass rings that never stop turning.",
+   "footprint": {
+    "explicit": true
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/orrery-lv1.svg",
+    "art/detail/orrery-lv3.svg",
+    "art/detail/orrery-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": true,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/big.js",
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/adds.js",
+    "pillars/mythos/fort/js/annals.js",
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/goods.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout"
+   ]
+  },
+  {
+   "id": "cascade",
+   "label": "Cascade",
+   "group": "wonders",
+   "category": "building",
+   "purpose": "Water falling over stone.",
+   "footprint": {
+    "w": 1,
+    "d": 1,
+    "explicit": false
+   },
+   "maxLevel": 3,
+   "levelsWithPlates": [
+    1,
+    3,
+    5
+   ],
+   "neonPlates": [
+    "art/detail/cascade-lv1.svg",
+    "art/detail/cascade-lv3.svg",
+    "art/detail/cascade-lv5.svg"
+   ],
+   "hasModelEntry": true,
+   "hasInterior": false,
+   "flags": {
+    "makes": false,
+    "recipe": false,
+    "holds": false,
+    "beds": false,
+    "homeStorage": false,
+    "trains": false,
+    "sizable": false,
+    "paint": false,
+    "link": false
+   },
+   "definitionSource": "pillars/mythos/fort/js/pieces.js",
+   "modelSources": [
+    "pillars/mythos/fort/js/models.js"
+   ],
+   "animationCandidateSources": [
+    "pillars/mythos/fort/js/bills.js",
+    "pillars/mythos/fort/js/menu.js",
+    "pillars/mythos/fort/js/pieces.js",
+    "pillars/mythos/fort/js/realm.js"
+   ],
+   "gaps": [
+    "no interior layout",
+    "no explicit footprint"
+   ]
+  }
+ ],
+ "goods": [
+  {
+   "id": "wood",
+   "label": "Wood",
+   "category": "resource",
+   "artPath": "art/detail/good-wood.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "stone",
+   "label": "Stone",
+   "category": "resource",
+   "artPath": "art/detail/good-stone.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "food",
+   "label": "Food",
+   "category": "resource",
+   "artPath": "art/detail/good-food.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "iron",
+   "label": "Iron",
+   "category": "resource",
+   "artPath": "art/detail/good-iron.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "gold",
+   "label": "Gold",
+   "category": "resource",
+   "artPath": "art/detail/good-gold.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "logs",
+   "label": "Logs",
+   "category": "timber",
+   "artPath": "art/detail/good-logs.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "beams",
+   "label": "Beams",
+   "category": "timber",
+   "artPath": "art/detail/good-beams.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "planks",
+   "label": "Planks",
+   "category": "timber",
+   "artPath": "art/detail/good-planks.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "water",
+   "label": "Water",
+   "category": "essential",
+   "artPath": "art/detail/good-water.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "blankets",
+   "label": "Blankets",
+   "category": "essential",
+   "artPath": "art/detail/good-blankets.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "firewood",
+   "label": "Firewood",
+   "category": "ware",
+   "artPath": "art/detail/good-firewood.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "hemp",
+   "label": "Hemp",
+   "category": "ware",
+   "artPath": "art/detail/good-hemp.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "tops",
+   "label": "Hemp Tops",
+   "category": "ware",
+   "artPath": "art/detail/good-tops.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "cloth",
+   "label": "Cloth",
+   "category": "ware",
+   "artPath": "art/detail/good-cloth.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "clothes",
+   "label": "Clothes",
+   "category": "ware",
+   "artPath": "art/detail/good-clothes.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "leaf",
+   "label": "Tobacco Leaf",
+   "category": "ware",
+   "artPath": "art/detail/good-leaf.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "flour",
+   "label": "Flour",
+   "category": "ware",
+   "artPath": "art/detail/good-flour.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "grapes",
+   "label": "Grapes",
+   "category": "ware",
+   "artPath": "art/detail/good-grapes.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "beer",
+   "label": "Beer",
+   "category": "ware",
+   "artPath": "art/detail/good-beer.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "cider",
+   "label": "Cider",
+   "category": "ware",
+   "artPath": "art/detail/good-cider.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "mead",
+   "label": "Mead",
+   "category": "ware",
+   "artPath": "art/detail/good-mead.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "wine",
+   "label": "Wine",
+   "category": "ware",
+   "artPath": "art/detail/good-wine.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "ore",
+   "label": "Iron Ore",
+   "category": "ware",
+   "artPath": "art/detail/good-ore.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "coal",
+   "label": "Coal",
+   "category": "ware",
+   "artPath": "art/detail/good-coal.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "silver",
+   "label": "Silver",
+   "category": "ware",
+   "artPath": "art/detail/good-silver.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "salt",
+   "label": "Salt",
+   "category": "ware",
+   "artPath": "art/detail/good-salt.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "jewels",
+   "label": "Jewels",
+   "category": "ware",
+   "artPath": "art/detail/good-jewels.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "milk",
+   "label": "Milk",
+   "category": "ware",
+   "artPath": "art/detail/good-milk.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "cheese",
+   "label": "Cheese",
+   "category": "ware",
+   "artPath": "art/detail/good-cheese.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "smoked",
+   "label": "Smoked Meat",
+   "category": "ware",
+   "artPath": "art/detail/good-smoked.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "charcoal",
+   "label": "Charcoal",
+   "category": "ware",
+   "artPath": "art/detail/good-charcoal.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "tools",
+   "label": "Tools",
+   "category": "ware",
+   "artPath": "art/detail/good-tools.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "arms",
+   "label": "Weapons",
+   "category": "ware",
+   "artPath": "art/detail/good-arms.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "shoes",
+   "label": "Horseshoes",
+   "category": "ware",
+   "artPath": "art/detail/good-shoes.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "wool",
+   "label": "Wool",
+   "category": "ware",
+   "artPath": "art/detail/good-wool.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "hides",
+   "label": "Hides",
+   "category": "ware",
+   "artPath": "art/detail/good-hides.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "leather",
+   "label": "Leather",
+   "category": "ware",
+   "artPath": "art/detail/good-leather.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "boots",
+   "label": "Boots",
+   "category": "ware",
+   "artPath": "art/detail/good-boots.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "saddles",
+   "label": "Saddles",
+   "category": "ware",
+   "artPath": "art/detail/good-saddles.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "lard",
+   "label": "Lard",
+   "category": "ware",
+   "artPath": "art/detail/good-lard.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "candles",
+   "label": "Candles",
+   "category": "ware",
+   "artPath": "art/detail/good-candles.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "feathers",
+   "label": "Feathers",
+   "category": "ware",
+   "artPath": "art/detail/good-feathers.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "arrows",
+   "label": "Arrows",
+   "category": "ware",
+   "artPath": "art/detail/good-arrows.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "clay",
+   "label": "Clay",
+   "category": "ware",
+   "artPath": "art/detail/good-clay.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "sand",
+   "label": "Sand",
+   "category": "ware",
+   "artPath": "art/detail/good-sand.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "glass",
+   "label": "Glass",
+   "category": "ware",
+   "artPath": "art/detail/good-glass.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "barrels",
+   "label": "Barrels",
+   "category": "ware",
+   "artPath": "art/detail/good-barrels.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "furniture",
+   "label": "Furniture",
+   "category": "ware",
+   "artPath": "art/detail/good-furniture.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "pots",
+   "label": "Pottery",
+   "category": "ware",
+   "artPath": "art/detail/good-pots.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "brick",
+   "label": "Brick",
+   "category": "ware",
+   "artPath": "art/detail/good-brick.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "rooftile",
+   "label": "Roof Tile",
+   "category": "ware",
+   "artPath": "art/detail/good-rooftile.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "lime",
+   "label": "Lime",
+   "category": "ware",
+   "artPath": "art/detail/good-lime.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "ashlar",
+   "label": "Cut Stone",
+   "category": "ware",
+   "artPath": "art/detail/good-ashlar.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "bluedye",
+   "label": "Blue Dye",
+   "category": "ware",
+   "artPath": "art/detail/good-bluedye.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "reddye",
+   "label": "Red Dye",
+   "category": "ware",
+   "artPath": "art/detail/good-reddye.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "yellowdye",
+   "label": "Yellow Dye",
+   "category": "ware",
+   "artPath": "art/detail/good-yellowdye.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "medicine",
+   "label": "Medicine",
+   "category": "ware",
+   "artPath": "art/detail/good-medicine.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "flax",
+   "label": "Flax",
+   "category": "ware",
+   "artPath": "art/detail/good-flax.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "linen",
+   "label": "Linen",
+   "category": "ware",
+   "artPath": "art/detail/good-linen.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "strings",
+   "label": "Bowstrings",
+   "category": "ware",
+   "artPath": "art/detail/good-strings.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "bows",
+   "label": "Bows",
+   "category": "ware",
+   "artPath": "art/detail/good-bows.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "rope",
+   "label": "Rope",
+   "category": "ware",
+   "artPath": "art/detail/good-rope.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "mail",
+   "label": "Armor",
+   "category": "ware",
+   "artPath": "art/detail/good-mail.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "silk",
+   "label": "Silk",
+   "category": "ware",
+   "artPath": "art/detail/good-silk.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "spice",
+   "label": "Spice",
+   "category": "ware",
+   "artPath": "art/detail/good-spice.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "tea",
+   "label": "Tea",
+   "category": "ware",
+   "artPath": "art/detail/good-tea.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "porcelain",
+   "label": "Porcelain",
+   "category": "ware",
+   "artPath": "art/detail/good-porcelain.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "indigo",
+   "label": "Indigo",
+   "category": "ware",
+   "artPath": "art/detail/good-indigo.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "kola",
+   "label": "Kola Nuts",
+   "category": "ware",
+   "artPath": "art/detail/good-kola.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "ivory",
+   "label": "Ivory",
+   "category": "ware",
+   "artPath": "art/detail/good-ivory.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "books",
+   "label": "Books",
+   "category": "ware",
+   "artPath": "art/detail/good-books.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "furs",
+   "label": "Furs",
+   "category": "ware",
+   "artPath": "art/detail/good-furs.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "amber",
+   "label": "Amber",
+   "category": "ware",
+   "artPath": "art/detail/good-amber.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "grain",
+   "label": "Grain",
+   "category": "staple",
+   "artPath": "art/detail/good-grain.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "fruit",
+   "label": "Fruit",
+   "category": "staple",
+   "artPath": "art/detail/good-fruit.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "honey",
+   "label": "Honey",
+   "category": "staple",
+   "artPath": "art/detail/good-honey.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "meat",
+   "label": "Meat & Fish",
+   "category": "staple",
+   "artPath": "art/detail/good-meat.svg",
+   "artStatus": "ready"
+  }
+ ],
+ "clickableEntities": [
+  {
+   "id": "lord_joseph",
+   "artPath": "art/detail/entity-lord_joseph.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "villager_worker",
+   "artPath": "art/detail/entity-villager_worker.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "villager_farmer",
+   "artPath": "art/detail/entity-villager_farmer.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "villager_builder",
+   "artPath": "art/detail/entity-villager_builder.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "villager_child",
+   "artPath": "art/detail/entity-villager_child.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_militia",
+   "artPath": "art/detail/entity-unit_militia.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_swordsman",
+   "artPath": "art/detail/entity-unit_swordsman.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_archer",
+   "artPath": "art/detail/entity-unit_archer.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_knight",
+   "artPath": "art/detail/entity-unit_knight.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_raider",
+   "artPath": "art/detail/entity-unit_raider.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "haul_cart",
+   "artPath": "art/detail/entity-haul_cart.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "trade_caravan",
+   "artPath": "art/detail/entity-trade_caravan.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "trade_ship",
+   "artPath": "art/detail/entity-trade_ship.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "construction_site",
+   "artPath": "art/detail/entity-construction_site.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "raider_camp",
+   "artPath": "art/detail/entity-raider_camp.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "wood_grove",
+   "artPath": "art/detail/entity-wood_grove.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "crop_wheat",
+   "artPath": "art/detail/entity-crop_wheat.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "crop_barley",
+   "artPath": "art/detail/entity-crop_barley.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "crop_hemp",
+   "artPath": "art/detail/entity-crop_hemp.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "crop_flax",
+   "artPath": "art/detail/entity-crop_flax.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "crop_beans",
+   "artPath": "art/detail/entity-crop_beans.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "hero_sebastian",
+   "label": "Sebastian",
+   "category": "hero",
+   "artPath": "art/detail/entity-hero_sebastian.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "hero_sylade",
+   "label": "Sylade",
+   "category": "hero",
+   "artPath": "art/detail/entity-hero_sylade.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "hero_prometheus",
+   "label": "Prometheus",
+   "category": "hero",
+   "artPath": "art/detail/entity-hero_prometheus.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "hero_captain",
+   "label": "The Captain",
+   "category": "hero",
+   "artPath": "art/detail/entity-hero_captain.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_spear",
+   "label": "Spearman",
+   "category": "unit",
+   "artPath": "art/detail/entity-unit_spear.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_axe",
+   "label": "Axeman",
+   "category": "unit",
+   "artPath": "art/detail/entity-unit_axe.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_pike",
+   "label": "Pikeman",
+   "category": "unit",
+   "artPath": "art/detail/entity-unit_pike.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_heavy",
+   "label": "Man-at-Arms",
+   "category": "unit",
+   "artPath": "art/detail/entity-unit_heavy.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_guard",
+   "label": "King's Guard",
+   "category": "unit",
+   "artPath": "art/detail/entity-unit_guard.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_cross",
+   "label": "Crossbowman",
+   "category": "unit",
+   "artPath": "art/detail/entity-unit_cross.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_long",
+   "label": "Longbowman",
+   "category": "unit",
+   "artPath": "art/detail/entity-unit_long.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_rider",
+   "label": "Rider",
+   "category": "unit",
+   "artPath": "art/detail/entity-unit_rider.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_harch",
+   "label": "Horse Archer",
+   "category": "unit",
+   "artPath": "art/detail/entity-unit_harch.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_mender",
+   "label": "Mender",
+   "category": "unit",
+   "artPath": "art/detail/entity-unit_mender.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_lamp",
+   "label": "Lightbearer",
+   "category": "unit",
+   "artPath": "art/detail/entity-unit_lamp.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_hunter",
+   "label": "Raider Archer",
+   "category": "unit",
+   "artPath": "art/detail/entity-unit_hunter.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "unit_chief",
+   "label": "Raider Chief",
+   "category": "unit",
+   "artPath": "art/detail/entity-unit_chief.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "crop_rye",
+   "label": "Rye",
+   "category": "crop",
+   "artPath": "art/detail/entity-crop_rye.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "crop_oats",
+   "label": "Oats",
+   "category": "crop",
+   "artPath": "art/detail/entity-crop_oats.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "crop_greens",
+   "label": "Greens",
+   "category": "crop",
+   "artPath": "art/detail/entity-crop_greens.svg",
+   "artStatus": "ready"
+  },
+  {
+   "id": "crop_rest",
+   "label": "Fallow Pasture",
+   "category": "crop",
+   "artPath": "art/detail/entity-crop_rest.svg",
+   "artStatus": "ready"
+  }
+ ]
+}

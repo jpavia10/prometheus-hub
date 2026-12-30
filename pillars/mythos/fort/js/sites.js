@@ -1,9 +1,12 @@
+import { layHarvest, cropCart } from "./harvest.js";
+import { pressStock, pressLeft } from "./presshouse.js";
+import { kitchenStock, bakeryLeft } from "./bakehouse.js";
+import { timberOrigin } from "./milldrive.js";
 /* The building sites on the screen: for every job in realm.works, its mesh with the parts where they are at this moment, the faint house it will be while it
    waits, the builders at it, the dust, and the sound of it. What happens when is worked out once, in site.js. */
-import { HEAP } from "./lair.js"; import { sortAt, KINDS } from "./timber.js"; import { PILES } from "./crops.js"; import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js"; import { plot, unpack, around, dayOf, whereIs } from "./site.js"; import { toGeometry, Batch } from "./scene.js"; import { Laid } from "./laid.js"; import { bare, coreOf } from "./plan.js"; import { footFor, shows, TYPES, homely, plainPlan, planOf } from "./pieces.js"; import { coreKey, CORE_K } from "./estate.js"; import { FLOOR } from "./homes.js"; import { hash2 } from "./land.js"; import { placed, model } from "./draw.js"; import { Mesh } from "./build.js"; import { boxOf } from "./haul.js"; import { USE, PIECE, ARMS, lie, aboard, goodsOf, stocked } from "./goods.js";
-import { ROOM, bulk } from "./realm.js";
-/* what each kind of food is kept in at the granary; the rest is in sacks */
-const BIN = { beans: "p_pods", greens: "p_basket", fruit: "p_fruit" }, h1 = (n) => { const v = Math.sin(n * 127.1 + 3.7) * 43758.5453; return v - Math.floor(v); };
+import { HEAP } from "./lair.js"; import { sortAt, KINDS } from "./timber.js"; import { PILES } from "./crops.js"; import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js"; import { plot, unpack, around, dayOf, whereIs } from "./site.js"; import { toGeometry, Batch } from "./scene.js"; import { Laid } from "./laid.js"; import { bare, coreOf } from "./plan.js"; import { footFor, shows, TYPES, homely, plainPlan, planOf } from "./pieces.js"; import { coreKey, CORE_K } from "./estate.js"; import { FLOOR } from "./homes.js"; import { hash2 } from "./land.js"; import { placed, model } from "./draw.js"; import { Mesh } from "./build.js"; import { boxOf } from "./haul.js"; import { USE, PIECE, ARMS, lie, cartFrame, cartPiecePose, goodsOf } from "./goods.js";
+import { freight, handoffs, pads, slot, stage } from "./freight.js";
+import { paintStock } from "./stockyard.js";
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, fr = (v) => v - Math.floor(v), hyp = Math.hypot;
 const CLOTH = [[.16, .055, .035], [.045, .085, .13], [.20, .135, .045], [.075, .10, .045], [.12, .075, .04]];
 /* what the ground of a piece is made of, when there is no more to it than ground */
@@ -29,15 +32,24 @@ export class Sites {
   still(x, y) { for (const j of this.jobs.values()) if (j.still && j.b.x === x && j.b.y === y) return j.still; return null; }
   same(w, b, now, was) { if (w.k !== "grow" || !now || !was || homely(b.type) || b.type === "tower" || (w.was.level || 1) !== (b.level || 1)) return null; const at = (q, o) => { const K = coreOf(planOf(o)); return K && [q.x0 + K.i, q.y0 + K.j, K.up, q.face, K.n, K.w, K.d].join(); }; if (at(now, b) !== at(was, w.was)) return null; const K = coreOf(planOf(b)), big = K.n > 1; return { key: coreKey(b.type, big) + ":" + (b.level || 1), x: now.x0 + K.i + K.w / 2, y: this.ground(now) + K.up * FLOOR, z: now.y0 + K.j + K.d / 2, yaw: now.face * Math.PI / 2, k: big ? 1 : CORE_K }; }
   sync() {
+    // Extending a long cut can relocate a shared hoist several chunks away.
+    // Invalidate changed geometry only, never on a receipt or camera pan.
+    const plan=this.R.pitPlan;
+    if(plan!==this.pits){
+      for(const [key,tile] of plan?.grid||[]){
+        if(this.pits?.grid.get(key)?.signature!==tile.signature)this.S.touch(tile.x,tile.y);
+      }
+      this.pits=plan;
+    }
     const R = this.R, seen = new Set(); let made = 0; for (const id in R.works) { const w = R.works[id], b = R.about(id, w); if (!b) continue; seen.add(id); let j = this.jobs.get(id); const sig = [w.k, w.T, b.x, b.y, b.level, b.foot].join(); if (j && j.sig === sig) { j.w = w; j.b = b; continue; } if (made) continue; made++; if (j) this.drop(id); this.jobs.set(id, j = this.make(id, w, b, sig)); this.rehide(); }
     for (const id of [...this.jobs.keys()]) if (!seen.has(id)) this.drop(id, true);
   }
   make(id, w, b, sig) {
-    const H = this.R.haul, yard = (q) => { if (q && H) { q.carried = 1; if (w.need || w.salv) { const y = H.yard(id, w, b); q.yard = { x: y[0], y: y[1], a: y[2], b: y[3] }; } } return q; }; if (w.tiles) return this.lays(id, w, b, sig, yard);
+    const H = this.R.haul, yard = (q) => { if (q && H) { q.carried = 1; if((w.k==="up" || w.k==="grow" && q.plain) && w.need){q.bill=w.need;q.bond=w.bond;} if (w.need || w.salv) { const y = H.yard(id, w, b); q.yard = { x: y[0], y: y[1], a: y[2], b: y[3] }; } } return q; }; if (w.tiles) return this.lays(id, w, b, sig, yard);
     const S = this.S, now = w.k === "up" || w.k === "grow" ? this.spec(b) : null, was = w.k === "grow" ? this.spec(w.was) : w.k === "down" || w.k === "move" ? this.spec(b) : null, free = (x, y) => bare(this.L.name(x, y));
     const j = { id, w, b, sig, job: null, meshes: [], days: null, born: S.time, n: ++this.n, still: this.same(w, b, now, was), ask: [yard(now), yard(was), w.T, free] };
     /* the house it will be, faint, for as long as it waits; and where a moved one is going */
-    const to = w.k === "move" ? w.to : w.k === "up" || w.k === "grow" ? b : null; if (to) { const q = this.spec(to), own = !q.plain, key = own ? `${/[a-z]/.test(q.plan) ? "estate" : "home"}_${q.plan}_${q.face}_${q.own.join(".")}_${q.style}:${q.level}` : (to.foot ? "big_" : "") + to.type + ":" + (to.level || 1), p = q.plan.split("/"), show = (src) => { if (j.plan || this.jobs.get(id) !== j && j.shown) return; const c = new THREE.InstancedBufferGeometry(); for (const [n, a] of Object.entries(src.attributes)) if (n !== "iA" && n !== "iB") c.setAttribute(n, a); c.setIndex(src.index); c.setAttribute("iA", new THREE.InstancedBufferAttribute(new Float32Array([q.x0 + p[0].length / 2, this.ground(q), q.y0 + p.length / 2, own ? 0 : q.plain.yaw]), 4)); c.setAttribute("iB", new THREE.InstancedBufferAttribute(new Float32Array([0, .4, 0, own ? 1 : q.plain.k]), 4)); c.instanceCount = 1; const m = new THREE.Mesh(c, S.M.plan); m.frustumCulled = false; m.matrixAutoUpdate = false; m.renderOrder = 30; S.main.add(m); j.plan = m; }; if (q.core) show(toGeometry(((B) => { placed(B, q.core); model(B, key); return B; })(new Mesh(0)))); else S.when(key, 1, show); j.shown = 1; /* and what will stand there in the end is made while they build */ S.ready(to); }
+    const to = w.k === "move" ? w.to : w.k === "up" || w.k === "grow" ? b : null; if (to) { const q = this.spec(to), own = !q.plain, key = own ? `${/[a-z]/.test(q.plan) ? "estate" : "home"}_${q.plan}_${q.face}_${q.own.join(".")}_${q.style}:${q.level}` : q.plain.key, p = q.plan.split("/"), show = (src) => { if (j.plan || this.jobs.get(id) !== j && j.shown) return; const c = new THREE.InstancedBufferGeometry(); for (const [n, a] of Object.entries(src.attributes)) if (n !== "iA" && n !== "iB") c.setAttribute(n, a); c.setIndex(src.index); c.setAttribute("iA", new THREE.InstancedBufferAttribute(new Float32Array([q.x0 + p[0].length / 2, this.ground(q), q.y0 + p.length / 2, own ? 0 : q.plain.yaw]), 4)); c.setAttribute("iB", new THREE.InstancedBufferAttribute(new Float32Array([0, .4, 0, own ? 1 : q.plain.k]), 4)); c.instanceCount = 1; const m = new THREE.Mesh(c, S.M.plan); m.frustumCulled = false; m.matrixAutoUpdate = false; m.renderOrder = 30; S.main.add(m); j.plan = m; }; if (q.core) show(toGeometry(((B) => { placed(B, q.core); model(B, key); return B; })(new Mesh(0)))); else S.when(key, 1, show); j.shown = 1; /* and what will stand there in the end is made while they build */ S.ready(to); }
     return this.count(j);
   }
   /* walls, fields, lamps: the stretch marked out as it will be, and then laid piece by piece like any building */
@@ -67,39 +79,106 @@ export class Sites {
     this.sync(); const S = this.S; let moving = false; for (const j of this.jobs.values()) { const p = this.progress(j); if (j.job && j.p !== p) { j.p = p; j.B.array[2] = p; j.B.needsUpdate = true; moving = true; } if (j.plan) { const show = j.w.k === "move" || !j.job || p < .10; /* until the first stones are down, so there is always something there */ j.plan.visible = show; } }
     if (moving && S.time - (this.shaded || 0) > .2) { this.shaded = S.time; S.shadowDirty = true; } return moving || !!this.R.haul && this.R.haul.hands.some((h) => h.st !== "idle" || h.t < 3);
   }
-  /* everything on its way and everything set down: ten to a piece, on shoulders, on carts, at the sites and in the heaps. What is seen is what is there */
+  /* everything on its way and everything set down: whole construction materials and packaged wares, on shoulders, on carts, at the sites and in the heaps. What is seen is what is there */
   carry(T, size, big) {
     const S = this.S, L = this.L, H = this.R.haul, R = this.R, Q = S.laid, near = (x, y, r = 150) => { const c = S.project(x, L.heightAt(x, y), y); return c[0] > -r && c[1] > -r && c[0] < S.w + r && c[1] < S.h + r + 40; };
     Q.begin(); /* a harvest, by kind: sheaves laid ears inward, layer on layer; baskets side by side */
-    const rick = (id, y) => { if (!near(y.x, y.y)) return; Q.heap(id, Object.entries(y.kinds).map(([c, v]) => c + Math.min(108, Math.ceil(v / PIECE - .05))).join() + "@" + y.x + "," + y.y, (add) => { let u = 0; for (const c in y.kinds) { const n = Math.min(108, Math.ceil(y.kinds[c] / PIECE - .05)), kit = PILES[c], sh = kit === "p_sheaf", per = sh ? 12 : 10; if (!n) continue; for (let k = 0; k < n; k++) { const i = k % per, l = Math.floor(k / per), X = y.x + u + (i % (per / 2) - (per / 2 - 1) / 2) * (sh ? .078 : .084), Y = y.y + (i < per / 2 ? -.062 : .062), q = hash2(k, y.x * 8 | 0, 3); add(kit, X, L.heightAt(X, Y) + l * (sh ? .044 : .040) + .004, Y, (i < per / 2 ? 0 : Math.PI) + (q - .5) * .16, q); } u += .56; } }); };
+    const rick = (id,y) => { if (near(y.x,y.y)) layHarvest(Q,L,id,y); };
     const pile = (id, goods, x, y, a, b, W = null) => { if (!near(x, y)) return; const N = USE.map((g) => Math.min(120, Math.ceil((goods[g] || 0) / PIECE - .05))), wood = (k) => (W ? sortAt(W, k * PIECE + PIECE / 2, goods.logs || 0) : ""); Q.heap(id, N.join() + (W ? "w" + KINDS.map((k) => Math.round((W[k] || 0) / PIECE)).join() : "") + "@" + x + "," + y, (add) => { const yaw = Math.atan2(a, b); for (const [w, g] of USE.entries()) { const n = N[w]; for (let k = 0; k < n; k++) { const [u, o, h, long] = lie(g, k), q = hash2(k, x * 8 | 0, 3), X = x + b * u + a * (o - .10), Y = y - a * u + b * (o - .10); add("p_" + g + (g === "logs" ? wood(k) : ""), X, L.heightAt(X, Y) + h + .004, Y, yaw + (long ? (q - .5) * .05 : (q - .5) * .22), q); } } }); };
-    for (const id in R.works) { const w = R.works[id], b = R.about(id, w); if (!b || !w.need) continue; const y = H.yard(id, w, b); pile("w" + id, H.lies(w), y[0], y[1], y[2], y[3]); if (w.src) pile("s" + id, H.left(id, w), w.src[0], w.src[1], w.src[2] || 0, w.src[3] ?? 1); }
-    for (const id in R.works) { const w = R.works[id]; if (w.k !== "move" || w.eta > 0 || !w.hands) continue; const b = R.about(id, w), y = H.yard(id, w, b), all = goodsOf(R.worth(b), b.type, b.level || 1), o = {}; for (const g in all) o[g] = all[g] * w.t / w.T; pile("m" + id, o, y[0], y[1], y[2], y[3]); } for (const h of H.heaps) pile("h" + h.x + "," + h.y, h.goods, h.x, h.y, 0, 1); /* what the raiders have carried off lies in their camp */ if (R.lair && R.lair.on) pile("lair", R.lair.hoard, R.lair.x + HEAP[0], R.lair.y + HEAP[1], 0, 1); if (R.yards) for (const [k, y] of R.yards) if (y.kinds) rick("y" + k, y); else if (y.b.foot) pile("y" + k, y.goods, y.x + .42, y.y - .12, 0, 1, y.woods); else pile("y" + k, y.goods, y.x, y.y, 0, 1, y.woods);
-    this.stock(); this.grain(); Q.end(T); /* which wood somebody has on his shoulder or on the cart: what lies where it came from */ let every = -1; const shoulder = (h) => { const Z = R.timber; if (!Z) return ""; const y = h.of && R.yards && R.yards.get(h.of), r = fr(h.id * .618 + .3); if (y && y.woods) return sortAt(y.woods, r * Math.max(1, y.goods.logs || 0), y.goods.logs || 0); if (every < 0) every = Z.all(); return sortAt(Z.stock, r * every, every); };
+    const flow = handoffs(H), landing = new Map();
+    for (const id in R.works) {
+      const w=R.works[id], b=R.about(id,w);
+      if (!b || !w.need) continue;
+      const y=H.yard(id,w,b), [x,z,a,c]=y, goods=H.lies(w), yaw=Math.atan2(a,c);
+      const base=L.heightAt(x,z)+.007;
+      landing.set(id,{x,z,a,c,base,yaw,goods:{...goods}});
+      for (const [g,n] of Object.entries(flow.at.get(id)||{})) goods[g]=(goods[g]||0)+n;
+      if (near(x,z,Math.max(150,S.cam.z))) {
+        const loose = {}, runs = [];
+        for (const g in goods) {
+          if (!pads[g]) loose[g]=goods[g];
+          else if (goods[g]>=1) runs.push(g+Math.floor(goods[g]+1e-7));
+        }
+        if (runs.length) Q.heap("skids/"+id,[x,z,yaw,base,...runs].join(),add=>{
+          const place=(name,u,v,h,k,i)=>add(name,x+c*u+a*v,base+h,z-a*u+c*v,yaw,fr(i*.618),k);
+          for (const g of ["stone","logs","beams","planks"]) {
+            if (goods[g]>=1) place("stage_skid",pads[g][0],pads[g][1],0,1,0);
+          }
+          stage(goods,place);
+        });
+        if (Object.keys(loose).length) pile("w"+id,loose,x,z,a,c);
+      }
+      if (w.src) pile("s"+id,H.left(id,w),w.src[0],w.src[1],w.src[2]||0,w.src[3]??1);
+    }
+    for (const id in R.works) { const w = R.works[id]; if (w.k !== "move" || w.eta > 0 || !w.hands) continue; const b = R.about(id, w), y = H.yard(id, w, b), all = goodsOf(R.worth(b), b.type, b.level || 1), o = {}; for (const g in all) o[g] = all[g] * w.t / w.T; pile("m" + id, o, y[0], y[1], y[2], y[3]); } for (const h of H.heaps) pile("h" + h.x + "," + h.y, h.goods, h.x, h.y, 0, 1); /* what the raiders have carried off lies in their camp */ if (R.lair && R.lair.on) pile("lair", R.lair.hoard, R.lair.x + HEAP[0], R.lair.y + HEAP[1], 0, 1); if (R.yards) for (const [k, y] of R.yards) if (y.kinds) rick("y" + k, y); else if (pressStock(S,y)) {
+      const rest=pressLeft(y);
+      if(Object.values(rest).some(n=>n>0))pile("y"+k,rest,y.x,y.y,0,1);
+    } else if (kitchenStock(S,y)) {
+      const rest=bakeryLeft(y);
+      if(Object.values(rest).some(n=>n>0))pile("y"+k,rest,y.x,y.y,0,1,y.woods);
+    } else if (y.b.foot) {
+      // The close-up stock is already on the landing or drying racks.
+      if (S.cam.z > 13 && (y.b.type === "sawmill" || y.b.type === "lumber") &&
+          !this.hides(y.b.x,y.b.y) && timberOrigin(y.b,L)) continue;
+      pile("y" + k, y.goods, y.x + .42, y.y - .12, 0, 1, y.woods); } else if (y.faces && S.cam.z>13 && !this.hides(y.b.x,y.b.y)) {
+      // The working face already carries the shared stone rack. Clay and sand
+      // still go to their original shipping point.
+      const {stone,...other}=y.goods;
+      if(Object.values(other).some(n=>n>0))pile("y"+k,other,y.x,y.y,0,1,y.woods);
+    } else pile("y" + k, y.goods, y.x, y.y, 0, 1, y.woods);
+    paintStock(this, FLOOR, flow.stores); Q.end(T); /* which wood somebody has on his shoulder or on the cart: what lies where it came from */ let every = -1; const shoulder = (h) => { const Z = R.timber; if (!Z) return ""; const y = h.of && R.yards && R.yards.get(h.of), r = fr(h.id * .618 + .3); if (y && y.woods) return sortAt(y.woods, r * Math.max(1, y.goods.logs || 0), y.goods.logs || 0); if (every < 0) every = Z.all(); return sortAt(Z.stock, r * every, every); };
     for (const h of H.hands) { if (h.st === "idle" && (h.of || h.t > 2.6) || !near(h.x, h.y)) continue; const full = ["carry", "drop", "back", "put"].includes(h.st), going = ["go", "carry", "take", "back"].includes(h.st), sd = fr(h.id * .377 + .11), man = T.town && T.town.part ? T.town.part("h" + h.id, (p) => !!h.of && p.w === (R.yards && R.yards.get(h.of) || { b: {} }).b.id, (p) => !p.w && R.people.age(p) >= 14, (p) => p.w !== "crew" && R.people.age(p) >= 14) : null, o = man ? R.people.look(man) : null, who = o ? o.who : h.id % 3 === 1 ? "bearded" : "man", col = [...CLOTH[(o ? o.coat : h.id) % CLOTH.length], 0];
       if (!h.cart) { const g = USE.find((k) => h.load && h.load[k] > 0), side = .07, x = h.x - Math.cos(h.a) * side * (h.id & 1 ? 1 : -1) * .8, y = h.y + Math.sin(h.a) * side * (h.id & 1 ? 1 : -1) * .8, A = [x, L.heightAt(x, y) + .02, y, h.a], B = [going ? full ? 6 : 1 : h.st === "idle" ? 0 : 5, going ? h.walked * 26 : S.time * 2.4 + sd * 40, sd, size * (.94 + .1 * sd)]; T.push(T.crew(who), A, B, col); if (man) S.hits.push([man, x, A[1], y, 1]); if (full && g) T.push(T.crew(g === "food" && PILES[h.kind] ? PILES[h.kind] === "p_sheaf" ? "carrywheat" : "basketg" : ARMS[g] + (g === "logs" ? shoulder(h) : "")), A, B, col); T.push(T.under, [x, A[1], y, .095 * big], [.3, 0, 0, 0]); continue; }
-      const x = h.x, y = h.y, bx = x + (h.bx - x) * big, by = y + (h.by - y) * big, yaw = Math.atan2(x - bx, y - by), gh = L.heightAt(bx, by) + .01, c = Math.cos(yaw), s = Math.sin(yaw); T.push(T.kit("cart"), [bx, gh, by, yaw], [0, sd, 0, big]); T.push(T.under, [bx, gh, by, .30 * big], [.42, 0, 0, 0]); T.push(T.crew("horse"), [x, L.heightAt(x, y) + .01, y, yaw], [going ? 13 : 12, going ? h.walked * 24 : S.time * .8 + sd * 9, sd, size * .97], [[.2, .1, .05, 0], [.11, .06, .035, 0], [.30, .24, .17, 0]][h.id % 3]); T.push(T.under, [x, L.heightAt(x, y) + .01, y, .15 * big], [.4, 0, 0, 0]);
-      /* loading and unloading go piece by piece */ if (h.load && (full || h.st === "load" || h.st === "lift")) { const P = aboard(h.load), long = h.st === "load" || h.st === "lift" ? 2.4 : 2, k = full && going ? 1 : h.st === "load" || h.st === "lift" ? 1 - h.t / long : h.t / long; for (let i = 0; i < Math.ceil(P.length * Math.max(0, Math.min(1, k))); i++) { const [g, px, pz, ph] = P[i]; T.push(T.kit("p_" + g + (g === "logs" ? shoulder(h) : "")), [bx + (px * c + pz * s) * big, gh + ph * big, by + (-px * s + pz * c) * big, yaw], [0, fr(i * .37 + sd), 0, big]); } }
+      const x = h.x, y = h.y, bx = x + (h.bx - x) * big, by = y + (h.by - y) * big, yaw = Math.atan2(x - bx, y - by), gh = L.heightAt(bx, by) + .01, c = Math.cos(yaw), s = Math.sin(yaw); T.push(T.kit(cartFrame(h.load)), [bx, gh, by, yaw], [0, sd, 0, big]); T.push(T.under, [bx, gh, by, .30 * big], [.42, 0, 0, 0]); T.push(T.crew("horse"), [x, L.heightAt(x, y) + .01, y, yaw], [going ? 13 : 12, going ? h.walked * 24 : S.time * .8 + sd * 9, sd, size * .97], [[.2, .1, .05, 0], [.11, .06, .035, 0], [.30, .24, .17, 0]][h.id % 3]); T.push(T.under, [x, L.heightAt(x, y) + .01, y, .15 * big], [.4, 0, 0, 0]);
+      if (h.load && (full || h.st==="load" || h.st==="lift")) {
+        const P=(h.st==="lift"&&R.yards?.get(h.yard)?.kinds?[]:cropCart(h)) || flow.carts.get(h) || freight(h.load), side=h.id&1?1:-1;
+        const target=h.st==="drop" && landing.get(h.w);
+        const wood=h.load.logs ? shoulder(h) : "";
+        for (const [i,[g,ox,oz,oh,kit,scale,index,f=0]] of P.entries()) {
+          const [px,pz,ph,angle]=f ? cartPiecePose(g,ox,oz,oh,yaw,f,side) : [ox,oz,oh,yaw];
+          let X=bx+(px*c+pz*s)*big, Z=by+(-px*s+pz*c)*big, Y=gh+ph*big, turn=angle;
+          if (f && target && pads[g]) {
+            const d=target, [u,v,rise]=slot(g,Math.floor(d.goods[g]||0)+index);
+            const t=f*f*(3-2*f);
+            X+=(d.x+d.c*u+d.a*v-X)*t;
+            Z+=(d.z-d.a*u+d.c*v-Z)*t;
+            Y+=(d.base+rise-Y)*t + (g==="logs"?.032:.095)*Math.sin(f*Math.PI);
+            turn+=Math.atan2(Math.sin(d.yaw-angle),Math.cos(d.yaw-angle))*t;
+          }
+          T.push(T.kit(kit+(g==="logs"?wood:"")), [X,Y,Z,turn], [0,fr(i*.37+sd),0,scale*big]);
+        }
+      }
       /* the driver walks at the horse's head */ const mx = x + (c * .13 + s * .02) * big, my = y + (-s * .13 + c * .02) * big, A = [mx, L.heightAt(mx, my) + .02, my, yaw], B = [going ? 1 : 5, going ? h.walked * 26 : S.time * 2.4 + sd * 20, sd, size]; T.push(T.crew(who), A, B, col); if (man) S.hits.push([man, mx, A[1], my, 1]); T.push(T.under, [mx, A[1], my, .095 * big], [.3, 0, 0, 0]); }
-  }
-  /* and in front of each granary its share of what there is to eat, kind by kind: sacks of corn and flour, baskets of beans, greens and fruit. A full granary has a full yard */
-  grain() {
-    const S = this.S, R = this.R, L = this.L; if (R.free || !R.pantry) return; const G = R.w.town().filter((b) => b.type === "granary" && b.foot && !(R.works[b.id] && (R.works[b.id].k === "up" || R.works[b.id].k === "move"))); if (!G.length) return; R.pantry(); const room = (b) => ROOM(b.level || 1) * (1 + .85 * (bulk(b) - 1)), all = G.reduce((a, b) => a + room(b), 0), kinds = Object.entries(R.larder).filter(([, n]) => n >= 1).sort((a, b) => b[1] - a[1]);
-    for (const b of G) { const f = b.foot, K = f[5] && coreOf(f[5]), r = f[4], x = b.x - f[0] + (K ? K.i + K.w / 2 : f[2] / 2), y = b.y - f[1] + (K ? K.j + K.d / 2 : f[3] / 2), p = S.project(x, L.heightAt(x, y), y); if (p[0] < -200 || p[1] < -200 || p[0] > S.w + 200 || p[1] > S.h + 200) continue; const share = room(b) / all, unit = 12.5 * room(b), many = kinds.map(([k, v]) => [k, Math.ceil(v * share / unit)]), yaw = r * Math.PI / 2, c = Math.cos(yaw), s = Math.sin(yaw), h0 = this.ground({ x0: b.x - f[0], y0: b.y - f[1], plan: f[5] || "11/11" }) + .03 + (K ? K.up * FLOOR : 0);
-      S.laid.heap("g" + b.id, many.join(";") + "@" + x + "," + y, (add) => { let n = 0; for (const [k, v] of many) { const kit = BIN[k] || "p_food", m = Math.min(72 - n, v); for (let i = 0; i < m; i++, n++) { const col = Math.floor(n / 9), u = (col < 4 ? -.86 + col * .155 : .24 + (col - 4) * .155) + (h1(n) - .5) * .02, lay = n % 9, z = .55 + (lay % 3) * .145 + (h1(n + 9) - .5) * .02, h = Math.floor(lay / 3) * .058; add(kit, x + c * u + s * z, h0 + h, y - s * u + c * z, yaw + (h1(n * 3) - .5) * .7, h1(n), 1.7); } if (n >= 72) break; } }); }
-  }
-  /* the stores themselves: in front of each warehouse its share of all he has, a hundred to a stack; before he has one, beside the settlers' wagons */
-  stock() {
-    const S = this.S, L = this.L, H = this.R.haul, R = this.R; if (R.free) return; const W = R.w.town().filter((b) => b.type === "warehouse" && b.foot && !(R.works[b.id] && (R.works[b.id].k === "up" || R.works[b.id].hands && !R.works[b.id].eta))), all = W.reduce((a, b) => a + (b.level || 1), 0), have = H.kept(), at = W.length ? W.map((b) => { const f = b.foot, r = f[4], a = [0, 1, 0, -1][r], c = [1, 0, -1, 0][r], x = b.x - f[0] + f[2] / 2, y = b.y - f[1] + f[3] / 2; return [x + a * .70, y + c * .70, a, c, (b.level || 1) / all, 2.72]; }) : R.w.camp && !L.name(Math.floor(R.w.camp[0]), Math.floor(R.w.camp[1])) ? [[R.w.camp[0], R.w.camp[1], 0, 1, 1, 3.2]] : [];
-    for (const [i, [x, y, a, c, share, w]] of at.entries()) { const p = S.project(x, L.heightAt(x, y), y); if (p[0] < -200 || p[1] < -200 || p[0] > S.w + 200 || p[1] > S.h + 200) continue; const o = {}; for (const g in have) o[g] = have[g] * share; const yaw = Math.atan2(a, c), h0 = W.length ? this.ground({ x0: Math.round(x - a * .70 - (c ? 1.5 : 1)), y0: Math.round(y - c * .70 - (c ? 1 : 1.5)), plan: c ? "111/111" : "11/11/11" }) + .03 : null; /* whole stacks hardly ever change; the loose pieces beside them do, whenever somebody brings or fetches something */ const Z = R.timber, had = o.logs || 0, wood = Z && had ? Object.fromEntries(KINDS.map((k) => [k, Z.stock[k] * share])) : null; let deep = 0; /* the timber by its kinds: the others lie undermost, then oak, pine, ash and yew */ const all = stocked(o, w).map((q) => { if (q[0] !== "logs" || !wood) return q; const n = q[1] ? PIECE * 10 : PIECE, v = deep + n / 2; deep += n; return ["logs" + sortAt(wood, v, had), ...q.slice(1)]; }), key = (v) => v.map(([g, , u, d, h]) => g + u.toFixed(2) + d.toFixed(2) + h.toFixed(2)).join(), lay = (v) => (add) => { for (const [g, whole, u, d, h] of v) { const X = x + c * u + a * d, Y = y - a * u + c * d; add((whole ? "s_" : "p_") + g, X, (h0 ?? L.heightAt(X, Y) + .004) + h, Y, yaw, fr(u * 7.3 + h)); } }; for (const v of [1, 0]) { const M = all.filter((q) => q[1] === v); S.laid.heap((v ? "S" : "P") + i, key(M) + "@" + x + "," + y, lay(M), v === 1); } }
   }
   /* the builders: drawn by army.js with everyone else */
   draw(T, K, big) {
     const S = this.S, L = this.L, size = K * big; S.laid = S.laid || new Laid(S, Batch, (name) => T.kit(name)); if (S.cam.z < 11 || !this.R.haul) S.laid.clear(); if (S.cam.z < 11) return; if (this.R.haul) this.carry(T, size, big); for (const j of this.jobs.values()) { const { w, job } = j; if (!w.hands || !job) continue; const c = S.project(job.ox, j.g, job.oz); if (c[0] < -400 || c[1] < -400 || c[0] > S.w + 400 || c[1] > S.h + 500) continue; const days = this.days(j, this.hands(w));
       const t = w.t, night = 0; void night; days.forEach((d, i) => { if (!d && !(w.eta > 0)) return; const sd = fr(hash2(job.ox * 2 | 0, job.oz * 2 | 0, 40 + i) + i * .29), man = T.town && T.town.part ? T.town.part(`b${j.id}:${i}`, (p) => p.w === "crew", (p) => !p.w && this.R.people.age(p) >= 14, (p) => this.R.people.age(p) >= 14) : null, o = man ? this.R.people.look(man) : null, who = o ? o.who : i % 3 === 1 ? "bearded" : "man", col = CLOTH[(o ? o.coat : i * 2 + (job.ox | 0)) % CLOTH.length]; let q; if (w.eta > 0) { const P = j.come || [w.from || job.yard, job.yard], D = P.map((p, k) => k ? hyp(p[0] - P[k - 1][0], p[1] - P[k - 1][1]) : 0), all = D.reduce((a, v) => a + v, 0), tot = this.R.free ? .4 : Math.max(1.5, Math.min(12, all / 1.6)); let s = clamp(1 - w.eta / tot - i * .03, 0, 1) * all, k = 1; while (k < P.length - 1 && s > D[k]) { s -= D[k]; k++; } const a = P[k - 1], b = P[k] || a, f = clamp(s / (D[k] || 1), 0, 1), dx = b[0] - a[0], dz = b[1] - a[1]; q = { p: [a[0] + dx * f + (i - 1) * .12, 0, a[1] + dz * f + (i % 2) * .12], a: Math.atan2(dx, dz), act: 1, walked: S.time * 1.1, gear: ["hammer"] }; } else q = whereIs(d, t);
-        const [x, h, y] = q.p; if (w.wait && (q.act === 4 && !q.climb || q.act === 5)) q = { ...q, act: 0, gear: null }; /* nothing to build with: he waits for the next load */ const H = h > .02 ? j.g + h : L.heightAt(x, y) + .02, a = q.a ?? sd * 6.28; let ph = q.act === 1 || q.act === 6 ? (q.walked || 0) * 26 : q.act === 4 ? S.time * (q.climb ? 7 : 6.2) + sd * 40 : S.time * 2.6 + sd * 40; const At = [x, H, y, a], Bt = [q.act, ph, sd, size * (.94 + .1 * sd)], Ct = [...col, 0]; T.push(T.crew(who), At, Bt, Ct); if (man) S.hits.push([man, x, H, y, 1]); if (q.gear) for (const g of q.gear) T.push(T.crew(g), At, Bt, Ct); T.push(T.under, [x, H, y, .095 * big], [.3, 0, 0, 0]);
-        /* a knock with each blow, and dust where stone is set down */ if (q.act === 4 && !q.climb && this.sound) { const beat = Math.floor((ph + 1.2) / 6.283); d && d.beat !== undefined && beat !== d.beat && this.sound("wood", x, y); if (d) d.beat = beat; } });
+        const [x,h,y]=q.p, stopped=w.wait||w.held;
+        // Position, gait and tool strokes share the work clock. A suspended
+        // timber stays supported while the next delivery is late.
+        if(stopped && q.elapsed!==undefined && q.act!==30) q={...q,act:0,gear:null};
+        const H=h>.02?j.g+h:L.heightAt(x,y)+.02, a=q.a??sd*6.28;
+        const pace=q.act===30?5.6:q.act===29?7.4:q.act===32?6.2:2.6;
+        const ph=q.walked!==undefined?q.walked*(q.climb?38:26):(q.elapsed??t)*pace+(q.act===30?i*3.14:0);
+        const At = [x, H, y, a], Bt = [q.act, ph, sd, size * (.94 + .1 * sd)], Ct = [...col, 0]; T.push(T.crew(who), At, Bt, Ct); if (man) S.hits.push([man, x, H, y, 1]); if (q.gear) for (const g of q.gear) T.push(T.crew(g), At, Bt, Ct); T.push(T.under, [x, H, y, .095 * big], [.3, 0, 0, 0]);
+        if((q.act===32||q.act===29)&&!stopped){
+          const beat=Math.floor(ph/6.2831853-.76);
+          if(this.sound&&d.stroke===q.act&&beat===d.beat+1)this.sound("wood",x,y);
+          d.beat=beat;d.stroke=q.act;
+        } else if(d)d.stroke=0;
+      });
       /* the wagon with what it takes */ const k = job.cart; if (k && w.eta <= 0) { const p = w.t / w.T, wag = (d, home) => { const X = k.x + k.a * d, Y = k.z + k.b * d, h = L.heightAt(X, Y) + .01, a = Math.atan2(k.a, k.b) + (home ? 0 : Math.PI), going = d > .01 && !(p > k.there && p < k.off), sx = Math.sin(a), cz = Math.cos(a), hx = X + sx * .60 * big, hy = Y + cz * .60 * big; T.push(T.kit("wagon"), [X, h, Y, a], [0, .5, 0, big]); T.push(T.under, [X, h, Y, .30 * big], [.42, 0, 0, 0]); T.push(T.crew("horse"), [hx, L.heightAt(hx, hy) + .01, hy, a], [going ? 13 : 12, going ? d * 24 : S.time * .8, fr(job.ox * .37), size * .97], [.2, .1, .05, 0]); T.push(T.under, [hx, L.heightAt(hx, hy) + .01, hy, .15 * big], [.4, 0, 0, 0]); }; if (p < k.there) wag(k.run * (1 - p / k.there), false); else if (p < k.off) wag(0, false); else { const d = (w.t - k.off * w.T) * .75; if (d < k.run) wag(d, true); } }
-      const cue = w.eta > 0 ? null : job.cues.find((c) => c.a * job.secs <= t && c.b * job.secs > t); if (cue && ["ground", "footing", "chimney"].includes(cue.name) || cue && cue.gone) for (let i = 0; i < 5; i++) { const k = fr(S.time * .55 + i * .2); T.push(T.under, [cue.x + (hash2(i, 3, 1) - .5) * .5 * (1 + k), j.g + Math.min(cue.y, 1) * .8 + .03 + k * .22, cue.z + (hash2(i, 5, 2) - .5) * .5 * (1 + k), .16 + .30 * k], [0, -.55 * (1 - k) * Math.min(1, k * 5), 0, 0]); } }
+      const cue=w.eta>0||w.wait||w.held?null:job.cues.find(c=>c.a*job.secs<=t&&c.b*job.secs>t);
+      if(cue&&(cue.gone||["ground","footing","chimney"].includes(cue.name))){
+        const age=fr((t-cue.a*job.secs)*1.18+.24);
+        if(age<.54)for(let i=0;i<4;i++){
+          const k=age/.54;
+          T.push(T.under,[cue.x+(hash2(i,3,1)-.5)*(.09+k*.24),j.g+cue.y+.015+k*.09,
+            cue.z+(hash2(i,5,2)-.5)*(.09+k*.24),.042+.105*k],
+            [0,-.34*(1-k)*Math.min(1,k*6),0,0]);
+        }
+      }
+    }
   }
 }

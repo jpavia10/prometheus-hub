@@ -1,0 +1,10 @@
+# Fort art & architecture inventory (fort148)
+
+Machine-readable: `fort-art-architecture-inventory.json` (same folder). Generated 2026-12-28 after PR #271 merge `78e1d95`.
+
+- 138 building/piece types; Neon inspection plates 512 total (393 building/level, 77 goods, 42 clickable entities). Plates are inspection illustrations, not textures/geometry/animation.
+- Gemini atlases: `pillars/mythos/fort/art/*.webp` packed sheets (fort129); detail plates in `art/detail/*.svg`.
+- No MODELS entry (mostly surfaces/links/flora rendered by other paths; only `stairs` is a building gap per manifest astraGaps): wall, gate, tower, stairs, palisade, moat, bridge, farm, orchard, pasture, vineyard, quarry, road, street, plaza, garden, pond, fence, hedge, tree, pine, birch, willow, blossom, meadow, lavender, aqueduct.
+- No interior layout (87): wall, gate, tower, stairs, palisade, archer, watchfire, ballista, catapult, moat, bridge, roundhouse, farm, orchard, pasture, vineyard, lumber, mine, quarry, well, greenhouse, sawmill, curing, dairy, smokehouse, saltworks, beehive, haystack, dock, market, kiln, glassworks, limekiln, masonry, dyehouse, sty, coop, ropewalk, charcoal, graveyard, road, street, plaza, garden, pond, fence, hedge, arch, torch, lantern, fountain, statue, banner, tree, pine, birch, willow, blossom, boulder, reeds, meadow, lavender, stall, cart, campfire, tent, brazier, flowers, planter, rosearch, pergola, rosegarden, rider, bench, sundial, signpost, barrels, crates, woodpile, weapons, target, scarecrow, shrine, eldertree, aqueduct, orrery, cascade.
+- Reusable: millhouse/milldrive/milliron (batch machinery), woodyard/woodlanding (inventory stock), woodwatch (Watch work), quarrykit/stonework (gantry/crane + shared pickup), detailpanel/inspect (non-mutating inspection), sites/site staged construction. Warehouse-specific build choreography still missing (generic staged construction only).
+- Canonical sources: pieces.js TYPES/FOOT, realm.js costs/production, goods.js/bills.js, models.js/big.js/decor.js geometry, inside.js interiors.
