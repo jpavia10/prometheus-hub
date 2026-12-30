@@ -57,7 +57,7 @@ export function survey(key, model) {
     return poly.call(this, pts, o);
   };
   try { model(B, key); } catch (_) { /* what it has said so far still holds */ }
-  return { doors, windows };
+  /* the drawing itself is kept for the shell and the yard: a large house takes a while to draw */ return { doors, windows, mesh: B };
 }
 
 /* ---------- made to be seen from close by ---------- */
@@ -66,8 +66,8 @@ export function survey(key, model) {
 const h1 = (n) => { const x = Math.sin(n * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
 /* kinds of plain color with a skin of its own (see inShader): hewn stone, glazed clay, bread */ const HEWN = 1, CLAY = 2, CRUST = 3;
 /* a box of masonry: every stone by itself, with a hollow joint round it, the courses of unequal height, black with soot round a mouth of fire. soot: how high the blackest place is; 0: none */
-export function stones(B, x, y, z, w, h, d, c, soot = 0) {
-  const skin = .0035; B.plain++; B.box(x, y, z, w - skin * 2, h, d - skin * 2, { m: 0, win: HEWN, c: tone(c, .42), ao: .8 }); B.plain--;
+export function stones(B, x, y, z, w, h, d, c, soot = 0, core = true) {
+  const skin = .0035; if (core) { B.plain++; B.box(x, y, z, w - skin * 2, h, d - skin * 2, { m: 0, win: HEWN, c: tone(c, .42), ao: .8 }); B.plain--; }
   const seed = x * 31 + z * 17 + w * 7; let v = y, row = 0;
   while (v < y + h - .004) {
     let t = .020 + .013 * h1(seed + row * 3.1); if (y + h - v - t < .014) t = y + h - v; const shift = h1(seed + row * 5.7);
@@ -113,7 +113,7 @@ function blaze(B, x, y, z, seed) {
 /* A mesh that keeps the furniture and only writes down the slabs and the low walls. inside.js draws both straight on the floor and
    everything else set down somewhere (Mesh.at), and nothing else there is as high as HEAD or as thin as a slab */
 class Listener extends Mesh {
-  constructor(y) { super(0); this.y = y; this.deep = 0; this.rooms = undefined; this.plan = []; this.pieces = []; this.fires = []; this.tops = []; this.wicks = []; this.plain = 0; }
+  constructor(y) { super(0); this.y = y; this.deep = 0; this.rooms = undefined; this.plan = []; this.pieces = []; this.fires = []; this.tops = []; this.later = []; this.wicks = []; this.plain = 0; }
   /* every piece of furniture is remembered by itself, so that one that would block a doorway can be left out */
   at(...a) {
     const from = this.idx.length; let T; this.deep++; const fn = a[4]; a[4] = (B) => { T = this.T; return fn(B); }; try { return super.at(...a); } finally { if (!--this.deep && this.idx.length > from) this.pieces.push([from, this.idx.length, T]); }
@@ -121,7 +121,7 @@ class Listener extends Mesh {
   box(x, y, z, w, h, d, o) {
     if (this.deep) {
       if (this.plain) return super.box(x, y, z, w, h, d, o);
-      if (o.m === M.RUBBLE && h > .15) { if (z < 0 && y === 0) this.fires.push({ T: this.T, w }); return stones(this, x, y, z, w, h, d, o.c, .13); }
+      if (o.m === M.RUBBLE && h > .15) { if (z < 0 && y === 0) this.fires.push({ T: this.T, w }); /* its stones are laid later, one part of it at a time: until then it is as large as they are */ this.later.push({ T: this.T, a: [x, y, z, w, h, d, o.c, .13] }); return super.box(x, y, z, w - .007, h, d - .007, { m: 0, win: HEWN, c: tone(o.c, .42), ao: .8 }); }
       /* a table's top: on it there is a candle at night */ if (h === .014 && y === .100) this.tops.push({ T: this.T, w, d });
       return super.box(x, y, z, w, h, d, o);
     }
@@ -169,8 +169,8 @@ class Listener extends Mesh {
   }
 }
 
-export function hear(I, f) {
-  const y = I.base + f * I.storey + .012, B = new Listener(y), uses = I.draw(B, f), rooms = [];
+export function hear(I, f, bare = false) {
+  const y = I.base + f * I.storey + .012, B = new Listener(y); if (bare) { B.plain = 1; B.poly = () => B; } const uses = I.draw(B, f), rooms = [];
   for (const q of B.plan) {
     const r = { x0: q.x0, x1: q.x1, z0: q.z0, z1: q.z1, round: q.round, gap: q.gap, floor: q.floor, wall: q.wall || { m: M.PLASTER, c: "#e6dabd" }, part: [], t: [], doors: [] };
     for (let s = 0; s < 4; s++) {
@@ -192,16 +192,18 @@ export const clear = (r) => ({ x0: r.x0 + r.t[3], x1: r.x1 - r.t[1], z0: r.z0 + 
 
 /* What stands in the way of a man, on a fine net: everything between his shin and his chin */
 export class Cover {
-  constructor(B, y, cell = .03, from = .045, to = .23) {
-    this.cell = cell; this.on = new Set(); const p = B.p, I = B.idx, lo = y + from, hi = y + to;
+  /* on: between his shins and his chin. high: at the height of his eyes, where a camera would be in it */
+  constructor(B, y, cell = .03) {
+    this.cell = cell; this.on = new Set(); this.high = new Set(); const p = B.p, I = B.idx, lo = y + .045, hi = y + .23, up = y + .19, top = y + .31;
     for (let t = 0; t < I.length; t += 3) {
-      const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3; if (Math.max(p[a + 1], p[b + 1], p[c + 1]) < lo || Math.min(p[a + 1], p[b + 1], p[c + 1]) > hi) continue;
-      const n = Math.max(1, Math.ceil(Math.max(hyp(p[b] - p[a], p[b + 1] - p[a + 1], p[b + 2] - p[a + 2]), hyp(p[c] - p[a], p[c + 1] - p[a + 1], p[c + 2] - p[a + 2]), hyp(p[c] - p[b], p[c + 1] - p[b + 1], p[c + 2] - p[b + 2])) / (cell * .8)));
-      for (let i = 0; i <= n; i++) for (let j = 0; j <= n - i; j++) { const u = i / n, v = j / n, h = p[a + 1] + (p[b + 1] - p[a + 1]) * u + (p[c + 1] - p[a + 1]) * v; if (h > lo && h < hi) this.on.add(this.key(p[a] + (p[b] - p[a]) * u + (p[c] - p[a]) * v, p[a + 2] + (p[b + 2] - p[a + 2]) * u + (p[c + 2] - p[a + 2]) * v)); }
+      const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3, ya = p[a + 1], yb = p[b + 1], yc = p[c + 1]; if (ya < lo && yb < lo && yc < lo || ya > top && yb > top && yc > top) continue;
+      const ux = p[b] - p[a], uy = yb - ya, uz = p[b + 2] - p[a + 2], vx = p[c] - p[a], vy = yc - ya, vz = p[c + 2] - p[a + 2], wx = vx - ux, wy = vy - uy, wz = vz - uz, n = Math.max(1, Math.ceil(Math.sqrt(Math.max(ux * ux + uy * uy + uz * uz, vx * vx + vy * vy + vz * vz, wx * wx + wy * wy + wz * wz)) / (cell * .8)));
+      for (let i = 0; i <= n; i++) for (let j = 0; j <= n - i; j++) { const u = i / n, v = j / n, h = ya + uy * u + vy * v; if (h <= lo || h >= top) continue; const k = this.key(p[a] + ux * u + vx * v, p[a + 2] + uz * u + vz * v); if (h < hi) this.on.add(k); if (h > up) this.high.add(k); }
     }
   }
   key(x, z) { return Math.floor(x / this.cell) * 4096 + Math.floor(z / this.cell); }
   at(x, z) { return this.on.has(this.key(x, z)); }
+  tall(x, z) { return this.high.has(this.key(x, z)); }
   /* how much is in the way just inside wall s of r, for w to both sides of u */
   before(r, s, u, w, deep = .17) { let n = 0; for (let o = THICK + .01; o < deep; o += this.cell) for (let v = u - w / 2; v <= u + w / 2; v += this.cell) { const [x, z] = spot(r, s, v, o); if (this.at(x, z)) n++; } return n; }
 }
@@ -265,9 +267,10 @@ export function rest(r, L) {
 /* A way through is as wide as a man, a pace deep on both sides. What stands in one is not set down: pieces of furniture whose foot
    lies across it. Gives how many were left out */
 export function clearWays(B, rooms, y) {
-  let n = 0; const p = B.p;
+  let n = 0; const p = B.p, box = B.pieces.map(([i0, i1]) => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (let i = i0; i < i1; i++) { const v = B.idx[i] * 3, x = p[v], z = p[v + 2]; if (x < a) a = x; if (x > b) b = x; if (z < c) c = z; if (z > d) d = z; } return [a, b, c, d]; });
   for (const r of rooms) for (const d of r.doors) {
-    const hit = new Set(); for (let k = 0; k < B.pieces.length; k++) {
+    const hit = new Set(), [mx, mz] = spot(r, d.s, d.u, .09), R = .20; for (let k = 0; k < B.pieces.length; k++) {
+      const q = box[k]; if (q[0] > mx + R || q[1] < mx - R || q[2] > mz + R || q[3] < mz - R) continue;
       const [i0, i1] = B.pieces[k]; if (i1 <= i0) continue; let in_ = false;
       for (let i = i0; i < i1 && !in_; i++) { const v = B.idx[i] * 3, h = p[v + 1] - y; if (h < .045 || h > .23) continue; const [u, off] = along(r, d.s, p[v], p[v + 2]); in_ = off < -r.t[d.s] + .004 && off > -.17 && Math.abs(u - d.u) < Math.min(d.w / 2 - .02, .07); }
       if (in_) hit.add(k);
@@ -282,16 +285,18 @@ export function clearWays(B, rooms, y) {
    doors, ways, windows: the holes in its walls, each with the way it looks (nx, nz: outward); H: how high the ceiling is */
 export class Floor {
   /* I: what inside.js says of the building; S: what survey() found; f: which floor */
-  constructor(I, S, f = 0) {
-    const q = hear(I, f); this.f = f; this.y = q.y; /* a low hut has nothing over it but its roof: there he may stand up straight */ this.H = Math.max(I.storey - .016, f + 1 < I.floors ? 0 : .30); this.S = S; this.uses = q.uses; this.mesh = q.mesh; this.loft = new Mesh(0); this.doors = []; this.ways = []; this.windows = [];
-    /* the rooms over it: where there is none there is the roof */ const over = f + 1 < I.floors ? hear(I, f + 1).rooms : [], under = (r) => { const x = (r.x0 + r.x1) / 2, z = (r.z0 + r.z1) / 2; return over.some((o) => x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1); };
-    this.rooms = join(q.rooms, S, new Cover(q.mesh, q.y), !f); this.left = clearWays(q.mesh, this.rooms, q.y); this.cover = new Cover(q.mesh, q.y); /* and what a camera at the height of his eyes would be in */ this.tall = new Cover(q.mesh, q.y, .03, .19, .31); this.finish(I);
-    const done = []; this.rooms.forEach((r) => { r.flat = under(r) || !!I.say; r.at = done.length; this.depth(r); if (r.round) this.tower(r); else this.room(r); 
-      /* what is under the roof is drawn by itself: from the street it isn't shown, since the real roof may lie lower there */ if (r.flat) this.ceiling(r, done.filter((o) => !o.round)); else { const B = this.mesh; this.mesh = this.loft; this.ceiling(r, done.filter((o) => !o.round)); this.mesh = B; } done.push(r); });
+  /* slow: it is made in steps (work.next()), for somebody who has a frame to draw in between */
+  constructor(I, S, f = 0, slow = false) { this.work = this.steps(I, S, f); if (!slow) while (!this.work.next().done); }
+  *steps(I, S, f) {
+    const q = hear(I, f); yield; this.f = f; this.y = q.y; /* a low hut has nothing over it but its roof: there he may stand up straight */ this.H = Math.max(I.storey - .016, f + 1 < I.floors ? 0 : .30); this.S = S; this.uses = q.uses; this.mesh = q.mesh; this.loft = new Mesh(0); this.doors = []; this.ways = []; this.windows = [];
+    /* the rooms over it: where there is none there is the roof */ const over = f + 1 < I.floors ? hear(I, f + 1, true).rooms : [], under = (r) => { const x = (r.x0 + r.x1) / 2, z = (r.z0 + r.z1) / 2; return over.some((o) => x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1); };
+    yield; this.cover = new Cover(q.mesh, q.y); this.rooms = join(q.rooms, S, this.cover, !f); this.left = clearWays(q.mesh, this.rooms, q.y); if (this.left) { yield; this.cover = new Cover(q.mesh, q.y); } yield; yield* this.finish();
+    const done = []; for (const r of this.rooms) { yield; r.flat = under(r) || !!I.say; r.at = done.length; this.depth(r); if (r.round) this.tower(r); else this.room(r); 
+      /* what is under the roof is drawn by itself: from the street it isn't shown, since the real roof may lie lower there */ if (r.flat) this.ceiling(r, done.filter((o) => !o.round)); else { const B = this.mesh; this.mesh = this.loft; this.ceiling(r, done.filter((o) => !o.round)); this.mesh = B; } done.push(r); }
   }
   /* what a man who stands here sees and one who looks in from above doesn't: a breast of stone from the mantel up to the ceiling, a candle on every table, and in a room without either a lantern under the beams. Then the mesh draws like any other */
-  finish() {
-    const B = this.mesh, H = this.H, kept = (T) => B.pieces.some((q) => q[1] > q[0] && q[2] === T), as = (T, fn) => { const o = B.T; B.T = T; fn(); B.T = o; }; B.deep = 1; B.lamps = [];
+  *finish() {
+    const B = this.mesh, H = this.H, kept = (T) => B.pieces.some((q) => q[1] > q[0] && q[2] === T), as = (T, fn) => { const o = B.T; B.T = T; fn(); B.T = o; }; B.deep = 1; B.lamps = []; for (const { T, a } of B.later) if (kept(T)) { as(T, () => stones(B, ...a, false)); yield; }
     for (const { T, w } of B.fires) if (kept(T)) as(T, () => { const m = .158; stones(B, 0, HEAD + .010, .0275, w, H - HEAD - .010, .100, "#a89a80"); stones(B, 0, m + .020, .0675, w - .084, HEAD - m - .010, .020, "#a89a80", .15); B.plain++; B.box(0, m, .0720, w + .010, .021, .032, { m: M.PLANK, c: "#4a3423", bottom: 1 }); B.box(0, m + .021, .0760, w + .030, .006, .044, { m: M.PLANK, c: OLD, bottom: 1 }); B.plain--; B.lamps.push({ q: B.pt([0, .070, .060]), k: .85, w: 1 }); });
     for (const { T, w, d } of B.tops) if (kept(T) && w > .16) as(T, () => { const L = []; if (w > .4) for (let x = -Math.floor((w - .2) / .34) * .17; x <= w / 2 - .06; x += .34) L.push([x + .025, 0]); else L.push([w / 2 - .022, -d / 2 + .022]); for (const [x, z] of L) { const p = B.pt([x, .15, z]); if (B.wicks.some((q) => hyp(q[0] - p[0], q[2] - p[2]) < .16)) continue; B.cyl(x, .114, z, .011, .0025, 12, { m: M.METAL, c: "#b08a3e" }); const t = .013 + .008 * h1(p[0] * 7 + p[2] * 5); B.cyl(x, .1165, z, .0034, t, 9, { m: 0, win: CLAY, c: "#efe6cc" }); B.wicks.push(B.pt([x, .1165 + t + .008, z])); B.lathe(x, z, [[.0006, .1165 + t + .001], [.0026, .1165 + t + .005], [.0022, .1165 + t + .009], [.0008, .1165 + t + .014], [0, .1165 + t + .018]], 8, { m: M.GLOW, c: "#ffd889", ao: .5 }); } });
     for (const q of B.wicks) B.lamps.push({ q, k: .15, w: 0 });
@@ -396,6 +401,8 @@ export function pierce(B, boxes) {
   }
   return O;
 }
+/* two meshes as one */
+const join2 = (A, B) => { const n = A.p.length / 3, o = {}; for (const k of ["p", "n", "u", "c", "m"]) o[k] = [...A[k], ...B[k]]; o.idx = [...A.idx, ...B.idx.map((i) => i + n)]; return o; };
 /* the leaf of a door, hung at its left edge, w wide and h high, seen from the street in +z: boards, two ledges behind, straps, a ring to pull on both sides */
 export function leaf(B, w, h, c = "#5a3d26") {
   const n = Math.max(3, Math.round(w / .034)), T = .012, iron = { m: M.METAL, c: "#3a3633", bottom: 1, ao: 1 }; for (let i = 0; i < n; i++) B.box((i + .5) * w / n, .003, 0, w / n - .0014, h - .006, T, { m: M.PLANK, c: tone(c, i % 2 ? 1 : 1.09), bottom: 1, ao: 1 });
@@ -407,16 +414,16 @@ export function leaf(B, w, h, c = "#5a3d26") {
    their own of; leaves: the doors, each to be turned on its hinges */
 export class Shell {
   constructor(Q, key, model) {
-    const B = new Mesh(0); try { model(B, key); } catch (_) { /* what there is of it */ } const { y, H, rooms } = Q, boxes = [];
+    const { y, H, rooms } = Q, B = Q.S.mesh || survey(key, model).mesh, X = new Mesh(0), boxes = [];
     this.leaves = Q.doors.map((d) => { const r = rooms[d.room], drawn = Q.S.doors.some((e) => hyp(e.x - d.x, e.z - d.z) < .20 && e.nx * d.nx + e.nz * d.nz > .7), t = THICK / 2, L = new Mesh(0), x = d.x + d.nx * (t - .010), z = d.z + d.nz * (t - .010), a = Math.atan2(d.nx, d.nz);
-      /* a door that nobody painted on the house has its frame and its step too */ if (!drawn) B.at(d.x + d.nx * (t + .002), y - .014, d.z + d.nz * (t + .002), a, (b) => b.door(d.w, d.h + .010)); leaf(L, d.w - .004, d.h - .003, ["#5a3d26", "#4c4a34", "#5b3426", "#3f4a4c"][Math.floor(h1(d.x * 7 + d.z * 3 + key.length) * 4)]); void r; return { mesh: L, x: x - d.nz * (d.w / 2 - .002), z: z + d.nx * (d.w / 2 - .002), y, yaw: a }; });
+      /* a door that nobody painted on the house has its frame and its step too */ if (!drawn) X.at(d.x + d.nx * (t + .002), y - .014, d.z + d.nz * (t + .002), a, (b) => b.door(d.w, d.h + .010)); leaf(L, d.w - .004, d.h - .003, ["#5a3d26", "#4c4a34", "#5b3426", "#3f4a4c"][Math.floor(h1(d.x * 7 + d.z * 3 + key.length) * 4)]); void r; return { mesh: L, x: x - d.nz * (d.w / 2 - .002), z: z + d.nx * (d.w / 2 - .002), y, yaw: a }; });
     const box = (r, s, u0, u1, o0, o1, v0, v1) => { const [a, b] = spot(r, s, u0, o0), [c, d] = spot(r, s, u1, o1); boxes.push([Math.min(a, c), Math.max(a, c), y + v0, y + v1, Math.min(b, d), Math.max(b, d)]); };
     for (const r of rooms) {
       if (r.round) { for (const d of r.doors) if (!d.way) box(r, 0, d.u - d.w / 2, d.u + d.w / 2, -.16, THICK + .02, 0, Q.doors.find((e) => e.room === r.at)?.h || .27); const q = r.round * .70, x = (r.x0 + r.x1) / 2, z = (r.z0 + r.z1) / 2; boxes.push([x - q, x + q, y - .006, y + H, z - q, z + q]); continue; }
       for (let s = 0; s < 4; s++) for (const [a, b, c, d, what, off = 0] of Q.holes(r, s)) if (what === "window") box(r, s, a, b, -Math.max(off, 0) - .020, r.to[s] + .01, c, d); else if (what === "door") box(r, s, a, b, -Math.max(off, 0) - .040, r.to[s] + .01, 0, d);
       boxes.push([r.x0 + r.to[3], r.x1 - r.to[1], y - .006, y + H - .004, r.z0 + r.to[2], r.z1 - r.to[0]]);
     }
-    const O = pierce(B, boxes), lift = y + H + .03, L = [], T = []; for (let t = 0; t < O.idx.length; t += 3) { const v = [0, 1, 2].map((k) => O.idx[t + k] * 3), hi = Math.max(...v.map((i) => O.p[i + 1])), x = v.map((i) => O.p[i]), z = v.map((i) => O.p[i + 2]); (hi > lift && rooms.some((r) => Math.max(...x) > r.x0 - .05 && Math.min(...x) < r.x1 + .05 && Math.max(...z) > r.z0 - .05 && Math.min(...z) < r.z1 + .05) ? T : L).push(O.idx[t], O.idx[t + 1], O.idx[t + 2]); }
+    const O = pierce(X.idx.length ? join2(B, X) : B, boxes), lift = y + H + .03, L = [], T = []; for (let t = 0; t < O.idx.length; t += 3) { const v = [0, 1, 2].map((k) => O.idx[t + k] * 3), hi = Math.max(...v.map((i) => O.p[i + 1])), x = v.map((i) => O.p[i]), z = v.map((i) => O.p[i + 2]); (hi > lift && rooms.some((r) => Math.max(...x) > r.x0 - .05 && Math.min(...x) < r.x1 + .05 && Math.max(...z) > r.z0 - .05 && Math.min(...z) < r.z1 + .05) ? T : L).push(O.idx[t], O.idx[t + 1], O.idx[t + 2]); }
     this.boxes = boxes; this.low = { ...O, idx: L }; this.top = { ...O, idx: T }; this.key = key;
   }
 }
@@ -431,11 +438,12 @@ const WALL = 1, FLOOR = 2, YARD = 3;
    Where a door, a room or the street could not be reached for something in the way, the shortest way there is cleared: he brushes past it */
 export class Ground {
   /* Q: a ground floor; key, model: the building, for what stands in its yard; foot: how wide and deep its ground is, in its own measure */
-  constructor(Q, key, model, foot = [1, 1]) {
+  constructor(Q, key, model, foot = [1, 1], slow = false) {
     const R = Q.rooms; this.Q = Q; this.x0 = Math.min(-foot[0] / 2, ...R.map((r) => r.x0)) - CELL; this.z0 = Math.min(-foot[1] / 2, ...R.map((r) => r.z0)) - CELL; this.w = Math.ceil((Math.max(foot[0] / 2, ...R.map((r) => r.x1)) + CELL - this.x0) / CELL); this.d = Math.ceil((Math.max(foot[1] / 2, ...R.map((r) => r.z1)) + CELL - this.z0) / CELL);
     const n = this.n = this.w * this.d; this.kind = new Uint8Array(n).fill(YARD); this.shut = new Uint8Array(n); this.high = new Float32Array(n); this.foot = foot; this.cleared = 0;
-    this.house(); this.yard(key, model); this.lanes(); this.reach();
+    this.work = this.steps(key, model); if (!slow) while (!this.work.next().done);
   }
+  *steps(key, model) { this.house(); yield; this.yard(key, model); yield; this.lanes(); yield; this.reach(); }
   at(x, z) { const i = Math.floor((x - this.x0) / CELL), j = Math.floor((z - this.z0) / CELL); return i < 0 || j < 0 || i >= this.w || j >= this.d ? -1 : j * this.w + i; }
   mid(q) { return [this.x0 + (q % this.w + .5) * CELL, this.z0 + (Math.floor(q / this.w) + .5) * CELL]; }
   /* every square of a wall's stretch: from u0 to u1 along it, from o0 to o1 inward from its outer face */
@@ -455,7 +463,7 @@ export class Ground {
   }
   /* what stands in the yard between his shins and his chin. The house itself is there too, and a yard is no place to walk under its eaves' posts */
   yard(key, model) {
-    const B = new Mesh(1), top = this.top = new Float32Array(this.n), most = this.Q.y + .02; try { model(B, key); } catch (_) { return; } const p = B.p, I = B.idx, { shut, kind } = this;
+    const B = this.Q.S.mesh || survey(key, model).mesh, top = this.top = new Float32Array(this.n), most = this.Q.y + .02, p = B.p, I = B.idx, { shut, kind } = this;
     for (let t = 0; t < I.length; t += 3) {
       const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3, lo = Math.min(p[a + 1], p[b + 1], p[c + 1]), hi = Math.max(p[a + 1], p[b + 1], p[c + 1]); if (hi < SHIN || lo > Math.max(CHIN, most)) continue;
       /* what lies flat and no higher than the floor within may be a step or a terrace before the door */ const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = p[c + 2] - p[a + 2], ny = uz * vx - ux * vz, flat = ny > .8 * hyp(uy * vz - uz * vy, ny, ux * vy - uy * vx);
@@ -593,10 +601,10 @@ const ease = (t) => t * t * (3 - 2 * t);
 export class Visit {
   constructor(o) { Object.assign(this, o); this.W = new Within(o.S, o.Batch, o.toGeometry); this.kept = new Map(); this.b = null; this.job = null; this.none = new Set(); this.doors = []; }
   name(b) { return b.id + ":" + b.type + ":" + (b.level || 1) + ":" + (b.rotation || 0); }
-  /* a house is made in five steps, one a frame, so that he never stands still while it is done */
+  /* a house is made in small steps, one a frame, so that he never stands still while it is done */
   *make(b) {
-    const P = this.pieces(b), q = P.find((p) => /^(home_|big_|core_)/.test(p[0])) || P[0]; if (!q) return null; const [key, x, y, z, yaw, k] = q, I = insideOf(key, b.type, this.model, (b.seed || 1)); if (!I) return null; yield; const S = survey(key, this.model); yield; const Q = new Floor(I, S, 0); if (!Q.rooms.length || !Q.doors.length) return null; yield; const H = new Shell(Q, key, this.model); yield;
-    return { Q, H, G: new Ground(Q, key, this.model, this.foot(b)), at: [x, y, z, yaw, k] };
+    const P = this.pieces(b), q = P.find((p) => /^(home_|big_|core_)/.test(p[0])) || P[0]; if (!q) return null; const [key, x, y, z, yaw, k] = q, I = insideOf(key, b.type, this.model, (b.seed || 1)); if (!I) return null; yield; const S = survey(key, this.model); yield; const Q = new Floor(I, S, 0, true); yield* Q.work; if (!Q.rooms.length || !Q.doors.length) return null; yield; const H = new Shell(Q, key, this.model); yield;
+    const G = new Ground(Q, key, this.model, this.foot(b), true); yield* G.work; return { Q, H, G, at: [x, y, z, yaw, k] };
   }
   /* how far he is from the walls of a house */
   far(e, X, Z) { const [x, , z, yaw, k] = e.at, c = Math.cos(yaw), s = Math.sin(yaw), u = ((X - x) * c - (Z - z) * s) / k, v = ((X - x) * s + (Z - z) * c) / k; let d = 1e9; for (const r of e.Q.rooms) d = Math.min(d, hyp(Math.max(r.x0 - u, 0, u - r.x1), Math.max(r.z0 - v, 0, v - r.z1)) * k); return d; }
@@ -635,5 +643,5 @@ export class Visit {
   /* how high he stands, over the sea like every height in the game; undefined where the land says it */
   height(X, Z) { const o = this.W.on; if (!o) return undefined; const [x, z] = this.W.local(X, Z), q = this.e.G.at(x, z); if (q < 0 || !this.e.G.seen[q] || this.e.G.high[q] <= 0) return undefined; return o.y + this.e.G.high[q] * o.k; }
   /* is there room for the camera at X, Z: a hand's breadth of it on every side */
-  clear(X, Z) { if (!this.W.on) return undefined; const G = this.e.G, [x, z] = this.W.local(X, Z), q0 = G.at(x, z); if (q0 < 0) return undefined; for (const [a, b] of [[0, 0], [.035, 0], [-.035, 0], [0, .035], [0, -.035]]) { const q = G.at(x + a, z + b); if (q >= 0 && (G.kind[q] === 1 || G.kind[q] === 2 && this.e.Q.tall.at(x + a, z + b))) return false; } return true; }
+  clear(X, Z) { if (!this.W.on) return undefined; const G = this.e.G, [x, z] = this.W.local(X, Z), q0 = G.at(x, z); if (q0 < 0) return undefined; for (const [a, b] of [[0, 0], [.035, 0], [-.035, 0], [0, .035], [0, -.035]]) { const q = G.at(x + a, z + b); if (q >= 0 && (G.kind[q] === 1 || G.kind[q] === 2 && this.e.Q.cover.tall(x + a, z + b))) return false; } return true; }
 }
