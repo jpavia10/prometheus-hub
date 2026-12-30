@@ -1,5 +1,6 @@
 /* Quarry floors, cut faces, shared headgear and the journey to the landing.
    Keep the individual shop preview available outside the player town. */
+import { rolling } from './gait.js';
 import { MAT as M } from './build.js';
 import { localRig } from './milldrive.js';
 import { PIT_GAUGE, PIT_AXLE, PIT_STUB, PIT_LEAD, PIT_ARC, railPoint, quarryGrade, quarryOrigin, quarryPose, pitStage, pitStock, pitCart, pitCargo, TRACK, BED, LOAD, REACH, MAST, FACE } from './stonework.js';
@@ -404,7 +405,7 @@ export function quarryWork(c,T,put,shown){
     const {b,cell}=q;
     if(!cell||!shown(S.project(b.x+.5,L.heightAt(b.x+.5,b.y+.5),b.y+.5),S.cam.z*1.24))continue;
     if(S.sites?.hides(b.x,b.y))continue;
-    const o=quarryOrigin(b,L),site=cell.site,live=!R.quarryWait(q),t=pitStage(q);
+    const o=quarryOrigin(b,L),site=cell.site,live=!R.quarryWait(q),t=pitStage(rolling(q,'turn',R));
     if(site.cells.length>1)o.yaw=0;
     visible.add(site);
     if(cell.landing)landing(T,o,site);
@@ -434,5 +435,5 @@ export function quarryWork(c,T,put,shown){
     put('bearded',o.x+k*u+a*v,o.z+k*v-a*u,o.h+.046,yaw+(aside?-Math.PI/2:Math.PI),pick?3:0,
       pick?t*tau*(cell.head?4/.30:cell.variant%2?3:4):0,.46,[.23,.12,.048],['pick'],.94,p);
   }
-  for(const site of visible)shuttle(T,L,site);
+  for(const site of visible)shuttle(T,L,rolling(site,'transport',R));
 }

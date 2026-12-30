@@ -1,0 +1,100 @@
+/* How people get about, for whoever draws them (crowd.js). Nothing here changes the town: it only says how what the town already knows is to be seen from one picture to the next.
+   No drawing, no three.js, so all of it can be tested. */
+const PI = Math.PI, TAU = PI * 2, fr = (v) => v - Math.floor(v), clamp = (v, a, b) => v < a ? a : v > b ? b : v, ease = (v) => v <= 0 ? 0 : v >= 1 ? 1 : v * v * (3 - 2 * v), hyp = Math.hypot;
+/* the short way round from b to a */
+export const round = (a, b) => { const d = (a - b) % TAU; return d > PI ? d - TAU : d < -PI ? d + TAU : d; };
+
+/* ---------- between two steps of the town ---------- */
+/* The town moves in steps of a tenth of a second (realm.js, STEP). Whoever is drawn straight from it stands still for six pictures and then leaps: a carrier went .17 of a tile at a time. glide() answers with the same
+   carrier, gang or batch of work (everything about it is read through to the real one) but with where he is, which way he faces, how far he has walked and how long he has been at it worked out for this very moment, a tenth of a
+   second behind. */
+export const STEP = .1;
+const LINE = ["x", "y", "px", "py", "bx", "by", "walked", "t", "sawTime"], CLOCK = new Set(["walked", "t", "sawTime"]), SEEN = new WeakMap(); /* these only grow, and begin again at nothing: from there nobody goes back */
+export function glide(o, R) {
+  let g = SEEN.get(o); const t = R.t;
+  if (!g) { const keys = LINE.filter((k) => Number.isFinite(o[k])); SEEN.set(o, g = { v: Object.create(o), keys, a: keys.map((k) => o[k]), b: keys.map((k) => o[k]), a0: o.a || 0, a1: o.a || 0, t0: t, t1: t }); }
+  const K = g.keys, A = g.a, B = g.b, v = g.v;
+  let new1 = t !== g.t1; for (let i = 0; i < K.length && !new1; i++) new1 = o[K[i]] !== B[i];
+  if (new1) {
+    /* called up, sent home or away for hours: he is simply there */ const gap = t - g.t1; let far = !(gap > 0 && gap < .75); for (let i = 0; i < K.length && !far; i++) if (!CLOCK.has(K[i]) && Math.abs(o[K[i]] - B[i]) > .2 + 5 * gap) far = true;
+    for (let i = 0; i < K.length; i++) { const n = o[K[i]]; A[i] = far || CLOCK.has(K[i]) && n < B[i] ? n : B[i]; B[i] = n; } g.a0 = far ? o.a || 0 : g.a1; g.a1 = o.a || 0; g.t0 = far ? t : g.t1; g.t1 = t;
+  }
+  const k = g.t1 > g.t0 ? clamp(1 - (STEP - (R.acc || 0)) / (g.t1 - g.t0), 0, 1) : 1;
+  for (let i = 0; i < K.length; i++) v[K[i]] = A[i] + (B[i] - A[i]) * k; v.a = g.a0 + round(g.a1, g.a0) * k; return v;
+}
+/* a workshop's yard, with the batch it is at seen the same way: a hammer that is worked out from the batch strikes in every picture and not ten times a second */
+const YARD = new WeakMap();
+export function batch(y, R) { let v = YARD.get(y); if (!v) YARD.set(y, v = Object.create(y, { run: { value: null, writable: true, enumerable: true } })); v.run = y.run ? glide(y.run, R) : y.run; return v; }
+
+/* the town as it is at this very moment, for what is worked out from its clock (R.t) */
+const TOWN = new WeakMap();
+export function clocked(R) { let v = TOWN.get(R); if (!v) TOWN.set(R, v = Object.create(R, { t: { value: 0, writable: true, enumerable: true } })); v.t = R.t - STEP + (R.acc || 0); return v; }
+/* What is paid in once a second (a quarry's block, its truck) goes round and round from 0 to 1. This lets it roll on evenly from one payment to the next, a payment behind, and only ever forwards. Answers with the same thing, that
+   one number apart */
+const ROLL = new WeakMap();
+export function rolling(o, key, R) {
+  let g = ROLL.get(o); const now = R.t + (R.acc || 0), v = o[key]; if (!Number.isFinite(now) || !Number.isFinite(v)) return o; if (!g) { ROLL.set(o, g = { v: Object.create(o, { [key]: { value: v, writable: true, enumerable: true } }), from: v, to: v, at: now, last: now, dur: 1 }); return g.v; }
+  const here = () => { const d = g.to - g.from; if (!d || now - g.at >= g.dur) return g.to; return fr(g.from + (d < 0 ? d + 1 : d) * clamp((now - g.at) / g.dur, 0, 1)); };
+  if (v !== g.to) { const gap = now - g.last; if (!(gap > 0 && gap < 2.5)) g.from = v; else { g.from = here(); g.dur = Math.max(.1, gap); } g.to = v; g.at = g.last = now; }
+  g.v[key] = here(); return g.v;
+}
+
+/* ---------- up and down a street ---------- */
+/* There and back between two ends of a street, keeping to one side, for ever. At the end he slows down, stands a while, and comes back in a half circle on the other side: he never flips round on the spot.
+   w: { x0, y0, ux, uy (which way the street runs), len, side (how far off its middle), pace, rest (how long he stands at each end), off (where in his round he began) }. Answers into o: x, y, a (which way he faces), walked, going, rest */
+const RAMP = .5;
+export function stroll(w, t, o = {}) {
+  const r = Math.max(.07, Math.abs(w.side)), n = w.side < 0 ? -1 : 1, D = PI * r + w.len, go = D / w.pace + RAMP, half = go + w.rest, u = fr(t / (2 * half) + w.off) * 2 * half, back = u >= half, e = back ? u - half : u;
+  /* he gets going in half a second and stops in half a second */ const s = e >= go ? D : e < RAMP ? w.pace * e * e / (2 * RAMP) : e > go - RAMP ? D - w.pace * (go - e) * (go - e) / (2 * RAMP) : w.pace * (e - RAMP / 2);
+  /* the half circle comes first, then the street */ const k = back ? -1 : 1, ux = w.ux * k, uy = w.uy * k, ex = back ? w.x0 + w.ux * w.len : w.x0, ey = back ? w.y0 + w.uy * w.len : w.y0; let c, q, d;
+  if (s < PI * r) { const f = s / r; c = -Math.cos(f); q = Math.sin(f); d = 0; o.a = Math.atan2(-ux, -uy) + n * f; } else { c = 1; q = 0; d = s - PI * r; o.a = Math.atan2(ux, uy); }
+  o.x = ex + ux * d - uy * r * n * c - ux * r * q; o.y = ey + uy * d + ux * r * n * c - uy * r * q; o.walked = (back ? D : 0) + s; o.going = e < go ? 1 : 0; o.rest = e >= go; return o;
+}
+
+/* ---------- how somebody of his size goes at that speed ---------- */
+/* v: tiles a second, tall: how tall he is on the picture, in tiles. A foot stays where it was put down, and with the legs the model has one round of both then takes him 2 × sin(amp) × his scale further (the test works it out from the joints). So the swing of the
+   thigh (amp) follows from how fast he goes and how often he steps. Faster is longer steps first and quicker ones after. load: shorter and quicker; old: shorter still. */
+export const LEG = 2 / .92;
+export function gait(v, tall, load = 0, old = 0, o = {}) {
+  const p = v / tall, f = Math.min(2.7, (.80 + .30 * p) * (1 + .14 * load + .16 * old)), L = Math.max(.12, p / f); /* how far in one round, in his own heights */
+  o.amp = Math.asin(clamp(L / LEG, 0, .78)); o.per = TAU / (L * tall); /* what a tile adds to the phase */ o.run = p > 2.3; return o;
+}
+
+/* ---------- one person, from picture to picture ---------- */
+export const WALKS = (a) => a === 1 || a === 2 || a === 6 || a === 41 || a === 42;
+const IN = .28, OUT = .22;
+/* a person as he was last drawn. seed: what is his own */
+export function person(seed = 0) { return { x: 0, y: 0, h: 0, a: 0, tx: 0, ty: 0, act: 0, ph: seed * TAU, amp: 0, w: 1, v: 0, seen: -9, vis: 1, way: 0, turning: 0, was: 0, last: 0, fast: false, gear: null, seed }; }
+const G = {};
+/* The town says where somebody should be now and what he does (x, y, h, a, act, ph). This says how he gets there from where he was last seen: a person keeps on his feet. He turns in a third of a second and not in one picture;
+   he comes out of one pose before he goes into the next; his legs go as far as he really moves; and if his work is suddenly somewhere else he walks over when that is near and open, or else he is gone in a moment
+   here and comes up there. Whoever moves as he should is left exactly where the town has him.
+   o: { n: which picture this is, dt, calm: false when the view itself has jumped (then all are simply there), tall, load, old, open(x0, y0, x1, y1), high(x, y) } */
+export function follow(q, x, y, h, a, act, ph, gear, o) {
+  const dt = o.dt, fresh = q.seen < 0 || !o.calm; let walk = WALKS(act); /* no time has gone by: whatever is new is simply so */ const still = dt <= 0;
+  if (fresh) { q.x = q.tx = x; q.y = q.ty = y; q.h = h; q.a = a; q.act = act; q.was = ph; q.w = 1; q.v = 0; q.amp = walk ? -1 : 0; q.way = q.turning = 0; q.vis = o.calm && !still ? 0 : 1; q.gear = gear; q.last = ph; }
+  else if (hyp(x - q.tx, y - q.ty) > .15 + 2.8 * dt) { /* somewhere else all at once */ q.way = still ? 0 : hyp(x - q.x, y - q.y) < 2.6 && o.open && o.open(q.x, q.y, x, y) ? 1 : 2; }
+  q.seen = o.n; q.tx = x; q.ty = y; const x0 = q.x, y0 = q.y;
+  if (q.way === 2) { /* gone here ... */ q.vis -= dt / OUT; if (q.vis > 0) return q; q.vis = 0; q.way = 0; q.x = x; q.y = y; q.h = h; q.a = a; q.act = act; q.gear = gear; q.w = 1; q.amp = walk ? -1 : 0; q.was = q.last = ph; return q; }
+  if (q.vis < 1) q.vis = Math.min(1, q.vis + dt / IN);
+  if (q.way === 1) { /* he walks over */ const dx = x - q.x, dy = y - q.y, d = hyp(dx, dy), s = Math.min(1.1, .55 + d * .4) * dt; if (d <= s + .004) { q.way = 0; q.x = x; q.y = y; q.h = h; } else { q.x += dx / d * s; q.y += dy / d * s; q.h = o.high ? o.high(q.x, q.y) : h; a = Math.atan2(dx, dy); act = WALKS(act) ? act : 1; walk = true; } }
+  else { q.x = x; q.y = y; q.h = h; }
+  /* which way he faces: as he is told, unless it is all at once */ const da = round(a, q.a); if (Math.abs(da) > .45 + 2 * dt && !still) q.turning = 1; if (q.turning && !still) { const s = clamp(da * (1 - Math.exp(-11 * dt)), -9 * dt, 9 * dt); if (Math.abs(da) < .03) { q.a = a; q.turning = 0; } else q.a += s; } else if (!q.turning) q.a = a;
+  /* how fast he really goes. Some walk where they are, in a wheel or at a mill: their phase says so */ let d = hyp(q.x - x0, q.y - y0); if (walk && d < 1e-5 && !fresh) { const e = Math.abs(ph - q.was); if (e < 2.5) d = e / 26; } q.was = ph;
+  if (!still && !fresh) { const v = Math.min(4, d / dt); q.v = q.v ? q.v + (v - q.v) * (1 - Math.exp(-9 * dt)) : v; }
+  /* one pose at a time */ const mine = WALKS(q.act);
+  if (mine && walk) { if (q.act !== act) { q.act = act; q.gear = gear; } gait(q.v, o.tall, o.load, o.old, G); if (q.v > .02) q.ph += d * G.per; const to = q.v > .02 ? G.amp : 0; if (q.amp < 0) q.amp = fresh ? -1 : to; else q.amp += clamp(to - q.amp, -3.2 * dt, 3.2 * dt); q.w = 1; q.gear = gear; }
+  else if (mine) { /* he stops: the feet come together */ q.amp = Math.max(0, q.amp) - 3 * dt; if (q.amp <= .03 || still) { q.act = act; q.amp = 0; q.w = still ? 1 : 0; q.gear = gear; } }
+  else if (q.act === act) { q.w = Math.min(1, q.w + dt / .20); q.gear = gear; }
+  else { q.w -= dt / .13; if (q.w <= 0 || still) { q.act = act; q.w = still ? 1 : 0; q.amp = walk && still ? -1 : 0; q.gear = gear; } }
+  if (q.act === act) q.last = ph; const p = q.v / o.tall; q.fast = p > (q.fast ? 2 : 2.5); return q;
+}
+/* what the shader is told (iB.x, army-gl.js): the pose, and in what lies between two whole numbers how far the legs swing, or how far he has got into the pose */
+export const REACH = .45;
+export const told = (q) => WALKS(q.act) ? (q.act === 1 && q.fast ? 2 : q.act) + (q.amp < 0 ? 0 : clamp(q.amp * REACH, .004, .45)) : q.act - REACH * (1 - clamp(q.w, 0, 1));
+/* and how far through it: his own legs when he walks, what the town says when he works, and where he stopped while he comes out of a pose */
+export const phase = (q) => WALKS(q.act) ? q.ph : q.last;
+/* somebody the town has no more use for, a moment longer. False when he is gone */
+export function fade(q, dt) { q.vis -= dt / OUT; if (WALKS(q.act)) q.amp = Math.max(0, q.amp - 3 * dt); return q.vis > 0; }
+/* how big he is drawn while he comes and goes */
+export const grown = (q) => q.vis >= 1 ? 1 : ease(q.vis);

@@ -1,3 +1,4 @@
+import { batch } from "./gait.js";
 import { burnYard, BURNER_PARTS, drawBurner } from "./burner.js";
 import { beast } from "./farmhands.js";
 import { guild, grindstand, SMITH_PARTS, drawSmith } from "./blacksmith.js";
@@ -83,7 +84,7 @@ function workAt(c,T,y,put,shown,night){
   if(R.works?.[b.id])return;
   const o=timberOrigin(b,c.L);
   if(!o||!shown(S.project(o.x,o.h,o.z),3*S.cam.z))return;
-  const rig=localRig(T,o), p=heatOf(R,y);
+  const rig=localRig(T,o), p=heatOf(R,batch(y,R));
   // Reserve one real operator before porters can claim the entire shop.
   // Reuse this identity between tasks. A census releases a reassigned adult.
   const operator=R.people && night<=.9 && !R.stopped?.[b.id] && !R.fires?.shut(b.id)

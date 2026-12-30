@@ -1,5 +1,6 @@
 /* The camp landing. Gangs already own each load until they finish stacking.
    Draw that very load on the tackle, then let the yard ledger take over. */
+import { glide } from "./gait.js";
 import { MAT as M } from "./build.js";
 import { sortAt, BARK } from "./timber.js";
 import { workBench, BENCH } from "./bench.js";
@@ -152,6 +153,6 @@ export function campWork(c,T,put,shown,stackTime){
     const crew=[0,1].map(i=>c.part(b.id+"/bench/"+i,p=>p.w===b.id,p=>!p.w && R.people.age(p)>=16));
     if(crew.some(p=>p==null))continue;
     const s=Math.sin(o.yaw), q=Math.cos(o.yaw);
-    workBench(T,put,o.x+q*BENCH.x+s*BENCH.z,o.h,o.z+q*BENCH.z-s*BENCH.x,o.yaw,y.sawTime,0,crew);
+    workBench(T,put,o.x+q*BENCH.x+s*BENCH.z,o.h,o.z+q*BENCH.z-s*BENCH.x,o.yaw,glide(y,R).sawTime,0,crew);
   }
 }

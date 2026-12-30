@@ -1,5 +1,5 @@
 import { PILE, roomForOutput } from "./production.js";
-import { campWork, LANDING_PARTS, landLoad } from "./woodlanding.js";
+import { campWork, LANDING_PARTS, landLoad } from "./woodlanding.js"; import { glide } from "./gait.js";
 /* The people of the woods (Joseph, 23 Dec 2026). From every lumber camp a gang goes out with two oxen: they pick a tree, notch it, chop, shout, and it comes down; they strike off its branches, chain up the
    trunk and the oxen drag it home, where it is timber. More gangs at a better camp. What lies at the camp is what they brought: nothing appears there by itself. A forester goes from stump to stump and sets a
    sapling by each. A tree that is wanted for firewood is split where it fell and comes home on a sledge; of every other one the men carry the branches (winter.js). The first part is only rules, for the tests; felling() below shows it. The trees are in woods.js. */
@@ -115,8 +115,8 @@ const CLOTHS = [[.16, .055, .035], [.20, .135, .045], [.075, .10, .045], [.12, .
 /* c: the crowd (crowd.js). put draws a person. Trees that are being chopped are tilted in the shader: which, and how far, is told in uFell */
 export function felling(c, T, t, size, big, night, put, shown) {
   const S = c.S, L = c.L, R = c.realm, F = R && R.fellers, U = S.U, N = U.uFell ? U.uFell.value : null; let n = 0; if (!F) return; const z = S.cam.z, right = S.right, near = (x, y, r) => shown(S.project(x, L.heightAt(x, y), y), r * z);
-  for (const g of F.gangs) {
-    if (g.st === "rest") continue; const q = g.tree, s = q ? q.s * (q.g || 1) : 0; if (!near(g.x, g.y, 5)) continue; const H = (x, y) => L.heightAt(x, y) + .02, who = (i, x, y, a, act, ph, gear) => { const man = c.part(`${g.k}/${i}`, (p) => p.w === g.id, (p) => !p.w && R.people.age(p) >= 16); if (man === null) return; put(i ? "bearded" : "man", x, y, H(x, y), a, act, ph, fr(g.sd + i * .37), CLOTHS[(i + g.i) % 4], gear, 1, man || null); };
+  for (const g0 of F.gangs) {
+    if (g0.st === "rest") continue; /* between two steps of the town (gait.js): the men, the oxen and what they drag */ const g = glide(g0, R), q = g.tree, s = q ? q.s * (q.g || 1) : 0; if (!near(g.x, g.y, 5)) continue; const H = (x, y) => L.heightAt(x, y) + .02, who = (i, x, y, a, act, ph, gear) => { const man = c.part(`${g.k}/${i}`, (p) => p.w === g.id, (p) => !p.w && R.people.age(p) >= 16); if (man === null) return; put(i ? "bearded" : "man", x, y, H(x, y), a, act, ph, fr(g.sd + i * .37), CLOTHS[(i + g.i) % 4], gear, 1, man || null); };
     if (g.kind === "set") { const on = g.st === "set"; who(0, g.x, g.y, g.a, on ? 5 : 1, on ? t * 2.4 : g.walked * 26, on ? ["hoe"] : ["hoe"]); if (on && q) { const k = clamp(g.t / T_SET, 0, 1); if (k > .55) T.push(T.kit("sapling"), [q.x + .12, H(q.x, q.y) - .02, q.y + .06, 0], [0, .5, 0, big * ease((k - .55) / .45)]); } continue; }
     const lie = right ? [right[0] * g.dir, right[2] * g.dir] : [1, 0], len = .42 * s;
     /* the tree: a shiver at each blow, then a lean, then down, and one bounce */

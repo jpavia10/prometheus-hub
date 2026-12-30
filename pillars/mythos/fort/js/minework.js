@@ -1,3 +1,4 @@
+import { clocked } from "./gait.js";
 import { timberOrigin,localRig } from "./milldrive.js";
 import { line } from "./woodlanding.js";
 import { headHeight,pulleyRadius,mineState } from "./winding.js";
@@ -47,7 +48,7 @@ export function mineWork(c,T,put,shown,night){
     if(b.type!=="mine"||y.k!==b.id||R.works?.[b.id])continue;
     const o=timberOrigin(b,c.L);
     if(!o||!shown(S.project(o.x,o.h,o.z),S.cam.z*3))continue;
-    const {pose,why,turn}=mineState(R,b);
+    const {pose,why,turn}=mineState(clocked(R),b);
     mineGear(T,o,b.level||1,pose,!!y.winding);
     if(why||night>.9||!R.people)continue;
     const k=Math.cos(o.yaw),s=Math.sin(o.yaw);

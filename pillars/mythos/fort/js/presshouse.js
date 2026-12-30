@@ -1,5 +1,6 @@
 // The press has one clock, the paid batch in Trades. Moving parts are in
 // building coordinates. The casks in the lean-to are permanent fittings.
+import { batch } from "./gait.js";
 import { MAT as M } from "./build.js";
 import { localRig, timberOrigin } from "./milldrive.js";
 import { PIECE } from "./goods.js";
@@ -141,7 +142,7 @@ export function pressing(c,T,y,night,put,shown){
   if(R.works?.[b.id]||c.peek?.on?.b.id===b.id)return;
   const o=timberOrigin(b,S.land);
   if(!o||!shown(S.project(o.x,o.h,o.z),S.cam.z*2))return;
-  const q=pressWork(R,y), a=pressPose(q.p), draw=localRig(T,o);
+  const q=pressWork(R,batch(y,R)), a=pressPose(q.p), draw=localRig(T,o);
   draw("pressScrew",X,a.platen,Z,0,1,a.turn);
   draw("pressPlate",X,a.platen,Z);
   if(!q.charge)return;

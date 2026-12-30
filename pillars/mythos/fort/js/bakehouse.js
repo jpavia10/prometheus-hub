@@ -1,3 +1,4 @@
+import { batch } from "./gait.js";
 import { MAT as M } from "./build.js";
 import { breadWork, foodOrigin, foodShop } from "./grist.js";
 import { localRig } from "./milldrive.js";
@@ -51,7 +52,7 @@ export function baking(c,T,y,night,put,shown){
   if(R.works?.[b.id]||c.peek?.on?.b.id===b.id)return;
   const o=foodOrigin(b,S);
   if(!o||!shown(S.project(o.x,o.h,o.z),S.cam.z*1.3))return;
-  const q=breadWork(R,y), k=o.k||1;
+  const q=breadWork(R,batch(y,R)), k=o.k||1;
   const rig=localRig(T,o);
   const baker=q.active&&R.people&&night<.9&&c.part(b.id+"/peel",p=>p.w===b.id&&R.people.age(p)>=16);
   // A loaf cannot move itself through the air if nobody is at the bench.
