@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort-raid-trial-20261230-1549",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52783238133",
+   "before": {
+    "ref": "main",
+    "commit": "6021ec03eac0dced195071f9de4c58dbd50a5ddc"
+   },
+   "after": {
+    "ref": "astra/fort-raid-trial",
+    "commit": "b5d9b8643d69ca44a8d0e866909245090206bf3d"
+   },
+   "taken": "2026-12-30T15:56:37Z"
+  },
+  {
    "label": "duet-fort-fd-35-20261230-1538",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52782002546",
