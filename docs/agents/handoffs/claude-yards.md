@@ -1,4 +1,4 @@
-# Fort 174 · Yards that show whether a building is full, starved or flowing
+# Fort 176 · (renumbered from Claude fort174 on integration) Yards that show whether a building is full, starved or flowing
 
 For Sebastian to integrate. Joseph's design from the ledger (30 December): capacity stops the work at both ends, and the stockpile itself shows it, with no icons.
 

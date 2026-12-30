@@ -1,4 +1,4 @@
-## 2026-12-30 · Claude · Fort 174, yards that show full, starved or flowing
+## 2026-12-30 · Claude · Fort 176, yards (renumbered from Claude fort174 on integration) that show full, starved or flowing
 
 [What he sees, where a yard goes, and what is still rough](../docs/agents/handoffs/claude-yards.md). One real piece for each unit, staked out to Astra's limits, no icons. Presentation only. Sebastian integrates.
 

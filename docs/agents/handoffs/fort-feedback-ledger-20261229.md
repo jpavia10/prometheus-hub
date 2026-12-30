@@ -440,7 +440,7 @@ every level. Stamp fort168. [implemented — NOT owner-accepted]
 - Full, starved and flowing are told by the yard itself, with no icons: one
   real log, beam or block for each one in store, inside stakes set to Astra's
   420 and 260 limits. 34 building types and the quarry. Bakery, mills, winery
-  and brewery keep their own landings. [Fort 174](claude-yards.md)
+  and brewery keep their own landings. [Fort 176](claude-yards.md)
   [candidate — NOT owner-accepted]
 
 ## Joseph — Direct feedback · 2026-12-30, 11:24 and 11:25 PST (to Claude, his words)
