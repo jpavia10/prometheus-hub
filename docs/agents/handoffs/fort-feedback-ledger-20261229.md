@@ -10,26 +10,36 @@ Implementation alone is NOT owner acceptance.
 
 ## Joseph — Direct feedback
 
+### 2026-12-29 · Internal storage and physical collection (direct)
+- Lumber camps, sawmills and every other producer need visible stock, physical
+  collection and a real stop when the rack cannot hold the next load.
+  [Implemented and locally verified in the Fort 165 candidate](astra-producer-storage.md).
+  Live tap-through and owner acceptance pending.
+
 ### 2026-12-29 · Raid design (direct, verbatim substance)
 - Hidden defense-rating metric drives raid size ceiling AND frequency. Rating
   starts ~0–1 (Lord Joseph himself counts as an army). First raid triggered by
   elapsed time OR crossing a defense threshold (barracks built, few soldiers
   trained, walls/archer towers raise rating). Proportional scale: rating ~50 →
-  raid of 5–6; rating ~500 → raid of 40–50. [outstanding — assigned: Astra]
+  raid of 5–6; rating ~500 → raid of 40–50. [Fort 167 trial implemented, tuning and acceptance open](astra-raid-trial.md)
 - High defense rating does NOT mean every raid is intense. Story raids drawn
   under the ceiling: mad wizard, revolting workforce from a nearby work camp off
   the map edge, bandits. Rare full-strength raid at the ceiling.
-  [outstanding — assigned: Astra]
+  [Fort 167 trial implemented, tuning and acceptance open](astra-raid-trial.md)
 - Stored wealth is a secondary pull: "if I had 10,000 gold somebody might want
   to take it." Rich-and-defenseless towns attract attention.
-  [outstanding — assigned: Astra]
+  [Fort 167 trial implemented, tuning and acceptance open](astra-raid-trial.md)
 - Enemy spellcasters: Joseph will build a mage tower and cast spells; enemies
   (wizard) must cast back in some form depending on enemy type. Walls stop
   bandits, not fireballs — defense composition matters, not just amount.
-  [outstanding — assigned: Astra]
+  [Fort 167 trial implemented, tuning and acceptance open](astra-raid-trial.md)
 - Recovery window after an army wipe (Muse refinement Joseph engaged with):
   rating pressure pauses/decays so retraining can compound.
-  [outstanding — assigned: Astra]
+  [Fort 167 trial implemented, tuning and acceptance open](astra-raid-trial.md)
+
+### 2026-12-29 · Civic defenses (direct)
+- Town hall arrows, keep barrage and mage tower frost fire
+  [implemented and tested locally](astra-raid-trial.md). Integration and playtest pending.
 
 ### 2026-12-28/29 · Quarry (direct)
 - Old tile-by-tile variation lost; current repeated animation does not blend,

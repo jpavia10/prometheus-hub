@@ -245,3 +245,33 @@ test("Delivery estimates use the movement multipliers for paved roads, rain, boo
   h.cart=false; close(1.15*1.35*1.1*.92);
   h.st="go";close(1.15*1.35*1.1*1.12);
 });
+
+import { newsCount, pendingNews } from "../../pillars/mythos/fort/js/townnews.js";
+
+test("Town news shows live choices only and rejects a later hearing or trading party on the same route",()=>{
+  const R={
+    court:{on:{t:"A quarrel over a fence"},history:[{title:"Already settled"}]},
+    foe:{st:"offer",guest:{},name:"Visitor"},
+    traders:{
+      runs:{east:{k:3,st:"here"},south:{k:1,st:"gone"}},
+      here(){return this.runs.east.st==="here"?[{who:"east",k:this.runs.east.k}]:[];}
+    }
+  };
+  const list=pendingNews(R);
+  assert.equal(newsCount(R),3);
+  assert.deepEqual(list.map(n=>n.kind),["court","offer","trade"]);
+  assert.ok(list.every(n=>n.active()));
+  R.court.on={t:"Another case"};
+  R.foe.guest={};
+  R.traders.runs.east={k:4,st:"here"};
+  assert.ok(list.every(n=>!n.active()));
+  const next=pendingNews(R);
+  R.court.on=null;
+  R.foe.st="sworn";
+  R.traders.runs.east.st="gone";
+  assert.equal(newsCount(R),0);
+  assert.deepEqual(pendingNews(R),[]);
+  assert.ok(next.every(n=>!n.active()));
+  assert.equal(newsCount({}),0);
+  assert.deepEqual(pendingNews({}),[]);
+});

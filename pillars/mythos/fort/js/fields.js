@@ -1,3 +1,6 @@
+import { roomForOutput } from "./production.js";
+// A stand-alone field model can run without a town or a bounded yard.
+const fieldRoom = y => y?.capacity>0 ? roomForOutput(y) : Infinity;
 /* The fields (Joseph, 22 Dec 2026: "you build a plot and then you select what crop you want there", "like 5 different stages of growth", they cut it and "you could see it
    disappear", "also the option for a barren field", soil that tires). Tiles of field that touch are one field. It is ploughed, sown, grows, is reaped and carried home, and then
    it is ploughed again; nobody has to be told. What grew there about the year 1300, and what it did to the soil. No drawing here: crops.js shows it, crowd.js the people.
@@ -78,17 +81,27 @@ export class Fields {
     const k = Math.max(.25, Math.min(1, this.R.work || 0)), winter = this.isWinter(); for (const f of one ? [one] : this.L) {
       if (winter && f.ph !== "reap" && f.ph !== "rest") { f.dormant = true; continue; }
       f.dormant = false; const n = f.tiles.length; if (f.ph === "grow" || f.ph === "rest") { /* rain brings it on by a third */ f.t += secs / 60 * (f.ph === "grow" && !this.quiet ? 1 + .34 * (this.R.rain || 0) : 1); if (f.t < CROPS[f.crop].grow) continue; if (f.ph === "grow") { f.ph = "reap"; f.t = 0; f.i = 0; f.plan = null; if (!this.quiet) this.R.say("ripe", { x: f.tiles[0][0], y: f.tiles[0][1], crop: f.crop }); } else { f.soil = clamp(f.soil + CROPS.rest.soil, 0, 1); f.crop = f.want === "rest" ? "rest" : f.want; if (f.want === "rest") { f.t = 0; continue; } f.was = GROUND.rest; f.ph = "plough"; f.t = 0; f.i = 0; f.plan = null; } continue; }
-      const p = this.plan(f), t0 = f.t; f.t = Math.min(p.W, f.t + secs * k * p.n / TAKES[f.ph]); if (f.ph === "reap" && !this.quiet) CROPS[f.crop].ware ? this.bale(f, (f.t - t0) / p.W * n) : this.pile(f, (f.t - t0) / p.W * n * this.yield(f)); if (f.t < p.W - 1e-6) continue; f.t = 0; f.i = 0; f.plan = null;
+      const p=this.plan(f), t0=f.t;
+      let next=Math.min(p.W,t0+secs*k*p.n/TAKES[f.ph]);
+      if(f.ph==="reap" && !this.quiet && !this.R.instant){
+        // Leave the uncut part of the strip standing while the rack is full.
+        const y=this.R.yards?.get("field|"+f.id), ware=CROPS[f.crop].ware;
+        const per=ware ? Object.values(this.wares(f)).reduce((a,b)=>a+b,0) : this.yield(f);
+        if(y && per>0) next=Math.min(next,t0+fieldRoom(y)*p.W/(n*per));
+        const tiles=(next-t0)*n/p.W;
+        if(ware)this.bale(f,tiles);else this.pile(f,tiles*per);
+      }
+      f.t=next; if (f.t < p.W - 1e-6) continue; f.t = 0; f.i = 0; f.plan = null;
       if (f.ph === "plough") f.ph = "sow"; else if (f.ph === "sow") f.ph = "grow"; else { const got = Math.round(CROPS[f.crop].ware ? Object.values(this.wares(f))[0] * n : this.yield(f) * n); f.last = f.crop; f.soil = clamp(f.soil + CROPS[f.crop].soil, 0, 1); const c = this.after(f); if (!this.quiet) this.R.say("reaped", { x: f.tiles[0][0], y: f.tiles[0][1], crop: f.crop, n: got }); f.crop = c; f.was = GROUND.stubble; f.ph = c === "rest" ? "rest" : "plough"; } }
   }
   /* what is cut is stacked at the edge of the field, by kind, until somebody carries it home (realm.js, places; haul.js) */
   pile(f, n) { const y = this.R.yards && this.R.yards.get("field|" + f.id); if (this.R.instant || !(n > 0) || !y) return; y.goods.food = (y.goods.food || 0) + n; y.kinds[f.crop] = (y.kinds[f.crop] || 0) + n; }
   /* what an absence brought in, shared among the crops the field goes through as it turns, and not all called by what happens to stand there now */
   share(f) { const q = { ...f, crop: f.want, soil: f.turn ? .8 : f.soil }, o = {}; let all = 0; for (let i = 0; i < (f.turn ? 14 : 1); i++) { const n = this.yield(q); if (n > 0) { o[q.crop] = (o[q.crop] || 0) + n; all += n; } q.soil = clamp(q.soil + CROPS[q.crop].soil, 0, 1); q.crop = this.after(q); } for (const k in o) o[k] /= all; return o; }
-  heap(f, n) { const y = this.R.yards && this.R.yards.get("field|" + f.id); if (this.R.instant || !(n > 0) || !y) return; const S = this.share(f); for (const k in S) { y.goods.food = (y.goods.food || 0) + n * S[k]; y.kinds[k] = (y.kinds[k] || 0) + n * S[k]; } }
+  heap(f, n) { const y = this.R.yards && this.R.yards.get("field|" + f.id); if (this.R.instant || !(n > 0) || !y) return; n=Math.min(n,fieldRoom(y)); const S = this.share(f); for (const k in S) { y.goods.food = (y.goods.food || 0) + n * S[k]; y.kinds[k] = (y.kinds[k] || 0) + n * S[k]; } }
   /* what is not for eating: so much of each from one tile, at this soil */
   wares(f) { const c = CROPS[f.crop], k = (c.poor + (1 - c.poor) * f.soil) * (1 + .25 * (f.lv - 1)), o = {}; for (const g in c.ware) o[g] = c.ware[g] * k; return o; }
-  bale(f, tiles) { const y = this.R.yards && this.R.yards.get("field|" + f.id); if (this.R.instant || !(tiles > 0) || !y) return; const w = this.wares(f); for (const g in w) y.goods[g] = (y.goods[g] || 0) + w[g] * tiles; }
+  bale(f, tiles) { const y = this.R.yards && this.R.yards.get("field|" + f.id); if (this.R.instant || !(tiles > 0) || !y) return; const w = this.wares(f); tiles=Math.min(tiles,fieldRoom(y)/Object.values(w).reduce((a,b)=>a+b,0)); for (const g in w) y.goods[g] = (y.goods[g] || 0) + w[g] * tiles; }
   /* while he was away: they worked on, and what was brought in is counted at the town's half pace (realm.js, away). Nothing is lost and nothing rots */
   away(mins) { for (const f of this.L) { if (CROPS[f.want].ware && f.crop === f.want) this.bale(f, f.tiles.length * mins / this.round(f) * .8); else this.heap(f, this.rate(f) * mins); let m = mins; for (let i = 0; i < 40 && m > 0; i++) { const all = f.ph === "grow" || f.ph === "rest" ? CROPS[f.crop].grow - f.t : (this.plan(f).W - f.t) * TAKES[f.ph] / this.crew(f) / 60 / Math.max(.25, this.R.work || 0); if (all > m) { f.t += f.ph === "grow" || f.ph === "rest" ? m : m * 60 * Math.max(.25, this.R.work || 0) * this.crew(f) / TAKES[f.ph]; break; } m -= all; this.quiet = true; this.step(all * 60 + .01, f); this.quiet = false; } } }
   save() { const r = (v) => Math.round(v * 1000) / 1000; return this.L.map((f) => [f.id, f.crop, f.want, f.turn ? 1 : 0, f.ph, r(f.t), r(f.soil), f.was, f.last || ""]); }

@@ -72,3 +72,15 @@ The [branch handoff](../agents/handoffs/astra-warehouse.md) covers bay inspectio
 ## 2026-12-29 · Cart returns and woodcutters
 
 [Warehouse, reload and blocked-yard checks](../agents/handoffs/astra-cart-returns.md). Muse integrates after #300 and #301.
+
+## 2026-12-30 · Fort 164
+
+[Reopen live requests and preserve the court record](../agents/handoffs/astra-town-news.md). Sebastian to integrate and verify.
+
+## 2026-12-30 · Fort 165 candidate
+
+[Verify the warehouse trip from a full rack](../agents/handoffs/astra-producer-storage.md). Includes #308.
+
+## 2026-12-30 · Astra · Fort 167 candidate
+
+[Civic defenses and opt-in raid trial](../agents/handoffs/astra-raid-trial.md) build on #309. Sebastian integrates. Raid tuning pending Joseph’s approval.
