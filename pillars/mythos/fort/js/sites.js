@@ -2,6 +2,7 @@ import { layHarvest, cropCart } from "./harvest.js";
 import { pressStock, pressLeft } from "./presshouse.js";
 import { kitchenStock, bakeryLeft } from "./bakehouse.js";
 import { timberOrigin } from "./milldrive.js";
+import { glide, porter, beside, towed } from "./gait.js";
 /* The building sites on the screen: for every job in realm.works, its mesh with the parts where they are at this moment, the faint house it will be while it
    waits, the builders at it, the dust, and the sound of it. What happens when is worked out once, in site.js. */
 import { HEAP } from "./lair.js"; import { sortAt, KINDS } from "./timber.js"; import { PILES } from "./crops.js"; import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js"; import { plot, unpack, around, dayOf, whereIs } from "./site.js"; import { toGeometry, Batch } from "./scene.js"; import { Laid } from "./laid.js"; import { bare, coreOf } from "./plan.js"; import { footFor, shows, TYPES, homely, plainPlan, planOf } from "./pieces.js"; import { coreKey, CORE_K } from "./estate.js"; import { FLOOR } from "./homes.js"; import { hash2 } from "./land.js"; import { placed, model } from "./draw.js"; import { Mesh } from "./build.js"; import { boxOf } from "./haul.js"; import { USE, PIECE, ARMS, lie, cartFrame, cartPiecePose, goodsOf } from "./goods.js";
@@ -10,7 +11,6 @@ import { paintStock } from "./stockyard.js";
 import { Yards, NO_YARD } from "./yardstock.js";
 import { isBuilding } from "./pieces.js";
 import { dockHeap } from "./quarrykit.js";
-import { glide, porter, beside, towed } from "./gait.js";
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, fr = (v) => v - Math.floor(v), hyp = Math.hypot;
 const CLOTH = [[.16, .055, .035], [.045, .085, .13], [.20, .135, .045], [.075, .10, .045], [.12, .075, .04]];
 /* what the ground of a piece is made of, when there is no more to it than ground */
