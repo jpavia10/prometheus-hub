@@ -1,3 +1,12 @@
+## [2026-12-30] Duet · The Fort: the Beacon (fort166)
+
+FD-35. Joseph: "build the Beacon: All ten stages, with costs, rules, words, sounds, tests and a FORT-1 step. Every load is carried, and it takes several real weeks."
+
+- `js/beacon.js` the building, `js/rising.js` how it goes up course by course, `js/wonder.js` the rules and every word, `js/lantern.js` the light: a table of 512 directions says how high something must stand to be lit, so a house or a hill throws a shadow in it without a second picture.
+- Its use is only what is seen: raiders set out on their road before the raid and creep; when the light finds them everybody knows. For the raid redesign (Astra): size, strength, pace of raids and the reach of arrows are untouched; `raidRoad` says where a band comes from, `raidNow` makes it.
+- It has no painted plate: its picture is its own model. The 512 plates and their manifest are as they were.
+- `node tools/fort/beacon.mjs` says how many real days each stage takes in a small or a grown town.
+
 ## 2026-12-29 — Astra · partial cart returns and winter fuel
 Follow #301 with [the recovery checks](../docs/agents/handoffs/astra-cart-returns.md). Cancel a paid stop while the cart is on the road and reload before the next stop. Keep the full-store pickup tests.
 

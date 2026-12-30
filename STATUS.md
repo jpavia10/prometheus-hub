@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 30 Dec 2026 · [The Fort](pillars/mythos/fort/README.md): the Beacon Joseph chose can be built (FD-35, Duet; fort166). Ten stages, each a list of goods that carriers and carts bring out of what the town can spare; it costs nothing to begin, stops when he says so and never takes what another building needs. From dusk on its light turns over the land once in 40 seconds, falls on what faces it, leaves in the dark what stands behind a house or a hill, and shows raiders creeping up before the raid begins. How many raiders come, how strong they are and how far anybody shoots is unchanged. Not checked: a real phone, and a whole Beacon played by a person from the first peg to the dome (it was played by the game's own rules, `tools/fort/beacon.mjs`).
+
 > 28 Dec 2026 · [Fort 149 construction tests and release notes](docs/agents/prompts/fort149-construction.md) on [#272](https://github.com/jpavia10/prometheus-hub/pull/272). The lumber camp, sawmill and warehouse raise real timbers on the paid clock; Watch construction follows site, delivery or hoist and returns to the map.
 
 > 28 Dec 2026 · [Fort 148 quarry tests and release notes](docs/agents/prompts/fort148-quarry.md) on [#271](https://github.com/jpavia10/prometheus-hub/pull/271). Fort 147 was served with all 512 illustrations after #270. This branch adds two paid upgrades to a quarry tile, a production camera and immediate pause and resume.
