@@ -61,31 +61,39 @@ export function gait(v, tall, load = 0, old = 0, o = {}) {
 }
 
 /* ---------- picking up and setting down ---------- */
-/* a porter (haul.js) at a heap or a landing: he stoops, takes hold and comes up with it, or the same the other way round, once, in just the time the town gives him for it. h.t runs from the whole of it down to nothing */
-const DOES = { load: 1.1, lift: 1, drop: .8, put: .8 }, UP = .84, HELD = .36, HANDS = { act: 0, ph: 0, has: false };
+/* a porter (haul.js, trades.js) at a heap or a landing: he stoops, takes hold and comes up with it, or the same the other way round, once, in just the time the town gives him for it. h.t runs from the whole of it down to nothing */
+const DOES = { load: 1.1, lift: 1, take: 1.1, drop: .8, put: .8, tip: .8 }, UP = .84, HELD = .36, HANDS = { act: 0, ph: 0, has: false };
 export function porter(h, going, full, o = HANDS) {
   const T = DOES[h.st]; if (going || !T) { o.act = going ? full ? 6 : 1 : 0; o.ph = h.walked * 26; o.has = !!(going && full); return o; }
-  const k = clamp(1 - h.t / T, 0, 1), f = UP * (h.st === "load" || h.st === "lift" ? k : 1 - k); o.act = LIFT; o.ph = f * TAU; o.has = f > HELD; return o;
+  const k = clamp(1 - h.t / T, 0, 1), f = UP * (h.st === "load" || h.st === "lift" || h.st === "take" ? k : 1 - k); o.act = LIFT; o.ph = f * TAU; o.has = f > HELD; return o;
+}
+
+/* Carriers go the same ways and stop at the same heaps. Each keeps to his own line on the way and to his own place at the stop, so that two of them are two and not one: how far he is from where the town has him, in tiles. It goes over from
+   the one to the other slowly, and he never hops aside. b: { x, y, u, v: his own } */
+const BESIDE = new WeakMap();
+export function beside(o, a, going, own, dt) {
+  let b = BESIDE.get(o); const r1 = fr(own * .6180339887 + .21), r2 = fr(own * .7548776662 + .57); let x, y; if (going) { const s = (r1 < .5 ? -1 : 1) * (.035 + .075 * r2); x = -Math.cos(a) * s; y = Math.sin(a) * s; } else { const f = r1 * TAU, r = .07 + .13 * r2; x = Math.sin(f) * r; y = Math.cos(f) * r; }
+  if (!b) { BESIDE.set(o, b = { x, y }); return b; } const k = 1 - Math.exp(-7 * clamp(dt, 0, .2)); b.x += (x - b.x) * k; b.y += (y - b.y) * k; return b;
 }
 
 /* ---------- one person, from picture to picture ---------- */
 export const WALKS = (a) => a === 1 || a === 2 || a === 6 || a === 41 || a === 42;
 const IN = .28, OUT = .22, LIFT = 44;
 /* a person as he was last drawn. seed: what is his own */
-export function person(seed = 0) { return { x: 0, y: 0, h: 0, a: 0, tx: 0, ty: 0, act: 0, ph: seed * TAU, amp: 0, w: 1, v: 0, seen: -9, vis: 1, way: 0, turning: 0, was: 0, last: 0, fast: false, gear: null, seed }; }
+export function person(seed = 0) { return { x: 0, y: 0, h: 0, a: 0, tx: 0, ty: 0, act: 0, ph: seed * TAU, amp: 0, w: 1, v: 0, seen: -9, vis: 1, way: 0, turning: 0, was: 0, last: 0, fast: false, gear: null, bye: undefined, stay: 0, seed }; }
 const G = {};
 /* The town says where somebody should be now and what he does (x, y, h, a, act, ph). This says how he gets there from where he was last seen: a person keeps on his feet. He turns in a third of a second and not in one picture;
    he comes out of one pose before he goes into the next; his legs go as far as he really moves; and if his work is suddenly somewhere else he walks over when that is near and open, or else he is gone in a moment
    here and comes up there. Whoever moves as he should is left exactly where the town has him.
-   o: { n: which picture this is, dt, calm: false when the view itself has jumped (then all are simply there), tall, load, old, open(x0, y0, x1, y1), high(x, y) } */
+   o: { n: which picture this is, dt, calm: false when the view itself has jumped (then all are simply there), tall, load, old, open(x0, y0, x1, y1), high(x, y), from: the door he comes out of if he was not on the picture until now, there: true and he does not come at all, but is simply there (at the edge of the picture, say) } */
 export function follow(q, x, y, h, a, act, ph, gear, o) {
   const dt = o.dt, fresh = q.seen < 0 || !o.calm; let walk = WALKS(act); /* no time has gone by: whatever is new is simply so */ const still = dt <= 0;
-  if (fresh) { q.x = q.tx = x; q.y = q.ty = y; q.h = h; q.a = a; q.act = act; q.was = ph; q.w = 1; q.v = 0; q.amp = walk ? -1 : 0; q.way = q.turning = 0; q.vis = o.calm && !still ? 0 : 1; q.gear = gear; q.last = ph; }
-  else if (hyp(x - q.tx, y - q.ty) > .15 + 2.8 * dt) { /* somewhere else all at once */ q.way = still ? 0 : hyp(x - q.x, y - q.y) < 2.6 && o.open && o.open(q.x, q.y, x, y) ? 1 : 2; }
-  q.seen = o.n; q.tx = x; q.ty = y; const x0 = q.x, y0 = q.y;
+  if (fresh) { q.x = q.tx = x; q.y = q.ty = y; q.h = h; q.a = a; q.act = act; q.was = ph; q.w = 1; q.v = 0; q.amp = walk ? -1 : 0; q.way = q.turning = 0; q.vis = o.calm && !still && !o.there ? 0 : 1; q.gear = gear; q.last = ph; if (o.calm && !still && o.from) { q.x = o.from[0]; q.y = o.from[1]; q.h = o.high ? o.high(q.x, q.y) : h; q.a = Math.atan2(x - q.x, y - q.y); q.way = 1; q.act = walk ? act : 1; q.amp = 0; q.gear = walk ? gear : null; } }
+  else if (hyp(x - q.tx, y - q.ty) > .06 + 3.4 * dt) { /* somewhere else all at once: a step or two he takes in any case */ const e = hyp(x - q.x, y - q.y); q.way = still ? 0 : e < .95 || e < 2.6 && o.open && o.open(q.x, q.y, x, y) ? 1 : 2; }
+  /* how fast the place he is wanted at goes on itself */ const goes = still || fresh ? 0 : Math.min(2.4, hyp(x - q.tx, y - q.ty) / dt); q.seen = o.n; q.tx = x; q.ty = y; const x0 = q.x, y0 = q.y;
   if (q.way === 2) { /* gone here ... */ q.vis -= dt / OUT; if (q.vis > 0) return q; q.vis = 0; q.way = 0; q.x = x; q.y = y; q.h = h; q.a = a; q.act = act; q.gear = gear; q.w = 1; q.amp = walk ? -1 : 0; q.was = q.last = ph; return q; }
   if (q.vis < 1) q.vis = Math.min(1, q.vis + dt / IN);
-  if (q.way === 1) { /* he walks over */ const dx = x - q.x, dy = y - q.y, d = hyp(dx, dy), s = Math.min(1.1, .55 + d * .4) * dt; if (d <= s + .004) { q.way = 0; q.x = x; q.y = y; q.h = h; } else { q.x += dx / d * s; q.y += dy / d * s; q.h = o.high ? o.high(q.x, q.y) : h; a = Math.atan2(dx, dy); act = WALKS(act) ? act : 1; walk = true; } }
+  if (q.way === 1) { /* he walks over */ const dx = x - q.x, dy = y - q.y, d = hyp(dx, dy), s = Math.min(2.7, Math.min(1.1, (o.pace || .55) + d * .4) + goes) * dt; if (d <= s + .004) { q.way = 0; q.x = x; q.y = y; q.h = h; } else { q.x += dx / d * s; q.y += dy / d * s; q.h = o.high ? o.high(q.x, q.y) : h; a = Math.atan2(dx, dy); act = WALKS(act) ? act : 1; walk = true; } }
   else { q.x = x; q.y = y; q.h = h; }
   /* which way he faces: as he is told, unless it is all at once */ const da = round(a, q.a); if (Math.abs(da) > .45 + 2 * dt && !still) q.turning = 1; if (q.turning && !still) { const s = clamp(da * (1 - Math.exp(-11 * dt)), -9 * dt, 9 * dt); if (Math.abs(da) < .03) { q.a = a; q.turning = 0; } else q.a += s; } else if (!q.turning) q.a = a;
   /* how fast he really goes. Some walk where they are, in a wheel or at a mill: their phase says so */ let d = hyp(q.x - x0, q.y - y0); if (walk && d < 1e-5 && !fresh) { const e = Math.abs(ph - q.was); if (e < 2.5) d = e / 26; } q.was = ph;

@@ -4,7 +4,7 @@ import { BENCH,workBench } from "./bench.js";
 /* The people of every town, seen close: they walk the streets, stand guard on the walls and work where the work is. Joseph's soldiers are in
    army.js; these are only for the eye. Nobody is simulated: where each one should be comes from the clock and from what the town is doing (realm.js), worked out afresh in every picture.
    How he gets there from where he was a moment ago is gait.js: put() keeps everybody on his feet, whichever workshop asks for him. */
-import { passer } from "./neighbors.js"; import { bather } from "./bathers.js"; import { fieldwork, beast, strolls } from "./farmhands.js"; import { animals } from "./pets.js"; import { wildlife } from "./wild.js"; import { felling } from "./fellers.js"; import { sawing } from "./trades.js"; import { spinning } from "./cloth.js"; import { brewing, evening } from "./cellar.js"; import { smithing } from "./smith.js"; import { firing } from "./kiln.js"; import { bucketline } from "./fires.js"; import { coopering } from "./cooper.js"; import { joining } from "./joiner.js"; import { playing } from "./gaming.js"; import { watching } from "./firehouse.js"; import { bathing } from "./bathhouse.js"; import { mourning } from "./graveyard.js"; import { hawking } from "./falconry.js"; import { hounding } from "./kennels.js"; import { churning } from "./dairy.js"; import { smoking } from "./smokehouse.js"; import { boiling } from "./saltworks.js"; import { chasing } from "./goldsmith.js"; import { writing } from "./scriptorium.js"; import { burning } from "./limekiln.js"; import { blowing } from "./glassworks.js"; import { hewing } from "./masonry.js"; import { dyeing } from "./dyehouse.js"; import { healing } from "./apothecary.js"; import { conjuring } from "./magery.js"; import { twisting } from "./ropery.js"; import { courting } from "./vices.js"; import { holding } from "./court.js"; import { befriending } from "./peace.js"; import { resting } from "./graves.js"; import { keeping } from "./husbandry.js"; import { LIVERY } from "./journeys.js"; import * as CAMP from "./camp.js"; import { errands, whereabouts, setOut } from "./errands.js"; import { plotOf } from "./pieces.js"; import { NAMES, PLOT, hash2 } from "./land.js"; import { person, follow, fade, grown, told, phase, stroll } from "./gait.js";
+import { passer } from "./neighbors.js"; import { bather } from "./bathers.js"; import { fieldwork, beast, strolls } from "./farmhands.js"; import { animals } from "./pets.js"; import { wildlife } from "./wild.js"; import { felling } from "./fellers.js"; import { sawing } from "./trades.js"; import { spinning } from "./cloth.js"; import { brewing, evening } from "./cellar.js"; import { smithing } from "./smith.js"; import { firing } from "./kiln.js"; import { bucketline } from "./fires.js"; import { coopering } from "./cooper.js"; import { joining } from "./joiner.js"; import { playing } from "./gaming.js"; import { watching } from "./firehouse.js"; import { bathing } from "./bathhouse.js"; import { mourning } from "./graveyard.js"; import { hawking } from "./falconry.js"; import { hounding } from "./kennels.js"; import { churning } from "./dairy.js"; import { smoking } from "./smokehouse.js"; import { boiling } from "./saltworks.js"; import { chasing } from "./goldsmith.js"; import { writing } from "./scriptorium.js"; import { burning } from "./limekiln.js"; import { blowing } from "./glassworks.js"; import { hewing } from "./masonry.js"; import { dyeing } from "./dyehouse.js"; import { healing } from "./apothecary.js"; import { conjuring } from "./magery.js"; import { twisting } from "./ropery.js"; import { courting } from "./vices.js"; import { holding } from "./court.js"; import { befriending } from "./peace.js"; import { resting } from "./graves.js"; import { keeping } from "./husbandry.js"; import { LIVERY } from "./journeys.js"; import * as CAMP from "./camp.js"; import { errands, whereabouts, setOut, doorOf } from "./errands.js"; import { plotOf } from "./pieces.js"; import { NAMES, PLOT, hash2 } from "./land.js"; import { person, follow, fade, grown, told, phase, stroll } from "./gait.js"; import { TYPES, isSurface } from "./pieces.js";
 const PI = Math.PI, fr = (v) => v - Math.floor(v), NEAR = 13, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 /* linear colours of everyday cloth, and each town's own for its guards */
 const CLOTH = [[.16, .055, .035], [.045, .085, .13], [.20, .135, .045], [.075, .10, .045], [.21, .18, .13], [.085, .045, .10], [.12, .075, .04], [.06, .10, .095]];
@@ -41,7 +41,7 @@ const MEET = new Set(["market", "tavern", "inn", "chapel", "library", "townhall"
 const QUARRY = NAMES.indexOf("quarry") + 1, PLAZA = NAMES.indexOf("plaza") + 1;
 /* how a load is carried: along the shoulder, on the back, or in both arms (army-gl.js: 41, 42, 6) */
 const HOLD = new Map(), hold = (g) => { let a = HOLD.get(g); if (a === undefined) HOLD.set(g, a = /^carry(log|beam|plank|hemp|ladder)/.test(g) ? 41 : /^carry(sack|coal|keg|sand|barrels)/.test(g) ? 42 : 6); return a; };
-const ANY = () => true, IDLE = 5;
+const ANY = () => true, IDLE = 5, LOOK = .4;
 export class Crowd {
   constructor(S, L) {
     this.S = S; this.L = L; this.spots = []; this.seen = null; this.walks = []; /* everybody who is on the picture, as he was last drawn (gait.js): a person by himself, somebody without a name by the place he has */ this.who = new Map(); this.frame = 0; this.put = this.put.bind(this);
@@ -74,41 +74,65 @@ export class Crowd {
     }
     // A part nobody has asked for in a while is not on the picture. Whoever
     // had it is free for one that is. Looked through once a second.
-    if(!(Math.abs(now-this.swept)<1)){
-      const back=now<this.swept;
-      this.swept=now;
-      for(const [r,p] of this.cast){
-        const at=this.asked.get(r);
-        if(back || at===undefined || at>now){this.asked.set(r,now);continue;}
-        if(now-at>IDLE){this.cast.delete(r);this.asked.delete(r);if(this.castJobs.has(p))this.free.add(p);}
-      }
-      this.none.clear();
-    }
+    if(!(Math.abs(now-this.swept)<1))this.release(now,IDLE);
     const had=this.cast.get(role);
     if(had){this.asked.set(role,now);return had;}
     // Nobody suited a moment ago. Asking all of them again in every picture costs more than drawing them.
-    if(this.none.has(role) && now>0)return null;
-    for(const f of likes)for(const p of this.free)if(f(p)){
-      this.free.delete(p);
-      this.cast.set(role,p);
-      this.asked.set(role,now);
-      return p;
+    const no=this.none.get(role);
+    if(no!==undefined && now>0 && now>=no && now-no<LOOK)return null;
+    for(let again=0;again<2;again++){
+      for(const f of likes){
+        // Somebody who is out of sight comes before somebody who would have to
+        // leave where he is seen now and turn up elsewhere.
+        let seen=null;
+        for(const p of this.free)if(f(p)){
+          if(this.who.has(p)){seen=seen||p;continue;}
+          seen=p;
+          break;
+        }
+        if(!seen)continue;
+        this.free.delete(seen);
+        this.cast.set(role,seen);
+        this.asked.set(role,now);
+        return seen;
+      }
+      // Nobody left. When the view has gone elsewhere most of them still have a
+      // part at the place he has just turned away from.
+      if(again || Math.abs(now-this.looked)<LOOK)break;
+      this.looked=now;
+      this.release(now,this.leapt ? 0 : LOOK);
+      this.leapt=false;
     }
     this.none.set(role,now);
     return null;
+  }
+  release(now,idle){
+    const back=now<this.swept;
+    this.swept=now;
+    for(const [r,p] of this.cast){
+      const at=this.asked.get(r);
+      if(back || at===undefined || at>now){this.asked.set(r,now);continue;}
+      if(now-at>idle){this.cast.delete(r);this.asked.delete(r);if(this.castJobs.has(p))this.free.add(p);}
+    }
+    this.none.clear();
   }
   owner(x, y) { const p = plotOf(this.L.plots, x, y); return p ? p.owner : "joseph"; }
   /* what colour somebody wears: rare cloth, dyed cloth or homespun */
   clothOf(p, o = this.realm.people.look(p)) { return rare(this.realm.traders, p) || (this.realm.comforts && this.realm.comforts.wears(p)) ? rare(this.realm.traders, p) || (this.realm.comforts.bright(p) ? VIVID : DYED)[o.coat % DYED.length] : CLOTH[o.coat % CLOTH.length]; }
   /* nothing in the way between two places that are near each other */
-  clear(x0, y0, x1, y1) { const R = this.realm; if (!R || !R.look) return false; const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / .2); for (let i = 0; i <= n; i++) { const k = R.look(Math.floor(x0 + (x1 - x0) * i / n), Math.floor(y0 + (y1 - y0) * i / n)); if (k !== 0 && k !== 4) return false; } return true; }
+  /* out: he may be at work inside, under a roof that is open to the yard, and gets out of there first */
+  clear(x0, y0, x1, y1, out = false) { const R = this.realm; if (!R || !R.look) return false; const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / .2) || 1; for (let i = 0; i <= n; i++) { const k = R.look(Math.floor(x0 + (x1 - x0) * i / n), Math.floor(y0 + (y1 - y0) * i / n)); if (k !== 0 && k !== 4) { if (!out || i * .2 > 1.3) return false; } else out = false; } return true; }
+
+  /* The doors of his town, by the tile they open onto: worked out when it changes. Whoever has nothing more to do goes in at one that is near, and whoever is wanted comes out of one, so nobody is suddenly there or suddenly gone */
+  doorways(town) { const R = this.realm, open = (x, y) => { const k = R.look(x, y); return k === 0 || k === 4; }, D = this.doors = new Map(); for (const b of town) { const T = TYPES[b.type]; if (!T || !b.foot || isSurface(b.type) || T.flora || T.link) continue; const p = doorOf(b, open); if (p) D.set(Math.floor(p[0]) * 8192 + Math.floor(p[1]), p); } }
+  doorBy(x, y, far) { const D = this.doors; if (!D) return null; let b = null, d = far; const X = Math.floor(x), Y = Math.floor(y), n = Math.ceil(far); for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) { const p = D.get((X + i) * 8192 + Y + j); if (!p) continue; const e = Math.hypot(p[0] - x, p[1] - y); if (e < d && this.clear(x, y, p[0], p[1], true)) { d = e; b = p; } } return b; }
 
   /* ---------- one person ---------- */
   /* before anybody is drawn in a picture. sites.js draws his carriers before the town draws the rest, so whoever comes first says it; the second time in one picture it does nothing */
   begin(T, K, big) {
     if (this.open === this.frame) return; this.open = this.frame; const V = this.S, c = V.cam, w = this.was, o = this.o, dt = w ? V.time - w.t : -1; this.T = T; this.K = K; this.big = big; this.size = K * big; this.t = V.U.uTime.value;
     /* when the view itself has leapt, or time has, nobody is on his way from anywhere: they are where they are */ o.calm = dt >= 0 && dt < .4 && Math.abs(c.x - w.x) + Math.abs(c.y - w.y) < 4 && c.z < w.z * 1.35 && w.z < c.z * 1.35;
-    o.dt = o.calm ? dt : 0; o.n = this.frame; if (!o.calm) this.who.clear(); if (w) { w.t = V.time; w.x = c.x; w.y = c.y; w.z = c.z; } else this.was = { t: V.time, x: c.x, y: c.y, z: c.z };
+    /* he is moving the picture: whoever comes into it was there before */ this.moving = !w || c.x !== w.x || c.y !== w.y || c.z !== w.z; o.dt = o.calm ? dt : 0; o.n = this.frame; if (!o.calm) { this.who.clear(); this.leapt = true; this.looked = -9; } if (w) { w.t = V.time; w.x = c.x; w.y = c.y; w.z = c.z; } else this.was = { t: V.time, x: c.x, y: c.y, z: c.z };
   }
   /* who: which figure; x, y, h, a: where, how high, which way; act, ph: what he does and how far through it (army-gl.js); sd: his own number; k: his size; p: which of his people it is; key: whoever has no name is known by this from one
      picture to the next. Without either he is drawn as he is told */
@@ -122,18 +146,28 @@ export class Crowd {
     else who = who === "bather" ? bather(passer(sd < .4 ? "woman" : "man", sd)) : passer(who, sd);
     const s = act === 33 ? this.K : this.size * k * (.94 + .1 * sd); let e = 1;
     if (q) { if (!gear) { if (act === 0) act = 40; } else if (act === 6) act = hold(gear[0]); else if (act === 5 && gear[0] === "hoe") act = 43;
-      f.tall = .92 * s; f.load = act === 6 || act > 40 && act < 43 ? 1 : 0; f.old = q.old || 0; follow(q, x, y, h, a, act, ph, gear, f); q.who = who; q.col = C; q.k = k; q.s = s; q.sd = sd; q.mark = p; e = grown(q); if (e < .02) return; }
+      f.tall = .92 * s; f.load = act === 6 || act > 40 && act < 43 ? 1 : 0; f.old = q.old || 0; if (q.seen < 0) this.enter(x, y, h); else if (q.bye !== undefined) { q.bye = undefined; q.way = 0; q.tx = q.x; q.ty = q.y; } follow(q, x, y, h, a, act, ph, gear, f); f.from = null; f.there = false; q.who = who; q.col = C; q.k = k; q.s = s; q.sd = sd; q.mark = p; e = grown(q); if (e < .02) return; }
     this.figure(q, who, x, y, h, a, act, ph, sd, s * e, C, gear, k * e); if (p) V.hits.push([p, q.x, q.h, q.y, k]); this.n++;
   }
   figure(q, who, x, y, h, a, act, ph, sd, s, col, gear, k) {
     const T = this.T, A = this.A, B = this.B, C = this.C, D = this.D; if (q) { x = q.x; y = q.y; h = q.h; a = q.a; act = told(q); ph = phase(q); gear = q.gear; } A[0] = x; A[1] = h; A[2] = y; A[3] = a; B[0] = act; B[1] = ph; B[2] = sd; B[3] = s; C[0] = col[0]; C[1] = col[1]; C[2] = col[2]; D[0] = x; D[1] = h; D[2] = y; D[3] = .095 * this.big * k;
     T.push(T.crew(who), A, B, C); if (gear) for (const g of gear) T.push(T.crew(g), A, B, C); T.push(T.under, D, this.E);
   }
-  /* after everybody: whoever was on the picture a moment ago and has nothing to do on it now goes out like a light turned down, and is not cut off */
+  /* somebody who was not on the picture until now: at its edge, or while it is moved, he is simply there; in the middle of it he comes out of a door near by if there is one */
+  enter(x, y, h) { const o = this.o, V = this.S; o.from = null; o.there = false; if (!o.calm || !(o.dt > 0)) return; const p = V.project(x, h, y), m = 8; if (p[0] < m || p[1] < m || p[0] > V.w - m || p[1] > V.h - m) { o.there = true; return; } if (!this.moving) o.from = this.doorBy(x, y, 3); }
+  /* After everybody: whoever was on the picture a moment ago and has nothing to do on it now. He finishes, stands a breath, and goes in at the nearest door; where there is none he waits a while, and is gone. Nobody is cut off in the
+     middle of it */
   leave(shown) {
-    const o = this.o, V = this.S; for (const [key, q] of this.who) { if (q.seen === this.frame) continue; if (!(o.dt > 0) || !fade(q, o.dt) || !shown(V.project(q.x, q.h, q.y))) { this.who.delete(key); continue; } const e = grown(q); if (e >= .02) this.figure(q, q.who, 0, 0, 0, 0, 0, 0, q.sd, q.s * e, q.col, null, q.k * e); }
+    const o = this.o, V = this.S; for (const [key, q] of this.who) { if (q.seen === this.frame) continue; if (!(o.dt > 0) || !shown(V.project(q.x, q.h, q.y))) { this.who.delete(key); continue; }
+      if (q.bye === undefined) { q.stay = .25 + .5 * q.seed; q.bye = q.vis < .5 || q.way === 2 ? null : this.doorBy(q.x, q.y, 4.5) || this.aside(q); if (!q.bye) q.stay = 0; if (q.way !== 2) q.way = 0; }
+      const to = q.bye, wait = (q.stay -= o.dt) > 0; let on = true; o.tall = .92 * q.s; o.load = 0; o.old = q.old || 0; o.pace = .34;
+      if (wait) follow(q, q.x, q.y, q.h, q.a, 40, q.last, null, o); else if (to && (q.way === 1 || q.tx !== to[0] || q.ty !== to[1])) { if (q.way !== 1) { q.tx = to[0]; q.ty = to[1]; q.way = 1; } follow(q, to[0], to[1], this.L.heightAt(to[0], to[1]) + .02, q.a, 1, q.ph, null, o); } else on = fade(q, o.dt);
+      o.pace = 0; if (!on) { this.who.delete(key); continue; } q.seen = this.frame; const e = grown(q); if (e >= .02) this.figure(q, q.who, 0, 0, 0, 0, 0, 0, q.sd, q.s * e, q.col, null, q.k * e); }
     this.frame++;
   }
+
+  /* no door near by: a few steps out of the way, wherever there is room */
+  aside(q) { for (let i = 0; i < 5; i++) { const a = (q.seed + i * .2) * 2 * PI, d = 1.1 - .12 * i, x = q.x + Math.sin(a) * d, y = q.y + Math.cos(a) * d; if (this.clear(q.x, q.y, x, y, true)) return [x, y]; } return null; }
 
   /* ---------- where everybody is ---------- */
   /* who works where, over what is on the screen: only when the view has moved. A place that was there before stays the same one, and so does whoever has it */
@@ -179,7 +213,7 @@ export class Crowd {
     /* what grazes on the pastures: near by they are real animals, from far off the small ones in scene.js */
     for (const k of ["sheep", "cow"]) { const l = B[k].list, A = l.A, Q = l.B; for (const m of B[k].meshes) m.visible = z < 16 && l.n > 0; if (z >= 16) for (let i = 0; i < l.n; i++) { const q = i * 4, sd = Q[q + 1], x = (A[q] + A[q + 2]) / 2, y = (A[q + 1] + A[q + 3]) / 2; if (!shown(V.project(x, Q[q], y), 40)) continue; for (let j = 0; j < (k === "sheep" ? 2 : 1); j++) { const s1 = fr(sd + j * .381), w = strolls(x, y, 1.1, s1, t, .25 + .5 * night); beast(T, V, this.L, k === "cow" ? s1 < .7 ? "cow" : "goat" : s1 < .12 ? "ram" : s1 < .3 ? "goat" : "sheep", w.x, w.y, w.a, w.act, w.ph, s1, size * (j ? .84 : 1)); } } }
     /* his own people, carrying what they make to the stores and going about */
-    if (this.realm) { const R = this.realm, T0 = R.w.town(), now = V.time; if (this.town0 !== T0 || this.folk0 !== (R.folk >> 2)) { this.town0 = T0; this.folk0 = R.folk >> 2; this.due = this.trips ? t + 1.2 : t; } if (this.due !== undefined && (t >= this.due || t < this.due - 2)) { this.due = undefined; const fresh = errands(T0, (x, y) => { const k = R.look(x, y); return k === 0 || k === 4; }, Math.max(3, Math.min(40, Math.round(R.folk * .6)))); /* what is made is really carried now (haul.js); only the visits are still by the clock */ this.trips = this.going(R.haul && !R.instant ? fresh.filter((e) => !e.load) : fresh, now); }
+    if (this.realm) { const R = this.realm, T0 = R.w.town(), now = V.time; if (this.town0 !== T0 || this.folk0 !== (R.folk >> 2)) { this.town0 = T0; this.folk0 = R.folk >> 2; this.stale = true; this.due = this.trips ? t + 1.2 : t; } if (this.due !== undefined && (t >= this.due || t < this.due - 2)) { this.due = undefined; if (this.stale) { this.stale = false; this.doorways(T0); } const fresh = errands(T0, (x, y) => { const k = R.look(x, y); return k === 0 || k === 4; }, Math.max(3, Math.min(40, Math.round(R.folk * .6)))); /* what is made is really carried now (haul.js); only the visits are still by the clock */ this.trips = this.going(R.haul && !R.instant ? fresh.filter((e) => !e.load) : fresh, now); }
       let gone = false; for (const e of this.trips || []) { const w = whereabouts(e, now), up = night < .85 && fr(e.sd * 41.3) <= awake, inside = w.home && (w.seen < .5 || !e.door); /* whoever is out goes home first, and only at home does he stay in, or stop going at all */ if (inside && e.last) { e.gone = gone = true; continue; } if (e.out === undefined || swift || inside) e.out = up; if (!e.out || w.seen < .5) continue;
         const h = this.L.heightAt(w.x, w.y) + .02; if (!shown(V.project(w.x, h, w.y))) continue; const man = e.load ? this.part(e.key, (p) => p.w === e.b, idle) : this.part(e.key, (p) => p.h === e.b && !p.w, (p) => p.h === e.b, (p) => !p.w); if (man === null) continue; const s2 = fr(e.sd * 57.3), who = e.load ? s2 < .5 ? "man" : s2 < .75 ? "bearded" : "farmer" : s2 < .5 ? "woman" : s2 < .8 ? "man" : "farmer";
         put(who, w.x, w.y, h, Math.atan2(w.dx, w.dy), w.full ? 6 : w.going ? 1 : 0, w.going ? w.walked * 26 : t, e.sd, CLOTH[Math.floor(fr(e.sd * 23.9) * CLOTH.length)], w.full ? [e.load] : null, !e.load && fr(e.sd * 19.3) < .18 ? .66 : 1, man || null, man || e); }

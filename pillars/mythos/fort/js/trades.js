@@ -2,7 +2,7 @@ import { FULL, roomForOutput } from "./production.js";
 export { FULL };
 import { timberOrigin,localRig } from "./milldrive.js";
 import { MILL_PARTS,driveMill,millDeck } from "./milliron.js";
-import { crossSaw,sawChip } from "./bench.js"; import { glide } from "./gait.js";
+import { crossSaw,sawChip } from "./bench.js"; import { glide, porter, beside } from "./gait.js";
 import { storeGoods, pendingInflow } from "./inventory.js";
 /* Making one thing out of another (Joseph, 23 Dec 2026: "raw timber plus processed planks", and on 23 Dec at night a whole web of goods). A workshop has a tray for what it needs. Its people fetch that from
    the stores on their shoulders, work it, and lay what they made by the door, from where it is carried in like anything else. Nothing turns into something else out of sight. Every trade is one line in RECIPE.
@@ -278,7 +278,7 @@ export const SAW = {
 /* what somebody has in their arms on the way to a workshop: the thing itself (it was a log, whatever they carried) */ const BEARS = { meat: "carrysmoked" }, bears = (R, h, n) => (h.g === "logs" ? "carrylog" + (R.timber ? sortAt(R.timber.stock, fr(n * .618) * R.timber.all(), R.timber.all()) : "") : BEARS[h.g] || ARMS[h.g] || "carrysack");
 /* c: the crowd. One man on the log and one in the pit, the blade between them, going along the log as the work goes on */
 export function sawing(c, T, t, size, big, night, put, shown) {
-  const S = c.S, L = c.L, R = c.realm, Q = R && R.trades; if (!Q) return; for (const h0 of Q.hands) { /* between two steps of the town (gait.js) */ const h = glide(h0, R), H = L.heightAt(h.px, h.py) + .02; if (!shown(S.project(h.px, H, h.py))) continue; const man = c.part("tr" + h.id, (p) => p.w === h.b, (p) => !p.w && R.people.age(p) >= 14); const full = h.st === "bring" || h.st === "tip", go = h.st === "fetch" || h.st === "bring", n = +h.id.slice(1); put(n % 3 ? "man" : "bearded", h.px + Math.cos(h.a) * .05 * (n & 1 ? 1 : -1), h.py, H, h.a, go ? full ? 6 : 1 : 5, go ? h.walked * 26 : t * 2.4, fr(n * .377), [.12, .075, .04], full ? [bears(R, h, n)] : null, 1, man || null); }
+  const S = c.S, L = c.L, R = c.realm, Q = R && R.trades; if (!Q) return; for (const h0 of Q.hands) { /* between two steps of the town (gait.js) */ const h = glide(h0, R), H = L.heightAt(h.px, h.py) + .02; if (!shown(S.project(h.px, H, h.py))) continue; const man = c.part("tr" + h.id, (p) => p.w === h.b, (p) => !p.w && R.people.age(p) >= 14); const full = h.st === "bring" || h.st === "tip", go = h.st === "fetch" || h.st === "bring", n = +h.id.slice(1), P = porter(h, go, full), e = beside(h0, h.a, go && h.path.L - h.s > .45, n, c.o.dt); if (man !== null) put(n % 3 ? "man" : "bearded", h.px + e.x, h.py + e.y, H, h.a, P.act, P.ph, fr(n * .377), [.12, .075, .04], P.has ? [bears(R, h, n)] : null, 1, man || null, man || h0); }
   for (const y of Q.yards()) {
     const b = y.b;
     if (b.type !== "sawmill" || !b.foot || S.sites?.hides(b.x,b.y)) continue;
