@@ -85,24 +85,64 @@ export function pitStage(q){
   return (q.turn+c.offset)%1;
 }
 
-// The shuttle and its follow camera share this pose. At a junction, round
-// off just the last handspan instead of snapping the cart through 90 degrees.
+// One template for the bed, both rails, the wagon and its camera. Distances
+// follow the middle of the track. The local entry always faces north.
+// Turning east describes every corner after rotating the piece in the map.
+const QUARTER=Math.PI/2;
+export const PIT_RADIUS=.40, PIT_GAUGE=.134, PIT_AXLE=.063, PIT_STUB=.15;
+export const PIT_LEAD=.5-PIT_RADIUS, PIT_ARC=PIT_RADIUS*QUARTER;
+export function railPoint(kind,s){
+  if(kind!=="pitBend" || s<=PIT_LEAD)return {x:0,z:s-.5,yaw:0};
+  const d=s-PIT_LEAD;
+  if(d>=PIT_ARC)return {x:PIT_RADIUS+d-PIT_ARC,z:0,yaw:QUARTER};
+  const yaw=d/PIT_RADIUS;
+  return {x:PIT_RADIUS*(1-Math.cos(yaw)),z:PIT_RADIUS*(Math.sin(yaw)-1),yaw};
+}
+
+// The yard has one shuttle. The other edges of the access tree are walking
+// routes. Laying rail on all of them would create unused, impassable forks.
+export function layTram(route){
+  const dir=(a,b)=>!b?-1:b.y<a.y?0:b.x>a.x?1:b.y>a.y?2:3;
+  let length=0;
+  if(route.length<2)return 0;
+  for(let i=0;i<route.length;i++){
+    const c=route[i],a=dir(c,route[i-1]),b=dir(c,route[i+1]);
+    const end=a<0 || b<0, bend=!end && Math.abs(a-b)!==2;
+    const start=end?Math.max(a,b):bend?((a+1)%4===b?a:b):Math.min(a,b);
+    const short=end && c.head && i===0;
+    const kind=short?"pitStub":end?"pitEnd":bend?"pitBend":"pitRail";
+    const span=short?PIT_STUB:end?.5:bend?2*PIT_LEAD+PIT_ARC:1;
+    const mask=(a<0?0:1<<a)|(b<0?0:1<<b);
+    c.track={kind,yaw:-start*QUARTER,reverse:a!==start,at:length,span,mask};
+    if(short)c.headYaw=c.track.yaw+Math.PI;
+    length+=span;
+  }
+  return length;
+}
+export function tramPoint(site,distance){
+  const route=site.tram;
+  let lo=0,hi=route.length;
+  while(lo+1<hi){
+    const mid=(lo+hi)>>>1;
+    if(route[mid].track.at<=distance)lo=mid;
+    else hi=mid;
+  }
+  const c=route[lo],t=c.track,u=distance-t.at;
+  const p=railPoint(t.kind,t.reverse?t.span-u:u);
+  const sin=Math.sin(t.yaw),cos=Math.cos(t.yaw);
+  return {x:c.x+.5+p.x*cos+p.z*sin,z:c.y+.5-p.x*sin+p.z*cos};
+}
+
 export function pitCargo(site){
   return site.grade>=2 && site.route.length>1 && site.transport<.5 ?
     Math.min(6,Math.floor(pitStock(site))) : 0;
 }
 export function pitCart(site,L){
-  const {route,transport}=site;
-  if(site.grade<2 || route.length<2)return null;
-  const last=route.length-1, p=(.5-.5*Math.cos(transport*2*Math.PI))*last;
-  const sample=d=>{
-    d=Math.max(0,Math.min(last,d));
-    const j=Math.min(last-1,Math.floor(d)),a=route[j],b=route[j+1];
-    return [a.x+.5+(b.x-a.x)*(d-j),a.y+.5+(b.y-a.y)*(d-j)];
-  };
-  const [x0,z0]=sample(p-.105),[x1,z1]=sample(p+.105),[x2,z2]=sample(p);
-  const x=p<.105||p>last-.105?x2:(x0+2*x2+x1)/4;
-  const z=p<.105||p>last-.105?z2:(z0+2*z2+z1)/4;
-  const h=L.heightAt(x,z)+.067;
-  return {x,z,h,yaw:Math.atan2(x1-x0,z1-z0),load:pitCargo(site)};
+  if(site.grade<2 || !site.trackLength)return null;
+  const d=(.5-.5*Math.cos(site.transport*2*Math.PI))*site.trackLength;
+  // The centre of the truck sits on the chord between its two axles. Both
+  // wheels stay on their rails through the change from straight to curve.
+  const a=tramPoint(site,d-PIT_AXLE),b=tramPoint(site,d+PIT_AXLE);
+  const x=(a.x+b.x)*.5,z=(a.z+b.z)*.5,h=L.heightAt(x,z)+.067;
+  return {x,z,h,yaw:Math.atan2(b.x-a.x,b.z-a.z),load:pitCargo(site)};
 }

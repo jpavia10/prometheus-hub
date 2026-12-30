@@ -2,7 +2,7 @@
    Keep the individual shop preview available outside the player town. */
 import { MAT as M } from './build.js';
 import { localRig } from './milldrive.js';
-import { quarryGrade, quarryOrigin, quarryPose, pitStage, pitStock, pitCart, pitCargo, TRACK, BED, LOAD, REACH, MAST, FACE } from './stonework.js';
+import { PIT_GAUGE, PIT_AXLE, PIT_STUB, PIT_LEAD, PIT_ARC, railPoint, quarryGrade, quarryOrigin, quarryPose, pitStage, pitStock, pitCart, pitCargo, TRACK, BED, LOAD, REACH, MAST, FACE } from './stonework.js';
 
 const timber={m:M.PLANK,c:'#67381d'}, oak={m:M.LOG,c:'#a86838'}, end={m:M.LOG,c:'#be8954'};
 const iron={m:M.METAL,c:'#3e4042'}, brass={m:M.METAL,c:'#c58632'}, rope={m:M.LOG,c:'#d5ad70'};
@@ -147,16 +147,54 @@ export function pitLedge(B,l){
     }
   });
 }
-export function pitRail(B,l){
-  const steel=l>=3,rail=steel?iron:timber;
-  if(B.lod<2)for(let i=0;i<4;i++)
-    B.box(0,.035,-.0625-i*.125,.204,.016,.03,{...oak,erect:"bearer"});
-  for(const x of [-.067,.067]){
-    B.box(x,.05,-.25,.017,.017,.502,{...rail,erect:"tie"});
-    if(!B.lod)for(let i=0;i<4;i++)
-      B.box(x+.014,.051,-.0625-i*.125,.009,.011,.009,iron);
+// Full sleepers across a straight, radial sleepers through a curve. Sweep
+// both faces of the rail through shared sections so the joints stay closed
+// even at inspection zoom. Each tile ends exactly at its neighbour's gauge.
+function tramBed(B,l,kind){
+  const bend=kind==="pitBend", stub=kind==="pitStub", stop=stub||kind==="pitEnd", steel=l>=3;
+  const length=bend?2*PIT_LEAD+PIT_ARC:stub?PIT_STUB+.125:stop?.625:1;
+  const count=bend?7:stub?2:stop?5:8;
+  const side={...(steel?iron:timber),erect:"tie"};
+  const crown={...side,c:steel?"#878179":"#986038"};
+  if(B.lod<2)for(let i=0;i<count;i++){
+    const p=railPoint(kind,(i+.5)*length/count);
+    B.at(p.x,0,p.z,p.yaw,()=>{
+      B.box(0,.035,0,.218,.016,.032,{...oak,erect:"bearer"});
+      if(!B.lod)for(const sign of [-1,1])
+        B.box(sign*(PIT_GAUGE/2+.015),.051,0,.01,.011,.012,iron);
+    });
+  }
+  const steps=B.lod===2?4:B.lod===1?8:16;
+  const stations=bend?[0,...Array.from({length:steps+1},(_,i)=>PIT_LEAD+PIT_ARC*i/steps),length]:[0,length];
+  for(const sign of [-1,1]){
+    const offset=sign*PIT_GAUGE/2;
+    if(!bend){
+      B.box(offset,.051,(length-1)/2,.017,.016,length,{...side,top:crown});
+      continue;
+    }
+    let prev;
+    for(const d of stations){
+      const {x,z,yaw}=railPoint(kind,d);
+      const edge=(r,y)=>[x+Math.cos(yaw)*r,y,z-Math.sin(yaw)*r];
+      const left=offset-.0085,right=offset+.0085;
+      const q=[edge(left,.051),edge(left,.067),edge(right,.067),edge(right,.051)];
+      if(prev){
+        B.poly([prev[1],q[1],q[2],prev[2]],crown);
+        B.poly([prev[1],prev[0],q[0],q[1]],side);
+        B.poly([prev[3],prev[2],q[2],q[3]],side);
+      }
+      prev=q;
+    }
+  }
+  if(stop){
+    B.box(0,.067,length-.506,.212,.041,.027,{...timber,erect:"tie"});
+    B.mid(()=>{for(const x of [-.073,.073])B.box(x,.066,length-.506,.019,.046,.032,iron);});
   }
 }
+export const pitRail=(B,l)=>tramBed(B,l,"pitRail");
+export const pitBend=(B,l)=>tramBed(B,l,"pitBend");
+export const pitStub=(B,l)=>tramBed(B,l,"pitStub");
+export const pitEnd=(B,l)=>tramBed(B,l,"pitEnd");
 export function pitCut(B,l){
   const n=l-1;
   // Two different stations. Keep stock, scored rock and loose tools clear
@@ -209,7 +247,7 @@ export function pitHead(B,l){
 }
 
 function pitTruck(B){
-  for(const x of [-.066,.066])for(const z of [-.063,.063])
+  for(const x of [-PIT_GAUGE/2,PIT_GAUGE/2])for(const z of [-PIT_AXLE,PIT_AXLE])
     B.log([x-.011,.03,z],[x+.011,.03,z],.03,iron);
   B.box(0,.05,0,.151,.019,.197,timber);
   for(const s of [-1,1]){
@@ -372,6 +410,7 @@ export function quarryWork(c,T,put,shown){
     if(cell.landing)landing(T,o,site);
     if(!cell.head&&cell.landing)continue;
     if(!cell.head)o.yaw=cell.cutYaw;
+    else if(cell.headYaw!=null)o.yaw=cell.headYaw;
     const rig=localRig(T,o);
     const p=live&&R.people&&c.part(b.id+'/pit',a=>a.w===b.id,a=>!a.w && R.people.age(a)>=16);
     if(cell.head){
@@ -389,8 +428,10 @@ export function quarryWork(c,T,put,shown){
     }
     if(!p)continue;
     const yaw=o.yaw,a=Math.sin(yaw),k=Math.cos(yaw),pick=!cell.head||t<.3;
-    const u=cell.head?-FACE:-.188,v=cell.head?TRACK+.16:.016;
-    put('bearded',o.x+k*u+a*v,o.z+k*v-a*u,o.h+.046,yaw+Math.PI,pick?3:0,
+    // Work from the side of the bench, clear of the shuttle.
+    const aside=!cell.head&&cell.track;
+    const u=cell.head?-FACE:aside?.079:-.188,v=cell.head?TRACK+.16:aside?-.14:.016;
+    put('bearded',o.x+k*u+a*v,o.z+k*v-a*u,o.h+.046,yaw+(aside?-Math.PI/2:Math.PI),pick?3:0,
       pick?t*tau*(cell.head?4/.30:cell.variant%2?3:4):0,.46,[.23,.12,.048],['pick'],.94,p);
   }
   for(const site of visible)shuttle(T,L,site);

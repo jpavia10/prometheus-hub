@@ -110,9 +110,9 @@ ready(b, L = [0, 1]) { const M = this.maker; if (!M) return; for (const key of d
             const high=i===0 || (i===3&&!cell.landing);
             part("pitLedge",1+(cell.variant+i)%2+(high?2:0),angle-i*HP);
           }
-          if(grade>=2 && cell.rails&(1<<i))part("pitRail",grade,-i*HP);
         }
-        if(cell.head)part("pitHead",grade);
+        if(grade>=2 && cell.track)part(cell.track.kind,grade,cell.track.yaw);
+        if(cell.head)part("pitHead",grade,cell.headYaw??angle);
         else if(!cell.landing)part("pitCut",1+cell.variant%2,cell.cutYaw);
         if(cell.landing)part("pitDock",grade,angle+cell.dockYaw);
       }

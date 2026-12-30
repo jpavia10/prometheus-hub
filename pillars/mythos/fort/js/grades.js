@@ -14,3 +14,22 @@ export const rank = (type, l = 1) => { const S = stepsOf(type), i = S.filter((s)
 export const NAMED = { quarry: { 1: QUARRY_NAMES[0], 3: QUARRY_NAMES[1], 5: QUARRY_NAMES[2] }, wall: { 1: "Rough stone", 2: "Dressed stone", 3: "Cut blocks", 4: "Great wall" }, palisade: { 1: "Sharpened logs", 3: "Braced, with a walk behind", 5: "Banded with iron, and lit" } };
 /* the stretch a tile is part of: the tiles of the same piece at the same level that touch, nearest first */
 export function stretch(at, x, y, most = 40) { const a = at(x, y); if (!a) return []; const seen = new Set([x + "," + y]), Q = [[x, y]]; for (let i = 0; i < Q.length && Q.length < most; i++) for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) { const X = Q[i][0] + u, Y = Q[i][1] + v, k = X + "," + Y; if (seen.has(k) || Q.length >= most) continue; const b = at(X, Y); if (!b || b.type !== a.type || (b.level || 1) !== (a.level || 1)) continue; seen.add(k); Q.push([X, Y]); } return Q; }
+
+// Advance the lowest benches by one purchasable step. A higher bench must
+// never be charged twice when a new row is added to an existing quarry.
+export function quarryUpgrade(R, selected) {
+  const cells=R.quarries?.get(selected.id)?.cell?.site?.cells;
+  if(!cells || cells.length<2)return [];
+  let target=Infinity;
+  const candidates=[];
+  for(const c of cells){
+    const b=c.face?.b;
+    if(!b || b.type!=="quarry" || b.owner!==selected.owner || R.works[b.id] || R.layAt(b.x,b.y))return [];
+    const level=nextStep("quarry",b.level);
+    if(!level)continue;
+    if(level<target){candidates.length=0;target=level;}
+    if(level===target)candidates.push({...b,level});
+  }
+  // Snake across each row so adjacent tiles can travel as one crew order.
+  return candidates.sort((a,b)=>a.y-b.y || (a.y%2 ? b.x-a.x : a.x-b.x));
+}

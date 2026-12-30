@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { Realm } from '../../pillars/mythos/fort/js/realm.js';
 import { Haul } from '../../pillars/mythos/fort/js/haul.js';
 import { connectedSites, pitLayout, PIT_DIRS, pitXY } from '../../pillars/mythos/fort/js/extraction.js';
-import { quarryKey, pitStage, pitStock, pitCart } from '../../pillars/mythos/fort/js/stonework.js';
+import { quarryKey, pitStage, pitStock, pitCart, layTram, tramPoint, PIT_RADIUS, PIT_AXLE, PIT_GAUGE } from '../../pillars/mythos/fort/js/stonework.js';
+import { quarryUpgrade } from '../../pillars/mythos/fort/js/grades.js';
 import { quarryWork } from '../../pillars/mythos/fort/js/quarrykit.js';
 import { model } from '../../pillars/mythos/fort/js/draw.js';
 import { Mesh } from '../../pillars/mythos/fort/js/build.js';
@@ -120,7 +121,7 @@ test('Gantry, crane and loading bay are site decisions across all five saved gra
 });
 
 test('Terrain, deck and equipment stay inside their tile at every level of detail',()=>{
-  for(const [name,count] of Object.entries({pitFloor:2,pitLedge:4,pitRail:5,pitCut:2,pitHead:5,pitDock:5})){
+  for(const [name,count] of Object.entries({pitFloor:2,pitLedge:4,pitRail:5,pitBend:5,pitEnd:5,pitStub:5,pitCut:2,pitHead:5,pitDock:5})){
     for(let n=1;n<=count;n++)for(const lod of [0,1,2]){
       const m=new Mesh(lod);model(m,name+':'+n);
       assert.ok(m.idx.length>0&&m.p.every(Number.isFinite)&&m.n.every(Number.isFinite),name);
@@ -148,4 +149,83 @@ test('The follow view shares the real shuttle pose, turns continuously and unloa
     last=p;
   }
   close(pitStock(s),9.75);
+});
+
+test('A site order advances one paid grade, in two nearby crews for a dozen tiles',()=>{
+  const tiles=rect(4,3,1), isolated=pit(2506,2503,1), R=town([...tiles,isolated]);
+  const ups=quarryUpgrade(R,tiles[3]);
+  assert.equal(ups.length,12);
+  assert.ok(ups.every(b=>b.level===3));
+  assert.deepEqual(new Set(ups.map(b=>b.id)),new Set(tiles.map(b=>b.id)));
+  assert.deepEqual(quarryUpgrade(R,isolated),[]);
+  assert.ok(tiles.every(b=>b.level===1));
+  const old=R.blocks(), ids=R.lay(ups.map(up=>({up,was:old.get(up.id)})));
+  assert.deepEqual(ids.map(id=>R.works[id].tiles.length),[6,6]);
+  for(const id of ids)assert.deepEqual(R.works[id].need,{logs:180,beams:108,planks:72});
+  assert.deepEqual(quarryUpgrade(R,tiles[0]),[]);
+});
+
+test('An expanded quarry catches up the cheapest faces without recharging old machinery',()=>{
+  const L=rect(2,2); L[0].level=1;L[1].level=2;L[2].level=3;
+  const R=town(L);
+  const stages=()=>quarryUpgrade(R,L[3]).map(b=>[b.id,b.level]);
+  assert.deepEqual(stages(),[[L[0].id,3],[L[1].id,3]]);
+  R.works.busy={tiles:[{x:L[2].x,y:L[2].y}]};assert.deepEqual(stages(),[]);
+  delete R.works.busy;
+  L[0].level=3;L[1].level=4;R.census();
+  assert.deepEqual(stages(),[[L[0].id,5],[L[1].id,5],[L[2].id,5]]);
+  for(const b of L)b.level=5;
+  R.census();assert.deepEqual(stages(),[]);
+});
+
+test('All four corners join the straight rail tangentially in both travel directions',()=>{
+  for(let i=0;i<4;i++)for(const direction of [-1,1]){
+    const [a,b]=PIT_DIRS[i],[u,v]=PIT_DIRS[(i+direction+4)%4];
+    const tram=[pit(a,b),pit(0,0),pit(u,v)], trackLength=layTram(tram);
+    const site={tram,route:tram,trackLength,grade:5,yards:[]};
+    const curve=tram[1].track;
+    assert.equal(curve.kind,'pitBend');
+    const first=tramPoint(site,curve.at),last=tramPoint(site,curve.at+curve.span);
+    close(first.x,.5+a*.5);close(first.z,.5+b*.5);
+    close(last.x,.5+u*.5);close(last.z,.5+v*.5);
+    const cx=.5+(a+u)*PIT_RADIUS,cz=.5+(b+v)*PIT_RADIUS;
+    const L={heightAt:()=>0};
+    let prev;
+    for(let j=0;j<=200;j++){
+      const d=j*trackLength/200;
+      site.transport=Math.acos(1-2*d/trackLength)/(Math.PI*2);
+      const q=pitCart(site,L);
+      if(prev){
+        assert.ok(Math.hypot(q.x-prev.x,q.z-prev.z)<.011);
+        assert.ok(Math.cos(q.yaw-prev.yaw)>.999);
+      }
+      prev=q;
+      if(Math.abs(d-trackLength/2)>.22)continue;
+      const c=Math.cos(q.yaw),s=Math.sin(q.yaw);
+      for(const ax of [-PIT_AXLE,PIT_AXLE])for(const edge of [-PIT_GAUGE/2,PIT_GAUGE/2]){
+        const r=Math.hypot(q.x+ax*s+edge*c-cx,q.z+ax*c-edge*s-cz);
+        assert.ok(Math.abs(Math.abs(r-PIT_RADIUS)-PIT_GAUGE/2)<.002);
+      }
+    }
+  }
+});
+
+test('The tram only lays connected pairs of rails and stops short of machinery on slender cuts',()=>{
+  for(const tiles of [rect(2,1),rect(1,25),rect(4,3),rect(2,2),rect(8,5),
+    rect(6,4).filter(({x,y})=>x===2502 || y===2503 || x===2507)]){
+    const [s]=pitLayout(tiles,[2480,2500]).sites;
+    assert.equal(s.tram.at(-1),s.dock);
+    assert.equal(s.cells.filter(t=>t.track).length,s.tram.length);
+    assert.equal(new Set(s.heads).size,s.heads.length);
+    for(const [i,t] of s.tram.entries()){
+      const {mask,kind}=t.track;
+      assert.equal(mask&~t.mask,0);
+      if(t.head)assert.equal(kind,'pitStub');
+      assert.equal(PIT_DIRS.filter((_,j)=>mask&(1<<j)).length,i===0 || i===s.tram.length-1?1:2);
+      if(!i)continue;
+      const prev=s.tram[i-1],j=PIT_DIRS.findIndex(([a,b])=>prev.x+a===t.x&&prev.y+b===t.y);
+      assert.ok(prev.track.mask&(1<<j));
+      assert.ok(mask&(1<<((j+2)%4)));
+    }
+  }
 });

@@ -5,6 +5,7 @@
    duplicating machinery on every individual tile.
    Authoritative accounting stays single-entry: staging.waiting reads directly from R.yards. */
 
+import { layTram } from "./stonework.js";
 import { MAKES, MORE, grown, bulk } from "./realm.js";
 
 export const EXTRACTION_CONTRACT_VERSION = "1.0.0";
@@ -436,14 +437,31 @@ export function pitLayout(tiles,camp) {
     // Start the shuttle at a remote bench and end on the shared apron.
     const route=[];
     for(let t=queue.at(-1);t;t=t.next)route.push(t);
-    Object.assign(site,{cells:list,dock,heads:equipment,route,yards:[],transport:0});
+    // Place the crane off the running line. In a one-tile-wide cut
+    // the short buffer at the remote end stops before the machinery.
+    const trim=Math.max(0,equipment.length-1-(list.length-route.length));
+    const tram=route.slice(trim), onLine=new Set(tram);
+    const spare=list.filter(t=>!onLine.has(t)&&!t.head);
+    for(let j=0;j<equipment.length && site.grade>=2;j++){
+      const old=equipment[j];
+      if(!onLine.has(old))continue;
+      const dist=t=>Math.abs(t.x-old.x)+Math.abs(t.y-old.y);
+      let pick=0;
+      for(let k=1;k<spare.length;k++)if(dist(spare[k])<dist(spare[pick]))pick=k;
+      const next=spare.length?spare.splice(pick,1)[0]:tram[0];
+      if(next===old)continue;
+      next.head=true;next.machine=old.machine;old.head=false;old.machine=0;
+      equipment[j]=next;
+    }
+    const trackLength=site.grade>=2?layTram(tram):0;
+    Object.assign(site,{cells:list,dock,heads:equipment,route,tram,trackLength,yards:[],transport:0});
     for(const t of list){
       // Cut into an outer stratum when possible. Interior bays take their
       // bearings from a free side of the track. Leave the apron clear.
       const sides=[0,1,2,3].map(i=>(i+t.variant)%4);
-      const edge=sides.find(i=>!(t.mask&(1<<i)))??sides.find(i=>!(t.rails&(1<<i)))??sides[0];
+      const edge=sides.find(i=>!(t.mask&(1<<i)))??sides.find(i=>!(t.track?.mask&(1<<i)))??sides[0];
       t.cutYaw=-edge*Math.PI/2;
-      t.signature=[t.mask,t.variant,t.rails,t.depthTier,t.machine,t.exit,site.grade].join("/");
+      t.signature=[t.mask,t.variant,t.rails,t.track?.kind,t.track?.yaw,t.depthTier,t.machine,t.exit,site.grade].join("/");
     }
   }
   return {grid,sites};
