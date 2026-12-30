@@ -284,4 +284,64 @@ export class Floor {
 export function indoors(key, type, model, seed = 1, f = 0) {
   const I = insideOf(key, type, model, seed); if (!I || f >= I.floors) return null; const q = new Floor(I, survey(key, model), f); return q.rooms.length ? q : null;
 }
-void IRON; void HP;
+
+/* ---------- the light in it ---------- */
+/* Under a roof there is no sky. What light there is comes in at the windows and an open door, and from the fire and the candles; the
+   sun comes in only where a line to it goes through a window, so it lies on the floor in the shape of the panes. The stone, the wood
+   and the cloth are painted by the game's own shader (glsl.js, OBJ_FRAG): this takes that text as it is, and changes three places in
+   it, which are looked for by their words. A place that isn't found is left as it was, and the test says so */
+const MAXW = 10, MAXL = 6;
+export const LIGHTS = /* glsl */`uniform int uInLN, uInWN; uniform vec4 uInL[${MAXL}], uInWA[${MAXW}], uInWB[${MAXW}]; uniform vec3 uInC[${MAXL}], uInAir;
+vec3 litIn(vec3 alb, vec3 N, vec3 P, float ao, float wrap){
+  /* what is thrown back and forth between the walls until it comes from everywhere */ vec3 l=uInAir*(.72+.28*N.y)*(ao*.75+.25); float sun=0.;
+  for(int i=0;i<${MAXW};i++){ if(i>=uInWN) break; vec3 n=vec3(uInWB[i].x,0.,uInWB[i].y), d=uInWA[i].xyz-P; float hw=uInWA[i].w, hh=uInWB[i].z, r2=dot(d,d), way=dot(d,n); if(way<=0.) continue; vec3 D=d*inversesqrt(max(r2,1e-5)); float area=4.*hw*hh;
+    l+=uSky*(max(dot(N,D)*.8+.2,0.)*max(dot(D,n),0.)*area/(r2*1.5+area)*2.6*uInWB[i].w)*(ao*.7+.3);
+    float s=dot(uSun,n); if(s>.03&&uInWB[i].w>.0){ float t=way/s; vec3 q=P+uSun*t-uInWA[i].xyz; float a=dot(q,vec3(-n.z,0.,n.x)), e=.003+t*.010, k=smoothstep(hw+e,hw-e,abs(a))*smoothstep(hh+e,hh-e,abs(q.y)); if(k>.01){ /* the shadow of the bars, softer the farther it falls */ vec2 g=abs(fract(vec2(a,q.y)/vec2(.026,.034))-.5); k*=mix(.72,.34+.66*smoothstep(.5,.5-.09-e*6.,max(g.x,g.y)),smoothstep(.030,.006,e)); k*=shadowAt(uInWA[i].xyz+n*.16,n); sun=max(sun,k); } } }
+  l+=uSunCol*(sun*clamp((dot(N,uSun)+wrap)/(1.+wrap),0.,1.)*cloudShade(P.xz));
+  /* a flame is never still: it leans, so the light and the shade of a beam move on the wall */
+  for(int i=0;i<${MAXL};i++){ if(i>=uInLN) break; float ph=float(i)*7.31; vec2 w=texture(tNoise,vec2(uTime*.31+ph,ph*.37)).rg-.5; vec3 d=uInL[i].xyz+vec3(w.x,abs(w.y)*.5,w.y)*.050-P; float r2=dot(d,d), fl=.86+.14*sin(uTime*7.9+ph)*sin(uTime*5.3+ph*1.7)+w.x*.55; l+=uInC[i]*(uInL[i].w*fl*(max(dot(N,d*inversesqrt(max(r2,1e-5))),0.)*.86+.14)/(1.+r2*22.))*(ao*.6+.4); }
+  return alb*l; }
+`;
+const CALL = "vec3 lit(vec3 alb, vec3 N, vec3 P, float ao, float hgt, float wrap){";
+const PLACES = [
+  /* light */ [CALL, LIGHTS + CALL + " return litIn(alb,N,P,ao,wrap);"],
+  /* nothing rains on a wall in here: no damp at its foot and no moss */ ["c*=mix(1.,.62,smoothstep(.22,.0,vY)*.7);", ""],
+  /* and it is whitewashed: less of the stains that the photograph of an old outer wall has */ ["c=scan(l,at,sc,bu,N,hg);", "c=scan(m==4?5:l,at,sc,bu,N,hg); if(m==4) c=mix(vec3(.40,.38,.34),c,.42);"],
+];
+/* the game's text for buildings, for use under a roof; and how many of the places it changes were found */
+export function inShader(text) { let found = 0; for (const [a, b] of PLACES) if (text.includes(a)) { text = text.replace(a, () => b); found++; } return { text, found, all: PLACES.length }; }
+
+/* ---------- a building he is in ---------- */
+/* S: the scene; Batch and toGeometry: the scene's own (scene.js). One building at a time. The house itself is taken away down to its
+   floor, as it is to look inside from above, and the rooms stand in its place */
+export class Within {
+  constructor(S, Batch, toGeometry) {
+    Object.assign(this, { S, Batch, toGeometry }); const o = S.M.obj, Four = S.U.uCutBox.value.constructor, Three = S.U.uHaze.value.constructor, many = (n, K) => ({ value: Array.from({ length: n }, () => new K()) }), num = (value = 0) => ({ value });
+    this.u = { uInLN: num(), uInWN: num(), uInL: many(MAXL, Four), uInWA: many(MAXW, Four), uInWB: many(MAXW, Four), uInC: many(MAXL, Three), uInAir: { value: new Three() } };
+    /* no weather gets in, and nothing of the rooms is cut away with the house */ const dry = { uSnow: num(), uWet: num(), uMist: num(), uNewN: num() };
+    this.mat = new o.constructor({ glslVersion: o.glslVersion, vertexShader: o.vertexShader, fragmentShader: inShader(o.fragmentShader).text, uniforms: { ...o.uniforms, ...dry, ...this.u }, side: o.side }); this.on = null;
+  }
+  /* Q: a Floor; at: [x, y, z, yaw, k], where the building's own piece stands, and how large; foot: how wide and deep its ground is */
+  enter(Q, at, foot = [1, 1]) {
+    this.leave(); const S = this.S, [x, y, z, yaw, k] = at, batch = new this.Batch(this.toGeometry(Q.mesh), [[S.main, this.mat, 1]]); batch.list.push(x, y, z, yaw, 0, .5, 0, k); batch.commit();
+    this.on = { Q, x, y, z, yaw, k, c: Math.cos(yaw) * k, s: Math.sin(yaw) * k, batch, foot }; this.open = new Map(); this.house(); S.dirty = S.shadowDirty = true; return this.on;
+  }
+  leave() { const o = this.on; if (!o) return; this.on = null; for (const m of o.batch.meshes) this.S.main.remove(m); o.batch.geo.dispose(); this.S.cuts = null; this.S.U.uCutBox.value.set(0, 0, 0, 0); this.S.dirty = this.S.shadowDirty = true; }
+  /* from the building's own measure to the land's, and back */
+  world(x, z) { const o = this.on; return [o.x + x * o.c + z * o.s, o.z - x * o.s + z * o.c]; }
+  local(X, Z) { const o = this.on, k = o.k * o.k, x = X - o.x, z = Z - o.z; return [(x * o.c - z * o.s) / k, (x * o.s + z * o.c) / k]; }
+  /* what is taken away: the house over his floor, with its eaves, but not what stands in the yard */
+  house() {
+    const o = this.on, R = o.Q.rooms, x0 = Math.min(...R.map((r) => r.x0)), x1 = Math.max(...R.map((r) => r.x1)), z0 = Math.min(...R.map((r) => r.z0)), z1 = Math.max(...R.map((r) => r.z1)), [x, z] = this.world((x0 + x1) / 2, (z0 + z1) / 2), side = Math.abs(o.s) > Math.abs(o.c), w = (x1 - x0) / 2 * o.k + .19, d = (z1 - z0) / 2 * o.k + .19;
+    this.S.cuts = [{ x: o.x, z: o.z, w: o.foot[0], d: o.foot[1], h: (o.Q.y - .006) * o.k, neat: 1 }]; this.S.U.uCutBox.value.set(x, z, side ? d : w, side ? w : d);
+  }
+  /* the windows and fires nearest to x, z (the land's measure), as many as the shader has room for; the last of them fade, so that none goes out with a jump. night: 0 by day, 1 when the lamps are lit */
+  light(X, Z, night = 0) {
+    const o = this.on; if (!o) return; const { Q, k, y } = o, u = this.u, sky = this.S.U.uSky.value, sunny = this.S.U.uSunCol.value, near = (L, max) => { const D = L.map((q) => { const [a, b] = this.world(q.x, q.z); return { q, a, b, d: hyp(a - X, b - Z) }; }).sort((a, b) => a.d - b.d), far = D[max] ? D[max].d : 1e9; return D.slice(0, max).map((e) => ({ ...e, f: clamp((far - e.d) / .35, 0, 1) })); };
+    const L = [...Q.windows, ...Q.doors.map((d, i) => ({ ...d, gap: this.open.get(i) || 0 })).filter((d) => d.gap > .02)], W = near(L, MAXW), turn = (nx, nz) => [(nx * o.c + nz * o.s) / k, (-nx * o.s + nz * o.c) / k]; u.uInWN.value = W.length;
+    W.forEach(({ q, a, b, f }, i) => { const [nx, nz] = turn(q.nx, q.nz); u.uInWA.value[i].set(a, y + (q.y + q.h / 2) * k, b, q.w / 2 * k * (q.gap || 1)); u.uInWB.value[i].set(nx, nz, q.h / 2 * k, f); });
+    /* a hearth burns all day; a candle is lit when it gets dark */ const fire = (q) => Q.mesh.flames.some((e) => hyp(e[0] - q[0], e[2] - q[2]) < .12) || q[1] - Q.y < .10, F = near(Q.mesh.lights.map((q) => ({ x: q[0], z: q[2], q, s: fire(q) ? .5 + .5 * night : night * .8 })).filter((e) => e.s > .02), MAXL); u.uInLN.value = F.length;
+    F.forEach(({ q, a, b, f }, i) => { u.uInL.value[i].set(a, y + (q.q[1] + .02) * k, b, q.s * f); u.uInC.value[i].set(1.25, .62, .24); });
+    /* the more window a room has, the lighter it is where none is seen */ const area = Q.windows.reduce((n, w) => n + w.w * w.h, 0), floor = Q.rooms.reduce((n, r) => n + (r.x1 - r.x0) * (r.z1 - r.z0), 0), a = clamp(area / floor * 3.2, .10, .42); u.uInAir.value.set(sky.x * a + sunny.x * a * .10 + .010 * night, sky.y * a + sunny.y * a * .09 + .006 * night, sky.z * a + sunny.z * a * .07 + .003 * night);
+  }
+}
