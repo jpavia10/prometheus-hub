@@ -7,13 +7,13 @@
    is. The model of the building is asked in the same way for its doors and windows, so the holes in the walls are exactly where
    he sees them from the street. A change to a house or to its furniture is a change here too, with nothing to copy.
 
-   No other file knows this one yet. What the game would have to call is at the end. */
+   No other file knows this one yet, and it changes none. The rooms are made by indoors(), shown and lit by Within. */
 import { MAT as M, Mesh, tone } from "./build.js";
 import { HEAD, insideOf } from "./inside.js";
 
 const PI = Math.PI, HP = PI / 2, hyp = Math.hypot;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-const DARK = "#553c28", OLD = "#6a4c33", IRON = "#4c4744";
+const DARK = "#553c28", OLD = "#6a4c33";
 
 /* how high a doorway between two rooms is; how near to the floor a sill comes; how far the wall stands back from the outer face,
    so that the two never lie in one plane; how wide a new doorway is */
@@ -208,7 +208,7 @@ export function clearWays(B, rooms, y) {
 export class Floor {
   /* I: what inside.js says of the building; S: what survey() found; f: which floor */
   constructor(I, S, f = 0) {
-    const q = hear(I, f); this.f = f; this.y = q.y; this.H = I.storey - .016; this.S = S; this.uses = q.uses; this.mesh = q.mesh; this.doors = []; this.ways = []; this.windows = [];
+    const q = hear(I, f); this.f = f; this.y = q.y; /* a low hut has nothing over it but its roof: there he may stand up straight */ this.H = Math.max(I.storey - .016, f + 1 < I.floors ? 0 : .30); this.S = S; this.uses = q.uses; this.mesh = q.mesh; this.doors = []; this.ways = []; this.windows = [];
     /* the rooms over it: where there is none there is the roof */ const over = f + 1 < I.floors ? hear(I, f + 1).rooms : [], under = (r) => { const x = (r.x0 + r.x1) / 2, z = (r.z0 + r.z1) / 2; return over.some((o) => x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1); };
     this.rooms = join(q.rooms, S, new Cover(q.mesh, q.y), !f); this.left = clearWays(q.mesh, this.rooms, q.y); this.mesh.deep = 1; /* from here on it draws like any other */
     const done = []; this.rooms.forEach((r) => { r.flat = under(r) || !!I.say; r.at = done.length; this.depth(r); if (r.round) this.tower(r); else this.room(r); this.ceiling(r, done.filter((o) => !o.round)); done.push(r); });
@@ -226,7 +226,7 @@ export class Floor {
     const free = (a, b) => !out.some((q) => a < q[1] + .012 && b > q[0] - .012);
     for (const d of r.doors) if (d.s === s) { let top = d.way ? LINTEL : .285; if (!d.way) for (const e of this.S.doors) { const [u, off] = along(r, s, e.x, e.z); if (sideOf(e.nx, e.nz) === s && Math.abs(u - d.u) < .08 && Math.abs(off) < .16) top = e.y + e.h - this.y - .004; } if (free(d.u - d.w / 2, d.u + d.w / 2)) out.push([d.u - d.w / 2, d.u + d.w / 2, 0, clamp(top, .24, H - .02), d.way ? "way" : "door"]); }
     if (!r.part[s]) for (const w of this.S.windows) {
-      if (sideOf(w.nx, w.nz) !== s) continue; const [u, off] = along(r, s, w.x, w.z), v = w.y - this.y, h = [u - w.w / 2, u + w.w / 2, Math.max(v, SILL), Math.min(v + w.h, H - .03), "window"];
+      if (sideOf(w.nx, w.nz) !== s || Math.max(Math.abs(w.nx), Math.abs(w.nz)) < .95) continue; const [u, off] = along(r, s, w.x, w.z), v = w.y - this.y, h = [u - w.w / 2, u + w.w / 2, Math.max(v, SILL), Math.min(v + w.h, H - .03), "window"];
       if (Math.abs(off) > .10 || h[0] < -half + THICK || h[1] > half - THICK || h[3] - h[2] < .035 || !free(h[0], h[1])) continue;
       const [x, z] = spot(r, s, u, -.12); if (this.rooms.some((o) => o !== r && x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1)) continue; out.push(h);
     }
@@ -257,11 +257,13 @@ export class Floor {
   /* a round room: its wall goes all the way round but for the door */
   tower(r) {
     const { H, y } = this, q = r.round, cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2, t = THICK, d = r.doors.find((e) => !e.way), g = d ? Math.asin(clamp(d.w / 2 / q, 0, .9)) : 0, ring = (v0, v1, o) => this.mesh.lathe(cx, cz, [[q - BACK, y + v0], [q - BACK, y + v1], [q - t, y + v1], [q - t, y + v0]], 24, { ...r.wall, ...o });
-    ring(0, g ? .27 : H, g ? { arc: PI * 2 - g * 2, a0: g } : {}); if (g) { ring(.27, H, {}); this.note(this.doors, r, 0, [-d.w / 2, d.w / 2, 0, .27]); }
+    const top = Math.min(.27, H - .02); ring(0, g ? top : H, g ? { arc: PI * 2 - g * 2, a0: g } : {}); if (g) { ring(top, H, {}); this.note(this.doors, r, 0, [-d.w / 2, d.w / 2, 0, top]); } if (r.flat) return;
+    /* under its own roof: boards up to a point, and the rafters that carry them */ const B = this.mesh, up = q * .62; B.lathe(cx, cz, [[.001, y + H + up], [q - .01, y + H]], 24, { m: M.PLANK, c: "#8a6c4c", ao: .8 }); for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2, s = Math.sin(a), c = Math.cos(a); B.bar([cx + s * (q - .02), y + H - .004, cz + c * (q - .02)], [cx + s * .03, y + H + up - .03, cz + c * .03], .020, { m: M.PLANK, c: DARK, ao: 1 }); }
   }
   /* boards on joists, and a girder where the room is wide; under the roof there are its rafters instead. Where two rooms are one hall only the first has the ceiling */
   ceiling(r, before) {
     const B = this.mesh, { y, H } = this, x0 = r.x0 + r.to[3] - .004, x1 = r.x1 - r.to[1] + .004, z0 = r.z0 + r.to[2] - .004, z1 = r.z1 - r.to[0] + .004, w = x1 - x0, d = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, stone = r.wall.m !== M.PLASTER, wide = w > d, long = wide ? w : d, short = wide ? d : w, c = stone ? OLD : DARK, beam = { m: M.PLANK, c, ao: 1, bottom: 1 }, at = (u, v) => (wide ? [cx + u, cz + v] : [cx + v, cz + u]);
+    if (r.round && !r.flat) return; /* tower() has made its roof */
     if (r.flat || r.round || before.some((o) => o.x1 > x0 && o.x0 < x1 && o.z1 > z0 && o.z0 < z1)) {
       const left = r.round ? [[x0, x1, z0, z1]] : rest({ x0, x1, z0, z1 }, before.map((o) => ({ x0: o.x0 + o.to[3], x1: o.x1 - o.to[1], z0: o.z0 + o.to[2], z1: o.z1 - o.to[0] })));
       for (const [a, b, e, f] of left) {
@@ -291,15 +293,15 @@ export function indoors(key, type, model, seed = 1, f = 0) {
    and the cloth are painted by the game's own shader (glsl.js, OBJ_FRAG): this takes that text as it is, and changes three places in
    it, which are looked for by their words. A place that isn't found is left as it was, and the test says so */
 const MAXW = 10, MAXL = 6;
-export const LIGHTS = /* glsl */`uniform int uInLN, uInWN; uniform vec4 uInL[${MAXL}], uInWA[${MAXW}], uInWB[${MAXW}]; uniform vec3 uInC[${MAXL}], uInAir;
+export const LIGHTS = /* glsl */`uniform int uInLN, uInWN; uniform vec4 uInL[${MAXL}], uInWA[${MAXW}], uInWB[${MAXW}]; uniform vec4 uInC[${MAXL}]; uniform vec3 uInAir;
 vec3 litIn(vec3 alb, vec3 N, vec3 P, float ao, float wrap){
-  /* what is thrown back and forth between the walls until it comes from everywhere */ vec3 l=uInAir*(.72+.28*N.y)*(ao*.75+.25); float sun=0.;
+  /* what is thrown back and forth between the walls until it comes from everywhere */ vec3 l=uInAir*(.84+.16*N.y)*(ao*.75+.25); float sun=0.;
   for(int i=0;i<${MAXW};i++){ if(i>=uInWN) break; vec3 n=vec3(uInWB[i].x,0.,uInWB[i].y), d=uInWA[i].xyz-P; float hw=uInWA[i].w, hh=uInWB[i].z, r2=dot(d,d), way=dot(d,n); if(way<=0.) continue; vec3 D=d*inversesqrt(max(r2,1e-5)); float area=4.*hw*hh;
-    l+=uSky*(max(dot(N,D)*.8+.2,0.)*max(dot(D,n),0.)*area/(r2*1.5+area)*2.6*uInWB[i].w)*(ao*.7+.3);
+    l+=uSky*(max(dot(N,D)*.8+.2,0.)*max(dot(D,n),0.)*area/(r2*1.5+area)*3.4*uInWB[i].w)*(ao*.7+.3);
     float s=dot(uSun,n); if(s>.03&&uInWB[i].w>.0){ float t=way/s; vec3 q=P+uSun*t-uInWA[i].xyz; float a=dot(q,vec3(-n.z,0.,n.x)), e=.003+t*.010, k=smoothstep(hw+e,hw-e,abs(a))*smoothstep(hh+e,hh-e,abs(q.y)); if(k>.01){ /* the shadow of the bars, softer the farther it falls */ vec2 g=abs(fract(vec2(a,q.y)/vec2(.026,.034))-.5); k*=mix(.72,.34+.66*smoothstep(.5,.5-.09-e*6.,max(g.x,g.y)),smoothstep(.030,.006,e)); k*=shadowAt(uInWA[i].xyz+n*.16,n); sun=max(sun,k); } } }
   l+=uSunCol*(sun*clamp((dot(N,uSun)+wrap)/(1.+wrap),0.,1.)*cloudShade(P.xz));
   /* a flame is never still: it leans, so the light and the shade of a beam move on the wall */
-  for(int i=0;i<${MAXL};i++){ if(i>=uInLN) break; float ph=float(i)*7.31; vec2 w=texture(tNoise,vec2(uTime*.31+ph,ph*.37)).rg-.5; vec3 d=uInL[i].xyz+vec3(w.x,abs(w.y)*.5,w.y)*.050-P; float r2=dot(d,d), fl=.86+.14*sin(uTime*7.9+ph)*sin(uTime*5.3+ph*1.7)+w.x*.55; l+=uInC[i]*(uInL[i].w*fl*(max(dot(N,d*inversesqrt(max(r2,1e-5))),0.)*.86+.14)/(1.+r2*22.))*(ao*.6+.4); }
+  for(int i=0;i<${MAXL};i++){ if(i>=uInLN) break; float ph=float(i)*7.31; vec2 w=texture(tNoise,vec2(uTime*.31+ph,ph*.37)).rg-.5; vec3 d=uInL[i].xyz+vec3(w.x,abs(w.y)*.5,w.y)*.050-P; float r2=dot(d,d), fl=.86+.14*sin(uTime*7.9+ph)*sin(uTime*5.3+ph*1.7)+w.x*.55; l+=uInC[i].rgb*(uInL[i].w*fl*(max(dot(N,d*inversesqrt(max(r2,1e-5))),0.)*.86+.14)/(1.+r2*uInC[i].w))*(ao*.6+.4); }
   return alb*l; }
 `;
 const CALL = "vec3 lit(vec3 alb, vec3 N, vec3 P, float ao, float hgt, float wrap){";
@@ -317,7 +319,7 @@ export function inShader(text) { let found = 0; for (const [a, b] of PLACES) if 
 export class Within {
   constructor(S, Batch, toGeometry) {
     Object.assign(this, { S, Batch, toGeometry }); const o = S.M.obj, Four = S.U.uCutBox.value.constructor, Three = S.U.uHaze.value.constructor, many = (n, K) => ({ value: Array.from({ length: n }, () => new K()) }), num = (value = 0) => ({ value });
-    this.u = { uInLN: num(), uInWN: num(), uInL: many(MAXL, Four), uInWA: many(MAXW, Four), uInWB: many(MAXW, Four), uInC: many(MAXL, Three), uInAir: { value: new Three() } };
+    this.u = { uInLN: num(), uInWN: num(), uInL: many(MAXL, Four), uInWA: many(MAXW, Four), uInWB: many(MAXW, Four), uInC: many(MAXL, Four), uInAir: { value: new Three() } };
     /* no weather gets in, and nothing of the rooms is cut away with the house */ const dry = { uSnow: num(), uWet: num(), uMist: num(), uNewN: num() };
     this.mat = new o.constructor({ glslVersion: o.glslVersion, vertexShader: o.vertexShader, fragmentShader: inShader(o.fragmentShader).text, uniforms: { ...o.uniforms, ...dry, ...this.u }, side: o.side }); this.on = null;
   }
@@ -340,8 +342,10 @@ export class Within {
     const o = this.on; if (!o) return; const { Q, k, y } = o, u = this.u, sky = this.S.U.uSky.value, sunny = this.S.U.uSunCol.value, near = (L, max) => { const D = L.map((q) => { const [a, b] = this.world(q.x, q.z); return { q, a, b, d: hyp(a - X, b - Z) }; }).sort((a, b) => a.d - b.d), far = D[max] ? D[max].d : 1e9; return D.slice(0, max).map((e) => ({ ...e, f: clamp((far - e.d) / .35, 0, 1) })); };
     const L = [...Q.windows, ...Q.doors.map((d, i) => ({ ...d, gap: this.open.get(i) || 0 })).filter((d) => d.gap > .02)], W = near(L, MAXW), turn = (nx, nz) => [(nx * o.c + nz * o.s) / k, (-nx * o.s + nz * o.c) / k]; u.uInWN.value = W.length;
     W.forEach(({ q, a, b, f }, i) => { const [nx, nz] = turn(q.nx, q.nz); u.uInWA.value[i].set(a, y + (q.y + q.h / 2) * k, b, q.w / 2 * k * (q.gap || 1)); u.uInWB.value[i].set(nx, nz, q.h / 2 * k, f); });
-    /* a hearth burns all day; a candle is lit when it gets dark */ const fire = (q) => Q.mesh.flames.some((e) => hyp(e[0] - q[0], e[2] - q[2]) < .12) || q[1] - Q.y < .10, F = near(Q.mesh.lights.map((q) => ({ x: q[0], z: q[2], q, s: fire(q) ? .5 + .5 * night : night * .8 })).filter((e) => e.s > .02), MAXL); u.uInLN.value = F.length;
-    F.forEach(({ q, a, b, f }, i) => { u.uInL.value[i].set(a, y + (q.q[1] + .02) * k, b, q.s * f); u.uInC.value[i].set(1.25, .62, .24); });
-    /* the more window a room has, the lighter it is where none is seen */ const area = Q.windows.reduce((n, w) => n + w.w * w.h, 0), floor = Q.rooms.reduce((n, r) => n + (r.x1 - r.x0) * (r.z1 - r.z0), 0), a = clamp(area / floor * 3.2, .10, .42); u.uInAir.value.set(sky.x * a + sunny.x * a * .10 + .010 * night, sky.y * a + sunny.y * a * .09 + .006 * night, sky.z * a + sunny.z * a * .07 + .003 * night);
+    /* the more window the room has, the lighter it is where none is seen; and where there is little of it a candle burns by day too */
+    const [lx, lz] = this.local(X, Z), R = Q.rooms.find((r) => lx > r.x0 && lx < r.x1 && lz > r.z0 && lz < r.z1) || Q.rooms[0], size = (R.x1 - R.x0) * (R.z1 - R.z0), pane = Q.windows.reduce((n, w) => n + (w.room === R.at ? w.w * w.h : 0), 0) + Q.doors.reduce((n, d, i) => n + (d.room === R.at ? d.w * d.h * (this.open.get(i) || 0) : 0), 0), share = pane / size, lit = Math.max(night, clamp(1.15 - share * 24, 0, .8)), air = clamp(share * 5, .16, .55);
+    u.uInAir.value.set(sky.x * air + sunny.x * air * .22 + .050 * lit, sky.y * air + sunny.y * air * .18 + .030 * lit, sky.z * air + sunny.z * air * .12 + .015 * lit);
+    /* a hearth burns all day */ const fire = (q) => Q.mesh.flames.some((e) => hyp(e[0] - q[0], e[2] - q[2]) < .12) || q[1] - Q.y < .10, F = near(Q.mesh.lights.map((q) => ({ x: q[0], z: q[2], q, s: fire(q) ? .5 + .5 * lit : lit * .8 })).filter((e) => e.s > .02), MAXL); u.uInLN.value = F.length;
+    F.forEach(({ q, a, b, f }, i) => { u.uInL.value[i].set(a, y + (q.q[1] + .02) * k, b, q.s * f * clamp(q.q[3], .8, 2)); u.uInC.value[i].set(1.25, .62, .24, 18 / clamp(q.q[3] * q.q[3], .7, 7)); });
   }
 }
