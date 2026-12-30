@@ -19,8 +19,8 @@ export function fieldLane(f,N,r=0){
   if(r>=m)return null;
   const v=lane(p,f.dir,r,team?{nest:1,bulge:f.ph==="plough"?.45:.38}:{});
   v.way=v.way||new Way(v.P);
-  const o=v.way.at(v.from[i]+k*v.span[i],{i:0}), row=Math.floor(f.dir?o.x:o.z);
-  if(!s.turn && !s.T.some(t=>t[1-f.dir]===row && t[f.dir]===s.a))return null;
+  if(!s.turn && !v.own[i])return null;
+  const o=v.way.at(v.from[i]+k*v.span[i],{i:0});
   return {x:o.x,z:o.z,angle:o.a};
 }
 
@@ -87,17 +87,17 @@ export function harvestLots(y){
 // stands in its stook until somebody carries it in. What is seen out there,
 // or on a shoulder, is not drawn a second time on the pile.
 const OUT=new WeakMap();
-export function stillOut(y,crop,sheaves){
+export function stillOut(y,crop,units){
   if(!y)return;
   const o=OUT.get(y);
-  if(!sheaves){if(o)OUT.delete(y);return;}
-  if(o){o.crop=crop;o.n=sheaves;}else OUT.set(y,{crop,n:sheaves});
+  if(!(units>0)){if(o)OUT.delete(y);return;}
+  if(o){o.crop=crop;o.n=units;}else OUT.set(y,{crop,n:units});
 }
 export function pileLots(y){
   const lots=harvestLots(y), o=y&&OUT.get(y);
   if(!o)return lots;
   const ware=CROPS[o.crop]?.ware, all=ware?Object.values(ware).reduce((a,b)=>a+b,0):1;
-  return lots.map(([k,n])=>[k,n-Math.round(o.n*PIECE*(ware?(ware[k]||0)/all:k===o.crop?1:0))]).filter(([,n])=>n>=1);
+  return lots.map(([k,n])=>[k,n-Math.round(o.n*(ware?(ware[k]||0)/all:k===o.crop?1:0))]).filter(([,n])=>n>=1);
 }
 export function harvestStack(lots){
   const pieces=[],reserve={}, rows=rowsUsed(lots);
