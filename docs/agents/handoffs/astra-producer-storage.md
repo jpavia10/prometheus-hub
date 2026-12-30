@@ -34,3 +34,7 @@ Frame sampling used the same 390×844 sawmill scenario, four warm-ups, 40 simula
 | Fort 165, final | 63.5 ms | 97.5 ms | 732.2 ms | 763.2 ms |
 
 An earlier attempt refreshed hidden panels and replaced icons for fractional ETA changes. Its worst 5% submission mean was 126.1 ms against 98.9 ms in that comparison. The final version skips hidden sections and compares the displayed ETA. These short measurements vary substantially. They do not establish a speedup on hardware.
+
+### Winter follow-up
+
+The GitHub Fort run stalled while waiting for a splitter. A local four-crew case reproduced the problem at 419 blocked logs. Waiting for exactly 420 made a whole tree impossible to admit. The exception now checks the incoming tree as well, still allowing just one load of the other product. A second regression checks that this load stays outside on reload. Repeat FORT-1 on the revised commit.

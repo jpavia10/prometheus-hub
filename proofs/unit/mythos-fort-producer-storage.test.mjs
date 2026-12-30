@@ -179,3 +179,13 @@ test("Without a bakery the mill allowance also waits at its door",()=>{
   R.stopped[b.id]=true;R.census();R.gain(1);
   assert.equal(y.goods.food,amount);
 });
+
+test("A winter relief stack beside blocked logs cannot become spendable by reloading",()=>{
+  const b=block("lumber"),list=[...base,b],R=town(list);
+  R.res.wood=R.cap.wood;R.res.firewood=0;
+  Object.assign(outputYard(R,b).goods,{logs:419,firewood:70});
+  const next=town(list,JSON.parse(JSON.stringify(R.save(now))));
+  same(R,next);
+  assert.deepEqual(outputYard(next,b).goods,{logs:419,firewood:70});
+  assert.equal(next.res.firewood,0);
+});

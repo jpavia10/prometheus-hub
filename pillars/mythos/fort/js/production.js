@@ -62,7 +62,10 @@ export function restoreOutput(R,cropShares) {
     if (!y || y.b.type!==type) continue;
     for (const g of Object.keys(goods)) {
       if (!ALL.includes(g) || !Number.isFinite(goods[g])) continue;
-      const n=Math.min(goods[g],R.res[g],roomForOutput(y));
+      // One relief load can stand beside blocked timber. It must stay
+      // there on reload, even if the normal rack is already full.
+      const relief=type==="lumber" && (g==="logs" || g==="firewood");
+      const n=Math.min(goods[g],R.res[g],relief ? Infinity : roomForOutput(y));
       if (!(n>0)) continue;
       R.res[g]-=n;
       y.goods[g]=(y.goods[g]||0)+n;

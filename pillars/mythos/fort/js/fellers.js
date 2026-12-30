@@ -24,9 +24,9 @@ export class Fellers {
   go(g, st, x, y) { const p = this.R.haul ? this.R.haul.way([g.x, g.y], [x, y]) : { P: [[g.x, g.y], [x, y]], D: [0, hyp(x - g.x, y - g.y)], L: hyp(x - g.x, y - g.y) }; g.path = p; g.s = 0; g.e = 1; g.st = st; }
   walk(g, d) { const p = g.path; g.s += d; g.walked += d; let i = g.e && g.e < p.D.length && p.D[g.e - 1] <= g.s ? g.e : 1; while (i < p.D.length - 1 && p.D[i] < g.s) i++; g.e = i; const a = p.P[i - 1] || p.P[0], b = p.P[i] || a, L = p.D[i] - p.D[i - 1] || 1, k = clamp((g.s - p.D[i - 1]) / L, 0, 1); g.x = a[0] + (b[0] - a[0]) * k; g.y = a[1] + (b[1] - a[1]) * k; if (b !== a && hyp(b[0] - a[0], b[1] - a[1]) > .01) { const w = Math.atan2(b[0] - a[0], b[1] - a[1]); let q = w - g.a; q = Math.atan2(Math.sin(q), Math.cos(q)); g.a += clamp(q, -.16, .16); } const dx = g.x - g.bx, dy = g.y - g.by, D = hyp(dx, dy); if (D > .62) { g.bx += dx / D * (D - .62); g.by += dy / D * (D - .62); } return g.s >= p.L; }
   full(g) { const R = this.R; return !R.free && !!R.cap && R.res.wood >= R.cap.wood || this.heaped(g); }
-  heaped(g, job) {
+  heaped(g, job, incoming=0) {
     const y=this.R.yards?.get(g.id);
-    if(!y || sum(y.goods)<HEAP)return false;
+    if(!y || sum(y.goods)+incoming<HEAP)return false;
     // A blocked stack of logs must not lock out winter fuel (or vice
     // versa). Admit one tree of the other kind and wait for its pickup.
     const split=job==="split",other=split?"timber":"firewood";
@@ -46,7 +46,9 @@ export class Fellers {
     for(const q of this.gangs) if(q!==g && q.id===g.id && q.tree)booked+=q.claim || 0;
     const need=load+fire;
     // Preserve the one-load winter relief rule for a blocked product.
-    if (booked+need>roomForOutput(y)+1e-8 && (sum(y.goods)<HEAP || this.heaped(g,job))) {
+    // Apply the winter exception to the load about to land, too. With
+    // 419 blocked logs the remaining slot cannot take a whole split tree.
+    if (booked+need>roomForOutput(y)+1e-8 && (booked || this.heaped(g,job,need))) {
       if(!booked)y.nextLoad=need;
       return false;
     }

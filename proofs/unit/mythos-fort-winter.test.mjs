@@ -69,3 +69,21 @@ test("With one product blocked, four gangs can stage only one load of the other 
     assert.equal(W.cut.size,2,"no new tree with both stores full");
   }
 });
+
+test("A blocked rack one log short of capacity still has a single winter relief pickup",()=>{
+  const camp={...CAMP,level:5}, {R,H,F,W}=town([camp,STORE,...HOMES]);
+  R.res.logs=R.cap.wood-R.res.beams-R.res.planks;
+  R.res.firewood=0;
+  H.set(camp,2);
+  const y=R.yards.get(camp.id);
+  y.goods.logs=419;
+  // A split tree needs more room than the last slot. The rest of the rack
+  // cannot move because the timber store is full. Run with no carriers first.
+  for(let i=0;i<4500;i++)F.step(.1);
+  assert.equal(W.cut.size,1);
+  assert.ok(y.goods.firewood>20);
+  assert.equal(y.goods.logs,419);
+  for(let i=0;i<4200 && !R.res.firewood;i++)R.haul.step(.1);
+  assert.ok(R.res.firewood>0);
+  assert.equal(y.goods.logs,419);
+});
