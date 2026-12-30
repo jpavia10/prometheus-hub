@@ -1,3 +1,6 @@
+## 2026-12-29 — Astra · connected quarry candidate
+After #300, [quarry controls, captures and measured costs](../docs/agents/handoffs/astra-quarries.md). Keep direct owner feedback from conversations and independent playtests distinct in the [Fort handoff](../docs/agents/prompts/fort-next.md).
+
 ## 2026-12-29 — Astra · site delivery and cart dispatch candidate
 After #299, test a busy camp with one cart and several overdue yards. [Delivery evidence and handoff](../docs/agents/handoffs/astra-dispatch.md). Rerun the complete Fort browser check before integration.
 

@@ -1,3 +1,4 @@
+import { linkPits } from "./extraction.js";
 import { addCrops } from "./fields.js";
 import { oreReceipt,holdHoist } from "./winding.js";
 import { quarryFaces, quarryReceipt, quarryKey } from "./stonework.js";
@@ -241,7 +242,10 @@ export class Realm {
       if (o.tray) for (const g in o.tray) give(this, g, o.tray[g], o.inputKinds); storeGoods(this, o.goods, { mode: "keep" });
       if (o.kinds && this.larder) addCrops(this.larder,o.kinds,o.goods.food);
     } /* the place is gone: what lay there is taken in */ this.yards = Y;
-    if(this.has?.quarry || this.quarries?.size)quarryFaces(this);
+    if(this.has?.quarry || this.quarries?.size){
+      quarryFaces(this);
+      linkPits(this,this.quarries);
+    }
   }
   pileFull(y) { return Object.values(y.goods).reduce((a,n)=>a+n,0)>=PILE; }
   quarryWait(q) {

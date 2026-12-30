@@ -9,6 +9,10 @@
 
 Astra and Carbon publish review branches. Muse owns integration and deployment unless Joseph changes the assignment. Preserve the save and avoid world.json, private data and real user saves. Keep full DEPLOY_STAMP and service worker identifiers in sequence. No new prices, production, capacity or resource rules without Joseph. Garden income is one food per garden tile per game day within existing limits.
 
+## Keeping Joseph’s game feedback in the handoff
+
+Record game direction from Joseph’s conversations in the [same feedback file](../../../collaborators/FEEDBACK_muse.md) under a dated **Joseph · direct** heading. Distinguish what Joseph saw from his requested change, including any correction to an earlier request. Use a brief game-only summary. Keep private conversation and saves out of the repository. File Muse’s own observations under **Muse · playtest** with the build and reproduction steps. Link relevant entries in the integration handoff, including items that remain untested. A missing entry does not mean Joseph accepted the result.
+
 ## Click pass
 
 1. At a fresh camp compare an open pile with one warehouse and then two. For each building try Look inside, Stock by bay, close, upstairs, ground and Put the roof back. Compare the sum with the pooled ledger. Perishables move under cover. Stone stays outside.

@@ -386,3 +386,7 @@ Preview only. Gallery → Story sky in Mythos and revised Theatre masks use the 
 ## Fort 159 candidate · 29 December
 
 [Single-wagon dispatch and site delivery evidence](docs/agents/handoffs/astra-dispatch.md) follows #299. The branch needs the full Fort browser check before release.
+
+## Fort 160 candidate · 29 December
+
+[Connected quarry, paid construction and cart camera](docs/agents/handoffs/astra-quarries.md) follow the delivery changes in #300. Physical phone performance and production checks remain open.

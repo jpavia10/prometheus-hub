@@ -42,3 +42,11 @@ Provides a shared, deterministic simulation layer that groups adjacent extractio
 - **Read-only projection**: `extraction.js` stores no duplicate state and alters no save format, prices, or production tables.
 - **Single-entry output**: `staging.waiting` reads directly from `R.yards`, preserving Priority Zero / NEON-FIX-02 single-entry conservation.
 - **Completion gating**: Tiles under construction (`R.works[id].k === "up"`) are excluded from active site geometry, machinery, and output until completed; tiles upgrading (`k === "grow"`) use their previous completed grade (`was.level`).
+
+## Quarry rendering and collection
+
+Use `pitLayout(tiles, camp)` for the geometry of a proposed quarry. This projection has no live rates. It reuses the connected component, depth, direction mask, grade and equipment anchors from `connectedSites`. Use `R.pitPlan` during play. The census binds each cell to the existing quarry face and each collection key to exactly one loading deck. Two disconnected works can still share one collection key. Only the works containing the yard's host displays that pile. Multiple yards can use one deck without merging their balances.
+
+Use `pitStock(site)` to read the authoritative balances and `pitCart(site, land)` for the cart and camera pose. These views never produce stone. A live receipt drives the cutting cycle, transfer and return trip. A working block in a sling represents the cut in progress. Whole credited units on the cart are removed from the visual pile until unloading. The same units remain available to the existing haul queue. Maximum individual stones drawn for the deck and shuttle together is 240. The readout shows the full whole-unit count. Fractions remain in the ledger.
+
+`R.pitPlan` contains references back to live faces. Rebuild it after loading. Do not serialize it. The three buyable levels retain the existing internal grades 1, 3 and 5. Grades 2 and 4 are renderable intermediate layouts for compatible towns.

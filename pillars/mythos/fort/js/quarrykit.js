@@ -1,8 +1,8 @@
-/* Moving stone on a single painted tile. Terrain owns the ledge and timber
-   supports. The wheel, trolley, line and stone are instanced separately. */
+/* Quarry floors, cut faces, shared headgear and the journey to the landing.
+   Keep the individual shop preview available outside the player town. */
 import { MAT as M } from './build.js';
 import { localRig } from './milldrive.js';
-import { quarryGrade, quarryOrigin, quarryPose, quarryKey, TRACK, BED, LOAD, REACH, MAST, FACE } from './stonework.js';
+import { PIT_GAUGE, PIT_AXLE, PIT_STUB, PIT_LEAD, PIT_ARC, railPoint, quarryGrade, quarryOrigin, quarryPose, pitStage, pitStock, pitCart, pitCargo, TRACK, BED, LOAD, REACH, MAST, FACE } from './stonework.js';
 
 const timber={m:M.PLANK,c:'#67381d'}, oak={m:M.LOG,c:'#a86838'}, end={m:M.LOG,c:'#be8954'};
 const iron={m:M.METAL,c:'#3e4042'}, brass={m:M.METAL,c:'#c58632'}, rope={m:M.LOG,c:'#d5ad70'};
@@ -37,6 +37,9 @@ function bed(B){
 export function quarryFace(B,l){
   const grade=quarryGrade({level:l});
   bed(B);
+  support(B,grade);
+}
+function support(B,grade,bench=true){
   if(grade===1){
     // Timber rails, iron dogs and a rack of spare handspikes.
     for(let j=0;j<3;j++){
@@ -74,7 +77,7 @@ export function quarryFace(B,l){
   B.fine(()=>{
     // Safe footing at the edge of the cut and an ochre spoil bank.
     for(let i=0;i<5;i++)B.box(.212+i*.048,.041,.354,.043,.031,.189,i%2?oak:timber);
-    for(let i=0;i<3;i++)B.box(-.325+i*.057,.158,-.352,.048,.027+i*.011,.112,clay);
+    if(bench)for(let i=0;i<3;i++)B.box(-.325+i*.057,.158,-.352,.048,.027+i*.011,.112,clay);
   });
 }
 
@@ -91,7 +94,176 @@ function wheel(B){
   B.log([0,.122,.028],[0,.122,.066],.012,brass);
 }
 
+// A small palette of reusable parts. The same placement list is handed to
+// the terrain batches and the construction compiler, including on upgrades.
+export function pitFloor(B,l){
+  const base={m:M.SOIL,c:["#ae9774","#aa967b","#b4a183","#bea983"][l-1]};
+  B.box(0,-.19,0,1.002,.226,1.002,base);
+  if(B.lod===2)return;
+  // Flag fragments and the traces of removed blocks. No stock here.
+  for(let i=0;i<6;i++){
+    const u=((i*23+7*l)%31)/36-.415, v=((i*13+l*19)%23)/30-.39;
+    B.at(u,.035,v,(i+l)*.36,()=>B.box(0,0,0,.05+.013*i,.005,.039,{...base,c:i%2?"#dac49d":"#806c55"}));
+  }
+}
+
+// Local north. Each outer side carries one run of the same stratum. Stepped
+// seams and an uneven cap keep long stretches from reading as a wall.
+export function pitLedge(B,l){
+  const n=(l-1)%2, high=l>2;
+  // A ledge is a cut through continuous rock, with an uneven broken rim.
+  // Each lift retreats from the one below it. Leave low edges open to view.
+  const seam=["#867355","#b59970","#998064","#cdb38c","#a58a63"];
+  const count=high?4+n:1+n;
+  if(B.lod===2){
+    B.box(0,.024,-.406,1,count*.09,.185,{m:M.FLAG,c:seam[1],taper:.02});
+    return;
+  }
+  for(let j=0;j<count;j++){
+    const y=.019+j*.088, d=.233-.031*j, last=j===count-1;
+    let x=-.5;
+    const pieces=last?4:2;
+    for(let i=0;i<pieces;i++){
+      const seed=(j*7+3*n+5*i)%11;
+      const w=i===pieces-1?.5-x:1/pieces+.012*(seed-5);
+      const depth=d+.006*seed;
+      B.box(x+w/2,y,-.5+depth/2,w+.002,.093+(last?.008*seed:0),depth,
+        {m:M.FLAG,c:seam[(j+Number(last&&seed>7))%5],taper:last?.019:.006,erect:"stone"});
+      if(!B.lod&&!last&&j!==1)
+        B.box(x+w/2,y+.068,-.504+depth,w,.009,.019,{m:M.SOIL,c:"#64533f"});
+      x+=w;
+    }
+  }
+  B.fine(()=>{
+    // Talus, drill scars and a few larger slabs with a broken edge.
+    for(let i=0;i<12;i++){
+      const x=-.433+i*.077, z=-.235+.013*((i*7+n)%6), k=(i+3*n)%4;
+      B.at(x,.033,z,i*2.67,()=>B.box(0,0,0,.039+.019*k,.017+.017*k,.054+.018*k,
+        {m:M.FLAG,c:seam[(i+n)%5],taper:.014}));
+    }
+    if(high)for(let j=0;j<4;j++){
+      const u=-.35+.51*n+.037*j;
+      B.bar([u,.048,-.185],[u+.013,.205,-.272],.007,slate);
+    }
+  });
+}
+// Full sleepers across a straight, radial sleepers through a curve. Sweep
+// both faces of the rail through shared sections so the joints stay closed
+// even at inspection zoom. Each tile ends exactly at its neighbour's gauge.
+function tramBed(B,l,kind){
+  const bend=kind==="pitBend", stub=kind==="pitStub", stop=stub||kind==="pitEnd", steel=l>=3;
+  const length=bend?2*PIT_LEAD+PIT_ARC:stub?PIT_STUB+.125:stop?.625:1;
+  const count=bend?7:stub?2:stop?5:8;
+  const side={...(steel?iron:timber),erect:"tie"};
+  const crown={...side,c:steel?"#878179":"#986038"};
+  if(B.lod<2)for(let i=0;i<count;i++){
+    const p=railPoint(kind,(i+.5)*length/count);
+    B.at(p.x,0,p.z,p.yaw,()=>{
+      B.box(0,.035,0,.218,.016,.032,{...oak,erect:"bearer"});
+      if(!B.lod)for(const sign of [-1,1])
+        B.box(sign*(PIT_GAUGE/2+.015),.051,0,.01,.011,.012,iron);
+    });
+  }
+  const steps=B.lod===2?4:B.lod===1?8:16;
+  const stations=bend?[0,...Array.from({length:steps+1},(_,i)=>PIT_LEAD+PIT_ARC*i/steps),length]:[0,length];
+  for(const sign of [-1,1]){
+    const offset=sign*PIT_GAUGE/2;
+    if(!bend){
+      B.box(offset,.051,(length-1)/2,.017,.016,length,{...side,top:crown});
+      continue;
+    }
+    let prev;
+    for(const d of stations){
+      const {x,z,yaw}=railPoint(kind,d);
+      const edge=(r,y)=>[x+Math.cos(yaw)*r,y,z-Math.sin(yaw)*r];
+      const left=offset-.0085,right=offset+.0085;
+      const q=[edge(left,.051),edge(left,.067),edge(right,.067),edge(right,.051)];
+      if(prev){
+        B.poly([prev[1],q[1],q[2],prev[2]],crown);
+        B.poly([prev[1],prev[0],q[0],q[1]],side);
+        B.poly([prev[3],prev[2],q[2],q[3]],side);
+      }
+      prev=q;
+    }
+  }
+  if(stop){
+    B.box(0,.067,length-.506,.212,.041,.027,{...timber,erect:"tie"});
+    B.mid(()=>{for(const x of [-.073,.073])B.box(x,.066,length-.506,.019,.046,.032,iron);});
+  }
+}
+export const pitRail=(B,l)=>tramBed(B,l,"pitRail");
+export const pitBend=(B,l)=>tramBed(B,l,"pitBend");
+export const pitStub=(B,l)=>tramBed(B,l,"pitStub");
+export const pitEnd=(B,l)=>tramBed(B,l,"pitEnd");
+export function pitCut(B,l){
+  const n=l-1;
+  // Two different stations. Keep stock, scored rock and loose tools clear
+  // of the central track and the ledge on a corner.
+  B.box(-.117,.034,-.169,.299,.061+.006*n,.117,{...slate,taper:.009});
+  B.box(-.123,.093+.006*n,-.17,.274,.047,.108,chalk);
+  B.mid(()=>{
+    for(let i=0;i<7;i++){
+      const u=-.237+i*.037;
+      B.box(u,.14+.006*n,-.17,.006,.004,.103,clay);
+      if(i%2===0)B.box(u,.142+.006*n,-.151,.012,.019,.016,iron);
+    }
+    if(n){
+      for(const x of [.149,.204,.259])B.bar([x,.046,-.116],[x,.225,-.221],.015,oak);
+      B.bar([.117,.186,-.2],[.294,.186,-.2],.018,timber);
+    }else for(let j=0;j<3;j++)B.box(.211,.04+j*.024,-.142,.147,.025,.072,j===1?slate:chalk);
+  });
+}
+export function pitDock(B,l){
+  for(const x of [-.188,.186])B.box(x,.034,.275,.025,.025,.25,{...timber,erect:"bearer"});
+  for(let i=0;i<6;i++)B.box(0,.05,.169+i*.042,.414,.013,.039,{...oak,erect:"deck"});
+  for(const s of [-1,1])B.box(s*.201,.061,.278,.015,.052,.244,timber);
+  if(l<2)return;
+  for(const s of [-1,1]){
+    const x=s*.213;
+    B.box(x,.032,.401,.029,.265,.03,{...oak,erect:"post"});
+    B.bar([x,.168,.4],[x-s*.083,.272,.4],.014,timber);
+  }
+  B.box(0,.272,.397,.484,.032,.032,{...timber,erect:"tie"});
+  B.mid(()=>{
+    B.box(0,.22,.414,.148,.057,.012,{m:M.PLANK,c:"#385957"});
+    for(let i=0;i<Math.min(l,5);i++)B.box((i-(l-1)/2)*.022,.231,.424,.01,.034,.006,brass);
+  });
+}
+export function pitHead(B,l){
+  // Only a designated anchor gets the frame, bearing, skids and raised rail.
+  for(const s of [-1,1])B.box(0,.035,TRACK+.06*s,.798,.067,.026,{...timber,erect:"bearer"});
+  support(B,l>=4?3:l>=3?2:1,false);
+  if(l>=5){
+    // Treadwheel brake house and shaft beside the geared drum.
+    for(const x of [.169,.376])for(const z of [-.38,-.198]){
+      B.box(x,.034,z,.024,.278,.026,{...oak,erect:"post"});
+      B.box(x,.041,z,.043,.046,.043,chalk);
+    }
+    B.box(.272,.305,-.289,.283,.035,.265,{m:M.PLANK,c:"#774123",erect:"canopy"});
+    B.bar([.17,.247,-.19],[.373,.101,-.19],.018,timber);
+    B.log([.067,.168,-.248],[.397,.168,-.248],.019,iron);
+    B.mid(()=>B.box(.263,.327,-.29,.292,.016,.057,brass));
+  }
+}
+
+function pitTruck(B){
+  for(const x of [-PIT_GAUGE/2,PIT_GAUGE/2])for(const z of [-PIT_AXLE,PIT_AXLE])
+    B.log([x-.011,.03,z],[x+.011,.03,z],.03,iron);
+  B.box(0,.05,0,.151,.019,.197,timber);
+  for(const s of [-1,1]){
+    B.box(.076*s,.064,0,.013,.041,.199,oak);
+    B.box(0,.064,.096*s,.158,.044,.013,timber);
+  }
+  B.mid(()=>{for(const x of [-.06,.06])B.box(x,.054,.097,.012,.057,.016,iron);});
+}
+function pitDrill(B){
+  B.box(0,0,0,.014,.145,.014,iron);
+  B.box(0,.121,0,.09,.035,.035,timber);
+  B.box(0,.018,0,.018,.014,.018,brass);
+}
+
 export const STONE_PARTS={
+  pitTruck, pitDrill,
   stoneJib(B){
     // Origin at the turntable. Axle is at y=.545 in plot space.
     B.box(0,.302,0,.085,.594,.083,timber);
@@ -207,28 +379,60 @@ export function drawStone(T,o,grade,t,active){
   }
 }
 
+// Every visible stock block has the warehouse's stone gauge. The counter
+// keeps the rest, including fractions. A working load is a pose, not stock.
+function landing(T,o,site){
+  const rig=localRig(T,{...o,yaw:o.yaw+site.dock.dockYaw});
+  const stock=Math.min(240,Math.floor(pitStock(site)))-pitCargo(site);
+  for(let i=0;i<stock;i++)
+    rig("p_stone",(i%10-4.5)*.036,.064+Math.floor(i/50)*.024,.18+(Math.floor(i/10)%5)*.045,0,.51);
+}
+function shuttle(T,L,site){
+  const cart=pitCart(site,L);
+  if(!cart)return;
+  const rig=localRig(T,cart);
+  rig("pitTruck",0,0,0);
+  // Use the same six units on the way in and on the apron after unloading.
+  const n=cart.load;
+  for(let i=0;i<n;i++)rig("p_stone",(i%2-.5)*.048,.07,(Math.floor(i/2)-1)*.049,0,.51);
+}
 export function quarryWork(c,T,put,shown){
   const {realm:R,S,L}=c;
   if(!R?.quarries?.size)return;
+  const visible=new Set();
   for(const q of R.quarries.values()){
-    const b=q.b;
-    if(!shown(S.project(b.x+.5,L.heightAt(b.x+.5,b.y+.5),b.y+.5),S.cam.z*1.24))continue;
+    const {b,cell}=q;
+    if(!cell||!shown(S.project(b.x+.5,L.heightAt(b.x+.5,b.y+.5),b.y+.5),S.cam.z*1.24))continue;
     if(S.sites?.hides(b.x,b.y))continue;
-    const o=quarryOrigin(b,L),grade=quarryGrade(b),live=!R.quarryWait(q);
-    drawStone(T,o,grade,q.turn,live);
-    const y=R.yards.get(quarryKey(b));
-    if(y?.b.id===b.id && y.goods.stone>0){
-      const rig=localRig(T,o);
-      const n=Math.min(12,Math.ceil(y.goods.stone/8));
-      for(let i=0;i<n;i++)rig('stoneLoad',.202+(i%2)*.125,.072+.074*Math.floor(i/4),
-        .31+.094*(Math.floor(i/2)%2),0,.605);
+    const o=quarryOrigin(b,L),site=cell.site,live=!R.quarryWait(q),t=pitStage(q);
+    if(site.cells.length>1)o.yaw=0;
+    visible.add(site);
+    if(cell.landing)landing(T,o,site);
+    if(!cell.head&&cell.landing)continue;
+    if(!cell.head)o.yaw=cell.cutYaw;
+    else if(cell.headYaw!=null)o.yaw=cell.headYaw;
+    const rig=localRig(T,o);
+    const p=live&&R.people&&c.part(b.id+'/pit',a=>a.w===b.id,a=>!a.w && R.people.age(a)>=16);
+    if(cell.head){
+      drawStone(T,o,cell.machine,t,live);
+      if(site.grade===5&&site.cells.length>1)
+        rig("millSpinStoneWheel",.396,.168,-.248,t*tau*3,.59,Math.PI/2);
+    }else{
+      const stroke=p?(t*(cell.variant%2?3:4))%1:0,height=.146+.006*(cell.variant%2);
+      rig("pitDrill",-.163,height+.046*(1-Math.cos(stroke*tau)),-.151);
+      if(p&&stroke<.38&&S.cam.z>34){
+        const u=stroke/.38;
+        for(let i=0;i<3;i++)rig("stoneSpall",-.163+(i-1)*.122*u,height+u*(.29-.382*u),
+          -.112+.074*u,0,.77*(1-u),u*5+i);
+      }
     }
-    if(!live || !R.people)continue;
-    const p=c.part(b.id+'/pit',a=>a.w===b.id,a=>!a.w && R.people.age(a)>=16);
     if(!p)continue;
-    const yaw=o.yaw, a=Math.sin(yaw), k=Math.cos(yaw), pick=q.turn<.30;
-    const u=-FACE,v=TRACK+.16;
-    put('bearded',o.x+k*u+a*v,o.z+k*v-a*u,o.h+.056,yaw+Math.PI,pick?3:0,
-        pick?q.turn/.30*tau*4:0,.46,[.23,.12,.048],['pick'],.94,p);
+    const yaw=o.yaw,a=Math.sin(yaw),k=Math.cos(yaw),pick=!cell.head||t<.3;
+    // Work from the side of the bench, clear of the shuttle.
+    const aside=!cell.head&&cell.track;
+    const u=cell.head?-FACE:aside?.079:-.188,v=cell.head?TRACK+.16:aside?-.14:.016;
+    put('bearded',o.x+k*u+a*v,o.z+k*v-a*u,o.h+.046,yaw+(aside?-Math.PI/2:Math.PI),pick?3:0,
+      pick?t*tau*(cell.head?4/.30:cell.variant%2?3:4):0,.46,[.23,.12,.048],['pick'],.94,p);
   }
+  for(const site of visible)shuttle(T,L,site);
 }
