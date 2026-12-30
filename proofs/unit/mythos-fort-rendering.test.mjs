@@ -83,5 +83,8 @@ test("Scene.chunk dedupes waiting chunks via lackAt and Eye.grass caches by quan
 
   const src = fs.readFileSync(new URL("../../pillars/mythos/fort/js/scene.js", import.meta.url), "utf8");
   assert.match(src, /tryBatch\(key, lod\)/);
-  assert.match(src, /if \(!p\.folk && !this\.late\(\)\)/);
+  // Planning a whole town's streets inside a frame is only for a drawing with no time budget (tests). In the running game it never
+  // happens there: it goes through walks, a few rows at a time (mythos-fort-smooth.test.mjs).
+  assert.match(src, /if \(!p\.folk && !this\.budget\) p\.folk = this\.streets\(p\); if \(!p\.folk \|\| p\.walked\) this\.walks\.add\(p\);/);
+  assert.equal(src.split("this.streets(p)").length - 1, 1, "and nowhere else");
 });

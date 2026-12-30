@@ -365,11 +365,11 @@ test("D5: Town news phone legibility (count, reopened hearings, Event history) a
   }
 });
 
-test("Release hygiene: DEPLOY_STAMP.txt and sw.js bumped to fort170 and 512 Argus plates preserved", () => {
+test("Release hygiene: DEPLOY_STAMP.txt and sw.js bumped to fort171 and 512 Argus plates preserved", () => {
   const stamp = fs.readFileSync(path.join(REPO, "DEPLOY_STAMP.txt"), "utf8");
   const sw = fs.readFileSync(path.join(REPO, "sw.js"), "utf8");
-  assert.match(stamp, /fort170-places9-highwater3-arguscatalog1-argustitan1/);
-  assert.match(sw, /fort170-places9-highwater3-arguscatalog1-argustitan1/);
+  assert.match(stamp, /fort171-places9-highwater3-arguscatalog1-argustitan1/);
+  assert.match(sw, /fort171-places9-highwater3-arguscatalog1-argustitan1/);
   assert.ok(!sw.includes("fort167-places9-highwater3-arguscatalog1-argustitan1"));
 
   const platesDir = path.join(REPO, "pillars/argus/catalog/plates");
