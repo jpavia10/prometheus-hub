@@ -344,8 +344,8 @@ export class Within {
     W.forEach(({ q, a, b, f }, i) => { const [nx, nz] = turn(q.nx, q.nz); u.uInWA.value[i].set(a, y + (q.y + q.h / 2) * k, b, q.w / 2 * k * (q.gap || 1)); u.uInWB.value[i].set(nx, nz, q.h / 2 * k, f); });
     /* the more window the room has, the lighter it is where none is seen; and where there is little of it a candle burns by day too */
     const [lx, lz] = this.local(X, Z), R = Q.rooms.find((r) => lx > r.x0 && lx < r.x1 && lz > r.z0 && lz < r.z1) || Q.rooms[0], size = (R.x1 - R.x0) * (R.z1 - R.z0), pane = Q.windows.reduce((n, w) => n + (w.room === R.at ? w.w * w.h : 0), 0) + Q.doors.reduce((n, d, i) => n + (d.room === R.at ? d.w * d.h * (this.open.get(i) || 0) : 0), 0), share = pane / size, lit = Math.max(night, clamp(1.15 - share * 24, 0, .8)), air = clamp(share * 5, .16, .55);
-    u.uInAir.value.set(sky.x * air + sunny.x * air * .22 + .050 * lit, sky.y * air + sunny.y * air * .18 + .030 * lit, sky.z * air + sunny.z * air * .12 + .015 * lit);
+    u.uInAir.value.set(sky.x * air + sunny.x * air * .22 + .036 * lit, sky.y * air + sunny.y * air * .18 + .021 * lit, sky.z * air + sunny.z * air * .12 + .010 * lit);
     /* a hearth burns all day */ const fire = (q) => Q.mesh.flames.some((e) => hyp(e[0] - q[0], e[2] - q[2]) < .12) || q[1] - Q.y < .10, F = near(Q.mesh.lights.map((q) => ({ x: q[0], z: q[2], q, s: fire(q) ? .5 + .5 * lit : lit * .8 })).filter((e) => e.s > .02), MAXL); u.uInLN.value = F.length;
-    F.forEach(({ q, a, b, f }, i) => { u.uInL.value[i].set(a, y + (q.q[1] + .02) * k, b, q.s * f * clamp(q.q[3], .8, 2)); u.uInC.value[i].set(1.25, .62, .24, 18 / clamp(q.q[3] * q.q[3], .7, 7)); });
+    F.forEach(({ q, a, b, f }, i) => { u.uInL.value[i].set(a, y + (q.q[1] + .02) * k, b, q.s * f * clamp(q.q[3] * .45, .6, 1.1)); u.uInC.value[i].set(1.25, .62, .24, 22 / clamp(q.q[3] * q.q[3], .7, 4)); });
   }
 }
