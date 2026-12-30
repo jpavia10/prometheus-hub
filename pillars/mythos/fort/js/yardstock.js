@@ -124,6 +124,8 @@ function seen(L) {
   for(const q of L){const t=spot(q); if(t)at.set(key(q[0],...t),1);}
   return L.filter(q=>{const t=spot(q); if(!t)return true; const [c,h,r]=t, on=(a,b,d)=>at.has(key(q[0],c+a,h+b,r+d)); return !(on(1,0,0)&&on(-1,0,0)&&on(0,0,1)&&on(0,0,-1)&&on(0,1,0));});
 }
+/* Hounds are fed and baths are heated, and nothing comes of it that could be fetched: an empty yard there would say that they are idle. And nobody stacks coins in the street before a bank */
+export const NO_YARD=new Set(["kennels","bathhouse","bank"]);
 /* sites: what draws all that lies about (sites.js). One of these for a town */
 export class Yards {
   constructor(sites){this.sites=sites;this.relief=new Map();this.spots=new Map();this.last=new Map();this.boxes=new Map();}

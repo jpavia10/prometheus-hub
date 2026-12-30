@@ -7,7 +7,7 @@ import { timberOrigin } from "./milldrive.js";
 import { HEAP } from "./lair.js"; import { sortAt, KINDS } from "./timber.js"; import { PILES } from "./crops.js"; import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js"; import { plot, unpack, around, dayOf, whereIs } from "./site.js"; import { toGeometry, Batch } from "./scene.js"; import { Laid } from "./laid.js"; import { bare, coreOf } from "./plan.js"; import { footFor, shows, TYPES, homely, plainPlan, planOf } from "./pieces.js"; import { coreKey, CORE_K } from "./estate.js"; import { FLOOR } from "./homes.js"; import { hash2 } from "./land.js"; import { placed, model } from "./draw.js"; import { Mesh } from "./build.js"; import { boxOf } from "./haul.js"; import { USE, PIECE, ARMS, lie, cartFrame, cartPiecePose, goodsOf } from "./goods.js";
 import { freight, handoffs, pads, slot, stage } from "./freight.js";
 import { paintStock } from "./stockyard.js";
-import { Yards } from "./yardstock.js";
+import { Yards, NO_YARD } from "./yardstock.js";
 import { isBuilding } from "./pieces.js";
 import { dockHeap } from "./quarrykit.js";
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, fr = (v) => v - Math.floor(v), hyp = Math.hypot;
@@ -122,7 +122,7 @@ export class Sites {
     } else if (y.b.foot || isBuilding(y.b.type)) {
       // Every workshop's goods wait in a yard staked out for all it may hold.
       yards.add("y"+k);
-      if (!this.hides(y.b.x,y.b.y) && this.yards.paint("y"+k,y,near)) continue;
+      if (!NO_YARD.has(y.b.type) && !this.hides(y.b.x,y.b.y) && this.yards.paint("y"+k,y,near)) continue;
       pile("y" + k, y.goods, y.x + .42, y.y - .12, 0, 1, y.woods); } else if (y.faces && S.cam.z>13 && !this.hides(y.b.x,y.b.y)) {
       // The working face already carries the shared stone rack. Clay and sand
       // still go to their original shipping point.
