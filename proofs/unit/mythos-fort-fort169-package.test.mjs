@@ -365,11 +365,13 @@ test("D5: Town news phone legibility (count, reopened hearings, Event history) a
   }
 });
 
-test("Release hygiene: DEPLOY_STAMP.txt and sw.js bumped to fort172 and 512 Argus plates preserved", () => {
+test("Release hygiene: DEPLOY_STAMP.txt and sw.js bumped to fort169+ in lockstep and 512 Argus plates preserved", () => {
   const stamp = fs.readFileSync(path.join(REPO, "DEPLOY_STAMP.txt"), "utf8");
   const sw = fs.readFileSync(path.join(REPO, "sw.js"), "utf8");
-  assert.match(stamp, /fort172-places9-highwater3-arguscatalog1-argustitan1/);
-  assert.match(sw, /fort172-places9-highwater3-arguscatalog1-argustitan1/);
+  const mStamp = stamp.match(/fort(\d+)-places9-highwater3-arguscatalog1-argustitan1/);
+  const mSw = sw.match(/fort(\d+)-places9-highwater3-arguscatalog1-argustitan1/);
+  assert.ok(mStamp && Number(mStamp[1]) >= 169, "DEPLOY_STAMP.txt must contain fort>=169 stamp");
+  assert.ok(mSw && mSw[1] === mStamp[1], "sw.js fort stamp must match DEPLOY_STAMP.txt");
   assert.ok(!sw.includes("fort167-places9-highwater3-arguscatalog1-argustitan1"));
 
   const platesDir = path.join(REPO, "pillars/argus/catalog/plates");

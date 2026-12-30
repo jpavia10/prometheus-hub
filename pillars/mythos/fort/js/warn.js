@@ -146,6 +146,43 @@ export class Voice {
   /* a line from anywhere in the game. What he has just asked for is answered at once; what happens by itself waits its turn, the greater before the smaller. How long somebody wanted it to be there says how great it is */
   say(t, ms = 5500, label, fn, keep) { if (this.mute || !t) return; const now = performance.now(), hasAct = typeof fn === "function" && !!label, mine = !!keep || this.test || !this.about && now - this.touched < 1200, showMs = this.test ? ms : Math.max(ms, 5000), effMs = !this.test && hasAct ? Math.max(showMs, 8000) : showMs, id = ++this._seq, entry = { id, at: Date.now(), text: String(t), label: label || "", category: this.about || "general", hasAction: hasAct, fn: hasAct ? fn : null, acted: false, dismissed: false, reachable: false }; this.log.push(entry); if (this.log.length > 60) this.log.shift(); const m = { id, entry, t, ms: effMs, label, fn, keep: !!keep, rank: mine ? 3 : hasAct || ms >= 8000 ? 2 : ms >= 4000 ? 1 : 0 }; if (this.Q.add(m, now)) this.tick(); }
   history(limit = 30) { return this.log.slice(-limit).reverse().map(({ fn, ...rest }) => rest); }
+  save(limit = 30) {
+    return this.log.slice(-limit).map(({ fn, ...rest }) => ({
+      id: rest.id,
+      text: typeof rest.text === "string" ? rest.text : "",
+      category: rest.category || "info",
+      label: rest.label || "",
+      hasAction: !!rest.hasAction,
+      acted: !!rest.acted,
+      dismissed: !!rest.dismissed,
+      reachable: rest.reachable !== false,
+      at: Number.isFinite(rest.at) ? rest.at : Date.now(),
+    }));
+  }
+  restore(entries) {
+    if (!Array.isArray(entries) || !entries.length) return;
+    const seen = new Set(this.log.map((e) => e.id));
+    for (const raw of entries.slice(-40)) {
+      if (!raw || typeof raw.text !== "string" || !raw.text) continue;
+      const id = Number.isFinite(raw.id) ? raw.id : (typeof raw.id === "string" && raw.id ? raw.id : ++this._seq);
+      if (seen.has(id)) continue;
+      seen.add(id);
+      if (Number.isFinite(id)) this._seq = Math.max(this._seq, id);
+      this.log.push({
+        id,
+        text: raw.text,
+        category: raw.category || "info",
+        label: raw.label || "",
+        hasAction: !!raw.hasAction,
+        acted: !!raw.acted,
+        dismissed: !!raw.dismissed,
+        reachable: raw.reachable !== false,
+        at: Number.isFinite(raw.at) ? raw.at : Date.now(),
+        fn: null,
+      });
+    }
+    if (this.log.length > 40) this.log.splice(0, this.log.length - 40);
+  }
   pendingActions() { return this.log.filter((e) => e.hasAction && !e.acted).slice(-10).reverse(); }
   triggerEvent(id) { const e = this.log.find((q) => q.id === id); if (!e || e.acted || !e.fn) return false; e.acted = true; e.fn(); return true; }
   /* while f runs, whatever is said is news about this */ tell(k, f, mute = false) { const was = [this.about, this.mute]; this.about = k; this.mute = mute; try { return f(); } finally { [this.about, this.mute] = was; } }

@@ -411,7 +411,7 @@ export function buildingInventoryData(R, b) {
  * Render the phone-first building inventory section into #card.
  * Reuses fort162 subResourceIcon() from ledger.js for consistent sub-resource icons.
  */
-export function renderBuildingInventory(el, faces, data) {
+export function renderBuildingInventory(el, faces, data, { onOpenCarriers = null } = {}) {
   if (!data) return null;
   const toneCls = data.statusTone === "bad" ? " bi-bad" : data.statusTone === "warn" ? " bi-warn" : " bi-ok";
   const fillCls = data.isFull ? " bi-fill-bad" : data.pct >= 85 ? " bi-fill-warn" : "";
@@ -483,6 +483,11 @@ export function renderBuildingInventory(el, faces, data) {
     statusLine,
     goodsGrid,
     data.inputs?.length ? el("p",{class:"bi-empty"},"Inputs on hand · "+data.inputs.map(i=>i.amount+" "+i.label.toLowerCase()).join(", ")) : null,
-    carrierWrap
+    carrierWrap,
+    (onOpenCarriers && (data.type === "warehouse" || data.isStorage || data.halted))
+      ? el("button", { type: "button", class: "bi-carriers-btn", "data-open-carriers": "1", onclick: onOpenCarriers },
+          el("span", {}, "Carriers & delivery queue"),
+          el("em", {}, "Inspect ›"))
+      : null
   );
 }
