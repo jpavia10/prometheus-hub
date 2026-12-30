@@ -290,6 +290,13 @@ export function rest(r, L) {
 const drop = (B, k) => { const q0 = B.pieces[k], [i0, i1] = q0, c = i1 - i0; B.idx.splice(i0, c); for (const q of B.pieces) if (q[0] >= i1) { q[0] -= c; q[1] -= c; } B.pieces[k] = [i0, i0, ...q0.slice(2)]; };
 /* where it stands: [x from, to, z from, to, how high] */
 const spread = (B, [i0, i1]) => { const p = B.p; let a = 1e9, b = -1e9, c = 1e9, d = -1e9, e = -1e9; for (let i = i0; i < i1; i++) { const v = B.idx[i] * 3; a = Math.min(a, p[v]); b = Math.max(b, p[v]); c = Math.min(c, p[v + 2]); d = Math.max(d, p[v + 2]); e = Math.max(e, p[v + 1]); } return [a, b, c, d, e]; };
+/* From above it doesn't show that a counter stands so near to the wall that nobody fits behind it. Here it comes forward by a step where there is room before it, and whoever serves there with it */
+function offWall(B, q, cover, step = .10) {
+  let n = 0; for (const u of q.uses) { if (u[5] !== "serve") continue; const r = q.rooms.find((r) => u[0] > r.x0 && u[0] < r.x1 && u[1] > r.z0 && u[1] < r.z1); if (!r || Math.min(u[0] - r.x0 - r.t[3], r.x1 - r.t[1] - u[0], u[1] - r.z0 - r.t[2], r.z1 - r.t[0] - u[1]) > .05) continue;
+    const s = Math.sin(u[2]), c = Math.cos(u[2]), x = u[0] + s * .085, z = u[1] + c * .085, e = B.pieces.find((e) => { if (e[1] <= e[0]) return false; const w = spread(B, e); return w[4] < q.y + .22 && w[4] > q.y + .09 && x > w[0] && x < w[1] && z > w[2] && z < w[3]; }); if (!e) continue; const w = spread(B, e), dx = Math.round(s) * step, dz = Math.round(c) * step; let ok = true;
+    for (let a = w[0] + .01; a < w[1] && ok; a += .028) for (let b = w[2] + .01; b < w[3]; b += .028) { const X = a + dx, Z = b + dz; if (X > w[0] - .015 && X < w[1] + .015 && Z > w[2] - .015 && Z < w[3] + .015) continue; if (cover.at(X, Z) || X < r.x0 + .05 || X > r.x1 - .05 || Z < r.z0 + .05 || Z > r.z1 - .05) { ok = false; break; } } if (!ok) continue;
+    const V = new Set(); for (let i = e[0]; i < e[1]; i++) V.add(B.idx[i]); for (const i of V) { B.p[i * 3] += dx; B.p[i * 3 + 2] += dz; } for (const k of B.wicks) if (k[0] > w[0] && k[0] < w[1] && k[2] > w[2] && k[2] < w[3]) { k[0] += dx; k[2] += dz; } if (e[2]) { e[2].x += dx; e[2].z += dz; } u[0] += dx; u[1] += dz; n++; } return n;
+}
 export function clearWays(B, rooms, y) {
   let n = 0; const p = B.p, box = B.pieces.map(([i0, i1]) => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (let i = i0; i < i1; i++) { const v = B.idx[i] * 3, x = p[v], z = p[v + 2]; if (x < a) a = x; if (x > b) b = x; if (z < c) c = z; if (z > d) d = z; } return [a, b, c, d]; });
   for (const r of rooms) for (const d of r.doors) {
@@ -349,7 +356,7 @@ export class Floor {
     /* a church is as high as its upper windows, not as the storey of a house */ for (const r of q.rooms) { r.H = this.H; if (I.floors === 1 && !r.round) for (const w of S.windows) if (w.stained) { const e = sideOf(w.nx, w.nz), [u, off] = along(r, e, w.x, w.z); if (Math.abs(off) < .10 && Math.abs(u) < lenOf(r, e) / 2 - .04) r.H = Math.max(r.H, w.y + w.h + .05 - this.y); } /* the walls of a church are limewashed over the stone, with red lines painted on: white takes the light in */ r.lime = I.floors === 1 && !r.round && r.wall.m !== M.PLASTER && S.windows.some((w) => w.stained); }
     /* what was its door in the drawing leads into the aisle that was built on later */ for (const r of q.rooms) if (r.H > this.H + .1) r.doors = r.doors.filter((d) => { const [x, z] = spot(r, d.s, d.u, -.07); return d.way || !q.rooms.some((o) => o !== r && x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1); });
     /* the drawn stairs and the painted way down make room for real ones */ const B = q.mesh, spots = []; for (let k = B.pieces.length - 1; k >= 0; k--) { const e = B.pieces[k]; if (e[3] && e[1] > e[0]) { spots.push([e[2], e[3] === "stairs" ? 0 : 1]); drop(B, k); } } spots.sort((a, b) => a[1] - b[1]); this.down = below; this.up = null; this.lid = new Mesh(0);
-    yield; this.cover = new Cover(B, q.y); const at0 = (T, u0, u1, v0, v1) => plot({ x: T.x, z: T.z, a: Math.atan2(T.s, T.c) }, u0, u1, v0, v1), mine = below ? [plot(below, below.hole - .02, below.L / 2 + FOOT)] : [], keep = [...mine, ...(over.length && spots[0] ? [at0(spots[0][0], -.24, .24, -.06, .06)] : [])]; for (const k of keep) this.cover.take(k);
+    yield; this.cover = new Cover(B, q.y); if (offWall(B, q, this.cover)) { yield; this.cover = new Cover(B, q.y); } const at0 = (T, u0, u1, v0, v1) => plot({ x: T.x, z: T.z, a: Math.atan2(T.s, T.c) }, u0, u1, v0, v1), mine = below ? [plot(below, below.hole - .02, below.L / 2 + FOOT)] : [], keep = [...mine, ...(over.length && spots[0] ? [at0(spots[0][0], -.24, .24, -.06, .06)] : [])]; for (const k of keep) this.cover.take(k);
     this.rooms = join(q.rooms, S, this.cover, !f); this.rooms.forEach((r) => this.depth(r)); this.left = shutOut(B, this.rooms);
     if (over.length) { if (keep.length) this.cover = new Cover(B, q.y); const shun = B.fires.map(({ T }) => at0(T, -.17, .17, -.09, .22)); if (below) { const w = WIDE / 2; shun.push(plot(below, below.hole - .13, below.L / 2 + .15, below.side > 0 ? -w : -w - .13, below.side > 0 ? w + .13 : w)); } yield; this.up = flight(this.rooms, over, q.y, this.H, I.storey, spots, shun, this.cover); if (this.up) mine.push(plot(this.up, -this.up.L / 2 - FOOT * .8, this.up.L / 2)); }
     /* nothing stands where one goes up or comes out */ for (let k = B.pieces.length - 1; k >= 0; k--) { const e = B.pieces[k]; if (e[1] <= e[0]) continue; const w = spread(B, e); if (w[4] > q.y + .012 && mine.some((m) => meet(m, w))) { drop(B, k); this.left++; } }
@@ -358,6 +365,8 @@ export class Floor {
     yield; yield* this.finish();
     const done = []; for (const r of this.rooms) { yield; r.flat = under(r) || !!I.say; r.at = done.length; this.depth(r); if (r.round) this.tower(r); else this.room(r); 
       /* what is under the roof is drawn by itself: from the street it isn't shown, since the real roof may lie lower there */ if (r.flat) this.ceiling(r, done.filter((o) => !o.round)); else { const B = this.mesh; this.mesh = this.loft; this.ceiling(r, done.filter((o) => !o.round)); this.mesh = B; } done.push(r); }
+    /* the places where somebody sits, lies or works, as far as what he does it at is still there and he has the room for it */
+    { const C = this.cover, near = (x, z, r) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (C.at(x + i * r, z + j * r)) return true; return false; }; this.uses = this.uses.map((u) => [...u.slice(0, 6)]).filter(([x, z, a, act]) => this.rooms.some((r) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1) && !mine.some(([a0, a1, b0, b1]) => x > a0 - .06 && x < a1 + .06 && z > b0 - .06 && z < b1 + .06) && (act === 9 || act === 10 ? near(x, z, .02) : !C.at(x, z) && this.rooms.some((r) => { const t = r.to || r.t; return r.round ? hyp(x - (r.x0 + r.x1) / 2, z - (r.z0 + r.z1) / 2) < r.round - .08 : x > r.x0 + t[3] + .03 && x < r.x1 - t[1] - .03 && z > r.z0 + t[2] + .03 && z < r.z1 - t[0] - .03; }) && near(x + Math.sin(a) * .09, z + Math.cos(a) * .09, .03))); }
     if (this.up || this.down) { yield; this.stairs(); }
   }
   /* what a man who stands here sees and one who looks in from above doesn't: a breast of stone from the mantel up to the ceiling, a candle on every table, and in a room without either a lantern under the beams. Then the mesh draws like any other */
@@ -371,7 +380,7 @@ export class Floor {
       B.ring(x, y, z, .062, .0028, 28, I); for (let j = 0; j < 4; j++) { const a = j * HP, u = x + Math.cos(a) * .062, v = z + Math.sin(a) * .062; B.bar([u, y, v], [x, y + .034, z], .002, I); B.bar([x, y, z], [u, y, v], .0026, I); } B.bar([x, y + .034, z], [x, this.y + H + .01, z], .003, I);
       for (let j = 0; j < 8; j++) { const a = (j + .5) * PI / 4, u = x + Math.cos(a) * .062, v = z + Math.sin(a) * .062, h = .010 + .005 * h1(j + x * 9 + z); B.cyl(u, y + .002, v, .0030, h, 8, { m: 0, win: CLAY, c: "#efe6cc" }); B.lathe(u, v, [[.0006, y + h + .003], [.0022, y + h + .006], [.0008, y + h + .011], [0, y + h + .014]], 6, { m: M.GLOW, c: "#ffd070", ao: .5 }); } B.lamps.push({ q: [x, y - .012, z], k: .80, w: .7 }); } }
     /* a lantern: iron, four small panes, on a hook in the beam */
-    for (const r of this.rooms) { const x = (r.x0 + r.x1) / 2, z = (r.z0 + r.z1) / 2; if (r.round && r.round < .2 || B.lamps.some(({ q }) => q[0] > r.x0 && q[0] < r.x1 && q[2] > r.z0 && q[2] < r.z1)) continue;
+    for (const r of this.rooms) { const x = (r.x0 + r.x1) / 2, z = (r.z0 + r.z1) / 2; const own = B.lamps.filter(({ q }) => q[0] > r.x0 && q[0] < r.x1 && q[2] > r.z0 && q[2] < r.z1), size = (r.x1 - r.x0) * (r.z1 - r.z0); /* a candle stand in the corner doesn't light a dormitory */ if (r.round && r.round < .2 || own.some((l) => l.w) || own.length && (size < .7 || own.reduce((n, l) => n + l.k, 0) > size * .5)) continue;
       const { H } = r, y = this.y + Math.max(.262, Math.min(H, .40) - .058), I = { m: M.METAL, c: "#3a3633", ao: 1 }; B.bar([x, y + .038, z], [x, this.y + H + .01, z], .0025, I); B.lathe(x, z, [[.0135, y], [.0145, y + .003], [.0125, y + .004]], 8, { ...I, m: M.METAL }); B.lathe(x, z, [[.0145, y + .027], [.0060, y + .036], [.0020, y + .040]], 8, I); for (let i = 0; i < 4; i++) { const a = PI / 4 + i * HP, u = x + Math.cos(a) * .0118, v = z + Math.sin(a) * .0118; B.bar([u, y + .003, v], [u, y + .028, v], .0018, I); }
       B.blob(x, y + .015, z, .0036, { m: M.GLOW, c: "#ffd070", seed: 1, tiny: 1 }); B.lamps.push({ q: [x, y + .012, z], k: .55, w: .5 }); }
   }
@@ -726,6 +735,135 @@ export class Within {
   }
 }
 
+/* ---------- the people in it ---------- */
+/* Whoever lives or works in a house is there at the hours when he would be. They are the people of the town, each with a name, an age and a trade (villagers.js), as
+   they are seen in the street; nobody is made up for a room. Who is in, and at which place, goes by the rule that holds when the roof is lifted (peek.js) */
+const frac = (v) => v - Math.floor(v), YOUNG = 14, SEATED = new Set(["eat", "sit", "write"]), OPEN = new Set(["tavern", "inn", "gaming", "bathhouse"]), STUDY = new Set(["library", "scriptorium"]), HEARD = new Set(["school", "chapel", "minster"]);
+/* R: the realm; b: the building; out: the ids of those who are seen elsewhere just now */
+export function present(R, b, out = new Set()) {
+  const V = R && R.people; if (!V || !V.staff || !V.L) return null; const h = R.hour ?? 12, sleep = h >= 22 || h < 5.8, meal = h >= 6 && h < 8 || h >= 12 && h < 13.4 || h >= 18 && h < 21.5, adult = (p) => V.age(p) >= YOUNG, home = V.home(b.id), staff = V.staff(b.id), idle = (n) => V.L.filter((p) => adult(p) && !p.w).slice(0, n); let L;
+  if (home.length) L = [...home.filter((p) => sleep || meal || !p.w || !adult(p) && frac(p.id * .37) < .5), ...(sleep ? [] : staff)];
+  else if (OPEN.has(b.type)) { const K = R.comforts, n = sleep ? 1 : meal ? 12 : 4; L = [...staff, ...V.L.filter((p) => adult(p) && p.w !== b.id && (b.type !== "tavern" && b.type !== "inn" || !K || K.merry < .5 || K.drinks(p))).slice(0, n)]; }
+  else if (b.type === "school") L = sleep ? [] : [...staff, ...V.L.filter((p) => !adult(p) && V.age(p) >= 5)];
+  else if (b.type === "chapel" || b.type === "minster") L = sleep ? [] : [...staff, ...idle(6)];
+  else if (b.type === "keep") L = sleep ? staff.slice(0, 2) : meal ? [...staff, ...idle(10)] : staff;
+  else if (STUDY.has(b.type)) L = sleep ? [] : [...staff, ...idle(3)];
+  else L = sleep ? staff.filter((p, i) => !i || !p.h) : staff;
+  return { L: [...new Set(L)].filter((p) => !(p.m > 0) && !out.has(p.id)), sleep, meal, home: home.length > 0, adult };
+}
+/* Q: a floor; who: those who are in and have no place yet; last: there is no floor over it. Each gets a place of its uses: [person, place] */
+export function placed(Q, who, W, last = true) {
+  const U = Q.uses, of = (...k) => U.filter((u) => k.includes(u[5])), beds = of("sleep"), work = of("work", "serve", "write", "pray", "cook"), seats = of("eat", "sit"); let L = who, spots;
+  if (W.sleep) { spots = beds; if (last || !Q.f && !beds.length) spots = [...beds, ...seats.slice(0, 1)]; if (!W.home) L = L.slice(0, Math.max(1, beds.length)); }
+  else if (W.home) { if (Q.f) L = L.filter((p) => !W.adult(p) || frac(p.id * .71) < .25); spots = [...work.filter((u) => u[5] === "cook"), ...(W.meal ? seats : []), ...work.filter((u) => u[5] !== "cook"), ...seats]; }
+  else spots = [...work, ...seats];
+  /* a small child neither cooks nor weighs gold */ const o = [], left = [...spots]; for (const p of L) { const i = left.findIndex((u) => W.sleep || W.adult(p) || u[5] === "eat" || u[5] === "sit"); if (i < 0) { if (!left.length) break; continue; } const [u] = left.splice(i, 1); o.push([p, u]); /* and nobody stands in another's lap */ for (let j = left.length - 1; j >= 0; j--) if (hyp(left[j][0] - u[0], left[j][1] - u[1]) < (u[3] === 9 ? .15 : .095)) left.splice(j, 1); } return o;
+}
+/* What they do in a room and nobody does in the street: 40 asleep, 41 a cup or a bite at the table (t: 0 to 1), 42 telling something with the hands, 43 a bow (t: 0 to 1), 44 standing at ease. The part of the number after the point turns the head */
+const POSES = /* glsl */`else if(a==40){ fall=1.5208; float q=sin(uTime*1.25+sd*20.); aL=vec2(.06+.01*q,.05); aR=vec2(.10+.01*q,.03); eL=.16; eR=.22; lL=.03; lR=-.02; kL=.06; kR=.02; hd=.10; hy=(fract(sd*9.)-.5)*.8; }
+    else if(a==41||a==42||a==45){ drop=.24; lL=1.45; lR=1.38; kL=1.42; kR=1.50; float q=sin(uTime*1.1+sd*9.); bob=q*.003; if(a==41){ float u=smoothstep(0.,.32,t)*(1.-smoothstep(.62,.95,t)); aL=vec2(.62,.12); eL=.95; aR=vec2(mix(.66,1.02,u),mix(.10,-.20,u)); eR=mix(.92,1.92,u); lean=mix(.13,.03,u); hd=.16*u-.06; wp=-.30*u; } else if(a==42){ aL=vec2(.60+.10*sin(t*.7),.10); eL=.95; aR=vec2(.82+.22*S,.12+.16*C); eR=1.15+.30*sin(t*1.7+1.); lean=.05+.03*S; hd=.05*sin(t*.9); } else { aL=vec2(.62,.02); aR=vec2(.60,.02); eL=.90; eR=.95; lean=.10+.01*q; hd=-.05-.30*t+.05*sin(uTime*.4+sd*30.); } }
+    else if(a==43){ float u=smoothstep(0.,.32,t)*(1.-smoothstep(.62,1.,t)); lean=.72*u; hd=-.30*u; aR=vec2(.62*u,.08-.42*u); eR=.18+1.25*u; aL=vec2(-.10*u,.08+.10*u); lL=.16*u; lR=-.20*u; kR=.14*u; }
+    else if(a==46){ float q=sin(t*.6+sd*9.); aL=vec2(.50+.12*sin(t*.8),-.02); eL=1.15+.10*q; aR=vec2(.85+.30*S*(.5+.5*q),.14+.12*C); eR=1.05+.30*sin(t*1.3+1.); hy=.40*sin(t*.31+sd*6.); hd=-.04; bob=.003*S; tw=.10*q; lL=.05; lR=-.04; }
+    else if(a==44){ float q=sin(uTime*1.1+sd*30.); aL=vec2(.40,-.30); aR=vec2(.44,-.32); eL=1.05+.02*q; eR=1.00+.02*q; bob=q*.003; lean=-.02; tw=.05*sin(uTime*.23+sd*40.); }
+    `;
+const NOTE = "else if(a==9){", HEADS = "bool L=b==2||b==4||b==6||b==8||b==11;";
+/* the street's own shader for people (army-gl.js), under a roof. found: how many of the places it changes were there */
+export function folkShader(vert, frag) {
+  let found = 0; const swap = (s, a, b, all) => { if (!s.includes(a)) return s; found++; return all ? s.split(a).join(b) : s.replace(a, () => b); };
+  vert = swap(vert, NOTE, POSES + NOTE); vert = swap(vert, HEADS, "if(a>=40) hy+=(iB.x-float(a))*2.6; " + HEADS);
+  /* they are lit as the room is, not by a sky that isn't there */ const at = frag.lastIndexOf("void main(){"); let head = frag.slice(0, at), body = frag.slice(at); if (at >= 0) found++; head = swap(head, CALL, LIGHTS + CALL + " return litIn(alb,N,P,ao,wrap);");
+  body = swap(body, "uViewDir", "toEye", true); body = swap(body, "uSunCol", "(uInAir*1.6)", true); body = swap(body, "uSky", "(uInAir*2.)", true); body = body.replace("void main(){", "void main(){ vec3 toEye=uEye.w>0.?normalize(uEye.xyz-vW):uViewDir;"); return { vert, frag: head + body, found, all: 7 };
+}
+/* what a figure and his clothes are drawn with, fetched when the first house with people in it is opened. In the page all of it is there already */
+let wares = null; const fetchWares = () => (wares ||= Promise.all([import("../../../../kit/vendor/three/build/three.module.min.js"), import("./glsl.js"), import("./army-gl.js"), import("./crowd.js")]).then(([THREE, G, A, C]) => (wares = { THREE, G, A, C })).catch(() => (wares = { none: true })));
+export const figure = async (name) => { const [{ FOLK, GEAR }, { blocks }] = await Promise.all([import("./wardrobe.js"), import("./lighter.js")]), f = FOLK[name] || GEAR[name]; if (!f) return null; const { p, n, c, m, i } = blocks(f()); return { p, n, c, m, i }; };
+/* how near Lord Joseph has to be for them to look up; how near for whoever stands to turn and bow; when they go back to what they were doing */
+const SEEN = 1.5, GREET = .80, AGAIN = 1.25, CUPS = 24, LIFT = .022;
+/* a blanket over somebody who lies on his back: his feet at 0, his head towards -z. straw: a sack of it under him, with a sheet over it */
+function blanket(B, k, c, id, straw) {
+  if (straw) { B.box(0, -.020, -.125, .125, .024, .32, { m: M.HAY, c: "#c9ad68", ao: 1 }); B.box(0, .003, -.125, .118, .005, .30, { m: M.CLOTH, c: "#cdbf9f", ao: 1 }); }
+  const L = .205 * k, n = 9, m = 8, P = []; for (let i = 0; i <= n; i++) { const t = i / n, z = .014 - t * L, up = (.050 + .018 * Math.exp(-(((t - .07) / .07) ** 2)) + .006 * smooth(.35, .8, t)) * (.6 + .4 * k), row = []; for (let j = 0; j <= m; j++) { const s = j / m * 2 - 1, w = .062, r = 1 - Math.abs(s) ** 2.6, y = -.004 + up * r + .0025 * (h1(i * 7 + j * 3 + id) - .5) - .010 * smooth(.8, 1, Math.abs(s)); row.push([s * w, y, z]); } P.push(row); }
+  B.plain = (B.plain || 0) + 1; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) B.poly([P[i][j], P[i][j + 1], P[i + 1][j + 1], P[i + 1][j]], { m: M.CLOTH, c: i === n - 1 ? tone(c, 1.35) : tone(c, .94 + .12 * h1(j * 3 + id)), ao: 1 }); B.plain--;
+}
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+export class Folk {
+  static figs = new Map(); /* models that were made once, by name. null: there is none */
+  /* v: the Visit they belong to */
+  constructor(v) { this.v = v; this.t = 0; this.L = []; this.kits = new Map(); this.asked = new Map(); this.busy = false; }
+  get R() { const v = this.v; return v.realm || v.S.sites && v.S.sites.R || null; }
+  /* a house is open: they take their places on its floors as these are made */
+  open(b) { this.clear(); this.b = b; const R = this.R; if (!R || !R.people) return; if (!wares) fetchWares(); this.W = present(R, b, new Set((this.v.S.hits || []).map((h) => h[0] && h[0].id))); this.rest = this.W ? [...this.W.L] : []; }
+  /* floor f of it is there. G: its ground, kept passable */
+  floor(f, Q, G, last) {
+    if (!this.W || !this.rest.length || !Q.uses || this.L.some((e) => e.f === f)) return; const V = this.R.people, new_ = [], front = !f && !this.W.sleep && HEARD.has(this.b.type) ? this.rest.find((p) => p.w === this.b.id && this.W.adult(p)) : null, before = front && this.before(Q, G), got = placed(Q, before ? this.rest.filter((p) => p !== front) : this.rest, this.W, last); for (const [p, u] of got) { const look = V.look(p), sd = frac(p.id * .377), e = { p, f, x: u[0], z: u[1], a: u[2], y: u[4], act: u[3], what: u[5], who: look.who, k: look.k, look, sd, gear: null, turn: 0, head: 0, bow: 0, met: false, away: 9, near: 0 }; e.lies = u[3] === 9; if (e.lies) e.a += PI; /* his head on the pillow, his feet at the other end */ e.sits = u[3] === 10; e.stands = !e.lies && !e.sits; /* every other guest has a cup before him */ if (e.sits && e.what === "eat" && OPEN.has(this.b.type) && p.id % 2) e.gear = ["mug"]; if (e.sits) e.y += Q.y + .001 >= u[4] - .02 && u[5] === "eat" ? LIFT + .010 : 0; new_.push(e); }
+    /* who sits at a table together: each turns to the one nearest to him */ for (const e of new_) if (e.sits) { let bd = .34; for (const q of new_) if (q !== e && q.sits) { const d = hyp(q.x - e.x, q.z - e.z); if (d < bd) { bd = d; e.mate = q; } } }
+    if (before) { const look = V.look(front), e = { p: front, f, x: before[0], z: before[1], a: before[2], y: Q.y, act: 46, what: "tell", who: look.who, k: look.k, look, sd: frac(front.id * .377), gear: null, turn: 0, head: 0, bow: 0, met: false, away: 9, near: 0, stands: true }; new_.push(e); }
+    /* who has no bed sleeps on straw by the wall, and who has no place to work at stands and talks */ if (G && G.seen) { const got_ = new Set(got.map(([p]) => p)), left = this.rest.filter((p) => !got_.has(p) && !(before && p === front)), add = (p, x, z, a, o) => { const look = V.look(p), e = { p, f, x, z, a, y: Q.y, act: 0, what: "stand", who: look.who, k: look.k, look, sd: frac(p.id * .377), gear: null, turn: 0, head: 0, bow: 0, met: false, away: 9, near: 0, ...o }; new_.push(e); return e; };
+      if (this.W.sleep && this.W.home && last) for (const p of left.slice(0, 6)) { const q = this.pallet(Q, G, new_); if (!q) break; add(p, q[0], q[1], q[2], { y: Q.y + .020, act: 9, what: "sleep", lies: true, straw: true }); }
+      else if (!this.W.sleep && !this.W.home && !f) for (const p of left.filter(this.W.adult).slice(0, 4)) { const q = this.room(Q, G, new_); if (!q) break; add(p, ...q, { stands: true }); } }
+    if (new_.some((e) => e.lies)) this.bedding(f, Q, new_.filter((e) => e.lies));
+    /* whoever stands is in the way, unless he would shut the way to something */ if (G && G.seen) { const start = G.outs && G.outs.length ? G.outs.map((o) => o.q) : (() => { const D = Q.down; if (!D) return []; return [G.at(...place(D, D.L / 2 + .06, 0))]; })(), free = this.count(G, start, null); for (const e of new_) if (e.stands) { const bar = this.around(G, e); if (this.count(G, start, bar) >= (free - bar.size) * .97) e.bar = bar; } }
+    this.L.push(...new_); const taken = new Set(new_.map((e) => e.p)); this.rest = this.rest.filter((p) => !taken.has(p));
+  }
+  /* before the first row of the benches, where the priest or the teacher stands: [x, z, the way he looks] */
+  before(Q, G) {
+    const U = Q.uses.filter((u) => u[5] === "sit"); if (U.length < 3 || !G || !G.seen) return null; const a = U[0][2], R = U.filter((u) => Math.cos(u[2] - a) > .9), s = Math.sin(a), c = Math.cos(a), on = R.map((u) => u[0] * s + u[1] * c), side = R.map((u) => u[0] * c - u[1] * s), first = Math.max(...on), mid = (Math.min(...side) + Math.max(...side)) / 2;
+    for (let d = .34; d < 1; d += .04) for (const q of [0, .08, -.08, .16, -.16]) { const m = mid + q, x = (first + d) * s + m * c, z = (first + d) * c - m * s; if ([[0, 0], [.07, 0], [-.07, 0], [0, .07], [0, -.07]].every(([i, j]) => { const n = G.at(x + i, z + j); return n >= 0 && G.seen[n] && G.kind[n] === FLOOR; })) return [x, z, a + PI]; } return null;
+  }
+  /* a stretch of bare floor along a wall, as long as a man and out of the way: [x, z, the way his feet point] */
+  pallet(Q, G, L) {
+    for (const r of Q.rooms) if (!r.round) for (const s of [2, 3, 1, 0]) { const n = lenOf(r, s) / 2; for (let u = -n + .24; u <= n - .24; u += .06) { const at = (du, o) => spot(r, s, u + du, r.to[s] + o); let ok = true; for (let du = -.155; du <= .156 && ok; du += .031) for (const o of [.020, .055, .090, .125]) { const q = G.at(...at(du, o)); if (q < 0 || G.kind[q] !== FLOOR || G.shut[q]) { ok = false; break; } } if (!ok) continue; const [x, z] = at(0, .070); if (L.some((e) => e.lies && hyp((e.mx ?? e.x) - x, (e.mz ?? e.z) - z) < .19) || Q.doors.some((d) => hyp(d.x - x, d.z - z) < .30) || r.doors.some((d) => d.s === s && Math.abs(d.u - u) < d.w / 2 + .17) || [Q.up, Q.down].some((F) => { if (!F) return false; const [a, b] = lies(F, x, z); return Math.abs(a) < F.L / 2 + .25 && Math.abs(b) < .22; })) continue; const [fx, fz] = at(-.115, .070), a = Math.atan2(fx - x, fz - z); return [fx, fz, a]; } } return null;
+  }
+  /* room to stand in, near the others: [x, z, the way he looks] */
+  room(Q, G, L) {
+    const hub = L.find((e) => !e.lies), r0 = Q.rooms[0], cx = hub ? hub.x : (r0.x0 + r0.x1) / 2, cz = hub ? hub.z : (r0.z0 + r0.z1) / 2; let best = null, bd = 1e9; for (let q = 0; q < G.n; q += 3) { if (!G.seen[q] || G.kind[q] !== FLOOR) continue; const [x, z] = G.mid(q), d = Math.abs(hyp(x - cx, z - cz) - .24) + h1(q) * .10; if (d >= bd || L.some((e) => hyp(e.x - x, e.z - z) < .17) || Q.doors.some((e) => hyp(e.x - x, e.z - z) < .32) || [Q.up, Q.down].some((F) => { if (!F) return false; const [a, b] = lies(F, x, z); return Math.abs(a) < F.L / 2 + .2 && Math.abs(b) < .16; })) continue; let ok = true; for (const [a, b] of [[.07, 0], [-.07, 0], [0, .07], [0, -.07]]) { const n = G.at(x + a, z + b); if (n < 0 || !G.seen[n] || G.kind[n] !== FLOOR) { ok = false; break; } } if (ok) { bd = d; best = [x, z, Math.atan2(cx - x, cz - z) + (hub ? 0 : h1(q) * 6)]; } } return best;
+  }
+  /* what lies over them, and under those who have no bed */
+  bedding(f, Q, L) {
+    const v = this.v, W = v.W, o = W.on; if (!o) return; const B = new Mesh(0); for (const e of L) B.at(e.x, e.y, e.z, e.a, () => blanket(B, e.k, ["#7a4a3a", "#4d6070", "#6d6a45", "#8a7550", "#5a4a63"][e.p.id % 5], e.p.id, e.straw)); if (!B.idx.length) return; const b = new v.Batch(v.toGeometry(B), [[v.S.main, W.mat, 1]]); b.list.push(o.x, o.y, o.z, o.yaw, 0, .5, 0, o.k); b.commit(); this.beds.push({ f, b });
+  }
+  around(G, e, r = .070) { const o = new Set(); for (let x = -r; x <= r; x += CELL * .8) for (let z = -r; z <= r; z += CELL * .8) if (hyp(x, z) <= r) { const q = G.at(e.x + x, e.z + z); if (q >= 0) o.add(q); } return o; }
+  count(G, from, bar) { const S = new Uint8Array(G.n), L = from.filter((q) => q >= 0 && G.seen[q] && !(bar && bar.has(q))); for (const q of L) S[q] = 1; for (let i = 0; i < L.length; i++) for (const n of G.next(L[i])) if (n >= 0 && !S[n] && G.seen[n] && !(bar && bar.has(n)) && G.level(L[i], n)) { S[n] = 1; L.push(n); } return L.length; }
+  /* does somebody stand on square q of floor f */
+  bars(f, q) { for (const e of this.L) if (e.f === f && e.bar && e.bar.has(q)) return true; return false; }
+  clear() { for (const { b } of this.beds || []) { for (const m of b.meshes) if (m.parent) m.parent.remove(m); b.geo.dispose(); } this.beds = []; this.L = []; this.rest = []; this.W = null; for (const k of this.kits.values()) { if (k.mesh.parent) k.mesh.parent.remove(k.mesh); k.g.dispose(); } }
+  /* the model of somebody or of something he holds: null while it is being made */
+  fig(name) {
+    const F = Folk.figs; if (F.has(name)) return F.get(name); const c = this.v.crew, t = this.asked.get(name);
+    if (t) { if (t.got !== undefined) { this.asked.delete(name); if (t.got || !t.retry) F.set(name, t.got || null); else this.here(name); } else if (!(c && c.ok) || t.late()) { this.asked.delete(name); this.here(name); } return null; }
+    if (this.asked.size > 2) return null; if (c && c.ok && !c.slept) { const q = c.ask({ folk: name }); q.retry = true; this.asked.set(name, q); } else this.here(name); return null;
+  }
+  /* made on this thread, one at a time */ here(name) { if (this.busy) return; this.busy = true; figure(name).then((o) => Folk.figs.set(name, o), () => Folk.figs.set(name, null)).finally(() => { this.busy = false; }); }
+  dress() {
+    const { THREE, G, A } = wares, S = this.v.S, W = this.v.W, { vert, frag } = folkShader(A.MAN_VERT, G.LIGHT + A.MAN_FRAG); this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: G.COMMON + vert, fragmentShader: G.COMMON + frag, uniforms: { ...W.mat.uniforms, uHorse: { value: 0 } }, side: THREE.DoubleSide });
+    this.shade = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: G.COMMON + A.FOOT_VERT, fragmentShader: G.COMMON + A.FOOT_FRAG, uniforms: { ...S.U }, transparent: true, depthWrite: false }); const g = new THREE.InstancedBufferGeometry(); g.setAttribute("aQ", new THREE.BufferAttribute(new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), 2)); g.setIndex([0, 1, 2, 0, 2, 3]); this.kits.set("", this.kit(g, this.shade, 6)); this.ready = true;
+  }
+  kit(g, mat, order) { const { THREE } = wares, d = ["iA", "iB", "iC"].map((k) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(CUPS * 4), 4); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a); return a; }), mesh = new THREE.Mesh(g, mat); mesh.frustumCulled = false; mesh.matrixAutoUpdate = false; mesh.renderOrder = order; return { g, d, mesh, n: 0 }; }
+  put(name, a, b, c) {
+    let k = this.kits.get(name); if (!k) { const o = this.fig(name); if (!o) return false; const { THREE } = wares, g = new THREE.InstancedBufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(o.p, 3)); g.setAttribute("nrm", new THREE.BufferAttribute(o.n, 4, true)); g.setAttribute("col", new THREE.BufferAttribute(o.c, 4, true)); g.setAttribute("mtl", new THREE.BufferAttribute(o.m, 4, false)); g.setIndex(new THREE.BufferAttribute(o.i, 1)); this.kits.set(name, k = this.kit(g, this.mat, 2)); }
+    if (k.n >= CUPS) return true; const q = k.n++ * 4; k.d[0].array.set(a, q); k.d[1].array.set(b, q); k.d[2].array.set(c, q); return true;
+  }
+  /* here: where Lord Joseph stands, in the house's own measure, and on which floor */
+  frame(dt, x, z, f, inside) {
+    this.t += dt; const o = this.v.W.on; if (!o || !this.L.length || !wares || !wares.A) return; if (!this.ready) this.dress(); const S = this.v.S, { t } = this, k = o.k, V = this.R && this.R.people; for (const q of this.kits.values()) q.n = 0; if (inside && S.hits) S.hits.length = 0;
+    for (const { f, b } of this.beds) for (const m of b.meshes) m.visible = o.in ? Math.abs(f - o.f) < 2 : f === 0;
+    for (const e of this.L) {
+      if (o.in ? Math.abs(e.f - o.f) > 1 : e.f > 0) continue; const same = inside && e.f === f, dx = x - e.x, dz = z - e.z, d = same ? hyp(dx, dz) * k : 9; let act = e.act, ph = t * (act === 3 ? 3.4 : act === 5 ? 1.5 : .9) + e.p.id, want = 0, head = 0, y = e.y;
+      const turn = (a) => { let q = (Math.atan2(dx, dz) - a) % (2 * PI); if (q > PI) q -= 2 * PI; if (q < -PI) q += 2 * PI; return q; };
+      if (e.lies) { act = 40; }
+      else if (e.sits) { act = 45; const m = t * .10 + e.sd * 7, n = Math.floor(m), r = h1(n * 7.3 + e.p.id); ph = e.what === "write" || STUDY.has(this.b.type) ? 1 : this.b.type === "chapel" || this.b.type === "minster" ? .7 : 0;
+        if (!ph && (e.what === "eat" || e.what === "sit")) { if (e.mate) { let q = (Math.atan2(e.mate.x - e.x, e.mate.z - e.z) - e.a) % (2 * PI); if (q > PI) q -= 2 * PI; if (q < -PI) q += 2 * PI; head = clamp(q, -.95, .95) * (r < .75 ? 1 : 0); } if (e.gear && r < .45) { act = 41; ph = clamp(frac(m) * 3.2 - .4, 0, 1); head *= ph > 0 && ph < 1 ? .2 : 1; } else if (e.mate && r > .62) { act = 42; ph = t * 2.6 + e.sd * 9; } }
+        if (d < SEEN * .8) head = clamp(turn(e.a), -1.2, 1.2); }
+      else { /* whoever stands turns to him, bows once, and goes back to his work when he walks on */ if (d < GREET) e.near = Math.min(1, e.near + dt * 2.5); else if (d > AGAIN) e.near = Math.max(0, e.near - dt * 1.2); if (d > 2.5) { if ((e.away += dt) > 25) e.met = false; } else e.away = 0; if (e.near > .5) { want = turn(e.a); act = 44; ph = t; if (!e.met && Math.abs(want - e.turn) < .35) { e.met = true; e.bow = 1; } } else if (act === 0) act = 44; else if (act === 46) ph = t * 1.7 + e.sd * 9; if (e.bow > 0) { act = 43; ph = 1 - e.bow; e.bow = Math.max(0, e.bow - dt / 1.9); } }
+      { let q = (want - e.turn) % (2 * PI); if (q > PI) q -= 2 * PI; if (q < -PI) q += 2 * PI; e.turn += clamp(q, -dt * 4.2, dt * 4.2); e.head += clamp(head - e.head, -dt * 2.6, dt * 2.6); }
+      const [X, Z] = this.v.W.world(e.x, e.z), Y = o.y + y * k, yaw = o.yaw + e.a + e.turn, size = MAN * e.k * (.94 + .1 * e.sd), A = [X, Y, Z, yaw], B = [act >= 40 ? act + clamp(e.head / 2.6, -.49, .49) : act, ph, e.sd, size], C = [...this.cloth(e), 0]; /* nobody sleeps in a hat: they lie there as they sit in the tub (bathers.js) */ if (!this.put(e.lies && Folk.figs.get("tub" + e.who) !== null ? "tub" + e.who : e.who, A, B, C)) continue; if (e.gear) for (const g of e.gear) this.put(g, A, B, C); if (!e.lies) this.put("", [X, o.y + this.v.e.fl[e.f].Q.y * k - .004, Z, .10 * e.k], [0, 0, 0, 0], [0, 0, 0, 0]);
+      /* he may speak to them (stroll.js, who()): of those in the street he hears nothing in here */ if (same && S.hits && !e.lies && d < 1.1) S.hits.push([e.p, X, o.y + this.v.e.fl[e.f].Q.y * k, Z, e.k]);
+    }
+    for (const q of this.kits.values()) { const on = q.n > 0; if (on && !q.mesh.parent) S.main.add(q.mesh); q.mesh.visible = on; if (on) { q.g.instanceCount = q.n; for (const a of q.d) { a.clearUpdateRanges(); a.addUpdateRange(0, q.n * 4); a.needsUpdate = true; } } } void V;
+  }
+  /* the color of his clothes, as in the street */ cloth(e) { if (!e.c) { try { e.c = wares.C.Crowd.prototype.clothOf.call({ realm: this.R }, e.p, e.look); } catch (_) { e.c = [.12, .09, .05]; } } return e.c; }
+}
+
 /* ---------- going in ---------- */
 /* how near a house is when its doors and windows are opened for him; how near he is to a door that opens before him, and how far when it shuts behind him; how long that takes, in seconds */
 export const NEAR = 2.4, OPENS = .60, SHUTS = .95, SWING = .55;
@@ -746,7 +884,7 @@ export function* raising(raw, n, foot) {
 }
 /* a house as plain numbers, to be handed from one thread to another without copying; and what it was again */
 const flat = (B, T) => { const o = { p: new Float32Array(B.p), n: new Int8Array(B.n), u: new Float32Array(B.u), c: new Uint8Array(B.c), m: new Uint8Array(B.m), idx: new Uint32Array(B.idx) }; for (const k in o) T.push(o[k].buffer); if (B.lamps) o.lamps = B.lamps; return o; };
-const floorOf = (Q, T) => ({ f: Q.f, y: Q.y, H: Q.H, up: Q.up, down: Q.down, rooms: Q.rooms, doors: Q.doors, windows: Q.windows.map((q) => ({ ...q })), mesh: flat(Q.mesh, T), loft: flat(Q.loft, T), lid: flat(Q.lid, T) });
+const floorOf = (Q, T) => ({ uses: Q.uses, f: Q.f, y: Q.y, H: Q.H, up: Q.up, down: Q.down, rooms: Q.rooms, doors: Q.doors, windows: Q.windows.map((q) => ({ ...q })), mesh: flat(Q.mesh, T), loft: flat(Q.loft, T), lid: flat(Q.lid, T) });
 export function pack({ Q, H, G, low, n: n_ }) {
   const T = [], { x0, z0, w, d, n, kind, shut, high, seen, tall, foot, outs, cleared } = G; for (const a of [kind, shut, high, seen, tall]) T.push(a.buffer);
   return [{ n: n_, low: low ? flat(low, T) : null, Q: floorOf(Q, T), H: H && { key: H.key, low: flat(H.low, T), top: flat(H.top, T), leaves: H.leaves.map((l) => ({ ...l, mesh: flat(l.mesh, T) })) }, G: { x0, z0, w, d, n, kind, shut, high, seen, tall, foot, outs, cleared } }, T];
@@ -755,15 +893,15 @@ export function unpack(d) { const as = (K, o) => Object.assign(Object.create(K.p
 /* The drawing of a large house takes a tenth of a second, and he would stand still for as long. So another thread does it (this same file, see its end), as maker.js has the models of the town made. It is hired when he goes for a walk and sent home when it has had nothing to do for a while */
 export class Far {
   static one = null; static hire() { if (typeof Worker === "undefined" || typeof document === "undefined") return null; if (!Far.one || !Far.one.ok) { try { Far.one = new Far(new Worker(new URL("./indoors.js", import.meta.url), { type: "module" })); } catch (_) { return null; } } return Far.one; }
-  constructor(w) { this.w = w; this.ok = true; this.n = 0; this.asked = new Map(); this.answers = 0; w.onmessage = (e) => { const { n, d, bad } = e.data, t = this.asked.get(n); this.answers++; this.asked.delete(n); if (t) t.got = bad ? null : d ? unpack(d) : null; if (t && bad) this.stop(); this.rest(); }; w.onerror = () => this.stop(); w.postMessage({ n: 0 }); this.rest(); }
-  ask(q) { const n = ++this.n, t0 = Date.now(), t = { n, got: undefined, late: () => Date.now() - t0 > 6000 }; this.asked.set(n, t); this.w.postMessage({ n, key: q.key, type: q.type, seed: q.seed, foot: q.foot, floor: q.floor || 0 }); this.rest(); return t; }
+  constructor(w) { this.w = w; this.ok = true; this.n = 0; this.asked = new Map(); this.answers = 0; w.onmessage = (e) => { const { n, d, bad } = e.data, t = this.asked.get(n); this.answers++; this.asked.delete(n); if (t) t.got = bad ? null : d ? (d.fig || unpack(d)) : null; if (t && bad) this.stop(); this.rest(); }; w.onerror = () => this.stop(); w.postMessage({ n: 0 }); this.rest(); }
+  ask(q) { const n = ++this.n, t0 = Date.now(), t = { n, got: undefined, late: () => Date.now() - t0 > 6000 }; this.asked.set(n, t); this.w.postMessage({ n, folk: q.folk, key: q.key, type: q.type, seed: q.seed, foot: q.foot, floor: q.floor || 0 }); this.rest(); return t; }
   forget(t) { if (this.asked.delete(t.n) && this.ok) this.w.postMessage({ drop: t.n }); }
   rest() { clearTimeout(this.nap); this.nap = setTimeout(() => { if (!this.asked.size) { this.slept = true; this.stop(); } }, 120000); }
   /* whoever still waits makes it himself */ stop() { this.ok = false; clearTimeout(this.nap); for (const t of this.asked.values()) t.late = () => true; this.asked.clear(); try { this.w.terminate(); } catch (_) { /* it is gone already */ } if (Far.one === this) Far.one = null; }
 }
 
 export class Visit {
-  constructor(o) { Object.assign(this, o); this.W = new Within(o.S, o.Batch, o.toGeometry); this.kept = new Map(); this.b = null; this.job = null; this.none = new Set(); this.doors = []; this.asks = new Map(); this.crew = o.crew === undefined ? Far.hire() : o.crew; }
+  constructor(o) { Object.assign(this, o); this.W = new Within(o.S, o.Batch, o.toGeometry); this.kept = new Map(); this.b = null; this.job = null; this.none = new Set(); this.doors = []; this.asks = new Map(); this.crew = o.crew === undefined ? Far.hire() : o.crew; this.folk = new Folk(this); }
   name(b) { return b.id + ":" + b.type + ":" + (b.level || 1) + ":" + (b.rotation || 0); }
   /* a house is made in small steps, one a frame, so that he never stands still while it is done */
   *make(b) {
@@ -793,17 +931,18 @@ export class Visit {
     else if (this.job) { let r; try { r = this.job.next(); } catch (_) { r = { done: true, value: null }; } if (r.done) { this.job = null; if (r.value) { this.kept.set(id, r.value); if (this.kept.size > 5) this.kept.delete(this.kept.keys().next().value); this.show(r.value); } else { if (r.value === undefined) this.later = { id, t: .3 }; else this.none.add(id); this.leave(); } } }
     if (!W.on) return; const e = this.e, [x, z] = W.local(X, Z), [ex, ez] = W.local(...eye); this.climb(x, z); this.inside = this.f > 0 || e.G.indoors(x, z); /* his eye is where he is, also when it touches a wall */ W.turn(this.f > 0 || e.G.indoors(ex, ez) || this.inside && hyp(ex - x, ez - z) < .16); this.build();
     e.Q.doors.forEach((d, i) => { const q = this.doors[i], n = this.f ? 9 : hyp(d.x + d.nx * d.deep - x, d.z + d.nz * d.deep - z) * W.on.k; if (n < OPENS) q.to = 1; else if (n > SHUTS) q.to = 0; if (q.a !== q.to) { const was = q.a; q.a = q.to ? Math.min(1, q.a + dt / SWING) : Math.max(0, q.a - dt / SWING); W.swing(i, ease(q.a)); if (this.heard && (was === 0 || q.a === 0)) this.heard(q.to ? "open" : "shut", d); } });
-    W.light(eye[0], eye[1], night);
+    W.light(eye[0], eye[1], night); this.folk?.frame(dt, x, z, this.f, this.inside);
   }
   /* near the top of the stairs he belongs to the floor above: of the steps under its boards that floor knows nothing */
   climb(x, z) { const s = this.G.flight(x, z); if (!s) return; const { fl } = this.e, { up, down } = this.Q; if (s.F === up && s.t > .82 && fl[this.f + 1]) this.f++; else if (s.F === down && s.t < .74 && this.f) this.f--; else return; this.W.stands(this.f); }
   /* the next floor is made while he is in the house, and so is there before he has found the stairs */
-  build() { const e = this.e, n = this.f + 1; if (this.more) { let r; try { r = this.more.next(); } catch (_) { r = { done: true, value: null }; } if (!r.done) return; const at = this.moreAt; this.more = null; if (r.value) { e.fl[at] = { Q: r.value.Q, G: r.value.G }; e.low = r.value.low; this.W.raise(at, r.value.Q, r.value.low); } else (e.none ||= new Set()).add(at); return; } if (this.inside && this.Q.up && !e.fl[n] && !(e.none && e.none.has(n))) { this.moreAt = n; this.more = this.higher(e, n); } }
-  show(e) { this.e = e; this.f = 0; this.more = null; e.fl ||= [{ Q: e.Q, G: e.G }]; this.W.enter(e.Q, e.H, e.at); /* he has been here before: its upper floors are there already */ e.fl.forEach((q, i) => { if (i) this.W.raise(i, q.Q, i === e.fl.length - 1 ? e.low : null); }); this.doors = e.Q.doors.map(() => ({ a: 0, to: 0 })); }
-  leave() { this.W.leave(); this.e = null; this.b = null; this.id = null; this.inside = false; this.job = null; this.more = null; this.f = 0; }
+  build() { const e = this.e, n = this.f + 1; if (this.more) { let r; try { r = this.more.next(); } catch (_) { r = { done: true, value: null }; } if (!r.done) return; const at = this.moreAt; this.more = null; if (r.value) { e.fl[at] = { Q: r.value.Q, G: r.value.G }; e.low = r.value.low; this.W.raise(at, r.value.Q, r.value.low); this.people(at); } else (e.none ||= new Set()).add(at); return; } if (this.inside && this.Q.up && !e.fl[n] && !(e.none && e.none.has(n))) { this.moreAt = n; this.more = this.higher(e, n); } }
+  show(e) { this.e = e; this.f = 0; this.more = null; e.fl ||= [{ Q: e.Q, G: e.G }]; this.W.enter(e.Q, e.H, e.at); /* he has been here before: its upper floors are there already */ e.fl.forEach((q, i) => { if (i) this.W.raise(i, q.Q, i === e.fl.length - 1 ? e.low : null); }); this.doors = e.Q.doors.map(() => ({ a: 0, to: 0 })); this.folk?.open(this.b); e.fl.forEach((_, i) => this.people(i)); }
+  people(i) { const { Q, G } = this.e.fl[i]; this.folk?.floor(i, Q, G, !Q.up); }
+  leave() { this.folk?.clear(); this.W.leave(); this.e = null; this.b = null; this.id = null; this.inside = false; this.job = null; this.more = null; this.f = 0; }
   /* one step from X, Z the way dx, dz points: the way he can go, which is aside where something stands before him; null when there is none */
   step(X, Z, dx, dz) {
-    if (!this.W.on) return undefined; const G = this.G, W = this.W, q0 = G.at(...W.local(X, Z)), up = this.Q.up, dark = up && !this.e.fl[this.f + 1], may = (a, b) => { const [u, v] = W.local(a, b), q = G.at(u, v); if (q < 0) return this.f ? false : null; if (!G.seen[q] || q0 >= 0 && !G.level(q0, q, .10)) return false; if (dark && G.kind[q] === STEP) { const s = G.flight(u, v); if (s && s.t > .5) return false; } return true; };
+    if (!this.W.on) return undefined; const G = this.G, W = this.W, q0 = G.at(...W.local(X, Z)), up = this.Q.up, dark = up && !this.e.fl[this.f + 1], may = (a, b) => { const [u, v] = W.local(a, b), q = G.at(u, v); if (q < 0) return this.f ? false : null; if (!G.seen[q] || q0 >= 0 && !G.level(q0, q, .10)) return false; /* not through the people either, unless he stands among them already */ if (q !== q0 && this.folk?.bars(this.f, q) && !this.folk.bars(this.f, q0)) return false; if (dark && G.kind[q] === STEP) { const s = G.flight(u, v); if (s && s.t > .5) return false; } return true; };
     /* on stairs, and before them, he is led to the middle: they are hardly wider than he is */ for (const F of [up, this.Q.down]) if (F) { const [x, z] = W.local(X, Z), [u, v] = lies(F, x, z); if (Math.abs(u) > F.L / 2 + .16 || Math.abs(v) > WIDE * .6 || F === this.Q.down && u < F.hole || /* beside them he goes his own way */ Math.abs(u) < F.L / 2 && Math.abs(v) > WIDE / 2) continue; const [ax, az] = place({ ...F, x: 0, z: 0 }, 1, 0), [ex, ez] = W.world(x + ax, z + az), c = (ex - X) / W.on.k, s = (ez - Z) / W.on.k, l = hyp(dx, dz) || 1, on = (dx * c + dz * s) / l; if (Math.abs(on) < .5 || Math.abs(u) > F.L / 2 && on * u > 0) continue; const [bx, bz] = place({ ...F, x: 0, z: 0 }, 0, 1), [gx, gz] = W.world(x + bx, z + bz), px = (gx - X) / W.on.k, pz = (gz - Z) / W.on.k, to = clamp(-v * 14, -.9, .9); dx = (c * on + px * to * Math.abs(on)) * l; dz = (s * on + pz * to * Math.abs(on)) * l; break; }
     const n = hyp(dx, dz) || 1, r = CELL * 1.3 * W.on.k, here = may(X, Z), ahead = may(X + dx / n * r, Z + dz / n * r); if (here === null && ahead === null) return undefined;
     /* he is where nobody can stand, because the house was made round him: any way out will do */ if (here === false) { const m = G.near(...W.local(X, Z)); if (!m) return undefined; const [a, b] = W.world(...m), l = hyp(a - X, b - Z) || 1; return [(a - X) / l, (b - Z) / l]; }
@@ -829,6 +968,6 @@ export class Visit {
 /* this file as the other thread's own (Far): asked for a house, it makes one and hands it over */
 if (typeof document === "undefined" && typeof self !== "undefined" && typeof self.postMessage === "function") {
   const draw = import("./draw.js"), line = [], left = new Map(); let busy = false; const breath = () => new Promise((go) => setTimeout(go, 0));
-  const work = async () => { if (busy) return; busy = true; const { model } = await draw; for (await breath(); line.length; await breath()) { const q = line.shift(), { n } = q; try { const name = q.key + "|" + q.seed, all = (g) => { let r = g.next(); while (!r.done) r = g.next(); return r.value; }; let r = { value: null }; if (!q.floor || !left.has(name)) { r.value = all(making(q, model)); if (r.value) { left.delete(name); left.set(name, r.value.raw); if (left.size > 2) left.delete(left.keys().next().value); } } if (q.floor) r.value = left.has(name) ? all(raising(left.get(name), q.floor, q.foot)) : null; if (r.value) { const [d, T] = pack(r.value); self.postMessage({ n, d }, T); } else self.postMessage({ n, d: null }); } catch (err) { self.postMessage({ n, bad: String(err && err.message || err) }); } } busy = false; };
+  const work = async () => { if (busy) return; busy = true; const { model } = await draw; for (await breath(); line.length; await breath()) { const q = line.shift(), { n } = q; if (q.folk) { try { const fig = await figure(q.folk), T = fig ? [...new Set([fig.p, fig.n, fig.c, fig.m, fig.i].map((a) => a.buffer))] : []; self.postMessage({ n, d: fig && { fig } }, T); } catch (_) { self.postMessage({ n, d: null }); } continue; } try { const name = q.key + "|" + q.seed, all = (g) => { let r = g.next(); while (!r.done) r = g.next(); return r.value; }; let r = { value: null }; if (!q.floor || !left.has(name)) { r.value = all(making(q, model)); if (r.value) { left.delete(name); left.set(name, r.value.raw); if (left.size > 2) left.delete(left.keys().next().value); } } if (q.floor) r.value = left.has(name) ? all(raising(left.get(name), q.floor, q.foot)) : null; if (r.value) { const [d, T] = pack(r.value); self.postMessage({ n, d }, T); } else self.postMessage({ n, d: null }); } catch (err) { self.postMessage({ n, bad: String(err && err.message || err) }); } } busy = false; };
   self.onmessage = ({ data: q }) => { if (q.drop) { const i = line.findIndex((e) => e.n === q.drop); if (i >= 0) line.splice(i, 1); } else if (q.n) { line.push(q); work(); } };
 }

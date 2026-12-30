@@ -8,7 +8,8 @@ import { TYPES, footFor } from "../../pillars/mythos/fort/js/pieces.js";
 import { SIZED } from "../../pillars/mythos/fort/js/plan.js";
 import { insideOf, HEAD } from "../../pillars/mythos/fort/js/inside.js";
 import { OBJ_FRAG, LIGHT } from "../../pillars/mythos/fort/js/glsl.js";
-import { indoors, survey, hear, Floor, Cover, strips, rest, along, spot, sideOf, inShader, OUT, Ground, CELL, turned, Shell, pierce, Visit, OPENS, making, pack, unpack, Far } from "../../pillars/mythos/fort/js/indoors.js";
+import { MAN_VERT, MAN_FRAG } from "../../pillars/mythos/fort/js/army-gl.js";
+import { indoors, survey, hear, Floor, Cover, strips, rest, along, spot, sideOf, inShader, OUT, Ground, CELL, turned, Shell, pierce, Visit, OPENS, making, pack, unpack, Far, Folk, folkShader, present, placed, figure } from "../../pillars/mythos/fort/js/indoors.js";
 
 const keyOf = (t, l) => (SIZED.has(t) ? `home_${SIZED.get(t)}_0_0.0_${t}:${l}` : (footFor(t, 0) ? "big_" : "") + t + ":" + l);
 /* every floor of every building at three levels; what inside.js itself can't draw is that file's own matter (mythos-fort-look-inside) */
@@ -206,6 +207,27 @@ test("he goes up to the top of the house, step by step, and down and out again",
     to((q) => v.G.kind[q] === 3 && v.G.edge(q)); assert.equal(v.inside, false, `${key}: out`); v.frame(.05, 2540, 2500, [2540, 2500], 0, [b]); assert.equal(S.main.L.size + S.shade.L.size, 0, `${key}: nothing of it is left in the scene`);
   }
 });
+
+/* thirty people of a town: every fifth is a child, the first few work in the house or live there */
+const townOf = (b, { live = 0, work = 0, hour = 11 } = {}) => { const L = Array.from({ length: 30 }, (_, i) => ({ id: i + 1, s: i & 1, n: i, f: i % 7, h: i < live ? b.id : null, w: i < work ? b.id : i % 3 ? "elsewhere" : null, m: i === 29 ? 7 : 0, age: i % 5 === 4 ? 8 : 20 + i })), V = { L, age: (p) => p.age, home: (id) => L.filter((p) => p.h === id), staff: (id) => L.filter((p) => p.w === id), look: (p) => ({ who: p.age < 14 ? "girl1" : p.s ? "woman1" : "man1", k: p.age < 14 ? .75 : 1, coat: p.id }) }; return { people: V, hour }; };
+test("who is in a house goes by the hour, and nobody is in two places", () => {
+  const b = { id: "x", type: "cottage" }, ids = (r) => r.L.map((p) => p.id), at = (hour, o, out) => present(townOf({ ...b, ...o }, { live: 5, work: 0, hour, ...o }), { ...b, ...o }, out);
+  assert.deepEqual(ids(at(23)), [1, 2, 3, 4, 5], "at night the whole family"); assert.ok(at(23).sleep); assert.ok(!ids(at(10)).includes(2), "by day who works is at work"); assert.ok(!ids(at(23, {}, new Set([3]))).includes(3), "who is seen in the street isn't in here");
+  assert.deepEqual(ids(at(11, { type: "bakery", live: 0, work: 2 })), [1, 2]); assert.equal(at(23, { type: "bakery", live: 0, work: 0 }).L.length, 0); for (const h of [1, 7, 12.5, 15, 20]) assert.ok(!at(h, { type: "tavern", live: 0, work: 2 }).L.some((p) => p.m > 0), "no soldier in arms sits in the tavern"); assert.ok(ids(at(12.5, { type: "keep", live: 0, work: 3 })).length > 6, "his household eats in his hall"); assert.equal(present({}, b), null);
+});
+test("the street's shader for people fits under a roof", () => {
+  const { vert, frag, found, all } = folkShader(MAN_VERT, LIGHT + MAN_FRAG); assert.equal(found, all, "a place in army-gl.js or glsl.js that indoors.js changes for its own copy has been reworded"); for (const a of [40, 41, 42, 43, 44, 45, 46]) assert.ok(vert.includes("a==" + a), String(a)); assert.ok(frag.includes("return litIn(")); const body = frag.slice(frag.lastIndexOf("void main(){")); assert.ok(!/uSky|uSunCol/.test(body), "no sky shines on them in here");
+});
+test("everybody has a place of his own, on the floor or on what he sits on, and nobody shuts the way", () => {
+  let sit = 0, lie = 0, stand = 0, straw = 0; for (const [t, l, o] of [["cottage", 3, { live: 6 }], ["house", 4, { live: 7 }], ["manor", 3, { live: 9 }], ["tavern", 3, { work: 3 }], ["inn", 3, { work: 3 }], ["school", 3, { work: 1 }], ["chapel", 3, { work: 1 }], ["library", 3, { work: 2 }], ["cooper", 3, { work: 3 }], ["bakery", 3, { work: 2 }], ["goldsmith", 3, { work: 4 }], ["keep", 3, { work: 5 }]]) for (const hour of [11, 19, 23.5]) {
+    const key = keyOf(t, l), ft = footFor(t, 0), foot = ft ? [ft[2], ft[3]] : [1, 1], S = scene(), b = { id: key, type: t, level: l, x: 2500, y: 2500 }; S.sites = { R: townOf(b, { ...o, hour }) }; const v = new Visit({ S, Batch: Pile, toGeometry: () => ({ dispose() {} }), model, pieces: () => [[key, 2500, 1, 2500, 0, 1]], foot: () => foot }), Z = 2500 + Math.max(...foot) / 2 + .8;
+    for (let k = 0; k < 60 && !v.W.on; k++) v.frame(.05, 2500, Z, [2500, Z], 0, [b]); assert.ok(v.W.on, key); const { Q, G } = v.e.fl[0], L = v.folk.L, say = `${key} at ${hour}`; assert.ok(L.length <= 30); const from = G.outs.map((e) => e.q), bar = new Set(L.flatMap((e) => [...(e.bar || [])]));
+    assert.equal(new Set(L.map((e) => e.p.id)).size, L.length, `${say}: somebody is there twice`); for (const e of L) { assert.ok(Q.rooms.some((r) => e.x > r.x0 && e.x < r.x1 && e.z > r.z0 && e.z < r.z1), `${say}: ${e.what} outside the rooms`); for (const q of L) if (q !== e) assert.ok(Math.hypot(q.x - e.x, q.z - e.z) > .06, `${say}: two in one place`); if (e.sits) { sit++; assert.ok(e.y >= Q.y - .012 && e.y < Q.y + .05); } else if (e.lies) { lie++; if (e.straw) straw++; assert.equal(hour, 23.5); } else { stand++; const q = G.at(e.x, e.z); assert.ok(q >= 0 && G.kind[q] === 2 && !Q.cover.at(e.x, e.z), `${say}: ${e.what} stands in something`); } }
+    const free = v.folk.count(G, from, null), left = v.folk.count(G, from, bar); assert.ok(left >= (free - bar.size) * .9, `${say}: of ${free} squares he reaches ${left}`); v.leave(); assert.equal(v.folk.L.length, 0); assert.equal(S.main.L.size + S.shade.L.size, 0, `${say}: something is left in the scene`);
+  }
+  assert.ok(sit > 60 && lie > 5 && straw > 2 && stand > 15, [sit, lie, straw, stand].join());
+});
+test("a figure is a townsman the game has already, and one it hasn't is nobody", async () => { const o = await figure("man1"); assert.ok(o.p.length > 900 && o.i.length > 900 && o.n.length === o.c.length); assert.equal(await figure("nobody"), null); });
 
 test("small sums", () => {
   assert.deepEqual(rest({ x0: 0, x1: 1, z0: 0, z1: 1 }, []), [[0, 1, 0, 1]]); assert.equal(rest({ x0: 0, x1: 1, z0: 0, z1: 1 }, [{ x0: -1, x1: 2, z0: -1, z1: 2 }]).length, 0);
