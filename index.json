@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort-town-news-20261230-0810",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52709154337",
+   "before": {
+    "ref": "main",
+    "commit": "6021ec03eac0dced195071f9de4c58dbd50a5ddc"
+   },
+   "after": {
+    "ref": "astra/fort-town-news",
+    "commit": "ea6c39e39b2cee87e08e4b4951e84ccd82fcdfef"
+   },
+   "taken": "2026-12-30T08:15:39Z"
+  },
+  {
    "label": "astra-fort-cart-recovery-20261230-0212",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52660778188",
