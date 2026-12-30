@@ -5,7 +5,9 @@
    What a stage takes, how far it is and what has come stand in realm.works like any other job (won: 1), so that the site, the builders and the carriers are seen the way they always are. The difference: need is the whole stage,
    ord is what has left the stores for it so far, got what has been set down there.
    No drawing here: beacon.js is the building, lantern.js the light. */
-import { sum, CALL, USE, WOOD } from "./goods.js";
+import { sum, CALL, USE, WOOD } from "./goods.js"; import { handCap } from "./haul.js";
+/* what a man on foot may bring: small things by the load, of anything else no more than the last few pieces, as everywhere (haul.js, HAND_CAP). Squared blocks are stone too: they come on a cart */
+const onFoot = (g, left) => { const c = handCap(g); return c >= MAN && g !== "ashlar" || c > 0 && left <= c; };
 export const LAST = 10, wonder = (type) => type === "beacon", /* how high a piece can go */ topOf = (type) => (wonder(type) ? LAST : 5);
 export const MAN = 20, CART = 160, /* what a man and a cart take (haul.js) */ HEAP = 1920, /* what may lie beside the site: twelve cartloads */ LEAN = 320, /* and what lies there when he comes back from somewhere: two, so that the carts roll while he is looking */ GANG = 4, /* so many find room on the scaffold */ ONFOOT = 2, CARTS = 2; /* no more than this are on the way to it at once, so that the streets stay clear and a cart is there for whoever else needs one */
 /* the ten stages. name: on the card. now: what they are doing. did: what the town's book says when it stands. talk: what people say meanwhile. goods: what goes into it */
@@ -69,12 +71,12 @@ export class Wonder {
   /* how much more of a good the workshops should make than they would for the town alone (trades.js) */
   asks(g) { const w = this.w; if (!w || w.held || !w.need[g]) return 0; return Math.min(MORE, Math.max(0, w.need[g] - (w.ord[g] || 0))); }
   /* the next load: of all that is still wanted and can be spared, whatever the masons are most behind with */
-  next(w, min = MAN) { let best = "", low = 9; for (const g of USE) { const n = w.need[g]; if (!n) continue; const o = w.ord[g] || 0, left = n - o; if (left < .5 || o / n >= low || this.spare(g) < Math.min(left, min)) continue; best = g; low = o / n; } return best; }
+  next(w, min = MAN, foot = false) { let best = "", low = 9; for (const g of USE) { const n = w.need[g]; if (!n) continue; const o = w.ord[g] || 0, left = n - o; if (foot && !onFoot(g, left)) continue; if (left < .5 || o / n >= low || this.spare(g) < Math.min(left, min)) continue; best = g; low = o / n; } return best; }
   take(w, g, n) { const R = this.R, go = () => { if (!R.free) R.res[g] -= n; }; R.books ? R.books.as("beacon", go) : go(); w.ord[g] = (w.ord[g] || 0) + n; this.loads += n / CART; this.dry = 0; }
   /* ---- somebody has nothing to do ---- (haul.js, pick) */
   pick(h) {
     const R = this.R, H = R.haul, w = this.w, b = this.b; if (!w || w.held || !H) return false; if (H.hands.filter((q) => q.w === b.id && !q.of && !!q.cart === !!h.cart).length >= (h.cart ? CARTS : ONFOOT)) return false; const room = HEAP - sum(H.lies(w)) - sum(H.coming(b.id)), cap = Math.min(h.cart ? CART : MAN, room); if (cap < MAN) return false;
-    const had = H.left(b.id, w); let g = USE.find((k) => had[k] > .01), n = 0; if (g) n = Math.min(cap, had[g]); else { g = this.next(w); if (!g) return false; n = Math.min(cap, w.need[g] - (w.ord[g] || 0), this.spare(g)); if (n < w.need[g] - (w.ord[g] || 0)) n = Math.floor(n / 10) * 10; if (n < .5 || h.cart && n < MAN * 2 && this.spare(g) < CART && this.next(w, CART)) return false; this.take(w, g, n); }
+    const had = H.left(b.id, w); let g = USE.find((k) => had[k] > .01 && (h.cart || onFoot(k, had[k]))), n = 0; if (g) n = Math.min(cap, had[g], h.cart ? CART : handCap(g)); else { g = this.next(w, MAN, !h.cart); if (!g) return false; n = Math.min(cap, w.need[g] - (w.ord[g] || 0), this.spare(g)); if (n < w.need[g] - (w.ord[g] || 0)) n = Math.floor(n / 10) * 10; if (n < .5 || h.cart && n < MAN * 2 && this.spare(g) < CART && this.next(w, CART)) return false; this.take(w, g, n); }
     const y = H.yard(b.id, w, b), from = H.depot(g, y[0], y[1]); h.w = b.id; h.load = { [g]: n }; h.from = from; if (hyp(h.x - from[0], h.y - from[1]) < .35) { h.st = "load"; h.t = h.cart ? 2.4 : 1.1; } else H.go(h, "go", from[0], from[1]); return true;
   }
 

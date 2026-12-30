@@ -1,6 +1,6 @@
 /* FD-35: the Beacon's ten stages as models. What must hold: the numbers of triangles, its own ground, nothing bare, nothing loose, nothing doubled, no face lit from behind, each stage holding the whole one before, and the fire where BEACON_AT says. */
 import test from "node:test"; import assert from "node:assert/strict";
-import { Mesh, MAT } from "../../pillars/mythos/fort/js/build.js"; import { BEACON, BEACON_AT, MIRRORS } from "../../pillars/mythos/fort/js/beacon.js";
+/* the list of models first, as the game loads them: it and the building files know each other */ import "../../pillars/mythos/fort/js/models.js"; import { Mesh, MAT } from "../../pillars/mythos/fort/js/build.js"; import { BEACON, BEACON_AT, MIRRORS } from "../../pillars/mythos/fort/js/beacon.js";
 const STAGES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], made = new Map(), at = (l, d = 0) => { const k = l + "/" + d; if (!made.has(k)) { const B = new Mesh(d); BEACON(B, l); made.set(k, B); } return made.get(k); };
 const P = (B, i) => [B.p[i * 3], B.p[i * 3 + 1], B.p[i * 3 + 2]], tris = (B) => B.idx.length / 3, high = (B) => { let h = 0; for (let i = 1; i < B.p.length; i += 3) h = Math.max(h, B.p[i]); return h; };
 /* how high the stone alone stands, without cranes, scaffolds and men of bronze */
