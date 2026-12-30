@@ -424,3 +424,14 @@ Also integrated with this correction: Duet's look-inside freeze fix
 `inside.js` froze Look inside on the bowyer and Red Lantern at every
 level; regression test covers every building with rooms, every floor,
 every level. Stamp fort168. [implemented — NOT owner-accepted]
+
+## Status · Claude · 2026-12-30 (candidates, not integrated)
+- Slow frames on the phone (100 ms whole town, 216 close, 83 Woods, 233 Home):
+  main cause found and fixed in #315. Deliveries to homes made the whole town
+  be recounted, up to 375 times a second. Heavy scenery frames are spread in
+  [Fort 170](claude-smooth-frames.md). Home and Claude close still have some
+  33 ms frames in the test browser. [candidate — new phone speed test owed,
+  NOT owner-accepted]
+- Random black flashes, most at the beginning: cause found and fixed in
+  [Fort 170](claude-smooth-frames.md). The canvas was wiped after the frame was
+  drawn at every change of detail. [candidate — NOT owner-accepted]
