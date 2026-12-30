@@ -16,6 +16,32 @@ Implementation alone is NOT owner acceptance.
   [Implemented and locally verified in the Fort 165 candidate](astra-producer-storage.md).
   Live tap-through and owner acceptance pending.
 
+### 2026-12-30 · Capacity halts production at BOTH ends; stockpiles show idle (direct, new detail)
+- Joseph, 2026-12-30 07:58 PST, piggybacking on cap waste: "once [a] storage
+  facility reaches capacity obviously it's not going to be able to accept
+  anymore. Same goes for [the] production facility itself. ... there's a
+  lumber camp — I don't want you to use these numbers exactly but let's just
+  say it can hold 40 logs. Until the logs are picked up and taken to the
+  sawmill it's not going to be taking any more logs out of the forest. That
+  should apply for everything."
+- So capacity halt is symmetric: destination storage full → cannot accept;
+  producer internal storage full → production/extraction stops until goods are
+  physically picked up and transported out. Applies to every producing
+  building, not only lumber. Example numbers (40 logs) are illustrative, NOT
+  approved constants.
+- "And since we're going to have realistic storage stockpiles in production
+  buildings then you'll be able to tell if it's idle also. Without a cheesy
+  way to look at it." Visible physical stockpile is the idle/blocked readout:
+  full yard + no carriers moving = halted; empty = starved; flowing = healthy.
+  No cheesy status-icon substitute for the world showing it.
+- Status: outstanding/assigned — Astra simulation (internal capacity +
+  halt-at-full, both ends), Neon legibility (cap-waste surfacing must
+  reference this framing), Claude polish (stockpile presentation). Owner
+  acceptance pending; implementation alone is not acceptance.
+- Ledger discipline (Joseph, 2026-12-30 07:58 PST): new details get written
+  into this ledger when given — do not claim an item is "already in the
+  ledger" without updating it. Constant updating is the standing expectation.
+
 ### 2026-12-29 · Raid design (direct, verbatim substance)
 - Hidden defense-rating metric drives raid size ceiling AND frequency. Rating
   starts ~0–1 (Lord Joseph himself counts as an army). First raid triggered by
