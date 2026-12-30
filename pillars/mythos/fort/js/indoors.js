@@ -7,7 +7,7 @@
    is. The model of the building is asked in the same way for its doors and windows, so the holes in the walls are exactly where
    he sees them from the street. A change to a house or to its furniture is a change here too, with nothing to copy.
 
-   No other file knows this one yet, and it changes none. The rooms are made by indoors(), shown and lit by Within. */
+   stroll.js asks it while Lord Joseph walks (Visit). Within shows and lights the rooms, Folk puts the people of the town in them. */
 import { MAT as M, Mesh, tone } from "./build.js";
 import { HEAD, insideOf } from "./inside.js";
 
@@ -845,7 +845,7 @@ export class Folk {
   }
   /* here: where Lord Joseph stands, in the house's own measure, and on which floor */
   frame(dt, x, z, f, inside) {
-    this.t += dt; const o = this.v.W.on; if (!o || !this.L.length || !wares || !wares.A) return; if (!this.ready) this.dress(); const S = this.v.S, { t } = this, k = o.k, V = this.R && this.R.people; for (const q of this.kits.values()) q.n = 0; if (inside && S.hits) S.hits.length = 0;
+    this.t += dt; const o = this.v.W.on; /* those in the street have no word for him while he is in here (stroll.js, who()) */ if (o && inside && this.v.S.hits) this.v.S.hits.length = 0; if (!o || !this.L.length || !wares || !wares.A) return; if (!this.ready) this.dress(); const S = this.v.S, { t } = this, k = o.k, V = this.R && this.R.people; for (const q of this.kits.values()) q.n = 0;
     for (const { f, b } of this.beds) for (const m of b.meshes) m.visible = o.in ? Math.abs(f - o.f) < 2 : f === 0;
     for (const e of this.L) {
       if (o.in ? Math.abs(e.f - o.f) > 1 : e.f > 0) continue; const same = inside && e.f === f, dx = x - e.x, dz = z - e.z, d = same ? hyp(dx, dz) * k : 9; let act = e.act, ph = t * (act === 3 ? 3.4 : act === 5 ? 1.5 : .9) + e.p.id, want = 0, head = 0, y = e.y;
@@ -857,7 +857,7 @@ export class Folk {
       else { /* whoever stands turns to him, bows once, and goes back to his work when he walks on */ if (d < GREET) e.near = Math.min(1, e.near + dt * 2.5); else if (d > AGAIN) e.near = Math.max(0, e.near - dt * 1.2); if (d > 2.5) { if ((e.away += dt) > 25) e.met = false; } else e.away = 0; if (e.near > .5) { want = turn(e.a); act = 44; ph = t; if (!e.met && Math.abs(want - e.turn) < .35) { e.met = true; e.bow = 1; } } else if (act === 0) act = 44; else if (act === 46) ph = t * 1.7 + e.sd * 9; if (e.bow > 0) { act = 43; ph = 1 - e.bow; e.bow = Math.max(0, e.bow - dt / 1.9); } }
       { let q = (want - e.turn) % (2 * PI); if (q > PI) q -= 2 * PI; if (q < -PI) q += 2 * PI; e.turn += clamp(q, -dt * 4.2, dt * 4.2); e.head += clamp(head - e.head, -dt * 2.6, dt * 2.6); }
       const [X, Z] = this.v.W.world(e.x, e.z), Y = o.y + y * k, yaw = o.yaw + e.a + e.turn, size = MAN * e.k * (.94 + .1 * e.sd), A = [X, Y, Z, yaw], B = [act >= 40 ? act + clamp(e.head / 2.6, -.49, .49) : act, ph, e.sd, size], C = [...this.cloth(e), 0]; /* nobody sleeps in a hat: they lie there as they sit in the tub (bathers.js) */ if (!this.put(e.lies && Folk.figs.get("tub" + e.who) !== null ? "tub" + e.who : e.who, A, B, C)) continue; if (e.gear) for (const g of e.gear) this.put(g, A, B, C); if (!e.lies) this.put("", [X, o.y + this.v.e.fl[e.f].Q.y * k - .004, Z, .10 * e.k], [0, 0, 0, 0], [0, 0, 0, 0]);
-      /* he may speak to them (stroll.js, who()): of those in the street he hears nothing in here */ if (same && S.hits && !e.lies && d < 1.1) S.hits.push([e.p, X, o.y + this.v.e.fl[e.f].Q.y * k, Z, e.k]);
+      /* he sees their names and hears what they say */ if (same && S.hits && !e.lies && d < 1.1) S.hits.push([e.p, X, o.y + this.v.e.fl[e.f].Q.y * k, Z, e.k]);
     }
     for (const q of this.kits.values()) { const on = q.n > 0; if (on && !q.mesh.parent) S.main.add(q.mesh); q.mesh.visible = on; if (on) { q.g.instanceCount = q.n; for (const a of q.d) { a.clearUpdateRanges(); a.addUpdateRange(0, q.n * 4); a.needsUpdate = true; } } } void V;
   }
