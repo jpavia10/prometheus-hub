@@ -4,7 +4,7 @@ import { yardLine } from "./stockyard.js";
 import { lighter, levelAt, blocks, CELLS, BLOCKS } from "./lighter.js"; import { Companions } from "./companions.js"; import { Nemesis } from "./nemesis.js"; import { Court } from "./court.js"; import { Graves } from "./graves.js"; import { own } from "./visit.js";
 import { Fields } from "./fields.js"; import { goodsOf, CALL, WOOD, WARE, WARES } from "./goods.js"; import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js";
 import { FOLK, GEAR, BEASTS } from "./wardrobe.js"; import { Peace, ATTACK, cartAt } from "./peace.js"; import { MASTERS } from "./masters.js"; import { Annals } from "./annals.js"; import { Villagers, RECRUIT_MIN, RECRUIT_MAX } from "./villagers.js"; import { Haul } from "./haul.js"; import { Arts, ARTS, KNOWS, FULL } from "./arts.js"; import { Glow } from "./glow.js"; import { Journeys, dues, counted } from "./journeys.js"; import { Ventures, abroad } from "./ventures.js"; import { story } from "./dispatch.js"; import { titled, rankNotice } from "./veterans.js"; import { Lair, toward } from "./lair.js"; import { whichBandit } from "./bandits.js"; import { game } from "./wild.js"; import { Woods } from "./woods.js"; import { Fellers } from "./fellers.js"; import { Trades } from "./trades.js"; import { Hearths } from "./winter.js"; import { HomeStores } from "./homestores.js"; import { Fires, name as called } from "./fires.js"; import { Comforts, SMOKE, CALLS, DICE, DRINK, DRINKS } from "./comforts.js"; import { Baths } from "./baths.js"; import { Hunt } from "./hunt.js"; import { Cellars } from "./cellars.js"; import { Finery } from "./finery.js"; import { Timber } from "./timber.js"; import { Deep } from "./deep.js"; import { Traders } from "./traders.js"; import { Guests, LOOK } from "./guests.js"; import { Envoys } from "./envoys.js"; import { Hero } from "./hero.js"; import { Peek } from "./peek.js"; import { Kit, GRADE, bladeOf } from "./kit.js"; import { asCost, sum } from "./goods.js"; import { Ward, BEDS as WARD, MEND, LAME } from "./ward.js"; import { AT } from "./camp.js"; import { MAN_VERT, MAN_FRAG, FOOT_VERT, FOOT_FRAG } from "./army-gl.js"; import { COMMON, LIGHT } from "./glsl.js"; import { toGeometry, geometryOf } from "./scene.js"; import { Traffic, rig } from "./traffic.js"; import { Crowd } from "./crowd.js";
-import { Spells } from "./spells.js"; import { Realm, loftOf, RES, U, TRAINS, SAVE, costOf, MAKES, BEDS, HOLDS } from "./realm.js"; import { TYPES, isSurface } from "./pieces.js"; import { rank } from "./grades.js"; import { HN, CELL, PLOT } from "./land.js"; import { Account } from "./account.js"; import { worksLine } from "./foreman.js"; import { storeRate, storeWhy, storeBreakdown, bedsRow, homesRow, crewLine } from "./ledger.js"; import { markAt, raidOutcome } from "./warn.js";
+import { Spells } from "./spells.js"; import { Realm, loftOf, RES, U, TRAINS, SAVE, costOf, MAKES, BEDS, HOLDS } from "./realm.js"; import { TYPES, isSurface } from "./pieces.js"; import { rank } from "./grades.js"; import { HN, CELL, PLOT } from "./land.js"; import { Account } from "./account.js"; import { worksLine } from "./foreman.js"; import { storeRate, storeWhy, storeBreakdown, renderStorePop, subResourceIcon, bedsRow, homesRow, crewLine } from "./ledger.js"; import { markAt, raidOutcome } from "./warn.js";
 /* true to the doors up close; a touch larger from high up, so a man is still a man and not a speck */
 const RINGS = [6, 15], K = .262, SEAT = .37, big = (z) => clamp(36 / z, 1, 1.4), clamp = (v, a, b) => v < a ? a : v > b ? b : v, hyp = Math.hypot;
 export const BANDS = [null, { n: "Blue", c: [.045, .11, .30], h: "#5c93e6" }, { n: "Green", c: [.05, .17, .06], h: "#6fc069" }, { n: "Gold", c: [.36, .22, .03], h: "#ecbb45" }, { n: "Purple", c: [.16, .05, .24], h: "#b784e6" }], CRIMSON = [.25, .03, .026];
@@ -129,10 +129,11 @@ export class Command {
       this.cell[r] = s; b.append(s);
     }
     this.popR = null;
+    this.popIcon = el("span", { class: "sp-head-ic" });
     this.popTitle = el("b", { class: "sp-t" });
     this.popLines = el("div", { class: "sp-l" });
     this.pop = el("section", { id: "store-pop", "aria-label": "Store breakdown", hidden: true },
-      el("header", {}, this.popTitle, el("button",{type:"button",class:"inspect-unit",onclick:()=>this.inspectGood(this.popR)},"Inspect"), el("button", { type: "button", class: "ib x", "aria-label": "Close breakdown", onclick: () => this.hideStore() }, "×")),
+      el("header", {}, el("span", { class: "sp-head" }, this.popIcon, this.popTitle), el("button",{type:"button",class:"inspect-unit",onclick:()=>this.inspectGood(this.popR)},"Inspect"), el("button", { type: "button", class: "ib x", "aria-label": "Close breakdown", onclick: () => this.hideStore() }, "×")),
       this.popLines,
       el("div", { class: "sp-a" }, el("button", { type: "button", class: "act go", onclick: () => { this.hideStore(); this.ledger(); } }, "Your stores"))
     );
@@ -148,19 +149,26 @@ export class Command {
     for (const k of RES) if (this.cell[k]) this.cell[k].setAttribute("aria-expanded", String(k === r));
     this.paintStorePop();
     this.pop.hidden = false;
+    if (this.perch) this.perch();
   }
   hideStore() {
     this.popR = null;
     if (this.pop) this.pop.hidden = true;
     for (const k of RES) if (this.cell[k]) this.cell[k].setAttribute("aria-expanded", "false");
+    if (this.perch) this.perch();
   }
   paintStorePop() {
     if (!this.pop || !this.popR) return;
     const info = storeBreakdown(this.R, this.popR);
     if (this.popTitle.textContent !== info.title) this.popTitle.textContent = info.title;
-    if (this.pop.dataset.sig !== info.text) {
-      this.pop.dataset.sig = info.text;
-      this.popLines.replaceChildren(...info.lines.map((line) => this.el("p", {}, line)));
+    if (this.pop.dataset.r !== this.popR) {
+      this.pop.dataset.r = this.popR;
+      this.popIcon.replaceChildren(subResourceIcon(this.el, this.faces, this.popR === "wood" ? "logs" : this.popR, "sp-ic"));
+    }
+    const sig = info.sig || info.text;
+    if (this.pop.dataset.sig !== sig) {
+      this.pop.dataset.sig = sig;
+      this.popLines.replaceChildren(...renderStorePop(this.el, this.faces, info));
     }
   }
   flash(r) { const s = this.cell[r]; s.classList.remove("no"); void s.offsetWidth; s.classList.add("no"); }

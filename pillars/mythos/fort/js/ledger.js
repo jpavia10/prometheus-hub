@@ -1,27 +1,351 @@
 /* The parts of his two pages that say why (homework FD-23): under each store where it came from and where it went, how many beds there are for how many people, and the page of everything that is being built. The words come from
    account.js and foreman.js; this only lays them out, and keeps the building works true while the page is open. */
 import { fullSay, holds } from "./account.js"; import { gardenTiles, HOME_GOODS, HOME_ICONS, HOME_LABELS } from "./homestores.js"; import { crew, crewCount, crewSay, carriers, stateOf, beds, bedsLine, bedsSay, many, say, Cap } from "./foreman.js";
+import { SHEET } from "./goodsheet.js"; import { WOOD, CALL } from "./goods.js"; import { allocateStorage } from "./inventory.js";
 const big = (n) => Math.abs(Math.round(n)).toLocaleString("en-US");
+const cap1 = (s) => (s ? s[0].toUpperCase() + s.slice(1) : "");
 /* one store: what a minute brings, beside its name */ export const storeRate = (R, r) => { const v = (R.rate && R.rate[r]) || 0; return Math.abs(v) < .05 ? "Nothing coming in" : `About ${v > 0 ? "+" : "−"}${Math.abs(v) < 10 ? Math.abs(v).toFixed(1) : big(v)} a minute`; };
-const DISH_NAME = { fruit: "apples", bread: "bread" };
-/* full single-resource breakdown for hover tooltip and phone tap popover: cap, kinds, rate/min, last-5m */
+const DISH_NAME = { fruit: "apples", bread: "bread", greens: "greens", wheat: "wheat", rye: "rye", oats: "oats", barley: "barley", beans: "beans", peas: "peas", eggs: "eggs", fish: "fish", venison: "venison", ham: "ham", mutton: "mutton", honey: "honey", grain: "grain", meat: "meat" };
+const SUB_LABELS = {
+  logs: "Timber", beams: "Beams", planks: "Planks", firewood: "Firewood", charcoal: "Charcoal", barrels: "Barrels", furniture: "Furniture",
+  stone: "Rough stone", ashlar: "Squared blocks", brick: "Bricks", lime: "Lime", clay: "Clay", rooftile: "Roof tiles", sand: "Sand", pots: "Pots", glass: "Glass",
+  food: "Provisions", flour: "Flour", cheese: "Cheese", smoked: "Smoked meat", milk: "Milk", grapes: "Grapes", salt: "Salt", beer: "Beer", cider: "Cider", mead: "Mead", wine: "Wine",
+  iron: "Iron bars", ore: "Iron ore", coal: "Coal", tools: "Tools", arms: "Weapons", mail: "Armor", shoes: "Horseshoes", arrows: "Arrows",
+  gold: "Gold coin", silver: "Silver", jewels: "Jewels", silk: "Silk", spice: "Spice", tea: "Tea", porcelain: "Porcelain", indigo: "Indigo", ivory: "Ivory", amber: "Amber", furs: "Furs", books: "Books",
+};
+/* Crisp inline SVG icons for every sub-resource (especially food larder varieties not in goods.webp) and fallback when sprite sheet is absent. */
+export const SUB_ICONS = Object.freeze({
+  wheat:    { c: "#e6be5c", d: "M12 21V5M12 7c-2.5 0-4-1.5-4-3.5 2.2 0 4 1.3 4 3.5zm0 0c2.5 0 4-1.5 4-3.5-2.2 0-4 1.3-4 3.5zm0 4.5c-2.6 0-4.2-1.4-4.2-3.4 2.2 0 4.2 1.2 4.2 3.4zm0 0c2.6 0 4.2-1.4 4.2-3.4-2.2 0-4.2 1.2-4.2 3.4zm0 4.5c-2.4 0-4-1.4-4-3.2 2.1 0 4 1.2 4 3.2zm0 0c2.4 0 4-1.4 4-3.2-2.1 0-4 1.2-4 3.2z" },
+  rye:      { c: "#d4a957", d: "M12 21V4M12 6l-3.5-2M12 6l3.5-2M12 10l-4-2M12 10l4-2M12 14l-4-2M12 14l4-2M12 18l-3-1.5M12 18l3-1.5" },
+  oats:     { c: "#dfc47b", d: "M12 21V5M12 7c-3 .5-5 2-5 4M12 7c3 .5 5 2 5 4M12 12c-3 .6-5 2-5 4M12 12c3 .6 5 2 5 4M7 11v2M17 11v2M7 16v2M17 16v2" },
+  barley:   { c: "#d8ae52", d: "M12 21V5M9 5l3 3 3-3M8.5 9.5L12 13l3.5-3.5M8.5 14L12 17.5 15.5 14" },
+  grain:    { c: "#e2b959", d: "M12 21V6M12 8c-3 0-4.5-1.5-4.5-3.5C10 4.5 12 6 12 8zm0 0c3 0 4.5-1.5 4.5-3.5C14 4.5 12 6 12 8zm0 5c-3 0-4.5-1.5-4.5-3.5C10 9.5 12 11 12 13zm0 0c3 0 4.5-1.5 4.5-3.5C14 9.5 12 11 12 13z" },
+  bread:    { c: "#d99b52", d: "M4 15c0-4 3.5-7 8-7s8 3 8 7v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2zM8 10.5l1.5 3M12 9.5l1.5 3.5M16 10.5l1 3" },
+  fruit:    { c: "#d95b4b", d: "M12 7c2.5-1.5 6 0 6 4.5 0 4-2.5 8-5 8-.8 0-1-.4-1-.4s-.2.4-1 .4c-2.5 0-5-4-5-8 0-4.5 3.5-6 6-4.5zM12 7c0-2 1.2-3.5 3-4" },
+  apples:   { c: "#d95b4b", d: "M12 7c2.5-1.5 6 0 6 4.5 0 4-2.5 8-5 8-.8 0-1-.4-1-.4s-.2.4-1 .4c-2.5 0-5-4-5-8 0-4.5 3.5-6 6-4.5zM12 7c0-2 1.2-3.5 3-4" },
+  greens:   { c: "#74b362", d: "M12 21V9M12 18c-5 0-7-3.5-7-8.5 4.5 0 7 2.5 7 8.5zm0-2c5 0 7-3.5 7-8.5-4.5 0-7 2.5-7 8.5z" },
+  beans:    { c: "#9c7c54", d: "M9 6c-3 1-4.5 5-3 9 1 3 4 4.5 6.5 3.5 1.5-.6 2-2 1.3-3.2-.8-1.3-.3-2.5.8-3.3 1.8-1.2 2.2-3.8.5-5.3C13.5 5.3 11 5.3 9 6z" },
+  peas:     { c: "#82b866", d: "M5 17c3 2.5 11 0 14-9-4.5-2.5-11.5.5-14 9zM9.5 14.5h.1M12.5 12.5h.1M15 10h.1" },
+  eggs:     { c: "#efe4cc", d: "M12 4c-3.3 0-6 5.2-6 9.5A6 6 0 0 0 18 13.5C18 9.2 15.3 4 12 4z" },
+  fish:     { c: "#7faec7", d: "M3 12s4-5 10-5c3.5 0 6 2 8 5-2 3-4.5 5-8 5-6 0-10-5-10-5zm0 0l-1-3m1 3l-1 3M16 11h.1" },
+  venison:  { c: "#b55d4c", d: "M6 15c0-4 3.5-7 8-7 2.8 0 5 1.7 5 4.2 0 3.3-3.5 6.8-8.5 6.8-2.5 0-4.5-1.5-4.5-4zM14 11.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" },
+  ham:      { c: "#c96c5a", d: "M5 14c0-4 3.5-7 8-7 3 0 5.5 2 5.5 4.5 0 3.5-3.5 7-8.5 7C7 18.5 5 16.5 5 14zM14 11a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z" },
+  mutton:   { c: "#c4755e", d: "M6 15c0-4 3-7 7.5-7 3 0 5.5 2 5.5 4.5 0 3.5-3.5 6.5-8.5 6.5-2.5 0-4.5-1.5-4.5-4z" },
+  meat:     { c: "#c26352", d: "M6 15c0-4 3-7 7.5-7 3 0 5.5 2 5.5 4.5 0 3.5-3.5 6.5-8.5 6.5-2.5 0-4.5-1.5-4.5-4z" },
+  honey:    { c: "#e6a83a", d: "M8 5h8l1 3.5c1.5 1.5 2 3.5 2 6 0 3-2.5 5.5-7 5.5s-7-2.5-7-5.5c0-2.5.5-4.5 2-6L8 5zm-1 5h10" },
+  food:     { c: "#e2b959", d: "M12 21V6M12 8c-3 0-4.5-1.5-4.5-3.5C10 4.5 12 6 12 8zm0 0c3 0 4.5-1.5 4.5-3.5C14 4.5 12 6 12 8zm0 5c-3 0-4.5-1.5-4.5-3.5C10 9.5 12 11 12 13zm0 0c3 0 4.5-1.5 4.5-3.5C14 9.5 12 11 12 13z" },
+  logs:     { c: "#a67546", d: "M4 15a2 2 0 1 0 4 0 2 2 0 1 0-4 0zm2-2h12a2 2 0 0 1 0 4H6m3-4a2 2 0 1 1 0-4h9a2 2 0 0 1 0 4" },
+  beams:    { c: "#bd8b52", d: "M4 8l12-3 4 2-12 3-4-2zm0 0v5l4 2v-5m4 2l12-3v5l-12 3" },
+  planks:   { c: "#cca068", d: "M3 9h18v3H3V9zm0 5h18v3H3v-3z" },
+  firewood: { c: "#e07b42", d: "M12 3c2 2.5 3.5 4.5 3.5 7a3.5 3.5 0 0 1-7 0c0-2.5 1.5-4.5 3.5-7zM5 17l14 3M19 17L5 20" },
+  stone:    { c: "#aeb2b5", d: "M5 16l2-8 6-3 6 4-1 8-7 2-6-3z" },
+  ashlar:   { c: "#c7c3b8", d: "M4 7h16v10H4V7zm0 5h16M12 7v5M8 12v5M16 12v5" },
+  brick:    { c: "#c96a4b", d: "M3 7h18v10H3V7zm0 5h18M9 7v5M15 7v5M6 12v5M12 12v5M18 12v5" },
+  lime:     { c: "#ded9cc", d: "M4 17c1-5 4-9 8-9s7 4 8 9H4z" },
+  iron:     { c: "#9ba8b8", d: "M5 16l3-8h8l3 8H5zm3-4h8" },
+  ore:      { c: "#88919c", d: "M5 16l2-7 5-4 6 3 1 7-6 3-8-2zm5-5l2 2M14 10l1 2" },
+  coal:     { c: "#7a7570", d: "M6 16l1-7 5-3 6 3 1 7-6 3-7-3z" },
+  tools:    { c: "#b5bcc4", d: "M14.5 5.5l4 4-9 9-4-4 9-9zM7 7l3 3" },
+  gold:     { c: "#e9be54", d: "M12 5a7 7 0 1 0 0 14 7 7 0 1 0 0-14zm0 3v8M9.5 10.5h5" },
+  silver:   { c: "#cfd6de", d: "M5 15l3-6h8l3 6H5z" },
+  jewels:   { c: "#6dc4b0", d: "M6 9l6-5 6 5-6 11L6 9zm0 0h12" },
+  charcoal: { c: "#8a827a", d: "M6 16l2-7 5-3 5 3 1 7-6 3-7-3z" },
+  barrels:  { c: "#b8844c", d: "M7 5h10c1.5 4 1.5 10 0 14H7c-1.5-4-1.5-10 0-14zM6 9h12M6 15h12" },
+  furniture:{ c: "#b8824d", d: "M5 10h14v4H5v-4zm2 4v6m10-6v6M7 10V5h10v5" },
+  flour:    { c: "#efe6d2", d: "M7 9l2-4h6l2 4c1 3 1 7 0 10H7c-1-3-1-7 0-10zm2-1h6" },
+  cheese:   { c: "#e6be52", d: "M4 16l16-6v7H4v-1zm5-1h.1M14 14h.1" },
+  smoked:   { c: "#b05c45", d: "M6 14c0-4 3.5-7 8-7 3 0 5 2 5 4.5S15.5 18 11 18c-2.5 0-5-1.5-5-4z" },
+  milk:     { c: "#f2efe6", d: "M9 4h6l1 4v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8l1-4z" },
+  grapes:   { c: "#8d63a8", d: "M12 5v3m-3 2a2 2 0 1 0 0 4 2 2 0 1 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 1 0 0-4zm-3 4a2 2 0 1 0 0 4 2 2 0 1 0 0-4z" },
+  salt:     { c: "#e6e2d8", d: "M5 18l7-11 7 11H5z" },
+  beer:     { c: "#d99d43", d: "M6 7h9v12H6V7zm9 2h3v6h-3" },
+  cider:    { c: "#d68d3e", d: "M6 7h9v12H6V7zm9 2h3v6h-3" },
+  mead:     { c: "#e3b349", d: "M6 7h9v12H6V7zm9 2h3v6h-3" },
+  wine:     { c: "#a84654", d: "M8 4h8l-1 6a3 3 0 0 1-6 0L8 4zm4 9v7m-3 0h6" },
+  clay:     { c: "#bf7754", d: "M4 17c1-4 4-8 8-8s7 4 8 8H4z" },
+  rooftile: { c: "#c7684a", d: "M4 15l8-8 8 8M6 18l6-6 6 6" },
+  sand:     { c: "#dec487", d: "M3 18c3-4 6-6 9-6s6 2 9 6H3z" },
+  pots:     { c: "#c47c54", d: "M8 5h8l-1 3c2 2 2 7 0 10H9c-2-3-2-8 0-10L8 5z" },
+  glass:    { c: "#9cc9d9", d: "M7 4h10l-1 15H8L7 4z" },
+  arms:     { c: "#b8c2cc", d: "M5 19l11-11m-2-2l4-2-2 4m-9 7l3 3" },
+  mail:     { c: "#a5b0bd", d: "M6 6l6-2 6 2v7c0 4-3 6-6 7-3-1-6-3-6-7V6z" },
+  shoes:    { c: "#9ea7b2", d: "M7 6v7a5 5 0 0 0 10 0V6" },
+  arrows:   { c: "#c9b082", d: "M5 19L19 5m-5 0h5v5" },
+  silk:     { c: "#d992b5", d: "M5 7c4-2 10 2 14 0v10c-4 2-10-2-14 0V7z" },
+  spice:    { c: "#d6773e", d: "M4 14h16l-2 5H6l-2-5zm4-4c1-2 7-2 8 0" },
+  tea:      { c: "#7eb06a", d: "M12 19V9m0 7c-5 0-7-3-7-8 4 0 7 2 7 8zm0-2c5 0 7-3 7-8-4 0-7 2-7 8z" },
+  porcelain:{ c: "#d9e3eb", d: "M8 5h8l-1 3c2 2 2 7 0 10H9c-2-3-2-8 0-10L8 5z" },
+  indigo:   { c: "#5e74c4", d: "M12 4c3 5 6 8 6 11a6 6 0 1 1-12 0c0-3 3-6 6-11z" },
+  ivory:    { c: "#efe8d5", d: "M6 17c5 0 10-4 12-11-1 7-4 13-12 13v-2z" },
+  amber:    { c: "#e09a36", d: "M12 4l6 6-6 10-6-10 6-6z" },
+  furs:     { c: "#b58b67", d: "M7 5l5 2 5-2 2 5-2 9H7l-2-9 2-5z" },
+  books:    { c: "#c9975b", d: "M5 5h11a2 2 0 0 1 2 2v12H7a2 2 0 0 1-2-2V5zm2 10h11" },
+});
+export const LOC_ICONS = Object.freeze({
+  store:    "M4 10l8-5 8 5v9H4v-9zm4 9v-5h8v5",
+  homes:    "M3 11l9-7 9 7v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-8z",
+  transit:  "M4 15h13l2-5H6l-2 5zm2 3a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm10 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z",
+  yard:     "M4 17h16M6 14h12M8 11h8M10 8h4",
+  site:     "M5 19h14M7 19V9l5-4 5 4v10",
+  overflow: "M12 4v10m0 4h.01M4 19h16",
+});
+
+export function subResourceIcon(el, faces, key, cls = "sp-ic") {
+  if (faces && typeof faces.good === "function" && SHEET.includes(key)) {
+    const c = faces.good(key, cls);
+    if (c && c.dataset) c.dataset.good = key;
+    return c;
+  }
+  const spec = SUB_ICONS[key] || SUB_ICONS.food;
+  const svg = el("svg", { class: cls + " sp-svg", viewBox: "0 0 24 24", width: "26", height: "26", fill: "none", stroke: spec.c, "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", "data-good": key },
+    el("path", { d: spec.d }));
+  return svg;
+}
+
+const FOOD_LARDER_SET = new Set(Object.keys(DISH_NAME));
+const FOOD_WARES = ["flour", "cheese", "smoked", "milk", "grapes", "salt", "beer", "cider", "mead", "wine"];
+const WOOD_SUBS = ["logs", "beams", "planks", "firewood"];
+const WOOD_EXTRA = ["charcoal", "barrels", "furniture"];
+const STONE_SUBS = ["stone", "ashlar", "brick", "lime"];
+const STONE_EXTRA = ["clay", "rooftile", "sand", "pots", "glass"];
+const IRON_SUBS = ["iron", "ore", "coal", "tools"];
+const IRON_EXTRA = ["arms", "mail", "shoes", "arrows"];
+const GOLD_SUBS = ["gold", "silver", "jewels"];
+const GOLD_EXTRA = ["silk", "spice", "tea", "porcelain", "indigo", "ivory", "amber", "furs", "books"];
+
+function matchesResource(r, g) {
+  if (r === "wood") return WOOD.includes(g) || g === "firewood" || g === "wood";
+  if (r === "food") return g === "food" || FOOD_LARDER_SET.has(g) || FOOD_WARES.includes(g);
+  if (r === "stone") return g === "stone" || STONE_SUBS.includes(g);
+  if (r === "iron") return g === "iron" || IRON_SUBS.includes(g);
+  if (r === "gold") return g === "gold" || GOLD_SUBS.includes(g);
+  return g === r;
+}
+
+function buildLocations(R, r) {
+  const locs = [];
+  /* 1. Physical storage buildings via Shared Inventory Contract */
+  try {
+    const alloc = allocateStorage(R, { pack: false });
+    const allStores = [
+      ...(alloc && Array.isArray(alloc.warehouses) ? alloc.warehouses : []),
+      ...(alloc && Array.isArray(alloc.granaries) ? alloc.granaries : []),
+      ...(alloc && Array.isArray(alloc.vaults) ? alloc.vaults : []),
+      ...(alloc && alloc.camp ? [alloc.camp] : []),
+    ];
+    if (allStores.length) {
+      const grouped = new Map();
+      const labels = { warehouse: "Warehouse", granary: "Granary", keep: "Keep vault", treasury: "Treasury", camp: "Camp stores" };
+      for (const b of allStores) {
+        let amt = 0;
+        const st = b.goods || b.stored || {};
+        if (r === "wood") {
+          amt = (st.logs || 0) + (st.beams || 0) + (st.planks || 0) + (st.firewood || 0);
+        } else if (r === "food") {
+          const ld = b.larder && Object.keys(b.larder).length ? b.larder : st;
+          for (const k in ld) if (k === "food" || FOOD_LARDER_SET.has(k) || FOOD_WARES.includes(k)) amt += ld[k] || 0;
+        } else {
+          amt = st[r] || 0;
+        }
+        const capObj = (b.capacity && (b.capacity.res || b.capacity)) || {};
+        const capFor = capObj[r] || 0;
+        if (amt < 0.5 && capFor <= 0) continue;
+        const type = b.type || "store";
+        const baseLbl = b.label || labels[type] || cap1(type);
+        const cur = grouped.get(type) || { type, label: baseLbl, count: 0, amount: 0, cap: 0 };
+        cur.count++;
+        cur.amount += amt;
+        cur.cap += capFor;
+        grouped.set(type, cur);
+      }
+      for (const g of grouped.values()) {
+        if (g.amount < 0.5 && g.cap <= 0) continue;
+        const pluralName = g.type === "camp" ? "Camp stores"
+          : g.count > 1 ? `${g.count} ${g.label.endsWith("y") ? g.label.slice(0, -1) + "ies" : g.label + "s"}`
+          : g.label;
+        const a = Math.floor(g.amount);
+        const c = Math.floor(g.cap);
+        locs.push({
+          key: "store:" + g.type,
+          kind: "store",
+          label: pluralName,
+          amount: a,
+          cap: c,
+          detail: c > 0 ? `${a.toLocaleString("en-US")} / ${c.toLocaleString("en-US")}` : a.toLocaleString("en-US"),
+        });
+      }
+    }
+    if (alloc && alloc.overflow) {
+      let ov = 0;
+      if (r === "wood") ov = (alloc.overflow.logs || 0) + (alloc.overflow.beams || 0) + (alloc.overflow.planks || 0) + (alloc.overflow.firewood || 0);
+      else ov = alloc.overflow[r] || 0;
+      if (ov >= 1) {
+        locs.push({
+          key: "overflow",
+          kind: "overflow",
+          label: "Over capacity",
+          amount: Math.floor(ov),
+          cap: 0,
+          detail: `${Math.floor(ov).toLocaleString("en-US")} awaiting storage`,
+        });
+      }
+    }
+  } catch (_) { /* minimal mock R in unit tests */ }
+
+  /* 2. Homes (food pantry / firewood) */
+  if (R.homes && (r === "food" || r === "wood")) {
+    const t = R.homes.totals();
+    if (t && t.count > 0) {
+      const k = r === "food" ? "food" : "firewood";
+      const a = Math.floor(t.have[k] || 0), c = Math.floor(t.cap[k] || 0);
+      locs.push({
+        key: "homes",
+        kind: "homes",
+        label: `${t.count} ${t.count === 1 ? "home" : "homes"}`,
+        amount: a,
+        cap: c,
+        detail: `${a.toLocaleString("en-US")} / ${c.toLocaleString("en-US")} ${k}`,
+      });
+    }
+  }
+
+  /* 3. In transit on carts and carriers */
+  if (R.haul && Array.isArray(R.haul.hands) && R.haul.hands.length) {
+    let amt = 0, carts = 0, walkers = 0;
+    for (const h of R.haul.hands) {
+      if (!h || !h.load) continue;
+      let loadAmt = 0;
+      for (const g in h.load) if (matchesResource(r, g)) loadAmt += h.load[g] || 0;
+      if (loadAmt >= 0.5) {
+        amt += loadAmt;
+        if (h.cart) carts++; else walkers++;
+      }
+    }
+    if (amt >= 1) {
+      const parts = [];
+      if (carts) parts.push(`${carts} ${carts === 1 ? "cart" : "carts"}`);
+      if (walkers) parts.push(`${walkers} ${walkers === 1 ? "carrier" : "carriers"}`);
+      locs.push({
+        key: "transit",
+        kind: "transit",
+        label: "In transit",
+        amount: Math.floor(amt),
+        cap: 0,
+        detail: `${Math.floor(amt).toLocaleString("en-US")}${parts.length ? ` (${parts.join(", ")})` : ""}`,
+      });
+    }
+  }
+
+  /* 4. At workshops / trade yards awaiting haul */
+  if (R.trades && typeof R.trades.yards === "function") {
+    let amt = 0;
+    for (const y of R.trades.yards()) {
+      for (const bag of [y.tray, y.goods]) {
+        if (!bag) continue;
+        for (const g in bag) if (matchesResource(r, g)) amt += bag[g] || 0;
+      }
+    }
+    if (amt >= 1) {
+      locs.push({
+        key: "yard",
+        kind: "yard",
+        label: "At workshops",
+        amount: Math.floor(amt),
+        cap: 0,
+        detail: `${Math.floor(amt).toLocaleString("en-US")} awaiting haul`,
+      });
+    }
+  }
+
+  /* 5. Staged at active build sites */
+  if (R.works) {
+    let amt = 0;
+    for (const id in R.works) {
+      const w = R.works[id];
+      if (!w || !w.at) continue;
+      for (const g in w.at) if (matchesResource(r, g)) amt += w.at[g] || 0;
+    }
+    if (amt >= 1) {
+      locs.push({
+        key: "site",
+        kind: "site",
+        label: "At build sites",
+        amount: Math.floor(amt),
+        cap: 0,
+        detail: `${Math.floor(amt).toLocaleString("en-US")} staged`,
+      });
+    }
+  }
+
+  return locs;
+}
+
+/* full single-resource breakdown for hover tooltip and phone tap popover: cap, kinds, rate/min, last-5m, structured sub-items with icons, and physical locations */
 export function storeBreakdown(R, r) {
   const res = R.res || {}, cap = R.cap || {}, n = Math.floor(res[r] || 0), c = Math.floor(cap[r] || 0);
-  const title = r[0].toUpperCase() + r.slice(1);
-  const state = c > 0 && n >= c ? " (full)" : c > 0 && n >= c * 0.8 ? " (near cap)" : "";
+  const title = cap1(r);
+  const rateValue = (R.rate && R.rate[r]) || 0;
+  const pct = c > 0 ? Math.min(100, Math.round((n / c) * 100)) : 0;
+  const status = c > 0 && n >= c ? "full" : c > 0 && n >= c * 0.8 ? "near" : rateValue < 0 && n < 60 ? "low" : "ok";
+  const state = status === "full" ? " (full)" : status === "near" ? " (near cap)" : "";
   const summary = `${n.toLocaleString("en-US")} of ${c.toLocaleString("en-US")} ${r}${state}`;
+  const items = [];
+  const pushItem = (key, amount, itemCap = 0, label = SUB_LABELS[key] || cap1(DISH_NAME[key] || CALL[key] || key)) => {
+    items.push({
+      key,
+      label,
+      amount: Math.floor(amount || 0),
+      cap: Math.floor(itemCap || 0),
+      iconType: SHEET.includes(key) ? "sheet" : "svg",
+    });
+  };
   let kinds = "";
   if (r === "wood") {
     const fw = Math.floor(res.firewood || 0), fwCap = Math.floor(cap.firewood || 0);
+    pushItem("logs", res.logs || 0);
+    pushItem("beams", res.beams || 0);
+    pushItem("planks", res.planks || 0);
+    pushItem("firewood", fw, fwCap);
+    for (const k of WOOD_EXTRA) if ((res[k] || 0) >= 1) pushItem(k, res[k], cap[k] || 0);
     kinds = `${Math.floor(res.logs || 0).toLocaleString("en-US")} timber, ${Math.floor(res.beams || 0).toLocaleString("en-US")} beams, ${Math.floor(res.planks || 0).toLocaleString("en-US")} planks, ${fw.toLocaleString("en-US")} firewood${fwCap ? ` (of ${fwCap.toLocaleString("en-US")})` : ""}`;
+  } else if (r === "stone") {
+    pushItem("stone", res.stone || 0);
+    pushItem("ashlar", res.ashlar || 0, cap.ashlar || 0);
+    pushItem("brick", res.brick || 0, cap.brick || 0);
+    pushItem("lime", res.lime || 0, cap.lime || 0);
+    for (const k of STONE_EXTRA) if ((res[k] || 0) >= 1) pushItem(k, res[k], cap[k] || 0);
+    const extras = items.filter((it) => it.key !== "stone" && it.amount >= 1).map((it) => `${it.amount.toLocaleString("en-US")} ${it.label.toLowerCase()}`);
+    kinds = extras.length ? `${Math.floor(res.stone || 0).toLocaleString("en-US")} rough stone, ${extras.join(", ")}` : "";
   } else if (r === "food") {
     if (R.pantry) R.pantry();
-    const L = Object.entries(R.larder || {}).filter(([, v]) => v >= 1).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${Math.floor(v).toLocaleString("en-US")} ${DISH_NAME[k] || k}`);
+    const larderEntries = Object.entries(R.larder || {}).filter(([, v]) => v >= 1).sort((a, b) => b[1] - a[1]);
+    for (const [k, v] of larderEntries) pushItem(k, v, 0, cap1(DISH_NAME[k] || k));
+    for (const k of FOOD_WARES) if ((res[k] || 0) >= 1 && !larderEntries.some(([lk]) => lk === k)) pushItem(k, res[k], cap[k] || 0);
+    if (!items.length) pushItem("food", n);
+    const L = larderEntries.map(([k, v]) => `${Math.floor(v).toLocaleString("en-US")} ${DISH_NAME[k] || k}`);
     kinds = L.length ? L.join(", ") : "No food in the larder";
+  } else if (r === "iron") {
+    pushItem("iron", res.iron || 0);
+    pushItem("ore", res.ore || 0, cap.ore || 0);
+    pushItem("coal", res.coal || 0, cap.coal || 0);
+    pushItem("tools", res.tools || 0, cap.tools || 0);
+    for (const k of IRON_EXTRA) if ((res[k] || 0) >= 1) pushItem(k, res[k], cap[k] || 0);
+    const extras = items.filter((it) => it.key !== "iron" && it.amount >= 1).map((it) => `${it.amount.toLocaleString("en-US")} ${it.label.toLowerCase()}`);
+    kinds = extras.length ? `${Math.floor(res.iron || 0).toLocaleString("en-US")} iron bars, ${extras.join(", ")}` : "";
+  } else if (r === "gold") {
+    pushItem("gold", res.gold || 0);
+    pushItem("silver", res.silver || 0, cap.silver || 0);
+    pushItem("jewels", res.jewels || 0, cap.jewels || 0);
+    for (const k of GOLD_EXTRA) if ((res[k] || 0) >= 1) pushItem(k, res[k], cap[k] || 0);
+    const extras = items.filter((it) => it.key !== "gold" && it.amount >= 1).map((it) => `${it.amount.toLocaleString("en-US")} ${it.label.toLowerCase()}`);
+    kinds = extras.length ? `${Math.floor(res.gold || 0).toLocaleString("en-US")} gold coin, ${extras.join(", ")}` : "";
   }
   const rate = storeRate(R, r);
+  const rateClass = rateValue > 0.05 ? "up" : rateValue < -0.05 ? "down" : "flat";
   const L = R.books ? R.books.told(r) : [], m = R.books ? R.books.minutes() : 0;
+  const recentItems = L.map(([label, delta]) => ({ label, delta }));
   const recent = L.length ? `Last ${m > 1 ? `${m}m` : "1m"}: ${L.map(([t, v]) => `${v > 0 ? "+" : "−"}${big(v)} ${t}`).join(", ")}` : "Last 5m: no change yet";
+  const locations = buildLocations(R, r);
   let inHomes = "";
   if (R.homes && (r === "food" || r === "wood")) {
     const t = R.homes.totals();
@@ -31,8 +355,61 @@ export function storeBreakdown(R, r) {
     }
   }
   const lines = [summary, ...(kinds ? [kinds] : []), ...(inHomes ? [inHomes] : []), rate, recent];
-  return { title, summary, kinds, rate, recent, lines, text: lines.join("\n") };
+  const sig = JSON.stringify({ r, n, c, status, rate, recent, items: items.map((i) => [i.key, i.amount, i.cap]), locs: locations.map((l) => [l.key, l.amount, l.cap, l.detail]) });
+  return { resource: r, title, amount: n, cap: c, pct, status, summary, kinds, rate, rateValue, rateClass, recent, recentMinutes: m, recentItems, items, locations, lines, text: lines.join("\n"), sig };
 }
+
+/* Crafted phone-first store breakdown DOM builder used by #store-pop in army.js */
+export function renderStorePop(el, faces, info) {
+  const barFill = el("u");
+  barFill.style.width = `${info.pct}%`;
+  const capBlock = el("div", { class: `sp-cap st-${info.status}` },
+    el("div", { class: "sp-cap-row" },
+      el("span", { class: "sp-amt" }, el("b", {}, info.amount.toLocaleString("en-US")), el("small", {}, ` / ${info.cap.toLocaleString("en-US")}`)),
+      el("span", { class: `sp-rate ${info.rateClass}` }, info.rate)
+    ),
+    el("div", { class: "sp-bar", role: "progressbar", "aria-valuenow": String(info.amount), "aria-valuemax": String(info.cap), "aria-label": info.summary }, barFill)
+  );
+
+  const itemsGrid = el("div", { class: "sp-grid", role: "list", "aria-label": `${info.title} breakdown` },
+    ...info.items.map((it) =>
+      el("div", { class: `sp-item${it.amount === 0 ? " zero" : ""}`, role: "listitem", "data-good": it.key },
+        subResourceIcon(el, faces, it.key, "sp-ic"),
+        el("div", { class: "sp-it-txt" },
+          el("span", { class: "sp-it-lbl" }, it.label),
+          el("b", { class: "sp-it-val" }, it.amount.toLocaleString("en-US"), it.cap ? el("small", {}, `/${it.cap.toLocaleString("en-US")}`) : null)
+        )
+      )
+    )
+  );
+
+  const recentBlock = el("div", { class: "sp-recent" },
+    el("span", { class: "sp-sec-h" }, info.recentItems.length ? `Last ${info.recentMinutes > 1 ? `${info.recentMinutes}m` : "1m"}` : "Recent activity"),
+    info.recentItems.length
+      ? el("div", { class: "sp-chips" }, ...info.recentItems.map((q) =>
+          el("span", { class: `sp-chip ${q.delta > 0 ? "up" : "down"}` }, `${q.delta > 0 ? "+" : "−"}${big(q.delta)} ${q.label}`)))
+      : el("span", { class: "sp-muted" }, "No change in the last 5m")
+  );
+
+  const locIcon = (kind) => el("svg", { class: "sp-loc-ic", viewBox: "0 0 24 24", width: "15", height: "15", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" },
+    el("path", { d: LOC_ICONS[kind] || LOC_ICONS.store }));
+
+  const locBlock = info.locations.length ? el("div", { class: "sp-locs" },
+    el("span", { class: "sp-sec-h" }, "Where it is"),
+    el("div", { class: "sp-loc-list", role: "list" },
+      ...info.locations.map((loc) =>
+        el("div", { class: `sp-loc k-${loc.kind}`, role: "listitem", "data-loc": loc.key },
+          locIcon(loc.kind),
+          el("span", { class: "sp-loc-lbl" }, loc.label),
+          el("b", { class: "sp-loc-val" }, loc.detail)
+        )
+      )
+    )
+  ) : null;
+
+  return [capBlock, itemsGrid, locBlock, recentBlock].filter(Boolean);
+}
+
 /* and under it, across the page: whether it is full and what then, and the two or three reasons it has risen or fallen lately */
 export function storeWhy(el, R, r) {
   const over = R.res[r] - R.cap[r], L = R.books ? R.books.told(r) : [], m = R.books ? R.books.minutes() : 0, full = over > 1 ? `${big(over)} more than your stores hold, so no more is kept. ${holds(R, r)}` : fullSay(R, r); if (!full && !L.length) return [];

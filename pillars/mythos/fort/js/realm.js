@@ -330,66 +330,154 @@ export class Realm {
     this.say("traded");
     return "";
   }
-  /* NEON-FIX-08: validate actual wall enclosure around town core and functional gate placement */
+  /* NEON-FIX-08 (fort162): deterministic wall enclosure around town core, multi-tile footprints, tight wall bbox, and honest raid-damage/mending tracking */
   wallDefense() {
     const T = this.w && this.w.town ? this.w.town() : [];
-    const walls = new Set(), gates = [], cores = [];
+    const walls = new Set(), intactGates = [], breachedGates = [], allGates = [], cores = [];
     const CORE = new Set(["house", "cottage", "townhouse", "roundhouse", "manor", "keep", "warehouse", "granary", "townhall", "barracks"]);
     const WALL = new Set(["wall", "palisade", "tower", "archer"]);
-    let wallCount = 0, minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    const wallTileKeys = new Set();
+    let wallCount = 0, minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, mendingIn = 0;
     const key = (x, y) => `${x},${y}`;
+    const expandBox = (x, y) => { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; };
+    const gateForcedUntil = (b) => {
+      if (!this.forced) return 0;
+      let until = 0;
+      for (const [tx, ty] of tilesOf(b)) {
+        const q = this.q(tx, ty);
+        if (q >= 0 && this.forced[q] > this.t) until = Math.max(until, this.forced[q]);
+      }
+      return until;
+    };
     for (const b of T) {
       if (this.works && this.works[b.id] && this.works[b.id].k === "up") continue;
       if (b.type === "wall") wallCount++;
-      if (WALL.has(b.type)) { walls.add(key(b.x, b.y)); minX = Math.min(minX, b.x); maxX = Math.max(maxX, b.x); minY = Math.min(minY, b.y); maxY = Math.max(maxY, b.y); }
-      else if (b.type === "gate") { gates.push(b); minX = Math.min(minX, b.x); maxX = Math.max(maxX, b.x); minY = Math.min(minY, b.y); maxY = Math.max(maxY, b.y); }
-      else if (CORE.has(b.type)) { cores.push(b); minX = Math.min(minX, b.x); maxX = Math.max(maxX, b.x); minY = Math.min(minY, b.y); maxY = Math.max(maxY, b.y); }
+      if (WALL.has(b.type)) {
+        for (const [tx, ty] of tilesOf(b)) {
+          const k = key(tx, ty);
+          walls.add(k);
+          if (b.type === "wall") wallTileKeys.add(k);
+          expandBox(tx, ty);
+        }
+      } else if (b.type === "gate") {
+        allGates.push(b);
+        const until = gateForcedUntil(b);
+        if (until > this.t) {
+          breachedGates.push(b);
+          mendingIn = Math.max(mendingIn, Math.ceil(until - this.t));
+        } else {
+          intactGates.push(b);
+        }
+        for (const [tx, ty] of tilesOf(b)) expandBox(tx, ty);
+      } else if (CORE.has(b.type)) {
+        cores.push(b);
+      }
     }
-    const gateSet = new Set(gates.map((g) => key(g.x, g.y)));
-    const solid = new Set([...walls, ...gateSet]);
+    const intactGateSet = new Set();
+    for (const g of intactGates) for (const [tx, ty] of tilesOf(g)) intactGateSet.add(key(tx, ty));
+    const solid = new Set([...walls, ...intactGateSet]);
     let gateInWall = false;
-    for (const g of gates) {
+    for (const g of intactGates) {
       let adj = 0;
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) if (walls.has(key(g.x + dx, g.y + dy))) adj++;
+      const seen = new Set();
+      for (const [gx, gy] of tilesOf(g)) {
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+          const nk = key(gx + dx, gy + dy);
+          if (walls.has(nk) && !seen.has(nk)) { seen.add(nk); adj++; }
+        }
+      }
       if (adj >= 2) gateInWall = true;
     }
     let enclosed = false, functionalGate = false;
     if (walls.size >= 4 && Number.isFinite(minX)) {
       const x0 = minX - 2, x1 = maxX + 2, y0 = minY - 2, y1 = maxY + 2;
       const W = x1 - x0 + 1, H = y1 - y0 + 1;
-      if (W * H <= 40000) {
-        const outside = new Set(), Q = [[x0, y0]];
-        outside.add(key(x0, y0));
-        for (let qi = 0; qi < Q.length; qi++) {
-          const [cx, cy] = Q[qi];
-          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-            const nx = cx + dx, ny = cy + dy;
-            if (nx < x0 || nx > x1 || ny < y0 || ny > y1) continue;
-            const nk = key(nx, ny);
-            if (outside.has(nk) || solid.has(nk)) continue;
-            outside.add(nk); Q.push([nx, ny]);
+      if (W * H <= 120000) {
+        const grid = new Uint8Array(W * H); /* 0=unvisited, 1=solid, 2=outside */
+        for (const k of solid) {
+          const sep = k.indexOf(",");
+          const sx = +k.slice(0, sep), sy = +k.slice(sep + 1);
+          if (sx >= x0 && sx <= x1 && sy >= y0 && sy <= y1) grid[(sy - y0) * W + (sx - x0)] = 1;
+        }
+        const qx = new Int32Array(W * H), qy = new Int32Array(W * H);
+        let qh = 0, qt = 0;
+        grid[0] = 2; qx[qt] = x0; qy[qt] = y0; qt++;
+        while (qh < qt) {
+          const cx = qx[qh], cy = qy[qh]; qh++;
+          const idx0 = (cy - y0) * W + (cx - x0);
+          if (cx + 1 <= x1 && grid[idx0 + 1] === 0) { grid[idx0 + 1] = 2; qx[qt] = cx + 1; qy[qt] = cy; qt++; }
+          if (cx - 1 >= x0 && grid[idx0 - 1] === 0) { grid[idx0 - 1] = 2; qx[qt] = cx - 1; qy[qt] = cy; qt++; }
+          if (cy + 1 <= y1 && grid[idx0 + W] === 0) { grid[idx0 + W] = 2; qx[qt] = cx; qy[qt] = cy + 1; qt++; }
+          if (cy - 1 >= y0 && grid[idx0 - W] === 0) { grid[idx0 - W] = 2; qx[qt] = cx; qy[qt] = cy - 1; qt++; }
+        }
+        const isOutside = (x, y) => {
+          if (x < x0 || x > x1 || y < y0 || y > y1) return true;
+          return grid[(y - y0) * W + (x - x0)] === 2;
+        };
+        const isSolid = (x, y) => {
+          if (x < x0 || x > x1 || y < y0 || y > y1) return false;
+          return grid[(y - y0) * W + (x - x0)] === 1;
+        };
+        if (cores.length) {
+          enclosed = cores.some((c) => tilesOf(c).some(([cx, cy]) => !isOutside(cx, cy) && !isSolid(cx, cy)));
+        } else {
+          for (let y = y0 + 1; y < y1 && !enclosed; y++) {
+            for (let x = x0 + 1; x < x1; x++) {
+              if (grid[(y - y0) * W + (x - x0)] === 0) { enclosed = true; break; }
+            }
           }
         }
-        if (cores.length) enclosed = cores.some((c) => !outside.has(key(c.x, c.y)));
-        else {
-          /* no core buildings yet: enclosed if there is at least one interior tile inside the ring */
-          for (let y = y0 + 1; y < y1 && !enclosed; y++) for (let x = x0 + 1; x < x1; x++) { const k = key(x, y); if (!outside.has(k) && !solid.has(k)) { enclosed = true; break; } }
-        }
         if (enclosed && gateInWall) {
-          for (const g of gates) {
+          for (const g of intactGates) {
             let touchesOut = false, touchesIn = false;
-            for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-              const nk = key(g.x + dx, g.y + dy);
-              if (solid.has(nk)) continue;
-              if (outside.has(nk)) touchesOut = true; else touchesIn = true;
+            for (const [gx, gy] of tilesOf(g)) {
+              for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+                const nx = gx + dx, ny = gy + dy;
+                if (isSolid(nx, ny)) continue;
+                if (isOutside(nx, ny)) touchesOut = true; else touchesIn = true;
+              }
             }
             if (touchesOut && touchesIn) { functionalGate = true; break; }
           }
         }
       }
     }
-    const feedback = wallCount < 30 && !enclosed ? `Build ${Math.max(0, 30 - wallCount)} more wall tiles and close the perimeter around your town.` : !enclosed ? "Walls do not yet enclose the town — close the open gap in your perimeter." : !gates.length ? "Add a gate along the enclosing wall so townsfolk and defenders can pass." : !gateInWall ? "Place the gate inside the wall line (touching walls on both sides), not standing alone." : !functionalGate ? "Ensure the gate connects the enclosed interior to the outside." : "Perimeter enclosed with a functional gate.";
-    return { wallCount, gateCount: gates.length, enclosed, gateInWall, functionalGate, feedback };
+    const feedback = breachedGates.length
+      ? `${breachedGates.length === 1 ? "A gate was" : `${breachedGates.length} gates were`} forced by raiders and ${breachedGates.length === 1 ? "is" : "are"} being mended (${mendingIn}s left).`
+      : wallCount < 30 && !enclosed ? `Build ${Math.max(0, 30 - wallCount)} more wall tiles and close the perimeter around your town.`
+      : !enclosed ? "Walls do not yet enclose the town — close the open gap in your perimeter."
+      : !allGates.length ? "Add a gate along the enclosing wall so townsfolk and defenders can pass."
+      : !gateInWall ? "Place the gate inside the wall line (touching walls on both sides), not standing alone."
+      : !functionalGate ? "Ensure the gate connects the enclosed interior to the outside."
+      : "Perimeter enclosed with a functional gate.";
+    return { wallCount, wallTiles: wallTileKeys.size, gateCount: allGates.length, intactGates: intactGates.length, breachedGates: breachedGates.length, mendingIn, enclosed, gateInWall, functionalGate, feedback };
+  }
+  /* Automatic post-raid gate mending: damaged and forced gates mend steadily once raiders are cleared */
+  mendGates(dt = 1) {
+    if (!this.forced) this.forced = {};
+    if (!this.gates) this.gates = {};
+    const pace = this.siege ? 0 : (3 + Math.min(4, this.crew || 2)) * dt;
+    for (const qStr of Object.keys(this.forced)) {
+      const q = +qStr;
+      if (!this.siege && this.forced[q] > this.t) this.forced[q] -= dt; /* 2x faster mending once raid ends */
+      if (this.forced[q] <= this.t) {
+        delete this.forced[q];
+        const gx = this.x0 + (q % this.N), gy = this.y0 + ((q / this.N) | 0);
+        const gateB = this.w && this.w.get ? this.w.get(gx, gy).find((b) => b.type === "gate") : null;
+        if (gateB) this.gates[q] = { hp: GATE * MORE(gateB.level) };
+        this.say("gatemended", { x: gx, y: gy });
+      }
+    }
+    if (pace > 0) {
+      for (const qStr of Object.keys(this.gates)) {
+        const q = +qStr, g = this.gates[q];
+        if (!g) continue;
+        const gx = this.x0 + (q % this.N), gy = this.y0 + ((q / this.N) | 0);
+        const gateB = this.w && this.w.get ? this.w.get(gx, gy).find((b) => b.type === "gate") : null;
+        const maxHp = GATE * MORE(gateB && gateB.level);
+        if (g.hp < maxHp) g.hp = Math.min(maxHp, g.hp + pace);
+      }
+    }
   }
   /* NEON-FIX-05: state-aware emergency objective prioritization */
   urgentGoal() {
@@ -587,7 +675,7 @@ export class Realm {
   gateway(m, ux, uy) { let q = -1; for (const f of [.3, .6, .9]) { const k = this.q(m.x + ux * f, m.y + uy * f); if (k >= 0 && this.map()[k] === 4 && !(this.forced[k] > this.t)) { q = k; break; } } if (q < 0 || this.map()[this.q(m.x, m.y)] === 4) return false; const g = this.gates[q] = this.gates[q] || { hp: GATE * MORE((this.w.get(this.x0 + q % this.N, this.y0 + (q / this.N | 0)).find((b) => b.type === "gate") || {}).level) }; if (m.cd <= 0) { m.cd = U[m.u].cd; m.sw = 0; m.act = "swing"; g.hp -= U[m.u].dmg; if (g.hp <= 0) { this.forced[q] = this.t + 75; delete this.gates[q]; this.say("forced", { x: this.x0 + q % this.N, y: this.y0 + (q / this.N | 0) }); } } return true; }
   plunder(m, dt) { if (!m.busy) return; m.busy -= dt; if (m.busy > 0) return; m.busy = 0; const took = {}; for (const r of ["food", "gold", "wood"]) { const n = Math.floor(Math.min(this.res[r], Math.floor((Math.floor(this.res[r] * .03) + 6 * fine(r)) * (r === "gold" && this.finery ? this.finery.loses() : 1)))); this.res[r] -= n; took[r] = n; if (this.siege) this.siege.took[r] = (this.siege.took[r] || 0) + n; } if (this.siege && Object.values(took).some((v) => v > 0)) { let near = null, best = 9; for (const b of (this.w.town ? this.w.town() : [])) { const d = hyp(b.x - m.x, b.y - m.y) * (HOLDS[b.type] ? .6 : 1); if (d < best) { best = d; near = b; } } const key = near ? near.id : `${Math.round(m.x)},${Math.round(m.y)}`, list = this.siege.hit = this.siege.hit || []; let rec = list.find((h) => h.id === key); if (!rec) { rec = { id: key, type: near ? near.type : "store", x: near ? near.x : Math.round(m.x), y: near ? near.y : Math.round(m.y), took: {} }; list.push(rec); } for (const r in took) if (took[r] > 0) rec.took[r] = (rec.took[r] || 0) + took[r]; } m.took = took; this.say("robbed", { m, took }); m.leave = 1; this.prowl(m); }
 
-  step(dt) { this.t += dt; if (this.annals) this.annals.step(dt); if (this.spells) this.spells.step(dt); if (this.hero) this.hero.step(dt); if (this.trio) this.trio.step(dt); if (this.fires) this.fires.step(dt); this.serve(); for (const m of this.men) { if (m.hp <= 0) { m.dead = (m.dead || 0) + dt; continue; } if (m.busy) { this.plunder(m, dt); m.eye -= dt; if (m.eye <= 0) { const e = this.foeOf(m, 2); m.eye = .4; if (e) { m.busy = 0; m.aim = e.id; m.st = "hunt"; } } continue; } this.think(m, dt); } if (this.guns.length) this.battery(dt); this.flights(dt); this.pt = (this.pt || 0) + dt; if (this.pt > .11) { this.pt = 0; this.part(); } this.drill(dt); if (this.haul) this.haul.step(dt); if (this.fellers && !this.instant) this.fellers.step(dt); if (this.trades && !this.instant) this.trades.step(dt); if (this.ward) this.ward.step(dt); if (this.arts) this.arts.step(dt); this.raise(dt); if (this.men.some((m) => m.hp <= 0 && (m.dead > 14 || m.fled))) this.men = this.men.filter((m) => m.hp > 0 || !m.fled && m.dead <= 14); const s = Math.floor(this.t); if (this.fields) { this.ft = (this.ft || 0) + dt; if (this.ft >= .2) { this.fields.step(this.ft); this.ft = 0; } } if (s !== this.sec) { this.sec = s; this.gain(1 / 60); this.raids(); if (this.lair) this.lair.second(); if (this.foe) this.foe.second(); if (this.pact) this.pact.second(); if (this.trio) this.trio.second(); if (this.court) this.court.second(); if (this.graves) this.graves.second(); if (this.comforts) this.comforts.second(); if (this.baths) this.baths.second(); if (this.cellars) this.cellars.second(); if (this.finery) this.finery.second(); if (this.timber) this.timber.second(); if (this.hunt) this.hunt.second(); if (this.hearths) this.hearths.second(); if (this.homes) this.homes.second(); if (this.fires) this.fires.second(); if (this.kit) this.kit.second(); if (this.deep) this.deep.second(); if (this.traders) this.traders.tick(); if (this.people) { this.people.tick(1, Date.now()); /* someone enlisted, came home or fell */ const n = this.men.reduce((a, m) => a + (!m.side && m.hp > 0 && !U[m.u].own ? m.id * 7 + 1 : 0), 0) + Object.values(this.queue).reduce((a, q) => a + q.length, 0) * 1e6; if (n !== this.muster) { this.muster = n; this.census(); } } /* rest closes a scratch, and no more than that; the rest is the healer's work (ward.js) */ if (this.ward) { for (const m of this.men) if (!m.side && m.hp > 0 && m.hp < m.max * .6 && m.st === "stand") m.hp = Math.min(m.max * .6, m.hp + .12); } else if (this.has.healer) for (const m of this.men) if (!m.side && m.hp > 0 && m.hp < m.max && m.st === "stand") m.hp = Math.min(m.max, m.hp + 1.5 * Math.min(8, this.heals)); } }
+  step(dt) { this.t += dt; if (this.annals) this.annals.step(dt); if (this.spells) this.spells.step(dt); if (this.hero) this.hero.step(dt); if (this.trio) this.trio.step(dt); if (this.fires) this.fires.step(dt); this.serve(); for (const m of this.men) { if (m.hp <= 0) { m.dead = (m.dead || 0) + dt; continue; } if (m.busy) { this.plunder(m, dt); m.eye -= dt; if (m.eye <= 0) { const e = this.foeOf(m, 2); m.eye = .4; if (e) { m.busy = 0; m.aim = e.id; m.st = "hunt"; } } continue; } this.think(m, dt); } if (this.guns.length) this.battery(dt); this.flights(dt); this.pt = (this.pt || 0) + dt; if (this.pt > .11) { this.pt = 0; this.part(); } this.drill(dt); if (this.haul) this.haul.step(dt); if (this.fellers && !this.instant) this.fellers.step(dt); if (this.trades && !this.instant) this.trades.step(dt); if (this.ward) this.ward.step(dt); if (this.arts) this.arts.step(dt); this.raise(dt); if (this.men.some((m) => m.hp <= 0 && (m.dead > 14 || m.fled))) this.men = this.men.filter((m) => m.hp > 0 || !m.fled && m.dead <= 14); const s = Math.floor(this.t); if (this.fields) { this.ft = (this.ft || 0) + dt; if (this.ft >= .2) { this.fields.step(this.ft); this.ft = 0; } } if (s !== this.sec) { this.sec = s; this.gain(1 / 60); this.raids(); this.mendGates(1); if (this.lair) this.lair.second(); if (this.foe) this.foe.second(); if (this.pact) this.pact.second(); if (this.trio) this.trio.second(); if (this.court) this.court.second(); if (this.graves) this.graves.second(); if (this.comforts) this.comforts.second(); if (this.baths) this.baths.second(); if (this.cellars) this.cellars.second(); if (this.finery) this.finery.second(); if (this.timber) this.timber.second(); if (this.hunt) this.hunt.second(); if (this.hearths) this.hearths.second(); if (this.homes) this.homes.second(); if (this.fires) this.fires.second(); if (this.kit) this.kit.second(); if (this.deep) this.deep.second(); if (this.traders) this.traders.tick(); if (this.people) { this.people.tick(1, Date.now()); /* someone enlisted, came home or fell */ const n = this.men.reduce((a, m) => a + (!m.side && m.hp > 0 && !U[m.u].own ? m.id * 7 + 1 : 0), 0) + Object.values(this.queue).reduce((a, q) => a + q.length, 0) * 1e6; if (n !== this.muster) { this.muster = n; this.census(); } } /* rest closes a scratch, and no more than that; the rest is the healer's work (ward.js) */ if (this.ward) { for (const m of this.men) if (!m.side && m.hp > 0 && m.hp < m.max * .6 && m.st === "stand") m.hp = Math.min(m.max * .6, m.hp + .12); } else if (this.has.healer) for (const m of this.men) if (!m.side && m.hp > 0 && m.hp < m.max && m.st === "stand") m.hp = Math.min(m.max, m.hp + 1.5 * Math.min(8, this.heals)); } }
   advance(dt) { this.acc += clamp(dt, 0, 1.5); let n = 0; while (this.acc + 1e-9 >= STEP && n < 15) { this.step(STEP); this.acc -= STEP; n++; } this.acc = Math.max(0,this.acc); return this.acc / STEP; }
 
   /* ---- keeping ---- */
