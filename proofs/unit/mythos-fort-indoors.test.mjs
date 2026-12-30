@@ -40,12 +40,12 @@ test("walls stand from the floor to the ceiling, not only as high as a shoulder"
   for (const { key, q } of ALL) {
     const p = q.mesh.p; let top = 0; for (let i = 1; i < p.length; i += 3) { assert.ok(Number.isFinite(p[i]), key); top = Math.max(top, p[i]); }
     assert.ok(top > q.y + q.H - .001, `${key}: the ceiling`); assert.ok(q.H > .26, `${key}: ${q.H}`);
-    for (const r of q.rooms) if (!r.round) for (let s = 0; s < 4; s++) { const L = s & 1 ? r.z1 - r.z0 : r.x1 - r.x0, H = q.holes(r, s); const whole = strips(L, q.H, H).reduce((n, [a, b, c, d]) => n + (b - a) * (d - c), 0) + H.reduce((n, h) => n + (Math.min(h[1], L / 2) - Math.max(h[0], -L / 2)) * (h[3] - h[2]), 0); assert.ok(Math.abs(whole - L * q.H) < L * q.H * .03, `${key} side ${s}: ${whole.toFixed(3)} of ${(L * q.H).toFixed(3)}`); }
+    for (const r of q.rooms) if (!r.round) for (let s = 0; s < 4; s++) { const L = s & 1 ? r.z1 - r.z0 : r.x1 - r.x0, H = q.holes(r, s); const whole = strips(L, r.H, H).reduce((n, [a, b, c, d]) => n + (b - a) * (d - c), 0) + H.reduce((n, h) => n + (Math.min(h[1], L / 2) - Math.max(h[0], -L / 2)) * (h[3] - h[2]), 0); assert.ok(Math.abs(whole - L * r.H) < L * r.H * .03, `${key} side ${s}: ${whole.toFixed(3)} of ${(L * r.H).toFixed(3)}`); }
   }
 });
 
 test("the windows are the ones he sees from the street", () => {
-  let n = 0; for (const { key, S, q } of ALL) for (const w of q.windows) { n++; assert.ok(S.windows.some((o) => Math.hypot(o.x - w.x, o.z - w.z) < .13 && o.nx * w.nx + o.nz * w.nz > .9), `${key}: a window that the house doesn't have`); assert.ok(w.y >= q.y && w.y + w.h <= q.y + q.H, key); }
+  let n = 0; for (const { key, S, q } of ALL) for (const w of q.windows) { n++; assert.ok(S.windows.some((o) => Math.hypot(o.x - w.x, o.z - w.z) < .13 && o.nx * w.nx + o.nz * w.nz > .9), `${key}: a window that the house doesn't have`); assert.ok(w.y >= q.y && w.y + w.h <= q.y + q.rooms[w.room].H, key); }
   assert.ok(n > 1200, `${n} windows`);
   /* a home whose walls stand further in than its rooms end has them too */ assert.ok(ALL.find((a) => a.key.endsWith("_house:3") && !a.f).q.windows.length >= 6);
 });
@@ -112,7 +112,7 @@ test("a box taken out of a wall leaves the rest of it whole", () => {
 test("from the street he looks in through every window and door, and from the rooms out", () => {
   for (const { key, q, l } of GROUND) {
     if (l === 1) continue; const H = new Shell(q, key, model), M = H.low; assert.equal(H.leaves.length, q.doors.length, key);
-    for (const w of [...q.windows, ...q.doors]) { const y = w.y + w.h / 2, a = [w.x - w.nx * .06, y, w.z - w.nz * .06], b = [w.x + w.nx * .036, y, w.z + w.nz * .036]; assert.equal(hits(M, a, b), 0, `${key}: something of the house stands in a hole at ${w.x.toFixed(2)}, ${w.z.toFixed(2)}`); }
+    for (const w of [...q.windows, ...q.doors]) { /* colored glass stays where it is */ if (w.stained) continue; const y = w.y + w.h / 2, a = [w.x - w.nx * .06, y, w.z - w.nz * .06], b = [w.x + w.nx * .036, y, w.z + w.nz * .036]; assert.equal(hits(M, a, b), 0, `${key}: something of the house stands in a hole at ${w.x.toFixed(2)}, ${w.z.toFixed(2)}`); }
     for (const v of H.leaves) { assert.ok(v.mesh.idx.length > 60 && [v.x, v.y, v.z, v.yaw].every(Number.isFinite), key); }
   }
 });

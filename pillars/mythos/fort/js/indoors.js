@@ -38,11 +38,11 @@ export const spot = (r, s, u, o) => {
 /* what a building's model says of itself: the doors and windows it draws, looking out along nx, nz. A window is a pane of glass
    that can be lit (o.win), whoever draws it: build.js, homes.js or a building's own file. A pane that lies or leans is a skylight */
 export function survey(key, model) {
-  const B = new Mesh(0), doors = [], windows = []; B.rooms = [];
-  const door = B.door, poly = B.poly;
+  const B = new Mesh(0), doors = [], windows = [], bits = []; B.rooms = [];
+  const door = B.door, poly = B.poly; let own_ = 0;
   B.door = function (w, h, o) {
     const a = this.pt([0, 0, 0]), n = this.dir([0, 0, 1]), k = this.T.k;
-    doors.push({ x: a[0], y: a[1], z: a[2], nx: n[0], nz: n[2], w: w * k, h: h * k }); return door.call(this, w, h, o);
+    doors.push({ x: a[0], y: a[1], z: a[2], nx: n[0], nz: n[2], w: w * k, h: h * k }); own_++; try { return door.call(this, w, h, o); } finally { own_--; }
   };
   B.poly = function (pts, o) {
     if (o.win && o.m === M.GLASS) {
@@ -54,9 +54,21 @@ export function survey(key, model) {
         windows.push({ x: m * Z + d * X, y: y0, z: -m * X + d * Z, nx: X, nz: Z, w: u1 - u0, h: y1 - y0 });
       }
     }
+    /* a pointed leaf of oak, as a church has it, is a door too */
+    if (!own_ && o.m === M.PLANK && pts.length > 6 && !o.n) { const q = pts.map((v) => this.pt(v)), y = q.map((v) => v[1]), n = this.dir([0, 0, 1]), u = q.map((v) => v[0] * n[2] - v[2] * n[0]), w = Math.max(...u) - Math.min(...u), y0 = Math.min(...y), h = Math.max(...y) - y0, m = (Math.max(...u) + Math.min(...u)) / 2, d = q[0][0] * n[0] + q[0][2] * n[2]; if (Math.abs(n[1]) < .1 && w > .12 && w < .40 && h > .22 && h < .7 && y0 < .34) doors.push({ x: m * n[2] + d * n[0], y: y0, z: -m * n[0] + d * n[2], nx: n[0], nz: n[2], w, h }); }
+    /* colored glass is not a pane that is lit: every piece of it glows in its own color */
+    if (o.m === M.GLOW && !o.n) {
+      const q = pts.map((v) => this.pt(v)), [a, b, c] = q, ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2], nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = hyp(nx, ny, nz) || 1, X = Math.round(nx / l), Z = Math.round(nz / l);
+      if (Math.abs(nx / l) > .97 || Math.abs(nz / l) > .97) { const u = q.map((v) => v[0] * Z - v[2] * X), y = q.map((v) => v[1]); bits.push({ X, Z, d: a[0] * X + a[2] * Z, u0: Math.min(...u), u1: Math.max(...u), y0: Math.min(...y), y1: Math.max(...y), q, c: o.c }); }
+    }
     return poly.call(this, pts, o);
   };
   try { model(B, key); } catch (_) { /* what it has said so far still holds */ }
+  /* the pieces that lie side by side in one plane are one window */
+  const own = bits.map((_, i) => i), root = (i) => (own[i] === i ? i : (own[i] = root(own[i]))), G = .014;
+  for (let i = 0; i < bits.length; i++) for (let j = i + 1; j < bits.length; j++) { const a = bits[i], b = bits[j]; if (a.X === b.X && a.Z === b.Z && Math.abs(a.d - b.d) < .014 && a.u0 < b.u1 + G && b.u0 < a.u1 + G && a.y0 < b.y1 + G && b.y0 < a.y1 + G) own[root(i)] = root(j); }
+  const sets = new Map(); bits.forEach((b, i) => { const k = root(i); if (!sets.has(k)) sets.set(k, []); sets.get(k).push(b); });
+  for (const L of sets.values()) { const u0 = Math.min(...L.map((b) => b.u0)), u1 = Math.max(...L.map((b) => b.u1)), y0 = Math.min(...L.map((b) => b.y0)), y1 = Math.max(...L.map((b) => b.y1)), { X, Z, d } = L[0], m = (u0 + u1) / 2; if (L.length < 3 || u1 - u0 < .045 || u1 - u0 > .7 || y1 - y0 < .08) continue; windows.push({ x: m * Z + d * X, y: y0, z: -m * X + d * Z, nx: X, nz: Z, w: u1 - u0, h: y1 - y0, stained: L }); }
   /* the drawing itself is kept for the shell and the yard: a large house takes a while to draw */ return { doors, windows, mesh: B };
 }
 
@@ -221,6 +233,7 @@ export function join(rooms, S, cover, ground = true) {
   }
   for (const [i, j] of pairs) {
     if (root(i) === root(j)) continue; const a = rooms[i], b = rooms[j]; if (a.round || b.round) continue; let best = null;
+    /* between a high nave and its aisles there is a row of arches */ if (Math.abs((a.H || 0) - (b.H || 0)) > .1) { let row = false; for (const s of [0, 1, 2, 3]) { const x = s & 1, gap = s === 0 ? b.z0 - a.z1 : s === 1 ? b.x0 - a.x1 : s === 2 ? a.z0 - b.z1 : a.x0 - b.x1, lo = Math.max(x ? a.z0 : a.x0, x ? b.z0 : b.x0) + THICK, hi = Math.min(x ? a.z1 : a.x1, x ? b.z1 : b.x1) - THICK; if (Math.abs(gap) > .05 || hi - lo < .3) continue; const n = Math.max(1, Math.round((hi - lo) / .42)), w = (hi - lo) / n; for (let k = 0; k < n; k++) { const m = lo + (k + .5) * w, P = x ? [a.x1, m] : [m, a.z1]; a.doors.push({ s, u: along(a, s, ...P)[0], w: w - .08, way: true, arch: 1 }); b.doors.push({ s: (s + 2) % 4, u: along(b, (s + 2) % 4, ...P)[0], w: w - .08, way: true, arch: 1 }); } row = true; } if (row) { tie(i, j); continue; } }
     for (const s of [0, 1, 2, 3]) {
       const t = (s + 2) % 4, gap = s === 0 ? b.z0 - a.z1 : s === 1 ? b.x0 - a.x1 : s === 2 ? a.z0 - b.z1 : a.x0 - b.x1; if (gap > .10 || gap < -2 * THICK - .12) continue;
       const x = s & 1, lo = Math.max(x ? a.z0 : a.x0, x ? b.z0 : b.x0) + THICK, hi = Math.min(x ? a.z1 : a.x1, x ? b.z1 : b.x1) - THICK; if (hi - lo < WAY + .02) continue;
@@ -236,7 +249,7 @@ export function join(rooms, S, cover, ground = true) {
     if (root(i) !== i) continue; const L = rooms.filter((_, j) => root(j) === i); if (L.some((r) => r.doors.some((d) => !d.way))) continue; let best = null;
     for (const r of L) for (let s = 0; s < 4; s++) {
       if (r.part[s] || r.round) continue; const half = lenOf(r, s) / 2 - THICK - .09; if (half < 0) continue;
-      const drawn = S.doors.filter((e) => sideOf(e.nx, e.nz) === s).map((e) => [...along(r, s, e.x, e.z), e.w]).filter((q) => Math.abs(q[1]) < .12 && Math.abs(q[0]) < half + .03);
+      const drawn = S.doors.filter((e) => sideOf(e.nx, e.nz) === s).map((e) => [...along(r, s, e.x, e.z), e.w]).filter((q) => Math.abs(q[1]) < .145 && Math.abs(q[0]) < half + .03);
       for (const u of [...drawn.map((q) => q[0]), 0, -half * .5, half * .5, -half, half]) {
         const [x, z] = spot(r, s, u, -.12); if (rooms.some((q) => q !== r && x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1)) continue;
         /* the front of a house is where people come from */ const is = drawn.find((q) => q[0] === u), much = cover.before(r, s, u, .15) * 2 + (is ? -20 : 0) + [0, 3, 6, 3][s] + Math.abs(u) * .5; if (!best || much < best.much) best = { much, r, s, u, w: is ? clamp(is[2], .13, .30) : .16 };
@@ -250,9 +263,14 @@ export function join(rooms, S, cover, ground = true) {
 /* ---------- walls ---------- */
 /* a wall L long and H high with holes in it, as boards [u0, u1, v0, v1]: whole between the holes, filled up under and over each */
 export function strips(L, H, holes) {
-  const Q = holes.map((h) => [clamp(h[0], -L / 2, L / 2), clamp(h[1], -L / 2, L / 2), Math.max(0, h[2]), Math.min(H, h[3])]).filter((h) => h[1] - h[0] > .01 && h[3] - h[2] > .01).sort((a, b) => a[0] - b[0]), out = []; let u = -L / 2;
-  for (const [a, b, c, d] of Q) { const A = Math.max(a, u); if (A - u > .004) out.push([u, A, 0, H]); if (b <= A + .004) continue; if (c > .004) out.push([A, b, 0, c]); if (H - d > .004) out.push([A, b, d, H]); u = b; }
-  if (L / 2 - u > .004) out.push([u, L / 2, 0, H]); return out;
+  const Q = holes.map((h) => [clamp(h[0], -L / 2, L / 2), clamp(h[1], -L / 2, L / 2), Math.max(0, h[2]), Math.min(H, h[3])]).filter((h) => h[1] - h[0] > .01 && h[3] - h[2] > .01), out = [];
+  const U = [...new Set([-L / 2, L / 2, ...Q.flatMap((h) => [h[0], h[1]])])].sort((a, b) => a - b); let last = null;
+  for (let i = 0; i < U.length - 1; i++) {
+    const a = U[i], b = U[i + 1]; if (b - a < .004) continue; const m = (a + b) / 2, V = []; let v = 0; for (const h of Q.filter((h) => m > h[0] && m < h[1]).sort((p, q) => p[2] - q[2])) { if (h[2] - v > .004) V.push([v, h[2]]); v = Math.max(v, h[3]); } if (H - v > .004) V.push([v, H]);
+    /* a board goes on as long as nothing changes */ if (last && last.b === a && last.V.length === V.length && last.V.every((q, k) => q[0] === V[k][0] && q[1] === V[k][1])) { for (const q of last.out) q[1] = b; last.b = b; continue; }
+    const now = V.map(([c, d]) => [a, b, c, d]); out.push(...now); last = { b, V, out: now };
+  }
+  return out;
 }
 /* what is left of a rectangle when others are taken out of it */
 export function rest(r, L) {
@@ -269,14 +287,20 @@ export function rest(r, L) {
 export function clearWays(B, rooms, y) {
   let n = 0; const p = B.p, box = B.pieces.map(([i0, i1]) => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (let i = i0; i < i1; i++) { const v = B.idx[i] * 3, x = p[v], z = p[v + 2]; if (x < a) a = x; if (x > b) b = x; if (z < c) c = z; if (z > d) d = z; } return [a, b, c, d]; });
   for (const r of rooms) for (const d of r.doors) {
-    const hit = new Set(), [mx, mz] = spot(r, d.s, d.u, .09), R = .20; for (let k = 0; k < B.pieces.length; k++) {
+    const hit = new Set(), [mx, mz] = spot(r, d.s, d.u, .10), R = .24; for (let k = 0; k < B.pieces.length; k++) {
       const q = box[k]; if (q[0] > mx + R || q[1] < mx - R || q[2] > mz + R || q[3] < mz - R) continue;
       const [i0, i1] = B.pieces[k]; if (i1 <= i0) continue; let in_ = false;
-      for (let i = i0; i < i1 && !in_; i++) { const v = B.idx[i] * 3, h = p[v + 1] - y; if (h < .045 || h > .23) continue; const [u, off] = along(r, d.s, p[v], p[v + 2]); in_ = off < -r.t[d.s] + .004 && off > -.17 && Math.abs(u - d.u) < Math.min(d.w / 2 - .02, .07); }
+      for (let i = i0; i < i1 && !in_; i++) { const v = B.idx[i] * 3, h = p[v + 1] - y; if (h < .045 || h > .23) continue; const [u, off] = along(r, d.s, p[v], p[v + 2]); in_ = off < -r.t[d.s] + .004 && off > -(d.arch ? .22 : .17) && Math.abs(u - d.u) < Math.min(d.w / 2 - .02, .07); }
       if (in_) hit.add(k);
     }
     for (const k of [...hit].sort((a, b) => b - a)) { const [i0, i1] = B.pieces[k], c = i1 - i0; B.idx.splice(i0, c); for (const q of B.pieces) if (q[0] >= i1) { q[0] -= c; q[1] -= c; } B.pieces[k] = [i0, i0, B.pieces[k][2]]; n++; }
   }
+  return n;
+}
+
+/* what the drawing has set against a wall that in truth stands further in would be out in the street: it is not set down */
+export function shutOut(B, rooms) {
+  let n = 0; const p = B.p; for (const r of rooms) if (!r.round) for (let s = 0; s < 4; s++) if (r.from[s] > .085) for (let k = B.pieces.length - 1; k >= 0; k--) { const [i0, i1, T] = B.pieces[k]; if (i1 <= i0) continue; let far = -9, u0 = 9; for (let i = i0; i < i1; i++) { const v = B.idx[i] * 3, [u, off] = along(r, s, p[v], p[v + 2]); if (off > far) far = off; if (Math.abs(u) < u0) u0 = Math.abs(u); } if (far < -r.from[s] || far > .02 || u0 > lenOf(r, s) / 2) continue; const c = i1 - i0; B.idx.splice(i0, c); for (const q of B.pieces) if (q[0] >= i1) { q[0] -= c; q[1] -= c; } B.pieces[k] = [i0, i0, T]; n++; }
   return n;
 }
 
@@ -290,7 +314,11 @@ export class Floor {
   *steps(I, S, f) {
     const q = hear(I, f); yield; this.f = f; this.y = q.y; /* a low hut has nothing over it but its roof: there he may stand up straight */ this.H = Math.max(I.storey - .016, f + 1 < I.floors ? 0 : .30); this.S = S; this.uses = q.uses; this.mesh = q.mesh; this.loft = new Mesh(0); this.doors = []; this.ways = []; this.windows = [];
     /* the rooms over it: where there is none there is the roof */ const over = f + 1 < I.floors ? hear(I, f + 1, true).rooms : [], under = (r) => { const x = (r.x0 + r.x1) / 2, z = (r.z0 + r.z1) / 2; return over.some((o) => x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1); };
-    yield; this.cover = new Cover(q.mesh, q.y); this.rooms = join(q.rooms, S, this.cover, !f); this.left = clearWays(q.mesh, this.rooms, q.y); if (this.left) { yield; this.cover = new Cover(q.mesh, q.y); } yield; yield* this.finish();
+    
+    /* a church is as high as its upper windows, not as the storey of a house */ for (const r of q.rooms) { r.H = this.H; if (I.floors === 1 && !r.round) for (const w of S.windows) if (w.stained) { const e = sideOf(w.nx, w.nz), [u, off] = along(r, e, w.x, w.z); if (Math.abs(off) < .10 && Math.abs(u) < lenOf(r, e) / 2 - .04) r.H = Math.max(r.H, w.y + w.h + .05 - this.y); } }
+    /* what was its door in the drawing leads into the aisle that was built on later */ for (const r of q.rooms) if (r.H > this.H + .1) r.doors = r.doors.filter((d) => { const [x, z] = spot(r, d.s, d.u, -.07); return d.way || !q.rooms.some((o) => o !== r && x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1); });
+    yield; this.cover = new Cover(q.mesh, q.y); this.rooms = join(q.rooms, S, this.cover, !f); this.rooms.forEach((r) => this.depth(r)); this.left = shutOut(q.mesh, this.rooms) + clearWays(q.mesh, this.rooms, q.y); if (this.left) { yield; this.cover = new Cover(q.mesh, q.y); } 
+    yield; yield* this.finish();
     const done = []; for (const r of this.rooms) { yield; r.flat = under(r) || !!I.say; r.at = done.length; this.depth(r); if (r.round) this.tower(r); else this.room(r); 
       /* what is under the roof is drawn by itself: from the street it isn't shown, since the real roof may lie lower there */ if (r.flat) this.ceiling(r, done.filter((o) => !o.round)); else { const B = this.mesh; this.mesh = this.loft; this.ceiling(r, done.filter((o) => !o.round)); this.mesh = B; } done.push(r); }
   }
@@ -301,64 +329,66 @@ export class Floor {
     for (const { T, w, d } of B.tops) if (kept(T) && w > .16) as(T, () => { const L = []; if (w > .4) for (let x = -Math.floor((w - .2) / .34) * .17; x <= w / 2 - .06; x += .34) L.push([x + .025, 0]); else L.push([w / 2 - .022, -d / 2 + .022]); for (const [x, z] of L) { const p = B.pt([x, .15, z]); if (B.wicks.some((q) => hyp(q[0] - p[0], q[2] - p[2]) < .16)) continue; B.cyl(x, .114, z, .011, .0025, 12, { m: M.METAL, c: "#b08a3e" }); const t = .013 + .008 * h1(p[0] * 7 + p[2] * 5); B.cyl(x, .1165, z, .0034, t, 9, { m: 0, win: CLAY, c: "#efe6cc" }); B.wicks.push(B.pt([x, .1165 + t + .008, z])); B.lathe(x, z, [[.0006, .1165 + t + .001], [.0026, .1165 + t + .005], [.0022, .1165 + t + .009], [.0008, .1165 + t + .014], [0, .1165 + t + .018]], 8, { m: M.GLOW, c: "#ffd889", ao: .5 }); } });
     for (const q of B.wicks) B.lamps.push({ q, k: .15, w: 0 });
     /* in a great hall a wheel of iron with eight candles hangs over the middle of it, or two */
-    for (const r of this.rooms) { const w = r.x1 - r.x0, d = r.z1 - r.z0, n = r.round || w * d < 2.2 ? 0 : Math.min(3, Math.round(w * d / 2.4)); for (let i = 0; i < n; i++) { const t = (i + .5) / n - .5, x = (r.x0 + r.x1) / 2 + (w > d ? t * w : 0), z = (r.z0 + r.z1) / 2 + (w > d ? 0 : t * d), y = this.y + Math.max(.268, H - .058), I = { m: M.METAL, c: "#3a3633", ao: 1 };
+    for (const r of this.rooms) { const { H } = r, w = r.x1 - r.x0, d = r.z1 - r.z0, n = r.round || w * d < 2.2 ? 0 : Math.min(3, Math.round(w * d / 2.4)); for (let i = 0; i < n; i++) { const t = (i + .5) / n - .5, x = (r.x0 + r.x1) / 2 + (w > d ? t * w : 0), z = (r.z0 + r.z1) / 2 + (w > d ? 0 : t * d), y = this.y + Math.max(.268, Math.min(H, .60) - .058), I = { m: M.METAL, c: "#3a3633", ao: 1 };
       B.ring(x, y, z, .062, .0028, 28, I); for (let j = 0; j < 4; j++) { const a = j * HP, u = x + Math.cos(a) * .062, v = z + Math.sin(a) * .062; B.bar([u, y, v], [x, y + .034, z], .002, I); B.bar([x, y, z], [u, y, v], .0026, I); } B.bar([x, y + .034, z], [x, this.y + H + .01, z], .003, I);
       for (let j = 0; j < 8; j++) { const a = (j + .5) * PI / 4, u = x + Math.cos(a) * .062, v = z + Math.sin(a) * .062, h = .010 + .005 * h1(j + x * 9 + z); B.cyl(u, y + .002, v, .0030, h, 8, { m: 0, win: CLAY, c: "#efe6cc" }); B.lathe(u, v, [[.0006, y + h + .003], [.0022, y + h + .006], [.0008, y + h + .011], [0, y + h + .014]], 6, { m: M.GLOW, c: "#ffd070", ao: .5 }); } B.lamps.push({ q: [x, y - .012, z], k: .80, w: .7 }); } }
     /* a lantern: iron, four small panes, on a hook in the beam */
     for (const r of this.rooms) { const x = (r.x0 + r.x1) / 2, z = (r.z0 + r.z1) / 2; if (r.round && r.round < .2 || B.lamps.some(({ q }) => q[0] > r.x0 && q[0] < r.x1 && q[2] > r.z0 && q[2] < r.z1)) continue;
-      const y = this.y + Math.max(.262, H - .058), I = { m: M.METAL, c: "#3a3633", ao: 1 }; B.bar([x, y + .038, z], [x, this.y + H + .01, z], .0025, I); B.lathe(x, z, [[.0135, y], [.0145, y + .003], [.0125, y + .004]], 8, { ...I, m: M.METAL }); B.lathe(x, z, [[.0145, y + .027], [.0060, y + .036], [.0020, y + .040]], 8, I); for (let i = 0; i < 4; i++) { const a = PI / 4 + i * HP, u = x + Math.cos(a) * .0118, v = z + Math.sin(a) * .0118; B.bar([u, y + .003, v], [u, y + .028, v], .0018, I); }
+      const { H } = r, y = this.y + Math.max(.262, Math.min(H, .40) - .058), I = { m: M.METAL, c: "#3a3633", ao: 1 }; B.bar([x, y + .038, z], [x, this.y + H + .01, z], .0025, I); B.lathe(x, z, [[.0135, y], [.0145, y + .003], [.0125, y + .004]], 8, { ...I, m: M.METAL }); B.lathe(x, z, [[.0145, y + .027], [.0060, y + .036], [.0020, y + .040]], 8, I); for (let i = 0; i < 4; i++) { const a = PI / 4 + i * HP, u = x + Math.cos(a) * .0118, v = z + Math.sin(a) * .0118; B.bar([u, y + .003, v], [u, y + .028, v], .0018, I); }
       B.blob(x, y + .015, z, .0036, { m: M.GLOW, c: "#ffd070", seed: 1, tiny: 1 }); B.lamps.push({ q: [x, y + .012, z], k: .55, w: .5 }); }
   }
   /* The walls of the model aren't always where the rooms end (a cottage's stand a hand further in). A wall fills what lies between the
      two, or its windows would hang behind it: from: how far in from the room's edge it begins; to: where the room begins */
   depth(r) {
-    r.from = []; r.to = []; for (let s = 0; s < 4; s++) { let d = 0; for (const w of this.S.windows) { if (sideOf(w.nx, w.nz) !== s) continue; const [u, off] = along(r, s, w.x, w.z), v = w.y - this.y; if (off < -.004 && off > -.075 && Math.abs(u) < lenOf(r, s) / 2 && v > -.05 && v < this.H) d = Math.max(d, -off); } r.from[s] = r.part[s] ? 0 : d + BACK; r.to[s] = r.part[s] ? .012 : Math.max(THICK, r.from[s] + .008); }
+    r.from = []; r.to = []; for (let s = 0; s < 4; s++) { let d = 0; for (const w of this.S.windows) { if (sideOf(w.nx, w.nz) !== s) continue; const [u, off] = along(r, s, w.x, w.z), v = w.y - this.y; if (off < -.004 && off > (w.stained ? -.20 : -.075) && Math.abs(u) < lenOf(r, s) / 2 && v > -.05 && v < this.H) d = Math.max(d, -off); } r.from[s] = r.part[s] ? 0 : d + BACK; r.to[s] = r.part[s] ? .012 : Math.max(THICK, r.from[s] + .008); }
   }
   /* the holes in wall s of room r: [from, to, sill, top, kind] */
   holes(r, s) {
-    const half = lenOf(r, s) / 2, H = this.H, out = [];
+    const half = lenOf(r, s) / 2, H = r.H, out = [];
     /* one hall with a neighbor: no wall at all where the neighbor's floor goes on */
-    if (!r.part[s]) for (const o of this.rooms) { if (o === r || o.round) continue; const c = clear(o), [x0, z0] = spot(r, s, -half, THICK / 2), [x1, z1] = spot(r, s, half, THICK / 2), side = s & 1; if (side ? x0 < c.x0 || x0 > c.x1 : z0 < c.z0 || z0 > c.z1) continue; const P = side ? [[x0, c.z0], [x0, c.z1]] : [[c.x0, z0], [c.x1, z0]], [a, b] = P.map((q) => along(r, s, ...q)[0]).sort((a, b) => a - b), A = Math.max(a, -half), E = Math.min(b, half); if (E - A > .02) out.push([A, E, 0, H, "open"]); }
-    const free = (a, b) => !out.some((q) => a < q[1] + .012 && b > q[0] - .012);
-    for (const d of r.doors) if (d.s === s) { let top = d.way ? LINTEL : .285, lies = 0; if (!d.way) for (const e of this.S.doors) { const [u, off] = along(r, s, e.x, e.z); if (sideOf(e.nx, e.nz) === s && Math.abs(u - d.u) < .08 && Math.abs(off) < .16) { top = e.y + e.h - this.y - .004; lies = off; } } if (free(d.u - d.w / 2, d.u + d.w / 2)) out.push([d.u - d.w / 2, d.u + d.w / 2, 0, clamp(top, .24, H - .02), d.way ? "way" : "door", lies]); }
+    if (!r.part[s]) for (const o of this.rooms) { if (o === r || o.round) continue; const c = clear(o), [x0, z0] = spot(r, s, -half, THICK / 2), [x1, z1] = spot(r, s, half, THICK / 2), side = s & 1; if (side ? x0 < c.x0 || x0 > c.x1 : z0 < c.z0 || z0 > c.z1) continue; const P = side ? [[x0, c.z0], [x0, c.z1]] : [[c.x0, z0], [c.x1, z0]], [a, b] = P.map((q) => along(r, s, ...q)[0]).sort((a, b) => a - b), A = Math.max(a, -half), E = Math.min(b, half); if (E - A > .02) out.push([A, E, 0, Math.min(H, o.H), "open"]); }
+    const free = (a, b, c = 0, d = 9) => !out.some((q) => a < q[1] + .012 && b > q[0] - .012 && c < q[3] + .02 && d > q[2] - .02);
+    for (const d of r.doors) if (d.s === s) { let top = d.arch ? .30 : d.way ? LINTEL : .285, lies = 0; let c = d.u, w = d.w, near = .46; if (!d.way) for (const e of this.S.doors) { const [u, off] = along(r, s, e.x, e.z); if (sideOf(e.nx, e.nz) === s && Math.abs(u - d.u) < .08 && off > -.16 && Math.abs(off) < near) { near = Math.abs(off); top = e.y + e.h - this.y - .004; lies = off; /* a door at the front of a porch of its own: the way to it is as wide as that door */ if (off > .05) { c = u; w = e.w; } } } if (free(c - w / 2, c + w / 2)) out.push([c - w / 2, c + w / 2, 0, clamp(top, .24, H - .02), d.way ? "way" : "door", lies]); }
     if (!r.part[s]) for (const w of this.S.windows) {
-      if (sideOf(w.nx, w.nz) !== s || Math.max(Math.abs(w.nx), Math.abs(w.nz)) < .95) continue; const [u, off] = along(r, s, w.x, w.z), v = w.y - this.y, h = [u - w.w / 2, u + w.w / 2, Math.max(v, SILL), Math.min(v + w.h, H - .03), "window", off];
-      if (Math.abs(off) > .10 || h[0] < -half + THICK || h[1] > half - THICK || h[3] - h[2] < .035 || !free(h[0], h[1])) continue;
-      const [x, z] = spot(r, s, u, -.12); if (this.rooms.some((o) => o !== r && x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1)) continue; out.push(h);
+      if (sideOf(w.nx, w.nz) !== s || Math.max(Math.abs(w.nx), Math.abs(w.nz)) < .95) continue; const [u, off] = along(r, s, w.x, w.z), v = w.y - this.y, h = [u - w.w / 2, u + w.w / 2, Math.max(v, SILL), Math.min(v + w.h, H - .03), "window", off, w.stained];
+      if (Math.abs(off) > .10 || h[0] < -half + THICK || h[1] > half - THICK || h[3] - h[2] < .035 || !free(h[0], h[1], h[2], h[3])) continue;
+      const [x, z] = spot(r, s, u, -.12); if (this.rooms.some((o) => o !== r && x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1 && h[2] < o.H)) continue; out.push(h);
     }
     return out;
   }
   /* a board on wall s of r: u along it, v over the floor, o in from the room's edge */
   put(r, s, u, v, o, w, h, d, q) { const [x, z, a] = spot(r, s, u, o); this.mesh.at(x, this.y + v, z, a, (B) => B.box(0, 0, 0, w, h, d, { bottom: 1, ...q })); }
-  note(L, r, s, h) { const o = (r.from[s] + r.to[s]) / 2, [x, z] = spot(r, s, (h[0] + h[1]) / 2, o); L.push({ x, z, y: this.y + h[2], w: h[1] - h[0], h: h[3] - h[2], nx: OUT[s][0], nz: OUT[s][1], room: r.at }); }
+  note(L, r, s, h) { const o = (r.from[s] + r.to[s]) / 2, [x, z] = spot(r, s, (h[0] + h[1]) / 2, o); L.push({ x, z, y: this.y + h[2], w: h[1] - h[0], h: h[3] - h[2], nx: OUT[s][0], nz: OUT[s][1], room: r.at, deep: h[4] === "door" && h[5] > .05 ? h[5] : 0 }); }
   room(r) {
-    const { H } = this, stone = r.wall.m !== M.PLASTER, beam = { m: M.PLANK, c: stone ? OLD : DARK, ao: 1 }, trim = stone ? { m: M.ASHLAR, c: tone(r.wall.c, .90), ao: 1 } : beam;
+    const { H } = r, stone = r.wall.m !== M.PLASTER, beam = { m: M.PLANK, c: stone ? OLD : DARK, ao: 1 }, trim = stone ? { m: M.ASHLAR, c: tone(r.wall.c, .90), ao: 1 } : beam;
     for (let s = 0; s < 4; s++) {
       const L = lenOf(r, s), holes = this.holes(r, s), a = r.from[s], T = r.to[s], put = (...q) => this.put(r, s, ...q);
       for (const [u0, u1, v0, v1] of strips(L, H, holes)) put((u0 + u1) / 2, v0, (a + T) / 2, u1 - u0, v1 - v0, T - a, r.part[s] ? { m: M.PLANK, c: "#8d6a45" } : r.wall);
       for (const h of holes) this.frame(r, s, h, trim); if (r.part[s]) continue;
       /* what one sees of the house's frame from indoors: a board along the foot of the wall, a plate along the top, posts between */
-      const solid = (list, pad) => strips(L, .02, list.map((h) => [h[0] - pad, h[1] + pad, 0, .02])); for (const [u0, u1] of solid(holes.filter((h) => h[2] < .02), .016)) put((u0 + u1) / 2, 0, T + .003, u1 - u0, .018, .008, trim); for (const [u0, u1] of solid(holes.filter((h) => h[4] === "open"), 0)) put((u0 + u1) / 2, H - .030, T + .006, u1 - u0, .030, .014, beam);
+      const solid = (list, pad) => strips(L, .02, list.map((h) => [h[0] - pad, h[1] + pad, 0, .02])); for (const [u0, u1] of solid(holes.filter((h) => h[2] < .02), .016)) put((u0 + u1) / 2, 0, T + .003, u1 - u0, .018, .008, trim); for (const [u0, u1] of solid(holes.filter((h) => h[4] === "open" && h[3] > H - .01), 0)) put((u0 + u1) / 2, H - .030, T + .006, u1 - u0, .030, .014, beam);
       if (!stone) { const n = Math.max(1, Math.round(L / .42)); for (let i = 0; i <= n; i++) { const u = -L / 2 + T + .012 + i / n * (L - T * 2 - .024); if (!holes.some((h) => u > h[0] - .030 && u < h[1] + .030)) put(u, 0, T + .004, .022, H, .011, beam); } }
     }
   }
   /* the frame round a hole; a window has a sill and small panes in lead, or bars of wood in a poor house */
   frame(r, s, h, trim) {
     const [a, b, c, d, kind] = h, m = (a + b) / 2, w = b - a, F = r.from[s], T = r.to[s], put = (...q) => this.put(r, s, ...q); if (kind === "open") return;
-    for (const e of [-1, 1]) put(m + e * (w / 2 + .007), c, T + .004, .016, d - c, .014, trim); put(m, d, T + .005, w + .046, .018, .016, trim); this.note(kind === "window" ? this.windows : kind === "door" ? this.doors : this.ways, r, s, h);
+    for (const e of [-1, 1]) put(m + e * (w / 2 + .007), c, T + .004, .016, d - c, .014, trim); put(m, d, T + .005, w + .046, .018, .016, trim); if ((kind === "door" || kind === "window" && !h[6]) && h[5] > .012) { /* the house's wall stands further out than the room ends: the hole is lined that far */ const D = h[5] + F - .002, o = F - D / 2; for (const e of [-1, 1]) put(m + e * (w / 2 + .004), c, o, .008, d - c, D, r.wall); put(m, d, o, w + .016, .008, D, r.wall); put(m, c - .008, o, w + .016, .008, D, c > .01 ? r.wall : { m: M.FLAG, c: "#a59a86", ao: .8 }); } this.note(kind === "window" ? this.windows : kind === "door" ? this.doors : this.ways, r, s, h);
     if (kind !== "window") { put(m, -.003, (F + T) / 2, w, .005, T - F + .014, { m: r.floor === M.FLAG ? M.ASHLAR : M.PLANK, c: r.floor === M.FLAG ? "#a59a86" : OLD, ao: 1 }); return; }
-    put(m, c - .012, T - .004, w + .04, .012, .044, trim); const poor = r.floor !== M.FLAG && !this.f, k = poor ? .009 : .0032, q = { m: poor ? M.PLANK : M.METAL, c: poor ? OLD : "#2c2a28", ao: 1 }, n = Math.max(2, Math.round(w / (poor ? .05 : .026))), v = Math.max(2, Math.round((d - c) / (poor ? .07 : .034))), o = (F + T) / 2;
+    put(m, c - .012, T - .004, w + .04, .012, .044, trim);
+    if (h[6]) { /* stone round its pointed head, and in it the same pieces of glass as outside, with the day behind them */ this.windows[this.windows.length - 1].stained = 1; put(m, c, F + .003, w, d - c, .004, { ...r.wall, c: tone(r.wall.c, .55), ao: .8 }); const k = h[5] + F + .0062, B = this.mesh, [ox, oz] = OUT[s], lo = this.y + c, hi = this.y + d; for (const b of h[6]) { const P = b.q.map(([x, y, z]) => [x - ox * k, clamp(y, lo, hi), z - oz * k]); B.poly(P.reverse(), { m: M.GLOW, c: b.c, ao: .75 }); } return; }
+    const poor = r.floor !== M.FLAG && !this.f, k = poor ? .009 : .0032, q = { m: poor ? M.PLANK : M.METAL, c: poor ? OLD : "#2c2a28", ao: 1 }, n = Math.max(2, Math.round(w / (poor ? .05 : .026))), v = Math.max(2, Math.round((d - c) / (poor ? .07 : .034))), o = (F + T) / 2;
     for (let i = 1; i < n; i++) put(a + w * i / n, c, o, k, d - c, k, q); for (let i = 1; i < v; i++) put(m, c + (d - c) * i / v, o, w, k, k, q);
   }
   /* a round room: its wall goes all the way round but for the door */
   tower(r) {
-    const { H, y } = this, q = r.round, cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2, t = THICK, d = r.doors.find((e) => !e.way), g = d ? Math.asin(clamp(d.w / 2 / q, 0, .9)) : 0, ring = (v0, v1, o) => this.mesh.lathe(cx, cz, [[q - BACK, y + v0], [q - BACK, y + v1], [q - t, y + v1], [q - t, y + v0]], 24, { ...r.wall, ...o });
+    const { y } = this, { H } = r, q = r.round, cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2, t = THICK, d = r.doors.find((e) => !e.way), g = d ? Math.asin(clamp(d.w / 2 / q, 0, .9)) : 0, ring = (v0, v1, o) => this.mesh.lathe(cx, cz, [[q - BACK, y + v0], [q - BACK, y + v1], [q - t, y + v1], [q - t, y + v0]], 24, { ...r.wall, ...o });
     const top = Math.min(.27, H - .02); ring(0, g ? top : H, g ? { arc: PI * 2 - g * 2, a0: g } : {}); if (g) { ring(top, H, {}); this.note(this.doors, r, 0, [-d.w / 2, d.w / 2, 0, top]); } if (r.flat) return;
     /* under its own roof: boards up to a point, and the rafters that carry them */ const B = this.mesh, up = q * .62; void B; this.loft.lathe(cx, cz, [[.001, y + H + up], [q - .01, y + H]], 24, { m: M.PLANK, c: "#8a6c4c", ao: .8 }); for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2, s = Math.sin(a), c = Math.cos(a); this.loft.bar([cx + s * (q - .02), y + H - .004, cz + c * (q - .02)], [cx + s * .03, y + H + up - .03, cz + c * .03], .020, { m: M.PLANK, c: DARK, ao: 1 }); }
   }
   /* boards on joists, and a girder where the room is wide; under the roof there are its rafters instead. Where two rooms are one hall only the first has the ceiling */
   ceiling(r, before) {
-    const B = this.mesh, { y, H } = this, x0 = r.x0 + r.to[3] - .004, x1 = r.x1 - r.to[1] + .004, z0 = r.z0 + r.to[2] - .004, z1 = r.z1 - r.to[0] + .004, w = x1 - x0, d = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, stone = r.wall.m !== M.PLASTER, wide = w > d, long = wide ? w : d, short = wide ? d : w, c = stone ? OLD : DARK, beam = { m: M.PLANK, c, ao: 1, bottom: 1 }, at = (u, v) => (wide ? [cx + u, cz + v] : [cx + v, cz + u]);
+    const B = this.mesh, { y } = this, { H } = r, x0 = r.x0 + r.to[3] - .004, x1 = r.x1 - r.to[1] + .004, z0 = r.z0 + r.to[2] - .004, z1 = r.z1 - r.to[0] + .004, w = x1 - x0, d = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, stone = r.wall.m !== M.PLASTER, wide = w > d, long = wide ? w : d, short = wide ? d : w, c = stone ? OLD : DARK, beam = { m: M.PLANK, c, ao: 1, bottom: 1 }, at = (u, v) => (wide ? [cx + u, cz + v] : [cx + v, cz + u]);
     if (r.round && !r.flat) return; /* tower() has made its roof */
     if (r.flat || r.round || before.some((o) => o.x1 > x0 && o.x0 < x1 && o.z1 > z0 && o.z0 < z1)) {
       const left = r.round ? [[x0, x1, z0, z1]] : rest({ x0, x1, z0, z1 }, before.map((o) => ({ x0: o.x0 + o.to[3], x1: o.x1 - o.to[1], z0: o.z0 + o.to[2], z1: o.z1 - o.to[0] })));
@@ -415,15 +445,15 @@ export function leaf(B, w, h, c = "#5a3d26") {
 export class Shell {
   constructor(Q, key, model) {
     const { y, H, rooms } = Q, B = Q.S.mesh || survey(key, model).mesh, X = new Mesh(0), boxes = [];
-    this.leaves = Q.doors.map((d) => { const r = rooms[d.room], drawn = Q.S.doors.some((e) => hyp(e.x - d.x, e.z - d.z) < .20 && e.nx * d.nx + e.nz * d.nz > .7), t = THICK / 2, L = new Mesh(0), x = d.x + d.nx * (t - .010), z = d.z + d.nz * (t - .010), a = Math.atan2(d.nx, d.nz);
+    this.leaves = Q.doors.map((d) => { const r = rooms[d.room], drawn = d.deep > 0 || Q.S.doors.some((e) => hyp(e.x - d.x, e.z - d.z) < .20 && e.nx * d.nx + e.nz * d.nz > .7), t = THICK / 2, L = new Mesh(0), x = d.x + d.nx * (d.deep || t - .010), z = d.z + d.nz * (d.deep || t - .010), a = Math.atan2(d.nx, d.nz);
       /* a door that nobody painted on the house has its frame and its step too */ if (!drawn) X.at(d.x + d.nx * (t + .002), y - .014, d.z + d.nz * (t + .002), a, (b) => b.door(d.w, d.h + .010)); leaf(L, d.w - .004, d.h - .003, ["#5a3d26", "#4c4a34", "#5b3426", "#3f4a4c"][Math.floor(h1(d.x * 7 + d.z * 3 + key.length) * 4)]); void r; return { mesh: L, x: x - d.nz * (d.w / 2 - .002), z: z + d.nx * (d.w / 2 - .002), y, yaw: a }; });
     const box = (r, s, u0, u1, o0, o1, v0, v1) => { const [a, b] = spot(r, s, u0, o0), [c, d] = spot(r, s, u1, o1); boxes.push([Math.min(a, c), Math.max(a, c), y + v0, y + v1, Math.min(b, d), Math.max(b, d)]); };
     for (const r of rooms) {
       if (r.round) { for (const d of r.doors) if (!d.way) box(r, 0, d.u - d.w / 2, d.u + d.w / 2, -.16, THICK + .02, 0, Q.doors.find((e) => e.room === r.at)?.h || .27); const q = r.round * .70, x = (r.x0 + r.x1) / 2, z = (r.z0 + r.z1) / 2; boxes.push([x - q, x + q, y - .006, y + H, z - q, z + q]); continue; }
-      for (let s = 0; s < 4; s++) for (const [a, b, c, d, what, off = 0] of Q.holes(r, s)) if (what === "window") box(r, s, a, b, -Math.max(off, 0) - .020, r.to[s] + .01, c, d); else if (what === "door") box(r, s, a, b, -Math.max(off, 0) - .040, r.to[s] + .01, 0, d);
-      boxes.push([r.x0 + r.to[3], r.x1 - r.to[1], y - .006, y + H - .004, r.z0 + r.to[2], r.z1 - r.to[0]]);
+      for (let s = 0; s < 4; s++) for (const [a, b, c, d, what, off = 0, st] of Q.holes(r, s)) if (what === "window" && !st) box(r, s, a, b, -Math.max(off, 0) - .020, r.to[s] + .01, c, d); else if (what === "door") box(r, s, a, b, -Math.max(off, 0) - .040, r.to[s] + .01, 0, d);
+      boxes.push([r.x0 + r.to[3], r.x1 - r.to[1], y - .006, y + r.H - .004, r.z0 + r.to[2], r.z1 - r.to[0]]);
     }
-    const O = pierce(X.idx.length ? join2(B, X) : B, boxes), lift = y + H + .03, L = [], T = []; for (let t = 0; t < O.idx.length; t += 3) { const v = [0, 1, 2].map((k) => O.idx[t + k] * 3), hi = Math.max(...v.map((i) => O.p[i + 1])), x = v.map((i) => O.p[i]), z = v.map((i) => O.p[i + 2]); (hi > lift && rooms.some((r) => Math.max(...x) > r.x0 - .05 && Math.min(...x) < r.x1 + .05 && Math.max(...z) > r.z0 - .05 && Math.min(...z) < r.z1 + .05) ? T : L).push(O.idx[t], O.idx[t + 1], O.idx[t + 2]); }
+    const O = pierce(X.idx.length ? join2(B, X) : B, boxes), L = [], T = []; for (let t = 0; t < O.idx.length; t += 3) { const v = [0, 1, 2].map((k) => O.idx[t + k] * 3), hi = Math.max(...v.map((i) => O.p[i + 1])), x = v.map((i) => O.p[i]), z = v.map((i) => O.p[i + 2]); (rooms.some((r) => hi > y + r.H + .03 && Math.max(...x) > r.x0 - .05 && Math.min(...x) < r.x1 + .05 && Math.max(...z) > r.z0 - .05 && Math.min(...z) < r.z1 + .05) ? T : L).push(O.idx[t], O.idx[t + 1], O.idx[t + 2]); }
     this.boxes = boxes; this.low = { ...O, idx: L }; this.top = { ...O, idx: T }; this.key = key;
   }
 }
@@ -475,11 +505,11 @@ export class Ground {
   lanes() {
     const { Q, kind, shut, high } = this, y = Q.y; this.outs = [];
     Q.doors.forEach((d, i) => {
-      const w = d.w / 2 - .004, cell = (o, u) => this.at(d.x + d.nx * o - d.nz * u, d.z + d.nz * o + d.nx * u), every = (o0, o1, fn) => { for (let o = o0; o <= o1; o += CELL * .45) for (let u = -w; u <= w; u += CELL * .45) { const q = cell(o, u); if (q >= 0) fn(q, o); } };
+      const w = d.w / 2 - .004, sill = .06 + (d.deep || 0), cell = (o, u) => this.at(d.x + d.nx * o - d.nz * u, d.z + d.nz * o + d.nx * u), every = (o0, o1, fn) => { for (let o = o0; o <= o1; o += CELL * .45) for (let u = -w; u <= w; u += CELL * .45) { const q = cell(o, u); if (q >= 0) fn(q, o); } };
       /* he goes down as the steps there do, never faster than a man can, and never up again: how high he is at each half square */
-      const D = CELL * .5, H = [], far = 1.5; let end = 0; for (let i = 0, h = y; i * D <= far; i++) { const o = .06 + i * D; let t = 0; for (const u of [-w * .5, 0, w * .5]) { const q = cell(o, u); if (q >= 0) t = Math.max(t, this.top[q]); } h = Math.min(h, Math.max(t > SHIN ? t : 0, h - D * 1.1)); H.push(h); if (h > .004) continue; let ok = true; every(o - D, o + CELL * 2.5, (q) => { if (shut[q] || kind[q] !== YARD) ok = false; }); if (ok || cell(o, 0) < 0) { end = o; break; } } if (!end) end = .06 + (H.length - 1) * D;
-      every(-.12, end + CELL * 2, (q, o) => { if (kind[q] === FLOOR && o < 0 && !shut[q]) return; if (kind[q] === FLOOR && o < -.05) { shut[q] = 0; return; } if (kind[q] === FLOOR && o > .06) return; kind[q] = o < .06 ? FLOOR : YARD; shut[q] = 0; high[q] = o < .06 ? y : H[Math.min(H.length - 1, Math.max(0, Math.round((o - .06) / D)))]; });
-      /* where he stands when he is out: as far down the lane as there is room for him */ let q = cell(0, 0); for (let o = .06; o <= end + CELL * 1.5; o += CELL * .5) { const e = cell(o, 0); if (e >= 0 && this.fits(e)) q = e; } this.outs[i] = { d, end, q };
+      const D = CELL * .5, H = [], far = 1.5 + (d.deep || 0); let end = 0; for (let i = 0, h = y; i * D <= far; i++) { const o = sill + i * D; let t = 0; for (const u of [-w * .5, 0, w * .5]) { const q = cell(o, u); if (q >= 0) t = Math.max(t, this.top[q]); } h = Math.min(h, Math.max(t > SHIN ? t : 0, h - D * 1.1)); H.push(h); if (h > .004) continue; let ok = true; every(o - D, o + CELL * 2.5, (q) => { if (shut[q] || kind[q] !== YARD) ok = false; }); if (ok || cell(o, 0) < 0) { end = o; break; } } if (!end) end = sill + (H.length - 1) * D;
+      every(-.12, end + CELL * 2, (q, o) => { if (kind[q] === FLOOR && o < 0 && !shut[q]) return; if (kind[q] === FLOOR && o < -.05) { shut[q] = 0; return; } if (kind[q] === FLOOR && o > sill) return; kind[q] = o < sill ? FLOOR : YARD; shut[q] = 0; high[q] = o < sill ? y : H[Math.min(H.length - 1, Math.max(0, Math.round((o - sill) / D)))]; });
+      /* where he stands when he is out: as far down the lane as there is room for him */ let q = cell(0, 0); for (let o = sill; o <= end + CELL * 1.5; o += CELL * .5) { const e = cell(o, 0); if (e >= 0 && this.fits(e)) q = e; } this.outs[i] = { d, end, q };
     });
   }
   /* he is as wide as three squares */
@@ -523,12 +553,14 @@ export class Ground {
    and the cloth are painted by the game's own shader (glsl.js, OBJ_FRAG): this takes that text as it is, and changes three places in
    it, which are looked for by their words. A place that isn't found is left as it was, and the test says so */
 const MAXW = 10, MAXL = 6;
-export const LIGHTS = /* glsl */`uniform int uInLN, uInWN; uniform vec4 uInL[${MAXL}], uInWA[${MAXW}], uInWB[${MAXW}]; uniform vec4 uInC[${MAXL}]; uniform vec3 uInAir; uniform float uInLit;
+export const LIGHTS = /* glsl */`uniform int uInLN, uInWN; uniform vec4 uInL[${MAXL}], uInWA[${MAXW}], uInWB[${MAXW}]; uniform vec4 uInC[${MAXL}]; uniform vec3 uInAir; uniform float uInLit, uInWT[${MAXW}];
+vec3 stain(vec2 c){ float h=h21(c+4.7); return h<.30?vec3(.95,.10,.08):h<.58?vec3(.10,.20,.95):h<.82?vec3(1.,.72,.16):vec3(.12,.70,.24); }
 vec3 litIn(vec3 alb, vec3 N, vec3 P, float ao, float wrap){
-  /* what is thrown back and forth between the walls until it comes from everywhere */ vec3 l=uInAir*(.84+.16*N.y)*(ao*.75+.25); float sun=0.;
+  /* what is thrown back and forth between the walls until it comes from everywhere */ vec3 l=uInAir*(.84+.16*N.y)*(ao*.75+.25); vec3 sun=vec3(0.);
   for(int i=0;i<${MAXW};i++){ if(i>=uInWN) break; vec3 n=vec3(uInWB[i].x,0.,uInWB[i].y), d=uInWA[i].xyz-P; float hw=uInWA[i].w, hh=uInWB[i].z, r2=dot(d,d), way=dot(d,n); if(way<=0.) continue; vec3 D=d*inversesqrt(max(r2,1e-5)); float area=4.*hw*hh;
-    l+=uSky*(max(dot(N,D)*.8+.2,0.)*max(dot(D,n),0.)*area/(r2*1.5+area)*3.4*uInWB[i].w)*(ao*.7+.3);
-    float s=dot(uSun,n); if(s>.03&&uInWB[i].w>.0){ float t=way/s; vec3 q=P+uSun*t-uInWA[i].xyz; float a=dot(q,vec3(-n.z,0.,n.x)), e=.003+t*.010, k=smoothstep(hw+e,hw-e,abs(a))*smoothstep(hh+e,hh-e,abs(q.y)); if(k>.01){ /* the shadow of the bars, softer the farther it falls */ vec2 g=abs(fract(vec2(a,q.y)/vec2(.026,.034))-.5); k*=mix(.72,.34+.66*smoothstep(.5,.5-.09-e*6.,max(g.x,g.y)),smoothstep(.030,.006,e)); k*=shadowAt(uInWA[i].xyz+n*.16,n); sun=max(sun,k); } } }
+    float st=uInWT[i]; l+=uSky*mix(vec3(1.),vec3(.52,.34,.42),st)*(max(dot(N,D)*.8+.2,0.)*max(dot(D,n),0.)*area/(r2*1.5+area)*3.4*uInWB[i].w)*(ao*.7+.3);
+    float s=dot(uSun,n); if(s>.03&&uInWB[i].w>.0){ float t=way/s; vec3 q=P+uSun*t-uInWA[i].xyz; float a=dot(q,vec3(-n.z,0.,n.x)), e=.003+t*.010, k=smoothstep(hw+e,hw-e,abs(a))*smoothstep(hh+e,hh-e,abs(q.y)); if(k>.01){ /* the shadow of the bars, softer the farther it falls */ vec2 g=abs(fract(vec2(a,q.y)/vec2(.026,.034))-.5); k*=mix(.72,.34+.66*smoothstep(.5,.5-.09-e*6.,max(g.x,g.y)),smoothstep(.030,.006,e)); k*=shadowAt(uInWA[i].xyz+n*.16,n);
+      /* through colored glass the sun lays its colors on the floor */ vec3 tint=vec3(1.); if(st>.5){ vec2 w=vec2(a,q.y)/.034+(texture(tNoise,P.xz*3.).rg-.5)*.5, c0=floor(w), f=smoothstep(.25,.75,fract(w)); vec3 t0=stain(c0), t1=stain(c0+vec2(1.,0.)), t2=stain(c0+vec2(0.,1.)), t3=stain(c0+1.); tint=mix(mix(t0,t1,f.x),mix(t2,t3,f.x),f.y)*1.25; } sun=max(sun,k*tint); } } }
   l+=uSunCol*(sun*clamp((dot(N,uSun)+wrap)/(1.+wrap),0.,1.)*cloudShade(P.xz));
   /* a flame is never still: it leans, so the light and the shade of a beam move on the wall */
   for(int i=0;i<${MAXL};i++){ if(i>=uInLN) break; float ph=float(i)*7.31; vec2 w=texture(tNoise,vec2(uTime*.31+ph,ph*.37)).rg-.5; vec3 d=uInL[i].xyz+vec3(w.x,abs(w.y)*.5,w.y)*.050-P; float r2=dot(d,d), fl=.86+.14*sin(uTime*7.9+ph)*sin(uTime*5.3+ph*1.7)+w.x*.55; l+=uInC[i].rgb*(uInL[i].w*fl*(max(dot(N,d*inversesqrt(max(r2,1e-5))),0.)*.92+.08)/(1.+r2*uInC[i].w))*(ao*.6+.4); }
@@ -540,7 +572,7 @@ const PLACES = [
   /* nothing rains on a wall in here: no damp at its foot and no moss */ ["c*=mix(1.,.62,smoothstep(.22,.0,vY)*.7);", ""],
   /* plain color with a skin of its own: stone as hewn, clay under its glaze, bread. And everything is as large as it is beside a man: a board as wide as his foot is long, a flag as long as his pace */ ["if(real){ vec2 w=", `if(m==0&&uPhoto>.5&&vM.y>.5){ int k=int(vM.y+.5); vec2 w=abs(N.y)>.7?vW.xz:vec2(abs(N.x)>abs(N.z)?vW.z:vW.x,vW.y); vec4 g=texture(tNoise,w*(k==2?2.3:7.)+vM.y*.3); if(k==1){ float hg; vec3 t=scan(24,w,3.4,1.0,N,hg); float a=dot(textureLod(tPh,vec3(.5,.5,24.),9.).rgb,vec3(.33)); a*=a; c*=mix(1.,clamp(dot(t,vec3(.33))/max(a,.01),.35,1.9),.62)*(.82+.36*g.g); } else if(k==2){ c*=.86+.26*g.g; vec3 V=uEye.w>0.?normalize(uEye.xyz-vW):uViewDir; float r=1.-abs(dot(N,V)); spec=.05*r*r+.03*smoothstep(.55,.95,N.y*.5+.5); } else { c*=mix(.66,1.22,g.b)*(.92+.2*nz.a); } }
   if(real){ vec2 w=`],
-  /* a flame is as bright as it is and no brighter: over a table at night it would be a white hole. And what shines, shines with the light of the room, not with a sun that isn't in it */ ["mix(.05,1.,wick(vSeed-100.)):1.); c*=.35; ao=1.; }", "1.:1.); if(vC.a<.6&&uInLit<.35) discard; /* nobody burns a candle by daylight */ em*=vec3(.80,.60,.34); c*=.02; ao=1.; }"], ["N.y*.5+.5)*uSky*.9; }", "N.y*.5+.5)*uInAir*2.2; }"],
+  /* a flame is as bright as it is and no brighter: over a table at night it would be a white hole. And what shines, shines with the light of the room, not with a sun that isn't in it */ ["mix(.05,1.,wick(vSeed-100.)):1.); c*=.35; ao=1.; }", "1.:1.); if(vC.a<.6&&uInLit<.35) discard; /* nobody burns a candle by daylight */ if(vC.a>.6&&vC.a<.9) em=lin(vC.rgb)*(uSky*2.1+uSunCol*.30)*(.86+.28*nz.g); /* colored glass with the day behind it */ else em*=vec3(.80,.60,.34); c*=.02; ao=1.; }"], ["N.y*.5+.5)*uSky*.9; }", "N.y*.5+.5)*uInAir*2.2; }"],
   ["vec3 r=lit(c,N,vW,ao,max(vY,0.),wrap)+em+spec*uSunCol*.35*shadowAt(vW,N);", "vec3 li=lit(vec3(1.),N,vW,ao,max(vY,0.),wrap), r=c*li+em+spec*li*.55;"],
   /* and it is whitewashed: less of the stains that the photograph of an old outer wall has */ ["c=scan(l,at,sc,bu,N,hg);", "if(m==2) sc=2.6; else if(m==6) sc=3.3; else if(m==7) sc=2.4; else if(m==4) sc=1.3; else if(m==1&&!cut) sc=1.9; else if(m==3||foot) sc=2.5; else if(m==19) sc=2.3; else if(m==22) sc=1.8; else if(m==15) sc=1.6; c=scan(m==4?5:l,at,sc,bu,N,hg); if(m==4) c=mix(vec3(.40,.38,.34),c,.42);"],
 ];
@@ -553,7 +585,7 @@ export function inShader(text) { let found = 0; for (const [a, b] of PLACES) if 
 export class Within {
   constructor(S, Batch, toGeometry) {
     Object.assign(this, { S, Batch, toGeometry }); const o = S.M.obj, Four = S.U.uCutBox.value.constructor, Three = S.U.uHaze.value.constructor, many = (n, K) => ({ value: Array.from({ length: n }, () => new K()) }), num = (value = 0) => ({ value });
-    this.u = { uInLN: num(), uInWN: num(), uInL: many(MAXL, Four), uInWA: many(MAXW, Four), uInWB: many(MAXW, Four), uInC: many(MAXL, Four), uInAir: { value: new Three() }, uInLit: num() };
+    this.u = { uInLN: num(), uInWN: num(), uInL: many(MAXL, Four), uInWA: many(MAXW, Four), uInWB: many(MAXW, Four), uInC: many(MAXL, Four), uInAir: { value: new Three() }, uInLit: num(), uInWT: { value: new Float32Array(MAXW) } };
     /* no weather gets in, and nothing of the rooms is cut away with the house */ const dry = { uSnow: num(), uWet: num(), uMist: num(), uNewN: num() };
     this.mat = new o.constructor({ glslVersion: o.glslVersion, vertexShader: o.vertexShader, fragmentShader: inShader(o.fragmentShader).text, uniforms: { ...o.uniforms, ...dry, ...this.u }, side: o.side }); this.on = null;
     /* the same as the street's, but not cut away with it */ const own = (m) => new m.constructor({ glslVersion: m.glslVersion, vertexShader: m.vertexShader, fragmentShader: m.fragmentShader, uniforms: { ...m.uniforms, uNewN: num() }, side: m.side, colorWrite: m.colorWrite, polygonOffset: m.polygonOffset, polygonOffsetFactor: m.polygonOffsetFactor, polygonOffsetUnits: m.polygonOffsetUnits }); this.out = own(o); this.outD = own(S.M.objD);
@@ -581,9 +613,9 @@ export class Within {
   light(X, Z, night = 0) {
     const o = this.on; if (!o) return; const { Q, k, y } = o, u = this.u, sky = this.S.U.uSky.value, sunny = this.S.U.uSunCol.value, near = (L, max, by = (q, d) => d) => { const D = L.map((q) => { const [a, b] = this.world(q.x, q.z); return { q, a, b, d: by(q, hyp(a - X, b - Z)) }; }).sort((a, b) => a.d - b.d), far = D[max] ? D[max].d : 1e9; return D.slice(0, max).map((e) => ({ ...e, f: clamp((far - e.d) / .35, 0, 1) })); };
     const L = [...Q.windows, ...Q.doors.map((d, i) => ({ ...d, gap: this.open.get(i) || 0 })).filter((d) => d.gap > .02)], W = near(L, MAXW), /* the game's night sky is lighter than any real one, so that he can find his way in the streets. In here it would be as light as day: a little of it is enough */ dusk = 1 - .78 * night, turn = (nx, nz) => [(nx * o.c + nz * o.s) / k, (-nx * o.s + nz * o.c) / k]; u.uInWN.value = W.length;
-    W.forEach(({ q, a, b, f }, i) => { const [nx, nz] = turn(q.nx, q.nz); u.uInWA.value[i].set(a, y + (q.y + q.h / 2) * k, b, q.w / 2 * k * (q.gap || 1)); u.uInWB.value[i].set(nx, nz, q.h / 2 * k, f * dusk); });
+    W.forEach(({ q, a, b, f }, i) => { const [nx, nz] = turn(q.nx, q.nz); u.uInWA.value[i].set(a, y + (q.y + q.h / 2) * k, b, q.w / 2 * k * (q.gap || 1)); u.uInWB.value[i].set(nx, nz, q.h / 2 * k, f * dusk); u.uInWT.value[i] = q.stained ? 1 : 0; });
     /* the more window the room has, the lighter it is where none is seen; and where there is little of it a candle burns by day too */
-    const [lx, lz] = this.local(X, Z), R = Q.rooms.find((r) => lx > r.x0 && lx < r.x1 && lz > r.z0 && lz < r.z1) || Q.rooms[0], size = (R.x1 - R.x0) * (R.z1 - R.z0), pane = Q.windows.reduce((n, w) => n + (w.room === R.at ? w.w * w.h : 0), 0) + Q.doors.reduce((n, d, i) => n + (d.room === R.at ? d.w * d.h * (this.open.get(i) || 0) : 0), 0), share = pane / size, lit = Math.max(night, clamp(1.15 - share * 24, 0, .8)), air = clamp(share * 5, .16, .55) * dusk * (1 - .4 * night);
+    const [lx, lz] = this.local(X, Z), R = Q.rooms.find((r) => lx > r.x0 && lx < r.x1 && lz > r.z0 && lz < r.z1) || Q.rooms[0], size = (R.x1 - R.x0) * (R.z1 - R.z0), pane = Q.windows.reduce((n, w) => n + (w.room === R.at ? w.w * w.h : 0), 0) + Q.doors.reduce((n, d, i) => n + (d.room === R.at ? d.w * d.h * (this.open.get(i) || 0) : 0), 0), share = Math.max(pane / size, Q.rooms.some((r) => r.H > Q.H + .1) ? .062 : 0) /* a high church is lit from above */, lit = Math.max(night, clamp(1.15 - share * 24, 0, .8)), air = clamp(share * 5, .16, .55) * dusk * (1 - .4 * night);
     /* what all the flames of the room together leave on walls they don't look at; and in a great hall the eye gets used to the dark, so each of them reaches farther */ /* and whoever stands in the dark street sees a window as a warm light, since his eye is used to less */ const street = o.in ? 0 : night, all = Q.mesh.lamps.reduce((n, { q, k }) => n + (q[0] > R.x0 && q[0] < R.x1 && q[2] > R.z0 && q[2] < R.z1 ? k : 0), 0), warm = (.004 + .010 * clamp(all / size, 0, 1.6)) * lit * (1 + 5 * street),  wide = clamp(size, 1, 3.6);
     u.uInLit.value = lit; u.uInAir.value.set(sky.x * air + sunny.x * air * .22 + warm, sky.y * air + sunny.y * air * .18 + warm * .58, sky.z * air + sunny.z * air * .12 + warm * .30);
     /* a hearth burns all day */ const F = near(Q.mesh.lamps.map(({ q, k, w }) => ({ x: q[0], z: q[2], q, w, s: k * (w === 1 ? .5 + .5 * lit : lit) })).filter((e) => e.s > .01), MAXL, (q, d) => d / (q.w ? 2.4 : 1)); u.uInLN.value = F.length;
@@ -618,7 +650,7 @@ export class Visit {
     if (id !== this.id) { this.job = null; this.leave(); if (b) { this.id = id; this.b = b; const e = this.kept.get(id); if (e) this.show(e); else this.job = this.make(b); } }
     else if (this.job) { let r; try { r = this.job.next(); } catch (_) { r = { done: true, value: null }; } if (r.done) { this.job = null; if (r.value) { this.kept.set(id, r.value); if (this.kept.size > 5) this.kept.delete(this.kept.keys().next().value); this.show(r.value); } else { this.none.add(id); this.leave(); } } }
     if (!W.on) return; const e = this.e, [x, z] = W.local(X, Z), [ex, ez] = W.local(...eye); this.inside = e.G.indoors(x, z); W.turn(e.G.indoors(ex, ez));
-    e.Q.doors.forEach((d, i) => { const q = this.doors[i], n = hyp(d.x - x, d.z - z) * W.on.k; if (n < OPENS) q.to = 1; else if (n > SHUTS) q.to = 0; if (q.a !== q.to) { const was = q.a; q.a = q.to ? Math.min(1, q.a + dt / SWING) : Math.max(0, q.a - dt / SWING); W.swing(i, ease(q.a)); if (this.heard && (was === 0 || q.a === 0)) this.heard(q.to ? "open" : "shut", d); } });
+    e.Q.doors.forEach((d, i) => { const q = this.doors[i], n = hyp(d.x + d.nx * d.deep - x, d.z + d.nz * d.deep - z) * W.on.k; if (n < OPENS) q.to = 1; else if (n > SHUTS) q.to = 0; if (q.a !== q.to) { const was = q.a; q.a = q.to ? Math.min(1, q.a + dt / SWING) : Math.max(0, q.a - dt / SWING); W.swing(i, ease(q.a)); if (this.heard && (was === 0 || q.a === 0)) this.heard(q.to ? "open" : "shut", d); } });
     W.light(eye[0], eye[1], night);
   }
   show(e) { this.e = e; this.W.enter(e.Q, e.H, e.at); this.doors = e.Q.doors.map(() => ({ a: 0, to: 0 })); }
@@ -632,10 +664,10 @@ export class Visit {
   /* may he stand at X, Z */
   may(X, Z) { if (!this.W.on) return undefined; const r = this.e.G.may(...this.W.local(X, Z)); return r === null ? undefined : r; }
   /* how high the camera may be at X, Z: under the ceiling */
-  roof(X, Z) { const o = this.W.on; if (!o || !this.e.G.indoors(...this.W.local(X, Z))) return undefined; return o.y + (o.Q.y + Math.min(o.Q.H - .045, .275)) * o.k; }
+  roof(X, Z) { const o = this.W.on; if (!o) return undefined; const [x, z] = this.W.local(X, Z); if (!this.e.G.indoors(x, z)) return undefined; return o.y + (o.Q.y + Math.min((o.Q.rooms.find((r) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1) || o.Q).H - .045, .275)) * o.k; }
   /* how far behind him the camera may be. In a doorway, under the eaves, it looks out of his own eyes, and in a small room too: he would stand before all there is to see. In a hall it follows him again, closer than in the street */
   behind(X, Z) {
-    const o = this.W.on; if (!o) return undefined; const [x, z] = this.W.local(X, Z); let n = 1e9; for (const d of o.Q.doors) { const u = (x - d.x) * d.nx + (z - d.z) * d.nz, v = Math.abs((x - d.x) * d.nz - (z - d.z) * d.nx); if (v < d.w / 2 + .03 && u > -.30) n = Math.min(n, u < .16 ? .06 : .06 + (u - .16) * 2.7); }
+    const o = this.W.on; if (!o) return undefined; const [x, z] = this.W.local(X, Z); let n = 1e9; for (const d of o.Q.doors) { const u = (x - d.x) * d.nx + (z - d.z) * d.nz, v = Math.abs((x - d.x) * d.nz - (z - d.z) * d.nx); if (v < d.w / 2 + .03 && u > -.30) n = Math.min(n, u < .16 + d.deep ? .06 : .06 + (u - .16 - d.deep) * 2.7); }
     if (this.inside) { const r = o.Q.rooms.find((r) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1); n = Math.min(n, r && (r.x1 - r.x0) * (r.z1 - r.z0) > 1.6 ? .50 : .06); } return n > 5 ? undefined : n;
   }
   /* the street before the nearest door, for when he goes back up to the map from inside a house; undefined when he is out already */
