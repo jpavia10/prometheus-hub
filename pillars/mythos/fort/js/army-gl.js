@@ -124,7 +124,7 @@ void main(){ vec3 p=position*1., n=nrm.xyz; int b=int(mtl.x+.5), a=int(iB.x+.5);
       int v=int(t); float be, ro, hh, lg, sp=0., ti=0.;
       if(a==48){ be=float(v&63)/63.*3.2-1.6; ro=.05+float((v>>6)&15)/15.*.45; hh=float((v>>10)&31)/31.*1.1; ti=float((v>>15)&31)/31.*2.4-.4; lg=float((v>>20)&15)*.392699; }
       else { be=float(v&127)/127.*3.2-1.6; ro=float((v>>7)&31)/31.*.62; hh=float((v>>12)&63)/63.*1.05; lg=float((v>>18)&15)*.392699; sp=float((v>>22)&3)/3.; }
-      float q=sin(lg), k=cos(lg), st=a==46?.55:.30, down=.17*smoothstep(.46,.16,hh), up=abs(k)*.012-down, w=mix(mix(.022,.115,smoothstep(.40,.56,hh)),.23,sp);
+      float q=sin(lg), k=cos(lg), st=a==46?.30+.55*sd:.30, /* somebody who runs: how far his legs go comes with him (sd) */ down=.17*smoothstep(.46,.16,hh), up=abs(k)*.012-down, w=mix(mix(.022,.115,smoothstep(.40,.56,hh)),.23,sp);
       tw=clamp(be*.92,-1.2,1.2); { float r=ro*cos(be*.5), h=hh-up-.46, d=max(length(vec2(r,h)),.03); lean=clamp(atan(r,h)-acos(clamp((.0162+d*d)/(.57*d),-1.,1.)),.04,1.35); }
       float bend=acos(1.-down/.43); lL=q*st+bend; lR=-q*st+bend; kL=.05+st*1.6*pow(max(0.,k),1.5)+2.*bend; kR=.05+st*1.6*pow(max(0.,-k),1.5)+2.*bend;
       vec3 c=vec3(sin(be)*ro,hh,cos(be)*ro), l=vec3(cos(be),0.,-sin(be))*w, L3=armTo(c-l,-1.,tw,lean,up), R3=armTo(c+l,1.,tw,lean,up); aL=L3.xy; eL=L3.z; aR=R3.xy; eR=R3.z; wp=lean-aR.x-eR-ti; hy=be*.4; hd=-.10+.45*lean; bob=up; }
