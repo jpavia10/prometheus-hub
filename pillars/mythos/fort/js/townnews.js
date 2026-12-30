@@ -2,6 +2,12 @@
 // No stored callbacks. A past decision or departed guest is never actionable.
 import { FOLK3 } from "./traders.js";
 
+const KIND_LABEL = {
+  court: "Court hearing",
+  offer: "Visitor offer",
+  trade: "Trading party",
+};
+
 export function newsCount(R) {
   let n=R.court?.on?1:0;
   if(R.foe?.st==="offer" && R.foe.guest)n++;
@@ -41,8 +47,9 @@ export function newsBadge(button,R) {
   }
 }
 
-export function townNews({el,C,sheet,clock,back,backLabel="Towns",close,book}) {
+export function townNews({el,C,sheet,clock,back,backLabel="Towns",close,book,eventHistory}) {
   const R=C.R, n=newsCount(R);
+  const openEvents=eventHistory || (C && C.eventHistory);
   function show(message=""){
     const entries=pendingNews(R);
     const open=item=>{
@@ -58,18 +65,34 @@ export function townNews({el,C,sheet,clock,back,backLabel="Towns",close,book}) {
       el("strong",{},d.title),el("span",{},d.choice),el("p",{},d.outcome)));
     const events=stories.slice(-8).reverse().map(e=>el("article",{class:"news-note"},
       el("small",{},clock(e.t)),el("p",{},e.s)));
+    const showEventsNav=!!(openEvents && backLabel!=="Event history");
     sheet("town-news","Town news",
       el("div",{class:"news-nav"},
         el("button",{type:"button",onclick:back},"‹ "+backLabel),
+        showEventsNav?el("button",{type:"button",class:"news-nav-events",onclick:()=>openEvents()},"Event history"):null,
         el("button",{type:"button",onclick:()=>show()},"Refresh")),
-      message?el("p",{role:"status"},message):null,
-      el("h3",{},"Waiting for you"),
+      message?el("p",{role:"status",class:"news-status"},message):null,
+      el("h3",{class:"news-head"},
+        el("span",{},"Waiting for you"),
+        el("span",{class:`news-count${entries.length?" has-wait":""}`,"data-waiting-count":String(entries.length)},
+          entries.length===1?"1 waiting":`${entries.length} waiting`)),
       entries.length?entries.map(q=>el("button",{type:"button",class:"news-visit","data-visit":q.kind,onclick:()=>open(q)},
-        el("strong",{},q.title),el("span",{},q.label+" ›"))):el("p",{},"No one is waiting."),
-      el("h3",{},"Court decisions"),past.length?past:el("p",{},"No cases settled yet."),
-      el("h3",{},"From the chronicle"),events,
-      el("button",{type:"button",class:"act news-book",onclick:()=>{close();book();}},"Read the chronicle"));
+        el("div",{class:"news-visit-body"},
+          el("small",{class:"news-kind"},KIND_LABEL[q.kind]||"Waiting"),
+          el("strong",{},q.title)),
+        el("span",{class:"news-cta"},q.label+" ›"))):el("p",{class:"news-empty"},"No one is waiting."),
+      el("h3",{class:"news-head"},
+        el("span",{},"Court decisions"),
+        past.length?el("span",{class:"news-count"},String(past.length)):null),
+      past.length?past:el("p",{class:"news-empty"},"No cases settled yet."),
+      el("h3",{},"From the chronicle"),events.length?events:el("p",{class:"news-empty"},"No chronicle entries yet."),
+      el("div",{class:"news-actions"},
+        el("button",{type:"button",class:"act news-book",onclick:()=>{close();book();}},"Read the chronicle"),
+        openEvents?el("button",{type:"button",class:"act news-events",onclick:()=>openEvents()},"Event history"):null));
   }
-  return el("button",{type:"button",id:"town-news",onclick:()=>show()},
-    el("strong",{},"Town news"),el("span",{},n?n+" waiting ›":"Court and visitors ›"));
+  const attrs={type:"button",id:"town-news",onclick:()=>show()};
+  if(n)attrs["data-waiting"]=String(n);
+  return el("button",attrs,
+    el("strong",{},"Town news"),
+    el("span",{class:n?"news-pill":""},n?n+" waiting ›":"Court and visitors ›"));
 }

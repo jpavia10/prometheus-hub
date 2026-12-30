@@ -6,7 +6,7 @@
    PROPOSAL ONLY — zero live raid constants in realm.js are modified. */
 
 import { tilesOf } from "./pieces.js";
-import { limits } from "./raid-trial.js";
+import { limits, FIRST_RATING, MUSTER, RECOVERY, EASE } from "./raid-trial.js";
 import { U, SCARE } from "./realm.js";
 import { effectiveBuilding } from "./inventory.js";
 
@@ -174,8 +174,45 @@ export function computeDefenseRating(R) {
     combinedRating < 220 ? "Fortified Town" :
     combinedRating < 380 ? "Stronghold" : "Citadel";
 
-  const proposed=limits(defenseScore,wealthPull,R?.t,R?.raid?.recoveryUntil);
-  const trial=!!R?.raidTrial;
+  const proposed = limits(defenseScore, wealthPull, R?.t, R?.raid?.recoveryUntil);
+  const proposedNoWealth = limits(defenseScore, 0, R?.t, R?.raid?.recoveryUntil);
+  const trial = !!R?.raidTrial;
+
+  /* Fort168 D4 — Side-by-side calibration against Astra's fort167 raid-trial numbers.
+     PROPOSAL ONLY for Joseph's approval; zero live raid constants changed. */
+  const neonModel = (def, wth) => {
+    const val = Math.min(1000, Math.max(0, def + wth));
+    const ceiling = Math.max(2, Math.round(1 + val * 0.092));
+    const minRaiders = Math.max(2, Math.floor(ceiling * 0.30));
+    const cadenceMin = Math.round(Math.max(9.5, 22 - 9.5 * val / (val + 260) - wth / 24) * 10) / 10;
+    return { ceiling, minRaiders, cadenceMin, chiefLikely: val >= 120 };
+  };
+  const neonProposal = neonModel(defenseScore, wealthPull);
+  const retrainUnitsPerWave = Math.floor((proposed.cadenceMin * 60 / 11) * Math.max(1, barracksCount));
+  const wealthCeilingDelta = proposed.ceiling - proposedNoWealth.ceiling;
+  const wealthCadenceDelta = Math.round((proposed.cadenceMin - proposedNoWealth.cadenceMin) * 10) / 10;
+  const calibration = {
+    proposalLabel: "PROPOSAL — CALIBRATION VS ASTRA FORT167 RAID TRIAL (NO LIVE CONSTANTS CHANGED)",
+    firstRaidRating: FIRST_RATING,
+    musterSec: MUSTER,
+    recoveryMin: Math.round(RECOVERY / 60),
+    easeMin: Math.round(EASE / 60),
+    fullStrengthPct: 6,
+    astra: { ...proposed },
+    neon: neonProposal,
+    deltaCeiling: neonProposal.ceiling - proposed.ceiling,
+    deltaCadenceMin: Math.round((neonProposal.cadenceMin - proposed.cadenceMin) * 10) / 10,
+    wealthCeilingDelta,
+    wealthCadenceDelta,
+    retrainUnitsPerWave,
+    garrisonSustainable: retrainUnitsPerWave >= proposed.ceiling,
+    anchors: [
+      { label: "Rating 50", rating: 50, target: "5–6", astra: limits(50, 0), neon: neonModel(50, 0) },
+      { label: "Rating 120", rating: 120, target: "Chief", astra: limits(120, 0), neon: neonModel(120, 0) },
+      { label: "Rating 500", rating: 500, target: "40–50", astra: limits(500, 0), neon: neonModel(500, 0) },
+      { label: "This town", rating: combinedRating, target: tierBand, astra: proposed, neon: neonProposal },
+    ],
+  };
   // Current live realm.js raid formula (read-only snapshot for side-by-side comparison)
   const buildingCount = active.length;
   const nextRaidNum = ((R && R.raid && R.raid.n) || 0) + 1;
@@ -207,7 +244,7 @@ export function computeDefenseRating(R) {
       pull: wealthPull,
       cap: PROPOSED_WEIGHTS.wealthPullCap,
     },
-    proposed, trial,
+    proposed, neonProposal, calibration, trial,
     live: {
       nextRaidNum,
       size: liveSize,
@@ -260,20 +297,46 @@ export function renderDefenseRatingSheet(el, data, { onRefresh, onClose } = {}) 
     el("span", { class: "n dr-score" }, `+${data.wealth.pull}`)
   );
 
+  const cal = data.calibration;
+  const deltaCeilStr = cal ? `${cal.deltaCeiling > 0 ? "+" : ""}${cal.deltaCeiling} max` : "";
+  const deltaCadStr = cal ? `${cal.deltaCadenceMin > 0 ? "+" : ""}${cal.deltaCadenceMin}m` : "";
   const raidBox = el("div", { class: "dr-compare" },
     el("div", { class: "dr-col" },
-      el("small", {}, data.trial ? "RUNNING IN THIS TAB" : "PROPOSED MODEL"),
+      el("small", {}, data.trial ? "ASTRA TRIAL (RUNNING)" : "ASTRA FORT167 TRIAL"),
       el("b", {}, `${data.proposed.minRaiders}–${data.proposed.ceiling} raiders`),
-      el("span", {}, `Cadence ~${data.proposed.cadenceMin} min`),
-      el("span", {}, data.proposed.chiefLikely ? "Chief raids unlocked" : "No chief yet")
+      el("span", {}, `Cadence ~${data.proposed.cadenceMin} min · 6% full`),
+      el("span", {}, data.proposed.chiefLikely ? "Chief raids unlocked" : `First raid at ${cal ? cal.firstRaidRating : 45} def`),
+      el("span", {}, `Wipe respite ${cal ? cal.recoveryMin : 15}m + ${cal ? cal.easeMin : 10}m ease`)
     ),
+    cal ? el("div", { class: "dr-col dr-col-neon" },
+      el("small", {}, "NEON PROPOSAL (CALIBRATION)"),
+      el("b", {}, `${cal.neon.minRaiders}–${cal.neon.ceiling} raiders`),
+      el("span", {}, `Cadence ~${cal.neon.cadenceMin} min (${deltaCeilStr}, ${deltaCadStr})`),
+      el("span", {}, `Wealth pull: +${cal.wealthCeilingDelta} max, ${cal.wealthCadenceDelta}m`),
+      el("span", {}, `Retrain ~${cal.retrainUnitsPerWave}/wave (${cal.garrisonSustainable ? "sustainable" : "tight"})`)
+    ) : null,
     el("div", { class: "dr-col dr-col-live" },
-      el("small", {}, "LIVE REALM.JS (STANDARD GAME)"),
+      el("small", {}, "LIVE REALM.JS (STANDARD)"),
       el("b", {}, `${data.live.size} raiders (raid #${data.live.nextRaidNum})`),
       el("span", {}, `Cadence ${data.live.cadenceRange}`),
       el("span", {}, `Wall deterrence -${data.live.wallDeterrencePct}%${data.live.peace ? " · Peace on" : ""}`)
     )
   );
+
+  const benchRows = cal ? el("div", { class: "dr-bench", role: "table", "aria-label": "Defense rating calibration benchmarks" },
+    el("div", { class: "dr-brow dr-bhead", role: "row" },
+      el("span", { role: "columnheader" }, "Anchor"),
+      el("span", { role: "columnheader" }, "Astra trial"),
+      el("span", { role: "columnheader" }, "Neon prop."),
+      el("span", { role: "columnheader" }, "Target")
+    ),
+    ...cal.anchors.map((a) => el("div", { class: `dr-brow${a.label === "This town" ? " dr-bcur" : ""}`, role: "row" },
+      el("span", { role: "cell" }, el("b", {}, a.label)),
+      el("span", { role: "cell" }, `${a.astra.minRaiders}–${a.astra.ceiling} · ${a.astra.cadenceMin}m`),
+      el("span", { role: "cell" }, `${a.neon.minRaiders}–${a.neon.ceiling} · ${a.neon.cadenceMin}m`),
+      el("span", { role: "cell" }, a.target)
+    ))
+  ) : null;
 
   const acts = el("div", { class: "acts" },
     onRefresh ? el("button", { type: "button", class: "act", onclick: onRefresh }, "Refresh reading") : null,
@@ -286,8 +349,9 @@ export function renderDefenseRatingSheet(el, data, { onRefresh, onClose } = {}) 
     ...compRows,
     el("h3", {}, "Secondary pull"),
     wealthBox,
-    el("h3", {}, "Implied raid ceiling & cadence"),
+    el("h3", {}, "Side-by-side calibration (Proposal)"),
     raidBox,
+    ...(benchRows ? [benchRows] : []),
     ...(data.trial ? [el("p",{class:"hint"},data.proposed.recoverySec ?
       "Rebuilding after a wipe · "+Math.ceil(data.proposed.recoverySec/60)+" min protected." :
       "The first raid follows the clock or a defense of 45. Rare attacks reach the ceiling. Trial changes stay in this tab.")] : []),

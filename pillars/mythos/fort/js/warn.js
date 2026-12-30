@@ -5,7 +5,7 @@
      - everything else is a line above whatever is open at the bottom. One after the other, the same one not twice in a minute, and small news makes way for greater (Queue, Voice)
      - raiders out of sight: a mark that keeps clear of all of it (markAt)
    The first half knows nothing of the page and is for the tests. */
-import { TYPES } from "./pieces.js"; import { toward } from "./lair.js"; import { say, Cap, many } from "./foreman.js"; import { FIVE, holds } from "./account.js";
+import { TYPES } from "./pieces.js"; import { toward } from "./lair.js"; import { say, Cap, many } from "./foreman.js"; import { FIVE, holds } from "./account.js"; import { winterFoodForecast } from "./ledger.js";
 export function raidOutcome(e) {
   const got = list(e.took || {}), ran = Math.max(0,e.ran ?? e.n-e.down), lost = e.lost?.length || 0;
   const theft = got ? (ran ? ", and "+say(ran)+" got away with "+got : ". Supplies lost · "+got) : ". No supplies were lost";
@@ -40,8 +40,24 @@ export function fireOf(R) { const F = R.fires, f = F && F.on; if (!f) return nul
 /* ---------- the larder and the hearths ---------- */
 export const LOW = 45, CLEAR = 58; /* real minutes: it is said under the one and taken back over the other, so that it doesn't come and go */
 export function foodOf(R, was = false) {
-  if (R.free || !R.any || !(R.folk > 0)) return null; const go = ["Sow more fields", "fields"]; if (R.hungry) return { k: "food", id: "food", at: "none", rank: 62, stage: 1, tone: "warn", icon: "food", text: "Your people have nothing to eat, so work goes at half speed.", act: go };
-  const d = -(R.rate.food || 0); if (d < (was ? .1 : .5)) return null; const m = R.res.food / d + (R.cellars && R.cellars.lasts ? R.cellars.lasts() : 0); return m < (was ? CLEAR : LOW) ? { k: "food", id: "food", at: "low", rank: m < 10 ? 55 : 30, stage: m < 10 ? 1 : 0, tone: "warn", icon: "food", text: `Food runs out in ${mins(m)}. Your people eat ${big(Math.max(1, d))} a minute more than comes in.`, act: go } : null;
+  if (R.free || !R.any || !(R.folk > 0)) return null;
+  const go = ["Sow more fields", "fields"];
+  const wf = winterFoodForecast(R);
+  const etaNote = wf.caravan ? ` Fastest food caravan (${wf.caravan.town}): ~${wf.caravan.roundTripMin} min round trip.` : "";
+  if (R.hungry) return { k: "food", id: "food", at: "none", rank: 62, stage: 1, tone: "warn", icon: "food", text: `Your people have nothing to eat, so work goes at half speed.${etaNote}`, act: go };
+  const d = -(R.rate.food || 0);
+  if (d >= (was ? .1 : .5)) {
+    const m = R.res.food / d + (R.cellars && R.cellars.lasts ? R.cellars.lasts() : 0);
+    if (m < (was ? CLEAR : LOW)) {
+      const showWinter = !!(wf.isWinter || wf.winterSoon || wf.caravan);
+      const daysPart = showWinter && Number.isFinite(wf.projectedDays) ? ` (~${wf.daysStr})` : "";
+      return { k: "food", id: "food", at: "low", rank: m < 10 ? 55 : 30, stage: m < 10 ? 1 : 0, tone: "warn", icon: "food", text: `Food runs out in ${mins(m)}${daysPart}. Your people eat ${big(Math.max(1, d))} a minute more than comes in.${etaNote}`, projectedDays: wf.projectedDays, caravan: wf.caravan, act: go };
+    }
+  }
+  if ((wf.isWinter || wf.winterSoon) && wf.warn && Number.isFinite(wf.projectedDays)) {
+    return { k: "food", id: "food", at: "winter", rank: wf.critical ? 52 : 32, stage: wf.critical ? 1 : 0, tone: "warn", icon: "food", text: `${wf.headline} at current consumption.${etaNote}`, act: go };
+  }
+  return null;
 }
 export function coldOf(R, was = false) {
   const H = R.hearths; if (!H || R.free || !(R.chill > .1) || !(R.folk > 6)) return null; const go = R.has && R.has.lumber ? ["Cut firewood", "camp"] : ["Cut firewood", "wood"], o = { k: "cold", id: "cold", tone: "warn", icon: "cold", act: go }; if (H.cold()) return { ...o, at: "cold", rank: 50, stage: 1, text: "Your people's homes are cold. There is no firewood left." };
@@ -168,6 +184,7 @@ export class Voice {
     if (kind === "court" && card && !card.hidden && card.querySelector && card.querySelector(".judge")) return "open";
     const dlg = over();
     if (kind === "traders" && dlg && dlg.dataset && dlg.dataset.k === "bazaar") return "open";
+    if ((kind === "court" || kind === "traders") && dlg && dlg.dataset && dlg.dataset.k === "town-news") return "open";
     const e = this.$("#toast");
     if (!e || !e.classList.contains("on")) return false;
     if (kind && this.up) {
