@@ -105,9 +105,6 @@ export const MILL_PARTS = {
       B.box(0,.045,z,.90,.002,.038,s?heart:{m:M.PLANK,c:"#e1b270"});
     }
   },
-  millRaw(B) {B.log([-.333,0,0],[.333,0,0],.054,oak);},
-  millBeam(B) {B.box(0,0,0,.66,.055,.075,heart);},
-  millBoard(B) {B.box(0,0,0,.66,.021,.105,{m:M.PLANK,c:"#e6b878"});},
 };
 
 export function driveMill(rig,run,powered=true) {
@@ -135,19 +132,12 @@ export function driveMill(rig,run,powered=true) {
   }
 }
 
-// One bundle per eight incoming logs / four output pieces, bounded by the
-// physical rack. The building card, not the illustration, carries exact counts.
-export function millStock(rig,y) {
-  for(const [kind,name,x,step,width,thick] of [
-    ["logs","millRaw",-.84,8,.116,.101],
-    ["beams","millBeam",.04,4,.091,.057],
-    ["planks","millBoard",.93,4,.114,.023],
-  ]) {
-    const raw=kind==="logs", n=(raw?y.tray:y.goods)[kind] || 0;
-    const total=Math.min(raw?12:kind==="beams"?18:30, Math.ceil(n/step));
-    for(let i=0;i<total;i++){
-      const layer=Math.floor(i/3);
-      rig(name,x,.072+(raw?.055:0)+thick*layer,-.434+(i%3-1)*width,0,1);
-    }
-  }
+// Raw timber waiting for the saw, log by log, seventeen across the deck. It
+// belongs to the mill's tray. What has been sawn stands in the yard outside
+// (yardstock.js), where the carriers take it and it can be seen.
+export const DECK={x:-.84,z:-.434,h:.073,across:17,pitch:.0207,rise:.0205,most:136};
+export function millDeck(rig,y) {
+  const n=Math.min(DECK.most,Math.floor(y.tray?.logs||0));
+  for(let i=0;i<n;i++)
+    rig("ys_pole",DECK.x,DECK.h+Math.floor(i/DECK.across)*DECK.rise,DECK.z+(i%DECK.across-8)*DECK.pitch,0,1,Math.PI/2);
 }
