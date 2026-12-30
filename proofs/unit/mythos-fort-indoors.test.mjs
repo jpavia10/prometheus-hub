@@ -247,6 +247,14 @@ test("every workshop has the tools of its trade, with room to walk round them an
   }
   assert.ok(some.size > 40, `${some.size} of ${Object.keys(CRAFT).length} are to be seen somewhere`); assert.ok(work > 45, String(work)); assert.ok(none.length < all * .15, none.join());
 });
+test("the animals of the house lie where nobody walks, and nobody is shut in by them", async () => {
+  const seen = {}; for (const [t, l, o, tail] of [["kennels", 3, { work: 1 }, ""], ["keep", 3, { work: 5 }, ""], ["tavern", 3, { work: 3 }, ""], ["inn", 3, { work: 3 }, ""], ["windmill", 3, { work: 2 }, "b"], ["library", 3, { work: 2 }, "c"], ...["a", "b", "c", "d", "e", "f", "g", "h"].flatMap((q) => [["cottage", 3, { live: 4 }, q], ["manor", 3, { live: 5 }, q]])]) {
+    const key = keyOf(t, l), ft = footFor(t, 0), foot = ft ? [ft[2], ft[3]] : [1, 1], S = scene(), b = { id: key + tail, type: t, level: l, x: 2500, y: 2500 }; S.sites = { R: townOf(b, { ...o, hour: 11 }) }; const v = new Visit({ S, Batch: Pile, toGeometry: () => ({ dispose() {} }), model, pieces: () => [[key, 2500, 1, 2500, 0, 1]], foot: () => foot }), Z = 2500 + Math.max(...foot) / 2 + .8;
+    for (let k = 0; k < 60 && !v.W.on; k++) v.frame(.05, 2500, Z, [2500, Z], 0, [b]); const { Q, G } = v.e.fl[0], A = v.folk.tame, L = v.folk.L, say = key + tail; assert.ok(A, say); for (const e of A) { (seen[t] ||= new Set()).add(e.kind); assert.ok(Q.rooms.some((r) => e.x > r.x0 && e.x < r.x1 && e.z > r.z0 && e.z < r.z1), say); for (const q of L) assert.ok(!e.bar || q.lies || Math.hypot(q.x - e.x, q.z - e.z) > .10, `${say}: ${q.what} stands on the ${e.kind}`); if (e.bar) for (const q of e.bar) assert.ok(v.folk.bars(0, q)); }
+    const from = G.outs.map((e) => e.q), bar = new Set([...A, ...L].flatMap((e) => [...(e.bar || [])])), free = v.folk.count(G, from, null), left = v.folk.count(G, from, bar); assert.ok(left >= (free - bar.size) * .88, `${say}: of ${free} squares he reaches ${left}`); v.leave(); assert.equal(v.folk.tame, null);
+  }
+  assert.equal(seen.kennels.size, 3); assert.ok(seen.keep && seen.keep.has("gazehound")); assert.ok(seen.tavern || seen.inn); assert.ok((seen.cottage?.size || 0) + (seen.manor?.size || 0) > 1, "a cat in one house, a dog in another"); for (const k of ["cat", "brachet", "talbot", "gazehound"]) assert.ok((await figure(k)).p.length > 600, k);
+});
 test("a flame of the street's doesn't hang in the air of a room, and burns again when he is gone", () => {
   let there = 0; for (const [t, l] of [["goldsmith", 3], ["forge", 3], ["keep", 3]]) {
     const key = keyOf(t, l), ft = footFor(t, 0), foot = ft ? [ft[2], ft[3]] : [1, 1], S = scene(), b = { id: key, type: t, level: l, x: 2500, y: 2500 }, Z = 2500 + Math.max(...foot) / 2 + .8; class Flame { constructor() { this.list = { A: new Float32Array(64), B: new Float32Array(64), n: 0 }; this.drawn = 0; } commit() { this.drawn = this.list.n; } }
