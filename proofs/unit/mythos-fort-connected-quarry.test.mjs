@@ -5,7 +5,7 @@ import { Haul } from '../../pillars/mythos/fort/js/haul.js';
 import { connectedSites, pitLayout, PIT_DIRS, pitXY } from '../../pillars/mythos/fort/js/extraction.js';
 import { quarryKey, pitStage, pitStock, pitCart, layTram, tramPoint, PIT_RADIUS, PIT_AXLE, PIT_GAUGE } from '../../pillars/mythos/fort/js/stonework.js';
 import { quarryUpgrade } from '../../pillars/mythos/fort/js/grades.js';
-import { quarryWork } from '../../pillars/mythos/fort/js/quarrykit.js';
+import { quarryWork, dockHeap } from '../../pillars/mythos/fort/js/quarrykit.js';
 import { model } from '../../pillars/mythos/fort/js/draw.js';
 import { Mesh } from '../../pillars/mythos/fort/js/build.js';
 import { watchLabel } from '../../pillars/mythos/fort/js/woodwatch.js';
@@ -25,6 +25,8 @@ function render(R){
   const parts={}, T={kit:name=>name,push:(k,a,v)=>(parts[k]??=[]).push({a,v})};
   const S={project:()=>[0,0],cam:{z:130}}, L={heightAt:()=>1};
   quarryWork({realm:R,S,L,part:()=>null},T,()=>{},()=>true);
+  // The stone on the dock lies still, so it is laid with the goods (sites.js).
+  for(const site of R.pitPlan?.sites||[])dockHeap({heap:(id,sig,lay)=>lay((k,...at)=>{if(k==='p_stone')T.push(k,at,[]);})},L,site,()=>true);
   return parts;
 }
 test('Connected cut has one open approach, no rails across gaps and no interior retaining walls',()=>{

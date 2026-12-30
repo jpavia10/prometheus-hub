@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cutting, DRIVE as D, localRig, timberOrigin } from '../../pillars/mythos/fort/js/milldrive.js';
-import { driveMill, MILL_PARTS, millStock } from '../../pillars/mythos/fort/js/milliron.js';
+import { driveMill, MILL_PARTS, millDeck } from '../../pillars/mythos/fort/js/milliron.js';
 import { MODELS } from '../../pillars/mythos/fort/js/models.js';
 import { Mesh } from '../../pillars/mythos/fort/js/build.js';
 import { coreKey } from '../../pillars/mythos/fort/js/estate.js';
@@ -35,9 +35,16 @@ test('Batch time drives the saw. Stalled, idle and waiting have no false cutting
   assert.notDeepEqual(call(paused),call({t:10.78,T:24}));
   const parked=call(null).map(p=>p[0]);
   assert.ok(parked.includes('millSpinWheel') && !parked.includes('millDog') && !parked.includes('sawChip'));
-  const stock=y=>{const v=[];millStock(name=>v.push(name),y);return v};
-  assert.deepEqual(stock({goods:{},tray:{}}),[]);
-  assert.deepEqual(stock({goods:{planks:5,beams:4},tray:{logs:1}}),['millRaw','millBeam','millBoard','millBoard']);
+  // The deck holds the raw timber log for log. What has been sawn is in the
+  // yard outside, piece for piece (mythos-fort-yardstock.test.mjs).
+  const deck=y=>{const v=[];millDeck((name,...at)=>v.push([name,...at]),y);return v};
+  assert.deepEqual(deck({goods:{},tray:{}}),[]);
+  for(const n of [1,17,40,100]){
+    const v=deck({goods:{planks:5,beams:4},tray:{logs:n}});
+    assert.equal(v.length,n);
+    assert.ok(v.every(q=>q[0]==='ys_pole'));
+    assert.equal(new Set(v.map(q=>q.slice(1,4).join())).size,n,'no two in one place');
+  }
 });
 test('Every view of a player sawmill uses three distinct structures with no clock-driven wheel',()=>{
   for (const lod of [0,1,2]) {
@@ -69,6 +76,7 @@ test('Shaft and bearings turn with the plot, on the same high ground as the buil
   }
 });
 
+import { campYard, CAMP } from '../../pillars/mythos/fort/js/yardstock.js';
 import { unloading, LANDING_PARTS, campStock, campWork, landLoad } from '../../pillars/mythos/fort/js/woodlanding.js';
 
 test('The lifted load starts in place behind the oxen and settles between the skids at all rotations',()=>{
@@ -93,9 +101,21 @@ test('Camp stock belongs to this yard, including species, with no free log on an
   const stock=(logs,woods)=>{const result=[];campStock(k=>result.push(k),{goods:{logs},woods});return result};
   assert.deepEqual(stock(0),[]);
   assert.deepEqual(stock(1),['yardBench']);
-  const pile=stock(96,{pine:42,ash:54});
-  assert.ok(pile.includes('yardBolt_pine')&&pile.includes('yardBolt_ash'));
-  assert.equal(stock(10000).length,21);
+  assert.deepEqual(stock(420),['yardBench']);
+  // Everything but the length on the bench lies in the camp's own racks.
+  const racks=(logs,firewood,woods)=>{const v=[];campYard({goods:{logs,firewood},woods},(...a)=>v.push(a));return v};
+  const only=(v,k)=>v.filter(q=>q[0].startsWith(k));
+  for(const n of [0,1,2,96,359,420]){
+    const v=only(racks(n,0),'ys_pole');
+    assert.equal(v.length,Math.max(0,n-1));
+    assert.equal(new Set(v.map(q=>q.slice(1,4).join())).size,v.length);
+  }
+  for(const n of [0,1,60,420])assert.equal(only(racks(0,n),'ys_billet').length,n);
+  const pile=racks(96,0,{pine:42,ash:54}).map(q=>q[0]);
+  assert.ok(pile.includes('ys_pole_pine')&&pile.includes('ys_pole_ash'));
+  // Four hundred and twenty fill the rack to its stakes and no higher.
+  const top=Math.max(...only(racks(420,0),'ys_pole').map(q=>q[2]))+CAMP.logs.rise;
+  assert.ok(top>.45&&top<=.5,'full is full: '+top);
   for(const l of [1,3,5])for(const lod of [0,1,2]){
     const m=new Mesh(lod);MODELS[coreKey("lumber",true)](m,l);
     assert.ok(m.p.length>0 && m.p.every(Number.isFinite));
