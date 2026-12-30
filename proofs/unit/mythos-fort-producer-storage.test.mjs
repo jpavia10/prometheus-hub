@@ -189,3 +189,19 @@ test("A winter relief stack beside blocked logs cannot become spendable by reloa
   assert.deepEqual(outputYard(next,b).goods,{logs:419,firewood:70});
   assert.equal(next.res.firewood,0);
 });
+
+test("Small pickups do not starve a blocked landing of the next available cart",()=>{
+  const b=block("lumber"),R=town([...base,b]),H=R.haul,y=outputYard(R,b);
+  R.res.logs=R.cap.wood;R.res.firewood=0;
+  Object.assign(y.goods,{logs:360,firewood:126});y.old=32;
+  H.crew();
+  for(const h of H.hands)if(h.cart)h.st="carry";
+  for(let i=0;i<6;i++)H.staff();
+  assert.equal(H.hands.filter(h=>h.yard===y.k).length,3);
+  assert.ok(y.old>=32);
+  const cart=H.hands.find(h=>h.cart);cart.st="idle";H.staff(true);
+  assert.equal(cart.yard,y.k);
+  assert.deepEqual(cart.load,{firewood:40});
+  assert.equal(y.goods.firewood,126);
+  assert.equal(y.old,0);
+});
