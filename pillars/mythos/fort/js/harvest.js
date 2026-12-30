@@ -5,30 +5,23 @@ import { TYPES } from "./pieces.js";
 import { PIECE } from "./goods.js";
 import { MAT as M } from "./build.js";
 import { parcelKit } from "./granary.js";
+import { FIELDRIG } from "./fieldkit.js";
+import { lane, Way } from "./fieldcrew.js";
 
 const pi=Math.PI;
 const seed=n=>{const v=Math.sin(n*127.1+11.7)*43758.5453;return v-Math.floor(v)};
 export const fieldSeed=f=>seed(f.x0*3.1+f.y0*7.7);
 
-// Strips can be ragged. At the ends a team crosses the headland on an arc.
+// The same line over the field that the people on it walk (fieldcrew.js), for
+// the camera: where hand r of the crew is, or null when no tile there is his.
 export function fieldLane(f,N,r=0){
-  const {s,k}=N, row=s.R[r];
-  if(row===undefined || (!s.turn&&!s.T.some(t=>t[1-f.dir]===row)))return null;
-  let along,cross,way=s.s,bend=0;
-  if(s.turn){
-    const from=s.from.R[Math.min(r,s.from.R.length-1)]+.5;
-    const start=s.from.a+.5+.5*s.from.s,end=s.a+.5-.5*s.s;
-    const u=k*k*(3-2*k);
-    cross=from+(row+.5-from)*u;
-    along=start+(end-start)*u+Math.sin(pi*k)*.35*s.from.s;
-    bend=k;way=s.from.s;
-  }else{
-    along=s.a+.5+way*(k-.5);
-    cross=row+.5+(f.ph==="reap"?0:.18*Math.sin(r+fieldSeed(f)*9));
-  }
-  let angle=f.dir?(way>0?0:pi):(way>0?pi/2:-pi/2);
-  if(bend)angle-=bend*pi*(f.dir?-1:1)*way*(Math.sign(s.R[0]-s.from.R[0])||1);
-  return {x:f.dir?cross:along,z:f.dir?along:cross,angle};
+  const {s,p,i,k}=N, team=f.ph!=="reap", m=s.R.length;
+  if(r>=m)return null;
+  const v=lane(p,f.dir,r,team?{nest:1,bulge:f.ph==="plough"?.45:.38}:{});
+  v.way=v.way||new Way(v.P);
+  const o=v.way.at(v.from[i]+k*v.span[i],{i:0}), row=Math.floor(f.dir?o.x:o.z);
+  if(!s.turn && !s.T.some(t=>t[1-f.dir]===row && t[f.dir]===s.a))return null;
+  return {x:o.x,z:o.z,angle:o.a};
 }
 
 const ears={
@@ -36,7 +29,7 @@ const ears={
   barley:["#b5762c","#eca751",.92], oats:["#bf9a55","#f8e1ab",1.06]
 };
 const fibre=["flax","hemp","tops"];
-export const HARVEST_PARTS={};
+export const HARVEST_PARTS={...FIELDRIG};
 function sheaf(B,crop,n){
   const [straw,ear,len]=ears[crop], radius=.031*Math.sqrt(n/PIECE);
   const count=B.lod?4:n*2+3;
@@ -73,7 +66,7 @@ export function rowsUsed(lots){
 export function fieldSkid(F,f){
   const y=F.R.yards?.get("field|"+f.id);
   if(!y)return null;
-  const rows=rowsUsed(harvestLots(y));
+  const rows=rowsUsed(pileLots(y));
   return rows?{x:y.x,z:y.y,rows}:null;
 }
 
@@ -89,6 +82,22 @@ export function harvestLots(y){
   }
   for(const g of fibre)if(y?.goods?.[g]>=1)lots.push([g,Math.floor(y.goods[g])]);
   return lots;
+}
+// The yard owns a sheaf from the moment it is cut (fields.js), but it still
+// stands in its stook until somebody carries it in. What is seen out there,
+// or on a shoulder, is not drawn a second time on the pile.
+const OUT=new WeakMap();
+export function stillOut(y,crop,sheaves){
+  if(!y)return;
+  const o=OUT.get(y);
+  if(!sheaves){if(o)OUT.delete(y);return;}
+  if(o){o.crop=crop;o.n=sheaves;}else OUT.set(y,{crop,n:sheaves});
+}
+export function pileLots(y){
+  const lots=harvestLots(y), o=y&&OUT.get(y);
+  if(!o)return lots;
+  const ware=CROPS[o.crop]?.ware, all=ware?Object.values(ware).reduce((a,b)=>a+b,0):1;
+  return lots.map(([k,n])=>[k,n-Math.round(o.n*PIECE*(ware?(ware[k]||0)/all:k===o.crop?1:0))]).filter(([,n])=>n>=1);
 }
 export function harvestStack(lots){
   const pieces=[],reserve={}, rows=rowsUsed(lots);
@@ -107,7 +116,7 @@ export function harvestStack(lots){
   return {pieces,reserve};
 }
 export function layHarvest(Q,L,id,y){
-  const lots=harvestLots(y);
+  const lots=pileLots(y);
   if(!lots.length)return;
   Q.heap(id,[y.x,y.y,...lots].join("/"),add=>{
     const {pieces}=harvestStack(lots), rows=rowsUsed(lots);
