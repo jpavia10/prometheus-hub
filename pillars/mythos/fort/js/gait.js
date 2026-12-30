@@ -76,18 +76,27 @@ export function beside(o, a, going, own, dt) {
   if (!b) { BESIDE.set(o, b = { x, y }); return b; } const k = 1 - Math.exp(-7 * clamp(dt, 0, .2)); b.x += (x - b.x) * k; b.y += (y - b.y) * k; return b;
 }
 
+/* A horse and what it draws. When it has to go back the way it came the town turns the two about in one step; here they come round as a horse and cart do, in a bow, in about a second. x, y: the horse; bx, by: the axle. Answers with the axle and which way it all points */
+const TOWED = new WeakMap(), BOW = 2.9;
+export function towed(o, x, y, bx, by, dt) {
+  const to = Math.atan2(x - bx, y - by); let q = TOWED.get(o); if (!q) TOWED.set(o, q = { yaw: to, bx, by, at: false }); const d = round(to, q.yaw); if (!(dt > 0) || dt > .4) q.yaw = to; else if (q.at || Math.abs(d) > .5) { q.at = Math.abs(d) > .04; q.yaw += clamp(d * 7 * dt, -BOW * dt, BOW * dt); } else q.yaw = to;
+  const l = hyp(x - bx, y - by) || 1e-6; q.bx = x - Math.sin(q.yaw) * l; q.by = y - Math.cos(q.yaw) * l; return q;
+}
+
 /* ---------- one person, from picture to picture ---------- */
+/* work that is done in strokes: when the strokes stop coming he does not stand there with the pick in the air */
+const STROKES = new Set([3, 4, 5, 17, 27, 28, 29, 32, 43]);
 export const WALKS = (a) => a === 1 || a === 2 || a === 6 || a === 41 || a === 42;
 const IN = .28, OUT = .22, LIFT = 44;
 /* a person as he was last drawn. seed: what is his own */
-export function person(seed = 0) { return { x: 0, y: 0, h: 0, a: 0, tx: 0, ty: 0, act: 0, ph: seed * TAU, amp: 0, w: 1, v: 0, seen: -9, vis: 1, way: 0, turning: 0, was: 0, last: 0, fast: false, gear: null, bye: undefined, stay: 0, seed }; }
+export function person(seed = 0) { return { x: 0, y: 0, h: 0, a: 0, tx: 0, ty: 0, act: 0, ph: seed * TAU, amp: 0, w: 1, v: 0, seen: -9, vis: 1, way: 0, turning: 0, was: 0, last: 0, fast: false, gear: null, bye: undefined, stay: 0, idle: 0, seed }; }
 const G = {};
 /* The town says where somebody should be now and what he does (x, y, h, a, act, ph). This says how he gets there from where he was last seen: a person keeps on his feet. He turns in a third of a second and not in one picture;
    he comes out of one pose before he goes into the next; his legs go as far as he really moves; and if his work is suddenly somewhere else he walks over when that is near and open, or else he is gone in a moment
    here and comes up there. Whoever moves as he should is left exactly where the town has him.
    o: { n: which picture this is, dt, calm: false when the view itself has jumped (then all are simply there), tall, load, old, open(x0, y0, x1, y1), high(x, y), from: the door he comes out of if he was not on the picture until now, there: true and he does not come at all, but is simply there (at the edge of the picture, say) } */
 export function follow(q, x, y, h, a, act, ph, gear, o) {
-  const dt = o.dt, fresh = q.seen < 0 || !o.calm; let walk = WALKS(act); /* no time has gone by: whatever is new is simply so */ const still = dt <= 0;
+  const dt = o.dt, fresh = q.seen < 0 || !o.calm; if (!fresh && STROKES.has(act)) { q.idle = Math.abs(ph - q.was) < 1e-5 ? q.idle + dt : 0; if (q.idle > .25) act = gear ? 0 : 40; } let walk = WALKS(act); /* no time has gone by: whatever is new is simply so */ const still = dt <= 0;
   if (fresh) { q.x = q.tx = x; q.y = q.ty = y; q.h = h; q.a = a; q.act = act; q.was = ph; q.w = 1; q.v = 0; q.amp = walk ? -1 : 0; q.way = q.turning = 0; q.vis = o.calm && !still && !o.there ? 0 : 1; q.gear = gear; q.last = ph; if (o.calm && !still && o.from) { q.x = o.from[0]; q.y = o.from[1]; q.h = o.high ? o.high(q.x, q.y) : h; q.a = Math.atan2(x - q.x, y - q.y); q.way = 1; q.act = walk ? act : 1; q.amp = 0; q.gear = walk ? gear : null; } }
   else if (hyp(x - q.tx, y - q.ty) > .06 + 3.4 * dt) { /* somewhere else all at once: a step or two he takes in any case */ const e = hyp(x - q.x, y - q.y); q.way = still ? 0 : e < .95 || e < 2.6 && o.open && o.open(q.x, q.y, x, y) ? 1 : 2; }
   /* how fast the place he is wanted at goes on itself */ const goes = still || fresh ? 0 : Math.min(2.4, hyp(x - q.tx, y - q.ty) / dt); q.seen = o.n; q.tx = x; q.ty = y; const x0 = q.x, y0 = q.y;
