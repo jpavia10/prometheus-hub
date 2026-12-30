@@ -227,6 +227,14 @@ test("everybody has a place of his own, on the floor or on what he sits on, and 
   }
   assert.ok(sit > 60 && lie > 5 && straw > 2 && stand > 15, [sit, lie, straw, stand].join());
 });
+test("whoever brings the cups round goes from table to table and back, over open floor", () => {
+  for (const [t, l, o, hour] of [["tavern", 3, { work: 3 }, 19], ["inn", 3, { work: 3 }, 19], ["keep", 3, { work: 5 }, 19], ["gaming", 3, { work: 3 }, 20], ["house", 4, { live: 25 }, 15], ["cottage", 3, { live: 25 }, 15]]) {
+    const key = keyOf(t, l), ft = footFor(t, 0), foot = ft ? [ft[2], ft[3]] : [1, 1], S = scene(), b = { id: key, type: t, level: l, x: 2500, y: 2500 }; S.sites = { R: townOf(b, { ...o, hour }) }; const v = new Visit({ S, Batch: Pile, toGeometry: () => ({ dispose() {} }), model, pieces: () => [[key, 2500, 1, 2500, 0, 1]], foot: () => foot }), Z = 2500 + Math.max(...foot) / 2 + .8;
+    for (let k = 0; k < 60 && !v.W.on; k++) v.frame(.05, 2500, Z, [2500, Z], 0, [b]); const { G } = v.e.fl[0], L = v.folk.L, W = L.filter((e) => e.stops); assert.equal(W.length, 1, `${key}: one of them is on his feet`); const [e] = W, seen = new Set(); let far = 0, trips = 0, was = false, x = e.x, z = e.z;
+    for (let k = 0; k < 3000; k++) { const on = v.folk.walk(e, .05, 9); assert.ok(Math.hypot(e.x - x, e.z - z) < .02, `${key}: he jumps`); far += Math.hypot(e.x - x, e.z - z); x = e.x; z = e.z; if (on) { const q = G.at(x, z); assert.ok(q >= 0 && G.seen[q], `${key}: he walks through something at ${[x, z].map((n) => n.toFixed(2))}`); assert.ok(!L.some((o) => o !== e && o.bar && o.bar.has(q)), `${key}: through somebody`); } if (was && !on) { trips++; seen.add(x.toFixed(1) + z.toFixed(1)); } was = on; }
+    assert.ok(trips > 5 && far > 1 && seen.size > 1, `${key}: ${trips} times, ${far.toFixed(1)} tiles, ${seen.size} places`); assert.equal(v.folk.walk(e, .05, .1), false, "he doesn't walk into Lord Joseph"); v.leave();
+  }
+});
 test("a figure is a townsman the game has already, and one it hasn't is nobody", async () => { const o = await figure("man1"); assert.ok(o.p.length > 900 && o.i.length > 900 && o.n.length === o.c.length); assert.equal(await figure("nobody"), null); });
 
 test("small sums", () => {
