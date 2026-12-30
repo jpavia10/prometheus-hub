@@ -9,6 +9,7 @@ import { PILE, FULL } from "./production.js";
 import { HIGH, DEEP, SOLE, WIDE } from "./yardkit.js";
 import { timberOrigin } from "./milldrive.js";
 import { coreKey } from "./estate.js";
+import { ASIDE } from "./woodkit.js";
 import { TYPES } from "./pieces.js";
 
 const HP=Math.PI/2;
@@ -79,6 +80,8 @@ export function setOut(goods,room,box=()=>[.09,.075,.09]) {
   return out;
 }
 
+/* Only for as long as there is somebody to see it: a crew that is not on the picture has nothing in its hands */
+export const stillOut=(y,t)=>{const o=ASIDE.get(y);return o&&Math.abs(t-o.at)<1.5?o:null;};
 export const kindOf=(woods,k,n)=>woods?sortAt(woods,k+.5,n):"";
 
 /* ---- where it goes ---- */
@@ -154,7 +157,10 @@ export class Yards {
   now(id,y){
     const t=this.sites.S.time, n=USE.reduce((a,g)=>a+Math.floor(y.goods[g]||0),0), o=this.last.get(id);
     if(o&&t>=o.t&&Math.floor(t)===Math.floor(o.t)&&Math.abs(n-o.n)<4)return o;
-    const goods={}; for(const g of USE){const v=y.goods[g]||0; if(v>0)goods[g]=LOOSE[g]?Math.floor(v+1e-6):v;} const q={t,n,goods,woods:y.woods?{...y.woods}:null}; this.last.set(id,q); return q;
+    /* what is still at the saw or on somebody's shoulder is not here yet; it is drawn where it is (campcrew.js, sawcrew.js) */
+    const less=stillOut(y,t), goods={}; for(const g of USE){const v=(y.goods[g]||0)-(less?less[g]||0:0); if(v>0)goods[g]=LOOSE[g]?Math.floor(v+1e-6):v;}
+    /* one length is always on the bench, says campYard; but the crew has told us of it already */ if(less&&less.logs!==undefined&&(y.goods.logs||0)>=1)goods.logs=Math.max(0,Math.floor((y.goods.logs||0)-less.logs+1e-6))+1;
+    const q={t,n,goods,woods:y.woods?{...y.woods}:null}; this.last.set(id,q); return q;
   }
   forget(live){for(const k of this.last.keys())if(!live.has(k))this.last.delete(k);}
   /* one yard. Returns false when it can't be shown yet, and then it is drawn as it always was */
@@ -168,8 +174,8 @@ export class Yards {
     return true;
   }
 }
-/* The lumber camp has two of its own. Timber lies its full length in the rack at the end of the shed, twenty across and twenty-one high: that is four hundred and twenty. Split wood is set up along the edge of the yard */
-export const CAMP={logs:{x:-1.203,z:-.392,h:.062,c:20,pitch:.0207,rise:.0205,l:21}, firewood:{x:-1.2,z:.45,h:.022,c:28,pitch:.0308,rise:.0282,l:8,r:2,step:.214}};
+/* The lumber camp has two of its own. Timber lies its full length in the rack at the front, twenty across and twenty-one high: that is four hundred and twenty. Split wood is set up behind it, along the edge of the yard */
+export const CAMP={logs:{x:-1.203,z:.600,h:.062,c:20,pitch:.0207,rise:.0205,l:21}, firewood:{x:-1.2,z:-.42,h:.022,c:28,pitch:.0308,rise:.0282,l:8,r:2,step:.214}};
 export function campYard(q,put){
   const a=CAMP.logs, b=CAMP.firewood, n=Math.floor(q.goods.logs||0), m=Math.floor(q.goods.firewood||0);
   /* the first log is on the bench (woodlanding.js) */

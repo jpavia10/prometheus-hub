@@ -54,6 +54,8 @@ export class Mill extends Crew {
   }
   /* what has been sawn and is not in the yard yet */
   aside() { const o = none(), add = (q) => { if (q) for (const g in o) o[g] += q[g] || 0; }; for (const p of this.pits) { add(p.log && p.log.boards); for (const q of p.owed) add(q.boards); add(p.stage); } for (const w of this.porters) add(w.load); return o; }
+  /* carriers may have come for some of it already: there are never more boards about than the mill has */
+  trim(goods) { const o = this.aside(); for (const g in o) { let over = o[g] - (goods[g] || 0); if (over < .5) continue; for (const q of [...this.pits.map((p) => p.stage), ...this.pits.map((p) => p.log && p.log.boards), ...this.porters.map((w) => w.load)]) if (q && over > 0) { const k = Math.min(over, q[g] || 0); q[g] -= k; over -= k; } } }
   sawU(p) { return p.x + p.dir * PIT.run * (2 * p.log.cut - 1); }
   /* how fast the cut has to go on to be through when the batch is */
   haste(log, most) { return clamp((1 - log.cut) / Math.max((log.end - this.n - this.k) * this.spb, .3), .02, most); }
@@ -120,7 +122,7 @@ export class Mill extends Crew {
   /* the water is let on and shut off; the wheel takes a while to get going and longer to come to rest, and the saw goes with it */
   *drive() { for (;;) { this.gate = clamp(this.gate + (this.running ? 1.4 : -1.4) * this.dt, 0, 1); this.speed = this.speed + clamp((this.gate > .5 ? 1 : 0) - this.speed, -.36 * this.dt, .75 * this.dt); this.spin += this.dt * TAU * 1.45 * this.speed; yield; } }
   /* he sees to the gate: it goes by a long lever at the front */
-  lever() { return [.30 + .0, .020, .865]; } levered(w) { const b = this.lever(), k = this.big, q = ease(this.gate), top = [b[0], .205 * k, mix(.905, .845, q)]; w.a = PI; w.at(mix(b[0], top[0], .8), mix(b[1], top[1], .8), mix(b[2], top[2], .8)); w.pole("pole", b, top); }
+  levered(w) { const b = [.30, .020, .900], k = this.big, q = ease(this.gate), top = [b[0], .205 * k, mix(.925, .880, q)]; w.a = PI; w.at(mix(b[0], top[0], .8), mix(b[1], top[1], .8), mix(b[2], top[2], .8)); w.pole("pole", b, top); }
   *feed(p) {
     const { A, B, log } = p; let rest = 0;
     yield* all(B.walk(.30, .975, { face: PI }), A.walk(1.50, .12, { face: -.7, pole: "pole" }));
@@ -157,7 +159,7 @@ export function milling(c, T, put, shown, big) {
   const S = c.S, L = c.L, R = c.realm, Q = R.trades; for (const y of Q.yards()) {
     const b = y.b; if (b.type !== "sawmill" || !b.foot || S.sites && S.sites.hides(b.x, b.y)) continue; const o = timberOrigin(b, L); if (!o || !shown(S.project(o.x, o.h, o.z), 3 * S.cam.z)) continue; const l = b.level || 1, sig = [o.x, o.z, o.yaw, l].join(); let m = SEEN.get(y); const dt = m ? since(m, R) : NaN;
     if (!m || m.sig !== sig || !(dt >= 0)) { SEEN.set(y, m = new Mill(l)); m.sig = sig; since(m, R); } const at = S.sites && S.sites.yards && S.sites.yards.spots.get(b.id), g = y.run && glide(y.run, R); m.dt = dt >= 0 ? dt : 0;
-    m.tell({ run: y.run, t: g ? g.t : 0, pace: Q.pace(y), why: y.why, logs: y.tray && y.tray.logs, lay: at ? inward(o, at.x, at.z) : null }); m.go(m.dt, big); ASIDE.set(y, m.aside()); paint(m, c, T, put, b, o, y);
+    m.tell({ run: y.run, t: g ? g.t : 0, pace: Q.pace(y), why: y.why, logs: y.tray && y.tray.logs, lay: at ? inward(o, at.x, at.z) : null }); m.go(m.dt, big); m.trim(y.goods); ASIDE.set(y, { ...m.aside(), at: S.time }); paint(m, c, T, put, b, o, y);
   }
 }
 function paint(m, c, T, put, b, o, y) {
