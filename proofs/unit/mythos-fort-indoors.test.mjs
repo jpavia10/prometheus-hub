@@ -237,6 +237,15 @@ test("whoever brings the cups round goes from table to table and back, over open
 });
 test("a figure is a townsman the game has already, and one it hasn't is nobody", async () => { const o = await figure("man1"); assert.ok(o.p.length > 900 && o.i.length > 900 && o.n.length === o.c.length); assert.equal(await figure("nobody"), null); });
 
+test("a flame of the street's doesn't hang in the air of a room, and burns again when he is gone", () => {
+  let there = 0; for (const [t, l] of [["goldsmith", 3], ["forge", 3], ["keep", 3]]) {
+    const key = keyOf(t, l), ft = footFor(t, 0), foot = ft ? [ft[2], ft[3]] : [1, 1], S = scene(), b = { id: key, type: t, level: l, x: 2500, y: 2500 }, Z = 2500 + Math.max(...foot) / 2 + .8; class Flame { constructor() { this.list = { A: new Float32Array(64), B: new Float32Array(64), n: 0 }; this.drawn = 0; } commit() { this.drawn = this.list.n; } }
+    const F = new Flame(); S.B = { flame: F }; const v = new Visit({ S, Batch: Pile, toGeometry: () => ({ dispose() {} }), model, pieces: () => [[key, 2500, 1, 2500, .4, 1]], foot: () => foot }); for (let k = 0; k < 60 && !v.W.on; k++) v.frame(.05, 2500, Z, [2500, Z], 0, [b]); assert.ok(v.W.on, key);
+    const { Q } = v.e.fl[0], r = Q.rooms[0], [X, Y] = v.W.world((r.x0 + r.x1) / 2, (r.z0 + r.z1) / 2), P = [[2600, 1.2, 2500, 7], [X, 1 + Q.y + .15, Y, 8], [X, 1 + Q.y + 3, Y, 9], [2500, 1.2, 2520, 10]], fill = () => { P.forEach((q, i) => { F.list.A.set(q, i * 4); F.list.B.set([i, 0, 0, 0], i * 4); }); F.list.n = P.length; };
+    fill(); F.commit(); assert.equal(F.drawn, 3, `${key}: only the one in the room is left out`); assert.deepEqual([0, 1, 2].map((i) => F.list.A[i * 4 + 3]), [7, 9, 10]); assert.deepEqual([0, 1, 2].map((i) => F.list.B[i * 4]), [0, 2, 3]); F.commit(); assert.equal(F.drawn, 3); there++; v.leave(); fill(); F.commit(); assert.equal(F.drawn, 4, `${key}: all of them again`);
+  }
+  assert.equal(there, 3);
+});
 test("small sums", () => {
   assert.deepEqual(rest({ x0: 0, x1: 1, z0: 0, z1: 1 }, []), [[0, 1, 0, 1]]); assert.equal(rest({ x0: 0, x1: 1, z0: 0, z1: 1 }, [{ x0: -1, x1: 2, z0: -1, z1: 2 }]).length, 0);
   const left = rest({ x0: 0, x1: 2, z0: 0, z1: 1 }, [{ x0: 1, x1: 3, z0: 0, z1: 1 }]); assert.deepEqual(left, [[0, 1, 0, 1]]);
