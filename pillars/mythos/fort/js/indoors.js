@@ -788,7 +788,7 @@ export class Visit {
     const W = this.W, b = this.choose(X, Z, town), id = b && this.name(b);
     if (id !== this.id) { if (this.crew && this.crew.slept) this.crew = Far.hire(); this.job = null; this.leave(); if (b) { this.id = id; this.b = b; const e = this.kept.get(id); if (e) this.show(e); else this.job = this.crew && this.crew.ok ? this.wait(b, id) : this.make(b); } }
     else if (this.job) { let r; try { r = this.job.next(); } catch (_) { r = { done: true, value: null }; } if (r.done) { this.job = null; if (r.value) { this.kept.set(id, r.value); if (this.kept.size > 5) this.kept.delete(this.kept.keys().next().value); this.show(r.value); } else { if (r.value === undefined) this.later = { id, t: .3 }; else this.none.add(id); this.leave(); } } }
-    if (!W.on) return; const e = this.e, [x, z] = W.local(X, Z), [ex, ez] = W.local(...eye); this.climb(x, z); this.inside = this.f > 0 || e.G.indoors(x, z); W.turn(this.f > 0 || e.G.indoors(ex, ez)); this.build();
+    if (!W.on) return; const e = this.e, [x, z] = W.local(X, Z), [ex, ez] = W.local(...eye); this.climb(x, z); this.inside = this.f > 0 || e.G.indoors(x, z); /* his eye is where he is, also when it touches a wall */ W.turn(this.f > 0 || e.G.indoors(ex, ez) || this.inside && hyp(ex - x, ez - z) < .16); this.build();
     e.Q.doors.forEach((d, i) => { const q = this.doors[i], n = this.f ? 9 : hyp(d.x + d.nx * d.deep - x, d.z + d.nz * d.deep - z) * W.on.k; if (n < OPENS) q.to = 1; else if (n > SHUTS) q.to = 0; if (q.a !== q.to) { const was = q.a; q.a = q.to ? Math.min(1, q.a + dt / SWING) : Math.max(0, q.a - dt / SWING); W.swing(i, ease(q.a)); if (this.heard && (was === 0 || q.a === 0)) this.heard(q.to ? "open" : "shut", d); } });
     W.light(eye[0], eye[1], night);
   }
