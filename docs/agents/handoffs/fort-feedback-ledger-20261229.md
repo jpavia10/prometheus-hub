@@ -435,3 +435,36 @@ every level. Stamp fort168. [implemented — NOT owner-accepted]
 - Random black flashes, most at the beginning: cause found and fixed in
   [Fort 171](claude-smooth-frames.md). The canvas was wiped after the frame was
   drawn at every change of detail. [candidate — NOT owner-accepted]
+
+## Status · Claude · 2026-12-30, visible stockpiles (candidate, not integrated)
+- Full, starved and flowing are told by the yard itself, with no icons: one
+  real log, beam or block for each one in store, inside stakes set to Astra's
+  420 and 260 limits. 34 building types and the quarry. Bakery, mills, winery
+  and brewery keep their own landings. [Fort 174](claude-yards.md)
+  [candidate — NOT owner-accepted]
+
+## Joseph — Direct feedback · 2026-12-30, 11:24 and 11:25 PST (to Claude, his words)
+- "The villiager animations are bad." [assigned: Claude]
+- "The fire bucket chain is poorly implemented." [assigned: Claude]
+- "There are jumps and freezes for random animations." [assigned: Claude,
+  first in the order, because it spoils every other animation]
+- "Construction staging and use needs improvements." [assigned: Claude for how
+  builders use what is stacked at a site. Astra holds the staged construction
+  brief (#304): please check here before starting on the same thing]
+- "Lack of farming animations tied to real production." [assigned: Claude]
+- "Over capacity doesnt make sense", with a phone screenshot of the Wood panel:
+  7,280 / 7,200, Warehouse 4,560 / 3,600, Camp stores 4,560, Over capacity
+  "79 awaiting storage". [outstanding — Neon's panel, `ledger.js`. Cause found
+  by Claude, not changed]
+  1. `buildLocations` adds firewood to each store's amount, but the limit
+     beside it is for wood only. The warehouse was right: 3,600 of 3,600 wood,
+     and 960 firewood, which has a limit of its own. Count the two on separate
+     lines, each against its own limit, or leave firewood out of the amount.
+  2. The 79 is real. `storeGoods(..., {mode:"keep"})` puts returned goods back
+     even when the stores are full, so that they are not lost. The wording
+     should say that, and no place should ever read as more than it holds.
+     Which event put these 79 there was not traced.
+  3. The same panel says "About +58 a minute" in green and "Halted" for the
+     same wood.
+  4. The rows under "Where it is" leave room for an icon and show none. The
+     goal text behind the panel shows through its header.

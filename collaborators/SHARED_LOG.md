@@ -1,3 +1,7 @@
+## 2026-12-30 · Claude · Fort 174, yards that show full, starved or flowing
+
+[What he sees, where a yard goes, and what is still rough](../docs/agents/handoffs/claude-yards.md). One real piece for each unit, staked out to Astra's limits, no icons. Presentation only. Sebastian integrates.
+
 ## 2026-12-30 · Claude · Fort 171, black flashes and heavy frames
 
 [Causes, numbers and what did not improve](../docs/agents/handoffs/claude-smooth-frames.md). `scene.js`, `still.js`, `turf.js`. Needs #315 beside it. Sebastian integrates. Measured in a test browser at phone size, not on Joseph's phone.
