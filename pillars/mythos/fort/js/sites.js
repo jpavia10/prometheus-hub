@@ -7,6 +7,9 @@ import { timberOrigin } from "./milldrive.js";
 import { HEAP } from "./lair.js"; import { sortAt, KINDS } from "./timber.js"; import { PILES } from "./crops.js"; import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js"; import { plot, unpack, around, dayOf, whereIs } from "./site.js"; import { toGeometry, Batch } from "./scene.js"; import { Laid } from "./laid.js"; import { bare, coreOf } from "./plan.js"; import { footFor, shows, TYPES, homely, plainPlan, planOf } from "./pieces.js"; import { coreKey, CORE_K } from "./estate.js"; import { FLOOR } from "./homes.js"; import { hash2 } from "./land.js"; import { placed, model } from "./draw.js"; import { Mesh } from "./build.js"; import { boxOf } from "./haul.js"; import { USE, PIECE, ARMS, lie, cartFrame, cartPiecePose, goodsOf } from "./goods.js";
 import { freight, handoffs, pads, slot, stage } from "./freight.js";
 import { paintStock } from "./stockyard.js";
+import { Yards, NO_YARD } from "./yardstock.js";
+import { isBuilding } from "./pieces.js";
+import { dockHeap } from "./quarrykit.js";
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, fr = (v) => v - Math.floor(v), hyp = Math.hypot;
 const CLOTH = [[.16, .055, .035], [.045, .085, .13], [.20, .135, .045], [.075, .10, .045], [.12, .075, .04]];
 /* what the ground of a piece is made of, when there is no more to it than ground */
@@ -110,23 +113,24 @@ export class Sites {
       }
       if (w.src) pile("s"+id,H.left(id,w),w.src[0],w.src[1],w.src[2]||0,w.src[3]??1);
     }
-    for (const id in R.works) { const w = R.works[id]; if (w.k !== "move" || w.eta > 0 || !w.hands) continue; const b = R.about(id, w), y = H.yard(id, w, b), all = goodsOf(R.worth(b), b.type, b.level || 1), o = {}; for (const g in all) o[g] = all[g] * w.t / w.T; pile("m" + id, o, y[0], y[1], y[2], y[3]); } for (const h of H.heaps) pile("h" + h.x + "," + h.y, h.goods, h.x, h.y, 0, 1); /* what the raiders have carried off lies in their camp */ if (R.lair && R.lair.on) pile("lair", R.lair.hoard, R.lair.x + HEAP[0], R.lair.y + HEAP[1], 0, 1); if (R.yards) for (const [k, y] of R.yards) if (y.kinds) rick("y" + k, y); else if (pressStock(S,y)) {
+    for (const id in R.works) { const w = R.works[id]; if (w.k !== "move" || w.eta > 0 || !w.hands) continue; const b = R.about(id, w), y = H.yard(id, w, b), all = goodsOf(R.worth(b), b.type, b.level || 1), o = {}; for (const g in all) o[g] = all[g] * w.t / w.T; pile("m" + id, o, y[0], y[1], y[2], y[3]); } for (const h of H.heaps) pile("h" + h.x + "," + h.y, h.goods, h.x, h.y, 0, 1); /* what the raiders have carried off lies in their camp */ if (R.lair && R.lair.on) pile("lair", R.lair.hoard, R.lair.x + HEAP[0], R.lair.y + HEAP[1], 0, 1); const yards = new Set(), docks = new Set(); this.yards = this.yards || new Yards(this); if (R.yards) for (const [k, y] of R.yards) if (y.kinds) rick("y" + k, y); else if (pressStock(S,y)) {
       const rest=pressLeft(y);
       if(Object.values(rest).some(n=>n>0))pile("y"+k,rest,y.x,y.y,0,1);
     } else if (kitchenStock(S,y)) {
       const rest=bakeryLeft(y);
       if(Object.values(rest).some(n=>n>0))pile("y"+k,rest,y.x,y.y,0,1,y.woods);
-    } else if (y.b.foot) {
-      // The close-up stock is already on the landing or drying racks.
-      if (S.cam.z > 13 && (y.b.type === "sawmill" || y.b.type === "lumber") &&
-          !this.hides(y.b.x,y.b.y) && timberOrigin(y.b,L)) continue;
+    } else if (y.b.foot || isBuilding(y.b.type)) {
+      // Every workshop's goods wait in a yard staked out for all it may hold.
+      yards.add("y"+k);
+      if (!NO_YARD.has(y.b.type) && !this.hides(y.b.x,y.b.y) && this.yards.paint("y"+k,y,near)) continue;
       pile("y" + k, y.goods, y.x + .42, y.y - .12, 0, 1, y.woods); } else if (y.faces && S.cam.z>13 && !this.hides(y.b.x,y.b.y)) {
       // The working face already carries the shared stone rack. Clay and sand
       // still go to their original shipping point.
-      const {stone,...other}=y.goods;
+      const {stone,...other}=y.goods, site=y.faces[0]?.cell?.site;
+      if(site&&!docks.has(site)){docks.add(site);dockHeap(Q,L,site,near);}
       if(Object.values(other).some(n=>n>0))pile("y"+k,other,y.x,y.y,0,1,y.woods);
     } else pile("y" + k, y.goods, y.x, y.y, 0, 1, y.woods);
-    paintStock(this, FLOOR, flow.stores); Q.end(T); /* which wood somebody has on his shoulder or on the cart: what lies where it came from */ let every = -1; const shoulder = (h) => { const Z = R.timber; if (!Z) return ""; const y = h.of && R.yards && R.yards.get(h.of), r = fr(h.id * .618 + .3); if (y && y.woods) return sortAt(y.woods, r * Math.max(1, y.goods.logs || 0), y.goods.logs || 0); if (every < 0) every = Z.all(); return sortAt(Z.stock, r * every, every); };
+    this.yards.forget(yards); paintStock(this, FLOOR, flow.stores); Q.end(T); /* which wood somebody has on his shoulder or on the cart: what lies where it came from */ let every = -1; const shoulder = (h) => { const Z = R.timber; if (!Z) return ""; const y = h.of && R.yards && R.yards.get(h.of), r = fr(h.id * .618 + .3); if (y && y.woods) return sortAt(y.woods, r * Math.max(1, y.goods.logs || 0), y.goods.logs || 0); if (every < 0) every = Z.all(); return sortAt(Z.stock, r * every, every); };
     for (const h of H.hands) { if (h.st === "idle" && (h.of || h.t > 2.6) || !near(h.x, h.y)) continue; const full = ["carry", "drop", "back", "put"].includes(h.st), going = ["go", "carry", "take", "back"].includes(h.st), sd = fr(h.id * .377 + .11), man = T.town && T.town.part ? T.town.part("h" + h.id, (p) => !!h.of && p.w === (R.yards && R.yards.get(h.of) || { b: {} }).b.id, (p) => !p.w && R.people.age(p) >= 14, (p) => p.w !== "crew" && R.people.age(p) >= 14) : null, o = man ? R.people.look(man) : null, who = o ? o.who : h.id % 3 === 1 ? "bearded" : "man", col = [...CLOTH[(o ? o.coat : h.id) % CLOTH.length], 0];
       if (!h.cart) { const g = USE.find((k) => h.load && h.load[k] > 0), side = .07, x = h.x - Math.cos(h.a) * side * (h.id & 1 ? 1 : -1) * .8, y = h.y + Math.sin(h.a) * side * (h.id & 1 ? 1 : -1) * .8, A = [x, L.heightAt(x, y) + .02, y, h.a], B = [going ? full ? 6 : 1 : h.st === "idle" ? 0 : 5, going ? h.walked * 26 : S.time * 2.4 + sd * 40, sd, size * (.94 + .1 * sd)]; T.push(T.crew(who), A, B, col); if (man) S.hits.push([man, x, A[1], y, 1]); if (full && g) T.push(T.crew(g === "food" && PILES[h.kind] ? PILES[h.kind] === "p_sheaf" ? "carrywheat" : "basketg" : ARMS[g] + (g === "logs" ? shoulder(h) : "")), A, B, col); T.push(T.under, [x, A[1], y, .095 * big], [.3, 0, 0, 0]); continue; }
       const x = h.x, y = h.y, bx = x + (h.bx - x) * big, by = y + (h.by - y) * big, yaw = Math.atan2(x - bx, y - by), gh = L.heightAt(bx, by) + .01, c = Math.cos(yaw), s = Math.sin(yaw); T.push(T.kit(cartFrame(h.load)), [bx, gh, by, yaw], [0, sd, 0, big]); T.push(T.under, [bx, gh, by, .30 * big], [.42, 0, 0, 0]); T.push(T.crew("horse"), [x, L.heightAt(x, y) + .01, y, yaw], [going ? 13 : 12, going ? h.walked * 24 : S.time * .8 + sd * 9, sd, size * .97], [[.2, .1, .05, 0], [.11, .06, .035, 0], [.30, .24, .17, 0]][h.id % 3]); T.push(T.under, [x, L.heightAt(x, y) + .01, y, .15 * big], [.4, 0, 0, 0]);

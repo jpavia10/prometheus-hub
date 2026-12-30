@@ -2,7 +2,6 @@
    Draw that very load on the tackle, then let the yard ledger take over. */
 import { glide } from "./gait.js";
 import { MAT as M } from "./build.js";
-import { sortAt, BARK } from "./timber.js";
 import { workBench, BENCH } from "./bench.js";
 import { timberOrigin, localRig } from "./milldrive.js";
 
@@ -12,19 +11,7 @@ const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
 const mix=(a,b,t)=>a+(b-a)*t;
 const posts=[-.88,.51], center=-.185;
 const height=l=>l>3?1.027:.667;
-const logRig=kind=>B=>{
-  const color=BARK[kind] || {c:"#936445",end:"#d8ab68"};
-  B.log([-.44,0,0],[.44,0,0],.048,color);
-  B.fine(()=>{
-    for(const s of [-1,1]){
-      B.log([.441*s,0,0],[.443*s,0,0],.027,{end:color.heart||"#b78042",m:M.PLANK,c:color.c});
-      B.bar([s*.28,.032,0],[s*.26,.064,-.01],.02,{...oak,c:color.c});
-    }
-  });
-};
 export const LANDING_PARTS={
-  ...Object.fromEntries(["","oak","pine","ash","yew","birch"].map(k=>["yardBolt"+(k?"_"+k:""),logRig(k)])),
-  yardFire(B){for(let j=0;j<4;j++)B.log([-.23,0,j*.048],[.23,0,j*.048],.023,oak);},
   millSpinCable(B){B.box(0,0,0,.007,.001,.007,{...rope,s1:1});},
   millSpinDrum(B){
     B.log([0,0,-.048],[0,0,.048],.044,rope);
@@ -120,18 +107,11 @@ export function landLoad(T,L,g,name,length,k){
   return true;
 }
 
-// Keep the number of instances bounded. The left-hand rack belongs only to
-// this camp. The first length, when present, goes on the bench between the dogs.
+// The first length goes on the bench between the dogs. All the others lie in
+// the rack at the end of the shed, and split wood along the edge of the
+// ground, one for one (yardstock.js, campYard).
 export function campStock(rig,y){
-  const n=y.goods.logs||0;
-  if(n>0)rig("yardBench",BENCH.x,BENCH.y,BENCH.z);
-  const count=Math.min(20,Math.max(0,Math.ceil(n/12)-1));
-  for(let i=0;i<count;i++){
-    const kind=sortAt(y.woods,(i+.5)*n/count,n);
-    rig("yardBolt"+kind,-1.205+(i%4-1.5)*.099,.112+Math.floor(i/4)*.098,-.387,0,1,Math.PI/2);
-  }
-  const fire=Math.min(5, Math.ceil((y.goods.firewood||0)/8));
-  for(let i=0;i<fire;i++)rig("yardFire",-.533,.055+i*.048,-.647);
+  if((y.goods.logs||0)>0)rig("yardBench",BENCH.x,BENCH.y,BENCH.z);
 }
 
 export function campWork(c,T,put,shown,stackTime){

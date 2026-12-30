@@ -1,7 +1,7 @@
 import { FULL, roomForOutput } from "./production.js";
 export { FULL };
 import { timberOrigin,localRig } from "./milldrive.js";
-import { MILL_PARTS,driveMill,millStock } from "./milliron.js";
+import { MILL_PARTS,driveMill,millDeck } from "./milliron.js";
 import { crossSaw,sawChip } from "./bench.js"; import { glide } from "./gait.js";
 import { storeGoods, pendingInflow } from "./inventory.js";
 /* Making one thing out of another (Joseph, 23 Dec 2026: "raw timber plus processed planks", and on 23 Dec at night a whole web of goods). A workshop has a tray for what it needs. Its people fetch that from
@@ -286,7 +286,7 @@ export function sawing(c, T, t, size, big, night, put, shown) {
     if (!origin || !shown(S.project(origin.x,origin.h,origin.z), 3*S.cam.z)) continue;
     const {yaw,h}=origin, C=Math.cos(yaw), D=Math.sin(yaw), l=b.level || 1;
     const rig=localRig(T,origin);
-    millStock(rig,y);
+    millDeck(rig,y);
     if(l===5) {driveMill(rig,y.run && glide(y.run,R),!!y.run && Q.pace(y)>0); continue;}
     const at=(u,v)=>[origin.x+C*u+D*v,origin.z-D*u+C*v], h0=h+.012;
     const run=y.run && glide(y.run,R), k=run ? clamp(run.t/run.T,0,1) : 0;
