@@ -65,7 +65,7 @@ export class Traders {
     const R = this.R, was = this.key(), m = clamp((now - this.last) / MIN, 0, away ? 480 : 2), gone = now - this.last; this.last = now; if (!away) this.serve(m); this.use(away ? m * .5 : m);
     for (const w of PEOPLES) { let r = this.runs[w], guard = 0; while (guard++ < 6) {
       if (r.st === "road") { if (now < r.at) break; this.arrive(w, now, away); /* they came while he was out, and waited */ if (away && r.until < now + LINGER) { if (now - r.at < 9 * HOUR) { r.until = now + LINGER; this.news.push({ type: "waited", who: w }); } else { r.until = r.at + HOUR; } } }
-      if (r.st === "here") { if (now < r.until) break; this.leave(w, now); r = this.runs[w]; }
+      if (r.st === "here") { const reach = !away && typeof R.eventActionReachable === "function" ? R.eventActionReachable("traders", r) : true; if (reach === true || reach === "open") r.seenReachable = true; if (now < r.until) break; if (!away && (reach === "open" || (!reach && !r.seenReachable))) { r.until = now + 60e3; break; } this.leave(w, now); r = this.runs[w]; }
       if (r.st === "gone") { if (now < r.until + this.long(w)) break; r = this.runs[w] = this.plan(w, r.until + EVERY * (1 - .4 * this.friend[w]) + this.long(w), r.k + 1); if (r.at < now - 9 * HOUR) r.at = now + (20 + 90 * h1(r.k + w.length)) * MIN; }
     } } void gone; if (this.key() !== was && R.census) R.census();
   }

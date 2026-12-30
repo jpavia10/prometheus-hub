@@ -78,7 +78,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--brass);background:tr
 @media(max-height:560px){#side{top:10px;right:122px;flex-direction:row}#mapwrap{width:88px;height:88px}#when{top:calc(102px + var(--safe-t));width:88px;font-size:12px}#pieces canvas{height:46px;width:52px}}
 @media(prefers-reduced-motion:reduce){#boot i{animation:none}#toast,#boot,#bootbar::after{transition:none}}
 /* while a big building is being placed, the pieces step away so the ground can be seen */
-body[data-plan] #tray{display:none}body[data-mode=build][data-plan] #card{bottom:calc(80px + var(--safe-b))}body[data-plan] #toast{display:none}body[data-plan] #toast.keep{top:calc(214px + var(--safe-t,0px));bottom:auto;left:12px;max-width:min(calc(100vw - 92px),440px);text-align:left;transform:translate(0,-10px)}body[data-plan] #toast.keep.on{display:block;transform:none}
+body[data-plan] #tray{display:none}body[data-mode=build][data-plan] #card{bottom:calc(80px + var(--safe-b))}body[data-plan] #toast{display:none}body[data-plan] #toast.keep{top:calc(10px + var(--safe-t,0px));bottom:auto;left:50%;max-width:min(calc(100vw - 20px),440px);text-align:left;transform:translate(-50%,-10px)}body[data-plan] #toast.keep.on{display:flex;transform:translate(-50%,0)}
 @media(min-width:760px){body[data-mode=build][data-plan] #card{bottom:100px}}
 /* the realm: stores along the top, training, the army */
 #stores{position:fixed;left:10px;top:calc(66px + var(--safe-t));z-index:3;display:flex;gap:2px;max-width:calc(100vw - 136px);min-height:44px;align-items:center;padding:0 10px;border-radius:22px;background:var(--panel);border:1px solid var(--line);flex-wrap:nowrap;font-size:12.5px;font-variant-numeric:tabular-nums}
@@ -218,7 +218,7 @@ body[data-warn=fire] #alarm{display:none}body[data-warn] #pills{top:var(--warned
 /* a tall card ends under it */ @media(max-width:759px){body[data-warn] #card{max-height:calc(100dvh - var(--warned,249px) - 84px - var(--safe-b))}}
 /* a page that is open over the town takes it in: nothing outside of it could be seen or tapped */ #sheet>#warn{position:sticky;top:62px;left:auto;width:auto;max-width:none;margin:0 14px 10px;z-index:1}#chains>#warn{position:relative;left:auto;top:auto;width:auto;max-width:none;flex:none;margin:0 14px 8px}#book>#warn{left:10px;right:10px;top:calc(66px + var(--safe-t));width:auto;max-width:560px;margin:0 auto}@media(min-width:760px){#sheet>#warn{display:grid;padding:10px 8px 7px 12px}#sheet>#warn .do{margin:7px 0 0}}
 /* one line of news at a time, above whatever is open at the bottom; where a card leaves no room over it, along the very top (roost) */
-#toast{z-index:30}body #toast[data-at=above]{top:auto;bottom:var(--up,calc(92px + var(--safe-b)))}body #toast[data-at=top],body #toast[data-at=page]{bottom:auto;top:calc(10px + var(--safe-t))}body[data-plan] #toast{display:block;bottom:auto;top:calc(10px + var(--safe-t))}#toast{background:var(--solid);width:max-content}#toast button{white-space:nowrap}:is(#book,#chains)>#toast[data-at=page]{top:auto;bottom:calc(20px + var(--safe-b))}@media(min-width:760px){#sheet>#toast[data-at=page]{left:calc(50vw - 210px)}}
+#toast{z-index:35;box-sizing:border-box;background:var(--solid);width:auto;max-width:min(calc(100vw - 20px),440px)}body #toast[data-at=above]{top:auto;bottom:var(--up,calc(92px + var(--safe-b)))}body #toast[data-at=top],body #toast[data-at=page]{bottom:auto;top:calc(10px + var(--safe-t))}body[data-plan] #toast.on{display:flex;bottom:auto;top:calc(10px + var(--safe-t))}#toast button{white-space:nowrap}#toast button.go{background:var(--brass);color:var(--ink);border-radius:9px;padding:0 13px;min-height:44px;margin:0;font-size:14px;font-weight:600;box-shadow:0 2px 8px #0005}:is(#book,#chains)>#toast[data-at=page]{top:auto;bottom:calc(20px + var(--safe-b))}@media(min-width:760px){#sheet>#toast[data-at=page]{left:calc(50vw - 210px)}}
 /* in the Army a building opens its card with nobody chosen, and the soldiers' panel steps aside for it */ body[data-mode=army]:has(#card:not([hidden])) #army{display:none}
 /* his stores say why (js/ledger.js) */ #sheet .store{flex-wrap:wrap}#sheet .store>.gp+div{flex:1 1 0;min-width:0}#sheet .why{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:0 14px;margin:-7px 0 2px;padding-left:52px;font-size:13px}#sheet .why i{flex:0 0 100%;font-style:normal;color:var(--dim)}#sheet .store .why span{color:#dcd3bf;line-height:1.45}#sheet .store .why b{display:inline;font-variant-numeric:tabular-nums}#sheet .why .up b{color:var(--good)}#sheet .why .down b{color:var(--bad)}#sheet .why .full{flex:0 0 100%;margin:0 0 2px;color:var(--warn);font-size:13px;line-height:1.4}
 .beds{margin:6px 0 10px}.beds b{font-weight:600}.beds i{display:block;height:8px;margin:7px 0 6px;border-radius:5px;background:linear-gradient(90deg,var(--good) min(var(--w),var(--f)),#d8624a min(var(--w),var(--f)),#d8624a var(--w),#ffffff1c var(--w))}#sheet .beds p{margin:0;font-size:14px}
@@ -497,3 +497,51 @@ body[data-wood] :is(#way,#pills,#warn,#news,#works,#foe,#speed){visibility:hidde
  #wood-watch strong{font-size:24px}
  #wood-watch .wt-readout span{font-size:12px;white-space:normal}
 }
+
+/* fort162: Crafted phone-first resource dropdowns (#store-pop) and reachable event toast polish */
+#store-pop{width:min(356px,calc(100vw - 20px));max-height:calc(100dvh - 130px - var(--safe-t) - var(--safe-b));padding:12px 13px;border-radius:16px;background:linear-gradient(180deg,#251d15fa,#1b1510fa);border:1px solid #f1ecdc30;box-shadow:0 14px 36px #000a;z-index:14;box-sizing:border-box}
+#store-pop header{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #f1ecdc1a}
+#store-pop .sp-head{display:flex;align-items:center;gap:8px;min-width:0}
+#store-pop .sp-head-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#f1ecdc12;flex:none}
+#store-pop .sp-head-ic .sp-ic{width:24px;height:24px}
+#store-pop .sp-t{font:600 18px/1.15 var(--name);letter-spacing:.01em;color:var(--paper)}
+#store-pop .sp-l{display:grid;gap:10px}
+#store-pop .sp-cap{display:grid;gap:6px}
+#store-pop .sp-cap-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#store-pop .sp-amt{font-variant-numeric:tabular-nums;color:var(--paper)}
+#store-pop .sp-amt b{font-size:18px;font-weight:700}
+#store-pop .sp-amt small{font-size:13px;color:var(--dim)}
+#store-pop .sp-rate{font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:#f1ecdc12;color:var(--dim);white-space:nowrap}
+#store-pop .sp-rate.up{color:var(--good);background:#6fc06920}
+#store-pop .sp-rate.down{color:var(--bad);background:#e56b5822}
+#store-pop .sp-bar{height:7px;border-radius:99px;background:#f1ecdc1a;overflow:hidden}
+#store-pop .sp-bar u{display:block;height:100%;border-radius:99px;background:var(--brass);transition:width .25s ease}
+#store-pop .sp-cap.st-near .sp-bar u{background:#ffd45e}
+#store-pop .sp-cap.st-full .sp-bar u{background:#ff9f45}
+#store-pop .sp-cap.st-low .sp-bar u{background:var(--bad)}
+#store-pop .sp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#store-pop .sp-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:#f1ecdc0d;border:1px solid #f1ecdc14;min-width:0}
+#store-pop .sp-item.zero{opacity:.62}
+#store-pop .sp-ic{width:28px;height:28px;flex:none;display:block}
+#store-pop .sp-ic.sp-svg{width:24px;height:24px;padding:2px;box-sizing:border-box}
+#store-pop .sp-it-txt{display:grid;min-width:0;line-height:1.2}
+#store-pop .sp-it-lbl{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#store-pop .sp-it-val{font-size:14px;font-weight:600;color:var(--paper);font-variant-numeric:tabular-nums;white-space:nowrap}
+#store-pop .sp-it-val small{font-size:11.5px;font-weight:400;color:var(--dim)}
+#store-pop .sp-sec-h{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+#store-pop .sp-locs{padding-top:6px;border-top:1px solid #f1ecdc14}
+#store-pop .sp-loc-list{display:grid;gap:4px}
+#store-pop .sp-loc{display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:1.3;padding:3px 6px;border-radius:7px;background:#f1ecdc08}
+#store-pop .sp-loc-ic{flex:none;color:var(--brass);opacity:.9}
+#store-pop .sp-loc.k-overflow .sp-loc-ic{color:#ff9f45}
+#store-pop .sp-loc-lbl{color:var(--dim);flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#store-pop .sp-loc-val{font-weight:600;color:var(--paper);font-variant-numeric:tabular-nums;white-space:nowrap}
+#store-pop .sp-recent{padding-top:6px;border-top:1px solid #f1ecdc14}
+#store-pop .sp-chips{display:flex;flex-wrap:wrap;gap:5px}
+#store-pop .sp-chip{font-size:12px;font-weight:500;padding:2px 7px;border-radius:7px;background:#f1ecdc10;font-variant-numeric:tabular-nums}
+#store-pop .sp-chip.up{color:var(--good);background:#6fc06918}
+#store-pop .sp-chip.down{color:var(--bad);background:#e56b581a}
+#store-pop .sp-muted{font-size:12.5px;color:var(--dim)}
+#store-pop .sp-a{margin-top:10px;padding-top:8px;border-top:1px solid #f1ecdc14}
+#store-pop .sp-a .act{width:100%}
+@media(max-width:520px){#toast.on{width:min(calc(100vw - 20px),440px);padding:9px 10px 9px 14px;gap:8px}#toast .msg{font-size:13.5px;line-height:1.3;overflow-wrap:break-word}}
