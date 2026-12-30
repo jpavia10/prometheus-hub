@@ -360,7 +360,7 @@ export class Floor {
   put(r, s, u, v, o, w, h, d, q) { const [x, z, a] = spot(r, s, u, o); this.mesh.at(x, this.y + v, z, a, (B) => B.box(0, 0, 0, w, h, d, { bottom: 1, ...q })); }
   note(L, r, s, h) { const o = (r.from[s] + r.to[s]) / 2, [x, z] = spot(r, s, (h[0] + h[1]) / 2, o); L.push({ x, z, y: this.y + h[2], w: h[1] - h[0], h: h[3] - h[2], nx: OUT[s][0], nz: OUT[s][1], room: r.at, deep: h[4] === "door" && h[5] > .05 ? h[5] : 0 }); }
   room(r) {
-    const { H } = r, stone = r.wall.m !== M.PLASTER, beam = { m: M.PLANK, c: stone ? OLD : DARK, ao: 1 }, trim = stone ? { m: M.ASHLAR, c: tone(r.wall.c, .90), ao: 1 } : beam;
+    const { H } = r, stone = r.wall.m !== M.PLASTER, beam = { m: M.PLANK, c: stone ? OLD : DARK, ao: 1 }, /* dressed stone round a hole is as dark as the wall it is in: the light in here is not the sun's */ trim = stone ? { m: M.ASHLAR, c: tone(r.wall.c, .46), ao: 1 } : beam;
     for (let s = 0; s < 4; s++) {
       const L = lenOf(r, s), holes = this.holes(r, s), a = r.from[s], T = r.to[s], put = (...q) => this.put(r, s, ...q);
       for (const [u0, u1, v0, v1] of strips(L, H, holes)) put((u0 + u1) / 2, v0, (a + T) / 2, u1 - u0, v1 - v0, T - a, r.part[s] ? { m: M.PLANK, c: "#8d6a45" } : r.wall);
@@ -374,7 +374,7 @@ export class Floor {
   frame(r, s, h, trim) {
     const [a, b, c, d, kind] = h, m = (a + b) / 2, w = b - a, F = r.from[s], T = r.to[s], put = (...q) => this.put(r, s, ...q); if (kind === "open") return;
     for (const e of [-1, 1]) put(m + e * (w / 2 + .007), c, T + .004, .016, d - c, .014, trim); put(m, d, T + .005, w + .046, .018, .016, trim); if ((kind === "door" || kind === "window" && !h[6]) && h[5] > .012) { /* the house's wall stands further out than the room ends: the hole is lined that far */ const D = h[5] + F - .002, o = F - D / 2; for (const e of [-1, 1]) put(m + e * (w / 2 + .004), c, o, .008, d - c, D, r.wall); put(m, d, o, w + .016, .008, D, r.wall); put(m, c - .008, o, w + .016, .008, D, c > .01 ? r.wall : { m: M.FLAG, c: "#a59a86", ao: .8 }); } this.note(kind === "window" ? this.windows : kind === "door" ? this.doors : this.ways, r, s, h);
-    if (kind !== "window") { put(m, -.003, (F + T) / 2, w, .005, T - F + .014, { m: r.floor === M.FLAG ? M.ASHLAR : M.PLANK, c: r.floor === M.FLAG ? "#a59a86" : OLD, ao: 1 }); return; }
+    if (kind !== "window") { put(m, -.003, (F + T) / 2, w, .005, T - F + .014, { m: r.floor === M.FLAG ? M.ASHLAR : M.PLANK, c: r.floor === M.FLAG ? "#6f675b" : OLD, ao: 1 }); return; }
     put(m, c - .012, T - .004, w + .04, .012, .044, trim);
     if (h[6]) { /* stone round its pointed head, and in it the same pieces of glass as outside, with the day behind them */ this.windows[this.windows.length - 1].stained = 1; put(m, c, F + .003, w, d - c, .004, { ...r.wall, c: tone(r.wall.c, .55), ao: .8 }); const k = h[5] + F + .0062, B = this.mesh, [ox, oz] = OUT[s], lo = this.y + c, hi = this.y + d; for (const b of h[6]) { const P = b.q.map(([x, y, z]) => [x - ox * k, clamp(y, lo, hi), z - oz * k]); B.poly(P.reverse(), { m: M.GLOW, c: b.c, ao: .75 }); } return; }
     const poor = r.floor !== M.FLAG && !this.f, k = poor ? .009 : .0032, q = { m: poor ? M.PLANK : M.METAL, c: poor ? OLD : "#2c2a28", ao: 1 }, n = Math.max(2, Math.round(w / (poor ? .05 : .026))), v = Math.max(2, Math.round((d - c) / (poor ? .07 : .034))), o = (F + T) / 2;
@@ -460,7 +460,8 @@ export class Shell {
 
 /* ---------- where he can put his feet ---------- */
 /* a square of the net; what is lower than this he steps over; what is higher than this is over his head; how near he comes to a thing */
-export const CELL = .03, SHIN = .055, CHIN = .23;
+/* what is no higher than KERB he steps over: nearly every yard has a border of stones */
+export const CELL = .03, SHIN = .055, CHIN = .23, KERB = .078;
 const WALL = 1, FLOOR = 2, YARD = 3;
 /* A net over a building and its yard. On every square it is written whether he may stand there and how high. Nobody has written down
    where the tables are: what is drawn is laid on the net, so he walks round a table that somebody moves tomorrow.
@@ -493,12 +494,12 @@ export class Ground {
   }
   /* what stands in the yard between his shins and his chin. The house itself is there too, and a yard is no place to walk under its eaves' posts */
   yard(key, model) {
-    const B = this.Q.S.mesh || survey(key, model).mesh, top = this.top = new Float32Array(this.n), most = this.Q.y + .02, p = B.p, I = B.idx, { shut, kind } = this;
+    const B = this.Q.S.mesh || survey(key, model).mesh, top = this.top = new Float32Array(this.n), most = Math.max(this.Q.y + .02, KERB), p = B.p, I = B.idx, { shut, kind } = this;
     for (let t = 0; t < I.length; t += 3) {
-      const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3, lo = Math.min(p[a + 1], p[b + 1], p[c + 1]), hi = Math.max(p[a + 1], p[b + 1], p[c + 1]); if (hi < SHIN || lo > Math.max(CHIN, most)) continue;
+      const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3, lo = Math.min(p[a + 1], p[b + 1], p[c + 1]), hi = Math.max(p[a + 1], p[b + 1], p[c + 1]); if (hi < .012 || lo > Math.max(CHIN, most)) continue;
       /* what lies flat and no higher than the floor within may be a step or a terrace before the door */ const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = p[c + 2] - p[a + 2], ny = uz * vx - ux * vz, flat = ny > .8 * hyp(uy * vz - uz * vy, ny, ux * vy - uy * vx);
       const m = Math.max(hyp(p[b] - p[a], p[b + 1] - p[a + 1], p[b + 2] - p[a + 2]), hyp(p[c] - p[a], p[c + 1] - p[a + 1], p[c + 2] - p[a + 2]), hyp(p[c] - p[b], p[c + 1] - p[b + 1], p[c + 2] - p[b + 2])), n = Math.min(240, Math.max(1, Math.ceil(m / (CELL * .8))));
-      for (let i = 0; i <= n; i++) for (let j = 0; j <= n - i; j++) { const u = i / n, v = j / n, h = p[a + 1] + (p[b + 1] - p[a + 1]) * u + (p[c + 1] - p[a + 1]) * v; if (h < SHIN || h > CHIN && !flat) continue; const q = this.at(p[a] + ux * u + vx * v, p[a + 2] + uz * u + vz * v); if (q < 0 || kind[q] !== YARD) continue; if (h <= CHIN) shut[q] = 1; if (flat && h <= most && h > top[q]) top[q] = h; }
+      for (let i = 0; i <= n; i++) for (let j = 0; j <= n - i; j++) { const u = i / n, v = j / n, h = p[a + 1] + (p[b + 1] - p[a + 1]) * u + (p[c + 1] - p[a + 1]) * v; if (h < .012 || h > CHIN && !flat || h < KERB && !flat) continue; const q = this.at(p[a] + ux * u + vx * v, p[a + 2] + uz * u + vz * v); if (q < 0 || kind[q] !== YARD) continue; if (h > KERB && h <= CHIN) shut[q] = 1; if (flat && h <= most && h > top[q]) top[q] = h; }
     }
   }
   /* from every outer door down to the ground: as wide as the door, level over the sill, then sloping as the steps there do, until a whole man stands free */
@@ -511,6 +512,7 @@ export class Ground {
       every(-.12, end + CELL * 2, (q, o) => { if (kind[q] === FLOOR && o < 0 && !shut[q]) return; if (kind[q] === FLOOR && o < -.05) { shut[q] = 0; return; } if (kind[q] === FLOOR && o > sill) return; kind[q] = o < sill ? FLOOR : YARD; shut[q] = 0; high[q] = o < sill ? y : H[Math.min(H.length - 1, Math.max(0, Math.round((o - sill) / D)))]; });
       /* where he stands when he is out: as far down the lane as there is room for him */ let q = cell(0, 0); for (let o = sill; o <= end + CELL * 1.5; o += CELL * .5) { const e = cell(o, 0); if (e >= 0 && this.fits(e)) q = e; } this.outs[i] = { d, end, q };
     });
+    /* and everywhere else in the yard he stands on what is laid there: flags, a terrace, the border */ for (let q = 0; q < this.n; q++) if (kind[q] === YARD && !shut[q] && !high[q] && this.top[q] <= KERB) high[q] = this.top[q];
   }
   /* he is as wide as three squares */
   round_(q) { const i = q % this.w, o = []; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const j = q + b * this.w + a; if (i + a >= 0 && i + a < this.w && j >= 0 && j < this.n) o.push(j); } return o; }

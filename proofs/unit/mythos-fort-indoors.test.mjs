@@ -143,6 +143,19 @@ test("the light under a roof finds its places in the game's shader", () => {
   const { text, found, all } = inShader(LIGHT + OBJ_FRAG); assert.equal(found, all, "a place in glsl.js that indoors.js changes for its own copy has been reworded"); assert.ok(text.includes("litIn(alb,N,P,ao,wrap)")); assert.ok(!LIGHT.includes("litIn"), "the game's own text is untouched");
 });
 
+/* nearly every yard has a border of low stones: before 30 December each of them was a wall that nobody could see */
+test("he comes over the low border of a yard, straight up to the door", () => {
+  for (const [t, l] of [["library", 1], ["library", 3], ["library", 5], ["bank", 3], ["goldsmith", 3], ["mine", 3], ["falconry", 3], ["scriptorium", 3], ["gaming", 1], ["brewery", 1], ["warehouse", 1]]) {
+    const key = keyOf(t, l), f = footFor(t, 0), Q = indoors(key, t, model, 3), G = new Ground(Q, key, model, f ? [f[2], f[3]] : [1, 1]), { d, end } = G.outs[0]; let last = null;
+    for (let o = end; ; o += .02) { const x = d.x + d.nx * o, z = d.z + d.nz * o, m = G.may(x, z); if (m === null) break; assert.equal(m, true, `${key}: he stops ${o.toFixed(2)} before the door`); const h = G.high[G.at(x, z)]; assert.ok(h <= .08, `${key}: he stands ${h} high in the yard`); last = o; }
+    assert.ok(last !== null && last > end + .1, key);
+  }
+});
+/* and what is taller than that still stops him */
+test("a churchyard wall is a wall, and its gate is a gate", () => {
+  const key = keyOf("chapel", 3), f = footFor("chapel", 0), Q = indoors(key, "chapel", model, 3), G = new Ground(Q, key, model, [f[2], f[3]]); let gate = 0, wall = 0; const z = f[3] / 2 - .07; for (let x = -f[2] / 2 + .1; x < f[2] / 2 - .1; x += CELL) if (G.may(x, z)) gate++; else wall++; assert.ok(gate >= 1 && gate < 14, `${gate} squares of gate`); assert.ok(wall > 60, `${wall} of wall`);
+});
+
 test("small sums", () => {
   assert.deepEqual(rest({ x0: 0, x1: 1, z0: 0, z1: 1 }, []), [[0, 1, 0, 1]]); assert.equal(rest({ x0: 0, x1: 1, z0: 0, z1: 1 }, [{ x0: -1, x1: 2, z0: -1, z1: 2 }]).length, 0);
   const left = rest({ x0: 0, x1: 2, z0: 0, z1: 1 }, [{ x0: 1, x1: 3, z0: 0, z1: 1 }]); assert.deepEqual(left, [[0, 1, 0, 1]]);
