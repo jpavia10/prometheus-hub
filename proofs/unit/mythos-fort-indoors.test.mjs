@@ -8,7 +8,7 @@ import { TYPES, footFor } from "../../pillars/mythos/fort/js/pieces.js";
 import { SIZED } from "../../pillars/mythos/fort/js/plan.js";
 import { insideOf, HEAD } from "../../pillars/mythos/fort/js/inside.js";
 import { OBJ_FRAG, LIGHT } from "../../pillars/mythos/fort/js/glsl.js";
-import { indoors, survey, hear, Floor, Cover, strips, rest, along, spot, sideOf, inShader, OUT, Ground, CELL, turned } from "../../pillars/mythos/fort/js/indoors.js";
+import { indoors, survey, hear, Floor, Cover, strips, rest, along, spot, sideOf, inShader, OUT, Ground, CELL, turned, Shell, pierce, Visit, OPENS } from "../../pillars/mythos/fort/js/indoors.js";
 
 const keyOf = (t, l) => (SIZED.has(t) ? `home_${SIZED.get(t)}_0_0.0_${t}:${l}` : (footFor(t, 0) ? "big_" : "") + t + ":" + l);
 /* every floor of every building at three levels; what inside.js itself can't draw is that file's own matter (mythos-fort-look-inside) */
@@ -97,6 +97,45 @@ test("a jug is rounder than it was drawn, no wider, and as high; and a floor sta
   const jug = [[.009, .114], [.013, .124], [.010, .142], [.012, .146]], t = turned(jug); assert.ok(t.length > jug.length * 2); assert.deepEqual(t[0], jug[0]); assert.deepEqual(t[t.length - 1], jug[3]);
   for (let i = 1; i < t.length; i++) assert.ok(t[i][1] >= t[i - 1][1] - 1e-6 && t[i][0] > .008 && t[i][0] < .0145, String(t[i])); const lid = turned([[.036, 0], [.044, .035], [.044, .07], [.036, .1], [0, .1]]); assert.equal(Math.max(...lid.map((q) => q[1])), .1);
   for (const { key, f, q } of ALL) { const n = q.mesh.idx.length / 3; assert.ok(n < 60000, `${key} floor ${f}: ${n} triangles`); assert.ok(q.mesh.p.every(Number.isFinite), key); }
+});
+
+/* how much of the mesh a line from a to b goes through */
+const hits = (M, a, b) => { let n = 0; const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; for (let t = 0; t < M.idx.length; t += 3) { const v = [0, 1, 2].map((k) => M.idx[t + k] * 3).map((i) => [M.p[i], M.p[i + 1], M.p[i + 2]]), e = v[1].map((q, i) => q - v[0][i]), f = v[2].map((q, i) => q - v[0][i]), h = [d[1] * f[2] - d[2] * f[1], d[2] * f[0] - d[0] * f[2], d[0] * f[1] - d[1] * f[0]], det = e[0] * h[0] + e[1] * h[1] + e[2] * h[2]; if (Math.abs(det) < 1e-12) continue; const s = a.map((q, i) => q - v[0][i]), u = (s[0] * h[0] + s[1] * h[1] + s[2] * h[2]) / det; if (u < 0 || u > 1) continue; const q = [s[1] * e[2] - s[2] * e[1], s[2] * e[0] - s[0] * e[2], s[0] * e[1] - s[1] * e[0]], w = (d[0] * q[0] + d[1] * q[1] + d[2] * q[2]) / det; if (w < 0 || u + w > 1) continue; const at = (f[0] * q[0] + f[1] * q[1] + f[2] * q[2]) / det; if (at >= 0 && at <= 1) n++; } return n; };
+
+test("a box taken out of a wall leaves the rest of it whole", () => {
+  const q = (x, y) => [x, y, 0], V = [q(-1, 0), q(1, 0), q(1, 1), q(-1, 1)], B = { p: V.flat(), n: V.flatMap(() => [0, 0, 127, 0]), u: V.flatMap((v) => [v[0], v[1]]), c: V.flatMap(() => [100, 100, 100, 255]), m: V.flatMap(() => [4, 0, 0, 0]), idx: [0, 1, 2, 0, 2, 3] };
+  const O = pierce(B, [[-.2, .3, .25, .75, -.1, .1]]); let area = 0; for (let t = 0; t < O.idx.length; t += 3) { const [a, b, c] = [0, 1, 2].map((k) => O.idx[t + k] * 3).map((i) => [O.p[i], O.p[i + 1]]); area += Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2; for (const v of [a, b, c]) assert.ok(!(v[0] > -.19 && v[0] < .29 && v[1] > .26 && v[1] < .74)); }
+  assert.ok(Math.abs(area - (2 - .25)) < 1e-6, String(area)); for (let i = 0; i < O.p.length / 3; i++) { assert.ok(Math.abs(O.u[i * 2] - O.p[i * 3]) < 1e-6); assert.equal(O.m[i * 4], 4); }
+  assert.equal(hits(O, [0, .5, -1], [0, .5, 1]), 0); assert.equal(hits(O, [-.5, .4, -1], [-.5, .4, 1]), 1); assert.equal(pierce(B, [[3, 4, 0, 1, -1, 1]]).idx.length, 6);
+});
+
+test("from the street he looks in through every window and door, and from the rooms out", () => {
+  for (const { key, q, l } of GROUND) {
+    if (l === 1) continue; const H = new Shell(q, key, model), M = H.low; assert.equal(H.leaves.length, q.doors.length, key);
+    for (const w of [...q.windows, ...q.doors]) { const y = w.y + w.h / 2, a = [w.x - w.nx * .06, y, w.z - w.nz * .06], b = [w.x + w.nx * .036, y, w.z + w.nz * .036]; assert.equal(hits(M, a, b), 0, `${key}: something of the house stands in a hole at ${w.x.toFixed(2)}, ${w.z.toFixed(2)}`); }
+    for (const v of H.leaves) { assert.ok(v.mesh.idx.length > 60 && [v.x, v.y, v.z, v.yaw].every(Number.isFinite), key); }
+  }
+});
+
+/* a scene with nothing in it but what this file asks of one */
+class V4 { set(...a) { this.v = a; } } class V3 { constructor(x = .3, y = .3, z = .4) { this.x = x; this.y = y; this.z = z; } set(...a) { [this.x, this.y, this.z] = a; } }
+class Mat { constructor(o) { Object.assign(this, o); } } const box = () => ({ L: new Set(), remove(m) { this.L.delete(m); } });
+class Pile { constructor(geo, mats) { this.geo = geo; this.list = { push() {} }; this.reset = this.commit = () => {}; this.list.reset = () => {}; this.meshes = mats.map(([p]) => { const m = { parent: p, visible: false }; p.L.add(m); return m; }); } }
+const scene = () => ({ main: box(), shade: box(), batches: new Map(), cuts: null, U: { uCutBox: { value: new V4() }, uHaze: { value: new V3() }, uSky: { value: new V3() }, uSunCol: { value: new V3() } }, M: { obj: new Mat({ fragmentShader: LIGHT + OBJ_FRAG, uniforms: {} }), objD: new Mat({ fragmentShader: "", uniforms: {} }) } });
+
+test("he walks up to a door, it opens before him, he goes in and comes out, and it shuts behind him", () => {
+  let n = 0; for (const { t, key, l, q, G } of GROUND) {
+    if (l !== 3) continue; const f = footFor(t, 0), foot = f ? [f[2], f[3]] : [1, 1], S = scene(), said = [], b = { id: key, type: t, level: 3, x: 2500, y: 2500 }, yaw = n++ % 4 * Math.PI / 2;
+    const v = new Visit({ S, Batch: Pile, toGeometry: () => ({ dispose() {} }), model, pieces: () => [[key, 2500, 1, 2500, yaw, 1]], foot: () => foot, heard: (w) => said.push(w) });
+    const i = q.doors.findIndex((_, i) => G.seen[G.outs[i].q]), d = q.doors[i], end = G.outs[i].end, c = Math.cos(yaw), s = Math.sin(yaw), out = [d.nx * c + d.nz * s, -d.nx * s + d.nz * c], at = (o) => [2500 + (d.x + d.nx * o) * c + (d.z + d.nz * o) * s, 2500 - (d.x + d.nx * o) * s + (d.z + d.nz * o) * c];
+    let [X, Z] = at(end + .02); for (let k = 0; k < 8; k++) v.frame(.05, X, Z, [X, Z], 0, [b]); assert.ok(v.W.on, `${key}: the house opens up when he is near`); assert.equal(v.inside, false, key); assert.equal(S.cuts.length, 1);
+    const walk = (dx, dz, far) => { for (let g = 0; g < far; g += .03) { const m = v.step(X, Z, dx, dz); if (m === null) break; const [a, b2] = m || [dx, dz]; X += a * .03; Z += b2 * .03; v.frame(.05, X, Z, [X, Z], 0, [b]); if (far > 5 && v.inside) break; } };
+    walk(-out[0], -out[1], 6); assert.ok(v.inside, `${key}: he is in`); assert.ok(v.doors[i].to === 1 && v.doors[i].a > .3, `${key}: the door is open`); assert.ok(Math.abs(v.height(X, Z) - 1 - q.y) < .03, `${key}: he stands on the floor`); walk(-out[0], -out[1], .06); assert.equal(v.W.on.in, true, key);
+    walk(out[0], out[1], end + .5); assert.equal(v.inside, false, `${key}: he is out again`);
+    for (let k = 0; k < 40; k++) v.frame(.05, ...at(end + 1.2), at(end + 1.2), 0, [b]); if (v.W.on) assert.equal(v.doors[i].a, 0, `${key}: it shuts`); assert.equal(said[0], "open"); 
+    v.frame(.05, 2540, 2500, [2540, 2500], 0, [b]); assert.equal(v.W.on, null); assert.equal(S.cuts, null); assert.equal(S.main.L.size + S.shade.L.size, 0, `${key}: nothing of it is left in the scene`); assert.equal(v.step(2540, 2500, 1, 0), undefined);
+  }
+  assert.ok(n > 45, String(n));
 });
 
 test("the light under a roof finds its places in the game's shader", () => {

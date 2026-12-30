@@ -283,10 +283,11 @@ export function clearWays(B, rooms, y) {
 export class Floor {
   /* I: what inside.js says of the building; S: what survey() found; f: which floor */
   constructor(I, S, f = 0) {
-    const q = hear(I, f); this.f = f; this.y = q.y; /* a low hut has nothing over it but its roof: there he may stand up straight */ this.H = Math.max(I.storey - .016, f + 1 < I.floors ? 0 : .30); this.S = S; this.uses = q.uses; this.mesh = q.mesh; this.doors = []; this.ways = []; this.windows = [];
+    const q = hear(I, f); this.f = f; this.y = q.y; /* a low hut has nothing over it but its roof: there he may stand up straight */ this.H = Math.max(I.storey - .016, f + 1 < I.floors ? 0 : .30); this.S = S; this.uses = q.uses; this.mesh = q.mesh; this.loft = new Mesh(0); this.doors = []; this.ways = []; this.windows = [];
     /* the rooms over it: where there is none there is the roof */ const over = f + 1 < I.floors ? hear(I, f + 1).rooms : [], under = (r) => { const x = (r.x0 + r.x1) / 2, z = (r.z0 + r.z1) / 2; return over.some((o) => x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1); };
     this.rooms = join(q.rooms, S, new Cover(q.mesh, q.y), !f); this.left = clearWays(q.mesh, this.rooms, q.y); this.cover = new Cover(q.mesh, q.y); this.finish(I);
-    const done = []; this.rooms.forEach((r) => { r.flat = under(r) || !!I.say; r.at = done.length; this.depth(r); if (r.round) this.tower(r); else this.room(r); this.ceiling(r, done.filter((o) => !o.round)); done.push(r); });
+    const done = []; this.rooms.forEach((r) => { r.flat = under(r) || !!I.say; r.at = done.length; this.depth(r); if (r.round) this.tower(r); else this.room(r); 
+      /* what is under the roof is drawn by itself: from the street it isn't shown, since the real roof may lie lower there */ if (r.flat) this.ceiling(r, done.filter((o) => !o.round)); else { const B = this.mesh; this.mesh = this.loft; this.ceiling(r, done.filter((o) => !o.round)); this.mesh = B; } done.push(r); });
   }
   /* what a man who stands here sees and one who looks in from above doesn't: a breast of stone from the mantel up to the ceiling, a candle on every table, and in a room without either a lantern under the beams. Then the mesh draws like any other */
   finish() {
@@ -314,9 +315,9 @@ export class Floor {
     /* one hall with a neighbor: no wall at all where the neighbor's floor goes on */
     if (!r.part[s]) for (const o of this.rooms) { if (o === r || o.round) continue; const c = clear(o), [x0, z0] = spot(r, s, -half, THICK / 2), [x1, z1] = spot(r, s, half, THICK / 2), side = s & 1; if (side ? x0 < c.x0 || x0 > c.x1 : z0 < c.z0 || z0 > c.z1) continue; const P = side ? [[x0, c.z0], [x0, c.z1]] : [[c.x0, z0], [c.x1, z0]], [a, b] = P.map((q) => along(r, s, ...q)[0]).sort((a, b) => a - b), A = Math.max(a, -half), E = Math.min(b, half); if (E - A > .02) out.push([A, E, 0, H, "open"]); }
     const free = (a, b) => !out.some((q) => a < q[1] + .012 && b > q[0] - .012);
-    for (const d of r.doors) if (d.s === s) { let top = d.way ? LINTEL : .285; if (!d.way) for (const e of this.S.doors) { const [u, off] = along(r, s, e.x, e.z); if (sideOf(e.nx, e.nz) === s && Math.abs(u - d.u) < .08 && Math.abs(off) < .16) top = e.y + e.h - this.y - .004; } if (free(d.u - d.w / 2, d.u + d.w / 2)) out.push([d.u - d.w / 2, d.u + d.w / 2, 0, clamp(top, .24, H - .02), d.way ? "way" : "door"]); }
+    for (const d of r.doors) if (d.s === s) { let top = d.way ? LINTEL : .285, lies = 0; if (!d.way) for (const e of this.S.doors) { const [u, off] = along(r, s, e.x, e.z); if (sideOf(e.nx, e.nz) === s && Math.abs(u - d.u) < .08 && Math.abs(off) < .16) { top = e.y + e.h - this.y - .004; lies = off; } } if (free(d.u - d.w / 2, d.u + d.w / 2)) out.push([d.u - d.w / 2, d.u + d.w / 2, 0, clamp(top, .24, H - .02), d.way ? "way" : "door", lies]); }
     if (!r.part[s]) for (const w of this.S.windows) {
-      if (sideOf(w.nx, w.nz) !== s || Math.max(Math.abs(w.nx), Math.abs(w.nz)) < .95) continue; const [u, off] = along(r, s, w.x, w.z), v = w.y - this.y, h = [u - w.w / 2, u + w.w / 2, Math.max(v, SILL), Math.min(v + w.h, H - .03), "window"];
+      if (sideOf(w.nx, w.nz) !== s || Math.max(Math.abs(w.nx), Math.abs(w.nz)) < .95) continue; const [u, off] = along(r, s, w.x, w.z), v = w.y - this.y, h = [u - w.w / 2, u + w.w / 2, Math.max(v, SILL), Math.min(v + w.h, H - .03), "window", off];
       if (Math.abs(off) > .10 || h[0] < -half + THICK || h[1] > half - THICK || h[3] - h[2] < .035 || !free(h[0], h[1])) continue;
       const [x, z] = spot(r, s, u, -.12); if (this.rooms.some((o) => o !== r && x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1)) continue; out.push(h);
     }
@@ -348,7 +349,7 @@ export class Floor {
   tower(r) {
     const { H, y } = this, q = r.round, cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2, t = THICK, d = r.doors.find((e) => !e.way), g = d ? Math.asin(clamp(d.w / 2 / q, 0, .9)) : 0, ring = (v0, v1, o) => this.mesh.lathe(cx, cz, [[q - BACK, y + v0], [q - BACK, y + v1], [q - t, y + v1], [q - t, y + v0]], 24, { ...r.wall, ...o });
     const top = Math.min(.27, H - .02); ring(0, g ? top : H, g ? { arc: PI * 2 - g * 2, a0: g } : {}); if (g) { ring(top, H, {}); this.note(this.doors, r, 0, [-d.w / 2, d.w / 2, 0, top]); } if (r.flat) return;
-    /* under its own roof: boards up to a point, and the rafters that carry them */ const B = this.mesh, up = q * .62; B.lathe(cx, cz, [[.001, y + H + up], [q - .01, y + H]], 24, { m: M.PLANK, c: "#8a6c4c", ao: .8 }); for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2, s = Math.sin(a), c = Math.cos(a); B.bar([cx + s * (q - .02), y + H - .004, cz + c * (q - .02)], [cx + s * .03, y + H + up - .03, cz + c * .03], .020, { m: M.PLANK, c: DARK, ao: 1 }); }
+    /* under its own roof: boards up to a point, and the rafters that carry them */ const B = this.mesh, up = q * .62; void B; this.loft.lathe(cx, cz, [[.001, y + H + up], [q - .01, y + H]], 24, { m: M.PLANK, c: "#8a6c4c", ao: .8 }); for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2, s = Math.sin(a), c = Math.cos(a); this.loft.bar([cx + s * (q - .02), y + H - .004, cz + c * (q - .02)], [cx + s * .03, y + H + up - .03, cz + c * .03], .020, { m: M.PLANK, c: DARK, ao: 1 }); }
   }
   /* boards on joists, and a girder where the room is wide; under the roof there are its rafters instead. Where two rooms are one hall only the first has the ceiling */
   ceiling(r, before) {
@@ -375,6 +376,49 @@ export class Floor {
 /* The ground floor, or floor f, of the building drawn as key; null when there are no rooms in it (a dock, a stall, open ground) */
 export function indoors(key, type, model, seed = 1, f = 0) {
   const I = insideOf(key, type, model, seed); if (!I || f >= I.floors) return null; const q = new Floor(I, survey(key, model), f); return q.rooms.length ? q : null;
+}
+
+/* ---------- the house around the rooms ---------- */
+/* What is left of a mesh when boxes [x0, x1, y0, y1, z0, z1] are cut out of it. Whatever lies in a box is gone, and what reaches into one ends at its edge */
+export function pierce(B, boxes) {
+  const { p, n, u, c, m, idx } = B, O = { p: [], n: [], u: [], c: [], m: [], idx: [] }, was = new Map(), E = 1e-5;
+  const old = (i) => { let k = was.get(i); if (k === undefined) { k = O.p.length / 3; was.set(i, k); O.p.push(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]); for (const [a, b] of [[O.n, n], [O.c, c], [O.m, m]]) a.push(b[i * 4], b[i * 4 + 1], b[i * 4 + 2], b[i * 4 + 3]); O.u.push(u[i * 2], u[i * 2 + 1]); } return k; };
+  const pack = (i) => [p[i * 3], p[i * 3 + 1], p[i * 3 + 2], n[i * 4], n[i * 4 + 1], n[i * 4 + 2], n[i * 4 + 3], u[i * 2], u[i * 2 + 1], c[i * 4], c[i * 4 + 1], c[i * 4 + 2], c[i * 4 + 3]], mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  /* one polygon by the plane where number k of a place is v: [what is below it, what is above it] */
+  const split = (P, k, v) => { const L = [], H = []; let lo = false, hi = false; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], da = a[k] - v, db = b[k] - v; if (da <= E) L.push(a); if (da >= -E) H.push(a); if (da < -E) lo = true; if (da > E) hi = true; if (da < -E && db > E || da > E && db < -E) { const q = mix(a, b, da / (da - db)); L.push(q); H.push(q); } } return [lo ? L : null, hi ? H : null]; };
+  for (let t = 0; t < idx.length; t += 3) {
+    const [i, j, k] = [idx[t], idx[t + 1], idx[t + 2]], A = i * 3, C = j * 3, D = k * 3, lo = [0, 1, 2].map((q) => Math.min(p[A + q], p[C + q], p[D + q])), hi = [0, 1, 2].map((q) => Math.max(p[A + q], p[C + q], p[D + q]));
+    const near = boxes.filter((b) => hi[0] > b[0] + E && lo[0] < b[1] - E && hi[1] > b[2] + E && lo[1] < b[3] - E && hi[2] > b[4] + E && lo[2] < b[5] - E); if (!near.length) { O.idx.push(old(i), old(j), old(k)); continue; }
+    let Ps = [[pack(i), pack(j), pack(k)]], cut = false;
+    for (const b of near) { const N = []; for (const P of Ps) { let in_ = P; const out = []; for (let q = 0; q < 3 && in_; q++) { let [a, c2] = split(in_, q, b[q * 2]); if (a && c2) out.push(a); if (!c2) { in_ = null; break; } [a, c2] = split(c2, q, b[q * 2 + 1]); if (a && c2) out.push(c2); in_ = a; } if (in_) { N.push(...out); cut = true; } else N.push(P); } Ps = N; }
+    if (!cut) { O.idx.push(old(i), old(j), old(k)); continue; }
+    for (const P of Ps) { const s = O.p.length / 3; for (const v of P) { O.p.push(v[0], v[1], v[2]); O.n.push(Math.round(v[3]), Math.round(v[4]), Math.round(v[5]), Math.round(v[6])); O.u.push(v[7], v[8]); O.c.push(Math.round(v[9]), Math.round(v[10]), Math.round(v[11]), Math.round(v[12])); O.m.push(m[i * 4], m[i * 4 + 1], m[i * 4 + 2], m[i * 4 + 3]); } for (let q = 1; q < P.length - 1; q++) O.idx.push(s, s + q, s + q + 1); }
+  }
+  return O;
+}
+/* the leaf of a door, hung at its left edge, w wide and h high, seen from the street in +z: boards, two ledges behind, straps, a ring to pull on both sides */
+export function leaf(B, w, h, c = "#5a3d26") {
+  const n = Math.max(3, Math.round(w / .034)), T = .012, iron = { m: M.METAL, c: "#3a3633", bottom: 1, ao: 1 }; for (let i = 0; i < n; i++) B.box((i + .5) * w / n, .003, 0, w / n - .0014, h - .006, T, { m: M.PLANK, c: tone(c, i % 2 ? 1 : 1.09), bottom: 1, ao: 1 });
+  for (const y of [h * .17, h * .72]) { B.box(w / 2, y, -T * .9, w - .012, .024, T * .8, { m: M.PLANK, c: tone(c, .82), bottom: 1, ao: 1 }); B.box(w * .42, y + .006, T * .62, w * .84, .011, .0032, iron); for (let i = 0; i < 4; i++) B.blob(w * (.08 + i * .22), y + .0115, T * .8, .0036, { m: M.METAL, c: "#6a6660", tiny: 1, seed: i }); }
+  B.bar([w * .14, h * .22, -T * .9], [w * .84, h * .72, -T * .9], .016, { m: M.PLANK, c: tone(c, .84) }); for (const s of [1, -1]) { B.ring(w * .84, h * .44, s * T * .95, .012, .0024, 12, { m: M.METAL, c: "#8a7a52", up: 1 }); B.box(w * .84, h * .455, s * T * .68, .016, .016, .003, iron); } return B;
+}
+/* The house itself, from the same model as in the street, with real holes where its doors and windows are painted on: he looks in from outside,
+   and out from inside, and nothing of it has to be taken away. low: what stays when he is in; top: the roof over him, which the rooms have
+   their own of; leaves: the doors, each to be turned on its hinges */
+export class Shell {
+  constructor(Q, key, model) {
+    const B = new Mesh(0); try { model(B, key); } catch (_) { /* what there is of it */ } const { y, H, rooms } = Q, boxes = [];
+    this.leaves = Q.doors.map((d) => { const r = rooms[d.room], drawn = Q.S.doors.some((e) => hyp(e.x - d.x, e.z - d.z) < .20 && e.nx * d.nx + e.nz * d.nz > .7), t = THICK / 2, L = new Mesh(0), x = d.x + d.nx * (t - .010), z = d.z + d.nz * (t - .010), a = Math.atan2(d.nx, d.nz);
+      /* a door that nobody painted on the house has its frame and its step too */ if (!drawn) B.at(d.x + d.nx * (t + .002), y - .014, d.z + d.nz * (t + .002), a, (b) => b.door(d.w, d.h + .010)); leaf(L, d.w - .004, d.h - .003, ["#5a3d26", "#4c4a34", "#5b3426", "#3f4a4c"][Math.floor(h1(d.x * 7 + d.z * 3 + key.length) * 4)]); void r; return { mesh: L, x: x - d.nz * (d.w / 2 - .002), z: z + d.nx * (d.w / 2 - .002), y, yaw: a }; });
+    const box = (r, s, u0, u1, o0, o1, v0, v1) => { const [a, b] = spot(r, s, u0, o0), [c, d] = spot(r, s, u1, o1); boxes.push([Math.min(a, c), Math.max(a, c), y + v0, y + v1, Math.min(b, d), Math.max(b, d)]); };
+    for (const r of rooms) {
+      if (r.round) { for (const d of r.doors) if (!d.way) box(r, 0, d.u - d.w / 2, d.u + d.w / 2, -.16, THICK + .02, 0, Q.doors.find((e) => e.room === r.at)?.h || .27); const q = r.round * .70, x = (r.x0 + r.x1) / 2, z = (r.z0 + r.z1) / 2; boxes.push([x - q, x + q, y - .006, y + H, z - q, z + q]); continue; }
+      for (let s = 0; s < 4; s++) for (const [a, b, c, d, what, off = 0] of Q.holes(r, s)) if (what === "window") box(r, s, a, b, -Math.max(off, 0) - .020, r.to[s] + .01, c, d); else if (what === "door") box(r, s, a, b, -Math.max(off, 0) - .040, r.to[s] + .01, 0, d);
+      boxes.push([r.x0 + r.to[3], r.x1 - r.to[1], y - .006, y + H - .004, r.z0 + r.to[2], r.z1 - r.to[0]]);
+    }
+    const O = pierce(B, boxes), lift = y + H + .03, L = [], T = []; for (let t = 0; t < O.idx.length; t += 3) { const v = [0, 1, 2].map((k) => O.idx[t + k] * 3), hi = Math.max(...v.map((i) => O.p[i + 1])), x = v.map((i) => O.p[i]), z = v.map((i) => O.p[i + 2]); (hi > lift && rooms.some((r) => Math.max(...x) > r.x0 - .05 && Math.min(...x) < r.x1 + .05 && Math.max(...z) > r.z0 - .05 && Math.min(...z) < r.z1 + .05) ? T : L).push(O.idx[t], O.idx[t + 1], O.idx[t + 2]); }
+    this.boxes = boxes; this.low = { ...O, idx: L }; this.top = { ...O, idx: T }; this.key = key;
+  }
 }
 
 /* ---------- where he can put his feet ---------- */
@@ -496,29 +540,35 @@ const PLACES = [
 export function inShader(text) { let found = 0; for (const [a, b] of PLACES) if (text.includes(a)) { text = text.replace(a, () => b); found++; } return { text, found, all: PLACES.length }; }
 
 /* ---------- a building he is in ---------- */
-/* S: the scene; Batch and toGeometry: the scene's own (scene.js). One building at a time. The house itself is taken away down to its
-   floor, as it is to look inside from above, and the rooms stand in its place */
+/* S: the scene; Batch and toGeometry: the scene's own (scene.js). One building at a time: its rooms, and
+   around them the house with its doors and windows open. The street's own drawing of it is put aside meanwhile */
 export class Within {
   constructor(S, Batch, toGeometry) {
     Object.assign(this, { S, Batch, toGeometry }); const o = S.M.obj, Four = S.U.uCutBox.value.constructor, Three = S.U.uHaze.value.constructor, many = (n, K) => ({ value: Array.from({ length: n }, () => new K()) }), num = (value = 0) => ({ value });
     this.u = { uInLN: num(), uInWN: num(), uInL: many(MAXL, Four), uInWA: many(MAXW, Four), uInWB: many(MAXW, Four), uInC: many(MAXL, Four), uInAir: { value: new Three() } };
     /* no weather gets in, and nothing of the rooms is cut away with the house */ const dry = { uSnow: num(), uWet: num(), uMist: num(), uNewN: num() };
     this.mat = new o.constructor({ glslVersion: o.glslVersion, vertexShader: o.vertexShader, fragmentShader: inShader(o.fragmentShader).text, uniforms: { ...o.uniforms, ...dry, ...this.u }, side: o.side }); this.on = null;
+    /* the same as the street's, but not cut away with it */ const own = (m) => new m.constructor({ glslVersion: m.glslVersion, vertexShader: m.vertexShader, fragmentShader: m.fragmentShader, uniforms: { ...m.uniforms, uNewN: num() }, side: m.side, colorWrite: m.colorWrite, polygonOffset: m.polygonOffset, polygonOffsetFactor: m.polygonOffsetFactor, polygonOffsetUnits: m.polygonOffsetUnits }); this.out = own(o); this.outD = own(S.M.objD);
   }
-  /* Q: a Floor; at: [x, y, z, yaw, k], where the building's own piece stands, and how large; foot: how wide and deep its ground is */
-  enter(Q, at, foot = [1, 1]) {
-    this.leave(); const S = this.S, [x, y, z, yaw, k] = at, batch = new this.Batch(this.toGeometry(Q.mesh), [[S.main, this.mat, 1]]); batch.list.push(x, y, z, yaw, 0, .5, 0, k); batch.commit();
-    this.on = { Q, x, y, z, yaw, k, c: Math.cos(yaw) * k, s: Math.sin(yaw) * k, batch, foot }; this.open = new Map(); this.house(); S.dirty = S.shadowDirty = true; return this.on;
+  /* Q: a Floor; H: its Shell; at: [x, y, z, yaw, k], where the building's own piece stands, and how large. The house of the street makes room for this one, which looks the same and has its doors and windows open */
+  enter(Q, H, at) {
+    this.leave(); const S = this.S, [x, y, z, yaw, k] = at, own = this.street(H.key, x, z), L = [], set = (mesh, mats, lift, seed = own[0]) => { if (!mesh.idx.length) return null; const b = new this.Batch(this.toGeometry(mesh), mats); b.list.push(x, y, z, yaw, lift, seed, 0, k); b.commit(); L.push(b); return b; }, both = [[S.main, this.out, 1], [S.shade, this.outD, 0]];
+    const o = this.on = { Q, H, x, y, z, yaw, k, c: Math.cos(yaw) * k, s: Math.sin(yaw) * k, L, foot: null, in: null }; o.rooms = set(Q.mesh, [[S.main, this.mat, 1]], 0, .5); o.loft = set(Q.loft, [[S.main, this.mat, 1]], 0, .5); o.low = set(H.low, both, own[1]); o.top = set(H.top, both, own[1]);
+    o.leaves = H.leaves.map((q) => { const b = new this.Batch(this.toGeometry(q.mesh), [[S.main, this.out, 1], [S.main, this.mat, 1]]); b.list.push(0, 0, 0, 0, 0, .5, 0, k); L.push(b); return { ...q, b, a: -1 }; });
+    this.open = new Map(); S.cuts = [{ x, z, h: -1, neat: 1 }]; S.U.uCutBox.value.set(0, 0, 0, 0); this.turn(false); H.leaves.forEach((_, i) => this.swing(i, 0)); S.dirty = S.shadowDirty = true; return o;
   }
-  leave() { const o = this.on; if (!o) return; this.on = null; for (const m of o.batch.meshes) this.S.main.remove(m); o.batch.geo.dispose(); this.S.cuts = null; this.S.U.uCutBox.value.set(0, 0, 0, 0); this.S.dirty = this.S.shadowDirty = true; }
+  leave() { const o = this.on; if (!o) return; this.on = null; for (const b of o.L) { for (const m of b.meshes) m.parent.remove(m); b.geo.dispose(); } this.S.cuts = null; this.S.dirty = this.S.shadowDirty = true; }
+  /* what makes the house of the street the one it is, and no other: [its seed, how far its walls are stretched] */
+  street(key, x, z) { for (const [n, q] of this.S.batches || []) if (n.startsWith(key + "|")) { const { A, B } = q.list; for (let i = 0; i < q.list.n; i++) if (Math.abs(A[i * 4] - x) + Math.abs(A[i * 4 + 2] - z) < .03) return [B[i * 4 + 1], B[i * 4]]; } return [0, 0]; }
+  /* he is in the house, or out of it: the roof over him is the one of the rooms, or the one of the street */
+  turn(inside) { const o = this.on; if (!o || o.in === inside) return; o.in = inside; if (o.top) o.top.meshes[0].visible = !inside; if (o.loft) o.loft.meshes[0].visible = inside; for (const l of o.leaves) { l.b.meshes[0].visible = !inside; l.b.meshes[1].visible = inside; } this.S.dirty = true; }
+  /* door i stands a wide open: 0 shut, 1 as far as it goes, inward */
+  swing(i, a) {
+    const o = this.on, l = o && o.leaves[i]; if (!l || l.a === a) return; l.a = a; this.open.set(i, a); const [x, z] = this.world(l.x, l.z); l.b.reset(); l.b.list.push(x, o.y + l.y * o.k, z, o.yaw + l.yaw + a * 1.72, 0, .5, 0, o.k); l.b.commit(); l.b.meshes[0].visible = !o.in; l.b.meshes[1].visible = !!o.in; this.S.dirty = this.S.shadowDirty = true;
+  }
   /* from the building's own measure to the land's, and back */
   world(x, z) { const o = this.on; return [o.x + x * o.c + z * o.s, o.z - x * o.s + z * o.c]; }
   local(X, Z) { const o = this.on, k = o.k * o.k, x = X - o.x, z = Z - o.z; return [(x * o.c - z * o.s) / k, (x * o.s + z * o.c) / k]; }
-  /* what is taken away: the house over his floor, with its eaves, but not what stands in the yard */
-  house() {
-    const o = this.on, R = o.Q.rooms, x0 = Math.min(...R.map((r) => r.x0)), x1 = Math.max(...R.map((r) => r.x1)), z0 = Math.min(...R.map((r) => r.z0)), z1 = Math.max(...R.map((r) => r.z1)), [x, z] = this.world((x0 + x1) / 2, (z0 + z1) / 2), side = Math.abs(o.s) > Math.abs(o.c), w = (x1 - x0) / 2 * o.k + .19, d = (z1 - z0) / 2 * o.k + .19;
-    this.S.cuts = [{ x: o.x, z: o.z, w: o.foot[0], d: o.foot[1], h: (o.Q.y - .006) * o.k, neat: 1 }]; this.S.U.uCutBox.value.set(x, z, side ? d : w, side ? w : d);
-  }
   /* the windows and fires nearest to x, z (the land's measure), as many as the shader has room for; the last of them fade, so that none goes out with a jump. night: 0 by day, 1 when the lamps are lit */
   light(X, Z, night = 0) {
     const o = this.on; if (!o) return; const { Q, k, y } = o, u = this.u, sky = this.S.U.uSky.value, sunny = this.S.U.uSunCol.value, near = (L, max, by = (q, d) => d) => { const D = L.map((q) => { const [a, b] = this.world(q.x, q.z); return { q, a, b, d: by(q, hyp(a - X, b - Z)) }; }).sort((a, b) => a.d - b.d), far = D[max] ? D[max].d : 1e9; return D.slice(0, max).map((e) => ({ ...e, f: clamp((far - e.d) / .35, 0, 1) })); };
@@ -526,9 +576,53 @@ export class Within {
     W.forEach(({ q, a, b, f }, i) => { const [nx, nz] = turn(q.nx, q.nz); u.uInWA.value[i].set(a, y + (q.y + q.h / 2) * k, b, q.w / 2 * k * (q.gap || 1)); u.uInWB.value[i].set(nx, nz, q.h / 2 * k, f * dusk); });
     /* the more window the room has, the lighter it is where none is seen; and where there is little of it a candle burns by day too */
     const [lx, lz] = this.local(X, Z), R = Q.rooms.find((r) => lx > r.x0 && lx < r.x1 && lz > r.z0 && lz < r.z1) || Q.rooms[0], size = (R.x1 - R.x0) * (R.z1 - R.z0), pane = Q.windows.reduce((n, w) => n + (w.room === R.at ? w.w * w.h : 0), 0) + Q.doors.reduce((n, d, i) => n + (d.room === R.at ? d.w * d.h * (this.open.get(i) || 0) : 0), 0), share = pane / size, lit = Math.max(night, clamp(1.15 - share * 24, 0, .8)), air = clamp(share * 5, .16, .55) * dusk * (1 - .4 * night);
-    /* what all the flames of the room together leave on walls they don't look at; and in a great hall the eye gets used to the dark, so each of them reaches farther */ const all = Q.mesh.lamps.reduce((n, { q, k }) => n + (q[0] > R.x0 && q[0] < R.x1 && q[2] > R.z0 && q[2] < R.z1 ? k : 0), 0), warm = (.004 + .010 * clamp(all / size, 0, 1.6)) * lit, wide = clamp(size, 1, 3.6);
+    /* what all the flames of the room together leave on walls they don't look at; and in a great hall the eye gets used to the dark, so each of them reaches farther */ /* and whoever stands in the dark street sees a window as a warm light, since his eye is used to less */ const street = o.in ? 0 : night, all = Q.mesh.lamps.reduce((n, { q, k }) => n + (q[0] > R.x0 && q[0] < R.x1 && q[2] > R.z0 && q[2] < R.z1 ? k : 0), 0), warm = (.004 + .010 * clamp(all / size, 0, 1.6)) * lit * (1 + 5 * street),  wide = clamp(size, 1, 3.6);
     u.uInAir.value.set(sky.x * air + sunny.x * air * .22 + warm, sky.y * air + sunny.y * air * .18 + warm * .58, sky.z * air + sunny.z * air * .12 + warm * .30);
     /* a hearth burns all day */ const F = near(Q.mesh.lamps.map(({ q, k, w }) => ({ x: q[0], z: q[2], q, w, s: k * (w === 1 ? .5 + .5 * lit : lit) })).filter((e) => e.s > .01), MAXL, (q, d) => d / (q.w ? 2.4 : 1)); u.uInLN.value = F.length;
-    F.forEach(({ q, a, b, f }, i) => { const w = q.w; u.uInL.value[i].set(a, y + (q.q[1] + .02) * k, b, q.s * f); /* a fire reaches across a room, a candle across a table */ u.uInC.value[i].set(1.30, .60, .21, (w === 1 ? 13 : w ? 9 : 34) / (w === .7 ? 1 : wide)); });
+    F.forEach(({ q, a, b, f }, i) => { const w = q.w; u.uInL.value[i].set(a, y + (q.q[1] + .02) * k, b, q.s * f * (1 + 1.6 * street)); /* a fire reaches across a room, a candle across a table */ u.uInC.value[i].set(1.30, .60, .21, (w === 1 ? 13 : w ? 9 : 34) / (w === .7 ? 1 : wide)); });
   }
+}
+
+/* ---------- going in ---------- */
+/* how near a house is when its doors and windows are opened for him; how near he is to a door that opens before him, and how far when it shuts behind him; how long that takes, in seconds */
+export const NEAR = 2.4, OPENS = .60, SHUTS = .95, SWING = .55;
+const ease = (t) => t * t * (3 - 2 * t);
+/* What walking the town (stroll.js) needs of all this. Each frame it is told where he is and where he is seen from, and it answers whether he may step
+   somewhere (step), how high the floor is under him (height), and whether the camera has room (clear). Wherever a house isn't his business it says undefined, and the town's own rules hold.
+   o: { S, Batch, toGeometry, model, pieces(b): what a building is drawn with (peek.js), foot(b): [width, depth] of its ground } */
+export class Visit {
+  constructor(o) { Object.assign(this, o); this.W = new Within(o.S, o.Batch, o.toGeometry); this.kept = new Map(); this.b = null; this.job = null; this.none = new Set(); this.doors = []; }
+  name(b) { return b.id + ":" + b.type + ":" + (b.level || 1) + ":" + (b.rotation || 0); }
+  /* a house is made in five steps, one a frame, so that he never stands still while it is done */
+  *make(b) {
+    const P = this.pieces(b), q = P.find((p) => /^(home_|big_|core_)/.test(p[0])) || P[0]; if (!q) return null; const [key, x, y, z, yaw, k] = q, I = insideOf(key, b.type, this.model, (b.seed || 1)); if (!I) return null; yield; const S = survey(key, this.model); yield; const Q = new Floor(I, S, 0); if (!Q.rooms.length || !Q.doors.length) return null; yield; const H = new Shell(Q, key, this.model); yield;
+    return { Q, H, G: new Ground(Q, key, this.model, this.foot(b)), at: [x, y, z, yaw, k] };
+  }
+  /* how far he is from the walls of a house */
+  far(e, X, Z) { const [x, , z, yaw, k] = e.at, c = Math.cos(yaw), s = Math.sin(yaw), u = ((X - x) * c - (Z - z) * s) / k, v = ((X - x) * s + (Z - z) * c) / k; let d = 1e9; for (const r of e.Q.rooms) d = Math.min(d, hyp(Math.max(r.x0 - u, 0, u - r.x1), Math.max(r.z0 - v, 0, v - r.z1)) * k); return d; }
+  /* X, Z: where he stands. town: the buildings near him. Which of them is his for now: the one he is in, or the nearest */
+  choose(X, Z, town) {
+    if (this.b && this.inside) return this.b; let best = null, bd = NEAR; for (const b of town) { const id = this.name(b), e = this.kept.get(id); if (this.none.has(id)) continue; const f = this.foot(b), d = e ? this.far(e, X, Z) : Math.max(0, hyp(b.x - X, b.y - Z) - Math.max(f[0], f[1]) / 2) + .2; if (d - (b === this.b ? .35 : 0) < bd) { bd = d - (b === this.b ? .35 : 0); best = b; } } return best;
+  }
+  /* eye: [x, z] the camera; night: 0 by day, 1 when the lamps are lit */
+  frame(dt, X, Z, eye, night, town) {
+    const W = this.W, b = this.choose(X, Z, town), id = b && this.name(b);
+    if (id !== this.id) { this.job = null; this.leave(); if (b) { this.id = id; this.b = b; const e = this.kept.get(id); if (e) this.show(e); else this.job = this.make(b); } }
+    else if (this.job) { let r; try { r = this.job.next(); } catch (_) { r = { done: true, value: null }; } if (r.done) { this.job = null; if (r.value) { this.kept.set(id, r.value); if (this.kept.size > 5) this.kept.delete(this.kept.keys().next().value); this.show(r.value); } else { this.none.add(id); this.leave(); } } }
+    if (!W.on) return; const e = this.e, [x, z] = W.local(X, Z), [ex, ez] = W.local(...eye); this.inside = e.G.indoors(x, z); W.turn(e.G.indoors(ex, ez));
+    e.Q.doors.forEach((d, i) => { const q = this.doors[i], n = hyp(d.x - x, d.z - z) * W.on.k; if (n < OPENS) q.to = 1; else if (n > SHUTS) q.to = 0; if (q.a !== q.to) { const was = q.a; q.a = q.to ? Math.min(1, q.a + dt / SWING) : Math.max(0, q.a - dt / SWING); W.swing(i, ease(q.a)); if (this.heard && (was === 0 || q.a === 0)) this.heard(q.to ? "open" : "shut", d); } });
+    W.light(eye[0], eye[1], night);
+  }
+  show(e) { this.e = e; this.W.enter(e.Q, e.H, e.at); this.doors = e.Q.doors.map(() => ({ a: 0, to: 0 })); }
+  leave() { this.W.leave(); this.e = null; this.b = null; this.id = null; this.inside = false; this.job = null; }
+  /* one step from X, Z the way dx, dz points: the way he can go, which is aside where something stands before him; null when there is none */
+  step(X, Z, dx, dz) {
+    if (!this.W.on) return undefined; const G = this.e.G, W = this.W, may = (a, b) => G.may(...W.local(a, b)), n = hyp(dx, dz) || 1, r = CELL * 1.3 * W.on.k, here = may(X, Z), ahead = may(X + dx / n * r, Z + dz / n * r); if (here === null && ahead === null) return undefined;
+    /* he is where nobody can stand, because the house was made round him: any way out will do */ if (here === false) { const m = G.near(...W.local(X, Z)); if (!m) return undefined; const [a, b] = W.world(...m), l = hyp(a - X, b - Z) || 1; return [(a - X) / l, (b - Z) / l]; }
+    if (ahead === null) return undefined; for (const a of [0, .35, -.35, .75, -.75, 1.15, -1.15]) { const c = Math.cos(a), s = Math.sin(a), u = (dx * c - dz * s) / n, v = (dx * s + dz * c) / n; if (may(X + u * r, Z + v * r) !== false && may(X + u * r * .5, Z + v * r * .5) !== false) return [u * c, v * c]; } return null;
+  }
+  /* how high he stands, over the sea like every height in the game; undefined where the land says it */
+  height(X, Z) { const o = this.W.on; if (!o) return undefined; const [x, z] = this.W.local(X, Z), q = this.e.G.at(x, z); if (q < 0 || !this.e.G.seen[q] || this.e.G.high[q] <= 0) return undefined; return o.y + this.e.G.high[q] * o.k; }
+  /* is there room for the camera at X, Z */
+  clear(X, Z) { if (!this.W.on) return undefined; const G = this.e.G, q = G.at(...this.W.local(X, Z)); return q < 0 ? undefined : G.kind[q] !== 1; }
 }
