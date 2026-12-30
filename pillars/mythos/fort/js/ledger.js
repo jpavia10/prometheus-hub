@@ -555,7 +555,7 @@ export function storeBreakdown(R, r, opts = {}) {
 }
 
 /* Crafted phone-first store breakdown DOM builder used by #store-pop in army.js */
-export function renderStorePop(el, faces, info) {
+export function renderStorePop(el, faces, info, { onOpenCarriers = null, carrierSummary = null } = {}) {
   const barFill = el("u");
   barFill.style.width = `${info.pct}%`;
   const capBlock = el("div", { class: `sp-cap st-${info.status}` },
@@ -620,7 +620,16 @@ export function renderStorePop(el, faces, info) {
     el("p", { class: "sp-alert-tip" }, info.winterFood.caravanLine)
   ) : null;
 
-  return [capBlock, wasteBlock, winterBlock, itemsGrid, locBlock, recentBlock].filter(Boolean);
+  const carrierBtn = onOpenCarriers ? el("button", {
+    type: "button",
+    class: `sp-carriers-btn${carrierSummary && carrierSummary.tone !== "ok" ? ` sp-c-${carrierSummary.tone}` : ""}`,
+    "data-open-carriers": "1",
+    onclick: onOpenCarriers,
+  },
+    el("span", {}, "Carriers & delivery queue"),
+    el("em", {}, carrierSummary ? `${carrierSummary.label} ›` : "Inspect ›")
+  ) : null;
+  return [capBlock, wasteBlock, winterBlock, itemsGrid, locBlock, recentBlock, carrierBtn].filter(Boolean);
 }
 
 /* and under it, across the page: whether it is full and what then, and the two or three reasons it has risen or fallen lately */
