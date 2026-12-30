@@ -321,9 +321,11 @@ test("D3: wallDefense is deterministic with 67+ wall rings, distant outlier buil
   assert.ok(wallGoal.count(R.has, R) >= 30);
 });
 
-test("Stamp and service worker cache are bumped to fort162", () => {
+test("Stamp and service worker cache are bumped to fort162 or newer", () => {
   const stamp = fs.readFileSync("DEPLOY_STAMP.txt", "utf8");
   const sw = fs.readFileSync("sw.js", "utf8");
-  assert.match(stamp, /fort162/);
-  assert.match(sw, /fort162/);
+  const sm = stamp.match(/fort(\d+)/);
+  const wm = sw.match(/fort(\d+)-places9/);
+  assert.ok(sm && Number(sm[1]) >= 162, `expected DEPLOY_STAMP >= fort162, got: ${stamp.trim()}`);
+  assert.ok(wm && Number(wm[1]) >= 162, `expected sw.js cache >= fort162-places9`);
 });

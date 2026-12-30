@@ -1,0 +1,294 @@
+/* Fort163 Deliverable 2 — Hidden Defense Rating & Raid-Tuning Debug Readout.
+   Strictly developer-only (behind ?dev=1 / ?debug=1 / ?keep / localStorage["fort-dev"] === "1"
+   and window.__fort.defenseRating()).
+   Computes a transparent defense rating from standing defenses + stored wealth pull,
+   and displays proposed raid ceiling & cadence alongside current live raid math.
+   PROPOSAL ONLY — zero live raid constants in realm.js are modified. */
+
+import { U, SCARE } from "./realm.js";
+import { effectiveBuilding } from "./inventory.js";
+
+/* Proposed tuning weights — labeled as proposals for Joseph's approval.
+   Live raid behavior in realm.js is untouched. */
+export const PROPOSED_WEIGHTS = Object.freeze({
+  wallBase: 1.5,          // per stone wall tile, scaled by grade (1..4) and height
+  palisadeBase: 0.75,     // per wooden palisade tile, scaled by grade
+  gateBase: 4.0,          // per intact gate, scaled by grade
+  towerBase: 14.0,        // per archer tower, scaled by grade
+  ballistaBase: 18.0,     // per ballista battery
+  catapultBase: 24.0,     // per catapult battery
+  townhallBase: 18.0,     // civic anchor, scaled by grade
+  keepBase: 45.0,         // citadel anchor (lights up automatically when Astra lands keep)
+  magetowerBase: 32.0,    // arcane defense anchor, scaled by grade
+  enclosureBonus: 25.0,   // flat bonus when wallDefense().enclosed is true
+  soldierWeight: 10.0,    // base per active trained soldier (scaled by unit power)
+  heroWeight: 22.0,       // per combat hero (sylade, prometheus, captain)
+  wealthPer100Gold: 2.2,  // secondary pull from liquid gold/silver/jewels/luxuries
+  wealthPer100Bulk: 0.35, // secondary pull from wood/stone/food/iron stores
+  wealthPullCap: 60.0,    // cap on secondary wealth pull so rich peaceful towns stay tunable
+});
+
+const UNIT_TIER = Object.freeze({
+  sword: 1.0,
+  spear: 1.05,
+  bow: 1.1,
+  axe: 1.2,
+  cross: 1.25,
+  pike: 1.2,
+  long: 1.35,
+  heavy: 1.45,
+  guard: 1.5,
+  rider: 1.45,
+  harch: 1.4,
+  knight: 1.8,
+  mender: 0.85,
+  lamp: 0.9,
+});
+
+const COMBAT_HEROES = new Set(["sylade", "prometheus", "captain", "lord"]);
+
+/**
+ * Pure read-only defense rating & raid-tuning readout.
+ * Never mutates R and never alters live raid constants.
+ */
+export function computeDefenseRating(R) {
+  const town = (R && R.w && typeof R.w.town === "function") ? R.w.town() : [];
+  const active = town.map((b) => effectiveBuilding(R, b)).filter(Boolean);
+
+  let wallTiles = 0, wallScore = 0;
+  let palisadeTiles = 0, palisadeScore = 0;
+  let gateCount = 0, gateScore = 0;
+  let towerCount = 0, towerScore = 0;
+  let siegeCount = 0, siegeScore = 0;
+  let townhallCount = 0, townhallLevel = 0, townhallScore = 0;
+  let keepCount = 0, keepLevel = 0, keepScore = 0;
+  let magetowerCount = 0, magetowerLevel = 0, magetowerScore = 0;
+
+  for (const b of active) {
+    const lv = Math.max(1, b.level || 1);
+    const lvMult = 1 + (lv - 1) * 0.35;
+    if (b.type === "wall") {
+      wallTiles++;
+      wallScore += PROPOSED_WEIGHTS.wallBase * lvMult;
+    } else if (b.type === "palisade") {
+      palisadeTiles++;
+      palisadeScore += PROPOSED_WEIGHTS.palisadeBase * lvMult;
+    } else if (b.type === "gate") {
+      gateCount++;
+      gateScore += PROPOSED_WEIGHTS.gateBase * lvMult;
+    } else if (b.type === "tower") {
+      towerCount++;
+      towerScore += PROPOSED_WEIGHTS.towerBase * lvMult;
+    } else if (b.type === "ballista") {
+      siegeCount++;
+      siegeScore += PROPOSED_WEIGHTS.ballistaBase * lvMult;
+    } else if (b.type === "catapult") {
+      siegeCount++;
+      siegeScore += PROPOSED_WEIGHTS.catapultBase * lvMult;
+    } else if (b.type === "townhall") {
+      townhallCount++;
+      townhallLevel = Math.max(townhallLevel, lv);
+      townhallScore += PROPOSED_WEIGHTS.townhallBase * lvMult;
+    } else if (b.type === "keep") {
+      keepCount++;
+      keepLevel = Math.max(keepLevel, lv);
+      keepScore += PROPOSED_WEIGHTS.keepBase * lvMult;
+    } else if (b.type === "magetower") {
+      magetowerCount++;
+      magetowerLevel = Math.max(magetowerLevel, lv);
+      magetowerScore += PROPOSED_WEIGHTS.magetowerBase * lvMult;
+    }
+  }
+
+  // Wall enclosure check (uses fort162 deterministic wallDefense when available)
+  let enclosed = false;
+  let breachedGates = 0;
+  if (R && typeof R.wallDefense === "function") {
+    try {
+      const wd = R.wallDefense();
+      enclosed = Boolean(wd && wd.enclosed);
+      breachedGates = wd && Array.isArray(wd.breachedGates) ? wd.breachedGates.length : 0;
+    } catch (_) { /* ignore */ }
+  }
+  const enclosureScore = enclosed && breachedGates === 0 ? PROPOSED_WEIGHTS.enclosureBonus : 0;
+
+  // Trained soldiers & combat heroes
+  const men = (R && Array.isArray(R.men)) ? R.men : [];
+  let soldierCount = 0, soldierScore = 0;
+  let heroCount = 0, heroScore = 0;
+  for (const m of men) {
+    if (!m || m.side || !(m.hp > 0)) continue;
+    const spec = U[m.u];
+    if (!spec) continue;
+    if (spec.own) {
+      if (COMBAT_HEROES.has(m.u)) {
+        heroCount++;
+        heroScore += PROPOSED_WEIGHTS.heroWeight;
+      }
+      continue;
+    }
+    soldierCount++;
+    const tier = UNIT_TIER[m.u] || 1.0;
+    const vetMult = m.xp ? 1 + Math.min(0.4, m.xp * 0.08) : 1;
+    soldierScore += PROPOSED_WEIGHTS.soldierWeight * tier * vetMult;
+  }
+
+  // Secondary component: Stored wealth pull
+  const res = (R && R.res) || {};
+  const treasuryValue =
+    (res.gold || 0) +
+    (res.silver || 0) * 18 +
+    (res.jewels || 0) * 45 +
+    (res.silk || 0) * 14 +
+    (res.spice || 0) * 12;
+  const bulkValue =
+    (res.wood || 0) +
+    (res.stone || 0) +
+    (res.food || 0) +
+    (res.iron || 0) * 3;
+  const rawWealthPull =
+    (treasuryValue / 100) * PROPOSED_WEIGHTS.wealthPer100Gold +
+    (bulkValue / 100) * PROPOSED_WEIGHTS.wealthPer100Bulk;
+  const wealthPull = Math.min(PROPOSED_WEIGHTS.wealthPullCap, Math.round(rawWealthPull * 10) / 10);
+
+  const defenseScore = Math.round((
+    wallScore + palisadeScore + gateScore + enclosureScore +
+    towerScore + siegeScore + soldierScore + heroScore +
+    townhallScore + keepScore + magetowerScore
+  ) * 10) / 10;
+
+  const combinedRating = Math.round((defenseScore + wealthPull) * 10) / 10;
+
+  // Proposed raid ceiling & cadence (for Joseph's approval — does NOT change live realm.js raids())
+  const tierBand =
+    combinedRating < 35 ? "Early / Light" :
+    combinedRating < 110 ? "Settlement" :
+    combinedRating < 220 ? "Fortified Town" :
+    combinedRating < 380 ? "Stronghold" : "Citadel";
+
+  const proposedMinRaiders = Math.max(2, Math.min(24, Math.round(2 + combinedRating / 28)));
+  const proposedCeiling = Math.max(proposedMinRaiders + 2, Math.min(34, Math.round(4 + combinedRating / 16)));
+  // Higher defense slows opportunistic raids slightly; high wealth pull tightens cadence
+  const baseCadenceMin = 14 - Math.min(4.5, wealthPull / 14) + Math.min(4.0, defenseScore / 120);
+  const proposedCadenceMin = Math.round(Math.max(8, Math.min(22, baseCadenceMin)) * 10) / 10;
+  const chiefLikely = combinedRating >= 120;
+
+  // Current live realm.js raid formula (read-only snapshot for side-by-side comparison)
+  const buildingCount = active.length;
+  const nextRaidNum = ((R && R.raid && R.raid.n) || 0) + 1;
+  const liveStrong = R && typeof R.strong === "function" ? R.strong() : Math.min(0.35, wallTiles * SCARE);
+  const liveSize = Math.max(2, Math.round(Math.min(26, 2 + nextRaidNum + Math.floor(buildingCount / 60)) * (1 - liveStrong)));
+  const liveCadenceRange = "11.0 – 16.0 min";
+  const nextRaidInSec = R && R.raid && Number.isFinite(R.raid.at) && Number.isFinite(R.t)
+    ? Math.max(0, Math.round(R.raid.at - R.t))
+    : null;
+
+  return {
+    proposalNotice: "PROPOSAL FOR JOSEPH'S APPROVAL — LIVE RAID CONSTANTS UNCHANGED",
+    defenseScore,
+    wealthPull,
+    combinedRating,
+    tierBand,
+    components: [
+      { id: "walls", label: "Walls & gates", count: wallTiles + palisadeTiles + gateCount, detail: `${wallTiles} stone · ${palisadeTiles} palisade · ${gateCount} gate${gateCount === 1 ? "" : "s"}${enclosed ? (breachedGates ? ` (${breachedGates} breached)` : " · enclosed +25") : ""}`, score: Math.round((wallScore + palisadeScore + gateScore + enclosureScore) * 10) / 10 },
+      { id: "towers", label: "Towers & batteries", count: towerCount + siegeCount, detail: `${towerCount} tower${towerCount === 1 ? "" : "s"} · ${siegeCount} siege`, score: Math.round((towerScore + siegeScore) * 10) / 10 },
+      { id: "soldiers", label: "Trained soldiers", count: soldierCount, detail: `${soldierCount} active${heroCount ? ` + ${heroCount} hero${heroCount === 1 ? "" : "es"}` : ""}`, score: Math.round((soldierScore + heroScore) * 10) / 10 },
+      { id: "townhall", label: "Town Hall", count: townhallCount, detail: townhallCount ? `${townhallCount} standing (L${townhallLevel})` : "Not yet built", score: Math.round(townhallScore * 10) / 10 },
+      { id: "keep", label: "Keep", count: keepCount, detail: keepCount ? `${keepCount} standing (L${keepLevel})` : "Not yet built (ready for Astra)", score: Math.round(keepScore * 10) / 10 },
+      { id: "magetower", label: "Mage Tower", count: magetowerCount, detail: magetowerCount ? `${magetowerCount} standing (L${magetowerLevel})` : "Not yet built", score: Math.round(magetowerScore * 10) / 10 },
+    ],
+    wealth: {
+      treasuryValue: Math.round(treasuryValue),
+      bulkValue: Math.round(bulkValue),
+      pull: wealthPull,
+      cap: PROPOSED_WEIGHTS.wealthPullCap,
+    },
+    proposed: {
+      minRaiders: proposedMinRaiders,
+      ceiling: proposedCeiling,
+      cadenceMin: proposedCadenceMin,
+      chiefLikely,
+    },
+    live: {
+      nextRaidNum,
+      size: liveSize,
+      wallDeterrencePct: Math.round(liveStrong * 100),
+      cadenceRange: liveCadenceRange,
+      nextRaidInSec,
+      peace: Boolean(R && R.peace),
+    },
+  };
+}
+
+export function isDevMode(loc = typeof location !== "undefined" ? location : null, storage = null) {
+  try {
+    if (loc && loc.search) {
+      const q = new URLSearchParams(loc.search);
+      if (q.has("dev") || q.has("debug") || q.has("keep")) return true;
+    }
+    const st = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (st && st.getItem && st.getItem("fort-dev") === "1") return true;
+  } catch (_) { /* ignore */ }
+  return false;
+}
+
+/**
+ * Render the hidden developer defense-rating inspect view inside #sheet.
+ */
+export function renderDefenseRatingSheet(el, data, { onRefresh, onClose } = {}) {
+  const hero = el("div", { class: "dr-hero" },
+    el("div", { class: "dr-badge" }, data.proposalNotice),
+    el("div", { class: "dr-kpis" },
+      el("div", { class: "dr-kpi" }, el("small", {}, "Defense rating"), el("b", {}, String(data.defenseScore))),
+      el("div", { class: "dr-kpi" }, el("small", {}, "Wealth pull"), el("b", {}, `+${data.wealthPull}`)),
+      el("div", { class: "dr-kpi dr-kpi-hi" }, el("small", {}, "Combined"), el("b", {}, String(data.combinedRating)), el("em", {}, data.tierBand))
+    )
+  );
+
+  const compRows = data.components.map((c) => el("div", { class: "row dr-row", "data-comp": c.id },
+    el("span", {},
+      el("b", {}, c.label),
+      el("small", {}, c.detail)
+    ),
+    el("span", { class: "n dr-score" }, c.score > 0 ? `+${c.score}` : "0")
+  ));
+
+  const wealthBox = el("div", { class: "row dr-row", "data-comp": "wealth" },
+    el("span", {},
+      el("b", {}, "Stored wealth (secondary pull)"),
+      el("small", {}, `Treasury ~${data.wealth.treasuryValue.toLocaleString("en-US")} · Bulk ~${data.wealth.bulkValue.toLocaleString("en-US")} (cap +${data.wealth.cap})`)
+    ),
+    el("span", { class: "n dr-score" }, `+${data.wealth.pull}`)
+  );
+
+  const raidBox = el("div", { class: "dr-compare" },
+    el("div", { class: "dr-col" },
+      el("small", {}, "PROPOSED MODEL"),
+      el("b", {}, `${data.proposed.minRaiders}–${data.proposed.ceiling} raiders`),
+      el("span", {}, `Cadence ~${data.proposed.cadenceMin} min`),
+      el("span", {}, data.proposed.chiefLikely ? "Chief raids unlocked" : "No chief yet")
+    ),
+    el("div", { class: "dr-col dr-col-live" },
+      el("small", {}, "LIVE REALM.JS (UNCHANGED)"),
+      el("b", {}, `${data.live.size} raiders (raid #${data.live.nextRaidNum})`),
+      el("span", {}, `Cadence ${data.live.cadenceRange}`),
+      el("span", {}, `Wall deterrence -${data.live.wallDeterrencePct}%${data.live.peace ? " · Peace on" : ""}`)
+    )
+  );
+
+  const acts = el("div", { class: "acts" },
+    onRefresh ? el("button", { type: "button", class: "act", onclick: onRefresh }, "Refresh reading") : null,
+    onClose ? el("button", { type: "button", class: "act go", onclick: onClose }, "Close") : null
+  );
+
+  return [
+    hero,
+    el("h3", {}, "Standing defenses"),
+    ...compRows,
+    el("h3", {}, "Secondary pull"),
+    wealthBox,
+    el("h3", {}, "Implied raid ceiling & cadence"),
+    raidBox,
+    acts,
+  ];
+}
