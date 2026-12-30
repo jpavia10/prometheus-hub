@@ -8,7 +8,7 @@ import { TYPES, footFor } from "../../pillars/mythos/fort/js/pieces.js";
 import { SIZED } from "../../pillars/mythos/fort/js/plan.js";
 import { insideOf, HEAD } from "../../pillars/mythos/fort/js/inside.js";
 import { OBJ_FRAG, LIGHT } from "../../pillars/mythos/fort/js/glsl.js";
-import { indoors, survey, hear, Floor, Cover, strips, rest, along, spot, sideOf, inShader, OUT } from "../../pillars/mythos/fort/js/indoors.js";
+import { indoors, survey, hear, Floor, Cover, strips, rest, along, spot, sideOf, inShader, OUT, Ground, CELL } from "../../pillars/mythos/fort/js/indoors.js";
 
 const keyOf = (t, l) => (SIZED.has(t) ? `home_${SIZED.get(t)}_0_0.0_${t}:${l}` : (footFor(t, 0) ? "big_" : "") + t + ":" + l);
 /* every floor of every building at three levels; what inside.js itself can't draw is that file's own matter (mythos-fort-look-inside) */
@@ -61,6 +61,29 @@ test("inside.js still draws a floor the way this file listens to it", () => {
   for (const r of q.rooms) { assert.ok(r.wall && r.wall.c, "a wall and its color"); assert.ok(r.x1 - r.x0 > .3 && r.z1 - r.z0 > .3); }
   assert.ok(q.rooms.some((r) => r.doors.some((d) => !d.way && d.w > .1 && d.w < .4)), "a door in it"); assert.ok(q.mesh.pieces.length > 5, "furniture");
   /* the low walls themselves are gone */ const p = q.mesh.p; for (let i = 0; i < p.length; i += 3) assert.ok(Math.abs(p[i + 1] - (q.y + HEAD)) > 1e-9, "no low wall is left");
+});
+
+const GROUND = ALL.filter((a) => !a.f).map((a) => { const f = footFor(a.t, 0); return { ...a, G: new Ground(a.q, a.key, model, f ? [f[2], f[3]] : [1, 1]) }; });
+const inRoom = (G, r, q) => { const [x, z] = G.mid(q); return G.indoors(x, z) && x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1; };
+
+test("he can walk in from the edge of the ground through a door, into every room, in every building", () => {
+  for (const { key, q, G } of GROUND) {
+    let edge = 0, floor = 0; for (let i = 0; i < G.n; i++) if (G.seen[i]) { if (G.edge(i)) edge++; if (G.kind[i] === 2) floor++; } assert.ok(edge > 0, `${key}: the way in begins at the street`); assert.ok(floor > 8, `${key}: ${floor} squares of floor`);
+    for (const r of q.rooms) { let free = 0, got = 0; for (let i = 0; i < G.n; i++) if (inRoom(G, r, i) && G.fits(i)) { free++; if (G.seen[i]) got++; } assert.ok(got > 0 || free < 4, `${key}: a room of ${free} squares that he can't get into`); }
+  }
+});
+
+test("a wall and a table stop him, and he never gets stuck: from wherever he is he finds the way back out", () => {
+  let s = 11; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (const { key, G } of GROUND) {
+    const start = G.outs.find((o) => G.seen[o.q]); assert.ok(start, key); let [x, z] = G.mid(start.q), a = rnd() * 6.28;
+    /* he wanders about like somebody who isn't looking */ for (let i = 0; i < 900; i++) { if (rnd() < .06) a = rnd() * 6.28; const p = G.go(x, z, Math.cos(a) * .05, Math.sin(a) * .05); if (G.at(...p) < 0) continue; [x, z] = p; const q = G.at(x, z); assert.ok(G.seen[q], `${key}: he stands where nobody may`); assert.notEqual(G.kind[q], 1, `${key}: in a wall`); }
+    /* and everything he can reach is one piece with the door */ const back = G.flood([G.at(x, z)]); assert.ok(back[start.q], `${key}: no way back from ${x.toFixed(2)}, ${z.toFixed(2)}`);
+  }
+});
+
+test("the floor under him goes up to the door without a jump", () => {
+  for (const { key, q, G } of GROUND) for (const o of G.outs) { let was = null; for (let u = o.end; u > -.10; u -= CELL * .5) { const h = G.height(o.d.x + o.d.nx * u, o.d.z + o.d.nz * u); if (was !== null) assert.ok(Math.abs(h - was) < .10, `${key}: ${was.toFixed(3)} to ${h.toFixed(3)} at ${u.toFixed(2)}`); was = h; } assert.ok(Math.abs(was - q.y) < .002, `${key}: ${was} and the floor is ${q.y}`); }
 });
 
 test("the light under a roof finds its places in the game's shader", () => {

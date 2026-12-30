@@ -210,7 +210,7 @@ export class Floor {
   constructor(I, S, f = 0) {
     const q = hear(I, f); this.f = f; this.y = q.y; /* a low hut has nothing over it but its roof: there he may stand up straight */ this.H = Math.max(I.storey - .016, f + 1 < I.floors ? 0 : .30); this.S = S; this.uses = q.uses; this.mesh = q.mesh; this.doors = []; this.ways = []; this.windows = [];
     /* the rooms over it: where there is none there is the roof */ const over = f + 1 < I.floors ? hear(I, f + 1).rooms : [], under = (r) => { const x = (r.x0 + r.x1) / 2, z = (r.z0 + r.z1) / 2; return over.some((o) => x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1); };
-    this.rooms = join(q.rooms, S, new Cover(q.mesh, q.y), !f); this.left = clearWays(q.mesh, this.rooms, q.y); this.mesh.deep = 1; /* from here on it draws like any other */
+    this.rooms = join(q.rooms, S, new Cover(q.mesh, q.y), !f); this.left = clearWays(q.mesh, this.rooms, q.y); this.cover = new Cover(q.mesh, q.y); this.mesh.deep = 1; /* from here on it draws like any other */
     const done = []; this.rooms.forEach((r) => { r.flat = under(r) || !!I.say; r.at = done.length; this.depth(r); if (r.round) this.tower(r); else this.room(r); this.ceiling(r, done.filter((o) => !o.round)); done.push(r); });
   }
   /* The walls of the model aren't always where the rooms end (a cottage's stand a hand further in). A wall fills what lies between the
@@ -285,6 +285,94 @@ export class Floor {
 /* The ground floor, or floor f, of the building drawn as key; null when there are no rooms in it (a dock, a stall, open ground) */
 export function indoors(key, type, model, seed = 1, f = 0) {
   const I = insideOf(key, type, model, seed); if (!I || f >= I.floors) return null; const q = new Floor(I, survey(key, model), f); return q.rooms.length ? q : null;
+}
+
+/* ---------- where he can put his feet ---------- */
+/* a square of the net; what is lower than this he steps over; what is higher than this is over his head; how near he comes to a thing */
+export const CELL = .03, SHIN = .055, CHIN = .23;
+const WALL = 1, FLOOR = 2, YARD = 3;
+/* A net over a building and its yard. On every square it is written whether he may stand there and how high. Nobody has written down
+   where the tables are: what is drawn is laid on the net, so he walks round a table that somebody moves tomorrow.
+   He can't get stuck. Only squares count that hang together with the edge of the ground, and each of them leads back the way he came.
+   Where a door, a room or the street could not be reached for something in the way, the shortest way there is cleared: he brushes past it */
+export class Ground {
+  /* Q: a ground floor; key, model: the building, for what stands in its yard; foot: how wide and deep its ground is, in its own measure */
+  constructor(Q, key, model, foot = [1, 1]) {
+    const R = Q.rooms; this.Q = Q; this.x0 = Math.min(-foot[0] / 2, ...R.map((r) => r.x0)) - CELL; this.z0 = Math.min(-foot[1] / 2, ...R.map((r) => r.z0)) - CELL; this.w = Math.ceil((Math.max(foot[0] / 2, ...R.map((r) => r.x1)) + CELL - this.x0) / CELL); this.d = Math.ceil((Math.max(foot[1] / 2, ...R.map((r) => r.z1)) + CELL - this.z0) / CELL);
+    const n = this.n = this.w * this.d; this.kind = new Uint8Array(n).fill(YARD); this.shut = new Uint8Array(n); this.high = new Float32Array(n); this.foot = foot; this.cleared = 0;
+    this.house(); this.yard(key, model); this.lanes(); this.reach();
+  }
+  at(x, z) { const i = Math.floor((x - this.x0) / CELL), j = Math.floor((z - this.z0) / CELL); return i < 0 || j < 0 || i >= this.w || j >= this.d ? -1 : j * this.w + i; }
+  mid(q) { return [this.x0 + (q % this.w + .5) * CELL, this.z0 + (Math.floor(q / this.w) + .5) * CELL]; }
+  /* every square of a wall's stretch: from u0 to u1 along it, from o0 to o1 inward from its outer face */
+  stretch(r, s, u0, u1, o0, o1, fn) { for (let o = o0; o <= o1; o += CELL * .45) for (let u = u0; u <= u1; u += CELL * .45) { const q = this.at(...spot(r, s, u, o)); if (q >= 0) fn(q, o); } }
+  house() {
+    const { Q, kind, high, shut } = this, y = Q.y;
+    for (let q = 0; q < this.n; q++) {
+      const [x, z] = this.mid(q); for (const r of Q.rooms) {
+        if (x < r.x0 || x > r.x1 || z < r.z0 || z > r.z1) continue; const t = r.to || r.t; let in_;
+        if (r.round) { const d = hyp(x - (r.x0 + r.x1) / 2, z - (r.z0 + r.z1) / 2); if (d > r.round) continue; in_ = d < r.round - THICK; } else in_ = x > r.x0 + t[3] && x < r.x1 - t[1] && z > r.z0 + t[2] && z < r.z1 - t[0];
+        if (in_) { kind[q] = FLOOR; high[q] = y; break; } kind[q] = WALL;
+      }
+    }
+    /* the openings between rooms, as deep as the walls on both sides */
+    for (const r of Q.rooms) if (!r.round) for (let s = 0; s < 4; s++) for (const [a, b, c, , what] of Q.holes(r, s)) if (c < .01 && what !== "door") this.stretch(r, s, a + .006, b - .006, -.12, r.to[s] + .01, (q) => { const [x, z] = this.mid(q); if (kind[q] === WALL || Q.rooms.some((o) => o !== r && x > o.x0 - .12 && x < o.x1 + .12 && z > o.z0 - .12 && z < o.z1 + .12)) { kind[q] = FLOOR; high[q] = y; } });
+    for (let q = 0; q < this.n; q++) if (kind[q] === FLOOR) { const [x, z] = this.mid(q); if (Q.cover.at(x, z)) shut[q] = 1; }
+  }
+  /* what stands in the yard between his shins and his chin. The house itself is there too, and a yard is no place to walk under its eaves' posts */
+  yard(key, model) {
+    const B = new Mesh(1), top = this.top = new Float32Array(this.n), most = this.Q.y + .02; try { model(B, key); } catch (_) { return; } const p = B.p, I = B.idx, { shut, kind } = this;
+    for (let t = 0; t < I.length; t += 3) {
+      const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3, lo = Math.min(p[a + 1], p[b + 1], p[c + 1]), hi = Math.max(p[a + 1], p[b + 1], p[c + 1]); if (hi < SHIN || lo > Math.max(CHIN, most)) continue;
+      /* what lies flat and no higher than the floor within may be a step or a terrace before the door */ const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = p[c + 2] - p[a + 2], ny = uz * vx - ux * vz, flat = ny > .8 * hyp(uy * vz - uz * vy, ny, ux * vy - uy * vx);
+      const m = Math.max(hyp(p[b] - p[a], p[b + 1] - p[a + 1], p[b + 2] - p[a + 2]), hyp(p[c] - p[a], p[c + 1] - p[a + 1], p[c + 2] - p[a + 2]), hyp(p[c] - p[b], p[c + 1] - p[b + 1], p[c + 2] - p[b + 2])), n = Math.min(240, Math.max(1, Math.ceil(m / (CELL * .8))));
+      for (let i = 0; i <= n; i++) for (let j = 0; j <= n - i; j++) { const u = i / n, v = j / n, h = p[a + 1] + (p[b + 1] - p[a + 1]) * u + (p[c + 1] - p[a + 1]) * v; if (h < SHIN || h > CHIN && !flat) continue; const q = this.at(p[a] + ux * u + vx * v, p[a + 2] + uz * u + vz * v); if (q < 0 || kind[q] !== YARD) continue; if (h <= CHIN) shut[q] = 1; if (flat && h <= most && h > top[q]) top[q] = h; }
+    }
+  }
+  /* from every outer door down to the ground: as wide as the door, level over the sill, then sloping as the steps there do, until a whole man stands free */
+  lanes() {
+    const { Q, kind, shut, high } = this, y = Q.y; this.outs = [];
+    Q.doors.forEach((d, i) => {
+      const w = d.w / 2 - .004, cell = (o, u) => this.at(d.x + d.nx * o - d.nz * u, d.z + d.nz * o + d.nx * u), every = (o0, o1, fn) => { for (let o = o0; o <= o1; o += CELL * .45) for (let u = -w; u <= w; u += CELL * .45) { const q = cell(o, u); if (q >= 0) fn(q, o); } };
+      /* he goes down as the steps there do, never faster than a man can, and never up again: how high he is at each half square */
+      const D = CELL * .5, H = [], far = 1.5; let end = 0; for (let i = 0, h = y; i * D <= far; i++) { const o = .06 + i * D; let t = 0; for (const u of [-w * .5, 0, w * .5]) { const q = cell(o, u); if (q >= 0) t = Math.max(t, this.top[q]); } h = Math.min(h, Math.max(t > SHIN ? t : 0, h - D * 1.1)); H.push(h); if (h > .004) continue; let ok = true; every(o - D, o + CELL * 2.5, (q) => { if (shut[q] || kind[q] !== YARD) ok = false; }); if (ok || cell(o, 0) < 0) { end = o; break; } } if (!end) end = .06 + (H.length - 1) * D;
+      every(-.12, end + CELL * 2, (q, o) => { if (kind[q] === FLOOR && o < 0 && !shut[q]) return; if (kind[q] === FLOOR && o < -.05) { shut[q] = 0; return; } if (kind[q] === FLOOR && o > .06) return; kind[q] = o < .06 ? FLOOR : YARD; shut[q] = 0; high[q] = o < .06 ? y : H[Math.min(H.length - 1, Math.max(0, Math.round((o - .06) / D)))]; });
+      /* where he stands when he is out: as far down the lane as there is room for him */ let q = cell(0, 0); for (let o = .06; o <= end + CELL * 1.5; o += CELL * .5) { const e = cell(o, 0); if (e >= 0 && this.fits(e)) q = e; } this.outs[i] = { d, end, q };
+    });
+  }
+  /* he is as wide as three squares */
+  round_(q) { const i = q % this.w, o = []; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const j = q + b * this.w + a; if (i + a >= 0 && i + a < this.w && j >= 0 && j < this.n) o.push(j); } return o; }
+  fits(q) { const i = q % this.w, { shut, kind, w, n } = this; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const j = q + b * w + a; if (i + a < 0 || i + a >= w || j < 0 || j >= n) continue; if (shut[j] || kind[j] === WALL) return false; } return true; }
+  next(q) { const i = q % this.w; return [i ? q - 1 : -1, i < this.w - 1 ? q + 1 : -1, q >= this.w ? q - this.w : -1, q < this.n - this.w ? q + this.w : -1]; }
+  /* over the edge of the ground the map decides (stroll.js) */
+  edge(q) { const [x, z] = this.mid(q); return this.kind[q] === YARD && (Math.abs(x) > this.foot[0] / 2 - CELL * 1.6 || Math.abs(z) > this.foot[1] / 2 - CELL * 1.6); }
+  flood(from) { const seen = new Uint8Array(this.n), Q = []; for (const q of from) if (q >= 0 && !seen[q] && this.fits(q)) { seen[q] = 1; Q.push(q); } while (Q.length) { const q = Q.pop(); for (const e of this.next(q)) if (e >= 0 && !seen[e] && this.fits(e)) { seen[e] = 1; Q.push(e); } } return seen; }
+  /* the cheapest way from what is reached to a square that will do: a clear square costs one, one with something on it sixteen, a wall can't be passed. What stands on it no longer counts */
+  clear(from, will) {
+    const cost = new Float32Array(this.n).fill(1e9), back = new Int32Array(this.n).fill(-1), B = [[]]; for (let q = 0; q < this.n; q++) if (from[q]) { cost[q] = 0; B[0].push(q); }
+    const price = (q) => { let n = 0; for (const j of this.round_(q)) { if (this.kind[j] === WALL) return -1; if (this.shut[j]) n++; } return n ? 4 + n * 2 : 1; };
+    for (let c = 0; c < B.length; c++) for (const q of B[c] || []) { if (cost[q] < c) continue; if (c && will(q)) { let e = q, n = 0; while (e >= 0 && !from[e]) { for (const j of this.round_(e)) if (this.shut[j]) { this.shut[j] = 0; n++; } e = back[e]; } this.cleared += n; return true; } for (const e of this.next(q)) { if (e < 0) continue; const p = price(e); if (p < 0) continue; const k = c + p; if (k < cost[e]) { cost[e] = k; back[e] = q; (B[k] ||= []).push(e); } } }
+    return false;
+  }
+  reach() {
+    const { Q } = this; let seen = this.flood(this.outs.map((o) => o.q)); const some = (fn) => { for (let q = 0; q < this.n; q++) if (seen[q] && fn(q)) return true; return false; };
+    /* a door whose lane is no wider than he is */ for (const o of this.outs) { const q = this.at(o.d.x - o.d.nx * .12, o.d.z - o.d.nz * .12); if (q >= 0 && !seen[q]) { const from = new Uint8Array(this.n); from[o.q] = 1; this.clear(from, (e) => e === q); } } seen = this.flood(this.outs.map((o) => o.q));
+    if (!some((q) => this.edge(q))) { this.clear(seen, (q) => this.edge(q)); seen = this.flood(this.outs.map((o) => o.q)); }
+    for (const r of Q.rooms) { const inr = (q) => { const [x, z] = this.mid(q); return this.kind[q] === FLOOR && x > r.x0 + THICK && x < r.x1 - THICK && z > r.z0 + THICK && z < r.z1 - THICK; }; let free = 0, got = 0, best = -1; for (let q = 0; q < this.n; q++) if (inr(q) && this.fits(q)) { free++; if (seen[q]) got++; else if (best < 0) best = q; } if (free && got < free * .5) { this.clear(seen, (q) => inr(q) && !seen[q] && this.fits(q) && this.many(q, seen) > free * .3); seen = this.flood(this.outs.map((o) => o.q)); } }
+    this.seen = seen;
+  }
+  /* how much floor hangs together with q */
+  many(q, seen) { if (this.lump && this.lump.has(q)) return this.lump.get(q); const S = this.flood([q]); let n = 0; const L = []; for (let e = 0; e < this.n; e++) if (S[e] && !seen[e]) { n++; L.push(e); } this.lump ??= new Map(); for (const e of L) this.lump.set(e, n); return n; }
+  /* may he stand there? Off the net it isn't for this building to say: null */
+  may(x, z) { const q = this.at(x, z); return q < 0 ? null : !!this.seen[q]; }
+  /* from x, z by dx, dz: straight on, or along what is in the way. Gives where he comes to, which is always a place he may stand; null when he is off the net. A square from which nothing is seen (he was there when the house went up) lets him out to the nearest that is */
+  go(x, z, dx, dz) {
+    const n = Math.max(1, Math.ceil(hyp(dx, dz) / (CELL * .5))), ok = (a, b) => this.may(a, b) !== false; if (this.may(x, z) === false) return this.near(x, z);
+    for (let i = 0; i < n; i++) { const a = dx / n, b = dz / n; if (ok(x + a, z + b)) { x += a; z += b; } else if (ok(x + a, z)) x += a; else if (ok(x, z + b)) z += b; else break; } return [x, z];
+  }
+  near(x, z) { let best = null, bd = 1e9; for (let q = 0; q < this.n; q++) if (this.seen[q]) { const m = this.mid(q), d = hyp(m[0] - x, m[1] - z); if (d < bd) { bd = d; best = m; } } return best; }
+  height(x, z) { const q = this.at(x, z); return q < 0 ? 0 : this.high[q]; }
+  indoors(x, z) { const q = this.at(x, z); return q >= 0 && this.kind[q] === FLOOR; }
 }
 
 /* ---------- the light in it ---------- */
