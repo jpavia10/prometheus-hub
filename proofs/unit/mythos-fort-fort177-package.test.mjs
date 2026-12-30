@@ -357,8 +357,10 @@ test("Wiring: Barracks & Keep open Army & defense; Bank/Market/Town Hall & Gold 
 test("Stamp, SW precache, and untouched simulation constants", () => {
   const stamp = fs.readFileSync(path.join(REPO, "DEPLOY_STAMP.txt"), "utf8").trim();
   const sw = fs.readFileSync(path.join(REPO, "sw.js"), "utf8");
-  assert.ok(stamp.includes("fort177-places9-highwater3-arguscatalog1-argustitan1"), "DEPLOY_STAMP.txt must include fort177 stamp");
-  assert.ok(sw.includes("fort177-places9-highwater3-arguscatalog1-argustitan1"), "sw.js CACHE must include fort177 stamp");
+  /* fort177 or a later release, and the same one in both files (as in the fort175 test) */
+  const at = (text) => Number((/fort(\d+)-places9-highwater3-arguscatalog1-argustitan1/.exec(text) || [])[1]);
+  assert.ok(at(stamp) >= 177, "DEPLOY_STAMP.txt must carry the stamp of fort177 or later");
+  assert.equal(at(sw), at(stamp), "sw.js CACHE must carry the same stamp");
   assert.ok(sw.includes("./pillars/mythos/fort/js/army-view.js"), "sw.js must precache army-view.js");
   assert.ok(sw.includes("./pillars/mythos/fort/js/treasury-view.js"), "sw.js must precache treasury-view.js");
   /* Verify key simulation constants untouched */
