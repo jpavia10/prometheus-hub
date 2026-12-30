@@ -1,7 +1,7 @@
 /* The parts of his two pages that say why (homework FD-23): under each store where it came from and where it went, how many beds there are for how many people, and the page of everything that is being built. The words come from
    account.js and foreman.js; this only lays them out, and keeps the building works true while the page is open. */
 import { fullSay, holds } from "./account.js"; import { gardenTiles, HOME_GOODS, HOME_ICONS, HOME_LABELS } from "./homestores.js"; import { crew, crewCount, crewSay, carriers, stateOf, beds, bedsLine, bedsSay, many, say, Cap } from "./foreman.js";
-import { SHEET } from "./goodsheet.js"; import { WOOD, CALL } from "./goods.js"; import { allocateStorage } from "./inventory.js";
+import { SHEET } from "./goodsheet.js"; import { WOOD, CALL } from "./goods.js"; import { allocateStorage } from "./inventory.js"; import { TYPES } from "./pieces.js"; import { DAY } from "./hours.js"; import { seasonAt, untilWinter } from "./winter.js"; import { HOLD, inTime } from "./journeys.js";
 const big = (n) => Math.abs(Math.round(n)).toLocaleString("en-US");
 const cap1 = (s) => (s ? s[0].toUpperCase() + s.slice(1) : "");
 /* one store: what a minute brings, beside its name */ export const storeRate = (R, r) => { const v = (R.rate && R.rate[r]) || 0; return Math.abs(v) < .05 ? "Nothing coming in" : `About ${v > 0 ? "+" : "−"}${Math.abs(v) < 10 ? Math.abs(v).toFixed(1) : big(v)} a minute`; };
@@ -301,8 +301,166 @@ function buildLocations(R, r) {
   return locs;
 }
 
+
+const DAY_MIN = DAY / 60; /* 25 real minutes per game day */
+
+/* Fort168 D2 — Cap waste & both-ends capacity readout for top-bar resource dropdowns.
+   Surfaces storage at capacity AND producers halted at internal capacity, with waste/halted
+   rate per minute and a plain-words suggestion grounded in Joseph's both-ends framing. */
+export function capWasteFor(R, r, n = Math.floor(R?.res?.[r] || 0), c = Math.floor(R?.cap?.[r] || 0), rateValue = (R?.rate && R.rate[r]) || 0) {
+  const storageFull = c > 0 && n >= c * 0.995;
+  const fullProducers = [];
+  if (R && R.yards && typeof R.yards.values === "function") {
+    for (const y of R.yards.values()) {
+      if (!y) continue;
+      const isFull = Boolean(y.full || y.halted || y.internalStore?.full || y.internalStore?.halted);
+      if (!isFull) continue;
+      const makeKeys = Object.keys(y.make || {});
+      const goodKeys = Object.keys(y.goods || {});
+      const relevant = makeKeys.some((g) => matchesResource(r, g)) || goodKeys.some((g) => matchesResource(r, g));
+      if (!relevant) continue;
+      let yRate = 0;
+      for (const g of makeKeys) if (matchesResource(r, g)) yRate += Number(y.make[g]) || 0;
+      const used = Math.floor(Object.values(y.goods || {}).reduce((a, v) => a + (Number(v) || 0), 0));
+      const capacity = Number(y.capacity ?? y.internalStore?.capacity ?? 0);
+      const bType = y.b?.type || "producer";
+      fullProducers.push({
+        id: y.b?.id || y.k || bType,
+        type: bType,
+        label: (TYPES[bType] && TYPES[bType].label) || cap1(bType),
+        used,
+        capacity,
+        rate: Math.round(yRate * 10) / 10,
+      });
+    }
+  }
+  const producersFull = fullProducers.length > 0;
+  if (!storageFull && !producersFull) {
+    return { active: false, storageFull: false, producersFull: false, fullProducers: [], wasteRate: 0, wasteKind: "halted", headline: "", detail: "", suggestion: "" };
+  }
+  const producerBlockedRate = fullProducers.reduce((a, q) => a + (q.rate || 0), 0);
+  const madeRate = Number(R?.made?.[r] || 0) - (r === "food" ? Number(R?.eaten || 0) : 0);
+  const storageBlockedRate = storageFull ? Math.max(0, Number(rateValue) || 0, madeRate) : 0;
+  const wasteRate = Math.round(Math.max(producerBlockedRate, storageBlockedRate) * 10) / 10;
+  const wasteKind = r === "gold" ? "lost" : "halted";
+  const rateText = wasteRate >= 0.5
+    ? `~${wasteRate < 10 ? wasteRate.toFixed(1) : big(wasteRate)}/min ${wasteKind}`
+    : (r === "gold" ? "income lost" : "output halted");
+  const names = [...new Set(fullProducers.map((q) => q.label))].slice(0, 3).join(", ");
+  let expandHint = "";
+  try { expandHint = R && R.w && typeof R.w.town === "function" ? holds(R, r) : ""; } catch (_) { expandHint = ""; }
+  const expand = expandHint || (r === "food" ? "Build or upgrade a granary." : r === "gold" ? "Build or upgrade a bank." : "Build or upgrade a warehouse.");
+  let headline = "", detail = "", suggestion = "";
+  if (storageFull && producersFull) {
+    headline = `At capacity · ${rateText}`;
+    detail = `Town ${r} (${n.toLocaleString("en-US")}/${c.toLocaleString("en-US")}) and ${fullProducers.length} ${fullProducers.length === 1 ? "producer" : "producers"} (${names}) are full.`;
+    suggestion = `Production halts at capacity at both ends — ${expand} Carriers can then clear full producer yards.`;
+  } else if (storageFull) {
+    headline = r === "gold" ? `Treasury full · ${rateText}` : `Storage full · ${rateText}`;
+    detail = r === "gold"
+      ? `Town gold is at cap (${n.toLocaleString("en-US")}/${c.toLocaleString("en-US")}); surplus coin is lost.`
+      : `Town ${r} is at cap (${n.toLocaleString("en-US")}/${c.toLocaleString("en-US")}); producers halt once their yards fill.`;
+    suggestion = r === "gold"
+      ? `Spend gold or expand vault space. ${expand}`
+      : `Production halts at capacity at both ends. ${expand}`;
+  } else {
+    headline = `${fullProducers.length} ${fullProducers.length === 1 ? "producer" : "producers"} at cap · ${rateText}`;
+    detail = `${names} reached internal capacity and paused until pickup.`;
+    suggestion = `Production halts at capacity at both ends — even with store room open, carriers must clear full yards. Add or upgrade a warehouse for more carts.`;
+  }
+  return { active: true, storageFull, producersFull, fullProducers, wasteRate, wasteKind, rateText, headline, detail, suggestion };
+}
+
+/* Fort168 D3 — Winter food forecast: projected days of food at current consumption
+   plus honest round-trip caravan ETA computed from live Ventures/Journeys timing. */
+export function winterFoodForecast(R, { V = null, now = Date.now() } = {}) {
+  if (!R || R.free || !R.any || !(R.folk > 0)) {
+    return { active: false, warn: false, critical: false, showInDropdown: false, isWinter: false, winterSoon: false, projectedDays: Infinity, daysAtGross: Infinity, totalFood: 0, grossBurnPerMin: 0, netBurnPerMin: 0, caravan: null, headline: "", detail: "", caravanLine: "" };
+  }
+  const ventures = V || R.ventures || null;
+  const townFood = Math.max(0, Number(R.res?.food) || 0);
+  const homeFood = R.homes && typeof R.homes.totals === "function" ? Math.max(0, Number(R.homes.totals()?.have?.food) || 0) : 0;
+  const totalFood = Math.floor(townFood + homeFood);
+  const cellarMins = R.cellars && typeof R.cellars.lasts === "function" ? Math.max(0, Number(R.cellars.lasts()) || 0) : 0;
+  const grossBurnPerMin = Math.max(0, Number(R.eaten) || 0);
+  const netRatePerMin = R.rate && Number.isFinite(R.rate.food) ? R.rate.food : -grossBurnPerMin;
+  const netBurnPerMin = netRatePerMin < -0.05 ? -netRatePerMin : 0;
+  const isWinter = (Number(R.chill) || 0) >= 0.9 || Boolean(R.hearths?.turns && seasonAt(now) === "winter");
+  const untilWinterMin = R.hearths?.turns ? untilWinter(now) : (isWinter ? 0 : Infinity);
+  const winterSoon = !isWinter && Number.isFinite(untilWinterMin) && untilWinterMin > 0 && untilWinterMin <= 24 * 60;
+
+  const daysAtNet = netBurnPerMin > 0.05 ? (totalFood / netBurnPerMin + cellarMins) / DAY_MIN : Infinity;
+  const daysAtGross = grossBurnPerMin > 0.05 ? (totalFood / grossBurnPerMin + cellarMins) / DAY_MIN : Infinity;
+  const projectedDays = R.hungry ? 0 : (netBurnPerMin > 0.05 ? daysAtNet : (isWinter || winterSoon ? daysAtGross : Infinity));
+  const projectedMin = Number.isFinite(projectedDays) ? projectedDays * DAY_MIN : Infinity;
+
+  let caravan = null;
+  if (ventures && ventures.J && Array.isArray(ventures.J.towns)) {
+    let bestFree = null, bestAny = null;
+    for (const t of ventures.J.towns) {
+      if (!t || typeof ventures.asks !== "function" || !(ventures.asks(t.owner, "food") > 0)) continue;
+      const o = typeof ventures.offer === "function" ? ventures.offer(t.owner, "buy", { food: HOLD }, [], now) : null;
+      if (!o || !Number.isFinite(o.ms) || o.ms <= 0) continue;
+      const busy = Boolean(ventures.runs && ventures.runs[t.owner]);
+      const roundTripMin = Math.max(1, Math.round(o.ms / 6e4));
+      const cand = {
+        town: t.name,
+        owner: t.owner,
+        busy,
+        roundTripMs: o.ms,
+        roundTripMin,
+        roundTripDays: Math.round((roundTripMin / DAY_MIN) * 10) / 10,
+        etaText: inTime(o.ms),
+        arrivesBeforeEmpty: !Number.isFinite(projectedMin) || projectedMin > roundTripMin,
+      };
+      if (!bestAny || cand.roundTripMs < bestAny.roundTripMs) bestAny = cand;
+      if (!busy && (!bestFree || cand.roundTripMs < bestFree.roundTripMs)) bestFree = cand;
+    }
+    caravan = bestFree || bestAny;
+  }
+
+  const critical = Boolean(R.hungry || (Number.isFinite(projectedDays) && projectedDays <= 1.5) || (netBurnPerMin > 0.05 && caravan && !caravan.arrivesBeforeEmpty));
+  const warn = Boolean(critical || (netBurnPerMin > 0.05 && projectedDays <= 4) || ((isWinter || winterSoon) && Number.isFinite(daysAtGross) && daysAtGross <= 4));
+  const showInDropdown = Boolean(warn || ((isWinter || winterSoon) && Number.isFinite(daysAtGross) && daysAtGross <= 8));
+  const daysStr = R.hungry ? "0 days" : Number.isFinite(projectedDays) ? `${projectedDays < 10 ? projectedDays.toFixed(1) : Math.round(projectedDays)} ${Math.abs(projectedDays - 1) < 0.05 ? "day" : "days"}` : "surplus";
+  const burnPerDay = Math.round((netBurnPerMin > 0.05 ? netBurnPerMin : grossBurnPerMin) * DAY_MIN);
+
+  const headline = R.hungry
+    ? "Food empty — townsfolk are hungry"
+    : isWinter
+      ? `Winter food · ~${daysStr} left`
+      : winterSoon
+        ? `Winter approaching · ~${daysStr} reserve`
+        : `Food runway · ~${daysStr} left`;
+  const detail = R.hungry
+    ? `Townsfolk eat ~${Math.round(grossBurnPerMin * DAY_MIN).toLocaleString("en-US")}/day; work runs at half speed.`
+    : `${totalFood.toLocaleString("en-US")} food on hand${homeFood ? ` (${homeFood.toLocaleString("en-US")} in homes)` : ""} · ~${burnPerDay.toLocaleString("en-US")}/day ${netBurnPerMin > 0.05 ? "net drain" : "eaten"}.`;
+  const caravanLine = caravan
+    ? `${caravan.busy ? "Caravan already out with" : "Fastest food caravan:"} ${caravan.town} (~${caravan.roundTripMin} min / ${caravan.roundTripDays}d round trip)${caravan.arrivesBeforeEmpty ? " — arrives in time if sent now." : " — slower than your runway!"}`
+    : "No neighbor town sells food yet — sow fields, add pastures, or build a granary.";
+
+  return {
+    active: showInDropdown,
+    warn,
+    critical,
+    showInDropdown,
+    isWinter,
+    winterSoon,
+    projectedDays: Number.isFinite(projectedDays) ? Math.round(projectedDays * 10) / 10 : Infinity,
+    daysAtGross: Number.isFinite(daysAtGross) ? Math.round(daysAtGross * 10) / 10 : Infinity,
+    daysStr,
+    totalFood,
+    grossBurnPerMin: Math.round(grossBurnPerMin * 10) / 10,
+    netBurnPerMin: Math.round(netBurnPerMin * 10) / 10,
+    caravan,
+    headline,
+    detail,
+    caravanLine,
+  };
+}
+
 /* full single-resource breakdown for hover tooltip and phone tap popover: cap, kinds, rate/min, last-5m, structured sub-items with icons, and physical locations */
-export function storeBreakdown(R, r) {
+export function storeBreakdown(R, r, opts = {}) {
   const res = R.res || {}, cap = R.cap || {}, n = Math.floor(res[r] || 0), c = Math.floor(cap[r] || 0);
   const title = cap1(r);
   const rateValue = (R.rate && R.rate[r]) || 0;
@@ -375,9 +533,25 @@ export function storeBreakdown(R, r) {
       inHomes = `In ${t.count} ${t.count === 1 ? "home" : "homes"}: ${Math.floor(t.have[k] || 0).toLocaleString("en-US")}/${Math.floor(t.cap[k] || 0).toLocaleString("en-US")} ${lbl}`;
     }
   }
-  const lines = [summary, ...(kinds ? [kinds] : []), ...(inHomes ? [inHomes] : []), rate, recent];
-  const sig = JSON.stringify({ r, n, c, status, rate, recent, items: items.map((i) => [i.key, i.amount, i.cap]), locs: locations.map((l) => [l.key, l.amount, l.cap, l.detail]) });
-  return { resource: r, title, amount: n, cap: c, pct, status, summary, kinds, rate, rateValue, rateClass, recent, recentMinutes: m, recentItems, items, locations, lines, text: lines.join("\n"), sig };
+  const capWaste = capWasteFor(R, r, n, c, rateValue);
+  const winterFood = r === "food" ? winterFoodForecast(R, opts) : null;
+  const lines = [
+    summary,
+    ...(capWaste.active ? [`${capWaste.headline} — ${capWaste.suggestion}`] : []),
+    ...(winterFood && winterFood.showInDropdown ? [`${winterFood.headline}. ${winterFood.caravanLine}`] : []),
+    ...(kinds ? [kinds] : []),
+    ...(inHomes ? [inHomes] : []),
+    rate,
+    recent,
+  ];
+  const sig = JSON.stringify({
+    r, n, c, status, rate, recent,
+    cw: capWaste.active ? [capWaste.headline, capWaste.detail] : null,
+    wf: winterFood && winterFood.showInDropdown ? [winterFood.headline, winterFood.caravanLine] : null,
+    items: items.map((i) => [i.key, i.amount, i.cap]),
+    locs: locations.map((l) => [l.key, l.amount, l.cap, l.detail]),
+  });
+  return { resource: r, title, amount: n, cap: c, pct, status, summary, kinds, rate, rateValue, rateClass, recent, recentMinutes: m, recentItems, items, locations, capWaste, winterFood, lines, text: lines.join("\n"), sig };
 }
 
 /* Crafted phone-first store breakdown DOM builder used by #store-pop in army.js */
@@ -428,7 +602,25 @@ export function renderStorePop(el, faces, info) {
     )
   ) : null;
 
-  return [capBlock, itemsGrid, locBlock, recentBlock].filter(Boolean);
+  const wasteBlock = info.capWaste && info.capWaste.active ? el("div", { class: `sp-alert sp-waste${info.capWaste.storageFull && info.capWaste.producersFull ? " sp-alert-bad" : ""}`, role: "status", "data-alert": "cap-waste" },
+    el("div", { class: "sp-alert-head" },
+      el("b", {}, info.capWaste.headline),
+      el("span", { class: "sp-alert-tag" }, info.capWaste.wasteKind === "lost" ? "Lost" : "Halted")
+    ),
+    el("p", { class: "sp-alert-body" }, info.capWaste.detail),
+    el("p", { class: "sp-alert-tip" }, info.capWaste.suggestion)
+  ) : null;
+
+  const winterBlock = info.winterFood && info.winterFood.showInDropdown ? el("div", { class: `sp-alert sp-winter${info.winterFood.critical ? " sp-alert-bad" : ""}`, role: "status", "data-alert": "winter-food" },
+    el("div", { class: "sp-alert-head" },
+      el("b", {}, info.winterFood.headline),
+      el("span", { class: "sp-alert-tag" }, info.winterFood.critical ? "Act now" : "Forecast")
+    ),
+    el("p", { class: "sp-alert-body" }, info.winterFood.detail),
+    el("p", { class: "sp-alert-tip" }, info.winterFood.caravanLine)
+  ) : null;
+
+  return [capBlock, wasteBlock, winterBlock, itemsGrid, locBlock, recentBlock].filter(Boolean);
 }
 
 /* and under it, across the page: whether it is full and what then, and the two or three reasons it has risen or fallen lately */
