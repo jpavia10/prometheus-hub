@@ -12,23 +12,37 @@ export const DRIVE = {
   throw: .074, rod: .24, strokes: 10, bed: .29, travel: .86,
 };
 
+// Where the pits are, by grade, and how high the trestles stand over them.
+export const PITS = l => l < 3 ? [[.02, .52]] : [[-.40, .52], [.74, .52]], DECK = .30;
+// Where the logs wait for each saw (their middle), and where its boards go.
+export const deckX = l => l > 4 ? [.97] : PITS(l).map(p => p[0]);
+export const stageX = l => l > 4 ? [-.23] : PITS(l).map(p => p[0]);
+
 // The 15-tooth wheel makes eight revolutions to the pinion's ten.
 // The even idler starts half a tooth ahead. Pins on the short crank turn
 // in the plane of the front guide. The rod between its two pins stays rigid.
 export function cutting(run) {
-  const d = DRIVE, [a,b,c] = d.teeth;
+  const d = DRIVE;
   const progress = run && run.T > 0 ? unit(run.t / run.T) : 0;
   const phase = TAU * d.strokes * progress;
-  const dx = -d.throw * Math.sin(phase), dy = d.throw * Math.cos(phase);
-  const reach = Math.sqrt(d.rod ** 2 - dx ** 2);
   // Pawl only advances the dogs on the return stroke, never under load.
   const turn = progress * d.strokes;
   const feed = (Math.floor(turn) + smooth((turn % 1 - .5) * 2)) / d.strokes;
   return {
+    ...train(phase), carriage: d.crank + (.5 - feed) * d.travel,
+    feed, biting: !!run && Math.sin(phase) > .12,
+  };
+}
+// Where every wheel, the crank, the rod and the sash are when the pinion has
+// turned so far. sawcrew.js lets it run down when the water is shut off.
+export function train(phase) {
+  const d = DRIVE, [a,b,c] = d.teeth;
+  const dx = -d.throw * Math.sin(phase), dy = d.throw * Math.cos(phase);
+  const reach = Math.sqrt(d.rod ** 2 - dx ** 2);
+  return {
     wheel: phase * c / a, idler: -phase * c / b + Math.PI / b, pinion: phase,
     x: d.crank + dx, y: d.axle + dy, head: d.axle + dy - reach,
-    angle: -Math.asin(dx / d.rod), carriage: d.crank + (.5 - feed) * d.travel,
-    feed, phase, biting: !!run && Math.sin(phase) > .12,
+    angle: -Math.asin(dx / d.rod), phase,
   };
 }
 

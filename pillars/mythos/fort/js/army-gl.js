@@ -135,6 +135,26 @@ void main(){ vec3 p=position*1., n=nrm.xyz; int b=int(mtl.x+.5), a=int(iB.x+.5);
       eL=eR=elbow-.241;
     }
     else if(a==26){ aL=vec2(.30+.16*S,.10); aR=vec2(.30-.16*S,.10); eL=1.08+.20*S; eR=1.08-.20*S; hd=.24+.05*sin(t*2.); hy=.10*C; lean=-.05; lL=.10; lR=-.06; }
+    /* ---- timber, 60 to 64 (crewkit.js, grip; woodsmen.js). 60: both hands on one thing, 61: the same on one knee, 63: the same while he goes along with it. t says where that thing is: 1000 times how high over his feet, and how far
+       before him, in tiles. He leans and stoops as far as his arms need, so a saw, a pole or a log is really held, and his back goes with every pull ---- */
+    else if(a==60||a==61||a==63){
+      float n=floor(t+.0005), z=max(t-n,0.)/iB.w, go=0.; if(a==63){ go=mod(n,100.)*.0628318; n=floor(n*.01)*5.; }
+      float y=n*.001/iB.w, bend=0.; drop=a==61?.205:.15*(1.-smoothstep(.05,.42,y))+.012;
+      float hip=.46-drop, r=max(length(vec2(z,y-hip)),.02);
+      lean=clamp(atan(z,y-hip)-acos(clamp((.0812+r*r-.0576)/(.57*r),-1.,1.)),-.12,a==61?1.3:1.15);
+      float Y=y-hip-.285*cos(lean), Z=z-.285*sin(lean), e=acos(clamp((Y*Y+Z*Z-.145*.145-.1237*.1237)/(.29*.1237),-.99,.999));
+      aL=aR=vec2(atan(Z,-Y)-atan(.1237*sin(e),.145+.1237*cos(e))+lean,-.05); eL=eR=e-.2415; hd=-.22*lean; hy=.05*sin(uTime*.7+sd*19.); sway=.004*sin(uTime*1.1+sd*30.);
+      if(a==61){ lL=1.50; kL=1.50; lR=-.05; kR=1.60; }
+      else { bend=acos(clamp(1.-(drop-.012)/.45,0.,1.)); if(a==63){ float q=sin(go), w=cos(go); lL=bend+.40*q; lR=bend-.40*q; kL=2.*bend+.75*max(0.,w)+.08; kR=2.*bend+.75*max(0.,-w)+.08; } else { lL=bend+.24; lR=bend-.24; kL=2.*bend+.12; kR=2.*bend+.08; } }
+    }
+    /* 62: an axe swung from the side into a standing trunk, 64: from over his head into what lies before him. It goes back slowly, comes down at once (.62 of the way through), sticks, and is worked loose */
+    else if(a==62||a==64){
+      float f=fract(t/6.2831853), w=smoothstep(.02,.45,f)*(1.-smoothstep(.50,.62,f)), h=smoothstep(.62,.65,f)*(1.-smoothstep(.74,.86,f))*sin((f-.62)*90.)*.05;
+      if(a==62){ tw=-.20+1.10*w+h; aR=vec2(1.00+.74*w,.06+.30*w); aL=vec2(1.06+.48*w,-.46+.10*w); eR=.30+.42*w; eL=.34+.30*w; lean=.52-.42*w; wp=-1.; lL=.38-.14*w; lR=-.34; kL=.36-.12*w; kR=.10+.12*w; sway=-.022+.040*w; }
+      else { tw=.05-.16*w; aR=vec2(1.05+1.45*w,.05); aL=vec2(1.10+1.24*w,-.40); eR=.25+.65*w; eL=.30+.55*w; lean=.64-.76*w+h; wp=-1.05-.10*w; lL=.36; lR=-.34; kL=.32-.12*w; kR=.12; bob=.012*w; }
+      drop=.026; hd=-.22*(1.-w);
+    }
+    /* ---- end of timber ---- */
     /* on his way into a pose or out of it: from standing, joint by joint */ if(into<1.){ vec2 z=vec2(0.,.08); aL=mix(z,aL,into); aR=mix(z,aR,into); eL=mix(.18,eL,into); eR=mix(.18,eR,into); lL*=into; lR*=into; kL*=into; kR*=into; lean*=into; bob*=into; tw*=into; drop*=into; hd*=into; hy*=into; wp*=into; sway*=into; }
     bool L=b==2||b==4||b==6||b==8||b==11; float sx=L?-1.:1.;
     if(b==10){ vec3 h=vec3(sx*.125,.48,.03); p-=h; p=rx(p,-wp); n=rx(n,-wp); p+=h; } if(b==4||b==5||b==10||b==11){ vec3 e=vec3(sx*.125,.60,0.); float q=L?eL:eR; p-=e; p=rx(p,-q); n=rx(n,-q); p+=e; } if(b==2||b==3||b==4||b==5||b==10||b==11){ vec3 s=vec3(sx*.115,.745,0.); vec2 q=L?aL:aR; p-=s; p=rx(p,-q.x); n=rx(n,-q.x); p=rz(p,sx*q.y); n=rz(n,sx*q.y); p+=s; }

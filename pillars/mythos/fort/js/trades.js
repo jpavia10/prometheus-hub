@@ -1,13 +1,13 @@
 import { FULL, roomForOutput } from "./production.js";
 export { FULL };
-import { timberOrigin,localRig } from "./milldrive.js";
-import { MILL_PARTS,driveMill,millDeck } from "./milliron.js";
+import { MILL_PARTS } from "./milliron.js";
+import { milling } from "./sawcrew.js";
 import { crossSaw,sawChip } from "./bench.js"; import { glide } from "./gait.js";
 import { storeGoods, pendingInflow } from "./inventory.js";
 /* Making one thing out of another (Joseph, 23 Dec 2026: "raw timber plus processed planks", and on 23 Dec at night a whole web of goods). A workshop has a tray for what it needs. Its people fetch that from
    the stores on their shoulders, work it, and lay what they made by the door, from where it is carried in like anything else. Nothing turns into something else out of sight. Every trade is one line in RECIPE.
    The first part is only rules; sawing() below shows the saw pit at work. */
-import { WARM } from "./companions.js"; import { MAT as M } from "./build.js"; import { hash2 } from "./land.js"; import { ALL, sum, CALL, ARMS } from "./goods.js"; import { sortAt } from "./timber.js"; import { PITS, DECK } from "./works.js";
+import { WARM } from "./companions.js"; import { MAT as M } from "./build.js"; import { hash2 } from "./land.js"; import { ALL, sum, CALL, ARMS } from "./goods.js"; import { sortAt } from "./timber.js";
 const PI = Math.PI, hyp = Math.hypot, clamp = (v, a, b) => v < a ? a : v > b ? b : v, fr = (v) => v - Math.floor(v), MORE = [0, 1, 1.6, 2.3, 3.1, 4];
 /* need: what one piece of work takes. make(R): what it becomes, or null when there is enough of it. secs: how long, with all hands at level 1. spare: what is always left in the stores for the builders and the
    table. ways: more than one way to do it, the first that can be done is done. tells: what the card says it makes in a minute. at, waits, full: how the card says it works, waits, and rests */
@@ -276,27 +276,8 @@ export const SAW = {
   sapling(B) { B.bar([0, 0, 0], [.006, .10, 0], .008, { m: M.LOG, c: "#6b5236" }); for (const [x, y, z, r] of [[0, .10, 0, .034], [.014, .072, .012, .022], [-.012, .068, -.010, .020]]) B.blob(x, y, z, r, { m: M.LEAF, c: "#6d9a4a", sq: 1.1, seed: 3 + y * 90, tiny: 1 }); B.bar([.036, 0, .01], [.038, .13, .01], .006, { m: M.PLANK, c: "#a98a5e" }); },
 };
 /* what somebody has in their arms on the way to a workshop: the thing itself (it was a log, whatever they carried) */ const BEARS = { meat: "carrysmoked" }, bears = (R, h, n) => (h.g === "logs" ? "carrylog" + (R.timber ? sortAt(R.timber.stock, fr(n * .618) * R.timber.all(), R.timber.all()) : "") : BEARS[h.g] || ARMS[h.g] || "carrysack");
-/* c: the crowd. One man on the log and one in the pit, the blade between them, going along the log as the work goes on */
+/* c: the crowd. Whoever is on the way from the stores to a workshop with what it needs, and the sawmills */
 export function sawing(c, T, t, size, big, night, put, shown) {
   const S = c.S, L = c.L, R = c.realm, Q = R && R.trades; if (!Q) return; for (const h0 of Q.hands) { /* between two steps of the town (gait.js) */ const h = glide(h0, R), H = L.heightAt(h.px, h.py) + .02; if (!shown(S.project(h.px, H, h.py))) continue; const man = c.part("tr" + h.id, (p) => p.w === h.b, (p) => !p.w && R.people.age(p) >= 14); const full = h.st === "bring" || h.st === "tip", go = h.st === "fetch" || h.st === "bring", n = +h.id.slice(1); put(n % 3 ? "man" : "bearded", h.px + Math.cos(h.a) * .05 * (n & 1 ? 1 : -1), h.py, H, h.a, go ? full ? 6 : 1 : 5, go ? h.walked * 26 : t * 2.4, fr(n * .377), [.12, .075, .04], full ? [bears(R, h, n)] : null, 1, man || null); }
-  for (const y of Q.yards()) {
-    const b = y.b;
-    if (b.type !== "sawmill" || !b.foot || S.sites?.hides(b.x,b.y)) continue;
-    const origin = timberOrigin(b,L);
-    if (!origin || !shown(S.project(origin.x,origin.h,origin.z), 3*S.cam.z)) continue;
-    const {yaw,h}=origin, C=Math.cos(yaw), D=Math.sin(yaw), l=b.level || 1;
-    const rig=localRig(T,origin);
-    millDeck(rig,y);
-    if(l===5) {driveMill(rig,y.run && glide(y.run,R),!!y.run && Q.pace(y)>0); continue;}
-    const at=(u,v)=>[origin.x+C*u+D*v,origin.z-D*u+C*v], h0=h+.012;
-    const run=y.run && glide(y.run,R), k=run ? clamp(run.t/run.T,0,1) : 0;
-    PITS(l).forEach(([px, pz], i) => {
-      const on = !!y.run, cycles = l < 3 ? 20 : 12, ph = k * cycles * PI * 2 + i*PI,
-        bob = on ? Math.sin(ph)*.041 : 0,
-        feed = k - (Math.sin(ph)-Math.sin(i*PI))/(cycles * PI * 2),
-        u = .412 - .824 * (on ? feed : .5), have = on; if (have) { const [x, z] = at(px, pz); T.push(T.kit("sawlog"), [x, h0 + DECK + .012, z, yaw], [0, .5, 0, 1]); } if (!on) return; const [sx, sz] = at(px + u, pz); T.push(T.kit("pitsaw"), [sx, h0 + DECK + .018 + bob, sz, yaw], [0, .5, 0, 1]);
-      /* Sawdust leaves the teeth on the downstroke. */ if (Math.cos(ph)<0 && Q.pace(y)>0) for (let q = 0; q < 3; q++) { const e = fr(k * cycles + q / 3 + i * .2); T.push(T.under, [sx + (hash2(q, i, 2) - .5) * .06, h0 + DECK * (1 - e), sz + (hash2(q, i, 3) - .5) * .06, .05 + .08 * e], [0, -.34 * (1 - e), 0, 0]); }
-      if (l > 4 || night > .8) return; const m = (j) => c.part(`${b.id}/saw${i}${j}`, (p) => p.w === b.id, (p) => !p.w && R.people.age(p) >= 16); const top = m(0), low = m(1); const [ax, az] = at(px + u - .077, pz), [bx, bz] = at(px + u - .075, pz + .014); if (top !== null) put("bearded", ax, az, h0 + DECK + .062, yaw + PI / 2, 28, ph, .3 + i * .2, [.20, .135, .045], null, 1, top || null); if (low !== null) put("man", bx, bz, h0 + .001, yaw + PI / 2, 28, ph, .6 + i * .2, [.075, .10, .045], null, .94, low || null);
-    });
-  }
+  /* the mills themselves: the logs, the saws and the crew (sawcrew.js) */ milling(c, T, put, shown, big);
 }

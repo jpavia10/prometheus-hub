@@ -2,7 +2,7 @@
    building sites can erect the same beams that are visible in the finished mill. */
 import { MAT as M } from "./build.js";
 import { floor, lamp, barrel } from "./big.js";
-import { DRIVE as D } from "./milldrive.js";
+import { DRIVE as D, deckX, stageX } from "./milldrive.js";
 
 const timber={m:M.PLANK,c:"#5f3624"}, oak={m:M.LOG,c:"#9b6340"}, iron={m:M.METAL,c:"#444145"};
 const stone={m:M.ASHLAR,c:"#b4a18a"}, plaster={m:M.PLASTER,c:"#e1c293"}, leather={m:M.PLANK,c:"#b97e44"};
@@ -116,9 +116,24 @@ function headrig(B){
   for(const x of [-1.44,-1.26])B.box(x,1.27,.546,.038,.284,.035,iron);
 }
 
+// Where the logs wait for the saw: two skids from under the eaves to the edge
+// of the pit, so that the next one is rolled straight over (sawcrew.js). And
+// before it two bearers, on which the boards are set down.
+function feeding(B,x,sx){
+  for(const u of [-.27,.27]){
+    B.bar([x+u,.276,.012],[x+u,.250,.415],.042,oak);
+    if(B.lod===2)continue;
+    for(const v of [.045,.375])B.box(x+u,.018,v,.046,.232,.046,timber);
+    B.mid(()=>B.bar([x+u,.030,.075],[x+u,.215,.345],.026,oak));
+    B.box(sx+u,.018,.80,.044,.034,.19,oak);
+  }
+  B.mid(()=>B.box(x,.060,.045,.50,.030,.026,oak));
+}
+
 export function millHouse(B,l,pits,pit){
   floor(B,2.94,1.962,{m:l>3?M.FLAG:M.SOIL,c:l>3?"#96846a":"#967958"});
   rack(B,l);
+  deckX(l).forEach((x,i)=>feeding(B,x,stageX(l)[i]));
   if(l===5)headrig(B);
   else {
     for(const [x,z] of pits)pit(B,x,z);

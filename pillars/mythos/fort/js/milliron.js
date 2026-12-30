@@ -92,23 +92,24 @@ export const MILL_PARTS = {
       }
     }
   },
+  // The carriage: two runners, their irons, and the dogs that hold the log.
+  // The log itself is drawn as long as it still is (sawcrew.js).
   millDog(B) {
     for(const s of [-1,1]){
       B.box(0,-.08,s*.093,.915,.035,.035,walnut);
       for(const i of [-1,1])B.box(i*.38,-.063,s*.092,.025,.079,.024,iron);
     }
-    // Three flitches held together by the dogs. Two kerfs line up with the blades.
-    for(const s of [-1,0,1]) {
-      const z=s*.052;
-      B.box(0,-.045,z,.92,.09,.046,s?oak:heart);
-      for(const x of [-.46,.46])B.box(x,-.045,z,.003,.09,.046,heart);
-      B.box(0,.045,z,.90,.002,.038,s?heart:{m:M.PLANK,c:"#e1b270"});
+    for(const i of [-1,1]){
+      B.box(i*.38,-.078,0,.040,.026,.21,oak);
+      B.mid(()=>{for(const s of [-1,1])B.bar([i*.38,.012,s*.092],[i*.38,.036,s*.050],.012,iron);});
     }
   },
 };
 
-export function driveMill(rig,run,powered=true) {
-  const p=cutting(run);
+// live: how the crew has it (sawcrew.js) - the drive wherever it has run to,
+// the gate and the carriage. Without it the batch alone says where all is.
+export function driveMill(rig,run,powered=true,live=null) {
+  const p=live||cutting(run), gate=live?live.gate:run&&powered?1:0;
   rig("millSpinWheel",D.wheel,D.axle,.456,p.wheel);
   rig("millSpinDrive",D.wheel,D.axle,.075,p.wheel);
   rig("millSpinIdler",D.idler,D.axle,.075,p.idler);
@@ -116,19 +117,19 @@ export function driveMill(rig,run,powered=true) {
   rig("millSpinCrank",D.crank,D.axle,.818,p.pinion);
   rig("millSpinRod",D.crank,p.head,.857,p.angle);
   rig("millSash",D.crank,p.head,.495);
-  rig("millGate",-1.35,run&&powered?1.373:1.277,.572);
-  if (!run) return;
+  rig("millGate",-1.35,1.277+.096*gate,.572);
+  if (!run && !live) return;
   if(powered){
     for(const z of [.529,.581])rig("millSpill",-1.35,1.304,z);
     for(let i=0;i<7;i++){
-      const k=(p.phase/Math.PI+i/7)%1;
+      const k=((p.phase/Math.PI+i/7)%1+1)%1;
       rig("millDrop",-1.35+.083*k,1.324-.41*k*k,.55+.069*k+.049*Math.sin(31*i),0,.46+k*.36);
     }
   }
   rig("millDog",p.carriage,D.bed,.495);
-  if(powered&&p.biting) for(let i=0;i<5;i++){
-    const f=(p.phase/Math.PI+i*.2)%1;
-    rig("sawChip",D.crank-.06-f*.094,.238-f*f*.19,.495+Math.sin(i*5)*f*.15,0,.84,7*f);
+  if((live||powered)&&p.biting) for(let i=0;i<6;i++){
+    const f=((p.phase/Math.PI+i/6)%1+1)%1;
+    rig("sawChip",D.crank-.06-f*.094,.238-f*f*.19,.495+Math.sin(i*5)*f*.15,0,1.05,7*f);
   }
 }
 
