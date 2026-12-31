@@ -83,39 +83,39 @@ const REGISTRY = Object.freeze({
 
   /* Section 6 — Development Rating, Unlocks & King Attention */
   "ratings.dev_weight_wealth": {
-    value: 0.05,
+    value: 0.02,
     unit: "score_per_gold",
     section: "Section 6",
     status: PROVISIONAL_STATUS,
-    awaitsDecision: "Joseph approval on visible Development Rating formula weights",
+    awaitsDecision: "Sebastian Town Rating weights approved by Joseph 2026-12-31 as provisional; Joseph may change after play",
   },
   "ratings.dev_weight_population": {
-    value: 10,
+    value: 5,
     unit: "score_per_person",
     section: "Section 6",
     status: PROVISIONAL_STATUS,
-    awaitsDecision: "Joseph approval on visible Development Rating formula weights",
+    awaitsDecision: "Sebastian Town Rating weights approved by Joseph 2026-12-31 as provisional; Joseph may change after play",
   },
   "ratings.dev_weight_building": {
-    value: 15,
+    value: 10,
     unit: "score_per_building",
     section: "Section 6",
     status: PROVISIONAL_STATUS,
-    awaitsDecision: "Joseph approval on visible Development Rating formula weights",
+    awaitsDecision: "Sebastian Town Rating weights approved by Joseph 2026-12-31 as provisional; Joseph may change after play",
   },
   "ratings.dev_weight_upgrade": {
-    value: 20,
+    value: 10,
     unit: "score_per_upgrade_level",
     section: "Section 6",
     status: PROVISIONAL_STATUS,
-    awaitsDecision: "Joseph approval on visible Development Rating formula weights",
+    awaitsDecision: "Sebastian Town Rating weights approved by Joseph 2026-12-31 as provisional; Joseph may change after play",
   },
   "ratings.king_attention_min_dev": {
-    value: 250,
+    value: 100,
     unit: "dev_score",
     section: "Section 6",
     status: PROVISIONAL_STATUS,
-    awaitsDecision: "Joseph approval on when the oppressor/king first notices the town",
+    awaitsDecision: "Sebastian king thresholds (rumors 100, inspectors 300, armed force 800) approved by Joseph 2026-12-31 as provisional; Joseph may change after play",
   },
 
   /* Section 7 — Oppressor & Satire Guardrails */

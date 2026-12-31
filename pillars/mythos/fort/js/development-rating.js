@@ -12,19 +12,48 @@
      ratings.king_attention_min_dev (provisional). */
 
 import { getProvisional, PROVISIONAL_STATUS } from "./provisional-config.js";
+import { TYPES } from "./pieces.js";
 
-/* PROVISIONAL — NOT JOSEPH-APPROVED: diegetic settlement tier thresholds */
+/* Joseph ruling (2026-12-31): Town Rating counts ONLY real buildings — never
+   wall tiles, road/street/plaza tiles, fences, flora, or decorative props. */
+const NON_BUILDING_CATS = new Set(["Land", "Nature", "Life", "Decor"]);
+const NON_BUILDING_TYPES = new Set(["stairs", "watchfire"]);
+
+export function isRealBuilding(type) {
+  const def = TYPES[type];
+  if (!def) return false;
+  if (def.link || def.flora || def.surface) return false;
+  if (NON_BUILDING_CATS.has(def.cat)) return false;
+  if (NON_BUILDING_TYPES.has(type)) return false;
+  return true;
+}
+
+export function countRealBuildings(blocks = []) {
+  const list = Array.isArray(blocks) ? blocks : [];
+  let buildings = 0;
+  let upgrades = 0;
+  for (const b of list) {
+    if (!b || !isRealBuilding(b.type)) continue;
+    buildings += 1;
+    upgrades += Math.max(0, (b.level || 1) - 1);
+  }
+  return { buildings, upgrades };
+}
+
+/* PROVISIONAL: Sebastian tiers approved by Joseph 2026-12-31, changeable after play.
+   Hamlet 50 / Village 120 / Town 250 / Fortified Town 450 / City 800. */
 export const SETTLEMENT_TIERS = Object.freeze([
   Object.freeze({ id: "refugee_camp", label: "Refugee Camp", minDev: 0, status: PROVISIONAL_STATUS }),
-  Object.freeze({ id: "hamlet", label: "Hamlet", minDev: 75, status: PROVISIONAL_STATUS }),
-  Object.freeze({ id: "village", label: "Village", minDev: 180, status: PROVISIONAL_STATUS }),
-  Object.freeze({ id: "town", label: "Town", minDev: 350, status: PROVISIONAL_STATUS }),
-  Object.freeze({ id: "fortified_town", label: "Fortified Town", minDev: 600, status: PROVISIONAL_STATUS }),
-  Object.freeze({ id: "city", label: "City", minDev: 950, status: PROVISIONAL_STATUS }),
+  Object.freeze({ id: "hamlet", label: "Hamlet", minDev: 50, status: PROVISIONAL_STATUS }),
+  Object.freeze({ id: "village", label: "Village", minDev: 120, status: PROVISIONAL_STATUS }),
+  Object.freeze({ id: "town", label: "Town", minDev: 250, status: PROVISIONAL_STATUS }),
+  Object.freeze({ id: "fortified_town", label: "Fortified Town", minDev: 450, status: PROVISIONAL_STATUS }),
+  Object.freeze({ id: "city", label: "City", minDev: 800, status: PROVISIONAL_STATUS }),
 ]);
 
-/* PROVISIONAL — NOT JOSEPH-APPROVED: Sebastian's proposed King Attention sequence
-   stored strictly as configurable proposal data, never hard-locked in code. */
+/* PROVISIONAL: Sebastian king thresholds approved by Joseph 2026-12-31, changeable
+   after play. Absolute: rumors 100 / inspectors 300 / armed force 800
+   (offsets from ratings.king_attention_min_dev = 100). */
 export const DEFAULT_KING_ATTENTION_STAGES = Object.freeze([
   Object.freeze({
     id: "unnoticed",
@@ -57,7 +86,7 @@ export const DEFAULT_KING_ATTENTION_STAGES = Object.freeze([
     id: "inspectors",
     order: 3,
     label: "Royal Inspectors",
-    minDevOffset: 225,
+    minDevOffset: 200,
     isNoticeActive: true,
     description: "Court auditors survey granaries, workshops, and fortifications.",
     status: PROVISIONAL_STATUS,
@@ -66,7 +95,7 @@ export const DEFAULT_KING_ATTENTION_STAGES = Object.freeze([
     id: "tribute",
     order: 4,
     label: "Tribute & Levy Writs",
-    minDevOffset: 370,
+    minDevOffset: 350,
     isNoticeActive: true,
     description: "The regime demands heavy tribute and conscripts to sustain its campaigns.",
     status: PROVISIONAL_STATUS,
@@ -75,7 +104,7 @@ export const DEFAULT_KING_ATTENTION_STAGES = Object.freeze([
     id: "threats",
     order: 5,
     label: "Open Threats from the Throne",
-    minDevOffset: 530,
+    minDevOffset: 550,
     isNoticeActive: true,
     description: "Heralds denounce the settlement as rebellious and threaten seizure.",
     status: PROVISIONAL_STATUS,
@@ -91,18 +120,24 @@ export const DEFAULT_KING_ATTENTION_STAGES = Object.freeze([
   }),
 ]);
 
-/* PROVISIONAL — NOT JOSEPH-APPROVED: default unlock catalog for progression gating */
+/* Joseph ruling (Dec 30 & Dec 31, 2026):
+   - Town Hall is the central gate; its level opens each stage.
+   - Real buildings come first, and a required building counts ONLY once it stands.
+   - Town Rating affects ONLY traders, gifts, influence, and the king's attention
+     (NEVER building unlocks). */
 export const DEFAULT_UNLOCK_CATALOG = Object.freeze([
-  Object.freeze({ id: "camp_hearth", category: "building", label: "Camp Hearth & Staging", requiredDev: 0, prerequisites: [] }),
-  Object.freeze({ id: "lumber_camp", category: "building", label: "Lumber Camp", requiredDev: 20, prerequisites: ["camp_hearth"] }),
-  Object.freeze({ id: "granary", category: "building", label: "Granary", requiredDev: 50, prerequisites: ["lumber_camp"] }),
-  Object.freeze({ id: "stone_quarry", category: "building", label: "Stone Quarry", requiredDev: 100, prerequisites: ["lumber_camp"] }),
-  Object.freeze({ id: "market_stall", category: "trader", label: "Traveling Market", requiredDev: 140, prerequisites: ["granary"] }),
-  Object.freeze({ id: "barracks", category: "building", label: "Barracks", requiredDev: 180, prerequisites: ["stone_quarry"] }),
-  Object.freeze({ id: "town_hall", category: "civic", label: "Town Hall & Ledger", requiredDev: 220, prerequisites: ["market_stall"] }),
-  Object.freeze({ id: "keep", category: "building", label: "Stone Keep", requiredDev: 300, prerequisites: ["barracks", "town_hall"] }),
-  Object.freeze({ id: "envoy_hall", category: "diplomacy", label: "Envoy Hall (Inter-Land Influence)", requiredDev: 420, prerequisites: ["keep"] }),
-  Object.freeze({ id: "grand_citadel", category: "wonder", label: "Grand Citadel", requiredDev: 750, prerequisites: ["envoy_hall"] }),
+  Object.freeze({ id: "camp_hearth", category: "building", label: "Camp Hearth & Staging", requiredTownHallLevel: 0, prerequisites: [] }),
+  Object.freeze({ id: "lumber", category: "building", label: "Lumber Camp", requiredTownHallLevel: 0, prerequisites: ["camp_hearth"] }),
+  Object.freeze({ id: "sawmill", category: "building", label: "Sawmill", requiredTownHallLevel: 0, prerequisites: ["lumber"] }),
+  Object.freeze({ id: "house", category: "building", label: "Settler Houses", requiredTownHallLevel: 0, prerequisites: ["sawmill"] }),
+  Object.freeze({ id: "townhall", category: "civic", label: "Town Hall (Central Gate)", requiredTownHallLevel: 0, prerequisites: ["lumber", "sawmill", "house"] }),
+  Object.freeze({ id: "granary", category: "building", label: "Granary", requiredTownHallLevel: 1, prerequisites: ["townhall"] }),
+  Object.freeze({ id: "quarry", category: "building", label: "Stone Quarry", requiredTownHallLevel: 1, prerequisites: ["townhall", "lumber"] }),
+  Object.freeze({ id: "market", category: "building", label: "Market", requiredTownHallLevel: 1, prerequisites: ["townhall", "granary"] }),
+  Object.freeze({ id: "barracks", category: "building", label: "Barracks", requiredTownHallLevel: 2, prerequisites: ["townhall", "quarry"] }),
+  Object.freeze({ id: "keep", category: "building", label: "Stone Keep", requiredTownHallLevel: 2, prerequisites: ["townhall", "barracks"] }),
+  Object.freeze({ id: "embassy", category: "diplomacy", label: "Envoy Hall & Embassy", requiredTownHallLevel: 3, prerequisites: ["townhall", "market", "keep"] }),
+  Object.freeze({ id: "magetower", category: "wonder", label: "Mage Tower", requiredTownHallLevel: 3, prerequisites: ["townhall", "keep"] }),
 ]);
 
 /* Hidden Defense Rating (~0–1000, proposal-only; never rendered as a raw number in player UI) */
@@ -263,40 +298,57 @@ export class UnlockRegistry {
   constructor(catalog = DEFAULT_UNLOCK_CATALOG) {
     this.catalog = catalog.map((item) => ({
       ...item,
+      requiredTownHallLevel: Math.max(0, Number(item.requiredTownHallLevel) || 0),
       prerequisites: Array.isArray(item.prerequisites) ? [...item.prerequisites] : [],
     }));
     this.unlockedIds = new Set();
+    this._everUnlockedIds = new Set();
   }
 
-  /* Strictly gates unlocks by requiredDev AND prerequisites — never fires early */
-  evaluate(devScore, completedSet = null) {
-    const completed = completedSet instanceof Set ? completedSet : new Set(completedSet || []);
+  /* Strictly gates unlocks by Town Hall level AND standing prerequisite buildings.
+     - Required buildings count ONLY once they actually stand (NEVER merely unlocked).
+     - Development Rating does NOT unlock buildings (it only affects traders, gifts,
+       influence, and King Attention). */
+  evaluate({ townHallLevel = 0, standingBuildings = [] } = {}) {
+    const thLevel = Math.max(0, Number(townHallLevel) || 0);
+    const standing = standingBuildings instanceof Set
+      ? standingBuildings
+      : new Set(standingBuildings || []);
     const newlyUnlocked = [];
     const unlocked = [];
     const locked = [];
+    const currentUnlocked = new Set();
 
     for (const item of this.catalog) {
-      const prereqsMet = item.prerequisites.every(
-        (p) => this.unlockedIds.has(p) || completed.has(p)
-      );
-      const meetsDev = devScore >= item.requiredDev;
-      if (meetsDev && prereqsMet) {
-        if (!this.unlockedIds.has(item.id)) {
-          this.unlockedIds.add(item.id);
+      const missingPrerequisites = item.prerequisites.filter((p) => !standing.has(p));
+      const prereqsMet = missingPrerequisites.length === 0;
+      const missingTownHallLevel = Math.max(0, item.requiredTownHallLevel - thLevel);
+      const meetsTownHall = missingTownHallLevel === 0;
+
+      if (meetsTownHall && prereqsMet) {
+        currentUnlocked.add(item.id);
+        if (!this._everUnlockedIds.has(item.id)) {
+          this._everUnlockedIds.add(item.id);
           newlyUnlocked.push(item.id);
         }
-        unlocked.push({ ...item, unlocked: true });
+        unlocked.push({
+          ...item,
+          unlocked: true,
+          standing: standing.has(item.id),
+          missingTownHallLevel: 0,
+          missingPrerequisites: [],
+        });
       } else {
         locked.push({
           ...item,
           unlocked: false,
-          missingDev: Math.max(0, Math.round((item.requiredDev - devScore) * 100) / 100),
-          missingPrerequisites: item.prerequisites.filter(
-            (p) => !this.unlockedIds.has(p) && !completed.has(p)
-          ),
+          standing: standing.has(item.id),
+          missingTownHallLevel,
+          missingPrerequisites,
         });
       }
     }
+    this.unlockedIds = currentUnlocked;
     return { unlocked, locked, newlyUnlocked };
   }
 
@@ -304,18 +356,21 @@ export class UnlockRegistry {
     return this.unlockedIds.has(id);
   }
 
-  /* Respects progression.locked_display_mode (Section 15) */
-  getVisibleCatalog(devScore, completedSet = null) {
+  /* Joseph ruling (2026-12-31): locked buildings stay hidden with ONE hint of
+     what's next, and the hint MUST always be something the player can work
+     toward now — so all of its required buildings must already be standing. */
+  getVisibleCatalog({ townHallLevel = 0, standingBuildings = [] } = {}) {
     const mode = getProvisional("progression.locked_display_mode");
-    const { unlocked, locked } = this.evaluate(devScore, completedSet);
+    const { unlocked, locked } = this.evaluate({ townHallLevel, standingBuildings });
 
     if (mode === "hidden") {
-      return { mode, items: unlocked };
+      return { mode, items: unlocked.map((i) => ({ ...i, displayState: "unlocked" })) };
     }
     if (mode === "hidden_with_next_hint") {
-      const nextHint = locked
-        .slice()
-        .sort((a, b) => a.requiredDev - b.requiredDev)
+      const actionable = locked
+        .filter((item) => item.missingPrerequisites.length === 0)
+        .sort((a, b) => a.requiredTownHallLevel - b.requiredTownHallLevel);
+      const nextHint = actionable
         .slice(0, 1)
         .map((item) => ({ ...item, displayState: "next_hint" }));
       return {
@@ -334,11 +389,16 @@ export class UnlockRegistry {
   }
 
   /* Exports unlock assertions formatted for Family 8 sim inspector */
-  toInspectorCases(devScore) {
+  toInspectorCases({ townHallLevel = 0, standingBuildings = [] } = {}) {
+    const thLevel = Math.max(0, Number(townHallLevel) || 0);
+    const standing = standingBuildings instanceof Set
+      ? standingBuildings
+      : new Set(standingBuildings || []);
     return this.catalog.map((item) => ({
       id: item.id,
-      devRating: devScore,
-      requiredDev: item.requiredDev,
+      townHallLevel: thLevel,
+      requiredTownHallLevel: item.requiredTownHallLevel,
+      missingPrerequisites: item.prerequisites.filter((p) => !standing.has(p)),
       unlocked: this.unlockedIds.has(item.id),
     }));
   }
@@ -346,6 +406,7 @@ export class UnlockRegistry {
   toJSON() {
     return {
       unlockedIds: [...this.unlockedIds],
+      everUnlockedIds: [...this._everUnlockedIds],
     };
   }
 
@@ -353,6 +414,11 @@ export class UnlockRegistry {
     const reg = new UnlockRegistry(catalog);
     if (Array.isArray(data?.unlockedIds)) {
       for (const id of data.unlockedIds) reg.unlockedIds.add(id);
+    }
+    if (Array.isArray(data?.everUnlockedIds)) {
+      for (const id of data.everUnlockedIds) reg._everUnlockedIds.add(id);
+    } else {
+      for (const id of reg.unlockedIds) reg._everUnlockedIds.add(id);
     }
     return reg;
   }

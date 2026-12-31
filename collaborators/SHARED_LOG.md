@@ -6,6 +6,10 @@
 
 [Causes, numbers before and after, and how to time it on the phone](../docs/agents/handoffs/duet-walk-smooth.md). `eye.js`, `army.js`, `indoors.js`, `stroll.js`, new `pace.js`, and the speed test in `main.js`. Drawing only, no stamp. Sebastian integrates. Not yet measured on Joseph's phone.
 
+## 2026-12-31 · Sebastian · Neon PR14 opening + four rulings (fort184)
+
+Integrated Neon Priority 1 playable opening/camp truth onto current main (raid fort183 preserved; Neon raid formula dropped). Joseph approved Sebastian Town Rating weights as provisional: pop 5, real building 10, upgrade 10, gold 0.02; tiers Hamlet 50/Village 120/Town 250/Fortified 450/City 800; king rumors 100/inspectors 300/armed force 800. Economy undefined fix sequences after this as fort185. Headless DOM boot: pop 0, valid clearing, 9 named settlers, 0 console errors; screenshot capture black in SwiftShader rig, Joseph phone acceptance owed.
+
 ## 2026-12-31 · Sebastian · Astra raid numbers in ordinary Fort play
 
 Joseph picked Astra's raid numbers over Neon's. Ordinary raids now use Astra's hidden defense/wealth ceiling, cadence, story draw, first-raid muster and wipe recovery; exact defense rating stays developer-only and tuning remains provisional pending Joseph's play. Wall check: barracks + 110 level-1 walls + Lord, no soldiers/enclosure/wealth = 178 defense, ceiling 18; 500 gold raises ceiling to 19; enclosed/level-2 walls reach ceilings 20-26.
