@@ -67,6 +67,21 @@ adoption from a paste alone.
    coastline shape/terrain layout remain creative decisions; priorities are
    not a rigid sequence; ChatGPT had not verified merge state or implemented
    changes).
+8. **Governing-document/process paste also adopted (2026-12-31).** The
+   ChatGPT paste that followed Joseph's adoption statement — shared
+   responsibility for component optimization before direction was
+   established, single governing design document distinguishing
+   owner-approved requirements / creative direction / delegated decisions /
+   provisional mechanics / superseded architecture / acceptance criteria,
+   retain-improve-rebuild-remove reconciliation, less repetitive auditing/
+   documentation and unconfirmed-assumption development, more reusable
+   foundations, gameplay/visual verification, willingness to discard, and
+   player-visible value per unit of AI usage, and holding major
+   architectural changes until Joseph approves the document — is likewise
+   **J-ADOPTED:ChatGPT** per Joseph's adoption of the recent ChatGPT pastes
+   as truth. Internal qualifiers preserved: reconciliation and reallocation
+   are what ChatGPT "would" do once Joseph provides/approves the document;
+   the hold applies to major architectural changes, not all work.
 
 ## Line-by-line substantive-claim table
 
@@ -172,6 +187,12 @@ adoption from a paste alone.
 | 98 | Sebastian session rating Astra 6/10 | SEB rating | Correct as SEB |
 | 99 | Economy undefined root cause/fix sequence | WORKER | Correct as worker claim |
 | 100 | Exact southern terrain/coast shape/harbor placement/piracy/expeditions | UNKNOWN/open creative | Do not assume Joseph ruling |
+| 101 | ChatGPT shares responsibility; AI usage spent implementing/auditing/correcting/replacing systems before direction established; component optimization without belonging check | J-ADOPTED:ChatGPT (2026-12-31) | ChatGPT-authored self-assessment, Joseph-adopted as truth |
+| 102 | Single governing design document distinguishing owner-approved requirements, creative direction, delegated decisions, provisional mechanics, superseded architecture, acceptance criteria | J-ADOPTED:ChatGPT (2026-12-31) | Brief must carry these distinctions |
+| 103 | Reconcile existing game against document: retain / improve / rebuild / remove | J-ADOPTED:ChatGPT (2026-12-31) | Qualifier: once Joseph provides/approves document |
+| 104 | Less repetitive auditing/documentation, less unconfirmed-assumption development; more foundations, gameplay/visual verification, discard willingness, player-visible value per AI usage | J-ADOPTED:ChatGPT (2026-12-31) | Process direction, not Joseph-authored wording |
+| 105 | No another enormous planning exercise; one authoritative source of truth, then coordinated implementation | J-ADOPTED:ChatGPT (2026-12-31) | Correct |
+| 106 | Hold major architectural changes until Joseph approves document; engineering volume ≠ game quality | J-ADOPTED:ChatGPT (2026-12-31) | Hold scope: major architecture only |
 
 ## Submitted-file verdicts
 
