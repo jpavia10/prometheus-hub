@@ -28,7 +28,7 @@ export class Mill extends Crew {
   }
   /* he looks this way for the first time, or again after a while: everybody is where his work would have him by now */
   begin() {
-    for (const p of this.pits) { p.stage = none(); p.w = this.running ? 1 : 0; if (p.log) p.log.cut = clamp(p.log.cut, 0, .96); } this.stock(true); this.jobs = []; const go = this.running;
+    for (const p of this.pits) { p.stage = none(); p.w = p.log && this.busy(p) ? 1 : 0; if (p.log) p.log.cut = clamp(p.log.cut, 0, .96); } this.stock(true); this.jobs = []; const go = this.running;
     if (this.l > 4) { this.speed = this.gate = go ? 1 : 0; const p = this.pits[0]; this.car = p.log ? p.log.cut : 0; this.jobs.push(this.wheel(p)); }
     else for (const p of this.pits) { p.saw = null; if (p.log) { const s = this.sawU(p), A = p.A, B = p.B; A.u = s + p.dir * .077; A.v = PIT.v; A.h = PIT.h + PIT.r; B.u = s + p.dir * .075; B.v = PIT.v + .014; B.h = .012; A.a = B.a = -p.dir * HP; } this.jobs.push(this.pit(p)); }
     this.porters.forEach((w, i) => this.jobs.push(this.carry(w, i)));
@@ -37,16 +37,19 @@ export class Mill extends Crew {
   tell(q) {
     const first = !this.jobs.length, { run } = q; this.lay = q.lay || this.lay; const going = !!run && q.pace > 0 && q.why !== "full"; if (q.pace > 0 && run) this.spb = run.T / q.pace;
     /* between two batches nobody lays down his tools */ this.quiet = going ? 0 : this.quiet + this.dt; if (going || first) this.running = going; else if (this.quiet > .45) this.running = false; this.why = going ? "" : !(q.pace > 0) ? "still" : q.why === "wait" ? "wait" : q.why ? "full" : this.why || "wait"; this.logs = Math.floor((q.logs || 0) / WORTH + 1e-6);
-    if (run !== this.run) { if (this.run) this.finished(this.run.out); if (run) this.begun(first ? clamp(q.t / run.T, 0, 1) : 0); this.run = run || null; } this.k = run ? clamp(q.t / run.T, 0, 1) : 0; if (first) this.begin(); this.stock();
+    if (run !== this.run) { if (this.run) this.finished(this.run.out); if (run) this.begun(first ? clamp(q.t / run.T, 0, 1) : 0, q.goods || {}); this.run = run || null; } this.k = run ? clamp(q.t / run.T, 0, 1) : 0; if (first) this.begin(); this.stock();
   }
-  /* a batch begins: its log is the next one of the pit whose turn it is. Of two pits each has two batches' time for a log, and they end by turns */
-  begun(k) {
-    const P = this.pits, two = P.length > 1, mine = (e) => P.some((p) => p.log && p.log.end === e || p.owed.some((o) => o.end === e)), put = (end, cut) => { const p = P[this.turn++ % P.length]; if (p.owed.length > 0) p.owed.shift(); const log = { end, cut: 0, boards: null }; if (cut >= 0) { log.cut = clamp((cut - .24) / .76, 0, 1); p.log = log; } else p.owed.push(log); };
-    if (!this.jobs.length) { put(this.n + 1, two ? .5 + k / 2 : k); if (two) put(this.n + 2, k / 2); return; }
-    put(two && mine(this.n + 1) ? this.n + 2 : this.n + 1, -1);
+  /* A batch begins, and with it one log, at the pit whose turn it is. Where there are two pits each takes its time over it, twice as long as a batch lasts, so that both saws go: what the first half has made is the mill's already, and is
+     reckoned as lying where it still is, in the log. batch: the one it belongs to, end: by when it should be through */
+  begun(k, goods) {
+    const P = this.pits, two = P.length > 1, put = (log, now) => { const p = P[this.turn++ % P.length]; if (now) p.log = log; else { if (p.owed.length) p.owed.shift(); p.owed.push(log); } }, cut = (v) => clamp((v - .24) / .76, 0, 1);
+    if (this.jobs.length) { put({ batch: this.n + 1, end: this.n + (two ? 2 : 1), cut: 0, boards: null }); return; }
+    if (two) { const b = Math.min(WORTH / 2, goods.beams || 0), q = Math.min(WORTH - b, goods.planks || 0); put({ batch: this.n, end: this.n + 1, cut: cut(.5 + k / 2), boards: { beams: Math.floor(b), planks: Math.floor(q) } }, true); } put({ batch: this.n + 1, end: this.n + (two ? 2 : 1), cut: cut(two ? k / 2 : k), boards: null }, true);
   }
-  /* and ends: what it has made lies where the log lay, until it is carried over */
-  finished(out) { this.n++; for (const p of this.pits) for (const o of [p.log, ...p.owed]) if (o && o.end === this.n) { o.boards = { beams: out.beams || 0, planks: out.planks || 0 }; return; } }
+  /* and ends: what it has made lies where the log lies, until it is carried over */
+  finished(out) { this.n++; for (const p of this.pits) for (const o of [p.log, ...p.owed]) if (o && o.batch === this.n) { o.boards = { beams: out.beams || 0, planks: out.planks || 0 }; return; } }
+  /* is there reason to go on at this pit? While the mill works, and until a log is through whose batch has been made */
+  busy(p) { return p.log ? this.running || !!p.log.boards && this.why !== "still" : p.owed.length > 0 && (this.running || !!p.owed[0].boards && this.why !== "still"); }
   /* the logs on the deck: those of the batches that have begun, then those that wait. A new one is rolled in from the back */
   stock(now) {
     const P = this.pits; for (const p of P) { let want = p.owed.length; for (let i = 0; i < this.logs; i++) if ((this.turn + i) % P.length === p.i) want++; want = Math.min(want, SLOTS.length); while (p.deck.length > want) p.deck.pop(); while (p.deck.length < want) { const [v, h] = now ? slotAt(p.deck.length) : REAR; p.deck.push({ v, h }); }
@@ -61,14 +64,14 @@ export class Mill extends Crew {
   haste(log, most) { return clamp((1 - log.cut) / Math.max((log.end - this.n - this.k) * this.spb, .3), .02, most); }
 
   /* ---------- over the pit ---------- */
-  *pit(p) { for (;;) { if (p.log && p.log.cut >= 1) yield* this.off(p); else if (p.log && (this.running || p.w > 0)) yield* this.saw(p); else if (!p.log && p.owed.length && this.running) yield* this.load(p); else yield* this.rest(p); } }
+  *pit(p) { for (;;) { if (p.log && p.log.cut >= 1) yield* this.off(p); else if (p.log && (this.busy(p) || p.w > 0)) yield* this.saw(p); else if (!p.log && this.busy(p)) yield* this.load(p); else yield* this.rest(p); } }
   /* pull and pull: the one above draws it up, the one below draws it down, and it bites on the way down */
   *saw(p) {
     const { A, B } = p, d = p.dir, top = PIT.h + PIT.r, a = -d * HP, s0 = this.sawU(p);
     if (hyp(A.u - s0 - d * .077, A.v - PIT.v) > .03 || A.h < .3) yield* all(this.climb(p, s0 + d * .077), this.under(p, s0 + d * .075)); A.a = B.a = a; let idle = 0, take = p.saw ? 0 : 1; const from = p.saw;
     while (p.log.cut < 1) {
-      const here = A.here !== false && B.here !== false, men = !(A.off || B.off); idle = this.running ? 0 : idle + this.dt; p.w = clamp(p.w + (this.running && here && take >= 1 ? 1.6 : -1.3) * this.dt, 0, 1); if (!this.running && p.w <= 0 && idle > 1.2) return; take = Math.min(1, take + this.dt / .5);
-      p.ph += this.dt * TAU * .92 * p.w; if (this.running && (p.w > 0 || !men)) p.log.cut = Math.min(1, p.log.cut + this.dt * this.haste(p.log, .21) * (men ? p.w * (1 - .85 * Math.cos(p.ph)) : 1));
+      const here = A.here !== false && B.here !== false, men = !(A.off || B.off); const go = this.busy(p); idle = go ? 0 : idle + this.dt; p.w = clamp(p.w + (go && here && take >= 1 ? 1.6 : -1.3) * this.dt, 0, 1); if (!go && p.w <= 0 && idle > 1.2) return; take = Math.min(1, take + this.dt / .5);
+      p.ph += this.dt * TAU * .92 * p.w; if (go && (p.w > 0 || !men)) p.log.cut = Math.min(1, p.log.cut + this.dt * this.haste(p.log, .21) * (men ? p.w * (1 - .85 * Math.cos(p.ph)) : 1));
       const u = this.sawU(p), y = PIT.h + .006 + STROKE * Math.sin(p.ph), q = ease(take); p.saw = { u: from ? mix(from.u, u, q) : u, v: from ? mix(from.v, PIT.v, q) : PIT.v, y: from ? mix(from.y, y, q) : y, d };
       A.u = u + d * .077; A.h = top; A.v = PIT.v; B.u = u + d * .075; B.v = PIT.v + .010; B.h = .012; if (q >= 1) { A.at(u, y + .216, PIT.v); B.at(u, y - .154, PIT.v); } else { A.be(0); B.be(0); } yield;
     }
@@ -95,7 +98,7 @@ export class Mill extends Crew {
   }
   /* nothing to do. With a log on the trestles he sits down on it; without one they stand by the empty deck. When the mill is shut they go home */
   *rest(p) {
-    const { A, B } = p, idle = () => !(this.running && (p.log || p.owed.length)), why = this.why; if (why === "still") return yield* all(this.home(A, idle), this.home(B, idle)); const s = Math.sign(A.u - p.x) || 1;
+    const { A, B } = p, idle = () => !this.busy(p), why = this.why; if (why === "still") return yield* all(this.home(A, idle), this.home(B, idle)); const s = Math.sign(A.u - p.x) || 1;
     const above = p.log && A.h > .2, sit = p.log && !above;
     yield* all(
       (function* (m) { if (above) yield* A.walk(p.x + s * .20, PIT.v + .012, { h: PIT.h + PIT.r, face: 0, pace: .6 }); else if (sit) { yield* A.walk(p.x + s * .60, PIT.v); yield* A.walk(p.x + s * .30, PIT.v + .012, { h: PIT.h + PIT.r, face: 0, pace: .6 }); } else yield* A.walk(p.x + s * .60, .66, { face: 0, pole: "pole" }); const h = A.h; for (let t = 0; idle() && m.why === why; t += m.dt) { if (p.log) { A.h = h - .052 * ease(t / .5); A.be(10); } else A.lean(); yield; } A.h = h; })(this),
@@ -118,15 +121,15 @@ export class Mill extends Crew {
   }
 
   /* ---------- the wheel ---------- */
-  *wheel(p) { const { A, B } = p; this.jobs.push(this.drive()); for (;;) { if (p.log && p.log.cut >= 1) yield* this.draw(p); else if (p.log) yield* this.feed(p); else if (p.owed.length && this.running) yield* this.dogs(p); else yield* this.wait4(p); void A; void B; } }
+  *wheel(p) { const { A, B } = p; this.jobs.push(this.drive()); for (;;) { if (p.log && p.log.cut >= 1) yield* this.draw(p); else if (p.log) yield* this.feed(p); else if (this.busy(p)) yield* this.dogs(p); else yield* this.wait4(p); void A; void B; } }
   /* the water is let on and shut off; the wheel takes a while to get going and longer to come to rest, and the saw goes with it */
-  *drive() { for (;;) { this.gate = clamp(this.gate + (this.running ? 1.4 : -1.4) * this.dt, 0, 1); this.speed = this.speed + clamp((this.gate > .5 ? 1 : 0) - this.speed, -.36 * this.dt, .75 * this.dt); this.spin += this.dt * TAU * 1.45 * this.speed; yield; } }
+  *drive() { for (;;) { this.gate = clamp(this.gate + (this.running || this.busy(this.pits[0]) ? 1.4 : -1.4) * this.dt, 0, 1); this.speed = this.speed + clamp((this.gate > .5 ? 1 : 0) - this.speed, -.36 * this.dt, .75 * this.dt); this.spin += this.dt * TAU * 1.45 * this.speed; yield; } }
   /* he sees to the gate: it goes by a long lever at the front */
   levered(w) { const b = [.30, .020, .900], k = this.big, q = ease(this.gate), top = [b[0], .205 * k, mix(.925, .880, q)]; w.a = PI; w.at(mix(b[0], top[0], .8), mix(b[1], top[1], .8), mix(b[2], top[2], .8)); w.pole("pole", b, top); }
   *feed(p) {
     const { A, B, log } = p; let rest = 0;
     yield* all(B.walk(.30, .975, { face: PI }), A.walk(1.50, .12, { face: -.7, pole: "pole" }));
-    while (log.cut < 1) { rest = this.running ? 0 : rest + this.dt; if (this.running || this.speed > .3) log.cut = Math.min(this.running ? 1 : .995, log.cut + this.dt * this.haste(log, .34) * this.speed * (1 - .5 * Math.cos(this.spin))); this.car = log.cut; if (rest > 3 && this.why === "still") { yield* all(this.home(A, () => !this.running), this.home(B, () => !this.running)); return; } A.lean(); this.levered(B); yield; }
+    while (log.cut < 1) { const go = this.busy(p); rest = go ? 0 : rest + this.dt; if (go || this.speed > .3) log.cut = Math.min(go ? 1 : .995, log.cut + this.dt * this.haste(log, .34) * this.speed * (1 - .5 * Math.cos(this.spin))); this.car = log.cut; if (rest > 3 && this.why === "still") { yield* all(this.home(A, () => !this.running), this.home(B, () => !this.running)); return; } A.lean(); this.levered(B); yield; }
   }
   /* the boards are drawn off to the side with a hook, and the carriage runs back for the next */
   *draw(p) {
@@ -140,7 +143,7 @@ export class Mill extends Crew {
     for (let k = 0; k < 1; k += this.dt / .95) { const q = ease(k); log.at.u = mix(p.x, u1, q); log.at.v = mix(v0, .495, q); log.at.h = mix(h0, D.bed + .002, q) + .016 * Math.sin(PI * k); A.u = log.at.u + .53; A.v = log.at.v - .21; A.walked += (.495 - v0) * this.dt / .95; const H = A.spot(.085, .130), F = [log.at.u + .43, log.at.h + .035, log.at.v - .05]; A.at(H[0], H[1], H[2], { going: true }); A.pole("pole", F, [0, 1, 2].map((j) => H[j] * 1.55 - F[j] * .55)); G.next(); yield; }
     log.at = null; log.rolling = 0; this.car = 0;
   }
-  *wait4(p) { const { A, B } = p, why = this.why, idle = () => !(this.running && p.owed.length); if (why === "still") return yield* all(this.home(A, idle), this.home(B, idle)); yield* all(A.walk(1.50, .12, { face: -.7, pole: "pole" }), B.walk(.30, .975, { face: PI })); while (idle() && this.why === why) { this.car = Math.max(0, this.car - this.dt / .8); A.lean(); this.levered(B); yield; } }
+  *wait4(p) { const { A, B } = p, why = this.why, idle = () => !this.busy(p); if (why === "still") return yield* all(this.home(A, idle), this.home(B, idle)); yield* all(A.walk(1.50, .12, { face: -.7, pole: "pole" }), B.walk(.30, .975, { face: PI })); while (idle() && this.why === why) { this.car = Math.max(0, this.car - this.dt / .8); A.lean(); this.levered(B); yield; } }
 }
 
 /* ---------- seen ---------- */
@@ -159,7 +162,7 @@ export function milling(c, T, put, shown, big) {
   const S = c.S, L = c.L, R = c.realm, Q = R.trades; for (const y of Q.yards()) {
     const b = y.b; if (b.type !== "sawmill" || !b.foot || S.sites && S.sites.hides(b.x, b.y)) continue; const o = timberOrigin(b, L); if (!o || !shown(S.project(o.x, o.h, o.z), 3 * S.cam.z)) continue; const l = b.level || 1, sig = [o.x, o.z, o.yaw, l].join(); let m = SEEN.get(y); const dt = m ? since(m, R) : NaN;
     if (!m || m.sig !== sig || !(dt >= 0)) { SEEN.set(y, m = new Mill(l)); m.sig = sig; since(m, R); } const at = S.sites && S.sites.yards && S.sites.yards.spots.get(b.id), g = y.run && glide(y.run, R); m.dt = dt >= 0 ? dt : 0;
-    m.tell({ run: y.run, t: g ? g.t : 0, pace: Q.pace(y), why: y.why, logs: y.tray && y.tray.logs, lay: at ? inward(o, at.x, at.z) : null }); m.go(m.dt, big); m.trim(y.goods); ASIDE.set(y, { ...m.aside(), at: S.time }); paint(m, c, T, put, b, o, y);
+    m.tell({ run: y.run, t: g ? g.t : 0, pace: Q.pace(y), why: y.why, logs: y.tray && y.tray.logs, goods: y.goods, lay: at ? inward(o, at.x, at.z) : null }); m.go(m.dt, big); m.trim(y.goods); ASIDE.set(y, { ...m.aside(), at: S.time }); paint(m, c, T, put, b, o, y);
   }
 }
 function paint(m, c, T, put, b, o, y) {
