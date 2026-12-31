@@ -23,9 +23,9 @@ import {
   createUnlockSplashController,
 } from "../../pillars/mythos/fort/js/fort-live-ui.js";
 
-test("PR #9 Audit: provisional registry has 27 flagged entries and satire_explicitness defaults to subtle_archetype", () => {
+test("PR #9 Audit: provisional registry has 33 flagged entries and satire_explicitness defaults to subtle_archetype", () => {
   const audit = auditProvisionalRegistry();
-  assert.equal(audit.count, 27, `Expected 27 provisional constants, got ${audit.count}`);
+  assert.equal(audit.count, 33, `Expected 33 provisional constants, got ${audit.count}`);
   assert.equal(audit.unflaggedCount, 0);
   assert.equal(getProvisional("oppressor.satire_explicitness"), "subtle_archetype");
   assert.equal(new OppressorRegimeController().explicitness, "subtle_archetype");

@@ -1,3 +1,7 @@
+## 2026-12-31 · Sebastian · Neon PR18 forest species + living expansion (fort191)
+
+Beech/cedar rendered species, Woods.expand saplings persist/grow/clear, ghost contrast/fog. Constants registered provisional (33); expSeq collision guard. Sculptural visual redo NOT done (Astra inn/map/scale, Claude houses). Galaxy/Joseph visual acceptance owed.
+
 ## 2026-12-31 · Sebastian · Neon PR17 UI wiring truth (fort190)
 
 Real non-pausing first-build splash, dynamic Realm getters, NPC pagination/escaping, live weather/hour/lanterns, sandbox namespace isolation, 8-check integration audit with 5 negative probes. Sandbox still gold-state demo; Galaxy owed.

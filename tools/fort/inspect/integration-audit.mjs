@@ -2,7 +2,7 @@
 /* Section 17 / Priority 4 — Zero-Fault Integration Audit CLI (No Tautologies).
    Verifies across the full Mythos Fort stack:
    1. All 8 Sim Inspector families compared against baseline.json (baseline=0, current=0, delta=0).
-   2. Provisional Config registry (27 constants, 0 unflagged, subtle_archetype default).
+   2. Provisional Config registry (33 constants, 0 unflagged, subtle_archetype default).
    3. Protected Joseph-locked constants, pop9 / camp-truth, and Joseph hand-carry caps.
    4. Section 7 binding guardrails across all Regime Decrees.
    5. Section 12 Full NPC Identity Library (500 x 5 = 2,500 slots, 512 Argus plates untouched).
@@ -159,12 +159,12 @@ export function runFinalIntegrationAudit() {
   const prov = auditProvisionalRegistry();
   const satireDefault = getProvisional("oppressor.satire_explicitness");
   if (
-    prov.count === 27 &&
+    prov.count === 33 &&
     prov.unflaggedCount === 0 &&
     satireDefault === "subtle_archetype" &&
     PROVISIONAL_STATUS === "PROVISIONAL — NOT JOSEPH-APPROVED"
   ) {
-    pass("provisional_config", `27 constants, 0 unflagged, satire_explicitness=${satireDefault}`);
+    pass("provisional_config", `33 constants, 0 unflagged, satire_explicitness=${satireDefault}`);
   } else {
     fail("provisional_config", `count=${prov.count}, unflagged=${prov.unflaggedCount}, satire=${satireDefault}`);
   }
