@@ -35,3 +35,217 @@
   #stores .pop-btn b { font-size: 12.5px; }
   #stores .pop-btn i { font-size: 11px; }
 }
+
+/* Section 14: Phone-width (390x844) resource dropdown (#store-pop) layout fix.
+   Keep #store-pop anchored cleanly below #stores inside the left HUD lane so it
+   never overlaps #mapwrap, #when, or #side on narrow viewports. */
+@media (max-width: 759px) {
+  #side:not([data-open]) #fort-realm-btn {
+    display: grid;
+  }
+  #store-pop {
+    left: 10px;
+    right: auto;
+    top: calc(114px + var(--safe-t));
+    width: min(264px, calc(100vw - 116px));
+    max-width: calc(100vw - 116px);
+    max-height: min(52dvh, 340px);
+    overflow-y: auto;
+    z-index: 12;
+  }
+  #stores {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #stores::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Section 14: Live Opening Founding HUD + Non-Pausing Unlock Splash + Realm Panels */
+.fort-opening-host {
+  position: fixed;
+  left: 10px;
+  bottom: calc(78px + var(--safe-b));
+  width: min(350px, calc(100vw - 20px));
+  z-index: 5;
+  pointer-events: auto;
+}
+body[data-mode=build] .fort-opening-host,
+body[data-mode=army] .fort-opening-host {
+  display: none;
+}
+.fort-op-bar {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.fort-op-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fort-op-head strong {
+  font: 600 17px/1.15 var(--name);
+  color: var(--brass);
+}
+.fort-op-toggle {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--oak);
+  font-size: 12px;
+  color: var(--paper);
+}
+.fort-op-compact {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--dim);
+}
+.fort-op-wagons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+.fort-op-wagon {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 6px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+.fort-op-wagon b {
+  display: block;
+  color: var(--paper);
+  font-weight: 600;
+}
+.fort-op-wagon span {
+  color: var(--dim);
+}
+.fort-op-progress {
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.fort-op-progress i {
+  display: block;
+  height: 100%;
+  background: var(--brass);
+}
+.fort-op-objs {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+}
+.fort-op-objs li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--paper);
+}
+.fort-op-objs li.done {
+  color: var(--good);
+}
+.fort-op-mini {
+  min-height: 28px;
+  padding: 0 9px;
+  border-radius: 6px;
+  background: var(--brass);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+.fort-op-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.fort-op-actions .act {
+  min-height: 38px;
+  font-size: 13px;
+  padding: 0 10px;
+}
+.fort-unlock-splash {
+  position: fixed;
+  left: 50%;
+  top: calc(64px + var(--safe-t));
+  transform: translateX(-50%);
+  width: min(350px, calc(100vw - 24px));
+  z-index: 25;
+  pointer-events: none;
+}
+.fort-splash-card {
+  pointer-events: auto;
+  background: var(--solid);
+  border: 1.5px solid var(--brass);
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+.fort-splash-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--brass);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.fort-splash-close {
+  width: 28px;
+  height: 28px;
+  color: var(--dim);
+  font-size: 18px;
+}
+.fort-splash-card strong {
+  display: block;
+  margin-top: 2px;
+  font: 600 20px/1.15 var(--name);
+  color: var(--paper);
+}
+.fort-splash-card p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--dim);
+}
+.fort-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+.fort-stat-grid > div {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.fort-stat-grid small {
+  display: block;
+  font-size: 12px;
+  color: var(--dim);
+}
+.fort-stat-grid b {
+  font: 600 18px/1.2 var(--name);
+  color: var(--paper);
+}
+.fort-decree-box {
+  padding: 10px 12px;
+  border-left: 3px solid var(--brass);
+  background: rgba(231, 176, 74, 0.08);
+  border-radius: 0 8px 8px 0;
+  font-size: 13.5px;
+  margin: 8px 0 10px;
+}
