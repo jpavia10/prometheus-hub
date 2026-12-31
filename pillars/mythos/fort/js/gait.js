@@ -54,38 +54,64 @@ export function stroll(w, t, o = {}) {
 /* ---------- how somebody of his size goes at that speed ---------- */
 /* v: tiles a second, tall: how tall he is on the picture, in tiles. A foot stays where it was put down, and with the legs the model has one round of both then takes him 2 × sin(amp) × his scale further (the test works it out from the joints). So the swing of the
    thigh (amp) follows from how fast he goes and how often he steps. Faster is longer steps first and quicker ones after. load: shorter and quicker; old: shorter still. */
-export const LEG = 2 / .92;
+export const LEG = 2 / .92; const MOST = LEG * .78; /* no longer than his legs reach: beyond that he has to step quicker */
 export function gait(v, tall, load = 0, old = 0, o = {}) {
-  const p = v / tall, f = Math.min(2.7, (.80 + .30 * p) * (1 + .14 * load + .16 * old)), L = Math.max(.12, p / f); /* how far in one round, in his own heights */
+  const p = v / tall, f = Math.min(2.7, Math.max(p / MOST, (.80 + .30 * p) * (1 + .14 * load + .16 * old))), L = Math.max(.12, p / f); /* how far in one round, in his own heights */
   o.amp = Math.asin(clamp(L / LEG, 0, .78)); o.per = TAU / (L * tall); /* what a tile adds to the phase */ o.run = p > 2.3; return o;
 }
 
+/* ---------- picking up and setting down ---------- */
+/* a porter (haul.js, trades.js) at a heap or a landing: he stoops, takes hold and comes up with it, or the same the other way round, once, in just the time the town gives him for it. h.t runs from the whole of it down to nothing */
+const DOES = { load: 1.1, lift: 1, take: 1.1, drop: .8, put: .8, tip: .8 }, UP = .84, HELD = .36, HANDS = { act: 0, ph: 0, has: false };
+export function porter(h, going, full, o = HANDS) {
+  const T = DOES[h.st]; if (going || !T) { o.act = going ? full ? 6 : 1 : 0; o.ph = h.walked * 26; o.has = !!(going && full); return o; }
+  const k = clamp(1 - h.t / T, 0, 1), f = UP * (h.st === "load" || h.st === "lift" || h.st === "take" ? k : 1 - k); o.act = LIFT; o.ph = f * TAU; o.has = f > HELD; return o;
+}
+
+/* Carriers go the same ways and stop at the same heaps. Each keeps to his own line on the way and to his own place at the stop, so that two of them are two and not one: how far he is from where the town has him, in tiles. It goes over from
+   the one to the other slowly, and he never hops aside. b: { x, y, u, v: his own } */
+const BESIDE = new WeakMap();
+export function beside(o, a, going, own, dt) {
+  let b = BESIDE.get(o); const r1 = fr(own * .6180339887 + .21), r2 = fr(own * .7548776662 + .57); let x, y; if (going) { const s = (r1 < .5 ? -1 : 1) * (.035 + .075 * r2); x = -Math.cos(a) * s; y = Math.sin(a) * s; } else { const f = r1 * TAU, r = .07 + .13 * r2; x = Math.sin(f) * r; y = Math.cos(f) * r; }
+  if (!b) { BESIDE.set(o, b = { x, y }); return b; } const k = 1 - Math.exp(-7 * clamp(dt, 0, .2)); b.x += (x - b.x) * k; b.y += (y - b.y) * k; return b;
+}
+
+/* A horse and what it draws. When it has to go back the way it came the town turns the two about in one step; here they come round as a horse and cart do, in a bow, in about a second. x, y: the horse; bx, by: the axle. Answers with the axle and which way it all points */
+const TOWED = new WeakMap(), BOW = 2.9;
+export function towed(o, x, y, bx, by, dt) {
+  const to = Math.atan2(x - bx, y - by); let q = TOWED.get(o); if (!q) TOWED.set(o, q = { yaw: to, bx, by, at: false }); const d = round(to, q.yaw); if (!(dt > 0) || dt > .4) q.yaw = to; else if (q.at || Math.abs(d) > .5) { q.at = Math.abs(d) > .04; q.yaw += clamp(d * 7 * dt, -BOW * dt, BOW * dt); } else q.yaw = to;
+  const l = hyp(x - bx, y - by) || 1e-6; q.bx = x - Math.sin(q.yaw) * l; q.by = y - Math.cos(q.yaw) * l; return q;
+}
+
 /* ---------- one person, from picture to picture ---------- */
+/* work that is done in strokes: when the strokes stop coming he does not stand there with the pick in the air */
+const STROKES = new Set([3, 4, 5, 17, 27, 28, 29, 32, 43]);
 export const WALKS = (a) => a === 1 || a === 2 || a === 6 || a === 41 || a === 42;
-const IN = .28, OUT = .22;
+const IN = .28, OUT = .22, LIFT = 44;
 /* a person as he was last drawn. seed: what is his own */
-export function person(seed = 0) { return { x: 0, y: 0, h: 0, a: 0, tx: 0, ty: 0, act: 0, ph: seed * TAU, amp: 0, w: 1, v: 0, seen: -9, vis: 1, way: 0, turning: 0, was: 0, last: 0, fast: false, gear: null, seed }; }
+export function person(seed = 0) { return { x: 0, y: 0, h: 0, a: 0, tx: 0, ty: 0, act: 0, ph: seed * TAU, amp: 0, w: 1, v: 0, seen: -9, vis: 1, way: 0, turning: 0, was: 0, last: 0, fast: false, gear: null, bye: undefined, stay: 0, idle: 0, seed }; }
 const G = {};
 /* The town says where somebody should be now and what he does (x, y, h, a, act, ph). This says how he gets there from where he was last seen: a person keeps on his feet. He turns in a third of a second and not in one picture;
    he comes out of one pose before he goes into the next; his legs go as far as he really moves; and if his work is suddenly somewhere else he walks over when that is near and open, or else he is gone in a moment
    here and comes up there. Whoever moves as he should is left exactly where the town has him.
-   o: { n: which picture this is, dt, calm: false when the view itself has jumped (then all are simply there), tall, load, old, open(x0, y0, x1, y1), high(x, y) } */
+   o: { n: which picture this is, dt, calm: false when the view itself has jumped (then all are simply there), tall, load, old, open(x0, y0, x1, y1), high(x, y), from: the door he comes out of if he was not on the picture until now, there: true and he does not come at all, but is simply there (at the edge of the picture, say) } */
 export function follow(q, x, y, h, a, act, ph, gear, o) {
-  const dt = o.dt, fresh = q.seen < 0 || !o.calm; let walk = WALKS(act); /* no time has gone by: whatever is new is simply so */ const still = dt <= 0;
-  if (fresh) { q.x = q.tx = x; q.y = q.ty = y; q.h = h; q.a = a; q.act = act; q.was = ph; q.w = 1; q.v = 0; q.amp = walk ? -1 : 0; q.way = q.turning = 0; q.vis = o.calm && !still ? 0 : 1; q.gear = gear; q.last = ph; }
-  else if (hyp(x - q.tx, y - q.ty) > .15 + 2.8 * dt) { /* somewhere else all at once */ q.way = still ? 0 : hyp(x - q.x, y - q.y) < 2.6 && o.open && o.open(q.x, q.y, x, y) ? 1 : 2; }
-  q.seen = o.n; q.tx = x; q.ty = y; const x0 = q.x, y0 = q.y;
+  const dt = o.dt, fresh = q.seen < 0 || !o.calm; if (!fresh && STROKES.has(act)) { q.idle = Math.abs(ph - q.was) < 1e-5 ? q.idle + dt : 0; if (q.idle > .25) act = gear ? 0 : 40; } let walk = WALKS(act), hop = false; /* no time has gone by: whatever is new is simply so */ const still = dt <= 0;
+  if (fresh) { q.x = q.tx = x; q.y = q.ty = y; q.h = h; q.a = a; q.act = act; q.was = ph; q.w = 1; q.v = 0; q.amp = walk ? -1 : 0; q.way = q.turning = 0; q.vis = o.calm && !still && !o.there ? 0 : 1; q.gear = gear; q.last = ph; if (o.calm && !still && o.from) { q.x = o.from[0]; q.y = o.from[1]; q.h = o.high ? o.high(q.x, q.y) : h; q.a = Math.atan2(x - q.x, y - q.y); q.way = 1; q.act = walk ? act : 1; q.amp = 0; q.gear = walk ? gear : null; } }
+  else if (hyp(x - q.tx, y - q.ty) > .06 + 3.4 * dt) { /* somewhere else all at once: a step or two he takes in any case */ hop = true; const e = hyp(x - q.x, y - q.y); q.way = still ? 0 : e < .95 || e < 2.6 && o.open && o.open(q.x, q.y, x, y) ? 1 : 2; }
+  /* how fast the place he is wanted at goes on itself */ let goes = still || fresh ? 0 : Math.min(2.4, hyp(x - q.tx, y - q.ty) / dt); q.seen = o.n; q.tx = x; q.ty = y; const x0 = q.x, y0 = q.y;
   if (q.way === 2) { /* gone here ... */ q.vis -= dt / OUT; if (q.vis > 0) return q; q.vis = 0; q.way = 0; q.x = x; q.y = y; q.h = h; q.a = a; q.act = act; q.gear = gear; q.w = 1; q.amp = walk ? -1 : 0; q.was = q.last = ph; return q; }
   if (q.vis < 1) q.vis = Math.min(1, q.vis + dt / IN);
-  if (q.way === 1) { /* he walks over */ const dx = x - q.x, dy = y - q.y, d = hyp(dx, dy), s = Math.min(1.1, .55 + d * .4) * dt; if (d <= s + .004) { q.way = 0; q.x = x; q.y = y; q.h = h; } else { q.x += dx / d * s; q.y += dy / d * s; q.h = o.high ? o.high(q.x, q.y) : h; a = Math.atan2(dx, dy); act = WALKS(act) ? act : 1; walk = true; } }
+  if (hop) goes = 0; if (q.way === 1) { /* he walks over */ const dx = x - q.x, dy = y - q.y, d = hyp(dx, dy), s = Math.min(2.7, Math.min(1.1, (o.pace || .55) + d * .4) + goes) * dt; if (d <= s + .004) { q.way = 0; q.x = x; q.y = y; q.h = h; } else { q.x += dx / d * s; q.y += dy / d * s; q.h = o.high ? o.high(q.x, q.y) : h; a = Math.atan2(dx, dy); act = WALKS(act) ? act : 1; walk = true; } }
   else { q.x = x; q.y = y; q.h = h; }
   /* which way he faces: as he is told, unless it is all at once */ const da = round(a, q.a); if (Math.abs(da) > .45 + 2 * dt && !still) q.turning = 1; if (q.turning && !still) { const s = clamp(da * (1 - Math.exp(-11 * dt)), -9 * dt, 9 * dt); if (Math.abs(da) < .03) { q.a = a; q.turning = 0; } else q.a += s; } else if (!q.turning) q.a = a;
   /* how fast he really goes. Some walk where they are, in a wheel or at a mill: their phase says so */ let d = hyp(q.x - x0, q.y - y0); if (walk && d < 1e-5 && !fresh) { const e = Math.abs(ph - q.was); if (e < 2.5) d = e / 26; } q.was = ph;
   if (!still && !fresh) { const v = Math.min(4, d / dt); q.v = q.v ? q.v + (v - q.v) * (1 - Math.exp(-9 * dt)) : v; }
   /* one pose at a time */ const mine = WALKS(q.act);
   if (mine && walk) { if (q.act !== act) { q.act = act; q.gear = gear; } gait(q.v, o.tall, o.load, o.old, G); if (q.v > .02) q.ph += d * G.per; const to = q.v > .02 ? G.amp : 0; if (q.amp < 0) q.amp = fresh ? -1 : to; else q.amp += clamp(to - q.amp, -3.2 * dt, 3.2 * dt); q.w = 1; q.gear = gear; }
-  else if (mine) { /* he stops: the feet come together */ q.amp = Math.max(0, q.amp) - 3 * dt; if (q.amp <= .03 || still) { q.act = act; q.amp = 0; q.w = still ? 1 : 0; q.gear = gear; } }
+  else if (mine) { /* he stops: the feet come together */ q.amp = Math.max(0, q.amp) - 3 * dt; if (q.amp <= .03 || still) { /* whoever stops with a load in his arms still has it there when he begins to set it down */ q.w = still || act === LIFT && q.act !== 1 && q.act !== 2 ? 1 : 0; q.act = act; q.amp = 0; q.gear = gear; } }
   else if (q.act === act) { q.w = Math.min(1, q.w + dt / .20); q.gear = gear; }
+  else if (q.act === LIFT && walk) { /* he has it up, or has put it down: from there he steps off */ q.act = act; q.w = 1; q.amp = 0; q.gear = gear; }
   else { q.w -= dt / .13; if (q.w <= 0 || still) { q.act = act; q.w = still ? 1 : 0; q.amp = walk && still ? -1 : 0; q.gear = gear; } }
   if (q.act === act) q.last = ph; const p = q.v / o.tall; q.fast = p > (q.fast ? 2 : 2.5); return q;
 }
