@@ -32,6 +32,25 @@ const REGISTRY = Object.freeze({
     awaitsDecision: "Joseph approval on minimum validated clearing size for camp + staging + 3 houses",
   },
 
+  "opening.wagon_templates": {
+    value: Object.freeze([
+      Object.freeze({ kind: "timber_wagon", label: "Timber & Poles Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 120, manifest: Object.freeze({ logs: 30, planks: 48, beams: 24 }) }),
+      Object.freeze({ kind: "provision_wagon", label: "Provisions & Bedding Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 140, manifest: Object.freeze({ food: 120, firewood: 20 }) }),
+      Object.freeze({ kind: "stone_tool_wagon", label: "Stone & Tools Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 80, manifest: Object.freeze({ stone: 40, iron: 12, gold: 25 }) }),
+    ]),
+    unit: "wagon_templates",
+    section: "Section 3",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph approval on starting wagon types, capacities, and load manifests after playable opening slice",
+  },
+  "opening.camp_build_cost": {
+    value: Object.freeze({ logs: 10, planks: 16, beams: 6, stone: 8 }),
+    unit: "materials",
+    section: "Section 3",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph approval on camp construction material cost after playable opening slice",
+  },
+
   /* Section 4 — Forest Regrowth & Encroachment */
   "forest.sapling_days": {
     value: 4,
