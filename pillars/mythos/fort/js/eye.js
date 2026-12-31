@@ -1,6 +1,6 @@
 /* The town seen from the street (Joseph, 23 Dec 2026, approved: "Walking the town at street level as Lord Joseph"). The land has always been drawn from the air by a camera that sees everything the same size. This is the other one: it stands
    among the houses, near things are large and far ones small, there is a sky, and the distance goes into haze. The models are the same, for they were always whole. scene.js asks it instead of its own camera while S.eye is set. */
-import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js"; import { COMMON, LIGHT } from "./glsl.js"; import { CHUNK } from "./scene.js"; import { PLOT, NAMES } from "./land.js";
+import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js"; import { COMMON, LIGHT } from "./glsl.js"; import { CHUNK } from "./scene.js"; import { PLOT, NAMES } from "./land.js"; import { FIRST } from "./feet.js";
 const hyp = Math.hypot, clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 /* how far it sees, in tiles; how much of that is behind it; from where on the models get simpler */
 export const FAR = 38, BACK = 7, HAZE = 1 / 25, PLAIN = [9, 21];
@@ -23,7 +23,7 @@ const SKY_FRAG = /* glsl */`uniform vec3 uRx, uRy, uRz, uTop; uniform float uDul
   float g1=dot(c,vec3(.30,.59,.11)); c=mix(vec3(g1),c,.92); c*=uExpo; c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); c=pow(clamp(c,0.,1.),vec3(1./2.2)); o=vec4(c+(h21(gl_FragCoord.xy)-.5)/255.,1.); }`;
 export class Eye {
   constructor(S) {
-    this.S = S; this.cam = new THREE.PerspectiveCamera(60, 1, .035, FAR * 2.4); this.at = [0, 1, 0]; this.yaw = 0; this.pitch = 0; this.fov = 62; this.v = new THREE.Vector3(); this.f = [0, 0, 1]; this.D = [0, 0, 1]; this.had = null; this.shaded = null; this.was = { cam: { ...S.cam } };
+    this.S = S; this.cam = new THREE.PerspectiveCamera(60, 1, FIRST, FAR * 2.4); this.at = [0, 1, 0]; this.yaw = 0; this.pitch = 0; this.fov = 62; this.v = new THREE.Vector3(); this.f = [0, 0, 1]; this.D = [0, 0, 1]; this.had = null; this.shaded = null; this.was = { cam: { ...S.cam } };
     const g = new THREE.BufferGeometry(); g.setAttribute("aQ", new THREE.BufferAttribute(new Float32Array([-1, -1, 3, -1, -1, 3]), 2)); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(9), 3)); const N = () => ({ value: new THREE.Vector3() }); this.u = { uRx: N(), uRy: N(), uRz: N(), uTop: N(), uDull: { value: 0 } };
     this.sky = new THREE.Mesh(g, new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: COMMON + SKY_VERT, fragmentShader: COMMON + LIGHT + SKY_FRAG, uniforms: { ...S.U, ...this.u }, depthWrite: false })); this.sky.frustumCulled = false; /* after the houses and the ground, so that it is painted only where nothing stands before it: indoors that is nowhere */ this.sky.renderOrder = 6; S.main.add(this.sky); this.half = Math.PI; this.due = false; S.grid = () => this.ground();
   }
