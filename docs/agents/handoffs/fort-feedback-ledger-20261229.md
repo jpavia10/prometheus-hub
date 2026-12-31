@@ -747,3 +747,17 @@ owner-accepted.
   distinct from peoples, with mixed refugees including Jewish-coded
   allies if Joseph wants.
   [Sebastian proposal only; awaiting Joseph approval]
+- Joseph approved the guardrail and clarified, exact direction:
+  "I still want the greed, the secret control, the bloodlust, dual
+  loyalty, and collective guilt. But it needs to be more directed
+  towards like the leader, like there's a way to do it."
+  [Joseph-approved guardrail/direction; outstanding/assigned]
+- Sebastian translation, pending Joseph approval: greed = leader
+  personal enrichment/corruption; secret control = backroom
+  manipulation/surveillance/propaganda; bloodlust = leader
+  willingness to sacrifice others/prolong war; dual loyalty = leader
+  loyalty to self/family/patrons over subjects; collective guilt =
+  leader imposing collective punishment/guilt on populations or
+  making subjects share his guilt. Traits attach to leader/regime
+  actions, not Jewish identity/people.
+  [Sebastian translation only; awaiting Joseph approval]
