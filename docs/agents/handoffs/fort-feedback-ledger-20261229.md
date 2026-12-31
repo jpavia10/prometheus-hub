@@ -1237,3 +1237,8 @@ owner-accepted.
   deplete and recover, seed must be saved/bought, stored food
   spoils without proper storage, animals need feed, shelter,
   and breeding stock. [outstanding/assigned]
+- Health/sanitation (Joseph yes): disease, sanitation,
+  clean water, waste, healers as real systems — forgiving
+  early, but density matters: crowded housing, bad drainage,
+  and no sewers/wells raise sickness as the town grows.
+  [outstanding/assigned]

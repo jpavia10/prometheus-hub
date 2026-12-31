@@ -187,6 +187,8 @@ Exact scope in `docs/agents/handoffs/neon-npc-identity-library-20261230.md`; sum
 
 - **Agriculture depth (Joseph yes):** soil quality, crop rotation, fallow, manure, irrigation, seed stock, pests, spoilage, livestock — fields deplete and recover, seed is saved or bought and physically stored, food spoils without proper storage, animals need feed/shelter/breeding stock. No infinite field yield.
 
+- **Health/sanitation (Joseph yes):** disease, sanitation, clean water, waste, healers as real systems — forgiving early, density matters: crowding, bad drainage, missing sewers/wells raise sickness as town grows. Visible causes, visible remedies.
+
 ## DELIVERY DISCIPLINE
 
 - Order is yours; coverage is not optional. Suggested spine: Section 1+2 foundations → Section 3 opening vertical slice (choose clearing → wagons → unload → camp → lumber camp → sawmill → three houses, every resource/person visibly accounted for) → Sections 5–6 → 9–11 → 10 → 4/8/13/14 throughout → Section 12 batches in parallel. Deviate if engineering judgment says so, and say why in the first PR.
