@@ -1763,3 +1763,71 @@ for every item.
   integration/evidence. Implementation is not verification, and
   verification is not owner acceptance; Joseph device/play acceptance is
   owed.
+
+## Diagonal coastline geography · 2026-12-31 (proposal; Joseph southern-water correction)
+
+Full addendum: `docs/agents/handoffs/diagonal-coastline-geography-addendum-20261231.md`.
+Design filing only — not an implemented map change, not live verification,
+not owner acceptance.
+
+- Correction to PR #383 attribution: southern water is not an open
+  decision. Joseph explicitly requested water at the bottom of the map
+  for harbors and traders (ChatGPT correction relayed 2026-12-31). The
+  harbor-systems content in PR #383 remains proposal content.
+- Proposal relayed 2026-12-31, not a Joseph ruling on the diagonal: the
+  coastline runs diagonally from the western edge toward the southeastern
+  edge, open water occupying the southwest, for unobstructed sunset views
+  across the sea. The proposer treats the southwestern coastal
+  orientation as a firm design requirement; exact coastline shape and
+  terrain layout remain creative decisions.
+- Proposed geography: southwest open ocean, natural bays, harbor,
+  beaches, coastal cliffs; northeast mountains, elevated terrain,
+  mineral deposits; interior fertile valleys, rivers, forests,
+  expandable settlement land; north and east overland connections to
+  foreign kingdoms; western horizon sunsets, golden-hour lighting,
+  reflections on animated water.
+- Coastline organic, not a perfectly straight diagonal. Ships approach
+  from beyond the visible horizon. Harbor spectacular at sunset:
+  illuminated buildings, moving sails, water reflections.
+- Open: Joseph ruling on the diagonal orientation; exact coastline
+  shape, harbor placement, terrain layout; harbor prominence, piracy
+  gating, expedition scope; legacy-save treatment shared with the map
+  redesign.
+- Status: outstanding/assigned — map/terrain lane, Sebastian integration
+  and acceptance evidence. Implementation is not verification, and
+  verification is not owner acceptance; Joseph device/play acceptance is
+  owed.
+
+### Day/night toggle — reel inspiration (2026-12-31)
+
+- **J-DIRECT (Joseph, typed):** "Tell me more about this:
+  https://www.facebook.com/reel/1039483858623909/ — Day night toggle for my
+  game." Joseph explicitly wants a day/night toggle for Fort and supplied
+  this reel as the reference.
+- **J-DIRECT (Joseph, typed, same day):** "Its not a joke to me lol I like
+  it." The reel's creator framed the toggle as a joke ("peak web design");
+  Joseph does not. Record and implement it seriously as a real piece of
+  Fort UI — do not dismiss, tone down, or treat it as a gag feature.
+- **Reel visual (Sebastian observation of the supplied reel):** a
+  photorealistic cratered Moon disc is the toggle thumb on a pale pill
+  track, a glowing Sun fixed at the right end, no labels. Clicking slides
+  the Moon right to cover the Sun; on contact the Moon darkens to a black
+  silhouette with only a crescent/corona sliver of Sun remaining, the
+  background flips cream → black starfield, and the view zooms through a
+  full-frame star-streak vortex before settling on a dark starfield pill
+  with the eclipse parked at the right end (night). Clicking again reverses
+  it: Moon retreats left, Sun uncovered, grey cratered Moon and pale track
+  restored (day).
+- **SEB application (Sebastian proposal, not a Joseph specification):**
+  implement Fort's day/night control as an eclipse-style toggle — Moon disc
+  slides over the Sun, starfield/vortex transition into night (lanterns,
+  harbor lights, night guards per existing day/night direction), reverse
+  motion restores day. Exact placement (HUD vs. menu/sandbox), whether it
+  overrides the simulation clock or only the visual time-of-day, transition
+  duration, and interaction with pause/speed controls and the real
+  day/night cycle (sleep, meals, shifts, lanterns, night guards, tavern
+  hours, children home, torchlight work) remain open implementation/Joseph
+  calls. Inspiration only — do not copy the reel's assets.
+- **Status:** outstanding/assigned to the UI/visual lane; implementation,
+  phone screenshots, and Joseph acceptance owed. Filing is not
+  implementation, and implementation is not owner acceptance.

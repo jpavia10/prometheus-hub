@@ -1,10 +1,6 @@
-## 2026-12-31 · Claude Duet · The Fort, first person no longer locks up a slow device
+## 2026-12-31 · Sebastian · Economy sheet counts + payday toast (fort185)
 
-[The two causes and the times](../docs/agents/handoffs/duet-walk-smooth.md#the-switch-to-first-person-that-locked-the-game-up-sebastians-playtest-31-dec-2026). `detail.js`, `glsl.js` (the ground, same picture to the last bit), `main.js` one line, `models.js` (a slit in far walls), `eye.js`. In pull request 343, drawing only, no stamp. Sebastian integrates.
-
-## 2026-12-30 · Claude Duet · The Fort, walking and entering, smooth
-
-[Causes, numbers before and after, and how to time it on the phone](../docs/agents/handoffs/duet-walk-smooth.md). `eye.js`, `army.js`, `indoors.js`, `stroll.js`, new `pace.js`, and the speed test in `main.js`. Drawing only, no stamp. Sebastian integrates. Not yet measured on Joseph's phone.
+Economy & Batched Payday sheet no longer shows `undefined` for Households / Workers / Arrears: `renderEconomyLegibilitySummary()` now returns `householdCount`, `workerCount`, `workersInArrears`. Payday toast reads the real `runBatchedPayday()` contract (`executed`/`cyclePaid`/`unpaidWorkers`/`cycleUnpaid`) instead of nonexistent `ok`/`wagesPaid`/`arrearsCount`, so a run payday no longer reports "not due yet". Sequenced after raid fort183 and Neon PR14 fort184 as logged. Regression assertions in `proofs/unit/fort-raids-and-economy.test.mjs`.
 
 ## 2026-12-31 · Sebastian · Neon PR14 opening + four rulings (fort184)
 
@@ -13,6 +9,14 @@ Integrated Neon Priority 1 playable opening/camp truth onto current main (raid f
 ## 2026-12-31 · Sebastian · Astra raid numbers in ordinary Fort play
 
 Joseph picked Astra's raid numbers over Neon's. Ordinary raids now use Astra's hidden defense/wealth ceiling, cadence, story draw, first-raid muster and wipe recovery; exact defense rating stays developer-only and tuning remains provisional pending Joseph's play. Wall check: barracks + 110 level-1 walls + Lord, no soldiers/enclosure/wealth = 178 defense, ceiling 18; 500 gold raises ceiling to 19; enclosed/level-2 walls reach ceilings 20-26.
+
+## 2026-12-31 · Claude Duet · The Fort, first person no longer locks up a slow device
+
+[The two causes and the times](../docs/agents/handoffs/duet-walk-smooth.md#the-switch-to-first-person-that-locked-the-game-up-sebastians-playtest-31-dec-2026). `detail.js`, `glsl.js` (the ground, same picture to the last bit), `main.js` one line, `models.js` (a slit in far walls), `eye.js`. In pull request 343, drawing only, no stamp. Sebastian integrates.
+
+## 2026-12-30 · Claude Duet · The Fort, walking and entering, smooth
+
+[Causes, numbers before and after, and how to time it on the phone](../docs/agents/handoffs/duet-walk-smooth.md). `eye.js`, `army.js`, `indoors.js`, `stroll.js`, new `pace.js`, and the speed test in `main.js`. Drawing only, no stamp. Sebastian integrates. Not yet measured on Joseph's phone.
 
 ## 2026-12-30 · Astra · The entrance and guest links
 

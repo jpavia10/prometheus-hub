@@ -213,6 +213,11 @@ test("Section 9: DeepEconomyLedger runs batched payday with strict gold conserva
   const summary = eco.renderEconomyLegibilitySummary();
   assert.equal(summary.wagesArrears, payday2.arrearsTotal);
   assert.equal(summary.status, PROVISIONAL_STATUS);
+  /* Economy sheet contract: counts the live UI renders must exist (were undefined) */
+  assert.equal(summary.householdCount, 2);
+  assert.equal(summary.workerCount, 2);
+  assert.equal(summary.workersInArrears, payday2.unpaidWorkers.length);
+  assert.ok(summary.workersInArrears > 0);
 
   const restored = DeepEconomyLedger.fromJSON(eco.toJSON());
   assert.equal(restored.totals.wagesArrears, eco.totals.wagesArrears);
