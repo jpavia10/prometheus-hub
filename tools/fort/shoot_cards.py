@@ -16,8 +16,8 @@ with sync_playwright() as p:
         try:
             q.evaluate(LAY, [*at, t])
             for w in ("before", "after"):
-                q.evaluate("(off) => { document.querySelector('#own').disabled = off; document.querySelector('#card').scrollTo(0, 9999); }", w == "before"); q.wait_for_timeout(120); print(t, w, json.dumps(q.evaluate(SAY)), flush=True)
-                if t in ("bathhouse", "market", "townhall", "warehouse"): shot(t + "_" + w)
+                q.evaluate("(off) => { document.querySelector('#own').disabled = off; document.querySelector('#card .own')?.scrollIntoView({ block: 'center' }); }", w == "before"); q.wait_for_timeout(120); print(t, w, json.dumps(q.evaluate(SAY)), flush=True)
+                if t in ("bathhouse", "market", "townhall", "road"): shot(t + "_" + w)
             q.evaluate("() => { const F = window.__fort; F.choose(null); F.mine.commit({ del: ['proof-card'] }); F.lay([]); F.C.R.census(); }")
         except Exception as e: print(t, "failed", str(e)[:400], flush=True)
     print("errors", er); b.close()
