@@ -653,8 +653,11 @@ owner-accepted.
   implementation in game. 8K-level quality/detail but not huge rendered
   files, because mostly compressed thumbnails; they will also live in the
   Argus album. Joseph wants work started immediately and explicitly does
-  not care that it is ambitious. [assigned: Neon, via fresh copy-paste
-  prompt from Sebastian in chat]
+  not care that it is ambitious. Exact prompt filed at
+  `docs/agents/handoffs/neon-npc-identity-library-20261230.md` (Joseph
+  approved filing it where Neon can be pointed at it; Neon has not read
+  or started it until Joseph points his task at the file or pastes it).
+  [assigned: Neon]
 - Rationale Joseph confirmed: the library fixes multiple problems
   because each identity can later expand with richer metadata, biography,
   and more variables as AI improves. Identities are durable expandable
