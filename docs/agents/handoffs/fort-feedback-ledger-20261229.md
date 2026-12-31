@@ -1178,4 +1178,8 @@ owner-accepted.
   work, feeding relationships and morale. Not a hard needs
   micromanagement layer; forgiving early per 1300-realism
   scaling.
+- Joseph agreed leisure increases the need to build
+  recreation buildings: as town/leisure demand grows,
+  recreation buildings become a real build pressure, not
+  decoration.
   [outstanding/assigned]
