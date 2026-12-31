@@ -1,3 +1,7 @@
+## 2026-12-31 · Sebastian · Economy sheet counts + payday toast (fort185)
+
+Economy & Batched Payday sheet no longer shows `undefined` for Households / Workers / Arrears: `renderEconomyLegibilitySummary()` now returns `householdCount`, `workerCount`, `workersInArrears`. Payday toast reads the real `runBatchedPayday()` contract (`executed`/`cyclePaid`/`unpaidWorkers`/`cycleUnpaid`) instead of nonexistent `ok`/`wagesPaid`/`arrearsCount`, so a run payday no longer reports "not due yet". Sequenced after raid fort183 and Neon PR14 fort184 as logged. Regression assertions in `proofs/unit/fort-raids-and-economy.test.mjs`.
+
 ## 2026-12-31 · Sebastian · Neon PR14 opening + four rulings (fort184)
 
 Integrated Neon Priority 1 playable opening/camp truth onto current main (raid fort183 preserved; Neon raid formula dropped). Joseph approved Sebastian Town Rating weights as provisional: pop 5, real building 10, upgrade 10, gold 0.02; tiers Hamlet 50/Village 120/Town 250/Fortified 450/City 800; king rumors 100/inspectors 300/armed force 800. Economy undefined fix sequences after this as fort185. Headless DOM boot: pop 0, valid clearing, 9 named settlers, 0 console errors; screenshot capture black in SwiftShader rig, Joseph phone acceptance owed.
@@ -6,13 +10,21 @@ Integrated Neon Priority 1 playable opening/camp truth onto current main (raid f
 
 Joseph picked Astra's raid numbers over Neon's. Ordinary raids now use Astra's hidden defense/wealth ceiling, cadence, story draw, first-raid muster and wipe recovery; exact defense rating stays developer-only and tuning remains provisional pending Joseph's play. Wall check: barracks + 110 level-1 walls + Lord, no soldiers/enclosure/wealth = 178 defense, ceiling 18; 500 gold raises ceiling to 19; enclosed/level-2 walls reach ceilings 20-26.
 
+## 2026-12-31 · Claude Duet · The Fort, first person no longer locks up a slow device
+
+[The two causes and the times](../docs/agents/handoffs/duet-walk-smooth.md#the-switch-to-first-person-that-locked-the-game-up-sebastians-playtest-31-dec-2026). `detail.js`, `glsl.js` (the ground, same picture to the last bit), `main.js` one line, `models.js` (a slit in far walls), `eye.js`. In pull request 343, drawing only, no stamp. Sebastian integrates.
+
+## 2026-12-30 · Claude Duet · The Fort, the controls
+
+[What he feels, and 750 walks before and after](../docs/agents/handoffs/duet-controls.md). New `feet.js`; `stroll.js`, `indoors.js`, and the near plane in `eye.js`. A pretended thumb, `tools/fort/thumb.mjs`, walks through any building and names what holds him. On top of the smooth walk (#343), no stamp. Sebastian integrates.
+
+## 2026-12-30 · Claude Duet · The Fort, walking and entering, smooth
+
+[Causes, numbers before and after, and how to time it on the phone](../docs/agents/handoffs/duet-walk-smooth.md). `eye.js`, `army.js`, `indoors.js`, `stroll.js`, new `pace.js`, and the speed test in `main.js`. Drawing only, no stamp. Sebastian integrates. Not yet measured on Joseph's phone.
+
 ## 2026-12-30 · Astra · The entrance and guest links
 
 [Access and testing](../docs/architecture/HUB-ACCESS.md). First Fire now travels through the harbor to the bronze seal. All 72 HTML entries reached the password screen in a clean local Chromium profile. Tested the seven-day limit, cross-tab lock, Kin workspaces, a wall placed in a guest Fort and offline reload. No physical handset measurement. Keep the enrollment, invitation fragments and browser sessions out of screenshots and test logs. The published source is public.
-
-## 2026-12-30 · Claude Duet · The Fort, furniture as its own layer (3 of 3)
-
-[The form a floor plan hands its rooms over in, the rules, and what was measured](../docs/agents/handoffs/duet-furniture.md). `furnish.js` puts furniture by rule into rooms of any shape on any mix of storeys: never in a door, on a stair or in the way between them. Nothing changes in the live game until Claude's floor plan is there; `?furniture=1` shows it in today's houses and `tools/fort/furniture.html` in any house you tap together.
 
 ## 2026-12-30 · Claude · Fort 181, lighter shadows on slow phones
 
@@ -2335,3 +2347,7 @@ Carbon CF-ARCH-01–03 (`721cf91`): roundhouse, cottage, house, townhouse and ma
 
 Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150 Carbon: single woodwatch dialog/camera, construction first choice, mine/charcoal/forge/smithy in completed-building Watch work, legacy grade-2 mine Cart. Combined local tests: ironworks+yard-raising+residential 35/35; full Fort unit suite 973/973. Stamp `fort151-places9-highwater3`; delivery check covers ironworks modules plus 512 plates. Captures/video remain on `astra/fort-ironworks`.
 
+## 2026-12-31 — Fort fort186: Neon PR15 phantom economy / persistence (Sebastian audit)
+- Neon PR15 reconciled onto fort185: invented household/worker removed, automatic payday (contract bug fixed so gold actually moves), physical named envoy (15g provisional, travel/arrival influence/return, founding-gated), live systems persist v2 + migration.
+- King attribution corrected: Joseph approved only Rumors 100 / Inspectors 300 / Armed Force 800; Tax/Tribute/Threats provisional, not Joseph-approved.
+- Registry 22 -> 27 provisional constants (wage/rent/tax/envoy). Joseph device acceptance owed; no 3D envoy walker yet.

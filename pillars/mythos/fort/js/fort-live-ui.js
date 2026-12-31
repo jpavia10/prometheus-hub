@@ -116,6 +116,40 @@ export function computeOpeningObjectivesState(R, blocks = []) {
   });
 }
 
+
+const HOUSING_TYPES = new Set(["house", "cottage", "townhouse", "roundhouse", "manor", "inn"]);
+
+/* Sync DeepEconomyLedger strictly from real standing houses & real assigned people.
+   Zero invented households or workers (Core Law — Priority 2). */
+export function syncEconomyFromRealm(R, blocks = []) {
+  if (!R || !R.deepEconomy) return null;
+  const eco = R.deepEconomy;
+  eco.treasuryGold = Math.max(0, Math.round(R.res?.gold || 0));
+  const list = Array.isArray(blocks) ? blocks : [];
+  const realHouses = list.filter((b) => b && HOUSING_TYPES.has(b.type));
+  const houseIds = realHouses.map((h) => `house_${h.id || `${h.x}_${h.y}`}`);
+  const houseSet = new Set(houseIds);
+  for (const [hid, h] of [...eco.households.entries()]) {
+    if (!houseSet.has(hid)) { eco.treasuryGold += Math.max(0, h.gold || 0); eco.households.delete(hid); }
+  }
+  realHouses.forEach((h, i) => {
+    if (!eco.households.has(houseIds[i])) {
+      eco.registerHousehold(houseIds[i], { gold: 0, rentPerCycle: getProvisional("economy.rent_per_cycle"), taxRate: getProvisional("economy.household_tax_rate") });
+    }
+  });
+  const assigned = R.assignments && R.assignments.byPerson ? R.assignments.byPerson : new Map();
+  for (const pid of [...eco.workers.keys()]) if (!assigned.has(pid) || !houseIds.length) eco.workers.delete(pid);
+  if (houseIds.length) {
+    for (const [personId, rec] of assigned.entries()) {
+      const workplaceId = typeof rec === "string" ? rec : rec?.buildingId;
+      const existing = eco.workers.get(personId);
+      if (!existing) eco.registerWorker(personId, { householdId: houseIds[0], workplaceId, wagePerCycle: getProvisional("economy.wage_per_cycle") });
+      else { existing.workplaceId = workplaceId; if (!eco.households.has(existing.householdId)) existing.householdId = houseIds[0]; }
+    }
+  }
+  return eco;
+}
+
 /* Ensure live Section 6/7/9/10 controllers exist on Realm without breaking save schema */
 export function ensureRealmLiveSystems(R) {
   if (!R) return null;
@@ -127,12 +161,6 @@ export function ensureRealmLiveSystems(R) {
     R.deepEconomy = new DeepEconomyLedger({
       treasuryGold: Math.max(0, Math.round(R.res?.gold || 0)),
       originLedger: R.originLedger || null,
-    });
-    R.deepEconomy.registerHousehold("hh_camp_elders", { gold: 12, rentPerCycle: 2, taxRate: 0.1 });
-    R.deepEconomy.registerWorker("wrk_camp_feller", {
-      householdId: "hh_camp_elders",
-      workplaceId: "camp_clearing",
-      wagePerCycle: 6,
     });
   }
   if (!R.otherLands) R.otherLands = new OtherLandsController();
@@ -523,80 +551,106 @@ export function installFortLiveUI({
 
   /* ---------- Economy & Batched Payday Sheet ---------- */
   function openEconomySheet() {
-    const eco = systems.deepEconomy;
+    const eco = syncEconomyFromRealm(R, getBlocks()) || systems.deepEconomy;
     const summary = eco.renderEconomyLegibilitySummary();
     const cadence = getProvisional("economy.payday_interval_days");
     const arrearsPenalty = getProvisional("economy.arrears_morale_penalty");
-
+    const currentDay = Math.floor((R.t || 0) / 60);
+    const nextPaydayDay = (eco.lastPaydayDay || 0) + cadence;
+    const daysLeft = Math.max(0, nextPaydayDay - currentDay);
     sheet(
       "deep-economy",
       "Economy & Batched Payday",
-      el("p", { class: "fine" }, `Payday every ${cadence} days · Arrears penalty -${arrearsPenalty} morale (${PROVISIONAL_STATUS}).`),
+      el("p", { class: "fine" }, `Automatic payday every ${cadence} game days (next: Day ${nextPaydayDay}, in ${daysLeft}d) · Arrears penalty -${arrearsPenalty} morale (${PROVISIONAL_STATUS}).`),
       el(
         "div",
         { class: "fort-stat-grid" },
-        el("div", {}, el("small", {}, "Treasury Gold"), el("b", {}, String(Math.round(summary.treasuryGold)))),
-        el("div", {}, el("small", {}, "Circulating Gold"), el("b", {}, String(Math.round(summary.totalCirculatingGold)))),
-        el("div", {}, el("small", {}, "Households"), el("b", {}, String(summary.householdCount))),
-        el("div", {}, el("small", {}, "Workers / Arrears"), el("b", {}, `${summary.workerCount} / ${summary.workersInArrears}`))
+        el("div", {}, el("small", {}, "Treasury Gold"), el("b", {}, String(Math.round(summary.treasuryGold || 0)))),
+        el("div", {}, el("small", {}, "Circulating Gold"), el("b", {}, String(Math.round(summary.totalCirculatingGold || 0)))),
+        el("div", {}, el("small", {}, "Real Households"), el("b", {}, String(summary.householdCount))),
+        el("div", {}, el("small", {}, "Assigned Workers / Arrears"), el("b", {}, `${summary.workerCount} / ${summary.workersInArrears}`))
       ),
+      summary.householdCount === 0
+        ? el("p", { class: "fine" }, "No houses standing yet. Households and wage ledgers populate only from real standing homes and assigned workers.")
+        : null,
       el(
         "div",
         { class: "acts" },
-        el(
-          "button",
-          {
-            type: "button",
-            class: "act go",
-            onclick: () => {
-              const nextDay = (eco.lastPaydayDay || 0) + cadence;
-              const res = eco.runBatchedPayday(nextDay);
-              toast?.(
-                res.ok
-                  ? `Payday Day ${nextDay}: paid ${res.wagesPaid}g, arrears ${res.arrearsCount}.`
-                  : "Payday not due yet.",
-                3600
-              );
-              openEconomySheet();
-            },
-          },
-          "Run Batched Payday"
-        ),
         el("button", { type: "button", class: "act", onclick: () => openTownHallSheet() }, "Town Hall"),
         el("button", { type: "button", class: "act", onclick: () => openInfluenceSheet() }, "Other Lands")
       )
     );
   }
 
+  function findAvailableEnvoy(ol) {
+    const busy = ol.getBusyEnvoyIds ? ol.getBusyEnvoyIds() : new Set();
+    const candidates = Array.isArray(R.opening?.refugees) ? R.opening.refugees : [];
+    for (const s of candidates) {
+      if (s && s.id && s.name && !busy.has(s.id)) return { id: s.id, name: s.name };
+    }
+    return null;
+  }
+
   /* ---------- Other Lands & Influence Sheet ---------- */
   function openInfluenceSheet() {
     const ol = systems.otherLands;
-    const rows = [...ol.lands.values()].map((land) =>
-      el(
+    const currentDay = Math.floor((R.t || 0) / 60);
+    const ENVOY_COST_GOLD = getProvisional("influence.envoy_cost_gold");
+    const founded = Boolean(R.opening?.established || R.opening?.phase === "camp_complete");
+    const activeEnvoys = (ol.inTransit || []).filter(
+      (t) => t.type === "trade_envoy" && (t.status === "en_route" || t.status === "returning")
+    );
+    const rows = [...ol.lands.values()].map((land) => {
+      const enRoute = activeEnvoys.find((e) => e.landId === land.id);
+      return el(
         "div",
         { class: "row" },
         el(
           "span",
           {},
           el("b", {}, `${land.name} · ${land.rulerName}`),
-          el("small", {}, `Stage: ${land.stage} · Influence ${Math.round(land.influence)} · Resentment ${Math.round(land.resentment)}`)
+          el(
+            "small",
+            {},
+            enRoute
+              ? `${enRoute.envoy.name} (${enRoute.status === "en_route" ? `arrives Day ${enRoute.arrivalDay}` : `returns Day ${enRoute.returnDay}`})`
+              : founded
+                ? `Stage: ${land.stage} · Influence ${Math.round(land.influence)} · ${land.travelDays || 3}d each way`
+                : "Found the camp before sending envoys."
+          )
         ),
         el(
           "button",
           {
             type: "button",
             class: "act",
+            disabled: Boolean(enRoute) || !founded,
             onclick: () => {
-              ol.visitLand(land.id, { day: Math.floor((R.t || 0) / 60) });
-              ol.applyInfluenceAction(land.id, "trade_dependence", 12, { day: Math.floor((R.t || 0) / 60) });
-              toast?.(`Sent trade envoy to ${land.name}.`, 3000);
+              const envoy = findAvailableEnvoy(ol);
+              if (!envoy) { toast?.("No available named settler to send as envoy.", 3400); return; }
+              const res = ol.dispatchTradeEnvoy({
+                landId: land.id,
+                envoy,
+                goldCost: ENVOY_COST_GOLD,
+                baseInfluence: getProvisional("influence.envoy_base_influence"),
+                store: R.res,
+                originLedger: R.originLedger || null,
+                assignmentRegistry: R.assignments || null,
+                day: currentDay,
+              });
+              if (!res.ok) {
+                toast?.(res.reason === "insufficient_gold" ? `Need ${ENVOY_COST_GOLD} gold to dispatch an envoy.` : `Envoy dispatch blocked: ${res.reason}.`, 3400);
+              } else {
+                C.keep?.();
+                toast?.(`${envoy.name} departed for ${land.name} (${ENVOY_COST_GOLD}g). Arrives Day ${res.transit.arrivalDay}, returns Day ${res.transit.returnDay}.`, 4200);
+              }
               openInfluenceSheet();
             },
           },
-          "Trade Envoy"
+          enRoute ? "En Route" : `Send Envoy (${ENVOY_COST_GOLD}g)`
         )
-      )
-    );
+      );
+    });
 
     const outletList = Object.values(POPULATION_OUTLET_TYPES)
       .map((o) => o.label)
