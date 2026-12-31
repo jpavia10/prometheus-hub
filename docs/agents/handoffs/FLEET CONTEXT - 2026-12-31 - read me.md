@@ -1,11 +1,44 @@
 # FLEET CONTEXT — 2026-12-31 — read me
 
+## SUPERSEDED ARCHITECTURE — READ FIRST
+
+**Do not reason from the old multi-AI map.** Joseph directly raised redoing
+the whole map as his single-player territory: fleet AI towns are not shown on
+his map by zooming out; other lands are separate/strategic, neighboring rulers
+are generic built-in computer AI rather than Joseph's fleet AIs, and arrivals
+enter physically from map edges (boat/harbor, mountains, forest). Joseph's
+Dec 30 wording preserved tentative could/maybe qualifiers and said keep/pivot
+useful AI-layer code, but the architectural consequence is binding for context:
+**AIs off Joseph's map + whole-map redo**. Missing this derailed ChatGPT's
+session. Southern water at the bottom/southern edge for harbors and traders is
+Joseph's explicit requirement, not an open proposal. Diagonal southwest coast
+orientation is ChatGPT-authored material Joseph explicitly adopted as truth
+on 2026-12-31 (J-ADOPTED:ChatGPT; see attribution audit finding 7); exact
+coastline shape/terrain layout remain creative decisions per the adopted
+text itself.
+
+Attribution classes are mandatory: **J-DIRECT** (Joseph typed/voice/tap),
+**J-APPROVED** (proposal Joseph explicitly approved), **J-PASTE:<source>**
+(Joseph relayed another AI; paste alone is not adoption),
+**J-ADOPTED:<source>** (another AI authored it; Joseph explicitly adopted it
+in his own words — treat as truth within its exact scope and internal
+qualifiers, but never quote it as Joseph-authored), **SEB** (Sebastian
+proposal/finding), **WORKER** (verification/implementation claim), **UNKNOWN**.
+On 2026-12-31 Joseph explicitly adopted the recent ChatGPT pastes as truth
+because ChatGPT's understanding had become very clear/on point: that covers
+the four layers, challenges, chosen priorities, shared journey system, and
+diagonal-coast geography in §3. It does not adopt Astra/Neon/Duet/Gemini
+pastes.
+Full line-by-line audit: `docs/agents/handoffs/fort-attribution-audit-20261230-31.md`.
+
 **One brief for every agent. Joseph should not have to relay Dec 30–31 Fort
 direction agent by agent.** Read this first, then check current `main` and open
 PRs before starting or pushing — state ages fast and parallel lanes collide.
 
 Attribution rule, binding: **Joseph's decisions** are separated from
-**Astra / ChatGPT / Neon / Duet / Sebastian proposals** throughout. Sebastian's
+**Astra / Neon / Duet / Sebastian proposals** throughout, and from
+**ChatGPT-authored, Joseph-adopted material** (J-ADOPTED:ChatGPT, §3), which
+is treated as truth but never misquoted as Joseph's own wording. Sebastian's
 interpretation is advisory, not Joseph's authoritative specification. Joseph's
 direct instructions supersede every recommendation here, including proposals
 Sebastian attributes to another agent. Implementation is not verification;
@@ -35,7 +68,8 @@ prosperity → influence over neighboring lands → becoming more powerful than
 the oppressor. The king ignores you until you matter, then notices, pressures,
 taxes, inspects, threatens, and may move against you.
 
-Four interconnected layers, one game (ChatGPT framing): **Settlement**
+Four interconnected layers, one game (ChatGPT-authored, Joseph-adopted
+2026-12-31): **Settlement**
 (physical construction, labor, production, storage, citizens), **Personal**
 (inhabit as Lord Joseph, explore buildings, interact), **Kingdom**
 (governance, progression, military, research, social development),
@@ -255,7 +289,12 @@ physical event; animations may batch, the event happens first.
   one dated brief in repo handoffs + Drive Sebastian folder, readback-verified
   both. Agents point at this file; Joseph relays one line.
 
-## 3. Agent proposals (not Joseph decisions)
+## 3. Agent proposals and Joseph-adopted ChatGPT material
+
+Astra/Neon/Duet/Sebastian items below are proposals, not Joseph decisions.
+The ChatGPT subsection and diagonal-coast geography are
+**J-ADOPTED:ChatGPT**: ChatGPT-authored, explicitly adopted by Joseph as
+truth on 2026-12-31, exact scope and internal qualifiers preserved.
 
 ### Astra
 - Revised order: P0 startup/integration repairs; P1 map/terrain redesign +
@@ -278,7 +317,8 @@ physical event; animations may batch, the event happens first.
   defenses, maritime expeditions, piracy; ships sail in, berth, dock, unload,
   reload, depart, journeys continuing strategically; tides/waves/wakes/
   sails/lanterns/weather seas.
-- **Diagonal coastline (2026-12-31, proposal; PR #387 open at brief time):**
+- **Diagonal coastline (ChatGPT-authored, Joseph-adopted 2026-12-31;
+  filed PR #387, merged PR #389):**
   coastline runs diagonally from western edge toward southeastern edge, open
   water in the southwest, unobstructed sunset views. Southwest: ocean, bays,
   harbor, beaches, coastal cliffs. Northeast: mountains, elevated terrain,
@@ -287,9 +327,10 @@ physical event; animations may batch, the event happens first.
   Organic coastline, never a straight diagonal; ships approach from beyond
   the horizon; harbor spectacular at sunset. Exact shape/layout creative.
   Southern water itself is Joseph's requirement (§2); the diagonal/SW
-  orientation is the proposal layer.
+  orientation is adopted ChatGPT material, with exact shape/layout still
+  creative decisions per the adopted text.
 
-### ChatGPT
+### ChatGPT — authored by ChatGPT, adopted by Joseph as truth 2026-12-31
 - Advisory stance (§ header). Four layers (§1). Challenges: merged map PRs are
   documentation, not playable terrain; passing tests ≠ enjoyable — Neon
   contracts must become observable gameplay, not panels; convincing NPC
@@ -309,7 +350,10 @@ physical event; animations may batch, the event happens first.
   preferences = Joseph's decisions, previous development must be preserved,
   every mechanic deserves implementation, or existing terrain/buildings/
   rendering are worth retaining. Objective: an exceptional game, not an
-  agent/feature/system count demonstration. Filed PR #386.
+  agent/feature/system count demonstration. Filed PR #386; Joseph adopted
+  this material as truth later on 2026-12-31. Adoption preserves its own
+  qualifiers: priorities are not a rigid sequence, and ChatGPT had not
+  independently verified merge state or implemented changes in that turn.
 
 ### Neon
 - Full-scope engineering, incremental compartmentalized PRs, Sebastian merges,
@@ -365,7 +409,8 @@ Merged on main at brief time (2026-12-31 ~10:52 PST, main `ced38d8`):
   under portraits-last.
 
 Open / pending at brief time:
-- PR #387 diagonal coastline geography addendum (docs; merge pending).
+- Diagonal coastline geography addendum merged PR #389; attribution audit
+  (incl. J-ADOPTED:ChatGPT correction) merged with this brief correction.
 - PR #378 Beacon raid approach (adapt to PR #380, rebase, CI, merge).
 - PR #343 → #351 Duet walking/controls; PR #358 furniture (conflicts);
   PR #310 Beacon frozen; PR #279 Gemini Cycles 35–44 (checks failing; later
@@ -430,8 +475,9 @@ locked placeholder, raid ruling + wall arithmetic, map/coastline/world
 addenda, southern-water correction + ChatGPT layers/priorities/journey
 (PR #386).
 
-**Unfiled or stale in the ledger at audit time — filed here:**
-1. Diagonal SW-coast geography (only in open PR #387, not on main).
+**Unfiled or stale in the ledger at audit time — filed here / in attribution audit:**
+1. Diagonal SW-coast geography (ChatGPT-authored, Joseph-adopted 2026-12-31;
+   filed PR #387, merged PR #389).
 2. Town Rating approved weights/tiers/king stages + PR14 merge (fort184) and
    PR #15 start (phantom economy + persistence).
 3. Economy `undefined`/payday defect + approved fix sequencing.
@@ -449,7 +495,8 @@ Advance +15s button.
 
 ## 7. Open Joseph calls (do not assume)
 
-Kingdom count, world size, exact geography/coastline shape, harbor
+Kingdom count, world size, exact geography/coastline shape (diagonal SW
+orientation itself is adopted, §3), harbor
 placement/prominence, piracy gating, expedition scope, campaign mechanics,
 foreign 3D visits vs strategic-only, AI-layer code reuse vs replacement,
 fleet alter-ego treatment/personalities, influence formulas, travel-time
