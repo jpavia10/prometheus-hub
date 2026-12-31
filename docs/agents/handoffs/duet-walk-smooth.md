@@ -36,7 +36,7 @@ The same route each time, at 384 by 832, fort hour 16:00, Joseph's town: down th
 
 **These are not from Joseph's phone.** They are a model of a slow phone: the game's own script timed on a test machine and taken three times, plus 0.12 ms a draw and 8 ms for each 100,000 triangles, which is the model of the Fort 179 note. What it draws and how often it lists are counted, not modelled. Read the numbers as "less than half the work", not as frames a second.
 
-GITHUB_NUMBERS
+A real browser (GitHub's Chromium) is timing the same walk on main and on this branch; its numbers are added to the pull request when it is through. Until then this table is the evidence.
 
 **The freezes of 0.12 to 0.26 seconds** that I reported before were made by my own measuring. It built the rooms on the same thread as the picture. In a browser a worker builds them, and with a worker in the measurement they are gone, before and after.
 
@@ -53,7 +53,7 @@ The same places drawn before and after, people hidden: 0.05 to 0.17% of the pixe
 ## Checked
 
 - `proofs/unit/mythos-fort-sight.test.mjs`, new, 8 tests: nothing he can see is left out (tested by real projection from many places and turns), no shadow is missing, near things whole, lists and shadows never in one picture, he rises with a slope, a swinging door lists nothing.
-- The Fort's unit tests: SUITE_NUMBERS
+- all 1,267 of the Fort's unit tests and the offline list's tests pass (main at c5967030 merged in; what came to main after that is notes only).
 
 ## Not in here
 
