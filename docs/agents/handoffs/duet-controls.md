@@ -57,6 +57,10 @@ Since fort180 some cards have buttons of words ("Faith & morale", "Treasury") in
 - A door wider than .17 and a stair with .16 of free floor at both ends (the ruler) need no leading at all. Then `guide` can go.
 - `Visit.step` is kept for the tests that use it.
 
+## The opening's goals lay on a building's card (31 December)
+
+Since Neon's live opening (fort182 to fort184) the panel with the opening's goals stands at the bottom left of a phone, just where a building's card opens, and one layer above it. The card's buttons couldn't be touched: FORT-1 waits thirty seconds for "Take down" and gives up, on main as well. During the walk the same panel shone through under the walk's own buttons. Two rules in `fort.css`: it steps aside while a card is open on a phone, and it goes with all the other panels when he walks, watches the town or watches the woodcutters. It comes back by itself. Nothing of the opening is changed.
+
 ## For Sebastian
 
 - After 343, by merge, no rebase. `sw.js` has one more file in its list, `feet.js`.
