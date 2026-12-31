@@ -1,3 +1,7 @@
+## 2026-12-30 · Claude Duet · The Fort, the controls
+
+[What he feels, and 750 walks before and after](../docs/agents/handoffs/duet-controls.md). New `feet.js`; `stroll.js`, `indoors.js`, and the near plane in `eye.js`. A pretended thumb, `tools/fort/thumb.mjs`, walks through any building and names what holds him. On top of the smooth walk (#343), no stamp. Sebastian integrates.
+
 ## 2026-12-30 · Claude Duet · The Fort, walking and entering, smooth
 
 [Causes, numbers before and after, and how to time it on the phone](../docs/agents/handoffs/duet-walk-smooth.md). `eye.js`, `army.js`, `indoors.js`, `stroll.js`, new `pace.js`, and the speed test in `main.js`. Drawing only, no stamp. Sebastian integrates. Not yet measured on Joseph's phone.
