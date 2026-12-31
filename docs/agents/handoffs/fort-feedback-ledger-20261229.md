@@ -885,3 +885,42 @@ owner-accepted.
   wages/payment plus logical material resources, purpose explicit,
   economy needed. Preserve "maybe"; exact costs not approved.
   [outstanding/assigned]
+
+**Deep economy and visible batched payday (Joseph-approved, direct)**
+- Joseph said "Lock it in," approving Sebastian's recommendation.
+- Deep economy: wages, taxes, rents, market prices, and household
+  money circulating through the town.
+- Visible batched payday once per pay cycle, not animation spam:
+  workers and/or a paymaster physically move between treasury,
+  workplace, and homes. Wages leave the treasury, household money
+  rises, and that money is spent on food, rent, tools, and market
+  goods, with taxes flowing back.
+- If the treasury cannot pay, arrears are visible: morale drops,
+  research slows, specialists may leave, and unrest grows.
+- Research materials are delivered physically and consumed in
+  prototypes, tests, books, instruments, or failed attempts, so the
+  purpose of every resource cost is intelligible to the player.
+- Correction: PR #344 recorded the ratings, research, and armory
+  direction; it did not contain this deep-economy choice. This
+  entry is the Joseph-approved record of that decision.
+  [outstanding/assigned]
+
+**Visible development tier and progression unlocks (Joseph-approved, direct)**
+- Joseph approved the visible development tier/ledger: "Oh yeah."
+- Development rating is visible as a diegetic tier in the world,
+  with the exact score, breakdown, and recent changes available in
+  the town hall / city ledger. Defense rating remains hidden.
+- Joseph's progression direction, detail preserved:
+  - Only so many things at first; they show up over time.
+  - Once the player reaches certain goals, new things unlock.
+  - Rewards.
+  - Mysterious people bringing gifts and stuff.
+  - Certain traders do not come until certain points.
+  - Certain events do not happen until certain times.
+  - The king will not bully the player until a certain point:
+    "Oh, we're starting to notice you out there type shit."
+- Record: progression unlocks, events, traders, rewards, mysterious
+  gift-bringers, and king/oppressor attention are gated by goals /
+  development points. Thresholds were not specified; do not invent
+  them.
+  [outstanding/assigned]
