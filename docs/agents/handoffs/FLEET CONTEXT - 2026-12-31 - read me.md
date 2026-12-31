@@ -229,6 +229,25 @@ physical event; animations may batch, the event happens first.
   resources, population spawning, time/season/weather/raid/event/research/
   influence/king controls, instant-build toggles; nothing contaminates the
   normal town.
+- **Day/night toggle (2026-12-31, J-DIRECT, serious):** Joseph supplied
+  https://www.facebook.com/reel/1039483858623909/ and said "Day night toggle
+  for my game," then, when Sebastian noted the creator framed it as a joke,
+  "Its not a joke to me lol I like it." Record and implement it seriously —
+  a real, memorable piece of Fort UI, not a gag. Reel visual (Sebastian
+  observation): a cratered Moon thumb slides across a pill track to cover a
+  fixed glowing Sun; contact becomes an eclipse (black disc, crescent
+  corona), the view zooms through a star-streak vortex, and night settles as
+  a dark starfield track with the eclipse parked at the right end; reversing
+  uncovers the Sun and restores day. Inspiration only — do not copy the
+  reel's assets. SEB application (proposal, not Joseph specification):
+  eclipse-style toggle for Fort's day/night control, night state carrying
+  lanterns/harbor lights/night guards per the existing day/night direction.
+  Open Joseph/implementation calls: placement (HUD vs menu/sandbox),
+  whether it overrides the simulation clock or only visual time-of-day,
+  transition duration, interaction with pause/speed and the real day/night
+  cycle (sleep/meals/shifts/lanterns/guards/tavern hours). Status:
+  outstanding/assigned UI/visual lane; implementation, phone screenshots,
+  and Joseph acceptance owed. Filing is not implementation.
 
 ### Research, economy, society, magic
 - Research in every building where logical ("I just decided I want all
