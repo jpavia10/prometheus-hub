@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort-beacon-approach-20261231-1844",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53014741467",
+   "before": {
+    "ref": "main",
+    "commit": "ee4aebb565457f55f19e46f91eade1acf36d0c56"
+   },
+   "after": {
+    "ref": "astra/fort-beacon-approach",
+    "commit": "428b200fcf1af16d3190e310aa85cdd24d0f9afe"
+   },
+   "taken": "2026-12-31T18:49:09Z"
+  },
+  {
    "label": "astra-fort-opening-repair-20261231-1822",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53012795124",
