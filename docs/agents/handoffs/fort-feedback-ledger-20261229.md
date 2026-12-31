@@ -975,4 +975,25 @@ owner-accepted.
   egos may be based on Joseph's fleet AIs as Easter eggs; the
   roster and lands are expandable later; the core simulation
   remains generic computer AI.
+- Joseph added that, since the fleet AIs are all contributing,
+  they can all have a place in it. Sebastian as "integrator" is
+  boring considering the transparent alien; there is a way to do
+  it, but personalities are not important right now. Record:
+  fleet alter egos all may have a place; do not reduce Sebastian
+  to a boring integrator label; ruler personalities are deferred,
+  not a current priority.
+  [outstanding/assigned]
+
+**No resource pop-in — everything has a visual origin (Joseph, direct core law)**
+- Joseph: "Everything has to have a visual. Especially when it
+  comes down to resources. Resources cannot and will never pop
+  out of thin air. They either came from extraction production or
+  some sort of off off map to map animation whether that's a
+  caravan or an alien spaceship. I don't care. Whatever it is is
+  it happened, right? That's how it came."
+- Record as core law: no resource spawn/pop-in. Every resource
+  origin must be visible: extraction, production, or an
+  off-map-to-map arrival animation such as a caravan or alien
+  spaceship. The player must be able to see that it happened and
+  how it came.
   [outstanding/assigned]
