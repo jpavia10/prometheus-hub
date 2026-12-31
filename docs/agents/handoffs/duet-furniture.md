@@ -31,7 +31,7 @@ Nothing changes in the live game with this pull request. The layer is switched o
 
 What comes back: `set` (what, x, z, a, w, d, seats), `ways` (the paths it kept free), `apart` (doors or stairs nobody can get to: a fault in the plan, the rest is furnished all the same) and `left` (what there was no room for).
 
-To switch it on: call `drawSet(B, furnish(room).set, y, seed, seatsOf)` for each room where you draw your floors, add `furnish.js` to the list in `sw.js`, and take out `FIT`, `Room.wall` and the rest of today's rule when no building uses them any more. In the game use `furnishing(room)`, the same work in small steps, so that a large house never holds up a picture.
+`furnish.js` and `ruler.js` are in the list in `sw.js` already. To switch it on: call `drawSet(B, furnish(room).set, y, seed, seatsOf)` for each room where you draw your floors, and take out `FIT`, `Room.wall` and the rest of today's rule when no building uses them any more. In the game use `furnishing(room)`, the same work in small steps, so that a large house never holds up a picture.
 
 ## The rules it keeps
 
@@ -67,7 +67,7 @@ The tests look at the result from outside, with sums of their own.
 
 A house of four by four tiles with three storeys takes about 200 ms of work on this machine, cut into about 1,000 steps: the slowest 5 percent take 1 ms or more, the longest 6 ms. A one-room house takes 10 to 15 ms in all. In the game today the switch does it in one go and keeps the result; that is for looking only, so use `furnishing(room)`.
 
-The fuller rooms are about half as many triangles again for the one floor that is open (3,100 on average instead of 2,200), which is one percent of a picture in the street.
+Fuller rooms are more to draw, for the one floor that is open: 4,000 triangles on average instead of 2,200, over 181 floors of today's buildings. In the street nothing changes, since no room is drawn from there.
 
 ## Not done here
 
