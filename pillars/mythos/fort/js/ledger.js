@@ -87,8 +87,37 @@ export const LOC_ICONS = Object.freeze({
   transit:  "M4 15h13l2-5H6l-2 5zm2 3a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm10 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z",
   yard:     "M4 17h16M6 14h12M8 11h8M10 8h4",
   site:     "M5 19h14M7 19V9l5-4 5 4v10",
+  firewood: "M12 3c2 2.5 3.5 4.5 3.5 7a3.5 3.5 0 0 1-7 0c0-2.5 1.5-4.5 3.5-7zM5 17l14 3M19 17L5 20",
   overflow: "M12 4v10m0 4h.01M4 19h16",
 });
+
+/* Namespace-safe inline SVG helper so icons actually render in real browsers (HTML createElement("svg") is invisible) while staying testable in Node. */
+function svgEl(el, cls, d, { stroke = "currentColor", size = 15, attrs = {} } = {}) {
+  if (typeof document !== "undefined" && typeof document.createElementNS === "function") {
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", cls);
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", String(size));
+    svg.setAttribute("height", String(size));
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", stroke);
+    svg.setAttribute("stroke-width", "1.8");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    for (const [k, v] of Object.entries(attrs)) if (v != null) svg.setAttribute(k, String(v));
+    const path = document.createElementNS(NS, "path");
+    path.setAttribute("d", d);
+    svg.appendChild(path);
+    return svg;
+  }
+  return el("svg", {
+    class: cls, viewBox: "0 0 24 24", width: String(size), height: String(size),
+    fill: "none", stroke, "stroke-width": "1.8", "stroke-linecap": "round",
+    "stroke-linejoin": "round", "aria-hidden": "true", ...attrs,
+  }, el("path", { d }));
+}
 
 export function subResourceIcon(el, faces, key, cls = "sp-ic") {
   if (faces && typeof faces.good === "function" && SHEET.includes(key)) {
@@ -157,18 +186,22 @@ function buildLocations(R, r) {
     if (allStores.length) {
       const grouped = new Map();
       const labels = { warehouse: "Warehouse", granary: "Granary", keep: "Keep vault", treasury: "Treasury", camp: "Camp stores" };
+      let fwStored = 0, fwCapTotal = 0;
       for (const b of allStores) {
         let amt = 0;
         const st = b.goods || b.stored || {};
+        const capObj = (b.capacity && (b.capacity.res || b.capacity)) || {};
         if (r === "wood") {
-          amt = (st.logs || 0) + (st.beams || 0) + (st.planks || 0) + (st.firewood || 0);
+          /* fort177 D1: Only logs, beams, and planks share cap.wood; firewood has its own separate ware cap (inventory.js). */
+          amt = (st.logs || 0) + (st.beams || 0) + (st.planks || 0);
+          fwStored += st.firewood || 0;
+          fwCapTotal += capObj.firewood || 0;
         } else if (r === "food") {
           const ld = b.larder && Object.keys(b.larder).length ? b.larder : st;
           for (const k in ld) if (k === "food" || FOOD_LARDER_SET.has(k) || FOOD_WARES.includes(k)) amt += ld[k] || 0;
         } else {
           amt = st[r] || 0;
         }
-        const capObj = (b.capacity && (b.capacity.res || b.capacity)) || {};
         const capFor = capObj[r] || 0;
         if (amt < 0.5 && capFor <= 0) continue;
         const type = b.type || "store";
@@ -195,10 +228,23 @@ function buildLocations(R, r) {
           detail: c > 0 ? `${a.toLocaleString("en-US")} / ${c.toLocaleString("en-US")}` : a.toLocaleString("en-US"),
         });
       }
+      if (r === "wood" && (fwStored >= 0.5 || fwCapTotal > 0)) {
+        const fa = Math.floor(fwStored);
+        const fc = Math.floor(fwCapTotal || (R.cap && R.cap.firewood) || 0);
+        locs.push({
+          key: "store:firewood",
+          kind: "firewood",
+          label: "Firewood stacks",
+          amount: fa,
+          cap: fc,
+          separateCap: true,
+          detail: fc > 0 ? `${fa.toLocaleString("en-US")} / ${fc.toLocaleString("en-US")} (separate cap)` : fa.toLocaleString("en-US"),
+        });
+      }
     }
     if (alloc && alloc.overflow) {
       let ov = 0;
-      if (r === "wood") ov = (alloc.overflow.logs || 0) + (alloc.overflow.beams || 0) + (alloc.overflow.planks || 0) + (alloc.overflow.firewood || 0);
+      if (r === "wood") ov = (alloc.overflow.logs || 0) + (alloc.overflow.beams || 0) + (alloc.overflow.planks || 0);
       else ov = alloc.overflow[r] || 0;
       if (ov >= 1) {
         locs.push({
@@ -208,6 +254,17 @@ function buildLocations(R, r) {
           amount: Math.floor(ov),
           cap: 0,
           detail: `${Math.floor(ov).toLocaleString("en-US")} awaiting storage`,
+        });
+      }
+      if (r === "wood" && (alloc.overflow.firewood || 0) >= 1) {
+        const fov = Math.floor(alloc.overflow.firewood);
+        locs.push({
+          key: "overflow:firewood",
+          kind: "overflow",
+          label: "Firewood over cap",
+          amount: fov,
+          cap: 0,
+          detail: `${fov.toLocaleString("en-US")} awaiting storage`,
         });
       }
     }
@@ -359,7 +416,7 @@ export function capWasteFor(R, r, n = Math.floor(R?.res?.[r] || 0), c = Math.flo
     headline = r === "gold" ? `Treasury full · ${rateText}` : `Storage full · ${rateText}`;
     detail = r === "gold"
       ? `Town gold is at cap (${n.toLocaleString("en-US")}/${c.toLocaleString("en-US")}); surplus coin is lost.`
-      : `Town ${r} is at cap (${n.toLocaleString("en-US")}/${c.toLocaleString("en-US")}); producers halt once their yards fill.`;
+      : `Town ${r} is at cap (${n.toLocaleString("en-US")}/${c.toLocaleString("en-US")}); nominal ${wasteRate >= 0.5 ? `~${wasteRate < 10 ? wasteRate.toFixed(1) : big(wasteRate)}/min ` : ""}output halts once yards fill.`;
     suggestion = r === "gold"
       ? `Spend gold or expand vault space. ${expand}`
       : `Production halts at capacity at both ends. ${expand}`;
@@ -534,6 +591,23 @@ export function storeBreakdown(R, r, opts = {}) {
     }
   }
   const capWaste = capWasteFor(R, r, n, c, rateValue);
+  /* fort177 D1: Never show a positive "+X a minute" badge directly above a "Storage full · halted" banner. */
+  let displayRate = rate;
+  let displayRateClass = rateClass;
+  if (capWaste.active && capWaste.storageFull && rateValue > 0.05) {
+    displayRate = r === "gold" ? "At cap · surplus lost" : "Halted (cap full)";
+    displayRateClass = "warn";
+  } else if (capWaste.active && capWaste.producersFull && !capWaste.storageFull) {
+    const haltedN = capWaste.fullProducers.length;
+    if (rateValue > 0.05) {
+      const num = rateValue < 10 ? rateValue.toFixed(1) : big(rateValue);
+      displayRate = `~+${num}/min · ${haltedN} halted`;
+      displayRateClass = "warn";
+    } else if (Math.abs(rateValue) < 0.05) {
+      displayRate = `Halted (${haltedN} full)`;
+      displayRateClass = "warn";
+    }
+  }
   const winterFood = r === "food" ? winterFoodForecast(R, opts) : null;
   const lines = [
     summary,
@@ -541,27 +615,27 @@ export function storeBreakdown(R, r, opts = {}) {
     ...(winterFood && winterFood.showInDropdown ? [`${winterFood.headline}. ${winterFood.caravanLine}`] : []),
     ...(kinds ? [kinds] : []),
     ...(inHomes ? [inHomes] : []),
-    rate,
+    displayRate,
     recent,
   ];
   const sig = JSON.stringify({
-    r, n, c, status, rate, recent,
+    r, n, c, status, rate: displayRate, recent,
     cw: capWaste.active ? [capWaste.headline, capWaste.detail] : null,
     wf: winterFood && winterFood.showInDropdown ? [winterFood.headline, winterFood.caravanLine] : null,
     items: items.map((i) => [i.key, i.amount, i.cap]),
     locs: locations.map((l) => [l.key, l.amount, l.cap, l.detail]),
   });
-  return { resource: r, title, amount: n, cap: c, pct, status, summary, kinds, rate, rateValue, rateClass, recent, recentMinutes: m, recentItems, items, locations, capWaste, winterFood, lines, text: lines.join("\n"), sig };
+  return { resource: r, title, amount: n, cap: c, pct, status, summary, kinds, rate, displayRate, rateValue, rateClass, displayRateClass, recent, recentMinutes: m, recentItems, items, locations, capWaste, winterFood, lines, text: lines.join("\n"), sig };
 }
 
 /* Crafted phone-first store breakdown DOM builder used by #store-pop in army.js */
-export function renderStorePop(el, faces, info, { onOpenCarriers = null, carrierSummary = null } = {}) {
+export function renderStorePop(el, faces, info, { onOpenCarriers = null, carrierSummary = null, onOpenTreasury = null } = {}) {
   const barFill = el("u");
   barFill.style.width = `${info.pct}%`;
   const capBlock = el("div", { class: `sp-cap st-${info.status}` },
     el("div", { class: "sp-cap-row" },
       el("span", { class: "sp-amt" }, el("b", {}, info.amount.toLocaleString("en-US")), el("small", {}, ` / ${info.cap.toLocaleString("en-US")}`)),
-      el("span", { class: `sp-rate ${info.rateClass}` }, info.rate)
+      el("span", { class: `sp-rate ${info.displayRateClass || info.rateClass}` }, info.displayRate || info.rate)
     ),
     el("div", { class: "sp-bar", role: "progressbar", "aria-valuenow": String(info.amount), "aria-valuemax": String(info.cap), "aria-label": info.summary }, barFill)
   );
@@ -586,8 +660,7 @@ export function renderStorePop(el, faces, info, { onOpenCarriers = null, carrier
       : el("span", { class: "sp-muted" }, "No change in the last 5m")
   );
 
-  const locIcon = (kind) => el("svg", { class: "sp-loc-ic", viewBox: "0 0 24 24", width: "15", height: "15", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" },
-    el("path", { d: LOC_ICONS[kind] || LOC_ICONS.store }));
+  const locIcon = (kind) => svgEl(el, "sp-loc-ic", LOC_ICONS[kind] || LOC_ICONS.store, { size: 15 });
 
   const locBlock = info.locations.length ? el("div", { class: "sp-locs" },
     el("span", { class: "sp-sec-h" }, "Where it is"),
@@ -620,6 +693,15 @@ export function renderStorePop(el, faces, info, { onOpenCarriers = null, carrier
     el("p", { class: "sp-alert-tip" }, info.winterFood.caravanLine)
   ) : null;
 
+  const treasuryBtn = onOpenTreasury && info.resource === "gold" ? el("button", {
+    type: "button",
+    class: "sp-carriers-btn sp-treasury-btn",
+    "data-open-treasury": "1",
+    onclick: onOpenTreasury,
+  },
+    el("span", {}, "Treasury & forecast"),
+    el("em", {}, "Income, upkeep & days ›")
+  ) : null;
   const carrierBtn = onOpenCarriers ? el("button", {
     type: "button",
     class: `sp-carriers-btn${carrierSummary && carrierSummary.tone !== "ok" ? ` sp-c-${carrierSummary.tone}` : ""}`,
@@ -629,7 +711,7 @@ export function renderStorePop(el, faces, info, { onOpenCarriers = null, carrier
     el("span", {}, "Carriers & delivery queue"),
     el("em", {}, carrierSummary ? `${carrierSummary.label} ›` : "Inspect ›")
   ) : null;
-  return [capBlock, wasteBlock, winterBlock, itemsGrid, locBlock, recentBlock, carrierBtn].filter(Boolean);
+  return [capBlock, wasteBlock, winterBlock, itemsGrid, locBlock, recentBlock, treasuryBtn, carrierBtn].filter(Boolean);
 }
 
 /* and under it, across the page: whether it is full and what then, and the two or three reasons it has risen or fallen lately */
@@ -683,9 +765,7 @@ export function homesRow(el, R) {
   const t = R.homes.totals();
   if (!t.count) return [];
   const fmt = (g) => `${Math.floor(t.have[g] || 0).toLocaleString("en-US")}/${Math.floor(t.cap[g] || 0).toLocaleString("en-US")}`;
-  const ic = (g) => HOME_ICONS[g]
-    ? el("svg", { class: "hs-ic", viewBox: "0 0 24 24", width: "14", height: "14", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "aria-hidden": "true" }, el("path", { d: HOME_ICONS[g] }))
-    : null;
+  const ic = (g) => HOME_ICONS[g] ? svgEl(el, "hs-ic", HOME_ICONS[g], { size: 14 }) : null;
   return [
     el("h3", {}, "Home storage"),
     el("p", { class: "homesay" }, `Across ${t.count} ${t.count === 1 ? "home" : "homes"}: Food ${fmt("food")}, Firewood ${fmt("firewood")}, Spare clothes ${fmt("clothes")}, Water ${fmt("water")}, Tools ${fmt("tools")}, Blankets ${fmt("blankets")}.`),
@@ -698,9 +778,7 @@ export function homeCardBlock(el, homes, b) {
   if (!homes || !b) return [];
   const rows = homes.cardRows(b);
   if (!rows.length) return [];
-  const ic = (g) => HOME_ICONS[g]
-    ? el("svg", { class: "hs-ic", viewBox: "0 0 24 24", width: "14", height: "14", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "aria-hidden": "true" }, el("path", { d: HOME_ICONS[g] }))
-    : null;
+  const ic = (g) => HOME_ICONS[g] ? svgEl(el, "hs-ic", HOME_ICONS[g], { size: 14 }) : null;
   const beds=gardenTiles(b);
   return [
     ...(beds?[el("p",{class:"garden-yield"},beds+" garden "+(beds===1?"tile":"tiles")+" · "+beds+" food per day when the pantry has room")]:[]),

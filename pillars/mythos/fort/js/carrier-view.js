@@ -274,7 +274,7 @@ export function computeCarrierView(R) {
   };
 }
 
-export function renderCarrierViewSheet(el, faces, data, { onGoTo, onRefresh, onClose } = {}) {
+export function renderCarrierViewSheet(el, faces, data, { onGoTo, onOpenRoads, onRefresh, onClose } = {}) {
   const f = data.fleet;
   const q = data.queue;
   const nodes = [];
@@ -365,6 +365,7 @@ export function renderCarrierViewSheet(el, faces, data, { onGoTo, onRefresh, onC
 
   // 5. Actions
   nodes.push(el("div", { class: "acts" },
+    onOpenRoads ? el("button", { type: "button", class: "act", onclick: onOpenRoads }, "Roads & paths") : null,
     onRefresh ? el("button", { type: "button", class: "act", onclick: onRefresh }, "Refresh") : null,
     onClose ? el("button", { type: "button", class: "act go", onclick: onClose }, "Close") : null
   ));
