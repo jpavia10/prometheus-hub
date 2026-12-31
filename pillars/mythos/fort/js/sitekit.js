@@ -146,13 +146,13 @@ const R = 8; /* so many steps to a tile */
 export class Ways {
   /* job: { inside, box or span, stage }; near(x, y): something else stands on that tile */
   constructor(job) {
+    this.F = new Map(); /* worked out on the other thread already */ if (job.grid) { [this.x, this.z, this.w, this.d, this.B] = job.grid; return; }
     const st = job.stage, [x0, z0, x1, z1] = job.span; let a = x0, b = z0, c = x1, d = z1;
     for (const p of [...(st ? [...Object.values(st.goods).map((g) => g.at), ...(st.prep ? [st.prep.saw.at, st.prep.mix.at] : []), [st.yard.x, st.yard.z]] : []), job.yard]) { a = Math.min(a, p[0]); b = Math.min(b, p[1]); c = Math.max(c, p[0]); d = Math.max(d, p[1]); }
     this.x = Math.floor(a) - 1; this.z = Math.floor(b) - 1; this.w = (Math.ceil(c) + 1 - this.x) * R + 1; this.d = (Math.ceil(d) + 1 - this.z) * R + 1;
     /* 1: a wall or a stack. 2: the house next door. He goes round them wherever there is a way round; a yard that is being walled in all round has none, and he steps over */
     const B = this.B = new Uint8Array(this.w * this.d), far = new Set((job.near || []).map((k) => k)), m = .035, in1 = job.inside;
     for (let j = 0; j < this.d; j++) for (let i = 0; i < this.w; i++) { const x = this.x + i / R, z = this.z + j / R; if (in1(x + m, z + m) || in1(x - m, z - m) || in1(x + m, z - m) || in1(x - m, z + m) || st && onStacks(st, x, z, .035)) B[i + j * this.w] = 1; else if (far.size && far.has(Math.floor(x) + "," + Math.floor(z)) && Math.abs(fr(x) - .5) < .42 && Math.abs(fr(z) - .5) < .42) B[i + j * this.w] = 2; }
-    this.F = new Map();
   }
   at(k) { return [this.x + (k % this.w) / R, this.z + Math.floor(k / this.w) / R]; }
   /* the open step nearest to a spot */
