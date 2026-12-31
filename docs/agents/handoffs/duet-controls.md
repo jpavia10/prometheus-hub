@@ -59,7 +59,7 @@ Since fort180 some cards have buttons of words ("Faith & morale", "Treasury") in
 
 ## The opening's goals lay on a building's card (31 December)
 
-Since Neon's live opening (fort182 to fort184) the panel with the opening's goals stands at the bottom left of a phone, just where a building's card opens, and one layer above it. The card's buttons couldn't be touched: FORT-1 waits thirty seconds for "Take down" and gives up, on main as well. During the walk the same panel shone through under the walk's own buttons. Two rules in `fort.css`: it steps aside while a card is open on a phone, and it goes with all the other panels when he walks, watches the town or watches the woodcutters. It comes back by itself. Nothing of the opening is changed.
+Since Neon's live opening (fort182 to fort184) the panel with the opening's goals stands at the bottom left of a phone, just where a building's card opens, and one layer above it. The card's buttons couldn't be touched: FORT-1 waits thirty seconds for "Take down" and gives up, on main as well. During the walk the same panel shone through under the walk's own buttons. Two rules in `fort.css`: it steps aside while a card is open on a phone, and it goes with all the other panels when he walks, watches the town or watches the woodcutters. It comes back by itself. Nothing of the opening is changed. In GitHub's browser at 384 by 832: before, "Take down" is covered by the panel; now it can be touched. Picture: `5-opening-goals-off-the-card.webp`.
 
 ## For Sebastian
 
