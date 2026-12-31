@@ -14,7 +14,8 @@ Stands on Claude's houses (`claude/fort-houses-plan`, a43a9aac), and so on #358.
 | `furnish.js` | The loom's bench counts as part of it. It stood in a narrow way before |
 | `inside.js` | `.walk`, the old rooms one to a tile, is gone, as Claude's note asks |
 | `tools/fort/thumb.mjs` | The pretended thumb also walks houses of any shape, `player("house", 3, 0, "12/20", face)`, up every stair of every part |
-| `proofs/unit/mythos-fort-walkplan.test.mjs` | 9 tests |
+| `tools/fort/inspect/navgrid.mjs`, `geometry-probe.mjs` | The Fort Inspector looks at a planned house by its plan too: rooms by their outline, doors and the ends of the stairs where the plan has them. It looked for a doorway in the middle of every tile |
+| `proofs/unit/mythos-fort-walkplan.test.mjs` | 11 tests |
 
 ## How it works now
 
@@ -25,15 +26,17 @@ Stands on Claude's houses (`claude/fort-houses-plan`, a43a9aac), and so on #358.
 
 ## What it was tried on
 
-- All 237 shapes there are on two by two tiles and on up to three in a row, and 22 larger ones (`321/100`, `333/303/333`, `1111/1221/1331/1111`, ...), with the door on any side and at all five levels: 6,230 walks by a pretended thumb, in at the door from four sides, to the far end of every room, up every stair and down again, round the house, and the same with the buttons. **No fault**: he never sticks for longer than .3 s, no door is late, the camera is in no wall.
+- All 237 shapes there are on two by two tiles and on up to three in a row, and 22 larger ones (`321/100`, `333/303/333`, `1111/1221/1331/1111`, ...), with the door on any side and at all five levels: 6,235 walks by a pretended thumb, in at the door from four sides, to the far end of every room, up every stair and down again, round the house, and the same with the buttons. **No fault**: he never sticks for longer than .3 s, no door is late, the camera is in no wall.
 - 1,931 rooms: in all but one he can walk round more than four fifths of the free floor.
-- A floor of a plan is ready sooner than one of the old kind, because nothing has to be found: a large house takes 280 ms in all, spread over 40 small steps, the longest 70 ms, and all of it in the other thread.
+- It takes about as long to get a house ready as before: `321/100` 197 ms instead of 170, `12/20` 128 instead of 121, two tiles 49 instead of 60; only the very largest, 16 tiles, 756 instead of 482. It is done in more and smaller steps, in the other thread.
 
 ## For Claude: what doesn't fit yet
 
 1. **The hearth and the stairs in houses of two tiles.** In `21`, `31`, `2/1`, `3/1`, `02/11` and `03/11` (some sides) the corner of the hearth is .08 from the corner of the stair, and he needs .10, better `WAY`, .12. He is let through, but he brushes past the stones.
 2. **A window needs its height.** `room.windows` has the sill and no height. I take `WINDOW.home.h` below and `.uph` above, as you do. An `h` in it would be safer.
-3. **`the windows are the ones he sees from the street`** in `mythos-fort-indoors.test.mjs` is red on your branch without mine: it wants six windows on the ground floor of a one-tile house, and the plan gives it fewer. Yours to settle, I left it alone.
+3. **The stairs against the ruler.** `STAIR` says .15 wide, .030 up and .040 along for a step. The plan's are .14 wide, .033 up and .024 along. He walks them well, and there is hardly room for longer ones, so it may be the ruler that should say so for homes. The Inspector doesn't see the plan's stairs yet (it looks for them in the drawing), so it says nothing.
+4. **The Inspector's baseline is red on your branch** for `manor:1` to `:3`: the ruler's door for homes went from .17 to .20 wide, and the old manor's doors are .17. The other 15 it named were its own mistake and are gone with this branch.
+5. **`the windows are the ones he sees from the street`** in `mythos-fort-indoors.test.mjs` is red on your branch without mine: it wants six windows on the ground floor of a one-tile house, and the plan gives it fewer. Yours to settle, I left it alone.
 
 ## Not done
 
