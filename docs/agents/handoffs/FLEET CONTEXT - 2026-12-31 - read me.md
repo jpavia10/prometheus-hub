@@ -410,9 +410,28 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
   Neon never merges own work; phone before/after screenshots + worst-frame
   evidence per visual PR; provisional constants flagged only.
 - PR #14 Priority 1 (playable opening + camp truth + four rulings) merged as
-  PR #385 fort184. **PR #15 next: kill remaining phantom economy + finish save
-  persistence.** Then fort180 defects, UI wiring truth/audit negative probes,
-  visual redo queue, PR12 catalog remediation, portraits last.
+  PR #385 (fort184): validated clearing choice, wagons path/unload/build camp
+  in real time, nine named settlers, Astra raid limits only, locked buildings
+  hidden with one actionable hint, Town Hall central gate, Town Rating real
+  buildings only with Joseph-approved provisional weights. Headless boot pop 0
+  / 9 settlers / 0 console errors; screenshot capture black in SwiftShader rig,
+  so Joseph S24 Ultra acceptance is still owed.
+- **PR #15 merged as PR #394 (fort186), live stamp fort186 verified
+  2026-12-31:** phantom `hh_camp_elders`/`wrk_camp_feller` removed;
+  households/workers sync only from real houses/assignments with pruning;
+  automatic payday (payday-button removed) with the `payRes` contract bug fixed
+  so treasury gold actually moves, regression-tested; physical named envoy
+  (provisional 15g, travel, arrival-only influence, return, founding-gated);
+  live systems persist v2 + migration (opening top-level). King attribution
+  corrected in-merge: Joseph approved only Rumors 100 / Inspectors 300 /
+  Armed Force 800 — Tax Demands/Tribute/Threats are provisional, not
+  Joseph-approved. Provisional registry 22→27 (wage/rent/tax/envoy), none
+  Joseph-approved. Tests 89/90; one pre-existing main failure
+  (fort-opening-hud) verified on base. Gaps: no 3D envoy walker, envoy still
+  in population counts, first-house household assignment, legacy ledger may be
+  unseeded, Joseph device acceptance owed. Next Neon: fort180 defects, UI
+  wiring truth/audit negative probes, visual redo queue, PR12 catalog
+  remediation, portraits last.
 - Catalog remediation mandatory before portrait renders beyond Batch 001 QA
   (PR #377): period-48 template cycle, species region-locking contradicting
   mixed peoples, 126 records with Tolkien IP tokens, schema absent 0/500,
@@ -425,9 +444,18 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
   Beacon PR #310 frozen/unfinished pending Astra raid hooks; Astra PR #378
   must adapt forecast to always use Astra draw after PR #380, rebase, merge,
   then Duet resumes Beacon. Duet leaves `walk()`/`hurt()`/save untouched.
-- PR #343 walking performance → PR #351 controls (stacked, merge in order,
-  branch updates + browser-proofs diagnosis first); PR #358 furniture
-  conflicts with main, lowest priority, waits on floor-plan dependency.
+- PR #343 walking performance → PR #351 controls (stacked; #351 includes
+  #343) → PR #358 furniture: **all three still open, pending Sebastian audit
+  at fort186 refresh (2026-12-31 ~11:55 PST); none merged.** Duet relayed via
+  Joseph screenshot (J-PASTE:Duet, not Joseph adoption): "merge 351, then 358;
+  351 already includes 343, and all of it fits today's Fort"; first-person
+  freeze fix claimed 1.3s→0.3s per picture on a computer with no graphics
+  chip, explicitly not timed on Joseph's Galaxy; real test is Joseph walking
+  as Lord Joseph on his phone after merge. #351 head `f4c89d9` and #343 head
+  `dc8be55` sit on main `e57d26c` (pre-fort185/186), #358 head `f842c445` on
+  `ced38d8`; audit must rebase/reconcile onto fort186 main, diagnose
+  browser-proofs, and verify click-paths before any merge. #358 furniture
+  layer waits on Claude floor plan and changes nothing live until then.
   Modelled frame gains (tavern 66→29ms, inn 70→32, warehouse 62→23) are not
   S24 Ultra measurements.
 
@@ -439,7 +467,7 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
 
 ## 4. Current merged / pending state (verify live before relying)
 
-Merged on main at brief time (2026-12-31 ~10:52 PST, main `ced38d8`):
+Merged on main at fort186 refresh (2026-12-31 ~11:55 PST, main `d6f2318`, live DEPLOY_STAMP ends fort186):
 - Hub entrance/password PR #333 live (privacy curtain, not server security;
   mobile/Joseph confirmation owed).
 - Neon PR #1–#12 as GitHub PR #359, #361–#368, #371, #373–#375; PR #377
@@ -453,28 +481,35 @@ Merged on main at brief time (2026-12-31 ~10:52 PST, main `ced38d8`):
 - Locked placeholder PR #379; raid numbers PR #380 (fort183); map PR #381;
   coastline/harbor PR #383; world architecture PR #384; Neon PR14 + Town
   Rating PR #385 (fort184); southern-water correction + ChatGPT four layers
-  PR #386.
+  PR #386; fleet brief PR #388; diagonal coastline PR #389; J-ADOPTED:ChatGPT
+  attribution PR #390; governing-document adoption PR #391; Economy sheet
+  counts + payday toast contract PR #392 (fort185); day/night eclipse toggle
+  filing PR #393; Neon PR15 phantom economy/automatic payday/physical envoy/
+  persistence PR #394 (fort186, live stamp verified).
 - Portraits: **40 actual portraits hash-verified** (npc_0001–0008 × 5 stages,
   512×512 WebP + 9 contact sheets, all SHA-256 match); 2,460 remain. Held
   under portraits-last.
 
-Open / pending at brief time:
-- Diagonal coastline geography addendum merged PR #389; attribution audit
-  (incl. J-ADOPTED:ChatGPT correction) merged with this brief correction.
+Open / pending at fort186 refresh:
+- **Governing document approval pending:** this brief carries the adopted
+  distinctions (owner-approved / creative / delegated / provisional /
+  superseded / acceptance), but Joseph has not yet approved the document
+  itself. Per J-ADOPTED:ChatGPT, hold major architectural changes until he
+  does; retain/improve/rebuild/remove reconciliation follows approval.
 - PR #378 Beacon raid approach (adapt to PR #380, rebase, CI, merge).
-- PR #343 → #351 Duet walking/controls; PR #358 furniture (conflicts);
-  PR #310 Beacon frozen; PR #279 Gemini Cycles 35–44 (checks failing; later
-  cycles merged separately — do not confuse); PR #137 Astra thresholds draft
-  awaiting Joseph phone acceptance.
-- Economy sheet `undefined` household/worker/arrears fields + payday toast
-  contract mismatch: diagnosed, Joseph approved processing the repo clone,
-  fix sequenced with next stamp/cache bump + dropdown click proof +
-  deploy/live verification. Not merged at brief time.
-- Deployment lag: Pages served fort182 after fort183 merge; verify live
-  stamp/files byte-match main before claiming anything is on Joseph's phone.
+- PR #343 → #351 Duet walking/controls/freeze fix; PR #358 furniture — open,
+  pending Sebastian audit/rebase onto fort186 (§3 Duet); PR #310 Beacon
+  frozen; PR #279 Gemini Cycles 35–44 (checks failing; later cycles merged
+  separately — do not confuse); PR #137 Astra thresholds draft awaiting
+  Joseph phone acceptance.
+- Economy `undefined`/payday defect is **fixed and merged**: counts/toast
+  PR #392 (fort185), then phantom economy/automatic payday PR #394 (fort186).
+  Dropdown click proof was headless; Joseph handset proof still owed.
+- Deployment: live stamp fort186 verified 2026-12-31; still verify live
+  stamp/files byte-match main before claiming anything is on Joseph's phone,
+  and Joseph must close/reopen the installed app once for the service worker.
   Every hub build bumps service-worker cache, DEPLOY_STAMP, SHARED_LOG;
-  verify live + installed-app close/reopen; click-path through the product's
-  own interaction model, not HTTP 200.
+  click-path through the product's own interaction model, not HTTP 200.
 - Joseph device acceptance owed across the merge wave: Fort boot/opening,
   pop/Map overlap, rain/fog color, hub splash/password mobile, Realm sheets/
   dropdown, Galaxy worst-5% frame/speed test, raid numbers after play.
@@ -528,15 +563,21 @@ addenda, southern-water correction + ChatGPT layers/priorities/journey
 **Unfiled or stale in the ledger at audit time — filed here / in attribution audit:**
 1. Diagonal SW-coast geography (ChatGPT-authored, Joseph-adopted 2026-12-31;
    filed PR #387, merged PR #389).
-2. Town Rating approved weights/tiers/king stages + PR14 merge (fort184) and
-   PR #15 start (phantom economy + persistence).
-3. Economy `undefined`/payday defect + approved fix sequencing.
+2. Town Rating approved weights/tiers/king stages + PR14 merge (fort184);
+   PR #15 since merged PR #394 (fort186) with king-stage attribution
+   corrected (Tax/Tribute/Threats provisional, not Joseph-approved).
+3. Economy `undefined`/payday defect — since fixed PR #392 (fort185) and
+   superseded in part by automatic payday PR #394 (fort186).
 4. 40 hash-verified portraits / 2,460 remaining; portraits-last superseding
    Alden "start Batch 001" ledger line.
 5. ChatGPT autonomy ("chooses its own work, don't direct it too much") beside
    Astra autonomy.
 6. Joseph filing complaint and this one-brief corrective.
-7. Deployment-lag caution (fort182 served after fort183 merged).
+7. Deployment-lag caution (fort182 served after fort183 merged; live stamp
+   fort186 verified at this refresh, handset reopen still owed).
+8. Day/night eclipse toggle J-DIRECT serious (PR #393) and Duet 351/358
+   merge-readiness claim as J-PASTE:Duet pending audit — filed here so neither
+   is mistaken for implementation or Joseph adoption.
 
 Superseded language to ignore: PR #383/#384 southern placement as open call;
 Neon raid formula; Town Rating counting walls/roads; "2,500 slots, zero
