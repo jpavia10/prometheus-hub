@@ -1348,3 +1348,22 @@ owner-accepted.
   when everything is caught up, then deliver the Neon prompt. Do
   not report the prompt ready until all batches are merged and
   verified on main. Joseph is done with questions and hanging up.
+
+### 2026-12-30 late · Joseph phone screenshots (direct)
+
+- Joseph exact: "6 pop overlap ui" (2026-12-30 23:16 PT,
+  screenshot `workspace/user/files/1798701407862_9_0e14.jpeg`).
+  Top resource pill (650 wood, 762 stone, 236 food, 120 iron,
+  160 gold) extends under the circular Map; the "6 pop" pill is
+  partially obscured/overlapped by Map and the resource bar at
+  phone width. Fix must prevent overlap at ~390px and Joseph's
+  Galaxy width while preserving readability, tap targets,
+  resource values/labels, pop, and Map. [outstanding/assigned]
+- Joseph exact: "Washed out supplies and buildings in rain and
+  fog" (screenshot
+  `workspace/user/files/1000038462_10_1nz4.jpg`). Camp supplies
+  and buildings render pale beige/gray with low material
+  contrast/saturation and are hard to distinguish in storm/fog;
+  the 6-pop overlap repeats. Atmosphere must not erase building/
+  supply colour, value separation, silhouettes, or readability.
+  [outstanding/assigned]

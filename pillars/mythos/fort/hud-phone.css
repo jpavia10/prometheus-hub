@@ -1,0 +1,37 @@
+/* Joseph phone feedback, 30 Dec 2026: "6 pop overlap ui".
+   Five stores plus the census button overflowed the phone resource pill
+   under the circular Map. Keep all six cells inside the pill's reserved
+   width: equal minmax(0,1fr) columns can shrink, unlike the old flex row
+   whose min-content width pushed pop under Map at 390px and on Galaxy. */
+@media (max-width: 759px) {
+  #stores {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    width: calc(100vw - 116px);
+    max-width: calc(100vw - 116px);
+    padding: 0 5px 1px;
+    gap: 0;
+    overflow: hidden;
+  }
+  #stores > * { min-width: 0; }
+  #stores [data-r] {
+    grid-template-columns: 19px minmax(0, 1fr);
+    justify-content: center;
+    padding: 0 1px;
+    min-height: 42px;
+  }
+  #stores canvas { width: 19px; height: 19px; margin: 0; }
+  #stores b { font-size: 12px; line-height: 14px; white-space: nowrap; }
+  #stores i { font-size: 10.5px; line-height: 12px; white-space: nowrap; }
+  #stores .pop-btn {
+    justify-content: center;
+    gap: 2px;
+    padding: 3px 2px;
+    min-height: 36px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  #stores .pop-btn .pop-ic { width: 13px; height: 13px; flex-basis: 13px; }
+  #stores .pop-btn b { font-size: 12.5px; }
+  #stores .pop-btn i { font-size: 11px; }
+}
