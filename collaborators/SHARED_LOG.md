@@ -26,6 +26,10 @@ Joseph picked Astra's raid numbers over Neon's. Ordinary raids now use Astra's h
 
 [Access and testing](../docs/architecture/HUB-ACCESS.md). First Fire now travels through the harbor to the bronze seal. All 72 HTML entries reached the password screen in a clean local Chromium profile. Tested the seven-day limit, cross-tab lock, Kin workspaces, a wall placed in a guest Fort and offline reload. No physical handset measurement. Keep the enrollment, invitation fragments and browser sessions out of screenshots and test logs. The published source is public.
 
+## 2026-12-30 · Claude Duet · The Fort, furniture as its own layer (3 of 3)
+
+[The form a floor plan hands its rooms over in, the rules, and what was measured](../docs/agents/handoffs/duet-furniture.md). `furnish.js` puts furniture by rule into rooms of any shape on any mix of storeys: never in a door, on a stair or in the way between them. Nothing changes in the live game until Claude's floor plan is there; `?furniture=1` shows it in today's houses and `tools/fort/furniture.html` in any house you tap together.
+
 ## 2026-12-30 · Claude · Fort 181, lighter shadows on slow phones
 
 [What it does and how little it changes](../docs/agents/handoffs/claude-shade.md). `scene.js` only. Drawing only. Sebastian integrates.
