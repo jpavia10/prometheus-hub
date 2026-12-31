@@ -55,6 +55,22 @@ That confirms the counts. The drawing itself could not be timed there: without a
 
 `tools/fort/walk_speed.py` times the same walk in any real browser.
 
+## The switch to first person that locked the game up (Sebastian's playtest, 31 Dec 2026)
+
+"Walk-as-Lord mode hung page reads/screenshots for minutes." Measured in a walled town at 384 by 832, really drawn, **without a graphics chip**, as a browser in the cloud does it. Two causes, and neither was the switch itself (no new shader programs, 43 ms of script):
+
+1. **The slower it was, the less the game did about it.** `detail.js` took every picture that needed more than 0.26 seconds for a page that had been away, so on a device where every picture needs that long the quality never went down. Now three such pictures in a row are the device: it goes to the lightest at once, and to fewer pixels where even that is out of reach. One or two in a row still change nothing, nothing is held against the device, and it climbs back by itself.
+2. **The ground was painted seven times for every pixel.** `glsl.js` went through seven possible layers (field, road, trodden earth ...) and most of them were empty; a graphics chip takes neighbouring pixels through together and pays for each round all the same. Now it does only the rounds that have something in them. The picture is the same to the last bit, checked by day, by night, in rain and in snow. Every device is spared this work, on the map as well.
+
+| One picture in first person, no graphics chip | main (a39d8e6d) | now |
+|---|---|---|
+| At the same sharpness | 1.14 to 1.58 s | 0.55 s |
+| After seven slow pictures | 1.29 s, for as long as he walks | 0.29 s, softer |
+
+Picture: `6-first-person-without-a-graphics-chip.webp`. A phone has a graphics chip and was never this slow; what it gains from the second change isn't measured yet. "Test the speed on this phone" will show it.
+
+**A fault of mine that this turned up, mended:** from 18 tiles away on a wall was drawn with its plainest model, and that one had a slit below the battlement in which the sky stood. The slit is closed in `models.js` (it was there before, farther out in the haze), a test looks for it in every grade of wall, and buildings now keep their better model out to 28 tiles instead of 18. That costs nothing: 75,000 triangles a picture instead of 74,000.
+
 ## What stays the same to the eye
 
 The same places drawn before and after, people hidden: 0.05 to 0.17% of the pixels differ clearly. They are edges of far roofs and far leaves where the plainer model is used. Pictures: `artifacts/screenshots/duet-walk/`.
