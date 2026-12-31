@@ -2,7 +2,7 @@
 
 Joseph, 31 Dec: "Walking: take stairs and doors from the plan, not from the drawing. A floor can have several stairs: 12/20 has two separate upper floors. The walk knows only one stair up and one down."
 
-Stands on Claude's houses (`claude/fort-houses-plan`, a43a9aac), and so on #358. Without them there is no plan to walk by. No stamp raised, no rule and no number changed, no save touched. Buildings without a plan (the inn, the tavern, the keep and so on) are walked exactly as before: the net and every triangle of all of them are the same to the last digit.
+Stands on Claude's houses (#396, `claude/fort-houses-plan`, 2d9ed58b), and so on #358. Without them there is no plan to walk by. No stamp raised, no rule and no number changed, no save touched. Buildings without a plan (the inn, the tavern, the keep and so on) are walked exactly as before: the net and every triangle of all of them are the same to the last digit.
 
 ## What is where
 
@@ -35,8 +35,8 @@ Stands on Claude's houses (`claude/fort-houses-plan`, a43a9aac), and so on #358.
 1. **The hearth and the stairs in houses of two tiles.** In `21`, `31`, `2/1`, `3/1`, `02/11` and `03/11` (some sides) the corner of the hearth is .08 from the corner of the stair, and he needs .10, better `WAY`, .12. He is let through, but he brushes past the stones.
 2. **A window needs its height.** `room.windows` has the sill and no height. I take `WINDOW.home.h` below and `.uph` above, as you do. An `h` in it would be safer.
 3. **The stairs against the ruler.** `STAIR` says .15 wide, .030 up and .040 along for a step. The plan's are .14 wide, .033 up and .024 along. He walks them well, and there is hardly room for longer ones, so it may be the ruler that should say so for homes. The Inspector doesn't see the plan's stairs yet (it looks for them in the drawing), so it says nothing.
-4. **The Inspector's baseline is red on your branch** for `manor:1` to `:3`: the ruler's door for homes went from .17 to .20 wide, and the old manor's doors are .17. The other 15 it named were its own mistake and are gone with this branch.
-5. **`the windows are the ones he sees from the street`** in `mythos-fort-indoors.test.mjs` is red on your branch without mine: it wants six windows on the ground floor of a one-tile house, and the plan gives it fewer. Yours to settle, I left it alone.
+4. **The Inspector's baseline is red on your branch** for `manor:1` to `:3`: the ruler's door for homes went from .17 to .20 wide, and the old manor's doors are .17. The other 15 homes it named were its own mistake and are gone with this branch.
+5. The window test you have settled yourself in 2d9ed58b. That is in here.
 
 ## Not done
 
