@@ -14,6 +14,7 @@ import {
   DevelopmentLedger,
   UnlockRegistry,
   KingAttentionMachine,
+  countRealBuildings,
 } from "./development-rating.js";
 import {
   OppressorRegimeController,
@@ -30,6 +31,7 @@ import { createWorldCivicSheets } from "./fort-world-civic-ui.js";
 /* Contract-layer status badges surfaced honestly in UI/audit helpers */
 export const LIVE_UI_CONTRACT_STATUS = Object.freeze({
   openingHudDom: "live_dom_wired",
+  openingConvoy3DRenderer: "live_3d_rendered",
   townHallEconomyInfluenceDom: "live_dom_wired",
   unlockSplashDom: "live_dom_wired_non_pausing",
   resourceDropdownLayoutFix: "live_css_wired",
@@ -46,14 +48,33 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
-/* Compute live inputs from Realm (C.R) + town blocks for DevelopmentLedger */
+/* Compute live inputs from Realm (C.R) + town blocks for DevelopmentLedger.
+   Joseph ruling (2026-12-31): count ONLY real buildings (never walls, roads,
+   fences, flora, or decorative props). */
 export function snapshotRealmDevelopmentInputs(R, blocks = []) {
-  const list = Array.isArray(blocks) ? blocks : [];
-  const buildings = list.length;
-  const upgrades = list.reduce((sum, b) => sum + Math.max(0, (b.level || 1) - 1), 0);
+  const { buildings, upgrades } = countRealBuildings(blocks);
   const wealth = Math.max(0, Math.round(R?.res?.gold || 0));
   const population = Math.max(0, Math.round(R?.folk || 0));
   return { wealth, population, buildings, upgrades };
+}
+
+/* Compute standing buildings + Town Hall level for UnlockRegistry.
+   Required buildings count ONLY once they actually stand in the town. */
+export function snapshotStandingBuildings(R, blocks = []) {
+  const list = Array.isArray(blocks) ? blocks : [];
+  const standing = new Set();
+  let townHallLevel = 0;
+  for (const b of list) {
+    if (!b || !b.type) continue;
+    standing.add(b.type);
+    if (b.type === "townhall") {
+      townHallLevel = Math.max(townHallLevel, Math.max(1, Number(b.level) || 1));
+    }
+  }
+  if (R?.opening?.phase === "camp_complete" || R?.opening?.established || list.length > 0) {
+    standing.add("camp_hearth");
+  }
+  return { townHallLevel, standingBuildings: standing };
 }
 
 /* Compute opening objective progress from Realm + town blocks */
@@ -182,6 +203,7 @@ export function createUnlockSplashController({ doc = document } = {}) {
 export function installFortLiveUI({
   C,
   W,
+  S,
   me,
   el,
   $,
@@ -190,6 +212,9 @@ export function installFortLiveUI({
   setMode,
   pickPiece,
   newTown,
+  goTo,
+  wake,
+  onOpeningChange,
   doc = document,
 } = {}) {
   if (!C || !C.R) return null;
@@ -198,6 +223,8 @@ export function installFortLiveUI({
   const splash = createUnlockSplashController({ doc });
   const worldCivic = createWorldCivicSheets({ C, el, sheet, toast, onBackToHub: () => openRealmHubSheet() });
   let openingCollapsed = false;
+  let pickClearingMode = false;
+  let lastOpeningPhase = R.opening?.phase || null;
   let lastUnlockedCount = 0;
 
   function getBlocks() {
@@ -205,37 +232,75 @@ export function installFortLiveUI({
   }
 
   function syncDevelopment(reason = "live_tick") {
-    const inputs = snapshotRealmDevelopmentInputs(R, getBlocks());
+    const blocks = getBlocks();
+    const inputs = snapshotRealmDevelopmentInputs(R, blocks);
+    const standingState = snapshotStandingBuildings(R, blocks);
     const update = systems.devLedger.update(inputs, {
       day: Math.floor((R.t || 0) / 60),
       reason,
     });
-    const evalRes = systems.unlockRegistry.evaluate(update.current.score);
+    const evalRes = systems.unlockRegistry.evaluate(standingState);
     const kingRes = systems.kingAttention.evaluate(update.current.score, {
       day: Math.floor((R.t || 0) / 60),
       influenceCount: systems.otherLands.countAlliedOrHigher(),
     });
-    if (evalRes.unlocked.length > lastUnlockedCount && lastUnlockedCount > 0) {
-      const newest = evalRes.unlocked[evalRes.unlocked.length - 1];
-      splash.show({
-        id: `unlock_${newest.id}`,
-        title: `${newest.label} Unlocked`,
-        detail: `Development Rating reached ${update.current.score}. Your town keeps running while you review.`,
-      });
+    if (evalRes.newlyUnlocked.length > 0 && lastUnlockedCount > 0) {
+      const newest = evalRes.unlocked.find((u) => u.id === evalRes.newlyUnlocked[0]) || evalRes.unlocked[evalRes.unlocked.length - 1];
+      if (newest) {
+        splash.show({
+          id: `unlock_${newest.id}`,
+          title: `${newest.label} Unlocked`,
+          detail: `Town Hall Lv ${standingState.townHallLevel} and standing buildings met. Your town keeps running while you review.`,
+        });
+      }
     }
     lastUnlockedCount = evalRes.unlocked.length;
-    return { inputs, update, evalRes, kingRes };
+    return { inputs, standingState, update, evalRes, kingRes };
   }
 
   /* ---------- Opening Founding HUD & Interactive Slice ---------- */
+  function previewClearingAt(x, y) {
+    const op = R.opening;
+    if (!op || op.established || op.phase !== "site_selection") return null;
+    const evalRes = op.previewCampSite(x, y);
+    if (wake) wake(1200);
+    toast?.(
+      evalRes.valid
+        ? `Valid clearing (${evalRes.x}, ${evalRes.y}): ${(evalRes.advantages || []).join(", ")}.`
+        : `Blocked (${evalRes.x}, ${evalRes.y}): ${(evalRes.reasons || ["Not a clear flat site."])[0]}`,
+      3600
+    );
+    renderOpeningHud();
+    return evalRes;
+  }
+
+  function isPickingClearing() {
+    const op = R.opening;
+    return Boolean(pickClearingMode && op && !op.established && op.phase === "site_selection");
+  }
+
   function renderOpeningHud() {
     const host = doc.getElementById("fort-opening-host");
     if (!host) return;
     const op = R.opening;
-    if (!op) {
+    if (!op || op.established) {
       host.hidden = true;
       return;
     }
+
+    /* Fire camp-complete splash & persist once when real-time build finishes */
+    if (lastOpeningPhase && lastOpeningPhase !== "camp_complete" && op.phase === "camp_complete") {
+      pickClearingMode = false;
+      onOpeningChange?.();
+      C.keep?.();
+      splash.show({
+        id: "opening_camp_complete",
+        title: "Camp Founded",
+        detail: "All 9 founding settlers are camped with supplies staged. Next: Lumber Camp -> Sawmill -> Three Houses.",
+      });
+    }
+    lastOpeningPhase = op.phase;
+
     const summary = op.summary();
     const objs = computeOpeningObjectivesState(R, getBlocks());
     const allDone = objs.every((o) => o.done);
@@ -245,11 +310,11 @@ export function installFortLiveUI({
     }
 
     host.hidden = false;
-    const pct = summary.campBuildPct;
+    const pct = summary.campBuildPct ?? Math.round((summary.campBuildProgress || 0) * 100);
     const phaseLabels = {
       convoy_arriving: "Refugee Convoy Arriving",
       site_selection: "Choose Validated Clearing",
-      wagons_pathing: "Wagons Moving to Camp",
+      wagons_pathing: "Wagons Pathing to Clearing",
       unloading_and_building: `Unloading & Building Camp (${pct}%)`,
       camp_complete: "Camp Founded · Opening Goals",
     };
@@ -257,10 +322,32 @@ export function installFortLiveUI({
     const nextObj = objs.find((o) => !o.done);
     const headerBtnLabel = openingCollapsed ? "Expand" : "Hide";
 
-    const wagonsHtml = op.wagons
+    const wagonsHtml = (summary.wagons || [])
       .map(
         (w) =>
-          `<div class="fort-op-wagon"><b>${esc(w.label)}</b><span>${esc(w.state.replaceAll("_", " "))}</span></div>`
+          `<div class="fort-op-wagon"><b>${esc(w.label)}</b><span>${esc(String(w.state || w.status || "").replace(/_/g, " "))}${w.remaining > 0 ? ` (${w.remaining})` : ""}</span></div>`
+      )
+      .join("");
+
+    const stagingEntries = Object.entries(summary.stagingTotals || {});
+    const stagingHtml = stagingEntries.length
+      ? `<p class="fort-op-compact">Staging pad: ${stagingEntries.map(([k, v]) => `${esc(k)} ${v}`).join(" · ")}</p>`
+      : "";
+
+    const preview = summary.previewSite || summary.selectedSite;
+    const siteHtml =
+      op.phase === "site_selection" && preview
+        ? `<p class="fort-op-compact">${
+            preview.valid
+              ? `Clearing (${preview.x}, ${preview.y}) valid · ${esc((preview.advantages || []).join(", "))}`
+              : `Blocked (${preview.x}, ${preview.y}): ${esc((preview.reasons || ["Invalid"])[0])}`
+          }</p>`
+        : "";
+
+    const rosterRows = (summary.refugees || [])
+      .map(
+        (r) =>
+          `<li><b>${esc(r.name)}</b> · ${esc(r.species)} · ${esc(r.origin)} · <em>${esc(String(r.assignment || r.state).replace(/_/g, " "))}</em></li>`
       )
       .join("");
 
@@ -276,11 +363,16 @@ export function installFortLiveUI({
 
     let actionBtn = "";
     if (op.phase === "convoy_arriving") {
-      actionBtn = `<button type="button" class="act go" data-op-act="arrive">Arrive at Clearing Edge</button>`;
+      actionBtn = `<span class="fort-op-live-note">Wagons arriving in real time…</span>`;
     } else if (op.phase === "site_selection") {
-      actionBtn = `<button type="button" class="act go" data-op-act="confirm">Found Camp Here</button>`;
-    } else if (op.phase === "wagons_pathing" || op.phase === "unloading_and_building") {
-      actionBtn = `<button type="button" class="act go" data-op-act="step_build">Advance Camp Build (+15s)</button>`;
+      const canConfirm = !preview || preview.valid;
+      actionBtn =
+        `<button type="button" class="act${pickClearingMode ? " go" : ""}" data-op-act="pick_map">${pickClearingMode ? "Tap Ground to Preview…" : "Pick Clearing on Map"}</button>` +
+        `<button type="button" class="act go" data-op-act="confirm"${canConfirm ? "" : " disabled"}>Found Camp Here</button>`;
+    } else if (op.phase === "wagons_pathing") {
+      actionBtn = `<span class="fort-op-live-note">Wagons driving to bays in real time…</span>`;
+    } else if (op.phase === "unloading_and_building") {
+      actionBtn = `<span class="fort-op-live-note">Unloading &amp; building in real time (${summary.campBuildProgressSec || 0}s / ${summary.campBuildRequiredSec || 45}s)…</span>`;
     } else if (nextObj && nextObj.pieceHint) {
       actionBtn = `<button type="button" class="act go" data-build-piece="${esc(nextObj.pieceHint)}">Place ${esc(nextObj.pieceHint)}</button>`;
     }
@@ -295,9 +387,12 @@ export function installFortLiveUI({
         ? `<p class="fort-op-compact">${esc(nextObj ? nextObj.say : "Opening complete — build your fort!")}</p>`
         : `<div class="fort-op-body">` +
           `<div class="fort-op-wagons">${wagonsHtml}</div>` +
+          siteHtml +
+          stagingHtml +
           (op.phase === "unloading_and_building"
             ? `<div class="fort-op-progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`
             : "") +
+          `<details class="fort-op-roster"><summary>Founding Settlers (${summary.refugees?.length || summary.startingPopulation})</summary><ul>${rosterRows}</ul></details>` +
           `<ul class="fort-op-objs">${objsHtml}</ul>` +
           `<div class="fort-op-actions">${actionBtn}<button type="button" class="act" data-op-act="realm_hub">Realm Panels</button></div>` +
           `</div>`) +
@@ -315,33 +410,28 @@ export function installFortLiveUI({
           openRealmHubSheet();
           return;
         }
-        if (actName === "arrive") {
-          op.arriveAtClearingEdge();
-          toast?.("Refugee wagons have reached the clearing edge.", 3200);
-          renderOpeningHud();
-          return;
-        }
-        if (actName === "confirm") {
-          const cx = Math.floor(me?.heart?.[0] ?? 2500);
-          const cy = Math.floor(me?.heart?.[1] ?? 2500);
-          const res = op.confirmCampSite(cx, cy);
-          if (!res.ok) {
-            toast?.(`Site blocked: ${res.reason}`, 4200);
-          } else {
-            toast?.("Camp site confirmed. Wagons heading to the clearing.", 3400);
+        if (actName === "pick_map") {
+          pickClearingMode = !pickClearingMode;
+          if (pickClearingMode) {
+            setMode?.("look");
+            toast?.("Tap any open clearing on your land to preview camp placement.", 3600);
           }
           renderOpeningHud();
           return;
         }
-        if (actName === "step_build") {
-          const beforePhase = op.phase;
-          op.step(15);
-          if (beforePhase !== "camp_complete" && op.phase === "camp_complete") {
-            splash.show({
-              id: "opening_camp_complete",
-              title: "Camp Founded",
-              detail: "Lumber Camp is now unlocked. Next: Lumber Camp -> Sawmill -> Three Houses.",
-            });
+        if (actName === "confirm") {
+          const target = op.previewSite || { x: Math.floor(me?.heart?.[0] ?? 2500), y: Math.floor(me?.heart?.[1] ?? 2500) };
+          const res = op.confirmCampSite(target.x, target.y);
+          if (!res.ok) {
+            toast?.(`Site blocked: ${(res.reasons || [res.reason || "Invalid clearing"]).join(" ")}`, 4200);
+          } else {
+            pickClearingMode = false;
+            op.syncAssignments(R.assignments);
+            onOpeningChange?.();
+            C.keep?.();
+            goTo?.(res.site.x + 0.5, res.site.y + 0.5, Math.max(S?.cam?.z || 40, 44), 1.1);
+            wake?.(4000);
+            toast?.("Clearing confirmed. Wagons are pathing to bays to unload and build camp in real time.", 4000);
           }
           renderOpeningHud();
         }
@@ -366,9 +456,9 @@ export function installFortLiveUI({
 
   /* ---------- Town Hall & Development Sheet ---------- */
   function openTownHallSheet() {
-    const { inputs, update, evalRes, kingRes } = syncDevelopment("town_hall_open");
+    const { inputs, standingState, update, evalRes, kingRes } = syncDevelopment("town_hall_open");
     const decrees = systems.oppressorRegime.getDecreesForStage(kingRes.stageId);
-    const catalogView = systems.unlockRegistry.getVisibleCatalog(update.current.score);
+    const catalogView = systems.unlockRegistry.getVisibleCatalog(standingState);
 
     const dialButtons = EXPLICITNESS_LEVELS.map((lvl) =>
       el(
@@ -385,32 +475,36 @@ export function installFortLiveUI({
       )
     );
 
-    const unlockRows = catalogView.items.map((item) =>
-      el(
+    const unlockRows = catalogView.items.map((item) => {
+      const reqParts = [];
+      if (item.requiredTownHallLevel > 0) reqParts.push(`Town Hall Lv ${item.requiredTownHallLevel}`);
+      if (item.prerequisites && item.prerequisites.length) reqParts.push(`standing: ${item.prerequisites.join(", ")}`);
+      const reqText = reqParts.length ? reqParts.join(" · ") : "Camp founded";
+      return el(
         "div",
         { class: "row" },
-        el("span", {}, el("b", {}, item.label), el("small", {}, `${item.category} · requires Dev ${item.requiredDev}`)),
-        el("span", { class: "n" }, item.unlocked ? "Unlocked" : item.displayState === "next_hint" ? "Next" : "Locked")
-      )
-    );
+        el("span", {}, el("b", {}, item.label), el("small", {}, `${item.category} · ${reqText}`)),
+        el("span", { class: "n" }, item.standing ? "Standing" : item.unlocked ? "Unlocked" : item.displayState === "next_hint" ? "Next" : "Locked")
+      );
+    });
 
     sheet(
       "town-hall-dev",
       "Town Hall & Development",
-      el("p", { class: "fine" }, `Provisional formula & thresholds (${PROVISIONAL_STATUS}). Strictly non-monotonic.`),
+      el("p", { class: "fine" }, `Town Hall level & standing buildings open stages. Town Rating (${PROVISIONAL_STATUS}) affects traders, gifts, influence & King Attention only.`),
       el(
         "div",
         { class: "fort-stat-grid" },
-        el("div", {}, el("small", {}, "Development Score"), el("b", {}, String(update.current.score))),
-        el("div", {}, el("small", {}, "Settlement Tier"), el("b", {}, update.current.tierLabel || update.current.tier)),
+        el("div", {}, el("small", {}, "Town Hall Level"), el("b", {}, standingState.townHallLevel > 0 ? `Lv ${standingState.townHallLevel}` : "Not Built")),
+        el("div", {}, el("small", {}, "Town Rating"), el("b", {}, `${update.current.score} (${update.current.tierLabel || update.current.tier})`)),
         el("div", {}, el("small", {}, "Population"), el("b", {}, String(inputs.population))),
-        el("div", {}, el("small", {}, "Buildings / Upgrades"), el("b", {}, `${inputs.buildings} / ${inputs.upgrades}`))
+        el("div", {}, el("small", {}, "Real Buildings / Upgrades"), el("b", {}, `${inputs.buildings} / ${inputs.upgrades}`))
       ),
       el("h3", {}, "King Attention & Regime Dial"),
       el(
         "p",
         {},
-        `Stage: ${kingRes.label} (${kingRes.triggered ? "Active" : "Unnoticed below Dev " + getProvisional("ratings.king_attention_min_dev")}).`
+        `Stage: ${kingRes.stageLabel} (${kingRes.triggered ? "Active" : "Unnoticed below Rating " + getProvisional("ratings.king_attention_min_dev")}).`
       ),
       decrees.length
         ? el("p", { class: "fort-decree-box" }, decrees[0].text)
@@ -589,6 +683,8 @@ export function installFortLiveUI({
     splash,
     syncDevelopment,
     renderOpeningHud,
+    previewClearingAt,
+    isPickingClearing,
     openRealmHubSheet,
     openTownHallSheet,
     openEconomySheet,

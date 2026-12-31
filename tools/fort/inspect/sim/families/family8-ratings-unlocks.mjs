@@ -75,13 +75,34 @@ export function inspectRatingsAndUnlocks({ ratingCheck = null, unlockCases = nul
     }
   }
 
-  /* 3. Unlock gate enforcement */
+  /* 3. Unlock gate enforcement (Town Hall level + standing prerequisite buildings) */
   const unlocks = unlockCases || [
-    { id: "stone_quarry", devRating: 120, requiredDev: 100, unlocked: true },
-    { id: "keep", devRating: 120, requiredDev: 300, unlocked: false },
+    { id: "granary", townHallLevel: 1, requiredTownHallLevel: 1, missingPrerequisites: [], unlocked: true },
+    { id: "keep", townHallLevel: 1, requiredTownHallLevel: 2, missingPrerequisites: ["barracks"], unlocked: false },
   ];
   for (const u of unlocks) {
-    if (u.unlocked && u.devRating < u.requiredDev) {
+    if (!u.unlocked) continue;
+    if (typeof u.requiredTownHallLevel === "number" && (u.townHallLevel ?? 0) < u.requiredTownHallLevel) {
+      faults.push({
+        family: 8,
+        code: "unlock_gate_bypassed",
+        severity: "high",
+        unlockId: u.id,
+        measured: u.townHallLevel ?? 0,
+        required: u.requiredTownHallLevel,
+        message: `Unlock "${u.id}" opened at Town Hall Lv ${u.townHallLevel ?? 0}, below required Town Hall Lv ${u.requiredTownHallLevel}.`,
+      });
+    } else if (Array.isArray(u.missingPrerequisites) && u.missingPrerequisites.length > 0) {
+      faults.push({
+        family: 8,
+        code: "unlock_prereq_not_standing",
+        severity: "high",
+        unlockId: u.id,
+        measured: u.missingPrerequisites.join(","),
+        required: "all_prerequisites_standing",
+        message: `Unlock "${u.id}" opened while required buildings are not standing: ${u.missingPrerequisites.join(", ")}.`,
+      });
+    } else if (typeof u.requiredDev === "number" && (u.devRating ?? 0) < u.requiredDev) {
       faults.push({
         family: 8,
         code: "unlock_gate_bypassed",
