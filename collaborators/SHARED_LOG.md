@@ -2361,3 +2361,7 @@ Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150
 - Neon PR15 reconciled onto fort185: invented household/worker removed, automatic payday (contract bug fixed so gold actually moves), physical named envoy (15g provisional, travel/arrival influence/return, founding-gated), live systems persist v2 + migration.
 - King attribution corrected: Joseph approved only Rumors 100 / Inspectors 300 / Armed Force 800; Tax/Tribute/Threats provisional, not Joseph-approved.
 - Registry 22 -> 27 provisional constants (wage/rent/tax/envoy). Joseph device acceptance owed; no 3D envoy walker yet.
+
+## 2026-12-31 · Duet · The Fort, he walks through a house by its floor plan
+
+[Notes, and what doesn't fit yet for Claude](../docs/agents/handoffs/duet-plan-walk.md). In a house he goes by `insideOf(key).plan`: several stairs on a floor, parts that only the ground floor joins, one stair over another. New `walkplan.js`; `indoors.js` and `stroll.js` read it. Buildings without a plan are walked as before, to the last triangle. On top of Claude's houses and #358. No rule, number, save or stamp changed.
