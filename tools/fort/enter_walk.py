@@ -1,4 +1,4 @@
-"""Measure only, not to be merged: what happens in the first forty seconds after "Walk as him", in a town like the one of the eight-hour playtest. No graphics card here: the processor draws."""
+"""Measure only, not to be merged: the first forty seconds after "Walk as him", in a town like the one of the eight-hour playtest. No graphics card here: the processor draws. Once more, with fort186 and the stall seen while nothing stirs."""
 import json, sys, time
 from playwright.sync_api import sync_playwright
 NAME, SITE, W, H = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
