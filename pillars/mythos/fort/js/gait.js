@@ -72,7 +72,7 @@ export function porter(h, going, full, o = HANDS) {
    the one to the other slowly, and he never hops aside. b: { x, y, u, v: his own } */
 const BESIDE = new WeakMap();
 export function beside(o, a, going, own, dt) {
-  let b = BESIDE.get(o); const r1 = fr(own * .6180339887 + .21), r2 = fr(own * .7548776662 + .57); let x, y; if (going) { const s = (r1 < .5 ? -1 : 1) * (.035 + .075 * r2); x = -Math.cos(a) * s; y = Math.sin(a) * s; } else { const f = r1 * TAU, r = .07 + .13 * r2; x = Math.sin(f) * r; y = Math.cos(f) * r; }
+  let b = BESIDE.get(o); const r1 = fr(own * .6180339887 + .21), r2 = fr(own * .7548776662 + .57); let x, y; if (going) { const s = (r1 < .5 ? -1 : 1) * (.035 + .075 * r2); x = -Math.cos(a) * s; y = Math.sin(a) * s; } else { const f = r1 * TAU, r = .05 + .08 * r2; x = Math.sin(f) * r; y = Math.cos(f) * r; }
   if (!b) { BESIDE.set(o, b = { x, y }); return b; } const k = 1 - Math.exp(-7 * clamp(dt, 0, .2)); b.x += (x - b.x) * k; b.y += (y - b.y) * k; return b;
 }
 
@@ -87,7 +87,7 @@ export function towed(o, x, y, bx, by, dt) {
 /* work that is done in strokes: when the strokes stop coming he does not stand there with the pick in the air */
 const STROKES = new Set([3, 4, 5, 17, 27, 28, 29, 32, 43]);
 export const WALKS = (a) => a === 1 || a === 2 || a === 6 || a === 41 || a === 42;
-const IN = .28, OUT = .22, LIFT = 44;
+const IN = .28, OUT = .22, LIFT = 44, HEM = .60; /* in a long gown nobody takes longer strides than the gown lets them: it would stand out behind like a sail */
 /* a person as he was last drawn. seed: what is his own */
 export function person(seed = 0) { return { x: 0, y: 0, h: 0, a: 0, tx: 0, ty: 0, act: 0, ph: seed * TAU, amp: 0, w: 1, v: 0, seen: -9, vis: 1, way: 0, turning: 0, was: 0, last: 0, fast: false, gear: null, bye: undefined, stay: 0, idle: 0, seed }; }
 const G = {};
@@ -108,7 +108,7 @@ export function follow(q, x, y, h, a, act, ph, gear, o) {
   /* how fast he really goes. Some walk where they are, in a wheel or at a mill: their phase says so */ let d = hyp(q.x - x0, q.y - y0); if (walk && d < 1e-5 && !fresh) { const e = Math.abs(ph - q.was); if (e < 2.5) d = e / 26; } q.was = ph;
   if (!still && !fresh) { const v = Math.min(4, d / dt); q.v = q.v ? q.v + (v - q.v) * (1 - Math.exp(-9 * dt)) : v; }
   /* one pose at a time */ const mine = WALKS(q.act);
-  if (mine && walk) { if (q.act !== act) { q.act = act; q.gear = gear; } gait(q.v, o.tall, o.load, o.old, G); if (q.v > .02) q.ph += d * G.per; const to = q.v > .02 ? G.amp : 0; if (q.amp < 0) q.amp = fresh ? -1 : to; else q.amp += clamp(to - q.amp, -3.2 * dt, 3.2 * dt); q.w = 1; q.gear = gear; }
+  if (mine && walk) { if (q.act !== act) { q.act = act; q.gear = gear; } gait(q.v, o.tall, o.load, o.old, G); if (q.v > .02) q.ph += d * G.per; const to = q.v > .02 ? o.gown ? Math.min(G.amp, HEM) : G.amp : 0; if (q.amp < 0) q.amp = fresh ? -1 : to; else q.amp += clamp(to - q.amp, -3.2 * dt, 3.2 * dt); q.w = 1; q.gear = gear; }
   else if (mine) { /* he stops: the feet come together */ q.amp = Math.max(0, q.amp) - 3 * dt; if (q.amp <= .03 || still) { /* whoever stops with a load in his arms still has it there when he begins to set it down */ q.w = still || act === LIFT && q.act !== 1 && q.act !== 2 ? 1 : 0; q.act = act; q.amp = 0; q.gear = gear; } }
   else if (q.act === act) { q.w = Math.min(1, q.w + dt / .20); q.gear = gear; }
   else if (q.act === LIFT && walk) { /* he has it up, or has put it down: from there he steps off */ q.act = act; q.w = 1; q.amp = 0; q.gear = gear; }
