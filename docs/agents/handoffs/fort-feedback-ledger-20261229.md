@@ -1109,3 +1109,27 @@ owner-accepted.
   regression unless Joseph explicitly accepts the tradeoff for
   the visual gain.
   [outstanding/assigned]
+
+**Opening vertical slice + progression hiding (Joseph-agreed)**
+- Joseph agreed the opening vertical slice is the proof:
+  choose clearing → wagons arrive → unload → build camp →
+  lumber camp → sawmill → three houses, every resource and
+  person visibly accounted for, before full economy/influence/
+  king systems layer on.
+- Added progression: fix it so Joseph cannot see everything.
+  Locked content stays hidden until progression reveals it.
+- Pending Joseph decision: completely hidden vs
+  silhouette/teaser. Sebastian recommends completely hidden
+  except a next-horizon hint. Not yet Joseph-locked.
+  [outstanding/assigned]
+
+**Developer sandbox (Joseph direction; isolation pending)**
+- Joseph wants a developer sandbox easily accessible from a
+  menu: see all buildings and test everything without
+  progression gating.
+- Pending Joseph decision on isolation/tools. Sebastian
+  recommends: separate sandbox save, unlimited resources/
+  population, time/weather/raid/event/research/influence
+  controls, and no contamination of normal progression.
+  Not yet Joseph-locked.
+  [outstanding/assigned]

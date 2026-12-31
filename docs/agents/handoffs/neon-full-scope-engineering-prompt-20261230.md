@@ -165,6 +165,12 @@ Exact scope in `docs/agents/handoffs/neon-npc-identity-library-20261230.md`; sum
 - Development ledger UI (Section 6), treasury/payday UI (Section 9), influence/relationship UI (Section 10), research purpose UI (Section 9) — all phone-first, all tracing to physical state.
 - Restart/new-town control clicked live in play before merge is called done; backup offered, old town set aside and bring-back-able, never resurrecting.
 
+## SECTION 15 — OPENING VERTICAL SLICE PROOF, PROGRESSION HIDING, DEVELOPER SANDBOX
+
+- **Opening vertical slice is the proof (Joseph-agreed):** choose clearing → wagons arrive → unload → build camp → lumber camp → sawmill → three houses, every resource and person visibly accounted for. Prove this end-to-end (inspectors + phone-viewport before/after + worst-frame evidence) before full economy/influence/king systems layer on.
+- **Progression hiding (Joseph-agreed):** fix progression so the player cannot see everything. Locked content stays hidden until progression reveals it — buildings, traders, events, rewards, king attention unlock over time. Pending Joseph decision: completely hidden vs silhouette/teaser; Sebastian recommends completely hidden except a next-horizon hint. Build the reveal mechanism so either presentation is a config/presentation choice; do not present the recommendation as locked.
+- **Developer sandbox (Joseph direction):** easily accessible from a menu; see all buildings and test everything without progression gating. Pending Joseph decision on isolation/tools; Sebastian recommends a separate sandbox save with unlimited resources/population and time/weather/raid/event/research/influence controls, never contaminating normal progression or saves. Build isolation so sandbox state cannot leak into a normal town; flag the recommendation as pending Joseph's lock.
+
 ## DELIVERY DISCIPLINE
 
 - Order is yours; coverage is not optional. Suggested spine: Section 1+2 foundations → Section 3 opening vertical slice (choose clearing → wagons → unload → camp → lumber camp → sawmill → three houses, every resource/person visibly accounted for) → Sections 5–6 → 9–11 → 10 → 4/8/13/14 throughout → Section 12 batches in parallel. Deviate if engineering judgment says so, and say why in the first PR.
