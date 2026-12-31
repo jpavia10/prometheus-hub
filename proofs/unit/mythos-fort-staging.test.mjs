@@ -3,7 +3,7 @@
 import test from "node:test"; import assert from "node:assert/strict";
 import { Realm } from "../../pillars/mythos/fort/js/realm.js"; import { Haul, used } from "../../pillars/mythos/fort/js/haul.js"; import { Sites } from "../../pillars/mythos/fort/js/sites.js"; import { plot, pack, unpack, dayOf, whereIs } from "../../pillars/mythos/fort/js/site.js";
 import { footFor, tilesOf, homely, plainPlan } from "../../pillars/mythos/fort/js/pieces.js"; import { planFoot, yardOf } from "../../pillars/mythos/fort/js/plan.js"; import { coreKey } from "../../pillars/mythos/fort/js/estate.js"; import { gauge } from "../../pillars/mythos/fort/js/stockyard.js"; import { pads, slot } from "../../pillars/mythos/fort/js/freight.js";
-import { spans, goodAt, fits, armful, onYard, onStacks, bay, waitAt, Ways } from "../../pillars/mythos/fort/js/sitekit.js"; import { sequence } from "../../pillars/mythos/fort/js/raising.js"; import { MAN_VERT } from "../../pillars/mythos/fort/js/army-gl.js"; import { lacks } from "../../pillars/mythos/fort/js/foreman.js";
+import { spans, goodAt, fits, armful, onYard, onStacks, bay, waitAt, Ways, groundFor } from "../../pillars/mythos/fort/js/sitekit.js"; import { sequence } from "../../pillars/mythos/fort/js/raising.js"; import { MAN_VERT } from "../../pillars/mythos/fort/js/army-gl.js"; import { lacks } from "../../pillars/mythos/fort/js/foreman.js";
 
 const RICH = { logs: 9000, beams: 9000, planks: 9000, stone: 9000, iron: 800, food: 900, gold: 300, lime: 400, brick: 900, ashlar: 900, rooftile: 900 };
 /* a town with a screen that only takes notes. roads: tiles that are road */
@@ -71,6 +71,22 @@ function watch(type, level, plan, deed, dt = 1 / 30) {
 }
 test("nobody jumps, in any frame, while loads come late, and when it is done they walk home with what is left", () => {
   for (const [type, level, plan] of [["house", 2], ["house", 3, "21/10"], ["sawmill", 1]]) { const o = watch(type, level, plan); assert.ok(o.n > 1000); assert.deepEqual(o.jumps, [], type); assert.ok(o.max < .13); assert.equal(o.R.works[o.b.id], undefined); assert.ok(o.ended.length >= 2); const end = o.ended.slice(-2); for (const e of end) { assert.ok(e.m.load, "with empty hands"); assert.ok(Math.hypot(e.p[0] - 2495.5, e.p[2] - 2500.5) < 3.2, `he is gone at ${e.p}`); } }
+});
+test("nobody is up at a wall whose platform has been struck, not even one who is behind because a load came late", () => {
+  let up = 0; for (const [type, level] of [["tavern", 3], ["house", 4]]) { const t = town([block("warehouse", 2495, 2500, 3)]), b = block(type, 2490, 2500, level); t.list.push(b); t.R.census(); const w = t.R.job(b, "up"); let late = 0;
+    for (let i = 0; i < 9000 && t.R.works[b.id]; i++) { t.R.step(1 / 30); t.R.events.splice(0); t.frame(1 / 30); const j = t.sites.jobs.get(b.id); if (!j || !j.mates) continue; if (w.wait) late++; for (const m of j.mates.L) if (m.p[1] > .12 && m.c && m.c.off !== undefined) { up++; assert.ok(w.t < m.c.off * j.job.secs + .3, `${type}: he stands in the air at ${(w.t / w.T).toFixed(3)}`); } }
+    assert.ok(late > 30, "no load came late"); } assert.ok(up > 1000);
+});
+test("the staging ground lies alongside where the cart stops: off its way, off the road, clear of the scaffold and of the houses next door", () => {
+  /* a house on one tile, the cart stops before its door */ const own = (x, z) => x > 10 && x < 11 && z > 10 && z < 11, Y = [10.5, 11.48, 0, 1], spots = (g, m, f) => { const o = []; for (let v = -.47; v <= .47; v += .094) for (let u = -.47; u <= .47; u += .094) o.push([g[0] + g[3] * u + g[2] * v, g[1] - g[2] * u + g[3] * v]); return o; };
+  const street = (x, z) => z > 11 && z < 12, none = () => false; let n = 0;
+  for (const from of [[2, 13], [19, 12], [10.5, 22], [3, 3]]) for (const road of [none, street]) for (const other of [none, (x, z) => (x > 9 && x < 10 || x > 11 && x < 12) && z > 10 && z < 11]) {
+    const way = [from, ...(from[1] < 10 ? [[from[0], 11.48]] : []), [Y[0], Y[1]]], g = groundFor(Y, way, own, (x, z) => !own(x, z) && !road(x, z) && !other(x, z), other, false), P = spots(g); assert.ok(g.length === 5, "there was open ground"); n++;
+    for (const [x, z] of P) { assert.ok(!own(x, z) && !road(x, z) && !other(x, z), `${from}: ${x},${z}`); assert.ok(Math.max(10 - x, x - 11, 10 - z, z - 11) > .3, "in the scaffold"); }
+    /* the last stretch the cart comes along, and where it stands */ const [a, b] = way.slice(-2), L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let d = 0; d < 1.6; d += .1) { const x = b[0] + (a[0] - b[0]) * d / L, z = b[1] + (a[1] - b[1]) * d / L; assert.ok(!P.some(([u, v]) => Math.hypot(u - x, v - z) < .1), `${from}: the cart drives over it`); }
+    assert.ok(Math.hypot(g[0] - Y[0], g[1] - Y[1]) < 1.8, "too far to hand it across");
+  }
+  assert.equal(n, 16); assert.equal(groundFor(Y, [[2, 13], [10.5, 11.48]], own, none, none, false), Y, "no open ground: where the cart stops");
 });
 test("another pair of hands, one fewer, set aside and taken up again: everybody gets there on his own feet", () => {
   const o = watch("house", 3, "21/10", (o, s) => { if (s > 25 && s < 26) o.w.men = 2; if (s > 34 && s < 35) o.w.men = 4; if (s > 45 && s < 46) o.w.men = 1; if (s > 55 && s < 56) { o.w.held = 1; } if (s > 66 && s < 67) { o.w.held = 0; o.w.men = 3; } }); assert.deepEqual(o.jumps, []); assert.equal(o.R.works[o.b.id], undefined);
