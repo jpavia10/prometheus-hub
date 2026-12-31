@@ -833,3 +833,11 @@ owner-accepted.
   more, grounded in how life was around 1300. Preserve "could";
   exact mechanics/numbers not approved.
   [outstanding/assigned; tentative]
+- 1300 realism scope, Joseph answered: "All of it, but depending on
+  the progress of the player, it's more forgiving. At the
+  beginning." Referring to social movement/obligations and harsher
+  realities including disease, famine, infant mortality, crime,
+  punishment, and religious persecution. Record all included, scaled
+  by player progress, more forgiving at the beginning. Exact
+  severity curves/mechanics/numbers not approved.
+  [outstanding/assigned]
