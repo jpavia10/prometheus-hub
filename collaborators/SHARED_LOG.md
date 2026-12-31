@@ -1,3 +1,7 @@
+## 2026-12-31 · Sebastian · Economy sheet counts + payday toast (fort185)
+
+Economy & Batched Payday sheet no longer shows `undefined` for Households / Workers / Arrears: `renderEconomyLegibilitySummary()` now returns `householdCount`, `workerCount`, `workersInArrears`. Payday toast reads the real `runBatchedPayday()` contract (`executed`/`cyclePaid`/`unpaidWorkers`/`cycleUnpaid`) instead of nonexistent `ok`/`wagesPaid`/`arrearsCount`, so a run payday no longer reports "not due yet". Sequenced after raid fort183 and Neon PR14 fort184 as logged. Regression assertions in `proofs/unit/fort-raids-and-economy.test.mjs`.
+
 ## 2026-12-31 · Sebastian · Neon PR14 opening + four rulings (fort184)
 
 Integrated Neon Priority 1 playable opening/camp truth onto current main (raid fort183 preserved; Neon raid formula dropped). Joseph approved Sebastian Town Rating weights as provisional: pop 5, real building 10, upgrade 10, gold 0.02; tiers Hamlet 50/Village 120/Town 250/Fortified 450/City 800; king rumors 100/inspectors 300/armed force 800. Economy undefined fix sequences after this as fort185. Headless DOM boot: pop 0, valid clearing, 9 named settlers, 0 console errors; screenshot capture black in SwiftShader rig, Joseph phone acceptance owed.
