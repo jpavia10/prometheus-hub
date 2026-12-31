@@ -7,7 +7,7 @@ export const FAR = 38, BACK = 7, HAZE = 1 / 25, PLAIN = [9, 21];
 /* What is out of his sight isn't drawn (Joseph, 30 Dec 2026: "laggy as shit"). A phone held upright shows him about a tenth of what lies round him, and the street used to be drawn with all that lay within forty tiles to the left and right of him,
    half a million triangles in every picture. SLACK: how far he may turn, STRIDE: how far he may walk, before it is gone through again; CLOSE: nearer than this it stays, wherever he looks; GONE: beyond this the haze has taken it, and people and carts were drawn as far as seventeen hundred tiles away; WHOLE: beyond this one house a plainer model does;
    AHEAD, SPAN: where the shadows are, round a spot so far ahead of him and so far to each side of it */
-export const SLACK = .42, STRIDE = 1.6, CLOSE = 5, GONE = FAR * 1.3, WHOLE = [8, 18], AHEAD = 7, SPAN = 11;
+export const SLACK = .42, STRIDE = 1.6, CLOSE = 5, GONE = FAR * 1.3, WHOLE = [8, 28], AHEAD = 7, SPAN = 11;
 /* half of how wide he sees over the ground, in radians, when he looks up or down by pitch: near the corners of the picture it is more than in its middle */
 export const spread = (fov, aspect, pitch) => { const t = Math.tan(fov * Math.PI / 360), d = Math.cos(pitch) - t * Math.abs(Math.sin(pitch)); return d < .2 ? Math.PI : Math.atan(t * aspect / d); };
 /* may something of radius r, dx, dz from him, be seen by somebody who looks along f (its x and z)? c and s: the cosine and sine of half of how wide he sees */
