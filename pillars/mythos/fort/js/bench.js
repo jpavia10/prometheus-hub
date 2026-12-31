@@ -1,19 +1,7 @@
 import {MAT as M} from "./build.js";
-import {FOOT} from "./pieces.js";
 // Two opposed pulls per cycle. The feed pauses on each reversal. Withdraw
 // the blade clear of the bark before bringing the next length onto the dog.
 export const BENCH={x:.30,z:-.06,y:.225,r:.05};
-// The camp's yard: the landing with its two skids, the tackle's posts, the
-// grindstone and the log they sit on. The model (woodlanding.js, woodyard.js)
-// and the crew (campcrew.js, woodsmen.js) both go by this one table.
-export const SITE={
-  w:FOOT.lumber[0], d:FOOT.lumber[1],
-  skids:[-.505,.135], v:[.337,.953], h:[.094,.044], land:.627,
-  posts:[-.88,.51], beam:.522, drum:.20,
-  stone:[.76,.29], seat:{u:[.50,1.04],v:.672},
-};
-// Its two racks: how many lie across and up, and how large each is (yardstock.js).
-export const CAMP={logs:{x:-1.203,z:.600,h:.062,c:20,pitch:.0207,rise:.0205,l:21}, firewood:{x:-1.2,z:-.42,h:.022,c:28,pitch:.0308,rise:.0282,l:8,r:2,step:.214}};
 export function stroke(t){
   const beat=((t*1.14)%9+9)%9, phase=beat*Math.PI*2;
   const ease=v=>v*v*(3-2*v), cutting=beat<8;
