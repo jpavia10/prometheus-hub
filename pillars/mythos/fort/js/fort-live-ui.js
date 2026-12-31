@@ -552,8 +552,8 @@ export function installFortLiveUI({
               const nextDay = (eco.lastPaydayDay || 0) + cadence;
               const res = eco.runBatchedPayday(nextDay);
               toast?.(
-                res.ok
-                  ? `Payday Day ${nextDay}: paid ${res.wagesPaid}g, arrears ${res.arrearsCount}.`
+                res.executed
+                  ? `Payday Day ${nextDay}: paid ${res.cyclePaid}g, arrears ${res.unpaidWorkers.length} worker(s), ${res.cycleUnpaid}g unpaid.`
                   : "Payday not due yet.",
                 3600
               );
