@@ -51,9 +51,10 @@ export const SETTLEMENT_TIERS = Object.freeze([
   Object.freeze({ id: "city", label: "City", minDev: 800, status: PROVISIONAL_STATUS }),
 ]);
 
-/* PROVISIONAL: Sebastian king thresholds approved by Joseph 2026-12-31, changeable
-   after play. Absolute: rumors 100 / inspectors 300 / armed force 800
-   (offsets from ratings.king_attention_min_dev = 100). */
+/* PROVISIONAL: Joseph approved ONLY rumors 100 / inspectors 300 / armed force 800
+   (Sebastian thresholds, 2026-12-31, changeable after play). Tax demands 200,
+   tribute 450 and threats 650 are pre-existing Neon/Sebastian provisional stages,
+   NOT Joseph-approved. Offsets from ratings.king_attention_min_dev = 100. */
 export const DEFAULT_KING_ATTENTION_STAGES = Object.freeze([
   Object.freeze({
     id: "unnoticed",
