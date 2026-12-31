@@ -1538,3 +1538,77 @@ for every item.
 - Joseph approved the Alden style proof image (`workspace/user/files/1000038477_11_7vq1.jpg`) and directed Batch 001 to start (40 identities x 5 ages = 200 portraits).
 - Style cautions recorded: clothing/background variety across identities; species proportions/silhouettes must differ structurally, not ears/beards only.
 - Status: owner-approved style direction; Batch 001 portraits themselves remain outstanding until delivered and QA'd.
+
+### Joseph direct ruling · Locked buildings placeholder (2026-12-31)
+- Joseph, 2026-12-31 10:20 PST, exact words: "The locked buildings should
+  have a good way of showing it as a placeholder without revealing too much"
+- Ruling: locked buildings are represented by a placeholder; the placeholder
+  must not reveal too much about what is locked. This refines the progression
+  direction that normal play must not show the whole catalog from the start.
+- Status: outstanding/assigned — Neon progression/UI, Astra/Claude visual
+  treatment. Implementation is not verification, and verification is not
+  owner acceptance; Joseph device/play acceptance is owed.
+
+#### Sebastian design elaboration (not Joseph's words)
+- Show only the next horizon: the next locked step is represented by a
+  placeholder, while the rest of the locked catalog stays hidden. Do not
+  render a full locked-building grid, list, search result, tooltip, or
+  normal-mode developer view that leaks future content.
+- Placeholder form: a fogged/veiled silhouette or a sealed charter, in the
+  game's period visual language. It should read as an intentional mystery
+  and a goal, not as a broken, greyed-out, or placeholder-grade asset.
+- Reveal limits: no building name, cost, stats, footprint, output, upgrade
+  chain, or exact future catalog position. A vague category is allowed
+  (for example, a place of learning, worship, trade, or defence) without
+  identifying the building itself.
+- Prerequisite hint: tapping the placeholder gives a plain-words hint about
+  the broad condition that opens the next horizon — town size, a prerequisite
+  building, or a building/Town Hall level — without naming the locked
+  building or exposing the full prerequisite chain beyond that next step.
+- Reveal moment: when the prerequisite is met, the first-unlock splash is
+  the reveal — name, generated image, details, and next upgrade information
+  appear there, non-pausing, consistent with the earlier unlock-splash
+  ruling. Before that moment, the placeholder stays sealed.
+- Sandbox exception: the separate developer sandbox may show everything;
+  normal progression may not borrow that visibility.
+- Accessibility: the placeholder and its hint must not rely on colour alone;
+  use icon/form plus text, large tap targets, and reduced-flashing-safe
+  treatment.
+- Acceptance evidence owed: phone screenshots of the locked placeholder,
+  its tapped hint, and the unlock reveal; a check that name/cost/stats do
+  not leak through tooltips, search, or the normal-mode DOM; Joseph
+  device/play acceptance.
+
+### Astra map-redesign addendum · 2026-12-31
+
+- Filed as `docs/agents/handoffs/astra-map-redesign-addendum-20261231.md`.
+- Joseph direct feedback carried forward without weakening it: "The map
+  itself is bad"; trees are lazily placed with no visible species variety;
+  forest must not remain static in one/five blobs; unharvested forest keeps
+  expanding; building over a tree requires cutting, harvesting, stump
+  removal, resource gain/movement, then construction; the whole map needs a
+  redo with varied ground instead of a repeating pattern and a one-time
+  procedural/authored treatment rather than regeneration every load, well
+  optimized. [outstanding/assigned — Astra map/terrain]
+- Joseph opening/map architecture also carried forward: hybrid founding in
+  validated clearings with footprint/staging/wagon-parking preview and
+  suggested default, wagons pathing to the chosen site; tentative one-player
+  map with other lands on separate maps/same engine, AI/other-lands code kept
+  for the pivot, edge arrivals by harbor/mountains/forest, possibly a little
+  larger play space, and optimization from not spawning every AI base at
+  once. Preserve Joseph's tentative qualifiers on the other-lands model.
+  [outstanding/assigned]
+- Astra proposal, not Joseph approval of every detail: map redesign is a
+  foundational omission, ahead of the exemplar inn. Revised order is P0
+  startup/integration repairs; P1 map/terrain redesign, unified world scale,
+  Lord Joseph model, exemplar inn/architectural standards; P2 building
+  families, physical economy/transportation, Neon system integration; P3
+  environmental polish. Astra scope to reconcile: world scale, geography
+  (mountains/valleys/forests/rivers/elevation), organic terrain generation,
+  geography-driven settlement, natural resources tied to physical transport,
+  overhead plus first-person exploration, S24 Ultra rendering budgets, and
+  legacy-save archive/migrate/fresh-start decision. Astra explicitly had not
+  recovered Joseph's complete map feedback yet and must reconcile it before
+  implementing; current map architecture is not preserved merely from sunk
+  cost. [assigned — Astra; implementation/verification/owner acceptance all
+  outstanding]

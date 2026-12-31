@@ -245,10 +245,11 @@ export function installFortLiveUI({
     }
 
     host.hidden = false;
-    const pct = Math.round((summary.campBuildProgress || 0) * 100);
+    const pct = summary.campBuildPct;
     const phaseLabels = {
-      en_route: "Refugee Convoy Arriving",
-      choosing_site: "Choose Validated Clearing",
+      convoy_arriving: "Refugee Convoy Arriving",
+      site_selection: "Choose Validated Clearing",
+      wagons_pathing: "Wagons Moving to Camp",
       unloading_and_building: `Unloading & Building Camp (${pct}%)`,
       camp_complete: "Camp Founded · Opening Goals",
     };
@@ -256,10 +257,10 @@ export function installFortLiveUI({
     const nextObj = objs.find((o) => !o.done);
     const headerBtnLabel = openingCollapsed ? "Expand" : "Hide";
 
-    const wagonsHtml = summary.wagons
+    const wagonsHtml = op.wagons
       .map(
         (w) =>
-          `<div class="fort-op-wagon"><b>${esc(w.label)}</b><span>${esc(w.status)}</span></div>`
+          `<div class="fort-op-wagon"><b>${esc(w.label)}</b><span>${esc(w.state.replaceAll("_", " "))}</span></div>`
       )
       .join("");
 
@@ -274,11 +275,11 @@ export function installFortLiveUI({
       .join("");
 
     let actionBtn = "";
-    if (op.phase === "en_route") {
+    if (op.phase === "convoy_arriving") {
       actionBtn = `<button type="button" class="act go" data-op-act="arrive">Arrive at Clearing Edge</button>`;
-    } else if (op.phase === "choosing_site") {
+    } else if (op.phase === "site_selection") {
       actionBtn = `<button type="button" class="act go" data-op-act="confirm">Found Camp Here</button>`;
-    } else if (op.phase === "unloading_and_building") {
+    } else if (op.phase === "wagons_pathing" || op.phase === "unloading_and_building") {
       actionBtn = `<button type="button" class="act go" data-op-act="step_build">Advance Camp Build (+15s)</button>`;
     } else if (nextObj && nextObj.pieceHint) {
       actionBtn = `<button type="button" class="act go" data-build-piece="${esc(nextObj.pieceHint)}">Place ${esc(nextObj.pieceHint)}</button>`;
@@ -325,9 +326,9 @@ export function installFortLiveUI({
           const cy = Math.floor(me?.heart?.[1] ?? 2500);
           const res = op.confirmCampSite(cx, cy);
           if (!res.ok) {
-            toast?.(`Site blocked: ${(res.reasons || []).join(" ")}`, 4200);
+            toast?.(`Site blocked: ${res.reason}`, 4200);
           } else {
-            toast?.("Camp site confirmed. Wagons unloading into staging.", 3400);
+            toast?.("Camp site confirmed. Wagons heading to the clearing.", 3400);
           }
           renderOpeningHud();
           return;
