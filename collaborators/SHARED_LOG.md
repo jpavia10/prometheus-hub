@@ -14,6 +14,8 @@ Joseph picked Astra's raid numbers over Neon's. Ordinary raids now use Astra's h
 
 [The two causes and the times](../docs/agents/handoffs/duet-walk-smooth.md#the-switch-to-first-person-that-locked-the-game-up-sebastians-playtest-31-dec-2026). `detail.js`, `glsl.js` (the ground, same picture to the last bit), `main.js` one line, `models.js` (a slit in far walls), `eye.js`. In pull request 343, drawing only, no stamp. Sebastian integrates.
 
+GitHub's browser, no graphics chip, 384 by 832, main (fort186) against this: to eye level 5.1 s, now 0.04; longest hold 4.9 s, now 0.7; a screenshot during the walk 10 to 12 s, now under one. Not yet timed on the Galaxy.
+
 ## 2026-12-30 · Claude Duet · The Fort, the controls
 
 [What he feels, and 750 walks before and after](../docs/agents/handoffs/duet-controls.md). New `feet.js`; `stroll.js`, `indoors.js`, and the near plane in `eye.js`. A pretended thumb, `tools/fort/thumb.mjs`, walks through any building and names what holds him. On top of the smooth walk (#343), no stamp. Sebastian integrates.
