@@ -2,7 +2,8 @@
    Implements:
    - Mixed-peoples refugee convoy arrival on physical wagons (never zooming into
      people already standing at a camp with supplies on the ground).
-   - Starting population = exact capacity of 3 starting houses without expansions.
+   - Starting population = exact capacity of 3 starting houses without expansions (9).
+   - Named founding settlers with explicit origin ("refugee_convoy") and live assignment.
    - Hybrid founding: player chooses camp site constrained to validated clearings,
      with suggested default site, footprint + temporary staging area + wagon bays
      preview, and rough site advantages.
@@ -17,7 +18,7 @@
 import { getProvisional, PROVISIONAL_STATUS } from "./provisional-config.js";
 import { OriginLedger } from "./origin-ledger.js";
 
-export const OPENING_SCHEMA_VERSION = 1;
+export const OPENING_SCHEMA_VERSION = 2;
 
 /* PROVISIONAL — NOT JOSEPH-APPROVED: starting wagon load manifests & camp material cost.
    Trivially configurable; every unit is physically loaded on wagons and tracked via OriginLedger. */
@@ -28,6 +29,22 @@ export const PROVISIONAL_CAMP_BUILD_COST = getProvisional("opening.camp_build_co
 
 /* Mixed peoples fleeing together — proportions are data-driven, never Joseph-locked percentages */
 export const DEFAULT_REFUGEE_PEOPLES = Object.freeze(["human", "elf", "dwarf", "halfling"]);
+
+/* Founding settler roster names (non-IP, grounded medieval/fantasy names, 1-to-1 with starting pop) */
+export const FOUNDING_SETTLER_NAMES = Object.freeze([
+  "Alden",
+  "Bram",
+  "Corin",
+  "Dara",
+  "Elowen",
+  "Fenn",
+  "Garrick",
+  "Hilda",
+  "Ivo",
+  "Jora",
+  "Kael",
+  "Lina",
+]);
 
 export const LIVING_CAMP_ROUTINES = Object.freeze([
   "tend_campfire",
@@ -175,14 +192,19 @@ export function suggestDefaultCampSite(world, center = [2500, 2500], { searchRad
   };
 }
 
+function defaultSettlerName(i) {
+  return FOUNDING_SETTLER_NAMES[i] || `Settler ${i + 1}`;
+}
+
 export class OpeningFoundingController {
   constructor({
     world = null,
     ledger = null,
     bedsPerStartingHouse = 3 /* realm.js BEDS.house = 3 at level 1, no expansion */,
     peoples = DEFAULT_REFUGEE_PEOPLES,
-    entryPoint = [2480, 2500],
+    entryPoint = [2488, 2500],
     skipInitLedger = false,
+    established = false,
   } = {}) {
     this.schemaVersion = OPENING_SCHEMA_VERSION;
     this.world = world;
@@ -191,24 +213,30 @@ export class OpeningFoundingController {
     this.startingHousesCount = 3;
     this.startingPopulation = this.bedsPerStartingHouse * this.startingHousesCount;
     this.entryPoint = [...entryPoint];
+    this.established = Boolean(established);
 
     /* Phase sequence: convoy_arriving -> site_selection -> wagons_pathing -> unloading_and_building -> camp_complete */
-    this.phase = "convoy_arriving";
+    this.phase = this.established ? "camp_complete" : "convoy_arriving";
     this.elapsedSec = 0;
-    this.campBuildProgressSec = 0;
+    this.campBuildProgressSec = this.established ? getProvisional("opening.camp_build_seconds") : 0;
     this.campBuildRequiredSec = getProvisional("opening.camp_build_seconds");
     this.selectedSite = null;
-    this.campMaterialsConsumed = false;
+    this.previewSite = null;
+    this.campMaterialsConsumed = this.established;
+    this.stagingTransferredToStores = this.established;
 
-    /* Create mixed-peoples starting refugees */
+    /* Create named mixed-peoples starting refugees (1-to-1 with startingPopulation) */
     this.refugees = [];
     for (let i = 0; i < this.startingPopulation; i++) {
       const species = peoples[i % peoples.length];
       this.refugees.push({
         id: `refugee_${String(i + 1).padStart(2, "0")}`,
+        name: defaultSettlerName(i),
         species,
-        state: "riding_convoy",
-        routine: null,
+        origin: "refugee_convoy",
+        assignment: this.established ? "town_settler" : (i < 3 ? `wagon_driver:wagon_${i + 1}` : "convoy_passenger"),
+        state: this.established ? "camp_idle" : "riding_convoy",
+        routine: this.established ? LIVING_CAMP_ROUTINES[i % LIVING_CAMP_ROUTINES.length] : null,
         routineTimerSec: 0,
       });
     }
@@ -220,31 +248,74 @@ export class OpeningFoundingController {
       const templates = getProvisional("opening.wagon_templates");
       const tpl = templates[i % templates.length];
       const wagonId = `wagon_${i + 1}`;
-      const manifest = { ...tpl.manifest };
+      const manifest = this.established ? {} : { ...tpl.manifest };
       this.wagons.push({
         id: wagonId,
         kind: tpl.kind,
         label: tpl.label,
         capacity: tpl.capacity,
         manifest,
-        pos: [this.entryPoint[0] - i * 2, this.entryPoint[1]],
+        pos: [this.entryPoint[0] - i * 2.2, this.entryPoint[1]],
         targetBay: null,
-        state: "approaching",
-        unloadProgress: 0,
+        state: this.established ? "parked_empty" : "approaching",
+        unloadProgress: this.established ? 1 : 0,
       });
-      if (!skipInitLedger) {
+      if (!skipInitLedger && !this.established) {
         for (const [commodity, qty] of Object.entries(manifest)) {
           if (qty > 0) {
             this.ledger.recordCreation({
-            commodity,
-            qty,
-            originType: "starting_wagon",
-            originRef: { eventId: "refugee_arrival", wagonId },
-            location: { kind: "cart", id: wagonId },
+              commodity,
+              qty,
+              originType: "starting_wagon",
+              originRef: { eventId: "refugee_arrival", wagonId },
+              location: { kind: "cart", id: wagonId },
               tick: 0,
             });
           }
         }
+      }
+    }
+  }
+
+  /* Mark an already-established town/save so the refugee HUD never appears */
+  markEstablished() {
+    this.established = true;
+    this.phase = "camp_complete";
+    this.campMaterialsConsumed = true;
+    this.stagingTransferredToStores = true;
+    this.campBuildProgressSec = this.campBuildRequiredSec;
+    for (const w of this.wagons) {
+      w.manifest = {};
+      w.state = "parked_empty";
+      w.unloadProgress = 1;
+    }
+    for (let i = 0; i < this.refugees.length; i++) {
+      this.refugees[i].state = "camp_idle";
+      this.refugees[i].assignment = "town_settler";
+      this.refugees[i].routine = LIVING_CAMP_ROUTINES[i % LIVING_CAMP_ROUTINES.length];
+    }
+  }
+
+  campCenter() {
+    if (this.selectedSite) {
+      return [this.selectedSite.x + 0.5, this.selectedSite.y + 0.5];
+    }
+    return [2504.6, 2502.6];
+  }
+
+  /* Preview a candidate clearing on the map before confirming */
+  previewCampSite(cx, cy) {
+    const evalRes = evaluateCampSite(this.world, Math.round(cx), Math.round(cy));
+    this.previewSite = evalRes;
+    return evalRes;
+  }
+
+  /* Sync named founding settlers into Realm.assignments so every person has a single visible assignment */
+  syncAssignments(assignmentsRegistry) {
+    if (!assignmentsRegistry) return;
+    for (const r of this.refugees) {
+      if (r.assignment) {
+        assignmentsRegistry.assign(r.assignment, r.id);
       }
     }
   }
@@ -257,7 +328,12 @@ export class OpeningFoundingController {
     for (let i = 0; i < this.refugees.length; i++) {
       this.refugees[i].state = "camp_idle";
       this.refugees[i].routine = LIVING_CAMP_ROUTINES[i % LIVING_CAMP_ROUTINES.length];
+      this.refugees[i].assignment = `scouting_clearing:${this.refugees[i].routine}`;
       this.refugees[i].routineTimerSec = 5 + (i % 4) * 2;
+    }
+    if (!this.previewSite) {
+      const center = [Math.round(this.entryPoint[0] + 12), Math.round(this.entryPoint[1])];
+      this.previewSite = suggestDefaultCampSite(this.world, center).suggested;
     }
     return true;
   }
@@ -268,9 +344,10 @@ export class OpeningFoundingController {
     if (this.phase !== "site_selection") {
       return { ok: false, reason: `Cannot select camp site during phase "${this.phase}".` };
     }
-    const evaluation = evaluateCampSite(this.world, cx, cy);
+    const evaluation = evaluateCampSite(this.world, Math.round(cx), Math.round(cy));
+    this.previewSite = evaluation;
     if (!evaluation.valid) {
-      return { ok: false, reason: evaluation.reasons[0] || "Invalid camp site.", evaluation };
+      return { ok: false, reason: evaluation.reasons[0] || "Invalid camp site.", reasons: evaluation.reasons, evaluation };
     }
     this.selectedSite = evaluation;
     this.phase = "wagons_pathing";
@@ -279,11 +356,16 @@ export class OpeningFoundingController {
       this.wagons[i].targetBay = { ...bay };
       this.wagons[i].state = "pathing_to_site";
     }
+    for (let i = 0; i < this.refugees.length; i++) {
+      this.refugees[i].state = "riding_convoy";
+      this.refugees[i].assignment = i < this.wagons.length ? `wagon_driver:wagon_${i + 1}` : "escorting_wagons";
+    }
     return { ok: true, site: evaluation };
   }
 
   /* Strict Section 3 build gating: no lumber camp/sawmill/houses before camp_complete */
   canPlaceBuilding(type, existingHas = {}) {
+    if (this.established) return { allowed: true };
     if (this.phase !== "camp_complete") {
       return {
         allowed: false,
@@ -305,6 +387,34 @@ export class OpeningFoundingController {
     return { allowed: true };
   }
 
+  /* Transfer any remaining unloaded supplies in temp_staging into Realm stores once camp is complete */
+  transferStagingToStores(realm, storeGoodsFn) {
+    if (this.stagingTransferredToStores || this.phase !== "camp_complete") return {};
+    const moved = {};
+    const stagingKey = { kind: "yard", id: "temp_staging" };
+    const commodities = ["logs", "wood", "stone", "food", "iron", "gold", "planks", "beams"];
+    for (const c of commodities) {
+      const qty = this.ledger.locationQty(stagingKey, c);
+      if (qty > 0) {
+        this.ledger.recordTransfer({
+          commodity: c,
+          qty,
+          fromLocation: stagingKey,
+          toLocation: { kind: "warehouse", id: "main" },
+          carrierId: this.refugees[0]?.id || "refugee_01",
+          tick: Math.round(this.elapsedSec),
+        });
+        const rk = c === "logs" ? "wood" : c;
+        moved[rk] = (moved[rk] || 0) + qty;
+      }
+    }
+    if (realm && typeof storeGoodsFn === "function" && Object.keys(moved).length > 0) {
+      storeGoodsFn(realm, moved, { mode: "keep" });
+    }
+    this.stagingTransferredToStores = true;
+    return moved;
+  }
+
   /* Step simulation forward by dt seconds */
   step(dt = 1) {
     if (!(dt > 0)) return;
@@ -319,11 +429,20 @@ export class OpeningFoundingController {
           const nextIdx = (LIVING_CAMP_ROUTINES.indexOf(r.routine) + 1) % LIVING_CAMP_ROUTINES.length;
           r.routine = LIVING_CAMP_ROUTINES[nextIdx];
           r.routineTimerSec = 6 + (i % 5);
+          if (!this.established) {
+            r.assignment = this.phase === "site_selection"
+              ? `scouting_clearing:${r.routine}`
+              : `camp_routine:${r.routine}`;
+          }
         }
       }
     }
 
     if (this.phase === "convoy_arriving") {
+      const approachSpeed = 2.4;
+      for (let i = 0; i < this.wagons.length; i++) {
+        this.wagons[i].pos = [this.wagons[i].pos[0] + approachSpeed * dt, this.wagons[i].pos[1]];
+      }
       if (this.elapsedSec >= 2) this.arriveAtClearingEdge();
       return;
     }
@@ -346,7 +465,10 @@ export class OpeningFoundingController {
       }
       if (allParked) {
         this.phase = "unloading_and_building";
-        for (const r of this.refugees) r.state = "unloading_and_building";
+        for (let i = 0; i < this.refugees.length; i++) {
+          this.refugees[i].state = "unloading_and_building";
+          this.refugees[i].assignment = i < 4 ? "unloading_staging" : "camp_builder";
+        }
       }
       return;
     }
@@ -354,23 +476,30 @@ export class OpeningFoundingController {
     if (this.phase === "unloading_and_building") {
       /* Physically transfer every unit from wagons -> yard:temp_staging in OriginLedger */
       let anyRemainingOnWagons = false;
-      for (const w of this.wagons) {
+      for (let wi = 0; wi < this.wagons.length; wi++) {
+        const w = this.wagons[wi];
+        let wagonLeft = 0;
+        let wagonTotal = 0;
         for (const [commodity, qty] of Object.entries(w.manifest)) {
+          wagonTotal += qty;
           if (qty > 0) {
             const batch = Math.min(qty, Math.max(1, Math.ceil(qty * Math.min(1, dt / 5))));
             w.manifest[commodity] = qty - batch;
+            const carrier = this.refugees[wi % this.refugees.length]?.id || "refugee_01";
             this.ledger.recordTransfer({
               commodity,
               qty: batch,
               fromLocation: { kind: "cart", id: w.id },
               toLocation: { kind: "yard", id: "temp_staging" },
-              carrierId: this.refugees[0]?.id || "refugee_01",
+              carrierId: carrier,
               tick: Math.round(this.elapsedSec),
             });
+            wagonLeft += w.manifest[commodity];
             if (w.manifest[commodity] > 0) anyRemainingOnWagons = true;
           }
         }
-        if (!anyRemainingOnWagons) w.state = "parked_empty";
+        w.unloadProgress = wagonTotal === 0 ? 1 : Math.min(1, 1 - wagonLeft / Math.max(1, w.capacity));
+        if (wagonLeft === 0) w.state = "parked_empty";
       }
 
       /* Once staging has camp materials, consume them into construction sink once */
@@ -403,6 +532,7 @@ export class OpeningFoundingController {
         for (let i = 0; i < this.refugees.length; i++) {
           this.refugees[i].state = "camp_idle";
           this.refugees[i].routine = LIVING_CAMP_ROUTINES[i % LIVING_CAMP_ROUTINES.length];
+          this.refugees[i].assignment = `camp_routine:${this.refugees[i].routine}`;
           this.refugees[i].routineTimerSec = 6;
         }
       }
@@ -416,21 +546,52 @@ export class OpeningFoundingController {
         if (q > 0) remainingOnWagons[c] = (remainingOnWagons[c] || 0) + q;
       }
     }
+    const stagingTotals = {};
+    for (const c of ["logs", "stone", "food", "wood", "iron", "gold"]) {
+      const q = this.ledger.locationQty({ kind: "yard", id: "temp_staging" }, c);
+      if (q > 0) stagingTotals[c] = q;
+    }
+    const progress = this.campBuildProgressSec / Math.max(1, this.campBuildRequiredSec);
     return {
       phase: this.phase,
+      established: this.established,
       elapsedSec: +this.elapsedSec.toFixed(2),
       startingPopulation: this.startingPopulation,
       peoplesPresent: [...new Set(this.refugees.map((r) => r.species))],
       wagonCount: this.wagons.length,
+      wagons: this.wagons.map((w) => ({
+        id: w.id,
+        label: w.label,
+        state: w.state,
+        status: w.state,
+        pos: [...w.pos],
+        remaining: Object.values(w.manifest).reduce((a, b) => a + b, 0),
+      })),
+      refugees: this.refugees.map((r) => ({
+        id: r.id,
+        name: r.name,
+        species: r.species,
+        origin: r.origin,
+        state: r.state,
+        assignment: r.assignment,
+        routine: r.routine,
+      })),
       remainingOnWagons,
-      campBuildPct: Math.round((this.campBuildProgressSec / Math.max(1, this.campBuildRequiredSec)) * 100),
+      stagingTotals,
+      campBuildProgress: progress,
+      campBuildPct: Math.round(progress * 100),
+      campBuildProgressSec: +this.campBuildProgressSec.toFixed(1),
+      campBuildRequiredSec: this.campBuildRequiredSec,
       selectedSite: this.selectedSite,
+      previewSite: this.previewSite,
+      campCenter: this.campCenter(),
     };
   }
 
   toJSON() {
     return {
       schemaVersion: this.schemaVersion,
+      established: this.established,
       bedsPerStartingHouse: this.bedsPerStartingHouse,
       startingPopulation: this.startingPopulation,
       entryPoint: [...this.entryPoint],
@@ -439,7 +600,9 @@ export class OpeningFoundingController {
       campBuildProgressSec: this.campBuildProgressSec,
       campBuildRequiredSec: this.campBuildRequiredSec,
       selectedSite: this.selectedSite ? structuredClone(this.selectedSite) : null,
+      previewSite: this.previewSite ? structuredClone(this.previewSite) : null,
       campMaterialsConsumed: this.campMaterialsConsumed,
+      stagingTransferredToStores: this.stagingTransferredToStores,
       refugees: structuredClone(this.refugees),
       wagons: structuredClone(this.wagons),
       ledger: this.ledger.toJSON(),
@@ -453,14 +616,22 @@ export class OpeningFoundingController {
       bedsPerStartingHouse: raw.bedsPerStartingHouse,
       entryPoint: raw.entryPoint,
       skipInitLedger: true,
+      established: Boolean(raw.established),
     });
-    ctrl.phase = raw.phase;
-    ctrl.elapsedSec = raw.elapsedSec;
-    ctrl.campBuildProgressSec = raw.campBuildProgressSec;
-    ctrl.campBuildRequiredSec = raw.campBuildRequiredSec;
+    ctrl.phase = raw.phase || (ctrl.established ? "camp_complete" : "convoy_arriving");
+    ctrl.elapsedSec = Number(raw.elapsedSec) || 0;
+    ctrl.campBuildProgressSec = Number(raw.campBuildProgressSec) || 0;
+    ctrl.campBuildRequiredSec = Number(raw.campBuildRequiredSec) || getProvisional("opening.camp_build_seconds");
     ctrl.selectedSite = raw.selectedSite ? structuredClone(raw.selectedSite) : null;
+    ctrl.previewSite = raw.previewSite ? structuredClone(raw.previewSite) : null;
     ctrl.campMaterialsConsumed = Boolean(raw.campMaterialsConsumed);
-    ctrl.refugees = structuredClone(raw.refugees || []);
+    ctrl.stagingTransferredToStores = Boolean(raw.stagingTransferredToStores);
+    ctrl.refugees = structuredClone(raw.refugees || []).map((r, i) => ({
+      ...r,
+      name: r.name || defaultSettlerName(i),
+      origin: r.origin || "refugee_convoy",
+      assignment: r.assignment || (r.routine ? `camp_routine:${r.routine}` : "camp_settler"),
+    }));
     ctrl.wagons = structuredClone(raw.wagons || []);
     return ctrl;
   }

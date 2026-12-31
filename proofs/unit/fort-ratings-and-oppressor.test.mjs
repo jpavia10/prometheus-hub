@@ -44,7 +44,7 @@ test("Section 6: Hidden Defense Rating stays hidden, respects Lord Joseph ~1 bas
 
 test("Section 6: DevelopmentLedger is strictly non-monotonic, updates diegetic tiers, and passes Family 8 with zero faults", () => {
   const ledger = new DevelopmentLedger();
-  const healthyInputs = { wealth: 400, population: 20, buildings: 10, upgrades: 4 };
+  const healthyInputs = { wealth: 400, population: 24, buildings: 12, upgrades: 6 };
   const afterRaidInputs = { wealth: 150, population: 14, buildings: 6, upgrades: 2 };
 
   const up = ledger.update(healthyInputs, { day: 12, reason: "town_expansion" });
@@ -78,38 +78,61 @@ test("Section 6: DevelopmentLedger is strictly non-monotonic, updates diegetic t
   assert.equal(fam8.faults.length, 0);
 });
 
-test("Section 6: UnlockRegistry prevents early bypass, respects progression.locked_display_mode, and passes Family 8", () => {
+test("Section 6 (Rulings 2 & 3): UnlockRegistry uses Town Hall central gate, requires standing buildings (never unlocked-only), and hints only actionable next unlock", () => {
   const reg = new UnlockRegistry();
-  const early = reg.evaluate(80);
-  assert.equal(reg.isUnlocked("camp_hearth"), true);
-  assert.equal(reg.isUnlocked("lumber_camp"), true);
-  assert.equal(reg.isUnlocked("granary"), true);
-  assert.equal(reg.isUnlocked("stone_quarry"), false);
-  assert.equal(reg.isUnlocked("keep"), false);
-  assert.ok(early.locked.length >= 7);
 
-  /* Test all 3 display modes via provisional overrides */
+  /* Stage 0: only camp_hearth is standing -> lumber unlocks, but sawmill stays LOCKED
+     even though lumber is unlocked (required building counts ONLY once it stands!). */
+  const campOnly = reg.evaluate({ townHallLevel: 0, standingBuildings: ["camp_hearth"] });
+  assert.equal(reg.isUnlocked("camp_hearth"), true);
+  assert.equal(reg.isUnlocked("lumber"), true);
+  assert.equal(reg.isUnlocked("sawmill"), false, "Unlocked lumber must NOT count as standing for sawmill");
+  assert.equal(reg.isUnlocked("townhall"), false);
+
+  /* With only camp_hearth standing, no locked item has all prerequisites standing -> 0 hints */
+  const noPrematureHint = reg.getVisibleCatalog({ townHallLevel: 0, standingBuildings: ["camp_hearth"] });
+  assert.equal(noPrematureHint.mode, "hidden_with_next_hint");
+  assert.equal(noPrematureHint.items.filter((i) => i.displayState === "next_hint").length, 0);
+
+  /* Starter real buildings stand -> Town Hall opens first (central gate), NOT 7th by score */
+  const starterStanding = ["camp_hearth", "lumber", "sawmill", "house"];
+  reg.evaluate({ townHallLevel: 0, standingBuildings: starterStanding });
+  assert.equal(reg.isUnlocked("townhall"), true, "Town Hall opens once starter buildings stand");
+  assert.equal(reg.isUnlocked("granary"), false, "Stage 1 requires Town Hall Lv 1 standing");
+
+  /* Town Hall Lv 1 stands + quarry stands -> granary/quarry unlock; barracks has all prereqs
+     standing (townhall + quarry) and only needs TH Lv 2 -> barracks is the ONE actionable next hint! */
+  const th1Standing = ["camp_hearth", "lumber", "sawmill", "house", "townhall", "quarry"];
+  const th1State = { townHallLevel: 1, standingBuildings: th1Standing };
+  reg.evaluate(th1State);
+  assert.equal(reg.isUnlocked("granary"), true);
+  assert.equal(reg.isUnlocked("quarry"), true);
+  assert.equal(reg.isUnlocked("market"), false, "market requires granary to be standing");
+  assert.equal(reg.isUnlocked("barracks"), false, "barracks requires Town Hall Lv 2");
+  assert.equal(reg.isUnlocked("keep"), false, "keep requires barracks standing + TH Lv 2");
+
   withProvisionalOverrides({ "progression.locked_display_mode": "hidden" }, () => {
-    const view = reg.getVisibleCatalog(80);
+    const view = reg.getVisibleCatalog(th1State);
     assert.equal(view.mode, "hidden");
     assert.equal(view.items.every((i) => i.unlocked), true);
   });
   withProvisionalOverrides({ "progression.locked_display_mode": "hidden_with_next_hint" }, () => {
-    const view = reg.getVisibleCatalog(80);
+    const view = reg.getVisibleCatalog(th1State);
     assert.equal(view.mode, "hidden_with_next_hint");
     const hints = view.items.filter((i) => i.displayState === "next_hint");
     assert.equal(hints.length, 1);
-    assert.equal(hints[0].id, "stone_quarry");
+    assert.equal(hints[0].id, "barracks", "Next hint must be actionable now (all required buildings standing)");
+    assert.equal(hints[0].missingPrerequisites.length, 0);
   });
   withProvisionalOverrides({ "progression.locked_display_mode": "silhouette" }, () => {
-    const view = reg.getVisibleCatalog(80);
+    const view = reg.getVisibleCatalog(th1State);
     assert.equal(view.mode, "silhouette");
     assert.equal(view.items.length, reg.catalog.length);
   });
 
   /* Verify against Family 8 */
   const fam8 = inspectRatingsAndUnlocks({
-    unlockCases: reg.toInspectorCases(80),
+    unlockCases: reg.toInspectorCases(th1State),
   });
   assert.equal(fam8.faults.length, 0);
 
@@ -122,24 +145,26 @@ test("Section 6: UnlockRegistry prevents early bypass, respects progression.lock
 test("Section 6: KingAttentionMachine is data-driven, respects min_dev gate, and tracks the long arc", () => {
   const machine = new KingAttentionMachine();
 
-  /* Below provisional ratings.king_attention_min_dev (250) -> must stay unnoticed */
-  const below = machine.evaluate(249, { day: 10 });
+  /* Below provisional ratings.king_attention_min_dev (100) -> must stay unnoticed */
+  const below = machine.evaluate(99, { day: 10 });
   assert.equal(below.stageId, "unnoticed");
   assert.equal(below.triggered, false);
   assert.equal(below.arcPhase, "refugee_settlement");
-  assert.equal(inspectRatingsAndUnlocks({ kingAttentionCase: machine.toInspectorCase(249) }).faults.length, 0);
+  assert.equal(inspectRatingsAndUnlocks({ kingAttentionCase: machine.toInspectorCase(99) }).faults.length, 0);
 
-  /* At/above 250 -> rumors */
-  const noticed = machine.evaluate(260, { day: 14 });
+  /* At/above 100 -> rumors */
+  const noticed = machine.evaluate(110, { day: 14 });
   assert.equal(noticed.stageId, "rumors");
   assert.equal(noticed.triggered, true);
   assert.equal(noticed.arcPhase, "noticed_town");
 
   /* Escalate through regional influence & force -> surpasses oppressor */
-  const influence = machine.evaluate(500, { day: 30, influenceCount: 2 });
+  const influence = machine.evaluate(300, { day: 30, influenceCount: 2 });
   assert.equal(influence.stageId, "inspectors");
   assert.equal(influence.arcPhase, "regional_influence");
 
+  const force = machine.evaluate(800, { day: 80, influenceCount: 4 });
+  assert.equal(force.stageId, "force");
   const surpass = machine.evaluate(1250, { day: 90, influenceCount: 4 });
   assert.equal(surpass.stageId, "force");
   assert.equal(surpass.arcPhase, "surpasses_oppressor");
@@ -151,9 +176,9 @@ test("Section 6: KingAttentionMachine is data-driven, respects min_dev gate, and
     { id: "siege", order: 2, label: "Siege", minDevOffset: 200, isNoticeActive: true },
   ];
   const customMachine = new KingAttentionMachine({ stages: customStages });
-  assert.equal(customMachine.evaluate(200).stageId, "quiet");
-  assert.equal(customMachine.evaluate(260).stageId, "envoys");
-  assert.equal(customMachine.evaluate(460).stageId, "siege");
+  assert.equal(customMachine.evaluate(90).stageId, "quiet");
+  assert.equal(customMachine.evaluate(110).stageId, "envoys");
+  assert.equal(customMachine.evaluate(310).stageId, "siege");
 
   /* Round-trip */
   const restored = KingAttentionMachine.fromJSON(machine.toJSON());
@@ -229,4 +254,22 @@ test("Section 7: Guardrail validator catches prohibited ethnic/religious targeti
   });
   assert.equal(borderline.ok, true);
   assert.ok(borderline.borderlineWarnings.some((w) => w.code === "borderline_real_world_name"));
+});
+
+test("Section 6: Sebastian Town Rating weights/tiers/king thresholds (provisional, Joseph-approved 2026-12-31)", () => {
+  assert.deepEqual(SETTLEMENT_TIERS.map((t) => t.minDev), [0, 50, 120, 250, 450, 800]);
+  const josephCheck = computeDevelopmentRating({ wealth: 160, population: 34, buildings: 10, upgrades: 0 });
+  assert.equal(josephCheck.score, 273.2);
+  assert.equal(josephCheck.tier, "town");
+  const medium = computeDevelopmentRating({ wealth: 800, population: 45, buildings: 20, upgrades: 9 });
+  assert.equal(medium.score, 531);
+  assert.equal(medium.tier, "fortified_town");
+  const large = computeDevelopmentRating({ wealth: 3000, population: 110, buildings: 47, upgrades: 48 });
+  assert.equal(large.score, 1560);
+  assert.equal(large.tier, "city");
+  const king = new KingAttentionMachine();
+  assert.equal(king.evaluate(99).stageId, "unnoticed");
+  assert.equal(king.evaluate(100).stageId, "rumors");
+  assert.equal(king.evaluate(300).stageId, "inspectors");
+  assert.equal(king.evaluate(800).stageId, "force");
 });

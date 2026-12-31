@@ -19,7 +19,7 @@ function world(blocks) {
 
 test("zero people means zero folk and strictly zero production rates", () => {
   const r = new Realm(world([B("lumber", 2510, 2500), B("quarry", 2520, 2500), B("sawmill", 2530, 2500)]));
-  assert.equal(r.baseCampBeds, 6, "settler camp folk work before the first home");
+  assert.equal(r.baseCampBeds, 9, "9 reconciled founding camp settlers work before the first home");
   assert.ok(r.folk > 0 && r.rate.wood > 0, "camp folk produce");
   r.baseCampBeds = 0; r.census(); /* camp dispersed: nobody left to work */
   assert.equal(r.beds, 0);

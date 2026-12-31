@@ -302,3 +302,10 @@ body[data-mode=army] .fort-opening-host {
   font-size: 12.5px;
   color: var(--dim);
 }
+
+/* PR #14 Priority 1: Opening named-settler roster & live real-time status note */
+.fort-op-roster { margin: 4px 0 6px; font-size: 11px; color: #dcd4c0; }
+.fort-op-roster summary { cursor: pointer; font-weight: 600; color: #f0e6cc; }
+.fort-op-roster ul { list-style: none; margin: 4px 0 0; padding: 0; max-height: 110px; overflow-y: auto; display: grid; gap: 2px; }
+.fort-op-roster li { opacity: 0.92; line-height: 1.3; }
+.fort-op-live-note { font-size: 11px; color: #e8d9a8; align-self: center; }
