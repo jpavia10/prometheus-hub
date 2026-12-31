@@ -44,7 +44,8 @@ In the whole game, at the inn: running at the door, it was 55% open when he was 
 ## Checked
 
 - `proofs/unit/mythos-fort-feet.test.mjs`, new, 14 tests, five of them walks through real houses with the thumb.
-- SUITE
+- All 1,282 of the Fort's unit tests and the offline list's tests pass.
+- Pictures: `artifacts/screenshots/duet-controls/`, before on the left, now on the right.
 
 ## For Claude
 
