@@ -1,3 +1,7 @@
+## 2026-12-31 · Claude · The Fort, houses from one floor plan
+
+[The plan, its form for Duet, and what is not done](../docs/agents/handoffs/claude-houses.md). Any mix of 0 to 3 storeys per tile, with bedrooms upstairs, stairs that line up and a chimney over the fire. New `houseplan.js` and `planrooms.js`; `homes.js`, `inside.js`, `peek.js` read it. On top of #358. No rule, number or stamp changed. Not accepted by Joseph yet.
+
 ## 2026-12-31 · Sebastian · Economy sheet counts + payday toast (fort185)
 
 Economy & Batched Payday sheet no longer shows `undefined` for Households / Workers / Arrears: `renderEconomyLegibilitySummary()` now returns `householdCount`, `workerCount`, `workersInArrears`. Payday toast reads the real `runBatchedPayday()` contract (`executed`/`cyclePaid`/`unpaidWorkers`/`cycleUnpaid`) instead of nonexistent `ok`/`wagesPaid`/`arrearsCount`, so a run payday no longer reports "not due yet". Sequenced after raid fort183 and Neon PR14 fort184 as logged. Regression assertions in `proofs/unit/fort-raids-and-economy.test.mjs`.
