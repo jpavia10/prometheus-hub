@@ -1188,3 +1188,52 @@ owner-accepted.
   pop-in, materials staged/transported/prepared, lifting
   machines with visible workers, load paths).
   [outstanding/assigned]
+- Wonders / mega-projects (Joseph, "Absolutely. Absolutely."):
+  late-game Notre Dame / Colosseum-scale buildings as staged
+  construction with huge resource requirements and physical
+  staging — multi-season builds, scaffolding, cranes/lifting
+  machines with visible crews, specialized workers, materials
+  staged/transported/prepared before lift, never pop-in.
+  Payoff is prestige and influence (plus recreation/research/
+  king attention where logical), not just a bigger number.
+  [outstanding/assigned]
+- Construction risk (Joseph delegated: appropriate / maximum
+  feasible): Sebastian recommendation — a deterministic core
+  when a project is properly supplied and staffed; delays come
+  from visible causes (weather, material shortage, raids,
+  worker availability), never invisible dice. Rare accidents
+  possible but no random ruin of a supplied project. Partial
+  use of an unfinished structure where logical (e.g. a
+  half-built wall still blocks, a roofed nave shelters).
+  [outstanding/assigned]
+- Seasonal festivals/rituals (Joseph yes): real events with
+  real costs (food, goods, labor time), visitors physically
+  arriving, morale/community effects; tied to seasons,
+  harvest, faith, and town tier. [outstanding/assigned]
+- Weather/seasons (Joseph yes): real systems, not decoration
+  — rain, snow, mud, drought, storms affect work, travel,
+  crops, construction, and health; forecasts exist but are
+  imperfect (1300s knowledge), so planning carries honest
+  uncertainty. [outstanding/assigned]
+- Day/night cycle (Joseph yes): sleep, meals, work shifts,
+  lanterns/torches, night guards, tavern evenings, children
+  home at dark; night work possible by torchlight but slower
+  and riskier. Town visibly changes rhythm after dark.
+  [outstanding/assigned]
+- Infrastructure (Joseph yes): physical roads, bridges,
+  drainage, wells, aqueducts, sewers, lanterns — built,
+  staged, and maintained like everything else; neglect shows
+  as mud, flooding, disease risk, slow carts, dark streets.
+  [outstanding/assigned]
+- Wildlife/ecology (Joseph yes): animal populations,
+  predators, forest and river yields as living systems —
+  overhunting/overfishing/overcutting depletes, regrowth and
+  migration replenish, predators threaten livestock and
+  outskirts. Yields come from real populations, never
+  infinite nodes. [outstanding/assigned]
+- Agriculture depth (Joseph yes): soil quality, crop
+  rotation, fallow fields, manure, irrigation, seed stock,
+  pests, spoilage, and livestock as real systems — fields
+  deplete and recover, seed must be saved/bought, stored food
+  spoils without proper storage, animals need feed, shelter,
+  and breeding stock. [outstanding/assigned]
