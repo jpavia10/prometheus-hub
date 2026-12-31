@@ -67,6 +67,20 @@ const REGISTRY = Object.freeze({
     awaitsDecision: "Joseph approval on forest expansion aggressiveness near roads/farms/town edges",
   },
 
+  "forest.species_yields": {
+    value: Object.freeze({
+      oak: Object.freeze({ logs: 3, firewood: 2 }),
+      pine: Object.freeze({ logs: 2, firewood: 1 }),
+      birch: Object.freeze({ logs: 2, firewood: 2 }),
+      beech: Object.freeze({ logs: 3, firewood: 2 }),
+      cedar: Object.freeze({ logs: 4, firewood: 1 }),
+    }),
+    unit: "logs_firewood_per_mature_tree",
+    section: "Section 4",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph approval on per-species timber/firewood yields after playable forest slice",
+  },
+
   /* Section 6 — Development Rating, Unlocks & King Attention */
   "ratings.dev_weight_wealth": {
     value: 0.05,

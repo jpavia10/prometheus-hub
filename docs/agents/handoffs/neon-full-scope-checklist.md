@@ -11,7 +11,7 @@ Drop folder for Sebastian: `1rh_YZLRKI921MUMyPt70cZoRcNv-Abgr`
 | **1** | Engineering Spine (Provisional Config, Origin Ledger, Save Archive, Assignment Contract) | **implemented** | PR #1 (`neon/fort-spine-and-inspectors`) | All 4 contracts shipped & unit-tested (14/14). |
 | **2** | Inspectors Beyond Buildings (`tools/fort/inspect/sim/`, Families 1–8 + Baseline) | **implemented** | PR #1 (`neon/fort-spine-and-inspectors`) | All 8 families + zero-flag CLI + `baseline.json` (45 live faults on `a64f8d1`). |
 | **3** | Opening: Refugee Arrival & Camp Founding (Hybrid Founding, Wagons, Real-Time Build, Objective Chain) | **implemented** | PR #2 (`neon/fort-opening-founding`, stacked on PR #1) | Engine + phone-first UI renderer + 7 unit/inspector tests (21/21 green; 0 faults on Families 1, 4, 7). Live `fort.js` boot wiring queued for PR #3; browser screenshot blocked by container headless Chromium timeout. |
-| **4** | Living Map, Forest Regrowth, Encroachment & Closest-Resource Pathing | **pending** | Queued: PR #3 | Provisional params (`forest.*`) registered; Family 3 inspector ready to gate. |
+| **4** | Living Map, Forest Regrowth, Encroachment, Clearing Tasks & Log-Haul Physics | **implemented** | PR #3 (`neon/fort-forest-and-log-haul`, stacked on PR #2) | `forest-ecology.js` + `log-haul-physics.js` + 6 unit/inspector tests (27/27 green; 0 faults on Families 3 & 4). 3D art/animation finish stays Claude's lane. |
 | **5** | Core Law 1–5 Enforcement in Live `Realm` (No-Worker-No-Output, OriginLedger Wiring, Goal Gift Removal) | **pending** | Queued: PR #3 / #4 | Family 1 (39), Family 2 (2), Family 7 (4) live baseline faults ready to burn down to 0. |
 | **6** | Development Rating, Unlocks & King Attention | **contract-ready** | PR #1 (formula/inspector) -> PR #5 (UI/sim) | Formula & non-monotonicity check live in Family 8; awaits Joseph lock on weights & threshold. |
 | **7** | Oppressor & Satire Guardrails (Data-Driven Regime Content Dial) | **pending** | Queued: PR #5 / #6 | Binding guardrails read; data-driven regime content dial queued. |
@@ -34,3 +34,6 @@ Drop folder for Sebastian: `1rh_YZLRKI921MUMyPt70cZoRcNv-Abgr`
 
 
 Sebastian integration correction: default bedsPerStartingHouse was 4 (population 12), but realm.js BEDS.house = 3 at level 1, so default is now 3 and starting population is 9 = exact capacity of 3 starting houses. CONTRACT-ONLY: this PR does not wire into realm.js/fort.js DOM boot; not playable opening yet, no screenshot/worst-frame claim. Wiring + phone evidence owed in the next compartment.
+
+
+Sebastian integration note: species yields moved into provisional registry as forest.species_yields (registry total 20, 0 unflagged); season counter persisted so repeated advanceSeason calls do not replay identical RNG. CONTRACT-ONLY: forest/physics modules are not wired into live Realm/rendering; species distinctness and rope/log physics are data/kinematics only, not visible in game yet. No screenshot/worst-frame/handset claim.
