@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-measure-walk-20261231-1911",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53019393901",
+   "before": {
+    "ref": "main",
+    "commit": "72062d124bb95c678e5163ce13062a858d139d64"
+   },
+   "after": {
+    "ref": "duet/measure-walk",
+    "commit": "357877872ecb6188c8c3cbb38d1da2582e477326"
+   },
+   "taken": "2026-12-31T19:16:36Z"
+  },
+  {
    "label": "astra-fort-beacon-approach-20261231-1844",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53014741467",
