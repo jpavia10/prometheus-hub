@@ -54,7 +54,7 @@ test("a cart that has to go back comes round in a bow", () => {
 /* the crowd itself, with a picture that is only numbers */
 const town = (n = 6) => {
   const L = Array.from({ length: n }, (_, i) => ({ id: i + 1, m: 0, w: i < 3 ? "mill" : null, s: 0, age: 30 })), people = { stamp: 1, L, age: (p) => p.age, look: () => ({ who: "man", k: 1, coat: 0 }), block: () => null, by: (i) => L[i - 1] };
-  const drawn = [], S = { time: 0, cam: { x: 0, y: 0, z: 40, yaw: 0 }, w: 400, h: 800, hits: [], U: { uTime: { value: 0 } }, project: (x, h, y) => [200 + x * 40, 400 + y * 40] }, c = new Crowd(S, { heightAt: () => 0 }); c.realm = { people, look: (x, y) => 0 };
+  const drawn = [], S = { time: 0, cam: { x: 0, y: 0, z: 40, yaw: 0 }, w: 400, h: 800, hits: [], U: { uTime: { value: 0 } }, project: (x, h, y) => [200 + (x - S.cam.x) * 40, 400 + (y - S.cam.y) * 40] }, c = new Crowd(S, { heightAt: () => 0 }); c.realm = { people, look: (x, y) => 0 };
   const T = { crew: (n) => n, under: "under", push: (b, A) => { if (b === "man") drawn.push([A[0], A[2]]); } };
   const frame = (f) => { S.time += DT; S.U.uTime.value = S.time; S.hits.length = 0; drawn.length = 0; c.begin(T, .26, 1); f(); c.leave((p) => p[0] > -14 && p[1] > -14 && p[0] < 414 && p[1] < 826); return drawn.map((q) => q.slice()); };
   return { c, S, L, people, frame, work: (role, x, y, act = 4) => { const p = c.part(role, (q) => q.w === "mill"); if (p) c.put("man", x, y, 0, 0, act, S.time * 5, .5, [0, 0, 0], null, 1, p); return p; } };
@@ -72,7 +72,7 @@ test("whoever is wanted comes out of a door near by; without one, or at the edge
   const t = town(); t.c.doors = new Map([[2 * 8192 + 0, [2.3, .3]]]); for (let i = 0; i < 5; i++) t.frame(() => {}); let first = null, last; for (let i = 0; i < 400; i++) { const D = t.frame(() => t.work("mill/1", 0, 0)); if (D.length && !first) first = D[0]; last = D[0]; } assert.ok(first[0] > 2, `first at ${first[0]}`); assert.ok(hyp(...last) < .01);
 });
 test("when he looks elsewhere the people of the place he left are free for the one he looks at", () => {
-  const t = town(3); for (let i = 0; i < 60; i++) t.frame(() => { for (let j = 0; j < 3; j++) assert.ok(t.work("a" + j, j, 0)); }); let got = null; for (let i = 0; i < 60 && !got; i++) t.frame(() => { got = t.work("b0", 0, 5); }); assert.ok(got, "somebody within a second");
+  const t = town(3); for (let i = 0; i < 60; i++) t.frame(() => { for (let j = 0; j < 3; j++) assert.ok(t.work("a" + j, j, 0)); }); t.S.cam.x = 30; let got = null; for (let i = 0; i < 60 && !got; i++) t.frame(() => { got = t.work("b0", 30, 5); }); assert.ok(got, "somebody within a second");
 });
 test("somebody who changes his work does not keep the old part", () => {
   const t = town(); let p; for (let i = 0; i < 10; i++) t.frame(() => { p = t.work("mill/1", 0, 0); }); p.w = "forge"; t.people.stamp++; let q; t.frame(() => { q = t.work("mill/1", 0, 0); }); assert.notEqual(q, p);
@@ -89,4 +89,8 @@ test("in a gown nobody strides out so far that it stands behind like a sail", ()
 });
 test("somebody on his way off can still be tapped, for as long as he is seen", () => {
   const t = town(); t.c.doors = new Map([[2 * 8192 + 0, [2.3, .3]]]); let who; for (let i = 0; i < 40; i++) t.frame(() => { who = t.work("mill/1", 0, 0); }); for (let i = 0; i < 100; i++) { t.frame(() => {}); assert.equal(t.S.hits.length, 1); assert.equal(t.S.hits[0][0], who); }
+});
+test("whoever is seen walking off is not called to work across the town until he is out of sight, except by name", () => {
+  const t = town(1), door = [2.3, .3]; t.c.doors = new Map([[2 * 8192 + 0, door]]); for (let i = 0; i < 40; i++) t.frame(() => t.work("mill/1", 0, 0)); let last = null, got = 0; for (let i = 0; i < 900 && !got; i++) { const D = t.frame(() => { if (t.work("far", 0, 9)) got = i; }); if (!got && D.length) last = D[0]; } assert.ok(got > 100, `taken after ${got}`); assert.ok(hyp(last[0] - door[0], last[1] - door[1]) < .2, `last seen at ${last}`);
+  const u = town(1); for (let i = 0; i < 40; i++) u.frame(() => u.work("mill/1", 0, 0)); let called; u.frame(() => {}); u.frame(() => { u.c.cast.clear(); u.c.free.add(u.L[0]); called = u.c.part("court1", (p) => p === u.L[0]); }); assert.equal(called, u.L[0]);
 });

@@ -4,7 +4,7 @@ import { BENCH,workBench } from "./bench.js";
 /* The people of every town, seen close: they walk the streets, stand guard on the walls and work where the work is. Joseph's soldiers are in
    army.js; these are only for the eye. Nobody is simulated: where each one should be comes from the clock and from what the town is doing (realm.js), worked out afresh in every picture.
    How he gets there from where he was a moment ago is gait.js: put() keeps everybody on his feet, whichever workshop asks for him. */
-import { passer } from "./neighbors.js"; import { bather } from "./bathers.js"; import { fieldwork, beast, strolls } from "./farmhands.js"; import { animals } from "./pets.js"; import { wildlife } from "./wild.js"; import { felling } from "./fellers.js"; import { sawing } from "./trades.js"; import { spinning } from "./cloth.js"; import { brewing, evening } from "./cellar.js"; import { smithing } from "./smith.js"; import { firing } from "./kiln.js"; import { bucketline } from "./fires.js"; import { coopering } from "./cooper.js"; import { joining } from "./joiner.js"; import { playing } from "./gaming.js"; import { watching } from "./firehouse.js"; import { bathing } from "./bathhouse.js"; import { mourning } from "./graveyard.js"; import { hawking } from "./falconry.js"; import { hounding } from "./kennels.js"; import { churning } from "./dairy.js"; import { smoking } from "./smokehouse.js"; import { boiling } from "./saltworks.js"; import { chasing } from "./goldsmith.js"; import { writing } from "./scriptorium.js"; import { burning } from "./limekiln.js"; import { blowing } from "./glassworks.js"; import { hewing } from "./masonry.js"; import { dyeing } from "./dyehouse.js"; import { healing } from "./apothecary.js"; import { conjuring } from "./magery.js"; import { twisting } from "./ropery.js"; import { courting } from "./vices.js"; import { holding } from "./court.js"; import { befriending } from "./peace.js"; import { resting } from "./graves.js"; import { keeping } from "./husbandry.js"; import { LIVERY } from "./journeys.js"; import * as CAMP from "./camp.js"; import { errands, whereabouts, setOut, doorOf } from "./errands.js"; import { plotOf } from "./pieces.js"; import { NAMES, PLOT, hash2 } from "./land.js"; import { person, follow, fade, grown, told, phase, stroll } from "./gait.js"; import { TYPES, isSurface } from "./pieces.js";
+import { passer } from "./neighbors.js"; import { bather } from "./bathers.js"; import { fieldwork, beast, strolls } from "./farmhands.js"; import { animals } from "./pets.js"; import { wildlife } from "./wild.js"; import { felling } from "./fellers.js"; import { sawing } from "./trades.js"; import { spinning } from "./cloth.js"; import { brewing, evening } from "./cellar.js"; import { smithing } from "./smith.js"; import { firing } from "./kiln.js"; import { bucketline } from "./fires.js"; import { coopering } from "./cooper.js"; import { joining } from "./joiner.js"; import { playing } from "./gaming.js"; import { watching } from "./firehouse.js"; import { bathing } from "./bathhouse.js"; import { mourning } from "./graveyard.js"; import { hawking } from "./falconry.js"; import { hounding } from "./kennels.js"; import { churning } from "./dairy.js"; import { smoking } from "./smokehouse.js"; import { boiling } from "./saltworks.js"; import { chasing } from "./goldsmith.js"; import { writing } from "./scriptorium.js"; import { burning } from "./limekiln.js"; import { blowing } from "./glassworks.js"; import { hewing } from "./masonry.js"; import { dyeing } from "./dyehouse.js"; import { healing } from "./apothecary.js"; import { conjuring } from "./magery.js"; import { twisting } from "./ropery.js"; import { courting } from "./vices.js"; import { holding } from "./court.js"; import { befriending } from "./peace.js"; import { resting } from "./graves.js"; import { keeping } from "./husbandry.js"; import { LIVERY } from "./journeys.js"; import * as CAMP from "./camp.js"; import { errands, whereabouts, setOut, doorOf } from "./errands.js"; import { plotOf } from "./pieces.js"; import { NAMES, PLOT, hash2 } from "./land.js"; import { person, follow, fade, grown, told, phase, stroll } from "./gait.js"; import { TYPES, isBuilding } from "./pieces.js";
 const PI = Math.PI, fr = (v) => v - Math.floor(v), NEAR = 13, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 /* linear colours of everyday cloth, and each town's own for its guards */
 const CLOTH = [[.16, .055, .035], [.045, .085, .13], [.20, .135, .045], [.075, .10, .045], [.21, .18, .13], [.085, .045, .10], [.12, .075, .04], [.06, .10, .095]];
@@ -46,7 +46,7 @@ const HOLD = new Map(), hold = (g) => { let a = HOLD.get(g); if (a === undefined
 const aloof = (b, far) => { for (const m of b.meshes) { m.visible = far && b.list.n > 0; if (m.layers) m.layers.set(far ? 0 : 1); } };
 /* who wears a gown or a robe down to the feet: it has cloth that hangs from the hips (bone 13, army-gl.js) */
 const GOWN = new Map(), gowned = (T, who) => { let g = GOWN.get(who); if (g !== undefined) return g; const b = T.crew(who), m = b && b.src && b.src.m; if (!m) return false; g = false; for (let i = 0; i < m.length; i += 4) if (m[i] === 13) { g = true; break; } GOWN.set(who, g); return g; };
-const ANY = () => true, IDLE = 5, LOOK = .4;
+const NAMED = /^(court|peace|rest)/, ANY = () => true, IDLE = 5, LOOK = .4;
 export class Crowd {
   constructor(S, L) {
     this.S = S; this.L = L; this.spots = []; this.seen = null; this.walks = []; /* everybody who is on the picture, as he was last drawn (gait.js): a person by himself, somebody without a name by the place he has */ this.who = new Map(); this.frame = 0; this.put = this.put.bind(this);
@@ -87,19 +87,17 @@ export class Crowd {
     if(no!==undefined && now>0 && now>=no && now-no<LOOK)return null;
     for(let again=0;again<2;again++){
       for(const f of likes){
-        // Somebody who is out of sight comes before somebody who would have to
-        // leave where he is seen now and turn up elsewhere.
-        let seen=null;
+        // Whoever is still seen on his way off is not taken for something else:
+        // he would be gone here in the middle of the street and turn up there.
+        // He is free when he is through the door. Those who are called for by
+        // name (the court, the peace, a grave) come all the same.
         for(const p of this.free)if(f(p)){
-          if(this.who.has(p)){seen=seen||p;continue;}
-          seen=p;
-          break;
+          if(this.who.has(p) && !NAMED.test(role))continue;
+          this.free.delete(p);
+          this.cast.set(role,p);
+          this.asked.set(role,now);
+          return p;
         }
-        if(!seen)continue;
-        this.free.delete(seen);
-        this.cast.set(role,seen);
-        this.asked.set(role,now);
-        return seen;
       }
       // Nobody left. When the view has gone elsewhere most of them still have a
       // part at the place he has just turned away from.
@@ -129,7 +127,7 @@ export class Crowd {
   clear(x0, y0, x1, y1, out = false) { const R = this.realm; if (!R || !R.look) return false; const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / .2) || 1; for (let i = 0; i <= n; i++) { const k = R.look(Math.floor(x0 + (x1 - x0) * i / n), Math.floor(y0 + (y1 - y0) * i / n)); if (k !== 0 && k !== 4) { if (!out || i * .2 > 1.3) return false; } else out = false; } return true; }
 
   /* The doors of his town, by the tile they open onto: worked out when it changes. Whoever has nothing more to do goes in at one that is near, and whoever is wanted comes out of one, so nobody is suddenly there or suddenly gone */
-  doorways(town) { const R = this.realm, open = (x, y) => { const k = R.look(x, y); return k === 0 || k === 4; }, D = this.doors = new Map(); for (const b of town) { const T = TYPES[b.type]; if (!T || !b.foot || isSurface(b.type) || T.flora || T.link) continue; const p = doorOf(b, open); if (p) D.set(Math.floor(p[0]) * 8192 + Math.floor(p[1]), p); } }
+  doorways(town) { const R = this.realm, open = (x, y) => { const k = R.look(x, y); return k === 0 || k === 4; }, D = this.doors = new Map(); for (const b of town) { const T = TYPES[b.type]; if (!T || T.link || !isBuilding(b.type)) continue; const p = doorOf(b, open); if (p) D.set(Math.floor(p[0]) * 8192 + Math.floor(p[1]), p); } }
   doorBy(x, y, far) { const D = this.doors; if (!D) return null; let b = null, d = far; const X = Math.floor(x), Y = Math.floor(y), n = Math.ceil(far); for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) { const p = D.get((X + i) * 8192 + Y + j); if (!p) continue; const e = Math.hypot(p[0] - x, p[1] - y); if (e < d && this.clear(x, y, p[0], p[1], true)) { d = e; b = p; } } return b; }
 
   /* ---------- one person ---------- */
@@ -160,19 +158,19 @@ export class Crowd {
   }
   /* somebody who was not on the picture until now: at its edge, or while it is moved, he is simply there; in the middle of it he comes out of a door near by if there is one */
   enter(x, y, h) { const o = this.o, V = this.S; o.from = null; o.there = false; if (!o.calm || !(o.dt > 0)) return; const p = V.project(x, h, y), m = 8; if (p[0] < m || p[1] < m || p[0] > V.w - m || p[1] > V.h - m) { o.there = true; return; } if (!this.moving) o.from = this.doorBy(x, y, 3); }
-  /* After everybody: whoever was on the picture a moment ago and has nothing to do on it now. He finishes, stands a breath, and goes in at the nearest door; where there is none he waits a while, and is gone. Nobody is cut off in the
+  /* After everybody: whoever was on the picture a moment ago and has nothing to do on it now. He finishes, stands a breath, and goes in at the nearest door; where there is none he waits a while to be wanted again, steps aside, and is gone. Nobody is cut off in the
      middle of it */
   leave(shown) {
     const o = this.o, V = this.S; for (const [key, q] of this.who) { if (q.seen === this.frame) continue; if (!(o.dt > 0) || !shown(V.project(q.x, q.h, q.y))) { this.who.delete(key); continue; }
-      if (q.bye === undefined) { q.stay = .25 + .5 * q.seed; q.bye = q.vis < .5 || q.way === 2 ? null : this.doorBy(q.x, q.y, 4.5) || this.aside(q); if (!q.bye) q.stay = 0; if (q.way !== 2) q.way = 0; }
-      const to = q.bye, wait = (q.stay -= o.dt) > 0; let on = true; o.tall = .92 * q.s; o.gown = gowned(this.T, q.who); o.load = 0; o.old = q.old || 0; o.pace = .34;
+      if (q.bye === undefined) { q.stay = .25 + .5 * q.seed; q.bye = q.vis < .5 || q.way === 2 ? null : this.doorBy(q.x, q.y, 7) || this.aside(q, true); if (!q.bye) q.stay = 0; if (q.way !== 2) q.way = 0; }
+      const to = q.bye, wait = (q.stay -= o.dt) > 0; let on = true; o.tall = .92 * q.s; o.gown = gowned(this.T, q.who); o.load = 0; o.old = q.old || 0; o.pace = .5; o.amble = true;
       if (wait) follow(q, q.x, q.y, q.h, q.a, 40, q.last, null, o); else if (to && (q.way === 1 || q.tx !== to[0] || q.ty !== to[1])) { if (q.way !== 1) { q.tx = to[0]; q.ty = to[1]; q.way = 1; } follow(q, to[0], to[1], this.L.heightAt(to[0], to[1]) + .02, q.a, 1, q.ph, null, o); } else on = fade(q, o.dt);
-      o.pace = 0; if (!on) { this.who.delete(key); continue; } q.seen = this.frame; const e = grown(q); if (e < .02) continue; this.figure(q, q.who, 0, 0, 0, 0, 0, 0, q.sd, q.s * e, q.col, null, q.k * e); /* and he can still be tapped */ if (q.mark && this.castJobs && this.castJobs.has(q.mark)) V.hits.push([q.mark, q.x, q.h, q.y, q.k]); }
+      o.pace = 0; o.amble = false; if (!on) { this.who.delete(key); continue; } q.seen = this.frame; const e = grown(q); if (e < .02) continue; this.figure(q, q.who, 0, 0, 0, 0, 0, 0, q.sd, q.s * e, q.col, null, q.k * e); /* and he can still be tapped */ if (q.mark && this.castJobs && this.castJobs.has(q.mark)) V.hits.push([q.mark, q.x, q.h, q.y, q.k]); }
     this.frame++;
   }
 
   /* no door near by: a few steps out of the way, wherever there is room */
-  aside(q) { for (let i = 0; i < 5; i++) { const a = (q.seed + i * .2) * 2 * PI, d = 1.1 - .12 * i, x = q.x + Math.sin(a) * d, y = q.y + Math.cos(a) * d; if (this.clear(q.x, q.y, x, y, true)) return [x, y]; } return null; }
+  aside(q, wait) { if (wait) q.stay += 4 + 4 * q.seed; for (let i = 0; i < 5; i++) { const a = (q.seed + i * .2) * 2 * PI, d = 1.1 - .12 * i, x = q.x + Math.sin(a) * d, y = q.y + Math.cos(a) * d; if (this.clear(q.x, q.y, x, y, true)) return [x, y]; } return null; }
 
   /* ---------- where everybody is ---------- */
   /* who works where, over what is on the screen: only when the view has moved. A place that was there before stays the same one, and so does whoever has it */
