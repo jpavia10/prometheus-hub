@@ -1178,4 +1178,13 @@ owner-accepted.
   work, feeding relationships and morale. Not a hard needs
   micromanagement layer; forgiving early per 1300-realism
   scaling.
+- Joseph agreed leisure increases the need to build
+  recreation buildings: as town/leisure demand grows,
+  recreation buildings become a real build pressure, not
+  decoration.
+- Bigger later buildings (Joseph): Notre Dame / Colosseum
+  scale — big construction with cool construction
+  animations, staged like the Notre-Dame brief (never
+  pop-in, materials staged/transported/prepared, lifting
+  machines with visible workers, load paths).
   [outstanding/assigned]
