@@ -81,3 +81,114 @@ body.de-reading { overflow: hidden; }
 .de-shead { padding-top: 14px; } .de-shead p { margin: 4px 0 0; font: italic 500 17px var(--p-serif); }
 .de-seg { display: grid; gap: 8px; } .de-ask { display: grid; gap: 10px; width: 100%; } .de-ask p { margin: 0; font-weight: 600; } .de-ask label, .de-dates label { display: grid; gap: 6px; font: 600 15px var(--sans); } .de-dates { display: grid; gap: 12px; margin: 12px 0; } body[data-place].pk-v2 .de-page input { min-height: 50px; padding: 0 14px; border: 1px solid rgba(66, 74, 34, .45); border-radius: 14px; background: rgba(255, 253, 244, .8) !important; color: var(--ink) !important; font: 500 16px var(--sans); }
 .de-page input::placeholder { color: var(--ink) !important; opacity: .58; } .de-page ::selection { background: rgba(214, 160, 70, .45); color: var(--ink); }
+
+/* Cycle 73 · Demeter (The garden) — garden-sage & lavender-dusk glass, desktop dock-clear framing */
+body[data-pillar="demeter"][data-place] .hero h1 {
+  text-shadow: 0 2px 24px rgba(9, 13, 9, .94), 0 1px 4px rgba(9, 13, 9, .86);
+}
+
+body[data-pillar="demeter"][data-place] .place-shelf h2 {
+  text-shadow: 0 2px 16px rgba(9, 13, 9, .90);
+}
+
+body[data-pillar="demeter"][data-place] .place-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 14% 0%, rgba(134, 184, 108, .16), transparent 58%),
+    radial-gradient(90% 80% at 88% 100%, rgba(154, 128, 198, .14), transparent 62%),
+    linear-gradient(180deg, rgba(16, 21, 16, .88), rgba(10, 13, 12, .94));
+  border: 1px solid rgba(184, 216, 152, .26);
+  box-shadow:
+    0 22px 44px -18px rgba(6, 9, 6, .84),
+    inset 0 1px 0 rgba(224, 244, 200, .18);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  backdrop-filter: blur(14px) saturate(1.18);
+}
+
+body[data-pillar="demeter"][data-place] .place-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(192, 224, 148, .60) 30%,
+    rgba(178, 156, 218, .48) 58%,
+    transparent
+  );
+}
+
+body[data-pillar="demeter"][data-place] .place-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: #b8de8a;
+  box-shadow: 0 0 10px rgba(184, 222, 138, .85);
+}
+
+body[data-pillar="demeter"][data-place] .de-row button {
+  border-color: rgba(184, 216, 152, .26);
+  background:
+    radial-gradient(120% 100% at 18% 0%, rgba(134, 184, 108, .12), transparent 65%),
+    linear-gradient(180deg, rgba(18, 23, 18, .84), rgba(11, 14, 13, .90));
+  box-shadow:
+    0 12px 26px -14px rgba(6, 9, 6, .78),
+    inset 0 1px 0 rgba(224, 244, 200, .14);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  backdrop-filter: blur(12px) saturate(1.15);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+body[data-pillar="demeter"][data-place] .de-row button:hover {
+  border-color: rgba(192, 224, 148, .56);
+  box-shadow:
+    0 14px 28px -12px rgba(6, 9, 6, .84),
+    0 0 18px -6px rgba(134, 184, 108, .38),
+    inset 0 1px 0 rgba(224, 244, 200, .24);
+}
+
+body[data-pillar="demeter"][data-place] .place-item {
+  border-color: rgba(184, 216, 152, .20);
+  background: linear-gradient(180deg, rgba(16, 21, 16, .80), rgba(10, 13, 12, .88));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+body[data-pillar="demeter"][data-place] .place-item:hover {
+  border-color: rgba(192, 224, 148, .50);
+  box-shadow: 0 12px 24px -12px rgba(6, 9, 6, .80), 0 0 16px -6px rgba(134, 184, 108, .34);
+}
+
+body[data-pillar="demeter"][data-place] .place-go,
+body[data-pillar="demeter"][data-place] .place-also {
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+body[data-pillar="demeter"][data-place] .place-go:hover {
+  box-shadow: 0 12px 24px -10px rgba(226, 192, 114, .52);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-pillar="demeter"][data-place] .de-row button:hover,
+  body[data-pillar="demeter"][data-place] .place-item:hover,
+  body[data-pillar="demeter"][data-place] .place-go:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@media (min-width: 900px) {
+  body[data-pillar="demeter"][data-place] {
+    --place-h: clamp(440px, 58svh, 524px);
+  }
+  body[data-pillar="demeter"][data-place] .shell::before {
+    top: calc(var(--place-h) - 88px);
+  }
+}

@@ -82,3 +82,114 @@ body.at-reading { overflow: hidden; }
 .at-log { list-style: none; margin: 0; padding: 0; } .at-log li { display: flex; align-items: center; border-bottom: 1px solid rgba(53, 70, 86, .18); } .at-row { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 6px 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; } .at-row .at-pic { flex: none; width: 76px; height: auto; } .at-row b { display: block; font: 600 17px var(--sans); } .at-row small { display: block; font: 500 14.5px/1.4 var(--sans); opacity: .82; overflow-wrap: anywhere; } .at-del { flex: none; width: 46px; height: 46px; border: 0; background: none; color: #8a3a22; font-size: 21px; cursor: pointer; }
 .at-ticks { list-style: none; margin: 0; padding: 0; } .at-ticks li { border-bottom: 1px solid rgba(53, 70, 86, .18); } .at-ticks label { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 7px 0; font: 500 17.5px/1.4 var(--p-serif); cursor: pointer; } .at-ticks input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: #305064; } .at-ticks label:has(:checked) span { opacity: .5; text-decoration: line-through; }
 .at-page input::placeholder { color: var(--ink) !important; opacity: .58; } .at-page ::selection { background: rgba(214, 160, 70, .45); color: var(--ink); }
+
+/* Cycle 69 · Artemis (Sanctuary) — sunlit sandstone & mountain-sage glass, desktop dock-clear framing */
+body[data-pillar="artemis"][data-place] .hero h1 {
+  text-shadow: 0 2px 24px rgba(10, 12, 10, .94), 0 1px 4px rgba(10, 12, 10, .86);
+}
+
+body[data-pillar="artemis"][data-place] .place-shelf h2 {
+  text-shadow: 0 2px 16px rgba(10, 12, 10, .90);
+}
+
+body[data-pillar="artemis"][data-place] .place-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 14% 0%, rgba(218, 174, 112, .16), transparent 58%),
+    radial-gradient(90% 80% at 88% 100%, rgba(136, 172, 128, .12), transparent 62%),
+    linear-gradient(180deg, rgba(16, 20, 17, .88), rgba(10, 13, 12, .94));
+  border: 1px solid rgba(232, 198, 144, .26);
+  box-shadow:
+    0 22px 44px -18px rgba(6, 8, 7, .84),
+    inset 0 1px 0 rgba(244, 224, 184, .18);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  backdrop-filter: blur(14px) saturate(1.18);
+}
+
+body[data-pillar="artemis"][data-place] .place-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(232, 192, 128, .60) 30%,
+    rgba(166, 202, 154, .46) 58%,
+    transparent
+  );
+}
+
+body[data-pillar="artemis"][data-place] .place-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: #e8c47a;
+  box-shadow: 0 0 10px rgba(232, 196, 122, .85);
+}
+
+body[data-pillar="artemis"][data-place] .at-rowbtns button {
+  border-color: rgba(232, 198, 144, .26);
+  background:
+    radial-gradient(120% 100% at 18% 0%, rgba(218, 174, 112, .12), transparent 65%),
+    linear-gradient(180deg, rgba(18, 22, 19, .84), rgba(11, 14, 13, .90));
+  box-shadow:
+    0 12px 26px -14px rgba(6, 8, 7, .78),
+    inset 0 1px 0 rgba(244, 224, 184, .14);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  backdrop-filter: blur(12px) saturate(1.15);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+body[data-pillar="artemis"][data-place] .at-rowbtns button:hover {
+  border-color: rgba(232, 192, 128, .56);
+  box-shadow:
+    0 14px 28px -12px rgba(6, 8, 7, .84),
+    0 0 18px -6px rgba(218, 174, 112, .36),
+    inset 0 1px 0 rgba(244, 224, 184, .24);
+}
+
+body[data-pillar="artemis"][data-place] .place-item {
+  border-color: rgba(232, 198, 144, .20);
+  background: linear-gradient(180deg, rgba(16, 20, 17, .80), rgba(10, 13, 12, .88));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+body[data-pillar="artemis"][data-place] .place-item:hover {
+  border-color: rgba(232, 192, 128, .50);
+  box-shadow: 0 12px 24px -12px rgba(6, 8, 7, .80), 0 0 16px -6px rgba(218, 174, 112, .34);
+}
+
+body[data-pillar="artemis"][data-place] .place-go,
+body[data-pillar="artemis"][data-place] .place-also {
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+body[data-pillar="artemis"][data-place] .place-go:hover {
+  box-shadow: 0 12px 24px -10px rgba(218, 174, 112, .52);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-pillar="artemis"][data-place] .at-rowbtns button:hover,
+  body[data-pillar="artemis"][data-place] .place-item:hover,
+  body[data-pillar="artemis"][data-place] .place-go:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@media (min-width: 900px) {
+  body[data-pillar="artemis"][data-place] {
+    --place-h: clamp(440px, 58svh, 524px);
+  }
+  body[data-pillar="artemis"][data-place] .shell::before {
+    top: calc(var(--place-h) - 88px);
+  }
+}

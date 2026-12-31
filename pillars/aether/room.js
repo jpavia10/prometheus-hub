@@ -67,6 +67,15 @@
   const phaseName = (a) => a < 1.85 ? "New moon" : a < 5.54 ? "Waxing crescent" : a < 9.23 ? "First quarter" : a < 12.92 ? "Waxing gibbous" : a < 16.61 ? "Full moon" : a < 20.3 ? "Waning gibbous" : a < 23.99 ? "Last quarter" : a < 27.68 ? "Waning crescent" : "New moon";
 
   let PL = null, spin = 0, flash = -9, flashId = null, flashWant = null;
+  /* ridge atmospheric motes: subtle sunlit-gold and cool-mist particles drifting above the pass; skipped under reduced motion */
+  const AIR_MOTES = Array.from({ length: 20 }, (_, i) => ({
+    u: 0.08 + ((i * 31) % 84) / 100,
+    v: 0.12 + ((i * 47) % 44) / 100,
+    sp: 0.008 + (i % 4) * 0.003,
+    ph: i * 1.43,
+    r: 1.0 + (i % 3) * 0.45,
+    warm: i % 2 === 0,
+  }));
   /* the page's own words sit over the bottom of the painting on a phone; a label never goes under them (checked twice a second) */
   /* and nothing tappable is drawn below the headline's top: the page's own sections lie over the painting there and take the tap */
   let covers = [], coverAt = -9, floor = 1e9;
@@ -113,6 +122,19 @@
       { const c = scr(S, CUPS), R = S.per(0.03); g.save(); g.globalAlpha = 0.9 * S.fade; g.strokeStyle = "rgba(160,255,230,.75)"; g.lineWidth = Math.max(1.5, R * 0.08);
         for (let k = 0; k < 3; k++) { const a = spin + (k * Math.PI * 2) / 3, x = c[0] + Math.cos(a) * R, y = c[1] + Math.sin(a) * R * 0.32; g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(x, y); g.stroke(); g.fillStyle = "rgba(160,255,230,.85)"; g.beginPath(); g.arc(x, y, R * 0.16, 0, Math.PI * 2); g.fill(); }
         g.restore(); }
+      /* subtle sunlit-mist motes drifting across the ridge sky (never fakes wind speed on the cups) */
+      if (!S.still) {
+        g.save(); g.globalCompositeOperation = "lighter";
+        for (const m of AIR_MOTES) {
+          const ux = (m.u + t * m.sp) % 0.92 + 0.04;
+          const mx = ux * S.w;
+          const my = (m.v + Math.sin(t * 0.6 + m.ph) * 0.015) * S.h;
+          const al = (0.14 + 0.16 * Math.sin(t * 1.5 + m.ph)) * S.fade;
+          g.fillStyle = m.warm ? `rgba(255,224,164,${Math.max(0, al)})` : `rgba(170,235,230,${Math.max(0, al)})`;
+          g.beginPath(); g.arc(mx, my, m.r, 0, Math.PI * 2); g.fill();
+        }
+        g.restore();
+      }
       /* the panel glows by the budget: teal for a surplus, amber for a deficit */
       { const q = PANEL.map((p) => scr(S, p)), pos = B.netWh >= 0, k = S.still ? 0.8 : 0.65 + 0.35 * Math.sin(t * 1.6); g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.35 * k * S.fade; g.fillStyle = pos ? "#38d9a9" : "#ffb347"; g.beginPath(); q.forEach((v, i) => (i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath(); g.fill(); g.restore(); }
       /* the road, one stretch per corridor */
@@ -137,7 +159,7 @@
         if (!at) { g.restore(); return; }   /* no clear spot: the road still taps, and the log under the card names all three */
         placed.push({ x: at.x, y: at.y, w });
         if (at.dy < -40) { const lx = clamp(at.p[0], at.x + 12, at.x + w - 12); g.strokeStyle = "rgba(232,238,250,.55)"; g.lineWidth = 1.2; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(lx, at.y + 26); g.lineTo(at.p[0], at.p[1] - 4); g.stroke(); g.setLineDash([]); }   /* a name lifted clear of the others points down to its stretch */
-        g.fillStyle = "rgba(6,10,18,.78)"; g.beginPath(); g.roundRect(at.x, at.y, w, 26, 13); g.fill();
+        g.fillStyle = "rgba(6,12,22,.86)"; g.strokeStyle = on ? `rgba(${c.join(",")},.55)` : "rgba(232,238,250,.32)"; g.lineWidth = 1; g.beginPath(); g.roundRect(at.x + 0.5, at.y + 0.5, w - 1, 25, 13); g.fill(); g.stroke();
         if (on) { g.fillStyle = `rgb(${c.join(",")})`; g.beginPath(); g.arc(at.x + 13, at.y + 13, 4, 0, Math.PI * 2); g.fill(); }
         g.fillStyle = on ? `rgb(${c.join(",")})` : "#e8eefa"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(label, at.x + (on ? 22 : 10), at.y + 13.5); g.restore();
         chips.push({ id: st.id, x: at.x, y: at.y - 9, w, h: 44 });

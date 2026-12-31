@@ -183,3 +183,94 @@ body[data-place] .co-folio:has(#co-sections:empty) :is(#co-folio-summary, #co-do
 body[data-place] #co-accounts .kv { flex-wrap: wrap; font-size: 15px; line-height: 1.5; } body[data-place] #co-accounts .kv > span:first-child { flex: 1 1 260px; min-width: 0; } body[data-place] #co-accounts .pill { font-size: 13px; letter-spacing: 0; text-transform: none; border-radius: 8px; }
 body[data-place] #co-accounts .stat-s, body[data-place] #co-accounts q { font-size: 14px; }
 @media print { .place-shelves, .place-desk, .co-door form, .co-ringbox, .co-long, .pk-stage { display: none !important; } .co-door { border: 1.5px solid #111; background: #fff; } .co-door * { color: #111 !important; } .co-door textarea.ta { background: #fff; border-color: #999; max-height: none; } }
+
+/* Cycle 80: Continuity · The vault — vault-steel & golden-beam glass + plinth-safe desktop framing */
+@media screen and (min-width: 900px) {
+  body[data-pillar="continuity"][data-place] {
+    --place-h: clamp(440px, 65svh, 585px);
+  }
+  body[data-pillar="continuity"][data-place] .place-card.co-door {
+    padding: 18px 24px;
+  }
+}
+
+@media screen {
+  body[data-pillar="continuity"][data-place] .hero h1 {
+    text-shadow: 0 2px 26px rgba(4, 7, 12, 0.88), 0 1px 2px rgba(0, 0, 0, 0.72);
+  }
+
+  body[data-pillar="continuity"][data-place] .place-card.co-door {
+    background: linear-gradient(
+      152deg,
+      rgba(18, 23, 30, 0.80) 0%,
+      rgba(12, 16, 22, 0.86) 56%,
+      rgba(8, 12, 18, 0.90) 100%
+    );
+    border-color: rgba(232, 202, 126, 0.24);
+    box-shadow:
+      inset 0 1px 0 rgba(248, 224, 158, 0.16),
+      0 18px 44px rgba(3, 6, 10, 0.58);
+    -webkit-backdrop-filter: blur(14px) saturate(1.14);
+    backdrop-filter: blur(14px) saturate(1.14);
+    transition: border-color 220ms ease, box-shadow 220ms ease;
+  }
+
+  body[data-pillar="continuity"][data-place] .place-card.co-door:hover {
+    border-color: rgba(244, 214, 142, 0.38);
+    box-shadow:
+      inset 0 1px 0 rgba(252, 232, 178, 0.22),
+      0 22px 52px rgba(3, 6, 10, 0.66),
+      0 0 28px rgba(224, 188, 98, 0.12);
+  }
+
+  body[data-pillar="continuity"][data-place] .co-door #co-pass,
+  body[data-pillar="continuity"][data-place] .co-door textarea.ta {
+    background: rgba(7, 11, 17, 0.78);
+    border-color: rgba(232, 202, 126, 0.22);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  body[data-pillar="continuity"][data-place] .co-door #co-pass:focus,
+  body[data-pillar="continuity"][data-place] .co-door textarea.ta:focus {
+    border-color: rgba(244, 214, 142, 0.48);
+    box-shadow: 0 0 0 3px rgba(232, 202, 126, 0.14);
+  }
+
+  body[data-pillar="continuity"][data-place] .place-shelf .place-tile,
+  body[data-pillar="continuity"][data-place] .place-shelf article,
+  body[data-pillar="continuity"][data-place] .vault-banner,
+  body[data-pillar="continuity"][data-place] #co-docket {
+    background: linear-gradient(
+      160deg,
+      rgba(17, 22, 29, 0.76) 0%,
+      rgba(9, 13, 19, 0.86) 100%
+    );
+    border-color: rgba(232, 202, 126, 0.18);
+    box-shadow: inset 0 1px 0 rgba(248, 224, 158, 0.10);
+    -webkit-backdrop-filter: blur(12px) saturate(1.10);
+    backdrop-filter: blur(12px) saturate(1.10);
+    transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+  }
+
+  body[data-pillar="continuity"][data-place] .place-shelf .place-tile:hover,
+  body[data-pillar="continuity"][data-place] .place-shelf article:hover {
+    border-color: rgba(244, 214, 142, 0.36);
+    box-shadow:
+      inset 0 1px 0 rgba(252, 232, 178, 0.18),
+      0 12px 30px rgba(3, 6, 10, 0.48);
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-pillar="continuity"][data-place] .place-card.co-door,
+  body[data-pillar="continuity"][data-place] .co-door #co-pass,
+  body[data-pillar="continuity"][data-place] .co-door textarea.ta,
+  body[data-pillar="continuity"][data-place] .place-shelf .place-tile,
+  body[data-pillar="continuity"][data-place] .place-shelf article,
+  body[data-pillar="continuity"][data-place] .vault-banner,
+  body[data-pillar="continuity"][data-place] #co-docket {
+    transition: none;
+    transform: none;
+  }
+}

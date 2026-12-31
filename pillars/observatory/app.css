@@ -115,3 +115,117 @@ body .kv.o-fore-row { flex-wrap: wrap; gap: 8px; }
 body[data-place] [data-place-now] .place-title { -webkit-line-clamp: 5; font-size: 21px; line-height: 1.25; }
 .ob-rescan { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 14px; color: var(--p-soft); }
 .ob-rescan .ob-btn { background: transparent; }
+
+/* Celestial dome atmosphere & desktop framing (Cycle 53, 29 Dec 2026): lift the hero card clear of the City dock so the
+   Night's Log greets you above the fold, dress the card in frosted midnight-indigo glass with a starlight hairline, and add
+   tactile instrument craft across buttons, chips, and shelf frames. */
+@media (min-width: 900px) {
+  body[data-place] {
+    --place-h: clamp(420px, 56svh, 580px);
+  }
+  body[data-place] .shell::before {
+    top: calc(var(--place-h) - 140px);
+  }
+}
+
+body[data-place] .hero h1 {
+  text-shadow: 0 2px 24px rgba(4, 6, 16, .88), 0 1px 4px rgba(4, 6, 16, .75);
+}
+
+body[data-place] .place-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 14% 0%, rgba(156, 140, 255, .14), transparent 58%),
+    radial-gradient(95% 85% at 88% 100%, rgba(244, 212, 148, .09), transparent 62%),
+    linear-gradient(180deg, rgba(10, 15, 30, .72), rgba(6, 10, 22, .82));
+  border-color: rgba(176, 198, 255, .20);
+  backdrop-filter: blur(14px) saturate(1.18);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  box-shadow:
+    0 18px 46px rgba(2, 4, 12, .56),
+    inset 0 1px 0 rgba(244, 212, 148, .28),
+    inset 0 0 0 1px rgba(156, 140, 255, .07);
+}
+
+body[data-place] .place-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 18px auto;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(244, 212, 148, .55) 28%, rgba(156, 140, 255, .52) 72%, transparent);
+}
+
+body[data-place] .place-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body[data-place] .place-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--p-gold, #f4d494);
+  box-shadow: 0 0 10px rgba(244, 212, 148, .85), 0 0 18px rgba(156, 140, 255, .45);
+}
+
+body[data-place] .place-card .place-go,
+body[data-place] .place-card .place-also,
+.ob-btn,
+.ob-chip {
+  transition: transform .18s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease;
+}
+
+body[data-place] .place-card .place-go:hover,
+.ob-btn.keep:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(244, 212, 148, .28);
+}
+
+body[data-place] .place-card .place-also:hover,
+.ob-btn:hover,
+.ob-chip:hover {
+  transform: translateY(-1px);
+  border-color: rgba(244, 212, 148, .45);
+  background: rgba(156, 140, 255, .12);
+}
+
+.ob-log h2 {
+  text-shadow: 0 1px 14px rgba(4, 6, 16, .72);
+}
+
+body[data-place] .place-item {
+  transition: transform .2s ease, border-color .2s ease, box-shadow .22s ease;
+}
+
+body[data-place] .place-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(176, 198, 255, .36);
+  box-shadow: 0 12px 28px rgba(2, 4, 12, .45), 0 0 0 1px rgba(244, 212, 148, .14);
+}
+
+body[data-place] .place-item:hover b {
+  color: var(--p-gold, #f4d494);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-place] .place-card .place-go,
+  body[data-place] .place-card .place-also,
+  .ob-btn,
+  .ob-chip,
+  body[data-place] .place-item {
+    transition: none;
+  }
+  body[data-place] .place-card .place-go:hover,
+  .ob-btn.keep:hover,
+  body[data-place] .place-card .place-also:hover,
+  .ob-btn:hover,
+  .ob-chip:hover,
+  body[data-place] .place-item:hover {
+    transform: none;
+  }
+}

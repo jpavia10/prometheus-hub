@@ -172,3 +172,104 @@ body[data-place] #g-chain details > summary { min-height: 44px; display: flex; a
 .g-ops-fold > .glass { margin-top: 8px; }
 body[data-place] .g-stagebox { margin: 0 0 14px; }
 @media (max-width: 700px) { .g-stage-frame canvas { height: 210px; } }
+
+/* Night-bay atmosphere & desktop framing (Cycle 54, 29 Dec 2026): lift the hero card well clear of the City dock so the
+   garage shelf greets you above the fold, dress the card in frosted service-bay glass with a teal-to-gold rim hairline,
+   and add tactile hover craft across CTAs and shelf frames. */
+@media (min-width: 900px) {
+  body[data-place] {
+    --place-h: clamp(420px, 56svh, 580px);
+  }
+  body[data-place] .shell::before {
+    top: calc(var(--place-h) - 140px);
+  }
+}
+
+body[data-place] .hero h1 {
+  text-shadow: 0 2px 24px rgba(3, 8, 12, .90), 0 1px 4px rgba(3, 8, 12, .78);
+}
+
+body[data-place] .place-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(115% 85% at 14% 0%, rgba(110, 240, 230, .13), transparent 58%),
+    radial-gradient(95% 85% at 88% 100%, rgba(244, 212, 148, .08), transparent 62%),
+    linear-gradient(180deg, rgba(9, 19, 25, .72), rgba(5, 11, 16, .82));
+  border-color: rgba(138, 224, 224, .22);
+  backdrop-filter: blur(14px) saturate(1.18);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  box-shadow:
+    0 18px 46px rgba(2, 6, 10, .58),
+    inset 0 1px 0 rgba(110, 240, 230, .24),
+    inset 0 0 0 1px rgba(244, 212, 148, .06);
+}
+
+body[data-place] .place-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 18px auto;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(110, 240, 230, .55) 30%, rgba(244, 212, 148, .50) 72%, transparent);
+}
+
+body[data-place] .place-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body[data-place] .place-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+  background: #6ef0e6;
+  box-shadow: 0 0 10px rgba(110, 240, 230, .88), 0 0 18px rgba(244, 212, 148, .40);
+}
+
+body[data-place] .place-card .place-go,
+body[data-place] .place-card .place-also,
+body[data-place] .place-item {
+  transition: transform .18s ease, box-shadow .22s ease, border-color .2s ease, background-color .2s ease;
+}
+
+body[data-place] .place-card .place-go:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(244, 212, 148, .28);
+}
+
+body[data-place] .place-card .place-also:hover {
+  transform: translateY(-1px);
+  border-color: rgba(110, 240, 230, .48);
+  background: rgba(110, 240, 230, .10);
+}
+
+body[data-place] .place-shelf h2 {
+  text-shadow: 0 1px 14px rgba(3, 8, 12, .72);
+}
+
+body[data-place] .place-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(110, 240, 230, .38);
+  box-shadow: 0 12px 28px rgba(2, 6, 10, .48), 0 0 0 1px rgba(244, 212, 148, .14);
+}
+
+body[data-place] .place-item:hover b {
+  color: var(--p-gold, #f4d494);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-place] .place-card .place-go,
+  body[data-place] .place-card .place-also,
+  body[data-place] .place-item {
+    transition: none;
+  }
+  body[data-place] .place-card .place-go:hover,
+  body[data-place] .place-card .place-also:hover,
+  body[data-place] .place-item:hover {
+    transform: none;
+  }
+}
