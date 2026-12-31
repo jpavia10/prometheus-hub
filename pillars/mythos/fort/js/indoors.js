@@ -9,7 +9,7 @@
 
    stroll.js asks it while Lord Joseph walks (Visit). Within shows and lights the rooms, Folk puts the people of the town in them. */
 import { MAT as M, Mesh, tone } from "./build.js";
-import { HEAD, insideOf } from "./inside.js"; import { wants, SWING, EYE_ROOM } from "./feet.js"; import { floorFrom, netFrom, boxesFrom, planOf, planned, roomIn, floorOfRoom, flightsOf, ZONE } from "./walkplan.js";
+import { HEAD, insideOf } from "./inside.js"; import { wants, SWING, EYE_ROOM } from "./feet.js"; import { floorFrom, netFrom, boxesFrom, planOf, planned, roomIn, floorOfRoom, flightsOf, ZONE, SLIM, NIGH } from "./walkplan.js";
 import { bellows, trough } from "./smith.js"; import { cup } from "./goldsmith.js"; import { chair } from "./joiner.js"; import { basket } from "./kiln.js";
 import { cask } from "./cooper.js"; import { bag } from "./mills.js"; import { bucket, ladder, watercart } from "./firehouse.js"; import { HAWKRIG } from "./falconry.js"; import { coil } from "./ropery.js"; import { bundle, jar, flask } from "./apothecary.js"; import { ham } from "./smokehouse.js";
 
@@ -780,7 +780,10 @@ export class Ground {
   }
   /* he is as wide as three squares */
   round_(q) { const i = q % this.w, o = []; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const j = q + b * this.w + a; if (i + a >= 0 && i + a < this.w && j >= 0 && j < this.n) o.push(j); } return o; }
-  fits(q) { const i = q % this.w, { shut, kind, w, n } = this; if (kind[q] === STEP) return !shut[q]; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const j = q + b * w + a; if (i + a < 0 || i + a >= w || j < 0 || j >= n) continue; if (kind[j] === STEP) { if (Math.abs(this.high[j] - this.high[q]) > GAP) return false; continue; } if (shut[j] || kind[j] === WALL) return false; } return true; }
+  /* wide: where the walls and the furniture come from a plan it is known to a hair how far the next of them is (walkplan.js) */
+  fits(q) { if (this.wide && this.wide[q] >= 0) return this.wide[q] > SLIM; const i = q % this.w, { shut, kind, w, n } = this; if (kind[q] === STEP) return !shut[q]; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const j = q + b * w + a; if (i + a < 0 || i + a >= w || j < 0 || j >= n) continue; if (kind[j] === STEP) { if (Math.abs(this.high[j] - this.high[q]) > GAP) return false; continue; } if (shut[j] || kind[j] === WALL) return false; } return true; }
+  /* how far x, z is from the next wall or table, between the squares too, where that is known */
+  gap(x, z) { const W = this.wide, q = this.at(x, z); if (!W || q < 0 || W[q] < 0) return 9; const i = (x - this.x0) / CELL - .5, j = (z - this.z0) / CELL - .5, a = Math.floor(i), b = Math.floor(j), u = i - a, v = j - b, g = (k, l) => { const e = l * this.w + k; return k < 0 || k >= this.w || l < 0 || l >= this.d ? W[q] : W[e] >= 0 ? Math.min(W[e], .2) : this.kind[e] === WALL ? 0 : W[q]; }; return (g(a, b) * (1 - u) + g(a + 1, b) * u) * (1 - v) + (g(a, b + 1) * (1 - u) + g(a + 1, b + 1) * u) * v; }
   next(q) { const i = q % this.w; return [i ? q - 1 : -1, i < this.w - 1 ? q + 1 : -1, q >= this.w ? q - this.w : -1, q < this.n - this.w ? q + this.w : -1]; }
   /* over the edge of the ground the map decides (stroll.js) */
   edge(q) { const [x, z] = this.mid(q); return this.kind[q] === YARD && (Math.abs(x) > this.foot[0] / 2 - CELL * 1.6 || Math.abs(z) > this.foot[1] / 2 - CELL * 1.6); }
@@ -789,7 +792,7 @@ export class Ground {
   clear(from, will) {
     const cost = new Float32Array(this.n).fill(1e9), back = new Int32Array(this.n).fill(-1), B = [[]]; for (let q = 0; q < this.n; q++) if (from[q]) { cost[q] = 0; B[0].push(q); }
     const price = (q) => { if (this.kind[q] === STEP) return -1; let n = 0; for (const j of this.round_(q)) { if (this.kind[j] === WALL) return -1; if (this.kind[j] === STEP) { if (!this.level(q, j)) return -1; continue; } if (this.shut[j]) n++; } return n ? 4 + n * 2 : 1; };
-    for (let c = 0; c < B.length; c++) for (const q of B[c] || []) { if (cost[q] < c) continue; if (c && will(q)) { let e = q, n = 0; while (e >= 0 && !from[e]) { for (const j of this.round_(e)) if (this.shut[j] && this.kind[j] !== STEP) { this.shut[j] = 0; n++; } e = back[e]; } this.cleared += n; return true; } for (const e of this.next(q)) { if (e < 0) continue; const p = price(e); if (p < 0) continue; const k = c + p; if (k < cost[e]) { cost[e] = k; back[e] = q; (B[k] ||= []).push(e); } } }
+    for (let c = 0; c < B.length; c++) for (const q of B[c] || []) { if (cost[q] < c) continue; if (c && will(q)) { let e = q, n = 0; while (e >= 0 && !from[e]) { for (const j of this.round_(e)) if (this.shut[j] && this.kind[j] !== STEP) { this.shut[j] = 0; n++; if (this.wide) this.wide[j] = -1; } if (this.wide) this.wide[e] = -1; e = back[e]; } this.cleared += n; return true; } for (const e of this.next(q)) { if (e < 0) continue; const p = price(e); if (p < 0) continue; const k = c + p; if (k < cost[e]) { cost[e] = k; back[e] = q; (B[k] ||= []).push(e); } } }
     return false;
   }
   reach() {
@@ -1201,7 +1204,7 @@ export class Visit {
      A floor may have several, and one to the third floor stands right over the one to the second: at the same spot he may be on either, or on the floor beside them. So the net of a floor knows them only as something in the way, and which flight he is on
      is remembered (on). He comes onto one at its end, ZONE before it, and leaves it at an end: at the foot for the floor it stands on, at the head for the one over it */
   opens(x, z) {
-    const { on, f } = this, { fl } = this.e, main = (n) => { const G = fl[n] && fl[n].G, q = G ? G.at(x, z) : -1; return q < 0 ? (n || !G ? false : undefined) : !!G.seen[q]; }, room = (F) => F.w / 2 - .022;
+    const { on, f } = this, { fl } = this.e, main = (n) => { const G = fl[n] && fl[n].G, q = G ? G.at(x, z) : -1; return q < 0 ? (n || !G ? false : undefined) : !!G.seen[q] && G.gap(x, z) > NIGH; }, room = (F) => F.w / 2 - .022;
     if (on) { const [u, v] = lies(on, x, z); if (Math.abs(v) <= room(on) && Math.abs(u) <= on.L / 2 + ZONE) return !(u > 0 && !fl[on.f + 1]); return Math.abs(u) > on.L / 2 && main(u < 0 ? on.f : on.f + 1); }
     const m = main(f); if (m !== false) return m; const { ups, downs } = this.Q; for (const F of ups) { const [u, v] = lies(F, x, z); if (Math.abs(v) <= room(F) && u >= -F.L / 2 - ZONE && u <= .05 - F.L / 2) return true; } for (const F of downs) { const [u, v] = lies(F, x, z); if (Math.abs(v) <= room(F) && u <= F.L / 2 + ZONE && u >= F.L / 2 - .05) return true; } return false;
   }

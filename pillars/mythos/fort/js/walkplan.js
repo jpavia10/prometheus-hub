@@ -8,13 +8,15 @@
    Lengths are in tiles, the middle of the house is 0,0, sides as everywhere: 0 +z, 1 +x, 2 -z, 3 -x. */
 import { MAT as M, Mesh, tone } from "./build.js";
 import { D4 } from "./plan.js";
-import { furnishing, seatsOf, wallsOf, areaOf } from "./furnish.js";
+import { THINGS, furnishing, seatsOf, wallsOf, areaOf, rect, off, spot } from "./furnish.js";
 import { drawSet } from "./inside.js";
 import { DOOR, WINDOW } from "./ruler.js";
 import { Listener, Cover, sideOf, along, place, climb, stools, CELL, WALL, FLOOR, THICK, BACK, DARK } from "./indoors.js";
 const hyp = Math.hypot;
 /* how thick a floor is over the height the plan gives it, as inside.js draws them; half of a wall between two rooms; how far before the end of a stair he is led onto it */
 export const SLAB = .012, HALF = .015, ZONE = .105;
+/* how near to a wall or a table the middle of him may come: half of WAY (ruler.js), less what the squares of the net take of it; and between the squares */
+export const SLIM = .028, NIGH = .022;
 
 /* ---------- which plan ---------- */
 let trial = null; /* houseplan.js, while it is only looked at. The other thread that makes rooms is told too (indoors.js, Far) */
@@ -58,11 +60,17 @@ export function* floorFrom(Q, I, S, f) {
     return q;
   });
   yield;
-  /* what stands in the rooms, by its rules: nothing of it is in a door, on a stair or in the way between them */ let n = 0; for (const r of F.rooms) { const g = furnishing(r); let s = g.next(); while (!s.done) { if (++n % 6 === 0) yield; s = g.next(); } Q.uses.push(...drawSet(B, s.value.set, y, r.seed % 97, seatsOf)); yield; }
-  Q.cover = new Cover(B, y); if (stools(B, Q, [])) Q.cover = new Cover(B, y); yield; yield* Q.finish(); yield;
+  /* what stands in the rooms, by its rules: nothing of it is in a door, on a stair or in the way between them */ let n = 0; const stands = [], ways = []; for (const r of F.rooms) { const g = furnishing(r); let s = g.next(); while (!s.done) { if (++n % 6 === 0) yield; s = g.next(); } Q.uses.push(...drawSet(B, s.value.set, y, r.seed % 97, seatsOf)); stands.push(...s.value.set); ways.push(...s.value.ways); yield; }
+  /* a seat for who works at a desk, but not in a way through the room */ const all = Q.uses, clear = ([x, z, , , , what]) => !/write|work/.test(what) || !ways.some((L) => L.some((p, i) => i && toLine(x, z, L[i - 1], p) < .105)); Q.uses = all.filter(clear); stools(B, Q, []); Q.uses = all; Q.cover = standing(new Cover(B, y), stands, all.filter(clear)); yield; yield* Q.finish(); yield;
   /* the floor, one tile after the other, also under the walls between two rooms */ B.deep = 1; B.plain++; const boards = floor === M.FLAG ? { m: M.FLAG, c: "#a59a86", ao: 1 } : { m: M.PLANK, c: "#9a7650", ao: 1 }; Q.tiles = tilesOf(plan, f); for (const [a, b, c, d] of Q.tiles) B.box((a + b) / 2, y - .0125, (c + d) / 2, b - a, .0125, d - c, boards); B.plain--; B.deep = 0; yield;
   for (const r of Q.rooms) { for (const E of r.edges) Q.room(E); B.deep = 1; B.plain++; lid(Q, B, r); B.plain--; B.deep = 0; yield; }
   if (Q.ups.length || Q.downs.length) Q.stairs();
+}
+const toLine = (x, z, [a, b], [c, d]) => { const X = c - a, Z = d - b, t = Math.max(0, Math.min(1, ((x - a) * X + (z - b) * Z) / (X * X + Z * Z || 1))); return hyp(x - a - X * t, z - b - Z * t); };
+/* What stands in his way, by the floor each piece was given and not by the squares its drawing touches: the layer has left him ways as wide as he needs, and squares three hundredths wide would close the narrow ones again. For the camera (tall) it stays by the drawing. */
+function standing(C, set, uses) {
+  const L = [], drawn = C.on, more = .006; for (const s of set) { if (s.what === "rug") continue; const seats = seatsOf(s), q = rect(s.x, s.z, s.a, s.w + more, s.d + more); if (s.what === "long") q.v = Math.max(q.v, s.d / 2 + .078); const out = THINGS[s.what].out; if (out) { const [x, z] = spot(q, 0, out / 2); Object.assign(q, { x, z, v: q.v + out / 2 }); } L.push(q, ...seats.map(([x, z, a]) => rect(x, z, a, .064, .064))); } for (const [x, z, a, act, , what] of uses) if (act === 10 && /write|work/.test(what)) L.push(rect(x, z, a, .064, .064));
+  C.bodies = L; C.at = (x, z) => drawn.has(C.key(x, z)) && L.some((q) => off(q, x, z) <= 0); C.take = ([a, b, c, d]) => { L.push(rect((a + b) / 2, (c + d) / 2, 0, b - a, d - c)); Object.getPrototypeOf(C).take.call(C, [a, b, c, d]); }; return C;
 }
 /* boards on joists over a room of any shape, all the joists one way, across its shorter side; a girder where a box of it is wide */
 function lid(Q, B, r) {
@@ -89,13 +97,17 @@ export function boxesFrom(Q) {
 }
 
 /* ---------- where he can put his feet ---------- */
-/* The net of a floor. The walls are drawn on it as lines, so none of them is thinner than a square, the doors are opened in them, and a stair is something in the way: whoever is on one is not on this net (indoors.js, Visit.opens) */
+/* The net of a floor. A square is floor when its middle is in a room, wall when it is in none and a wall goes through it; the doors are opened in the walls, and a stair is something in the way: whoever is on one is not on this net (indoors.js, Visit.opens) */
 export function netFrom(G) {
   const { Q, kind, high, shut, tall } = G, { y } = Q, upper = !!Q.f; if (upper) kind.fill(WALL);
-  const mark = (x, z, k) => { const q = G.at(x, z); if (q >= 0) { kind[q] = k; if (k === FLOOR) high[q] = y; } }, line = (E, u0, u1, o0, o1, k) => { const s = E.only, X = (E.x0 + E.x1) / 2, Z = (E.z0 + E.z1) / 2, D = CELL * .4; for (let o = o0; ; o = Math.min(o1, o + D)) { for (let u = u0; ; u = Math.min(u1, u + D)) { mark(...(s === 0 ? [X - u, E.z1 - o] : s === 1 ? [E.x1 - o, Z + u] : s === 2 ? [X + u, E.z0 + o] : [E.x0 + o, Z - u]), k); if (u >= u1) break; } if (o >= o1) break; } };
+  const mark = (x, z, k) => { const q = G.at(x, z); if (q < 0 || k === WALL && kind[q] === FLOOR) return; kind[q] = k; if (k === FLOOR) high[q] = y; }, line = (E, u0, u1, o0, o1, k) => { const s = E.only, X = (E.x0 + E.x1) / 2, Z = (E.z0 + E.z1) / 2, D = CELL * .4; for (let o = o0; ; o = Math.min(o1, o + D)) { for (let u = u0; ; u = Math.min(u1, u + D)) { mark(...(s === 0 ? [X - u, E.z1 - o] : s === 1 ? [E.x1 - o, Z + u] : s === 2 ? [X + u, E.z0 + o] : [E.x0 + o, Z - u]), k); if (u >= u1) break; } if (o >= o1) break; } };
   for (let q = 0; q < G.n; q++) { const [x, z] = G.mid(q); if (Q.rooms.some((r) => roomIn(r, x, z))) { kind[q] = FLOOR; high[q] = y; } }
   /* o: from the outer side of a wall to where the room begins */ const T = (E) => (E.outer ? THICK : HALF); for (const r of Q.rooms) for (const E of r.edges) line(E, -E.L / 2 - (E.outer ? THICK : 0), E.L / 2 + (E.outer ? THICK : 0), .001, T(E) - .001, WALL);
   for (const r of Q.rooms) for (const E of r.edges) for (const [a, b, , , what] of E.holes) if (what === "way") line(E, a + .006, b - .006, -HALF - .001, T(E) + CELL, FLOOR);
   for (let q = 0; q < G.n; q++) if (kind[q] === FLOOR) { const [x, z] = G.mid(q); if (Q.cover.at(x, z)) shut[q] = 1; if (Q.cover.tall(x, z)) tall[q] = 1; }
   /* the stairs that go up from here, from the floor to where they are over his head; and the hole of those that come up */ for (const F of [...Q.ups, ...Q.downs]) { const down = Q.downs.includes(F), D = CELL * .4, w = F.w / 2; for (let u = down ? F.hole - .01 : -F.L / 2; u <= F.L / 2; u += D) for (let v = -w; v <= w + 1e-6; v += D) { const q = G.at(...place(F, u, v)); if (q < 0 || kind[q] !== FLOOR) continue; shut[q] = 1; if (!down && climb(F, u) > .16) tall[q] = 1; } }
+  /* and how far it is from every square of a room to what is in his way: the walls between their doors, the furniture, the stairs */ const wide = G.wide = new Float32Array(G.n).fill(-1); for (let q = 0; q < G.n; q++) if (kind[q] === FLOOR) wide[q] = 9;
+  const far = (r) => { const m = hyp(r.u, r.v) + .07; for (let z = r.z - m; z <= r.z + m; z += CELL) for (let x = r.x - m; x <= r.x + m; x += CELL) { const q = G.at(x, z); if (q < 0 || wide[q] < 0) continue; const [a, b] = G.mid(q); wide[q] = Math.min(wide[q], off(r, a, b)); } }, bar = (E, u0, u1) => { if (u1 - u0 < .002) return; const s = E.only, t = T(E), X = (E.x0 + E.x1) / 2, Z = (E.z0 + E.z1) / 2, u = (u0 + u1) / 2, o = t / 2, [x, z] = s === 0 ? [X - u, E.z1 - o] : s === 1 ? [E.x1 - o, Z + u] : s === 2 ? [X + u, E.z0 + o] : [E.x0 + o, Z - u]; far(rect(x, z, 0, s & 1 ? t : u1 - u0, s & 1 ? u1 - u0 : t)); };
+  for (const r of Q.rooms) for (const E of r.edges) { let u = -E.L / 2 - T(E); for (const [a, b] of E.holes.filter((h) => h[4] !== "window").sort((a, b) => a[0] - b[0])) { bar(E, u, a); u = b; } bar(E, u, E.L / 2 + T(E)); }
+  for (const r of Q.cover.bodies) far(r); for (const F of Q.ups) far(rect(F.x, F.z, F.a, F.L, F.w)); for (const F of Q.downs) { const [x, z] = place(F, (F.hole + F.L / 2) / 2, 0); far(rect(x, z, F.a, F.L / 2 - F.hole, F.w)); }
 }

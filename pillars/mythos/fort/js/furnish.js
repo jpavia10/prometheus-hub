@@ -25,7 +25,7 @@ export const THINGS = {
   rack: { w: .19, d: .04, h: .16, at: "wall", front: .12, likes: { door: .3 } },
   armor: { w: .08, d: .07, h: .22, at: "corner", front: .08, likes: { corner: 1 } },
   desk: { w: .21, d: .12, h: .114, at: "wall", front: .13, likes: { window: 1.2, door: -.3 } },
-  loom: { w: .20, d: .17, h: .20, at: "wall", front: .13, likes: { window: 1, door: -.4 } },
+  loom: { w: .20, d: .17, h: .20, at: "wall", front: .13, likes: { window: 1, door: -.4 }, out: .056 },
   herbs: { w: .21, d: .11, h: .14, at: "wall", front: .12, likes: { window: .8 } },
   counting: { w: .21, d: .12, h: .125, at: "wall", front: .13, likes: { door: -1 } },
   dough: { w: .23, d: .12, h: .124, at: "wall", front: .13, likes: { near: ["oven", 1.2] } },
@@ -131,7 +131,7 @@ function open(R) { let n = 0; for (let q = 0; q < R.room_.length; q++) if (R.roo
 /* ---------- setting down ---------- */
 /* what a thing takes: its body with its seats, and the free floor it needs. Each need is a list: one of them is enough (a bed is got into from either side) */
 export function takes(what, x, z, a, [w, d, seats]) {
-  const T = THINGS[what], body = rect(x, z, a, w, d), reach = T.seat ? SEAT[T.seat] : 0, all = reach ? rect(x, z, a, w, d + (seats === 1 ? 1 : 2) * reach) : body; if (seats === 1) [all.x, all.z] = spot(body, 0, reach / 2);
+  /* out: the one who weaves has a bench of his own before the loom */ const T = THINGS[what], body = rect(x, z, a, w, d), reach = T.seat ? SEAT[T.seat] : 0, all = reach ? rect(x, z, a, w, d + (seats === 1 ? 1 : 2) * reach) : T.out ? rect(...spot(body, 0, T.out / 2), a, w, d + T.out) : body; if (seats === 1) [all.x, all.z] = spot(body, 0, reach / 2);
   const strip = (u, v, W, D) => { const p = spot(body, u, v); return rect(p[0], p[1], a, W, D); }, needs = []; if (T.front) needs.push([strip(0, d / 2 + T.front / 2, w, T.front)]); if (T.back) needs.push([strip(0, -d / 2 - T.back / 2, w + .02, T.back)]); if (T.side) needs.push([-1, 1].map((k) => strip(k * (w / 2 + T.side / 2), .02, T.side, d - .06))); return { body, all, needs };
 }
 const within = (R, r) => { for (const e of corners(r, -.002)) if (!inside(R.P, ...e)) return false; for (const p of R.P) if (off(r, ...p) === 0 && !onEdge(r, p)) return false; for (const e of R.W) if (cuts(r, e)) return false; return true; }, onEdge = (r, [x, z]) => { const X = x - r.x, Z = z - r.z; return Math.abs(X * r.c - Z * r.s) > r.u - .004 || Math.abs(X * r.s + Z * r.c) > r.v - .004; };
