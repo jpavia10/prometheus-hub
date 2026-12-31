@@ -117,6 +117,17 @@ const REGISTRY = Object.freeze({
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph approval on when the oppressor/king first notices the town",
   },
+
+  /* Section 7 — Oppressor & Satire Guardrails */
+  "oppressor.satire_explicitness": {
+    value: "subtle_archetype",
+    unit: "enum(subtle_archetype|pointed_satire|explicit_parody)",
+    section: "Section 7",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph ruling on satire explicitness content dial level",
+  },
+
+  /* Section 15 — Progression Display Mode */
   "progression.locked_display_mode": {
     value: "hidden_with_next_hint",
     unit: "enum(hidden|hidden_with_next_hint|silhouette)",
