@@ -450,7 +450,9 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
   (PR #377): period-48 template cycle, species region-locking contradicting
   mixed peoples, 126 records with Tolkien IP tokens, schema absent 0/500,
   validator narrower than claimed, adult-templated child anchors, ID
-  tombstones, eager loading, size/format budget, Alden framed-vs-crop ruling.
+  tombstones, eager loading, size/format budget. Alden framed-vs-crop
+  ruling is final: borderless square crop (Joseph delegated to Sebastian
+  recommendation, 2026-12-31; see portrait framing ruling below).
 
 ### Duet
 - Lane: first-person freeze, walking, controls, furniture/interiors (owns
@@ -509,6 +511,14 @@ Merged on main at fort190 refresh (2026-12-31 ~14:55 PST, main `a4f18390` PR #40
 - Portraits: **40 actual portraits hash-verified** (npc_0001–0008 × 5 stages,
   512×512 WebP + 9 contact sheets, all SHA-256 match); 2,460 remain. Held
   under portraits-last.
+
+### Portrait framing ruling — borderless square crop (2026-12-31)
+
+- **J-DIRECT / delegated (Joseph, 2026-12-31):** Joseph delegated the framed-vs-crop call to Sebastian's recommendation ("Use your recommendation").
+- **SEB recommendation, adopted by delegation:** **borderless square crop** for all NPC identity portraits (500 identities × 5 ages). No framed panels, no borders in the delivered portrait assets; consistent square crop, eye line, head scale, and background across age stages and identities.
+- Rationale: portraits render in-game UI (roster, sheets, inspectors) at small sizes; baked-in frames waste pixels, clash with UI chrome, and cannot be restyled. Framing can be added by UI if ever wanted; it cannot be removed from a baked asset. Alden's approved style sheet remains the style reference — crop the panels borderless, do not reproduce the sheet's frames/clothing/background uniformity across identities.
+- This supersedes Neon's unilateral `borderless_square_crop` recording in PR #19: the value stands, but authority is Joseph's delegation to Sebastian, not Neon's call.
+- Status: ruling final. Applies to Batch 001 completion and all subsequent portrait rendering, which remains paused until PR #19 catalog remediation passes re-audit. Crop dimensions/hash/QA recorded per portrait in assetMeta at render time.
 
 Open / pending at fort190 refresh:
 - **Governing document approval pending:** this brief carries the adopted
@@ -619,7 +629,7 @@ progression thresholds/prerequisites/Town Hall levels, recreation list/model,
 wonder list/effects, forest regrowth/encroachment, raiders vs garrisoned
 buildings, species proportions, oppressor name/likeness, endgame form,
 research-cost formula, magic fatigue, Celestial Judgment
-initiator/effect/cooldown, Alden framed-vs-crop, raid numbers after play,
+initiator/effect/cooldown, raid numbers after play,
 Town Rating weights after play. Resting items (do not cold-repeat): avatar
 wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 
