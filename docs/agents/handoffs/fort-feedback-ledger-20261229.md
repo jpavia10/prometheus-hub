@@ -924,3 +924,23 @@ owner-accepted.
   development points. Thresholds were not specified; do not invent
   them.
   [outstanding/assigned]
+
+**King attention escalation and long-arc narrative (Joseph, direct)**
+- Asked whether king attention should escalate in stages as
+  development rises, Joseph said: "Yeah, like maybe the
+  eventually." Record staged escalation as maybe/eventual, not a
+  hard-locked exact sequence.
+- Sebastian's proposed sequence — rumors, tax demands, inspectors,
+  tribute, threats, then force — is a proposal pending refinement,
+  not Joseph's approved exact order.
+- Narrative long arc, Joseph: "The narrative is that we're trying
+  to be more powerful than them." Record: the refugee settlement
+  grows toward becoming more powerful than the oppressor / king /
+  regime.
+- Joseph added: "And that's why we're gaining influence. Or trying
+  to gather influence over the other lands like aka the other
+  AIs." Record influence over the other lands / AI towns as a
+  purpose and mechanism in becoming more powerful than the
+  oppressor. Exact influence mechanics were not specified; do not
+  invent them.
+  [outstanding/assigned]
