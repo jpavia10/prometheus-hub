@@ -1026,20 +1026,37 @@ owner-accepted.
     happened; batch animations (e.g. payday) to avoid spam.
   [outstanding/assigned]
 
-**Order of operations — tentative (Joseph, direct; Sebastian
-critique pending Joseph lock)**
-- Joseph's tentative thought on sequencing: Neon starts the
-  engineering, then Claude picks it back up. Joseph explicitly
-  does not want to be held to this if it is wrong and wants to be
-  told if it is wrong. Record as tentative, not locked.
-- Sebastian critique, pending Joseph lock:
-  - Parallel lanes, not purely sequential.
-  - Neon: contracts, state, and inspectors.
-  - Astra: scale/map/exemplar decision.
-  - Claude: visual/animation prototype against Neon's contracts.
-  - Duet: interiors after scale is settled.
-  - Sebastian: integration and verification.
-  - Build a vertical slice first — opening, camp, lumber camp,
-    sawmill, houses — before the full economy, influence, and
-    king systems.
+**Order of operations — sequential (Joseph direction)**
+- Joseph rejected Sebastian's parallel-lane order. His order is:
+  Neon/Gemini starts the engineering, then Claude picks it back up.
+- Reasons, in Joseph's substance:
+  - Claude is out of service until 11:10 PM, which gives about an
+    hour and a half of Gemini to have its own run.
+  - Parallel work is a strain on Joseph because he has to make
+    sure Sebastian is integrating in a proper order.
+  - Joseph prefers sometimes to have one AI working at a time,
+    then go to Sebastian, back and forth, and update it if needed.
+  - Claude then gets a fresh clean slate to work on.
+  - Tokens are not unlimited; Opus 5.6 and Astra 6.3 are limited
+    but the best.
+- Sebastian's parallel-lane critique is superseded / not adopted.
+  Do not run this sequence as parallel lanes unless Joseph
+  redirects it.
+  [outstanding/assigned]
+
+**Neon prompt instructions (Joseph direction)**
+- Neon is also working character metadata/portraits in parallel.
+- The Neon prompt is to be delivered at the very end after hangup,
+  not compacted in chat now.
+- Engineering prompt: full scope, do not limit it, aggressive;
+  worst case Joseph says continue.
+- Neon should know the full scope, read between the lines, and
+  make intuitive assumptions.
+- Ask for everything all at once; Neon picks the order; skip
+  nothing; maximum quality; no mistakes; hyper detailed; land
+  comprehensively.
+- Use incremental PRs / compartmentalization to trace errors and
+  see progress/detail.
+- Before/after screenshots uploaded with the PR to trace project
+  history later.
   [outstanding/assigned]
