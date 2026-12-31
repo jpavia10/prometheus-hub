@@ -1043,3 +1043,20 @@ owner-accepted.
   Do not run this sequence as parallel lanes unless Joseph
   redirects it.
   [outstanding/assigned]
+
+**Neon prompt instructions (Joseph direction)**
+- Neon is also working character metadata/portraits in parallel.
+- The Neon prompt is to be delivered at the very end after hangup,
+  not compacted in chat now.
+- Engineering prompt: full scope, do not limit it, aggressive;
+  worst case Joseph says continue.
+- Neon should know the full scope, read between the lines, and
+  make intuitive assumptions.
+- Ask for everything all at once; Neon picks the order; skip
+  nothing; maximum quality; no mistakes; hyper detailed; land
+  comprehensively.
+- Use incremental PRs / compartmentalization to trace errors and
+  see progress/detail.
+- Before/after screenshots uploaded with the PR to trace project
+  history later.
+  [outstanding/assigned]
