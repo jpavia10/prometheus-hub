@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort-opening-repair-20261231-1822",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53012795124",
+   "before": {
+    "ref": "main",
+    "commit": "54d573c13feaf798ad2ad3f9a5aa1dc854473ad6"
+   },
+   "after": {
+    "ref": "astra/fort-opening-repair",
+    "commit": "d6d9c6e7c50f9bd8c31213a2686cbc0571642137"
+   },
+   "taken": "2026-12-31T18:27:16Z"
+  },
+  {
    "label": "duet-fort-controls-20261231-0805",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/52926823586",
