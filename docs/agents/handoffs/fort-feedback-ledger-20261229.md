@@ -722,12 +722,42 @@ owner-accepted.
   Exact proportions are not specified; do not infer percentages.
   [direction, binding; proportions open]
 
-**Camp founding site — Sebastian recommendation, pending Joseph decision**
-- NOT a Joseph ruling. Sebastian recommends: the player chooses the
-  camp founding site before unloading, constrained to validated
-  clearings/terrain, with a suggested default site and a
-  footprint/staging preview; the wagons then path to the chosen site
-  and unload/build there. Rationale: player agency from the first
-  minute and no fixed bad founding site, while terrain validation
-  prevents a softlock from an unbuildable choice.
-  [recommendation only; awaiting Joseph decision]
+**Camp founding site — Joseph-approved hybrid**
+- Joseph decided: "Hybrid." The player chooses the camp founding
+  site before unloading, constrained to validated clearings/terrain,
+  with a suggested default site and a footprint/staging preview; the
+  wagons then path to the chosen site and unload/build there.
+  Rationale: player agency from the first minute and no fixed bad
+  founding site, while terrain validation prevents a softlock from
+  an unbuildable choice.
+  [Joseph-approved direction; outstanding/assigned]
+
+**Oppressor identity (Joseph, direct)**
+- Joseph: "I don't care if this is controversial, but the answer is
+  going to be a medieval play a satirical play on Benjamin
+  Netanyahu." Recorded unsanitized as Joseph direction: the
+  oppressor is a medieval satirical play on Benjamin Netanyahu.
+  [Joseph direction; outstanding/assigned]
+- Joseph concern, verbatim: "Problem is is it's a fine line between
+  satire and perceived anti-Semitism."
+  [recorded alongside the oppressor direction]
+- Sebastian design note, pending Joseph approval: target the
+  individual ruler's policies/actions/power, not Jewish
+  identity/people; avoid antisemitic tropes; regime/oppressor
+  distinct from peoples, with mixed refugees including Jewish-coded
+  allies if Joseph wants.
+  [Sebastian proposal only; awaiting Joseph approval]
+- Joseph approved the guardrail and clarified, exact direction:
+  "I still want the greed, the secret control, the bloodlust, dual
+  loyalty, and collective guilt. But it needs to be more directed
+  towards like the leader, like there's a way to do it."
+  [Joseph-approved guardrail/direction; outstanding/assigned]
+- Sebastian translation, pending Joseph approval: greed = leader
+  personal enrichment/corruption; secret control = backroom
+  manipulation/surveillance/propaganda; bloodlust = leader
+  willingness to sacrifice others/prolong war; dual loyalty = leader
+  loyalty to self/family/patrons over subjects; collective guilt =
+  leader imposing collective punishment/guilt on populations or
+  making subjects share his guilt. Traits attach to leader/regime
+  actions, not Jewish identity/people.
+  [Sebastian translation only; awaiting Joseph approval]
