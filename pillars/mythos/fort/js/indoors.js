@@ -609,7 +609,7 @@ export class Floor {
       for (const h of holes) this.frame(r, s, h, trim); if (r.part[s]) continue;
       /* what one sees of the house's frame from indoors: a board along the foot of the wall, a plate along the top, posts between */
       const solid = (list, pad) => strips(L, .02, list.map((h) => [h[0] - pad, h[1] + pad, 0, .02])); for (const [u0, u1] of solid(holes.filter((h) => h[2] < .02), .016)) put((u0 + u1) / 2, 0, T + .003, u1 - u0, .018, .008, trim); for (const [u0, u1] of solid(holes.filter((h) => h[4] === "open" && h[3] > H - .01), 0)) put((u0 + u1) / 2, H - .030, T + .006, u1 - u0, .030, .014, beam);
-      if (!stone) { const n = Math.max(1, Math.round(L / .42)); for (let i = 0; i <= n; i++) { const u = -L / 2 + T + .012 + i / n * (L - T * 2 - .024); if (!holes.some((h) => u > h[0] - .030 && u < h[1] + .030)) put(u, 0, T + .004, .022, H, .011, beam); } }
+      if (!stone) { const n = Math.max(1, Math.round(L / .42)); for (let i = 0; i <= n; i++) { let u = -L / 2 + T + .012 + i / n * (L - T * 2 - .024); const open = (u) => !holes.some((h) => u > h[0] - .030 && u < h[1] + .030), on = (u) => (r.hung || []).find((h) => u > h[0] - .013 && u < h[1] + .013), h = on(u); /* a cloak or a hanging has its place between two posts: the post stands beside it */ if (h) u = [h[0] - .015, h[1] + .015].filter((v) => Math.abs(v) < L / 2 - .04 && open(v) && !on(v)).sort((a, b) => Math.abs(a - u) - Math.abs(b - u))[0]; if (u !== undefined && open(u)) put(u, 0, T + .004, .022, H, .011, beam); } }
     }
   }
   /* the frame round a hole; a window has a sill and small panes in lead, or bars of wood in a poor house */

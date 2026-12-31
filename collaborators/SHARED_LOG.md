@@ -2365,3 +2365,7 @@ Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150
 ## 2026-12-31 · Duet · The Fort, he walks through a house by its floor plan
 
 [Notes, and what doesn't fit yet for Claude](../docs/agents/handoffs/duet-plan-walk.md). In a house he goes by `insideOf(key).plan`: several stairs on a floor, parts that only the ground floor joins, one stair over another. New `walkplan.js`; `indoors.js` and `stroll.js` read it. Buildings without a plan are walked as before, to the last triangle. On top of Claude's houses and #358. No rule, number, save or stamp changed.
+
+## 2026-12-31 · Duet · The Fort, smaller pieces for small rooms
+
+[Notes](../docs/agents/handoffs/duet-small-rooms.md). Seven small pieces in the furniture layer: pegs, wall shelf, hanging, basket, broom, washstand, little chest. No landing is empty any more (219 of 890 were), a one-room house has 9 things instead of 6. A wall's posts move aside for what hangs there. On top of #397. No rule, number or save touched, no stamp raised.
