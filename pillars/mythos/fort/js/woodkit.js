@@ -11,7 +11,7 @@ const round = (B, r, r1, n, c, d, end, o = {}) => {
   const P = Array.from({ length: n }, (_, i) => at(i, r)), Q = Array.from({ length: n }, (_, i) => at(n - i, r1)); B.poly(P, { m: M.BARE, c: end, ao: 1, st: P.map(() => 0) }); B.poly(Q, { m: M.BARE, c: end, ao: 1, st: Q.map(() => 1) });
 };
 /* boards standing side by side as they come from the saw, with the light between them */
-const boards = (B) => { const w = .0245, g = .0305; for (let i = 0; i < 4; i++) { const z = (i - 1.5) * g, h = i === 0 || i === 3 ? .034 : .049, c = ["#e0bb80", "#efd29b", "#e6c48b", "#d9b377"][i], a = [-h, 0, z - w / 2], b = [h, 0, z - w / 2], e = [h, 0, z + w / 2], f = [-h, 0, z + w / 2]; for (const [p, q] of [[a, f], [f, e], [e, b], [b, a]]) B.poly([p, q, q, p], { m: M.BARE, c, ao: 1, st: [0, 0, 1, 1] }); B.poly([b, e, f, a], { m: M.BARE, c: "#f3dcae", ao: 1, st: [0, 0, 0, 0] }); B.poly([a, f, e, b], { m: M.BARE, c: "#f3dcae", ao: 1, st: [1, 1, 1, 1] }); } };
+const boards = (B) => { const w = .0245, g = .0305; for (let i = 0; i < 4; i++) { const z = (i - 1.5) * g, h = i === 0 || i === 3 ? .034 : .049, c = ["#cfa86c", "#dcb67c", "#d3ae74", "#c8a167"][i], a = [-h, 0, z - w / 2], b = [h, 0, z - w / 2], e = [h, 0, z + w / 2], f = [-h, 0, z + w / 2]; for (const [p, q] of [[a, f], [f, e], [e, b], [b, a]]) B.poly([p, q, q, p], { m: M.BARE, c, ao: 1, st: [0, 0, 1, 1] }); B.poly([b, e, f, a], { m: M.BARE, c: "#e6c891", ao: 1, st: [0, 0, 0, 0] }); B.poly([a, f, e, b], { m: M.BARE, c: "#e6c891", ao: 1, st: [1, 1, 1, 1] }); } };
 const foot = (B, cut) => {
   const n = 10, ring = (y, r, open) => Array.from({ length: n + 1 }, (_, i) => { const a = (i - .5) / n * TAU, c = Math.cos(a), k = open && c > .1 ? 1 - open * c : 1; return [c * r * k, y, Math.sin(a) * r]; });
   const L = cut ? [[-.03, .088, 0], [.03, .069, 0], [.052, .066, 0], [.088, .064, 1.05], [.128, .063, 0], [.42, .054, 0]] : [[-.03, .088, 0], [.03, .069, 0], [.42, .054, 0]];
@@ -26,7 +26,7 @@ export const WOOD_PARTS = {
   /* birch twigs on a stick */
   millSpinBroom(B) { round(B, .0068, .0062, 5, "#b98a55", "#a87a48", "#d9b377"); B.box(0, -.004, 0, .058, .056, .026, { m: M.HAY, c: "#8d6a3c", taper: .008 }); B.box(0, .050, 0, .034, .012, .020, { m: M.CLOTH, c: "#c9b48a" }); },
   /* one board and one beam, as they lie in the yard (yardkit.js) */
-  s_board(B) { B.box(0, 0, 0, .0302, .0126, .44, { m: M.BARE, c: "#e2bd84", ao: 1 }); }, s_balk(B) { B.box(0, 0, 0, .0198, .0192, .44, { m: M.BARE, c: "#cda163", ao: 1 }); },
+  s_board(B) { B.box(0, 0, 0, .0302, .0126, .457, { m: M.BARE, c: "#d8b278", ao: 1 }); }, s_balk(B) { B.box(0, 0, 0, .0198, .0192, .457, { m: M.BARE, c: "#c79a5e", ao: 1 }); },
   /* the felling saw: its blade lies flat, a handle stands up at each end */
   fellSaw(B) { const S = { m: M.BARE, c: "#8b9290", ao: 1, bottom: 1 }; B.box(0, -.002, 0, .024, .005, .37, S); for (const d of [-1, 1]) B.bar([0, -.020, d * .183], [0, .052, d * .183], .013, { m: M.PLANK, c: "#8a5a34" }); B.fine(() => { for (let i = -11; i < 11; i++) { const z = i * .015, P = [[.011, 0, z], [.020, 0, z + .0075], [.011, 0, z + .015]]; B.poly(P, S); B.poly(P.slice().reverse(), S); } }); },
   /* where a tree has been cut: the stump with its light top */

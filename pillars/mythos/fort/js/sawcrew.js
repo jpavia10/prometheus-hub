@@ -17,7 +17,7 @@ const slotAt = (i) => SLOTS[Math.min(i, SLOTS.length - 1)];
 const none = () => ({ beams: 0, planks: 0 }), many = (o) => (o ? (o.beams || 0) + (o.planks || 0) : 0);
 /* n boards as they lie on one another where a log was: [kind, along, across, up] of each. The beams undermost */
 export function bundle(o) {
-  const L = []; let y = 0; for (const [g, w, h, c] of [["beams", .0215, .0206, 6], ["planks", .0325, .0148, 4]]) { const n = Math.floor((o[g] || 0) + 1e-6); if (!n) continue; for (let i = 0; i < n; i++) { const k = i >> 1; L.push([g, (i & 1 ? .235 : -.235), (k % c - (c - 1) / 2) * w, y + Math.floor(k / c) * h]); } y += Math.ceil(Math.ceil(n / 2) / c) * h; } return L;
+  const L = []; let y = 0; for (const [g, w, h, c] of [["beams", .0215, .0206, 6], ["planks", .0325, .0148, 4]]) { const n = Math.floor((o[g] || 0) + 1e-6); if (!n) continue; for (let i = 0; i < n; i++) { const k = i >> 1; L.push([g, (i & 1 ? .23 : -.23), (k % c - (c - 1) / 2) * w, y + Math.floor(k / c) * h]); } y += Math.ceil(Math.ceil(n / 2) / c) * h; } return L;
 }
 export const tall = (o) => { let y = 0; for (const [g, h, c] of [["beams", .0206, 6], ["planks", .0148, 4]]) y += Math.ceil(Math.ceil((o[g] || 0) / 2) / c) * h; return y; };
 
@@ -93,12 +93,13 @@ export class Mill extends Crew {
   *out(p, s) { const { B } = p, u = p.x + s * (END + .03); if (Math.abs(B.u - p.x) < PIT.half + .04) { yield* B.walk(B.u, CLEAR); yield* B.walk(u, CLEAR); } yield* B.walk(u, PIT.v); }
   /* the next one: a peavey at each end, and it is rolled from the deck onto the trestles; then a knock on the dog, and up */
   *load(p) {
-    const { A, B } = p, sa = Math.sign(A.u - p.x) || 1; const ends = [[A, sa], [B, -sa]]; yield* all(...ends.map(([w, s]) => w.way([[p.x + s * FAR, PIT.v + .04], [p.x + s * END, NEXT - .20]], { face: 0, pole: "pole" }))); if (!p.owed.length) return;
+    const { A, B } = p, sa = Math.sign(A.u - p.x) || 1; const ends = [[A, sa], [B, -sa]]; yield* all(...ends.map(([w, s]) => w.way([[p.x + s * FAR, PIT.v + .04], [p.x + s * END, NEXT - .20]], { face: 0, pole: "pole" }))); while (this.coming(p)) { A.lean(); B.lean(); yield; } if (!p.owed.length) return;
     const g = p.deck.shift() || { v: SLOTS[0][0], h: SLOTS[0][1] }, log = p.owed.shift(); log.at = { v: g.v, h: g.h, u: p.x }; p.log = log; log.rolling = 1; const v0 = g.v, h0 = g.h;
     const push = (going) => { for (const [w, s] of ends) { w.v = log.at.v - .20; w.u = p.x + s * END; const H = w.spot(.085, .130), F = [p.x + s * (PIT.half - .03), log.at.h + .035, log.at.v - .050]; w.at(H[0], H[1], H[2], { going }); w.pole("pole", F, [H[0] + (H[0] - F[0]) * .55, H[1] + (H[1] - F[1]) * .55, H[2] + (H[2] - F[2]) * .55]); } };
     yield* this.wait(.35, () => push(false)); for (let k = 0; k < 1; k += this.dt / 1.1) { const q = ease(k); log.at.v = mix(v0, PIT.v, q); log.at.h = mix(h0, PIT.h, q) + .018 * Math.sin(PI * k); for (const [w] of ends) w.walked += (PIT.v - v0) * this.dt / 1.1; push(true); yield; } log.at = null; log.rolling = 0;
     p.dir = -sa; const v1 = CLEAR - .04; yield* all(this.climb(p, this.sawU(p) + p.dir * .077), (function* (m) { yield* B.walk(p.x - sa * END, v1, { face: sa * HP }); yield* m.wait(.7, (t) => B.be(32, t * TAU, ["hammer"])); yield* m.under(p, m.sawU(p) + p.dir * .075); })(this));
   }
+  /* the next one is still rolling down the skids */ coming(p) { const g = p.deck[0]; return !!g && hyp(g.v - SLOTS[0][0], g.h - SLOTS[0][1]) > .008; }
   /* nothing to do. With a log on the trestles he sits down on it; without one they stand by the empty deck. When the mill is shut they go home */
   *rest(p) {
     const { A, B } = p, idle = () => !this.busy(p), why = this.why; if (why === "still") return yield* all(this.home(A, idle), this.home(B, idle)); const s = Math.sign(A.u - p.x) || 1;
@@ -112,7 +113,7 @@ export class Mill extends Crew {
   /* ---------- the boards, on somebody's shoulder ---------- */
   *carry(w, i) { const last = this.pits[this.pits.length - 1]; for (let r = i; ; r++) { const p = this.pits.length > 1 ? [this.pits[i % 2], this.pits[1 - i % 2]].find((q) => many(q.stage) > 0) : many(last.stage) > 0 ? last : null; if (p) yield* this.bear(w, p, i); else if (this.why === "still" && !this.running) yield* this.home(w, () => !this.running && !this.pits.some((q) => many(q.stage))); else yield* this.sweep(w, i, r); } }
   *bear(w, p, i) {
-    yield* w.walk(p.sx + (i & 1 ? .17 : -.17), STAGE.v + ARMS, { face: PI }); const g = p.stage.beams > 0 ? "beams" : "planks", n = Math.min(p.stage[g], this.l < 3 ? 14 : 20); if (!(n > 0)) return; const gear = [g === "beams" ? "carrybeam" : "carryplank"];
+    yield* w.walk(p.sx + (i & 1 ? .17 : -.17), STAGE.v + ARMS, { face: PI }); const g = p.stage.beams > 0 ? "beams" : "planks", n = Math.min(p.stage[g], this.l < 3 ? 20 : 40); if (!(n > 0)) return; const gear = [g === "beams" ? "carrybeam" : "carryplank"];
     yield* this.wait(1.05, (k) => { if (k > .45 && !w.load) { const m = Math.min(n, p.stage[g]); p.stage[g] -= m; w.load = { ...none(), [g]: m }; } w.be(44, k * .80 * TAU, k > .62 ? gear : null); });
     const [lu, lv] = this.lay, v0 = STAGE.v + .12, d = hyp(p.sx - lu, v0 - lv) || 1, r = (DEEP + .14) / 2 + .14, u = lu + (p.sx - lu) / d * r, v = lv + (v0 - lv) / d * r; yield* w.walk(u, v, { gear, face: Math.atan2(lu - u, lv - v) }); yield* this.wait(.95, (k) => { if (k > .5) w.load = null; w.be(44, (1 - k) * .80 * TAU, k < .42 ? gear : null); }); w.load = null;
   }
@@ -142,7 +143,7 @@ export class Mill extends Crew {
     for (const g in p.stage) p.stage[g] += log.boards[g]; p.log = null; while (this.car > 0) { this.car = Math.max(0, this.car - this.dt / .8); A.lean(); B.be(0); yield; }
   }
   *dogs(p) {
-    const { A, B } = p; const G = (function* (m) { yield* B.walk(D.crank - .10, FRONT, { face: PI }); for (;;) { m.levered(B); yield; } })(this); { const C = all(A.walk(...this.side(p), { face: -.7, pole: "pole" }), (function* (m) { while (m.car > 0) { m.car = Math.max(0, m.car - m.dt / .8); yield; } })(this)); while (!C.next().done) { G.next(); yield; } } if (!p.owed.length) return;
+    const { A, B } = p; const G = (function* (m) { yield* B.walk(D.crank - .10, FRONT, { face: PI }); for (;;) { m.levered(B); yield; } })(this); { const C = all(A.walk(...this.side(p), { face: -.7, pole: "pole" }), (function* (m) { while (m.car > 0) { m.car = Math.max(0, m.car - m.dt / .8); yield; } })(this)); while (!C.next().done) { G.next(); yield; } } while (this.coming(p)) { A.lean(); G.next(); yield; } if (!p.owed.length) return;
     const g = p.deck.shift() || { v: SLOTS[0][0], h: SLOTS[0][1] }, log = p.owed.shift(), u1 = D.crank + .5 * D.travel; log.at = { u: p.x, v: g.v, h: g.h }; p.log = log; log.rolling = 1; const { v: v0, h: h0 } = g; A.a = 0;
     for (let k = 0; k < 1; k += this.dt / .95) { const q = ease(k); log.at.u = mix(p.x, u1, q); log.at.v = mix(v0, RAIL, q); log.at.h = mix(h0, D.bed + .002, q) + .016 * Math.sin(PI * k); A.u = log.at.u + PIT.half + .07; A.v = log.at.v - .21; A.walked += (RAIL - v0) * this.dt / .95; const H = A.spot(.085, .130), F = [log.at.u + PIT.half - .03, log.at.h + .035, log.at.v - .05]; A.at(H[0], H[1], H[2], { going: true }); A.pole("pole", F, [0, 1, 2].map((j) => H[j] * 1.55 - F[j] * .55)); G.next(); yield; }
     log.at = null; log.rolling = 0; this.car = 0;
