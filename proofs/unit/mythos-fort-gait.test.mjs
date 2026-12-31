@@ -1,5 +1,5 @@
 /* How people get about (gait.js, crowd.js): nobody jumps, spins round in one picture, stops in the middle of a stroke, or is suddenly there or gone. */
-import test from "node:test"; import assert from "node:assert/strict";
+import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
 import { glide, rolling, stroll, gait, LEG, person, follow, fade, told, porter, beside, towed, round, WALKS, STEP } from "../../pillars/mythos/fort/js/gait.js";
 import { whereabouts } from "../../pillars/mythos/fort/js/errands.js";
 import { Crowd } from "../../pillars/mythos/fort/js/crowd.js";
@@ -79,4 +79,14 @@ test("somebody who changes his work does not keep the old part", () => {
 });
 test("the same people cost no search of the whole town when nobody is left for a part", () => {
   const t = town(1); let asked = 0; for (let i = 0; i < 120; i++) t.frame(() => { for (let j = 0; j < 5; j++) t.c.part("x" + j, () => { asked++; return false; }); }); assert.ok(asked < 200, `${asked} questions in two seconds`);
+});
+test("the small figures seen from far off stay away while people are seen close, also when the scene is gathered afresh", () => {
+  const src = readFileSync(new URL("../../pillars/mythos/fort/js/crowd.js", import.meta.url), "utf8"), at = src.indexOf("const aloof = "), fn = new Function(src.slice(at, src.indexOf("\n", at)) + "; return aloof;")(), m = { visible: true, layer: 0, layers: { set: (n) => { m.layer = n; } } }, b = { meshes: [m], list: { n: 3 } };
+  fn(b, false); assert.equal(m.visible, false); m.visible = true; /* scene.js, commit */ assert.equal(m.layer, 1); fn(b, true); assert.equal(m.visible, true); assert.equal(m.layer, 0);
+});
+test("in a gown nobody strides out so far that it stands behind like a sail", () => {
+  const run = (gown) => { const q = person(.3); for (let i = 1; i < 200; i++) follow(q, i * .024, 0, 0, Math.PI / 2, 1, i, null, o0(i, { gown })); return q.amp; }; assert.ok(run(true) <= .6 + 1e-9, `${run(true)}`); assert.ok(run(false) > .8);
+});
+test("somebody on his way off can still be tapped, for as long as he is seen", () => {
+  const t = town(); t.c.doors = new Map([[2 * 8192 + 0, [2.3, .3]]]); let who; for (let i = 0; i < 40; i++) t.frame(() => { who = t.work("mill/1", 0, 0); }); for (let i = 0; i < 100; i++) { t.frame(() => {}); assert.equal(t.S.hits.length, 1); assert.equal(t.S.hits[0][0], who); }
 });
