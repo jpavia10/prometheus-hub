@@ -35,6 +35,10 @@ In the whole game, at the inn: running at the door, it was 55% open when he was 
 
 **Not measured on Joseph's phone.** What it feels like under a thumb only he can say.
 
+## The buttons on a building's card
+
+Since fort180 some cards have buttons of words ("Faith & morale", "Treasury") in the same row as the small ones, and the row can't break. On a phone it ran off the right side of the card: "Take down" on all fifteen kinds of buildings with such a button that I looked at, and on the town hall, the market and the bathhouse nearly all the small ones. That is also why FORT-1 has been red in its bathhouse part since then. The words have rows of their own now, above the small buttons. It is one rule in `fort.css`, after `#card .own`; nothing in `main.js` changed. Measured in GitHub's browser at 384 by 832 on 22 kinds of pieces: nothing sticks out, the small buttons stay in one row, cards without buttons of words are as they were.
+
 ## Where it is
 
 - `feet.js`, new: sums only. `go` (a step, along walls, round edges), `wants` (does this door open), `room` and `ease` (where the camera may be), `gather` (how he starts and stops).
