@@ -27,8 +27,10 @@ proposal/finding), **WORKER** (verification/implementation claim), **UNKNOWN**.
 On 2026-12-31 Joseph explicitly adopted the recent ChatGPT pastes as truth
 because ChatGPT's understanding had become very clear/on point: that covers
 the four layers, challenges, chosen priorities, shared journey system, and
-diagonal-coast geography in §3. It does not adopt Astra/Neon/Duet/Gemini
-pastes.
+diagonal-coast geography in §3, plus the governing-document/process paste
+that followed (shared responsibility, retain/improve/rebuild/remove
+reconciliation, hold major architecture until Joseph approves this document;
+§3). It does not adopt Astra/Neon/Duet/Gemini pastes.
 Full line-by-line audit: `docs/agents/handoffs/fort-attribution-audit-20261230-31.md`.
 
 **One brief for every agent. Joseph should not have to relay Dec 30–31 Fort
@@ -354,6 +356,35 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
   this material as truth later on 2026-12-31. Adoption preserves its own
   qualifiers: priorities are not a rigid sequence, and ChatGPT had not
   independently verified merge state or implemented changes in that turn.
+- **Governing document and process discipline (ChatGPT-authored,
+  Joseph-adopted 2026-12-31):** ChatGPT shares responsibility: significant
+  AI usage went into implementing, auditing, correcting, and sometimes
+  replacing systems before overall game direction was sufficiently
+  established — optimizing individual components without consistently
+  evaluating whether they belong in the envisioned game (original multi-AI
+  architecture is the prime example). Sebastian consolidating everything
+  into a single governing design document is the right move. That document
+  must distinguish: **owner-approved requirements** (Joseph's explicit
+  decisions), **creative direction** (intended gameplay/atmosphere/emotional
+  experience), **delegated decisions** (agent creative/engineering
+  autonomy), **provisional mechanics** (numbers/formulas/balancing requiring
+  playtesting), **superseded architecture** (previous decisions no longer
+  applying), and **acceptance criteria** (what counts as genuinely finished,
+  playable, visually acceptable).
+- Once Joseph provides/approves the updated document, ChatGPT would reconcile
+  the existing game against it, classifying major systems **retain, improve,
+  rebuild, or remove**, and reallocate processing: less repetitive auditing
+  and documentation, less development against unconfirmed assumptions, more
+  reusable foundational systems, more actual gameplay and visual
+  verification, more willingness to discard inadequate implementations,
+  greater emphasis on player-visible improvements per unit of AI usage. No
+  another enormous planning exercise after Sebastian finishes: one
+  authoritative source of truth every agent reads, then coordinated
+  implementation.
+- **Hold major architectural changes until Joseph has approved that
+  document** — otherwise the same mistake repeats. Engineering volume is not
+  game quality; next phase must be considerably more disciplined about
+  turning the investment into something Joseph genuinely enjoys playing.
 
 ### Neon
 - Full-scope engineering, incremental compartmentalized PRs, Sebastian merges,
