@@ -59,13 +59,20 @@ That confirms the counts. The drawing itself could not be timed there: without a
 
 "Walk-as-Lord mode hung page reads/screenshots for minutes." Measured in a walled town at 384 by 832, really drawn, **without a graphics chip**, as a browser in the cloud does it. Two causes, and neither was the switch itself (no new shader programs, 43 ms of script):
 
-1. **The slower it was, the less the game did about it.** `detail.js` took every picture that needed more than 0.26 seconds for a page that had been away, so on a device where every picture needs that long the quality never went down. Now three such pictures in a row are the device: it goes to the lightest at once, and to fewer pixels where even that is out of reach. One or two in a row still change nothing, nothing is held against the device, and it climbs back by itself.
-2. **The ground was painted seven times for every pixel.** `glsl.js` went through seven possible layers (field, road, trodden earth ...) and most of them were empty; a graphics chip takes neighbouring pixels through together and pays for each round all the same. Now it does only the rounds that have something in them. The picture is the same to the last bit, checked by day, by night, in rain and in snow. Every device is spared this work, on the map as well.
+1. **The slower it was, the less the game did about it.** `detail.js` took every picture that needed more than 0.26 seconds for a page that had been away, so on a device where every picture needs that long the quality never went down. Now three such pictures among the last eight are the device: it goes to the lightest at once, and to fewer pixels where even that is out of reach. Among eight and not in a row, because a browser shows late pictures in turn with quick ones. It counts them also while he only stands and looks. One or two change nothing, nothing is held against the device, and it climbs back by itself. Where the map is already at its lightest, the street begins there.
+2. **Pictures were ordered faster than they were painted.** The game ordered one with every turn of the screen, and on such a device hundreds piled up. Whatever then had to wait for the last of them, a screenshot or a canvas of another size, held the whole page. `Underway` in `detail.js` asks the browser what is painted: never more than two are under way, on a slow device one, and the canvas only changes its size when none is.
+3. **The ground was painted seven times for every pixel.** `glsl.js` went through seven possible layers (field, road, trodden earth ...) and most of them were empty; a graphics chip takes neighbouring pixels through together and pays for each round all the same. Now it does only the rounds that have something in them. The picture is the same to the last bit, checked by day, by night, in rain and in snow. Every device is spared this work, on the map as well.
 
-| One picture in first person, no graphics chip | main (a39d8e6d) | now |
-|---|---|---|
-| At the same sharpness | 1.14 to 1.58 s | 0.55 s |
-| After seven slow pictures | 1.29 s, for as long as he walks | 0.29 s, softer |
+In GitHub's browser, no graphics chip, the same town, from the map into first person and 35 seconds of walking (31 Dec 2026, main at fort186 against `duet/fort-controls` f4c89d9f, which holds this):
+
+| | main, phone 384 by 832 | now | main, 1280 by 720 | now |
+|---|---|---|---|---|
+| From the button to eye level | 5.1 s | 0.04 s | 20.9 s | 0.08 s |
+| Longest the page stood still in one go | 4.9 s | 0.7 s | 5.8 s (16.1 s on the way in) | 2.4 s |
+| A screenshot during the walk, three times | 11.9, 10.2, 11.8 s | 0.2, 0.7, 0.7 s | 57.6, 40.9, 34.4 s | 2.2, 2.7, 2.6 s |
+| One picture, the middle one | 1.4 s | 0.7 s | 2.7 s | 2.6 s |
+
+At 1280 by 720 it hadn't gone down to fewer pixels yet, because nobody was walking or turning just then. Since the commit after it that is counted too; on the test machine one picture there takes 0.5 instead of 1.1 seconds. Such a device stays slow. It no longer locks up.
 
 Picture: `6-first-person-without-a-graphics-chip.webp`. A phone has a graphics chip and was never this slow; what it gains from the second change isn't measured yet. "Test the speed on this phone" will show it.
 
