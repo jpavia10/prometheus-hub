@@ -249,3 +249,56 @@ body[data-mode=army] .fort-opening-host {
   font-size: 13.5px;
   margin: 8px 0 10px;
 }
+
+/* Section 12: Settlers & NPC Portrait Roster Cards */
+.npc-roster-grid {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.npc-roster-card {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.npc-portrait-slot {
+  margin: 0;
+  text-align: center;
+}
+.npc-portrait-slot img,
+.npc-portrait-pending,
+.npc-portrait-fallback {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  border: 1px solid var(--brass);
+  background: var(--oak);
+  display: grid;
+  place-items: center;
+  font: 600 16px/1 var(--name);
+  color: var(--brass);
+  object-fit: cover;
+}
+.npc-portrait-slot figcaption {
+  display: none;
+}
+.npc-roster-meta b {
+  display: block;
+  font: 600 16px/1.15 var(--name);
+  color: var(--paper);
+}
+.npc-roster-meta small {
+  display: block;
+  font-size: 12px;
+  color: var(--brass);
+}
+.npc-roster-meta p {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--dim);
+}
