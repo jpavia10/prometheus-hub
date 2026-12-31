@@ -1164,4 +1164,11 @@ owner-accepted.
   1300s paper, but does not want to bias the design —
   Sebastian/the AIs may do better; treat paper as a
   suggestion, not a lock.
+- Splash does not pause the game (Joseph): world continues
+  in slow/normal motion behind it — e.g. the worker starts
+  lumber work while the splash plays. Correct period font.
+- Idle villagers (Joseph): no-task villagers need idle
+  animations — leisure, strolling, stargazing; kids playing
+  hoop-and-stick / kick-the-can type period-appropriate
+  games. Cool Easter eggs here and there.
   [outstanding/assigned]
