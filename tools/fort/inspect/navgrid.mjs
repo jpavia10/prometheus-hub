@@ -126,6 +126,9 @@ export function buildFloorNavGrid(floorData, { startPoints = null, clearance = W
     const j1 = Math.min(nz - 1, Math.floor((b.z1 + pad - gz0) / CELL));
     for (let j = j0; j <= j1; j++) {
       for (let i = i0; i <= i1; i++) {
+        /* round a corner he is as far from it as from a wall, not farther: by the true distance in a plan */
+        if (planned && Math.hypot(Math.max(b.x0 - gx0 - (i + 0.5) * CELL, 0, gx0 + (i + 0.5) * CELL - b.x1),
+          Math.max(b.z0 - gz0 - (j + 0.5) * CELL, 0, gz0 + (j + 0.5) * CELL - b.z1)) >= pad) continue;
         walk[j * nx + i] = 0;
       }
     }
