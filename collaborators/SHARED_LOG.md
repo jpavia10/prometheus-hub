@@ -2343,3 +2343,7 @@ Carbon CF-ARCH-01–03 (`721cf91`): roundhouse, cottage, house, townhouse and ma
 
 Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150 Carbon: single woodwatch dialog/camera, construction first choice, mine/charcoal/forge/smithy in completed-building Watch work, legacy grade-2 mine Cart. Combined local tests: ironworks+yard-raising+residential 35/35; full Fort unit suite 973/973. Stamp `fort151-places9-highwater3`; delivery check covers ironworks modules plus 512 plates. Captures/video remain on `astra/fort-ironworks`.
 
+## 2026-12-31 — Fort fort186: Neon PR15 phantom economy / persistence (Sebastian audit)
+- Neon PR15 reconciled onto fort185: invented household/worker removed, automatic payday (contract bug fixed so gold actually moves), physical named envoy (15g provisional, travel/arrival influence/return, founding-gated), live systems persist v2 + migration.
+- King attribution corrected: Joseph approved only Rumors 100 / Inspectors 300 / Armed Force 800; Tax/Tribute/Threats provisional, not Joseph-approved.
+- Registry 22 -> 27 provisional constants (wage/rent/tax/envoy). Joseph device acceptance owed; no 3D envoy walker yet.

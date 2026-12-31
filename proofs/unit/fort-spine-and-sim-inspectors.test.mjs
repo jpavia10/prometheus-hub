@@ -412,7 +412,7 @@ test("Family 8 (ratings/unlocks/provisional): catches mismatch, monotonic rating
       displayedAfterLoss: hScore + 50,
     },
     unlockCases: [{ id: "castle", devRating: 100, requiredDev: 400, unlocked: true }],
-    kingAttentionCase: { devRating: 100, kingAttentionTriggered: true },
+    kingAttentionCase: { devRating: 50, kingAttentionTriggered: true },
   });
   const codes = new Set(bad.faults.map((f) => f.code));
   assert.ok(codes.has("dev_rating_formula_mismatch"));
