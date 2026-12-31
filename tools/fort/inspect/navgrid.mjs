@@ -4,9 +4,12 @@ import { WAY } from "../../../pillars/mythos/fort/js/ruler.js";
 
 const WALL_T = 0.042;
 const PART_T = 0.012;
-const CELL = 0.02; // 0.02 tiles (~13.6 cm) per grid cell
+const COARSE = 0.02; // 0.02 tiles (~13.6 cm) per grid cell
+const FINE = 0.005; // a floor of a plan leaves exactly WAY between two pieces: a coarse cell would close it
 
 export function roomInnerBounds(r) {
+  /* A room of a floor plan: its outline is the inner face of its walls */
+  if (r.outline) return { x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1, round: 0 };
   const t0 = r.side && r.side[0] ? PART_T : WALL_T;
   const t1 = r.side && r.side[1] ? PART_T : WALL_T;
   const t2 = r.side && r.side[2] ? PART_T : WALL_T;
@@ -19,8 +22,21 @@ export function roomInnerBounds(r) {
   return { x0: r.x0 + t3, x1: r.x1 - t1, z0: r.z0 + t2, z1: r.z1 - t0, round: 0 };
 }
 
+/* Point inside an outline of any shape, at least margin from its walls */
+function inOutline(P, x, z, margin) {
+  let odd = false;
+  for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+    const [ax, az] = P[i], [bx, bz] = P[j], ex = bx - ax, ez = bz - az;
+    if (az > z !== bz > z && x < ax + (ex * (z - az)) / ez) odd = !odd;
+    const t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez)));
+    if (margin > 0 && Math.hypot(x - ax - ex * t, z - az - ez * t) < margin) return false;
+  }
+  return odd;
+}
+
 /* Point inside a room's walkable interior */
 export function inRoom(r, x, z, margin = 0) {
+  if (r.outline) return inOutline(r.outline, x, z, margin);
   const b = roomInnerBounds(r);
   if (b.round) return Math.hypot(x - b.cx, z - b.cz) <= b.round - margin;
   return x >= b.x0 + margin && x <= b.x1 - margin && z >= b.z0 + margin && z <= b.z1 - margin;
@@ -57,6 +73,7 @@ export function buildFloorNavGrid(floorData, { startPoints = null, clearance = W
     };
   }
 
+  const planned = rooms.every((r) => r.outline), CELL = planned ? FINE : COARSE;
   let gx0 = Infinity, gx1 = -Infinity, gz0 = Infinity, gz1 = -Infinity;
   for (const r of rooms) {
     if (r.x0 < gx0) gx0 = r.x0;
@@ -81,6 +98,9 @@ export function buildFloorNavGrid(floorData, { startPoints = null, clearance = W
           ok = true;
           break;
         }
+        /* A door of the plan, where the plan has it */
+        if (r.gaps && r.gaps.some((d) => Math.abs((x - d.x) * d.nz - (z - d.z) * d.nx) <= d.w / 2 &&
+            Math.abs((x - d.x) * d.nx + (z - d.z) * d.nz) <= 0.05)) { ok = true; break; }
         /* Partition doorway bridge between adjacent home cells (inside.js:132: [-.085, .085]) */
         if (r.side) {
           const cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2;
@@ -96,7 +116,7 @@ export function buildFloorNavGrid(floorData, { startPoints = null, clearance = W
 
   /* 2. Subtract furniture obstacles (inflated by clearance = WAY / 2) */
   const obstacles = floorData.obstacles || [];
-  const pad = Math.max(0, clearance);
+  const pad = Math.max(0, planned ? clearance - CELL : clearance);
   for (const ob of obstacles) {
     const b = ob.box;
     if (!b) continue;
@@ -120,6 +140,7 @@ export function buildFloorNavGrid(floorData, { startPoints = null, clearance = W
       for (const d of r.doors || []) {
         seeds.push(doorEntryPoint(r, d, 0.08));
       }
+      if (r.starts) seeds.push(...r.starts);
     }
     if (!seeds.length && floorData.wells && floorData.wells.length) {
       for (const w of floorData.wells) {

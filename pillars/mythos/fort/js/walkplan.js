@@ -16,7 +16,7 @@ const hyp = Math.hypot;
 /* how thick a floor is over the height the plan gives it, as inside.js draws them; half of a wall between two rooms; how far before the end of a stair he is led onto it */
 export const SLAB = .012, HALF = .015, ZONE = .105;
 /* how near to a wall or a table the middle of him may come: half of WAY (ruler.js), less what the squares of the net take of it; and between the squares */
-export const SLIM = .028, NIGH = .022;
+export const SLIM = .028, NIGH = .024;
 
 /* what the walk needs to know of a house beside its plan: how many floors, how high, how rich. null: this building has no plan, and its rooms are heard from its drawing as before */
 export function planOf(I, key) { if (I.plan) { I.floors = I.plan.floors.length; I.storey = I.plan.storey; I.base = I.plan.base; I.level = +(/:(\d)/.exec(key) || [0, 3])[1]; } return I.plan || null; }
