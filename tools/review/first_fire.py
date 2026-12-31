@@ -59,7 +59,7 @@ def capture(ctx, dev, port, a, shots):
 
         if cosmos:
             for ms, key, title in [(2160, "origin", "Stealing a star"), (5260, "witness", "Awakening"),
-                                   (7630, "world", "Nine suns"), (10210 if parallax else 9800, "glass", "Forty-two pieces")]:
+                                   (7630, "harbor", "The harbor at sunset"), (10210 if parallax else 9800, "emblem", "The bronze flame")]:
                 until(ms)
                 shot(key, "The First Fire · " + title)
         until(11230 if cosmos else 4030)

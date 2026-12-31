@@ -39,6 +39,9 @@ ICS_JS = """async () => { const m = await import(new URL('deck/core/ics.js', doc
 with sync_playwright() as p:
     args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
     b = p.chromium.launch(args=args)
+    if URL == "https://jpavia10.github.io/prometheus-hub/":
+        from live_access import SignedTestBrowser
+        b = SignedTestBrowser(b,URL,proof)
     ctx = b.new_context(viewport={"width": 384, "height": 832}, timezone_id="America/Los_Angeles", locale="en-US")
     pg = ctx.new_page(); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text + " @ " + ((m.location or {}).get("url") or "?")) if m.type == "error" and "ERR_" not in m.text and not third_party_limit(m) else None)

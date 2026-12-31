@@ -451,6 +451,23 @@ function drawRows(){
  if(place==='city' && window.FirstFire && window.FirstFireScene && 'replay the first fire'.includes(q)){
  add('Replay The First Fire','M4 10a8.2 8.2 0 1 1 1 6M4 4v6h6M10 8l6 4-6 4Z',motion?'Still':'',()=>{drawer.close();if(!window.FirstFire.play({city:frame,camera:()=>view,manual:true,reduced:motion}))message('Intro unavailable')});
  }
+ if(window.HubAccess?.role==='owner'){
+   const access=window.HubAccess;
+   for(const [kind,title] of [['kin','Share Kin'],['fort','Share the Fort']]){
+     if(q&&!title.toLowerCase().includes(q))continue;
+     add(title,'arrow',kind==='kin'?'All of Kin':'Local game',async()=>{
+       const url=access.share(kind);
+       if(!url)return access.lock();
+       if(navigator.share){
+         try{await navigator.share({title:kind==='kin'?'Kin':'The Fort',url});return;}
+         catch(error){if(error.name==='AbortError')return;}
+       }
+       try{await navigator.clipboard.writeText(url);drawer.close();message('Guest link copied · '+(kind==='kin'?'All of Kin':'Local Fort game'));}
+       catch{window.prompt('Copy this guest link',url);}
+     });
+   }
+   if(!q||'lock now'.includes(q))add('Lock now','adjust','This browser',access.lock);
+ }
  if(lantern&&'home · hearth'.includes(q))add('Home · Hearth',P.hearth.path,'↗',()=>{drawer.close();return go('hearth-district','hearth')});
  const utilities=[['Classic deck','home','legacy.html'],['Calendar, deadlines & focus','list','legacy.html#/time'],['Midas Ledger (protected)','adjust','https://jpavia10.github.io/midas-ledger/'],['System, backup, privacy & settings','adjust','legacy.html#/system']];
  for(const [name,g,href] of utilities)if(!q||name.toLowerCase().includes(q))add(name,g,'↗',()=>location.assign(href));
