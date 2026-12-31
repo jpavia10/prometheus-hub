@@ -1625,3 +1625,36 @@ for every item.
   implementing; current map architecture is not preserved merely from sunk
   cost. [assigned — Astra; implementation/verification/owner acceptance all
   outstanding]
+
+### Astra southern coastline & harbor addendum · 2026-12-31
+
+- Filed as
+  `docs/agents/handoffs/astra-southern-coastline-harbor-addendum-20261231.md`.
+- Joseph prior direction carried forward without strengthening it: the map
+  leaning single-player (tentative qualifier preserved) allows animations
+  trailing off the side of the map — "A boat, you know, harbor. Something's
+  coming from the mountains, coming from the forest" — with edge arrivals
+  by boat/harbor, mountains, and forest, a theatrical refugee intro, and
+  optimization from not spawning every AI base at once. The no-pop-in core
+  law binds all shipping: cargo is loaded, carried, unloaded, and stored
+  physically, and travel takes meaningful time. Inter-map trade/tribute/
+  diplomacy/raids remain tentative ("could be implemented and maybe even
+  more"). [outstanding/assigned]
+- Astra proposal, not Joseph approval of every detail: the southern edge
+  of the playable map is a navigable coastline opening into a larger sea,
+  required from the beginning of the map redesign, exact terrain/harbor
+  placement/coastline shape still creative decisions. The harbor is a
+  functional economic district: fishing docks (vessels depart, catch,
+  return), trading harbor (foreign merchant ships, physical cargo),
+  shipyard (timber-by-timber construction from local materials), dockside
+  warehouses (barrels/crates/sacks unloaded into storage), naval defenses
+  (coastal towers, patrol vessels, fortifications), maritime expeditions
+  (trade, exploration, military), and piracy/coastal raids. Ships sail in
+  from beyond the map, berth, dock, unload, reload, and depart, with
+  journeys continuing in the strategic simulation. Presentation: tides,
+  waves, wakes, animated sails, harbor lanterns, weather-dependent sea
+  conditions, convincing overhead and first-person at unified scale.
+  [assigned — Astra map/terrain with Neon systemic contracts; southern
+  placement, harbor prominence, piracy gating, and expedition scope are
+  open Joseph calls; implementation/verification/owner acceptance all
+  outstanding]
