@@ -715,8 +715,9 @@ owner-accepted.
   three houses, then continue from there. They do not build the
   lumber camp until the camp sequence finishes.
   [outstanding/assigned]
-- Species mix for the opening group / identity library remains an
-  unanswered question for Joseph: whether elves and dwarves should
-  be rare and special or common enough for a visibly mixed-peoples
-  settlement has not been decided. Do not infer the opening group's
-  composition. [open question]
+- Species mix answered by Joseph: he wants the races mixed. Rationale:
+  they are all coming together / banded together; that is part of the
+  story, tied directly to the refugee/asylum opening narrative — the
+  peoples fleeing the oppressor arrive and found the camp together.
+  Exact proportions are not specified; do not infer percentages.
+  [direction, binding; proportions open]
