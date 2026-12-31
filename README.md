@@ -6,6 +6,10 @@ Live URL: https://jpavia10.github.io/prometheus-hub/
 
 Nothing here talks to a backend account or stores secrets in the repository. Personal data stays in browser `localStorage` and `IndexedDB` until explicitly exported.
 
+## Access and sharing
+
+Use the city directory to share all of Kin or a local game of the Fort. The [seven-day password screen and guest links](docs/architecture/HUB-ACCESS.md) control normal navigation. The repository and published files remain public.
+
 ## Architecture & Running Locally
 
 GitHub Pages serves this repository directly as **static HTML, CSS, and native ES modules** — there is **no npm, bundler, or build step**.
