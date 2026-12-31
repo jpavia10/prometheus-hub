@@ -8,7 +8,8 @@ import { TYPES, footFor } from "../../pillars/mythos/fort/js/pieces.js";
 import { SIZED } from "../../pillars/mythos/fort/js/plan.js";
 import { insideOf, HEAD } from "../../pillars/mythos/fort/js/inside.js";
 import { OBJ_FRAG, LIGHT } from "../../pillars/mythos/fort/js/glsl.js";
-import { indoors, survey, hear, Floor, Cover, strips, rest, along, spot, sideOf, inShader, OUT, Ground, CELL, turned, Shell, pierce, Visit, OPENS, making, pack, unpack, Far } from "../../pillars/mythos/fort/js/indoors.js";
+import { MAN_VERT, MAN_FRAG } from "../../pillars/mythos/fort/js/army-gl.js";
+import { indoors, survey, hear, Floor, Cover, strips, rest, along, spot, sideOf, inShader, OUT, Ground, CELL, turned, Shell, pierce, Visit, OPENS, making, pack, unpack, Far, Folk, folkShader, present, placed, figure, CRAFT, CRAFTS } from "../../pillars/mythos/fort/js/indoors.js";
 
 const keyOf = (t, l) => (SIZED.has(t) ? `home_${SIZED.get(t)}_0_0.0_${t}:${l}` : (footFor(t, 0) ? "big_" : "") + t + ":" + l);
 /* every floor of every building at three levels; what inside.js itself can't draw is that file's own matter (mythos-fort-look-inside) */
@@ -17,7 +18,7 @@ for (const t of Object.keys(TYPES)) {
   if (TYPES[t].surface || TYPES[t].link || TYPES[t].flora) continue;
   for (const l of [1, 3, 5]) {
     const key = keyOf(t, l), I = insideOf(key, t, model, 3); if (!I) continue; const S = survey(key, model);
-    for (let f = 0; f < I.floors; f++) { let q; try { q = new Floor(I, S, f); } catch { mute++; continue; } if (q.rooms.length) ALL.push({ t, l, f, key, I, S, q }); }
+    I.type = t; for (let f = 0; f < I.floors; f++) { let q; try { q = new Floor(I, S, f); } catch { mute++; continue; } if (q.rooms.length) ALL.push({ t, l, f, key, I, S, q }); }
   }
 }
 
@@ -207,6 +208,62 @@ test("he goes up to the top of the house, step by step, and down and out again",
   }
 });
 
+/* thirty people of a town: every fifth is a child, the first few work in the house or live there */
+const townOf = (b, { live = 0, work = 0, hour = 11 } = {}) => { const L = Array.from({ length: 30 }, (_, i) => ({ id: i + 1, s: i & 1, n: i, f: i % 7, h: i < live ? b.id : null, w: i < work ? b.id : i % 3 ? "elsewhere" : null, m: i === 29 ? 7 : 0, age: i % 5 === 4 ? 8 : 20 + i })), V = { L, age: (p) => p.age, home: (id) => L.filter((p) => p.h === id), staff: (id) => L.filter((p) => p.w === id), look: (p) => ({ who: p.age < 14 ? "girl1" : p.s ? "woman1" : "man1", k: p.age < 14 ? .75 : 1, coat: p.id }) }; return { people: V, hour }; };
+test("who is in a house goes by the hour, and nobody is in two places", () => {
+  const b = { id: "x", type: "cottage" }, ids = (r) => r.L.map((p) => p.id), at = (hour, o, out) => present(townOf({ ...b, ...o }, { live: 5, work: 0, hour, ...o }), { ...b, ...o }, out);
+  assert.deepEqual(ids(at(23)), [1, 2, 3, 4, 5], "at night the whole family"); assert.ok(at(23).sleep); assert.ok(!ids(at(10)).includes(2), "by day who works is at work"); assert.ok(!ids(at(23, {}, new Set([3]))).includes(3), "who is seen in the street isn't in here");
+  assert.deepEqual(ids(at(11, { type: "bakery", live: 0, work: 2 })), [1, 2]); assert.equal(at(23, { type: "bakery", live: 0, work: 0 }).L.length, 0); for (const h of [1, 7, 12.5, 15, 20]) assert.ok(!at(h, { type: "tavern", live: 0, work: 2 }).L.some((p) => p.m > 0), "no soldier in arms sits in the tavern"); assert.ok(ids(at(12.5, { type: "keep", live: 0, work: 3 })).length > 6, "his household eats in his hall"); assert.equal(present({}, b), null);
+});
+test("the street's shader for people fits under a roof", () => {
+  const { vert, frag, found, all } = folkShader(MAN_VERT, LIGHT + MAN_FRAG); assert.equal(found, all, "a place in army-gl.js or glsl.js that indoors.js changes for its own copy has been reworded"); for (const a of [40, 41, 42, 43, 44, 45, 46]) assert.ok(vert.includes("a==" + a), String(a)); assert.ok(frag.includes("return litIn(")); const body = frag.slice(frag.lastIndexOf("void main(){")); assert.ok(!/uSky|uSunCol/.test(body), "no sky shines on them in here");
+});
+test("everybody has a place of his own, on the floor or on what he sits on, and nobody shuts the way", () => {
+  let sit = 0, lie = 0, stand = 0, straw = 0; for (const [t, l, o] of [["cottage", 3, { live: 6 }], ["house", 4, { live: 7 }], ["manor", 3, { live: 9 }], ["tavern", 3, { work: 3 }], ["inn", 3, { work: 3 }], ["school", 3, { work: 1 }], ["chapel", 3, { work: 1 }], ["library", 3, { work: 2 }], ["cooper", 3, { work: 3 }], ["bakery", 3, { work: 2 }], ["goldsmith", 3, { work: 4 }], ["keep", 3, { work: 5 }]]) for (const hour of [11, 19, 23.5]) {
+    const key = keyOf(t, l), ft = footFor(t, 0), foot = ft ? [ft[2], ft[3]] : [1, 1], S = scene(), b = { id: key, type: t, level: l, x: 2500, y: 2500 }; S.sites = { R: townOf(b, { ...o, hour }) }; const v = new Visit({ S, Batch: Pile, toGeometry: () => ({ dispose() {} }), model, pieces: () => [[key, 2500, 1, 2500, 0, 1]], foot: () => foot }), Z = 2500 + Math.max(...foot) / 2 + .8;
+    for (let k = 0; k < 60 && !v.W.on; k++) v.frame(.05, 2500, Z, [2500, Z], 0, [b]); assert.ok(v.W.on, key); const { Q, G } = v.e.fl[0], L = v.folk.L, say = `${key} at ${hour}`; assert.ok(L.length <= 30); const from = G.outs.map((e) => e.q), bar = new Set(L.flatMap((e) => [...(e.bar || [])]));
+    assert.equal(new Set(L.map((e) => e.p.id)).size, L.length, `${say}: somebody is there twice`); for (const e of L) { assert.ok(Q.rooms.some((r) => e.x > r.x0 && e.x < r.x1 && e.z > r.z0 && e.z < r.z1), `${say}: ${e.what} outside the rooms`); for (const q of L) if (q !== e) assert.ok(Math.hypot(q.x - e.x, q.z - e.z) > .06, `${say}: two in one place`); if (e.sits) { sit++; assert.ok(e.y >= Q.y - .012 && e.y < Q.y + .05); } else if (e.lies) { lie++; if (e.straw) straw++; assert.equal(hour, 23.5); } else { stand++; const q = G.at(e.x, e.z); assert.ok(q >= 0 && G.kind[q] === 2 && !Q.cover.at(e.x, e.z), `${say}: ${e.what} stands in something`); } }
+    const free = v.folk.count(G, from, null), left = v.folk.count(G, from, bar); assert.ok(left >= (free - bar.size) * .9, `${say}: of ${free} squares he reaches ${left}`); v.leave(); assert.equal(v.folk.L.length, 0); assert.equal(S.main.L.size + S.shade.L.size, 0, `${say}: something is left in the scene`);
+  }
+  assert.ok(sit > 60 && lie > 5 && straw > 2 && stand > 15, [sit, lie, straw, stand].join());
+});
+test("whoever brings the cups round goes from table to table and back, over open floor", () => {
+  for (const [t, l, o, hour] of [["tavern", 3, { work: 3 }, 19], ["inn", 3, { work: 3 }, 19], ["keep", 3, { work: 5 }, 19], ["gaming", 3, { work: 3 }, 20], ["house", 4, { live: 25 }, 15], ["cottage", 3, { live: 25 }, 15]]) {
+    const key = keyOf(t, l), ft = footFor(t, 0), foot = ft ? [ft[2], ft[3]] : [1, 1], S = scene(), b = { id: key, type: t, level: l, x: 2500, y: 2500 }; S.sites = { R: townOf(b, { ...o, hour }) }; const v = new Visit({ S, Batch: Pile, toGeometry: () => ({ dispose() {} }), model, pieces: () => [[key, 2500, 1, 2500, 0, 1]], foot: () => foot }), Z = 2500 + Math.max(...foot) / 2 + .8;
+    for (let k = 0; k < 60 && !v.W.on; k++) v.frame(.05, 2500, Z, [2500, Z], 0, [b]); const { G } = v.e.fl[0], L = v.folk.L, W = L.filter((e) => e.stops); assert.equal(W.length, 1, `${key}: one of them is on his feet`); const [e] = W, seen = new Set(); let far = 0, trips = 0, was = false, x = e.x, z = e.z;
+    for (let k = 0; k < 3000; k++) { const on = v.folk.walk(e, .05, 9); assert.ok(Math.hypot(e.x - x, e.z - z) < .02, `${key}: he jumps`); far += Math.hypot(e.x - x, e.z - z); x = e.x; z = e.z; if (on) { const q = G.at(x, z); assert.ok(q >= 0 && G.seen[q], `${key}: he walks through something at ${[x, z].map((n) => n.toFixed(2))}`); assert.ok(!L.some((o) => o !== e && o.bar && o.bar.has(q)), `${key}: through somebody`); } if (was && !on) { trips++; seen.add(x.toFixed(1) + z.toFixed(1)); } was = on; }
+    assert.ok(trips > 5 && far > 1 && seen.size > 1, `${key}: ${trips} times, ${far.toFixed(1)} tiles, ${seen.size} places`); assert.equal(v.folk.walk(e, .05, .1), false, "he doesn't walk into Lord Joseph"); v.leave();
+  }
+});
+test("a figure is a townsman the game has already, and one it hasn't is nobody", async () => { const o = await figure("man1"); assert.ok(o.p.length > 900 && o.i.length > 900 && o.n.length === o.c.length); assert.equal(await figure("nobody"), null); });
+
+test("every workshop has the tools of its trade, with room to walk round them and somebody to work at them", async () => {
+  for (const [t, L] of Object.entries(CRAFTS)) for (const n of L.flat()) assert.ok(CRAFT[n], `${t}: ${n}`); const tools = new Set(Object.values(CRAFT).flatMap((c) => (c.at || []).map((a) => a[4])).filter(Boolean)); for (const g of tools) assert.ok(await figure(g), `nobody can hold ${g}`);
+  const some = new Set(), none = []; let work = 0, all = 0; for (const { t, f, key, q } of ALL) { if (!CRAFTS[t]) { assert.ok(!q.kit, key); continue; } if (f) { assert.ok(!q.kit, `${key} floor ${f}`); continue; } if (!CRAFTS[t].length) continue; all++; if (!q.kit.length) { none.push(key); continue; } assert.ok(q.gone <= 3, key);
+    for (const e of q.kit) { const c = CRAFT[e.name], [w, d] = c.size, co = Math.cos(e.a), si = Math.sin(e.a), r = q.rooms.find((r) => e.x > r.x0 && e.x < r.x1 && e.z > r.z0 && e.z < r.z1), say = `${key}: ${e.name}`; some.add(e.name); assert.ok(r, `${say} is in no room`);
+      for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const x = e.x + u * w / 2 * co + v * d / 2 * si, z = e.z - u * w / 2 * si + v * d / 2 * co; assert.ok(x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1, `${say} sticks into the wall`); } for (const o of q.doors) assert.ok(Math.hypot(o.x - e.x, o.z - e.z) > .17, `${say} is in the door`);
+    }
+    for (const u of q.uses) if (u[6] !== undefined) { work++; assert.ok(!q.cover.at(u[0], u[1]) || u[3] === 10, `${key}: ${u[6] || "somebody"} at work stands in something`); }
+  }
+  assert.ok(some.size > 40, `${some.size} of ${Object.keys(CRAFT).length} are to be seen somewhere`); assert.ok(work > 45, String(work)); assert.ok(none.length < all * .15, none.join());
+});
+test("the animals of the house lie where nobody walks, and nobody is shut in by them", async () => {
+  const seen = {}; for (const [t, l, o, tail] of [["kennels", 3, { work: 1 }, ""], ["keep", 3, { work: 5 }, ""], ["tavern", 3, { work: 3 }, ""], ["inn", 3, { work: 3 }, ""], ["windmill", 3, { work: 2 }, "b"], ["library", 3, { work: 2 }, "c"], ...["a", "b", "c", "d", "e", "f", "g", "h"].flatMap((q) => [["cottage", 3, { live: 4 }, q], ["manor", 3, { live: 5 }, q]])]) {
+    const key = keyOf(t, l), ft = footFor(t, 0), foot = ft ? [ft[2], ft[3]] : [1, 1], S = scene(), b = { id: key + tail, type: t, level: l, x: 2500, y: 2500 }; S.sites = { R: townOf(b, { ...o, hour: 11 }) }; const v = new Visit({ S, Batch: Pile, toGeometry: () => ({ dispose() {} }), model, pieces: () => [[key, 2500, 1, 2500, 0, 1]], foot: () => foot }), Z = 2500 + Math.max(...foot) / 2 + .8;
+    for (let k = 0; k < 60 && !v.W.on; k++) v.frame(.05, 2500, Z, [2500, Z], 0, [b]); const { Q, G } = v.e.fl[0], A = v.folk.tame, L = v.folk.L, say = key + tail; assert.ok(A, say); for (const e of A) { (seen[t] ||= new Set()).add(e.kind); assert.ok(Q.rooms.some((r) => e.x > r.x0 && e.x < r.x1 && e.z > r.z0 && e.z < r.z1), say); for (const q of L) assert.ok(!e.bar || q.lies || Math.hypot(q.x - e.x, q.z - e.z) > .10, `${say}: ${q.what} stands on the ${e.kind}`); if (e.bar) for (const q of e.bar) assert.ok(v.folk.bars(0, q)); }
+    const from = G.outs.map((e) => e.q), bar = new Set([...A, ...L].flatMap((e) => [...(e.bar || [])])), free = v.folk.count(G, from, null), left = v.folk.count(G, from, bar); assert.ok(left >= (free - bar.size) * .88, `${say}: of ${free} squares he reaches ${left}`); v.leave(); assert.equal(v.folk.tame, null);
+  }
+  assert.equal(seen.kennels.size, 3); assert.ok(seen.keep && seen.keep.has("gazehound")); assert.ok(seen.tavern || seen.inn); assert.ok((seen.cottage?.size || 0) + (seen.manor?.size || 0) > 1, "a cat in one house, a dog in another"); for (const k of ["cat", "brachet", "talbot", "gazehound"]) assert.ok((await figure(k)).p.length > 600, k);
+});
+test("a flame of the street's doesn't hang in the air of a room, and burns again when he is gone", () => {
+  let there = 0; for (const [t, l] of [["goldsmith", 3], ["forge", 3], ["keep", 3]]) {
+    const key = keyOf(t, l), ft = footFor(t, 0), foot = ft ? [ft[2], ft[3]] : [1, 1], S = scene(), b = { id: key, type: t, level: l, x: 2500, y: 2500 }, Z = 2500 + Math.max(...foot) / 2 + .8; class Flame { constructor() { this.list = { A: new Float32Array(64), B: new Float32Array(64), n: 0 }; this.drawn = 0; } commit() { this.drawn = this.list.n; } }
+    const F = new Flame(); S.B = { flame: F }; const v = new Visit({ S, Batch: Pile, toGeometry: () => ({ dispose() {} }), model, pieces: () => [[key, 2500, 1, 2500, .4, 1]], foot: () => foot }); for (let k = 0; k < 60 && !v.W.on; k++) v.frame(.05, 2500, Z, [2500, Z], 0, [b]); assert.ok(v.W.on, key);
+    const { Q } = v.e.fl[0], r = Q.rooms[0], [X, Y] = v.W.world((r.x0 + r.x1) / 2, (r.z0 + r.z1) / 2), P = [[2600, 1.2, 2500, 7], [X, 1 + Q.y + .15, Y, 8], [X, 1 + Q.y + 3, Y, 9], [2500, 1.2, 2520, 10]], fill = () => { P.forEach((q, i) => { F.list.A.set(q, i * 4); F.list.B.set([i, 0, 0, 0], i * 4); }); F.list.n = P.length; };
+    fill(); F.commit(); assert.equal(F.drawn, 3, `${key}: only the one in the room is left out`); assert.deepEqual([0, 1, 2].map((i) => F.list.A[i * 4 + 3]), [7, 9, 10]); assert.deepEqual([0, 1, 2].map((i) => F.list.B[i * 4]), [0, 2, 3]); F.commit(); assert.equal(F.drawn, 3); there++; v.leave(); fill(); F.commit(); assert.equal(F.drawn, 4, `${key}: all of them again`);
+  }
+  assert.equal(there, 3);
+});
 test("small sums", () => {
   assert.deepEqual(rest({ x0: 0, x1: 1, z0: 0, z1: 1 }, []), [[0, 1, 0, 1]]); assert.equal(rest({ x0: 0, x1: 1, z0: 0, z1: 1 }, [{ x0: -1, x1: 2, z0: -1, z1: 2 }]).length, 0);
   const left = rest({ x0: 0, x1: 2, z0: 0, z1: 1 }, [{ x0: 1, x1: 3, z0: 0, z1: 1 }]); assert.deepEqual(left, [[0, 1, 0, 1]]);

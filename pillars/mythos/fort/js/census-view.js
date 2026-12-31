@@ -274,7 +274,7 @@ export function computeTownCensus(R) {
 
 /* Render the phone-first Town Census sheet. */
 export function renderTownCensusSheet(el, data, opts = {}) {
-  const { onGoTo, onOpenFolk, onRefresh } = opts;
+  const { onGoTo, onOpenFolk, onOpenHealth, onOpenMorale, onRefresh } = opts;
   const s = data.summary;
   const b = s.beds;
   const nodes = [];
@@ -390,6 +390,8 @@ export function renderTownCensusSheet(el, data, opts = {}) {
 
   /* Footer actions */
   const foot = el("div", { class: "acts tc-acts" });
+  if (onOpenHealth) foot.append(el("button", { type: "button", class: "act", onclick: onOpenHealth }, "Health & healers"));
+  if (onOpenMorale) foot.append(el("button", { type: "button", class: "act", onclick: onOpenMorale }, "Faith & morale"));
   if (onOpenFolk) foot.append(el("button", { type: "button", class: "act", onclick: onOpenFolk }, "All villagers"));
   if (onRefresh) foot.append(el("button", { type: "button", class: "act go", onclick: onRefresh }, "Refresh"));
   if (foot.childNodes.length) nodes.push(foot);
