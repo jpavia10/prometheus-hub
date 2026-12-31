@@ -459,18 +459,15 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
   must adapt forecast to always use Astra draw after PR #380, rebase, merge,
   then Duet resumes Beacon. Duet leaves `walk()`/`hurt()`/save untouched.
 - PR #343 walking performance → PR #351 controls (stacked; #351 includes
-  #343) → PR #358 furniture: **all three still open, pending Sebastian audit
-  at fort186 refresh (2026-12-31 ~11:55 PST); none merged.** Duet relayed via
-  Joseph screenshot (J-PASTE:Duet, not Joseph adoption): "merge 351, then 358;
-  351 already includes 343, and all of it fits today's Fort"; first-person
-  freeze fix claimed 1.3s→0.3s per picture on a computer with no graphics
-  chip, explicitly not timed on Joseph's Galaxy; real test is Joseph walking
-  as Lord Joseph on his phone after merge. #351 head `f4c89d9` and #343 head
-  `dc8be55` sit on main `e57d26c` (pre-fort185/186), #358 head `f842c445` on
-  `ced38d8`; audit must rebase/reconcile onto fort186 main, diagnose
-  browser-proofs, and verify click-paths before any merge. #358 furniture
-  layer waits on / uses **Claude's floor plan** (cottage first; J-DIRECT lane
-  correction 2026-12-31) and changes nothing live until then.
+  #343) → PR #358 furniture: **all merged 2026-12-31** — #351 live as
+  fort187, #358 as fort188. Duet relayed via Joseph screenshot
+  (J-PASTE:Duet, not Joseph adoption): "merge 351, then 358; 351 already
+  includes 343, and all of it fits today's Fort"; first-person freeze fix
+  claimed 1.3s→0.3s per picture on a computer with no graphics chip,
+  explicitly not timed on Joseph's Galaxy; real test is Joseph walking as
+  Lord Joseph on his phone. #358 furniture layer waits on / uses **Claude's
+  floor plan** (cottage first; J-DIRECT lane correction 2026-12-31, PR #398)
+  and is dormant live unless `?furniture=1`.
   Modelled frame gains (tavern 66→29ms, inn 70→32, warehouse 62→23) are not
   S24 Ultra measurements.
 
@@ -482,7 +479,7 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
 
 ## 4. Current merged / pending state (verify live before relying)
 
-Merged on main at fort186 refresh (2026-12-31 ~11:55 PST, main `d6f2318`, live DEPLOY_STAMP ends fort186):
+Merged on main at fort190 refresh (2026-12-31 ~14:55 PST, main `a4f18390` PR #401; Pages deployment of fort189/190 lagging behind fort188 at refresh — verify live stamp before claiming on Joseph's phone):
 - Hub entrance/password PR #333 live (privacy curtain, not server security;
   mobile/Joseph confirmation owed).
 - Neon PR #1–#12 as GitHub PR #359, #361–#368, #371, #373–#375; PR #377
@@ -500,27 +497,35 @@ Merged on main at fort186 refresh (2026-12-31 ~11:55 PST, main `d6f2318`, live D
   attribution PR #390; governing-document adoption PR #391; Economy sheet
   counts + payday toast contract PR #392 (fort185); day/night eclipse toggle
   filing PR #393; Neon PR15 phantom economy/automatic payday/physical envoy/
-  persistence PR #394 (fort186, live stamp verified).
+  persistence PR #394 (fort186, live stamp verified); brief refresh PR #395;
+  lane correction (Claude houses cottage first / Astra map+scale+inn / Duet
+  furniture on Claude floor plan) PR #398; Duet #351 walking/controls/freeze
+  fix live fort187; Duet #358 furniture layer fort188 (dormant, `?furniture=1`);
+  Neon PR16 playtest defects (fort189) + PR17 UI wiring truth/negative probes
+  (fort190) merged PR #401 — boot/minimap, enclosure/gap/gate-replaces-wall,
+  raid outcome, roofs/patrols, toasts, Walk-as-Lord guard, first-build splash,
+  stale-Realm removal, NPC pagination, sandbox isolation. Prior verification
+  PR16 7/7, PR17 21/21 + audit 8/8; SwiftShader only, Galaxy owed.
 - Portraits: **40 actual portraits hash-verified** (npc_0001–0008 × 5 stages,
   512×512 WebP + 9 contact sheets, all SHA-256 match); 2,460 remain. Held
   under portraits-last.
 
-Open / pending at fort186 refresh:
+Open / pending at fort190 refresh:
 - **Governing document approval pending:** this brief carries the adopted
   distinctions (owner-approved / creative / delegated / provisional /
   superseded / acceptance), but Joseph has not yet approved the document
   itself. Per J-ADOPTED:ChatGPT, hold major architectural changes until he
   does; retain/improve/rebuild/remove reconciliation follows approval.
 - PR #378 Beacon raid approach (adapt to PR #380, rebase, CI, merge).
-- PR #343 → #351 Duet walking/controls/freeze fix; PR #358 furniture — open,
-  pending Sebastian audit/rebase onto fort186 (§3 Duet); PR #310 Beacon
-  frozen; PR #279 Gemini Cycles 35–44 (checks failing; later cycles merged
-  separately — do not confuse); PR #137 Astra thresholds draft awaiting
-  Joseph phone acceptance.
+- PR #310 Beacon frozen; PR #279 Gemini Cycles 35–44 (checks failing; later
+  cycles merged separately — do not confuse); PR #137 Astra thresholds draft
+  awaiting Joseph phone acceptance. Neon PR18 (Priority 5 visual redo/forest)
+  is next in Neon sequence; portraits remain last.
 - Economy `undefined`/payday defect is **fixed and merged**: counts/toast
   PR #392 (fort185), then phantom economy/automatic payday PR #394 (fort186).
   Dropdown click proof was headless; Joseph handset proof still owed.
-- Deployment: live stamp fort186 verified 2026-12-31; still verify live
+- Deployment: live stamp fort188 verified 2026-12-31 ~14:53 PST, fort189/190
+  merged PR #401 with Pages lagging; verify live
   stamp/files byte-match main before claiming anything is on Joseph's phone,
   and Joseph must close/reopen the installed app once for the service worker.
   Every hub build bumps service-worker cache, DEPLOY_STAMP, SHARED_LOG;
