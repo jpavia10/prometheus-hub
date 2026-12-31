@@ -2,9 +2,10 @@
    nothing in the game reads this file yet. docs/agents/handoffs/claude-scale-facts-20261230.md has what the buildings measure today */
 export const PERSON = .258; /* a man, from his soles to the top of his head, as the game draws him */
 export const METER = PERSON / 1.75; /* so a tile is 6.8 m */
-export const DOOR = { home: { h: .36, w: .17 }, work: { h: .38, w: .19 }, civic: { h: .46, w: .26 } }; /* the opening, clear of its frame */
-export const STOREY = { home: .47, work: .52, civic: .65 }; /* from floor to floor */
-export const HEADROOM = { home: .42, work: .46, civic: .58, stair: .33 }; /* the least that is clear over a floor, and over any step of a stair */
+export const DOOR = { home: { h: .40, w: .20 }, work: { h: .38, w: .19 }, civic: { h: .46, w: .26 } }; /* the opening, clear of its frame */
+export const STOREY = { home: .56, work: .52, civic: .65 }; /* from floor to floor */
+export const HEADROOM = { home: .50, work: .46, civic: .58, stair: .33 }; /* the least that is clear over a floor, and over any step of a stair */
 export const STAIR = { w: .15, rise: .030, run: .040, landing: .16 }; /* a step, and the free floor before the first and after the last */
 export const WAY = .12; /* the least free width between things a person walks through */
 export const EYE = .240;
+export const WINDOW = { home: { y: .165, h: .215, w: .125, up: .150, uph: .220 } }; /* its sill, its height, its width; and upstairs */
