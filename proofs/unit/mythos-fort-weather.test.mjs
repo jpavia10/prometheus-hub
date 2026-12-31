@@ -8,3 +8,14 @@ test("clouds take the sun and light the lamps; a flash is brighter than the nigh
 const at = "2026-01-01T00:00:00Z", b = (type, x, y, foot, level = 3) => ({ id: type + x, type, x, y, rotation: 0, level, placed_at: at, ...(foot ? { foot } : {}) }), TOWN = [b("keep", 2503, 2503, [3, 3, 7, 7, 0]), b("windmill", 2520, 2500, [0, 0, 3, 3, 0, "cc1/cc1/ggg"]), b("tavern", 2490, 2500, [0, 0, 2, 2, 0]), b("chapel", 2500, 2520, [0, 0, 3, 2, 0]), b("house", 2512, 2512), b("house", 2530, 2530), b("wall", 2480, 2480), b("road", 2481, 2480)];
 test("the film looks at the grandest places, no two alike, and ends on the whole town", () => { const S = sights(TOWN); assert.equal(S[0].type, "keep"); assert.equal(new Set(S.map((s) => s.type)).size, S.length); assert.ok(S.every((s) => TYPES[s.type])); const F = script({ name: "Joseph's Fort", heart: [2505, 2505], town: TOWN }, [], 384, 832); assert.ok(F.reduce((a, s) => a + s.t, 0) > 70); assert.equal(F[0].title, "Joseph's Fort"); assert.ok(F[F.length - 1].end); assert.ok(F.some((s) => s.wx === "storm")); assert.equal(F[F.length - 1].wx, "dry"); for (const s of F) for (const q of [s.a, s.b]) assert.ok([q.x, q.y, q.z, q.yaw].every(Number.isFinite) && q.z >= 7 && q.z <= 95); });
 test("with nothing built yet it still has something to show: the towns of the league, by name", () => { const o = { name: "Claude", heart: [3900, 1080], town: TOWN.map((q) => ({ ...q, x: q.x + 1400, y: q.y - 1420 })) }, F = script({ name: "Joseph's Fort", heart: [2500, 2500], town: [] }, [o], 960, 540); assert.ok(F.some((s) => s.line === "Claude")); for (const s of F) assert.ok([s.a.x, s.a.y].every(Number.isFinite)); assert.ok(script({ name: "x", heart: [1, 1], town: [] }, []).length > 5); });
+
+test("storm light keeps material colour and value separation (Joseph: washed out in rain and fog)", () => {
+  const s = new Storm(); run(s, 60, "storm"); s.flash = 0;
+  const clear = skyAt(17), d = s.light(clear);
+  const spread = (a) => Math.max(...a) - Math.min(...a);
+  assert.ok(spread(d.sunCol) > spread(clear.sunCol) * .18, "sun keeps warm/cool separation instead of going grey");
+  assert.ok(d.sunCol[0] > clear.sunCol[0] * .30, "directional light still models roofs and supplies");
+  assert.ok(d.mist <= .42 && d.mist < clear.mist + .12, "rain adds only a bounded veil of mist");
+  assert.ok(Math.max(...d.mistCol) < Math.max(...clear.mistCol) * .78, "mist colour is darker, not pale beige");
+  assert.ok(d.expo >= clear.expo, "storm exposure does not flatten the scene further");
+});

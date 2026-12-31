@@ -841,3 +841,529 @@ owner-accepted.
   by player progress, more forgiving at the beginning. Exact
   severity curves/mechanics/numbers not approved.
   [outstanding/assigned]
+
+**Defense rating plus total development-progress rating (Joseph, direct)**
+- Keep the defense rating.
+- Add another rating: the total development progress of the city,
+  a combination of wealth, population, the number of buildings,
+  and the number of building upgrades.
+- When a building is upgraded, the score goes up.
+- The score fluctuates with the current state of the city; it is
+  not monotonic lifetime progress. Joseph's examples: if a city
+  deletes all its buildings, the score should go down; if all its
+  people die, the score should go down.
+- Name, formula, weights, visibility, and uses were not specified
+  by Joseph; do not invent them.
+  [outstanding/assigned]
+
+**Research institution and armory (Joseph, direct)**
+- A research element is needed: some sort of university, school
+  institution, or academic institution. Scope not yet specified.
+- An armory is needed, with two functions:
+  1. Storing equipment.
+  2. Building weapons and such; upgrading like Age of Empires —
+     something that allows upgrading unit strength and armor.
+     Joseph: "And you know how that whole system works."
+  [outstanding/assigned]
+
+**Research at every building; research costs must make sense (Joseph, direct)**
+- Joseph decided: "I just decided I want all buildings to be able
+  to have something to research. But the research requires..."
+  (thought unfinished at that point). Record: all buildings should
+  have something to research. This supersedes/narrows the earlier
+  thought that research might all live at the academic institution;
+  the university/school/academic institution is still requested.
+- Joseph's cost concern: "I don't want to just say it just blindly
+  requires resources because then what are the resources for? But.
+  Let's say..." (unfinished). Record: research requirements must
+  have an intelligible purpose/use for the resources, not be a
+  blind resource sink.
+- Joseph completed the requirement: research needs to require
+  something, maybe gold and a combination of logical resources,
+  because you need to pay people to do the work; there should be
+  some sort of economy in the game. Record: gold as
+  wages/payment plus logical material resources, purpose explicit,
+  economy needed. Preserve "maybe"; exact costs not approved.
+  [outstanding/assigned]
+
+**Deep economy and visible batched payday (Joseph-approved, direct)**
+- Joseph said "Lock it in," approving Sebastian's recommendation.
+- Deep economy: wages, taxes, rents, market prices, and household
+  money circulating through the town.
+- Visible batched payday once per pay cycle, not animation spam:
+  workers and/or a paymaster physically move between treasury,
+  workplace, and homes. Wages leave the treasury, household money
+  rises, and that money is spent on food, rent, tools, and market
+  goods, with taxes flowing back.
+- If the treasury cannot pay, arrears are visible: morale drops,
+  research slows, specialists may leave, and unrest grows.
+- Research materials are delivered physically and consumed in
+  prototypes, tests, books, instruments, or failed attempts, so the
+  purpose of every resource cost is intelligible to the player.
+- Correction: PR #344 recorded the ratings, research, and armory
+  direction; it did not contain this deep-economy choice. This
+  entry is the Joseph-approved record of that decision.
+  [outstanding/assigned]
+
+**Visible development tier and progression unlocks (Joseph-approved, direct)**
+- Joseph approved the visible development tier/ledger: "Oh yeah."
+- Development rating is visible as a diegetic tier in the world,
+  with the exact score, breakdown, and recent changes available in
+  the town hall / city ledger. Defense rating remains hidden.
+- Joseph's progression direction, detail preserved:
+  - Only so many things at first; they show up over time.
+  - Once the player reaches certain goals, new things unlock.
+  - Rewards.
+  - Mysterious people bringing gifts and stuff.
+  - Certain traders do not come until certain points.
+  - Certain events do not happen until certain times.
+  - The king will not bully the player until a certain point:
+    "Oh, we're starting to notice you out there type shit."
+- Record: progression unlocks, events, traders, rewards, mysterious
+  gift-bringers, and king/oppressor attention are gated by goals /
+  development points. Thresholds were not specified; do not invent
+  them.
+  [outstanding/assigned]
+
+**King attention escalation and long-arc narrative (Joseph, direct)**
+- Asked whether king attention should escalate in stages as
+  development rises, Joseph said: "Yeah, like maybe the
+  eventually." Record staged escalation as maybe/eventual, not a
+  hard-locked exact sequence.
+- Sebastian's proposed sequence — rumors, tax demands, inspectors,
+  tribute, threats, then force — is a proposal pending refinement,
+  not Joseph's approved exact order.
+- Narrative long arc, Joseph: "The narrative is that we're trying
+  to be more powerful than them." Record: the refugee settlement
+  grows toward becoming more powerful than the oppressor / king /
+  regime.
+- Joseph added: "And that's why we're gaining influence. Or trying
+  to gather influence over the other lands like aka the other
+  AIs." Record influence over the other lands / AI towns as a
+  purpose and mechanism in becoming more powerful than the
+  oppressor. Exact influence mechanics were not specified; do not
+  invent them.
+  [outstanding/assigned]
+
+**Influence over other lands / AIs — tentative combination (Joseph, direct; Sebastian recommendation pending)**
+- Asked whether influence should mainly mean alliances, trade
+  dominance, prestige, tribute/vassalage, or different responses
+  from each AI land, Joseph said: "Probably a combination."
+  Record this as tentative; exact influence mechanics remain
+  pending and are not yet Joseph-locked.
+- Sebastian recommendation to present (not yet Joseph-locked):
+  - Different for each AI land/personality.
+  - Influence grows through trade dependence, prestige,
+    aid/protection, marriage/diplomacy, research/culture, and
+    military fear.
+  - Relationship stages: contact, trade, friendly, alliance,
+    protectorate, and optional tribute/vassal.
+  - Coercion is possible, but carries resentment, rebellion, and
+    king-attention consequences.
+- Joseph clarified the neighboring lands: "Can we make it so that
+  the AI isn't just one of my AIs and it's like we're building it
+  to where it's like just AI? Computer you know?" Record:
+  neighboring lands should be generic computer-AI rulers/opponents
+  built into the game, not dependent on Joseph's personal fleet
+  AIs. The existing AI layer/code can pivot to this. Fleet
+  names/personalities are optional flavor only if Joseph later
+  chooses them, not a core requirement.
+- Joseph added that fleet AI names can stay as Easter eggs,
+  temporary, because more AI lands can always be added later:
+  "these ones will be the first alter egos for the rulers for
+  each of these lands." Record: the first computer-ruler alter
+  egos may be based on Joseph's fleet AIs as Easter eggs; the
+  roster and lands are expandable later; the core simulation
+  remains generic computer AI.
+- Joseph added that, since the fleet AIs are all contributing,
+  they can all have a place in it. Sebastian as "integrator" is
+  boring considering the transparent alien; there is a way to do
+  it, but personalities are not important right now. Record:
+  fleet alter egos all may have a place; do not reduce Sebastian
+  to a boring integrator label; ruler personalities are deferred,
+  not a current priority.
+  [outstanding/assigned]
+
+**No resource pop-in — everything has a visual origin (Joseph, direct core law)**
+- Joseph: "Everything has to have a visual. Especially when it
+  comes down to resources. Resources cannot and will never pop
+  out of thin air. They either came from extraction production or
+  some sort of off off map to map animation whether that's a
+  caravan or an alien spaceship. I don't care. Whatever it is is
+  it happened, right? That's how it came."
+- Record as core law: no resource spawn/pop-in. Every resource
+  origin must be visible: extraction, production, or an
+  off-map-to-map arrival animation such as a caravan or alien
+  spaceship. The player must be able to see that it happened and
+  how it came.
+  [outstanding/assigned]
+
+**Cinematic MYTHOS FORT trailer — owner reaction (Joseph, direct)**
+- Joseph rated the cinematic MYTHOS FORT trailer **A+**: "That is a
+  fucking great video. Like that is giving me the chills." He added
+  "Holy shit," "Great job. A plus," and "Definitely chemical
+  reaction going out of my human body."
+- Record as owner reaction to the trailer only. This is **not**
+  gameplay acceptance and does not mark any Fort system implemented,
+  verified, or owner-accepted.
+  [owner reaction recorded]
+
+**No invisible income; no-pop-in extension (Joseph-locked)**
+- Asked whether the no-pop-in law also covers gold, research, and
+  population, Joseph said: "No, no income." Record: **no invisible
+  income**.
+- Joseph then agreed: "Let's lock that in." The extension below is
+  Joseph-locked, not pending:
+  - Same law for gold, research, and population.
+  - Gold moves physically: taxed, traded, tribute, gifts, and
+    payday — coin visibly changing hands or arriving by caravan.
+  - Research is people plus materials: prototypes, books,
+    instruments, and failed attempts consume real inputs; no
+    abstract research points from nowhere.
+  - Population changes are visible: births, arrivals, and
+    migration physically entering or leaving the town.
+  - UI may summarize totals only after the physical event has
+    happened; batch animations (e.g. payday) to avoid spam.
+  [outstanding/assigned]
+
+**Order of operations — sequential (Joseph direction)**
+- Joseph rejected Sebastian's parallel-lane order. His order is:
+  Neon/Gemini starts the engineering, then Claude picks it back up.
+- Reasons, in Joseph's substance:
+  - Claude is out of service until 11:10 PM, which gives about an
+    hour and a half of Gemini to have its own run.
+  - Parallel work is a strain on Joseph because he has to make
+    sure Sebastian is integrating in a proper order.
+  - Joseph prefers sometimes to have one AI working at a time,
+    then go to Sebastian, back and forth, and update it if needed.
+  - Claude then gets a fresh clean slate to work on.
+  - Tokens are not unlimited; Opus 5.6 and Astra 6.3 are limited
+    but the best.
+- Sebastian's parallel-lane critique is superseded / not adopted.
+  Do not run this sequence as parallel lanes unless Joseph
+  redirects it.
+  [outstanding/assigned]
+
+**Neon prompt instructions (Joseph direction)**
+- Neon is also working character metadata/portraits in parallel.
+- The Neon prompt is to be delivered at the very end after hangup,
+  not compacted in chat now.
+- Engineering prompt: full scope, do not limit it, aggressive;
+  worst case Joseph says continue.
+- Neon should know the full scope, read between the lines, and
+  make intuitive assumptions.
+- Ask for everything all at once; Neon picks the order; skip
+  nothing; maximum quality; no mistakes; hyper detailed; land
+  comprehensively.
+- Use incremental PRs / compartmentalization to trace errors and
+  see progress/detail.
+- Before/after screenshots uploaded with the PR to trace project
+  history later.
+  [outstanding/assigned]
+
+**Merge authority — Neon PRs only (Joseph-agreed)**
+- Neon opens incremental, compartmentalized PRs only. Sebastian
+  checks and merges each one. Neon does not merge his own work.
+- Reason: Neon is strong, but invented defaults need auditing and
+  sandbox claims need rerunning; self-merged assumptions would
+  contaminate Claude's fresh clean slate.
+  [outstanding/assigned]
+
+**Provisional constants — flagged config only (Joseph-agreed)**
+- Neon may implement provisional constants only in one clearly
+  flagged config surface, marked PROVISIONAL / PROPOSAL — NOT
+  JOSEPH-APPROVED.
+- Every invented number is listed in the PR that introduces or
+  changes it and surfaced in inspector output. No number becomes
+  approved silently by shipping, testing, or repetition.
+- Joseph approves or changes provisional constants after seeing
+  the playable slice.
+  [outstanding/assigned]
+
+**Legacy saves — redesign not held hostage (Joseph-locked)**
+- Joseph challenged blanket save preservation: "Why do you want
+  that? That seems like holding ourselves to an outdated formula.
+  If an old town is broken, it may be broken because we updated
+  it to the point where that doesn't make sense anymore."
+- Example: Claude's town is cool looking, but if building sizes
+  change, things may overlap — that is the old town belonging to
+  the old scale, not a defect the redesign must contort to avoid.
+- Joseph locked the revised rule ("Yeah, that makes sense"):
+  - Archive old towns as read-only legacy snapshots
+    (viewable/exportable, never silently deleted).
+  - Version the new save schema explicitly.
+  - Migrate only where migration remains genuinely sensible.
+  - Explicit incompatibility messaging when a save cannot come
+    forward.
+  - Never silent corruption, silent reset, or resurrection of a
+    set-aside town.
+  - The redesign is not held hostage by old towns or building
+    overlap from scale changes.
+  [outstanding/assigned]
+
+**Performance rule — every Neon PR (Joseph-accepted)**
+- Every Neon PR carries phone-viewport before/after screenshots
+  plus worst-frame measurements (worst-5% / slowest frames, not
+  headline fps), including close-zoom and Home views.
+- Sebastian does not merge a close-zoom/Home performance
+  regression unless Joseph explicitly accepts the tradeoff for
+  the visual gain.
+  [outstanding/assigned]
+
+**Opening vertical slice + progression hiding (Joseph-agreed)**
+- Joseph agreed the opening vertical slice is the proof:
+  choose clearing → wagons arrive → unload → build camp →
+  lumber camp → sawmill → three houses, every resource and
+  person visibly accounted for, before full economy/influence/
+  king systems layer on.
+- Added progression: fix it so Joseph cannot see everything.
+  Locked content stays hidden until progression reveals it.
+- Pending Joseph decision: completely hidden vs
+  silhouette/teaser. Sebastian recommends completely hidden
+  except a next-horizon hint. Not yet Joseph-locked.
+  [outstanding/assigned]
+
+**Developer sandbox (Joseph direction; isolation/tools Joseph-agreed)**
+- Joseph wants a developer sandbox easily accessible from a
+  menu: see all buildings and test everything without
+  progression gating.
+- Joseph agreed the isolation/tools: separate sandbox save,
+  unlimited resources/population, time/weather/raid/event/
+  research/influence controls, and no contamination of normal
+  progression.
+  [outstanding/assigned]
+
+**Progression gates — town size, buildings, town hall (Joseph direction)**
+- Locked content/progression is gated under town size and
+  building certain buildings / leveling them to a point,
+  especially the town hall.
+- Joseph agreed: town hall is the central age gate, with
+  concrete prerequisites; development rating is secondary
+  (prominence for traders/gifts/influence/king attention, not
+  a replacement for prerequisites).
+- Rationale (Joseph): this makes the labor-division system
+  make sense. A 12-person town should not build a high-level
+  production building like a tailor — "why are you building a
+  tailor? You don't even have fucking sheep yet" for wool or
+  cotton. Production unlocks require a logical supply chain
+  and labor base first: no tailor before sheep/wool (or
+  cotton), and likewise down every chain.
+- Joseph asked whether no sawmill before lumber camp is too
+  much; Sebastian recommends no — prerequisite from the
+  get-go, it teaches the chain. Sandbox is the exception.
+  Imported logs could satisfy it later, not in the opening.
+  (Sebastian recommendation; Joseph question recorded.)
+- First-of-a-building unlock splash (Joseph direction):
+  completing the first of a building (e.g. lumber camp)
+  triggers an advanced splash/animation using generated
+  graphics/image assets — details screen (picture, details,
+  next upgrade cost) fades/transitions to an unlock screen
+  ("now you can build the sawmill"), player acknowledges,
+  then goes to build it. Advanced UI/design display, not a
+  plain toast. Theme: Joseph suggested maybe appropriately
+  1300s paper, but does not want to bias the design —
+  Sebastian/the AIs may do better; treat paper as a
+  suggestion, not a lock.
+- Splash does not pause the game (Joseph): world continues
+  in slow/normal motion behind it — e.g. the worker starts
+  lumber work while the splash plays. Correct period font.
+- Idle villagers (Joseph): no-task villagers need idle
+  animations — leisure, strolling, stargazing; kids playing
+  hoop-and-stick / kick-the-can type period-appropriate
+  games. Cool Easter eggs here and there.
+- Leisure system (Joseph: fill the void — RimWorld-style
+  leisure, people get tired of working; "whatever Sebastian
+  recommends"): Sebastian recommendation — recreation/rest/
+  social needs that fill idle time, interruptible for urgent
+  work, feeding relationships and morale. Not a hard needs
+  micromanagement layer; forgiving early per 1300-realism
+  scaling.
+- Joseph agreed leisure increases the need to build
+  recreation buildings: as town/leisure demand grows,
+  recreation buildings become a real build pressure, not
+  decoration.
+- Bigger later buildings (Joseph): Notre Dame / Colosseum
+  scale — big construction with cool construction
+  animations, staged like the Notre-Dame brief (never
+  pop-in, materials staged/transported/prepared, lifting
+  machines with visible workers, load paths).
+  [outstanding/assigned]
+- Wonders / mega-projects (Joseph, "Absolutely. Absolutely."):
+  late-game Notre Dame / Colosseum-scale buildings as staged
+  construction with huge resource requirements and physical
+  staging — multi-season builds, scaffolding, cranes/lifting
+  machines with visible crews, specialized workers, materials
+  staged/transported/prepared before lift, never pop-in.
+  Payoff is prestige and influence (plus recreation/research/
+  king attention where logical), not just a bigger number.
+  [outstanding/assigned]
+- Construction risk (Joseph delegated: appropriate / maximum
+  feasible): Sebastian recommendation — a deterministic core
+  when a project is properly supplied and staffed; delays come
+  from visible causes (weather, material shortage, raids,
+  worker availability), never invisible dice. Rare accidents
+  possible but no random ruin of a supplied project. Partial
+  use of an unfinished structure where logical (e.g. a
+  half-built wall still blocks, a roofed nave shelters).
+  [outstanding/assigned]
+- Seasonal festivals/rituals (Joseph yes): real events with
+  real costs (food, goods, labor time), visitors physically
+  arriving, morale/community effects; tied to seasons,
+  harvest, faith, and town tier. [outstanding/assigned]
+- Weather/seasons (Joseph yes): real systems, not decoration
+  — rain, snow, mud, drought, storms affect work, travel,
+  crops, construction, and health; forecasts exist but are
+  imperfect (1300s knowledge), so planning carries honest
+  uncertainty. [outstanding/assigned]
+- Day/night cycle (Joseph yes): sleep, meals, work shifts,
+  lanterns/torches, night guards, tavern evenings, children
+  home at dark; night work possible by torchlight but slower
+  and riskier. Town visibly changes rhythm after dark.
+  [outstanding/assigned]
+- Infrastructure (Joseph yes): physical roads, bridges,
+  drainage, wells, aqueducts, sewers, lanterns — built,
+  staged, and maintained like everything else; neglect shows
+  as mud, flooding, disease risk, slow carts, dark streets.
+  [outstanding/assigned]
+- Wildlife/ecology (Joseph yes): animal populations,
+  predators, forest and river yields as living systems —
+  overhunting/overfishing/overcutting depletes, regrowth and
+  migration replenish, predators threaten livestock and
+  outskirts. Yields come from real populations, never
+  infinite nodes. [outstanding/assigned]
+- Agriculture depth (Joseph yes): soil quality, crop
+  rotation, fallow fields, manure, irrigation, seed stock,
+  pests, spoilage, and livestock as real systems — fields
+  deplete and recover, seed must be saved/bought, stored food
+  spoils without proper storage, animals need feed, shelter,
+  and breeding stock. [outstanding/assigned]
+- Health/sanitation (Joseph yes): disease, sanitation,
+  clean water, waste, healers as real systems — forgiving
+  early, but density matters: crowded housing, bad drainage,
+  and no sewers/wells raise sickness as the town grows.
+  [outstanding/assigned]
+- Education/skills (Joseph yes): children learn from parents;
+  apprenticeships with masters; school and university; literacy;
+  specialization and skill decay; teachers are real people with
+  their own time and skills; knowledge can be lost if specialists
+  die or leave before passing it on. Skill lives in named people,
+  not in an abstract town pool. [outstanding/assigned]
+- Crime/justice (Joseph: all of the listed system): crime and
+  justice as real systems — theft and other offenses driven by
+  need, opportunity, and character; guards/watch, investigation,
+  accusation and evidence, courts/hearings, restitution, fines,
+  imprisonment, exile, and harsher period punishment where the
+  player allows it; corruption and false accusation possible;
+  safety and justice (or their absence) feed morale, migration,
+  trade, and reputation. Forgiving early, scaling with town size
+  and density per the 1300-realism rule. Exact offenses,
+  penalties, and numbers not approved. [outstanding/assigned]
+- Religion/belief (Joseph yes, listed system): faith as a real
+  system — chapel/church and clergy as real people, worship,
+  holy days and festivals, marriages/funerals/burial rites,
+  charity and poor relief, pilgrims and pilgrimages, moral
+  authority and its friction with town rule, differing beliefs
+  among mixed peoples, tolerance vs persecution as a player
+  choice with consequences, and faith feeding morale, cohesion,
+  influence, and king attention. Exact doctrines, denominations,
+  and numbers not approved; satire/oppressor guardrails already
+  recorded still bind. [outstanding/assigned]
+- Families/households (Joseph yes, listed system): households as
+  real units — courtship and marriage, children and child-rearing,
+  extended family and kin networks, household money/food/stores,
+  inheritance, widowhood and orphans, adoption/fostering, family
+  reputation and feuds, households splitting/merging/migrating as
+  units. People belong to families first, jobs second.
+  [outstanding/assigned]
+- Trade/guilds (Joseph yes, listed system): markets and merchants
+  as real people with stock, prices moving with supply/demand/
+  season/news, caravans and trade routes to other lands, guilds
+  for crafts with masters/apprentices, quality standards,
+  monopolies and guild politics, tolls/tariffs, credit and debt,
+  smuggling where bans/taxes invite it. Trade is physical goods
+  moving, never an income dial. [outstanding/assigned]
+- Military (Joseph yes, listed system): soldiers as real people
+  drawn from the population — recruitment, training, equipment
+  from the armory, pay and upkeep, morale and experience,
+  veterans and wounds, garrison/patrol/escort duties, militia vs
+  standing force, officers and command, desertion when unpaid or
+  hopeless; taking farmers/craftsmen into the army costs the town
+  their labor. Builds on defense-rating/raid/garrison direction
+  already recorded. [outstanding/assigned]
+- Magic scope clarified (Joseph, exact): "No reactions needed"
+  [recorded as spoken; in context likely "reagents"]. "It's just
+  a magic person who can cast spells or magic tower that can cast
+  spells." No deep magic rules/costs system: casting needs no
+  reagents and no spell-cost economy.
+- Magic refined (Joseph): no casting costs; school of magic to
+  train mages yes; magic research yes; magical accidents yes;
+  public fear/wonder sure; enchanted equipment rarely; magical
+  infrastructure yes. Casters are a magic person or a magic
+  tower; no reagents. This bounds the magic system: spectacle
+  and consequence around casters, not a resource-rules subsystem.
+  [outstanding/assigned]
+- Magic rarity (Joseph): gifted people are rare. Main thing,
+  restated: magic costs nothing. Enemy casters yes, in sequence
+  (enemy spellcasters appear in the progression sequence, matching
+  the earlier direction that enemies cast back once the player's
+  mage tower/spells exist). [outstanding/assigned]
+- Contradiction flagged by Joseph, resolution PENDING: tension
+  between the town being able to fall and citizens garrisoning in
+  the most appropriate location during raids. Joseph noted the
+  contradiction himself; how both hold (what "fall" means if
+  citizens are safely garrisoned, what happens to garrisoned
+  buildings/people when a town falls) is not yet decided. Do not
+  resolve this silently in implementation; surface options to
+  Joseph. [pending Joseph decision]
+- Citizens protected (Joseph): citizens don't die — consistent
+  with the earlier correction that villagers cannot be killed
+  unless they are army people, garrisoning during raids.
+- Army work-life balance concern (Joseph): soldiers have lives
+  off duty (rest, leisure, family), which means off-duty soldiers
+  are technically not at war / not on duty when a raid lands.
+  How readiness, recall/mustering time, and off-duty vulnerability
+  work is unresolved. [resolution pending — do not silently
+  decide; surface options to Joseph]
+- Town-fall / garrison / off-duty resolution (Joseph-approved;
+  supersedes the two pending entries above): the town, buildings,
+  resources, and army CAN fall — but citizens are never killed as
+  villagers. During a fall/raid citizens garrison, flee, are
+  captured, or scatter and return afterward. An off-duty soldier
+  is still army: on alarm he leaves his off-duty life, runs to
+  the armory/post, arms himself, and only then can he die in
+  combat; before he is armed he is not killed as a civilian.
+  Readiness, distance to armory/post, and armory placement
+  therefore matter mechanically. [outstanding/assigned]
+- Difficulty/control (Joseph delegated the pick; Sebastian
+  recommendation): pause / slow / normal / fast time control;
+  Story / Standard / Harsh difficulty presets with Standard the
+  default and forgiving early; custom toggles for raids, disease,
+  famine, crime, magic, and king attention so Joseph can shape
+  the simulation per town. Sandbox remains separate.
+- Accessibility (Sebastian recommendation under same delegation):
+  text scaling, icon+color (never color alone), reduced flashing,
+  large tap targets and one-handed phone play, subtitles and
+  visual sound cues. [outstanding/assigned]
+- Process (Joseph, explicit, end of voice harvest): send all PRs;
+  when everything is caught up, then deliver the Neon prompt. Do
+  not report the prompt ready until all batches are merged and
+  verified on main. Joseph is done with questions and hanging up.
+
+### 2026-12-30 late · Joseph phone screenshots (direct)
+
+- Joseph exact: "6 pop overlap ui" (2026-12-30 23:16 PT,
+  screenshot `workspace/user/files/1798701407862_9_0e14.jpeg`).
+  Top resource pill (650 wood, 762 stone, 236 food, 120 iron,
+  160 gold) extends under the circular Map; the "6 pop" pill is
+  partially obscured/overlapped by Map and the resource bar at
+  phone width. Fix must prevent overlap at ~390px and Joseph's
+  Galaxy width while preserving readability, tap targets,
+  resource values/labels, pop, and Map. [outstanding/assigned]
+- Joseph exact: "Washed out supplies and buildings in rain and
+  fog" (screenshot
+  `workspace/user/files/1000038462_10_1nz4.jpg`). Camp supplies
+  and buildings render pale beige/gray with low material
+  contrast/saturation and are hard to distinguish in storm/fog;
+  the 6-pop overlap repeats. Atmosphere must not erase building/
+  supply colour, value separation, silhouettes, or readability.
+  [outstanding/assigned]
