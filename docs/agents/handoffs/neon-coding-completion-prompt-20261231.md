@@ -30,3 +30,12 @@ Wall/gate/stairs scale+placement, inn WoW scale, quarry, market, lumber camp, wa
 
 ## Last — NPC portraits
 Only after above: Batch 001 40x5 real portraits (Alden style approved 2026-12-31; clothing/background variety; species silhouettes), full metadata schema (family/skills/fears/desires/relationships/role/voice/structured appearance/dims/hash/QA), Argus lazy index, never-reuse IDs, guardrails incl. child/teen modest + no real-person likeness. Then batches 002–013.
+
+## PR12 catalog remediation (before any portrait renders beyond Batch 001 QA)
+Static audit verdict was do-not-integrate-as-is; catalog merged as slots under Joseph's aggressive queue order, so remediation is mandatory before rendering:
+- De-template batches 002-013: period-48 cycle in (people, region, trade, traits), species region-locked (elf=Mossglen, halfling=Millbrook, dwarf=Craghollow) contradicting mixed peoples; only 19 regions/16 trades/24 traits/27 bios for 460 identities.
+- Rename IP-carrying identities: 126 records with Tolkien tokens (Gimli, Thranduil, Oakenshield x33, etc.); add validator name/IP blocklist.
+- Schema completion 0/500 today: family, skills, fears, desires, relationships, reserved voice, height/build/hair/eyes/skin/marks, gender, clothing, background, dims/size/hash/QA/provenance, ID tombstones/never-reuse enforcement.
+- Validator must actually audit prompt anchors (2,500 currently unchecked), child/teen modest + age-appropriate anchors (currently adult-templated, adult trades on child anchors), species-proportion language per identity.
+- Age-range vs resolver-band conflict; lazy per-batch loading (loadAllBatches eager); portrait format/size budget for 2,500.
+- Alden framed-panel sheet vs style-bible no-borders: rule framed-vs-crop before Batch 001 renders; record crop dims/hash/QA.
