@@ -2,7 +2,7 @@
    Zero-dependency ES module using Fort primitives from ./build.js.
    Every non-dark primitive specifies an explicit material id m.
    Keep all 1x1 projections strictly inside tile bounds (|x|, |z| <= 0.48). */
-import { MAT as M, tone } from "./build.js";
+import { DOOR, WINDOW } from "./ruler.js"; import { MAT as M, tone } from "./build.js";
 
 const PI = Math.PI, HP = PI / 2;
 
@@ -116,12 +116,12 @@ export function woodShelter(B, w, oak, roof, part, seed = 0) {
   }, { w: .22 });
 }
 
-/* Grade-driven entrance details in wall-local coords (ground y = -0.05, door bottom y = 0, top y = 0.235).
+/* Grade-driven entrance details in wall-local coords (ground y = -0.05, door bottom y = 0, top y = DOOR.home.h).
    inset/u0/u1 keep all 1x1 projections strictly inside tile bounds (|x|, |z| <= 0.48). */
 export function entranceHood(B, c, K, oak, l, size, style, part, key, inset = .1, u0 = -.4, u1 = .4) {
   const L0 = B.lod === 0, L1 = B.lod <= 1;
   const maxZ = size < 2 ? Math.max(.052, inset - .02) : .22;
-  const dw = .135, dh = .235;
+  const dw = DOOR.home.w, dh = DOOR.home.h, up = dh - .235; /* up: the door these parts were first drawn for was so much lower */
 
   /* Lv 1: irregular flagstone stepping stones laid flat in front of the threshold. */
   if (l === 1 && L0) {
@@ -145,7 +145,7 @@ export function entranceHood(B, c, K, oak, l, size, style, part, key, inset = .1
     part("joinery", key + .28, "set", () => {
       const stone = { m: M.ASHLAR, c: "#cfc3ab", ao: 1 };
       const trim = { m: M.ASHLAR, c: "#ded3bc", ao: 1 };
-      const rIn = dw / 2 + .004, rOut = rIn + .026, yc = .168;
+      const rIn = dw / 2 + .004, rOut = rIn + .026, yc = dh + .004 - rIn;
       const zF = .018, zB = -.006;
       /* Stone jamb pilasters. */
       for (const q of [-1, 1]) {
@@ -182,12 +182,12 @@ export function entranceHood(B, c, K, oak, l, size, style, part, key, inset = .1
           const lx = c + q * (dw / 2 + .056);
           if (lx < u0 + .02 || lx > u1 - .02) continue;
           const lz = Math.min(.022, maxZ - .018);
-          B.box(lx, .148, lz, .022, .034, .022, { m: M.GLOW, c: "#ffcf7a", ao: 1 });
-          B.box(lx, .182, lz, .032, .009, .032, { m: M.METAL, c: "#38332f", ao: 1, bottom: 1 });
-          B.box(lx, .142, lz, .028, .006, .028, { m: M.METAL, c: "#38332f", ao: 1, bottom: 1 });
-          B.box(lx, .189, lz / 2, .006, .006, lz + .010, { m: M.METAL, c: "#38332f", ao: 1 });
-          B.bar([lx, .122, .004], [lx, .142, lz], .005, { m: M.METAL, c: "#38332f", ao: 1 });
-          B.light(lx, .155, lz + .03, 1.6, .52);
+          B.box(lx, .148 + up, lz, .022, .034, .022, { m: M.GLOW, c: "#ffcf7a", ao: 1 });
+          B.box(lx, .182 + up, lz, .032, .009, .032, { m: M.METAL, c: "#38332f", ao: 1, bottom: 1 });
+          B.box(lx, .142 + up, lz, .028, .006, .028, { m: M.METAL, c: "#38332f", ao: 1, bottom: 1 });
+          B.box(lx, .189 + up, lz / 2, .006, .006, lz + .010, { m: M.METAL, c: "#38332f", ao: 1 });
+          B.bar([lx, .122 + up, .004], [lx, .142 + up, lz], .005, { m: M.METAL, c: "#38332f", ao: 1 });
+          B.light(lx, .155 + up, lz + .03, 1.6, .52);
         }
       }
     }, { w: .18 });
@@ -196,18 +196,18 @@ export function entranceHood(B, c, K, oak, l, size, style, part, key, inset = .1
   /* Lv 3-5 on 1-tile homes (size < 2): bracketed timber canopy hood + wrought-iron hanging lantern. */
   if (l >= 3 && size < 2 && L1) {
     part("dressing", key + .82, "set", () => {
-      const W = Math.min(.235, (u1 - u0) * .56);
+      const W = Math.min(dw + .10, (u1 - u0) * .56);
       const d = Math.min(.074, maxZ);
-      const yHi = l === 5 ? .324 : .296;
-      const yLo = l === 5 ? .284 : .248;
+      const yHi = (l === 5 ? .324 : .296) + up;
+      const yLo = (l === 5 ? .284 : .248) + up;
       const roofT = .018, roofM = { ...K.roof, m: K.roof.m || M.TILE };
       /* Wall mounting plate and front eave beam. */
       B.box(c, yLo - .004, d - .008, W - .01, .013, .013, { ...oak, bottom: 1 });
       if (L0) {
         for (const q of [-1, 1]) {
           const bx = c + q * (W / 2 - .022);
-          B.box(bx, .186, .005, .013, yHi - .186, .012, { ...oak, skip: "n" });
-          B.bar([bx, .196, .006], [bx, yLo - .002, d - .010], .011, oak);
+          B.box(bx, .186 + up, .005, .013, yHi - .186 - up, .012, { ...oak, skip: "n" });
+          B.bar([bx, .196 + up, .006], [bx, yLo - .002, d - .010], .011, oak);
           B.bar([bx, yHi - .004, .006], [bx, yLo + .004, d - .004], .010, oak);
         }
       }
@@ -235,7 +235,7 @@ export function entranceHood(B, c, K, oak, l, size, style, part, key, inset = .1
 
   /* Lv 3-5 on full-porch homes (size >= 2): enrich existing porch with stone plinths, balustrades, and bench. */
   if (size >= 2 && l >= 3 && L1) {
-    const W = .27, dz = .15, px = W * .44;
+    const W = dw + .135, dz = .15, px = W * .44;
     part("dressing", key + .84, "set", () => {
       /* Ashlar stone plinths under the two porch posts. */
       for (const q of [-1, 1]) {
@@ -256,10 +256,10 @@ export function entranceHood(B, c, K, oak, l, size, style, part, key, inset = .1
         for (const gz of [.036, .108]) B.box(bx, -.05, gz, .028, .072, .012, { ...oak, skip: "b" });
         /* Hanging porch lantern inside ridge on lv 3-4. */
         if (l < 5) {
-          B.bar([c, .235, .10], [c, .202, .10], .005, { m: M.METAL, c: "#38332f", ao: 1 });
-          B.box(c, .196, .10, .028, .007, .028, { m: M.METAL, c: "#38332f", ao: 1, bottom: 1 });
-          B.box(c, .166, .10, .020, .030, .020, { m: M.GLOW, c: "#ffcf7a", ao: 1 });
-          B.light(c, .182, .12, 1.6, .5);
+          B.bar([c, dh, .10], [c, .202 + up, .10], .005, { m: M.METAL, c: "#38332f", ao: 1 });
+          B.box(c, .196 + up, .10, .028, .007, .028, { m: M.METAL, c: "#38332f", ao: 1, bottom: 1 });
+          B.box(c, .166 + up, .10, .020, .030, .020, { m: M.GLOW, c: "#ffcf7a", ao: 1 });
+          B.light(c, .182 + up, .12, 1.6, .5);
         }
       }
     }, { w: .14 });
@@ -269,8 +269,8 @@ export function entranceHood(B, c, K, oak, l, size, style, part, key, inset = .1
   if (style === "cottage" && l === 5 && L0) {
     part("dressing", key + .88, "set", () => {
       const zArch = size >= 2 ? .185 : Math.min(.069, maxZ - .009);
-      const span = size >= 2 ? .158 : Math.min(.128, (u1 - u0) * .33);
-      const ySpring = size >= 2 ? .250 : .225, rArch = span;
+      const span = size >= 2 ? dw / 2 + .09 : Math.min(dw / 2 + .06, (u1 - u0) * .33);
+      const ySpring = (size >= 2 ? .250 : .225) + up, rArch = span;
       const postW = .015, wood = { m: M.PLANK, c: "#6b5038", ao: 1 };
       const greens = ["#4d7335", "#5f873f", "#43662d"];
       const roses = ["#d86c7e", "#e695a3", "#c94d63"];
@@ -281,7 +281,7 @@ export function entranceHood(B, c, K, oak, l, size, style, part, key, inset = .1
         B.box(px, -.05, zArch, postW, ySpring + .05, postW, { ...wood, skip: "b" });
         /* Side tie-back rails to the wall (1-tile) or porch post (multi-tile). */
         const zBack = size >= 2 ? .150 : .006;
-        for (const ty of [.06, .14, .21]) {
+        for (const ty of [.06, .16, .26, .36]) {
           if (ty < ySpring) B.bar([px, ty, zBack], [px, ty, zArch], .006, wood);
         }
       }
@@ -302,7 +302,7 @@ export function entranceHood(B, c, K, oak, l, size, style, part, key, inset = .1
       /* Climbing foliage & rose blossoms up both posts (faceted clusters, no blobs). */
       for (const q of [-1, 1]) {
         const px = c + q * span;
-        for (let k = 0; k < 4; k++) {
+        for (let k = 0; k < 7; k++) {
           const fy = .02 + k * .055;
           leafCluster(B, px - q * .006, fy, zArch + .005, .020, greens[(k + (q > 0 ? 1 : 0)) % 3], k * .9, 1);
           if (k > 0 && k % 2 === 1) leafCluster(B, px + q * .004, fy + .008, zArch + .008, .013, roses[(k + (q > 0 ? 2 : 0)) % 3], k * .5, 0);
@@ -335,8 +335,8 @@ export function orielBay(B, w, K, oak, part, key, glass, opts = {}) {
   const d = opts.size >= 2 ? Math.min(.072, maxD + .012) : Math.min(.060, maxD);
   const ov = .012;
   /* Keep top strictly below dropping eaves on eaves walls; full height on gable walls. */
-  const y0 = eaveWall ? .088 : .102;
-  const H = eaveWall ? .116 : .148;
+  const y0 = eaveWall ? WINDOW.home.y - .032 : WINDOW.home.up - .015;
+  const H = eaveWall ? .150 : .185;
   const capH = eaveWall ? .038 : .060;
   const W = .162, Wf = .088, apronH = .030, corniceH = .015;
   const hWin = H - apronH - corniceH;
