@@ -997,3 +997,49 @@ owner-accepted.
   spaceship. The player must be able to see that it happened and
   how it came.
   [outstanding/assigned]
+
+**Cinematic MYTHOS FORT trailer — owner reaction (Joseph, direct)**
+- Joseph rated the cinematic MYTHOS FORT trailer **A+**: "That is a
+  fucking great video. Like that is giving me the chills." He added
+  "Holy shit," "Great job. A plus," and "Definitely chemical
+  reaction going out of my human body."
+- Record as owner reaction to the trailer only. This is **not**
+  gameplay acceptance and does not mark any Fort system implemented,
+  verified, or owner-accepted.
+  [owner reaction recorded]
+
+**No invisible income; no-pop-in extension (Joseph-locked)**
+- Asked whether the no-pop-in law also covers gold, research, and
+  population, Joseph said: "No, no income." Record: **no invisible
+  income**.
+- Joseph then agreed: "Let's lock that in." The extension below is
+  Joseph-locked, not pending:
+  - Same law for gold, research, and population.
+  - Gold moves physically: taxed, traded, tribute, gifts, and
+    payday — coin visibly changing hands or arriving by caravan.
+  - Research is people plus materials: prototypes, books,
+    instruments, and failed attempts consume real inputs; no
+    abstract research points from nowhere.
+  - Population changes are visible: births, arrivals, and
+    migration physically entering or leaving the town.
+  - UI may summarize totals only after the physical event has
+    happened; batch animations (e.g. payday) to avoid spam.
+  [outstanding/assigned]
+
+**Order of operations — tentative (Joseph, direct; Sebastian
+critique pending Joseph lock)**
+- Joseph's tentative thought on sequencing: Neon starts the
+  engineering, then Claude picks it back up. Joseph explicitly
+  does not want to be held to this if it is wrong and wants to be
+  told if it is wrong. Record as tentative, not locked.
+- Sebastian critique, pending Joseph lock:
+  - Parallel lanes, not purely sequential.
+  - Neon: contracts, state, and inspectors.
+  - Astra: scale/map/exemplar decision.
+  - Claude: visual/animation prototype against Neon's contracts.
+  - Duet: interiors after scale is settled.
+  - Sebastian: integration and verification.
+  - Build a vertical slice first — opening, camp, lumber camp,
+    sawmill, houses — before the full economy, influence, and
+    king systems.
+  [outstanding/assigned]
