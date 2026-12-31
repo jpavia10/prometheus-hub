@@ -153,9 +153,9 @@ export class Mill extends Crew {
 
 /* ---------- seen ---------- */
 const COATS = [[.20, .135, .045], [.075, .10, .045], [.16, .055, .035], [.12, .075, .04]], TOOL = { pole: "millSpinPole", broom: "millSpinBroom" }, SEEN = new WeakMap();
-/* a crew is drawn: its men, and what is in their hands */
+/* a crew is drawn: its men, and what is in their hands. When the town deals out its work anew everybody who still belongs here keeps the place he has */
 export function people(c, T, put, id, crew, o, W, names) {
-  const R = c.realm; crew.men.forEach((w, i) => { if (!w.on) { w.here = false; return; } const role = names ? names(w) : `${id}/${w.role}`, man = c.part(role, (p) => p.w === id, (p) => !p.w && R.people.age(p) >= 16); if (man === null || man === undefined) { w.off = true; w.here = false; return; } w.off = false; const [x, h, z] = W(w.u, w.h, w.v), key = man || w, q = c.who && c.who.get(key);
+  const R = c.realm; crew.men.forEach((w, i) => { if (!w.on) { w.here = false; return; } const role = names ? names(w) : `${id}/${w.role}`, mine = w.man, man = c.part(role, (p) => p === mine && (p.w === id || !p.w), (p) => p.w === id && !crew.men.some((v) => v !== w && v.man === p), (p) => !p.w && R.people.age(p) >= 16); if (man === null || man === undefined) { w.off = true; w.here = false; w.man = null; return; } w.off = false; w.man = man; const [x, h, z] = W(w.u, w.h, w.v), key = man || w, q = c.who && c.who.get(key);
     /* he is still on his way to where his work begins: until he is there his tools lie still */ w.here = !q || q.seen < 0 || !q.way && hyp(q.x - x, q.y - z) < .09; put(w.who, x, z, h, o.yaw + w.a, w.act, w.ph, fr(i * .377 + .13), COATS[i % 4], w.gear, 1, man || null, key);
     if (w.tool && w.here) { const a = W(...w.tool.a), b = W(...w.tool.b); stretch(T, TOOL[w.tool.kind], a[0], a[1], a[2], b[0], b[1], b[2], 1); } });
 }
