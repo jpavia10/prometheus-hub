@@ -685,3 +685,38 @@ owner-accepted.
   no constants changed without Joseph's approval. Fresh copy-paste prompt
   filed at `docs/agents/handoffs/neon-inspectors-beyond-buildings-prompt-20261230.md`.
   [assigned: Neon]
+
+**Opening narrative: refugee arrival and camp founding (Joseph, direct)**
+- Narrative: the starting people are escaping/seeking asylum/refuge
+  from an oppressor. They gathered resources and brought those
+  resources with them.
+- Game start must NOT simply zoom into people already at a camp with
+  stuff on the ground. Instead, the starting group — however many
+  people fit the three starting houses without expansions — arrives
+  on the number of wagons you would expect for hauling at the
+  beginning of the game. These are different wagons from the current
+  hauling setup; new wagon types/models need to be made.
+  [outstanding/assigned]
+- They transform what they brought into a camp, all animated and
+  visible. The camp needs redoing. [outstanding/assigned]
+- Starting resources are unloaded into a temporary staging area near
+  the camp. Starting amounts and costs may need adjustment, but
+  everything must remain realistic and proportional: if there are a
+  thousand beams, there are a thousand beams. Stone and everything
+  else arrives physically on the wagons and is unloaded; nothing
+  materializes on the ground. [outstanding/assigned; physical-truth
+  rule binding, exact numbers not approved]
+- A new game starts with this arrival/camp-building animation, not
+  with an already-existing camp. It must not be instant; it should
+  actually take a while. [outstanding/assigned]
+- Only after they finish building the camp does player
+  planning/building begin, in this order: decide where the lumber
+  camp goes, then decide where the sawmill goes, then build the
+  three houses, then continue from there. They do not build the
+  lumber camp until the camp sequence finishes.
+  [outstanding/assigned]
+- Species mix for the opening group / identity library remains an
+  unanswered question for Joseph: whether elves and dwarves should
+  be rare and special or common enough for a visibly mixed-peoples
+  settlement has not been decided. Do not infer the opening group's
+  composition. [open question]
