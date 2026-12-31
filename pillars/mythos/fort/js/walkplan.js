@@ -1,7 +1,7 @@
 /* Walking in a house that has a floor plan (Joseph, 31 Dec 2026: "Claude's floor plan is ready. Build on it": the walk takes "stairs and doors from the plan, not from the drawing. A floor can have several stairs").
    houseplan.js says what a house is: on every floor its rooms, of any shape, with their doors, windows and stairs. This file makes of it what indoors.js walks through and shows at eye level. Nothing is guessed: no wall is listened for in a drawing, no stair is
    looked for, and no furniture taken away again. What stands in a room comes from the furniture layer (furnish.js) and is drawn with the game's own pieces (inside.js).
-     planOf(I)      the plan of a house: what insideOf() gives with it, or, while the page is opened with ?plan=1, housePlan() itself
+     planOf(I)      the plan of a house: insideOf() gives it with the rooms (inside.js)
      floorFrom()    a floor of it: rooms, walls up to the ceiling, doorways, windows, stairs. indoors.js, Floor
      netFrom()      where he can put his feet on it. indoors.js, Ground
      boxesFrom()    what is cut out of the house for it. indoors.js, Shell
@@ -18,13 +18,8 @@ export const SLAB = .012, HALF = .015, ZONE = .105;
 /* how near to a wall or a table the middle of him may come: half of WAY (ruler.js), less what the squares of the net take of it; and between the squares */
 export const SLIM = .028, NIGH = .022;
 
-/* ---------- which plan ---------- */
-let trial = null; /* houseplan.js, while it is only looked at. The other thread that makes rooms is told too (indoors.js, Far) */
-export const planned = (m) => { if (m !== undefined) trial = m; return !!trial; };
-export function planOf(I, key, seed = 1) {
-  if (!I.plan && trial) { const q = /^home_([^_]+)_(\d)_[^:]*:(\d)/.exec(key); if (q) I.plan = trial.housePlan(q[1], { face: +q[2], level: +q[3], seed }); }
-  if (I.plan) { I.floors = I.plan.floors.length; I.storey = I.plan.storey; I.base = I.plan.base; I.level = +(/:(\d)/.exec(key) || [0, 3])[1]; } return I.plan || null;
-}
+/* what the walk needs to know of a house beside its plan: how many floors, how high, how rich. null: this building has no plan, and its rooms are heard from its drawing as before */
+export function planOf(I, key) { if (I.plan) { I.floors = I.plan.floors.length; I.storey = I.plan.storey; I.base = I.plan.base; I.level = +(/:(\d)/.exec(key) || [0, 3])[1]; } return I.plan || null; }
 
 /* ---------- rooms of any shape ---------- */
 /* rooms of today's drawing are boxes; one of a plan is made of several (rects) */
@@ -48,15 +43,19 @@ function edgeOf(r, e, holes, H, wall, floor, outer, at) {
   const s = sideOf(-e.nx, -e.nz), T = outer ? THICK : HALF, x0 = Math.min(e.p[0], e.q[0]), x1 = Math.max(e.p[0], e.q[0]), z0 = Math.min(e.p[1], e.q[1]), z1 = Math.max(e.p[1], e.q[1]), b = s & 1 ? { x0: s === 1 ? x0 - 1 : x0 - T, x1: s === 1 ? x1 + T : x1 + 1, z0, z1 } : { x0, x1, z0: s === 0 ? z0 - 1 : z0 - T, z1: s === 0 ? z1 + T : z1 + 1 };
   return { ...b, only: s, H, wall, floor, outer, at, L: e.L, from: [0, 1, 2, 3].map(() => (outer ? BACK : 0)), to: [0, 1, 2, 3].map(() => T), part: [], doors: [], holes };
 }
+/* the holes of one stretch of a room's wall, counted from the middle of that whole side of the room */
+const holesOf = (r, E) => { const d = along(r, E.only, (E.x0 + E.x1) / 2, (E.z0 + E.z1) / 2)[0]; return E.holes.map(([a, b, ...h]) => [a + d, b + d, ...h]); };
+export const sideHoles = (r, s) => r.edges.filter((E) => E.only === s).flatMap((E) => holesOf(r, E));
 export function* floorFrom(Q, I, S, f) {
   const plan = I.plan, F = plan.floors[f], y = F.y + SLAB, H = plan.storey - .016, level = I.level ?? 3, poor = level < 3, B = Q.mesh = new Listener(y);
-  Object.assign(Q, { plan: true, f, y, H, loft: new Mesh(0), lid: new Mesh(0), doors: [], ways: [], windows: [], uses: [], up: null, down: null, left: 0, S: { doors: [], windows: [], mesh: S.mesh } });
-  Q.ups = plan.stairs.filter((s) => s.f === f).map((s) => flightOf(plan, s)); Q.downs = plan.stairs.filter((s) => s.f === f - 1).map((s) => flightOf(plan, s));
+  Object.assign(Q, { plan: true, f, y, H, loft: new Mesh(0), lid: new Mesh(0), doors: [], ways: [], windows: [], uses: [], left: 0, S: { doors: [], windows: [], mesh: S.mesh } });
+  Q.ups = plan.stairs.filter((s) => s.f === f).map((s) => flightOf(plan, s)); Q.downs = plan.stairs.filter((s) => s.f === f - 1).map((s) => flightOf(plan, s)); /* the first of them, for who asks for no more than one */ Q.up = Q.ups[0] || null; Q.down = Q.downs[0] || null;
   const wall = { m: M.PLASTER, c: level < 2 ? "#cdb890" : level < 4 ? "#e6dabd" : "#ece2ca" }, floor = f || poor ? M.PLANK : M.FLAG;
   Q.rooms = F.rooms.map((r, at) => {
     const X = r.outline.map((p) => p[0]), Z = r.outline.map((p) => p[1]), rects = boxesIn(r.outline), big = rects.reduce((a, b) => ((b[1] - b[0]) * (b[3] - b[2]) > (a[1] - a[0]) * (a[3] - a[2]) ? b : a)), q = { use: r.use, at, x0: Math.min(...X), x1: Math.max(...X), z0: Math.min(...Z), z1: Math.max(...Z), rects, area: areaOf(r.outline), mid: [(big[0] + big[1]) / 2, (big[2] + big[3]) / 2], H, flat: true, wall, floor, part: [], doors: [], t: [0, 0, 0, 0], from: [0, 0, 0, 0], to: [0, 0, 0, 0] };
     /* on which wall a door or a window is: the one it lies in */ const W = wallsOf(r.outline), on = (e, d) => d.nx * e.nx + d.nz * e.nz > .9 && Math.abs((d.x - e.p[0]) * e.nx + (d.z - e.p[1]) * e.nz) < .02 && ((d.x - e.p[0]) * e.tx + (d.z - e.p[1]) * e.tz) > 0 && ((d.x - e.p[0]) * e.tx + (d.z - e.p[1]) * e.tz) < e.L;
     q.edges = W.map((e) => { const outer = r.outer ? !!r.outer[r.outline.findIndex((p) => hyp(p[0] - e.p[0], p[1] - e.p[1]) < 1e-6)] : true, E = edgeOf(r, e, [], H, wall, floor, outer, at), u = (d) => along(E, E.only, d.x, d.z)[0]; for (const d of r.doors) if (on(e, d)) E.holes.push([u(d) - d.w / 2, u(d) + d.w / 2, 0, d.h ?? DOOR.home.h, d.out ? "door" : "way", 0]); for (const w of r.windows) if (on(e, w)) { const h = w.h ?? (f ? WINDOW.home.uph : WINDOW.home.h); E.holes.push([u(w) - w.w / 2, u(w) + w.w / 2, w.sill, w.sill + h, "window", 0]); } return E; });
+    /* the same as of a room that is one box: its doors, and the holes of its sides */ q.doors = q.edges.flatMap((E) => holesOf(q, E).filter((h) => h[4] !== "window").map(([a, b, , , what]) => ({ s: E.only, u: (a + b) / 2, w: b - a, way: what === "way" })));
     return q;
   });
   yield;
