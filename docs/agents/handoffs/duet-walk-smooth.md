@@ -53,7 +53,7 @@ The same places drawn before and after, people hidden: 0.05 to 0.17% of the pixe
 ## Checked
 
 - `proofs/unit/mythos-fort-sight.test.mjs`, new, 8 tests: nothing he can see is left out (tested by real projection from many places and turns), no shadow is missing, near things whole, lists and shadows never in one picture, he rises with a slope, a swinging door lists nothing.
-- all 1,267 of the Fort's unit tests and the offline list's tests pass (main at c5967030 merged in; what came to main after that is notes only).
+- all 1,267 of the Fort's unit tests and the offline list's tests pass (main at 4a61f8ba merged in; what came to main after that is notes only).
 
 ## Not in here
 
