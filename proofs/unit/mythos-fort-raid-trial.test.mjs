@@ -64,26 +64,27 @@ test("Defense drives ceiling and frequency, with occasional full raids and no wi
   }
 });
 
-test("Trial can trigger on elapsed time or early strength. Standard schedule is unchanged",()=>{
+test("Ordinary game uses Astra numbers on elapsed time or early strength",()=>{
   const normal=settlement(["keep"],false);
-  normal.t=900;normal.raids();assert.equal(normal.siege,null);assert.equal(normal.raid.at,1320);
+  normal.raids();assert.equal(normal.raid.at,MUSTER);
+  normal.t=MUSTER;normal.raids();assert.ok(normal.siege?.story && normal.siege.n<=normal.siege.ceiling);
   const early=settlement(["keep"]);early.raids();assert.equal(early.raid.at,MUSTER);
   early.t=MUSTER;early.raids();
   assert.ok(early.siege.n<=early.siege.ceiling);
   const weak=settlement(["house"]);weak.raids();assert.equal(weak.raid.at,900);
   weak.t=900;weak.raids();assert.ok(weak.siege && weak.siege.n<=weak.siege.ceiling);
   const home=settlement(Array(12).fill("house"),false);
-  home.t=home.raid.at;home.raids();assert.equal(home.siege.n,3);
-  assert.ok(home.raid.at>=home.t+660 && home.raid.at<=home.t+960);
+  home.t=home.raid.at;home.raids();assert.ok(home.siege?.story && home.siege.n>=2 && home.siege.n<=home.siege.ceiling);
+  assert.ok(home.raid.at>home.t);
 });
 
 test("A wiped garrison gets relief even after victory, including across reload",()=>{
-  const R=settlement(["barracks","keep"]);R.man("lord",0,2500,2500);
+  const R=settlement(["barracks","keep"],false);R.man("lord",0,2500,2500);
   R.raid.at=0;R.siege={n:5,down:5,story:"bandits",startedWith:4};
   R.settle();assert.equal(R.lastRaid.won,true);assert.equal(R.raid.recoveryUntil,RECOVERY);
   assert.ok(R.raid.at>=RECOVERY+MUSTER);
   const restored=new Realm(R.w,JSON.parse(JSON.stringify(R.save(now))),now);
-  restored.raidTrial=true;restored.t=RECOVERY-1;restored.raid.at=0;restored.raids();
+  restored.t=RECOVERY-1;restored.raid.at=0;restored.raids();
   assert.ok(!restored.siege);assert.equal(score(restored).proposed.recoverySec,1);
   assert.equal(score(restored).proposed.pressure,0);
   restored.t+=601;assert.equal(score(restored).proposed.pressure,1);
@@ -125,4 +126,18 @@ test("The raid clock sends the rolled company, with one caster only for a wizard
     assert.equal(foes.filter(m=>m.sorcerer).length,story==="wizard"?1:0);
     if(story==="revolt")assert.ok(foes.every(m=>m.far && m.u==="raider"));
   }
+});
+
+test("Barracks plus 110 walls: wall level, enclosure and wealth determine the ceiling",()=>{
+  const town=(level,enclosed=false,gold=0)=>{
+    const R=settlement(["barracks",...Array(110).fill("wall")],false);
+    R.w.town().forEach((b,i)=>{if(i)b.level=level});
+    R.man("lord",0,2500,2500);for(const k in R.res)R.res[k]=0;R.res.gold=gold;R.wallDefense=()=>({enclosed,breachedGates:[]});
+    return score(R);
+  };
+  assert.equal(town(1).defenseScore,178);assert.equal(town(1).proposed.ceiling,18);
+  assert.equal(town(1,false,500).wealthPull,11);assert.equal(town(1,false,500).proposed.ceiling,19);
+  assert.equal(town(1,true).defenseScore,203);assert.equal(town(1,true).proposed.ceiling,20);
+  assert.equal(town(2).defenseScore,235.8);assert.equal(town(2).proposed.ceiling,23);
+  assert.equal(town(2,true).defenseScore,260.8);assert.equal(town(2,true).proposed.ceiling,26);
 });

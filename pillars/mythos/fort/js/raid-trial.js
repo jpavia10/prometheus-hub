@@ -1,5 +1,6 @@
-// A playable balance proposal, enabled only by an explicit developer opt-in.
-// Seconds are simulated town time. No ordinary save writes or sync credentials.
+// Astra raid balance, live in the ordinary game by Joseph ruling 2026-12-31.
+// PROVISIONAL TUNING — Joseph may change these numbers after play.
+// Seconds are simulated town time. trialStore remains only as a tab-copy save guard.
 export const FIRST_RATING=45, MUSTER=90, RECOVERY=900, EASE=600;
 export function trialStore(source,tab) {
   const prefix="fort-raid-trial.v1.";

@@ -63,6 +63,19 @@ Implementation alone is NOT owner acceptance.
   rating pressure pauses/decays so retraining can compound.
   [Fort 167 trial implemented, tuning and acceptance open](astra-raid-trial.md)
 
+### 2026-12-31 · Astra raid numbers in ordinary game (Joseph ruling)
+- Joseph picked Astra's raid numbers over Neon's and directed that they move
+  from the raid trial into the normal game; Sebastian integrates. Joseph may
+  still change them after he plays, so tuning remains provisional.
+- Wall check filed with the integration: barracks + 110 level-1 walls + Lord
+  Joseph, no soldiers/enclosure/wealth = defense 178 and ceiling 18 (mean
+  seeded draw about 9.4; full ceiling is the rare 6% draw). The often-quoted
+  19 needs about +12 wealth pull (for example 500 gold gives +11 and ceiling
+  19). Enclosed level-1 walls reach 203/ceiling 20; level-2 walls reach
+  235.8/ceiling 23, or 260.8/ceiling 26 enclosed. Walls therefore do raise
+  raid pressure proportionally and can outweigh an absent garrison.
+- Status: implemented in ordinary raids; owner play/acceptance pending.
+
 ### 2026-12-29 · Civic defenses (direct)
 - Town hall arrows, keep barrage and mage tower frost fire
   [implemented and tested locally](astra-raid-trial.md). Integration and playtest pending.
@@ -1612,3 +1625,89 @@ for every item.
   implementing; current map architecture is not preserved merely from sunk
   cost. [assigned — Astra; implementation/verification/owner acceptance all
   outstanding]
+
+### Astra southern coastline & harbor addendum · 2026-12-31
+
+- Filed as
+  `docs/agents/handoffs/astra-southern-coastline-harbor-addendum-20261231.md`.
+- Joseph prior direction carried forward without strengthening it: the map
+  leaning single-player (tentative qualifier preserved) allows animations
+  trailing off the side of the map — "A boat, you know, harbor. Something's
+  coming from the mountains, coming from the forest" — with edge arrivals
+  by boat/harbor, mountains, and forest, a theatrical refugee intro, and
+  optimization from not spawning every AI base at once. The no-pop-in core
+  law binds all shipping: cargo is loaded, carried, unloaded, and stored
+  physically, and travel takes meaningful time. Inter-map trade/tribute/
+  diplomacy/raids remain tentative ("could be implemented and maybe even
+  more"). [outstanding/assigned]
+- Astra proposal, not Joseph approval of every detail: the southern edge
+  of the playable map is a navigable coastline opening into a larger sea,
+  required from the beginning of the map redesign, exact terrain/harbor
+  placement/coastline shape still creative decisions. The harbor is a
+  functional economic district: fishing docks (vessels depart, catch,
+  return), trading harbor (foreign merchant ships, physical cargo),
+  shipyard (timber-by-timber construction from local materials), dockside
+  warehouses (barrels/crates/sacks unloaded into storage), naval defenses
+  (coastal towers, patrol vessels, fortifications), maritime expeditions
+  (trade, exploration, military), and piracy/coastal raids. Ships sail in
+  from beyond the map, berth, dock, unload, reload, and depart, with
+  journeys continuing in the strategic simulation. Presentation: tides,
+  waves, wakes, animated sails, harbor lanterns, weather-dependent sea
+  conditions, convincing overhead and first-person at unified scale.
+  [assigned — Astra map/terrain with Neon systemic contracts; southern
+  placement, harbor prominence, piracy gating, and expedition scope are
+  open Joseph calls; implementation/verification/owner acceptance all
+  outstanding]
+
+### Astra proposal · World architecture (2026-12-31; not a Joseph ruling)
+- Full addendum:
+  `docs/agents/handoffs/astra-world-architecture-addendum-20261231.md`.
+- Astra proposes moving Fort from the original multi-AI experiment toward a
+  proper single-player medieval fantasy strategy game: the playable 3D map is
+  dedicated to Joseph's territory; other kingdoms do not occupy sections of
+  the local map.
+- Astra proposes independent computer-controlled kingdoms governed by local
+  game logic, not external AI models/APIs: each with treasury, resources,
+  military strength, population, political personality, diplomatic
+  relationships, and strategic ambitions; developing independently and
+  reacting to economic conditions, relationships, military opportunities, and
+  historical events. No API costs, internet dependency, or external AI
+  requirements.
+- Astra proposes two interconnected layers: a fully rendered local 3D map
+  (terrain, buildings/citizens, construction/production, walking/exploration,
+  physical battles, detailed resources) and an illustrated strategic world
+  map (independent kingdoms, diplomacy/politics, trade routes/travel,
+  military campaigns, international economy). Foreign kingdoms need not all
+  be rendered in 3D.
+- Astra proposes animated off-map connections with meaningful travel time:
+  exports loaded onto wagons that travel off-map; imports by caravans that
+  unload at warehouses; mounted envoys to the town hall; refugee families
+  walking in; raid scouts/infantry/cavalry emerging from distant roads;
+  expeditions marching out and returning with supplies/prisoners/spoils;
+  pilgrims arriving at religious buildings. Goods do not teleport; armies do
+  not vanish from simulation when they leave.
+- Astra development direction: substantial local-terrain redesign; replace
+  external AI/API faction architecture; develop computer kingdoms, strategic
+  map, and shared off-map transportation engine; connect trade/diplomacy to
+  computer factions; adapt raids/warfare to geopolitical simulation; retain
+  and integrate Neon NPC/civic systems; retain and improve physical
+  inventory/construction and Duet walking/interiors. Creative reference:
+  Manor Lords + Stronghold + Anno + Crusader Kings, plus physically inhabiting
+  the settlement. References are feel/systems only, not copied assets/mechanics.
+- Attribution boundary: this is Astra's Dec 31 proposal. Joseph's Dec 30
+  direction remains separate and partly tentative: one player map could work;
+  other lands could have separate maps on one engine with a visit transition;
+  keep/pivot the AI/other-lands code rather than discarding it; edge arrivals
+  by boat/harbor/mountains/forest; inter-map mechanics could be implemented
+  and maybe more; influence is probably a combination; neighboring rulers
+  should be generic built-in computer AI, with fleet names allowed temporarily
+  as Easter-egg alter egos and personalities deferred.
+- Open Joseph rulings: separate foreign 3D map visits vs strategic-layer-only;
+  how much existing AI-layer code is reused vs replaced; fleet alter-ego
+  treatment; kingdom count; world size; geography; campaign mechanics;
+  influence formulas/thresholds; travel-time constants; save
+  archive/migrate/fresh-start treatment. None are approved by this filing.
+- Status: outstanding/assigned — Astra architecture/map, Neon systems
+  integration, Duet walking/interiors retention, Sebastian integration and
+  acceptance evidence. Implementation is not verification, and verification
+  is not owner acceptance; Joseph device/play acceptance is owed.
