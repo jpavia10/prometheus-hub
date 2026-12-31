@@ -40,3 +40,104 @@
 .dy-bigbar { display: flex; align-items: center; gap: 10px; padding: calc(4px + env(safe-area-inset-top)) 10px 4px; background: #05090e; } .dy-bigbar b { font: 400 16px var(--p-serif); color: var(--p-cream); } .dy-back { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--p-gold); font: 500 15px var(--sans); cursor: pointer; }
 .dy-big:fullscreen .dy-bigbar { display: none; } body.dy-bigged { overflow: hidden; }
 .dy-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; max-width: 620px; margin: -8px 0 24px; } .dy-line[hidden] { display: none; } .dy-line input { flex: 1 1 100%; min-height: 34px; accent-color: var(--p-gold); } .dy-line output { flex: 1 1 auto; font-size: 14px; color: var(--p-soft); font-variant-numeric: tabular-nums; } .dy-line button { min-height: 44px; padding: 0 14px; border: 1px solid var(--p-rim-2); border-radius: 12px; background: none; color: var(--p-cream); font: 500 14.5px var(--sans); cursor: pointer; }
+
+/* Cycle 75: Dionysia · Theatre — crimson velvet & antique gold-leaf atmosphere + proscenium-safe desktop framing */
+@media (min-width: 900px) {
+  body[data-pillar="dionysia"][data-place] {
+    --place-h: clamp(440px, 66svh, 594px);
+  }
+  body[data-pillar="dionysia"][data-place] .place-card {
+    padding: 18px 22px;
+  }
+  body[data-pillar="dionysia"][data-place] .place-shelves {
+    margin-top: 22px;
+  }
+}
+
+body[data-pillar="dionysia"][data-place] .hero h1 {
+  text-shadow: 0 2px 24px rgba(10, 4, 6, 0.78), 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+body[data-pillar="dionysia"][data-place] .place-card {
+  background: linear-gradient(
+    152deg,
+    rgba(30, 12, 16, 0.78) 0%,
+    rgba(16, 9, 13, 0.84) 58%,
+    rgba(10, 11, 16, 0.88) 100%
+  );
+  border-color: rgba(232, 194, 122, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(246, 214, 152, 0.16),
+    0 18px 44px rgba(6, 2, 4, 0.56);
+  -webkit-backdrop-filter: blur(14px) saturate(1.16);
+  backdrop-filter: blur(14px) saturate(1.16);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+body[data-pillar="dionysia"][data-place] .place-card:hover {
+  border-color: rgba(242, 206, 138, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(248, 222, 168, 0.24),
+    0 22px 52px rgba(6, 2, 4, 0.64),
+    0 0 28px rgba(142, 34, 42, 0.18);
+}
+
+body[data-pillar="dionysia"][data-place] .place-card .place-btn,
+body[data-pillar="dionysia"][data-place] .place-card button {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+body[data-pillar="dionysia"][data-place] .place-card .place-btn:hover,
+body[data-pillar="dionysia"][data-place] .place-card button:hover {
+  transform: translateY(-1px);
+}
+
+body[data-pillar="dionysia"][data-place] .place-shelf h2 {
+  text-shadow: 0 2px 16px rgba(10, 4, 6, 0.72);
+}
+
+body[data-pillar="dionysia"][data-place] .place-shelf .place-tile,
+body[data-pillar="dionysia"][data-place] .place-shelf article,
+body[data-pillar="dionysia"][data-place] .dy-stagebox,
+body[data-pillar="dionysia"][data-place] .dy-info,
+body[data-pillar="dionysia"][data-place] .dy-item,
+body[data-pillar="dionysia"][data-place] .dy-phead,
+body[data-pillar="dionysia"][data-place] .dy-empty2 {
+  background: linear-gradient(
+    160deg,
+    rgba(28, 12, 16, 0.74) 0%,
+    rgba(13, 9, 14, 0.84) 100%
+  );
+  border-color: rgba(232, 194, 122, 0.18);
+  box-shadow: inset 0 1px 0 rgba(246, 214, 152, 0.10);
+  -webkit-backdrop-filter: blur(12px) saturate(1.12);
+  backdrop-filter: blur(12px) saturate(1.12);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+body[data-pillar="dionysia"][data-place] .place-shelf .place-tile:hover,
+body[data-pillar="dionysia"][data-place] .place-shelf article:hover,
+body[data-pillar="dionysia"][data-place] .dy-item:hover {
+  border-color: rgba(242, 206, 138, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(248, 222, 168, 0.18),
+    0 12px 30px rgba(6, 2, 4, 0.48);
+  transform: translateY(-2px);
+}
+
+body[data-pillar="dionysia"][data-place] .dy-line button:hover {
+  border-color: rgba(242, 206, 138, 0.48);
+  background: rgba(232, 194, 122, 0.10);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-pillar="dionysia"][data-place] .place-card,
+  body[data-pillar="dionysia"][data-place] .place-card .place-btn,
+  body[data-pillar="dionysia"][data-place] .place-card button,
+  body[data-pillar="dionysia"][data-place] .place-shelf .place-tile,
+  body[data-pillar="dionysia"][data-place] .place-shelf article,
+  body[data-pillar="dionysia"][data-place] .dy-item {
+    transition: none;
+    transform: none;
+  }
+}

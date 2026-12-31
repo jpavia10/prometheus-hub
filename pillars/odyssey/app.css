@@ -352,3 +352,102 @@ body[data-pillar="odyssey"] input[type="checkbox"]:checked::before { background:
 body[data-pillar="odyssey"] input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 18px; top: 14px; width: 6px; height: 12px; border: solid #1b1408; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 body[data-pillar="odyssey"] input[type="checkbox"]:focus-visible::before { outline: 2px solid var(--p-gold, #f4d494); outline-offset: 2px; }
 body[data-place] .at-stats span { font-size: 13px; }
+
+/* ---- Odyssey ocean-cabin atmosphere & craft (2026-12-29, Cycle 50):
+   Desktop hero framing keeps the "In the window" card and first shelf heading clear of the City dock,
+   translucent sea-navy glass lets the cabin window breathe, and tactile hover/focus polish honors reduced motion. ---- */
+@media (min-width: 860px) {
+  body[data-place] { --place-h: clamp(400px, 58svh, 640px); }
+  body[data-place] .shell::before { top: calc(var(--place-h) - 140px); }
+}
+body[data-place] .place-title {
+  text-shadow: 0 2px 24px rgba(4, 10, 16, .82), 0 1px 4px rgba(4, 10, 16, .72);
+}
+body[data-place] .place-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 6% 0%, rgba(244, 212, 148, .12) 0%, transparent 56%),
+    radial-gradient(95% 85% at 96% 100%, rgba(74, 168, 194, .11) 0%, transparent 58%),
+    rgba(9, 19, 27, .74);
+  border: 1px solid rgba(244, 212, 148, .28);
+  box-shadow: 0 18px 46px rgba(2, 7, 12, .52), inset 0 1px 0 rgba(251, 241, 221, .14);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  backdrop-filter: blur(14px) saturate(1.18);
+  transition: border-color .28s ease, box-shadow .28s ease;
+}
+body[data-place] .place-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(244, 212, 148, .55) 32%, rgba(164, 218, 232, .38) 72%, transparent 100%);
+  pointer-events: none;
+}
+body[data-place] .place-card:hover {
+  border-color: rgba(244, 212, 148, .44);
+  box-shadow: 0 22px 54px rgba(2, 7, 12, .6), inset 0 1px 0 rgba(251, 241, 221, .2);
+}
+body[data-place] .place-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+body[data-place] .place-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--p-gold, #f4d494);
+  box-shadow: 0 0 10px rgba(244, 212, 148, .75);
+  flex: none;
+}
+body[data-place] .place-go {
+  box-shadow: 0 6px 20px rgba(244, 212, 148, .22);
+  transition: transform .2s cubic-bezier(.22, 1, .36, 1), box-shadow .2s ease, filter .2s ease;
+}
+body[data-place] .place-go:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(244, 212, 148, .34);
+  filter: brightness(1.04);
+}
+body[data-place] .place-also,
+.oy-back {
+  transition: transform .2s cubic-bezier(.22, 1, .36, 1), border-color .2s ease, background .2s ease, color .2s ease;
+}
+body[data-place] .place-also:hover,
+.oy-back:hover {
+  transform: translateY(-1px);
+  border-color: rgba(244, 212, 148, .55);
+  background: rgba(244, 212, 148, .12);
+}
+body[data-place] .place-frame {
+  border-color: rgba(244, 212, 148, .22);
+  box-shadow: 0 8px 22px rgba(2, 7, 12, .36);
+  transition: transform .26s cubic-bezier(.22, 1, .36, 1), border-color .26s ease, box-shadow .26s ease;
+}
+body[data-place] .place-item:hover .place-frame,
+body[data-place] .place-item:focus-visible .place-frame {
+  transform: translateY(-4px);
+  border-color: rgba(244, 212, 148, .52);
+  box-shadow: 0 16px 34px rgba(2, 7, 12, .54), 0 0 0 1px rgba(244, 212, 148, .16);
+}
+body[data-place] .place-item-t {
+  transition: color .2s ease;
+}
+body[data-place] .place-item:hover .place-item-t {
+  color: var(--p-gold, #f4d494);
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-place] .place-card,
+  body[data-place] .place-go,
+  body[data-place] .place-also,
+  body[data-place] .place-frame,
+  body[data-place] .place-item-t,
+  .oy-back { transition: none; }
+  body[data-place] .place-go:hover,
+  body[data-place] .place-also:hover,
+  body[data-place] .place-item:hover .place-frame,
+  body[data-place] .place-item:focus-visible .place-frame,
+  .oy-back:hover { transform: none; }
+}

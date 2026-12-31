@@ -81,3 +81,92 @@ body[data-place] .ae-name:focus-visible { outline: none; box-shadow: none; }
   .ae-step { display: block; position: absolute; z-index: 2; top: 50%; width: 52px; height: 72px; margin-top: -36px; border: 0; border-radius: 14px; background: rgba(6, 10, 14, .5); color: var(--p-gold); cursor: pointer; } .ae-step.prev { left: 14px; } .ae-step.next { right: 404px; }
 }
 @media (prefers-reduced-motion: reduce) { .ae-art, .ae-find, .ae-text, .ae-glow { transition: none; } }
+
+/* Cycle 74 · Aesthetica (The gallery) — lapis-sapphire & tesserae-gold museum glass, desktop dock-clear framing */
+body[data-pillar="aesthetica"][data-place] .hero h1 {
+  text-shadow: 0 2px 24px rgba(8, 10, 16, .94), 0 1px 4px rgba(8, 10, 16, .86);
+}
+
+body[data-pillar="aesthetica"][data-place] .place-shelf h2 {
+  text-shadow: 0 2px 16px rgba(8, 10, 16, .90);
+}
+
+body[data-pillar="aesthetica"][data-place] .place-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 14% 0%, rgba(64, 118, 198, .18), transparent 58%),
+    radial-gradient(90% 80% at 88% 100%, rgba(232, 184, 96, .16), transparent 62%),
+    linear-gradient(180deg, rgba(14, 17, 26, .86), rgba(9, 11, 17, .94));
+  border: 1px solid rgba(236, 194, 114, .28);
+  box-shadow:
+    0 22px 44px -18px rgba(5, 7, 12, .86),
+    inset 0 1px 0 rgba(250, 232, 192, .20);
+  -webkit-backdrop-filter: blur(14px) saturate(1.22);
+  backdrop-filter: blur(14px) saturate(1.22);
+}
+
+body[data-pillar="aesthetica"][data-place] .place-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(240, 198, 116, .66) 30%,
+    rgba(104, 162, 236, .52) 58%,
+    transparent
+  );
+}
+
+body[data-pillar="aesthetica"][data-place] .place-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: #f0c674;
+  box-shadow: 0 0 10px rgba(240, 198, 116, .88);
+}
+
+body[data-pillar="aesthetica"][data-place] .place-item {
+  border-color: rgba(236, 194, 114, .22);
+  background: linear-gradient(180deg, rgba(14, 17, 26, .80), rgba(9, 11, 17, .88));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+body[data-pillar="aesthetica"][data-place] .place-item:hover {
+  border-color: rgba(240, 198, 116, .54);
+  box-shadow: 0 12px 24px -12px rgba(5, 7, 12, .82), 0 0 16px -6px rgba(232, 184, 96, .38);
+}
+
+body[data-pillar="aesthetica"][data-place] .place-go,
+body[data-pillar="aesthetica"][data-place] .place-also {
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+body[data-pillar="aesthetica"][data-place] .place-go:hover {
+  box-shadow: 0 12px 24px -10px rgba(232, 184, 96, .56);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-pillar="aesthetica"][data-place] .place-item:hover,
+  body[data-pillar="aesthetica"][data-place] .place-go:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@media (min-width: 900px) {
+  body[data-pillar="aesthetica"][data-place] {
+    --place-h: clamp(440px, 60svh, 540px);
+  }
+  body[data-pillar="aesthetica"][data-place] .shell::before {
+    top: calc(var(--place-h) - 88px);
+  }
+}

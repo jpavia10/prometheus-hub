@@ -140,3 +140,71 @@ body[data-place] #app .qm-corridor .kv > span:first-child { flex: 1 1 200px; min
 #qm-more-in { margin-top: 8px; }
 body[data-place] #app .kv[hidden] { display: none; }
 .qm-fold { margin-top: 10px; }
+
+/* ---------- Quartermaster supply-office atmosphere & desktop framing (Cycle 63, 2026-12-29) ---------- */
+@media (min-width: 900px) {
+  body[data-pillar="quartermaster"][data-place] { --place-h: clamp(440px, 57svh, 520px); }
+  body[data-pillar="quartermaster"][data-place] .shell::before { top: calc(var(--place-h) - 64px); }
+}
+body[data-pillar="quartermaster"][data-place] .hero h1 {
+  text-shadow: 0 2px 18px rgba(4, 10, 12, .90), 0 0 26px rgba(92, 214, 184, .22);
+}
+body[data-pillar="quartermaster"][data-place] .place-shelf h2 {
+  text-shadow: 0 2px 14px rgba(4, 10, 12, .75);
+}
+body[data-pillar="quartermaster"][data-place] .place-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(115% 130% at 96% 0%, rgba(92, 214, 184, .13), transparent 56%),
+    radial-gradient(85% 110% at 4% 110%, rgba(244, 212, 148, .10), transparent 58%),
+    linear-gradient(168deg, rgba(12, 22, 25, .82), rgba(7, 12, 16, .91));
+  backdrop-filter: blur(14px) saturate(1.18);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  border: 1px solid rgba(92, 214, 184, .26);
+  box-shadow:
+    0 22px 48px -24px rgba(0, 0, 0, .85),
+    0 0 30px -18px rgba(92, 214, 184, .34),
+    inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+body[data-pillar="quartermaster"][data-place] .place-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 18px; right: 18px; height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(244, 212, 148, .62) 28%, rgba(92, 214, 184, .68) 72%, transparent);
+}
+body[data-pillar="quartermaster"][data-place] .place-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+body[data-pillar="quartermaster"][data-place] .place-kicker::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #5cd6b8;
+  box-shadow: 0 0 10px rgba(92, 214, 184, .9), 0 0 18px rgba(92, 214, 184, .5);
+}
+body[data-pillar="quartermaster"][data-place] .place-item {
+  border-color: rgba(92, 214, 184, .18);
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s cubic-bezier(.2, .8, .2, 1);
+}
+body[data-pillar="quartermaster"][data-place] .place-item:hover {
+  border-color: rgba(92, 214, 184, .48);
+  box-shadow: 0 16px 34px -18px rgba(0, 0, 0, .85), 0 0 22px -10px rgba(92, 214, 184, .38);
+}
+body[data-pillar="quartermaster"][data-place] .place-now .place-acts :is(.place-go, .place-also) {
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease, transform .2s ease;
+}
+body[data-pillar="quartermaster"][data-place] .place-now .place-acts .place-go:hover {
+  box-shadow: 0 0 20px -4px rgba(244, 212, 148, .55);
+}
+body[data-pillar="quartermaster"][data-place] .place-now .place-acts .place-also:hover {
+  border-color: rgba(92, 214, 184, .46);
+  box-shadow: 0 0 16px -6px rgba(92, 214, 184, .36);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-pillar="quartermaster"][data-place] .place-item:hover { transform: translateY(-3px); }
+  body[data-pillar="quartermaster"][data-place] .place-now .place-acts :is(.place-go, .place-also):hover { transform: translateY(-1px); }
+}

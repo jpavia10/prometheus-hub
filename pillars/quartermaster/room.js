@@ -21,6 +21,14 @@
   const SHELF_ROWS = [685, 725, 765, 805], SHELF_X = [452, 590], SHELVES = [[445, 670], [665, 670], [665, 840], [445, 840]].map(([x, y]) => uv(x, y));
   const PAN_DRIVE = uv(140, 988), PAN_SHIP = uv(272, 983), SCALE = [[100, 860], [310, 860], [310, 1030], [100, 1030]].map(([x, y]) => uv(x, y));
   const CASES = [[335, 960], [750, 985], [750, 1120], [335, 1070]].map(([x, y]) => uv(x, y));
+  const OFFICE_MOTES = Array.from({ length: 18 }, (_, i) => ({
+    u: 0.08 + ((i * 0.193 + 0.05) % 0.84),
+    v: 0.20 + ((i * 0.251 + 0.08) % 0.56),
+    r: 0.9 + (i % 3) * 0.45,
+    sp: 0.008 + (i % 4) * 0.003,
+    ph: i * 1.41,
+    gold: i < 7,
+  }));
   const scr = (S, p) => S.at(p[0], p[1]);
   const inside = (x, y, Q2) => { let c = false; for (let i = 0, j = Q2.length - 1; i < Q2.length; j = i++) { const a = Q2[i], b = Q2[j]; if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
   const tab = (id, sel) => { const b = document.getElementById(id); if (b) b.click(); requestAnimationFrame(() => { const el = sel && document.querySelector(sel); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView({ block: "start" })); }); };
@@ -60,7 +68,13 @@
       const X = read(), t = S.t, k = S.per(1 / W);
       /* the map: a route per corridor with stops on it */
       const home = scr(S, uv(...HOME));
-      g.save(); g.globalCompositeOperation = "lighter"; const hg = g.createRadialGradient(home[0], home[1], 0, home[0], home[1], Math.max(10, 26 * k)); hg.addColorStop(0, `rgba(160,255,240,${0.55 * S.fade})`); hg.addColorStop(1, "rgba(120,240,230,0)"); g.fillStyle = hg; g.fillRect(home[0] - 40, home[1] - 40, 80, 80); g.restore();
+      g.save(); g.globalCompositeOperation = "lighter"; const hg = g.createRadialGradient(home[0], home[1], 0, home[0], home[1], Math.max(10, 26 * k)); hg.addColorStop(0, `rgba(160,255,240,${0.55 * S.fade})`); hg.addColorStop(1, "rgba(120,240,230,0)"); g.fillStyle = hg; g.fillRect(home[0] - 40, home[1] - 40, 80, 80);
+      if (!S.still) {
+        const ph = (t * 0.28) % 1, rr = (8 + ph * 42) * Math.max(0.7, k * 1.2);
+        g.strokeStyle = `rgba(140,255,235,${(0.32 * (1 - ph) * S.fade).toFixed(3)})`; g.lineWidth = 1.2;
+        g.beginPath(); g.ellipse(home[0], home[1], rr, rr * 0.44, 0, 0, Math.PI * 2); g.stroke();
+      }
+      g.restore();
       const placed = [];
       for (const c of Q.corridors) {
         const end = ENDS[c.id]; if (!end) continue;
@@ -68,7 +82,7 @@
         if (!n && !on) { g.save(); g.globalAlpha = 0.5 * S.fade; g.setLineDash([3, 5]); g.strokeStyle = "#9fe9e0"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(home[0], home[1]); g.quadraticCurveTo(mid[0], mid[1], e[0], e[1]); g.stroke(); g.restore();
           /* an empty corridor still names where it goes, where its name fits */
           const lab = short(c); g.save(); g.globalAlpha = S.fade; g.font = `600 13px ${SANS}`; const w = g.measureText(lab).width + 16, x = clamp(e[0] - w / 2, 6, S.w - w - 6), y = e[1] + 8;
-          if (!covered(S, x, y, w, 24) && !placed.some((b) => x < b[0] + b[2] + 4 && x + w > b[0] - 4 && y < b[1] + 28 && y + 24 > b[1] - 4)) { placed.push([x, y, w]); g.fillStyle = "rgba(6,16,18,.72)"; g.beginPath(); g.roundRect(x, y, w, 24, 12); g.fill(); g.fillStyle = "#bfe9e2"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, y + 12.5); }
+          if (!covered(S, x, y, w, 24) && !placed.some((b) => x < b[0] + b[2] + 4 && x + w > b[0] - 4 && y < b[1] + 28 && y + 24 > b[1] - 4)) { placed.push([x, y, w]); g.fillStyle = "rgba(6,16,18,.80)"; g.beginPath(); g.roundRect(x, y, w, 24, 12); g.fill(); g.strokeStyle = "rgba(159,233,224,.36)"; g.lineWidth = 1; g.stroke(); g.fillStyle = "#bfe9e2"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, y + 12.5); }
           g.restore(); continue; }
         g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round"; g.shadowColor = on ? "#ffd27a" : "#6ff0e0"; g.shadowBlur = 10;
         g.strokeStyle = on ? `rgba(255,214,140,${0.95 * S.fade})` : `rgba(130,250,235,${0.8 * S.fade})`; g.lineWidth = Math.max(2, 3.2 * k); g.beginPath(); g.moveTo(home[0], home[1]); g.quadraticCurveTo(mid[0], mid[1], e[0], e[1]); g.stroke();
@@ -77,7 +91,7 @@
         /* the count at the route's end */
         const lab = `${short(c)} · ${n}`;
         g.save(); g.globalAlpha = S.fade; g.font = `${on ? 700 : 600} 13px ${SANS}`; const w = g.measureText(lab).width + 16, x = clamp(e[0] - w / 2, 6, S.w - w - 6), y = e[1] + 8;
-        if (!covered(S, x, y, w, 24)) { placed.push([x, y, w]); g.fillStyle = on ? "rgba(40,30,12,.9)" : "rgba(6,16,18,.82)"; g.beginPath(); g.roundRect(x, y, w, 24, 12); g.fill(); g.fillStyle = on ? "#ffd27a" : "#a8fff0"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, y + 12.5); }
+        if (!covered(S, x, y, w, 24)) { placed.push([x, y, w]); g.fillStyle = on ? "rgba(40,30,12,.9)" : "rgba(6,16,18,.84)"; g.beginPath(); g.roundRect(x, y, w, 24, 12); g.fill(); g.strokeStyle = on ? "rgba(255,210,122,.55)" : "rgba(140,255,235,.42)"; g.lineWidth = 1; g.stroke(); g.fillStyle = on ? "#ffd27a" : "#a8fff0"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, y + 12.5); }
         g.restore();
       }
       /* the shelves: one amber light per consumable below par */
@@ -86,7 +100,7 @@
         const row = SHELF_ROWS[i % 4], col = SHELF_X[0] + ((SHELF_X[1] - SHELF_X[0]) * (Math.floor(i / 4) + 0.5)) / 3, q = scr(S, uv(col, row + 10)), r = Math.max(8, 16 * k) * (S.still ? 1 : 0.85 + 0.15 * Math.sin(t * 2 + i));
         g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); gr.addColorStop(0, `rgba(255,180,80,${0.75 * S.fade})`); gr.addColorStop(1, "rgba(255,160,60,0)"); g.fillStyle = gr; g.fillRect(q[0] - r, q[1] - r, r * 2, r * 2); g.restore();
       }
-      if (X.low.length) { const q = scr(S, uv(520, 845)), lab = `${X.low.length} below par`; g.save(); g.globalAlpha = S.fade; g.font = `600 13px ${SANS}`; const w = g.measureText(lab).width + 16, x = clamp(q[0] - w / 2, 6, S.w - w - 6); if (!covered(S, x, q[1], w, 24)) { g.fillStyle = "rgba(20,12,4,.85)"; g.beginPath(); g.roundRect(x, q[1], w, 24, 12); g.fill(); g.fillStyle = "#ffcf8a"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, q[1] + 12.5); } g.restore(); }
+      if (X.low.length) { const q = scr(S, uv(520, 845)), lab = `${X.low.length} below par`; g.save(); g.globalAlpha = S.fade; g.font = `600 13px ${SANS}`; const w = g.measureText(lab).width + 16, x = clamp(q[0] - w / 2, 6, S.w - w - 6); if (!covered(S, x, q[1], w, 24)) { g.fillStyle = "rgba(20,12,4,.86)"; g.beginPath(); g.roundRect(x, q[1], w, 24, 12); g.fill(); g.strokeStyle = "rgba(255,207,138,.44)"; g.lineWidth = 1; g.stroke(); g.fillStyle = "#ffcf8a"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, q[1] + 12.5); } g.restore(); }
       /* the pass road: headlights come down it when a run is planned within the week */
       const soon = X.next && days(X.next.date) <= 7, pts = ROAD.map((p) => scr(S, p));
       if (soon || X.due.length) {
@@ -96,6 +110,19 @@
       }
       /* the scale: the pan that wins glows, drive on the left, ship on the right */
       if (X.v) { const pan = scr(S, X.v.recommendation === "ship" ? PAN_SHIP : PAN_DRIVE), r = Math.max(16, 44 * k) * (S.still ? 1 : 1 + 0.06 * Math.sin(t * 1.5)); g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(pan[0], pan[1], 0, pan[0], pan[1], r); gr.addColorStop(0, `rgba(255,214,140,${(0.5 + 0.3 * Math.exp(-(t - flash) * 2)) * S.fade})`); gr.addColorStop(1, "rgba(255,200,120,0)"); g.fillStyle = gr; g.fillRect(pan[0] - r, pan[1] - r, r * 2, r * 2); g.restore(); }
+      /* subtle terrain-teal & desk-lamp motes drifting in the supply office (skipped under reduced motion) */
+      if (!S.still) {
+        g.save(); g.globalCompositeOperation = "lighter";
+        for (const m of OFFICE_MOTES) {
+          const dv = (m.v - ((t * m.sp) % 0.56) + 0.56) % 0.56 + 0.20;
+          const mx = (m.u + 0.01 * Math.sin(t * 0.52 + m.ph)) * S.w;
+          const my = dv * S.h;
+          const a = (0.11 + 0.14 * (0.5 + 0.5 * Math.sin(t * 1.05 + m.ph))) * S.fade;
+          g.fillStyle = m.gold ? `rgba(255,216,148,${a.toFixed(3)})` : `rgba(128,245,226,${a.toFixed(3)})`;
+          g.beginPath(); g.arc(mx, my, m.r, 0, Math.PI * 2); g.fill();
+        }
+        g.restore();
+      }
     },
   };
   function hit(x, y, S) {

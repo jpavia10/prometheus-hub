@@ -746,3 +746,112 @@ html.is-embed .p-practice { display: none; }
 @media (prefers-reduced-motion: reduce) { .p-pips i, .p-slip-btn, .p-slip-log-go, .p-step { transition: none; } }
 @media (min-width: 860px) { .p-practice { margin-top: -20px; } .p-slip { padding: 20px 22px 14px; } }
 body[data-place] #app p.pk-cp-readout { font-size: 13px; }
+
+/* ---- Piano moonlit Rio-lounge atmosphere & craft (2026-12-29, Cycle 51):
+   Desktop hero framing keeps the "On the stand tonight" card clear of the City dock and reveals the "Tonight's practice"
+   parchment slip above the fold; translucent rose-lamp & bay-indigo glass lets the studio breathe; honors reduced motion. ---- */
+@media (min-width: 860px) {
+  body[data-place] { --place-h: clamp(390px, 55svh, 610px); }
+  body[data-place] .shell::before { top: calc(var(--place-h) - 140px); }
+}
+body[data-place].pk-v2 .shell > .hero h1 {
+  text-shadow: 0 2px 24px rgba(4, 9, 14, .95), 0 0 32px rgba(255, 170, 215, .24), 0 1px 3px rgba(4, 9, 14, .85);
+}
+body[data-place] .place-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 88% at 10% 0%, rgba(255, 170, 215, .14) 0%, transparent 58%),
+    radial-gradient(95% 80% at 94% 100%, rgba(116, 166, 224, .11) 0%, transparent 60%),
+    rgba(9, 17, 27, .74);
+  border: 1px solid rgba(244, 212, 148, .3);
+  box-shadow: 0 20px 48px rgba(2, 6, 12, .58), inset 0 1px 0 rgba(255, 240, 232, .16);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  backdrop-filter: blur(14px) saturate(1.18);
+  transition: border-color .28s ease, box-shadow .28s ease;
+}
+body[data-place] .place-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 186, 222, .62) 28%, rgba(244, 212, 148, .72) 55%, rgba(154, 198, 242, .42) 80%, transparent 100%);
+  pointer-events: none;
+}
+body[data-place] .place-card:hover {
+  border-color: rgba(244, 212, 148, .48);
+  box-shadow: 0 24px 56px rgba(2, 6, 12, .66), 0 0 28px -14px rgba(255, 170, 215, .32), inset 0 1px 0 rgba(255, 244, 236, .22);
+}
+body[data-place] .place-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+body[data-place] .place-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffb2d8;
+  box-shadow: 0 0 10px rgba(255, 170, 215, .85);
+  flex: none;
+}
+body[data-place] .place-go {
+  box-shadow: 0 8px 22px rgba(244, 212, 148, .26);
+  transition: transform .2s cubic-bezier(.22, 1, .36, 1), box-shadow .2s ease, filter .2s ease;
+}
+body[data-place] .place-go:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(244, 212, 148, .38);
+  filter: brightness(1.04);
+}
+body[data-place] .place-also {
+  transition: transform .2s cubic-bezier(.22, 1, .36, 1), border-color .2s ease, background .2s ease;
+}
+body[data-place] .place-also:hover {
+  transform: translateY(-1px);
+  border-color: rgba(244, 212, 148, .58);
+  background: rgba(244, 212, 148, .12);
+}
+body[data-place] .place-frame {
+  border-color: rgba(244, 212, 148, .22);
+  box-shadow: 0 8px 22px rgba(2, 6, 12, .38);
+  transition: transform .26s cubic-bezier(.22, 1, .36, 1), border-color .26s ease, box-shadow .26s ease;
+}
+body[data-place] .place-item:hover .place-frame,
+body[data-place] .place-item:focus-visible .place-frame {
+  transform: translateY(-4px);
+  border-color: rgba(244, 212, 148, .54);
+  box-shadow: 0 16px 34px rgba(2, 6, 12, .56), 0 0 0 1px rgba(255, 170, 215, .2);
+}
+body[data-place] .place-item b {
+  transition: color .2s ease;
+}
+body[data-place] .place-item:hover b {
+  color: var(--p-gold, #f4d494);
+}
+body[data-place] .p-slip {
+  transition: box-shadow .28s ease;
+}
+body[data-place] .p-slip:hover {
+  box-shadow: 0 26px 48px -22px #000, inset 3px 0 0 rgba(91, 29, 71, .48), inset 0 0 0 1px rgba(255, 255, 255, .48);
+}
+body[data-place] .p-slip-rep:hover,
+body[data-place] .p-slip-log-go:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-place] .place-card,
+  body[data-place] .place-go,
+  body[data-place] .place-also,
+  body[data-place] .place-frame,
+  body[data-place] .place-item b,
+  body[data-place] .p-slip { transition: none; }
+  body[data-place] .place-go:hover,
+  body[data-place] .place-also:hover,
+  body[data-place] .place-item:hover .place-frame,
+  body[data-place] .place-item:focus-visible .place-frame,
+  body[data-place] .p-slip-rep:hover,
+  body[data-place] .p-slip-log-go:hover { transform: none; }
+}

@@ -21,6 +21,20 @@
   const LANTERN = uv(734, 925), RADIO = box(855, 800, 910, 965);
   const CANS = [uv(955, 880), uv(1030, 890), uv(820, 1240), uv(990, 1250), uv(670, 1250), uv(610, 1180)];
   const CAN_AREA = box(580, 790, 1080, 1390);
+  const STORM_RAIN = Array.from({ length: 24 }, (_, i) => ({
+    u: (i * 0.137 + 0.04) % 1,
+    v: (i * 0.219 + 0.09) % 1,
+    len: 14 + (i % 4) * 5,
+    sp: 0.42 + (i % 5) * 0.09,
+    a: 0.11 + (i % 3) * 0.045,
+  }));
+  const LANTERN_MOTES = Array.from({ length: 18 }, (_, i) => ({
+    dx: ((i * 0.231 + 0.07) % 1 - 0.5) * 0.28,
+    dy: ((i * 0.317 + 0.13) % 1) * 0.26,
+    r: 0.9 + (i % 3) * 0.45,
+    sp: 0.014 + (i % 4) * 0.004,
+    ph: i * 1.37,
+  }));
   const scr = (S, p) => S.at(p[0], p[1]);
   const inside = (x, y, Q) => { let c = false; for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) { const a = Q[i], b = Q[j]; if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
   const reveal = (sel) => requestAnimationFrame(() => { const el = document.querySelector(sel); if (el) (PK.reveal ? PK.reveal(el) : el.scrollIntoView({ block: "start" })); });
@@ -31,7 +45,7 @@
     if (S.t - coverAt > 0.5 || S.t < coverAt) { coverAt = S.t; covers = [...document.querySelectorAll(".hero h1, .hero .kicker, [data-place-now] > *")].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height); }
     return covers.some((r) => x < r.right + 4 && x + w > r.left - 4 && y < r.bottom + 4 && y + ht > r.top - 4);
   }
-  function pill(g, S, x, y, txt, col) { g.save(); g.globalAlpha = S.fade; g.font = `600 13px ${SANS}`; const w = g.measureText(txt).width + 18, X = clamp(x - w / 2, 6, S.w - w - 6); if (!covered(S, X, y, w, 26)) { g.fillStyle = "rgba(10,10,16,.84)"; g.beginPath(); g.roundRect(X, y, w, 26, 13); g.fill(); g.fillStyle = col || "#fbf1dd"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(txt, X + 9, y + 13.5); } g.restore(); }
+  function pill(g, S, x, y, txt, col) { g.save(); g.globalAlpha = S.fade; g.font = `600 13px ${SANS}`; const w = g.measureText(txt).width + 18, X = clamp(x - w / 2, 6, S.w - w - 6); if (!covered(S, X, y, w, 26)) { g.fillStyle = "rgba(12,14,20,.82)"; g.beginPath(); g.roundRect(X, y, w, 26, 13); g.fill(); g.strokeStyle = "rgba(244,212,148,.34)"; g.lineWidth = 1; g.stroke(); g.fillStyle = col || "#fbf1dd"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(txt, X + 9, y + 13.5); } g.restore(); }
 
   function wx() { try { const w = JSON.parse(localStorage.getItem("prometheus.shared.wx") || "null"); return w && Date.now() - Date.parse(w.fetchedAt) < 6 * 3600e3 ? w : null; } catch (_) { return null; } }
   function read() {
@@ -59,12 +73,44 @@
     draw(g, S) {
       const X = read(), t = S.t, k = S.per(1 / W); Snow = t;
       /* the storm in the window: lightning when an alert is out or storm words are forecast */
+      /* slanted ridge rain streaks clipped inside the storm window (skipped under reduced motion) */
+      if (!S.still) {
+        const wq = WINDOW.map((p) => scr(S, p));
+        const wx0 = Math.min(wq[0][0], wq[3][0]), wx1 = Math.max(wq[1][0], wq[2][0]);
+        const wy0 = Math.min(wq[0][1], wq[1][1]), wy1 = Math.max(wq[2][1], wq[3][1]);
+        const ww = wx1 - wx0, wh = wy1 - wy0;
+        if (ww > 20 && wh > 20) {
+          g.save();
+          g.beginPath(); wq.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.clip();
+          g.lineCap = "round"; g.lineWidth = 1;
+          for (const d of STORM_RAIN) {
+            const ry = wy0 + (((d.v + t * d.sp) % 1) * (wh + d.len)) - d.len;
+            const rx = wx0 + (((d.u - t * d.sp * 0.18) % 1 + 1) % 1) * ww;
+            g.strokeStyle = `rgba(186,210,242,${(d.a * S.fade).toFixed(3)})`;
+            g.beginPath(); g.moveTo(rx, ry); g.lineTo(rx - d.len * 0.24, ry + d.len); g.stroke();
+          }
+          g.restore();
+        }
+      }
       const storm = X.weather && ((X.weather.alerts || []).length || (X.weather.windMph || 0) >= 30);
       if (storm && !S.still) { const ph = (t * 0.37) % 1; if (ph < 0.06) { const q = WINDOW.map((p) => scr(S, p)), a = (0.06 - ph) / 0.06; g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.35 * a * S.fade; g.fillStyle = "#cfd8ff"; g.beginPath(); q.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.fill(); g.restore(); } }
       if (X.weather && (X.weather.alerts || []).length) { const q = scr(S, uv(725, 400)); pill(g, S, q[0], q[1] - 34, X.weather.alerts[0], "#c9d4ff"); }
       /* the lantern: as bright as the 72-hour bag is checked */
       { const c = scr(S, LANTERN), share = X.bagList.length ? X.bagDone / X.bagList.length : 0, r = S.per(0.07 + 0.14 * share) * (S.still ? 1 : 0.94 + 0.06 * Math.sin(t * 5.3) + 0.03 * Math.sin(t * 13));
         g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], r); gr.addColorStop(0, `rgba(255,205,130,${(0.25 + 0.45 * share + 0.3 * Math.exp(-(t - flash) * 2)) * S.fade})`); gr.addColorStop(1, "rgba(255,180,100,0)"); g.fillStyle = gr; g.fillRect(c[0] - r, c[1] - r, r * 2, r * 2); g.restore();
+        if (!S.still) {
+          g.save(); g.globalCompositeOperation = "lighter";
+          for (const m of LANTERN_MOTES) {
+            const rise = (m.dy + t * m.sp) % 0.26;
+            const mx = c[0] + (m.dx + 0.012 * Math.sin(t * 0.8 + m.ph)) * S.w;
+            const my = c[1] + S.per(0.04) - rise * S.h;
+            const fadeY = Math.sin((rise / 0.26) * Math.PI);
+            const a = (0.14 + 0.22 * fadeY) * (0.65 + 0.35 * share) * S.fade;
+            g.fillStyle = `rgba(255,214,148,${a.toFixed(3)})`;
+            g.beginPath(); g.arc(mx, my, m.r, 0, Math.PI * 2); g.fill();
+          }
+          g.restore();
+        }
         pill(g, S, c[0], c[1] - S.per(0.06) - 30, `72-hour bag · ${X.bagDone} of ${X.bagList.length} ticked`, share >= 0.8 ? "#9ff0c0" : "#ffd9a0"); }
       /* the go-bag: under 25 lb, over it, over 30 */
       /* the go-bag: lit as soon as anything is in it, brighter for a moment when you pack something; green under 25 lb, amber over, red over 30 */

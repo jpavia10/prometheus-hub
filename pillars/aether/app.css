@@ -225,3 +225,98 @@ body[data-place] #app button.ae-corr .ae-go { flex: none; font: 500 14px var(--s
 @media (min-width: 860px) { .ae-dash { margin-top: -20px; } body[data-place] .ae-dash .ae-desk { padding: 20px 22px 16px; } }
 html.is-embed .ae-dash { display: none; }
 body[data-place] #app .chip { min-width: 44px; justify-content: center; }
+
+/* 2026-12-29 (Cycle 59): Aether desktop framing, frosted ridge-twilight glass, and shelf hover craft.
+   Scoped to body[data-pillar="aether"][data-place] so kit/place.css and mobile framing stay intact. */
+@media (min-width: 900px) {
+  body[data-pillar="aether"][data-place] { --place-h: clamp(420px, 56svh, 540px); }
+  body[data-pillar="aether"][data-place] .shell::before { top: calc(var(--place-h) - 140px); }
+}
+body[data-pillar="aether"][data-place] .hero h1 {
+  text-shadow: 0 2px 26px rgba(4, 8, 16, .92), 0 0 20px rgba(255, 208, 128, .20);
+}
+body[data-pillar="aether"][data-place] .place-shelf h2 {
+  text-shadow: 0 2px 18px rgba(4, 8, 16, .88);
+}
+body[data-pillar="aether"][data-place] .place-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(115% 88% at 10% 0%, rgba(255, 204, 118, .12), transparent 56%),
+    radial-gradient(95% 95% at 96% 100%, rgba(56, 217, 169, .08), transparent 58%),
+    linear-gradient(180deg, rgba(12, 19, 30, .82), rgba(6, 10, 18, .90));
+  border-color: rgba(244, 212, 148, .28);
+  -webkit-backdrop-filter: blur(14px) saturate(1.16);
+  backdrop-filter: blur(14px) saturate(1.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 184, .18),
+    0 24px 48px -24px rgba(0, 0, 0, .86),
+    0 0 36px -22px rgba(56, 217, 169, .24);
+}
+body[data-pillar="aether"][data-place] .place-card::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 208, 128, .72), rgba(110, 240, 220, .52) 56%, transparent 92%);
+}
+body[data-pillar="aether"][data-place] .place-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+body[data-pillar="aether"][data-place] .place-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6ef0dc;
+  box-shadow: 0 0 10px rgba(110, 240, 220, .85);
+}
+body[data-pillar="aether"][data-place] .ae-dash .ae-desk {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  background: radial-gradient(120% 80% at 85% 0%, rgba(56, 217, 169, .09), transparent 55%), rgba(10, 16, 26, .86);
+}
+body[data-pillar="aether"][data-place] .place-btn,
+body[data-pillar="aether"][data-place] .place-btn-2,
+body[data-pillar="aether"][data-place] .ae-dash .ae-save {
+  transition: transform .18s cubic-bezier(.2, .8, .2, 1), box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+body[data-pillar="aether"][data-place] .place-btn:hover,
+body[data-pillar="aether"][data-place] .ae-dash .ae-save:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), 0 12px 26px -12px rgba(244, 212, 148, .52);
+}
+body[data-pillar="aether"][data-place] .place-btn-2:hover {
+  transform: translateY(-1px);
+  border-color: rgba(110, 240, 220, .48);
+  background: rgba(110, 240, 220, .10);
+}
+body[data-pillar="aether"][data-place] .place-item {
+  transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s ease;
+}
+body[data-pillar="aether"][data-place] .place-item:hover {
+  transform: translateY(-3px);
+}
+body[data-pillar="aether"][data-place] .place-item:hover canvas,
+body[data-pillar="aether"][data-place] .place-item:hover img {
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .82), 0 0 0 1px rgba(110, 240, 220, .38);
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-pillar="aether"][data-place] .place-btn,
+  body[data-pillar="aether"][data-place] .place-btn-2,
+  body[data-pillar="aether"][data-place] .ae-dash .ae-save,
+  body[data-pillar="aether"][data-place] .place-item {
+    transition: none;
+  }
+  body[data-pillar="aether"][data-place] .place-btn:hover,
+  body[data-pillar="aether"][data-place] .place-btn-2:hover,
+  body[data-pillar="aether"][data-place] .ae-dash .ae-save:hover,
+  body[data-pillar="aether"][data-place] .place-item:hover {
+    transform: none;
+  }
+}

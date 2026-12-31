@@ -25,6 +25,10 @@
   const inside = (x, y, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
   const scr = (S, P) => P.map((p) => S.at(p[0], p[1]));
   const painting = new Image(); painting.decoding = "async"; painting.src = "../../art/worlds/world_odyssey.webp";
+  /* subtle sunlit sea-air motes drifting inside the cabin window light (skipped under reduced motion) */
+  const MOTES = Array.from({ length: 12 }, (_, i) => ({ x: (i * 0.271 + 0.08) % 1, y: (i * 0.389 + 0.14) % 1, r: 1.1 + (i % 3) * 0.55, vx: 0.008 + (i % 4) * 0.003, vy: -0.004 - (i % 3) * 0.002, ph: i * 1.17 }));
+  const moteSpr = document.createElement("canvas"); moteSpr.width = moteSpr.height = 24;
+  { const mg = moteSpr.getContext("2d"), gr = mg.createRadialGradient(12, 12, 0, 12, 12, 12); gr.addColorStop(0, "rgba(255,244,218,.88)"); gr.addColorStop(0.45, "rgba(244,212,148,.34)"); gr.addColorStop(1, "rgba(244,212,148,0)"); mg.fillStyle = gr; mg.fillRect(0, 0, 24, 24); }
 
   /* ---------- the trips in the window: the ones with photos, newest first ---------- */
   const withPhotos = () => O.trips().filter((t) => O.photos(t.id).length).sort((a, b) => b.start.localeCompare(a.start));
@@ -90,13 +94,21 @@
       g.save(); g.beginPath(); q.forEach((v, k) => (k ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath(); g.clip();
       const top = Math.min(q[0][1], q[1][1]), bot = Math.max(q[2][1], q[3][1]), sh = g.createLinearGradient(0, top, 0, bot); sh.addColorStop(0, "rgba(220,240,245,.16)"); sh.addColorStop(0.5, "rgba(220,240,245,0)"); sh.addColorStop(1, "rgba(10,30,40,.18)"); g.fillStyle = sh; g.fillRect(q[0][0], top, q[1][0] - q[0][0], bot - top);
       if (!S.still) { const span = q[1][0] - q[0][0], x = q[0][0] + ((t * 0.035) % 1.4 - 0.2) * span, r = g.createLinearGradient(x - 60, 0, x + 60, 0); r.addColorStop(0, "rgba(255,255,255,0)"); r.addColorStop(0.5, "rgba(255,255,255,.07)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.transform(1, 0, -0.35, 1, 0, 0); g.fillRect(x - 60 + top * 0.35, top, 120, bot - top); }
+      if (!S.still) {
+        const span = q[1][0] - q[0][0], hspan = bot - top;
+        for (const m of MOTES) {
+          const mx = q[0][0] + (((m.x + t * m.vx) % 1 + 1) % 1) * span, my = top + (((m.y + t * m.vy) % 1 + 1) % 1) * hspan;
+          const tw = 0.22 + 0.28 * (0.5 + 0.5 * Math.sin(t * 0.9 + m.ph)), sz = m.r * 5.2;
+          g.save(); g.globalAlpha = S.fade * tw; g.drawImage(moteSpr, mx - sz * 0.5, my - sz * 0.5, sz, sz); g.restore();
+        }
+      }
       g.restore();
       /* what stands in front of the glass, from the painting itself */
       again(g, S, HOUSE); for (const hd of HANDLE) again(g, S, hd);
       const tr = trip(), cap = `${p.cap}`, when = monY(p.at), x0 = Math.max(q[3][0] + 14, 12), y0 = innerWidth > innerHeight * 1.05 ? Math.max(q[0][1], 64) + 14 : Math.min(q[3][1], q[2][1]) - 46;   /* a wide screen: up in the glass, clear of the card */
       g.font = "500 13px system-ui, -apple-system, Segoe UI, sans-serif"; const maxW = Math.min(innerWidth - 24, (q[2][0] - x0) * 0.62); let c1 = cap; while (c1.length > 4 && g.measureText(c1).width > maxW - 24) c1 = c1.slice(0, -2); if (c1 !== cap) c1 = c1.trimEnd() + "…";
       const w1 = Math.max(g.measureText(c1).width, g.measureText(tr ? `${tr.name.split(/ — | – /)[0]} · ${when}` : when).width) + 24;
-      g.fillStyle = "rgba(6,13,19,.72)"; g.beginPath(); g.roundRect(x0, y0, w1, 40, 10); g.fill();
+      g.fillStyle = "rgba(6,13,19,.76)"; g.beginPath(); g.roundRect(x0, y0, w1, 40, 10); g.fill(); g.strokeStyle = "rgba(244,212,148,.38)"; g.lineWidth = 1; g.stroke();
       g.fillStyle = "#fbf1dd"; g.textBaseline = "middle"; g.textAlign = "left"; g.fillText(c1, x0 + 12, y0 + 13); g.fillStyle = "#f4d494"; g.fillText(tr ? `${tr.name.split(/ — | – /)[0]} · ${when}` : when, x0 + 12, y0 + 29);
     },
   };

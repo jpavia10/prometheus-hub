@@ -96,6 +96,14 @@ function start() {
 
   /* ---------- the scene ---------- */
   let litAt = -10, comet = null, flash = -10, hover = -1, shownKey = "", inkAt = -10, motes = [], flipT = -1, flipDir = 0, dragX = 0, dragging = false, S0 = null, phase = 0;
+  /* slow golden dust motes suspended in the painted hall's upper light (skipped under reduced motion) */
+  const hallMotes = Array.from({ length: 18 }, (_, k) => ({
+    u: 0.08 + ((k * 0.381966) % 0.84),
+    v: 0.12 + ((k * 0.618034) % 0.46),
+    r: 0.0045 + (k % 4) * 0.0014,
+    sp: 0.22 + (k % 5) * 0.07,
+    ph: k * 1.37,
+  }));
   function choose(k, S) {
     if (k < 0 || !map[k]) return; const same = k === sel; sel = k; turn = same ? turn + 1 : 0; litAt = S.t; pick = null;
     const m = map[k], c = m.fig.stars.reduce((a, p) => [a[0] + p[0] / m.fig.stars.length, a[1] + p[1] / m.fig.stars.length], [0, 0]); comet = { from: c, t0: S.t };
@@ -122,7 +130,7 @@ function start() {
         const lit = k === sel, P = m.fig.stars.map((p) => S.at(p[0], p[1])), base = S.per(0.016);
         /* the lines: lit gold for the chosen one (drawn on, star to star), a slow breath for the one being suggested */
         const breath = still ? (sel < 0 ? 0.7 : 0) : sel < 0 && map.length ? (Math.floor(t / 4.2) % map.length === k ? Math.pow(Math.sin(((t % 4.2) / 4.2) * Math.PI), 2) : 0) : 0;
-        const grow = lit ? (still ? 1 : clamp((t - litAt) / 0.7, 0, 1)) : 0, la = lit ? 0.95 : k === hover ? 0.55 : breath * 0.42;
+        const grow = lit ? (still ? 1 : clamp((t - litAt) / 0.7, 0, 1)) : 0, la = lit ? 0.96 : k === hover ? 0.62 : breath * 0.52;
         if (la > 0.02) {
           g.save(); g.lineCap = "round"; g.strokeStyle = `rgba(255,222,150,${(la * F).toFixed(3)})`; g.lineWidth = lit ? 1.9 : 1.4; I.glow(g, "rgba(255,200,110,.9)", lit ? 10 : 6);
           const n = m.fig.lines.length; m.fig.lines.forEach(([a, b], j) => { const f = lit ? clamp(grow * n - j, 0, 1) : 1; if (f <= 0) return; g.beginPath(); g.moveTo(P[a][0], P[a][1]); g.lineTo(P[a][0] + (P[b][0] - P[a][0]) * f, P[a][1] + (P[b][1] - P[a][1]) * f); g.stroke(); });
@@ -146,7 +154,7 @@ function start() {
       const ink = still ? 1 : clamp((t - inkAt) / 0.6, 0, 1);
       const bc = S.at(B.glow[0], B.glow[1]), bw = S.per(0.21);
       const pulse = still ? 0.5 : 0.5 + 0.5 * Math.sin(t * 1.4), fl = clamp(1 - (t - flash) / 0.8, 0, 1);
-      g.globalCompositeOperation = "lighter"; spot(g, bc[0], bc[1] - bw * 0.05, bw * (0.95 + pulse * 0.06 + fl * 0.4), (0.16 + pulse * 0.06 + fl * 0.5) * F); g.globalCompositeOperation = "source-over";
+      g.globalCompositeOperation = "lighter"; spot(g, bc[0], bc[1] - bw * 0.05, bw * (1.08 + pulse * 0.08 + fl * 0.42), (0.21 + pulse * 0.07 + fl * 0.5) * F); g.globalCompositeOperation = "source-over";
       page(g, S, pg.l, B.lt, B.lb, true, 0.9 * ink); page(g, S, pg.r, B.rt, B.rb, false, 0.9 * ink);
       if (flipT > 0 && !still) {
         const a = clamp((t - flipT) / 0.55, 0, 1); if (a >= 1) flipT = -1; else {
@@ -165,8 +173,19 @@ function start() {
         spot(g, x, y, bw * 0.16, F);
         if (a >= 1) { comet = null; flash = t; inkAt = t; }
       }
-      /* motes rising from the pages */
+      /* motes rising from the pages and slow golden dust drifting through the hall */
       if (!still) {
+        g.globalCompositeOperation = "lighter";
+        for (const hm of hallMotes) {
+          const driftU = hm.u + Math.sin(t * hm.sp + hm.ph) * 0.018;
+          const driftV = hm.v - ((t * hm.sp * 0.014 + hm.ph * 0.03) % 0.14);
+          const hp = S.at(driftU, driftV);
+          if (hp[1] > 56 && hp[1] < heroBottom - 20) {
+            const tw = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * (0.7 + hm.sp) + hm.ph), 2);
+            spot(g, hp[0], hp[1], S.per(hm.r), tw * 0.34 * F);
+          }
+        }
+        g.globalCompositeOperation = "source-over";
         if (motes.length < 14 && Math.random() < S.dt * 6) motes.push({ x: (Math.random() - 0.5) * 0.8, y: 0, v: 0.18 + Math.random() * 0.25, life: 0, max: 2.5 + Math.random() * 2.5, w: Math.random() * 6.28 });
         for (const mo of motes) { mo.life += S.dt; mo.y += mo.v * S.dt; const px = bc[0] + (mo.x + Math.sin(t * 0.7 + mo.w) * 0.06) * bw, py = bc[1] - bw * 0.1 - mo.y * bw * 0.9, a = Math.sin(clamp(mo.life / mo.max, 0, 1) * Math.PI); spot(g, px, py, bw * 0.03, a * 0.8 * F); }
         motes = motes.filter((mo) => mo.life < mo.max);
