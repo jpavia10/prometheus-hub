@@ -1578,3 +1578,37 @@ for every item.
   its tapped hint, and the unlock reveal; a check that name/cost/stats do
   not leak through tooltips, search, or the normal-mode DOM; Joseph
   device/play acceptance.
+
+### Astra map-redesign addendum · 2026-12-31
+
+- Filed as `docs/agents/handoffs/astra-map-redesign-addendum-20261231.md`.
+- Joseph direct feedback carried forward without weakening it: "The map
+  itself is bad"; trees are lazily placed with no visible species variety;
+  forest must not remain static in one/five blobs; unharvested forest keeps
+  expanding; building over a tree requires cutting, harvesting, stump
+  removal, resource gain/movement, then construction; the whole map needs a
+  redo with varied ground instead of a repeating pattern and a one-time
+  procedural/authored treatment rather than regeneration every load, well
+  optimized. [outstanding/assigned — Astra map/terrain]
+- Joseph opening/map architecture also carried forward: hybrid founding in
+  validated clearings with footprint/staging/wagon-parking preview and
+  suggested default, wagons pathing to the chosen site; tentative one-player
+  map with other lands on separate maps/same engine, AI/other-lands code kept
+  for the pivot, edge arrivals by harbor/mountains/forest, possibly a little
+  larger play space, and optimization from not spawning every AI base at
+  once. Preserve Joseph's tentative qualifiers on the other-lands model.
+  [outstanding/assigned]
+- Astra proposal, not Joseph approval of every detail: map redesign is a
+  foundational omission, ahead of the exemplar inn. Revised order is P0
+  startup/integration repairs; P1 map/terrain redesign, unified world scale,
+  Lord Joseph model, exemplar inn/architectural standards; P2 building
+  families, physical economy/transportation, Neon system integration; P3
+  environmental polish. Astra scope to reconcile: world scale, geography
+  (mountains/valleys/forests/rivers/elevation), organic terrain generation,
+  geography-driven settlement, natural resources tied to physical transport,
+  overhead plus first-person exploration, S24 Ultra rendering budgets, and
+  legacy-save archive/migrate/fresh-start decision. Astra explicitly had not
+  recovered Joseph's complete map feedback yet and must reconcile it before
+  implementing; current map architecture is not preserved merely from sunk
+  cost. [assigned — Astra; implementation/verification/owner acceptance all
+  outstanding]
