@@ -237,8 +237,11 @@ void main(){ /* from the street every spot has its own distance, and so its own 
     /* roads, streets and squares follow an eased edge, not the tile grid */ hd=fd.b*4.-2.; if(hd>-.7){ rw=hd*1.25+(n2.g-.5)*.30+(n3.g-.5)*.16; vec2 d3=af.x>af.y?vec2(0.,sign(f.y)):vec2(sign(f.x),0.); int t3=int(texelFetch(tTiles,ivec2(base+cell+d3),0).r*255.+.5); bool h3=t3==4||t3==5||t3==11; th=h1?t:h2?t2:h3?t3:4; fa=max(.09,gW*2.6); in0=smoothstep(-fa,fa,rw); } }
   vec3 o0=vec3(0.), o1=o0, S1=o0, S2=o0, o4=o0, o5=o0, o6=o0; bool cross_=in0>.001&&h1&&h2&&t!=t2&&ed>.001;
   float wears=mine?fd.a+(n2.g-.5)*.34+(n3.g-.5)*.16*dt-.16:0.;
-  for(int i=0;i<7;i++){ int ty=-1; float va=0.; if(i==0){ if(way) ty=4; } else if(!mine) break; else if(i==1){ if(wears>.001) ty=12; } else if(i==2){ if(f1){ ty=t; va=tv.y; } } else if(i==3){ if(!same&&ed>.001&&f2){ ty=t2; va=tv2.y; } } else if(i==4){ if(hd>-.7&&h1&&rw<=fa) ty=12; } else if(i==5){ if(in0>.001) ty=th; } else if(cross_) ty=t2;
-    if(ty<0) continue; vec3 M=N, r=surf(ty,p,va,dt,turf,M,spec); if(i!=3) N=M; if(i==0){ o0=r; N=mix(N,vec3(0.,1.,0.),rk*.5); } else if(i==1) o1=r; else if(i==2) S1=r; else if(i==3) S2=r; else if(i==4) o4=r; else if(i==5) o5=r; else o6=r; }
+  /* one bit for each thing that lies here, and as many rounds as there are things. A round that found nothing to paint still cost a graphics chip the whole painter, because it takes neighbouring pixels through together: seven rounds
+     for the one or two that are ever there were 9/10 of what the ground cost, and a third of a whole picture in first person (measured without a graphics chip, 31 Dec 2026). The picture is the same to the last bit */
+  int need=way?1:0; if(mine){ if(wears>.001) need|=2; if(f1) need|=4; if(!same&&ed>.001&&f2) need|=8; if(hd>-.7&&h1&&rw<=fa) need|=16; if(in0>.001) need|=32; if(cross_) need|=64; }
+  for(int k=0;k<7;k++){ if(need==0) break; int i=(need&1)!=0?0:(need&2)!=0?1:(need&4)!=0?2:(need&8)!=0?3:(need&16)!=0?4:(need&32)!=0?5:6; need&=need-1; int ty=i==0?4:i==1||i==4?12:i==2?t:i==5?th:t2; float va=i==2?tv.y:i==3?tv2.y:0.;
+    vec3 M=N, r=surf(ty,p,va,dt,turf,M,spec); if(i!=3) N=M; if(i==0){ o0=r; N=mix(N,vec3(0.,1.,0.),rk*.5); } else if(i==1) o1=r; else if(i==2) S1=r; else if(i==3) S2=r; else if(i==4) o4=r; else if(i==5) o5=r; else o6=r; }
   /* highways */ if(way){ vec3 r=o0; r=mix(r,r*.86,smoothstep(.5,.0,abs(abs(rd)-.8))*.5*dt); r=mix(r,vec3(.50,.54,.60),uSnow*.55*(.5+.7*n2.g)); r=mix(r*1.05,r,md); c=mix(c,r,rk*(.94)); }
   /* building land */
   if(pl>=0){ float wd=fd.r*8.-4.; float wear=fd.a, occ=fd.g;
