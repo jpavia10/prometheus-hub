@@ -1137,7 +1137,31 @@ owner-accepted.
 - Locked content/progression is gated under town size and
   building certain buildings / leveling them to a point,
   especially the town hall.
-- Pending Joseph decision: town hall as the central age gate
-  plus prerequisites, with the development rating secondary.
-  Sebastian recommendation, not yet Joseph-locked.
+- Joseph agreed: town hall is the central age gate, with
+  concrete prerequisites; development rating is secondary
+  (prominence for traders/gifts/influence/king attention, not
+  a replacement for prerequisites).
+- Rationale (Joseph): this makes the labor-division system
+  make sense. A 12-person town should not build a high-level
+  production building like a tailor — "why are you building a
+  tailor? You don't even have fucking sheep yet" for wool or
+  cotton. Production unlocks require a logical supply chain
+  and labor base first: no tailor before sheep/wool (or
+  cotton), and likewise down every chain.
+- Joseph asked whether no sawmill before lumber camp is too
+  much; Sebastian recommends no — prerequisite from the
+  get-go, it teaches the chain. Sandbox is the exception.
+  Imported logs could satisfy it later, not in the opening.
+  (Sebastian recommendation; Joseph question recorded.)
+- First-of-a-building unlock splash (Joseph direction):
+  completing the first of a building (e.g. lumber camp)
+  triggers an advanced splash/animation using generated
+  graphics/image assets — details screen (picture, details,
+  next upgrade cost) fades/transitions to an unlock screen
+  ("now you can build the sawmill"), player acknowledges,
+  then goes to build it. Advanced UI/design display, not a
+  plain toast. Theme: Joseph suggested maybe appropriately
+  1300s paper, but does not want to bias the design —
+  Sebastian/the AIs may do better; treat paper as a
+  suggestion, not a lock.
   [outstanding/assigned]
