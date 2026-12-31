@@ -968,4 +968,11 @@ owner-accepted.
   AIs. The existing AI layer/code can pivot to this. Fleet
   names/personalities are optional flavor only if Joseph later
   chooses them, not a core requirement.
+- Joseph added that fleet AI names can stay as Easter eggs,
+  temporary, because more AI lands can always be added later:
+  "these ones will be the first alter egos for the rulers for
+  each of these lands." Record: the first computer-ruler alter
+  egos may be based on Joseph's fleet AIs as Easter eggs; the
+  roster and lands are expandable later; the core simulation
+  remains generic computer AI.
   [outstanding/assigned]
