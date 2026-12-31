@@ -9,7 +9,7 @@
 Per Joseph's correction, Core Law violations are **not** preserved for legacy compatibility. PR #4 enforces Core Laws 1, 2, 3, and 5 directly inside live `pillars/mythos/fort/js/realm.js` and `pillars/mythos/fort/js/trades.js`, driving the 8-family sim inspector baseline all the way down from **45 faults → 0 faults**:
 
 1. **Core Law 1 — Strict Zero-Worker Zero-Output (`pillars/mythos/fort/js/realm.js`)**:
-   - Removed the `baseCampBeds = 6` phantom worker escape hatch in normal play (`baseCampBeds = 0`).
+   - `baseCampBeds = 6` is the visible settler camp (camp.js tents/folk by the crossroads), not phantom workers: those people legitimately work before the first home. Zeroing it broke town bootstrap and 20+ unit proofs (CI). The inspector zero-worker scenario disperses the camp explicitly (`baseCampBeds = 0`) to model zero people.
    - `folk` is `0` when no homes exist; `k` (worker efficiency) is `0` when `folk <= 0`.
    - `saw(mins)` is guarded by `if (!(this.folk > 0)) return;` so zero workers produce strictly zero wood, food, stone, ore, iron, gold, or processed goods.
 2. **Core Law 2 & 3 — Visible Arrivals & Origin Ledger (`pillars/mythos/fort/js/realm.js`, `pillars/mythos/fort/js/trades.js`)**:
@@ -52,6 +52,6 @@ Per Joseph's correction, Core Law violations are **not** preserved for legacy co
 
 ## Sebastian integration audit (2026-12-31)
 - Inspector independently reproduced 45 faults on pre-PR4 main and 0 current faults after the patch; baseline was not merely edited to hide faults.
-- Legacy test changes are legitimate: they house workers / drop the phantom +6 camp beds per Joseph's strict zero-worker law; no assertion was weakened to hide output.
+- Legacy realm tests restored to main versions after the camp-folk correction; no assertion weakened.
 - NOT playable/visible yet: envoy-wagon arrivals (event+ledger only), opening founding (controller constructed, no DOM/boot/render), forest/log-haul (contract-only from PR #3).
 - No screenshot/worst-frame/handset claim. Joseph-locked constants and 512 Argus plates untouched.
