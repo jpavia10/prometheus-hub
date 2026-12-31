@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-31T06:25:02.232Z",
+  "horizonSec": 180,
+  "summary": {
+    "totalFaults": 45,
+    "byFamily": {
+      "family_1_objective_chain": 39,
+      "family_2_production_halt_resume": 2,
+      "family_3_hauling_and_targets": 0,
+      "family_4_economy_conservation": 0,
+      "family_5_raids_defense_garrison": 0,
+      "family_6_save_reload_roundtrip": 0,
+      "family_7_no_pop_in_horizon": 4,
+      "family_8_ratings_unlocks_provisional": 0
+    },
+    "byCode": {
+      "objective_gift_pop_in": 39,
+      "output_without_worker": 2,
+      "unattributed_horizon_delta": 4
+    },
+    "bySeverity": {
+      "critical": 6,
+      "high": 0,
+      "medium": 39,
+      "low": 0
+    }
+  }
+}
