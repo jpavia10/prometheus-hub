@@ -867,32 +867,33 @@ export class Within {
     this.leave(); const S = this.S, [x, y, z, yaw, k] = at, own = this.street(H.key, x, z), L = [], set = (mesh, mats, lift, seed = own[0]) => { if (!mesh.idx.length) return null; const b = new this.Batch(this.toGeometry(mesh), mats); b.list.push(x, y, z, yaw, lift, seed, 0, k); b.commit(); L.push(b); return b; }, both = [[S.main, this.out, 1], [S.shade, this.outD, 0]];
     const o = this.on = { Q, H, x, y, z, yaw, k, c: Math.cos(yaw) * k, s: Math.sin(yaw) * k, L, set, f: 0, fl: [], inner: null, own, both, in: null }; o.fl.push(this.floor(Q)); o.low = set(H.low, both, own[1]); o.top = set(H.top, both, own[1]);
     o.leaves = H.leaves.map((q) => { const b = new this.Batch(this.toGeometry(q.mesh), [[S.main, this.out, 1], [S.main, this.mat, 1]]); b.list.push(0, 0, 0, 0, 0, .5, 0, k); L.push(b); return { ...q, b, a: -1 }; });
-    this.open = new Map(); S.cuts = [{ x, z, h: -1, neat: 1 }]; S.U.uCutBox.value.set(0, 0, 0, 0); const F = S.B && S.B.flame; if (F) { const { commit } = Object.getPrototypeOf(F); this.fire = F; F.commit = () => { this.quench(F.list); commit.call(F); }; } this.turn(false); H.leaves.forEach((_, i) => this.swing(i, 0)); S.dirty = S.shadowDirty = true; return o;
+    this.open = new Map(); S.cuts = [{ x, z, h: -1, neat: 1 }]; S.U.uCutBox.value.set(0, 0, 0, 0); const F = S.B && S.B.flame; if (F) { const { commit } = Object.getPrototypeOf(F); this.fire = F; F.commit = () => { this.quench(F.list); commit.call(F); }; } this.turn(false); H.leaves.forEach((_, i) => this.swing(i, 0)); /* it looks the same and casts the same shadow as the one that stood there: only the flames are sorted anew */ if (F) F.commit(); return o;
   }
   /* a forge or an oven that is drawn on the house for the street burns with a flame of the street's. Where the house has made room for its rooms that flame would hang in the air: it is left out while he is near */
   quench(F) {
-    const o = this.on; if (!o) return; const { A, B } = F; let n = 0; for (let i = 0; i < F.n; i++) {
+    const o = this.on; if (!o) return; const { A, B } = F, out = this.quenched = []; let n = 0; for (let i = 0; i < F.n; i++) {
       const q = i * 4, y = (A[q + 1] - o.y) / o.k; let in_ = false; if (Math.abs(A[q] - o.x) < 6 && Math.abs(A[q + 2] - o.z) < 6) { const [x, z] = this.local(A[q], A[q + 2]); in_ = o.fl.some((f) => f && f.Q.rooms.some((r) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1 && y > f.Q.y - .02 && y < f.Q.y + r.H)); }
-      if (in_) continue; if (n !== i) for (let j = 0; j < 4; j++) { A[n * 4 + j] = A[q + j]; B[n * 4 + j] = B[q + j]; } n++;
+      if (in_) { out.push([...A.subarray(q, q + 4), ...B.subarray(q, q + 4)]); continue; } if (n !== i) for (let j = 0; j < 4; j++) { A[n * 4 + j] = A[q + j]; B[n * 4 + j] = B[q + j]; } n++;
     } F.n = n;
   }
   /* a floor of rooms, what is under the roof there, and the dark over stairs that lead nowhere yet */
   floor(Q) { const { set } = this.on, m = [[this.S.main, this.mat, 1]]; return { Q, rooms: set(Q.mesh, m, 0, .5), loft: set(Q.loft, m, 0, .5), lid: Q.lid ? set(Q.lid, m, 0, .5) : null }; }
   /* floor n is there too, and low is the house round all of them (Shell.raise) */
-  raise(n, Q, low) { const o = this.on; if (!o || o.fl[n]) return; o.fl[n] = this.floor(Q); if (low) { if (o.inner) this.drop(o.inner); o.inner = o.set(low, [o.both[0]], 0, o.own[1]); } this.dress(); }
+  raise(n, Q, low) { const o = this.on; if (!o || o.fl[n]) return; o.fl[n] = this.floor(Q); if (low) { if (o.inner) this.drop(o.inner); o.inner = o.set(low, [o.both[0]], 0, o.own[1]); } this.dress(); this.first(); }
   drop(b) { const { L } = this.on, i = L.indexOf(b); if (i >= 0) L.splice(i, 1); for (const m of b.meshes) m.parent.remove(m); b.geo.dispose(); }
   /* he is on floor f now */
   stands(f) { const o = this.on; if (!o || o.f === f || !o.fl[f]) return; o.f = f; o.Q = o.fl[f].Q; this.dress(); }
   /* what is to be seen: from the street the ground floor, from within the floor he is on and those next to it */
-  dress() { const o = this.on, in_ = !!o.in, see = (b, on) => { if (b) for (const m of b.meshes) m.visible = on; }, near = (i) => (in_ ? Math.abs(i - o.f) < 2 : i === 0) && !!o.fl[i]; o.fl.forEach((q, i) => { if (!q) return; see(q.rooms, near(i)); see(q.loft, in_ && near(i)); see(q.lid, near(i) && !near(i + 1)); }); if (o.low) { see(o.low, true); if (in_ && o.inner) o.low.meshes[0].visible = false; } see(o.inner, in_); if (o.top) { see(o.top, true); o.top.meshes[0].visible = !in_; } this.S.dirty = true; }
-  leave() { const o = this.on; if (!o) return; this.on = null; if (this.fire) { delete this.fire.commit; this.fire = null; } for (const b of o.L) { for (const m of b.meshes) m.parent.remove(m); b.geo.dispose(); } this.S.cuts = null; this.S.dirty = this.S.shadowDirty = true; }
+  dress() { const o = this.on, in_ = !!o.in, see = (b, on) => { if (b) for (const m of b.meshes) m.visible = on; }, near = (i) => (in_ ? Math.abs(i - o.f) < 2 : i === 0) && !!o.fl[i]; o.fl.forEach((q, i) => { if (!q) return; see(q.rooms, near(i)); see(q.loft, in_ && near(i)); see(q.lid, near(i) && !near(i + 1)); }); if (o.low) { see(o.low, true); if (in_ && o.inner) o.low.meshes[0].visible = false; } see(o.inner, in_); if (o.top) { see(o.top, true); o.top.meshes[0].visible = !in_; } }
+  leave() { const o = this.on; if (!o) return; this.on = null; if (this.fire) { const F = this.fire; delete F.commit; this.fire = null; if (this.quenched && this.quenched.length) { for (const e of this.quenched) F.list.push(...e); F.commit(); } this.quenched = null; } for (const b of o.L) { for (const m of b.meshes) m.parent.remove(m); b.geo.dispose(); } this.S.cuts = null; }
   /* what makes the house of the street the one it is, and no other: [its seed, how far its walls are stretched] */
   street(key, x, z) { for (const [n, q] of this.S.batches || []) if (n.startsWith(key + "|")) { const { A, B } = q.list; for (let i = 0; i < q.list.n; i++) if (Math.abs(A[i * 4] - x) + Math.abs(A[i * 4 + 2] - z) < .03) return [B[i * 4 + 1], B[i * 4]]; } return [0, 0]; }
   /* he is in the house, or out of it: the roof over him is the one of the rooms, or the one of the street */
-  turn(inside) { const o = this.on; if (!o || o.in === inside) return; o.in = inside; this.dress(); for (const l of o.leaves) { l.b.meshes[0].visible = !inside; l.b.meshes[1].visible = inside; } this.S.dirty = true; }
+  turn(inside) { const o = this.on; if (!o || o.in === inside) return; o.in = inside; this.dress(); for (const l of o.leaves) { l.b.meshes[0].visible = !inside; l.b.meshes[1].visible = inside; } /* what is nearest is drawn first when he is in here: behind these walls the town need not be painted at all */ this.first(); }
+  first() { const o = this.on; if (o) for (const b of o.L) for (const m of b.meshes) if (m.material === this.mat) m.renderOrder = o.in ? -5 : 1; }
   /* door i stands a wide open: 0 shut, 1 as far as it goes, inward */
   swing(i, a) {
-    const o = this.on, l = o && o.leaves[i]; if (!l || l.a === a) return; l.a = a; this.open.set(i, a); const [x, z] = this.world(l.x, l.z); l.b.reset(); l.b.list.push(x, o.y + l.y * o.k, z, o.yaw + l.yaw + a * 1.72, 0, .5, 0, o.k); l.b.commit(); l.b.meshes[0].visible = !o.in; l.b.meshes[1].visible = !!o.in; this.S.dirty = this.S.shadowDirty = true;
+    const o = this.on, l = o && o.leaves[i]; if (!l || l.a === a) return; l.a = a; this.open.set(i, a); const [x, z] = this.world(l.x, l.z); l.b.reset(); l.b.list.push(x, o.y + l.y * o.k, z, o.yaw + l.yaw + a * 1.72, 0, .5, 0, o.k); l.b.commit(); l.b.meshes[0].visible = !o.in; l.b.meshes[1].visible = !!o.in;
   }
   /* from the building's own measure to the land's, and back */
   world(x, z) { const o = this.on; return [o.x + x * o.c + z * o.s, o.z - x * o.s + z * o.c]; }
