@@ -1,3 +1,11 @@
+## 2026-12-30 · Claude Duet · The Fort, walking and entering, smooth
+
+[Causes, numbers before and after, and how to time it on the phone](../docs/agents/handoffs/duet-walk-smooth.md). `eye.js`, `army.js`, `indoors.js`, `stroll.js`, new `pace.js`, and the speed test in `main.js`. Drawing only, no stamp. Sebastian integrates. Not yet measured on Joseph's phone.
+
+## 2026-12-30 · Astra · The entrance and guest links
+
+[Access and testing](../docs/architecture/HUB-ACCESS.md). First Fire now travels through the harbor to the bronze seal. All 72 HTML entries reached the password screen in a clean local Chromium profile. Tested the seven-day limit, cross-tab lock, Kin workspaces, a wall placed in a guest Fort and offline reload. No physical handset measurement. Keep the enrollment, invitation fragments and browser sessions out of screenshots and test logs. The published source is public.
+
 ## 2026-12-30 · Claude · Fort 181, lighter shadows on slow phones
 
 [What it does and how little it changes](../docs/agents/handoffs/claude-shade.md). `scene.js` only. Drawing only. Sebastian integrates.

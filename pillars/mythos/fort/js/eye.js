@@ -40,22 +40,22 @@ export class Eye {
   /* the models of a square of the land: whole near by, simpler farther off, none of it when it lies behind him. x, z: its middle */
   lod(x, z) { const dx = x - this.at[0], dz = z - this.at[2], d = Math.max(0, hyp(dx, dz) - CHUNK * .6); return dx * this.f[0] + dz * this.f[2] < -CHUNK * .8 ? -1 : d < PLAIN[0] ? 0 : d < PLAIN[1] ? 1 : 2; }
   /* What was gathered goes by squares of fifteen tiles. Now each thing by itself: a house some way off is drawn with a plainer model, and what he can't see is left out. What throws a shadow where he sees it is drawn for the shadows all the same,
-     and with the plainer model as well, unless it stands beside him. In every list come first those that are both, then those he only sees, or those that only throw a shadow: b.seen and b.cast say how many of the list each picture takes */
+     and with the plainer model as well, unless it stands beside him. In every list come first those that are both, then those he only sees, or those that only throw a shadow: b.nSeen and b.nCast say how many of the list each picture takes (b.cast is the batch's own way to a plainer shadow, scene.js) */
   sort() {
     const S = this.S, a = this.at, half = Math.min(Math.PI, this.half + SLACK), box = this.sunny(), push = (b, A, B, q) => b.list.push(A[q], A[q + 1], A[q + 2], A[q + 3], B[q], B[q + 1], B[q + 2], B[q + 3]), of = (l) => [...S.batches].map(([n, b]) => { const i = n.lastIndexOf("|"); return { k: n.slice(0, i), l: +n.slice(i + 1), b }; }).filter((e) => l === undefined || e.l === l); this.extra = new Map();
     for (const l of [0, 1]) for (const { k, b } of of(l)) { const n = b.list.n; if (!n) continue; const { A, B } = b.list; let m = 0, far; for (let i = 0; i < n; i++) { const q = i * 4; if (hyp(A[q] - a[0], A[q + 2] - a[2]) > WHOLE[l] && (far ??= S.tryBatch(k, l + 1)) && far !== b) { push(far, A, B, q); continue; } if (m !== i) for (let j = 0, w = m * 4; j < 4; j++) { A[w + j] = A[q + j]; B[w + j] = B[q + j]; } m++; } b.list.n = m; }
     for (const { k, l, b } of of()) { if (!b.list.n) continue; const [r, h] = reachOf(b.geo), long = STRETCHED.test(k); this.sift(b, (A, B, q) => (long ? r + 1 + B[q + 1] : r * B[q + 3]) + .1, (A, B, q) => (long ? 1 : B[q + 3]) * h + Math.max(0, B[q]), half, box, !l && !long ? S.tryBatch(k, 1) : null); }
-    for (const [b, L] of this.extra) { const was = b.list.n; if (!was) b.seen = 0; for (const [A, B, n] of L) b.list.add(A.subarray(0, n * 4), B.subarray(0, n * 4)); b.cast = b.list.n; }
+    for (const [b, L] of this.extra) { const was = b.list.n; if (!was) b.nSeen = 0; for (const [A, B, n] of L) b.list.add(A.subarray(0, n * 4), B.subarray(0, n * 4)); b.nCast = b.list.n; }
     this.sift(S.B.tree, (A, B, q) => A[q + 3] * .8, (A, B, q) => A[q + 3] * 1.3, half, box); this.sift(S.B.tuft, () => .5, null, half, null);
   }
   /* plain: the list of the plainer model, that throws the shadows of what isn't beside him */
   sift(b, wide, high, half, box, plain) {
     const L = b.list, { A, B, n } = L, a = this.at, f = this.f, C = Math.cos(half), W = Math.sin(half), P = plain && plain !== b ? { A: new Float32Array(n * 4), B: new Float32Array(n * 4), n: 0 } : null; if (ta.length < n * 4) { ta = new Float32Array(A.length); tb = new Float32Array(A.length); } let c = 0, e = 0; const put = (T, U, to, q) => { for (let j = 0; j < 4; j++) { T[to + j] = A[q + j]; U[to + j] = B[q + j]; } };
     for (let i = 0; i < n; i++) { const q = i * 4, r = wide(A, B, q), dx = A[q] - a[0], dz = A[q + 2] - a[2], near = dx * dx + dz * dz < (CLOSE + r) * (CLOSE + r), sees = near || inSight(dx, dz, r + STRIDE, f, C, W), dark = box && box(A[q], A[q + 1], A[q + 2], r, high(A, B, q)); if (P) { if (dark && !near) put(P.A, P.B, P.n++ * 4, q); if (near) put(A, B, c++ * 4, q); else if (sees) put(ta, tb, e++ * 4, q); } else if (sees) put(A, B, c++ * 4, q); else if (dark) put(ta, tb, e++ * 4, q); }
-    A.set(ta.subarray(0, e * 4), c * 4); B.set(tb.subarray(0, e * 4), c * 4); L.n = c + e; b.seen = P ? c + e : c; b.cast = P ? c : c + e; if (P && P.n) { const x = this.extra.get(plain); x ? x.push([P.A, P.B, P.n]) : this.extra.set(plain, [[P.A, P.B, P.n]]); }
+    A.set(ta.subarray(0, e * 4), c * 4); B.set(tb.subarray(0, e * 4), c * 4); L.n = c + e; b.nSeen = P ? c + e : c; b.nCast = P ? c : c + e; if (P && P.n) { const x = this.extra.get(plain); x ? x.push([P.A, P.B, P.n]) : this.extra.set(plain, [[P.A, P.B, P.n]]); }
   }
   /* what he sees, or what throws the shadows */
-  only(k) { const S = this.S; for (const b of [...S.batches.values(), S.B.tree]) if (b.list.n && b[k] !== undefined) { b.geo.instanceCount = b[k]; b.meshes[k === "cast" ? 1 : 0].visible = b[k] > 0; } }
+  only(k) { const S = this.S; for (const b of [...S.batches.values(), S.B.tree]) if (b.list.n && b[k] !== undefined) { b.geo.instanceCount = b[k]; b.meshes[k === "nCast" ? 1 : 0].visible = b[k] > 0; } }
   /* does something at x, y, z, r wide and h high, throw a shadow on the part of the ground that gets shadows: the same box along the sun's rays that scene.js draws them in (drawShadow) */
   sunny() {
     const S = this.S, s = S.sky.sun, R = S.right, F = S.fwd, f = [this.at[0] + this.f[0] * AHEAD, S.gy, this.at[2] + this.f[2] * AHEAD], up = Math.abs(s[1]) > .95 ? [0, 0, 1] : [0, 1, 0], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], X = cross(up, s), l = Math.hypot(...X), Y = cross(s, X.map((v) => v / l)); for (let i = 0; i < 3; i++) X[i] /= l;
@@ -76,14 +76,14 @@ export class Eye {
   /* The lists, and the shadows in the picture after that: never both in one. Both stand for where he was when the lists were made, a few steps back at most */
   prepare() {
     const S = this.S, G = this.had; this.half = spread(this.fov, S.w / S.h, this.pitch);
-    if (S.dirty || this.turned(G, STRIDE, SLACK + G?.half - this.half)) { /* everything changes in every picture: then the shadows can't wait for a quiet one */ const now = this.due; S.dirty = S.soft = false; const t = performance.now(); S.gather(1); S.stats.gatherMs = performance.now() - t; if (S.more) S.dirty = true; this.had = { x: this.at[0], z: this.at[2], yaw: this.yaw, half: this.half, f: this.f, right: S.right, fwd: S.fwd, gy: S.gy }; this.only("seen"); S.shadowDirty = false; this.due = true; if (now || !this.shaded) this.shadows(); }
+    if (S.dirty || this.turned(G, STRIDE, SLACK + G?.half - this.half)) { /* everything changes in every picture: then the shadows can't wait for a quiet one */ const now = this.due; S.dirty = S.soft = false; const t = performance.now(); S.gather(1); S.stats.gatherMs = performance.now() - t; if (S.more) S.dirty = true; this.had = { x: this.at[0], z: this.at[2], yaw: this.yaw, half: this.half, f: this.f, right: S.right, fwd: S.fwd, gy: S.gy }; this.only("nSeen"); S.shadowDirty = false; this.due = true; if (now || !this.shaded) this.shadows(); }
     else if (S.shadowDirty || this.due) this.shadows();
     if (S.lampDirty || S.sky.lamp > .01 && S.lampStale) { S.drawLamps(); S.lampStale = false; }
   }
   /* only where he can see them well: finer for being fewer */
   shadows() {
     const S = this.S, H = this.had, c = S.cam, k = { x: c.x, y: c.y }, was = { hw: S.hw, hd: S.hd, gy: S.gy, right: S.right, fwd: S.fwd }; c.x = H.x + H.f[0] * AHEAD; c.y = H.z + H.f[2] * AHEAD; Object.assign(S, { hw: SPAN, hd: SPAN, gy: H.gy, right: H.right, fwd: H.fwd });
-    this.only("cast"); S.drawShadow([1, 1]); this.only("seen"); Object.assign(c, k); Object.assign(S, was); this.shaded = H; this.due = false;
+    this.only("nCast"); S.drawShadow([1, 1]); this.only("nSeen"); Object.assign(c, k); Object.assign(S, was); this.shaded = H; this.due = false;
   }
   project(x, y, z) { const v = this.v.set(x, y, z); if ((x - this.at[0]) * this.D[0] + (y - this.at[1]) * this.D[1] + (z - this.at[2]) * this.D[2] < .05) return [-9999, -9999]; v.project(this.cam); return [(v.x + 1) / 2 * this.S.w, (1 - v.y) / 2 * this.S.h]; }
 }

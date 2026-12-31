@@ -634,9 +634,13 @@ owner-accepted.
 - Playtest sat at 29/30 wall lengths; Joseph stressed later quests
   cannot be verified if the objective chain is stuck. [outstanding;
   objective-chain completion is a first-class test]
-- Visual criticism must be extra critical, no complacency with current
-  visual quality, and optimization continues — never a reason to stop
-  improving. [standing direction]
+- Visual criticism must be extra critical because Joseph is
+  frustrated with quality. Joseph: "I don't want you guys to get
+  complacent with what the visual" and "we can always continue to
+  optimize." Judge visuals against what the game could be, not merely
+  last week; optimization is budget for improvement, never a reason to
+  stop. Findings need named building/animation and screenshot evidence.
+  [standing direction]
 
 **NPC portraits and identity library**
 - After tapping the lumber camp, Joseph said this is not comprehensive,
@@ -664,6 +668,16 @@ owner-accepted.
   records, not disposable portraits; the schema should allow future
   biography/traits/relationships/history/voice/model variables without
   breaking IDs or saves. [design rationale, binding for schema]
+- First metadata pass — Joseph confirmed ALL of these from the start,
+  not as a later add-on: personality traits/temperament, family/
+  background, skills/aptitudes, fears/desires, biography seed,
+  relationships seed/social tendencies, broad role suitability, and
+  reserved voice/model expansion fields (present in schema even if
+  initially empty). Structured metadata, not prose only, so future
+  systems can query and expand the fields. Updated exact prompt filed
+  at `docs/agents/handoffs/neon-npc-identity-library-20261230.md`.
+  [assigned: Neon; Neon has not read or started it until Joseph points
+  his task at the file or pastes it]
 
 **Inspectors beyond buildings**
 - Joseph directed Neon to also make inspectors for other aspects of the
@@ -675,3 +689,155 @@ owner-accepted.
   no constants changed without Joseph's approval. Fresh copy-paste prompt
   filed at `docs/agents/handoffs/neon-inspectors-beyond-buildings-prompt-20261230.md`.
   [assigned: Neon]
+
+**Opening narrative: refugee arrival and camp founding (Joseph, direct)**
+- Narrative: the starting people are escaping/seeking asylum/refuge
+  from an oppressor. They gathered resources and brought those
+  resources with them.
+- Game start must NOT simply zoom into people already at a camp with
+  stuff on the ground. Instead, the starting group — however many
+  people fit the three starting houses without expansions — arrives
+  on the number of wagons you would expect for hauling at the
+  beginning of the game. These are different wagons from the current
+  hauling setup; new wagon types/models need to be made.
+  [outstanding/assigned]
+- They transform what they brought into a camp, all animated and
+  visible. The camp needs redoing. [outstanding/assigned]
+- Starting resources are unloaded into a temporary staging area near
+  the camp. Starting amounts and costs may need adjustment, but
+  everything must remain realistic and proportional: if there are a
+  thousand beams, there are a thousand beams. Stone and everything
+  else arrives physically on the wagons and is unloaded; nothing
+  materializes on the ground. [outstanding/assigned; physical-truth
+  rule binding, exact numbers not approved]
+- A new game starts with this arrival/camp-building animation, not
+  with an already-existing camp. It must not be instant; it should
+  actually take a while. [outstanding/assigned]
+- Only after they finish building the camp does player
+  planning/building begin, in this order: decide where the lumber
+  camp goes, then decide where the sawmill goes, then build the
+  three houses, then continue from there. They do not build the
+  lumber camp until the camp sequence finishes.
+  [outstanding/assigned]
+- Species mix answered by Joseph: he wants the races mixed. Rationale:
+  they are all coming together / banded together; that is part of the
+  story, tied directly to the refugee/asylum opening narrative — the
+  peoples fleeing the oppressor arrive and found the camp together.
+  Exact proportions are not specified; do not infer percentages.
+  [direction, binding; proportions open]
+
+**Camp founding site — Joseph-approved hybrid**
+- Joseph decided: "Hybrid." The player chooses the camp founding
+  site before unloading, constrained to validated clearings/terrain,
+  with a suggested default site and a footprint/staging preview; the
+  wagons then path to the chosen site and unload/build there.
+  Rationale: player agency from the first minute and no fixed bad
+  founding site, while terrain validation prevents a softlock from
+  an unbuildable choice.
+  [Joseph-approved direction; outstanding/assigned]
+
+**Oppressor identity (Joseph, direct)**
+- Joseph: "I don't care if this is controversial, but the answer is
+  going to be a medieval play a satirical play on Benjamin
+  Netanyahu." Recorded unsanitized as Joseph direction: the
+  oppressor is a medieval satirical play on Benjamin Netanyahu.
+  [Joseph direction; outstanding/assigned]
+- Joseph concern, verbatim: "Problem is is it's a fine line between
+  satire and perceived anti-Semitism."
+  [recorded alongside the oppressor direction]
+- Sebastian design note, Joseph said it works: target the
+  individual ruler's policies/actions/power, not Jewish
+  identity/people; avoid antisemitic tropes; regime/oppressor
+  distinct from peoples. Sebastian's optional suggestion of mixed
+  refugees including Jewish-coded allies was not separately ruled on.
+  [guardrail Joseph-approved; optional ally detail unruled]
+- Joseph approved the guardrail and clarified, exact direction:
+  "I still want the greed, the secret control, the bloodlust, dual
+  loyalty, and collective guilt. But it needs to be more directed
+  towards like the leader, like there's a way to do it."
+  [Joseph-approved guardrail/direction; outstanding/assigned]
+- Sebastian translation, Joseph-approved with his qualifier
+  "Yeah, pretty much": greed = leader
+  personal enrichment/corruption; secret control = backroom
+  manipulation/surveillance/propaganda; bloodlust = leader
+  willingness to sacrifice others/prolong war; dual loyalty = leader
+  loyalty to self/family/patrons over subjects; collective guilt =
+  leader imposing collective punishment/guilt on populations or
+  making subjects share his guilt. Traits attach to leader/regime
+  actions, not Jewish identity/people.
+  [Joseph-approved ("pretty much"); outstanding/assigned]
+
+
+**Voice-harvest process (Joseph, direct)**
+- Joseph: "Ask me more questions and make sure everything
+  everything I've said is logged."
+- Joseph: "This whole point of me talking to you is so I don't have
+  to keep typing and prompting back and forth and reading."
+- Joseph emphasized that when he talks to AI instead of typing, it
+  gets compacted, so no detail is to be left out. Preserve nuance,
+  qualifiers, uncertainty, and Joseph's wording where it matters; do
+  not compress his direction into generic summaries. Sebastian
+  harvests by voice, logs and forwards it, and Joseph should not have
+  to type or read prompts to move work.
+  [standing process direction]
+
+**AI towns / map architecture rethink (Joseph, direct, tentative)**
+- Joseph is rethinking AI involvement: it sounds like a cooler game
+  if focused on one map, not taking the AIs out, but making it a
+  little different where they are not on screen. It should not be
+  that zooming out still shows their towns on the same map.
+- Each AI could have its own different map, all built on one engine.
+  Example Joseph gave: click to visit Claude, then it zooms out with
+  a cool transition and zooms into Claude's map.
+- When redoing the map, keep the AI layer: a lot of good code was
+  written, it can be kept, and the game can still pivot toward being
+  able to use all of that. Do not discard the AI-town code in the
+  map redo.
+- The redone map could be single-player on the map. That allows
+  more animations of things trailing in from the side/edges of the
+  map: a boat/harbor, something coming from the mountains, something
+  coming from the forest.
+- Joseph judged this a better play. With the map adjusted, the
+  scale of the play space could be a little bit bigger. Not spawning
+  all six AI bases at the same time is good for optimization.
+  [outstanding/assigned; preserve Joseph's tentative "could/maybe"
+  framing — architecture direction, not a locked implementation spec]
+
+**Inter-map mechanics and sinks (Joseph, direct, tentative)**
+- Asked whether visiting AI towns is look-only or whether trade,
+  tribute, diplomacy, and raids travel between maps, Joseph answered:
+  "I think that it those mechanics could be implemented and maybe
+  even more." Record as: inter-map mechanics could be implemented
+  and possibly more; not visit-only. Preserve "could" and "maybe."
+- Joseph expanded, with qualifiers intact: AI cities could be places
+  maybe for rallying troops for defense, donating troops to that
+  city. That could be a way to offload your city.
+- Joseph: "you need a resource sink." Examples he named: sending
+  trade caravans and expeditions and research expeditions and
+  research things; maybe paying for upgrades, paying for research,
+  paying for this, paying for that. "We need things to get rid of
+  our resources."
+- Joseph: "I hate to say it, but aside from raids, it'd be nice to
+  have ways to reduce your population that doesn't kill your
+  people."
+- Design need recorded: inter-map/AI-city systems as resource and
+  population sinks, including non-lethal population-reduction paths.
+  Specific mechanisms above are Joseph-named possibilities/examples,
+  not Joseph-approved final mechanics or numbers.
+  [outstanding/assigned; tentative]
+- Population outlets, Joseph answered: "All of those and more. It
+  could be like how life was like in 1300." Referring to families
+  emigrating to AI cities, founding outposts/daughter settlements,
+  mercenary/research expeditions that may return, apprenticeships,
+  and pilgrimages. Record all as approved possible outlets, and
+  more, grounded in how life was around 1300. Preserve "could";
+  exact mechanics/numbers not approved.
+  [outstanding/assigned; tentative]
+- 1300 realism scope, Joseph answered: "All of it, but depending on
+  the progress of the player, it's more forgiving. At the
+  beginning." Referring to social movement/obligations and harsher
+  realities including disease, famine, infant mortality, crime,
+  punishment, and religious persecution. Record all included, scaled
+  by player progress, more forgiving at the beginning. Exact
+  severity curves/mechanics/numbers not approved.
+  [outstanding/assigned]

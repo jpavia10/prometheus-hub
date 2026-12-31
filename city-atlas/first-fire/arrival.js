@@ -76,7 +76,7 @@
     return false;
   }
   function shouldPlay(state) {
-    if (window.__prometheusLegacyRoute || location.hash || ask==='skip' || motion.matches) return false;
+    if (window.HubAccess?.justEntered || window.__prometheusLegacyRoute || location.hash || ask==='skip' || motion.matches) return false;
     if (state?.prometheusAtlas && state.place !== 'city') return false;
     if (navigator.connection?.saveData) return false;
     if (ask==='play') return true;
@@ -84,11 +84,11 @@
   }
   function artwork(still=false) {
     const layers=['bronze','gate','glints','title'];
-    if (!still) layers.push('origin','titan','world','opal','arcade');
+    if (!still) layers.push('origin','titan','harbor','opal');
     return Promise.all(layers.map(async name => {
       const image = new Image();
       image.decoding = 'async';image.fetchPriority='low';
-      image.src = bundle[name] || src+name+'.webp';
+      image.src = bundle[name] || (name==='harbor' ? 'city-atlas/scenes/harbor.jpg' : src+name+'.webp');
       await image.decode();
       return [name,image];
     })).then(Object.fromEntries).catch(()=>null);

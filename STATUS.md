@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: no -->
 # Prometheus: status
 
+> 30 Dec 2026 · [Harbor arrival, seven-day password screen and separate Kin and Fort invitations](docs/architecture/HUB-ACCESS.md). Verified in local Chromium, including offline Fort reload. Published source remains public.
+
 > 28 Dec 2026 · [Fort 149 construction tests and release notes](docs/agents/prompts/fort149-construction.md) on [#272](https://github.com/jpavia10/prometheus-hub/pull/272). The lumber camp, sawmill and warehouse raise real timbers on the paid clock; Watch construction follows site, delivery or hoist and returns to the map.
 
 > 28 Dec 2026 · [Fort 148 quarry tests and release notes](docs/agents/prompts/fort148-quarry.md) on [#271](https://github.com/jpavia10/prometheus-hub/pull/271). Fort 147 was served with all 512 illustrations after #270. This branch adds two paid upgrades to a quarry tile, a production camera and immediate pause and resume.

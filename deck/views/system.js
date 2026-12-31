@@ -66,8 +66,12 @@ export function render(root, route, ctx) {
             const ph = pr.idbCount ? (lost ? ` ${put} of ${pr.idbCount} Argus photos came back; ${lost} did not (the photo archive refused them or they were saved as text only).` : ` All ${put} Argus photos came back.`) : "";
             toast((r.rollbackSaved ? "Restored with rollback snapshot." : "Restored. This browser would not keep a rollback snapshot, so it cannot be undone.") + ph + " Reloading."); setTimeout(() => location.reload(), lost ? 4200 : r.rollbackSaved ? 600 : 1800); } } }, "Restore from a file"),
         hasRollback ? h("button.btn.ghost.small", { type: "button", id: "rollback-restore", onclick: () => { const n = rollbackRestore(); toast(`Rolled back ${n} stores. Reloading.`); setTimeout(() => location.reload(), 400); } }, "Rollback restore") : null)),
-    (() => { const L = window.PromLock; if (!L) return null; const on = L.has();
-      return h("section.panel", { id: "lock-panel" }, h("header.panel-head", h("h2", "Passcode"), chip(on ? "on" : "off", on ? "" : "warn")),
+    window.HubAccess?.role === "owner" ? h("section.panel", { id: "lock-panel" },
+      h("header.panel-head", h("h2", "Hub password"), chip("7 days")),
+      h("p.quiet", "This browser remembers your password check for seven days. Use the city directory to share Kin or the Fort. This screen deters casual browsing. Published files remain public."),
+      h("button.btn", { type: "button", onclick: window.HubAccess.lock }, icon("lock", 18), "Lock now")) : null,
+    (() => { const L = window.PromLock; if (window.HubAccess && !L?.has()) return null; if (!L) return null; const on = L.has();
+      return h("section.panel", { id: window.HubAccess ? "local-lock-panel" : "lock-panel" }, h("header.panel-head", h("h2", "Device passcode"), chip(on ? "on" : "off", on ? "" : "warn")),
         h("p.quiet", on ? "The deck asks for your passcode once per browser session. It keeps casual eyes out; it is not encryption." : "Lock the deck's front door on this device with a passcode. It keeps casual eyes out; it is not encryption."),
         h("div.row", on ? h("button.btn", { type: "button", onclick: () => L.lock() }, icon("lock", 18), "Lock now") : h("button.btn", { type: "button", onclick: () => L.setup() }, icon("lock", 18), "Set a passcode"),
           on ? h("button.btn.ghost", { type: "button", onclick: async () => { if (await ask("Turn the passcode off?", "The deck opens without a passcode on this device until you set one again.", "Turn off", "danger") && L.off()) { toast("Passcode off."); ctx.go("#/system"); } } }, "Turn off") : null)); })(),
