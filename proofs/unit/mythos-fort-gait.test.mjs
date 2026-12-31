@@ -87,3 +87,6 @@ test("the small figures seen from far off stay away while people are seen close,
 test("in a gown nobody strides out so far that it stands behind like a sail", () => {
   const run = (gown) => { const q = person(.3); for (let i = 1; i < 200; i++) follow(q, i * .024, 0, 0, Math.PI / 2, 1, i, null, o0(i, { gown })); return q.amp; }; assert.ok(run(true) <= .6 + 1e-9, `${run(true)}`); assert.ok(run(false) > .8);
 });
+test("somebody on his way off can still be tapped, for as long as he is seen", () => {
+  const t = town(); t.c.doors = new Map([[2 * 8192 + 0, [2.3, .3]]]); let who; for (let i = 0; i < 40; i++) t.frame(() => { who = t.work("mill/1", 0, 0); }); for (let i = 0; i < 100; i++) { t.frame(() => {}); assert.equal(t.S.hits.length, 1); assert.equal(t.S.hits[0][0], who); }
+});

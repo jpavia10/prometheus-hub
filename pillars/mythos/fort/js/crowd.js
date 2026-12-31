@@ -167,7 +167,7 @@ export class Crowd {
       if (q.bye === undefined) { q.stay = .25 + .5 * q.seed; q.bye = q.vis < .5 || q.way === 2 ? null : this.doorBy(q.x, q.y, 4.5) || this.aside(q); if (!q.bye) q.stay = 0; if (q.way !== 2) q.way = 0; }
       const to = q.bye, wait = (q.stay -= o.dt) > 0; let on = true; o.tall = .92 * q.s; o.gown = gowned(this.T, q.who); o.load = 0; o.old = q.old || 0; o.pace = .34;
       if (wait) follow(q, q.x, q.y, q.h, q.a, 40, q.last, null, o); else if (to && (q.way === 1 || q.tx !== to[0] || q.ty !== to[1])) { if (q.way !== 1) { q.tx = to[0]; q.ty = to[1]; q.way = 1; } follow(q, to[0], to[1], this.L.heightAt(to[0], to[1]) + .02, q.a, 1, q.ph, null, o); } else on = fade(q, o.dt);
-      o.pace = 0; if (!on) { this.who.delete(key); continue; } q.seen = this.frame; const e = grown(q); if (e >= .02) this.figure(q, q.who, 0, 0, 0, 0, 0, 0, q.sd, q.s * e, q.col, null, q.k * e); }
+      o.pace = 0; if (!on) { this.who.delete(key); continue; } q.seen = this.frame; const e = grown(q); if (e < .02) continue; this.figure(q, q.who, 0, 0, 0, 0, 0, 0, q.sd, q.s * e, q.col, null, q.k * e); /* and he can still be tapped */ if (q.mark && this.castJobs && this.castJobs.has(q.mark)) V.hits.push([q.mark, q.x, q.h, q.y, q.k]); }
     this.frame++;
   }
 
