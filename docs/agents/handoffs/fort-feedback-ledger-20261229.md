@@ -468,3 +468,34 @@ every level. Stamp fort168. [implemented — NOT owner-accepted]
      same wood.
   4. The rows under "Where it is" leave room for an icon and show none. The
      goal text behind the panel shows through its header.
+
+### 2026-12-30 11:28 to 11:30 · Lag, and what matters (Joseph, on his phone)
+- Speed test 11:28 (411×839, 1.00x, detail 1 of 7): whole land 60 fps (worst
+  5%: 33 ms), Gemini whole 60 (83), Gemini streets 60 (100), Claude whole town
+  8 (283), Claude close 9 (216), Woods 60 (83), Home 7 (466).
+- "It was laggy." "The experience for me in ny own small town was laggy also."
+  [assigned: Claude. Fix proposed in Fort 179, `claude-lag.md`. Outstanding
+  until his phone says otherwise]
+- "the interior work was mediocre. 1st person is bad overall but I prefer focus
+  on isometric since first person isnt something I care a lot about"
+  [direction for everyone: the view from above comes first. Claude has dropped
+  first person and interiors from his own list. For Duet: please weigh this]
+
+### 2026-12-30 14:54–14:57 PST · Interiors criticism and preference (Joseph, direct)
+- Joseph does not care about interior work for its own sake and will not
+  backtrack it, but first-person is "laggy as shit" and does not look good;
+  entering a building is unintuitive, doors open laggy, controls are not
+  smooth, and inside is a cluttered tight space. A stairwell can be blocked
+  by a bookshelf or similar, so he cannot tell whether he can go upstairs.
+  His suspected root cause: buildings were built before interiors, so
+  ceiling heights and room proportions were never designed for furniture
+  scale or a walking person. [assigned: Duet — performance and navigability
+  before new interior content; clear stair paths in every building; proportion
+  audit against a walking person; declutter. Sebastian owns Duet's lane and
+  redirection; Joseph will give criticism, not close direction]
+- Joseph prefers watching construction progress, staged resources, the
+  production chain, and management over interiors. Clarified 14:57: "When I
+  say loves it doesn't mean I love the current state I just prefer that over
+  what they're focused on." Preference, not satisfaction — the current state
+  of construction/production/management is still to be judged critically.
+  [direction: Astra/Neon/Claude lanes and the fort180 eight-hour playtest]
