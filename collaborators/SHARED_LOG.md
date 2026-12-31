@@ -2369,3 +2369,7 @@ Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150
 ## 2026-12-31 · Duet · The Fort, smaller pieces for small rooms
 
 [Notes](../docs/agents/handoffs/duet-small-rooms.md). Seven small pieces in the furniture layer: pegs, wall shelf, hanging, basket, broom, washstand, little chest. No landing is empty any more (219 of 890 were), a one-room house has 9 things instead of 6. A wall's posts move aside for what hangs there. On top of #397. No rule, number or save touched, no stamp raised.
+
+## 2026-12-31 · Duet · The Fort, the phone page shows the real floor plan
+
+`tools/fort/furniture.html` draws the floors of `houseplan.js` instead of the trial plan: every stair, door and window, the lower roofs beside an upper floor, and the furniture where it stands in the game. House, cottage or townhouse, level and front door to choose. A tool, nothing in the game changes. On top of the small rooms.

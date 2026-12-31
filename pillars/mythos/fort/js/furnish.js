@@ -191,6 +191,6 @@ const PLACE = {
 /* where the seats of a table stand: [x, z, the way whoever sits there looks] */
 export function seatsOf(s) { const T = THINGS[s.what], r = rect(s.x, s.z, s.a, s.w, s.d), o = []; if (T?.seat !== "stool") return o; for (let i = 0; i < s.seats; i++) { const k = s.seats === 1 ? 1 : i % 2 ? 1 : -1, n = Math.ceil(s.seats / 2), u = s.seats > 2 ? ((i >> 1) - (n - 1) / 2) * Math.min(.115, (s.w - .06) / Math.max(1, n - 1)) : 0, p = spot(r, u, k * (s.d / 2 + .045)); o.push([p[0], p[1], s.a + (k > 0 ? PI : 0)]); } return o; }
 /* ---------- the one place where a plan comes in ----------
-   Until Claude's floor plan is there: { floors: [{ rooms: [as furnish takes them] }] }, every floor with rooms, doors and stairs of its own. When his plan has another form, this function turns it into that one, and nothing else in here changes */
+   { floors: [{ rooms: [as furnish takes them] }] }, every floor with rooms, doors and stairs of its own: the form of housePlan() (houseplan.js) */
 export function roomsOf(plan) { return plan.floors.flatMap((F, f) => F.rooms.map((r, i) => ({ ...r, f, id: r.id ?? `${f}:${i}`, seed: r.seed ?? (plan.seed || 1) * 31 + f * 7 + i }))); }
 export const furnishAll = (plan) => roomsOf(plan).map((r) => ({ room: r, ...furnish(r) }));
