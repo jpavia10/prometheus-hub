@@ -165,3 +165,110 @@ body[data-place] .k-s-head h2 { margin: 0; font: italic 400 22px/1.2 var(--p-ser
 @media (min-width: 860px) { .k-soon { margin-top: -20px; } .k-soon-in { padding: 20px 22px 10px; } }
 /* a row the page brought into view gets a soft wash, not a ring round it like a stray focus outline */
 body[data-place] #k-all .trail-row.pk-hit { outline: 0; background: linear-gradient(90deg, rgba(244, 212, 148, .1), transparent 80%); }
+
+/* Meridian chronometer atmosphere & desktop framing (Cycle 56, 29 Dec 2026): eliminate the -47px City dock overlap on
+   desktop so both card CTAs and the "What's coming" panel greet you cleanly above the fold, dress the card in frosted
+   amethyst-and-gold glass, and add tactile craft across buttons and shelf frames. */
+@media (min-width: 900px) {
+  body[data-place] {
+    --place-h: clamp(420px, 54svh, 540px);
+  }
+  body[data-place] .shell::before {
+    top: calc(var(--place-h) - 140px);
+  }
+}
+
+body[data-place] .hero h1 {
+  text-shadow: 0 2px 24px rgba(5, 4, 14, .90), 0 1px 4px rgba(5, 4, 14, .78);
+}
+
+body[data-place] .place-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 14% 0%, rgba(191, 168, 255, .15), transparent 58%),
+    radial-gradient(95% 85% at 88% 100%, rgba(244, 212, 148, .09), transparent 62%),
+    linear-gradient(180deg, rgba(13, 12, 28, .72), rgba(7, 8, 18, .84));
+  border-color: rgba(191, 168, 255, .22);
+  backdrop-filter: blur(14px) saturate(1.18);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  box-shadow:
+    0 18px 46px rgba(3, 2, 10, .60),
+    inset 0 1px 0 rgba(244, 212, 148, .26),
+    inset 0 0 0 1px rgba(191, 168, 255, .07);
+}
+
+body[data-place] .place-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 18px auto;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(244, 212, 148, .55) 28%, rgba(191, 168, 255, .52) 72%, transparent);
+}
+
+body[data-place] .place-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body[data-place] .place-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--p-gold, #f4d494);
+  box-shadow: 0 0 10px rgba(244, 212, 148, .88), 0 0 18px rgba(191, 168, 255, .45);
+}
+
+body[data-place] .place-card .place-go,
+body[data-place] .place-card .place-also,
+body[data-place] .place-item {
+  transition: transform .18s ease, box-shadow .22s ease, border-color .2s ease, background-color .2s ease;
+}
+
+body[data-place] .place-card .place-go:hover,
+.k-s-all:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(244, 212, 148, .30);
+}
+
+body[data-place] .place-card .place-also:hover,
+.k-s-act:hover,
+.k-s-add:hover {
+  transform: translateY(-1px);
+  border-color: rgba(244, 212, 148, .48);
+  background: rgba(191, 168, 255, .14);
+}
+
+body[data-place] .place-shelf h2 {
+  text-shadow: 0 1px 14px rgba(5, 4, 14, .72);
+}
+
+body[data-place] .place-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(191, 168, 255, .38);
+  box-shadow: 0 12px 28px rgba(3, 2, 10, .48), 0 0 0 1px rgba(244, 212, 148, .14);
+}
+
+body[data-place] .place-item:hover b {
+  color: var(--p-gold, #f4d494);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-place] .place-card .place-go,
+  body[data-place] .place-card .place-also,
+  body[data-place] .place-item {
+    transition: none;
+  }
+  body[data-place] .place-card .place-go:hover,
+  .k-s-all:hover,
+  body[data-place] .place-card .place-also:hover,
+  .k-s-act:hover,
+  .k-s-add:hover,
+  body[data-place] .place-item:hover {
+    transform: none;
+  }
+}

@@ -122,3 +122,146 @@ body[data-place] #app .my-acts { gap: 12px; } body[data-place] #app .my-act-empt
 /* once he has a town there, the door says when he was last in it instead of what it is */
 .my-doors .my-fort:has(.my-last) .my-fort-t > span { display: none; } .my-doors .my-fort:has(.my-last) .my-fort-t { grid-template-columns: 1fr auto; } .my-doors .my-fort:has(.my-last) .my-fort-t b { grid-column: 1; align-self: end; } .my-doors .my-fort:has(.my-last) .my-last { grid-column: 1; } .my-doors .my-fort:has(.my-last) .place-go { grid-column: 2; grid-row: 1 / span 2; }
 body[data-place] #app .my-actions, body[data-place] #app .my-beat-a { flex-wrap: wrap; gap: 8px; } body[data-place] #app :is(.my-actions, .my-beat-a) .btn { flex: 1 1 auto; padding: 0 12px; white-space: nowrap; font-size: 14px; } body[data-place] #app .sub { color: var(--p-soft); }
+
+/* ——— Cycle 83 (2026-12-30): Mythos candlelit-amethyst atmosphere & dock-safe game doors ——— */
+body[data-pillar="mythos"][data-place] {
+  --my-glass: linear-gradient(155deg, rgba(20, 18, 40, 0.78) 0%, rgba(11, 12, 26, 0.88) 58%, rgba(7, 9, 20, 0.94) 100%);
+  --my-glass-glow: radial-gradient(115% 85% at 88% 0%, rgba(244, 198, 122, 0.14), transparent 56%), radial-gradient(95% 80% at 10% 100%, rgba(164, 114, 240, 0.15), transparent 54%), var(--my-glass);
+  --my-rim: rgba(244, 212, 148, 0.28);
+  --my-rim-hot: rgba(250, 224, 168, 0.56);
+  --my-amethyst: rgba(168, 118, 246, 0.22);
+  --my-candle: rgba(244, 198, 122, 0.2);
+}
+
+@media (min-width: 960px) and (min-height: 760px) {
+  body[data-pillar="mythos"][data-place] {
+    --place-h: clamp(420px, 57svh, 513px);
+  }
+  body[data-pillar="mythos"][data-place] .my-doors {
+    margin-bottom: 22px;
+  }
+  body[data-pillar="mythos"][data-place] .my-doors .my-fort img {
+    aspect-ratio: 16 / 8.5;
+  }
+  body[data-pillar="mythos"][data-place] .my-doors .my-fort-t {
+    padding: 16px 20px 18px;
+  }
+  body[data-pillar="mythos"][data-place] .my-doors .my-fort-t b {
+    font-size: 34px;
+  }
+  body[data-pillar="mythos"][data-place] .my-doors .my-fort-t span {
+    font-size: 15px;
+  }
+}
+
+body[data-pillar="mythos"][data-place] .hero h1 {
+  text-shadow: 0 4px 26px rgba(5, 6, 16, 0.92), 0 1px 3px rgba(5, 6, 16, 0.96);
+}
+
+body[data-pillar="mythos"][data-place] .my-doors .my-fort {
+  border-color: var(--my-rim);
+  box-shadow: 0 22px 46px -24px rgba(4, 5, 14, 0.94), 0 0 24px -16px var(--my-amethyst), inset 0 1px 0 rgba(255, 240, 208, 0.16);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+body[data-pillar="mythos"][data-place] .my-doors .my-fort:hover,
+body[data-pillar="mythos"][data-place] .my-doors .my-fort:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--my-rim-hot);
+  box-shadow: 0 28px 54px -22px rgba(4, 5, 14, 0.98), 0 0 32px -12px var(--my-candle), 0 0 28px -14px var(--my-amethyst);
+}
+
+body[data-pillar="mythos"][data-place] .my-doors .my-fort::after {
+  background: linear-gradient(180deg, rgba(12, 10, 28, 0.08) 0%, transparent 32%, rgba(8, 9, 22, 0.62) 64%, rgba(6, 7, 18, 0.94) 98%);
+}
+
+body[data-pillar="mythos"][data-place] .my-doors .my-fort-t i.place-go {
+  box-shadow: 0 8px 20px -10px rgba(244, 204, 132, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+body[data-pillar="mythos"][data-place] .my-doors .my-fort:hover .my-fort-t i.place-go {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -10px rgba(244, 204, 132, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+body[data-pillar="mythos"][data-place] .place-tile,
+body[data-pillar="mythos"][data-place] .place-shelf .place-tile {
+  background: var(--my-glass-glow);
+  border-color: rgba(244, 212, 148, 0.2);
+  backdrop-filter: blur(14px) saturate(1.18);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body[data-pillar="mythos"][data-place] .place-tile:hover,
+body[data-pillar="mythos"][data-place] .place-shelf .place-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--my-rim-hot);
+  box-shadow: 0 18px 36px -20px rgba(4, 5, 14, 0.94), 0 0 22px -12px var(--my-amethyst);
+}
+
+body[data-pillar="mythos"][data-place] .my-main,
+body[data-pillar="mythos"][data-place] .my-act,
+body[data-pillar="mythos"][data-place] .my-motif {
+  background: var(--my-glass);
+  backdrop-filter: blur(12px) saturate(1.14);
+  -webkit-backdrop-filter: blur(12px) saturate(1.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-pillar="mythos"][data-place] .my-doors .my-fort,
+  body[data-pillar="mythos"][data-place] .my-doors .my-fort-t i.place-go,
+  body[data-pillar="mythos"][data-place] .place-tile {
+    transition: none;
+  }
+  body[data-pillar="mythos"][data-place] .my-doors .my-fort:hover,
+  body[data-pillar="mythos"][data-place] .my-doors .my-fort:focus-visible,
+  body[data-pillar="mythos"][data-place] .my-doors .my-fort:hover .my-fort-t i.place-go,
+  body[data-pillar="mythos"][data-place] .place-tile:hover {
+    transform: none;
+  }
+}
+
+/* ——— Cycle 85 (2026-12-30): Mythos mobile (<=620px) atmosphere & dual-door framing ——— */
+@media (max-width: 620px) {
+  body[data-pillar="mythos"][data-place] {
+    --place-h: clamp(360px, 50svh, 422px);
+  }
+  body[data-pillar="mythos"][data-place] .hero h1 {
+    font-size: clamp(26px, 7.6vw, 31px);
+    text-shadow: 0 3px 20px rgba(5, 6, 16, 0.94), 0 1px 2px rgba(5, 6, 16, 0.96);
+  }
+  body[data-pillar="mythos"][data-place] .my-doors {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  body[data-pillar="mythos"][data-place] .my-doors .my-fort {
+    border-color: rgba(244, 212, 148, 0.3);
+    box-shadow: 0 18px 36px -20px rgba(4, 5, 14, 0.95), 0 0 22px -14px rgba(168, 118, 246, 0.24), inset 0 1px 0 rgba(255, 240, 208, 0.16);
+  }
+  body[data-pillar="mythos"][data-place] .my-doors .my-fort img {
+    aspect-ratio: 16 / 9;
+  }
+  body[data-pillar="mythos"][data-place] .my-doors .my-fort::after {
+    background: linear-gradient(180deg, rgba(12, 10, 28, 0.06) 0%, transparent 26%, rgba(8, 9, 22, 0.66) 58%, rgba(6, 7, 18, 0.95) 98%);
+  }
+  body[data-pillar="mythos"][data-place] .my-doors .my-fort-t {
+    padding: 12px 14px 14px;
+    gap: 2px 12px;
+  }
+  body[data-pillar="mythos"][data-place] .my-doors .my-fort-t b {
+    font-size: 26px;
+    line-height: 1.1;
+  }
+  body[data-pillar="mythos"][data-place] .my-doors .my-fort-t span {
+    font-size: 13.5px;
+    line-height: 1.38;
+  }
+  body[data-pillar="mythos"][data-place] .my-doors .my-fort-t i.place-go {
+    min-height: 46px;
+    padding: 0 20px;
+    font-size: 15px;
+    box-shadow: 0 8px 18px -10px rgba(244, 204, 132, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+}

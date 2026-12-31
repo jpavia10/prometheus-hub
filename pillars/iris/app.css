@@ -80,3 +80,148 @@ body[data-place] .ir-ptitle:focus-visible { outline: none; box-shadow: none; }
 .ir-pics { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: none; } .ir-pics::-webkit-scrollbar { display: none; } .ir-pics button { flex: none; width: 74px; padding: 0; border: 0; background: none; color: #e9dfcc; cursor: pointer; } .ir-pics img, .ir-own { display: block; width: 74px; height: 62px; object-fit: cover; border-radius: 10px; } .ir-own { background: conic-gradient(#f3dfae, #e9ab2e, #dd6a28, #c3302a, #7d1f35, #3b2450, #1f3f94, #4f97d6, #2d6a4c, #f3dfae); } .ir-pics [aria-pressed="true"] :is(img, .ir-own) { box-shadow: 0 0 0 2px #fbe3b0; } .ir-pics small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (min-width: 860px) { .ir-kit { align-self: center; width: min(760px, 100%); } .ir-paints { grid-template-columns: 84px repeat(10, 1fr); } .ir-paints .ir-picdab { grid-row: auto; height: 48px; } }
 @media (prefers-reduced-motion: reduce) { .ir-hint, .ir-paints canvas { transition: none; } .ir-full.wait .ir-view::after { animation: none; } }
+
+/* ——— Cycle 82 (2026-12-30): Iris · Atelier harbor-loft atmosphere & dock-safe framing ——— */
+body[data-pillar="iris"][data-place] {
+  --ir-glass: linear-gradient(155deg, rgba(13, 30, 48, 0.76) 0%, rgba(8, 20, 34, 0.87) 58%, rgba(6, 13, 23, 0.94) 100%);
+  --ir-glass-sun: radial-gradient(115% 85% at 88% 0%, rgba(242, 206, 138, 0.16), transparent 56%), radial-gradient(95% 80% at 8% 100%, rgba(62, 132, 174, 0.14), transparent 54%), var(--ir-glass);
+  --ir-rim: rgba(244, 212, 148, 0.24);
+  --ir-rim-hot: rgba(250, 224, 168, 0.48);
+  --ir-glow: rgba(242, 206, 138, 0.16);
+  --ir-shadow: 0 22px 44px -26px rgba(3, 9, 16, 0.92), inset 0 1px 0 rgba(255, 240, 206, 0.16);
+}
+
+@media (min-width: 960px) and (min-height: 760px) {
+  body[data-pillar="iris"][data-place] {
+    --place-h: clamp(440px, 65svh, 585px);
+  }
+  body[data-pillar="iris"][data-place] .place-card {
+    padding: 18px 22px 18px;
+  }
+  body[data-pillar="iris"][data-place] .place-card .place-actions {
+    margin-top: 14px;
+  }
+}
+
+body[data-pillar="iris"][data-place] .hero h1 {
+  text-shadow: 0 4px 24px rgba(4, 10, 18, 0.88), 0 1px 2px rgba(4, 10, 18, 0.95);
+}
+
+body[data-pillar="iris"][data-place] .place-card {
+  background: var(--ir-glass-sun);
+  border-color: var(--ir-rim);
+  box-shadow: var(--ir-shadow);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+body[data-pillar="iris"][data-place] .place-card:hover {
+  border-color: var(--ir-rim-hot);
+  box-shadow: 0 26px 50px -24px rgba(3, 9, 16, 0.96), 0 0 28px -14px var(--ir-glow), inset 0 1px 0 rgba(255, 244, 214, 0.24);
+}
+
+body[data-pillar="iris"][data-place] .place-card .place-k {
+  color: #f3cf8c;
+  letter-spacing: 0.04em;
+}
+
+body[data-pillar="iris"][data-place] .place-card .place-cta,
+body[data-pillar="iris"][data-place] .place-card .place-cta-2 {
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+body[data-pillar="iris"][data-place] .place-card .place-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -10px rgba(244, 212, 148, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+body[data-pillar="iris"][data-place] .place-card .place-cta-2 {
+  background: rgba(11, 26, 42, 0.62);
+  border-color: rgba(244, 212, 148, 0.34);
+}
+
+body[data-pillar="iris"][data-place] .place-card .place-cta-2:hover {
+  transform: translateY(-1px);
+  border-color: var(--ir-rim-hot);
+  background: rgba(20, 44, 68, 0.78);
+}
+
+body[data-pillar="iris"][data-place] .place-tile,
+body[data-pillar="iris"][data-place] .place-shelf .place-tile {
+  background: var(--ir-glass);
+  border-color: rgba(244, 212, 148, 0.18);
+  backdrop-filter: blur(14px) saturate(1.16);
+  -webkit-backdrop-filter: blur(14px) saturate(1.16);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body[data-pillar="iris"][data-place] .place-tile:hover,
+body[data-pillar="iris"][data-place] .place-shelf .place-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--ir-rim-hot);
+  box-shadow: 0 18px 34px -20px rgba(3, 9, 16, 0.92), 0 0 20px -12px var(--ir-glow);
+}
+
+body[data-pillar="iris"][data-place] .ir-slot,
+body[data-pillar="iris"][data-place] .ir-decide,
+body[data-pillar="iris"][data-place] .ir-d {
+  background: var(--ir-glass);
+  border-color: rgba(244, 212, 148, 0.18);
+  backdrop-filter: blur(12px) saturate(1.12);
+  -webkit-backdrop-filter: blur(12px) saturate(1.12);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body[data-pillar="iris"][data-place] .ir-slot:hover,
+body[data-pillar="iris"][data-place] .ir-d:hover {
+  border-color: var(--ir-rim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-pillar="iris"][data-place] .place-card,
+  body[data-pillar="iris"][data-place] .place-card .place-cta,
+  body[data-pillar="iris"][data-place] .place-card .place-cta-2,
+  body[data-pillar="iris"][data-place] .place-tile,
+  body[data-pillar="iris"][data-place] .ir-slot,
+  body[data-pillar="iris"][data-place] .ir-decide,
+  body[data-pillar="iris"][data-place] .ir-d {
+    transition: none;
+  }
+  body[data-pillar="iris"][data-place] .place-card .place-cta:hover,
+  body[data-pillar="iris"][data-place] .place-card .place-cta-2:hover,
+  body[data-pillar="iris"][data-place] .place-tile:hover {
+    transform: none;
+  }
+}
+
+/* ——— Mobile atelier easel polish (Cycle 88, <= 620px companion to Cycle 82) ——— */
+@media (max-width: 620px) {
+  body[data-place] {
+    --place-h: clamp(350px, 50svh, 422px);
+  }
+  body[data-place] .hero {
+    padding-bottom: 10px;
+  }
+  body[data-place] .place-card {
+    padding: 15px 16px 16px;
+    background:
+      radial-gradient(115% 95% at 86% 0%, rgba(244, 212, 148, .18), transparent 56%),
+      radial-gradient(95% 85% at 12% 100%, rgba(92, 152, 214, .15), transparent 62%),
+      linear-gradient(180deg, rgba(16, 22, 30, .86), rgba(9, 13, 19, .92));
+    border-color: rgba(244, 212, 148, .32);
+    box-shadow:
+      0 20px 38px -22px rgba(4, 6, 12, .88),
+      inset 0 1px 0 rgba(255, 236, 198, .18);
+    -webkit-backdrop-filter: blur(14px) saturate(1.16);
+    backdrop-filter: blur(14px) saturate(1.16);
+  }
+  body[data-place] .place-card .place-cta,
+  body[data-place] .place-tile {
+    min-height: 46px;
+  }
+  body[data-place] .place-shelf .place-tile {
+    border-color: rgba(244, 212, 148, .26);
+    box-shadow: 0 14px 28px -18px rgba(0, 0, 0, .85);
+  }
+}

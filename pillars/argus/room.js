@@ -17,6 +17,14 @@
   const TABLE = { l: [95, 1378], f: [620, 1342], r: [1025, 1400], n: [420, 1465] };   // left, far, right and near corners of the glass top
   const onTable = (u, v) => { const L = TABLE.l, F = TABLE.f, R = TABLE.r, N = TABLE.n, x = L[0] + (F[0] - L[0]) * u + (N[0] - L[0]) * v + (L[0] - F[0] + R[0] - N[0]) * u * v, y = L[1] + (F[1] - L[1]) * u + (N[1] - L[1]) * v + (L[1] - F[1] + R[1] - N[1]) * u * v; return uv(x, y); };
   const SLOTS = [[0.12, 0.2], [0.38, 0.2], [0.64, 0.2], [0.12, 0.58], [0.38, 0.58], [0.64, 0.58]];   // where prints lie, in table units
+  const LENS_MOTES = Array.from({ length: 18 }, (_, i) => ({
+    u: 0.14 + ((i * 0.197 + 0.05) % 0.72),
+    v: 0.14 + ((i * 0.263 + 0.09) % 0.58),
+    r: 0.9 + (i % 3) * 0.5,
+    sp: 0.008 + (i % 4) * 0.003,
+    ph: i * 1.43,
+    gold: i % 4 === 0,
+  }));
   const scr = (S, p) => S.at(p[0], p[1]);
   const inside = (x, y, Q) => { let c = false; for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) { const a = Q[i], b = Q[j]; if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
   const tableQuad = (S) => [TABLE.l, TABLE.f, TABLE.r, TABLE.n].map(([x, y]) => scr(S, uv(x, y)));
@@ -78,12 +86,34 @@
         /* its label under the lens */
         const dup = dups.has(p.id), l1 = named(p) || app(p) || "Your photo", l2 = [day(p.at) ? "Added " + day(p.at) : null, dup ? "looks like another photo" : null].filter(Boolean).join(" · ") || "Location and camera details removed";
         g.save(); g.globalAlpha = S.fade; g.font = `600 15px ${SERIF}`; const w1 = g.measureText(l1).width; g.font = `500 13px ${SANS}`; const w2 = g.measureText(l2).width, bw = Math.min(S.w - 16, Math.max(w1, w2) + 24), x = clamp(c[0] - bw / 2, 8, S.w - bw - 8); let y = c[1] + R + 16; if (covered(S, x, y, bw, 46)) y = Math.max(58, c[1] - R - 62);   /* above the lens when the page's words sit under it */
-        g.fillStyle = "rgba(4,16,16,.8)"; g.beginPath(); g.roundRect(x, y, bw, 46, 12); g.fill(); g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = "#fbf1dd"; g.font = `600 15px ${SERIF}`; g.fillText(l1, x + 12, y + 15, bw - 24); g.fillStyle = dup ? "#f4d494" : "#cfe9e2"; g.font = `500 13px ${SANS}`; g.fillText(l2, x + 12, y + 33, bw - 24); g.restore();
+        g.fillStyle = "rgba(5,18,19,.84)"; g.beginPath(); g.roundRect(x, y, bw, 46, 12); g.fill(); g.strokeStyle = "rgba(140,255,230,.36)"; g.lineWidth = 1; g.stroke(); g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = "#fbf1dd"; g.font = `600 15px ${SERIF}`; g.fillText(l1, x + 12, y + 15, bw - 24); g.fillStyle = dup ? "#f4d494" : "#cfe9e2"; g.font = `500 13px ${SANS}`; g.fillText(l2, x + 12, y + 33, bw - 24); g.restore();
       } else {
-        /* an empty lens breathes, and says what it is for */
-        g.save(); g.globalCompositeOperation = "lighter"; const k = S.still ? 0.6 : 0.5 + 0.2 * Math.sin(t * 0.9); const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], R); gr.addColorStop(0, `rgba(140,255,230,${0.18 * k * S.fade})`); gr.addColorStop(1, "rgba(140,255,230,0)"); g.fillStyle = gr; g.fillRect(c[0] - R, c[1] - R, R * 2, R * 2); g.restore();
+        /* an empty lens breathes with a delicate optical aperture ring, and keeps its pill clear of the headline and card */
+        g.save(); g.globalCompositeOperation = "lighter"; const k = S.still ? 0.6 : 0.5 + 0.2 * Math.sin(t * 0.9);
+        const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], R); gr.addColorStop(0, `rgba(140,255,230,${0.20 * k * S.fade})`); gr.addColorStop(1, "rgba(140,255,230,0)"); g.fillStyle = gr; g.fillRect(c[0] - R, c[1] - R, R * 2, R * 2);
+        g.strokeStyle = `rgba(140,255,230,${(0.26 * k + 0.12) * S.fade})`; g.lineWidth = 1.25; g.beginPath(); g.arc(c[0], c[1], R * 0.96, 0, Math.PI * 2); g.stroke();
+        g.strokeStyle = `rgba(244,212,148,${0.24 * S.fade})`; g.lineWidth = 1;
+        for (let a = 0; a < 4; a++) { const ang = (a * Math.PI) / 2; g.beginPath(); g.moveTo(c[0] + Math.cos(ang) * (R * 0.86), c[1] + Math.sin(ang) * (R * 0.86)); g.lineTo(c[0] + Math.cos(ang) * (R * 1.02), c[1] + Math.sin(ang) * (R * 1.02)); g.stroke(); }
+        g.restore();
         const msg = allowed() ? (A.ready ? "Tap the table to add photos" : "Opening the album…") : "The album is locked";
-        g.save(); g.globalAlpha = S.fade; g.font = `500 14px ${SANS}`; const w = g.measureText(msg).width + 24, x = clamp(c[0] - w / 2, 8, S.w - w - 8), y = c[1] + R + 16; g.fillStyle = "rgba(4,16,16,.8)"; g.beginPath(); g.roundRect(x, y, w, 32, 16); g.fill(); g.fillStyle = "#fbf1dd"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(msg, x + 12, y + 16); g.restore();
+        g.save(); g.globalAlpha = S.fade; g.font = `500 13.5px ${SANS}`; const w = g.measureText(msg).width + 26, x = clamp(c[0] - w / 2, 8, S.w - w - 8);
+        let y = c[1] + R + 14; if (covered(S, x, y, w, 32)) y = c[1] - 16; if (covered(S, x, y, w, 32)) y = Math.max(62, c[1] - R - 44);
+        g.fillStyle = "rgba(5,18,19,.84)"; g.beginPath(); g.roundRect(x, y, w, 32, 16); g.fill();
+        g.strokeStyle = "rgba(140,255,230,.38)"; g.lineWidth = 1; g.stroke();
+        g.fillStyle = "#eef9f6"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(msg, x + w / 2, y + 16.5); g.restore();
+      }
+      /* subtle darkroom dust motes drifting upward in the light-table haze (skipped under reduced motion) */
+      if (!S.still) {
+        g.save(); g.globalCompositeOperation = "lighter";
+        for (const m of LENS_MOTES) {
+          const dv = (m.v - ((t * m.sp) % 0.58) + 0.58) % 0.58 + 0.14;
+          const mx = (m.u + 0.01 * Math.sin(t * 0.5 + m.ph)) * S.w;
+          const my = dv * S.h;
+          const a = (0.12 + 0.14 * (0.5 + 0.5 * Math.sin(t * 1.0 + m.ph))) * S.fade;
+          g.fillStyle = m.gold ? `rgba(244,212,148,${a.toFixed(3)})` : `rgba(140,255,230,${a.toFixed(3)})`;
+          g.beginPath(); g.arc(mx, my, m.r, 0, Math.PI * 2); g.fill();
+        }
+        g.restore();
       }
       /* the table glows a little brighter under a finger's choice */
       if (!S.still && t - flash < 1) { const q = tableQuad(S); g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.25 * (1 - (t - flash)) * S.fade; g.fillStyle = "#a8fff0"; g.beginPath(); q.forEach((v, i) => (i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath(); g.fill(); g.restore(); }

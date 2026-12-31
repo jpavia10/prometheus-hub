@@ -95,8 +95,9 @@
   const path = (g, P) => { g.beginPath(); P.forEach((p, k) => (k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); };
   const flicker = (t, k) => 0.5 + 0.22 * Math.sin(t * 1.7 + k * 2.3) + 0.16 * Math.sin(t * 4.1 + k * 5.1) + 0.12 * Math.sin(t * 9.3 + k);
 
-  /* snow falling in front of the house */
+  /* snow falling in front of the house + soft cached bokeh flake for foreground depth */
   const SNOW = Array.from({ length: 70 }, (_, i) => { const r = PK.ink.rand(9001 + i); return { x: r(), y: r(), z: 0.4 + r() * 0.9, w: r() * 6.28 }; });
+  const FLAKE = (() => { const c = document.createElement("canvas"); c.width = c.height = 24; const ctx = c.getContext("2d"), r = ctx.createRadialGradient(12, 12, 0, 12, 12, 12); r.addColorStop(0, "rgba(255,252,245,.95)"); r.addColorStop(0.35, "rgba(225,238,255,.55)"); r.addColorStop(1, "rgba(215,232,255,0)"); ctx.fillStyle = r; ctx.fillRect(0, 0, 24, 24); return c; })();
 
   function nextRoom() { const d = H.deckStages(); if (d.next) return d.room; const r = rooms().find((x) => x.open > 0); return r ? r.id : null; }
 
@@ -155,10 +156,15 @@
         if (r) label(g, S, q, r, isWin && ps.length ? ps[pi % ps.length] : null);
       }
 
-      /* snow */
+      /* snow: crisp distant flakes plus soft warm-lit foreground bokeh */
       if (!S.still) {
         g.fillStyle = "rgba(240,246,255,.75)";
-        for (const f of SNOW) { f.y += S.dt * 0.03 * f.z; if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); } const x = (f.x + 0.012 * Math.sin(t * 0.6 + f.w)) * S.w, y = f.y * S.h; g.globalAlpha = (0.25 + 0.4 * f.z) * S.fade; g.beginPath(); g.arc(x, y, 0.6 + f.z * 1.1, 0, 7); g.fill(); }
+        for (const f of SNOW) {
+          f.y += S.dt * 0.03 * f.z; if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+          const x = (f.x + 0.012 * Math.sin(t * 0.6 + f.w)) * S.w, y = f.y * S.h;
+          if (f.z > 0.96) { const s = 2.6 + (f.z - 0.96) * 10; g.globalAlpha = (0.34 + 0.28 * f.z) * S.fade; g.drawImage(FLAKE, x - s, y - s, s * 2, s * 2); }
+          else { g.globalAlpha = (0.24 + 0.36 * f.z) * S.fade; g.beginPath(); g.arc(x, y, 0.6 + f.z * 1.05, 0, 7); g.fill(); }
+        }
         g.globalAlpha = 1;
       }
     },

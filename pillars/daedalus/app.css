@@ -67,3 +67,92 @@ html.da-open { overflow: hidden; } html.da-open .pk-dock { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .da-fix, .da-step.in > * { animation: none; } .da-line i, .da-clock .run { transition: none; } }
 /* the devices in the bench's own materials */
 .da-kind, .da-type { font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--p-gold); } .da-pill { font-size: 13px; } .da-date { font-size: 14px; } .da-facts { font-size: 15px; } .da-facts dt { opacity: 1; color: var(--p-soft); } .da-name { font: 400 24px/1.2 var(--p-serif); } .da-card { border-color: var(--line); }
+
+/* Cycle 72 · Daedalus (The inventor's bench) — burnished brass & alpine-mist glass, desktop wing-safe & dock-clear framing */
+body[data-pillar="daedalus"][data-place] .hero h1 {
+  text-shadow: 0 2px 24px rgba(10, 9, 8, .94), 0 1px 4px rgba(10, 9, 8, .86);
+}
+
+body[data-pillar="daedalus"][data-place] .place-shelf h2 {
+  text-shadow: 0 2px 16px rgba(10, 9, 8, .90);
+}
+
+body[data-pillar="daedalus"][data-place] .place-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 14% 0%, rgba(226, 178, 98, .17), transparent 58%),
+    radial-gradient(90% 80% at 88% 100%, rgba(128, 168, 198, .14), transparent 62%),
+    linear-gradient(180deg, rgba(18, 16, 14, .88), rgba(10, 12, 15, .94));
+  border: 1px solid rgba(234, 192, 114, .28);
+  box-shadow:
+    0 22px 44px -18px rgba(6, 7, 10, .86),
+    inset 0 1px 0 rgba(252, 232, 192, .20);
+  -webkit-backdrop-filter: blur(14px) saturate(1.20);
+  backdrop-filter: blur(14px) saturate(1.20);
+}
+
+body[data-pillar="daedalus"][data-place] .place-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(234, 192, 114, .66) 30%,
+    rgba(148, 188, 218, .48) 58%,
+    transparent
+  );
+}
+
+body[data-pillar="daedalus"][data-place] .place-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: #eac072;
+  box-shadow: 0 0 10px rgba(234, 192, 114, .86);
+}
+
+body[data-pillar="daedalus"][data-place] .place-item {
+  border-color: rgba(234, 192, 114, .22);
+  background: linear-gradient(180deg, rgba(18, 16, 14, .80), rgba(10, 12, 15, .88));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+body[data-pillar="daedalus"][data-place] .place-item:hover {
+  border-color: rgba(234, 192, 114, .54);
+  box-shadow: 0 12px 24px -12px rgba(6, 7, 10, .82), 0 0 16px -6px rgba(226, 178, 98, .38);
+}
+
+body[data-pillar="daedalus"][data-place] .place-go,
+body[data-pillar="daedalus"][data-place] .place-also {
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+body[data-pillar="daedalus"][data-place] .place-go:hover {
+  box-shadow: 0 12px 24px -10px rgba(226, 178, 98, .55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-pillar="daedalus"][data-place] .place-item:hover,
+  body[data-pillar="daedalus"][data-place] .place-go:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@media (min-width: 900px) {
+  body[data-pillar="daedalus"][data-place] {
+    --place-h: clamp(440px, 61svh, 550px);
+  }
+  body[data-pillar="daedalus"][data-place] .shell::before {
+    top: calc(var(--place-h) - 84px);
+  }
+}

@@ -26,6 +26,7 @@
   const SCANNER = box(390, 1060, 695, 1150), GLASS = uv(540, 1100);
   const TONE = { overdue: [255, 110, 120], urgent: [255, 150, 90], soon: [255, 205, 120], ok: [120, 220, 235], none: [150, 165, 190], empty: [90, 100, 120] };
   const RANK = { overdue: 0, urgent: 1, soon: 2, ok: 3, none: 4 };
+  const ARCHIVE_MOTES = Array.from({ length: 18 }, (_, i) => ({ u: 0.14 + ((i * 0.23) % 0.72), v: 0.24 + ((i * 0.19) % 0.36), r: 1.2 + (i % 3) * 0.65, sp: 0.008 + (i % 5) * 0.0028, ph: i * 1.4, gold: i % 4 === 0 }));
   const scr = (S, p) => S.at(p[0], p[1]);
   const inside = (x, y, Q) => { let c = false; for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) { const a = Q[i], b = Q[j]; if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
   const grow = (Q, k) => { const cx = Q.reduce((a, p) => a + p[0], 0) / Q.length, cy = Q.reduce((a, p) => a + p[1], 0) / Q.length; return Q.map(([x, y]) => [cx + (x - cx) * k, cy + (y - cy) * k]); };
@@ -83,6 +84,18 @@
       const pq0 = PAGE.map((p) => scr(S, p)), pw0 = Math.hypot(pq0[1][0] - pq0[0][0], pq0[1][1] - pq0[0][1]);
       let tagBox = null;
       if (top && pw0 < 110) { g.save(); g.font = `600 13px ${SANS}`; const w = Math.min(S.w - 16, g.measureText(`${top.d.title} · ${when(top.c)}`).width + 20); g.restore(); const x = clamp(pc[0] - w / 2, 8, S.w - w - 8), y = Math.min(pq0[0][1], pq0[1][1]) - 40; tagBox = [x - 4, y - 8, x + w + 4, y + 36]; }
+      /* archive air: slow-drifting steel-cyan and archival-gold motes through the aisle (skipped under reduced motion) */
+      if (!S.still) {
+        g.save(); g.globalCompositeOperation = "lighter";
+        for (const m of ARCHIVE_MOTES) {
+          const mv = 0.22 + ((m.v - t * m.sp) % 0.38 + 0.38) % 0.38, mu = m.u + Math.sin(t * 0.45 + m.ph) * 0.012;
+          const p = scr(S, [mu, mv]), a = (0.14 + 0.18 * (0.5 + 0.5 * Math.sin(t * 1.1 + m.ph))) * S.fade;
+          const col = m.gold ? "244,212,148" : "159,212,230", rr = m.r * 3.2;
+          const mg = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], rr); mg.addColorStop(0, `rgba(${col},${a})`); mg.addColorStop(1, `rgba(${col},0)`);
+          g.fillStyle = mg; g.fillRect(p[0] - rr, p[1] - rr, rr * 2, rr * 2);
+        }
+        g.restore();
+      }
       /* the threads: light runs from a drawer that holds something pressing to the page */
       DRAWERS.forEach((dr, i) => {
         const f = X.worst(dr.cat), hot = f === "overdue" || f === "urgent" || f === "soon", on = sel === dr.cat; if (!hot && !on) return;
@@ -108,12 +121,23 @@
         g.save(); g.globalAlpha = S.fade; g.font = `${on ? 600 : 500} 13px ${SANS}`; const w = g.measureText(lab).width + 16, hgt = 24;
         const x = clamp(dr.side < 0 ? Math.max(q[1][0], q[2][0]) + 6 : Math.min(q[0][0], q[3][0]) - w - 6, 4, S.w - w - 4), y = cy - hgt / 2;
         const underTag = tagBox && x < tagBox[2] && x + w > tagBox[0] && y < tagBox[3] && y + hgt > tagBox[1];
-        if (!covered(S, x, y, w, hgt) && !underTag) { g.fillStyle = on ? "rgba(40,30,14,.9)" : "rgba(6,10,18,.74)"; g.beginPath(); g.roundRect(x, y, w, hgt, 12); g.fill(); g.fillStyle = n ? `rgb(${c.join(",")})` : "#aab3c6"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, y + hgt / 2 + 0.5); }
+        if (!covered(S, x, y, w, hgt) && !underTag) { g.fillStyle = on ? "rgba(40,30,14,.92)" : "rgba(6,12,20,.82)"; g.beginPath(); g.roundRect(x, y, w, hgt, 12); g.fill(); g.strokeStyle = on ? "rgba(255,214,150,.7)" : n ? `rgba(${c.join(",")},.52)` : "rgba(159,212,230,.34)"; g.lineWidth = 1; g.stroke(); g.fillStyle = n ? `rgb(${c.join(",")})` : "#bdd2e2"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lab, x + 8, y + hgt / 2 + 0.5); }
         g.restore();
       });
       /* the page: it lifts and glows in the colour of the paper on it, and carries that paper's name */
       const pq = PAGE.map((p) => scr(S, p)), lift = S.still ? 0 : Math.sin(t * 0.9) * S.per(0.004), f = top ? top.c.flag : "none", c = top ? TONE[f] : TONE.ok;
       g.save(); g.globalCompositeOperation = "lighter"; const pr = Math.hypot(pq[2][0] - pq[0][0], pq[2][1] - pq[0][1]) * 1.1; const gr = g.createRadialGradient(pc[0], pc[1] + lift, 0, pc[0], pc[1] + lift, pr); gr.addColorStop(0, `rgba(${c.join(",")},${(0.28 + 0.3 * Math.exp(-(t - flash) * 2)) * S.fade})`); gr.addColorStop(1, `rgba(${c.join(",")},0)`); g.fillStyle = gr; g.fillRect(pc[0] - pr, pc[1] - pr + lift, pr * 2, pr * 2); g.restore();
+      g.save(); g.globalCompositeOperation = "lighter";
+      g.beginPath(); pq.forEach((p, i) => (i ? g.lineTo(p[0], p[1] + lift) : g.moveTo(p[0], p[1] + lift))); g.closePath();
+      g.strokeStyle = `rgba(${c.join(",")},${0.42 * S.fade})`; g.lineWidth = 1.2; g.stroke();
+      if (!S.still) {
+        g.clip();
+        const u = (t * 0.24) % 1, lx0 = pq[0][0] + (pq[3][0] - pq[0][0]) * u, ly0 = pq[0][1] + (pq[3][1] - pq[0][1]) * u + lift;
+        const lx1 = pq[1][0] + (pq[2][0] - pq[1][0]) * u, ly1 = pq[1][1] + (pq[2][1] - pq[1][1]) * u + lift;
+        const sg2 = g.createLinearGradient(lx0, ly0 - 10, lx0, ly0 + 10); sg2.addColorStop(0, `rgba(${c.join(",")},0)`); sg2.addColorStop(0.5, `rgba(${c.join(",")},${0.45 * S.fade})`); sg2.addColorStop(1, `rgba(${c.join(",")},0)`);
+        g.strokeStyle = sg2; g.lineWidth = 9; g.beginPath(); g.moveTo(lx0, ly0); g.lineTo(lx1, ly1); g.stroke();
+      }
+      g.restore();
       const pw = Math.hypot(pq[1][0] - pq[0][0], pq[1][1] - pq[0][1]);
       if (top && pw >= 110) {   /* wide enough to write on: the name on the paper itself, in its tilt */
         const ang = Math.atan2(pq[1][1] - pq[0][1], pq[1][0] - pq[0][0]);

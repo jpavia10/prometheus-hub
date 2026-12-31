@@ -29,7 +29,17 @@
     }
     S.set("peopleSeedV1", 1);
   }
-  window.KIN = { PATTERNS, whoHas, data: () => { const today = new URLSearchParams(location.search).get("today") || day(); return { schoolCal: (window.SCHOOL_CALENDARS || {})[S.get("schoolCal", "")] || null, today, sch: S.get("schedule", null), people: S.list("people"), items: S.list("items"), school: other("docs", "records").filter((d) => d.category === "school"), trips: other("trips", "odyssey").filter((t) => t.kids) }; } };
+  const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  const nextBirthday = (born, today) => {
+    if (typeof born !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(born) || typeof today !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(today)) return null;
+    const bY = +born.slice(0, 4), bMd = born.slice(5);
+    const make = (y) => `${y}-${bMd === "02-29" && !isLeap(y) ? "02-28" : bMd}`;
+    let y = +today.slice(0, 4), d = make(y);
+    if (d < today) { y += 1; d = make(y); }
+    const days = diff(today, d);
+    return Number.isFinite(days) ? { date: d, days, age: y - bY } : null;
+  };
+  window.KIN = { PATTERNS, whoHas, nextBirthday, data: () => { const today = new URLSearchParams(location.search).get("today") || day(); return { schoolCal: (window.SCHOOL_CALENDARS || {})[S.get("schoolCal", "")] || null, today, sch: S.get("schedule", null), people: S.list("people"), items: S.list("items"), school: other("docs", "records").filter((d) => d.category === "school"), trips: other("trips", "odyssey").filter((t) => t.kids) }; } };
   app.innerHTML = `
     <section class="grid">
       <div id="kin-household" class="glass lit span-12">
@@ -71,7 +81,7 @@
         <div id="k-other"></div>
       </div>
     </section>`;
-  const nextBirthday = (born, today) => { if (!born) return null; let d = today.slice(0, 4) + born.slice(4); if (d < today) d = String(+today.slice(0, 4) + 1) + born.slice(4); return { date: d, days: diff(today, d), age: +d.slice(0, 4) - +born.slice(0, 4) }; };
+  let redact = false;
   /* The register's circles: presentation grouping only — a person's role string is never changed, just shelved. */
   const CIRCLES = [
     { key: "household", title: "Household", roles: ["household member", "kid"] },
@@ -80,7 +90,7 @@
     { key: "wider", title: "The wider circle", roles: [] }
   ];
   const circleOf = (role) => CIRCLES.find((c) => c.roles.includes(role)) || CIRCLES[CIRCLES.length - 1];
-  const initials = (n) => { const parts = n.replace(/^(Ms\.|Mr\.|Mrs\.|Dr\.)\s+/i, "").split(/\s+/).filter(Boolean); return parts.slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "?"; };
+  const initials = (n) => { const parts = String(n || "").replace(/^(Ms\.|Mr\.|Mrs\.|Dr\.)\s+/i, "").split(/\s+/).filter(Boolean); return parts.slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "?"; };
   function paint() {
     const D = window.KIN.data(), name = (id) => (D.people.find((p) => p.id === id) || {}).name || "";
     /* Next connection: the soonest dated thing ahead, drawn from everything Kin can see. */
@@ -139,8 +149,11 @@
       h("p.empty", null, "School papers kept in Records, and Odyssey trips marked for the kids, show here."),
       h("div.kv", null, h("span.stat-s", null, "Add one:"), h("span", null, h("a.btn.quiet.small", { href: "../records/" }, "Records →"), " ", h("a.btn.quiet.small", { href: "../odyssey/" }, "Odyssey →")))
     ]));
+    if (redact && typeof document !== "undefined" && document.querySelectorAll) {
+      document.querySelectorAll("#k-people .stat-s, #k-people .person-bday").forEach((el) => { el.style.filter = "blur(6px)"; });
+    }
   }
-  $("#k-item").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target; const it = S.add("items", { title: f.title.value.trim(), kind: f.kind.value, who: f.who.value, date: f.date.value, time: f.time.value });
+  $("#k-item").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target; const title = f.title.value.trim(); if (!title || !f.date.value) return; const it = S.add("items", { title, kind: f.kind.value, who: f.who.value, date: f.date.value, time: f.time.value });
     if (window.PB) PB.deadlines.publish({ title: (it.kind === "school" ? "School: " : "") + it.title, date: it.date, time: it.time || undefined, source: "kin", kind: it.kind, ref: it.id }); f.reset(); toast("Added"); paint(); });
   try {
     const raw = sessionStorage.getItem("prometheus.handoff");
@@ -155,7 +168,7 @@
   } catch (e) { /* sessionStorage optional */ }
   $("#k-cal").addEventListener("change", (e) => { S.set("schoolCal", e.target.value || null); toast(e.target.value ? "School calendar on" : "School calendar off"); paint(); });
   $("#k-sch").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target; S.set("schedule", f.pattern.value ? { pattern: f.pattern.value, start: f.start.value || day() } : null); toast("Pattern saved"); paint(); });
-  $("#k-person").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target; S.add("people", { name: f.name.value.trim(), role: f.role.value, born: f.born.value }); f.reset(); paint(); });
+  $("#k-person").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target; const name = f.name.value.trim(); if (!name) return; S.add("people", { name, role: f.role.value, born: f.born.value }); f.reset(); paint(); });
   $("#export").onclick = () => download(`kin_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
   paint();
@@ -176,7 +189,7 @@
     const wr = (v) => { try { localStorage.setItem(PACK_KEY, JSON.stringify(v)); } catch (_) {} };
     const sec = h("div", { id: "k-ops-v2" });
     host.appendChild(sec);
-    let redact = false;
+
     function render() {
       const st = rd();
       const done = ITEMS.filter(([k]) => !!st[k]).length;

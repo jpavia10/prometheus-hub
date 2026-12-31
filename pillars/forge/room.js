@@ -43,7 +43,8 @@
       for (let k = 0; k < 3 && placed.some((r) => X < r.x + r.w + 8 && X + w + 8 > r.x && Y < r.y + r.h + 6 && Y + ht + 6 > r.y); k++) Y += ht + 8;
       placed.push({ x: X, y: Y, w, h: ht });
       if (covered(S, X, Y, w, ht)) continue;
-      g.fillStyle = "rgba(10,19,27,.9)"; g.strokeStyle = "rgba(219,190,131,.45)"; g.lineWidth = 1; g.beginPath(); g.roundRect(X + 0.5, Y + 0.5, w - 1, ht - 1, 13); g.fill(); g.stroke();
+      g.fillStyle = "rgba(10,14,22,.88)"; g.strokeStyle = "rgba(244,212,148,.48)"; g.lineWidth = 1; g.beginPath(); g.roundRect(X + 0.5, Y + 0.5, w - 1, ht - 1, 13); g.fill(); g.stroke();
+      g.save(); g.globalCompositeOperation = "lighter"; const dg = g.createRadialGradient(X + 13, Y + ht / 2, 0, X + 13, Y + ht / 2, 9); dg.addColorStop(0, `rgba(${L.dot.join(",")},.65)`); dg.addColorStop(1, `rgba(${L.dot.join(",")},0)`); g.fillStyle = dg; g.beginPath(); g.arc(X + 13, Y + ht / 2, 9, 0, Math.PI * 2); g.fill(); g.restore();
       g.fillStyle = `rgb(${L.dot.join(",")})`; g.beginPath(); g.arc(X + 13, Y + ht / 2, 4, 0, Math.PI * 2); g.fill();
       g.fillStyle = "#fbf1dd"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(L.txt, X + 22, Y + ht / 2 + 0.5);
     }
@@ -62,6 +63,15 @@
     return { D, per, board, age, L: D.looked || {} };
   }
   let PL = null, flash = -9, sparks = [];
+  /* ambient forge embers: subtle drifting warmth across the hall even when queues are idle; skipped under reduced motion */
+  const EMBERS = Array.from({ length: 24 }, (_, i) => ({
+    u: 0.12 + ((i * 37) % 76) / 100,
+    v: 0.14 + ((i * 53) % 44) / 100,
+    sp: 0.012 + (i % 5) * 0.004,
+    ph: i * 1.37,
+    r: 1.0 + (i % 3) * 0.45,
+    col: ANVILS[i % ANVILS.length].col,
+  }));
   const scene = {
     label: "The forge under the arch. The four anvils are Gemini, Grok, Muse and ChatGPT, with sparks as thick as each one's open tasks, red when one is late; the board of lights on the wall is the work, a light for every task, red when late, white when delivered and not checked; the light through the arch is how fresh the board is. Tap an anvil for that AI, the board for the tasks, the arch for the freshness.",
     hover(x, y, S) { S.canvas.style.cursor = hit(x, y, S) ? "pointer" : "default"; },
@@ -88,8 +98,38 @@
       if (!S.still) { g.save(); g.globalCompositeOperation = "lighter"; sparks = sparks.filter((s) => (s.life -= S.dt * 0.8) > 0); for (const s of sparks) { s.x += s.vx * S.dt; s.y += s.vy * S.dt; s.vy += 40 * S.dt; g.fillStyle = `rgba(${s.col.join(",")},${s.life * S.fade})`; g.fillRect(s.x, s.y, 2, 2); } g.restore(); if (sparks.length > 300) sparks.splice(0, sparks.length - 300); }
       /* the board: a light for every task */
       const a = scr(S, uv(BOARD.x0, BOARD.y0)), b = scr(S, uv(BOARD.x1, BOARD.y1)), cw = (b[0] - a[0]) / (BOARD.cols - 1), rh = (b[1] - a[1]) / (BOARD.rows - 1), cap = BOARD.cols * BOARD.rows;
-      /* a crisp slate over the painted board (a soft wash over it read as a broken, blurred picture): a gold hairline, and a sharp lamp per task */
-      { const px = cw * 0.8, py = rh * 0.8; g.save(); g.globalAlpha = 0.94 * S.fade; g.fillStyle = "#0a131b"; g.strokeStyle = "rgba(219,190,131,.55)"; g.lineWidth = 1; g.beginPath(); g.roundRect(a[0] - px, a[1] - py, (b[0] - a[0]) + px * 2, (b[1] - a[1]) + py * 2, 6); g.fill(); g.stroke(); g.restore(); }
+      if (!S.still) {
+        g.save(); g.globalCompositeOperation = "lighter";
+        for (const e of EMBERS) {
+          const prog = (e.v - (t * e.sp)) % 0.48;
+          const vy = prog < 0.08 ? prog + 0.48 : prog;
+          const ex = (e.u + Math.sin(t * 0.7 + e.ph) * 0.014) * S.w;
+          const ey = vy * S.h;
+          const al = (0.16 + 0.18 * Math.sin(t * 1.8 + e.ph)) * S.fade;
+          g.fillStyle = `rgba(${e.col.join(",")},${Math.max(0, al)})`;
+          g.beginPath(); g.arc(ex, ey, e.r, 0, Math.PI * 2); g.fill();
+        }
+        g.restore();
+      }
+      /* a crisp slate over the painted board (a soft wash over it read as a broken, blurred picture): a gold hairline, recessed lamp sockets, and a sharp lamp per task */
+      const bpx = cw * 0.8, bpy = rh * 0.8;
+      {
+        const bx = a[0] - bpx, by = a[1] - bpy, bw = (b[0] - a[0]) + bpx * 2, bh = (b[1] - a[1]) + bpy * 2;
+        g.save(); g.globalAlpha = 0.94 * S.fade;
+        const bg = g.createLinearGradient(bx, by, bx, by + bh);
+        bg.addColorStop(0, "#101622"); bg.addColorStop(1, "#070b13");
+        g.fillStyle = bg; g.strokeStyle = "rgba(244,212,148,.52)"; g.lineWidth = 1;
+        g.beginPath(); g.roundRect(bx, by, bw, bh, 8); g.fill(); g.stroke();
+        g.strokeStyle = "rgba(255,224,170,.24)";
+        g.beginPath(); g.moveTo(bx + 10, by + 1); g.lineTo(bx + bw - 10, by + 1); g.stroke();
+        g.fillStyle = "rgba(219,190,131,.11)";
+        for (let r = 0; r < BOARD.rows; r++) {
+          for (let c = 0; c < BOARD.cols; c++) {
+            g.beginPath(); g.arc(a[0] + c * cw, a[1] + r * rh, 1.5, 0, Math.PI * 2); g.fill();
+          }
+        }
+        g.restore();
+      }
       X.board.slice(0, cap).forEach((x, i) => {
         const cx = a[0] + (i % BOARD.cols) * cw, cy = a[1] + Math.floor(i / BOARD.cols) * rh, col = x.k === "late" ? [255, 96, 84] : x.k === "delivered" ? [245, 240, 225] : COL(x.t.ai);
         const seen = !!X.L[F.keyOf(x.t)], open = caseKey && caseKey === F.keyOf(x.t);
@@ -101,7 +141,9 @@
         g.restore();
       });
       const late = X.board.filter((x) => x.k === "late").length, del = X.board.filter((x) => x.k === "delivered").length;
-      pill(g, S, (a[0] + b[0]) / 2, b[1] + rh, `${X.board.length - del} to do${late ? ` · ${late} late` : ""}${del ? ` · ${del} to check` : ""}${X.board.length > cap ? ` · ${cap} shown` : ""}`, late ? "#f4d494" : "#fbf1dd");
+      const bTxt = `${X.board.length - del} to do${late ? ` · ${late} late` : ""}${del ? ` · ${del} to check` : ""}${X.board.length > cap ? ` · ${cap} shown` : ""}`;
+      const bPy = a[1] - bpy - 30 > 56 ? a[1] - bpy - 30 : b[1] + rh;
+      pill(g, S, (a[0] + b[0]) / 2, bPy, bTxt, late ? "#f4d494" : "#fbf1dd");
     },
   };
   function hit(x, y, S) {

@@ -13,6 +13,10 @@
   const st = X.map(() => ({ a: 0, t: 0, v: 0, at: 0.5, lit: 0 })), RED = [0, 7, 14, 21, 28], BLUE = [3, 10, 17, 24];
   const tone = (i) => (RED.includes(i) ? [255, 120, 84] : BLUE.includes(i) ? [186, 200, 226] : [255, 232, 188]);
   let paint = null, bare = null, last = null, want = [], idle = 0, touched = false, swept = 0;
+  /* subtle sunlit golden dust motes drifting across the crimson curtain & harp strings (skipped under reduced motion) */
+  const HARP_MOTES = Array.from({ length: 16 }, (_, i) => ({ u: 0.24 + ((i * 0.193) % 0.56), v: 0.18 + ((i * 0.147) % 0.36), r: 1.0 + (i % 3) * 0.6, vu: 0.0025 + (i % 4) * 0.0012, vv: -0.0022 - (i % 3) * 0.001, ph: i * 1.29 }));
+  const harpMoteSpr = document.createElement("canvas"); harpMoteSpr.width = harpMoteSpr.height = 24;
+  { const mg = harpMoteSpr.getContext("2d"), gr = mg.createRadialGradient(12, 12, 0, 12, 12, 12); gr.addColorStop(0, "rgba(255,244,214,.94)"); gr.addColorStop(0.45, "rgba(244,204,126,.38)"); gr.addColorStop(1, "rgba(244,204,126,0)"); mg.fillStyle = gr; mg.fillRect(0, 0, 24, 24); }
 
   /* the picture behind each string: a sliver of the painting from the gap beside it, so a swinging string leaves its painted place */
   function behind(im) {
@@ -42,6 +46,15 @@
     release() { last = null; O.woke(); },
     draw(g, S) {
       const w = S.per(1 / 1080); if (!touched && !O.sounding && !S.still) { idle += S.dt; if (idle > 7.5) { const k = Math.floor((idle - 7.5) * 26); if (k < N) { if (st[k].a < 0.02) { st[k].a = 0.16; st[k].t = 0; st[k].at = 0.5; } } else idle = 0; } }
+      if (!S.still) {
+        g.save(); g.globalCompositeOperation = "lighter";
+        for (const m of HARP_MOTES) {
+          const mu = 0.24 + ((((m.u - 0.24) + S.t * m.vu) % 0.56) + 0.56) % 0.56, mv = 0.18 + ((((m.v - 0.18) + S.t * m.vv) % 0.36) + 0.36) % 0.36;
+          const p = S.at(mu, mv), sz = m.r * 5.2, tw = (0.18 + 0.3 * (0.5 + 0.5 * Math.sin(S.t * 0.8 + m.ph))) * (S.fade || 1);
+          g.globalAlpha = tw; g.drawImage(harpMoteSpr, p[0] - sz * 0.5, p[1] - sz * 0.5, sz, sz);
+        }
+        g.restore(); g.globalAlpha = 1;
+      }
       g.lineCap = "round";
       for (let i = 0; i < N; i++) {
         const s = st[i], lit = want.includes(i); s.lit += ((lit ? 1 : 0) - s.lit) * Math.min(1, S.dt * 9); if (s.a < 0.012 && s.lit < 0.02) { s.a = 0; continue; }

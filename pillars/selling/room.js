@@ -47,6 +47,7 @@
     return { word: "To list", tone: "kraft" };
   }
   const TONE = { gold: [244, 212, 148], amber: [255, 176, 72], teal: [110, 240, 230], red: [242, 140, 120], kraft: [222, 196, 150] };
+  const BAY_MOTES = Array.from({ length: 18 }, (_, i) => ({ u: 0.12 + ((i * 0.21) % 0.78), v: 0.28 + ((i * 0.17) % 0.34), r: 1.1 + (i % 3) * 0.65, sp: 0.007 + (i % 5) * 0.0024, ph: i * 1.35, warm: i < 9 }));
 
   let sel = null, PL = null, swing = 1, lampTo = LAMP;
   const slotOf = (id) => { const i = onFloor().findIndex((x) => x.id === id); return i >= 0 && i < BOXES.length ? BOXES[i] : null; };
@@ -58,8 +59,10 @@
     if (lw < 26) return;
     const st = stamp(it), c = TONE[st.tone];
     g.save(); g.globalAlpha = S.fade;
-    g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 6; g.fillStyle = on ? "#fffaf0" : "rgba(244,238,226,.92)"; g.fillRect(lx, ly, lw, lh); g.shadowBlur = 0;
-    g.fillStyle = `rgb(${c.join(",")})`; g.fillRect(lx, ly, lw, Math.max(4, lh * 0.2));
+    g.shadowColor = "rgba(0,0,0,.48)"; g.shadowBlur = 8; g.fillStyle = on ? "#fffaf0" : "rgba(244,238,226,.93)";
+    g.beginPath(); g.roundRect(lx, ly, lw, lh, 3); g.fill(); g.shadowBlur = 0;
+    g.fillStyle = `rgb(${c.join(",")})`; g.beginPath(); g.roundRect(lx, ly, lw, Math.max(4, lh * 0.2), [3, 3, 0, 0]); g.fill();
+    g.strokeStyle = "rgba(27,18,6,.24)"; g.lineWidth = 1; g.beginPath(); g.roundRect(lx + 0.5, ly + 0.5, lw - 1, lh - 1, 3); g.stroke();
     const fs = clamp(lw / 7.5, 7, 14);
     if (fs < 11) {   /* a phone: the label is too small to read, so it is a blank shipping label in its state's colour, and the chosen box gets a readable tag */
       if (on) { g.strokeStyle = `rgba(${TONE.gold.join(",")},.95)`; g.lineWidth = 2; g.strokeRect(lx - 3, ly - 3, lw + 6, lh + 6); }
@@ -74,7 +77,8 @@
     if (cur) lines.push(cur);
     const room = Math.max(1, Math.floor((lh * 0.8 - fs * 1.1) / (fs * 1.1)));
     lines.slice(0, room).forEach((l, i) => { let s = l; if (i === room - 1 && lines.length > room) s = l.replace(/\s*\S*$/, "") + "…"; g.fillText(s, lx + 4, ly + lh * 0.24 + i * fs * 1.1, lw - 8); });
-    g.font = `700 ${Math.max(7, fs * 0.82)}px ${SANS}`; g.fillStyle = `rgb(${c.map((v) => Math.round(v * 0.45)).join(",")})`; g.textBaseline = "bottom"; g.fillText(st.word, lx + 4, ly + lh - 3, lw - 8);
+    g.font = `700 ${Math.max(7, fs * 0.82)}px ${SANS}`; g.fillStyle = `rgb(${c.map((v) => Math.round(v * 0.45)).join(",")})`; g.textBaseline = "bottom"; g.fillText(st.word, lx + 4, ly + lh - 3, lw - 26);
+    if (lw >= 72 && lh >= 42) { g.fillStyle = "rgba(27,18,6,.32)"; const bx = lx + lw - 20, by = ly + lh - 11; for (let k = 0; k < 6; k++) g.fillRect(bx + k * 2.7, by, k % 2 ? 1.1 : 1.8, 7); }
     if (on) { g.strokeStyle = `rgba(${TONE.gold.join(",")},.95)`; g.lineWidth = 2; g.strokeRect(lx - 3, ly - 3, lw + 6, lh + 6); }
     g.restore();
   }
@@ -95,6 +99,22 @@
       /* the lamp's pool on the chosen box */
       const lp = S.at(lampTo[0], lampTo[1]), lr = S.per(0.16);
       if (sel) { g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(lp[0], lp[1], 0, lp[0], lp[1], lr); gr.addColorStop(0, `rgba(255,200,120,${0.32 * swing * S.fade})`); gr.addColorStop(1, "rgba(255,190,110,0)"); g.fillStyle = gr; g.fillRect(lp[0] - lr, lp[1] - lr, lr * 2, lr * 2); g.restore(); }
+      /* subtle tungsten cone from the desk lamp + drifting bay dust/mist motes */
+      const lm0 = S.at(LAMP[0], LAMP[1]);
+      g.save(); g.globalCompositeOperation = "lighter";
+      const cone = g.createLinearGradient(lm0[0], lm0[1], lm0[0] + S.per(0.06), lm0[1] + S.per(0.24));
+      cone.addColorStop(0, `rgba(255,214,150,${0.12 * S.fade})`); cone.addColorStop(1, "rgba(255,200,130,0)");
+      g.fillStyle = cone; g.beginPath(); g.moveTo(lm0[0] - S.per(0.025), lm0[1]); g.lineTo(lm0[0] + S.per(0.03), lm0[1]); g.lineTo(lm0[0] + S.per(0.18), lm0[1] + S.per(0.24)); g.lineTo(lm0[0] - S.per(0.1), lm0[1] + S.per(0.24)); g.closePath(); g.fill();
+      if (!S.still) {
+        for (const m of BAY_MOTES) {
+          const mv = 0.26 + ((m.v - t * m.sp) % 0.36 + 0.36) % 0.36, mu = m.u + Math.sin(t * 0.42 + m.ph) * 0.011;
+          const p = S.at(mu, mv), a = (0.12 + 0.16 * (0.5 + 0.5 * Math.sin(t * 1.05 + m.ph))) * S.fade;
+          const col = m.warm ? "255,218,160" : "175,210,235", rr = m.r * 3.1;
+          const mg = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], rr); mg.addColorStop(0, `rgba(${col},${a})`); mg.addColorStop(1, `rgba(${col},0)`);
+          g.fillStyle = mg; g.fillRect(p[0] - rr, p[1] - rr, rr * 2, rr * 2);
+        }
+      }
+      g.restore();
       /* the lamp itself breathes */
       const lm = S.at(LAMP[0], LAMP[1]), mr = S.per(0.05) * (1 + (S.still ? 0 : 0.06 * Math.sin(t * 1.3)));
       g.save(); g.globalCompositeOperation = "lighter"; const lg = g.createRadialGradient(lm[0], lm[1], 0, lm[0], lm[1], mr); lg.addColorStop(0, `rgba(255,214,150,${0.5 * S.fade})`); lg.addColorStop(1, "rgba(255,200,130,0)"); g.fillStyle = lg; g.fillRect(lm[0] - mr, lm[1] - mr, mr * 2, mr * 2); g.restore();
@@ -111,7 +131,7 @@
   function pill(g, S, Q, text) {
     const q = scr(S, Q), cx = (q[0][0] + q[2][0]) / 2, y = Math.min(q[0][1], q[1][1]) - 10;
     g.save(); g.globalAlpha = S.fade; g.font = `500 13px ${SANS}`; const w = Math.min(S.w - 16, g.measureText(text).width + 22), x = clamp(cx - w / 2, 8, S.w - w - 8);
-    g.fillStyle = "rgba(8,10,14,.78)"; g.beginPath(); g.roundRect(x, y - 30, w, 30, 15); g.fill(); g.fillStyle = "#fbf1dd"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(text, x + 11, y - 15, w - 22); g.restore();
+    g.fillStyle = "rgba(8,10,14,.84)"; g.beginPath(); g.roundRect(x, y - 30, w, 30, 15); g.fill(); g.strokeStyle = "rgba(244,212,148,.38)"; g.lineWidth = 1; g.stroke(); g.fillStyle = "#fbf1dd"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(text, x + 11, y - 15, w - 22); g.restore();
   }
   function hit(x, y, S) {
     const floor = onFloor();
