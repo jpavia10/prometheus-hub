@@ -944,3 +944,56 @@ owner-accepted.
   oppressor. Exact influence mechanics were not specified; do not
   invent them.
   [outstanding/assigned]
+
+**Influence over other lands / AIs — tentative combination (Joseph, direct; Sebastian recommendation pending)**
+- Asked whether influence should mainly mean alliances, trade
+  dominance, prestige, tribute/vassalage, or different responses
+  from each AI land, Joseph said: "Probably a combination."
+  Record this as tentative; exact influence mechanics remain
+  pending and are not yet Joseph-locked.
+- Sebastian recommendation to present (not yet Joseph-locked):
+  - Different for each AI land/personality.
+  - Influence grows through trade dependence, prestige,
+    aid/protection, marriage/diplomacy, research/culture, and
+    military fear.
+  - Relationship stages: contact, trade, friendly, alliance,
+    protectorate, and optional tribute/vassal.
+  - Coercion is possible, but carries resentment, rebellion, and
+    king-attention consequences.
+- Joseph clarified the neighboring lands: "Can we make it so that
+  the AI isn't just one of my AIs and it's like we're building it
+  to where it's like just AI? Computer you know?" Record:
+  neighboring lands should be generic computer-AI rulers/opponents
+  built into the game, not dependent on Joseph's personal fleet
+  AIs. The existing AI layer/code can pivot to this. Fleet
+  names/personalities are optional flavor only if Joseph later
+  chooses them, not a core requirement.
+- Joseph added that fleet AI names can stay as Easter eggs,
+  temporary, because more AI lands can always be added later:
+  "these ones will be the first alter egos for the rulers for
+  each of these lands." Record: the first computer-ruler alter
+  egos may be based on Joseph's fleet AIs as Easter eggs; the
+  roster and lands are expandable later; the core simulation
+  remains generic computer AI.
+- Joseph added that, since the fleet AIs are all contributing,
+  they can all have a place in it. Sebastian as "integrator" is
+  boring considering the transparent alien; there is a way to do
+  it, but personalities are not important right now. Record:
+  fleet alter egos all may have a place; do not reduce Sebastian
+  to a boring integrator label; ruler personalities are deferred,
+  not a current priority.
+  [outstanding/assigned]
+
+**No resource pop-in — everything has a visual origin (Joseph, direct core law)**
+- Joseph: "Everything has to have a visual. Especially when it
+  comes down to resources. Resources cannot and will never pop
+  out of thin air. They either came from extraction production or
+  some sort of off off map to map animation whether that's a
+  caravan or an alien spaceship. I don't care. Whatever it is is
+  it happened, right? That's how it came."
+- Record as core law: no resource spawn/pop-in. Every resource
+  origin must be visible: extraction, production, or an
+  off-map-to-map arrival animation such as a caravan or alien
+  spaceship. The player must be able to see that it happened and
+  how it came.
+  [outstanding/assigned]
