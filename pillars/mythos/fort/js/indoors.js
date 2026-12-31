@@ -203,7 +203,7 @@ export class Listener extends Mesh {
 }
 
 export function hear(I, f, bare = false) {
-  const y = I.base + f * I.storey + .012, B = new Listener(y); B.lord = I.lord; if (bare) { B.plain = 1; B.poly = () => B; } const uses = (I.walk || I.draw)(B, f), rooms = [];
+  const y = I.base + f * I.storey + .012, B = new Listener(y); B.lord = I.lord; if (bare) { B.plain = 1; B.poly = () => B; } const uses = I.draw(B, f), rooms = [];
   for (const q of B.plan) {
     const r = { x0: q.x0, x1: q.x1, z0: q.z0, z1: q.z1, round: q.round, gap: q.gap, floor: q.floor, wall: q.wall || { m: M.PLASTER, c: "#e6dabd" }, part: [], t: [], doors: [] };
     for (let s = 0; s < 4; s++) {
