@@ -49,7 +49,7 @@ export const THINGS = {
   pegs: { h: .224, at: "wall", hung: true, high: true, over: 0, sizes: [[.25, .034], [.19, .034], [.13, .034]], likes: { door: .7, window: -.2 } },
   ledge: { h: .21, at: "wall", hung: true, high: true, over: .085, sizes: [[.25, .042], [.19, .042], [.13, .042]], likes: { hearth: .5, door: -.2 } },
   hanging: { h: .24, at: "wall", hung: true, high: true, over: .085, sizes: [[.19, .024], [.14, .024]], likes: { middle: .8, door: -.4 } },
-  basket: { w: .072, d: .072, h: .05, at: "corner", likes: { corner: 1, hearth: .3, door: -.2 } },
+  basket: { w: .072, d: .072, h: .068, at: "corner", likes: { corner: 1, hearth: .3, door: -.2 } },
   broom: { w: .092, d: .046, h: .20, at: "corner", high: true, likes: { corner: 1.2, door: .3 } },
   washstand: { w: .08, d: .066, h: .13, at: "wall", front: .07, likes: { near: ["bed", .5], window: .5, door: -.2 } },
   coffer: { w: .086, d: .05, h: .046, at: "wall", front: .08, likes: { corner: .6, near: ["bed", .6] } },
