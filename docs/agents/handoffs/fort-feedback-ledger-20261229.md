@@ -1797,3 +1797,37 @@ not owner acceptance.
   and acceptance evidence. Implementation is not verification, and
   verification is not owner acceptance; Joseph device/play acceptance is
   owed.
+
+### Day/night toggle — reel inspiration (2026-12-31)
+
+- **J-DIRECT (Joseph, typed):** "Tell me more about this:
+  https://www.facebook.com/reel/1039483858623909/ — Day night toggle for my
+  game." Joseph explicitly wants a day/night toggle for Fort and supplied
+  this reel as the reference.
+- **J-DIRECT (Joseph, typed, same day):** "Its not a joke to me lol I like
+  it." The reel's creator framed the toggle as a joke ("peak web design");
+  Joseph does not. Record and implement it seriously as a real piece of
+  Fort UI — do not dismiss, tone down, or treat it as a gag feature.
+- **Reel visual (Sebastian observation of the supplied reel):** a
+  photorealistic cratered Moon disc is the toggle thumb on a pale pill
+  track, a glowing Sun fixed at the right end, no labels. Clicking slides
+  the Moon right to cover the Sun; on contact the Moon darkens to a black
+  silhouette with only a crescent/corona sliver of Sun remaining, the
+  background flips cream → black starfield, and the view zooms through a
+  full-frame star-streak vortex before settling on a dark starfield pill
+  with the eclipse parked at the right end (night). Clicking again reverses
+  it: Moon retreats left, Sun uncovered, grey cratered Moon and pale track
+  restored (day).
+- **SEB application (Sebastian proposal, not a Joseph specification):**
+  implement Fort's day/night control as an eclipse-style toggle — Moon disc
+  slides over the Sun, starfield/vortex transition into night (lanterns,
+  harbor lights, night guards per existing day/night direction), reverse
+  motion restores day. Exact placement (HUD vs. menu/sandbox), whether it
+  overrides the simulation clock or only the visual time-of-day, transition
+  duration, and interaction with pause/speed controls and the real
+  day/night cycle (sleep, meals, shifts, lanterns, night guards, tavern
+  hours, children home, torchlight work) remain open implementation/Joseph
+  calls. Inspiration only — do not copy the reel's assets.
+- **Status:** outstanding/assigned to the UI/visual lane; implementation,
+  phone screenshots, and Joseph acceptance owed. Filing is not
+  implementation, and implementation is not owner acceptance.
