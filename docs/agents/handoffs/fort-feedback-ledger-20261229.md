@@ -841,3 +841,47 @@ owner-accepted.
   by player progress, more forgiving at the beginning. Exact
   severity curves/mechanics/numbers not approved.
   [outstanding/assigned]
+
+**Defense rating plus total development-progress rating (Joseph, direct)**
+- Keep the defense rating.
+- Add another rating: the total development progress of the city,
+  a combination of wealth, population, the number of buildings,
+  and the number of building upgrades.
+- When a building is upgraded, the score goes up.
+- The score fluctuates with the current state of the city; it is
+  not monotonic lifetime progress. Joseph's examples: if a city
+  deletes all its buildings, the score should go down; if all its
+  people die, the score should go down.
+- Name, formula, weights, visibility, and uses were not specified
+  by Joseph; do not invent them.
+  [outstanding/assigned]
+
+**Research institution and armory (Joseph, direct)**
+- A research element is needed: some sort of university, school
+  institution, or academic institution. Scope not yet specified.
+- An armory is needed, with two functions:
+  1. Storing equipment.
+  2. Building weapons and such; upgrading like Age of Empires —
+     something that allows upgrading unit strength and armor.
+     Joseph: "And you know how that whole system works."
+  [outstanding/assigned]
+
+**Research at every building; research costs must make sense (Joseph, direct)**
+- Joseph decided: "I just decided I want all buildings to be able
+  to have something to research. But the research requires..."
+  (thought unfinished at that point). Record: all buildings should
+  have something to research. This supersedes/narrows the earlier
+  thought that research might all live at the academic institution;
+  the university/school/academic institution is still requested.
+- Joseph's cost concern: "I don't want to just say it just blindly
+  requires resources because then what are the resources for? But.
+  Let's say..." (unfinished). Record: research requirements must
+  have an intelligible purpose/use for the resources, not be a
+  blind resource sink.
+- Joseph completed the requirement: research needs to require
+  something, maybe gold and a combination of logical resources,
+  because you need to pay people to do the work; there should be
+  some sort of economy in the game. Record: gold as
+  wages/payment plus logical material resources, purpose explicit,
+  economy needed. Preserve "maybe"; exact costs not approved.
+  [outstanding/assigned]
