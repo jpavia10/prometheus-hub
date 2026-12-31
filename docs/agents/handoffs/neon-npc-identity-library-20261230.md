@@ -15,6 +15,17 @@ This replaces the current placeholder-grade NPC pictures that look like three co
 
 Joseph's design rationale: each identity is a durable, expandable record, not a disposable portrait. The schema must allow later expansion of metadata, biography, traits, relationships, history, voice, model variables, and other variables as AI improves, without breaking identity IDs or existing saves.
 
+First metadata pass — Joseph confirmed all of these from the start, not as a later add-on:
+- Personality traits and temperament
+- Family and background
+- Skills and aptitudes
+- Fears and desires
+- Biography seed
+- Relationships seed / social tendencies
+- Broad role suitability
+- Voice/model expansion fields reserved in schema, even if initially empty
+These fields must be structured metadata, not only prose, so future systems can query and expand them.
+
 Peoples and bodies:
 - Not only humans. Include humans, elves, dwarves, and any other peoples that genuinely fit the Fort world.
 - Humans should remain the majority unless your first batch proposes a better distribution for Joseph to judge.

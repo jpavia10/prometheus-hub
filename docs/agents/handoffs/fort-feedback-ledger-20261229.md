@@ -664,6 +664,16 @@ owner-accepted.
   records, not disposable portraits; the schema should allow future
   biography/traits/relationships/history/voice/model variables without
   breaking IDs or saves. [design rationale, binding for schema]
+- First metadata pass — Joseph confirmed ALL of these from the start,
+  not as a later add-on: personality traits/temperament, family/
+  background, skills/aptitudes, fears/desires, biography seed,
+  relationships seed/social tendencies, broad role suitability, and
+  reserved voice/model expansion fields (present in schema even if
+  initially empty). Structured metadata, not prose only, so future
+  systems can query and expand the fields. Updated exact prompt filed
+  at `docs/agents/handoffs/neon-npc-identity-library-20261230.md`.
+  [assigned: Neon; Neon has not read or started it until Joseph points
+  his task at the file or pastes it]
 
 **Inspectors beyond buildings**
 - Joseph directed Neon to also make inspectors for other aspects of the
