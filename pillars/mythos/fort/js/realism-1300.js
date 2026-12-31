@@ -36,6 +36,8 @@ export const AGE_THRESHOLDS_1300 = Object.freeze({
   marriage: 18,
 });
 
+export const AGE_THRESHOLDS_1300_META = Object.freeze({ source: "code_reading_finding_not_joseph_locked", josephLocked: false, note: "Ages 14 (work), 16 (soldier), 18 (marriage) are code-reading findings, not Joseph-locked." });
+
 export function getAgeEligibility(ageYears) {
   const age = Math.max(0, Number(ageYears) || 0);
   return {

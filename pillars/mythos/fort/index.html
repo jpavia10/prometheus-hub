@@ -39,6 +39,7 @@
   <nav id="side" aria-label="View">
     <button class="ib" data-n="Lord Joseph" id="home" type="button" aria-label="Go to Lord Joseph; again for the middle of my land"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
     <button class="ib" data-n="Walk" id="walk" type="button" aria-label="Walk the town as Lord Joseph"><svg viewBox="0 0 24 24"><circle cx="13" cy="4.500" r="1.9"/><path d="M12 8.500l-3.500 2.500-.5 3.500M12 8.500l1 5.500-3 6.500M13 14l3.500 2.500 1 4M12 8.500l3 3 3 .5"/></svg></button>
+    <button class="ib" data-n="Realm" id="fort-realm-btn" type="button" aria-label="Realm panels (Town Hall, Economy, Influence)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 19V9l6-4 6 4v10M10 19v-5h4v5"/></svg></button>
     <button class="ib" data-n="Close" id="more" type="button" aria-label="View tools" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
     <button hidden class="ib" id="fullscreen" data-n="Full screen" type="button" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4"/></svg></button>
     <button class="ib" data-n="Turn" id="turn" type="button" aria-label="Turn the view"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/></svg></button>
@@ -78,6 +79,8 @@
   <dialog id="sheet" aria-labelledby="sheet-t"><header><h2 id="sheet-t"></h2><button class="ib" id="sheet-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="sheet-b"></div></dialog>
   <div id="boot"><div><i></i><b>The Fort</b><span id="bootline">Raising the land…</span><u id="bootbar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"></u><button id="retry" type="button" hidden>Try again</button><a href="../">Back to Mythos</a></div></div>
   <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#f3e6cc">The Fort needs JavaScript.</p></noscript>
+    <section id="fort-opening-host" class="fort-opening-host" aria-label="Opening founding and objectives" hidden></section>
+  <aside id="fort-unlock-splash" class="fort-unlock-splash" role="status" aria-live="polite" data-pauses-simulation="false" hidden></aside>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
