@@ -1,3 +1,12 @@
+## 2026-12-31 · Sebastian · Neon PR17 UI wiring truth (fort190)
+
+Real non-pausing first-build splash, dynamic Realm getters, NPC pagination/escaping, live weather/hour/lanterns, sandbox namespace isolation, 8-check integration audit with 5 negative probes. Sandbox still gold-state demo; Galaxy owed.
+
+## 2026-12-31 · Sebastian · Neon PR16 playtest defects (fort189)
+
+Boot render/minimap, enclosure definition/gap highlight/road-through-gate, gate replaces wall, raid outcome banner, spearmen off roofs, toast clearing, Walk-as-Lord guard, storage-cap notices, interior placement/market-facing, dawn/fire clamps. SwiftShader only; Galaxy owed.
+
+
 ## 2026-12-31 · Sebastian · Economy sheet counts + payday toast (fort185)
 
 ## 2026-12-31 · Sebastian · The Fort, Duet furniture layer (fort188)
