@@ -25,6 +25,7 @@ import {
   POPULATION_OUTLET_TYPES,
 } from "./other-lands-influence.js";
 import { OPENING_OBJECTIVE_CHAIN } from "./opening-founding.js";
+import { createWorldCivicSheets } from "./fort-world-civic-ui.js";
 
 /* Contract-layer status badges surfaced honestly in UI/audit helpers */
 export const LIVE_UI_CONTRACT_STATUS = Object.freeze({
@@ -195,6 +196,7 @@ export function installFortLiveUI({
   const R = C.R;
   const systems = ensureRealmLiveSystems(R);
   const splash = createUnlockSplashController({ doc });
+  const worldCivic = createWorldCivicSheets({ C, el, sheet, toast, onBackToHub: () => openRealmHubSheet() });
   let openingCollapsed = false;
   let lastUnlockedCount = 0;
 
@@ -533,6 +535,10 @@ export function installFortLiveUI({
         el("button", { type: "button", class: "act go", onclick: () => openTownHallSheet() }, "Town Hall & Dev"),
         el("button", { type: "button", class: "act", onclick: () => openEconomySheet() }, "Economy & Payday"),
         el("button", { type: "button", class: "act", onclick: () => openInfluenceSheet() }, "Other Lands & Influence"),
+        el("button", { type: "button", class: "act", onclick: () => worldCivic?.openSettlersSheet() }, "Settlers & Portraits"),
+        el("button", { type: "button", class: "act", onclick: () => worldCivic?.openWondersWorldSheet() }, "Wonders & World"),
+        el("button", { type: "button", class: "act", onclick: () => worldCivic?.openCivicSheet() }, "Civic & Magic"),
+        el("button", { type: "button", class: "act", onclick: () => worldCivic?.openSandboxSheet() }, "Difficulty & Sandbox"),
         el(
           "button",
           {
@@ -586,6 +592,10 @@ export function installFortLiveUI({
     openTownHallSheet,
     openEconomySheet,
     openInfluenceSheet,
+    openSettlersSheet: () => worldCivic?.openSettlersSheet(),
+    openWondersWorldSheet: () => worldCivic?.openWondersWorldSheet(),
+    openCivicSheet: () => worldCivic?.openCivicSheet(),
+    openSandboxSheet: () => worldCivic?.openSandboxSheet(),
     triggerUnlockSplash: (opts) => splash.show(opts),
     destroy: () => clearInterval(refreshTimer),
   };
