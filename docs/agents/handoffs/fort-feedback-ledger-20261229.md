@@ -499,3 +499,179 @@ every level. Stamp fort168. [implemented — NOT owner-accepted]
   what they're focused on." Preference, not satisfaction — the current state
   of construction/production/management is still to be judged critically.
   [direction: Astra/Neon/Claude lanes and the fort180 eight-hour playtest]
+
+### 2026-12-30 18:17 to 18:23 PST · Scale, where to start, one building first, plants (Joseph, direct, to Claude)
+- "The thing is the construction of the building and the realistic production
+  and use and delivery and visualization of the resources seem to be, I don't
+  know what to develop first. So maybe you need to keep working before Astra
+  even does that, or maybe you should have a go at it, because the piece by
+  piece, plank by plank, timber by timber type shit, when you have to combine
+  that with the scale of the interior of the buildings and also the animation
+  of the construction and the villager interactions is getting complex, and I'm
+  not sure where to start."
+  [Claude: sizes first, proven on one building. Trial pictures under way.
+  Astra still rules on scale, see fort-scale-brief-20261230.md]
+- "I think you should do it with a building that doesn't require a lot of
+  animations so that you can save resources, and then once we prove scale and
+  quality and animations and all that and resources, visualization and all
+  that, then we can go to the more difficult ones. I think a lot of the assets
+  can still be used in different forms, but don't hold a bias. Just because
+  we've made it doesn't mean it's that good anyway. I wouldn't rate anything
+  over 5."
+  [assigned: Claude, the cottage first, then the warehouse, then the inn]
+- "Also, I want to have like more vegetation and landscaping like as the final
+  finishing touches. And at some point I'd like to incorporate like a realistic
+  growth system, so when the building is first constructed it's young foliage,
+  and then over time and through the seasons it can change. But that would be a
+  separate system interacting, so vegetation can be used as a placeholder and
+  swapped out later."
+  [outstanding. Plants stay apart from the building models: a building says
+  where something grows, what kind, and since when; what is drawn there can be
+  exchanged. The growth system itself is not started]
+- "Check my feedback also every time. See what pushed since, because you never
+  know what could change. Feedback, PR requests." [standing rule for Claude]
+- "And for the interiors, I'm more so concerned about the building, how
+  everything connects, and the quality of it, less so than how we fill the
+  interiors themselves, because that can be two different systems. My concern is
+  that you're not going to successfully be able to do it to the level of quality
+  that I require, because I added the additional variable of resizing buildings
+  and adding rooms and floors. So you need to consider that variable and work
+  aggressively towards impressing me."
+  [assigned: Claude. To be shown on the hard cases: two rooms, an L, two
+  floors, from above, at the door and inside. Furniture stays a layer of its
+  own]
+
+### 2026-12-30 evening · Live voice harvest, fresh Fort (Joseph, direct)
+
+Recorded same evening from Joseph playing a fresh Fort and harvesting
+feedback by voice. Unsanitized; statuses are outstanding/assigned as
+marked. Implementation is not owner acceptance; nothing below is
+owner-accepted.
+
+**Map, trees, forest, ground (visual/design)**
+- Joseph opened a fresh Fort and said the map itself is bad. Trees are
+  lazily placed with no variety. A whole tree-variety system was built,
+  but species cannot be told apart visually. [outstanding]
+- He does not want trees static in one little blob, with like five blobs.
+  He wants a better mechanic along the lines of Age of Empires II but a
+  little better: forest expands; if not harvested it keeps expanding and
+  expanding. The player may need to clear trees out of the way before
+  building. If building over a tree, that becomes an idle task: the tree
+  must be cut down and harvested, the stump removed in addition, resources
+  gained, somebody has to move the resources out of the way, then
+  construction can proceed/stage materials and move on. [outstanding;
+  design direction only — no rates/radii/constants approved or invented]
+- As it stands the map/forest system is not very good. The whole map
+  needs to be redone. Ground textures need more variety; current ground
+  is a repeating pattern. It needs some procedural-generation aspect —
+  not regenerated every time, but at least a one-time procedurally
+  generated/authored map treatment — and it needs to be well optimized.
+  [outstanding]
+
+**No invisible production; core design law**
+- Stone accrues at 4.3/minute with no animation of anyone gathering
+  stone. Joseph: it should be zero unless someone is doing it. The early
+  stone task is picking up random stones around the map because no
+  quarry exists yet; it should be limiting/frustrating enough that
+  building a quarry matters, then largely eliminated early. Do not
+  hyper-focus on loose-stone gathering. [outstanding]
+- Core design law: no constant stream of resources. The player only
+  gets something if someone is doing that task. Starting people haul
+  resources from base camp to lumber camp/sawmill and the three starting
+  houses; some branch into lumber/sawmill work; agriculture workers can
+  come from the idle pool; hauling/cart operation is a real task that
+  boots up automatically when needed, from production chain to warehouse
+  and warehouse to construction site. [outstanding; binding design law]
+
+**Assignment, death, raids, garrison**
+- Each building has somebody assigned; if that person dies, nobody is
+  assigned anymore. Correction: villagers cannot be killed unless they
+  are army people. During a raid, villagers garrison inside buildings,
+  defensive buildings first; destination is a tradeoff/fight between
+  proximity and quality of defensive building. [outstanding]
+
+**Blocked-building fallback**
+- If a building is out of production/at capacity (example: lumber camp
+  cannot send more to sawmill/firewood), its people should do
+  idle-worker work such as hauling and picking up random stuff off the
+  map. When the blockage clears, they finish the trip they are on first,
+  then return. [outstanding]
+
+**Fresh-start observation**
+- If Joseph does nothing, the starting people just stand there.
+  [observation/design question, recorded as observed; not a ruling
+  beyond his words]
+
+**Lumber camp live test (positive and negative)**
+- Joseph built it near the base stockpile instead of trees. Cart loaded,
+  went to base and discarded/dropped stuff; people unloaded slowly;
+  construction animated piece by piece and looked pretty good; another
+  load dropped off, construction resumed; lumber camp was pretty solid.
+- After completion, two people and two oxen walked toward trees. They did
+  not choose the closest tree; a closer tree existed. Worse, pathfinding
+  went to the middle of a field and they chopped nothing/air rather than
+  a tree. Then random fog appeared and a tree appeared out of nowhere.
+- Oxen hooked to the hauling setup and the hauling mechanic are not bad.
+  [outstanding: closest-resource choice, pathfinding target truth,
+  no chopping air, no tree appearing from fog]
+
+**Tree existence, falling, rope/oxen/log physics**
+- Joseph asked whether physics can be added to the tree/log being hauled
+  with rope and oxen. Desired physical-truth/animation improvement, not
+  an approved constant or implementation spec: rope tension/sag, log
+  drag/yaw lag, ground contact/friction, oxen strain and turning
+  behavior should read physically rather than rigidly attached.
+  Incorporate the rope/oxen/log physics upgrade at least a little when
+  upgrading tree-falling animation, pathfinding, and realism as one
+  package. [outstanding]
+- Joseph's rule: a tree has to exist for you to actually get wood; that
+  is why the regrowth mechanic exists. Tree existence/depletion/regrowth
+  is part of the same physical-truth chain: no wood from air, no
+  chopping an empty field, felled tree removed, regrowth governs future
+  supply. [outstanding; binding]
+
+**Objective chain and visual standard (earlier tonight, restated)**
+- Playtest sat at 29/30 wall lengths; Joseph stressed later quests
+  cannot be verified if the objective chain is stuck. [outstanding;
+  objective-chain completion is a first-class test]
+- Visual criticism must be extra critical, no complacency with current
+  visual quality, and optimization continues — never a reason to stop
+  improving. [standing direction]
+
+**NPC portraits and identity library**
+- After tapping the lumber camp, Joseph said this is not comprehensive,
+  but the NPC pictures/portraits are literally like three colors and
+  really bad. [outstanding]
+- Joseph directed Neon to generate an NPC identity library. Scope
+  revised twice the same evening; final scope supersedes earlier
+  framings (2,000 identities × 3 images, then 500 × 4, both superseded):
+  **500 unique identities × 5 varieties = 2,500 portraits** — child,
+  teenager, young adult, adult, old age (unless Joseph corrects the five
+  stages). Not only humans: include elves, dwarves, and other appropriate
+  peoples, with different heights/proportions. Portraits must have
+  consistent framing, proportions, theming, and backgrounds for
+  implementation in game. 8K-level quality/detail but not huge rendered
+  files, because mostly compressed thumbnails; they will also live in the
+  Argus album. Joseph wants work started immediately and explicitly does
+  not care that it is ambitious. Exact prompt filed at
+  `docs/agents/handoffs/neon-npc-identity-library-20261230.md` (Joseph
+  approved filing it where Neon can be pointed at it; Neon has not read
+  or started it until Joseph points his task at the file or pastes it).
+  [assigned: Neon]
+- Rationale Joseph confirmed: the library fixes multiple problems
+  because each identity can later expand with richer metadata, biography,
+  and more variables as AI improves. Identities are durable expandable
+  records, not disposable portraits; the schema should allow future
+  biography/traits/relationships/history/voice/model variables without
+  breaking IDs or saves. [design rationale, binding for schema]
+
+**Inspectors beyond buildings**
+- Joseph directed Neon to also make inspectors for other aspects of the
+  test, beyond first-person buildings: objective chain completion,
+  production halt/resume and no-baseline/no-worker-no-output,
+  carrier/hauling routing and closest-resource/pathfinding targets,
+  economy conservation, raid/defense/garrison rules, save/reload
+  integrity. Baseline fault counts; fixes verified by fault-count drops;
+  no constants changed without Joseph's approval. Fresh copy-paste prompt
+  filed at `docs/agents/handoffs/neon-inspectors-beyond-buildings-prompt-20261230.md`.
+  [assigned: Neon]

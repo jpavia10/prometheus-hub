@@ -1,3 +1,7 @@
+## 2026-12-30 · Claude · Fort 181, lighter shadows on slow phones
+
+[What it does and how little it changes](../docs/agents/handoffs/claude-shade.md). `scene.js` only. Drawing only. Sebastian integrates.
+
 ## 2026-12-30 · Claude · Fort 179, the lag at home and in Claude's town
 
 [Cause, numbers and what did not improve](../docs/agents/handoffs/claude-lag.md). `still.js`, `scene.js`, and the speed test in `main.js`. Drawing only. Part of the cause was Claude's own Fort 171. Sebastian integrates. Not yet measured on Joseph's phone.

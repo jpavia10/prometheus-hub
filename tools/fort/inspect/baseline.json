@@ -1,0 +1,2739 @@
+{
+  "schemaVersion": 1,
+  "checksRun": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "totals": {
+    "buildingsInspected": 356,
+    "totalFaults": 2432,
+    "byCheck": {
+      "1": 1458,
+      "2": 431,
+      "3": 407,
+      "4": 136
+    },
+    "byCode": {
+      "door_missing": 102,
+      "door_too_low": 752,
+      "door_too_narrow": 604,
+      "entry_blocked": 14,
+      "floor_headroom_low": 386,
+      "room_unreachable": 109,
+      "stair_bottom_landing_blocked": 146,
+      "stair_step_headroom_low": 45,
+      "stair_too_narrow": 186,
+      "stair_top_landing_blocked": 47,
+      "stair_unreachable": 28,
+      "walk_to_stair_blocked": 13
+    }
+  },
+  "byBuilding": {
+    "apothecary:1": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "apothecary:3": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "apothecary:5": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "arch:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "archer:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "archer:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "archer:5": {
+      "total": 6,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3
+      }
+    },
+    "bakery:1": {
+      "total": 8,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 1
+      }
+    },
+    "bakery:3": {
+      "total": 5,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 1
+      }
+    },
+    "bakery:5": {
+      "total": 5,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 1
+      }
+    },
+    "ballista:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "ballista:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "ballista:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "bank:1": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "bank:3": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "bank:5": {
+      "total": 5,
+      "byCode": {
+        "door_too_low": 2,
+        "door_too_narrow": 1,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "banner:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "barracks:1": {
+      "total": 14,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 6,
+        "door_too_narrow": 6,
+        "floor_headroom_low": 1
+      }
+    },
+    "barracks:2": {
+      "total": 17,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 6,
+        "door_too_narrow": 6,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "barracks:3": {
+      "total": 18,
+      "byCode": {
+        "door_too_low": 7,
+        "door_too_narrow": 7,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "barracks:4": {
+      "total": 17,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 6,
+        "door_too_narrow": 6,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "barracks:5": {
+      "total": 17,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 6,
+        "door_too_narrow": 6,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "barrels:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "bathhouse:1": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "bathhouse:3": {
+      "total": 4,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "bathhouse:5": {
+      "total": 9,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 2,
+        "door_too_narrow": 2,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "beehive:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "bench:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "boulder:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "boulder:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "boulder:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "bowyer:1": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "bowyer:3": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "bowyer:5": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "brazier:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "brazier:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "brazier:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "brewery:1": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "brewery:3": {
+      "total": 11,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 3,
+        "stair_bottom_landing_blocked": 2,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2
+      }
+    },
+    "brewery:5": {
+      "total": 11,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 3,
+        "stair_bottom_landing_blocked": 2,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2
+      }
+    },
+    "campfire:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "cart:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "cascade:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "cascade:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "cascade:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "catapult:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "catapult:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "catapult:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "chandler:1": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 6,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "chandler:3": {
+      "total": 13,
+      "byCode": {
+        "door_too_low": 6,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "chandler:5": {
+      "total": 13,
+      "byCode": {
+        "door_too_low": 6,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "chapel:1": {
+      "total": 7,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 2,
+        "door_too_narrow": 2,
+        "floor_headroom_low": 1,
+        "room_unreachable": 1
+      }
+    },
+    "chapel:3": {
+      "total": 9,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 2,
+        "door_too_narrow": 2,
+        "floor_headroom_low": 1,
+        "room_unreachable": 3
+      }
+    },
+    "chapel:5": {
+      "total": 9,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 2,
+        "door_too_narrow": 2,
+        "floor_headroom_low": 1,
+        "room_unreachable": 3
+      }
+    },
+    "charcoal:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "charcoal:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "charcoal:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "clocktower:1": {
+      "total": 16,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 3,
+        "stair_bottom_landing_blocked": 2,
+        "stair_step_headroom_low": 2,
+        "stair_too_narrow": 2,
+        "stair_top_landing_blocked": 1
+      }
+    },
+    "clocktower:3": {
+      "total": 19,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 4,
+        "door_too_narrow": 4,
+        "floor_headroom_low": 3,
+        "stair_bottom_landing_blocked": 2,
+        "stair_step_headroom_low": 2,
+        "stair_too_narrow": 2,
+        "stair_top_landing_blocked": 1
+      }
+    },
+    "clocktower:5": {
+      "total": 19,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 4,
+        "door_too_narrow": 4,
+        "floor_headroom_low": 3,
+        "stair_bottom_landing_blocked": 2,
+        "stair_step_headroom_low": 2,
+        "stair_too_narrow": 2,
+        "stair_top_landing_blocked": 1
+      }
+    },
+    "coop:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "coop:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "coop:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "cooper:1": {
+      "total": 5,
+      "byCode": {
+        "door_missing": 2,
+        "door_too_low": 1,
+        "door_too_narrow": 1,
+        "floor_headroom_low": 1
+      }
+    },
+    "cooper:3": {
+      "total": 8,
+      "byCode": {
+        "door_missing": 2,
+        "door_too_low": 1,
+        "door_too_narrow": 1,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "cooper:5": {
+      "total": 8,
+      "byCode": {
+        "door_missing": 2,
+        "door_too_low": 1,
+        "door_too_narrow": 1,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "cottage:1:1room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "cottage:1:2floor": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "cottage:1:2room": {
+      "total": 6,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 2,
+        "floor_headroom_low": 1
+      }
+    },
+    "cottage:1:Lshape": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "cottage:2:1room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "cottage:2:2floor": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "cottage:2:2room": {
+      "total": 6,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 2,
+        "floor_headroom_low": 1
+      }
+    },
+    "cottage:2:Lshape": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "cottage:3:1room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "cottage:3:2floor": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "cottage:3:2room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "cottage:3:Lshape": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "cottage:4:1room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "cottage:4:2floor": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "cottage:4:2room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "cottage:4:Lshape": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "cottage:5:1room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "cottage:5:2floor": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "cottage:5:2room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "cottage:5:Lshape": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "crates:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "curing:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "curing:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "curing:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "dairy:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "dairy:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "dairy:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "dock:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "dock:4": {
+      "total": 0,
+      "byCode": {}
+    },
+    "dyehouse:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "dyehouse:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "dyehouse:5": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "eldertree:1": {
+      "total": 6,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3
+      }
+    },
+    "eldertree:3": {
+      "total": 6,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3
+      }
+    },
+    "eldertree:5": {
+      "total": 6,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3
+      }
+    },
+    "embassy:1": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_too_narrow": 1
+      }
+    },
+    "embassy:3": {
+      "total": 13,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 3,
+        "stair_bottom_landing_blocked": 1,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2
+      }
+    },
+    "embassy:5": {
+      "total": 13,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 3,
+        "stair_bottom_landing_blocked": 1,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2
+      }
+    },
+    "falconry:1": {
+      "total": 6,
+      "byCode": {
+        "door_too_low": 5,
+        "floor_headroom_low": 1
+      }
+    },
+    "falconry:3": {
+      "total": 8,
+      "byCode": {
+        "door_too_low": 5,
+        "floor_headroom_low": 2,
+        "stair_too_narrow": 1
+      }
+    },
+    "falconry:5": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_too_narrow": 1
+      }
+    },
+    "firehouse:1": {
+      "total": 4,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "firehouse:3": {
+      "total": 7,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "firehouse:5": {
+      "total": 7,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "flowers:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "forester:1": {
+      "total": 8,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "entry_blocked": 1,
+        "floor_headroom_low": 1
+      }
+    },
+    "forester:3": {
+      "total": 8,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "entry_blocked": 1,
+        "floor_headroom_low": 1
+      }
+    },
+    "forester:5": {
+      "total": 12,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "entry_blocked": 1,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1,
+        "stair_unreachable": 1
+      }
+    },
+    "forge:1": {
+      "total": 8,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "entry_blocked": 1,
+        "floor_headroom_low": 1
+      }
+    },
+    "forge:3": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "forge:5": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "fountain:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "fountain:4": {
+      "total": 0,
+      "byCode": {}
+    },
+    "gaming:1": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "gaming:3": {
+      "total": 11,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "entry_blocked": 1,
+        "floor_headroom_low": 2,
+        "stair_too_narrow": 1,
+        "stair_unreachable": 1
+      }
+    },
+    "gaming:5": {
+      "total": 11,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "entry_blocked": 1,
+        "floor_headroom_low": 2,
+        "stair_too_narrow": 1,
+        "stair_unreachable": 1
+      }
+    },
+    "glassworks:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "glassworks:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "glassworks:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "goldsmith:1": {
+      "total": 5,
+      "byCode": {
+        "door_missing": 2,
+        "door_too_low": 1,
+        "door_too_narrow": 1,
+        "floor_headroom_low": 1
+      }
+    },
+    "goldsmith:3": {
+      "total": 7,
+      "byCode": {
+        "door_missing": 2,
+        "door_too_low": 1,
+        "door_too_narrow": 1,
+        "floor_headroom_low": 2,
+        "stair_too_narrow": 1
+      }
+    },
+    "goldsmith:5": {
+      "total": 7,
+      "byCode": {
+        "door_missing": 2,
+        "door_too_low": 1,
+        "door_too_narrow": 1,
+        "floor_headroom_low": 2,
+        "stair_too_narrow": 1
+      }
+    },
+    "granary:1": {
+      "total": 4,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "granary:2": {
+      "total": 4,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "granary:3": {
+      "total": 4,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "granary:4": {
+      "total": 6,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 1,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "granary:5": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "graveyard:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "graveyard:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "graveyard:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "greenhouse:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "greenhouse:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "greenhouse:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "haystack:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "healer:1": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "healer:3": {
+      "total": 11,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1,
+        "stair_top_landing_blocked": 1
+      }
+    },
+    "healer:5": {
+      "total": 11,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1,
+        "stair_top_landing_blocked": 1
+      }
+    },
+    "house:1:1room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "house:1:2floor": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "house:1:2room": {
+      "total": 6,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 2,
+        "floor_headroom_low": 1
+      }
+    },
+    "house:1:Lshape": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "house:2:1room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "house:2:2floor": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "house:2:2room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "house:2:Lshape": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "house:3:1room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "house:3:2floor": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "house:3:2room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "house:3:Lshape": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "house:4:1room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "house:4:2floor": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "house:4:2room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "house:4:Lshape": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "house:5:1room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "house:5:2floor": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "house:5:2room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "house:5:Lshape": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "hunter:1": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "hunter:3": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "hunter:5": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "inn:1": {
+      "total": 19,
+      "byCode": {
+        "door_too_low": 6,
+        "door_too_narrow": 6,
+        "floor_headroom_low": 2,
+        "room_unreachable": 1,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1,
+        "stair_unreachable": 1,
+        "walk_to_stair_blocked": 1
+      }
+    },
+    "inn:3": {
+      "total": 24,
+      "byCode": {
+        "door_too_low": 6,
+        "door_too_narrow": 6,
+        "floor_headroom_low": 3,
+        "room_unreachable": 2,
+        "stair_bottom_landing_blocked": 2,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2,
+        "stair_unreachable": 1,
+        "walk_to_stair_blocked": 1
+      }
+    },
+    "inn:5": {
+      "total": 24,
+      "byCode": {
+        "door_too_low": 6,
+        "door_too_narrow": 6,
+        "floor_headroom_low": 3,
+        "room_unreachable": 2,
+        "stair_bottom_landing_blocked": 2,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2,
+        "stair_unreachable": 1,
+        "walk_to_stair_blocked": 1
+      }
+    },
+    "joiner:1": {
+      "total": 4,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "joiner:3": {
+      "total": 7,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "joiner:5": {
+      "total": 7,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "keep:1": {
+      "total": 29,
+      "byCode": {
+        "door_too_low": 9,
+        "door_too_narrow": 9,
+        "floor_headroom_low": 4,
+        "stair_bottom_landing_blocked": 2,
+        "stair_step_headroom_low": 2,
+        "stair_too_narrow": 3
+      }
+    },
+    "keep:2": {
+      "total": 33,
+      "byCode": {
+        "door_too_low": 9,
+        "door_too_narrow": 9,
+        "floor_headroom_low": 5,
+        "stair_bottom_landing_blocked": 3,
+        "stair_step_headroom_low": 3,
+        "stair_too_narrow": 4
+      }
+    },
+    "keep:3": {
+      "total": 38,
+      "byCode": {
+        "door_too_low": 9,
+        "door_too_narrow": 9,
+        "floor_headroom_low": 6,
+        "room_unreachable": 1,
+        "stair_bottom_landing_blocked": 4,
+        "stair_step_headroom_low": 4,
+        "stair_too_narrow": 5
+      }
+    },
+    "keep:4": {
+      "total": 43,
+      "byCode": {
+        "door_too_low": 9,
+        "door_too_narrow": 9,
+        "floor_headroom_low": 7,
+        "room_unreachable": 2,
+        "stair_bottom_landing_blocked": 5,
+        "stair_step_headroom_low": 5,
+        "stair_too_narrow": 6
+      }
+    },
+    "keep:5": {
+      "total": 43,
+      "byCode": {
+        "door_too_low": 9,
+        "door_too_narrow": 9,
+        "floor_headroom_low": 7,
+        "room_unreachable": 2,
+        "stair_bottom_landing_blocked": 5,
+        "stair_step_headroom_low": 5,
+        "stair_too_narrow": 6
+      }
+    },
+    "kennels:1": {
+      "total": 5,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 1
+      }
+    },
+    "kennels:3": {
+      "total": 5,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 1
+      }
+    },
+    "kennels:5": {
+      "total": 9,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 2,
+        "room_unreachable": 1,
+        "stair_too_narrow": 1,
+        "stair_unreachable": 1,
+        "walk_to_stair_blocked": 1
+      }
+    },
+    "kiln:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "kiln:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "kiln:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "lantern:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "library:1": {
+      "total": 6,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 2,
+        "door_too_narrow": 2,
+        "floor_headroom_low": 1
+      }
+    },
+    "library:3": {
+      "total": 9,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 2,
+        "door_too_narrow": 2,
+        "floor_headroom_low": 2,
+        "stair_too_narrow": 1,
+        "stair_top_landing_blocked": 1
+      }
+    },
+    "library:5": {
+      "total": 9,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 2,
+        "door_too_narrow": 2,
+        "floor_headroom_low": 2,
+        "stair_too_narrow": 1,
+        "stair_top_landing_blocked": 1
+      }
+    },
+    "lighthouse:1": {
+      "total": 21,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 4,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 4,
+        "stair_bottom_landing_blocked": 3,
+        "stair_too_narrow": 3,
+        "stair_top_landing_blocked": 3
+      }
+    },
+    "lighthouse:3": {
+      "total": 22,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 4,
+        "door_too_narrow": 4,
+        "floor_headroom_low": 4,
+        "stair_bottom_landing_blocked": 3,
+        "stair_too_narrow": 3,
+        "stair_top_landing_blocked": 3
+      }
+    },
+    "lighthouse:5": {
+      "total": 22,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 4,
+        "door_too_narrow": 4,
+        "floor_headroom_low": 4,
+        "stair_bottom_landing_blocked": 3,
+        "stair_too_narrow": 3,
+        "stair_top_landing_blocked": 3
+      }
+    },
+    "limekiln:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "limekiln:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "limekiln:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "lumber:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "lumber:3": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "lumber:5": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "magetower:1": {
+      "total": 17,
+      "byCode": {
+        "door_too_low": 5,
+        "door_too_narrow": 5,
+        "floor_headroom_low": 2,
+        "room_unreachable": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1,
+        "stair_top_landing_blocked": 1
+      }
+    },
+    "magetower:3": {
+      "total": 29,
+      "byCode": {
+        "door_too_low": 7,
+        "door_too_narrow": 7,
+        "room_unreachable": 4,
+        "stair_bottom_landing_blocked": 4,
+        "stair_too_narrow": 4,
+        "stair_top_landing_blocked": 3
+      }
+    },
+    "magetower:5": {
+      "total": 34,
+      "byCode": {
+        "door_too_low": 7,
+        "door_too_narrow": 7,
+        "room_unreachable": 4,
+        "stair_bottom_landing_blocked": 6,
+        "stair_too_narrow": 6,
+        "stair_top_landing_blocked": 4
+      }
+    },
+    "manor:1": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "manor:2": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 6,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "manor:3": {
+      "total": 17,
+      "byCode": {
+        "door_too_low": 5,
+        "door_too_narrow": 2,
+        "floor_headroom_low": 3,
+        "stair_bottom_landing_blocked": 2,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2,
+        "stair_unreachable": 1,
+        "walk_to_stair_blocked": 1
+      }
+    },
+    "manor:4": {
+      "total": 15,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 3,
+        "room_unreachable": 1,
+        "stair_bottom_landing_blocked": 1,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2,
+        "stair_top_landing_blocked": 2,
+        "stair_unreachable": 1,
+        "walk_to_stair_blocked": 1
+      }
+    },
+    "manor:5": {
+      "total": 16,
+      "byCode": {
+        "door_too_low": 5,
+        "floor_headroom_low": 3,
+        "stair_bottom_landing_blocked": 1,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2,
+        "stair_top_landing_blocked": 2,
+        "stair_unreachable": 1,
+        "walk_to_stair_blocked": 1
+      }
+    },
+    "market:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "market:2": {
+      "total": 0,
+      "byCode": {}
+    },
+    "market:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "market:4": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "market:5": {
+      "total": 4,
+      "byCode": {
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "masonry:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "masonry:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "masonry:5": {
+      "total": 6,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 2,
+        "door_too_narrow": 2,
+        "floor_headroom_low": 1
+      }
+    },
+    "mine:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "mine:3": {
+      "total": 6,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 2,
+        "door_too_narrow": 2,
+        "floor_headroom_low": 1
+      }
+    },
+    "mine:5": {
+      "total": 6,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 2,
+        "door_too_narrow": 2,
+        "floor_headroom_low": 1
+      }
+    },
+    "observatory:1": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "observatory:3": {
+      "total": 8,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 1
+      }
+    },
+    "observatory:5": {
+      "total": 8,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 1
+      }
+    },
+    "orrery:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "orrery:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "orrery:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "pergola:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "pergola:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "pergola:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "planter:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "planter:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "planter:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "range:1": {
+      "total": 2,
+      "byCode": {
+        "door_missing": 1,
+        "floor_headroom_low": 1
+      }
+    },
+    "range:2": {
+      "total": 10,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 4,
+        "door_too_narrow": 4,
+        "floor_headroom_low": 1
+      }
+    },
+    "range:3": {
+      "total": 10,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 4,
+        "door_too_narrow": 4,
+        "floor_headroom_low": 1
+      }
+    },
+    "range:4": {
+      "total": 13,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 4,
+        "door_too_narrow": 4,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "range:5": {
+      "total": 13,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 4,
+        "door_too_narrow": 4,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "redlantern:1": {
+      "total": 4,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "redlantern:3": {
+      "total": 8,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 1,
+        "stair_bottom_landing_blocked": 1,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 1,
+        "stair_top_landing_blocked": 1
+      }
+    },
+    "redlantern:5": {
+      "total": 8,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 1,
+        "stair_bottom_landing_blocked": 1,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 1,
+        "stair_top_landing_blocked": 1
+      }
+    },
+    "reeds:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "reeds:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "reeds:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "rider:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "rider:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "rider:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "ropewalk:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "ropewalk:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "ropewalk:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "rosearch:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "rosegarden:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "rosegarden:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "rosegarden:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "roundhouse:1": {
+      "total": 8,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "entry_blocked": 1,
+        "floor_headroom_low": 1
+      }
+    },
+    "roundhouse:3": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "roundhouse:5": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "room_unreachable": 1
+      }
+    },
+    "saltworks:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "saltworks:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "saltworks:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "sawmill:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "sawmill:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "sawmill:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "scarecrow:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "school:1": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "school:3": {
+      "total": 16,
+      "byCode": {
+        "door_too_low": 9,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_too_narrow": 1,
+        "stair_top_landing_blocked": 1
+      }
+    },
+    "school:5": {
+      "total": 21,
+      "byCode": {
+        "door_too_low": 9,
+        "door_too_narrow": 9,
+        "floor_headroom_low": 2,
+        "stair_too_narrow": 1
+      }
+    },
+    "scriptorium:1": {
+      "total": 5,
+      "byCode": {
+        "door_missing": 1,
+        "door_too_low": 2,
+        "door_too_narrow": 1,
+        "floor_headroom_low": 1
+      }
+    },
+    "scriptorium:3": {
+      "total": 4,
+      "byCode": {
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "scriptorium:5": {
+      "total": 7,
+      "byCode": {
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "serai:1": {
+      "total": 9,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 5
+      }
+    },
+    "serai:3": {
+      "total": 9,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 5
+      }
+    },
+    "serai:5": {
+      "total": 19,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 2,
+        "room_unreachable": 9,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1,
+        "stair_top_landing_blocked": 1,
+        "stair_unreachable": 1,
+        "walk_to_stair_blocked": 1
+      }
+    },
+    "shrine:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "shrine:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "shrine:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "signpost:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "smithy:1": {
+      "total": 8,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "entry_blocked": 1,
+        "floor_headroom_low": 1
+      }
+    },
+    "smithy:3": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_too_narrow": 1,
+        "stair_top_landing_blocked": 1
+      }
+    },
+    "smithy:5": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_too_narrow": 1,
+        "stair_top_landing_blocked": 1
+      }
+    },
+    "smokehouse:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "smokehouse:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "smokehouse:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "stable:1": {
+      "total": 5,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 1
+      }
+    },
+    "stable:2": {
+      "total": 6,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "stable:3": {
+      "total": 6,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "stable:4": {
+      "total": 6,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "stable:5": {
+      "total": 6,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "stall:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "statue:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "statue:4": {
+      "total": 0,
+      "byCode": {}
+    },
+    "sty:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "sty:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "sty:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "sundial:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "tailor:1": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 6,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "tailor:3": {
+      "total": 13,
+      "byCode": {
+        "door_too_low": 6,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "tailor:5": {
+      "total": 13,
+      "byCode": {
+        "door_too_low": 6,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "tannery:1": {
+      "total": 4,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "tannery:3": {
+      "total": 4,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "tannery:5": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "target:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "tavern:1": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "tavern:3": {
+      "total": 11,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "room_unreachable": 1,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "tavern:5": {
+      "total": 15,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 3,
+        "room_unreachable": 1,
+        "stair_bottom_landing_blocked": 2,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2
+      }
+    },
+    "tent:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "theater:1": {
+      "total": 4,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "theater:3": {
+      "total": 12,
+      "byCode": {
+        "door_too_low": 4,
+        "door_too_narrow": 4,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "theater:5": {
+      "total": 7,
+      "byCode": {
+        "door_missing": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "torch:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "townhall:1": {
+      "total": 11,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "room_unreachable": 2,
+        "stair_too_narrow": 1
+      }
+    },
+    "townhall:2": {
+      "total": 15,
+      "byCode": {
+        "door_too_low": 6,
+        "door_too_narrow": 6,
+        "floor_headroom_low": 2,
+        "stair_too_narrow": 1
+      }
+    },
+    "townhall:3": {
+      "total": 18,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 3,
+        "room_unreachable": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2,
+        "stair_top_landing_blocked": 1,
+        "stair_unreachable": 1,
+        "walk_to_stair_blocked": 1
+      }
+    },
+    "townhall:4": {
+      "total": 19,
+      "byCode": {
+        "door_too_low": 5,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 3,
+        "room_unreachable": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2,
+        "stair_unreachable": 1,
+        "walk_to_stair_blocked": 1
+      }
+    },
+    "townhall:5": {
+      "total": 24,
+      "byCode": {
+        "door_too_low": 7,
+        "door_too_narrow": 4,
+        "floor_headroom_low": 3,
+        "room_unreachable": 6,
+        "stair_bottom_landing_blocked": 1,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2
+      }
+    },
+    "townhouse:1:1room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "townhouse:1:2floor": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "townhouse:1:2room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "townhouse:1:Lshape": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "townhouse:2:1room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "townhouse:2:2floor": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "townhouse:2:2room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "townhouse:2:Lshape": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "townhouse:3:1room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "townhouse:3:2floor": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "townhouse:3:2room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "townhouse:3:Lshape": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "townhouse:4:1room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "townhouse:4:2floor": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "townhouse:4:2room": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "townhouse:4:Lshape": {
+      "total": 9,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "townhouse:5:1room": {
+      "total": 4,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "townhouse:5:2floor": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "townhouse:5:2room": {
+      "total": 4,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "townhouse:5:Lshape": {
+      "total": 6,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 1,
+        "room_unreachable": 2
+      }
+    },
+    "warehouse:1": {
+      "total": 6,
+      "byCode": {
+        "door_missing": 2,
+        "door_too_low": 1,
+        "door_too_narrow": 1,
+        "entry_blocked": 1,
+        "floor_headroom_low": 1
+      }
+    },
+    "warehouse:2": {
+      "total": 26,
+      "byCode": {
+        "door_too_low": 12,
+        "door_too_narrow": 5,
+        "entry_blocked": 1,
+        "floor_headroom_low": 2,
+        "stair_too_narrow": 3,
+        "stair_unreachable": 3
+      }
+    },
+    "warehouse:3": {
+      "total": 22,
+      "byCode": {
+        "door_too_low": 9,
+        "door_too_narrow": 4,
+        "entry_blocked": 1,
+        "floor_headroom_low": 2,
+        "stair_too_narrow": 3,
+        "stair_unreachable": 3
+      }
+    },
+    "warehouse:4": {
+      "total": 34,
+      "byCode": {
+        "door_too_low": 11,
+        "door_too_narrow": 4,
+        "entry_blocked": 1,
+        "floor_headroom_low": 3,
+        "stair_bottom_landing_blocked": 3,
+        "stair_too_narrow": 6,
+        "stair_top_landing_blocked": 3,
+        "stair_unreachable": 3
+      }
+    },
+    "warehouse:5": {
+      "total": 24,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 2,
+        "entry_blocked": 1,
+        "floor_headroom_low": 3,
+        "stair_bottom_landing_blocked": 3,
+        "stair_too_narrow": 6,
+        "stair_top_landing_blocked": 3,
+        "stair_unreachable": 3
+      }
+    },
+    "watchfire:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "watchfire:3": {
+      "total": 0,
+      "byCode": {}
+    },
+    "watchfire:5": {
+      "total": 0,
+      "byCode": {}
+    },
+    "watermill:1": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "watermill:3": {
+      "total": 14,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 3,
+        "stair_bottom_landing_blocked": 2,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2
+      }
+    },
+    "watermill:5": {
+      "total": 14,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 3,
+        "stair_bottom_landing_blocked": 2,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2
+      }
+    },
+    "weapons:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "weaver:1": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "weaver:3": {
+      "total": 8,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "entry_blocked": 1,
+        "floor_headroom_low": 1
+      }
+    },
+    "weaver:5": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "well:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "well:4": {
+      "total": 0,
+      "byCode": {}
+    },
+    "windmill:1": {
+      "total": 17,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 2,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2,
+        "stair_top_landing_blocked": 2,
+        "stair_unreachable": 1,
+        "walk_to_stair_blocked": 1
+      }
+    },
+    "windmill:3": {
+      "total": 17,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 2,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2,
+        "stair_top_landing_blocked": 2,
+        "stair_unreachable": 1,
+        "walk_to_stair_blocked": 1
+      }
+    },
+    "windmill:5": {
+      "total": 17,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 2,
+        "stair_step_headroom_low": 1,
+        "stair_too_narrow": 2,
+        "stair_top_landing_blocked": 2,
+        "stair_unreachable": 1,
+        "walk_to_stair_blocked": 1
+      }
+    },
+    "winery:1": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "winery:3": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "winery:5": {
+      "total": 10,
+      "byCode": {
+        "door_too_low": 3,
+        "door_too_narrow": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "woodpile:1": {
+      "total": 0,
+      "byCode": {}
+    },
+    "workshop:1": {
+      "total": 4,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 1
+      }
+    },
+    "workshop:3": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    },
+    "workshop:5": {
+      "total": 7,
+      "byCode": {
+        "door_too_low": 3,
+        "floor_headroom_low": 2,
+        "stair_bottom_landing_blocked": 1,
+        "stair_too_narrow": 1
+      }
+    }
+  }
+}
