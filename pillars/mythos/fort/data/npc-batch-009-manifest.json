@@ -1,0 +1,2092 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-009",
+  "styleBibleVersion": "1.0",
+  "targetTotalIdentities": 500,
+  "batchIdentityCount": 40,
+  "stagesPerIdentity": 5,
+  "batchPortraitSlots": 200,
+  "argusPlatesUntouched": 512,
+  "identities": [
+    {
+      "id": "npc_0321",
+      "name": "Zainab Ivers",
+      "peopleGroup": "human",
+      "originRegion": "Vistula Plain",
+      "tradeArchetype": "forester",
+      "temperament": "direct",
+      "distinctiveTraits": [
+        "freckled bridge",
+        "calloused knuckles",
+        "calloused knuckles"
+      ],
+      "shortBio": "Refused unpaid crown corvee labor in Vistula Plain and joined the mixed refugee convoy heading inland.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0321_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Zainab Ivers, human forester from Vistula Plain, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: freckled bridge, calloused knuckles, calloused knuckles; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0321_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Zainab Ivers, human forester from Vistula Plain, earnest teenager, apprentice vest and leather strap; distinctive traits: freckled bridge, calloused knuckles, calloused knuckles; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0321_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Zainab Ivers, human forester from Vistula Plain, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: freckled bridge, calloused knuckles, calloused knuckles; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0321_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Zainab Ivers, human forester from Vistula Plain, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: freckled bridge, calloused knuckles, calloused knuckles; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0321_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Zainab Ivers, human forester from Vistula Plain, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: freckled bridge, calloused knuckles, calloused knuckles; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0322",
+      "name": "Yngvi Oakenshield",
+      "peopleGroup": "dwarf",
+      "originRegion": "Craghollow",
+      "tradeArchetype": "blacksmith",
+      "temperament": "stoic",
+      "distinctiveTraits": [
+        "neat wool cloak",
+        "chalk-dusted coat",
+        "iron clasp"
+      ],
+      "shortBio": "Salvaged seasoned lumber, seed grain, and repair irons before leaving Craghollow ahead of the bailiffs.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0322_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Yngvi Oakenshield, dwarf blacksmith from Craghollow, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: neat wool cloak, chalk-dusted coat, iron clasp; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0322_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Yngvi Oakenshield, dwarf blacksmith from Craghollow, earnest teenager, apprentice vest and leather strap; distinctive traits: neat wool cloak, chalk-dusted coat, iron clasp; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0322_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Yngvi Oakenshield, dwarf blacksmith from Craghollow, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: neat wool cloak, chalk-dusted coat, iron clasp; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0322_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Yngvi Oakenshield, dwarf blacksmith from Craghollow, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: neat wool cloak, chalk-dusted coat, iron clasp; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0322_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Yngvi Oakenshield, dwarf blacksmith from Craghollow, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: neat wool cloak, chalk-dusted coat, iron clasp; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0323",
+      "name": "Nimrodel Hawthorne",
+      "peopleGroup": "elf",
+      "originRegion": "Mossglen",
+      "tradeArchetype": "gardener",
+      "temperament": "alert",
+      "distinctiveTraits": [
+        "chalk-dusted coat",
+        "ink-stained fingers",
+        "broad shoulders"
+      ],
+      "shortBio": "Walked forty leagues from Mossglen so the next generation could learn a craft without regime tolls.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0323_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Nimrodel Hawthorne, elf gardener from Mossglen, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: chalk-dusted coat, ink-stained fingers, broad shoulders; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0323_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Nimrodel Hawthorne, elf gardener from Mossglen, earnest teenager, apprentice vest and leather strap; distinctive traits: chalk-dusted coat, ink-stained fingers, broad shoulders; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0323_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Nimrodel Hawthorne, elf gardener from Mossglen, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: chalk-dusted coat, ink-stained fingers, broad shoulders; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0323_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Nimrodel Hawthorne, elf gardener from Mossglen, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: chalk-dusted coat, ink-stained fingers, broad shoulders; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0323_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Nimrodel Hawthorne, elf gardener from Mossglen, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: chalk-dusted coat, ink-stained fingers, broad shoulders; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0324",
+      "name": "Bree Goodbody",
+      "peopleGroup": "halfling",
+      "originRegion": "Millbrook Hollow",
+      "tradeArchetype": "tinker",
+      "temperament": "analytical",
+      "distinctiveTraits": [
+        "sun-tanned cheeks",
+        "measured posture",
+        "warm hazel eyes"
+      ],
+      "shortBio": "Left Millbrook Hollow with a mule-cart of trade tools when the ruler's emergency levies emptied the valley.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0324_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Bree Goodbody, halfling tinker from Millbrook Hollow, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: sun-tanned cheeks, measured posture, warm hazel eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0324_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Bree Goodbody, halfling tinker from Millbrook Hollow, earnest teenager, apprentice vest and leather strap; distinctive traits: sun-tanned cheeks, measured posture, warm hazel eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0324_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Bree Goodbody, halfling tinker from Millbrook Hollow, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: sun-tanned cheeks, measured posture, warm hazel eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0324_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Bree Goodbody, halfling tinker from Millbrook Hollow, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: sun-tanned cheeks, measured posture, warm hazel eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0324_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Bree Goodbody, halfling tinker from Millbrook Hollow, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: sun-tanned cheeks, measured posture, warm hazel eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0325",
+      "name": "Dina Evers",
+      "peopleGroup": "human",
+      "originRegion": "Lowfen",
+      "tradeArchetype": "shipwright",
+      "temperament": "calm",
+      "distinctiveTraits": [
+        "carved ash pin",
+        "weathered hands",
+        "flour-dusted apron"
+      ],
+      "shortBio": "Guided neighbors along the ridge track after palace tax collectors seized the winter granary in Lowfen.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0325_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Dina Evers, human shipwright from Lowfen, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: carved ash pin, weathered hands, flour-dusted apron; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0325_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Dina Evers, human shipwright from Lowfen, earnest teenager, apprentice vest and leather strap; distinctive traits: carved ash pin, weathered hands, flour-dusted apron; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0325_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Dina Evers, human shipwright from Lowfen, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: carved ash pin, weathered hands, flour-dusted apron; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0325_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Dina Evers, human shipwright from Lowfen, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: carved ash pin, weathered hands, flour-dusted apron; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0325_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Dina Evers, human shipwright from Lowfen, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: carved ash pin, weathered hands, flour-dusted apron; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0326",
+      "name": "Klara Pietro",
+      "peopleGroup": "human",
+      "originRegion": "Sunharbor",
+      "tradeArchetype": "sawyer",
+      "temperament": "jovial",
+      "distinctiveTraits": [
+        "broad shoulders",
+        "keen dark eyes",
+        "carved ash pin"
+      ],
+      "shortBio": "Packed family heirlooms and workshop patterns from Sunharbor to build an honest living on free ground.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0326_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Klara Pietro, human sawyer from Sunharbor, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: broad shoulders, keen dark eyes, carved ash pin; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0326_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Klara Pietro, human sawyer from Sunharbor, earnest teenager, apprentice vest and leather strap; distinctive traits: broad shoulders, keen dark eyes, carved ash pin; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0326_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Klara Pietro, human sawyer from Sunharbor, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: broad shoulders, keen dark eyes, carved ash pin; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0326_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Klara Pietro, human sawyer from Sunharbor, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: broad shoulders, keen dark eyes, carved ash pin; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0326_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Klara Pietro, human sawyer from Sunharbor, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: broad shoulders, keen dark eyes, carved ash pin; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0327",
+      "name": "Salma Carver",
+      "peopleGroup": "human",
+      "originRegion": "Lombard Hills",
+      "tradeArchetype": "mason",
+      "temperament": "resolute",
+      "distinctiveTraits": [
+        "wind-chapped skin",
+        "leather tool belt",
+        "silver-streaked temples"
+      ],
+      "shortBio": "Refused unpaid crown corvee labor in Lombard Hills and joined the mixed refugee convoy heading inland.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0327_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Salma Carver, human mason from Lombard Hills, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: wind-chapped skin, leather tool belt, silver-streaked temples; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0327_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Salma Carver, human mason from Lombard Hills, earnest teenager, apprentice vest and leather strap; distinctive traits: wind-chapped skin, leather tool belt, silver-streaked temples; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0327_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Salma Carver, human mason from Lombard Hills, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: wind-chapped skin, leather tool belt, silver-streaked temples; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0327_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Salma Carver, human mason from Lombard Hills, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: wind-chapped skin, leather tool belt, silver-streaked temples; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0327_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Salma Carver, human mason from Lombard Hills, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: wind-chapped skin, leather tool belt, silver-streaked temples; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0328",
+      "name": "Nain Coppervein",
+      "peopleGroup": "dwarf",
+      "originRegion": "Craghollow",
+      "tradeArchetype": "dyer",
+      "temperament": "methodical",
+      "distinctiveTraits": [
+        "weathered hands",
+        "carved ash pin",
+        "keen dark eyes"
+      ],
+      "shortBio": "Salvaged seasoned lumber, seed grain, and repair irons before leaving Craghollow ahead of the bailiffs.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0328_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Nain Coppervein, dwarf dyer from Craghollow, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: weathered hands, carved ash pin, keen dark eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0328_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Nain Coppervein, dwarf dyer from Craghollow, earnest teenager, apprentice vest and leather strap; distinctive traits: weathered hands, carved ash pin, keen dark eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0328_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Nain Coppervein, dwarf dyer from Craghollow, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: weathered hands, carved ash pin, keen dark eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0328_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Nain Coppervein, dwarf dyer from Craghollow, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: weathered hands, carved ash pin, keen dark eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0328_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Nain Coppervein, dwarf dyer from Craghollow, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: weathered hands, carved ash pin, keen dark eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0329",
+      "name": "Fingon Alderwind",
+      "peopleGroup": "elf",
+      "originRegion": "Mossglen",
+      "tradeArchetype": "midwife",
+      "temperament": "curious",
+      "distinctiveTraits": [
+        "freckled bridge",
+        "bright amber eyes",
+        "sun-tanned cheeks"
+      ],
+      "shortBio": "Walked forty leagues from Mossglen so the next generation could learn a craft without regime tolls.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0329_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Fingon Alderwind, elf midwife from Mossglen, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: freckled bridge, bright amber eyes, sun-tanned cheeks; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0329_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Fingon Alderwind, elf midwife from Mossglen, earnest teenager, apprentice vest and leather strap; distinctive traits: freckled bridge, bright amber eyes, sun-tanned cheeks; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0329_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Fingon Alderwind, elf midwife from Mossglen, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: freckled bridge, bright amber eyes, sun-tanned cheeks; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0329_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Fingon Alderwind, elf midwife from Mossglen, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: freckled bridge, bright amber eyes, sun-tanned cheeks; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0329_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Fingon Alderwind, elf midwife from Mossglen, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: freckled bridge, bright amber eyes, sun-tanned cheeks; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0330",
+      "name": "Merric Tealeaf",
+      "peopleGroup": "halfling",
+      "originRegion": "Millbrook Hollow",
+      "tradeArchetype": "fletcher",
+      "temperament": "steady",
+      "distinctiveTraits": [
+        "neat wool cloak",
+        "warm hazel eyes",
+        "measured posture"
+      ],
+      "shortBio": "Left Millbrook Hollow with a mule-cart of trade tools when the ruler's emergency levies emptied the valley.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0330_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Merric Tealeaf, halfling fletcher from Millbrook Hollow, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: neat wool cloak, warm hazel eyes, measured posture; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0330_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Merric Tealeaf, halfling fletcher from Millbrook Hollow, earnest teenager, apprentice vest and leather strap; distinctive traits: neat wool cloak, warm hazel eyes, measured posture; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0330_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Merric Tealeaf, halfling fletcher from Millbrook Hollow, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: neat wool cloak, warm hazel eyes, measured posture; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0330_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Merric Tealeaf, halfling fletcher from Millbrook Hollow, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: neat wool cloak, warm hazel eyes, measured posture; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0330_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Merric Tealeaf, halfling fletcher from Millbrook Hollow, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: neat wool cloak, warm hazel eyes, measured posture; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0331",
+      "name": "Yael Alvarez",
+      "peopleGroup": "human",
+      "originRegion": "Chalkdown",
+      "tradeArchetype": "scholar",
+      "temperament": "meticulous",
+      "distinctiveTraits": [
+        "chalk-dusted coat",
+        "neat wool cloak",
+        "braided dark hair"
+      ],
+      "shortBio": "Guided neighbors along the ridge track after palace tax collectors seized the winter granary in Chalkdown.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0331_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Yael Alvarez, human scholar from Chalkdown, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: chalk-dusted coat, neat wool cloak, braided dark hair; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0331_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Yael Alvarez, human scholar from Chalkdown, earnest teenager, apprentice vest and leather strap; distinctive traits: chalk-dusted coat, neat wool cloak, braided dark hair; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0331_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Yael Alvarez, human scholar from Chalkdown, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: chalk-dusted coat, neat wool cloak, braided dark hair; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0331_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Yael Alvarez, human scholar from Chalkdown, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: chalk-dusted coat, neat wool cloak, braided dark hair; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0331_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Yael Alvarez, human scholar from Chalkdown, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: chalk-dusted coat, neat wool cloak, braided dark hair; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0332",
+      "name": "Flora Jansen",
+      "peopleGroup": "human",
+      "originRegion": "Wold Edge",
+      "tradeArchetype": "thatcher",
+      "temperament": "cheerful",
+      "distinctiveTraits": [
+        "sun-tanned cheeks",
+        "iron clasp",
+        "chalk-dusted coat"
+      ],
+      "shortBio": "Packed family heirlooms and workshop patterns from Wold Edge to build an honest living on free ground.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0332_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Flora Jansen, human thatcher from Wold Edge, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: sun-tanned cheeks, iron clasp, chalk-dusted coat; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0332_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Flora Jansen, human thatcher from Wold Edge, earnest teenager, apprentice vest and leather strap; distinctive traits: sun-tanned cheeks, iron clasp, chalk-dusted coat; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0332_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Flora Jansen, human thatcher from Wold Edge, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: sun-tanned cheeks, iron clasp, chalk-dusted coat; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0332_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Flora Jansen, human thatcher from Wold Edge, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: sun-tanned cheeks, iron clasp, chalk-dusted coat; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0332_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Flora Jansen, human thatcher from Wold Edge, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: sun-tanned cheeks, iron clasp, chalk-dusted coat; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0333",
+      "name": "Miriam Wagner",
+      "peopleGroup": "human",
+      "originRegion": "Danube March",
+      "tradeArchetype": "drover",
+      "temperament": "compassionate",
+      "distinctiveTraits": [
+        "carved ash pin",
+        "oiled leather vest",
+        "oiled leather vest"
+      ],
+      "shortBio": "Refused unpaid crown corvee labor in Danube March and joined the mixed refugee convoy heading inland.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0333_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Miriam Wagner, human drover from Danube March, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: carved ash pin, oiled leather vest, oiled leather vest; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0333_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Miriam Wagner, human drover from Danube March, earnest teenager, apprentice vest and leather strap; distinctive traits: carved ash pin, oiled leather vest, oiled leather vest; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0333_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Miriam Wagner, human drover from Danube March, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: carved ash pin, oiled leather vest, oiled leather vest; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0333_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Miriam Wagner, human drover from Danube March, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: carved ash pin, oiled leather vest, oiled leather vest; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0333_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Miriam Wagner, human drover from Danube March, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: carved ash pin, oiled leather vest, oiled leather vest; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0334",
+      "name": "Jora Oakenshield",
+      "peopleGroup": "dwarf",
+      "originRegion": "Craghollow",
+      "tradeArchetype": "ropemaker",
+      "temperament": "pragmatic",
+      "distinctiveTraits": [
+        "broad shoulders",
+        "wind-chapped skin",
+        "embroidered collar"
+      ],
+      "shortBio": "Salvaged seasoned lumber, seed grain, and repair irons before leaving Craghollow ahead of the bailiffs.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0334_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Jora Oakenshield, dwarf ropemaker from Craghollow, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: broad shoulders, wind-chapped skin, embroidered collar; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0334_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Jora Oakenshield, dwarf ropemaker from Craghollow, earnest teenager, apprentice vest and leather strap; distinctive traits: broad shoulders, wind-chapped skin, embroidered collar; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0334_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Jora Oakenshield, dwarf ropemaker from Craghollow, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: broad shoulders, wind-chapped skin, embroidered collar; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0334_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Jora Oakenshield, dwarf ropemaker from Craghollow, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: broad shoulders, wind-chapped skin, embroidered collar; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0334_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Jora Oakenshield, dwarf ropemaker from Craghollow, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: broad shoulders, wind-chapped skin, embroidered collar; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0335",
+      "name": "Tauriel Hawthorne",
+      "peopleGroup": "elf",
+      "originRegion": "Mossglen",
+      "tradeArchetype": "wainwright",
+      "temperament": "proud",
+      "distinctiveTraits": [
+        "wind-chapped skin",
+        "braided dark hair",
+        "neat wool cloak"
+      ],
+      "shortBio": "Walked forty leagues from Mossglen so the next generation could learn a craft without regime tolls.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0335_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Tauriel Hawthorne, elf wainwright from Mossglen, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: wind-chapped skin, braided dark hair, neat wool cloak; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0335_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Tauriel Hawthorne, elf wainwright from Mossglen, earnest teenager, apprentice vest and leather strap; distinctive traits: wind-chapped skin, braided dark hair, neat wool cloak; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0335_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Tauriel Hawthorne, elf wainwright from Mossglen, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: wind-chapped skin, braided dark hair, neat wool cloak; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0335_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Tauriel Hawthorne, elf wainwright from Mossglen, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: wind-chapped skin, braided dark hair, neat wool cloak; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0335_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Tauriel Hawthorne, elf wainwright from Mossglen, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: wind-chapped skin, braided dark hair, neat wool cloak; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0336",
+      "name": "Wellby Goodbody",
+      "peopleGroup": "halfling",
+      "originRegion": "Millbrook Hollow",
+      "tradeArchetype": "carpenter",
+      "temperament": "inventive",
+      "distinctiveTraits": [
+        "weathered hands",
+        "linen satchel",
+        "calm steady gaze"
+      ],
+      "shortBio": "Left Millbrook Hollow with a mule-cart of trade tools when the ruler's emergency levies emptied the valley.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0336_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Wellby Goodbody, halfling carpenter from Millbrook Hollow, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: weathered hands, linen satchel, calm steady gaze; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0336_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Wellby Goodbody, halfling carpenter from Millbrook Hollow, earnest teenager, apprentice vest and leather strap; distinctive traits: weathered hands, linen satchel, calm steady gaze; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0336_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Wellby Goodbody, halfling carpenter from Millbrook Hollow, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: weathered hands, linen satchel, calm steady gaze; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0336_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Wellby Goodbody, halfling carpenter from Millbrook Hollow, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: weathered hands, linen satchel, calm steady gaze; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0336_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Wellby Goodbody, halfling carpenter from Millbrook Hollow, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: weathered hands, linen satchel, calm steady gaze; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0337",
+      "name": "Rami Richter",
+      "peopleGroup": "human",
+      "originRegion": "Vistula Plain",
+      "tradeArchetype": "forester",
+      "temperament": "watchful",
+      "distinctiveTraits": [
+        "freckled bridge",
+        "sun-tanned cheeks",
+        "bright amber eyes"
+      ],
+      "shortBio": "Guided neighbors along the ridge track after palace tax collectors seized the winter granary in Vistula Plain.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0337_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Rami Richter, human forester from Vistula Plain, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: freckled bridge, sun-tanned cheeks, bright amber eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0337_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Rami Richter, human forester from Vistula Plain, earnest teenager, apprentice vest and leather strap; distinctive traits: freckled bridge, sun-tanned cheeks, bright amber eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0337_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Rami Richter, human forester from Vistula Plain, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: freckled bridge, sun-tanned cheeks, bright amber eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0337_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Rami Richter, human forester from Vistula Plain, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: freckled bridge, sun-tanned cheeks, bright amber eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0337_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Rami Richter, human forester from Vistula Plain, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: freckled bridge, sun-tanned cheeks, bright amber eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0338",
+      "name": "Zofia Draper",
+      "peopleGroup": "human",
+      "originRegion": "Saffron Gate",
+      "tradeArchetype": "blacksmith",
+      "temperament": "patient",
+      "distinctiveTraits": [
+        "neat wool cloak",
+        "woven headscarf",
+        "freckled bridge"
+      ],
+      "shortBio": "Packed family heirlooms and workshop patterns from Saffron Gate to build an honest living on free ground.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0338_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Zofia Draper, human blacksmith from Saffron Gate, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: neat wool cloak, woven headscarf, freckled bridge; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0338_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Zofia Draper, human blacksmith from Saffron Gate, earnest teenager, apprentice vest and leather strap; distinctive traits: neat wool cloak, woven headscarf, freckled bridge; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0338_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Zofia Draper, human blacksmith from Saffron Gate, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: neat wool cloak, woven headscarf, freckled bridge; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0338_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Zofia Draper, human blacksmith from Saffron Gate, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: neat wool cloak, woven headscarf, freckled bridge; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0338_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Zofia Draper, human blacksmith from Saffron Gate, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: neat wool cloak, woven headscarf, freckled bridge; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0339",
+      "name": "Gerhard Olsen",
+      "peopleGroup": "human",
+      "originRegion": "Greenmoor",
+      "tradeArchetype": "gardener",
+      "temperament": "gentle",
+      "distinctiveTraits": [
+        "chalk-dusted coat",
+        "silver-streaked temples",
+        "leather tool belt"
+      ],
+      "shortBio": "Refused unpaid crown corvee labor in Greenmoor and joined the mixed refugee convoy heading inland.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0339_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Gerhard Olsen, human gardener from Greenmoor, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: chalk-dusted coat, silver-streaked temples, leather tool belt; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0339_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Gerhard Olsen, human gardener from Greenmoor, earnest teenager, apprentice vest and leather strap; distinctive traits: chalk-dusted coat, silver-streaked temples, leather tool belt; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0339_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Gerhard Olsen, human gardener from Greenmoor, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: chalk-dusted coat, silver-streaked temples, leather tool belt; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0339_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Gerhard Olsen, human gardener from Greenmoor, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: chalk-dusted coat, silver-streaked temples, leather tool belt; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0339_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Gerhard Olsen, human gardener from Greenmoor, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: chalk-dusted coat, silver-streaked temples, leather tool belt; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0340",
+      "name": "Vili Coppervein",
+      "peopleGroup": "dwarf",
+      "originRegion": "Craghollow",
+      "tradeArchetype": "tinker",
+      "temperament": "warm",
+      "distinctiveTraits": [
+        "sun-tanned cheeks",
+        "freckled bridge",
+        "woven headscarf"
+      ],
+      "shortBio": "Salvaged seasoned lumber, seed grain, and repair irons before leaving Craghollow ahead of the bailiffs.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0340_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Vili Coppervein, dwarf tinker from Craghollow, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: sun-tanned cheeks, freckled bridge, woven headscarf; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0340_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Vili Coppervein, dwarf tinker from Craghollow, earnest teenager, apprentice vest and leather strap; distinctive traits: sun-tanned cheeks, freckled bridge, woven headscarf; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0340_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Vili Coppervein, dwarf tinker from Craghollow, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: sun-tanned cheeks, freckled bridge, woven headscarf; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0340_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Vili Coppervein, dwarf tinker from Craghollow, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: sun-tanned cheeks, freckled bridge, woven headscarf; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0340_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Vili Coppervein, dwarf tinker from Craghollow, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: sun-tanned cheeks, freckled bridge, woven headscarf; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0341",
+      "name": "Miriel Alderwind",
+      "peopleGroup": "elf",
+      "originRegion": "Mossglen",
+      "tradeArchetype": "shipwright",
+      "temperament": "wry",
+      "distinctiveTraits": [
+        "carved ash pin",
+        "flour-dusted apron",
+        "weathered hands"
+      ],
+      "shortBio": "Walked forty leagues from Mossglen so the next generation could learn a craft without regime tolls.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0341_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Miriel Alderwind, elf shipwright from Mossglen, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: carved ash pin, flour-dusted apron, weathered hands; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0341_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Miriel Alderwind, elf shipwright from Mossglen, earnest teenager, apprentice vest and leather strap; distinctive traits: carved ash pin, flour-dusted apron, weathered hands; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0341_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Miriel Alderwind, elf shipwright from Mossglen, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: carved ash pin, flour-dusted apron, weathered hands; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0341_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Miriel Alderwind, elf shipwright from Mossglen, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: carved ash pin, flour-dusted apron, weathered hands; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0341_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Miriel Alderwind, elf shipwright from Mossglen, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: carved ash pin, flour-dusted apron, weathered hands; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0342",
+      "name": "Alton Tealeaf",
+      "peopleGroup": "halfling",
+      "originRegion": "Millbrook Hollow",
+      "tradeArchetype": "sawyer",
+      "temperament": "gruff",
+      "distinctiveTraits": [
+        "broad shoulders",
+        "calm steady gaze",
+        "linen satchel"
+      ],
+      "shortBio": "Left Millbrook Hollow with a mule-cart of trade tools when the ruler's emergency levies emptied the valley.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0342_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Alton Tealeaf, halfling sawyer from Millbrook Hollow, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: broad shoulders, calm steady gaze, linen satchel; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0342_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Alton Tealeaf, halfling sawyer from Millbrook Hollow, earnest teenager, apprentice vest and leather strap; distinctive traits: broad shoulders, calm steady gaze, linen satchel; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0342_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Alton Tealeaf, halfling sawyer from Millbrook Hollow, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: broad shoulders, calm steady gaze, linen satchel; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0342_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Alton Tealeaf, halfling sawyer from Millbrook Hollow, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: broad shoulders, calm steady gaze, linen satchel; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0342_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Alton Tealeaf, halfling sawyer from Millbrook Hollow, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: broad shoulders, calm steady gaze, linen satchel; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0343",
+      "name": "Kaspar Keller",
+      "peopleGroup": "human",
+      "originRegion": "Lombard Hills",
+      "tradeArchetype": "mason",
+      "temperament": "direct",
+      "distinctiveTraits": [
+        "wind-chapped skin",
+        "broad shoulders",
+        "ink-stained fingers"
+      ],
+      "shortBio": "Guided neighbors along the ridge track after palace tax collectors seized the winter granary in Lombard Hills.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0343_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Kaspar Keller, human mason from Lombard Hills, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: wind-chapped skin, broad shoulders, ink-stained fingers; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0343_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Kaspar Keller, human mason from Lombard Hills, earnest teenager, apprentice vest and leather strap; distinctive traits: wind-chapped skin, broad shoulders, ink-stained fingers; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0343_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Kaspar Keller, human mason from Lombard Hills, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: wind-chapped skin, broad shoulders, ink-stained fingers; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0343_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Kaspar Keller, human mason from Lombard Hills, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: wind-chapped skin, broad shoulders, ink-stained fingers; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0343_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Kaspar Keller, human mason from Lombard Hills, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: wind-chapped skin, broad shoulders, ink-stained fingers; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0344",
+      "name": "Sabine Ziegler",
+      "peopleGroup": "human",
+      "originRegion": "Aegean Bay",
+      "tradeArchetype": "dyer",
+      "temperament": "stoic",
+      "distinctiveTraits": [
+        "weathered hands",
+        "embroidered collar",
+        "wind-chapped skin"
+      ],
+      "shortBio": "Packed family heirlooms and workshop patterns from Aegean Bay to build an honest living on free ground.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0344_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Sabine Ziegler, human dyer from Aegean Bay, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: weathered hands, embroidered collar, wind-chapped skin; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0344_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Sabine Ziegler, human dyer from Aegean Bay, earnest teenager, apprentice vest and leather strap; distinctive traits: weathered hands, embroidered collar, wind-chapped skin; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0344_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Sabine Ziegler, human dyer from Aegean Bay, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: weathered hands, embroidered collar, wind-chapped skin; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0344_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Sabine Ziegler, human dyer from Aegean Bay, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: weathered hands, embroidered collar, wind-chapped skin; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0344_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Sabine Ziegler, human dyer from Aegean Bay, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: weathered hands, embroidered collar, wind-chapped skin; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0345",
+      "name": "Anselm Ivers",
+      "peopleGroup": "human",
+      "originRegion": "Heather Crag",
+      "tradeArchetype": "midwife",
+      "temperament": "alert",
+      "distinctiveTraits": [
+        "freckled bridge",
+        "calloused knuckles",
+        "calloused knuckles"
+      ],
+      "shortBio": "Refused unpaid crown corvee labor in Heather Crag and joined the mixed refugee convoy heading inland.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0345_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Anselm Ivers, human midwife from Heather Crag, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: freckled bridge, calloused knuckles, calloused knuckles; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0345_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Anselm Ivers, human midwife from Heather Crag, earnest teenager, apprentice vest and leather strap; distinctive traits: freckled bridge, calloused knuckles, calloused knuckles; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0345_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Anselm Ivers, human midwife from Heather Crag, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: freckled bridge, calloused knuckles, calloused knuckles; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0345_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Anselm Ivers, human midwife from Heather Crag, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: freckled bridge, calloused knuckles, calloused knuckles; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0345_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Anselm Ivers, human midwife from Heather Crag, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: freckled bridge, calloused knuckles, calloused knuckles; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0346",
+      "name": "Maren Oakenshield",
+      "peopleGroup": "dwarf",
+      "originRegion": "Craghollow",
+      "tradeArchetype": "fletcher",
+      "temperament": "analytical",
+      "distinctiveTraits": [
+        "neat wool cloak",
+        "chalk-dusted coat",
+        "iron clasp"
+      ],
+      "shortBio": "Salvaged seasoned lumber, seed grain, and repair irons before leaving Craghollow ahead of the bailiffs.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0346_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Maren Oakenshield, dwarf fletcher from Craghollow, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: neat wool cloak, chalk-dusted coat, iron clasp; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0346_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Maren Oakenshield, dwarf fletcher from Craghollow, earnest teenager, apprentice vest and leather strap; distinctive traits: neat wool cloak, chalk-dusted coat, iron clasp; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0346_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Maren Oakenshield, dwarf fletcher from Craghollow, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: neat wool cloak, chalk-dusted coat, iron clasp; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0346_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Maren Oakenshield, dwarf fletcher from Craghollow, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: neat wool cloak, chalk-dusted coat, iron clasp; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0346_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Maren Oakenshield, dwarf fletcher from Craghollow, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: neat wool cloak, chalk-dusted coat, iron clasp; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0347",
+      "name": "Daeron Hawthorne",
+      "peopleGroup": "elf",
+      "originRegion": "Mossglen",
+      "tradeArchetype": "scholar",
+      "temperament": "calm",
+      "distinctiveTraits": [
+        "chalk-dusted coat",
+        "ink-stained fingers",
+        "broad shoulders"
+      ],
+      "shortBio": "Walked forty leagues from Mossglen so the next generation could learn a craft without regime tolls.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0347_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Daeron Hawthorne, elf scholar from Mossglen, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: chalk-dusted coat, ink-stained fingers, broad shoulders; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0347_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Daeron Hawthorne, elf scholar from Mossglen, earnest teenager, apprentice vest and leather strap; distinctive traits: chalk-dusted coat, ink-stained fingers, broad shoulders; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0347_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Daeron Hawthorne, elf scholar from Mossglen, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: chalk-dusted coat, ink-stained fingers, broad shoulders; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0347_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Daeron Hawthorne, elf scholar from Mossglen, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: chalk-dusted coat, ink-stained fingers, broad shoulders; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0347_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Daeron Hawthorne, elf scholar from Mossglen, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: chalk-dusted coat, ink-stained fingers, broad shoulders; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0348",
+      "name": "Kip Goodbody",
+      "peopleGroup": "halfling",
+      "originRegion": "Millbrook Hollow",
+      "tradeArchetype": "thatcher",
+      "temperament": "jovial",
+      "distinctiveTraits": [
+        "sun-tanned cheeks",
+        "measured posture",
+        "warm hazel eyes"
+      ],
+      "shortBio": "Left Millbrook Hollow with a mule-cart of trade tools when the ruler's emergency levies emptied the valley.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0348_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Kip Goodbody, halfling thatcher from Millbrook Hollow, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: sun-tanned cheeks, measured posture, warm hazel eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0348_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Kip Goodbody, halfling thatcher from Millbrook Hollow, earnest teenager, apprentice vest and leather strap; distinctive traits: sun-tanned cheeks, measured posture, warm hazel eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0348_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Kip Goodbody, halfling thatcher from Millbrook Hollow, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: sun-tanned cheeks, measured posture, warm hazel eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0348_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Kip Goodbody, halfling thatcher from Millbrook Hollow, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: sun-tanned cheeks, measured posture, warm hazel eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0348_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Kip Goodbody, halfling thatcher from Millbrook Hollow, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: sun-tanned cheeks, measured posture, warm hazel eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0349",
+      "name": "Edmund Evers",
+      "peopleGroup": "human",
+      "originRegion": "Danube March",
+      "tradeArchetype": "drover",
+      "temperament": "resolute",
+      "distinctiveTraits": [
+        "carved ash pin",
+        "weathered hands",
+        "flour-dusted apron"
+      ],
+      "shortBio": "Guided neighbors along the ridge track after palace tax collectors seized the winter granary in Danube March.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0349_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Edmund Evers, human drover from Danube March, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: carved ash pin, weathered hands, flour-dusted apron; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0349_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Edmund Evers, human drover from Danube March, earnest teenager, apprentice vest and leather strap; distinctive traits: carved ash pin, weathered hands, flour-dusted apron; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0349_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Edmund Evers, human drover from Danube March, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: carved ash pin, weathered hands, flour-dusted apron; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0349_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Edmund Evers, human drover from Danube March, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: carved ash pin, weathered hands, flour-dusted apron; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0349_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Edmund Evers, human drover from Danube March, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: carved ash pin, weathered hands, flour-dusted apron; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0350",
+      "name": "Leila Pietro",
+      "peopleGroup": "human",
+      "originRegion": "Cedar Ridge",
+      "tradeArchetype": "ropemaker",
+      "temperament": "methodical",
+      "distinctiveTraits": [
+        "broad shoulders",
+        "keen dark eyes",
+        "carved ash pin"
+      ],
+      "shortBio": "Packed family heirlooms and workshop patterns from Cedar Ridge to build an honest living on free ground.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0350_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Leila Pietro, human ropemaker from Cedar Ridge, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: broad shoulders, keen dark eyes, carved ash pin; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0350_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Leila Pietro, human ropemaker from Cedar Ridge, earnest teenager, apprentice vest and leather strap; distinctive traits: broad shoulders, keen dark eyes, carved ash pin; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0350_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Leila Pietro, human ropemaker from Cedar Ridge, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: broad shoulders, keen dark eyes, carved ash pin; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0350_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Leila Pietro, human ropemaker from Cedar Ridge, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: broad shoulders, keen dark eyes, carved ash pin; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0350_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Leila Pietro, human ropemaker from Cedar Ridge, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: broad shoulders, keen dark eyes, carved ash pin; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0351",
+      "name": "Tariq Carver",
+      "peopleGroup": "human",
+      "originRegion": "Saltmarsh",
+      "tradeArchetype": "wainwright",
+      "temperament": "curious",
+      "distinctiveTraits": [
+        "wind-chapped skin",
+        "leather tool belt",
+        "silver-streaked temples"
+      ],
+      "shortBio": "Refused unpaid crown corvee labor in Saltmarsh and joined the mixed refugee convoy heading inland.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0351_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Tariq Carver, human wainwright from Saltmarsh, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: wind-chapped skin, leather tool belt, silver-streaked temples; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0351_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Tariq Carver, human wainwright from Saltmarsh, earnest teenager, apprentice vest and leather strap; distinctive traits: wind-chapped skin, leather tool belt, silver-streaked temples; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0351_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Tariq Carver, human wainwright from Saltmarsh, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: wind-chapped skin, leather tool belt, silver-streaked temples; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0351_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Tariq Carver, human wainwright from Saltmarsh, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: wind-chapped skin, leather tool belt, silver-streaked temples; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0351_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Tariq Carver, human wainwright from Saltmarsh, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: wind-chapped skin, leather tool belt, silver-streaked temples; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0352",
+      "name": "Helga Coppervein",
+      "peopleGroup": "dwarf",
+      "originRegion": "Craghollow",
+      "tradeArchetype": "carpenter",
+      "temperament": "steady",
+      "distinctiveTraits": [
+        "weathered hands",
+        "carved ash pin",
+        "keen dark eyes"
+      ],
+      "shortBio": "Salvaged seasoned lumber, seed grain, and repair irons before leaving Craghollow ahead of the bailiffs.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0352_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Helga Coppervein, dwarf carpenter from Craghollow, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: weathered hands, carved ash pin, keen dark eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0352_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Helga Coppervein, dwarf carpenter from Craghollow, earnest teenager, apprentice vest and leather strap; distinctive traits: weathered hands, carved ash pin, keen dark eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0352_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Helga Coppervein, dwarf carpenter from Craghollow, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: weathered hands, carved ash pin, keen dark eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0352_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Helga Coppervein, dwarf carpenter from Craghollow, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: weathered hands, carved ash pin, keen dark eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0352_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Helga Coppervein, dwarf carpenter from Craghollow, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: weathered hands, carved ash pin, keen dark eyes; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0353",
+      "name": "Rian Alderwind",
+      "peopleGroup": "elf",
+      "originRegion": "Mossglen",
+      "tradeArchetype": "forester",
+      "temperament": "meticulous",
+      "distinctiveTraits": [
+        "freckled bridge",
+        "bright amber eyes",
+        "sun-tanned cheeks"
+      ],
+      "shortBio": "Walked forty leagues from Mossglen so the next generation could learn a craft without regime tolls.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0353_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Rian Alderwind, elf forester from Mossglen, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: freckled bridge, bright amber eyes, sun-tanned cheeks; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0353_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Rian Alderwind, elf forester from Mossglen, earnest teenager, apprentice vest and leather strap; distinctive traits: freckled bridge, bright amber eyes, sun-tanned cheeks; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0353_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Rian Alderwind, elf forester from Mossglen, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: freckled bridge, bright amber eyes, sun-tanned cheeks; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0353_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Rian Alderwind, elf forester from Mossglen, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: freckled bridge, bright amber eyes, sun-tanned cheeks; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0353_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Rian Alderwind, elf forester from Mossglen, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: freckled bridge, bright amber eyes, sun-tanned cheeks; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0354",
+      "name": "Una Tealeaf",
+      "peopleGroup": "halfling",
+      "originRegion": "Millbrook Hollow",
+      "tradeArchetype": "blacksmith",
+      "temperament": "cheerful",
+      "distinctiveTraits": [
+        "neat wool cloak",
+        "warm hazel eyes",
+        "measured posture"
+      ],
+      "shortBio": "Left Millbrook Hollow with a mule-cart of trade tools when the ruler's emergency levies emptied the valley.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0354_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Una Tealeaf, halfling blacksmith from Millbrook Hollow, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: neat wool cloak, warm hazel eyes, measured posture; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0354_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Una Tealeaf, halfling blacksmith from Millbrook Hollow, earnest teenager, apprentice vest and leather strap; distinctive traits: neat wool cloak, warm hazel eyes, measured posture; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0354_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Una Tealeaf, halfling blacksmith from Millbrook Hollow, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: neat wool cloak, warm hazel eyes, measured posture; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0354_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Una Tealeaf, halfling blacksmith from Millbrook Hollow, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: neat wool cloak, warm hazel eyes, measured posture; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0354_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Una Tealeaf, halfling blacksmith from Millbrook Hollow, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: neat wool cloak, warm hazel eyes, measured posture; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0355",
+      "name": "Walter Alvarez",
+      "peopleGroup": "human",
+      "originRegion": "Greenmoor",
+      "tradeArchetype": "gardener",
+      "temperament": "compassionate",
+      "distinctiveTraits": [
+        "chalk-dusted coat",
+        "neat wool cloak",
+        "braided dark hair"
+      ],
+      "shortBio": "Guided neighbors along the ridge track after palace tax collectors seized the winter granary in Greenmoor.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0355_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Walter Alvarez, human gardener from Greenmoor, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: chalk-dusted coat, neat wool cloak, braided dark hair; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0355_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Walter Alvarez, human gardener from Greenmoor, earnest teenager, apprentice vest and leather strap; distinctive traits: chalk-dusted coat, neat wool cloak, braided dark hair; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0355_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Walter Alvarez, human gardener from Greenmoor, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: chalk-dusted coat, neat wool cloak, braided dark hair; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0355_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Walter Alvarez, human gardener from Greenmoor, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: chalk-dusted coat, neat wool cloak, braided dark hair; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0355_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Walter Alvarez, human gardener from Greenmoor, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: chalk-dusted coat, neat wool cloak, braided dark hair; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0356",
+      "name": "Farah Jansen",
+      "peopleGroup": "human",
+      "originRegion": "Northfjord",
+      "tradeArchetype": "tinker",
+      "temperament": "pragmatic",
+      "distinctiveTraits": [
+        "sun-tanned cheeks",
+        "iron clasp",
+        "chalk-dusted coat"
+      ],
+      "shortBio": "Packed family heirlooms and workshop patterns from Northfjord to build an honest living on free ground.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0356_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Farah Jansen, human tinker from Northfjord, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: sun-tanned cheeks, iron clasp, chalk-dusted coat; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0356_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Farah Jansen, human tinker from Northfjord, earnest teenager, apprentice vest and leather strap; distinctive traits: sun-tanned cheeks, iron clasp, chalk-dusted coat; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0356_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Farah Jansen, human tinker from Northfjord, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: sun-tanned cheeks, iron clasp, chalk-dusted coat; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0356_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Farah Jansen, human tinker from Northfjord, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: sun-tanned cheeks, iron clasp, chalk-dusted coat; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0356_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Farah Jansen, human tinker from Northfjord, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: sun-tanned cheeks, iron clasp, chalk-dusted coat; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0357",
+      "name": "Martin Wagner",
+      "peopleGroup": "human",
+      "originRegion": "Lowfen",
+      "tradeArchetype": "shipwright",
+      "temperament": "proud",
+      "distinctiveTraits": [
+        "carved ash pin",
+        "oiled leather vest",
+        "oiled leather vest"
+      ],
+      "shortBio": "Refused unpaid crown corvee labor in Lowfen and joined the mixed refugee convoy heading inland.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0357_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Martin Wagner, human shipwright from Lowfen, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: carved ash pin, oiled leather vest, oiled leather vest; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0357_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Martin Wagner, human shipwright from Lowfen, earnest teenager, apprentice vest and leather strap; distinctive traits: carved ash pin, oiled leather vest, oiled leather vest; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0357_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Martin Wagner, human shipwright from Lowfen, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: carved ash pin, oiled leather vest, oiled leather vest; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0357_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Martin Wagner, human shipwright from Lowfen, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: carved ash pin, oiled leather vest, oiled leather vest; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0357_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Martin Wagner, human shipwright from Lowfen, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: carved ash pin, oiled leather vest, oiled leather vest; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0358",
+      "name": "Torin Oakenshield",
+      "peopleGroup": "dwarf",
+      "originRegion": "Craghollow",
+      "tradeArchetype": "sawyer",
+      "temperament": "inventive",
+      "distinctiveTraits": [
+        "broad shoulders",
+        "wind-chapped skin",
+        "embroidered collar"
+      ],
+      "shortBio": "Salvaged seasoned lumber, seed grain, and repair irons before leaving Craghollow ahead of the bailiffs.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0358_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Torin Oakenshield, dwarf sawyer from Craghollow, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: broad shoulders, wind-chapped skin, embroidered collar; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0358_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Torin Oakenshield, dwarf sawyer from Craghollow, earnest teenager, apprentice vest and leather strap; distinctive traits: broad shoulders, wind-chapped skin, embroidered collar; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0358_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Torin Oakenshield, dwarf sawyer from Craghollow, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: broad shoulders, wind-chapped skin, embroidered collar; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0358_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Torin Oakenshield, dwarf sawyer from Craghollow, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: broad shoulders, wind-chapped skin, embroidered collar; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0358_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Torin Oakenshield, dwarf sawyer from Craghollow, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: broad shoulders, wind-chapped skin, embroidered collar; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0359",
+      "name": "Indis Hawthorne",
+      "peopleGroup": "elf",
+      "originRegion": "Mossglen",
+      "tradeArchetype": "mason",
+      "temperament": "watchful",
+      "distinctiveTraits": [
+        "wind-chapped skin",
+        "braided dark hair",
+        "neat wool cloak"
+      ],
+      "shortBio": "Walked forty leagues from Mossglen so the next generation could learn a craft without regime tolls.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0359_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Indis Hawthorne, elf mason from Mossglen, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: wind-chapped skin, braided dark hair, neat wool cloak; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0359_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Indis Hawthorne, elf mason from Mossglen, earnest teenager, apprentice vest and leather strap; distinctive traits: wind-chapped skin, braided dark hair, neat wool cloak; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0359_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Indis Hawthorne, elf mason from Mossglen, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: wind-chapped skin, braided dark hair, neat wool cloak; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0359_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Indis Hawthorne, elf mason from Mossglen, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: wind-chapped skin, braided dark hair, neat wool cloak; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0359_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Indis Hawthorne, elf mason from Mossglen, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: wind-chapped skin, braided dark hair, neat wool cloak; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    },
+    {
+      "id": "npc_0360",
+      "name": "Lyle Goodbody",
+      "peopleGroup": "halfling",
+      "originRegion": "Millbrook Hollow",
+      "tradeArchetype": "dyer",
+      "temperament": "patient",
+      "distinctiveTraits": [
+        "weathered hands",
+        "linen satchel",
+        "calm steady gaze"
+      ],
+      "shortBio": "Left Millbrook Hollow with a mule-cart of trade tools when the ruler's emergency levies emptied the valley.",
+      "status": "queued_for_batch_009_render",
+      "stages": {
+        "child": {
+          "stage": "child",
+          "ageRange": "6-11",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0360_child.png",
+          "promptAnchor": "1300s painterly bust portrait of Lyle Goodbody, halfling dyer from Millbrook Hollow, young child, rounded cheeks, plain homespun wool tunic; distinctive traits: weathered hands, linen satchel, calm steady gaze; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "teenager": {
+          "stage": "teenager",
+          "ageRange": "14-17",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0360_teenager.png",
+          "promptAnchor": "1300s painterly bust portrait of Lyle Goodbody, halfling dyer from Millbrook Hollow, earnest teenager, apprentice vest and leather strap; distinctive traits: weathered hands, linen satchel, calm steady gaze; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "young_adult": {
+          "stage": "young_adult",
+          "ageRange": "20-28",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0360_young_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Lyle Goodbody, halfling dyer from Millbrook Hollow, young adult in prime vigor, fitted 1300s frontier trade attire; distinctive traits: weathered hands, linen satchel, calm steady gaze; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "adult": {
+          "stage": "adult",
+          "ageRange": "34-48",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0360_adult.png",
+          "promptAnchor": "1300s painterly bust portrait of Lyle Goodbody, halfling dyer from Millbrook Hollow, seasoned adult, light weather lines, worn cloak clasp and craft tools; distinctive traits: weathered hands, linen satchel, calm steady gaze; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        },
+        "old_age": {
+          "stage": "old_age",
+          "ageRange": "62-76",
+          "assetPath": "pillars/mythos/fort/assets/npc-portraits/batch-009/npc_0360_old_age.png",
+          "promptAnchor": "1300s painterly bust portrait of Lyle Goodbody, halfling dyer from Millbrook Hollow, dignified elder, silver-streaked hair, deep character lines, warm shawl; distinctive traits: weathered hands, linen satchel, calm steady gaze; warm oak-and-tallow light, neutral atmospheric backdrop, no text.",
+          "renderStatus": "queued_for_batch_009_render"
+        }
+      }
+    }
+  ]
+}
