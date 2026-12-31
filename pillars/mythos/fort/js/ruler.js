@@ -1,5 +1,5 @@
-/* One ruler for everything in the Fort (Joseph, 30 Dec 2026: "they all need to be compared and contrasted against each other"). Lengths in tiles, everything measured by a grown person. TRIAL VALUES until he has picked from the pictures:
-   nothing in the game reads this file yet. docs/agents/handoffs/claude-scale-facts-20261230.md has what the buildings measure today */
+/* One ruler for everything in the Fort (Joseph, 30 Dec 2026: "they all need to be compared and contrasted against each other"). Lengths in tiles, everything measured by a grown person. The homes (house, cottage, townhouse) are built to it;
+   the other buildings are not yet. When Astra settles the scale of the whole world, it is changed here. docs/agents/handoffs/claude-scale-facts-20261230.md has what the buildings measure without it */
 export const PERSON = .258; /* a man, from his soles to the top of his head, as the game draws him */
 export const METER = PERSON / 1.75; /* so a tile is 6.8 m */
 export const DOOR = { home: { h: .40, w: .20 }, work: { h: .38, w: .19 }, civic: { h: .46, w: .26 } }; /* the opening, clear of its frame */
