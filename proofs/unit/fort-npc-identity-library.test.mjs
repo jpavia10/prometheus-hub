@@ -82,3 +82,28 @@ test("Section 12: validateNpcIdentity rejects Section 7 guardrail violations", (
   assert.equal(res.ok, false);
   assert.ok(res.errors.some((e) => /guardrail violation/i.test(e)));
 });
+
+test("Section 12: Full NPC Library Index (Batches 001-013) has 500 unique identities x 5 stages = 2,500 slots with 0 errors", () => {
+  const indexUrl = new URL("../../pillars/mythos/fort/data/npc-library-index.json", import.meta.url);
+  const idx = JSON.parse(readFileSync(indexUrl, "utf8"));
+  assert.equal(idx.totalIdentities, 500);
+  assert.equal(idx.totalPortraitSlots, 2500);
+  assert.equal(idx.batchCount, 13);
+  assert.equal(idx.argusPlatesUntouched, 512);
+
+  const manifests = idx.batches.map((b) =>
+    JSON.parse(readFileSync(new URL(`../../pillars/mythos/fort/data/${b.manifestFile}`, import.meta.url), "utf8"))
+  );
+  const fullReg = new NpcIdentityRegistry();
+  assert.equal(fullReg.loadAllBatches(manifests), 500);
+
+  const audit = fullReg.audit();
+  assert.equal(audit.ok, true, `Full 500-NPC audit errors: ${JSON.stringify(audit.errors.slice(0, 5))}`);
+  assert.equal(audit.identityCount, 500);
+  assert.equal(audit.totalSlots, 2500);
+  assert.equal(audit.borderlineWarnings.length, 0);
+  assert.ok(audit.peopleCounts.human >= 200);
+  assert.ok(audit.peopleCounts.dwarf >= 70);
+  assert.ok(audit.peopleCounts.elf >= 70);
+  assert.ok(audit.peopleCounts.halfling >= 70);
+});

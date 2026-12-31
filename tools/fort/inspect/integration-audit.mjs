@@ -86,15 +86,19 @@ export function runFinalIntegrationAudit() {
     fail("section7_regime_guardrails", `violations=${regimeAudit.violations.length}, warnings=${regimeAudit.borderlineWarnings.length}`);
   }
 
-  /* 5. Section 12 NPC Identity Library Batch 001 */
-  const manifestUrl = new URL("../../../pillars/mythos/fort/data/npc-batch-001-manifest.json", import.meta.url);
-  const manifest = JSON.parse(readFileSync(manifestUrl, "utf8"));
-  const npcReg = new NpcIdentityRegistry(manifest);
+  /* 5. Section 12 Full NPC Identity Library (Batches 001–013: 500 x 5 = 2,500 slots) */
+  const indexUrl = new URL("../../../pillars/mythos/fort/data/npc-library-index.json", import.meta.url);
+  const indexData = JSON.parse(readFileSync(indexUrl, "utf8"));
+  const npcReg = new NpcIdentityRegistry();
+  for (const b of indexData.batches) {
+    const bUrl = new URL(`../../../pillars/mythos/fort/data/${b.manifestFile}`, import.meta.url);
+    npcReg.loadManifest(JSON.parse(readFileSync(bUrl, "utf8")));
+  }
   const npcAudit = npcReg.audit();
-  if (npcAudit.ok && npcAudit.identityCount === 40 && npcAudit.totalSlots === 200 && manifest.argusPlatesUntouched === 512) {
-    pass("section12_npc_batch001", `40 identities x 5 stages = 200 slots, 0 guardrail/schema errors, 512 Argus plates untouched`);
+  if (npcAudit.ok && npcAudit.identityCount === 500 && npcAudit.totalSlots === 2500 && npcAudit.borderlineWarnings.length === 0 && indexData.argusPlatesUntouched === 512) {
+    pass("section12_npc_library_500x5", `500 identities x 5 stages = 2,500 slots across ${indexData.batchCount} batches, 0 guardrail/schema errors, 512 Argus plates untouched`);
   } else {
-    fail("section12_npc_batch001", `ok=${npcAudit.ok}, count=${npcAudit.identityCount}, slots=${npcAudit.totalSlots}, errors=${npcAudit.errors.length}`);
+    fail("section12_npc_library_500x5", `ok=${npcAudit.ok}, count=${npcAudit.identityCount}, slots=${npcAudit.totalSlots}, errors=${npcAudit.errors.length}, warnings=${npcAudit.borderlineWarnings.length}`);
   }
 
   /* 6. Sandbox namespace isolation + live DOM/CSS wiring */

@@ -103,6 +103,11 @@ export class NpcIdentityRegistry {
     return this.identities.size;
   }
 
+  loadAllBatches(manifests = []) {
+    for (const m of manifests) this.loadManifest(m);
+    return this.identities.size;
+  }
+
   get(id) {
     return this.identities.get(id) || null;
   }
