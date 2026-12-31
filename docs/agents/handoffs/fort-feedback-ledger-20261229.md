@@ -1242,3 +1242,109 @@ owner-accepted.
   early, but density matters: crowded housing, bad drainage,
   and no sewers/wells raise sickness as the town grows.
   [outstanding/assigned]
+- Education/skills (Joseph yes): children learn from parents;
+  apprenticeships with masters; school and university; literacy;
+  specialization and skill decay; teachers are real people with
+  their own time and skills; knowledge can be lost if specialists
+  die or leave before passing it on. Skill lives in named people,
+  not in an abstract town pool. [outstanding/assigned]
+- Crime/justice (Joseph: all of the listed system): crime and
+  justice as real systems — theft and other offenses driven by
+  need, opportunity, and character; guards/watch, investigation,
+  accusation and evidence, courts/hearings, restitution, fines,
+  imprisonment, exile, and harsher period punishment where the
+  player allows it; corruption and false accusation possible;
+  safety and justice (or their absence) feed morale, migration,
+  trade, and reputation. Forgiving early, scaling with town size
+  and density per the 1300-realism rule. Exact offenses,
+  penalties, and numbers not approved. [outstanding/assigned]
+- Religion/belief (Joseph yes, listed system): faith as a real
+  system — chapel/church and clergy as real people, worship,
+  holy days and festivals, marriages/funerals/burial rites,
+  charity and poor relief, pilgrims and pilgrimages, moral
+  authority and its friction with town rule, differing beliefs
+  among mixed peoples, tolerance vs persecution as a player
+  choice with consequences, and faith feeding morale, cohesion,
+  influence, and king attention. Exact doctrines, denominations,
+  and numbers not approved; satire/oppressor guardrails already
+  recorded still bind. [outstanding/assigned]
+- Families/households (Joseph yes, listed system): households as
+  real units — courtship and marriage, children and child-rearing,
+  extended family and kin networks, household money/food/stores,
+  inheritance, widowhood and orphans, adoption/fostering, family
+  reputation and feuds, households splitting/merging/migrating as
+  units. People belong to families first, jobs second.
+  [outstanding/assigned]
+- Trade/guilds (Joseph yes, listed system): markets and merchants
+  as real people with stock, prices moving with supply/demand/
+  season/news, caravans and trade routes to other lands, guilds
+  for crafts with masters/apprentices, quality standards,
+  monopolies and guild politics, tolls/tariffs, credit and debt,
+  smuggling where bans/taxes invite it. Trade is physical goods
+  moving, never an income dial. [outstanding/assigned]
+- Military (Joseph yes, listed system): soldiers as real people
+  drawn from the population — recruitment, training, equipment
+  from the armory, pay and upkeep, morale and experience,
+  veterans and wounds, garrison/patrol/escort duties, militia vs
+  standing force, officers and command, desertion when unpaid or
+  hopeless; taking farmers/craftsmen into the army costs the town
+  their labor. Builds on defense-rating/raid/garrison direction
+  already recorded. [outstanding/assigned]
+- Magic scope clarified (Joseph, exact): "No reactions needed"
+  [recorded as spoken; in context likely "reagents"]. "It's just
+  a magic person who can cast spells or magic tower that can cast
+  spells." No deep magic rules/costs system: casting needs no
+  reagents and no spell-cost economy.
+- Magic refined (Joseph): no casting costs; school of magic to
+  train mages yes; magic research yes; magical accidents yes;
+  public fear/wonder sure; enchanted equipment rarely; magical
+  infrastructure yes. Casters are a magic person or a magic
+  tower; no reagents. This bounds the magic system: spectacle
+  and consequence around casters, not a resource-rules subsystem.
+  [outstanding/assigned]
+- Magic rarity (Joseph): gifted people are rare. Main thing,
+  restated: magic costs nothing. Enemy casters yes, in sequence
+  (enemy spellcasters appear in the progression sequence, matching
+  the earlier direction that enemies cast back once the player's
+  mage tower/spells exist). [outstanding/assigned]
+- Contradiction flagged by Joseph, resolution PENDING: tension
+  between the town being able to fall and citizens garrisoning in
+  the most appropriate location during raids. Joseph noted the
+  contradiction himself; how both hold (what "fall" means if
+  citizens are safely garrisoned, what happens to garrisoned
+  buildings/people when a town falls) is not yet decided. Do not
+  resolve this silently in implementation; surface options to
+  Joseph. [pending Joseph decision]
+- Citizens protected (Joseph): citizens don't die — consistent
+  with the earlier correction that villagers cannot be killed
+  unless they are army people, garrisoning during raids.
+- Army work-life balance concern (Joseph): soldiers have lives
+  off duty (rest, leisure, family), which means off-duty soldiers
+  are technically not at war / not on duty when a raid lands.
+  How readiness, recall/mustering time, and off-duty vulnerability
+  work is unresolved. [resolution pending — do not silently
+  decide; surface options to Joseph]
+- Town-fall / garrison / off-duty resolution (Joseph-approved;
+  supersedes the two pending entries above): the town, buildings,
+  resources, and army CAN fall — but citizens are never killed as
+  villagers. During a fall/raid citizens garrison, flee, are
+  captured, or scatter and return afterward. An off-duty soldier
+  is still army: on alarm he leaves his off-duty life, runs to
+  the armory/post, arms himself, and only then can he die in
+  combat; before he is armed he is not killed as a civilian.
+  Readiness, distance to armory/post, and armory placement
+  therefore matter mechanically. [outstanding/assigned]
+- Difficulty/control (Joseph delegated the pick; Sebastian
+  recommendation): pause / slow / normal / fast time control;
+  Story / Standard / Harsh difficulty presets with Standard the
+  default and forgiving early; custom toggles for raids, disease,
+  famine, crime, magic, and king attention so Joseph can shape
+  the simulation per town. Sandbox remains separate.
+- Accessibility (Sebastian recommendation under same delegation):
+  text scaling, icon+color (never color alone), reduced flashing,
+  large tap targets and one-handed phone play, subtitles and
+  visual sound cues. [outstanding/assigned]
+- Process (Joseph, explicit, end of voice harvest): send all PRs;
+  when everything is caught up, then deliver the Neon prompt. Do
+  not report the prompt ready until all batches are merged and
+  verified on main. Joseph is done with questions and hanging up.

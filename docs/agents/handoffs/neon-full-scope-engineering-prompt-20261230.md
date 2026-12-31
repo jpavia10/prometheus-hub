@@ -189,6 +189,28 @@ Exact scope in `docs/agents/handoffs/neon-npc-identity-library-20261230.md`; sum
 
 - **Health/sanitation (Joseph yes):** disease, sanitation, clean water, waste, healers as real systems — forgiving early, density matters: crowding, bad drainage, missing sewers/wells raise sickness as town grows. Visible causes, visible remedies.
 
+## SECTION 17 — EDUCATION, CRIME/JUSTICE, RELIGION/BELIEF
+
+- **Education/skills (Joseph yes):** children learn from parents; apprenticeships with masters; school and university; literacy; specialization and skill decay; teachers are real named people spending real time. Knowledge lives in people: if specialists die or leave before teaching successors, the town can genuinely lose capability. No abstract skill pool, no instant retraining.
+- **Crime/justice (Joseph: all of the listed system):** theft and other offenses from need, opportunity, and character; watch/guards, investigation, accusation and evidence, hearings/courts, restitution, fines, imprisonment, exile, harsher period punishment only as player policy allows; corruption and false accusation possible. Safety and justice feed morale, migration, trade, and reputation. Forgiving early, scaling with size/density. Every act and penalty visible and attributable to named people; no invisible crime-rate dial.
+- **Religion/belief (Joseph yes):** chapel/church with clergy as real people; worship, holy days, marriage/funeral/burial rites, charity/poor relief, pilgrims/pilgrimages; moral authority in friction or alliance with town rule; differing beliefs among the mixed peoples; tolerance vs persecution as a player choice with real consequences; faith feeds morale, cohesion, influence, and king attention. Oppressor-satire guardrails in the ledger bind: target the ruler/regime, never a people or faith as such.
+
+- **Families/households (Joseph yes):** courtship/marriage, children, kin networks, household money/food/stores, inheritance, widowhood/orphans, fostering, family reputation/feuds, households splitting/merging/migrating as units. People belong to families first, jobs second.
+- **Trade/guilds (Joseph yes):** merchants as real people with physical stock; prices from supply/demand/season/news; caravans/routes to other lands; craft guilds with masters/apprentices, quality standards, monopoly and guild politics; tolls/tariffs, credit/debt, smuggling under bans/taxes. Trade is goods moving, never an income dial.
+
+- **Military (Joseph yes):** soldiers are real people drawn from the population — recruitment, training, armory equipment, pay/upkeep, morale/experience, veterans/wounds, garrison/patrol/escort, militia vs standing force, officers/command, desertion when unpaid or hopeless. Enlisting farmers/craftsmen costs their labor. Integrates with the hidden defense rating, proportional raids, and garrison rules already specified.
+
+- **Magic (Joseph-clarified, bounded):** no reagents ("No reactions needed" as spoken, likely reagents in context), no casting costs, no deep magic rules/costs system. A magic person casts spells, or a magic tower casts spells. Yes to: school of magic training mages, magic research, magical accidents, public fear/wonder, enchanted equipment rarely, magical infrastructure. Do not build a reagent/mana economy around this.
+
+  Gifted people are rare; the main thing is magic costs nothing. Enemy casters yes, in sequence — they enter as progression reaches them, casting back once the player's mage tower/spells exist.
+- **OPEN CONTRADICTION (Joseph-flagged, resolution pending):** town-can-fall vs citizens garrisoning in the most appropriate location. Do not silently resolve what "fall" means for garrisoned citizens/buildings; build around it, label the proposal, flag for Joseph.
+
+- **Citizens protected (Joseph):** citizens don't die; non-army villagers garrison during raids. **Army work-life balance (Joseph concern, resolution pending):** soldiers have off-duty lives, so off-duty soldiers are technically not at war when a raid lands — readiness, muster/recall time, and off-duty vulnerability are undecided. Build around it, label proposals, flag for Joseph; do not silently decide.
+
+- **Town-fall/garrison/off-duty resolution (Joseph-approved; supersedes the pending notes above):** town, buildings, resources, and army can fall; citizens are never killed as villagers — they garrison, flee, are captured, or scatter and return. Off-duty soldiers are still army: on alarm they leave their lives, run to armory/post, arm, and only then can die in combat; unarmed, they are not killed as civilians. Readiness, distance, and armory placement matter mechanically.
+
+- **Difficulty/control (Joseph delegated; Sebastian pick):** pause/slow/normal/fast; Story/Standard/Harsh presets, Standard default, forgiving early; custom toggles for raids/disease/famine/crime/magic/king attention per town. **Accessibility:** text scaling, icon+color never color alone, reduced flashing, large targets, one-handed phone play, subtitles/visual sound cues.
+
 ## DELIVERY DISCIPLINE
 
 - Order is yours; coverage is not optional. Suggested spine: Section 1+2 foundations → Section 3 opening vertical slice (choose clearing → wagons → unload → camp → lumber camp → sawmill → three houses, every resource/person visibly accounted for) → Sections 5–6 → 9–11 → 10 → 4/8/13/14 throughout → Section 12 batches in parallel. Deviate if engineering judgment says so, and say why in the first PR.
