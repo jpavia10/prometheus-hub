@@ -57,15 +57,17 @@ The tests look at the result from outside, with sums of their own.
 |---|---|---|
 | something stands in a door | 151 rooms | 0 |
 | something stands on or before a stair | 53 | 0 |
-| a piece nobody can get to | NREACH pieces | 0 |
+| a piece nobody can get to | 288 pieces | 0 |
 | rooms with any of these faults, or cut in two | 445 | 145 |
-| pieces in all | NPIECES0 | NPIECES1 |
+| pieces in all | 5,520 | 9,146 |
 
 **The 145 that are left are not furniture.** They are cut off with the rooms empty: today's stairs stand before a door or against another stair. The floor plan has to solve that; the layer reports each of them in `apart`.
 
 ## What it costs
 
-STEPS
+A house of four by four tiles with three storeys takes about 200 ms of work on this machine, cut into about 1,000 steps: the slowest 5 percent take 1 ms or more, the longest 6 ms. A one-room house takes 10 to 15 ms in all. In the game today the switch does it in one go and keeps the result; that is for looking only, so use `furnishing(room)`.
+
+The fuller rooms are about half as many triangles again for the one floor that is open (3,100 on average instead of 2,200), which is one percent of a picture in the street.
 
 ## Not done here
 
