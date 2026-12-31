@@ -692,6 +692,14 @@ owner-accepted.
   [assigned: Neon; Neon has not read or started it until Joseph points
   his task at the file or pastes it]
 
+### Portrait framing ruling — borderless square crop (2026-12-31)
+
+- **J-DIRECT / delegated (Joseph, 2026-12-31):** Joseph delegated the framed-vs-crop call to Sebastian's recommendation ("Use your recommendation").
+- **SEB recommendation, adopted by delegation:** **borderless square crop** for all NPC identity portraits (500 identities × 5 ages). No framed panels, no borders in the delivered portrait assets; consistent square crop, eye line, head scale, and background across age stages and identities.
+- Rationale: portraits render in-game UI (roster, sheets, inspectors) at small sizes; baked-in frames waste pixels, clash with UI chrome, and cannot be restyled. Framing can be added by UI if ever wanted; it cannot be removed from a baked asset. Alden's approved style sheet remains the style reference — crop the panels borderless, do not reproduce the sheet's frames/clothing/background uniformity across identities.
+- This supersedes Neon's unilateral `borderless_square_crop` recording in PR #19: the value stands, but authority is Joseph's delegation to Sebastian, not Neon's call.
+- Status: ruling final. Applies to Batch 001 completion and all subsequent portrait rendering, which remains paused until PR #19 catalog remediation passes re-audit. Crop dimensions/hash/QA recorded per portrait in assetMeta at render time.
+
 **Inspectors beyond buildings**
 - Joseph directed Neon to also make inspectors for other aspects of the
   test, beyond first-person buildings: objective chain completion,
