@@ -1,0 +1,2 @@
+/* A card with buttons of words beside the row of small ones (bathhouse, market, town hall and others): the words get rows of their own above, as many as they need. All of it stood in one row, and that ran off the right side of his phone, "Move" and "Take down" with it (Duet, 31 Dec 2026) */
+#card .own:has(>:not(.q)){display:flex;flex-wrap:wrap;gap:8px 6px}#card .own:has(>:not(.q))::before{content:"";order:1;flex:0 0 100%;margin-top:-8px}#card .own:has(>:not(.q))>.q{order:2;flex:1 1 0;padding:4px 0}
