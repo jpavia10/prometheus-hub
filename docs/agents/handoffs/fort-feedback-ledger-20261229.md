@@ -841,3 +841,222 @@ owner-accepted.
   by player progress, more forgiving at the beginning. Exact
   severity curves/mechanics/numbers not approved.
   [outstanding/assigned]
+
+**Defense rating plus total development-progress rating (Joseph, direct)**
+- Keep the defense rating.
+- Add another rating: the total development progress of the city,
+  a combination of wealth, population, the number of buildings,
+  and the number of building upgrades.
+- When a building is upgraded, the score goes up.
+- The score fluctuates with the current state of the city; it is
+  not monotonic lifetime progress. Joseph's examples: if a city
+  deletes all its buildings, the score should go down; if all its
+  people die, the score should go down.
+- Name, formula, weights, visibility, and uses were not specified
+  by Joseph; do not invent them.
+  [outstanding/assigned]
+
+**Research institution and armory (Joseph, direct)**
+- A research element is needed: some sort of university, school
+  institution, or academic institution. Scope not yet specified.
+- An armory is needed, with two functions:
+  1. Storing equipment.
+  2. Building weapons and such; upgrading like Age of Empires —
+     something that allows upgrading unit strength and armor.
+     Joseph: "And you know how that whole system works."
+  [outstanding/assigned]
+
+**Research at every building; research costs must make sense (Joseph, direct)**
+- Joseph decided: "I just decided I want all buildings to be able
+  to have something to research. But the research requires..."
+  (thought unfinished at that point). Record: all buildings should
+  have something to research. This supersedes/narrows the earlier
+  thought that research might all live at the academic institution;
+  the university/school/academic institution is still requested.
+- Joseph's cost concern: "I don't want to just say it just blindly
+  requires resources because then what are the resources for? But.
+  Let's say..." (unfinished). Record: research requirements must
+  have an intelligible purpose/use for the resources, not be a
+  blind resource sink.
+- Joseph completed the requirement: research needs to require
+  something, maybe gold and a combination of logical resources,
+  because you need to pay people to do the work; there should be
+  some sort of economy in the game. Record: gold as
+  wages/payment plus logical material resources, purpose explicit,
+  economy needed. Preserve "maybe"; exact costs not approved.
+  [outstanding/assigned]
+
+**Deep economy and visible batched payday (Joseph-approved, direct)**
+- Joseph said "Lock it in," approving Sebastian's recommendation.
+- Deep economy: wages, taxes, rents, market prices, and household
+  money circulating through the town.
+- Visible batched payday once per pay cycle, not animation spam:
+  workers and/or a paymaster physically move between treasury,
+  workplace, and homes. Wages leave the treasury, household money
+  rises, and that money is spent on food, rent, tools, and market
+  goods, with taxes flowing back.
+- If the treasury cannot pay, arrears are visible: morale drops,
+  research slows, specialists may leave, and unrest grows.
+- Research materials are delivered physically and consumed in
+  prototypes, tests, books, instruments, or failed attempts, so the
+  purpose of every resource cost is intelligible to the player.
+- Correction: PR #344 recorded the ratings, research, and armory
+  direction; it did not contain this deep-economy choice. This
+  entry is the Joseph-approved record of that decision.
+  [outstanding/assigned]
+
+**Visible development tier and progression unlocks (Joseph-approved, direct)**
+- Joseph approved the visible development tier/ledger: "Oh yeah."
+- Development rating is visible as a diegetic tier in the world,
+  with the exact score, breakdown, and recent changes available in
+  the town hall / city ledger. Defense rating remains hidden.
+- Joseph's progression direction, detail preserved:
+  - Only so many things at first; they show up over time.
+  - Once the player reaches certain goals, new things unlock.
+  - Rewards.
+  - Mysterious people bringing gifts and stuff.
+  - Certain traders do not come until certain points.
+  - Certain events do not happen until certain times.
+  - The king will not bully the player until a certain point:
+    "Oh, we're starting to notice you out there type shit."
+- Record: progression unlocks, events, traders, rewards, mysterious
+  gift-bringers, and king/oppressor attention are gated by goals /
+  development points. Thresholds were not specified; do not invent
+  them.
+  [outstanding/assigned]
+
+**King attention escalation and long-arc narrative (Joseph, direct)**
+- Asked whether king attention should escalate in stages as
+  development rises, Joseph said: "Yeah, like maybe the
+  eventually." Record staged escalation as maybe/eventual, not a
+  hard-locked exact sequence.
+- Sebastian's proposed sequence — rumors, tax demands, inspectors,
+  tribute, threats, then force — is a proposal pending refinement,
+  not Joseph's approved exact order.
+- Narrative long arc, Joseph: "The narrative is that we're trying
+  to be more powerful than them." Record: the refugee settlement
+  grows toward becoming more powerful than the oppressor / king /
+  regime.
+- Joseph added: "And that's why we're gaining influence. Or trying
+  to gather influence over the other lands like aka the other
+  AIs." Record influence over the other lands / AI towns as a
+  purpose and mechanism in becoming more powerful than the
+  oppressor. Exact influence mechanics were not specified; do not
+  invent them.
+  [outstanding/assigned]
+
+**Influence over other lands / AIs — tentative combination (Joseph, direct; Sebastian recommendation pending)**
+- Asked whether influence should mainly mean alliances, trade
+  dominance, prestige, tribute/vassalage, or different responses
+  from each AI land, Joseph said: "Probably a combination."
+  Record this as tentative; exact influence mechanics remain
+  pending and are not yet Joseph-locked.
+- Sebastian recommendation to present (not yet Joseph-locked):
+  - Different for each AI land/personality.
+  - Influence grows through trade dependence, prestige,
+    aid/protection, marriage/diplomacy, research/culture, and
+    military fear.
+  - Relationship stages: contact, trade, friendly, alliance,
+    protectorate, and optional tribute/vassal.
+  - Coercion is possible, but carries resentment, rebellion, and
+    king-attention consequences.
+- Joseph clarified the neighboring lands: "Can we make it so that
+  the AI isn't just one of my AIs and it's like we're building it
+  to where it's like just AI? Computer you know?" Record:
+  neighboring lands should be generic computer-AI rulers/opponents
+  built into the game, not dependent on Joseph's personal fleet
+  AIs. The existing AI layer/code can pivot to this. Fleet
+  names/personalities are optional flavor only if Joseph later
+  chooses them, not a core requirement.
+- Joseph added that fleet AI names can stay as Easter eggs,
+  temporary, because more AI lands can always be added later:
+  "these ones will be the first alter egos for the rulers for
+  each of these lands." Record: the first computer-ruler alter
+  egos may be based on Joseph's fleet AIs as Easter eggs; the
+  roster and lands are expandable later; the core simulation
+  remains generic computer AI.
+- Joseph added that, since the fleet AIs are all contributing,
+  they can all have a place in it. Sebastian as "integrator" is
+  boring considering the transparent alien; there is a way to do
+  it, but personalities are not important right now. Record:
+  fleet alter egos all may have a place; do not reduce Sebastian
+  to a boring integrator label; ruler personalities are deferred,
+  not a current priority.
+  [outstanding/assigned]
+
+**No resource pop-in — everything has a visual origin (Joseph, direct core law)**
+- Joseph: "Everything has to have a visual. Especially when it
+  comes down to resources. Resources cannot and will never pop
+  out of thin air. They either came from extraction production or
+  some sort of off off map to map animation whether that's a
+  caravan or an alien spaceship. I don't care. Whatever it is is
+  it happened, right? That's how it came."
+- Record as core law: no resource spawn/pop-in. Every resource
+  origin must be visible: extraction, production, or an
+  off-map-to-map arrival animation such as a caravan or alien
+  spaceship. The player must be able to see that it happened and
+  how it came.
+  [outstanding/assigned]
+
+**Cinematic MYTHOS FORT trailer — owner reaction (Joseph, direct)**
+- Joseph rated the cinematic MYTHOS FORT trailer **A+**: "That is a
+  fucking great video. Like that is giving me the chills." He added
+  "Holy shit," "Great job. A plus," and "Definitely chemical
+  reaction going out of my human body."
+- Record as owner reaction to the trailer only. This is **not**
+  gameplay acceptance and does not mark any Fort system implemented,
+  verified, or owner-accepted.
+  [owner reaction recorded]
+
+**No invisible income; no-pop-in extension (Joseph-locked)**
+- Asked whether the no-pop-in law also covers gold, research, and
+  population, Joseph said: "No, no income." Record: **no invisible
+  income**.
+- Joseph then agreed: "Let's lock that in." The extension below is
+  Joseph-locked, not pending:
+  - Same law for gold, research, and population.
+  - Gold moves physically: taxed, traded, tribute, gifts, and
+    payday — coin visibly changing hands or arriving by caravan.
+  - Research is people plus materials: prototypes, books,
+    instruments, and failed attempts consume real inputs; no
+    abstract research points from nowhere.
+  - Population changes are visible: births, arrivals, and
+    migration physically entering or leaving the town.
+  - UI may summarize totals only after the physical event has
+    happened; batch animations (e.g. payday) to avoid spam.
+  [outstanding/assigned]
+
+**Order of operations — sequential (Joseph direction)**
+- Joseph rejected Sebastian's parallel-lane order. His order is:
+  Neon/Gemini starts the engineering, then Claude picks it back up.
+- Reasons, in Joseph's substance:
+  - Claude is out of service until 11:10 PM, which gives about an
+    hour and a half of Gemini to have its own run.
+  - Parallel work is a strain on Joseph because he has to make
+    sure Sebastian is integrating in a proper order.
+  - Joseph prefers sometimes to have one AI working at a time,
+    then go to Sebastian, back and forth, and update it if needed.
+  - Claude then gets a fresh clean slate to work on.
+  - Tokens are not unlimited; Opus 5.6 and Astra 6.3 are limited
+    but the best.
+- Sebastian's parallel-lane critique is superseded / not adopted.
+  Do not run this sequence as parallel lanes unless Joseph
+  redirects it.
+  [outstanding/assigned]
+
+**Neon prompt instructions (Joseph direction)**
+- Neon is also working character metadata/portraits in parallel.
+- The Neon prompt is to be delivered at the very end after hangup,
+  not compacted in chat now.
+- Engineering prompt: full scope, do not limit it, aggressive;
+  worst case Joseph says continue.
+- Neon should know the full scope, read between the lines, and
+  make intuitive assumptions.
+- Ask for everything all at once; Neon picks the order; skip
+  nothing; maximum quality; no mistakes; hyper detailed; land
+  comprehensively.
+- Use incremental PRs / compartmentalization to trace errors and
+  see progress/detail.
+- Before/after screenshots uploaded with the PR to trace project
+  history later.
+  [outstanding/assigned]
