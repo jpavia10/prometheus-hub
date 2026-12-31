@@ -269,7 +269,7 @@ export function around(a, b, inside) {
 export function dayOf(job, j, n) { let D = DAYS.get(job); if (!D) DAYS.set(job, D = new Map()); if (!D.has(n)) D.set(n, crewDays(job, n)); const d = D.get(n)[j]; return { L: d.L, start: d.start }; }
 const DAYS = new WeakMap();
 function crewDays(job, n) {
-  const st = job.stage, sec = job.secs, /* as fast as the carriers walk */ speed = 1.26, ways = waysOf(job);
+  const st = job.stage, sec = job.secs, speed = 1.10, ways = waysOf(job);
   const heap = [job.yard[0], 0, job.yard[1]], V3 = (p) => [p[0], 0, p[1]];
   const startOf = (j) => st ? V3([st.yard.x + st.yard.b * (j - (n - 1) / 2) * .19 + st.yard.a * .66, st.yard.z - st.yard.a * (j - (n - 1) / 2) * .19 + st.yard.b * .66]) : [heap[0] + (j - (n - 1) / 2) * .17, 0, heap[2] + .08];
   const legs = (P) => { let len = 0; const L = P.map((p, i) => { if (i) len += hyp(p[0] - P[i - 1][0], p[1] - P[i - 1][1], p[2] - P[i - 1][2]); return len; }); return { P, L, len }; };

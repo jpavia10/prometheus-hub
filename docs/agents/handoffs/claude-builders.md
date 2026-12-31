@@ -39,12 +39,12 @@ Without a browser, 24 to 26 builder minutes: walking on the spot 40 times before
 
 Pictures are in `artifacts/screenshots/builders/`.
 
-- **Cottage, footing and frame:** pieces still settle into place with nobody beside them (`after-close-up-builders.webp`, second to fourth frame). A cottage takes 21 seconds with two builders, which is about eight places of work for some 270 parts.
+- **Cottage, footing and frame:** pieces still settle into place with nobody beside them (`after-close-up-builders.webp`, second to fourth frame). A cottage takes 21 seconds with two builders, which is about eight places of work for some 220 parts.
 - **Cottage and small house:** mortar and the trestles are set up, but there is seldom time to use them.
 - **Cart unloading, every site:** the load still glides from the cart to the stack by itself in two seconds. The distance is short now, but no hands are on it (`before-after-cart-unloading.webp`).
 - **Town hall stacks:** beams and bricks are dark blocks with little depth (`before-after-hall-10-40-70-95.webp`).
 - **Town hall roof:** the rafters rise along the whole roof in about three seconds, with nobody up there.
-- **Upgrade from a one-tile house to an L:** the old house is gone within the first tenth of the job.
+- **Upgrade from a one-tile house to an L:** the old house is gone by an eighth of the way through the job.
 - **Finished cottage:** the thatch changes when the site hands over to the finished model, and dark gaps show between its courses.
 - **Night:** they work without a lantern and are hard to see.
 - **Grass** grows up through the stacks.
