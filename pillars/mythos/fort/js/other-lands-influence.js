@@ -364,6 +364,98 @@ export class OtherLandsController {
     return { ok: true, transit: entry };
   }
 
+  /* Active person IDs currently away on an envoy mission or population outlet */
+  getBusyEnvoyIds() {
+    const busy = new Set();
+    for (const item of this.inTransit) {
+      if (item.type === "trade_envoy" && (item.status === "en_route" || item.status === "returning")) {
+        if (item.envoy?.id) busy.add(item.envoy.id);
+      } else if (item.type === "population_outlet" && item.status === "departed") {
+        for (const p of item.people || []) if (p?.id) busy.add(p.id);
+      }
+    }
+    return busy;
+  }
+
+  /* Physical trade envoy dispatch (Core Law — Priority 2):
+     Named person + real gold cost + outbound travel time -> influence on arrival -> return travel time.
+     Never grants instant influence on button press. */
+  dispatchTradeEnvoy({
+    landId,
+    envoy,
+    goldCost = 15,
+    baseInfluence = 12,
+    store,
+    originLedger = null,
+    assignmentRegistry = null,
+    day = 0,
+  } = {}) {
+    const land = this.lands.get(landId);
+    if (!land) return { ok: false, reason: "unknown_land" };
+    if (!envoy || !envoy.id || !envoy.name) return { ok: false, reason: "unnamed_envoy" };
+    if (this.getBusyEnvoyIds().has(envoy.id)) {
+      return { ok: false, reason: "envoy_already_away", personId: envoy.id };
+    }
+    const cost = Math.max(0, Number(goldCost) || 0);
+    if (!store || typeof store !== "object" || (store.gold || 0) < cost) {
+      return { ok: false, reason: "insufficient_gold", required: cost };
+    }
+    let ledgerRecorded = cost === 0;
+    if (originLedger && cost > 0) {
+      /* Founding gold lands in warehouse/main; payday gold sits in treasury/main. */
+      const source = [{ kind: "treasury", id: "main" }, { kind: "warehouse", id: "main" }]
+        .find((loc) => originLedger.locationQty(loc, "gold") >= cost);
+      if (source) {
+        originLedger.recordTransfer({
+          commodity: "gold",
+          qty: cost,
+          fromLocation: source,
+          toLocation: { kind: "offmap_transit", id: landId },
+          carrierId: `trade_envoy:${envoy.id}:${landId}`,
+          tick: day,
+        });
+        ledgerRecorded = true;
+      }
+    }
+    store.gold -= cost;
+    this.sinksTotal.gold = (this.sinksTotal.gold || 0) + cost;
+
+    if (assignmentRegistry && assignmentRegistry.byPerson?.has(envoy.id)) {
+      assignmentRegistry.unassignPerson(envoy.id);
+    }
+
+    const travelDays = Math.max(1, Number(land.travelDays) || 3);
+    const arrivalDay = day + travelDays;
+    const returnDay = day + travelDays * 2;
+    const transitId = `envoy_${day}_${this.inTransit.length + 1}`;
+    const entry = {
+      id: transitId,
+      type: "trade_envoy",
+      landId,
+      envoy: { id: envoy.id, name: envoy.name },
+      goldCost: cost,
+      baseInfluence: Math.max(1, Number(baseInfluence) || 12),
+      departedDay: day,
+      arrivalDay,
+      returnDay,
+      status: "en_route",
+      ledgerRecorded,
+    };
+    this.inTransit.push(entry);
+    this.edgeEvents.push({
+      day,
+      event: "map_edge_envoy_departure",
+      transitId,
+      landId,
+      envoy: { ...entry.envoy },
+      goldCost: cost,
+      ledgerRecorded,
+      arrivalDay,
+      returnDay,
+    });
+    return { ok: true, transit: entry };
+  }
+
   /* Advance day: resolve physical arrivals and returning expeditions at map edges */
   advanceDay(currentDay) {
     if (!Number.isFinite(currentDay)) return [];
@@ -407,6 +499,41 @@ export class OtherLandsController {
           outletType: item.outletType,
           landId: item.landId,
           people: structuredClone(item.people),
+        });
+        arrived.push(item);
+      } else if (item.type === "trade_envoy" && item.status === "en_route" && currentDay >= item.arrivalDay) {
+        const land = this.lands.get(item.landId);
+        if (land) land.spawned = true;
+        const infRes = this.applyInfluenceAction(item.landId, "trade_dependence", item.baseInfluence || 12, { day: currentDay });
+        item.status = "returning";
+        item.influenceGained = infRes?.delta || 0;
+        this.edgeEvents.push({
+          day: currentDay,
+          event: "map_edge_envoy_arrived",
+          transitId: item.id,
+          landId: item.landId,
+          envoy: structuredClone(item.envoy),
+          influenceGained: item.influenceGained,
+        });
+        arrived.push(item);
+        if (currentDay >= item.returnDay) {
+          item.status = "returned";
+          this.edgeEvents.push({
+            day: currentDay,
+            event: "map_edge_envoy_returned",
+            transitId: item.id,
+            landId: item.landId,
+            envoy: structuredClone(item.envoy),
+          });
+        }
+      } else if (item.type === "trade_envoy" && item.status === "returning" && currentDay >= item.returnDay) {
+        item.status = "returned";
+        this.edgeEvents.push({
+          day: currentDay,
+          event: "map_edge_envoy_returned",
+          transitId: item.id,
+          landId: item.landId,
+          envoy: structuredClone(item.envoy),
         });
         arrived.push(item);
       }

@@ -25,8 +25,8 @@ export class Detail {
   clear() { this.gaps = []; this.skip = 12; this.good = 0; this.last = []; }
   /* may it try the level above now? not if that was too much for this device lately; each failure doubles the wait */
   mayTry(l, now) { const b = this.bad[l]; return !b || now - b.at > REST * Math.pow(2, Math.min(7, (b.n || 1) - 1)); }
-  /* one picture shown, `gap` ms after the last. Returns the new level when it changes, or null */
-  shown(gap, now) {
+  /* one picture shown, `gap` ms after the last. Returns the new level when it changes, or null. `calm`: nothing stirs, so the game goes slower on purpose and an ordinary gap says nothing; pictures that stand still do, also then */
+  shown(gap, now, calm = false) {
     if (gap > 0) { this.last.push(Math.min(gap, 2000)); if (this.last.length > AMONG) this.last.shift(); }
     if (!(gap > 0) || gap > STALL) {
       this.skip = Math.max(this.skip, 6); const L = this.last, sum = L.reduce((a, b) => a + b, 0); if (this.stalls < RUN || sum < SUM || sum / L.length < MEAN || !this.level && this.thin < 1) return null;
@@ -34,7 +34,7 @@ export class Detail {
          31 Dec 2026). No level is held against the device for it: when it was something passing, it climbs back, and quickly up to where it was.
          And where even the lightest is out of reach (no graphics chip at all), fewer pixels than the page has: a soft picture that moves is a game, and a sharp one that stands still is not */
       this.from = Math.max(this.from, this.level); if (!this.level) this.thin = THIN; this.level = gap > STALL * 3 ? 0 : Math.max(0, this.level - 3); this.clear(); return this.level;
-    } if (this.skip > 0) { this.skip--; return null; } this.gaps.push(gap); if (this.gaps.length < WINDOW) return null;
+    } if (calm) return null; if (this.skip > 0) { this.skip--; return null; } this.gaps.push(gap); if (this.gaps.length < WINDOW) return null;
     const g = this.gaps.sort((a, b) => a - b), mid = g[g.length >> 1], late = g.filter((v) => v > LATE).length / g.length, took = g.reduce((a, b) => a + b, 0); this.gaps = [];
     if (late > .3 && this.level > 0) { const was = this.bad[this.level]; this.bad[this.level] = { at: now, n: Math.min(8, ((was && was.n) || 0) + 1) }; this.level = Math.max(0, this.level - (mid > 38 ? 2 : 1)); this.from = 0; this.clear(); return this.level; }
     if (late < .06 && mid < 18.5) { this.good += took; const calm = this.thin < 1 || this.level < this.from ? CALM / 4 : CALM; if (this.good > calm && this.thin < 1) { this.thin = 1; this.clear(); return this.level; } if (this.good > calm && this.level < TOP && this.mayTry(this.level + 1, now)) { this.level++; this.clear(); return this.level; } } else this.good = 0; return null;

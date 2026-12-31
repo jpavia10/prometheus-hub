@@ -174,6 +174,41 @@ const REGISTRY = Object.freeze({
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph approval on unpaid-wage arrears severity",
   },
+  "economy.wage_per_cycle": {
+    value: 4,
+    unit: "gold_per_worker_cycle",
+    section: "Section 9",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph approval on provisional wage per payday cycle after playable economy slice",
+  },
+  "economy.rent_per_cycle": {
+    value: 2,
+    unit: "gold_per_household_cycle",
+    section: "Section 9",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph approval on provisional household rent per payday cycle after playable economy slice",
+  },
+  "economy.household_tax_rate": {
+    value: 0.1,
+    unit: "fraction_of_household_gold",
+    section: "Section 9",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph approval on provisional household tax rate after playable economy slice",
+  },
+  "influence.envoy_cost_gold": {
+    value: 15,
+    unit: "gold_per_envoy",
+    section: "Section 10",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph approval on provisional trade envoy gold cost after playable other-lands slice",
+  },
+  "influence.envoy_base_influence": {
+    value: 12,
+    unit: "influence_points_on_arrival",
+    section: "Section 10",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph approval on provisional trade envoy influence on arrival after playable other-lands slice",
+  },
 
   /* Section 10 & 11 — Influence, Non-Lethal Outlets & 1300 Realism Scaling */
   "realism.early_grace_dev_threshold": {
