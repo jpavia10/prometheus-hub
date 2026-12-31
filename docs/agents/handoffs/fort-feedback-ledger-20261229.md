@@ -944,3 +944,28 @@ owner-accepted.
   oppressor. Exact influence mechanics were not specified; do not
   invent them.
   [outstanding/assigned]
+
+**Influence over other lands / AIs — tentative combination (Joseph, direct; Sebastian recommendation pending)**
+- Asked whether influence should mainly mean alliances, trade
+  dominance, prestige, tribute/vassalage, or different responses
+  from each AI land, Joseph said: "Probably a combination."
+  Record this as tentative; exact influence mechanics remain
+  pending and are not yet Joseph-locked.
+- Sebastian recommendation to present (not yet Joseph-locked):
+  - Different for each AI land/personality.
+  - Influence grows through trade dependence, prestige,
+    aid/protection, marriage/diplomacy, research/culture, and
+    military fear.
+  - Relationship stages: contact, trade, friendly, alliance,
+    protectorate, and optional tribute/vassal.
+  - Coercion is possible, but carries resentment, rebellion, and
+    king-attention consequences.
+- Joseph clarified the neighboring lands: "Can we make it so that
+  the AI isn't just one of my AIs and it's like we're building it
+  to where it's like just AI? Computer you know?" Record:
+  neighboring lands should be generic computer-AI rulers/opponents
+  built into the game, not dependent on Joseph's personal fleet
+  AIs. The existing AI layer/code can pivot to this. Fleet
+  names/personalities are optional flavor only if Joseph later
+  chooses them, not a core requirement.
+  [outstanding/assigned]
