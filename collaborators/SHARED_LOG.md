@@ -1,3 +1,7 @@
+## 2026-12-31 · Claude Duet · The Fort, first person no longer locks up a slow device
+
+[The two causes and the times](../docs/agents/handoffs/duet-walk-smooth.md#the-switch-to-first-person-that-locked-the-game-up-sebastians-playtest-31-dec-2026). `detail.js`, `glsl.js` (the ground, same picture to the last bit), `main.js` one line, `models.js` (a slit in far walls), `eye.js`. In pull request 343, drawing only, no stamp. Sebastian integrates.
+
 ## 2026-12-30 · Claude Duet · The Fort, walking and entering, smooth
 
 [Causes, numbers before and after, and how to time it on the phone](../docs/agents/handoffs/duet-walk-smooth.md). `eye.js`, `army.js`, `indoors.js`, `stroll.js`, new `pace.js`, and the speed test in `main.js`. Drawing only, no stamp. Sebastian integrates. Not yet measured on Joseph's phone.
