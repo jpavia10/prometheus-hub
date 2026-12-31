@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort-kingdoms-20261231-2320",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53054138227",
+   "before": {
+    "ref": "main",
+    "commit": "a71487762482efb925d3c50111c02d1bb1f853e1"
+   },
+   "after": {
+    "ref": "astra/fort-kingdoms",
+    "commit": "5710a0347ce5ed4b5347d4a4147b995a5148342f"
+   },
+   "taken": "2026-12-31T23:24:34Z"
+  },
+  {
    "label": "astra-fort-kingdoms-20261231-2300",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53052132632",
