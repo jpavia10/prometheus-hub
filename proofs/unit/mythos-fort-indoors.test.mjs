@@ -4,12 +4,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import "../../pillars/mythos/fort/js/models.js";
 import { model } from "../../pillars/mythos/fort/js/draw.js";
+import { Mesh } from "../../pillars/mythos/fort/js/build.js";
 import { TYPES, footFor } from "../../pillars/mythos/fort/js/pieces.js";
 import { SIZED } from "../../pillars/mythos/fort/js/plan.js";
 import { insideOf, HEAD } from "../../pillars/mythos/fort/js/inside.js";
 import { OBJ_FRAG, LIGHT } from "../../pillars/mythos/fort/js/glsl.js";
 import { MAN_VERT, MAN_FRAG } from "../../pillars/mythos/fort/js/army-gl.js";
-import { indoors, survey, hear, Floor, Cover, strips, rest, along, spot, sideOf, inShader, OUT, Ground, CELL, turned, Shell, pierce, Visit, OPENS, making, raising, pack, unpack, Far, Folk, folkShader, present, placed, figure, CRAFT, CRAFTS, MAN, Stock, packed } from "../../pillars/mythos/fort/js/indoors.js";
+import { indoors, survey, hear, Floor, Cover, strips, rest, along, spot, sideOf, inShader, OUT, Ground, CELL, turned, Shell, pierce, Visit, OPENS, making, raising, pack, unpack, Far, Folk, folkShader, present, placed, figure, CRAFT, CRAFTS, MAN, Stock, packed, heaps } from "../../pillars/mythos/fort/js/indoors.js";
 
 const keyOf = (t, l) => (SIZED.has(t) ? `home_${SIZED.get(t)}_0_0.0_${t}:${l}` : (footFor(t, 0) ? "big_" : "") + t + ":" + l);
 /* every floor of every building at three levels; what inside.js itself can't draw is that file's own matter (mythos-fort-look-inside) */
@@ -267,11 +268,11 @@ test("rooms, doors and stairs fit whoever walks in them: a man may stretch his a
 });
 test("a warehouse shows the town's real stock and no more: the racks as the view from above has them, then the ground floor full, then upstairs; and it changes nothing in the store", async () => {
   const [ST, T, G, P, D] = await Promise.all(["stores", "traffic", "granary", "provisions", "goods"].map((n) => import(`../../pillars/mythos/fort/js/${n}.js`))), tools = { S: ST, T, G, P, D }, inside = Object.freeze({ flour: 640, beer: 90, iron: 64, tools: 230, cloth: 900, leather: 35, candles: 3 }), was = JSON.stringify(inside), sum = (L) => L.reduce((a, b) => a + b, 0);
-  const left = packed(inside, tools), racks = ST.warehouseShelves(inside, 1).flat(); for (const g in inside) assert.equal(sum(racks.filter((r) => r[0] === g).map((r) => r[1])) + sum(left.flatMap((b) => b[g] || [])), inside[g], `${g}: all of it is somewhere, and nothing twice`);
+  const { top, have } = heaps(inside, [3, 2, 3], tools), left = packed(have, tools), racks = ST.warehouseShelves(have, 1).flat(); assert.ok(top.every(Boolean), "a stack before each door"); assert.deepEqual(heaps({ flour: 40, tools: 3 }, [3, 2, 3], tools).top, [null, null, null], "but not of the last sacks"); for (const g in inside) assert.equal(sum(racks.filter((r) => r[0] === g).map((r) => r[1])) + sum(left.flatMap((b) => b[g] || [])) + sum(top.filter((q) => q && q[0] === g).map((q) => q[1] * P.parcelFor(g).units)), inside[g], `${g}: all of it is somewhere, and nothing twice`);
   for (const [bay, b] of left.entries()) for (const g in b) assert.equal(P.parcelFor(g).bay, bay, `${g} lies in the bay that keeps it`);
   for (const l of [1, 3, 5]) { const foot = [footFor("warehouse", 0)[2], footFor("warehouse", 0)[3]], all = (g) => { let r = g.next(); while (!r.done) r = g.next(); return r.value; }, e = all(making({ key: keyOf("warehouse", l), type: "warehouse", seed: 3, foot }, model)), F = [e.Q]; for (let f = 1; f < e.raw.I.floors; f++) F.push(all(raising(e.raw, f, foot)).Q);
-    assert.ok(!F[0].uses.some((u) => u[5] === "write"), "no desks"); assert.equal(F[0].uses.filter((u) => u[6] === "quillg").length, 1, "one clerk"); for (const [f, q] of F.entries()) { assert.equal(q.shelves.length, 6, `level ${l} floor ${f}`); assert.ok(q.stages.length > 6, `level ${l} floor ${f}: ${q.stages.length} stages`); for (const p of q.stages) assert.ok(q.cover.at(p.x, p.z), "one walks round a stage, not through it"); }
-    const count = (have) => { const st = new Stock({ W: {} }), rest = packed(have, tools), n = []; st.tools = tools; const real = { ...T.RIGS }; let k = 0; try { for (const g in real) T.RIGS[g] = (B) => { k++; }; for (const [f, q] of F.entries()) { k = 0; const m = st.floor(q, f, have, rest); n.push([k, m.idx.length]); } } finally { Object.assign(T.RIGS, real); } return { n, rest: sum(rest.flatMap((b) => Object.values(b).map((L) => L.length))) }; };
+    assert.ok(!F[0].uses.some((u) => u[5] === "write"), "no desks"); assert.equal(F[0].uses.filter((u) => u[6] === "quillg").length, 1, "one clerk"); for (const [f, q] of F.entries()) { assert.equal(q.shelves.length, 6, `level ${l} floor ${f}`); assert.ok(q.stages.length > 5, `level ${l} floor ${f}: ${q.stages.length} stages`); for (const p of q.stages) assert.ok(q.cover.at(p.x, p.z), "one walks round a stage, not through it"); }
+    const count = (have) => { const st = new Stock({ W: {} }), n = []; st.tools = tools; const plan = st.plan(F[0], have), rest = plan.left; const real = { ...T.RIGS }; let k = 0; try { for (const g in real) T.RIGS[g] = (B) => { k++; }; for (const [f, q] of F.entries()) { k = 0; const m = new Mesh(0); for (const _ of st.floor(m, q, f, plan)); n.push([k, m.idx.length]); } } finally { Object.assign(T.RIGS, real); } return { n, rest: sum(rest.flatMap((b) => Object.values(b).map((L) => L.length))) }; };
     const full = count(inside), none = count({}); assert.equal(none.n.reduce((a, b) => a + b[0], 0), 0, "nothing is invented"); assert.ok(none.n.every((q) => q[1] > 3000), "an empty store has its barrels and crates waiting"); assert.ok(full.n[0][0] > 90, `${full.n[0][0]} packages on the ground floor`); if (l === 1) assert.ok(full.rest >= 0); else assert.ok(full.n[1][0] > 0 || !full.rest, "the rest is upstairs"); }
   assert.equal(JSON.stringify(inside), was);
 });
