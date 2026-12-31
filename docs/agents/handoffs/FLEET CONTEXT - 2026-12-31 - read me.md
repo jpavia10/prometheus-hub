@@ -320,7 +320,7 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
 ### Astra
 - Revised order: P0 startup/integration repairs; P1 map/terrain redesign +
   unified world scale; P1 Lord Joseph model; P1 exemplar inn/architectural
-  standards; P2 building families; P2 physical economy/transport; P2 Neon
+  standards; P2 physical economy/transport; P2 Neon
   system integration; P3 environmental polish. Map before inn or the inn gets
   rebuilt. Astra admitted strong audit, insufficient implementation/visual
   evidence (Sebastian rated session 6/10); next report must carry tangible
@@ -350,6 +350,20 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
   Southern water itself is Joseph's requirement (§2); the diagonal/SW
   orientation is adopted ChatGPT material, with exact shape/layout still
   creative decisions per the adopted text.
+
+### Lane correction — houses / map / furniture (J-DIRECT, Joseph, 2026-12-31)
+- **Claude builds the houses**: floor plan, walls, stairs, roof, rooms —
+  **cottage first** as the exemplar house.
+- **Astra does the map, the scale, and the inn** (exemplar inn/architectural
+  standards remain Astra's; houses do not).
+- **Duet's furniture uses Claude's floor plan** — furniture/layout work
+  (PR #358) fits inside Claude's house floor plans rather than inventing its
+  own room geometry; Duet keeps first-person walking/controls/interiors
+  performance.
+- This supersedes earlier lane text implying Astra owns building families
+  generally or Duet waits on an unspecified floor-plan dependency: the
+  dependency is Claude's cottage floor plan, and Astra's building scope is
+  the inn (plus map + unified scale).
 
 ### ChatGPT — authored by ChatGPT, adopted by Joseph as truth 2026-12-31
 - Advisory stance (§ header). Four layers (§1). Challenges: merged map PRs are
@@ -455,7 +469,8 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
   `dc8be55` sit on main `e57d26c` (pre-fort185/186), #358 head `f842c445` on
   `ced38d8`; audit must rebase/reconcile onto fort186 main, diagnose
   browser-proofs, and verify click-paths before any merge. #358 furniture
-  layer waits on Claude floor plan and changes nothing live until then.
+  layer waits on / uses **Claude's floor plan** (cottage first; J-DIRECT lane
+  correction 2026-12-31) and changes nothing live until then.
   Modelled frame gains (tavern 66→29ms, inn 70→32, warehouse 62→23) are not
   S24 Ultra measurements.
 
@@ -537,9 +552,12 @@ Open / pending at fort186 refresh:
 - **Neon/Gemini**: engineering first in sequence; full scope, aggressive,
   incremental PRs for Sebastian to check/merge; hourly pillar cycles with
   before/after evidence, creative changes flagged for Joseph.
-- **Claude**: polisher/finisher, not architect; clean-slate visual/animation
+- **Claude**: builds the houses — floor plan, walls, stairs, roof, rooms —
+  **cottage first** as the exemplar house (J-DIRECT lane correction
+  2026-12-31, below). Also polisher/finisher for clean-slate visual/animation
   finish after Neon/Astra scale. Sequential Neon → Sebastian review → Claude.
-- **Duet**: first-person/interiors/furniture (§3). **Carbon**: out 5–6 days
+- **Duet**: first-person/interiors/furniture (§3); furniture uses Claude's
+  floor plan. **Carbon**: out 5–6 days
   from 2026-12-29. **Grok**: free tier via homework files; no prepaid credits.
 - Parallel work only with anti-overlap checks: check open PRs/branches before
   starting and before pushing; first open PR claims an item; sequence deploy
