@@ -1,17 +1,17 @@
 /* Fort163 Deliverable 2 — Hidden Defense Rating & Raid-Tuning Debug Readout.
    Strictly developer-only (behind ?dev=1 / ?debug=1 / ?keep / localStorage["fort-dev"] === "1"
    and window.__fort.defenseRating()).
-   Computes a transparent defense rating from standing defenses + stored wealth pull,
-   and displays proposed raid ceiling & cadence alongside current live raid math.
-   PROPOSAL ONLY — zero live raid constants in realm.js are modified. */
+   Computes the hidden defense rating from standing defenses + stored wealth pull.
+   Astra's raid numbers are live in ordinary play by Joseph ruling 2026-12-31;
+   the exact rating remains developer-only and tuning is provisional pending play. */
 
 import { tilesOf } from "./pieces.js";
 import { limits, FIRST_RATING, MUSTER, RECOVERY, EASE } from "./raid-trial.js";
 import { U, SCARE } from "./realm.js";
 import { effectiveBuilding } from "./inventory.js";
 
-/* Proposed tuning weights — labeled as proposals for Joseph's approval.
-   Live raid behavior in realm.js is untouched. */
+/* Astra tuning weights, live by Joseph ruling 2026-12-31.
+   PROVISIONAL TUNING — Joseph may change them after play. */
 export const PROPOSED_WEIGHTS = Object.freeze({
   wallBase: 1.5,          // per stone wall tile, scaled by grade (1..4) and height
   palisadeBase: 0.75,     // per wooden palisade tile, scaled by grade
@@ -52,7 +52,7 @@ const COMBAT_HEROES = new Set(["sylade", "prometheus", "captain", "lord"]);
 
 /**
  * Pure read-only defense rating & raid-tuning readout.
- * Never mutates R and never alters live raid constants.
+ * Never mutates R. Realm uses this reading for ordinary raid draws.
  */
 export function computeDefenseRating(R) {
   const town = (R && R.w && typeof R.w.town === "function") ? R.w.town() : [];
@@ -167,7 +167,7 @@ export function computeDefenseRating(R) {
 
   const combinedRating = Math.round((defenseScore + wealthPull) * 10) / 10;
 
-  // Proposed raid ceiling & cadence (for Joseph's approval — does NOT change live realm.js raids())
+  // Live Astra raid ceiling & cadence (provisional tuning pending Joseph play)
   const tierBand =
     combinedRating < 35 ? "Early / Light" :
     combinedRating < 110 ? "Settlement" :
@@ -178,8 +178,8 @@ export function computeDefenseRating(R) {
   const proposedNoWealth = limits(defenseScore, 0, R?.t, R?.raid?.recoveryUntil);
   const trial = !!R?.raidTrial;
 
-  /* Fort168 D4 — Side-by-side calibration against Astra's fort167 raid-trial numbers.
-     PROPOSAL ONLY for Joseph's approval; zero live raid constants changed. */
+  /* Fort168 D4 — Dev-only calibration against Neon's alternative numbers.
+     Astra's model above is the live ordinary-game model. */
   const neonModel = (def, wth) => {
     const val = Math.min(1000, Math.max(0, def + wth));
     const ceiling = Math.max(2, Math.round(1 + val * 0.092));
@@ -192,7 +192,7 @@ export function computeDefenseRating(R) {
   const wealthCeilingDelta = proposed.ceiling - proposedNoWealth.ceiling;
   const wealthCadenceDelta = Math.round((proposed.cadenceMin - proposedNoWealth.cadenceMin) * 10) / 10;
   const calibration = {
-    proposalLabel: "PROPOSAL — CALIBRATION VS ASTRA FORT167 RAID TRIAL (NO LIVE CONSTANTS CHANGED)",
+    proposalLabel: "ASTRA RAID NUMBERS LIVE · PROVISIONAL TUNING PENDING JOSEPH PLAY",
     firstRaidRating: FIRST_RATING,
     musterSec: MUSTER,
     recoveryMin: Math.round(RECOVERY / 60),
@@ -213,18 +213,14 @@ export function computeDefenseRating(R) {
       { label: "This town", rating: combinedRating, target: tierBand, astra: proposed, neon: neonProposal },
     ],
   };
-  // Current live realm.js raid formula (read-only snapshot for side-by-side comparison)
-  const buildingCount = active.length;
   const nextRaidNum = ((R && R.raid && R.raid.n) || 0) + 1;
   const liveStrong = R && typeof R.strong === "function" ? R.strong() : Math.min(0.35, wallTiles * SCARE);
-  const liveSize = Math.max(2, Math.round(Math.min(26, 2 + nextRaidNum + Math.floor(buildingCount / 60)) * (1 - liveStrong)));
-  const liveCadenceRange = "11.0 – 16.0 min";
   const nextRaidInSec = R && R.raid && Number.isFinite(R.raid.at) && Number.isFinite(R.t)
     ? Math.max(0, Math.round(R.raid.at - R.t))
     : null;
 
   return {
-    proposalNotice: trial ? "RAID TRIAL · TAB COPY · PROPOSED BALANCE" : "PROPOSAL FOR JOSEPH'S APPROVAL — LIVE RAID CONSTANTS UNCHANGED",
+    proposalNotice: trial ? "RAID TAB COPY · ASTRA NUMBERS LIVE · PROVISIONAL TUNING" : "ASTRA RAID NUMBERS LIVE · PROVISIONAL TUNING PENDING JOSEPH PLAY",
     defenseScore,
     wealthPull,
     combinedRating,
@@ -247,9 +243,11 @@ export function computeDefenseRating(R) {
     proposed, neonProposal, calibration, trial,
     live: {
       nextRaidNum,
-      size: liveSize,
+      size: proposed.ceiling,
+      minRaiders: proposed.minRaiders,
+      ceiling: proposed.ceiling,
       wallDeterrencePct: Math.round(liveStrong * 100),
-      cadenceRange: liveCadenceRange,
+      cadenceRange: `~${proposed.cadenceMin} min`,
       nextRaidInSec,
       peace: Boolean(R && R.peace),
     },
@@ -302,7 +300,7 @@ export function renderDefenseRatingSheet(el, data, { onRefresh, onClose } = {}) 
   const deltaCadStr = cal ? `${cal.deltaCadenceMin > 0 ? "+" : ""}${cal.deltaCadenceMin}m` : "";
   const raidBox = el("div", { class: "dr-compare" },
     el("div", { class: "dr-col" },
-      el("small", {}, data.trial ? "ASTRA TRIAL (RUNNING)" : "ASTRA FORT167 TRIAL"),
+      el("small", {}, "ASTRA LIVE (ORDINARY GAME)"),
       el("b", {}, `${data.proposed.minRaiders}–${data.proposed.ceiling} raiders`),
       el("span", {}, `Cadence ~${data.proposed.cadenceMin} min · 6% full`),
       el("span", {}, data.proposed.chiefLikely ? "Chief raids unlocked" : `First raid at ${cal ? cal.firstRaidRating : 45} def`),
@@ -316,17 +314,17 @@ export function renderDefenseRatingSheet(el, data, { onRefresh, onClose } = {}) 
       el("span", {}, `Retrain ~${cal.retrainUnitsPerWave}/wave (${cal.garrisonSustainable ? "sustainable" : "tight"})`)
     ) : null,
     el("div", { class: "dr-col dr-col-live" },
-      el("small", {}, "LIVE REALM.JS (STANDARD)"),
-      el("b", {}, `${data.live.size} raiders (raid #${data.live.nextRaidNum})`),
-      el("span", {}, `Cadence ${data.live.cadenceRange}`),
-      el("span", {}, `Wall deterrence -${data.live.wallDeterrencePct}%${data.live.peace ? " · Peace on" : ""}`)
+      el("small", {}, "NEXT RAID"),
+      el("b", {}, `Raid #${data.live.nextRaidNum}`),
+      el("span", {}, `Ceiling ${data.live.ceiling} · cadence ${data.live.cadenceRange}`),
+      el("span", {}, data.live.peace ? "Peace on" : "Defense rating hidden in ordinary play")
     )
   );
 
   const benchRows = cal ? el("div", { class: "dr-bench", role: "table", "aria-label": "Defense rating calibration benchmarks" },
     el("div", { class: "dr-brow dr-bhead", role: "row" },
       el("span", { role: "columnheader" }, "Anchor"),
-      el("span", { role: "columnheader" }, "Astra trial"),
+      el("span", { role: "columnheader" }, "Astra live"),
       el("span", { role: "columnheader" }, "Neon prop."),
       el("span", { role: "columnheader" }, "Target")
     ),
@@ -349,12 +347,12 @@ export function renderDefenseRatingSheet(el, data, { onRefresh, onClose } = {}) 
     ...compRows,
     el("h3", {}, "Secondary pull"),
     wealthBox,
-    el("h3", {}, "Side-by-side calibration (Proposal)"),
+    el("h3", {}, "Live Astra numbers vs Neon calibration"),
     raidBox,
     ...(benchRows ? [benchRows] : []),
-    ...(data.trial ? [el("p",{class:"hint"},data.proposed.recoverySec ?
+    el("p",{class:"hint"},data.proposed.recoverySec ?
       "Rebuilding after a wipe · "+Math.ceil(data.proposed.recoverySec/60)+" min protected." :
-      "The first raid follows the clock or a defense of 45. Rare attacks reach the ceiling. Trial changes stay in this tab.")] : []),
+      "The first raid follows the clock or a defense of 45. Rare attacks reach the ceiling."),
     acts,
   ];
 }
