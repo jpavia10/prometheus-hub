@@ -1060,3 +1060,52 @@ owner-accepted.
 - Before/after screenshots uploaded with the PR to trace project
   history later.
   [outstanding/assigned]
+
+**Merge authority — Neon PRs only (Joseph-agreed)**
+- Neon opens incremental, compartmentalized PRs only. Sebastian
+  checks and merges each one. Neon does not merge his own work.
+- Reason: Neon is strong, but invented defaults need auditing and
+  sandbox claims need rerunning; self-merged assumptions would
+  contaminate Claude's fresh clean slate.
+  [outstanding/assigned]
+
+**Provisional constants — flagged config only (Joseph-agreed)**
+- Neon may implement provisional constants only in one clearly
+  flagged config surface, marked PROVISIONAL / PROPOSAL — NOT
+  JOSEPH-APPROVED.
+- Every invented number is listed in the PR that introduces or
+  changes it and surfaced in inspector output. No number becomes
+  approved silently by shipping, testing, or repetition.
+- Joseph approves or changes provisional constants after seeing
+  the playable slice.
+  [outstanding/assigned]
+
+**Legacy saves — redesign not held hostage (Joseph-locked)**
+- Joseph challenged blanket save preservation: "Why do you want
+  that? That seems like holding ourselves to an outdated formula.
+  If an old town is broken, it may be broken because we updated
+  it to the point where that doesn't make sense anymore."
+- Example: Claude's town is cool looking, but if building sizes
+  change, things may overlap — that is the old town belonging to
+  the old scale, not a defect the redesign must contort to avoid.
+- Joseph locked the revised rule ("Yeah, that makes sense"):
+  - Archive old towns as read-only legacy snapshots
+    (viewable/exportable, never silently deleted).
+  - Version the new save schema explicitly.
+  - Migrate only where migration remains genuinely sensible.
+  - Explicit incompatibility messaging when a save cannot come
+    forward.
+  - Never silent corruption, silent reset, or resurrection of a
+    set-aside town.
+  - The redesign is not held hostage by old towns or building
+    overlap from scale changes.
+  [outstanding/assigned]
+
+**Performance rule — every Neon PR (Joseph-accepted)**
+- Every Neon PR carries phone-viewport before/after screenshots
+  plus worst-frame measurements (worst-5% / slowest frames, not
+  headline fps), including close-zoom and Home views.
+- Sebastian does not merge a close-zoom/Home performance
+  regression unless Joseph explicitly accepts the tradeoff for
+  the visual gain.
+  [outstanding/assigned]
