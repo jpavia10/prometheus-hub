@@ -31,10 +31,18 @@
     if (S.t - coverAt > 0.5 || S.t < coverAt) { coverAt = S.t; covers = [...document.querySelectorAll(".hero h1, .hero .kicker, [data-place-now] > *")].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height); }
     return covers.some((r) => x < r.right + 4 && x + w > r.left - 4 && y < r.bottom + 4 && y + ht > r.top - 4);
   }
-  function pill(g, S, x, y, txt, col) { g.save(); g.globalAlpha = S.fade; g.font = `600 13px ${SANS}`; const w = Math.min(S.w - 12, g.measureText(txt).width + 18), X = clamp(x - w / 2, 6, S.w - w - 6); if (!covered(S, X, y, w, 26)) { g.fillStyle = "rgba(6,12,20,.86)"; g.beginPath(); g.roundRect(X, y, w, 26, 13); g.fill(); g.fillStyle = col || "#cdf3ff"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(txt, X + 9, y + 13.5, w - 18); } g.restore(); }
+  function pill(g, S, x, y, txt, col) { g.save(); g.globalAlpha = S.fade; g.font = `600 13px ${SANS}`; const w = Math.min(S.w - 12, g.measureText(txt).width + 20), X = clamp(x - w / 2, 6, S.w - w - 6); if (!covered(S, X, y, w, 26)) { g.fillStyle = "rgba(6,14,24,.88)"; g.strokeStyle = col === "#ffd9a0" ? "rgba(244,212,148,.48)" : "rgba(159,230,255,.42)"; g.lineWidth = 1; g.beginPath(); g.roundRect(X + 0.5, y + 0.5, w - 1, 25, 13); g.fill(); g.stroke(); g.fillStyle = col || "#cdf3ff"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(txt, X + 10, y + 13.5, w - 20); } g.restore(); }
 
   function read() { const D = F.data(), T = F.table(), i = F.focus(), it = T[i] || null; return { D, T, i, it, since: F.since() }; }
   let PL = null, flash = -9;
+  /* projector beam dust motes: delicate workshop light particles drifting inside the cone; skipped under reduced motion */
+  const BEAM_MOTES = Array.from({ length: 18 }, (_, i) => ({
+    a: 0.14 + ((i * 29) % 78) / 100,
+    b: 0.12 + ((i * 43) % 76) / 100,
+    sp: 0.03 + (i % 4) * 0.012,
+    ph: i * 1.19,
+    r: 1.0 + (i % 3) * 0.4,
+  }));
   const scene = {
     label: "The workshop at night. The blueprint on the drafting table is the invention on the table, its concept sketch drawn by the projector's light; the bell jars burn for builds on the bench; the gears turn while anything is being built; the stars in the window are the ideas still on the wall. Tap the blueprint's edges to turn the sheet, its middle to read it, the arm for the bench, the window for the wall.",
     hover(x, y, S) { S.canvas.style.cursor = hit(x, y, S) ? "pointer" : "default"; },
@@ -50,13 +58,26 @@
       const wc = scr(S, WINDOW.c), n = X.D.board.length;
       for (let j = 0; j < n; j++) { const a = (j * 2.399963) % (Math.PI * 2), r = Math.sqrt((j + 0.5) / Math.max(1, n)) * 0.85, px = wc[0] + Math.cos(a) * r * S.per(WINDOW.rx), py = wc[1] - Math.abs(Math.sin(a)) * r * S.per(0.18) + S.per(0.04), tw = S.still ? 1 : 0.55 + 0.45 * Math.sin(t * (0.8 + (j % 5) * 0.3) + j);
         g.save(); g.globalCompositeOperation = "lighter"; const rr = Math.max(4, 9 * k); const gr = g.createRadialGradient(px, py, 0, px, py, rr); gr.addColorStop(0, `rgba(210,235,255,${0.85 * tw * S.fade})`); gr.addColorStop(1, "rgba(190,220,255,0)"); g.fillStyle = gr; g.fillRect(px - rr, py - rr, rr * 2, rr * 2); g.restore(); }
-      /* the projector's beam onto the sheet */
-      { const L = scr(S, LENS); g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createLinearGradient(L[0], L[1], (q[1][0] + q[2][0]) / 2, (q[1][1] + q[2][1]) / 2); gr.addColorStop(0, `rgba(170,235,255,${0.22 * S.fade})`); gr.addColorStop(1, "rgba(150,220,255,0)"); g.fillStyle = gr; g.beginPath(); g.moveTo(L[0], L[1]); g.lineTo(q[1][0], q[1][1]); g.lineTo(q[2][0], q[2][1]); g.lineTo(q[3][0], q[3][1]); g.closePath(); g.fill(); g.restore(); }
+      /* the projector's beam onto the sheet, with subtle drifting dust motes */
+      { const L = scr(S, LENS); g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createLinearGradient(L[0], L[1], (q[1][0] + q[2][0]) / 2, (q[1][1] + q[2][1]) / 2); gr.addColorStop(0, `rgba(170,235,255,${0.24 * S.fade})`); gr.addColorStop(1, "rgba(150,220,255,0)"); g.fillStyle = gr; g.beginPath(); g.moveTo(L[0], L[1]); g.lineTo(q[1][0], q[1][1]); g.lineTo(q[2][0], q[2][1]); g.lineTo(q[3][0], q[3][1]); g.closePath(); g.fill();
+        if (!S.still) {
+          for (const m of BEAM_MOTES) {
+            const p = (m.a + t * m.sp) % 1;
+            const edgeX = q[1][0] + (q[3][0] - q[1][0]) * m.b;
+            const edgeY = q[1][1] + (q[3][1] - q[1][1]) * m.b;
+            const mx = L[0] + (edgeX - L[0]) * p + Math.sin(t * 0.9 + m.ph) * 4;
+            const my = L[1] + (edgeY - L[1]) * p + Math.cos(t * 0.7 + m.ph) * 3;
+            const al = (0.18 + 0.24 * Math.sin(t * 1.9 + m.ph)) * (1 - p * 0.65) * S.fade;
+            g.fillStyle = `rgba(205,243,255,${Math.max(0, al)})`;
+            g.beginPath(); g.arc(mx, my, m.r, 0, Math.PI * 2); g.fill();
+          }
+        }
+        g.restore(); }
       /* the sketch of the invention on the table, drawn line by line */
       const dw = X.it && window.FOUNDRY_DWG ? FOUNDRY_DWG.forTitle(X.it.t) : null;
       if (dw) {
         if (!dw.L) { dw.L = dw.P.map((p) => len(p.pts)); dw.total = dw.L.reduce((a, b) => a + b, 0) || 1; }
-        g.save(); g.globalAlpha = 0.62 * S.fade; g.fillStyle = "#06121c"; g.beginPath(); q.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.fill(); g.restore();
+        g.save(); g.globalAlpha = 0.62 * S.fade; g.fillStyle = "#06121c"; g.beginPath(); q.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.fill(); g.globalAlpha = 0.34 * S.fade; g.strokeStyle = "#9fe6ff"; g.lineWidth = 1; g.stroke(); g.restore();
         const age = S.still ? 99 : (Date.now() - (X.since || 0)) / 1000, e = 1 - Math.pow(1 - Math.min(1, age / 2.6), 2.2), drawn = dw.total * e;
         g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round"; g.lineJoin = "round"; g.shadowColor = "#7fe4ff"; g.shadowBlur = 6;
         let acc = 0, tip = null;
@@ -73,7 +94,7 @@
         const top = [(q[0][0] + q[1][0]) / 2, Math.min(q[0][1], q[1][1])];
         pill(g, S, top[0], top[1] - 36, `${String(X.i + 1).padStart(2, "0")} of ${X.T.length} · ${X.it.t}`, X.it.project ? "#ffd9a0" : "#cdf3ff");
         /* the turn marks at the sheet's edges */
-        if (X.T.length > 1) for (const [p0, p1, ch] of [[q[0], q[3], "‹"], [q[1], q[2], "›"]]) { const m = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2]; g.save(); g.globalAlpha = 0.75 * S.fade; g.fillStyle = "rgba(6,12,20,.7)"; g.beginPath(); g.arc(m[0], m[1], 16, 0, Math.PI * 2); g.fill(); g.fillStyle = "#cdf3ff"; g.font = `600 20px ${SANS}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(ch, m[0], m[1] + 1); g.restore(); }
+        if (X.T.length > 1) for (const [p0, p1, ch] of [[q[0], q[3], "‹"], [q[1], q[2], "›"]]) { const m = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2]; g.save(); g.globalAlpha = 0.85 * S.fade; g.fillStyle = "rgba(6,14,24,.82)"; g.strokeStyle = "rgba(159,230,255,.45)"; g.lineWidth = 1; g.beginPath(); g.arc(m[0], m[1], 16, 0, Math.PI * 2); g.fill(); g.stroke(); g.fillStyle = "#cdf3ff"; g.font = `600 20px ${SANS}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(ch, m[0], m[1] + 1); g.restore(); }
       }
       /* a build on the table: its six stages as lamps along the sheet's foot, lit as far as it has come, and a flash of the projector
          when something on its sheet just changed (the build sheet under the gold button) */

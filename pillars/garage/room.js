@@ -47,6 +47,18 @@
       /* the ring: a light running round it, gold when a service is due */
       const c = S.at(RING.cx / W, RING.cy / HT), e = S.at((RING.cx + RING.rx) / W, (RING.cy + RING.ry) / HT), rx = e[0] - c[0], ry = e[1] - c[1];
       g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round";
+      /* ambient bay-ring floor sheen & drifting overhead shop-light motes (skipped under reduced motion) */
+      const breath = S.still ? 0.85 : 0.72 + 0.28 * Math.sin(t * 1.1);
+      g.strokeStyle = `rgba(${col.join(",")},${0.16 * breath * S.fade})`; g.lineWidth = 10; g.beginPath(); g.ellipse(c[0], c[1], rx, ry, 0, 0, Math.PI * 2); g.stroke();
+      if (!S.still) {
+        for (let m = 0; m < 16; m++) {
+          const u = ((m * 0.6180339887 + 0.08 + t * 0.004 * (m % 2 ? 1 : -1)) % 0.88 + 0.88) % 0.88 + 0.06;
+          const v = ((m * 0.3819660113 + 0.22 - t * 0.006) % 0.32 + 0.32) % 0.32 + 0.14;
+          const q = S.at(u, v), tw = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * (0.9 + (m % 4) * 0.25) + m * 1.9), 2);
+          g.fillStyle = m % 3 === 0 ? `rgba(244,212,148,${0.26 * tw * S.fade})` : `rgba(${col.join(",")},${0.28 * tw * S.fade})`;
+          g.beginPath(); g.arc(q[0], q[1], 1.0 + (m % 3) * 0.4, 0, Math.PI * 2); g.fill();
+        }
+      }
       const speed = tone === "over" ? 0.5 : 0.22, head = S.still ? 1.2 : (t * speed) % 1 * Math.PI * 2;
       for (let k = 0; k < 28; k++) { const a0 = head - k * 0.05, a = 1 - k / 28; g.strokeStyle = `rgba(${col.join(",")},${0.55 * a * S.fade})`; g.lineWidth = 3.5 * a + 0.5; g.beginPath(); g.ellipse(c[0], c[1], rx, ry, 0, a0 - 0.05, a0); g.stroke(); }
       if (tone === "over" && !S.still) { g.strokeStyle = `rgba(${col.join(",")},${0.18 * (0.5 + 0.5 * Math.sin(t * 3)) * S.fade})`; g.lineWidth = 6; g.beginPath(); g.ellipse(c[0], c[1], rx, ry, 0, 0, Math.PI * 2); g.stroke(); }

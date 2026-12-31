@@ -145,3 +145,106 @@ body[data-place] .a-tablet .a-cell input::-webkit-date-and-time-value { text-ali
 body[data-place] details.a-fold-in > summary { font-size: 17px; }
 body[data-place] .a-tablet .a-cell input:not([type=date]):not([type=text]) { border-bottom: 1.5px dashed rgba(122, 83, 32, .4) !important; }
 body[data-place] .a-tablet .a-cell:focus-within input { border-bottom-color: #7a5320 !important; }
+
+/* Sunlit colonnade atmosphere & desktop framing (Cycle 55, 29 Dec 2026): lift the hero card clear of the City dock so the
+   carved marble tablet greets you above the fold, dress the card in warm temple-shadow frosted glass with a dawn-gold
+   specular hairline, and add tactile hover craft across CTAs, tablet buttons, and shelf frames. */
+@media (min-width: 900px) {
+  body[data-place] {
+    --place-h: clamp(420px, 56svh, 580px);
+  }
+  body[data-place] .shell::before {
+    top: calc(var(--place-h) - 140px);
+  }
+}
+
+body[data-place] .hero h1 {
+  text-shadow: 0 2px 24px rgba(12, 9, 5, .88), 0 1px 4px rgba(12, 9, 5, .75);
+}
+
+body[data-place] .place-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 14% 0%, rgba(244, 212, 148, .16), transparent 58%),
+    radial-gradient(95% 85% at 88% 100%, rgba(255, 198, 118, .09), transparent 62%),
+    linear-gradient(180deg, rgba(20, 16, 11, .72), rgba(11, 10, 8, .82));
+  border-color: rgba(244, 212, 148, .24);
+  backdrop-filter: blur(14px) saturate(1.16);
+  -webkit-backdrop-filter: blur(14px) saturate(1.16);
+  box-shadow:
+    0 18px 46px rgba(6, 5, 3, .58),
+    inset 0 1px 0 rgba(255, 236, 196, .24),
+    inset 0 0 0 1px rgba(244, 212, 148, .06);
+}
+
+body[data-place] .place-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 18px auto;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 236, 196, .58) 30%, rgba(244, 212, 148, .50) 72%, transparent);
+}
+
+body[data-place] .place-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body[data-place] .place-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--p-gold, #f4d494);
+  box-shadow: 0 0 10px rgba(244, 212, 148, .90), 0 0 18px rgba(255, 198, 118, .45);
+}
+
+body[data-place] .place-card .place-go,
+body[data-place] .place-card .place-also,
+body[data-place] .place-item {
+  transition: transform .18s ease, box-shadow .22s ease, border-color .2s ease, background-color .2s ease;
+}
+
+body[data-place] .place-card .place-go:hover,
+.a-t-save:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(244, 212, 148, .30);
+}
+
+body[data-place] .place-card .place-also:hover {
+  transform: translateY(-1px);
+  border-color: rgba(244, 212, 148, .48);
+  background: rgba(244, 212, 148, .10);
+}
+
+body[data-place] .place-shelf h2 {
+  text-shadow: 0 1px 14px rgba(10, 8, 5, .72);
+}
+
+body[data-place] .place-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244, 212, 148, .40);
+  box-shadow: 0 12px 28px rgba(6, 5, 3, .48), 0 0 0 1px rgba(244, 212, 148, .14);
+}
+
+body[data-place] .place-item:hover b {
+  color: var(--p-gold, #f4d494);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-place] .place-card .place-go,
+  body[data-place] .place-card .place-also,
+  body[data-place] .place-item {
+    transition: none;
+  }
+  body[data-place] .place-card .place-go:hover,
+  .a-t-save:hover,
+  body[data-place] .place-card .place-also:hover,
+  body[data-place] .place-item:hover {
+    transform: none;
+  }
+}

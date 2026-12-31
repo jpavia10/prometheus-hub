@@ -33,6 +33,9 @@ export function inspectProduction({ customZeroWorkerCheck = null, customHaltChec
       makeBldg("sawmill", TOWN_X + 10, TOWN_Y),
       makeBldg("warehouse", TOWN_X - 6, TOWN_Y),
     ]);
+    /* zero workers means zero people: disperse the settler camp too,
+       otherwise the camp folk legitimately work these buildings */
+    sim.R.baseCampBeds = 0; sim.R.census();
     const before = snapshotRes(sim.R);
     stepSim(sim.R, 60);
     const after = snapshotRes(sim.R);
@@ -45,7 +48,7 @@ export function inspectProduction({ customZeroWorkerCheck = null, customHaltChec
           severity: "critical",
           commodity: k,
           measured: +delta.toFixed(4),
-          message: `${k} accrued +${delta.toFixed(3)} over 60s with zero homes/assigned workers (Core Law 1 violation).`,
+          message: `${k} accrued +${delta.toFixed(3)} over 60s with zero people/assigned workers (Core Law 1 violation).`,
         });
       }
     }

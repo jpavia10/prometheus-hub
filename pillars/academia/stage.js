@@ -38,6 +38,9 @@ vec4 scene(vec2 p,vec2 u){
   const railY = (x) => { x = Math.max(60, Math.min(1040, x)); let i = 0; while (i < RAIL.length - 2 && RAIL[i + 1][0] < x) i++; const a = RAIL[i], b = RAIL[i + 1], t = (x - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * t; };
   const L = 141, R = 957, C = 549, BR = 21;
   let laid = [], K = 0, ball = { x: 96, v: 0, a: 0, on: false }, hold = null, load = 0, lx = C, warm = 0, cross = 0, wait = 0, glow = [], inited = false;
+  /* sunlit terrace dust motes drifting across the Acropolis stone (skipped under reduced motion) */
+  const sunSprite = (() => { const c = document.createElement("canvas"); c.width = c.height = 40; const ctx = c.getContext("2d"), r = ctx.createRadialGradient(20, 20, 0, 20, 20, 20); r.addColorStop(0, "rgba(255,248,224,1)"); r.addColorStop(0.28, "rgba(255,232,178,.65)"); r.addColorStop(1, "rgba(244,212,148,0)"); ctx.fillStyle = r; ctx.fillRect(0, 0, 40, 40); return c; })();
+  const sunMotes = Array.from({ length: 14 }, (_, k) => ({ u: 0.1 + ((k * 0.381966) % 0.8), v: 0.16 + ((k * 0.618034) % 0.44), r: 0.004 + (k % 3) * 0.0014, sp: 0.18 + (k % 4) * 0.06, ph: k * 1.41 }));
   /* piece k of n, in the order they are laid: left, right, left, right, and the crown last */
   function seg(k, n) { const half = n / 2, i = Math.floor(k / 2), w = (C - L) / half; if (k === n - 1 && n % 2) return [C - w / 2, C + w / 2]; return k % 2 ? [R - (i + 1) * w, R - i * w] : [L + i * w, L + (i + 1) * w]; }
   function read(now) { const b = A.bridge(), n = Math.max(3, Math.min(24, b.n + 2)), have = Math.max(2, Math.min(n, b.have + 2));   /* the two end pieces always stand: they are where you build from */ if (n !== K || (now && !inited)) { K = n; laid = Array.from({ length: n }, (_, k) => (k < have ? 1 : 0)); glow = laid.map(() => 0); } inited = true; return have; }
@@ -63,7 +66,17 @@ vec4 scene(vec2 p,vec2 u){
       }
       warm = Math.max(0, warm - dt * 0.16); const on = ball.x > 150 && ball.x < 948 ? 1 : 0; load += (on * (hold === "ball" ? 11 : 7) - load) * Math.min(1, dt * 9); if (on) lx = ball.x; else lx += (Math.max(150, Math.min(948, ball.x)) - lx) * Math.min(1, dt * 5);
       const SG = new Float32Array(96); for (let k = 0; k < K; k++) { const s = seg(k, K), t = laid[k], e = t < 1 ? 1 - (1 - t) ** 3 : 1; SG.set([s[0] - (k < 2 ? 9 : 0) * (k % 2 ? 0 : 1), s[1] + (k === 1 ? 9 : 0), e, glow[k]], k * 4); }
-      const b = spot(ball.x); GL.draw(g, S, { SG: { n: 4, v: SG }, NS: K, BL: [b[0], b[1], BR, ball.a], LD: [lx, 0, load], GH: 0.27, WARM: warm }, hold || !done || Math.abs(ball.v) > 6);
+      const b = spot(ball.x), gh = S.still ? 0.27 : 0.27 + 0.045 * Math.sin(S.t * 0.9);
+      GL.draw(g, S, { SG: { n: 4, v: SG }, NS: K, BL: [b[0], b[1], BR, ball.a], LD: [lx, 0, load], GH: gh, WARM: warm }, hold || !done || Math.abs(ball.v) > 6);
+      if (!S.still && S.fade > 0.01) {
+        g.save(); g.globalCompositeOperation = "lighter";
+        for (const m of sunMotes) {
+          const du = m.u + Math.sin(S.t * m.sp + m.ph) * 0.016, dv = m.v - ((S.t * m.sp * 0.012 + m.ph * 0.025) % 0.12), p = S.at(du, dv), s = S.per(m.r);
+          const tw = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(S.t * (0.6 + m.sp) + m.ph), 2);
+          g.globalAlpha = tw * 0.28 * S.fade; g.drawImage(sunSprite, p[0] - s, p[1] - s, s * 2, s * 2);
+        }
+        g.restore();
+      }
     }
   });
   A.scene = { get state() { return { laid, ball, load }; } };

@@ -62,6 +62,11 @@
 
   /* notes rising off the keys while it plays */
   const motes = []; let lastStep = -1, lastBar = -1, strum = -9, lastGliss = -1;
+  /* subtle rose-lamp dust motes floating in the studio light & gentle moonlight shimmer on the bay (skipped under reduced motion) */
+  const LAMP_MOTES = Array.from({ length: 14 }, (_, i) => ({ u: 0.34 + ((i * 0.173) % 0.42), v: 0.24 + ((i * 0.197) % 0.26), r: 1.0 + (i % 3) * 0.55, vu: 0.003 + (i % 4) * 0.0014, vv: -0.0025 - (i % 3) * 0.001, ph: i * 1.31 }));
+  const lampMoteSpr = document.createElement("canvas"); lampMoteSpr.width = lampMoteSpr.height = 24;
+  { const mg = lampMoteSpr.getContext("2d"), gr = mg.createRadialGradient(12, 12, 0, 12, 12, 12); gr.addColorStop(0, "rgba(255,232,244,.92)"); gr.addColorStop(0.45, "rgba(255,180,220,.36)"); gr.addColorStop(1, "rgba(255,180,220,0)"); mg.fillStyle = gr; mg.fillRect(0, 0, 24, 24); }
+  const BAY_GLINTS = Array.from({ length: 9 }, (_, i) => ({ u: 0.07 + (i % 3) * 0.068 + ((i * 0.019) % 0.03), v: 0.465 + Math.floor(i / 3) * 0.034 + (i % 2) * 0.011, w: 0.022 + (i % 3) * 0.012, ph: i * 1.15 }));
   function strumNow(S) {
     const lv = P.live(), t = desk(), ch = lv ? null : t && P.chord(String(t.bars[0]).split(" ")[0]);
     const notes = lv ? [...lv.bass, ...lv.tones] : ch ? [ch.bass[0], ...ch.tones, ch.bass[1] + 12] : [];
@@ -93,6 +98,20 @@
       /* the lamp breathes; on the beat while it plays */
       const L0 = S.at(LAMP[0], LAMP[1]), lr = S.per(0.13889), pulse = S.still ? 0.5 : lv ? 0.55 + 0.45 * Math.exp(-((t * (lv.bpm / 60)) % 1) * 5) : 0.5 + 0.18 * Math.sin(t * 1.3);
       g.save(); g.globalCompositeOperation = "lighter"; const lg = g.createRadialGradient(L0[0], L0[1], 0, L0[0], L0[1], lr); lg.addColorStop(0, `rgba(255,170,215,${(S.still ? 0.34 : 0.22 * pulse) * S.fade})`); lg.addColorStop(1, "rgba(255,170,215,0)"); g.fillStyle = lg; g.fillRect(L0[0] - lr, L0[1] - lr, lr * 2, lr * 2); g.restore();
+      if (!S.still) {
+        g.save(); g.globalCompositeOperation = "lighter";
+        for (const b of BAY_GLINTS) {
+          const p = S.at(b.u + Math.sin(t * 0.45 + b.ph) * 0.004, b.v), bw = S.per(b.w), a = (0.08 + 0.14 * (0.5 + 0.5 * Math.sin(t * 1.1 + b.ph))) * S.fade;
+          const gr = g.createLinearGradient(p[0] - bw, p[1], p[0] + bw, p[1]); gr.addColorStop(0, "rgba(190,224,255,0)"); gr.addColorStop(0.5, `rgba(210,235,255,${a})`); gr.addColorStop(1, "rgba(190,224,255,0)");
+          g.fillStyle = gr; g.fillRect(p[0] - bw, p[1] - 1, bw * 2, 2);
+        }
+        for (const m of LAMP_MOTES) {
+          const mu = 0.34 + ((((m.u - 0.34) + t * m.vu) % 0.42) + 0.42) % 0.42, mv = 0.24 + ((((m.v - 0.24) + t * m.vv) % 0.26) + 0.26) % 0.26;
+          const p = S.at(mu, mv), sz = m.r * 5.2, tw = (0.18 + 0.28 * (0.5 + 0.5 * Math.sin(t * 0.85 + m.ph))) * S.fade;
+          g.globalAlpha = tw; g.drawImage(lampMoteSpr, p[0] - sz * 0.5, p[1] - sz * 0.5, sz, sz);
+        }
+        g.restore(); g.globalAlpha = 1;
+      }
       /* the lead sheet on the music desk */
       drawSheet(song, lv);
       { const q = scr(S, DESK); g.save(); g.beginPath(); q.forEach((v, k) => (k ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath(); g.clip(); g.globalAlpha = S.fade; PK.onQuad(g, sheet, q, 40, (k) => -0.28 + 0.24 * k); g.restore(); g.globalAlpha = 1; }

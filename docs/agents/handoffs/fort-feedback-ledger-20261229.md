@@ -1367,3 +1367,174 @@ owner-accepted.
   the 6-pop overlap repeats. Atmosphere must not erase building/
   supply colour, value separation, silhouettes, or readability.
   [outstanding/assigned]
+
+## Sebastian — Independent playtest findings · 8-hour fort180 playtest (2026-12-30 16:12 – 2026-12-31 00:20 PST)
+
+Independent Sebastian findings from an isolated fresh town
+(`fort180-playtest`); Joseph's save untouched. This section is
+separate from Joseph direct feedback above. Final state: pop
+34/34 beds, wood 10,733/7,200, stone 10,736/7,200, food
+1,037/1,600, iron 330, gold 3,300/3,300; 110+ wall tiles built;
+objective chain advanced to "Give the enclosing wall a working
+gate," which remained BLOCKED at session end. Every item below
+is outstanding/assigned; implementation alone is not owner
+acceptance, and none of these is owner-accepted.
+
+### Severe / objective-blocking
+
+- Fresh start renders white, then a black void for ~4 minutes
+  with floating people/wagons and no loading state after the HUD
+  appears. First impression of a new town is a broken void.
+  [outstanding/assigned — Neon boot/loading, Claude visual]
+- Enclosure objective is opaque and was stuck at 29/30 for
+  hours: 61–64 wall tiles existed while only 29 counted as
+  "enclosing"; closing visible gaps did not increment the count;
+  marked tiles stalled 5+ minutes with no builder status; the
+  objective never highlights the missing length or defines
+  "enclosing" vs total wall. A 46-tile ring around the core
+  finally completed it, proving the count is ring-perimeter
+  based. Required: highlight the missing enclosure segment,
+  explain enclosing vs total, show builder queue/hauling reason
+  for stalled tiles. [outstanding/assigned — Neon objective
+  legibility]
+- Gate objective blocked at session end: a gate placed east
+  built as a tower inside the ring and did not count; a gate on
+  the wall was red/invalid ("a wall already stands there");
+  removing one tile still left double-thick wall overlap; no
+  road-through-gate guidance or highlight. Required: gate must
+  be able to replace a wall tile, validate road-through-gate
+  before placement, and say plainly why a placement does not
+  count. [outstanding/assigned — Neon placement/objectives]
+- Wall square tool produced an offset/double enclosure and huge
+  house-sized corner platforms; double-thick overlap then
+  poisons gate placement and stairs. [outstanding/assigned —
+  Neon wall tool, Astra wall geometry]
+- Raiders repeatedly announced "minutes off," then moved away
+  with no raid outcome, report, or resolution the player can
+  read. Threat signalling without consequence reads as broken.
+  [outstanding/assigned — Neon raid legibility]
+- Spearmen scatter outside the wall, stand on townhouse/inn
+  roofs and chimneys for long periods, and their patrol line
+  crosses walls and roofs. "No way to get there — wall needs
+  stairs" persisted despite stairs built in the inner trench.
+  Army pathing/stairs failure is systemic, not cosmetic.
+  [outstanding/assigned — Neon army pathing, Claude polish]
+- Invisible toast overlays block Dismiss and other controls
+  ("covered") — UI that cannot be seen intercepts taps.
+  [outstanding/assigned — Neon UI]
+- Walk-as-Lord mode hung page reads/screenshots for minutes;
+  viewport collapsed to portrait, then recovered. First-person
+  entry must not freeze the session. [outstanding/assigned —
+  Duet interiors/controls, Neon performance]
+- After reload, terrain/buildings were a black void at 1–5pm
+  summer with floating NPCs, wagons, smoke, and torches;
+  picture quality had auto-dropped to 1/7. Setting Middle/Day
+  restored terrain. Reload must restore the world, not a void,
+  and quality auto-drop must not silently gut the scene.
+  [outstanding/assigned — Neon render/boot]
+- Save panel warned "No verified backup map (Connection is
+  closing because of: The database was closed to copy its
+  storage.)"; shared world showed 145 unsent pieces. Backup and
+  shared-world sync state must be trustworthy and legible.
+  [outstanding/assigned — Neon save/sync]
+
+### Economy / simulation legibility
+
+- Tribute caravans and shared-world stores inflated a supposedly
+  fresh economy; a new town must start from its own physical
+  arrival, not inherited/shared stock. [outstanding/assigned —
+  Neon opening/Core Law]
+- "Waits for stone/timber" displayed despite thousands in store;
+  hauling/queue opacity hides why construction stalls.
+  [outstanding/assigned — Neon hauling legibility]
+- Storage caps repeatedly halted/lost production: wood/stone
+  over 10k against 7,200 caps, ~15 gold/min lost at the treasury
+  cap. Cap waste must surface before it silently eats output
+  (see Joseph capacity-halt direction above).
+  [outstanding/assigned — Neon legibility, Astra storage]
+- Food rate display disagreed with observed drops; displayed
+  rates must match simulation truth. [outstanding/assigned —
+  Neon]
+- Default building placement put warehouse/bank outside the
+  wall with doors facing away from the market; nearly every
+  building defaults to the same NW–SE axis, doors SW, regardless
+  of market/street/wall. Placement defaults must respect the
+  town the player built. [outstanding/assigned — Neon
+  placement, Astra orientation/scale]
+- Minimap is grey/blank with diamond icons and no terrain; it
+  does not function as a map. [outstanding/assigned — Neon UI,
+  Claude visual]
+- Dawn 6–7am was near-black and unreadable; day/night grading
+  must keep the town legible at dawn. [outstanding/assigned —
+  Claude visual]
+- House fire flame sprite covered the whole house; bucket line
+  barely visible. Fire response must read at town scale.
+  [outstanding/assigned — Claude visual]
+
+### Extra-critical visual / scale audit (redo priority order)
+
+Judge against what the game could be; optimization is budget
+for improvement, not a reason to stop. Placeholder-grade work
+gets redone, not defended.
+
+1. Wall system — worst offender: walkway width equals a
+   townhouse footprint (~2 tiles, ~3–4 NPC heights wide),
+   corner platforms are house-sized slabs, parapet is an ankle
+   lip, arrow slits are tiny marks near the base, flagstones
+   are NPC-torso scale, gate tower ~10 NPC heights with huge
+   crenellations. Thickness, platforms, parapet, gate
+   replacement, and stairs all need the redo.
+   [outstanding/assigned — Astra geometry, Neon systems]
+2. Inn vs WoW-inn standard — only ~1.3× house height and ~2×
+   footprint, door faces SW away from market, no readable
+   sign/porch/stable, windows tiny, plot a large empty dirt
+   rectangle; townhouse ≈ inn height undermines hierarchy.
+   Needs 3–4× cottage footprint, clear 2–3 storey massing,
+   door/sign/porch facing street/market, NPC door clearance,
+   silhouette distinct from townhouse/warehouse.
+   [outstanding/assigned — Astra scale/exemplar]
+3. Quarry — renders as a low perimeter wall enclosing empty
+   dirt; reads as a fort foundation, not a quarry.
+   [outstanding/assigned — Astra]
+4. Market — oversized empty dirt plot, 3 tiny stalls at random
+   orientation. [outstanding/assigned — Astra/Claude]
+5. Lumber camp — benches/frames oversized, roof a huge thatch
+   slab on poles. [outstanding/assigned — Astra/Claude]
+6. Warehouse — ghost/model roof is a huge triangular fin;
+   footprint preview larger than the stated 3×2.
+   [outstanding/assigned — Astra/Neon ghost accuracy]
+7. Houses/townhouse hierarchy — roof-dominated cottages (roof
+   ~60% of height, door slit ~1 NPC); hierarchy between house,
+   townhouse, and inn does not read. [outstanding/assigned —
+   Astra scale]
+8. NPC animation/pathing/markers — NPCs slide/teleport between
+   views, face camera regardless of travel, spearmen markers
+   larger than bodies, smoke puffs pop, wagons slide, patrol
+   dotted line cuts through roofs/walls, soldiers stand on
+   roofs/chimneys/platforms. [outstanding/assigned — Neon
+   pathing, Claude animation]
+9. Terrain/grass/dirt/fog/minimap — grass is repeating
+   scribble/noise, dirt flat grey-brown with hard rectangular
+   plot edges, roads are wall-width flat ribbons, wall
+   flagstone texture repeats at wrong scale, thatch texture
+   reused across house/inn/lumber/warehouse, fog is a flat
+   translucent overlay that kills depth, shadows are long black
+   slabs, buildings sit on plinths like stickers, granary on
+   stilts with stairs to an elevated door, well roof/bucket
+   oversized vs NPC, field rows are dense striped texture with
+   oversized crop blades, barracks courtyard NPCs look like
+   mannequins under a thatch slab that dwarfs the walls.
+   [outstanding/assigned — Claude visual, Astra geometry]
+10. Gate/stairs models and placement ghosts — red/blue/green
+    translucent blocks clash and misrepresent footprint.
+    [outstanding/assigned — Neon ghosts, Claude visual]
+
+Status for this whole section: outstanding/assigned as marked.
+Implementation is not verification, and verification is not
+owner acceptance; Joseph device/play acceptance is still owed
+for every item.
+
+### Joseph direct approval · NPC Batch 001 style proof (2026-12-31)
+- Joseph approved the Alden style proof image (`workspace/user/files/1000038477_11_7vq1.jpg`) and directed Batch 001 to start (40 identities x 5 ages = 200 portraits).
+- Style cautions recorded: clothing/background variety across identities; species proportions/silhouettes must differ structurally, not ears/beards only.
+- Status: owner-approved style direction; Batch 001 portraits themselves remain outstanding until delivered and QA'd.
