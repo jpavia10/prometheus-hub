@@ -342,7 +342,7 @@
     const rose=sprite([[0,'#fff4fd'],[.08,'#ff9acaac'],[.3,'#ff0b6c49'],[1,'#fd008000']]);
     const sky=sprite([[0,'#edffff'],[.29,'#9df5ffe7'],[1,'#148eff00']]);
     const core=sprite([[0,'#ffffff'],[.31,'#fffcd9'],[.62,'#ffc473f5'],[.75,'#ff691579'],[1,'#ff551500']]);
-    const {origin,titan,world}=images;
+    const {origin,titan,harbor}=images;
     const plates=[grain,sky,grain,grain,sky];
     const pulse=(stamp,x,y,size,a,sy=size)=>glow(ctx,stamp,x,y,size,sy,a);
     const litPath=(color,width,alpha)=>{
@@ -461,7 +461,7 @@
           // interior is the same eye through which the traveller will pass.
           ctx.save();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=k;
           ctx.rotate(t*1.04);ctx.beginPath();ctx.arc(0,0,r*.83,0,tau);ctx.clip();
-          ctx.drawImage(world,660,231,426,426,-r,-r,2*r,2*r);
+          ctx.drawImage(origin,1350,80,398,398,-r,-r,2*r,2*r);
           ctx.rotate(-t*2.83);ctx.globalAlpha=.52*k;ctx.drawImage(origin,0,168,385,385,-r,-r,2*r,2*r);
           ctx.restore();
           ctx.beginPath();ctx.arc(0,0,r*.84,0,tau);litPath('#ffcb62',.027*r,k*.85);
@@ -510,46 +510,9 @@
       ctx.restore();
     }
 
-    // Volumetric debris drifts across the sculpted stone at a slower rate
-    // than the shock front. Each chip has a gold bevel and a cold reverse.
-    function marble(t,w,h,m) {
-      const clock=t-3.3;
-      ctx.save();ctx.translate(w/2,h/2);
-      for(let i=0;i<96;i++){
-        const [a,b,c,f,e,g]=dust[i],z=(clock*(.09+.17*f)+e)%1;
-        const angle=a*tau+.12*clock*(c-.5),k=1/(1.12-z);
-        const r=(.23+.68*b)*m*k;
-        const x=cos(angle)*r,y=sin(angle)*r-.03*m;
-        if(Math.abs(x)>.65*w||Math.abs(y)>.65*h)continue;
-        const sz=(.004+.013*g*g)*m*k;
-        ctx.save();ctx.translate(x,y);ctx.rotate(2*a+clock*(c-.5)*3.8);
-        ctx.scale(sz,sz*(.32+.8*Math.abs(cos(f+clock*3.1))));
-        ctx.globalAlpha=ease(0,.27,z)*(1-ease(.84,1,z))*(1-ease(5.72,6.39,t));
-        ctx.beginPath();ctx.moveTo(-1,-.45);ctx.lineTo(.22,-1.1);ctx.lineTo(.93,.07);
-        ctx.lineTo(.76,.75);ctx.lineTo(-.67,.27);ctx.closePath();
-        ctx.fillStyle=i%2?'#2b1728':'#1c1533';ctx.fill();
-        ctx.strokeStyle=x<0?'#5ec3ef':'#e88543';ctx.lineWidth=.046;ctx.stroke();
-        ctx.beginPath();ctx.moveTo(-1,-.45);ctx.lineTo(.22,-1.1);ctx.lineTo(.17,-.47);
-        ctx.lineTo(-.67,.27);ctx.closePath();ctx.fillStyle=x<0?'#937fac':'#ad6038';ctx.fill();
-        ctx.restore();
-      }
-      ctx.restore();
-    }
-    // District emblems in canonical atlas order, from city-atlas/atlas.json.
-    const badges=images.arcade ? [
-      [new Path2D('M2 21h20M4 18h16M5 17v-5h14v5M3 11h18M5 10a7 7 0 0 1 14 0M12 3V1M12 4c-2 2-2 4-2 6M9 13v4M15 13v4'),'#b7efff'], // sanctum
-      [new Path2D('M2 9h20L12 3 2 9ZM3 18h18M1 21h22M5 10v7m5-7v7m4-7v7m5-7v7'),'#ffe8a0'], // acropolis
-      [new Path2D('M12 2v18M7 21h10M3 7q3 0 9-2 6 2 9 2M5 7l-4 8h8L5 7ZM1 15q4 6 8 0M19 7l-4 8h8l-4-8Zm-4 8q4 6 8 0'),'#fff3cd'], // civic-forum
-      [new Path2D('M2 11 12 3l10 8M5 9v12h14V9M17 6V3h2v5M12 18c-5-1 0-5 0-8 1 3 6 7 0 8Z'),'#ffb68b'], // hearth-district
-      [new Path2D('M5 4h14l3 6H2ZM2 10a3 3 0 0 0 5 2 4 4 0 0 0 5 0 4 4 0 0 0 5 0 3 3 0 0 0 5-2M4 14v6h16v-6M8 20v-4h4v4M9 4l-2 6m8-6 2 6'),'#72ffe3'], // agora
-      [new Path2D('M2 21h20M4 21V4l4-2 4 2 4-2 4 2v17M4 8h16M9 21v-7a3 3 0 0 1 6 0v7M8 5h.1m8 0h.1'),'#ffbfff'], // old-town
-      [new Path2D('M6 2C2 3 3 7 5 10S3 18 12 19Q21 18 19 10C20 7 22 3 18 2M5 7h14M9 7v9m3-9v12m3-12v9M7 22h10'),'#ff667c'], // theatre
-      [new Path2D('M1 7h9V5h12v5h-4c-4 2-4 5 0 7l2 2v1H6v-1l3-2q3-3 0-5C6 12 2 10 1 7ZM10 10h8'),'#ffa958'], // foundry-quarter
-      [new Path2D('M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM12 8v14M7 10h10M2 14c1 4 5 6 10 8 5-2 9-4 10-8M2 18v-4l4 1m12 0 4-1v4'),'#80cbff'], // harbor
-    ] : [];
     // The aperture in the stone is a registered, feathered second exposure.
     // 903,402 is the pupil centre in the 1774x887 source, not the eye centre.
-    let eye,cut,night;
+    let eye;
     function socket() {
       if(eye)return eye;
       eye=make(1410,705);
@@ -594,21 +557,20 @@
           ctx.save();ctx.translate(0,4);ctx.scale(1,.35);
           ctx.beginPath();ctx.arc(0,0,48,0,tau);ctx.clip();
           ctx.globalAlpha=.23*ease(.55,1,open);
-          ctx.drawImage(world,-87+(t-5)*21,-40,170,90);ctx.restore();
+          ctx.drawImage(harbor,-135+(t-5)*21,-40,170,90);ctx.restore();
           pulse(sky,-23+4*sin(t*4.5),-1,2,.86,4);
         }
         ctx.restore();
       }
-      marble(t,w,h,m);
       if(t<=5.34)return;
-      // The pupil fills with an actual view down the aqueduct, then the
+      // The pupil fills with the harbor at sundown, then the
       // coronal fibres streak OUT of the socket across the lens.
       const inside=sweep(5.42,6.3,t), r=7.8*sc+Math.hypot(w,h)*.60*pow(inside,4);
       ctx.save();
       ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.clip();
       ctx.translate(x,y);ctx.scale(.42+.58*inside,.42+.58*inside);
       ctx.translate(-w/2,-h/2);
-      well(t,w,h,m);wash(ctx,0,0,w,h,'#100418',.89*(1-inside));
+      crossing(t,w,h,m);wash(ctx,0,0,w,h,'#100418',.89*(1-inside));
       ctx.restore();
       ctx.save();ctx.translate(x,y);ctx.globalCompositeOperation='lighter';
       for(let i=0;i<136;i++){
@@ -624,203 +586,94 @@
       pulse(gold,0,0,r*2.8,sin(PI*inside)*.69);
       ctx.restore();
     }
-    // A pre-cut front and shadowed reverse for a single open architectural bay.
-    // Preserve the hanging lamps and the negative spaces above the water.
-    function relief(){
-      if(cut)return;
-      cut=make(780,780);night=make(780,780);
-      const d=cut.getContext('2d'),e=night.getContext('2d');
-      d.save();d.scale(780/1254,780/1254);
-      d.beginPath();d.moveTo(3,0);d.lineTo(1251,0);d.lineTo(1230,1254);
-      d.lineTo(1115,1254);d.lineTo(1115,712);d.bezierCurveTo(1065,274,210,222,137,721);
-      d.lineTo(136,1254);d.lineTo(14,1254);d.closePath();
-      for(let i=0;i<10;i++){
-        const x=105+i*116.4;
-        d.moveTo(x-40,94);d.bezierCurveTo(x-40,24,x+40,24,x+40,94);d.closePath();
-      }
-      d.clip('evenodd');d.drawImage(images.arcade,0,0,1254,1254);d.restore();
-      e.drawImage(cut,0,0);e.globalCompositeOperation='source-atop';
-      const shade=e.createLinearGradient(0,0,0,780);
-      shade.addColorStop(0,'#30123f4a');shade.addColorStop(.42,'#210b3fb8');shade.addColorStop(1,'#040424c9');
-      e.fillStyle=shade;e.fillRect(0,0,780,780);
-    }
-    // Every bay is hinged about its cornice. Cornice vertices are shared in
-    // world space. Per-bay rotation turns the piers through the ring plane.
-    // The two triangles have separate texture gradients on foreshortened faces.
-    function facet(im,a,b,c,flip,channel=false) {
-      const ux=b.x-a.x,uy=b.y-a.y,vx=c.x-a.x,vy=c.y-a.y;
-      if(Math.abs(ux*vy-uy*vx)<1)return;
-      ctx.save();ctx.transform(ux,uy,vx,vy,a.x,a.y);
-      ctx.beginPath();ctx.moveTo(-.002,-.002);ctx.lineTo(1.004,-.002);ctx.lineTo(-.002,1.004);ctx.closePath();ctx.clip();
-      if(flip){ctx.translate(1,1);ctx.scale(-1,-1);}
-      if(channel)ctx.drawImage(im,47,62,684,16,-.002,0,1.004,1);
-      else ctx.drawImage(im,-.002,0,1.004,1);
-      ctx.restore();
-    }
-    function arcades(t,w,h,m) {
-      relief();
-      const clock=t-6.3, flip=sweep(6.74,8.94,t), gather=sweep(8.39,9.7,t);
-      const approach=ease(6,7.33,t), turn=.15*clock+.36*flip;
-      const banks=[], portrait=w<h, radius=m*(portrait?.525:.425);
-      const lens=3.30, cx=w*.5+.14*m*sin(1.9*clock)*(1-gather);
-      const cy=h*.5+.10*m*cos(2.3*clock)*(1-gather);
-      for(let ring=0;ring<3;ring++){
-        const n=[18,14,10][ring],radius3=[1.49,1.05,.69][ring];
-        const spin=[.21,-.34,.36][ring]*clock-.48*ring;
-        const tilt=[.42+flip*2.65,.8-flip*2.57,-.3+flip*1.75][ring]*(1-.94*gather);
-        const bank=turn+ring*1.29+(portrait?.51:0);
-        const depth=[.66,-.21,-.71][ring]+.31*sin(clock*1.56+ring)*(1-gather);
-        const full=radius3*(1+.54*(1-approach)+.12*gather);
-        const width=2*full*sin(PI/n);
-        function project(u,r,d){
-          const X=r*cos(u),Y=r*sin(u)*cos(tilt)-d*sin(tilt);
-          const z=r*sin(u)*sin(tilt)+d*cos(tilt)+depth;
-          const k=radius*lens/max(.26,lens-z);
-          return {x:cx+k*(X*cos(bank)-Y*sin(bank)),y:cy+k*(Y*cos(bank)+X*sin(bank)),z,k};
-        }
-        for(let i=0;i<n;i++) {
-          const u=spin+tau*i/n,v=u+tau/n;
-          const hinge=PI*(.5-.5*cos(tau*flip+u*2))*(1-gather)*(.35+.65*approach);
-          const reach=width*(.69+.24*ring), base=full+reach*cos(hinge), bend=reach*sin(hinge);
-          const a=project(u,full,0),b=project(v,full,0),c=project(u,base,bend),d=project(v,base,bend);
-          const e=project(u,full,-width*.096),f=project(v,full,-width*.096);
-          const box=[a,b,c,d];
-          if(box.every(p=>p.x<-10)||box.every(p=>p.x>w+10)||box.every(p=>p.y<-10)||box.every(p=>p.y>h+10))continue;
-          banks.push({a,b,c,d,e,f,z:(a.z+b.z+c.z+d.z)*.25,
-            oblique:cos(tilt)*cos(hinge)+sin(tilt)*sin(hinge)*sin(u),id:ring===0&&i%2===0?i/2:-1});
-        }
-      }
-      banks.sort((a,b)=>a.z-b.z);
-      for(const {a,b,c,d,e,f,z,oblique,id} of banks){
-        const alpha=clamp(.92+.18*z)*ease(5.8,6.38,t);
-        if(alpha<.01)continue;
-        ctx.globalAlpha=alpha;
-        const im=oblique>.2?cut:night;
-        ctx.fillStyle=z>0?'#134555':'#311343';
-        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(f.x,f.y);ctx.lineTo(e.x,e.y);ctx.closePath();ctx.fill();
-        if(Math.hypot(a.x-e.x,a.y-e.y)>3){
-          facet(night,a,b,e,false,true);facet(night,f,e,b,true,true);
-        }
-        ctx.globalAlpha=clamp(alpha+.17);
-        facet(im,a,b,c,false);facet(im,d,c,b,true);
-        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-        litPath(z>0?'#c0ffff':'#ffa184',max(.75,.003*a.k),alpha*.86);
-        if(id>=0&&z>-.3){
-          const x=(a.x+b.x)*.412+(c.x+d.x)*.088,y=(a.y+b.y)*.412+(c.y+d.y)*.088;
-          const unit=min(m*.053,Math.hypot(a.x-b.x,a.y-b.y)*.10);
-          if(unit<3)continue;
-          const [symbol,color]=badges[id];
-          ctx.save();ctx.translate(x,y);ctx.scale(unit,unit);
-          ctx.fillStyle='#1f1122';ctx.beginPath();ctx.arc(0,0,1,0,tau);ctx.fill();
-          litPath(color,.095,.95);ctx.scale(1/16,1/16);ctx.translate(-12,-12);
-          ctx.strokeStyle=color;ctx.lineWidth=1.7;ctx.lineJoin='round';ctx.stroke(symbol);
-          ctx.restore();
-          ctx.globalCompositeOperation='lighter';
-          pulse(id%2?ice:gold,x,y,unit*4,.33+.3*sin(4*t+id));
-          ctx.globalCompositeOperation='source-over';
-        }
-      }
-      ctx.globalAlpha=1;
-    }
-    function well(t,w,h,m) {
-      const flight=sweep(5.93,9.66,t),fall=sin(PI*flight);
-      const far=max(w/1774,h/887*(w<h?.68:1));
-      plate(world,w,h,865,446,far*(1.46-.42*flight),
-         w/2-.17*m*fall,h/2+.13*m*fall,-.17+.29*flight);
-      // The plane of the city falls away. Arches continue moving in
-      // silhouette against the nebula, then rejoin the central sun.
-      const voiding=sweep(6.66,7.67,t)*(1-sweep(7.87,9.37,t));
-      ctx.save();ctx.globalAlpha=.88*voiding;
-
-      const z=max(w/1510,h/446);
-      ctx.drawImage(origin,0,0,1774,457,w/2-z*887,h/2-z*227,1774*z,457*z);
-      ctx.restore();
-      wash(ctx,0,0,w,h,'#14042c',.025+.13*fall);
+    // The flame on the sail meets its twin on the doors. Everything in this
+    // shot, including the reflected light, lives in harbor.jpg coordinates.
+    function crossing(t,w,h,m){
+      const glide=clamp((t-5.4)/4.3), approach=sweep(6.9,10.06,t);
+      const sailX=1423,sailY=297;
+      const cover=max(w/1774,h/887);
+      const scale=cover*(1.08+.40*(1-glide)**2+1.76*approach**2);
+      const x=clampX(w/2-(sailX-225*(1-approach)**2)*scale,w-1774*scale);
+      const y=clampX(h/2-(sailY+158*(1-approach))*scale,h-887*scale);
+      function clampX(value,lo){return max(lo,min(0,value));}
+      const sun=flare(t-6.48,.70),wake=sweep(5.68,6.69,t);
+      ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+      ctx.drawImage(harbor,0,0,1774,887);
+      // Cool foreground and sky give way to amber light low over the water.
+      const air=ctx.createLinearGradient(0,0,0,887);
+      air.addColorStop(0,'#0b143a66');air.addColorStop(.28,'#31113d17');
+      air.addColorStop(.73,'#08183455');air.addColorStop(1,'#08091dbd');
+      ctx.fillStyle=air;ctx.fillRect(0,0,1774,887);
+      wash(ctx,0,0,1774,887,'#080823',.32*(1-wake)+.21*approach);
       ctx.globalCompositeOperation='lighter';
-      pulse(rose,w*.5,h*.46,m*1.28,voiding*.54);
-      pulse(ice,w*.5,h*.49,m*1.09,voiding*.79,m*.47);
-      ctx.globalCompositeOperation='source-over';
-      arcades(t,w,h,m);
-      ctx.save();ctx.globalCompositeOperation='lighter';
-      const cx=w*.5,cy=h*.5;
-      pulse(gold,cx,cy,m*1.19,voiding*.87,m*.054);
-      pulse(grain,cx,cy,m*.051,voiding*.78);
-      for(let i=0;i<115;i++){
-        const [a,b,c,f,e]=dust[i],z=(b+t*(.19+f*.26)+.25*flight)%1;
-        const k=1/(1.04-z),r=m*k*(.10+.17*c),theta=a*tau-.43*t;
-        const x=cx+cos(theta)*r,y=cy+sin(theta)*r;
-        const d=m*.0016*k*(.35+e*1.5);
-        pulse(plates[i%5],x,y,d,sin(PI*z));
-        if(e>.72)pulse(a>.5?rose:ice,x,y,d*10,.74*sin(PI*z));
+      pulse(gold,1658,181,375,.53+.39*sun);
+      pulse(grain,1658,181,14,.7+.3*sun,8);
+      pulse(gold,1658,181,732,.66+.27*sun,24);
+      pulse(ice,1186,446,406,.23*(1-approach),85);
+      // Wave crests become wider and slower in perspective. Two broken
+      // reflections stay on water, clear of the hull and stone quay.
+      for(let i=0;i<300;i++){
+        const [a,b,c,d,e,f]=dust[i],v=b*b;
+        const u=i<190?1659:1104;
+        const yy=508+363*v+1.65*sin(t*1.9+c*31);
+        const xx=u+(a-.5)*(72+232*v)+sin(t*1.2+8*d)*8;
+        if((u<1400&&(yy>665||xx<984))||(u>1400&&xx>1760))continue;
+        const k=pow(max(0,sin(t*(2.6+d*1.3)+b*48+e*5)),4);
+        pulse(u>1400?grain:sky,xx,yy,(2+13*f)*(.4+v),k*(.20+.71*c),.38+1.5*v);
       }
-      pulse(ice,cx-.43*m*fall,cy-.34*m,m*.56,fall*.74);
-      pulse(rose,cx+.37*m*fall,cy+.32*m,m*.48,fall*.79);
-      const crush=flare(t-9.55,.21);
-      pulse(gold,cx,cy,m*.74,crush,m*.12);
-      pulse(core,cx,cy,m*.084,crush*.86);
+      for(const [lx,ly] of [[1726,175],[330,254],[283,409],[147,417],[1070,392],[1551,385]]){
+        pulse(gold,lx,ly,37,.50*flicker(t+lx));pulse(grain,lx,ly,3,.89);
+      }
+      // A wind-borne ember lifts from its reflection and skims the prow.
+      // Project the trail at its own depth, ahead of the painted vessel.
+      const spark=u=>{
+        const a=clamp((u-6.03)/3.34),b=ease(0,1,a);
+        const z=1+1.8*(1-b)**2;
+        return [sailX-310*(1-b)+81*sin(a*PI*2.24)*sin(a*PI),
+          sailY+318*(1-b)+64*sin(PI*3.5*a)*sin(a*PI),z];
+      };
+      const [fx,fy,fz]=spark(t),light=ease(5.97,6.53,t);
+      for(let i=0;i<170;i++){
+        const [a,b,c,d,e]=dust[i],age=a*a;
+        const [xx,yy,z]=spark(t-age*.82);
+        const spread=z*(1+age*33);
+        const px=xx+spread*(b-.5),py=yy+spread*(c-.62)-age*age*26;
+        pulse(d>.86?rose:grain,px,py,z*(.35+1.35*e),light*(1-age)*(.5+.5*d));
+      }
+      pulse(gold,fx,fy,108*fz,light*.74);
+      pulse(grain,fx,fy,6*fz,light);
+      pulse(gold,fx,fy,183*fz,light*.72,5*fz);
+      pulse(gold,fx,fy+10,42*fz,light*.41,80*fz);
+      for(let i=0;i<96;i++){
+        const [a,b,c,d,e]=dust[i+295],z=(b+.29*glide+e*.35*glide)%1;
+        const k=1/(1.08-z);
+        const px=(a-.5)*w*k*.84,py=(c-.5-glide*.10)*h*k*.7;
+        const r=m*(.001+.0028*d*d)*k/scale;
+        pulse(e>.7?ice:grain,(w/2+px-x)/scale,(h/2+py-y)/scale,r,
+          (.28+.48*d)*sin(PI*z)**2);
+      }
       ctx.restore();
     }
-    // 14 radial cleavages, three depths. Freeze a single exposure on impact
-    // and send its 42 independently pitching shards past the camera.
-    let glass;
-    function fracture(t,w,h,m) {
-      const r=Math.hypot(w,h)*.63;
-      const u=t-9.70;
-      if(!glass||glass.width!==w||glass.height!==h) {
-        const frame=make(w,h);well(9.70,w,h,m);
-        frame.getContext('2d').drawImage(canvas,0,0);
-        glass=frame;
-      }
-      gatePaint(t-offset);
-      ctx.save();ctx.translate(w/2,h/2);
-      const point=(i,j)=>{
-        if(!j)return [0,0];
-        const [a,b]=dust[(i%14)+j*14],ang=i*tau/14+.052*(a-.5)+.088*(j%2);
-        const rr=j===3?r:m*(j===1?.124+b*.089:.324+b*.135);
-        return [cos(ang)*rr,sin(ang)*rr];
-      };
-      for(let j=3;j>=1;j--)for(let i=0;i<14;i++){
-        const [a,b,c,d,e,f]=dust[i+14*j];
-        // An initial hold makes the cracks readable. The centre releases
-        // before the perimeter, leaving the gate visible between the shards.
-        const p=clamp((u-.12-((j-1)*.085+.16*c))/(1.38+.39*d));
-        if(p===1)continue;
-        const pts=[point(i,j-1),point(i,j),point(i+1,j),point(i+1,j-1)];
-        const xx=pts.map(q=>q[0]),yy=pts.map(q=>q[1]);
-        const l=min(...xx),top=min(...yy),rw=max(...xx)-l,rh=max(...yy)-top;
-        const x=l+rw*.5,y=top+rh*.5,z=p*p*(.7+b*.28);
-        const edge=ease(.01,.22,u)*(1-ease(.62,.96,p));
-        const flareAngle=flare(p-.21-.27*e,.083);
-        const k=1/(1-z),jump=p*.22+p*p*(.66+c),phi=p**1.24*(a-.47)*3.95;
-        ctx.save();
-        ctx.translate((x*(1+jump)+(e-.5)*m*.54*z)*k,(y*(1+jump)+(f-.5)*m*.58*z)*k);
-        ctx.rotate(phi);ctx.scale(k*cos(p*(1.2+5*f)),k*cos(p*e*3.5));ctx.translate(-x,-y);
-        ctx.beginPath();ctx.moveTo(...pts[0]);for(let v=1;v<4;v++)ctx.lineTo(...pts[v]);ctx.closePath();
-        litPath('#130726',m*(.002+.014*p),edge);
-        litPath(i%2?'#269bbb':'#e8732c',m*(.001+.007*p),edge);
-        ctx.save();ctx.clip();ctx.globalAlpha=1-ease(.64,.98,p);
-        ctx.drawImage(glass,l+w/2-1,top+h/2-1,rw+2,rh+2,l-1,top-1,rw+2,rh+2);
-        wash(ctx,l,top,rw,rh,i%3?'#140b32':'#06427c',.35*flare(p-.39,.16));
-        if(flareAngle>.02){
-          const g=ctx.createLinearGradient(l,top,l+rw,top+rh);
-          g.addColorStop(0,'#06032800');g.addColorStop(.38,'#56cbdd4d');
-          g.addColorStop(.49,'#fff8ecdc');g.addColorStop(.7,'#ff73844d');g.addColorStop(1,'#2c006200');
-          wash(ctx,l,top,rw,rh,g,flareAngle*.88);
-        }
-        ctx.restore();litPath(i%4?'#ffcb74':'#39ddff',m*(.0008+.001*k),ease(0,.12,u)*(1-p));ctx.restore();
-      }
-      ctx.restore();
-      burst((t-9.70)*.80,w/2,h/2,max(w,h)*.72,215);
+    function passage(t,w,h,m,target){
+      if(t<9.68)crossing(t,w,h,m);
+      else gatePaint(t-offset,target);
+      // Match the camera on the two flame emblems in a single sweep of
+      // sunlight. No tessellation, mirrored architecture or frozen frames.
+      const peak=flare(t-9.68,.21), tail=flare(t-9.68,.46);
+      if(tail<.001)return;
       ctx.save();ctx.globalCompositeOperation='lighter';
-      pulse(gold,w/2,h/2,m*1.1,flare(u-.11,.23),m*.074);
-      pulse(gold,w/2,h/2,m*.64,flare(u-.14,.28));ctx.restore();
+      const x=w*.5,y=h*.5;
+      pulse(gold,x,y,m*(.4+2.1*tail),tail);
+      pulse(core,x,y,Math.hypot(w,h)*.63*peak,peak*.72);
+      pulse(grain,x,y,w*1.26,tail*.88,h*.023);
+      pulse(rose,x,y,m*1.26,tail*.52,m*.22);
+      ctx.restore();
     }
 
     function paint(t,target) {
       // Static replay intentionally loads no cosmic assets. Bypass all cuts.
       if(!origin)return gatePaint(4.31,target);
       if(t>=11.96) {
-        if(glass){glass.width=1;glass=null;}
         return gatePaint(t-offset,target);
       }
       const w=canvas.width,h=canvas.height,m=min(w,h);
@@ -836,19 +689,18 @@
         witness(t,w,h,m);ctx.restore();
         burst(t-3.21,w/2,h*.428,max(w,h)*.88,500,1.9);
       }
-      if(t>=6.30&&t<9.70)well(t,w,h,m);
-      if(t>=9.70)fracture(t,w,h,m);
-      if(t<9.70){
+      if(t>=6.30)passage(t,w,h,m,target);
+      if(t<9.4){
         ctx.save();ctx.globalCompositeOperation='lighter';
         pulse(gold,w/2,h*.428,m*1.85,flare(t-3.35,.145),m*.082);
         pulse(rose,w/2,h*.428,m*1.26,.74*flare(t-3.38,.23));
         ctx.restore();
-        pulse(shade,w/2,h/2,w*.71,.55,h*.76);
+        pulse(shade,w/2,h/2,w*.71,.55*(1-ease(9.04,9.4,t)),h*.76);
       }
       return 1;
     }
 
-    return {paint, dispose(){for(const buffer of [metal,light,glass,eye,cut,night,upper,catchLight])if(buffer)buffer.width=buffer.height=1;}};
+    return {paint, dispose(){for(const buffer of [metal,light,eye,upper,catchLight])if(buffer)buffer.width=buffer.height=1;}};
   }
   root.FirstFireScene = {create,duration,still:12.08};
 })(typeof window==='undefined' ? globalThis : window);

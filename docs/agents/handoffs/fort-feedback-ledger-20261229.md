@@ -664,6 +664,16 @@ owner-accepted.
   records, not disposable portraits; the schema should allow future
   biography/traits/relationships/history/voice/model variables without
   breaking IDs or saves. [design rationale, binding for schema]
+- First metadata pass — Joseph confirmed ALL of these from the start,
+  not as a later add-on: personality traits/temperament, family/
+  background, skills/aptitudes, fears/desires, biography seed,
+  relationships seed/social tendencies, broad role suitability, and
+  reserved voice/model expansion fields (present in schema even if
+  initially empty). Structured metadata, not prose only, so future
+  systems can query and expand the fields. Updated exact prompt filed
+  at `docs/agents/handoffs/neon-npc-identity-library-20261230.md`.
+  [assigned: Neon; Neon has not read or started it until Joseph points
+  his task at the file or pastes it]
 
 **Inspectors beyond buildings**
 - Joseph directed Neon to also make inspectors for other aspects of the
@@ -675,3 +685,49 @@ owner-accepted.
   no constants changed without Joseph's approval. Fresh copy-paste prompt
   filed at `docs/agents/handoffs/neon-inspectors-beyond-buildings-prompt-20261230.md`.
   [assigned: Neon]
+
+**Opening narrative: refugee arrival and camp founding (Joseph, direct)**
+- Narrative: the starting people are escaping/seeking asylum/refuge
+  from an oppressor. They gathered resources and brought those
+  resources with them.
+- Game start must NOT simply zoom into people already at a camp with
+  stuff on the ground. Instead, the starting group — however many
+  people fit the three starting houses without expansions — arrives
+  on the number of wagons you would expect for hauling at the
+  beginning of the game. These are different wagons from the current
+  hauling setup; new wagon types/models need to be made.
+  [outstanding/assigned]
+- They transform what they brought into a camp, all animated and
+  visible. The camp needs redoing. [outstanding/assigned]
+- Starting resources are unloaded into a temporary staging area near
+  the camp. Starting amounts and costs may need adjustment, but
+  everything must remain realistic and proportional: if there are a
+  thousand beams, there are a thousand beams. Stone and everything
+  else arrives physically on the wagons and is unloaded; nothing
+  materializes on the ground. [outstanding/assigned; physical-truth
+  rule binding, exact numbers not approved]
+- A new game starts with this arrival/camp-building animation, not
+  with an already-existing camp. It must not be instant; it should
+  actually take a while. [outstanding/assigned]
+- Only after they finish building the camp does player
+  planning/building begin, in this order: decide where the lumber
+  camp goes, then decide where the sawmill goes, then build the
+  three houses, then continue from there. They do not build the
+  lumber camp until the camp sequence finishes.
+  [outstanding/assigned]
+- Species mix answered by Joseph: he wants the races mixed. Rationale:
+  they are all coming together / banded together; that is part of the
+  story, tied directly to the refugee/asylum opening narrative — the
+  peoples fleeing the oppressor arrive and found the camp together.
+  Exact proportions are not specified; do not infer percentages.
+  [direction, binding; proportions open]
+
+**Camp founding site — Sebastian recommendation, pending Joseph decision**
+- NOT a Joseph ruling. Sebastian recommends: the player chooses the
+  camp founding site before unloading, constrained to validated
+  clearings/terrain, with a suggested default site and a
+  footprint/staging preview; the wagons then path to the chosen site
+  and unload/build there. Rationale: player agency from the first
+  minute and no fixed bad founding site, while terrain validation
+  prevents a softlock from an unbuildable choice.
+  [recommendation only; awaiting Joseph decision]

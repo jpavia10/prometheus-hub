@@ -8,7 +8,7 @@
   ["pagereveal", "pageswap"].forEach(function (t) { window.addEventListener(t, function (e) { var v = e.viewTransition; if (!v) return; ["ready", "finished", "updateCallbackDone"].forEach(function (k) { if (v[k] && v[k].catch) v[k].catch(function () {}); }); }); });
   /* Same shell worker as the hub, so a pillar opened on its own is installable.
      Script URL is kit/kit.js; the worker is one directory up. localhost only, plus https. */
-  if (typeof navigator !== "undefined" && "serviceWorker" in navigator && document.currentScript) {
+  if (window.HubAccess?.role !== "kin" && typeof navigator !== "undefined" && "serviceWorker" in navigator && document.currentScript) {
     var host = location.hostname;
     if (location.protocol === "https:" || host === "localhost" || host === "127.0.0.1") {
       navigator.serviceWorker.register(new URL("../sw.js", document.currentScript.src)).catch(function () {});
@@ -347,6 +347,7 @@
   /* 2026-12-17 (V4.2, return to the same object): opened from a room in the City Atlas, the page offers the way back to that room
      with the same object still chosen (an installed app on a phone has no Back button). The pillars built on 17 Dec name their own
      link; every other pillar gets it here, named after its room. Only the room id and object number are read from the referrer. */
+  if (window.HubAccess?.role === "kin") return;
   if (bar && at >= 0 && !embedded) {
     let from = null;
     try { from = document.referrer ? new URL(document.referrer) : null; } catch (_) { from = null; }
@@ -479,7 +480,7 @@
   var cmdBtn = el("button", "pk-cmd-btn"); cmdBtn.type = "button"; cmdBtn.setAttribute("aria-label", "Open pillar command palette, \u2318K"); cmdBtn.title = "Command Palette (Ctrl+K)";
   cmdBtn.innerHTML = "<span>&#8984;K</span>";
   dock.appendChild(cmdBtn);
-  body.appendChild(dock);
+  if (window.HubAccess?.role !== "kin") body.appendChild(dock);
 
   /* the light that slides under the chosen tab */
   function ink(tabs) { if (!tabs) return; if (tabs.__pkInk) return; tabs.__pkInk = requestAnimationFrame(function () { tabs.__pkInk = 0; inkNow(tabs); }); }   // measured in the frame, not forced mid-script (2026-11-20)
@@ -951,6 +952,7 @@
   })();
 
   /* In-pillar Cmd+K / Ctrl+K Command Palette */
+  if (window.HubAccess?.role === "kin") return;
   var PAL_ROUTES = [
     { name: "Hub Core · Orrery", sub: "3D live orbital core & cross-pillar telemetry", href: "../../#/", k: "hub core home orrery" },
     { name: "Hub · Money Console", sub: "Payoff timeline & recurring bills", href: "../../#/money", k: "hub money debt payoff" },
