@@ -21,6 +21,14 @@
   const inside = (x, y, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
   const scr = (S, P) => P.map((p) => S.at(p[0], p[1]));
   const ROW = [uv(80, 500), uv(500, 500), uv(500, 760), uv(80, 760)];
+  const ARCADE_MOTES = Array.from({ length: 20 }, (_, i) => ({
+    u: 0.06 + ((i * 0.193 + 0.07) % 0.88),
+    v: 0.12 + ((i * 0.271 + 0.11) % 0.68),
+    r: 1.0 + (i % 3) * 0.55,
+    sp: 0.008 + (i % 5) * 0.003,
+    ph: i * 1.47,
+    cyan: i % 3 === 0,
+  }));
 
   /* ---------- the library, the games you play first ---------- */
   const ORDER = { playing: 0, preloaded: 1, wishlist: 2, finished: 3, unknown: 4, dropped: 5 };
@@ -104,11 +112,42 @@
         g.shadowColor = `hsl(${L.hueOf(gm.title)} 90% 65%)`; g.shadowBlur = on ? 26 : 12; g.strokeStyle = on ? "rgba(244,212,148,.95)" : `hsla(${L.hueOf(gm.title)},90%,70%,.45)`; g.lineWidth = on ? 2.5 : 1.2; g.stroke(); g.restore();
       });
       const mq = scr(S, MONITOR), ml = Math.min(mq[0][0], mq[3][0]), mr = Math.max(mq[1][0], mq[2][0]), vis = clamp((S.w - 8 - ml) / (mr - ml), 0.3, 1);
-      drawMonitor(selected(), L.nextUp()[0], Math.round(vis * 20) / 20, (mr - ml) * vis < 220);
-      g.globalAlpha = 0.9 * S.fade; PK.onQuad(g, mon, scr(S, MONITOR), 14, (k) => -0.1 * k); g.globalAlpha = 1;
-      /* where the row goes on: a small count under the cabinets */
-      const l = lib(), r = scr(S, ROW), y = r[2][1] + 18;
-      g.font = `500 13px ${SANS}`; const tw = g.measureText("00–00 of 00 · swipe for more").width, cx = clamp((r[0][0] + r[1][0]) / 2, tw / 2 + 10, S.w - tw / 2 - 10); g.textAlign = "center"; g.fillStyle = "rgba(233,210,255,.9)"; if (l.length) g.fillText(`${((first % l.length) + l.length) % l.length + 1}–${((first + 2) % l.length + l.length) % l.length + 1} of ${l.length} · swipe for more`, cx, y);
+      const act = selected();
+      drawMonitor(act, L.nextUp()[0], Math.round(vis * 20) / 20, (mr - ml) * vis < 220);
+      g.globalAlpha = 0.9 * S.fade; PK.onQuad(g, mon, mq, 14, (k) => -0.1 * k); g.globalAlpha = 1;
+      /* subtle neon rim glow around the wide monitor */
+      const mhu = act ? L.hueOf(act.title) : 272;
+      g.save(); g.globalCompositeOperation = "lighter"; g.beginPath(); mq.forEach((v, k) => (k ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath();
+      g.shadowColor = `hsl(${mhu} 88% 66%)`; g.shadowBlur = act ? 22 : 14; g.strokeStyle = `hsla(${mhu},92%,74%,${(act ? 0.56 : 0.34) * S.fade})`; g.lineWidth = act ? 2 : 1.3; g.stroke(); g.restore();
+      /* drifting arcade neon dust motes (skipped under reduced motion) */
+      if (!S.still) {
+        g.save(); g.globalCompositeOperation = "lighter";
+        for (const m of ARCADE_MOTES) {
+          const driftV = (m.v - ((t * m.sp) % 0.68) + 0.68) % 0.68 + 0.12;
+          const x = (m.u + 0.012 * Math.sin(t * 0.55 + m.ph)) * S.w;
+          const y = driftV * S.h;
+          const a = (0.14 + 0.16 * (0.5 + 0.5 * Math.sin(t * 1.1 + m.ph))) * S.fade;
+          g.fillStyle = m.cyan ? `rgba(98,234,255,${a.toFixed(3)})` : `rgba(208,152,255,${a.toFixed(3)})`;
+          g.beginPath(); g.arc(x, y, m.r, 0, Math.PI * 2); g.fill();
+        }
+        g.restore();
+      }
+      /* where the row goes on: a frosted neon pill under the cabinets, clamped clear of the hero headline */
+      const l = lib(), r = scr(S, ROW);
+      if (l.length) {
+        const label = `${((first % l.length) + l.length) % l.length + 1}–${((first + 2) % l.length + l.length) % l.length + 1} of ${l.length} · swipe for more`;
+        g.save(); g.font = `500 13px ${SANS}`;
+        const tw = g.measureText(label).width, pw = tw + 22, ph = 26;
+        const cx = clamp((r[0][0] + r[1][0]) / 2, pw / 2 + 12, S.w - pw / 2 - 12);
+        const py = clamp(r[0][1] - ph - 12, 62, S.h - ph - 16);
+        g.globalAlpha = S.fade;
+        g.beginPath(); if (g.roundRect) g.roundRect(cx - pw / 2, py, pw, ph, 999); else g.rect(cx - pw / 2, py, pw, ph);
+        g.fillStyle = "rgba(14,10,26,.76)"; g.fill();
+        g.strokeStyle = "rgba(199,125,255,.42)"; g.lineWidth = 1; g.stroke();
+        g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "rgba(238,220,255,.94)";
+        g.fillText(label, cx, py + ph / 2 + 0.5);
+        g.restore();
+      }
     },
   };
 

@@ -173,3 +173,71 @@ body[data-place] details.a-fold[open] > summary { margin-bottom: 8px; }
 .ph .ph-dup { max-width: calc(100% - 70px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #g-more-row { align-items: center; margin-top: 12px; } #g-more-row[hidden] { display: none; }
 body[data-pillar="argus"] #app > .tabs { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent); }
+
+/* ---------- Argus lens-room atmosphere & desktop framing (Cycle 62, 2026-12-29) ---------- */
+@media (min-width: 900px) {
+  body[data-pillar="argus"][data-place] { --place-h: clamp(440px, 57svh, 520px); }
+  body[data-pillar="argus"][data-place] .shell::before { top: calc(var(--place-h) - 140px); }
+}
+body[data-pillar="argus"][data-place] .hero h1 {
+  text-shadow: 0 2px 18px rgba(3, 10, 12, .90), 0 0 28px rgba(140, 255, 230, .22);
+}
+body[data-pillar="argus"][data-place] .place-shelf h2 {
+  text-shadow: 0 2px 14px rgba(3, 10, 12, .75);
+}
+body[data-pillar="argus"][data-place] .place-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(115% 130% at 96% 0%, rgba(140, 255, 230, .12), transparent 56%),
+    radial-gradient(85% 110% at 4% 110%, rgba(244, 212, 148, .08), transparent 58%),
+    linear-gradient(168deg, rgba(10, 24, 26, .82), rgba(6, 13, 16, .91));
+  backdrop-filter: blur(14px) saturate(1.18);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  border: 1px solid rgba(140, 255, 230, .26);
+  box-shadow:
+    0 22px 48px -24px rgba(0, 0, 0, .85),
+    0 0 30px -18px rgba(140, 255, 230, .34),
+    inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+body[data-pillar="argus"][data-place] .place-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 18px; right: 18px; height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(140, 255, 230, .68) 30%, rgba(244, 212, 148, .55) 72%, transparent);
+}
+body[data-pillar="argus"][data-place] .place-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+body[data-pillar="argus"][data-place] .place-kicker::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #8cffe6;
+  box-shadow: 0 0 10px rgba(140, 255, 230, .9), 0 0 18px rgba(140, 255, 230, .5);
+}
+body[data-pillar="argus"][data-place] .place-item {
+  border-color: rgba(140, 255, 230, .18);
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s cubic-bezier(.2, .8, .2, 1);
+}
+body[data-pillar="argus"][data-place] .place-item:hover {
+  border-color: rgba(140, 255, 230, .48);
+  box-shadow: 0 16px 34px -18px rgba(0, 0, 0, .85), 0 0 22px -10px rgba(140, 255, 230, .38);
+}
+body[data-pillar="argus"][data-place] .place-now .place-acts :is(.place-go, .place-also) {
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease, transform .2s ease;
+}
+body[data-pillar="argus"][data-place] .place-now .place-acts .place-go:hover {
+  box-shadow: 0 0 20px -4px rgba(244, 212, 148, .55);
+}
+body[data-pillar="argus"][data-place] .place-now .place-acts .place-also:hover {
+  border-color: rgba(140, 255, 230, .46);
+  box-shadow: 0 0 16px -6px rgba(140, 255, 230, .36);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-pillar="argus"][data-place] .place-item:hover { transform: translateY(-3px); }
+  body[data-pillar="argus"][data-place] .place-now .place-acts :is(.place-go, .place-also):hover { transform: translateY(-1px); }
+}

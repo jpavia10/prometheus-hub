@@ -34,6 +34,9 @@
   }
 
   let PL = null, sel = null, flash = -9, capsule = null;
+  /* gentle skylight motes drifting over the glass post boxes (skipped under reduced motion) */
+  const skySprite = (() => { const c = document.createElement("canvas"); c.width = c.height = 40; const ctx = c.getContext("2d"), r = ctx.createRadialGradient(20, 20, 0, 20, 20, 20); r.addColorStop(0, "rgba(255,248,232,1)"); r.addColorStop(0.3, "rgba(210,232,255,.55)"); r.addColorStop(1, "rgba(190,220,255,0)"); ctx.fillStyle = r; ctx.fillRect(0, 0, 40, 40); return c; })();
+  const skyMotes = Array.from({ length: 14 }, (_, k) => ({ u: 0.14 + ((k * 0.381966) % 0.72), v: 0.24 + ((k * 0.618034) % 0.34), r: 0.004 + (k % 3) * 0.0014, sp: 0.16 + (k % 4) * 0.05, ph: k * 1.31 }));
   const late = (m) => m.due && M.daysTo(m.due) < 0;
   const scene = {
     label: "The post room. Each open item on your board is a lit box in the wall: gold a bill to pay, white an answer owed, violet waiting on someone, teal read later, red once it is late. Tap a lit box for the item; tap the weather vane to check a message for a scam.",
@@ -71,7 +74,16 @@
           g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(x, y, 0, x, y, 26); gr.addColorStop(0, `rgba(${(TONE[capsule.kind] || TONE.read).join(",")},.95)`); gr.addColorStop(1, "rgba(200,220,255,0)"); g.fillStyle = gr; g.fillRect(x - 26, y - 26, 52, 52); g.restore();
         }
       }
-      if (!items.length) { const p = scr(S, uv(540, 690)); g.save(); g.globalAlpha = S.fade; g.font = `500 14px ${SANS}`; const txt = "Nothing open. Log an item and it gets a box here.", w = g.measureText(txt).width + 24, x = clamp(p[0] - w / 2, 8, S.w - w - 8); g.fillStyle = "rgba(6,12,22,.8)"; g.beginPath(); g.roundRect(x, p[1] - 16, w, 32, 16); g.fill(); g.fillStyle = "#fbf1dd"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(txt, x + 12, p[1]); g.restore(); }
+      if (!S.still && S.fade > 0.01) {
+        g.save(); g.globalCompositeOperation = "lighter";
+        for (const m of skyMotes) {
+          const du = m.u + Math.sin(t * m.sp + m.ph) * 0.014, dv = m.v - ((t * m.sp * 0.01 + m.ph * 0.02) % 0.1), p = scr(S, [du, dv]), s = S.per(m.r);
+          const tw = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * (0.55 + m.sp) + m.ph), 2);
+          g.globalAlpha = tw * 0.28 * S.fade; g.drawImage(skySprite, p[0] - s, p[1] - s, s * 2, s * 2);
+        }
+        g.restore();
+      }
+      if (!items.length) { const p = scr(S, uv(540, 690)); g.save(); g.globalAlpha = S.fade; g.font = `500 14px ${SANS}`; const txt = "Nothing open. Log an item and it gets a box here.", w = g.measureText(txt).width + 28, x = clamp(p[0] - w / 2, 8, S.w - w - 8); g.fillStyle = "rgba(6,12,22,.82)"; g.beginPath(); g.roundRect(x, p[1] - 17, w, 34, 17); g.fill(); g.strokeStyle = "rgba(244,212,148,.42)"; g.lineWidth = 1; g.stroke(); g.fillStyle = "#fbf1dd"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(txt, x + 14, p[1]); g.restore(); }
     },
   };
   function hit(x, y, S) {

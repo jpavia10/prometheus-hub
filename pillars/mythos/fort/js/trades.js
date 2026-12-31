@@ -141,7 +141,7 @@ export class Trades {
       y.why="";
       y.run.t+=dt*v;
       if(y.run.t<y.run.T)continue;
-      for(const g in y.run.out)y.goods[g]=(y.goods[g]||0)+y.run.out[g];
+      for(const g in y.run.out){y.goods[g]=(y.goods[g]||0)+y.run.out[g];if(R.originLedger&&y.run.out[g]>0)R.originLedger.recordCreation({commodity:g,qty:y.run.out[g],originType:"production",originRef:{buildingId:y.b?.id||y.b?.type||"workshop"},location:{kind:"yard",id:y.b?.id||"workshop"},tick:Math.floor(R.t||0)});}
       this.made=(this.made||0)+1;
       if(y.b.type==="smithy" && R.kit)R.kit.made(y.run.out);
       y.run=null;
@@ -161,7 +161,7 @@ export class Trades {
   }
   /* he was away for so many minutes: the work went on out of the stores */
   /* rest: what is left of a round when the time is up, so that short times one after another come to as much as one long one */
-  away(mins, rest = {}) { const R = this.R; for (const h of this.hands) if (h.n && !R.free) give(R, h.g, h.n, h.inputKinds); this.hands = []; if (R.free) return; for (const y of this.yards()) { if(!roomForOutput(y))continue; const r = RECIPE[y.b.type]; const all = mins * 60 * this.pace(y) / r.secs + (rest[y.b.id] || 0); let n = Math.floor(all); rest[y.b.id] = all - n; if (y.run) for (const g in y.run.need) give(R, g, y.run.need[g], y.run.inputKinds); y.run = null; for (; n > 0; n--) { let did = false; for (const w of waysOf(R, y.b.type, y)) { const out = w.make(R, y); if (!out || sum(out)>roomForOutput(y)+1e-8 || Object.keys(w.need).some((g) => have(R, g) - ((r.spare || {})[g] || 0) < w.need[g])) continue; for (const g in w.need) take(R, g, w.need[g]); if (R.timber) R.timber.began(y.b.type, w.need, out); storeGoods(R, out, { mode: "strict" }); if (y.b.type === "smithy" && R.kit) R.kit.made(out); did = true; break; } if (!did) break; } } }
+  away(mins, rest = {}) { const R = this.R; for (const h of this.hands) if (h.n && !R.free) give(R, h.g, h.n, h.inputKinds); this.hands = []; if (R.free) return; for (const y of this.yards()) { if(!roomForOutput(y))continue; const r = RECIPE[y.b.type]; const all = mins * 60 * this.pace(y) / r.secs + (rest[y.b.id] || 0); let n = Math.floor(all); rest[y.b.id] = all - n; if (y.run) for (const g in y.run.need) give(R, g, y.run.need[g], y.run.inputKinds); y.run = null; for (; n > 0; n--) { let did = false; for (const w of waysOf(R, y.b.type, y)) { const out = w.make(R, y); if (!out || sum(out)>roomForOutput(y)+1e-8 || Object.keys(w.need).some((g) => have(R, g) - ((r.spare || {})[g] || 0) < w.need[g])) continue; for (const g in w.need) take(R, g, w.need[g]); if (R.timber) R.timber.began(y.b.type, w.need, out); storeGoods(R, out, { mode: "strict" }); if (R.originLedger) for (const g in out) if (out[g] > 0) R.originLedger.recordCreation({ commodity: g, qty: out[g], originType: "production", originRef: { buildingId: y.b?.id || y.b?.type || "workshop" }, location: { kind: "warehouse", id: "main" }, tick: Math.floor(R.t || 0) }); if (y.b.type === "smithy" && R.kit) R.kit.made(out); did = true; break; } if (!did) break; } } }
   /* what lies in the trays and is being worked belongs to him too: for the saved copy */
   // Restore exactly the paid materials folded into the legacy totals.
   // Restore the running batch only if it can be paid in full. Never replay

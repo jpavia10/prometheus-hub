@@ -52,6 +52,22 @@
     },
     draw(g, S) {
       const Y = year(), t = S.t, max = Math.max(1, ...Y.by.map((l) => l.filter(mine).length));
+      /* ambient meridian ring sheen & gentle clock-hall stardust (skipped under reduced motion) */
+      {
+        const hc = at(S, HUB), ir = S.per(INNER_R / W);
+        g.save(); g.globalCompositeOperation = "lighter";
+        g.strokeStyle = `rgba(191,168,255,${0.14 * S.fade})`; g.lineWidth = 1.2; g.beginPath(); g.arc(hc[0], hc[1], ir, 0, Math.PI * 2); g.stroke();
+        if (!S.still) {
+          for (let k = 0; k < 20; k++) {
+            const u = ((k * 0.6180339887 + 0.06 + t * 0.002 * (k % 2 ? 1 : -1)) % 0.88 + 0.88) % 0.88 + 0.06;
+            const v = ((k * 0.3819660113 + 0.14 - t * 0.004) % 0.42 + 0.42) % 0.42 + 0.06;
+            const q = at(S, [u, v]), tw = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * (0.85 + (k % 4) * 0.25) + k * 1.9), 2);
+            g.fillStyle = k % 3 === 0 ? `rgba(244,212,148,${0.28 * tw * S.fade})` : `rgba(191,168,255,${0.32 * tw * S.fade})`;
+            g.beginPath(); g.arc(q[0], q[1], 0.9 + (k % 3) * 0.45, 0, Math.PI * 2); g.fill();
+          }
+        }
+        g.restore();
+      }
       /* the lamps */
       LAMPS.forEach((p, m) => {
         const q = at(S, p), n = Y.by[m].filter(mine).length, ref = Y.by[m].length - n, now = m === Y.month, on = m === selMonth, over = now && Y.over.length;
@@ -80,7 +96,7 @@
         const hr = S.per(0.022) * (1 + (S.still ? 0 : 0.5 * Math.exp(-(t - flash) * 3))); g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], hr * 2.5); gr.addColorStop(0, `rgba(${f.end ? "120,230,255" : "255,230,180"},${0.7 * S.fade})`); gr.addColorStop(1, "rgba(255,230,180,0)"); g.fillStyle = gr; g.fillRect(c[0] - hr * 2.5, c[1] - hr * 2.5, hr * 5, hr * 5); g.restore();
         /* today, written under the hub */
         const lab = f.end ? `Focus · ${Math.floor(f.left / 60)}:${String(f.left % 60).padStart(2, "0")} left` : new Date(Y.t + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-        g.save(); g.globalAlpha = S.fade; g.font = `500 ${S.w > 700 ? 18 : 15}px ${SERIF}`; g.textAlign = "center"; g.textBaseline = "top"; const w = g.measureText(lab).width + 20; g.fillStyle = "rgba(10,8,24,.7)"; g.beginPath(); g.roundRect(c[0] - w / 2, c[1] + S.per(0.05), w, 28, 14); g.fill(); g.fillStyle = f.end ? "#9fefff" : "#fbf1dd"; g.fillText(lab, c[0], c[1] + S.per(0.05) + 5); g.restore(); }
+        g.save(); g.globalAlpha = S.fade; g.font = `500 ${S.w > 700 ? 18 : 15}px ${SERIF}`; g.textAlign = "center"; g.textBaseline = "top"; const w = g.measureText(lab).width + 20; let ly = c[1] + S.per(0.05); if (covered(S, c[0] - w / 2, ly, w, 28)) ly = Math.max(66, c[1] - S.per(0.085) - 28); g.fillStyle = "rgba(10,8,24,.74)"; g.beginPath(); g.roundRect(c[0] - w / 2, ly, w, 28, 14); g.fill(); g.strokeStyle = f.end ? "rgba(120,230,255,.45)" : "rgba(244,212,148,.34)"; g.lineWidth = 1; g.stroke(); g.fillStyle = f.end ? "#9fefff" : "#fbf1dd"; g.fillText(lab, c[0], ly + 5); g.restore(); }
     },
   };
   function hit(x, y, S) {
