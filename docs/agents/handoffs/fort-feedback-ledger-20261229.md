@@ -499,3 +499,44 @@ every level. Stamp fort168. [implemented — NOT owner-accepted]
   what they're focused on." Preference, not satisfaction — the current state
   of construction/production/management is still to be judged critically.
   [direction: Astra/Neon/Claude lanes and the fort180 eight-hour playtest]
+
+### 2026-12-30 18:17 to 18:23 PST · Scale, where to start, one building first, plants (Joseph, direct, to Claude)
+- "The thing is the construction of the building and the realistic production
+  and use and delivery and visualization of the resources seem to be, I don't
+  know what to develop first. So maybe you need to keep working before Astra
+  even does that, or maybe you should have a go at it, because the piece by
+  piece, plank by plank, timber by timber type shit, when you have to combine
+  that with the scale of the interior of the buildings and also the animation
+  of the construction and the villager interactions is getting complex, and I'm
+  not sure where to start."
+  [Claude: sizes first, proven on one building. Trial pictures under way.
+  Astra still rules on scale, see fort-scale-brief-20261230.md]
+- "I think you should do it with a building that doesn't require a lot of
+  animations so that you can save resources, and then once we prove scale and
+  quality and animations and all that and resources, visualization and all
+  that, then we can go to the more difficult ones. I think a lot of the assets
+  can still be used in different forms, but don't hold a bias. Just because
+  we've made it doesn't mean it's that good anyway. I wouldn't rate anything
+  over 5."
+  [assigned: Claude, the cottage first, then the warehouse, then the inn]
+- "Also, I want to have like more vegetation and landscaping like as the final
+  finishing touches. And at some point I'd like to incorporate like a realistic
+  growth system, so when the building is first constructed it's young foliage,
+  and then over time and through the seasons it can change. But that would be a
+  separate system interacting, so vegetation can be used as a placeholder and
+  swapped out later."
+  [outstanding. Plants stay apart from the building models: a building says
+  where something grows, what kind, and since when; what is drawn there can be
+  exchanged. The growth system itself is not started]
+- "Check my feedback also every time. See what pushed since, because you never
+  know what could change. Feedback, PR requests." [standing rule for Claude]
+- "And for the interiors, I'm more so concerned about the building, how
+  everything connects, and the quality of it, less so than how we fill the
+  interiors themselves, because that can be two different systems. My concern is
+  that you're not going to successfully be able to do it to the level of quality
+  that I require, because I added the additional variable of resizing buildings
+  and adding rooms and floors. So you need to consider that variable and work
+  aggressively towards impressing me."
+  [assigned: Claude. To be shown on the hard cases: two rooms, an L, two
+  floors, from above, at the door and inside. Furniture stays a layer of its
+  own]
