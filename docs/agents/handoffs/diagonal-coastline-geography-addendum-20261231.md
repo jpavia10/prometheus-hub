@@ -55,6 +55,9 @@ verification, and not Joseph owner acceptance.
   systems content (fishing, trade cargo, shipyard, dock warehouses, naval
   defense, expeditions, piracy, sail/dock/unload/reload/depart cycle,
   tides/waves/wakes/sails/lanterns/weather) remains proposal content.
+- `chatgpt-correction-four-layers-20261231.md` (PR #386): the southern-
+  coastline correction and ChatGPT's four-layer understanding, challenges,
+  chosen priorities, and shared journey system proposal.
 - `astra-world-architecture-addendum-20261231.md` (PR #384): dedicated
   single-player local map, independent computer kingdoms, local plus
   strategic layers, animated off-map connections. Its "geography" open

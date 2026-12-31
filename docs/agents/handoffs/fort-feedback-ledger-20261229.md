@@ -1712,6 +1712,58 @@ for every item.
   acceptance evidence. Implementation is not verification, and verification
   is not owner acceptance; Joseph device/play acceptance is owed.
 
+### Correction · Southern coastline is Joseph's requirement; ChatGPT four layers (2026-12-31)
+- Full addendum:
+  `docs/agents/handoffs/chatgpt-correction-four-layers-20261231.md`.
+- **Joseph (explicit requirement, correcting PR #383/#384):** water at
+  the bottom/southern edge of the playable map for harbors and traders.
+  Southern coastline placement is not an open decision and not merely an
+  Astra proposal; the "southern placement … open Joseph call" language
+  in PR #383/#384 is superseded for placement only. Exact terrain,
+  coastline shape, harbor placement/prominence, piracy gating, and
+  expedition scope remain creative/implementation decisions.
+- **ChatGPT advisory stance:** Sebastian's interpretation is advisory,
+  not Joseph's authoritative specification; Joseph's direct instructions
+  supersede Sebastian's recommendations, including proposals Sebastian
+  attributes to ChatGPT. ChatGPT chooses its own work. It will not
+  assume merged = finished, tests passing = visually acceptable,
+  Sebastian's preferences = Joseph's decisions, previous development must
+  be preserved, every proposed mechanic deserves implementation, or
+  existing terrain/buildings/rendering are worth retaining. It had not
+  independently verified Sebastian's merge state or implemented changes
+  in that turn. Central objective: an exceptional game, not a
+  demonstration of agent/feature/system count.
+- **ChatGPT four layers, one game:** Settlement (physical construction,
+  labor, production, storage, citizens); Personal (inhabit as Lord
+  Joseph, explore buildings, interact with people); Kingdom
+  (governance, progression, military, research, social development);
+  International (independent computer-controlled kingdoms, diplomacy,
+  trade, warfare). Not four loosely connected applications.
+- **ChatGPT challenges:** three merged map PRs are documentation, not
+  implemented playable terrain; hundreds of passing tests do not mean
+  enjoyable — Neon contracts must become observable gameplay, not more
+  panels; convincing NPC models/movement/occupations/behavior before
+  mass-producing 2,500 portraits; physical resource movement without
+  excessive micromanagement — citizens intelligently handle routine
+  tasks; refugee opening must create emotional investment, kingdom must
+  feel earned.
+- **ChatGPT chosen priorities (not rigid sequence; parallel where no
+  collision):** 1 terrain/map redevelopment; 2 navigable southern sea +
+  functional harbor; 3 off-map land/maritime transportation;
+  4 independent computer kingdoms; 5 unified architectural/character
+  scale; 6 Lord Joseph model/visual quality; 7 exemplar inn/reusable
+  building architecture; 8 refugee arrival/early-game experience;
+  9 physical integration of Neon simulation systems; 10 environmental
+  detail/atmosphere.
+- **ChatGPT proposal:** one shared journey system — caravans, merchant
+  ships, refugees, diplomats, raiders, and military expeditions on the
+  same departure/travel/arrival/cargo mechanics.
+- Status: outstanding/assigned — ChatGPT self-directed, Astra map/scale,
+  Neon observable-gameplay integration, Duet walkability, Sebastian
+  integration/evidence. Implementation is not verification, and
+  verification is not owner acceptance; Joseph device/play acceptance is
+  owed.
+
 ## Diagonal coastline geography · 2026-12-31 (proposal; Joseph southern-water correction)
 
 Full addendum: `docs/agents/handoffs/diagonal-coastline-geography-addendum-20261231.md`.
