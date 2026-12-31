@@ -13,7 +13,7 @@ export const stageOf = (f) => WORKING[f.ph];
 /* how many there are of each: those who do the work are as many as the state sends out; the others follow what those have really done */
 export function handsOf(f, ph = f.ph, crop = f.crop) {
   const n = f.tiles.length, m = SEND[ph] ? SEND[ph](n) : 0; if (ph === "plough") return { plough: m }; if (ph === "sow") return { sow: m, harrow: m }; if (ph === "grow") return { weed: n < 10 ? 1 : Math.min(4, 1 + Math.ceil(n * .035)), check: 1 };
-  if (ph === "reap") return { mow: m, bind: crop === "greens" ? 0 : Math.min(4, Math.ceil(m / 2)), carry: clamp(Math.ceil(n / 14), 1, 3) }; return { sheep: Math.min(9, 2 + Math.floor(n * .14)), herd: 1 };
+  if (ph === "reap") return { mow: m, bind: crop === "greens" ? 0 : Math.min(4, Math.ceil(m / 2)), carry: clamp(Math.ceil(n / 10), 1, 4) }; return { sheep: Math.min(9, 2 + Math.floor(n * .14)), herd: 1 };
 }
 
 /* ---------- a way ---------- */
@@ -74,7 +74,7 @@ export function shocks(F, f, p, crop) {
 /* ---------- one of them ---------- */
 const PACE = { plough: [.62, 1.0], sow: [.80, 1.3], harrow: [.80, 1.2], weed: [.70, .9], check: [.55, .7], mow: [.85, 1.35], bind: [.85, 1.35], carry: [.92, 1.2], herd: [.62, .8], sheep: [.62, .8] };
 /* which of the field's people that is. The same person does it every time, and nobody has to be in two places when one round of work runs into the next */
-const SEAT = { mow: 0, sow: 3, weed: 7, bind: 7, carry: 11, harrow: 11, plough: 14, check: 14, herd: 15, sheep: 40 };
+const SEAT = { mow: 0, sow: 3, weed: 7, bind: 7, carry: 11, harrow: 11, plough: 15, check: 15, herd: 18, sheep: 40 };
 /* how far before him what he cuts with takes hold, in his own heights */
 const REACH = { scythe: .80, sickle: .55, hand: .55, basket: .50 }, EDGE = { plough: 1, sow: 1, mow: 1, harrow: 1 };
 /* the way home is worked out for one round of work in a picture, however many fields he looks at */
@@ -108,7 +108,7 @@ export class Gang {
   }
   /* how far along his line he should be */
   want(h) {
-    const v = h.v0, r = h.role; if (this.wait || r === "carry" || r === "sheep" || r === "herd") return 0; if (r === "weed" || r === "check") { const e = clamp((this.g - h.w0) / (h.w1 - h.w0), 0, 1) * v.L, q = r === "weed" ? .34 : 2.6; return clamp(Math.floor((e + h.r * .11) / q) * q, 0, v.L); }
+    const v = h.v0, r = h.role; if (this.wait || r === "carry" || r === "sheep" || r === "herd") return 0; if (r === "weed" || r === "check") { const e = clamp((this.g - h.w0) / (h.w1 - h.w0), 0, 1) * v.L, q = r === "weed" ? .34 : 2.6; /* the women hoe one behind the other, each on her own rows, so that they are not all at the turn at once */ return clamp(Math.floor((e - (r === "weed" ? h.r * 1.3 : 0)) / q) * q, 0, v.L); }
     const e = reach(this.p, v, this.ts, h.o); if (this.ts >= this.W) return v.L; const j = h.o.j, P = this.p.S[j], m = P.R.length, more = Math.floor(h.r / m); /* more hands than rows: one behind the other */
     return clamp(r === "bind" ? Math.floor((e - 1.25) / .8) * .8 : r === "harrow" ? e - 1.7 : r === "mow" ? e + ahead(this.p, j, clamp((this.ts - P.at) / P.w, 0, 1), h.r % m) - this.C.size * REACH[CUT[this.crop].tool || "hand"] - more * .34 : r === "plough" ? e - more * 1.1 : e - more * .5, 0, v.L);
   }
@@ -138,13 +138,15 @@ export class Gang {
     for (const h of this.H) {
       const shut = this.quit || this.over || this.g >= h.w1; if (h.st === "gone") { if (shut || this.off) continue; h.st = "home"; }
       if (h.st === "home") { if (shut) { h.st = "gone"; continue; } if (this.off) continue; busy++; const lead = (h.w0 - this.g) * this.dur; if (lead > 40) continue; if (!this.home) { if (!afford(t)) continue; this.look(); } const d = this.want(h); if (!h.way || Math.abs(d - (h.ent - h.off)) > .5) this.lay(h, d, true); if (lead > h.ent / PACE[h.role][0] + 1.2 + h.r * .5) continue; h.D = 0; this.stand(h); }
-      busy++; const helps = this.ph === "reap" && (h.role === "mow" || h.role === "bind"); let free = h.role === "carry" || h.role === "sheep" || h.haul, s = 0, to = h.a;
+      busy++; const helps = this.ph === "reap" && (h.role === "mow" || h.role === "bind"); let s = 0, to = h.a; /* no room at the edge until the haulers have been: those who bind lend a hand with what lies about, and the reapers rest */ if (h.role === "bind" && !h.haul && h.st === "on" && !this.wait && !this.over && this.still > 2.5 && this.up - this.in > 4 && h.D >= h.ent + .3 && h.lag < .05) { h.haul = 2; h.job = 5; h.yd = this.yard(3 + h.seat); h.v = 0; }
+      let free = h.role === "carry" || h.role === "sheep" || h.haul;
       if (h.st === "on" && (shut || this.off)) {
         if (free) { if (!h.full && h.job !== 4 && (this.quit || this.off || h.role === "sheep" || (h.job < 1 || h.job > 4) && !this.left())) this.leave(h, t); }
         else if (h.role === "herd" || this.ph === "grow" || this.quit || this.off) this.leave(h, t);
         else if (h.D >= h.end - .06) { /* the last of it is cut: the reapers and the binders carry too, and the field is soon clear for the plough */ if (helps && this.left()) { h.haul = 1; h.job = 5; h.yd = this.yard(3 + h.seat); h.v = 0; free = true; } else this.leave(h, t); }
       }
       if (h.st === "out") { s = this.walk(h, h.way.L + .5, dt); h.D = Math.min(h.D, h.way.L); if (h.D >= h.way.L - .03 && (h.door || (h.tm -= dt) < 0)) { h.st = "gone"; h.way = null; continue; } h.way.at(h.D, h.o); h.x = h.o.x; h.z = h.o.z; to = h.o.a; this.pose(h, s, dt, t, size, h.D < h.way.L ? "go" : "sit"); }
+      else if (h.haul === 2 && h.job === 5 && !this.over && (this.still < 1.4 || !this.left() && this.in >= this.up)) { /* there is room again: back to his row */ const o = h.fol[0]; h.way.at(h.D, o); s = this.cross(h, o.x, o.z, dt, PACE.carry[1]); to = h.to ?? h.a; this.pose(h, s, dt, t, size, "free"); if (h.lag < .02) { h.haul = h.job = 0; h.v = 0; } }
       else if (free && !this.wait && (h.job || h.D >= h.ent - .03)) { s = h.role === "sheep" ? this.graze(h, dt, t) : this.carry(h, dt); to = h.to ?? h.a; this.pose(h, s, dt, t, size, "free"); }
       else { s = this.walk(h, h.off + this.want(h), dt, !!EDGE[h.role] && h.D >= h.ent - .02); h.way.at(h.D, h.o); h.x = h.o.x; h.z = h.o.z; to = h.o.a; if (h.role === "check" && h.v < .03) to = this.inward(h); this.pose(h, s, dt, t, size, h.D < h.ent - .02 ? "go" : "work"); }
       h.side = clamp(h.side + (h.st === "out" || h.D < h.ent - .5 ? .7 : -1.4) * dt, 0, 1); const q = wrap(to - h.a); h.a = wrap(h.a + clamp(q * Math.min(1, dt * 9), -7 * dt, 7 * dt));
@@ -154,9 +156,9 @@ export class Gang {
   inward(h) { const { f } = this.C, a = f.x0 + f.w / 2 - h.x, b = f.y0 + f.d / 2 - h.z; return Math.abs(a) / f.w > Math.abs(b) / f.d ? a > 0 ? PI / 2 : -PI / 2 : b > 0 ? 0 : PI; }
   /* sheaves nobody has gone for yet, those about to be bound among them */
   left() { const sh = this.sh; while (this.next < sh.n && sh.took[sh.ord[this.next]]) this.next++; return this.next < sh.n; }
-  /* two sheaves at a time, from the row that was cut first, to the pile at the edge where the haulers fetch them. job: 1 out for them, 2 taking them up, 3 on the way with them, 4 setting them down, 5 nothing to fetch just now */
+  /* a few sheaves at a time, from the row that was cut first, to the pile at the edge where the haulers fetch them. job: 1 out for them, 2 taking them up, 3 on the way with them, 4 setting them down, 5 nothing to fetch just now */
   carry(h, dt) {
-    const sh = this.sh; if (!h.job) h.job = 5; if (h.job === 5) { /* some of it stays standing in its stooks while they reap, as long as there is enough at the edge for the haulers */ const k = this.off || !this.over && this.still < 1.4 && this.up - this.in <= this.keep ? -1 : this.claim(); if (k >= 0) { h.at = k; h.got.length = 0; h.got.push(k); /* from the same stook: two while they reap, as many as he can hold when the plough waits */ for (let q; h.got.length < (this.over ? 5 : 2) && (q = this.claim(sh.cell[k])) >= 0;) h.got.push(q); h.job = 1; h.leg = this.about(h, sh.X[h.at], sh.Z[h.at]); h.li = 0; } const y = h.yd || h.v0.P[0]; return this.cross(h, y[0], y[1], dt, PACE.carry[0]); }
+    const sh = this.sh; if (!h.job) h.job = 5; if (h.job === 5) { /* some of it stays standing in its stooks while they reap, as long as there is enough at the edge for the haulers */ const k = this.off || !this.over && this.still < 1.4 && this.up - this.in <= this.keep ? -1 : this.claim(); if (k >= 0) { h.at = k; h.got.length = 0; h.got.push(k); /* from the same stook: three while they reap, as many as he can hold when the plough waits */ for (let q; h.got.length < (this.over ? 5 : 3) && (q = this.claim(sh.cell[k])) >= 0;) h.got.push(q); h.job = 1; h.leg = this.about(h, sh.X[h.at], sh.Z[h.at]); h.li = 0; } const y = h.yd || h.v0.P[0]; return this.cross(h, y[0], y[1], dt, PACE.carry[0]); }
     if (h.job === 1 || h.job === 3) { const p = h.leg[h.li], last = h.li === h.leg.length - 1, d = hyp(p[0] - h.x, p[1] - h.z); if (d < (last ? h.job === 1 ? .12 : .03 : .16)) { if (last) h.tm = h.job++ === 1 ? .85 : .6; else h.li++; } return this.cross(h, p[0], p[1], dt, PACE.carry[h.job === 1 ? 1 : 0]); }
     h.v = 0; h.tm -= dt; if (h.tm > 0) return 0; if (h.job === 2) { for (const i of h.got) sh.gone[i] = 1; h.full = h.got.length; const y = h.yd || h.v0.P[0]; h.leg = this.about(h, y[0], y[1]); h.li = 0; h.job = 3; } else { this.in += h.full; h.full = 0; h.job = 5; } return 0;
   }

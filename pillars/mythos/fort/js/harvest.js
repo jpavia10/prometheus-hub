@@ -33,7 +33,7 @@ export const HARVEST_PARTS={...FIELDRIG};
 function sheaf(B,crop,n){
   const [straw,ear,len]=ears[crop], radius=.031*Math.sqrt(n/PIECE);
   const count=B.lod?4:n*2+3;
-  const stalk={m:M.PLANK,c:straw,ao:1},heads={...stalk,c:ear};
+  const stalk={m:M.HAY,c:straw,ao:1},heads={...stalk,c:ear};
   for(let i=0;i<count;i++){
     const a=i*2.4, r=radius*Math.sqrt((i+.4)/count),x=Math.cos(a)*r,y=Math.sin(a)*r;
     const p=(k,z)=>[x*k,radius+y*k*.78,z*len];

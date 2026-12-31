@@ -2,7 +2,7 @@
    Teams of oxen go down the furrow and wheel on the headland, a sower casts from the basket on his arm and a horse draws the harrow after him, women hoe along the rows, reapers go in
    a slanting line along the standing corn and others bind behind them and set up the stooks, which are carried to the edge of the field two sheaves at a time; sheep graze the land that
    rests. Everyone is one of his people, and nobody is there when nothing is done. */
-import { SIZE } from "./people.js"; import { fieldSeed, stillOut } from "./harvest.js"; import { Crew, ahead } from "./fieldcrew.js"; import { PIECE } from "./goods.js"; import { CUT, TOTE, FURROW } from "./fieldkit.js";
+import { SIZE } from "./people.js"; import { fieldSeed, stillOut } from "./harvest.js"; import { Crew, ahead } from "./fieldcrew.js"; import { PIECE } from "./goods.js"; import { CUT, TOTE, FURROW } from "./fieldkit.js"; import { grovesOf, UP, IN } from "./grovework.js";
 const PI = Math.PI, fr = (v) => v - Math.floor(v), h1 = (n) => fr(Math.sin(n * 127.1 + 11.7) * 43758.5453), clamp = (v, a, b) => v < a ? a : v > b ? b : v, NONE = [.2, .1, .05, 0], ease = (k) => k * k * (3 - 2 * k), turnTo = (a, b, k) => { let d = (b - a) % (2 * PI); if (d > PI) d -= 2 * PI; if (d < -PI) d += 2 * PI; return a + d * k; };
 /* one animal. act: 0 stand, 13 walk, 17 graze, 18 lie */
 export function beast(T, S, L, name, x, y, a, act, ph, sd, size, coat = NONE) { const k = size * SIZE[name], h = L.heightAt(x, y); T.push(T.crew(name), [x, h, y, a], [act, ph, sd, k], coat); T.push(T.under, [x, h, y, .72 * k], [act === 18 ? .5 : .36, 0, 0, 0]); }
@@ -43,6 +43,15 @@ export function fieldwork(c, T, t, size, big, night, put, shown) {
       if (g.sh) { lying(T, g, big, H); /* with nobody to carry them in they are not left standing for ever */ if (!bring && !g.off && g.up - g.in > 12 && g.H.every((h) => h.role !== "carry" || h.st === "gone" || h.none > t)) g.clear(g.up - 12); stooks(T, g, big, H); /* what is cut and not yet brought to the edge, to the last ear */ const n = (g.over ? g.sh.n * PIECE : g.wait ? 0 : g.t * f.tiles.length / g.W * g.sh.per) - g.in * PIECE; if (n > 0) { out += n; cut = g.crop; } if (y && !g.wait) { g.keep = Math.min(24, Math.floor((y.goods.food || 0) * .045)); /* a hauler who finds less at the edge than he needs takes it from the field */ const have = g.crop === "flax" || g.crop === "hemp" ? null : y.goods.food || 0; if (have !== null && have + PIECE < out) g.clear(g.in + Math.floor((out - have) / PIECE)); } }
     }
     stillOut(y, cut, out);
+  }
+  picking(c, T, t, size, night, rain, put, shown, H);
+}
+const FULLOF = { orchard: ["fapples"], vineyard: ["basketgrape"] }, EMPTY = ["fbasket"], PRUNE = ["sickle"], LADDER = ["carryladder"];
+/* the orchards and the vineyards (grovework.js): each picker is one of his people, those who work there first */
+function picking(c, T, t, size, night, rain, put, shown, H) {
+  const R = c.realm, S = c.S, V = R.people; if (R.instant || !R.yards) return; for (const g of grovesOf(R)) {
+    const cx = g.x0 + g.w / 2, cy = g.y0 + g.d / 2; if (!shown(S.project(cx, S.gy, cy), Math.hypot(g.w, g.d) / 2 * S.cam.z + 30)) continue; g.tick(t, night, rain, size); const there = g.there || (g.there = (p) => !!p.w && p.w !== "crew" && V.block(p.w)?.type === g.kind), idle = (p) => !p.w && V.age(p) >= 14;
+    for (const h of g.H) { if (h.lean >= 0) { const q = g.spot(h.lean, h); lay(T, T.kit("s_ladder"), q[0], H(q[0], q[1]), q[1], q[2], 0, h.sd, 0, 1); } if (h.st === "home") continue; let man; if (V) { if (h.none > t && h.none < t + 4) continue; man = c.part(h.key || (h.key = "gw" + g.x0 + "," + g.y0 + "/" + h.r), there, idle); if (man === null) { h.none = t + 3; continue; } } const k = h.y > 0 ? h.y / UP * IN : 0; put(h.r & 1 ? "farmer" : "woman", h.x - k, h.z - k, H(h.x, h.z) + h.y, h.a, h.act < 0 ? 0 : h.act, h.act ? h.ph : t, h.sd, CLOTH, h.act === 10 ? null : g.kind === "orchard" && h.lean < 0 && h.st === "on" && !h.full ? LADDER : g.frost && !h.full ? PRUNE : h.full || h.got > 1 ? FULLOF[g.kind] : EMPTY, 1, man); }
   }
 }
 /* the furrow behind the plough, as far as it has got in this tile. The tile itself turns dark when it is through (crops.js, soil) */
