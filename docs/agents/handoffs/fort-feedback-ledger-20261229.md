@@ -1831,3 +1831,21 @@ not owner acceptance.
 - **Status:** outstanding/assigned to the UI/visual lane; implementation,
   phone screenshots, and Joseph acceptance owed. Filing is not
   implementation, and implementation is not owner acceptance.
+
+### Lane correction — houses / map / furniture (J-DIRECT, Joseph, 2026-12-31)
+
+- **Claude builds the houses**: floor plan, walls, stairs, roof, rooms —
+  **cottage first** as the exemplar house.
+- **Astra does the map, the scale, and the inn** (exemplar inn/architectural
+  standards remain Astra's; houses do not).
+- **Duet's furniture uses Claude's floor plan** — furniture/layout work
+  (PR #358) fits inside Claude's house floor plans rather than inventing its
+  own room geometry; Duet keeps first-person walking/controls/interiors
+  performance.
+- This supersedes earlier lane text implying Astra owns building families
+  generally or Duet waits on an unspecified floor-plan dependency: the
+  dependency is Claude's cottage floor plan, and Astra's building scope is
+  the inn (plus map + unified scale).
+- Status: outstanding/assigned — Claude cottage floor plan first; Astra
+  map/scale/inn; Duet furniture against Claude's plan. Filing is not
+  implementation; Joseph acceptance owed.
