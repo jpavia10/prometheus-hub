@@ -10,6 +10,7 @@ import { HIGH, DEEP, SOLE, WIDE } from "./yardkit.js";
 import { timberOrigin } from "./milldrive.js";
 import { coreKey } from "./estate.js";
 import { ASIDE } from "./woodkit.js";
+import { CAMP } from "./bench.js";
 import { TYPES } from "./pieces.js";
 
 const HP=Math.PI/2;
@@ -175,7 +176,7 @@ export class Yards {
   }
 }
 /* The lumber camp has two of its own. Timber lies its full length in the rack at the front, twenty across and twenty-one high: that is four hundred and twenty. Split wood is set up behind it, along the edge of the yard */
-export const CAMP={logs:{x:-1.203,z:.600,h:.062,c:20,pitch:.0207,rise:.0205,l:21}, firewood:{x:-1.2,z:-.42,h:.022,c:28,pitch:.0308,rise:.0282,l:8,r:2,step:.214}};
+export { CAMP };
 export function campYard(q,put){
   const a=CAMP.logs, b=CAMP.firewood, n=Math.floor(q.goods.logs||0), m=Math.floor(q.goods.firewood||0);
   /* the first log is on the bench (woodlanding.js) */

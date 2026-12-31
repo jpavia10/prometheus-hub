@@ -116,7 +116,7 @@ export function driveMill(rig,run,powered=true,live=null) {
   rig("millSpinPinion",D.crank,D.axle,.075,p.pinion);
   rig("millSpinCrank",D.crank,D.axle,.818,p.pinion);
   rig("millSpinRod",D.crank,p.head,.857,p.angle);
-  rig("millSash",D.crank,p.head,.495);
+  rig("millSash",D.crank,p.head,D.line);
   rig("millGate",-1.35,1.277+.096*gate,.572);
   if (!run && !live) return;
   if(powered){
@@ -126,10 +126,10 @@ export function driveMill(rig,run,powered=true,live=null) {
       rig("millDrop",-1.35+.083*k,1.324-.41*k*k,.55+.069*k+.049*Math.sin(31*i),0,.46+k*.36);
     }
   }
-  rig("millDog",p.carriage,D.bed,.495);
+  rig("millDog",p.carriage,D.bed,D.line);
   if((live||powered)&&p.biting) for(let i=0;i<6;i++){
     const f=((p.phase/Math.PI+i/6)%1+1)%1;
-    rig("sawChip",D.crank-.06-f*.094,.238-f*f*.19,.495+Math.sin(i*5)*f*.15,0,1.05,7*f);
+    rig("sawChip",D.crank-.06-f*.094,.238-f*f*.19,D.line+Math.sin(i*5)*f*.15,0,1.05,7*f);
   }
 }
 

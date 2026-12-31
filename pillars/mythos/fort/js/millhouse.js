@@ -2,7 +2,7 @@
    building sites can erect the same beams that are visible in the finished mill. */
 import { MAT as M } from "./build.js";
 import { floor, lamp, barrel } from "./big.js";
-import { DRIVE as D, deckX, stageX } from "./milldrive.js";
+import { DRIVE as D, deckX, stageX, SKID, STAGE } from "./milldrive.js";
 
 const timber={m:M.PLANK,c:"#5f3624"}, oak={m:M.LOG,c:"#9b6340"}, iron={m:M.METAL,c:"#444145"};
 const stone={m:M.ASHLAR,c:"#b4a18a"}, plaster={m:M.PLASTER,c:"#e1c293"}, leather={m:M.PLANK,c:"#b97e44"};
@@ -120,14 +120,16 @@ function headrig(B){
 // of the pit, so that the next one is rolled straight over (sawcrew.js). And
 // before it two bearers, on which the boards are set down.
 function feeding(B,x,sx){
-  for(const u of [-.27,.27]){
-    B.bar([x+u,.276,.012],[x+u,.250,.415],.042,oak);
+  const [v0,h0]=SKID.back, [v1,h1]=SKID.front;
+  for(const s of [-1,1]){
+    const u=x+s*SKID.apart, q=sx+s*STAGE.apart;
+    B.bar([u,h0,v0],[u,h1,v1],SKID.thick,oak);
     if(B.lod===2)continue;
-    for(const v of [.045,.375])B.box(x+u,.018,v,.046,.232,.046,timber);
-    B.mid(()=>B.bar([x+u,.030,.075],[x+u,.215,.345],.026,oak));
-    B.box(sx+u,.018,.80,.044,.034,.19,oak);
+    for(const v of [v0+.033,v1-.040])B.box(u,.018,v,.046,h1-.018,.046,timber);
+    B.mid(()=>B.bar([u,.030,v0+.063],[u,h1-.035,v1-.070],.026,oak));
+    B.box(q,.018,STAGE.v,.044,STAGE.h-.018,.19,oak);
   }
-  B.mid(()=>B.box(x,.060,.045,.50,.030,.026,oak));
+  B.mid(()=>B.box(x,.060,v0+.033,2*SKID.apart-.04,.030,.026,oak));
 }
 
 export function millHouse(B,l,pits,pit){

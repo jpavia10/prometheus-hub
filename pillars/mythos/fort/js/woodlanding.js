@@ -1,14 +1,14 @@
 /* The camp landing. Gangs already own each load until they finish stacking.
    Draw that very load on the tackle, then let the yard ledger take over. */
 import { MAT as M } from "./build.js";
-import { BENCH } from "./bench.js"; import { campAt } from "./campcrew.js";
+import { BENCH, SITE, CAMP } from "./bench.js"; import { campAt } from "./campcrew.js";
 import { timberOrigin, localRig } from "./milldrive.js";
 
 const tau=Math.PI*2, oak={m:M.LOG,c:"#875632"}, dark={m:M.PLANK,c:"#593523"};
 const iron={m:M.METAL,c:"#414047"}, rope={m:M.LOG,c:"#dab272"};
 const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
 const mix=(a,b,t)=>a+(b-a)*t;
-const posts=[-.88,.51], center=-.185;
+const posts=SITE.posts, center=(posts[0]+posts[1])/2, beam=SITE.beam;
 const height=l=>l>3?1.027:.667;
 export const LANDING_PARTS={
   millSpinCable(B){B.box(0,0,0,.007,.001,.007,{...rope,s1:1});},
@@ -26,23 +26,26 @@ export const LANDING_PARTS={
 
 // Rough timber skids give way to a capstan and finally a braced lifting gantry.
 export function landing(B,l){
-  for(const x of [-.505,.135]){
-    B.bar([x,.094,.337],[x,.044,.953],.047,oak);
-    B.box(x,.018,.36,.076,.064,.081,dark);
-    for(const z of [.42,.86])B.box(x,.047,z,.028,.105,.03,iron);
+  const {skids,v,h:H,seat}=SITE;
+  for(const x of skids){
+    B.bar([x,H[0],v[0]],[x,H[1],v[1]],.047,oak);
+    B.box(x,.018,v[0]+.023,.076,.064,.081,dark);
+    for(const z of [v[0]+.083,v[1]-.093])B.box(x,.047,z,.028,.105,.03,iron);
   }
   // The rack stands out in front of the shed, where nothing hides it. Split
   // wood is behind it, along the edge (yardstock.js, CAMP).
-  for(const z of [.40,.80]){
-    B.box(-1.203,.026,z,.478,.036,.053,oak);
-    for(const x of [-1.427,-.984])B.box(x,.024,z,.028,.476,.038,dark);
+  const {x:rx,z:rz,c,pitch}=CAMP.logs;
+  for(const z of [rz-.20,rz+.20]){
+    B.box(rx,.026,z,c*pitch+.064,.036,.053,oak);
+    for(const s of [-1,1])B.box(rx+s*(c*pitch/2+.014),.024,z,.028,.476,.038,dark);
   }
   // From the landing up to the bench, and a third trestle for the long end.
-  for(const x of [-.45,.06])B.bar([x,.086,.36],[x,.162,.02],.040,oak);
+  for(const x of [skids[0]+.055,skids[1]-.075])B.bar([x,H[0]-.008,v[0]+.023],[x,.162,BENCH.z+.08],.040,oak);
   B.mid(()=>{
-    for(const q of [-1,1])B.bar([-.52-.05*q,.02,-.06+q*.085],[-.52+.03*q,.245,-.06-q*.055],.028,dark);
+    const e=BENCH.x-.82, z=BENCH.z;
+    for(const q of [-1,1])B.bar([e-.05*q,.02,z+q*.085],[e+.03*q,.245,z-q*.055],.028,dark);
     // A log to sit on when there is nothing to do.
-    B.log([.50,.054,.672],[1.04,.054,.672],.031,oak);
+    B.log([seat.u[0],.054,seat.v],[seat.u[1],.054,seat.v],.031,oak);
   });
   if(l<2){
     B.mid(()=>{
@@ -82,8 +85,8 @@ export function unloading(g,origin,length,ground,k) {
   const target=origin.yaw+Math.PI/2, turn=target-yaw;
   const high=g.b.level>=2, reach=ease((k-.03)/.84);
   const lift=high?ease(k/.33)*(1-ease((k-.68)/.32)):0;
-  const a=origin.yaw, x=origin.x+Math.cos(a)*center+Math.sin(a)*.627,
-    z=origin.z-Math.sin(a)*center+Math.cos(a)*.627;
+  const a=origin.yaw, x=origin.x+Math.cos(a)*center+Math.sin(a)*SITE.land,
+    z=origin.z-Math.sin(a)*center+Math.cos(a)*SITE.land;
   return {
     x:mix(g.bx+Math.sin(yaw)*off,x,reach),z:mix(g.by+Math.cos(yaw)*off,z,reach),
     h:mix(ground+.008+.052*length,origin.h+.166,reach)+lift*(g.b.level>3?.441:.24),
@@ -107,7 +110,7 @@ export function landLoad(T,L,g,name,length,k){
   T.push(T.kit(name),[a.x+s*a.length/2,a.h-.052*a.length,a.z+c*a.length/2,a.a],[0,-.01-g.sd,0,a.length]);
   if(g.b.level>=2){
     for(const side of [-1,1]){
-      const u=center+.30*side,v=.522, d=a.length*side*.32;
+      const u=center+.30*side,v=beam, d=a.length*side*.32;
       line(T,[a.x+d*s,a.h,a.z+d*c],
         [o.x+Math.cos(o.yaw)*u+Math.sin(o.yaw)*v,o.h+height(g.b.level)-.018,o.z-Math.sin(o.yaw)*u+Math.cos(o.yaw)*v]);
     }
@@ -124,7 +127,7 @@ export function campStock(rig,y){
 }
 
 // The drum on the right-hand post, low enough to be turned by hand.
-export const DRUM=.20, drumTurn=(l,k)=>tau*ease(k/.33)*(1-ease((k-.68)/.32))*(l>3?1.65:1);
+export const DRUM=SITE.drum, drumTurn=(l,k)=>tau*ease(k/.33)*(1-ease((k-.68)/.32))*(l>3?1.65:1);
 export function campWork(c,T,put,shown,stackTime,big=1){
   const {realm:R,L,S}=c;
   for(const y of R.yards?.values()||[]){
@@ -136,7 +139,7 @@ export function campWork(c,T,put,shown,stackTime,big=1){
     if(b.level>=2){
       const g=R.fellers.gangs.find(g=>g.id===b.id&&g.st==="stack"&&g.job!=="split");
       const k=g?g.t/stackTime:0;
-      rig("millSpinDrum",posts[1],DRUM,.61,drumTurn(b.level,k));
+      rig("millSpinDrum",posts[1],DRUM,beam+.088,drumTurn(b.level,k));
     }
     campAt(c,T,put,y,o,big);
   }
