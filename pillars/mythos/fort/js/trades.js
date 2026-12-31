@@ -1,7 +1,7 @@
 import { FULL, roomForOutput } from "./production.js";
 export { FULL };
 import { MILL_PARTS } from "./milliron.js";
-import { milling } from "./sawcrew.js";
+import { milling } from "./sawcrew.js"; import { WOOD_PARTS } from "./woodkit.js";
 import { crossSaw,sawChip } from "./bench.js"; import { glide, porter, beside } from "./gait.js";
 import { storeGoods, pendingInflow } from "./inventory.js";
 /* Making one thing out of another (Joseph, 23 Dec 2026: "raw timber plus processed planks", and on 23 Dec at night a whole web of goods). A workshop has a tray for what it needs. Its people fetch that from
@@ -255,7 +255,7 @@ export class Trades {
 
 /* ---------- seen ---------- */
 export const SAW = {
-  crossSaw, sawChip, ...MILL_PARTS,
+  crossSaw, sawChip, ...MILL_PARTS, ...WOOD_PARTS,
   /* a squared log on the trestles, .92 long about its middle, lines snapped along it with a chalked string */
   sawlog(B) { B.log([-.46, 0, 0], [.46, 0, 0], .056, { c: "#8a6545" }); B.fine(() => { for (const z of [-.022, .022]) B.box(0, .054, z, .90, .003, .004, { m: M.PLANK, c: "#e9dcc0", ao: 1, skip: "b" }); }); },
   /* the pit saw: a tall blade, a handle across at the top and another below */
