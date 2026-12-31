@@ -158,19 +158,19 @@ export class Crowd {
   }
   /* somebody who was not on the picture until now: at its edge, or while it is moved, he is simply there; in the middle of it he comes out of a door near by if there is one */
   enter(x, y, h) { const o = this.o, V = this.S; o.from = null; o.there = false; if (!o.calm || !(o.dt > 0)) return; const p = V.project(x, h, y), m = 8; if (p[0] < m || p[1] < m || p[0] > V.w - m || p[1] > V.h - m) { o.there = true; return; } if (!this.moving) o.from = this.doorBy(x, y, 3); }
-  /* After everybody: whoever was on the picture a moment ago and has nothing to do on it now. He finishes, stands a breath, and goes in at the nearest door; where there is none he waits a while to be wanted again, steps aside, and is gone. Nobody is cut off in the
+  /* After everybody: whoever was on the picture a moment ago and has nothing to do on it now. He finishes, stands a breath, and goes in at the nearest door; where there is none he steps aside, waits a while to be wanted again, and is gone. Nobody is cut off in the
      middle of it */
   leave(shown) {
     const o = this.o, V = this.S; for (const [key, q] of this.who) { if (q.seen === this.frame) continue; if (!(o.dt > 0) || !shown(V.project(q.x, q.h, q.y))) { this.who.delete(key); continue; }
-      if (q.bye === undefined) { q.stay = .25 + .5 * q.seed; q.bye = q.vis < .5 || q.way === 2 ? null : this.doorBy(q.x, q.y, 7) || this.aside(q, true); if (!q.bye) q.stay = 0; if (q.way !== 2) q.way = 0; }
+      if (q.bye === undefined) { q.stay = .25 + .5 * q.seed; q.linger = 0; q.bye = q.vis < .5 || q.way === 2 ? null : this.doorBy(q.x, q.y, 7) || this.aside(q); if (!q.bye) q.stay = 0; if (q.way !== 2) q.way = 0; }
       const to = q.bye, wait = (q.stay -= o.dt) > 0; let on = true; o.tall = .92 * q.s; o.gown = gowned(this.T, q.who); o.load = 0; o.old = q.old || 0; o.pace = .5; o.amble = true;
-      if (wait) follow(q, q.x, q.y, q.h, q.a, 40, q.last, null, o); else if (to && (q.way === 1 || q.tx !== to[0] || q.ty !== to[1])) { if (q.way !== 1) { q.tx = to[0]; q.ty = to[1]; q.way = 1; } follow(q, to[0], to[1], this.L.heightAt(to[0], to[1]) + .02, q.a, 1, q.ph, null, o); } else on = fade(q, o.dt);
+      if (wait) follow(q, q.x, q.y, q.h, q.a, 40, q.last, null, o); else if (to && (q.way === 1 || q.tx !== to[0] || q.ty !== to[1])) { if (q.way !== 1) { q.tx = to[0]; q.ty = to[1]; q.way = 1; } follow(q, to[0], to[1], this.L.heightAt(to[0], to[1]) + .02, q.a, 1, q.ph, null, o); } else if ((q.linger -= o.dt) > 0) follow(q, q.x, q.y, q.h, q.a, 40, q.last, null, o); else on = fade(q, o.dt);
       o.pace = 0; o.amble = false; if (!on) { this.who.delete(key); continue; } q.seen = this.frame; const e = grown(q); if (e < .02) continue; this.figure(q, q.who, 0, 0, 0, 0, 0, 0, q.sd, q.s * e, q.col, null, q.k * e); /* and he can still be tapped */ if (q.mark && this.castJobs && this.castJobs.has(q.mark)) V.hits.push([q.mark, q.x, q.h, q.y, q.k]); }
     this.frame++;
   }
 
   /* no door near by: a few steps out of the way, wherever there is room */
-  aside(q, wait) { if (wait) q.stay += 4 + 4 * q.seed; for (let i = 0; i < 5; i++) { const a = (q.seed + i * .2) * 2 * PI, d = 1.1 - .12 * i, x = q.x + Math.sin(a) * d, y = q.y + Math.cos(a) * d; if (this.clear(q.x, q.y, x, y, true)) return [x, y]; } return null; }
+  aside(q) { q.linger = 4 + 4 * q.seed; for (let i = 0; i < 5; i++) { const a = (q.seed + i * .2) * 2 * PI, d = 1.1 - .12 * i, x = q.x + Math.sin(a) * d, y = q.y + Math.cos(a) * d; if (this.clear(q.x, q.y, x, y, true)) return [x, y]; } return null; }
 
   /* ---------- where everybody is ---------- */
   /* who works where, over what is on the screen: only when the view has moved. A place that was there before stays the same one, and so does whoever has it */
