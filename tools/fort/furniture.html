@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><style id="hub-curtain">html{display:none!important}</style><script src="../../deck/access.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Furniture in rooms of any shape</title>
+<html lang="en"><head><style id="hub-curtain">html{display:none!important}</style><script src="../../deck/access.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Houses of any shape, floor by floor</title>
 <style>
 :root{color-scheme:dark;--g:#d8b25a;--k:#17130d;--p:#221c13;--l:#4a3d26;--t:#efe6d0;--s:#bfb08e}
 *{box-sizing:border-box}html,body{margin:0;background:var(--k);color:var(--t);font:15px/1.45 system-ui,sans-serif}
@@ -13,9 +13,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 h2{font:600 17px/1.3 Georgia,serif;color:var(--g);margin:22px 0 6px}canvas{display:block;width:100%;border-radius:10px;background:#0f0c08;touch-action:pan-y}
 #say{position:sticky;top:0;z-index:2;margin:14px 0 0;padding:10px 12px;border-radius:8px;background:#2c2416;border:1px solid var(--l);color:var(--t)}
 </style></head>
-<body><main><h1>Furniture in rooms of any shape</h1><p>Tap a tile to give it 0, 1, 2 or 3 storeys. Every floor gets its own rooms, and the furniture finds its own place. The walls, doors and stairs are only sketched.</p>
+<body><main><h1>Houses of any shape, floor by floor</h1><p>Tap a tile to give it 0, 1, 2 or 3 storeys. The walls, doors, windows and stairs are those of the game, and so is where the furniture stands.</p>
 <div class="set"><div id="tiles" role="group" aria-label="Storeys on every tile"></div><div>
 <div class="row"><label>What it is <select id="what"></select></label></div>
-<div class="row"><label>Tile size <input id="size" type="range" min="80" max="160" step="5" value="100"></label><span id="big"></span></div>
-<div class="row"><button class="b" id="again" type="button">Other rooms</button><button class="b" id="any" type="button">Any house</button></div>
+<div class="row"><label>Its level <input id="level" type="range" min="1" max="5" step="1" value="3"></label><span id="how"></span></div>
+<div class="row"><button class="b" id="door" type="button">Front door</button><button class="b" id="any" type="button">Any house</button></div>
 </div></div><div id="say" role="status" aria-live="polite"></div><div id="floors"></div></main><script type="module" src="furniture.js"></script></body></html>
