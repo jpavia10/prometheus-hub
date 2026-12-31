@@ -1,7 +1,8 @@
-import { Council, DAY } from "./kingdom-council.js";
-import { chart, chartPoint, jobs } from "./kingdom-chart.js";
+import { Council, DAY, SIDE } from "./kingdom-council.js";
+import { chart, jobs } from "./kingdom-chart.js";
 import { LANDING } from "./kingdom-land.js";
 import { Eye } from "./eye.js";
+import { makeTrade, track, drawMerchants, deliveryAt } from "./kingdom-trade.js";
 import { MAP } from "./land.js";
 
 const style=`
@@ -35,7 +36,13 @@ body[data-lookout]>:not(#view):not(#westhaven){visibility:hidden!important}
 #kingdom-atlas .k-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 #kingdom-atlas p{margin:8px 0;color:#d2d9cf;font:15px/1.42 system-ui}
 #kingdom-atlas output{display:block;color:#dec188;font:italic 16px/1.4 Georgia,serif;margin:10px 0}
-#kingdom-atlas .k-map{position:relative}
+#kingdom-atlas .k-marker{position:absolute;margin:-6px;border:2px solid #321806;background:#ffd166;width:12px;height:12px;transform:rotate(45deg);box-shadow:0 0 0 3px #ffecac75,0 3px 6px #101010;pointer-events:none}
+#kingdom-atlas .k-offer{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
+#kingdom-atlas .k-offer button{flex-shrink:0}
+#kingdom-atlas .k-offer:empty{display:none}
+#kingdom-atlas .k-offer span{color:#f1dcb8}
+#kingdom-atlas .k-offer + .k-actions{margin-top:8px}
+@media(max-width:750px){#kingdom-atlas:has(.k-offer>*) figure{max-width:min(100%,39dvh)}}
 @media(max-width:750px){#kingdom-atlas section{display:block}#kingdom-atlas figure{max-width:min(100%,47dvh);margin:auto}#kingdom-atlas aside{padding-top:14px}#kingdom-atlas .k-line{padding:5px 0}#kingdom-atlas h3{font-size:20px;margin:2px 0 4px}#kingdom-atlas button{padding:7px}#kingdom-atlas header{margin-bottom:10px;padding-bottom:9px}}
 `;
 function node(tag,text="",cls=""){
@@ -49,6 +56,8 @@ function row(left,middle,right){
 }
 export function installAtlas({W,C,goTo,liveUI,townSheet,setMode,choose,lookout}){
   const R=C.R, council=W.council=new Council(R.otherLands,R.t);
+  const trade=makeTrade(council,R);
+  C.T.also.merchants=(T,K,big)=>drawMerchants(council,C.T.also,T,K,big,R.t);
   const dialog=node("dialog");dialog.id="kingdom-atlas";dialog.setAttribute("aria-label","Atlas of the kingdoms");
   document.head.append(node("style",style));document.body.append(dialog);
   const head=node("header"), name=node("div"), day=node("small");
@@ -63,8 +72,9 @@ export function installAtlas({W,C,goTo,liveUI,townSheet,setMode,choose,lookout})
   prev.ariaLabel="Previous kingdom";next.ariaLabel="Next kingdom";nav.append(prev,select,next);
   const section=node("section"),figure=node("figure"),canvas=node("canvas"),panel=node("aside");
   const readout=node("output"), content=node("div"),actions=node("div","","k-actions");
-  figure.append(canvas);panel.append(content,readout,actions);section.append(figure,panel);
-  dialog.append(head,nav,section);
+  const markers=council.realms.map(()=>node("i","","k-marker")),offer=node("div","","k-offer");
+  figure.append(canvas,...markers);panel.append(content,readout,offer,actions);section.append(figure,panel);
+  dialog.append(head,nav,section);dialog.onclose=()=>C.perch?.();
   const jump=(x,y,z)=>{dialog.close();setMode("look");choose(null);goTo(x,y,z);};
   function dusk(){
     dialog.close();
@@ -84,10 +94,49 @@ export function installAtlas({W,C,goTo,liveUI,townSheet,setMode,choose,lookout})
       eye.pitch=Math.max(-.6,Math.min(.6,start[3]+(e.clientY-start[1])*.0025));
     };
     sky.onpointerup=sky.onpointercancel=()=>{start=null;};
-    sky.onclose=()=>{eye.leave();restore();delete document.body.dataset.lookout;sky.remove();};
+    sky.onclose=()=>{eye.leave();restore();delete document.body.dataset.lookout;
+      // Fort attaches its live notification to the frontmost dialog.
+      C.perch?.();
+      sky.remove();};
     sky.showModal();
   }
-  let selected=null,shown=-1;
+  let selected=null,shown=-1,lastOffer="";
+  function shipments(){
+    const trips=council.realms.map(r=>track(r,R.t));
+    trips.forEach((p,i)=>{
+      const dot=markers[i],r=council.realms[i];
+      dot.hidden=!p || (selected ? !p.foreign || selected!==r : p.foreign);
+      if(dot.hidden) return;
+      const [x,y]=p.foreign?[(p.x+.5)/SIDE,(p.y+.5)/SIDE]:[p.x/MAP,p.y/MAP];
+      dot.style.left=100*Math.max(.022,Math.min(.978,x))+"%";dot.style.top=100*Math.max(.022,Math.min(.978,y))+"%";
+    });
+    const r=selected||council.realms.find((r,i)=>trips[i]&&!trips[i].foreign&&r.c.convoy.phase==="offering")
+      ||council.realms.find((r,i)=>trips[i]&&!trips[i].foreign);
+    const q=r?.c.convoy;
+    const reason=q?.phase==="offering"?trade.refusal(r):"";
+    const key=[r?.land.id,q?.at,q?.phase,reason,r&&trips[council.realms.indexOf(r)]?.foreign].join();
+    if(key===lastOffer) return;
+    lastOffer=key;offer.replaceChildren();
+    if(!q) return;
+    const at=track(r,R.t);
+    const label=({outbound:"Inbound",offering:"Waiting",unloading:"Unloading",return:"Returning"})[q.phase];
+    const cargo=q.units?q.units+" "+q.good:q.paid+" gold";
+    offer.append(node("span",(at.sea?"Ship":"Caravan")+" · "+label+" · "+cargo));
+    if(!at.foreign) offer.append(button("View",()=>{
+      const here=track(r,R.t);
+      if(!here || here.foreign) return;
+      if(here.sea&&!here.travel){
+        const [x,y]=deliveryAt("sea");
+        jump((x+here.x)/2,(y+here.y)/2,Math.min(innerWidth/20,40));
+      }else jump(here.x,here.y,here.sea?42:65);
+    }));
+    if(q.phase==="offering"){
+      const pay=button(reason||"Buy · "+q.cost+" gold",()=>{
+        if(trade.buy(r)){C.keep();C.count();shipments();}
+      },true);
+      pay.disabled=!!reason;offer.append(pay);
+    }
+  }
   function facts(){
     shown=Math.floor(R.t/DAY);day.textContent="Day "+(shown+1)+"   ·   Separate save";
     if(!selected) return;
@@ -113,7 +162,7 @@ export function installAtlas({W,C,goTo,liveUI,townSheet,setMode,choose,lookout})
       actions.append(button("Diplomacy",()=>{dialog.close();liveUI.openInfluenceSheet();}),
         button("Home map",()=>{select.selectedIndex=0;show();}));
     }
-    facts();
+    facts();lastOffer="";shipments();
   }
   canvas.onclick=e=>{
     const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
@@ -129,7 +178,8 @@ export function installAtlas({W,C,goTo,liveUI,townSheet,setMode,choose,lookout})
   entry.lastChild.textContent="Atlas";entry.ariaLabel="Atlas";select.onchange=show;
   entry.onclick=()=>{show();dialog.showModal();};
   return ()=>{
-    council.advance(R.t);
+    council.advance(R.t);trade.advance(R.t);
+    if(dialog.open) shipments();
     if(dialog.open && shown!==Math.floor(R.t/DAY)) facts();
   };
 }

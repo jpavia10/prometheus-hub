@@ -122,7 +122,9 @@ function govern(map,land,c) {
   const queue=[...sites].sort((a,b)=>priority(b)-priority(a));
   for(const site of queue){
     const {good,at,level}=site;
-    const room=storageLimit(site)-s[good];
+    // Leave space for an unsold shipment coming back.
+    const away=c.convoy?.good===good ? c.convoy.units : 0;
+    const room=storageLimit(site)-s[good]-away;
     site.workers=room>0 && site.reserve>0 ? Math.min(labour,level*3+(good===reserve?8:good==="food"?6:1)) : 0;
     labour-=site.workers;
     const made=Math.max(0,Math.min(room,site.reserve,Math.floor(site.workers*map.yieldAt[good][at]*1.8)));
