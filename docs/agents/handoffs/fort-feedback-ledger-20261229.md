@@ -1123,13 +1123,21 @@ owner-accepted.
   except a next-horizon hint. Not yet Joseph-locked.
   [outstanding/assigned]
 
-**Developer sandbox (Joseph direction; isolation pending)**
+**Developer sandbox (Joseph direction; isolation/tools Joseph-agreed)**
 - Joseph wants a developer sandbox easily accessible from a
   menu: see all buildings and test everything without
   progression gating.
-- Pending Joseph decision on isolation/tools. Sebastian
-  recommends: separate sandbox save, unlimited resources/
-  population, time/weather/raid/event/research/influence
-  controls, and no contamination of normal progression.
-  Not yet Joseph-locked.
+- Joseph agreed the isolation/tools: separate sandbox save,
+  unlimited resources/population, time/weather/raid/event/
+  research/influence controls, and no contamination of normal
+  progression.
+  [outstanding/assigned]
+
+**Progression gates — town size, buildings, town hall (Joseph direction)**
+- Locked content/progression is gated under town size and
+  building certain buildings / leveling them to a point,
+  especially the town hall.
+- Pending Joseph decision: town hall as the central age gate
+  plus prerequisites, with the development rating secondary.
+  Sebastian recommendation, not yet Joseph-locked.
   [outstanding/assigned]
