@@ -1,5 +1,14 @@
 ## 2026-12-31 · Sebastian · Economy sheet counts + payday toast (fort185)
 
+## 2026-12-31 · Sebastian · The Fort, Duet furniture layer (fort188)
+
+PR #358 merged after #351 (fort187): furniture as its own layer for rooms of
+any shape and mix of storeys (`furnish.js`), never in a door/stair/path,
+switched on with `?furniture=1`; live buildings unchanged until Claude's
+floor plan (cottage first, Joseph lane correction 2026-12-31). Furnish tests
+14/14 locally; CI failures inherited from main only. Galaxy timing/acceptance
+still Joseph's.
+
 Economy & Batched Payday sheet no longer shows `undefined` for Households / Workers / Arrears: `renderEconomyLegibilitySummary()` now returns `householdCount`, `workerCount`, `workersInArrears`. Payday toast reads the real `runBatchedPayday()` contract (`executed`/`cyclePaid`/`unpaidWorkers`/`cycleUnpaid`) instead of nonexistent `ok`/`wagesPaid`/`arrearsCount`, so a run payday no longer reports "not due yet". Sequenced after raid fort183 and Neon PR14 fort184 as logged. Regression assertions in `proofs/unit/fort-raids-and-economy.test.mjs`.
 
 ## 2026-12-31 · Sebastian · Neon PR14 opening + four rulings (fort184)
