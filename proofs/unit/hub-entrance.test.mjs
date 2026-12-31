@@ -41,10 +41,20 @@ test('an enrollment wraps a different key each time and only opens with the righ
   assert.equal(key.extractable,false);
 });
 
-test('the guest worker includes all game modules and required shared files',()=>{
+test('the guest worker includes the playable game and required shared files',()=>{
   const sw=readFileSync('sw.js','utf8');
-  for(const file of files('pillars/mythos/fort/js').filter(file=>file.endsWith('.js')).concat(
-      'deck/access.js','deck/entrance.css','deck/entrance.js','pillars/mythos/fort/guest.webmanifest')){
+  // Follow main's imports and worker URLs. Standalone concept models and
+  // measurement studies have their own release gates and stay off devices.
+  const modules=new Set(['pillars/mythos/fort/js/main.js']);
+  for(const file of modules){
+    const source=readFileSync(file,'utf8');
+    for(const [,path] of source.matchAll(/["'`](\.\/[\w-]+\.js)["'`]/g)){
+      modules.add(join(dirname(file),path));
+    }
+  }
+  assert.ok(modules.has('pillars/mythos/fort/js/scene.js'));
+  for(const file of [...modules,'deck/access.js','deck/entrance.css','deck/entrance.js',
+      'pillars/mythos/fort/guest.webmanifest']){
     assert.ok(sw.includes('"./'+file+'"'),file);
   }
 });
