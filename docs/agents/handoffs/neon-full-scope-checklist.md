@@ -15,8 +15,8 @@ Drop folder for Sebastian: `1rh_YZLRKI921MUMyPt70cZoRcNv-Abgr`
 | **5** | Core Law 1–5 Enforcement in Live `Realm` (No-Worker-No-Output, OriginLedger Wiring, Goal Gift Removal) | **implemented** | PR #4 (`neon/fort-realm-core-laws`, stacked on PR #3) | `baseCampBeds` escape hatch removed (strict zero-worker); all 39 `GOALS` declare `envoy_wagon` arrival + event/ledger record (NOT rendered — goods still enter stores immediately); 34-entry `RECIPE` workshop outputs logged in `OriginLedger` incl. away path; baseline **45 → 0** independently reproduced; delivered core-laws test file was empty, Sebastian wrote real tests. |
 | **6** | Development Rating, Unlocks & King Attention | **contract-only** | PR #5 | Hidden defense rating, non-monotonic development rating/tiers/ledger, UnlockRegistry (locked-display modes), KingAttentionMachine gated at provisional dev 250. NOT wired into Realm/UI/raids; not visible/playable. |
 | **7** | Oppressor & Satire Guardrails (Data-Driven Regime Content Dial) | **contract-only** | PR #5 | 5 themes, 6 decrees × 3 explicitness levels (18 variants, Sebastian-read: ruler/regime only, 0 violations/borderline), validator. Default corrected to safest `subtle_archetype` pending Joseph ruling. NOT wired into game. Registry total 21, 0 unflagged. |
-| **8** | Raids, Defense Rating, Garrisoning & Celestial Judgment | **contract-ready** | PR #1 (inspector) -> PR #6 | Family 5 enforces non-combatant villagers, off-duty arming, shelter scoring, death vacancy. |
-| **9** | Research & Deep Economy (Batched Payday, Wages, Arrears) | **pending** | Queued: PR #6 / #7 | Provisional params (`economy.*`) registered. |
+| **8** | Raids, Defense Rating, Garrisoning & Celestial Judgment | **contract-only** | PR #6 | `raids-and-garrison.js`: garrison scoring (capacity-aware, Family 5), off-duty arm-first (unarmed never in combat), death vacancy, story raids, Celestial Judgment proposal (initiator/cooldown UNRESOLVED Joseph call, zero gold/reagent cost), post-raid reports/toasts. NOT wired into Realm/raids/rendering; not playable. |
+| **9** | Research & Deep Economy (Batched Payday, Wages, Arrears) | **contract-only** | PR #6 | `deep-economy-research.js`: research catalog covers **5 building keys of 138 live TYPES** (not every building; `university` proposed, `lumber` live id), armory stock/issue/upgrades, batched payday + arrears with gold conservation. Ledger shapes corrected by Sebastian (Neon version recorded 0 events). NOT wired into Realm/UI; not visible/playable. |
 | **10** | Influence & Non-Lethal Outlets (Inter-Land Stages) | **pending** | Queued: PR #7 / #8 | Provisional params (`influence.stage_thresholds`) registered. |
 | **11** | 1300 Realism Scaling & Early Grace Threshold | **pending** | Queued: PR #8 | Provisional param (`realism.early_grace_dev_threshold`) registered. |
 | **12** | Parallel Track: NPC Identity Library (500 × 5 Batches) | **pending** | Queued: Parallel Batch 001 | Spec read (`neon-npc-identity-library-20261230.md`); Batch 001 (40 × 5 = 200 portraits + style bible + manifest) queued next. |
@@ -29,7 +29,7 @@ Drop folder for Sebastian: `1rh_YZLRKI921MUMyPt70cZoRcNv-Abgr`
 ## Standing Constraints Verified
 - **Joseph-locked constants untouched**: base food cap `700`; hand caps (`stone 2`, `beams never`, `planks 4`, `gold 200`); carrying capacities untouched.
 - **512 Argus plates**: untouched.
-- **Provisional constants**: 19 entries in `provisional-config.js` (incl. opening wagon templates + camp cost, moved into the single registry by Sebastian during integration) (`PROVISIONAL — NOT JOSEPH-APPROVED`).
+- **Provisional constants**: 21 entries in `provisional-config.js` (incl. opening wagon templates + camp cost, moved into the single registry by Sebastian during integration) (`PROVISIONAL — NOT JOSEPH-APPROVED`).
 - **PR hygiene**: Neon commits locally and drops `.patch` + `.md` to Drive for Sebastian to review & merge; never pushes or merges directly.
 
 
@@ -37,3 +37,5 @@ Sebastian integration correction: default bedsPerStartingHouse was 4 (population
 
 
 Sebastian integration note: species yields moved into provisional registry as forest.species_yields (registry total 20, 0 unflagged); season counter persisted so repeated advanceSeason calls do not replay identical RNG. CONTRACT-ONLY: forest/physics modules are not wired into live Realm/rendering; species distinctness and rope/log physics are data/kinematics only, not visible in game yet. No screenshot/worst-frame/handset claim.
+
+Sebastian integration note (PR #6): registry total **21, 0 unflagged** (Neon checklist said 18 — stale; PR #6 adds no new registry entries, it reuses `raids.garrison_defense_weight`, `raids.celestial_judgment_cooldown_sec`, `economy.payday_interval_days`, `economy.arrears_morale_penalty`, plus flagged provisional tables in-module). CONTRACT-ONLY: neither module is imported by Realm/fort boot/rendering; no screenshot/worst-frame/handset claim. Celestial Judgment initiator remains an unresolved Joseph call — the shipped default is a labeled proposal, not a lock.
