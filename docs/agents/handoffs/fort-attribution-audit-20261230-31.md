@@ -53,6 +53,9 @@ adoption from a paste alone.
    vision synthesis are SEB unless Joseph explicitly approved them.
 6. **Worker claims are not Joseph acceptance.** Merged/live/tested/hash-verified
    claims below are WORKER unless Joseph played/accepted on device.
+   Fort186 refresh: PR14/PR15/Economy merges and live stamp are WORKER state;
+   Joseph device acceptance remains owed across opening, economy, raids,
+   Town Rating, dropdown, and walking.
 7. **Recent ChatGPT material explicitly adopted (2026-12-31).** Joseph, in his
    own typed words: "Everything I just pasted from ChatGPT should be treated
    as the truth though because ChatGPT is understanding is becoming very clear
@@ -193,6 +196,11 @@ adoption from a paste alone.
 | 104 | Less repetitive auditing/documentation, less unconfirmed-assumption development; more foundations, gameplay/visual verification, discard willingness, player-visible value per AI usage | J-ADOPTED:ChatGPT (2026-12-31) | Process direction, not Joseph-authored wording |
 | 105 | No another enormous planning exercise; one authoritative source of truth, then coordinated implementation | J-ADOPTED:ChatGPT (2026-12-31) | Correct |
 | 106 | Hold major architectural changes until Joseph approves document; engineering volume ≠ game quality | J-ADOPTED:ChatGPT (2026-12-31) | Hold scope: major architecture only |
+| 107 | Day/night toggle reel; "Its not a joke to me lol I like it" | J-DIRECT typed + supplied reel | Serious UI request; eclipse application SEB; filed PR #393; not implemented |
+| 108 | Neon PR15 report (phantom economy, envoy, persistence, tests, SwiftShader frames) | J-PASTE:Neon + WORKER audit/merge PR #394 fort186 | Extra king stages corrected to provisional; frames not phone evidence |
+| 109 | Economy undefined/payday root cause and fix | WORKER, merged PR #392 fort185 | Superseded in part by automatic payday fort186; handset proof owed |
+| 110 | Duet: merge 351 then 358, 351 includes 343, freeze 1.3s→0.3s no-GPU, Galaxy test after merge | J-PASTE:Duet screenshot | Not Joseph adoption; PRs open pending audit/rebase onto fort186 |
+| 111 | Governing document itself approved by Joseph | UNKNOWN / not yet | Adoption covers ChatGPT process text; document approval pending, major architecture held |
 
 ## Submitted-file verdicts
 
