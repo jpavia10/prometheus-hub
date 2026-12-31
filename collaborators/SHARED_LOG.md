@@ -1,5 +1,14 @@
 ## 2026-12-31 · Sebastian · Economy sheet counts + payday toast (fort185)
 
+## 2026-12-31 · Sebastian · The Fort, Duet furniture layer (fort188)
+
+PR #358 merged after #351 (fort187): furniture as its own layer for rooms of
+any shape and mix of storeys (`furnish.js`), never in a door/stair/path,
+switched on with `?furniture=1`; live buildings unchanged until Claude's
+floor plan (cottage first, Joseph lane correction 2026-12-31). Furnish tests
+14/14 locally; CI failures inherited from main only. Galaxy timing/acceptance
+still Joseph's.
+
 Economy & Batched Payday sheet no longer shows `undefined` for Households / Workers / Arrears: `renderEconomyLegibilitySummary()` now returns `householdCount`, `workerCount`, `workersInArrears`. Payday toast reads the real `runBatchedPayday()` contract (`executed`/`cyclePaid`/`unpaidWorkers`/`cycleUnpaid`) instead of nonexistent `ok`/`wagesPaid`/`arrearsCount`, so a run payday no longer reports "not due yet". Sequenced after raid fort183 and Neon PR14 fort184 as logged. Regression assertions in `proofs/unit/fort-raids-and-economy.test.mjs`.
 
 ## 2026-12-31 · Sebastian · Neon PR14 opening + four rulings (fort184)
@@ -27,6 +36,10 @@ GitHub's browser, no graphics chip, 384 by 832, main (fort186) against this: to 
 ## 2026-12-30 · Astra · The entrance and guest links
 
 [Access and testing](../docs/architecture/HUB-ACCESS.md). First Fire now travels through the harbor to the bronze seal. All 72 HTML entries reached the password screen in a clean local Chromium profile. Tested the seven-day limit, cross-tab lock, Kin workspaces, a wall placed in a guest Fort and offline reload. No physical handset measurement. Keep the enrollment, invitation fragments and browser sessions out of screenshots and test logs. The published source is public.
+
+## 2026-12-30 · Claude Duet · The Fort, furniture as its own layer (3 of 3)
+
+[The form a floor plan hands its rooms over in, the rules, and what was measured](../docs/agents/handoffs/duet-furniture.md). `furnish.js` puts furniture by rule into rooms of any shape on any mix of storeys: never in a door, on a stair or in the way between them. Nothing changes in the live game until Claude's floor plan is there; `?furniture=1` shows it in today's houses and `tools/fort/furniture.html` in any house you tap together.
 
 ## 2026-12-30 · Claude · Fort 181, lighter shadows on slow phones
 
