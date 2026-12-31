@@ -23,9 +23,9 @@ import {
   createUnlockSplashController,
 } from "../../pillars/mythos/fort/js/fort-live-ui.js";
 
-test("PR #9 Audit: provisional registry has 22 flagged entries and satire_explicitness defaults to subtle_archetype", () => {
+test("PR #9 Audit: provisional registry has 27 flagged entries and satire_explicitness defaults to subtle_archetype", () => {
   const audit = auditProvisionalRegistry();
-  assert.equal(audit.count, 22, `Expected 22 provisional constants, got ${audit.count}`);
+  assert.equal(audit.count, 27, `Expected 27 provisional constants, got ${audit.count}`);
   assert.equal(audit.unflaggedCount, 0);
   assert.equal(getProvisional("oppressor.satire_explicitness"), "subtle_archetype");
   assert.equal(new OppressorRegimeController().explicitness, "subtle_archetype");
@@ -286,4 +286,133 @@ test("Ruling 4: snapshotRealmDevelopmentInputs counts ONLY real buildings (exclu
   const R = { res: { gold: 160 }, folk: 34 };
   const inputs = snapshotRealmDevelopmentInputs(R, [...realBuildings, ...wallsAndRoads]);
   assert.deepEqual(inputs, { wealth: 160, population: 34, buildings: 10, upgrades: 0 });
+});
+
+test("PR #15 Priority 2: zero invented hh_camp_elders/wrk_camp_feller, no on-demand payday button, no instant +12 Trade Envoy", () => {
+  const uiSrc = readFileSync(new URL("../../pillars/mythos/fort/js/fort-live-ui.js", import.meta.url), "utf8");
+  assert.doesNotMatch(uiSrc, /hh_camp_elders/, "Invented hh_camp_elders must be removed");
+  assert.doesNotMatch(uiSrc, /wrk_camp_feller/, "Invented wrk_camp_feller must be removed");
+  assert.doesNotMatch(uiSrc, /Run Batched Payday/, "On-demand payday button must be removed");
+  assert.doesNotMatch(uiSrc, /ol\.applyInfluenceAction\(land\.id,\s*"trade_dependence",\s*12\)/, "Instant +12 Trade Envoy must be removed");
+
+  const R = { res: { gold: 120 }, folk: 9, t: 0, originLedger: new OriginLedger() };
+  const sys = ensureRealmLiveSystems(R);
+  assert.equal(sys.deepEconomy.households.size, 0, "Empty town starts with 0 households");
+  assert.equal(sys.deepEconomy.workers.size, 0, "Empty town starts with 0 workers");
+});
+
+test("PR #15 Priority 2: physical Trade Envoy requires named person + gold cost + travel time + return, and persists across Realm save/reload + v0 migration", async () => {
+  const { Realm, LIVE_SYSTEMS_SCHEMA_VERSION, migrateLiveSystemsSave } = await import("../../pillars/mythos/fort/js/realm.js");
+  const w = {
+    plot: { x0: 2490, y0: 2490 },
+    town: () => [{ id: "h1", type: "house", x: 2500, y: 2500, level: 1 }],
+    name: () => 0, bigAt: () => null, stack: () => 0, steps: () => 0,
+    h: () => 0, top: () => 0, wet: () => false, steep: () => false,
+  };
+  const r = new Realm(w);
+  assert.equal(r.deepEconomy.households.size, 0);
+  assert.equal(r.deepEconomy.workers.size, 0);
+
+  const landId = [...r.otherLands.lands.keys()][0];
+  const startGold = r.res.gold;
+  const envoy = r.opening.refugees[0];
+
+  /* Dispatch named envoy -> deducts 15g immediately, ZERO instant influence */
+  const disp = r.otherLands.dispatchTradeEnvoy({
+    landId,
+    envoy,
+    goldCost: 15,
+    baseInfluence: 12,
+    store: r.res,
+    originLedger: r.originLedger,
+    assignmentRegistry: r.assignments,
+    day: 0,
+  });
+  assert.equal(disp.ok, true);
+  assert.equal(r.res.gold, startGold - 15);
+  assert.equal(r.otherLands.lands.get(landId).influence, 0, "Influence must NOT be granted instantaneously");
+  assert.equal(r.otherLands.getBusyEnvoyIds().has(envoy.id), true);
+
+  /* Double-dispatch of busy envoy must fail */
+  const dup = r.otherLands.dispatchTradeEnvoy({ landId, envoy, goldCost: 15, store: r.res, day: 0 });
+  assert.equal(dup.ok, false);
+  assert.equal(dup.reason, "envoy_already_away");
+
+  /* Mutate ratings/oppressor dial and save -> reload round-trip */
+  r.devLedger.update({ wealth: 160, population: 18, buildings: 8, upgrades: 0 }, { day: 1, reason: "test" });
+  r.oppressorRegime.setExplicitness("pointed_satire");
+  const saved = JSON.parse(JSON.stringify(r.save()));
+  assert.equal(saved.liveSystemsVersion, LIVE_SYSTEMS_SCHEMA_VERSION);
+  assert.ok(saved.liveSystems && saved.liveSystems.otherLands && saved.liveSystems.devLedger);
+
+  const restored = new Realm(w, saved);
+  assert.equal(restored.oppressorRegime.explicitness, "pointed_satire");
+  assert.equal(restored.devLedger.current.score, r.devLedger.current.score);
+  assert.equal(restored.otherLands.getBusyEnvoyIds().has(envoy.id), true, "In-transit envoy must persist across save/reload");
+
+  /* Advance simulation days via Realm.step until envoy arrives and returns */
+  const arrivalDay = disp.transit.arrivalDay;
+  const returnDay = disp.transit.returnDay;
+  restored.t = arrivalDay * 60 - 1;
+  restored.step(2);
+  assert.ok(restored.otherLands.lands.get(landId).influence > 0, "Influence granted on physical arrival day");
+  assert.equal(restored.otherLands.getBusyEnvoyIds().has(envoy.id), true, "Envoy still returning until returnDay");
+
+  restored.t = returnDay * 60 - 1;
+  restored.step(2);
+  assert.equal(restored.otherLands.getBusyEnvoyIds().has(envoy.id), false, "Envoy returned home on returnDay");
+
+  /* Explicit v0 legacy save migration test */
+  const mig = migrateLiveSystemsSave({ v: 1, res: { gold: 90 } });
+  assert.equal(mig.version, LIVE_SYSTEMS_SCHEMA_VERSION);
+  assert.equal(mig.migratedFrom, 0);
+});
+
+test("PR #15 audit: automatic payday actually moves treasury gold; sync prunes demolished houses/unassigned workers", async () => {
+  const { Realm, syncDeepEconomy } = await import("../../pillars/mythos/fort/js/realm.js");
+  let blocks = [{ id: "h1", type: "house", x: 2500, y: 2500, level: 1 }];
+  const w = {
+    plot: { x0: 2490, y0: 2490 },
+    town: () => blocks,
+    name: () => 0, bigAt: () => null, stack: () => 0, steps: () => 0,
+    h: () => 0, top: () => 0, wet: () => false, steep: () => false,
+  };
+  const r = new Realm(w);
+  r.opening.markEstablished();
+  r.assignments.byPerson.clear(); r.assignments.byBuilding.clear();
+  r.assignments.assign("lumber", "refugee_04");
+  const goldBefore = r.res.gold;
+  r.t = 7 * 60 - 1;
+  r.step(2);
+  assert.equal(r.deepEconomy.households.size, 1);
+  assert.equal(r.deepEconomy.workers.size, 1);
+  assert.equal(r.deepEconomy.workers.get("refugee_04").workplaceId, "lumber");
+  /* wage 4 out, rent 2 back, tax floor(2*0.1)=0 => treasury -2, household +2 */
+  assert.equal(r.res.gold, goldBefore - 2, "payday must move treasury gold");
+  assert.equal([...r.deepEconomy.households.values()][0].gold, 2);
+  assert.equal(r.deepEconomy.lastPaydayDay, 7);
+  /* Demolish house + unassign: household/worker pruned, household gold returns */
+  blocks = [];
+  r.assignments.unassignPerson("refugee_04");
+  syncDeepEconomy(r);
+  assert.equal(r.deepEconomy.households.size, 0);
+  assert.equal(r.deepEconomy.workers.size, 0);
+  assert.equal(r.deepEconomy.treasuryGold, goldBefore, "household gold returns to treasury on prune");
+});
+
+test("PR #15 audit: envoy gold records from warehouse ledger location", async () => {
+  const { Realm } = await import("../../pillars/mythos/fort/js/realm.js");
+  const w = {
+    plot: { x0: 2490, y0: 2490 },
+    town: () => [],
+    name: () => 0, bigAt: () => null, stack: () => 0, steps: () => 0,
+    h: () => 0, top: () => 0, wet: () => false, steep: () => false,
+  };
+  const r = new Realm(w);
+  r.originLedger.recordCreation({ commodity: "gold", qty: 100, originType: "starting_wagon", originRef: { eventId: "test" }, location: { kind: "warehouse", id: "main" }, tick: 0 });
+  const landId = [...r.otherLands.lands.keys()][0];
+  const disp = r.otherLands.dispatchTradeEnvoy({ landId, envoy: r.opening.refugees[0], goldCost: 15, store: r.res, originLedger: r.originLedger, day: 0 });
+  assert.equal(disp.ok, true);
+  assert.equal(disp.transit.ledgerRecorded, true);
+  assert.equal(r.originLedger.locationQty({ kind: "offmap_transit", id: landId }, "gold"), 15);
 });
