@@ -7,6 +7,5 @@ for name, ref, port in (("main", "origin/main", 8393), ("ours", "origin/duet/for
     sh(f"git worktree add -f --detach /tmp/{name} {ref} && cd /tmp/{name} && git log --oneline -1")
     subprocess.Popen(["python3", "-m", "http.server", str(port), "--bind", "127.0.0.1"], cwd=f"/tmp/{name}", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(2)
-for name, port in (("main", 8393), ("ours", 8394)): subprocess.run(f"timeout 150 python3 tools/fort/shoot_opening.py {name} http://127.0.0.1:{port}/", shell=True)
 for size in ("384 832", "1280 720"):
     for name, port in (("main", 8393), ("ours", 8394)): subprocess.run(f"timeout 240 python3 tools/fort/enter_walk.py {name} http://127.0.0.1:{port}/ {size}", shell=True)
