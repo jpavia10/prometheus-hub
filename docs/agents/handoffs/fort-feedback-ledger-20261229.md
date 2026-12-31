@@ -63,6 +63,19 @@ Implementation alone is NOT owner acceptance.
   rating pressure pauses/decays so retraining can compound.
   [Fort 167 trial implemented, tuning and acceptance open](astra-raid-trial.md)
 
+### 2026-12-31 · Astra raid numbers in ordinary game (Joseph ruling)
+- Joseph picked Astra's raid numbers over Neon's and directed that they move
+  from the raid trial into the normal game; Sebastian integrates. Joseph may
+  still change them after he plays, so tuning remains provisional.
+- Wall check filed with the integration: barracks + 110 level-1 walls + Lord
+  Joseph, no soldiers/enclosure/wealth = defense 178 and ceiling 18 (mean
+  seeded draw about 9.4; full ceiling is the rare 6% draw). The often-quoted
+  19 needs about +12 wealth pull (for example 500 gold gives +11 and ceiling
+  19). Enclosed level-1 walls reach 203/ceiling 20; level-2 walls reach
+  235.8/ceiling 23, or 260.8/ceiling 26 enclosed. Walls therefore do raise
+  raid pressure proportionally and can outweigh an absent garrison.
+- Status: implemented in ordinary raids; owner play/acceptance pending.
+
 ### 2026-12-29 · Civic defenses (direct)
 - Town hall arrows, keep barrage and mage tower frost fire
   [implemented and tested locally](astra-raid-trial.md). Integration and playtest pending.

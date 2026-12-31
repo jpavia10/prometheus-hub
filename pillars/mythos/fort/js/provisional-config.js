@@ -144,6 +144,13 @@ const REGISTRY = Object.freeze({
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph approval on proximity vs defensive-quality weighting during villager garrisoning",
   },
+  "raids.astra_balance": {
+    value: Object.freeze({ firstRating: 45, musterSec: 90, recoverySec: 900, easeSec: 600, ceilingSlope: 0.095, fullStrengthChance: 0.06 }),
+    unit: "raid_balance",
+    section: "Section 8",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph chose Astra raid numbers over Neon for ordinary play on 2026-12-31 and may change them after he plays",
+  },
   "raids.celestial_judgment_cooldown_sec": {
     value: 300,
     unit: "seconds",
