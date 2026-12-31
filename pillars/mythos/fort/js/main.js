@@ -590,7 +590,7 @@ function lookFromArmy(p, x, y) { const D = C.R.lair; if (D && D.on && S.cam.z > 
 /* every town and the coast in one view, clear of the buttons on the right: how far the towns reach across the screen, whichever way it is turned */
 const reach = () => { if (!S.right) S.view(); let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const p of L.plots) { const dx = p.center[0] - 2500, dy = p.center[1] - 2500, u = dx * S.right[0] + dy * S.right[2], v = dx * S.fwd[0] + dy * S.fwd[2]; a = Math.min(a, u - 540); b = Math.max(b, u + 540); c = Math.min(c, v - 760); d = Math.max(d, v + 560); } return { u: (a + b) / 2, v: (c + d) / 2, w: b - a, h: d - c }; };
 const fitZoom = () => { const r = reach(); return Math.min((innerWidth - 84) / r.w, (innerHeight - 170) / (r.h * .86)); };
-function size() { const vv = window.visualViewport, w = Math.max(1, Math.round((vv && vv.width) || innerWidth)), h = Math.max(1, Math.round((vv && vv.height) || innerHeight)); S.resize(w, h, pixels(level(), devicePixelRatio || 1)); wake(); }
+function size() { const vv = window.visualViewport, w = Math.max(1, Math.round((vv && vv.width) || innerWidth)), h = Math.max(1, Math.round((vv && vv.height) || innerHeight)); S.resize(w, h, pixels(level(), devicePixelRatio || 1, TEST || prefs.quality !== "auto" ? 1 : (S.eye ? D.street : D).thin)); wake(); }
 /* which of the detail levels is in use: his choice, or what this device has shown it can do. A test always draws the same */ function level() { return TEST ? 5 : levelOf(prefs.quality, (S && S.eye ? D.street : D).level); } function finely() { S.detail(LEVELS[level()]); size(); }
 
 /* ---------- the clock ---------- */
