@@ -1,0 +1,65 @@
+# Walking and entering, smooth
+
+Branch `duet/fort-walk-smooth`, from main. For Sebastian to integrate. No release stamp in it. Joseph's order of 30 December, part 1.
+
+Drawing only. No building, door, stair, room, person's step, rule or number of the game is changed. `homes.js`, `site.js`, `sites.js`, `crowd.js`, `scene.js`, `still.js` and `ruler.js` are untouched.
+
+## What was heavy, and what is done about it
+
+| Where | Cause | Now |
+|---|---|---|
+| Every picture on foot | A phone held upright sees 19 degrees to each side. The game drew what stood all around him, half a million triangles, and people and carts up to 1,700 tiles off (about 140,000 triangles of them). | It draws what he can see. The lists are made for a little more than that, and again after 1.6 tiles or a quarter turn. People end where the haze ends. Buildings beyond 8 tiles, small things beyond 18, use the plainer model the game already has. |
+| At a door, going in, on the stairs | Each step of a swinging door listed the town again and drew all shadows again, 34 to 39 times for a door and a stair. | A door moves only itself. The town is listed again only because he moved. |
+| Shadows | Whenever he moved, everything within 45 tiles was drawn into the shadow map, in the same picture as the new lists. | Only what can throw a shadow into his view, with the plainer model beyond the nearest houses, and in the picture after the lists, never both in one. |
+| His step | He is moved ten times a second and the camera ran after him, a third of all pictures went forward unevenly. | The camera follows a line between two of those steps. His own movement is unchanged (`realm.js` is not touched). |
+
+`crowd.js` needs no change for this.
+
+## Numbers
+
+The same route each time, at 384 by 832, fort hour 16:00, Joseph's town: down the street, to the door, through it, to the stairs, up them. "Slowest 5%" is the time of a whole frame that 5 in 100 frames are slower than.
+
+| Slowest 5%, ms | street | to the door | through it | to the stairs | up them | whole route |
+|---|---|---|---|---|---|---|
+| Tavern, before | 59 | 68 | 55 | 65 | 66 | **66** |
+| Tavern, now | 30 | 29 | 26 | 31 | 31 | **29** |
+| Inn, before | 63 | 71 | 54 | 75 | 76 | **70** |
+| Inn, now | 31 | 31 | 30 | 34 | 33 | **32** |
+| Warehouse, before | 53 | 75 | 42 | 67 | 68 | **62** |
+| Warehouse, now | 23 | 22 | 23 | 28 | 28 | **23** |
+
+| | tavern | inn | warehouse |
+|---|---|---|---|
+| Triangles in a usual picture | 489k → 194k | 515k → 187k | 477k → 147k |
+| Times the town was listed on the way | 94 → 26 | 94 → 30 | 92 → 26 |
+| Steps forward that were uneven | 33% → 0 to 2% | same | same |
+
+**These are not from Joseph's phone.** They are a model of a slow phone: the game's own script timed on a test machine and taken three times, plus 0.12 ms a draw and 8 ms for each 100,000 triangles, which is the model of the Fort 179 note. What it draws and how often it lists are counted, not modelled. Read the numbers as "less than half the work", not as frames a second.
+
+GITHUB_NUMBERS
+
+**The freezes of 0.12 to 0.26 seconds** that I reported before were made by my own measuring. It built the rooms on the same thread as the picture. In a browser a worker builds them, and with a worker in the measurement they are gone, before and after.
+
+## How to measure it on the Galaxy
+
+"Test the speed on this phone" (on the sheet "Hour and season") now also walks: "Walking, street" and "Walking, through a door". Run it once on the live version and once with this in. Those are the numbers that count.
+
+`tools/fort/walk_speed.py` times the same walk in any real browser.
+
+## What stays the same to the eye
+
+The same places drawn before and after, people hidden: 0.05 to 0.17% of the pixels differ clearly. They are edges of far roofs and far leaves where the plainer model is used. Pictures: `artifacts/screenshots/duet-walk/`.
+
+## Checked
+
+- `proofs/unit/mythos-fort-sight.test.mjs`, new, 8 tests: nothing he can see is left out (tested by real projection from many places and turns), no shadow is missing, near things whole, lists and shadows never in one picture, he rises with a slope, a swinging door lists nothing.
+- The Fort's unit tests: SUITE_NUMBERS
+
+## Not in here
+
+The rest of `duet/fort-indoors` (604ea0b7) stays there: the warehouse rooms, smaller people, porters, the smoother walk and the buttons. The walk and the buttons come in the next pull request, about the controls. The rooms and the scale are Claude's now, so that branch should not be merged.
+
+## For Claude and Sebastian
+
+- Merge by merge, no rebase. `sw.js` has one new file in its list, `pace.js`.
+- When the new buildings come: a door that moves must not set `S.dirty` or `S.shadowDirty` while he is on foot. That was the largest single cause at a door.
