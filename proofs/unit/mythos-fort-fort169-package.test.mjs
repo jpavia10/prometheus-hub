@@ -276,7 +276,7 @@ test("D4: Dev defense-rating readout calibrates side-by-side against Astra fort1
   );
 
   const data = computeDefenseRating(R);
-  assert.match(data.proposalNotice, /PROPOSAL/i);
+  assert.match(data.proposalNotice, /ASTRA RAID NUMBERS LIVE.*PROVISIONAL/i);
   assert.ok(data.neonProposal, "neonProposal should be present");
   assert.ok(data.calibration, "calibration side-by-side should be present");
   assert.equal(data.calibration.anchors.length, 4, "Should have 4 anchor rows (50, 120, 500, This town)");
@@ -287,10 +287,10 @@ test("D4: Dev defense-rating readout calibrates side-by-side against Astra fort1
   const el = makeEl();
   const nodes = renderDefenseRatingSheet(el, data, { onRefresh: () => {}, onClose: () => {} });
   const text = nodes.map(textOf).join(" ");
-  assert.match(text, /ASTRA.*TRIAL|RAID TRIAL/i);
+  assert.match(text, /ASTRA LIVE/i);
   assert.match(text, /NEON.*PROPOSAL|CALIBRATED/i);
-  assert.match(text, /LIVE REALM/i);
-  assert.match(text, /Anchor.*Astra trial.*Neon prop/i);
+  assert.match(text, /NEXT RAID/i);
+  assert.match(text, /Anchor.*Astra live.*Neon prop/i);
 });
 
 test("D5: Town news phone legibility (count, reopened hearings, Event history) and anti-auto-settle guard", () => {

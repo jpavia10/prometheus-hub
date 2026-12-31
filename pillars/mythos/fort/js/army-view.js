@@ -241,7 +241,7 @@ export function computeArmyDefenseView(R) {
     ? raidObj.at
     : (Number.isFinite(dr?.live?.nextRaidInSec) && dr.live.nextRaidInSec > 0 ? dr.live.nextRaidInSec : null);
   const nextRaidMin = rawEtaSec != null ? rawEtaSec / 60 : null;
-  const expectedRaiders = Math.max(1, Math.round(dr?.live?.size || dr?.proposed?.size || 3));
+  const expectedRaiders = Math.max(1, Math.round(((dr?.proposed?.minRaiders || 2) + (dr?.proposed?.ceiling || dr?.live?.size || 3)) / 2));
   const tierLabel = dr?.tierBand || "Fortified";
   const wealthPull = Math.round(dr?.wealthPull || 0);
   const defScore = Math.round(dr?.defenseScore || 0);

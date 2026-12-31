@@ -174,7 +174,7 @@ test("fort163 D2: hidden defense rating readout computes defenses + wealth pull 
   R.man("knight", 0, 2502, 2501);
 
   const rating = computeDefenseRating(R);
-  assert.match(rating.proposalNotice, /PROPOSAL/i);
+  assert.match(rating.proposalNotice, /ASTRA RAID NUMBERS LIVE.*PROVISIONAL/i);
   assert.ok(rating.defenseScore > 100);
   assert.ok(rating.wealthPull > 0);
   assert.equal(rating.combinedRating, Math.round((rating.defenseScore + rating.wealthPull) * 10) / 10);
@@ -203,8 +203,8 @@ test("fort163 D2: hidden defense rating readout computes defenses + wealth pull 
   const el = makeMockEl();
   const nodes = renderDefenseRatingSheet(el, withKeep, {});
   const text = nodes.map((n) => n.text()).join(" ");
-  assert.match(text, /PROPOSAL/i);
-  assert.match(text, /LIVE REALM\.JS/i);
+  assert.match(text, /PROVISIONAL/i);
+  assert.match(text, /NEXT RAID/i);
 });
 
 test("fort163 D3: post-raid report tracks fell (with kin), mended, looted, wonBack, and persists across save/restore", () => {
