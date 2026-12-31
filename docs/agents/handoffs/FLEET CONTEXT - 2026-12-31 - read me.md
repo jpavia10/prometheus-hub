@@ -1,5 +1,25 @@
 # FLEET CONTEXT — 2026-12-31 — read me
 
+## SUPERSEDED ARCHITECTURE — READ FIRST
+
+**Do not reason from the old multi-AI map.** Joseph directly raised redoing
+the whole map as his single-player territory: fleet AI towns are not shown on
+his map by zooming out; other lands are separate/strategic, neighboring rulers
+are generic built-in computer AI rather than Joseph's fleet AIs, and arrivals
+enter physically from map edges (boat/harbor, mountains, forest). Joseph's
+Dec 30 wording preserved tentative could/maybe qualifiers and said keep/pivot
+useful AI-layer code, but the architectural consequence is binding for context:
+**AIs off Joseph's map + whole-map redo**. Missing this derailed ChatGPT's
+session. Southern water at the bottom/southern edge for harbors and traders is
+Joseph's explicit requirement, not an open proposal. Diagonal southwest coast
+orientation remains agent proposal unless Joseph separately adopts it.
+
+Attribution classes are mandatory: **J-DIRECT** (Joseph typed/voice/tap),
+**J-APPROVED** (proposal Joseph explicitly approved), **J-PASTE:<source>**
+(Joseph relayed another AI; paste alone is not adoption), **SEB** (Sebastian
+proposal/finding), **WORKER** (verification/implementation claim), **UNKNOWN**.
+Full line-by-line audit: `docs/agents/handoffs/fort-attribution-audit-20261230-31.md`.
+
 **One brief for every agent. Joseph should not have to relay Dec 30–31 Fort
 direction agent by agent.** Read this first, then check current `main` and open
 PRs before starting or pushing — state ages fast and parallel lanes collide.
@@ -365,7 +385,7 @@ Merged on main at brief time (2026-12-31 ~10:52 PST, main `ced38d8`):
   under portraits-last.
 
 Open / pending at brief time:
-- PR #387 diagonal coastline geography addendum (docs; merge pending).
+- PR #387 diagonal coastline geography addendum and attribution audit merged with this brief correction.
 - PR #378 Beacon raid approach (adapt to PR #380, rebase, CI, merge).
 - PR #343 → #351 Duet walking/controls; PR #358 furniture (conflicts);
   PR #310 Beacon frozen; PR #279 Gemini Cycles 35–44 (checks failing; later
@@ -430,8 +450,8 @@ locked placeholder, raid ruling + wall arithmetic, map/coastline/world
 addenda, southern-water correction + ChatGPT layers/priorities/journey
 (PR #386).
 
-**Unfiled or stale in the ledger at audit time — filed here:**
-1. Diagonal SW-coast geography (only in open PR #387, not on main).
+**Unfiled or stale in the ledger at audit time — filed here / in attribution audit:**
+1. Diagonal SW-coast geography (proposal; filed PR #387).
 2. Town Rating approved weights/tiers/king stages + PR14 merge (fort184) and
    PR #15 start (phantom economy + persistence).
 3. Economy `undefined`/payday defect + approved fix sequencing.

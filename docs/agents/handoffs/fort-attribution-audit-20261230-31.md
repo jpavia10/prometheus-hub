@@ -1,0 +1,180 @@
+# Fort attribution audit — 2026-12-30–31
+
+Joseph requested a line-by-line comparison of submitted briefs/ledger/addenda
+against what he discussed, including material he pasted from other AIs, with
+obvious Joseph-typed/voice material differentiated from pasted material.
+This audit does that at substantive-claim level. It does **not** infer Joseph
+adoption from a paste alone.
+
+## Classification key
+
+- **J-DIRECT** — Joseph typed, spoke, tapped an option, or sent a screenshot
+  with his own caption/direction in the Sebastian conversation.
+- **J-APPROVED** — Sebastian/agent proposal Joseph explicitly approved, with
+  qualifier preserved. Approval does not turn the proposal's wording into a
+  Joseph quote.
+- **J-PASTE:<source>** — Joseph relayed/pasted another AI's report or proposal.
+  Paste alone is not adoption.
+- **SEB** — Sebastian proposal, synthesis, finding, rating, or elaboration.
+- **WORKER** — subagent/worker verification or implementation claim.
+- **UNKNOWN** — source cannot be established from available record.
+
+## Critical findings
+
+1. **Superseded architecture was not front-loaded.** Joseph directly raised
+   redoing the map as single-player, AIs not shown on his map, separate maps /
+   visit transition, keeping/pivoting AI-layer code, and edge arrivals on
+   2026-12-30. Submitted material often preserved this as tentative and buried
+   it below systems detail. ChatGPT therefore reasoned from the old multi-AI
+   map architecture and the session derailed. Corrective brief now opens with
+   **SUPERSEDED ARCHITECTURE — READ FIRST**.
+2. **Southern water was misattributed.** PR #383/#384 treated southern
+   placement as Astra proposal/open Joseph call. ChatGPT corrected that Joseph
+   explicitly requested water at the bottom/southern edge for harbors/traders.
+   PR #386 corrected placement attribution. Exact coast shape/harbor placement
+   remain creative decisions; diagonal southwest orientation remains proposal
+   content unless Joseph separately adopts it.
+3. **Paste/adoption boundary blurred in places.** Astra map/world/coast,
+   ChatGPT layers/priorities, Neon PR14, and Duet screenshots were sometimes
+   summarized beside Joseph decisions without enough source separation. This
+   audit separates them.
+4. **Joseph qualifiers were sometimes hardened.** “Could/maybe/probably” on
+   single-player map, inter-map mechanics, influence, research gold, king
+   escalation, and alter egos must remain tentative where Joseph left them.
+5. **Sebastian elaborations were sometimes filed too close to rulings.**
+   Locked-placeholder design, Town Rating weights before approval, influence
+   model, leisure/recreation model, difficulty/accessibility picks, and
+   vision synthesis are SEB unless Joseph explicitly approved them.
+6. **Worker claims are not Joseph acceptance.** Merged/live/tested/hash-verified
+   claims below are WORKER unless Joseph played/accepted on device.
+
+## Line-by-line substantive-claim table
+
+| # | Claim | Correct class | Submitted treatment / audit verdict |
+|---:|---|---|---|
+| 1 | Map itself is bad; trees lazy, species indistinguishable | J-DIRECT voice | Correct in ledger/brief |
+| 2 | Whole map redo; repeating ground; procedural authored once; optimized | J-DIRECT voice | Correct, but buried; now superseded-architecture header |
+| 3 | Forest expands, tree must exist, build-over-tree clearing/stump/resources | J-DIRECT voice | Correct |
+| 4 | Stone zero unless someone gathers; loose-stone limiting | J-DIRECT voice | Correct |
+| 5 | No constant streams; labor/hauling/assignment/fallback | J-DIRECT voice | Correct |
+| 6 | Villagers garrison, cannot be killed unless army | J-DIRECT voice | Correct |
+| 7 | Lumber camp solid; crew chopped air/wrong target; hauling not bad | J-DIRECT observation | Correct |
+| 8 | Rope/oxen/log physics upgrade | J-DIRECT desire; SEB fake-physics details | Correct if details labeled SEB |
+| 9 | Objective chain stuck matters; visual extra-critical/no complacency | J-DIRECT | Correct |
+| 10 | NPC portraits three colors/really bad | J-DIRECT | Correct |
+| 11 | 500 identities × 5 ages = 2,500; species proportions; metadata all from start | J-DIRECT, revised scope | Correct; earlier 2000×3/500×4 superseded |
+| 12 | Inspectors beyond buildings | J-DIRECT direction to Neon | Correct |
+| 13 | Refugees fleeing oppressor, wagons, unload, camp redo, staging, sequence | J-DIRECT voice | Correct |
+| 14 | Mixed peoples, proportions unspecified | J-DIRECT | Correct; do not infer |
+| 15 | Hybrid founding site | J-DIRECT choice; SEB validation details | Correct with separation |
+| 16 | Oppressor satirical Netanyahu play; fine line concern | J-DIRECT voice | Correct |
+| 17 | Greed/secret control/bloodlust/dual loyalty/collective guilt directed at leader | J-DIRECT voice | Correct |
+| 18 | Trait translation to leader/regime actions | SEB proposal, J-APPROVED “Yeah, pretty much” | Correct qualifier |
+| 19 | Voice harvest/log everything/no compaction loss | J-DIRECT process | Correct |
+| 20 | One-map focus, AIs not on screen/zoom-out towns | J-DIRECT tentative | **Underweighted/buried; critical omission in ChatGPT packet** |
+| 21 | Each AI separate map, visit zoom transition | J-DIRECT tentative example | Correct only with could/maybe |
+| 22 | Keep AI layer/good code, pivot in map redo | J-DIRECT | Correct; not “discard all code” |
+| 23 | Single-player map, edge boat/harbor/mountains/forest arrivals | J-DIRECT tentative | Correct; architecture consequence underweighted |
+| 24 | Bigger play space, not spawning six bases, optimization | J-DIRECT judgment | Correct |
+| 25 | Inter-map trade/tribute/diplomacy/raids could/maybe more | J-DIRECT tentative | Correct qualifier required |
+| 26 | Resource sinks, non-lethal population outlets | J-DIRECT need/examples | Correct |
+| 27 | Population outlets all those and more, like 1300 | J-APPROVED SEB list + J-DIRECT expansion | Correct |
+| 28 | Full 1300 realism, forgiving early | J-APPROVED scope | Correct |
+| 29 | Defense + development ratings, fluctuating development | J-DIRECT | Correct |
+| 30 | University/academic institution, armory | J-DIRECT | Correct |
+| 31 | Every building research; costs intelligible; maybe gold/logical resources | J-DIRECT tentative cost | Correct qualifier |
+| 32 | Deep economy/payday/arrears/research consumption | SEB model, J-APPROVED “Lock it in” | Correct |
+| 33 | Visible tier/ledger, hidden defense | SEB model, J-APPROVED “Oh yeah” | Correct |
+| 34 | Unlocks/rewards/gifts/traders/events/king point | J-DIRECT | Correct |
+| 35 | King staged escalation maybe/eventually | J-DIRECT tentative; SEB sequence proposal | Correct separation |
+| 36 | More powerful than them; influence over other lands | J-DIRECT | Correct |
+| 37 | Influence probably combination | J-DIRECT tentative; SEB model pending | Correct |
+| 38 | Neighbor rulers generic computer AI, not fleet AIs | J-DIRECT | Correct; critical architecture |
+| 39 | Fleet alter egos temporary Easter eggs, all may have place, personalities deferred | J-DIRECT | Correct; not core dependency |
+| 40 | Everything visual/no pop-in core law | J-DIRECT voice quote | Correct |
+| 41 | Trailer A+/chills | J-DIRECT reaction | Correct; not gameplay acceptance |
+| 42 | No invisible income; gold/research/population extension | J-DIRECT/J-APPROVED lock | Correct |
+| 43 | Sequential Neon then Claude, parallel strain/token reasons | J-DIRECT | Correct; later Astra/ChatGPT autonomy separate |
+| 44 | Neon full scope/aggressive/incremental/screenshots | J-DIRECT prompt direction | Correct |
+| 45 | Sebastian merges Neon, Neon never self-merges | J-APPROVED | Correct |
+| 46 | Provisional constants flagged config/PR/inspector | J-APPROVED | Correct |
+| 47 | Legacy archive/version/migrate sensible/no hostage | J-DIRECT challenge + J-APPROVED rule | Correct |
+| 48 | Phone screenshots/worst frames/performance gate | J-APPROVED | Correct |
+| 49 | Opening vertical slice proof | J-APPROVED | Correct |
+| 50 | Hide locked content | J-DIRECT; hidden-vs-teaser then pending | Later superseded by placeholder ruling |
+| 51 | Developer sandbox accessible/separate/tools | J-DIRECT + J-APPROVED details | Correct |
+| 52 | Town size/buildings/levels/Town Hall gates; tailor/sheep rationale | J-DIRECT | Correct |
+| 53 | Sawmill requires lumber camp | SEB recommendation to Joseph question | Do not label Joseph-locked alone |
+| 54 | First-building splash, non-pausing, period suggestion | J-DIRECT; paper suggestion not lock | Correct |
+| 55 | Idle animation/leisure/kids/Easter eggs | J-DIRECT; SEB needs model delegated | Correct separation |
+| 56 | Recreation buildings pressure | J-APPROVED | Correct |
+| 57 | Notre Dame/Colosseum staged wonders | J-DIRECT | Correct |
+| 58 | Construction risk appropriate/max feasible | J-DIRECT delegation; SEB model | Correct |
+| 59 | Festivals/weather/day-night/infrastructure/ecology/agriculture/health/education/crime/religion/families/trade/military | J-DIRECT yes/all to listed systems; SEB detail | Correct if detail not quoted as Joseph |
+| 60 | Magic no reagents/costs, person/tower, school/research/accidents/fear/rare enchant/infrastructure/rare gifted/enemy casters | J-DIRECT clarifications | Correct; “reactions” spoken ambiguity preserved |
+| 61 | Town fall/garrison/off-duty contradiction | J-DIRECT concern; SEB resolution J-APPROVED | Correct |
+| 62 | Difficulty/accessibility picks | J-DIRECT delegation; SEB picks | Correct |
+| 63 | Send all PRs then Neon prompt; done questions | J-DIRECT process | Correct |
+| 64 | Pop overlap UI screenshot/caption | J-DIRECT screenshot | Correct |
+| 65 | Washed-out rain/fog screenshot/caption | J-DIRECT screenshot | Correct |
+| 66 | Scale alter buildings/NPC/tiles, WoW inn, Astra may lead | J-DIRECT | Correct |
+| 67 | Interiors preference, first-person lag/clutter | J-DIRECT | Correct |
+| 68 | Astra chooses own work, Sebastian guides/recommends | J-DIRECT | Correct |
+| 69 | Gemini Cycles 45–88 creative batch approval | J-DIRECT tap | Correct |
+| 70 | Alden style approve/start Batch 001 | J-DIRECT tap, later portraits-last supersedes start-now | Correct with supersession |
+| 71 | Portraits saved for end, coding first | J-DIRECT | Correct |
+| 72 | Astra raid numbers over Neon, normal game, may change after play | J-DIRECT typed ruling | Correct |
+| 73 | Check barracks+110 walls/no soldiers up to 19 | J-DIRECT typed check request | Worker result: 18 bare, 19 with wealth |
+| 74 | Locked buildings good placeholder without revealing too much | J-DIRECT typed ruling | Correct |
+| 75 | Veiled silhouette/sealed charter/next horizon/no leaks | SEB elaboration | Correct only as SEB |
+| 76 | Town Rating Sebastian weights/start PR15 | J-DIRECT tap approval; weights SEB provisional | Correct |
+| 77 | ChatGPT chooses own work, don't direct too much | J-DIRECT typed | Correct; initially omitted from packet |
+| 78 | Filing annoyance / relay burden | J-DIRECT typed complaint | Correct; corrective brief required |
+| 79 | Line-by-line typed-vs-pasted audit | J-DIRECT typed request | This file |
+| 80 | Astra session report, priorities, insufficient implementation | J-PASTE:Astra | Not Joseph adoption |
+| 81 | Astra map omission, P1 map/scale before inn | J-PASTE:Astra | Proposal; aligns J-DIRECT map redo |
+| 82 | Astra world architecture, single-player/computer kingdoms/layers/journeys | J-PASTE:Astra | Proposal; Joseph tentative antecedents separate |
+| 83 | Astra southern coastline/harbor district details | J-PASTE:Astra | Harbor details proposal |
+| 84 | Southern water at bottom for harbors/traders | J-DIRECT requirement, corrected via J-PASTE:ChatGPT | **PR383/384 misattributed; PR386 corrected** |
+| 85 | Diagonal SW coast/NE mountains/sunset geography | J-PASTE:agent proposal, source UNKNOWN in relay | Not Joseph ruling on diagonal |
+| 86 | ChatGPT advisory stance/four layers/challenges/priorities/journey | J-PASTE:ChatGPT | Proposal; autonomy itself J-DIRECT |
+| 87 | Neon PR14 opening/rulings/tests/screenshots | J-PASTE:Neon + WORKER integration | Claims require worker verification |
+| 88 | Neon PR13 disk full/eight strips lost | J-PASTE:Neon, later superseded | 40 portraits later hash-verified WORKER |
+| 89 | Duet Beacon frozen/first-person freeze/walking/furniture | J-PASTE:Duet screenshot | Lane claim, not Joseph design ruling |
+| 90 | Duet raid recommendation/wall warning/locked question | J-PASTE:Duet screenshot | Joseph then ruled separately |
+| 91 | Gemini cycle contents/restart needs | WORKER/J-PASTE:Gemini reports | Joseph approved batch only |
+| 92 | Eight-hour playtest defects/visual audit | SEB finding | Separate from Joseph feedback |
+| 93 | PR12 period-48/IP/schema/validator defects | SEB/WORKER audit | Correct as finding |
+| 94 | 40 portraits hash-verified, 2,460 remain | WORKER | Correct; held portraits-last |
+| 95 | Raid wall arithmetic 18/19/20/26 | WORKER | Correct; numbers provisional |
+| 96 | Merged/live byte-match/deployment states | WORKER | Verify live; not owner acceptance |
+| 97 | Vision synthesis Manor/Stronghold/Anno/CK | SEB synthesis; reference frame Astra | Advisory, not Joseph spec |
+| 98 | Sebastian session rating Astra 6/10 | SEB rating | Correct as SEB |
+| 99 | Economy undefined root cause/fix sequence | WORKER | Correct as worker claim |
+| 100 | Exact southern terrain/coast shape/harbor placement/piracy/expeditions | UNKNOWN/open creative | Do not assume Joseph ruling |
+
+## Submitted-file verdicts
+
+- `astra-updated-direction-20261231.md`: broadly separated, but map/AI-off-map
+  architecture was not the opening supersession warning ChatGPT needed.
+- `fort-feedback-ledger-20261229.md`: strongest source record; Dec 30 voice
+  harvest preserves qualifiers. Later addenda initially misattributed southern
+  placement and mixed proposal layers.
+- PR #379 locked placeholder: correct separation Joseph ruling vs SEB design.
+- PR #380 raid: correct Joseph ruling + worker arithmetic.
+- PR #381 map: proposal separation mostly correct; Joseph map antecedents
+  should have been front-loaded as architecture supersession.
+- PR #383 coastline: **misattribution** southern placement.
+- PR #384 world architecture: proposal separation correct, but open-call list
+  incorrectly included southern placement.
+- PR #386 correction: corrects southern water and files ChatGPT proposal.
+- PR #387 diagonal coast: correct proposal separation.
+- PR #388 fleet brief: useful synthesis, corrected by this audit with
+  superseded-architecture header and attribution key/table reference.
+
+## Binding filing rule going forward
+
+Every substantive claim in briefs/ledger must carry one class above. Pasted
+agent material stays J-PASTE:<source> until Joseph explicitly adopts it in his
+own typed/voice/tap words. Superseded architecture goes at the top of every
+fleet brief, before vision/systems detail.
