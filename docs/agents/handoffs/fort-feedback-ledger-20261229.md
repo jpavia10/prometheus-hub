@@ -721,3 +721,13 @@ owner-accepted.
   peoples fleeing the oppressor arrive and found the camp together.
   Exact proportions are not specified; do not infer percentages.
   [direction, binding; proportions open]
+
+**Camp founding site — Sebastian recommendation, pending Joseph decision**
+- NOT a Joseph ruling. Sebastian recommends: the player chooses the
+  camp founding site before unloading, constrained to validated
+  clearings/terrain, with a suggested default site and a
+  footprint/staging preview; the wagons then path to the chosen site
+  and unload/build there. Rationale: player agency from the first
+  minute and no fixed bad founding site, while terrain validation
+  prevents a softlock from an unbuildable choice.
+  [recommendation only; awaiting Joseph decision]
