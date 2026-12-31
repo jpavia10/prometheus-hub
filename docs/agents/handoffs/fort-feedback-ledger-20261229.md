@@ -1171,4 +1171,11 @@ owner-accepted.
   animations — leisure, strolling, stargazing; kids playing
   hoop-and-stick / kick-the-can type period-appropriate
   games. Cool Easter eggs here and there.
+- Leisure system (Joseph: fill the void — RimWorld-style
+  leisure, people get tired of working; "whatever Sebastian
+  recommends"): Sebastian recommendation — recreation/rest/
+  social needs that fill idle time, interruptible for urgent
+  work, feeding relationships and morale. Not a hard needs
+  micromanagement layer; forgiving early per 1300-realism
+  scaling.
   [outstanding/assigned]
