@@ -9,7 +9,7 @@ By Claude, 30 December, for the scale brief (`fort-scale-brief-20261230.md`). Jo
 3. **Of 34 types whose door could be measured, 14 have a door lower than a person.** Doors drawn as arches or by hand were not found by the tool and are not counted.
 4. **All homes and the bakery stand on one tile,** 7 × 7 m, and a street is as wide as a house.
 5. **From far away people are drawn up to 40% larger** (`big()` in `army.js`), so there they are higher than a storey.
-6. A person's size is typed in by hand in about 45 files (`.262`). Making people smaller is therefore not the cheap way.
+6. A person's size is typed in by hand in 39 files (`.262`). Making people smaller is therefore not the cheap way.
 
 ## What Claude proposes to try, and nothing more yet
 
