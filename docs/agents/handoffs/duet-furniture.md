@@ -12,7 +12,7 @@ Nothing changes in the live game with this pull request. The layer is switched o
 | `pillars/mythos/fort/js/inside.js` | `drawSet(B, set, y, k, seatsOf)` draws what the layer set down with the pieces the game already has. `roomOf()` hands over today's rooms while the switch is on. |
 | `tools/fort/furniture.html` | A page for the phone: tap tiles to 0, 1, 2 or 3 storeys in any order, choose what the house is and how large a tile is, and see every floor furnished. |
 | `tools/fort/trial-plan.mjs`, `trial-draw.mjs` | Rooms to try it on. **Not** a floor plan for the game. |
-| `proofs/unit/mythos-fort-furnish.test.mjs` | 13 tests. |
+| `proofs/unit/mythos-fort-furnish.test.mjs` | 14 tests. |
 
 ## For Claude: what a room must say
 
@@ -65,7 +65,15 @@ The tests look at the result from outside, with sums of their own.
 
 ## What it costs
 
-A house of four by four tiles with three storeys takes about 200 ms of work on this machine, cut into about 1,000 steps: the slowest 5 percent take 1 ms or more, the longest 6 ms. A one-room house takes 10 to 15 ms in all. In the game today the switch does it in one go and keeps the result; that is for looking only, so use `furnishing(room)`.
+Measured on this computer while it was busy, so a quiet one is faster and a phone slower:
+
+| | all of it | steps | slowest 5 percent | longest |
+|---|---|---|---|---|
+| a one-room house | 22 ms | 36 | 2.9 ms | 6.5 ms |
+| the L-shape with 3, 2 and 1 storeys | 97 ms | 297 | 1.4 ms | 7.7 ms |
+| four by four tiles, three storeys everywhere | 459 ms | 1,843 | 1.1 ms | 7.6 ms |
+
+The rooms of a walk are made in another thread already (`Far` in `indoors.js`), which is told whether the layer is on. Looking in from the map makes them in the page: there use `furnishing(room)`, the same work in small steps. The switch of today does it in one go and keeps the result; that is for looking only.
 
 Fuller rooms are more to draw, for the one floor that is open: 4,000 triangles on average instead of 2,200, over 181 floors of today's buildings. In the street nothing changes, since no room is drawn from there.
 
