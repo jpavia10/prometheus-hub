@@ -10,10 +10,12 @@ const GAP = 2.15, SPEEDUP = 1.1, STOP = 2;
 /* It is looked for on the land itself: from the clearing outward, over dry and even ground where nothing is built, between the trees as far from their trunks as can be, until it is long enough for three wagons and the walk. No place on
    any map is named here, so it does as well in a meadow as in a clearing that is shut in by forest. What it asks of the world: wet, steep, name (is something built there) and trees(x, y, r), and where there is an old lane (entryPoint) it
    likes to come along that */
-const CELL = .5, FAR = 24, LONG = 17.5, SHORT = 11, TRUNK = .27, AIRY = .95, CENTRE = [.05, .4];
+const CELL = .5, FAR = 24, LONG = 17.5, SHORT = 11, AIRY = .95;
 /* where the track ends and every wagon turns off to its own place, and which way it goes there */
 const GATES = [[-3.5, .7, 1.42], [-3.3, -.5, 1.3], [-3.0, 2.0, 1.5], [-2.9, -1.7, 1.05], [-2.6, 3.4, 1.9]];
-export function findTrack(world, camp) {
+/* first with room to spare, and where the forest is too thick for that, squeezing by */
+export const findTrack = (world, camp) => look(world, camp, .27, 8.5) || look(world, camp, .19, 8.5);
+function look(world, camp, TRUNK, OUT) {
   const shut = (x, y) => { const a = Math.floor(x), b = Math.floor(y); return !!(world?.wet?.(a, b) || world?.steep?.(a, b) || world?.name?.(a, b)); }, n = Math.ceil(FAR / CELL), w = 2 * n + 1, at = (k) => [camp[0] + (k % w - n) * CELL, camp[1] + (Math.floor(k / w) - n) * CELL];
   /* how far the nearest trunk is */
   const wood = new Map(), key = (x, y) => Math.floor(x) + "," + Math.floor(y); for (const q of world?.trees?.(camp[0], camp[1], FAR * 1.42) || []) { if (q.k === "shrub") continue; const k = key(q.x, q.y); wood.has(k) ? wood.get(k).push(q) : wood.set(k, [q]); }
@@ -27,11 +29,11 @@ export function findTrack(world, camp) {
     D[k0] = 0; push(k0, 0); let best = -1, bs = 1e9; while (heap.length) {
       const [d, k] = pop(); if (d > D[k]) continue; const x = k % w, y = (k - x) / w, [X, Y] = at(k);
       if (L[k] >= SHORT && L[k] < LONG + 2) { /* A good place to come from: far enough, straight, out of the wood and not out of the open, from the far side of the picture and not from behind whoever looks (he looks north in the end), and along the lane if there is one */
-        const u = X - camp[0], v = Y - camp[1], r = hyp(u, v), q = 2.4 * Math.max(0, LONG - L[k]) + .7 * Math.max(0, L[k] - LONG) + 1.2 * (L[k] - r) + 5 * Math.max(0, v / r) + 2.5 * Math.max(0, u / r) + (room(X, Y) < 2 ? 0 : 2) + (d - L[k]) * .25 + (near ? .8 * Math.max(0, hyp(X - lane[0], (Y - lane[1]) * 2) - 2) : 0); if (q < bs) { bs = q; best = k; }
+        const u = X - camp[0], v = Y - camp[1], r = hyp(u, v), /* from outside, and not from some corner of the clearing */ q = (r < OUT ? 1e6 : 0) + 2.4 * Math.max(0, LONG - L[k]) + .7 * Math.max(0, L[k] - LONG) + 1.2 * (L[k] - r) + 5 * Math.max(0, v / r) + 2.5 * Math.max(0, u / r) + (room(X, Y) < 2 ? 0 : 2) + (d - L[k]) * .25 + (near ? .8 * Math.max(0, hyp(X - lane[0], (Y - lane[1]) * 2) - 2) : 0); if (q < bs) { bs = q; best = k; }
       }
       if (L[k] > LONG + 1) continue; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { if (!i && !j) continue; const a = x + i, b = y + j; if (a < 0 || b < 0 || a >= w || b >= w) continue; const q = a + b * w, c = cost[q]; if (c > 1e8 || i && j && (cost[x + b * w] > 1e8 || cost[a + y * w] > 1e8)) continue; const s = CELL * hyp(i, j), e = d + s * (c + cost[k] * (k === k0 ? 0 : 1)) / 2; if (e < D[q] - 1e-6) { D[q] = e; L[q] = L[k] + s; from[q] = k; push(q, e); } }
     }
-    if (best < 0) continue; let P = []; for (let k = best; k >= 0; k = from[k]) P.push(at(k)); P[P.length - 1] = [gate[0], gate[1]];
+    if (best < 0 || bs > 1e5) continue; let P = []; for (let k = best; k >= 0; k = from[k]) P.push(at(k)); P[P.length - 1] = [gate[0], gate[1]];
     /* the steps of the lattice are pulled straight where there is room, and the corners rounded off as a wagon takes them */
     const line = (a, b) => { const m = Math.ceil(hyp(b[0] - a[0], b[1] - a[1]) / .2), o = []; for (let i = 0; i <= m; i++) o.push([a[0] + (b[0] - a[0]) * i / m, a[1] + (b[1] - a[1]) * i / m]); return o; }, airy = (a, b) => line(a, b).every(([x, y], i, A) => { const e = i * .2, f = (A.length - 1 - i) * .2, u = x - camp[0], v = y - camp[1]; return !shut(x, y) && room(x, y) > (e < .6 || f < .6 ? .30 : .52) && !(Math.abs(u) < 2.5 && v > -2.6 && v < 3.6); });
     const Q = [P[0]]; for (let i = 0; i < P.length - 1;) { let j = i + 1; for (let e = Math.min(P.length - 1, i + 12); e > i + 1; e--) if (airy(P[i], P[e])) { j = e; break; } Q.push(P[j]); i = j; }
