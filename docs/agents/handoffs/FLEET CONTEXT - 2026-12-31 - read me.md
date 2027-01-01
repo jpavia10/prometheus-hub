@@ -900,3 +900,19 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 ## Sebastian fresh Batch 3 — raid/gold/market/beds/costs/UI/wall (2026-12-31 evening)
 
 - **SEB findings, separate from Joseph direct, outstanding/assigned:** raid still unresolved into any readable fight/outcome/report; gold drains through traders/market with no visible physical cause or ledger entry; market "waits for beams" with 202 beams stored and no carrier/source/ETA truth; beds still 9 after 3 homes stand (houses not registering capacity); building costs inflate beyond card price during opening; notification/objective UI stacks on phone and no build stamp visible anywhere; wall/gate proportions wrong against settlement scale and enclosure reads cosmetic, not a credited defense state. Positives: treasury goal chain guides clearly, market placement ghost reads well — preserve. Screenshot https://drive.google.com/file/d/1WLL-Z38xSygYCkdUlLgWBGE7U7K9btzZ/view?usp=drivesdk. Full detail in feedback ledger; implementation is not owner acceptance, Joseph Galaxy retry gates.
+
+
+## Batch 005 approval and merge — 2026-12-31 night (fort207)
+
+- **J-DIRECT:** Joseph approved Batch 005 merge queue and start Batch 006
+  (npc_0201-0240), then explicitly approved processing the reconciled
+  Batch 005 tree despite the execution-risk check.
+- Sebastian audit PASS 9/10: 200 portraits npc_0161-0200, 27 magical /
+  13 core, total 6,541,688 B, avg 32,708 B, max 43,164 B, manifest/hash
+  exact, locked Batches 001-004 untouched. Cumulative 1,000/2,500.
+- Weakness carried to Batch 006: female dwarf distinction much harder at
+  thumbnail; ashkin must not read pale human. Keep 512x512 borderless
+  WebP <=45,000 B, avg ~35 KB, five-stage aging/greying.
+- Sequence landed: Beacon #428 fort205, trailer #456 fort206,
+  Batch 005 fort207. Claude cottage #457 reconciliation separate.
+  Implementation is not owner acceptance.
