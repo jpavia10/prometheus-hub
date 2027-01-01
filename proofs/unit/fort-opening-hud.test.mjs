@@ -25,18 +25,27 @@ test("The live HUD boots with the real convoy and leads through unloading to lum
   for (const w of R.opening.wagons) assert.ok(host.innerHTML.includes(w.label.replaceAll("&", "&amp;")));
   assert.match(host.innerHTML, /approaching/);
   assert.doesNotMatch(host.innerHTML, /data-build-piece/);
-  buttons.arrive.onclick();
-  buttons.confirm.onclick();
+  // Fort 190 advances with simulation time. The only player decision here
+  // is where to found the camp.
+  assert.equal(buttons.arrive, undefined);
+  for (let i = 0; i < 25; i++) R.opening.step(.1);
+  ui.renderOpeningHud();
+  buttons.pick_map.onclick();
+  assert.equal(ui.isPickingClearing(), true);
+  assert.equal(ui.previewClearingAt(2500, 2500).valid, false);
+  assert.match(host.innerHTML, /data-op-act="confirm" disabled/);
   assert.match(notice, /Water tile/);
   blocked = false;
+  assert.equal(ui.previewClearingAt(2500, 2500).valid, true);
   buttons.confirm.onclick();
-  assert.match(host.innerHTML, /Wagons Moving/);
+  assert.match(host.innerHTML, /Wagons Pathing to Clearing/);
   assert.doesNotMatch(host.innerHTML, /data-build-piece/);
   R.opening = OpeningFoundingController.fromJSON(R.opening.toJSON(), { world });
   ui.renderOpeningHud();
   let sawProgress = false;
-  for (let i = 0; i < 30 && buttons.step_build; i++) {
-    buttons.step_build.onclick();
+  for (let i = 0; i < 600 && R.opening.phase !== "camp_complete"; i++) {
+    R.opening.step(.25);
+    ui.renderOpeningHud();
     const pct = R.opening.summary().campBuildPct;
     if (pct > 0 && pct < 100) {
       assert.ok(host.innerHTML.includes('aria-valuenow="' + pct + '"'));

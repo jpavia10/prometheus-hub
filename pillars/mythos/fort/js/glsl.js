@@ -163,7 +163,7 @@ void main(){ vec2 p=uOrg+uGu*aG.x+uGv*aG.y; float h=hgt(p); vH=h; vW=vec3(p.x,ma
 export const GROUND_FRAG = /* glsl */`
 in vec3 vW; in float vH; out vec4 outC;
 uniform sampler2D tHeight, tLand, tRoad, tTiles, tField, tFar; uniform vec4 uPlots[6]; uniform vec3 uPlotCol[6]; uniform vec4 uBuild, uSel; uniform vec2 uSelS; uniform float uCss, uPlotLine; uniform vec3 uGrassA, uGrassB, uGrassC;
-uniform float uWpp, uEyeP; float gW; vec4 nt(vec2 uv, float s){ return textureLod(tNoise,uv,max(0.,log2(256.*s*gW)+.25)); }
+uniform float uKingdoms, uWpp, uEyeP; float gW; vec4 nt(vec2 uv, float s){ return textureLod(tNoise,uv,max(0.,log2(256.*s*gW)+.25)); }
 const vec2 ATLAS=vec2(2250.,1500.);
 vec3 hx(int n){ return lin(vec3(float((n>>16)&255),float((n>>8)&255),float(n&255))/255.); }
 vec3 blk(vec2 u, vec2 s){ vec2 q=u/s; float r=floor(q.y); q.x+=.5*r+h11(r*3.7)*.35; vec2 c=floor(q), f=fract(q); vec2 e=min(f,1.-f)*s; return vec3(min(e.x,e.y),h21(c+vec2(3.1,7.7)),f.y); }
@@ -217,6 +217,21 @@ vec3 water(vec2 p, float dep, float shore, vec2 fl, vec3 bed, float dt, out floa
   float ca=nt(p*.36+w.xy*.10+uTime*.018,.36).b*nt(p*.29-uTime*.014,.29).b; c+=sh*smoothstep(.07,.26,ca)*(1.-k)*mix(.55,.10,uPhoto)*dt; if(uPhoto>.5) c*=.80+.55*nt(p*vec2(.35,.9)+uTime*.02,.9).g;
   float n=nt(p*.55+fl*uTime*1.1,.55).g*.6+nt(p*1.4-fl.yx*uTime*.8,1.4).g*.4; float pulse=.5+.5*sin(uTime*.9-shore*6.+n*6.); float edge=smoothstep(.46,.0,shore); foam=smoothstep(.66,.80,n*.60+edge*.44+pulse*.06*edge)*edge*.75; foam=max(foam,smoothstep(.13,.02,shore)*.55); foam*=mix(.55,1.,dt); return c; }
 void main(){ /* from the street every spot has its own distance, and so its own fineness */ gW=uEye.w>0.?distance(vW,uEye.xyz)*uEyeP:uWpp;
+  vec3 edgeFog=vec3(0.);
+  float border=0.;
+  // At atlas scale, do not shade a mirrored copy of the country under
+  // every pixel of off-map fog. Keep the transition strip at the border.
+  if(uKingdoms>.5 && uPx<.6){
+    vec2 edge=abs(vW.xz-2500.)-2500.;
+    float outside=max(edge.x,edge.y);
+    if(outside>30.){
+      float haze=texture(tNoise,vW.xz*.00038+uTime*.0005).g;
+      vec3 sky=mix(uFog,uSky,.45)*(.78+haze*.38);
+      edgeFog=pow(clamp(sky,0.,1.),vec3(.4545));
+      border=smoothstep(30.,220.,outside);
+      if(outside>=220.){outC=vec4(edgeFog,1.);return;}
+    }
+  }
   vec2 p=vW.xz; vec4 ld=texture(tLand,(p/5000.)); vec2 gn=(ld.xy*2.-1.)*1.6*(1.-2.*mod(floor(p/5000.),2.)); float od=max(max(-p.x,p.x-5000.),max(-p.y,p.y-5000.)); vec3 N=normalize(vec3(-gn.x,1.,-gn.y)); float forest=ld.z, wet=0., spec=0., ao=1.; float pd=uPx; float dt=smoothstep(9.,34.,pd), md=smoothstep(1.2,4.5,pd);
   vec4 n0=broad(p,.0037), n1=broad(p,.019), n2=mix(vec4(.5),nt(p*.13,.13),smoothstep(.15,1.2,uPx)), n3=nt(p*.7,.7); vec3 turf=grass(p,dt), c=turf; float slope=length(gn), h=mix(texture(tHeight,p/5000.).r,vH,smoothstep(1.5,4.,uPx)); /* from high up the mesh is too coarse for a river: read the land itself */ vec3 em=vec3(0.); bool isW=false; float foam=0.; vec3 Nw=vec3(0.,1.,0.); float hs=0.;
   if(dt>.01){ N=normalize(N+vec3(n3.g-.5,0.,n3.r-.5)*.35*dt); }
@@ -259,6 +274,21 @@ void main(){ /* from the street every spot has its own distance, and so its own 
   float wl=-1.2; if(h<wl+.02){ isW=true; float dep=wl-h; vec2 fl=normalize(vec2(-gn.y,gn.x)+vec2(.02,.05))*.13; if(dep>3.8) fl=vec2(.05,.03); vec3 bed=lin(vec3(.70,.62,.45))*(.75+.5*n2.g); float fo; vec3 wc=water(p,dep*.62,dep*1.5,fl,bed,max(dt,.35*md),fo,Nw); if(md<.5){ float s=smoothstep(.30,.0,dep)*(.6+.8*n1.g); fo=max(fo*md,s*.8); } foam=fo; c=wc; float open=smoothstep(3.,5.6,dep); c=mix(c,(uPhoto>.5?lin(vec3(.045,.135,.180)):lin(vec3(.035,.20,.31)))*(.94+.12*n0.g),open*.86); if(uPhoto>.5&&h<-1.25){ vec2 sw=vec2(dot(p,vec2(.7071,.7071)),dot(p,vec2(-.7071,.7071))); c*=1.+(nt(vec2(sw.x*.045+uTime*.012,sw.y*.009),.045).g-.5)*.9*open*smoothstep(.25,1.6,pd); /* surf: crests roll in, stand up and break on the shore */ float big=smoothstep(.02,.10,1.-smoothstep(.02,.09,length(gn))); float ph=dep*3.4+uTime*.42+n1.g*5.+n2.g*1.2; float cr=pow(.5+.5*sin(ph),9.)*smoothstep(2.3,.25,dep)*smoothstep(.0,.12,dep); float lace=smoothstep(.44,.60,nt(p*.19+gn*uTime*.5,.19).g*.5+nt(ROT*p*.61-uTime*.01,.61).g*.3+nt(p*1.7,1.7).g*.2); foam=max(foam,cr*mix(.8,lace,md)*.95*big*smoothstep(.35,2.,pd)); foam=max(foam,smoothstep(.22,.02,dep-.10*sin(uTime*.42+n1.g*5.))*mix(.7,lace*1.2,md)*.8); } }
   vec3 P=vW; vec3 r; if(isW){ float ice=uSnow*smoothstep(.62,.36,foam*.0+n1.g*.6+n2.g*.4)*.55; float sh=shadowAt(P,vec3(0.,1.,0.))*cloudShade(p); vec3 R=reflect(-uViewDir,Nw); float fr=.055+.5*pow(1.-max(dot(Nw,uViewDir),0.),3.); r=c*(uSunCol*max(uSun.y,0.)*sh*.75+uSky*.72); r=mix(r,uSky*1.25+uSunCol*.04,fr); r+=uSunCol*pow(max(dot(R,uSun),0.),140.)*2.6*sh*md; float gl=pow(max(dot(normalize(Nw+vec3(0.,.1,0.)),normalize(uSun+uViewDir)),0.),60.); r+=uSunCol*gl*.16*sh; r+=foam*(uSunCol*sh*.42+uSky*.75)*.62; r=mix(r,(uSky*.9+uSunCol*.4*sh)*vec3(.75,.84,.92),ice); vec3 l=lampAt(P+vec3(Nw.x,0.,Nw.z)*2.2,vec3(0.)); r+=l*(.10+.25*smoothstep(.55,.8,wave(p,vec2(.1)).z)); }
   else { r=lit(c,N,P,ao,0.,.08); r+=c*spec; }
+  if(isW && uKingdoms>.5 && uEye.w>0.){
+    // Use the camera-to-wave ray, not a uniform viewing direction.
+    vec3 view=normalize(uEye.xyz-P);
+    float evening=(1.-smoothstep(.14,.36,uSun.y))*smoothstep(.1,.5,-uSun.x);
+    vec2 across=vec2(uSun.z,-uSun.x);
+    float side=abs(dot(normalize(view.xz),across));
+    float aim=smoothstep(.2,.9,dot(-view.xz,uSun.xz));
+    float shimmer=dot(normalize(view+uSun),Nw);
+    float path=exp(-side*side*155.)*aim;
+    float crest=smoothstep(.978,.999,shimmer);
+    vec3 water=mix(vec3(.017,.045,.082),vec3(.21,.093,.084),.5+Nw.x*2.);
+    water+=vec3(1.,.34,.06)*(.16*aim+path*(.23+3.9*crest*crest));
+    water+=vec3(.6,.37,.22)*foam;
+    r=mix(r,water,evening);
+  }
   r+=em; r=finish(r,P,0.);
   /* rain on the ground (storm.js): everything darkens and shines a little, and water stands in the low places. What stands in it is the town itself, upside down, broken up by the drops */
   if(uWet>.01&&!isW&&md>.02){ float hard=clamp(max(way?rk:0.,mine?max(in0,max(smoothstep(.2,.7,texture(tField,(base+q)/ATLAS).a),0.)*.75):0.),0.,1.), flatk=smoothstep(.34,.10,slope)*(1.-rock)*(1.-cap); float lo=nt(p*.23+.31,.23).g*.55+nt(p*.61+.7,.61).g*.33+n2.g*.12; float pud=smoothstep(.706-.080*uWet-.064*hard,.722-.072*uWet-.060*hard,lo)*flatk*mix(.6*smoothstep(8.,20.,pd),1.,hard)*smoothstep(.12,.6,uWet)*md; vec2 rp=vec2(0.); float ring=0.;
@@ -267,7 +297,7 @@ void main(){ /* from the street every spot has its own distance, and so its own 
     if(uMirOn>.5){ vec4 a=textureLod(tMir,uv+wob*.6+rp*.010,.6), b2=textureLod(tMir,uv+wob,3.2)*.5+textureLod(tMir,uv+vec2(0.,.020),4.)*.5; mp=mix(skyc,a.rgb/max(a.a,.02),a.a); mb=mix(skyc,b2.rgb/max(b2.a,.02),b2.a); }
     vec3 la=lampAt(P,vec3(0.)); r*=mix(1.,.60,uWet*md*(1.-.35*pud)); r+=mb*mb*(.05+.17*hard)*uWet*flatk*md; r=mix(r,r*.42+mp*(.34+.46*smoothstep(.02,.5,dot(mp,vec3(.33))))+pow(clamp(la,0.,1.),vec3(.7))*.10,pud*.90); r+=ring*(.05+.10*dot(la,vec3(.33))+.10*uSky.b)*mix(.35,1.,pud)*uWet; }
   /* past the edge of the map the country goes on under a sea of cloud */ if(od>-260.){ vec2 cp=p*.00042+vec2(uTime*.0011,uTime*.0004), sd=uSun.xz*.012; float cn=puff(cp), cs=puff(cp+sd); float lit1=clamp((cn-cs)*9.,-1.,1.); vec3 air=pow(clamp(mix(uFog,uSky*.55+uSunCol*.05,.55),0.,1.),vec3(1./2.2))*.80; r=mix(r,air,smoothstep(-200.,2300.,od)*.80); float k=smoothstep(.455,.60,cn+clamp(od/5200.,-.10,.22)); vec3 cc=pow(clamp(uSunCol*(.17+.15*lit1)+uSky*(.44+.08*lit1),0.,1.),vec3(1./2.2)); cc*=.80+.28*smoothstep(.46,.64,cn); r=mix(r,cc,k*.90*smoothstep(-260.,340.,od)); }
-  outC=vec4(r,1.); }`;
+  outC=vec4(mix(r,edgeFog,border),1.); }`;
 /* ------------------------------------------------ trees: baked once from real leaves, drawn as lit cards ------------------------------------------------ */
 export const LEAF_VERT = /* glsl */`uniform mat4 projectionMatrix, viewMatrix; in vec3 position; in vec3 nrm; in vec2 uv; in vec4 col; out vec3 vN; out vec2 vUv; out vec4 vC; void main(){ vN=nrm; vUv=uv; vC=col; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`;
 export const LEAF_FRAG = /* glsl */`uniform float uMode; in vec3 vN; in vec2 vUv; in vec4 vC; out vec4 o; void main(){ /* a sprig: five leaves on a card, or bark */ if(vC.b>.5){ vec2 q=vUv*2.-1.; float a=0.; for(int i=0;i<6;i++){ float t=float(i)*1.047+vC.g*9.; vec2 c=vec2(cos(t),sin(t))*.52; if(i==5) c=vec2(0.); vec2 d=q-c; float s=sin(t+1.2), k=cos(t+1.2); d=mat2(k,s,-s,k)*d; a=max(a,1.-length(d*vec2(1.,1.9))/.46); } if(a<.12) discard; }

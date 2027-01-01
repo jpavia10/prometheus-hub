@@ -1,3 +1,7 @@
+## 2026-12-31 · Sebastian · ChatGPT PR #404 independent kingdoms opt-in (fort194)
+
+Joseph approved merge as opt-in ?kingdoms=1 after fort193, NOT default. Southwest diagonal coast / NE mountains map, four independent computer kingdoms with local economic simulation, functional merchant trade (physical cargo haul pile, influence, unsold return), separate save namespace, original map/save untouched. 16 MB screenshots stripped from repo; invented constants registered provisional (registry 33 -> 40, 0 unflagged). Foreign realms 2D strategic only; ~11% SwiftShader perf regression, Galaxy/Joseph acceptance owed before any default flip. Governing-document approval still Joseph pending.
+
 ## 2026-12-31 · Sebastian · Neon PR20 Batch 001 portraits (fort193)
 
 Joseph approved Batch 001 (QA pass 8.5/10) and merge after fort192, then Batch 002. 200 borderless square-crop 512x512 WebP portraits (npc_0001-0040 x 5 ages), manifest/index hashes verified. Female dwarf/halfling species distinction weak in bust crop — strengthen in later batches. Priority 5 sculptural redo remains Astra/Claude work.
