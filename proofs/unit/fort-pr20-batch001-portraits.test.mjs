@@ -61,12 +61,13 @@ test("PR20 Batch 001: all 200 borderless 512x512 WebP portraits exist on disk wi
       assert.ok(Array.isArray(meta.cropBox) && meta.cropBox.length === 4);
       assert.equal(meta.cropBox[2], meta.cropBox[3], `Non-square cropBox on ${npc.id}_${stage}`);
 
-      const fileUrl = new URL(slot.assetPath, REPO_ROOT);
-      const st = statSync(fileUrl);
+      // Portraits ship as base64 text (.webp.b64): GitHub connector push is UTF-8 only.
+      const fileUrl = new URL(slot.assetPath + ".b64", REPO_ROOT);
+      const buf = Buffer.from(readFileSync(fileUrl, "utf8").trim(), "base64");
+      const st = { size: buf.length };
       assert.equal(st.size, meta.fileSizeBytes, `Byte size mismatch on ${slot.assetPath}`);
       assert.ok(st.size > 0 && st.size <= PORTRAIT_BUDGET.targetMaxBytesPerPortrait, `Budget exceeded on ${slot.assetPath}: ${st.size}`);
 
-      const buf = readFileSync(fileUrl);
       const dims = parseWebpDimensions(buf);
       assert.equal(dims.width, 512, `Actual WebP width != 512 on ${slot.assetPath}`);
       assert.equal(dims.height, 512, `Actual WebP height != 512 on ${slot.assetPath}`);
