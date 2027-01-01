@@ -1,3 +1,7 @@
+## 2026-12-31 · Sebastian · Duet PR #456 opening film (fort206)
+
+Joseph's trailer plays before a new town, Skip/sound, upright + wide cuts streamed not precached, saved towns never load it, offline fallback begins town, replay from town page/Realm. Merged 65f6c21; stamp/cache fort206. Joseph Galaxy acceptance owed (sound start, fade feel). Arrival/camp/stockpile still Joseph 0/10 fix round.
+
 ## 2026-12-31 · Sebastian · Duet PR #428 Beacon (fort205)
 
 Joseph approved merge. Ten stages, carriers/carts bring only spare goods, masons use Claude staging ground fetch stone by stone and wait when load missing, fire under golden dome, rotating night light 40s. No raid warning (Astra #378 hooks in wonder.js hits()). Night slowest ~+20% software-rendered, not Galaxy. Red checks inherited main. Trailer/sun-moon Duet next; Drive fetch 10MB limit, small copy until full quality in pieces. Joseph phone acceptance owed; Beacon save cannot roll back to release without it.
