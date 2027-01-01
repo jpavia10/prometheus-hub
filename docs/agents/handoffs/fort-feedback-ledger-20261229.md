@@ -2059,3 +2059,20 @@ Status: **outstanding / assigned — implementation is not owner acceptance.**
 - **Market ledger** — market income/expense accounting in the ledger/tooltip is clear and traceable once found; the gap is visible in-world cause, not the books.
 - **Confirmation step** — the confirm-before-commit step on placement/spending works and prevents accidental commitments.
 - **Night fort payoff** — once walls/torches/windows are up, the fort at night has a real payoff look: lit settlement against the dark reads as a place worth defending. Preserve that mood while fixing night readability for play.
+## Sebastian playtest findings — Batch 9, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; wall completion attempt, night, supplies, minimap).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+
+### Negative findings
+
+1. **Wall stuck at 29/30, south open, gate unresolved** — the wall reached 29/30 with the north arc built and the south still open, and the gate question remained unresolved, so the town was neither enclosed nor given a clear path to finish enclosure. This is the same enclosure-opacity failure seen in earlier playtests (count vs actual ring, missing segment not highlighted, gate seating unclear): the objective must show exactly which segment is missing, whether the ring actually encloses the town, and how the gate seats in the line, instead of leaving the player at 29/30 guessing.
+2. **Night too long, speed controls untaught** — night lasts too long relative to what the player can do in it, and the time-speed controls are never taught, so the player sits through a long dark stretch without knowing they can speed it up (compounds Batch 8 night unreadability). Teach pause/speed controls in the opening guidance, label the controls, and tune night length/readability so night is a phase of play, not a waiting room.
+3. **Supplies deficits with no guidance** — supply deficits appeared with no guidance on what is short, why, or what to build/assign to fix it. A deficit must name the resource, the cause (consumption vs production vs hauling), and the next actionable step, the way the Next-objective chain guides buildings.
+4. **Minimap blank** — the minimap was blank, giving no orientation for town, wall line, or where things are (recurrence of the blank/grey minimap seen on fresh start and reload in earlier batches). Minimap must render terrain/town reliably from first load and after reload, or say plainly why it cannot.
+
+### Positive findings
+
+- **Replacement soldier trained** — after losing a defender, training a replacement worked through the barracks flow; the military pipeline (train → replace losses) functions end to end.
+- **North wall looks great** — the completed north wall arc reads as a real fortification and looks great; the wall art/massing payoff is there when the ring actually gets built.
+- **Resources compounding** — resource stocks are compounding as production chains come online; the economy's growth curve is starting to reward the buildings placed, even where individual income causes remain abstract (Batch 8).
