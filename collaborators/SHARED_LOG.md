@@ -2395,3 +2395,7 @@ Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150
 ## 2026-12-31 — Fort fort195: Neon PR21 Batch 002 NPC portraits (Sebastian QA pass, Joseph approved)
 - 200 borderless square-crop 512x512 WebP portraits (npc_0041-0080 x 5 ages) shipped as .webp.b64 text + existing decode loader; hashes/sizes/manifest verified, cumulative 400/2,500.
 - Greying fix landed; female dwarf/halfling species cues improved, still subtle at small size. Priority 5 sculptural redo remains Astra/Claude, not claimed.
+
+## 2026-12-31 · Duet · The Fort, the map slides again (fort194 had switched it off)
+
+`still.js` looked for the ground shader's last words letter for letter. Since fort194 they give another color (`mix(r,edgeFog,border)`), so it gave up and the whole scene was drawn in every frame, for everybody. It reads whatever color stands there now. Ten unit tests that were red since fort194 are green again. No stamp raised.
