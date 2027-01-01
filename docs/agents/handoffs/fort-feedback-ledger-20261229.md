@@ -2488,3 +2488,27 @@ Attribution: **J-DIRECT** (typed in Claude's chat). Claude had asked: "Do you wa
 
 - **Approved by this:** longer building times for all buildings. A cottage about a minute, the largest a quarter of an hour. Nothing else in the economy.
 - Status: **built, in a pull request (`claude/fort-hands`, on top of #415 and #427); not merged, not live, not accepted by Joseph.** To watch in play: early goals, raids and hunger go by the clock, and the clock did not slow down with the builders.
+
+## Joseph direct — arrival raced in; camp grew instead of being built; unload to a temporary stockpile (2026-12-31 20:04 PST)
+
+Attribution: **J-DIRECT** (Joseph playing the game himself; separate from Sebastian's playtest findings). Status: **outstanding / assigned — implementation, merging, or filing is not owner acceptance.**
+
+Joseph verbatim:
+
+> I'm playing the game my immediate feedback is it'll probably be better once the trailer is in and then also the the they like literally raced in. They they went so fast it was a terrible transition animation um basically the buildings in camp like grew instead of being built the tents grew instead of there was no animations of setting up camp. I wanted like a detailed animation of them unloading all of the caravans and setting up their stock temporary stockpile and then once the temporary stockpile is depleted then it goes away or alternatively once you build a warehouse everything automatically will be transported with animations of course from the temporary stockpile to the warehouse.
+
+What Joseph is directing, without softening it:
+
+- **Arrival speed / transition:** the settlers/caravans "literally raced in" and "went so fast it was a terrible transition animation." Slow the arrival to a readable, physical pace and make the transition into camp feel continuous. Joseph expects this to improve once the trailer intro cinematic is in, but the playable arrival itself still has to work.
+- **Camp must be built, not grown:** camp buildings and tents currently grow into place. Joseph wants actual setting-up-camp animation: people raising tents and assembling camp structures piece by piece, with the work visible.
+- **Detailed caravan unloading:** show settlers unloading all of the caravans in detail — goods physically carried from wagons/caravans to where they belong, not numbers appearing in stores.
+- **Temporary stockpile:** unloading establishes a visible temporary stockpile. It is a real physical store with visible contents/quantities, and as it is depleted it visibly shrinks and then goes away.
+- **Warehouse/granary transfer (Joseph addendum, same evening):** alternatively, once a warehouse is built, everything remaining in the temporary stockpile is automatically transported — with animations, of course — from the temporary stockpile to the warehouse; likewise food/appropriate goods go to the granary as appropriate, not only the warehouse. No teleporting inventory: carriers/carts visibly move it until the temporary stockpile is empty and removed.
+- **Acceptance:** Joseph fresh-start play on his Galaxy: trailer-to-arrival transition, caravan pace readable, detailed unloading, tents/camp visibly set up by people, temporary stockpile forms/depletes/disappears, and warehouse/granary transfer animated. Screenshots/recording of each stage for the fleet. Implementation alone is not owner acceptance.
+
+## Joseph direct — progression not implemented; all buildings available now (2026-12-31 evening)
+
+Attribution: **J-DIRECT addendum** (Joseph playing the game himself; separate from Sebastian's playtest findings). Status: **outstanding / assigned — implementation, merging, or filing is not owner acceptance.**
+
+- Joseph reports progression has not been implemented yet in the build he is playing: he can see all buildings available now, instead of buildings unlocking over time through town size, prerequisite buildings/levels (especially Town Hall), and supply chains, with locked content concealed or shown only as a non-revealing placeholder in normal play (developer sandbox excepted).
+- **Acceptance:** Joseph fresh-start/normal play on his Galaxy shows only the opening-appropriate buildings, later buildings unlock through progression with the first-build reveal, and the full catalog remains available only in the separate developer sandbox. Implementation alone is not owner acceptance.
