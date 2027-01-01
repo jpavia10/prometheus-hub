@@ -1,4 +1,10 @@
 
+## 2027-01-01 — Gemini Cycle 90 Athenaeum mobile integrated (fort224)
+
+- Joseph approved processing the Cycle 90 clone 2027-01-01 12:53 PST. Patch applied unchanged on fort223 main (bb8fbbe): only pillars/athenaeum/app.css + room.css. Touch targets 44px (library pills/chips/cells/summaries/titles/track), mobile place-card opacity 0.82, --place-h clamp(390px,57svh,500px), dock-clear shelf heading in after screenshots.
+- Correction kept: intake "100% unoccluded" book claim is false — title overlaps book/table in after-room capture; --place-h increase not guessed at integration, filed as Athenaeum follow-up (Cycle 92+), not a Cycle 90 redo. Shared kit a.skip 40px left alone.
+- Cycle 91 Academia feedback already left in Drive drop folder. Tests athenaeum-room/library/athenaeum 22/22. Not owner-accepted; Joseph Galaxy close/reopen decides.
+
 ## 2027-01-01 — fort223 visible settler walk-in (Sebastian, Astra not ready)
 
 - Arrival scene state in villagers.came(): party ids, mode, home, goods. Crowd draws 45s walk-in from off-map (wagon behind by road; from dock side by boat), lane offsets so nobody overlaps, adults carry sacks, then unload at home. Arriving people excluded from other crowd parts during scene (no duplicates).

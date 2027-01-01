@@ -44,6 +44,11 @@ body.ath .ath-kw, body.ath-room .ath-kw { color: var(--p-soft); font: 400 14px/1
 .ath-door:hover > i { transform: translateX(3px); }
 @media (prefers-reduced-motion: reduce) { body.ath-room .place-card, body.ath-room .place-go, body.ath-room .place-also, body.ath-room .place-item .place-frame, body.ath-room .place-item b, .ath-door, .ath-door-ic, .ath-door > i { transition: none; } body.ath-room .place-go:hover, body.ath-room .place-also:hover, body.ath-room .place-item:hover .place-frame, .ath-door:hover, .ath-door:hover > i { transform: none; } }
 @media (min-width: 860px) { .ath-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+@media (max-width: 600px) {
+  body.ath-room { --place-h: clamp(390px, 57svh, 500px); }
+  body.ath-room .place-card { padding: 14px 16px 13px; background: radial-gradient(120% 75% at 16% 0%, rgba(244, 212, 148, .14), transparent 62%), radial-gradient(85% 65% at 92% 100%, rgba(185, 162, 255, .07), transparent 64%), rgba(9, 19, 27, .82); }
+  body.ath-room .place-card h2 { font-size: clamp(21px, 5.8vw, 25px); line-height: 1.15; }
+}
 
 /* ---------- a tool over the room ---------- */
 body.ath :is(.hero, .pk-stage, .place-now, .place-shelves, .place-desk, .place-about, .foot, .ath-doors, .veil), body.ath :is(.pk-world, canvas.pk-living) { display: none !important; }
