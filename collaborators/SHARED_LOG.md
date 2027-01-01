@@ -1,3 +1,11 @@
+## 2026-12-31 · Sebastian · Claude PR #457 cottage footings (fort208)
+
+Joseph approved Claude cottage work and higher prices. Dug stone footings/oak frame, cottage first, houses/townhouses same way, one-coat thatch, cleaner plaster. Reconciled onto fort207 main (Beacon/trailer/Batch005 preserved); stamp/cache fort208. Claude tests claimed 1,475 Fort set + focused reruns; phone speed not checked, finished home up to ~2x triangles close up. Joseph acceptance owed.
+
+## 2026-12-31 · Claude · The Fort, homes that stand on something (claude/fort-cottage)
+
+Joseph: "The cottage looks lazy like its all blocks on the bottom no timber or footings." Cottages, houses and townhouses now go up from a dug trench, field stones, hearth and paving, oak on the stones, sticks and clay, and one coat of thatch. New `js/cruck.js` and `js/thatch.js`. Level 1 wood: cottage 88 to 135, house 120 to 144, townhouse 200 to 275 (Joseph: "If its more resources and more realistic its ok to change all buildings"). Not accepted by him yet.
+
 ## 2026-12-31 · Sebastian · Neon PR25 Batch005 portraits (fort207)
 
 Joseph approved Batch005 merge queue and start Batch006, and explicitly approved processing reconciled tree despite execution-risk check. 200 portraits npc_0161-0200, 27 magical/13 core, avg 32.7KB max 43.2KB, cumulative 1000/2500. Shipped .webp.b64; test adapted to b64 decode, passes. Female dwarf still reads braided human at thumbnail — push harder Batch006; ashkin must not read pale human.
