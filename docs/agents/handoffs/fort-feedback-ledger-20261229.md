@@ -1991,3 +1991,21 @@ Status: **outstanding / assigned — implementation is not owner acceptance.**
 - **Barracks is handsome** — building reads well and looks good once standing.
 - **Save intact** — reload preserved the town/save correctly (white-map wait aside).
 - **Life improving** — town life/readability is improving as systems come online; daylight settlement, crops, hauling, and bucket line show the intended direction working when staged visibly.
+
+## Sebastian playtest findings — Batch 7, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; market completion, wall/gate probe, raid with soldiers, population-growth explanation).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+
+### Negative findings
+
+1. **Wall square loop runs through buildings; objective counts lengths, not enclosure** — the guided wall square/loop can be laid through standing buildings, and the objective counts wall lengths placed rather than whether the town is actually enclosed. A player can satisfy the counter without a working enclosure, and is not taught to route the wall around the settlement or check for gaps. Enclosure truth (closed ring, gate replacing a wall tile, road through gate) must be what the objective measures and shows.
+2. **Raid combat still invisible; a defender died off-screen** — even with soldiers trained, the raid resolves without visible combat the player can watch or direct, and a defender's death is learned from the report rather than seen. Combat remains a banner/report event, not gameplay; who fought, where, and why someone died is not readable on the map.
+3. **Population growth explanation is buried in census; inconsistencies remain** — the 9 → 19 jump (Batch 6) is explained only by digging into the census (families/births), with no arrival/birth beat surfaced in play, and census figures still contain inconsistencies between panels. Growth must be visible as it happens (births in households, arrivals by road/boat/caravan) and census numbers must reconcile everywhere they appear.
+
+### Positive findings
+
+- **Market stalls** — completed market reads as a real market with stalls; trade has a visible home in town.
+- **Soldiers visible in daylight** — trained soldiers are now visibly present in town in daylight (contrast Batch 6 invisibility); defense has a readable presence.
+- **Raid banner** — raid warning banner itself is clear and timely; the gap is visible combat/resolution, not the warning.
+- **Census is rich** — census depth (families, births, roles) is genuinely rich and explains growth when found; the defect is burial/inconsistency, not lack of data.
