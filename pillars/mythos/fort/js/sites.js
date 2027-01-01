@@ -86,6 +86,7 @@ export class Sites {
   by(w) { const all = this.R.hands(w.T), n = w.hands || all; return { crew: clamp(this.hands(w) || Math.min(4, all), 1, 4), pace: Math.round(100 / Math.pow(n / all, .8)) / 100 }; }
   /* more of them or fewer than it was planned for: it is planned again, and goes on from where it is */
   again(j) {
+    /* at the Beacon nobody waits for the plan: the courses have their moments however many are at it (site.js, highDay) */ if (j.job && j.job.climb) return;
     const by = this.by(j.w); if (by.crew === j.by.crew && Math.abs(by.pace - j.by.pace) < .03 || j.anew) return; if (!this.far) { j.by = by; j.days = null; this.settle(j, plot(...j.what, by)); return; }
     j.anew = { n: ++this.n, by }; this.far.postMessage({ ...this.asks(j), n: j.anew.n, by, hands: by.crew });
   }
@@ -195,7 +196,7 @@ export class Sites {
   route(a, b) { try { const P = this.R.haul.way([a[0], a[1]], [b[0], b[1]]).P; return P.length > 1 ? P.slice(1).map((p) => [p[0], 0, p[1]]) : [[b[0], 0, b[1]]]; } catch (_) { return [[b[0], 0, b[1]]]; } }
   /* up to the edge of the site by the town's ways, and the last steps between its stacks */
   way4(j, a, to) { const { job } = j, P = this.route(a, job.yard), near = (p) => hyp(p[0] - job.yard[0], p[2] - job.yard[1]) < 1.5; while (P.length && near(P[P.length - 1])) P.pop(); const g = P.length ? P[P.length - 1] : [a[0], 0, a[1]]; return [...P, ...waysOf(job).go([g[0], g[2]], [to[0], to[2]]).slice(1).map((p) => [p[0], 0, p[1]])]; }
-  come(j, m, to) { const P = down(m.p, m.c), g = P.length ? P[P.length - 1] : m.p; m.send([...P, ...this.way4(j, [g[0], g[2]], to)], "come", m.load); }
+  come(j, m, to) { const P = down(m.p, m.c, j.job && j.job.climb), g = P.length ? P[P.length - 1] : m.p; m.send([...P, ...this.way4(j, [g[0], g[2]], to)], "come", m.load); }
   crew(j, n, days) {
     const { w, job } = j, M = j.mates || (j.mates = new Mates()), first = j.seen === undefined, from = w.from || job.yard;
     while (M.size > n) this.send(j, M.L.pop(), false);
@@ -238,7 +239,7 @@ export class Sites {
   }
   /* the work is done, or put off, or there is none for him: he takes what is left over back to the store, and is gone when he is through its door */
   send(j, m, done) {
-    const { w, job, b } = j, H = this.R.haul; if (!H || !job || j.seen === undefined || S0(this.S.time - j.seen)) return; const held = m.load; const P = down(m.p, m.c), g = P.length ? P[P.length - 1] : m.p; let to; try { to = H.depot("planks", g[0], g[2]); } catch (_) { to = [g[0] + 4, g[2] + 4]; }
+    const { w, job, b } = j, H = this.R.haul; if (!H || !job || j.seen === undefined || S0(this.S.time - j.seen)) return; const held = m.load; const P = down(m.p, m.c, j.job && j.job.climb), g = P.length ? P[P.length - 1] : m.p; let to; try { to = H.depot("planks", g[0], g[2]); } catch (_) { to = [g[0] + 4, g[2] + 4]; }
     m.send([...P, ...this.route([g[0], g[2]], to)], "off", done ? [["carryladder", "carryplank", "carrybasket", "carryplank"][m.i % 4]][0] : null); if (P.length) m.climbs = 1; m.lay = !done && held ? .5 : 0; m.held = held; m.from = j.id; m.x0 = b.x; m.y0 = b.y; m.left = 0; m.job = { ox: job.ox, oz: job.oz, stage: null }; m.g = j.g; this.off.push(m); while (this.off.length > 12) this.off.shift(); void w;
   }
   leave(j, done) { const M = j.mates; if (!M || !M.size) return; for (const m of M.L.splice(0)) this.send(j, m, done); j.last = undefined; }

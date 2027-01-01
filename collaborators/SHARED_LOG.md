@@ -1,6 +1,18 @@
+## 2026-12-31 · Sebastian · Duet PR #428 Beacon (fort205)
+
+Joseph approved merge. Ten stages, carriers/carts bring only spare goods, masons use Claude staging ground fetch stone by stone and wait when load missing, fire under golden dome, rotating night light 40s. No raid warning (Astra #378 hooks in wonder.js hits()). Night slowest ~+20% software-rendered, not Galaxy. Red checks inherited main. Trailer/sun-moon Duet next; Drive fetch 10MB limit, small copy until full quality in pieces. Joseph phone acceptance owed; Beacon save cannot roll back to release without it.
+
+## 2026-12-31 · Duet · The Fort, the Beacon: ten stages and the light
+
+FD-35, started again at Joseph's word ("Start the Beacon"). `js/beacon.js` the building, `js/rising.js` how it goes up, `js/wonder.js` the rules and every word, `js/lantern.js` the light. Built from what the town can spare; no cost, cap or carrying number of anything else changed. No raid code: the raid warning comes with Astra's hooks (#378), and `wonder.js` `hits()` is where it asks. Kept by `army.js` beside the town's own record. No stamp raised.
+
 ## 2026-12-31 · Sebastian · Neon PR24 Batch004 portraits (fort204)
 
 Joseph approved merge queue. 200 portraits npc_0121-0160 magical peoples, avg 35.1KB max 43.5KB, cumulative 800/2500. Shipped b64 like prior batches. 428/trailer/sun-moon held for Duet.
+
+## 2026-12-31 · Duet · The Fort, Joseph's film before a new town
+
+His trailer plays once before a new town and fades into First Light; Skip and sound on the screen, a cut of its own for an upright phone, "Watch the film" on the town's page and in Realm. Saved towns never load it, and the town begins without it when it can't be had. `js/overture.js`, `tools/fort/film.mjs`, [what is where](../docs/agents/handoffs/duet-opening-film.md). No stamp raised.
 
 ## 2026-12-31 · Sebastian · Neon PR23 magical catalog (fort203)
 
@@ -26,6 +38,14 @@ Joseph, asked whether building should take longer so that somebody carries and s
 Joseph: "Do the staging site is ok that seems like a good use of resources next". Every material has its own staked place beside the building, builders fetch each piece from there, and wait by the empty place when a load is missing. Timber looks like timber, the ground under it is trodden. [What is where, and what is still weak](../docs/agents/handoffs/claude-builders.md). On top of #415. No rule, cost, time or stamp changed. Not accepted by Joseph yet.
 
 ## 2026-12-31 · Sebastian · Duet PR #419 rendering slide-again (fort199)
+## 2026-12-31 · Duet · The Fort, the map slides again (fort194 had switched it off)
+
+`still.js` looked for the ground shader's last words letter for letter. Since fort194 they give another color (`mix(r,edgeFog,border)`), so it gave up and the whole scene was drawn in every frame, for everybody. It reads whatever color stands there now. Ten unit tests that were red since fort194 are green again. No stamp raised.
+
+## 2026-12-31 · Sebastian · ChatGPT PR #429 Fort First Light (fort198)
+
+Joseph approved merge after audit. Refugee opening: three wagons/nine refugees travel woodland track, HUD hidden, choose clearing with camp/stockpile/wagon-bay rope plan, visible unload into growing stockpiles, tents raise in stages, stores zero until camp complete, then lumber objective. Home returns to town not Lord; minimap settlement/camera indicators; strategic zoom nautical chart (compass, scale, depth shading) replacing fog border. Wall count uncapped, done requires 30+ and enclosure, close-perimeter guidance to gap. Supply-shortage guidance. Established saves keep inventory/skip refugees (tested). Audit: head a000c49, base 7f1edf0, 41 files +918/-457, screenshots inspected real, focused tests 29/29 on merged tree. Perf -11.3% worst-5% is SwiftShader only, not Galaxy. Southern coast/harbor/default kingdoms still pending; #419 shader-cache fix not in this PR, preserve on integration; #428 Beacon conflicts in 8 files, second merger resolves. Joseph phone acceptance owed.
+
 ## 2026-12-31 · Claude · The Fort, stairs that make sense
 
 Joseph on the first ones: "These stairs are not logical." Now a stair goes up along one wall, turns on a landing in the corner and goes on along the other (`stairs.js`, `houseplan.js`). Looking in from above, the walls behind stand whole. Follows #396, #397, #399 and #400 (fort196) and puts the stairs right everywhere: the view, the walk, the furniture, the inspector, the phone page. [What is where](../docs/agents/handoffs/claude-houses.md). No rule, number or stamp changed. Not accepted by Joseph yet.

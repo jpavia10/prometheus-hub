@@ -1,0 +1,42 @@
+[
+ {
+  "id": "fort-b1",
+  "path": "tools/fort/look.html?do=beacon&l=1&at=.35&card=1",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-b1",
+  "steps": []
+ },
+ {
+  "id": "fort-b6",
+  "path": "tools/fort/look.html?do=beacon&l=6&at=.4&z=30",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-b6",
+  "steps": []
+ },
+ {
+  "id": "fort-b10",
+  "path": "tools/fort/look.html?do=beacon&l=10&z=30",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-b10",
+  "steps": []
+ },
+ {
+  "id": "fort-bn1",
+  "path": "tools/fort/look.html?do=beacon&l=10&hour=0&z=30&t=5",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-bn1",
+  "steps": []
+ },
+ {
+  "id": "fort-bn2",
+  "path": "tools/fort/look.html?do=beacon&l=10&hour=0&z=14&t=14",
+  "wait": "body.done",
+  "settle": 20000,
+  "title": "fort-bn2",
+  "steps": []
+ }
+]
