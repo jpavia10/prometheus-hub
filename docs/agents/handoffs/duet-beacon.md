@@ -23,6 +23,21 @@ Small parts are in `realm.js`, `haul.js`, `trades.js`, `army.js`, `main.js`, `si
 
 `wonder.js` has `hits(x, y)`: how much of the light falls on a place now, 0 to 1. Once a second by night, when `R.raidApproach()` gives a road and `hits` is more than about .3 anywhere on it, `R.sightRaid(approach)` is to be called, and the warning shown when that says yes. I add it when #378 is merged.
 
+## How long it takes, and how fast it is
+
+`node tools/fort/beacon.mjs` plays a grown and a small town day after day, 45 minutes a day at the screen. @@DAYSLONG@@
+
+At night, the town of 177 pieces at 384 x 832 on a machine without a graphics chip, milliseconds for a picture (the quickest of two rounds):
+
+| | without a Beacon | the light in view | the light out of view |
+| --- | --- | --- | --- |
+| near, standing | 95 | 102 | 97 |
+| near, moving | 72 | 75 | 70 |
+| closer, standing | 70 | 91 | 75 |
+| closer, moving | 71 | 93 | 79 |
+
+Before this change it was 88, 67, 70 and 69. So a town without a Beacon pays next to nothing, and one with it up to a third more while the light is on the screen.
+
 ## Before a release
 
 Once a town has a Beacon, a version without these files doesn't know the building. So a release that has it shouldn't be rolled back to one that hasn't.

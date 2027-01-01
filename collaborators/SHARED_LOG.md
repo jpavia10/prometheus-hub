@@ -2400,7 +2400,7 @@ Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150
 
 `still.js` looked for the ground shader's last words letter for letter. Since fort194 they give another color (`mix(r,edgeFog,border)`), so it gave up and the whole scene was drawn in every frame, for everybody. It reads whatever color stands there now. Ten unit tests that were red since fort194 are green again. No stamp raised.
 
-## 2026-12-31 · Duet · The Fort, the Beacon: ten stages and the light (not finished)
+## 2026-12-31 · Duet · The Fort, the Beacon: ten stages and the light
 
 FD-35, started again at Joseph's word ("Start the Beacon"). `js/beacon.js` the building, `js/rising.js` how it goes up, `js/wonder.js` the rules and every word, `js/lantern.js` the light. Built from what the town can spare; no cost, cap or carrying number of anything else changed. No raid code: the raid warning comes with Astra's hooks (#378), and `wonder.js` `hits()` is where it asks. Kept by `army.js` beside the town's own record. No stamp raised.
 
