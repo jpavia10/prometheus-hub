@@ -8,6 +8,40 @@ are preserved — not sanitized into vague suggestions, nothing silently omitted
 Status per item: outstanding / assigned / implemented / verified / owner-accepted.
 Implementation alone is NOT owner acceptance.
 
+## Joseph — Direct Galaxy feedback · 2027-01-01 09:21 PST · arrival/camp 2.5/10
+
+- J-DIRECT rating: arrival/camp is now **2.5/10**, up from Joseph's
+  2026-12-31 **0/10** verdict. Progress, not owner acceptance; fix round
+  continues before the opening can be called accepted.
+- J-DIRECT, verbatim: "There's a lot of overlapping animations when the
+  person or people are unloading the stuff the carts overlap with each
+  other and I feel like we should be using the original carts more. Instead
+  of just disappearing. They could maybe like be disassembled and used as
+  part of the camp or something like that. Or used as a a cart. Or like
+  save one or something like that for like a caravan."
+- Defects/direction, unsanitized: unloading people/animations overlap each
+  other; carts overlap each other during unloading; original carts/wagons
+  disappear instead of remaining accounted for and reused. Joseph's
+  suggested directions (qualifiers preserved — "could maybe", "or"):
+  disassemble original carts into camp material/structure, keep using a
+  cart as a cart, and/or save one for a caravan. Exact split is not locked;
+  disappearance/pop-out is the defect.
+- Screenshot (Joseph Galaxy, 09:20 PST, "Lighting the hearth / Soon we'll
+  need timber for our homes"): tents, hearth, stockpile rows, wagons/carts
+  and oxen visible; carts clustered/overlapping at left of stockpile.
+  Drive: https://drive.google.com/file/d/154ihBKKnkCAAp2VYEyS9vdZfvnK_ClAq/view?usp=drivesdk
+  (local source `workspace/user/files/1798824051138_0_pjqe.jpeg`,
+  294,657 B, md5 `891fdd6e7d178c7815236119847b758f`, Drive copy verified
+  same size/md5 in Sebastian folder.)
+- Evidence label: Joseph firsthand Galaxy play + screenshot. Sebastian
+  inspected the screenshot only; animation overlap is Joseph's firsthand
+  report, not Sebastian-played.
+- Status: **outstanding / assigned — Claude, camp lane** (walk-in camp
+  successor work). Acceptance: no overlapping unloaders or carts in motion;
+  every original wagon/cart visibly persists, is disassembled into camp,
+  remains in use as a cart, or is saved for caravan use — none vanish;
+  Joseph Galaxy re-play and rating decide acceptance.
+
 ## 2027-01-01 · Joseph adoption + integration status (fort212-215)
 
 - J-DIRECT: Joseph adopted PR #473 integration recommendation and directed

@@ -1,5 +1,23 @@
 # FLEET CONTEXT — 2026-12-31 — read me
 
+## JOSEPH DIRECT GALAXY FEEDBACK — 2027-01-01 09:21 PST — ARRIVAL/CAMP 2.5/10
+
+- J-DIRECT: arrival/camp now **2.5/10**, up from 0/10 on 2026-12-31.
+  Progress, not owner acceptance.
+- J-DIRECT verbatim: "There's a lot of overlapping animations when the
+  person or people are unloading the stuff the carts overlap with each
+  other and I feel like we should be using the original carts more. Instead
+  of just disappearing. They could maybe like be disassembled and used as
+  part of the camp or something like that. Or used as a a cart. Or like
+  save one or something like that for like a caravan."
+- Assigned: **Claude, camp lane**. Fix overlapping unloading animations and
+  overlapping carts; original carts/wagons must not disappear — disassemble
+  into camp, keep in use as a cart, and/or save one for a caravan (Joseph's
+  "could maybe / or" options; exact split not locked).
+- Screenshot "Lighting the hearth" (Joseph Galaxy 09:20 PST): https://drive.google.com/file/d/154ihBKKnkCAAp2VYEyS9vdZfvnK_ClAq/view?usp=drivesdk
+- Full entry in `fort-feedback-ledger-20261229.md`, Joseph direct section.
+  Status outstanding/assigned; Joseph Galaxy re-play decides acceptance.
+
 ## ADOPTION RECORD — 2027-01-01 02:53 PST — PR #473 INTEGRATION
 
 **J-DIRECT adoption act; J-ADOPTED:ChatGPT content.** Joseph said
