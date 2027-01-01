@@ -2391,3 +2391,7 @@ Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150
 - Neon PR15 reconciled onto fort185: invented household/worker removed, automatic payday (contract bug fixed so gold actually moves), physical named envoy (15g provisional, travel/arrival influence/return, founding-gated), live systems persist v2 + migration.
 - King attribution corrected: Joseph approved only Rumors 100 / Inspectors 300 / Armed Force 800; Tax/Tribute/Threats provisional, not Joseph-approved.
 - Registry 22 -> 27 provisional constants (wage/rent/tax/envoy). Joseph device acceptance owed; no 3D envoy walker yet.
+
+## 2026-12-31 — Fort fort195: Neon PR21 Batch 002 NPC portraits (Sebastian QA pass, Joseph approved)
+- 200 borderless square-crop 512x512 WebP portraits (npc_0041-0080 x 5 ages) shipped as .webp.b64 text + existing decode loader; hashes/sizes/manifest verified, cumulative 400/2,500.
+- Greying fix landed; female dwarf/halfling species cues improved, still subtle at small size. Priority 5 sculptural redo remains Astra/Claude, not claimed.
