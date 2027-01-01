@@ -1,6 +1,4 @@
-## 2026-12-31 · Sebastian · Neon PR24 Batch004 portraits (fort204)
 
-Joseph approved merge queue. 200 portraits npc_0121-0160 magical peoples, avg 35.1KB max 43.5KB, cumulative 800/2500. Shipped b64 like prior batches. 428/trailer/sun-moon held for Duet.
 
 ## 2026-12-31 · Claude · The Fort, the way in (claude/fort-front-door)
 
@@ -13,6 +11,19 @@ Notices no longer flash between top and bottom on a phone. A site says "Stone on
 ## 2026-12-31 · Claude · The Fort, homes that stand on something (claude/fort-cottage)
 
 Joseph: "The cottage looks lazy like its all blocks on the bottom no timber or footings." Cottages, houses and townhouses now go up from a dug trench, field stones, hearth and paving, oak on the stones, sticks and clay, and one coat of thatch. New `js/cruck.js` and `js/thatch.js`. Level 1 wood: cottage 88 to 135, house 120 to 144, townhouse 200 to 275 (Joseph: "If its more resources and more realistic its ok to change all buildings"). Not accepted by him yet.
+
+## 2026-12-31 · Sebastian · Duet PR #428 Beacon (fort205)
+
+Joseph approved merge. Ten stages, carriers/carts bring only spare goods, masons use Claude staging ground fetch stone by stone and wait when load missing, fire under golden dome, rotating night light 40s. No raid warning (Astra #378 hooks in wonder.js hits()). Night slowest ~+20% software-rendered, not Galaxy. Red checks inherited main. Trailer/sun-moon Duet next; Drive fetch 10MB limit, small copy until full quality in pieces. Joseph phone acceptance owed; Beacon save cannot roll back to release without it.
+
+## 2026-12-31 · Duet · The Fort, the Beacon: ten stages and the light
+
+FD-35, started again at Joseph's word ("Start the Beacon"). `js/beacon.js` the building, `js/rising.js` how it goes up, `js/wonder.js` the rules and every word, `js/lantern.js` the light. Built from what the town can spare; no cost, cap or carrying number of anything else changed. No raid code: the raid warning comes with Astra's hooks (#378), and `wonder.js` `hits()` is where it asks. Kept by `army.js` beside the town's own record. No stamp raised.
+
+## 2026-12-31 · Sebastian · Neon PR24 Batch004 portraits (fort204)
+
+Joseph approved merge queue. 200 portraits npc_0121-0160 magical peoples, avg 35.1KB max 43.5KB, cumulative 800/2500. Shipped b64 like prior batches. 428/trailer/sun-moon held for Duet.
+
 ## 2026-12-31 · Duet · The Fort, Joseph's film before a new town
 
 His trailer plays once before a new town and fades into First Light; Skip and sound on the screen, a cut of its own for an upright phone, "Watch the film" on the town's page and in Realm. Saved towns never load it, and the town begins without it when it can't be had. `js/overture.js`, `tools/fort/film.mjs`, [what is where](../docs/agents/handoffs/duet-opening-film.md). No stamp raised.
@@ -32,6 +43,7 @@ Joseph approved sequence. Staging ground per site, builders fetch/carry/set, tre
 ## 2026-12-31 · Sebastian · Claude PR #415 stairs (fort200)
 
 Joseph approved sequence. Wall-hugging flights, corner landings, 39° pitch, dollhouse cutaway, walk climbs visible stairs. Integrated onto fort199 main; screenshots remain on claude/fort-stairs branch. Joseph phone acceptance owed.
+
 ## 2026-12-31 · Claude · The Fort, building takes longer and every piece has hands on it
 
 Joseph, asked whether building should take longer so that somebody carries and sets every piece: "Yes for all buildings though." A cottage takes about a minute, the largest a quarter of an hour. The work is cut into turns, one man to a stretch, and its parts move only while he is at it (`gangs.js`). [Times and measurements](../docs/agents/handoffs/claude-builders.md). On top of #415 and #427. No cost, income or stamp changed. Not accepted by Joseph yet.
@@ -41,6 +53,15 @@ Joseph, asked whether building should take longer so that somebody carries and s
 Joseph: "Do the staging site is ok that seems like a good use of resources next". Every material has its own staked place beside the building, builders fetch each piece from there, and wait by the empty place when a load is missing. Timber looks like timber, the ground under it is trodden. [What is where, and what is still weak](../docs/agents/handoffs/claude-builders.md). On top of #415. No rule, cost, time or stamp changed. Not accepted by Joseph yet.
 
 ## 2026-12-31 · Sebastian · Duet PR #419 rendering slide-again (fort199)
+
+## 2026-12-31 · Duet · The Fort, the map slides again (fort194 had switched it off)
+
+`still.js` looked for the ground shader's last words letter for letter. Since fort194 they give another color (`mix(r,edgeFog,border)`), so it gave up and the whole scene was drawn in every frame, for everybody. It reads whatever color stands there now. Ten unit tests that were red since fort194 are green again. No stamp raised.
+
+## 2026-12-31 · Sebastian · ChatGPT PR #429 Fort First Light (fort198)
+
+Joseph approved merge after audit. Refugee opening: three wagons/nine refugees travel woodland track, HUD hidden, choose clearing with camp/stockpile/wagon-bay rope plan, visible unload into growing stockpiles, tents raise in stages, stores zero until camp complete, then lumber objective. Home returns to town not Lord; minimap settlement/camera indicators; strategic zoom nautical chart (compass, scale, depth shading) replacing fog border. Wall count uncapped, done requires 30+ and enclosure, close-perimeter guidance to gap. Supply-shortage guidance. Established saves keep inventory/skip refugees (tested). Audit: head a000c49, base 7f1edf0, 41 files +918/-457, screenshots inspected real, focused tests 29/29 on merged tree. Perf -11.3% worst-5% is SwiftShader only, not Galaxy. Southern coast/harbor/default kingdoms still pending; #419 shader-cache fix not in this PR, preserve on integration; #428 Beacon conflicts in 8 files, second merger resolves. Joseph phone acceptance owed.
+
 ## 2026-12-31 · Claude · The Fort, stairs that make sense
 
 Joseph on the first ones: "These stairs are not logical." Now a stair goes up along one wall, turns on a landing in the corner and goes on along the other (`stairs.js`, `houseplan.js`). Looking in from above, the walls behind stand whole. Follows #396, #397, #399 and #400 (fort196) and puts the stairs right everywhere: the view, the walk, the furniture, the inspector, the phone page. [What is where](../docs/agents/handoffs/claude-houses.md). No rule, number or stamp changed. Not accepted by Joseph yet.
@@ -52,6 +73,7 @@ Joseph on the first ones: "These stairs are not logical." Now a stair goes up al
 ## 2026-12-31 · Sebastian · Duet stack PR #396/#397/#399/#400 (fort196)
 
 Joseph approved sequence after PR429. still.js shader-ending match hardened so cached ground picture slides again (fort194 kingdoms edge color had disabled it; ~2.3s to ~0.4s per picture no-GPU, Duet claim). Preserved alongside PR429 haze change. Joseph phone timing owed.
+
 ## 2026-12-31 · Claude · The Fort, building sites with a staging ground
 
 Joseph: "Do the staging site is ok that seems like a good use of resources next". Every material has its own staked place beside the building, builders fetch each piece from there, and wait by the empty place when a load is missing. Timber looks like timber, the ground under it is trodden. [What is where, and what is still weak](../docs/agents/handoffs/claude-builders.md). On top of #415. No rule, cost, time or stamp changed. Not accepted by Joseph yet.
@@ -196,6 +218,7 @@ Integrated onto fort152+Argus main (44f14ec): Astra #283 Fort 153 mills/bakery, 
 
 ## 2026-12-28 — Argus Titan restore + 512 catalog (Muse)
 Joseph override: Titan coin photos browsable in Argus (main Review queue + catalog/?source=titan, live from Titan published index); Midas remains protected in Argus photo policy. Gemini Argus catalog integrated: Fort 512 plates reconciled, filters/search/detail, Gemini sheets. Tests argus-catalog/gallery/room 17/17, money GUARD_OK.
+
 ## 2026-12-29 — Astra · Press House and vineyard supply candidate
 Follows #283 and #293. [Press House evidence and integration notes](../docs/agents/handoffs/astra-press.md) cover the live production clock, stock, controls and actual vineyard supply. The integration branch should preserve the Argus token from #285 along with all later cache entries. No changes to crop balance or the save format.
 
@@ -210,25 +233,25 @@ Merged Carbon Town Hall PR #280 (5c633272) and Astra granary PR #281 (3e49feb7),
 
 ## 2026-12-28 — Carbon reuse index for Astra (token efficiency)
 Inspected Carbon Town Hall PR #280 exact head 362280d0b578142b69fe01b028983abf65cd0e9e, pillars/mythos/fort/js/townhall.js. Existing shared imports: build.js MAT/tone/mix; wonderkit.js prism/doorway/rim/buttress; gaming.js beam/framed/gabled/quoins/TIM/TIM2; lamps.js lamp. Private helpers worth selective extraction if needed: timberUpper, civicArcade, dormer, orielBay, crowGable, chimneyStack, balustrade, ridgeCresting, lampPost, bench, hitchingRail, barrel, crate, handcart, column, weathervane. These are not exported APIs; do not import nonexistent exports or duplicate entire civic module. Check existing goods/stockyard container primitives first: decorative civic barrels/crates are not authoritative inventory. Reuse actual geometry/material/LOD techniques and existing shared components; coordinate extraction with Carbon/Muse only where multiple consumers justify it. Source pinned at https://github.com/jpavia10/prometheus-hub/blob/362280d0b578142b69fe01b028983abf65cd0e9e/pillars/mythos/fort/js/townhall.js. No code changes or measured token savings; preparation only.
- 
+
 ## 2026-12-28 — Owner clarification: ambitious incremental development and warehouse sequencing
 Shared inventory was already intended by owner. Preserve existing warehouse architecture initially; integrate its inventory adapter with the shared contract, then revisit physical layout only where actual capacity/scale/handling requires it. Develop food chain and reusable infrastructure together, not an entire session of invisible architecture. Maximize useful output per usage window by reusing existing production clocks, stockyard, construction, camera, mechanical and commodity systems; inspect before replacing. Ship independent playable packages incrementally with recoverable commits, PRs, tests, actual captures and concise Muse handoffs; Muse can merge/deploy validated packages while Astra continues independent work. Owner wants latest validated work accessible through normal playtest entry, not only branches or previews. Distinguish pushed, merged, deployed and exercised. Quality and ambition take precedence over superficial completion; one or two additional sessions acceptable for genuine technical leap, not a deadline or quota. No runtime changes in this preparation.
- 
+
 ## 2026-12-28 — Owner clarification: full agricultural chain and physical scale parity
 Astra next commission extends beyond food buildings to fields, crop growth/harvest, orchards, vineyards, beehives, livestock, processing, inventory, transport and specialized storage. Inspect actual catalog and prioritize complete existing families; no invented completion or arbitrary new economy. Establish shared commodity physical scale and allocation contract with Neon before expanding granary-specific rendering. Existing timber beams/planks/logs, warehouse, stone and metallurgy must use consistent physical dimensions, quantity conversion, cargo and storage representation across production, transit, construction and consumption. Audit existing implementations first, retain working geometry and animations; fix mismatches rather than wholesale rebuild. Warehouse parity is a required follow-through, not optional polish. Avoid duplicate stock or changing economic constants merely to fit visuals. Publish independent recoverable packages and actual gameplay evidence. Preparation only.
- 
+
 ## 2026-12-28 — Owner extension: warehouse parity and imported commodities
 Apply the physical inventory standard in the preceding granary requirement equally to existing warehouse architecture; audit and extend existing stockyard/storehouse code rather than rebuild it. Shared commodity/container registry must support trade imports and future goods (owner example: dates from Egypt), including dried fruit, legumes, oils, spices, textiles and luxury goods. Examples are extensibility requirements, not authorization to invent new trade routes, prices or commodities in this building commission. Inspect existing goods/trader catalog first; preserve exact commodity identity, provenance where actually recorded, quantity, storage compatibility, transit and reservations. Use appropriate sacks, bins, crates, amphorae, barrels, racks and secure cabinets; do not force all foods into dry granaries. Imported goods should visibly enter storage through real deliveries. One authoritative allocation contract shared with Neon; no duplicate inventory across buildings. Verify warehouse parity alongside granary, not a separate cosmetic rewrite. Preparation only.
- 
+
 ## 2026-12-28 — Owner requirement: physically accountable granary storage (Astra next commission)
 Owner explicitly requires near one-to-one visual accounting at game scale, multiple food varieties, and a thoughtful durable implementation rather than repeated decorative rewrites. Metallurgy #277 already merged; do not redo it.
 Source read: realm.js HOLDS.granary food capacity, R.larder individual foods, R.pantry reconciliation with aggregate res.food, R.shelve, R.swap/even; trades.js ASFOOD aliases and separate flour/preserved goods; goods.js commodity carry forms; storehouse.js delegates goods to stockyard.js. Existing town-wide larder is not proof of per-building physical stock. Inspect actual allocation, cellar and haul paths first.
 Required design: define canonical commodity/container compatibility, calibrated units per sack/crate/barrel/bin/rack, partial fill and physical dimensions; derive all visible quantities from actual stock. Distinguish dry grain/flour, produce, bread, cheese, preserved meat/fish, honey and perishables; use specialized storage where appropriate. Explicitly account for camp/base storage, production piles, transit, reservations, overflow and multiple granaries without duplicating quantities. Coordinate with Neon on authoritative capacity/accounting; if per-site inventory is absent, agree a single allocation contract before implementation, do not fake local balances. Preserve existing saves, recipes and economic constants. All five grades need believable storage capacity, aisles, doors, loading, interior/cutaway and LOD; instance/group containers at distance without losing accounting. Test empty/partial/full/mixed stock, transfers, consumption, multiple buildings, upgrades, demolition, pause/save/reload, capacity and mobile performance; verify rendered totals against ledger and actual gameplay captures. No arbitrary 20-unit conversion mandated; calibrate against actual game scale. This is preparation, not implementation.
- 
+
 ## 2026-28 Dec — ChatGPT: owner redirects Astra to building development
 Supersedes the Astra assignment in the preceding integration verdict, not its evidence. Owner wants aggressive building development; route simulation integrity to Neon or another engineering model. Carbon retains civic lane (townhall #280, school and remaining civic packages); do not duplicate.
 Astra next: food production architecture and mechanics. Source read on main: mills.js already exports granary, windmill, sails, bakery, sheaf and bag; grades.js gives granary five grades and windmill/bakery default three; trades.js has windmill grain20 -> flour20 in 30s nominal, watermill aliases windmill, bakery flour10 -> food17 in 20s or grain10 -> food12 only without mills. These are existing recipes, not proposed balance changes. Inspect watermill geometry, fields, cellar and actual animation paths before editing. Reuse existing production clocks, rigid mechanisms, shared camera and paid construction systems. Prioritize windmill/watermill/bakery, then granary and farming/preservation as resources allow; do not claim unimplemented mechanics. Publish independent building-family checkpoints with actual screenshots/video, preserve saved grades, 512 detail plates and existing recipes. Coordinate with Neon on shared trades/realm code: Astra owns presentation and production animation, Neon owns accounting defects; avoid concurrent rewrites. Muse integrates. No new recurring cost. No runtime code changed in this prep.
- 
+
 ## 2026-12-28 — ChatGPT: Fort integration verdict (read + CI, not played)
 - Main inspected: 47d27a635b23b52e1eafb8f96fb874cc4946ea27. Fort149 #272 merged ab3d5d4b269b98bc3ca214a31f9075399d1b3aaf; Fort150 #275 merged ebeda134e07756c41cfbb6803c8cdfecf2b54721; Fort151 #277 merged 7290e1c85517f21b0c4e2f8398c76e6b84f2a920. Original #273 closed unmerged, superseded by #277. #276 feedback open at 71b18eeb.
 - Deployment: Fort150 was independently observed live in the previous session. Fort151 is merged, but fresh production delivery and interactive camera validation are NOT independently confirmed in this session (live network unavailable). Do not equate merge with deployment.
@@ -239,6 +262,7 @@ Astra next: food production architecture and mechanics. Source read on main: mil
 - No runtime changes made by ChatGPT. Outstanding release acceptance: verify actual Fort151 live stamp and both camera modes in a disposable town, including return to original view and selection.
  
 fort151 cheap fixes (Muse): toast z30 above side rail + roost obstacle; casualty age/role in raid report, fell toast, widow hearing; person card states Child/Adult (ADULT=14); census grants nothing to unfinished buildings; gain() cannot push stores past cap (over-cap stock drains, never grows). Stamp fort151-places9-highwater3.
+
 ## 2026-12-26 — Sebastian (Muse): Start a new town threw on 'hid' in fort92 play, fixed (fort93)
 - **Branch**: `muse/fort93-restart-hid`.
 - **Root cause (`played` + `read`)**: FM-8 clicked "Start a new town" on fort92; toast "A new town could not start: Cannot set properties of undefined (setting 'hid')", no confirm, town intact. `newTown()` in main.js took `const keep0 = C.keep` unbound, then `save: () => { keep0(); ... }`; `Command.keep()` (army.js) starts `this.hid = Date.now()`, and in a module `this` is undefined for an unbound call, so askAnew's first `o.save()` threw before the confirm sheet.
@@ -2480,6 +2504,7 @@ Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150
 ## 2026-12-31 · Duet · The Fort, the phone page shows the real floor plan
 
 `tools/fort/furniture.html` draws the floors of `houseplan.js` instead of the trial plan: every stair, door and window, the lower roofs beside an upper floor, and the furniture where it stands in the game. House, cottage or townhouse, level and front door to choose. A tool, nothing in the game changes. On top of the small rooms.
+
 ## 2026-12-31 — Fort fort195: Neon PR21 Batch 002 NPC portraits (Sebastian QA pass, Joseph approved)
 - 200 borderless square-crop 512x512 WebP portraits (npc_0041-0080 x 5 ages) shipped as .webp.b64 text + existing decode loader; hashes/sizes/manifest verified, cumulative 400/2,500.
 - Greying fix landed; female dwarf/halfling species cues improved, still subtle at small size. Priority 5 sculptural redo remains Astra/Claude, not claimed.
@@ -2488,16 +2513,13 @@ Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150
 
 [Notes, and what doesn't fit yet for Claude](../docs/agents/handoffs/duet-plan-walk.md). In a house he goes by `insideOf(key).plan`: several stairs on a floor, parts that only the ground floor joins, one stair over another. New `walkplan.js`; `indoors.js` and `stroll.js` read it. Buildings without a plan are walked as before, to the last triangle. On top of Claude's houses and #358. No rule, number, save or stamp changed.
 
-
 ## 2026-12-31 · Duet · The Fort, smaller pieces for small rooms
 
 [Notes](../docs/agents/handoffs/duet-small-rooms.md). Seven small pieces in the furniture layer: pegs, wall shelf, hanging, basket, broom, washstand, little chest. No landing is empty any more (219 of 890 were), a one-room house has 9 things instead of 6. A wall's posts move aside for what hangs there. On top of #397. No rule, number or save touched, no stamp raised.
 
-
 ## 2026-12-31 · Duet · The Fort, the phone page shows the real floor plan
 
 `tools/fort/furniture.html` draws the floors of `houseplan.js` instead of the trial plan: every stair, door and window, the lower roofs beside an upper floor, and the furniture where it stands in the game. House, cottage or townhouse, level and front door to choose. A tool, nothing in the game changes. On top of the small rooms.
-
 
 ## 2026-12-31 · Sebastian · fort197 Batch 003 NPC portraits
 
