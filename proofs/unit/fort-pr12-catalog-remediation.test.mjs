@@ -36,7 +36,7 @@ test("PR12 Remediation: all 500 identities & 2,500 prompt anchors pass Schema v2
   assert.equal(audit.uniqueBios, 500, "all 500 bios must be unique");
 
   /* No species region-locking: every people group spans many mixed regions */
-  for (const sp of ["human", "dwarf", "elf", "halfling"]) {
+  for (const sp of ["human", "dwarf", "elf", "halfling", "aetherborn", "duskkin", "tidekin", "cinderkin", "tuskkin", "ashkin"]) {
     assert.ok(
       audit.regionDiversityByPeople[sp] >= 25,
       `${sp} only spans ${audit.regionDiversityByPeople[sp]} regions (region-locking regression)`

@@ -167,5 +167,18 @@
     "totalPortraitSlots": 2500,
     "maxTotalBytes": 112500000
   },
-  "framingRuling": "borderless_square_crop (Sebastian recommendation, Joseph delegated 2026-12-31)"
+  "framingRuling": "borderless_square_crop (Sebastian recommendation, Joseph delegated 2026-12-31)",
+  "speciesRosterVersion": "pr23_magical_10_species",
+  "speciesDistribution": {
+    "human": 90,
+    "dwarf": 44,
+    "elf": 43,
+    "halfling": 43,
+    "cinderkin": 48,
+    "aetherborn": 46,
+    "duskkin": 48,
+    "ashkin": 46,
+    "tuskkin": 46,
+    "tidekin": 46
+  }
 }

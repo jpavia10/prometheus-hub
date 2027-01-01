@@ -28,6 +28,17 @@ export const NPC_AGE_STAGES = Object.freeze([
 export const NPC_STAGE_IDS = Object.freeze(NPC_AGE_STAGES.map((s) => s.id));
 export const NPC_STAGE_BY_ID = Object.freeze(Object.fromEntries(NPC_AGE_STAGES.map((s) => [s.id, s])));
 
+export const CORE_PEOPLE_GROUPS = Object.freeze(["human", "dwarf", "elf", "halfling"]);
+export const MAGICAL_PEOPLE_GROUPS = Object.freeze([
+  "aetherborn",
+  "duskkin",
+  "tidekin",
+  "cinderkin",
+  "tuskkin",
+  "ashkin",
+]);
+export const NPC_PEOPLE_GROUPS = Object.freeze([...CORE_PEOPLE_GROUPS, ...MAGICAL_PEOPLE_GROUPS]);
+
 export const PORTRAIT_BUDGET = Object.freeze({
   format: "webp",
   widthPx: 512,
@@ -59,6 +70,12 @@ export const IP_BLOCKLIST_TOKENS = Object.freeze([
   "tealeaf", "goodbarrel", "greenbottle", "thorngage", "brushgather", "hilltopple", "leagallow",
   "tosscobble", "underbough", "lidda", "merric", "wellby", "alton", "corrin", "lyle", "eldon",
   "osborn", "cade", "garret",
+  /* World of Warcraft race, character, and place IP tokens (inspiration only, zero copied IP) */
+  "draenei", "tauren", "nightborne", "worgen", "pandaren", "vulpera", "dracthyr", "zandalari",
+  "kaldorei", "sindorei", "shaldorei", "rendorei", "azeroth", "kalimdor", "stormwind", "orgrimmar",
+  "darnassus", "ironforge", "undercity", "quelthalas", "dalaran", "lordaeron", "northrend", "outland",
+  "thrall", "sylvanas", "illidan", "arthas", "jaina", "malfurion", "tyrande", "eredar", "forsaken",
+  "gnoll", "murloc", "naga", "orc", "troll", "mechagnome", "kultiran", "bloodelf", "nightelf", "voidelf",
 ]);
 
 export const IP_BLOCKLIST_RE = new RegExp("\\b(" + IP_BLOCKLIST_TOKENS.join("|") + ")\\b", "i");
@@ -104,6 +121,12 @@ const SPECIES_CUE_RE = Object.freeze({
   dwarf: /\b(dwarf|dwarven)\b.*\b(broad|sturdy|compact|stature|stocky)\b|\b(broad|sturdy|compact|stocky)\b.*\b(dwarf|dwarven)\b/i,
   elf: /\b(elf|elven)\b.*\b(pointed ears|slender|high cheekbones)\b|\b(pointed ears|slender)\b.*\b(elf|elven)\b/i,
   halfling: /\bhalfling\b.*\b(compact|small stature|rounded|proportions)\b|\b(compact|small stature)\b.*\bhalfling\b/i,
+  aetherborn: /\baetherborn\b.*\b(translucent|opalescent|luminous|starlight|pearlescent)\b|\b(translucent|opalescent|luminous|starlight|pearlescent)\b.*\baetherborn\b/i,
+  duskkin: /\bduskkin\b.*\b(indigo|violet|cobalt|slate-blue|swept-back ears|tapered ears)\b|\b(indigo|violet|cobalt|slate-blue|swept-back ears|tapered ears)\b.*\bduskkin\b/i,
+  tidekin: /\btidekin\b.*\b(teal|cerulean|sea-green|seafoam|ear-fins|webbed|gill)\b|\b(teal|cerulean|sea-green|seafoam|ear-fins|webbed|gill)\b.*\btidekin\b/i,
+  cinderkin: /\bcinderkin\b.*\b(crimson|terracotta|ember-red|cinnabar|horns|horned)\b|\b(crimson|terracotta|ember-red|cinnabar|horns|horned)\b.*\bcinderkin\b/i,
+  tuskkin: /\btuskkin\b.*\b(moss-green|sage-olive|emerald|olive-green|tusks|tusked)\b|\b(moss-green|sage-olive|emerald|olive-green|tusks|tusked)\b.*\btuskkin\b/i,
+  ashkin: /\bashkin\b.*\b(ash-grey|granite-slate|obsidian|charcoal-stone|mineral|crests|brow ridges)\b|\b(ash-grey|granite-slate|obsidian|charcoal-stone|mineral|crests|brow ridges)\b.*\bashkin\b/i,
 });
 
 const IMMODEST_MINOR_RE = /\b(seductive|sensual|cleavage|revealing|bikini|lingerie|nude|shirtless|provocative|sultry)\b/i;
@@ -135,6 +158,8 @@ export function validateNpcIdentity(record, { tombstones = null } = {}) {
   }
   if (!record.peopleGroup || !record.originRegion || !record.tradeArchetype) {
     errors.push(`NPC "${record.id}" missing peopleGroup, originRegion, or tradeArchetype.`);
+  } else if (!NPC_PEOPLE_GROUPS.includes(record.peopleGroup)) {
+    errors.push(`NPC "${record.id}" has unrecognized peopleGroup "${record.peopleGroup}".`);
   }
 
   /* Schema v2 required structured metadata + real name/gender/voice-pitch alignment */
@@ -176,6 +201,10 @@ export function validateNpcIdentity(record, { tombstones = null } = {}) {
   }
   if (record.neverReuseId !== true) {
     errors.push(`NPC "${record.id}" must enforce neverReuseId: true.`);
+  }
+
+  if (Array.isArray(record.distinctiveTraits) && new Set(record.distinctiveTraits).size !== record.distinctiveTraits.length) {
+    errors.push(`NPC "${record.id}" has duplicate distinctiveTraits.`);
   }
 
   /* Expanded IP blocklist check on core identity text */
