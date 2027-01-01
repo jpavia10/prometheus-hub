@@ -16,11 +16,14 @@ export const campOrigin = (opening) => (
       : AT
 );
 
-export const camped = (blocks, opening = null) => {
+/* How many of the three tents stand for so many beds in the camp: three sleep in each, and the town counts the beds (realm.js, campBeds: nine, less those at home) */
+export const tentsFor = (beds) => Math.max(0, Math.min(3, Math.ceil((beds || 0) / 3)));
+/* Does the camp stand. beds: how many still sleep there; without it, as before, it is gone with the first home. Whatever is built on its ground clears it. And it is not gone before the last tent is down and nobody is looking (camp-life.js) */
+export const camped = (blocks, opening = null, beds) => {
   if (opening && !opening.established && opening.phase !== "camp_complete") return false;
-  const origin = campOrigin(opening);
-  return !blocks.some(
-    (b) => HOMES.has(b.type) || (Math.abs(b.x + 0.5 - origin[0]) < ROOM && Math.abs(b.y + 0.5 - origin[1]) < ROOM)
+  const origin = campOrigin(opening), life = opening?.journey?.life, home = beds === undefined ? null : beds > 0 || Boolean(life && !life.packed);
+  return home !== false && !blocks.some(
+    (b) => home === null && HOMES.has(b.type) || (Math.abs(b.x + 0.5 - origin[0]) < ROOM && Math.abs(b.y + 0.5 - origin[1]) < ROOM)
   );
 };
 

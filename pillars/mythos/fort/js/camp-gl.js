@@ -10,6 +10,7 @@ import { hash2 } from "./land.js";
 const BALL = new THREE.Sphere(new THREE.Vector3(), 1), DONE = () => 1;
 /* what the camp consists of: what each is called in the plan, and how it is drawn. stock: it belongs to the stockpile */
 const PARTS = [["tent0", (B, g, S) => drawTent(B, g, S, 0)], ["tent1", (B, g, S) => drawTent(B, g, S, 1)], ["tent2", (B, g, S) => drawTent(B, g, S, 2)], ["fire", drawFire], ["banner", drawBanner], ["torches", drawTorches], ["kerbs", drawKerbs, 1], ["shed", drawShed, 1]];
+const STAGES = ["roll", "hole0", "hole1", "beams", "logs", "lash", "raise", "unroll", "lines", "pull", "peg0", "peg1", "peg2", "peg3", "peg4", "peg5", "guy0", "guy1", "door0", "door1"];
 /* above this many of the page's pixels to a tile every rope is drawn */ const FINE = 34;
 export class CampView {
   constructor(S, toGeometry) { Object.assign(this, { S, toGeometry }); this.L = new Map(); this.glow = null; this.at = null; this.shaded = 0; }
@@ -28,10 +29,12 @@ export class CampView {
     const k = at.join(); if (this.key === k) return; this.key = k; this.clear(); const y = H(at[0], at[1]); this.at = at; this.H = H; this.place = [at[0], y, at[1], 0]; this.g = (u, v) => H(at[0] + u, at[1] + v) - y; this.S.tuftMap?.clear(); this.S.dirty = true;
   }
   /* The parts at a moment of the plan; plan null: everything is done. stock: is there anything on the stacks, or going to be */
-  frame(at, H, plan, t, { stock = true, worn = 1, hood = false, tents = true } = {}) {
+  frame(at, H, plan, t, { stock = true, worn = 1, hood = false, tents = true, down = null } = {}) {
     this.settle(at, H); this.fresh = false; const lod = this.S.cam.z < FINE ? 1 : 0, g = this.g, seen = new Set(); let busy = false;
     for (const [id, draw, yard] of PARTS) {
-      if (yard ? !stock : !tents) continue; seen.add(id); if (!plan) { this.part(id, "done" + lod, (B) => draw(B, g, DONE)); continue; }
+      if (yard ? !stock : !tents) continue; seen.add(id);
+      /* a tent that is down, or coming down (camp-life.js) */ const q = down && down[id]; if (q !== undefined && q !== null) { if (!q) { seen.delete(id); continue; } let sig = lod + "down"; for (const k of STAGES) { const v = q(k); if (v > 0 && v < 1) busy = true; sig += "," + Math.round(v * 150); } this.part(id, sig, (B) => draw(B, g, q)); continue; }
+      if (!plan) { this.part(id, "done" + lod, (B) => draw(B, g, DONE)); continue; }
       const keys = plan.parts[id]; let sig = lod + "", begun = false; for (const k in keys) { const v = stage(plan, id, k, t); if (v > 0) begun = true; if (v > 0 && v < 1) busy = true; sig += "," + Math.round(v * 150); } if (!begun) { seen.delete(id); continue; } this.part(id, sig, (B) => draw(B, g, (k) => stage(plan, id, k, t)));
     }
     if (stock && worn > 0) { seen.add("trodden"); this.part("trodden", lod + "/" + Math.round(worn * 60), (B) => drawTrodden(B, g, worn), false); }
@@ -62,7 +65,7 @@ export class CampView {
   }
   /* called when the scene is set out (scene.js, gather). live: the founding itself is on the screen and says what is to be seen */
   gather(S, near, H) {
-    if (!S.directArrival) { if ((S.camp || this.stock) && near && S.campAt) this.frame(S.campAt, H, null, 0, { stock: !!this.stock, tents: S.camp }); else if (this.key) this.hide(); }
+    if (!S.directArrival) { if ((S.camp || this.stock) && near && S.campAt) this.frame(S.campAt, H, null, 0, { stock: !!this.stock, tents: S.camp, down: this.down }); else if (this.key) this.hide(); }
     if (this.glow && near) for (const k of ["lamp", "flame", "smoke"]) for (const q of this.glow[k]) S.B[k].list.push(...q);
   }
   /* no grass grows through the stacks, the tents and the fire, nor where the wagons stand (scene.js, tufts) */

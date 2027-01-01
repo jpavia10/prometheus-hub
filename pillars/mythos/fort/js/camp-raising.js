@@ -267,10 +267,33 @@ export function raisingPlan(loads) {
 export function goodsAt(plan, t) { const o = { wagons: plan.loads.map((l) => ({ ...l })), yard: {}, hands: {}, used: {} }; for (const e of plan.events) { if (e.t > t + 1e-9) break; const at = typeof e.at === "number" ? o.wagons[e.at] : e.at === "yard" ? o.yard : o.used; at[e.g] = (at[e.g] || 0) + e.n; o.hands[e.g] = (o.hands[e.g] || 0) - e.n; } return o; }
 /* how far a stage of a part is: 0 not begun, 1 done */
 export const stage = (plan, id, k, t) => { const q = plan.parts[id]?.[k]; return !q ? 0 : t >= q[1] ? 1 : t <= q[0] ? 0 : (t - q[0]) / (q[1] - q[0]); };
-const near = (a, b, k) => { let d = (b - a) % (2 * PI); if (d > PI) d -= 2 * PI; if (d < -PI) d += 2 * PI; return a + d * k; };
+const mix2 = (a, b, k) => a + (b - a) * k, near = (a, b, k) => { let d = (b - a) % (2 * PI); if (d > PI) d -= 2 * PI; if (d < -PI) d += 2 * PI; return a + d * k; };
 export function personAt(plan, i, t) {
   const L = plan.people[i]; let lo = 0, hi = L.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (L[m].t0 <= t) lo = m; else hi = m - 1; }
   const s = L[lo], u = clamp((t - s.t0) / (s.t1 - s.t0)), k = clamp((t - s.t0) / .2);
-  if (s.P) { /* slow: he leans into it, and does not stride */ const e = s.slow ? u * u * (3 - 2 * u) : u, w = e * s.L, p = along(s.P, w), a = along(s.P, Math.max(0, w - .05)), b = along(s.P, Math.min(s.L, w + .05)), f = s.f ?? face(a, b); return { p, a: near(s.f0, f, k), act: s.act, walked: w, gear: s.gear, go: 1 }; }
+  /* what he once did, done backwards: he does not walk backwards for it */ if (s.back) { const q = personAt(s.back.plan, i, mix2(s.back.from, s.back.to, u)); if (q.go && !q.slow) q.a += PI; q.a = near(s.f0, q.a, k); return q; }
+  if (s.P) { /* slow: he leans into it, and does not stride */ const e = s.slow ? u * u * (3 - 2 * u) : u, w = e * s.L, p = along(s.P, w), a = along(s.P, Math.max(0, w - .05)), b = along(s.P, Math.min(s.L, w + .05)), f = s.f ?? face(a, b); return { p, a: near(s.f0, f, k), act: s.act, walked: w, gear: s.gear, go: 1, slow: s.slow }; }
   return { p: s.p, a: near(s.f0, s.f, k), act: s.act, ph: s.once ? u * (s.act === KNEEL ? 2 : 1) : (t - s.t0) * (s.rate || 2), gear: s.gear, go: 0 };
 }
+
+/* ---------- a tent is struck ---------- */
+/* When three more of them have a bed at home, a tent comes down, by the two who set it up and in the order they did it, backwards: the door, the pegs, the sheet off the ridge and rolled up, the frame laid down. Then all of it is put
+   on the wagons. Returns, like the plan above, where the two are and what they carry, and S(t): the stages of the tent at that moment */
+export const DOWN = [2, 0, 1]; /* the founder's is the last */
+export const CREW = [PAIRS[2], PAIRS[3], PAIRS[2]];
+const HURRY = 1.3, struck = new WeakMap();
+export function strikePlan(plan, k) {
+  let all = struck.get(plan); if (!all) struck.set(plan, all = {}); if (all[k]) return all[k];
+  const D = new Day(plan.loads), t = D.t, [a, b] = CREW[k], q = TENTS[k], P = plan.parts["tent" + k], l = q.l / 2, s = q.side, at = (u, v) => atTent(k, u, v), T1 = Math.max(P.door0[1], P.door1[1]) - .05, T0 = P.raise[0], turnOf = Math.atan2(s, 0) + q.yaw;
+  for (const i of [a, b]) { D.p[i] = SEATS[i].slice(0, 2); D.f[i] = SEATS[i][2]; D.L[i] = []; D.go(i, personAt(plan, i, T1).p); } const back = D.meet([a, b]), T = (T1 - T0) / HURRY;
+  for (const i of [a, b]) { const e = personAt(plan, i, T0 + .01); D.L[i].push({ t0: t[i], t1: t[i] + T, f0: D.f[i], back: { plan, from: T1, to: T0 + .01 } }); D.p[i] = e.p; D.f[i] = e.a; t[i] += T; D.act(i, 1.1, KNEEL, { once: 1, face: turnOf }); } const loose = t[a] - .3;
+  /* one takes the sheet, the other the two poles of the ridge, and together they fetch the posts */
+  const sheet = [...at(s * (q.w / 2 + .27), -l), .03, q.yaw + PI / 2]; D.go(a, at(s * (q.w / 2 + .27), -l - .16)); const c1 = D.load([a], "roll", "ground", t[a] + .2, { roll: k, lay: [sheet] }); D.act(a, .6, TAKE, { once: 1 }); D.go(a, D.behind(1, -.8), { v: LADEN, act: CARRY }); D.lands(c1, t[a] + .3, [[...atWagon(1, 0, -.02), .16 + .09 * DOWN.indexOf(k), PARK[1].yaw]]); D.act(a, .6, PUT, { once: 1, face: PARK[1].yaw });
+  D.go(b, at(-s * .56, 0)); const c2 = D.load([b], "shoulder", "ground", t[b] + .2, { g: "logs", n: 2, lay: [-1, 1].map((z) => [...at(-s * (q.h - .006), z * (l - .205)), .022, q.yaw]) }); D.act(b, .6, TAKE, { once: 1, face: turnOf }); D.go(b, D.behind(0, .8), { v: LADEN, act: CARRY }); D.lands(c2, t[b] + .3, [0, 1].map((j) => bundle(k, j))); D.act(b, .6, PUT, { once: 1, face: PARK[0].yaw });
+  D.go(a, at(-s * .54, -.16)); D.go(b, at(-s * .54, .16)); const t2 = D.meet([a, b]), c3 = D.load([a, b], "bundle", "ground", t2 + .25, { g: "beams", n: 2, lay: [-1, 1].map((z) => [...at(-s * (q.h - .225), z * (l - .02)), .011, q.yaw + PI / 2]) }); for (const i of [a, b]) D.act(i, .7, TAKE, { once: 1, face: turnOf }); D.bring([a, b], (e) => D.behind(0, e)); const t3 = D.meet([a, b]); D.lands(c3, t3 + .35, [2, 3].map((j) => bundle(k, j))); for (const i of [a, b]) D.act(i, .7, PUT, { once: 1, face: PARK[0].yaw });
+  for (const i of [a, b]) { const [x, y, f, act] = SEATS[i]; D.go(i, [x, y]); D.act(i, .4, act === CALL ? STAND : act, { face: f, rate: 1 }); }
+  const S = (time) => { const at2 = T1 - (clamp(time - back, 0, T)) * HURRY; return (n) => (n === "roll" ? (time < c1.t0 ? 1 : 0) : n === "logs" ? (time < c2.t0 ? 1 : 0) : n === "beams" ? (time < c3.t0 ? 1 : 0) : n === "lash" && time > loose ? 0 : stage(plan, "tent" + k, n, at2)); };
+  return (all[k] = { T: Math.max(t[a], t[b]), crew: [a, b], people: D.L, carried: D.C.sort((x, y) => x.t0 - y.t0), loads: plan.loads, S });
+}
+/* where the timber of a tent that is down lies on the first wagon: two poles and two posts of each, side by side */
+export const bundle = (k, j) => { const n = DOWN.indexOf(k) * 4 + j; return [...atWagon(0, (n - 5.5) * .0225, -.02), .137, PARK[0].yaw]; };
