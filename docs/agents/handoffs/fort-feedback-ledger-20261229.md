@@ -1971,3 +1971,23 @@ Correction: an earlier filing of this section wrongly said no positives were rec
 ### Continuous-update rule (J-DIRECT, 2026-12-31)
 
 Keep playing and continuously update this feedback document as negative **or positive** findings arrive; do not rely on a prompt relay. Every future batch appends both negatives and positives here (and a summary line in the fleet brief), verified in repo + Drive. Never record 'no positives' unless the batch report itself says none — check the report before filing.
+
+## Sebastian playtest findings — Batch 6, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+
+### Negative findings
+
+1. **Reload white map ~20s, minimap blank** — reloading leaves a white/blank map for about 20 seconds and the minimap stays blank; no readable loading state tying the wait to progress.
+2. **Population 9 → 19 with no arrival** — population jumped from 9 to 19 without any visible arrival (no wagon/boat/caravan/migration beat), violating the no-pop-in law: people must physically arrive or be born in households.
+3. **No wall/gate guidance** — after barracks, no objective/guidance introduces walls or a gate; defense progression dead-ends without teaching enclosure.
+4. **Barracks cost/pacing, soldiers invisible** — barracks cost and build pacing are heavy for this stage, and once trained, soldiers are not visibly present/readable in town.
+5. **Market waits for stone with 1,513 in store** — market construction stalls 'waits for stone' despite 1,513 stone in stores; same invisible-logistics pattern as lumber/house/granary.
+
+### Positive findings
+
+- **Fire bucket line is the best moment yet** — villagers forming a bucket line to fight fire is exactly the visible, physical, people-doing-the-task simulation Joseph specified; preserve and build on it.
+- **Barracks is handsome** — building reads well and looks good once standing.
+- **Save intact** — reload preserved the town/save correctly (white-map wait aside).
+- **Life improving** — town life/readability is improving as systems come online; daylight settlement, crops, hauling, and bucket line show the intended direction working when staged visibly.

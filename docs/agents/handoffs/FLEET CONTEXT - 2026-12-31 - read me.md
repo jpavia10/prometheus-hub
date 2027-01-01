@@ -677,3 +677,8 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 
 - **SEB correction:** the Batches 2–5 ledger section initially filed 'no positives recorded' — that was a filing error. Positives existed in every batch report and are now logged in full in the ledger: clean build menu; charming construction staging (foundation → scaffold → lit thatched house); excellent logistics detail panel and resource tooltip ledgers; guidance chain resuming houses → fields → granary → quarry → barracks with Next jumping to the right build item; intuitive field/quarry painting; handsome census design; hauling finally visible in daylight (horse cart, walking settlers); lush crops and golden wheat; daylight village reading as a real settlement; charming Chronicle and clean trade UI; good walk-mode Joseph/yurt/camel models and lighting; fast forgiving build search; persistent autosave.
 - **Process (J-DIRECT):** future playtest batches continuously append negative **and** positive findings to the ledger (summary here), verified repo + Drive, without relying on a prompt relay. Never file 'no positives' without checking the batch report itself.
+
+## Playtest Batch 6 logged (2026-12-31)
+
+- **SEB negatives, outstanding:** reload white map ~20s with blank minimap; population 9 → 19 with no visible arrival (no-pop-in violation); no wall/gate guidance after barracks; barracks cost/pacing heavy and soldiers invisible once trained; market 'waits for stone' with 1,513 stone in store.
+- **SEB positives:** fire bucket line is the best moment yet (visible people doing the task — the specified simulation working); barracks handsome; save intact across reload; town life improving. Full detail in feedback ledger, Batch 6 section. Implementation is not owner acceptance.
