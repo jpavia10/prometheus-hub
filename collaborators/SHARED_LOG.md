@@ -1,8 +1,7 @@
-## 2026-12-31 · Sebastian · Duet PR #419 rendering slide-again (fort199)
+## 2026-12-31 · Sebastian · ChatGPT PR #429 Fort First Light (fort198)
 
-Joseph approved sequence after PR429. still.js shader-ending match hardened so cached ground picture slides again (fort194 kingdoms edge color had disabled it; ~2.3s to ~0.4s per picture no-GPU, Duet claim). Preserved alongside PR429 haze change. Joseph phone timing owed.
+Joseph approved merge after audit. Refugee opening: three wagons/nine refugees travel woodland track, HUD hidden, choose clearing with camp/stockpile/wagon-bay rope plan, visible unload into growing stockpiles, tents raise in stages, stores zero until camp complete, then lumber objective. Home returns to town not Lord; minimap settlement/camera indicators; strategic zoom nautical chart (compass, scale, depth shading) replacing fog border. Wall count uncapped, done requires 30+ and enclosure, close-perimeter guidance to gap. Supply-shortage guidance. Established saves keep inventory/skip refugees (tested). Audit: head a000c49, base 7f1edf0, 41 files +918/-457, screenshots inspected real, focused tests 29/29 on merged tree. Perf -11.3% worst-5% is SwiftShader only, not Galaxy. Southern coast/harbor/default kingdoms still pending; #419 shader-cache fix not in this PR, preserve on integration; #428 Beacon conflicts in 8 files, second merger resolves. Joseph phone acceptance owed.
 
-<<<<<<< HEAD
 ## 2026-12-31 · Sebastian · Duet stack PR #396/#397/#399/#400 (fort196)
 
 Joseph approved merge in order. Claude houses from one floor plan (any mix 1-3 storeys, bedrooms upstairs), Duet walk-by-plan up every stair, smaller pieces for small rooms/no empty landing, phone furniture page shows game's real plan. Merged onto fort195 main; conflicts only SHARED_LOG/ledger union-resolved. Beacon ten stages started by Duet separately; raid warning left for Astra #378 (not in this stack). Joseph phone acceptance owed.
@@ -2438,5 +2437,7 @@ FD-35, started again at Joseph's word ("Start the Beacon"). `js/beacon.js` the b
 ## 2026-12-31 · Sebastian · fort197 Batch 003 NPC portraits
 
 Neon PR22 Batch 003 (npc_0081–npc_0120, 40x5=200 borderless 512x512 WebP, 7,933,618 B) merged after Duet fort196, shipped as .webp.b64 text with decode loader (connector UTF-8 only), manifest status fixed to rendered. Cumulative 600/2,500. Joseph approved; magical-beings population rework direction filed PR #418 for Batch 004+.
-=======
->>>>>>> origin/main
+
+## 2026-12-31 · Sebastian · Duet PR #419 rendering slide-again (fort199)
+
+Joseph approved sequence after PR429. still.js shader-ending match hardened so cached ground picture slides again (fort194 kingdoms edge color had disabled it; ~2.3s to ~0.4s per picture no-GPU, Duet claim). Preserved alongside PR429 haze change. Joseph phone timing owed.
