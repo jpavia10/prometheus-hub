@@ -98,7 +98,10 @@ test('hewn stock, replacements and short or obstructed jobs respect the original
     if(bill.ashlar)close(j.phases.find(p=>p.name==='frame').start,reach(bill,{ashlar:12,brick:10,lime:5}));
     if(bill.beams===1 || bill.planks===380)assert.equal(j.lifts.length,0);
   }
-  assert.equal(plot(spec('sawmill',3),null,63,()=>false).lifts.length,0);
+  // The posts of the hoist stand on the ground beside a narrower plot: free ground, or no hoist.
+  const beside={...spec('sawmill',3),plan:'111/000'};
+  assert.equal(plot(beside,null,63,()=>false).lifts.length,0);
+  assert.equal(plot(beside,null,63,()=>true).lifts.length,1);
   assert.equal(plot(spec('lumber'),null,8).lifts.length,0);
   const q=spec('lumber');
   for(const override of [{bond:0},{carried:0},{bill:undefined},{plan:'ccc/ccc'},
