@@ -39,12 +39,12 @@ export class DayNight {
   /* the brass it is set in, like everything else on his screen. It melts away while the sky takes the screen */
   rim(g, at, k) { if (k <= .01) return; g.save(); g.globalAlpha *= k; this.clip(g, at, 2); g.fillStyle = "#1b140d"; g.fill(); this.clip(g, at, 1.1); g.strokeStyle = "#b98b3a"; g.lineWidth = 1; g.stroke(); this.clip(g, at, 1.7); g.strokeStyle = "#f1dca066"; g.lineWidth = .5; g.stroke(); g.restore(); }
   /* the hour went on by itself */
-  see(h) { if (this.run) return; const n = isNight(h); if (n === this.night) return; this.night = n; this.say(); this.slide(n); }
+  see(h) { if (this.run) return; const n = isNight(h); /* on the way to where he sent it: the small Moon is there already */ if (this.due) { if (n === this.night || performance.now() > this.due) this.due = 0; else return; } if (n === this.night) return; this.night = n; this.say(); this.slide(n); }
   /* only the little one moves: when the hour does it by itself, or when he wants little movement */
   slide(n) { const W = WAYS[n ? "night" : "day"], from = this.glide, t0 = performance.now(), calm = this.o.calm(); this.p = +n; if (from) cancelAnimationFrame(from); const step = (now) => { const t = calm ? 9 : (now - t0) / 1000; this.q = t > 2 ? this.rest(n) : { ...W.at(t), total: Math.max(.78, W.at(t).total), cover: 0, stars: 0, s: 0 }; this.small(); this.glide = t > 2 ? null : requestAnimationFrame(step); }; this.glide = requestAnimationFrame(step); }
   toggle() {
     const r = this.run; if (r) { /* once more while it goes: back, as long as the hour hasn't turned; after that, on to its end a little sooner */ if (!r.turned && !r.held) r.way = -r.way; else r.rate = 2.4; return; }
-    const to = this.night ? "day" : "night"; if (this.o.calm()) { this.night = !this.night; this.say(); this.o.go(this.night ? EVENING : MORNING); this.slide(this.night); return; } this.start(to, 0);
+    const to = this.night ? "day" : "night"; if (this.o.calm()) { this.night = !this.night; this.due = performance.now() + 5000; this.say(); this.o.go(this.night ? EVENING : MORNING); this.slide(this.night); return; } this.start(to, 0);
   }
   start(to, t) {
     if (this.glide) { cancelAnimationFrame(this.glide); this.glide = null; } const w = innerWidth, h = innerHeight, d = Math.min(2, devicePixelRatio || 1), c = this.o.el("canvas", { id: "eclipse", "aria-hidden": "true" }); c.width = Math.round(w * d); c.height = Math.round(h * d); const g = c.getContext("2d"); if (!g) { this.night = to === "night"; this.say(); this.o.turn(this.night ? EVENING : MORNING); this.slide(this.night); return null; }
