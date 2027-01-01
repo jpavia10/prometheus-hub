@@ -28,7 +28,8 @@ const ordered=j=>{
       assert.fail('Invalid timing '+j.T.slice(i,i+4));
   }
 };
-for(const [name,need] of Object.entries(bills))test(name+' raises one real member on the paid clock in each direction',()=>{
+// The warehouse says itself how it goes up since 31 December (storehouse.js, made.js): its lift is a wall plate, as in a home. What must stay true of it is in mythos-fort-stores-hall.test.mjs.
+for(const [name,need] of Object.entries(bills))if(name!=='warehouse')test(name+' raises one real member on the paid clock in each direction',()=>{
   for(let face=0;face<4;face++){
     const q=spec(name,1,face), prior=JSON.stringify(q.bill);
     const raw=plot(q,null,secs[name]);
@@ -64,9 +65,9 @@ for(const [name,need] of Object.entries(bills))test(name+' raises one real membe
   }
 });
 
-test('twenty of the 120 warehouse beams stop the bearer in midair',()=>{
+test('twenty of 120 beams stop the bearer in midair',()=>{
   const need=bills.warehouse,got={stone:120,logs:180,beams:20};
-  const j=plot(spec('warehouse'),null,37),[l]=j.lifts;
+  const j=plot(spec('sawmill',1,0,need),null,37),[l]=j.lifts;
   const p=reach(need,got);
   assert.ok(l.a<p && p<l.b);
   close(used(need,p,{bond:1}).beams,20);
@@ -97,7 +98,7 @@ test('hewn stock, replacements and short or obstructed jobs respect the original
     if(bill.ashlar)close(j.phases.find(p=>p.name==='frame').start,reach(bill,{ashlar:12,brick:10,lime:5}));
     if(bill.beams===1 || bill.planks===380)assert.equal(j.lifts.length,0);
   }
-  assert.equal(plot(spec('warehouse',3),null,63,()=>false).lifts.length,0);
+  assert.equal(plot(spec('sawmill',3),null,63,()=>false).lifts.length,0);
   assert.equal(plot(spec('lumber'),null,8).lifts.length,0);
   const q=spec('lumber');
   for(const override of [{bond:0},{carried:0},{bill:undefined},{plan:'ccc/ccc'},
@@ -200,7 +201,7 @@ test('the camera follows only the active delivery and never books its cargo twic
   const cart={cart:true,st:'carry',w:'site',load:{beams:100,planks:60}};
   const haul={started:()=>true,hands:[{w:'other',st:'drop',drops:[{id:'site'}]},cart]};
   const R={works:{site:w},haul,about:()=>({type:'warehouse'})};
-  const j=plot(spec('warehouse'),null,w.T),snap=JSON.stringify(R);
+  const j=plot(spec('sawmill',1,0,need),null,w.T),snap=JSON.stringify(R);
   assert.match(craftAt(w,j),/Holding/);
   assert.deepEqual(buildReadout(R,'site',j),['Waits for beams','63% · 20 of 120 beams delivered']);
   assert.equal(incomingLoad(haul,'site'),cart);
