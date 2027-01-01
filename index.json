@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort-campaign-continuity-20270101-1542",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53160455990",
+   "before": {
+    "ref": "main",
+    "commit": "7e2bd99e8a888e1e583e51b8c330e569277d34b9"
+   },
+   "after": {
+    "ref": "astra/fort-campaign-continuity",
+    "commit": "b09534aedde5c9d936e15d2388d4dbdf67220981"
+   },
+   "taken": "2027-01-01T15:46:45Z"
+  },
+  {
    "label": "astra-fort-single-active-world-20270101-1038",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53126381466",
