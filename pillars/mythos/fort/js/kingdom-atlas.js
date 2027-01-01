@@ -3,7 +3,7 @@ import { DAY, SIDE } from "./kingdom-council.js";
 import { chart, jobs, chartPoint } from "./kingdom-chart.js";
 import { LANDING } from "./kingdom-land.js";
 import { Eye } from "./eye.js";
-import { track, drawTravellers, deliveryAt } from "./kingdom-trade.js";
+import { track, drawTravellers, deliveryAt, merchantAt } from "./kingdom-trade.js";
 import { MAP } from "./land.js";
 
 const style=`
@@ -58,6 +58,20 @@ function row(left,middle,right){
 export function installAtlas({W,C,mine,toast,goTo,liveUI,townSheet,setMode,choose,lookout}){
   const R=C.R, campaign=W.campaign, {council,trade}=campaign;
   W.council=council;
+  C.J.list=()=>council.realms.map(r=>merchantAt(r,R.t)).filter(Boolean);
+  W.merchant=id=>merchantAt(campaign.foreign.get(id),R.t);
+  W.merchantUnder=pointer=>{
+    if(C.S.cam.z<8)return null;
+    let chosen=null,reach=Math.max(26,C.S.cam.z*.35);
+    for(const row of C.J.list()){
+      if(!row.position)continue;
+      const {x,y,sea}=row.position;
+      const [u,v]=C.S.project(x,sea?-1.05:C.T.also.deck(x,y)+.15,y);
+      const d=Math.hypot(u-pointer[0],v-pointer[1]);
+      if(d<reach){chosen=row;reach=d;}
+    }
+    return chosen;
+  };
   C.T.also.merchants=(T,K,big)=>drawTravellers(campaign,C.T.also,T,K,big);
   const voyage=W.voyage=crossing({W,C,mine,report:toast,arrive:()=>{
     C.S.view();C.count();
@@ -197,7 +211,12 @@ export function installAtlas({W,C,mine,toast,goTo,liveUI,townSheet,setMode,choos
   };
   const entry=document.querySelector("#towns");
   entry.lastChild.textContent="Atlas";entry.ariaLabel="Atlas";select.onchange=show;
-  W.openAtlas=entry.onclick=()=>{document.querySelector("#sheet")?.close();show();dialog.showModal();};
+  W.openAtlas=id=>{
+    document.querySelector("#sheet")?.close();
+    if(id&&campaign.foreign.has(id))select.value=id;
+    show();dialog.showModal();
+  };
+  entry.onclick=()=>W.openAtlas();
   return ()=>{
     if(voyage.frame())return true;
     if(dialog.open) shipments();

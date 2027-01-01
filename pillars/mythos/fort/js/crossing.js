@@ -72,7 +72,10 @@ export function crossing({W,C,mine,arrive,report}) {
       if(game.active===HOME)Object.assign(S.cam,game.state.home.camera);
       arrive();keep();
     }else if(place.foreign===(game.active!==HOME)){
-      Object.assign(S.cam,{x:place.x,y:place.y,z:place.sea?24:34});
+      // Keep the hero and freight legible on a narrow screen. Ease out
+      // during fast forward, where the countryside passes eight times faster.
+      const z=place.sea?54:78;
+      Object.assign(S.cam,{x:place.x,y:place.y,z:fast?z*.55:z});
     }else if(R.siege){
       time.textContent="Waiting for the battle at home to end";
     }

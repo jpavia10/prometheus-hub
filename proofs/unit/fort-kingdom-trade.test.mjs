@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Council, DAY } from "../../pillars/mythos/fort/js/kingdom-council.js";
-import { makeTrade, track, deliveryAt } from "../../pillars/mythos/fort/js/kingdom-trade.js";
+import { makeTrade, track, deliveryAt, merchantAt } from "../../pillars/mythos/fort/js/kingdom-trade.js";
 import { OtherLandsController } from "../../pillars/mythos/fort/js/other-lands-influence.js";
 import { OriginLedger } from "../../pillars/mythos/fort/js/origin-ledger.js";
 import { Haul } from "../../pillars/mythos/fort/js/haul.js";
@@ -117,4 +117,20 @@ test("a timber shortage brings the purse back with the expedition",()=>{
   assert.equal(R.res.gold,30);
   assert.equal(R.originLedger.locationQty({kind:"warehouse",id:"main"},"gold"),30);
   assert.equal(R.originLedger.violations.length,0);
+});
+test("the town report follows real merchants and cannot focus a foreign ship from home",()=>{
+  const {sea,at,trade}=trial();
+  assert.equal(merchantAt(sea,0),null);
+  at(3);
+  const sailing=merchantAt(sea,3);
+  assert.equal(sailing.kind,"merchant");assert.equal(sailing.position,null);
+  assert.equal(sailing.subtitle,"Ship · 10 food");
+  assert.equal(sailing.etaMs,180000);assert.equal(sailing.actionable,false);
+  at(120);
+  assert.deepEqual(merchantAt(sea,120).position,track(sea,120));
+  at(183);assert.equal(merchantAt(sea,183).actionable,true);
+  assert.ok(trade.buy(sea));assert.equal(merchantAt(sea,183).status,"unloading");
+  at(196);assert.equal(merchantAt(sea,196).subtitle,"Ship · 5 gold");
+  at(300);assert.equal(merchantAt(sea,300).position,null);
+  at(380);assert.equal(merchantAt(sea,380),null);
 });

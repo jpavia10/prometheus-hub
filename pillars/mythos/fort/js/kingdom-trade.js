@@ -268,3 +268,21 @@ export function drawTravellers(campaign,traffic,T,K,big,active=null){
     }
   }
 }
+
+// A read-only view for the Market, the town log and the follow camera.
+// The ship or wagon on screen and the offer in the atlas share one manifest.
+export function merchantAt(r,now){
+  const q=r?.c.convoy;
+  if(!q)return null;
+  const p=track(r,now),owner=r.land.id,mode=q.mode==="ship"?"Ship":"Caravan";
+  const {phase}=q,home=!p.foreign;
+  const left=Math.max(0,Math.ceil(q.at+({offering:stay,unloading:transfer}[phase]??q.days*DAY)-now));
+  const etaText=phase==="offering"?"Here now":phase==="unloading"&&left===0?"Waiting":
+    Math.floor(left/60)+"m "+String(left%60).padStart(2,"0")+"s";
+  const statusLabel=phase==="outbound"?(home?"Approaching home":"Travelling to the border"):
+    phase==="offering"?"For sale · "+q.cost+" gold":phase==="unloading"?
+    (left?"Unloading":"Clear the landing"):"Returning to "+r.land.name;
+  const subtitle=mode+" · "+Object.entries(p.goods).map(([k,n])=>n+" "+k).join(", ");
+  return {kind:"merchant",owner,name:r.land.name,subtitle,status:phase,statusLabel,
+    etaText,etaMs:left*1000,actionable:phase==="offering",position:home?p:null};
+}
