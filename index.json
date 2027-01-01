@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-fort-builders-20270101-2049",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53197666585",
+   "before": {
+    "ref": "main",
+    "commit": "bb8fbbe3620284b41bae8aeb01012abd8d8a3154"
+   },
+   "after": {
+    "ref": "duet/fort-builders",
+    "commit": "7979cb0c4cb4460b4aced61e63e1b8070eecd3fd"
+   },
+   "taken": "2027-01-01T20:54:20Z"
+  },
+  {
    "label": "astra-fort-campaign-continuity-20270101-1611",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53163003689",
