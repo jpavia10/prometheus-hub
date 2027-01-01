@@ -111,7 +111,7 @@ export function craftAt(w,job){
   if(job.lifts?.some(l=>l.a<=p && p<l.b)){
     if(w.wait)return "Holding the beam in place";
     if(model.startsWith("big_lumberyard:"))return "Hoisting the shed beam";
-    if(model.startsWith("big_sawmillyard:"))return /:[34]$/.test(model)?"Hoisting the pit rail":"Hoisting the drying rack beam";
+    if(model.startsWith("big_sawmillyard:"))return /:2$/.test(model)?"Hoisting the plate of the sawyers' hut":"Hoisting the plate of the saw hall";
     if(model.startsWith("big_warehouseyard:"))return "Hoisting the loading bay beam";
     return "Hoisting the wall plate";
   }

@@ -27,7 +27,7 @@ def verify(root, base):
     files += sorted(FORT / "js" / f.name for f in (root / FORT / "js").glob("*.js")
                     if f.stem in {"main", "army", "building-inventory", "raid-report", "defense-rating", "townnews", "production", "raid-trial", "court", "visit", "inspect", "haul", "detailpanel", "store", "stockyard",
                                   "stores", "menu", "realm", "warn", "anew", "bazaar", "trades",
-                                  "crowd", "estate", "fellers", "glsl", "milldrive", "millhouse", "milliron",
+                                  "crowd", "estate", "fellers", "glsl", "milldrive", "sawhouse", "milliron",
                                   "scene", "sites", "woodlanding", "woodwatch", "woodyard", "works",
                                   "models", "wardrobe", "stonework", "quarrykit", "grades", "crafted", "foreman",
                                   "raising", "site", "storehouse", "cottages", "homes",

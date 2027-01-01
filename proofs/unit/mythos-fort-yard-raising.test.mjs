@@ -28,9 +28,14 @@ const ordered=j=>{
       assert.fail('Invalid timing '+j.T.slice(i,i+4));
   }
 };
+// The camp and the mill say themselves how they go up (made.js): there the plate
+// at the edge of the plot goes up on the tackle, whichever side that is, and it is
+// a round timber, so it is not kept waiting for beams. One pit has no such plate.
+const own={lumber:[1,1.51],sawmill:[3,1.66]};
 for(const [name,need] of Object.entries(bills))test(name+' raises one real member on the paid clock in each direction',()=>{
   for(let face=0;face<4;face++){
-    const q=spec(name,1,face), prior=JSON.stringify(q.bill);
+    const [level,span]=own[name]||[1,1.86];
+    const q=spec(name,level,face), prior=JSON.stringify(q.bill);
     const raw=plot(q,null,secs[name]);
     const [data,transfer]=pack(raw);
     const j=unpack(structuredClone(data,{transfer})),[lift]=j.lifts;
@@ -38,13 +43,17 @@ for(const [name,need] of Object.entries(bills))test(name+' raises one real membe
     const at=stage=>j.phases.find(f=>f.name===stage).start;
     close(at('frame'),reach(need,{stone:need.stone}));
     assert.ok(at('frame')>reach(need,{stone:need.stone-1,logs:need.logs}));
-    assert.ok(lift.a>=reach(need,{stone:need.stone,logs:need.logs})-1e-8);
+    if(!own[name])assert.ok(lift.a>=reach(need,{stone:need.stone,logs:need.logs})-1e-8);
     assert.ok(lift.b<=at('rafters') && at('rafters')<at('roof'));
-    assert.ok(at('roof')>=reach(need,{...need,planks:0})-1e-8);
+    if(!own[name])assert.ok(at('roof')>=reach(need,{...need,planks:0})-1e-8);
     assert.ok((lift.b-lift.a)*j.secs>1.5);
-    close(lift.turn,q.plain.yaw);
-    assert.ok(Math.abs(lift.len-{lumber:1.78,sawmill:2.68,warehouse:1.86}[name])<.001);
-    assert.ok(lift.len>1.7 && lift.len<2.8);
+    if(!own[name])close(lift.turn,q.plain.yaw);
+    else {
+      // they pull from outside, over clear ground
+      const x=lift.x+.39*Math.sin(lift.turn),z=lift.z+.39*Math.cos(lift.turn),[w,d]=face%2?[2,3]:[3,2];
+      assert.ok(x<2491||x>2491+w||z<2508||z>2508+d);
+    }
+    assert.ok(Math.abs(lift.len-span)<.001,String(lift.len));
     ordered(j);
     assert.ok(j.mesh.p.every(Number.isFinite)&&j.V.every(Number.isFinite)&&j.T.every(Number.isFinite));
     assert.equal(j.T.length,j.mesh.p.length/3*4);
@@ -74,15 +83,13 @@ test('twenty of the 120 warehouse beams stop the bearer in midair',()=>{
   assert.ok(reach(need,{...got,beams:120})>l.b);
 });
 
-test('the two-pit upgrade strips only changed work and hoists the higher rail',()=>{
+test('the second pit is built beside the first, which stays; only what changes is taken down, and before anything new stands on it',()=>{
   const q=spec('sawmill',3,0,{logs:72,beams:84,planks:84});
-  const j=plot(q,spec('sawmill'),28);
+  const j=plot(q,spec('sawmill',2),28);
   ordered(j);
   assert.ok(j.stays>0 && j.stays<1);
-  assert.ok(j.phases.some(p=>p.removing));
-  assert.equal(j.lifts.length,1);
-  const [l]=j.lifts;
-  assert.ok(l.y>1 && l.len>2.76 && j.phases.filter(f=>f.removing).every(f=>f.end<=l.a));
+  const gone=j.phases.filter(p=>p.removing),roof=j.phases.find(p=>!p.removing && p.name==='roof');
+  assert.ok(gone.length && gone.every(f=>f.end<=roof.start));
   assert.equal(plot(q,q,28).lifts.length,0);
   assert.equal(plot(null,q,28).lifts.length,0);
 });
@@ -90,7 +97,7 @@ test('the two-pit upgrade strips only changed work and hoists the higher rail',(
 test('hewn stock, replacements and short or obstructed jobs respect the original limits',()=>{
   for(const bill of [{logs:380,stone:40},{beams:95,planks:285,ashlar:12,brick:10,lime:5},
       {logs:379,beams:1,stone:40},{planks:380,stone:40},{logs:65,beams:250,rooftile:65,stone:40}]){
-    const q=spec('sawmill',1,0,bill);
+    const q=spec('warehouse',1,0,bill);
     const j=plot(q,null,32);
     ordered(j);
     if(bill.logs===380)assert.equal(j.lifts.length,1);
@@ -99,7 +106,9 @@ test('hewn stock, replacements and short or obstructed jobs respect the original
   }
   assert.equal(plot(spec('warehouse',3),null,63,()=>false).lifts.length,0);
   assert.equal(plot(spec('lumber'),null,8).lifts.length,0);
-  const q=spec('lumber');
+  const q=spec('warehouse');
+  for(const name of ['lumber','sawmill'])assert.equal(yardFrame(spec(name)),false,name+' goes through made.js');
+  assert.equal(yardFrame(q),true);
   for(const override of [{bond:0},{carried:0},{bill:undefined},{plan:'ccc/ccc'},
     {plain:{key:'big_granaryyard:1'}},{plain:{key:'big_lumber:1'}}])
     assert.equal(yardFrame({...q,...override}),false);
@@ -139,8 +148,8 @@ function pay(r,type,x){
 }
 
 test('the readout and rig survive a real set-aside, save, reload and second site',()=>{
-  const r=camp(), w=pay(r,'sawmill',2494),other=pay(r,'warehouse',2499);
-  const j=plot(spec('sawmill',1,0,w.need),null,w.T);
+  const r=camp(), w=pay(r,'warehouse',2494),other=pay(r,'sawmill',2499);
+  const j=plot(spec('warehouse',1,0,w.need),null,w.T);
   const [l]=j.lifts;
   assert.ok(l);
   for(let i=0;i<3000 && w.t/w.T<(l.a+l.b)*.5;i++){
@@ -151,23 +160,23 @@ test('the readout and rig survive a real set-aside, save, reload and second site
     }
   }
   assert.ok(l.a<w.t/w.T && w.t/w.T<l.b);
-  assert.match(craftAt(w,j),/drying rack/);
+  assert.match(craftAt(w,j),/loading bay/);
   const stopped=w.t;
   w.held=1;
   for(let i=0;i<50;i++)r.step(.1);
   close(w.t,stopped);
   assert.equal(w.hands,0);
-  assert.equal(buildReadout(r,'sawmill',j)[0],'Set aside');
+  assert.equal(buildReadout(r,'warehouse',j)[0],'Set aside');
   const save=JSON.parse(JSON.stringify(r.save(1e12)));
-  const restored=camp(r.w.town(),save), fresh=restored.works.sawmill;
+  const restored=camp(r.w.town(),save), fresh=restored.works.warehouse;
   assert.ok(Math.abs(fresh.t-stopped)<.012);
   assert.deepEqual(fresh.need,w.need);
-  const next=plot(spec('sawmill',1,0,fresh.need),null,fresh.T);
+  const next=plot(spec('warehouse',1,0,fresh.need),null,fresh.T);
   assert.deepEqual(next.lifts,j.lifts);
   fresh.held=0;
   for(let i=0;i<4000 && Object.keys(restored.works).length;i++)restored.step(.1);
   assert.deepEqual(restored.works,{});
-  assert.deepEqual(buildReadout(restored,'sawmill'),['Construction complete','100%']);
+  assert.deepEqual(buildReadout(restored,'warehouse'),['Construction complete','100%']);
 });
 
 test('a suspended load reports the shortage and a call-off returns its paid materials',()=>{
