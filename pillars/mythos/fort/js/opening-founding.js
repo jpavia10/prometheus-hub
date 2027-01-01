@@ -90,6 +90,11 @@ export const OPENING_OBJECTIVE_CHAIN = Object.freeze([
 /* Evaluate whether (cx, cy) is a valid clearing for hybrid founding */
 export function evaluateCampSite(world, cx, cy, { minRadius = getProvisional("opening.clearing_min_radius") } = {}) {
   const reasons = [];
+  const plot = world?.plot;
+  if (!Number.isFinite(cx) || !Number.isFinite(cy) ||
+      (plot && (cx - 4 < plot.x0 || cy - 4 < plot.y0 || cx + 4 >= plot.x0 + 750 || cy + 4 >= plot.y0 + 750))) {
+    reasons.push("Choose ground inside your land.");
+  }
   const r = Math.max(2, Math.round(minRadius));
   const wet = typeof world?.wet === "function" ? world.wet : () => false;
   const steep = typeof world?.steep === "function" ? world.steep : () => false;
@@ -112,7 +117,7 @@ export function evaluateCampSite(world, cx, cy, { minRadius = getProvisional("op
       const occ = nameAt(tx, ty);
       if (isWet || isSteep || occ) {
         blockedTiles++;
-        if (Math.abs(dx) <= 2 && Math.abs(dy) <= 2) {
+        if ((Math.abs(dx) <= 2 && Math.abs(dy) <= 2) || (dx === 3 && dy >= -1 && dy <= 0)) {
           if (isWet) reasons.push(`Water tile inside core camp footprint at (${tx}, ${ty}).`);
           else if (isSteep) reasons.push(`Steep terrain inside core camp footprint at (${tx}, ${ty}).`);
           else reasons.push(`Occupied tile (${occ}) inside core camp footprint at (${tx}, ${ty}).`);
@@ -183,13 +188,21 @@ export function suggestDefaultCampSite(world, center = [2500, 2500], { searchRad
       candidates.push(evaluateCampSite(world, cx0 + dx, cy0 + dy));
     }
   }
-  candidates.sort((a, b) => b.score - a.score);
+  const distance = c => Math.hypot(c.x - cx0, c.y - cy0);
+  candidates.sort((a, b) => b.score - a.score || distance(a) - distance(b));
   const best = candidates.find((c) => c.valid) || candidates[0];
   return {
     suggested: best,
     alternatives: candidates.filter((c) => c.valid && c !== best).slice(0, 3),
     allEvaluated: candidates.length,
   };
+}
+
+export function unloadTrip(journey, wagon) {
+  const t = Math.max(0, Math.min(3, journey.unloadTime / journey.unload * 3 - wagon * .085));
+  const leg = t % 1;
+  return { drops: Math.floor(t + .5), trip: Math.min(2, Math.floor(t)), going: leg < .5,
+    fraction: leg <= .5 ? 2 * leg : 2 - 2 * leg };
 }
 
 function defaultSettlerName(i) {
@@ -202,7 +215,7 @@ export class OpeningFoundingController {
     ledger = null,
     bedsPerStartingHouse = 3 /* realm.js BEDS.house = 3 at level 1, no expansion */,
     peoples = DEFAULT_REFUGEE_PEOPLES,
-    entryPoint = [2488, 2500],
+    entryPoint = world?.entryPoint || [2488, 2500],
     skipInitLedger = false,
     established = false,
   } = {}) {
@@ -214,6 +227,10 @@ export class OpeningFoundingController {
     this.startingPopulation = this.bedsPerStartingHouse * this.startingHousesCount;
     this.entryPoint = [...entryPoint];
     this.established = Boolean(established);
+    // Only a fresh playable settlement starts with the manifest economy.
+    // Legacy mid-founding saves already own their purse. Never grant or erase it.
+    this.journey = world?.refugeeStart && !established
+      ? { ...getProvisional("opening.journey"), unloadTime: 0 } : null;
 
     /* Phase sequence: convoy_arriving -> site_selection -> wagons_pathing -> unloading_and_building -> camp_complete */
     this.phase = this.established ? "camp_complete" : "convoy_arriving";
@@ -279,6 +296,7 @@ export class OpeningFoundingController {
 
   /* Mark an already-established town/save so the refugee HUD never appears */
   markEstablished() {
+    this.journey = null;
     this.established = true;
     this.phase = "camp_complete";
     this.campMaterialsConsumed = true;
@@ -303,9 +321,42 @@ export class OpeningFoundingController {
     return [2504.6, 2502.6];
   }
 
+  depot() {
+    const area = this.selectedSite?.stagingArea;
+    return this.journey && area ? [area.x0 + 1, area.y0 + 1] : null;
+  }
+
+  // The route and the clearing must both be usable. No teleporting across rivers.
+  checkSite(cx, cy) {
+    const site = evaluateCampSite(this.world, Math.round(cx), Math.round(cy));
+    if (!site.valid || !this.journey) return site;
+    const trees = this.world?.trees?.(site.x+.5,site.y+.5,9) || [];
+    if (trees.some(t => Math.abs(t.y-site.y-.5)<2.9 && t.x>site.x-2.45 && t.x<site.x+4)) {
+      site.valid=false;
+      site.reasons.push("Trees stand in the camp.");
+      return site;
+    }
+    if(trees.length) site.advantages.push("Timber nearby");
+    for (let i = 0; i < this.wagons.length; i++) {
+      const [x, y] = this.wagons[i].pos;
+      const bay = site.wagonBays[i % site.wagonBays.length];
+      const dx = bay.x + .5 - x, dy = bay.y + .5 - y;
+      const samples = Math.ceil(Math.hypot(dx, dy) * 2);
+      for (let j = 1; j <= samples; j++) {
+        const a = Math.floor(x + dx * j / samples), b = Math.floor(y + dy * j / samples);
+        if (this.world?.wet?.(a,b) || this.world?.steep?.(a,b) || this.world?.name?.(a,b)) {
+          site.valid = false;
+          site.reasons.push("The wagons need a clear path.");
+          return site;
+        }
+      }
+    }
+    return site;
+  }
+
   /* Preview a candidate clearing on the map before confirming */
   previewCampSite(cx, cy) {
-    const evalRes = evaluateCampSite(this.world, Math.round(cx), Math.round(cy));
+    const evalRes = this.checkSite(cx, cy);
     this.previewSite = evalRes;
     return evalRes;
   }
@@ -333,7 +384,9 @@ export class OpeningFoundingController {
     }
     if (!this.previewSite) {
       const center = [Math.round(this.entryPoint[0] + 12), Math.round(this.entryPoint[1])];
-      this.previewSite = suggestDefaultCampSite(this.world, center).suggested;
+      const options = suggestDefaultCampSite(this.world, center);
+      this.previewSite = [options.suggested, ...options.alternatives]
+        .map(s => this.checkSite(s.x, s.y)).find(s => s.valid) || this.checkSite(...center);
     }
     return true;
   }
@@ -344,16 +397,19 @@ export class OpeningFoundingController {
     if (this.phase !== "site_selection") {
       return { ok: false, reason: `Cannot select camp site during phase "${this.phase}".` };
     }
-    const evaluation = evaluateCampSite(this.world, Math.round(cx), Math.round(cy));
+    const evaluation = this.checkSite(cx, cy);
     this.previewSite = evaluation;
     if (!evaluation.valid) {
       return { ok: false, reason: evaluation.reasons[0] || "Invalid camp site.", reasons: evaluation.reasons, evaluation };
     }
     this.selectedSite = evaluation;
+    this.pathStart = this.elapsedSec;
     this.phase = "wagons_pathing";
     for (let i = 0; i < this.wagons.length; i++) {
       const bay = evaluation.wagonBays[i % evaluation.wagonBays.length];
-      this.wagons[i].targetBay = { ...bay };
+      const w = this.wagons[i];
+      w.targetBay = this.journey ? { ...bay, x: bay.x + .5, y: bay.y + .5 } : { ...bay };
+      w.heading = Math.atan2(w.targetBay.x - w.pos[0], w.targetBay.y - w.pos[1]);
       this.wagons[i].state = "pathing_to_site";
     }
     for (let i = 0; i < this.refugees.length; i++) {
@@ -392,7 +448,7 @@ export class OpeningFoundingController {
     if (this.stagingTransferredToStores || this.phase !== "camp_complete") return {};
     const moved = {};
     const stagingKey = { kind: "yard", id: "temp_staging" };
-    const commodities = ["logs", "wood", "stone", "food", "iron", "gold", "planks", "beams"];
+    const commodities = ["logs", "wood", "stone", "food", "iron", "gold", "planks", "beams", "firewood"];
     for (const c of commodities) {
       const qty = this.ledger.locationQty(stagingKey, c);
       if (qty > 0) {
@@ -404,8 +460,7 @@ export class OpeningFoundingController {
           carrierId: this.refugees[0]?.id || "refugee_01",
           tick: Math.round(this.elapsedSec),
         });
-        const rk = c === "logs" ? "wood" : c;
-        moved[rk] = (moved[rk] || 0) + qty;
+        moved[c] = (moved[c] || 0) + qty;
       }
     }
     if (realm && typeof storeGoodsFn === "function" && Object.keys(moved).length > 0) {
@@ -439,6 +494,15 @@ export class OpeningFoundingController {
     }
 
     if (this.phase === "convoy_arriving") {
+      if (this.journey) {
+        const { approach, distance } = this.journey;
+        const u = Math.min(1, this.elapsedSec / approach);
+        for (const [i, w] of this.wagons.entries()) {
+          w.pos[0] = this.entryPoint[0] - i * 2.2 + distance * u;
+        }
+        if (u >= 1) this.arriveAtClearingEdge();
+        return;
+      }
       const approachSpeed = 2.4;
       for (let i = 0; i < this.wagons.length; i++) {
         this.wagons[i].pos = [this.wagons[i].pos[0] + approachSpeed * dt, this.wagons[i].pos[1]];
@@ -448,7 +512,7 @@ export class OpeningFoundingController {
     }
 
     if (this.phase === "wagons_pathing") {
-      const speed = 4; // tiles/sec
+      const speed = this.journey?.speed ?? 4; // tiles/sec
       let allParked = true;
       for (const w of this.wagons) {
         if (!w.targetBay) continue;
@@ -476,16 +540,29 @@ export class OpeningFoundingController {
     if (this.phase === "unloading_and_building") {
       /* Physically transfer every unit from wagons -> yard:temp_staging in OriginLedger */
       let anyRemainingOnWagons = false;
+      if (this.journey) this.journey.unloadTime += dt;
       for (let wi = 0; wi < this.wagons.length; wi++) {
         const w = this.wagons[wi];
+        // Three trips per wagon. The render and ledger share the same clock.
+        // Each lot arrives at the yard when its bearer reaches it, even on reload.
+        if (this.journey) {
+          w.drops ??= 0;
+          const due = unloadTrip(this.journey, wi).drops;
+          if (due <= w.drops) {
+            if (w.state !== "parked_empty") anyRemainingOnWagons = true;
+            continue;
+          }
+          w.drops = due;
+        }
         let wagonLeft = 0;
         let wagonTotal = 0;
         for (const [commodity, qty] of Object.entries(w.manifest)) {
           wagonTotal += qty;
           if (qty > 0) {
-            const batch = Math.min(qty, Math.max(1, Math.ceil(qty * Math.min(1, dt / 5))));
+            const batch = this.journey ? Math.ceil(qty / (4 - w.drops))
+              : Math.min(qty, Math.max(1, Math.ceil(qty * Math.min(1, dt / 5))));
             w.manifest[commodity] = qty - batch;
-            const carrier = this.refugees[wi % this.refugees.length]?.id || "refugee_01";
+            const carrier = this.refugees[(wi + ((w.drops || 1) - 1) * this.wagons.length) % this.refugees.length]?.id || "refugee_01";
             this.ledger.recordTransfer({
               commodity,
               qty: batch,
@@ -502,6 +579,7 @@ export class OpeningFoundingController {
         if (wagonLeft === 0) w.state = "parked_empty";
       }
 
+      if (this.journey && (anyRemainingOnWagons || this.journey.unloadTime < this.journey.unload)) return;
       /* Once staging has camp materials, consume them into construction sink once */
       if (!this.campMaterialsConsumed) {
         const hasAll = Object.entries(getProvisional("opening.camp_build_cost")).every(
@@ -547,7 +625,7 @@ export class OpeningFoundingController {
       }
     }
     const stagingTotals = {};
-    for (const c of ["logs", "stone", "food", "wood", "iron", "gold"]) {
+    for (const c of ["logs", "stone", "food", "wood", "iron", "gold", "planks", "beams", "firewood"]) {
       const q = this.ledger.locationQty({ kind: "yard", id: "temp_staging" }, c);
       if (q > 0) stagingTotals[c] = q;
     }
@@ -591,6 +669,7 @@ export class OpeningFoundingController {
   toJSON() {
     return {
       schemaVersion: this.schemaVersion,
+      journey: this.journey && { ...this.journey },
       established: this.established,
       bedsPerStartingHouse: this.bedsPerStartingHouse,
       startingPopulation: this.startingPopulation,
@@ -599,6 +678,7 @@ export class OpeningFoundingController {
       elapsedSec: this.elapsedSec,
       campBuildProgressSec: this.campBuildProgressSec,
       campBuildRequiredSec: this.campBuildRequiredSec,
+      pathStart: this.pathStart,
       selectedSite: this.selectedSite ? structuredClone(this.selectedSite) : null,
       previewSite: this.previewSite ? structuredClone(this.previewSite) : null,
       campMaterialsConsumed: this.campMaterialsConsumed,
@@ -618,10 +698,12 @@ export class OpeningFoundingController {
       skipInitLedger: true,
       established: Boolean(raw.established),
     });
+    ctrl.journey = raw.journey ? { ...raw.journey } : null;
     ctrl.phase = raw.phase || (ctrl.established ? "camp_complete" : "convoy_arriving");
     ctrl.elapsedSec = Number(raw.elapsedSec) || 0;
     ctrl.campBuildProgressSec = Number(raw.campBuildProgressSec) || 0;
     ctrl.campBuildRequiredSec = Number(raw.campBuildRequiredSec) || getProvisional("opening.camp_build_seconds");
+    ctrl.pathStart = raw.pathStart;
     ctrl.selectedSite = raw.selectedSite ? structuredClone(raw.selectedSite) : null;
     ctrl.previewSite = raw.previewSite ? structuredClone(raw.previewSite) : null;
     ctrl.campMaterialsConsumed = Boolean(raw.campMaterialsConsumed);

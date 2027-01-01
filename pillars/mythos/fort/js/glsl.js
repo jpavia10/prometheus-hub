@@ -38,8 +38,8 @@ vec3 lit(vec3 alb, vec3 N, vec3 P, float ao, float hgt, float wrap){
   for(int i=0;i<4;i++){ if(i>=uSpellN) break; vec3 d=uSpell[i].xyz-P; float r=length(d), f=max(1.-r/uSpell[i].w,0.); if(f>0.) l+=uSpellC[i]*(f*f/(1.+7.*r*r)*(max(dot(N,d/max(r,.01)),0.)*.8+.2)); }
   return alb*(uSunCol*nl*sh+amb+l); }
 vec3 finish(vec3 c, vec3 P, float hgt){
-  if(uMist>.01){ float m=texture(tNoise,P.xz*.006+vec2(uTime*.004,uTime*.0017)).g*.6+texture(tNoise,P.xz*.021-vec2(uTime*.007,0.)).g*.4; float k=uMist*smoothstep(.38,.72,m)*exp(-hgt*1.5); vec3 lm=lampAt(P,vec3(0.)); c=mix(c,uMistCol+lm*.16,k); }
-  float d=dot(P.xz-uFocus,uFwd.xz)/max(uViewH,1.); c=mix(c,uFog,clamp(d*.16+.03,0.,.22)*smoothstep(12.,2.,uPx)*mix(.35,1.,smoothstep(.1,1.5,uPx)));
+  if(uMist>.01 && uPx>.45){ float m=texture(tNoise,P.xz*.006+vec2(uTime*.004,uTime*.0017)).g*.6+texture(tNoise,P.xz*.021-vec2(uTime*.007,0.)).g*.4; float k=uMist*smoothstep(.45,3.,uPx)*smoothstep(.38,.72,m)*exp(-hgt*1.5); vec3 lm=lampAt(P,vec3(0.)); c=mix(c,uMistCol+lm*.16,k); }
+  float d=dot(P.xz-uFocus,uFwd.xz)/max(uViewH,1.); c=mix(c,uFog,clamp(d*.16+.03,0.,.22)*(1.-smoothstep(2.,12.,uPx))*smoothstep(.35,2.,uPx));
   if(uEye.w>0.){ float e=distance(P,uEye.xyz)*uEye.w; c=mix(c,uHaze,1.-exp(-e*e)); }
   if(uPhoto>.5){ float g=dot(c,vec3(.30,.59,.11)); c=mix(vec3(g),c,.80); c*=mix(vec3(.90,.95,1.06),vec3(1.03,1.,.94),smoothstep(.02,.35,g)); c=c*mix(.80,1.,smoothstep(.0,.22,g)); }
   c*=uExpo; c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); c=pow(clamp(c,0.,1.),vec3(1./2.2)); return c+(h21(gl_FragCoord.xy)-.5)/255.; }
@@ -158,10 +158,14 @@ void main(){
   if(uGhost.a>0.){ float sw=smoothstep(.05,.6,uSnow); vec3 gt=sw>0.?mix(uGhost.rgb,uGhost.rgb*vec3(.18,.42,.22)+vec3(0.,.06,.04),sw*step(uGhost.r,uGhost.g)):uGhost.rgb; float gm=uGhost.a>1.?mix(.10,.46,sw):mix(.42,.72,sw); r=mix(r,gt,gm); outC=vec4(r,min(uGhost.a+sw*.14,1.)); } else outC=vec4(r,1.); }`;
 /* ------------------------------------------------ the ground, the roads, the fields and all water ------------------------------------------------ */
 export const GROUND_VERT = /* glsl */`
-uniform mat4 projectionMatrix, viewMatrix; uniform vec2 uOrg, uGu, uGv; uniform sampler2D tHeight; in vec2 aG; out vec3 vW; out float vH;
+uniform mat4 projectionMatrix, viewMatrix; uniform vec2 uOrg, uGu, uGv; uniform float uCss; uniform sampler2D tHeight; in vec2 aG; out vec3 vW; out float vH;
 const float N=1024., CELL=5000./1024.;
 float hgt(vec2 p){ vec2 s=p/CELL-.5, i=floor(s), f=s-i, g=1.-f; vec2 w0=g*g*g/6., w1=(4.-6.*f*f+3.*f*f*f)/6., w3=f*f*f/6., w2=1.-w0-w1-w3; vec2 a=w0+w1, b=w2+w3; vec2 p0=(i-.5+w1/a)/N, p1=(i+1.5+w3/b)/N; return (texture(tHeight,vec2(p0.x,p0.y)).r*a.x+texture(tHeight,vec2(p1.x,p0.y)).r*b.x)*a.y+(texture(tHeight,vec2(p0.x,p1.y)).r*a.x+texture(tHeight,vec2(p1.x,p1.y)).r*b.x)*b.y; }
-void main(){ vec2 p=uOrg+uGu*aG.x+uGv*aG.y; float h=hgt(p); vH=h; vW=vec3(p.x,max(h,-1.2),p.y); gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }`;
+void main(){ vec2 p=uOrg+uGu*aG.x+uGv*aG.y; float h=hgt(p); vH=h;
+  // Flatten only the rim at chart scale so distant mountains cannot buckle the frame.
+  float inset=2500.-max(abs(p.x-2500.),abs(p.y-2500.));
+  float relief=max(smoothstep(80.,240.,inset),smoothstep(.45,1.55,uCss));
+  vW=vec3(p.x,max(h,-1.2)*relief,p.y); gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }`;
 export const GROUND_FRAG = /* glsl */`
 in vec3 vW; in float vH; out vec4 outC;
 uniform sampler2D tHeight, tLand, tRoad, tTiles, tField, tFar; uniform vec4 uPlots[6]; uniform vec3 uPlotCol[6]; uniform vec4 uBuild, uSel; uniform vec2 uSelS; uniform float uCss, uPlotLine; uniform vec3 uGrassA, uGrassB, uGrassC;
@@ -218,23 +222,54 @@ vec3 water(vec2 p, float dep, float shore, vec2 fl, vec3 bed, float dt, out floa
   vec4 w=wave(p,fl); float cl=mix(.6,1.,dt); Nw=normalize(vec3(w.x*.30*cl,1.,w.y*.30*cl)); vec3 sh=lin(vec3(.30,.52,.50)), dp=lin(vec3(.040,.185,.245)); if(uPhoto>.5){ sh=lin(vec3(.235,.335,.300)); dp=lin(vec3(.045,.125,.150)); } sh=mix(sh,lin(vec3(.45,.58,.62)),uSeason.w*.6); float k=1.-exp(-dep*1.25); vec3 c=mix(mix(bed,sh,.42),sh,smoothstep(0.,.5,dep)); c=mix(c,dp,k); c*=.86+.30*w.z;
   float ca=nt(p*.36+w.xy*.10+uTime*.018,.36).b*nt(p*.29-uTime*.014,.29).b; c+=sh*smoothstep(.07,.26,ca)*(1.-k)*mix(.55,.10,uPhoto)*dt; if(uPhoto>.5) c*=.80+.55*nt(p*vec2(.35,.9)+uTime*.02,.9).g;
   float n=nt(p*.55+fl*uTime*1.1,.55).g*.6+nt(p*1.4-fl.yx*uTime*.8,1.4).g*.4; float pulse=.5+.5*sin(uTime*.9-shore*6.+n*6.); float edge=smoothstep(.46,.0,shore); foam=smoothstep(.66,.80,n*.60+edge*.44+pulse*.06*edge)*edge*.75; foam=max(foam,smoothstep(.13,.02,shore)*.55); foam*=mix(.55,1.,dt); return c; }
-void main(){ /* from the street every spot has its own distance, and so its own fineness */ gW=uEye.w>0.?distance(vW,uEye.xyz)*uEyeP:uWpp;
-  vec3 edgeFog=vec3(0.);
-  float border=0.;
-  // At atlas scale, do not shade a mirrored copy of the country under
-  // every pixel of off-map fog. Keep the transition strip at the border.
-  if(uKingdoms>.5 && uPx<.6){
-    vec2 edge=abs(vW.xz-2500.)-2500.;
-    float outside=max(edge.x,edge.y);
-    if(outside>30.){
-      float haze=texture(tNoise,vW.xz*.00038+uTime*.0005).g;
-      vec3 sky=mix(uFog,uSky,.45)*(.78+haze*.38);
-      edgeFog=pow(clamp(sky,0.,1.),vec3(.4545));
-      border=smoothstep(30.,220.,outside);
-      if(outside>=220.){outC=vec4(edgeFog,1.);return;}
-    }
+/* The outer margin of the world chart, drawn in map coordinates so both
+   the compass and the scale marks stay fixed when the map is turned. */
+float inkLine(float x,float px){ return 1.-smoothstep(.0,1.25,abs(x)*px); }
+vec3 chartMargin(vec2 p, float d){
+  vec2 a=abs(p-2500.);
+  float px=max(.04,uCss), edge=d*px;
+  float paper=broad(p,.00072).g;
+  vec3 col=mix(vec3(.044,.081,.104),vec3(.108,.174,.19),paper);
+  vec3 gold=vec3(.84,.69,.43);
+  vec2 uv=abs(fract(p/500.+.5)-.5)*500.;
+  float grid=inkLine(min(uv.x,uv.y),px);
+  col+=vec3(.025,.031,.03)*grid;
+  col*=.66+.34*smoothstep(0.,42.,edge);
+  // The inner bright rule meets a finer rule with divisions every 100 tiles.
+  float along=min(a.x,a.y);
+  float ticks=inkLine(mod(along+50.,100.)-50.,px)*(1.-smoothstep(6.,7.,edge));
+  ticks=max(ticks,inkLine(min(uv.x,uv.y),px)*(1.-smoothstep(11.,12.,edge)));
+  float rule=max(inkLine(edge-1.5,1.),inkLine(edge-7.5,1.)*.57);
+  col=mix(col,gold,.78*max(rule,ticks*.78));
+  // A single compass on the north margin. A divided 1,000-tile scale to the south.
+  if(p.y>5000.){
+    vec2 u=abs(p-vec2(2500.,5730.));
+    float bar=step(u.x,500.)*step(u.y,32.);
+    float block=step(100.,mod(p.x,200.));
+    float endCap=inkLine(u.x-500.,px)*step(u.y,75.);
+    float scale=max(endCap,bar*(.26+.58*block));
+    return mix(col,gold,scale*(1.-smoothstep(.22,.46,px)));
   }
-  vec2 p=vW.xz; vec4 ld=texture(tLand,(p/5000.)); vec2 gn=(ld.xy*2.-1.)*1.6*(1.-2.*mod(floor(p/5000.),2.)); float od=max(max(-p.x,p.x-5000.),max(-p.y,p.y-5000.)); vec3 N=normalize(vec3(-gn.x,1.,-gn.y)); float forest=ld.z, wet=0., spec=0., ao=1.; float pd=uPx; float dt=smoothstep(9.,34.,pd), md=smoothstep(1.2,4.5,pd);
+  // Longer rays mark the four cardinal points.
+  vec2 v=vec2(p.x-2500.,a.y-3730.);
+  float r=length(v), theta=atan(v.x,v.y);
+  float spoke=abs(fract(theta*1.27323954+.5)-.5);
+  float small=abs(fract(theta*.63661977+.5)-.5);
+  float rays=inkLine(r*sin(spoke*.785398),px)*(1.-smoothstep(415.,440.,r));
+  float ring=max(inkLine(r-448.,px),inkLine(r-504.,px)*.5);
+  float point=r*(1.+7.*spoke);
+  float span=mix(600.,385.,smoothstep(.09,.25,small));
+  float star=(1.-smoothstep(span-16.,span+16.,point))*(.33+.58*step(.0,sin(theta*8.)));
+  float brass=max(max(ring*.73,rays*.47),star);
+  return mix(col,gold,brass*(1.-smoothstep(.22,.46,px)));
+}
+void main(){ /* from the street every spot has its own distance, and so its own fineness */ gW=uEye.w>0.?distance(vW,uEye.xyz)*uEyeP:uWpp;
+  float atlas=uEye.w>0.?0.:1.-smoothstep(.45,1.55,uCss);
+  vec2 edges=abs(vW.xz-2500.)-2500.;
+  float outside=max(edges.x,edges.y);
+  // Skip all mirrored terrain, waves and weather outside the sheet.
+  if(outside>0. && atlas>=1.){ outC=vec4(chartMargin(vW.xz,outside),1.); return; }
+  vec2 p=vW.xz; vec4 ld=texture(tLand,(p/5000.)); vec2 gn=(ld.xy*2.-1.)*1.6*(1.-2.*mod(floor(p/5000.),2.));  vec3 N=normalize(vec3(-gn.x,1.,-gn.y)); float forest=ld.z, wet=0., spec=0., ao=1.; float pd=uPx; float dt=smoothstep(9.,34.,pd), md=smoothstep(1.2,4.5,pd);
   vec4 n0=broad(p,.0037), n1=broad(p,.019), n2=mix(vec4(.5),nt(p*.13,.13),smoothstep(.15,1.2,uPx)), n3=nt(p*.7,.7); vec3 turf=grass(p,dt), c=turf; float slope=length(gn), h=mix(texture(tHeight,p/5000.).r,vH,smoothstep(1.5,4.,uPx)); /* from high up the mesh is too coarse for a river: read the land itself */ vec3 em=vec3(0.); bool isW=false; float foam=0.; vec3 Nw=vec3(0.,1.,0.); float hs=0.;
   if(dt>.01){ N=normalize(N+vec3(n3.g-.5,0.,n3.r-.5)*.35*dt); }
   /* wild land: rock on the steeps, scree, snow on the heights, sand by the water */
@@ -298,8 +333,24 @@ void main(){ /* from the street every spot has its own distance, and so its own 
     float th=vW.y-uMirP; vec2 uv=(gl_FragCoord.xy+uMirO)*uMirK.xy; uv.y-=th*uMirK.z; vec2 wob=(vec2(nt(p*1.3+uTime*.05,1.3).g,nt(p*1.1-uTime*.04,1.1).b)-.5)*.010; vec3 skyc=vec3(.075,.09,.125)+uSky*vec3(.40,.42,.44)+uFlash*vec3(.10,.115,.14); vec3 mp=skyc, mb=skyc;
     if(uMirOn>.5){ vec4 a=textureLod(tMir,uv+wob*.6+rp*.010,.6), b2=textureLod(tMir,uv+wob,3.2)*.5+textureLod(tMir,uv+vec2(0.,.020),4.)*.5; mp=mix(skyc,a.rgb/max(a.a,.02),a.a); mb=mix(skyc,b2.rgb/max(b2.a,.02),b2.a); }
     vec3 la=lampAt(P,vec3(0.)); r*=mix(1.,.60,uWet*md*(1.-.35*pud)); r+=mb*mb*(.05+.17*hard)*uWet*flatk*md; r=mix(r,r*.42+mp*(.34+.46*smoothstep(.02,.5,dot(mp,vec3(.33))))+pow(clamp(la,0.,1.),vec3(.7))*.10,pud*.90); r+=ring*(.05+.10*dot(la,vec3(.33))+.10*uSky.b)*mix(.35,1.,pud)*uWet; }
-  /* past the edge of the map the country goes on under a sea of cloud */ if(od>-260.){ vec2 cp=p*.00042+vec2(uTime*.0011,uTime*.0004), sd=uSun.xz*.012; float cn=puff(cp), cs=puff(cp+sd); float lit1=clamp((cn-cs)*9.,-1.,1.); vec3 air=pow(clamp(mix(uFog,uSky*.55+uSunCol*.05,.55),0.,1.),vec3(1./2.2))*.80; r=mix(r,air,smoothstep(-200.,2300.,od)*.80); float k=smoothstep(.455,.60,cn+clamp(od/5200.,-.10,.22)); vec3 cc=pow(clamp(uSunCol*(.17+.15*lit1)+uSky*(.44+.08*lit1),0.,1.),vec3(1./2.2)); cc*=.80+.28*smoothstep(.46,.64,cn); r=mix(r,cc,k*.90*smoothstep(-260.,340.,od)); }
-  outC=vec4(mix(r,edgeFog,border),1.); }`;
+  // At a distance read the depth of the sea and the continental shelf
+  // instead of aliasing a regular field of waves the size of whole bays.
+  if(atlas>0. && isW){
+    float shelf=1.-smoothstep(.0,8.,wl-h);
+    float light=smoothstep(-.12,.55,uSun.y);
+    vec3 sea=mix(vec3(.058,.158,.218),vec3(.175,.435,.435),shelf);
+    sea+=(n0.g-.5)*.066+(n1.g-.5)*.035;
+    sea*=.59+.41*light;
+    r=mix(r,sea,.84*atlas*(1.-uSnow*.75));
+  }
+  if(outside>0.){
+    // Up close the world trails off in haze, always beyond the playable land.
+    float cloud=puff(p*.00042+vec2(uTime*.0011,uTime*.0004));
+    vec3 air=pow(clamp(mix(uFog,uSky,.42),0.,1.),vec3(.4545))*(.68+.37*cloud);
+    r=mix(r,air,smoothstep(0.,230.,outside));
+    if(atlas>0.)r=mix(r,chartMargin(p,outside),atlas);
+  }
+  outC=vec4(r,1.); }`;
 /* ------------------------------------------------ trees: baked once from real leaves, drawn as lit cards ------------------------------------------------ */
 export const LEAF_VERT = /* glsl */`uniform mat4 projectionMatrix, viewMatrix; in vec3 position; in vec3 nrm; in vec2 uv; in vec4 col; out vec3 vN; out vec2 vUv; out vec4 vC; void main(){ vN=nrm; vUv=uv; vC=col; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`;
 export const LEAF_FRAG = /* glsl */`uniform float uMode; in vec3 vN; in vec2 vUv; in vec4 vC; out vec4 o; void main(){ /* a sprig: five leaves on a card, or bark */ if(vC.b>.5){ vec2 q=vUv*2.-1.; float a=0.; for(int i=0;i<6;i++){ float t=float(i)*1.047+vC.g*9.; vec2 c=vec2(cos(t),sin(t))*.52; if(i==5) c=vec2(0.); vec2 d=q-c; float s=sin(t+1.2), k=cos(t+1.2); d=mat2(k,s,-s,k)*d; a=max(a,1.-length(d*vec2(1.,1.9))/.46); } if(a<.12) discard; }

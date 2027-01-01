@@ -308,7 +308,11 @@ test("D3: wallDefense is deterministic with 67+ wall rings, distant outlier buil
   assert.equal(d2.breachedGates, 1);
   assert.ok(d2.mendingIn > 0, "reports remaining auto-mend time");
   assert.match(d2.feedback, /forced|breach|mend/i);
-  assert.equal(wallGoal.count(R.has, R), 29, "wall goal honestly reports 29/30 while gate is breached");
+  assert.equal(wallGoal.count(R.has, R), d1.wallCount, "a gate breach cannot subtract completed walls");
+  const breach = R.goalNow(wallGoal);
+  assert.equal(breach.done, false);
+  assert.equal(breach.mending, true);
+  assert.equal(breach.wallTarget, undefined, "never suggest building on a gate under repair");
 
   // Auto-repair path: mendGates(dt) repairs forced gate after raid clears
   R.men = R.men.filter((m) => m.side !== 1);
