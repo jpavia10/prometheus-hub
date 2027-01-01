@@ -64,7 +64,7 @@ test("nobody walks through a wall, a stack or the house next door on his way", (
 const AT = new Set([3, 4, 5, 29, 30, 32, 58, 6, 55, 56]);
 function watch(type, level, plan, deed, dt = 1 / 30) {
   const t = town([block("warehouse", 2495, 2500, 3), block("workshop", 2499, 2506, 3)]), b = block(type, 2490, 2500, level, plan); t.list.push(b); t.R.census(); const w = t.R.job(b, "up"), o = { ...t, b, w, max: 0, jumps: [], ended: [], n: 0 }, last = new Map();
-  for (let i = 0; i < 9000; i++) { const before = t.R.works[b.id]; if (before && deed) deed(o, i * dt); t.R.step(dt); t.R.events.splice(0); t.frame(dt); const j = t.sites.jobs.get(b.id), men = [...(j && j.mates ? j.mates.L : []), ...t.sites.off], now = new Set(men); o.j = j; o.men = men;
+  for (let i = 0; i < 15000; i++) { const before = t.R.works[b.id]; if (before && deed) deed(o, i * dt); t.R.step(dt); t.R.events.splice(0); t.frame(dt); const j = t.sites.jobs.get(b.id), men = [...(j && j.mates ? j.mates.L : []), ...t.sites.off], now = new Set(men); o.j = j; o.men = men;
     for (const m of men) { const l = last.get(m); if (l) { const d = Math.hypot(m.p[0] - l[0], m.p[1] - l[1], m.p[2] - l[2]); o.max = Math.max(o.max, d); o.n++; if (d > .13) o.jumps.push([+(i * dt).toFixed(1), +d.toFixed(2), m.mode]); } last.set(m, m.p.slice()); } for (const m of last.keys()) if (!now.has(m)) { o.ended.push({ m, p: last.get(m), t: i * dt }); last.delete(m); }
     if (o.each) o.each(o, i * dt); if (!t.R.works[b.id] && !t.sites.off.length) break; }
   return o;

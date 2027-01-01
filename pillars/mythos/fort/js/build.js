@@ -3,7 +3,7 @@
    lod 0 = close, 1 = town view, 2 = far. B.fine() parts exist only close up, B.mid() parts close and in town view.
    A vertex carries a material id (see MAT; object.glsl.js paints them), a colour, baked shade, and a stretch: how much of the
    instance's own height is added to its y (walls and stairs grow with the wall level). */
-export const MAT = { PLAIN: 0, ASHLAR: 1, RUBBLE: 2, BRICK: 3, PLASTER: 4, SIDING: 5, PLANK: 6, LOG: 7, THATCH: 8, TILE: 9, SLATE: 10, METAL: 11, CLOTH: 12, GLASS: 13, LEAF: 14, SOIL: 15, WATER: 16, GLOW: 17, MARBLE: 18, FLAG: 19, TIMBER: 20, FALLS: 21, HAY: 22, STRIPE: 23, ROCK: 24, BARE: -1 };
+export const MAT = { PLAIN: 0, ASHLAR: 1, RUBBLE: 2, BRICK: 3, PLASTER: 4, SIDING: 5, PLANK: 6, LOG: 7, THATCH: 8, TILE: 9, SLATE: 10, METAL: 11, CLOTH: 12, GLASS: 13, LEAF: 14, SOIL: 15, WATER: 16, GLOW: 17, MARBLE: 18, FLAG: 19, TIMBER: 20, FALLS: 21, HAY: 22, STRIPE: 23, ROCK: 24, /* a stone by itself: the grain of rock in the color it is painted */ STONE: 25, BARE: -1 };
 const M = MAT;
 const hex = (c) => { if (Array.isArray(c)) return c; const n = parseInt(c.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
 export const tone = (c, k) => hex(c).map((v) => Math.max(0, Math.min(255, Math.round(v * k))));
