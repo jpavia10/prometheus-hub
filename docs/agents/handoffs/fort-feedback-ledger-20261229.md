@@ -2115,3 +2115,20 @@ Status: **outstanding / assigned — implementation is not owner acceptance.**
 - **Costs transparent** — building/action costs are transparent before committing; the player can plan around real numbers instead of discovering them after placement.
 - **3x speed playable** — at 3x the game remains playable and readable, so faster time is a viable way through slow phases once the speed controls are discoverable in the main HUD (Batch 10: currently buried in dev cheats).
 - **Economy compounding** — the economy continues to compound as production chains come online (continuing Batch 9); growth rewards the buildings placed even where individual income causes remain abstract.
+
+## Sebastian playtest findings — Batch 12, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; resource balance, construction queue, town hall guidance, mine chain, food subtypes).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: Batch 11 is filed in the section above; items below are only what Batch 12 adds, cross-referenced where they continue an earlier defect rather than duplicating it.
+
+### Negative findings
+
+1. **Wood collapse while stone-rich** — wood stock collapsed even as stone stayed plentiful, so the town was simultaneously rich and starved depending on the resource, with no guidance surfacing the imbalance before it bit. Resource health must be readable at a glance per chain (production vs consumption vs stock), and a collapsing staple must warn early with its remedy — more lumber capacity/workers, rebalanced spending — the way the queue toast names its remedy (Batch 11), instead of the player discovering an empty woodpile after the fact.
+2. **Construction queue catch-22** — the construction queue can deadlock against itself: queued work waits on capacity/resources that only queued work would provide, so nothing advances and the player has no obvious lever to break the stall (continues the two-builder bottleneck, Batch 11). The queue must detect a self-blocking state, say plainly what is waiting on what, and offer a way out — reprioritise, cancel, or assign more builders — rather than silently serialising into a standstill.
+3. **Town hall unguided** — the town hall, the central progression/age gate, has no guidance chain leading to it: no Next objective or deficit-to-building path tells the player when or why to build/upgrade it, even though unlocks hang off it. Same unguided pattern as clothes/tools (Batch 10) and the mine (Batch 11), but worse for the building progression depends on: guidance must name the town hall step, its prerequisites, and what it unlocks, before the player stalls against locked content with no explanation.
+
+### Positive findings
+
+- **Mine chain works once found** — once located/built, the mine chain functions: iron production comes online through a readable extraction chain, so the Batch 11 iron starvation is a guidance failure, not a broken system. Preserve the chain; fix the path that leads players to it.
+- **Food subtypes** — food is tracked in subtypes rather than one abstract number, giving the food economy texture (what people actually eat/store) that a single counter cannot. Keep subtype accounting visible in storage/census so variety, shortages of a specific food, and trade value can be read at a glance.
