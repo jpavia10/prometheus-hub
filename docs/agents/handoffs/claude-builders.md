@@ -33,19 +33,24 @@ Changed: `site.js`, `sites.js`, `site-worker.js`, `raising.js` (which wall plate
 
 Most of the 451 are one fault: builders moved ten times a second while the picture runs at sixty. Timings vary by about 0.1 ms between runs. A phone speed test is owed.
 
-Without a browser, 24 to 26 builder minutes: walking on the spot 40 times before, 0 now; working while the site waits 29 seconds before, 0 now.
+Without a browser, 24 to 26 builder minutes: walking on the spot 40 times before, once now; working while the site waits 29 seconds before, 0 now.
+
+## Tests
+
+The whole Fort set: 1,205 tests. `mythos-fort-indoors.test.mjs` is killed on this machine because it needs more than 4.8 GB. Plain main does the same. With `--max-old-space-size=2600` its 31 tests pass. Everything else passes. After the last code change (walking pace) only the 126 tests that load these files were run again.
 
 ## Criticism
 
 Pictures are in `artifacts/screenshots/builders/`.
 
-- **Cottage, footing and frame:** pieces still settle into place with nobody beside them (`after-close-up-builders.webp`, second to fourth frame). A cottage takes 21 seconds with two builders, which is about eight places of work for some 220 parts.
+- **Cottage, footing and frame:** pieces still settle into place with nobody beside them (`after-close-up-builders.webp`, second to fourth frame). A cottage takes 21 seconds with two builders, which is five places of work for some 220 parts.
 - **Cottage and small house:** mortar and the trestles are set up, but there is seldom time to use them.
 - **Cart unloading, every site:** the load still glides from the cart to the stack by itself in two seconds. The distance is short now, but no hands are on it (`before-after-cart-unloading.webp`).
 - **Town hall stacks:** beams and bricks are dark blocks with little depth (`before-after-hall-10-40-70-95.webp`).
 - **Town hall roof:** the rafters rise along the whole roof in about three seconds, with nobody up there.
 - **Upgrade from a one-tile house to an L:** the old house is gone by an eighth of the way through the job.
 - **Finished cottage:** the thatch changes when the site hands over to the finished model, and dark gaps show between its courses.
+- **At the store** they are gone at the door, all at once. Nobody opens it.
 - **Night:** they work without a lantern and are hard to see.
 - **Grass** grows up through the stacks.
 - **A street at the door:** the stacks lie across the street, so the crew crosses it.
