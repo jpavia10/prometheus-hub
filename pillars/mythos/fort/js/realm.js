@@ -1028,6 +1028,8 @@ export class Realm {
           this.opening.transferStagingToStores(this, storeGoods);
           if (this.opening.depot()) {
             this.w.camp = this.opening.depot();
+            const [x,y] = this.opening.campCenter();
+            if (this.hero?.m) Object.assign(this.hero.m, {x:x-.87,y:y+.27,rx:x-.87,ry:y+.27});
             this.deepEconomy.treasuryGold = this.res.gold;
           }
           this.census();

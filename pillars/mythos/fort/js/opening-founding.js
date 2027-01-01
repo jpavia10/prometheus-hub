@@ -215,7 +215,7 @@ export class OpeningFoundingController {
     ledger = null,
     bedsPerStartingHouse = 3 /* realm.js BEDS.house = 3 at level 1, no expansion */,
     peoples = DEFAULT_REFUGEE_PEOPLES,
-    entryPoint = [2488, 2500],
+    entryPoint = world?.entryPoint || [2488, 2500],
     skipInitLedger = false,
     established = false,
   } = {}) {
@@ -330,6 +330,13 @@ export class OpeningFoundingController {
   checkSite(cx, cy) {
     const site = evaluateCampSite(this.world, Math.round(cx), Math.round(cy));
     if (!site.valid || !this.journey) return site;
+    const trees = this.world?.trees?.(site.x+.5,site.y+.5,9) || [];
+    if (trees.some(t => Math.abs(t.y-site.y-.5)<2.9 && t.x>site.x-2.45 && t.x<site.x+4)) {
+      site.valid=false;
+      site.reasons.push("Trees stand in the camp.");
+      return site;
+    }
+    if(trees.length) site.advantages.push("Timber nearby");
     for (let i = 0; i < this.wagons.length; i++) {
       const [x, y] = this.wagons[i].pos;
       const bay = site.wagonBays[i % site.wagonBays.length];
@@ -396,6 +403,7 @@ export class OpeningFoundingController {
       return { ok: false, reason: evaluation.reasons[0] || "Invalid camp site.", reasons: evaluation.reasons, evaluation };
     }
     this.selectedSite = evaluation;
+    this.pathStart = this.elapsedSec;
     this.phase = "wagons_pathing";
     for (let i = 0; i < this.wagons.length; i++) {
       const bay = evaluation.wagonBays[i % evaluation.wagonBays.length];
@@ -670,6 +678,7 @@ export class OpeningFoundingController {
       elapsedSec: this.elapsedSec,
       campBuildProgressSec: this.campBuildProgressSec,
       campBuildRequiredSec: this.campBuildRequiredSec,
+      pathStart: this.pathStart,
       selectedSite: this.selectedSite ? structuredClone(this.selectedSite) : null,
       previewSite: this.previewSite ? structuredClone(this.previewSite) : null,
       campMaterialsConsumed: this.campMaterialsConsumed,
@@ -694,6 +703,7 @@ export class OpeningFoundingController {
     ctrl.elapsedSec = Number(raw.elapsedSec) || 0;
     ctrl.campBuildProgressSec = Number(raw.campBuildProgressSec) || 0;
     ctrl.campBuildRequiredSec = Number(raw.campBuildRequiredSec) || getProvisional("opening.camp_build_seconds");
+    ctrl.pathStart = raw.pathStart;
     ctrl.selectedSite = raw.selectedSite ? structuredClone(raw.selectedSite) : null;
     ctrl.previewSite = raw.previewSite ? structuredClone(raw.previewSite) : null;
     ctrl.campMaterialsConsumed = Boolean(raw.campMaterialsConsumed);

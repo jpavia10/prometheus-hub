@@ -259,8 +259,7 @@ export function installFortLiveUI({
     doc,
     onBackToHub: () => openRealmHubSheet(),
   });
-  let openingCollapsed = false;
-  let pickClearingMode = false;
+  let lastMarkup = "";
   let lastOpeningPhase = C.R.opening?.phase || null;
   let lastUnlockedCount = 0;
 
@@ -268,8 +267,7 @@ export function installFortLiveUI({
     const cur = C?.R || null;
     if (cur && cur !== lastRealmRef) {
       lastRealmRef = cur;
-      openingCollapsed = false;
-      pickClearingMode = false;
+      lastMarkup = "";
       lastOpeningPhase = cur.opening?.phase || null;
       lastUnlockedCount = 0;
       splash.shownIds.clear();
@@ -355,192 +353,79 @@ export function installFortLiveUI({
     if (!op || op.established || op.phase !== "site_selection") return null;
     const evalRes = op.previewCampSite(x, y);
     if (wake) wake(1200);
-    toast?.(
-      evalRes.valid
-        ? `Valid clearing (${evalRes.x}, ${evalRes.y}): ${(evalRes.advantages || []).join(", ")}.`
-        : `Blocked (${evalRes.x}, ${evalRes.y}): ${(evalRes.reasons || ["Not a clear flat site."])[0]}`,
-      3600
-    );
     renderOpeningHud();
     return evalRes;
   }
 
   function isPickingClearing() {
-    const R = getR();
-    const op = R?.opening;
-    return Boolean(pickClearingMode && op && !op.established && op.phase === "site_selection");
+    const op = getR()?.opening;
+    return Boolean(op && !op.established && op.phase === "site_selection");
   }
 
   function renderOpeningHud() {
-    const R = getR();
+    const R = getR(), op = R?.opening;
     const host = doc.getElementById("fort-opening-host");
-    if (!host || !R) return;
-    const op = R.opening;
-    if (!op || op.established) {
+    if (!host) return;
+    if (!op || op.established || op.phase === "camp_complete") {
       host.hidden = true;
+      if (doc.body?.dataset) delete doc.body.dataset.arrival;
+      if (op?.phase === "camp_complete" && lastOpeningPhase && lastOpeningPhase !== op.phase) {
+        lastOpeningPhase = op.phase;
+        onOpeningChange?.();
+        C.count?.();
+        C.keep?.();
+      }
       return;
     }
-
-    /* Fire camp-complete splash & persist once when real-time build finishes */
-    if (lastOpeningPhase && lastOpeningPhase !== "camp_complete" && op.phase === "camp_complete") {
-      pickClearingMode = false;
-      onOpeningChange?.();
-      C.keep?.();
-      splash.show({
-        id: "opening_camp_complete",
-        title: "Camp Founded",
-        detail: "All 9 founding settlers are camped with supplies staged. Next: Lumber Camp -> Sawmill -> Three Houses.",
-      });
+    const phase = lastOpeningPhase = op.phase;
+    const ps = op.previewSite;
+    const picking = phase === "site_selection";
+    let title, note, action = "";
+    if (phase === "convoy_arriving") {
+      title = "Into the valley";
+      note = "Nine people fled the king. Three wagons carry all they have.";
+    } else if (picking) {
+      title = ps?.valid ? "Make camp here?" : "Choose another clearing";
+      const reason = ps?.reasons?.[0] || "";
+      note = ps?.valid ? ((ps.advantages||[]).some(a => /timber/i.test(a)) ?
+        "Timber nearby. Tap the ground to move camp." :
+        "Room for three homes. Tap the ground to move camp.")
+        : /water/i.test(reason) ? "The ground is wet. Try higher ground."
+        : /steep/i.test(reason) ? "Too steep for the wagons. Try flatter ground."
+        : /path/i.test(reason) ? "The wagons need a clear path."
+        : "Find open ground inside your land.";
+      action = '<button type="button" data-op-act="confirm"' + (ps?.valid ? "" : " disabled") + '>Make camp</button>';
+    } else if (phase === "wagons_pathing") {
+      title = "To the clearing";
+      note = "The wagons are bringing the supplies.";
+    } else {
+      const p = op.campBuildProgressSec / Math.max(1,op.campBuildRequiredSec);
+      const unloaded = op.wagons.reduce((n,w)=>n+w.unloadProgress,0)/op.wagons.length;
+      const pct = Math.round(100*(p>0 ? p : unloaded));
+      title = p === 0 ? "Unloading supplies" : p < .78 ? "Raising the tents" : "Lighting the hearth";
+      note = p === 0 ? "Carrying the supplies to the stockpile." : p < .78 ?
+        "A place to sleep before nightfall." : "Soon we’ll need timber for our homes.";
+      action = '<progress aria-label="'+title+'" max="100" value="'+pct+'"></progress>';
     }
-    lastOpeningPhase = op.phase;
-
-    const summary = op.summary();
-    const objs = computeOpeningObjectivesState(R, getBlocks());
-    const allDone = objs.every((o) => o.done);
-    if (allDone && openingCollapsed) {
-      host.hidden = true;
-      return;
-    }
-
-    host.hidden = false;
-    const pct = summary.campBuildPct ?? Math.round((summary.campBuildProgress || 0) * 100);
-    const phaseLabels = {
-      convoy_arriving: "Refugee Convoy Arriving",
-      site_selection: "Choose Validated Clearing",
-      wagons_pathing: "Wagons Pathing to Clearing",
-      unloading_and_building: `Unloading & Building Camp (${pct}%)`,
-      camp_complete: "Camp Founded · Opening Goals",
-    };
-
-    const nextObj = objs.find((o) => !o.done);
-    const headerBtnLabel = openingCollapsed ? "Expand" : "Hide";
-
-    const wagonsHtml = (summary.wagons || [])
-      .map(
-        (w) =>
-          `<div class="fort-op-wagon"><b>${esc(w.label)}</b><span>${esc(String(w.state || w.status || "").replace(/_/g, " "))}${w.remaining > 0 ? ` (${w.remaining})` : ""}</span></div>`
-      )
-      .join("");
-
-    const stagingEntries = Object.entries(summary.stagingTotals || {});
-    const stagingHtml = stagingEntries.length
-      ? `<p class="fort-op-compact">Staging pad: ${stagingEntries.map(([k, v]) => `${esc(k)} ${v}`).join(" · ")}</p>`
-      : "";
-
-    const preview = summary.previewSite || summary.selectedSite;
-    const siteHtml =
-      op.phase === "site_selection" && preview
-        ? `<p class="fort-op-compact">${
-            preview.valid
-              ? `Clearing (${preview.x}, ${preview.y}) valid · ${esc((preview.advantages || []).join(", "))}`
-              : `Blocked (${preview.x}, ${preview.y}): ${esc((preview.reasons || ["Invalid"])[0])}`
-          }</p>`
-        : "";
-
-    const rosterRows = (summary.refugees || [])
-      .map(
-        (r) =>
-          `<li><b>${esc(r.name)}</b> · ${esc(r.species)} · ${esc(r.origin)} · <em>${esc(String(r.assignment || r.state).replace(/_/g, " "))}</em></li>`
-      )
-      .join("");
-
-    const objsHtml = objs
-      .map(
-        (o) =>
-          `<li class="${o.done ? "done" : ""}">` +
-          `<span>${o.done ? "✓" : "○"} ${esc(o.say)} (${o.current}/${o.target})</span>` +
-          `${!o.done && o.pieceHint && op.phase === "camp_complete" ? `<button type="button" class="fort-op-mini" data-build-piece="${esc(o.pieceHint)}">Build</button>` : ""}` +
-          `</li>`
-      )
-      .join("");
-
-    let actionBtn = "";
-    if (op.phase === "convoy_arriving") {
-      actionBtn = `<span class="fort-op-live-note">Wagons arriving in real time…</span>`;
-    } else if (op.phase === "site_selection") {
-      const canConfirm = !preview || preview.valid;
-      actionBtn =
-        `<button type="button" class="act${pickClearingMode ? " go" : ""}" data-op-act="pick_map">${pickClearingMode ? "Tap Ground to Preview…" : "Pick Clearing on Map"}</button>` +
-        `<button type="button" class="act go" data-op-act="confirm"${canConfirm ? "" : " disabled"}>Found Camp Here</button>`;
-    } else if (op.phase === "wagons_pathing") {
-      actionBtn = `<span class="fort-op-live-note">Wagons driving to bays in real time…</span>`;
-    } else if (op.phase === "unloading_and_building") {
-      actionBtn = `<span class="fort-op-live-note">Unloading &amp; building in real time (${summary.campBuildProgressSec || 0}s / ${summary.campBuildRequiredSec || 45}s)…</span>`;
-    } else if (nextObj && nextObj.pieceHint) {
-      actionBtn = `<button type="button" class="act go" data-build-piece="${esc(nextObj.pieceHint)}">Place ${esc(nextObj.pieceHint)}</button>`;
-    }
-
-    host.innerHTML =
-      `<div class="fort-op-bar">` +
-      `<div class="fort-op-head">` +
-      `<strong>${esc(phaseLabels[op.phase] || op.phase)}</strong>` +
-      `<button type="button" class="fort-op-toggle" data-op-act="toggle">${headerBtnLabel}</button>` +
-      `</div>` +
-      (openingCollapsed
-        ? `<p class="fort-op-compact">${esc(nextObj ? nextObj.say : "Opening complete — build your fort!")}</p>`
-        : `<div class="fort-op-body">` +
-          `<div class="fort-op-wagons">${wagonsHtml}</div>` +
-          siteHtml +
-          stagingHtml +
-          (op.phase === "unloading_and_building"
-            ? `<div class="fort-op-progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`
-            : "") +
-          `<details class="fort-op-roster"><summary>Founding Settlers (${summary.refugees?.length || summary.startingPopulation})</summary><ul>${rosterRows}</ul></details>` +
-          `<ul class="fort-op-objs">${objsHtml}</ul>` +
-          `<div class="fort-op-actions">${actionBtn}<button type="button" class="act" data-op-act="realm_hub">Realm Panels</button></div>` +
-          `</div>`) +
-      `</div>`;
-
-    host.querySelectorAll("[data-op-act]").forEach((btn) => {
+    if (doc.body?.dataset && doc.body.dataset.arrival !== phase) doc.body.dataset.arrival = phase;
+    if (host.hidden) host.hidden = false;
+    const markup = '<div class="arrival-caption"><h2 aria-live="polite">'+title+'</h2><p>'+note+'</p>'+action+'</div>';
+    // Keep focus and pointer capture intact while the game is running.
+    if (markup === lastMarkup) return;
+    lastMarkup = host.innerHTML = markup;
+    for(const btn of host.querySelectorAll("[data-op-act]")) {
       btn.onclick = () => {
-        const actName = btn.dataset.opAct;
-        if (actName === "toggle") {
-          openingCollapsed = !openingCollapsed;
-          renderOpeningHud();
-          return;
+        const at = op.previewSite;
+        if (!at?.valid || !isPickingClearing()) return;
+        if (op.confirmCampSite(at.x, at.y).ok) {
+          op.syncAssignments(R.assignments);
+          onOpeningChange?.();
+          C.keep?.();
+          wake?.(4000);
         }
-        if (actName === "realm_hub") {
-          openRealmHubSheet();
-          return;
-        }
-        if (actName === "pick_map") {
-          pickClearingMode = !pickClearingMode;
-          if (pickClearingMode) {
-            setMode?.("look");
-            toast?.("Tap any open clearing on your land to preview camp placement.", 3600);
-          }
-          renderOpeningHud();
-          return;
-        }
-        if (actName === "confirm") {
-          const target = op.previewSite || { x: Math.floor(me?.heart?.[0] ?? 2500), y: Math.floor(me?.heart?.[1] ?? 2500) };
-          const res = op.confirmCampSite(target.x, target.y);
-          if (!res.ok) {
-            toast?.(`Site blocked: ${(res.reasons || [res.reason || "Invalid clearing"]).join(" ")}`, 4200);
-          } else {
-            pickClearingMode = false;
-            op.syncAssignments(R.assignments);
-            onOpeningChange?.();
-            C.keep?.();
-            goTo?.(res.site.x + 0.5, res.site.y + 0.5, Math.max(S?.cam?.z || 40, 44), 1.1);
-            wake?.(4000);
-            toast?.("Clearing confirmed. Wagons are pathing to bays to unload and build camp in real time.", 4000);
-          }
-          renderOpeningHud();
-        }
+        renderOpeningHud();
       };
-    });
-
-    host.querySelectorAll("[data-build-piece]").forEach((btn) => {
-      btn.onclick = () => {
-        const p = btn.dataset.buildPiece;
-        if (setMode && pickPiece) {
-          setMode("build");
-          pickPiece(p);
-          toast?.(`Select open ground to place your ${p}.`, 3000);
-        }
-      };
-    });
+    }
   }
 
   /* ---------- Town Hall & Development Sheet ---------- */
@@ -777,12 +662,12 @@ export function installFortLiveUI({
             type: "button",
             class: "act",
             onclick: () => {
-              openingCollapsed = false;
               $("#sheet")?.close();
-              renderOpeningHud();
+              const goal = C.R.goal?.();
+              if (goal) C.next?.(goal);
             },
           },
-          "Opening Objectives"
+          "Show next task"
         ),
         el(
           "button",
