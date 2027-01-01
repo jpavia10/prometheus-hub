@@ -70,3 +70,28 @@ test('An established save keeps its actual inventory and skips the refugees',()=
   assert.equal(r.res.wood,413);
   assert.equal(r.res.gold,3);
 });
+
+import { supplyAdvice, storeBreakdown } from '../../pillars/mythos/fort/js/ledger.js';
+test('Supply guidance follows stocked goods, construction and working buildings',()=>{
+  const blocks=[], r={has:{},works:{},res:{iron:0},cap:{iron:200},rate:{iron:0},w:{town:()=>blocks}};
+  const short=storeBreakdown(r,'iron');
+  assert.match(short.advice,/Build a mine/);
+  blocks.push({id:'m',type:'mine'});r.works.m={k:'up'};
+  const active=storeBreakdown(r,'iron');
+  assert.match(active.advice,/under construction/);
+  assert.notEqual(short.sig,active.sig);
+  delete r.works.m;r.has.mine=1;
+  assert.match(supplyAdvice(r,'iron'),/forge/);
+  r.has.forge=1;
+  assert.match(supplyAdvice(r,'iron'),/ore and fuel/);
+  assert.match(supplyAdvice(r,'tools'),/blacksmith/);
+  r.has.smithy=1;
+  assert.match(supplyAdvice(r,'tools'),/ore and fuel/);
+  assert.match(supplyAdvice(r,'clothes'),/wool or hemp/);
+  r.res.cloth=6;
+  assert.match(supplyAdvice(r,'clothes'),/tailor/);
+  r.rate.iron=4;
+  assert.equal(storeBreakdown(r,'iron').advice,'');
+  r.free=true;
+  assert.equal(supplyAdvice(r,'stone'),'');
+});

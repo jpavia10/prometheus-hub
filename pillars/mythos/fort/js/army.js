@@ -6,7 +6,7 @@ import { yardLine } from "./stockyard.js";
 import { lighter, levelAt, blocks, CELLS, BLOCKS } from "./lighter.js"; import { Companions } from "./companions.js"; import { Nemesis } from "./nemesis.js"; import { Court } from "./court.js"; import { Graves } from "./graves.js"; import { own } from "./visit.js";
 import { Fields } from "./fields.js"; import { goodsOf, CALL, WOOD, WARE, WARES } from "./goods.js"; import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js";
 import { FOLK, GEAR, BEASTS } from "./wardrobe.js"; import { Peace, ATTACK, cartAt } from "./peace.js"; import { MASTERS } from "./masters.js"; import { Annals } from "./annals.js"; import { Villagers, RECRUIT_MIN, RECRUIT_MAX } from "./villagers.js"; import { Haul } from "./haul.js"; import { Arts, ARTS, KNOWS, FULL } from "./arts.js"; import { Glow } from "./glow.js"; import { Journeys, dues, counted } from "./journeys.js"; import { Ventures, abroad } from "./ventures.js"; import { story } from "./dispatch.js"; import { titled, rankNotice } from "./veterans.js"; import { Lair, toward } from "./lair.js"; import { whichBandit } from "./bandits.js"; import { game } from "./wild.js"; import { Woods } from "./woods.js"; import { Fellers } from "./fellers.js"; import { Trades } from "./trades.js"; import { Hearths } from "./winter.js"; import { HomeStores } from "./homestores.js"; import { Fires, name as called } from "./fires.js"; import { Comforts, SMOKE, CALLS, DICE, DRINK, DRINKS } from "./comforts.js"; import { Baths } from "./baths.js"; import { Hunt } from "./hunt.js"; import { Cellars } from "./cellars.js"; import { Finery } from "./finery.js"; import { Timber } from "./timber.js"; import { Deep } from "./deep.js"; import { Traders } from "./traders.js"; import { Guests, LOOK } from "./guests.js"; import { Envoys } from "./envoys.js"; import { Hero } from "./hero.js"; import { Peek } from "./peek.js"; import { Kit, GRADE, bladeOf } from "./kit.js"; import { asCost, sum } from "./goods.js"; import { Ward, BEDS as WARD, MEND, LAME } from "./ward.js"; import { AT } from "./camp.js"; import { MAN_VERT, MAN_FRAG, FOOT_VERT, FOOT_FRAG } from "./army-gl.js"; import { COMMON, LIGHT } from "./glsl.js"; import { toGeometry, geometryOf } from "./scene.js"; import { Traffic, rig } from "./traffic.js"; import { Crowd } from "./crowd.js";
-import { Spells } from "./spells.js"; import { Realm, loftOf, RES, U, TRAINS, SAVE, costOf, MAKES, BEDS, HOLDS } from "./realm.js"; import { TYPES, isSurface } from "./pieces.js"; import { rank } from "./grades.js"; import { HN, CELL, PLOT } from "./land.js"; import { Account } from "./account.js"; import { worksLine } from "./foreman.js"; import { storeRate, storeWhy, storeBreakdown, renderStorePop, subResourceIcon, bedsRow, homesRow, crewLine } from "./ledger.js"; import { markAt, raidOutcome } from "./warn.js"; import { computeCarrierView } from "./carrier-view.js";
+import { Spells } from "./spells.js"; import { Realm, loftOf, RES, U, TRAINS, SAVE, costOf, MAKES, BEDS, HOLDS } from "./realm.js"; import { TYPES, isSurface } from "./pieces.js"; import { rank } from "./grades.js"; import { HN, CELL, PLOT } from "./land.js"; import { Account } from "./account.js"; import { worksLine } from "./foreman.js"; import { supplyAdvice, storeRate, storeWhy, storeBreakdown, renderStorePop, subResourceIcon, bedsRow, homesRow, crewLine } from "./ledger.js"; import { markAt, raidOutcome } from "./warn.js"; import { computeCarrierView } from "./carrier-view.js";
 import { recordTradeHistory } from "./trade-view.js";
 /* true to the doors up close; a touch larger from high up, so a man is still a man and not a speck */
 const RINGS = [6, 15], K = .262, SEAT = .37, big = (z) => clamp(36 / z, 1, 1.4), clamp = (v, a, b) => v < a ? a : v > b ? b : v, hyp = Math.hypot;
@@ -118,7 +118,17 @@ export class Command {
 
   /* ---- paying for what he builds ---- */
   bill(up, was) { const c = {}; for (const b of up) { const k = this.R.toward(b, was(b.id)); for (const r in k) c[r] = (c[r] || 0) + k[r]; } return c; }
-  lacks(c) { const s = this.R.short(c); if (!s) return false; this.toast(`Not enough to build it. You need ${this.R.lack(c)}.`, 6000, "Your stores", () => this.ledger(), true); this.flash(s.r); return true; }
+  lacks(c) {
+    const R=this.R, shortage=R.short(c);
+    if (!shortage) return false;
+    const r=shortage.r, capacity=R.cap?.[r];
+    const tip = capacity < c[r] ? "Increase storage capacity first."
+      : R.rate?.[r]>0 ? "" : supplyAdvice(R,r);
+    this.toast([`You need ${R.lack(c)}.`,tip].filter(Boolean).join(" "),6000,
+      "Check "+r,()=>{ this.hideStore(); this.toggleStore(r); },true);
+    this.flash(r);
+    return true;
+  }
   priceTo(b, was) { if (this.R.free) return ""; return words(this.R.toward(b, was)) || "free"; }
   price(type, level = 1) { if (this.R.free) return ""; const k = costOf(type, level); return k && Object.keys(k).length ? Object.entries(k).map(([r, n]) => `${n.toLocaleString("en-US")} ${r}`).join(", ") : "free"; }
 
