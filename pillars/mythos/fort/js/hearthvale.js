@@ -2,7 +2,7 @@
 // The same grid drives the ground, Atlas, actors, routes and home simulation.
 // Shape, place names and spacing are provisional until the phone playtest.
 import { HN, CELL, WATER } from "./land.js";
-export const ORIGINAL="hearthvale-1", HEARTHVALE="hearthvale-2";
+export const HEARTHVALE="hearthvale-2";
 export const MILL_BANK=[2419,2460];
 
 const clamp=x=>Math.max(0,Math.min(1,x));

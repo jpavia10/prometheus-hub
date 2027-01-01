@@ -84,7 +84,7 @@ async function open() {
     return openVisit({store,vault,maker,prefs,cv,el,say,TEST,season:seasonNow(),turns:turning(),
       bind:active=>{W=active.W;S=active.S;C=active.C;L=W.land;}});
   }
-  W=homeland({geography:store.geography});
+  W=homeland();
   say("Charting the passes…",.5);
   /* the film plays before the town every time he comes in, and it begins to come in now, while the land is made (overture.js, front-door.js) */
   let fresh = false; try { fresh = !!sessionStorage.getItem(VIEW+"-anew"); } catch (_) { /* no matter */ } let back = null; try { back = sessionStorage.getItem(VIEW+"-view"); } catch (_) { /* no matter */ }
@@ -95,7 +95,7 @@ async function open() {
   let caught = ""; if (cloud.on && !store.travelling) { say("Checking your other device…"); try { const c = await cloud.compare(5000); if (c.who === "theirs") { caught = c.up.fort.by || ""; await cloud.pull(c.up); } } catch (_) { /* the first round after opening says what is wrong */ } }
   // A pull may have changed the active destination since boot. Route
   // through startup again before building home or registering autosave.
-  if(store.active!==HOME||(store.geography&&store.geography!==W.index.hash)){location.reload();return false;}
+  if(store.active!==HOME){location.reload();return false;}
   mine = await Mine.open({ storage: store, vault, plot: { ...me } }); mine.merge(W.sharedJoseph); takeMine(true); /* while the land is made ready, what stands in his town and who lives there is put together beside it */ if (maker) { const near = TEST || q.has("x") ? 0 : 2; for (const l of [near, 2 - near, 1]) for (const b of W.towns.joseph) if (l < 2 || !TEST) for (const key of drawnWith(b, L)) maker.ask("piece", key, l, l === near); for (const n of Object.keys(NEIGHBORS)) maker.ask("crew", n); } say("Growing the woods…", .6); await new Promise((r) => setTimeout(r, 20));
   L.buildTextures(); D = new Detail(prefs.detail); /* in the street everything is drawn afresh in every picture, so it finds a level of its own there, and going down or up again costs no stutter */ D.street = new Detail(prefs.street || { level: Math.max(0, D.level - 2) }); const lv = LEVELS[level()]; S = new Scene(cv, L, { keep: q.has("keep"), shadow: lv.shadow, quality: lv.grass }); S.detail(lv); S.spans = W.spans(); S.wx = TEST ? "dry" : prefs.wx || "auto"; S.heard = (e) => sound.thunder(e.k); S.budget = TEST ? 0 : 9; S.hire(maker); S.warm(); size(); S.setSeason(seasonNow(), true); S.hour = hourNow(); S.weatherOn = prefs.falling; say("Laying out grass and stone…", .74); if (q.get("look") !== "old") await S.scans(new URL("../", import.meta.url).href, level() < 2 ? 256 : 512);
   say("Calling the people in…", .92); let kept = null; try { kept = JSON.parse(sessionStorage.getItem(VIEW+"-view")); sessionStorage.removeItem(VIEW+"-view"); } catch (_) { /* no matter */ } const at = Array.isArray(kept) && kept.every(Number.isFinite) ? kept : q.has("x") && q.has("y") ? [+q.get("x"), +q.get("y"), +(q.get("z") || 30)] : null; if (at) Object.assign(S.cam, { x: at[0], y: at[1], z: clamp(at[2], Z.min, Z.max) }); else if (q.get("town")) { const p = L.plots.find((p) => p.owner === q.get("town")) || me; Object.assign(S.cam, { x: p.heart[0], y: p.heart[1], z: 26 }); } else Object.assign(S.cam, { x: 2500, y: 2500, z: fitZoom() * 1.25 });

@@ -1,16 +1,19 @@
 /* Campaign owns time and location, not a scene. Territory views point to
    authoritative records. No duplicate gold, workers or buildings in a save. */
+import { HEARTHVALE } from "./hearthvale.js";
 import { Council, DAY } from "./kingdom-council.js";
 import { makeTrade } from "./kingdom-trade.js";
 import { newState, HOME } from "./campaign-store.js";
 
 export const homeSide=(j,t)=>((t-j.at)<j.duration/2)===(j.direction==="out");
 const cameraOf=({x,y,z,yaw,pitch})=>({x,y,z,yaw,pitch});
+
 export class Campaign {
   constructor(R,storage){
     this.R=R;
     R.onDamage=(reason,{x,y,b})=>this.remember(b?[b]:R.w.get(x,y).filter(b=>b.type==="gate"),reason);
-    this.state=R.campaign??=newState(storage.slot==="sandbox",storage.geography);
+    this.state=R.campaign??=newState(storage.slot==="sandbox");
+    this.state.home.geography=HEARTHVALE;
     this.council=new Council(R.otherLands,R.t);
     this.trade=makeTrade(this.council,R);
     this.foreign=new Map(this.council.realms.map(r=>[r.land.id,r]));
