@@ -2255,3 +2255,12 @@ Status: **outstanding / assigned — source asset ready for integration; impleme
 - **MD5:** `15c4bc23e9da1b67e3d4fd170bf3c9c7` — verify this checksum after downloading, before encoding or integrating.
 - **Use:** this is the full-quality source for the Fort intro cinematic directed in the cinematic-intro section above. Whoever integrates it should derive the compressed, phone-friendly streaming encode from this source (poster frame, on-demand load, visible skip, menu replay, graceful offline fallback, seamless handoff into playable arrival, established saves never forced) rather than shipping or service-worker-precaching the full-quality file as-is.
 - **Acceptance:** unchanged — Joseph fresh-start play on his Galaxy (plays, skips, replays, seamless handoff, established save untouched, no load/performance regression). Uploading, encoding, implementing, or merging alone is not owner acceptance.
+
+## Joseph direct — building takes longer, in every building (2026-12-31 18:21 PST, to Claude)
+
+Attribution: **J-DIRECT** (typed in Claude's chat). Claude had asked: "Do you want building to take longer, so that somebody carries and sets every piece? I'd say yes, starting with the cottage at about a minute so you can judge it."
+
+> Yes for all buildings though.
+
+- **Approved by this:** longer building times for all buildings. A cottage about a minute, the largest a quarter of an hour. Nothing else in the economy.
+- Status: **built, in a pull request (`claude/fort-hands`, on top of #415 and #427); not merged, not live, not accepted by Joseph.** To watch in play: early goals, raids and hunger go by the clock, and the clock did not slow down with the builders.

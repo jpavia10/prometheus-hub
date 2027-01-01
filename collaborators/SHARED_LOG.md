@@ -1,3 +1,7 @@
+## 2026-12-31 · Claude · The Fort, building takes longer and every piece has hands on it
+
+Joseph, asked whether building should take longer so that somebody carries and sets every piece: "Yes for all buildings though." A cottage takes about a minute, the largest a quarter of an hour. The work is cut into turns, one man to a stretch, and its parts move only while he is at it (`gangs.js`). [Times and measurements](../docs/agents/handoffs/claude-builders.md). On top of #415 and #427. No cost, income or stamp changed. Not accepted by Joseph yet.
+
 ## 2026-12-31 · Claude · The Fort, building sites with a staging ground
 
 Joseph: "Do the staging site is ok that seems like a good use of resources next". Every material has its own staked place beside the building, builders fetch each piece from there, and wait by the empty place when a load is missing. Timber looks like timber, the ground under it is trodden. [What is where, and what is still weak](../docs/agents/handoffs/claude-builders.md). On top of #415. No rule, cost, time or stamp changed. Not accepted by Joseph yet.
