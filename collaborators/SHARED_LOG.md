@@ -1,3 +1,7 @@
+## 2026-12-31 · Sebastian · Claude PR #427 construction staging (fort201)
+
+Joseph approved sequence. Staging ground per site, builders fetch/carry/set, trestle/mortar/rope, visible waiting. Integrated onto fort200 main; screenshots remain on claude/fort-staging. Pacing (houses rise faster than carry) Joseph call. Phone acceptance owed.
+
 ## 2026-12-31 · Sebastian · Claude PR #415 stairs (fort200)
 
 Joseph approved sequence. Wall-hugging flights, corner landings, 39° pitch, dollhouse cutaway, walk climbs visible stairs. Integrated onto fort199 main; screenshots remain on claude/fort-stairs branch. Joseph phone acceptance owed.
@@ -5,6 +9,9 @@ Joseph approved sequence. Wall-hugging flights, corner landings, 39° pitch, dol
 ## 2026-12-31 · Sebastian · Duet PR #419 rendering slide-again (fort199)
 
 Joseph approved sequence after PR429. still.js shader-ending match hardened so cached ground picture slides again (fort194 kingdoms edge color had disabled it; ~2.3s to ~0.4s per picture no-GPU, Duet claim). Preserved alongside PR429 haze change. Joseph phone timing owed.
+## 2026-12-31 · Claude · The Fort, building sites with a staging ground
+
+Joseph: "Do the staging site is ok that seems like a good use of resources next". Every material has its own staked place beside the building, builders fetch each piece from there, and wait by the empty place when a load is missing. Timber looks like timber, the ground under it is trodden. [What is where, and what is still weak](../docs/agents/handoffs/claude-builders.md). On top of #415. No rule, cost, time or stamp changed. Not accepted by Joseph yet.
 
 ## 2026-12-31 · Claude · The Fort, stairs that make sense
 
