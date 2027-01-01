@@ -1,3 +1,7 @@
+## 2026-12-31 · Sebastian · Neon PR24 Batch004 portraits (fort204)
+
+Joseph approved merge queue. 200 portraits npc_0121-0160 magical peoples, avg 35.1KB max 43.5KB, cumulative 800/2500. Shipped b64 like prior batches. 428/trailer/sun-moon held for Duet.
+
 ## 2026-12-31 · Sebastian · Neon PR23 magical catalog (fort203)
 
 Joseph approved 6-species roster 56/44. Integrated PR #450 onto fort202 main, restamped fort203 (428 Beacon held for Duet refit). Locked 600 untouched. Batch004 cleared for Neon.
