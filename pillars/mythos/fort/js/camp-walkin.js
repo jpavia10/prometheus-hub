@@ -57,7 +57,7 @@ const course = (w, s, r = .16) => { const a = onWay(w, s - r), b = onWay(w, s + 
 export function trek(track, camp, { speed = .85 } = {}) {
   const W = [...PARK.map((p) => [p.x, p.y, p.yaw]), [...LEADER, .9]].map(([x, y, a]) => lay(track, [camp[0] + x, camp[1] + y, a]));
   /* all set off at once and in their order, the last with its tail just on the track; the first keeps the pace, and the others close up on the way */
-  const off = Math.min(2 * GAP + .5, Math.max(1, W[0].trunk - 8)), s0 = [0, 1, 2].map((i) => off - i * GAP); s0.push(off + MARCH[8].v);
+  const off = Math.min(2 * GAP + .5, W[0].trunk * .55), s0 = [0, 1, 2].map((i) => off - i * Math.min(GAP, off / 2.1)); s0.push(off + MARCH[8].v);
   const R = W.map((w, i) => w.L - s0[i]), flat = (i, v) => R[i] / v + SPEEDUP / 2 + STOP / 2, T0 = flat(0, speed), LAG = 1.5, T = [T0, T0 + .5, T0 + 1.3, flat(3, speed)], lag = [0, 0, LAG, 0], V = R.map((r, i) => r / (T[i] - lag[i] - SPEEDUP / 2 - STOP / 2));
   /* the soft spot, a good way before the camp: the last and heaviest wagon all but sticks in it */
   const mire = { t0: T[2] * .50, t1: T[2] * .50 + 3.1 };

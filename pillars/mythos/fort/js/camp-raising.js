@@ -12,7 +12,7 @@ export const RING = .158, BANNER = [.52, -.70], TORCHES = [[-.56, -.50], [.80, -
 /* side: where its canvas is laid out before it is drawn over the ridge */
 /* Everything is measured by a grown person (ruler.js). A tent is for three sleepers, its ridge not quite one and a half times as high as they are; the middle one is the founder's, a little larger and better made than the others, with the
    banner by its door (Joseph, 31 Dec 2026, 21:28). w, l, h: how wide, how long and how high */
-export const TENTS = [{ x: -1.14, y: -.66, yaw: .72, side: 1, w: .58, l: .68, h: 1.40 * PERSON }, { x: -.02, y: -1.28, yaw: .03, side: 1, w: .74, l: .84, h: 1.68 * PERSON, own: 1 }, { x: 1.13, y: -.72, yaw: -.66, side: -1, w: .58, l: .68, h: 1.40 * PERSON }];
+export const TENTS = [{ x: -1.14, y: -.66, yaw: .72, side: 1, w: .58, l: .68, h: 1.40 * PERSON }, { x: -.02, y: -1.28, yaw: .03, side: 1, w: .74, l: .84, h: 1.68 * PERSON, own: 1 }, { x: 1.13, y: -.72, yaw: -.66, side: 1, w: .58, l: .68, h: 1.40 * PERSON }];
 /* where the wagons stop: turned away from the camp, so that their tails are to the stacks. len: half of it */
 export const PARK = [{ x: 1.04, y: 2.36, yaw: .74, len: .49 }, { x: -.14, y: 2.24, yaw: .80, len: .35 }, { x: -1.18, y: 2.20, yaw: .84, len: .35 }];
 /* The stockpile, a row of staked places on trodden earth. x: the middle of each; c, r: how many lie side by side and how many behind one another; u, v, h: how much room one takes, and how high. one: how many units a thing that is seen stands for */

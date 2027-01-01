@@ -86,7 +86,7 @@ export function drawFire(B, g, S) {
   if (any > 5 || S("wood0")) B.disc(0, y + .006, 0, .115, 9, { m: M.SOIL, c: S("smoke") ? "#4a4038" : "#8a7350", ao: 1 });
   for (let j = 0; j < 3; j++) if (S("wood" + j)) for (let i = 0; i < 3; i++) { const a = (j * 3 + i) * 2.4, r = .085 - .010 * j, t = .030 - .006 * j; B.log([Math.sin(a) * r, y + .006, Math.cos(a) * r], [-Math.sin(a) * t, y + .078 + .018 * j, -Math.cos(a) * t], .0105 + .003 * h1(j * 3 + i), { c: ["#6d5238", "#7d5f41", "#5e4732"][i], end: "#b98d58" }); }
   const lit = S("lit"); if (S("smoke") > .6) B.blob(0, y + .034, 0, .040 + .016 * lit, { m: M.GLOW, c: lit ? "#ff7a2a" : "#a8481c", sq: .6 });
-  if (S("smoke") >= 1) B.smoke(0, y + .22, 0, lit ? .9 : .6); if (lit > .25) { B.flame(0, y + .062, 0, .36); B.light(0, y + .15, 0, 4.4, 1.1); }
+  if (S("smoke") >= 1) B.smoke(0, y + .22, 0, lit ? .9 : .6); if (lit > .25) { B.flame(0, y + .066, 0, .50); B.light(0, y + .15, 0, 4.4, 1.1); }
 }
 /* ---------- the banner and the torches ---------- */
 export const BANNER_H = .62; /* not two and a half times as high as he who carries it */
