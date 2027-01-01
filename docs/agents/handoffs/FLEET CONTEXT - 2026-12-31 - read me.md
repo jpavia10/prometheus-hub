@@ -682,3 +682,8 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 
 - **SEB negatives, outstanding:** reload white map ~20s with blank minimap; population 9 → 19 with no visible arrival (no-pop-in violation); no wall/gate guidance after barracks; barracks cost/pacing heavy and soldiers invisible once trained; market 'waits for stone' with 1,513 stone in store.
 - **SEB positives:** fire bucket line is the best moment yet (visible people doing the task — the specified simulation working); barracks handsome; save intact across reload; town life improving. Full detail in feedback ledger, Batch 6 section. Implementation is not owner acceptance.
+
+## Playtest Batch 7 logged (2026-12-31)
+
+- **SEB negatives, outstanding:** guided wall square/loop can run through buildings and the objective counts wall lengths, not actual enclosure; raid combat still invisible even with soldiers, and a defender died off-screen (learned from report, not seen); population growth (9 → 19) is explained only by digging into census families/births, with census inconsistencies remaining — growth must surface in play and numbers must reconcile.
+- **SEB positives:** market stalls read as a real market; soldiers visible in daylight; raid banner clear/timely; census is rich (families/births/roles). Full detail in feedback ledger, Batch 7 section. Implementation is not owner acceptance.
