@@ -802,3 +802,7 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 ## Joseph direct — progression not implemented; all buildings available (2026-12-31 evening)
 
 - **J-DIRECT, outstanding/assigned, separate from Sebastian findings:** Joseph reports progression has not been implemented yet and he sees all buildings available now in normal play. Locked buildings must stay concealed/non-revealing placeholders until progression unlocks them (town size, prerequisite buildings/levels especially Town Hall, supply chains); full catalog only in developer sandbox. Implementation is not owner acceptance; Joseph Galaxy normal-play acceptance gates. Full detail in feedback ledger.
+
+## Joseph direct — "nine people moved in" UI flashing all over screen (2026-12-31 evening)
+
+- **J-DIRECT, outstanding/assigned, severe UI, separate from Sebastian findings:** Joseph reports the UI said nine people moved in and kept flashing all over the screen. Arrival/population notices must fire once in one stable place and dismiss cleanly, never repeatedly flash/jump around/obscure play. Reproduce fresh-start nine-settler arrival with recording/screenshots; Joseph Galaxy acceptance gates. Full detail in feedback ledger.

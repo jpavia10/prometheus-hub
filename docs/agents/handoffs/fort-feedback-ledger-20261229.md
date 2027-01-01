@@ -2512,3 +2512,10 @@ Attribution: **J-DIRECT addendum** (Joseph playing the game himself; separate fr
 
 - Joseph reports progression has not been implemented yet in the build he is playing: he can see all buildings available now, instead of buildings unlocking over time through town size, prerequisite buildings/levels (especially Town Hall), and supply chains, with locked content concealed or shown only as a non-revealing placeholder in normal play (developer sandbox excepted).
 - **Acceptance:** Joseph fresh-start/normal play on his Galaxy shows only the opening-appropriate buildings, later buildings unlock through progression with the first-build reveal, and the full catalog remains available only in the separate developer sandbox. Implementation alone is not owner acceptance.
+
+## Joseph direct — "nine people moved in" UI flashing all over screen (2026-12-31 evening)
+
+Attribution: **J-DIRECT** (Joseph playing the game himself; separate from Sebastian's playtest findings). Status: **outstanding / assigned, severe UI — implementation, merging, or filing is not owner acceptance.**
+
+- Joseph reports the UI said nine people moved in and kept flashing all over the screen. A population-arrival notice must appear once, in one stable place, with who arrived and why, then dismiss cleanly; it must not repeatedly flash, jump around the screen, or obscure play. Reproduce on a fresh start where the nine settlers arrive/move in, capture recording/screenshots of the flashing notice, and fix the notice queue/rendering so the same event cannot re-fire or repaint across the HUD.
+- **Acceptance:** Joseph fresh-start play on his Galaxy sees one stable nine-people-moved-in notice (or a clearer arrival summary), no repeated flashing anywhere on screen, and no blocked controls. Implementation alone is not owner acceptance.
