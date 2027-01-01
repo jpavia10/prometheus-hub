@@ -58,7 +58,7 @@ test("Section 12: building-panel portrait lookup & HTML slot renderer work for k
   assert.equal(resolved.found, true);
   assert.equal(resolved.name, "Alden of Ashbrook");
   assert.equal(resolved.stageId, "adult");
-  assert.match(resolved.assetPath, /batch-001\/npc_0001_adult\.png$/);
+  assert.match(resolved.assetPath, /batch-001\/npc_0001_adult\.webp$/);
 
   const html = renderNpcPortraitSlotHTML(resolved);
   assert.match(html, /data-npc-id="npc_0001"/);
