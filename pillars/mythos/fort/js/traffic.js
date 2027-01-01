@@ -7,8 +7,9 @@ const pennon = (B, c, d) => { B.bar([0, 0, 0], [0, .60, 0], .011, { m: M.PLANK, 
 import { storeModels } from "./stores.js";
 import { yardModels, sawn } from "./stockyard.js";
 import { YARD_KITS } from "./yardkit.js";
+import { CAMP_KITS } from "./camp-parts.js";
 export const RIGS = {
-  ...yardModels, ...storeModels, ...YARD_KITS,
+  ...yardModels, ...storeModels, ...YARD_KITS, ...CAMP_KITS,
   /* a carrier's wagon, about four metres, its canvas over four hoops; the horses are the army's own, walking in front */
   wagon(B) {
     const P = { m: M.PLANK, c: "#8a6442", ao: 1 }; B.box(0, .085, 0, .19, .022, .44, { ...P, bottom: 1 }); for (const s of [1, -1]) { B.box(s * .095, .105, 0, .014, .07, .44, { ...P, c: "#7a5636" }); for (const z of [.14, -.14]) { B.at(s * .112, .078, z, PI / 2, () => { B.ring(0, 0, 0, .066, .009, 14, { m: M.PLANK, c: "#5b412b", up: 1 }); for (let k = 0; k < 4; k++) { const a = k * PI / 4; B.bar([Math.cos(a) * .062, Math.sin(a) * .062, 0], [-Math.cos(a) * .062, -Math.sin(a) * .062, 0], .009, { m: M.PLANK, c: "#5b412b" }); } B.box(0, -.012, 0, .024, .024, .03, { m: M.METAL, c: "#403b37", ao: 1 }); }); } }

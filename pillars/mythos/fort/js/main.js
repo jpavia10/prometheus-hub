@@ -30,6 +30,7 @@ import { computeHealthView, renderHealthSheet } from "./health-view.js";
 import { computeMoraleView, renderMoraleSheet } from "./morale-view.js";
 import { computeRoadsView, renderRoadsSheet } from "./roads-view.js";
 import { trackOpening, markClearing } from "./opening-shot.js";
+import { KITS, FIGURES } from "./opening-arrival-gl.js";
 import { installFortLiveUI } from "./fort-live-ui.js";
 const $ = (s) => document.querySelector(s), el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [n, v] of Object.entries(a)) n === "class" ? e.className = v : n.startsWith("on") ? e[n] = v : v === true ? e.setAttribute(n, "") : v !== false && v != null && e.setAttribute(n, v); e.append(...k.filter((x) => x != null)); return e; };
 const icon = (d) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d); s.append(p); return s; };
@@ -79,14 +80,15 @@ async function open() {
     body.dataset.arrival = op.phase;
     const marker = el("canvas", {id:"arrival-site","aria-hidden":"true", hidden:true});
     body.append(marker);
-    for (const n of ["woman","man","farmer","bearded","horse","carrylog","carrysack","hammer"]) C.T.crew(n);
-    for (const n of ["bolster","wagon","tipper","s_logs","s_planks","s_beams","s_stone","s_iron","p_food","p_coffer"]) C.T.kit(n);
+    for (const n of FIGURES) C.T.crew(n);
+    for (const n of KITS) C.T.kit(n);
+    op.survey();
     const steady = matchMedia("(prefers-reduced-motion: reduce)").matches;
     S.directArrival = () => {
       if (!body.dataset.arrival && op.phase !== "camp_complete") return;
       if (op.phase === "camp_complete") {
         S.directArrival = null; marker.remove();
-        S.raisingCamp = null; S.campOut = null; S.dirty = true;
+        S.campAt = op.campCenter(); S.dirty = true;
         liveUI?.renderOpeningHud();
         miniDirty = true;
         miniView();
@@ -95,16 +97,12 @@ async function open() {
       if (!(TEST && (q.has("x") || q.has("town")))) {
         fly = null; withHim = false;
         if(op.phase !== "site_selection") vel = [0,0];
-        trackOpening(S,op,steady);
+        trackOpening(S,op,steady,C.R.acc||0);
       }
       const choice=op.phase === "site_selection" ? op.previewSite : null;
       markClearing(marker,S,choice);
       if (S.hour < 7 || S.hour > 18) { S.hour = 16.5; if (prefs.clock === "slow") prefs.hour = S.hour; }
-      const stage = Math.floor(90*op.campBuildProgressSec/op.campBuildRequiredSec);
-      if(stage && stage !== S.raisingCamp) {
-        S.raisingCamp=stage; S.campAt=op.campCenter();
-        S.campOut=null; S.dirty=true;
-      }
+      S.campAt = op.campCenter(); wake(600);
       liveUI?.renderOpeningHud();
     };
     C.T.draw(C.R, 0);

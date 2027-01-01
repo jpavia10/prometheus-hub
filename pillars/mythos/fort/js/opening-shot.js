@@ -1,52 +1,45 @@
-/* A camera track in the playable scene. Positions come from the convoy and
-   the chosen clearing. No duplicate movie world, no advancing the town here. */
+/* The camera of the opening, in the playable scene. He looks over an empty valley and chooses; then it stands where they will come from and lets them come, turning and nearing a little all the while, until they are there; and then it
+   drifts over the camp while they set it up. Positions come from the walk and the chosen clearing (camp-walkin.js, camp-raising.js). No duplicate movie world, no advancing the town here.
+   Joseph, 31 Dec 2026: the caravans "literally raced in". Half of that was the camera: it never goes as fast as a man walks now. */
+import { onWay } from "./camp-walkin.js";
+import { PARK, TENTS, TENT } from "./camp-raising.js";
 const ease = t => (t=Math.min(1,Math.max(0,t)), t*t*(3-2*t));
 const mix = (a,b,u) => a+(b-a)*u;
+const SWING = 3.2; /* seconds from where he chose to where they come from */
 
-export function trackOpening(S, op, still = false) {
-  if (!op || op.established || op.phase === "camp_complete") return;
-  const c = S.cam, [x,y] = op.wagons[0].pos;
-  const narrow = S.w < S.h;
-  const near = Math.min(365,S.w/2.08,S.h/2.9);
-  const wide = Math.min(112,S.w/7.45,S.h/5.55);
-  const select = Math.min(78,S.w/11.8,S.h/9.1);
-  const site = op.selectedSite || op.previewSite;
+/* how near it may be: the whole camp across the screen, and above the words at the foot of it */
+function framing(S) {
+  const tall = S.w < S.h, sin = S.sp || .62, room = S.h*(tall ? .66 : .72);
+  return { tall, sin, room, camp: Math.min(S.w/(tall ? 4.25 : 5.4), room/(5.6*sin), 190) };
+}
+/* stands so that (x, y) is in the middle of what the words leave free */
+function over(S, x, y, z, yaw, f) { const d = (S.h-f.room)/2*.86/(z*f.sin); return { x: x+Math.sin(yaw)*d, y: y+Math.cos(yaw)*d, z, yaw }; }
+
+/* ahead: how far the picture is before the game's own tenth of a second */
+export function trackOpening(S, op, still = false, ahead = 0) {
+  if (!op || op.established || op.phase === "camp_complete" || op.phase === "convoy_arriving") return;
+  const c = S.cam, f = framing(S), site = op.selectedSite || op.previewSite;
   const cx = site ? site.x+.5 : op.entryPoint[0]+12.5;
   const cy = site ? site.y+.5 : op.entryPoint[1]+.5;
   let target;
-  if(op.phase === "convoy_arriving") {
-    const u = Math.min(1,op.elapsedSec/(op.journey?.approach || 2));
-    const rise = ease((u-.52)/.48), span = ease((u-.18)/.52);
-    target = still ? {x:op.entryPoint[0]+2,y,z:select,yaw:0} : {
-      x:mix(x-.03-.95*span,cx-1.5,rise), y:mix(y+.08,cy+.7,rise),
-      yaw:mix(mix(narrow?-1.42:-.66,-.88,span),.14,rise),
-      z:mix(mix(near,near*.7,span),select,rise)
-    };
-  } else if(op.phase === "site_selection") {
+  if (op.phase === "site_selection") {
     // After this shot the player owns the camera until confirmation.
-    if(S.lastArrival === op.phase) return;
-    target = {x:cx-1.5,y:cy+.7,z:select,yaw:.14};
-  } else if(op.phase === "wagons_pathing") {
-    const dist=Math.hypot(x-cx-2,y-cy-2);
-    const nearCamp=ease(1-dist/4);
-    const elapsed = op.elapsedSec - (op.pathStart ?? op.elapsedSec-2);
-    const enter = ease(elapsed/1.25);
-    target={x:mix(x-.55,cx+.63,nearCamp),y:mix(y,cy+1.25,nearCamp),
-      z:mix(near*.57,wide,nearCamp),yaw:mix(-.84,-.16,nearCamp)};
-    if(still)target={x:cx+.5,y:cy+1,z:wide,yaw:0};
-    else {
-      if (S.lastArrival==="site_selection") S.chooseAt={...c};
-      if (enter<1 && S.chooseAt) for(const key of ["x","y","z","yaw"]) {
-        target[key]=mix(S.chooseAt[key],target[key],enter);
-      }
-    }
+    if (S.lastArrival === op.phase) return;
+    target = over(S, cx-.8, cy+.4, Math.min(f.camp*.72, 84), .50, f);
   } else {
-    const p = op.campBuildProgressSec / op.campBuildRequiredSec;
-    const unload = op.journey ? op.journey.unloadTime/op.journey.unload : 1;
-    const move = still ? 0 : ease(unload/.34)*(1-ease((unload-.67)/.33));
-    const build = still ? 0 : ease(p/.17)*(1-ease((p-.72)/.28));
-    target={x:cx+.63+move*1.09-build*.58,y:cy+1.25-move*.32-build*1.35,
-      z:wide*(1+.5*move+.42*build),yaw:still?0:-.16+.34*ease(p)};
+    const K = op.walk; if (!K) return;
+    const t = op.elapsedSec-op.pathStart+ahead, walking = op.phase === "wagons_pathing";
+    /* they come from the top of the screen towards us, and grow as they come */
+    const u = ease(t/K.total), W = K.W[0], from = onWay(W, Math.max(W.L-10.2, K.s0[0]+2.5)), yaw0 = Math.atan2(cx-from[0], cy-from[1]);
+    const side = f.tall ? -.36 : -.95, yawA = yaw0+side, turn = (v) => mix(yawA, .42, v), near = f.camp, far = Math.min(near*.80, f.room/(8.2*f.sin));
+    if (walking) {
+      const k = still ? .5 : u; target = over(S, mix(from[0], cx, .22+.78*k), mix(from[1], cy+.35, .22+.78*k), still ? Math.min(far, f.room/(11*f.sin)) : mix(far, near, k), turn(k), f);
+      if (!still) { if (S.lastArrival === "site_selection" || !S.chooseAt) S.chooseAt = {...c}; const enter = ease(t/SWING); if (enter < 1) for (const key of ["x","y","z","yaw"]) target[key] = mix(S.chooseAt[key], target[key], enter); }
+    } else {
+      /* first the wagons and the stacks, then over to the tents, and back for the whole of it when the fire is lit */
+      const P = op.plan, v = Math.min(1, (t-K.total)/P.T), close = still ? 0 : ease(v/.10)*(1-ease((v-.80)/.17)), tents = still ? 0 : ease((v-.20)/.22)*(1-ease((v-.80)/.17));
+      target = over(S, cx+close*mix(.28, -.10, tents), cy+.35+close*mix(.85, -.75, tents), near*(1+.20*close), still ? .42 : .42-.16*Math.sin(v*Math.PI), f);
+    }
   }
   Object.assign(c,target); S.lastArrival=op.phase; S.view();
 }
@@ -98,8 +91,9 @@ export function markClearing(canvas,S,site) {
   g.scale(scale,scale);g.lineJoin="round";
   const project=(u,v)=>S.project(u,S.land.heightAt(u,v)+.02,v);
   const edge=valid?"#ffe2a3":"#ff9d82";
-  function plot(tx,ty,w,h,fill,rope) {
-    const corners=[[tx,ty],[tx+w,ty],[tx+w,ty+h],[tx,ty+h]].map(([u,v])=>project(u,v));
+  const plot=(tx,ty,w,h,fill,rope)=>quad([[tx,ty],[tx+w,ty],[tx+w,ty+h],[tx,ty+h]],fill,rope);
+  function quad(points,fill,rope) {
+    const corners=points.map(([u,v])=>project(u,v));
     g.beginPath();
     corners.forEach(([u,v],i)=>i?g.lineTo(u,v):g.moveTo(u,v));g.closePath();
     g.fillStyle=fill;g.fill();
@@ -110,10 +104,13 @@ export function markClearing(canvas,S,site) {
       g.fillStyle=edge;g.beginPath();g.arc(u,v,3,0,Math.PI*2);g.fill();
     }
   }
-  plot(x-2,y-2,6,5,valid?"#ffd78c17":"#d4543c4a",true);
+  plot(x-1.95,y-2,4.9,5.7,valid?"#ffd78c17":"#d4543c4a",true);
   const st=site.stagingArea;
   plot(st.x0,st.y0,st.w,st.h,"#d9b16c4a",false);
-  for (const bay of site.wagonBays) plot(bay.x+.07,bay.y+.22,.86,.56,"#4f2c1c73",false);
+  /* where each wagon will stand, and the three tents */
+  const stand=(a,b,yaw,w,l,fill)=>quad([[-w,-l],[w,-l],[w,l],[-w,l]].map(([u,v])=>[a+u*Math.cos(yaw)+v*Math.sin(yaw),b-u*Math.sin(yaw)+v*Math.cos(yaw)]),fill,false);
+  for (const [i,bay] of site.wagonBays.entries()) stand(bay.x,bay.y,bay.yaw||0,.19,PARK[i%3].len,"#4f2c1c73");
+  for (const q of TENTS) stand(x+.5+q.x,y+.5+q.y,q.yaw,TENT.w/2,TENT.l/2,"#e9dcb82e");
   const [u,v]=project(x+.5,y+.5);
   g.translate(u,v);g.fillStyle="#271c10";g.strokeStyle=edge;g.lineWidth=1.8;
   g.beginPath();g.arc(0,0,17,0,Math.PI*2);g.fill();g.stroke();

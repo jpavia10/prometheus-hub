@@ -1,0 +1,65 @@
+/* The settlers' camp on the screen. Each part of it (camp-parts.js) is a model of its own, drawn again only while somebody is at it, and left alone when it is done: two or three small ones at a time. Its shadow is the sun's own.
+   The same object shows the finished camp for as long as they live in it. */
+import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js";
+import { Mesh } from "./build.js";
+import { stage } from "./camp-raising.js";
+import { drawTent, drawTrodden, drawKerbs, drawShed, drawFire, drawBanner, drawTorches, drawHood, drawRuts } from "./camp-parts.js";
+import { PARK, TENTS, ROW } from "./camp-raising.js";
+import { onWay } from "./camp-walkin.js";
+import { hash2 } from "./land.js";
+const BALL = new THREE.Sphere(new THREE.Vector3(), 1), DONE = () => 1;
+/* what the camp consists of: what each is called in the plan, and how it is drawn. stock: it belongs to the stockpile */
+const PARTS = [["tent0", (B, g, S) => drawTent(B, g, S, 0)], ["tent1", (B, g, S) => drawTent(B, g, S, 1)], ["tent2", (B, g, S) => drawTent(B, g, S, 2)], ["fire", drawFire], ["banner", drawBanner], ["torches", drawTorches], ["kerbs", drawKerbs, 1], ["shed", drawShed, 1]];
+/* above this many of the page's pixels to a tile every rope is drawn */ const FINE = 34;
+export class CampView {
+  constructor(S, toGeometry) { Object.assign(this, { S, toGeometry }); this.L = new Map(); this.glow = null; this.at = null; this.shaded = 0; }
+  /* one model: made when it is first wanted, filled again when sig changes, and drawn where the camp is */
+  part(id, sig, draw, shadow = true) {
+    const S = this.S; let p = this.L.get(id); if (p && p.sig === sig) { this.see(p, true); return p; } const B = new Mesh(S.cam.z < FINE ? 1 : 0); draw(B);
+    if (!p) this.L.set(id, p = { id, meshes: [] }); p.sig = sig; p.B = { lights: B.lights, flames: B.flames, smokes: B.smokes }; p.n = B.idx.length; if (!p.n) { this.see(p, false); return p; }
+    const g = p.geo, same = g && g.attributes.position.count === B.p.length / 3 && g.index.count === B.idx.length; if (same) for (const [n, a] of [["position", B.p], ["nrm", B.n], ["uv", B.u], ["col", B.c]]) { g.attributes[n].array.set(a); g.attributes[n].needsUpdate = true; }
+    else { const o = this.toGeometry(B); o.boundingSphere = BALL; o.setAttribute("iA", new THREE.InstancedBufferAttribute(new Float32Array(this.place), 4)); o.setAttribute("iB", new THREE.InstancedBufferAttribute(new Float32Array([0, .37, 0, 1]), 4)); o.instanceCount = 1; if (g) g.dispose(); p.geo = o; for (const m of p.meshes) m.geometry = o; }
+    if (!p.meshes.length) for (const [scene, mat, order] of [[S.main, S.M.obj, 1], ...(shadow ? [[S.shade, S.M.objD, 0]] : [])]) { const m = new THREE.Mesh(p.geo, mat); m.frustumCulled = false; m.matrixAutoUpdate = false; m.renderOrder = order; scene.add(m); p.meshes.push(m); }
+    this.fresh = true; this.see(p, true); return p;
+  }
+  see(p, on) { p.used = on; for (const m of p.meshes) m.visible = on && p.n > 0; }
+  /* where it all is, and how the ground lies there */
+  settle(at, H) {
+    const k = at.join(); if (this.key === k) return; this.key = k; this.clear(); const y = H(at[0], at[1]); this.at = at; this.H = H; this.place = [at[0], y, at[1], 0]; this.g = (u, v) => H(at[0] + u, at[1] + v) - y; this.S.tuftMap?.clear(); this.S.dirty = true;
+  }
+  /* The parts at a moment of the plan; plan null: everything is done. stock: is there anything on the stacks, or going to be */
+  frame(at, H, plan, t, { stock = true, worn = 1, hood = false } = {}) {
+    this.settle(at, H); this.fresh = false; const lod = this.S.cam.z < FINE ? 1 : 0, g = this.g, seen = new Set(); let busy = false;
+    for (const [id, draw, yard] of PARTS) {
+      if (yard && !stock) continue; seen.add(id); if (!plan) { this.part(id, "done" + lod, (B) => draw(B, g, DONE)); continue; }
+      const keys = plan.parts[id]; let sig = lod + "", begun = false; for (const k in keys) { const v = stage(plan, id, k, t); if (v > 0) begun = true; if (v > 0 && v < 1) busy = true; sig += "," + Math.round(v * 150); } if (!begun) { seen.delete(id); continue; } this.part(id, sig, (B) => draw(B, g, (k) => stage(plan, id, k, t)));
+    }
+    if (stock && worn > 0) { seen.add("trodden"); this.part("trodden", lod + "/" + Math.round(worn * 60), (B) => drawTrodden(B, g, worn), false); }
+    if (hood) { seen.add("hood"); const k = stage(plan, "hood", "back", t), q = PARK[1]; this.part("hood", lod + "/" + Math.round(k * 120), (B) => B.at(q.x, g(q.x, q.y), q.y, q.yaw, () => drawHood(B, k))); }
+    for (const p of this.L.values()) if (!seen.has(p.id) && !p.ruts && p.used) { this.see(p, false); this.fresh = true; }
+    /* its shadow goes up with it, a little behind */ const S = this.S; if (this.fresh && (!busy || S.time - this.shaded > .4 || S.time < this.shaded)) { this.shaded = S.time; S.shadowDirty = true; }
+    this.burn();
+  }
+  /* what the wheels have left in the grass, as far as each wagon has come. s: how far along its way each is */
+  ruts(at, H, walk, s) {
+    this.settle(at, H); walk.W.slice(0, 3).forEach((w, i) => {
+      const id = "ruts" + i; let p = this.L.get(id); if (!p || p.walk !== walk) { const from = 15, P = []; for (let d = from; d <= w.L - PARK[i].len * .6; d += .22) { const q = onWay(w, d); P.push([q[0] - at[0], q[1] - at[1]]); } let L = []; p = this.part(id, "w" + (this.turns = (this.turns || 0) + 1), (B) => { L = drawRuts(B, this.g, P, i ? .158 : .176); }, false); p.ruts = L.map((d) => d + from); p.walk = walk; }
+      let n = 0; const rear = s[i] - PARK[i].len * .6; while (n < p.ruts.length && p.ruts[n] <= rear) n++; p.geo?.setDrawRange(0, n * 12); this.see(p, n > 0);
+    });
+  }
+  /* lamps, flames and smoke go with the scene's own. They are set out when the picture is, so it is made again when one is lit */
+  burn() {
+    const o = { lamp: [], flame: [], smoke: [] }, [x, y, z] = this.place || [0, 0, 0]; let sig = ""; for (const id of ["fire", "torches"]) { const p = this.L.get(id); if (!p || !p.used) continue; const q = p.B; sig += id + q.lights.length + "/" + q.flames.length + "/" + q.smokes.length + "/" + (q.smokes[0]?.[3] || 0);
+      q.lights.forEach((a) => o.lamp.push([x + a[0], y + a[1], z + a[2], a[3], a[4], a[5], 0, 0])); q.flames.forEach((a, i) => { const sd = hash2(i, id.length, 3); o.flame.push([x + a[0], y + a[1], z + a[2], .26 * a[3], 0, sd, 0, 0], [x + a[0], y + a[1] + .05, z + a[2], .95 * a[3], 1, sd, 0, 0]); }); q.smokes.forEach((a) => { for (let i = 0; i < 6; i++) o.smoke.push([x + a[0], y + a[1], z + a[2], 1, a[3], hash2(i, 9, 4), i / 6 + .37, 0]); }); }
+    if (sig === this.lit) return; this.lit = sig; this.glow = sig ? o : null; this.S.dirty = this.S.lampDirty = true;
+  }
+  /* called when the scene is set out (scene.js, gather). live: the founding itself is on the screen and says what is to be seen */
+  gather(S, near, H) {
+    if (!S.directArrival) { if (S.camp && near) this.frame(S.campAt, H, null, 0, { stock: !!this.stock }); else if (this.key) this.hide(); }
+    if (this.glow && near) for (const k of ["lamp", "flame", "smoke"]) for (const q of this.glow[k]) S.B[k].list.push(...q);
+  }
+  /* no grass grows through the stacks, the tents and the fire, nor where the wagons stand (scene.js, tufts) */
+  bare(x, y) { if (!this.key) return false; const u = x - this.at[0], v = y - this.at[1]; if (Math.abs(u) > 2.4 || v < -2.4 || v > 3.3) return false; if (u * u + v * v < .13 || Math.abs(v - ROW.y) < .44 && u > ROW.x0 - .1 && u < ROW.x1 + .1) return true; const on = (q, w, l) => { const a = u - q.x, b = v - q.y, c = Math.cos(q.yaw), s = Math.sin(q.yaw); return Math.abs(a * c - b * s) < w && Math.abs(a * s + b * c) < l; }; return TENTS.some((q) => on(q, .44, .52)) || PARK.some((q) => on(q, .24, q.len + .1)); }
+  hide() { for (const p of this.L.values()) this.see(p, false); this.glow = null; this.lit = ""; }
+  clear() { for (const p of this.L.values()) { for (const m of p.meshes) m.parent?.remove(m); p.geo?.dispose(); } this.L.clear(); this.glow = null; this.lit = ""; }
+}
