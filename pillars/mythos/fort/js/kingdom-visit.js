@@ -197,7 +197,14 @@ export async function openVisit(o){
       if(!TEST)frame=requestAnimationFrame(loop);
     }
   });
-  addEventListener("pagehide",persist);
+  addEventListener("pagehide",event=>{
+    persist();
+    if(!event.persisted&&!stopping){
+      stopping=true;
+      cancelAnimationFrame(frame);
+      S.renderer.dispose();S.renderer.forceContextLoss();
+    }
+  });
   refresh();document.getElementById("boot")?.remove();
   if(!TEST)frame=requestAnimationFrame(loop);
 }

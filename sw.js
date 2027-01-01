@@ -235,6 +235,7 @@ var SHELL = [
   "./pillars/mythos/fort/js/stockyard.js", "./pillars/mythos/fort/js/stores.js", "./pillars/mythos/fort/js/daynight.js", "./pillars/mythos/fort/js/eclipse.js", "./pillars/mythos/fort/js/nightwatch.js", "./pillars/mythos/fort/art/moon.webp",
   "./pillars/mythos/fort/js/winding.js",
   "./pillars/mythos/fort/js/campaign-store.js",
+  "./pillars/mythos/fort/js/campaign-border.js",
   "./pillars/mythos/fort/js/crossing.js",
   "./pillars/mythos/fort/js/kingdom-visit.js",
   "./pillars/mythos/fort/js/kingdom-territory.js",

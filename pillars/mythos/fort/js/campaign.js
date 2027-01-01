@@ -9,6 +9,7 @@ const cameraOf=({x,y,z,yaw,pitch})=>({x,y,z,yaw,pitch});
 export class Campaign {
   constructor(R,storage){
     this.R=R;
+    R.onDamage=(reason,{x,y,b})=>this.remember(b?[b]:R.w.get(x,y).filter(b=>b.type==="gate"),reason);
     this.state=R.campaign??=newState(storage.slot==="sandbox");
     this.council=new Council(R.otherLands,R.t);
     this.trade=makeTrade(this.council,R);
@@ -102,10 +103,11 @@ export class Campaign {
   // Keep the complete footprint and all extension data for reconstruction.
   // A blueprint is a recipe, never an automatic placement or free material.
   remember(blocks,reason){
-    const known=new Set(this.state.blueprints.map(r=>r.block.id));
-    for(const b of blocks)if(!known.has(b.id)){
-      this.state.blueprints.push({block:structuredClone(b),reason,at:this.R.t});
-      known.add(b.id);
+    for(const b of blocks){
+      const entry={block:structuredClone(b),reason,at:this.R.t};
+      const i=this.state.blueprints.findIndex(r=>r.block.id===b.id);
+      if(i<0)this.state.blueprints.push(entry);
+      else this.state.blueprints[i]=entry;
     }
   }
 }

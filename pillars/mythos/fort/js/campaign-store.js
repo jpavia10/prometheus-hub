@@ -60,6 +60,18 @@ function validateRealm(realm,slot) {
       !c.convoy.people?.every(p=>ids.has(p))||!(c.convoy.days>0)||!Number.isFinite(c.convoy.at)||
       !(c.convoy.units>=0)||!Object.hasOwn(c.stock,c.convoy.good)))fail("has an invalid shipment");
   }
+  const a=state.approach;
+  if(a&&(![0,1].includes(a.road)||!Number.isFinite(a.d)||!(a.due>a.at)||!Number.isFinite(a.due)||
+    !a.plan||!Number.isFinite(a.plan.delay)||!Array.isArray(a.army)||a.army.length<2||
+    a.army.length>a.plan.ceiling||a.army.some(m=>!m?.id)))fail("has an invalid approach");
+  const front=realm.front;
+  if(front){
+    const ids=new Set((realm.raiders||[]).filter(row=>row[6]).map(row=>row[0]));
+    if(!Number.isFinite(realm.raid?.at)||!Array.isArray(front.orders)||
+      new Set(front.orders.map(m=>m.id)).size!==front.orders.length||
+      front.orders.some(m=>!Number.isSafeInteger(m.id)||!ids.has(m.id)||
+        (m.hx!==undefined&&![m.hx,m.hy].every(Number.isFinite))))fail("has invalid marching orders");
+  }
   const q=state.order;
   if(q && (!known.has(q.landId)||!["purse","bought","landing"].includes(q.phase)||
     !["wood","iron","food","stone"].includes(q.good)||!Number.isSafeInteger(q.cost)||q.cost<1||

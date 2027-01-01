@@ -2,6 +2,7 @@
    foreign stock, on a trip, or in a Fort haul pile. Never two at once.
    The existing influence clock is 60 simulation seconds per day.
    Quantities, prices, stop durations and margins are provisional. */
+import { drawColumn } from "./campaign-border.js";
 import { DAY, xy } from "./kingdom-council.js";
 import { ANCHORAGE, CHANNEL, PASSES } from "./kingdom-land.js";
 import { assignWork, localXY } from "./kingdom-settlement.js";
@@ -232,6 +233,7 @@ export function* trafficAt(campaign,active){
 export function drawTravellers(campaign,traffic,T,K,big,active=null){
   const S=traffic.S,z=S.cam.z,now=campaign.R.t;
   if(z<1.7) return;
+  if(!active)drawColumn(campaign.R,T,K,big);
   for(const trip of trafficAt(campaign,active)){
     const {x,y,dx,dy,sea,travel,unload,cargo,goods}=trip;
     const h=sea ? -1.2 : traffic.deck(x,y)+.01;

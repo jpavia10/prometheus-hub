@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { campaignStore, campaignKey } from "../../pillars/mythos/fort/js/campaign-store.js";
 import { inactiveHome } from "../../pillars/mythos/fort/js/inactive-home.js";
+import { column } from "../../pillars/mythos/fort/js/campaign-border.js";
 import { territory } from "../../pillars/mythos/fort/js/kingdom-territory.js";
 import { KEY,encode } from "../../pillars/mythos/fort/js/store.js";
 import { SAVE } from "../../pillars/mythos/fort/js/realm.js";
@@ -45,4 +46,35 @@ test("malformed files, missing household members and future saves fail without w
   }
   disk.setItem(key,original);
   assert.equal(JSON.parse(campaignStore(disk).getItem(SAVE)).campaign.active,"joseph");
+});
+test("a working town continues without WebGL through warning, road approach, combat and reload",async()=>{
+  const disk=town(),a=await load(disk),R=a.C.R;
+  assert.equal(a.C.S,undefined);assert.equal(R.w.town().length,4);assert.ok(a.campaign.founded);
+  R.raid={at:70,n:0};
+  R.say("fire",{b:R.w.town()[0]});R.say("forced",{x:2497,y:2490});
+  assert.deepEqual(a.campaign.state.blueprints.map(b=>b.block.type),["house","gate"]);
+  a.advance(12);const j=a.campaign.state.approach;
+  assert.ok(j);assert.ok(j.army.length>=2);assert.equal(j.army[0].role,"scout");assert.ok(column(j,j.at)[1]<0);
+  assert.equal(a.campaign.alert,"Raiders are approaching home");
+  a.C.keep();assert.equal(a.C.bad,false);
+  const b=await load(disk);assert.equal(b.C.R.raid.at,70);assert.deepEqual(b.campaign.state.approach,j);
+  b.advance(60);const r=b.C.R;
+  assert.ok(r.siege);assert.equal(r.siege.n,j.army.length);
+  const attackers=r.men.filter(m=>m.raid);
+  assert.deepEqual(attackers.map(m=>m.marchId),j.army.map(m=>m.id));
+  attackers[0].hp-=3;const before=attackers.map(m=>[m.id,m.hp]);r.forced[100]=144;
+  b.C.keep();assert.equal(b.C.bad,false);
+  const c=await load(disk);assert.equal(c.C.R.siege.n,r.siege.n);
+  assert.equal(c.C.R.forced[100],144);assert.deepEqual(c.C.R.men.filter(m=>m.raid).map(m=>[m.id,m.hp]),before);
+  assert.equal(c.campaign.start("rivergate",{}),false);c.advance(5);
+});
+test("time away retains the offline grace period without rerolling the warband",async()=>{
+  const disk=town(),a=await load(disk);
+  a.C.R.raid={at:70,n:1};a.advance(12);a.C.keep();
+  const s=campaignStore(disk),snapshot=JSON.parse(s.getItem(SAVE));
+  snapshot.at-=180000;s.setItem(SAVE,JSON.stringify(snapshot));
+  const b=await load(disk);
+  assert.ok(b.C.R.raid.at-b.C.R.t>=239);
+  assert.deepEqual(b.campaign.state.approach.army,a.campaign.state.approach.army);
+  assert.equal(b.campaign.state.approach.due,b.C.R.raid.at);
 });
