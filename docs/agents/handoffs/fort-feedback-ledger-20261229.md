@@ -2655,20 +2655,3 @@ Positives to preserve:
 - Sequence landed: Beacon #428 fort205, trailer #456 fort206,
   Batch 005 fort207. Claude cottage #457 reconciliation separate.
   Implementation is not owner acceptance.
-
-## Joseph direct — the cottage looks lazy; all buildings may change and cost more; the staging must be seen (2026-12-31 19:29 to 20:22 PST, to Claude)
-
-Attribution: **J-DIRECT** (typed in Claude's chat, about the cottage of #427 and #444).
-
-> Is it slower but same model?  The cottage looks lazy like its all blocks on the bottom no timber or footings
-
-> If its more resources and more realistic its ok to change all buildings
-
-> I don't see the construction staging, the material staging in these photos. I want to make sure that's not overlooked.
-
-> Since you pretty much have it down, it seems like, and I'm not sure what you're doing, maybe just like verification, if that's the case, would you possibly be able to redo multiple buildings in parallel?
-
-- **The cottage.** It was the same model, built slower: a paved slab, then four slabs of mud, then a roof. Now: a trench, field stones up to knee height, the hearth and the paving, oak sills, two curved timbers at each gable, posts, rails and braces, sticks, clay, and one coat of straw. Houses and townhouses are made the same way, with their own straight frames. Status: **merged as fort208 (PR #457 reconciled onto fort207 main); not accepted by Joseph.**
-- **Approved by this:** every building may be changed, and may cost more where more is in it. The cottage goes from 88 to 135 wood, the house from 120 to 144, the townhouse from 200 to 275 (level 1). Stone stays at 60, 60 and 70.
-- **Staging.** It is there and unchanged; the pictures he was sent were cropped to the house. Pictures of this kind show the staging ground from now on.
-- **Several buildings in parallel:** yes. First the camp (he rated camp building 0/10 the same evening), the lumber camp and the sawmill, the warehouse and the barracks.
