@@ -1,3 +1,7 @@
+## 2026-12-31 · Sebastian · Duet stack PR #396/#397/#399/#400 (fort196)
+
+Joseph approved merge in order. Claude houses from one floor plan (any mix 1-3 storeys, bedrooms upstairs), Duet walk-by-plan up every stair, smaller pieces for small rooms/no empty landing, phone furniture page shows game's real plan. Merged onto fort195 main; conflicts only SHARED_LOG/ledger union-resolved. Beacon ten stages started by Duet separately; raid warning left for Astra #378 (not in this stack). Joseph phone acceptance owed.
+
 ## 2026-12-31 · Sebastian · ChatGPT PR #404 independent kingdoms opt-in (fort194)
 
 Joseph approved merge as opt-in ?kingdoms=1 after fort193, NOT default. Southwest diagonal coast / NE mountains map, four independent computer kingdoms with local economic simulation, functional merchant trade (physical cargo haul pile, influence, unsold return), separate save namespace, original map/save untouched. 16 MB screenshots stripped from repo; invented constants registered provisional (registry 33 -> 40, 0 unflagged). Foreign realms 2D strategic only; ~11% SwiftShader perf regression, Galaxy/Joseph acceptance owed before any default flip. Governing-document approval still Joseph pending.
@@ -5,6 +9,10 @@ Joseph approved merge as opt-in ?kingdoms=1 after fort193, NOT default. Southwes
 ## 2026-12-31 · Sebastian · Neon PR20 Batch 001 portraits (fort193)
 
 Joseph approved Batch 001 (QA pass 8.5/10) and merge after fort192, then Batch 002. 200 borderless square-crop 512x512 WebP portraits (npc_0001-0040 x 5 ages), manifest/index hashes verified. Female dwarf/halfling species distinction weak in bust crop — strengthen in later batches. Priority 5 sculptural redo remains Astra/Claude work.
+
+## 2026-12-31 · Claude · The Fort, houses from one floor plan
+
+[The plan, its form for Duet, and what is not done](../docs/agents/handoffs/claude-houses.md). Any mix of 0 to 3 storeys per tile, with bedrooms upstairs, stairs that line up and a chimney over the fire. New `houseplan.js` and `planrooms.js`; `homes.js`, `inside.js`, `peek.js` read it. On top of #358. No rule, number or stamp changed. Not accepted by Joseph yet.
 
 ## 2026-12-31 · Sebastian · Neon PR19 catalog remediation (fort192)
 
@@ -22,6 +30,9 @@ Real non-pausing first-build splash, dynamic Realm getters, NPC pagination/escap
 
 Boot render/minimap, enclosure definition/gap highlight/road-through-gate, gate replaces wall, raid outcome banner, spearmen off roofs, toast clearing, Walk-as-Lord guard, storage-cap notices, interior placement/market-facing, dawn/fire clamps. SwiftShader only; Galaxy owed.
 
+## 2026-12-31 · Claude · The Fort, houses from one floor plan
+
+[The plan, its form for Duet, and what is not done](../docs/agents/handoffs/claude-houses.md). Any mix of 0 to 3 storeys per tile, with bedrooms upstairs, stairs that line up and a chimney over the fire. New `houseplan.js` and `planrooms.js`; `homes.js`, `inside.js`, `peek.js` read it. On top of #358. No rule, number or stamp changed. Not accepted by Joseph yet.
 
 ## 2026-12-31 · Sebastian · Economy sheet counts + payday toast (fort185)
 
@@ -2387,6 +2398,14 @@ Carbon CF-ARCH-01–03 (`721cf91`): roundhouse, cottage, house, townhouse and ma
 
 Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150 Carbon: single woodwatch dialog/camera, construction first choice, mine/charcoal/forge/smithy in completed-building Watch work, legacy grade-2 mine Cart. Combined local tests: ironworks+yard-raising+residential 35/35; full Fort unit suite 973/973. Stamp `fort151-places9-highwater3`; delivery check covers ironworks modules plus 512 plates. Captures/video remain on `astra/fort-ironworks`.
 
+## 2026-12-31 · Duet · The Fort, the Beacon: ten stages and the light
+
+FD-35, started again at Joseph's word ("Start the Beacon"). `js/beacon.js` the building, `js/rising.js` how it goes up, `js/wonder.js` the rules and every word, `js/lantern.js` the light. Built from what the town can spare; no cost, cap or carrying number of anything else changed. No raid code: the raid warning comes with Astra's hooks (#378), and `wonder.js` `hits()` is where it asks. Kept by `army.js` beside the town's own record. No stamp raised.
+
+## 2026-12-31 · Duet · The Fort, the map slides again (fort194 had switched it off)
+
+`still.js` looked for the ground shader's last words letter for letter. Since fort194 they give another color (`mix(r,edgeFog,border)`), so it gave up and the whole scene was drawn in every frame, for everybody. It reads whatever color stands there now. Ten unit tests that were red since fort194 are green again. No stamp raised.
+
 ## 2026-12-31 — Fort fort186: Neon PR15 phantom economy / persistence (Sebastian audit)
 - Neon PR15 reconciled onto fort185: invented household/worker removed, automatic payday (contract bug fixed so gold actually moves), physical named envoy (15g provisional, travel/arrival influence/return, founding-gated), live systems persist v2 + migration.
 - King attribution corrected: Joseph approved only Rumors 100 / Inspectors 300 / Armed Force 800; Tax/Tribute/Threats provisional, not Joseph-approved.
@@ -2396,11 +2415,21 @@ Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150
 - 200 borderless square-crop 512x512 WebP portraits (npc_0041-0080 x 5 ages) shipped as .webp.b64 text + existing decode loader; hashes/sizes/manifest verified, cumulative 400/2,500.
 - Greying fix landed; female dwarf/halfling species cues improved, still subtle at small size. Priority 5 sculptural redo remains Astra/Claude, not claimed.
 
-## 2026-12-31 · Duet · The Fort, the map slides again (fort194 had switched it off)
+## 2026-12-31 · Duet · The Fort, he walks through a house by its floor plan
 
-`still.js` looked for the ground shader's last words letter for letter. Since fort194 they give another color (`mix(r,edgeFog,border)`), so it gave up and the whole scene was drawn in every frame, for everybody. It reads whatever color stands there now. Ten unit tests that were red since fort194 are green again. No stamp raised.
+[Notes, and what doesn't fit yet for Claude](../docs/agents/handoffs/duet-plan-walk.md). In a house he goes by `insideOf(key).plan`: several stairs on a floor, parts that only the ground floor joins, one stair over another. New `walkplan.js`; `indoors.js` and `stroll.js` read it. Buildings without a plan are walked as before, to the last triangle. On top of Claude's houses and #358. No rule, number, save or stamp changed.
 
-## 2026-12-31 · Duet · The Fort, the Beacon: ten stages and the light
 
-FD-35, started again at Joseph's word ("Start the Beacon"). `js/beacon.js` the building, `js/rising.js` how it goes up, `js/wonder.js` the rules and every word, `js/lantern.js` the light. Built from what the town can spare; no cost, cap or carrying number of anything else changed. No raid code: the raid warning comes with Astra's hooks (#378), and `wonder.js` `hits()` is where it asks. Kept by `army.js` beside the town's own record. No stamp raised.
+## 2026-12-31 · Duet · The Fort, smaller pieces for small rooms
 
+[Notes](../docs/agents/handoffs/duet-small-rooms.md). Seven small pieces in the furniture layer: pegs, wall shelf, hanging, basket, broom, washstand, little chest. No landing is empty any more (219 of 890 were), a one-room house has 9 things instead of 6. A wall's posts move aside for what hangs there. On top of #397. No rule, number or save touched, no stamp raised.
+
+
+## 2026-12-31 · Duet · The Fort, the phone page shows the real floor plan
+
+`tools/fort/furniture.html` draws the floors of `houseplan.js` instead of the trial plan: every stair, door and window, the lower roofs beside an upper floor, and the furniture where it stands in the game. House, cottage or townhouse, level and front door to choose. A tool, nothing in the game changes. On top of the small rooms.
+
+
+## 2026-12-31 · Sebastian · fort197 Batch 003 NPC portraits
+
+Neon PR22 Batch 003 (npc_0081–npc_0120, 40x5=200 borderless 512x512 WebP, 7,933,618 B) merged after Duet fort196, shipped as .webp.b64 text with decode loader (connector UTF-8 only), manifest status fixed to rendered. Cumulative 600/2,500. Joseph approved; magical-beings population rework direction filed PR #418 for Batch 004+.

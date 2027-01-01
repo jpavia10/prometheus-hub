@@ -1,4 +1,4 @@
-/* Rooms to try the furniture layer on, until Claude's floor plan is there. NOT a floor plan for the game: walls, doors and stairs here are only good enough to furnish (pillars/mythos/fort/js/furnish.js takes them through roomsOf).
+/* Rooms to try the furniture layer on, of shapes and sizes that no home has. NOT the floor plan of the game, which is houseplan.js: walls, doors and stairs here are only good enough to furnish (pillars/mythos/fort/js/furnish.js takes them through roomsOf).
      fromTiles("321/110")   every digit says how many storeys stand on that tile, in any order (Joseph, 30 Dec 2026: "one tile could have 3, one could have 2, one could have 1, and then any combination of that in any order"); every floor gets its own outline and
                             ordinary rooms: down there one lives and works, up there are bedrooms
      lone(outline, use)     one room of any shape, with doors where one says */

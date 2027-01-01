@@ -1840,6 +1840,12 @@ not owner acceptance.
   phone screenshots, and Joseph acceptance owed. Filing is not
   implementation, and implementation is not owner acceptance.
 
+### Houses with any mix of storeys · 2026-12-31, 11:47 PST (Joseph, direct, to Claude)
+
+- **J-DIRECT:** "I want to be able to make second and third stories in any orientation. Imagine a 4x4 or an L-shaped house: one tile could have 3 stories, one could have 2, one could have 1, and then any combination of that in any order." "Inside, it should not be one big open room with tall grand ceilings. It should be a second floor with bedrooms or something like that." "So every floor needs its own outline in the plan, with its own rooms, doors and stairs. The walls, the roof and the inside should all follow it."
+- **J-APPROVED (11:59, to Claude):** Claude builds the houses (floor plan, walls, stairs, roof, rooms), cottage first. Astra does the map, the scale and the inn. Duet's furniture uses Claude's floor plan. The fleet brief of 12:00 still lists Claude as polisher only.
+- Status: implemented in Claude's pull request for the outside and the view from above, before and after pictures attached. The walk inside is outstanding, assigned to Duet. Not verified on his phone, not owner-accepted.
+
 ### Lane correction — houses / map / furniture (J-DIRECT, Joseph, 2026-12-31)
 
 - **Claude builds the houses**: floor plan, walls, stairs, roof, rooms —
@@ -2033,3 +2039,79 @@ Attribution: **J-DIRECT** — Joseph's own words, 2026-12-31. Status: outstandin
 - **Models:** in-world NPC models must eventually match — distinct heights, proportions, silhouettes, and skin/material treatment per people, not recolored humans. This ties into the existing rule that species need different proportions, not just ears/beards, and into Astra's unified scale work.
 - **Mixed peoples stand:** starting refugees remain mixed peoples who banded together escaping the oppressor; magical beings belong in that mix, not segregated by region (the PR19 remediation already removed species region-locking).
 - **Sequencing question for Joseph/Neon:** whether to pause and rework the population list now (before Batch 004+) or finish more batches of the current list and add magical peoples in later batches / a catalog v3. Not decided in this message — do not assume either way.
+
+## Sebastian playtest findings — Batch 8, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; wall/gate attempt, soldiers, market income, night).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+
+### Negative findings
+
+1. **Wall objective demands impossible sprawl** — the guided wall objective pushes a ring/sprawl larger than the young town can sensibly enclose or afford at this stage, so following the objective literally produces an oversized, impractical perimeter instead of a tight defensible enclosure around what exists. Objective sizing must scale to the actual settlement footprint and stage, and say what the ring is meant to protect.
+2. **Gate placement blocked, no snap** — placing a gate in the wall line is blocked and the ghost does not snap to a wall tile / replace a wall segment, so the one opening the town needs cannot be seated where the wall already stands. Gate must snap to and replace a wall tile, validate the road-through-gate path, and explain any remaining block in plain language at the ghost.
+3. **'Send home' label disbands instead** — the control labelled as sending soldiers home disbands the unit rather than returning it to town/garrison, so a routine recall action destroys trained soldiers the player paid to raise. Label and effect must match: recall-to-garrison and disband are different actions and must be separate, clearly named controls (disband, if kept, needs confirmation).
+4. **Night unreadable** — at night the town/map is too dark to read buildings, people, wall line, or placement ghosts, so play effectively stalls or proceeds blind until daylight. Night needs readable moonlight/lantern contrast, lit windows/paths, and ghost/objective legibility without flattening the night mood (see positive below).
+5. **Market income abstract** — market income arrives as numbers without a visible cause: no stalls selling, customers, coin changing hands, or trader departure carrying goods away that the player can connect to the gold gained. Per the no-pop-in law, income must be traceable to visible trade (customers at stalls, caravan/ship loading and departing, tax/payday circulation), with the ledger summarizing afterward.
+
+### Positive findings
+
+- **Ring preview with cost** — the wall ring preview shows the proposed perimeter and its cost before committing, which is the right placement contract; the defect is objective sizing/gate seating, not the preview itself.
+- **Market ledger** — market income/expense accounting in the ledger/tooltip is clear and traceable once found; the gap is visible in-world cause, not the books.
+- **Confirmation step** — the confirm-before-commit step on placement/spending works and prevents accidental commitments.
+- **Night fort payoff** — once walls/torches/windows are up, the fort at night has a real payoff look: lit settlement against the dark reads as a place worth defending. Preserve that mood while fixing night readability for play.
+## Sebastian playtest findings — Batch 9, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; wall completion attempt, night, supplies, minimap).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+
+### Negative findings
+
+1. **Wall stuck at 29/30, south open, gate unresolved** — the wall reached 29/30 with the north arc built and the south still open, and the gate question remained unresolved, so the town was neither enclosed nor given a clear path to finish enclosure. This is the same enclosure-opacity failure seen in earlier playtests (count vs actual ring, missing segment not highlighted, gate seating unclear): the objective must show exactly which segment is missing, whether the ring actually encloses the town, and how the gate seats in the line, instead of leaving the player at 29/30 guessing.
+2. **Night too long, speed controls untaught** — night lasts too long relative to what the player can do in it, and the time-speed controls are never taught, so the player sits through a long dark stretch without knowing they can speed it up (compounds Batch 8 night unreadability). Teach pause/speed controls in the opening guidance, label the controls, and tune night length/readability so night is a phase of play, not a waiting room.
+3. **Supplies deficits with no guidance** — supply deficits appeared with no guidance on what is short, why, or what to build/assign to fix it. A deficit must name the resource, the cause (consumption vs production vs hauling), and the next actionable step, the way the Next-objective chain guides buildings.
+4. **Minimap blank** — the minimap was blank, giving no orientation for town, wall line, or where things are (recurrence of the blank/grey minimap seen on fresh start and reload in earlier batches). Minimap must render terrain/town reliably from first load and after reload, or say plainly why it cannot.
+
+### Positive findings
+
+- **Replacement soldier trained** — after losing a defender, training a replacement worked through the barracks flow; the military pipeline (train → replace losses) functions end to end.
+- **North wall looks great** — the completed north wall arc reads as a real fortification and looks great; the wall art/massing payoff is there when the ring actually gets built.
+- **Resources compounding** — resource stocks are compounding as production chains come online; the economy's growth curve is starting to reward the buildings placed, even where individual income causes remain abstract (Batch 8).
+
+## Sebastian playtest findings — Batch 10, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; dawn after the long night, wall/gate retry, supply chains).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: Batch 9 was already filed (PR #422) before this append; items below are only what Batch 10 adds, cross-referenced where they continue a Batch 8/9 defect rather than duplicating it.
+
+### Negative findings
+
+1. **Camera lost in fog, 'go back' fails** — the camera got lost in fog away from the town and the go-back/home control did not return the view to the settlement, leaving the player stranded looking at fog with no reliable way home (compounds the blank minimap, Batch 9). There must always be a working, labelled return-to-town control, and fog must not be able to swallow the camera with no recovery.
+2. **Wall still 29/30 after building south segments** — after adding segments on the open south side (Batch 9: north arc built, south open), the count stayed at 29/30, so building more wall did not move the objective and nothing said which segment the counter actually wants. This proves the count is not simply 'segments built': the objective must highlight the exact missing segment(s), state whether the ring encloses, and explain why added segments did not count.
+3. **Speed controls buried in dev cheats** — the time-speed controls exist but are buried in a dev/cheats surface instead of the normal player UI, so a player sitting through the long night (Batch 9) has no discoverable way to speed time. Pause/speed are core player controls: labelled, in the main HUD, taught in opening guidance; dev cheats stay separate in the sandbox.
+4. **Clothes/tools supply chains unguided** — continuing Batch 9's unguided supplies deficits: clothes and tools are needed (households/soldiers) but no guidance chain leads to producing them — no Next objective, no 'build X / assign Y' path from deficit to fix. Each supply need must connect to its production chain in guidance the way lumber → sawmill → houses is guided, with the deficit naming the building/worker that resolves it.
+
+### Positive findings
+
+- **Build search** — searching the build menu by name/need finds the right building fast (already noted in Batches 2–5; confirmed again here as the reliable way to locate unguided buildings like the clothes/tools producers above — search works, guidance is the gap).
+- **Hour panel** — the hour/time panel is clear and useful once found; the defect is discoverability of speed controls (above), not the time readout itself.
+- **Dawn productive** — once dawn arrives the town becomes productive and readable again: work resumes, production chains move, and the settlement reads as alive — the day phase works; night length/readability and speed access are what need fixing, not the cycle's payoff.
+
+## Sebastian playtest findings — Batch 11, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; camera/zoom, construction queue, iron supply, raid, world map, time speed).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+
+### Negative findings
+
+1. **Camera zoom makes the town vanish; Joseph stranded in the woods** — zooming the camera caused the town to vanish from view and left Lord Joseph stranded out in the woods with no clear way back to the settlement. This continues the Batch 10 camera-lost-in-fog failure in a new form: zoom must keep the town anchored/findable (zoom toward the settlement or a labelled return-to-town control that always works), and Joseph's position must never become a stranding the player cannot recover from.
+2. **Two builders are the construction bottleneck** — construction throughput is capped by only two builders, so queued building work waits on builder availability rather than on resources or player decisions. If builder count is a real constraint it must be visible (who is building what, what is queued behind them) and growable through a guided path (more builders as population/housing grows), instead of silently serialising every project.
+3. **Iron starvation with the mine unguided** — iron ran out/starved production while the mine that resolves it was never guided to: no Next objective or deficit-to-building path led from 'no iron' to 'build/assign a mine'. Same pattern as clothes/tools (Batch 10): every supply deficit must name its producing building and worker and connect to guidance, so a starved chain is a decision, not a dead end.
+4. **Raid auto-won unseen; wall still 29/30** — a raid was auto-won without the player seeing the fight (continuing the invisible-combat findings of Batches 3 and 7), and the wall objective remained stuck at 29/30 (Batches 9–10). A raid the player neither sees nor influences, against a wall whose missing segment is still unexplained, gives no defensive gameplay: combat must be visible and controllable, and the enclosure objective must highlight exactly what is missing.
+
+### Positive findings
+
+- **World map wow** — the world map genuinely wowed: the wider world reads as a place worth expanding into, which is the strategic-layer payoff the design promises. Preserve that first-impression impact as kingdoms/trade connect to it.
+- **Queue toast remedy** — the construction-queue toast that names the remedy (what is waiting and what unblocks it) works: it turns a stall into an actionable next step. This is the pattern deficits and bottlenecks above should follow.
+- **Costs transparent** — building/action costs are transparent before committing; the player can plan around real numbers instead of discovering them after placement.
+- **3x speed playable** — at 3x the game remains playable and readable, so faster time is a viable way through slow phases once the speed controls are discoverable in the main HUD (Batch 10: currently buried in dev cheats).
+- **Economy compounding** — the economy continues to compound as production chains come online (continuing Batch 9); growth rewards the buildings placed even where individual income causes remain abstract.
