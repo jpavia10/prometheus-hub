@@ -280,7 +280,7 @@ const within = ({ k, set }) => (x, z) => set.has(Math.floor(x * k) + "," + Math.
 /* a job made ready to be handed from the background thread to the picture, and opened again there */
 export function pack(j) { const { mesh: G, inside, ...o } = j, box = { ...j.box }, m = { p: new Float32Array(G.p), n: new Int8Array(G.n), u: new Float32Array(G.u), c: new Uint8Array(G.c), m: new Uint8Array(G.m), idx: new Uint32Array(G.idx) }, T = new Float32Array(j.T), V = new Float32Array(j.V); void inside; if (box.plain) box.plain = { ...box.plain, draw: undefined }; return [{ ...o, box, mesh: m, T, V }, [...Object.values(m), T, V].map((a) => a.buffer)]; }
 export const unpack = (m) => ({ ...m, inside: within(m.wall) });
-const soft = (q) => q.plain ? !!q.straw : q.level < 3 || q.style === "cottage";
+const soft = (q) => q.plain ? !!q.straw : q.level < 3 || /^cottage/.test(q.style);
 
 /* the way round the house on the ground, from a to b: straight if nothing stands between, else by its corners */
 export function around(a, b, inside) {
