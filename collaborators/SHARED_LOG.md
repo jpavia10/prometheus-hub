@@ -2459,3 +2459,7 @@ Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150
 ## 2026-12-31 · Sebastian · fort197 Batch 003 NPC portraits
 
 Neon PR22 Batch 003 (npc_0081–npc_0120, 40x5=200 borderless 512x512 WebP, 7,933,618 B) merged after Duet fort196, shipped as .webp.b64 text with decode loader (connector UTF-8 only), manifest status fixed to rendered. Cumulative 600/2,500. Joseph approved; magical-beings population rework direction filed PR #418 for Batch 004+.
+
+## 2026-12-31 · Sebastian · Neon PR23 magical-species catalog (fort202)
+
+Joseph approved 6-species roster 56/44. npc_0121-0500 reworked: 280 magical, core human90 dwarf44 elf43 halfling43 total. Locked 600 portraits untouched. Validator/IP blocklist/species cues; Settlers filter 10 peoples. Sebastian audit fixed 362 duplicate distinctiveTraits + guard. Tests 14/14. Batch 004 cleared to render; Joseph QA owed.

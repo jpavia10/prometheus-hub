@@ -102,8 +102,11 @@ test("Section 12: Full NPC Library Index (Batches 001-013) has 500 unique identi
   assert.equal(audit.identityCount, 500);
   assert.equal(audit.totalSlots, 2500);
   assert.equal(audit.borderlineWarnings.length, 0);
-  assert.ok(audit.peopleCounts.human >= 200);
-  assert.ok(audit.peopleCounts.dwarf >= 70);
-  assert.ok(audit.peopleCounts.elf >= 70);
-  assert.ok(audit.peopleCounts.halfling >= 70);
+  assert.equal(audit.peopleCounts.human, 90);
+  assert.equal(audit.peopleCounts.dwarf, 44);
+  assert.equal(audit.peopleCounts.elf, 43);
+  assert.equal(audit.peopleCounts.halfling, 43);
+  for (const sp of ["aetherborn", "duskkin", "tidekin", "cinderkin", "tuskkin", "ashkin"]) {
+    assert.ok(audit.peopleCounts[sp] >= 46, `Expected >=46 ${sp}, got ${audit.peopleCounts[sp]}`);
+  }
 });
