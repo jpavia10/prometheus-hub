@@ -27,10 +27,11 @@ export function crossing({W,C,mine,arrive,report}) {
     if(mine.problem||mine.storage.temporary)return false;
     C.keep();return !C.bad;
   }
-  function start(id){
+  function start(id,order=false){
     if(leaving||game.passage)return false;
-    if(!game.start(id,S.cam))return false;
+    if(!game.start(id,S.cam,order))return false;
     if(!keep()){
+      if(order)game.trade.refund(game.state);
       game.state.journey=null;game.state.chronicle.pop();game.setTraveller();
       report("Could not save the departure. Make a backup or free space first.");
       return false;
@@ -45,7 +46,9 @@ export function crossing({W,C,mine,arrive,report}) {
     if(failed)return false;
     const name=j.direction==="out"?game.destination.land.name:"Hearthvale";
     const place=travelPosition(game);
-    title.textContent=name;
+    const cargo=game.state.order?.cargo;
+    const load=cargo?Object.entries(cargo).map(([k,n])=>n+" "+k).join(", "):"";
+    title.textContent=load?name+" · "+load:name;
     const n=Math.ceil(game.remaining);
     time.textContent=(place.sea?"Under sail":"By road")+" · "+Math.floor(n/60)+"m "+String(n%60).padStart(2,"0")+"s town time";
     bar.max=j.duration;bar.value=j.duration-game.remaining;bar.ariaLabel="Journey to "+name;

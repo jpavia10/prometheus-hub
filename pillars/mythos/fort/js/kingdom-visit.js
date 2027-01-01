@@ -162,7 +162,10 @@ export async function openVisit(o){
     if(stopping)return;
     if(W.voyage.frame()){stopping=true;return;}
     if(!campaign.passage)ui.frame(dt);
-    ui.status.textContent=campaign.alert||notices.at(-1)||r.land.rulerName+" · "+r.c.population+" residents";
+    const order=campaign.state.order;
+    const receipt=!order?"":order.phase==="purse"?"No surplus · bringing gold back":
+      "Loaded "+order.units+" "+order.good+" · paid "+order.cost+" gold";
+    ui.status.textContent=campaign.alert||notices.at(-1)||receipt||r.land.rulerName+" · "+r.c.population+" residents";
     if(atDay!==r.c.day){
       atDay=r.c.day;
       const plot=L.plots[0];

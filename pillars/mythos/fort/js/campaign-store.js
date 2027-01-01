@@ -60,6 +60,16 @@ function validateRealm(realm,slot) {
       !c.convoy.people?.every(p=>ids.has(p))||!(c.convoy.days>0)||!Number.isFinite(c.convoy.at)||
       !(c.convoy.units>=0)||!Object.hasOwn(c.stock,c.convoy.good)))fail("has an invalid shipment");
   }
+  const q=state.order;
+  if(q && (!known.has(q.landId)||!["purse","bought","landing"].includes(q.phase)||
+    !["wood","iron","food","stone"].includes(q.good)||!Number.isSafeInteger(q.cost)||q.cost<1||
+    !Number.isSafeInteger(q.units)||q.units<1||!Array.isArray(q.tracked)||!q.cargo||
+    q.tracked.some(t=>!["treasury","warehouse"].includes(t.kind)||!(t.qty>0))||
+    q.tracked.reduce((n,t)=>n+t.qty,0)>q.cost||
+    Object.keys(q.cargo).length!==1||(q.phase==="purse"?q.cargo.gold!==q.cost:
+      q.cargo[q.good==="wood"?"logs":q.good]!==q.units)||
+    (q.phase==="landing"?(!Number.isFinite(q.at)||state.active!==HOME||state.journey):
+      (state.journey?.landId||state.active)!==q.landId)))fail("has an invalid purchase");
   const j=state.journey;
   if(j && (!known.has(j.landId)||!["out","back"].includes(j.direction)||
       !Array.isArray(j.people)||!Array.isArray(j.army)||!j.cargo||!Object.values(j.cargo).every(n=>Number.isFinite(n)&&n>=0)||

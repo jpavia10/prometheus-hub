@@ -78,3 +78,43 @@ test("diplomacy, food reserves and available crews affect whether a ruler sends 
   east.c.stock.food=100;at(30);assert.equal(east.c.convoy.good,"wood");
   sea.land.resentment=0;at(31);assert.equal(sea.c.convoy.good,"food");
 });
+
+test("a purchase comes back as freight, waits for room and can only unload once",()=>{
+  const {sea,trade,R}=trial(),state={chronicle:[]};
+  const original={...sea.c.stock};
+  assert.ok(trade.pack(sea,state));
+  assert.equal(R.res.gold,25);
+  assert.deepEqual(state.order.cargo,{gold:5});
+  assert.equal(trade.pack(sea,state),false);
+  assert.deepEqual(sea.c.stock,original);
+  trade.exchange(sea,state);trade.exchange(sea,state);
+  assert.equal(sea.c.stock.food,original.food-10);
+  assert.equal(sea.c.stock.gold,original.gold+5);
+  assert.deepEqual(state.order.cargo,{food:10});
+  const resumed=JSON.parse(JSON.stringify(state));
+  R.t=300;trade.unload(sea,resumed);
+  assert.equal(R.haul.heaps.length,0);
+  R.haul.heap(...deliveryAt("sea"),{logs:1});
+  R.t+=30;trade.unload(sea,resumed);
+  assert.equal(resumed.order.phase,"landing");
+  R.haul.heaps.length=0;
+  trade.unload(sea,resumed);trade.unload(sea,resumed);
+  assert.equal(resumed.order,null);
+  assert.equal(R.haul.heaps.length,1);
+  assert.deepEqual(R.haul.heaps[0].goods,{food:10});
+  assert.equal(R.originLedger.violations.length,0);
+  assert.equal(R.originLedger.locationQty({kind:"warehouse",id:"main"},"gold"),25);
+});
+test("a timber shortage brings the purse back with the expedition",()=>{
+  const {east,trade,R}=trial(),state={};
+  assert.ok(trade.pack(east,state));
+  assert.equal(R.res.gold,26);
+  east.c.stock.wood=1;
+  trade.exchange(east,state);
+  assert.equal(state.order.phase,"purse");
+  assert.equal(R.res.gold,26);
+  trade.unload(east,state);trade.refund(state);
+  assert.equal(R.res.gold,30);
+  assert.equal(R.originLedger.locationQty({kind:"warehouse",id:"main"},"gold"),30);
+  assert.equal(R.originLedger.violations.length,0);
+});

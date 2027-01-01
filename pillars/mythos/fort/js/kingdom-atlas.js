@@ -60,7 +60,8 @@ export function installAtlas({W,C,mine,toast,goTo,liveUI,townSheet,setMode,choos
   W.council=council;
   C.T.also.merchants=(T,K,big)=>drawTravellers(campaign,C.T.also,T,K,big);
   const voyage=W.voyage=crossing({W,C,mine,report:toast,arrive:()=>{
-    C.S.view();toast("Back in Hearthvale",2800);
+    C.S.view();C.count();
+    toast(campaign.state.order?"Cargo waiting at the landing":"Back in Hearthvale",3500);
   }});
   const dialog=node("dialog");dialog.id="kingdom-atlas";dialog.setAttribute("aria-label","Atlas of the kingdoms");
   document.head.append(node("style",style));document.body.append(dialog);
@@ -168,8 +169,18 @@ export function installAtlas({W,C,mine,toast,goTo,liveUI,townSheet,setMode,choos
           dialog.close();setMode("look");choose(null);
         }else readout.textContent="Cannot depart. Check your save and wait for safety at home.";
       },true);
-      depart.disabled=!campaign.founded||!!campaign.passage||!!R.siege;
-      actions.append(depart,button("Diplomacy",()=>{dialog.close();liveUI.openInfluenceSheet();}),
+      const price=trade.quote(selected);
+      const order=button("Trade visit · "+price.cost+" gold",()=>{
+        if(voyage.start(land.id,true)){dialog.close();setMode("look");choose(null);C.count();}
+        else readout.textContent="Cannot trade now. Check your purse, the landing and your save.";
+      });
+      if(campaign.state.order)readout.textContent="Clear the landing to receive your cargo before departing again.";
+      else if(campaign.founded&&!R.free)readout.textContent+=" · Trade for "+price.units+" "+price.good+" if available";
+      depart.disabled=!campaign.founded||!!campaign.passage||!!R.siege||!!campaign.state.order;
+      order.disabled=depart.disabled||R.res.gold<price.cost;
+      actions.append(depart);
+      if(campaign.founded&&!R.free)actions.append(order);
+      actions.append(button("Diplomacy",()=>{dialog.close();liveUI.openInfluenceSheet();}),
         button("Home map",()=>{select.selectedIndex=0;show();}));
     }
     facts();lastOffer="";shipments();

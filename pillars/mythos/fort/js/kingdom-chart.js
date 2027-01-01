@@ -68,7 +68,7 @@ function mark(g,x,y,label,big=false){
   g.fillStyle="#271f18";g.strokeStyle="#ffe3a0";g.lineWidth=3;
   g.fillRect(-q,-q,q*2,q*2);g.strokeRect(-q,-q,q*2,q*2);
   g.fillStyle="#eac677";g.fillRect(-q*.38,-q*.38,q*.76,q*.76);g.restore();
-  g.font=big?"bold 36px Georgia,serif":"bold 30px Georgia,serif";
+  g.font=big?"bold 36px Outfit,sans-serif":"bold 30px Outfit,sans-serif";
   const pad=g.measureText(label).width/2+14;
   g.textAlign="center";g.strokeStyle="rgba(23,24,19,.94)";g.lineWidth=7;g.fillStyle="#fff2cd";
   const a=Math.max(pad,Math.min(N-pad,x)),b=y<76 || label==="Westhaven"?y+51:y-(big?35:25);
@@ -95,10 +95,10 @@ export function chart(canvas,land,realm){
       mark(g,x/MAP,y/MAP,name,i===0);
     }
     g.save();g.translate(206,677);g.rotate(.42);g.fillStyle="#e5f1e9b0";
-    g.font="italic 34px Georgia,serif";g.textAlign="center";g.fillText("The Western Sea",0,0);g.restore();
+    g.font="italic 34px Outfit,sans-serif";g.textAlign="center";g.fillText("The Western Sea",0,0);g.restore();
   }
   g.lineWidth=2;g.strokeStyle="#edd399a8";g.strokeRect(8,8,N-16,N-16);
   g.strokeStyle="#f4db9a";g.fillStyle="#f4db9a";
-  g.font="bold 25px Georgia,serif";g.textAlign="center";g.lineWidth=2;
+  g.font="bold 25px Outfit,sans-serif";g.textAlign="center";g.lineWidth=2;
   g.fillText("N",48,43);g.beginPath();g.moveTo(48,48);g.lineTo(61,99);g.lineTo(48,88);g.lineTo(36,99);g.closePath();g.fill();
 }
