@@ -320,7 +320,7 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
 ### Astra
 - Revised order: P0 startup/integration repairs; P1 map/terrain redesign +
   unified world scale; P1 Lord Joseph model; P1 exemplar inn/architectural
-  standards; P2 building families; P2 physical economy/transport; P2 Neon
+  standards; P2 physical economy/transport; P2 Neon
   system integration; P3 environmental polish. Map before inn or the inn gets
   rebuilt. Astra admitted strong audit, insufficient implementation/visual
   evidence (Sebastian rated session 6/10); next report must carry tangible
@@ -350,6 +350,20 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
   Southern water itself is Joseph's requirement (§2); the diagonal/SW
   orientation is adopted ChatGPT material, with exact shape/layout still
   creative decisions per the adopted text.
+
+### Lane correction — houses / map / furniture (J-DIRECT, Joseph, 2026-12-31)
+- **Claude builds the houses**: floor plan, walls, stairs, roof, rooms —
+  **cottage first** as the exemplar house.
+- **Astra does the map, the scale, and the inn** (exemplar inn/architectural
+  standards remain Astra's; houses do not).
+- **Duet's furniture uses Claude's floor plan** — furniture/layout work
+  (PR #358) fits inside Claude's house floor plans rather than inventing its
+  own room geometry; Duet keeps first-person walking/controls/interiors
+  performance.
+- This supersedes earlier lane text implying Astra owns building families
+  generally or Duet waits on an unspecified floor-plan dependency: the
+  dependency is Claude's cottage floor plan, and Astra's building scope is
+  the inn (plus map + unified scale).
 
 ### ChatGPT — authored by ChatGPT, adopted by Joseph as truth 2026-12-31
 - Advisory stance (§ header). Four layers (§1). Challenges: merged map PRs are
@@ -436,7 +450,9 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
   (PR #377): period-48 template cycle, species region-locking contradicting
   mixed peoples, 126 records with Tolkien IP tokens, schema absent 0/500,
   validator narrower than claimed, adult-templated child anchors, ID
-  tombstones, eager loading, size/format budget, Alden framed-vs-crop ruling.
+  tombstones, eager loading, size/format budget. Alden framed-vs-crop
+  ruling is final: borderless square crop (Joseph delegated to Sebastian
+  recommendation, 2026-12-31; see portrait framing ruling below).
 
 ### Duet
 - Lane: first-person freeze, walking, controls, furniture/interiors (owns
@@ -445,17 +461,15 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
   must adapt forecast to always use Astra draw after PR #380, rebase, merge,
   then Duet resumes Beacon. Duet leaves `walk()`/`hurt()`/save untouched.
 - PR #343 walking performance → PR #351 controls (stacked; #351 includes
-  #343) → PR #358 furniture: **all three still open, pending Sebastian audit
-  at fort186 refresh (2026-12-31 ~11:55 PST); none merged.** Duet relayed via
-  Joseph screenshot (J-PASTE:Duet, not Joseph adoption): "merge 351, then 358;
-  351 already includes 343, and all of it fits today's Fort"; first-person
-  freeze fix claimed 1.3s→0.3s per picture on a computer with no graphics
-  chip, explicitly not timed on Joseph's Galaxy; real test is Joseph walking
-  as Lord Joseph on his phone after merge. #351 head `f4c89d9` and #343 head
-  `dc8be55` sit on main `e57d26c` (pre-fort185/186), #358 head `f842c445` on
-  `ced38d8`; audit must rebase/reconcile onto fort186 main, diagnose
-  browser-proofs, and verify click-paths before any merge. #358 furniture
-  layer waits on Claude floor plan and changes nothing live until then.
+  #343) → PR #358 furniture: **all merged 2026-12-31** — #351 live as
+  fort187, #358 as fort188. Duet relayed via Joseph screenshot
+  (J-PASTE:Duet, not Joseph adoption): "merge 351, then 358; 351 already
+  includes 343, and all of it fits today's Fort"; first-person freeze fix
+  claimed 1.3s→0.3s per picture on a computer with no graphics chip,
+  explicitly not timed on Joseph's Galaxy; real test is Joseph walking as
+  Lord Joseph on his phone. #358 furniture layer waits on / uses **Claude's
+  floor plan** (cottage first; J-DIRECT lane correction 2026-12-31, PR #398)
+  and is dormant live unless `?furniture=1`.
   Modelled frame gains (tavern 66→29ms, inn 70→32, warehouse 62→23) are not
   S24 Ultra measurements.
 
@@ -467,7 +481,7 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
 
 ## 4. Current merged / pending state (verify live before relying)
 
-Merged on main at fort186 refresh (2026-12-31 ~11:55 PST, main `d6f2318`, live DEPLOY_STAMP ends fort186):
+Merged on main at fort192 refresh (2026-12-31 ~16:00 PST, main `247b431c` PR #406; fort190 live stamp verified earlier, fort191/192 Pages deployment verify live stamp before claiming on Joseph's phone):
 - Hub entrance/password PR #333 live (privacy curtain, not server security;
   mobile/Joseph confirmation owed).
 - Neon PR #1–#12 as GitHub PR #359, #361–#368, #371, #373–#375; PR #377
@@ -485,27 +499,51 @@ Merged on main at fort186 refresh (2026-12-31 ~11:55 PST, main `d6f2318`, live D
   attribution PR #390; governing-document adoption PR #391; Economy sheet
   counts + payday toast contract PR #392 (fort185); day/night eclipse toggle
   filing PR #393; Neon PR15 phantom economy/automatic payday/physical envoy/
-  persistence PR #394 (fort186, live stamp verified).
+  persistence PR #394 (fort186, live stamp verified); brief refresh PR #395;
+  lane correction (Claude houses cottage first / Astra map+scale+inn / Duet
+  furniture on Claude floor plan) PR #398; Duet #351 walking/controls/freeze
+  fix live fort187; Duet #358 furniture layer fort188 (dormant, `?furniture=1`);
+  Neon PR16 playtest defects (fort189) + PR17 UI wiring truth/negative probes
+  (fort190) merged PR #401 — boot/minimap, enclosure/gap/gate-replaces-wall,
+  raid outcome, roofs/patrols, toasts, Walk-as-Lord guard, first-build splash,
+  stale-Realm removal, NPC pagination, sandbox isolation. Prior verification
+  PR16 7/7, PR17 21/21 + audit 8/8; SwiftShader only, Galaxy owed.
+- Neon PR18 forest species/living expansion/ghost contrast merged PR #405
+  (fort191, tests 40/40); Neon PR19 v3 NPC catalog remediation merged
+  PR #406 (fort192, tests 11/11, re-audit PASS: 500 schema-v2 identities,
+  zero expanded-blocklist IP hits, name/gender/voice aligned, surname cycle
+  3/412, 2,500 WebP borderless-square-crop slots). Priority 5 sculptural
+  redo NOT claimed — Astra map/scale/inn, Claude houses cottage first.
 - Portraits: **40 actual portraits hash-verified** (npc_0001–0008 × 5 stages,
-  512×512 WebP + 9 contact sheets, all SHA-256 match); 2,460 remain. Held
-  under portraits-last.
+  512×512 WebP + 9 contact sheets, all SHA-256 match); 2,460 remain.
+  PR19 v3 merged fort192, so portrait rendering is UNPAUSED: Neon cleared
+  for Batch 001 (40×5 borderless square-crop WebP, verified dims/hashes/QA);
+  existing 40 count only if they match remediated identities/framing.
 
-Open / pending at fort186 refresh:
+### Portrait framing ruling — borderless square crop (2026-12-31)
+
+- **J-DIRECT / delegated (Joseph, 2026-12-31):** Joseph delegated the framed-vs-crop call to Sebastian's recommendation ("Use your recommendation").
+- **SEB recommendation, adopted by delegation:** **borderless square crop** for all NPC identity portraits (500 identities × 5 ages). No framed panels, no borders in the delivered portrait assets; consistent square crop, eye line, head scale, and background across age stages and identities.
+- Rationale: portraits render in-game UI (roster, sheets, inspectors) at small sizes; baked-in frames waste pixels, clash with UI chrome, and cannot be restyled. Framing can be added by UI if ever wanted; it cannot be removed from a baked asset. Alden's approved style sheet remains the style reference — crop the panels borderless, do not reproduce the sheet's frames/clothing/background uniformity across identities.
+- This supersedes Neon's unilateral `borderless_square_crop` recording in PR #19: the value stands, but authority is Joseph's delegation to Sebastian, not Neon's call.
+- Status: ruling final. Applies to Batch 001 completion and all subsequent portrait rendering, unpaused after PR #19 v3 re-audit PASS and fort192 merge. Crop dimensions/hash/QA recorded per portrait in assetMeta at render time.
+
+Open / pending at fort192 refresh:
 - **Governing document approval pending:** this brief carries the adopted
   distinctions (owner-approved / creative / delegated / provisional /
   superseded / acceptance), but Joseph has not yet approved the document
   itself. Per J-ADOPTED:ChatGPT, hold major architectural changes until he
   does; retain/improve/rebuild/remove reconciliation follows approval.
 - PR #378 Beacon raid approach (adapt to PR #380, rebase, CI, merge).
-- PR #343 → #351 Duet walking/controls/freeze fix; PR #358 furniture — open,
-  pending Sebastian audit/rebase onto fort186 (§3 Duet); PR #310 Beacon
-  frozen; PR #279 Gemini Cycles 35–44 (checks failing; later cycles merged
-  separately — do not confuse); PR #137 Astra thresholds draft awaiting
-  Joseph phone acceptance.
+- PR #310 Beacon frozen; PR #279 Gemini Cycles 35–44 (checks failing; later
+  cycles merged separately — do not confuse); PR #137 Astra thresholds draft
+  awaiting Joseph phone acceptance. Neon next: Batch 001 portraits;
+  Priority 5 sculptural redo remains Astra/Claude.
 - Economy `undefined`/payday defect is **fixed and merged**: counts/toast
   PR #392 (fort185), then phantom economy/automatic payday PR #394 (fort186).
   Dropdown click proof was headless; Joseph handset proof still owed.
-- Deployment: live stamp fort186 verified 2026-12-31; still verify live
+- Deployment: live stamp fort190 verified 2026-12-31; fort191 PR #405 and
+  fort192 PR #406 merged, Pages deployment to verify; verify live
   stamp/files byte-match main before claiming anything is on Joseph's phone,
   and Joseph must close/reopen the installed app once for the service worker.
   Every hub build bumps service-worker cache, DEPLOY_STAMP, SHARED_LOG;
@@ -537,9 +575,12 @@ Open / pending at fort186 refresh:
 - **Neon/Gemini**: engineering first in sequence; full scope, aggressive,
   incremental PRs for Sebastian to check/merge; hourly pillar cycles with
   before/after evidence, creative changes flagged for Joseph.
-- **Claude**: polisher/finisher, not architect; clean-slate visual/animation
+- **Claude**: builds the houses — floor plan, walls, stairs, roof, rooms —
+  **cottage first** as the exemplar house (J-DIRECT lane correction
+  2026-12-31, below). Also polisher/finisher for clean-slate visual/animation
   finish after Neon/Astra scale. Sequential Neon → Sebastian review → Claude.
-- **Duet**: first-person/interiors/furniture (§3). **Carbon**: out 5–6 days
+- **Duet**: first-person/interiors/furniture (§3); furniture uses Claude's
+  floor plan. **Carbon**: out 5–6 days
   from 2026-12-29. **Grok**: free tier via homework files; no prepaid credits.
 - Parallel work only with anti-overlap checks: check open PRs/branches before
   starting and before pushing; first open PR claims an item; sequence deploy
@@ -596,7 +637,7 @@ progression thresholds/prerequisites/Town Hall levels, recreation list/model,
 wonder list/effects, forest regrowth/encroachment, raiders vs garrisoned
 buildings, species proportions, oppressor name/likeness, endgame form,
 research-cost formula, magic fatigue, Celestial Judgment
-initiator/effect/cooldown, Alden framed-vs-crop, raid numbers after play,
+initiator/effect/cooldown, raid numbers after play,
 Town Rating weights after play. Resting items (do not cold-repeat): avatar
 wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 

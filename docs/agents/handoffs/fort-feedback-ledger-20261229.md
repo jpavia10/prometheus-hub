@@ -692,6 +692,14 @@ owner-accepted.
   [assigned: Neon; Neon has not read or started it until Joseph points
   his task at the file or pastes it]
 
+### Portrait framing ruling — borderless square crop (2026-12-31)
+
+- **J-DIRECT / delegated (Joseph, 2026-12-31):** Joseph delegated the framed-vs-crop call to Sebastian's recommendation ("Use your recommendation").
+- **SEB recommendation, adopted by delegation:** **borderless square crop** for all NPC identity portraits (500 identities × 5 ages). No framed panels, no borders in the delivered portrait assets; consistent square crop, eye line, head scale, and background across age stages and identities.
+- Rationale: portraits render in-game UI (roster, sheets, inspectors) at small sizes; baked-in frames waste pixels, clash with UI chrome, and cannot be restyled. Framing can be added by UI if ever wanted; it cannot be removed from a baked asset. Alden's approved style sheet remains the style reference — crop the panels borderless, do not reproduce the sheet's frames/clothing/background uniformity across identities.
+- This supersedes Neon's unilateral `borderless_square_crop` recording in PR #19: the value stands, but authority is Joseph's delegation to Sebastian, not Neon's call.
+- Status: ruling final. Applies to Batch 001 completion and all subsequent portrait rendering, which remains paused until PR #19 catalog remediation passes re-audit. Crop dimensions/hash/QA recorded per portrait in assetMeta at render time.
+
 **Inspectors beyond buildings**
 - Joseph directed Neon to also make inspectors for other aspects of the
   test, beyond first-person buildings: objective chain completion,
@@ -1837,3 +1845,21 @@ not owner acceptance.
 - **J-DIRECT:** "I want to be able to make second and third stories in any orientation. Imagine a 4x4 or an L-shaped house: one tile could have 3 stories, one could have 2, one could have 1, and then any combination of that in any order." "Inside, it should not be one big open room with tall grand ceilings. It should be a second floor with bedrooms or something like that." "So every floor needs its own outline in the plan, with its own rooms, doors and stairs. The walls, the roof and the inside should all follow it."
 - **J-APPROVED (11:59, to Claude):** Claude builds the houses (floor plan, walls, stairs, roof, rooms), cottage first. Astra does the map, the scale and the inn. Duet's furniture uses Claude's floor plan. The fleet brief of 12:00 still lists Claude as polisher only.
 - Status: implemented in Claude's pull request for the outside and the view from above, before and after pictures attached. The walk inside is outstanding, assigned to Duet. Not verified on his phone, not owner-accepted.
+
+### Lane correction — houses / map / furniture (J-DIRECT, Joseph, 2026-12-31)
+
+- **Claude builds the houses**: floor plan, walls, stairs, roof, rooms —
+  **cottage first** as the exemplar house.
+- **Astra does the map, the scale, and the inn** (exemplar inn/architectural
+  standards remain Astra's; houses do not).
+- **Duet's furniture uses Claude's floor plan** — furniture/layout work
+  (PR #358) fits inside Claude's house floor plans rather than inventing its
+  own room geometry; Duet keeps first-person walking/controls/interiors
+  performance.
+- This supersedes earlier lane text implying Astra owns building families
+  generally or Duet waits on an unspecified floor-plan dependency: the
+  dependency is Claude's cottage floor plan, and Astra's building scope is
+  the inn (plus map + unified scale).
+- Status: outstanding/assigned — Claude cottage floor plan first; Astra
+  map/scale/inn; Duet furniture against Claude's plan. Filing is not
+  implementation; Joseph acceptance owed.

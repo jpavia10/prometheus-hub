@@ -218,6 +218,13 @@ const REGISTRY = Object.freeze({
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph approval on early-game forgiving grace threshold for 1300 harsher realities",
   },
+  /* PR18 — Living forest expansion (Neon invented, not Joseph-approved) */
+  "forest.expansion_cadence_seconds": { value: 180, unit: "seconds", section: "PR18", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on forest expansion cadence/aggressiveness" },
+  "forest.expansion_per_tick": { value: 2, unit: "saplings", section: "PR18", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on forest expansion rate" },
+  "forest.expansion_away_max": { value: 8, unit: "saplings", section: "PR18", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on offline forest expansion" },
+  "forest.expanded_cap": { value: 320, unit: "trees", section: "PR18", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on expanded-tree cap" },
+  "forest.beech_yield": { value: 25, unit: "logs_factor", section: "PR18", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on beech timber yield" },
+  "forest.cedar_yield": { value: 28, unit: "logs_factor", section: "PR18", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on cedar timber yield" },
   "influence.stage_thresholds": {
     value: Object.freeze({ contact: 0, trade: 20, friendly: 45, alliance: 70, protectorate: 90, vassal: 115 }),
     unit: "influence_points",

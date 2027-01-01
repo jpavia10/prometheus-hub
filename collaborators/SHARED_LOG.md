@@ -2,7 +2,33 @@
 
 [The plan, its form for Duet, and what is not done](../docs/agents/handoffs/claude-houses.md). Any mix of 0 to 3 storeys per tile, with bedrooms upstairs, stairs that line up and a chimney over the fire. New `houseplan.js` and `planrooms.js`; `homes.js`, `inside.js`, `peek.js` read it. On top of #358. No rule, number or stamp changed. Not accepted by Joseph yet.
 
+## 2026-12-31 · Sebastian · Neon PR19 catalog remediation (fort192)
+
+500 identities schema v2, 2,500 anchors audited, zero expanded-blocklist IP hits, name/gender/voice aligned, surname period-48 broken (3/412), 216 bio openings, .webp borderless square crop (Joseph delegated). Portraits unpaused after merge; 40/2,500 rendered. Priority 5 sculptural redo NOT done.
+
+## 2026-12-31 · Sebastian · Neon PR18 forest species + living expansion (fort191)
+
+Beech/cedar rendered species, Woods.expand saplings persist/grow/clear, ghost contrast/fog. Constants registered provisional (33); expSeq collision guard. Sculptural visual redo NOT done (Astra inn/map/scale, Claude houses). Galaxy/Joseph visual acceptance owed.
+
+## 2026-12-31 · Sebastian · Neon PR17 UI wiring truth (fort190)
+
+Real non-pausing first-build splash, dynamic Realm getters, NPC pagination/escaping, live weather/hour/lanterns, sandbox namespace isolation, 8-check integration audit with 5 negative probes. Sandbox still gold-state demo; Galaxy owed.
+
+## 2026-12-31 · Sebastian · Neon PR16 playtest defects (fort189)
+
+Boot render/minimap, enclosure definition/gap highlight/road-through-gate, gate replaces wall, raid outcome banner, spearmen off roofs, toast clearing, Walk-as-Lord guard, storage-cap notices, interior placement/market-facing, dawn/fire clamps. SwiftShader only; Galaxy owed.
+
+
 ## 2026-12-31 · Sebastian · Economy sheet counts + payday toast (fort185)
+
+## 2026-12-31 · Sebastian · The Fort, Duet furniture layer (fort188)
+
+PR #358 merged after #351 (fort187): furniture as its own layer for rooms of
+any shape and mix of storeys (`furnish.js`), never in a door/stair/path,
+switched on with `?furniture=1`; live buildings unchanged until Claude's
+floor plan (cottage first, Joseph lane correction 2026-12-31). Furnish tests
+14/14 locally; CI failures inherited from main only. Galaxy timing/acceptance
+still Joseph's.
 
 Economy & Batched Payday sheet no longer shows `undefined` for Households / Workers / Arrears: `renderEconomyLegibilitySummary()` now returns `householdCount`, `workerCount`, `workersInArrears`. Payday toast reads the real `runBatchedPayday()` contract (`executed`/`cyclePaid`/`unpaidWorkers`/`cycleUnpaid`) instead of nonexistent `ok`/`wagesPaid`/`arrearsCount`, so a run payday no longer reports "not due yet". Sequenced after raid fort183 and Neon PR14 fort184 as logged. Regression assertions in `proofs/unit/fort-raids-and-economy.test.mjs`.
 
