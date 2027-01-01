@@ -448,7 +448,9 @@ export function probeInterior(spec) {
           /* The walls of a planned house are known from the outlines of its rooms: they stand between
              the rooms. Only what stands in a room can be in the way there */
           const isPlanWall = I.plan && !roomDefs.some((r) => inRoom(r, (box.x0 + box.x1) / 2, (box.z0 + box.z1) / 2));
-          if (!isThinBanner && !isPlanWall) {
+          /* and a stair of the plan, with the rail round its hole, is a stair and no furniture */
+          const isPlanStair = I.plan && I.plan.stairs.some((s) => (s.f === f || s.f === f - 1) && Math.hypot(s.x - x, s.z - z) < 0.01);
+          if (!isThinBanner && !isPlanWall && !isPlanStair) {
             items.push({ x, y, z, a, box });
           }
         }
