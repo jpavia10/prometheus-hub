@@ -7,6 +7,7 @@ import { DEFAULT_NEIGHBOR_LANDS } from "./other-lands-influence.js";
 
 export const VERSION=1, HOME="joseph";
 export const SLOTS=["home","second","third","sandbox"];
+export const campaignKey=(guest,slot)=>(guest?"ph.guest.":"ph.")+"fort.campaign."+slot+".current";
 const oldIds=new Map([["land_astra_mark","rivergate"],["land_duet_vale","lantern_vale"],
   ["land_claude_ridge","ironwood"],["land_glass_spire","glass_reach"]]);
 const known=new Map(DEFAULT_NEIGHBOR_LANDS.map(l=>[l.id,l]));
@@ -28,6 +29,8 @@ function validateRealm(realm,slot) {
   if(!state||state.version!==VERSION)fail("requires another version");
   if(Boolean(state.sandbox)!==(slot==="sandbox"))fail("belongs to a different game mode");
   if(state.active!==HOME && !known.has(state.active))fail("has an unknown destination");
+  if(!state.home||state.home.id!==HOME||!state.visits||typeof state.visits!=="object"||
+     !Object.values(realm.res).every(Number.isFinite))fail("has an invalid home record");
   if(!Array.isArray(state.chronicle) || !Array.isArray(state.blueprints))fail("is incomplete");
   const lands=realm.liveSystems?.otherLands?.lands;
   if(!Array.isArray(lands)||lands.length!==known.size||new Set(lands.map(([id])=>id)).size!==known.size)
@@ -35,16 +38,31 @@ function validateRealm(realm,slot) {
   for(const [id,l] of lands){
     if(!known.has(id)||id!==l.id)fail("has an unknown kingdom");
     const c=l.country;
+    if(!c&&state.active===id)fail("has no settlement at the destination");
     if(!c)continue; // New game, before the first council tick.
     if(c.version!==1 || !Array.isArray(c.sites) || c.sites.length!==4 || !c.stock ||
       !Number.isInteger(c.day) || !Object.values(c.stock).every(n=>Number.isFinite(n)&&n>=0))
       fail("has unreadable stores");
-    if(c.settlement && (!Array.isArray(c.people)||!Array.isArray(c.households)||
-      !Array.isArray(c.settlement.buildings)||c.people.length!==c.population))
+    if(!c.settlement){
+      if(state.migratedFrom!=="pre-campaign")fail("has a missing settlement");
+      continue;
+    }
+    if(!Array.isArray(c.people)||!Array.isArray(c.households)||!Array.isArray(c.settlement.buildings)||
+      c.people.length!==c.population||!c.homes?.length||!Array.isArray(c.chronicle)||
+      c.settlement.buildings.some(b=>b.owner!==id||!Number.isInteger(b.x)||!Number.isInteger(b.y))||
+      c.sites.some(s=>!Number.isInteger(s.at)||s.at<0||s.at>=96*96||!Object.hasOwn(c.stock,s.good)))
       fail("has an incomplete settlement");
+    const ids=new Set(c.people.map(p=>p.id));
+    const members=c.households.flatMap(h=>h.members);
+    if(ids.size!==c.population||members.length!==c.population||new Set(members).size!==ids.size||
+       !members.every(id=>ids.has(id)))fail("has an incomplete household");
+    if(c.convoy&&(!["outbound","offering","unloading","return"].includes(c.convoy.phase)||
+      !c.convoy.people?.every(p=>ids.has(p))||!(c.convoy.days>0)||!Number.isFinite(c.convoy.at)||
+      !(c.convoy.units>=0)||!Object.hasOwn(c.stock,c.convoy.good)))fail("has an invalid shipment");
   }
   const j=state.journey;
   if(j && (!known.has(j.landId)||!["out","back"].includes(j.direction)||
+      !Array.isArray(j.people)||!Array.isArray(j.army)||!j.cargo||!Object.values(j.cargo).every(n=>Number.isFinite(n)&&n>=0)||
       !Number.isFinite(j.at)||!(j.duration>0)||!Number.isFinite(j.duration)))fail("has an invalid journey");
   if(state.active!==HOME&&j&&state.active!==j.landId)fail("has an inconsistent route");
 }
@@ -86,8 +104,7 @@ export function migrateCampaign(source,slot){
 
 export function campaignStore(storage,guest=false,slot="home"){
   if(!SLOTS.includes(slot))fail("slot does not exist");
-  const prefix=(guest?"ph.guest.":"ph.")+"fort.campaign."+slot+".";
-  const key=prefix+"current";
+  const key=campaignKey(guest,slot),prefix=key.slice(0,-"current".length);
   let raw=storage.getItem(key);
   const data=raw===null?{version:VERSION,revision:0,fort:null,realm:null}:JSON.parse(raw);
   if(data?.version!==VERSION||!Number.isSafeInteger(data.revision))fail("requires another version");
@@ -102,6 +119,7 @@ export function campaignStore(storage,guest=false,slot="home"){
   }
   return {
     slot,temporary:!!storage.temporary, vaultName:prefix+"backups",
+    get travelling(){return !!data.realm?.campaign?.journey;},
     get active(){return data.realm?.campaign?.active||HOME;},
     get revision(){return data.revision;},
     get hasLegacy(){return !!(storage.getItem(SAVE)||storage.getItem(KEY));},

@@ -628,7 +628,7 @@ export function installFortLiveUI({
     sheet(
       "other-lands-influence",
       "Other Lands & Influence",
-      el("p", { class: "fine" }, `Computer-AI rulers · lazy-instantiated maps (${PROVISIONAL_STATUS}).`),
+      el("p", { class: "fine" }, `Trade envoys carry gold to a neighbouring ruler and return by the same route.`),
       ...rows,
       el("h3", {}, "Non-Lethal Population Outlets"),
       el("p", { class: "fine" }, outletList),

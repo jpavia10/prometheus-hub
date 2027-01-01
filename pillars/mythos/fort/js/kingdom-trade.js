@@ -4,7 +4,7 @@
    Quantities, prices, stop durations and margins are provisional. */
 import { DAY, xy } from "./kingdom-council.js";
 import { ANCHORAGE, CHANNEL, PASSES } from "./kingdom-land.js";
-import { assignWork } from "./kingdom-settlement.js";
+import { assignWork, localXY } from "./kingdom-settlement.js";
 import { along } from "./routes.js";
 import { sum, aboard } from "./goods.js";
 
@@ -26,6 +26,7 @@ export const deliveryAt=gate=>drop[gate];
 export function makeTrade(council,R){
   for(const [i,{c,map}] of council.realms.entries()){
     map.path=measure(map.trail(map.port).map(xy));
+    if(map.channel.length>1)map.seaway=measure(map.channel.map(xy));
     c.ready??=R.t+3+i*11;
   }
   function blocked(realm){
@@ -109,32 +110,71 @@ export function makeTrade(council,R){
 
 // Trace exactly one continuous trip between the issuing capital, the
 // boundary on its own chart, the corresponding Fort edge and the landing.
-export function track(r,now){
-  const {map,c}=r,q=c.convoy;
-  if(!q) return null;
-  const gate=map.p.gate, sea=gate==="sea", path=paths[gate];
-  const back=q.phase==="return", travel=back||q.phase==="outbound";
-  const leg=travel ? clip((now-q.at)/(q.days*DAY)) : 1, progress=back?1-leg:leg;
-  const unload=q.phase==="unloading"?clip((now-q.at)/transfer):0;
+// The same route runs from a foreign capital (0) through the border (.5)
+// to the home landing (1), in either direction. Ships transfer to the road
+// at the port. Chart coordinates are projected into only the active scene.
+export function position(r,progress,back,goods={},unload=0,travel=true){
+  const {map}=r,gate=map.p.gate,sea=gate==="sea",path=paths[gate];
+  const sign=back?1:-1;
   if(progress<.5){
-    const [x,y]=along(map.path,map.path.L*(1-progress*2));
-    return {foreign:true,x,y,back,sea};
+    const f=clip(progress*2), sailing=sea&&map.seaway&&f>=.5;
+    const route=sailing?map.seaway:map.path;
+    const t=sea&&map.seaway?(sailing?2*f-1:1-2*f):1-f;
+    const [x,y,dx,dy]=along(route,route.L*t),dir=sailing?-sign:sign;
+    return {foreign:true,x,y,dx:dx*dir,dy:dy*dir,sea:!!sailing,back,travel,unload:0,goods};
   }
   const d=sea?0:12;
   const [x,y,dx,dy]=along(path,d+(path.L-d)*smooth(2-2*progress));
-  const sign=back?1:-1, [tx,ty]=drop[gate];
-  const [ax,ay]=sea?ANCHORAGE:[x,y];
+  const [tx,ty]=drop[gate], [ax,ay]=sea?ANCHORAGE:[x,y];
   return {foreign:false,x,y,dx:dx*sign,dy:dy*sign,sea,back,travel,unload,
-    cargo:[ax+(tx-ax)*unload,ay+(ty-ay)*unload], goods:q.units?{[shipment(q.good)]:q.units}:{gold:q.paid}};
+    cargo:[ax+(tx-ax)*unload,ay+(ty-ay)*unload],goods};
+}
+export function track(r,now){
+  const q=r.c.convoy;
+  if(!q)return null;
+  const back=q.phase==="return", travel=back||q.phase==="outbound";
+  const leg=travel?clip((now-q.at)/(q.days*DAY)):1;
+  return position(r,back?1-leg:leg,back,q.units?{[shipment(q.good)]:q.units}:{gold:q.paid},
+    q.phase==="unloading"?clip((now-q.at)/transfer):0,travel);
+}
+export function projectTrip(p){
+  if(!p?.foreign)return p;
+  const [x,y]=localXY(p.x,p.y);
+  return {...p,x,y,cargo:[x,y]};
+}
+export function travelPosition(campaign){
+  const j=campaign.passage;
+  if(!j)return null;
+  const t=clip((campaign.R.t-j.at)/j.duration),out=j.direction==="out";
+  return projectTrip(position(campaign.destination,out?1-t:t,out,j.cargo));
+}
+export function* trafficAt(campaign,active){
+  const {R,council}=campaign;
+  for(const r of council.realms){
+    if(active&&active!==r.land.id)continue;
+    const p=track(r,R.t);
+    if(p&&p.foreign===!!active)yield projectTrip(p);
+  }
+  const party=travelPosition(campaign);
+  if(party&&party.foreign===!!active)yield {...party,hero:true};
+  for(const q of R.otherLands.inTransit){
+    const r=campaign.foreign.get(q.landId);
+    if(!r||active&&active!==q.landId)continue;
+    const days=q.arrivalDay-q.departedDay,now=R.t/DAY;
+    if(!(days>0)||now<q.departedDay)continue;
+    const out=now<q.arrivalDay;
+    if(!out&&(!q.returnDay||now<q.returnDay-days||now>=q.returnDay))continue;
+    const t=out?(q.arrivalDay-now)/days:1-(q.returnDay-now)/days;
+    const p=position(r,t,out,out?(q.cargo||(q.goldCost?{gold:q.goldCost}:{})):{});
+    if(p.foreign===!!active)yield projectTrip(p);
+  }
 }
 
-// Use the normal Fort rigs, carrying the same parcel that can be sold.
-export function drawMerchants(council,traffic,T,K,big,now){
-  const S=traffic.S,z=S.cam.z;
+// Normal Fort rigs carry the manifest, regardless of which side is visible.
+export function drawTravellers(campaign,traffic,T,K,big,active=null){
+  const S=traffic.S,z=S.cam.z,now=campaign.R.t;
   if(z<1.7) return;
-  for(const r of council.realms){
-    const trip=track(r,now);
-    if(!trip||trip.foreign) continue;
+  for(const trip of trafficAt(campaign,active)){
     const {x,y,dx,dy,sea,travel,unload,cargo,goods}=trip;
     const h=sea ? -1.2 : traffic.deck(x,y)+.01;
     const [px,py]=S.project(x,h,y);
@@ -156,6 +196,7 @@ export function drawMerchants(council,traffic,T,K,big,now){
       T.push(T.crew("horse"),[hx,traffic.deck(hx,hy)+.01,hy,a],[travel?13:12,phase,.5,K*k*.97],[.18,.09,.04,0]);
       T.push(T.crew("farmer"),[x+dy*.26*k,h,y-dx*.26*k,a],[travel?1:0,phase,.4,K*k],[.13,.10,.07,0]);
     }
+    if(trip.hero)T.push(T.crew("lord"),[x,h+(sea?.25:.24),y,a],[0,phase,.5,K*k],[.22,.07,.04,0]);
     if(unload>0){
       const [u,v]=cargo,water=sea&&traffic.L.heightAt(u,v)<-1.18;
       deck=water?-1.15:traffic.L.heightAt(u,v)+.02;

@@ -180,7 +180,7 @@ export const GROUND_FRAG = /* glsl */`
 in vec3 vW; in float vH; out vec4 outC;
 uniform sampler2D tHeight, tLand, tRoad, tTiles, tField, tFar; uniform vec4 uPlots[6]; uniform vec3 uPlotCol[6]; uniform vec4 uBuild, uSel; uniform vec2 uSelS; uniform float uCss, uPlotLine; uniform vec3 uGrassA, uGrassB, uGrassC;
 uniform float uKingdoms, uWpp, uEyeP; float gW; vec4 nt(vec2 uv, float s){ return textureLod(tNoise,uv,max(0.,log2(256.*s*gW)+.25)); }
-const vec2 ATLAS=vec2(2250.,1500.);
+#define ATLAS vec2(textureSize(tField,0))
 vec3 hx(int n){ return lin(vec3(float((n>>16)&255),float((n>>8)&255),float(n&255))/255.); }
 vec3 blk(vec2 u, vec2 s){ vec2 q=u/s; float r=floor(q.y); q.x+=.5*r+h11(r*3.7)*.35; vec2 c=floor(q), f=fract(q); vec2 e=min(f,1.-f)*s; return vec3(min(e.x,e.y),h21(c+vec2(3.1,7.7)),f.y); }
 const mat2 ROT=mat2(.80,.60,-.60,.80);

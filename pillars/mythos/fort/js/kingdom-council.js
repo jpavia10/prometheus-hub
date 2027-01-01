@@ -38,7 +38,7 @@ export function province(id) {
     yieldAt.stone[i]=cap(h*1.66+.31*n(18,21)-.06);
   }
   // Only open sea connected to a boundary can receive a ship.
-  const ocean=new Uint8Array(size), sea=[];
+  const ocean=new Uint8Array(size), sea=[], seaward=new Int16Array(size).fill(-1);
   for(let i=0;i<size;i++){
     const [x,y]=xy(i);
     if((x===0||y===0||x===SIDE-1||y===SIDE-1)&&height[i]<=0){ocean[i]=1;sea.push(i);}
@@ -47,7 +47,7 @@ export function province(id) {
     const i=sea[j];
     for(const k of [i-1,i+1,i-SIDE,i+SIDE]){
       if(k<0||k>=size||Math.abs(i%SIDE-k%SIDE)>1||ocean[k]||height[k]>0) continue;
-      ocean[k]=1; sea.push(k);
+      ocean[k]=1;seaward[k]=i;sea.push(k);
     }
   }
   // A single flood fill makes the capital, works and gate reachable.
@@ -81,7 +81,13 @@ export function province(id) {
     }
     return at;
   }
-  return {p,height,forest,ocean,center,port,trail,site,yieldAt};
+  // Trace the navigable channel from the harbour to the open boundary.
+  const channel=[];
+  if(gate==="sea"){
+    let i=[port-1,port+1,port-SIDE,port+SIDE].find(k=>ocean[k]);
+    while(i>=0){channel.push(i);i=seaward[i];}
+  }
+  return {p,height,forest,ocean,center,port,trail,site,yieldAt,channel};
 }
 function settle(map,day) {
   const sites=[];
