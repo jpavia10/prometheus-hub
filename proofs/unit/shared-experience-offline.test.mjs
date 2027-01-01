@@ -55,3 +55,16 @@ test('root legacy compatibility redirects without stealing city preview routes',
     assert.deepEqual(calls, legacy ? ['legacy.html' + search + hash] : []);
   }
 });
+
+test('the worker includes Fort’s border crossing modules and excludes the retired six-town map', () => {
+  const context = { self: { addEventListener() {} } };
+  runInNewContext(read('sw.js'), context, { filename: 'sw.js' });
+  const shell = new Set(context.SHELL);
+  const base = 'pillars/mythos/fort/';
+  const graph = moduleClosure([base + 'js/main.js']);
+  assert.ok(graph.has(base + 'js/kingdom-visit.js'));
+  assert.ok(graph.has(base + 'js/inactive-home.js'));
+  const missing = [...graph].filter(path => !shell.has('./' + path));
+  assert.deepEqual(missing, [], 'Offline Fort module gap: ' + missing.join(', '));
+  assert.deepEqual([...shell].filter(path => path.startsWith('./' + base + 'world/')), []);
+});
