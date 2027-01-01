@@ -2640,6 +2640,22 @@ Positives to preserve:
 - **Screenshot:** https://drive.google.com/file/d/1WLL-Z38xSygYCkdUlLgWBGE7U7K9btzZ/view?usp=drivesdk (267346 bytes, MD5 `d9c54859403198d8a0ece85c1aca89ef`).
 - **Acceptance:** Sebastian fresh playtest after fix round plus Joseph Galaxy retry/rating. Implementation alone is not owner acceptance.
 
+
+## Batch 005 approval and merge — 2026-12-31 night (fort207)
+
+- **J-DIRECT:** Joseph approved Batch 005 merge queue and start Batch 006
+  (npc_0201-0240), then explicitly approved processing the reconciled
+  Batch 005 tree despite the execution-risk check.
+- Sebastian audit PASS 9/10: 200 portraits npc_0161-0200, 27 magical /
+  13 core, total 6,541,688 B, avg 32,708 B, max 43,164 B, manifest/hash
+  exact, locked Batches 001-004 untouched. Cumulative 1,000/2,500.
+- Weakness carried to Batch 006: female dwarf distinction much harder at
+  thumbnail; ashkin must not read pale human. Keep 512x512 borderless
+  WebP <=45,000 B, avg ~35 KB, five-stage aging/greying.
+- Sequence landed: Beacon #428 fort205, trailer #456 fort206,
+  Batch 005 fort207. Claude cottage #457 reconciliation separate.
+  Implementation is not owner acceptance.
+
 ## Joseph direct — the cottage looks lazy; all buildings may change and cost more; the staging must be seen (2026-12-31 19:29 to 20:22 PST, to Claude)
 
 Attribution: **J-DIRECT** (typed in Claude's chat, about the cottage of #427 and #444).
@@ -2652,7 +2668,7 @@ Attribution: **J-DIRECT** (typed in Claude's chat, about the cottage of #427 and
 
 > Since you pretty much have it down, it seems like, and I'm not sure what you're doing, maybe just like verification, if that's the case, would you possibly be able to redo multiple buildings in parallel?
 
-- **The cottage.** It was the same model, built slower: a paved slab, then four slabs of mud, then a roof. Now: a trench, field stones up to knee height, the hearth and the paving, oak sills, two curved timbers at each gable, posts, rails and braces, sticks, clay, and one coat of straw. Houses and townhouses are made the same way, with their own straight frames. Status: **built, in a pull request (`claude/fort-cottage`); not merged, not live, not accepted by Joseph.**
+- **The cottage.** It was the same model, built slower: a paved slab, then four slabs of mud, then a roof. Now: a trench, field stones up to knee height, the hearth and the paving, oak sills, two curved timbers at each gable, posts, rails and braces, sticks, clay, and one coat of straw. Houses and townhouses are made the same way, with their own straight frames. Status: **merged as fort208 (PR #457 reconciled onto fort207 main); not accepted by Joseph.**
 - **Approved by this:** every building may be changed, and may cost more where more is in it. The cottage goes from 88 to 135 wood, the house from 120 to 144, the townhouse from 200 to 275 (level 1). Stone stays at 60, 60 and 70.
 - **Staging.** It is there and unchanged; the pictures he was sent were cropped to the house. Pictures of this kind show the staging ground from now on.
 - **Several buildings in parallel:** yes. First the camp (he rated camp building 0/10 the same evening), the lumber camp and the sawmill, the warehouse and the barracks.
