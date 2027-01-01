@@ -81,7 +81,7 @@ test("PR23 Rework: full 500-NPC roster hits exact Joseph-approved 56/44 magical-
     const rec = reg.get(`npc_${String(i).padStart(4, "0")}`);
     assert.match(rec.stages.adult.promptAnchor, /zero premature/i, `${rec.id} adult anchor missing zero-premature-greying cue`);
     assert.match(rec.stages.old_age.promptAnchor, /(silver|frosted|weathered|faded)/i, `${rec.id} old_age anchor missing clear aging shift`);
-    assert.equal(rec.stages.adult.assetMeta.provenance, "pr23_magical_species_rework_v1");
+    assert.match(rec.stages.adult.assetMeta.provenance, /^(pr23_magical_species_rework|pr\d+_batch\d+_magical)_v1$/, rec.id + " provenance " + rec.stages.adult.assetMeta.provenance);
     if (rec.peopleGroup === "dwarf" && rec.gender === "female") {
       femaleDwarfsChecked++;
       assert.match(rec.stages.adult.promptAnchor, /female dwarven proportions/i);

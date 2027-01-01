@@ -1,3 +1,7 @@
+## Sebastian — pre-Astra cleanup · 2027-01-01 · fort222
+
+Joseph direct: fix easy blockers before Astra handoff, no bullshit waste. Implemented (not owner-accepted): hands/eaters from actual people; visible loose-stone gather trips; pending settlers visible; camp cart lanes; first wagon persists; stale CI expectations fixed (GOALS 40, provenance, raid floor test, wood 429, provisional 46). Outstanding/assigned: Claude camp full non-overlap + wagon dismantle/reuse; visible settler walk-in; Joseph Galaxy acceptance fort217-222. Astra lane terrain/scale/inn untouched, terrain not approved. Handoff docs/agents/handoffs/astra-pre-handoff-cleanup-20270101.md.
+
 ## Neon Batch 007 merged · 2027-01-01 · fort221
 
 Batch 007 (npc_0241-npc_0280) PASS 9/10, Joseph approved merge + continue; landed on fort220 as fort221, cumulative 1,400/2,500, .webp.b64 ship format, manifest/index reconciled, tests 6/6. Batch 008 npc_0281-npc_0320 relayed (female dwarf proof, larger female tuskkin tusks, elf ears). Not owner-accepted; Joseph Galaxy/Settlers check owed.

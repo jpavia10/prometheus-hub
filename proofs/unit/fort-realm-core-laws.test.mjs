@@ -33,8 +33,8 @@ test("zero people means zero folk and strictly zero production rates", () => {
   }
 });
 
-test("all 39 GOALS declare envoy-wagon arrival metadata", () => {
-  assert.equal(GOALS.length, 39);
+test("all 40 GOALS declare envoy-wagon arrival metadata", () => {
+  assert.equal(GOALS.length, 40);
   for (const g of GOALS) {
     assert.equal(g.visibleArrival, true, g.id);
     assert.equal(g.arrivalKind, "envoy_wagon", g.id);

@@ -58,7 +58,7 @@ function wagon(T, H, i, q, s, t, size, k) {
   /* it lies on the ground as the ground lies: a little lower where its wheels are */
   T.push(T.kit(BODIES[i]), [x, h + jolt, y, yaw], [0, fr(i * .37 + .17), 0, k]); T.push(T.under, [x, h, y, .30 * k], [.42, 0, 0, 0]); T.push(T.under, [...[at(0, .22)].map(([a, b]) => [a, H(a, b), b])[0], .22 * k], [.3, 0, 0, 0]);
   WHEELS[i].forEach(([v, w], j) => { for (const e of [-1, 1]) { const [X, Y] = at(e * w * k, v * k); T.push(T.kit("millSpinCampWheel"), [X, H(X, Y) + WHEEL_R[i] * k, Y, yaw + PI / 2], [0, fr(j * .3 + e * .2 + .5), s / (WHEEL_R[i] * k) + j + e, k * WHEEL_R[i] / .074]); } });
-  const [hx, hy, ha] = q.horse; for (const e of [-1, 1]) { const X = hx + Math.cos(ha) * e * .098 * k, Y = hy - Math.sin(ha) * e * .098 * k, sd = fr(i * .37 + .17 + e * .2); T.push(T.crew("horse"), [X, H(X, Y), Y, ha], [q.moving ? 13 : 12, q.moving ? s * 27 + i * 7 + e * 1.3 : t * .8 + i * 9 + e, sd, size * .96], HORSE_COATS[(i * 2 + (e > 0 ? 1 : 0)) % 4]); T.push(T.under, [X, H(X, Y), Y, .15 * k], [.38, 0, 0, 0]); }
+  if (q.noHorse) return { at, h: h + jolt }; const [hx, hy, ha] = q.horse; for (const e of [-1, 1]) { const X = hx + Math.cos(ha) * e * .098 * k, Y = hy - Math.sin(ha) * e * .098 * k, sd = fr(i * .37 + .17 + e * .2); T.push(T.crew("horse"), [X, H(X, Y), Y, ha], [q.moving ? 13 : 12, q.moving ? s * 27 + i * 7 + e * 1.3 : t * .8 + i * 9 + e, sd, size * .96], HORSE_COATS[(i * 2 + (e > 0 ? 1 : 0)) % 4]); T.push(T.under, [X, H(X, Y), Y, .15 * k], [.38, 0, 0, 0]); }
   return { at, h: h + jolt };
 }
 /* what is still on it. n: how many of each good */
@@ -129,7 +129,7 @@ export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
     const over=life.down.length===3&&life.gone.length===9&&life.down.every(d=>now0>d.t+strikePlan(op.plan,d.k).T)&&life.gone.every(g=>now0>g.t+40); if (over&&!life.packed&&!seen) life.packed=1; if (life.packed&&V.camp) { V.camp=false; V.dirty=true; }
     if (view) { const down={}; let busy=false; for (const d of life.down) { const P=strikePlan(op.plan,d.k), u=now0-d.t; down["tent"+d.k]=u<0?null:u<P.T&&u>=0?(busy=true,P.S(u)):false; } view.down=life.down.length?down:null; const key=life.down.map(d=>d.k+(now0>=d.t)+(now0>=d.t+strikePlan(op.plan,d.k).T)).join(); if (view.downKey!==key) { view.downKey=key; V.dirty=true; } if (busy&&V.camp&&seen) view.frame(at,H,null,0,{ stock:!!view.stock, tents:true, down }); } }
   if (complete && op.journey && site) moving(crowd,T,H,view,op,at,size,t,put,shown,now0);
-  if (complete && (!op.journey || !site || !V.camp || !seen)) return false;
+  if (complete && (!op.journey || !site || !V.camp || !seen)) { /* fort222: the first wagon stays — saved for the caravan, never vanished (Joseph) */ if (site && op.journey) { const q = { x: at[0] + PARK[0].x, y: at[1] + PARK[0].y, yaw: PARK[0].yaw, s: 0, moving: false, noHorse: true }; if (shown(V.project(q.x, H(q.x, q.y), q.y), 250)) wagon(T, H, 0, q, 0, t, size, k); } return false; }
   const ahead=op.elapsedSec-op.pathStart+(R.acc||0), K=op.walk, plan=op.plan, walking=op.phase==="wagons_pathing" && ahead<K.total, clock=complete?plan.T:Math.max(0,Math.min(plan.T,ahead-K.total)), now=walking||complete?null:goodsAt(plan,clock);
 
   const person=(i,x,y,h,a,act,ph,gear,kk)=>{ if(shown(V.project(x,h,y),125)) put((SPECIES_MODEL[op.refugees[i].species]||SPECIES_MODEL.human)[i%2],x,y,h,a,act,ph,fr(i*.377+.13),CLOTH[i%CLOTH.length],gear,kk); };

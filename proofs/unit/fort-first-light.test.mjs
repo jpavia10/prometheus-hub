@@ -54,13 +54,13 @@ test('A new town owns only what came off its wagons, including after a reload', 
   assert.equal(r.res.stone,66);
   assert.equal(r.res.gold,25);
   assert.equal(r.res.iron,12);
-  assert.equal(r.res.wood,220);
+  assert.equal(r.res.wood,429) /* fort217 manifest: ready-sawn wood for camp+lumber+sawmill */;
   assert.deepEqual(r.opening.summary().stagingTotals,{});
   const bill = costOf('lumber',1);
   for(const [key,qty] of Object.entries(goodsOf(bill,'lumber'))) assert.ok(r.res[key]>=qty,key);
   assert.equal(inspectConservation({ledger:r.opening.ledger}).faults.length,0);
   r = resume(r);
-  assert.equal(r.res.wood,220);
+  assert.equal(r.res.wood,429) /* fort217 manifest: ready-sawn wood for camp+lumber+sawmill */;
   assert.deepEqual(r.opening.transferStagingToStores(r,()=>assert.fail()),{});
   assert.ok(r.pay(bill,1,'lumber'));
   assert.equal(r.res.stone,costOf('sawmill',1).stone);

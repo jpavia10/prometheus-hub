@@ -50,14 +50,14 @@ test("malformed files, missing household members and future saves fail without w
 test("a working town continues without WebGL through warning, road approach, combat and reload",async()=>{
   const disk=town(),a=await load(disk),R=a.C.R;
   assert.equal(a.C.S,undefined);assert.equal(R.w.town().length,4);assert.ok(a.campaign.founded);
-  R.raid={at:70,n:0};
+  R.t=2000;R.raid={at:2070,n:0}; /* past the fort220 first-raid floor: this town is established */
   R.say("fire",{b:R.w.town()[0]});R.say("forced",{x:2497,y:2490});
   assert.deepEqual(a.campaign.state.blueprints.map(b=>b.block.type),["house","gate"]);
   a.advance(12);const j=a.campaign.state.approach;
   assert.ok(j);assert.ok(j.army.length>=2);assert.equal(j.army[0].role,"scout");assert.ok(column(j,j.at)[1]<0);
   assert.equal(a.campaign.alert,"Raiders are approaching home");
   a.C.keep();assert.equal(a.C.bad,false);
-  const b=await load(disk);assert.equal(b.C.R.raid.at,70);assert.deepEqual(b.campaign.state.approach,j);
+  const b=await load(disk);assert.equal(b.C.R.raid.at,2070);assert.deepEqual(b.campaign.state.approach,j);
   b.advance(60);const r=b.C.R;
   assert.ok(r.siege);assert.equal(r.siege.n,j.army.length);
   const attackers=r.men.filter(m=>m.raid);
