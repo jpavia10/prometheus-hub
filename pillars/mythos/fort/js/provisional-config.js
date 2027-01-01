@@ -88,6 +88,19 @@ const REGISTRY = Object.freeze({
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph playtest of loose-stone struggle pace before quarry (fort218)",
   },
+  "settlement.arrival": {
+    /* Joseph, 1 Jan 2027: early new settlers all come from off the map, by boat
+       or caravan, because births are 0-1 years old and useless for a long time;
+       arrivals bring supplies that get unloaded and help progression. Housing
+       vacancy is the trigger, travel takes time (food surplus and the town's
+       good name shorten it, hunger lengthens it), and homes do not fill the
+       instant they stand. Amounts PROVISIONAL, await Joseph playtest. */
+    value: Object.freeze({ earlyPop: 40, travelSeconds: 60, perAdult: Object.freeze({ food: 20, logs: 24, stone: 8, gold: 3 }) }),
+    unit: "settler_arrival",
+    section: "Section 3",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph playtest of settler travel delay, early-population birth gate and per-adult arrival supplies (fort219)",
+  },
   "opening.camp_build_cost": {
     value: Object.freeze({ logs: 10, planks: 16, beams: 6, stone: 8 }),
     unit: "materials",

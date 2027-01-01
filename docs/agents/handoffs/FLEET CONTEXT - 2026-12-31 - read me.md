@@ -1,5 +1,28 @@
 # FLEET CONTEXT — 2026-12-31 — read me
 
+## JOSEPH DIRECT — 2027-01-01 11:31 PST — EARLY SETTLERS FROM OFF THE MAP (fort219)
+
+- J-DIRECT: births are 0-1 and useless for a long time; all new settlers at
+  the beginning come from off the map by boat or caravan and bring supplies
+  that get unloaded to help progression. Housing must not fill instantly.
+- Audit: folk was beds-derived and people materialized in homes (50%
+  newborn, else instant migrant household, no travel/supplies).
+- fort219 implemented (NOT owner-accepted): vacancy trigger -> travelling
+  party -> travel delay (base 60s provisional settlement.arrival; hunger
+  slower, food surplus + good name faster) -> one household arrives by boat
+  (dock) or caravan, unloads per-adult food20/logs24/stone8/gold3 into
+  stores, origin-logged offmap_arrival. No births below pop 40; early
+  households adult-heavy (max one child). En-route persists on reload; no
+  supplies on first fill/reload.
+- Owed: visible caravan/boat walk-in + unloading animation (Claude camp /
+  Astra); labor follows arrivals not beds. Realism proposals in ledger:
+  travel seasons, family skills, supplies consumed en route, housing/food/
+  jobs gating, boat vs road, departure when conditions bad, children aging/
+  apprenticeships, disease/quarantine later — Sebastian proposals, not
+  Joseph-approved.
+- Logging check Joseph requested: camp 2.5/10, fort217, fort218 entries
+  verified present in ledger + this brief + SHARED_LOG + Drive.
+
 ## JOSEPH DIRECT — 2027-01-01 10:05 PST — STONE STRUGGLE UNTIL QUARRY (fort218)
 
 - J-DIRECT: make them struggle, collect stone randomly until quarry.

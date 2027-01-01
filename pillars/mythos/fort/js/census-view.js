@@ -226,7 +226,7 @@ export function computeTownCensus(R) {
     let kind = "move";
     if (/was born/i.test(text)) { kind = "birth"; birthsCount++; }
     else if (/died|fell in battle/i.test(text)) { kind = "death"; deathsCount++; }
-    else if (/moved in/i.test(text)) { kind = "arrival"; arrivalsCount++; }
+    else if (/moved in|came by (caravan|boat)/i.test(text)) { kind = "arrival"; arrivalsCount++; }
     return { year: Math.floor(yr), text, kind };
   });
   const totalGraves = Array.isArray(R?.graves?.L) ? R.graves.L.length : 0;

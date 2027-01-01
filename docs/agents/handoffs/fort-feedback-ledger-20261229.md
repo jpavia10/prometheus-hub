@@ -8,6 +8,56 @@ are preserved — not sanitized into vague suggestions, nothing silently omitted
 Status per item: outstanding / assigned / implemented / verified / owner-accepted.
 Implementation alone is NOT owner acceptance.
 
+## Joseph — Direct · 2027-01-01 11:31 PST · early settlers come from off the map (fort219)
+
+- J-DIRECT, verbatim substance: "all of the new settlers since people who are
+  born are you know zero and one years old they're not useful for a long time.
+  All the new settlers at the beginning of the game should come from off the
+  map whether that be on a boat or a caravan. And when they arrive have them
+  bring supplies with them that get unloaded to help like the progression."
+- Joseph follow-up: housing capacity should not fill instantly; wants realism
+  suggestions and everything logged (suspected recent items not logged —
+  verified below, they are).
+- Sebastian audit (separate from Joseph direction): population was
+  beds-derived (realm.js folk = beds - army) and Villagers.settle() created
+  people instantly inside homes — 50% a newborn to a resident couple, else a
+  migrant household materializing with no travel, no boat/caravan, no
+  supplies. Pop-in, against core law and Joseph's direction.
+- Recommendation adopted for implementation: housing vacancy is the trigger
+  (beds > people sets a party travelling), travel takes time modified by
+  food surplus/hunger and the town's good name (mood), one household per
+  arrival, supplies unload into stores on arrival. Not instant fill.
+- Implemented fort219 (implemented, NOT owner-accepted; Joseph Galaxy
+  re-play decides): provisional settlement.arrival (registry 45) — earlyPop
+  40 (no births below it, migrant households adult-heavy, at most one
+  child), travelSeconds 60 base (hunger x1.5, food surplus x0.85, mood
+  factor 0.65-1.15), per-adult supplies food20/logs24/stone8/gold3 unloaded
+  via storeGoods + origin ledger offmap_arrival settler_caravan/settler_boat
+  (boat when a dock stands, caravan otherwise). Toast + chronicle say how
+  they came and that supplies unloaded. En-route party persists across
+  reload (arriveIn); first filling/reload grants no supplies. Stale fort217
+  manifest test expectation fixed (beams134/planks163).
+- Still owed / assigned: visible physical arrival — caravan/boat entering
+  the map, settlers walking to their home, supplies visibly unloaded
+  (Claude camp lane / Astra world); workforce (folk) still beds-derived, so
+  labor should follow arrivals, not beds; visible loose-stone collectors
+  (fort218) same family of debt.
+- Realism suggestions filed for Joseph/fleet (Sebastian proposals, NOT
+  Joseph-approved): travel seasons (winter/storm delays, spring surge);
+  family composition + skills (arriving trades fill town gaps, named
+  specialties); supplies consumed en route (longer/harsher journey = less
+  unloaded, or they arrive hungry); housing/food/jobs gating (vacancy +
+  food surplus + open jobs attract, shortage deters); boat vs road (dock/
+  harbor = faster, larger parties, different goods; road = wagons that can
+  stay/be dismantled per camp feedback); departure if conditions bad
+  (hunger/raids/no beds -> families leave by caravan, visible); children
+  aging into work at 14 with apprenticeships; disease/quarantine later
+  (arrivals inspected/held at gate when sickness is in town or abroad).
+- Logging verification (Joseph asked): camp 2.5/10 entry below (2027-01-01
+  09:21 PST, this ledger + brief + Drive screenshot), fort217 beams/math/
+  manifest entry (09:24 PST), fort218 stone entry (10:05 PST) — all present
+  in this ledger, the fleet brief, SHARED_LOG, and Drive mirrors.
+
 ## Joseph — Direct · 2027-01-01 10:05 PST · stone struggle until quarry (fort218)
 
 - J-DIRECT verbatim: "What do you recommend. We can also make them struggle

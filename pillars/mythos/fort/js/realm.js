@@ -738,6 +738,12 @@ export class Realm {
   draw(goods, p = this.res) { const out = {}; let miss = 0; for (const g in goods) { const n = goods[g]; if (!WOOD.includes(g)) { p[g] -= n; out[g] = n; continue; } const k = Math.min(n, p[g]); p[g] -= k; if (k > 0) out[g] = (out[g] || 0) + k; miss += n - k; } for (const w of WOOD) { if (miss <= 0) break; const k = Math.min(miss, p[w]); p[w] -= k; if (k > 0) out[w] = (out[w] || 0) + k; miss -= k; } return out; }
   /* what can be picked out of the remains (Joseph, 23 Dec: "you don't get all the resources back. It's kind of like scavenging"). Dressed stone lasts, timber splits, and what was paid in gold and food is gone */
   salvage(cost) { const o = {}; for (const r in cost) { const n = Math.floor(cost[r] * (SCRAP[r] || 0)); if (n) o[r] = n; } return o; }
+  /* Joseph, 1 Jan 2027: new settlers come from off the map by boat or caravan and
+     unload supplies that help progression (villagers.js came()). The goods enter
+     the stores through the same binding-capacity path as goal gifts, origin-logged
+     as an off-map arrival; the arrival event is what a future walk-in/unloading
+     animation hangs off. Returns what was actually accepted. */
+  settlerArrival(goods, meta = {}) { const mode = meta.mode === "boat" ? "boat" : "caravan", { accepted } = storeGoods(this, goods, { mode: "strict" }); if (this.originLedger) for (const [g, q] of Object.entries(accepted)) if (q > 0) this.originLedger.recordCreation({ commodity: g, qty: q, originType: "offmap_arrival", originRef: { eventId: "settler_" + Math.floor(this.t || 0) + "_" + mode, arrivalKind: "settler_" + mode }, location: { kind: "warehouse", id: "main" }, tick: Math.floor(this.t || 0) }); this.say("arrival", { kind: "settler_" + mode, mode, goods: accepted, people: meta.people || 0, adults: meta.adults || 0 }); return accepted; }
   refund(cost, part = .5) { if (this.free || !cost) return; const o = {}; for (const r in cost) { const n = Math.floor(cost[r] * part); if (n > 0) o[r] = n; } storeGoods(this, o, { mode: "keep" }); }
   audit() { return inventoryAudit(this); }
   storage() { return allocateStorage(this); }
