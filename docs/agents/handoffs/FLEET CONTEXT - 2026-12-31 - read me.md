@@ -701,3 +701,8 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 
 - **SEB negatives, outstanding:** wall objective demands impossible sprawl for the young town's stage/footprint; gate placement blocked with no snap to/replace of a wall tile; 'send home' label disbands soldiers instead of recalling them to garrison; night too dark to read town/ghosts; market income abstract with no visible trade causing the gold.
 - **SEB positives:** wall ring preview shows perimeter + cost before committing; market ledger accounting clear; confirmation step prevents accidental commits; night fort payoff — lit walled settlement against the dark reads as a place worth defending. Full detail in feedback ledger, Batch 8 section. Implementation is not owner acceptance.
+
+## Playtest Batch 9 logged (2026-12-31)
+
+- **SEB negatives, outstanding:** wall stuck at 29/30 with north arc built, south open, and gate unresolved — enclosure counting/missing-segment/gate seating still opaque; night too long and time-speed controls never taught; supplies deficits appear with no guidance on cause or fix; minimap blank (recurrence from fresh start/reload).
+- **SEB positives:** replacement soldier trained through the barracks flow after the defender loss; completed north wall arc looks great as a real fortification; resources compounding as production chains come online. Full detail in feedback ledger, Batch 9 section. Implementation is not owner acceptance.
