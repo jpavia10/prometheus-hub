@@ -25,7 +25,7 @@ Small parts are in `realm.js`, `haul.js`, `trades.js`, `army.js`, `main.js`, `si
 
 ## How long it takes, and how fast it is
 
-`node tools/fort/beacon.mjs` plays a grown and a small town day after day, 45 minutes a day at the screen. @@DAYSLONG@@
+`node tools/fort/beacon.mjs` plays a grown and a small town day after day, 45 minutes a day at the screen. The grown town (214 people) had all ten stages after 24 days, 2.2 to 2.5 days each. The small one (40 people) took 40 days, about 4 each. Nobody went hungry for it.
 
 At night, the town of 177 pieces at 384 x 832 on a machine without a graphics chip, milliseconds for a picture (the quickest of two rounds):
 
