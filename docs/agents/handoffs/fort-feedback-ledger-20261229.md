@@ -2095,3 +2095,40 @@ Note: Batch 9 was already filed (PR #422) before this append; items below are on
 - **Build search** — searching the build menu by name/need finds the right building fast (already noted in Batches 2–5; confirmed again here as the reliable way to locate unguided buildings like the clothes/tools producers above — search works, guidance is the gap).
 - **Hour panel** — the hour/time panel is clear and useful once found; the defect is discoverability of speed controls (above), not the time readout itself.
 - **Dawn productive** — once dawn arrives the town becomes productive and readable again: work resumes, production chains move, and the settlement reads as alive — the day phase works; night length/readability and speed access are what need fixing, not the cycle's payoff.
+
+## Sebastian playtest findings — Batch 11, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; camera/zoom, construction queue, iron supply, raid, world map, time speed).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+
+### Negative findings
+
+1. **Camera zoom makes the town vanish; Joseph stranded in the woods** — zooming the camera caused the town to vanish from view and left Lord Joseph stranded out in the woods with no clear way back to the settlement. This continues the Batch 10 camera-lost-in-fog failure in a new form: zoom must keep the town anchored/findable (zoom toward the settlement or a labelled return-to-town control that always works), and Joseph's position must never become a stranding the player cannot recover from.
+2. **Two builders are the construction bottleneck** — construction throughput is capped by only two builders, so queued building work waits on builder availability rather than on resources or player decisions. If builder count is a real constraint it must be visible (who is building what, what is queued behind them) and growable through a guided path (more builders as population/housing grows), instead of silently serialising every project.
+3. **Iron starvation with the mine unguided** — iron ran out/starved production while the mine that resolves it was never guided to: no Next objective or deficit-to-building path led from 'no iron' to 'build/assign a mine'. Same pattern as clothes/tools (Batch 10): every supply deficit must name its producing building and worker and connect to guidance, so a starved chain is a decision, not a dead end.
+4. **Raid auto-won unseen; wall still 29/30** — a raid was auto-won without the player seeing the fight (continuing the invisible-combat findings of Batches 3 and 7), and the wall objective remained stuck at 29/30 (Batches 9–10). A raid the player neither sees nor influences, against a wall whose missing segment is still unexplained, gives no defensive gameplay: combat must be visible and controllable, and the enclosure objective must highlight exactly what is missing.
+
+### Positive findings
+
+- **World map wow** — the world map genuinely wowed: the wider world reads as a place worth expanding into, which is the strategic-layer payoff the design promises. Preserve that first-impression impact as kingdoms/trade connect to it.
+- **Queue toast remedy** — the construction-queue toast that names the remedy (what is waiting and what unblocks it) works: it turns a stall into an actionable next step. This is the pattern deficits and bottlenecks above should follow.
+- **Costs transparent** — building/action costs are transparent before committing; the player can plan around real numbers instead of discovering them after placement.
+- **3x speed playable** — at 3x the game remains playable and readable, so faster time is a viable way through slow phases once the speed controls are discoverable in the main HUD (Batch 10: currently buried in dev cheats).
+- **Economy compounding** — the economy continues to compound as production chains come online (continuing Batch 9); growth rewards the buildings placed even where individual income causes remain abstract.
+
+## Sebastian playtest findings — Batch 12, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; resource balance, construction queue, town hall guidance, mine chain, food subtypes).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: Batch 11 is filed in the section above; items below are only what Batch 12 adds, cross-referenced where they continue an earlier defect rather than duplicating it.
+
+### Negative findings
+
+1. **Wood collapse while stone-rich** — wood stock collapsed even as stone stayed plentiful, so the town was simultaneously rich and starved depending on the resource, with no guidance surfacing the imbalance before it bit. Resource health must be readable at a glance per chain (production vs consumption vs stock), and a collapsing staple must warn early with its remedy — more lumber capacity/workers, rebalanced spending — the way the queue toast names its remedy (Batch 11), instead of the player discovering an empty woodpile after the fact.
+2. **Construction queue catch-22** — the construction queue can deadlock against itself: queued work waits on capacity/resources that only queued work would provide, so nothing advances and the player has no obvious lever to break the stall (continues the two-builder bottleneck, Batch 11). The queue must detect a self-blocking state, say plainly what is waiting on what, and offer a way out — reprioritise, cancel, or assign more builders — rather than silently serialising into a standstill.
+3. **Town hall unguided** — the town hall, the central progression/age gate, has no guidance chain leading to it: no Next objective or deficit-to-building path tells the player when or why to build/upgrade it, even though unlocks hang off it. Same unguided pattern as clothes/tools (Batch 10) and the mine (Batch 11), but worse for the building progression depends on: guidance must name the town hall step, its prerequisites, and what it unlocks, before the player stalls against locked content with no explanation.
+
+### Positive findings
+
+- **Mine chain works once found** — once located/built, the mine chain functions: iron production comes online through a readable extraction chain, so the Batch 11 iron starvation is a guidance failure, not a broken system. Preserve the chain; fix the path that leads players to it.
+- **Food subtypes** — food is tracked in subtypes rather than one abstract number, giving the food economy texture (what people actually eat/store) that a single counter cannot. Keep subtype accounting visible in storage/census so variety, shortages of a specific food, and trade value can be read at a glance.

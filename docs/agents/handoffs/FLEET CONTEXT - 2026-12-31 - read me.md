@@ -711,3 +711,13 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 
 - **SEB negatives, outstanding:** camera lost in fog and go-back/home control fails to return to town (no reliable recovery; compounds blank minimap); wall still 29/30 after building south segments — count does not move and missing segment is never highlighted; time-speed controls buried in dev cheats instead of labelled main-HUD player controls; clothes/tools supply chains unguided (deficit with no Next-objective path to the producing building/worker). Batch 9 was already filed in PR #422 — this section adds only Batch 10, no duplication.
 - **SEB positives:** build search fast/reliable (confirmed again); hour/time panel clear once found; dawn productive — work resumes and town reads alive, so the day phase payoff works. Full detail in feedback ledger, Batch 10 section. Implementation is not owner acceptance.
+
+## Playtest Batch 11 logged (2026-12-31)
+
+- **SEB negatives, outstanding:** camera zoom makes the town vanish and strands Lord Joseph in the woods with no clear way back (continues Batch 10 camera-lost failure); only two builders cap construction throughput with the queue/bottleneck not visible or growable through guidance; iron starvation while the mine is unguided (no deficit-to-building path, same pattern as clothes/tools Batch 10); raid auto-won unseen and wall still stuck at 29/30 — no visible/controllable defensive gameplay and the missing wall segment still unexplained.
+- **SEB positives:** world map genuinely wows — the wider world reads as a place worth expanding into; queue toast naming the remedy turns a stall into an actionable step (the pattern deficits should follow); costs transparent before committing; 3x speed remains playable/readable once controls are discoverable; economy keeps compounding. Full detail in feedback ledger, Batch 11 section. Implementation is not owner acceptance.
+
+## Playtest Batch 12 logged (2026-12-31)
+
+- **SEB negatives, outstanding:** wood stock collapsed while stone stayed plentiful — rich and starved at once with no early imbalance warning or remedy; construction queue catch-22 — queued work waits on what only queued work provides, deadlocking with no lever to break it (continues Batch 11 two-builder bottleneck); town hall unguided — no Next-objective path to the central progression gate or what it unlocks (same unguided pattern as clothes/tools Batch 10 and mine Batch 11).
+- **SEB positives:** mine chain works once found — iron starvation is a guidance failure, not a broken system; food subtypes give the food economy real texture beyond one abstract counter. Full detail in feedback ledger, Batch 12 section. Implementation is not owner acceptance.
