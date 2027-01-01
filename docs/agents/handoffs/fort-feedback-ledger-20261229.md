@@ -2076,3 +2076,22 @@ Status: **outstanding / assigned — implementation is not owner acceptance.**
 - **Replacement soldier trained** — after losing a defender, training a replacement worked through the barracks flow; the military pipeline (train → replace losses) functions end to end.
 - **North wall looks great** — the completed north wall arc reads as a real fortification and looks great; the wall art/massing payoff is there when the ring actually gets built.
 - **Resources compounding** — resource stocks are compounding as production chains come online; the economy's growth curve is starting to reward the buildings placed, even where individual income causes remain abstract (Batch 8).
+
+## Sebastian playtest findings — Batch 10, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; dawn after the long night, wall/gate retry, supply chains).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: Batch 9 was already filed (PR #422) before this append; items below are only what Batch 10 adds, cross-referenced where they continue a Batch 8/9 defect rather than duplicating it.
+
+### Negative findings
+
+1. **Camera lost in fog, 'go back' fails** — the camera got lost in fog away from the town and the go-back/home control did not return the view to the settlement, leaving the player stranded looking at fog with no reliable way home (compounds the blank minimap, Batch 9). There must always be a working, labelled return-to-town control, and fog must not be able to swallow the camera with no recovery.
+2. **Wall still 29/30 after building south segments** — after adding segments on the open south side (Batch 9: north arc built, south open), the count stayed at 29/30, so building more wall did not move the objective and nothing said which segment the counter actually wants. This proves the count is not simply 'segments built': the objective must highlight the exact missing segment(s), state whether the ring encloses, and explain why added segments did not count.
+3. **Speed controls buried in dev cheats** — the time-speed controls exist but are buried in a dev/cheats surface instead of the normal player UI, so a player sitting through the long night (Batch 9) has no discoverable way to speed time. Pause/speed are core player controls: labelled, in the main HUD, taught in opening guidance; dev cheats stay separate in the sandbox.
+4. **Clothes/tools supply chains unguided** — continuing Batch 9's unguided supplies deficits: clothes and tools are needed (households/soldiers) but no guidance chain leads to producing them — no Next objective, no 'build X / assign Y' path from deficit to fix. Each supply need must connect to its production chain in guidance the way lumber → sawmill → houses is guided, with the deficit naming the building/worker that resolves it.
+
+### Positive findings
+
+- **Build search** — searching the build menu by name/need finds the right building fast (already noted in Batches 2–5; confirmed again here as the reliable way to locate unguided buildings like the clothes/tools producers above — search works, guidance is the gap).
+- **Hour panel** — the hour/time panel is clear and useful once found; the defect is discoverability of speed controls (above), not the time readout itself.
+- **Dawn productive** — once dawn arrives the town becomes productive and readable again: work resumes, production chains move, and the settlement reads as alive — the day phase works; night length/readability and speed access are what need fixing, not the cycle's payoff.
