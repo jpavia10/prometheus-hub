@@ -1,0 +1,130 @@
+/* One atomic campaign per slot. Mine still speaks its compact tile codec,
+   Realm still owns simulation saves. Both live inside the same revision.
+   No cloud credentials, prototype keys or six-town saves are modified. */
+import { KEY, decode } from "./store.js";
+import { SAVE } from "./realm.js";
+import { DEFAULT_NEIGHBOR_LANDS } from "./other-lands-influence.js";
+
+export const VERSION=1, HOME="joseph";
+export const SLOTS=["home","second","third","sandbox"];
+const oldIds=new Map([["land_astra_mark","rivergate"],["land_duet_vale","lantern_vale"],
+  ["land_claude_ridge","ironwood"],["land_glass_spire","glass_reach"]]);
+const known=new Map(DEFAULT_NEIGHBOR_LANDS.map(l=>[l.id,l]));
+const fail=reason=>{throw new Error("Campaign "+reason+". The original has been left in place.");};
+export const slotFrom=url=>SLOTS.includes(url.get("campaign"))?url.get("campaign"):"home";
+
+function validateFort(fort){
+  if(!fort)return;
+  const data=decode(JSON.stringify(fort));
+  if(data.up.size!==fort.up.length)fail("has duplicate or unsupported buildings");
+  for(const b of data.up.values()) if(![b.x,b.y].every(v=>Number.isInteger(v)&&v>=2125&&v<2875))
+    fail("contains an invalid site");
+}
+function validateRealm(realm,slot) {
+  if(!realm)return;
+  if(realm.v!==1 || !Number.isFinite(realm.t) || realm.t<0 || !realm.res ||
+    !Array.isArray(realm.men))fail("has an unreadable home");
+  const state=realm.campaign;
+  if(!state||state.version!==VERSION)fail("requires another version");
+  if(Boolean(state.sandbox)!==(slot==="sandbox"))fail("belongs to a different game mode");
+  if(state.active!==HOME && !known.has(state.active))fail("has an unknown destination");
+  if(!Array.isArray(state.chronicle) || !Array.isArray(state.blueprints))fail("is incomplete");
+  const lands=realm.liveSystems?.otherLands?.lands;
+  if(!Array.isArray(lands)||lands.length!==known.size||new Set(lands.map(([id])=>id)).size!==known.size)
+    fail("has an incomplete atlas");
+  for(const [id,l] of lands){
+    if(!known.has(id)||id!==l.id)fail("has an unknown kingdom");
+    const c=l.country;
+    if(!c)continue; // New game, before the first council tick.
+    if(c.version!==1 || !Array.isArray(c.sites) || c.sites.length!==4 || !c.stock ||
+      !Number.isInteger(c.day) || !Object.values(c.stock).every(n=>Number.isFinite(n)&&n>=0))
+      fail("has unreadable stores");
+    if(c.settlement && (!Array.isArray(c.people)||!Array.isArray(c.households)||
+      !Array.isArray(c.settlement.buildings)||c.people.length!==c.population))
+      fail("has an incomplete settlement");
+  }
+  const j=state.journey;
+  if(j && (!known.has(j.landId)||!["out","back"].includes(j.direction)||
+      !Number.isFinite(j.at)||!(j.duration>0)||!Number.isFinite(j.duration)))fail("has an invalid journey");
+  if(state.active!==HOME&&j&&state.active!==j.landId)fail("has an inconsistent route");
+}
+export function newState(sandbox=false){
+  return {version:VERSION,active:HOME,sandbox,journey:null,chronicle:[],blueprints:[],
+    home:{id:HOME,geography:"hearthvale-1",culture:"Refugees",ruler:"lord",camera:null},
+    visits:{},migratedFrom:null};
+}
+// Explicit import only. Preserve the source, refuse to strand a caravan or
+// convert a change list whose missing shared pieces cannot be reconstructed.
+export function migrateCampaign(source,slot){
+  const out=structuredClone(source);
+  if(out?.v!==1||(!out.realm&&!out.fort))fail("backup is unreadable");
+  validateFort(out.fort);
+  const r=out.realm;
+  if(r&&!r.campaign){
+    if(slot==="sandbox")fail("cannot import a normal town into the sandbox");
+    if(Object.keys(r.ventures?.runs||{}).length)fail("has a caravan on an old road");
+    r.campaign={...newState(),migratedFrom:"pre-campaign"};
+    delete r.tribute;delete r.ventures;delete r.envoys;
+    const diplomacy=r.liveSystems?.otherLands;
+    if(diplomacy){
+      const rename=id=>oldIds.get(id)??id;
+      diplomacy.lands=diplomacy.lands.map(([key,land])=>{
+        const id=rename(key);
+        delete land.isTemporaryAlterEgo;
+        return [id,{...land,...known.get(id),spawned:false}];
+      });
+      for(const item of [...diplomacy.inTransit||[],...diplomacy.edgeEvents||[]])
+        if(item.landId)item.landId=rename(item.landId);
+    }else{
+      r.liveSystems??={version:1};
+      r.liveSystems.otherLands={lands:DEFAULT_NEIGHBOR_LANDS.map(l=>[l.id,{...l}])};
+    }
+  }
+  validateRealm(r,slot);
+  return out;
+}
+
+export function campaignStore(storage,guest=false,slot="home"){
+  if(!SLOTS.includes(slot))fail("slot does not exist");
+  const prefix=(guest?"ph.guest.":"ph.")+"fort.campaign."+slot+".";
+  const key=prefix+"current";
+  let raw=storage.getItem(key);
+  const data=raw===null?{version:VERSION,revision:0,fort:null,realm:null}:JSON.parse(raw);
+  if(data?.version!==VERSION||!Number.isSafeInteger(data.revision))fail("requires another version");
+  validateFort(data.fort);validateRealm(data.realm,slot);
+  function replace(fort,realm){
+    if(storage.getItem(key)!==raw)fail("has changed in another tab");
+    const next={...data,revision:data.revision+1,fort,realm};
+    const text=JSON.stringify(next);
+    storage.setItem(key,text);
+    if(storage.getItem(key)!==text)fail("could not be verified");
+    raw=text;Object.assign(data,next);
+  }
+  return {
+    slot,temporary:!!storage.temporary, vaultName:prefix+"backups",
+    get active(){return data.realm?.campaign?.active||HOME;},
+    get revision(){return data.revision;},
+    get hasLegacy(){return !!(storage.getItem(SAVE)||storage.getItem(KEY));},
+    legacy(){return {v:1,fort:JSON.parse(storage.getItem(KEY)),realm:JSON.parse(storage.getItem(SAVE))};},
+    getItem(k){
+      if(k===KEY||k===SAVE){const v=k===KEY?data.fort:data.realm;return v?JSON.stringify(v):null;}
+      return storage.getItem(prefix+k);
+    },
+    setItem(k,v){
+      if(k===KEY)replace(JSON.parse(v),data.realm);
+      else if(k===SAVE){
+        const realm=JSON.parse(v);realm.campaign??=newState(slot==="sandbox");
+        validateRealm(realm,slot);replace(data.fort,realm);
+      }else storage.setItem(prefix+k,v);
+    },
+    removeItem(k){
+      if(k===KEY)replace(null,data.realm);
+      else if(k===SAVE)replace(data.fort,null);
+      else storage.removeItem(prefix+k);
+    },
+    replaceTown(map,realm){
+      const fort=JSON.parse(map);validateFort(fort);validateRealm(realm,slot);
+      replace(fort,realm?structuredClone(realm):null);
+    },
+  };
+}

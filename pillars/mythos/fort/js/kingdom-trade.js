@@ -4,6 +4,7 @@
    Quantities, prices, stop durations and margins are provisional. */
 import { DAY, xy } from "./kingdom-council.js";
 import { ANCHORAGE, CHANNEL, PASSES } from "./kingdom-land.js";
+import { assignWork } from "./kingdom-settlement.js";
 import { along } from "./routes.js";
 import { sum, aboard } from "./goods.js";
 
@@ -38,9 +39,12 @@ export function makeTrade(council,R){
     if(now<c.ready || c.population-c.soldiers<6 || land.resentment>=50 ||
       c.stock.food<Math.ceil(c.population/6)*3 || c.stock[focus]<count+25) return;
     if(council.realms.some(q=>q.map.p.gate===gate&&q.c.convoy)) return;
+    const people=c.people.filter(p=>p.role!=="guard"&&p.role!=="child").slice(-2).map(p=>p.id);
+    if(people.length<2)return;
     c.stock[focus]-=count;
     const cost=Math.max(1,PRICE[focus]-Math.floor(land.influence/30));
-    c.convoy={good:focus,units:count,cost,at:now,phase:"outbound",paid:0,days:land.travelDays};
+    c.convoy={people,army:[],mode:gate==="sea"?"ship":"caravan",good:focus,units:count,cost,at:now,phase:"outbound",paid:0,days:land.travelDays};
+    assignWork(c);
   }
   function advance(now){
     for(const r of council.realms){
@@ -67,7 +71,7 @@ export function makeTrade(council,R){
         c.stock[q.good]+=q.units; c.stock.gold+=q.paid;
         if(q.tracked) R.originLedger?.recordConsumption({commodity:"gold",qty:q.tracked,
           fromLocation:{kind:"offmap_transit",id:q.trader},sink:"trade_export",sinkRef:{landId:land.id},tick:now});
-        c.journeys++; c.ready=now+DAY; c.convoy=null;
+        c.journeys++; c.ready=now+DAY; c.convoy=null;assignWork(c);
       }
     }
   }

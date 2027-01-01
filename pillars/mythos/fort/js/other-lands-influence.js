@@ -1,13 +1,5 @@
-/* Section 10 — Other Lands: Generic Computer AI Rulers, Data-Driven Influence,
-   Physical Inter-Map Transfers, Resource Sinks & Non-Lethal Population Outlets.
-   CONTRACT-ONLY (Sebastian audit, PR #7): this module is not imported by Realm,
-   fort boot, rendering, UI, or save code. Nothing here is visible or playable.
-   - Neighboring lands are data personalities + state (not relayed moves from
-     external AIs); fleet alter egos are temporary data-driven Easter eggs.
-     No ruler builds/trades/fights autonomously yet — there is no AI tick.
-   - "Lazy spawning" is only a `spawned` boolean flipped by visitLand(): all
-     land state objects are constructed up front, no map is instantiated, no
-     zoom transition exists, and no performance claim is measured or made.
+/* Local diplomacy and cross-border manifests. The campaign owns the active
+   destination. Opening a chart never counts as setting foot in a territory.
    - Influence stages use influence.stage_thresholds from provisional-config.js
      (PROVISIONAL — NOT JOSEPH-APPROVED). Joseph said influence is "probably a
      combination" (tentative); exact channels/thresholds are NOT locked. This
@@ -17,9 +9,7 @@
      tuning, not a rewrite. Coercion raises resentment/rebellionRisk/
      kingAttentionSpillover counters, but no consequence is wired: rebellion
      never fires and spillover never reaches the KingAttentionMachine.
-   - Transfers/outlets append data records to edgeEvents. That is an event
-     log, NOT rendered map-edge travel: no carrier, wagon, coordinates, or
-     animation exists. Cargo/people do not move in any live world. */
+*/
 
 import { getProvisional, PROVISIONAL_STATUS } from "./provisional-config.js";
 
@@ -81,41 +71,37 @@ export const INFLUENCE_CHANNELS = Object.freeze([
   "military_coercion",
 ]);
 
-/* Temporary data-driven neighboring lands roster (lazy-spawned, expandable) */
+/* Provisional fictional neighbouring kingdoms. Stable IDs are also save keys. */
 export const DEFAULT_NEIGHBOR_LANDS = Object.freeze([
   Object.freeze({
-    id: "land_astra_mark",
-    name: "Rivergate March",
-    rulerName: "Margrave Astra",
+    id: "rivergate",
+    name: "Rivergate March", culture: "Estuary",
+    rulerName: "Margravine Ysabel",
     personalityId: "trade_loving",
-    isTemporaryAlterEgo: true,
     travelDays: 3,
     status: PROVISIONAL_STATUS,
   }),
   Object.freeze({
-    id: "land_duet_vale",
-    name: "Lantern Vale",
-    rulerName: "Warden Duet",
+    id: "lantern_vale",
+    name: "Lantern Vale", culture: "Woodland",
+    rulerName: "Warden Rowan",
     personalityId: "cultural",
-    isTemporaryAlterEgo: true,
     travelDays: 4,
     status: PROVISIONAL_STATUS,
   }),
   Object.freeze({
-    id: "land_claude_ridge",
-    name: "Ironwood Ridge",
-    rulerName: "Castellan Claude",
+    id: "ironwood",
+    name: "Ironwood Ridge", culture: "Highland",
+    rulerName: "Castellan Edric",
     personalityId: "military",
-    isTemporaryAlterEgo: true,
     travelDays: 5,
     status: PROVISIONAL_STATUS,
   }),
   Object.freeze({
-    id: "land_glass_spire",
-    name: "Glass-Spire Reach",
-    rulerName: "The Veiled Visitor (Sebastian)",
+    id: "glass_reach",
+    name: "Glass-Spire Reach", culture: "Maritime",
+    rulerName: "Lady Miren",
     personalityId: "scholarly",
-    isTemporaryAlterEgo: true,
     travelDays: 6,
     status: PROVISIONAL_STATUS,
   }),
@@ -163,8 +149,7 @@ export class OtherLandsController {
     this.sinksTotal = { gold: 0, wood: 0, stone: 0, food: 0, iron: 0 };
   }
 
-  /* Mark a land visited. CONTRACT ONLY: flips the spawned flag; there is no
-     map, zoom transition, or rendering behind this yet. */
+  /* Called when the traveller reaches the destination. */
   visitLand(landId, { day = 0 } = {}) {
     const land = this.lands.get(landId);
     if (!land) return { ok: false, reason: "unknown_land" };

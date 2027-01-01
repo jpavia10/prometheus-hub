@@ -239,7 +239,7 @@ const REGISTRY = Object.freeze({
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph lock on inter-land influence progression stages",
   },
-  /* PR #404 — Independent kingdoms (opt-in ?kingdoms=1 only) */
+  /* PR #404 — Independent kingdoms (provisional campaign tuning) */
   "kingdoms.trade_prices": { value: Object.freeze({ food: 5, wood: 4, iron: 12, stone: 6 }), unit: "gold_per_lot", section: "PR404", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on foreign merchant prices after playing opt-in kingdoms" },
   "kingdoms.trade_lot_units": { value: 10, unit: "units_per_lot", section: "PR404", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on merchant lot size" },
   "kingdoms.trade_stay_days": { value: 1, unit: "game_days", section: "PR404", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on merchant offer stay duration" },
