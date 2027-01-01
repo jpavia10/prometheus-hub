@@ -7,6 +7,7 @@ import { PROVISIONAL_STATUS } from "./provisional-config.js";
 import {
   NpcIdentityRegistry,
   NPC_AGE_STAGES,
+  NPC_PEOPLE_GROUPS,
   renderNpcPortraitSlotHTML,
   hydrateNpcPortraits,
 } from "./npc-identity.js";
@@ -191,7 +192,7 @@ export function createWorldCivicSheets({
     const start = pageIndex * PAGE_SIZE;
     const pageItems = list.slice(start, start + PAGE_SIZE);
 
-    const peopleFilters = ["", "human", "dwarf", "elf", "halfling"].map((pg) =>
+    const peopleFilters = ["", ...NPC_PEOPLE_GROUPS].map((pg) =>
       el(
         "button",
         {
