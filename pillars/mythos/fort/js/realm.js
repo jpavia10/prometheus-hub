@@ -366,7 +366,7 @@ export class Realm {
         if (y.b?.type==="mine" && !this.asleep) oreReceipt(y,g,n,this.t);
       }
     }
-    const homeFed = this.homes && this.eaten > 0 ? this.homes.consume("food", this.eaten * mins).taken : 0; for (const r of RES) { const had = this.res[r], extra = r === "food" ? homeFed : 0, net = (this.rate[r] - (own ? own[r] || 0 : 0)) * mins + extra, cap = Math.max(this.cap[r], had + Math.min(0, net)); const nextVal = clamp(had + net, 0, cap); this.res[r] = nextVal; if (this.originLedger && nextVal > had + 1e-6) this.originLedger.recordCreation({ commodity: r === "wood" ? "logs" : r, qty: nextVal - had, originType: "extraction", originRef: { buildingId: "town_gather" }, location: { kind: "warehouse", id: "main" }, tick: Math.floor(this.t) }); } this.saw(mins); this.pantry(); const h = this.res.food <= 0 && this.rate.food < 0 && homeFed < this.eaten * mins * .99 && !(this.cellars && this.cellars.feed(-this.rate.food * mins)); if (h !== !!this.hungry) { this.hungry = h; this.census(); if (h) this.say("hungry"); } }
+    const homeFed = this.homes && this.eaten > 0 ? this.homes.consume("food", this.eaten * mins).taken : 0; this.capStatus = this.capStatus || {}; for (const r of RES) { const had = this.res[r], extra = r === "food" ? homeFed : 0, net = (this.rate[r] - (own ? own[r] || 0 : 0)) * mins + extra, cap = Math.max(this.cap[r], had + Math.min(0, net)); const rawNext = had + net; const nextVal = clamp(rawNext, 0, cap); const overflow = rawNext > cap + 1e-6 ? rawNext - cap : 0; const prevOv = (this.capStatus[r]?.overflow || 0) + overflow; this.capStatus[r] = { resource: r, value: Math.round(nextVal), cap: Math.round(this.cap[r] || 0), full: nextVal >= (this.cap[r] || 0) - 0.5 && (this.cap[r] || 0) > 0, halted: overflow > 0 || (nextVal >= (this.cap[r] || 0) - 0.5 && net > 0), overflow: Math.round(prevOv * 10) / 10 }; this.res[r] = nextVal; if (this.originLedger && nextVal > had + 1e-6) this.originLedger.recordCreation({ commodity: r === "wood" ? "logs" : r, qty: nextVal - had, originType: "extraction", originRef: { buildingId: "town_gather" }, location: { kind: "warehouse", id: "main" }, tick: Math.floor(this.t) }); } this.saw(mins); this.pantry(); const h = this.res.food <= 0 && this.rate.food < 0 && homeFed < this.eaten * mins * .99 && !(this.cellars && this.cellars.feed(-this.rate.food * mins)); if (h !== !!this.hungry) { this.hungry = h; this.census(); if (h) this.say("hungry"); } }
   /* what the food in the stores is: so much wheat, so many beans, fish, apples. What nobody can say the kind of is bread. All of it is eaten alike */
   pantry() { const L = this.larder = this.larder || {}; let n = 0; for (const k in L) n += L[k]; const d = this.res.food - n; if (d > .001) L.bread = (L.bread || 0) + d; else if (d < -.001) { const q = n > 0 ? Math.max(0, this.res.food) / n : 0; for (const k in L) { L[k] *= q; if (L[k] < .05) delete L[k]; } } }
   /* food of one kind has been brought in */
@@ -476,7 +476,22 @@ export class Realm {
       }
       if (adj >= 2) gateInWall = true;
     }
+    const definition = "Continuous wall ring enclosing at least one core building, with a gate seated between two wall tiles.";
+    const roads = new Set();
+    for (const b of T) if (b.type === "street" || b.type === "plaza") for (const [rx, ry] of tilesOf(b)) roads.add(key(rx, ry));
+    let roadThroughGate = false;
+    for (const g of intactGates) {
+      for (const [gx, gy] of tilesOf(g)) {
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          if (roads.has(key(gx + dx, gy + dy))) { roadThroughGate = true; break; }
+        }
+        if (roadThroughGate) break;
+      }
+      if (roadThroughGate) break;
+    }
     let enclosed = false, functionalGate = false;
+    const gapTiles = [];
+    const interiorTiles = new Set();
     if (walls.size >= 4 && Number.isFinite(minX)) {
       const x0 = minX - 2, x1 = maxX + 2, y0 = minY - 2, y1 = maxY + 2;
       const W = x1 - x0 + 1, H = y1 - y0 + 1;
@@ -506,13 +521,36 @@ export class Realm {
           if (x < x0 || x > x1 || y < y0 || y > y1) return false;
           return grid[(y - y0) * W + (x - x0)] === 1;
         };
+        for (let y = y0 + 1; y < y1; y++) {
+          for (let x = x0 + 1; x < x1; x++) {
+            if (grid[(y - y0) * W + (x - x0)] === 0) interiorTiles.add(key(x, y));
+          }
+        }
         if (cores.length) {
           enclosed = cores.some((c) => tilesOf(c).some(([cx, cy]) => !isOutside(cx, cy) && !isSolid(cx, cy)));
         } else {
-          for (let y = y0 + 1; y < y1 && !enclosed; y++) {
-            for (let x = x0 + 1; x < x1; x++) {
-              if (grid[(y - y0) * W + (x - x0)] === 0) { enclosed = true; break; }
+          enclosed = interiorTiles.size > 0;
+        }
+        if (!enclosed) {
+          const seenGap = new Set();
+          for (const wk of solid) {
+            const sep = wk.indexOf(",");
+            const wx = +wk.slice(0, sep), wy = +wk.slice(sep + 1);
+            let solidNeighbors = 0;
+            for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+              if (solid.has(key(wx + dx, wy + dy))) solidNeighbors++;
             }
+            if (solidNeighbors <= 1) {
+              for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+                const gx = wx + dx, gy = wy + dy, gk = key(gx, gy);
+                if (gx >= minX && gx <= maxX && gy >= minY && gy <= maxY && !solid.has(gk) && !seenGap.has(gk)) {
+                  seenGap.add(gk);
+                  gapTiles.push([gx, gy]);
+                  if (gapTiles.length >= 16) break;
+                }
+              }
+            }
+            if (gapTiles.length >= 16) break;
           }
         }
         if (enclosed && gateInWall) {
@@ -530,15 +568,19 @@ export class Realm {
         }
       }
     }
+    const roadGuidance = intactGates.length > 0 && !roadThroughGate
+      ? "Lay a street through your gate so wagons and townsfolk move smoothly inside."
+      : "";
     const feedback = breachedGates.length
       ? `${breachedGates.length === 1 ? "A gate was" : `${breachedGates.length} gates were`} forced by raiders and ${breachedGates.length === 1 ? "is" : "are"} being mended (${mendingIn}s left).`
-      : wallCount < 30 && !enclosed ? `Build ${Math.max(0, 30 - wallCount)} more wall tiles and close the perimeter around your town.`
-      : !enclosed ? "Walls do not yet enclose the town — close the open gap in your perimeter."
-      : !allGates.length ? "Add a gate along the enclosing wall so townsfolk and defenders can pass."
+      : wallCount < 30 && !enclosed ? `Build ${Math.max(0, 30 - wallCount)} more wall tiles and close the perimeter around your town${gapTiles.length ? ` (${gapTiles.length} open gap${gapTiles.length === 1 ? "" : "s"} found)` : ""}.`
+      : !enclosed ? `Walls do not yet enclose the town — close ${gapTiles.length ? `${gapTiles.length} open gap tile${gapTiles.length === 1 ? "" : "s"}` : "the open gap"} in your perimeter.`
+      : !allGates.length ? "Add a gate along the enclosing wall (placing a gate on a wall tile replaces it automatically)."
       : !gateInWall ? "Place the gate inside the wall line (touching walls on both sides), not standing alone."
       : !functionalGate ? "Ensure the gate connects the enclosed interior to the outside."
-      : "Perimeter enclosed with a functional gate.";
-    return { wallCount, wallTiles: wallTileKeys.size, gateCount: allGates.length, intactGates: intactGates.length, breachedGates: breachedGates.length, mendingIn, enclosed, gateInWall, functionalGate, feedback };
+      : roadGuidance ? `Perimeter enclosed with a functional gate. ${roadGuidance}`
+      : "Perimeter enclosed with a functional gate and road access.";
+    return { definition, wallCount, wallTiles: wallTileKeys.size, gateCount: allGates.length, intactGates: intactGates.length, breachedGates: breachedGates.length, mendingIn, enclosed, gateInWall, functionalGate, gapTiles, missingSegments: gapTiles.length, roadThroughGate, roadGuidance, interiorTiles, feedback };
   }
   /* Automatic post-raid gate mending: damaged and forced gates mend steadily once raiders are cleared */
   mendGates(dt = 1) {
@@ -665,6 +707,29 @@ export class Realm {
   refund(cost, part = .5) { if (this.free || !cost) return; const o = {}; for (const r in cost) { const n = Math.floor(cost[r] * part); if (n > 0) o[r] = n; } storeGoods(this, o, { mode: "keep" }); }
   audit() { return inventoryAudit(this); }
   storage() { return allocateStorage(this); }
+  storageCapStatus() {
+    const out = [];
+    for (const r of RES) {
+      const cap = Math.round(this.cap?.[r] || 0);
+      const val = Math.round(this.res?.[r] || 0);
+      const st = this.capStatus?.[r];
+      const full = cap > 0 && val >= cap;
+      const halted = Boolean(st?.halted || (full && (this.rate?.[r] || 0) > 0));
+      if (full || halted) {
+        const buildingHint = r === "food" ? "Granary" : "Warehouse";
+        out.push({
+          resource: r,
+          value: val,
+          cap,
+          full,
+          halted,
+          overflow: st?.overflow || 0,
+          notice: `${r[0].toUpperCase() + r.slice(1)} full (${val}/${cap}) — production halted; build a ${buildingHint}.`,
+        });
+      }
+    }
+    return out;
+  }
   /* what he already spent to raise a piece to its level */
   worth(b) { const o = {}; for (let l = 1; l <= (b.level || 1); l++) { const k = costOf(b.type, l); if (k) for (const r in k) o[r] = (o[r] || 0) + k[r]; } const s = bulk(b); if (s !== 1) for (const r in o) o[r] = Math.round(o[r] * dear(s)); return o; }
   /* what it takes to get from what stands there to what he wants; nothing for what gets smaller */
@@ -699,7 +764,7 @@ export class Realm {
   within(m) { if (!m.up || !m.path || m.pi >= m.path.length) return null; const X = Math.floor(m.x), Y = Math.floor(m.y); if (this.w.name(X, Y) !== "tower") return null; const e = m.path[m.path.length - 1], dx = m.x - X - .5, dy = m.y - Y - .5; if (e[2] && Math.floor(e[0]) === X && Math.floor(e[1]) === Y && hyp(dx, dy) < .16) return null; const o = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)), nx = X + Math.round(Math.cos(o * Math.PI / 4)), ny = Y + Math.round(Math.sin(o * Math.PI / 4)), n = this.w.name(nx, ny); return n === "wall" ? this.w.top(nx, ny) : n === "gate" || n === "tower" ? this.w.top(X, Y) - .5 : this.w.h(nx + .5, ny + .5); }
   /* the tile the door at a tower's foot opens on, for his own people */
   foot(k) { if (!this.w.foot) return -1; if (this.feetOf !== (this.ver || 0)) { this.feetOf = this.ver || 0; this.feet = new Map(); } let f = this.feet.get(k); if (f === undefined) { const x = this.x0 + k % this.N, y = this.y0 + (k / this.N | 0), t = this.w.name(x, y) === "tower" ? this.w.foot(x, y) : null; f = t ? this.q(t[0], t[1]) : -1; this.feet.set(k, f); } return f; }
-  high(m) { const w = this.within(m); if (w !== null) return w; if (m.lift && m.lair && m.st === "stand" && !m.path && hyp(m.x - m.hx, m.y - m.hy) < .35) return this.w.h(m.x, m.y) + m.lift; /* up on the raiders' lookout */ const q = this.q(m.x, m.y); if (q < 0) return this.w.h(m.x, m.y); const k = this.map()[q]; if (m.up && (k === 3 || k === 4)) return this.w.top(Math.floor(m.x), Math.floor(m.y)); if (k === 2) return this.w.climb(m.x, m.y); return this.w.h(m.x, m.y); }
+  high(m) { const w = this.within(m); if (w !== null) return w; if (m.lift && m.lair && m.st === "stand" && !m.path && hyp(m.x - m.hx, m.y - m.hy) < .35) return this.w.h(m.x, m.y) + m.lift; /* up on the raiders' lookout */ const q = this.q(m.x, m.y); if (q < 0) return this.w.h(m.x, m.y); const k = this.map()[q]; if (k === 1) { m.up = 0; return this.w.h(m.x, m.y); } /* never place spearmen/soldiers on building roofs */ if (m.up && (k === 3 || k === 4)) { const u = U[m.u]; if (u && !u.shot && !u.lord && this.w.name(Math.floor(m.x), Math.floor(m.y)) !== "wall") { m.up = 0; return this.w.h(m.x, m.y); } return this.w.top(Math.floor(m.x), Math.floor(m.y)); } if (k === 2) return this.w.climb(m.x, m.y); return this.w.h(m.x, m.y); }
 
   /* ---- people ---- */
   man(u, side, x, y) { const k = U[u], m = { id: this.id++, u, side, x, y, yaw: this.rnd() * 6.28, hp: k.hp, max: k.hp, st: "stand", ph: this.rnd() * 6, sd: this.rnd(), v: k.v * (.95 + .1 * this.rnd()), path: null, pi: 0, cd: this.rnd(), aim: 0, up: 0, band: 0, px: x, py: y }; this.men.push(m); return m; }
@@ -774,7 +839,7 @@ export class Realm {
       if (m.up) { if (!m.set) { m.aim = 0; m.st = "stand"; } return; } if (!m.side && !m.set && !m.keen && !e.raid && hyp(m.x - m.px, m.y - m.py) > k.sight * 1.6) { m.aim = 0; this.go(m, m.px, m.py); return; } m.re = (m.re || 0) - dt; if (!moving || m.re <= 0) { m.re = .7 + this.rnd() * .4; const q = this.q(e.x, e.y); if (d < 6 && q >= 0 && !e.up && this.clear([m.x, m.y, 0], [e.x, e.y, 0], m.side, [], 1, 0)) { m.path = [[e.x, e.y, 0]]; m.pi = 0; } else if (!m.asked) { m.gx = e.x; m.gy = e.y; m.gu = 0; m.asked = 1; this.waiting.push(m); } } this.walk(m, dt); return; }
     if (m.st === "hunt") { m.st = "stand"; if (m.keen) this.go(m, m.keen[0], m.keen[1]); else if (!m.side && !m.up && hyp(m.x - m.px, m.y - m.py) > .6) this.go(m, m.px, m.py); if (m.side) this.prowl(m); } if (m.path) { if (m.stale) { m.stale = 0; if (!m.asked) { m.asked = 1; this.waiting.push(m); } } if (this.walk(m, dt)) { m.path = null; m.st = "stand"; m.keen = null; m.eyes = m.lair ? m.home : m.face; m.px = m.x; m.py = m.y; if (m.then) { const f = m.then; m.then = null; f(m); } } } else if (!m.asked && m.st === "move") m.st = "stand"; else if (m.beat && m.st === "stand" && !m.asked && (m.rest = (m.rest || 0) + dt) > 2.4) { m.rest = 0; m.leg = m.leg ? 0 : 1; this.go(m, m.beat[m.leg][0], m.beat[m.leg][1]); } else if (m.eyes !== undefined && m.st === "stand") { m.yaw = turn(m.yaw, m.eyes, dt * 6); if (Math.abs((m.yaw - m.eyes) % 6.28319) < .02) m.eyes = undefined; }
   }
-  walk(m, dt) { if (!m.path) return false; const t = m.path[m.pi]; if (!t) return true; const dx = t[0] - m.x, dy = t[1] - m.y, d = hyp(dx, dy), v = (m.keen && m.pace ? Math.min(m.v, m.pace) : m.v) * (m.stroll ? .5 : m.brisk ? BRISK : 1) * dt * (m.slow ? .62 : m.sick && m.hp < m.max * .45 ? .4 : 1) * (m.up || this.map()[this.q(m.x, m.y)] === 2 ? .7 : 1); m.yaw = turn(m.yaw, Math.atan2(dx, dy), dt * 9); m.ph += v * 26; m.gone = 1; if (m.side && d > .001 && this.gateway(m, dx / d, dy / d)) return false; if (d <= v) { m.x = t[0]; m.y = t[1]; m.up = t[2]; m.pi++; return m.pi >= m.path.length; } if (t[2] !== m.up && d < .55) m.up = t[2]; m.x += dx / d * v; m.y += dy / d * v; return false; }
+  walk(m, dt) { if (!m.path) return false; const t = m.path[m.pi]; if (!t) return true; const dx = t[0] - m.x, dy = t[1] - m.y, d = hyp(dx, dy), v = (m.keen && m.pace ? Math.min(m.v, m.pace) : m.v) * (m.stroll ? .5 : m.brisk ? BRISK : 1) * dt * (m.slow ? .62 : m.sick && m.hp < m.max * .45 ? .4 : 1) * (m.up || this.map()[this.q(m.x, m.y)] === 2 ? .7 : 1); m.yaw = turn(m.yaw, Math.atan2(dx, dy), dt * 9); m.ph += v * 26; m.gone = 1; if (m.side && d > .001 && this.gateway(m, dx / d, dy / d)) return false; const nx = d <= v ? t[0] : m.x + dx / d * v, ny = d <= v ? t[1] : m.y + dy / d * v; if (!m.up && !t[2]) { const nq = this.q(nx, ny); if (nq >= 0 && this.map()[nq] === 1) { m.stale = 1; return false; } } /* patrols/soldiers never walk through buildings */ if (d <= v) { m.x = t[0]; m.y = t[1]; m.up = t[2]; m.pi++; return m.pi >= m.path.length; } if (t[2] !== m.up && d < .55) m.up = t[2]; m.x = nx; m.y = ny; return false; }
   hurt(e, d, by, magic) { const k = U[e.u], b = by && U[by.u]; if (this.foe) d = this.foe.blow(e, d, by, b, magic); if (by && by.u === "prometheus" && this.trio) this.trio.struck(e); if (by && by.xp) d *= BETTER[gradeOf(by.xp)]; if (by && by.arm) d *= bite(by.arm); if (by && by.yew > 1) d *= HITS; if (by && by.sad) d *= 1.10; if (b) { if (k.horse && b.horseman) d += b.horseman; if (k.shot && b.bowman) d += b.bowman; } if (e.up && by && !by.up && !(magic && by.sorcerer)) d *= COVER[Math.max(1, Math.min(4, this.w.grade ? this.w.grade(e.x, e.y) : 1))]; e.hp -= Math.max(1.5, d - Math.max(0, k.arm - (b && b.pierce || 0))); e.hit = .3; if (!e.aim && by && !k.art && !e.boss && (e.st !== "move" || e.keen)) { e.aim = by.id; e.st = "hunt"; } if (e.lair && by && this.lair) this.lair.alarm(by); if (e.lair && this.pact && !(by && by.side)) this.pact.struck(); if (k.lord && e.hp < 1) { e.hp = 1; if (!(e.spent > 0) && this.hero) this.hero.fallBack(); return; } if (e.hp <= 0) { if (e.side && by && !by.side && by.hp > 0 && learn(by, e.u === "chief" ? 1 : .25)) this.say("better", { m: by }); if (!e.side) { this.deeds = (this.deeds || 0) + 1; const rec = this.recordCasualty(e, this.siege ? "raid" : "skirmish"); if (this.siege) (this.siege.lost = this.siege.lost || []).push({ u: e.u, name: rec.name, age: rec.age, role: rec.role, kin: rec.kin, x: rec.x, y: rec.y }); } e.hp = 0; e.dead = 0; e.path = null; e.st = "dead"; this.say("died", { m: e }); if (e.side && e.took) { /* he falls with it still on him: it comes back */ for (const r in e.took) { this.res[r] = Math.min(Math.max(this.cap[r], this.res[r]), this.res[r] + e.took[r]); if (this.siege) { this.siege.took[r] = Math.max(0, (this.siege.took[r] || 0) - e.took[r]); this.siege.wonBack = this.siege.wonBack || {}; this.siege.wonBack[r] = (this.siege.wonBack[r] || 0) + e.took[r]; } } this.say("saved", { took: e.took }); e.took = null; } if (e.side) { if (this.siege && e.raid) { this.siege.down++; this.siege.gold += e.u === "chief" ? 30 : 4; } this.res.gold = Math.min(Math.max(this.cap.gold, this.res.gold), this.res.gold + (e.u === "chief" ? 30 : 4)); } this.census(); } }
   /* the archer towers, ballistas and catapults look after themselves */
   battery(dt) {

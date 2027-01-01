@@ -10,7 +10,7 @@ export const OUT = .95, DRAG = .62, T_CHOP = 15, T_FALL = 2.6, T_TRIM = 9, T_HIT
 export const round = (d) => d / OUT + d / DRAG + T_CHOP + T_FALL + T_TRIM + T_HITCH + T_STACK + T_REST; export const yields = (d) => (d > 0 ? LOAD * 60 / round(d) / 52 : 0);
 export { GANGS, SETTERS };
 export class Fellers {
-  constructor(R, W) { this.R = R; this.W = W; R.fellers = this; this.gangs = []; this.taken = new Set(); this.far = new Map(); this.look = 0; }
+  constructor(R, W) { this.R = R; this.W = W; R.fellers = this; this.gangs = []; this.taken = new Set(); this.far = new Map(); this.look = 0; this.expandAt = 180; }
   blocks(type) { return this.R.w.town().filter((b) => b.type === type && !(this.R.works[b.id] && (this.R.works[b.id].k === "up" || this.R.works[b.id].hands && !this.R.works[b.id].eta))); }
   gate(b) { const y = this.R.yards && this.R.yards.get(b.id); if (y) return [y.x, y.y]; const d = this.R.door && b.foot ? this.R.door(b) : null; return d ? [d[0], d[1]] : [b.x + .5, b.y + 1.1]; }
   /* how far off the trees are, looked at now and then */
@@ -59,7 +59,7 @@ export class Fellers {
   }
   drop(g) { if (g.tree) this.taken.delete(g.tree.key); g.tree = null; }
   step(dt) {
-    this.look -= dt; if (this.look <= 0) { this.look = .7; this.muster(); } const now = Date.now(); for (const g of this.gangs) {
+    this.look -= dt; if (this.look <= 0) { this.look = .7; this.muster(); } const now = Date.now(); this.expandAt -= dt; if (this.expandAt <= 0) { this.expandAt = 180; if (this.W && typeof this.W.expand === "function") this.W.expand(now, 2); } for (const g of this.gangs) {
       // A single crosscut crew per landing, independent of how many gangs are out.
       // Only delivered timber on this site can occupy its bench.
       if(g.kind==="fell" && !g.i) {
@@ -93,7 +93,7 @@ export class Fellers {
   away(mins, made, now = Date.now()) {
     const L = this.blocks("lumber"), then = (k) => now - mins * 6e4 * (1 - k); let left = made; this.hewn = made; const cut = [], Q = this.R.timber; for (let i = 0; i < 600 && left > 20 && L.length; i++) { const b = L[i % L.length], p = this.gate(b), want = Q && i % 2 < 1 ? Q.short(i >> 1) : null, t = this.W.choose(p[0], p[1], null, now, want, want ? ASIDE[want] : 0); if (!t) break; cut.push([t.k, Math.min(logsOf(t), left)]); left -= logsOf(t); this.W.fell(t.key, then(i * logsOf(t) / Math.max(1, made))); } if (Q && !this.R.free) Q.away(cut);
     let n = Math.floor(mins * 2.2 * this.blocks("forester").reduce((a, b) => a + SETTERS(b.level || 1), 0)); for (const b of this.blocks("forester")) { const p = this.gate(b); for (; n > 0; n--) { const t = this.W.stump(p[0], p[1], null, ROAMS(b.level || 1)); if (!t) break; this.W.plant(t.key, now - mins * 3e4); } }
-    this.W.tidy(now); for (const g of this.gangs) { this.drop(g); g.st = "rest"; g.t = 1 + g.i * 3; const p = this.gate(g.b); g.x = p[0]; g.y = p[1]; g.bx = p[0]; g.by = p[1] - .9; g.load = 0; g.fire = 0; } this.far.clear();
+    if (mins >= 30 && this.W && typeof this.W.expand === "function") this.W.expand(now, Math.min(8, Math.floor(mins / 30))); this.W.tidy(now); for (const g of this.gangs) { this.drop(g); g.st = "rest"; g.t = 1 + g.i * 3; const p = this.gate(g.b); g.x = p[0]; g.y = p[1]; g.bx = p[0]; g.by = p[1] - .9; g.load = 0; g.fire = 0; } this.far.clear();
   }
   /* for the card of a camp or a forester's hut */
   say(b) {
@@ -103,7 +103,7 @@ export class Fellers {
   }
 }
 
-/* of those that stand, the four that are good for something */ const kindsOf = (K) => { const L = ["oak", "pine", "ash", "yew"].filter((k) => K && K[k]).map((k) => `${K[k]} ${k}`); return L.length ? ` (${L.join(", ")})` : ""; }, TRUNK = (k) => T_OF[k] || "trunk", T_OF = { oak: "trunk_oak", pine: "trunk_pine", ash: "trunk_ash", yew: "trunk_yew", birch: "trunk_birch" };
+/* of those that stand, the four that are good for something */ const kindsOf = (K) => { const L = ["oak", "pine", "ash", "beech", "cedar", "yew"].filter((k) => K && K[k]).map((k) => `${K[k]} ${k}`); return L.length ? ` (${L.join(", ")})` : ""; }, TRUNK = (k) => T_OF[k] || "trunk", T_OF = { oak: "trunk_oak", pine: "trunk_pine", ash: "trunk_ash", yew: "trunk_yew", birch: "trunk_birch", beech: "trunk_oak", cedar: "trunk_pine" };
 /* ---------- seen ---------- */
 export const TIMBER = { ...LANDING_PARTS, ...TRUNKS, /* a bee, no more than a spark of gold */ bee(B) { B.box(0, 0, 0, .010, .008, .014, { m: M.CLOTH, c: "#c98f1e", ao: 1, bottom: 1 }); B.box(0, .001, .001, .0108, .0066, .004, { m: M.CLOTH, c: "#2a1c0e", ao: 1, bottom: 1 }); for (const s of [-1, 1]) B.poly(s > 0 ? [[0, .008, 0], [.012, .012, -.006], [.010, .012, .005]] : [[0, .008, 0], [-.010, .012, .005], [-.012, .012, -.006]], { m: M.CLOTH, c: "#e9ebe6", ao: 1 }); },
   /* a trunk as the oxen drag it: from its butt at z 0 back to its top at z -1, with stubs where the branches were, a chain round it, and the bark rubbed */
