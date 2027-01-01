@@ -2,6 +2,10 @@
 
 FD-35, started again at Joseph's word ("Start the Beacon"). `js/beacon.js` the building, `js/rising.js` how it goes up, `js/wonder.js` the rules and every word, `js/lantern.js` the light. Built from what the town can spare; no cost, cap or carrying number of anything else changed. No raid code: the raid warning comes with Astra's hooks (#378), and `wonder.js` `hits()` is where it asks. Kept by `army.js` beside the town's own record. No stamp raised.
 
+## 2026-12-31 · Sebastian · Neon PR24 Batch004 portraits (fort204)
+
+Joseph approved merge queue. 200 portraits npc_0121-0160 magical peoples, avg 35.1KB max 43.5KB, cumulative 800/2500. Shipped b64 like prior batches. 428/trailer/sun-moon held for Duet.
+
 ## 2026-12-31 · Sebastian · Neon PR23 magical catalog (fort203)
 
 Joseph approved 6-species roster 56/44. Integrated PR #450 onto fort202 main, restamped fort203 (428 Beacon held for Duet refit). Locked 600 untouched. Batch004 cleared for Neon.
