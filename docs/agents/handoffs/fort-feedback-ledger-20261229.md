@@ -2190,3 +2190,30 @@ Note: filed at the detail level supplied in the batch summaries, expanded only i
 - **Raid warning/countdown/report chain** — telegraphed approach, live remaining-count status, explicit outcome (8 of 8 fell, no supplies lost, 3 defenders lost), and gold recovered (+24, gold 538) attributed in the ledger. The reporting frame around the raid is good; it needs the visible fight and consistent army state inside it.
 - **Sawmill fire is the best event system** — fire #3 rendered with visible flames/smoke and 15 people running a bucket line from the well, consistently the strongest event in the game (continuing Batches 6, 16): visible people doing the physical task, exactly the specified simulation. Preserve as the template for raid combat visibility.
 - **A real fort town is forming** — at the render zoom the wall ring, gate, barracks, market, houses, and warehouse read as a genuine fortified settlement, pop 25, stone 4,072–4,179 (+74–79/min), iron ~479–482, gold ~536–538, food ~1,076–1,192, wood recovering to 326. The built result rewards the grind; the defects are guidance, state consistency, and camera/render reliability around it, not the town itself.
+
+## Joseph approved: six-species magical roster for remaining identities (2026-12-31) — J-DIRECT
+
+Attribution: **J-DIRECT** — Joseph approved Neon's proposed catalog rework on 2026-12-31 ("Approve 6-species roster, proceed PR23 then Batch004"). The roster/counts below are Neon's proposal as approved by Joseph; approval is direction to proceed, not owner acceptance of rendered portraits.
+Status: **approved / assigned Neon — PR #23 catalog rework first, then PR #24 Batch 004 rendering. Implementation is not owner acceptance; each portrait batch still gets Joseph QA.**
+
+### Approved roster and counts
+
+- **Locked, untouched:** npc_0001–npc_0120 (Batches 001–003), 600 verified WebP portraits preserved exactly as merged/live (fort197). No re-render, no ID change.
+- **Reworked:** remaining 380 identities, npc_0121–npc_0500 (Batches 004–013).
+- **Six new original magical peoples (280 of remaining 380 = 73.7%; 280/500 = 56% of full population):**
+  - **Aetherborn 46** — semi-translucent opalescent cyan/pearlescent skin, subtle inner starlight glow, floating light-motes, luminous irisless eyes, slender neck (the Sebastian/Sylade non-normal-skin direction).
+  - **Duskkin 48** — deep indigo / twilight violet / moonlit cobalt skin, long swept-back tapered ears, glowing silver/amber eyes, silver or midnight hair.
+  - **Tidekin 46** — seafoam-teal to cerulean skin, translucent webbed ear-fins, faint gill shimmer, pearl/kelp-braided hair.
+  - **Cinderkin 48** — terracotta-red / burnt-crimson / ember-ochre skin, curved ram/antelope-style horns, warm gold eyes, sturdy shoulders.
+  - **Tuskkin 46** — moss-green / sage-olive / deep emerald skin, prominent upturned lower tusks, broad heavy jaw, braided dark hair with bone/copper beads.
+  - **Ashkin 46** — cool ash-grey / granite-slate / charcoal-stone skin, faceted mineral brow ridges or quartz/obsidian crests, glowing quartz/ember eyes, broad monolithic shoulders.
+- **Existing peoples in remaining 380:** Human 32, Dwarf 24, Elf 22, Halfling 22.
+- **New totals (500):** Aetherborn 46, Duskkin 48, Tidekin 46, Cinderkin 48, Tuskkin 46, Ashkin 46, Human 90, Dwarf 44, Elf 43, Halfling 43. Magical peoples 56%, existing peoples 44%.
+- Distributed across all origin regions; no region mono-species; mixed-peoples refugee start stands.
+
+### Guardrails approved with the roster
+
+- **Zero-IP:** original peoples/names only. PR #23 expands `npc-identity.js` species-cue rules for all six groups, full name/gender/voice-pitch alignment across the reworked 380, and an expanded IP blocklist covering World of Warcraft race/character/place names. WoW is breadth/skin/silhouette inspiration only, never copied IP. Schema, anchors, mixed-region, lazy-load, and negative-probe tests re-run before any Batch 004 rendering.
+- **Five-stage aging/greying:** child (8) → teenager (15) → young adult (24) → adult (40, full natural color/glow, zero premature greying) → old age (68, silver-white/frosted hair plus species-native weathering: Cinderkin horn ridges/patina, Ashkin mineral veining, Tuskkin ringed tusks, Aetherborn softer glow, Tidekin silvered fin edges). Child/teen modest, same person aging, thumbnail-readable at 128px.
+- **WebP discipline:** borderless 512×512, hard cap 45,000 B/portrait, average back from Batch 003's ~39.7 KB toward ~35 KB (start q=80, calmer painterly backdrops).
+- **Sequence:** PR #23 catalog rework for Sebastian audit, then PR #24 Batch 004. Priority 5 sculptural building mesh redo remains Astra/Claude work and is not claimed complete by this approval.
