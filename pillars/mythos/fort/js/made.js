@@ -6,10 +6,11 @@
      feet(level)            the edges along which people stand and the scaffold goes: [{ x, z, a, b, len }], (a, b) which way is out
      straw(level)           is its roof of straw
    All of it in the building's own frame, its front to +z, its middle at 0, 0. site.js turns it */
-import { lumberCamp, feetOf, strawy } from "./lumbercamp.js";
-/* the lumber camp: Joseph's own, and the one of somebody else's town, which has its stock drawn in */
+import { sawHouse, feetOf as sawFeet, strawy as sawStraw } from "./sawhouse.js"; import { lumberCamp, feetOf, strawy } from "./lumbercamp.js";
+/* the lumber camp and the sawmill: Joseph's own, and those of somebody else's town */
 const camp = (live) => ({ draw: (B, level, site) => lumberCamp(B, level, { live, site }), feet: feetOf, straw: strawy });
+const mill = (live) => ({ draw: (B, level, site) => sawHouse(B, level, { live, site }), feet: sawFeet, straw: sawStraw });
 export const MADE = {
-  big_lumberyard: camp(true), big_lumber: camp(false),
+  big_lumberyard: camp(true), big_lumber: camp(false), big_sawmillyard: mill(true), big_sawmill: mill(false),
 };
 export const madeOf = (key) => { const [name, l] = (key || "").split(":"), m = MADE[name]; return m ? { ...m, level: +l || 1 } : null; };
