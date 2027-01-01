@@ -667,3 +667,8 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 - **SEB playtest (fresh town, live):** no cinematic; loading art hard-cuts to full dashboard HUD + opening panel; pre-placed piles/wagons and 1,680 wood already in stores at 0 pop; contradictory first instructions with dev-jargon coordinates; Found Camp = ~55s timer with specks then camp pop-in; UI overlap/white-map/truncation at phone width. Positive: camp tents/fire art good once present; minimap works in fresh town; loading art presents well. Full severe-first findings in ledger Sebastian section.
 - **Process (J-DIRECT):** keep playing and continuously update the feedback document as negative or positive findings arrive; do not rely on a prompt relay.
 - **Gate:** intro fix is the blocking priority. Acceptance = phone click-path proof fresh start → camp founded + Joseph Galaxy acceptance. Merged/tests ≠ acceptance. Governing-document approval still Joseph's pending call; this does not flip any default.
+
+## Playtest Batches 2–5 logged (2026-12-31)
+
+- **SEB continued playtest, outstanding:** ghost on camp; objectives lie; waits invisible; night readability; dev jargon exposed; raiders offscreen; fields with no visible farmers; census mismatch; granary pacing; army menu unusable/confusing; settlers view reads as dev catalog; walk-into-yurt interior empty; people invisible at normal zoom; quarry grass/ground reads unworked. Full list in feedback ledger, Sebastian Batches 2–5 section.
+- Joseph asked whether this is all logged: intro findings and Batches 2–5 are now in the ledger; brief carries this summary. Implementation is not owner acceptance; Joseph Galaxy acceptance owed.
