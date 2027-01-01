@@ -136,7 +136,7 @@ test("townhall: interior rooms register cleanly across grades 1..5 and Crafted/s
   BIG.townhall(C, 3);
   const o = C.finish();
   const spec = { plan: Array(4).fill("1".repeat(5)).join("/"), face: 0, level: 3, x0: 2500, y0: 2500, plain: { key: "big_townhall:3", yaw: 0, k: 1 } };
-  const job = plot(spec, null, 150);
+  const job = plot(spec, null, 600);
   assert.equal(seenAt(job, 1.0), o.p.length / 3, "townhall lv3: construction vertex count mismatch");
   const half = seenAt(job, 0.5) / (o.p.length / 3);
   assert.ok(half > 0.12 && half < 0.93, `townhall lv3: half-time ratio ${half.toFixed(2)} out of range`);
