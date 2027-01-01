@@ -826,3 +826,7 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 ## Joseph direct rating — arrival/camp building 0/10; stockpile/unloading absent (2026-12-31 evening)
 
 - **J-DIRECT owner rating, acceptance withheld/blocking:** arrival animation overall **0/10**, camp building **0/10**; Joseph: stockpile and unloading key part does not exist. Fix round must make caravan arrival, detailed unloading, temporary stockpile, camp/tent setup, and warehouse/granary transfer visibly carry the opening. Full detail in feedback ledger; Joseph Galaxy retry/rating gates, implementation is not acceptance.
+
+## Sebastian fresh Batch 1 confirms Joseph verdict (2026-12-31 evening)
+
+- **SEB findings, separate from Joseph direct, outstanding/assigned:** stamp not visible in UI; arrival rushed/cut miniature wagons to parked; tents/stockpiles grow with no builders/carrying/depletion; sawmill/beams component chicken-and-egg; camera empty/stranded; raid about 8 min at pop 9 with no defense; tribute trivializes opening. Screenshots https://drive.google.com/file/d/16AmLqZAeVTJkIGIyYSfusmMInPTI2Lhc/view?usp=drivesdk and https://drive.google.com/file/d/122jvreFFNQalwccdQV3SE0m-yINn3PkC/view?usp=drivesdk. Full detail in feedback ledger; implementation is not owner acceptance.

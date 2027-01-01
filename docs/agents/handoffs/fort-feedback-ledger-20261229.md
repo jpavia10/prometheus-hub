@@ -2575,3 +2575,17 @@ Attribution: **J-DIRECT owner rating** (Joseph playing on his Galaxy; separate f
 - **Camp building: 0/10.**
 - Joseph direct: the stockpile and unloading key part does not exist. This is not a polish complaint: the central physical sequence he directed — caravans arriving at a readable pace, detailed unloading, temporary stockpile forming, camp/tents visibly set up from those goods, stockpile depleting or animated transfer to warehouse/granary — is absent in the build he played.
 - **Acceptance:** Joseph fresh-start Galaxy retry after the fix round, rating arrival animation and camp building himself; stockpile/unloading must visibly exist and carry the opening. Implementation alone is not owner acceptance.
+
+## Sebastian fresh playtest Batch 1 — confirms Joseph arrival/camp verdict (2026-12-31 evening)
+
+Attribution: **SEB independent playtest findings** (separate from Joseph direct feedback above; confirms it, does not replace it). Status: **outstanding / assigned — implementation, merging, or filing is not owner acceptance.**
+
+- **Stamp not visible in UI:** fresh playtest could not see a deploy stamp in the game UI, so the played build cannot be identified from the player surface. Show stamp/build somewhere reachable (help/about) without cluttering play.
+- **Arrival rushed/cut:** arrival is rushed and cut from miniature wagons to parked wagons, instead of a readable caravan approach at proper scale/pace into the chosen clearing.
+- **Tents/stockpiles grow:** tents and stockpiles grow into place with no builders, no carrying, and no depletion — the same absent unloading/stockpile/camp-setup sequence Joseph rated 0/10.
+- **Component chicken-and-egg:** sawmill/beams component chain deadlocks the opening (beams needed before the building that makes beams is reachable/usable in sequence); opening bills/manifests must cover camp → lumber camp → sawmill → three houses without a component soft-lock.
+- **Camera empty:** camera strands over empty terrain away from camp/town focus, matching Joseph's Your town/Lord Joseph screenshots.
+- **Raid too early:** raid pressure at about 8 minutes with pop 9 and no defense taught/built; early raid pacing must respect the slower building times and opening sequence.
+- **Tribute trivializes:** tribute income trivializes the refugee opening economy; no invisible/abstract income before the settlement can plausibly earn it.
+- **Screenshots:** https://drive.google.com/file/d/16AmLqZAeVTJkIGIyYSfusmMInPTI2Lhc/view?usp=drivesdk (906076 bytes, MD5 `df11c9122851a58b3c21e9be6a31d8e0`) and https://drive.google.com/file/d/122jvreFFNQalwccdQV3SE0m-yINn3PkC/view?usp=drivesdk (2205957 bytes, MD5 `be2fa4c46019ef7b52dae85a04b8ce71`).
+- **Acceptance:** Sebastian fresh playtest after fix round plus Joseph Galaxy retry/rating. Implementation alone is not owner acceptance.
