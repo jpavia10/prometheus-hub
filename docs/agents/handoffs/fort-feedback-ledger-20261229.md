@@ -2726,3 +2726,16 @@ Small fixes done (Claude, `claude/fort-quick`; **in a pull request; not merged, 
 - **"First build · Simulation running"** and "Simulation continues uninterrupted" are gone from the popup for a first building.
 
 Looked at and already right in the current build: the Opening Goals panel goes when the camp is finished.
+
+## Claude — small fixes from Sebastian's Batches 2 and 3 (2026-12-31 22:00 PST, claude/fort-gold-beds)
+
+Done under Joseph's words of 20:24 ("any low-effort glitches or improvements left by me or Muse on the feedback file"). None of this is accepted by Joseph, and nothing here was tried on his phone.
+
+- **Gold drains silently (Batches 2 and 3): cause found.** It is payday. Every seven minutes everyone with work gets 4 gold out of the treasury. The town announced it, and nothing on the page listened. Now there is a notice ("Payday: 36 gold in wages for 9 people, 5 back in rent and tax."), the treasury has a line for wages and when they are next due, its forecast counts them (it said "Steady" while the chest emptied), and the book of the stores calls it "wages on payday". **The wages themselves are unchanged and wait for Joseph:** a camp of nine that earns no gold pays about 31 every seven minutes, so 150 gold last about half an hour.
+- **Train takes gold and gives no soldier (Batch 2):** training refuses with its reason before it takes anything, and a soldier does come, but only a drum said so. When the last one he paid for is trained, a notice says so and "Show me" goes to him.
+- **Floor dialog "null" (Batch 2): fixed.** The card printed the word while the floors were open. Every other place that puts something on the page was checked for the same mistake; there is no second one.
+- **Beds (Batches 2 and 3): the words were wrong, the count was right.** The camp was always taken for six beds. Now: "0 home beds for 9 people (9 in camp)" before a house stands, and with three cottages "6 home beds for 9 people (3 in camp)". The total stays 9 until homes hold more than nine, because each bed at home replaces one in the tents. The tents still vanish with the first home; that is mended with the camp (claude/fort-camp).
+- **Already on main with fort209:** "waits for beams" with beams in store, notices that stack and flash, and the version number (on the save sheet).
+- **Not done, and not small:** gates, walls and stairs are excused from needing builders by rule (realm.js, needsCrew), so they stand at once. They need a building order of their own, like the houses. Claude's, after the camp, the lumber camp and the sawmill.
+- **Left to others:** how true the raid's time of arrival is, and how a raid ends (Astra's raid and journey work); haze over the town at night.
+

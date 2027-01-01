@@ -2,6 +2,9 @@
 
 Joseph directed title page and authorized low-effort glitch fixes. Notices stop flashing (root-cause perch measurement), site waits truth, Train soldiers drill, version readout; loading → Load/Start/Settings → film every time with Skip → town/camp choice. Merged onto fort208; targeted tests 58/58 rerun. Stamp/cache fort209. Joseph Galaxy acceptance owed; arrival/camp/stockpile still fix round.
 
+## 2026-12-31 · Claude · The Fort, where the gold goes, and the beds (claude/fort-gold-beds)
+Gold that vanished was payday, and nothing said so: now a notice, a line and a true forecast in the treasury. Beds in the camp are counted as the town counts them, the floors card no longer prints "null", and a trained soldier is announced. No price, wage or rule changed.
+
 ## 2026-12-31 · Sebastian · Claude PR #457 cottage footings (fort208)
 
 Joseph approved Claude cottage work and higher prices. Dug stone footings/oak frame, cottage first, houses/townhouses same way, one-coat thatch, cleaner plaster. Reconciled onto fort207 main (Beacon/trailer/Batch005 preserved); stamp/cache fort208. Claude tests claimed 1,475 Fort set + focused reruns; phone speed not checked, finished home up to ~2x triangles close up. Joseph acceptance owed.
