@@ -2,6 +2,10 @@
 
 Joseph approved merge queue. 200 portraits npc_0121-0160 magical peoples, avg 35.1KB max 43.5KB, cumulative 800/2500. Shipped b64 like prior batches. 428/trailer/sun-moon held for Duet.
 
+## 2026-12-31 · Claude · The Fort, the way in (claude/fort-front-door)
+
+Joseph, 20:37: loading screen, then Start new fort / Load existing fort / Settings, then the film every time with Skip, then the town or the place for the camp; "why don't you own this whole thing?" New `js/front-door.js` on top of Duet's film (#456). The people walking in after he has chosen, and the camp built by hand, follow in a pull request of their own.
+
 ## 2026-12-31 · Claude · The Fort, small fixes from the feedback file (claude/fort-quick)
 
 Notices no longer flash between top and bottom on a phone. A site says "Stone on the way" or "Waits for a carrier" instead of "Waits for stone" when there is stone. Train soldiers from an empty army. Dismiss says what it does. The version stands on the save page. A quieter building grid. Joseph allowed it at 20:24.

@@ -23,7 +23,7 @@ const LOOK = `
 #door button small{display:block;font-weight:400;font-size:13.5px;line-height:1.3;color:#e6d3ab;margin-top:3px;overflow-wrap:anywhere}
 #door button.go{background:linear-gradient(#ffdd91,#e9ae54);color:#301d11;border-color:#ffe3a2}#door button.go small{color:#5a3a1d}
 #door button.low{min-height:48px;background:#1d130b99;font-size:15.5px}#door button:focus-visible{outline:3px solid #fff3cf;outline-offset:2px}#door button:active{transform:translateY(1px)}#door button:disabled{opacity:.55}
-#door p{margin:2px 4px 4px;color:#e6d3ab;font-size:14px;line-height:1.4;text-align:center}#boot.door a{margin-top:8px;min-height:44px;color:#d9c49a}
+#door:focus{outline:none}#door p{margin:2px 4px 4px;color:#e6d3ab;font-size:14px;line-height:1.4;text-align:center}#boot.door a{margin-top:8px;min-height:44px;color:#d9c49a}
 @media(orientation:landscape) and (max-height:520px){#boot.door>div{align-items:flex-end;padding-right:max(40px,env(safe-area-inset-right,0px));background:linear-gradient(90deg,#0d080500 34%,#0d0805e0 72%)}#boot.door i{display:none}#boot.door b{font-size:44px}#door{margin-top:10px;gap:8px}#door button{min-height:50px}}
 @media(prefers-reduced-motion:no-preference){#boot.door #door{animation:door .45s ease-out both}@keyframes door{from{opacity:0;transform:translateY(10px)}}}`;
 
@@ -44,10 +44,11 @@ function ask(o, have) {
   return new Promise((done) => {
     const box = boot.querySelector("#door") || el("nav", { id: "door", "aria-label": "Start" }), inner = boot.firstElementChild, a = inner.querySelector("a"); if (!box.parentNode) inner.insertBefore(box, a || null);
     const b = (c, t, small, f) => el("button", { type: "button", class: c, onclick: f }, t, small ? el("small", {}, small) : null);
+    /* a keyboard starts at the first button; under a thumb nothing is ringed */ const at = (b) => (globalThis.matchMedia?.("(pointer: coarse)").matches ? b : b.querySelector("button")).focus({ preventScroll: true }); box.tabIndex = -1;
     const first = (focus) => {
-      box.replaceChildren(...[have ? b("go", "Load existing fort", `${have.name} · ${have.line}`, () => done("load")) : null, b(have ? "" : "go", "Start new fort", have ? "Your fort is backed up first" : "Nine people, three wagons, and a valley to settle", () => (have ? o.anew() : done("new"))), o.kept?.length ? b("", "Forts you set aside", o.kept.length === 1 ? o.kept[0].name : `${o.kept.length} of them`, others) : null, b("low", "Settings", "", () => o.settings())].filter(Boolean)); if (focus) box.firstElementChild.focus({ preventScroll: true });
+      box.replaceChildren(...[have ? b("go", "Load existing fort", `${have.name} · ${have.line}`, () => done("load")) : null, b(have ? "" : "go", "Start new fort", have ? "Your fort is backed up first" : "Nine people, three wagons, and a valley to settle", () => (have ? o.anew() : done("new"))), o.kept?.length ? b("", "Forts you set aside", o.kept.length === 1 ? o.kept[0].name : `${o.kept.length} of them`, others) : null, b("low", "Settings", "", () => o.settings())].filter(Boolean)); if (focus) at(box);
     };
-    const others = () => { box.replaceChildren(el("p", {}, have ? `${have.name} is set aside when another one comes back.` : "Choose the one to bring back."), ...o.kept.slice(0, 4).map((q) => b("", q.name, saved(q.o)?.line || "", () => o.back(q.o))), b("low", "Back", "", () => first(true))); box.querySelector("button").focus({ preventScroll: true }); };
-    first(true); /* the towns on the shelf are looked up meanwhile */ shelf(o.vault).then((L) => { if (L.length) { o.kept = L; if (!box.contains(document.activeElement) || box.firstElementChild === document.activeElement) first(true); } }, () => {});
+    const others = () => { box.replaceChildren(el("p", {}, have ? `${have.name} is set aside when another one comes back.` : "Choose the one to bring back."), ...o.kept.slice(0, 4).map((q) => b("", q.name, saved(q.o)?.line || "", () => o.back(q.o))), b("low", "Back", "", () => first(true))); at(box); };
+    first(true); /* the towns on the shelf are looked up meanwhile */ shelf(o.vault).then((L) => { if (L.length) { o.kept = L; if (!box.contains(document.activeElement) || [box, box.firstElementChild].includes(document.activeElement)) first(true); } }, () => {});
   });
 }
