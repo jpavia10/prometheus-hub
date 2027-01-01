@@ -1,5 +1,17 @@
 # FLEET CONTEXT — 2026-12-31 — read me
 
+## JOSEPH DIRECT — 2027-01-01 11:36 PST — FOUNDING NINE + SPECIALIST ARRIVALS (premise, not locked)
+
+- J-DIRECT with qualifiers: three first houses / OG9 maybe = chosen hero +
+  family + two random families (preferred); other main characters later.
+  Next house/production chain arrivals suited to that chain bring lore
+  supplies (e.g. blacksmith). Adapt if cheesy.
+- Sebastian recommendation: needs-based specialist migration, never
+  scripted-perfect — vacancy + unfilled/next chain raises specialist
+  household chance, no guarantee, composition/timing vary, trade-matched
+  modest supplies. Heroes arrive as named events later. Not implemented in
+  fort219; Claude opening/Astra + Joseph playtest decide.
+
 ## JOSEPH DIRECT — 2027-01-01 11:31 PST — EARLY SETTLERS FROM OFF THE MAP (fort219)
 
 - J-DIRECT: births are 0-1 and useless for a long time; all new settlers at

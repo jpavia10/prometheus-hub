@@ -8,6 +8,30 @@ are preserved — not sanitized into vague suggestions, nothing silently omitted
 Status per item: outstanding / assigned / implemented / verified / owner-accepted.
 Implementation alone is NOT owner acceptance.
 
+## Joseph — Direct · 2027-01-01 11:36 PST · founding nine, hero family, specialist arrivals
+
+- J-DIRECT premise with qualifiers intact ("maybe", "preferred", adapt if
+  cheesy — NOT locked): the three first houses / original nine (OG9) could
+  be the chosen hero + their family, plus two random families; other main
+  characters come later. Then, as the next house / production chain opens,
+  arrivals suited to that next chain bring lore-appropriate supplies (e.g.
+  a blacksmith family when smithing opens). Joseph: adapt it if it reads
+  cheesy/scripted.
+- Sebastian recommendation (separate, not Joseph-approved): needs-based
+  specialist migration, not scripted-perfect. Vacancy + an unfilled chain
+  (built workplace with no skilled hands, or the next unlocked chain) raises
+  the chance a suitable specialist household is among the travelling
+  parties; it is never guaranteed, timing/composition vary, sometimes a
+  generalist family comes instead and the specialist arrives a party or two
+  later. Supplies match the trade (blacksmith: iron, charcoal, tools;
+  miller: grain, millstones' dressing tools; fisher: nets, salt) but stay
+  modest so the chain still must be worked. Main characters (heroes) arrive
+  as named events later, not as generic migrant rolls. Founding nine as
+  hero family + two random families is a founding-composition choice for
+  Claude/Astra opening lane + Joseph playtest; not implemented in fort219.
+- Status: outstanding / assigned — Claude opening/camp lane + Astra world;
+  Joseph decides composition and cheese threshold on play.
+
 ## Joseph — Direct · 2027-01-01 11:31 PST · early settlers come from off the map (fort219)
 
 - J-DIRECT, verbatim substance: "all of the new settlers since people who are
