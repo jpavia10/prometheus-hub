@@ -2127,6 +2127,115 @@ Status: **outstanding / assigned — implementation is not owner acceptance.**
 - **3x speed playable** — at 3x the game remains playable and readable, so faster time is a viable way through slow phases once the speed controls are discoverable in the main HUD (Batch 10: currently buried in dev cheats).
 - **Economy compounding** — the economy continues to compound as production chains come online (continuing Batch 9); growth rewards the buildings placed even where individual income causes remain abstract.
 
+## Sebastian playtest findings — Batch 12, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; resource balance, construction queue, town hall guidance, mine chain, food subtypes).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: Batch 11 is filed in the section above; items below are only what Batch 12 adds, cross-referenced where they continue an earlier defect rather than duplicating it.
+
+### Negative findings
+
+1. **Wood collapse while stone-rich** — wood stock collapsed even as stone stayed plentiful, so the town was simultaneously rich and starved depending on the resource, with no guidance surfacing the imbalance before it bit. Resource health must be readable at a glance per chain (production vs consumption vs stock), and a collapsing staple must warn early with its remedy — more lumber capacity/workers, rebalanced spending — the way the queue toast names its remedy (Batch 11), instead of the player discovering an empty woodpile after the fact.
+2. **Construction queue catch-22** — the construction queue can deadlock against itself: queued work waits on capacity/resources that only queued work would provide, so nothing advances and the player has no obvious lever to break the stall (continues the two-builder bottleneck, Batch 11). The queue must detect a self-blocking state, say plainly what is waiting on what, and offer a way out — reprioritise, cancel, or assign more builders — rather than silently serialising into a standstill.
+3. **Town hall unguided** — the town hall, the central progression/age gate, has no guidance chain leading to it: no Next objective or deficit-to-building path tells the player when or why to build/upgrade it, even though unlocks hang off it. Same unguided pattern as clothes/tools (Batch 10) and the mine (Batch 11), but worse for the building progression depends on: guidance must name the town hall step, its prerequisites, and what it unlocks, before the player stalls against locked content with no explanation.
+
+### Positive findings
+
+- **Mine chain works once found** — once located/built, the mine chain functions: iron production comes online through a readable extraction chain, so the Batch 11 iron starvation is a guidance failure, not a broken system. Preserve the chain; fix the path that leads players to it.
+- **Food subtypes** — food is tracked in subtypes rather than one abstract number, giving the food economy texture (what people actually eat/store) that a single counter cannot. Keep subtype accounting visible in storage/census so variety, shortages of a specific food, and trade value can be read at a glance.
+
+## Sebastian playtest findings — Batch 13, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; clock/economy sync, construction queue, stone storage cap, queue pill, ledgers, raid banner).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: Batch 12 is filed in the section above; items below are only what Batch 13 adds, cross-referenced where they continue an earlier defect rather than duplicating it.
+
+### Negative findings
+
+1. **Clock frozen at 8am while the economy keeps running** — the in-game clock stuck at 8am even as production/economy numbers kept moving, so displayed time and simulated time desynced. The player cannot trust the clock to plan around work hours, night, raids, or payday (compounds Batch 9's long-night and Batch 10's buried speed controls): clock, day phase, worker schedules, and economy ticks must stay visibly in sync, and a stalled clock must never silently diverge from a running economy.
+2. **Construction queue stalled** — the queue stalled again in play, continuing the Batch 12 catch-22 and Batch 11 two-builder bottleneck: work sat queued without advancing and without a clear in-queue explanation of what it was waiting on or how to unblock it. The queue must name its blocker per item (builders, materials, prerequisite) and offer the lever — reprioritise, cancel, add builders — at the point of stall, not only in a toast.
+3. **Stone cap waste** — stone production ran into the storage cap and the surplus was wasted, the mirror image of Batch 12's wood collapse while stone-rich: one chain overflows and discards output while another starves. Cap-full production must warn before waste, halt cleanly or redirect labour, and surface the storage remedy (more storage, spend/convert, rebalance workers) instead of silently throwing away quarried stone.
+
+### Positive findings
+
+- **Queue pill** — the queue pill makes queued work visible at a glance; it is the right surface for the stall explanation above — keep it, and put the blocker/remedy text in it.
+- **Ledgers** — the resource ledgers continue to account clearly for where numbers came from (confirmed again; the accounting layer remains a strength even where the underlying flow stalls or caps).
+- **Raid banner** — the raid banner remains clear and timely (confirmed again from Batch 7), giving the warning a readable surface even though the combat itself is still unseen (Batches 3, 7, 11).
+
+## Sebastian playtest findings — Batch 14, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; workshop, construction queue, clock/hour panel, raid).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: filed against a main whose latest playtest section was Batch 11; Batches 12–13 were being filed separately. Items below are only what Batch 14 adds, cross-referenced where they continue an earlier defect rather than duplicating it.
+
+### Negative findings
+
+1. **Clock pill stale — reads 8am when actual time is 2:30** — the HUD clock pill did not track the simulation clock, still showing 8am while the actual in-game time (hour panel) was 2:30. A stale clock misleads every time-based decision (work hours, nightfall, raid timing, construction pacing) and undermines trust in the other HUD readouts. The pill and the hour panel must read from the same clock and update together; if the pill is intentionally a coarse phase indicator it must be labelled as such, not present a wrong hour as fact.
+2. **'Waits for stone' while carriers are 0/2 — label names the wrong bottleneck** — a site reported 'waits for stone' while its carrier count was 0/2, so the stated blocker (stone supply) was not the real one (no carriers assigned/moving). This continues the 'waits invisible' pattern of Batches 2–6 in a sharper form: not just invisible logistics, but a status label that points the player at the wrong fix. The waiting reason must name the actual constraint — no carriers, carriers en route with ETA, source empty, destination full — and match the detail panel's numbers.
+3. **Raid unseen** — a raid again resolved without the player seeing the fight (continuing Batches 3, 7, and 11: raiders attack/resolve off-screen, outcome learned from banner/report). Defensive gameplay still has no visible, controllable moment: the player must see raiders approach, where contact happens, and be able to influence it (muster, position, garrison) before the outcome is decided.
+
+### Positive findings
+
+- **Workshop built; queue panel is the best yet** — the workshop completed through the normal build flow, and the construction queue panel was the best surface of the session: what is queued, what is waiting, and why reads clearly in one place. This is the standard the waiting labels above should meet — the panel already knows the real bottleneck; the site label should say the same thing.
+- **Hour panel rich** — the hour/time panel is rich and clear once opened (continuing Batch 10's positive): it was the source that exposed the stale clock pill, which is exactly why it works — detailed, trustworthy time information in one place. The fix needed is the pill agreeing with it and the panel being discoverable, not the panel itself.
+
+## Sebastian playtest findings — Batches 15–16, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; mine/iron, storage caps, wall/raid, clock, fire, tools, trade).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: filed at the detail level supplied in the batch summaries, expanded only in plain meaning with no invented repro steps. Items continuing earlier defects are cross-referenced rather than duplicated as new findings.
+
+### Negative findings
+
+1. **Mine/iron chain still unguided** — the mine/iron supply problem recurred in continued play (continuing Batch 11 iron starvation with the mine unguided): iron need does not lead the player through a guided deficit-to-building path to building/assigning a mine. Every supply deficit must name its producing building and worker and connect to Next-objective guidance, so a starved chain is a decision, not a dead end.
+2. **Stone cap / warehouse wood catch-22** — stone storage hit its cap while the warehouse that would raise storage capacity itself needed wood, leaving the player in a catch-22 between a capped stockpile and the building meant to relieve it. Storage caps must never silently waste production or trap the player: warn before the cap binds, show what is being lost/halted, and guidance must surface the warehouse (and its material cost) before the cap becomes the blocker — with a recovery path if the warehouse's own inputs are the scarce resource.
+3. **Wall still 29/30; raid unseen** — the wall objective remained stuck at 29/30 (continuing Batches 9–11) and a raid resolved unseen (continuing Batches 3, 7 and 11 invisible combat). The missing wall segment is still not highlighted/explained, enclosure still does not read as actual protection, and combat the player neither sees nor influences gives no defensive gameplay.
+4. **Clock stale** — the in-game clock readout went stale (did not keep up with actual game time), so the player could not trust the displayed hour for planning work, night, or speed decisions (compounds Batches 9–10 night length and buried speed controls). The clock is core HUD: it must always show true current game time, and any pause/speed state must be visible beside it.
+
+### Positive findings
+
+- **Fire bucket line** — the house-fire bucket line worked again (continuing Batch 6's best moment): visible people carrying water from the well to the fire is the specified physical simulation working — cause, action and outcome all readable in-world. Preserve and use as the standard other systems are judged against.
+- **Tools produced** — the tools supply chain produced: tools were actually made through their production chain rather than only appearing as an unguided deficit (contrast Batches 9–10 clothes/tools guidance gap). The chain can complete end to end; guidance to it is the remaining gap, not the production itself.
+- **Trade tab** — the trade tab works as a readable surface for trade: buying/selling and trade state are legible in one place (continuing Batch 5 clean trade UI and Batch 8 market ledger). The remaining gap is visible in-world cause (caravans/ships arriving, goods moving), not the tab itself.
+
+## Sebastian playtest findings — Batches 17–18, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; wood/timber stock, labour/staffing, objective guidance, housing/migration, census, iron/tools).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: filed at the detail level supplied in the batch summaries, expanded only in plain meaning with no invented repro steps. Items continuing earlier defects are cross-referenced rather than duplicated as new findings.
+
+### Negative findings
+
+1. **Timber at 0, wood stagnant** — timber stock hit 0 and overall wood stopped growing, so the wood chain (lumber → sawmill → beams/planks) stalled at its input while buildings/objectives still demanded wood products. A zero-input stall must surface as a named cause with a remedy (which workplace is unstaffed or which stand is exhausted, and what unblocks it — the Batch 11 queue-toast pattern), not as silently flat numbers the player discovers by hovering.
+2. **Root cause is labour: 10 adults, 15 workplaces, staffing 44%, short 19** — the town has only 10 adults for 15 workplaces, staffing sits at 44%, and the shortfall is 19 workers. This is the systemic root under the timber stall above and the Batch 11 two-builder bottleneck: workplaces were added faster than the adult population that staffs them, so production chains starve invisibly. Staffing must be a first-class, always-visible town state (adults vs workplaces, % staffed, shortfall), and each unstaffed workplace must read as unstaffed in-world, not merely produce nothing.
+3. **Objective chain overbuilds with no labour warning** — guidance kept pushing new buildings/workplaces (continuing the Batch 2 objective-sequence problems) without ever warning that the town lacked the adults to staff what it already had. Objectives must check labour headroom before directing another workplace: when staffing is the binding constraint, the Next objective should pivot to housing/population (or say plainly 'you need people before more workplaces'), instead of compounding the shortfall.
+4. **Housing blocks migrants** — housing capacity is what blocks new migrants arriving, which is the only near-term fix for the 19-worker shortfall, yet that dependency is not surfaced as the remedy. If beds gate migration, the staffing warning and the census must name it directly ('short 19 workers; migrants are waiting on housing — build homes'), connecting deficit → housing → migrants → staffing in guidance, the same deficit-to-fix pattern required for supply chains (Batches 10–11, 15–16). Population growth must still arrive visibly in-world (Batch 7 no-pop-in), not as silent census increments.
+
+### Positive findings
+
+- **Census storytelling** — the census now tells the town's story (households, families, who the people are and how the town got to its current state), continuing the Batch 4/7 rich-census findings. It is becoming the place the simulation explains itself; the labour/housing numbers above belong in that same storytelling surface, reconciled (Batch 7 inconsistencies) and actionable.
+- **Iron/tools** — iron and tools are flowing through their production chains (continuing Batch 15–16 tools produced, and answering Batch 11 iron starvation): the chains can complete end to end and supply the town. Guidance to those chains remains the gap, not the production itself.
+
+## Sebastian playtest findings — Batches 19–20, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; housing/migration, storage caps, wood subtypes, placement sprawl, warehouse, wall).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: filed at the detail level supplied in the batch summaries, expanded only in plain meaning with no invented repro steps. Items continuing earlier defects are cross-referenced rather than duplicated as new findings.
+
+### Negative findings
+
+1. **Housing treadmill; migrant family arrived unseen** — house #4 completed and population went 19 → 22 with beds immediately full again at 22/22: each house is 3 beds = one migrant family, so housing must be built constantly just to keep beds ahead of arrivals, at 120 wood per house against a wood stock in the low hundreds (Batch 17–18 labour/housing root). The arriving family was never seen arriving — no announcement, no visible entry (continuing Batch 6/7 population growth with no visible arrival, a no-pop-in violation): migration must be a visible in-world event (people arriving by road, per the core law), and guidance must pace housing against labour need instead of leaving the player on a beds treadmill discovered only in census.
+2. **Stone hard-capped; wood producer halted at subtype cap** — stone sat at 3,599/3,600 with roughly 56/min of quarry output halted at the cap (continuing Batch 15–16 stone-cap waste), while the wood producer was separately halted at a wood-subtype cap (~33–34/min stopped) even though total wood was low. Two caps bind in opposite directions — stone overflowing with nowhere to go, wood starved yet a subtype full — and neither surfaces a remedy: a capped resource must name its fix in guidance (warehouse/storehouse, stop/redirect the producer, convert the subtype), the deficit-to-fix pattern required since Batches 10–11.
+3. **Warehouse unreachable behind the wood bottleneck** — the warehouse that would relieve the stone cap costs 400 wood; after house #5 was marked out wood was 227 (the house ate 120), so the storage fix is blocked by the same wood shortage it would help manage (Batch 16 catch-22, still unresolved). Costs must be reachable in the order the game forces them: if caps bind before the warehouse is affordable, either cap pressure, warehouse cost, or wood income is mistuned for this stage, and guidance must sequence house vs warehouse spending explicitly instead of letting each silently starve the other.
+4. **Auto-site placement scatters buildings; sprawl worsens enclosure and hauling** — house #5 auto-sited as a lone house in an empty grid far from town (camera showing empty grid, town off-screen; continuing Batch 5/8 placement sprawl and Batch 10–11 camera loss). Scattered auto-placement lengthens carrier trips (the Batch 14 carrier-throughput bottleneck) and makes the wall enclosure objective harder the more the town sprawls (wall still 29/30, Batches 9–11). Default placement must site near the existing settlement/streets, show where it is putting the building relative to town before commit, and never strand the camera on empty grid.
+5. **House #5 'waits for stone' with 3,539 stone in store** — the marked-out house waited on stone delivery while 3,539 stone sat in store: the recurring carrier-label defect (Batches 14, 17) where 'waits for X' actually means waiting for carriers/builders. The label must name the real constraint (carriers 0/2, builder busy) so the player fixes hauling, not a resource they already have in surplus.
+
+### Positive findings
+
+- **Migrants fill beds instantly** — when house #4 opened 3 beds, a migrant family filled them immediately (19 → 22): housing demand and migration pressure are real and responsive, so building homes has an immediate, legible payoff. The defects above are arrival visibility and pacing guidance, not the migration model itself.
+- **Subtype cost breakdown clear** — building costs break down by wood subtype (e.g. timber/beams/planks split) clearly before committing, continuing Batch 11 transparent costs: the player can see exactly which form of wood a building needs. The gap is subtype-cap/income guidance (negative 2), not cost legibility.
+- **Iron/food/gold compounding** — iron ~186–193 and rising (~+11/min from the mine), food ~1,084–1,114, gold ~360–363: the mine/market/food chains keep compounding (Batches 15–18) even while wood and storage caps bind, so the recovery path exists once wood/housing pacing is guided.
+
 ## Sebastian playtest findings — Batches 21–22, continued play (2026-12-31)
 
 Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; wall objective counting, house #5/migration, placement sprawl, stone cap, warehouse).
@@ -2145,6 +2254,25 @@ Note: filed at the detail level supplied in the batch summaries, expanded only i
 - **Queue panel diagnosis superb** — the construction queue shows materials delivered/needed per subtype per site (e.g. house #5 beams 41/78, stone 0/60, builder coming; forester 37% with stone 27/27), which is exactly the diagnosis the wall/house stalls needed: the panel can explain every stall in the game, it just needs to be surfaced in guidance instead of buried behind a waiting pill (continuing Batch 14 queue-panel positive).
 - **Migrants fill beds; pop 25** — house #5 built and population rose to 25/25 beds as migrants filled the new beds (continuing Batch 19–20 instant-fill positive): housing payoff remains immediate and legible; the defects are arrival visibility, pacing, and sprawl, not the migration model.
 - **Iron/gold/food compounding** — iron ~202–292 and rising (~+13/min from the mine), gold ~366–389, food ~1,024–1,084: the mine/market/food chains keep compounding even while wall counting, stone cap, and wood pacing bind.
+
+## Sebastian playtest findings — Batches 23–24, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; warehouse/cap relief, wall stairs, placement zoom, clock pill).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: filed at the detail level supplied in the batch summaries, expanded only in plain meaning with no invented repro steps. Items continuing earlier defects are cross-referenced rather than duplicated as new findings.
+
+### Negative findings
+
+1. **Wall stairs requirement unguided until a random toast** — the wall objective remained stuck at 29/30 (Batches 9–11, 21–22: lengths vs tiles vs stretches undefined, 50 tiles built) until a toast happened to say 'A wall without stairs is only half a wall. Raise stairs…': the stairs piece the objective apparently wants was never named in the objective, Next banner, or guidance chain, and surfaced only as a transient toast the player could miss. If stairs (or any specific piece) complete the objective, the objective itself must say so in player terms — 'raise stairs against the wall' — with the missing piece highlighted, instead of leaving a stuck counter explained by chance.
+2. **Stairs/wall placement impossible at available zooms** — dragging stairs at territory zoom produced a 232-tile / 7,424-stone placement, and zooming in three times still gave 82 tiles / 2,624 stone for a short drag: zoom scale versus tile size makes precise wall/stairs placement impossible without finding the exact render band, and at those zooms the town buildings are invisible (a '94 pieces' label over trees), so the player is placing blind relative to the wall they mean to attach to (continuing Batch 11 town-vanishes-at-zoom and Batch 20 auto-site sprawl). Placement must clamp/snap to sensible lengths, show tile count and cost against the actual wall line at a zoom where the town renders, and never let a short drag silently become a 232-tile commitment.
+3. **Clock pill stale again after dawn jump** — after the dawn jump the top clock pill again read a stale '8 am' while actual time had advanced (recurrence of the Batch 13–14 stale-pill defect, which had briefly corrected itself in Batch 19): the player is misled about work hours and approaching night exactly when deciding whether builders will work. The pill must track the same clock as the Hour panel, including after any dawn/dusk jump.
+4. **Caps still halting production while relief builds** — stone sat at the cap (3,595/3,600, ~75/min halted) and the wood producer was subtype-cap halted (~47/min) while the warehouse waited for timber (108 wood, subtype) with its own 'waits for stone' carrier label at 3,479 stone in store (continuing Batches 15–16, 19–22 cap waste and the Batch 14/17/21 carrier-label defect): even with the remedy finally underway, capped production is silently discarded and the warehouse stall is mislabelled. Cap guidance must arrive when the cap binds (build warehouse / redirect producer), and 'waits for X' must name the real constraint — carriers or the specific subtype.
+
+### Positive findings
+
+- **Warehouse marked out; cap fix underway** — the warehouse (400 wood) was finally marked out, adding +3,600 wood/stone storage when complete: the storage remedy for the Batch 15–16 stone-cap catch-22 exists and is reachable once wood pacing allows; the defect is guidance timing and wood cost pacing, not the building.
+- **Defense catalog clear** — the Defense catalog reads clearly (Gate 1 built; Tower/Stairs/Palisade/Moat with costs shown): the player can find the stairs piece and its price once told to look — guidance into the catalog is the gap, not the catalog itself (continuing Batch 10 build-search positive).
+- **Economy compounding** — iron ~364–388 (+15/min from the mine), gold ~459–470, food ~1,197, pop 25: mine/market/food chains keep compounding while wall counting, placement zoom, and caps bind (continuing Batches 9, 11, 21–22).
 
 ## Sebastian playtest findings — Batches 25–26, continued play (2026-12-31)
 
@@ -2202,6 +2330,92 @@ Note: filed at the detail level supplied in the batch summaries, expanded only i
 - **Sawmill fire is the best event system** — fire #3 rendered with visible flames/smoke and 15 people running a bucket line from the well, consistently the strongest event in the game (continuing Batches 6, 16): visible people doing the physical task, exactly the specified simulation. Preserve as the template for raid combat visibility.
 - **A real fort town is forming** — at the render zoom the wall ring, gate, barracks, market, houses, and warehouse read as a genuine fortified settlement, pop 25, stone 4,072–4,179 (+74–79/min), iron ~479–482, gold ~536–538, food ~1,076–1,192, wood recovering to 326. The built result rewards the grind; the defects are guidance, state consistency, and camera/render reliability around it, not the town itself.
 
+## Sebastian playtest findings — Batches 31–62, continued play, playtest stopped (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`, pre-PR429 live build; Joseph's own save untouched).
+Status: **outstanding / assigned — implementation is not owner acceptance.** Joseph stopped this playtest 2026-12-31 19:34 PST and directed focus to merging open AI work; do not restart it. A fresh playtest restart is owed only after Claude/Duet/ChatGPT/Neon integration is live (Joseph direction), starting with the trailer intro cinematic.
+Screenshots: Joseph directed (2026-12-31 18:17 PST) labeled screenshots in batches where appropriate so other AIs can fix findings more easily. Batch 41–62 screenshot PDFs (26 files) archived on Drive: https://drive.google.com/file/d/10wclsyaroK-oj9L8VgLy3rUiQcI-ZhDP/view?usp=drivesdk (ID `10wclsyaroK-oj9L8VgLy3rUiQcI-ZhDP`, 8,413,875 bytes, md5 `e37af4e7bf401e0fe4485efaff70c59d`, Sebastian folder). Filenames are UTC timestamps; batch mapping in the table at the end of this section. Batches 31–39 predate screenshot capture; Batch 40 screenshots were labels only, no files.
+
+### Batches 31–36 — fire, stairs, town-hall cost correction, beams bottleneck
+
+- **Batch 31:** sawmill fire out, building saved, no outcome banner noticed. Wood recovering, pop 25, Army 1, wall 29/30. Positive: town's best face — full wall ring/gate, barracks, houses, market, warehouse, fields, settlers visible.
+- **Batch 32:** toast says wall needs stairs against it; canvas tap did not place stairs. Wood then thought close to town hall (corrected Batch 34).
+- **Batch 33:** stairs drag hit browser grounding errors; stairs not placed, wall 29/30. Town render excellent at correct zoom.
+- **Batch 34 — correction:** Town Hall actual cost **1,040 wood / 1,680 stone / 80 iron / 160 gold**, about 988 beams (supersedes earlier 600-wood assumption in Batches 12–13). Built School instead (320w/400s/30g); school waits for stone carriers with 4,139 stone in store (carrier label bug continues). Wood subtype cap halted production; wall 29/30.
+- **Batch 35:** School 60% frame. Wood 240 = 61 timber / 18 beams / 160 planks + 1,169 firewood. Beams gate town hall, school, houses, training.
+- **Batch 36:** School waits beams (32 in stock, 304 needed). Single sawyer is the town bottleneck; no objective guides sawmill #2 or sawyer priority; labour shortage compounds (continues Batches 17–18).
+
+### Batches 37–46 — sawmill #2, school, Sebastian visitor, cottage, raids, army wiped
+
+- **Batch 37:** Sawmill #2 costs 380 wood (33 timber/34 beams/180 planks), unaffordable at 248 wood. School waits beams. Lumber camps need 4 workers each plus a sawyer; labour is root bottleneck (25 pop, ~13 adults). Stone 4,365 +72/min, iron 497, gold 549, food 1,180, Army 1, wall 29/30, stairs pending.
+- **Batch 38:** School built, "First School Built" notice. Sebastian visitor event ("come up the road, asks for Lord Joseph, isn't from anywhere near here") — Meet him button click failed. Wood 298, stone 4,386 +73/min, pop 25/25, Army 1, wall 29/30. Sawmill #2 still unaffordable; houses 120 wood each for labour.
+- **Batch 39:** Sebastian event expired unmet, banner gone, Towns badge 2 — event expiry/click failure loses content silently. Cottage (88 wood/60 stone, 2 beds) marked south of market, waits stone carriers with 4,465 stone. Wood 280, iron 502 +15/min, gold 562, food 1,135, pop 25, Army 1, wall 29/30.
+- **Batch 40 (first screenshot batch, labels only):** Positive: cohesive fort town — wall ring/gate, barracks, houses, market, school, warehouse, cottage built, pop 27/27. Negative: Defense tab grid overlay covers whole map; build grid dominates. Stairs selected ("Tap a wall, or beside one"), wall 29/30, precise tap hard, objective counting opaque. Wood 282, sawmill #2 unaffordable, stone 4,613 +80/min. Raiders incoming, Army 1.
+- **Batch 41:** Raid won, +44 gold won back, Army badge gone = defender dead again. Sawmill #2 marked out, 380 wood consumed, wood 186. Stone 4,921 +80/min, gold 644, food 1,294, pop 27, wall 29/30. Screenshots: Defense/Stairs with raiders warning + grid overlay; Sawmill #2 ghost "waits for stone" with 4,921 stone (carrier label bug), auto-placement sprawl.
+- **Batch 42:** Army 0 again. Sawmill #2 frame waits beams. Wood 234, stone 5,025, gold 651, food 1,321 near cap, pop 27, wall 29/30. Negative: army wiped each raid, beams bottleneck, producer-at-cap halts. Positive: town render, construction-frame staging, cart hauling visible.
+- **Batch 43:** Camera at Joseph green figure; tailor/weaver cloth lines, wall, cart hauling. Army 0, retrain pending. Wood 246, stone 5,142 +78/min, gold 660, food 1,290 near cap, pop 27. Sawmill #2 roof frame progressing, waits beams.
+- **Batch 44:** Wall visually complete ring, objective counting still 29/30. Wood 346, stone 5,257, gold 670, food 1,273, pop 27. Fields/market outside wall, Army wiped, producer-at-cap halts.
+- **Batch 45:** Opening Goals panel permanent bottom-left with 3 parked wagons; wall 29/30. Wood 363, stone 5,370 +78/min, gold 680, food 1,296, pop 27, Army 0, sawmill #2 progressing.
+- **Batch 46:** Trained 3 spearmen, 11 seconds each; Army 3. Wood 481 recovering, stone 5,649, iron 530, gold 681, food 1,283, pop 27. Wall objective still 29/30; stairs pending; sawmill #2 progressing. Screenshots: wall ring/gate, fields east, Opening Goals permanent, wall 29/30; Barracks panel Spearman 3 serving, train cost, supplies deficits, town render.
+
+### Batches 47–55 — beams recover, raid deaths, camera stranding, timber zero
+
+- **Batch 47:** Beams recovering with sawmill #2 (216 beams). Raid fighting ("Five strangers fighting your soldiers"), Army 3→2. Wood 537 (40 timber/216 beams/272 planks), stone 5,826 near cap, gold 695, food 1,223, pop 27, wall 29/30, stairs not placed. Screenshot: Defense/Stairs, raiders ~1min, grid overlay, fields outside wall.
+- **Batch 48:** Raid won (+20 gold won back), Army 3→1 (2 defenders dead). Wood 645, stone 5,934 near cap, gold 720, food 1,223, pop 27, wall 29/30, stairs pending. Town hall 1,040w/~988 beams long grind.
+- **Batch 49:** Wood 685 (80 timber/256 beams/348 planks — beams recovering), stone 6,027 near cap, gold 729, food 1,208, pop 27, Army 1, wall 29/30, stairs pending.
+- **Batch 50:** Wood 637, stone 6,098 near cap +76/min, gold 735, food 1,197, pop 27, Army 1, wall 29/30, stairs pending. Screenshot: stairs selected, golden fields, grid overlay.
+- **Batch 51:** Wood 665, stone 6,166 near cap, gold 740, food 1,197, pop 27, Army 1, wall 29/30, stairs pending.
+- **Batch 52:** Wood 815 (40 timber/336 beams/438 planks), stone 6,269 near cap, food 1,352 near cap, gold 747, pop 27, Army 1. Negative: Army panel camera jumped to empty grass/trees away from town (camera stranding, continues Batches 5, 10–11, 25).
+- **Batch 53:** Wood 875, stone 6,373 near cap, food 1,408 near cap, gold 757, pop 27, Army 1, wall 29/30. Positive: fort town cohesion. Negative: fields/market outside wall, producer-at-cap halts.
+- **Batch 54:** Wood 939, stone 6,440 near cap, food 1,378 near cap, gold 762, pop 27, Army 1, wall 29/30. Positive: long shadows, town cohesion.
+- **Batch 55:** Wood 939 (0 timber/416 beams/482 planks — timber zero again, sawyers consume all), stone 6,528 near cap, food 1,363 near cap, gold 770, pop 27, Army 1, wall 29/30. Opening Goals panel still permanent.
+
+### Batches 56–62 — bow raiders, unseen militia win, retrain dead-end, Town Hall placed outside wall
+
+- **Batch 56 — severe:** Named raider adaptation: "Osric Vane is back, with 8 more. Last time your swords beat them hand to hand; now half of them carry bows." 9 raiders vs Army 1; retrain cannot outpace raid cadence/deaths. Stairs/wall loop persists (Wall 50 tiles, Stairs 1 tile, objective 29/30 despite complete ring). Wood 1,045 but 2 producers at subtype cap ~81/min halted; stone 6,702 near cap, food 1,348 near cap. Positive: named raider adaptation is excellent emergent storytelling; resource tooltips precise; evening town lit windows/torches beautiful. Fix direction: raid scaling vs garrison, longer warning, auto-queue retrain, archers/stairs guidance before bow raiders.
+- **Batch 57 — severe:** 9 bow raiders vs 1 defender: soldier died (Army 1→0), yet raid auto-won by unseen militia/townsfolk (9→4→3→gone, gold won back +20 then +32, pop stays 27, no report seen). Warning ~1min, Next flipped to train defenders mid-raid, combat west off-panel invisible. Objective flipped wall 29/30 → train defenders → wall 29/30. Beams recovered (wood 1,182, beams ~456+, planks 552, timber 0); producers at subtype cap. Positive: raid gold won-back ledger, adaptive bow raiders, evening render; town economically thriving (stone 6,863, food 1,434, gold 834, pop 27) — defense loop is the blocker. Fix: show militia muster/combat at gate, casualty report, scale raids to garrison or give real prep time.
+- **Batch 58 — severe UX:** Army panel "You have no soldiers yet. Tap your barracks" offers no Train/Go-to-barracks button; barracks small inside wall at dusk, precise map tap required. Town hall still gated by beams subtype despite wood 1,287 total; iron tooltip claimed producer at cap halted at 600/2,800 (subtype cap misleading). Stone 6,913/7,200 near cap. Stairs/wall 29/30 unchanged; objective banner disappeared in Army view (no Next guidance). Positive: economy strong, gold 845, dusk render, Army Last raid/Event history tabs exist.
+- **Batch 59:** Retrain still blocked by UI discovery, not resources (Army panel no Train button, barracks precise-tap). Wood 1,399 total — town hall wood cost nominally affordable, beams subtype (~988 needed) likely still gates; no subtype shown in HUD without tooltip. Stone 6,941/7,200 near cap, food falling 1,374. Stairs/wall unchanged, no Next banner in Army view.
+- **Batch 60:** Town Hall placed. Beams 656 (timber 40, planks 666) vs need 676 beams/364 planks/1,680 stone/80 iron/160 gold — placed anyway, site waits deliveries. Wood 1,455→467, stone 7,013→5,349, gold 867→707 as costs reserved. L1: 4 gold/min, 3 workers, +800 gold room. Severe: auto-ghost placed Town Hall outside west wall (raid-exposed civic center); "town hall waits for stone" despite 5,349 stone (carrier label). Storm 8pm darkens town, grid covers map. Retrain/stairs pending, Army 0, wall 29/30. Positive: subtype cost breakdown clear, storm weather, foundation staging, economy finally affords Town Hall.
+- **Batch 61:** Town Hall 13% foundation west outside wall in storm; pacing ~5%/min (8%→13% in ~1min) = ~15–20min real build; builders/carriers invisible at this zoom, foundation flat green slab, no scaffold yet. Retrain/stairs blocked (Army 0, wall 29/30) while civic build consumes labour. Wood 527, stone 5,428, food 1,344, gold 715, pop 27. Positive: progress pill "The town hall, 13%" clear; storm atmosphere; economy recovering during build.
+- **Batch 62 (final, playtest stopped by Joseph):** Town Hall 13%→20% then stalls "waits for stone" with 5,498 stone — carrier label misleading, no carrier count/ETA in pill. Pacing ~7%/min best case, stalls extend. Retrain/stairs pending; labour diverted to civic build at night/storm. Wood 547, stone 5,498, food 1,445, iron 577, gold 721, pop 27. Positive: foundation outline appearing, food/gold rising, storm mood.
+
+### Cross-batch severe themes (Batches 31–62, for fix priority)
+
+1. **Wall objective 29/30 never completed in this town** (Batches 9–62): complete ring + 50 wall tiles still reads 29/30; stairs never placed against wall; objective flips to train-defenders and back. PR #429 claims the fix (uncapped count, ≥30 and enclosed, gap guidance) — merged fort198, not yet live-verified in play; fresh restart must prove quests beyond the wall gate.
+2. **Army/raid loop broken:** army wiped or reduced every raid (3→2→1→0 repeatedly), combat unseen, unseen militia auto-wins, barracks serving-count inconsistent, retrain blocked by Army-panel dead-end UX (no Train button) and precise barracks tap. Bow-raider adaptation (Batch 56) is great storytelling on top of a broken defense loop.
+3. **Beams/labour bottleneck:** single sawyer → sawmill #2 → beams gate school/town hall/houses/training; timber zero while sawyers consume all; no objective guides sawyer/sawmill priority; staffing/labour is root constraint (Batches 17–18, 36–37).
+4. **Carrier label bug:** "waits for stone" with thousands in store (Batches 34, 39, 41, 60, 62) — label must name carriers/builder and show count/ETA.
+5. **Caps waste:** producer-at-cap halts and subtype caps halt ~81/min while defense starved; stone/food near cap for dozens of batches; warehouse relief came late (Batch 27).
+6. **Auto-placement sprawl:** Town Hall outside west wall, fields/market outside wall, cottage south of market — placement ignores defense/enclosure.
+7. **Permanent UI:** Opening Goals panel with 3 parked wagons never retires (Batches 45, 55); Defense/build grid overlay dominates map (Batches 40–41, 47, 56–57, 60–62); objective banner disappears in Army view (Batches 58–59).
+8. **Camera:** Army panel strands camera in empty grass (Batch 52); precise stairs/barracks taps hard at render zoom/dusk.
+9. **Positives to preserve:** cohesive fort-town render at correct zoom, evening/dusk lit windows and torches, storm atmosphere, construction-frame staging, cart hauling, fire bucket lines, raid telegraph/won-back ledger, named adaptive raiders, precise resource tooltips/ledgers, subtype cost breakdowns, progress pills.
+
+### Screenshot file mapping (Drive zip above)
+
+- Batch 41: `browser-page-20270101T022007.603862011Z-0.pdf`, `browser-page-20270101T022507.291827486Z-1.pdf`
+- Batch 42: `browser-page-20270101T022629.788035348Z-0.pdf`
+- Batch 43: `browser-page-20270101T022831.122185456Z-0.pdf`
+- Batch 44: `browser-page-20270101T023032.678357648Z-0.pdf`
+- Batch 45: `browser-page-20270101T023317.228713458Z-0.pdf`
+- Batch 46: `browser-page-20270101T023511.073914313Z-0.pdf`, `browser-page-20270101T024041.845017975Z-1.pdf`
+- Batch 47: `browser-page-20270101T024504.617130683Z-0.pdf`
+- Batch 48: `browser-page-20270101T024810.586273801Z-0.pdf`
+- Batch 49: `browser-page-20270101T025104.466225309Z-0.pdf`
+- Batch 50: `browser-page-20270101T025317.967921106Z-0.pdf`
+- Batch 51: `browser-page-20270101T025527.358704265Z-0.pdf`
+- Batch 52: `browser-page-20270101T025819.013773759Z-0.pdf`
+- Batch 53: `browser-page-20270101T030033.328601818Z-0.pdf`
+- Batch 54: `browser-page-20270101T030224.138567835Z-0.pdf`
+- Batch 55: `browser-page-20270101T030502.218336682Z-0.pdf`
+- Batch 56: `browser-page-20270101T030652.780480357Z-0.pdf`, `browser-page-20270101T031011.541993207Z-1.pdf`
+- Batch 57: `browser-page-20270101T031437.617054613Z-0.pdf`, `browser-page-20270101T031657.983973612Z-1.pdf`
+- Batch 58: `browser-page-20270101T032026.053421994Z-0.pdf`
+- Batch 59: `browser-page-20270101T032223.289159107Z-0.pdf`
+- Batch 60: `browser-page-20270101T032835.912191660Z-0.pdf`
+- Batch 61: `browser-page-20270101T033125.134326370Z-0.pdf`
+- Batch 62: `browser-page-20270101T033348.160387552Z-0.pdf`
 ## Joseph direct — cinematic trailer becomes the Fort intro cinematic (2026-12-31)
 
 Attribution: **J-DIRECT** (Joseph, 2026-12-31 18:43 PST: "I want that cinematic that you made to be the intro cinematic for this game it was really good.")
@@ -2266,7 +2480,6 @@ Attribution: **J-DIRECT** (typed in Claude's chat, with a picture of #396's smal
 
 - **Stairs.** What was wrong: one straight flight, as steep as a ladder (54 degrees), that ended in a corner and rose above the cut walls into the air. Now: up along one wall, a landing in the corner, on along the other, at 39 degrees, in every house, in the view from above and in the walk. Status: **rebuilt, in a pull request (#415). fort196 (#396, #397, #399, #400) went in before it with the straight stairs, so the game has those until #415 is merged. Not accepted by Joseph.**
 - **Building site.** His go-ahead for the staging ground and the builders who use it (`claude/fort-builders`). Status: **outstanding / assigned Claude, after the stairs.**
-
 ## Joseph direct — building takes longer, in every building (2026-12-31 18:21 PST, to Claude)
 
 Attribution: **J-DIRECT** (typed in Claude's chat). Claude had asked: "Do you want building to take longer, so that somebody carries and sets every piece? I'd say yes, starting with the cottage at about a minute so you can judge it."
@@ -2275,3 +2488,121 @@ Attribution: **J-DIRECT** (typed in Claude's chat). Claude had asked: "Do you wa
 
 - **Approved by this:** longer building times for all buildings. A cottage about a minute, the largest a quarter of an hour. Nothing else in the economy.
 - Status: **built, in a pull request (`claude/fort-hands`, on top of #415 and #427); not merged, not live, not accepted by Joseph.** To watch in play: early goals, raids and hunger go by the clock, and the clock did not slow down with the builders.
+
+## Joseph direct — arrival raced in; camp grew instead of being built; unload to a temporary stockpile (2026-12-31 20:04 PST)
+
+Attribution: **J-DIRECT** (Joseph playing the game himself; separate from Sebastian's playtest findings). Status: **outstanding / assigned — implementation, merging, or filing is not owner acceptance.**
+
+Joseph verbatim:
+
+> I'm playing the game my immediate feedback is it'll probably be better once the trailer is in and then also the the they like literally raced in. They they went so fast it was a terrible transition animation um basically the buildings in camp like grew instead of being built the tents grew instead of there was no animations of setting up camp. I wanted like a detailed animation of them unloading all of the caravans and setting up their stock temporary stockpile and then once the temporary stockpile is depleted then it goes away or alternatively once you build a warehouse everything automatically will be transported with animations of course from the temporary stockpile to the warehouse.
+
+What Joseph is directing, without softening it:
+
+- **Arrival speed / transition:** the settlers/caravans "literally raced in" and "went so fast it was a terrible transition animation." Slow the arrival to a readable, physical pace and make the transition into camp feel continuous. Joseph expects this to improve once the trailer intro cinematic is in, but the playable arrival itself still has to work.
+- **Camp must be built, not grown:** camp buildings and tents currently grow into place. Joseph wants actual setting-up-camp animation: people raising tents and assembling camp structures piece by piece, with the work visible.
+- **Detailed caravan unloading:** show settlers unloading all of the caravans in detail — goods physically carried from wagons/caravans to where they belong, not numbers appearing in stores.
+- **Temporary stockpile:** unloading establishes a visible temporary stockpile. It is a real physical store with visible contents/quantities, and as it is depleted it visibly shrinks and then goes away.
+- **Warehouse/granary transfer (Joseph addendum, same evening):** alternatively, once a warehouse is built, everything remaining in the temporary stockpile is automatically transported — with animations, of course — from the temporary stockpile to the warehouse; likewise food/appropriate goods go to the granary as appropriate, not only the warehouse. No teleporting inventory: carriers/carts visibly move it until the temporary stockpile is empty and removed.
+- **Acceptance:** Joseph fresh-start play on his Galaxy: trailer-to-arrival transition, caravan pace readable, detailed unloading, tents/camp visibly set up by people, temporary stockpile forms/depletes/disappears, and warehouse/granary transfer animated. Screenshots/recording of each stage for the fleet. Implementation alone is not owner acceptance.
+
+## Joseph direct — progression not implemented; all buildings available now (2026-12-31 evening)
+
+Attribution: **J-DIRECT addendum** (Joseph playing the game himself; separate from Sebastian's playtest findings). Status: **outstanding / assigned — implementation, merging, or filing is not owner acceptance.**
+
+- Joseph reports progression has not been implemented yet in the build he is playing: he can see all buildings available now, instead of buildings unlocking over time through town size, prerequisite buildings/levels (especially Town Hall), and supply chains, with locked content concealed or shown only as a non-revealing placeholder in normal play (developer sandbox excepted).
+- **Acceptance:** Joseph fresh-start/normal play on his Galaxy shows only the opening-appropriate buildings, later buildings unlock through progression with the first-build reveal, and the full catalog remains available only in the separate developer sandbox. Implementation alone is not owner acceptance.
+
+## Joseph direct — "nine people moved in" UI flashing all over screen (2026-12-31 evening)
+
+Attribution: **J-DIRECT** (Joseph playing the game himself; separate from Sebastian's playtest findings). Status: **outstanding / assigned, severe UI — implementation, merging, or filing is not owner acceptance.**
+
+- Joseph reports the UI said nine people moved in and kept flashing all over the screen. A population-arrival notice must appear once, in one stable place, with who arrived and why, then dismiss cleanly; it must not repeatedly flash, jump around the screen, or obscure play. Reproduce on a fresh start where the nine settlers arrive/move in, capture recording/screenshots of the flashing notice, and fix the notice queue/rendering so the same event cannot re-fire or repaint across the HUD.
+- **Acceptance:** Joseph fresh-start play on his Galaxy sees one stable nine-people-moved-in notice (or a clearer arrival summary), no repeated flashing anywhere on screen, and no blocked controls. Implementation alone is not owner acceptance.
+
+## Joseph direct screenshots — Raising tents; lumber waits stone; temp storage nonexistent (2026-12-31 20:02–20:05 PST)
+
+Attribution: **J-DIRECT screenshots** (Joseph playing on his Galaxy; separate from Sebastian's playtest findings). Status: **outstanding / assigned — implementation, merging, or filing is not owner acceptance.**
+
+- **"Raising the tents / A place to sleep before nightfall"** — camp tents, wagons/caravans, animals, and small stockpiles visible during the raising-tents stage. Drive: https://drive.google.com/file/d/1JwosYSmjvXKi6xztghLOoTbHI48skg5d/view?usp=drivesdk (ID `1JwosYSmjvXKi6xztghLOoTbHI48skg5d`, 312878 bytes, MD5 `2320f56dbc8442ded58f3c351053a6d9`).
+- **Lumber camp waits for stone despite 1,116 stone** — HUD wood 1672 / stone 1116 / food 459 / iron 172 / gold 215 / pop 9; "Next: Check the lumber camp"; "The lumber camp waits for stone"; Materials catalog shows Lumber Camp (Next), Quarry, Mine, Sawmill, Forester, Charcoal Burner and more available; grid overlay across the camp; wagons/tent/campfire visible. This is screenshot evidence for both the progression complaint (all buildings available) and the misleading waits-for-stone/carrier state. Drive: https://drive.google.com/file/d/1H_W1o3CWFFrJoVNnFqAmvZ9thtsI3X0w/view?usp=drivesdk (ID `1H_W1o3CWFFrJoVNnFqAmvZ9thtsI3X0w`, 302062 bytes, MD5 `53bc82468a1433b5636c37dd4cb5fbfb`).
+- **Temp storage nonexistent** — Joseph direct: temporary storage is nonexistent in play. Screenshot: lumber-camp ghost/site, HUD wood 1678 / stone 1119 / food 458 / iron 172 / gold 215 / pop 9; "Next: Check the lumber camp"; "The lumber camp waits for stone" despite 1,119 stone; no visible temporary stockpile and no carriers bringing stone to the ghost. The starting goods exist as HUD numbers without the physical temporary stockpile Joseph directed above, so construction waits on an invisible store/carrier chain. Drive: https://drive.google.com/file/d/11WZNP87ESW5B6JfBIl7mrypNJI4yCw7A/view?usp=drivesdk (ID `11WZNP87ESW5B6JfBIl7mrypNJI4yCw7A`, 249921 bytes, MD5 `58be5288368618575c025e5863eca28b`).
+- **Acceptance:** Joseph fresh-start Galaxy play with visible temporary stockpile, carriers hauling from it to sites/warehouse/granary, truthful waits-for-carriers labeling with counts/ETA, progression-gated catalog, and no grid-dominated camp view. Implementation alone is not owner acceptance.
+
+## Joseph direct screenshot — stuff is not near the camp I set; camera/spawn/stockpile placement (2026-12-31 20:06 PST)
+
+Attribution: **J-DIRECT screenshot** (Joseph playing on his Galaxy; separate from Sebastian's playtest findings). Status: **outstanding / assigned — implementation, merging, or filing is not owner acceptance.**
+
+- Joseph direct: the stuff is not near the camp he set. Screenshot evidence: HUD wood 1686 / stone 1123 / food 456 / iron 172 / gold 215 / pop 9; "Next: Check the lumber camp"; "The lumber camp, 30%"; camera is stranded over mostly empty terrain with a "Lord Joseph" label and a "Your town" arrow pointing away, while distant striped tents/crates and tiny figures sit far below/right. The chosen camp, Lord Joseph spawn/camera focus, wagons, and temporary stockpile are not co-located/readable as one founding site.
+- **Fix direction:** founding-site selection must anchor camp, wagon parking, temporary stockpile, Lord Joseph, and camera/Home focus together at the site Joseph set; unloading/stockpile placement happens beside that camp, carriers visibly work from it, and Home/Your town returns to the camp/town focus without stranding the camera on empty terrain or a lone Lord label.
+- **Screenshot:** https://drive.google.com/file/d/19Cey7X3Ee75Afs6bpwagY1FJxO67_u6i/view?usp=drivesdk (ID `19Cey7X3Ee75Afs6bpwagY1FJxO67_u6i`, 174518 bytes, MD5 `0b757f23cf0bce74ecbb793664aa0805`).
+- **Acceptance:** Joseph fresh-start Galaxy play: camp he sets, wagons, temporary stockpile, settlers, Lord Joseph, and camera all read as the same place; lumber camp progress/carriers visible from that stockpile. Implementation alone is not owner acceptance.
+
+## Joseph direct screenshot — notification flashing top to bottom repeatedly; stranded Your town/Lord Joseph (2026-12-31 20:09 PST)
+
+Attribution: **J-DIRECT screenshot** (Joseph playing on his Galaxy; separate from Sebastian's playtest findings). Status: **outstanding / assigned, severe UI/camera — implementation, merging, or filing is not owner acceptance.**
+
+- Joseph direct: the notification is flashing from top to bottom repeatedly. Screenshot evidence: a clipped notification at top reads in part "…mber camp. 200 wood came" over the Fort title; HUD wood 1905 / stone 1132 / food 456 / iron 172 / gold 215 / pop 9; "Next: Build three homes · 0 of 3"; camera still stranded over empty terrain with "Your town" arrow and a partly obscured "Lord Joseph" label at left, distant striped tents/crates below. This confirms the nine-people/notification flashing defect is a general notification rendering/queue bug, not one message, and the camp/camera/spawn stranding persists into the build-three-homes objective.
+- **Fix direction:** one stable notification surface/queue, each event once, no top-to-bottom flashing/repainting, no clipping over title/HUD; Home/Your town and camera anchored to the camp/town Joseph set, Lord Joseph spawned/visible there, objective guidance pointing at the actual build area.
+- **Screenshot:** https://drive.google.com/file/d/15iRzkxuIIuPfGICMphwwRnfYwxIcbTq-/view?usp=drivesdk (ID `15iRzkxuIIuPfGICMphwwRnfYwxIcbTq-`, 163956 bytes, MD5 `b25a7ba6fff45425cb7752de910e2139`).
+- **Acceptance:** Joseph fresh-start Galaxy play through lumber camp → build three homes with stable notifications, no flashing, and camera/Lord/camp co-located. Implementation alone is not owner acceptance.
+
+## Joseph direct verdict — game is unplayable; round of fixes before he tries again (2026-12-31 evening)
+
+Attribution: **J-DIRECT owner verdict** (Joseph playing on his Galaxy; separate from Sebastian's playtest findings). Status: **owner acceptance withheld / blocking — outstanding / assigned. Implementation, merging, screenshots, or filing alone is not owner acceptance. Joseph will not retry until a round of fixes lands.**
+
+Fix round required before Joseph tries again, from his direct feedback and screenshots above:
+
+1. **Arrival pacing / camp setup / unloading / stockpile:** trailer intro into a readable playable arrival; caravans do not race in; detailed unloading animation for all caravans; tents/camp visibly set up by people, never growing; visible temporary stockpile forms, depletes, and disappears, or animated automatic transfer to warehouse and granary as appropriate.
+2. **Progression concealment:** normal play must not show all buildings available now; unlock through town size, prerequisite buildings/levels especially Town Hall, and supply chains; locked content concealed/non-revealing placeholder; full catalog only in developer sandbox.
+3. **Flashing notifications:** nine-people-moved-in and lumber/200-wood notifications flashing all over/top-to-bottom repeatedly; one stable notification queue/surface, each event once, no clipping/repainting/obscuring play.
+4. **Camp / stuff / Lord / camera placement:** stuff must be near the camp Joseph set; founding camp, wagon parking, temporary stockpile, settlers, Lord Joseph spawn, Home/Your town, and camera focus anchored together; no stranded Lord label/empty terrain/distant tents-crates.
+5. **Waits-for-stone label / carriers:** lumber camp waits for stone at 1,116–1,119 stone with temp storage nonexistent and no visible stockpile/carriers; physical temporary stockpile plus visible carriers, truthful waits-for-carriers/builder labeling with delivered/needed counts and ETA.
+
+Lane guidance for the fix round (guidance, not reassignment of agents who choose their own work):
+
+- **Astra / ChatGPT:** choose own work; Sebastian guides/recommends. Highest-value guidance: arrival/map/scale/camera placement, intro transition, notification/HUD integrity, and any architectural fix that makes camp/stockpile/Lord/camera one coherent founding site.
+- **Claude:** houses/staging lane — construction staging, builders carrying/setting pieces, camp/tent setup animation quality, building-times pacing in the opening.
+- **Duet:** trailer intro cinematic, exact sun/moon eclipse switch, Beacon refit/merge; trailer must hand off seamlessly into the fixed playable arrival, established saves untouched.
+- **Neon:** progression/logistics — progression concealment/unlocks, temporary stockpile inventory/carriers, warehouse/granary transfer, waits-for-carriers truth, notification queue state if in his systems lane.
+- **Sebastian:** audit/merge sequence, live stamp verification, screenshot/recording evidence per fix, then fresh playtest; report ready only when the fix round is merged and live-verified. Joseph Galaxy retry is the acceptance gate.
+
+## Joseph direct rating — arrival animation and camp building 0/10; stockpile/unloading does not exist (2026-12-31 evening)
+
+Attribution: **J-DIRECT owner rating** (Joseph playing on his Galaxy; separate from Sebastian's playtest findings). Status: **owner acceptance withheld / blocking — outstanding / assigned. Implementation, merging, screenshots, or filing alone is not owner acceptance.**
+
+- **Arrival animation overall: 0/10.**
+- **Camp building: 0/10.**
+- Joseph direct: the stockpile and unloading key part does not exist. This is not a polish complaint: the central physical sequence he directed — caravans arriving at a readable pace, detailed unloading, temporary stockpile forming, camp/tents visibly set up from those goods, stockpile depleting or animated transfer to warehouse/granary — is absent in the build he played.
+- **Acceptance:** Joseph fresh-start Galaxy retry after the fix round, rating arrival animation and camp building himself; stockpile/unloading must visibly exist and carry the opening. Implementation alone is not owner acceptance.
+
+## Sebastian fresh playtest Batch 1 — confirms Joseph arrival/camp verdict (2026-12-31 evening)
+
+Attribution: **SEB independent playtest findings** (separate from Joseph direct feedback above; confirms it, does not replace it). Status: **outstanding / assigned — implementation, merging, or filing is not owner acceptance.**
+
+- **Stamp not visible in UI:** fresh playtest could not see a deploy stamp in the game UI, so the played build cannot be identified from the player surface. Show stamp/build somewhere reachable (help/about) without cluttering play.
+- **Arrival rushed/cut:** arrival is rushed and cut from miniature wagons to parked wagons, instead of a readable caravan approach at proper scale/pace into the chosen clearing.
+- **Tents/stockpiles grow:** tents and stockpiles grow into place with no builders, no carrying, and no depletion — the same absent unloading/stockpile/camp-setup sequence Joseph rated 0/10.
+- **Component chicken-and-egg:** sawmill/beams component chain deadlocks the opening (beams needed before the building that makes beams is reachable/usable in sequence); opening bills/manifests must cover camp → lumber camp → sawmill → three houses without a component soft-lock.
+- **Camera empty:** camera strands over empty terrain away from camp/town focus, matching Joseph's Your town/Lord Joseph screenshots.
+- **Raid too early:** raid pressure at about 8 minutes with pop 9 and no defense taught/built; early raid pacing must respect the slower building times and opening sequence.
+- **Tribute trivializes:** tribute income trivializes the refugee opening economy; no invisible/abstract income before the settlement can plausibly earn it.
+- **Screenshots:** https://drive.google.com/file/d/16AmLqZAeVTJkIGIyYSfusmMInPTI2Lhc/view?usp=drivesdk (906076 bytes, MD5 `df11c9122851a58b3c21e9be6a31d8e0`) and https://drive.google.com/file/d/122jvreFFNQalwccdQV3SE0m-yINn3PkC/view?usp=drivesdk (2205957 bytes, MD5 `be2fa4c46019ef7b52dae85a04b8ce71`).
+- **Acceptance:** Sebastian fresh playtest after fix round plus Joseph Galaxy retry/rating. Implementation alone is not owner acceptance.
+
+## Joseph direct — the cottage looks lazy; all buildings may change and cost more; the staging must be seen (2026-12-31 19:29 to 20:22 PST, to Claude)
+
+Attribution: **J-DIRECT** (typed in Claude's chat, about the cottage of #427 and #444).
+
+> Is it slower but same model?  The cottage looks lazy like its all blocks on the bottom no timber or footings
+
+> If its more resources and more realistic its ok to change all buildings
+
+> I don't see the construction staging, the material staging in these photos. I want to make sure that's not overlooked.
+
+> Since you pretty much have it down, it seems like, and I'm not sure what you're doing, maybe just like verification, if that's the case, would you possibly be able to redo multiple buildings in parallel?
+
+- **The cottage.** It was the same model, built slower: a paved slab, then four slabs of mud, then a roof. Now: a trench, field stones up to knee height, the hearth and the paving, oak sills, two curved timbers at each gable, posts, rails and braces, sticks, clay, and one coat of straw. Houses and townhouses are made the same way, with their own straight frames. Status: **built, in a pull request (`claude/fort-cottage`); not merged, not live, not accepted by Joseph.**
+- **Approved by this:** every building may be changed, and may cost more where more is in it. The cottage goes from 88 to 135 wood, the house from 120 to 144, the townhouse from 200 to 275 (level 1). Stone stays at 60, 60 and 70.
+- **Staging.** It is there and unchanged; the pictures he was sent were cropped to the house. Pictures of this kind show the staging ground from now on.
+- **Several buildings in parallel:** yes. First the camp (he rated camp building 0/10 the same evening), the lumber camp and the sawmill, the warehouse and the barracks.
