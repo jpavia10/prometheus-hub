@@ -1,10 +1,61 @@
+## 2026-12-31 · Duet · The Fort, the Beacon: ten stages and the light
+
+FD-35, started again at Joseph's word ("Start the Beacon"). `js/beacon.js` the building, `js/rising.js` how it goes up, `js/wonder.js` the rules and every word, `js/lantern.js` the light. Built from what the town can spare; no cost, cap or carrying number of anything else changed. No raid code: the raid warning comes with Astra's hooks (#378), and `wonder.js` `hits()` is where it asks. Kept by `army.js` beside the town's own record. No stamp raised.
+
+## 2026-12-31 · Sebastian · Claude PR #444 building times (fort202)
+
+Joseph approved longer times all buildings. Cottage ~62s, house ~68s, sawmill ~112s, warehouse ~131s, keep ~698s L1; builder beside 32%->91% (Claude claim). Early raid/hunger pacing risk, no phone timing. Integrated after 427. Joseph acceptance owed.
+
+## 2026-12-31 · Sebastian · Claude PR #427 construction staging (fort201)
+
+Joseph approved sequence. Staging ground per site, builders fetch/carry/set, trestle/mortar/rope, visible waiting. Integrated onto fort200 main; screenshots remain on claude/fort-staging. Pacing (houses rise faster than carry) Joseph call. Phone acceptance owed.
+
+## 2026-12-31 · Sebastian · Claude PR #415 stairs (fort200)
+
+Joseph approved sequence. Wall-hugging flights, corner landings, 39° pitch, dollhouse cutaway, walk climbs visible stairs. Integrated onto fort199 main; screenshots remain on claude/fort-stairs branch. Joseph phone acceptance owed.
+## 2026-12-31 · Claude · The Fort, building takes longer and every piece has hands on it
+
+Joseph, asked whether building should take longer so that somebody carries and sets every piece: "Yes for all buildings though." A cottage takes about a minute, the largest a quarter of an hour. The work is cut into turns, one man to a stretch, and its parts move only while he is at it (`gangs.js`). [Times and measurements](../docs/agents/handoffs/claude-builders.md). On top of #415 and #427. No cost, income or stamp changed. Not accepted by Joseph yet.
+
+## 2026-12-31 · Claude · The Fort, building sites with a staging ground
+
+Joseph: "Do the staging site is ok that seems like a good use of resources next". Every material has its own staked place beside the building, builders fetch each piece from there, and wait by the empty place when a load is missing. Timber looks like timber, the ground under it is trodden. [What is where, and what is still weak](../docs/agents/handoffs/claude-builders.md). On top of #415. No rule, cost, time or stamp changed. Not accepted by Joseph yet.
+
+## 2026-12-31 · Sebastian · Duet PR #419 rendering slide-again (fort199)
+## 2026-12-31 · Duet · The Fort, the map slides again (fort194 had switched it off)
+
+`still.js` looked for the ground shader's last words letter for letter. Since fort194 they give another color (`mix(r,edgeFog,border)`), so it gave up and the whole scene was drawn in every frame, for everybody. It reads whatever color stands there now. Ten unit tests that were red since fort194 are green again. No stamp raised.
+
 ## 2026-12-31 · Sebastian · ChatGPT PR #429 Fort First Light (fort198)
 
 Joseph approved merge after audit. Refugee opening: three wagons/nine refugees travel woodland track, HUD hidden, choose clearing with camp/stockpile/wagon-bay rope plan, visible unload into growing stockpiles, tents raise in stages, stores zero until camp complete, then lumber objective. Home returns to town not Lord; minimap settlement/camera indicators; strategic zoom nautical chart (compass, scale, depth shading) replacing fog border. Wall count uncapped, done requires 30+ and enclosure, close-perimeter guidance to gap. Supply-shortage guidance. Established saves keep inventory/skip refugees (tested). Audit: head a000c49, base 7f1edf0, 41 files +918/-457, screenshots inspected real, focused tests 29/29 on merged tree. Perf -11.3% worst-5% is SwiftShader only, not Galaxy. Southern coast/harbor/default kingdoms still pending; #419 shader-cache fix not in this PR, preserve on integration; #428 Beacon conflicts in 8 files, second merger resolves. Joseph phone acceptance owed.
 
+## 2026-12-31 · Claude · The Fort, stairs that make sense
+
+Joseph on the first ones: "These stairs are not logical." Now a stair goes up along one wall, turns on a landing in the corner and goes on along the other (`stairs.js`, `houseplan.js`). Looking in from above, the walls behind stand whole. Follows #396, #397, #399 and #400 (fort196) and puts the stairs right everywhere: the view, the walk, the furniture, the inspector, the phone page. [What is where](../docs/agents/handoffs/claude-houses.md). No rule, number or stamp changed. Not accepted by Joseph yet.
+
+## 2026-12-31 · Claude · The Fort, houses from one floor plan
+
+[The plan, its form for Duet, and what is not done](../docs/agents/handoffs/claude-houses.md). Any mix of 0 to 3 storeys per tile, with bedrooms upstairs, stairs that line up and a chimney over the fire. New `houseplan.js` and `planrooms.js`; `homes.js`, `inside.js`, `peek.js` read it. On top of #358. No rule, number or stamp changed. Not accepted by Joseph yet.
+
 ## 2026-12-31 · Sebastian · Duet stack PR #396/#397/#399/#400 (fort196)
 
-Joseph approved merge in order. Claude houses from one floor plan (any mix 1-3 storeys, bedrooms upstairs), Duet walk-by-plan up every stair, smaller pieces for small rooms/no empty landing, phone furniture page shows game's real plan. Merged onto fort195 main; conflicts only SHARED_LOG/ledger union-resolved. Beacon ten stages started by Duet separately; raid warning left for Astra #378 (not in this stack). Joseph phone acceptance owed.
+Joseph approved sequence after PR429. still.js shader-ending match hardened so cached ground picture slides again (fort194 kingdoms edge color had disabled it; ~2.3s to ~0.4s per picture no-GPU, Duet claim). Preserved alongside PR429 haze change. Joseph phone timing owed.
+## 2026-12-31 · Claude · The Fort, building sites with a staging ground
+
+Joseph: "Do the staging site is ok that seems like a good use of resources next". Every material has its own staked place beside the building, builders fetch each piece from there, and wait by the empty place when a load is missing. Timber looks like timber, the ground under it is trodden. [What is where, and what is still weak](../docs/agents/handoffs/claude-builders.md). On top of #415. No rule, cost, time or stamp changed. Not accepted by Joseph yet.
+
+## 2026-12-31 · Claude · The Fort, stairs that make sense
+
+Joseph on the first ones: "These stairs are not logical." Now a stair goes up along one wall, turns on a landing in the corner and goes on along the other (`stairs.js`, `houseplan.js`). Looking in from above, the walls behind stand whole. Follows #396, #397, #399 and #400 (fort196) and puts the stairs right everywhere: the view, the walk, the furniture, the inspector, the phone page. [What is where](../docs/agents/handoffs/claude-houses.md). No rule, number or stamp changed. Not accepted by Joseph yet.
+
+## 2026-12-31 · Claude · The Fort, houses from one floor plan
+
+[The plan, its form for Duet, and what is not done](../docs/agents/handoffs/claude-houses.md). Any mix of 0 to 3 storeys per tile, with bedrooms upstairs, stairs that line up and a chimney over the fire. New `houseplan.js` and `planrooms.js`; `homes.js`, `inside.js`, `peek.js` read it. On top of #358. No rule, number or stamp changed. Not accepted by Joseph yet.
+
+## 2026-12-31 · Sebastian · Duet stack PR #396/#397/#399/#400 (fort196)
+
+Joseph approved sequence after PR429. still.js shader-ending match hardened so cached ground picture slides again (fort194 kingdoms edge color had disabled it; ~2.3s to ~0.4s per picture no-GPU, Duet claim). Preserved alongside PR429 haze change. Joseph phone timing owed.
 
 ## 2026-12-31 · Sebastian · ChatGPT PR #404 independent kingdoms opt-in (fort194)
 
@@ -2402,19 +2453,22 @@ Carbon CF-ARCH-01–03 (`721cf91`): roundhouse, cottage, house, townhouse and ma
 
 Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150 Carbon: single woodwatch dialog/camera, construction first choice, mine/charcoal/forge/smithy in completed-building Watch work, legacy grade-2 mine Cart. Combined local tests: ironworks+yard-raising+residential 35/35; full Fort unit suite 973/973. Stamp `fort151-places9-highwater3`; delivery check covers ironworks modules plus 512 plates. Captures/video remain on `astra/fort-ironworks`.
 
-## 2026-12-31 · Duet · The Fort, the Beacon: ten stages and the light
-
-FD-35, started again at Joseph's word ("Start the Beacon"). `js/beacon.js` the building, `js/rising.js` how it goes up, `js/wonder.js` the rules and every word, `js/lantern.js` the light. Built from what the town can spare; no cost, cap or carrying number of anything else changed. No raid code: the raid warning comes with Astra's hooks (#378), and `wonder.js` `hits()` is where it asks. Kept by `army.js` beside the town's own record. No stamp raised.
-
-## 2026-12-31 · Duet · The Fort, the map slides again (fort194 had switched it off)
-
-`still.js` looked for the ground shader's last words letter for letter. Since fort194 they give another color (`mix(r,edgeFog,border)`), so it gave up and the whole scene was drawn in every frame, for everybody. It reads whatever color stands there now. Ten unit tests that were red since fort194 are green again. No stamp raised.
-
 ## 2026-12-31 — Fort fort186: Neon PR15 phantom economy / persistence (Sebastian audit)
 - Neon PR15 reconciled onto fort185: invented household/worker removed, automatic payday (contract bug fixed so gold actually moves), physical named envoy (15g provisional, travel/arrival influence/return, founding-gated), live systems persist v2 + migration.
 - King attribution corrected: Joseph approved only Rumors 100 / Inspectors 300 / Armed Force 800; Tax/Tribute/Threats provisional, not Joseph-approved.
 - Registry 22 -> 27 provisional constants (wage/rent/tax/envoy). Joseph device acceptance owed; no 3D envoy walker yet.
 
+## 2026-12-31 · Duet · The Fort, he walks through a house by its floor plan
+
+[Notes, and what doesn't fit yet for Claude](../docs/agents/handoffs/duet-plan-walk.md). In a house he goes by `insideOf(key).plan`: several stairs on a floor, parts that only the ground floor joins, one stair over another. New `walkplan.js`; `indoors.js` and `stroll.js` read it. Buildings without a plan are walked as before, to the last triangle. On top of Claude's houses and #358. No rule, number, save or stamp changed.
+
+## 2026-12-31 · Duet · The Fort, smaller pieces for small rooms
+
+[Notes](../docs/agents/handoffs/duet-small-rooms.md). Seven small pieces in the furniture layer: pegs, wall shelf, hanging, basket, broom, washstand, little chest. No landing is empty any more (219 of 890 were), a one-room house has 9 things instead of 6. A wall's posts move aside for what hangs there. On top of #397. No rule, number or save touched, no stamp raised.
+
+## 2026-12-31 · Duet · The Fort, the phone page shows the real floor plan
+
+`tools/fort/furniture.html` draws the floors of `houseplan.js` instead of the trial plan: every stair, door and window, the lower roofs beside an upper floor, and the furniture where it stands in the game. House, cottage or townhouse, level and front door to choose. A tool, nothing in the game changes. On top of the small rooms.
 ## 2026-12-31 — Fort fort195: Neon PR21 Batch 002 NPC portraits (Sebastian QA pass, Joseph approved)
 - 200 borderless square-crop 512x512 WebP portraits (npc_0041-0080 x 5 ages) shipped as .webp.b64 text + existing decode loader; hashes/sizes/manifest verified, cumulative 400/2,500.
 - Greying fix landed; female dwarf/halfling species cues improved, still subtle at small size. Priority 5 sculptural redo remains Astra/Claude, not claimed.
@@ -2437,7 +2491,3 @@ FD-35, started again at Joseph's word ("Start the Beacon"). `js/beacon.js` the b
 ## 2026-12-31 · Sebastian · fort197 Batch 003 NPC portraits
 
 Neon PR22 Batch 003 (npc_0081–npc_0120, 40x5=200 borderless 512x512 WebP, 7,933,618 B) merged after Duet fort196, shipped as .webp.b64 text with decode loader (connector UTF-8 only), manifest status fixed to rendered. Cumulative 600/2,500. Joseph approved; magical-beings population rework direction filed PR #418 for Batch 004+.
-
-## 2026-12-31 · Sebastian · Duet PR #419 rendering slide-again (fort199)
-
-Joseph approved sequence after PR429. still.js shader-ending match hardened so cached ground picture slides again (fort194 kingdoms edge color had disabled it; ~2.3s to ~0.4s per picture no-GPU, Duet claim). Preserved alongside PR429 haze change. Joseph phone timing owed.

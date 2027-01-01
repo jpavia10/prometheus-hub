@@ -116,6 +116,40 @@ void main(){ vec3 p=position*1., n=nrm.xyz; int b=int(mtl.x+.5), a=int(iB.x+.5);
       aL=aR=vec2(atan(z,-y)-atan(.1256*sin(elbow),.145+.1256*cos(elbow))+lean,0.);
       eL=eR=elbow-.241;
     }
+    // Builders. He stoops for a piece, takes hold of it and stands up under it. t: 0 to 1, once.
+    else if(a==55){
+      float u=smoothstep(0.,.36,t)*(1.-smoothstep(.50,1.,t)), g=smoothstep(.30,.50,t);
+      aL=aR=mix(mix(vec2(.04,.08),vec2(.92,-.04),smoothstep(0.,.36,t)),vec2(1.05,-.10),g); eL=eR=mix(.16,.55,g);
+      lean=.05+.90*u-.11*g*(1.-u); drop=.082*u; hd=.22*u; lL=.85*u; kL=1.15*u; lR=.55*u; kR=1.20*u;
+    }
+    // Up or down the rungs with a load on the right shoulder: that arm steadies it, the other finds the next rung.
+    else if(a==56){
+      aL=vec2(1.95+.42*S,.05); eL=.52-.34*S; aR=vec2(1.62,.30); eR=1.52;
+      lL=.68-.44*S; lR=.68+.44*S; kL=.80-.44*S; kR=.80+.44*S; tw=.05*S; lean=.10; hd=-.20; bob=.008*abs(C);
+    }
+    // Setting it down. t: 0 to 1 leans in, lets go at the half and straightens. 1 to 2 hands it up over his head instead.
+    else if(a==57){
+      if(t<=1.){
+        float u=smoothstep(0.,.48,t)*(1.-smoothstep(.62,1.,t)), g=smoothstep(.54,.95,t);
+        aL=aR=mix(mix(vec2(1.05,-.10),vec2(1.16,-.05),u),vec2(.05,.08),g); eL=eR=mix(mix(.55,.14,u),.18,g);
+        lean=-.05*(1.-g)+.70*u; hd=.16*u; drop=.050*u; lL=.62*u; kL=.88*u; lR=-.10*u; kR=.42*u;
+      } else {
+        float u=smoothstep(1.,1.72,t); aL=aR=vec2(1.05+1.72*u,-.10+.14*u); eL=eR=.55-.42*u; lean=-.05-.07*u; hd=-.42*u; bob=.018*u; lL=.14*u; lR=-.12*u;
+      }
+    }
+    // Trowel and hawk: long strokes over the wall, the wet stuff held close in the other hand.
+    else if(a==58){
+      aR=vec2(1.34+.40*S,.08+.24*C); eR=.50-.26*S; wp=.35; aL=vec2(.82,-.12); eL=1.05;
+      lean=.13+.07*S; tw=.10*C; hd=.06*S; lL=.22; lR=-.16; kL=.18; kR=.10; bob=.010*S;
+    }
+    // Nothing to build with. Hands on his hips, a hand over his eyes for the cart, or his arms crossed. He shifts his weight.
+    else if(a==59){
+      float v=fract(sd*7.3), u=smoothstep(0.,.7,t), w=sin(uTime*.42+sd*31.);
+      if(v<.34){ aL=aR=vec2(-.22,.66)*u; eL=eR=.18+1.22*u; }
+      else if(v<.67){ aR=vec2(2.02,.24)*u; eR=.18+1.62*u; aL=vec2(-.18,.58)*u; eL=.18+1.15*u; hy=.55*sin(uTime*.37+sd*17.)*u; hd=-.08*u; }
+      else { aL=vec2(.74,-.34)*u; aR=vec2(.84,-.30)*u; eL=eR=.18+1.24*u; hy=.38*sin(uTime*.29+sd*23.)*u; }
+      lL=.10*w*u; lR=-.08*w*u; kL=.14*max(w,0.)*u; kR=.14*max(-w,0.)*u; tw=.09*w*u; bob=.004*sin(uTime*1.5+sd*9.);
+    }
     else if(a==26){ aL=vec2(.30+.16*S,.10); aR=vec2(.30-.16*S,.10); eL=1.08+.20*S; eR=1.08-.20*S; hd=.24+.05*sin(t*2.); hy=.10*C; lean=-.05; lL=.10; lR=-.06; }
     bool L=b==2||b==4||b==6||b==8||b==11; float sx=L?-1.:1.;
     if(b==10){ vec3 h=vec3(sx*.125,.48,.03); p-=h; p=rx(p,-wp); n=rx(n,-wp); p+=h; } if(b==4||b==5||b==10||b==11){ vec3 e=vec3(sx*.125,.60,0.); float q=L?eL:eR; p-=e; p=rx(p,-q); n=rx(n,-q); p+=e; } if(b==2||b==3||b==4||b==5||b==10||b==11){ vec3 s=vec3(sx*.115,.745,0.); vec2 q=L?aL:aR; p-=s; p=rx(p,-q.x); n=rx(n,-q.x); p=rz(p,sx*q.y); n=rz(n,sx*q.y); p+=s; }
