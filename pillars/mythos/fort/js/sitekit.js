@@ -26,6 +26,7 @@ const STONE = new Set(["stone", "ashlar", "brick", "lime"]), WOOD = new Set(["lo
 export const HEAVY = new Set(["logs", "beams", "ashlar", "iron"]);
 /* does this material belong in that part of the work */
 export function fits(c, g) {
+  /* a turn in a workshop or a keep is a band of everything that is at that height (gangs.js): what he brings belongs to some of it */ if (c.all) return c.all.some((q) => fits(q, g));
   if (c.how === "lay" || c.name === "footing" || c.name === "chimney") return STONE.has(g);
   if (c.name === "roof" || c.name === "ridge") return COVER.has(g);
   if (c.name === "panels" || c.how === "cob") return g === "lime";
@@ -215,7 +216,7 @@ export class Mates {
     /* the last stroke is finished before anybody puts his tools down */
     m.still = stopped ? m.still + dt : 0; const was = m.te; if (m.mode === "plan") { const gap = t + (stopped ? .7 : 0) - m.te, v = dt * (o.rate || 1); m.te = gap > LAG * 1.8 || gap < -LAG ? t : m.te + clamp(gap, Math.min(dt, v) * .4, Math.max(dt * 1.5, v * 1.5)); if (gap < 0 && stopped) m.te = t + .7; }
     /* he is behind with his work, and the platform he stands on is about to be struck: he leaves that piece and comes down in time */
-    if (!stopped && m.mode === "plan" && m.te < t - .1 && m.p[1] > .12 && m.c && m.c.off * job.secs < t + 1.2) { m.te = t; m.mode = "back"; m.path = null; }
+    if (!stopped && m.mode === "plan" && m.te < t - .1 && m.p[1] > .12 && m.c && m.c.off * job.secs < t + .9 + m.p[1] * .9) { m.te = t; m.mode = "back"; m.path = null; }
     let q = whereIs(day, m.te);
     if (stopped && m.still > .7 && m.mode !== "wait" && m.mode !== "rest") {
       if (q.act === 30 && m.mode === "plan") { m.te = Math.min(m.te, t); return { ...whereIs(day, m.te), hang: 1 }; } /* a beam in the air is held up as long as it takes */
@@ -227,7 +228,8 @@ export class Mates {
        When he is too far behind he leaves that piece to the others */
     if (m.mode === "back") {
       if (!stopped || m.te < t) m.te = Math.max(Math.min(m.te, t), t - LAG); q = whereIs(day, m.te); if (q.gear && /^(carry|pail)/.test(q.gear[0])) { m.te = taken(day, m.te, t - LAG * 1.6); q = whereIs(day, m.te); }
-      if (q.p[1] > .12 && m.te < t && q.c && q.c.off * job.secs < t + 1.6) { m.te = t; q = whereIs(day, t); } /* too late to go up there */
+      if (q.p[1] > .12 && m.te < t && q.c && q.c.off * job.secs < t + 1.3 + q.p[1] * .9) { m.te = t; q = whereIs(day, t); } /* too late to go up there */
+      if (q.p[1] > .12 && hyp(q.p[0] - m.p[0], q.p[2] - m.p[2]) > .1 && q.c && q.c.off * job.secs < t + .9 + q.p[1] * 1.8) { /* and no use either, when he would have to be down again at once: he waits for him at the foot of it */ const k = day.L.findIndex((s) => s.t1 > t && (s.w ? s.w.P.at(-1)[1] : (s.p || s.c.spot)[1]) < .05); if (k >= 0) { const s = day.L[k]; m.te = Math.min(t + LAG * .9, s.t1); q = { ...whereIs(day, s.t1), p: s.w ? s.w.P.at(-1) : s.p || s.c.spot }; } }
       if (!m.path || hyp(q.p[0] - m.to[0], q.p[1] - m.to[1], q.p[2] - m.to[2]) > .06) { const P = down(m.p, m.c), g = P.length ? P[P.length - 1] : m.p, c = q.c; m.to = q.p.slice(); m.send([...P, ...(q.p[1] > .02 && c && c.top ? [...flat(g, c.foot), ...(hyp(q.p[0] - c.top[0], q.p[2] - c.top[2]) > .05 && q.p[1] > c.top[1] - .03 ? [c.top.slice()] : []), q.p.slice()] : flat(g, [q.p[0], q.p[2]]))], "back", null); m.c = c; }
       if (!m.step(dt, HASTE)) return m.walking(); m.path = null; m.mode = "plan"; m.p = q.p.slice(); m.c = q.c; if (q.a !== null && q.a !== undefined) m.a = q.a; return q;
     }
