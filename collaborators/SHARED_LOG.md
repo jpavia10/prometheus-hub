@@ -1,3 +1,10 @@
+
+## 2027-01-01 — fort223 visible settler walk-in (Sebastian, Astra not ready)
+
+- Arrival scene state in villagers.came(): party ids, mode, home, goods. Crowd draws 45s walk-in from off-map (wagon behind by road; from dock side by boat), lane offsets so nobody overlaps, adults carry sacks, then unload at home. Arriving people excluded from other crowd parts during scene (no duplicates).
+- Supplies still booked exactly once in came(); scene is physical event, no new constants. Tests: settler-arrival 6/6. Villagers suite flaky pre-existing (random seed, 1-2 fails varying).
+- Not owner-accepted: Joseph Galaxy close/reopen + fresh-save arrival decides. Claude camp full non-overlap/wagon dismantle still owed; Astra terrain/scale/inn untouched.
+
 ## 2027-01-01 · Sebastian · pre-Astra cleanup bundle (fort222)
 
 Joseph asked what else Sebastian could fix before handoff to Astra so Astra does not waste time on bullshit. Fixed: workforce/eaters from actual residents age>=14, not beds (children no longer work; beds still cap/trigger arrivals); loose-stone gatherers visibly walk out and carry stone back (errands gather trips); settlers-on-the-road count on pop button; camp handcarts keep opposite lanes mid-route (measured cart-cart min 0.000 before; shared-destination crossing remains Claude camp lane); first wagon persists parked after camp packs as saved caravan cart. CI stale-expectation reds fixed: GOALS 39->40, PR23 provenance pattern, active-world raid test past fort220 floor, first-light wood 220->429, provisional count 43->46. Audited already-done: carrier truth, progression veil, save/sync, SW. PRs #310/#279 closed superseded; #378 adapt (Astra), #137 Joseph phone. Handoff: docs/agents/handoffs/astra-pre-handoff-cleanup-20270101.md. Terrain/scale/inn left to Astra, terrain not approved. Joseph Galaxy acceptance owed.
