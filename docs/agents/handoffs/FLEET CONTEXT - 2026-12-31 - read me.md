@@ -659,3 +659,38 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 
 **Relay line for Joseph (one line to any agent):**
 `Read docs/agents/handoffs/FLEET CONTEXT - 2026-12-31 - read me.md on main in jpavia10/prometheus-hub (same brief in Drive Sebastian folder) before starting; check current main/open PRs, separate Joseph decisions from agent proposals, and choose/continue your lane without colliding.`
+
+## URGENT — Fort intro failed Joseph playtest; intro first, late game later (2026-12-31 16:18–16:30 PST)
+
+- **J-DIRECT:** Joseph opened the game and called it unplayable: UI going crazy, bunch of stuff already sitting in the map, "extremely half assed version of what I asked for"; then: start over to criticize the intro, optimize late game later, "The intro is dog shit." Full unsanitized quote in the feedback ledger, Joseph-direct section.
+- **Joseph specification (unchanged):** cinematic/cut-scene opening — settlers emerge from woods/path into a clearing, travel visibly with all supplies, nothing pre-sitting on the map, unload everything into a little temporary stockpile, then set up camp.
+- **SEB playtest (fresh town, live):** no cinematic; loading art hard-cuts to full dashboard HUD + opening panel; pre-placed piles/wagons and 1,680 wood already in stores at 0 pop; contradictory first instructions with dev-jargon coordinates; Found Camp = ~55s timer with specks then camp pop-in; UI overlap/white-map/truncation at phone width. Positive: camp tents/fire art good once present; minimap works in fresh town; loading art presents well. Full severe-first findings in ledger Sebastian section.
+- **Process (J-DIRECT):** keep playing and continuously update the feedback document as negative or positive findings arrive; do not rely on a prompt relay.
+- **Gate:** intro fix is the blocking priority. Acceptance = phone click-path proof fresh start → camp founded + Joseph Galaxy acceptance. Merged/tests ≠ acceptance. Governing-document approval still Joseph's pending call; this does not flip any default.
+
+## Playtest Batches 2–5 logged (2026-12-31)
+
+- **SEB continued playtest, outstanding:** ghost on camp; objectives lie; waits invisible; night readability; dev jargon exposed; raiders offscreen; fields with no visible farmers; census mismatch; granary pacing; army menu unusable/confusing; settlers view reads as dev catalog; walk-into-yurt interior empty; people invisible at normal zoom; quarry grass/ground reads unworked. Full list in feedback ledger, Sebastian Batches 2–5 section.
+- Joseph asked whether this is all logged: intro findings and Batches 2–5 are now in the ledger; brief carries this summary. Implementation is not owner acceptance; Joseph Galaxy acceptance owed.
+
+## Correction — Batches 2–5 positives existed (2026-12-31)
+
+- **SEB correction:** the Batches 2–5 ledger section initially filed 'no positives recorded' — that was a filing error. Positives existed in every batch report and are now logged in full in the ledger: clean build menu; charming construction staging (foundation → scaffold → lit thatched house); excellent logistics detail panel and resource tooltip ledgers; guidance chain resuming houses → fields → granary → quarry → barracks with Next jumping to the right build item; intuitive field/quarry painting; handsome census design; hauling finally visible in daylight (horse cart, walking settlers); lush crops and golden wheat; daylight village reading as a real settlement; charming Chronicle and clean trade UI; good walk-mode Joseph/yurt/camel models and lighting; fast forgiving build search; persistent autosave.
+- **Process (J-DIRECT):** future playtest batches continuously append negative **and** positive findings to the ledger (summary here), verified repo + Drive, without relying on a prompt relay. Never file 'no positives' without checking the batch report itself.
+
+## Playtest Batch 6 logged (2026-12-31)
+
+- **SEB negatives, outstanding:** reload white map ~20s with blank minimap; population 9 → 19 with no visible arrival (no-pop-in violation); no wall/gate guidance after barracks; barracks cost/pacing heavy and soldiers invisible once trained; market 'waits for stone' with 1,513 stone in store.
+- **SEB positives:** fire bucket line is the best moment yet (visible people doing the task — the specified simulation working); barracks handsome; save intact across reload; town life improving. Full detail in feedback ledger, Batch 6 section. Implementation is not owner acceptance.
+
+## Playtest Batch 7 logged (2026-12-31)
+
+- **SEB negatives, outstanding:** guided wall square/loop can run through buildings and the objective counts wall lengths, not actual enclosure; raid combat still invisible even with soldiers, and a defender died off-screen (learned from report, not seen); population growth (9 → 19) is explained only by digging into census families/births, with census inconsistencies remaining — growth must surface in play and numbers must reconcile.
+- **SEB positives:** market stalls read as a real market; soldiers visible in daylight; raid banner clear/timely; census is rich (families/births/roles). Full detail in feedback ledger, Batch 7 section. Implementation is not owner acceptance.
+
+## Joseph direct: more magical beings (2026-12-31) — J-DIRECT
+
+- Joseph on Batch 003 portraits: "These are fine but I hope there are more of magical beings at some point. Might need to rework the population list. Sylade and Sebastian for example dont have normal color skin. Take inspiration from world of war craft if needed"
+- Meaning: current batches are fine (no stop/rejection), but the final population must include more magical beings with non-normal skin tones — Sylade/Sebastian are the reference examples. The 500-identity population list's species composition is open to rework, not just portrait style.
+- WoW is inspiration for breadth of peoples, non-human skin tones, and at-a-glance silhouettes **only** — no copying WoW races/names/designs or other IP; original peoples and names, same no-IP rule as the Tolkien catalog remediation.
+- Implications: catalog species/proportions likely revised before all 2,500 portraits render; future portrait batches include magical peoples within the locked format (borderless 512×512 WebP ≤45 KB, five ages, thumbnail-readable species distinction); in-world models need matching proportions/silhouettes/materials, not recolored humans; mixed-peoples refugee start stands. Exact peoples/proportions and sequencing (rework now vs later batches) are **not yet decided** — Joseph said "might need to rework." Full detail in feedback ledger, magical-beings section. Implementation is not owner acceptance.
